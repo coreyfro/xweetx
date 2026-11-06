@@ -1,0 +1,2 @@
+name: OLPC_MODERN
+desc: Modern musl/Buildroot userspace + mainline kernel for OLPC XO-1 and XO-4

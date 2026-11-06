@@ -1,0 +1,68 @@
+# M0: prove the shared `olpc.fth` on both XOs
+
+Goal: one SD card. The XO-1 and the XO-4 each pick their own kernel from it.
+Nothing on the internal storage is touched, and pulling the card restores
+stock behaviour.
+
+## Step 1: test the detection by hand (no card needed)
+
+Power on and press **Esc** during the countdown to get to the `ok` prompt.
+Type each line and note the output. Each line is read-only.
+
+```
+ok " /" find-package drop " compatible" rot get-package-property drop get-encoded-string type
+```
+Expected output: `olpc,xo-cl4` on the XO-4. Record what the XO-1 prints;
+`om-xo4?` needs it to *differ*.
+
+```
+ok " olpc,xo-cl4" " olpc,xo-cl4" $= .
+```
+Expected output: `-1` (true). If it says `$=` is unknown, tell the architect. The
+fallback is `compare 0=`.
+
+```
+ok " /chosen" find-package drop " bootpath" rot get-package-property drop get-encoded-string type
+```
+This shows the device the stock script booted from. With the SD card
+inserted and booting from it, it should name the SD controller
+(`/sd/sdhci@d4280000/disk` on the XO-4).
+
+```
+ok printenv boot-device
+```
+This confirms that the firmware searches the SD card for `\boot\olpc.fth`
+(XO-4: `ext:`; XO-1: record it).
+
+## Step 2: card with stock kernels (no new kernels yet)
+
+1. Partition the 16 GB card as described in `board/common/genimage-sd.cfg`. For this
+   test only partition 1 (FAT32, label `XOBOOT`) matters.
+2. Copy `boot/olpc.fth` to `\boot\olpc.fth`.
+3. Copy each machine's **stock** kernel there under our names:
+   * XO-4: from the stock `/boot/` copy the kernel `vmlinuz` and save it as `zImage-xo4`.
+   * XO-1: copy its stock `/boot/vmlinuz` and save it as `bzImage-xo1`.
+4. Boot each XO with the card inserted.
+
+**Pass:** the screen prints `OLPC Modern: XO-4 (ARM)` on the XO-4 and
+`OLPC Modern: XO-1 (x86)` on the XO-1, and each kernel starts loading.
+The kernel is expected to panic shortly after, because there is no root
+filesystem and the stock kernels need their initrd. That's fine: M0 tests
+the boot script, not the kernels.
+
+**Fail modes to report:** `$=` unknown; file not found (send the bootpath
+output from step 1); the wrong branch taken on either machine.
+
+## Step 3 (optional): network boot
+
+The XO-4's firmware `boot-device` list includes `/usb/ethernet` and `/wlan`.
+If loading the kernel over HTTP from the build host works, every kernel
+test becomes "build, then power-cycle" with no card swapping. To try it at
+the `ok` prompt with the USB-Ethernet adapter plugged in:
+
+```
+ok boot http:\\<build-host-ip>\zImage-xo4
+```
+
+(This syntax is from memory and has not been tested. If it is wrong, record
+the error.)
