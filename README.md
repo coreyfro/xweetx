@@ -30,6 +30,6 @@ tools/                           recon + SSH helpers that run on stock XO OS
 scripts/mkdefconfig.sh                      # regenerate configs/*_defconfig
 scripts/check-parity.sh                     # board fragments = hardware only
 scripts/check-brconfig.sh ../buildroot      # no option silently dropped
-scripts/check-kconfig.sh ../linux x86 i386_defconfig board/common/linux-common.fragment board/xo1/linux.fragment
+scripts/check-kconfig.sh ../linux x86 allnoconfig board/xo1/linux-base.fragment board/common/linux-common.fragment board/xo1/linux.fragment
 scripts/check-kconfig.sh ../linux arm mmp2_defconfig board/common/linux-common.fragment board/xo4/linux.fragment
 ```

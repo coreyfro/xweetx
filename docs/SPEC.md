@@ -32,7 +32,7 @@ This document records decisions. Anything marked **OPEN** still needs a decision
 | Build system | **Buildroot 2026.02.3 LTS** + this BR2_EXTERNAL tree | No binary distro supports a no-SSE Geode (Alpine needs SSE2). Builds are deterministic and the logs are easy for an agent to read. |
 | libc | **musl** | RAM. Re-check the Python/GTK speed impact at M6 using the benchmarks. |
 | Init / devices | **BusyBox init + eudev** | Not mdev: NetworkManager and UPower need udev. |
-| Kernel | **6.18 LTS (6.18.60)** in production, **7.x tracked** in CI (WP-11) | See section 6. |
+| Kernel | **6.18 LTS (6.18.60)**; XO-1 built from allnoconfig + fragments (10 MB resident vs 23.6 MB from i386_defconfig); in production, **7.x tracked** in CI (WP-11) | See section 6. |
 | XO-4 boot | zImage **with appended DTB**, bootargs in the DTB, no initrd | The firmware's own device tree uses vendor bindings that mainline won't bind. |
 | XO-1 boot | bzImage, bootargs from `olpc.fth`, no initrd | Mainline supports the XO-1 directly. |
 | Root lookup | `root=PARTUUID=4f4c5043-0N` | Device numbering changes between kernels. |
