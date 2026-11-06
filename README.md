@@ -1,0 +1,35 @@
+# OLPC Modern
+
+A modern, performance-first Linux for the OLPC **XO-1** (i586 Geode) and **XO-4 Touch**
+(ARMv7 MMP3): mainline 6.18 LTS kernel, musl + BusyBox userspace built with Buildroot,
+Sugar 0.94 as the main interface, E16 as an alternative, and an NX thin client for
+Raspberry Pi 5 robots. One SD card boots both machines.
+
+* `docs/SPEC.md`: architecture decisions, gaps, risks
+* `docs/WORKPACKAGES.md`: tasks and acceptance criteria for the build agent
+* `docs/M0-BOOT-TEST.md`: first hardware test (dual-boot script)
+
+## Layout
+
+```
+board/common/packages.fragment   SHARED software selection (both XOs)
+board/common/linux-common.fragment  shared kernel policy
+board/xo1/, board/xo4/           hardware-only differences (+ XO-4 device tree)
+board/common/rootfs-overlay/     zram, NetworkManager defaults
+board/common/genimage-sd.cfg     4-partition dual-arch SD layout
+boot/olpc.fth                    Open Firmware script: picks XO-1 or XO-4 path
+configs/                         GENERATED defconfigs (scripts/mkdefconfig.sh)
+patches/buildroot/               local Buildroot patches
+scripts/                         generators and checkers (see below)
+tools/                           recon + SSH helpers that run on stock XO OS
+```
+
+## Checks (run before every commit)
+
+```sh
+scripts/mkdefconfig.sh                      # regenerate configs/*_defconfig
+scripts/check-parity.sh                     # board fragments = hardware only
+scripts/check-brconfig.sh ../buildroot      # no option silently dropped
+scripts/check-kconfig.sh ../linux x86 i386_defconfig board/common/linux-common.fragment board/xo1/linux.fragment
+scripts/check-kconfig.sh ../linux arm mmp2_defconfig board/common/linux-common.fragment board/xo4/linux.fragment
+```

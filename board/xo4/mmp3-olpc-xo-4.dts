@@ -1,0 +1,282 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * OLPC XO-4 (CL4, "4C2" touch) -- DRAFT board file for mainline 6.18 / 7.x.
+ *
+ * Built on mainline mmp3.dtsi (Lubomir Rintel) with the board layout taken
+ * from the stock Open Firmware device tree (recon v1, FW Q7C07) and the
+ * mainline XO-1.75 board file as the pattern.
+ *
+ * Legend:  [OFW]    value copied from the stock firmware tree
+ *          [VERIFY] best guess, must be confirmed by recon v2 / testing
+ *          [LATER]  disabled until the SoC-level nodes or drivers exist
+ *
+ * Appended to zImage (CONFIG_ARM_APPENDED_DTB), so it REPLACES the
+ * firmware's tree: bootargs live here, not in olpc.fth.
+ */
+/dts-v1/;
+#include "mmp3.dtsi"
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/linux-event-codes.h>
+#include <dt-bindings/interrupt-controller/irq.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+
+/* MBR disk signature written by our genimage config ("OLPC") */
+#define XO_BOOTARGS "console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-03 rootwait mitigations=off fbcon=font:SUN12x22 loglevel=6"
+
+/ {
+	model = "OLPC XO-4";
+	compatible = "olpc,xo-4", "olpc,xo-cl4", "marvell,mmp3";
+
+	aliases {
+		serial2 = &uart3;
+		mmc0 = &mmc3;	/* internal eMMC   (OFW "int") */
+		mmc1 = &mmc1;	/* external SD     (OFW "ext") -> mmcblk1 */
+		mmc2 = &mmc2;	/* Wi-Fi/BT SDIO */
+	};
+
+	chosen {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+		bootargs = XO_BOOTARGS;
+
+		/*
+		 * Firmware-initialised framebuffer, used until a real display
+		 * driver (armada DRM + DCON) exists.  1200x900 RGB565 [OFW panel
+		 * node].  Address [VERIFY]: recon v2 "smem_start".
+		 */
+		framebuffer@7f800000 {
+			compatible = "simple-framebuffer";
+			reg = <0x7f800000 (1200 * 900 * 2)>;
+			width = <1200>;
+			height = <900>;
+			stride = <(1200 * 2)>;
+			format = "r5g6b5";
+			clocks = <&soc_clocks MMP2_CLK_DISP0_LCDC>,
+				 <&soc_clocks MMP2_CLK_DISP0>;
+		};
+	};
+
+	memory@0 {
+		device_type = "memory";
+		/*
+		 * [OFW] linux,usable-memory = 0x7f800000.  The top 8 MB holds
+		 * the firmware framebuffer and must not be used as RAM.
+		 */
+		reg = <0x00000000 0x7f800000>;
+	};
+
+	/* [VERIFY] XO-1.75 values; recon v2 debugfs/gpio will show the XO-4 lines */
+	gpio-keys {
+		compatible = "gpio-keys";
+
+		lid {
+			label = "Lid";
+			gpios = <&gpio 129 GPIO_ACTIVE_LOW>;
+			linux,input-type = <EV_SW>;
+			linux,code = <SW_LID>;
+			wakeup-source;
+		};
+
+		tablet_mode {
+			label = "E-Book Mode";
+			gpios = <&gpio 128 GPIO_ACTIVE_LOW>;
+			linux,input-type = <EV_SW>;
+			linux,code = <SW_TABLET_MODE>;
+			wakeup-source;
+		};
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		storage-led {
+			gpios = <&gpio 10 GPIO_ACTIVE_HIGH>;	/* [OFW] */
+			linux,default-trigger = "disk-activity";
+		};
+	};
+
+	battery {
+		compatible = "olpc,xo1.5-battery", "olpc,xo1-battery";
+	};
+
+	/* External SD slot power, [OFW] power-gpios = <115 active-low> */
+	sd_reg: regulator-sd {
+		compatible = "regulator-fixed";
+		regulator-name = "sd-power";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&gpio 115 GPIO_ACTIVE_LOW>;
+		startup-delay-us = <40000>;		/* [OFW] power-delay-ms 40 */
+	};
+
+	/* Wi-Fi power, [OFW] power-gpios = <34 active-high> (same as XO-1.75) */
+	wlan_reg: regulator-wlan {
+		compatible = "regulator-fixed";
+		regulator-name = "wlan";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		gpio = <&gpio 34 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		startup-delay-us = <50000>;		/* [OFW] power-delay-ms 50 */
+	};
+
+	/* Wi-Fi reset, [OFW] reset-gpios = <36 active-low> */
+	wlan_pwrseq: pwrseq-wlan {
+		compatible = "mmc-pwrseq-simple";
+		reset-gpios = <&gpio 36 GPIO_ACTIVE_LOW>;
+	};
+
+	/* DCON on a bit-banged I2C bus, [OFW] gpios = <sda 167, scl 168> */
+	i2c-dcon {
+		compatible = "i2c-gpio";
+		sda-gpios = <&gpio 167 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
+		scl-gpios = <&gpio 168 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		i2c-gpio,timeout-ms = <1000>;
+
+		/*
+		 * [LATER] no mainline DCON driver (removed in 6.13). Node kept
+		 * for our out-of-tree port.  [OFW] stat0 100, stat1 101, load 142,
+		 * irq [VERIFY: truncated in recon v1].
+		 */
+		dcon@d {
+			compatible = "olpc,xo1.75-dcon", "olpc,xo1-dcon";
+			reg = <0x0d>;
+			stat0-gpios = <&gpio 100 GPIO_ACTIVE_HIGH>;
+			stat1-gpios = <&gpio 101 GPIO_ACTIVE_HIGH>;
+			load-gpios = <&gpio 142 GPIO_ACTIVE_HIGH>;
+		};
+	};
+
+	soc {
+		axi@d4200000 {
+			/* Keyboard + touchpad via the security processor. [OFW] */
+			ap-sp@d4290000 {
+				#address-cells = <1>;
+				#size-cells = <0>;
+				compatible = "olpc,ap-sp";
+				reg = <0xd4290000 0x1000>;
+				interrupts = <GIC_SPI 40 IRQ_TYPE_LEVEL_HIGH>;
+				status = "okay";
+			};
+		};
+	};
+};
+
+&uart3 {
+	status = "okay";
+};
+
+&rtc {
+	status = "okay";
+};
+
+/* [VERIFY] which controller carries the external USB ports */
+&usb_otg_phy0 {
+	status = "okay";
+};
+
+&usb_otg0 {
+	status = "okay";
+};
+
+/* External SD card -- our boot medium. [OFW] d4280000 */
+&mmc1 {
+	status = "okay";
+	bus-width = <4>;
+	no-1-8-v;				/* [OFW] */
+	cd-gpios = <&gpio 31 GPIO_ACTIVE_LOW>;	/* [OFW] */
+	wp-inverted;				/* [OFW] */
+	vmmc-supply = <&sd_reg>;
+	mrvl,clk-delay-cycles = <15>;		/* [OFW] clk-delay-cycles */
+	max-frequency = <50000000>;
+};
+
+/* Wi-Fi/BT SD8787 on SDIO. [OFW] d4280800 */
+&mmc2 {
+	status = "okay";
+	bus-width = <4>;
+	no-1-8-v;
+	non-removable;
+	broken-cd;
+	wakeup-source;
+	keep-power-in-suspend;
+	vmmc-supply = <&wlan_reg>;
+	mmc-pwrseq = <&wlan_pwrseq>;
+	mrvl,clk-delay-cycles = <31>;		/* [OFW] */
+	max-frequency = <50000000>;
+};
+
+/* Internal eMMC (stock OLPC OS lives here -- we never write it). [OFW] d4281000 */
+&mmc3 {
+	status = "okay";
+	bus-width = <8>;
+	no-1-8-v;
+	non-removable;
+	broken-cd;
+	mrvl,clk-delay-cycles = <31>;
+	max-frequency = <50000000>;
+};
+
+/* RT5631 codec [OFW].  [LATER] mmp3.dtsi lacks SSPA/ADMA/audio-clock nodes */
+&twsi1 {
+	status = "okay";
+
+	audio-codec@1a {
+		compatible = "realtek,rt5631", "realtek,alc5631";
+		reg = <0x1a>;
+		status = "disabled";
+	};
+};
+
+&twsi2 {
+	status = "okay";
+
+	rtc@68 {
+		compatible = "dallas,ds1338";	/* [OFW] idt,idt1338 */
+		reg = <0x68>;
+	};
+};
+
+/* Neonode zForce IR touchscreen. [OFW] d4033000 @0x50 */
+&twsi4 {
+	status = "okay";
+
+	touchscreen@50 {
+		compatible = "neonode,zforce";
+		reg = <0x50>;
+		interrupt-parent = <&gpio>;
+		interrupts = <99 IRQ_TYPE_EDGE_FALLING>;	/* [OFW] dr-gpios 99 */
+		irq-gpios = <&gpio 99 GPIO_ACTIVE_LOW>;
+		reset-gpios = <&gpio 98 GPIO_ACTIVE_LOW>;	/* [OFW] */
+		/* [VERIFY] controller coordinate space: recon v2 EVIOCGABS */
+		touchscreen-size-x = <1200>;
+		touchscreen-size-y = <900>;
+	};
+};
+
+/* Accelerometer. [OFW] d4034000 @0x19 */
+&twsi6 {
+	status = "okay";
+
+	accelerometer@19 {
+		compatible = "st,lis3lv02d";
+		reg = <0x19>;
+	};
+};
+
+/* Embedded controller, SPI slave on SSP3. [OFW] d4037000, cmd 155 (= XO-1.75) */
+&ssp3 {
+	#address-cells = <0>;
+	spi-slave;
+	status = "okay";
+	ready-gpios = <&gpio 113 GPIO_ACTIVE_HIGH>;	/* [VERIFY] OFW "ack-gpios" 113 */
+
+	slave {
+		compatible = "olpc,xo1.75-ec";
+		spi-cpha;
+		cmd-gpios = <&gpio 155 GPIO_ACTIVE_HIGH>;
+	};
+};
