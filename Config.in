@@ -1,3 +1,7 @@
-# Legacy-stack recipes (GTK2, Python 2.7, PyGTK, GConf, Sugar 0.94, E16, nx-libs ...)
-# are added here as package/<name>/Config.in, one per work package.
+# OLPC Modern package recipes.  Legacy-stack recipes (GTK2, PyGTK, GConf,
+# Sugar 0.94, E16, nx-libs ...) are added here one per work package.
+menu "OLPC Modern"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/olpc-dcon/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2/Config.in.host"
+endmenu

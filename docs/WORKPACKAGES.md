@@ -87,6 +87,21 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   dbus-python (py2), gconf + python bindings, telepathy-glib/-python, avahi
   python bindings, then sugar-toolkit, sugar-artwork, sugar-datastore and sugar 0.94.
 * Each recipe is one commit with the build log tail.
+* **Step 1 done (recipe), build test pending:** `package/python2` is Buildroot 2021.02.12's Python 2.7.18
+  recipe, renamed (2026.02 still defines `BR2_PACKAGE_PYTHON` as a legacy marker) and changed so that:
+  * the build host's `python` is never pointed at Python 2 (Buildroot's host tools expect Python 3);
+  * no staging `python-config` symlink (Python 3 packages must not see Python 2);
+  * on the XO, `/usr/bin/python` points to python2, set at the finalize stage so it wins over python3;
+  * byte-compiling uses Python 2's own `compileall` (Buildroot's `pycompile.py` is Python 3-only).
+  * SSL stays off (Python 2.7 can't use OpenSSL 3). `hashlib` still works through the built-in
+    md5/sha modules, because `--disable-hashlib` only drops the OpenSSL backend.
+  * Sugar needs these on in the shared fragment: `BR2_PACKAGE_PYTHON2_ZLIB` (bundles are zip files),
+    `BR2_PACKAGE_PYTHON2_PYEXPAT`, `BR2_PACKAGE_PYTHON2_READLINE` (Pippy/Terminal).
+* **Still to write from scratch** (absent even in Buildroot 2021.02, which only had the Python 3 PyGObject):
+  PyGObject 2.28, PyGTK 2.24, gnome-python GConf bindings, dbus-python for py2, hippo-canvas,
+  python-wnck, and xapian Python 2 bindings.
+* Can be revived from 2021.02.12: `libgtk2` (2.24.33) and `gconf` (3.2.6). Current Buildroot
+  has their dependencies (dbus-glib, libxml2, intltool, pango, atk, gdk-pixbuf).
 * Accept: the Sugar home view comes up on both XOs. Report `ps` PSS of the sugar shell.
 
 ### WP-08: Wi-Fi bake-off + Pi 5 hotspot
