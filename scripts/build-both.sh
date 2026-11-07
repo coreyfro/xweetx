@@ -5,6 +5,12 @@ export BR2_DL_DIR=/home/user/src/dl
 mkdir -p $LOG $BR2_DL_DIR
 cd $BR
 for b in xo1 xo4; do
+  # resume-safe: a board that already succeeded keeps its images; its build/
+  # dir may have been cleaned, so re-running make would rebuild from scratch
+  if grep -q "OK $b\$" $LOG/progress.txt 2>/dev/null && [ -f output/$b/images/rootfs.ext2 ]; then
+    echo "$(date -u +%FT%TZ) SKIP $b (already built)" >> $LOG/progress.txt
+    continue
+  fi
   echo "$(date -u +%FT%TZ) START $b" >> $LOG/progress.txt
   make BR2_EXTERNAL=$EXT O=output/$b ${b}_defconfig > $LOG/$b-defconfig.log 2>&1
   if make O=output/$b > $LOG/$b-build.log 2>&1; then
