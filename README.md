@@ -33,3 +33,7 @@ scripts/check-brconfig.sh ../buildroot      # no option silently dropped
 scripts/check-kconfig.sh ../linux x86 allnoconfig board/xo1/linux-base.fragment board/common/linux-common.fragment board/xo1/linux.fragment
 scripts/check-kconfig.sh ../linux arm mmp2_defconfig board/common/linux-common.fragment board/xo4/linux.fragment
 ```
+
+## Licence
+
+GPL-2.0-or-later (see `COPYING`), the same licence as Sugar.
