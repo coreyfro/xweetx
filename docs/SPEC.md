@@ -71,6 +71,8 @@ The image ships partition 4 at 256 MB. After writing it to the card, grow it fro
 
 ## 5. Robot client over Wi-Fi
 
+* **Pairing (owner, 2026-11-07): one robot and one XO per kid.** Each robot's Pi runs its own hotspot;
+  each kid's xiox has a CoderBot bookmark (xoom mode by default).
 * **Pi 5 hotspot:** 2.4 GHz, a fixed channel (1, 6 or 11), WPA2-PSK with CCMP
   only, **PMF disabled**, no WPA3. The XO-1's firmware can't do WPA3 or PMF.
   The `nmcli` recipe is in the chat log; it will be copied into WP-08.

@@ -3,46 +3,58 @@
 One page to get the Strix Halo building OLPC Modern / XWEETX. Everything else is in
 `docs/WORKPACKAGES.md` (tasks and rules), `docs/SPEC.md` (decisions) and `docs/STATUS.md` (where things stand).
 
-## 1. One-time setup on the Strix Halo (about 10 minutes, mostly downloads)
+Layout used below (everything side by side under `~/Build/Personal/`):
 
-```sh
-sudo apt-get install -y build-essential git rsync cpio unzip bc file wget python3 flex bison \
-    libssl-dev libelf-dev lz4 device-tree-compiler qemu-system-x86 qemu-system-arm \
-    gcc-arm-linux-gnueabihf gcc-i686-linux-gnu python3-serial
-mkdir -p ~/olpc && cd ~/olpc
-git clone https://github.com/coreyfro/xweetx.git olpc-modern
-git clone --depth 1 --branch 2026.02.3 https://gitlab.com/buildroot.org/buildroot.git
-git -C buildroot apply ../olpc-modern/patches/buildroot/*.patch
-git clone --depth 1 --branch v6.18 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git linux-6.18
+```
+~/Build/Personal/xweetx       this repository
+~/Build/Personal/buildroot    Buildroot 2026.02.3 + our patch
+~/Build/Personal/linux-6.18   kernel source (config checks, QEMU test kernel)
+~/Build/Personal/build-logs   progress.txt and build logs (created by build-both.sh)
+~/Build/Personal/dl           Buildroot download cache (created by build-both.sh)
 ```
 
-(Package names are for Debian/Ubuntu; adjust for other distros.)
+## 1. One-time setup (about 10 minutes, mostly downloads)
+
+Packages (Debian/Ubuntu names; adjust for other distros):
+
+```sh
+sudo apt-get install -y build-essential git rsync cpio unzip bc file wget python3 flex bison libssl-dev libelf-dev lz4 device-tree-compiler qemu-system-x86 qemu-system-arm gcc-arm-linux-gnueabihf gcc-i686-linux-gnu python3-serial
+```
+
+Sources:
+
+```sh
+cd ~/Build/Personal && git clone https://github.com/coreyfro/xweetx.git
+cd ~/Build/Personal && git clone --depth 1 --branch 2026.02.3 https://gitlab.com/buildroot.org/buildroot.git
+cd ~/Build/Personal/buildroot && git apply ../xweetx/patches/buildroot/*.patch
+cd ~/Build/Personal && git clone --depth 1 --branch v6.18 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git linux-6.18
+```
 
 ## 2. Build both images and the SD card image
 
-`build-both.sh` uses fixed paths under `/home/user/src`. Either create those as symlinks, or edit the
-three variables at the top of the script (`BR`, `EXT`, `LOG`) to point at `~/olpc`.
-
 ```sh
-~/olpc/olpc-modern/scripts/build-both.sh       # XO-1, then XO-4, then the combined SD image
-tail -f /home/user/src/build-logs/progress.txt
+~/Build/Personal/xweetx/scripts/build-both.sh
 ```
 
-Expect roughly 1–2 hours on the Strix Halo for both. It resumes where it stopped if interrupted.
-The SD image lands in `buildroot/output/sdimage/olpc-modern-sd.img`.
+Follow progress with `tail -f ~/Build/Personal/build-logs/progress.txt`. It ends with `DONE`.
+It resumes where it stopped if interrupted, and skips a board whose images already exist.
+Output: `~/Build/Personal/buildroot/output/sdimage/olpc-modern-sd.img`.
 
 ## 3. Checks after every build
 
 ```sh
-cd ~/olpc/olpc-modern
-scripts/check-parity.sh
-scripts/check-brconfig.sh ../buildroot
-scripts/qemu-test-xo1.sh ../linux-6.18 ../buildroot/output/xo1/images/rootfs.ext2    # must print PASS
+cd ~/Build/Personal/xweetx && scripts/check-parity.sh && scripts/check-brconfig.sh ../buildroot
 ```
 
-## 4. Hardware (when the owner is back)
+```sh
+cd ~/Build/Personal/xweetx && scripts/qemu-test-xo1.sh ../linux-6.18 ../buildroot/output/xo1/images/rootfs.ext2
+```
 
-* SSH on the stock XOs: `tools/xo-enable-ssh.sh` (run from a USB stick as root).
+The QEMU test must print `PASS`.
+
+## 4. Hardware (when the owner is ready)
+
+* SSH on the stock XOs: `tools/xo-enable-ssh.sh` (from a USB stick, as root).
 * Recon: `tools/xo-recon.sh` as root on each XO; bring back the tarballs.
 * Serial (null-modem cable): `tools/xo_serial_broker.py --port /dev/ttyUSB0 --log-dir serial-logs`,
   then talk only through `tools/xo_serial_client.py`. Never open the tty directly.
@@ -51,22 +63,37 @@ scripts/qemu-test-xo1.sh ../linux-6.18 ../buildroot/output/xo1/images/rootfs.ext
 ## 5. Briefing to paste into Hermes
 
 ```
-You are the build agent for OLPC Modern (repo: github.com/coreyfro/xweetx, checked out at ~/olpc/olpc-modern).
-The architect (Claude) owns design; you execute work packages.
+You are the build agent for OLPC Modern / XWEETX: a modern Linux for the OLPC XO-1 (i586 Geode)
+and XO-4 (ARMv7 MMP3), built with Buildroot. The architect (Claude) owns design; you execute work
+packages and report evidence.
 
-Read first, in this order: docs/STATUS.md, docs/WORKPACKAGES.md (especially "Rules of engagement"), docs/SPEC.md.
+Workspace: ~/Build/Personal/
+  xweetx/      the repository (github.com/coreyfro/xweetx, branch main)
+  buildroot/   Buildroot 2026.02.3 with xweetx/patches/buildroot applied
+  linux-6.18/  kernel source for config checks and the QEMU test kernel
+
+Read first, in this order: xweetx/docs/STATUS.md, xweetx/docs/WORKPACKAGES.md (especially
+"Rules of engagement"), xweetx/docs/SPEC.md.
 
 Rules you must follow:
 - Never write to an XO's internal storage (XO-1 NAND, XO-4 eMMC) and never change firmware.
-  Talk to an XO's serial console only through tools/xo_serial_client.py (the broker enforces an allowlist).
-- Evidence, not claims: every report includes the exact commands, the last 50 lines of any failing
-  log, and artifact paths. "It works" without a log is "not done".
-- Edit board/*/*.fragment, never configs/*_defconfig; then run scripts/mkdefconfig.sh,
+  Talk to an XO's serial console only through xweetx/tools/xo_serial_client.py (the broker
+  enforces an allowlist).
+- Evidence, not claims: every report includes the exact commands run, the last 50 lines of any
+  failing log, and artifact paths. "It works" without a log counts as not done.
+- Edit board/*/*.fragment, never configs/*_defconfig. Then run scripts/mkdefconfig.sh,
   scripts/check-parity.sh and scripts/check-brconfig.sh ../buildroot.
-- After changing package options mid-build, `make <pkg>-dirclean` for every package whose options changed.
-- Stop and ask the architect before: device tree changes, kernel boot failures, anything touching
-  partitions, any change to the shared package set, and any design decision.
-- One work package at a time. Commit each step with a clear message; push to origin main.
+- After changing package options mid-build, run `make O=output/<board> <pkg>-dirclean` for every
+  package whose options changed, and for packages that depend on them.
+- Stop and ask the architect before: device tree changes, kernel boot failures, anything that
+  touches partitions, any change to the shared package set, and any design decision.
+- One work package at a time. Commit each step with a clear message and push to origin main.
 
-Start with: run scripts/build-both.sh, then scripts/qemu-test-xo1.sh, and report results in the format above.
+First tasks, in order:
+1. Run xweetx/scripts/build-both.sh (fresh build of XO-1, XO-4 and the SD image). Report the tail of
+   build-logs/progress.txt, the image sizes, and any failure with its log tail.
+2. Run xweetx/scripts/qemu-test-xo1.sh ../linux-6.18 ../buildroot/output/xo1/images/rootfs.ext2
+   and report its full output (it must print PASS; zram swap should now start, LABEL mounts should
+   only fail because QEMU has no SD card partitions, and iwd must not start).
+3. Stop and report. The architect assigns the next work package.
 ```
