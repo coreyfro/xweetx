@@ -7,7 +7,7 @@ Nothing right now. Decided on 2026-11-07 (recorded in SPEC sections 3 and 9):
 - **Sugar 0.96.3** is XWEETX v1 (instead of 0.94).
 - Two sessions, **XWEETX** (default at boot) and **Enlightenment**, switchable in use: "Reboot into XWEETX" in
   Enlightenment, "Switch to Desktop" in XWEETX, plus a "Start in" setting.
-- **WP-15 XWEETX Browser** (remote-rendered browser, absorbs the robot client).
+- **WP-15 xiox** (remote-rendered browser, absorbs the robot client).
 
 ## Done while you were away
 - **XO-1 image boot-tested in QEMU** (`scripts/qemu-test-xo1.sh`): real root filesystem, test-only kernel,
