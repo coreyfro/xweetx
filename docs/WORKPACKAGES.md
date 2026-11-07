@@ -11,6 +11,10 @@
    lines of any failing log, and the artifact paths. "It works" without a log
    counts as not done.
 4. **Change fragments, not generated files.** Edit `board/*/*.fragment`, then run
+   After changing package options mid-build, `make <pkg>-dirclean` every package whose options changed
+   (and its dependents), because Buildroot doesn't rebuild finished packages on option changes.
+   Example: adding util-linux `mount` enabled libmount, so GLib then failed with
+   `Dependency "mount" not found` until `util-linux-dirclean libglib2-dirclean`.
    `scripts/mkdefconfig.sh`, `scripts/check-parity.sh` and `scripts/check-brconfig.sh`.
 5. **Kernel option changes** must pass `scripts/check-kconfig.sh` on 6.18 (and on 7.x for WP-11).
 6. **Escalate to the architect:** device tree changes, kernel boot failures, anything
