@@ -9,7 +9,7 @@
 Decided on 2026-11-07 (SPEC sections 3, 9, 10, 11): Sugar 0.96.3 as XWEETX v1; XWEETX/Desktop sessions
 switched in use ("Switch to XWEETX"); **v0.1 = proof of concept, no app sharing** (collaboration in v0.2/0.3,
 required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secure** (SSH) and **open**
-(direct TCP) modes, chosen per host by the user; default secure, CoderBot preset default open.
+(direct TCP, **"xoom mode!"**) modes, chosen per bookmark; default secure, CoderBot preset defaults to xoom mode.
 
 ## Done while you were away
 - **XO-1 image boot-tested in QEMU** (`scripts/qemu-test-xo1.sh`): real root filesystem, test-only kernel,

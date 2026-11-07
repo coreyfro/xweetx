@@ -167,9 +167,10 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   state. Downloads can be saved to the Journal over the same tunnel.
 * **Presets:** CoderBot (the robot's Pi, CoderBot UI, kiosk on) is the first one.
 * **Transport modes (SPEC section 11):** *secure* = NX over SSH (chacha20-poly1305, forced-command key);
-  *open* = nxproxy → nxagent directly over TCP with the NX session cookie, no SSH.
-  **Per-host choice by the user; default secure, except the CoderBot preset (default open).**
-  Open mode shows a plain-language "not private" warning and an on-screen marker, and runs as an
+  *xoom mode!* (open) = nxproxy → nxagent directly over TCP with the NX session cookie, no SSH.
+  **Per-host choice by the user; default secure, except the CoderBot preset (default xoom mode).**
+  Xoom mode shows a plain-language "not private" warning with a per-bookmark "Default to xoom mode"
+  checkbox (pre-ticked for CoderBot) and an on-screen marker, and runs as an
   unprivileged account with no sudo on the host.
 * **Downloads (owner idea + architect adjustments, 2026-11-07):**
   * The DevTools protocol reports each download as it starts (`Browser.downloadWillBegin`: URL, filename).
