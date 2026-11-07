@@ -5,6 +5,7 @@ A modern, performance-first Linux for the OLPC **XO-1** (i586 Geode) and **XO-4 
 Sugar 0.94 as the main interface, E16 as an alternative, and an NX thin client for
 Raspberry Pi 5 robots. One SD card boots both machines.
 
+* `docs/HERMES-START.md`: **start here** to get the build agent running
 * `docs/SPEC.md`: architecture decisions, gaps, risks
 * `docs/WORKPACKAGES.md`: tasks and acceptance criteria for the build agent
 * `docs/M0-BOOT-TEST.md`: first hardware test (dual-boot script)

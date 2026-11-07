@@ -2,6 +2,9 @@
 
 *Updated by Claude while you were away (from 2026-11-07). Newest entries at the top of each section.*
 
+## When you're back
+* **Getting Hermes going:** `docs/HERMES-START.md` has setup commands, the build command and a ready-to-paste briefing.
+
 ## Needs you (none blocking)
 1. Robot program, whenever: one XO per robot or shared? Which Raspberry Pi OS release and CoderBot version?
 2. Optional: `/loop` with a standing instruction if you want work to continue while you're away.
