@@ -149,12 +149,33 @@ Two interfaces, switchable **while in use**, never at build time:
 | **XWEETX** (education, default) | Sugar 0.96.3 shell + activities | native XWEETX on EFL/Enlightenment (WP-14 gate) |
 | **Enlightenment** (desktop) | E16 | stock Enlightenment 0.25+ (WP-14 gate) |
 
-* **In Enlightenment:** a menu entry **"Reboot into XWEETX"**.
+* **In Enlightenment:** a menu entry **"Switch to XWEETX"**.
 * **In XWEETX:** a control-panel entry **"Switch to Desktop"** (Sugar 0.96: a "Switch desktop" section).
-* Either one writes the choice to `~/.config/xweetx/session` and restarts the X session. That's a
-  session restart (seconds), not a hardware reboot.
+* Either one writes the choice to `~/.config/xweetx/session` and swaps the interface: a session restart
+  (seconds), never a hardware reboot (owner, 2026-11-07).
 * **Boot default:** XWEETX. A setting in both interfaces ("Start in: XWEETX / Desktop") changes it, so a
   kid can't be stranded in the desktop by accident, but a teacher or owner can choose otherwise.
 * **Session launcher** (`/usr/bin/xweetx-session`, started by the display init script): reads the choice,
   starts that session, and falls back to the other if it fails to start within 30 seconds.
 * The xiox browser (WP-15) and the shared apps appear in both sessions.
+
+## 10. Releases (decided 2026-11-07)
+
+| Release | Scope |
+|---|---|
+| **v0.1, proof of concept** | Both XOs boot one SD card; base system; XWEETX v1 (Sugar 0.96.3) and the desktop with switching; Wi-Fi; DCON (backlight/mono); xiox v1 (one host, CoderBot preset). **No app sharing / collaboration.** |
+| **v0.2 or v0.3** | Collaboration (activity sharing between XOs), placed by which direction XWEETX takes (Sugar 0.96 core vs native EFL core). |
+| **v1** | Collaboration included; everything in v0.x hardened; measured performance targets met on both XOs. |
+
+## 11. Remote-display transport (decided 2026-11-07; owner deferred to architect)
+
+NX 3 (nx-libs) in two modes. xiox and the robot client use the same code:
+
+| Mode | Transport | Default for | Notes |
+|---|---|---|---|
+| **Secure** | NX tunnelled over SSH (dropbear client), cipher **chacha20-poly1305** (fastest software cipher without AES hardware), forced-command key | General hosts (school server, home machines) | Setup wizard, one-time password, key restricted to `xweetx-render` |
+| **Open** | `nxproxy` → `nxagent` **directly over TCP** (NX port, session-cookie auth only), **unencrypted, no SSH** | CoderBot preset on the Pi hotspot | Most performant: no SSH process, no per-packet crypto on the 433 MHz XO-1. Hackable on purpose ("kids hacking each other's robots is a better CS lesson", owner). |
+
+**Open-mode guard rail:** the renderer, Chromium and its DevTools port run as a dedicated
+**unprivileged `robot` account with no sudo** on the Pi. Kids can take over each other's robot browser
+sessions, but cannot damage the Pi's OS.
