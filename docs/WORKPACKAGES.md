@@ -175,8 +175,8 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   * **Local, relayed:** the host downloads, then streams to the XO over the SSH tunnel. This is the
     automatic fallback when the XO has no internet (Pi hotspot) or direct fails (IP-bound logins, signed URLs).
   * **Remote:** Chromium saves on the render host.
-  * **Video "save" (YouTube etc.):** yt-dlp runs on the render host with `--cookies-from-browser`
-    (it needs Python 3 and a JS runtime, too heavy for the XO). The result goes local via relay, or stays remote.
+  * **Scope:** ordinary file downloads only, the ones the page itself offers. No video ripping or
+    stream-grabbing tools are part of the OS (owner decision, 2026-11-07).
   * **Destinations:** the Journal in XWEETX (with source URL and title as metadata), `~/Downloads` on the desktop.
 * **v1 accept:** one host, one tab, wizard and CoderBot preset working from the XO-4 and the XO-1 to a Pi 5 or
   a Linux test host. Then multiple tabs, multiple hosts, Journal downloads.
