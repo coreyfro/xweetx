@@ -15,6 +15,17 @@
 2. Still open from before, no rush: always reboot into Sugar, or remember the last interface?
 
 ## Done while you were away
+- **XO-1 image boot-tested in QEMU** (`scripts/qemu-test-xo1.sh`): real root filesystem, test-only kernel,
+  SSE-less `pentium2` CPU, 256 MB. **Found and fixed 4 bugs that would have hit the real XO-1:**
+  1. **udev failed with ENOSYS:** the lean (allnoconfig) kernel dropped the 32-bit-time syscalls,
+     which musl still uses. Fixed with `CONFIG_COMPAT_32BIT_TIME=y` and verified in QEMU (0 errors).
+  2. **zram swap never started:** BusyBox `swapon` has no `-p`. The script now falls back.
+  3. **`/boot` and `/home` would not mount:** BusyBox `mount` can't resolve `LABEL=`. Now uses util-linux `mount`.
+  4. **iwd and NetworkManager both started** and would fight over the Wi-Fi. iwd is no longer started at boot.
+  * After fix 1: every service starts (udev, D-Bus, NetworkManager, Xorg, dropbear) with no illegal
+    instructions on an SSE-less CPU. Fixes 2-4 take effect at the next image build.
+  * Note: QEMU's `pentium` model lacks CMOV, which the real Geode LX has (kernel `X86_CMOV` includes
+    `MGEODE_LX`). Use `pentium2`, as the script does.
 - **XO-1 image built** (2026-11-07 15:24 UTC): `bzImage` 5.2 MB (6.18.60, lean config), `rootfs.ext4` 1.5 GB,
   Libertas Wi-Fi firmware, `olpc_dcon.ko`. Base system only, no Sugar yet. Not booted on hardware yet.
   - **No-SSE check passed:** all 236 ELF files were disassembled. The only SSE code is in libgcc's

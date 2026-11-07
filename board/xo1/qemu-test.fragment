@@ -1,0 +1,13 @@
+# TEST ONLY: boot the real XO-1 root filesystem under QEMU (-cpu pentium,+mmx).
+# Applied on top of board/xo1/linux-6.18.config by scripts/qemu-test-xo1.sh.
+# Never used for the real XO-1 kernel.
+# CONFIG_MGEODE_LX is not set
+CONFIG_M586MMX=y
+# CONFIG_PCI_GOOLPC is not set
+CONFIG_PCI_GOANY=y
+CONFIG_VIRTIO_MENU=y
+CONFIG_VIRTIO=y
+CONFIG_VIRTIO_PCI=y
+CONFIG_VIRTIO_BLK=y
+CONFIG_VIRTIO_NET=y
+CONFIG_HW_RANDOM_VIRTIO=y

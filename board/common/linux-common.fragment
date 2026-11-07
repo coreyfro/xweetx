@@ -8,6 +8,9 @@ CONFIG_PRINTK_TIME=y
 CONFIG_MAGIC_SYSRQ=y
 CONFIG_IKCONFIG=y
 CONFIG_IKCONFIG_PROC=y
+# musl on 32-bit still calls the old 32-bit-time syscalls when values fit;
+# allnoconfig drops them and udev then fails with ENOSYS (found in QEMU test)
+CONFIG_COMPAT_32BIT_TIME=y
 # memory: zram swap with lz4
 CONFIG_SWAP=y
 CONFIG_BLK_DEV=y
