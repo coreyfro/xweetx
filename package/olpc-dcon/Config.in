@@ -1,0 +1,7 @@
+config BR2_PACKAGE_OLPC_DCON
+	bool "olpc-dcon"
+	depends on BR2_LINUX_KERNEL
+	help
+	  OLPC DCON display controller driver, ported to Linux 6.18+
+	  (the staging driver was removed upstream in 6.13). Provides the
+	  dcon-bl backlight, monochrome (sunlight) mode and DCON sleep.

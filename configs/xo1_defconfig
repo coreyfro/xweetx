@@ -46,6 +46,9 @@ BR2_PACKAGE_UTIL_LINUX_ZRAMCTL=y
 BR2_PACKAGE_HTOP=y
 BR2_PACKAGE_DROPBEAR=y
 
+# ---- OLPC hardware support (both XOs have a DCON)
+BR2_PACKAGE_OLPC_DCON=y
+
 # ---- networking: NetworkManager front end (Sugar talks to it over D-Bus);
 #      wpa_supplicant AND iwd both shipped until the M4 bake-off picks one
 BR2_PACKAGE_DBUS=y
