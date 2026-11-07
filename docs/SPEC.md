@@ -157,4 +157,4 @@ Two interfaces, switchable **while in use**, never at build time:
   kid can't be stranded in the desktop by accident, but a teacher or owner can choose otherwise.
 * **Session launcher** (`/usr/bin/xweetx-session`, started by the display init script): reads the choice,
   starts that session, and falls back to the other if it fails to start within 30 seconds.
-* The XWEETX Browser (WP-15) and the shared apps appear in both sessions.
+* The xiox browser (WP-15) and the shared apps appear in both sessions.

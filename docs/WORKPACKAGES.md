@@ -152,7 +152,7 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
 * Check: Arabic and Devanagari labels shape correctly; one input method works in an Elementary entry.
 * Accept: a report with numbers. The architect decides whether to go ahead.
 
-### WP-15: XWEETX Browser (remote-rendered web browser; absorbs WP-09)
+### WP-15: xiox ("zee-ox", from kiosk): remote-rendered web browser; absorbs WP-09
 * **Idea (owner, 2026-11-07):** the browser frame (tabs, URL bar, bookmarks, host list) runs locally on the XO;
   only page rendering runs on a remote host, over legacy NX (nx-libs) inside SSH. Several render
   hosts can be saved as local bookmarks.
@@ -165,6 +165,19 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
 * **Local frame:** the DevTools protocol over the SSH tunnel drives navigation, tabs, titles and loading
   state. Downloads can be saved to the Journal over the same tunnel.
 * **Presets:** CoderBot (the robot's Pi, CoderBot UI, kiosk on) is the first one.
+* **Downloads (owner idea + architect adjustments, 2026-11-07):**
+  * The DevTools protocol reports each download as it starts (`Browser.downloadWillBegin`: URL, filename).
+    xiox cancels Chromium's remote save and offers **Remote / Local**.
+  * **Local, direct:** fetch that site's cookies from Chromium over the DevTools protocol
+    (`Network.getCookies` for the URL; never parse Chromium's encrypted cookie database). Write them
+    to a cookies.txt file in RAM (tmpfs), run curl with the same User-Agent and Referer, then delete the file.
+    **Never keep a full cookie jar on the XO** (a lost XO would carry every logged-in session).
+  * **Local, relayed:** the host downloads, then streams to the XO over the SSH tunnel. This is the
+    automatic fallback when the XO has no internet (Pi hotspot) or direct fails (IP-bound logins, signed URLs).
+  * **Remote:** Chromium saves on the render host.
+  * **Video "save" (YouTube etc.):** yt-dlp runs on the render host with `--cookies-from-browser`
+    (it needs Python 3 and a JS runtime, too heavy for the XO). The result goes local via relay, or stays remote.
+  * **Destinations:** the Journal in XWEETX (with source URL and title as metadata), `~/Downloads` on the desktop.
 * **v1 accept:** one host, one tab, wizard and CoderBot preset working from the XO-4 and the XO-1 to a Pi 5 or
   a Linux test host. Then multiple tabs, multiple hosts, Journal downloads.
 * **Start with:** the host-side launcher and install script, testable in a container against a local test host.
