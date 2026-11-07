@@ -15,6 +15,12 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 (direct TCP, **"xoom mode!"**) modes, chosen per bookmark; default secure, CoderBot preset defaults to xoom mode.
 
 ## Done while you were away
+- **XO-4 build fixes (babysitter, 2026-11-07):**
+  - GLib failed (`Dependency "mount" not found`): adding util-linux `mount` enabled libmount after util-linux had
+    already been built. Fixed with `util-linux-dirclean libglib2-dirclean`.
+  - Kernel device tree failed (`mmp3.dtsi: No such file or directory`): Buildroot copies a custom `.dts` to the
+    top-level `arch/arm/boot/dts/`, but MMP3 lives in `marvell/` since Linux 6.5. Now included as
+    `<arm/marvell/mmp3.dtsi>` (via the kernel's include-prefixes, so it works wherever the file is copied).
 - **XO-1 image boot-tested in QEMU** (`scripts/qemu-test-xo1.sh`): real root filesystem, test-only kernel,
   SSE-less `pentium2` CPU, 256 MB. **Found and fixed 4 bugs that would have hit the real XO-1:**
   1. **udev failed with ENOSYS:** the lean (allnoconfig) kernel dropped the 32-bit-time syscalls,
