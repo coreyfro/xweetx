@@ -6,6 +6,12 @@
 1. Still open from before, no rush: always reboot into Sugar, or remember the last interface?
 
 ## Done while you were away
+- **Raspberry Pi 5 side of the robot client** (`tools/pi5/`, untested, no Pi here):
+  - `setup-hotspot.sh`: XO-1-compatible hotspot (2.4 GHz, WPA2-CCMP, PMF off, power save off).
+  - `setup-x2go-kiosk.sh`: a `robot` account, X2Go server and a 1200x900 Chromium kiosk on the
+    CoderBot UI. Logins are key-only (`add-xo-key.sh`).
+  - All packages confirmed in Debian 12 and 13 (Raspberry Pi OS base). The same versions are the
+    targets for the XO side (WP-09): nx-libs 3.5.99.27, python-x2go 0.6.1.4, pyhoca-cli 0.6.1.3.
 - **WP-04 serial broker ready for the null-modem cable** (`tools/xo_serial_broker.py` + `xo_serial_client.py`):
   - At the firmware prompt every word is checked against an allowlist, so flashing, security and
     memory-poke words can't get through even inside an expression; the M0 test commands are allowed.
