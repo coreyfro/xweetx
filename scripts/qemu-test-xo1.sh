@@ -15,10 +15,16 @@ EXT=$(cd "$(dirname "$0")/.." && pwd)
 O=${QEMU_KDIR:-$EXT/output/qemu-xo1-kernel}
 LOG=$O/console.log
 mkdir -p "$O"
+# Compiler: Buildroot's own i586 toolchain if present (works on ARM64 build hosts such as a Pi 5),
+# else a distro i686 cross compiler.  Override with CROSS_COMPILE=...
+BRTC=$(dirname "$ROOTFS")/../host/bin/i586-buildroot-linux-musl-
+if [ -z "${CROSS_COMPILE:-}" ]; then
+    if [ -x "${BRTC}gcc" ]; then CROSS_COMPILE=$BRTC; else CROSS_COMPILE=i686-linux-gnu-; fi
+fi
 cp "$EXT/board/xo1/linux-6.18.config" "$O/.config"
 "$K/scripts/kconfig/merge_config.sh" -m -O "$O" "$O/.config" "$EXT/board/xo1/qemu-test.fragment" >/dev/null
-make -s -C "$K" O="$O" ARCH=x86 CROSS_COMPILE="${CROSS_COMPILE:-i686-linux-gnu-}" olddefconfig
-make -s -C "$K" O="$O" ARCH=x86 CROSS_COMPILE="${CROSS_COMPILE:-i686-linux-gnu-}" -j"$(nproc)" bzImage
+make -s -C "$K" O="$O" ARCH=x86 CROSS_COMPILE="$CROSS_COMPILE" olddefconfig
+make -s -C "$K" O="$O" ARCH=x86 CROSS_COMPILE="$CROSS_COMPILE" -j"$(nproc)" bzImage
 
 rm -f "$LOG"
 timeout "$SECS" qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 \
