@@ -1,6 +1,7 @@
 # Hermes: start here
 
-One page to get the Strix Halo building OLPC Modern / XWEETX. Everything else is in
+One page to get OLPC Modern / XWEETX building. **Machines:** builds run on the **Raspberry Pi 5**
+(build host); Hermes runs on the **Strix Halo** (LLM host) and drives the Pi over SSH. Everything else is in
 `docs/WORKPACKAGES.md` (tasks and rules), `docs/SPEC.md` (decisions) and `docs/STATUS.md` (where things stand).
 
 Layout used below (everything side by side under `~/Build/Personal/`):
@@ -13,12 +14,20 @@ Layout used below (everything side by side under `~/Build/Personal/`):
 ~/Build/Personal/dl           Buildroot download cache (created by build-both.sh)
 ```
 
-## 1. One-time setup (about 10 minutes, mostly downloads)
+## 0. Pi 5 build host requirements
+
+* 64-bit Raspberry Pi OS (`uname -m` prints `aarch64`).
+* Build on an **NVMe or USB SSD** (35–40 GB free), not the SD card.
+* Active cooling; 8 GB RAM (with 4 GB, add swap on the SSD).
+* Run builds inside `tmux`, so an SSH drop from the Strix Halo doesn't kill them.
+* Expect the first full build of both images to take most of a night.
+
+## 1. One-time setup on the Pi 5 (about 10 minutes, mostly downloads)
 
 Packages (Debian/Ubuntu names; adjust for other distros):
 
 ```sh
-sudo apt-get install -y build-essential git rsync cpio unzip bc file wget python3 flex bison libssl-dev libelf-dev lz4 device-tree-compiler qemu-system-x86 qemu-system-arm gcc-arm-linux-gnueabihf gcc-i686-linux-gnu python3-serial
+sudo apt-get install -y build-essential git rsync cpio unzip bc file wget python3 flex bison libssl-dev libelf-dev lz4 device-tree-compiler qemu-system-x86 qemu-system-arm python3-serial tmux
 ```
 
 Sources:
@@ -33,8 +42,10 @@ cd ~/Build/Personal && git clone --depth 1 --branch v6.18 https://git.kernel.org
 ## 2. Build both images and the SD card image
 
 ```sh
-~/Build/Personal/xweetx/scripts/build-both.sh
+tmux new -s xobuild ~/Build/Personal/xweetx/scripts/build-both.sh
 ```
+
+(Detach with Ctrl-b d; reattach with `tmux attach -t xobuild`.)
 
 Follow progress with `tail -f ~/Build/Personal/build-logs/progress.txt`. It ends with `DONE`.
 It resumes where it stopped if interrupted, and skips a board whose images already exist.
@@ -50,7 +61,7 @@ cd ~/Build/Personal/xweetx && scripts/check-parity.sh && scripts/check-brconfig.
 cd ~/Build/Personal/xweetx && scripts/qemu-test-xo1.sh ../linux-6.18 ../buildroot/output/xo1/images/rootfs.ext2
 ```
 
-The QEMU test must print `PASS`.
+The QEMU test must print `PASS`. On the Pi it builds its test kernel with Buildroot's own i586 compiler, so no distro cross compiler is needed.
 
 ## 4. Hardware (when the owner is ready)
 
@@ -67,7 +78,9 @@ You are the build agent for OLPC Modern / XWEETX: a modern Linux for the OLPC XO
 and XO-4 (ARMv7 MMP3), built with Buildroot. The architect (Claude) owns design; you execute work
 packages and report evidence.
 
-Workspace: ~/Build/Personal/
+Machines: you (Hermes) run on the Strix Halo; ALL builds run on the Raspberry Pi 5 build host over
+SSH, inside tmux (so builds survive SSH drops).
+Workspace on the Pi 5: ~/Build/Personal/
   xweetx/      the repository (github.com/coreyfro/xweetx, branch main)
   buildroot/   Buildroot 2026.02.3 with xweetx/patches/buildroot applied
   linux-6.18/  kernel source for config checks and the QEMU test kernel
