@@ -2,12 +2,14 @@
 
 *Updated by Claude while you were away (from 2026-11-07). Newest entries at the top of each section.*
 
-## Needs you
-Nothing right now. Decided on 2026-11-07 (recorded in SPEC sections 3 and 9):
-- **Sugar 0.96.3** is XWEETX v1 (instead of 0.94).
-- Two sessions, **XWEETX** (default at boot) and **Enlightenment**, switchable in use: "Reboot into XWEETX" in
-  Enlightenment, "Switch to Desktop" in XWEETX, plus a "Start in" setting.
-- **WP-15 xiox** (remote-rendered browser, absorbs the robot client).
+## Needs you (none blocking)
+1. Robot program, whenever: one XO per robot or shared? Which Raspberry Pi OS release and CoderBot version?
+2. Optional: `/loop` with a standing instruction if you want work to continue while you're away.
+
+Decided on 2026-11-07 (SPEC sections 3, 9, 10, 11): Sugar 0.96.3 as XWEETX v1; XWEETX/Desktop sessions
+switched in use ("Switch to XWEETX"); **v0.1 = proof of concept, no app sharing** (collaboration in v0.2/0.3,
+required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secure** (SSH) and **open**
+(direct TCP, CoderBot) modes.
 
 ## Done while you were away
 - **XO-1 image boot-tested in QEMU** (`scripts/qemu-test-xo1.sh`): real root filesystem, test-only kernel,

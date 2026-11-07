@@ -114,7 +114,7 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
 * Do: `nx-libs` (nxproxy only) + pyhoca-cli or a shell launcher, plus a Sugar activity "Robot".
 * Accept: Blockly drag-and-drop from a Pi 5 Chromium kiosk is usable on both XOs over the hotspot.
 
-### WP-10: sessions + switching (SPEC section 9)
+### WP-10: sessions + switching (SPEC section 9): "Switch to XWEETX" / "Switch to Desktop"
 * Do: E16 recipe and an XO keymap, plus a Sugar control-panel "Switch desktop"
   section and a "Back to Sugar" menu entry.
 * Accept: a round trip Sugar → E16 → Sugar on both XOs with no reboot.
@@ -126,6 +126,7 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   boot-time, memory and benchmark differences against 6.18 on real hardware.
 
 ### WP-12: activity interface spec + conformance tests (the XWEETX spec)
+* Collaboration (Telepathy) interfaces: documented, but **not implemented until v0.2/v0.3** (SPEC section 10).
 * Do: write `docs/ACTIVITY-INTERFACE.md` from the Sugar 0.94 and 0.12x toolkit sources.
   Cover the D-Bus services (Shell, Activity, DataStore, Journal object chooser), the X11 window
   properties (`_SUGAR_ACTIVITY_ID`, `_SUGAR_BUNDLE_ID`), the bundle format (`activity.info`,
@@ -165,6 +166,9 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
 * **Local frame:** the DevTools protocol over the SSH tunnel drives navigation, tabs, titles and loading
   state. Downloads can be saved to the Journal over the same tunnel.
 * **Presets:** CoderBot (the robot's Pi, CoderBot UI, kiosk on) is the first one.
+* **Transport modes (SPEC section 11):** *secure* = NX over SSH (chacha20-poly1305, forced-command key);
+  *open* = nxproxy → nxagent directly over TCP with the NX session cookie, no SSH, for the CoderBot preset.
+  Open mode runs as an unprivileged `robot` account with no sudo.
 * **Downloads (owner idea + architect adjustments, 2026-11-07):**
   * The DevTools protocol reports each download as it starts (`Browser.downloadWillBegin`: URL, filename).
     xiox cancels Chromium's remote save and offers **Remote / Local**.
