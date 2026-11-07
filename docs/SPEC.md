@@ -42,12 +42,14 @@ This document records decisions. Anything marked **OPEN** still needs a decision
 | XO-4 lowmem | `VMSPLIT_2G` + HIGHMEM | Puts nearly all 2 GB in lowmem; HIGHMEM is being deprecated upstream. |
 | Network | NetworkManager + wpa_supplicant (iwd also shipped) | Sugar talks to NM over D-Bus. Power save off. The wpa_supplicant/iwd choice is made at M4. |
 | SSH | dropbear | Small. |
-| Graphics | Xorg; `geode` driver on the XO-1, `fbdev` on simpledrm on the XO-4 | Sugar 0.94 and E16 are X11-only. |
-| Interfaces | **Sugar 0.94** (default) + **E16**, switched from Sugar's control panel | E16 picked for the XO-1's budget. |
+| Graphics | Xorg; `geode` driver on the XO-1, `fbdev` on simpledrm on the XO-4 | Sugar 0.96 and E16 are X11-only. |
+| Interfaces | Two sessions: **XWEETX** (education, the default) and **Enlightenment** (desktop). See section 9. | Decided 2026-11-07. |
+| XWEETX v1 | **Sugar 0.96.3** (`sugar`/`sugar-toolkit` 0.96.3, `sugar-datastore` 0.96.0) plus activities | Same Python 2/GTK2 footprint as 0.94, but already speaks the NetworkManager 0.9+ API (0.94 targets the API removed in 2011). Decided 2026-11-07. |
+| Desktop | **E16** until WP-14 proves modern Enlightenment on the XO-1; then Enlightenment 0.25+ | XO-1 budget. |
 | Robot client | **nx-libs `nxproxy`** + pyhoca-cli or a shell launcher, Pi 5 runs x2goserver + Chromium kiosk | The browser runs on the Pi; the XO only displays it. |
 | Debug channels | USB null-modem (`console=ttyUSB0`), USB-Ethernet + SSH, netconsole, pstore | Nothing requires opening a laptop. |
 
-**OPEN:** after a reboot, always come back to Sugar or remember the last interface (recommendation: always Sugar).
+**Decided:** boot always starts XWEETX unless the boot default was changed in settings (section 9).
 
 | Licence | **GPL-2.0-or-later** for all project code | Same as Sugar, so Sugar code and artwork can be reused directly. EFL (BSD/LGPL) and Enlightenment (BSD) are GPL-compatible. No clean-room process needed. |
 | Long-term shell | **XWEETX ("Zweetz")**: *X11 Window Environment for Education on Traditional XOs* | A spec-first reimplementation of the Sugar experience on EFL + Enlightenment. Gated by the WP-14 prototype; see section 8. |
@@ -115,7 +117,7 @@ activity interface.
    |- profile "XWEETX":  home view, frame, Journal, control panel (E modules/gadgets)
    |- profile "Desktop": stock Enlightenment (would replace E16 if WP-14 passes)
    |- native activities: C or plain Lua 5.4 on EFL
-   `- legacy activities: Sugar 0.94 (Py2/GTK2) and 0.12x (Py3/GTK3) runtimes, unchanged
+   `- legacy activities: Sugar 0.96 (Py2/GTK2) and 0.12x (Py3/GTK3) runtimes, unchanged
  EFL: Evas canvas, Edje themes (Sugar look), Elementary widgets, Ecore_IMF input
       methods, HarfBuzz/FriBidi text, Eet storage
  X11 . base system (section 3)
@@ -134,6 +136,25 @@ read and reuse Sugar code wherever that's faster.
 * Modern Enlightenment always composites, in software on the XO-1. This is the main
   performance risk, and WP-14 measures it. Animations are off on the XO-1.
 
-**Gate:** Sugar 0.94 remains the shipping shell, and E16 the desktop, until WP-14 shows XWEETX
-beating 0.94 on the XO-1 (memory, startup time, responsiveness) with correct
+**Gate:** Sugar 0.96 remains the XWEETX v1 shell, and E16 the desktop, until WP-14 shows the native XWEETX
+beating 0.96 on the XO-1 (memory, startup time, responsiveness) with correct
 Arabic/Devanagari text and one working input method.
+
+## 9. Sessions and switching (decided 2026-11-07)
+
+Two interfaces, switchable **while in use**, never at build time:
+
+| Session | v1 | Later |
+|---|---|---|
+| **XWEETX** (education, default) | Sugar 0.96.3 shell + activities | native XWEETX on EFL/Enlightenment (WP-14 gate) |
+| **Enlightenment** (desktop) | E16 | stock Enlightenment 0.25+ (WP-14 gate) |
+
+* **In Enlightenment:** a menu entry **"Reboot into XWEETX"**.
+* **In XWEETX:** a control-panel entry **"Switch to Desktop"** (Sugar 0.96: a "Switch desktop" section).
+* Either one writes the choice to `~/.config/xweetx/session` and restarts the X session. That's a
+  session restart (seconds), not a hardware reboot.
+* **Boot default:** XWEETX. A setting in both interfaces ("Start in: XWEETX / Desktop") changes it, so a
+  kid can't be stranded in the desktop by accident, but a teacher or owner can choose otherwise.
+* **Session launcher** (`/usr/bin/xweetx-session`, started by the display init script): reads the choice,
+  starts that session, and falls back to the other if it fails to start within 30 seconds.
+* The XWEETX Browser (WP-15) and the shared apps appear in both sessions.

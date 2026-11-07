@@ -2,17 +2,12 @@
 
 *Updated by Claude while you were away (from 2026-11-07). Newest entries at the top of each section.*
 
-## Needs you (when you have a minute; none of it is urgent)
-1. **Proposal: build Sugar 0.96.3 instead of 0.94.** (Nothing is blocked while you decide.)
-   * 0.96 is still Python 2 + PyGTK/GTK2 (checked: no `gi.repository` imports; the same import mix as 0.94),
-     so the XO-1 footprint and all the legacy recipes are the same.
-   * But 0.96 already speaks the NetworkManager 0.9+ API, and its state constants are identical to
-     Sugar 0.122's, which runs on today's NetworkManager. **That removes the Wi-Fi backport** that
-     0.94 needs, because 0.94 targets NetworkManager 0.8's API, which was removed in 2011.
-   * Matching releases exist: `sugar v0.96.3`, `sugar-toolkit v0.96.3`, `sugar-datastore v0.96.0`.
-   * Same 0.94-era dependencies: gobject, gconf, hippo-canvas, telepathy.
-   * Recommendation: yes. Reply "0.96 ok" and I'll update the spec.
-2. Still open from before, no rush: always reboot into Sugar, or remember the last interface?
+## Needs you
+Nothing right now. Decided on 2026-11-07 (recorded in SPEC sections 3 and 9):
+- **Sugar 0.96.3** is XWEETX v1 (instead of 0.94).
+- Two sessions, **XWEETX** (default at boot) and **Enlightenment**, switchable in use: "Reboot into XWEETX" in
+  Enlightenment, "Switch to Desktop" in XWEETX, plus a "Start in" setting.
+- **WP-15 XWEETX Browser** (remote-rendered browser, absorbs the robot client).
 
 ## Done while you were away
 - **XO-1 image boot-tested in QEMU** (`scripts/qemu-test-xo1.sh`): real root filesystem, test-only kernel,

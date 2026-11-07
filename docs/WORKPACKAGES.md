@@ -110,11 +110,11 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
 * Accept: a table per XO and backend: connect time, RSS, 30-minute stability with
   `ping` (loss %, max latency), and reconnect after an AP reboot.
 
-### WP-09: robot client
+### WP-09: robot client (absorbed into WP-15; kept as its first preset)
 * Do: `nx-libs` (nxproxy only) + pyhoca-cli or a shell launcher, plus a Sugar activity "Robot".
 * Accept: Blockly drag-and-drop from a Pi 5 Chromium kiosk is usable on both XOs over the hotspot.
 
-### WP-10: E16 + switch-desktop
+### WP-10: sessions + switching (SPEC section 9)
 * Do: E16 recipe and an XO keymap, plus a Sugar control-panel "Switch desktop"
   section and a "Back to Sugar" menu entry.
 * Accept: a round trip Sugar → E16 → Sugar on both XOs with no reboot.
@@ -151,3 +151,20 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   frame time, and the cost of compositing a window move on the XO-1 (animations off).
 * Check: Arabic and Devanagari labels shape correctly; one input method works in an Elementary entry.
 * Accept: a report with numbers. The architect decides whether to go ahead.
+
+### WP-15: XWEETX Browser (remote-rendered web browser; absorbs WP-09)
+* **Idea (owner, 2026-11-07):** the browser frame (tabs, URL bar, bookmarks, host list) runs locally on the XO;
+  only page rendering runs on a remote host, over legacy NX (nx-libs) inside SSH. Several render
+  hosts can be saved as local bookmarks.
+* **Host side:** `xweetx-render` launcher (starts nxagent in rootless mode plus Chromium with no browser UI,
+  DevTools protocol on localhost only) and an install script (detects apt/dnf/pacman; installs nx-libs and
+  Chromium; creates a dedicated renderer account).
+* **Setup wizard on the XO:** host + admin user + one-time password → generate a key → log in once with
+  the password (never stored) → run the install script → install the XO key with a
+  forced command: `restrict,port-forwarding,command="xweetx-render"`, so the key can't open a shell.
+* **Local frame:** the DevTools protocol over the SSH tunnel drives navigation, tabs, titles and loading
+  state. Downloads can be saved to the Journal over the same tunnel.
+* **Presets:** CoderBot (the robot's Pi, CoderBot UI, kiosk on) is the first one.
+* **v1 accept:** one host, one tab, wizard and CoderBot preset working from the XO-4 and the XO-1 to a Pi 5 or
+  a Linux test host. Then multiple tabs, multiple hosts, Journal downloads.
+* **Start with:** the host-side launcher and install script, testable in a container against a local test host.
