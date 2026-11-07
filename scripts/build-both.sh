@@ -1,0 +1,20 @@
+#!/bin/sh
+# Sequential Buildroot builds: xo1 then xo4, then combined SD image.
+BR=/home/user/src/buildroot; EXT=/home/user/olpc-modern; LOG=/home/user/src/build-logs
+export BR2_DL_DIR=/home/user/src/dl
+mkdir -p $LOG $BR2_DL_DIR
+cd $BR
+for b in xo1 xo4; do
+  echo "$(date -u +%FT%TZ) START $b" >> $LOG/progress.txt
+  make BR2_EXTERNAL=$EXT O=output/$b ${b}_defconfig > $LOG/$b-defconfig.log 2>&1
+  if make O=output/$b > $LOG/$b-build.log 2>&1; then
+    echo "$(date -u +%FT%TZ) OK $b" >> $LOG/progress.txt
+  else
+    echo "$(date -u +%FT%TZ) FAIL $b" >> $LOG/progress.txt
+  fi
+done
+if grep -q "OK xo1" $LOG/progress.txt && grep -q "OK xo4" $LOG/progress.txt; then
+  if $EXT/scripts/mk-sdimage.sh $BR > $LOG/sdimage.log 2>&1; then echo "$(date -u +%FT%TZ) OK sdimage" >> $LOG/progress.txt
+  else echo "$(date -u +%FT%TZ) FAIL sdimage" >> $LOG/progress.txt; fi
+fi
+echo "$(date -u +%FT%TZ) DONE" >> $LOG/progress.txt
