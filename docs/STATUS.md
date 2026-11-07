@@ -6,7 +6,7 @@
 * **Getting Hermes going:** `docs/HERMES-START.md` has setup commands, the build command and a ready-to-paste briefing.
 
 ## Needs you (none blocking)
-1. Robot program, whenever: one XO per robot or shared? Which Raspberry Pi OS release and CoderBot version?
+1. Robot program, whenever: which Raspberry Pi OS release and CoderBot version? (Decided: **one robot and one XO per kid**.)
 2. Optional: `/loop` with a standing instruction if you want work to continue while you're away.
 
 Decided on 2026-11-07 (SPEC sections 3, 9, 10, 11): Sugar 0.96.3 as XWEETX v1; XWEETX/Desktop sessions

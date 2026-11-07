@@ -1,7 +1,14 @@
 #!/bin/sh
 # Sequential Buildroot builds: xo1 then xo4, then combined SD image.
-BR=/home/user/src/buildroot; EXT=/home/user/olpc-modern; LOG=/home/user/src/build-logs
-export BR2_DL_DIR=/home/user/src/dl
+# Paths default to siblings of this repository, e.g. with the repo at
+# ~/Build/Personal/xweetx:  ~/Build/Personal/{buildroot,build-logs,dl}.
+# Override with BR=..., LOG=..., BR2_DL_DIR=... in the environment.
+EXT=$(cd "$(dirname "$0")/.." && pwd)
+ROOT=$(dirname "$EXT")
+BR=${BR:-$ROOT/buildroot}
+LOG=${LOG:-$ROOT/build-logs}
+export BR2_DL_DIR=${BR2_DL_DIR:-$ROOT/dl}
+[ -d "$BR" ] || { echo "Buildroot not found at $BR (set BR=...)" >&2; exit 1; }
 mkdir -p $LOG $BR2_DL_DIR
 cd $BR
 for b in xo1 xo4; do
