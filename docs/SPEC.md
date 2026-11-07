@@ -49,6 +49,9 @@ This document records decisions. Anything marked **OPEN** still needs a decision
 
 **OPEN:** after a reboot, always come back to Sugar or remember the last interface (recommendation: always Sugar).
 
+| Licence | **GPL-2.0-or-later** for all project code | Same as Sugar, so Sugar code and artwork can be reused directly. EFL (BSD/LGPL) and Enlightenment (BSD) are GPL-compatible. No clean-room process needed. |
+| Long-term shell | **XWEETX ("Zweetz")**: *X11 Window Environment for Education on Traditional XOs* | A spec-first reimplementation of the Sugar experience on EFL + Enlightenment. Gated by the WP-14 prototype; see section 8. |
+
 ## 4. SD card layout (`board/common/genimage-sd.cfg`)
 
 MBR with disk signature `0x4f4c5043`.
@@ -100,3 +103,37 @@ Checked against real kernel source with `scripts/check-kconfig.sh`:
 | Cameras (CaFe on XO-1, SIV120D on XO-4) | no camera | deferred; SIV120D has no mainline driver |
 | Suspend on the XO-4 | battery life below OLPC stock | measured at M5 |
 | Earliest XO-4 boot is blind (no internal serial) | debugging | small DTS steps, pstore, on-screen console |
+
+## 8. Long-term direction: XWEETX ("Zweetz")
+
+*X11 Window Environment for Education on Traditional XOs.* Sugar's design rebuilt from its
+spec on EFL + Enlightenment, with all existing activities kept working through the
+activity interface.
+
+```
+ Enlightenment (window manager + compositor)
+   |- profile "XWEETX":  home view, frame, Journal, control panel (E modules/gadgets)
+   |- profile "Desktop": stock Enlightenment (would replace E16 if WP-14 passes)
+   |- native activities: C or plain Lua 5.4 on EFL
+   `- legacy activities: Sugar 0.94 (Py2/GTK2) and 0.12x (Py3/GTK3) runtimes, unchanged
+ EFL: Evas canvas, Edje themes (Sugar look), Elementary widgets, Ecore_IMF input
+      methods, HarfBuzz/FriBidi text, Eet storage
+ X11 . base system (section 3)
+```
+
+**Method:** spec first, not port. The spec is the activity interface (WP-12), the Sugar
+Human Interface Guidelines and the Journal format. Because the project is GPL, we may
+read and reuse Sugar code wherever that's faster.
+
+**Known constraints (checked against Buildroot 2026.02.3):**
+* Buildroot packages EFL 1.28.1 and Enlightenment 0.25.4, but its EFL recipe hard-requires
+  **LuaJIT, which needs SSE2 on 32-bit x86 and so cannot run on the Geode**. We override the
+  recipe and build EFL with plain Lua (an upstream option). Native activities use Lua 5.4, not LuaJIT.
+* EFL's SVG loader pulls in librsvg, which needs Rust. Plan: pre-render the recoloured Sugar
+  icons to a cache at first boot. Check whether EFL's built-in vector engine avoids librsvg.
+* Modern Enlightenment always composites, in software on the XO-1. This is the main
+  performance risk, and WP-14 measures it. Animations are off on the XO-1.
+
+**Gate:** Sugar 0.94 remains the shipping shell, and E16 the desktop, until WP-14 shows XWEETX
+beating 0.94 on the XO-1 (memory, startup time, responsiveness) with correct
+Arabic/Devanagari text and one working input method.

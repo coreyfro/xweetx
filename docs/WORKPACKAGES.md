@@ -109,3 +109,30 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   from 6.18 for the XO-1.
 * Accept: weekly report: does it build, does `check-kconfig.sh` pass, and the
   boot-time, memory and benchmark differences against 6.18 on real hardware.
+
+### WP-12: activity interface spec + conformance tests (the XWEETX spec)
+* Do: write `docs/ACTIVITY-INTERFACE.md` from the Sugar 0.94 and 0.12x toolkit sources.
+  Cover the D-Bus services (Shell, Activity, DataStore, Journal object chooser), the X11 window
+  properties (`_SUGAR_ACTIVITY_ID`, `_SUGAR_BUNDLE_ID`), the bundle format (`activity.info`,
+  `.xo`), the `~/.sugar` layout and the datastore on-disk format.
+* Then: a conformance suite (Python or shell + `dbus-send`) that exercises each D-Bus
+  call and launches about 10 reference activities (Write, Paint, Calculate, Turtle Art, Terminal,
+  Read, Memorize, Maze, Etoys, Chat). Each one is saved to the Journal and resumed.
+* Accept: the suite passes against stock Sugar on the stock OLPC OS, which proves the
+  suite itself is correct, and then against our Sugar 0.94 build.
+
+### WP-13: activity runtimes + zygote launcher
+* Do: package the legacy runtime (Py2/GTK2/sugar-toolkit 0.94) and the modern runtime
+  (Py3/GTK3/sugar-toolkit-gtk3) as self-contained, side-by-side runtimes.
+  Add a zygote per runtime: one preloaded interpreter plus toolkit, forked for each activity launch.
+* Accept: WP-12 passes with both runtimes. Activity launch time and memory with and without
+  the zygote are measured on the XO-1 and the XO-4.
+
+### WP-14: XWEETX prototype (gated: starts after M6)
+* Do: build Enlightenment 0.25 + EFL 1.28 with plain Lua (not LuaJIT) for both XOs.
+  Then make a minimal XWEETX profile: home view ring of activity icons, frame,
+  Journal list from the real datastore, and launching a legacy activity through the WP-12 interface.
+* Measure on both XOs against Sugar 0.94: idle PSS, shell startup time, home view
+  frame time, and the cost of compositing a window move on the XO-1 (animations off).
+* Check: Arabic and Devanagari labels shape correctly; one input method works in an Elementary entry.
+* Accept: a report with numbers. The architect decides whether to go ahead.
