@@ -3,11 +3,18 @@
 *Updated by Claude while you were away (from 2026-11-07). Newest entries at the top of each section.*
 
 ## Needs you (when you have a minute; none of it is urgent)
-1. **Create an empty GitHub repo and send me `owner/repo`.** This project exists only inside the cloud
-   container, which can be reclaimed while the session is idle. Nothing is safe until it's pushed.
-2. Still open from before, no rush: always reboot into Sugar, or remember the last interface?
+1. Still open from before, no rush: always reboot into Sugar, or remember the last interface?
 
 ## Done while you were away
+- **Project pushed to GitHub:** https://github.com/coreyfro/xweetx (branch `main`). Every commit from
+  now on gets pushed there.
+- **WP-05 DCON driver ported to 6.18** (`package/olpc-dcon/`), for both XOs:
+  - backlight `dcon-bl` (0-15, 0 = off), `monochrome` sunlight mode, DCON `sleep` via the EC;
+  - same sysfs paths as the old driver (`/sys/devices/platform/dcon/...`), so OLPC tools keep working;
+  - `freeze` is experimental and off by default (`enable_freeze=1`);
+  - compiles cleanly for both XOs with extra warnings on, and every kernel symbol it uses
+    is exported by 6.18. **Not tried on hardware yet.**
+  - Added to the shared package list.
 - **WP-12 activity interface spec v0.1** (`docs/ACTIVITY-INTERFACE.md`), extracted from the
   Sugar 0.94 and 0.122 sources. Findings:
   - 0.122 is a strict superset of 0.94, so one core can serve old and new activities.
@@ -20,10 +27,9 @@
 ## In progress
 - **Buildroot builds** (`scripts/build-both.sh`): XO-1, then XO-4, then the combined SD image.
   Progress log: `/home/user/src/build-logs/progress.txt`.
-  - A session worker restart killed the first run at 04:14 UTC. It was relaunched at 04:15 and
+  - Session worker restarts keep killing background jobs (3 so far). Each time I relaunch it, and it
     picks up where it stopped. I check on it periodically.
 
 ## Queued
-- WP-05 DCON driver port (compile-tested only, no hardware)
 - WP-04 serial broker with firmware allowlist (tested against a fake serial port)
 - WP-07 first legacy recipes (Python 2.7, GTK2)
