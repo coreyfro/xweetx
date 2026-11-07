@@ -173,9 +173,18 @@ NX 3 (nx-libs) in two modes. xiox and the robot client use the same code:
 
 | Mode | Transport | Default for | Notes |
 |---|---|---|---|
-| **Secure** | NX tunnelled over SSH (dropbear client), cipher **chacha20-poly1305** (fastest software cipher without AES hardware), forced-command key | General hosts (school server, home machines) | Setup wizard, one-time password, key restricted to `xweetx-render` |
-| **Open** | `nxproxy` → `nxagent` **directly over TCP** (NX port, session-cookie auth only), **unencrypted, no SSH** | CoderBot preset on the Pi hotspot | Most performant: no SSH process, no per-packet crypto on the 433 MHz XO-1. Hackable on purpose ("kids hacking each other's robots is a better CS lesson", owner). |
+| **Secure** | NX tunnelled over SSH (dropbear client), cipher **chacha20-poly1305** (fastest software cipher without AES hardware), forced-command key | **Every new host** | Setup wizard, one-time password, key restricted to `xweetx-render` |
+| **Open** | `nxproxy` → `nxagent` **directly over TCP** (NX port, session-cookie auth only), **unencrypted, no SSH** | Only the **CoderBot preset**; available for **any** host at the user's choice | Most performant: no SSH process, no per-packet crypto on the 433 MHz XO-1. Hackable on purpose ("kids hacking each other's robots is a better CS lesson", owner). |
 
-**Open-mode guard rail:** the renderer, Chromium and its DevTools port run as a dedicated
-**unprivileged `robot` account with no sudo** on the Pi. Kids can take over each other's robot browser
-sessions, but cannot damage the Pi's OS.
+**Choice per connection (owner, 2026-11-07):** each saved host has its own mode, chosen by the user.
+Default is **secure** for everything except the CoderBot preset, because the audience is not
+necessarily technical.
+
+**Open-mode guard rails (any host):**
+* **Plain-language warning** when open mode is chosen, and a visible marker on open connections:
+  "Not private: anyone on this network can see and control this session. Fine for robots and
+  classroom play; don't use it for accounts or personal things."
+* The renderer, Chromium and its DevTools port run as a dedicated **unprivileged account with no sudo**
+  on the host (`robot` on the Pi, `xweetx-render` elsewhere). Others can take over the browser session,
+  but can't damage the host's OS.
+* The install script opens the NX port only when open mode is chosen for that host, and says so.
