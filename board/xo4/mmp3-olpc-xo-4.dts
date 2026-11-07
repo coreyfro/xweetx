@@ -14,7 +14,7 @@
  * firmware's tree: bootargs live here, not in olpc.fth.
  */
 /dts-v1/;
-#include "mmp3.dtsi"
+#include <arm/marvell/mmp3.dtsi>	/* via scripts/dtc/include-prefixes: works wherever the .dts is copied */
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/input/linux-event-codes.h>
 #include <dt-bindings/interrupt-controller/irq.h>
