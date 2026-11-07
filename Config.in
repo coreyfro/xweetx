@@ -4,4 +4,6 @@ menu "OLPC Modern"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/olpc-dcon/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2/Config.in.host"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libgtk2/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/gconf-legacy/Config.in"
 endmenu
