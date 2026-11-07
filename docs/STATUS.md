@@ -6,6 +6,13 @@
 1. Still open from before, no rush: always reboot into Sugar, or remember the last interface?
 
 ## Done while you were away
+- **WP-04 serial broker ready for the null-modem cable** (`tools/xo_serial_broker.py` + `xo_serial_client.py`):
+  - At the firmware prompt every word is checked against an allowlist, so flashing, security and
+    memory-poke words can't get through even inside an expression; the M0 test commands are allowed.
+  - At a Linux shell it blocks writes to the internal eMMC/NAND and firmware updates (best effort).
+  - Timestamped log of everything, including refusals. Survives the cable being unplugged and replugged.
+  - 9 tests (policy + end-to-end on a fake serial port) pass, plus a daemon/socket end-to-end run.
+  - To start it tomorrow: `tools/xo_serial_broker.py --port /dev/ttyUSB0 --log-dir serial-logs`
 - **Project pushed to GitHub:** https://github.com/coreyfro/xweetx (branch `main`). Every commit from
   now on gets pushed there.
 - **WP-05 DCON driver ported to 6.18** (`package/olpc-dcon/`), for both XOs:
@@ -31,5 +38,4 @@
     picks up where it stopped. I check on it periodically.
 
 ## Queued
-- WP-04 serial broker with firmware allowlist (tested against a fake serial port)
 - WP-07 first legacy recipes (Python 2.7, GTK2)
