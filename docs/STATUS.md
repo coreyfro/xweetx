@@ -15,6 +15,13 @@
 2. Still open from before, no rush: always reboot into Sugar, or remember the last interface?
 
 ## Done while you were away
+- **XO-1 image built** (2026-11-07 15:24 UTC): `bzImage` 5.2 MB (6.18.60, lean config), `rootfs.ext4` 1.5 GB,
+  Libertas Wi-Fi firmware, `olpc_dcon.ko`. Base system only, no Sugar yet. Not booted on hardware yet.
+  - **No-SSE check passed:** all 236 ELF files were disassembled. The only SSE code is in libgcc's
+    `_Float16`/`bfloat16` helpers, and no binary on the image imports them. So nothing on the XO-1 image
+    should hit an illegal instruction on the SSE-less Geode.
+- **Python 2.7.18 (host) builds and runs** with GCC 13 (`hashlib` md5 and `zlib` OK). GTK2 2.24.33 and GConf 3.2.6
+  recipes revived and resolving in Buildroot 2026.02 (renamed or rewired around three 2026 legacy markers).
 - **Raspberry Pi 5 side of the robot client** (`tools/pi5/`, untested, no Pi here):
   - `setup-hotspot.sh`: XO-1-compatible hotspot (2.4 GHz, WPA2-CCMP, PMF off, power save off).
   - `setup-x2go-kiosk.sh`: a `robot` account, X2Go server and a 1200x900 Chromium kiosk on the
@@ -49,8 +56,12 @@
 ## In progress
 - **Buildroot builds** (`scripts/build-both.sh`): XO-1, then XO-4, then the combined SD image.
   Progress log: `/home/user/src/build-logs/progress.txt`.
-  - Session worker restarts keep killing background jobs (3 so far). Each time I relaunch it, and it
-    picks up where it stopped. I check on it periodically.
+  - XO-1 done; **XO-4 build started 15:24 UTC**.
+  - **Lesson: this cloud container pauses while the session is idle**, and worker restarts kill background
+    jobs (4 so far). The XO-1 build sat dead from about 05:00 to 15:21. Long builds belong on the Strix Halo
+    (Hermes), as planned. This container is for development and checks.
+  - Disk: one build is about 14 GB. `build-both.sh` now deletes each board's intermediate `build/` directory
+    after success, keeping `images/` and `host/`.
 
 ## Queued
 - WP-07 first legacy recipes (Python 2.7, GTK2)
