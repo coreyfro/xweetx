@@ -157,67 +157,7 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
 * Check: Arabic and Devanagari labels shape correctly; one input method works in an Elementary entry.
 * Accept: a report with numbers. The architect decides whether to go ahead.
 
-### WP-15: xiox ("zee-ox", from kiosk): remote-rendered web browser; absorbs WP-09
-* **Idea (owner, 2026-11-07):** the browser frame (tabs, URL bar, bookmarks, host list) runs locally on the XO;
-  only page rendering runs on a remote host, over legacy NX (nx-libs) inside SSH. Several render
-  hosts can be saved as local bookmarks.
-* **Host side:** `xweetx-render` launcher (starts nxagent in rootless mode plus Chromium with no browser UI,
-  DevTools protocol on localhost only) and an install script (detects apt/dnf/pacman; installs nx-libs and
-  Chromium; creates a dedicated renderer account).
-* **Setup wizard on the XO:** host + admin user + one-time password → generate a key → log in once with
-  the password (never stored) → run the install script → install the XO key with a
-  forced command: `restrict,port-forwarding,command="xweetx-render"`, so the key can't open a shell.
-* **Local frame:** the DevTools protocol over the SSH tunnel drives navigation, tabs, titles and loading
-  state. Downloads can be saved to the Journal over the same tunnel.
-* **Presets:** CoderBot (the robot's Pi, CoderBot UI, kiosk on) is the first one.
-* **Transport modes (SPEC section 11):** *secure* = NX over SSH (chacha20-poly1305, forced-command key);
-  *xoom mode!* (open) = nxproxy → nxagent directly over TCP with the NX session cookie, no SSH.
-  **Per-host choice by the user; default secure, except the CoderBot preset (default xoom mode).**
-  Xoom mode shows a plain-language "not private" warning with a per-bookmark "Default to xoom mode"
-  checkbox (pre-ticked for CoderBot) and an on-screen marker, and runs as an
-  unprivileged account with no sudo on the host.
-* **Downloads (owner idea + architect adjustments, 2026-11-07):**
-  * The DevTools protocol reports each download as it starts (`Browser.downloadWillBegin`: URL, filename).
-    xiox cancels Chromium's remote save and offers **Remote / Local**.
-  * **Local, direct:** fetch that site's cookies from Chromium over the DevTools protocol
-    (`Network.getCookies` for the URL; never parse Chromium's encrypted cookie database). Write them
-    to a cookies.txt file in RAM (tmpfs), run curl with the same User-Agent and Referer, then delete the file.
-    **Never keep a full cookie jar on the XO** (a lost XO would carry every logged-in session).
-  * **Local, relayed:** the host downloads, then streams to the XO over the SSH tunnel. This is the
-    automatic fallback when the XO has no internet (Pi hotspot) or direct fails (IP-bound logins, signed URLs).
-  * **Remote:** Chromium saves on the render host.
-  * **Scope:** ordinary file downloads only, the ones the page itself offers. No video ripping or
-    stream-grabbing tools are part of the OS (owner decision, 2026-11-07).
-  * **Destinations:** the Journal in XWEETX (with source URL and title as metadata), `~/Downloads` on the desktop.
-* **Render-host tuning (less work for the XO; architect, 2026-11-08).** Goal: fewer screen changes, fewer
-  bytes per change, cheaper decode on the XO.
-  1. *Stop needless changes:* DevTools `Emulation.setEmulatedMedia` prefers-reduced-motion=reduce; inject
-     `*{animation:none!important;transition:none!important;scroll-behavior:auto!important}` via
-     `Page.addScriptToEvaluateOnNewDocument`; `--disable-smooth-scrolling` + page-sized scroll jumps from xiox;
-     `--autoplay-policy=user-gesture-required`; GTK cursor blink off in the renderer account; ad/tracker blocking.
-  2. *Match the XO's pixel format:* nxagent `-depth 16`; Chromium window exactly the area under the xiox
-     toolbar, scale factor 1; `--disable-gpu`.
-  3. *Cheap-to-compress pixels:* fontconfig grayscale antialiasing, no subpixel (rgba=none) in the renderer
-     account; grayscale rendering (`Emulation.setEmulatedVisionDeficiency: achromatopsia`) when the XO's DCON
-     is in mono/sunlight mode; a "Reader view" button (DOM Distiller).
-  4. *Shape updates:* nxagent deferred updates; NX image cache sized per board (generous on XO-4, modest on XO-1);
-     XO-side nx-libs built against libjpeg-turbo (MMX on the Geode, NEON on the XO-4).
-  5. *Measure:* a fixed page set (text article, image gallery, CoderBot Blockly UI), each knob on/off;
-     record link bytes per second and XO CPU %. Expected order: motion-off > grayscale fonts/mode >
-     16-bit/exact-size > batching.
-* **Renderer distribution (owner idea + architect plan, 2026-11-08):** pre-built renderer packages per host
-  platform, installed by the setup wizard; git build as a fallback. Target matrix and rules: `renderer/PLATFORMS.md`.
-  * Our code is architecture-independent, so it ships as one package per format, depending on the distro's
-    Chromium and nxagent. We compile only nx-libs, and only where a distro lacks it.
-  * macOS / Windows / NAS: an OCI container image (amd64 + arm64). NX needs X11, so there is no native macOS path in v1.
-  * Wizard order: distro package -> Snap (Ubuntu, later) -> container -> git fallback with a static musl nxagent.
-    No Flatpak; Chromium is never built or linked statically. Signed releases; the XO pins renderer checksums;
-    a protocol-version check.
-  * **Decided (owner, 2026-11-08): a separate repository for the renderer AND the front ends**, so xiox can
-    branch out beyond XWEETX. Proposed name `coreyfro/xiox` (the owner creates it on GitHub). Layout: renderer/
-    (launcher, install, packaging, static nxagent), frontends/ (xweetx-sugar first; xweetx-efl and linux-gtk later),
-    protocol/ (versioned), PLATFORMS.md, docs/SPEC.md. GitHub Releases + ghcr.io; CI architecture matrix (Pi 5 for ARM).
-    xweetx keeps a pointer and pins an xiox release (version + checksums) in each image.
-* **v1 accept:** one host, one tab, wizard and CoderBot preset working from the XO-4 and the XO-1 to a Pi 5 or
-  a Linux test host. Then multiple tabs, multiple hosts, Journal downloads.
-* **Start with:** the host-side launcher and install script, testable in a container against a local test host.
+### WP-15: xiox, remote-rendered web browser (moved 2026-11-08)
+* Lives in **https://github.com/coreyfro/xiox**: renderer, front ends, protocol, spec and its work items.
+* Here, only the XO-image side: package the pinned xiox release's `xweetx-sugar` front end plus XO-side
+  nx-libs, and run xiox's v1 acceptance (one host, one tab, wizard, CoderBot preset) from both XOs.
