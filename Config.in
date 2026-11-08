@@ -1,9 +1,25 @@
-# OLPC Modern package recipes.  Legacy-stack recipes (GTK2, PyGTK, GConf,
-# Sugar 0.94, E16, nx-libs ...) are added here one per work package.
+# OLPC Modern package recipes (one directory per package).
 menu "OLPC Modern"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/olpc-dcon/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2/Config.in.host"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libgtk2/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/gconf-legacy/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libcroco-legacy/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/librsvg-legacy/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libwnck2/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2-pycairo/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2-pygobject/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2-pygtk/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2-dbus-python/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2-simplejson/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2-telepathy/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2-gnome-python/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2-gnome-python-desktop/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python2-xapian/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/hippo-canvas/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-artwork/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-toolkit/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-datastore/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar/Config.in"
 endmenu

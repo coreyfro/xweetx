@@ -1,0 +1,7 @@
+config BR2_PACKAGE_SUGAR_ARTWORK
+	bool "sugar-artwork"
+	depends on BR2_PACKAGE_XORG7
+	select BR2_PACKAGE_LIBGTK2
+	select BR2_PACKAGE_CAIRO
+	help
+	  Sugar 0.96.3 artwork: icons and the GTK2 theme (GTK3 theme disabled: needs Rust + GL in Buildroot).

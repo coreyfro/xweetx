@@ -108,7 +108,22 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   has their dependencies (dbus-glib, libxml2, intltool, pango, atk, gdk-pixbuf).
 * Accept: the Sugar home view comes up on both XOs. Report `ps` PSS of the sugar shell.
 
-### WP-08: Wi-Fi bake-off + Pi 5 hotspot
+* **Step 3 done (2026-11-08, architect): recipes for the whole Sugar 0.96.3 stack**, 20 packages that resolve in
+  Buildroot 2026.02.3 (`BR2_PACKAGE_SUGAR=y` pulls in everything; no legacy flags). Shared cross settings live in
+  `package/olpc-python2.mk`: XO-side Python headers forced into generated Makefiles (`OLPC_PY2_FIX_INCLUDES`),
+  `am_cv_python_*` site-packages, and GCC 14 leniency (`OLPC_LEGACY_CFLAGS`) for 2009-2012 C code.
+  Every tarball URL was fetched and its SHA-256 recorded.
+* **Step 4 (Hermes): first target build of the Sugar stack.**
+  * Do: on top of the current configs, `make O=output/xo1 sugar` then the same for xo4. Expect to iterate; fix one
+    package at a time, smallest change first, and report each fix with its log tail.
+  * Likely trouble spots (architect's guesses, in order): `pkg-config --variable=defsdir/codegendir` returning
+    paths without the staging prefix (pygtk, hippo-canvas, sugar-toolkit); `xapian-bindings` locating Python 2;
+    GCC 14 errors not covered by `OLPC_LEGACY_CFLAGS`; gnome-python's waf/autotools choice (use autotools).
+  * Accept: `sugar` builds for both boards; `scripts/check-elf.sh` passes; under qemu-user,
+    `python2 -c "import gtk, gobject, dbus, gconf, rsvg, wnck, hippo, xapian, sugar"` succeeds on both targets.
+  * Follow-up (architect): GConf schema registration at first boot (installed unregistered at build time).
+
+ Wi-Fi bake-off + Pi 5 hotspot
 * Do: wpa_supplicant vs iwd as NetworkManager backends, on both XOs, against a
   Pi 5 hotspot (2.4 GHz channel 6, WPA2-CCMP, PMF off).
 * Accept: a table per XO and backend: connect time, RSS, 30-minute stability with

@@ -1,0 +1,10 @@
+config BR2_PACKAGE_PYTHON2_GNOME_PYTHON_DESKTOP
+	bool "python2-gnome-python-desktop"
+	depends on BR2_PACKAGE_XORG7
+	select BR2_PACKAGE_PYTHON2
+	select BR2_PACKAGE_PYTHON2_PYGTK
+	select BR2_PACKAGE_PYTHON2_GNOME_PYTHON
+	select BR2_PACKAGE_LIBRSVG_LEGACY
+	select BR2_PACKAGE_LIBWNCK2
+	help
+	  gnome-python-desktop 2.32.0, only rsvg (Sugar icons) and wnck (shell window tracking).
