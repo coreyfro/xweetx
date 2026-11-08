@@ -17,6 +17,9 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **WP-12 part 2: Journal conformance suite** (`tools/conformance/`, 2026-11-08). 19 checks of the datastore D-Bus
+  interface, on-disk layout v6 included. **19/19 pass against a real Sugar 0.122 datastore** run in this container,
+  and it fails cleanly with no datastore (exit 1). The same file runs under Python 2 for our 0.96 build on the XOs.
 - **WP-07 step 3: recipes for the whole Sugar 0.96.3 stack (2026-11-08).** 20 packages, from PyCairo and PyGObject
   to the Sugar shell, resolve together in Buildroot 2026.02.3. Every source was downloaded and checksummed.
   Decisions recorded in SPEC section 3: C librsvg 2.40 instead of the Rust one (speed on the Geode; trusted
