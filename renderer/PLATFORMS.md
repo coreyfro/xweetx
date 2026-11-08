@@ -4,7 +4,19 @@ The render host runs the page renderer for xiox (WP-15): `xweetx-render` (launch
 (nx-libs) + Chromium. This file is the source of truth for supported platforms; the CI build matrix is
 generated from it. Requests for new platforms go to the pinned "Platform support" issue.
 
-Install order used by the XO's setup wizard: **native package -> container image -> build from git**.
+Install order used by the XO's setup wizard:
+**distro package -> Snap (Ubuntu, once published) -> container image -> git fallback with static nxagent**.
+
+## Distribution channels (2026-11-08)
+
+| Channel | Use | Status |
+|---|---|---|
+| Distro packages (.deb / .rpm / PKGBUILD / .apk) | Primary: lightest; Chromium gets the distro's security updates | planned |
+| Snap | Ubuntu (whose Chromium is already a snap); Snap Store builds amd64/arm64/armhf/riscv64/ppc64el. Needs store publishing and a confinement plan (nxagent listening for xoom mode; Chromium drawing into nxagent's display) | later |
+| OCI container image (amd64, arm64) | macOS, Windows, NAS, anything with Docker/Podman | planned |
+| Static nxagent (musl) per arch: x86_64, aarch64, armhf, riscv64 | Distros without nx-libs, and the git fallback (download instead of compile). Ships with XKB data and fonts | planned |
+| Flatpak | **Not used**: built for desktop apps, not an SSH-launched service; bundling Chromium in our own Flatpak is complex; Flathub only covers x86_64/aarch64, already covered by the container | rejected |
+| Static Chromium | **Impossible / not attempted**: Chromium is always the distro's or vendor's | n/a |
 
 | Platform | Architectures | Format | Chromium | nxagent | Status |
 |---|---|---|---|---|---|
