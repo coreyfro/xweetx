@@ -17,7 +17,9 @@ LOG=$O/console.log
 mkdir -p "$O"
 # Compiler: Buildroot's own i586 toolchain if present (works on ARM64 build hosts such as a Pi 5),
 # else a distro i686 cross compiler.  Override with CROSS_COMPILE=...
-BRTC=$(dirname "$ROOTFS")/../host/bin/i586-buildroot-linux-musl-
+# Absolute: the kernel's kconfig runs `command -v $(CC)` from the build dir
+# (O=...), where a relative path would not resolve.
+BRTC=$(cd "$(dirname "$ROOTFS")/.." && pwd)/host/bin/i586-buildroot-linux-musl-
 if [ -z "${CROSS_COMPILE:-}" ]; then
     if [ -x "${BRTC}gcc" ]; then CROSS_COMPILE=$BRTC; else CROSS_COMPILE=i686-linux-gnu-; fi
 fi
