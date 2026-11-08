@@ -205,6 +205,15 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   5. *Measure:* a fixed page set (text article, image gallery, CoderBot Blockly UI), each knob on/off;
      record link bytes per second and XO CPU %. Expected order: motion-off > grayscale fonts/mode >
      16-bit/exact-size > batching.
+* **Renderer distribution (owner idea + architect plan, 2026-11-08):** pre-built renderer packages per host
+  platform, installed by the setup wizard; git build as a fallback. Target matrix and rules: `renderer/PLATFORMS.md`.
+  * Our code is architecture-independent, so it ships as one package per format, depending on the distro's
+    Chromium and nxagent. We compile only nx-libs, and only where a distro lacks it.
+  * macOS / Windows / NAS: an OCI container image (amd64 + arm64). NX needs X11, so there is no native macOS path in v1.
+  * Wizard order: native package -> container -> git build. Signed releases; the XO pins renderer checksums;
+    a protocol-version check.
+  * Proposed home: a separate repository (`xiox-render`) with GitHub Releases + ghcr.io and a CI architecture
+    matrix (Pi 5 for ARM). Creating it and the pinned "Platform support" issue is the owner's call.
 * **v1 accept:** one host, one tab, wizard and CoderBot preset working from the XO-4 and the XO-1 to a Pi 5 or
   a Linux test host. Then multiple tabs, multiple hosts, Journal downloads.
 * **Start with:** the host-side launcher and install script, testable in a container against a local test host.
