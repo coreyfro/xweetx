@@ -14,6 +14,9 @@ switched in use ("Switch to XWEETX"); **v0.1 = proof of concept, no app sharing*
 required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secure** (SSH) and **open**
 (direct TCP, **"xoom mode!"**) modes, chosen per bookmark; default secure, CoderBot preset defaults to xoom mode.
 
+3. **Create an empty GitHub repo for xiox** (renderer + front ends; suggested `coreyfro/xiox`) and send me its
+   name; I'll move `renderer/` and the xiox spec there.
+4. Optional: OK to open a pinned "Platform support" issue in that repo? RISC-V/POWER: parked unless asked.
 ## Done while you were away
 - **XO-4 QEMU boot test: PASS** (`scripts/qemu-test-xo4.sh`, 2026-11-08): real XO-4 root filesystem on QEMU `virt`,
   Cortex-A15 (superset of the PJ4B: ARMv7, NEON, VFPv3), 2 GB, 2 cores. 9/9 services OK, no illegal instructions,

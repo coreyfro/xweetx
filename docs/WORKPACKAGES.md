@@ -213,8 +213,11 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   * Wizard order: distro package -> Snap (Ubuntu, later) -> container -> git fallback with a static musl nxagent.
     No Flatpak; Chromium is never built or linked statically. Signed releases; the XO pins renderer checksums;
     a protocol-version check.
-  * Proposed home: a separate repository (`xiox-render`) with GitHub Releases + ghcr.io and a CI architecture
-    matrix (Pi 5 for ARM). Creating it and the pinned "Platform support" issue is the owner's call.
+  * **Decided (owner, 2026-11-08): a separate repository for the renderer AND the front ends**, so xiox can
+    branch out beyond XWEETX. Proposed name `coreyfro/xiox` (the owner creates it on GitHub). Layout: renderer/
+    (launcher, install, packaging, static nxagent), frontends/ (xweetx-sugar first; xweetx-efl and linux-gtk later),
+    protocol/ (versioned), PLATFORMS.md, docs/SPEC.md. GitHub Releases + ghcr.io; CI architecture matrix (Pi 5 for ARM).
+    xweetx keeps a pointer and pins an xiox release (version + checksums) in each image.
 * **v1 accept:** one host, one tab, wizard and CoderBot preset working from the XO-4 and the XO-1 to a Pi 5 or
   a Linux test host. Then multiple tabs, multiple hosts, Journal downloads.
 * **Start with:** the host-side launcher and install script, testable in a container against a local test host.
