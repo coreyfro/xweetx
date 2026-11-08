@@ -1,0 +1,16 @@
+################################################################################
+#
+# python2-gnome-python-desktop
+#
+################################################################################
+
+PYTHON2_GNOME_PYTHON_DESKTOP_VERSION = 2.32.0
+PYTHON2_GNOME_PYTHON_DESKTOP_SITE = https://download.gnome.org/sources/gnome-python-desktop/2.32
+PYTHON2_GNOME_PYTHON_DESKTOP_SOURCE = gnome-python-desktop-2.32.0.tar.bz2
+PYTHON2_GNOME_PYTHON_DESKTOP_DEPENDENCIES = host-python2 python2 python2-pygtk python2-gnome-python librsvg-legacy libwnck2
+PYTHON2_GNOME_PYTHON_DESKTOP_CONF_ENV = $(OLPC_PY2_AUTOTOOLS_CONF_ENV)
+PYTHON2_GNOME_PYTHON_DESKTOP_CONF_ENV += CFLAGS="$(OLPC_LEGACY_CFLAGS)"
+PYTHON2_GNOME_PYTHON_DESKTOP_CONF_OPTS = --disable-allbindings --enable-rsvg --enable-wnck
+PYTHON2_GNOME_PYTHON_DESKTOP_POST_CONFIGURE_HOOKS += OLPC_PY2_FIX_INCLUDES
+
+$(eval $(autotools-package))

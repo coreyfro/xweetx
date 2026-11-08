@@ -1,0 +1,7 @@
+config BR2_PACKAGE_PYTHON2_PYGOBJECT
+	bool "python2-pygobject"
+	select BR2_PACKAGE_PYTHON2
+	select BR2_PACKAGE_LIBGLIB2
+	select BR2_PACKAGE_LIBFFI
+	help
+	  PyGObject 2.28.7 (static bindings) for Python 2: the base of PyGTK and Sugar 0.96.

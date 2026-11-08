@@ -54,6 +54,13 @@ This document records decisions. Anything marked **OPEN** still needs a decision
 | Licence | **GPL-2.0-or-later** for all project code | Same as Sugar, so Sugar code and artwork can be reused directly. EFL (BSD/LGPL) and Enlightenment (BSD) are GPL-compatible. No clean-room process needed. |
 | Long-term shell | **XWEETX ("Zweetz")**: *X11 Window Environment for Education on Traditional XOs* | A spec-first reimplementation of the Sugar experience on EFL + Enlightenment. Gated by the WP-14 prototype; see section 8. |
 
+### Decisions 2026-11-08 (architect, Sugar 0.96 stack)
+| Area | Decision | Why |
+|---|---|---|
+| SVG rendering | **C librsvg 2.40.21 + libcroco 0.6.13** (`librsvg-legacy`), not Buildroot's Rust librsvg | Sugar 0.96 draws every icon through `rsvg`. The C version is far lighter and faster on the Geode and needs no Rust for i586. **Risk:** unmaintained, with known bugs on malicious SVGs; acceptable because the icons come from trusted bundles on offline laptops. Reversible. It also removes the XO-1 EFL SVG blocker for XWEETX (section 8). |
+| GTK3 | **Not in the image for now** | Buildroot 2026's GTK3 requires Rust and EGL/GL; the XOs have no GL driver. Sugar 0.96 is GTK2. GTK3 activities (WP-13) need a GL-free GTK 3.24 recipe later. |
+| sugar-artwork | Patched: cursor theme, GTK3 theme and legacy icon-name aliases are optional | Their build tools (icon-slicer with host popt, icon-naming-utils with Perl XML::Simple) aren't in Buildroot. X default cursors are used; aliases can be generated later from the mapping data if old activities miss icons. |
+
 ## 4. SD card layout (`board/common/genimage-sd.cfg`)
 
 MBR with disk signature `0x4f4c5043`.

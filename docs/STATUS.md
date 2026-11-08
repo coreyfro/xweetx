@@ -17,6 +17,11 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **WP-07 step 3: recipes for the whole Sugar 0.96.3 stack (2026-11-08).** 20 packages, from PyCairo and PyGObject
+  to the Sugar shell, resolve together in Buildroot 2026.02.3. Every source was downloaded and checksummed.
+  Decisions recorded in SPEC section 3: C librsvg 2.40 instead of the Rust one (speed on the Geode; trusted
+  SVGs only), no GTK3 for now (Buildroot's needs Rust + GL), sugar-artwork patched so three missing build tools
+  are optional. **Next: Hermes builds it for real (WP-07 step 4).**
 - **xiox split finished (2026-11-08):** xiox lives in https://github.com/coreyfro/xiox. xweetx dropped
   `renderer/`, and SPEC section 11 and WP-15 are now pointers. They can be merged back into one project later.
 - **XO-4 QEMU boot test: PASS** (`scripts/qemu-test-xo4.sh`, 2026-11-08): real XO-4 root filesystem on QEMU `virt`,

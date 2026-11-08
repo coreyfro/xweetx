@@ -1,0 +1,10 @@
+config BR2_PACKAGE_HIPPO_CANVAS
+	bool "hippo-canvas"
+	depends on BR2_PACKAGE_XORG7
+	select BR2_PACKAGE_PYTHON2
+	select BR2_PACKAGE_LIBGTK2
+	select BR2_PACKAGE_LIBCROCO_LEGACY
+	select BR2_PACKAGE_LIBRSVG_LEGACY
+	select BR2_PACKAGE_PYTHON2_PYGTK
+	help
+	  hippo-canvas 0.3.0 canvas library + Python 2 bindings (used by the Sugar 0.96 shell).

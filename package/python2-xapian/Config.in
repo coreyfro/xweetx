@@ -1,0 +1,6 @@
+config BR2_PACKAGE_PYTHON2_XAPIAN
+	bool "python2-xapian"
+	select BR2_PACKAGE_PYTHON2
+	select BR2_PACKAGE_XAPIAN
+	help
+	  Xapian 1.4.30 Python 2 bindings (Journal index). Must match Buildroot's xapian-core version.
