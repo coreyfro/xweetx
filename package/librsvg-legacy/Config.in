@@ -1,0 +1,13 @@
+config BR2_PACKAGE_LIBRSVG_LEGACY
+	bool "librsvg-legacy"
+	depends on !BR2_PACKAGE_LIBRSVG
+	# conflicts with Buildroot's Rust librsvg (same library name)
+	select BR2_PACKAGE_LIBGLIB2
+	select BR2_PACKAGE_GDK_PIXBUF
+	select BR2_PACKAGE_CAIRO
+	select BR2_PACKAGE_PANGO
+	select BR2_PACKAGE_LIBXML2
+	select BR2_PACKAGE_LIBCROCO_LEGACY
+	help
+	  Last C version of librsvg (2.40.21): light and fast on the Geode, no Rust. Unmaintained;
+	  only trusted SVGs (Sugar icons, activity bundles) should be rendered with it.

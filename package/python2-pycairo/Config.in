@@ -1,0 +1,6 @@
+config BR2_PACKAGE_PYTHON2_PYCAIRO
+	bool "python2-pycairo"
+	select BR2_PACKAGE_PYTHON2
+	select BR2_PACKAGE_CAIRO
+	help
+	  PyCairo 1.18.2, the last release that supports Python 2.

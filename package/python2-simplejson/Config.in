@@ -1,0 +1,5 @@
+config BR2_PACKAGE_PYTHON2_SIMPLEJSON
+	bool "python2-simplejson"
+	select BR2_PACKAGE_PYTHON2
+	help
+	  simplejson 3.17.6 for Python 2 (Sugar 0.96 imports it). Pure Python build.

@@ -1,0 +1,7 @@
+config BR2_PACKAGE_PYTHON2_DBUS_PYTHON
+	bool "python2-dbus-python"
+	select BR2_PACKAGE_PYTHON2
+	select BR2_PACKAGE_DBUS
+	select BR2_PACKAGE_LIBGLIB2
+	help
+	  dbus-python 1.2.18, the last release that supports Python 2.

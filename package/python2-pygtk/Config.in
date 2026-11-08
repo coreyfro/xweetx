@@ -1,0 +1,9 @@
+config BR2_PACKAGE_PYTHON2_PYGTK
+	bool "python2-pygtk"
+	depends on BR2_PACKAGE_XORG7
+	select BR2_PACKAGE_PYTHON2
+	select BR2_PACKAGE_PYTHON2_PYGOBJECT
+	select BR2_PACKAGE_PYTHON2_PYCAIRO
+	select BR2_PACKAGE_LIBGTK2
+	help
+	  PyGTK 2.24.0 for Python 2 (GTK2 bindings used by Sugar 0.96 and its activities).

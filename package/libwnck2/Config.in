@@ -1,0 +1,6 @@
+config BR2_PACKAGE_LIBWNCK2
+	bool "libwnck2"
+	depends on BR2_PACKAGE_XORG7
+	select BR2_PACKAGE_LIBGTK2
+	help
+	  libwnck 2.30 (GTK2) window navigator library, used by the Sugar 0.96 shell via python-wnck.

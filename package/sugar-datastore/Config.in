@@ -1,0 +1,9 @@
+config BR2_PACKAGE_SUGAR_DATASTORE
+	bool "sugar-datastore"
+	depends on BR2_PACKAGE_XORG7
+	select BR2_PACKAGE_PYTHON2
+	select BR2_PACKAGE_SUGAR_TOOLKIT
+	select BR2_PACKAGE_PYTHON2_DBUS_PYTHON
+	select BR2_PACKAGE_PYTHON2_XAPIAN
+	help
+	  Sugar datastore 0.96.0: the Journal service (layout v6, Xapian index).

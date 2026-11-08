@@ -1,0 +1,5 @@
+config BR2_PACKAGE_PYTHON2_TELEPATHY
+	bool "python2-telepathy"
+	select BR2_PACKAGE_PYTHON2
+	help
+	  telepathy-python 0.15.19 (pure Python). Sugar 0.96 imports it; collaboration itself is v0.2+.
