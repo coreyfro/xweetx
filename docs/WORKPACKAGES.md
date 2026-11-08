@@ -189,6 +189,22 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   * **Scope:** ordinary file downloads only, the ones the page itself offers. No video ripping or
     stream-grabbing tools are part of the OS (owner decision, 2026-11-07).
   * **Destinations:** the Journal in XWEETX (with source URL and title as metadata), `~/Downloads` on the desktop.
+* **Render-host tuning (less work for the XO; architect, 2026-11-08).** Goal: fewer screen changes, fewer
+  bytes per change, cheaper decode on the XO.
+  1. *Stop needless changes:* DevTools `Emulation.setEmulatedMedia` prefers-reduced-motion=reduce; inject
+     `*{animation:none!important;transition:none!important;scroll-behavior:auto!important}` via
+     `Page.addScriptToEvaluateOnNewDocument`; `--disable-smooth-scrolling` + page-sized scroll jumps from xiox;
+     `--autoplay-policy=user-gesture-required`; GTK cursor blink off in the renderer account; ad/tracker blocking.
+  2. *Match the XO's pixel format:* nxagent `-depth 16`; Chromium window exactly the area under the xiox
+     toolbar, scale factor 1; `--disable-gpu`.
+  3. *Cheap-to-compress pixels:* fontconfig grayscale antialiasing, no subpixel (rgba=none) in the renderer
+     account; grayscale rendering (`Emulation.setEmulatedVisionDeficiency: achromatopsia`) when the XO's DCON
+     is in mono/sunlight mode; a "Reader view" button (DOM Distiller).
+  4. *Shape updates:* nxagent deferred updates; NX image cache sized per board (generous on XO-4, modest on XO-1);
+     XO-side nx-libs built against libjpeg-turbo (MMX on the Geode, NEON on the XO-4).
+  5. *Measure:* a fixed page set (text article, image gallery, CoderBot Blockly UI), each knob on/off;
+     record link bytes per second and XO CPU %. Expected order: motion-off > grayscale fonts/mode >
+     16-bit/exact-size > batching.
 * **v1 accept:** one host, one tab, wizard and CoderBot preset working from the XO-4 and the XO-1 to a Pi 5 or
   a Linux test host. Then multiple tabs, multiple hosts, Journal downloads.
 * **Start with:** the host-side launcher and install script, testable in a container against a local test host.
