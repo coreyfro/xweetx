@@ -17,6 +17,11 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **xiox render host works end to end (2026-11-08, in the xiox repo).** `xiox-render` launches nxagent + Chromium
+  sized to the page area and prints the session JSON. A test playing the front end connects nxproxy to a 16-bit
+  screen and **checks the page's pixels on the client side, through NX**: 3/3 pass. Lessons are recorded in
+  xiox `renderer/README.md`.
+- The Journal conformance suite also **compiles under Python 2.7.18**, so it runs as-is on our 0.96 build.
 - **WP-12 part 2: Journal conformance suite** (`tools/conformance/`, 2026-11-08). 19 checks of the datastore D-Bus
   interface, on-disk layout v6 included. **19/19 pass against a real Sugar 0.122 datastore** run in this container,
   and it fails cleanly with no datastore (exit 1). The same file runs under Python 2 for our 0.96 build on the XOs.

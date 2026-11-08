@@ -22,6 +22,7 @@ python datastore_conformance.py --profile-dir ~/.sugar/default
 | Date | Target | Result |
 |---|---|---|
 | 2026-11-08 | Sugar **0.122** reference datastore (Python 3.12, Xapian 1.4.22), container | **19/19 PASS**; negative run without a datastore: FAIL, exit 1 |
+| 2026-11-08 | Python 2.7.18 compile check of the suite | OK (runs unchanged on 0.96) |
 | pending | Sugar **0.96** on the XOs (our build, Python 2.7) | after WP-07 step 4 |
 
 ### Reference run (developer machine)
