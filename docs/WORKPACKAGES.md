@@ -210,7 +210,8 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   * Our code is architecture-independent, so it ships as one package per format, depending on the distro's
     Chromium and nxagent. We compile only nx-libs, and only where a distro lacks it.
   * macOS / Windows / NAS: an OCI container image (amd64 + arm64). NX needs X11, so there is no native macOS path in v1.
-  * Wizard order: native package -> container -> git build. Signed releases; the XO pins renderer checksums;
+  * Wizard order: distro package -> Snap (Ubuntu, later) -> container -> git fallback with a static musl nxagent.
+    No Flatpak; Chromium is never built or linked statically. Signed releases; the XO pins renderer checksums;
     a protocol-version check.
   * Proposed home: a separate repository (`xiox-render`) with GitHub Releases + ghcr.io and a CI architecture
     matrix (Pi 5 for ARM). Creating it and the pinned "Platform support" issue is the owner's call.
