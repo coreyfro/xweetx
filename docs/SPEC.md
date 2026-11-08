@@ -169,30 +169,13 @@ Two interfaces, switchable **while in use**, never at build time:
 | **v0.2 or v0.3** | Collaboration (activity sharing between XOs), placed by which direction XWEETX takes (Sugar 0.96 core vs native EFL core). |
 | **v1** | Collaboration included; everything in v0.x hardened; measured performance targets met on both XOs. |
 
-## 11. Remote-display transport (decided 2026-11-07; owner deferred to architect)
+## 11. Remote-display transport and the xiox browser (moved 2026-11-08)
 
-NX 3 (nx-libs) in two modes. xiox and the robot client use the same code:
+xiox has its own repository: **https://github.com/coreyfro/xiox** (`docs/SPEC.md` there: transport modes
+"secure" and "xoom mode!", downloads, render-host tuning, renderer distribution). Decisions keep their dates.
 
-| Mode | Transport | Default for | Notes |
-|---|---|---|---|
-| **Secure** | NX tunnelled over SSH (dropbear client), cipher **chacha20-poly1305** (fastest software cipher without AES hardware), forced-command key | **Every new host** | Setup wizard, one-time password, key restricted to `xweetx-render` |
-| **Xoom mode!** ("open") | `nxproxy` → `nxagent` **directly over TCP** (NX port, session-cookie auth only), **unencrypted, no SSH** | Only the **CoderBot preset**; available for **any** host at the user's choice | Most performant: no SSH process, no per-packet crypto on the 433 MHz XO-1. Hackable on purpose ("kids hacking each other's robots is a better CS lesson", owner). |
-
-**Choice per bookmark (owner, 2026-11-07):** each saved host (bookmark) has its own mode, chosen by the user.
-* Connecting in **xoom mode!** shows the plain-language warning with a checkbox
-  **"Default to xoom mode for this bookmark"**.
-  * Ticked: the bookmark connects in xoom mode from then on without asking. The on-screen marker
-    still shows, and bookmark settings can switch it back.
-  * Not ticked: xoom mode for this connection only; the warning appears again next time.
-* The CoderBot preset ships with that box already ticked.
-Default is **secure** for everything except the CoderBot preset, because the audience is not
-necessarily technical.
-
-**Xoom-mode guard rails (any host):**
-* **Plain-language warning** when xoom mode is chosen, and a visible marker on xoom-mode connections:
-  "Not private: anyone on this network can see and control this session. Fine for robots and
-  classroom play; don't use it for accounts or personal things."
-* The renderer, Chromium and its DevTools port run as a dedicated **unprivileged account with no sudo**
-  on the host (`robot` on the Pi, `xweetx-render` elsewhere). Others can take over the browser session,
-  but can't damage the host's OS.
-* The install script opens the NX port only when xoom mode is chosen for that host, and says so.
+What this repository still owns:
+* The XO images ship the xiox front end for XWEETX (`frontends/xweetx-sugar`), XO-side `nx-libs`
+  (nxproxy, built against libjpeg-turbo: MMX on the Geode, NEON on the XO-4) and the dropbear SSH client.
+* Each image **pins one xiox release** (version + checksums).
+* The CoderBot preset is xiox's first preset and replaces the separate robot client (WP-09).
