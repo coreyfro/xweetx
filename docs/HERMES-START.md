@@ -71,7 +71,13 @@ cd ~/Build/Personal/xweetx && scripts/qemu-test-xo1.sh ../linux-6.18 ../buildroo
 cd ~/Build/Personal/xweetx && scripts/qemu-test-xo4.sh ../linux-6.18 ../buildroot/output/xo4/images/rootfs.ext2
 ```
 
-Both QEMU tests must print `PASS`. On the Pi it builds its test kernel with Buildroot's own i586 compiler, so no distro cross compiler is needed.
+Static CPU check of every binary (XO-1: no SSE; XO-4: nothing newer than ARMv7):
+
+```sh
+cd ~/Build/Personal/xweetx && scripts/check-elf.sh ../buildroot both
+```
+
+All three (both QEMU tests and check-elf) must print `PASS`. On the Pi it builds its test kernel with Buildroot's own i586 compiler, so no distro cross compiler is needed.
 
 ## 4. Hardware (when the owner is ready)
 

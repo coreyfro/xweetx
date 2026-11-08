@@ -90,6 +90,10 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
     old sources.
 
 ## In progress
+- **WP-07 step 2 (assigned to Hermes, 2026-11-08):** Python 2.7 (zlib, pyexpat, readline), GTK2 2.24.33 and
+  GConf 3.2.6 added to the shared package set (architect change; both configs validate). Hermes: fresh build,
+  QEMU tests, `scripts/check-elf.sh`, and a Python 2 smoke test under qemu-user on both targets.
+- New: `scripts/check-elf.sh` (static CPU check of every binary; PASS on the current images).
 - **Buildroot builds** (`scripts/build-both.sh`): XO-1, then XO-4, then the combined SD image.
   Progress log: `/home/user/src/build-logs/progress.txt`.
   - **Both images and the SD image are done** (2026-11-07 19:56 UTC).
