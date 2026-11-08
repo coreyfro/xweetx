@@ -67,7 +67,11 @@ cd ~/Build/Personal/xweetx && scripts/check-parity.sh && scripts/check-brconfig.
 cd ~/Build/Personal/xweetx && scripts/qemu-test-xo1.sh ../linux-6.18 ../buildroot/output/xo1/images/rootfs.ext2
 ```
 
-The QEMU test must print `PASS`. On the Pi it builds its test kernel with Buildroot's own i586 compiler, so no distro cross compiler is needed.
+```sh
+cd ~/Build/Personal/xweetx && scripts/qemu-test-xo4.sh ../linux-6.18 ../buildroot/output/xo4/images/rootfs.ext2
+```
+
+Both QEMU tests must print `PASS`. On the Pi it builds its test kernel with Buildroot's own i586 compiler, so no distro cross compiler is needed.
 
 ## 4. Hardware (when the owner is ready)
 
