@@ -17,6 +17,13 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **xiox front-end engine works end to end in secure mode (2026-11-08, xiox repo `frontends/common/`).**
+  Python 2.7/3 library: SSH control + tunnel (Dropbear-compatible), nxproxy, DevTools, tuning, embedding the
+  remote page into the activity's page area. Tested through a real SSH server with the restricted key:
+  page shown, navigation and mono mode work, cleanup is complete, and attacks with the key fail. 3/3, three
+  runs in a row. **Security fixes along the way:** a client could have run any program on the render host
+  (`--chromium`) or smuggled Chromium flags in as a URL; both closed and tested. **Installer note:** new
+  render accounts must be unlocked with password field `*`, or sshd refuses key logins.
 - **xiox render host works end to end (2026-11-08, in the xiox repo).** `xiox-render` launches nxagent + Chromium
   sized to the page area and prints the session JSON. A test playing the front end connects nxproxy to a 16-bit
   screen and **checks the page's pixels on the client side, through NX**: 3/3 pass. Lessons are recorded in
