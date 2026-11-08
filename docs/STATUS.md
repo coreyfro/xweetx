@@ -15,6 +15,10 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 (direct TCP, **"xoom mode!"**) modes, chosen per bookmark; default secure, CoderBot preset defaults to xoom mode.
 
 ## Done while you were away
+- **XO-4 QEMU boot test: PASS** (`scripts/qemu-test-xo4.sh`, 2026-11-08): real XO-4 root filesystem on QEMU `virt`,
+  Cortex-A15 (superset of the PJ4B: ARMv7, NEON, VFPv3), 2 GB, 2 cores. 9/9 services OK, no illegal instructions,
+  no ENOSYS, iwd not started, LABEL mounts fail only for lack of SD partitions. Test-only kernel = real XO-4 config
+  + `board/xo4/qemu-test.fragment` (virt board, PL011 serial, virtio). Both images now pass a userspace boot test.
 - **First Hermes build on the Pi 5 (2026-11-08): PASS** (`docs/BUILD-REPORT-2026-11-07.md`, reviewed by the architect).
   Fresh build: XO-1 1 h 29 m, XO-4 1 h 29 m, SD image OK. QEMU test PASS: 9/9 services, no illegal instructions,
   no ENOSYS. **All four QEMU-found fixes are now verified in a real build** (zram swap checked inside the guest).
