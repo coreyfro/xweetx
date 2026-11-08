@@ -20,7 +20,7 @@ Layout used below (everything side by side under `~/Build/Personal/`):
 * Build on an **NVMe or USB SSD** (35–40 GB free), not the SD card.
 * Active cooling; 8 GB RAM (with 4 GB, add swap on the SSD).
 * Run builds inside `tmux`, so an SSH drop from the Strix Halo doesn't kill them.
-* Expect the first full build of both images to take most of a night.
+* Measured: a fresh build takes about 3 hours for both images (1 h 29 m each, 2026-11-08).
 
 ## 1. One-time setup on the Pi 5 (about 10 minutes, mostly downloads)
 
@@ -39,6 +39,12 @@ cd ~/Build/Personal/buildroot && git apply ../xweetx/patches/buildroot/*.patch
 cd ~/Build/Personal && git clone --depth 1 --branch v6.18 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git linux-6.18
 ```
 
+Push access (the Pi has SSH keys for GitHub, not HTTPS credentials):
+
+```sh
+cd ~/Build/Personal/xweetx && git remote set-url origin git@github.com:coreyfro/xweetx.git
+```
+
 ## 2. Build both images and the SD card image
 
 ```sh
@@ -47,7 +53,7 @@ tmux new -s xobuild ~/Build/Personal/xweetx/scripts/build-both.sh
 
 (Detach with Ctrl-b d; reattach with `tmux attach -t xobuild`.)
 
-Follow progress with `tail -f ~/Build/Personal/build-logs/progress.txt`. It ends with `DONE`.
+Takes about 3 hours on the Pi 5. Follow progress with `tail -f ~/Build/Personal/build-logs/progress.txt`. It ends with `DONE`.
 It resumes where it stopped if interrupted, and skips a board whose images already exist.
 Output: `~/Build/Personal/buildroot/output/sdimage/olpc-modern-sd.img`.
 
