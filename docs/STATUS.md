@@ -15,6 +15,12 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 (direct TCP, **"xoom mode!"**) modes, chosen per bookmark; default secure, CoderBot preset defaults to xoom mode.
 
 ## Done while you were away
+- **First Hermes build on the Pi 5 (2026-11-08): PASS** (`docs/BUILD-REPORT-2026-11-07.md`, reviewed by the architect).
+  Fresh build: XO-1 1 h 29 m, XO-4 1 h 29 m, SD image OK. QEMU test PASS: 9/9 services, no illegal instructions,
+  no ENOSYS. **All four QEMU-found fixes are now verified in a real build** (zram swap checked inside the guest).
+  * Review note: the kernel lines missing from the serial capture are from `loglevel=6` hiding INFO messages,
+    not QEMU buffering. Cosmetic either way.
+  * Hermes fixed my `qemu-test-xo1.sh` bug (relative compiler path; kconfig runs from the build dir).
 - **XO-4 image built** (2026-11-07 19:53 UTC): `zImage.mmp3-olpc-xo-4` 6.7 MB (6.18.60 with our device tree
   appended), `rootfs.ext4` 1.5 GB, SD8787 Wi-Fi firmware, `olpc_dcon.ko`. Not booted on hardware yet.
   * Binary scan: all 234 ELF files are ARMv7 (230 with VFPv3, 4 with no FP). Nothing targets a newer CPU than the PJ4B.
