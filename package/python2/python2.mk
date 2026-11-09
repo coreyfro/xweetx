@@ -162,6 +162,9 @@ PYTHON2_CONF_ENV += \
 
 # GCC is always compliant with IEEE754
 ifeq ($(BR2_ENDIAN),"LITTLE")
+# 2009-2014 era C code vs GCC 14 (Buildroot 2026 toolchain): see OLPC_LEGACY_CFLAGS in package/olpc-python2.mk
+PYTHON2_CONF_ENV += CFLAGS="$(OLPC_LEGACY_CFLAGS)"
+
 PYTHON2_CONF_ENV += ac_cv_little_endian_double=yes
 else
 PYTHON2_CONF_ENV += ac_cv_big_endian_double=yes
