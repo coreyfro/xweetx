@@ -26,6 +26,11 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
      common cheap-adapter drivers, for both XOs.
   Also: GPIO keys (lid/tablet switches), the storage LED, and the XO-4 DTS now uses the **real values** from the recon
   (framebuffer 0x7fc00000 from the firmware source, tablet switch gpio 130, DCON irq 126, USB port power gpio 148).
+  **Verified:** both kernels cross-compile with the fixes (6.18); the compiled XO-4 DTB has the framebuffer at
+  0x7fc00000, tablet switch on gpio 130 and the always-on USB power regulator.
+  **For Hermes before the first hardware boot:** the 05:21 SD image predates these fixes. Rebuild the kernels first:
+  `make O=output/xo1 linux-reconfigure` and `make O=output/xo4 linux-reconfigure`, then `scripts/build-both.sh`
+  (regenerates both images and the SD image), then write the card.
 - **WP-07 step 2 PASS (Hermes, 2026-11-09):** Python 2.7, GTK2 and GConf build on both boards after two architect fixes
   (cairo needs libpng for its SVG surface; GCC 14 leniency for the recipes revived from Buildroot 2021). check-elf PASS,
   QEMU 9/9 on both, Python 2 smoke tests identical on both. Roots: 106 MB (XO-1), 81 MB (XO-4). New SD image 05:21 UTC.
