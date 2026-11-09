@@ -29,7 +29,9 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
     the root fs is mounted and leave Wi-Fi dead until reboot. Both are modules now (`libertas`/`usb8xxx` on the
     XO-1, `mwifiex` on the XO-4); udev loads them after the root fs is up.
   - **Firmware reverse engineering is pinned** as PARKED-01 at the end of WORKPACKAGES.md, revisited after WP-HW2.
-  - Hermes must rebuild with `linux-reconfigure` **and** `linux-firmware-reconfigure` (new firmware file).
+  - Hermes's 10:57Z SD image (BUILD-REPORT-2026-11-09, PASS) predates this. **Use it for M0/M1 now** (boot, wired
+    Ethernet): don't wait. The rebuild for WP-HW2 (`build-both.sh` again: new kernel modules + `lbtf_usb.bin`) can
+    run while the card is tested.
 - **Audit of our kernels against the real XOs (2026-11-09) found three boot-breakers before any hardware boot:**
   1. **XO-4: no fixed-regulator driver.** The DTS powers the SD slot, Wi-Fi and USB through fixed regulators; without
      the driver the SD controller waits forever, so the root fs on the card never appears (boot hangs at rootwait).
