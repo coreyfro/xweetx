@@ -4,7 +4,26 @@ Goal: one SD card. The XO-1 and the XO-4 each pick their own kernel from it.
 Nothing on the internal storage is touched, and pulling the card restores
 stock behaviour.
 
-## Step 1: test the detection by hand (no card needed)
+## What the real machines told us (recon 2026-11-09)
+
+| | XO-4 (Q7C07) | XO-1 (Q2F20) |
+|---|---|---|
+| Root `compatible` | `olpc,xo-cl4` (script takes the XO-4 branch) | **none** (only `model "C2"`; script takes the XO-1 branch, as intended) |
+| Firmware `boot-device` | `u:\boot\olpc.fth ext:\boot\olpc.fth int:\boot\olpc.fth ...`: **finds our SD card by itself** | `/pci/nandflash@c:\boot\vmlinuz`: **boots internal NAND directly, never looks at the SD card** |
+| Security | `ww` tag: off | developer key installed: unsigned kernels allowed |
+
+**XO-4:** insert the card and power on. It should print `OLPC Modern: XO-4 (ARM)`.
+
+**XO-1: start our card by hand, once per boot.** Power on, press **Esc** during the countdown, then at `ok`:
+```
+ok boot sd:\boot\olpc.fth
+```
+It should print `OLPC Modern: XO-1 (x86)`. This changes nothing permanently. (`setenv boot-device ...` would make
+it permanent; don't, unless the owner decides to.) The XO-1's firmware console is on its keyboard and screen;
+the USB null-modem only carries Linux's console once our kernel runs (`console=ttyUSB0`), so start the serial
+broker on the agent before typing `boot`.
+
+: test the detection by hand (no card needed)
 
 Power on and press **Esc** during the countdown to get to the `ok` prompt.
 Type each line and note the output. Each line is read-only.
