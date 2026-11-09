@@ -81,8 +81,11 @@ The image ships partition 4 at 256 MB. After writing it to the card, grow it fro
 * **Pairing (owner, 2026-11-07): one robot and one XO per kid.** Each robot's Pi runs its own hotspot;
   each kid's xiox has a CoderBot bookmark (xoom mode by default).
 * **Pi 5 hotspot:** 2.4 GHz, a fixed channel (1, 6 or 11), WPA2-PSK with CCMP
-  only, **PMF disabled**, no WPA3. The XO-1's firmware can't do WPA3 or PMF.
-  The `nmcli` recipe is in the chat log; it will be copied into WP-08.
+  only, **PMF disabled**, no WPA3. The XO-1's full-MAC firmware can't do WPA3 or PMF.
+  The recipe is `tools/pi5/setup-hotspot.sh`.
+  **Under test (WP-HW2):** the same chip's soft-MAC firmware (`libertas_tf_usb` + mac80211) moves the
+  handshake and crypto into Linux, which would allow WPA3-SAE and PMF on the XO-1 too. If it passes, this
+  section changes to WPA3. Firmware reverse engineering is parked as PARKED-01 (WORKPACKAGES.md).
 * **XO side:** Wi-Fi power save off, libertas mesh compiled out, no suspend
   while a session is open, and NX sessions are resumed after a drop.
 * **NX settings to start from:** link `adsl`, pack `16m-jpeg-7`, rootless, 16 bpp, no sound.

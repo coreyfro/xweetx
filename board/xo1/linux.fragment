@@ -22,9 +22,20 @@ CONFIG_MTD_RAW_NAND=m
 CONFIG_MTD_NAND_CAFE=m
 CONFIG_USB_OHCI_HCD=y
 CONFIG_USB_OHCI_HCD_PCI=y
-CONFIG_LIBERTAS=y
-CONFIG_LIBERTAS_USB=y
+# Modules, not built in: the firmware (usb8388.bin) lives on the SD root fs and the driver requests it
+# with no user-helper fallback, so a built-in driver can race the root mount and leave Wi-Fi dead.
+# As modules, udev loads them after the root fs is up. Also lets WP-HW2 swap drivers with modprobe.
+CONFIG_LIBERTAS=m
+CONFIG_LIBERTAS_USB=m
 # CONFIG_LIBERTAS_MESH is not set
+# WP-HW2: soft-MAC ("thinfirm") driver for the same 88W8388 chip, beside the full-MAC driver above.
+# With lbtf_usb.bin the host runs MLME and keys (mac80211), so WPA3-SAE and PMF become possible.
+# Both drivers claim USB 1286:2001; /etc/modprobe.d/olpc-wifi.conf blacklists libertas_tf_usb from
+# autoload, so stock behaviour is unchanged. Swap: modprobe -r usb8xxx; modprobe libertas_tf_usb.
+CONFIG_MAC80211=m
+CONFIG_MAC80211_RC_MINSTREL=y
+CONFIG_LIBERTAS_THINFIRM=m
+CONFIG_LIBERTAS_THINFIRM_USB=m
 CONFIG_SND_PCI=y
 CONFIG_SND_CS5535AUDIO=y
 CONFIG_MOUSE_PS2=y
