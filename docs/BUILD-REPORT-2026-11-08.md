@@ -137,3 +137,63 @@ librsvg is only looked up for cairo's own tests (`CAIRO_CAN_TEST_SVG_SURFACE`). 
 **Rebuild instructions:** pull, then because cairo's options changed after it was built,
 `make O=output/xo1 cairo-dirclean libgtk2-dirclean` (same for xo4), then `scripts/build-both.sh`.
 Then run checks 2-4 from WP-07 step 2 as planned.
+
+## Retry 2026-11-09: cairo fix verified; new failure at libgtk2 *build* (GCC 14)
+
+Commands (per architect instructions):
+
+```sh
+cd ~/Build/Personal/xweetx && git pull --rebase origin main      # -> 9ef43b3
+cd ~/Build/Personal/buildroot
+make O=output/xo1 cairo-dirclean libgtk2-dirclean
+make O=output/xo4 cairo-dirclean libgtk2-dirclean
+cd ~/Build/Personal/xweetx && scripts/build-both.sh               # tmux
+```
+
+`build-logs/progress.txt` (new lines):
+
+```
+2026-11-09T01:46:49Z START xo1
+2026-11-09T01:48:34Z FAIL xo1          (~100 s)
+2026-11-09T01:48:34Z START xo4
+2026-11-09T01:50:20Z FAIL xo4          (~100 s)
+2026-11-09T01:50:20Z DONE
+```
+
+**The cairo fix works:** cairo now configures with `-Dpng=enabled`
+(`output/xo1/build/cairo-1.18.4/buildroot-build/meson-logs/meson-log.txt`:
+`-Dfreetype=enabled -Dglib=enabled -Dxcb=enabled -Dxlib=enabled -Dxlib-xcb=enabled
+-Dpng=enabled -Dzlib=enabled`), `cairo-svg.h` is present in the sysroot, and libgtk2
+**passes configure**. The build then fails at libgtk2's **compile** stage (`.stamp_built`),
+identical on both boards — exactly one error site in each log (parallel make stops at the
+first failure, so more sites may exist):
+
+```
+gtkcellrendererspin.c:210:26: error: assignment to ‘GtkAdjustment *’ {aka ‘struct _GtkAdjustment *’} from incompatible pointer type ‘GObject *’ {aka ‘struct _GObject *’} [-Wincompatible-pointer-types]
+  210 |         priv->adjustment = g_object_ref_sink (obj);
+      |                          ^
+make[6]: *** [Makefile:3551: gtkcellrendererspin.lo] Error 1
+...
+make[1]: *** [package/pkg-generic.mk:273: .../output/xo1/build/libgtk2-2.24.33/.stamp_built] Error 2
+make: *** [Makefile:83: _all] Error 2
+```
+
+Cause: the target toolchain is **GCC 14.3.0** (`i586-buildroot-linux-musl-gcc.br_real
+(Buildroot 2026.02.3-dirty) 14.3.0`); since GCC 14, `-Wincompatible-pointer-types` is an
+error by default. GTK+ 2.24.33 (2014) assigns `GObject *` to typed pointers without casts
+in several places — the same uncast pattern appears as warnings throughout the log
+(gtkcellrenderertoggle.c, gtkcellrendererspin.c, …).
+
+This is a recipe-level matter (`package/libgtk2`, possibly `package/gconf-legacy` next —
+it was not reached), so returned to the architect. Options:
+
+a) Add `-Wno-error=incompatible-pointer-types` to the CFLAGS in
+   `package/libgtk2/libgtk2.mk` (the standard fix for GTK2-era code on GCC 14+; the
+   assignments are deliberate and type-correct at runtime under GObject; likely also
+   needed for gconf-legacy).
+b) Source patch adding the casts (more invasive; more sites than the one visible so far).
+c) Toolchain GCC downgrade (not recommended; everything else builds fine on 14.3).
+
+Re-run after the fix: `make O=output/<board> libgtk2-dirclean`, then `build-both.sh`;
+cairo does not need another dirclean (its options are unchanged now).
+
