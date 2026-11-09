@@ -21,6 +21,9 @@ LIBGTK2_CONF_ENV = \
 	ac_cv_path_GDK_PIXBUF_CSOURCE=$(HOST_DIR)/bin/gdk-pixbuf-csource \
 	DB2HTML=false
 
+# 2009-2014 era C code vs GCC 14 (Buildroot 2026 toolchain): see OLPC_LEGACY_CFLAGS in package/olpc-python2.mk
+LIBGTK2_CONF_ENV += CFLAGS="$(OLPC_LEGACY_CFLAGS)"
+
 LIBGTK2_CONF_OPTS = --disable-glibtest --enable-explicit-deps=no
 
 LIBGTK2_DEPENDENCIES = host-pkgconf host-libgtk2 libglib2 cairo pango at-spi2-core \

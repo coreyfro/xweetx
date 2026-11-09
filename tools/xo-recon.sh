@@ -22,7 +22,7 @@
 # of the output filesystem (BENCH=1, skipped on tmpfs), deleted at once.
 
 set -u
-VERSION=2.0
+VERSION=2.1
 REDACT=${REDACT:-1}
 BENCH=${BENCH:-1}
 DEVMEM=${DEVMEM:-1}
@@ -35,6 +35,7 @@ fi
 
 have() { command -v "$1" >/dev/null 2>&1; }
 TO=""; have timeout && TO="timeout 60"
+TO_SHORT=""; have timeout && TO_SHORT="timeout 5"
 PY=""; for p in python3 python python2; do have $p && { PY=$p; break; }; done
 
 # ---------------------------------------------------------------- board id
@@ -204,11 +205,17 @@ if [ -r /proc/config.gz ]; then zcat /proc/config.gz > "$KCFG" 2>>"$ERR"
 else
     for c in /boot/config-"$(uname -r)" /boot/config-"$(uname -r)".xz /boot/config-*; do
         [ -r "$c" ] || continue
-        case "$c" in *.xz) xzcat "$c" > "$KCFG" 2>>"$ERR" ;; *) cat "$c" > "$KCFG" ;; esac
+        case "$c" in
+            *.xz) if have xzcat; then xzcat "$c" > "$KCFG" 2>>"$ERR"
+                  else cp "$c" "$OUT/kernel-config.txt.xz"; echo "xzcat missing: kept $c compressed" >> "$ERR"; fi ;;
+            *) cat "$c" > "$KCFG" ;;
+        esac
         break
     done
 fi
-hdr "kernel config"; { [ -s "$KCFG" ] && echo "saved to kernel-config.txt ($(wc -l < "$KCFG") lines)" || echo "NOT FOUND"; } >> "$SEC"
+hdr "kernel config"; { if [ -s "$KCFG" ]; then echo "saved to kernel-config.txt ($(wc -l < "$KCFG") lines)"
+    elif [ -s "$OUT/kernel-config.txt.xz" ]; then echo "saved compressed as kernel-config.txt.xz (no xzcat here)"
+    else echo "NOT FOUND"; fi; } >> "$SEC"
 catf /proc/modules /proc/filesystems /proc/devices /proc/misc /proc/crypto
 runsh "module parameters" 'grep -r . /sys/module/*/parameters/ 2>/dev/null | head -600'
 runsh "firmware files (with md5, for exact-version matching)" 'find /lib/firmware /usr/lib/firmware \( -path "*mrvl*" -o -path "*libertas*" -o -name "usb8*" -o -name "sd8*" -o -name "*olpc*" -o -name "*.fw" \) -type f 2>/dev/null | while read f; do echo "$(md5sum "$f" | cut -c1-32) $(wc -c < "$f") $f"; done'
@@ -458,10 +465,17 @@ runsh "wifi/bt dmesg" 'dmesg | grep -iE "mwifiex|libertas|lbs|usb8xxx|8388|8686|
 
 # ================================================================ 13 power
 section 13_power
+# Plain files one level deep only, each read with a timeout: on the XO-1's 2.6.35 kernel,
+# reading power_supply/*/device spins in the kernel forever (found by Hermes, 2026-11-09).
 for d in /sys/class/power_supply/*; do
     [ -d "$d" ] || continue
     hdr "power_supply ${d##*/}"
-    grep -r . "$d"/ 2>/dev/null | grep -v '/subsystem/\|/device/\|uevent' | sed "s#$d/##" | scrub >> "$SEC"
+    for f in "$d"/* "$d"/power/*; do
+        [ -f "$f" ] && [ ! -L "$f" ] && [ -r "$f" ] || continue
+        case "${f##*/}" in device|subsystem|uevent) continue ;; esac
+        v=$($TO_SHORT cat "$f" 2>/dev/null | tr '\n' ' ')
+        printf '%s=%s\n' "${f#$d/}" "$v"
+    done 2>/dev/null | scrub >> "$SEC"
 done
 runsh "/sys/power" 'for f in /sys/power/*; do [ -f $f ] && [ -r $f ] && echo "$(basename $f)=$(cat $f 2>/dev/null | tr "\n" " ")"; done'
 runsh "thermal / hwmon" 'for z in /sys/class/thermal/thermal_zone*; do [ -d $z ] && echo "$z type=$(cat $z/type) temp=$(cat $z/temp)"; done; for h in /sys/class/hwmon/hwmon*; do [ -d $h ] && echo "$h name=$(cat $h/name 2>/dev/null)" && grep . $h/*_input 2>/dev/null; done'

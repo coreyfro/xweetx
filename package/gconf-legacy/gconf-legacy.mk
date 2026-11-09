@@ -8,6 +8,8 @@ GCONF_LEGACY_VERSION = 3.2.6
 GCONF_LEGACY_SOURCE = GConf-$(GCONF_LEGACY_VERSION).tar.xz
 GCONF_LEGACY_SITE = http://ftp.gnome.org/pub/gnome/sources/GConf/3.2
 GCONF_LEGACY_CONF_OPTS = --disable-orbit
+# 2009-2014 era C code vs GCC 14 (Buildroot 2026 toolchain): see OLPC_LEGACY_CFLAGS in package/olpc-python2.mk
+GCONF_LEGACY_CONF_ENV = CFLAGS="$(OLPC_LEGACY_CFLAGS)"
 GCONF_LEGACY_DEPENDENCIES = dbus dbus-glib libglib2 libxml2 \
 	host-intltool $(TARGET_NLS_DEPENDENCIES)
 GCONF_LEGACY_LICENSE = LGPL-2.0+
