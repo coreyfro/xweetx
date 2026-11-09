@@ -157,7 +157,68 @@ Steps (start the WP-07 step 2 rebuild first, in tmux; these don't need the build
    * Later (M3, the XO-4 kernel bring-up) the cable moves to the XO-4; the XO-1 runs mainline Linux already.
 3. Report: a short `docs/HW-REPORT-2026-11-09.md` with the commands run and their output tails.
 
- robot client (absorbed into WP-15; kept as its first preset)
+### WP-HW2: XO-1 Wi-Fi soft-MAC ("thinfirm") for WPA3 and PMF (Hermes, after M1)
+**Why.** The XO-1's 88W8388 runs Marvell's full-MAC firmware (`usb8388.bin`): association, the key handshake
+and encryption all happen inside the chip, and that firmware predates WPA3 and PMF (802.11w). The chip itself
+is a plain 802.11b/g radio. Marvell also shipped a soft-MAC firmware for the same chip, `lbtf_usb.bin`
+(driver `libertas_tf_usb`, in mainline since 2.6.29). With it the chip only moves frames; Linux's mac80211 does
+association, the keys and the crypto. iwd/wpa_supplicant then do SAE and PMF in software. CCMP runs through
+the kernel crypto API, which on the XO-1 picks the Geode AES engine (`geode-aes`, priority 300, above
+`aes-generic`). If this works, the robot hotspots no longer have to run WPA2 with PMF off.
+
+**What's in the image (architect, 2026-11-09):** `mac80211`, `libertas_tf`, `libertas_tf_usb` as modules,
+`lbtf_usb.bin` in `/lib/firmware`. The full-MAC driver (`usb8xxx`, `libertas`) is now a module too.
+Both drivers claim USB `1286:2001`, so `/etc/modprobe.d/olpc-wifi.conf` keeps `libertas_tf_usb` out of
+autoload: **by default nothing changes.** The firmware is loaded into the chip's RAM at every probe and is never
+written to flash, so no step here can brick the radio. A reboot reverts everything.
+
+**Rules:** the WP rules above apply. Run only on our SD image (M1), never the stock OS. Don't put the Wi-Fi
+passphrase in the repo, logs or reports: use a throwaway test passphrase on the Pi for this WP, and redact it.
+
+Steps, on the XO-1 booted from our card, over SSH through the USB-Ethernet adapter (Wi-Fi goes up and down):
+1. **Baseline, full-MAC.** Pi hotspot as in `tools/pi5/setup-hotspot.sh` (WPA2-PSK, CCMP, PMF off).
+   Connect with NetworkManager. Record `iw dev`, `iw dev wlan0 link`, `dmesg | grep -i libertas`.
+   * Download: on the Pi, `head -c 50M /dev/urandom > /tmp/blob && cd /tmp && python3 -m http.server 8000`;
+     on the XO, `time wget -O /dev/null http://<pi>:8000/blob`, three runs. Meanwhile, from a second SSH
+     session, `top -b -d 5 -n 6` on the XO for CPU (system + softirq).
+   * `ping -c 300 -i 0.2 <pi>`: loss and max latency.
+2. **Swap to soft-MAC.**
+   ```sh
+   nmcli dev set wlan0 managed no      # keep NM's hands off during the swap
+   modprobe -r usb8xxx libertas
+   modprobe libertas_tf_usb
+   dmesg | tail -30                    # expect lbtf_usb.bin loaded; "Firmware already seems alive; resetting" is normal
+   iw list | grep -A12 -i 'Supported Ciphers\|interface modes'
+   ```
+   Expect a new `wlan0`/`phyN` with station + ad-hoc modes and CCMP/CMAC listed (software ciphers).
+   If the firmware load fails, record the full `dmesg` and go to step 5.
+3. **Test matrix** (change only the Pi's security, one row at a time; connect with **iwd** first:
+   `iwctl station wlan0 connect <ssid>`, since our wpa_supplicant is built without SAE; then NM):
+   | Row | Pi hotspot | Expect, full-MAC | Expect, soft-MAC |
+   |---|---|---|---|
+   | A | WPA2-PSK, PMF off | works (baseline) | works |
+   | B | WPA2-PSK, PMF **required** (`wifi-sec.pmf 3`) | fails | works |
+   | C | WPA3-SAE (`wifi-sec.key-mgmt sae`, PMF required) | fails | works |
+   | D | WPA2/WPA3 transition, PMF optional (optional row: if the Pi's NM can't, use hostapd `wpa_key_mgmt=WPA-PSK SAE`, `ieee80211w=1`) | WPA2 | SAE |
+   For each row: connected or not, `iw dev wlan0 link`, `iw dev wlan0 station dump` (tx retries/failed),
+   the step 1 download and ping numbers and the CPU load. Check `/proc/crypto` for `geode-aes` refcnt > 0.
+   For rows B and C, also re-run them on full-MAC once to confirm they really fail (that's the point).
+4. **Soak:** row C for 30 minutes with the ping running, plus one Pi hotspot restart: does it reconnect by itself?
+5. **Revert:** `reboot` (or `modprobe -r libertas_tf_usb libertas_tf mac80211; modprobe usb8xxx`).
+   Confirm the full-MAC driver is back (`dmesg | grep usb8388`).
+
+**Report** `docs/HW-REPORT-<date>-wifi.md`: the matrix with numbers, CPU use per driver, dmesg excerpts,
+and anything odd (scan results missing, rate stuck at 1 Mb/s, firmware resets).
+
+**Accept:** row C connects and holds for the soak, with download throughput at least 70% of the full-MAC
+baseline and CPU headroom left on the XO-1. Then the architect decides: soft-MAC as the XO-1 default (and WPA3
+hotspots for the robots), or soft-MAC as an option only.
+
+**Known risks:** `lbtf_usb.bin` is an old (2008) firmware with a small user base; power save, scanning or rate
+control may be weak; there is no AP mode (we don't need it). mac80211's software crypto costs CPU on a 433 MHz
+Geode; the Geode AES engine should carry CCMP, while SAE's one-off handshake math runs in userspace.
+
+### WP-09: robot client (absorbed into WP-15; kept as its first preset)
 * Do: `nx-libs` (nxproxy only) + pyhoca-cli or a shell launcher, plus a Sugar activity "Robot".
 * Accept: Blockly drag-and-drop from a Pi 5 Chromium kiosk is usable on both XOs over the hotspot.
 
@@ -204,3 +265,22 @@ Steps (start the WP-07 step 2 rebuild first, in tmux; these don't need the build
 * Lives in **https://github.com/coreyfro/xiox**: renderer, front ends, protocol, spec and its work items.
 * Here, only the XO-image side: package the pinned xiox release's `xweetx-sugar` front end plus XO-side
   nx-libs, and run xiox's v1 acceptance (one host, one tab, wizard, CoderBot preset) from both XOs.
+
+---
+
+## Parked (pinned, not dismissed)
+
+### PARKED-01: 88W8388 firmware reverse engineering (pinned 2026-11-09 by the owner)
+*"Seems like something agents could do if they believed in themselves!"* Kept here so it isn't forgotten.
+* **Idea:** understand, and eventually modify or replace, the 88W8388's firmware. Possible goals, from small to
+  large: document the thinfirm command set; fix bugs found in WP-HW2 (power save, rate control); add features
+  the full-MAC firmware lacks; an open replacement firmware (the open-source ath9k_htc firmware is the precedent).
+* **Why it's plausible:** the firmware is loaded into the chip's RAM at every boot and never flashed, so a bad
+  build can't brick anything: a power cycle restores the stock firmware. The CPU core is believed to be an
+  ARM9-class core (confirm first: it decides the tooling); Ghidra handles that well. The Linux drivers (`libertas`, `libertas_tf`)
+  document the host side of both firmwares, and the soft-MAC variant is small.
+* **Why it's parked:** there are no public datasheets or register maps for the chip, and legal clean-room
+  separation needs care (one agent analyses and writes a spec; a different one writes code from the spec only).
+  WP-HW2 may make most of it unnecessary: if soft-MAC works, WPA3 needs no firmware changes at all.
+* **Revisit:** after WP-HW2 reports. If soft-MAC is good enough, this stays a fun project; if soft-MAC is
+  missing something we need, this becomes a real work package with an agent pair (analyst + implementer).

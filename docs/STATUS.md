@@ -17,6 +17,19 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **WP-HW2 written, modules in (2026-11-09): XO-1 Wi-Fi soft-MAC for WPA3/PMF.** The XO-1 kernel now builds
+  `mac80211`, `libertas_tf` and `libertas_tf_usb` as modules, and the image ships `lbtf_usb.bin`. A blacklist in
+  `/etc/modprobe.d/olpc-wifi.conf` keeps the experimental driver from loading by itself, so default behaviour
+  is unchanged. The swap is `modprobe -r usb8xxx libertas; modprobe libertas_tf_usb`; a reboot reverts.
+  Verified: kconfig clean on both boards; XO-1 kernel + all four Wi-Fi modules and XO-4 zImage + DTB + mwifiex
+  modules cross-compile; resident XO-1 kernel unchanged
+  (mac80211's CCM/GCM are modules). The Geode AES engine outranks the software AES, so CCMP should use it.
+  - **Found on the way, a latent boot bug on both XOs:** the Wi-Fi drivers were built in, but their firmware is
+    on the SD root fs and the kernel has no fallback loader. A built-in driver can ask for the firmware before
+    the root fs is mounted and leave Wi-Fi dead until reboot. Both are modules now (`libertas`/`usb8xxx` on the
+    XO-1, `mwifiex` on the XO-4); udev loads them after the root fs is up.
+  - **Firmware reverse engineering is pinned** as PARKED-01 at the end of WORKPACKAGES.md, revisited after WP-HW2.
+  - Hermes must rebuild with `linux-reconfigure` **and** `linux-firmware-reconfigure` (new firmware file).
 - **Audit of our kernels against the real XOs (2026-11-09) found three boot-breakers before any hardware boot:**
   1. **XO-4: no fixed-regulator driver.** The DTS powers the SD slot, Wi-Fi and USB through fixed regulators; without
      the driver the SD controller waits forever, so the root fs on the card never appears (boot hangs at rootwait).
