@@ -109,8 +109,8 @@ Checked against real kernel source with `scripts/check-kconfig.sh`:
 | DCON driver missing | backlight, mono mode, power | WP-05 port |
 | XO-4 audio: `mmp3.dtsi` has no SSPA/ADMA/audio-clock nodes | no sound on the XO-4 | WP-06 |
 | XO-4 display driver | simplefb only at first: no mode changes, no DCON power saving | armada DRM later |
-| XO-4 framebuffer address | still a guess (0x7f800000) | recon v2 `smem_start` |
-| XO-4 lid/ebook GPIOs, touchscreen range, EC ready GPIO | marked VERIFY in the DTS | recon v2 |
+| XO-4 framebuffer address | **resolved 2026-11-09:** 0x7fc00000, RGB565, stride 2400 (OFW source: top of DRAM minus 4 MiB) | done |
+| XO-4 lid/ebook GPIOs, touchscreen range, EC ready GPIO | **resolved 2026-11-09** from the real XO-4 (lid 129, ebook 130, touch 1200x900, EC ack 113; added DCON irq 126, USB port power 148) | done |
 | Cameras (CaFe on XO-1, SIV120D on XO-4) | no camera | deferred; SIV120D has no mainline driver |
 | Suspend on the XO-4 | battery life below OLPC stock | measured at M5 |
 | Earliest XO-4 boot is blind (no internal serial) | debugging | small DTS steps, pstore, on-screen console |

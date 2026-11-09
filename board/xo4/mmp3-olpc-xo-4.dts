@@ -7,7 +7,8 @@
  * mainline XO-1.75 board file as the pattern.
  *
  * Legend:  [OFW]    value copied from the stock firmware tree
- *          [VERIFY] best guess, must be confirmed by recon v2 / testing
+ *          [RECON]  confirmed on the owner's XO-4 (recon 2026-11-09, stock 3.5 kernel's GPIO owners)
+ *          (no [VERIFY] values left as of 2026-11-09)
  *          [LATER]  disabled until the SoC-level nodes or drivers exist
  *
  * Appended to zImage (CONFIG_ARM_APPENDED_DTB), so it REPLACES the
@@ -42,12 +43,15 @@
 
 		/*
 		 * Firmware-initialised framebuffer, used until a real display
-		 * driver (armada DRM + DCON) exists.  1200x900 RGB565 [OFW panel
-		 * node].  Address [VERIFY]: recon v2 "smem_start".
+		 * driver (armada DRM + DCON) exists.  1200x900 RGB565, stride 2400.
+		 * Open Firmware allocates it at the top of DRAM minus /fb-mem (4 MiB)
+		 * (cpu/arm/olpc/initmmu.fth, addrs.fth) and runs the panel at 16 bpp
+		 * (cpu/arm/olpc/lcd.fth). 2 GiB XO-4: 0x80000000 - 0x400000.
+		 * (Mainline's XO-1.75 uses 0x1fc00000 = 512 MiB - 4 MiB, same rule.)
 		 */
-		framebuffer@7f800000 {
+		framebuffer@7fc00000 {
 			compatible = "simple-framebuffer";
-			reg = <0x7f800000 (1200 * 900 * 2)>;
+			reg = <0x7fc00000 (1200 * 900 * 2)>;
 			width = <1200>;
 			height = <900>;
 			stride = <(1200 * 2)>;
@@ -66,7 +70,7 @@
 		reg = <0x00000000 0x7f800000>;
 	};
 
-	/* [VERIFY] XO-1.75 values; recon v2 debugfs/gpio will show the XO-4 lines */
+	/* [RECON] stock kernel: gpio-129 "olpc-ec-1.75 lid", gpio-130 "olpc-ec-1.75 ebook" (both "in hi" while open) */
 	gpio-keys {
 		compatible = "gpio-keys";
 
@@ -80,7 +84,7 @@
 
 		tablet_mode {
 			label = "E-Book Mode";
-			gpios = <&gpio 128 GPIO_ACTIVE_LOW>;
+			gpios = <&gpio 130 GPIO_ACTIVE_LOW>;
 			linux,input-type = <EV_SW>;
 			linux,code = <SW_TABLET_MODE>;
 			wakeup-source;
@@ -100,7 +104,20 @@
 		compatible = "olpc,xo1.5-battery", "olpc,xo1-battery";
 	};
 
-	/* External SD slot power, [OFW] power-gpios = <115 active-low> */
+	/* USB host port power: [RECON] gpio-148 "pxau2o-ehci" out hi. Without it the external
+	 * USB ports (USB-Ethernet, the null-modem cable) may stay unpowered. */
+	usb_vbus: regulator-usb-vbus {
+		compatible = "regulator-fixed";
+		regulator-name = "usb-vbus";
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+		gpio = <&gpio 148 GPIO_ACTIVE_HIGH>;
+		enable-active-high;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	/* External SD slot power, [OFW] power-gpios = <115 active-low> [RECON] gpio-115 out lo */
 	sd_reg: regulator-sd {
 		compatible = "regulator-fixed";
 		regulator-name = "sd-power";
@@ -137,9 +154,9 @@
 		i2c-gpio,timeout-ms = <1000>;
 
 		/*
-		 * [LATER] no mainline DCON driver (removed in 6.13). Node kept
-		 * for our out-of-tree port.  [OFW] stat0 100, stat1 101, load 142,
-		 * irq [VERIFY: truncated in recon v1].
+		 * Driven by our olpc-dcon port (package/olpc-dcon; mainline removed
+		 * the driver in 6.13). [OFW]+[RECON] "OLPC-DCON": stat0 100, stat1 101
+		 * (in), irq 126 (in hi), load 142 (out hi = CPU drives the panel).
 		 */
 		dcon@d {
 			compatible = "olpc,xo1.75-dcon", "olpc,xo1-dcon";
@@ -147,6 +164,7 @@
 			stat0-gpios = <&gpio 100 GPIO_ACTIVE_HIGH>;
 			stat1-gpios = <&gpio 101 GPIO_ACTIVE_HIGH>;
 			load-gpios = <&gpio 142 GPIO_ACTIVE_HIGH>;
+			irq-gpios = <&gpio 126 GPIO_ACTIVE_LOW>;
 		};
 	};
 
@@ -173,7 +191,7 @@
 	status = "okay";
 };
 
-/* [VERIFY] which controller carries the external USB ports */
+/* External USB ports: the u2o EHCI [RECON: "pxa9xx ehci" behind a GL850G hub; port power gpio-148] */
 &usb_otg_phy0 {
 	status = "okay";
 };
@@ -251,7 +269,7 @@
 		interrupts = <99 IRQ_TYPE_EDGE_FALLING>;	/* [OFW] dr-gpios 99 */
 		irq-gpios = <&gpio 99 GPIO_ACTIVE_LOW>;
 		reset-gpios = <&gpio 98 GPIO_ACTIVE_LOW>;	/* [OFW] */
-		/* [VERIFY] controller coordinate space: recon v2 EVIOCGABS */
+		/* [RECON] EVIOCGABS on the stock kernel: X 0-1200, Y 0-900, 4 slots */
 		touchscreen-size-x = <1200>;
 		touchscreen-size-y = <900>;
 	};
@@ -272,7 +290,7 @@
 	#address-cells = <0>;
 	spi-slave;
 	status = "okay";
-	ready-gpios = <&gpio 113 GPIO_ACTIVE_HIGH>;	/* [VERIFY] OFW "ack-gpios" 113 */
+	ready-gpios = <&gpio 113 GPIO_ACTIVE_HIGH>;	/* [OFW] ack-gpios, [RECON] gpio-113 "olpc-ec-1.75 ACK" */
 
 	slave {
 		compatible = "olpc,xo1.75-ec";
