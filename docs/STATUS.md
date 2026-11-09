@@ -17,6 +17,15 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Audit of our kernels against the real XOs (2026-11-09) found three boot-breakers before any hardware boot:**
+  1. **XO-4: no fixed-regulator driver.** The DTS powers the SD slot, Wi-Fi and USB through fixed regulators; without
+     the driver the SD controller waits forever, so the root fs on the card never appears (boot hangs at rootwait).
+  2. **XO-4: no keyboard or touchpad driver** (the stock board config enables none). The real XO-4 has an AT keyboard
+     and a **Sentelic** touchpad behind the security processor. Added atkbd + psmouse with Sentelic support.
+  3. **XO-1's USB-Ethernet adapter (SMC2208) needs `pegasus`**, which we didn't build. Added, plus three other
+     common cheap-adapter drivers, for both XOs.
+  Also: GPIO keys (lid/tablet switches), the storage LED, and the XO-4 DTS now uses the **real values** from the recon
+  (framebuffer 0x7fc00000 from the firmware source, tablet switch gpio 130, DCON irq 126, USB port power gpio 148).
 - **WP-07 step 2 PASS (Hermes, 2026-11-09):** Python 2.7, GTK2 and GConf build on both boards after two architect fixes
   (cairo needs libpng for its SVG surface; GCC 14 leniency for the recipes revived from Buildroot 2021). check-elf PASS,
   QEMU 9/9 on both, Python 2 smoke tests identical on both. Roots: 106 MB (XO-1), 81 MB (XO-4). New SD image 05:21 UTC.
