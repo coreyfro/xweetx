@@ -17,6 +17,11 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **WP-07 step 2 PASS (Hermes, 2026-11-09):** Python 2.7, GTK2 and GConf build on both boards after two architect fixes
+  (cairo needs libpng for its SVG surface; GCC 14 leniency for the recipes revived from Buildroot 2021). check-elf PASS,
+  QEMU 9/9 on both, Python 2 smoke tests identical on both. Roots: 106 MB (XO-1), 81 MB (XO-4). New SD image 05:21 UTC.
+- **WP-HW1 PASS (Hermes):** recon of both real XOs is in `recon/2026-11-09/`; serial link to the XO-1 works.
+  XO-4 has security off (`ww`), XO-1 has a developer key: both can boot our SD card.
 - **xiox front-end engine works end to end in secure mode (2026-11-08, xiox repo `frontends/common/`).**
   Python 2.7/3 library: SSH control + tunnel (Dropbear-compatible), nxproxy, DevTools, tuning, embedding the
   remote page into the activity's page area. Tested through a real SSH server with the restricted key:
