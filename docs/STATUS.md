@@ -8,6 +8,11 @@
 ## Needs you (none blocking)
 1. Robot program, whenever: which Raspberry Pi OS release and CoderBot version? (Decided: **one robot and one XO per kid**.)
 2. Optional: `/loop` with a standing instruction if you want work to continue while you're away.
+4. **Agent-aware user bio** on your website: share the link when it's up. Then it goes into a `CLAUDE.md` in both
+   repos (who you are, decisions, working style, safety rules) and informs anything written in your name.
+5. **Email to libertas-dev@lists.infradead.org** (on hold until the bio exists): a short hello saying real XO-1s run
+   libertas/libertas_tf on 6.18, so the driver has users. You send it; agents never post to the list. Claude drafts it
+   on request; the WP-HW2 results follow in a second mail.
 
 Decided on 2026-11-07 (SPEC sections 3, 9, 10, 11): Sugar 0.96.3 as XWEETX v1; XWEETX/Desktop sessions
 switched in use ("Switch to XWEETX"); **v0.1 = proof of concept, no app sharing** (collaboration in v0.2/0.3,
