@@ -122,3 +122,18 @@ changed in `board/`, `configs/`, or `package/` by the build agent.
 - `scripts/qemu-test-xo1.sh` / `scripts/qemu-test-xo4.sh` on the new images (no new images)
 - python2.7/libgtk/libgconf presence + `du -sh target` (no new images)
 - Python 2 smoke tests under qemu-i386 / qemu-arm
+
+
+## Architect review (2026-11-09): decision on cairo SVG
+
+**Excellent report.** The chain is right except one link: cairo's SVG *output* surface does **not** need
+librsvg. In cairo 1.18.4's `meson.build`, `CAIRO_HAS_SVG_SURFACE` is set whenever **libpng** is found;
+librsvg is only looked up for cairo's own tests (`CAIRO_CAN_TEST_SVG_SURFACE`). Buildroot's cairo has
+`BR2_PACKAGE_CAIRO_PNG`, which our build didn't enable, so the SVG surface was off.
+
+**Fix (your option (c), but without patching Buildroot):** `package/libgtk2/Config.in` now selects
+`BR2_PACKAGE_CAIRO_PNG`. Verified: both configs resolve; cairo gets `-Dpng=enabled`; no librsvg, no Rust.
+
+**Rebuild instructions:** pull, then because cairo's options changed after it was built,
+`make O=output/xo1 cairo-dirclean libgtk2-dirclean` (same for xo4), then `scripts/build-both.sh`.
+Then run checks 2-4 from WP-07 step 2 as planned.

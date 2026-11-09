@@ -8,7 +8,10 @@ config BR2_PACKAGE_LIBGTK2
 	depends on BR2_TOOLCHAIN_HAS_SYNC_4 # pango -> harfbuzz
 	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_4_8 # pango -> harfbuzz
 	select BR2_PACKAGE_AT_SPI2_CORE # provides atk since 2022
-	select BR2_PACKAGE_CAIRO_ZLIB # PS/PDF/SVG surfaces (merged into zlib option)
+	select BR2_PACKAGE_CAIRO_ZLIB # PS/PDF surfaces
+	# cairo builds its SVG surface whenever libpng is present (librsvg is only for
+	# cairo's tests); GTK+ 2 configure hard-requires cairo-svg.h.
+	select BR2_PACKAGE_CAIRO_PNG
 	select BR2_PACKAGE_CAIRO
 	select BR2_PACKAGE_LIBGLIB2
 	select BR2_PACKAGE_PANGO
