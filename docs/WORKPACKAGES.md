@@ -144,13 +144,17 @@ Steps (start the WP-07 step 2 rebuild first, in tmux; these don't need the build
    `ssh -t <xo> "su -c 'sh /tmp/xo-recon.sh /tmp'"` (OLPC root has no password; `-t` because su may want a tty).
    Copy back `/tmp/xo-recon2-*.tar.gz` and commit them under `recon/2026-11-09/` (already redacted by default).
    Report: board, firmware version (`Q2xxx` / `Q7xxx`), errors.log line count.
-2. **Serial link to the XO-4** (USB null-modem between the agent machine and the XO-4):
-   * XO-4 side, as root: check `dmesg | grep -i ftdi` and that `/dev/ttyUSB0` exists; then
-     `setsid agetty -L 115200 ttyUSB0 vt100 &` (temporary; gone at reboot).
-   * Agent side: `tools/xo_serial_broker.py --port /dev/ttyUSB0 --log-dir serial-logs`, then
+2. **Serial link to the XO-1** (USB null-modem between the agent machine and the **XO-1**; the XO-1 already shows
+   `FTDI USB Serial Device converter now attached to ttyUSB0`, so its kernel has the driver):
+   * XO-1 side, as root: confirm `/dev/ttyUSB0` exists; then `setsid /sbin/agetty -L 115200 ttyUSB0 vt100 &`
+     (temporary; gone at reboot. OLPC 11.3 is Fedora 14; if `agetty` takes its arguments in the old order, use
+     `/sbin/agetty -L ttyUSB0 115200 vt100`).
+   * Agent side: find the agent's end of the cable (`dmesg | grep ttyUSB`, usually `/dev/ttyUSB0`), then
+     `tools/xo_serial_broker.py --port /dev/ttyUSBx --log-dir serial-logs` and
      `tools/xo_serial_client.py run '' --until 'login:'`.
-   * Accept: the `login:` prompt comes back through the broker. **Do not log in over serial:** the broker logs
-     every keystroke, so a password typed there would land in the log. Stop the agetty afterwards.
+   * Accept: the XO-1's `login:` prompt comes back through the broker. **Do not log in over serial:** the broker
+     logs every keystroke, so a password typed there would land in the log. Stop the agetty afterwards.
+   * Later (M3, the XO-4 kernel bring-up) the cable moves to the XO-4; the XO-1 runs mainline Linux already.
 3. Report: a short `docs/HW-REPORT-2026-11-09.md` with the commands run and their output tails.
 
  robot client (absorbed into WP-15; kept as its first preset)
