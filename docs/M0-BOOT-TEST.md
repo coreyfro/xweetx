@@ -23,7 +23,7 @@ it permanent; don't, unless the owner decides to.) The XO-1's firmware console i
 the USB null-modem only carries Linux's console once our kernel runs (`console=ttyUSB0`), so start the serial
 broker on the agent before typing `boot`.
 
-: test the detection by hand (no card needed)
+## Step 1: test the detection by hand (no card needed)
 
 Power on and press **Esc** during the countdown to get to the `ok` prompt.
 Type each line and note the output. Each line is read-only.
@@ -31,8 +31,8 @@ Type each line and note the output. Each line is read-only.
 ```
 ok " /" find-package drop " compatible" rot get-package-property drop get-encoded-string type
 ```
-Expected output: `olpc,xo-cl4` on the XO-4. Record what the XO-1 prints;
-`om-xo4?` needs it to *differ*.
+Expected output: `olpc,xo-cl4` on the XO-4. On the XO-1 this line fails (its tree has no root
+`compatible`, per the recon); that is expected and harmless, and it is exactly why `om-xo4?` returns false there.
 
 ```
 ok " olpc,xo-cl4" " olpc,xo-cl4" $= .
