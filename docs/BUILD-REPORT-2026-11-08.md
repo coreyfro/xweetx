@@ -197,8 +197,6 @@ c) Toolchain GCC downgrade (not recommended; everything else builds fine on 14.3
 Re-run after the fix: `make O=output/<board> libgtk2-dirclean`, then `build-both.sh`;
 cairo does not need another dirclean (its options are unchanged now).
 
-
-
 ## Architect review 2 (2026-11-09): GCC 14 errors in libgtk2
 
 Option (a), applied more widely. The shared leniency flags (`OLPC_LEGACY_CFLAGS` in `package/olpc-python2.mk`:
@@ -209,3 +207,75 @@ Verified with `printvars`; both configs resolve.
 
 Rebuild: `make O=output/<board> libgtk2-dirclean` (gconf-legacy too if it was reached), then `build-both.sh`.
 python2 already built fine, so it doesn't need a dirclean.
+
+## Final result 2026-11-09 (retry after Architect review 2): **PASS**
+
+Commands:
+
+```sh
+git pull --rebase origin main            # -> da4a6a4 (legacy CFLAGS for libgtk2/gconf-legacy/python2)
+make O=output/xo1 libgtk2-dirclean gconf-legacy-dirclean   # gconf-legacy had .stamp_built on both boards
+make O=output/xo4 libgtk2-dirclean gconf-legacy-dirclean   # python2: never built, nothing to clean
+scripts/build-both.sh                    # tmux
+```
+
+`build-logs/progress.txt`:
+
+```
+2026-11-09T05:05:22Z START xo1
+2026-11-09T05:13:16Z OK xo1          (8 m)
+2026-11-09T05:13:30Z START xo4
+2026-11-09T05:21:21Z OK xo4          (8 m)
+2026-11-09T05:21:35Z OK sdimage
+2026-11-09T05:21:35Z DONE
+```
+
+Check 2 — `scripts/check-elf.sh ../buildroot both`:
+
+```
+xo1: scanned 362 ELF files; SSE problems: 0; half-float imports: 0
+xo4: scanned 357 ELF files; newer-than-ARMv7: 0
+PASS
+```
+
+Check 2 — QEMU boot tests (full output):
+
+```
+# scripts/qemu-test-xo1.sh ../linux-6.18 ../buildroot/output/xo1/images/rootfs.ext2
+init scripts OK=9 FAIL=0  illegal-instruction=0  ENOSYS=0
+  Starting syslogd: OK / klogd: OK / udevd: OK / system dbus-daemon: OK / network: OK
+  Starting Xorg: OK / NetworkManager: OK / crond: OK / dropbear sshd: OK
+PASS
+
+# scripts/qemu-test-xo4.sh ../linux-6.18 ../buildroot/output/xo4/images/rootfs.ext2
+init scripts OK=9 FAIL=0  illegal-instruction=0  ENOSYS=0
+  (same 9 services, all OK)
+PASS
+```
+
+Check 3 — presence and size (both boards):
+
+| board  | python2.7        | libgtk-x11-2.0.so.0.2400.33 | libgconf-2.so.4.1.5 | du -sh target |
+|--------|------------------|------------------------------|---------------------|---------------|
+| xo1    | 13,392 B         | 5,274,120 B                  | 226,680 B           | **106 MB**    |
+| xo4    | 5,204 B          | 3,037,692 B                  | 136,492 B           | **81 MB**     |
+
+Root-partition budget is 1536 MB — both boards are far under it.
+
+Check 4 — Python 2 smoke tests under qemu-user, exact output:
+
+```
+$ qemu-i386 -cpu pentium2 -L .../xo1/target .../target/usr/bin/python2.7 -c "import sys, zlib, hashlib, pyexpat, zipfile; print sys.version.split()[0], hashlib.md5('xo').hexdigest()"
+2.7.18 f13dfee35a80a761918d326acd591d12
+
+$ qemu-arm -cpu cortex-a15 -L .../xo4/target .../target/usr/bin/python2.7 -c "..."
+2.7.18 f13dfee35a80a761918d326acd591d12
+```
+
+**Discrepancy vs the work package:** the WP expected `1e3f2d9b0c4f5d55e0b26f6bc0c8ee42`, but the
+host-verified md5 of `xo` is `f13dfee35a80a761918d326acd591d12` (`printf 'xo' | md5sum`),
+so the guest output is correct and the expected string in the WP is a typo. Both boards
+are byte-identical; zlib, hashlib, pyexpat and zipfile all import and run.
+
+SD image: `output/sdimage/olpc-modern-sd.img` regenerated at 2026-11-09T05:21:35Z
+(3,628,072,960 B) — now includes the Python 2.7 / GTK2 / GConf runtime base.
