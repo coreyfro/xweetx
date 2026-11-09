@@ -207,6 +207,12 @@ Steps, on the XO-1 booted from our card, over SSH through the USB-Ethernet adapt
 5. **Revert:** `reboot` (or `modprobe -r libertas_tf_usb libertas_tf mac80211; modprobe usb8xxx`).
    Confirm the full-MAC driver is back (`dmesg | grep usb8388`).
 
+**Upstream:** `libertas`/`libertas_tf` are marked **Orphan** in MAINTAINERS (no maintainer; patches go through
+linux-wireless), but `libertas-dev@lists.infradead.org` is active in 2026 (syzbot fixes, reviews). Orphaned drivers
+with no visible users get removed (hgpk in 7.3, DCON in 6.13), so once this WP has numbers the **owner** posts a short
+"real XO-1 users, here's thinfirm on 6.18" report there. Agents never post to the list.
+Watch the list for libertas_tf changes before each kernel bump (WP-11).
+
 **Report** `docs/HW-REPORT-<date>-wifi.md`: the matrix with numbers, CPU use per driver, dmesg excerpts,
 and anything odd (scan results missing, rate stuck at 1 Mb/s, firmware resets).
 
@@ -282,5 +288,7 @@ Geode; the Geode AES engine should carry CCMP, while SAE's one-off handshake mat
 * **Why it's parked:** there are no public datasheets or register maps for the chip, and legal clean-room
   separation needs care (one agent analyses and writes a spec; a different one writes code from the spec only).
   WP-HW2 may make most of it unnecessary: if soft-MAC works, WPA3 needs no firmware changes at all.
+* **People:** libertas-dev still has regulars who know the OLPC thinfirm history; ask there (owner posts)
+  before starting, since documentation or source may exist that isn't public.
 * **Revisit:** after WP-HW2 reports. If soft-MAC is good enough, this stays a fun project; if soft-MAC is
   missing something we need, this becomes a real work package with an agent pair (analyst + implementer).
