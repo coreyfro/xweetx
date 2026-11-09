@@ -96,7 +96,7 @@
 
 		storage-led {
 			gpios = <&gpio 10 GPIO_ACTIVE_HIGH>;	/* [OFW] */
-			linux,default-trigger = "disk-activity";
+			linux,default-trigger = "mmc1";	/* SD card slot (alias mmc1): blinks on card access */
 		};
 	};
 
