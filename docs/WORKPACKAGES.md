@@ -85,7 +85,7 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   register map from the stock firmware's tree), then enable `audio-codec@1a` with an audio-graph-card as in the XO-1.75 DTS.
 * Accept: `aplay -l` lists the card; `speaker-test` is audible. Architect review of the DTS.
 
-### WP-07: legacy Sugar 0.94 stack (largest package)
+### WP-07: legacy Sugar stack, 0.96.3 since 2026-11-07 (largest package)
 * Do: recipes in `package/`, in dependency order: python2.7 (host + target),
   gtk2 (+ atk/pango/cairo from Buildroot), pygobject 2.28, pycairo (py2), pygtk 2.24,
   dbus-python (py2), gconf + python bindings, telepathy-glib/-python, avahi
@@ -123,7 +123,7 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
     `python2 -c "import gtk, gobject, dbus, gconf, rsvg, wnck, hippo, xapian, sugar"` succeeds on both targets.
   * Follow-up (architect): GConf schema registration at first boot (installed unregistered at build time).
 
- Wi-Fi bake-off + Pi 5 hotspot
+### WP-08: Wi-Fi bake-off + Pi 5 hotspot
 * Do: wpa_supplicant vs iwd as NetworkManager backends, on both XOs, against a
   Pi 5 hotspot (2.4 GHz channel 6, WPA2-CCMP, PMF off).
 * Accept: a table per XO and backend: connect time, RSS, 30-minute stability with
