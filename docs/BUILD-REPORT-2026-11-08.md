@@ -1,0 +1,124 @@
+# Build report — WP-07 step 2 (Sugar runtime base), Pi 5 (2026-11-08)
+
+Build agent: Hermes. Host: Raspberry Pi 5 (4x A76, 8 GB, aarch64). Repo at
+`~/Build/Personal/xweetx` at `44aba57` (WP-07 step 2: Python 2.7 + GTK2 + GConf added to
+the shared package set; defconfigs regenerated and validated).
+
+**Result: FAIL — `libgtk2 2.24.33` configure fails on both boards with the identical error:
+`Can't find cairo-svg.h`.** Returned to the architect per the work package (recipe /
+shared-package-set matter; no package-set or recipe change was made by the build agent).
+
+## Commands run
+
+```sh
+cd ~/Build/Personal/xweetx && git pull --rebase origin main        # -> 44aba57, clean
+mv ~/Build/Personal/build-logs/progress.txt ~/Build/Personal/build-logs/progress-2026-11-08a.txt
+tmux new -s xobuild ~/Build/Personal/xweetx/scripts/build-both.sh
+```
+
+`build-logs/progress.txt` (full):
+
+```
+2026-11-08T16:12:23Z START xo1
+2026-11-08T17:47:15Z FAIL xo1          (1 h 35 m, libgtk2 configure)
+2026-11-08T17:47:15Z START xo4
+2026-11-08T19:23:52Z FAIL xo4          (1 h 37 m, libgtk2 configure)
+2026-11-08T19:23:52Z DONE
+```
+
+No images were produced; no `sdimage` stage was attempted (needs OK xo1 + OK xo4).
+`build/` dirs were **not** cleaned (failure path), so all package logs remain on disk.
+
+## Failing package: libgtk2-2.24.33 (both boards)
+
+`build-logs/xo1-build.log` / `xo4-build.log`, last 50 lines (the two long
+configure-command lines are elided with `…`; full text in the log files):
+
+```
+checking for XAddConnectionWatch... yes
+checking for XkbQueryExtension... yes
+checking for XShapeCombineMask... yes
+checking for XSyncQueryExtension... yes
+checking for X11/extensions/sync.h... yes
+checking for XShmAttach... yes
+checking for sys/ipc.h... yes
+checking for sys/shm.h... yes
+checking X11/extensions/XShm.h... yes
+checking for Xinerama support on XFree86... yes
+checking Pango flags… -lpangocairo-1.0 -lpango-1.0 -lgobject-2.0 -lglib-2.0 -lharfbuzz -lcairo
+checking ATK flags… -latk-1.0 -lgobject-2.0 -lglib-2.0
+checking for library containing gethostent... none required
+checking for library containing setsockopt... none required
+checking for library containing connect... none required
+checking for struct sockaddr_un.sun_len... no
+checking libpapi... checking for papiServiceCreate in -lpapi... no
+checking for cairo-pdf.h... yes
+checking for cairo-ps.h... yes
+checking for cairo-svg.h... no
+configure: error:
+*** Can't find cairo-svg.h. You must build Cairo with the
+*** svg backend enabled.
+make[1]: *** [package/pkg-generic.mk:263: .../output/xo1/build/libgtk2-2.24.33/.stamp_configured] Error 1
+make: *** [Makefile:83: _all] Error 2
+```
+
+(XO-4 tail is identical apart from the sysroot paths; same error, same two make lines.)
+
+Package logs (preserved, not cleaned):
+
+- `buildroot/output/xo1/build/libgtk2-2.24.33/config.log` — error at `configure:27138`
+- `buildroot/output/xo4/build/libgtk2-2.24.33/config.log` — same
+
+## Root cause (evidence)
+
+1. GTK+ 2.24.33 `configure.ac` makes the cairo **svg** (and pdf/ps) backends mandatory
+   when a GDK target is enabled (ours: `--with-gdktarget=x11`):
+
+   ```
+   AC_CHECK_HEADER(cairo-svg.h,,AC_MSG_ERROR([
+   *** Can't find cairo-svg.h. You must build Cairo with the
+   *** svg backend enabled.]))
+   ```
+
+   There is no `--disable-svg`-style opt-out.
+2. Buildroot 2026.02.3's `package/cairo/cairo.mk` (cairo 1.18.4, meson) passes
+   `-Dlzo/-Dfreetype/-Dglib/-Dxcb/-Dxlib/-Dpng/-Dtee/-Dzlib` and **nothing for the
+   `svg`/`pdf` surfaces** — no `BR2_PACKAGE_CAIRO_SVG` option exists in
+   `package/cairo/Config.in` in this release. The svg surface therefore falls to meson
+   `auto` and is disabled, because cairo's SVG surface requires **librsvg**.
+3. The failed build's own meson summary (`output/xo1/build/cairo-1.18.4/buildroot-build/
+   meson-logs/meson-log.txt`): `PDF : YES` / `SVG : NO`. Staging sysroot contains
+   `cairo-pdf.h`, `cairo-ps.h` — no `cairo-svg.h`.
+4. In this Buildroot, `BR2_PACKAGE_LIBRSVG` `depends on BR2_PACKAGE_HOST_RUSTC_TARGET_ARCH_SUPPORTS`
+   (librsvg 2.x is Rust-based) — enabling it adds a host Rust toolchain plus the
+   gdk-pixbuf dependency chain to **both** shared configs.
+
+Build got as far as: cairo 1.18.4, pango 1.56.4, atk, gdk-pixbuf, xorg7 and host-libgtk2
+all present in the sysroot; **libgtk2 target package failed at configure**; gconf-legacy
+3.2.6 was mid-build (configure stage) when the failure stopped the build; python2 was not
+reached (it does not depend on gtk2; its recipe was already proven in the cloud-container
+build per STATUS.md). The revived recipes (`package/python2`, `package/libgtk2`,
+`package/gconf-legacy`) live in this repo (BR2_EXTERNAL), not in the Buildroot tree.
+
+## Options for the architect (no preference applied by the build agent)
+
+a) **Patch `package/libgtk2` (xweetx recipe):** relax the cairo-svg hard error (e.g. drop
+   the `AC_CHECK_HEADER(cairo-svg.h)` error from configure.ac via a small patch). GTK2
+   then has no SVG *output* surface (cairo_svg_*); icon loading goes through gdk-pixbuf,
+   not cairo-svg, so the Sugar stack is unaffected. Smallest footprint; no Rust.
+b) **Add librsvg to the shared package set** (`BR2_PACKAGE_LIBRSVG=y` in
+   `board/common/packages.fragment`, regenerate defconfigs): pulls host-rustc + gdk-pixbuf
+   for both targets; gives a real SVG surface and gdk-pixbuf SVG loading, at a significant
+   build-time and image-size cost on the 256 MB XO-1.
+c) **Patch Buildroot's cairo recipe** to pass `-Dsvg=enabled`/`-Dpdf=enabled` and depend
+   on librsvg: same cost as (b), plus an upstream-recipe patch to carry.
+
+Until the architect decides, the build stays failed at libgtk2 on both boards; nothing was
+changed in `board/`, `configs/`, or `package/` by the build agent.
+
+## Not run (blocked by the build failure)
+
+- `scripts/check-elf.sh ../buildroot both`
+- `scripts/qemu-test-xo1.sh` / `scripts/qemu-test-xo4.sh` on the new images (no new images)
+- python2.7/libgtk/libgconf presence + `du -sh target` (no new images)
+- Python 2 smoke tests under qemu-i386 / qemu-arm
