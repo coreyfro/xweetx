@@ -197,3 +197,15 @@ c) Toolchain GCC downgrade (not recommended; everything else builds fine on 14.3
 Re-run after the fix: `make O=output/<board> libgtk2-dirclean`, then `build-both.sh`;
 cairo does not need another dirclean (its options are unchanged now).
 
+
+
+## Architect review 2 (2026-11-09): GCC 14 errors in libgtk2
+
+Option (a), applied more widely. The shared leniency flags (`OLPC_LEGACY_CFLAGS` in `package/olpc-python2.mk`:
+`-Wno-error=incompatible-pointer-types -Wno-error=implicit-function-declaration -Wno-error=int-conversion
+-Wno-error=implicit-int -Wno-error=return-mismatch -std=gnu11`) were wired into the 18 generated recipes but not
+into the three revived from Buildroot 2021. Now **libgtk2, gconf-legacy and python2** use them too.
+Verified with `printvars`; both configs resolve.
+
+Rebuild: `make O=output/<board> libgtk2-dirclean` (gconf-legacy too if it was reached), then `build-both.sh`.
+python2 already built fine, so it doesn't need a dirclean.
