@@ -1,8 +1,10 @@
 \ OLPC Modern -- one boot script for both XO-1 (x86) and XO-4 (ARM)
 \
 \ Location on the SD card: partition 1 (FAT32, label XOBOOT), file \boot\olpc.fth
-\ Both firmwares search  ext:\boot\olpc.fth  (XO-4) / sd:\boot\olpc.fth (XO-1)
-\ on their own; nothing has to be changed in firmware settings.
+\ The XO-4 firmware (Q7C07) finds  ext:\boot\olpc.fth  on its own.
+\ The XO-1 firmware (Q2F20) boots internal NAND directly and never looks at the
+\ SD card: start this script by hand with  ok boot sd:\boot\olpc.fth
+\ (recon 2026-11-09; see docs/M0-BOOT-TEST.md).
 \
 \ Files next to this script on the same partition:
 \     \boot\bzImage-xo1     XO-1 kernel (no initrd)

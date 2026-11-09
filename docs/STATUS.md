@@ -22,6 +22,11 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Spec doc + lifecycle plan (2026-11-09):** https://claude.ai/artifact/7VENcXpnytitAJGak8S1Ps (as-built spec plus a
+  draft lifecycle: 3-month patch drops, 18-month releases, A/B updates, signing, end of life). For review tonight.
+  - **Correction:** Buildroot 2026.02 is **not** an LTS release and is already out of support (LTS = `YYYY.02` of odd
+    years, 3 years each; 2025.02 to March 2028, next 2027.02). Fine for development; the first release rebases onto
+    2027.02 LTS. SPEC fixed. Also fixed: olpc.fth header (XO-1 needs a manual boot), WP-07 title, lost WP-08 heading.
 - **WP-HW2 written, modules in (2026-11-09): XO-1 Wi-Fi soft-MAC for WPA3/PMF.** The XO-1 kernel now builds
   `mac80211`, `libertas_tf` and `libertas_tf_usb` as modules, and the image ships `lbtf_usb.bin`. A blacklist in
   `/etc/modprobe.d/olpc-wifi.conf` keeps the experimental driver from loading by itself, so default behaviour
