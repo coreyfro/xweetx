@@ -129,7 +129,31 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
 * Accept: a table per XO and backend: connect time, RSS, 30-minute stability with
   `ping` (loss %, max latency), and reconnect after an AP reboot.
 
-### WP-09: robot client (absorbed into WP-15; kept as its first preset)
+### WP-HW1: first contact with the real XOs (Hermes, 2026-11-09)
+The XOs are on the owner's LAN. **The password comes from the owner; never write it into the repo, logs or reports.**
+* XO-4: `olpc@192.168.3.32`, OLPC OS 13.2.11, kernel 3.5.7. Normal SSH.
+* XO-1: `olpc@192.168.3.118`, **OLPC OS 11.3.0** (Fedora 14), kernel 2.6.35. Old SSH server (RSA/DSA host keys only):
+  `ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa olpc@192.168.3.118`
+  If key exchange also fails, add `-o KexAlgorithms=+diffie-hellman-group14-sha1,diffie-hellman-group1-sha1`
+  and, if needed, `-o Ciphers=+aes128-cbc`. Never ssh-dss.
+* **Read-only.** No installs, no config changes, nothing written to internal storage except `/tmp`.
+  No firmware or security commands (WP-04 rules apply).
+
+Steps (start the WP-07 step 2 rebuild first, in tmux; these don't need the build machine):
+1. **Recon, both XOs:** `scp tools/xo-recon.sh` to `/tmp` on each XO, then run it as root:
+   `ssh -t <xo> "su -c 'sh /tmp/xo-recon.sh /tmp'"` (OLPC root has no password; `-t` because su may want a tty).
+   Copy back `/tmp/xo-recon2-*.tar.gz` and commit them under `recon/2026-11-09/` (already redacted by default).
+   Report: board, firmware version (`Q2xxx` / `Q7xxx`), errors.log line count.
+2. **Serial link to the XO-4** (USB null-modem between the agent machine and the XO-4):
+   * XO-4 side, as root: check `dmesg | grep -i ftdi` and that `/dev/ttyUSB0` exists; then
+     `setsid agetty -L 115200 ttyUSB0 vt100 &` (temporary; gone at reboot).
+   * Agent side: `tools/xo_serial_broker.py --port /dev/ttyUSB0 --log-dir serial-logs`, then
+     `tools/xo_serial_client.py run '' --until 'login:'`.
+   * Accept: the `login:` prompt comes back through the broker. **Do not log in over serial:** the broker logs
+     every keystroke, so a password typed there would land in the log. Stop the agetty afterwards.
+3. Report: a short `docs/HW-REPORT-2026-11-09.md` with the commands run and their output tails.
+
+ robot client (absorbed into WP-15; kept as its first preset)
 * Do: `nx-libs` (nxproxy only) + pyhoca-cli or a shell launcher, plus a Sugar activity "Robot".
 * Accept: Blockly drag-and-drop from a Pi 5 Chromium kiosk is usable on both XOs over the hotspot.
 
