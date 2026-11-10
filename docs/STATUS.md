@@ -22,6 +22,9 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **M0 on the XO-1, first finding (2026-11-10):** the card's boot partition was FAT16 labelled as FAT32; the XO-1
+  firmware read garbage. Fixed (`genimage-sd.cfg` forces FAT32; verified with Buildroot's genimage + mtools).
+  Needs only `scripts/mk-sdimage.sh` and a card rewrite, or the one-line `sfdisk` relabel (docs/M0-BOOT-TEST.md).
 - **Spec doc + lifecycle plan (2026-11-09):** https://claude.ai/artifact/7VENcXpnytitAJGak8S1Ps (as-built spec plus a
   draft lifecycle: 3-month patch drops, a month-12 feature drop, a new base release every 24 months aligned
   with Buildroot LTS (owner decision 2026-11-09), A/B updates, signing, end of life). For review tonight.
