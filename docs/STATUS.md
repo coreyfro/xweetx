@@ -101,7 +101,7 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
   appended), `rootfs.ext4` 1.5 GB, SD8787 Wi-Fi firmware, `olpc_dcon.ko`. Not booted on hardware yet.
   * Binary scan: all 234 ELF files are ARMv7 (230 with VFPv3, 4 with no FP). Nothing targets a newer CPU than the PJ4B.
 - **Combined SD image built:** `olpc-modern-sd.img` (3.6 GB), MBR disk ID `0x4f4c5043`, all partitions 4 MiB-aligned:
-  p1 FAT32 `\boot\{olpc.fth,bzImage-xo1,zImage-xo4}` · p2 `xo1-root` · p3 `xo4-root` · p4 `xo-home`.
+  p1 FAT32 `\boot\{olpc.fth,bzimage.xo1,zimage.xo4}` · p2 `xo1-root` · p3 `xo4-root` · p4 `xo-home`.
   `mk-sdimage.sh` needed three fixes: genimage's `/home` mountpoint dir, Buildroot host tools on PATH,
   and boot files one level too deep.
   * **Still to do before a hardware test:** rebuild the XO-1 image (3 of the 4 QEMU-found fixes land then)

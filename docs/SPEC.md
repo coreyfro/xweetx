@@ -67,7 +67,7 @@ MBR with disk signature `0x4f4c5043`.
 
 | # | Label | FS | Size | Contents |
 |---|---|---|---|---|
-| 1 | XOBOOT | FAT32 | 128 MB | `\boot\olpc.fth`, `bzImage-xo1`, `zImage-xo4` |
+| 1 | XOBOOT | FAT32 | 128 MB | `\boot\olpc.fth`, `bzimage.xo1`, `zimage.xo4` |
 | 2 | xo1-root | ext4 | 1.5 GB | XO-1 root |
 | 3 | xo4-root | ext4 | 1.5 GB | XO-4 root |
 | 4 | xo-home | ext4 | rest | shared `/home` |

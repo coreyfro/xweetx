@@ -7,8 +7,10 @@
 \ (recon 2026-11-09; see docs/M0-BOOT-TEST.md).
 \
 \ Files next to this script on the same partition:
-\     \boot\bzImage-xo1     XO-1 kernel (no initrd)
-\     \boot\zImage-xo4      XO-4 kernel with the device tree appended
+\     \boot\bzimage.xo1     XO-1 kernel (no initrd)
+\     \boot\zimage.xo4      XO-4 kernel with the device tree appended
+\ File names stay 8.3 (like the stock vmlinuz / olpcrd.img): the XO-1 firmware
+\ (Q2F20) does not read FAT long file names (M0, 2026-11-10).
 \
 \ Root filesystems are found by MBR partition UUID (disk signature 4f4c5043):
 \     4f4c5043-02  XO-1 root      4f4c5043-03  XO-4 root
@@ -45,8 +47,8 @@
 \ ---------------------------------------------------------------- targets
 
 : om-boot-xo4  ( -- )
-   cr ." OLPC Modern: XO-4 (ARM) -- loading \boot\zImage-xo4" cr
-   " ${DN}\boot\zImage-xo4" expand$  to boot-device
+   cr ." OLPC Modern: XO-4 (ARM) -- loading \boot\zimage.xo4" cr
+   " ${DN}\boot\zimage.xo4" expand$  to boot-device
    " "  to ramdisk
    \ Kernel command line comes from the appended device tree (chosen/bootargs).
    " "  to boot-file
@@ -54,8 +56,8 @@
 ;
 
 : om-boot-xo1  ( -- )
-   cr ." OLPC Modern: XO-1 (x86) -- loading \boot\bzImage-xo1" cr
-   " ${DN}\boot\bzImage-xo1" expand$  to boot-device
+   cr ." OLPC Modern: XO-1 (x86) -- loading \boot\bzimage.xo1" cr
+   " ${DN}\boot\bzimage.xo1" expand$  to boot-device
    " "  to ramdisk
    " console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6"
       to boot-file
