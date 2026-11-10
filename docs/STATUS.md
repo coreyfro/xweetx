@@ -22,6 +22,12 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **M0 on the XO-1 done (2026-11-10, `docs/HW-REPORT-2026-11-10.md`):** `olpc.fth` works on the real XO-1. Two
+  firmware limits found and fixed: it can't read cards in its own SD slot (Linux can), and it can't read FAT long
+  file names. The XO-1 now starts from a **USB boot stick** (`ok boot u:\boot\olpc.fth`) built by `mk-sdimage.sh`,
+  with Linux on the card in the slot. Boot partition forced FAT32; kernels renamed `bzimage.xo1` / `zimage.xo4`.
+  New `scripts/check-bootmedia.py` verifies cards, sticks and images. Next: **WP-HW3** (rebuild from scratch,
+  write stick + card, first Linux boot on the XO-1).
 - **M0 on the XO-1, first finding (2026-11-10):** the card's boot partition was FAT16 labelled as FAT32; the XO-1
   firmware read garbage. Fixed (`genimage-sd.cfg` forces FAT32; verified with Buildroot's genimage + mtools).
   Needs only `scripts/mk-sdimage.sh` and a card rewrite, or the one-line `sfdisk` relabel (docs/M0-BOOT-TEST.md).

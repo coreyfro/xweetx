@@ -14,9 +14,12 @@ stock behaviour.
 
 **XO-4:** insert the card and power on. It should print `OLPC Modern: XO-4 (ARM)`.
 
-**XO-1: start our card by hand, once per boot.** Power on, press **Esc** during the countdown, then at `ok`:
+**XO-1: card in the slot, boot stick in USB, start it by hand once per boot.** The XO-1 firmware can't read
+cards in its own SD slot (found 2026-11-10; stock Linux reads the slot fine), so it starts from the **boot stick**
+(`olpc-modern-bootstick.img`, boot files only) and Linux takes its root from the card in the slot. Power on,
+press **Esc** during the countdown, then at `ok`:
 ```
-ok boot sd:\boot\olpc.fth
+ok boot u:\boot\olpc.fth
 ```
 It should print `OLPC Modern: XO-1 (x86)`. This changes nothing permanently. (`setenv boot-device ...` would make
 it permanent; don't, unless the owner decides to.) The XO-1's firmware console is on its keyboard and screen;
