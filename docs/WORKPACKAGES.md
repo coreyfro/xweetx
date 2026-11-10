@@ -11,12 +11,13 @@
    lines of any failing log, and the artifact paths. "It works" without a log
    counts as not done.
 4. **Change fragments, not generated files.** Edit `board/*/*.fragment`, then run
+   `scripts/mkdefconfig.sh`, `scripts/check-parity.sh` and `scripts/check-brconfig.sh`.
    After changing package options mid-build, `make <pkg>-dirclean` every package whose options changed
    (and its dependents), because Buildroot doesn't rebuild finished packages on option changes.
    Example: adding util-linux `mount` enabled libmount, so GLib then failed with
    `Dependency "mount" not found` until `util-linux-dirclean libglib2-dirclean`.
-   `scripts/mkdefconfig.sh`, `scripts/check-parity.sh` and `scripts/check-brconfig.sh`.
-5. **Kernel option changes** must pass `scripts/check-kconfig.sh` on 6.18 (and on 7.x for WP-11).
+5. **Kernel option changes** must pass `scripts/check-kconfig.sh` on 6.18 (and on 7.x for WP-11): no `MISMATCH`
+   lines and exit status 0 (before 2026-11-10 the script always exited 0; read old results by their output).
 6. **Escalate to the architect:** device tree changes, kernel boot failures, anything
    touching partitions, and any change to the shared package set.
 
@@ -193,7 +194,9 @@ Steps, on the XO-1 booted from our card, over SSH through the USB-Ethernet adapt
    Expect a new `wlan0`/`phyN` with station + ad-hoc modes and CCMP/CMAC listed (software ciphers).
    If the firmware load fails, record the full `dmesg` and go to step 5.
 3. **Test matrix** (change only the Pi's security, one row at a time; connect with **iwd** first:
-   `iwctl station wlan0 connect <ssid>`, since our wpa_supplicant is built without SAE; then NM):
+   `iwctl station wlan0 connect <ssid>`, since our wpa_supplicant is built without SAE; then NM).
+   iwd isn't started at boot on our image: start it with `/etc/init.d/disabled.S40iwd start` after step 2's
+   `nmcli dev set wlan0 managed no`, and stop it again before handing the interface back to NetworkManager:
    | Row | Pi hotspot | Expect, full-MAC | Expect, soft-MAC |
    |---|---|---|---|
    | A | WPA2-PSK, PMF off | works (baseline) | works |
@@ -224,8 +227,10 @@ hotspots for the robots), or soft-MAC as an option only.
 control may be weak; there is no AP mode (we don't need it). mac80211's software crypto costs CPU on a 433 MHz
 Geode; the Geode AES engine should carry CCMP, while SAE's one-off handshake math runs in userspace.
 
-### WP-HW3: M1 on the XO-1 — rebuild from scratch, write the boot stick and the card (Hermes, 2026-11-10)
-Context: `docs/HW-REPORT-2026-11-10.md`. The XO-1 starts from a **USB boot stick**; Linux runs from the card in the slot.
+### WP-HW3: M1 on the XO-1 — rebuild from scratch, write the card and the boot stick (Hermes, 2026-11-10)
+Context: `docs/HW-REPORT-2026-11-10.md`, including its second-pass review. The old card failed in the XO-1's slot
+because the firmware misparsed its boot partition; the corrected card has **not** been tried in the slot yet.
+So: **slot first** (`boot sd:`), the **boot stick** (`boot u:`) only as fallback.
 Also the first from-scratch test of `scripts/build-both.sh` with an empty output directory.
 
 1. **Pi 5, rebuild from scratch** (in tmux, about 3 h):
@@ -247,15 +252,26 @@ Also the first from-scratch test of `scripts/build-both.sh` with an empty output
 4. **Write the card** the same way when the owner moves it from the XO-1 to the agent's card reader (new
    kernel modules must match the new kernel): confirm the device, `dd` the SD image, verify with
    `--signature 0x4f4c5043`. Skip growing partition 4 for now.
+   * **SSH key for the tests** (root has no password and Dropbear refuses blank-password logins, so a key is
+     the only way in): `sudo mount /dev/sdX1 /mnt && sudo cp ~/.ssh/id_ed25519.pub /mnt/sshkeys.pub && sudo umount /mnt`
+     (create the key first with `ssh-keygen -t ed25519` if there is none). `S49sshkeys` installs it for root at
+     boot. Public key only; never copy a private key or a password onto a card.
 5. **First XO-1 Linux boot** (owner at the XO-1, Hermes on serial): start
    `tools/xo_serial_broker.py --port /dev/ttyUSBx --log-dir serial-logs` **before** power-on. Owner: card in the
-   slot, stick and USB-Ethernet in, power on, Esc, `boot u:\boot\olpc.fth`.
+   slot **before power-on**, USB-Ethernet in, **no stick yet**, power on, Esc.
+   * **Slot test first** (read-only): `dir sd:\boot` should list `olpc.fth`, `bzimage.xo1`, `zimage.xo4` with clean
+     names. Then `boot sd:\boot\olpc.fth`. Record exactly what each prints.
+   * **Only if the slot fails:** plug in the stick and `boot u:\boot\olpc.fth`. Optional extra (owner's choice, RAM
+     only, gone at power-off): `dev /sd  true to avoid-high-speed?  dend` then `dir sd:\boot` again, which makes the
+     firmware clock the card at 25 MHz; record whether the word exists and whether it helps.
    * Capture the whole serial log (kernel messages; there's no login on serial).
-   * On the XO-1's own keyboard (owner): Ctrl+Alt+F2, log in as `root` (development image: no password yet), then
-     `uname -a; cat /proc/cmdline; findmnt /; ip -br addr; lsmod | grep -E "libertas|usb8xxx|lbtf"; dmesg | grep -i -E "mmc|dcon|libertas" | tail -20`.
+   * Then over SSH (`ssh root@<address the adapter got>`), or on the XO-1's own keyboard (Ctrl+Alt+F2, `root`):
+     `uname -a; cat /proc/cmdline; findmnt /; ip -br addr; lsmod | grep -E "olpc_dcon|libertas|usb8xxx|lbtf"; dmesg | grep -i -E "mmc|dcon|libertas|sshkeys" | tail -20; ls /sys/class/backlight`.
    * If the screen stays frozen on firmware text: wait 2 minutes, check the router for `xo`; the serial log tells.
 6. **Accept:** kernel reaches userspace with root on `PARTUUID=4f4c5043-02` (the card in the slot), the
-   Ethernet adapter gets an address, serial log saved under `serial-logs/`. Report as `docs/HW-REPORT-<date>-m1.md`.
+   Ethernet adapter gets an address, SSH with the key works, `olpc_dcon` is loaded and `/sys/class/backlight/dcon-bl`
+   exists, serial log saved under `serial-logs/`. The report (`docs/HW-REPORT-<date>-m1.md`) states which boot
+   path worked: slot or stick.
 
 ### WP-09: robot client (absorbed into WP-15; kept as its first preset)
 * Do: `nx-libs` (nxproxy only) + pyhoca-cli or a shell launcher, plus a Sugar activity "Robot".

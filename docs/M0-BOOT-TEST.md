@@ -14,14 +14,15 @@ stock behaviour.
 
 **XO-4:** insert the card and power on. It should print `OLPC Modern: XO-4 (ARM)`.
 
-**XO-1: card in the slot, boot stick in USB, start it by hand once per boot.** The XO-1 firmware can't read
-cards in its own SD slot (found 2026-11-10; stock Linux reads the slot fine), so it starts from the **boot stick**
-(`olpc-modern-bootstick.img`, boot files only) and Linux takes its root from the card in the slot. Power on,
-press **Esc** during the countdown, then at `ok`:
+**XO-1: start our card by hand, once per boot.** Card in the slot **before** power-on. Power on, press **Esc**
+during the countdown, then at `ok`:
 ```
-ok boot u:\boot\olpc.fth
+ok boot sd:\boot\olpc.fth
 ```
-It should print `OLPC Modern: XO-1 (x86)`. This changes nothing permanently. (`setenv boot-device ...` would make
+It should print `OLPC Modern: XO-1 (x86)`. **Fallback** if the firmware still can't read the card in the slot: the
+boot stick (`olpc-modern-bootstick.img`, boot files only) in a USB port and `ok boot u:\boot\olpc.fth`; Linux
+then takes its root from the card in the slot. (2026-11-10: the slot failed with the old card image, whose boot
+partition the firmware misparsed; a card from the corrected image has not been tried in the slot yet. See below.) This changes nothing permanently. (`setenv boot-device ...` would make
 it permanent; don't, unless the owner decides to.) The XO-1's firmware console is on its keyboard and screen;
 the USB null-modem only carries Linux's console once our kernel runs (`console=ttyUSB0`), so start the serial
 broker on the agent before typing `boot`.
@@ -72,17 +73,22 @@ The kernel is expected to panic shortly after, because there is no root
 filesystem and the stock kernels need their initrd. That's fine: M0 tests
 the boot script, not the kernels.
 
-**Found on the XO-1 (2026-11-10):** `boot sd:\boot\olpc.fth` said `can't open boot device` and `dir sd:\` showed
-garbage names. Cause: our boot partition was FAT16 (mkfs.fat's default for 128 MB) but labelled FAT32 (type 0x0C),
-and the firmware believed the label. Fixed in `genimage-sd.cfg` (forced FAT32); regenerate with
-`scripts/mk-sdimage.sh` (no rebuild needed). Quick fix for an already-written card, from a Linux PC:
-`sudo sfdisk --part-type /dev/sdX 1 e` (relabels partition 1 as FAT16; undo with `... 1 c`).
-Read-only checks at `ok`: `dir sd:\`, `dir sd:1,\`, `dir sd:\boot`.
+**Found on the XO-1 (2026-11-10), causes confirmed in the Open Firmware source (openbios/openfirmware):**
+1. `boot sd:\boot\olpc.fth` said `can't open boot device` and `dir sd:\` showed garbage names. Our boot partition
+   was FAT16 with 65399 clusters (mkfs.fat's default for 128 MB). The firmware counts clusters without subtracting
+   the reserved and FAT sectors (`ofw/fs/fatfs/device.fth`), got 65528, which is over its FAT32 threshold of 65525,
+   and parsed the FAT16 volume as FAT32. The partition type byte plays no part (which is why relabelling it with
+   `sfdisk` changed nothing). Fixed: `genimage-sd.cfg` forces FAT32, far from the boundary.
+2. On a USB stick the script ran but the kernel gave `Can't open boot device`: the firmware skips FAT long-name
+   entries (`ofw/fs/fatfs/lookup.fth`: "ignore a VFAT long file name"), so only 8.3 names can be opened.
+   Kernels are now `bzimage.xo1` / `zimage.xo4`.
+3. **Not established:** that the firmware can't read cards in the XO-1's SD slot. Its SD driver supports
+   high-capacity cards and the XO-1's controller. Cause 1 explains the 16 GB card by itself; the one 2 GB test
+   (`Can't open directory`, hand-formatted) is a single unexplained data point. **Test the corrected card in the
+   slot first** (WP-HW3); the boot stick is the fallback.
 
-**Found on the XO-1 (2026-11-10), part 2:** the XO-1 firmware's SD slot can't read our cards (stock Linux reads the
-same slot fine), so the XO-1 boots the script from a **USB stick** (`ok boot u:\boot\olpc.fth`) while Linux uses the
-card in the slot. On the stick the script ran but `Can't open boot device` at the kernel: the firmware doesn't read FAT
-long file names. Kernels are now `bzimage.xo1` / `zimage.xo4` (8.3 names, like the stock `vmlinuz`).
+`scripts/check-bootmedia.py` checks 1 and 2 on any card, stick or image, using the firmware's own arithmetic.
+Read-only checks at `ok`: `dir sd:\`, `dir sd:\boot`, `dir u:\boot`.
 
 **Fail modes to report:** `$=` unknown; file not found (send the bootpath
 output from step 1); the wrong branch taken on either machine.

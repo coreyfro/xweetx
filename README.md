@@ -2,7 +2,7 @@
 
 A modern, performance-first Linux for the OLPC **XO-1** (i586 Geode) and **XO-4 Touch**
 (ARMv7 MMP3): mainline 6.18 LTS kernel, musl + BusyBox userspace built with Buildroot,
-Sugar 0.94 as the main interface, E16 as an alternative, and an NX thin client for
+Sugar 0.96.3 as the main interface, E16 as an alternative, and an NX thin client for
 Raspberry Pi 5 robots. One SD card boots both machines.
 
 * `docs/HERMES-START.md`: **start here** to get the build agent running

@@ -571,6 +571,18 @@ static int dcon_probe(struct i2c_client *client)
 	if (rc)
 		goto err_lookup;
 
+	/*
+	 * Firmware can hand over with the display frozen (DCONLOAD low; a quiet
+	 * boot shows its logo that way).  With freeze control off, nothing could
+	 * ever release it again, so give the panel back to the CPU here.
+	 */
+	if (dcon->frozen && dcon->load && !enable_freeze) {
+		gpiod_set_value_cansleep(dcon->load, 1);
+		dcon->load_time = ktime_get();
+		dcon->frozen = false;
+		dev_info(&client->dev, "display was frozen by firmware; released\n");
+	}
+
 	/* compat device: /sys/devices/platform/dcon/... */
 	dcon->pdev = platform_device_alloc("dcon", PLATFORM_DEVID_NONE);
 	if (!dcon->pdev) {
