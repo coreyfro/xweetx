@@ -69,6 +69,13 @@ The kernel is expected to panic shortly after, because there is no root
 filesystem and the stock kernels need their initrd. That's fine: M0 tests
 the boot script, not the kernels.
 
+**Found on the XO-1 (2026-11-10):** `boot sd:\boot\olpc.fth` said `can't open boot device` and `dir sd:\` showed
+garbage names. Cause: our boot partition was FAT16 (mkfs.fat's default for 128 MB) but labelled FAT32 (type 0x0C),
+and the firmware believed the label. Fixed in `genimage-sd.cfg` (forced FAT32); regenerate with
+`scripts/mk-sdimage.sh` (no rebuild needed). Quick fix for an already-written card, from a Linux PC:
+`sudo sfdisk --part-type /dev/sdX 1 e` (relabels partition 1 as FAT16; undo with `... 1 c`).
+Read-only checks at `ok`: `dir sd:\`, `dir sd:1,\`, `dir sd:\boot`.
+
 **Fail modes to report:** `$=` unknown; file not found (send the bootpath
 output from step 1); the wrong branch taken on either machine.
 
