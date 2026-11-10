@@ -2,15 +2,15 @@
 \
 \ Location on the SD card: partition 1 (FAT32, label XOBOOT), file \boot\olpc.fth
 \ The XO-4 firmware (Q7C07) finds  ext:\boot\olpc.fth  on its own.
-\ The XO-1 firmware (Q2F20) boots internal NAND directly and never looks at the
-\ SD card: start this script by hand with  ok boot sd:\boot\olpc.fth
-\ (recon 2026-11-09; see docs/M0-BOOT-TEST.md).
+\ The XO-1 firmware (Q2F20) boots internal NAND by default: start this script
+\ by hand with  ok boot sd:\boot\olpc.fth  (or from the boot stick with
+\ ok boot u:\boot\olpc.fth ).  See docs/M0-BOOT-TEST.md.
 \
 \ Files next to this script on the same partition:
 \     \boot\bzimage.xo1     XO-1 kernel (no initrd)
 \     \boot\zimage.xo4      XO-4 kernel with the device tree appended
-\ File names stay 8.3 (like the stock vmlinuz / olpcrd.img): the XO-1 firmware
-\ (Q2F20) does not read FAT long file names (M0, 2026-11-10).
+\ File names stay 8.3 (like the stock vmlinuz / olpcrd.img): Open Firmware's
+\ FAT code skips long-name entries (ofw/fs/fatfs/lookup.fth; M0, 2026-11-10).
 \
 \ Root filesystems are found by MBR partition UUID (disk signature 4f4c5043):
 \     4f4c5043-02  XO-1 root      4f4c5043-03  XO-4 root

@@ -34,7 +34,7 @@ This document records decisions. Anything marked **OPEN** still needs a decision
 | Init / devices | **BusyBox init + eudev** | Not mdev: NetworkManager and UPower need udev. |
 | Kernel | **6.18 LTS (6.18.60)**; XO-1 built from allnoconfig + fragments (10 MB resident vs 23.6 MB from i386_defconfig); in production, **7.x tracked** in CI (WP-11) | See section 6. |
 | XO-4 boot | zImage **with appended DTB**, bootargs in the DTB, no initrd | The firmware's own device tree uses vendor bindings that mainline won't bind. |
-| XO-1 boot | bzImage, bootargs from `olpc.fth`, no initrd; **started from a USB boot stick** (`ok boot u:\boot\olpc.fth`), root from the SD card in the slot | Mainline supports the XO-1 directly. Its firmware (Q2F20) can't read cards in its own SD slot, and reads only 8.3 file names (M0, 2026-11-10). |
+| XO-1 boot | bzImage, bootargs from `olpc.fth`, no initrd; started by hand with `ok boot sd:\boot\olpc.fth` (fallback: a USB boot stick, `ok boot u:\boot\olpc.fth`, root still from the SD card) | Mainline supports the XO-1 directly. Open Firmware opens only 8.3 file names and miscounts FAT clusters near the FAT16/32 boundary (M0, 2026-11-10; confirmed in its source). Whether the corrected card boots from the slot is tested in WP-HW3. |
 | Root lookup | `root=PARTUUID=4f4c5043-0N` | Device numbering changes between kernels. |
 | CFLAGS XO-1 | `-march=geode` (Buildroot `BR2_x86_geode`), -O2 | Compare -Os at M6. |
 | CFLAGS XO-4 | `-mcpu=marvell-pj4 -mfpu=neon -mfloat-abi=hard -mthumb` | Needs our Buildroot patch (`patches/buildroot/0001`). |
@@ -67,7 +67,7 @@ MBR with disk signature `0x4f4c5043`.
 
 | # | Label | FS | Size | Contents |
 |---|---|---|---|---|
-| 1 | XOBOOT | FAT32 (forced; must match type 0x0C) | 128 MB | `\boot\olpc.fth`, `bzimage.xo1`, `zimage.xo4` (8.3 names only) |
+| 1 | XOBOOT | FAT32 (forced: Open Firmware misparses FAT16 near the 65525-cluster boundary) | 128 MB | `\boot\olpc.fth`, `bzimage.xo1`, `zimage.xo4` (8.3 names only) |
 | 2 | xo1-root | ext4 | 1.5 GB | XO-1 root |
 | 3 | xo4-root | ext4 | 1.5 GB | XO-4 root |
 | 4 | xo-home | ext4 | rest | shared `/home` |

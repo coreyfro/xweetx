@@ -1,0 +1,21 @@
+#!/bin/sh
+# Development access: SSH keys for root come from the boot partition.
+#
+# Root has no password and Dropbear refuses blank-password logins, so without a key nobody can
+# log in over the network.  If partition 1 of the SD card holds \sshkeys.pub (an 8.3 name; here
+# /boot/sshkeys.pub), its public keys are installed for root at every boot.  No file: no keys,
+# and no remote access.  The file is the single switch; nothing is baked into the image.
+K=/boot/sshkeys.pub
+A=/root/.ssh/authorized_keys
+case "$1" in
+start)
+    if [ -s "$K" ]; then
+        mkdir -p /root/.ssh && chmod 700 /root/.ssh
+        tr -d '\r' < "$K" > "$A" && chmod 600 "$A"
+        echo "sshkeys: $(grep -c . "$A") key(s) installed from $K"
+    else
+        rm -f "$A"
+        echo "sshkeys: no $K, remote root login is off"
+    fi
+    ;;
+esac
