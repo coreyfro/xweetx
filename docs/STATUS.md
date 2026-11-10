@@ -22,6 +22,14 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Second-pass review (2026-11-10), details in `docs/HW-REPORT-2026-11-10.md`:** the Open Firmware source
+  confirms the 8.3-names finding, but shows the "XO-1 can't read its SD slot" conclusion was **not** established:
+  the firmware miscounted clusters on our old FAT16 boot partition and parsed it as FAT32. The corrected card will
+  probably boot straight from the slot; WP-HW3 now tests **slot first, stick as fallback**. Also fixed before the
+  first boot: `olpc_dcon` now loads on the XO-1 and releases a firmware-frozen screen; key-only SSH via
+  `\sshkeys.pub` on the boot partition (there was no way to log in remotely); USB keyboards/mice enabled;
+  `check-kconfig.sh` now fails properly. Verified: both kernels' configs clean, XO-1 kernel and the DCON module
+  for both boards compile, both media images pass `check-bootmedia.py`.
 - **M0 on the XO-1 done (2026-11-10, `docs/HW-REPORT-2026-11-10.md`):** `olpc.fth` works on the real XO-1. Two
   firmware limits found and fixed: it can't read cards in its own SD slot (Linux can), and it can't read FAT long
   file names. The XO-1 now starts from a **USB boot stick** (`ok boot u:\boot\olpc.fth`) built by `mk-sdimage.sh`,

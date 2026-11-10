@@ -104,3 +104,9 @@ CONFIG_SND=y
 CONFIG_POWER_SUPPLY=y
 CONFIG_BATTERY_OLPC=y
 # camera drivers (CaFe / mmp-camera) deferred: need MEDIA + COMMON_CLK, not on critical path
+# USB keyboards and mice: a way in when a built-in keyboard is dead (common on XO-1s) or not yet
+# working (XO-4 bring-up: its keyboard sits behind the security processor)
+CONFIG_HID_SUPPORT=y
+CONFIG_HID=y
+CONFIG_HID_GENERIC=y
+CONFIG_USB_HID=y

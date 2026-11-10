@@ -5,7 +5,10 @@
 Read-only check of an OLPC Modern SD card / boot stick (or its .img file), for
 everything the XO firmware tripped over in M0 (2026-11-10):
   * MBR partition 1 is type 0x0C (FAT32 LBA) and bootable
-  * the filesystem in it really is FAT32 (by cluster count, like a firmware would)
+  * the filesystem in it really is FAT32, by the FAT specification's cluster count AND by
+    Open Firmware's own count (ofw/fs/fatfs/device.fth: it does not subtract the reserved and
+    FAT sectors, so a FAT16 volume within a few hundred clusters of 65525 is parsed as FAT32;
+    that is what scrambled the 2026-11-09 card)
   * \\boot holds olpc.fth, bzimage.xo1, zimage.xo4 with plain 8.3 names
     (no FAT long-name entries: the XO-1 firmware cannot read them)
   * with --expect: each boot file's SHA-256 matches the build's BOOTFILES.sha256
@@ -67,6 +70,10 @@ def main():
         clusters = (tot - res - nfats * fsz - rootsecs) // spc
         kind = "FAT12" if clusters < 4085 else "FAT16" if clusters < 65525 else "FAT32"
         print(f"filesystem: {kind} ({clusters} clusters of {spc * bps} bytes), label {bs[71:82] if kind == 'FAT32' else bs[43:54]}")
+        ofw_clusters = (tot - rootsecs) // spc        # Open Firmware's bpb>device arithmetic
+        ofw_kind = "FAT12" if ofw_clusters < 4085 else "FAT16" if ofw_clusters < 65525 else "FAT32"
+        if ofw_kind != kind:
+            fail(f"Open Firmware would count {ofw_clusters} clusters and parse this {kind} volume as {ofw_kind}")
         if kind != "FAT32" or fsz16 != 0:
             fail(f"filesystem is {kind}, but partition type says FAT32")
             return finish(bad)
