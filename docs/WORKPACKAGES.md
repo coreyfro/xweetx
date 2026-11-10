@@ -224,6 +224,39 @@ hotspots for the robots), or soft-MAC as an option only.
 control may be weak; there is no AP mode (we don't need it). mac80211's software crypto costs CPU on a 433 MHz
 Geode; the Geode AES engine should carry CCMP, while SAE's one-off handshake math runs in userspace.
 
+### WP-HW3: M1 on the XO-1 — rebuild from scratch, write the boot stick and the card (Hermes, 2026-11-10)
+Context: `docs/HW-REPORT-2026-11-10.md`. The XO-1 starts from a **USB boot stick**; Linux runs from the card in the slot.
+Also the first from-scratch test of `scripts/build-both.sh` with an empty output directory.
+
+1. **Pi 5, rebuild from scratch** (in tmux, about 3 h):
+   ```sh
+   cd ~/Build/Personal/xweetx && git pull --rebase origin main
+   cd ~/Build/Personal && mv build-logs/progress.txt build-logs/progress-2026-11-10a.txt
+   cd ~/Build/Personal/buildroot && rm -rf output/xo1 output/xo4 output/sdimage    # keeps ../dl (sources)
+   ~/Build/Personal/xweetx/scripts/build-both.sh
+   ```
+   Then the usual checks: `scripts/check-elf.sh ../buildroot both`, both QEMU tests, and
+   `python3 -I scripts/check-bootmedia.py ../buildroot/output/sdimage/<img> --expect ../buildroot/output/sdimage/BOOTFILES.sha256`
+   for both images. Report the timings (this is the build-script test) and `output/sdimage/SHA256SUMS`.
+2. **Copy to the agent machine** (the stick is plugged in there): `output/sdimage/{olpc-modern-bootstick.img,
+   olpc-modern-sd.img,SHA256SUMS,BOOTFILES.sha256}`; check `sha256sum -c SHA256SUMS` after the copy.
+3. **Write the stick.** `lsblk -d -o NAME,SIZE,MODEL,TRAN,RM` and post the line you believe is the stick
+   (`TRAN usb`, `RM 1`). **Write nothing until the owner confirms that exact device name in chat.** Then:
+   `sudo umount /dev/sdX?* 2>/dev/null; sudo dd if=olpc-modern-bootstick.img of=/dev/sdX bs=4M conv=fsync status=progress`
+   and verify: `sudo python3 -I scripts/check-bootmedia.py /dev/sdX --expect BOOTFILES.sha256 --signature 0x4f4c5342` (PASS).
+4. **Write the card** the same way when the owner moves it from the XO-1 to the agent's card reader (new
+   kernel modules must match the new kernel): confirm the device, `dd` the SD image, verify with
+   `--signature 0x4f4c5043`. Skip growing partition 4 for now.
+5. **First XO-1 Linux boot** (owner at the XO-1, Hermes on serial): start
+   `tools/xo_serial_broker.py --port /dev/ttyUSBx --log-dir serial-logs` **before** power-on. Owner: card in the
+   slot, stick and USB-Ethernet in, power on, Esc, `boot u:\boot\olpc.fth`.
+   * Capture the whole serial log (kernel messages; there's no login on serial).
+   * On the XO-1's own keyboard (owner): Ctrl+Alt+F2, log in as `root` (development image: no password yet), then
+     `uname -a; cat /proc/cmdline; findmnt /; ip -br addr; lsmod | grep -E "libertas|usb8xxx|lbtf"; dmesg | grep -i -E "mmc|dcon|libertas" | tail -20`.
+   * If the screen stays frozen on firmware text: wait 2 minutes, check the router for `xo`; the serial log tells.
+6. **Accept:** kernel reaches userspace with root on `PARTUUID=4f4c5043-02` (the card in the slot), the
+   Ethernet adapter gets an address, serial log saved under `serial-logs/`. Report as `docs/HW-REPORT-<date>-m1.md`.
+
 ### WP-09: robot client (absorbed into WP-15; kept as its first preset)
 * Do: `nx-libs` (nxproxy only) + pyhoca-cli or a shell launcher, plus a Sugar activity "Robot".
 * Accept: Blockly drag-and-drop from a Pi 5 Chromium kiosk is usable on both XOs over the hotspot.
