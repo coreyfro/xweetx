@@ -59,8 +59,8 @@ This confirms that the firmware searches the SD card for `\boot\olpc.fth`
    test only partition 1 (FAT32, label `XOBOOT`) matters.
 2. Copy `boot/olpc.fth` to `\boot\olpc.fth`.
 3. Copy each machine's **stock** kernel there under our names:
-   * XO-4: from the stock `/boot/` copy the kernel `vmlinuz` and save it as `zImage-xo4`.
-   * XO-1: copy its stock `/boot/vmlinuz` and save it as `bzImage-xo1`.
+   * XO-4: from the stock `/boot/` copy the kernel `vmlinuz` and save it as `zimage.xo4`.
+   * XO-1: copy its stock `/boot/vmlinuz` and save it as `bzimage.xo1`.
 4. Boot each XO with the card inserted.
 
 **Pass:** the screen prints `OLPC Modern: XO-4 (ARM)` on the XO-4 and
@@ -76,6 +76,11 @@ and the firmware believed the label. Fixed in `genimage-sd.cfg` (forced FAT32); 
 `sudo sfdisk --part-type /dev/sdX 1 e` (relabels partition 1 as FAT16; undo with `... 1 c`).
 Read-only checks at `ok`: `dir sd:\`, `dir sd:1,\`, `dir sd:\boot`.
 
+**Found on the XO-1 (2026-11-10), part 2:** the XO-1 firmware's SD slot can't read our cards (stock Linux reads the
+same slot fine), so the XO-1 boots the script from a **USB stick** (`ok boot u:\boot\olpc.fth`) while Linux uses the
+card in the slot. On the stick the script ran but `Can't open boot device` at the kernel: the firmware doesn't read FAT
+long file names. Kernels are now `bzimage.xo1` / `zimage.xo4` (8.3 names, like the stock `vmlinuz`).
+
 **Fail modes to report:** `$=` unknown; file not found (send the bootpath
 output from step 1); the wrong branch taken on either machine.
 
@@ -87,7 +92,7 @@ test becomes "build, then power-cycle" with no card swapping. To try it at
 the `ok` prompt with the USB-Ethernet adapter plugged in:
 
 ```
-ok boot http:\\<build-host-ip>\zImage-xo4
+ok boot http:\\<build-host-ip>\zimage.xo4
 ```
 
 (This syntax is from memory and has not been tested. If it is wrong, record
