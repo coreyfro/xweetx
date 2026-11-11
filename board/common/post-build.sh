@@ -14,3 +14,8 @@ add_fstab "LABEL=xo-home	/home	ext4	defaults,noatime	0	2"
 if [ -f "$T/etc/init.d/S40iwd" ]; then
     mv "$T/etc/init.d/S40iwd" "$T/etc/init.d/disabled.S40iwd"
 fi
+# DNS: Buildroot links /etc/resolv.conf to ../run/resolv.conf, which nothing creates.  NetworkManager
+# leaves symlinks it doesn't own alone and writes /run/NetworkManager/resolv.conf instead, so the
+# system had no DNS (chrony never resolved pool.ntp.org; found on the XO-1, 2026-11-11).  Point the
+# link at NetworkManager's file: NM keeps it current from DHCP.
+ln -sf ../run/NetworkManager/resolv.conf "$T/etc/resolv.conf"
