@@ -9,5 +9,10 @@ for f in board/*/board.fragment; do
     bad=$(grep -E '^BR2_' "$f" | grep -vE "$allowed" || true)
     [ -n "$bad" ] && { printf '%s\n' "$bad" | sed "s#^#PARITY VIOLATION $f: #"; rc=1; }
 done
+# Rule 1 (never write internal storage): no driver for the XO-1's internal NAND. cafe_nand writes a
+# bad-block table to the flash when it can't read the stock one (first XO-1 boot, 2026-11-10).
+if grep -qE '^CONFIG_MTD_NAND_CAFE=[ym]' board/xo1/*.fragment board/xo1/linux-*.config 2>/dev/null; then
+    echo "RULE-1 VIOLATION: CONFIG_MTD_NAND_CAFE is enabled for the XO-1 (it writes to the internal NAND)"; rc=1
+fi
 [ $rc = 0 ] && echo "parity OK: board fragments contain only hardware-specific options"
 exit $rc
