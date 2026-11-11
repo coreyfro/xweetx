@@ -1,0 +1,10 @@
+#!/bin/sh
+# When a connection comes up (or its DHCP data changes), tell chrony: it may have started before
+# there was any network or DNS, and would otherwise wait out its own retry back-off.
+case "$2" in
+up|dhcp4-change|dhcp6-change|connectivity-change)
+    chronyc online >/dev/null 2>&1
+    chronyc refresh >/dev/null 2>&1   # resolve the pool's names again
+    ;;
+esac
+exit 0
