@@ -268,6 +268,8 @@ Also the first from-scratch test of `scripts/build-both.sh` with an empty output
    * Then over SSH (`ssh root@<address the adapter got>`), or on the XO-1's own keyboard (Ctrl+Alt+F2, `root`):
      `uname -a; cat /proc/cmdline; findmnt /; ip -br addr; lsmod | grep -E "olpc_dcon|libertas|usb8xxx|lbtf"; dmesg | grep -i -E "mmc|dcon|libertas|sshkeys" | tail -20; ls /sys/class/backlight`.
    * If the screen stays frozen on firmware text: wait 2 minutes, check the router for `xo`; the serial log tells.
+   * Since 2026-11-11 also: `chronyc tracking; date` (time from the network, not 2013) and
+     `lsmod | grep cafe; dmesg | grep -i -c nand` (both must show nothing / 0: no internal-flash driver).
 6. **Accept:** kernel reaches userspace with root on `PARTUUID=4f4c5043-02` (the card in the slot), the
    Ethernet adapter gets an address, SSH with the key works, `olpc_dcon` is loaded and `/sys/class/backlight/dcon-bl`
    exists, serial log saved under `serial-logs/`. The report (`docs/HW-REPORT-<date>-m1.md`) states which boot
