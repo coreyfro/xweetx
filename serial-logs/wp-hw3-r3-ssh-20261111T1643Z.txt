@@ -1,0 +1,53 @@
+===== WP-HW3 r3 FINAL CAPTURE =====
+--- uname -a
+Linux xo 6.18.60-olpcmodern #1 Wed Nov 11 00:52:09 PST 2026 i586 GNU/Linux
+--- /proc/cmdline
+console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6
+--- root mount
+/dev/root / ext4 rw,relatime 0 0
+/dev/mmcblk0p1 /boot vfat rw,noatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro 0 0
+--- ip addr (eth)
+    link/ether 00:10:60:33:29:e6 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.3.118/24 brd 192.168.3.255 scope global dynamic noprefixroute enp0s15f4u4
+    inet6 fe80::d909:ac10:7ae0:d047/64 scope link noprefixroute 
+--- ip route
+default via 192.168.3.1 dev enp0s15f4u4  src 192.168.3.118  metric 100 
+192.168.3.0/24 dev enp0s15f4u4 scope link  src 192.168.3.118  metric 100 
+--- lsmod dcon/wifi
+olpc_dcon              12288  0 
+usb8xxx                12288  0 
+libertas               40960  1 usb8xxx
+--- dmesg dcon
+[    3.636890] olpc_dcon: loading out-of-tree module taints kernel.
+[    3.647332] olpc_dcon 0-000d: DCON version 2
+[    3.654521] olpc_dcon 0-000d: display was frozen by firmware; released
+[    3.656152] olpc_dcon 0-000d: ready (XO-1, freeze disabled)
+--- backlight
+dcon-bl
+--- chronyc tracking (full)
+Reference ID    : 17BAA882 (ntp.maxhost.io)
+Stratum         : 3
+Ref time (UTC)  : Wed Nov 11 16:42:42 2026
+System time     : 0.000000006 seconds fast of NTP time
+Last offset     : -0.000497142 seconds
+RMS offset      : 0.005564601 seconds
+Frequency       : 94.712 ppm slow
+Residual freq   : -0.034 ppm
+Skew            : 12.547 ppm
+Root delay      : 0.063957989 seconds
+Root dispersion : 0.002857739 seconds
+Update interval : 65.1 seconds
+Leap status     : Normal
+--- date
+Wed Nov 11 16:43:34 UTC 2026
+--- hwclock
+Wed Nov 11 16:43:34 2026  0.000000 seconds
+--- cafe modules
+cafe-lsmod-exit=1
+--- nand dmesg count
+0
+--- authorized_keys
+1
+--- uptime
+ 16:43:34 up  1:30,  load average: 0.00, 0.00, 0.00
+===== END =====
