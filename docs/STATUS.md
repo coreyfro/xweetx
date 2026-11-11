@@ -22,6 +22,11 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **2026-11-11:** M1 done on the XO-1 (`docs/HW-REPORT-2026-11-11-m1.md`): booted from the SD slot, Ethernet,
+  key-only SSH, display driver. NAND incident (our `cafe_nand` wrote a stray bad-block table) checked and closed:
+  the firmware and the stock OS still use the original tables. Fixes: no internal-flash driver in the XO-1 kernel;
+  chrony time sync on both XOs (the XO-1 booted in 2013), cross-built and checked for SSE. Next: Hermes rebuilds
+  from `main`, rewrites the card, runs the M1 checks over SSH; then the XO-4's first boot.
 - **M1 on the XO-1 (2026-11-11): booted from the SD slot**, all services up (dbus, network, Xorg, NetworkManager,
   crond, sshd). Owner at the keyboard. **Incident:** 8191 "Bad eraseblock" warnings at boot came from `cafe_nand`,
   the internal-NAND driver we had built as a module: it couldn't read the stock bad-block table, rescanned, and is
