@@ -22,6 +22,12 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **M1 on the XO-1 (2026-11-11): booted from the SD slot**, all services up (dbus, network, Xorg, NetworkManager,
+  crond, sshd). Owner at the keyboard. **Incident:** 8191 "Bad eraseblock" warnings at boot came from `cafe_nand`,
+  the internal-NAND driver we had built as a module: it couldn't read the stock bad-block table, rescanned, and is
+  allowed to *write* a new table to the NAND. Whether it wrote is being checked (`dmesg`: "Bad block table written"
+  vs "No space left to write bad block table"). Fixed: MTD is now off in the XO-1 kernel and `check-parity.sh`
+  refuses `MTD_NAND_CAFE`. On cards already written: `echo "blacklist cafe_nand" > /etc/modprobe.d/no-nand.conf`.
 - **Owner decisions (2026-11-11):** `docs/SPEC.md` is the one spec; the lifecycle plan moved into it as section 12
   (the Docs page is now a readable copy). **v1's date is TBD**: the release train runs regardless and v1 rides
   whichever release is ready. Dev/release image switch: explained, owner to decide.
