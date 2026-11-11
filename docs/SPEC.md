@@ -2,6 +2,8 @@
 
 Owner/architect: Claude. Build agent: Hermes (local Qwen). Hardware owner: the user.
 This document records decisions. Anything marked **OPEN** still needs a decision or data.
+**This is the project's one spec** (owner, 2026-11-11): sections 1 to 11 are build and design decisions, section 12 the
+lifecycle plan. The Claude Docs page "OLPC Modern: As-Built Specification" is a readable copy, not a source.
 
 ## 1. Goals, in priority order
 
@@ -189,3 +191,337 @@ What this repository still owns:
   (nxproxy, built against libjpeg-turbo: MMX on the Geode, NEON on the XO-4) and the dropbear SSH client.
 * Each image **pins one xiox release** (version + checksums).
 * The CoderBot preset is xiox's first preset and replaces the separate robot client (WP-09).
+
+## 12. Lifecycle plan (draft, 2026-11-09)
+
+The goal of this part: a project that nearly runs itself, with a patch drop every 3 months, a feature drop every 12 and a new base release every 24, where a person spends about 30 minutes per drop and about two weeks per release. Everything here is a proposal unless it says *decided*. (Moved here from the Claude Docs page on 2026-11-11, so the repository holds the one spec.)
+
+### Release model: the train
+
+A new base release every 24 months, about three months after each Buildroot LTS; a patch drop every 3 months on fixed dates; an optional feature drop at month 12 (owner decision, 2026-11-09). Nobody decides *when*: only *whether* a drop passes its gates.
+
+**Facts it rests on (checked 2026-11-09):** Buildroot makes an LTS release every two years (the `YYYY.02` of odd years), each supported for three years; 2025.02 is supported until March 2028 and the next is 2027.02 ([Buildroot LTS](https://buildroot.org/lts.html), [downloads](https://buildroot.org/download.html)). Linux 6.18 is a longterm kernel projected to end in December 2028; a new longterm kernel usually arrives each December ([kernel.org](https://www.kernel.org/category/releases.html)).
+
+**Correction found while writing this:** our builds use Buildroot 2026.02.3, which is *not* LTS and is already out of support. That's fine for development, but the first release must be rebased onto 2027.02 LTS.
+
+**Rules:**
+
+1. **Versions are dates.** A release is `YYYY.MM` (for example `2027.05`); its drops are `.1`, `.2`, `.3` and so on. The v0.1 / v0.2 / v1 names stay as feature milestones. **v1 has no date** (owner, 2026-11-11): it ships with whichever release or feature drop is ready for it.
+2. **Patch drops on fixed dates:** the first Tuesday of February, May, August and November. A drop takes the newest Buildroot LTS point release, the newest kernel stable for our longterm series, and our own fixes. No new features, no new packages, no Buildroot version jump.
+3. **A feature drop at month 12, optional:** the May drop in even years may also add activities, apps or xiox features, on the same Buildroot and kernel base. Same gates as a patch drop, plus a feature review. If nothing is ready, it's an ordinary patch drop.
+4. **One kernel hop allowed inside a release.** If the release's longterm kernel ends before the release does, a patch drop moves to the next longterm kernel. That kernel has already been running in the WP-11 tracking build for a year, so the hop is tested before it's needed.
+5. **A new base every 24 months,** shipped in May of odd years and branched in February, right after Buildroot's LTS comes out. A release moves to the newest Buildroot LTS and the newest longterm kernel (the one from the December before), and may change anything, including the card layout.
+6. **Support:** each release gets drops until 3 months after the next release ships, 27 months in all, ending well inside its Buildroot's 36 months. At most two releases are supported at once, and every user gets one full patch cycle to move.
+7. **A drop that fails its gates is skipped,** not delayed. The next drop is 3 months later; a security problem that can't wait gets an out-of-band drop.
+
+**The first three releases (proposal):**
+
+| Release | Ships | Buildroot | Kernel | Feature drop | Drops until |
+| --- | --- | --- | --- | --- | --- |
+| 2027.05 | May 2027 | 2027.02 LTS (to about March 2030) | the December 2026 longterm (likely 7.3 or 7.4, so the XO-1 touchpad driver is carried as a patch); fallback: 6.18 with a hop in 2028 | May 2028 | August 2029 |
+| 2029.05 | May 2029 | 2029.02 LTS (to about March 2032) | the December 2028 longterm | May 2030 | August 2031 |
+| 2031.05 | May 2031 | 2031.02 LTS | the December 2030 longterm | May 2032 | August 2033 |
+
+Every release ends at least seven months before its Buildroot LTS does (drawn as a timeline on the Docs page).
+
+**Why 24 months (decided 2026-11-09, replacing an 18-month proposal):** every release starts on a fresh Buildroot LTS and ends inside its support, so no release outlives its base. A release costs about two weeks of human time and a patch drop about 30 minutes, so fewer releases means less upkeep. The feature drop keeps a yearly rhythm of new things for kids. What we give up is base freshness, which matters little on 2007-era laptops running a 2012 Sugar.
+
+**v1's date is TBD (decided 2026-11-11):** a one-person project with no outside deadline. The train runs regardless; each release and feature drop ships what is ready.
+
+### Requirements and performance targets
+
+"Faster than stock" becomes numbers: every release must meet or beat the stock OLPC OS on the same laptop, measured by one script that runs on both. Baselines are from the 2026-11-09 recon (stock OS, Sugar idle); targets are proposals.
+
+| Measure | XO-1 stock | XO-1 target | XO-4 stock | XO-4 target |
+| --- | --- | --- | --- | --- |
+| RAM in use, Sugar home view idle (MemTotal − free − cache) | about 123 MB of 231 MB | ≤ 100 MB | about 460 MB of 2 GB | ≤ 300 MB |
+| Python 2 startup, one run | 0.37 s | ≤ 0.30 s | 0.17 s | ≤ 0.15 s |
+| Python loop, 1 million iterations | 10.8 s | ≤ 10.8 s (musl must not cost us) | 3.3 s | ≤ 3.3 s |
+| sha256 of 64 MB | 12.8 s | ≤ 12.8 s | 2.0 s | ≤ 2.0 s |
+| Power button to Sugar home view | not measured yet | stock − 25% | not measured yet | stock − 25% |
+| Write activity: tap to typing | not measured yet | stock − 20% | not measured yet | stock − 20% |
+| Battery, xiox session in sunlight mono mode | not measured yet | ≥ stock | not measured yet | ≥ stock |
+
+Open: the three "not measured yet" baselines are taken on the stock OS at M1 (video of the screen plus serial timestamps) before our numbers are allowed to count.
+
+**Functional requirements for the first release:** Sugar home view, Journal and the 10 WP-12 reference activities; switching to E16 and back; Wi-Fi with WPA2 (WPA3 if WP-HW2 passes); DCON backlight and sunlight mono mode; xiox with the CoderBot preset; an update installed from a USB stick; recovery by pulling the card.
+
+**How it's enforced:** `tools/xo-bench.sh` (to be written, from the recon's benchmark section) runs at every patch drop on the test bench. A drop that misses a target by more than 10% fails its gate.
+
+### Users and use cases
+
+Three kinds of people use a card, and the design rule is that each can do their job without being able to break the layer above them.
+
+| Who | Does | Must never be able to |
+| --- | --- | --- |
+| Kid (6 to 14) | Sugar activities, the Journal, drives their robot through xiox, reads offline content | lose their Journal by accident, get stuck in the desktop session, brick the laptop |
+| Teacher or parent | hands out cards, pairs XOs with robots, installs updates from a USB stick or the classroom Pi, restores a broken card | need a terminal for any of that |
+| Owner / maintainer | builds, signs and publishes releases, decides at gates | need more than about a day per patch drop |
+
+**Use cases, in priority order:**
+
+1. **Robot coding outdoors:** one XO per robot, the Pi's hotspot, CoderBot's Blockly editor through xiox in xoom mode, sunlight mono mode on.
+2. **Learning offline:** Sugar activities, Kiwix (offline Wikipedia) and RAGDOLL answers served by a classroom Pi, saved to the Journal.
+3. **Everyday laptop:** the E16 desktop, a terminal, the web through xiox.
+4. **Collaboration (v0.2 and later):** two kids sharing an activity over the local network.
+
+Open: is there a classroom-wide Pi (Kiwix, RAGDOLL, updates) in addition to each robot's Pi, or does each robot's Pi do everything? The update and data sections below assume an optional classroom Pi.
+
+### Milestones to the first release
+
+Seven milestones, each with a hardware exit test, move as fast as the hardware allows; the first release branch they make becomes the first train release.
+
+1. **M0 Boot script:** `olpc.fth` picks the right kernel on both XOs. *Done on the XO-1, 2026-11-10.*
+2. **M1 XO-1 boots:** our card to a shell, network and SSH (WP-HW3).
+3. **M2 Sugar on the XO-1:** home view and Journal; the WP-07 stack built.
+4. **M3 XO-4 boots:** kernel bring-up, then Sugar on the XO-4.
+5. **M4 Wi-Fi decided:** NetworkManager backend chosen, WP-HW2 verdict.
+6. **M5 Robot outdoors:** xiox CoderBot preset, range and battery measured.
+7. **M6 Targets met:** bench numbers beat stock; the WP-14 gate opens.
+
+The release branch in February 2027 also rebases onto Buildroot 2027.02 LTS and switches the card to the A/B layout, so both land well before shipping. Anything not done by the branch rides the next release.
+
+### Scope
+
+Two laptop models, one card, and the XO side of everything; anything that runs on a Pi belongs to its own project with a pinned interface.
+
+| In | Out (for now) | Why out |
+| --- | --- | --- |
+| XO-1 and XO-4 Touch | XO-1.5, XO-1.75, XO-4 non-touch | no hardware to test on; the XO-1.75 is the cheapest to add later (mainline board file exists) |
+| Booting from the SD card | installing to internal NAND or eMMC | never write internal storage |
+| Sugar 0.96.3, E16, legacy activities | GTK3 activities | needs a GL-free GTK 3.24 recipe (WP-13) |
+| xiox front end and XO-side NX | the render host, CoderBot, Kiwix, RAGDOLL | their own projects; we pin one xiox release per release |
+| Pi hotspot recipe for testing | a full Pi image | belongs with the robot project |
+| Wi-Fi client | Wi-Fi access point, mesh networking | mesh compiled out; AP not needed |
+| Cameras | (deferred) | the XO-4's SIV120D has no mainline driver |
+
+Adding a laptop model later is a release-level change (new board files, new partition pair), never a patch drop.
+
+### Release engineering
+
+Anyone with a Linux machine and the release's source archive can rebuild the exact image, without our build host and without an agent; every artifact is signed and every licence obligation is met by publishing source next to the image.
+
+**Pinned inputs:** a Buildroot tag plus our patches, the kernel version, every package tarball by SHA-256 (already true), the xiox release by version and checksum, and the build environment itself as a container image (`builder/Containerfile`, pinned base image by digest). One command builds everything: `./release.sh 2027.05.2`.
+
+**Reproducibility check:** each patch drop is built twice, on the Pi 5 build host and on a cloud runner, with Buildroot's reproducible-build option on. The root filesystems must hash the same; a difference blocks the drop until it's explained.
+
+**Artifacts of every release and patch drop:**
+
+| Artifact | What | Signed |
+| --- | --- | --- |
+| `olpc-modern-<ver>-sd.img.xz` | full card image for new cards | yes |
+| `olpc-modern-<ver>-xo1.bundle`, `-xo4.bundle` | update bundles for cards in use (see Updates) | yes |
+| `olpc-modern-<ver>-source.tar` | complete corresponding source: Buildroot `legal-info`, the download cache, our trees, the builder container | checksum only |
+| `SHA256SUMS` + signature | checksums of all of the above | yes |
+| `sbom.json` | every package, version and licence | inside the signed checksums |
+| `release-notes.md`, `test-report.md` | what changed, CVEs fixed (Buildroot `pkg-stats`), gate results |  |
+
+**Keys:** one release signing key, held by the owner on a hardware token, with a second token in a safe place as backup. Agents never hold it: the pipeline prepares everything and the owner signs, which is the one human step per drop.
+
+**Licences:** every image is published together with its full source (GPLv2 section 3(a)), so no written offer is needed. Each card's boot partition carries `LICENSES.txt` and a link to the source. The Marvell Wi-Fi firmware ships under its own redistribution licence (`LICENCE.Marvell` from linux-firmware), included on the card. Our own code is GPL-2.0-or-later with SPDX headers, checked in CI.
+
+**Where releases live:** GitHub Releases for the files, plus a second mirror (archive.org or a university mirror) so a release outlives any one host.
+
+### Updates on the device
+
+Each XO keeps two copies of its system (A and B) and installs a signed update into the one it isn't running. Holding the O game key at power-on boots the previous version, which is the stock OLPC firmware's own recovery gesture (the recon found `button-o game-key?` in the stock `olpc.fth`).
+
+**Card layout v2 (first release; a release-level change):**
+
+| # | Label | Size | Contents |
+| --- | --- | --- | --- |
+| 1 | XOBOOT, FAT32 | 256 MB | `olpc.fth`, `olpc-prev.fth`, kernels for both slots of both machines |
+| 2 | xo1-a | 1.5 GB | XO-1 system, slot A (PARTUUID `-02`, as today) |
+| 3 | xo4-a | 1.5 GB | XO-4 system, slot A (`-03`, as today) |
+| 4 | extended |  | holds 5 to 7 |
+| 5 | xo1-b | 1.5 GB | XO-1 system, slot B |
+| 6 | xo4-b | 1.5 GB | XO-4 system, slot B |
+| 7 | xo-home | rest, about 9.5 GB on 16 GB | shared `/home`, never touched by updates |
+
+**How an update installs:**
+
+1. An update bundle arrives (below). RAUC, Buildroot's update agent, checks its signature against the key on the card and refuses anything unsigned.
+2. It writes the new system into the inactive slot and the matching kernel into `\boot\<slot>\`. The XO-4 gets a kernel whose appended device tree names the slot's root partition.
+3. It renames `olpc.fth` to `olpc-prev.fth` and writes a new `olpc.fth` that boots the new slot. This is RAUC's custom boot backend: a short script of ours.
+4. On the first boot of the new slot, a health check (Sugar or E16 reaches its home screen, Wi-Fi driver loaded) marks the slot good. If it fails, the XO puts `olpc-prev.fth` back and reboots into the old version by itself.
+5. If the new kernel fails before Linux starts, the kid or teacher holds O at power-on. Every bundle has passed the hardware bench first, so this should be rare.
+
+**Delivery, offline first (the same signed bundle every way):**
+
+- **USB stick:** a teacher copies bundles to any stick; inserting it shows "An update is available: install now?" in Sugar.
+- **Classroom or robot Pi:** serves a folder of bundles over HTTP; XOs check it when on AC power and idle.
+- **Internet:** the same from GitHub Releases, for XOs that have it.
+
+Installs run only on AC power and take a few minutes (about 1.5 GB written to the card). RAUC's adaptive mode can fetch only changed blocks over HTTP, which matters on a slow hotspot; it's an option to test, not a requirement.
+
+Open: does the XO-4 firmware pass a command line that the kernel can merge with the appended device tree? If yes, one XO-4 kernel serves both slots.
+
+### Provisioning and first boot
+
+Every card leaves the writer identical; everything personal is created on the laptop at first boot, so one image serves a whole classroom.
+
+**Card station:** a Pi 5 with a powered USB hub and four card readers runs `tools/card-station`: it writes the image to every card inserted, reads it back to verify the checksum, and lights an LED or prints a line per slot. A classroom set of 30 cards is about an hour of swapping.
+
+**First boot, automatic:**
+
+1. Grow `/home` to fill the card (today a manual `parted` step; it moves here once tested).
+2. Create SSH host keys and a hostname `xo-<4 hex digits>` from the laptop's serial number.
+3. Register the GConf schemas that were installed unregistered at build time.
+4. Pick language and keyboard from the laptop's own manufacturing data (OLPC laptops carry keyboard and language tags in firmware), so a Spanish-keyboard XO comes up in Spanish without asking. Open: confirm which tags our two XOs carry.
+5. Start Sugar's own intro: the kid picks a name and the XO colours.
+
+**Pairing an XO with its robot (teacher, about a minute):** in Sugar's control panel, a "My robot" section lists the robot hotspots in range; pick one and type the code printed on the robot's sticker (its Wi-Fi passphrase). That saves the Wi-Fi connection and creates the xiox CoderBot bookmark in one step. Secure-mode xiox keys come from xiox's own setup wizard.
+
+**XO-1 only:** a sticker on each XO-1 reads "Esc, then `boot sd:\boot\olpc.fth`". A permanent firmware setting (SD card first, internal NAND as fallback) would remove the typing and is fully reversible from the `ok` prompt; that's the owner's decision. If WP-HW3 shows the slot can't be used after all, each XO-1 also gets a boot stick and the sticker says `boot u:`.
+
+### Security, privacy and child safety
+
+The XO is built to be boring to attack: nothing listens on the network by default, untrusted web code never runs on it (Chromium runs on the Pi), and it collects no personal data at all.
+
+**Stance:** no accounts, no cloud, no telemetry, no analytics. Nothing leaves the XO unless a kid shares it on purpose. There's no default password anywhere: root is locked, and maintainer access is by key only.
+
+| Threat | Exposure | Mitigation |
+| --- | --- | --- |
+| Someone on the hotspot watches or drives a kid's robot session | xoom mode is unencrypted on purpose | per-robot hotspot behind its passphrase; on-screen "not private" marker; secure mode one tap away |
+| Network attack on the XO | none by default | SSH (Dropbear) is off on kids' cards; a `devmode` file on the boot partition turns it on, key-only |
+| Malicious content in unmaintained libraries (Python 2, GTK2, C librsvg) | only trusted inputs: activity bundles and local files | the web is rendered on the Pi; no network service on the XO parses untrusted data; collaboration (v0.2) gets a security review before it ships, since it would be the first |
+| Tampered update | bundles from sticks and Pis | every bundle signed; unsigned refused |
+| Spectre-class CPU attacks | XO kernels run with mitigations off, for speed | acceptable because no untrusted code runs locally; revisit if that ever changes |
+| Lost card | Journal readable on any computer | accepted: kids' schoolwork, no secrets, no credentials stored on the card |
+| Anyone can boot their own system on the laptop | firmware security is off on both XOs | accepted; it's what lets us boot our card |
+
+**Child safety on the web:** filtering belongs on the Pi, because that's where browsing happens. The hotspot recipe gets an optional family-safe DNS blocklist, and robot presets are allowlist-only (the CoderBot UI and nothing else).
+
+**Every patch drop:** Buildroot's `pkg-stats` lists known CVEs per package; each one gets fixed, triaged as not reachable on an XO, or noted in the release notes.
+
+### Data: /home, the Journal and backups
+
+A kid's work lives only in the shared `/home` partition, which updates never touch, so the Journal follows the card: move a card from an XO-1 to an XO-4 and the same Journal opens.
+
+**What's in `/home`:** the Sugar profile and Journal (`~/.sugar`: datastore files plus a Xapian index, which is portable between architectures and rebuilt from the files if damaged), GConf settings, xiox bookmarks, the session choice.
+
+**Migrations:** `/home` carries a format version. A new release migrates it on its first boot, and every migration must still be readable by the previous release (add first, remove one release later), so rolling back with the O key never strands a Journal.
+
+**Backups, three levels:**
+
+1. **Kid:** Sugar 0.96's Journal already copies entries to a USB stick.
+2. **Teacher, opt-in per class:** each XO pushes its Journal to the classroom Pi when on AC power at night. The XO pushes, so nothing on it has to listen. One click on the Pi restores a Journal onto a fresh card.
+3. **Card image:** a teacher can image a whole card on the card station before risky work.
+
+**Keeping cards alive:** swap is zram (RAM), not the card; filesystems are mounted `noatime`; logs stay in RAM. Use industrial-grade cards like the owner's 16 GB ones. The XO warns in Sugar when `/home` is 90% full, and the bench log records card read errors so wear shows up before failure.
+
+### Languages and accessibility
+
+The first release ships Sugar's existing translations and the keyboards the XOs were built with; anything Sugar 0.96 already supports, we must not lose.
+
+- **Languages:** all of Sugar 0.96's translation catalogues ship (they're small). Locale from the laptop's manufacturing data at first boot, changeable in the control panel. musl's locale support is limited (no full `LC_COLLATE`); test sorting and dates in Spanish, Arabic and Hindi at M6 before promising them.
+- **Keyboards:** XKB layouts for every OLPC keyboard model, chosen from the firmware tag. Open: list which OLPC keyboard models exist in the owner's fleet.
+- **Scripts:** fonts for Latin, Arabic, Devanagari and Cyrillic in the image (DejaVu plus Noto subsets, about 20 MB budget); right-to-left layout checked in Sugar's home view and the Journal.
+- **Input methods:** one working input method for a non-Latin script in Sugar (the same bar as the XWEETX gate).
+- **Accessibility:** Sugar's built-in options (contrast, zoom, keyboard-only use, sticky keys) must work; sunlight mono mode doubles as a high-contrast mode. Screen reading is out of scope for the first release; Sugar 0.96's support is minimal.
+
+**Gate:** a release can't drop a language or keyboard that the previous release had.
+
+### Support and recovery
+
+Every failure has a fix a teacher can do without a computer, in this order, and every step down the ladder keeps the kid's Journal.
+
+1. **Restart** the XO.
+2. **Hold O at power-on:** the previous version boots.
+3. **Pull the card:** the stock OLPC OS boots from internal storage, untouched.
+4. **Rewrite the card** at the card station, then restore the Journal from the classroom Pi backup.
+
+**Problem reports:** a "Save a problem report" button in Sugar's control panel writes one file (versions, kernel log, crash logs kept by pstore, recent bench health) to a USB stick or the Journal. It is never uploaded by itself. The teacher attaches it to a GitHub issue from a template.
+
+**Documentation, three audiences:**
+
+| Guide | For | Form |
+| --- | --- | --- |
+| Kid's card | kids | one picture page: power, the O key, where the Journal is |
+| Teacher guide | teachers and parents | two printed pages plus a Help activity on the XO: cards, pairing, updates, the recovery ladder |
+| Maintainer runbooks | the owner, or whoever inherits the project | `docs/runbooks/`: patch drop, release, key rotation, hardware bench, adding a laptop model; each is a checklist that the automation follows too |
+
+**Issue triage:** GitHub issues with templates and labels per area. Every issue lands on a patch-drop milestone or is closed with a reason; nothing waits more than one cycle without an answer.
+
+### Running itself
+
+A patch drop is a scheduled pipeline that ends in a one-page report and a signature: when every gate is green, the owner's whole job is about 30 minutes of reading and one touch of the signing token.
+
+**The patch-drop pipeline** (starts by itself on the first Tuesday of February, May, August and November):
+
+1. **Bump:** the newest Buildroot LTS point release, the newest kernel stable in our series, our carried patches rebased. A bot opens the change as a pull request.
+2. **Build twice** (Pi 5 build host and a cloud runner) and compare hashes.
+3. **Static gates:** parity, Buildroot and kernel config checks (current kernel and the next longterm), CPU-feature check on every binary, CVE diff, licence headers.
+4. **QEMU gates:** both boards boot, all services start, the Journal conformance suite passes.
+5. **Hardware bench:** both real XOs boot the new card, run `xo-bench.sh` against the targets, join the bench hotspot, install the drop as an update from the previous drop, and roll back once (by failing the health check on purpose).
+6. **Report:** release notes and a test report, posted as an issue: "2027.05.2 is ready to sign".
+7. **Owner signs,** or says no. Signing publishes to GitHub Releases and the mirror; classroom Pis pick it up from there.
+
+If a gate fails, the agent tries to fix it within the work-package rules for up to a week. If it can't, the drop is skipped and the report says why.
+
+**Standing jobs between drops:**
+
+| Job | How often | Watches for |
+| --- | --- | --- |
+| Tracking build (WP-11) | weekly | the next longterm kernel and Buildroot's next release still build and boot in QEMU |
+| Upstream watch | weekly | removals that hit us (drivers, Buildroot packages), libertas-dev traffic, new CVEs in our packages |
+| Download-cache mirror | monthly | every source tarball we use is mirrored, so a vanished upstream can't break a rebuild |
+| Bench health | weekly | the bench XOs still boot, the cards still read cleanly |
+
+**What wakes a human:** a gate the agent couldn't fix, a critical CVE in something reachable on an XO, an upstream removal that affects us, anything touching the signing keys, the feature review every 12 months, and the release branch every 24 months.
+
+**The hardware bench:** the owner's two XOs, a Pi 5 running the serial broker and the bench hotspot, an SD multiplexer per XO (for example SDWire) so the Pi can write a card and hand it to the laptop with no hands, and switchable power for the chargers. Open: does an XO power on by itself when AC is applied with no battery? If not, a person presses two power buttons at each drop.
+
+**Agents are optional:** the pipeline follows the runbooks in `docs/runbooks/`, which are written for people. Scheduled tasks hand them to whichever agent is set up (Hermes, Claude or another); with none, a person runs the same checklist.
+
+### Upstream watch and carried patches
+
+Everything we carry that upstream doesn't is a recurring cost per patch drop, so the list is kept short, each item has an owner and an exit plan, and upstreaming is preferred over carrying.
+
+| We carry | Why | Exit plan |
+| --- | --- | --- |
+| OLPC DCON driver (`package/olpc-dcon`) | removed upstream in 6.13; never supported the XO-4 | offer it back upstream as a maintained driver once it runs on both XOs |
+| HGPK touchpad driver (from 7.x on) | removed upstream in 7.3 | carry as a patch; small and stable |
+| Python 2.7 and the GTK2 stack (20 recipes) | Buildroot dropped them | carried until XWEETX's native shell or GTK3 activities replace them; the biggest single cost |
+| C librsvg 2.40 and libcroco | Buildroot's librsvg needs Rust | carried; small |
+| Buildroot patch for the PJ4 (Thumb-2 + NEON) | Buildroot doesn't know the MMP3's CPU features | send upstream; likely accepted |
+| XO-4 board device tree | no mainline XO-4 board file | send upstream once it boots |
+| libertas / libertas\_tf | upstream but orphaned | owner reports real use to libertas-dev; consider volunteering as maintainer |
+
+**Rule for new carries:** anything added to this table needs a reason and an exit plan, reviewed at the release branch.
+
+**Red flags the weekly watch looks for:** a MAINTAINERS change to Orphan or removal for any driver we use; Buildroot removing a package we depend on; a deprecation of i586 or of ARMv7 high memory in the kernel. Any of these opens an issue at once.
+
+### Collaboration (v0.2 or v0.3)
+
+Activity sharing between XOs is promised before v1 but has no design yet; this section only fixes the questions the design has to answer.
+
+- **Transport:** Sugar 0.96 shares through Telepathy (Salut for the local network, Gabble with a Jabber server). Revive that as-is, or replace it with something smaller that speaks the same activity interface (WP-12)?
+- **Discovery:** mDNS on the robot or classroom hotspot. Does every XO see every other on a classroom Pi, while each robot hotspot stays private?
+- **Security:** this is the first network-facing code on the XO, and it would run on Python 2. It needs a threat review and probably a sandboxed helper process before it ships.
+- **Cost:** Telepathy and its Python 2 bindings are already packaged (`python2-telepathy`), but the connection managers are not.
+
+Decision needed before the release that carries it branches, so the design lands in a release rather than a patch drop.
+
+### End of life and the archive
+
+The project ends on purpose, not by neglect: retirement of a laptop model has written triggers, a final release with a long tail, and an archive that can rebuild every release for at least ten years.
+
+**Triggers for retiring a laptop model** (any one, confirmed at a release branch):
+
+- No longterm kernel or Buildroot LTS still supports its CPU (for the XO-1: if i586 follows i486 out of the kernel; for the XO-4: if ARMv7 high-memory support goes).
+- A carried patch grows past what one person can maintain in a patch drop.
+- No working test hardware left on the bench.
+
+**Retiring a model:**
+
+1. Announce at a release branch: the release after next is the last for that model.
+2. That last release gets patch drops for its normal life plus one extra year, kernel permitting.
+3. The final drop includes a "Save my Journal" step that copies every Journal to a USB stick in a format any computer can open (files plus an index page).
+4. The model's cards keep working forever; they just stop getting updates.
+
+**The archive (start now, not at the end):** every release's source archive, the download cache, the builder container image, the signing public key and the runbooks, stored in two places that don't depend on GitHub (for example archive.org and a university mirror). A yearly test rebuilds the oldest supported release from the archive alone, with the network cut off.
+
+**Handing the project on:** the runbooks, the bench and the keys are the whole project. Transfer means: hand over the hardware token (or rotate to a new key, announced in a signed release), add a GitHub owner, and give the new maintainer one patch drop run side by side.
+
+**Hardware at end of life:** XO batteries go to battery recycling, never household waste; laptops go to a refurbisher or e-waste recycler, with the cards wiped or given to the kids.
