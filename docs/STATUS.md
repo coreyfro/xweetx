@@ -22,6 +22,10 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **2026-11-11, Hermes WP-HW3 round 3: M1 accepted** (8 GB card, SD slot, key-only SSH, DCON released the
+  firmware-frozen display, no NAND driver). DNS gap fixed in the image: `/etc/resolv.conf` now points at
+  NetworkManager's file, and a dispatcher hook makes chrony re-resolve when the network comes up.
+  The XO-1 now boots from SD by default (owner's firmware setting).
 - **2026-11-11:** M1 done on the XO-1 (`docs/HW-REPORT-2026-11-11-m1.md`): booted from the SD slot, Ethernet,
   key-only SSH, display driver. NAND incident (our `cafe_nand` wrote a stray bad-block table) checked and closed:
   the firmware and the stock OS still use the original tables. Fixes: no internal-flash driver in the XO-1 kernel;
