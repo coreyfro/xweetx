@@ -22,8 +22,11 @@ for b in xo1 xo4; do
   make BR2_EXTERNAL=$EXT O=output/$b ${b}_defconfig > $LOG/$b-defconfig.log 2>&1
   if make O=output/$b > $LOG/$b-build.log 2>&1; then
     echo "$(date -u +%FT%TZ) OK $b" >> $LOG/progress.txt
-    # keep images/ and host/ (genimage), drop intermediate build dirs (~10+ GB)
-    rm -rf "${BR:?}/output/${b:?}/build" && echo "$(date -u +%FT%TZ) cleaned output/$b/build" >> $LOG/progress.txt
+    # keep images/ and host/ (genimage), drop intermediate build dirs (~10+ GB) -- unless KEEP_BUILD=1,
+    # which keeps them so a follow-up `make O=output/$b <pkg>` (e.g. sugar) is incremental (needs ~15 GB per board)
+    if [ "${KEEP_BUILD:-0}" != 1 ]; then
+      rm -rf "${BR:?}/output/${b:?}/build" && echo "$(date -u +%FT%TZ) cleaned output/$b/build" >> $LOG/progress.txt
+    fi
   else
     echo "$(date -u +%FT%TZ) FAIL $b" >> $LOG/progress.txt
   fi

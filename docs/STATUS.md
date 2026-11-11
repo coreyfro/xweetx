@@ -22,6 +22,10 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **2026-11-11, XO-1 didn't come back from `reboot`:** our kernel lacked `CONFIG_X86_REBOOTFIXUPS` (the CS5536 warm
+  reset; the stock kernel has it), so reboot stalls. Fixed. A full comparison against the stock XO-1 kernel config
+  found nothing else urgent (timer/preemption choices are M6 tuning). `build-both.sh` gained `KEEP_BUILD=1` so the
+  Sugar build (WP-07 step 4) can follow incrementally. Owner recovery: hold the power button ~5 s, then power on.
 - **2026-11-11, Hermes WP-HW3 round 3: M1 accepted** (8 GB card, SD slot, key-only SSH, DCON released the
   firmware-frozen display, no NAND driver). DNS gap fixed in the image: `/etc/resolv.conf` now points at
   NetworkManager's file, and a dispatcher hook makes chrony re-resolve when the network comes up.

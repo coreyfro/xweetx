@@ -115,8 +115,11 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   `am_cv_python_*` site-packages, and GCC 14 leniency (`OLPC_LEGACY_CFLAGS`) for 2009-2012 C code.
   Every tarball URL was fetched and its SHA-256 recorded.
 * **Step 4 (Hermes): first target build of the Sugar stack.**
-  * Do: on top of the current configs, `make O=output/xo1 sugar` then the same for xo4. Expect to iterate; fix one
-    package at a time, smallest change first, and report each fix with its log tail.
+  * Do: on top of a finished `KEEP_BUILD=1 scripts/build-both.sh`, enable Sugar in the build's own config only (the
+    repo's defconfigs stay Sugar-free until it builds):
+    `echo BR2_PACKAGE_SUGAR=y >> output/xo1/.config && make O=output/xo1 olddefconfig && make O=output/xo1 sugar`,
+    then the same for xo4. Expect to iterate; fix one package at a time, smallest change first, and report each fix
+    with its log tail. Check disk space first (`df -h`): kept build dirs need about 15 GB per board.
   * Likely trouble spots (architect's guesses, in order): `pkg-config --variable=defsdir/codegendir` returning
     paths without the staging prefix (pygtk, hippo-canvas, sugar-toolkit); `xapian-bindings` locating Python 2;
     GCC 14 errors not covered by `OLPC_LEGACY_CFLAGS`; gnome-python's waf/autotools choice (use autotools).
@@ -268,6 +271,8 @@ Also the first from-scratch test of `scripts/build-both.sh` with an empty output
    * Then over SSH (`ssh root@<address the adapter got>`), or on the XO-1's own keyboard (Ctrl+Alt+F2, `root`):
      `uname -a; cat /proc/cmdline; findmnt /; ip -br addr; lsmod | grep -E "olpc_dcon|libertas|usb8xxx|lbtf"; dmesg | grep -i -E "mmc|dcon|libertas|sshkeys" | tail -20; ls /sys/class/backlight`.
    * If the screen stays frozen on firmware text: wait 2 minutes, check the router for `xo`; the serial log tells.
+   * **Reboot test** (since 2026-11-11): `reboot` over SSH; the XO-1 must come back by itself within 2 minutes
+     (needs `CONFIG_X86_REBOOTFIXUPS`; before it, reboot hung the machine).
    * Since 2026-11-11 also: `chronyc tracking; date` (time from the network, not 2013) and
      `lsmod | grep cafe; dmesg | grep -i -c nand` (both must show nothing / 0: no internal-flash driver).
 6. **Accept:** kernel reaches userspace with root on `PARTUUID=4f4c5043-02` (the card in the slot), the
