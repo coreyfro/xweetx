@@ -17,9 +17,10 @@ CONFIG_CRYPTO_DEV_GEODE=y
 CONFIG_HW_RANDOM_GEODE=y
 CONFIG_MMC_SDHCI=y
 CONFIG_MMC_SDHCI_PCI=y
-CONFIG_MTD=m
-CONFIG_MTD_RAW_NAND=m
-CONFIG_MTD_NAND_CAFE=m
+# NO driver for the internal NAND (stock OS). cafe_nand rescans the chip when it can't read the
+# stock bad-block table and then WRITES a new table to the flash (NAND_BBT_CREATE|NAND_BBT_WRITE).
+# On the first XO-1 boot (2026-11-10) it reported 8191 bad eraseblocks. Rule 1: never write internal storage.
+# CONFIG_MTD is not set
 CONFIG_USB_OHCI_HCD=y
 CONFIG_USB_OHCI_HCD_PCI=y
 # Modules, not built in: the firmware (usb8388.bin) lives on the SD root fs and the driver requests it
