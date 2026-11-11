@@ -4,6 +4,8 @@ CONFIG_MGEODE_LX=y
 # CONFIG_HIGHMEM4G is not set
 # CONFIG_CPU_MITIGATIONS is not set
 CONFIG_OLPC=y
+# CS5536 warm reset: without it, 'reboot' hangs the XO-1 (found 2026-11-11; the stock 2.6.35 kernel has it on)
+CONFIG_X86_REBOOTFIXUPS=y
 CONFIG_OLPC_XO1_PM=y
 CONFIG_OLPC_XO1_RTC=y
 CONFIG_OLPC_XO1_SCI=y
