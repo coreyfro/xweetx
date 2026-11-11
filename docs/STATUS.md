@@ -22,6 +22,9 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Owner decisions (2026-11-11):** `docs/SPEC.md` is the one spec; the lifecycle plan moved into it as section 12
+  (the Docs page is now a readable copy). **v1's date is TBD**: the release train runs regardless and v1 rides
+  whichever release is ready. Dev/release image switch: explained, owner to decide.
 - **Second-pass review (2026-11-10), details in `docs/HW-REPORT-2026-11-10.md`:** the Open Firmware source
   confirms the 8.3-names finding, but shows the "XO-1 can't read its SD slot" conclusion was **not** established:
   the firmware miscounted clusters on our old FAT16 boot partition and parsed it as FAT32. The corrected card will
