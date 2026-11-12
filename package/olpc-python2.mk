@@ -61,6 +61,19 @@ define OLPC_PY2_FIX_PYGTK_DEFSDIR
 		's|^PYGTK_DEFSDIR = .*|PYGTK_DEFSDIR = $(STAGING_DIR)/usr/share/pygtk/2.0/defs|' {} +
 endef
 
+# Same class again, inside pygtk: configure takes pygobject's defsdir (a TARGET path), tests
+# `-e $PYGOBJECT_DEFSDIR/gio-types.defs` on the build host, finds nothing and builds WITHOUT the GIO
+# types: gdk.c/gtk.c then lack `import gio.AppLaunchContext/MountOperation/Icon/File ...`, so
+# GdkAppLaunchContext and GtkMountOperation lose their GIO parents and functions taking GIO
+# arguments are skipped. Point the defsdir at staging and turn the --register line back on
+# (in the generated Makefile it reads `am__append_N = --register ...`, commented out with '#'
+# when the HAVE_GIO_TYPES_DEFS conditional is false). (pygtk, 2026-11-12.)
+define OLPC_PY2_FIX_PYGOBJECT_DEFSDIR
+	find $(@D) -name Makefile -exec $(SED) \
+		-e 's|^PYGOBJECT_DEFSDIR = .*|PYGOBJECT_DEFSDIR = $(STAGING_DIR)/usr/share/pygobject/2.0/defs|' \
+		-e 's|^#\(am__append_[0-9]* = --register $$(PYGOBJECT_DEFSDIR)/gio-types.defs\)|\1|' {} +
+endef
+
 # setup.py (distutils/setuptools) packages: cross-build with the XO's sysconfigdata
 OLPC_PY2_DISTUTILS_ENV = \
 	PATH=$(BR_PATH) \
