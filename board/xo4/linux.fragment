@@ -72,3 +72,5 @@ CONFIG_NEW_LEDS=y
 CONFIG_LEDS_CLASS=y
 CONFIG_LEDS_GPIO=y
 CONFIG_LEDS_TRIGGERS=y
+# No flash (MTD) drivers: the XO-4 has none, and mmp2_defconfig's OneNAND/raw NAND would only add risk.
+# CONFIG_MTD is not set

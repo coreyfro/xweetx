@@ -45,7 +45,7 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   `free -m`, `cat /proc/swaps` (zram active), boot time to login (stopwatch or
   `dmesg` timestamps), and whether libertas loads `usb8388_olpc.bin`.
 
-### WP-02: XO-4 kernel bring-up (M3), architect-supervised
+### WP-02: XO-4 kernel bring-up (M3), architect-supervised (boot plan superseded by WP-HW4)
 * Do: build `output/xo4` and produce `zImage` with the appended DTB.
 * Boot plan, one change at a time:
   1. the stock DTS as committed;
@@ -53,6 +53,37 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
   3. capture the console via `console=ttyUSB0` once USB is up.
 * Accept: the kernel reaches userspace. Report the console log from the null-modem
   cable and `ls /sys/bus/platform/devices/*/driver`.
+
+### WP-HW4: XO-4 first boot (M3) — Hermes + owner, needs the null-modem cable (written 2026-11-12)
+Replaces WP-02's boot plan. Needs a card built from `main` at or after the commit that added this WP
+(XO-4 device tree: crash-log RAM region, internal eMMC disabled; kernel: no MTD).
+**What we expect:** the XO-4 firmware (Q7C07) searches `u:` then `ext:` for `\boot\olpc.fth`, so with the card in
+the slot it should start our script **by itself** and print `OLPC Modern: XO-4 (ARM) -- loading \boot\zimage.xo4`.
+The kernel's own messages appear on the screen (simple framebuffer at 0x7fc00000) and, once USB is up, on the
+null-modem cable (`console=ttyUSB0`). Root is `PARTUUID=4f4c5043-03`, the same card.
+
+0. **Cables:** null-modem from the agent to one XO-4 USB port, USB-Ethernet in the other. On the agent, start
+   `tools/xo_serial_broker.py --port /dev/ttyUSBx --log-dir serial-logs` **before** power-on. The card's
+   `\sshkeys.pub` (copied for the XO-1) works here too: it's the same boot partition.
+1. **Owner:** card in the XO-4's slot, power on, don't touch the keyboard. Note what the screen shows: the
+   firmware banner, our `OLPC Modern: XO-4` line, kernel text, or nothing. If the firmware boots the stock OS
+   instead, power off and try again with Esc then `boot ext:\boot\olpc.fth`; record both.
+2. **If it reaches userspace** (SSH answers on the address the adapter gets, or a login prompt on screen):
+   `uname -a; cat /proc/device-tree/model; cat /proc/cmdline; findmnt /; ls /dev/mmcblk*; ip -br addr;
+   lsmod; ls /sys/class/backlight; ls /sys/fs/pstore; dmesg | grep -i -E "ramoops|pstore|dcon|mmc|regulator|ehci|simple|ec" | tail -40;
+   ls /sys/bus/platform/devices/*/driver`.
+   Expect: `armv7l`; model `OLPC XO-4`; root on the SD card; **no** internal eMMC device (only the SD card's
+   `mmcblk1*`); `dcon-bl` present; ramoops registered.
+3. **If the screen stays black but serial or SSH works:** the framebuffer address or format is wrong; capture
+   `dmesg | grep -i -E "simple|drm|fb"` and stop for the architect.
+4. **If nothing comes up** (no screen text, no serial, no network after 3 minutes): power off with the button,
+   remove the card, boot the stock OS once to confirm the XO-4 is fine, and report. Don't retry blind; the next
+   step is an architect decision (one device-tree change at a time).
+5. **Reboot test, expected to FAIL for now:** `reboot`. Mainline 6.18 has no restart handler for the MMP3/XO-4
+   (the EC driver only does power-off), so expect "System halted" and a power-button recovery. Record what
+   happens; the fix (a restart handler sending the EC's power-cycle command, 0x4b) comes after a first boot.
+6. **Accept:** the kernel reaches userspace from the card, SSH with the key works, no internal eMMC device, report
+   as `docs/HW-REPORT-<date>-xo4.md` with the serial log.
 
 ### WP-03: SD image assembly
 * Do: `scripts/mk-sdimage.sh <buildroot>`, write the image to the 16 GB card, grow partition 4 (SPEC §4).
