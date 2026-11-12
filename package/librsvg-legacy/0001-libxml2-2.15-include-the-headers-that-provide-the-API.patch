@@ -1,0 +1,27 @@
+librsvg 2.40 was written against libxml2 <= 2.12, where <libxml/SAX.h>
+transitively provided the parser types and functions. libxml2 2.15 removed
+the SAX1 surface from SAX.h (it is now an empty deprecation stub); the
+types (xmlParserCtxtPtr, xmlSAXHandler) moved to tree.h and the parser
+functions (xmlParseDocument, xmlSAXUserParseMemory) stayed in parser.h,
+which includes tree.h. xmlSAX2InitDefaultSAXHandler is in SAX2.h.
+
+Replace the dead include with the headers that actually provide the API.
+No source changes needed: every .c file gets these via rsvg-private.h.
+
+Fixes the 2026-11-09 xo1 Sugar build:
+  rsvg-private.h:174:5: error: unknown type name 'xmlParserCtxtPtr'
+
+Written by Hermes (WP-07 step 4); checked against libxml2 2.15.3 headers.
+
+--- a/rsvg-private.h
++++ b/rsvg-private.h
+@@ -31,7 +31,8 @@
+ 
+ #include "rsvg.h"
+ 
+-#include <libxml/SAX.h>
++#include <libxml/parser.h>
++#include <libxml/SAX2.h>
+ #include <libxml/xmlmemory.h>
+ #include <pango/pango.h>
+ #include <glib.h>

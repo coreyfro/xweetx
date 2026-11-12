@@ -19,7 +19,14 @@ OLPC_PY2_AUTOTOOLS_CONF_ENV = \
 	am_cv_python_version=$(OLPC_PY2_VERSION_MAJOR) \
 	am_cv_python_platform=linux2 \
 	am_cv_python_pythondir=$(OLPC_PY2_SITE_PACKAGES) \
-	am_cv_python_pyexecdir=$(OLPC_PY2_SITE_PACKAGES)
+	am_cv_python_pyexecdir=$(OLPC_PY2_SITE_PACKAGES) \
+	CPPFLAGS="$(TARGET_CPPFLAGS) $(OLPC_PY2_INCLUDES)"
+
+# Why CPPFLAGS: the AM_CHECK_PYTHON_HEADERS macro shipped by these packages ignores PYTHON_INCLUDES from
+# the environment and derives it from the *build host's* Python (sys.prefix or python2-config), then
+# test-preprocesses <Python.h> with CPPFLAGS first and that path second. Our XO headers in CPPFLAGS win
+# the search, so the check passes against the right pyconfig.h. (The 64-bit host's pyconfig.h makes the
+# 32-bit XO-1 compiler stop with "LONG_BIT definition appears wrong": pygobject, 2026-11-11.)
 
 # 2009-2012 era C code vs GCC 14: these are hard errors now, warnings then.
 OLPC_LEGACY_CFLAGS = $(TARGET_CFLAGS) -Wno-error=incompatible-pointer-types \
