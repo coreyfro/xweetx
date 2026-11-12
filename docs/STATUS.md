@@ -22,6 +22,10 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **WP-07 step 4 (Sugar on the targets) started by Hermes, 2026-11-11.** Two fixes so far: `librsvg-legacy` for
+  libxml2 2.15 (Hermes's patch, verified), and the Python 2 header check (`olpc-python2.mk`), confirmed by a local
+  XO-1 build of `python2-pygobject`: headers found, 32-bit `_gobject.so`/`_glib.so` installed. Known noise, harmless:
+  Python 2's `lib2to3` grammar files fail to pre-build (2to3 only), and pygobject's code generator skips one GIO call.
 - **2026-11-11, XO-1 didn't come back from `reboot`:** our kernel lacked `CONFIG_X86_REBOOTFIXUPS` (the CS5536 warm
   reset; the stock kernel has it), so reboot stalls. Fixed. A full comparison against the stock XO-1 kernel config
   found nothing else urgent (timer/preemption choices are M6 tuning). `build-both.sh` gained `KEEP_BUILD=1` so the
