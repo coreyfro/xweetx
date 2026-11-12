@@ -1,0 +1,37 @@
+pygtk 2.24 bundles a pango.defs written against Pango ~1.36, which declares
+find_shaper twice on PangoFont: as a method (pango_font_find_shaper, which is
+still a plain function in modern Pango) and as a virtual. Codegen emits the
+virtual as a wrapper that dispatches through the PangoFontClass vfunc table,
+but the find_shaper vfunc no longer exists in the Pango we build (1.56) — only
+the plain function survives (pango-font.h).
+
+Drop the define-virtual entry; the define-method entry stays and keeps
+PangoFont.find_shaper bound to the existing function. No other vfunc declared
+in this pango.defs is missing from Pango 1.56 (checked all 29 define-virtuals
+against the staging headers).
+
+Fixes the 2026-11-12 xo1 Sugar build (after the CODEGENDIR staging fix):
+  pango.c:3822:32: error: 'PangoFontClass' {aka 'struct _PangoFontClass'}
+                 has no member named 'find_shaper'
+
+Written by Hermes (WP-07 step 4); checked against the Pango 1.56.4 headers
+in the xo1 staging dir.
+
+--- a/pango.defs
++++ b/pango.defs
+@@ -1391,15 +1391,6 @@
+   )
+ )
+ 
+-(define-virtual find_shaper
+-  (of-object "PangoFont")
+-  (return-type "PangoEngineShape*")
+-  (parameters
+-    '("PangoLanguage*" "lang")
+-    '("guint32" "ch")
+-  )
+-)
+-
+ (define-virtual get_glyph_extents
+   (of-object "PangoFont")
+   (return-type "none")
