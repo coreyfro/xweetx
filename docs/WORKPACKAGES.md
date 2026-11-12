@@ -82,6 +82,11 @@ null-modem cable (`console=ttyUSB0`). Root is `PARTUUID=4f4c5043-03`, the same c
 5. **Reboot test, expected to FAIL for now:** `reboot`. Mainline 6.18 has no restart handler for the MMP3/XO-4
    (the EC driver only does power-off), so expect "System halted" and a power-button recovery. Record what
    happens; the fix (a restart handler sending the EC's power-cycle command, 0x4b) comes after a first boot.
+**Quick kernel-only iterations (since 2026-11-12):** no card writer needed. On the Pi:
+   `make O=output/xo4 linux-reconfigure` (re-applies the fragments, rebuilds kernel + appended DTB; needs the kept
+   `output/xo4/build`). Put the card in the XO-1 (it boots from SD and mounts the card's boot partition on `/boot`),
+   then `scp output/xo4/images/zImage.mmp3-olpc-xo-4 root@<xo-1>:/boot/zimage.xo4` and check its `sha256sum` on the
+   XO-1. Power the XO-1 off, move the card to the XO-4. Firmware names on the XO-4: `ext:` is the SD slot.
 6. **Accept:** the kernel reaches userspace from the card, SSH with the key works, no internal eMMC device, report
    as `docs/HW-REPORT-<date>-xo4.md` with the serial log.
 

@@ -74,3 +74,5 @@ CONFIG_LEDS_GPIO=y
 CONFIG_LEDS_TRIGGERS=y
 # No flash (MTD) drivers: the XO-4 has none, and mmp2_defconfig's OneNAND/raw NAND would only add risk.
 # CONFIG_MTD is not set
+# storage LED heartbeat while the XO-4 has no visible console (first boots, 2026-11-12)
+CONFIG_LEDS_TRIGGER_HEARTBEAT=y
