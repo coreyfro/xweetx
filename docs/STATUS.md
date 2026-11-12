@@ -22,6 +22,9 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **M1 on the XO-1 CLOSED (2026-11-12):** the d11c5c7 card boots from the slot, syncs network time on its own,
+  and survives `reboot`. Next: XO-4 first boot (WP-HW4, the same card; needs the null-modem cable), and Hermes's
+  Sugar build (WP-07 step 4) on the kept XO-1 build directory.
 - **XO-4 prepared for its first boot (WP-HW4, 2026-11-12):** device tree now reserves a crash-log RAM area
   (ramoops) and **disables the internal eMMC** (rule 1, after the XO-1 NAND incident; `check-parity.sh` enforces
   it); no MTD drivers in the XO-4 kernel. DTB compiles; kconfig clean. Known gap: mainline has no restart handler
