@@ -14,5 +14,9 @@ done
 if grep -qE '^CONFIG_MTD_NAND_CAFE=[ym]' board/xo1/*.fragment board/xo1/linux-*.config 2>/dev/null; then
     echo "RULE-1 VIOLATION: CONFIG_MTD_NAND_CAFE is enabled for the XO-1 (it writes to the internal NAND)"; rc=1
 fi
+# ... and the XO-4's internal eMMC (mmc3) stays disabled in its device tree.
+if ! awk '/^&mmc3 *\{/{f=1} f&&/status/{print; exit}' board/xo4/mmp3-olpc-xo-4.dts | grep -q '"disabled"'; then
+    echo "RULE-1 VIOLATION: &mmc3 (XO-4 internal eMMC) is not disabled in board/xo4/mmp3-olpc-xo-4.dts"; rc=1
+fi
 [ $rc = 0 ] && echo "parity OK: board fragments contain only hardware-specific options"
 exit $rc

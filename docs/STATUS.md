@@ -22,6 +22,10 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **XO-4 prepared for its first boot (WP-HW4, 2026-11-12):** device tree now reserves a crash-log RAM area
+  (ramoops) and **disables the internal eMMC** (rule 1, after the XO-1 NAND incident; `check-parity.sh` enforces
+  it); no MTD drivers in the XO-4 kernel. DTB compiles; kconfig clean. Known gap: mainline has no restart handler
+  for the XO-4, so `reboot` will likely halt; fix after first boot (EC power-cycle command). Needs the null-modem cable.
 - **WP-07 step 4 (Sugar on the targets) started by Hermes, 2026-11-11.** Two fixes so far: `librsvg-legacy` for
   libxml2 2.15 (Hermes's patch, verified), and the Python 2 header check (`olpc-python2.mk`), confirmed by a local
   XO-1 build of `python2-pygobject`: headers found, 32-bit `_gobject.so`/`_glib.so` installed. Known noise, harmless:

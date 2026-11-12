@@ -61,6 +61,26 @@
 		};
 	};
 
+	/*
+	 * Crash log that survives a reboot (pstore/ramoops): the XO-4 has no internal serial,
+	 * so a panic before USB serial is up is otherwise invisible. Read it after the next
+	 * boot from /sys/fs/pstore. 1 MiB just below the firmware framebuffer area.
+	 */
+	reserved-memory {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		ramoops@7f700000 {
+			compatible = "ramoops";
+			reg = <0x7f700000 0x100000>;
+			record-size = <0x20000>;
+			console-size = <0x40000>;
+			pmsg-size = <0x20000>;
+			no-map;
+		};
+	};
+
 	memory@0 {
 		device_type = "memory";
 		/*
@@ -227,9 +247,13 @@
 	max-frequency = <50000000>;
 };
 
-/* Internal eMMC (stock OLPC OS lives here -- we never write it). [OFW] d4281000 */
+/*
+ * Internal eMMC (stock OLPC OS lives here). DISABLED: rule 1, no driver for internal storage
+ * in our kernels at all (on the XO-1 the NAND driver wrote on probe, 2026-11-11).
+ * The settings stay for reference. [OFW] d4281000
+ */
 &mmc3 {
-	status = "okay";
+	status = "disabled";
 	bus-width = <8>;
 	no-1-8-v;
 	non-removable;
