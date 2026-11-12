@@ -1,0 +1,36 @@
+hippo-canvas-theme-image.h declares its GError-domain enum without typedef:
+
+  enum {
+      HIPPO_CANVAS_THEME_IMAGE_ERROR_FAILED
+  } HippoCanvasThemeImageError;
+
+In C that is not a type declaration — it declares a global *object* named
+HippoCanvasThemeImageError (a tentative definition of the anonymous enum
+type), so every translation unit that includes the header defines it. GCC
+older than 10 merged those as common symbols and the link passed; with the
+-fno-common default (GCC 10+) every definition is real and the link of
+libhippocanvas-1 fails:
+
+  multiple definition of 'HippoCanvasThemeImageError';
+  first defined here at .bss+0x0
+
+Add the missing typedef: the enumerator HIPPO_CANVAS_THEME_IMAGE_ERROR_FAILED
+(used in g_set_error calls in hippo-canvas-theme-image.c) is unchanged, and no
+code uses HippoCanvasThemeImageError as anything but a type name — it was
+never meant to be a variable. A scan of every header in the package finds
+this as the only enum-without-typedef ending in an object declarator.
+
+Fixes the 2026-11-12 xo1 Sugar build (hippo-canvas link).
+
+Written by Hermes (WP-07 step 4).
+
+--- a/common/hippo/hippo-canvas-theme-image.h
++++ b/common/hippo/hippo-canvas-theme-image.h
+@@ -23,7 +23,7 @@
+ 
+ #define HIPPO_CANVAS_THEME_IMAGE_ERROR (hippo_canvas_theme_image_error_quark())
+ 
+-enum {
++typedef enum {
+     HIPPO_CANVAS_THEME_IMAGE_ERROR_FAILED
+ } HippoCanvasThemeImageError;
