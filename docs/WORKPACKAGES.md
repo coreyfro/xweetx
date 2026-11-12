@@ -18,6 +18,9 @@
    `Dependency "mount" not found` until `util-linux-dirclean libglib2-dirclean`.
 5. **Kernel option changes** must pass `scripts/check-kconfig.sh` on 6.18 (and on 7.x for WP-11): no `MISMATCH`
    lines and exit status 0 (before 2026-11-10 the script always exited 0; read old results by their output).
+7. **Two strikes, then stop.** If the same error comes back after a fix, or a fix doesn't change the error,
+   stop: commit what you have (or describe it), post the last 50 lines of the log and what you tried, and wait
+   for the architect. No third variation of the same idea. (Added 2026-11-12, after a build looped.)
 6. **Escalate to the architect:** device tree changes, kernel boot failures, anything
    touching partitions, and any change to the shared package set.
 
