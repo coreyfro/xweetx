@@ -22,7 +22,8 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 
 /* MBR disk signature written by our genimage config ("OLPC") */
-#define XO_BOOTARGS "console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-03 rootwait mitigations=off fbcon=font:SUN12x22 loglevel=6"
+#define XO_BOOTARGS "console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-03 rootwait mitigations=off fbcon=font:SUN12x22 loglevel=6 maxcpus=1 clk_ignore_unused"
+/* maxcpus=1, clk_ignore_unused: first-boot diagnostics (2026-11-12, no serial cable). Remove once the XO-4 boots. */
 
 / {
 	model = "OLPC XO-4";
@@ -56,8 +57,12 @@
 			height = <900>;
 			stride = <(1200 * 2)>;
 			format = "r5g6b5";
-			clocks = <&soc_clocks MMP2_CLK_DISP0_LCDC>,
-				 <&soc_clocks MMP2_CLK_DISP0>;
+			/*
+			 * No clocks property for the first boots: simpledrm would defer until the
+			 * clock driver binds them. clk_ignore_unused (bootargs) keeps the firmware's
+			 * display clocks running instead. Restore: <&soc_clocks MMP2_CLK_DISP0_LCDC>,
+			 * <&soc_clocks MMP2_CLK_DISP0>.
+			 */
 		};
 	};
 
@@ -116,7 +121,11 @@
 
 		storage-led {
 			gpios = <&gpio 10 GPIO_ACTIVE_HIGH>;	/* [OFW] */
-			linux,default-trigger = "mmc1";	/* SD card slot (alias mmc1): blinks on card access */
+			/*
+			 * First-boot diagnostics (2026-11-12): heartbeat = the kernel is alive and its
+			 * drivers are loading. Back to "mmc1" (SD activity) once the XO-4 boots.
+			 */
+			linux,default-trigger = "heartbeat";
 		};
 	};
 
