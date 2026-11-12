@@ -1,0 +1,80 @@
+=== d11c5c7 check suite — 2026-11-12 (agent: Hermes)
+Thu 12 Nov 13:31:28 UTC 2026
+
+=== git HEAD:
+d11c5c7 XO-4 first-boot prep: ramoops region, internal eMMC disabled, no MTD; WP-HW4
+
+=== progress.txt (this build):
+2026-11-12T03:57:54Z START xo1
+2026-11-12T05:39:06Z OK xo1
+2026-11-12T05:39:06Z START xo4
+2026-11-12T07:23:41Z OK xo4
+2026-11-12T07:23:45Z OK sdimage
+2026-11-12T07:23:45Z DONE
+
+=== SHA256SUMS (output/sdimage):
+ca330673dda4241baed465b2b4cbe37ed5ff8576a80b0339e974939f69e0300c  olpc-modern-sd.img
+d596646e6da6a2812d622e87bf9cdfc69aba4f3423b971067bae7fb6995bf87f  olpc-modern-bootstick.img
+
+=== sha256 of artifacts-2026-11-12 copies:
+d596646e6da6a2812d622e87bf9cdfc69aba4f3423b971067bae7fb6995bf87f  olpc-modern-bootstick.img
+ca330673dda4241baed465b2b4cbe37ed5ff8576a80b0339e974939f69e0300c  olpc-modern-sd.img
+
+=== REBOOTFIXUPS in built xo1 kernel (.config):
+/home/skorpin/Build/Personal/buildroot/output/xo1/build/linux-6.18.60/.config:CONFIG_X86_REBOOTFIXUPS=y
+
+=== check-bootmedia SD (expect BOOTFILES.sha256, sig 0x4f4c5043):
+MBR disk signature 0x4f4c5043
+partition 1: type 0x0c, bootable True, starts at sector 8192
+filesystem: FAT32 (258078 clusters of 512 bytes), label b'XOBOOT     '
+\boot: bzimage.xo1 (5304832 B), olpc.fth (2851 B), zimage.xo4 (6542774 B)
+ok   olpc.fth sha256 matches
+ok   bzimage.xo1 sha256 matches
+ok   zimage.xo4 sha256 matches
+PASS
+exit=0
+
+=== check-bootmedia STICK (sig 0x4f4c5342):
+MBR disk signature 0x4f4c5342
+partition 1: type 0x0c, bootable True, starts at sector 2048
+filesystem: FAT32 (129022 clusters of 512 bytes), label b'XOSTICK    '
+\boot: bzimage.xo1 (5304832 B), olpc.fth (2851 B), zimage.xo4 (6542774 B)
+ok   olpc.fth sha256 matches
+ok   bzimage.xo1 sha256 matches
+ok   zimage.xo4 sha256 matches
+PASS
+exit=0
+
+=== check-elf (both):
+xo1: scanned 371 ELF files; SSE problems: 0; half-float imports: 0
+xo4: scanned 363 ELF files; newer-than-ARMv7: 0
+PASS
+exit=0
+
+=== check-parity:
+parity OK: board fragments contain only hardware-specific options
+exit=0
+
+=== check-brconfig:
+== xo1
+== xo4
+exit=0
+
+=== check-kconfig xo1 (allnoconfig + base/common/xo1 fragments):
+exit=0
+
+=== check-kconfig xo4 (mmp2_defconfig + common/xo4 fragments):
+arch/arm/configs/mmp2_defconfig:57:warning: override: reassigning to symbol EXT4_FS
+exit=0
+
+=== QEMU test xo1 (tail):
+  Starting chronyd: OK
+  Starting crond: OK
+  Starting dropbear sshd: OK
+PASS
+
+=== QEMU test xo4 (tail):
+  Starting chronyd: OK
+  Starting crond: OK
+  Starting dropbear sshd: OK
+PASS
