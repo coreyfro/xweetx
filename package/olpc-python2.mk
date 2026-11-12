@@ -41,6 +41,26 @@ define OLPC_PY2_FIX_INCLUDES
 		's%^PYTHON_INCLUDES = .*%PYTHON_INCLUDES = $(OLPC_PY2_INCLUDES)%' {} +
 endef
 
+# pygtk's configure takes the codegen directory from pygobject's .pc file
+# (codegendir = ${datadir}/pygobject/2.0/codegen). That is a TARGET path, and the
+# generated Makefile uses it verbatim from the build host, where codegen.py does not
+# exist ("can't open file '/usr/share/pygobject/2.0/codegen/codegen.py'"). Point it
+# at the staging dir, where python2-pygobject installs it. (pygtk, 2026-11-12.)
+define OLPC_PY2_FIX_CODEGENDIR
+	find $(@D) -name Makefile -exec $(SED) \
+		's|^CODEGENDIR = .*|CODEGENDIR = $(STAGING_DIR)/usr/share/pygobject/2.0/codegen|' {} +
+endef
+
+# Same class, different consumer: hippo-canvas's Makefile sets
+# PYGTK_DEFSDIR = /usr/share/pygtk/2.0/defs (a TARGET path) and its hippo.c rule
+# passes those --register paths to codegen from the build host ("IOError: [Errno 2]
+# No such file or directory: '/usr/share/pygtk/2.0/defs/pango.defs'"). The .defs
+# files are installed to staging by python2-pygtk. (hippo-canvas, 2026-11-12.)
+define OLPC_PY2_FIX_PYGTK_DEFSDIR
+	find $(@D) -name Makefile -exec $(SED) \
+		's|^PYGTK_DEFSDIR = .*|PYGTK_DEFSDIR = $(STAGING_DIR)/usr/share/pygtk/2.0/defs|' {} +
+endef
+
 # setup.py (distutils/setuptools) packages: cross-build with the XO's sysconfigdata
 OLPC_PY2_DISTUTILS_ENV = \
 	PATH=$(BR_PATH) \

@@ -1,0 +1,34 @@
+Same class as the GdkAppLaunchContext parent (patch 0002): GtkMountOperation's
+C parent is GMountOperation (a GIO type: struct GtkMountOperation embeds
+"GMountOperation parent_instance"), and pygtk 2.24 does not bind GIO at all,
+so codegen's registration line references a parent Python type object that can
+never exist:
+
+  gtk.c:128151:129: error: 'PyGMountOperation_Type' undeclared (first use in
+                  this function); did you mean 'PyGtkMountOperation_Type'?
+
+The parent in a .defs type definition only feeds the bases argument of
+pygobject_register_class (the Python tp_base at module init); the C gtype
+hierarchy is tracked separately via gtype-id. Since GMountOperation is not
+exposed to Python, the only valid parent binding is GObject.
+
+This is the last unbound parent reference in the pygtk 2.24 .defs set: all 235
+parent references were scanned; every other parent is either defined in the
+bundled .defs or a pygobject built-in.
+
+Fixes the 2026-11-12 xo1 Sugar build (after patches 0001 and 0002).
+
+Written by Hermes (WP-07 step 4); checked against the GTK+ 2.24 and glib 2.86
+headers in the xo1 staging dir.
+
+--- a/gtk/gtk-2.14-types.defs
++++ b/gtk/gtk-2.14-types.defs
+@@ -2,7 +2,7 @@
+ ; object definitions ...
+ (define-object MountOperation
+   (in-module "Gtk")
+-  (parent "GMountOperation")
++  (parent "GObject")
+   (c-name "GtkMountOperation")
+   (gtype-id "GTK_TYPE_MOUNT_OPERATION")
+ )
