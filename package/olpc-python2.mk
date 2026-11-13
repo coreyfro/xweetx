@@ -70,7 +70,7 @@ endef
 # when the HAVE_GIO_TYPES_DEFS conditional is false). (pygtk, 2026-11-12.)
 define OLPC_PY2_FIX_PYGOBJECT_DEFSDIR
 	find $(@D) -name Makefile -exec $(SED) \
-		-e 's|^PYGOBJECT_DEFSDIR = .*|PYGOBJECT_DEFSDIR = $(STAGING_DIR)/usr/share/pygobject/2.0/defs|' \
+		's|^PYGOBJECT_DEFSDIR = .*|PYGOBJECT_DEFSDIR = $(STAGING_DIR)/usr/share/pygobject/2.0/defs|' \
 		-e 's|^#\(am__append_[0-9]* = --register $$(PYGOBJECT_DEFSDIR)/gio-types.defs\)|\1|' {} +
 endef
 
