@@ -22,6 +22,13 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **2026-11-13: the whole Sugar stack builds for the XO-1** (Hermes, `SUGAR-XO1-EXIT=0`; about 20 fixes, commits
+  `0d9f1a7`..`17ca9e9`, reviewed). The XO-4 kernel for attempt 2 is on the card (sha256-verified).
+  Corrected in review: the XO-1 console goes to **both** `ttyS0` (internal UART) and `ttyUSB0` (our null-modem cable;
+  Hermes had replaced it with ttyS0 only); WP-HW4's kernel path is `/boot/boot/zimage.xo4` on the XO-1, sent with an
+  SSH pipe (Dropbear has no scp). New rules 8 (identity check in every remote write: the ".118 ghost" was the Pi
+  itself) and 9 (SSH keys go in `\sshkeys.pub`; `authorized_keys` is rebuilt at boot). Still to confirm: PyGTK built
+  with its GIO types (`grep 'PyImport_ImportModule("gio")'` in the built `gdk.c`).
 - **M1 on the XO-1 CLOSED (2026-11-12):** the d11c5c7 card boots from the slot, syncs network time on its own,
   and survives `reboot`. Next: XO-4 first boot (WP-HW4, the same card; needs the null-modem cable), and Hermes's
   Sugar build (WP-07 step 4) on the kept XO-1 build directory.

@@ -59,7 +59,10 @@
    cr ." OLPC Modern: XO-1 (x86) -- loading \boot\bzimage.xo1" cr
    " ${DN}\boot\bzimage.xo1" expand$  to boot-device
    " "  to ramdisk
-   " console=ttyS0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6"
+   \ ttyUSB0: our USB null-modem cable (the XO-1 sees its end as ttyUSB0; the console attaches when
+   \ USB comes up and replays the boot log).  ttyS0: the internal UART, for anyone with an internal
+   \ serial adapter.  tty0 last, so /dev/console stays on the screen.
+   " console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6"
       to boot-file
    boot
 ;
