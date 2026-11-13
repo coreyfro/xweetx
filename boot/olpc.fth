@@ -59,7 +59,7 @@
    cr ." OLPC Modern: XO-1 (x86) -- loading \boot\bzimage.xo1" cr
    " ${DN}\boot\bzimage.xo1" expand$  to boot-device
    " "  to ramdisk
-   " console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6"
+   " console=ttyS0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6"
       to boot-file
    boot
 ;
