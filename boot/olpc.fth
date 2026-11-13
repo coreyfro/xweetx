@@ -7,8 +7,10 @@
 \ ok boot u:\boot\olpc.fth ).  See docs/M0-BOOT-TEST.md.
 \
 \ Files next to this script on the same partition:
-\     \boot\bzimage.xo1     XO-1 kernel (no initrd)
-\     \boot\zimage.xo4      XO-4 kernel with the device tree appended
+\     \boot\bzimage.xo1     XO-1 kernel, active (no initrd)
+\     \boot\zimage.xo4      XO-4 kernel, active, with the device tree appended
+\     \boot\bzsafe.xo1, \boot\zsafe.xo4   release kernels, booted with the O key held
+\     \boot\k<tag>.xo1 / .xo4             kernels `xo-kernel use <tag>` can activate
 \ File names stay 8.3 (like the stock vmlinuz / olpcrd.img): Open Firmware's
 \ FAT code skips long-name entries (ofw/fs/fatfs/lookup.fth; M0, 2026-11-10).
 \
@@ -44,11 +46,26 @@
    false
 ;
 
+\ Hold the O game key at power-on to boot the SAFE kernel (bzsafe.xo1 / zsafe.xo4,
+\ always the release kernel) instead of the active one (bzimage.xo1 / zimage.xo4,
+\ which `xo-kernel use <tag>` switches between test kernels).  alternate? is the
+\ firmware's own "O key held" test: the stock scripts of both XOs use it.
+[ifdef] alternate?
+: om-safe?  ( -- flag )  alternate?  ;
+[else]
+: om-safe?  ( -- flag )  false  ;
+[then]
+
 \ ---------------------------------------------------------------- targets
 
 : om-boot-xo4  ( -- )
-   cr ." OLPC Modern: XO-4 (ARM) -- loading \boot\zimage.xo4" cr
-   " ${DN}\boot\zimage.xo4" expand$  to boot-device
+   om-safe?  if
+      cr ." OLPC Modern: XO-4 (ARM) -- O key: SAFE kernel \boot\zsafe.xo4" cr
+      " ${DN}\boot\zsafe.xo4" expand$  to boot-device
+   else
+      cr ." OLPC Modern: XO-4 (ARM) -- loading \boot\zimage.xo4" cr
+      " ${DN}\boot\zimage.xo4" expand$  to boot-device
+   then
    " "  to ramdisk
    \ Kernel command line comes from the appended device tree (chosen/bootargs).
    " "  to boot-file
@@ -56,8 +73,13 @@
 ;
 
 : om-boot-xo1  ( -- )
-   cr ." OLPC Modern: XO-1 (x86) -- loading \boot\bzimage.xo1" cr
-   " ${DN}\boot\bzimage.xo1" expand$  to boot-device
+   om-safe?  if
+      cr ." OLPC Modern: XO-1 (x86) -- O key: SAFE kernel \boot\bzsafe.xo1" cr
+      " ${DN}\boot\bzsafe.xo1" expand$  to boot-device
+   else
+      cr ." OLPC Modern: XO-1 (x86) -- loading \boot\bzimage.xo1" cr
+      " ${DN}\boot\bzimage.xo1" expand$  to boot-device
+   then
    " "  to ramdisk
    \ ttyUSB0: our USB null-modem cable (the XO-1 sees its end as ttyUSB0; the console attaches when
    \ USB comes up and replays the boot log).  ttyS0: the internal UART, for anyone with an internal

@@ -9,7 +9,7 @@ everything the XO firmware tripped over in M0 (2026-11-10):
     Open Firmware's own count (ofw/fs/fatfs/device.fth: it does not subtract the reserved and
     FAT sectors, so a FAT16 volume within a few hundred clusters of 65525 is parsed as FAT32;
     that is what scrambled the 2026-11-09 card)
-  * \\boot holds olpc.fth, bzimage.xo1, zimage.xo4 with plain 8.3 names
+  * \\boot holds olpc.fth, the active and safe kernels (bzimage/bzsafe.xo1, zimage/zsafe.xo4), 8.3 names
     (no FAT long-name entries: the XO-1 firmware cannot read them)
   * with --expect: each boot file's SHA-256 matches the build's BOOTFILES.sha256
 Opens the target read-only and never writes.  Exit status 0 = PASS.
@@ -19,7 +19,7 @@ import hashlib
 import struct
 import sys
 
-WANT = ["olpc.fth", "bzimage.xo1", "zimage.xo4"]
+WANT = ["olpc.fth", "bzimage.xo1", "zimage.xo4", "bzsafe.xo1", "zsafe.xo4"]
 
 
 def main():
