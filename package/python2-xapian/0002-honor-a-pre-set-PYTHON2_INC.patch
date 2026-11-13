@@ -1,0 +1,27 @@
+honor a pre-set PYTHON2_INC
+
+The python2 block overwrites PYTHON2_INC unconditionally with
+distutils.sysconfig.get_python_inc() from $(PYTHON2) -- the HOST python2.
+For cross builds that is the wrong header set (host pyport.h asserts
+LONG_BIT against the host word size; xapian_wrap.cc for i586 dies with
+'LONG_BIT definition appears wrong for platform'). PYTHON2_LIB is already
+honoured-if-set a few lines below; do the same for PYTHON2_INC so the
+recipe's PYTHON2_INC=$(STAGING_DIR)/usr/include/python2.7 is used.
+
+Fixes the 2026-11-12 xo1 Sugar build (python2-xapian build,
+sugar-xo1-2026-11-12t.log).
+
+Written by Hermes (WP-07 step 4).
+
+--- a/configure
++++ b/configure
+@@ -20202,7 +20202,9 @@
+     esac
+     if test -n "$PYTHON2" ; then
+       if $PYTHON2 -c 'import distutils.sysconfig' 2>/dev/null ; then
++	if test -z "$PYTHON2_INC" ; then
+ 	PYTHON2_INC=`$PYTHON2 -c 'import os,distutils.sysconfig;print(distutils.sysconfig.get_python_inc().replace(os.sep,"/"))'`
++	fi
+ 
+       else
+ 	if test yes = "$with_python" ; then
