@@ -1,0 +1,26 @@
+install-data-local: don't copy docs/html we never built
+
+0001 made sphinx optional, so docs/html is never generated -- but
+install-data-local still copies it and the target install dies:
+
+  cp: cannot stat './docs/html': No such file or directory
+
+Drop the copy (and the now-pointless mkdir). The example scripts
+(dist_exampledata_DATA) are plain sources and still install fine.
+
+Fixes the 2026-11-12 xo1 Sugar build (python2-xapian target install,
+sugar-xo1-2026-11-12v.log).
+
+Written by Hermes (WP-07 step 4).
+
+--- a/python/Makefile.in
++++ b/python/Makefile.in
+@@ -1350,8 +1350,6 @@
+ @MAINTAINER_MODE_TRUE@-include xapian_wrap.d
+ 
+ install-data-local:
+-	$(mkinstalldirs) '$(DESTDIR)$(docdir)/python'
+-	cp -R -p `test -r docs/html || echo '$(srcdir)/'`docs/html '$(DESTDIR)$(docdir)/python'
+ 
+ all-local: $(sphinxdocs)
+ 
