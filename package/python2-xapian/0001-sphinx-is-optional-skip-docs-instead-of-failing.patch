@@ -1,0 +1,48 @@
+sphinx is only needed for docs; don't fail the build without it
+
+xapian-bindings 1.4.30 makes host-python2's sphinx module a hard configure
+requirement when --with-python is given bare:
+
+  configure: error: Couldn't import sphinx module and call sphinx.main()
+  for Python2 - try package python-sphinx
+
+and worse, the failure branch clears PYTHON2, which would silently drop
+the bindings even if the error were tolerated. sphinx is long gone from
+python2 in any modern distro/Buildroot; docs are not installed by this
+package anyway.
+
+Make the check non-fatal (keep PYTHON2 set, report "docs skipped") and
+empty sphinxdocs in python/Makefile.in so all-local stops depending on
+docs/html/index.html.
+
+Fixes the 2026-11-12 xo1 Sugar build (python2-xapian configure,
+sugar-xo1-2026-11-12r.log).
+
+Written by Hermes (WP-07 step 4).
+
+--- a/configure
++++ b/configure
+@@ -20222,10 +20222,8 @@
+     else
+       { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
+ printf "%s\n" "no" >&6; }
+-      if test yes = "$with_python" ; then
+-	as_fn_error $? "Couldn't import sphinx module and call sphinx.main() for Python2 - try package python-sphinx" "$LINENO" 5
+-      fi
+-      PYTHON2=
++      { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no (docs skipped)" >&5
++printf "%s\n" "no (docs skipped)" >&6; }
+     fi
+     if test -n "$PYTHON2" ; then
+                   { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for $PYTHON2_INC/Python.h" >&5
+--- a/python/Makefile.in
++++ b/python/Makefile.in
+@@ -683,7 +683,7 @@
+ 	docs/examples/simplematchdecider.py \
+ 	docs/examples/simplesearch.py
+ 
+-sphinxdocs = docs/html/index.html
++sphinxdocs =
+ all: $(BUILT_SOURCES)
+ 	$(MAKE) $(AM_MAKEFLAGS) all-am
+ 
