@@ -1,0 +1,34 @@
+generate .pyc/.pyo without importing the cross-built module
+
+The bytecode rules run host python2 -c 'import _xapian' to verify the
+glue library and warm the .pyc -- but _xapian.so is the i586 target
+binary we just cross-built, and host python2 is x86-64:
+
+  ImportError: ./_xapian.so: wrong ELF class: ELFCLASS32
+
+Bytecode generation doesn't need the extension to load: py_compile
+compiles __init__.py without executing it. The import-based smoke test
+stays available on the target; it just can't run in the cross build.
+
+Fixes the 2026-11-12 xo1 Sugar build (python2-xapian,
+sugar-xo1-2026-11-12u.log).
+
+Written by Hermes (WP-07 step 4).
+
+--- a/python/Makefile.in
++++ b/python/Makefile.in
+@@ -1314,12 +1314,10 @@
+ # doesn't cope with being xapian/__init__.py (currently it needs fixing
+ # up, which is done by fixup-swig-py2-wrapper).
+ xapian/__init__.pyc: xapian/__init__.py xapian/_xapian$(PYTHON2_SO)
+-	$(MACOS_SIP_HACK_ENV) $(PYTHON2) -c 'import os;os.chdir("xapian");import _xapian'
+-	$(MACOS_SIP_HACK_ENV) $(PYTHON2) -c 'import xapian'
++	$(MACOS_SIP_HACK_ENV) $(PYTHON2) -m py_compile xapian/__init__.py
+ 
+ xapian/__init__.pyo: xapian/__init__.py xapian/_xapian$(PYTHON2_SO)
+-	$(MACOS_SIP_HACK_ENV) $(PYTHON2) -O -c 'import os;os.chdir("xapian");import _xapian'
+-	$(MACOS_SIP_HACK_ENV) $(PYTHON2) -O -c 'import xapian'
++	$(MACOS_SIP_HACK_ENV) $(PYTHON2) -O -m py_compile xapian/__init__.py
+ 
+ xapian/_xapian$(PYTHON2_SO): _xapian.la
+ 	$(MKDIR_P) xapian
