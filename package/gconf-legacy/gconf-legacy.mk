@@ -7,6 +7,8 @@
 GCONF_LEGACY_VERSION = 3.2.6
 GCONF_LEGACY_SOURCE = GConf-$(GCONF_LEGACY_VERSION).tar.xz
 GCONF_LEGACY_SITE = http://ftp.gnome.org/pub/gnome/sources/GConf/3.2
+# sugar 0.96.3's configure pkg-checks gconf-2.0; headers/.pc must be staged.
+GCONF_LEGACY_INSTALL_STAGING = YES
 GCONF_LEGACY_CONF_OPTS = --disable-orbit
 # 2009-2014 era C code vs GCC 14 (Buildroot 2026 toolchain): see OLPC_LEGACY_CFLAGS in package/olpc-python2.mk
 GCONF_LEGACY_CONF_ENV = CFLAGS="$(OLPC_LEGACY_CFLAGS)"
