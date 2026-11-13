@@ -1,0 +1,35 @@
+drop GNOME_COMPILE_WARNINGS: the macro needs gnome-common, which we don't ship
+
+sugar-artwork is built with AUTORECONF, and autoreconf on this host has no
+gnome-common's gnome.m4, so GNOME_COMPILE_WARNINGS(maximum) in configure.ac
+is emitted into the regenerated configure verbatim as shell, which then dies:
+
+  ./configure: line 3396: syntax error near unexpected token `maximum'
+
+(The tarball's own configure has the macro properly expanded -- only the
+regenerated one is broken, so the fix belongs in configure.ac, which
+Buildroot patches before autoreconf runs.)
+
+Comment the call out. Its only effect is selecting warning CFLAGS (-Wall
+variants, -Werror toggles); the package's six small C helpers build without
+it. Numbered 0002 to apply after 0001-make-icon-slicer-gtk3-and-icon-naming-
+utils-optional.patch, which touches other parts of the same file.
+
+Fixes the 2026-11-12 xo1 Sugar build (sugar-artwork configure,
+sugar-xo1-2026-11-12m.log).
+
+Written by Hermes (WP-07 step 4).
+
+--- a/configure.ac
++++ b/configure.ac
+@@ -11,7 +11,9 @@
+ 
+ PKG_PROG_PKG_CONFIG([0.19])
+ 
+-GNOME_COMPILE_WARNINGS(maximum)
++# GNOME_COMPILE_WARNINGS(maximum): needs gnome-common's gnome.m4, absent here;
++# autoreconf emitted it literal -> configure syntax error. Warning flags only.
++# Dropped (2026-11-12).
+ 
+ AC_PROG_CC
+ AC_HEADER_STDC
