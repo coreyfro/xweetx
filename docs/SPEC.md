@@ -105,6 +105,9 @@ Checked against real kernel source with `scripts/check-kconfig.sh`:
   BROKEN in 2022). Upstream never supported the XO-4's DCON at all. Without it there is no backlight control, no
   sunlight mono mode and no display freeze. → **WP-05 (required).**
 * `mmp3.dtsi` is identical in 6.18 and 7.3, so our XO-4 board file carries forward unchanged.
+* **Side-by-side testing (2026-11-13, WP-11):** each card can carry several kernels (`\boot\k<tag>.xo1/.xo4`). The
+  release kernel is also the *safe* kernel, booted by holding the O game key. `xo-kernel use <tag>` on the XO switches
+  the active one, and `tools/kernel-ab.sh` reboots through a list of kernels and writes a comparison report.
 * i486 removal (7.1) doesn't affect the Geode LX, which is 586-class with TSC and CX8.
 
 ## 7. Known gaps / risks

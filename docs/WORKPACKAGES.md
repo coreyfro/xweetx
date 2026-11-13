@@ -338,11 +338,40 @@ Also the first from-scratch test of `scripts/build-both.sh` with an empty output
   section and a "Back to Sugar" menu entry.
 * Accept: a round trip Sugar → E16 → Sugar on both XOs with no reboot.
 
-### WP-11: 7.x tracking build (CI)
-* Do: build the latest 7.x stable with the same fragments, plus `hgpk` carried
-  from 6.18 for the XO-1.
-* Accept: weekly report: does it build, does `check-kconfig.sh` pass, and the
-  boot-time, memory and benchmark differences against 6.18 on real hardware.
+### WP-11: kernel A/B track — 6.18 and 7.x side by side on the real XOs (rewritten 2026-11-13)
+The release kernel stays 6.18 LTS. Any other kernel can sit next to it on the same card and be switched to,
+tested and switched back **without touching the card by hand**:
+
+| Piece | Where | What it does |
+|---|---|---|
+| `\boot\k<tag>.xo1` / `.xo4` | card, boot partition | one file per kernel; `k618` is the release kernel |
+| `bzimage.xo1` / `zimage.xo4` | card | the **active** kernel, what `olpc.fth` boots |
+| `bzsafe.xo1` / `zsafe.xo4` | card | the release kernel; **hold the O game key at power-on** to boot it |
+| `xo-kernel list / current / use TAG` | XO, `/usr/sbin` | switch the active kernel (copy, flush, rename: never half a file) |
+| `scripts/build-alt-kernel.sh BOARD KSRC TAG` | Pi | build any kernel source with our fragments, Buildroot's toolchain and `olpc_dcon`; tarball with the kernel and `/lib/modules/<release>/` (release `<ver>-olpcmodern-k<tag>`) |
+| `tools/xo-kernel-deploy.sh XO BOARD TAR` | agent | put that tarball on the XO (identity-checked; checks free space; verifies the kernel's sha256) |
+| `tools/kernel-ab.sh XO BOARD TAG...` | agent | for each tag: switch, reboot, wait, check the kernel, run `tools/xo-smoke.sh`; then restore and write `reports/kernel-ab-<board>-<time>.md` |
+
+**Which kernels:** `618` (release, 6.18 LTS) and `73` (7.3.x stable, today 7.3.4). Next: 7.4 when it's released,
+and every new longterm each December (it becomes the next release's kernel; SPEC section 12).
+
+**Known differences on 7.3** (`build-alt-kernel.sh` prints them as MISMATCH lines; anything else is new):
+* XO-1: `MOUSE_PS2_OLPC` is gone (the HGPK touchpad driver was removed in 7.3): no touchpad on `k73` until we
+  carry the driver as a patch. `xo-smoke.sh` reports `touchpad=no`.
+
+**Steps (Hermes):**
+1. Kernel source next to the others: `~/Build/Personal/linux-7.3.4` (verify against kernel.org's `sha256sums.asc`).
+2. `scripts/build-alt-kernel.sh xo1 ~/Build/Personal/linux-7.3.4 73`; report its MISMATCH lines and the summary.
+3. `tools/xo-kernel-deploy.sh 192.168.3.118 xo1 ../buildroot/output/alt-kernels/kernel-xo1-73.tar`.
+4. `tools/kernel-ab.sh 192.168.3.118 xo1 618 73` (the owner stays near the XO-1 for the first run, in case `k73`
+   doesn't boot: hold O, press power). Commit the report and the raw files.
+5. **Accept:** both kernels booted (or k73's failure is in the report with what the screen showed), the report is
+   committed, the XO-1 is back on `k618`.
+
+**XO-4:** joins once it boots at all (WP-HW4) and has a restart handler (mainline has none; see WP-HW4 step 5).
+Until then `kernel-ab.sh` can't reboot it by itself.
+
+**Before every hardware run:** `scripts/test-xo-kernel.sh` (the switcher's own tests) must PASS.
 
 ### WP-12: activity interface spec + conformance tests (the XWEETX spec)
 * Collaboration (Telepathy) interfaces: documented, but **not implemented until v0.2/v0.3** (SPEC section 10).

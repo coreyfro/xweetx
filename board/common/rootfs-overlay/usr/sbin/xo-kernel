@@ -1,0 +1,70 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# xo-kernel -- choose which kernel the XO boots next (kernel A/B testing, WP-11).
+#
+#   xo-kernel list          kernels on the card; '*' marks the active one
+#   xo-kernel current       running kernel and the active tag
+#   xo-kernel use TAG       make \boot\k<TAG>.<board> the active kernel (takes effect at the next boot)
+#
+# The card's boot partition is mounted on /boot, so the firmware's \boot\ is /boot/boot/ here.
+# olpc.fth boots the ACTIVE kernel (bzimage.xo1 / zimage.xo4); holding the O game key at power-on
+# boots the SAFE kernel (bzsafe.xo1 / zsafe.xo4, the release kernel), which this tool never touches.
+# Test kernels arrive as k<tag>.xo1 / k<tag>.xo4 plus /lib/modules/<version>/ (tools/xo-kernel-deploy.sh).
+set -eu
+
+# XO_KERNEL_TEST_DIR / XO_KERNEL_TEST_ARCH: test hooks only (scripts/test-xo-kernel.sh).
+B=${XO_KERNEL_TEST_DIR:-/boot/boot}
+case "${XO_KERNEL_TEST_ARCH:-$(uname -m)}" in
+  i?86)   EXT=xo1; ACTIVE=bzimage.xo1 ;;
+  armv7l) EXT=xo4; ACTIVE=zimage.xo4 ;;
+  *) echo "xo-kernel: not an XO ($(uname -m))" >&2; exit 2 ;;
+esac
+if [ -z "${XO_KERNEL_TEST_DIR:-}" ]; then
+  grep -q ' /boot ' /proc/mounts || { echo "xo-kernel: /boot (the card's boot partition) is not mounted" >&2; exit 2; }
+fi
+[ -f "$B/olpc.fth" ] || { echo "xo-kernel: $B/olpc.fth missing: wrong partition on /boot?" >&2; exit 2; }
+
+hash() { sha256sum "$1" | cut -d' ' -f1; }
+
+active_tag() {
+  a=$(hash "$B/$ACTIVE")
+  for k in "$B"/k*."$EXT"; do
+    [ -f "$k" ] || continue
+    if [ "$(hash "$k")" = "$a" ]; then t=${k##*/k}; echo "${t%.$EXT}"; return; fi
+  done
+  echo "(untagged)"
+}
+
+case "${1:-list}" in
+list)
+  act=$(active_tag)
+  for k in "$B"/k*."$EXT"; do
+    [ -f "$k" ] || { echo "no k<tag>.$EXT kernels in $B"; break; }
+    t=${k##*/k}; t=${t%.$EXT}
+    mark=" "; [ "$t" = "$act" ] && mark="*"
+    printf '%s %-8s %9s bytes\n' "$mark" "$t" "$(wc -c < "$k")"
+  done
+  ;;
+current)
+  echo "running: $(uname -r)"
+  echo "active (next boot): $(active_tag)"
+  ;;
+use)
+  t=${2:?usage: xo-kernel use TAG}
+  case "$t" in *[!A-Za-z0-9]*|"") echo "xo-kernel: tag must be letters and digits" >&2; exit 2 ;; esac
+  [ ${#t} -le 7 ] || { echo "xo-kernel: tag must be 7 characters or fewer (8.3 file names)" >&2; exit 2; }
+  src="$B/k$t.$EXT"
+  [ -f "$src" ] || { echo "xo-kernel: no $src; '$0 list' shows what's there" >&2; exit 1; }
+  if ! grep -qx "$t" /lib/modules/*/.xo-tag 2>/dev/null && [ "$t" != 618 ]; then
+    echo "xo-kernel: warning: no /lib/modules/*/.xo-tag says '$t': its modules may be missing" >&2
+  fi
+  # Copy under a temporary 8.3 name, flush, then rename over the active kernel: a power cut
+  # leaves either the old or the new kernel in place, never half a file.
+  cp "$src" "$B/new.$EXT"; sync
+  mv -f "$B/new.$EXT" "$B/$ACTIVE"; sync
+  [ "$(hash "$B/$ACTIVE")" = "$(hash "$src")" ] || { echo "xo-kernel: copy verify FAILED" >&2; exit 1; }
+  echo "next boot: k$t ($ACTIVE); hold O at power-on for the safe kernel"
+  ;;
+*)
+  sed -n '3,7p' "$0"; exit 2 ;;
+esac

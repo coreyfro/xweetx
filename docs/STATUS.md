@@ -22,6 +22,11 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Kernel A/B track (WP-11, 2026-11-13):** several kernels per card, switched without touching the card. The O key
+  boots the safe release kernel; `xo-kernel` switches on the XO; `scripts/build-alt-kernel.sh` builds any kernel
+  source for either board; `tools/kernel-ab.sh` reboots through them and writes a comparison report. Tested: the
+  switcher (23 checks, also under the XO's BusyBox), the harness against a simulated XO including a kernel that
+  never boots, and a real Linux 7.3.4 build for the XO-1.
 - **2026-11-13: the whole Sugar stack builds for the XO-1** (Hermes, `SUGAR-XO1-EXIT=0`; about 20 fixes, commits
   `0d9f1a7`..`17ca9e9`, reviewed). The XO-4 kernel for attempt 2 is on the card (sha256-verified).
   Corrected in review: the XO-1 console goes to **both** `ttyS0` (internal UART) and `ttyUSB0` (our null-modem cable;
