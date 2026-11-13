@@ -78,7 +78,7 @@ T=$W/kernel-$BOARD-$TAG.tar
 tar -C "$S" --owner=0 --group=0 -cf "$T" boot lib
 ( cd "$W" && sha256sum "kernel-$BOARD-$TAG.tar" > "kernel-$BOARD-$TAG.tar.sha256" )
 echo "== built $REL"
-echo "   kernel  $(wc -c < "$S/boot/boot/k$TAG.$BOARD") bytes  ->  \\boot\\k$TAG.$BOARD"
+printf '   kernel  %s bytes  ->  \\boot\\k%s.%s\n' "$(wc -c < "$S/boot/boot/k$TAG.$BOARD")" "$TAG" "$BOARD"
 echo "   modules $(find "$S/lib/modules/$REL" -name '*.ko' | wc -l) files, olpc_dcon: $(find "$S/lib/modules/$REL" -name 'olpc_dcon.ko' | wc -l)"
 echo "   $T"
 echo "Deploy: tools/xo-kernel-deploy.sh <xo-address> $BOARD $T"
