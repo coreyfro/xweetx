@@ -1,7 +1,10 @@
 # WP-HW4 — XO-4 kernel delivered to XO-1 (2026-11-13)
 
 ## Delivered
-- File: `/boot/zimage.xo4` on the XO-1 (192.168.3.118)
+- File: `\boot\zimage.xo4` on the card's FAT boot partition (XO-1 mount path
+  `/boot/boot/zimage.xo4` — the FAT partition root is `/boot` on the XO-1, so
+  OFW's `\boot\` is `/boot/boot/` there; first delivery landed at the FAT root
+  by mistake and was moved into place)
 - Source: `buildroot/output/xo4/images/zImage.mmp3-olpc-xo-4` (attempt-2 build, exit 0)
 - Size: 6,543,706 bytes
 - SHA256 (identical local and on-device, verified twice):
