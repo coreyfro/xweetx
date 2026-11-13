@@ -1,0 +1,37 @@
+em.py: run under python2, not whatever 'python' is on the host
+
+The gtkrc rules execute em.py (Empy, 2003) directly; its
+'#!/usr/bin/env python' shebang resolves to host/bin/python, which is
+python3 (3.14.5), and the file dies at import:
+
+  File ".../gtk/theme/em.py", line 35
+    False, True = 0, 1
+SyntaxError: cannot assign to False
+
+Empy predates the True/False keywords; it is Python-2-only source. Point
+the shebang at python2 (host/bin/python2, 2.7, is on PATH during the
+build -- the same interpreter pygobject's codegen runs under). Both
+copies patched; the gtk3/theme one is inert under --disable-gtk3 but kept
+in sync.
+
+Fixes the 2026-11-12 xo1 Sugar build (sugar-100.gtkrc rule,
+sugar-xo1-2026-11-12p.log).
+
+Written by Hermes (WP-07 step 4).
+
+--- a/gtk/theme/em.py
++++ b/gtk/theme/em.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python
++#!/usr/bin/env python2
+ #
+ # $Id: //projects/empy/em.py#146 $ $Date: 2003/10/27 $
+ 
+--- a/gtk3/theme/em.py
++++ b/gtk3/theme/em.py
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python
++#!/usr/bin/env python2
+ #
+ # $Id: //projects/empy/em.py#146 $ $Date: 2003/10/27 $
+ 
