@@ -23,6 +23,13 @@
 7. **Two strikes, then stop.** If the same error comes back after a fix, or a fix doesn't change the error,
    stop: commit what you have (or describe it), post the last 50 lines of the log and what you tried, and wait
    for the architect. No third variation of the same idea. (Added 2026-11-12, after a build looped.)
+8. **Know which machine you're on.** Every command that writes on an XO over SSH carries its identity check in the
+   same command: XO-1 `test "$(uname -m)" = i586 && ...`, XO-4 `test "$(uname -m)" = armv7l && ...`. A separate
+   check beforehand is not enough. (Added 2026-11-13: some commands meant for the XO-1 ran on the Pi 5 build host,
+   the ".118 ghost": `6.18.50+rpt-rpi-2712`, aarch64, a 238 GB NVMe, hostname `agent`.)
+9. **SSH keys for the XOs go in `\sshkeys.pub`** on the card's boot partition (`/boot/sshkeys.pub` on a running XO).
+   `S49sshkeys` rebuilds root's `authorized_keys` from that file at every boot, so a key added only to
+   `authorized_keys` is gone after the next reboot.
 
 ## Setup (once)
 
@@ -87,9 +94,12 @@ null-modem cable (`console=ttyUSB0`). Root is `PARTUUID=4f4c5043-03`, the same c
    happens; the fix (a restart handler sending the EC's power-cycle command, 0x4b) comes after a first boot.
 **Quick kernel-only iterations (since 2026-11-12):** no card writer needed. On the Pi:
    `make O=output/xo4 linux-reconfigure` (re-applies the fragments, rebuilds kernel + appended DTB; needs the kept
-   `output/xo4/build`). Put the card in the XO-1 (it boots from SD and mounts the card's boot partition on `/boot`),
-   then `scp output/xo4/images/zImage.mmp3-olpc-xo-4 root@<xo-1>:/boot/zimage.xo4` and check its `sha256sum` on the
-   XO-1. Power the XO-1 off, move the card to the XO-4. Firmware names on the XO-4: `ext:` is the SD slot.
+   `output/xo4/build`). Put the card in the XO-1 (it boots from SD and mounts the card's boot partition on `/boot`,
+   so the firmware's `\boot\zimage.xo4` is **`/boot/boot/zimage.xo4`** there). Dropbear has no scp/sftp, so pipe
+   it, with the identity check in the same command (rule 8):
+   `ssh root@192.168.3.118 'test "$(uname -m)" = i586 && test -f /boot/boot/olpc.fth && cat > /boot/boot/zimage.xo4' < output/xo4/images/zImage.mmp3-olpc-xo-4`
+   then compare `sha256sum` on both ends. Power the XO-1 off, move the card to the XO-4. Firmware names on the
+   XO-4: `ext:` is the SD slot.
 6. **Accept:** the kernel reaches userspace from the card, SSH with the key works, no internal eMMC device, report
    as `docs/HW-REPORT-<date>-xo4.md` with the serial log.
 
