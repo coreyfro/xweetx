@@ -1,0 +1,58 @@
+_sugarext: only the importing TU defines the pygtk/pygobject API slots
+
+_sugarextmodule.c is the importer (includes pygtk.h first, calls
+init_pygobject() in its module init). The SWIG-generated _sugarext.c also
+includes pygobject.h and pygtk/pygtk.h -- and without the guards those
+headers are tentative *definitions* of _PyGObject_API/_PyGtk_API, so the
+link dies under -fno-common (GCC 10+ default):
+
+  .libs/_sugarext_la-_sugarextmodule.o:(.bss+0x4): multiple definition of
+  '_PyGObject_API'; .libs/_sugarext_la-_sugarext.o:(.bss+0x4): first defined here
+  ... multiple definition of '_PyGtk_API'
+
+Define NO_IMPORT_PYGOBJECT / NO_IMPORT_PYGTK in _sugarext.c (the shipped
+generated file -- SWIG is not run at build time) and in its _sugarext.override
+headers block, so regeneration produces the same thing. Same contract fix as
+hippo-canvas 0002.
+
+Fixes the 2026-11-12 xo1 Sugar build (sugar-toolkit link,
+sugar-xo1-2026-11-12w.log).
+
+Written by Hermes (WP-07 step 4).
+
+--- a/src/sugar/_sugarext.override
++++ b/src/sugar/_sugarext.override
+@@ -3,6 +3,7 @@
+ headers
+ #include <Python.h>
+ 
++#define NO_IMPORT_PYGOBJECT
+ #include "pygobject.h"
+ #include "sugar-grid.h"
+ #include "sugar-key-grabber.h"
+@@ -14,6 +15,7 @@
+ #include "eggsmclient.h"
+ #include "eggsmclient-private.h"
+ 
++#define NO_IMPORT_PYGTK
+ #include <pygtk/pygtk.h>
+ #include <glib.h>
+ 
+--- a/src/sugar/_sugarext.c
++++ b/src/sugar/_sugarext.c
+@@ -7,6 +7,7 @@
+ #line 4 "_sugarext.override"
+ #include <Python.h>
+ 
++#define NO_IMPORT_PYGOBJECT
+ #include "pygobject.h"
+ #include "sugar-grid.h"
+ #include "sugar-key-grabber.h"
+@@ -18,6 +19,7 @@
+ #include "eggsmclient.h"
+ #include "eggsmclient-private.h"
+ 
++#define NO_IMPORT_PYGTK
+ #include <pygtk/pygtk.h>
+ #include <glib.h>
+ 
