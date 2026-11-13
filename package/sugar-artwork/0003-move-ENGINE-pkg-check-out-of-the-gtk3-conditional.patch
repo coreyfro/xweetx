@@ -1,0 +1,32 @@
+ENGINE (the GTK+ 2 engine module flags) must be checked unconditionally
+
+0001-make-icon-slicer-gtk3-and-icon-naming-utils-optional.patch wrapped
+every remaining PKG_CHECK_MODULES in the new enable_gtk3 conditional, but
+gtk/engine (sugar.lo, sugar-rc-style.lo, sugar-utils.lo) is the GTK+ 2
+theme engine and builds unconditionally. With --disable-gtk3 the ENGINE
+check never runs, ENGINE_CFLAGS/ENGINE_LIBS are empty, and the engine
+modules compile without any GTK include paths:
+
+  sugar-utils.h:20:10: fatal error: gdk/gdk.h: No such file or directory
+
+Move the ENGINE check just above the conditional; GTK3/ENGINE3 stay inside
+it. Fixes the 2026-11-12 xo1 Sugar build (sugar-artwork build,
+sugar-xo1-2026-11-12o.log).
+
+Written by Hermes (WP-07 step 4).
+
+--- a/configure.ac
++++ b/configure.ac
+@@ -28,11 +28,11 @@
+ AC_ARG_ENABLE([gtk3], AS_HELP_STRING([--disable-gtk3], [do not build the GTK+ 3 theme]),
+               [], [enable_gtk3=yes])
+ AM_CONDITIONAL([BUILD_GTK3], [test "x$enable_gtk3" = "xyes"])
++PKG_CHECK_MODULES(ENGINE, gtk+-2.0 >= 2.16 gobject-2.0 >= 2.0 cairo >= 0.1.1)
+ if test "x$enable_gtk3" = "xyes"; then
+ PKG_CHECK_MODULES(GTK3, gtk+-3.0 >= 3.0.0,,
+ 	          AC_MSG_ERROR([GTK+-3.0 is required to compile sugar-artwork]))
+ 
+-PKG_CHECK_MODULES(ENGINE, gtk+-2.0 >= 2.16 gobject-2.0 >= 2.0 cairo >= 0.1.1)
+ PKG_CHECK_MODULES(ENGINE3, gtk+-3.0 >= 3.0 gobject-2.0 >= 2.0 cairo >= 0.1.1)
+ fi
+ 
