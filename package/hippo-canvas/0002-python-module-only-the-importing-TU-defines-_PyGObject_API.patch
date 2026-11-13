@@ -1,0 +1,52 @@
+python module: only the importing TU defines _PyGObject_API (NO_IMPORT_PYGOBJECT)
+
+pygobject.h (pygtk 2.24) declares the pygobject C API slot like this:
+
+  #if defined(NO_IMPORT) || defined(NO_IMPORT_PYGOBJECT)
+  extern struct _PyGObject_Functions *_PyGObject_API;
+  #else
+  struct _PyGObject_Functions *_PyGObject_API;
+  #endif
+
+Without the guard the second branch is a tentative *definition*, so every TU
+of the hippo module that includes pygobject.h defines the symbol. GCC older
+than 10 merged them as common symbols and hippo.so linked; with the
+-fno-common default (GCC 10+) the link fails:
+
+  .libs/hippo_la-hippomodule.o:(.bss+0x4): multiple definition of
+  '_PyGObject_API'; .libs/hippo_la-canvas-box-child.o:(.bss+0x0): first defined
+
+The module's three TUs are hippomodule.c, canvas-box-child.c and the
+codegen-generated hippo.c. hippomodule.c is the importer — its inithippo()
+calls init_pygobject(), which fills the slot — so it keeps the definition and
+the other two must opt out: define NO_IMPORT_PYGOBJECT before the pygobject.h
+include in canvas-box-child.h (used by canvas-box-child.c and hippo.c) and in
+the headers block of hippo.override (copied verbatim into the generated
+hippo.c, where pygobject.h is included before canvas-box-child.h). Exactly one
+definition remains, which is what the header's contract intends; no -fcommon
+fallback needed.
+
+Fixes the 2026-11-12 xo1 Sugar build (hippo.so link, sugar-xo1-2026-11-12i.log).
+
+Written by Hermes (WP-07 step 4).
+
+--- a/python/hippo.override
++++ b/python/hippo.override
+@@ -3,6 +3,7 @@
+ headers
+ #include <Python.h>
+ 
++#define NO_IMPORT_PYGOBJECT
+ #include "pygobject.h"
+ #include "canvas-box-child.h"
+ #include "hippo/hippo-canvas-item.h"
+--- a/python/canvas-box-child.h
++++ b/python/canvas-box-child.h
+@@ -3,6 +3,7 @@
+ #define __CANVAS_BOX_CHILD_H__
+ 
+ #include <Python.h>
++#define NO_IMPORT_PYGOBJECT
+ #include "pygobject.h"
+ #include <hippo/hippo-canvas-box.h>
+ 
