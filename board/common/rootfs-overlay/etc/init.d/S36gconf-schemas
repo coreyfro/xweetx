@@ -1,0 +1,19 @@
+#!/bin/sh
+# Register GConf schemas (the defaults behind Sugar's settings) on the first boot and again whenever
+# the installed schema files change. They can't be registered at build time: gconftool-2 only runs on
+# the XO (WP-07). Writes the system defaults database, /etc/gconf/gconf.xml.defaults.
+case "$1" in start) ;; *) exit 0 ;; esac
+command -v gconftool-2 >/dev/null 2>&1 || exit 0
+set -- /etc/gconf/schemas/*.schemas
+[ -f "$1" ] || exit 0
+STAMP=/etc/gconf/.schemas-registered
+sum=$(cat "$@" | sha256sum | cut -d' ' -f1)
+[ "$(cat "$STAMP" 2>/dev/null)" = "$sum" ] && exit 0
+src=$(gconftool-2 --get-default-source)
+if GCONF_CONFIG_SOURCE=$src gconftool-2 --makefile-install-rule "$@" >/dev/null 2>&1; then
+    echo "$sum" > "$STAMP"
+    echo "gconf: registered $# schema file(s)"
+else
+    echo "gconf: schema registration failed" >&2
+fi
+exit 0
