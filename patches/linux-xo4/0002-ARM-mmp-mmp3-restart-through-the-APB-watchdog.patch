@@ -1,0 +1,73 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH 2/2] ARM: mmp: mmp3: restart through the APB watchdog
+
+MMP3 has no restart method, so a panic with panic=N, emergency_restart()
+and plain reboot (without a board-specific handler) all halt. Add a machine
+.restart that arms WDT2 with a match of 2 ticks, the sequence the MMP2/MMP3
+firmware uses for reset-all (ofw: cpu/arm/mmp2/watchdog.fth). It is plain
+MMIO in the static APB mapping, so it is safe in atomic context.
+
+---
+--- a/arch/arm/mach-mmp/mmp3.c
++++ b/arch/arm/mach-mmp/mmp3.c
+@@ -5,11 +5,52 @@
+  *  Copyright (C) 2019 Lubomir Rintel <lkundrak@v3.sk>
+  */
+ 
++#include <linux/io.h>
++#include <linux/reboot.h>
++
+ #include <asm/mach/arch.h>
+ #include <asm/hardware/cache-l2x0.h>
+ 
++#include "addr-map.h"
+ #include "common.h"
+ 
++/*
++ * Restart through the APB watchdog (WDT2), the same sequence the MMP2/MMP3
++ * firmware uses for reset-all (ofw: cpu/arm/mmp2/watchdog.fth). Plain MMIO in
++ * the static APB mapping, so it works where nothing else may sleep: from
++ * panic(), from emergency_restart(), and after a board's own restart method
++ * (e.g. the OLPC EC, which needs a sleeping SPI exchange) has had its turn.
++ */
++#define MPMU_PRR_PJ	MPMU_REG(0x1020)	/* bit 4: WDT2 clock */
++#define MPMU_WDTPCR	MPMU_REG(0x0200)	/* WDT clock control */
++#define WDT_BASE	(APB_VIRT_BASE + 0x80000)
++#define WDT_MER		0x64	/* match enable: count + reset */
++#define WDT_MATR	0x68	/* match value */
++#define WDT_CER		0x98	/* counter reset */
++#define WDT_SAR1	0x9c	/* write-access key 1 */
++#define WDT_SAR2	0xa0	/* write-access key 2 */
++
++static void mmp3_wdt_write(u32 val, unsigned int reg)
++{
++	writel_relaxed(0xbaba, WDT_BASE + WDT_SAR1);
++	writel_relaxed(0xeb10, WDT_BASE + WDT_SAR2);
++	writel(val, WDT_BASE + reg);
++}
++
++static void mmp3_restart(enum reboot_mode mode, const char *cmd)
++{
++	u32 v;
++
++	writel(readl(MPMU_PRR_PJ) | 0x10, MPMU_PRR_PJ);
++	v = readl(MPMU_WDTPCR);
++	writel(v | 0x7, MPMU_WDTPCR);	/* clock on, held in reset */
++	writel(v | 0x3, MPMU_WDTPCR);	/* release */
++
++	mmp3_wdt_write(2, WDT_MATR);
++	mmp3_wdt_write(3, WDT_MER);
++	mmp3_wdt_write(1, WDT_CER);
++}
++
+ static const char *const mmp3_dt_board_compat[] __initconst = {
+ 	"marvell,mmp3",
+ 	NULL,
+@@ -18,6 +59,7 @@
+ DT_MACHINE_START(MMP2_DT, "Marvell MMP3")
+ 	.map_io		= mmp2_map_io,
+ 	.dt_compat	= mmp3_dt_board_compat,
++	.restart	= mmp3_restart,
+ 	.l2c_aux_val	= 1 << L310_AUX_CTRL_FWA_SHIFT |
+ 			  L310_AUX_CTRL_DATA_PREFETCH |
+ 			  L310_AUX_CTRL_INSTR_PREFETCH,

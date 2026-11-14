@@ -366,12 +366,30 @@ it hangs hard → only a power cycle helps (`HUNG`): the harness asks for one an
 the next boot is the active kernel. (A switchable power supply, battery out, would make even that unattended:
 not done yet.)
 
-**Known differences on 7.3** (`build-alt-kernel.sh` prints them as MISMATCH lines; anything else is new):
-XO-1 `MOUSE_PS2_OLPC` is gone (HGPK touchpad driver removed in 7.3): no touchpad on `k73` until we carry it as a
-patch; `xo-smoke.sh` reports `touchpad=no`.
+**Kernel patches** (applied by `build-alt-kernel.sh` to the source tree; a patch already in it is skipped, one that
+fits neither way stops the build): `patches/linux-<board>/` on every kernel (the release build uses it too, via
+`BR2_LINUX_KERNEL_PATCH`), `patches/linux-<board>-<major>/` only on that major.
+* `linux-xo1-7/0001`: **carries the HGPK touchpad driver**, which 7.3 removed. Restored as in 6.18, with two
+  changes for 7.3 (psmouse lost its workqueue: hgpk uses the system one and cancels its own work on disconnect).
+  Compile-tested W=1 and linked into `k73` (2026-11-14): `build-alt-kernel.sh` now reports no MISMATCH on 7.3.4,
+  and `xo-smoke.sh` should say `touchpad=yes` on `k73`.
+* `linux-xo4/0001-0002`: XO-4 **restart and power-off** (see below).
+
+**The 2026-11-14 field-upgrade puzzle (`use 618d` + reboot came back on the old kernel and the old command line):**
+the command line lives in `olpc.fth`, so the firmware read an old `olpc.fth` *and* an old kernel, while Linux mounted
+the card. An old `olpc.fth` on the card alone can't explain it: it still loads the card's `\boot\bzimage.xo1`, which
+`use` had just replaced (hash-verified). So the firmware booted **another device**: most likely the Nov-10/11 boot
+stick still in a USB port (its `olpc.fth` has the ttyUSB0-only command line and its kernel is the Nov-11 build, and its
+`root=PARTUUID=4f4c5043-02` points at the card's root, which is why everything else looked normal). The firmware
+records what it booted in `/chosen/bootpath`, which the XO-1 kernel shows at `/proc/device-tree/chosen/bootpath`.
+`xo-kernel status` now prints it (`firmware: booted from ...`), `use`/`try` **refuse** when it names a USB or NAND
+device, and `kernel-ab.sh` stops before touching anything. Fix: the owner removes the stick (or the boot device
+setting is pointed at the card) and reboots.
 
 **XO-1 first run, all over SSH (the card stays in the XO; rule 8 on every write):**
-1. `sh scripts/test-xo-kernel.sh` must print PASS (43 checks).
+0. **First** (read-only, the XO-1 as it is now): `cat /proc/device-tree/chosen/bootpath; echo; cat /proc/cmdline;
+   ls /dev/sd*; blkid`. Report all of it. If the bootpath names `usb`, stop: it needs the owner (see the puzzle above).
+1. `sh scripts/test-xo-kernel.sh` must print PASS (52 checks).
 2. Field-upgrade the running XO-1 with this commit's files:
    `boot/olpc.fth` → `/boot/boot/olpc.fth`; `board/common/rootfs-overlay/usr/sbin/xo-kernel` → `/usr/sbin/xo-kernel`
    (chmod 755); `.../etc/xo-kernel.conf` → `/etc/xo-kernel.conf`; `.../etc/init.d/S03xo-kernel` →
@@ -383,15 +401,22 @@ patch; `xo-smoke.sh` reports `touchpad=no`.
    `scripts/build-alt-kernel.sh xo1 ~/Build/Personal/k618/linux-6.18.60 618d`, deploy it, then on the XO
    `xo-kernel use 618d && reboot`. Check `ls /dev/port` and `xo-kernel status` afterwards.
 4. 7.3.4: verify `linux-7.3.4.tar.xz` against kernel.org's `sha256sums.asc`, `scripts/build-alt-kernel.sh xo1
-   ~/Build/Personal/linux-7.3.4 73` (exactly one MISMATCH: `MOUSE_PS2_OLPC`), deploy.
+   ~/Build/Personal/linux-7.3.4 73` (it applies the HGPK carry patch; no MISMATCH lines expected), deploy.
 5. `tools/kernel-ab.sh 192.168.3.118 xo1 618d 73`. Commit the report and `reports/kernel-ab-raw/`.
 6. **Accept:** `k73` is `BOOTED` (or its failure is recorded and the XO came back by itself), the XO-1 ends on
    `k618d`, report committed. The first trial is also the first real test of the firmware flag: if `k73` reports
    `CAME-UP-ON-OTHER`, the flag didn't take; stop and report `xo-kernel status` before and after the reboot.
 
-**XO-4:** joins once it boots (WP-HW4) and reboots by itself (mainline has no restart handler yet). Its flag path
-(DS1338 NVRAM) is written but untested. Its command line comes from the device tree, so XO-4 trials don't get the
-panic-reboot settings; the guard still applies.
+**XO-4:** joins once it boots (WP-HW4). Mainline has **no restart method for MMP3** (`reboot` ends in "Reboot failed --
+System halted") and the EC driver's power-off can't work (it sends an SPI command that sleeps from a context with
+interrupts off). `patches/linux-xo4/` fixes both, the way the firmware does it, compile-tested W=1 on 6.18 and applying
+cleanly to 7.3.4 (2026-11-14), not yet run on hardware:
+* `0001`: the EC driver sends `CMD_POWER_CYCLE` (restart) / `CMD_POWER_OFF` from the sys-off *prepare* stage, while
+  sleeping is still allowed (the firmware's own `reset-all` = `dcon-off ec-power-cycle`).
+* `0002`: MMP3 machine `.restart` through the APB watchdog (WDT2, the firmware's `wdt-reset`): plain register writes,
+  so `panic=N` and emergency restarts work too. Orderly reboots use the EC first; the watchdog is the fallback.
+Its flag path (DS1338 NVRAM) is written but untested. Its command line comes from the device tree; once restart is
+proven, add `panic=10 panic_on_oops=1` to the XO-4 trial path too. The guard applies either way.
 
 ### WP-12: activity interface spec + conformance tests (the XWEETX spec)
 * Collaboration (Telepathy) interfaces: documented, but **not implemented until v0.2/v0.3** (SPEC section 10).

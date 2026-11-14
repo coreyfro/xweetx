@@ -1,0 +1,74 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH 1/2] platform/olpc: xo175-ec: restart and power off through the EC
+
+The XO-1.75/XO-4 EC driver installs pm_power_off, but pm_power_off runs
+from machine_power_off() with interrupts disabled, and an EC command is an
+SPI exchange paced by GPIO interrupts that waits on a completion
+(olpc_ec_cmd() is might_sleep()). It can't complete there. There is also no
+restart method at all on MMP3, so "reboot" ends in "Reboot failed -- System
+halted".
+
+Send CMD_POWER_CYCLE / CMD_POWER_OFF from the RESTART_PREPARE and
+POWER_OFF_PREPARE sys-off stages, which run after device_shutdown() with
+sleeping still allowed (neither the EC nor the PXA SSP driver has a
+.shutdown hook, so the link still works). This is what the firmware's own
+reset-all does on these machines (ofw: cpu/arm/olpc/build-fw.fth,
+olpc-reset-all = dcon-off ec-power-cycle). If the EC hasn't cut power
+after 5 s, fall through to the next method.
+
+---
+--- a/drivers/platform/olpc/olpc-xo175-ec.c
++++ b/drivers/platform/olpc/olpc-xo175-ec.c
+@@ -589,6 +589,33 @@
+ 	}
+ }
+ 
++/*
++ * Restart and power-off through the EC, as the firmware's own reset-all does
++ * (CMD_POWER_CYCLE). An EC command is an SPI exchange paced by GPIO interrupts
++ * and may sleep, so it can't be sent from machine_restart() or pm_power_off(),
++ * which run with interrupts off. Send it from the *_PREPARE stage instead:
++ * devices are shut down, the system is quiesced, sleeping is still allowed.
++ * The EC cuts power on its own; if it hasn't after a few seconds, fall through
++ * to whatever comes next.
++ */
++static int olpc_xo175_ec_sys_off_prepare(struct sys_off_data *data)
++{
++	bool restart = data->mode == SYS_OFF_MODE_RESTART_PREPARE;
++	int ret;
++
++	ret = olpc_ec_cmd(restart ? CMD_POWER_CYCLE : CMD_POWER_OFF,
++			  NULL, 0, NULL, 0);
++	if (ret) {
++		pr_warn("olpc-xo175-ec: %s command failed: %d\n",
++			restart ? "power-cycle" : "power-off", ret);
++		return NOTIFY_DONE;
++	}
++	msleep(5000);
++	pr_warn("olpc-xo175-ec: EC did not %s within 5 s\n",
++		restart ? "restart the machine" : "power off");
++	return NOTIFY_DONE;
++}
++
+ static int __maybe_unused olpc_xo175_ec_suspend(struct device *dev)
+ {
+ 	struct olpc_xo175_ec *priv = dev_get_drvdata(dev);
+@@ -718,6 +745,18 @@
+ 	if (pm_power_off == NULL)
+ 		pm_power_off = olpc_xo175_ec_power_off;
+ 
++	ret = devm_register_sys_off_handler(&spi->dev,
++					    SYS_OFF_MODE_RESTART_PREPARE,
++					    SYS_OFF_PRIO_FIRMWARE,
++					    olpc_xo175_ec_sys_off_prepare, priv);
++	if (!ret)
++		ret = devm_register_sys_off_handler(&spi->dev,
++					    SYS_OFF_MODE_POWER_OFF_PREPARE,
++					    SYS_OFF_PRIO_FIRMWARE,
++					    olpc_xo175_ec_sys_off_prepare, priv);
++	if (ret)
++		dev_warn(&spi->dev, "no EC restart/power-off: %d\n", ret);
++
+ 	dev_info(&spi->dev, "OLPC XO-1.75 Embedded Controller driver\n");
+ 
+ 	return 0;

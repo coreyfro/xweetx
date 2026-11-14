@@ -68,6 +68,21 @@ D=$T/i586; NP=$T/no-such-port
 check "no /dev/port: status works, nothing created" 'XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_PORT=$NP XO_KERNEL_TEST_RUNNING_TAG=618 $SH "$X" status 2>&1 | grep -q "not armed" && [ ! -e "$NP" ]'
 check "no /dev/port: try refuses"                'XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_PORT=$NP $SH "$X" try 73 2>&1 | grep -q "lacks CONFIG_DEVPORT" && [ ! -e "$NP" ]'
 check "no /dev/port: tidy creates nothing"       'XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_PORT=$NP $SH "$X" tidy >/dev/null 2>&1; [ ! -e "$NP" ]'
+# the firmware booted a USB stick / NAND, not the card on /boot: report it, refuse use/try
+D=$T/i586; F=$T/flag-i586; BP=$T/bootpath
+x1() { XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$T/run-i586 \
+       XO_KERNEL_TEST_RUNNING_TAG=618 XO_KERNEL_TEST_BOOTPATH=$BP $SH "$X" "$@" 2>&1; }
+printf '/pci/usb@f,5/disk@1:\\boot\\olpc.fth\000' > "$BP"; cp "$D/k618.xo1" "$D/bzimage.xo1"
+cp "$D/bzimage.xo1" "$T/act-before"
+check "stick boot: status names the device"  'x1 status | grep -q "booted from /pci/usb@f,5/disk@1:" && x1 status | grep -q WARNING'
+check "stick boot: use refused, card untouched" '! x1 use 73 >/dev/null && cmp -s "$D/bzimage.xo1" "$T/act-before"'
+check "stick boot: try refused, flag untouched" 'x1 try 73 | grep -q "not the card" && [ "$(cat "$F")" = N ]'
+printf '/pci/nandflash@c:\\boot\\olpc.fth\000' > "$BP"
+check "NAND boot: use refused"                '! x1 use 73 >/dev/null'
+printf '/pci/sd@c,1/disk@1:\\boot\\olpc.fth\000' > "$BP"
+check "card boot: no warning, use works"      '! x1 status | grep -q WARNING && x1 use 73 >/dev/null && cmp -s "$D/bzimage.xo1" "$D/k73.xo1" && x1 use 618 >/dev/null'
+rm -f "$BP"
+check "no bootpath (XO-4): unknown, allowed"  'x1 status | grep -q "booted from (unknown)" && x1 use 618 >/dev/null'
 check "non-XO arch refused" '! XO_KERNEL_TEST_DIR=$T XO_KERNEL_TEST_ARCH=x86_64 $SH "$X" list >/dev/null 2>&1'
 rm -rf "$T"
 [ $fail = 0 ] && echo PASS || echo FAIL
