@@ -44,7 +44,24 @@ mkdir -p "$O"
 rm -rf "${S:?}"; mkdir -p "$S/boot/boot"
 K() { make -s -C "$KSRC" O="$O" ARCH=$ARCH CROSS_COMPILE="$CROSS" "$@"; }
 
-echo "== $BOARD: $(make -s -C "$KSRC" kernelversion) from $KSRC, tag $TAG"
+KVER=$(make -s -C "$KSRC" kernelversion)
+echo "== $BOARD: $KVER from $KSRC, tag $TAG"
+# Our kernel patches: patches/linux-BOARD (every kernel, also used by the release build) and
+# patches/linux-BOARD-MAJOR (carried only on that major, e.g. linux-xo1-7: the HGPK touchpad).
+# Applied to KSRC in place; a patch already in the tree is skipped, one that fits neither way stops us.
+for d in "$EXT/patches/linux-$BOARD" "$EXT/patches/linux-$BOARD-${KVER%%.*}"; do
+  [ -d "$d" ] || continue
+  for p in "$d"/*.patch; do
+    [ -f "$p" ] || continue
+    if patch -d "$KSRC" -p1 -R -s -f --dry-run < "$p" >/dev/null 2>&1; then
+      echo "   patch ${p#"$EXT"/}: already in the tree"
+    elif patch -d "$KSRC" -p1 -s -f --dry-run < "$p" >/dev/null 2>&1; then
+      patch -d "$KSRC" -p1 -s -f < "$p"; echo "   patch ${p#"$EXT"/}: applied"
+    else
+      echo "patch ${p#"$EXT"/} does not apply to $KVER: refresh it (rule 7: don't force it)" >&2; exit 1
+    fi
+  done
+done
 K $BASE >/dev/null
 "$KSRC/scripts/kconfig/merge_config.sh" -m -O "$O" "$O/.config" $FRAGS >/dev/null
 # A distinct release string per tag, so its modules never mix with the release kernel's.

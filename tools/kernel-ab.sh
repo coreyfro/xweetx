@@ -44,7 +44,13 @@ wait_up() {   # wait_up SECONDS -> 0 when SSH answers as the right machine
 reboot_now() { xo "(sleep 2; reboot) >/dev/null 2>&1 &" ; sleep "$SETTLE"; }
 
 wait_up 30 || { echo "cannot reach the $BOARD at $HOST as root (key in \\sshkeys.pub?)" >&2; exit 1; }
+FROM=$(xo xo-kernel status | sed -n 's/^firmware: *booted from //p')
+case "$FROM" in *usb*|*USB*|*nand*|*NAND*)
+  log "the $BOARD booted from $FROM, not its card: trials would change files the firmware never reads."
+  log "Needs the owner: remove the USB stick (or boot the card) and reboot. Stopping."; exit 1 ;;
+esac
 ACTIVE=$(active_tag)
+log "start: booted from ${FROM:-(not reported)}"
 log "start: running $(running_tag), active $ACTIVE; testing: $*"
 [ "$(running_tag)" = "$ACTIVE" ] || { log "not running the active kernel: reboot it first"; exit 1; }
 
