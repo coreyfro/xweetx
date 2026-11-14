@@ -1,0 +1,11 @@
+#!/bin/sh
+# Kernel A/B testing (WP-11): after every boot, put the release kernel back in the alternate slot
+# unless a trial is armed, and start the trial guard if this boot IS a trial.
+case "$1" in
+start)
+    [ -x /usr/sbin/xo-kernel ] || exit 0
+    /usr/sbin/xo-kernel tidy  || echo "xo-kernel tidy failed" >&2
+    /usr/sbin/xo-kernel guard || echo "xo-kernel guard failed" >&2
+    ;;
+esac
+exit 0

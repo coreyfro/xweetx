@@ -2,23 +2,26 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # kernel-ab.sh XO_ADDRESS xo1|xo4 TAG [TAG...]
 #
-# Boot an XO into each kernel in turn and smoke-test it (WP-11 kernel A/B testing):
-#   for each TAG: `xo-kernel use TAG`, reboot, wait for SSH, check that the expected kernel is
-#   running, run tools/xo-smoke.sh, save its key=value output.
-# Then switch back to the kernel that was active at the start, reboot, and write a side-by-side
-# report: reports/kernel-ab-BOARD-<UTC time>.md (+ the raw files under reports/kernel-ab-raw/).
-#
-# If a kernel doesn't come back within BOOT_WAIT seconds (default 300), the script asks the
-# person at the XO to hold the O game key and press power (that boots the safe release kernel),
-# waits up to RESCUE_WAIT seconds (default 1200) and records that kernel as FAILED-TO-BOOT.
-# Needs: SSH key access to root on the XO (\sshkeys.pub, rule 9). Reboot must work on the board
-# (XO-1: yes since d1ff342; XO-4: not yet, no restart handler in mainline).
+# Unattended kernel A/B testing (WP-11). For each TAG:
+#   * the ACTIVE kernel (normally the release): a plain reboot, then the smoke test;
+#   * any other kernel: a ONE-SHOT trial (`xo-kernel try TAG`, reboot), check that TAG is really
+#     running, `xo-kernel ok` (holds off the trial guard), smoke test, then a plain reboot, which
+#     lands back on the active kernel because the firmware has already cleared its one-shot flag.
+# A trial kernel that panics reboots by itself after 10 s (XO-1); one that boots but can't be
+# reached is rebooted by the trial guard after TRIAL_TIMEOUT (900 s). Either way the XO comes back
+# on the active kernel and the trial is recorded as FAILED. Only a hard hang needs a person
+# (power off and on, nothing else: the next boot is the active kernel).
+# Writes reports/kernel-ab-BOARD-<UTC>.md and the raw key=value files in reports/kernel-ab-raw/.
+# Needs: root SSH by key (\sshkeys.pub, rule 9); `reboot` working on the board (XO-1: yes).
 set -u
 HOST=${1:?usage: kernel-ab.sh XO_ADDRESS xo1|xo4 TAG [TAG...]}
 BOARD=${2:?board}; shift 2
 [ $# -ge 1 ] || { echo "give at least one TAG" >&2; exit 2; }
 case $BOARD in xo1) ARCH=i586 ;; xo4) ARCH=armv7l ;; *) echo "board: xo1 or xo4" >&2; exit 2 ;; esac
-BOOT_WAIT=${BOOT_WAIT:-300}; RESCUE_WAIT=${RESCUE_WAIT:-1200}; SETTLE=${SETTLE:-30}; POLL=${POLL:-10}
+BOOT_WAIT=${BOOT_WAIT:-300}       # a good kernel answers SSH within this
+RETURN_WAIT=${RETURN_WAIT:-1200}  # a failed trial is back on the active kernel within this (guard 900 s + boot)
+HANG_WAIT=${HANG_WAIT:-1800}      # after a hard hang: time for a person to power-cycle
+SETTLE=${SETTLE:-30}; POLL=${POLL:-10}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 STAMP=$(date -u +%Y%m%dT%H%MZ)
 RAW=$EXT/reports/kernel-ab-raw/$BOARD-$STAMP; mkdir -p "$RAW"
@@ -27,6 +30,8 @@ SSHO="-o BatchMode=yes -o ConnectTimeout=8 -o ServerAliveInterval=5 -o ServerAli
 idcheck='m=$(uname -m); case $m in i?86) m=i586;; esac; [ "$m" = '"$ARCH"' ] || { echo "WRONG MACHINE: $m" >&2; exit 3; }'
 xo() { ssh $SSHO "root@$HOST" "$idcheck; $*"; }
 log() { echo "$(date -u +%H:%M:%S) $*"; }
+running_tag() { xo xo-kernel status | sed -n 's/^running: .* (tag \(.*\))$/\1/p'; }
+active_tag()  { xo xo-kernel status | sed -n 's/^active: *\([^ ]*\).*/\1/p'; }
 
 wait_up() {   # wait_up SECONDS -> 0 when SSH answers as the right machine
   end=$(( $(date +%s) + $1 ))
@@ -36,56 +41,72 @@ wait_up() {   # wait_up SECONDS -> 0 when SSH answers as the right machine
   done
   return 1
 }
-reboot_into() {  # reboot_into TAG -> 0 when back up
-  xo "xo-kernel use $1 >/dev/null && (sleep 2; reboot) >/dev/null 2>&1 &" || return 2
-  sleep "$SETTLE"   # let it go down before polling
-  wait_up "$BOOT_WAIT"
-}
+reboot_now() { xo "(sleep 2; reboot) >/dev/null 2>&1 &" ; sleep "$SETTLE"; }
 
 wait_up 30 || { echo "cannot reach the $BOARD at $HOST as root (key in \\sshkeys.pub?)" >&2; exit 1; }
-START_TAG=$(xo xo-kernel current | sed -n 's/^active (next boot): //p')
-log "start: $(xo uname -r), active tag $START_TAG; testing: $*"
-for t in "$@"; do
-  xo "test -f /boot/boot/k$t.$BOARD" || { log "SKIP $t: no k$t.$BOARD on the card"; echo "result=NOT-ON-CARD" > "$RAW/$t"; continue; }
-done
+ACTIVE=$(active_tag)
+log "start: running $(running_tag), active $ACTIVE; testing: $*"
+[ "$(running_tag)" = "$ACTIVE" ] || { log "not running the active kernel: reboot it first"; exit 1; }
 
 for t in "$@"; do
-  [ -f "$RAW/$t" ] && continue
-  log "== $t: switching and rebooting"
-  if reboot_into "$t"; then
-    rel=$(xo uname -r)
-    case "$t:$rel" in
-      618:*-olpcmodern|*:*-olpcmodern-k"$t") ok=1 ;;
-      *) ok=0 ;;
-    esac
-    { echo "result=$([ $ok = 1 ] && echo BOOTED || echo WRONG-KERNEL)"
-      ssh $SSHO "root@$HOST" "sh -s -- $ARCH" < "$EXT/tools/xo-smoke.sh"; } > "$RAW/$t"
-    log "   $(head -1 "$RAW/$t"), running $rel"
+  if [ "$t" != "$ACTIVE" ] && ! xo "test -f /boot/boot/k$t.$BOARD"; then
+    log "SKIP $t: no k$t.$BOARD on the card"; echo "result=NOT-ON-CARD" > "$RAW/$t"; continue
+  fi
+  if [ "$t" = "$ACTIVE" ]; then
+    log "== $t (active): plain reboot"
+    reboot_now
   else
-    log "   $t did NOT come back within ${BOOT_WAIT}s."
-    echo
-    echo ">>> At the $BOARD: hold the O game key and press power (boots the safe kernel). Waiting ${RESCUE_WAIT}s..."
-    echo
-    if wait_up "$RESCUE_WAIT"; then
-      { echo "result=FAILED-TO-BOOT"; echo "rescued_into=$(xo uname -r)"; } > "$RAW/$t"
-      log "   back on $(xo uname -r) via the safe kernel"
+    log "== $t: one-shot trial"
+    xo "xo-kernel try $t >/dev/null" || { echo "result=TRY-FAILED" > "$RAW/$t"; log "   'xo-kernel try $t' failed"; continue; }
+    reboot_now
+  fi
+
+  if wait_up "$BOOT_WAIT"; then
+    r=$(running_tag)
+    if [ "$r" = "$t" ]; then
+      [ "$t" != "$ACTIVE" ] && xo "xo-kernel ok >/dev/null"
+      { echo "result=BOOTED"; ssh $SSHO "root@$HOST" "sh -s -- $ARCH" < "$EXT/tools/xo-smoke.sh"; } > "$RAW/$t"
+      log "   BOOTED $(xo uname -r)"
     else
-      echo "result=FAILED-TO-BOOT" > "$RAW/$t"
-      log "   still unreachable; stopping here"; break
+      # came up, but not on the kernel we asked for: the one-shot flag didn't take, or the trial
+      # failed so fast that the XO was already back on the active kernel
+      { echo "result=CAME-UP-ON-OTHER"; echo "running_tag=$r"; } > "$RAW/$t"
+      log "   came up on k$r instead of k$t"
+    fi
+  else
+    log "   no answer within ${BOOT_WAIT}s; waiting up to ${RETURN_WAIT}s for the automatic return"
+    if wait_up "$RETURN_WAIT"; then
+      { echo "result=FAILED-AUTO-RECOVERED"; echo "running_tag=$(running_tag)"; } > "$RAW/$t"
+      log "   FAILED, back on k$(running_tag) by itself"
+    else
+      echo
+      echo ">>> The $BOARD seems hung on k$t. Power it off and on (no keys needed: the next boot is k$ACTIVE)."
+      echo ">>> Waiting up to ${HANG_WAIT}s."
+      echo
+      if wait_up "$HANG_WAIT"; then
+        { echo "result=HUNG-POWER-CYCLED"; echo "running_tag=$(running_tag)"; } > "$RAW/$t"
+        log "   HUNG, back on k$(running_tag) after a power cycle"
+      else
+        echo "result=HUNG" > "$RAW/$t"; log "   still unreachable; stopping"; break
+      fi
     fi
   fi
-done
 
-if [ -n "$START_TAG" ] && [ "$START_TAG" != "(untagged)" ] && [ "${NO_RESTORE:-0}" != 1 ]; then
-  log "== restoring $START_TAG"
-  reboot_into "$START_TAG" && log "   back on $(xo uname -r)" || log "   restore reboot did not come back: check the XO"
-fi
+  # back to the active kernel before the next one
+  if [ "$(running_tag)" != "$ACTIVE" ]; then
+    log "   rebooting back to k$ACTIVE"
+    reboot_now
+    wait_up "$BOOT_WAIT" || { log "   did not come back from the return reboot; stopping"; break; }
+  fi
+done
+log "end: running $(running_tag 2>/dev/null || echo '?')"
 
 # Side-by-side report: one row per key, one column per tag
 {
   echo "# Kernel A/B on the $BOARD, $STAMP"
   echo
-  echo "Host \`$HOST\`. Raw results: \`reports/kernel-ab-raw/$BOARD-$STAMP/\`. Generated by \`tools/kernel-ab.sh\`."
+  echo "Host \`$HOST\`, active kernel k$ACTIVE. Raw results: \`reports/kernel-ab-raw/$BOARD-$STAMP/\`."
+  echo "Generated by \`tools/kernel-ab.sh\` (one-shot trials; see WP-11)."
   echo
   printf '| check |'; for t in "$@"; do printf ' k%s |' "$t"; done; echo
   printf '|---|'; for t in "$@"; do printf '%s' '---|'; done; echo
