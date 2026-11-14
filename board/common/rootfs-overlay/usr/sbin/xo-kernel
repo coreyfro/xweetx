@@ -74,11 +74,16 @@ nvmem_dev() {
   done
   return 1
 }
+PORT=${XO_KERNEL_TEST_PORT:-/dev/port}
+have_port() { [ -c "$PORT" ]; }   # a real device node: never let dd create a regular file there
 flag_get() {
   if [ -n "${XO_KERNEL_TEST_FLAG:-}" ]; then cat "$XO_KERNEL_TEST_FLAG" 2>/dev/null || echo N; return; fi
   if [ $EXT = xo1 ]; then
-    printf '\002' | dd of=/dev/port bs=1 seek=114 count=1 conv=notrunc 2>/dev/null   # 0x72 <- index 0x02 (= 0x82)
-    dd if=/dev/port bs=1 skip=115 count=1 2>/dev/null                                 # 0x73 -> data
+    # Without /dev/port (a kernel built before CONFIG_DEVPORT) the flag can't be read: report "not
+    # armed" and touch nothing. (2026-11-14: dd of=/dev/port created a regular file there.)
+    have_port || { echo N; return; }
+    printf '\002' | dd of="$PORT" bs=1 seek=114 count=1 conv=notrunc 2>/dev/null   # 0x72 <- index 0x02 (= 0x82)
+    dd if="$PORT" bs=1 skip=115 count=1 2>/dev/null                                 # 0x73 -> data
   else
     nv=$(nvmem_dev) || die "no DS1338 NVRAM in /sys/bus/nvmem (rtc-ds1307 + CONFIG_RTC_NVMEM)"
     dd if="$nv" bs=1 skip=10 count=1 2>/dev/null
@@ -87,9 +92,9 @@ flag_get() {
 flag_set() {   # flag_set A|N
   if [ -n "${XO_KERNEL_TEST_FLAG:-}" ]; then printf '%s' "$1" > "$XO_KERNEL_TEST_FLAG"; return; fi
   if [ $EXT = xo1 ]; then
-    [ -w /dev/port ] || die "/dev/port missing: kernel without CONFIG_DEVPORT"
-    printf '\002' | dd of=/dev/port bs=1 seek=114 count=1 conv=notrunc 2>/dev/null
-    printf '%s' "$1" | dd of=/dev/port bs=1 seek=115 count=1 conv=notrunc 2>/dev/null
+    have_port || die "no $PORT device: this kernel lacks CONFIG_DEVPORT, so the one-shot flag can't be set (use a kernel with it, e.g. k618d)"
+    printf '\002' | dd of="$PORT" bs=1 seek=114 count=1 conv=notrunc 2>/dev/null
+    printf '%s' "$1" | dd of="$PORT" bs=1 seek=115 count=1 conv=notrunc 2>/dev/null
   else
     nv=$(nvmem_dev) || die "no DS1338 NVRAM in /sys/bus/nvmem"
     printf '%s' "$1" | dd of="$nv" bs=1 seek=10 count=1 conv=notrunc 2>/dev/null
