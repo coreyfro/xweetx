@@ -338,40 +338,56 @@ Also the first from-scratch test of `scripts/build-both.sh` with an empty output
   section and a "Back to Sugar" menu entry.
 * Accept: a round trip Sugar → E16 → Sugar on both XOs with no reboot.
 
-### WP-11: kernel A/B track — 6.18 and 7.x side by side on the real XOs (rewritten 2026-11-13)
-The release kernel stays 6.18 LTS. Any other kernel can sit next to it on the same card and be switched to,
-tested and switched back **without touching the card by hand**:
+### WP-11: kernel A/B track — unattended one-shot kernel trials on the real XOs (rewritten 2026-11-14)
+The release kernel stays 6.18 LTS. Other kernels sit next to it on the same card. **Everything is driven from
+Linux, unattended:** a test kernel is booted *once* through the firmware's own one-shot alternate-boot flag, and
+whatever it does, the boot after it is the normal kernel again.
 
 | Piece | Where | What it does |
 |---|---|---|
 | `\boot\k<tag>.xo1` / `.xo4` | card, boot partition | one file per kernel; `k618` is the release kernel |
-| `bzimage.xo1` / `zimage.xo4` | card | the **active** kernel, what `olpc.fth` boots |
-| `bzsafe.xo1` / `zsafe.xo4` | card | the release kernel; **hold the O game key at power-on** to boot it |
-| `xo-kernel list / current / use TAG` | XO, `/usr/sbin` | switch the active kernel (copy, flush, rename: never half a file) |
-| `scripts/build-alt-kernel.sh BOARD KSRC TAG` | Pi | build any kernel source with our fragments, Buildroot's toolchain and `olpc_dcon`; tarball with the kernel and `/lib/modules/<release>/` (release `<ver>-olpcmodern-k<tag>`) |
-| `tools/xo-kernel-deploy.sh XO BOARD TAR` | agent | put that tarball on the XO (identity-checked; checks free space; verifies the kernel's sha256) |
-| `tools/kernel-ab.sh XO BOARD TAG...` | agent | for each tag: switch, reboot, wait, check the kernel, run `tools/xo-smoke.sh`; then restore and write `reports/kernel-ab-<board>-<time>.md` |
+| `bzimage.xo1` / `zimage.xo4` | card | **active** kernel: every normal boot |
+| `bzalt.xo1` / `zalt.xo4` | card | **alternate** slot: booted when the firmware's flag is set (one boot), or with the O game key held. Outside a trial it holds the release kernel (manual rescue) |
+| firmware flag, byte `0x82` = `A` | XO-1 CMOS bank 1 (`/dev/port`); XO-4 RTC RAM `0x12` (DS1338 NVRAM offset 10) | Open Firmware's `set-alternate`: boots the alternate slot and writes `N` back. One boot only |
+| `xo-kernel status / list / use / try / untry / ok` | XO, `/usr/sbin` (config `/etc/xo-kernel.conf`) | `try TAG`: kernel into the alternate slot + flag; `use TAG`: change the active kernel; `ok`: keep a trial running |
+| `/etc/init.d/S03xo-kernel` | XO | every boot: put the release kernel back in the alternate slot; on a trial boot, reboot after `TRIAL_TIMEOUT` (900 s) unless `xo-kernel ok` |
+| XO-1 trial command line | `olpc.fth` | `panic=10 panic_on_oops=1 softlockup_panic=1`: a crashing trial kernel reboots by itself |
+| `scripts/build-alt-kernel.sh BOARD KSRC TAG` | Pi | any kernel source, our fragments, Buildroot's toolchain, `olpc_dcon`; tarball with kernel + modules |
+| `tools/xo-kernel-deploy.sh XO BOARD TAR` | agent | install a tarball on the XO (identity-checked, space-checked, sha256-verified) |
+| `tools/kernel-ab.sh XO BOARD TAG...` | agent | per tag: trial boot, check, smoke test (`tools/xo-smoke.sh`), back to the active kernel; report `reports/kernel-ab-<board>-<time>.md` |
 
-**Which kernels:** `618` (release, 6.18 LTS) and `73` (7.3.x stable, today 7.3.4). Next: 7.4 when it's released,
-and every new longterm each December (it becomes the next release's kernel; SPEC section 12).
+**What happens to a bad kernel, with nobody at the XO:** it panics → reboots after 10 s → active kernel
+(`FAILED-AUTO-RECOVERED`); it boots but is unreachable → the guard reboots it after 900 s → active kernel (same);
+it hangs hard → only a power cycle helps (`HUNG`): the harness asks for one and waits. No keys need pressing:
+the next boot is the active kernel. (A switchable power supply, battery out, would make even that unattended:
+not done yet.)
 
 **Known differences on 7.3** (`build-alt-kernel.sh` prints them as MISMATCH lines; anything else is new):
-* XO-1: `MOUSE_PS2_OLPC` is gone (the HGPK touchpad driver was removed in 7.3): no touchpad on `k73` until we
-  carry the driver as a patch. `xo-smoke.sh` reports `touchpad=no`.
+XO-1 `MOUSE_PS2_OLPC` is gone (HGPK touchpad driver removed in 7.3): no touchpad on `k73` until we carry it as a
+patch; `xo-smoke.sh` reports `touchpad=no`.
 
-**Steps (Hermes):**
-1. Kernel source next to the others: `~/Build/Personal/linux-7.3.4` (verify against kernel.org's `sha256sums.asc`).
-2. `scripts/build-alt-kernel.sh xo1 ~/Build/Personal/linux-7.3.4 73`; report its MISMATCH lines and the summary.
-3. `tools/xo-kernel-deploy.sh 192.168.3.118 xo1 ../buildroot/output/alt-kernels/kernel-xo1-73.tar`.
-4. `tools/kernel-ab.sh 192.168.3.118 xo1 618 73` (the owner stays near the XO-1 for the first run, in case `k73`
-   doesn't boot: hold O, press power). Commit the report and the raw files.
-5. **Accept:** both kernels booted (or k73's failure is in the report with what the screen showed), the report is
-   committed, the XO-1 is back on `k618`.
+**XO-1 first run, all over SSH (the card stays in the XO; rule 8 on every write):**
+1. `sh scripts/test-xo-kernel.sh` must print PASS (43 checks).
+2. Field-upgrade the running XO-1 with this commit's files:
+   `boot/olpc.fth` → `/boot/boot/olpc.fth`; `board/common/rootfs-overlay/usr/sbin/xo-kernel` → `/usr/sbin/xo-kernel`
+   (chmod 755); `.../etc/xo-kernel.conf` → `/etc/xo-kernel.conf`; `.../etc/init.d/S03xo-kernel` →
+   `/etc/init.d/S03xo-kernel` (chmod 755). On the XO: `cd /boot/boot && cp bzimage.xo1 k618.xo1 && cp bzimage.xo1 bzalt.xo1 && sync`.
+3. The release kernel on the card predates `/dev/port` (needed by `xo-kernel try`). Rebuild it as a tagged kernel
+   from a clean copy of the same source (Buildroot's own build tree can't be used: the kernel refuses a separate
+   build directory on a tree already built in) and make it active:
+   `mkdir -p ~/Build/Personal/k618 && tar -xJf ~/Build/Personal/dl/linux/linux-6.18.60.tar.xz -C ~/Build/Personal/k618`,
+   `scripts/build-alt-kernel.sh xo1 ~/Build/Personal/k618/linux-6.18.60 618d`, deploy it, then on the XO
+   `xo-kernel use 618d && reboot`. Check `ls /dev/port` and `xo-kernel status` afterwards.
+4. 7.3.4: verify `linux-7.3.4.tar.xz` against kernel.org's `sha256sums.asc`, `scripts/build-alt-kernel.sh xo1
+   ~/Build/Personal/linux-7.3.4 73` (exactly one MISMATCH: `MOUSE_PS2_OLPC`), deploy.
+5. `tools/kernel-ab.sh 192.168.3.118 xo1 618d 73`. Commit the report and `reports/kernel-ab-raw/`.
+6. **Accept:** `k73` is `BOOTED` (or its failure is recorded and the XO came back by itself), the XO-1 ends on
+   `k618d`, report committed. The first trial is also the first real test of the firmware flag: if `k73` reports
+   `CAME-UP-ON-OTHER`, the flag didn't take; stop and report `xo-kernel status` before and after the reboot.
 
-**XO-4:** joins once it boots at all (WP-HW4) and has a restart handler (mainline has none; see WP-HW4 step 5).
-Until then `kernel-ab.sh` can't reboot it by itself.
-
-**Before every hardware run:** `scripts/test-xo-kernel.sh` (the switcher's own tests) must PASS.
+**XO-4:** joins once it boots (WP-HW4) and reboots by itself (mainline has no restart handler yet). Its flag path
+(DS1338 NVRAM) is written but untested. Its command line comes from the device tree, so XO-4 trials don't get the
+panic-reboot settings; the guard still applies.
 
 ### WP-12: activity interface spec + conformance tests (the XWEETX spec)
 * Collaboration (Telepathy) interfaces: documented, but **not implemented until v0.2/v0.3** (SPEC section 10).

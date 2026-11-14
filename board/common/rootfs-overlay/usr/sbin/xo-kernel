@@ -1,22 +1,37 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-or-later
-# xo-kernel -- choose which kernel the XO boots next (kernel A/B testing, WP-11).
+# xo-kernel -- choose which kernel the XO boots (kernel A/B testing, WP-11).
 #
-#   xo-kernel list          kernels on the card; '*' marks the active one
-#   xo-kernel current       running kernel and the active tag
-#   xo-kernel use TAG       make \boot\k<TAG>.<board> the active kernel (takes effect at the next boot)
+#   xo-kernel status        running / active / alternate kernel, and whether a trial is armed
+#   xo-kernel list          kernels on the card; '*' active, 'a' in the alternate slot
+#   xo-kernel use TAG       make k<TAG> the ACTIVE kernel: every normal boot from now on
+#   xo-kernel try TAG       boot k<TAG> ONCE: the next boot only, then back to the active kernel
+#   xo-kernel untry         cancel an armed trial
+#   xo-kernel ok            keep a trial kernel running (cancels the trial guard's reboot)
+#   xo-kernel tidy|guard    run at boot by /etc/init.d/S03xo-kernel
 #
+# How a trial works: `try` copies k<TAG> into the alternate slot (bzalt.xo1 / zalt.xo4) and sets
+# the firmware's one-shot alternate-boot flag, byte 0x82 = 'A' (XO-1: CMOS bank 1, ports
+# 0x72/0x73; XO-4: RTC RAM 0x12, i.e. offset 10 of the DS1338 NVRAM). Open Firmware boots the
+# alternate slot once and writes 'N' back (ofw: cpu/x86/pc/olpc/security.fth, set-alternate).
+# Whatever the trial kernel does -- runs, panics (XO-1 trials reboot 10 s after a panic), or
+# boots but nobody confirms it within TRIAL_TIMEOUT (the guard reboots it) -- the boot after it
+# is the active kernel again. Only a hard hang needs a power cycle.
+# Outside a trial the alternate slot holds the release kernel: holding the O game key at
+# power-on boots it (manual rescue).
 # The card's boot partition is mounted on /boot, so the firmware's \boot\ is /boot/boot/ here.
-# olpc.fth boots the ACTIVE kernel (bzimage.xo1 / zimage.xo4); holding the O game key at power-on
-# boots the SAFE kernel (bzsafe.xo1 / zsafe.xo4, the release kernel), which this tool never touches.
-# Test kernels arrive as k<tag>.xo1 / k<tag>.xo4 plus /lib/modules/<version>/ (tools/xo-kernel-deploy.sh).
 set -eu
 
-# XO_KERNEL_TEST_DIR / XO_KERNEL_TEST_ARCH: test hooks only (scripts/test-xo-kernel.sh).
+[ -r /etc/xo-kernel.conf ] && . /etc/xo-kernel.conf
+RELEASE_TAG=${RELEASE_TAG:-618}
+TRIAL_TIMEOUT=${TRIAL_TIMEOUT:-900}
+
+# Test hooks only (scripts/test-xo-kernel.sh): fake boot dir, arch, flag byte, running tag, /run.
 B=${XO_KERNEL_TEST_DIR:-/boot/boot}
+RUN=${XO_KERNEL_TEST_RUN:-/run}
 case "${XO_KERNEL_TEST_ARCH:-$(uname -m)}" in
-  i?86)   EXT=xo1; ACTIVE=bzimage.xo1 ;;
-  armv7l) EXT=xo4; ACTIVE=zimage.xo4 ;;
+  i?86)   EXT=xo1; ACTIVE=bzimage.xo1; ALT=bzalt.xo1 ;;
+  armv7l) EXT=xo4; ACTIVE=zimage.xo4;  ALT=zalt.xo4 ;;
   *) echo "xo-kernel: not an XO ($(uname -m))" >&2; exit 2 ;;
 esac
 if [ -z "${XO_KERNEL_TEST_DIR:-}" ]; then
@@ -24,47 +39,129 @@ if [ -z "${XO_KERNEL_TEST_DIR:-}" ]; then
 fi
 [ -f "$B/olpc.fth" ] || { echo "xo-kernel: $B/olpc.fth missing: wrong partition on /boot?" >&2; exit 2; }
 
+say() { echo "xo-kernel: $*"; }
+die() { echo "xo-kernel: $*" >&2; exit 1; }
 hash() { sha256sum "$1" | cut -d' ' -f1; }
 
-active_tag() {
-  a=$(hash "$B/$ACTIVE")
+tag_of() {   # tag_of FILE -> the k<tag> file with the same contents, or "(untagged)"
+  [ -f "$1" ] || { echo "(none)"; return; }
+  h=$(hash "$1")
   for k in "$B"/k*."$EXT"; do
     [ -f "$k" ] || continue
-    if [ "$(hash "$k")" = "$a" ]; then t=${k##*/k}; echo "${t%.$EXT}"; return; fi
+    if [ "$(hash "$k")" = "$h" ]; then t=${k##*/k}; echo "${t%.$EXT}"; return; fi
   done
   echo "(untagged)"
 }
+running_tag() {
+  [ -n "${XO_KERNEL_TEST_RUNNING_TAG:-}" ] && { echo "$XO_KERNEL_TEST_RUNNING_TAG"; return; }
+  cat "/lib/modules/$(uname -r)/.xo-tag" 2>/dev/null || echo "$RELEASE_TAG"   # the image's own kernel has no tag file
+}
+check_tag() {
+  case "$1" in *[!A-Za-z0-9]*|"") die "tag must be letters and digits" ;; esac
+  [ ${#1} -le 7 ] || die "tag must be 7 characters or fewer (8.3 file names)"
+  [ -f "$B/k$1.$EXT" ] || die "no $B/k$1.$EXT; 'xo-kernel list' shows what's there"
+}
+install_as() {   # install_as SRC DESTNAME: copy, flush, rename (a power cut leaves old or new, never half)
+  cp "$1" "$B/new.$EXT"; sync
+  mv -f "$B/new.$EXT" "$B/$2"; sync
+  [ "$(hash "$B/$2")" = "$(hash "$1")" ] || die "copy verify FAILED for $2"
+}
 
-case "${1:-list}" in
+# --- the firmware's one-shot flag, byte 0x82 ---------------------------------------------------
+nvmem_dev() {
+  for d in /sys/bus/nvmem/devices/*; do
+    case "${d##*/}" in ds1307_nvram*) echo "$d/nvmem"; return 0 ;; esac
+  done
+  return 1
+}
+flag_get() {
+  if [ -n "${XO_KERNEL_TEST_FLAG:-}" ]; then cat "$XO_KERNEL_TEST_FLAG" 2>/dev/null || echo N; return; fi
+  if [ $EXT = xo1 ]; then
+    printf '\002' | dd of=/dev/port bs=1 seek=114 count=1 conv=notrunc 2>/dev/null   # 0x72 <- index 0x02 (= 0x82)
+    dd if=/dev/port bs=1 skip=115 count=1 2>/dev/null                                 # 0x73 -> data
+  else
+    nv=$(nvmem_dev) || die "no DS1338 NVRAM in /sys/bus/nvmem (rtc-ds1307 + CONFIG_RTC_NVMEM)"
+    dd if="$nv" bs=1 skip=10 count=1 2>/dev/null
+  fi
+}
+flag_set() {   # flag_set A|N
+  if [ -n "${XO_KERNEL_TEST_FLAG:-}" ]; then printf '%s' "$1" > "$XO_KERNEL_TEST_FLAG"; return; fi
+  if [ $EXT = xo1 ]; then
+    [ -w /dev/port ] || die "/dev/port missing: kernel without CONFIG_DEVPORT"
+    printf '\002' | dd of=/dev/port bs=1 seek=114 count=1 conv=notrunc 2>/dev/null
+    printf '%s' "$1" | dd of=/dev/port bs=1 seek=115 count=1 conv=notrunc 2>/dev/null
+  else
+    nv=$(nvmem_dev) || die "no DS1338 NVRAM in /sys/bus/nvmem"
+    printf '%s' "$1" | dd of="$nv" bs=1 seek=10 count=1 conv=notrunc 2>/dev/null
+  fi
+  [ "$(flag_get)" = "$1" ] || die "alternate-boot flag did not stick (wrote '$1', read '$(flag_get)')"
+}
+armed() { [ "$(flag_get)" = A ]; }
+
+case "${1:-status}" in
+status|current)
+  echo "running:   $(uname -r) (tag $(running_tag))"
+  echo "active:    $(tag_of "$B/$ACTIVE")   (normal boots)"
+  echo "alternate: $(tag_of "$B/$ALT")   (O key, or one trial)"
+  if armed; then echo "trial:     ARMED: the next boot runs the alternate kernel once"
+  else echo "trial:     not armed"; fi
+  ;;
 list)
-  act=$(active_tag)
+  act=$(tag_of "$B/$ACTIVE"); alt=$(tag_of "$B/$ALT")
   for k in "$B"/k*."$EXT"; do
     [ -f "$k" ] || { echo "no k<tag>.$EXT kernels in $B"; break; }
     t=${k##*/k}; t=${t%.$EXT}
-    mark=" "; [ "$t" = "$act" ] && mark="*"
-    printf '%s %-8s %9s bytes\n' "$mark" "$t" "$(wc -c < "$k")"
+    m=" "; [ "$t" = "$act" ] && m="*"
+    a=" "; [ "$t" = "$alt" ] && a="a"
+    printf '%s%s %-8s %9s bytes\n' "$m" "$a" "$t" "$(wc -c < "$k")"
   done
   ;;
-current)
-  echo "running: $(uname -r)"
-  echo "active (next boot): $(active_tag)"
-  ;;
 use)
-  t=${2:?usage: xo-kernel use TAG}
-  case "$t" in *[!A-Za-z0-9]*|"") echo "xo-kernel: tag must be letters and digits" >&2; exit 2 ;; esac
-  [ ${#t} -le 7 ] || { echo "xo-kernel: tag must be 7 characters or fewer (8.3 file names)" >&2; exit 2; }
-  src="$B/k$t.$EXT"
-  [ -f "$src" ] || { echo "xo-kernel: no $src; '$0 list' shows what's there" >&2; exit 1; }
-  if ! grep -qx "$t" /lib/modules/*/.xo-tag 2>/dev/null && [ "$t" != 618 ]; then
+  t=${2:?usage: xo-kernel use TAG}; check_tag "$t"
+  install_as "$B/k$t.$EXT" "$ACTIVE"
+  say "every normal boot now runs k$t ($ACTIVE)"
+  ;;
+try)
+  t=${2:?usage: xo-kernel try TAG}; check_tag "$t"
+  if ! grep -qx "$t" /lib/modules/*/.xo-tag 2>/dev/null && [ "$t" != "$RELEASE_TAG" ]; then
     echo "xo-kernel: warning: no /lib/modules/*/.xo-tag says '$t': its modules may be missing" >&2
   fi
-  # Copy under a temporary 8.3 name, flush, then rename over the active kernel: a power cut
-  # leaves either the old or the new kernel in place, never half a file.
-  cp "$src" "$B/new.$EXT"; sync
-  mv -f "$B/new.$EXT" "$B/$ACTIVE"; sync
-  [ "$(hash "$B/$ACTIVE")" = "$(hash "$src")" ] || { echo "xo-kernel: copy verify FAILED" >&2; exit 1; }
-  echo "next boot: k$t ($ACTIVE); hold O at power-on for the safe kernel"
+  install_as "$B/k$t.$EXT" "$ALT"
+  flag_set A
+  say "armed: the next boot runs k$t ONCE, then the active kernel ($(tag_of "$B/$ACTIVE")) again; reboot when ready"
+  ;;
+untry)
+  flag_set N
+  [ -f "$B/k$RELEASE_TAG.$EXT" ] && install_as "$B/k$RELEASE_TAG.$EXT" "$ALT"
+  say "trial cancelled; alternate slot back to the release kernel (k$RELEASE_TAG)"
+  ;;
+ok)
+  touch "$RUN/xo-trial-ok"
+  say "trial kernel confirmed: the trial guard will not reboot it"
+  ;;
+tidy)
+  # Boot-time: outside an armed trial, the alternate slot holds the release kernel again (O-key rescue).
+  if ! armed && [ -f "$B/k$RELEASE_TAG.$EXT" ] && [ "$(tag_of "$B/$ALT")" != "$RELEASE_TAG" ]; then
+    install_as "$B/k$RELEASE_TAG.$EXT" "$ALT"
+    say "alternate slot restored to the release kernel (k$RELEASE_TAG)"
+  fi
+  ;;
+guard)
+  # Boot-time: if this is a trial boot (running neither the active nor the release kernel),
+  # reboot after TRIAL_TIMEOUT seconds unless someone runs `xo-kernel ok`. The next boot is the
+  # active kernel (the firmware cleared the one-shot flag). An O-key rescue boots the release
+  # kernel and is left alone.
+  r=$(running_tag); a=$(tag_of "$B/$ACTIVE")
+  if [ "$r" != "$a" ] && [ "$r" != "$RELEASE_TAG" ]; then
+    rm -f "$RUN/xo-trial-ok"
+    say "trial boot of k$r: rebooting in ${TRIAL_TIMEOUT}s unless 'xo-kernel ok'"
+    ( sleep "$TRIAL_TIMEOUT"
+      if [ ! -e "$RUN/xo-trial-ok" ]; then
+        logger -t xo-kernel "trial k$r not confirmed in ${TRIAL_TIMEOUT}s: rebooting to the active kernel" 2>/dev/null || true
+        ${XO_KERNEL_TEST_REBOOT:-reboot}
+      fi ) &
+  fi
   ;;
 *)
-  sed -n '3,7p' "$0"; exit 2 ;;
+  sed -n '3,12p' "$0"; exit 2 ;;
 esac

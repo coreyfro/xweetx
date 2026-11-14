@@ -9,8 +9,9 @@
 \ Files next to this script on the same partition:
 \     \boot\bzimage.xo1     XO-1 kernel, active (no initrd)
 \     \boot\zimage.xo4      XO-4 kernel, active, with the device tree appended
-\     \boot\bzsafe.xo1, \boot\zsafe.xo4   release kernels, booted with the O key held
-\     \boot\k<tag>.xo1 / .xo4             kernels `xo-kernel use <tag>` can activate
+\     \boot\bzalt.xo1, \boot\zalt.xo4     ALTERNATE slot: one boot via `xo-kernel try`, or the O key;
+\                                         holds the release kernel outside a trial
+\     \boot\k<tag>.xo1 / .xo4             kernels `xo-kernel use|try <tag>` can pick
 \ File names stay 8.3 (like the stock vmlinuz / olpcrd.img): Open Firmware's
 \ FAT code skips long-name entries (ofw/fs/fatfs/lookup.fth; M0, 2026-11-10).
 \
@@ -46,22 +47,26 @@
    false
 ;
 
-\ Hold the O game key at power-on to boot the SAFE kernel (bzsafe.xo1 / zsafe.xo4,
-\ always the release kernel) instead of the active one (bzimage.xo1 / zimage.xo4,
-\ which `xo-kernel use <tag>` switches between test kernels).  alternate? is the
-\ firmware's own "O key held" test: the stock scripts of both XOs use it.
+\ ALTERNATE boot: the firmware's own one-shot "boot the alternate image" flag.
+\ alternate? is true when the O game key is held at power-on, or when CMOS byte
+\ 0x82 holds 'A' (XO-1: CMOS bank 1; XO-4: RTC RAM 0x12) -- the firmware then
+\ writes 'N' back, so it applies to ONE boot only (ofw: cpu/x86/pc/olpc/
+\ security.fth, set-alternate).  `xo-kernel try <tag>` (Linux) puts kernel <tag>
+\ in the alternate slot (bzalt.xo1 / zalt.xo4) and sets the flag; the boot after
+\ the trial is back on the active kernel whatever happened.  Outside a trial the
+\ alternate slot holds the release kernel, so the O key is also the manual rescue.
 [ifdef] alternate?
-: om-safe?  ( -- flag )  alternate?  ;
+: om-alt?  ( -- flag )  alternate?  ;
 [else]
-: om-safe?  ( -- flag )  false  ;
+: om-alt?  ( -- flag )  false  ;
 [then]
 
 \ ---------------------------------------------------------------- targets
 
 : om-boot-xo4  ( -- )
-   om-safe?  if
-      cr ." OLPC Modern: XO-4 (ARM) -- O key: SAFE kernel \boot\zsafe.xo4" cr
-      " ${DN}\boot\zsafe.xo4" expand$  to boot-device
+   om-alt?  if
+      cr ." OLPC Modern: XO-4 (ARM) -- ALTERNATE (one boot): \boot\zalt.xo4" cr
+      " ${DN}\boot\zalt.xo4" expand$  to boot-device
    else
       cr ." OLPC Modern: XO-4 (ARM) -- loading \boot\zimage.xo4" cr
       " ${DN}\boot\zimage.xo4" expand$  to boot-device
@@ -72,20 +77,23 @@
    boot
 ;
 
+\ ttyUSB0: our USB null-modem cable (the XO-1 sees its end as ttyUSB0; the console attaches when
+\ USB comes up and replays the boot log).  ttyS0: the internal UART, for anyone with an internal
+\ serial adapter.  tty0 last, so /dev/console stays on the screen.
+\ An alternate (trial) boot also turns a kernel panic, an oops or a soft lockup into a reboot after
+\ 10 s, which lands back on the active kernel because the firmware has already cleared the flag.
 : om-boot-xo1  ( -- )
-   om-safe?  if
-      cr ." OLPC Modern: XO-1 (x86) -- O key: SAFE kernel \boot\bzsafe.xo1" cr
-      " ${DN}\boot\bzsafe.xo1" expand$  to boot-device
+   om-alt?  if
+      cr ." OLPC Modern: XO-1 (x86) -- ALTERNATE (one boot): \boot\bzalt.xo1" cr
+      " ${DN}\boot\bzalt.xo1" expand$  to boot-device
+      " console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6 xo.alt=1 panic=10 panic_on_oops=1 softlockup_panic=1"
    else
       cr ." OLPC Modern: XO-1 (x86) -- loading \boot\bzimage.xo1" cr
       " ${DN}\boot\bzimage.xo1" expand$  to boot-device
+      " console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6"
    then
+   to boot-file
    " "  to ramdisk
-   \ ttyUSB0: our USB null-modem cable (the XO-1 sees its end as ttyUSB0; the console attaches when
-   \ USB comes up and replays the boot log).  ttyS0: the internal UART, for anyone with an internal
-   \ serial adapter.  tty0 last, so /dev/console stays on the screen.
-   " console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6"
-      to boot-file
    boot
 ;
 

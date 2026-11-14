@@ -22,6 +22,12 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Unattended kernel trials (WP-11, 2026-11-14):** Linux arms the firmware's own one-shot alternate-boot flag
+  (CMOS byte 0x82, confirmed in the Open Firmware source), so a test kernel boots once and the next boot is back
+  on the normal kernel, even if the test kernel panics (XO-1: auto-reboot) or boots unreachable (guard reboots
+  after 15 min). Only a hard hang needs a power cycle, no keys. Tested: 43 switcher checks under sh and the XO's
+  BusyBox, the full harness against a simulated XO (good, panicking, hung and missing kernels). XO-1 kernel gains
+  /dev/port. Hermes can roll it out over SSH, without a card swap (WP-11 steps 1-6).
 - **Kernel A/B track (WP-11, 2026-11-13):** several kernels per card, switched without touching the card. The O key
   boots the safe release kernel; `xo-kernel` switches on the XO; `scripts/build-alt-kernel.sh` builds any kernel
   source for either board; `tools/kernel-ab.sh` reboots through them and writes a comparison report. Tested: the

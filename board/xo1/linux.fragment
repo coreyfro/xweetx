@@ -6,6 +6,8 @@ CONFIG_MGEODE_LX=y
 CONFIG_OLPC=y
 # CS5536 warm reset: without it, 'reboot' hangs the XO-1 (found 2026-11-11; the stock 2.6.35 kernel has it on)
 CONFIG_X86_REBOOTFIXUPS=y
+# /dev/port: `xo-kernel try` sets the firmware's one-shot alternate-boot flag, CMOS byte 0x82 (bank 1, ports 0x72/0x73)
+CONFIG_DEVPORT=y
 CONFIG_OLPC_XO1_PM=y
 CONFIG_OLPC_XO1_RTC=y
 CONFIG_OLPC_XO1_SCI=y

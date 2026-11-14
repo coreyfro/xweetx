@@ -1,7 +1,9 @@
 #!/bin/sh
-# test-xo-kernel.sh -- exercise board/common/rootfs-overlay/usr/sbin/xo-kernel on a fake boot dir.
-# Runs anywhere with a POSIX sh, sha256sum, cp, mv. Exit 0 = PASS.
+# test-xo-kernel.sh [SHELL] -- exercise board/common/rootfs-overlay/usr/sbin/xo-kernel on a fake boot
+# dir, with the firmware's one-shot flag emulated by a one-byte file. Default SHELL is sh; pass a
+# BusyBox to test under the XO's own ash. Exit 0 = PASS.
 set -u
+SH=${1:-sh}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 X=$EXT/board/common/rootfs-overlay/usr/sbin/xo-kernel
 T=$(mktemp -d)
@@ -9,26 +11,59 @@ fail=0
 check() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; fail=1; fi; }
 
 for arch in i586 armv7l; do
-  case $arch in i586) e=xo1; act=bzimage.xo1; safe=bzsafe.xo1 ;; armv7l) e=xo4; act=zimage.xo4; safe=zsafe.xo4 ;; esac
-  D=$T/$arch; mkdir -p "$D"
+  case $arch in i586) e=xo1; act=bzimage.xo1; alt=bzalt.xo1 ;; armv7l) e=xo4; act=zimage.xo4; alt=zalt.xo4 ;; esac
+  D=$T/$arch; R=$T/run-$arch; F=$T/flag-$arch; mkdir -p "$D" "$R"
   echo olpc > "$D/olpc.fth"
-  echo release > "$D/k618.$e"; cp "$D/k618.$e" "$D/$act"; cp "$D/k618.$e" "$D/$safe"
-  echo seven > "$D/k73.$e"
-  run() { XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=$arch sh "$X" "$@" 2>&1; }
+  echo release > "$D/k618.$e"; cp "$D/k618.$e" "$D/$act"; cp "$D/k618.$e" "$D/$alt"
+  echo seven > "$D/k73.$e"; echo eight > "$D/k74.$e"
+  printf N > "$F"
+  RT=618
+  run() { XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=$arch XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R \
+          XO_KERNEL_TEST_RUNNING_TAG=$RT XO_KERNEL_TEST_REBOOT="touch $R/rebooted" $SH "$X" "$@" 2>&1; }
   echo "== $arch"
-  check "list marks 618 active"       '[ "$(run list | grep "^\*" | awk "{print \$2}")" = 618 ]'
-  check "current reports 618"         'run current | grep -q "active (next boot): 618"'
-  check "use 73 succeeds"             'run use 73 | grep -q "next boot: k73"'
-  check "active is now the 73 image"  'cmp -s "$D/$act" "$D/k73.$e"'
-  check "safe kernel untouched"       'cmp -s "$D/$safe" "$D/k618.$e"'
-  check "no temp file left"           '[ ! -e "$D/new.$e" ]'
-  check "list marks 73 active"        '[ "$(run list | grep "^\*" | awk "{print \$2}")" = 73 ]'
-  check "unknown tag refused"         '! run use 99 >/dev/null'
-  check "bad tag refused"             '! run use "../x" >/dev/null'
-  check "long tag refused"            '! run use 12345678 >/dev/null'
-  check "use 618 switches back"       'run use 618 >/dev/null && cmp -s "$D/$act" "$D/k618.$e"'
+  check "list: 618 active and alternate"   '[ "$(run list | grep "^\*a" | awk "{print \$2}")" = 618 ]'
+  check "status: trial not armed"          'run status | grep -q "trial: *not armed"'
+  check "try 73 arms the flag"             'run try 73 | grep -q "armed" && [ "$(cat "$F")" = A ]'
+  check "alternate slot holds 73"          'cmp -s "$D/$alt" "$D/k73.$e"'
+  check "active slot untouched by try"     'cmp -s "$D/$act" "$D/k618.$e"'
+  check "status says ARMED"                'run status | grep -q ARMED'
+  check "tidy leaves an armed trial alone" 'run tidy >/dev/null && cmp -s "$D/$alt" "$D/k73.$e"'
+  # firmware consumes the flag at boot (writes N); the trial kernel 73 is running
+  printf N > "$F"; RT=73
+  check "tidy after the trial: alt back to 618" 'run tidy | grep -q restored && cmp -s "$D/$alt" "$D/k618.$e"'
+  check "guard on a trial boot starts a timer" 'XO_TT=1 run guard | grep -q "trial boot of k73"'
+  check "untry clears flag, restores alt"  'run try 74 >/dev/null && run untry >/dev/null && [ "$(cat "$F")" = N ] && cmp -s "$D/$alt" "$D/k618.$e"'
+  check "ok writes the confirmation"       'run ok >/dev/null && [ -e "$R/xo-trial-ok" ]'
+  RT=618
+  check "guard on a normal boot: no timer" '[ -z "$(run guard)" ]'
+  check "use 73 changes the active kernel" 'run use 73 >/dev/null && cmp -s "$D/$act" "$D/k73.$e"'
+  RT=73
+  check "guard: running the active kernel is not a trial" '[ -z "$(run guard)" ]'
+  RT=618
+  check "guard: O-key rescue into release is left alone" '[ -z "$(run guard)" ]'
+  check "use 618 switches back"            'run use 618 >/dev/null && cmp -s "$D/$act" "$D/k618.$e"'
+  check "no temp file left"                '[ ! -e "$D/new.$e" ]'
+  check "unknown tag refused"              '! run try 99 >/dev/null'
+  check "bad tag refused"                  '! run use "../x" >/dev/null'
+  check "long tag refused"                 '! run try 12345678 >/dev/null'
 done
-check "non-XO arch refused" '! XO_KERNEL_TEST_DIR=$T XO_KERNEL_TEST_ARCH=x86_64 sh "$X" list >/dev/null 2>&1'
+
+# the guard really reboots when nobody confirms (1-second timeout via a test conf)
+D=$T/i586; R=$T/run-i586; F=$T/flag-i586; rm -f "$R/rebooted" "$R/xo-trial-ok"
+mkdir -p "$T/etc"; printf 'TRIAL_TIMEOUT=1\n' > "$T/etc/xo-kernel.conf"
+sed "s|/etc/xo-kernel.conf|$T/etc/xo-kernel.conf|g" "$X" > "$T/xo-kernel-fast"
+XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R \
+  XO_KERNEL_TEST_RUNNING_TAG=73 XO_KERNEL_TEST_REBOOT="touch $R/rebooted" $SH "$T/xo-kernel-fast" guard >/dev/null 2>&1
+sleep 3
+check "guard reboots an unconfirmed trial" '[ -e "$R/rebooted" ]'
+rm -f "$R/rebooted"; touch "$R/xo-trial-ok"
+XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R \
+  XO_KERNEL_TEST_RUNNING_TAG=73 XO_KERNEL_TEST_REBOOT="touch $R/rebooted" $SH "$T/xo-kernel-fast" guard >/dev/null 2>&1
+( sleep 0.5; touch "$R/xo-trial-ok" ) &
+sleep 3
+check "guard spares a confirmed trial" '[ ! -e "$R/rebooted" ]'
+
+check "non-XO arch refused" '! XO_KERNEL_TEST_DIR=$T XO_KERNEL_TEST_ARCH=x86_64 $SH "$X" list >/dev/null 2>&1'
 rm -rf "$T"
 [ $fail = 0 ] && echo PASS || echo FAIL
 exit $fail
