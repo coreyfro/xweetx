@@ -96,6 +96,11 @@ null-modem cable (`console=ttyUSB0`). Root is `PARTUUID=4f4c5043-03`, the same c
 (`docs/HW-REPORT-2026-11-12-xo4.md`). Any XO-4 kernel must pass `python3 -I scripts/zimage-dtb-fix.py --check FILE`
 before it goes on a card; builds from this commit on fix it automatically (post-image hook). For an existing kernel file,
 run `scripts/zimage-dtb-fix.py FILE` once on the agent before copying it.
+**Since c1642a1 the XO-4 kernel also carries `patches/linux-xo4/` (restart and power-off through the EC, watchdog
+fallback).** Buildroot applies kernel patches only when it extracts the source, so rebuild with
+`make O=output/xo4 linux-dirclean && make O=output/xo4` (not `linux-reconfigure`); the build log shows both patches
+being applied. Once the XO-4 reaches userspace: run `reboot` once (expect a power cycle back to the firmware banner,
+not "Reboot failed -- System halted"), then `poweroff` once (expect the machine off). Report both.
 **Quick kernel-only iterations (since 2026-11-12):** no card writer needed. On the Pi:
    `make O=output/xo4 linux-reconfigure` (re-applies the fragments, rebuilds kernel + appended DTB; needs the kept
    `output/xo4/build`). Put the card in the XO-1 (it boots from SD and mounts the card's boot partition on `/boot`,
@@ -179,6 +184,18 @@ run `scripts/zimage-dtb-fix.py FILE` once on the agent before copying it.
   * Accept: `sugar` builds for both boards; `scripts/check-elf.sh` passes; under qemu-user,
     `python2 -c "import gtk, gobject, dbus, gconf, rsvg, wnck, hippo, xapian, sugar"` succeeds on both targets.
   * Follow-up (architect): GConf schema registration at first boot (installed unregistered at build time).
+* **Step 5 (architect, 2026-11-14): runtime pieces the shell's launcher needs, found by reading `bin/sugar`.**
+  `sugar` refuses to run as root, merges an X resource with `xrdb`, and starts **metacity**
+  (`metacity --no-force-fullscreen`) before `sugar-session`. Neither was in the image, so Sugar would have
+  started with no window manager (activities unmanaged) and an error from xrdb.
+  * `package/metacity`: Metacity 2.34.13, the last GTK2 series (its `--no-force-fullscreen` is still accepted
+    without the compositor, only hidden from `--help`). Built without compositing, session management, sounds,
+    startup notification and Xinerama. Settings come from GSettings (`gsettings-desktop-schemas`), not GConf.
+    No zenity: metacity's own "not responding" dialogs won't appear.
+  * Sugar now selects `metacity` and `xapp_xrdb`.
+  * `scripts/qemu-sugar-xo1.sh ROOTFS`: does Sugar start? Boots a copy of the XO-1 rootfs in QEMU, starts Sugar as
+    user `olpc` on an Xvfb on the build host, saves a screenshot and the Sugar logs. Hermes can run it on the Pi
+    (`qemu-system-i386`, `xvfb`, `x11-apps` for xwd, `e2fsprogs`). Needs the test kernel from `scripts/qemu-test-xo1.sh`.
 
 ### WP-08: Wi-Fi bake-off + Pi 5 hotspot
 * Do: wpa_supplicant vs iwd as NetworkManager backends, on both XOs, against a

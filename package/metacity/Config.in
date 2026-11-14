@@ -1,0 +1,13 @@
+config BR2_PACKAGE_METACITY
+	bool "metacity"
+	depends on BR2_PACKAGE_XORG7
+	select BR2_PACKAGE_LIBGTK2
+	select BR2_PACKAGE_LIBGLIB2
+	select BR2_PACKAGE_GSETTINGS_DESKTOP_SCHEMAS
+	select BR2_PACKAGE_XLIB_LIBXCURSOR
+	select BR2_PACKAGE_XLIB_LIBXRENDER
+	help
+	  Metacity 2.34 (the last GTK2 series), the window manager the
+	  Sugar 0.96 shell starts (`metacity --no-force-fullscreen`).
+	  Built without compositing, session management, sounds or
+	  startup notification: the XO-1 has no cycles for them.
