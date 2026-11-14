@@ -103,11 +103,28 @@ flag_set() {   # flag_set A|N
 }
 armed() { [ "$(flag_get)" = A ]; }
 
+# --- where the firmware really loaded this boot from ------------------------------------------
+# XO-1 Open Firmware records the device it booted in /chosen/bootpath, and Linux exposes its tree
+# at /proc/device-tree. If that is a USB stick or the internal NAND, this boot's kernel and
+# olpc.fth did NOT come from the card mounted on /boot, so switching kernels here changes nothing
+# (2026-11-14: `use 618d` + reboot came back on the old kernel and the old command line).
+# The XO-4 runs on our appended device tree, which has no bootpath: unknown there, never refused.
+BOOTPATH=${XO_KERNEL_TEST_BOOTPATH:-/proc/device-tree/chosen/bootpath}
+booted_from() { if [ -r "$BOOTPATH" ]; then tr -d '\000' < "$BOOTPATH"; else echo "(unknown)"; fi; }
+elsewhere() { case "$(booted_from)" in *usb*|*USB*|*nand*|*NAND*) return 0 ;; esac; return 1; }
+need_card_boot() {
+  elsewhere || return 0
+  die "this boot came from $(booted_from), not the card on /boot: a change here would not reach the
+  firmware. Remove the USB stick (or boot the card: ok boot sd:\\boot\\olpc.fth) and reboot first."
+}
+
 case "${1:-status}" in
 status|current)
   echo "running:   $(uname -r) (tag $(running_tag))"
   echo "active:    $(tag_of "$B/$ACTIVE")   (normal boots)"
   echo "alternate: $(tag_of "$B/$ALT")   (O key, or one trial)"
+  echo "firmware:  booted from $(booted_from)"
+  elsewhere && echo "WARNING:   not this card: kernel changes on /boot won't take effect (see 'xo-kernel use')"
   if armed; then echo "trial:     ARMED: the next boot runs the alternate kernel once"
   else echo "trial:     not armed"; fi
   ;;
@@ -122,12 +139,12 @@ list)
   done
   ;;
 use)
-  t=${2:?usage: xo-kernel use TAG}; check_tag "$t"
+  t=${2:?usage: xo-kernel use TAG}; check_tag "$t"; need_card_boot
   install_as "$B/k$t.$EXT" "$ACTIVE"
   say "every normal boot now runs k$t ($ACTIVE)"
   ;;
 try)
-  t=${2:?usage: xo-kernel try TAG}; check_tag "$t"
+  t=${2:?usage: xo-kernel try TAG}; check_tag "$t"; need_card_boot
   if ! grep -qx "$t" /lib/modules/*/.xo-tag 2>/dev/null && [ "$t" != "$RELEASE_TAG" ]; then
     echo "xo-kernel: warning: no /lib/modules/*/.xo-tag says '$t': its modules may be missing" >&2
   fi

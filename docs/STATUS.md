@@ -22,6 +22,20 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **XO-1 "came back on the old kernel" explained (2026-11-14, from the source, needs one look to confirm):** that boot
+  used an old `olpc.fth` *and* an old kernel while Linux mounted the card, so the firmware almost certainly loaded
+  them from **another device**, most likely the Nov-10/11 boot stick left in a USB port (it has exactly that command
+  line and kernel, and it points root at the card). **When you're next at the XO-1: is the USB stick plugged in?**
+  Pull it and reboot. Hermes can confirm it without you: the firmware records what it booted in
+  `/proc/device-tree/chosen/bootpath` (WP-11 step 0). `xo-kernel` now shows that path and refuses to switch kernels
+  when it names a USB or NAND device; `kernel-ab.sh` stops early on it too (52 switcher checks pass).
+- **XO-4 restart and power-off (2026-11-14):** mainline has no restart method for the XO-4's chip and its power-off
+  can't work. Two kernel patches (`patches/linux-xo4/`) fix both the way the firmware does it: the EC power-cycle
+  command, plus a watchdog reset as the fallback so `panic=10` reboots work too. Compile-tested, in the release
+  build from now on; untested on hardware.
+- **XO-1 touchpad on Linux 7.x (2026-11-14):** 7.3 removed the HGPK touchpad driver; we now carry it
+  (`patches/linux-xo1-7/`, ported to 7.3's psmouse changes). `k73` rebuilt with it: links cleanly, no config
+  options lost against 6.18 anymore.
 - **XO-4 blocker found (2026-11-14), from the Open Firmware source:** the firmware loads only the range the zImage
   header declares, so our appended device tree was never loaded; the kernel fell back to the firmware's tree, matched
   no machine and stopped silently. Fixed with `scripts/zimage-dtb-fix.py`, now applied by every build path and checked
