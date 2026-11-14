@@ -63,6 +63,11 @@ XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_
 sleep 3
 check "guard spares a confirmed trial" '[ ! -e "$R/rebooted" ]'
 
+# a kernel without /dev/port: flag reads as "not armed", nothing is created, try refuses
+D=$T/i586; NP=$T/no-such-port
+check "no /dev/port: status works, nothing created" 'XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_PORT=$NP XO_KERNEL_TEST_RUNNING_TAG=618 $SH "$X" status 2>&1 | grep -q "not armed" && [ ! -e "$NP" ]'
+check "no /dev/port: try refuses"                'XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_PORT=$NP $SH "$X" try 73 2>&1 | grep -q "lacks CONFIG_DEVPORT" && [ ! -e "$NP" ]'
+check "no /dev/port: tidy creates nothing"       'XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_PORT=$NP $SH "$X" tidy >/dev/null 2>&1; [ ! -e "$NP" ]'
 check "non-XO arch refused" '! XO_KERNEL_TEST_DIR=$T XO_KERNEL_TEST_ARCH=x86_64 $SH "$X" list >/dev/null 2>&1'
 rm -rf "$T"
 [ $fail = 0 ] && echo PASS || echo FAIL
