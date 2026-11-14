@@ -140,6 +140,23 @@ def main():
                 print(f"ok   {n} sha256 matches")
             else:
                 fail(f"{n} sha256 {got[:16]}... != expected {h[:16]}...")
+
+        # XO-4 kernels: Open Firmware copies only the range the zImage header declares (ofw
+        # cpu/arm/linux.fth, init-zimage?); the appended device tree must be inside it.
+        for n, e in sorted(entries.items()):
+            if not n.endswith(".xo4"):
+                continue
+            size = struct.unpack("<I", e[28:32])[0]
+            head = b"".join(rd(data_off + (x - 2) * csize, csize) for x in list(chain(first_cluster(e)))[:1])[:0x30]
+            if len(head) < 0x30 or struct.unpack_from("<I", head, 0x24)[0] != 0x016F2818:
+                fail(f"{n}: not an ARM zImage")
+                continue
+            zstart, zend = struct.unpack_from("<II", head, 0x28)
+            if zend - zstart == size:
+                print(f"ok   {n} zImage header covers the whole file (device tree loaded)")
+            else:
+                fail(f"{n}: zImage header covers {zend - zstart} of {size} bytes: the firmware drops the "
+                     f"appended device tree (scripts/zimage-dtb-fix.py)")
     return finish(bad)
 
 

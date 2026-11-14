@@ -12,7 +12,7 @@ make -s -C $K O=$O4 ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- olddefconfig
 cp $EXT/board/xo4/mmp3-olpc-xo-4.dts $K/arch/arm/boot/dts/marvell/
 grep -q mmp3-olpc-xo-4 $K/arch/arm/boot/dts/marvell/Makefile || echo 'dtb-$(CONFIG_MACH_MMP3_DT) += mmp3-olpc-xo-4.dtb' >> $K/arch/arm/boot/dts/marvell/Makefile
 { s=$(date +%s); make -C $K O=$O4 ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- -j$J zImage marvell/mmp3-olpc-xo-4.dtb > $O4/build.log 2>&1; r=$?; echo "build took $(( $(date +%s) - s )) s" >> $O4/build.log; [ $r = 0 ]; } || { echo "XO-4 BUILD FAILED"; grep -E "error|Error" $O4/build.log | head -20; }
-[ -f $O4/arch/arm/boot/zImage ] && cat $O4/arch/arm/boot/zImage $O4/arch/arm/boot/dts/marvell/mmp3-olpc-xo-4.dtb > $O4/zImage-xo4 && ls -l $O4/zImage-xo4
+[ -f $O4/arch/arm/boot/zImage ] && cat $O4/arch/arm/boot/zImage $O4/arch/arm/boot/dts/marvell/mmp3-olpc-xo-4.dtb > $O4/zImage-xo4 && python3 -I $EXT/scripts/zimage-dtb-fix.py $O4/zImage-xo4 && ls -l $O4/zImage-xo4
 # --- XO-1
 O1=$OUT/xo1; mkdir -p $O1
 make -s -C $K O=$O1 ARCH=x86 CROSS_COMPILE=i686-linux-gnu- allnoconfig
