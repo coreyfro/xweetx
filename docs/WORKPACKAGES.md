@@ -92,6 +92,10 @@ null-modem cable (`console=ttyUSB0`). Root is `PARTUUID=4f4c5043-03`, the same c
 5. **Reboot test, expected to FAIL for now:** `reboot`. Mainline 6.18 has no restart handler for the MMP3/XO-4
    (the EC driver only does power-off), so expect "System halted" and a power-button recovery. Record what
    happens; the fix (a restart handler sending the EC's power-cycle command, 0x4b) comes after a first boot.
+**Attempt 3 (2026-11-14): the root cause of attempts 1-2 was the firmware dropping our appended device tree**
+(`docs/HW-REPORT-2026-11-12-xo4.md`). Any XO-4 kernel must pass `python3 -I scripts/zimage-dtb-fix.py --check FILE`
+before it goes on a card; builds from this commit on fix it automatically (post-image hook). For an existing kernel file,
+run `scripts/zimage-dtb-fix.py FILE` once on the agent before copying it.
 **Quick kernel-only iterations (since 2026-11-12):** no card writer needed. On the Pi:
    `make O=output/xo4 linux-reconfigure` (re-applies the fragments, rebuilds kernel + appended DTB; needs the kept
    `output/xo4/build`). Put the card in the XO-1 (it boots from SD and mounts the card's boot partition on `/boot`,

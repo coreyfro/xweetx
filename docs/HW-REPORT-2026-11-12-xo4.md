@@ -29,3 +29,20 @@ All three are temporary diagnostics, marked in the DTS, to be removed once the X
 | Kernel text on screen | the display path works; read where it stops | follow the text |
 | Screen unchanged, LED blinking | the kernel runs; display and USB fail | display/USB device-tree work; serial won't help (it rides on USB) |
 | Screen unchanged, LED dark | it dies before driver init | handoff/early boot; next: check the appended DTB is used at all |
+
+## Root cause found (architect, 2026-11-14, from the Open Firmware source): the device tree never reached the kernel
+OFW's zImage loader (`cpu/arm/linux.fth`, `init-zimage?`) copies only the range the zImage **header** declares
+(offset 0x28 start .. 0x2c end, = `_edata`) to `linux-base`. Our device tree is *appended* after that end, so it was
+never copied. The kernel found no appended tree, fell back to the firmware's own (root compatible `olpc,xo-cl4` only),
+matched no machine and stopped before it could print anything: a silent hang, exactly what attempt 1 showed. Attempt 2's
+diagnostics could not have changed that. Every XO-4 kernel we have produced so far had this defect.
+
+Measured on our 6.18 XO-4 kernel: header end 0x64af40 = the zImage alone; the 14,850-byte DTB after it was dropped.
+**Fix:** `scripts/zimage-dtb-fix.py` sets the header's end field to cover the appended tree (the decompressor never
+reads that field; it finds `_edata` through its own table and looks for the DTB right after it). Applied by a Buildroot
+post-image hook (`board/common/post-image.sh`), `mk-sdimage.sh`, `build-alt-kernel.sh` and `test-kernel-build.sh`;
+`check-bootmedia.py` now fails a card whose XO-4 kernel would drop its tree (the old image fails, the new one passes).
+Ruled out on the way: `no-mmp3-gic?` (the firmware's `mmp3-gic` only edits its own device tree, not the hardware).
+
+**Attempt 3** = the attempt-2 kernel with a fixed header. Expected: kernel text on the screen.
+
