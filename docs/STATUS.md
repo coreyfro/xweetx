@@ -22,6 +22,10 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **XO-4 blocker found (2026-11-14), from the Open Firmware source:** the firmware loads only the range the zImage
+  header declares, so our appended device tree was never loaded; the kernel fell back to the firmware's tree, matched
+  no machine and stopped silently. Fixed with `scripts/zimage-dtb-fix.py`, now applied by every build path and checked
+  by `check-bootmedia.py`. The XO-4's next boot (attempt 3) should show kernel text.
 - **Unattended kernel trials (WP-11, 2026-11-14):** Linux arms the firmware's own one-shot alternate-boot flag
   (CMOS byte 0x82, confirmed in the Open Firmware source), so a test kernel boots once and the next boot is back
   on the normal kernel, even if the test kernel panics (XO-1: auto-reboot) or boots unreachable (guard reboots

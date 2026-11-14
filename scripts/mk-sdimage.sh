@@ -10,6 +10,8 @@ z=$(ls "$X4"/zImage.* 2>/dev/null | head -1); [ -n "$z" ] || z=$X4/zImage
 # Release kernels three times each: active (what olpc.fth boots), alternate (one-shot trials and the O key), and the k618
 # tag that `xo-kernel use 618` switches back to. Test kernels add k<tag>.xo1/.xo4 later.
 for f in bzimage.xo1 bzalt.xo1 k618.xo1; do cp "$X1/bzImage" "$W/input/boot/$f"; done
+# the firmware only loads what the zImage header declares: make it cover the appended device tree
+python3 -I "$EXT/scripts/zimage-dtb-fix.py" "$z" >/dev/null
 for f in zimage.xo4 zalt.xo4 k618.xo4; do cp "$z" "$W/input/boot/$f"; done
 cp "$EXT/boot/olpc.fth" "$W/input/boot/olpc.fth"
 cp "$X1/rootfs.ext4" "$W/input/xo1-rootfs.ext4"

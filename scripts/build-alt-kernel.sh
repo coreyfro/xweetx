@@ -60,6 +60,7 @@ if [ $BOARD = xo4 ]; then
     echo 'dtb-$(CONFIG_MACH_MMP3_DT) += mmp3-olpc-xo-4.dtb' >> "$KSRC/arch/arm/boot/dts/marvell/Makefile"
   K -j"$(nproc)" $IMAGE modules marvell/mmp3-olpc-xo-4.dtb
   cat "$O/arch/arm/boot/zImage" "$O/arch/arm/boot/dts/marvell/mmp3-olpc-xo-4.dtb" > "$S/boot/boot/k$TAG.xo4"
+  python3 -I "$EXT/scripts/zimage-dtb-fix.py" "$S/boot/boot/k$TAG.xo4"   # else the firmware drops the DTB
 else
   K -j"$(nproc)" $IMAGE modules
   cp "$O/arch/x86/boot/bzImage" "$S/boot/boot/k$TAG.xo1"

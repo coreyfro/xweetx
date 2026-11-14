@@ -19,6 +19,8 @@ BR2_TARGET_GENERIC_ISSUE="OLPC Modern"
 BR2_TARGET_GENERIC_GETTY_PORT="tty2"
 BR2_ROOTFS_OVERLAY="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/board/common/rootfs-overlay"
 BR2_ROOTFS_POST_BUILD_SCRIPT="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/board/common/post-build.sh"
+# XO-4: make the zImage header cover the appended device tree (Open Firmware loads only that range)
+BR2_ROOTFS_POST_IMAGE_SCRIPT="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/board/common/post-image.sh"
 
 # ---- kernel: 6.18 LTS, built from in-tree base + our fragments
 BR2_LINUX_KERNEL=y
