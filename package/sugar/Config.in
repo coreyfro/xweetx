@@ -8,7 +8,7 @@ config BR2_PACKAGE_SUGAR
 	select BR2_PACKAGE_HIPPO_CANVAS
 	select BR2_PACKAGE_GCONF_LEGACY
 	select BR2_PACKAGE_NETWORK_MANAGER
-	select BR2_PACKAGE_METACITY  # bin/sugar starts it
+	select BR2_PACKAGE_METACITY_LEGACY  # bin/sugar starts it
 	select BR2_PACKAGE_XAPP_XRDB  # bin/sugar runs xrdb -merge
 	help
 	  Sugar 0.96.3 shell (GTK2, Python 2, NetworkManager 0.9+ API): XWEETX v1.

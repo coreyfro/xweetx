@@ -36,6 +36,18 @@ OLPC_LEGACY_CFLAGS = $(TARGET_CFLAGS) -Wno-error=incompatible-pointer-types \
 # AM_CHECK_PYTHON_HEADERS builds PYTHON_INCLUDES from the *build host's* sys.prefix,
 # and the generated Makefiles put it before CPPFLAGS. Without this, XO modules would
 # compile against the 64-bit host's pyconfig.h. Force the XO's headers.
+# gnome-python's "checking for python libraries" (its AM_CHECK_PYTHON_LIBS) links a test program with the
+# BUILD HOST's Python: CC = that Python's own compiler (/usr/bin/gcc) with our target CFLAGS, against the host
+# libpython. That passes or fails by accident of the build host (it failed on a GCC 13 host: our
+# -Wno-error=return-mismatch is GCC 14-only; the Pi's GCC 14 let it through), and the -L it finds is a host
+# directory that then goes into PYTHON_LIBS for every module. Keep the cross compiler and point the link at
+# the XO's libpython in staging. Pre-configure, on the configure script itself. (2026-11-14.)
+define OLPC_PY2_FIX_PYLIBS_CHECK
+	$(SED) 's|^CC="$$PYTHON_CC"$$|: # olpc-modern: keep the cross compiler here|' $(@D)/configure
+	$(SED) 's|-L$${PYTHON_LIBDIR} |-L$(STAGING_DIR)/usr/lib |; s|-L$${PYTHON_LIBPL} |-L$(STAGING_DIR)/usr/lib |' \
+		$(@D)/configure
+endef
+
 define OLPC_PY2_FIX_INCLUDES
 	find $(@D) -name Makefile -exec $(SED) \
 		's%^PYTHON_INCLUDES = .*%PYTHON_INCLUDES = $(OLPC_PY2_INCLUDES)%' {} +

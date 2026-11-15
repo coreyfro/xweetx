@@ -188,11 +188,11 @@ not "Reboot failed -- System halted"), then `poweroff` once (expect the machine 
   `sugar` refuses to run as root, merges an X resource with `xrdb`, and starts **metacity**
   (`metacity --no-force-fullscreen`) before `sugar-session`. Neither was in the image, so Sugar would have
   started with no window manager (activities unmanaged) and an error from xrdb.
-  * `package/metacity`: Metacity 2.34.13, the last GTK2 series (its `--no-force-fullscreen` is still accepted
+  * `package/metacity-legacy`: Metacity 2.34.13, the last GTK2 series (its `--no-force-fullscreen` is still accepted
     without the compositor, only hidden from `--help`). Built without compositing, session management, sounds,
     startup notification and Xinerama. Settings come from GSettings (`gsettings-desktop-schemas`), not GConf.
     No zenity: metacity's own "not responding" dialogs won't appear.
-  * Sugar now selects `metacity` and `xapp_xrdb`.
+  * Sugar now selects `metacity-legacy` and `xapp_xrdb`.
   * `scripts/qemu-sugar-xo1.sh ROOTFS`: does Sugar start? Boots a copy of the XO-1 rootfs in QEMU, starts Sugar as
     user `olpc` on an Xvfb on the build host, saves a screenshot and the Sugar logs. Hermes can run it on the Pi
     (`qemu-system-i386`, `xvfb`, `x11-apps` for xwd, `e2fsprogs`). Needs the test kernel from `scripts/qemu-test-xo1.sh`.
