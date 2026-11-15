@@ -1,5 +1,5 @@
-config BR2_PACKAGE_METACITY
-	bool "metacity"
+config BR2_PACKAGE_METACITY_LEGACY
+	bool "metacity-legacy"
 	depends on BR2_PACKAGE_XORG7
 	select BR2_PACKAGE_LIBGTK2
 	select BR2_PACKAGE_LIBGLIB2
