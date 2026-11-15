@@ -1,0 +1,6 @@
+config BR2_PACKAGE_PYTHON2_DATEUTIL
+	bool "python2-dateutil"
+	select BR2_PACKAGE_PYTHON2
+	select BR2_PACKAGE_PYTHON2_SIX
+	help
+	  python-dateutil 2.8.2 for Python 2 (sugar.activity.i18n, imported by every activity).

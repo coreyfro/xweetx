@@ -19,4 +19,8 @@ METACITY_LEGACY_CONF_ENV = CFLAGS="$(OLPC_LEGACY_CFLAGS) -D_GNU_SOURCE" ZENITY=/
 METACITY_LEGACY_CONF_OPTS = --disable-compositor --disable-sm --disable-canberra --disable-startup-notification \
 	--disable-xinerama --disable-schemas-compile --disable-nls --disable-themes-documentation
 
+# Buildroot compiles GSettings schemas from STAGING at target-finalize (libglib2.mk); without a staging
+# install org.gnome.metacity is missing and metacity aborts at start ("schema ... is not installed").
+METACITY_LEGACY_INSTALL_STAGING = YES
+
 $(eval $(autotools-package))

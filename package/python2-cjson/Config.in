@@ -1,0 +1,5 @@
+config BR2_PACKAGE_PYTHON2_CJSON
+	bool "python2-cjson"
+	select BR2_PACKAGE_PYTHON2
+	help
+	  python-cjson 1.2.2, a JSON C extension for Python 2 (sugar.activity.activity and the datastore import it).
