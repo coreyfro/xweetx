@@ -10,5 +10,10 @@ config BR2_PACKAGE_SUGAR
 	select BR2_PACKAGE_NETWORK_MANAGER
 	select BR2_PACKAGE_METACITY_LEGACY  # bin/sugar starts it
 	select BR2_PACKAGE_XAPP_XRDB  # bin/sugar runs xrdb -merge
+	select BR2_PACKAGE_XAPP_XSETROOT  # sugar-session sets the root cursor with it
+	select BR2_PACKAGE_HICOLOR_ICON_THEME  # GTK falls back to hicolor for any icon
+	select BR2_PACKAGE_DEJAVU  # scalable fonts: Pango has none without them (bitmap X11 fonts only)
+	select BR2_PACKAGE_DEJAVU_SANS
+	select BR2_PACKAGE_DEJAVU_MONO  # Terminal, Pippy
 	help
 	  Sugar 0.96.3 shell (GTK2, Python 2, NetworkManager 0.9+ API): XWEETX v1.

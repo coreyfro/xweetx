@@ -1,0 +1,11 @@
+config BR2_PACKAGE_SUGAR_BASE
+	bool "sugar-base"
+	select BR2_PACKAGE_PYTHON2
+	select BR2_PACKAGE_PYTHON2_PYGOBJECT
+	select BR2_PACKAGE_PYTHON2_DECORATOR  # sugar.logger
+	help
+	  Sugar base 0.96.0 (Python 2): the root of the `sugar` Python
+	  package (sugar/__init__.py) plus sugar.logger, sugar.mime and
+	  sugar.dispatch. sugar-toolkit installs into the same package
+	  but does not ship its __init__.py; without this, `import sugar`
+	  fails.
