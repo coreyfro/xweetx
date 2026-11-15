@@ -1,0 +1,5 @@
+config BR2_PACKAGE_PYTHON2_DECORATOR
+	bool "python2-decorator"
+	select BR2_PACKAGE_PYTHON2
+	help
+	  decorator 4.4.2 for Python 2 (the last release that supports it; sugar.logger imports it).
