@@ -196,6 +196,18 @@ not "Reboot failed -- System halted"), then `poweroff` once (expect the machine 
   * `scripts/qemu-sugar-xo1.sh ROOTFS`: does Sugar start? Boots a copy of the XO-1 rootfs in QEMU, starts Sugar as
     user `olpc` on an Xvfb on the build host, saves a screenshot and the Sugar logs. Hermes can run it on the Pi
     (`qemu-system-i386`, `xvfb`, `x11-apps` for xwd, `e2fsprogs`). Needs the test kernel from `scripts/qemu-test-xo1.sh`.
+* **Step 6 (architect, 2026-11-15): Sugar starts (QEMU, XO-1 image)**, `reports/sugar-qemu-xo1-2026-11-15.png`.
+  Fixed on the way (commits `5a4080e`, `2241795`): `sugar-base` 0.96.0 (the `sugar` package root, `logger`,
+  `mime`, `dispatch`); `python2-decorator`, `-cjson`, `-dateutil`, `-six`; metacity `toggle-shaded` binding dropped
+  (gone from gsettings-desktop-schemas 45) and its schema compiled (staging install); librsvg's SVG pixbuf loader
+  built and registered; DejaVu Sans/Mono (bitmap-only fonts made Pango report ~2-million-pixel labels → X BadAlloc);
+  hicolor-icon-theme, xsetroot; `viewsource` imported lazily (gtksourceview2 not packaged: View Source won't work);
+  gnome-python's python-libs check (build-host dependent). Known, not blocking: no `gst` (text-to-speech off),
+  no `xklavier` (keyboard control panel), Wnck "enum vs GFlags" warnings, metacity has no theme (`Adwaita` missing).
+  **Open:** the datastore service exits at start (Journal).
+  * Hermes, when back: rebuild xo1 with `BR2_PACKAGE_SUGAR=y` from `main` (needs `make O=output/xo1
+    librsvg-legacy-dirclean metacity-legacy-dirclean sugar-dirclean` first: patches and configure options changed),
+    run `scripts/qemu-sugar-xo1.sh output/xo1/images/rootfs.ext2` on the Pi and compare with the committed screenshot.
 
 ### WP-08: Wi-Fi bake-off + Pi 5 hotspot
 * Do: wpa_supplicant vs iwd as NetworkManager backends, on both XOs, against a

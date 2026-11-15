@@ -22,6 +22,14 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Sugar 0.96 starts on our XO-1 stack (2026-11-15, in QEMU):** `reports/sugar-qemu-xo1-2026-11-15.png` is its
+  first-run colour page at the XO-1's 1200x900. Getting there took the first real *run* of the stack (it had only been
+  built before), and it found nine things a hardware M2 would have tripped over one by one: no window manager
+  (metacity, now packaged), no `sugar/__init__.py` (sugar-base, a missing Sugar module), four missing Python 2
+  modules, no SVG loader (every Sugar icon is an SVG), no scalable fonts (the shell crashed on text sizes), a
+  metacity key removed from current GNOME schemas, and a build-host bug that only passed on the Pi by luck. All fixed
+  and pushed. `scripts/qemu-sugar-xo1.sh` repeats the test on any build (Hermes can run it on the Pi).
+  Still open: the Journal's datastore service exits at start (being looked at).
 - **XO-1 "came back on the old kernel" explained (2026-11-14, from the source, needs one look to confirm):** that boot
   used an old `olpc.fth` *and* an old kernel while Linux mounted the card, so the firmware almost certainly loaded
   them from **another device**, most likely the Nov-10/11 boot stick left in a USB port (it has exactly that command
