@@ -29,7 +29,9 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
   modules, no SVG loader (every Sugar icon is an SVG), no scalable fonts (the shell crashed on text sizes), a
   metacity key removed from current GNOME schemas, and a build-host bug that only passed on the Pi by luck. All fixed
   and pushed. `scripts/qemu-sugar-xo1.sh` repeats the test on any build (Hermes can run it on the Pi).
-  Still open: the Journal's datastore service exits at start (being looked at).
+  The tenth find mattered most: the Journal's search library (Xapian) was built with SSE, which the XO-1's
+  processor doesn't have, so the Journal would have crashed on the real machine. Fixed; the whole XO-1 image now
+  passes the no-SSE check (426 files).
 - **XO-1 "came back on the old kernel" explained (2026-11-14, from the source, needs one look to confirm):** that boot
   used an old `olpc.fth` *and* an old kernel while Linux mounted the card, so the firmware almost certainly loaded
   them from **another device**, most likely the Nov-10/11 boot stick left in a USB port (it has exactly that command
