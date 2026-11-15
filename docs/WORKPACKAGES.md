@@ -204,7 +204,11 @@ not "Reboot failed -- System halted"), then `poweroff` once (expect the machine 
   hicolor-icon-theme, xsetroot; `viewsource` imported lazily (gtksourceview2 not packaged: View Source won't work);
   gnome-python's python-libs check (build-host dependent). Known, not blocking: no `gst` (text-to-speech off),
   no `xklavier` (keyboard control panel), Wnck "enum vs GFlags" warnings, metacity has no theme (`Adwaita` missing).
-  **Open:** the datastore service exits at start (Journal).
+  The datastore (Journal) died with "Illegal instruction": xapian-core builds with SSE2 on x86 by default and the
+  Geode has no SSE. `external.mk` now passes `--disable-sse` on the XO-1 (`5fae9ae`); `check-elf.sh xo1` PASS
+  (426 files). After that, the only shell errors left are the expected QEMU ones (no DCON, no `ohm`).
+  **Run `scripts/check-elf.sh` after every Sugar-stack change**: this one passed the build and would only have
+  shown up on the XO.
   * Hermes, when back: rebuild xo1 with `BR2_PACKAGE_SUGAR=y` from `main` (needs `make O=output/xo1
     librsvg-legacy-dirclean metacity-legacy-dirclean sugar-dirclean` first: patches and configure options changed),
     run `scripts/qemu-sugar-xo1.sh output/xo1/images/rootfs.ext2` on the Pi and compare with the committed screenshot.
