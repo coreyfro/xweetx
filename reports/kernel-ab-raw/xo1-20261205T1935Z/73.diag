@@ -1,0 +1,1177 @@
+=== trial k73, early: Sat Dec  5 19:39:58 UTC 2026
+Linux xo 7.3.4-olpcmodern-k73 #2 PREEMPT Sat Dec  5 11:33:04 PST 2026 i586 GNU/Linux
+console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6 xo.alt=1 panic=10 panic_on_oops=1 softlockup_panic=1
+--- ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: enp0s15f4u3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN qlen 1000
+    link/ether 00:10:60:33:29:e6 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::f65a:c4a3:463f:d7c0/64 scope link noprefixroute 
+       valid_lft forever preferred_lft forever
+3: wlp0s15f5u1: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc pfifo_fast state DOWN qlen 1000
+    link/ether 00:17:c4:0d:43:29 brd ff:ff:ff:ff:ff:ff
+--- ip route
+--- cat /etc/resolv.conf
+cat: can't open '/etc/resolv.conf': No such file or directory
+--- lsmod
+Module                  Size  Used by    Tainted: G  
+olpc_dcon              12288  0 
+usb8xxx                12288  0 
+libertas               45056  1 usb8xxx
+--- ps
+PID   USER     COMMAND
+    1 root     init
+    2 root     [kthreadd]
+    3 root     [pool_workqueue_]
+    4 root     [kworker/R-slub_]
+    5 root     [kworker/R-netns]
+    6 root     [kworker/0:0-eve]
+    7 root     [kworker/0:0H-mm]
+    8 root     [kworker/0:1-eve]
+    9 root     [kworker/u4:0-pm]
+   10 root     [kworker/R-mm_pe]
+   11 root     [ksoftirqd/0]
+   12 root     [kdevtmpfs]
+   13 root     [kworker/R-inet_]
+   14 root     [pr/ttyS0]
+   15 root     [oom_reaper]
+   16 root     [kworker/R-write]
+   17 root     [kworker/R-bio_c]
+   18 root     [kworker/R-kbloc]
+   19 root     [kworker/R-cfg80]
+   20 root     [kswapd0]
+   21 root     [kworker/u4:1-ev]
+   22 root     [hwrng]
+   23 root     [kworker/u5:0]
+   24 root     [kworker/u4:2-ev]
+   25 root     [kworker/0:2-eve]
+   26 root     [kworker/0:3-eve]
+   27 root     [kworker/0:4-eve]
+   28 root     [kworker/0:5-eve]
+   29 root     [kworker/R-sdhci]
+   30 root     [irq/11-mmc0]
+   31 root     [kworker/R-mld]
+   32 root     [kworker/R-ipv6_]
+   33 root     [kworker/0:6-eve]
+   37 root     [kworker/R-mmc_c]
+   38 root     [kworker/0:1H-kb]
+   39 root     [jbd2/mmcblk0p2-]
+   40 root     [kworker/R-ext4-]
+   46 root     [jbd2/mmcblk0p4-]
+   47 root     [kworker/R-ext4-]
+   61 root     /sbin/syslogd -n
+   65 root     /sbin/klogd -n
+  128 root     {xo-kernel} /bin/sh /usr/sbin/xo-kernel guard
+  129 root     {xo-kernel} /bin/sh /usr/sbin/xo-kernel guard
+  131 root     sleep 900
+  135 root     /sbin/udevd
+  137 root     [kworker/0:2H-mm]
+  155 root     [lbs_main]
+  156 root     [kworker/R-lbs_w]
+  168 dbus     /usr/bin/dbus-daemon --system --syslog
+  187 root     /usr/sbin/NetworkManager --pid-file=/var/run/NetworkManager.pid
+  193 chrony   /usr/sbin/chronyd
+  206 root     /usr/sbin/crond -f
+  211 root     /usr/sbin/dropbear -R
+  214 root     /sbin/getty -L tty2 0 vt100
+  226 root     /usr/sbin/wpa_supplicant -u
+  264 root     ps
+--- dmesg
+[    0.000000] unchecked MSR access error: RDMSR from 0x8b at rIP: 0xc18e5c7e (microcode_loader_disabled+0x32/0x50)
+[    0.000000] Call Trace:
+[    0.000000]  <IRQ>
+[    0.000000]  ? snd_ac97_ad1888_downmix_put+0x38/0x70
+[    0.000000]  ? x86_verw_sel+0x20/0x20
+[    0.000000]  ? intel_pmu_drain_pebs_core+0x2b0/0x310
+[    0.000000]  ? buffer_size_add+0x48/0x60
+[    0.000000]  ? freeary+0x330/0x42c
+[    0.000000]  ? 0xc1000000
+[    0.000000]  ? task_will_free_mem+0xac/0x138
+[    0.000000]  ? ext4_mb_discard_group_preallocations+0x33c/0x364
+[    0.000000]  </IRQ>
+[    0.000000] Linux version 7.3.4-olpcmodern-k73 (skorpin@agent) (i586-buildroot-linux-musl-gcc.br_real (Buildroot 2026.02.3-dirty) 14.3.0, GNU ld (GNU Binutils) 2.44) #2 PREEMPT Sat Dec  5 11:33:04 PST 2026
+[    0.000000] OFW detected in memory, cif @ 0xff83ae68 (reserving top 8MB)
+[    0.000000] Reserving virtual address space above 0xff800000 (rounded to 0xff800000)
+[    0.000000] x86 CPU feature dependency check failure: CPU0 has 'cmov' enabled but 'fxsr' disabled. Kernel might be fine, but no guarantees.
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e801: [mem 0x0000000000000000-0x000000000009efff]  System RAM
+[    0.000000] BIOS-e801: [gap 0x000000000009f000-0x00000000000fffff]
+[    0.000000] BIOS-e801: [mem 0x0000000000100000-0x000000000ebfffff]  System RAM
+[    0.000000] Notice: NX (Execute Disable) protection missing in CPU!
+[    0.000000] DMI: Legacy DMI 2.1 present.
+[    0.000000] DMI: OLPC XO/XO, BIOS OLPC Ver 1.00.01 06/11/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] tsc: Fast TSC calibration using PIT
+[    0.000000] tsc: Detected 430.961 MHz processor
+[    0.000047] e820: update [mem 0x00000000-0x00000fff] System RAM ==> device reserved
+[    0.000085] e820: remove [mem 0x000a0000-0x000fffff] System RAM
+[    0.000120] last_pfn = 0xec00 max_arch_pfn = 0x100000
+[    0.000139] MTRRs disabled (not available)
+[    0.000150] x86/PAT: PAT not supported by the CPU.
+[    0.000163] x86/PAT: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+[    0.000265] initial memory mapped: [mem 0x00000000-0x01bfffff]
+[    0.000598] 236MB LOWMEM available.
+[    0.000609]   mapped low ram: 0 - 0ec00000
+[    0.000620]   low ram: 0 - 0ec00000
+[    0.108818] PROM DT: Built device tree with 69632 bytes of memory.
+[    0.108890] [gap 0x0ec00000-0xffffffff] available for PCI devices
+[    0.109068] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.109100] Zone ranges:
+[    0.109106]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.109130]   Normal   [mem 0x0000000001000000-0x000000000ebfffff]
+[    0.109153] Movable zone start for each node
+[    0.109161] Early memory node ranges
+[    0.109168]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.109186]   node   0: [mem 0x0000000000100000-0x000000000ebfffff]
+[    0.109207] Initmem setup node 0 [mem 0x0000000000001000-0x000000000ebfffff]
+[    0.109271] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.109850] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.117879] pcpu-alloc: s0 r0 d32768 u32768 alloc=1*32768
+[    0.117908] pcpu-alloc: [0] 0 
+[    0.117986] Kernel command line: console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6 xo.alt=1 panic=10 panic_on_oops=1 softlockup_panic=1
+[    0.118507] Unknown kernel command line parameters "panic_on_oops=1 softlockup_panic=1", will be passed to user space.
+[    0.118579] printk: log buffer data + meta data: 131072 + 491520 = 622592 bytes
+[    0.118925] Dentry cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.119114] Inode-cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.119156] Built 1 zonelists, mobility grouping on.  Total pages: 60318
+[    0.119175] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.130523] Checking if this processor honours the WP bit even in supervisor mode...Ok.
+[    0.131122] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.131697] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.132422] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.132831] Console: colour EGA 80x25
+[    0.132857] printk: legacy console [tty0] enabled
+[    0.134153] printk: console [ttyS0] enabled
+[    0.254605] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x63648f141c, max_idle_ns: 440795215421 ns
+[    0.254650] Calibrating delay loop (skipped), value calculated using timer frequency.. 861.92 BogoMIPS (lpj=1723844)
+[    0.254751] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.254780] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.254815] CPU: Geode(TM) Integrated Processor by AMD PCS (family: 0x5, model: 0xa, stepping: 0x2)
+[    0.254885] mitigations: Enabled attack vectors: SMT mitigations: off
+[    0.254932] Speculative Store Bypass: Vulnerable
+[    0.254957] Spectre V2 : Vulnerable
+[    0.254981] Spectre V1 : Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+[    0.255022] x86/fpu: x87 FPU will use FSAVE
+[    0.259790] pid_max: default: 32768 minimum: 301
+[    0.260181] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.260232] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.260807] VFS: Finished mounting rootfs on nullfs
+[    0.262945] Performance Events: no PMU driver, software events only.
+[    0.263174] signal: max sigframe size: 928
+[    0.263701] Memory: 227920K/241272K available (6279K kernel code, 797K rwdata, 1888K rodata, 448K init, 244K bss, 12616K reserved, 0K cma-reserved)
+[    0.264389] devtmpfs: initialized
+[    0.271974] posixtimers hash table entries: 512 (order: 0, 2048 bytes, linear)
+[    0.272048] futex hash table entries: 256 (3072 bytes on 1 NUMA nodes, total 3 KiB, linear).
+[    0.274815] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.275120] OLPC board revision C2
+[    0.277084] clocksource: pit: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1601818034827 ns
+[    0.277389] olpc-xo1-rtc: Initializing OLPC XO-1 RTC
+[    0.279430] PCI: Using configuration type OLPC XO-1
+[    0.282439] SCSI subsystem initialized
+[    0.286870] usbcore: registered new interface driver usbfs
+[    0.286971] usbcore: registered new interface driver hub
+[    0.287054] usbcore: registered new device driver usb
+[    0.287265] pps_core: LinuxPPS API ver. 1 registered
+[    0.287285] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.287336] PTP clock support registered
+[    0.287820] Advanced Linux Sound Architecture Driver Initialized.
+[    0.290086] PCI: Probing PCI hardware
+[    0.290110] PCI: root bus 00: using default resources
+[    0.290131] PCI: Probing PCI hardware (bus 00)
+[    0.290822] PCI host bridge to bus 0000:00
+[    0.290850] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.290887] pci_bus 0000:00: root bus resource [mem 0x00000000-0xffffffff]
+[    0.290922] pci_bus 0000:00: No busn resource found for root bus, will use [bus 00-ff]
+[    0.291014] pci 0000:00:01.0: [1022:0028] type 00 class 0x060000 conventional PCI endpoint
+[    0.291516] pci 0000:00:01.1: [1022:2081] type 00 class 0x030000 conventional PCI endpoint
+[    0.291576] pci 0000:00:01.1: BAR 0 [mem 0xfd000000-0xfdffffff]
+[    0.291613] pci 0000:00:01.1: BAR 1 [mem 0xfe000000-0xfe003fff]
+[    0.291648] pci 0000:00:01.1: BAR 2 [mem 0xfe004000-0xfe007fff]
+[    0.291683] pci 0000:00:01.1: BAR 3 [mem 0xfe008000-0xfe00bfff]
+[    0.291717] pci 0000:00:01.1: BAR 4 [mem 0xfe00c000-0xfe00ffff]
+[    0.291773] pci 0000:00:01.1: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.292251] pci 0000:00:01.2: [1022:2082] type 00 class 0x101000 conventional PCI endpoint
+[    0.292309] pci 0000:00:01.2: BAR 0 [mem 0xfe010000-0xfe013fff]
+[    0.292774] pci 0000:00:0c.0: [11ab:4100] type 00 class 0x050101 conventional PCI endpoint
+[    0.292857] pci 0000:00:0c.0: BAR 0 [mem 0xfe020000-0xfe023fff]
+[    0.293350] pci 0000:00:0c.1: [11ab:4101] type 00 class 0x080501 conventional PCI endpoint
+[    0.293432] pci 0000:00:0c.1: BAR 0 [mem 0xfe024000-0xfe027fff]
+[    0.293525] pci 0000:00:0c.1: supports D1
+[    0.293552] pci 0000:00:0c.1: PME# supported from D0 D3hot
+[    0.294062] pci 0000:00:0c.2: [11ab:4102] type 00 class 0x040001 conventional PCI endpoint
+[    0.294143] pci 0000:00:0c.2: BAR 0 [mem 0xfe028000-0xfe02bfff]
+[    0.294811] pci 0000:00:0f.0: [1022:2090] type 00 class 0x060100 conventional PCI endpoint
+[    0.294871] pci 0000:00:0f.0: BAR 0 [io  0x18b0-0x18b7]
+[    0.294906] pci 0000:00:0f.0: BAR 1 [io  0x1000-0x10ff]
+[    0.294939] pci 0000:00:0f.0: BAR 2 [io  0x1800-0x183f]
+[    0.294971] pci 0000:00:0f.0: BAR 3 [io  0x1880-0x189f]
+[    0.295004] pci 0000:00:0f.0: BAR 4 [io  0x1400-0x147f]
+[    0.295037] pci 0000:00:0f.0: BAR 5 [io  0x1840-0x187f]
+[    0.295547] pci 0000:00:0f.3: [1022:2093] type 00 class 0x040100 conventional PCI endpoint
+[    0.295606] pci 0000:00:0f.3: BAR 0 [io  0x1480-0x14ff]
+[    0.296073] pci 0000:00:0f.4: [1022:2094] type 00 class 0x0c0310 conventional PCI endpoint
+[    0.296130] pci 0000:00:0f.4: BAR 0 [mem 0xfe01a000-0xfe01afff]
+[    0.296195] pci 0000:00:0f.4: PME# supported from D0 D3hot D3cold
+[    0.296694] pci 0000:00:0f.5: [1022:2095] type 00 class 0x0c0320 conventional PCI endpoint
+[    0.296752] pci 0000:00:0f.5: BAR 0 [mem 0xfe01b000-0xfe01bfff]
+[    0.296816] pci 0000:00:0f.5: PME# supported from D0 D3hot D3cold
+[    0.297299] pci_bus 0000:00: busn_res: [bus 00-ff] end is updated to 00
+[    0.298976] PCI: pci_cache_line_size set to 32 bytes
+[    0.299051] e820: register RAM buffer resource [mem 0x0009f000-0x0009ffff]
+[    0.299078] e820: register RAM buffer resource [mem 0x0ec00000-0x0fffffff]
+[    0.299457] pci 0000:00:01.1: vgaarb: setting as boot VGA device
+[    0.299488] pci 0000:00:01.1: vgaarb: bridge control possible
+[    0.299513] pci 0000:00:01.1: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.299556] vgaarb: loaded
+[    0.299889] clocksource: Switched to clocksource tsc-early
+[    0.319043] NET: Registered PF_INET protocol family
+[    0.319598] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.322523] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.322589] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.322645] TCP established hash table entries: 2048 (order: 1, 8192 bytes, linear)
+[    0.322725] TCP bind hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.322813] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.322995] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.323346] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.329917] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.329964] pci_bus 0000:00: resource 5 [mem 0x00000000-0xffffffff]
+[    0.330357] PCI: CLS 32 bytes, default 32
+[    0.332108] Initialise system trusted keyrings
+[    0.332652] workingset: timestamp_bits=30 (anon: 25) max_order=16 bucket_order=0 (anon: 0)
+[    0.333841] NET: Registered PF_ALG protocol family
+[    0.333886] Key type asymmetric registered
+[    0.333975] Asymmetric key parser 'x509' registered
+[    0.334054] Asymmetric key parser 'pkcs8' registered
+[    0.352927] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 250)
+[    0.353425] lxfb 0000:00:01.1: vgaarb: deactivate vga console
+[    0.353872] Console: switching to colour dummy device 80x25
+[    0.354675] lxfb 0000:00:01.1: 16384 KB of video memory at 0xfd000000
+[    0.398271] Console: switching to colour frame buffer device 100x40
+[    0.421337] fb0: Geode LX frame buffer device
+[    0.421980] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.422847] serial8250: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.427201] AMD Geode RNG detected
+[    0.427942] random: crng init done
+[    0.429432] zram: Added device: zram0
+[    0.429996] cs5535-gpio cs5535-gpio: reserved resource region [io  0x1000-0x10ff]
+[    0.430073] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.444130] cs5535-mfgpt cs5535-mfgpt: reserved resource region [io  0x1800-0x183f]
+[    0.444183] cs5535-mfgpt cs5535-mfgpt: 8 MFGPT timers available
+[    0.444603] OLPC XO-1 support registered
+[    0.445278] input: Power Button as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input0
+[    0.445642] input: EBook Switch as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input1
+[    0.446003] input: Lid Switch as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input2
+[    0.455696] olpc-xo1-sci-acpi olpc-xo1-sci-acpi: SCI is mapped to IRQ 3
+[    0.459926] cs5535-mfd 0000:00:0f.0: 4 devices registered.
+[    0.461783] pegasus: Pegasus/Pegasus II USB Ethernet driver
+[    0.461908] usbcore: registered new interface driver pegasus
+[    0.462024] usbcore: registered new interface driver rtl8150
+[    0.462097] usbcore: registered new device driver r8152-cfgselector
+[    0.462209] usbcore: registered new interface driver r8152
+[    0.462436] usbcore: registered new interface driver asix
+[    0.462559] usbcore: registered new interface driver ax88179_178a
+[    0.462677] usbcore: registered new interface driver cdc_ether
+[    0.462813] usbcore: registered new interface driver dm9601
+[    0.462948] usbcore: registered new interface driver smsc95xx
+[    0.463095] usbcore: registered new interface driver net1080
+[    0.463219] usbcore: registered new interface driver cdc_subset
+[    0.463354] usbcore: registered new interface driver zaurus
+[    0.463475] usbcore: registered new interface driver cdc_ncm
+[    0.463596] usbcore: registered new interface driver r8153_ecm
+[    0.463990] ohci-pci 0000:00:0f.4: OHCI PCI host controller
+[    0.464052] ohci-pci 0000:00:0f.4: new USB bus registered, assigned bus number 1
+[    0.464151] ohci-pci 0000:00:0f.4: irq 10, io mem 0xfe01a000
+[    0.551618] hub 1-0:1.0: USB hub found
+[    0.551740] hub 1-0:1.0: 4 ports detected
+[    0.554960] ehci-pci 0000:00:0f.5: EHCI Host Controller
+[    0.555030] ehci-pci 0000:00:0f.5: new USB bus registered, assigned bus number 2
+[    0.555508] usbcore: registered new interface driver usb-storage
+[    0.555975] ehci-pci 0000:00:0f.5: irq 10, io mem 0xfe01b000
+[    0.556142] usbcore: registered new interface driver ch341
+[    0.556212] usbserial: USB Serial support registered for ch341-uart
+[    0.556308] usbcore: registered new interface driver cp210x
+[    0.556372] usbserial: USB Serial support registered for cp210x
+[    0.556467] usbcore: registered new interface driver ftdi_sio
+[    0.556532] usbserial: USB Serial support registered for FTDI USB Serial Device
+[    0.556659] usbcore: registered new interface driver pl2303
+[    0.556725] usbserial: USB Serial support registered for pl2303
+[    0.571655] ehci-pci 0000:00:0f.5: USB 2.0 started, EHCI 1.00
+[    0.573112] hub 2-0:1.0: USB hub found
+[    0.573210] hub 2-0:1.0: 4 ports detected
+[    0.574651] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.574708] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    0.577684] rtc_cmos rtc_cmos: registered as rtc0
+[    0.577766] rtc_cmos rtc_cmos: setting system clock to 2026-12-05T19:37:41 UTC (1796499461)
+[    0.577989] rtc_cmos rtc_cmos: alarms up to one year, y3k, 114 bytes nvram
+[    0.578453] cs5535-smb cs5535-smb: SCx200 device 'CS5535 ACB0' registered
+[    0.584458] Geode LX AES 0000:00:01.2: GEODE AES engine enabled.
+[    0.585048] sdhci-pci 0000:00:0c.1: SDHCI controller found [11ab:4101] (rev 10)
+[    0.585324] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vmmc)
+[    0.586029] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vqmmc)
+[    0.611445] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vqmmc2)
+[    0.612754] cs5535-mfgpt cs5535-mfgpt: registered timer 0
+[    0.612817] cs5535-clockevt: Registering MFGPT timer as a clock event, using IRQ 7
+[    0.613488] usbcore: registered new interface driver usbhid
+[    0.613509] usbhid: USB HID core driver
+[    0.613832] mmc0 bounce up to 128 segments into one, max segment size 65536 bytes
+[    0.633421] snd_cs5535audio 0000:00:0f.3: Failure reading codec reg 0x7e, Last value=0x7e805368
+[    0.633421] snd_cs5535audio 0000:00:0f.3: Failure reading codec reg 0x7e, Last value=0x7e805368
+[    0.655270] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input3
+[    0.655643] mmc0: SDHCI controller on PCI [0000:00:0c.1] using DMA
+[    0.656100] hub 1-0:1.0: USB hub found
+[    0.656202] hub 1-0:1.0: 4 ports detected
+[    0.672797] NET: Registered PF_INET6 protocol family
+[    0.679724] Segment Routing with IPv6
+[    0.679829] In-situ OAM (IOAM) with IPv6
+[    0.679996] NET: Registered PF_PACKET protocol family
+[    0.680288] microcode: AMD CPU family 0x5 not supported
+[    0.726365] sched_clock: Marking stable (604135177, 118230764)->(723545337, -1179396)
+[    0.729282] Loading compiled-in X.509 certificates
+[    0.811307] netconsole: network logging started
+[    0.811486] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    0.844210] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    0.856248] usb 2-1: new high-speed USB device number 2 using ehci-pci
+[    0.870588] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    0.879843] ALSA device list:
+[    0.879862]   #0: CS5535 Audio cs5535audio at 0x1480, irq 5
+[    0.880189] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    0.880843] cfg80211: failed to load regulatory.db
+[    0.932488] mmc0: new high speed SDHC card at address aaaa
+[    0.933828] mmcblk0: mmc0:aaaa SS08G 7.40 GiB
+[    0.937758]  mmcblk0: p1 p2 p3 p4
+[    1.134744] psmouse serio1: hgpk: ID: 67 00 50
+[    1.134786] psmouse serio1: hgpk: OLPC touchpad revision 0x50
+[    1.159175] input: OLPC HGPK ALPS HGPK as /devices/platform/i8042/serio1/input/input5
+[    1.256158] EXT4-fs (mmcblk0p2): mounted filesystem 4002b671-7fc4-48be-912a-57cc3c0cebb9 r/w with ordered data mode. Quota mode: disabled.
+[    1.256275] VFS: Mounted root (ext4 filesystem) on device 179:2.
+[    1.257084] devtmpfs: mounted
+[    1.257167] VFS: Pivoted into new rootfs
+[    1.259063] Freeing unused kernel image (initmem) memory: 448K
+[    1.260030] Write protecting kernel text and read-only data: 8168k
+[    1.260076] Run /sbin/init as init process
+[    1.260093]   with arguments:
+[    1.260106]     /sbin/init
+[    1.260122]   with environment:
+[    1.260135]     HOME=/
+[    1.260150]     TERM=linux
+[    1.260165]     panic_on_oops=1
+[    1.260180]     softlockup_panic=1
+[    1.346911] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x63648f141c, max_idle_ns: 440795215421 ns
+[    1.346981] clocksource: Switched to clocksource tsc
+[    1.410265] EXT4-fs (mmcblk0p2): re-mounted 4002b671-7fc4-48be-912a-57cc3c0cebb9.
+[    1.445277] usb 1-2: new full-speed USB device number 2 using ohci-pci
+[    1.670367] ftdi_sio 1-2:1.0: FTDI USB Serial Device converter detected
+[    1.670581] usb 1-2: Detected FT232R
+[    1.676903] usb 1-2: FTDI USB Serial Device converter now attached to ttyUSB0
+[    1.685680] printk: legacy console [ttyUSB0] enabled
+[    1.699669] FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[    1.764347] EXT4-fs (mmcblk0p4): mounted filesystem 82a37cb4-7c2b-4500-9abb-24793500e638 r/w with ordered data mode. Quota mode: disabled.
+[    2.031242] zram0: detected capacity change from 0 to 229104
+[    2.050210] Adding 114548k swap on /dev/zram0.  Priority:-1 extents:1 across:114548k SS
+[    2.301479] usb 1-3: new full-speed USB device number 3 using ohci-pci
+[    2.547557] pegasus 1-3:1.0: setup Pegasus II specific registers
+[    2.703811] pegasus 1-3:1.0: eth0, ADMtek ADM8513 "Pegasus II" USB Ethernet, 00:10:60:33:29:e6
+[   17.525698] udevd[135]: starting version 3.2.14
+[   17.661573] udevd[135]: starting eudev-3.2.14
+[   18.592015] pegasus 1-3:1.0 enp0s15f4u3: renamed from eth0
+[   18.646848] usbcore: registered new interface driver usb8xxx
+[   19.091105] olpc_dcon: loading out-of-tree module taints kernel.
+[   19.110222] olpc_dcon 0-000d: DCON version 2
+[   19.113494] olpc_dcon 0-000d: ready (XO-1, freeze disabled)
+[   19.456539] usb8xxx: Firmware ready event received
+[   19.457619] usb8xxx 2-1:1.0 (unnamed net_device) (uninitialized): 00:17:c4:0d:43:29, fw 5.110.22p23, cap 0x000003a3
+[   19.462328] usb8xxx 2-1:1.0 wlan0: Marvell WLAN 802.11 adapter
+[   19.466977] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0074 failed: 2
+[   19.467044] usb8xxx 2-1:1.0 wlan0: Firmware does not seem to support PS mode
+[   19.467962] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0043 failed: 1
+[   19.468023] usb8xxx 2-1:1.0 wlan0: HOST_SLEEP_CFG failed 1
+[   19.493593] usb8xxx 2-1:1.0 wlp0s15f5u1: renamed from wlan0
+--- tail -n 200 /var/log/messages
+Dec  5 19:37:42 xo kern.info kernel: [    0.462209] usbcore: registered new interface driver r8152
+Dec  5 19:37:42 xo kern.info kernel: [    0.462436] usbcore: registered new interface driver asix
+Dec  5 19:37:42 xo kern.info kernel: [    0.462559] usbcore: registered new interface driver ax88179_178a
+Dec  5 19:37:42 xo kern.info kernel: [    0.462677] usbcore: registered new interface driver cdc_ether
+Dec  5 19:37:42 xo kern.info kernel: [    0.462813] usbcore: registered new interface driver dm9601
+Dec  5 19:37:42 xo kern.info kernel: [    0.462948] usbcore: registered new interface driver smsc95xx
+Dec  5 19:37:42 xo kern.info kernel: [    0.463095] usbcore: registered new interface driver net1080
+Dec  5 19:37:42 xo kern.info kernel: [    0.463219] usbcore: registered new interface driver cdc_subset
+Dec  5 19:37:42 xo kern.info kernel: [    0.463354] usbcore: registered new interface driver zaurus
+Dec  5 19:37:42 xo kern.info kernel: [    0.463475] usbcore: registered new interface driver cdc_ncm
+Dec  5 19:37:42 xo kern.info kernel: [    0.463596] usbcore: registered new interface driver r8153_ecm
+Dec  5 19:37:42 xo kern.info kernel: [    0.463990] ohci-pci 0000:00:0f.4: OHCI PCI host controller
+Dec  5 19:37:42 xo kern.info kernel: [    0.464052] ohci-pci 0000:00:0f.4: new USB bus registered, assigned bus number 1
+Dec  5 19:37:42 xo kern.info kernel: [    0.464151] ohci-pci 0000:00:0f.4: irq 10, io mem 0xfe01a000
+Dec  5 19:37:42 xo kern.info kernel: [    0.551618] hub 1-0:1.0: USB hub found
+Dec  5 19:37:42 xo kern.info kernel: [    0.551740] hub 1-0:1.0: 4 ports detected
+Dec  5 19:37:42 xo kern.info kernel: [    0.554960] ehci-pci 0000:00:0f.5: EHCI Host Controller
+Dec  5 19:37:42 xo kern.info kernel: [    0.555030] ehci-pci 0000:00:0f.5: new USB bus registered, assigned bus number 2
+Dec  5 19:37:42 xo kern.info kernel: [    0.555508] usbcore: registered new interface driver usb-storage
+Dec  5 19:37:42 xo kern.info kernel: [    0.555975] ehci-pci 0000:00:0f.5: irq 10, io mem 0xfe01b000
+Dec  5 19:37:42 xo kern.info kernel: [    0.556142] usbcore: registered new interface driver ch341
+Dec  5 19:37:42 xo kern.info kernel: [    0.556212] usbserial: USB Serial support registered for ch341-uart
+Dec  5 19:37:42 xo kern.info kernel: [    0.556308] usbcore: registered new interface driver cp210x
+Dec  5 19:37:42 xo kern.info kernel: [    0.556372] usbserial: USB Serial support registered for cp210x
+Dec  5 19:37:42 xo kern.info kernel: [    0.556467] usbcore: registered new interface driver ftdi_sio
+Dec  5 19:37:42 xo kern.info kernel: [    0.556532] usbserial: USB Serial support registered for FTDI USB Serial Device
+Dec  5 19:37:42 xo kern.info kernel: [    0.556659] usbcore: registered new interface driver pl2303
+Dec  5 19:37:42 xo kern.info kernel: [    0.556725] usbserial: USB Serial support registered for pl2303
+Dec  5 19:37:42 xo kern.info kernel: [    0.571655] ehci-pci 0000:00:0f.5: USB 2.0 started, EHCI 1.00
+Dec  5 19:37:42 xo kern.info kernel: [    0.573112] hub 2-0:1.0: USB hub found
+Dec  5 19:37:42 xo kern.info kernel: [    0.573210] hub 2-0:1.0: 4 ports detected
+Dec  5 19:37:42 xo kern.info kernel: [    0.574651] serio: i8042 KBD port at 0x60,0x64 irq 1
+Dec  5 19:37:42 xo kern.info kernel: [    0.574708] serio: i8042 AUX port at 0x60,0x64 irq 12
+Dec  5 19:37:42 xo kern.info kernel: [    0.577684] rtc_cmos rtc_cmos: registered as rtc0
+Dec  5 19:37:42 xo kern.info kernel: [    0.577766] rtc_cmos rtc_cmos: setting system clock to 2026-12-05T19:37:41 UTC (1796499461)
+Dec  5 19:37:42 xo kern.info kernel: [    0.577989] rtc_cmos rtc_cmos: alarms up to one year, y3k, 114 bytes nvram
+Dec  5 19:37:42 xo kern.info kernel: [    0.578453] cs5535-smb cs5535-smb: SCx200 device 'CS5535 ACB0' registered
+Dec  5 19:37:42 xo kern.notice kernel: [    0.584458] Geode LX AES 0000:00:01.2: GEODE AES engine enabled.
+Dec  5 19:37:42 xo kern.info kernel: [    0.585048] sdhci-pci 0000:00:0c.1: SDHCI controller found [11ab:4101] (rev 10)
+Dec  5 19:37:42 xo kern.warn kernel: [    0.585324] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vmmc)
+Dec  5 19:37:42 xo kern.warn kernel: [    0.586029] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vqmmc)
+Dec  5 19:37:42 xo kern.warn kernel: [    0.611445] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vqmmc2)
+Dec  5 19:37:42 xo kern.info kernel: [    0.612754] cs5535-mfgpt cs5535-mfgpt: registered timer 0
+Dec  5 19:37:42 xo kern.info kernel: [    0.612817] cs5535-clockevt: Registering MFGPT timer as a clock event, using IRQ 7
+Dec  5 19:37:42 xo kern.info kernel: [    0.613488] usbcore: registered new interface driver usbhid
+Dec  5 19:37:42 xo kern.info kernel: [    0.613509] usbhid: USB HID core driver
+Dec  5 19:37:42 xo kern.info kernel: [    0.613832] mmc0 bounce up to 128 segments into one, max segment size 65536 bytes
+Dec  5 19:37:42 xo kern.err kernel: [    0.633421] snd_cs5535audio 0000:00:0f.3: Failure reading codec reg 0x7e, Last value=0x7e805368
+Dec  5 19:37:42 xo kern.err kernel: [    0.633421] snd_cs5535audio 0000:00:0f.3: Failure reading codec reg 0x7e, Last value=0x7e805368
+Dec  5 19:37:42 xo kern.info kernel: [    0.655270] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input3
+Dec  5 19:37:42 xo kern.info kernel: [    0.655643] mmc0: SDHCI controller on PCI [0000:00:0c.1] using DMA
+Dec  5 19:37:42 xo kern.info kernel: [    0.656100] hub 1-0:1.0: USB hub found
+Dec  5 19:37:42 xo kern.info kernel: [    0.656202] hub 1-0:1.0: 4 ports detected
+Dec  5 19:37:42 xo kern.info kernel: [    0.672797] NET: Registered PF_INET6 protocol family
+Dec  5 19:37:42 xo kern.info kernel: [    0.679724] Segment Routing with IPv6
+Dec  5 19:37:42 xo kern.info kernel: [    0.679829] In-situ OAM (IOAM) with IPv6
+Dec  5 19:37:42 xo kern.info kernel: [    0.679996] NET: Registered PF_PACKET protocol family
+Dec  5 19:37:42 xo kern.warn kernel: [    0.680288] microcode: AMD CPU family 0x5 not supported
+Dec  5 19:37:42 xo kern.info kernel: [    0.726365] sched_clock: Marking stable (604135177, 118230764)->(723545337, -1179396)
+Dec  5 19:37:42 xo kern.notice kernel: [    0.729282] Loading compiled-in X.509 certificates
+Dec  5 19:37:42 xo kern.info kernel: [    0.811307] netconsole: network logging started
+Dec  5 19:37:42 xo kern.notice kernel: [    0.811486] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+Dec  5 19:37:42 xo kern.notice kernel: [    0.844210] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+Dec  5 19:37:42 xo kern.info kernel: [    0.856248] usb 2-1: new high-speed USB device number 2 using ehci-pci
+Dec  5 19:37:42 xo kern.notice kernel: [    0.870588] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+Dec  5 19:37:42 xo kern.info kernel: [    0.879843] ALSA device list:
+Dec  5 19:37:42 xo kern.info kernel: [    0.879862]   #0: CS5535 Audio cs5535audio at 0x1480, irq 5
+Dec  5 19:37:42 xo kern.warn kernel: [    0.880189] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+Dec  5 19:37:42 xo kern.info kernel: [    0.880843] cfg80211: failed to load regulatory.db
+Dec  5 19:37:42 xo kern.info kernel: [    0.932488] mmc0: new high speed SDHC card at address aaaa
+Dec  5 19:37:42 xo kern.info kernel: [    0.933828] mmcblk0: mmc0:aaaa SS08G 7.40 GiB
+Dec  5 19:37:42 xo kern.info kernel: [    0.937758]  mmcblk0: p1 p2 p3 p4
+Dec  5 19:37:42 xo kern.debug kernel: [    1.134744] psmouse serio1: hgpk: ID: 67 00 50
+Dec  5 19:37:42 xo kern.info kernel: [    1.134786] psmouse serio1: hgpk: OLPC touchpad revision 0x50
+Dec  5 19:37:42 xo kern.info kernel: [    1.159175] input: OLPC HGPK ALPS HGPK as /devices/platform/i8042/serio1/input/input5
+Dec  5 19:37:42 xo kern.info kernel: [    1.256158] EXT4-fs (mmcblk0p2): mounted filesystem 4002b671-7fc4-48be-912a-57cc3c0cebb9 r/w with ordered data mode. Quota mode: disabled.
+Dec  5 19:37:42 xo kern.info kernel: [    1.256275] VFS: Mounted root (ext4 filesystem) on device 179:2.
+Dec  5 19:37:42 xo kern.info kernel: [    1.257084] devtmpfs: mounted
+Dec  5 19:37:42 xo kern.info kernel: [    1.257167] VFS: Pivoted into new rootfs
+Dec  5 19:37:42 xo kern.info kernel: [    1.259063] Freeing unused kernel image (initmem) memory: 448K
+Dec  5 19:37:42 xo kern.info kernel: [    1.260030] Write protecting kernel text and read-only data: 8168k
+Dec  5 19:37:42 xo kern.info kernel: [    1.260076] Run /sbin/init as init process
+Dec  5 19:37:42 xo kern.debug kernel: [    1.260093]   with arguments:
+Dec  5 19:37:42 xo kern.debug kernel: [    1.260106]     /sbin/init
+Dec  5 19:37:42 xo kern.debug kernel: [    1.260122]   with environment:
+Dec  5 19:37:42 xo kern.debug kernel: [    1.260135]     HOME=/
+Dec  5 19:37:42 xo kern.debug kernel: [    1.260150]     TERM=linux
+Dec  5 19:37:42 xo kern.debug kernel: [    1.260165]     panic_on_oops=1
+Dec  5 19:37:42 xo kern.debug kernel: [    1.260180]     softlockup_panic=1
+Dec  5 19:37:42 xo kern.info kernel: [    1.346911] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x63648f141c, max_idle_ns: 440795215421 ns
+Dec  5 19:37:42 xo kern.info kernel: [    1.346981] clocksource: Switched to clocksource tsc
+Dec  5 19:37:42 xo kern.info kernel: [    1.410265] EXT4-fs (mmcblk0p2): re-mounted 4002b671-7fc4-48be-912a-57cc3c0cebb9.
+Dec  5 19:37:42 xo kern.info kernel: [    1.445277] usb 1-2: new full-speed USB device number 2 using ohci-pci
+Dec  5 19:37:42 xo kern.info kernel: [    1.670367] ftdi_sio 1-2:1.0: FTDI USB Serial Device converter detected
+Dec  5 19:37:42 xo kern.info kernel: [    1.670581] usb 1-2: Detected FT232R
+Dec  5 19:37:42 xo kern.info kernel: [    1.676903] usb 1-2: FTDI USB Serial Device converter now attached to ttyUSB0
+Dec  5 19:37:42 xo kern.info kernel: [    1.685680] printk: legacy console [ttyUSB0] enabled
+Dec  5 19:37:42 xo kern.warn kernel: [    1.699669] FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+Dec  5 19:37:42 xo kern.info kernel: [    1.764347] EXT4-fs (mmcblk0p4): mounted filesystem 82a37cb4-7c2b-4500-9abb-24793500e638 r/w with ordered data mode. Quota mode: disabled.
+Dec  5 19:37:42 xo kern.info kernel: [    2.031242] zram0: detected capacity change from 0 to 229104
+Dec  5 19:37:42 xo kern.info kernel: [    2.050210] Adding 114548k swap on /dev/zram0.  Priority:-1 extents:1 across:114548k SS
+Dec  5 19:37:43 xo kern.info kernel: [    2.301479] usb 1-3: new full-speed USB device number 3 using ohci-pci
+Dec  5 19:37:43 xo kern.info kernel: [    2.547557] pegasus 1-3:1.0: setup Pegasus II specific registers
+Dec  5 19:37:43 xo kern.info kernel: [    2.703811] pegasus 1-3:1.0: eth0, ADMtek ADM8513 "Pegasus II" USB Ethernet, 00:10:60:33:29:e6
+Dec  5 19:37:58 xo daemon.info kernel: [   17.525698] udevd[135]: starting version 3.2.14
+Dec  5 19:37:58 xo daemon.info kernel: [   17.661573] udevd[135]: starting eudev-3.2.14
+Dec  5 19:37:59 xo kern.info kernel: [   18.592015] pegasus 1-3:1.0 enp0s15f4u3: renamed from eth0
+Dec  5 19:37:59 xo kern.info kernel: [   18.646848] usbcore: registered new interface driver usb8xxx
+Dec  5 19:38:00 xo kern.warn kernel: [   19.091105] olpc_dcon: loading out-of-tree module taints kernel.
+Dec  5 19:38:00 xo kern.info kernel: [   19.110222] olpc_dcon 0-000d: DCON version 2
+Dec  5 19:38:00 xo kern.info kernel: [   19.113494] olpc_dcon 0-000d: ready (XO-1, freeze disabled)
+Dec  5 19:38:00 xo kern.info kernel: [   19.456539] usb8xxx: Firmware ready event received
+Dec  5 19:38:00 xo kern.info kernel: [   19.457619] usb8xxx 2-1:1.0 (unnamed net_device) (uninitialized): 00:17:c4:0d:43:29, fw 5.110.22p23, cap 0x000003a3
+Dec  5 19:38:00 xo kern.info kernel: [   19.462328] usb8xxx 2-1:1.0 wlan0: Marvell WLAN 802.11 adapter
+Dec  5 19:38:00 xo kern.info kernel: [   19.466977] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0074 failed: 2
+Dec  5 19:38:00 xo kern.info kernel: [   19.467044] usb8xxx 2-1:1.0 wlan0: Firmware does not seem to support PS mode
+Dec  5 19:38:00 xo kern.info kernel: [   19.467962] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0043 failed: 1
+Dec  5 19:38:00 xo kern.info kernel: [   19.468023] usb8xxx 2-1:1.0 wlan0: HOST_SLEEP_CFG failed 1
+Dec  5 19:38:00 xo kern.info kernel: [   19.493593] usb8xxx 2-1:1.0 wlp0s15f5u1: renamed from wlan0
+Dec  5 19:38:03 xo daemon.info NetworkManager[187]: <info>  [1796499483.7571] NetworkManager (version 1.52.1) is starting... (boot:dc73c752-268e-48b6-8b20-18a14b15a7fb)
+Dec  5 19:38:03 xo daemon.info NetworkManager[187]: <info>  [1796499483.7573] Read config: /etc/NetworkManager/NetworkManager.conf, /etc/NetworkManager/conf.d/10-olpc.conf
+Dec  5 19:38:03 xo daemon.info chronyd[193]: chronyd version 4.8 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP -SCFILTER -SIGND -NTS -SECHASH +IPV6 -DEBUG)
+Dec  5 19:38:03 xo daemon.info chronyd[193]: Frequency -113.430 +/- 0.281 ppm read from /var/lib/chrony/drift
+Dec  5 19:38:03 xo daemon.info NetworkManager[187]: <info>  [1796499483.9189] manager[0xb77df018]: monitoring kernel firmware directory '/lib/firmware'.
+Dec  5 19:38:03 xo daemon.info NetworkManager[187]: <info>  [1796499483.9784] hostname: hostname: couldn't get property from hostnamed
+Dec  5 19:38:03 xo daemon.info NetworkManager[187]: <info>  [1796499483.9844] hostname: static hostname changed from (none) to "xo"
+Dec  5 19:38:03 xo daemon.info NetworkManager[187]: <info>  [1796499483.9988] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+Dec  5 19:38:03 xo cron.info crond[206]: crond (busybox 1.37.0) started, log level 8
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.0244] rfkill0: found Wi-Fi radio killswitch (at /sys/devices/virtual/ieee80211/phy0/rfkill0) (driver (unknown))
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.0310] manager[0xb77df018]: rfkill: Wi-Fi hardware radio set enabled
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.0323] manager[0xb77df018]: rfkill: WWAN hardware radio set enabled
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.1107] Loaded device plugin: NMWifiFactory (/usr/lib/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.1211] Loaded device plugin: NMAtmManager (/usr/lib/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.1246] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.1281] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+Dec  5 19:38:04 xo authpriv.info dropbear[211]: Running in background
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.1312] manager: Networking is enabled by state file
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.1427] settings: Loaded settings plugin: keyfile (internal)
+Dec  5 19:38:04 xo daemon.info dbus-daemon[168]: [system] Activating service name='org.freedesktop.nm_dispatcher' requested by ':1.0' (uid=0 pid=187 comm="/usr/sbin/NetworkManager --pid-file=/var/run/Netwo") (using servicehelper)
+Dec  5 19:38:04 xo daemon.info : starting pid 214, tty '/dev/tty2': '/sbin/getty -L  tty2 0 vt100 '
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.2230] dhcp: init: Using DHCP client 'internal'
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.2373] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.3352] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info dbus-daemon[168]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.3670] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.3975] device (lo): Activation: starting connection 'lo' (a9838949-bd85-4973-a81c-4edc5a57b8f7)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.4143] manager: (enp0s15f4u3): new Ethernet device (/org/freedesktop/NetworkManager/Devices/2)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.4475] settings: (enp0s15f4u3): created default wired connection 'Wired connection 1'
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.4507] device (enp0s15f4u3): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.5765] manager: (wlp0s15f5u1): new 802.11 Wi-Fi device (/org/freedesktop/NetworkManager/Devices/3)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.5888] device (wlp0s15f5u1): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info dbus-daemon[168]: [system] Activating service name='fi.w1.wpa_supplicant1' requested by ':1.0' (uid=0 pid=187 comm="/usr/sbin/NetworkManager --pid-file=/var/run/Netwo") (using servicehelper)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.6501] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.6693] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.6871] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.6952] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.7090] device (enp0s15f4u3): carrier: link connected
+Dec  5 19:38:04 xo daemon.info dbus-daemon[168]: [system] Successfully activated service 'fi.w1.wpa_supplicant1'
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.7673] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.7991] device (enp0s15f4u3): state change: unavailable -> disconnected (reason 'carrier-changed', managed-type: 'full')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.8127] policy: auto-activating connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.8248] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.8379] device (enp0s15f4u3): Activation: starting connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.8396] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.8542] device (lo): Activation: successful, device activated.
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.8914] device (enp0s15f4u3): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.9172] manager: NetworkManager state is now CONNECTING
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.9234] device (enp0s15f4u3): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.9747] device (enp0s15f4u3): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.9948] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:38:05 xo daemon.info NetworkManager[187]: <info>  [1796499485.0343] device (wlp0s15f5u1): supplicant interface state: internal-starting -> disconnected
+Dec  5 19:38:05 xo daemon.info NetworkManager[187]: <info>  [1796499485.0423] device (wlp0s15f5u1): state change: unavailable -> disconnected (reason 'supplicant-available', managed-type: 'full')
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.0451] device (enp0s15f4u3): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.0539] manager: NetworkManager state is now DISCONNECTED
+Dec  5 19:38:50 xo daemon.warn NetworkManager[187]: <warn>  [1796499530.0588] device (enp0s15f4u3): Activation: failed for connection 'Wired connection 1'
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.0652] device (enp0s15f4u3): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.0688] dhcp4 (enp0s15f4u3): canceled DHCP transaction
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.0693] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.0695] dhcp4 (enp0s15f4u3): state changed no lease
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.1003] policy: auto-activating connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.1094] device (enp0s15f4u3): Activation: starting connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.1108] device (enp0s15f4u3): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.1151] manager: NetworkManager state is now CONNECTING
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.1245] device (enp0s15f4u3): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.1527] device (enp0s15f4u3): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.1606] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.0474] device (enp0s15f4u3): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.0516] manager: NetworkManager state is now DISCONNECTED
+Dec  5 19:39:35 xo daemon.warn NetworkManager[187]: <warn>  [1796499575.0624] device (enp0s15f4u3): Activation: failed for connection 'Wired connection 1'
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.0682] device (enp0s15f4u3): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.0704] dhcp4 (enp0s15f4u3): canceled DHCP transaction
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.0710] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.0712] dhcp4 (enp0s15f4u3): state changed no lease
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.0974] policy: auto-activating connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.1088] device (enp0s15f4u3): Activation: starting connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.1101] device (enp0s15f4u3): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.1209] manager: NetworkManager state is now CONNECTING
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.1265] device (enp0s15f4u3): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.1547] device (enp0s15f4u3): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.1620] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+=== trial k73, not confirmed in 900s, rebooting: Sat Dec  5 19:52:58 UTC 2026
+Linux xo 7.3.4-olpcmodern-k73 #2 PREEMPT Sat Dec  5 11:33:04 PST 2026 i586 GNU/Linux
+console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6 xo.alt=1 panic=10 panic_on_oops=1 softlockup_panic=1
+--- ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: enp0s15f4u3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UNKNOWN qlen 1000
+    link/ether 00:10:60:33:29:e6 brd ff:ff:ff:ff:ff:ff
+3: wlp0s15f5u1: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc pfifo_fast state DOWN qlen 1000
+    link/ether 00:17:c4:0d:43:29 brd ff:ff:ff:ff:ff:ff
+--- ip route
+--- cat /etc/resolv.conf
+cat: can't open '/etc/resolv.conf': No such file or directory
+--- lsmod
+Module                  Size  Used by    Tainted: G  
+olpc_dcon              12288  0 
+usb8xxx                12288  0 
+libertas               45056  1 usb8xxx
+--- ps
+PID   USER     COMMAND
+    1 root     init
+    2 root     [kthreadd]
+    3 root     [pool_workqueue_]
+    4 root     [kworker/R-slub_]
+    5 root     [kworker/R-netns]
+    6 root     [kworker/0:0-eve]
+    9 root     [kworker/u4:0-pm]
+   10 root     [kworker/R-mm_pe]
+   11 root     [ksoftirqd/0]
+   12 root     [kdevtmpfs]
+   13 root     [kworker/R-inet_]
+   14 root     [pr/ttyS0]
+   15 root     [oom_reaper]
+   16 root     [kworker/R-write]
+   17 root     [kworker/R-bio_c]
+   18 root     [kworker/R-kbloc]
+   19 root     [kworker/R-cfg80]
+   20 root     [kswapd0]
+   21 root     [kworker/u4:1-ev]
+   22 root     [hwrng]
+   23 root     [kworker/u5:0]
+   24 root     [kworker/u4:2-ev]
+   26 root     [kworker/0:3-eve]
+   29 root     [kworker/R-sdhci]
+   30 root     [irq/11-mmc0]
+   31 root     [kworker/R-mld]
+   32 root     [kworker/R-ipv6_]
+   37 root     [kworker/R-mmc_c]
+   38 root     [kworker/0:1H-kb]
+   39 root     [jbd2/mmcblk0p2-]
+   40 root     [kworker/R-ext4-]
+   46 root     [jbd2/mmcblk0p4-]
+   47 root     [kworker/R-ext4-]
+   61 root     /sbin/syslogd -n
+   65 root     /sbin/klogd -n
+  129 root     {xo-kernel} /bin/sh /usr/sbin/xo-kernel guard
+  135 root     /sbin/udevd
+  137 root     [kworker/0:2H-mm]
+  155 root     [lbs_main]
+  156 root     [kworker/R-lbs_w]
+  168 dbus     /usr/bin/dbus-daemon --system --syslog
+  187 root     /usr/sbin/NetworkManager --pid-file=/var/run/NetworkManager.pid
+  193 chrony   /usr/sbin/chronyd
+  206 root     /usr/sbin/crond -f
+  211 root     /usr/sbin/dropbear -R
+  214 root     /sbin/getty -L tty2 0 vt100
+  226 root     /usr/sbin/wpa_supplicant -u
+  279 root     [kworker/0:1-eve]
+  287 root     ps
+--- dmesg
+[    0.000000] unchecked MSR access error: RDMSR from 0x8b at rIP: 0xc18e5c7e (microcode_loader_disabled+0x32/0x50)
+[    0.000000] Call Trace:
+[    0.000000]  <IRQ>
+[    0.000000]  ? snd_ac97_ad1888_downmix_put+0x38/0x70
+[    0.000000]  ? x86_verw_sel+0x20/0x20
+[    0.000000]  ? intel_pmu_drain_pebs_core+0x2b0/0x310
+[    0.000000]  ? buffer_size_add+0x48/0x60
+[    0.000000]  ? freeary+0x330/0x42c
+[    0.000000]  ? 0xc1000000
+[    0.000000]  ? task_will_free_mem+0xac/0x138
+[    0.000000]  ? ext4_mb_discard_group_preallocations+0x33c/0x364
+[    0.000000]  </IRQ>
+[    0.000000] Linux version 7.3.4-olpcmodern-k73 (skorpin@agent) (i586-buildroot-linux-musl-gcc.br_real (Buildroot 2026.02.3-dirty) 14.3.0, GNU ld (GNU Binutils) 2.44) #2 PREEMPT Sat Dec  5 11:33:04 PST 2026
+[    0.000000] OFW detected in memory, cif @ 0xff83ae68 (reserving top 8MB)
+[    0.000000] Reserving virtual address space above 0xff800000 (rounded to 0xff800000)
+[    0.000000] x86 CPU feature dependency check failure: CPU0 has 'cmov' enabled but 'fxsr' disabled. Kernel might be fine, but no guarantees.
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e801: [mem 0x0000000000000000-0x000000000009efff]  System RAM
+[    0.000000] BIOS-e801: [gap 0x000000000009f000-0x00000000000fffff]
+[    0.000000] BIOS-e801: [mem 0x0000000000100000-0x000000000ebfffff]  System RAM
+[    0.000000] Notice: NX (Execute Disable) protection missing in CPU!
+[    0.000000] DMI: Legacy DMI 2.1 present.
+[    0.000000] DMI: OLPC XO/XO, BIOS OLPC Ver 1.00.01 06/11/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] tsc: Fast TSC calibration using PIT
+[    0.000000] tsc: Detected 430.961 MHz processor
+[    0.000047] e820: update [mem 0x00000000-0x00000fff] System RAM ==> device reserved
+[    0.000085] e820: remove [mem 0x000a0000-0x000fffff] System RAM
+[    0.000120] last_pfn = 0xec00 max_arch_pfn = 0x100000
+[    0.000139] MTRRs disabled (not available)
+[    0.000150] x86/PAT: PAT not supported by the CPU.
+[    0.000163] x86/PAT: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+[    0.000265] initial memory mapped: [mem 0x00000000-0x01bfffff]
+[    0.000598] 236MB LOWMEM available.
+[    0.000609]   mapped low ram: 0 - 0ec00000
+[    0.000620]   low ram: 0 - 0ec00000
+[    0.108818] PROM DT: Built device tree with 69632 bytes of memory.
+[    0.108890] [gap 0x0ec00000-0xffffffff] available for PCI devices
+[    0.109068] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.109100] Zone ranges:
+[    0.109106]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.109130]   Normal   [mem 0x0000000001000000-0x000000000ebfffff]
+[    0.109153] Movable zone start for each node
+[    0.109161] Early memory node ranges
+[    0.109168]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.109186]   node   0: [mem 0x0000000000100000-0x000000000ebfffff]
+[    0.109207] Initmem setup node 0 [mem 0x0000000000001000-0x000000000ebfffff]
+[    0.109271] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.109850] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.117879] pcpu-alloc: s0 r0 d32768 u32768 alloc=1*32768
+[    0.117908] pcpu-alloc: [0] 0 
+[    0.117986] Kernel command line: console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6 xo.alt=1 panic=10 panic_on_oops=1 softlockup_panic=1
+[    0.118507] Unknown kernel command line parameters "panic_on_oops=1 softlockup_panic=1", will be passed to user space.
+[    0.118579] printk: log buffer data + meta data: 131072 + 491520 = 622592 bytes
+[    0.118925] Dentry cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.119114] Inode-cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.119156] Built 1 zonelists, mobility grouping on.  Total pages: 60318
+[    0.119175] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.130523] Checking if this processor honours the WP bit even in supervisor mode...Ok.
+[    0.131122] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.131697] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.132422] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.132831] Console: colour EGA 80x25
+[    0.132857] printk: legacy console [tty0] enabled
+[    0.134153] printk: console [ttyS0] enabled
+[    0.254605] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x63648f141c, max_idle_ns: 440795215421 ns
+[    0.254650] Calibrating delay loop (skipped), value calculated using timer frequency.. 861.92 BogoMIPS (lpj=1723844)
+[    0.254751] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.254780] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.254815] CPU: Geode(TM) Integrated Processor by AMD PCS (family: 0x5, model: 0xa, stepping: 0x2)
+[    0.254885] mitigations: Enabled attack vectors: SMT mitigations: off
+[    0.254932] Speculative Store Bypass: Vulnerable
+[    0.254957] Spectre V2 : Vulnerable
+[    0.254981] Spectre V1 : Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+[    0.255022] x86/fpu: x87 FPU will use FSAVE
+[    0.259790] pid_max: default: 32768 minimum: 301
+[    0.260181] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.260232] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.260807] VFS: Finished mounting rootfs on nullfs
+[    0.262945] Performance Events: no PMU driver, software events only.
+[    0.263174] signal: max sigframe size: 928
+[    0.263701] Memory: 227920K/241272K available (6279K kernel code, 797K rwdata, 1888K rodata, 448K init, 244K bss, 12616K reserved, 0K cma-reserved)
+[    0.264389] devtmpfs: initialized
+[    0.271974] posixtimers hash table entries: 512 (order: 0, 2048 bytes, linear)
+[    0.272048] futex hash table entries: 256 (3072 bytes on 1 NUMA nodes, total 3 KiB, linear).
+[    0.274815] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.275120] OLPC board revision C2
+[    0.277084] clocksource: pit: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1601818034827 ns
+[    0.277389] olpc-xo1-rtc: Initializing OLPC XO-1 RTC
+[    0.279430] PCI: Using configuration type OLPC XO-1
+[    0.282439] SCSI subsystem initialized
+[    0.286870] usbcore: registered new interface driver usbfs
+[    0.286971] usbcore: registered new interface driver hub
+[    0.287054] usbcore: registered new device driver usb
+[    0.287265] pps_core: LinuxPPS API ver. 1 registered
+[    0.287285] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.287336] PTP clock support registered
+[    0.287820] Advanced Linux Sound Architecture Driver Initialized.
+[    0.290086] PCI: Probing PCI hardware
+[    0.290110] PCI: root bus 00: using default resources
+[    0.290131] PCI: Probing PCI hardware (bus 00)
+[    0.290822] PCI host bridge to bus 0000:00
+[    0.290850] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.290887] pci_bus 0000:00: root bus resource [mem 0x00000000-0xffffffff]
+[    0.290922] pci_bus 0000:00: No busn resource found for root bus, will use [bus 00-ff]
+[    0.291014] pci 0000:00:01.0: [1022:0028] type 00 class 0x060000 conventional PCI endpoint
+[    0.291516] pci 0000:00:01.1: [1022:2081] type 00 class 0x030000 conventional PCI endpoint
+[    0.291576] pci 0000:00:01.1: BAR 0 [mem 0xfd000000-0xfdffffff]
+[    0.291613] pci 0000:00:01.1: BAR 1 [mem 0xfe000000-0xfe003fff]
+[    0.291648] pci 0000:00:01.1: BAR 2 [mem 0xfe004000-0xfe007fff]
+[    0.291683] pci 0000:00:01.1: BAR 3 [mem 0xfe008000-0xfe00bfff]
+[    0.291717] pci 0000:00:01.1: BAR 4 [mem 0xfe00c000-0xfe00ffff]
+[    0.291773] pci 0000:00:01.1: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.292251] pci 0000:00:01.2: [1022:2082] type 00 class 0x101000 conventional PCI endpoint
+[    0.292309] pci 0000:00:01.2: BAR 0 [mem 0xfe010000-0xfe013fff]
+[    0.292774] pci 0000:00:0c.0: [11ab:4100] type 00 class 0x050101 conventional PCI endpoint
+[    0.292857] pci 0000:00:0c.0: BAR 0 [mem 0xfe020000-0xfe023fff]
+[    0.293350] pci 0000:00:0c.1: [11ab:4101] type 00 class 0x080501 conventional PCI endpoint
+[    0.293432] pci 0000:00:0c.1: BAR 0 [mem 0xfe024000-0xfe027fff]
+[    0.293525] pci 0000:00:0c.1: supports D1
+[    0.293552] pci 0000:00:0c.1: PME# supported from D0 D3hot
+[    0.294062] pci 0000:00:0c.2: [11ab:4102] type 00 class 0x040001 conventional PCI endpoint
+[    0.294143] pci 0000:00:0c.2: BAR 0 [mem 0xfe028000-0xfe02bfff]
+[    0.294811] pci 0000:00:0f.0: [1022:2090] type 00 class 0x060100 conventional PCI endpoint
+[    0.294871] pci 0000:00:0f.0: BAR 0 [io  0x18b0-0x18b7]
+[    0.294906] pci 0000:00:0f.0: BAR 1 [io  0x1000-0x10ff]
+[    0.294939] pci 0000:00:0f.0: BAR 2 [io  0x1800-0x183f]
+[    0.294971] pci 0000:00:0f.0: BAR 3 [io  0x1880-0x189f]
+[    0.295004] pci 0000:00:0f.0: BAR 4 [io  0x1400-0x147f]
+[    0.295037] pci 0000:00:0f.0: BAR 5 [io  0x1840-0x187f]
+[    0.295547] pci 0000:00:0f.3: [1022:2093] type 00 class 0x040100 conventional PCI endpoint
+[    0.295606] pci 0000:00:0f.3: BAR 0 [io  0x1480-0x14ff]
+[    0.296073] pci 0000:00:0f.4: [1022:2094] type 00 class 0x0c0310 conventional PCI endpoint
+[    0.296130] pci 0000:00:0f.4: BAR 0 [mem 0xfe01a000-0xfe01afff]
+[    0.296195] pci 0000:00:0f.4: PME# supported from D0 D3hot D3cold
+[    0.296694] pci 0000:00:0f.5: [1022:2095] type 00 class 0x0c0320 conventional PCI endpoint
+[    0.296752] pci 0000:00:0f.5: BAR 0 [mem 0xfe01b000-0xfe01bfff]
+[    0.296816] pci 0000:00:0f.5: PME# supported from D0 D3hot D3cold
+[    0.297299] pci_bus 0000:00: busn_res: [bus 00-ff] end is updated to 00
+[    0.298976] PCI: pci_cache_line_size set to 32 bytes
+[    0.299051] e820: register RAM buffer resource [mem 0x0009f000-0x0009ffff]
+[    0.299078] e820: register RAM buffer resource [mem 0x0ec00000-0x0fffffff]
+[    0.299457] pci 0000:00:01.1: vgaarb: setting as boot VGA device
+[    0.299488] pci 0000:00:01.1: vgaarb: bridge control possible
+[    0.299513] pci 0000:00:01.1: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.299556] vgaarb: loaded
+[    0.299889] clocksource: Switched to clocksource tsc-early
+[    0.319043] NET: Registered PF_INET protocol family
+[    0.319598] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.322523] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.322589] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.322645] TCP established hash table entries: 2048 (order: 1, 8192 bytes, linear)
+[    0.322725] TCP bind hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.322813] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.322995] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.323346] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.329917] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.329964] pci_bus 0000:00: resource 5 [mem 0x00000000-0xffffffff]
+[    0.330357] PCI: CLS 32 bytes, default 32
+[    0.332108] Initialise system trusted keyrings
+[    0.332652] workingset: timestamp_bits=30 (anon: 25) max_order=16 bucket_order=0 (anon: 0)
+[    0.333841] NET: Registered PF_ALG protocol family
+[    0.333886] Key type asymmetric registered
+[    0.333975] Asymmetric key parser 'x509' registered
+[    0.334054] Asymmetric key parser 'pkcs8' registered
+[    0.352927] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 250)
+[    0.353425] lxfb 0000:00:01.1: vgaarb: deactivate vga console
+[    0.353872] Console: switching to colour dummy device 80x25
+[    0.354675] lxfb 0000:00:01.1: 16384 KB of video memory at 0xfd000000
+[    0.398271] Console: switching to colour frame buffer device 100x40
+[    0.421337] fb0: Geode LX frame buffer device
+[    0.421980] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.422847] serial8250: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.427201] AMD Geode RNG detected
+[    0.427942] random: crng init done
+[    0.429432] zram: Added device: zram0
+[    0.429996] cs5535-gpio cs5535-gpio: reserved resource region [io  0x1000-0x10ff]
+[    0.430073] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.444130] cs5535-mfgpt cs5535-mfgpt: reserved resource region [io  0x1800-0x183f]
+[    0.444183] cs5535-mfgpt cs5535-mfgpt: 8 MFGPT timers available
+[    0.444603] OLPC XO-1 support registered
+[    0.445278] input: Power Button as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input0
+[    0.445642] input: EBook Switch as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input1
+[    0.446003] input: Lid Switch as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input2
+[    0.455696] olpc-xo1-sci-acpi olpc-xo1-sci-acpi: SCI is mapped to IRQ 3
+[    0.459926] cs5535-mfd 0000:00:0f.0: 4 devices registered.
+[    0.461783] pegasus: Pegasus/Pegasus II USB Ethernet driver
+[    0.461908] usbcore: registered new interface driver pegasus
+[    0.462024] usbcore: registered new interface driver rtl8150
+[    0.462097] usbcore: registered new device driver r8152-cfgselector
+[    0.462209] usbcore: registered new interface driver r8152
+[    0.462436] usbcore: registered new interface driver asix
+[    0.462559] usbcore: registered new interface driver ax88179_178a
+[    0.462677] usbcore: registered new interface driver cdc_ether
+[    0.462813] usbcore: registered new interface driver dm9601
+[    0.462948] usbcore: registered new interface driver smsc95xx
+[    0.463095] usbcore: registered new interface driver net1080
+[    0.463219] usbcore: registered new interface driver cdc_subset
+[    0.463354] usbcore: registered new interface driver zaurus
+[    0.463475] usbcore: registered new interface driver cdc_ncm
+[    0.463596] usbcore: registered new interface driver r8153_ecm
+[    0.463990] ohci-pci 0000:00:0f.4: OHCI PCI host controller
+[    0.464052] ohci-pci 0000:00:0f.4: new USB bus registered, assigned bus number 1
+[    0.464151] ohci-pci 0000:00:0f.4: irq 10, io mem 0xfe01a000
+[    0.551618] hub 1-0:1.0: USB hub found
+[    0.551740] hub 1-0:1.0: 4 ports detected
+[    0.554960] ehci-pci 0000:00:0f.5: EHCI Host Controller
+[    0.555030] ehci-pci 0000:00:0f.5: new USB bus registered, assigned bus number 2
+[    0.555508] usbcore: registered new interface driver usb-storage
+[    0.555975] ehci-pci 0000:00:0f.5: irq 10, io mem 0xfe01b000
+[    0.556142] usbcore: registered new interface driver ch341
+[    0.556212] usbserial: USB Serial support registered for ch341-uart
+[    0.556308] usbcore: registered new interface driver cp210x
+[    0.556372] usbserial: USB Serial support registered for cp210x
+[    0.556467] usbcore: registered new interface driver ftdi_sio
+[    0.556532] usbserial: USB Serial support registered for FTDI USB Serial Device
+[    0.556659] usbcore: registered new interface driver pl2303
+[    0.556725] usbserial: USB Serial support registered for pl2303
+[    0.571655] ehci-pci 0000:00:0f.5: USB 2.0 started, EHCI 1.00
+[    0.573112] hub 2-0:1.0: USB hub found
+[    0.573210] hub 2-0:1.0: 4 ports detected
+[    0.574651] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.574708] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    0.577684] rtc_cmos rtc_cmos: registered as rtc0
+[    0.577766] rtc_cmos rtc_cmos: setting system clock to 2026-12-05T19:37:41 UTC (1796499461)
+[    0.577989] rtc_cmos rtc_cmos: alarms up to one year, y3k, 114 bytes nvram
+[    0.578453] cs5535-smb cs5535-smb: SCx200 device 'CS5535 ACB0' registered
+[    0.584458] Geode LX AES 0000:00:01.2: GEODE AES engine enabled.
+[    0.585048] sdhci-pci 0000:00:0c.1: SDHCI controller found [11ab:4101] (rev 10)
+[    0.585324] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vmmc)
+[    0.586029] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vqmmc)
+[    0.611445] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vqmmc2)
+[    0.612754] cs5535-mfgpt cs5535-mfgpt: registered timer 0
+[    0.612817] cs5535-clockevt: Registering MFGPT timer as a clock event, using IRQ 7
+[    0.613488] usbcore: registered new interface driver usbhid
+[    0.613509] usbhid: USB HID core driver
+[    0.613832] mmc0 bounce up to 128 segments into one, max segment size 65536 bytes
+[    0.633421] snd_cs5535audio 0000:00:0f.3: Failure reading codec reg 0x7e, Last value=0x7e805368
+[    0.633421] snd_cs5535audio 0000:00:0f.3: Failure reading codec reg 0x7e, Last value=0x7e805368
+[    0.655270] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input3
+[    0.655643] mmc0: SDHCI controller on PCI [0000:00:0c.1] using DMA
+[    0.656100] hub 1-0:1.0: USB hub found
+[    0.656202] hub 1-0:1.0: 4 ports detected
+[    0.672797] NET: Registered PF_INET6 protocol family
+[    0.679724] Segment Routing with IPv6
+[    0.679829] In-situ OAM (IOAM) with IPv6
+[    0.679996] NET: Registered PF_PACKET protocol family
+[    0.680288] microcode: AMD CPU family 0x5 not supported
+[    0.726365] sched_clock: Marking stable (604135177, 118230764)->(723545337, -1179396)
+[    0.729282] Loading compiled-in X.509 certificates
+[    0.811307] netconsole: network logging started
+[    0.811486] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    0.844210] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    0.856248] usb 2-1: new high-speed USB device number 2 using ehci-pci
+[    0.870588] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    0.879843] ALSA device list:
+[    0.879862]   #0: CS5535 Audio cs5535audio at 0x1480, irq 5
+[    0.880189] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    0.880843] cfg80211: failed to load regulatory.db
+[    0.932488] mmc0: new high speed SDHC card at address aaaa
+[    0.933828] mmcblk0: mmc0:aaaa SS08G 7.40 GiB
+[    0.937758]  mmcblk0: p1 p2 p3 p4
+[    1.134744] psmouse serio1: hgpk: ID: 67 00 50
+[    1.134786] psmouse serio1: hgpk: OLPC touchpad revision 0x50
+[    1.159175] input: OLPC HGPK ALPS HGPK as /devices/platform/i8042/serio1/input/input5
+[    1.256158] EXT4-fs (mmcblk0p2): mounted filesystem 4002b671-7fc4-48be-912a-57cc3c0cebb9 r/w with ordered data mode. Quota mode: disabled.
+[    1.256275] VFS: Mounted root (ext4 filesystem) on device 179:2.
+[    1.257084] devtmpfs: mounted
+[    1.257167] VFS: Pivoted into new rootfs
+[    1.259063] Freeing unused kernel image (initmem) memory: 448K
+[    1.260030] Write protecting kernel text and read-only data: 8168k
+[    1.260076] Run /sbin/init as init process
+[    1.260093]   with arguments:
+[    1.260106]     /sbin/init
+[    1.260122]   with environment:
+[    1.260135]     HOME=/
+[    1.260150]     TERM=linux
+[    1.260165]     panic_on_oops=1
+[    1.260180]     softlockup_panic=1
+[    1.346911] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x63648f141c, max_idle_ns: 440795215421 ns
+[    1.346981] clocksource: Switched to clocksource tsc
+[    1.410265] EXT4-fs (mmcblk0p2): re-mounted 4002b671-7fc4-48be-912a-57cc3c0cebb9.
+[    1.445277] usb 1-2: new full-speed USB device number 2 using ohci-pci
+[    1.670367] ftdi_sio 1-2:1.0: FTDI USB Serial Device converter detected
+[    1.670581] usb 1-2: Detected FT232R
+[    1.676903] usb 1-2: FTDI USB Serial Device converter now attached to ttyUSB0
+[    1.685680] printk: legacy console [ttyUSB0] enabled
+[    1.699669] FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[    1.764347] EXT4-fs (mmcblk0p4): mounted filesystem 82a37cb4-7c2b-4500-9abb-24793500e638 r/w with ordered data mode. Quota mode: disabled.
+[    2.031242] zram0: detected capacity change from 0 to 229104
+[    2.050210] Adding 114548k swap on /dev/zram0.  Priority:-1 extents:1 across:114548k SS
+[    2.301479] usb 1-3: new full-speed USB device number 3 using ohci-pci
+[    2.547557] pegasus 1-3:1.0: setup Pegasus II specific registers
+[    2.703811] pegasus 1-3:1.0: eth0, ADMtek ADM8513 "Pegasus II" USB Ethernet, 00:10:60:33:29:e6
+[   17.525698] udevd[135]: starting version 3.2.14
+[   17.661573] udevd[135]: starting eudev-3.2.14
+[   18.592015] pegasus 1-3:1.0 enp0s15f4u3: renamed from eth0
+[   18.646848] usbcore: registered new interface driver usb8xxx
+[   19.091105] olpc_dcon: loading out-of-tree module taints kernel.
+[   19.110222] olpc_dcon 0-000d: DCON version 2
+[   19.113494] olpc_dcon 0-000d: ready (XO-1, freeze disabled)
+[   19.456539] usb8xxx: Firmware ready event received
+[   19.457619] usb8xxx 2-1:1.0 (unnamed net_device) (uninitialized): 00:17:c4:0d:43:29, fw 5.110.22p23, cap 0x000003a3
+[   19.462328] usb8xxx 2-1:1.0 wlan0: Marvell WLAN 802.11 adapter
+[   19.466977] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0074 failed: 2
+[   19.467044] usb8xxx 2-1:1.0 wlan0: Firmware does not seem to support PS mode
+[   19.467962] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0043 failed: 1
+[   19.468023] usb8xxx 2-1:1.0 wlan0: HOST_SLEEP_CFG failed 1
+[   19.493593] usb8xxx 2-1:1.0 wlp0s15f5u1: renamed from wlan0
+--- tail -n 200 /var/log/messages
+Dec  5 19:37:42 xo kern.info kernel: [    1.257167] VFS: Pivoted into new rootfs
+Dec  5 19:37:42 xo kern.info kernel: [    1.259063] Freeing unused kernel image (initmem) memory: 448K
+Dec  5 19:37:42 xo kern.info kernel: [    1.260030] Write protecting kernel text and read-only data: 8168k
+Dec  5 19:37:42 xo kern.info kernel: [    1.260076] Run /sbin/init as init process
+Dec  5 19:37:42 xo kern.debug kernel: [    1.260093]   with arguments:
+Dec  5 19:37:42 xo kern.debug kernel: [    1.260106]     /sbin/init
+Dec  5 19:37:42 xo kern.debug kernel: [    1.260122]   with environment:
+Dec  5 19:37:42 xo kern.debug kernel: [    1.260135]     HOME=/
+Dec  5 19:37:42 xo kern.debug kernel: [    1.260150]     TERM=linux
+Dec  5 19:37:42 xo kern.debug kernel: [    1.260165]     panic_on_oops=1
+Dec  5 19:37:42 xo kern.debug kernel: [    1.260180]     softlockup_panic=1
+Dec  5 19:37:42 xo kern.info kernel: [    1.346911] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x63648f141c, max_idle_ns: 440795215421 ns
+Dec  5 19:37:42 xo kern.info kernel: [    1.346981] clocksource: Switched to clocksource tsc
+Dec  5 19:37:42 xo kern.info kernel: [    1.410265] EXT4-fs (mmcblk0p2): re-mounted 4002b671-7fc4-48be-912a-57cc3c0cebb9.
+Dec  5 19:37:42 xo kern.info kernel: [    1.445277] usb 1-2: new full-speed USB device number 2 using ohci-pci
+Dec  5 19:37:42 xo kern.info kernel: [    1.670367] ftdi_sio 1-2:1.0: FTDI USB Serial Device converter detected
+Dec  5 19:37:42 xo kern.info kernel: [    1.670581] usb 1-2: Detected FT232R
+Dec  5 19:37:42 xo kern.info kernel: [    1.676903] usb 1-2: FTDI USB Serial Device converter now attached to ttyUSB0
+Dec  5 19:37:42 xo kern.info kernel: [    1.685680] printk: legacy console [ttyUSB0] enabled
+Dec  5 19:37:42 xo kern.warn kernel: [    1.699669] FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+Dec  5 19:37:42 xo kern.info kernel: [    1.764347] EXT4-fs (mmcblk0p4): mounted filesystem 82a37cb4-7c2b-4500-9abb-24793500e638 r/w with ordered data mode. Quota mode: disabled.
+Dec  5 19:37:42 xo kern.info kernel: [    2.031242] zram0: detected capacity change from 0 to 229104
+Dec  5 19:37:42 xo kern.info kernel: [    2.050210] Adding 114548k swap on /dev/zram0.  Priority:-1 extents:1 across:114548k SS
+Dec  5 19:37:43 xo kern.info kernel: [    2.301479] usb 1-3: new full-speed USB device number 3 using ohci-pci
+Dec  5 19:37:43 xo kern.info kernel: [    2.547557] pegasus 1-3:1.0: setup Pegasus II specific registers
+Dec  5 19:37:43 xo kern.info kernel: [    2.703811] pegasus 1-3:1.0: eth0, ADMtek ADM8513 "Pegasus II" USB Ethernet, 00:10:60:33:29:e6
+Dec  5 19:37:58 xo daemon.info kernel: [   17.525698] udevd[135]: starting version 3.2.14
+Dec  5 19:37:58 xo daemon.info kernel: [   17.661573] udevd[135]: starting eudev-3.2.14
+Dec  5 19:37:59 xo kern.info kernel: [   18.592015] pegasus 1-3:1.0 enp0s15f4u3: renamed from eth0
+Dec  5 19:37:59 xo kern.info kernel: [   18.646848] usbcore: registered new interface driver usb8xxx
+Dec  5 19:38:00 xo kern.warn kernel: [   19.091105] olpc_dcon: loading out-of-tree module taints kernel.
+Dec  5 19:38:00 xo kern.info kernel: [   19.110222] olpc_dcon 0-000d: DCON version 2
+Dec  5 19:38:00 xo kern.info kernel: [   19.113494] olpc_dcon 0-000d: ready (XO-1, freeze disabled)
+Dec  5 19:38:00 xo kern.info kernel: [   19.456539] usb8xxx: Firmware ready event received
+Dec  5 19:38:00 xo kern.info kernel: [   19.457619] usb8xxx 2-1:1.0 (unnamed net_device) (uninitialized): 00:17:c4:0d:43:29, fw 5.110.22p23, cap 0x000003a3
+Dec  5 19:38:00 xo kern.info kernel: [   19.462328] usb8xxx 2-1:1.0 wlan0: Marvell WLAN 802.11 adapter
+Dec  5 19:38:00 xo kern.info kernel: [   19.466977] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0074 failed: 2
+Dec  5 19:38:00 xo kern.info kernel: [   19.467044] usb8xxx 2-1:1.0 wlan0: Firmware does not seem to support PS mode
+Dec  5 19:38:00 xo kern.info kernel: [   19.467962] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0043 failed: 1
+Dec  5 19:38:00 xo kern.info kernel: [   19.468023] usb8xxx 2-1:1.0 wlan0: HOST_SLEEP_CFG failed 1
+Dec  5 19:38:00 xo kern.info kernel: [   19.493593] usb8xxx 2-1:1.0 wlp0s15f5u1: renamed from wlan0
+Dec  5 19:38:03 xo daemon.info NetworkManager[187]: <info>  [1796499483.7571] NetworkManager (version 1.52.1) is starting... (boot:dc73c752-268e-48b6-8b20-18a14b15a7fb)
+Dec  5 19:38:03 xo daemon.info NetworkManager[187]: <info>  [1796499483.7573] Read config: /etc/NetworkManager/NetworkManager.conf, /etc/NetworkManager/conf.d/10-olpc.conf
+Dec  5 19:38:03 xo daemon.info chronyd[193]: chronyd version 4.8 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP -SCFILTER -SIGND -NTS -SECHASH +IPV6 -DEBUG)
+Dec  5 19:38:03 xo daemon.info chronyd[193]: Frequency -113.430 +/- 0.281 ppm read from /var/lib/chrony/drift
+Dec  5 19:38:03 xo daemon.info NetworkManager[187]: <info>  [1796499483.9189] manager[0xb77df018]: monitoring kernel firmware directory '/lib/firmware'.
+Dec  5 19:38:03 xo daemon.info NetworkManager[187]: <info>  [1796499483.9784] hostname: hostname: couldn't get property from hostnamed
+Dec  5 19:38:03 xo daemon.info NetworkManager[187]: <info>  [1796499483.9844] hostname: static hostname changed from (none) to "xo"
+Dec  5 19:38:03 xo daemon.info NetworkManager[187]: <info>  [1796499483.9988] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+Dec  5 19:38:03 xo cron.info crond[206]: crond (busybox 1.37.0) started, log level 8
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.0244] rfkill0: found Wi-Fi radio killswitch (at /sys/devices/virtual/ieee80211/phy0/rfkill0) (driver (unknown))
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.0310] manager[0xb77df018]: rfkill: Wi-Fi hardware radio set enabled
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.0323] manager[0xb77df018]: rfkill: WWAN hardware radio set enabled
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.1107] Loaded device plugin: NMWifiFactory (/usr/lib/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.1211] Loaded device plugin: NMAtmManager (/usr/lib/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.1246] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.1281] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+Dec  5 19:38:04 xo authpriv.info dropbear[211]: Running in background
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.1312] manager: Networking is enabled by state file
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.1427] settings: Loaded settings plugin: keyfile (internal)
+Dec  5 19:38:04 xo daemon.info dbus-daemon[168]: [system] Activating service name='org.freedesktop.nm_dispatcher' requested by ':1.0' (uid=0 pid=187 comm="/usr/sbin/NetworkManager --pid-file=/var/run/Netwo") (using servicehelper)
+Dec  5 19:38:04 xo daemon.info : starting pid 214, tty '/dev/tty2': '/sbin/getty -L  tty2 0 vt100 '
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.2230] dhcp: init: Using DHCP client 'internal'
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.2373] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.3352] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info dbus-daemon[168]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.3670] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.3975] device (lo): Activation: starting connection 'lo' (a9838949-bd85-4973-a81c-4edc5a57b8f7)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.4143] manager: (enp0s15f4u3): new Ethernet device (/org/freedesktop/NetworkManager/Devices/2)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.4475] settings: (enp0s15f4u3): created default wired connection 'Wired connection 1'
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.4507] device (enp0s15f4u3): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.5765] manager: (wlp0s15f5u1): new 802.11 Wi-Fi device (/org/freedesktop/NetworkManager/Devices/3)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.5888] device (wlp0s15f5u1): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info dbus-daemon[168]: [system] Activating service name='fi.w1.wpa_supplicant1' requested by ':1.0' (uid=0 pid=187 comm="/usr/sbin/NetworkManager --pid-file=/var/run/Netwo") (using servicehelper)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.6501] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.6693] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.6871] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.6952] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.7090] device (enp0s15f4u3): carrier: link connected
+Dec  5 19:38:04 xo daemon.info dbus-daemon[168]: [system] Successfully activated service 'fi.w1.wpa_supplicant1'
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.7673] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.7991] device (enp0s15f4u3): state change: unavailable -> disconnected (reason 'carrier-changed', managed-type: 'full')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.8127] policy: auto-activating connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.8248] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.8379] device (enp0s15f4u3): Activation: starting connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.8396] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.8542] device (lo): Activation: successful, device activated.
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.8914] device (enp0s15f4u3): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.9172] manager: NetworkManager state is now CONNECTING
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.9234] device (enp0s15f4u3): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.9747] device (enp0s15f4u3): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec  5 19:38:04 xo daemon.info NetworkManager[187]: <info>  [1796499484.9948] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:38:05 xo daemon.info NetworkManager[187]: <info>  [1796499485.0343] device (wlp0s15f5u1): supplicant interface state: internal-starting -> disconnected
+Dec  5 19:38:05 xo daemon.info NetworkManager[187]: <info>  [1796499485.0423] device (wlp0s15f5u1): state change: unavailable -> disconnected (reason 'supplicant-available', managed-type: 'full')
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.0451] device (enp0s15f4u3): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.0539] manager: NetworkManager state is now DISCONNECTED
+Dec  5 19:38:50 xo daemon.warn NetworkManager[187]: <warn>  [1796499530.0588] device (enp0s15f4u3): Activation: failed for connection 'Wired connection 1'
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.0652] device (enp0s15f4u3): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.0688] dhcp4 (enp0s15f4u3): canceled DHCP transaction
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.0693] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.0695] dhcp4 (enp0s15f4u3): state changed no lease
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.1003] policy: auto-activating connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.1094] device (enp0s15f4u3): Activation: starting connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.1108] device (enp0s15f4u3): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.1151] manager: NetworkManager state is now CONNECTING
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.1245] device (enp0s15f4u3): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.1527] device (enp0s15f4u3): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec  5 19:38:50 xo daemon.info NetworkManager[187]: <info>  [1796499530.1606] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.0474] device (enp0s15f4u3): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.0516] manager: NetworkManager state is now DISCONNECTED
+Dec  5 19:39:35 xo daemon.warn NetworkManager[187]: <warn>  [1796499575.0624] device (enp0s15f4u3): Activation: failed for connection 'Wired connection 1'
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.0682] device (enp0s15f4u3): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.0704] dhcp4 (enp0s15f4u3): canceled DHCP transaction
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.0710] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.0712] dhcp4 (enp0s15f4u3): state changed no lease
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.0974] policy: auto-activating connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.1088] device (enp0s15f4u3): Activation: starting connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.1101] device (enp0s15f4u3): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.1209] manager: NetworkManager state is now CONNECTING
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.1265] device (enp0s15f4u3): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.1547] device (enp0s15f4u3): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec  5 19:39:35 xo daemon.info NetworkManager[187]: <info>  [1796499575.1620] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:40:20 xo daemon.info NetworkManager[187]: <info>  [1796499620.0423] device (enp0s15f4u3): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+Dec  5 19:40:20 xo daemon.info NetworkManager[187]: <info>  [1796499620.0465] manager: NetworkManager state is now DISCONNECTED
+Dec  5 19:40:20 xo daemon.warn NetworkManager[187]: <warn>  [1796499620.0567] device (enp0s15f4u3): Activation: failed for connection 'Wired connection 1'
+Dec  5 19:40:20 xo daemon.info NetworkManager[187]: <info>  [1796499620.0630] device (enp0s15f4u3): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+Dec  5 19:40:20 xo daemon.info NetworkManager[187]: <info>  [1796499620.0650] dhcp4 (enp0s15f4u3): canceled DHCP transaction
+Dec  5 19:40:20 xo daemon.info NetworkManager[187]: <info>  [1796499620.0655] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:40:20 xo daemon.info NetworkManager[187]: <info>  [1796499620.0658] dhcp4 (enp0s15f4u3): state changed no lease
+Dec  5 19:40:20 xo daemon.info NetworkManager[187]: <info>  [1796499620.0919] policy: auto-activating connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:40:20 xo daemon.info NetworkManager[187]: <info>  [1796499620.1034] device (enp0s15f4u3): Activation: starting connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:40:20 xo daemon.info NetworkManager[187]: <info>  [1796499620.1057] device (enp0s15f4u3): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec  5 19:40:20 xo daemon.info NetworkManager[187]: <info>  [1796499620.1103] manager: NetworkManager state is now CONNECTING
+Dec  5 19:40:20 xo daemon.info NetworkManager[187]: <info>  [1796499620.1166] device (enp0s15f4u3): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec  5 19:40:20 xo daemon.info NetworkManager[187]: <info>  [1796499620.1468] device (enp0s15f4u3): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec  5 19:40:20 xo daemon.info NetworkManager[187]: <info>  [1796499620.1562] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:41:05 xo daemon.info NetworkManager[187]: <info>  [1796499665.0594] device (enp0s15f4u3): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+Dec  5 19:41:05 xo daemon.info NetworkManager[187]: <info>  [1796499665.0701] manager: NetworkManager state is now DISCONNECTED
+Dec  5 19:41:05 xo daemon.warn NetworkManager[187]: <warn>  [1796499665.0731] device (enp0s15f4u3): Activation: failed for connection 'Wired connection 1'
+Dec  5 19:41:05 xo daemon.info NetworkManager[187]: <info>  [1796499665.0814] device (enp0s15f4u3): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+Dec  5 19:41:05 xo daemon.info NetworkManager[187]: <info>  [1796499665.0834] dhcp4 (enp0s15f4u3): canceled DHCP transaction
+Dec  5 19:41:05 xo daemon.info NetworkManager[187]: <info>  [1796499665.0839] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:41:05 xo daemon.info NetworkManager[187]: <info>  [1796499665.0842] dhcp4 (enp0s15f4u3): state changed no lease
+Dec  5 19:41:05 xo daemon.info NetworkManager[187]: <info>  [1796499665.1139] manager: startup complete
+Dec  5 19:46:05 xo daemon.info NetworkManager[187]: <info>  [1796499965.0484] policy: auto-activating connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:46:05 xo daemon.info NetworkManager[187]: <info>  [1796499965.0577] device (enp0s15f4u3): Activation: starting connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:46:05 xo daemon.info NetworkManager[187]: <info>  [1796499965.0601] device (enp0s15f4u3): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec  5 19:46:05 xo daemon.info NetworkManager[187]: <info>  [1796499965.0706] manager: NetworkManager state is now CONNECTING
+Dec  5 19:46:05 xo daemon.info NetworkManager[187]: <info>  [1796499965.0762] device (enp0s15f4u3): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec  5 19:46:05 xo daemon.info NetworkManager[187]: <info>  [1796499965.1038] device (enp0s15f4u3): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec  5 19:46:05 xo daemon.info NetworkManager[187]: <info>  [1796499965.1109] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:46:50 xo daemon.info NetworkManager[187]: <info>  [1796500010.0480] device (enp0s15f4u3): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+Dec  5 19:46:50 xo daemon.info NetworkManager[187]: <info>  [1796500010.0585] manager: NetworkManager state is now DISCONNECTED
+Dec  5 19:46:50 xo daemon.warn NetworkManager[187]: <warn>  [1796500010.0615] device (enp0s15f4u3): Activation: failed for connection 'Wired connection 1'
+Dec  5 19:46:50 xo daemon.info NetworkManager[187]: <info>  [1796500010.0693] device (enp0s15f4u3): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+Dec  5 19:46:50 xo daemon.info NetworkManager[187]: <info>  [1796500010.0718] dhcp4 (enp0s15f4u3): canceled DHCP transaction
+Dec  5 19:46:50 xo daemon.info NetworkManager[187]: <info>  [1796500010.0724] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:46:50 xo daemon.info NetworkManager[187]: <info>  [1796500010.0726] dhcp4 (enp0s15f4u3): state changed no lease
+Dec  5 19:46:50 xo daemon.info NetworkManager[187]: <info>  [1796500010.1024] policy: auto-activating connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:46:50 xo daemon.info NetworkManager[187]: <info>  [1796500010.1114] device (enp0s15f4u3): Activation: starting connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:46:50 xo daemon.info NetworkManager[187]: <info>  [1796500010.1140] device (enp0s15f4u3): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec  5 19:46:50 xo daemon.info NetworkManager[187]: <info>  [1796500010.1242] manager: NetworkManager state is now CONNECTING
+Dec  5 19:46:50 xo daemon.info NetworkManager[187]: <info>  [1796500010.1288] device (enp0s15f4u3): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec  5 19:46:50 xo daemon.info NetworkManager[187]: <info>  [1796500010.1579] device (enp0s15f4u3): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec  5 19:46:50 xo daemon.info NetworkManager[187]: <info>  [1796500010.1659] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:47:35 xo daemon.info NetworkManager[187]: <info>  [1796500055.0539] device (enp0s15f4u3): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+Dec  5 19:47:35 xo daemon.info NetworkManager[187]: <info>  [1796500055.0588] manager: NetworkManager state is now DISCONNECTED
+Dec  5 19:47:35 xo daemon.warn NetworkManager[187]: <warn>  [1796500055.0688] device (enp0s15f4u3): Activation: failed for connection 'Wired connection 1'
+Dec  5 19:47:35 xo daemon.info NetworkManager[187]: <info>  [1796500055.0751] device (enp0s15f4u3): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+Dec  5 19:47:35 xo daemon.info NetworkManager[187]: <info>  [1796500055.0771] dhcp4 (enp0s15f4u3): canceled DHCP transaction
+Dec  5 19:47:35 xo daemon.info NetworkManager[187]: <info>  [1796500055.0776] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:47:35 xo daemon.info NetworkManager[187]: <info>  [1796500055.0779] dhcp4 (enp0s15f4u3): state changed no lease
+Dec  5 19:47:35 xo daemon.info NetworkManager[187]: <info>  [1796500055.1040] policy: auto-activating connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:47:35 xo daemon.info NetworkManager[187]: <info>  [1796500055.1154] device (enp0s15f4u3): Activation: starting connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:47:35 xo daemon.info NetworkManager[187]: <info>  [1796500055.1168] device (enp0s15f4u3): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec  5 19:47:35 xo daemon.info NetworkManager[187]: <info>  [1796500055.1276] manager: NetworkManager state is now CONNECTING
+Dec  5 19:47:35 xo daemon.info NetworkManager[187]: <info>  [1796500055.1332] device (enp0s15f4u3): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec  5 19:47:35 xo daemon.info NetworkManager[187]: <info>  [1796500055.1612] device (enp0s15f4u3): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec  5 19:47:35 xo daemon.info NetworkManager[187]: <info>  [1796500055.1681] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:48:20 xo daemon.info NetworkManager[187]: <info>  [1796500100.0540] device (enp0s15f4u3): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+Dec  5 19:48:20 xo daemon.info NetworkManager[187]: <info>  [1796500100.0599] manager: NetworkManager state is now DISCONNECTED
+Dec  5 19:48:20 xo daemon.warn NetworkManager[187]: <warn>  [1796500100.0698] device (enp0s15f4u3): Activation: failed for connection 'Wired connection 1'
+Dec  5 19:48:20 xo daemon.info NetworkManager[187]: <info>  [1796500100.0751] device (enp0s15f4u3): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+Dec  5 19:48:20 xo daemon.info NetworkManager[187]: <info>  [1796500100.0777] dhcp4 (enp0s15f4u3): canceled DHCP transaction
+Dec  5 19:48:20 xo daemon.info NetworkManager[187]: <info>  [1796500100.0782] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:48:20 xo daemon.info NetworkManager[187]: <info>  [1796500100.0785] dhcp4 (enp0s15f4u3): state changed no lease
+Dec  5 19:48:20 xo daemon.info NetworkManager[187]: <info>  [1796500100.1072] policy: auto-activating connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:48:20 xo daemon.info NetworkManager[187]: <info>  [1796500100.1164] device (enp0s15f4u3): Activation: starting connection 'Wired connection 1' (02938ce3-929e-3862-b2d7-879061e8dbf3)
+Dec  5 19:48:20 xo daemon.info NetworkManager[187]: <info>  [1796500100.1187] device (enp0s15f4u3): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec  5 19:48:20 xo daemon.info NetworkManager[187]: <info>  [1796500100.1226] manager: NetworkManager state is now CONNECTING
+Dec  5 19:48:20 xo daemon.info NetworkManager[187]: <info>  [1796500100.1318] device (enp0s15f4u3): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec  5 19:48:20 xo daemon.info NetworkManager[187]: <info>  [1796500100.1611] device (enp0s15f4u3): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec  5 19:48:20 xo daemon.info NetworkManager[187]: <info>  [1796500100.1681] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:49:05 xo daemon.info NetworkManager[187]: <info>  [1796500145.0449] device (enp0s15f4u3): state change: ip-config -> failed (reason 'ip-config-unavailable', managed-type: 'full')
+Dec  5 19:49:05 xo daemon.info NetworkManager[187]: <info>  [1796500145.0554] manager: NetworkManager state is now DISCONNECTED
+Dec  5 19:49:05 xo daemon.warn NetworkManager[187]: <warn>  [1796500145.0583] device (enp0s15f4u3): Activation: failed for connection 'Wired connection 1'
+Dec  5 19:49:05 xo daemon.info NetworkManager[187]: <info>  [1796500145.0662] device (enp0s15f4u3): state change: failed -> disconnected (reason 'none', managed-type: 'full')
+Dec  5 19:49:05 xo daemon.info NetworkManager[187]: <info>  [1796500145.0688] dhcp4 (enp0s15f4u3): canceled DHCP transaction
+Dec  5 19:49:05 xo daemon.info NetworkManager[187]: <info>  [1796500145.0693] dhcp4 (enp0s15f4u3): activation: beginning transaction (timeout in 45 seconds)
+Dec  5 19:49:05 xo daemon.info NetworkManager[187]: <info>  [1796500145.0696] dhcp4 (enp0s15f4u3): state changed no lease
