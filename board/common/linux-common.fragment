@@ -48,6 +48,9 @@ CONFIG_USB_USBNET=y
 CONFIG_USB_NET_AX8817X=y
 CONFIG_USB_NET_AX88179_178A=y
 CONFIG_USB_NET_CDCETHER=y
+# CDC NCM: newer ASIX adapters (AX88179A, AX88772E; 0b95:1790) come up in their standard NCM configuration,
+# which the ax88179_178a driver does not claim (owner's adapters, 2026-12-05). Also many phones and docks.
+CONFIG_USB_NET_CDC_NCM=y
 CONFIG_USB_RTL8152=y
 # the owner's XO-1 adapter is an SMC2208 (07a6:8513) = pegasus; plus other common cheap adapters
 CONFIG_MII=y
