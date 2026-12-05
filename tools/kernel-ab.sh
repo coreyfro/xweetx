@@ -84,6 +84,8 @@ for t in "$@"; do
     if wait_up "$RETURN_WAIT"; then
       { echo "result=FAILED-AUTO-RECOVERED"; echo "running_tag=$(running_tag)"; } > "$RAW/$t"
       log "   FAILED, back on k$(running_tag) by itself"
+      xo "cat /boot/trial-k$t.log" > "$RAW/$t.diag" 2>/dev/null &&
+        log "   the trial's own diagnostics: $RAW/$t.diag ($(wc -l < "$RAW/$t.diag") lines)"
     else
       echo
       echo ">>> The $BOARD seems hung on k$t. Power it off and on (no keys needed: the next boot is k$ACTIVE)."
@@ -92,6 +94,8 @@ for t in "$@"; do
       if wait_up "$HANG_WAIT"; then
         { echo "result=HUNG-POWER-CYCLED"; echo "running_tag=$(running_tag)"; } > "$RAW/$t"
         log "   HUNG, back on k$(running_tag) after a power cycle"
+        xo "cat /boot/trial-k$t.log" > "$RAW/$t.diag" 2>/dev/null &&
+          log "   the trial's own diagnostics (if it got that far): $RAW/$t.diag"
       else
         echo "result=HUNG" > "$RAW/$t"; log "   still unreachable; stopping"; break
       fi

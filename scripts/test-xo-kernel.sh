@@ -18,7 +18,10 @@ for arch in i586 armv7l; do
   echo seven > "$D/k73.$e"; echo eight > "$D/k74.$e"
   printf N > "$F"
   RT=618
-  run() { XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=$arch XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R \
+  # XO_KERNEL_TEST_DIAG keeps the guard's diagnostics in $T: by default they'd go to /boot, which on the
+  # Pi build host is its firmware partition.
+  # TRIAL_TIMEOUT=2: the guard's background timers end within seconds instead of outliving the test by 15 min.
+  run() { TRIAL_TIMEOUT=2 XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=$arch XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R XO_KERNEL_TEST_DIAG=$T/diag-$arch.log \
           XO_KERNEL_TEST_RUNNING_TAG=$RT XO_KERNEL_TEST_REBOOT="touch $R/rebooted" $SH "$X" "$@" 2>&1; }
   echo "== $arch"
   check "list: 618 active and alternate"   '[ "$(run list | grep "^\*a" | awk "{print \$2}")" = 618 ]'
@@ -53,12 +56,13 @@ D=$T/i586; R=$T/run-i586; F=$T/flag-i586; rm -f "$R/rebooted" "$R/xo-trial-ok"
 mkdir -p "$T/etc"; printf 'TRIAL_TIMEOUT=1\n' > "$T/etc/xo-kernel.conf"
 sed "s|/etc/xo-kernel.conf|$T/etc/xo-kernel.conf|g" "$X" > "$T/xo-kernel-fast"
 XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R \
-  XO_KERNEL_TEST_RUNNING_TAG=73 XO_KERNEL_TEST_REBOOT="touch $R/rebooted" $SH "$T/xo-kernel-fast" guard >/dev/null 2>&1
+  XO_KERNEL_TEST_RUNNING_TAG=73 XO_KERNEL_TEST_DIAG=$T/diag.log XO_KERNEL_TEST_REBOOT="touch $R/rebooted" $SH "$T/xo-kernel-fast" guard >/dev/null 2>&1
 sleep 3
 check "guard reboots an unconfirmed trial" '[ -e "$R/rebooted" ]'
+check "unconfirmed trial leaves diagnostics" 'grep -q "not confirmed" "$T/diag.log" && grep -q "^--- dmesg" "$T/diag.log"'
 rm -f "$R/rebooted"; touch "$R/xo-trial-ok"
 XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R \
-  XO_KERNEL_TEST_RUNNING_TAG=73 XO_KERNEL_TEST_REBOOT="touch $R/rebooted" $SH "$T/xo-kernel-fast" guard >/dev/null 2>&1
+  XO_KERNEL_TEST_RUNNING_TAG=73 XO_KERNEL_TEST_DIAG=$T/diag.log XO_KERNEL_TEST_REBOOT="touch $R/rebooted" $SH "$T/xo-kernel-fast" guard >/dev/null 2>&1
 ( sleep 0.5; touch "$R/xo-trial-ok" ) &
 sleep 3
 check "guard spares a confirmed trial" '[ ! -e "$R/rebooted" ]'
@@ -84,6 +88,7 @@ check "card boot: no warning, use works"      '! x1 status | grep -q WARNING && 
 rm -f "$BP"
 check "no bootpath (XO-4): unknown, allowed"  'x1 status | grep -q "booted from (unknown)" && x1 use 618 >/dev/null'
 check "non-XO arch refused" '! XO_KERNEL_TEST_DIR=$T XO_KERNEL_TEST_ARCH=x86_64 $SH "$X" list >/dev/null 2>&1'
+sleep 3   # let the guards' 2-second timers finish before their files go
 rm -rf "$T"
 [ $fail = 0 ] && echo PASS || echo FAIL
 exit $fail
