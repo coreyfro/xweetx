@@ -466,6 +466,15 @@ release kernel (6.18.60, works) would break on the next LTS update too. Hypothes
 The proper fix (with the numbers from step 5) then goes into `patches/linux-xo1/` for every kernel from 6.18.63 on,
 and upstream to netdev, sent by the owner.
 
+**Decision rule (owner, 2026-12-05): one try at fixing the Pegasus dongle, then move on.**
+* **Confirmed** (73 BOOTED, an `ADM8513` line in its dmesg): the architect writes the proper fix from the numbers;
+  the owner sends it upstream.
+* **Not confirmed** (73 fails again, or boots without an `ADM8513` line): stop working on the Pegasus driver. The
+  architect drafts a bug report from the evidence (the owner sends it; agents never post to lists). The owner
+  swaps in another USB Ethernet dongle (ASIX, Realtek, SMSC, Davicom or CDC: all in our kernel), Hermes reports
+  its chip (`lsusb`, and the driver name from `dmesg`) and repeats step 4 with it. 7.x trials carry on with that
+  dongle. Either way the release kernel stays on 6.18.60 until the XO-1 has a dongle that works on 6.18.63+.
+
 **XO-4:** joins once it boots (WP-HW4). Mainline has **no restart method for MMP3** (`reboot` ends in "Reboot failed --
 System halted") and the EC driver's power-off can't work (it sends an SPI command that sleeps from a context with
 interrupts off). `patches/linux-xo4/` fixes both, the way the firmware does it, compile-tested W=1 on 6.18 and applying
