@@ -118,6 +118,16 @@ need_card_boot() {
   firmware. Remove the USB stick (or boot the card: ok boot sd:\\boot\\olpc.fth) and reboot first."
 }
 
+diag_snapshot() {   # diag_snapshot FILE TITLE: append what a failed trial boot can tell us, then flush
+  { echo "=== $2: $(date)"
+    uname -a; cat /proc/cmdline
+    for c in "ip addr" "ip route" "cat /etc/resolv.conf" "lsmod" "ps" "dmesg" "tail -n 200 /var/log/messages"; do
+      echo "--- $c"; $c 2>&1 || true   # set -e: a missing tool must not end the snapshot (or the guard)
+    done
+  } >> "$1" 2>&1 || true
+  sync
+}
+
 case "${1:-status}" in
 status|current)
   echo "running:   $(uname -r) (tag $(running_tag))"
@@ -173,12 +183,19 @@ guard)
   # reboot after TRIAL_TIMEOUT seconds unless someone runs `xo-kernel ok`. The next boot is the
   # active kernel (the firmware cleared the one-shot flag). An O-key rescue boots the release
   # kernel and is left alone.
+  # A trial boot also leaves diagnostics on the card's boot partition (it survives the reboot; /var/log
+  # doesn't): /boot/trial-k<tag>.log, a snapshot at 2 minutes and another just before the guard reboots.
+  # tools/kernel-ab.sh collects it. (2026-12-05: k73 failed with no trace of why.)
   r=$(running_tag); a=$(tag_of "$B/$ACTIVE")
   if [ "$r" != "$a" ] && [ "$r" != "$RELEASE_TAG" ]; then
     rm -f "$RUN/xo-trial-ok"
-    say "trial boot of k$r: rebooting in ${TRIAL_TIMEOUT}s unless 'xo-kernel ok'"
+    DIAG=${XO_KERNEL_TEST_DIAG:-/boot/trial-k$r.log}
+    rm -f "$DIAG"
+    say "trial boot of k$r: rebooting in ${TRIAL_TIMEOUT}s unless 'xo-kernel ok'; diagnostics in $DIAG"
+    ( sleep "$((TRIAL_TIMEOUT < 120 ? TRIAL_TIMEOUT / 2 : 120))"; diag_snapshot "$DIAG" "trial k$r, early" ) &
     ( sleep "$TRIAL_TIMEOUT"
       if [ ! -e "$RUN/xo-trial-ok" ]; then
+        diag_snapshot "$DIAG" "trial k$r, not confirmed in ${TRIAL_TIMEOUT}s, rebooting"
         logger -t xo-kernel "trial k$r not confirmed in ${TRIAL_TIMEOUT}s: rebooting to the active kernel" 2>/dev/null || true
         ${XO_KERNEL_TEST_REBOOT:-reboot}
       fi ) &
