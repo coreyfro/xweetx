@@ -440,6 +440,32 @@ setting is pointed at the card) and reboots.
    `k618d`, report committed. The first trial is also the first real test of the firmware flag: if `k73` reports
    `CAME-UP-ON-OTHER`, the flag didn't take; stop and report `xo-kernel status` before and after the reboot.
 
+**k73 has no network: diagnosis (architect, 2026-12-05, from Hermes's `73.diag`).** The USB Ethernet adapter
+(pegasus driver, ADMtek ADM8513) probes, link and carrier are up, NetworkManager asks for DHCP every 45 s and never
+gets a lease; packet sockets are registered; no driver errors. Between 6.18 and 7.3.4 the pegasus receive path gained
+a check that drops any frame whose length field plus its 2-byte offset exceeds the bytes actually received (earlier
+kernels never compared). The ADM8513 has its own branch there. If its length field counts bytes that aren't in the
+USB transfer, **every** frame is dropped: exactly this symptom. The same change was backported to **6.18.63**, so the
+release kernel (6.18.60, works) would break on the next LTS update too. Hypothesis, to be confirmed by:
+* `patches/linux-xo1-7/0002` (DIAGNOSTIC, 7.x only): for the ADM8513, when the length field overshoots, log the
+  numbers once (`ADM8513 rx: length field N + offset 2 > received M, truncating`) and pass up what arrived.
+* Trial diagnostics now include `/sys/class/net/*/statistics` (expect `rx_length_errors` climbing on a failing kernel),
+  and `kernel-ab.sh` saves the dmesg of trials that boot (`<tag>.dmesg`).
+
+**Next run (Hermes):**
+1. `git pull`. Field-upgrade `/usr/sbin/xo-kernel` on the XO-1 again (as before; rule 8, sha256 check).
+2. k73 again: `scripts/build-alt-kernel.sh xo1 ~/Build/Personal/linux-7.3.4 73` (0001 is already in the tree and is
+   skipped; it must say `0002...: applied`). Deploy.
+3. Control kernel, unpatched 6.18.66: download `linux-6.18.66.tar.xz`, check it against kernel.org's `sha256sums.asc`,
+   unpack to `~/Build/Personal/k6166/`, `scripts/build-alt-kernel.sh xo1 ~/Build/Personal/k6166/linux-6.18.66 6166`.
+   Deploy.
+4. `tools/kernel-ab.sh 192.168.3.118 xo1 618d 6166 73` (tmux). Commit the report and the raw files.
+5. Report: each result; from `6166.diag` the `enp0s15f4u3` statistics lines (both snapshots); from `73.dmesg` (or
+   `73.diag`) every `ADM8513` line. **Predicted if the hypothesis holds:** 6166 FAILED-AUTO-RECOVERED with
+   `rx_length_errors` climbing; 73 BOOTED with one ADM8513 line. Anything else: report it, don't fix.
+The proper fix (with the numbers from step 5) then goes into `patches/linux-xo1/` for every kernel from 6.18.63 on,
+and upstream to netdev, sent by the owner.
+
 **XO-4:** joins once it boots (WP-HW4). Mainline has **no restart method for MMP3** (`reboot` ends in "Reboot failed --
 System halted") and the EC driver's power-off can't work (it sends an SPI command that sleeps from a context with
 interrupts off). `patches/linux-xo4/` fixes both, the way the firmware does it, compile-tested W=1 on 6.18 and applying

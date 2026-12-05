@@ -73,6 +73,7 @@ for t in "$@"; do
       [ "$t" != "$ACTIVE" ] && xo "xo-kernel ok >/dev/null"
       { echo "result=BOOTED"; ssh $SSHO "root@$HOST" "sh -s -- $ARCH" < "$EXT/tools/xo-smoke.sh"; } > "$RAW/$t"
       log "   BOOTED $(xo uname -r)"
+      xo dmesg > "$RAW/$t.dmesg" 2>/dev/null || true   # the trial kernel's log is gone once we leave it
     else
       # came up, but not on the kernel we asked for: the one-shot flag didn't take, or the trial
       # failed so fast that the XO was already back on the active kernel

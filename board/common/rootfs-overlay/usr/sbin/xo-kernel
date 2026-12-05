@@ -121,7 +121,8 @@ need_card_boot() {
 diag_snapshot() {   # diag_snapshot FILE TITLE: append what a failed trial boot can tell us, then flush
   { echo "=== $2: $(date)"
     uname -a; cat /proc/cmdline
-    for c in "ip addr" "ip route" "cat /etc/resolv.conf" "lsmod" "ps" "dmesg" "tail -n 200 /var/log/messages"; do
+    for c in "ip addr" "ip route" "cat /etc/resolv.conf" "grep -r . /sys/class/net/*/statistics" "lsmod" "ps" \
+             "dmesg" "tail -n 200 /var/log/messages"; do
       echo "--- $c"; $c 2>&1 || true   # set -e: a missing tool must not end the snapshot (or the guard)
     done
   } >> "$1" 2>&1 || true

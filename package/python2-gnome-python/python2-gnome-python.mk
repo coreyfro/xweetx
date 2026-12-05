@@ -19,4 +19,12 @@ PYTHON2_GNOME_PYTHON_INSTALL_STAGING = YES
 PYTHON2_GNOME_PYTHON_PRE_CONFIGURE_HOOKS += OLPC_PY2_FIX_PYLIBS_CHECK
 PYTHON2_GNOME_PYTHON_POST_CONFIGURE_HOOKS += OLPC_PY2_FIX_INCLUDES
 
+# configure skips the GConf binding SILENTLY when gconf-2.0.pc isn't staged yet, and the package still counts as
+# installed; Sugar then dies on `import gconf` (Hermes, 2026-12-05). Fail the build instead.
+define PYTHON2_GNOME_PYTHON_CHECK_GCONF
+	test -f $(TARGET_DIR)/usr/lib/python2.7/site-packages/gtk-2.0/gconf.so || \
+		{ echo "python2-gnome-python: no gconf.so built (gconf-legacy not staged?): rebuild after gconf-legacy" >&2; exit 1; }
+endef
+PYTHON2_GNOME_PYTHON_POST_INSTALL_TARGET_HOOKS += PYTHON2_GNOME_PYTHON_CHECK_GCONF
+
 $(eval $(autotools-package))
