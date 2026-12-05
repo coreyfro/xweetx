@@ -22,6 +22,12 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Hermes's first unattended kernel A/B run on the XO-1 (2026-11-15, `reports/kernel-ab-xo1-20261115T2202Z.md`):**
+  k618d BOOTED with a full smoke pass; k73 (Linux 7.3.4) reached userspace but never answered SSH, and the guard
+  brought the XO-1 back on k618d by itself. So the firmware's one-shot flag and the guard work on real hardware.
+  Why k73 has no network is unknown: trial boots now save their own diagnostics to the card (2026-12-05), so the
+  next run will say. That k73 also predates the touchpad patch.
+- **New Hermes briefing (2026-12-05):** `docs/HERMES-START.md` section 5, for a fresh chat.
 - **Sugar 0.96 starts on our XO-1 stack (2026-11-15, in QEMU):** `reports/sugar-qemu-xo1-2026-11-15.png` is its
   first-run colour page at the XO-1's 1200x900. Getting there took the first real *run* of the stack (it had only been
   built before), and it found nine things a hardware M2 would have tripped over one by one: no window manager
