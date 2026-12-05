@@ -22,6 +22,15 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Why Linux 7.x has no network on the XO-1 (2026-12-05, likely):** Hermes's re-trial captured k73's own
+  diagnostics: the USB Ethernet adapter comes up but receives nothing. A receive-length check added to its driver
+  (pegasus) in 7.3.y, and **backported to 6.18.63**, probably drops every frame from our adapter's chip (ADM8513).
+  So it isn't really "7.x": our next routine LTS update would have broken the XO-1's Ethernet too. A test patch and a
+  control kernel are ready for one more A/B run (WP-11 "Next run"); if confirmed, we fix it for all kernels and
+  you can send the fix upstream.
+- **Hermes on 2026-12-05:** k73 rebuilt with the touchpad patch (touchpad works on 7.3); Sugar starts in QEMU on the
+  Pi too (`reports/sugar-qemu-xo1-pi.png`), after Hermes found and fixed a stale gnome-python build. That package
+  now fails loudly instead of building without its GConf binding.
 - **Hermes's first unattended kernel A/B run on the XO-1 (2026-11-15, `reports/kernel-ab-xo1-20261115T2202Z.md`):**
   k618d BOOTED with a full smoke pass; k73 (Linux 7.3.4) reached userspace but never answered SSH, and the guard
   brought the XO-1 back on k618d by itself. So the firmware's one-shot flag and the guard work on real hardware.

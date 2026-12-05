@@ -1,0 +1,44 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH] DIAGNOSTIC: pegasus: ADM8513 rx, log and truncate instead of dropping
+
+Not for upstream as is: an experiment to confirm why the XO-1's USB
+Ethernet adapter (ADMtek ADM8513 "Pegasus II", per its dmesg) gets no
+DHCP lease on 7.3.4 while 6.18.60 works.
+
+The stable change "Drop frames shorter than an Ethernet header ... and
+frames longer than what was actually received" (in 7.3.y and 6.18.63+)
+drops every frame whose length field plus the 2-byte offset exceeds the
+URB's actual_length. Kernels before it passed pkt_len bytes up without
+comparing with count. If the ADM8513's length field counts bytes that are
+not in the transfer (e.g. the CRC), every frame is dropped: link up,
+carrier, no packets.
+
+For the ADM8513 only, when the length field overshoots but at least an
+Ethernet header arrived, log the three numbers once and truncate to what
+was received. The log line gives the data for a proper fix.
+
+---
+--- a/drivers/net/usb/pegasus.c	2026-12-05 22:22:31.610047081 +0000
++++ b/drivers/net/usb/pegasus.c	2026-12-05 22:22:31.649029823 +0000
+@@ -526,6 +526,21 @@
+ 	 * expose stale buffer contents, and skb_put() could panic on the
+ 	 * latter. count is at most PEGASUS_MTU.
+ 	 */
++	/*
++	 * olpc-modern, DIAGNOSTIC: on the XO-1's ADM8513 adapter no frame got past
++	 * the length check below (no DHCP lease on 7.3.4, works on 6.18.60, which
++	 * predates the check). If the chip's length field covers more than the USB
++	 * transfer holds, log the numbers once and pass up what did arrive, as
++	 * kernels before the check did (they never compared with count).
++	 */
++	if (pegasus->chip == 0x8513 && pkt_len >= ETH_HLEN &&
++	    pkt_len + rx_offset > count && count - rx_offset >= ETH_HLEN) {
++		netdev_warn_once(net,
++				 "ADM8513 rx: length field %u + offset %d > received %d, truncating\n",
++				 pkt_len, rx_offset, count);
++		pkt_len = count - rx_offset;
++	}
++
+ 	if (pkt_len < ETH_HLEN || pkt_len + rx_offset > count) {
+ 		net->stats.rx_errors++;
+ 		net->stats.rx_length_errors++;
