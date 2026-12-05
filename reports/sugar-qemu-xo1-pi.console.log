@@ -1,0 +1,66 @@
+[    0.697324] cs5535-clockevt: Could not allocate MFGPT timer
+mount: /boot: can't find LABEL=XOBOOT.
+mount: /home: can't find LABEL=xo-home.
+Saving 256 bits of non-creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+xo-kernel: /boot (the card's boot partition) is not mounted
+xo-kernel tidy failed
+xo-kernel: /boot (the card's boot partition) is not mounted
+xo-kernel guard failed
+Starting udevd: OK
+Starting modules: modprobe: can't change directory to '6.18.0-olpcmodern': No such file or directory
+OK
+Starting system dbus-daemon: OK
+gconf: registered 1 schema file(s)
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: no /boot/sshkeys.pub, remote root login is off
+Starting crond: OK
+Starting dropbear sshd: OK
+SUGARTEST: begin Sat Dec  5 20:38:33 UTC 2026
+uid=1000(olpc) gid=1000(olpc) groups=1000(olpc)
+SUGARTEST: network after 3s
+SUGARTEST: processes
+  105 dbus     /usr/bin/dbus-daemon --system --syslog
+  157 root     {S99sugartest} /bin/sh /etc/init.d/S99sugartest start
+  191 olpc     sh -c cd; export DISPLAY=10.0.2.2:17; dbus-launch --exit-with-session sugar; echo "launcher exit=$?"
+  193 olpc     python /usr/bin/sugar-session
+  202 olpc     dbus-launch --exit-with-session sugar
+  203 olpc     /usr/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --session
+  209 olpc     metacity --no-force-fullscreen -d 10.0.2.2:17
+  262 olpc     python /usr/bin/datastore-service
+SUGARTEST: free
+              total        used        free      shared  buff/cache   available
+Mem:         249160       30376      125292         320       93492      210204
+Swap:        124576           0      124576
+SUGARTEST: gconf
+/etc/gconf/gconf.xml.defaults:
+%gconf-tree-ar.xml
+%gconf-tree-bn.xml
+%gconf-tree-ca.xml
+%gconf-tree-da.xml
+SUGARTEST: datastore
+datastore imports OK
+SUGARTEST: launcher output
+Window manager warning: Failed to load theme "Adwaita": Failed to find a valid file for theme Adwaita
+
+Window manager warning: Log level 128: unsetenv() is not thread-safe and should not be used after threads are created
+Window manager warning: Failed to load theme "Adwaita": Failed to find a valid file for theme Adwaita
+
+
+** (sugar-session:193): WARNING **: 20:38:42.396: Trying to register gtype 'WnckWindowState' as enum when in fact it is of type 'GFlags'
+
+** (sugar-session:193): WARNING **: 20:38:42.396: Trying to register gtype 'WnckWindowActions' as enum when in fact it is of type 'GFlags'
+
+** (sugar-session:193): WARNING **: 20:38:42.400: Trying to register gtype 'WnckWindowMoveResizeMask' as enum when in fact it is of type 'GFlags'
+** Message: 20:38:43.554: pygobject_register_sinkfunc is deprecated (HippoCanvasBox)
+SUGARTEST: /home/olpc/.sugar/default/logs/datastore.log
+SUGARTEST: /home/olpc/.sugar/default/logs/shell.log
+10.0.2.2:17
+1796503143.960112 ERROR dbus.proxies: Introspect error on org.freedesktop.ohm:/org/freedesktop/ohm/Keystore: dbus.exceptions.DBusException: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.ohm was not provided by any .service files
+1796503143.981813 ERROR root: Cannot unfreeze the DCON
+SUGARTEST: end
