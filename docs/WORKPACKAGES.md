@@ -466,6 +466,14 @@ release kernel (6.18.60, works) would break on the next LTS update too. Hypothes
 The proper fix (with the numbers from step 5) then goes into `patches/linux-xo1/` for every kernel from 6.18.63 on,
 and upstream to netdev, sent by the owner.
 
+**Two dongles at once (owner, 2026-12-05, supersedes the address in steps 1-4):** the XO-1 now has BOTH USB Ethernet
+adapters plugged in: the Apple A1277 (ASIX AX88772A, `asix` driver, **192.168.3.152**) and the Pegasus (SMC2208 /
+ADM8513, `pegasus`, was .118). Run everything against **.152**: the Apple adapter should work on every kernel, so
+trials should come back BOOTED, and the Pegasus question is answered from each trial's saved state
+(`<tag>.dmesg` now starts with `ip addr` and `/sys/class/net/*/statistics`): does the pegasus interface get an IPv4
+address, do its `rx_length_errors` climb, is there an `ADM8513` line? NetworkManager configures both interfaces;
+that's fine.
+
 **Decision rule (owner, 2026-12-05): one try at fixing the Pegasus dongle, then move on.**
 * **Confirmed** (73 BOOTED, an `ADM8513` line in its dmesg): the architect writes the proper fix from the numbers;
   the owner sends it upstream.
