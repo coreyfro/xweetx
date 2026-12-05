@@ -120,7 +120,7 @@ log "end: running $(running_tag 2>/dev/null || echo '?')"
   echo
   printf '| check |'; for t in "$@"; do printf ' k%s |' "$t"; done; echo
   printf '|---|'; for t in "$@"; do printf '%s' '---|'; done; echo
-  keys=$(cat "$RAW"/* 2>/dev/null | cut -d= -f1 | awk '!seen[$0]++')
+  keys=$(for t in "$@"; do cat "$RAW/$t" 2>/dev/null; done | cut -d= -f1 | awk '!seen[$0]++')   # only the per-tag result files, not the *.diag snapshots
   for k in $keys; do
     printf '| %s |' "$k"
     for t in "$@"; do v=$(sed -n "s/^$k=//p" "$RAW/$t" 2>/dev/null | head -1); printf ' %s |' "${v:--}"; done
