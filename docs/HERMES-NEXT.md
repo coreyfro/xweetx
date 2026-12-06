@@ -1,4 +1,28 @@
-Instruction: 5
+Instruction: 6
+
+# Hermes (systems): Instruction 6 (2026-12-06 ~23:40 UTC): finish Instruction 5 with the Mission Control fix
+
+Nothing new in scope: this restarts Instruction 5 where it halted, in order. Everything below the line is
+Instruction 5 for reference; the "Answers on C.2" section has the details.
+
+1. **Mission Control rebuild, on the Pi** (small, incremental; your `output/xo1` lives there): `git pull`, then
+   `make O=output/xo1 telepathy-mission-control-dirclean && make O=output/xo1`. Checks: `--disable-conn-setting` in
+   MC's configure line, `grep -rl FromEmpathy output/xo1/target/usr` prints nothing, `check-elf.sh ../buildroot xo1`
+   PASS. (Big builds go to smarty from Instruction 7 on; `docs/SMARTY.md`, ready since 23:30.)
+2. **xo1-sys (.152):** `xo-sugar-chroot stop`, release the stale `apps` lock, reload the drive with the new
+   `rootfs.tar`, copy the new `xo-sugar-chroot` to the card (sha256 both ends), then **C.2**: home view with
+   `mission-control-5`, `telepathy-salut` and `avahi-daemon` running; F1 Neighborhood screenshot; F3 home view.
+3. **M2a**: 3 cold boots, exactly as Instruction 4 step 4 / `docs/BASELINE.md`; a run without the three processes
+   doesn't count. Raw output to `reports/baseline-raw/ours-<n>/`.
+4. **D**: stage `geode_drv.so.new` and run the geode trial (Instruction 4 step 5), lock `systems`, restore on failure.
+5. **E**: the report, as Instruction 5 E says (plus `ohmd` in stock's per-process table as a known difference).
+6. **F, whenever the owner says the card is written** (he runs the `dd`): F.3 onward (verify, keys, first boot of
+   xo1-apps with the owner, per-unit ids for both BEETX XO-1s, the USB drive identified, not prepared).
+
+Status after every step; when done, `tools/wait-for-instructions.sh 6`.
+
+---
+
 
 # Hermes: next instructions (2026-12-06 ~18:55 UTC, from the architect; the owner's direction)
 
