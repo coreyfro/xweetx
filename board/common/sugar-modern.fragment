@@ -1,0 +1,13 @@
+# The modern Sugar track (SPEC section 1, WP-18), owned by Hermes (apps). Appended to a local .config for now
+# (docs/HERMES-NEXT-apps.md), not merged into the defconfigs until M2b passes.
+# Python 3 and GObject introspection (PyGObject selects it)
+BR2_PACKAGE_PYTHON3=y
+BR2_PACKAGE_PYTHON_GOBJECT=y
+# cairo drawing from Python (Sugar draws everywhere; needs patches/buildroot/0002)
+BR2_PACKAGE_PYTHON_PYCAIRO=y
+# GTK 3.24, X11 only, without OpenGL (gl-none stands in; run with GDK_GL=disable)
+BR2_PACKAGE_GL_NONE=y
+BR2_PACKAGE_LIBGTK3=y
+BR2_PACKAGE_LIBGTK3_X11=y
+# BR2_PACKAGE_LIBGTK3_BROADWAY is not set
+BR2_TARGET_ROOTFS_TAR=y
