@@ -54,6 +54,24 @@ optional second desktop.
   runtime for 0.96-era activities that weren't ported (WP-13). The native compiled shell (section 8) is a
   performance option that must not cost compatibility.
 
+### Two tracks, modern first (owner, 2026-12-06)
+
+* **One repository, one base, two Sugar layers** (not a fork: the base, about 80% of the work, is shared, and two
+  forks would drift, against goal 1):
+  - **modern** (Python 3, GTK3 without OpenGL, Sugar 0.122+): **where new work goes.**
+  - **classic** (Python 2.7, GTK2, Sugar 0.96.3): **frozen**: kept building, no new features. It is M2a's
+    yardstick and the fallback.
+  The package list splits into `base`, `sugar-modern` and `sugar-classic` fragments when the modern layer gets its
+  first packages (WP-18 step 1); switching tracks is then a one-line config change.
+* **Deprecated until modern is proven a dead end:** new work on the classic layer (Python 2 / GTK2 / Sugar 0.96
+  recipes), and the native EFL shell (WP-14). Not deprecated: the shared base, the `geode` driver (GTK3 draws
+  through the same XRender), Telepathy (carried forward with introspection), C librsvg (GTK3 without Rust likely
+  needs it), Rust for new components.
+* **Backtracking is decided by M2b's failure criteria** (section 11), written before any result: first trim the
+  modern track (lean theme, no animations, precompiled bytecode, fewer idle services), then fall back to classic.
+* **No public announcement** (the OLPC-SF post or elsewhere) **until the modern track is further along**; the
+  owner decides when.
+
 ## 2. Hardware summary
 
 | | XO-1 | XO-4 Touch |
@@ -100,7 +118,7 @@ optional second desktop.
 | Area | Decision | Why |
 |---|---|---|
 | SVG rendering | **C librsvg 2.40.21 + libcroco 0.6.13** (`librsvg-legacy`), not Buildroot's Rust librsvg | Sugar 0.96 draws every icon through `rsvg`. The C version is far lighter and faster on the Geode and needs no Rust for i586. **Risk:** unmaintained, with known bugs on malicious SVGs; acceptable because the icons come from trusted bundles on offline laptops. Reversible. It also removes the XO-1 EFL SVG blocker for XWEETX (section 8). |
-| GTK3 | **Not in the image for now** | Buildroot 2026's GTK3 requires Rust and EGL/GL; the XOs have no GL driver. Sugar 0.96 is GTK2. GTK3 activities (WP-13) need a GL-free GTK 3.24 recipe later. |
+| GTK3 | **GTK 3.24 without OpenGL, our recipe** (modern track, WP-18) | Buildroot 2026's GTK3 requires Rust and EGL/GL; the XOs have no GL driver. GTK 3.24 draws with Cairo/XRender; an OpenGL stand-in satisfies the build and `GDK_GL=disable` the run time. |
 | sugar-artwork | Patched: cursor theme, GTK3 theme and legacy icon-name aliases are optional | Their build tools (icon-slicer with host popt, icon-naming-utils with Perl XML::Simple) aren't in Buildroot. X default cursors are used; aliases can be generated later from the mapping data if old activities miss icons. |
 
 ## 4. SD card layout (`board/common/genimage-sd.cfg`)
@@ -337,6 +355,11 @@ Seven milestones, each with a hardware exit test, move as fast as the hardware a
 3. **M2 Sugar on the XO-1:** home view and Journal; the WP-07 stack built.
    **M2b Modern Sugar on the XO-1:** Sugar 0.122+ (Python 3 / GTK3, no OpenGL, the lean theme) reaches its home view
    on the XO-1 and is measured with the M2a protocol, on `fbdev` and on `geode`, beside 0.96.
+   **Failure criteria** (fixed before results; thresholds proposed by the architect, **owner to confirm**):
+   *hard failure*: no home view on the XO-1 after two serious attempts at each blocker (GObject introspection,
+   GTK3 without OpenGL); *poor performance*, any of: idle used memory (with Telepathy) above **150 MB**, any swap
+   used at idle, an activity like Write launching in more than **1.5x** stock's time. Failing means trimming
+   first, then falling back to classic (section 1).
    **M2a Recon parity:** our home view measured against the stock OS on the same XO-1, same protocol, medians of 3
    (`docs/BASELINE.md`). Memory and speed claims wait for it.
 4. **M3 XO-4 boots:** kernel bring-up, then Sugar on the XO-4.

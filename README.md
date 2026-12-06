@@ -39,16 +39,18 @@ its evidence in [`reports/`](reports/).
 
 ```
  XWEETX   the session kids and teachers see
-          v1: Sugar 0.96.3 and its activities (Python 2 / GTK2, the stack the XO-1 was designed for)
-          later: a native, compiled Sugar on EFL/Enlightenment, replacing 0.96 only once it beats it on the XO-1
+          modern (the focus): Sugar 0.122+ on Python 3 and GTK3 without OpenGL. Not built yet.
+          classic (runs today, frozen): Sugar 0.96.3 on Python 2 / GTK2, the yardstick and the fallback
           also: an E16 desktop session, switchable without a reboot; xiox, an NX "thick terminal" for appliances
  BEETX    the base OS: Linux 6.18 LTS + our carried patches, musl, BusyBox, Xorg, NetworkManager
           one SD card, two architectures (i586 and ARMv7), an Open Firmware boot script that picks the right kernel
 ```
 
-Why Sugar 0.96: the XO-1's Geode is an i586 CPU without SSE2, which nearly all modern software now assumes, and
-Buildroot's GTK3 is built to need OpenGL and Rust, which the XO-1 lacks (a GL-free GTK3 is possible, and heavier). 0.96 is the last Sugar on GTK2, so we rebuild that stack from
-source on a current base. The reasoning for every such choice is in [`docs/SPEC.md`](docs/SPEC.md).
+Why both: the XO-1's Geode is an i586 CPU without SSE2, which nearly all modern software now assumes, and
+Buildroot's GTK3 is built to need OpenGL and Rust, which the XO-1 lacks. GTK 3.24 can draw without OpenGL, so
+modern Sugar is the goal; whether it is fast enough on 256 MB is measured against classic Sugar 0.96, the last Sugar
+on GTK2, with failure criteria written down in advance. The reasoning for every such choice is in
+[`docs/SPEC.md`](docs/SPEC.md).
 
 ## Try it
 
