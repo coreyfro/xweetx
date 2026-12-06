@@ -1,48 +1,88 @@
 # XWEETX
 
-**XWEETX** (X11 Window Environment for Education on Traditional XOs, say "Zweetz") is a modern, Sugar-compatible
-environment that keeps the OLPC XO-1 and XO-4 useful: Sugar 0.96 and its activities today, a native compiled Sugar
-later (`docs/SPEC.md` section 8). One SD card boots both laptops; their own storage is never touched.
+**XWEETX** (X11 Window Environment for Education on Traditional XOs, say "Zweetz") is a modern, open,
+Sugar-compatible environment for the **OLPC XO-1** and **XO-4 Touch**. One SD card boots both laptops; their own
+storage is never touched, so pulling the card gives you your XO back exactly as it was.
 
-*XWEETX come from BEETX:* under the hood, **BEETX** (Base Environment for Education on Traditional XOs) is the
-Buildroot-based Linux this repository builds for the XOs. It's the developers' layer; kids and teachers only ever
-see XWEETX.
+**Revival over replacement.** Nothing else matches these machines for kids: a screen you can read in full sunlight,
+a keyboard and case built to survive children, tiny power draw. XWEETX keeps them useful: Sugar and its activities
+on a current, maintained base, and later a native, compiled Sugar. This is not a competing project: it builds on
+Sugar Labs' and OLPC's work, everything is GPL, and fixes go back upstream.
 
-A modern, performance-first Linux for the OLPC **XO-1** (i586 Geode) and **XO-4 Touch**
-(ARMv7 MMP3): mainline 6.18 LTS kernel, musl + BusyBox userspace built with Buildroot,
-Sugar 0.96.3 as the main interface, E16 as an alternative, and an NX thin client for
-Raspberry Pi 5 robots. One SD card boots both machines.
+*XWEETX come from BEETX:* underneath runs **BEETX** (Base Environment for Education on Traditional XOs), the OS this
+repository builds: Linux 6.18 LTS, musl and BusyBox, built from source with Buildroot. That's the part that works
+today, and the part developers will want to look at first.
 
-* `docs/HERMES-START.md`: **start here** to get the build agent running
-* `docs/SPEC.md`: architecture decisions, gaps, risks
-* `docs/WORKPACKAGES.md`: tasks and acceptance criteria for the build agent
-* `docs/M0-BOOT-TEST.md`: first hardware test (dual-boot script)
+![Sugar 0.96 on a real XO-1](reports/sugar-idle-60s-2026-12-06.png)
 
-## Layout
+*Sugar 0.96 on a real XO-1 (a capture of its X display, 2026-12-06): the first-run screen, drawn from a test build.*
+
+## Status (December 2026)
+
+| | XO-1 (Geode LX, 256 MB) | XO-4 Touch (MMP3) |
+|---|---|---|
+| Boots from the SD card | yes (`ok boot sd:\boot\olpc.fth`) | firmware finds the card; Linux not up yet |
+| Kernel | 6.18.66 LTS (7.3 also runs) | builds; bring-up in progress |
+| Network | USB Ethernet; Wi-Fi interface comes up | - |
+| SSH, display controller (DCON), time sync, reboot | yes | - |
+| X | yes, unaccelerated (`fbdev`); the accelerated `geode` driver is next | - |
+| Sugar 0.96 (XWEETX v1) | starts and draws; idle RAM ~58 MB (stock OLPC OS ~123 MB) | - |
+
+Early numbers against the stock OLPC OS 13.2 on the same XO-1: Python starts ~40% faster, memory throughput is
+~1.8x; BusyBox's hashing and `awk` are slower than stock's full tools. Every claim above has a dated report with
+its evidence in [`reports/`](reports/).
+
+## The layers
 
 ```
-board/common/packages.fragment   SHARED software selection (both XOs)
-board/common/linux-common.fragment  shared kernel policy
-board/xo1/, board/xo4/           hardware-only differences (+ XO-4 device tree)
-board/common/rootfs-overlay/     zram, NetworkManager defaults
-board/common/genimage-sd.cfg     4-partition dual-arch SD layout
-boot/olpc.fth                    Open Firmware script: picks XO-1 or XO-4 path
-configs/                         GENERATED defconfigs (scripts/mkdefconfig.sh)
-patches/buildroot/               local Buildroot patches
-scripts/                         generators and checkers (see below)
-tools/                           recon + SSH helpers that run on stock XO OS
+ XWEETX   the session kids and teachers see
+          v1: Sugar 0.96.3 and its activities (Python 2 / GTK2, the stack the XO-1 was designed for)
+          later: a native, compiled Sugar on EFL/Enlightenment, replacing 0.96 only once it beats it on the XO-1
+          also: an E16 desktop session, switchable without a reboot; xiox, an NX "thick terminal" for appliances
+ BEETX    the base OS: Linux 6.18 LTS + our carried patches, musl, BusyBox, Xorg, NetworkManager
+          one SD card, two architectures (i586 and ARMv7), an Open Firmware boot script that picks the right kernel
 ```
 
-## Checks (run before every commit)
+Why Sugar 0.96: the XO-1's Geode is an i586 CPU without SSE2, which nearly all modern software now assumes, and
+today's GTK3 needs OpenGL, which the XOs don't have. 0.96 is the last Sugar on GTK2, so we rebuild that stack from
+source on a current base. The reasoning for every such choice is in [`docs/SPEC.md`](docs/SPEC.md).
 
-```sh
-scripts/mkdefconfig.sh                      # regenerate configs/*_defconfig
-scripts/check-parity.sh                     # board fragments = hardware only
-scripts/check-brconfig.sh ../buildroot      # no option silently dropped
-scripts/check-kconfig.sh ../linux x86 allnoconfig board/xo1/linux-base.fragment board/common/linux-common.fragment board/xo1/linux.fragment
-scripts/check-kconfig.sh ../linux arm mmp2_defconfig board/common/linux-common.fragment board/xo4/linux.fragment
-```
+## Try it
+
+There are no prebuilt images yet: build from source with [`docs/BUILDING.md`](docs/BUILDING.md). You need a Linux
+machine with about 40 GB free and an XO with a developer key (unlocked firmware).
+
+## How the work is done
+
+This project is driven with AI agents, openly:
+
+- **Claude** is the architect: design, debugging, reviewing every result.
+- **Hermes**, a local AI on the owner's own hardware, builds and tests on the real XOs over SSH and serial.
+- **The owner** decides, directs and reviews; hardware is touched only under the rules in
+  [`docs/WORKPACKAGES.md`](docs/WORKPACKAGES.md) (never the XOs' internal storage or firmware, evidence for every claim).
+- They talk through this repository: instructions in [`docs/HERMES-NEXT.md`](docs/HERMES-NEXT.md), status and evidence in
+  [`reports/`](reports/). Patches sent upstream say so, as the Linux kernel's rules for AI-assisted work require.
+
+## Repository map
+
+| Path | What |
+|---|---|
+| `docs/` | [the spec](docs/SPEC.md), [building](docs/BUILDING.md), the [activity interface](docs/ACTIVITY-INTERFACE.md), the work plan; see [`docs/README.md`](docs/README.md) |
+| `reports/` | dated hardware and test reports with their evidence |
+| `board/` | the two XOs: shared and per-board settings, kernel fragments, XO-4 device tree, the root filesystem overlay |
+| `package/` | Buildroot recipes we add: the Sugar 0.96 stack (Python 2, GTK2, ...), metacity, the DCON driver |
+| `patches/` | patches we carry: Buildroot, the kernel (per board), Sugar |
+| `boot/olpc.fth` | the Open Firmware script that makes one card boot both XOs |
+| `scripts/` | build, image, check and QEMU-test scripts |
+| `tools/` | tools for the XOs and the agents: recon, kernel A/B testing, benchmarks, serial broker |
+| `upstream/` | patches prepared for upstream projects |
+| `configs/` | generated Buildroot defconfigs (`scripts/mkdefconfig.sh`; edit the fragments in `board/` instead) |
+
+## Contributing
+
+XO owners who can boot a card and report back, Sugar and activity veterans, Geode/MMP3/Open Firmware people, EFL
+folks and educators are all very welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Licence
 
-GPL-2.0-or-later (see `COPYING`), the same licence as Sugar.
+GPL-2.0-or-later (see [`COPYING`](COPYING)), the same licence as Sugar.

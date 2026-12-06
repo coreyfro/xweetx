@@ -118,7 +118,7 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
   firmware-frozen display, no NAND driver). DNS gap fixed in the image: `/etc/resolv.conf` now points at
   NetworkManager's file, and a dispatcher hook makes chrony re-resolve when the network comes up.
   The XO-1 now boots from SD by default (owner's firmware setting).
-- **2026-11-11:** M1 done on the XO-1 (`docs/HW-REPORT-2026-11-11-m1.md`): booted from the SD slot, Ethernet,
+- **2026-11-11:** M1 done on the XO-1 (`docs/history/HW-REPORT-2026-11-11-m1.md`): booted from the SD slot, Ethernet,
   key-only SSH, display driver. NAND incident (our `cafe_nand` wrote a stray bad-block table) checked and closed:
   the firmware and the stock OS still use the original tables. Fixes: no internal-flash driver in the XO-1 kernel;
   chrony time sync on both XOs (the XO-1 booted in 2013), cross-built and checked for SSE. Next: Hermes rebuilds
@@ -132,7 +132,7 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 - **Owner decisions (2026-11-11):** `docs/SPEC.md` is the one spec; the lifecycle plan moved into it as section 12
   (the Docs page is now a readable copy). **v1's date is TBD**: the release train runs regardless and v1 rides
   whichever release is ready. Dev/release image switch: explained, owner to decide.
-- **Second-pass review (2026-11-10), details in `docs/HW-REPORT-2026-11-10.md`:** the Open Firmware source
+- **Second-pass review (2026-11-10), details in `docs/history/HW-REPORT-2026-11-10.md`:** the Open Firmware source
   confirms the 8.3-names finding, but shows the "XO-1 can't read its SD slot" conclusion was **not** established:
   the firmware miscounted clusters on our old FAT16 boot partition and parsed it as FAT32. The corrected card will
   probably boot straight from the slot; WP-HW3 now tests **slot first, stick as fallback**. Also fixed before the
@@ -140,7 +140,7 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
   `\sshkeys.pub` on the boot partition (there was no way to log in remotely); USB keyboards/mice enabled;
   `check-kconfig.sh` now fails properly. Verified: both kernels' configs clean, XO-1 kernel and the DCON module
   for both boards compile, both media images pass `check-bootmedia.py`.
-- **M0 on the XO-1 done (2026-11-10, `docs/HW-REPORT-2026-11-10.md`):** `olpc.fth` works on the real XO-1. Two
+- **M0 on the XO-1 done (2026-11-10, `docs/history/HW-REPORT-2026-11-10.md`):** `olpc.fth` works on the real XO-1. Two
   firmware limits found and fixed: it can't read cards in its own SD slot (Linux can), and it can't read FAT long
   file names. The XO-1 now starts from a **USB boot stick** (`ok boot u:\boot\olpc.fth`) built by `mk-sdimage.sh`,
   with Linux on the card in the slot. Boot partition forced FAT32; kernels renamed `bzimage.xo1` / `zimage.xo4`.
@@ -215,7 +215,7 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
   Cortex-A15 (superset of the PJ4B: ARMv7, NEON, VFPv3), 2 GB, 2 cores. 9/9 services OK, no illegal instructions,
   no ENOSYS, iwd not started, LABEL mounts fail only for lack of SD partitions. Test-only kernel = real XO-4 config
   + `board/xo4/qemu-test.fragment` (virt board, PL011 serial, virtio). Both images now pass a userspace boot test.
-- **First Hermes build on the Pi 5 (2026-11-08): PASS** (`docs/BUILD-REPORT-2026-11-07.md`, reviewed by the architect).
+- **First Hermes build on the Pi 5 (2026-11-08): PASS** (`docs/history/BUILD-REPORT-2026-11-07.md`, reviewed by the architect).
   Fresh build: XO-1 1 h 29 m, XO-4 1 h 29 m, SD image OK. QEMU test PASS: 9/9 services, no illegal instructions,
   no ENOSYS. **All four QEMU-found fixes are now verified in a real build** (zram swap checked inside the guest).
   * Review note: the kernel lines missing from the serial capture are from `loglevel=6` hiding INFO messages,
