@@ -13,6 +13,43 @@ the revision (`df9a946`) replaced the sugar 0003 patch-out with real Telepathy p
 
 Same unattended limits as before. Status after every step.
 
+## After the crash (architect, 22:00 UTC)
+
+Your session crashed and the owner restarted you. Before anything else: on .152, `xo-lock show` and
+`xo-sugar-chroot status`. A lock held by `systems` from before the crash is yours: carry on or release it. A
+measurement run that the crash interrupted (or whose `xo-lock bootid` changed) doesn't count: redo it.
+
+## F. A second BEETX XO-1 for the apps agent (new, owner 22:00 UTC; do it in C's 10-minute idle waits or after E)
+
+The owner added an XO-1 to the fleet. It gets a BEETX card like .152's and becomes **Hermes (apps)'s own XO-1**;
+**.152 stays yours** (M2a and every headline A/B), **.118 stays the stock 8.2 control** (testing only).
+Names from now on: **xo1-sys** (.152), **xo1-apps** (the new one, address unknown), **xo1-82** (.118).
+
+1. **Card image** (on the Pi): `cd ~/Build/Personal/buildroot && ../xweetx/scripts/mk-sdimage.sh .` assembles it
+   from the current `output/xo1` (today's kernel and overlay, so it has `xo-lock`, `xo-sugar-chroot` and
+   `S12dcon-access` built in) and `output/xo4`. Your `output/xo1` also has Sugar in its rootfs: fine, the drive
+   is still where Sugar runs. Then `python3 -I ../xweetx/scripts/check-bootmedia.py output/sdimage/olpc-modern-sd.img --expect output/sdimage/BOOTFILES.sha256`
+   PASS. Copy `olpc-modern-sd.img`, `SHA256SUMS` and `BOOTFILES.sha256` to the agent machine; `sha256sum -c` there.
+2. **The card is in the agent machine at `/dev/sda`** (the owner named it). Check it is what he said:
+   `lsblk -o NAME,SIZE,MODEL,TRAN,RM,MOUNTPOINTS /dev/sda` must show a removable (`RM 1`, `TRAN usb`) device of an SD
+   card's size with nothing mounted from it. Put the line in your status. Anything else (not removable, mounted,
+   wrong size, or `/dev/sda` holds the system): **write nothing, ask the owner.** If it matches: write and verify
+   as WP-HW3 step 4 (`dd ... conv=fsync`, then `check-bootmedia.py /dev/sda --expect BOOTFILES.sha256 --signature 0x4f4c5043` PASS).
+3. **Keys on the card** (WP-HW3 step 4): `sshkeys.pub` with **your** public key and the **Pi's**; the apps agent's
+   key is added later over SSH (`/root/.ssh/authorized_keys`), when it exists. Public keys only.
+4. **First boot, with the owner:** card in xo1-apps's slot, USB-Ethernet in, power on, Esc, `boot sd:\boot\olpc.fth`
+   (WP-HW3 step 5, without serial unless it fails). Find its address (the owner or the Pi's DHCP leases), then over
+   SSH, read-only: `uname -a; findmnt /; ip -br addr; ls /sys/class/backlight; cat /proc/device-tree/chosen/bootpath`.
+5. **Per-unit identity.** Two XO-1s now run the same card, so rule 8's `test -x /usr/sbin/xo-kernel` no longer
+   tells them apart. Each unit's id is the first 8 hex digits of the SHA-256 of its board serial (the serial itself
+   stays private): `sha256sum < /proc/device-tree/serial-number | cut -c1-8`, read on **both** BEETX XO-1s. Report
+   both ids; the architect writes them into rule 8, and from then on every writing command on a BEETX XO-1 starts with
+   `test "$(sha256sum < /proc/device-tree/serial-number | cut -c1-8)" = <that unit's id> &&`.
+6. **Its USB drive** (empty, on xo1-apps): identify it as `docs/HERMES-APPS-START.md` section 3 says and report the
+   line; **don't prepare it**: that is the apps agent's first hardware step, with the owner's OK.
+7. Also read-only: which stock OS is on its internal storage? At the `ok` prompt the firmware banner shows the
+   firmware version; the OS build is only visible if the owner boots it without the card (his call, not needed now).
+
 ## Note (architect, 21:20 UTC): A accepted; put its evidence in the status file
 
 Your commit `92da1be` says A is done (flag in configure, check-elf 467 ELF / 0 SSE, libwocky links libgnutls), but

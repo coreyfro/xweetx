@@ -40,8 +40,9 @@
    **Lanes (2026-12-06, owner: two Strix Halos, one Hermes each):** *systems* = BEETX: the base, kernels, boot,
    drivers (`geode`), one build for every XO (WP-17), the XO-4 (M3), the fleet, and M2a/A-B measurements on the
    main XO-1. *apps* = XWEETX: the **modern Sugar track** (WP-18, M2b) first, then keeping classic Sugar building,
-   activities, the Rust pilot (WP-16). The apps agent gets **its own XO-1** (owner's choice of unit) so the two
-   don't share a USB drive; headline measurements still run on the main XO-1 under the lock.
+   activities, the Rust pilot (WP-16). The apps agent has **its own XO-1, xo1-apps** (added by the owner 2026-12-06),
+   so the two don't share a USB drive; systems keeps **xo1-sys** (.152), where every headline measurement runs (the
+   apps agent measures there only under the lock). **xo1-82** (.118, stock 8.2) is the control, testing only.
    Git: each agent commits only its own reports and the files its work package owns, and runs `git pull --rebase`
    before every push. Shared files (defconfigs, kernel fragments, the rootfs overlay, other agents' reports) go
    through the architect.
