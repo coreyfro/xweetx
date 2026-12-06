@@ -18,7 +18,7 @@ sudo ./setup-x2go-kiosk.sh http://localhost/                    # CoderBot UI UR
 sudo ./add-xo-key.sh xo01.pub                                   # each XO's public key
 ```
 
-## On the XO (once the OLPC Modern image has nx-libs + pyhoca-cli: WP-09)
+## On the XO (once the BEETX image has nx-libs + pyhoca-cli: WP-09)
 ```sh
 pyhoca-cli --server 10.42.0.1 -u robot --ssh-privkey ~/.ssh/robot_ecdsa \
     -c /usr/local/bin/coderbot-kiosk --link adsl --pack 16m-jpeg-7 \

@@ -87,7 +87,7 @@ make BR2_EXTERNAL=../olpc-modern O=output/xo4 xo4_defconfig
 Replaces WP-02's boot plan. Needs a card built from `main` at or after the commit that added this WP
 (XO-4 device tree: crash-log RAM region, internal eMMC disabled; kernel: no MTD).
 **What we expect:** the XO-4 firmware (Q7C07) searches `u:` then `ext:` for `\boot\olpc.fth`, so with the card in
-the slot it should start our script **by itself** and print `OLPC Modern: XO-4 (ARM) -- loading \boot\zimage.xo4`.
+the slot it should start our script **by itself** and print `BEETX: XO-4 (ARM) -- loading \boot\zimage.xo4`.
 The kernel's own messages appear on the screen (simple framebuffer at 0x7fc00000) and, once USB is up, on the
 null-modem cable (`console=ttyUSB0`). Root is `PARTUUID=4f4c5043-03`, the same card.
 
@@ -95,7 +95,7 @@ null-modem cable (`console=ttyUSB0`). Root is `PARTUUID=4f4c5043-03`, the same c
    `tools/xo_serial_broker.py --port /dev/ttyUSBx --log-dir serial-logs` **before** power-on. The card's
    `\sshkeys.pub` (copied for the XO-1) works here too: it's the same boot partition.
 1. **Owner:** card in the XO-4's slot, power on, don't touch the keyboard. Note what the screen shows: the
-   firmware banner, our `OLPC Modern: XO-4` line, kernel text, or nothing. If the firmware boots the stock OS
+   firmware banner, our `BEETX: XO-4` line (`OLPC Modern: XO-4` on cards built before 2026-12-06), kernel text, or nothing. If the firmware boots the stock OS
    instead, power off and try again with Esc then `boot ext:\boot\olpc.fth`; record both.
 2. **If it reaches userspace** (SSH answers on the address the adapter gets, or a login prompt on screen):
    `uname -a; cat /proc/device-tree/model; cat /proc/cmdline; findmnt /; ls /dev/mmcblk*; ip -br addr;

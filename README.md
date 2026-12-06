@@ -1,4 +1,10 @@
-# OLPC Modern
+# BEETX
+
+*XWEETX come from BEETX.*
+
+**BEETX** (Boot Environment for Education on Traditional XOs) is the operating system; **XWEETX**
+(X11 Window Environment for Education on Traditional XOs) is its education interface: Sugar 0.96 today, a native
+compiled Sugar later (`docs/SPEC.md` section 8).
 
 A modern, performance-first Linux for the OLPC **XO-1** (i586 Geode) and **XO-4 Touch**
 (ARMv7 MMP3): mainline 6.18 LTS kernel, musl + BusyBox userspace built with Buildroot,
