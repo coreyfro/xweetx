@@ -112,6 +112,13 @@ armed() { [ "$(flag_get)" = A ]; }
 BOOTPATH=${XO_KERNEL_TEST_BOOTPATH:-/proc/device-tree/chosen/bootpath}
 booted_from() { if [ -r "$BOOTPATH" ]; then tr -d '\000' < "$BOOTPATH"; else echo "(unknown)"; fi; }
 elsewhere() { case "$(booted_from)" in *usb*|*USB*|*nand*|*NAND*) return 0 ;; esac; return 1; }
+# Two agents share the XO: kernel switches only by the lock holder, or with the lock free (xo-lock).
+# XO_LOCK_AS names the caller (default "systems", the kernel agent).
+need_lock() {
+  command -v xo-lock >/dev/null 2>&1 || return 0
+  h=$(xo-lock holder 2>/dev/null || true)
+  [ -z "$h" ] || [ "$h" = "${XO_LOCK_AS:-systems}" ] || die "the XO is locked by '$h' ($(xo-lock show | sed -n 's/^lock: *held by [^:]*: //p')): not switching kernels"
+}
 need_card_boot() {
   elsewhere || return 0
   die "this boot came from $(booted_from), not the card on /boot: a change here would not reach the
@@ -150,12 +157,12 @@ list)
   done
   ;;
 use)
-  t=${2:?usage: xo-kernel use TAG}; check_tag "$t"; need_card_boot
+  t=${2:?usage: xo-kernel use TAG}; check_tag "$t"; need_card_boot; need_lock
   install_as "$B/k$t.$EXT" "$ACTIVE"
   say "every normal boot now runs k$t ($ACTIVE)"
   ;;
 try)
-  t=${2:?usage: xo-kernel try TAG}; check_tag "$t"; need_card_boot
+  t=${2:?usage: xo-kernel try TAG}; check_tag "$t"; need_card_boot; need_lock
   if ! grep -qx "$t" /lib/modules/*/.xo-tag 2>/dev/null && [ "$t" != "$RELEASE_TAG" ]; then
     echo "xo-kernel: warning: no /lib/modules/*/.xo-tag says '$t': its modules may be missing" >&2
   fi
@@ -164,6 +171,7 @@ try)
   say "armed: the next boot runs k$t ONCE, then the active kernel ($(tag_of "$B/$ACTIVE")) again; reboot when ready"
   ;;
 untry)
+  need_lock
   flag_set N
   [ -f "$B/k$RELEASE_TAG.$EXT" ] && install_as "$B/k$RELEASE_TAG.$EXT" "$ALT"
   say "trial cancelled; alternate slot back to the release kernel (k$RELEASE_TAG)"

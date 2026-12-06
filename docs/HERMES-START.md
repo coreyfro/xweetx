@@ -87,6 +87,16 @@ All three (both QEMU tests and check-elf) must print `PASS`. On the Pi it builds
   then talk only through `tools/xo_serial_client.py`. Never open the tty directly.
 * First boot test: `docs/M0-BOOT-TEST.md`.
 
+## Two agents (2026-12-06)
+
+There is now a second agent, **Hermes (apps)** (`docs/HERMES-APPS-START.md`): Sugar and activities, built on its own
+Strix Halo, run on the XO-1 from a USB drive in a chroot. This agent is **Hermes (systems)**: the card, kernels, boot,
+drivers, power; builds on the Pi 5. Rule 10 (the XO lock) applies to both: `tools/kernel-ab.sh` takes the lock as
+`systems` itself and refuses to start if `xo-lock` is missing on the XO or the apps agent holds it. Install
+`/usr/sbin/xo-lock` (and `xo-sugar-chroot`, which the apps agent needs) from `board/common/rootfs-overlay/usr/sbin/`
+the usual way (SSH pipe, identity check, chmod 755, sha256 on both ends). Don't remove the apps agent's USB drive
+or anything under `/mnt/xosugar`.
+
 ## 5. Briefing to paste into a NEW Hermes chat (rewritten 2026-12-05)
 
 Paste everything inside the block. It assumes nothing from earlier chats.
