@@ -110,6 +110,9 @@ start)
   chroot "$M" /bin/sh -c 'd=$(readlink /var/lib/dbus 2>/dev/null) && mkdir -p "$d"
     [ -s /etc/machine-id ] || dbus-uuidgen --ensure=/etc/machine-id' || true
   chroot "$M" /bin/sh -c 'id olpc >/dev/null 2>&1 || adduser -D -h /home/olpc olpc; [ -x /etc/init.d/S36gconf-schemas ] && /etc/init.d/S36gconf-schemas start' || true
+  # olpc must be in video for the DCON and backlight (the card's S12dcon-access opens them to that group)
+  chroot "$M" /bin/sh -c 'id -nG olpc | grep -qw video || addgroup olpc video' || true
+  [ -x /etc/init.d/S12dcon-access ] && /etc/init.d/S12dcon-access start
   # Avahi (Salut, the Neighborhood) is a system-bus service, and the system bus is the card's. A card built before
   # avahi joined the base image has neither: give the card's bus the policy and run the daemon from the chroot
   # (as root, since the card has no avahi user; the policy lets root own the name). 'stop' ends it with the rest.
