@@ -53,6 +53,7 @@ lifecycle plan. The Claude Docs page "OLPC Modern: As-Built Specification" is a 
 | XO-4 lowmem | `VMSPLIT_2G` + HIGHMEM | Puts nearly all 2 GB in lowmem; HIGHMEM is being deprecated upstream. |
 | Network | NetworkManager + wpa_supplicant (iwd also shipped) | Sugar talks to NM over D-Bus. Power save off. The wpa_supplicant/iwd choice is made at M4. |
 | SSH | dropbear | Small. |
+| Languages | **C** for EFL/Enlightenment glue and the revived legacy stack; **Rust** for new non-UI components (decided 2026-12-06, section 8); shell for boot-path tools | Rust: memory safety where code faces the network or outside files, at C's speed. Its cost on the XO-1 is per-process memory, so few Rust processes. |
 | Graphics | Xorg; `geode` driver on the XO-1, `fbdev` on simpledrm on the XO-4 | Sugar 0.96 and E16 are X11-only. |
 | Interfaces | Two sessions: **XWEETX** (education, the default) and **Enlightenment** (desktop). See section 9. | Decided 2026-11-07. |
 | XWEETX v1 | **Sugar 0.96.3** (`sugar`/`sugar-toolkit` 0.96.3, `sugar-datastore` 0.96.0) plus activities | Same Python 2/GTK2 footprint as 0.94, but already speaks the NetworkManager 0.9+ API (0.94 targets the API removed in 2011). Decided 2026-11-07. |
@@ -145,7 +146,7 @@ activity interface.
  Enlightenment (window manager + compositor)
    |- profile "XWEETX":  home view, frame, Journal, control panel (E modules/gadgets)
    |- profile "Desktop": stock Enlightenment (would replace E16 if WP-14 passes)
-   |- native activities: C or plain Lua 5.4 on EFL
+   |- native activities: C, Rust or plain Lua 5.4 on EFL
    `- legacy activities: Sugar 0.96 (Py2/GTK2) and 0.12x (Py3/GTK3) runtimes, unchanged
  EFL: Evas canvas, Edje themes (Sugar look), Elementary widgets, Ecore_IMF input
       methods, HarfBuzz/FriBidi text, Eet storage
@@ -164,6 +165,21 @@ read and reuse Sugar code wherever that's faster.
   icons to a cache at first boot. Check whether EFL's built-in vector engine avoids librsvg.
 * Modern Enlightenment always composites, in software on the XO-1. This is the main
   performance risk, and WP-14 measures it. Animations are off on the XO-1.
+
+**Rust (owner's decision, 2026-12-06): part of XWEETX's future, alongside C.** A hybrid, like Linux itself.
+* *Where:* network-facing code (collaboration, the xiox appliance side, updaters), parsers for anything from
+  outside (Journal metadata, activity bundles, downloads), long-running services of the native shell (one service
+  process on D-Bus, e.g. with `zbus`), new BEETX tools where a crash would hurt. *Not:* EFL UI glue (EFL is C; its
+  Rust bindings are immature), the revived legacy stack, tiny boot-path tools.
+* *Speed:* the same as C (same LLVM back end). *Memory:* Rust's standard library and crates are linked into each
+  program, not shared like musl or GLib (a small test binary: ~490 KB stripped), so on the XO-1 prefer one larger
+  Rust process or a multi-call binary over many small ones. The XO-4's 2 GB doesn't care.
+* *Rules on the XO-1:* target `i586-unknown-linux-musl` (Buildroot picks it for `BR2_x86_geode`; checked
+  2026-12-06: a test binary had no SSE or CMOV), `opt-level = "s"`, LTO, `panic = "abort"`, few crates and none
+  that assume SSE2 (some crypto crates do; `check-elf.sh` enforces it), Buildroot's prebuilt host Rust.
+* *Kernel:* Linux 6.18's Rust supports 32-bit ARMv7 (the XO-4) but x86 only as 64-bit, so no Rust drivers on the
+  XO-1 kernel for now.
+* *Proof first:* WP-16, a measured Rust pilot on the XO-1, before Rust spreads.
 
 **Gate:** Sugar 0.96 remains the XWEETX v1 shell, and E16 the desktop, until WP-14 shows the native XWEETX
 beating 0.96 on the XO-1 (memory, startup time, responsiveness) with correct
