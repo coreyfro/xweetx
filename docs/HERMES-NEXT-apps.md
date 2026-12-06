@@ -15,9 +15,8 @@ hardware in this instruction (the owner is choosing your XO-1). Status after eve
    then Buildroot with both of our patches:
    `cd ~/Build/Apps && git clone --depth 1 --branch 2026.02.3 https://gitlab.com/buildroot.org/buildroot.git && cd buildroot && git apply ../xweetx/patches/buildroot/*.patch`.
    Never build or edit in `~/Build/Personal/` (Hermes systems' workspace); reading its logs is fine.
-3. Shared rules for the Pi: `export BR2_DL_DIR=~/Build/Personal/dl` (one download cache) and **every build under
-   `flock ~/Build/build.lock`** so the two agents' builds queue instead of running at once. If the lock is busy, say
-   so in your status and wait.
+3. Shared rules for the Pi: `export BR2_DL_DIR=~/Build/Personal/dl` (one download cache; Buildroot locks each
+   package's download). You and Hermes (systems) **build at the same time** (owner, 22:30 UTC); if a compile is killed (`Killed` or `signal 9` in the log: the Pi ran out of memory), rerun that build with `BR2_JLEVEL=2` and say so in your status.
 4. Report: `uname -a`, `nproc`, `free -h`, `df -h ~/Build`, which model you run on.
 
 ## B. (dropped: the classic build already exists on this Pi, in Hermes systems' workspace)
@@ -48,7 +47,7 @@ grep -E '^BR2_PACKAGE_(PYTHON3|PYTHON_GOBJECT|PYTHON_PYCAIRO|GOBJECT_INTROSPECTI
 
 The grep must show the seven `=y` and `BR2_PACKAGE_PROVIDES_LIBGL="gl-none"` (the architect checked this resolves).
 Then build in tmux, log to `~/Build/Apps/build-logs/apps-modern-probe-<date>.log`:
-`cd ~/Build/Apps/buildroot && BR2_DL_DIR=~/Build/Personal/dl flock ~/Build/build.lock nice make O=output/xo1-modern`.
+`cd ~/Build/Apps/buildroot && BR2_DL_DIR=~/Build/Personal/dl make O=output/xo1-modern`.
 On the Pi this is a long build (a fresh toolchain, QEMU, a host Rust for one GTK build tool, GTK 3): hours, fine.
 GObject introspection runs XO-1 programs during the build under QEMU's user mode (the kind of step that broke
 Telepathy Salut on the Pi): if it fails, report the first error with 30 lines of context and the command line that

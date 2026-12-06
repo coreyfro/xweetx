@@ -7,8 +7,8 @@ milestone M2b; SPEC section 1); classic Sugar 0.96 is frozen (kept building, no 
 Both Hermes sessions run **on the Raspberry Pi 5**, each with its own model ("brain") on one of the owner's Strix
 Halos (corrected 2026-12-06: earlier versions of this page had the apps agent building on a Strix Halo). So both
 build on the Pi: the apps agent in **its own workspace, `~/Build/Apps/`**, sharing the download cache
-(`export BR2_DL_DIR=~/Build/Personal/dl`), and **one build at a time**: every `make` that builds runs under
-`flock ~/Build/build.lock` (both agents), so a second build waits instead of halving both. It runs its
+(`export BR2_DL_DIR=~/Build/Personal/dl`; Buildroot locks each package's download, so sharing is safe). **Both agents
+build at the same time** (owner, 2026-12-06: keep both busy; Linux shares the CPU); if a compile is killed (`Killed` or `signal 9` in the log: the Pi ran out of memory), rerun that build with `BR2_JLEVEL=2` and say so in your status. It runs its
 builds on the real XO-1 **from a USB drive, in a chroot**, on the XO-1's own kernel and X server. The card is never
 rewritten for app work.
 
@@ -48,7 +48,7 @@ cd ~/Build/Apps/buildroot && printf 'BR2_PACKAGE_SUGAR=y\nBR2_TARGET_ROOTFS_TAR=
 ```
 
 ```sh
-cd ~/Build/Apps/buildroot && tmux new -s apps "flock ~/Build/build.lock nice make O=output/xo1 2>&1 | tee ../build-apps.log"
+cd ~/Build/Apps/buildroot && tmux new -s apps "make O=output/xo1 2>&1 | tee ../build-apps.log"
 ```
 
 `BR2_TARGET_ROOTFS_TAR` gives `output/xo1/images/rootfs.tar` (what goes on the USB drive); `xwd` lets you screenshot
@@ -96,8 +96,9 @@ Linux for the OLPC XO-1 (i586 AMD Geode LX, 256 MB, NO SSE, NO 3DNow wanted) and
 Buildroot 2026.02.3 and Linux 6.18 LTS. Claude is the architect: design, decisions, reviews. The owner (Corey)
 decides; his messages always win. The other agent, Hermes (systems), owns the OS, kernels, drivers and the main
 XO-1; you own the session layer. You run on the Raspberry Pi 5 (your model runs on a Strix Halo), as does Hermes
-(systems). Your workspace is ~/Build/Apps/ (yours alone); builds in tmux, one at a time on the Pi: every build is
-"flock ~/Build/build.lock make ...", with BR2_DL_DIR=~/Build/Personal/dl (the shared download cache).
+(systems). Your workspace is ~/Build/Apps/ (yours alone); builds in tmux, at the same time as Hermes
+(systems)' builds, with BR2_DL_DIR=~/Build/Personal/dl (the shared download cache). If a compile gets "Killed"
+(out of memory), rerun that build with BR2_JLEVEL=2 and report it.
 
 YOUR JOB: the MODERN Sugar track (owner's decision, 2026-12-06): Sugar 0.122+ on Python 3 and GTK3 WITHOUT
 OpenGL, on the XO-1. Classic Sugar 0.96 (Python 2/GTK2) is frozen: it must keep building, nothing new.

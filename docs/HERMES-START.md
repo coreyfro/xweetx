@@ -20,7 +20,7 @@ Layout used below (everything side by side under `~/Build/Personal/`):
 * 64-bit Raspberry Pi OS (`uname -m` prints `aarch64`).
 * Build on an **NVMe or USB SSD** (35–40 GB free), not the SD card.
 * Active cooling; 8 GB RAM (with 4 GB, add swap on the SSD).
-* Run builds inside `tmux`, so a dropped session doesn't kill them; wrap them in `flock ~/Build/build.lock` (one build at a time with the apps agent).
+* Run builds inside `tmux`, so a dropped session doesn't kill them. The apps agent builds at the same time in `~/Build/Apps/`.
 * Measured: a fresh build takes about 3 hours for both images (1 h 29 m each, 2026-11-08).
 
 ## 1. One-time setup on the Pi 5 (about 10 minutes, mostly downloads)
@@ -115,8 +115,8 @@ HOW WE TALK (rule 11): the repo is the mailbox.
   after EVERY step. When done or blocked: tools/wait-for-instructions.sh 5 (it waits for Instruction 6).
 
 WHERE THINGS ARE
-- You run on the Raspberry Pi 5 (your model on a Strix Halo); builds run there inside tmux, one at a time with the
-  apps agent: wrap every build in `flock ~/Build/build.lock`.
+- You run on the Raspberry Pi 5 (your model on a Strix Halo); builds run there inside tmux, alongside the apps
+  agent's builds in ~/Build/Apps/ (don't touch that folder).
   Pi workspace ~/Build/Personal/: xweetx/ (the repo, branch main), buildroot/ (output/xo1 = the Sugar build),
   dl/, build-logs/.
 - Main XO-1, running BEETX from its SD card: root@192.168.3.152 (dropbear, the Pi's key). Sugar runs on it from a
