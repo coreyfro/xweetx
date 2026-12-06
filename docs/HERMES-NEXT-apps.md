@@ -19,7 +19,7 @@ hardware in this instruction (the owner is choosing your XO-1). Status after eve
    package's download). You and Hermes (systems) **build at the same time** (owner, 22:30 UTC); if a compile is killed (`Killed` or `signal 9` in the log: the Pi ran out of memory), rerun that build with `BR2_JLEVEL=2` and say so in your status.
 4. Report: `uname -a`, `nproc`, `free -h`, `df -h ~/Build`, which model you run on.
 
-## A2. Side quest from the owner (22:40 UTC): a disk-space report for the Pi. Read-only; do it before C
+## A2. Side quest from the owner (22:40 UTC): a disk-space report for the Pi. Read-only; do it now, while C builds
 
 The owner expects disk space, not CPU, to be what limits two agents on one Pi. **Delete nothing**: the report
 lists candidates and the owner (or the architect) decides. Anything under `~/Build/Personal/` belongs to Hermes
@@ -44,8 +44,10 @@ output's `build/` directory: deleting it makes the next build of that board star
 or **keep** (in use now: Hermes systems' `output/xo1` and `output/xo4`, the current card image, the download cache
 as a whole). Add what one modern build of yours is likely to need (the architect's guess: 25-35 GB) and how much
 headroom the Pi has for both agents building at once. Ideas worth a line each if they apply: one shared `ccache`,
-moving `dl/` or an output to another disk, a bigger SSD. Commit, then carry on with C if `df` leaves you 30 GB or
-more; otherwise status `blocked` on space and wait for the owner.
+moving `dl/` or an output to another disk, a bigger SSD. Commit it while C keeps building. If free space on the build disk
+drops under 10 GB during your build, put that at the top of your status (the owner may need to free space before
+both builds fail). (The build lock you started C under is no longer needed: both agents may build at once. Leave
+the running build as it is.)
 
 ## B. (dropped: the classic build already exists on this Pi, in Hermes systems' workspace)
 
