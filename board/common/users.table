@@ -1,0 +1,5 @@
+# Buildroot users table (BR2_ROOTFS_USERS_TABLES): username uid group gid password home shell groups comment
+# The child's account. Fixed uid/gid 1000: /home is a partition shared by the XO-1 and XO-4 roots on one card, so
+# both must agree. Password "!" = locked: nobody logs in as olpc with a password; the session launcher starts
+# the session for it (xweetx-session, SPEC section 9), and root can su to it.
+olpc 1000 olpc 1000 ! /home/olpc /bin/sh audio,video OLPC user

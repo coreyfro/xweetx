@@ -1,0 +1,87 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# xweetx-session -- the session launcher (SPEC section 9). Run as root by /etc/init.d/S90xweetx-session.
+#
+# Waits for the X server, then runs the user's chosen session as that user, for as long as the machine is up:
+#   * the choice is ~/.config/xweetx/session: "xweetx" (the education interface; v1: Sugar 0.96) or "desktop"
+#     (v1: E16); missing or unknown -> XWEETX_DEFAULT (xweetx);
+#   * a session that exits within FAIL_SECONDS (30) of starting counts as failed: the other one is started instead;
+#   * a session that ends normally is followed by whichever session the file names now, so switching interfaces
+#     is: write the file, end the session (seconds, never a reboot);
+#   * if both sessions fail, or sessions keep failing, it stops and logs why (SSH and the serial shell still work).
+# Settings: /etc/default/xweetx-session (user, display, the two session commands). Log: syslog (tag
+# xweetx-session) and ~/.xweetx-session.log. A session whose command isn't installed is skipped.
+set -u
+XWEETX_USER=olpc
+XWEETX_DISPLAY=:0
+XWEETX_DEFAULT=xweetx
+SESSION_xweetx="dbus-launch --exit-with-session sugar"
+SESSION_desktop="dbus-launch --exit-with-session e16"
+FAIL_SECONDS=30
+X_WAIT=90
+[ -r /etc/default/xweetx-session ] && . /etc/default/xweetx-session
+# test hooks (scripts/test-xweetx-session.sh): run sessions without su, fake home and X socket
+RUNAS=${XWEETX_TEST_RUNAS:-}
+HOMEDIR=${XWEETX_TEST_HOME:-}
+XSOCK_DIR=${XWEETX_TEST_XSOCK_DIR:-/tmp/.X11-unix}
+MAX_RUNS=${XWEETX_TEST_MAX_RUNS:-0}     # 0 = forever
+
+log() { logger -t xweetx-session "$*" 2>/dev/null; echo "xweetx-session: $*"; }
+now() { cut -d. -f1 /proc/uptime; }
+installed() { command -v "${1%% *}" >/dev/null 2>&1 || [ -x "${1%% *}" ]; }
+cmd_of() { eval "echo \"\${SESSION_$1:-}\""; }
+other() { [ "$1" = xweetx ] && echo desktop || echo xweetx; }
+
+# the user and their home (on the separate /home partition: create it there on first boot)
+if [ -z "$HOMEDIR" ]; then
+  id "$XWEETX_USER" >/dev/null 2>&1 || { log "no user $XWEETX_USER: nothing to start"; exit 1; }
+  HOMEDIR=$(awk -F: -v u="$XWEETX_USER" '$1 == u { print $6 }' /etc/passwd)
+  if [ ! -d "$HOMEDIR" ]; then
+    mkdir -p "$HOMEDIR" && chown "$XWEETX_USER:$(id -g "$XWEETX_USER")" "$HOMEDIR"
+    chmod 700 "$HOMEDIR"; log "created $HOMEDIR"
+  fi
+fi
+CHOICE_FILE=$HOMEDIR/.config/xweetx/session
+SLOG=$HOMEDIR/.xweetx-session.log
+
+# wait for a local X server (a remote display, host:N, is just used)
+case "$XWEETX_DISPLAY" in
+  :*) n=${XWEETX_DISPLAY#:}; n=${n%%.*}; t=0
+      while [ ! -S "$XSOCK_DIR/X$n" ] && [ $t -lt "$X_WAIT" ]; do sleep 1; t=$((t + 1)); done
+      [ -S "$XSOCK_DIR/X$n" ] || { log "no X server on $XWEETX_DISPLAY after ${X_WAIT}s: not starting a session"; exit 1; } ;;
+esac
+
+choice() {
+  c=$(head -n1 "$CHOICE_FILE" 2>/dev/null | tr -d ' \r')
+  case "$c" in xweetx|desktop) echo "$c" ;; *) echo "$XWEETX_DEFAULT" ;; esac
+}
+run_session() {   # run_session NAME: runs it to the end; returns 0 if it lasted FAIL_SECONDS or more
+  cmd=$(cmd_of "$1")
+  installed "$cmd" || { log "$1 session not installed ($cmd)"; return 2; }
+  log "starting the $1 session ($cmd) as $XWEETX_USER on $XWEETX_DISPLAY"
+  t0=$(now)
+  if [ -n "$RUNAS" ]; then
+    env DISPLAY="$XWEETX_DISPLAY" HOME="$HOMEDIR" $RUNAS sh -c "$cmd" >> "$SLOG" 2>&1
+  else
+    su -s /bin/sh "$XWEETX_USER" -c "cd; export DISPLAY='$XWEETX_DISPLAY'; exec $cmd" >> "$SLOG" 2>&1
+  fi
+  rc=$?; dt=$(( $(now) - t0 ))
+  if [ $dt -lt "$FAIL_SECONDS" ]; then log "$1 session FAILED (exit $rc after ${dt}s)"; return 1; fi
+  log "$1 session ended (exit $rc after ${dt}s)"; return 0
+}
+
+runs=0; fails=0
+while :; do
+  s=$(choice)
+  run_session "$s"; r=$?
+  if [ $r -ne 0 ]; then
+    o=$(other "$s")
+    log "falling back to the $o session"
+    run_session "$o"; r=$?
+  fi
+  if [ $r -eq 0 ]; then fails=0; else fails=$((fails + 1)); fi
+  if [ $fails -ge 3 ]; then log "sessions failed 3 times in a row: giving up (SSH and the serial console still work)"; exit 1; fi
+  runs=$((runs + 1)); [ "$MAX_RUNS" -gt 0 ] && [ $runs -ge "$MAX_RUNS" ] && break
+  sleep 2
+done
+exit 0

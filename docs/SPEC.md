@@ -328,6 +328,21 @@ Anyone with a Linux machine and the release's source archive can rebuild the exa
 
 **Where releases live:** GitHub Releases for the files, plus a second mirror (archive.org or a university mirror) so a release outlives any one host.
 
+### Development-only pieces (not in release images)
+
+These exist for building and testing with agents, and a release image must not ship them. The release build
+drops them (a `BR2_OLPC_DEVELOPMENT`-style switch, to be added with the A/B layout); until then this list is the
+checklist (added 2026-12-06).
+
+| Piece | Why it must go |
+| --- | --- |
+| Root shell on the USB serial cable (`xo-serial-console`, `xo-serial-shell`, its inittab line) | no password: anyone with a cable gets root |
+| Root SSH by key from `\sshkeys.pub` on the boot partition (`S49sshkeys`) | anyone who can write the card gets root (release: off, or a teacher-controlled key) |
+| `xo-lock`, `xo-sugar-chroot` | agent tooling (shared XO, USB-drive chroot) |
+| `xo-kernel` trial machinery, extra `k<tag>` kernels, `S03xo-kernel` guard | kernel A/B testing; the release keeps only the release kernel and the O-key rescue |
+| Kept system log on the card (`/etc/default/syslogd`) | keep, but review size and what it records (privacy: no Journal content, no Wi-Fi secrets) |
+| Debug tools in test builds (`xwd`, `BR2_TARGET_ROOTFS_TAR`) | local build config only today; must never reach the release defconfig |
+
 ### Updates on the device
 
 Each XO keeps two copies of its system (A and B) and installs a signed update into the one it isn't running. Holding the O game key at power-on boots the previous version, which is the stock OLPC firmware's own recovery gesture (the recon found `button-o game-key?` in the stock `olpc.fth`).

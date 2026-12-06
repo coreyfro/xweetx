@@ -393,6 +393,13 @@ Also the first from-scratch test of `scripts/build-both.sh` with an empty output
 * Do: E16 recipe and an XO keymap, plus a Sugar control-panel "Switch desktop"
   section and a "Back to Sugar" menu entry.
 * Accept: a round trip Sugar → E16 → Sugar on both XOs with no reboot.
+* **Session launcher done (architect, 2026-12-06), untested on an XO:** `/usr/bin/xweetx-session` started by
+  `/etc/init.d/S90xweetx-session` (settings `/etc/default/xweetx-session`, `XWEETX_ENABLE=0` to keep it off), the
+  `olpc` user (uid 1000, `board/common/users.table`). Choice file `~/.config/xweetx/session`, fallback after 30 s,
+  switching = write the file and end the session. `scripts/test-xweetx-session.sh`: 8 checks, PASS under sh and
+  BusyBox ash. Still to do: the E16 recipe, the "Switch to Desktop" control-panel section and the E16 menu entry,
+  and the first test on the XO-1 (needs a card with Sugar in the image, or the launcher run inside the USB-drive
+  chroot).
 
 ### WP-11: kernel A/B track — unattended one-shot kernel trials on the real XOs (rewritten 2026-11-14)
 The release kernel stays 6.18 LTS. Other kernels sit next to it on the same card. **Everything is driven from
