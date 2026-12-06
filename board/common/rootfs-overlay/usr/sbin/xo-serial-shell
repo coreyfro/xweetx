@@ -1,0 +1,6 @@
+#!/bin/sh
+# Run by getty on the serial cable (xo-serial-console): ignore getty's login-name arguments, start a login shell.
+export HOME=/root
+cd /root
+echo "OLPC Modern serial console ($(uname -r)); kernel log: dmesg, kept log: /var/lib/xo-log/messages"
+exec /bin/sh -l

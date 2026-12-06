@@ -19,3 +19,6 @@ fi
 # system had no DNS (chrony never resolved pool.ntp.org; found on the XO-1, 2026-11-11).  Point the
 # link at NetworkManager's file: NM keeps it current from DHCP.
 ln -sf ../run/NetworkManager/resolv.conf "$T/etc/resolv.conf"
+# A root shell on the USB serial cable (development images): see usr/sbin/xo-serial-console. No tty in the id
+# field: the adapter appears late, and the wrapper waits for it.
+grep -q xo-serial-console "$T/etc/inittab" || echo "::respawn:/usr/sbin/xo-serial-console" >> "$T/etc/inittab"
