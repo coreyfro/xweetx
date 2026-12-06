@@ -4,65 +4,66 @@ The second agent. Everything a user sees on top of the OS: the Sugar shell, acti
 **Since 2026-12-06 its first job is the modern Sugar track** (Python 3, GTK3 without OpenGL, Sugar 0.122+: WP-18,
 milestone M2b; SPEC section 1); classic Sugar 0.96 is frozen (kept building, no new work). Its mailbox is
 `docs/HERMES-NEXT-apps.md` (in) and `reports/HERMES-STATUS-apps.md` (out); rule 11 applies as for the systems agent.
-It builds on **its own Strix Halo** (x86_64), not on the Pi 5 (that one belongs to the systems agent), and runs its
+Both Hermes sessions run **on the Raspberry Pi 5**, each with its own model ("brain") on one of the owner's Strix
+Halos (corrected 2026-12-06: earlier versions of this page had the apps agent building on a Strix Halo). So both
+build on the Pi: the apps agent in **its own workspace, `~/Build/Apps/`**, sharing the download cache
+(`export BR2_DL_DIR=~/Build/Personal/dl`), and **one build at a time**: every `make` that builds runs under
+`flock ~/Build/build.lock` (both agents), so a second build waits instead of halving both. It runs its
 builds on the real XO-1 **from a USB drive, in a chroot**, on the XO-1's own kernel and X server. The card is never
 rewritten for app work.
 
 | | systems agent (`HERMES-START.md`) | apps agent (this page) |
 |---|---|---|
-| builds on | Raspberry Pi 5 | its own Strix Halo |
+| runs and builds on | Raspberry Pi 5, `~/Build/Personal/` | Raspberry Pi 5, `~/Build/Apps/` (model on the other Strix Halo) |
 | owns | kernels, boot, drivers, Wi-Fi, power, one build (WP-17), XO-4 bring-up, M2a measurements (WP-11, WP-08, WP-HW*) | modern Sugar (WP-18), classic Sugar kept building (WP-07), activities, Rust pilot (WP-16), E16 session (WP-10, WP-12, WP-13) |
 | mailbox | `docs/HERMES-NEXT.md`, `reports/HERMES-STATUS.md` | `docs/HERMES-NEXT-apps.md`, `reports/HERMES-STATUS-apps.md` |
 | XO-1 | the main unit (192.168.3.152): card, test kernels, reboots, headline measurements | **its own XO-1** (the owner assigns it): its USB drive (`xo-sugar-chroot`), never a card or kernels |
 | lock name | `systems` | `apps` |
 
-## 1. Setup on the Strix Halo (once)
+## 1. Setup on the Pi 5 (once)
 
-Linux on x86_64, about 40 GB free on a fast disk, builds in `tmux`. Packages (Debian/Ubuntu names):
+The Pi already has every package the systems agent needs (`docs/HERMES-START.md` section 1). Check the space first:
+`df -h ~/Build` needs **30 GB free or more** for your workspace; if not, stop and ask the owner.
 
 ```sh
-sudo apt-get install -y build-essential git rsync cpio unzip bc file wget python3 flex bison libssl-dev libelf-dev lz4 qemu-system-x86 tmux xvfb x11-apps e2fsprogs imagemagick
+mkdir -p ~/Build/Apps && cd ~/Build/Apps && git clone git@github.com:coreyfro/xweetx.git
 ```
 
 ```sh
-mkdir -p ~/Build/Personal && cd ~/Build/Personal && git clone git@github.com:coreyfro/xweetx.git
+cd ~/Build/Apps && git clone --depth 1 --branch 2026.02.3 https://gitlab.com/buildroot.org/buildroot.git && cd buildroot && git apply ../xweetx/patches/buildroot/*.patch
 ```
 
 ```sh
-cd ~/Build/Personal && git clone --depth 1 --branch 2026.02.3 https://gitlab.com/buildroot.org/buildroot.git && cd buildroot && git apply ../xweetx/patches/buildroot/*.patch
-```
-
-```sh
-cd ~/Build/Personal && git clone --depth 1 --branch v6.18 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git linux-6.18
+cd ~/Build/Apps && git clone --depth 1 --branch v6.18 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git linux-6.18
 ```
 
 ## 2. The XO-1 build with Sugar (local config only; the repo's defconfig stays Sugar-free for now)
 
 ```sh
-cd ~/Build/Personal/buildroot && make BR2_EXTERNAL=../xweetx O=output/xo1 xo1_defconfig
+cd ~/Build/Apps/buildroot && make BR2_EXTERNAL=../xweetx O=output/xo1 xo1_defconfig
 ```
 
 ```sh
-cd ~/Build/Personal/buildroot && printf 'BR2_PACKAGE_SUGAR=y\nBR2_TARGET_ROOTFS_TAR=y\nBR2_PACKAGE_XAPP_XWD=y\n' >> output/xo1/.config && make O=output/xo1 olddefconfig
+cd ~/Build/Apps/buildroot && printf 'BR2_PACKAGE_SUGAR=y\nBR2_TARGET_ROOTFS_TAR=y\nBR2_PACKAGE_XAPP_XWD=y\n' >> output/xo1/.config && make O=output/xo1 olddefconfig
 ```
 
 ```sh
-cd ~/Build/Personal/buildroot && tmux new -s apps "make O=output/xo1 2>&1 | tee ../build-apps.log"
+cd ~/Build/Apps/buildroot && tmux new -s apps "flock ~/Build/build.lock nice make O=output/xo1 2>&1 | tee ../build-apps.log"
 ```
 
 `BR2_TARGET_ROOTFS_TAR` gives `output/xo1/images/rootfs.tar` (what goes on the USB drive); `xwd` lets you screenshot
 the XO-1's real screen. Checks after every build (all must PASS):
 
 ```sh
-cd ~/Build/Personal/xweetx && scripts/check-elf.sh ../buildroot xo1
+cd ~/Build/Apps/xweetx && scripts/check-elf.sh ../buildroot xo1
 ```
 
 ```sh
-cd ~/Build/Personal/xweetx && scripts/qemu-test-xo1.sh ../linux-6.18 ../buildroot/output/xo1/images/rootfs.ext2
+cd ~/Build/Apps/xweetx && scripts/qemu-test-xo1.sh ../linux-6.18 ../buildroot/output/xo1/images/rootfs.ext2
 ```
 
 ```sh
-cd ~/Build/Personal/xweetx && scripts/qemu-sugar-xo1.sh ../buildroot/output/xo1/images/rootfs.ext2 360 reports/sugar-qemu-xo1-apps.png
+cd ~/Build/Apps/xweetx && scripts/qemu-sugar-xo1.sh ../buildroot/output/xo1/images/rootfs.ext2 360 reports/sugar-qemu-xo1-apps.png
 ```
 
 ## 3. Running it on the XO-1 (192.168.3.152)
@@ -87,14 +88,16 @@ Every command that writes carries the identity check (rule 8). The tools are `/u
   4. `ssh root@192.168.3.152 'xo-sugar-chroot stop; xo-lock bootid; xo-lock release apps'`; if the boot id changed,
      the XO rebooted during your session: discard the measurements and say so.
 
-## 4. Briefing to paste into the apps Hermes chat (rewritten 2026-12-06 ~22:10 UTC)
+## 4. Briefing to paste into the apps Hermes chat (rewritten 2026-12-06 ~22:20 UTC)
 
 ```
 You are Hermes (apps), one of two build agents for BEETX (the OS) and XWEETX (its education interface): a modern
 Linux for the OLPC XO-1 (i586 AMD Geode LX, 256 MB, NO SSE, NO 3DNow wanted) and XO-4 (ARMv7), built with
 Buildroot 2026.02.3 and Linux 6.18 LTS. Claude is the architect: design, decisions, reviews. The owner (Corey)
 decides; his messages always win. The other agent, Hermes (systems), owns the OS, kernels, drivers and the main
-XO-1; you own the session layer. You run on your own Strix Halo and build THERE, under ~/Build/Personal/, in tmux.
+XO-1; you own the session layer. You run on the Raspberry Pi 5 (your model runs on a Strix Halo), as does Hermes
+(systems). Your workspace is ~/Build/Apps/ (yours alone); builds in tmux, one at a time on the Pi: every build is
+"flock ~/Build/build.lock make ...", with BR2_DL_DIR=~/Build/Personal/dl (the shared download cache).
 
 YOUR JOB: the MODERN Sugar track (owner's decision, 2026-12-06): Sugar 0.122+ on Python 3 and GTK3 WITHOUT
 OpenGL, on the XO-1. Classic Sugar 0.96 (Python 2/GTK2) is frozen: it must keep building, nothing new.

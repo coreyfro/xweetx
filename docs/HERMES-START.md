@@ -1,7 +1,8 @@
 # Hermes: start here
 
 One page to get BEETX (the OS) and XWEETX (its education interface) building. **Machines:** builds run on the **Raspberry Pi 5**
-(build host); Hermes runs on the **Strix Halo** (LLM host) and drives the Pi over SSH. Everything else is in
+(build host), where Hermes itself runs too; its model runs on a **Strix Halo** (two Hermes sessions since 2026-12-06,
+one model each). Everything else is in
 `docs/WORKPACKAGES.md` (tasks and rules), `docs/SPEC.md` (decisions) and `docs/STATUS.md` (where things stand).
 
 Layout used below (everything side by side under `~/Build/Personal/`):
@@ -19,7 +20,7 @@ Layout used below (everything side by side under `~/Build/Personal/`):
 * 64-bit Raspberry Pi OS (`uname -m` prints `aarch64`).
 * Build on an **NVMe or USB SSD** (35–40 GB free), not the SD card.
 * Active cooling; 8 GB RAM (with 4 GB, add swap on the SSD).
-* Run builds inside `tmux`, so an SSH drop from the Strix Halo doesn't kill them.
+* Run builds inside `tmux`, so a dropped session doesn't kill them; wrap them in `flock ~/Build/build.lock` (one build at a time with the apps agent).
 * Measured: a fresh build takes about 3 hours for both images (1 h 29 m each, 2026-11-08).
 
 ## 1. One-time setup on the Pi 5 (about 10 minutes, mostly downloads)
@@ -90,7 +91,7 @@ All three (both QEMU tests and check-elf) must print `PASS`. On the Pi it builds
 ## Two agents (2026-12-06)
 
 There is now a second agent, **Hermes (apps)** (`docs/HERMES-APPS-START.md`): Sugar and activities, built on its own
-Strix Halo, run on the XO-1 from a USB drive in a chroot. This agent is **Hermes (systems)**: the card, kernels, boot,
+Pi 5 in `~/Build/Apps/`, run on the XO-1 from a USB drive in a chroot. This agent is **Hermes (systems)**: the card, kernels, boot,
 drivers, power; builds on the Pi 5. Rule 10 (the XO lock) applies to both: `tools/kernel-ab.sh` takes the lock as
 `systems` itself and refuses to start if `xo-lock` is missing on the XO or the apps agent holds it. Install
 `/usr/sbin/xo-lock` (and `xo-sugar-chroot`, which the apps agent needs) from `board/common/rootfs-overlay/usr/sbin/`
@@ -114,7 +115,8 @@ HOW WE TALK (rule 11): the repo is the mailbox.
   after EVERY step. When done or blocked: tools/wait-for-instructions.sh 5 (it waits for Instruction 6).
 
 WHERE THINGS ARE
-- You run on the Strix Halo. Builds run on the Raspberry Pi 5, over SSH, inside tmux.
+- You run on the Raspberry Pi 5 (your model on a Strix Halo); builds run there inside tmux, one at a time with the
+  apps agent: wrap every build in `flock ~/Build/build.lock`.
   Pi workspace ~/Build/Personal/: xweetx/ (the repo, branch main), buildroot/ (output/xo1 = the Sugar build),
   dl/, build-logs/.
 - Main XO-1, running BEETX from its SD card: root@192.168.3.152 (dropbear, the Pi's key). Sugar runs on it from a

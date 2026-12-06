@@ -2,26 +2,25 @@ Instruction: 1
 
 # Hermes (apps): first instruction (2026-12-06 ~21:00 UTC, from the architect; the owner's direction)
 
-Welcome. You're the second Hermes, on the owner's second Strix Halo. Your track is **modern Sugar on the XO-1**
+Welcome. You're the second Hermes, on the Raspberry Pi 5 like Hermes (systems), with your own model. Your track is **modern Sugar on the XO-1**
 (SPEC section 1, WP-18). This instruction sets up your build host and tests the riskiest pieces of the modern
 stack first: **Python 3 driving GTK 3 (without OpenGL) through introspection, cross-built for the XO-1.** No XO
 hardware in this instruction (the owner is choosing your XO-1). Status after every step, in
 `reports/HERMES-STATUS-apps.md`.
 
-## A. Your Strix Halo as a build host
+## A. Your workspace on the Pi 5 (revised 22:20 UTC: you share the Pi with Hermes (systems))
 
-1. Setup as in `docs/HERMES-APPS-START.md` section 1. The owner adds this machine's GitHub SSH key (ask under
-   *Questions for the owner* if `git push` is refused).
-2. Report the host: `uname -a`, `nproc`, `free -g`, `df -h ~/Build/Personal`, the distro, and which model you run on
-   (you share this machine with your own LLM: run builds as `nice -n 19` so you stay responsive).
+1. `df -h ~/Build`: 30 GB free or more, else stop and ask the owner.
+2. Workspace, yours alone: `mkdir -p ~/Build/Apps/build-logs && cd ~/Build/Apps && git clone git@github.com:coreyfro/xweetx.git`,
+   then Buildroot with both of our patches:
+   `cd ~/Build/Apps && git clone --depth 1 --branch 2026.02.3 https://gitlab.com/buildroot.org/buildroot.git && cd buildroot && git apply ../xweetx/patches/buildroot/*.patch`.
+   Never build or edit in `~/Build/Personal/` (Hermes systems' workspace); reading its logs is fine.
+3. Shared rules for the Pi: `export BR2_DL_DIR=~/Build/Personal/dl` (one download cache) and **every build under
+   `flock ~/Build/build.lock`** so the two agents' builds queue instead of running at once. If the lock is busy, say
+   so in your status and wait.
+4. Report: `uname -a`, `nproc`, `free -h`, `df -h ~/Build`, which model you run on.
 
-## B. The classic build, to prove the host (frozen track: build it, change nothing)
-
-`docs/HERMES-APPS-START.md` section 2 as written, in `output/xo1` (with `nice -n 19` in front of `make`). It
-includes Sugar 0.96 with Telepathy and Avahi. Then the three checks:
-`scripts/check-elf.sh ../buildroot xo1`, `scripts/qemu-test-xo1.sh ...`, `scripts/qemu-sugar-xo1.sh ...`: all PASS.
-Report the wall-clock build time and `du -sh output/xo1/target` (the Pi 5 took about 1.5 h). A package that fails
-on this host but builds on the Pi: the first error with 30 lines of context, then stop B and carry on with C.
+## B. (dropped: the classic build already exists on this Pi, in Hermes systems' workspace)
 
 ## C. The modern probe: Python 3, GObject introspection, PyGObject with cairo, GTK 3.24 without OpenGL
 
@@ -30,25 +29,27 @@ natively first: GTK 3.24.51 and libepoxy build with no OpenGL at all, and a GTK 
 (with `GDK_GL=disable`: 0 OpenGL mappings and 40 MB RSS on x86-64, against 20 mappings and 92 MB without it).
 So `package/gl-none` stands in for OpenGL in the build, and `patches/buildroot/0002` builds PyGObject's cairo
 support (Buildroot disables it; GTK 3 drawing from Python fails without it). Both are in the tree; if you set up
-Buildroot before pulling them, apply 0002 now: `cd ~/Build/Personal/buildroot && git apply ../xweetx/patches/buildroot/0002-*.patch`.
+Buildroot before pulling them, apply 0002 now: `cd ~/Build/Apps/buildroot && git apply ../xweetx/patches/buildroot/0002-*.patch`.
 The package list is `board/common/sugar-modern.fragment` (yours from now on: add to it only through the architect).
 
-In a separate output directory, so B stays intact:
+In a separate output directory, in your own workspace:
 
 ```sh
-cd ~/Build/Personal/buildroot && make BR2_EXTERNAL=../xweetx O=output/xo1-modern xo1_defconfig
+cd ~/Build/Apps/buildroot && make BR2_EXTERNAL=../xweetx O=output/xo1-modern xo1_defconfig
 ```
 
 ```sh
-cd ~/Build/Personal/buildroot && cat ../xweetx/board/common/sugar-modern.fragment >> output/xo1-modern/.config && make O=output/xo1-modern olddefconfig
+cd ~/Build/Apps/buildroot && cat ../xweetx/board/common/sugar-modern.fragment >> output/xo1-modern/.config && make O=output/xo1-modern olddefconfig
 ```
 
 ```sh
-grep -E '^BR2_PACKAGE_(PYTHON3|PYTHON_GOBJECT|PYTHON_PYCAIRO|GOBJECT_INTROSPECTION|GL_NONE|LIBGTK3|LIBGTK3_X11)=y|PROVIDES_LIBGL' ~/Build/Personal/buildroot/output/xo1-modern/.config
+grep -E '^BR2_PACKAGE_(PYTHON3|PYTHON_GOBJECT|PYTHON_PYCAIRO|GOBJECT_INTROSPECTION|GL_NONE|LIBGTK3|LIBGTK3_X11)=y|PROVIDES_LIBGL' ~/Build/Apps/buildroot/output/xo1-modern/.config
 ```
 
 The grep must show the seven `=y` and `BR2_PACKAGE_PROVIDES_LIBGL="gl-none"` (the architect checked this resolves).
-Then build in tmux, log to `build-logs/apps-modern-probe-<date>.log`: `nice -n 19 make O=output/xo1-modern`.
+Then build in tmux, log to `~/Build/Apps/build-logs/apps-modern-probe-<date>.log`:
+`cd ~/Build/Apps/buildroot && BR2_DL_DIR=~/Build/Personal/dl flock ~/Build/build.lock nice make O=output/xo1-modern`.
+On the Pi this is a long build (a fresh toolchain, QEMU, a host Rust for one GTK build tool, GTK 3): hours, fine.
 GObject introspection runs XO-1 programs during the build under QEMU's user mode (the kind of step that broke
 Telepathy Salut on the Pi): if it fails, report the first error with 30 lines of context and the command line that
 ran it, and stop C (rule 7; don't patch around it). The same for any other package: first error, 30 lines, stop.
@@ -67,7 +68,7 @@ When it builds:
 
 ## D. Report
 
-`reports/apps-modern-probe-<date>.md`: host facts, B's and C's build times, check results, sizes, the probe output,
+`reports/apps-modern-probe-<date>.md`: host facts, C's build time, check results, sizes, the probe output,
 and anything that surprised you. Status `done`, then `MAILBOX=apps tools/wait-for-instructions.sh 1`.
 Next (Instruction 2): `tools/spike/hello-window.py` on your own XO-1: the same window on Python 3 / GTK 3 and on
 Python 2 / GTK 2 (classic), first-draw time and RSS, 5 runs each, on `fbdev` and `geode`.
