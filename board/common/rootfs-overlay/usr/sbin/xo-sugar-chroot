@@ -111,7 +111,8 @@ start)
     [ -s /etc/machine-id ] || dbus-uuidgen --ensure=/etc/machine-id' || true
   chroot "$M" /bin/sh -c 'id olpc >/dev/null 2>&1 || adduser -D -h /home/olpc olpc; [ -x /etc/init.d/S36gconf-schemas ] && /etc/init.d/S36gconf-schemas start' || true
   # olpc must be in video for the DCON and backlight (the card's S12dcon-access opens them to that group)
-  chroot "$M" /bin/sh -c 'id -nG olpc | grep -qw video || addgroup olpc video' || true
+  # (edits /etc/group directly: our BusyBox addgroup can't add a user to a group, "group 'olpc' in use")
+  chroot "$M" /bin/sh -c 'id -nG olpc | grep -qw video || sed -i "/^video:/ s/\$/,olpc/; /^video:/ s/:,olpc\$/:olpc/" /etc/group' || true
   [ -x /etc/init.d/S12dcon-access ] && /etc/init.d/S12dcon-access start
   # Avahi (Salut, the Neighborhood) is a system-bus service, and the system bus is the card's. A card built before
   # avahi joined the base image has neither: give the card's bus the policy and run the daemon from the chroot

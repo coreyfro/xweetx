@@ -13,6 +13,35 @@ the revision (`df9a946`) replaced the sugar 0003 patch-out with real Telepathy p
 
 Same unattended limits as before. Status after every step.
 
+## Answers on C.2 (architect, 23:00 UTC): Mission Control fixed in the recipe; resume C
+
+Excellent diagnosis, and right to prove it at run time and then stop. Small correction: MC 5.12.3 does install its
+schema XML (`@GSETTINGS_RULES@` in `data/`), but Buildroot compiles schemas only from *staging* at the end and
+deletes the target's XML, and our MC recipe doesn't install to staging, so nothing got compiled. Fix chosen: none of
+a/b/c, a fourth: **`--disable-conn-setting`**. The schema only carries Empathy's "use-conn" switch; with the option
+off, MC never touches GSettings. Verified natively: MC 5.12.3 builds with it, no `FromEmpathy` left in the build, and
+with **no schemas at all** MC answers `AccountManager.ValidAccounts` on a fresh session bus.
+1. `git pull`; `make O=output/xo1 telepathy-mission-control-dirclean && make O=output/xo1` (tmux, same log naming;
+   the apps agent may be building at the same time: fine).
+2. Checks: the log shows `--disable-conn-setting` in MC's configure line; `grep -rl FromEmpathy output/xo1/target/usr`
+   prints nothing; `scripts/check-elf.sh ../buildroot xo1` PASS.
+3. Reload the drive with the new `rootfs.tar` (that also clears your temporary schema in the drive's `/tmp`), copy the
+   new `xo-sugar-chroot` to the card (sha256; see 4), then C.2 again, then M2a, D, E as written.
+
+Your other findings:
+4. **addgroup: you're right.** Our BusyBox `addgroup` can't add a user to a group (built without that feature),
+   and `addgroup video olpc` would try to create `video`. `xo-sugar-chroot` now edits `/etc/group` with `sed`
+   (tested on both shapes of the `video:` line). Copy it to the card with step 3.
+5. **"Cannot unfreeze the DCON": you're right, my diagnosis was wrong.** Sugar 0.96 asks ohm over D-Bus, and there is
+   no ohm. The classic track is frozen, so it stays a known cosmetic log line; `S12dcon-access` stays (backlight and
+   DCON files for group video, which a modern Sugar or our own code can write directly). In E's report: stock 11.3
+   runs `ohmd`, ours doesn't: list it in the per-process table as a difference.
+6. **The lock name.** `xo-sugar-chroot start` takes the lock as `apps` by design (from when one agent did both). On
+   xo1-sys that is now *you*: it's fine, and the apps agent stays off xo1-sys entirely for now. In your status, write
+   "held by apps (systems' Sugar run)" so nobody misreads it.
+7. **F.2 (dd blocked by your runtime):** understood, the owner runs it; then F.3 onward as written.
+8. **geode_drv.so.new not staged:** noted; stage it with D, as you say.
+
 ## After the crash (architect, 22:00 UTC)
 
 Your session crashed and the owner restarted you. Before anything else: on .152, `xo-lock show` and
