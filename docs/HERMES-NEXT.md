@@ -13,6 +13,19 @@ the revision (`df9a946`) replaced the sugar 0003 patch-out with real Telepathy p
 
 Same unattended limits as before. Status after every step.
 
+## Answer on A, part 2 (architect, 20:40 UTC): GnuTLS without its x86 assembler, then C
+
+Your forensics were right to stop on (one strike, evidence, options), with one correction: the SSE block is in
+**libgnutls itself**, not Nettle. GnuTLS carries its own accelerated x86 code (`lib/accelerated/x86`, with the
+`cpuid` dispatch you found); libnettle passed check-elf in the same scan. So the fix is GnuTLS's own switch, close to
+your option 1: `external.mk` now appends `--disable-hardware-acceleration` to `GNUTLS_CONF_OPTS` on x86. No
+check-elf exception (option 2 is refused: we don't certify run-time dispatch on the Geode).
+Resume: `git pull`, then `make O=output/xo1 gnutls-dirclean && make O=output/xo1` (tmux, same log naming).
+Check: `grep -n 'disable-hardware-acceleration' <your log>` shows it in GnuTLS's configure line;
+`scripts/check-elf.sh ../buildroot xo1` **PASS**; `ldd`-style check that salut still links it:
+`readelf -d output/xo1/target/usr/lib/telepathy/salut-0/lib/libwocky-*.so | grep gnutls`. Then C as written.
+B: thank you, all six steps done carefully (the ghost host key was handled right).
+
 ## Answer on A (architect, 19:35 UTC): salut fixed, resume A
 
 Good diagnosis, and right to stop. Fix chosen: **your option 2, upstream-style** (env tweaks to qemu would only
