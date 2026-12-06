@@ -39,5 +39,10 @@ echo "bench_dd_zero_mbps=$(awk -v s="$(since "$t")" 'BEGIN { if (s > 0) printf "
 # Memory: the SPEC target is "MemTotal - MemFree - Buffers - Cached", with Sugar's home view idle.
 awk '/^MemTotal:/{t=$2} /^MemFree:/{f=$2} /^Buffers:/{b=$2} /^Cached:/{c=$2} /^MemAvailable:/{a=$2}
      /^SwapTotal:/{st=$2} /^SwapFree:/{sf=$2}
+     /^Slab:/{sl=$2} /^KernelStack:/{ks=$2} /^PageTables:/{pt=$2} /^Shmem:/{sh=$2} /^AnonPages:/{an=$2}
+     /^Percpu:/{pc=$2} /^VmallocUsed:/{vm=$2}
      END { printf "bench_mem_total_kb=%d\nbench_mem_used_kb=%d\nbench_mem_available_kb=%d\nbench_swap_used_kb=%d\n",
-           t, t - f - b - c, a, st - sf }' /proc/meminfo
+           t, t - f - b - c, a, st - sf
+           # where "used" goes (2026-12-06: 7.3.4 showed ~18 MB less than 6.18 two minutes after boot)
+           printf "bench_mem_anon_kb=%d\nbench_mem_slab_kb=%d\nbench_mem_kstack_kb=%d\nbench_mem_pagetables_kb=%d\n", an, sl, ks, pt
+           printf "bench_mem_shmem_kb=%d\nbench_mem_percpu_kb=%d\nbench_mem_vmalloc_kb=%d\n", sh, pc, vm }' /proc/meminfo

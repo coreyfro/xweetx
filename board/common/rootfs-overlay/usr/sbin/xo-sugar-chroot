@@ -104,7 +104,7 @@ start)
   # /etc/machine-id when /var/lib/dbus/machine-id is missing.
   if [ ! -L "$M/etc/machine-id" ] && [ ! -s "$M/etc/machine-id" ]; then
     for f in /etc/machine-id /var/lib/dbus/machine-id; do
-      [ -s "$f" ] && { cp "$f" "$M/etc/machine-id"; break; }
+      [ -s "$f" ] && { cp "$f" "$M/etc/machine-id"; chmod 644 "$M/etc/machine-id"; break; }   # libdbus warns on 600
     done
   fi
   chroot "$M" /bin/sh -c 'd=$(readlink /var/lib/dbus 2>/dev/null) && mkdir -p "$d"
