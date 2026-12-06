@@ -32,7 +32,7 @@ agents never touch it.
    Card images: `rsync` to the Pi's `~/Build/<lane>/sdimage/` (the card reader is on the Pi; the owner runs `dd`).
 7. Evidence still lands in the repo from the Pi (logs: copy the tail you cite into the report).
 
-## One-time setup (the apps agent does the shared part; apps Instruction 2)
+## One-time setup (done once, by a separate Hermes tab; result in `reports/smarty-setup-<date>.md`)
 
 - Facts: `ssh smarty 'uname -a; nproc; free -g; df -h ~; head -3 /etc/os-release; uptime'`.
 - Tools: `ssh smarty 'for t in make gcc g++ git rsync cpio unzip bc file wget python3 perl tmux patch flock which; do command -v $t >/dev/null || echo MISSING $t; done'`.
