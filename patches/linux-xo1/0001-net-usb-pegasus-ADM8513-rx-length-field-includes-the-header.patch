@@ -17,9 +17,9 @@ Subtract the header from the length on the ADM8513, so the check sees
 the frame length and only bytes that were received are passed up.
 
 Tested on an OLPC XO-1 with an SMC2208: 6.18.66 without this gets no
-lease (34 frames, 34 rx_length_errors); with the check relaxed for this
-chip, the first frame logged "length field 68 + offset 2 > received 68"
-and DHCP, ping and SSH work (171 rx packets, 0 errors).
+DHCP lease (34 frames received, 34 rx_length_errors; a debug print showed
+"length field 68 + offset 2 > received 68"). With this patch, 6.18.66 and
+7.3.4 get a lease, with 0 rx_errors in about 175 frames each.
 
 Fixes: efee699f6de0 ("net: usb: pegasus: check rx pkt_len against the received length")
 Cc: stable@vger.kernel.org
