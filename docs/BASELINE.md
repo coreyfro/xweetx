@@ -72,7 +72,9 @@ video of the screen plus serial timestamps, as SPEC section 12 planned), and Wri
 
 ## 5. More XO-1s
 
-The owner has more XO-1s. How they help, in order:
+The owner has **7 XO-1s, 5 XO-4s and two beta hardware versions**. The second XO-1 runs **OLPC OS 8.2** (Sugar 0.82,
+2008: the release most kids actually had); it's a second stock data point and a "what kids had" reference, while
+the headline A/B stays on the main unit against 11.3. How the fleet helps, in order:
 
 1. **A second unit stays on its stock OS as the control**, so stock runs don't need the main unit rebooted, and A/B
    can run in parallel. The headline A/B still uses one unit (same hardware both sides); the second **replicates**
