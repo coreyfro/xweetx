@@ -1,0 +1,4 @@
+# Keep the system log (kernel messages included, via klogd) on the card, not in RAM: /var/log is a link to /tmp,
+# so after a crash or a power cycle nothing was left (2026-12-06, the ~03:07 crash). 5 files x 256 KB, rotated;
+# ext4 commits every 5 s, so a crash loses at most the last few seconds. Previous boots: grep "Linux version".
+SYSLOGD_ARGS="-O /var/lib/xo-log/messages -s 256 -b 4"
