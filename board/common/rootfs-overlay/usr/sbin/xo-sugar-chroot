@@ -110,6 +110,8 @@ start)
   chroot "$M" /bin/sh -c 'd=$(readlink /var/lib/dbus 2>/dev/null) && mkdir -p "$d"
     [ -s /etc/machine-id ] || dbus-uuidgen --ensure=/etc/machine-id' || true
   chroot "$M" /bin/sh -c 'id olpc >/dev/null 2>&1 || adduser -D -h /home/olpc olpc; [ -x /etc/init.d/S36gconf-schemas ] && /etc/init.d/S36gconf-schemas start' || true
+  # GConf won't create its own directories; Sugar's first run fails without them (Hermes, 2026-12-06)
+  chroot "$M" su olpc -c 'mkdir -p ~/.config/gconf ~/.gconfd' || true
   chroot "$M" /bin/sh -c "rm -f /tmp/xo-sugar.log; su olpc -c 'cd; export DISPLAY=$disp; exec dbus-launch --exit-with-session sugar' > /tmp/xo-sugar.log 2>&1 &"
   say "Sugar starting on display $disp (log: $M/tmp/xo-sugar.log); 'xo-sugar-chroot stop' to end it"
   ;;

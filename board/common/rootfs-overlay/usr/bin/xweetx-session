@@ -40,6 +40,11 @@ if [ -z "$HOMEDIR" ]; then
     mkdir -p "$HOMEDIR" && chown "$XWEETX_USER:$(id -g "$XWEETX_USER")" "$HOMEDIR"
     chmod 700 "$HOMEDIR"; log "created $HOMEDIR"
   fi
+  # GConf won't create its own directories, and Sugar's first run fails without them ("no writable
+  # databases"; Hermes, 2026-12-06)
+  for d in .config/gconf .gconfd; do
+    [ -d "$HOMEDIR/$d" ] || { mkdir -p "$HOMEDIR/$d" && chown -R "$XWEETX_USER:$(id -g "$XWEETX_USER")" "$HOMEDIR/.config" "$HOMEDIR/$d"; }
+  done
 fi
 CHOICE_FILE=$HOMEDIR/.config/xweetx/session
 SLOG=$HOMEDIR/.xweetx-session.log
