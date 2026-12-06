@@ -15,15 +15,41 @@ lifecycle plan. The Claude Docs page "OLPC Modern: As-Built Specification" is a 
 
 ## 1. Goals, in priority order
 
-1. **Performance first, modernity second.** The system must feel faster than
-   the stock OLPC OS on the same machine (OLPC OS 11.3 on our XO-1, 13.2.11 on our XO-4). The recon v2
-   benchmarks are the baseline.
-2. **Identical software on the XO-1 and the XO-4**, except where the hardware
-   forces a difference (enforced by `scripts/check-parity.sh`).
-3. **One SD card boots both machines** and leaves the internal OS untouched.
-4. **Sugar is the primary interface.** E16 is an optional second desktop.
-5. **Outdoor robot client:** a sunlight-readable thin client for Raspberry Pi 5
-   CoderBot robots over Wi-Fi.
+**Reordered by the owner, 2026-12-06** (previously: performance first, then identical software on both XOs).
+
+1. **One build for every XO: the XO-1, XO-1.5, XO-1.75 and XO-4.** One configuration and the same software,
+   versions, **art, styles and rendering** on all of them; only the kernel and drivers differ where the hardware
+   forces it (`scripts/check-parity.sh`). One SD card boots them all and leaves the internal OS untouched.
+2. **Compatibility with Sugar:** Sugar is the primary interface, and Sugar's activities run, today's (Python 3 /
+   GTK3) and the 0.96-era classics.
+3. **Performance:** faster and leaner than the stock OLPC OS on the same machine (OLPC OS 11.3 on our XO-1,
+   13.2.11 on our XO-4; the recon v2 benchmarks and `docs/BASELINE.md` are the yardstick), within 1 and 2.
+
+Also: the outdoor robot client (sunlight-readable thin client for Raspberry Pi 5 CoderBot robots), and E16 as an
+optional second desktop.
+
+### What the priorities mean (architect, 2026-12-06)
+
+* **Two architectures, one configuration.** x86 (XO-1, XO-1.5) and ARMv7 (XO-1.75, XO-4) need two sets of binaries;
+  they come from one configuration and must match package for package. **Each set targets the weakest CPU of its
+  pair**, because one build must run on both:
+  - **x86 = plain i586, tuned for the Geode:** no SSE (the XO-1 has none) **and no 3DNow!** (the XO-1.5's VIA C7 has
+    none; `-march=geode` lets GCC emit 3DNow! prefetches). Today's XO-1 build uses `-march=geode`: to change (WP-17).
+  - **ARM = ARMv7-A, VFPv3-D16, Thumb-2, no NEON** (the XO-1.75's Armada 610 has none). Today's XO-4 build enables
+    NEON: to change (WP-17). Libraries with run-time CPU detection (pixman, libjpeg-turbo) still use NEON on the XO-4.
+  - `check-elf.sh` grows to enforce both (3DNow! on x86, NEON on ARM).
+* **Kernels per machine** (hardware forces it); `boot/olpc.fth` picks by the firmware's model, not just the
+  architecture. We own no XO-1.5 or XO-1.75 yet (the owner's two beta units may teach us something).
+* **One look and one drawing path on all.** Sugar's theme is designed for the XO-1 and used unchanged everywhere: a
+  lean variant (flat colours, no shadows, blur or transparency, animations off). Everything draws with Cairo
+  through X's XRender (accelerated by the Geode's 2D engine with the `geode` driver); **no OpenGL anywhere**, on the
+  XO-4 too (`GDK_GL=disable` for the session; GTK3 links an OpenGL stand-in only to satisfy its build). Window
+  manager: non-compositing (metacity). Video: Xv overlays, never GL sinks.
+* **The web is xiox on every XO.** WebKit needs SSE2, so it can't be in the one build; Browse is replaced by xiox.
+* **Sugar: modern Sugar (0.122+, Python 3 / GTK3) is the target,** because compatibility now outranks performance.
+  0.96.3 is the running baseline until modern Sugar works on the XO-1 (M2b), and stays as a classic activity
+  runtime for 0.96-era activities that weren't ported (WP-13). The native compiled shell (section 8) is a
+  performance option that must not cost compatibility.
 
 ## 2. Hardware summary
 
@@ -57,7 +83,7 @@ lifecycle plan. The Claude Docs page "OLPC Modern: As-Built Specification" is a 
 | Languages | **C** for EFL/Enlightenment glue and the revived legacy stack; **Rust** for new non-UI components (decided 2026-12-06, section 8); shell for boot-path tools | Rust: memory safety where code faces the network or outside files, at C's speed. Its cost on the XO-1 is per-process memory, so few Rust processes. |
 | Graphics | Xorg; `geode` driver on the XO-1, `fbdev` on simpledrm on the XO-4 | Sugar 0.96 and E16 are X11-only. |
 | Interfaces | Two sessions: **XWEETX** (education, the default) and **Enlightenment** (desktop). See section 9. | Decided 2026-11-07. |
-| XWEETX v1 | **Sugar 0.96.3** (`sugar`/`sugar-toolkit` 0.96.3, `sugar-datastore` 0.96.0) plus activities | Same Python 2/GTK2 footprint as 0.94, but already speaks the NetworkManager 0.9+ API (0.94 targets the API removed in 2011). Decided 2026-11-07. |
+| XWEETX v1 | **Modern Sugar (0.122+, Python 3 / GTK3)** is the target (owner's priorities, 2026-12-06; section 1); **Sugar 0.96.3** runs today and is the baseline and fallback until M2b | 0.96 was chosen 2026-11-07 for its footprint; compatibility with today's Sugar now outranks performance. |
 | Desktop | **E16** until WP-14 proves modern Enlightenment on the XO-1; then Enlightenment 0.25+ | XO-1 budget. |
 | Robot client | **nx-libs `nxproxy`** + pyhoca-cli or a shell launcher, Pi 5 runs x2goserver + Chromium kiosk | The browser runs on the Pi; the XO only displays it. |
 | Debug channels | USB null-modem (`console=ttyUSB0`), USB-Ethernet + SSH, netconsole, pstore | Nothing requires opening a laptop. |
@@ -306,6 +332,8 @@ Seven milestones, each with a hardware exit test, move as fast as the hardware a
 1. **M0 Boot script:** `olpc.fth` picks the right kernel on both XOs. *Done on the XO-1, 2026-11-10.*
 2. **M1 XO-1 boots:** our card to a shell, network and SSH (WP-HW3).
 3. **M2 Sugar on the XO-1:** home view and Journal; the WP-07 stack built.
+   **M2b Modern Sugar on the XO-1:** Sugar 0.122+ (Python 3 / GTK3, no OpenGL, the lean theme) reaches its home view
+   on the XO-1 and is measured with the M2a protocol, on `fbdev` and on `geode`, beside 0.96.
    **M2a Recon parity:** our home view measured against the stock OS on the same XO-1, same protocol, medians of 3
    (`docs/BASELINE.md`). Memory and speed claims wait for it.
 4. **M3 XO-4 boots:** kernel bring-up, then Sugar on the XO-4.
