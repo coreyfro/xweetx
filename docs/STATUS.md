@@ -6,6 +6,10 @@
 * **Getting Hermes going:** `docs/HERMES-START.md` has setup commands, the build command and a ready-to-paste briefing.
 
 ## Needs you (none blocking)
+0. **Side quest, whenever:** send the Pegasus fix upstream. `upstream/0001-...patch` is ready; `upstream/README.md`
+   has the recipients and the steps. Only you can add the Signed-off-by.
+0. **Pick a name for the OS** before the repo goes public. "OLPC Modern" is only a working name (and "OLPC" is the
+   OLPC Association's); XWEETX stays the name of the education interface (SPEC section 8).
 1. Robot program, whenever: which Raspberry Pi OS release and CoderBot version? (Decided: **one robot and one XO per kid**.)
 2. Optional: `/loop` with a standing instruction if you want work to continue while you're away.
 4. **Agent-aware user bio** on your website: share the link when it's up. Then it goes into a `CLAUDE.md` in both
