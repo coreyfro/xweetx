@@ -13,9 +13,10 @@ Sugar Labs' and OLPC's work, everything is GPL, and fixes go back upstream.
 repository builds: Linux 6.18 LTS, musl and BusyBox, built from source with Buildroot. That's the part that works
 today, and the part developers will want to look at first.
 
-![Sugar 0.96 on a real XO-1](reports/sugar-idle-60s-2026-12-06.png)
+![Sugar 0.96 on a real XO-1](reports/sugar-first-run-xo1-photo-2026-12-06.jpg)
 
-*Sugar 0.96 on a real XO-1 (a capture of its X display, 2026-12-06): the first-run screen, drawn from a test build.*
+*Sugar 0.96 on a real XO-1 running BEETX (photo, 2026-12-06): the first-run "choose your colours" screen, from a test
+build.*
 
 ## Status (December 2026)
 

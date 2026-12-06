@@ -24,6 +24,9 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Sugar on the XO-1's own screen (2026-12-06, owner's photo):** the physical panel shows Sugar's first-run colour
+  page (`reports/sugar-first-run-xo1-photo-2026-12-06.jpg`). This settles Hermes's open question about panel
+  scan-out: X on fbdev reaches the panel through the DCON. The photo is now the README picture.
 - **Pegasus fix verified on the XO-1 (2026-12-06, Hermes `fa1efb1`):** 6.18.60, 6.18.66+fix and 7.3.4+fix all boot with the
   Pegasus dongle working, 0 receive errors. **Linux 7.3.4 now fully works on the XO-1** (network and touchpad). Ready for
   you: send the fix upstream (I'll prepare the mail), and approve moving the release kernel to 6.18.66.
