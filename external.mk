@@ -10,3 +10,12 @@ include $(sort $(wildcard $(BR2_EXTERNAL_OLPC_MODERN_PATH)/package/*/*.mk))
 ifeq ($(BR2_x86_geode),y)
 XAPIAN_CONF_OPTS += --disable-sse
 endif
+
+# X video drivers must bind lazily. They call into X server sub-modules (fbdevhw, shadow) that they load only
+# after they are loaded themselves; glibc resolves such calls lazily, and musl defers them only for lazily bound
+# objects. Buildroot's full RELRO links everything with -z now (BIND_NOW), so on the XO-1 both fbdev_drv.so and
+# geode_drv.so failed to load ("fbdevHWEnterVT" / "shadowUpdateRotate32_270": symbol not found) and X never
+# started (Hermes, 2026-12-06). The toolchain wrapper puts -z now before the package's flags and ld takes the
+# last -z option, so -z lazy here wins for these two packages only.
+XDRIVER_XF86_VIDEO_FBDEV_CONF_ENV += LDFLAGS="$(TARGET_LDFLAGS) -Wl,-z,lazy"
+XDRIVER_XF86_VIDEO_GEODE_CONF_ENV += LDFLAGS="$(TARGET_LDFLAGS) -Wl,-z,lazy"

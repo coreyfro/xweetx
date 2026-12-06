@@ -98,10 +98,17 @@ start)
   if command -v xo-lock >/dev/null 2>&1; then xo-lock take apps "Sugar from the USB drive" || die "the XO is locked by someone else"; fi
   # D-Bus needs a machine id (dbus-launch fails without one, and Sugar with it); nothing in the chroot runs the
   # init script that makes it, so share the XO's own, or make one.
-  for f in /etc/machine-id /var/lib/dbus/machine-id; do
-    if [ ! -s "$M$f" ] && [ -s "$f" ]; then mkdir -p "$(dirname "$M$f")"; cp "$f" "$M$f"; fi
-  done
-  chroot "$M" /bin/sh -c '[ -s /etc/machine-id ] || [ -s /var/lib/dbus/machine-id ] || dbus-uuidgen --ensure' || true
+  # Only ever write the chroot's /etc/machine-id, and never through a symlink: in Buildroot's tree
+  # /var/lib/dbus is an ABSOLUTE link to /tmp/dbus, which from outside the chroot means the XO's own /tmp
+  # (Hermes, 2026-12-06: the id landed outside the chroot and Sugar had no session bus). libdbus also reads
+  # /etc/machine-id when /var/lib/dbus/machine-id is missing.
+  if [ ! -L "$M/etc/machine-id" ] && [ ! -s "$M/etc/machine-id" ]; then
+    for f in /etc/machine-id /var/lib/dbus/machine-id; do
+      [ -s "$f" ] && { cp "$f" "$M/etc/machine-id"; break; }
+    done
+  fi
+  chroot "$M" /bin/sh -c 'd=$(readlink /var/lib/dbus 2>/dev/null) && mkdir -p "$d"
+    [ -s /etc/machine-id ] || dbus-uuidgen --ensure=/etc/machine-id' || true
   chroot "$M" /bin/sh -c 'id olpc >/dev/null 2>&1 || adduser -D -h /home/olpc olpc; [ -x /etc/init.d/S36gconf-schemas ] && /etc/init.d/S36gconf-schemas start' || true
   chroot "$M" /bin/sh -c "rm -f /tmp/xo-sugar.log; su olpc -c 'cd; export DISPLAY=$disp; exec dbus-launch --exit-with-session sugar' > /tmp/xo-sugar.log 2>&1 &"
   say "Sugar starting on display $disp (log: $M/tmp/xo-sugar.log); 'xo-sugar-chroot stop' to end it"
