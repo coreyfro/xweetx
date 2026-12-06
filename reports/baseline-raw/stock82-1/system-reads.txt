@@ -1,0 +1,127 @@
+== uptime ==
+ 20:01:39 up 12 min,  1 user,  load average: 0.46, 0.28, 0.22
+== loadavg ==
+0.46 0.28 0.22 2/134 1564
+== swaps ==
+Filename				Type		Size	Used	Priority
+== free ==
+             total       used       free     shared    buffers     cached
+Mem:        233108     151872      81236          0          0      58708
+-/+ buffers/cache:      93164     139944
+Swap:            0          0          0
+== meminfo ==
+MemTotal:       233108 kB
+MemFree:         81236 kB
+Buffers:             0 kB
+Cached:          58708 kB
+SwapCached:          0 kB
+Active:          88840 kB
+Inactive:        33788 kB
+SwapTotal:           0 kB
+SwapFree:            0 kB
+Dirty:               0 kB
+Writeback:           0 kB
+AnonPages:       63936 kB
+Mapped:          23940 kB
+Slab:            22380 kB
+SReclaimable:     8460 kB
+SUnreclaim:      13920 kB
+PageTables:        908 kB
+NFS_Unstable:        0 kB
+Bounce:              0 kB
+CommitLimit:    116552 kB
+Committed_AS:   156008 kB
+VmallocTotal:   794596 kB
+VmallocUsed:     18012 kB
+VmallocChunk:   776280 kB
+HugePages_Total:     0
+HugePages_Free:      0
+HugePages_Rsvd:      0
+HugePages_Surp:      0
+Hugepagesize:     4096 kB
+== ps_rss ==
+ PID USER       RSS COMMAND
+1308 olpc     26392 python
+1374 olpc     21088 Journal <62b00e
+1217 root     17868 python
+1354 olpc     10068 python
+1338 olpc      7720 python
+1350 olpc      6560 python
+1435 root      5784 olpc-update-que
+1336 olpc      5520 matchbox-window
+1252 root      4744 X
+   1 root      4132 init
+1159 root      3312 ohmd
+ 973 68        3216 hald
+1548 root      2936 sshd
+1348 olpc      2604 telepathy-salut
+ 976 root      2500 console-kit-dae
+1109 root      2276 NetworkManager
+1413 root      1496 crond
+1137 avahi     1460 avahi-daemon
+1213 root      1384 olpc-dm
+1132 root      1312 NetworkManagerD
+1090 root      1156 crond
+1556 root      1152 bash
+1039 root      1132 hald-runner
+1064 root      1112 hald-addon-inpu
+ 951 root      1076 rsyslogd
+1149 root      1076 dhclient
+1224 olpc      1072 startx
+1082 root      1068 sshd
+ 963 dbus      1028 dbus-daemon
+1313 olpc       984 dbus-daemon
+1434 root       976 bash
+1568 root       884 ps
+ 300 root       772 init
+1251 olpc       760 xinit
+1312 olpc       640 dbus-launch
+1272 olpc       624 ck-xinit-sessio
+ 373 root       616 udevd
+1171 root       600 anacron
+1569 root       544 head
+== vmrss ==
+1308 python 26392kB
+1374 Journal 21088kB
+1217 python 17868kB
+1354 python 10068kB
+1338 python 7720kB
+1350 python 6560kB
+1435 olpc-update-que 5784kB
+1336 matchbox-window 5520kB
+1252 X 4744kB
+1 init 4132kB
+1159 ohmd 3312kB
+973 hald 3216kB
+1548 sshd 2936kB
+1348 telepathy-salut 2604kB
+976 console-kit-dae 2500kB
+1109 NetworkManager 2276kB
+1413 crond 1496kB
+1137 avahi-daemon 1460kB
+1213 olpc-dm 1384kB
+1132 NetworkManagerD 1312kB
+1090 crond 1156kB
+1556 bash 1152kB
+1039 hald-runner 1132kB
+1064 hald-addon-inpu 1112kB
+951 rsyslogd 1076kB
+1149 dhclient 1076kB
+1224 startx 1072kB
+1082 sshd 1068kB
+963 dbus-daemon 1028kB
+1313 dbus-daemon 984kB
+== collab ==
+avahi    1137  0.0  0.6   2800  1460 ?        Ss   19:49   0:00 avahi-daemon: running [xo-2B-E7-47.local]
+avahi    1139  0.0  0.1   2800   436 ?        Ss   19:49   0:00 avahi-daemon: chroot helper
+olpc     1272  0.3  0.2   2088   624 ?        Ss   19:49   0:02 /usr/bin/ck-xinit-session /usr/bin/sugar
+olpc     1308  1.1 11.3  41536 26392 ?        S    19:49   0:08 python /usr/bin/sugar-shell
+olpc     1312  0.0  0.2   3088   640 ?        S    19:49   0:00 dbus-launch --exit-with-session --config-file=/etc/dbus-1/session-olpc.conf sugar-shell
+olpc     1336  0.0  2.3   9588  5520 ?        S    19:50   0:00 matchbox-window-manager -use_titlebar no -theme sugar -kbdconfig /usr/share/sugar/data/kbdconfig
+olpc     1338  0.2  3.3  14688  7720 ?        S    19:50   0:01 python /usr/bin/sugar-presence-service
+olpc     1348  0.0  1.1   6684  2604 ?        S    19:50   0:00 /usr/libexec/telepathy-salut
+olpc     1350  2.3  2.8  11504  6560 ?        S    19:50   0:16 python /usr/bin/sugar-shell-service
+olpc     1374  0.5  9.0  36408 21088 ?        S    19:50   0:03 python /usr/bin/sugar-activity journalactivity.JournalActivity -b org.laptop.JournalActivity -a 62b00e2f4057b82498a1471d40ccc80a6c585a96
+== os ==
+8.2
+2.6.25-20080925.1.olpc.f10b654367d7065
