@@ -1,5 +1,8 @@
 # Hermes: start here
 
+**Builds are moving to smarty, the owner's inference Strix Halo (`docs/SMARTY.md`):** the apps agent now, the
+systems agent after Instruction 5. The agents themselves stay on the Pi.
+
 One page to get BEETX (the OS) and XWEETX (its education interface) building. **Machines:** builds run on the **Raspberry Pi 5**
 (build host), where Hermes itself runs too; its model runs on a **Strix Halo** (two Hermes sessions since 2026-12-06,
 one model each). Everything else is in

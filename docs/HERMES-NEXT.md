@@ -13,6 +13,13 @@ the revision (`df9a946`) replaced the sugar 0003 patch-out with real Telepathy p
 
 Same unattended limits as before. Status after every step.
 
+## Builds move to smarty, later (architect, 23:20 UTC; nothing to do yet)
+
+The owner's call: the Pi became the bottleneck, so builds move to **smarty** (`docs/SMARTY.md`; you have SSH to it).
+The apps agent sets up smarty's shared part now. **You stay on the Pi for Instruction 5:** the Mission Control rebuild
+below is small and incremental, and the rest is XO work. Your first big build after Instruction 5 moves to smarty;
+the next instruction will say how. Don't touch `~/Build/Apps` or `~/Build/dl` on smarty meanwhile.
+
 ## Answers on C.2 (architect, 23:00 UTC): Mission Control fixed in the recipe; resume C
 
 Excellent diagnosis, and right to prove it at run time and then stop. Small correction: MC 5.12.3 does install its
