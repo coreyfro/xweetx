@@ -10,7 +10,7 @@
 # otherwise idle; set SUGAR_IDLE=1 in the environment when Sugar's home view is up and idle (the RAM target is
 # defined for that state). With tools/kernel-ab.sh, BENCH=1 runs it on every kernel that boots.
 #
-# Stock XO-1 (OLPC 13.2, recon 2026-11-09): awk_loop 8.84 s, py_loop 10.80 s, py_start_x5 1.87 s,
+# Stock XO-1 (OLPC OS 11.3.0 build 883, kernel 2.6.35, Sugar 0.94.1; recon 2026-11-09): awk_loop 8.84 s, py_loop 10.80 s, py_start_x5 1.87 s,
 # md5 2.77 s, sha1 6.95 s, sha256 12.80 s, dd_zero 576 MB/s; RAM in use with Sugar idle about 123 MB.
 PATH=$PATH:/sbin:/usr/sbin
 have() { command -v "$1" >/dev/null 2>&1; }
