@@ -46,3 +46,6 @@ CONFIG_SND_CS5535AUDIO=y
 CONFIG_MOUSE_PS2=y
 # HGPK touchpad driver: in 6.18, REMOVED in 7.x -> carry as patch if we ever move off 6.18
 CONFIG_MOUSE_PS2_OLPC=y
+# /dev/cpu/N/msr: the X geode driver programs the Geode's display controller through MSRs and gives up without it
+# ("Unable to open /dev/cpu/0/msr", Hermes 2026-12-06); fbdev works meanwhile, unaccelerated. Root-only device.
+CONFIG_X86_MSR=y
