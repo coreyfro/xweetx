@@ -1,0 +1,16 @@
+#!/bin/sh
+# Let the session user drive the display controller (DCON) and the backlight, as the stock OLPC OS does.
+# Sugar unfreezes the DCON when its first screen is ready (/sys/devices/platform/dcon/freeze) and sets the
+# brightness; it runs as olpc (group video), and the driver makes these files root-only (0644). Without this,
+# Sugar logs "Cannot unfreeze the DCON" (XO-1, 2026-12-06). Runs after S11modules has loaded olpc_dcon.
+SYS=${XO_SYSFS:-/sys}
+case "$1" in
+start)
+    for f in "$SYS"/devices/platform/dcon/freeze "$SYS"/devices/platform/dcon/sleep \
+             "$SYS"/devices/platform/dcon/monochrome "$SYS"/class/backlight/*/brightness; do
+        [ -e "$f" ] || continue
+        chgrp video "$f" && chmod g+w "$f"
+    done
+    ;;
+esac
+exit 0

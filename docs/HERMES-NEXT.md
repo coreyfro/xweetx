@@ -71,6 +71,9 @@ record its password: you never see it.
 
 1. Reload the USB drive (lock `apps`); copy the new `xo-sugar-chroot` to the card (sha256). It starts `avahi-daemon`
    from the chroot, since the card predates Avahi.
+   Also copy the new `/etc/init.d/S12dcon-access` to the card (sha256; the chroot script runs it at start): it opens
+   the DCON's freeze/sleep/monochrome and the backlight to group video, which should end "Cannot unfreeze the DCON".
+   Check `grep -c 'Cannot unfreeze' ~/.sugar/default/logs/shell.log` is 0 after the start in step 2.
 2. Home view: start Sugar; check the process list shows `mission-control-5`, `telepathy-salut` and `avahi-daemon`;
    press F1 (Neighborhood) and screenshot it: our XO should be there, and **the 8.2 unit may appear too** (both are
    link-local XMPP on the same network: report what you see either way). Screenshot the home view (F3).
