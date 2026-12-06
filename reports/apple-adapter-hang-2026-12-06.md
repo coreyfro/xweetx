@@ -1,58 +1,63 @@
-# XO-1: Apple USB-Ethernet adapter recurring `-110` hangs + one unexplained downtime
+# XO-1: Apple USB-Ethernet adapter `-110` hangs + a crash — power instability when the USB drive is plugged in
 
-**Date:** 2026-12-06 (UTC times below are derived from `dmesg` timestamps + `uptime`)
+**Date:** 2026-12-06 (UTC times derived from `dmesg` timestamps + `uptime`)
 **Agent:** Hermes (systems role). **Device:** XO-1 at 192.168.3.x, kernel `6.18.60-olpcmodern-k618d`.
-**Status:** evidence only — nothing fixed, nothing rebooted by me.
+**Status:** evidence only — nothing fixed, nothing rebooted by me. Owner clarifications folded in.
 
 ## Summary
 
 The Apple USB-Ethernet adapter (Apple A1277, ASIX AX88772A, `05ac:1402`, driver `asix`,
 interface `enp0s15f5u3`, address .152) stopped answering USB transactions with `-110`
-(ETIMEDOUT) **twice on two consecutive boots**, ~15 min apart in wall-clock. Each time the
-kernel logged the same contained `WARNING` in the PHY state machine and the interface went
-`Link is Down`, killing .152. Between the first hang and the reboot the XO went unreachable;
-`/root/crash.txt` exists but is **empty**, there is **no pstore/ramoops**, and **no mechanism
-in the tree writes that file** — so whether that downtime was a crash or a manual power-cycle
-is **unresolved**. The XO itself stayed healthy and reachable via the Pegasus adapter (.118)
-throughout. Separately, the USB drive the owner is inserting **never enumerates** (no
-`/dev/sd?`, no storage device in `lsusb`, no USB enumeration events in `dmesg`).
+(ETIMEDOUT) **twice on two consecutive boots** (~02:37 and ~02:53), each time with the same
+contained PHY `WARNING` and `Link is Down`.
 
-The repeated `-110` on the Apple adapter is the **power-problem signal** the owner asked me to
-watch for. Two occurrences on two boots is a pattern, not a one-off.
+**Owner clarifications:**
 
-## Hardware
+- The ~02:42 downtime was a **manual power-cycle**, not a crash, and `/root/crash.txt` was the
+  owner's own unsynced `dmesg > crash.txt` (contents lost in the power cycle). **No kernel
+  crash there.**
+- The owner then reports the XO **crashed again at ~03:07** — the outage I observed with both
+  network paths dead *and* the serial console silent/unresponsive to a wake. No crash record
+  survives (no pstore/ramoops). The owner has since **cleanly rebooted** the XO.
 
-| role | chip / id | driver | iface | addr |
-|---|---|---|---|---|
-| access eth | Apple A1277, ASIX AX88772A, `05ac:1402` | `asix` | `enp0s15f5u3` (EHCI bus 1-3) | .152 |
-| eth under test | SMC2208 / ADM8513, `07a6:8513` | `pegasus` | `enp0s15f4u4` (OHCI bus 2-3) | .118 |
-| wifi | Marvell, `1286:2001` | `usb8xxx` | `wlp0s15f5u1` | — |
-| debug UART | FTDI, `0403:6001` | `ftdi_sio` | — | — |
+The common thread is **power instability around USB-drive plug-in**: the `-110` hangs and the
+crash line up with drive plug-in events. The USB drive, which never enumerated on earlier
+boots, is **now detected** (Kingston DataTraveler 3.0, 31 GB, `/dev/sda`) after the clean
+reboot, and the Apple adapter has recovered.
 
 ## Timeline
 
-**Boot A — bootid `d3bc2eca-ebc2-4751-a116-24b132c3ed66`** (up since ~01:21, the final
-reboot of the 20261206T0112Z A/B run):
+**Boot A — bootid `d3bc2eca-ebc2-4751-a116-24b132c3ed66`** (up since ~01:21, the final reboot
+of the 20261206T0112Z A/B run):
 
 - ~02:37:51 (t=4611 s) — `asix enp0s15f5u3: Failed to write reg index 0x0000: -110`, then
   `Failed to enable hardware MII access`, then the PHY `WARNING` (below), then `Link is Down`.
-  .152 stops answering. **The XO keeps running** — I SSH'd it successfully after this.
-- 02:41 — `/root/crash.txt` appears (0 bytes). My SSH still worked.
-- 02:42:48 — "No route to host" from the Pi; the XO is gone.
-- ~02:43 — the XO comes back (owner reports it "rebooted"; manual power-cycle vs. crash is
-  **not determinable** from the evidence — see below).
+  .152 stops answering. **The XO keeps running** — I SSH'd it successfully after this. Most
+  likely the power dip from the drive being plugged in.
+- 02:41 — the owner runs `dmesg > /root/crash.txt` by hand to keep a copy of the kernel log;
+  it is unsynced, so the power cycle later drops the contents (the file is 0 bytes now).
+- ~02:42 — the XO goes unreachable ("No route to host" from the Pi).
+- ~02:43 — the owner **power-cycles the XO by hand** (confirmed; not a crash).
 
 **Boot B — bootid `5aaaae7a-9ff4-4fb0-8565-1173f15ce6f8`** (up since ~02:43):
 
 - boot — `asix enp0s15f5u3` comes up clean, `Link is Up - 100Mbps/Full` (t≈22 s). .152 works.
 - ~02:53 (t=625 s) — **the same hang recurs**: `asix enp0s15f5u3: Failed to read reg index
   0x0000: -110`, the identical PHY `WARNING`, then `Link is Down`. .152 dead again.
-- 03:06 — XO healthy via Pegasus (.118), uptime 22 min, load ~0. The Apple adapter is still
-  present in `lsusb` but its link is down. **The USB drive is still not detected.**
+- 03:06 — XO healthy via Pegasus (.118), uptime 22 min, load ~0. Drive still not detected.
+- ~03:07 — **the XO crashes** (owner-confirmed). From the Pi I see both network paths dead and
+  **no ARP for either adapter MAC**; the serial console (WP-04 broker on the FTDI DCSD UART) is
+  silent and does not answer a carriage-return wake. No crash record survives.
+
+**Boot C — bootid `14aba05c-8360-48c8-b7b6-def2c60f416f`** (clean reboot, up since ~03:27):
+
+- asix/Apple **recovers** — `Link is Up - 100Mbps/Full`, .152 working (it is the access path now).
+- **USB drive detected** (see below). Pegasus adapter is unplugged, so .118 is dark.
+- `xo-lock show`: free. Kernel k618d. **No Apple `-110` since this boot.**
 
 ## dmesg evidence
 
-Both hangs produce the same trace. Boot A (t=4611) and Boot B (t=625):
+Both `-110` hangs produce the same trace. Boot A (t=4611) and Boot B (t=625):
 
 ```
 [  625.287073] asix 1-3:1.0 enp0s15f5u3: Failed to read reg index 0x0000: -110
@@ -73,40 +78,58 @@ adapter stopped completing USB transactions. A pulled Ethernet cable would **not
 register timeouts (USB and the RJ45 link are separate), so this is a USB-device/power fault,
 not a cable pull.
 
-## crash.txt / no crash record
+## The USB drive — now detected (was the blocker)
 
-- `/root/crash.txt` is **0 bytes**, mtime 02:41 (Boot A, minutes before it went unreachable).
-- **No mechanism writes it:** nothing in the xweetx tree, `/etc/init.d`, `/etc/profile.d`, or
-  `/root/*.sh` references `crash.txt`; `/root/.ash_history` is stale (Nov 13, 5 bytes).
-- **No pstore/ramoops:** `/sys/fs/pstore/` is empty and the kernel has no ramoops backend, so
-  no post-mortem of Boot A survives regardless.
-- Therefore Boot A's downtime cannot be classified as crash vs. manual power-cycle from the
-  device side. (The owner reported "rebooted"; if that was a manual power-cycle, there may be
-  no crash to explain. If the XO died on its own, a kernel that vanishes with no trace —
-  coinciding with a USB plug-in and an Apple-adapter `-110` — is worth the architect's look.)
+On Boots A and B the drive never enumerated (no `/dev/sd?`, no storage in `lsusb`, no USB
+enumeration events). After the clean reboot (Boot C) it comes up cleanly:
 
-## USB drive not detected (blocker for the Sugar session)
+```
+[    3.476054] usb-storage 1-4:1.0: USB Mass Storage device detected
+[    4.503767] scsi 0:0:0:0: Direct-Access     Kingston DataTraveler 3.0 0000 PQ: 0 ANSI: 4
+[    4.547100] sd 0:0:0:0: [sda] 60538881 512-byte logical blocks: (31.0 GB/28.9 GiB)
+[    4.568428] sd 0:0:0:0: [sda] Write Protect is off
+[    5.209599]  sda: sda1
+[    5.216681] sd 0:0:0:0: [sda] Attached SCSI removable disk
+```
 
-Across Boot A and Boot B, and through the owner's reseating into the Pegasus port: **no
-`/dev/sd?`**, **no storage device in `lsusb`** (only the four devices in the table), and **no
-USB enumeration events in `dmesg`** since boot. The drive never registers at all. That is
-hardware-level (drive, port, contact, or power), not reachable from software.
+- Device **`/dev/sda`** (one partition `/dev/sda1`), **Kingston DataTraveler 3.0** (`0951:1666`),
+  **31.0 GB / 28.9 GiB** (60,538,881 × 512 B), write-protect off.
+- On EHCI port **`1-4`**, negotiated **480 Mbps** (USB 2.0 high-speed — the XO-1 has no USB 3).
+- **No Apple `-110` since this boot** — asix is stable with the drive plugged in. The only
+  `-110` in dmesg is a benign `usb8xxx` Marvell-*wifi* `PREP_CMD` timeout at t=29 s (a different
+  device, seen at boot before too), not the Apple-adapter power signal.
 
-## Assessment (hypothesis — not confirmed)
+## crash.txt — explained by the owner
 
-The XO-1's USB power may be too weak or too noisy to stably run two USB-Ethernet dongles plus
-a flash drive. Supporting it: the Apple adapter's USB interface times out (`-110`) on two
-consecutive boots while the drive also fails to enumerate; both hangs are contained (the XO
-survives), which is typical of a device losing power rather than a kernel bug. **Not proven** —
-no over-current messages appear in `dmesg`, and there is no instrumented power measurement.
-If the `-110` recurs while the drive is plugged in (as the owner suspects), that strengthens the
-power reading; a powered USB hub would be the clean test.
+- The owner created `/root/crash.txt` by hand with `dmesg > /root/crash.txt`, to keep a copy of
+  the kernel log across the power cycle.
+- It was **not synced**, so the power cycle lost the contents — the file is 0 bytes.
+- The ~02:42 downtime was the owner's **manual power-cycle**, not a crash.
+- My earlier "no mechanism in the tree writes it" finding was correct: it was the owner's manual
+  command, not anything shipped in xweetx. (The separate ~03:07 crash left no record either —
+  no pstore/ramoops.)
 
-## Open questions for the architect
+## Assessment — power instability around drive plug-in
 
-1. Was Boot A's downtime a manual power-cycle or an unexplained death? (Determines whether a
-   kernel-stability item exists.)
-2. What is `/root/crash.txt` for, if anything? (Empty; no writer in the tree.)
-3. Is the recurring Apple `-110` + non-enumerating drive acceptable to keep debugging on this
-   hardware, or should the session move to a powered hub / a different dongle (per the WP-11
-   decision rule) before the first real Sugar session?
+The owner's read, consistent with the evidence: the instability is **a power problem when the
+USB drive is plugged in**. The XO-1's USB power appears too weak to run two USB-Ethernet
+dongles plus a flash drive at once. Supporting it: the Apple adapter's USB interface times out
+(`-110`) on two consecutive boots and the drive failed to enumerate on those boots; the ~03:07
+crash also coincides with drive activity. The hangs are contained (the XO survives), but the
+~03:07 event took the whole machine — a deeper dip than an adapter alone. No over-current
+messages appear in `dmesg` and there is no instrumented power measurement, so this stays a
+reading rather than a proven fact. **A powered USB hub is the clean test and the likely
+workaround.** Currently (Boot C) the system is stable with the drive in — no `-110`, drive
+enumerated — but the history says a dip can recur.
+
+## Resolved / open
+
+- ~~Was the ~02:42 downtime a crash?~~ **Resolved:** a manual power-cycle by the owner; no crash.
+- ~~What is `/root/crash.txt`?~~ **Resolved:** the owner's manual `dmesg > crash.txt`, unsynced,
+  contents lost.
+- ~~Is the USB drive detectable?~~ **Resolved (Boot C):** `/dev/sda`, Kingston DataTraveler 3.0,
+  31 GB, enumerated cleanly at 480 Mbps.
+- **Open:** the ~03:07 crash left no kernel record; if it recurs, capturing it (e.g. a
+  ramoops/pstore region, or serial console capture across the event) would tell us whether it is
+  a power brownout or a kernel issue. And the standing question: powered hub vs. a different
+  dongle (per the WP-11 decision rule) before the first real Sugar session.
