@@ -1,0 +1,42 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH] intro: make the owner key with dropbearkey (ed25519), not DSA
+
+The first-run screen made the owner key pair with "ssh-keygen -t dsa". The
+image ships dropbear, not ssh-keygen, and modern OpenSSH can't make DSA keys
+anyway, so no key was made and the first-run screen came back at every
+login. Use "dropbearkey -t ed25519" when it's there, else "ssh-keygen -t
+ed25519"; sugar-toolkit's profile accepts both (its 0002 patch).
+
+---
+--- a/src/jarabe/intro/window.py
++++ b/src/jarabe/intro/window.py
+@@ -36,6 +36,13 @@
+ _BACKGROUND_COLOR = style.COLOR_WHITE
+ 
+ 
++def _in_path(program):
++    for d in os.environ.get('PATH', '/usr/bin:/bin').split(':'):
++        if os.access(os.path.join(d, program), os.X_OK):
++            return True
++    return False
++
++
+ def create_profile(name, color=None):
+     if not color:
+         color = XoColor()
+@@ -62,7 +69,14 @@
+         logging.warning('Existing public key %s.pub moved to %s.pub.broken',
+                         keypath, keypath)
+ 
+-    cmd = "ssh-keygen -q -t dsa -f %s -C '' -N ''" % (keypath, )
++    # olpc-modern: modern OpenSSH can't make DSA keys any more, and the image ships
++    # dropbear, not ssh-keygen. Any key type will do (sugar.profile accepts them).
++    if _in_path('dropbearkey'):
++        cmd = ("dropbearkey -t ed25519 -f %s >/dev/null 2>&1 && "
++               "dropbearkey -y -f %s | grep '^ssh-' > %s.pub") % \
++              (keypath, keypath, keypath)
++    else:
++        cmd = "ssh-keygen -q -t ed25519 -f %s -C '' -N ''" % (keypath, )
+     (s, o) = commands.getstatusoutput(cmd)
+     if s != 0:
+         logging.error('Could not generate key pair: %d %s', s, o)
