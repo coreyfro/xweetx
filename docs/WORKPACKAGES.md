@@ -579,6 +579,8 @@ proven, add `panic=10 panic_on_oops=1` to the XO-4 trial path too. The guard app
   of code. The architect then recommends where Rust goes next, or where it shouldn't.
 
 ### WP-17: one build for every XO (owner's priority 1, 2026-12-06; after M2a)
+* Note: `patches/buildroot/0001` makes Buildroot's `pj4` select NEON (written for the XO-4); WP-17 reverses that for
+  the shared ARM build.
 * Do: x86 userspace for plain i586 tuned for the Geode (`-mtune=geode`), no SSE and no 3DNow!, so it runs on the
   XO-1 and the XO-1.5; ARM userspace for ARMv7-A + VFPv3-D16 + Thumb-2 without NEON (XO-1.75 and XO-4), keeping
   run-time NEON in libraries that detect it. Extend `check-elf.sh`: no 3DNow! (x86), no NEON outside run-time
@@ -593,6 +595,10 @@ proven, add `panic=10 panic_on_oops=1` to the XO-4 trial path too. The guard app
   without OpenGL, cross-built for the XO-1, `check-elf` PASS; on the real XO-1 a minimal window (a button and a
   label) in Python 3 / GTK3 beside the same window in Python 2 / GTK2: RSS, start time (5 runs), draws on `fbdev`
   and `geode`. Splits the package list into base / sugar-modern / sugar-classic (SPEC section 1).
+  Tools: `board/common/sugar-modern.fragment`, `package/gl-none` (OpenGL stand-in), `patches/buildroot/0002`
+  (PyGObject's cairo support), `tools/spike/hello-window.py`. Checked natively by the architect (2026-12-06, x86-64,
+  Xvfb): GTK 3.24.51 + libepoxy 1.5.10 build with no OpenGL files; the window runs with libGL absent; `GDK_GL=disable`
+  is required, not optional: without it GTK 3 loads OpenGL at start (20 mappings, 92 MB RSS against 40 MB).
 * Do: Sugar 0.122+ and sugar-toolkit-gtk3 with their stack (Python 3, PyGObject, gobject-introspection, GTK 3.24,
   libwnck3, GStreamer, libnm, Telepathy with introspection), built under section 1's rules: no OpenGL (an OpenGL
   stand-in for the build, `GDK_GL=disable`), a lean XO-1 theme, metacity, no WebKit. Run it from a second USB drive
