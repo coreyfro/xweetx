@@ -67,6 +67,9 @@ BR2_PACKAGE_OLPC_DCON=y
 # ---- networking: NetworkManager front end (Sugar talks to it over D-Bus);
 #      wpa_supplicant AND iwd both shipped until the M4 bake-off picks one
 BR2_PACKAGE_DBUS=y
+# mDNS: the XO answers as xo.local, and Salut (Sugar's Neighborhood) finds other XOs through it; the stock OS runs it too
+BR2_PACKAGE_AVAHI=y
+BR2_PACKAGE_AVAHI_DAEMON=y
 BR2_PACKAGE_NETWORK_MANAGER=y
 BR2_PACKAGE_WPA_SUPPLICANT=y
 BR2_PACKAGE_WPA_SUPPLICANT_NL80211=y

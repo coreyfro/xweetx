@@ -110,6 +110,17 @@ start)
   chroot "$M" /bin/sh -c 'd=$(readlink /var/lib/dbus 2>/dev/null) && mkdir -p "$d"
     [ -s /etc/machine-id ] || dbus-uuidgen --ensure=/etc/machine-id' || true
   chroot "$M" /bin/sh -c 'id olpc >/dev/null 2>&1 || adduser -D -h /home/olpc olpc; [ -x /etc/init.d/S36gconf-schemas ] && /etc/init.d/S36gconf-schemas start' || true
+  # Avahi (Salut, the Neighborhood) is a system-bus service, and the system bus is the card's. A card built before
+  # avahi joined the base image has neither: give the card's bus the policy and run the daemon from the chroot
+  # (as root, since the card has no avahi user; the policy lets root own the name). 'stop' ends it with the rest.
+  if [ -x "$M/usr/sbin/avahi-daemon" ] && ! pidof avahi-daemon >/dev/null 2>&1; then
+    pol=$M/usr/share/dbus-1/system.d/avahi-dbus.conf
+    if [ -f "$pol" ] && ! cmp -s "$pol" /etc/dbus-1/system.d/avahi-dbus.conf; then
+      mkdir -p /etc/dbus-1/system.d && cp "$pol" /etc/dbus-1/system.d/ &&
+        dbus-send --system --type=method_call --dest=org.freedesktop.DBus / org.freedesktop.DBus.ReloadConfig || true
+    fi
+    chroot "$M" avahi-daemon -D --no-drop-root --no-chroot || say "avahi-daemon did not start: the Neighborhood will be empty"
+  fi
   # GConf won't create its own directories; Sugar's first run fails without them (Hermes, 2026-12-06)
   chroot "$M" su olpc -c 'mkdir -p ~/.config/gconf ~/.gconfd' || true
   chroot "$M" /bin/sh -c "rm -f /tmp/xo-sugar.log; su olpc -c 'cd; export DISPLAY=$disp; exec dbus-launch --exit-with-session sugar' > /tmp/xo-sugar.log 2>&1 &"
