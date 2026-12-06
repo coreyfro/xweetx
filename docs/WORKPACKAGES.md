@@ -583,6 +583,10 @@ proven, add `panic=10 panic_on_oops=1` to the XO-4 trial path too. The guard app
   dropping `-march=geode`, expected small) and the XO-4 boots the same ARM userspace.
 
 ### WP-18: modern Sugar on the XO-1 (M2b; owner's priority 2, 2026-12-06; after M2a)
+* **Step 1, the spike (first, smallest, riskiest):** Python 3 + PyGObject + gobject-introspection + GTK 3.24
+  without OpenGL, cross-built for the XO-1, `check-elf` PASS; on the real XO-1 a minimal window (a button and a
+  label) in Python 3 / GTK3 beside the same window in Python 2 / GTK2: RSS, start time (5 runs), draws on `fbdev`
+  and `geode`. Splits the package list into base / sugar-modern / sugar-classic (SPEC section 1).
 * Do: Sugar 0.122+ and sugar-toolkit-gtk3 with their stack (Python 3, PyGObject, gobject-introspection, GTK 3.24,
   libwnck3, GStreamer, libnm, Telepathy with introspection), built under section 1's rules: no OpenGL (an OpenGL
   stand-in for the build, `GDK_GL=disable`), a lean XO-1 theme, metacity, no WebKit. Run it from a second USB drive
@@ -590,7 +594,7 @@ proven, add `panic=10 panic_on_oops=1` to the XO-4 trial path too. The guard app
 * Accept: home view on the XO-1 with Telepathy; no OpenGL library mapped in any Sugar process; the M2a protocol on
   `fbdev` and `geode`; three modern activities launch (launch times recorded).
 
-### WP-14: XWEETX prototype (gated: starts after M6)
+### WP-14: XWEETX prototype (gated: starts after M6; **deprecated** 2026-12-06 while the modern Sugar track is tried)
 * Do: build Enlightenment 0.25 + EFL 1.28 with plain Lua (not LuaJIT) for both XOs.
   Then make a minimal XWEETX profile: home view ring of activity icons, frame,
   Journal list from the real datastore, and launching a legacy activity through the WP-12 interface.
