@@ -31,13 +31,14 @@
    `S49sshkeys` rebuilds root's `authorized_keys` from that file at every boot, so a key added only to
    `authorized_keys` is gone after the next reboot.
 10. **Two agents, one XO-1: take the lock** (2026-12-06). The **systems** agent (kernels, boot, drivers, Wi-Fi, power;
-   the Pi 5 builds) and the **apps** agent (Sugar and activities, built on its own Strix Halo, run from a USB drive with
+   builds in `~/Build/Personal/`) and the **apps** agent (Sugar and activities, builds in `~/Build/Apps/`; both run on the Pi 5,
+   one build at a time under `flock ~/Build/build.lock`; run from a USB drive with
    `xo-sugar-chroot`) share the XO-1. Before anything that reboots it, changes its kernels or measures it:
    `xo-lock take <systems|apps> <reason> --ttl <minutes>`; `xo-lock release <name>` when done. `kernel-ab.sh` and
    `xo-kernel try/use` honour it, and so does `xo-sugar-chroot start`. If the other agent holds it, wait or ask the
    owner; `--force` only on the owner's say-so. Record `xo-lock bootid` before a measurement and compare after: a
    different id means the XO rebooted in between, so discard the result. Never reboot the XO by hand without the lock.
-   **Lanes (2026-12-06, owner: two Strix Halos, one Hermes each):** *systems* = BEETX: the base, kernels, boot,
+   **Lanes (2026-12-06; two Hermes sessions on the Pi 5, each with its own model on a Strix Halo):** *systems* = BEETX: the base, kernels, boot,
    drivers (`geode`), one build for every XO (WP-17), the XO-4 (M3), the fleet, and M2a/A-B measurements on the
    main XO-1. *apps* = XWEETX: the **modern Sugar track** (WP-18, M2b) first, then keeping classic Sugar building,
    activities, the Rust pilot (WP-16). The apps agent has **its own XO-1, xo1-apps** (added by the owner 2026-12-06),
