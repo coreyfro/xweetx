@@ -96,10 +96,30 @@ ssh smarty 'cd ~/Build/Personal/buildroot && make BR2_EXTERNAL=../xweetx O=/tmp/
 (`pgrep` clean; no tmux sessions created). Memory unchanged (11 GB available — the model
 server's ~50 GB untouched).
 
+## Memory cap proof (rule 1 update, 2026-12-06)
+
+Rule 1 now requires every build inside `systemd-run --user --scope -p MemoryMax=4G
+-p MemorySwapMax=0`. Proven on smarty (model server = PID 248929 `gufo serve`, observed
+read-only, never touched):
+
+1. Scope works over plain SSH:
+   `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 true` →
+   `Running as unit: run-p263993-i240585.scope` → **OK**.
+2. The cap kills, not the machine — inside the same kind of scope:
+   `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 python3 -c "b=bytearray(5*2**30)"`
+   → `Killed`, **EXIT=137**, no output (5 GB never allocated).
+3. No collateral damage: `free -g` before and after identical (61 total / 50 used /
+   **11 available**), and PID 248929 (`gufo`) still running (`ps -p 248929` → alive,
+   etime 01:34:49).
+4. Smoke test re-run inside the rule-1 scope
+   (`systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 nice -n 19 sh -c '... xo1_defconfig && ... make source'`):
+   **SMOKE_EXIT=0**, checksums verified against the seeded cache. `/tmp/smoke` and the
+   scratch log removed afterwards; nothing left running.
+
 ## Remaining before builds can start
 
 Nothing. Both lanes are set up; the agents mirror their Pi checkout before every build
-(SMARTY.md rule 3) and run `BR2_JLEVEL=16 nice -n 19` builds in tmux per rule 1 — remembering
-the <16 GB-available check, since the model server currently leaves ~11 GB.
+(SMARTY.md rule 3) and run builds in tmux inside the 4 GB-capped scope with `BR2_JLEVEL=8`
+and `nice -n 19` per rule 1 — checking `free -g` first (don't start under 10 GB available).
 
 smarty: ready
