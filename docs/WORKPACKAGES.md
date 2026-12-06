@@ -30,6 +30,16 @@
 9. **SSH keys for the XOs go in `\sshkeys.pub`** on the card's boot partition (`/boot/sshkeys.pub` on a running XO).
    `S49sshkeys` rebuilds root's `authorized_keys` from that file at every boot, so a key added only to
    `authorized_keys` is gone after the next reboot.
+10. **Two agents, one XO-1: take the lock** (2026-12-06). The **systems** agent (kernels, boot, drivers, Wi-Fi, power;
+   the Pi 5 builds) and the **apps** agent (Sugar and activities, built on its own Strix Halo, run from a USB drive with
+   `xo-sugar-chroot`) share the XO-1. Before anything that reboots it, changes its kernels or measures it:
+   `xo-lock take <systems|apps> <reason> --ttl <minutes>`; `xo-lock release <name>` when done. `kernel-ab.sh` and
+   `xo-kernel try/use` honour it, and so does `xo-sugar-chroot start`. If the other agent holds it, wait or ask the
+   owner; `--force` only on the owner's say-so. Record `xo-lock bootid` before a measurement and compare after: a
+   different id means the XO rebooted in between, so discard the result. Never reboot the XO by hand without the lock.
+   Git: each agent commits only its own reports and the files its work package owns, and runs `git pull --rebase`
+   before every push. Shared files (defconfigs, kernel fragments, the rootfs overlay, other agents' reports) go
+   through the architect.
 
 ## Setup (once)
 

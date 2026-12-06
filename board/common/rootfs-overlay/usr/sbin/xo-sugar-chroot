@@ -1,0 +1,119 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# xo-sugar-chroot -- run a newer OLPC Modern userspace (e.g. a Sugar build) from a USB drive, in a chroot, on
+# the XO's own kernel and X server. The card stays as it is: nothing is installed on it.
+#
+#   xo-sugar-chroot prepare DEV --yes-erase-DEV   format DEV (a whole USB drive, e.g. /dev/sda) as ext4, label XOSUGAR
+#   xo-sugar-chroot load            < rootfs.tar  empty the drive and unpack a Buildroot rootfs.tar from stdin
+#   xo-sugar-chroot mount | umount               the drive on /mnt/xosugar plus the binds the chroot needs
+#   xo-sugar-chroot start [DISPLAY]               start Sugar as user olpc in the chroot (default display :0)
+#   xo-sugar-chroot stop                          stop everything running in the chroot
+#   xo-sugar-chroot status                        what is mounted and running
+#   xo-sugar-chroot run CMD...                    run a command in the chroot as root (tests, measurements)
+#
+# Takes the XO lock as "apps" while Sugar runs (xo-lock), so kernel trials (tools/kernel-ab.sh) wait.
+# The chroot shares the card's kernel, /dev, /proc, /sys, the system D-Bus and the X server; it has its own
+# session D-Bus, GConf defaults and user files. Logs: /mnt/xosugar/tmp/xo-sugar.log.
+set -eu
+M=${XO_SUGAR_MNT:-/mnt/xosugar}
+LABEL=XOSUGAR
+say() { echo "xo-sugar-chroot: $*"; }
+die() { echo "xo-sugar-chroot: $*" >&2; exit 1; }
+mounted() { grep -q " $1 " /proc/mounts; }
+
+disk_of() {   # disk_of MOUNTPOINT: the whole disk (e.g. mmcblk0, sda) a mounted filesystem lives on, via sysfs
+  mm=$(mountpoint -d "$1" 2>/dev/null) || return 0
+  p=$(readlink -f "/sys/dev/block/$mm" 2>/dev/null) || return 0
+  if [ -f "$p/partition" ]; then basename "$(dirname "$p")"; else basename "$p"; fi
+}
+
+drive() {   # the XOSUGAR partition
+  d=$(blkid -L "$LABEL" 2>/dev/null || true)
+  [ -n "$d" ] || d=$(blkid 2>/dev/null | sed -n "s/^\([^:]*\):.*LABEL=\"$LABEL\".*/\1/p" | head -1)
+  [ -n "$d" ] || die "no filesystem labelled $LABEL: plug in the USB drive, or run 'prepare' first"
+  echo "$d"
+}
+
+do_mount() {
+  mounted "$M" || { mkdir -p "$M"; mount -o noatime "$(drive)" "$M"; }
+  [ -x "$M/bin/sh" ] || return 0            # empty drive (before 'load'): no binds yet
+  for d in proc sys dev dev/pts run/dbus tmp/.X11-unix; do
+    mkdir -p "/$d" "$M/$d"
+    mounted "$M/$d" || mount --bind "/$d" "$M/$d"
+  done
+}
+do_umount() {
+  for d in tmp/.X11-unix run/dbus dev/pts dev sys proc; do
+    mounted "$M/$d" && umount "$M/$d"
+  done
+  mounted "$M" && umount "$M"
+  return 0
+}
+chroot_pids() {   # processes whose root is the chroot
+  for p in /proc/[0-9]*; do
+    [ "$(readlink "$p/root" 2>/dev/null)" = "$M" ] && echo "${p#/proc/}"
+  done
+  return 0
+}
+do_stop() {
+  pids=$(chroot_pids)
+  [ -n "$pids" ] && { kill $pids 2>/dev/null || true; sleep 3; pids=$(chroot_pids); [ -n "$pids" ] && kill -9 $pids 2>/dev/null; }
+  command -v xo-lock >/dev/null 2>&1 && xo-lock release apps >/dev/null 2>&1
+  return 0
+}
+
+case "${1:-status}" in
+prepare)
+  dev=${2:?usage: xo-sugar-chroot prepare DEV --yes-erase-DEV}
+  [ "${3:-}" = "--yes-erase-$dev" ] || die "to erase $dev, repeat it: xo-sugar-chroot prepare $dev --yes-erase-$dev"
+  case "$dev" in /dev/sd[a-z]) ;; *) die "$dev: only a whole USB disk (/dev/sdX) can be prepared" ;; esac
+  [ -b "$dev" ] || die "$dev is not a block device"
+  for mp in / /boot; do   # never the disk the XO is running from (root, or the card's boot partition)
+    [ "$(basename "$dev")" != "$(disk_of "$mp")" ] || die "$dev holds $mp of the running system: refusing"
+  done
+  grep -q "^$dev" /proc/mounts && die "$dev is mounted: unmount it first"
+  say "erasing $dev ($(($(cat /sys/block/${dev#/dev/}/size) / 2048)) MB) as ext4 '$LABEL'"
+  mkfs.ext4 -q -F -L "$LABEL" -E lazy_itable_init=1 "$dev"
+  sync; say "done; next: xo-sugar-chroot load < rootfs.tar"
+  ;;
+load)
+  [ -z "$(chroot_pids)" ] || die "Sugar is running from the drive: 'xo-sugar-chroot stop' first"
+  do_umount
+  mkdir -p "$M"; mount -o noatime "$(drive)" "$M"
+  # (drive() only ever finds the partition by its XOSUGAR label, so this can't empty any other disk)
+  say "emptying $M and unpacking the new tree from stdin"
+  find "$M" -mindepth 1 -maxdepth 1 ! -name lost+found -exec rm -rf {} +
+  tar -C "$M" -xf -
+  [ -x "$M/bin/sh" ] || die "the tarball had no /bin/sh: not a root filesystem?"
+  sync; do_mount
+  say "loaded: $(cat "$M/etc/os-release" 2>/dev/null | sed -n 's/^PRETTY_NAME=//p' | tr -d '"')$(du -sh "$M" 2>/dev/null | cut -f1 | sed 's/^/, /')"
+  ;;
+mount) do_mount; say "mounted on $M" ;;
+umount) do_stop; do_umount; say "unmounted" ;;
+start)
+  disp=${2:-:0}
+  do_mount
+  [ -x "$M/usr/bin/sugar" ] || die "no Sugar in the chroot (load a build with BR2_PACKAGE_SUGAR=y)"
+  [ -z "$(chroot_pids)" ] || die "already running: 'xo-sugar-chroot stop' first"
+  if command -v xo-lock >/dev/null 2>&1; then xo-lock take apps "Sugar from the USB drive" || die "the XO is locked by someone else"; fi
+  # D-Bus needs a machine id (dbus-launch fails without one, and Sugar with it); nothing in the chroot runs the
+  # init script that makes it, so share the XO's own, or make one.
+  for f in /etc/machine-id /var/lib/dbus/machine-id; do
+    if [ ! -s "$M$f" ] && [ -s "$f" ]; then mkdir -p "$(dirname "$M$f")"; cp "$f" "$M$f"; fi
+  done
+  chroot "$M" /bin/sh -c '[ -s /etc/machine-id ] || [ -s /var/lib/dbus/machine-id ] || dbus-uuidgen --ensure' || true
+  chroot "$M" /bin/sh -c 'id olpc >/dev/null 2>&1 || adduser -D -h /home/olpc olpc; [ -x /etc/init.d/S36gconf-schemas ] && /etc/init.d/S36gconf-schemas start' || true
+  chroot "$M" /bin/sh -c "rm -f /tmp/xo-sugar.log; su olpc -c 'cd; export DISPLAY=$disp; exec dbus-launch --exit-with-session sugar' > /tmp/xo-sugar.log 2>&1 &"
+  say "Sugar starting on display $disp (log: $M/tmp/xo-sugar.log); 'xo-sugar-chroot stop' to end it"
+  ;;
+stop) do_stop; say "stopped" ;;
+run) shift; do_mount; exec chroot "$M" "$@" ;;
+status)
+  if mounted "$M"; then echo "drive:   $(awk -v m="$M" '$2 == m { print $1 }' /proc/mounts) on $M"; else echo "drive:   not mounted"; fi
+  pids=$(chroot_pids)
+  echo "running: $(echo $pids | wc -w) process(es) in the chroot"
+  for p in $pids; do printf '  %s %s\n' "$p" "$(tr '\0' ' ' < /proc/$p/cmdline | cut -c1-70)"; done
+  command -v xo-lock >/dev/null 2>&1 && xo-lock show
+  ;;
+*) sed -n '3,14p' "$0"; exit 2 ;;
+esac

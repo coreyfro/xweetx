@@ -1,0 +1,84 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# xo-lock -- one XO, two agents: take turns. The "systems" agent reboots the XO into test kernels
+# (tools/kernel-ab.sh, xo-kernel); the "apps" agent runs Sugar from a USB drive and measures it
+# (xo-sugar-chroot). Neither may pull the machine out from under the other.
+#
+#   xo-lock take NAME [REASON] [--ttl MINUTES]   take or renew the lock (default TTL 240 min); fails if held by another
+#   xo-lock release NAME [--force]               release it (only the holder, or --force: the owner's decision)
+#   xo-lock show                                 holder, reason, age, expiry, and this boot's id
+#   xo-lock holder                               just the holder's name ("" if free or expired)
+#   xo-lock bootid                               this boot's id: record it before a measurement and compare after;
+#                                                a different id means the XO rebooted in between (discard the result)
+#
+# The lock lives on the card's boot partition (/boot/xo-lock.d), so it survives the reboots of a kernel trial.
+# Taking it is atomic (mkdir). An expired lock counts as free: a crashed agent blocks the other at most TTL minutes.
+set -eu
+L=${XO_LOCK_DIR:-/boot/xo-lock.d}
+now() { date +%s; }
+bootid() { cat /proc/sys/kernel/random/boot_id 2>/dev/null || echo unknown; }
+field() { sed -n "s/^$1=//p" "$L/info" 2>/dev/null | head -1; }
+expired() { e=$(field expires); [ -z "$e" ] || [ "$(now)" -ge "$e" ]; }
+holder() {   # a lock directory without its info file is being taken right now: it counts as held
+  if [ -d "$L" ] && [ ! -f "$L/info" ]; then echo "(being-taken)"
+  elif [ -d "$L" ] && ! expired; then field name; fi
+}
+write_info() {   # write_info NAME REASON TTL_MIN: replace the info file atomically
+  { echo "name=$1"; echo "reason=$2"; echo "taken=$(now)"; echo "expires=$(( $(now) + $3 * 60 ))"
+    echo "bootid=$(bootid)"; } > "$L/info.$$"
+  mv -f "$L/info.$$" "$L/info"; sync
+}
+valid_name() { case "$1" in ""|*[!a-z0-9-]*) echo "xo-lock: NAME must be lowercase letters, digits, '-'" >&2; exit 2 ;; esac; }
+
+cmd=${1:-show}; [ $# -gt 0 ] && shift
+case "$cmd" in
+take)
+  name=${1:?usage: xo-lock take NAME [REASON] [--ttl MINUTES]}; valid_name "$name"; shift
+  reason=""; ttl=240
+  while [ $# -gt 0 ]; do
+    case "$1" in --ttl) ttl=${2:?--ttl MINUTES}; shift 2 ;; *) reason="$reason${reason:+ }$1"; shift ;; esac
+  done
+  case "$ttl" in ""|*[!0-9]*) echo "xo-lock: --ttl takes minutes" >&2; exit 2 ;; esac
+  note=""
+  for attempt in 1 2 3 4 5; do
+    if mkdir "$L" 2>/dev/null; then   # atomic: exactly one taker gets here
+      write_info "$name" "$reason" "$ttl"; echo "xo-lock: taken by $name for ${ttl} min$note"; exit 0
+    fi
+    h=$(holder)
+    case "$h" in
+      "(being-taken)") sleep 1 ;;   # another taker is between mkdir and writing its info
+      "$name") write_info "$name" "$reason" "$ttl"; echo "xo-lock: renewed by $name for ${ttl} min"; exit 0 ;;
+      "")   # expired: move it aside (a rename succeeds only once), then race for mkdir like everyone else
+        prev=$(field name)
+        if mv "$L" "$L.stale.$$" 2>/dev/null; then
+          e=$(sed -n 's/^expires=//p' "$L.stale.$$/info" 2>/dev/null | head -1)
+          if [ -f "$L.stale.$$/info" ] && [ -n "$e" ] && [ "$(now)" -lt "$e" ]; then
+            mv "$L.stale.$$" "$L" 2>/dev/null || true   # we moved someone's fresh lock: put it back
+          else rm -rf "$L.stale.$$"; note=" (the lock of '${prev:-?}' had expired)"; fi
+        fi ;;
+      *) echo "xo-lock: held by $h ($(field reason)), $(( ($(field expires) - $(now)) / 60 )) min left" >&2; exit 1 ;;
+    esac
+  done
+  echo "xo-lock: could not take the lock (busy): $(holder)" >&2; exit 1
+  ;;
+release)
+  name=${1:?usage: xo-lock release NAME [--force]}
+  h=$(holder)
+  if [ -z "$h" ]; then rm -rf "$L"; echo "xo-lock: free"; exit 0; fi
+  if [ "$h" = "$name" ] || [ "${2:-}" = "--force" ]; then rm -rf "$L"; sync; echo "xo-lock: released (was $h)"; exit 0; fi
+  echo "xo-lock: held by $h, not $name (use --force only on the owner's say-so)" >&2; exit 1
+  ;;
+holder) holder; echo ;;
+bootid) bootid ;;
+show)
+  h=$(holder)
+  if [ -n "$h" ]; then
+    echo "lock:    held by $h: $(field reason)"
+    echo "         taken $(( ($(now) - $(field taken)) / 60 )) min ago, expires in $(( ($(field expires) - $(now)) / 60 )) min"
+    [ "$(field bootid)" = "$(bootid)" ] || echo "         (taken before the last reboot)"
+  elif [ -d "$L" ]; then echo "lock:    free (the lock of '$(field name)' expired)"
+  else echo "lock:    free"; fi
+  echo "bootid:  $(bootid)"
+  ;;
+*) sed -n '3,15p' "$0"; exit 2 ;;
+esac
