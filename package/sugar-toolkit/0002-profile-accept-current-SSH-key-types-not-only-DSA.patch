@@ -1,0 +1,79 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH] profile: accept current SSH key types, not only DSA
+
+Sugar's profile is valid only with an owner key pair, and 0.96 accepts
+nothing but DSA ("ssh-dss", "BEGIN DSA PRIVATE KEY"). Modern OpenSSH can no
+longer generate DSA keys and dropbearkey never could, so on a current system
+the first-run screen came back at every login (found on the XO-1,
+2026-12-06). The key is only Sugar's identity: accept ed25519, RSA and
+ECDSA public keys too (keeping only the base64 field, without a comment),
+and hash any PEM/OpenSSH private key block, or the whole file when it has no
+text markers (dropbearkey's own format).
+
+---
+--- a/src/sugar/profile.py
++++ b/src/sugar/profile.py
+@@ -91,15 +91,15 @@
+             logging.exception('Error reading public key')
+             return None
+ 
+-        magic = 'ssh-dss '
++        # olpc-modern: also accept current key types. Modern OpenSSH can no longer make
++        # DSA keys and dropbearkey never could; the key is only Sugar's identity.
+         for l in lines:
+             l = l.strip()
+-            if not l.startswith(magic):
+-                continue
+-            return l[len(magic):]
+-        else:
+-            logging.error('Error parsing public key.')
+-            return None
++            for magic in ('ssh-dss ', 'ssh-ed25519 ', 'ssh-rsa ', 'ecdsa-sha2-nistp256 '):
++                if l.startswith(magic):
++                    return l[len(magic):].split()[0]
++        logging.error('Error parsing public key.')
++        return None
+ 
+     def _hash_private_key(self):
+         key_path = os.path.join(env.get_profile_path(), 'owner.key')
+@@ -108,27 +108,32 @@
+             return None
+ 
+         try:
+-            f = open(key_path, 'r')
+-            lines = f.readlines()
++            f = open(key_path, 'rb')
++            data = f.read()
+             f.close()
+         except IOError:
+             logging.exception('Error reading private key')
+             return None
+ 
++        # olpc-modern: any PEM/OpenSSH private key block (DSA, RSA, ed25519...), or, for a
++        # key with no text markers (dropbearkey's own format), the whole file.
+         key = ""
+         begin_found = False
+         end_found = False
+-        for l in lines:
++        for l in data.splitlines():
+             l = l.strip()
+-            if l.startswith('-----BEGIN DSA PRIVATE KEY-----'):
++            if l.startswith('-----BEGIN ') and l.endswith('PRIVATE KEY-----'):
+                 begin_found = True
+                 continue
+-            if l.startswith('-----END DSA PRIVATE KEY-----'):
++            if l.startswith('-----END ') and l.endswith('PRIVATE KEY-----'):
+                 end_found = True
+                 continue
+-            key += l
+-        if not (len(key) and begin_found and end_found):
+-            logging.error('Error parsing public key.')
++            if begin_found and not end_found:
++                key += l
++        if not (begin_found or end_found):
++            key = data
++        if not (len(key) and begin_found == end_found):
++            logging.error('Error parsing private key.')
+             return None
+ 
+         # hash it
