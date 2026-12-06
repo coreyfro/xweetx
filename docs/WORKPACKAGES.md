@@ -572,6 +572,24 @@ proven, add `panic=10 panic_on_oops=1` to the XO-4 trial path too. The guard app
   stripped size, resident memory (VmRSS) idle and busy, startup time, CPU over 10 minutes idle (wake-ups), and lines
   of code. The architect then recommends where Rust goes next, or where it shouldn't.
 
+### WP-17: one build for every XO (owner's priority 1, 2026-12-06; after M2a)
+* Do: x86 userspace for plain i586 tuned for the Geode (`-mtune=geode`), no SSE and no 3DNow!, so it runs on the
+  XO-1 and the XO-1.5; ARM userspace for ARMv7-A + VFPv3-D16 + Thumb-2 without NEON (XO-1.75 and XO-4), keeping
+  run-time NEON in libraries that detect it. Extend `check-elf.sh`: no 3DNow! (x86), no NEON outside run-time
+  dispatch (ARM). Rust targets follow (i586-musl; armv7 musl hard-float without NEON).
+* Then: `boot/olpc.fth` picks the kernel by firmware model; kernel configs for the XO-1.5 and XO-1.75 (mainline
+  supports both) as hardware appears.
+* Accept: `check-elf.sh both` PASS with the new checks; the XO-1 benchmarks re-run against M2a's numbers (the cost of
+  dropping `-march=geode`, expected small) and the XO-4 boots the same ARM userspace.
+
+### WP-18: modern Sugar on the XO-1 (M2b; owner's priority 2, 2026-12-06; after M2a)
+* Do: Sugar 0.122+ and sugar-toolkit-gtk3 with their stack (Python 3, PyGObject, gobject-introspection, GTK 3.24,
+  libwnck3, GStreamer, libnm, Telepathy with introspection), built under section 1's rules: no OpenGL (an OpenGL
+  stand-in for the build, `GDK_GL=disable`), a lean XO-1 theme, metacity, no WebKit. Run it from a second USB drive
+  with `xo-sugar-chroot`, beside 0.96.
+* Accept: home view on the XO-1 with Telepathy; no OpenGL library mapped in any Sugar process; the M2a protocol on
+  `fbdev` and `geode`; three modern activities launch (launch times recorded).
+
 ### WP-14: XWEETX prototype (gated: starts after M6)
 * Do: build Enlightenment 0.25 + EFL 1.28 with plain Lua (not LuaJIT) for both XOs.
   Then make a minimal XWEETX profile: home view ring of activity icons, frame,
