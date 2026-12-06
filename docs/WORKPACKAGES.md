@@ -245,6 +245,8 @@ The XOs are on the owner's LAN. **The password comes from the owner; never write
   `ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa olpc@192.168.3.118`
   If key exchange also fails, add `-o KexAlgorithms=+diffie-hellman-group14-sha1,diffie-hellman-group1-sha1`
   and, if needed, `-o Ciphers=+aes128-cbc`. Never ssh-dss.
+* Second XO-1 (2026-12-06): `root@192.168.3.118` (`Host xo1-82` on the Pi), **OLPC OS 8.2** (Sugar 0.82), a stock
+  control. The owner authorised one change there: key-only SSH (Instruction 5, B). Recon goes to `/dev/shm`.
 * **Read-only.** No installs, no config changes, nothing written to internal storage except `/tmp`.
   No firmware or security commands (WP-04 rules apply).
 
