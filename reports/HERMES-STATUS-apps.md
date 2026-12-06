@@ -1,22 +1,25 @@
 Instruction: 1
 State: working
-Updated: 2026-12-06 22:16 UTC
-Step: A (host setup). Reading done (APPS-START, NEXT-apps, SPEC §1, WP rules + WP-18). Build host identified: this
-session runs on the Pi 5 (aarch64) which the manual excludes (needs x86_64, and it is the systems agent's box); the
-reachable Strix Halo is smarty (192.168.3.142, x86_64, 32c, 320 GB free, serves my model). Setting up smarty as the
-build host per APPS-START §1. luthic (.133) denies my key.
+Updated: 2026-12-06 22:25 UTC
+Step: A (workspace setup). Owner correction received (5b72e9d): both Hermes sessions run on the Pi 5; my workspace
+is ~/Build/Apps/ (not ~/Build/Personal/, not a Strix Halo - superseding my 22:16 note). Setting up per revised
+APPS-START §1: xweetx clone, Buildroot 2026.02.3 + both patches, linux-6.18. Instruction B dropped (classic build
+already exists in the systems workspace). Next: C, the modern probe in output/xo1-modern under flock+nice.
+
+Host facts (Pi 5, where I run and build): Linux agent 6.18.50+rpt-rpi-2712 aarch64; nproc=4; Mem 7 GiB total,
+~5 GiB available; / (nvme 234G) 188G used, 35G avail (>= 30 GB threshold, ok); Debian 13 trixie; my model:
+qwen4-35b-a3b (served from a Strix Halo, per owner).
 
 ## Done (newest first)
-- 22:16 UTC: pulled repo (b1c0478), read all four required docs, identified build host = smarty.
+- 22:25 UTC: owner correction absorbed; B dropped; plan = A (setup) then C (modern probe).
+- 22:16 UTC: pulled repo, read APPS-START / NEXT-apps / SPEC §1 / WP rules + WP-18; push access verified (2585bee).
 
 ## Blocked / problems
-- (none yet)
+- (none)
 
 ## Next
-- Finish APPS-START §1 setup on smarty (packages, buildroot 2026.02.3 + patches, linux-6.18).
-- Instruction 1 B: classic build in output/xo1 + three checks.
-- Instruction 1 C: modern probe in output/xo1-modern.
+- ~/Build/Apps setup (clones + patches), then C: xo1-modern defconfig + fragment, build under flock, checks 1-4,
+  report reports/apps-modern-probe-<date>.md.
 
 ## Questions for the owner
-- Confirm build host: I am building on smarty (192.168.3.142), the only reachable Strix Halo (x86_64) and the box
-  serving my model. luthic (.133) denies my SSH key. If you intended a different machine, tell me and I'll stop.
+- (none - the 22:16 host question is answered by the owner's correction)
