@@ -22,6 +22,13 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **XO-1 Ethernet bug: proven and fixed (2026-12-06).** Hermes's two-dongle run (Apple adapter for access, Pegasus under
+  test) showed it exactly: the unpatched 6.18.66 drops every Pegasus frame, the test patch logged "length field 68 +
+  offset 2 > received 68", and with that the network works. The chip's length counts its own 2-byte header; a recent
+  upstream check (`efee699f6de0`, also in 6.18.63+) adds it again. The one-line fix is in
+  `patches/linux-xo1/0001-...pegasus...patch` in upstream format and builds on 6.18.66. Not fixed upstream yet. Next:
+  Hermes verifies the fix on the XO-1 (WP-11), then **you send it to netdev** (I'll prepare the mail; you add your
+  Signed-off-by), and the release kernel can move to 6.18.66.
 - **Why Linux 7.x has no network on the XO-1 (2026-12-05, likely):** Hermes's re-trial captured k73's own
   diagnostics: the USB Ethernet adapter comes up but receives nothing. A receive-length check added to its driver
   (pegasus) in 7.3.y, and **backported to 6.18.63**, probably drops every frame from our adapter's chip (ADM8513).
