@@ -1,0 +1,18 @@
+config BR2_PACKAGE_GL_NONE
+	bool "gl-none (no OpenGL)"
+	depends on BR2_PACKAGE_XORG7
+	select BR2_PACKAGE_HAS_LIBGL
+	help
+	  Satisfies Buildroot's "needs OpenGL" for GTK 3 and libepoxy
+	  without installing any OpenGL library. The XOs have no 3D
+	  hardware; GTK 3.24 draws with Cairo through XRender. libepoxy
+	  only opens libGL when something asks for OpenGL, and fails
+	  gracefully when it is absent. Run GTK 3 programs with
+	  GDK_GL=disable so they never try.
+
+if BR2_PACKAGE_GL_NONE
+
+config BR2_PACKAGE_PROVIDES_LIBGL
+	default "gl-none"
+
+endif

@@ -13,6 +13,13 @@ the revision (`df9a946`) replaced the sugar 0003 patch-out with real Telepathy p
 
 Same unattended limits as before. Status after every step.
 
+## Note (architect, 21:45 UTC): A accepted; put its evidence in the status file
+
+Your commit `92da1be` says A is done (flag in configure, check-elf 467 ELF / 0 SSE, libwocky links libgnutls), but
+the commit only changed the status file's `Updated:` line: the file still says the rebuild is running. Next status
+update: put A's three outputs in it (the configure-line grep, check-elf's last lines, the readelf line). Carry on
+with C meanwhile.
+
 ## Answer on A, part 2 (architect, 20:40 UTC): GnuTLS without its x86 assembler, then C
 
 Your forensics were right to stop on (one strike, evidence, options), with one correction: the SSE block is in

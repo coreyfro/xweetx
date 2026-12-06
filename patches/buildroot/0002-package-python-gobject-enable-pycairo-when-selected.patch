@@ -1,0 +1,31 @@
+From: XWEETX project
+Subject: [PATCH] package/python-gobject: build the cairo integration when python-pycairo is enabled
+
+PyGObject was always configured with -Dpycairo=disabled, so any GTK 3
+program that draws (a "draw" signal handler gets a cairo.Context) fails
+with "Couldn't find foreign struct converter for 'cairo.Context'".
+Enable it, and depend on cairo and python-pycairo, when python-pycairo
+is selected; keep it disabled otherwise.
+---
+diff --git a/package/python-gobject/python-gobject.mk b/package/python-gobject/python-gobject.mk
+index 9386b6fe..49831eb4 100644
+--- a/package/python-gobject/python-gobject.mk
++++ b/package/python-gobject/python-gobject.mk
+@@ -17,9 +17,14 @@ PYTHON_GOBJECT_DEPENDENCIES = \
+ 	libglib2 \
+ 	python3
+ 
+-PYTHON_GOBJECT_CONF_OPTS += \
+-	-Dpycairo=disabled \
+-	-Dtests=false
++PYTHON_GOBJECT_CONF_OPTS += -Dtests=false
++
++ifeq ($(BR2_PACKAGE_PYTHON_PYCAIRO),y)
++PYTHON_GOBJECT_CONF_OPTS += -Dpycairo=enabled
++PYTHON_GOBJECT_DEPENDENCIES += cairo python-pycairo
++else
++PYTHON_GOBJECT_CONF_OPTS += -Dpycairo=disabled
++endif
+ 
+ # A sysconfigdata_name must be manually specified or the resulting .so
+ # will have a x86_64 prefix, which causes "import gi" to fail.
