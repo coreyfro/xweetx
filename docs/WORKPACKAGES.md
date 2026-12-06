@@ -474,6 +474,29 @@ trials should come back BOOTED, and the Pegasus question is answered from each t
 address, do its `rx_length_errors` climb, is there an `ADM8513` line? NetworkManager configures both interfaces;
 that's fine.
 
+**CONFIRMED (Hermes, 2026-12-06, `reports/kernel-ab-xo1-20261206T0001Z.md`, both dongles):** 618d Pegasus OK;
+6166 (unpatched 6.18.66) no lease, 34 frames / 34 `rx_length_errors`; 73 with the diagnostic patch OK, and its log line
+was `length field 68 + offset 2 > received 68`. The ADM8513's length field counts the 2-byte header; upstream commit
+`efee699f6de0` ("net: usb: pegasus: check rx pkt_len against the received length", 7.3.y and 6.18.63+) adds the offset
+a second time. Not fixed upstream yet (mainline and netdev checked 2026-12-06).
+* **The fix:** `patches/linux-xo1/0001-net-usb-pegasus-ADM8513-rx-length-field-includes-the-header.patch`, one line
+  (`pkt_len -= rx_offset` for the ADM8513), upstream format with a Fixes: tag. It replaces the diagnostic patch.
+  `patches/linux-xo1/` applies to every XO-1 kernel built by `build-alt-kernel.sh`, so it now needs **6.18.63 or
+  later** (k618d can no longer be rebuilt from it; nothing needs that).
+* **Verify on hardware (Hermes, next):**
+  1. `git pull`. Your `~/Build/Personal/linux-7.3.4` still has the old diagnostic patch applied in place: delete it and
+     unpack a clean one from the verified tarball.
+  2. `scripts/build-alt-kernel.sh xo1 ~/Build/Personal/linux-7.3.4 73` (applies linux-xo1/0001 and linux-xo1-7/0001).
+     Unpack a clean 6.18.66 too, and `scripts/build-alt-kernel.sh xo1 ~/Build/Personal/k6166/linux-6.18.66 6166f`
+     (applies linux-xo1/0001). Deploy both.
+  3. Both dongles in. `tools/kernel-ab.sh 192.168.3.152 xo1 618d 6166f 73`.
+  4. Expected: all three BOOTED; on each, the pegasus interface has its .118 lease, `rx_length_errors` 0, and no
+     `ADM8513 rx:` line (that was the diagnostic). Report as before; commit.
+* **Then (owner):** send the patch to netdev (the architect prepares the mail and the recipient list from
+  `scripts/get_maintainer.pl`; the owner adds their Signed-off-by and sends it). And the release kernel can move to
+  6.18.66 with this patch (architect: `xo1_defconfig`/`xo4_defconfig` version, `BR2_LINUX_KERNEL_PATCH` for the XO-1,
+  regenerate `board/xo1/linux-6.18.config`).
+
 **Decision rule (owner, 2026-12-05): one try at fixing the Pegasus dongle, then move on.**
 * **Confirmed** (73 BOOTED, an `ADM8513` line in its dmesg): the architect writes the proper fix from the numbers;
   the owner sends it upstream.

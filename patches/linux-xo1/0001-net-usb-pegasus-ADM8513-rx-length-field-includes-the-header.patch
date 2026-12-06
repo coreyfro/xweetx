@@ -1,0 +1,42 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH net] net: usb: pegasus: ADM8513 rx length field includes the 2-byte header
+
+Since commit efee699f6de0 ("net: usb: pegasus: check rx pkt_len against
+the received length"), an ADM8513-based adapter (SMC2208, 07a6:8513)
+receives nothing: every frame is dropped and counted as an rx length
+error, so DHCP never completes.
+
+On the ADM8513 the length in the first bytes of the transfer counts the
+2-byte header that the frame follows. A real adapter reports 68 for a
+68-byte transfer, so the frame is 66 bytes. The new check adds the
+2-byte offset again (68 + 2 > 68) and drops every frame. Before that
+commit the driver passed up 2 bytes past the end of the transfer, which
+went unnoticed.
+
+Subtract the header from the length on the ADM8513, so the check sees
+the frame length and only bytes that were received are passed up.
+
+Tested on an OLPC XO-1 with an SMC2208: 6.18.66 without this gets no
+lease (34 frames, 34 rx_length_errors); with the check relaxed for this
+chip, the first frame logged "length field 68 + offset 2 > received 68"
+and DHCP, ping and SSH work (171 rx packets, 0 errors).
+
+Fixes: efee699f6de0 ("net: usb: pegasus: check rx pkt_len against the received length")
+Cc: stable@vger.kernel.org
+# OLPC Modern: the owner adds their own Signed-off-by before sending (an agent cannot certify the DCO for them).
+---
+--- a/drivers/net/usb/pegasus.c
++++ b/drivers/net/usb/pegasus.c
+@@ -512,6 +512,12 @@
+ 		pkt_len = le32_to_cpu(*(__le32 *)urb->transfer_buffer);
+ 		pkt_len &= 0x0fff;
+ 		rx_offset = 2;
++		/*
++		 * The ADM8513 length field counts the 2-byte header the
++		 * frame follows: a 68-byte transfer reports 68. Without
++		 * this, every frame fails the length check below.
++		 */
++		pkt_len -= rx_offset;
+ 	} else {
+ 		pkt_len = buf[count - 3] << 8;
+ 		pkt_len += buf[count - 4];
