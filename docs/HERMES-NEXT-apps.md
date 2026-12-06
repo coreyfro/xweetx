@@ -19,6 +19,34 @@ hardware in this instruction (the owner is choosing your XO-1). Status after eve
    package's download). You and Hermes (systems) **build at the same time** (owner, 22:30 UTC); if a compile is killed (`Killed` or `signal 9` in the log: the Pi ran out of memory), rerun that build with `BR2_JLEVEL=2` and say so in your status.
 4. Report: `uname -a`, `nproc`, `free -h`, `df -h ~/Build`, which model you run on.
 
+## A2. Side quest from the owner (22:40 UTC): a disk-space report for the Pi. Read-only; do it before C
+
+The owner expects disk space, not CPU, to be what limits two agents on one Pi. **Delete nothing**: the report
+lists candidates and the owner (or the architect) decides. Anything under `~/Build/Personal/` belongs to Hermes
+(systems): you may read sizes there, never change anything.
+
+Collect (each command's output goes in the report):
+
+1. `df -h -x tmpfs -x devtmpfs`, `lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS`, `free -h`, `swapon --show`.
+2. `du -xh --max-depth=2 ~/Build 2>/dev/null | sort -h | tail -40`, and for every Buildroot output directory
+   (`find ~/Build -maxdepth 4 -type d -name output`): per board, the size of `build/`, `host/`, `target/`,
+   `images/`, `staging` (follow the link), and the newest file's date (`find <dir> -type f -printf '%T+\n' | sort | tail -1`).
+3. Source trees and kernels outside Buildroot: `du -sh ~/Build/*/linux-* ~/Build/*/k[0-9]* 2>/dev/null` with dates.
+4. The download cache: `du -sh ~/Build/Personal/dl`, the 20 largest entries (`du -sh ~/Build/Personal/dl/* | sort -h | tail -20`),
+   and packages with more than one version there (`for d in ~/Build/Personal/dl/*/; do n=$(ls "$d" | grep -vc '^\.'); [ "$n" -gt 1 ] && echo "$n $d"; done`).
+5. Elsewhere: `du -sh ~/.cache ~/.cargo ~/.rustup ~/.local 2>/dev/null`, `journalctl --disk-usage`,
+   `du -sh /var/cache/apt /var/log /var/lib/docker /tmp 2>/dev/null` (use `sudo` only if it needs no password), and the
+   20 largest files on the build filesystem: `find ~ -xdev -type f -size +200M -printf '%s %TY-%Tm-%Td %p\n' 2>/dev/null | sort -n | tail -20`.
+
+Then `reports/pi-disk-space-<date>.md`: a table of **candidates**, each with its size, what it is, and one of
+**free** (nothing needs it: old images, stale logs, duplicate tarballs, caches), **costs a rebuild** (e.g. an
+output's `build/` directory: deleting it makes the next build of that board start over; say how long that took),
+or **keep** (in use now: Hermes systems' `output/xo1` and `output/xo4`, the current card image, the download cache
+as a whole). Add what one modern build of yours is likely to need (the architect's guess: 25-35 GB) and how much
+headroom the Pi has for both agents building at once. Ideas worth a line each if they apply: one shared `ccache`,
+moving `dl/` or an output to another disk, a bigger SSD. Commit, then carry on with C if `df` leaves you 30 GB or
+more; otherwise status `blocked` on space and wait for the owner.
+
 ## B. (dropped: the classic build already exists on this Pi, in Hermes systems' workspace)
 
 ## C. The modern probe: Python 3, GObject introspection, PyGObject with cairo, GTK 3.24 without OpenGL
