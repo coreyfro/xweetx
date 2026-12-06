@@ -1,6 +1,7 @@
 # BEETX: architecture spec (v0.1, 2026-11-06; named BEETX 2026-12-06)
 
-**Names (owner, 2026-12-06):** the OS is **BEETX**, "Boot Environment for Education on Traditional XOs" (it was
+**Names (owner, 2026-12-06):** **XWEETX is the project and its public face**; BEETX is the developer-facing layer
+under it and is not promoted on its own. The OS is **BEETX**, "Boot Environment for Education on Traditional XOs" (it was
 "OLPC Modern" until then: a working name, and "OLPC" is the OLPC Association's). Its education interface is
 **XWEETX**, "X11 Window Environment for Education on Traditional XOs" (section 8). Tagline: *XWEETX come from BEETX*
 (sweets come from beets: it also tells you how to say them). Internal identifiers keep the old name
