@@ -1,0 +1,9 @@
+# Settings for /usr/bin/xweetx-session (the session launcher, SPEC section 9).
+XWEETX_USER=olpc
+XWEETX_DISPLAY=:0
+XWEETX_DEFAULT=xweetx
+# the two sessions; a command that isn't installed is skipped
+SESSION_xweetx="dbus-launch --exit-with-session sugar"
+SESSION_desktop="dbus-launch --exit-with-session e16"
+# a session that ends sooner than this after starting counts as failed (the other one is tried)
+FAIL_SECONDS=30

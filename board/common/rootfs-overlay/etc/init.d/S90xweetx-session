@@ -1,0 +1,23 @@
+#!/bin/sh
+# Start the user's session (Sugar, or the desktop) once X is up: /usr/bin/xweetx-session (SPEC section 9).
+# Set XWEETX_ENABLE=0 in /etc/default/xweetx-session to keep it from starting (e.g. while testing from a chroot).
+PIDFILE=/var/run/xweetx-session.pid
+XWEETX_ENABLE=1
+[ -r /etc/default/xweetx-session ] && . /etc/default/xweetx-session
+case "$1" in
+start)
+    [ "$XWEETX_ENABLE" = 1 ] || exit 0
+    printf "Starting the session launcher: "
+    start-stop-daemon -S -q -b -m -p "$PIDFILE" -x /usr/bin/xweetx-session && echo OK || echo FAIL
+    ;;
+stop)
+    printf "Stopping the session launcher: "
+    start-stop-daemon -K -q -p "$PIDFILE" && echo OK || echo FAIL
+    # and the session itself: everything the session user runs
+    u=${XWEETX_USER:-olpc}
+    id "$u" >/dev/null 2>&1 && su -s /bin/sh "$u" -c 'kill -TERM -1' 2>/dev/null
+    ;;
+restart) "$0" stop; sleep 2; "$0" start ;;
+*) echo "usage: $0 start|stop|restart"; exit 1 ;;
+esac
+exit 0
