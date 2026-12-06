@@ -1,0 +1,59 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Sun, 6 Dec 2026 12:00:00 -0800
+Subject: [PATCH net] net: usb: pegasus: fix rx frame length on ADM8513
+
+Since commit efee699f6de0 ("net: usb: pegasus: check rx pkt_len against
+the received length"), an ADM8513-based adapter (SMC2208, 07a6:8513)
+receives nothing: every frame is dropped and counted as an rx length
+error, so for example DHCP never completes.
+
+On the ADM8513 the length field at the start of the transfer counts the
+2-byte header the frame follows: a 68-byte transfer reports 68, so the
+frame is 66 bytes. The new check adds the 2-byte offset a second time
+(68 + 2 > 68) and drops the frame. Before that commit the driver passed
+2 bytes from past the end of the transfer up with every frame, which
+went unnoticed.
+
+Subtract the header from the length on the ADM8513, so the check sees
+the frame length and only bytes that were received are passed up. The
+other chips' path is unchanged.
+
+Tested on an OLPC XO-1 with an SMC2208 USB adapter. 6.18.66 (which has
+the check) gets no DHCP lease: 34 frames received, 34 rx_length_errors;
+a debug print in the check showed "length field 68 + offset 2 > received
+68". With this patch, 6.18.66 and 7.3.4 get their lease, with 0 rx_errors
+in about 175 frames each; 6.18.60 (before the check) also gets a lease.
+Not tested: other Pegasus chips (their path is untouched) and a kernel
+built from the net tree itself (the patch applies to it unchanged).
+
+The failure was diagnosed, and the patch and this message drafted, with
+AI assistance (an AI architect agent reading the diagnostics that a
+second AI build agent collected on the hardware); the hardware tests
+above were run on my XO-1, and I have reviewed the change.
+
+Fixes: efee699f6de0 ("net: usb: pegasus: check rx pkt_len against the received length")
+Cc: stable@vger.kernel.org
+Signed-off-by: YOUR NAME <YOUR EMAIL>
+---
+ drivers/net/usb/pegasus.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/net/usb/pegasus.c b/drivers/net/usb/pegasus.c
+index 68e4b66..76de50c 100644
+--- a/drivers/net/usb/pegasus.c
++++ b/drivers/net/usb/pegasus.c
+@@ -512,6 +512,11 @@ static void read_bulk_callback(struct urb *urb)
+ 		pkt_len = le32_to_cpu(*(__le32 *)urb->transfer_buffer);
+ 		pkt_len &= 0x0fff;
+ 		rx_offset = 2;
++		/*
++		 * The ADM8513 length field counts the 2-byte header the
++		 * frame follows: a 68-byte transfer reports 68.
++		 */
++		pkt_len -= rx_offset;
+ 	} else {
+ 		pkt_len = buf[count - 3] << 8;
+ 		pkt_len += buf[count - 4];
+--
+2.47.0
