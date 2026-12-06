@@ -245,7 +245,7 @@ Every release ends at least seven months before its Buildroot LTS does (drawn as
 
 ### Requirements and performance targets
 
-"Faster than stock" becomes numbers: every release must meet or beat the stock OLPC OS on the same laptop, measured by one script that runs on both. Baselines are from the 2026-11-09 recon (stock OS, Sugar idle); targets are proposals.
+"Faster than stock" becomes numbers: every release must meet or beat the stock OLPC OS on the same laptop, measured by one script that runs on both. Baselines are from the 2026-11-09 recon (XO-1: OLPC OS 11.3, Sugar idle, ~48 h uptime); targets are proposals.
 
 | Measure | XO-1 stock | XO-1 target | XO-4 stock | XO-4 target |
 | --- | --- | --- | --- | --- |
@@ -257,7 +257,7 @@ Every release ends at least seven months before its Buildroot LTS does (drawn as
 | Write activity: tap to typing | not measured yet | stock − 20% | not measured yet | stock − 20% |
 | Battery, xiox session in sunlight mono mode | not measured yet | ≥ stock | not measured yet | ≥ stock |
 
-Open: the three "not measured yet" baselines are taken on the stock OS at M1 (video of the screen plus serial timestamps) before our numbers are allowed to count.
+How the stock side is re-measured, and an honest account of what the recon numbers can and can't support: `docs/BASELINE.md`. Open: the three "not measured yet" baselines are taken on the stock OS at M1 (video of the screen plus serial timestamps) before our numbers are allowed to count.
 
 **Functional requirements for the first release:** Sugar home view, Journal and the 10 WP-12 reference activities; switching to E16 and back; Wi-Fi with WPA2 (WPA3 if WP-HW2 passes); DCON backlight and sunlight mono mode; xiox with the CoderBot preset; an update installed from a USB stick; recovery by pulling the card.
 
@@ -289,6 +289,8 @@ Seven milestones, each with a hardware exit test, move as fast as the hardware a
 1. **M0 Boot script:** `olpc.fth` picks the right kernel on both XOs. *Done on the XO-1, 2026-11-10.*
 2. **M1 XO-1 boots:** our card to a shell, network and SSH (WP-HW3).
 3. **M2 Sugar on the XO-1:** home view and Journal; the WP-07 stack built.
+   **M2a Recon parity:** our home view measured against the stock OS on the same XO-1, same protocol, medians of 3
+   (`docs/BASELINE.md`). Memory and speed claims wait for it.
 4. **M3 XO-4 boots:** kernel bring-up, then Sugar on the XO-4.
 5. **M4 Wi-Fi decided:** NetworkManager backend chosen, WP-HW2 verdict.
 6. **M5 Robot outdoors:** xiox CoderBot preset, range and battery measured.

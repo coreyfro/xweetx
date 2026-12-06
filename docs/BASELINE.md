@@ -1,0 +1,81 @@
+# Baseline: where we stand against stock, honestly, and milestone M2a
+
+*Written 2026-12-06 by the architect at the owner's request. Every number here was measured on the real XO-1 (our
+main unit, serial redacted in the recon), none in a VM: QEMU is only used to check that things start.*
+
+## 1. What the 9 November recon actually measured
+
+`recon/2026-11-09/xo-recon2-xo-1-*.tar.gz`, run by Hermes on the XO-1's own OS from internal storage:
+
+- **OS:** OLPC OS **11.3.0** (build 883, Fedora 14), kernel 2.6.35, **Sugar 0.94.1**, firmware Q2F20. (Earlier docs
+  called it 13.2: wrong, that's the XO-4's OS. Corrected 2026-12-06.)
+- **State:** Sugar idle (the recon's own note; the exact screen wasn't recorded), **uptime ~48 hours**, the recon
+  script itself running.
+- **Benchmarks** (`16_bench.txt`): awk loop 8.84 s, Python loop 10.80 s, 5 Python startups 1.87 s, md5/sha1/sha256
+  of 64 MB 2.77/6.95/12.80 s, dd zero 576 MB/s.
+- **Memory** (`03_memory.txt`): MemTotal 231,460 − MemFree 12,996 − Cached 95,392 = **123,072 KB (~123 MB)**.
+
+## 2. Honest assessment of our claims so far
+
+| Claim | Ours: where, state | Comparable to the recon? | Verdict |
+|---|---|---|---|
+| Python starts faster (1.08 vs 1.87 s for 5) | real XO-1, 2-3 min after boot, with and without Sugar | close: same machine, same command; different uptime and load | **probably real**, re-measure in M2a |
+| Python loop faster (8.7 vs 10.8 s) | same | close | **probably real**, re-measure |
+| dd zero ~1.85x (1066 vs 576 MB/s) | same | partly: BusyBox dd vs coreutils dd | real for "what ships", not a kernel claim |
+| awk 6x slower, hashes 1.4-2x slower | same | yes | **real, and against us**: BusyBox tools. SPEC's sha256 target (≤ 12.8 s) is currently **missed** (17.8 s) |
+| Idle RAM 58 vs 123 MB | Sugar's **first-run screen**, ~3 min after boot, no activities, from a USB drive | **no**: different screen, 3 min vs 48 h uptime, Sugar 0.96 vs 0.94 | **withdrawn** until M2a |
+| Boot to home view, activity start time | not measured on either | - | open |
+
+What's unequal by design, and stays that way: our tools are BusyBox, stock's are GNU; our Sugar is 0.96.3, stock's
+0.94.1; our kernel 6.18, stock's 2.6.35. That's the comparison we want ("what a kid gets"), as long as reports say so.
+
+## 3. Milestone M2a: recon parity on the XO-1
+
+**Done when** our build reaches the state the recon measured, and both systems are measured **the same way, on the
+same XO-1, close together in time**:
+
+1. Our Sugar reaches its **home view** on the XO-1 (Instruction 3; the owner's photo of the screen is the proof).
+2. The protocol below is run **3 times on ours and 3 times on stock**, each from a cold boot.
+3. A report `reports/baseline-ab-xo1-<date>.md` gives the median per row, both sides, with every caveat that
+   still applies. Only then do the README and the post get memory or speed claims again.
+
+### The protocol (both systems, identical)
+
+- **Same unit, same conditions:** the main XO-1, on AC, battery seated, same USB Ethernet adapter, room temperature,
+  nothing else plugged in.
+- **Cold boot.** Ours: card in, `boot sd:\boot\olpc.fth`. Stock: no card, normal power-on (it boots its own OS; we
+  only *read* there).
+- **Reach the home view** and touch nothing for **10 minutes** (idle settles).
+- **Measure over SSH, writing nothing:** `ssh <xo> 'SUGAR_IDLE=1 sh -s' < tools/xo-bench.sh` (on stock as in WP-HW1:
+  the `olpc` user, `su` for root). Also capture, read-only: `uptime`, `/proc/meminfo`, `free`, `ps` with RSS for
+  every process, `/proc/loadavg`, and `/proc/swaps` (**ours has zram swap; if any swap is used, the memory row is
+  not comparable and the report says so**).
+- **Record:** OS build, kernel, Sugar version, uptime at measurement, the time of day.
+
+### Differences we can't remove yet (say them in the report)
+
+- **Our Sugar runs from a USB drive in a chroot** until it's in the card image. That inflates nothing in the memory
+  formula (file pages count as cache on both) but makes any *time* measurement (boot to home view, activity start)
+  unfair. So M2a measures memory and the CPU rows only; timings wait for Sugar on the card.
+- **Stock's home view has its activities in the ring; ours is empty** (no activities built yet). A few MB at most:
+  noted, not corrected.
+
+## 4. After M2a: the A/B loop
+
+From then on every change that claims speed or memory is measured A/B: our build and the stock OS on the same
+XO-1, same protocol, medians of 3. Next rows to add, once Sugar is on the card: power button to home view (phone
+video of the screen plus serial timestamps, as SPEC section 12 planned), and Write activity tap-to-typing.
+
+## 5. More XO-1s
+
+The owner has more XO-1s. How they help, in order:
+
+1. **A second unit stays on its stock OS as the control**, so stock runs don't need the main unit rebooted, and A/B
+   can run in parallel. The headline A/B still uses one unit (same hardware both sides); the second **replicates**
+   it, which shows unit-to-unit spread.
+2. **Their stock OS versions.** If one runs a newer OLPC release (12.1 or 13.2 for the XO-1), that's a fairer
+   "latest stock" baseline. Read it at the `ok` prompt or from `/etc/olpc-release`; change nothing.
+3. **Coverage:** another board revision, firmware and battery, as a contributor would have.
+
+Rules unchanged for every unit: never write internal storage or firmware, run recon read-only, and a unit needs a
+developer key to boot our card (check it; don't request or install one without the owner).
