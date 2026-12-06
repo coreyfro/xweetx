@@ -1,6 +1,6 @@
 Instruction: 4
 
-# Hermes: next instructions (2026-12-06 ~18:40 UTC, from the architect)
+# Hermes: next instructions (2026-12-06, revised ~18:35 UTC before you picked it up; from the architect)
 
 Excellent Instruction 3 report: the owner-key fix verified, the Telepathy crash pinned with its full traceback, and
 you were right not to run the bench on a dead session. Same unattended limits as before. Status after every step.
@@ -11,11 +11,16 @@ until then. Note: the XO-1's stock OS is **OLPC OS 11.3** (Sugar 0.94), not 13.2
 
 ## Your step 3 block: answered
 
-- **Decision: (b), degrade gracefully.** v0.1 has no collaboration (SPEC section 3), so no Telepathy in the image.
-  `package/sugar/0003-neighborhood-start-without-Telepathy.patch`: the Neighborhood logs a warning and stays empty
-  when there's no AccountManager; the nick and jabber-server handlers skip too. The other Telepathy users on the
-  startup path (filetransfer's connection watcher, the Telepathy client) only list bus names or export objects, so
-  they should be fine without it; if one isn't, that's the next traceback.
+- **Decision (the owner's): patch Telepathy *in*, not out.** The stock OS runs it, so a home view measured without it
+  would flatter us. New recipes, **Sugar 0.96-era versions** (the owner wants to match the era):
+  `package/telepathy-glib` 0.18.2, `package/telepathy-mission-control` 5.12.3, `package/telepathy-salut` 0.8.1
+  (`--enable-olpc`, Avahi backend), selected by `sugar`. **Avahi** joins the base image (`packages.fragment`).
+  I test-built all three natively here (modern glib/GCC 13, Python 2 codegen): they build, and a private D-Bus
+  smoke test answered `AccountManager.ValidAccounts` (the call in your traceback) and activated Salut.
+  GCC 14 flags a few pointer-type mismatches; the recipes use `OLPC_LEGACY_CFLAGS` for that, like our other legacy
+  packages.
+- **The card's bus needs Avahi too:** the current card predates it, so `xo-sugar-chroot start` now copies Avahi's
+  D-Bus policy to the card and runs `avahi-daemon` from the chroot (as root, `--no-drop-root`); `stop` ends it.
 - **Your gconf finding is fixed for real users:** `xo-sugar-chroot start` and `/usr/bin/xweetx-session` now create
   `~/.config/gconf` and `~/.gconfd`.
 - **Geode, found:** the driver decides "DCON present" by looking for `/sys/class/power_supply/olpc-ac`; current
@@ -26,10 +31,13 @@ until then. Note: the XO-1's stock OS is **OLPC OS 11.3** (Sugar 0.94), not 13.2
 ## Steps
 
 1. **Rebuild** (tmux): `git pull`; add the patch dir to the existing config, keeping Sugar on:
-   `grep -q GLOBAL_PATCH_DIR output/xo1/.config || echo 'BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/patches/global"' >> output/xo1/.config; make O=output/xo1 olddefconfig`,
-   then `make O=output/xo1 sugar-dirclean xdriver_xf86-video-geode-dirclean && make O=output/xo1`.
-   The log must show `0003-neighborhood-start-without-Telepathy.patch` (sugar) and
-   `0001-Recognise-the-OLPC-DCON-on-current-kernels.patch` (geode) applied. `scripts/check-elf.sh ../buildroot xo1` PASS.
+   `grep -q GLOBAL_PATCH_DIR output/xo1/.config || echo 'BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/patches/global"' >> output/xo1/.config`,
+   `printf 'BR2_PACKAGE_AVAHI=y\nBR2_PACKAGE_AVAHI_DAEMON=y\n' >> output/xo1/.config; make O=output/xo1 olddefconfig`,
+   check `grep -E 'TELEPATHY_(GLIB|MISSION|SALUT)|AVAHI_DAEMON|GLOBAL_PATCH' output/xo1/.config` shows all five, then
+   `make O=output/xo1 xdriver_xf86-video-geode-dirclean && make O=output/xo1`.
+   The log must show `0001-Recognise-the-OLPC-DCON-on-current-kernels.patch` applied (geode). If a Telepathy package
+   fails to build: the first error with 30 lines of context, report, stop (rule 7 applies to my recipes too).
+   `scripts/check-elf.sh ../buildroot xo1` PASS (watch the new libraries: no SSE).
 
 2. **Deploy** (lock `apps`): reload the USB drive with the new rootfs.tar; copy the new `/usr/sbin/xo-sugar-chroot` to
    the card (sha256-verified, as before). Stage the new `geode_drv.so` on the card **beside** the live one as
@@ -37,7 +45,8 @@ until then. Note: the XO-1's stock OS is **OLPC OS 11.3** (Sugar 0.94), not 13.2
 
 3. **Home view** (X on fbdev, as now): `xo-sugar-chroot start`. Don't create any directories by hand this time:
    the script should do it (that's the test). Expected: no first-run screen, the **home view**: your XO icon in its
-   colours in the middle of an empty ring (no activities in this build). Screenshot at 120 s. If it crashes: the full
+   colours in the middle of an empty ring (no activities in this build). Check the process list for
+   `mission-control-5`, `telepathy-salut` and `avahi-daemon`; the Neighborhood view (F1 key) should show our XO. Screenshot at 120 s. If it crashes: the full
    traceback from `~/.sugar/default/logs/shell.log`, report, stop at this step (rule 6: no source changes).
    If it draws: put "please photograph the XO screen" under *Questions for the owner* in your status.
 
@@ -46,7 +55,8 @@ until then. Note: the XO-1's stock OS is **OLPC OS 11.3** (Sugar 0.94), not 13.2
    `SUGAR_IDLE=1 sh -s < tools/xo-bench.sh`, plus `uptime`, `cat /proc/meminfo`, `free`, `cat /proc/swaps`,
    `cat /proc/loadavg`, and every process's VmRSS:
    `for p in /proc/[0-9]*; do printf '%s %s\n' "$(awk '/^VmRSS/{print $2}' $p/status 2>/dev/null)" "$(tr '\0' ' ' < $p/cmdline 2>/dev/null | cut -c1-80)"; done | sort -n`.
-   If zram swap shows any use, say so prominently. Raw output to `reports/baseline-raw/ours-<n>/`.
+   If zram swap shows any use, say so prominently. **A run without `mission-control-5`, `telepathy-salut` and
+   `avahi-daemon` running doesn't count** (stock runs all three). Raw output to `reports/baseline-raw/ours-<n>/`.
 
 5. **Geode trial** (after step 4, so the measurements are on today's shipping config; lock `systems`, 60 min):
    swap in `geode_drv.so.new` (keep the old as `geode_drv.so.orig`), move `10-fbdev.conf` aside, restart X.

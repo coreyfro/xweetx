@@ -8,6 +8,9 @@ config BR2_PACKAGE_SUGAR
 	select BR2_PACKAGE_HIPPO_CANVAS
 	select BR2_PACKAGE_GCONF_LEGACY
 	select BR2_PACKAGE_NETWORK_MANAGER
+	select BR2_PACKAGE_PYTHON2_TELEPATHY
+	select BR2_PACKAGE_TELEPATHY_MISSION_CONTROL  # the Neighborhood asks its AccountManager at startup
+	select BR2_PACKAGE_TELEPATHY_SALUT  # link-local: XOs see each other without a server
 	select BR2_PACKAGE_METACITY_LEGACY  # bin/sugar starts it
 	select BR2_PACKAGE_XAPP_XRDB  # bin/sugar runs xrdb -merge
 	select BR2_PACKAGE_XAPP_XSETROOT  # sugar-session sets the root cursor with it

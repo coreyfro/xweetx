@@ -1,0 +1,7 @@
+config BR2_PACKAGE_TELEPATHY_MISSION_CONTROL
+	bool "telepathy-mission-control"
+	select BR2_PACKAGE_TELEPATHY_GLIB
+	help
+	  Telepathy Mission Control 5.12.3 (September 2012, the Sugar
+	  0.96 era): the account manager and channel dispatcher Sugar's
+	  Neighborhood asks for its accounts. Started by D-Bus activation.

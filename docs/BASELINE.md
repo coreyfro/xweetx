@@ -50,6 +50,10 @@ same XO-1, close together in time**:
   the `olpc` user, `su` for root). Also capture, read-only: `uptime`, `/proc/meminfo`, `free`, `ps` with RSS for
   every process, `/proc/loadavg`, and `/proc/swaps` (**ours has zram swap; if any swap is used, the memory row is
   not comparable and the report says so**).
+- **Same services running, or the run doesn't count:** stock runs `mission-control-5`, `telepathy-salut` and two
+  `avahi-daemon` processes with Sugar idle (recon `15_userspace.txt`); ours must show the same in the process list.
+  Our Telepathy is the Sugar 0.96 era (telepathy-glib 0.18.2, Mission Control 5.12.3, Salut 0.8.1); stock 11.3's is
+  the 0.94 era (0.11.16, 5.6.1, 0.4.0). Same jobs, different versions: the per-process table shows each one's share.
 - **Record:** OS build, kernel, Sugar version, uptime at measurement, the time of day.
 
 ### Differences we can't remove yet (say them in the report)
