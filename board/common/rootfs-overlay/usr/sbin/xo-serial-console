@@ -1,0 +1,10 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# xo-serial-console -- a root shell on the USB serial cable (the null-modem adapter plugged into the XO shows up as
+# /dev/ttyUSB0), so there is a way in when the network is down. Started by init (inittab, respawn).
+# The adapter appears only once USB is up, so wait for it here: a missing tty in inittab itself would make init
+# respawn in a tight loop. No password prompt: typing it over serial is not allowed (the broker logs keystrokes),
+# and having the cable means physical access. DEVELOPMENT IMAGES ONLY: the release image drops this (SPEC).
+TTY=${1:-ttyUSB0}
+while [ ! -c "/dev/$TTY" ]; do sleep 5; done
+exec /sbin/getty -n -l /usr/sbin/xo-serial-shell -L 115200 "$TTY" vt100
