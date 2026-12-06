@@ -1,0 +1,44 @@
+# smarty: the build host (from 2026-12-06)
+
+**Why:** the Raspberry Pi 5 (4 cores, 7 GB RAM) runs both Hermes sessions *and* both agents' builds, and became the
+bottleneck. **smarty** is the owner's Strix Halo dedicated to inference (it runs one agent's model); its CPU cores
+and disk sit idle. So the builds move there. The owner's laptop (**luthic**, the other model) is his own machine:
+agents never touch it.
+
+| Machine | What runs there |
+|---|---|
+| **Pi 5** (`agent`) | both Hermes sessions, their git checkouts (where they commit), the bench: serial to the XOs, the SD card reader, SSH to the XOs |
+| **smarty** | inference (owner's, untouchable) and **every Buildroot build**, in tmux, reached with `ssh smarty` from the Pi |
+| **luthic** | the other model, and the owner's desktop. Not for agents |
+
+## Rules on smarty
+
+1. **Inference comes first.** Never stop, restart, reconfigure or update the model server, its files, GPU settings
+   or drivers; never `sudo` (packages are installed by the owner). Builds run as `nice -n 19` with
+   **`BR2_JLEVEL=16`** each (two agents = 32 jobs on 16 cores / 32 threads, leaving the memory bandwidth mostly to
+   the model). Check `free -g` before a build: under 16 GB available, don't start; ask the owner.
+2. **Folders:** `~/Build/dl` (one download cache for both; Buildroot locks each package's download),
+   `~/Build/Personal/` (Hermes systems: `xweetx/`, `buildroot/`, `build-logs/`), `~/Build/Apps/` (Hermes apps: the
+   same three). Each agent touches only its own folder and `dl/`.
+3. **Never edit on smarty.** The Pi checkout is the source of truth (you commit there). Before every build, mirror it:
+   `rsync -a --delete ~/Build/<Personal|Apps>/xweetx/ smarty:Build/<Personal|Apps>/xweetx/`. smarty needs no GitHub
+   access.
+4. **Builds in tmux on smarty**, so a dropped SSH session doesn't kill them, e.g.
+   `ssh smarty "tmux new -d -s apps-modern 'cd ~/Build/Apps/buildroot && BR2_DL_DIR=\$HOME/Build/dl BR2_JLEVEL=16 nice -n 19 make O=output/xo1-modern 2>&1 | tee ../build-logs/<name>.log'"`;
+   check with `ssh smarty tmux ls` and `ssh smarty tail -n 30 Build/Apps/build-logs/<name>.log`.
+5. **Checks run on smarty** (`ssh smarty 'cd ~/Build/Apps/xweetx && XO1_OUT=output/xo1-modern scripts/check-elf.sh ../buildroot xo1'`).
+6. **Artifacts to an XO stream through the Pi**, nothing stored twice:
+   `ssh smarty cat Build/Apps/buildroot/output/xo1-modern/images/rootfs.tar | ssh root@<xo> '<identity check> && xo-sugar-chroot load'`.
+   Card images: `rsync` to the Pi's `~/Build/<lane>/sdimage/` (the card reader is on the Pi; the owner runs `dd`).
+7. Evidence still lands in the repo from the Pi (logs: copy the tail you cite into the report).
+
+## One-time setup (the apps agent does the shared part; apps Instruction 2)
+
+- Facts: `ssh smarty 'uname -a; nproc; free -g; df -h ~; head -3 /etc/os-release; uptime'`.
+- Tools: `ssh smarty 'for t in make gcc g++ git rsync cpio unzip bc file wget python3 perl tmux patch flock which; do command -v $t >/dev/null || echo MISSING $t; done'`.
+  Missing ones go to the owner as one `sudo apt-get install -y ...` line (Debian/Ubuntu names as in
+  `docs/BUILDING.md`), plus `qemu-user` only if `qemu-i386` is wanted outside Buildroot's own.
+- Seed the download cache once from the Pi: `ssh smarty mkdir -p Build/dl && rsync -a ~/Build/Personal/dl/ smarty:Build/dl/`
+  (read-only on the Pi side).
+- Each lane: `ssh smarty 'mkdir -p ~/Build/<lane>/build-logs && cd ~/Build/<lane> && git clone --depth 1 --branch 2026.02.3 https://gitlab.com/buildroot.org/buildroot.git'`,
+  mirror the repo (rule 3), then `ssh smarty 'cd ~/Build/<lane>/buildroot && git apply ../xweetx/patches/buildroot/*.patch'`.

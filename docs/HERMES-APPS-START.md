@@ -4,6 +4,7 @@ The second agent. Everything a user sees on top of the OS: the Sugar shell, acti
 **Since 2026-12-06 its first job is the modern Sugar track** (Python 3, GTK3 without OpenGL, Sugar 0.122+: WP-18,
 milestone M2b; SPEC section 1); classic Sugar 0.96 is frozen (kept building, no new work). Its mailbox is
 `docs/HERMES-NEXT-apps.md` (in) and `reports/HERMES-STATUS-apps.md` (out); rule 11 applies as for the systems agent.
+**Since 2026-12-06 ~23:20 UTC builds run on smarty (`docs/SMARTY.md`); the setup below describes the Pi era.**
 Both Hermes sessions run **on the Raspberry Pi 5**, each with its own model ("brain") on one of the owner's Strix
 Halos (corrected 2026-12-06: earlier versions of this page had the apps agent building on a Strix Halo). So both
 build on the Pi: the apps agent in **its own workspace, `~/Build/Apps/`**, sharing the download cache
