@@ -22,3 +22,7 @@ ln -sf ../run/NetworkManager/resolv.conf "$T/etc/resolv.conf"
 # A root shell on the USB serial cable (development images): see usr/sbin/xo-serial-console. No tty in the id
 # field: the adapter appears late, and the wrapper waits for it.
 grep -q xo-serial-console "$T/etc/inittab" || echo "::respawn:/usr/sbin/xo-serial-console" >> "$T/etc/inittab"
+# The OS is BEETX (SPEC, 2026-12-06): name it in os-release; ID stays buildroot (what tools key on).
+if [ -f "$T/usr/lib/os-release" ]; then
+    sed -i -e 's/^NAME=.*/NAME="BEETX"/' -e 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/PRETTY_NAME="BEETX (\1)"/' "$T/usr/lib/os-release"
+fi

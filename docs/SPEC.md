@@ -1,4 +1,11 @@
-# OLPC Modern: architecture spec (v0.1, 2026-11-06)
+# BEETX: architecture spec (v0.1, 2026-11-06; named BEETX 2026-12-06)
+
+**Names (owner, 2026-12-06):** the OS is **BEETX**, "Boot Environment for Education on Traditional XOs" (it was
+"OLPC Modern" until then: a working name, and "OLPC" is the OLPC Association's). Its education interface is
+**XWEETX**, "X11 Window Environment for Education on Traditional XOs" (section 8). Tagline: *XWEETX come from BEETX*
+(sweets come from beets: it also tells you how to say them). Internal identifiers keep the old name
+(`BR2_EXTERNAL_OLPC_MODERN_PATH`, the `olpc-modern` patch authors): renaming them would touch every recipe for no
+visible gain.
 
 Owner/architect: Claude. Build agent: Hermes (local Qwen). Hardware owner: the user.
 This document records decisions. Anything marked **OPEN** still needs a decision or data.

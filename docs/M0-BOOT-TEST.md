@@ -12,14 +12,14 @@ stock behaviour.
 | Firmware `boot-device` | `u:\boot\olpc.fth ext:\boot\olpc.fth int:\boot\olpc.fth ...`: **finds our SD card by itself** | `/pci/nandflash@c:\boot\vmlinuz`: **boots internal NAND directly, never looks at the SD card** |
 | Security | `ww` tag: off | developer key installed: unsigned kernels allowed |
 
-**XO-4:** insert the card and power on. It should print `OLPC Modern: XO-4 (ARM)`.
+**XO-4:** insert the card and power on. It should print `BEETX: XO-4 (ARM)`.
 
 **XO-1: start our card by hand, once per boot.** Card in the slot **before** power-on. Power on, press **Esc**
 during the countdown, then at `ok`:
 ```
 ok boot sd:\boot\olpc.fth
 ```
-It should print `OLPC Modern: XO-1 (x86)`. **Fallback** if the firmware still can't read the card in the slot: the
+It should print `BEETX: XO-1 (x86)`. **Fallback** if the firmware still can't read the card in the slot: the
 boot stick (`olpc-modern-bootstick.img`, boot files only) in a USB port and `ok boot u:\boot\olpc.fth`; Linux
 then takes its root from the card in the slot. (2026-11-10: the slot failed with the old card image, whose boot
 partition the firmware misparsed; a card from the corrected image has not been tried in the slot yet. See below.) This changes nothing permanently. (`setenv boot-device ...` would make
@@ -67,8 +67,8 @@ This confirms that the firmware searches the SD card for `\boot\olpc.fth`
    * XO-1: copy its stock `/boot/vmlinuz` and save it as `bzimage.xo1`.
 4. Boot each XO with the card inserted.
 
-**Pass:** the screen prints `OLPC Modern: XO-4 (ARM)` on the XO-4 and
-`OLPC Modern: XO-1 (x86)` on the XO-1, and each kernel starts loading.
+**Pass:** the screen prints `BEETX: XO-4 (ARM)` on the XO-4 and
+`BEETX: XO-1 (x86)` on the XO-1, and each kernel starts loading.
 The kernel is expected to panic shortly after, because there is no root
 filesystem and the stock kernels need their initrd. That's fine: M0 tests
 the boot script, not the kernels.
