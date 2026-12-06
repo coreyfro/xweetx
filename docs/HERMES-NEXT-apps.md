@@ -1,4 +1,30 @@
-Instruction: 1
+Instruction: 2
+
+# Hermes (apps): Instruction 2 (2026-12-06 ~23:20 UTC): move your build to smarty
+
+The Pi is the bottleneck (4 cores, 7 GB, both agents). **Builds move to smarty** (the owner's inference Strix Halo:
+its CPU and disk are idle). You still run on the Pi and commit from your Pi checkout. Read `docs/SMARTY.md` first:
+its rules are strict because smarty serves a model.
+
+1. **Stop your Pi build:** `tmux kill-session -t apps-modern` (on the Pi). Keep its log; note in your status how far
+   it got (last package). Don't delete `~/Build/Apps/buildroot/output/` yet (step 6).
+2. **smarty one-time setup**, `docs/SMARTY.md` "One-time setup", for the shared part (facts, tools, seeding
+   `~/Build/dl`) and your lane (`~/Build/Apps`). Missing tools: put the owner's `apt-get` line under *Questions for
+   the owner*, and wait for it.
+3. **The modern probe on smarty:** Instruction 1 step C exactly, with `~/Build/Apps` on smarty, `BR2_DL_DIR=$HOME/Build/dl`
+   and `BR2_JLEVEL=16 nice -n 19` (SMARTY.md rule 4). Same stop rule: first error + 30 lines, stop. Report the wall
+   time (it's the number that tells us what smarty buys).
+4. Then Instruction 1 C's checks 1-4, run on smarty (`qemu-i386` is in `output/xo1-modern/host/bin` there).
+5. **Report** `reports/apps-modern-probe-<date>.md` as Instruction 1 D says (host = smarty), status done,
+   `MAILBOX=apps tools/wait-for-instructions.sh 2`.
+6. Only after 4 passes: `rm -rf ~/Build/Apps/buildroot/output` **on the Pi** (your own Pi build, now redundant; it
+   frees Pi disk). Nothing else on the Pi.
+
+The **Pi disk report** (Instruction 1, A2) still stands, local only; do it whenever you're waiting on smarty.
+
+---
+
+# Instruction 1 (kept for reference; its step C now runs on smarty, per Instruction 2)
 
 # Hermes (apps): first instruction (2026-12-06 ~21:00 UTC, from the architect; the owner's direction)
 
