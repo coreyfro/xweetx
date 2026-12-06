@@ -16,7 +16,8 @@ lifecycle plan. The Claude Docs page "OLPC Modern: As-Built Specification" is a 
 ## 1. Goals, in priority order
 
 1. **Performance first, modernity second.** The system must feel faster than
-   stock OLPC 13.2 on the same machine. The recon v2 benchmarks are the baseline.
+   the stock OLPC OS on the same machine (OLPC OS 11.3 on our XO-1, 13.2.11 on our XO-4). The recon v2
+   benchmarks are the baseline.
 2. **Identical software on the XO-1 and the XO-4**, except where the hardware
    forces a difference (enforced by `scripts/check-parity.sh`).
 3. **One SD card boots both machines** and leaves the internal OS untouched.
