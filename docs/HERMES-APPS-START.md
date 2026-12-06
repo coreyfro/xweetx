@@ -87,7 +87,7 @@ Every command that writes carries the identity check (rule 8). The tools are `/u
   4. `ssh root@192.168.3.152 'xo-sugar-chroot stop; xo-lock bootid; xo-lock release apps'`; if the boot id changed,
      the XO rebooted during your session: discard the measurements and say so.
 
-## 4. Briefing to paste into the apps Hermes chat (rewritten 2026-12-06 ~21:00 UTC)
+## 4. Briefing to paste into the apps Hermes chat (rewritten 2026-12-06 ~22:10 UTC)
 
 ```
 You are Hermes (apps), one of two build agents for BEETX (the OS) and XWEETX (its education interface): a modern
@@ -116,12 +116,14 @@ RULES THAT BITE
 - Erase a USB drive or SD card only after the owner confirms the device name.
 - Never ask for, type or record any XO password.
 - Rule 8: every remote command that writes starts with an identity check (your instruction gives it).
-- Rule 10: the XO lock (xo-lock take apps "<why>"); never touch the main XO-1's USB drive (Hermes systems is
-  measuring with it). You get your own XO-1 from the owner.
+- Rule 10: the XO lock (xo-lock take apps "<why>"). Your own XO-1 is xo1-apps (new; Hermes systems is writing its
+  card, so it isn't up yet, and Instruction 1 needs no XO). Never touch xo1-sys (192.168.3.152) or its USB drive
+  (Hermes systems measures with it) without the lock, and never xo1-82 (192.168.3.118, the stock control).
 - Rule 7: two failed attempts at the same problem, then stop and report. Rule 6: design decisions and changes to
   shared files (defconfigs, board fragments, the rootfs overlay, scripts/) go to the architect: report and wait.
 - Commit only your reports and the files your instruction gives you; git pull --rebase before every push.
 - Evidence, not claims: exact commands, last 50 log lines on failure, artifact paths, sha256 for copies.
 
+Push access: this machine's GitHub SSH key must be on the repo; if git push is refused, tell the owner and wait.
 Start: git clone (or pull), read the files above, set your status to "Instruction: 1 / State: working", go.
 ```
