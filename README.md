@@ -27,10 +27,12 @@ build.*
 | Network | USB Ethernet; Wi-Fi interface comes up | - |
 | SSH, display controller (DCON), time sync, reboot | yes | - |
 | X | yes, unaccelerated (`fbdev`); the accelerated `geode` driver is next | - |
-| Sugar 0.96 (XWEETX v1) | starts and draws; idle RAM ~58 MB (stock OLPC OS ~123 MB) | - |
+| Sugar 0.96 (XWEETX v1) | starts and draws on the XO-1's screen; first-run screen (not yet the home view) | - |
 
-Early numbers against the stock OLPC OS 13.2 on the same XO-1: Python starts ~40% faster, memory throughput is
-~1.8x; BusyBox's hashing and `awk` are slower than stock's full tools. Every claim above has a dated report with
+Early numbers against the stock OLPC OS (11.3, Sugar 0.94) on the same XO-1: Python starts ~40% faster, memory throughput is
+~1.8x; BusyBox's hashing and `awk` are slower than stock's full tools. Memory with Sugar idle is not yet a
+fair comparison (ours: the first-run screen minutes after boot; stock: Sugar idle after two days up), and gets
+measured properly once Sugar reaches its home view. Every claim above has a dated report with
 its evidence in [`reports/`](reports/).
 
 ## The layers

@@ -123,4 +123,4 @@ shell 32k lines, datastore 1.7k lines of Python.
    close it, and check a Journal entry exists with `activity` = its bundle_id; resume it from that entry.
 4. Journal chooser: `ChooseObject` → simulate a pick → check `ObjectChooserResponse`.
 
-Must pass on stock OLPC 13.2 first, which proves the tests themselves are correct.
+Must pass on the stock OLPC OS first, which proves the tests themselves are correct.
