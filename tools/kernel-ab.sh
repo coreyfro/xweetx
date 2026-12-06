@@ -7,6 +7,8 @@
 #   * any other kernel: a ONE-SHOT trial (`xo-kernel try TAG`, reboot), check that TAG is really
 #     running, `xo-kernel ok` (holds off the trial guard), smoke test, then a plain reboot, which
 #     lands back on the active kernel because the firmware has already cleared its one-shot flag.
+# BENCH=1 also runs tools/xo-bench.sh (stock-comparable benchmarks, about 2 min) on every kernel that boots,
+# BENCH_SETTLE seconds (default 60) after the smoke test; its bench_* keys become rows of the report table.
 # A trial kernel that panics reboots by itself after 10 s (XO-1); one that boots but can't be
 # reached is rebooted by the trial guard after TRIAL_TIMEOUT (900 s). Either way the XO comes back
 # on the active kernel and the trial is recorded as FAILED. Only a hard hang needs a person
@@ -79,7 +81,10 @@ for t in "$@"; do
     r=$(running_tag)
     if [ "$r" = "$t" ]; then
       [ "$t" != "$ACTIVE" ] && xo "xo-kernel ok >/dev/null"
-      { echo "result=BOOTED"; ssh $SSHO "root@$HOST" "sh -s -- $ARCH" < "$EXT/tools/xo-smoke.sh"; } > "$RAW/$t"
+      { echo "result=BOOTED"; ssh $SSHO "root@$HOST" "sh -s -- $ARCH" < "$EXT/tools/xo-smoke.sh"
+        # BENCH=1: the stock-comparable benchmarks (tools/xo-bench.sh) as extra rows of the table
+        if [ "${BENCH:-0}" = 1 ]; then sleep "${BENCH_SETTLE:-60}"; ssh $SSHO "root@$HOST" 'sh -s' < "$EXT/tools/xo-bench.sh" || true; fi
+      } > "$RAW/$t"
       log "   BOOTED $(xo uname -r)"
       # the trial kernel's state is gone once we leave it: keep its network view and its log
       xo 'echo "--- ip addr"; ip addr; echo "--- statistics"; grep -r . /sys/class/net/*/statistics; echo "--- dmesg"; dmesg' \
