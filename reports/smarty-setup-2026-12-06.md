@@ -36,18 +36,19 @@ Buildroot's own base dependency check (`support/dependencies/dependencies.sh`, t
 `perl tar wget cpio unzip rsync bc cmp find xargs awk` + dl tools) fails on **unzip only** —
 verified: every other entry in that list is present.
 
-## Package install: BLOCKED — needs the owner's sudo
+## Package install: DONE by the owner (2026-12-06)
 
-`ssh smarty 'sudo -n true'` → `sudo: interactive authentication is required`. Per the setup
-rules I did not attempt any other install path. The owner should run exactly:
+`ssh smarty 'sudo -n true'` → `sudo: interactive authentication is required`, so per the setup
+rules I installed nothing myself and handed the owner this exact line:
 
 ```sh
 sudo apt-get install -y --no-install-recommends unzip flex bison device-tree-compiler qemu-system-x86 qemu-system-arm e2fsprogs imagemagick
 ```
 
-(BUILDING.md's package line minus what is already installed; tmux is already present.)
-
-**Nothing was installed by me.**
+Corey confirmed he ran it; verified on smarty afterwards: `unzip`, `flex`, `bison`, `dtc`,
+`qemu-system-x86_64`, `qemu-system-arm`, `convert` (imagemagick) all present; e2fsprogs
+1.47.4-1 installed (`mkfs.ext2` is in `/sbin`, outside the non-interactive SSH PATH; not in
+Buildroot's base dependency list, and the defconfig builds its own host-e2fsprogs anyway).
 
 ## Folder layout on smarty (created)
 
@@ -76,29 +77,29 @@ sudo apt-get install -y --no-install-recommends unzip flex bison device-tree-com
    → both applied cleanly:
    `arch/Config.in.arm` (0001) and `package/python-gobject/python-gobject.mk` (0002). Verified.
 
-## Smoke test (Personal lane) — FAILED on the missing `unzip`
+## Smoke test (Personal lane) — PASSED after the package install
 
 ```
 ssh smarty 'cd ~/Build/Personal/buildroot && make BR2_EXTERNAL=../xweetx O=/tmp/smoke xo1_defconfig \
   && BR2_DL_DIR=$HOME/Build/dl make O=/tmp/smoke source'
 ```
 
-- `xo1_defconfig`: **succeeded** — "configuration written to /tmp/smoke/.config"
-  (BR2_i386=y, BR2_x86_geode=y, BR2_TOOLCHAIN_BUILDROOT_MUSL=y).
-- `make source`: **failed** at the host dependency check:
-  `You must install 'unzip' on your build machine` → `SMOKE_EXIT=2`.
+- First run (before the packages): `xo1_defconfig` succeeded ("configuration written to
+  /tmp/smoke/.config", BR2_i386=y, BR2_x86_geode=y, BR2_TOOLCHAIN_BUILDROOT_MUSL=y), then
+  `make source` failed the host dependency check: `You must install 'unzip' on your build
+  machine` → `SMOKE_EXIT=2`.
+- Second run (after the owner's install): **`SMOKE_EXIT=0`** — host dependency check passed,
+  sources extracted and checksums verified against the seeded cache (e.g.
+  `gtk+-2.24.33.tar.xz: OK (sha256: ac2ac757...)`, `Python-2.7.18.tar.xz: OK (md5: fd6cc8...)`).
 
-This is the expected outcome given the missing packages above; it confirms the dependency
-check works and that the only blocker for the smoke test is `unzip` (plus the other BUILDING.md
-packages for real builds). Once the owner installs the one-liner, re-run the smoke test; it
-should then pass (the seeded cache covers the sources; anything missing would download).
-
-`rm -rf /tmp/smoke` on smarty: done. Nothing left running on smarty
-(`pgrep` clean; no tmux sessions created).
+`rm -rf /tmp/smoke` and my scratch logs on smarty: done. Nothing left running on smarty
+(`pgrep` clean; no tmux sessions created). Memory unchanged (11 GB available — the model
+server's ~50 GB untouched).
 
 ## Remaining before builds can start
 
-1. Owner runs the `sudo apt-get install` one-liner above.
-2. Re-run the Personal-lane smoke test (command above) and confirm exit 0, then `rm -rf /tmp/smoke`.
+Nothing. Both lanes are set up; the agents mirror their Pi checkout before every build
+(SMARTY.md rule 3) and run `BR2_JLEVEL=16 nice -n 19` builds in tmux per rule 1 — remembering
+the <16 GB-available check, since the model server currently leaves ~11 GB.
 
-smarty: blocked: host packages (unzip first) need the owner's sudo — see the one-liner above
+smarty: ready
