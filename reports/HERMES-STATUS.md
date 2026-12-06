@@ -1,24 +1,27 @@
 Instruction: 3
-State: working
-Updated: 2026-12-06 17:40 UTC
-Step: Instruction 2 DONE (report `reports/geode-and-home-view-2026-12-06.md`); Instruction 3 step 1 starting (rebuild sugar+sugar-toolkit with the owner-key fix)
+State: blocked
+Updated: 2026-12-06 18:12 UTC
+Step: steps 1, 2, 4, 5 done (report `reports/sugar-home-view-2026-12-06.md`); step 3 BLOCKED at the last step — owner-key fix verified working, but the home view crashes on missing Telepathy (architect decision, rule 6)
 
 ## Done (newest first)
-- instruction 2 step 5: report `reports/geode-and-home-view-2026-12-06.md` — step 2 (blocked -> architect answered: owner-key gate, fixed in 2308330), step 3 (geode on 6166m: MSR fixed, driver segfaults at the DCON check — evidence + hypothesis), step 4 table with the memory-breakdown rows; committed with this status
-- instruction 2 step 4: `BENCH=1 kernel-ab 618d 6166m 73` — all BOOTED, smoke ok, back on 618d; report `reports/kernel-ab-xo1-20261206T1717Z.md` + raw committed. Note for the architect: the breakdown rows do NOT localise the ~18.5 MB k73 gap (anon identical, k73 slab higher, bzImage sizes near-identical) — see the report's observation 2
-- instruction 2 steps 1+3: 6166m built+deployed (sha256-verified) + fixed xo-sugar-chroot copied; geode trial run + full restore (fbdev conf back, X up on fbdev, k618d active, lock free)
-- instruction 2 step 2: blocked -> answered by Instruction 3 (first-run gate = owner key pair, DSA-only in 0.96, no ssh-keygen in image); my forensics (gconf location, missing owner.keys, intro/window.pyc strings) fed the answer
+- instruction 3 step 5: report `reports/sugar-home-view-2026-12-06.md` committed with this status; black-screen evidence `reports/sugar-homeview-black-2026-12-06.png`
+- instruction 3 step 4: DCON read-only check done — dcon sysfs intact (freeze=0 not frozen; freeze/sleep root:root 644 -> Sugar-as-olpc writes fail = the "Cannot unfreeze the DCON" cause); dcon-bl linked in backlight class; exact line from the pre-reload session quoted in the report. Nothing changed.
+- instruction 3 step 3 (partial): owner-key fix VERIFIED — rebuilt sugar+sugar-toolkit (both 0002 patches applied; check-elf PASS 427/0/0; dropbearkey in target), reloaded the drive, created the profile via `jarabe.intro.window.create_profile("XO-tester")` -> `owner.key.pub` = **ssh-ed25519** (as expected), nick+color in gconf. **First-run screen no longer appears** — but sugar-session then crashes building the home view: `homewindow -> meshbox -> neighborhood -> D-Bus org.freedesktop.Telepathy.AccountManager -> ServiceUnknown` (unhandled; full traceback in the report + shell.log lines 30-45). Black screen at 120 s; no OOM/segfault. The 180 s bench was skipped (session dead; premise gone).
+- instruction 3 steps 1-2: rebuild EXIT=0; drive reloaded ("Buildroot 2026.02.3, 132.0M"); new code verified on the drive (dropbearkey ed25519 path in intro; toolkit accepts ed25519/RSA/ECDSA)
+- instruction 2: done (report `reports/geode-and-home-view-2026-12-06.md`) — 6166m deployed; geode MSR fixed but driver segfaults at the DCON check (evidence in report); k73 mem gap not localised by the breakdown rows
 - instruction 1: done (8ca6168)
 
 ## Blocked / problems
-- none open. (Geode segfault on the trial kernel is documented for the architect in the report; Instruction 3 does not ask me to patch the driver.)
+**Instruction 3 step 3 — home view needs Telepathy (architect decision, rule 6):**
+- The image has no `org.freedesktop.Telepathy.AccountManager` (.service files absent); the home view's neighborhood mesh activates it at startup -> unhandled DBusException -> sugar-session exits -> black screen.
+- The home view has never worked in this build: earlier sessions stopped at check_profile (invalid profile), so this crash was latent until the profile became valid.
+- Options (architect's call): (a) add telepathy/AccountManager to the image; (b) patch homewindow/meshbox/neighborhood to tolerate the missing service (degraded neighborhood); (c) disable the mesh in this build. I changed no package/source.
+- Two environment notes for the first-run UX (both worked around with the build's own commands, documented in the report): a fresh drive needs the machine-id (wiped by reload; script lines 105-111) and `~/.config/gconf` + `~/.gconfd` must exist before gconfd can write (gconfd does not bootstrap them — a genuinely clean first boot may hit this inside the intro flow).
+- Carried: geode driver segfault (Instruction 2 report) — DCON detection fails despite the nodes existing, then NULL-deref; needs a driver-level fix.
+- Carried: dcon freeze/sleep nodes root:root 644 block Sugar's freeze/unfreeze (olpc) — permissions decision.
 
-## Next (Instruction 3)
-1. `make O=output/xo1 sugar-toolkit-dirclean sugar-dirclean && make O=output/xo1` (tmux); verify both 0002 patches applied, dropbearkey in target, check-elf.sh PASS
-2. reload the USB drive with the new rootfs.tar (lock apps)
-3. clean first run: delete stale profile dirs on the drive, run `jarabe.intro.window.create_profile("XO-tester")` as olpc, verify owner.key* (expect ssh-ed25519), start + 120 s screenshot (home view expected) + 180 s SUGAR_IDLE bench, stop, release
-4. DCON read-only check on the card (Sugar not running): ls dcon sysfs + backlight class, cat freeze, exact "Cannot unfreeze the DCON" line from shell.log — change nothing
-5. report `reports/sugar-home-view-2026-12-06.md`, status done, `tools/wait-for-instructions.sh 3`
+## Next
+- Awaiting Instruction 4 / Telepathy decision. `tools/wait-for-instructions.sh 3` running (background).
 
 ## Questions for the owner
-- (carried) panel scan-out: what the physical XO-1 shows is still unverified remotely; the DCON freeze-node permission issue makes an owner eyeball check valuable if convenient
+- (carried) panel scan-out: physical panel state still unverifiable remotely; with freeze=0 and Sugar dead the panel currently shows the (black) X root — an owner eyeball check remains valuable
