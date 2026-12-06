@@ -53,6 +53,7 @@ lifecycle plan. The Claude Docs page "OLPC Modern: As-Built Specification" is a 
 | XO-4 lowmem | `VMSPLIT_2G` + HIGHMEM | Puts nearly all 2 GB in lowmem; HIGHMEM is being deprecated upstream. |
 | Network | NetworkManager + wpa_supplicant (iwd also shipped) | Sugar talks to NM over D-Bus. Power save off. The wpa_supplicant/iwd choice is made at M4. |
 | SSH | dropbear | Small. |
+| Python | **Python 3 is BEETX's system Python** (owner, 2026-12-06); **Python 2.7 is quarantined** to the Sugar 0.96 shell and 0.96-era activities: never system tools, never network services | 2.7 is out of security support. Python 3 needs no SSE on i586 (PyPy's JIT and CPython's experimental JIT don't help: SSE2 / 64-bit only). Measured on the XO-1 before any speed claim (startup, loop, idle RSS, import cost). |
 | Languages | **C** for EFL/Enlightenment glue and the revived legacy stack; **Rust** for new non-UI components (decided 2026-12-06, section 8); shell for boot-path tools | Rust: memory safety where code faces the network or outside files, at C's speed. Its cost on the XO-1 is per-process memory, so few Rust processes. |
 | Graphics | Xorg; `geode` driver on the XO-1, `fbdev` on simpledrm on the XO-4 | Sugar 0.96 and E16 are X11-only. |
 | Interfaces | Two sessions: **XWEETX** (education, the default) and **Enlightenment** (desktop). See section 9. | Decided 2026-11-07. |
