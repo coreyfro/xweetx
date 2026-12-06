@@ -1,0 +1,47 @@
+From: XWEETX project
+Subject: [PATCH] neighborhood: start without Telepathy
+
+The Neighborhood model asks Telepathy's AccountManager for accounts while
+the home window is built. With no Telepathy on the system (XWEETX v0.1 has
+no collaboration, SPEC section 3) the D-Bus call raised ServiceUnknown and
+sugar-session died before drawing anything (XO-1, 2026-12-06). Log a
+warning and leave the Neighborhood empty instead, and skip the jabber-server
+and nick handlers, which need the accounts.
+
+---
+--- a/src/jarabe/model/neighborhood.py
++++ b/src/jarabe/model/neighborhood.py
+@@ -702,7 +702,14 @@
+         client.notify_add('/desktop/sugar/user/nick', self.__nick_changed_cb)
+ 
+         bus = dbus.Bus()
+-        obj = bus.get_object(ACCOUNT_MANAGER_SERVICE, ACCOUNT_MANAGER_PATH)
++        try:
++            obj = bus.get_object(ACCOUNT_MANAGER_SERVICE, ACCOUNT_MANAGER_PATH)
++        except dbus.DBusException as e:
++            # xweetx: collaboration is not in this build (no Telepathy):
++            # the Neighborhood stays empty instead of taking the shell down.
++            logging.warning('No Telepathy account manager, so no '
++                            'Neighborhood: %s', e)
++            return
+         account_manager = dbus.Interface(obj, ACCOUNT_MANAGER)
+         account_manager.Get(ACCOUNT_MANAGER, 'ValidAccounts',
+                             dbus_interface=PROPERTIES_IFACE,
+@@ -842,6 +849,8 @@
+ 
+     def __jabber_server_changed_cb(self, client, timestamp, entry, *extra):
+         logging.debug('__jabber_server_changed_cb')
++        if self._server_account is None:
++            return
+ 
+         bus = dbus.Bus()
+         account = bus.get_object(ACCOUNT_MANAGER_SERVICE,
+@@ -862,6 +871,8 @@
+ 
+     def __nick_changed_cb(self, client, timestamp, entry, *extra):
+         logging.debug('__nick_changed_cb')
++        if self._server_account is None or self._link_local_account is None:
++            return
+ 
+         nick = client.get_string('/desktop/sugar/user/nick')
+ 
