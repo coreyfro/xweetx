@@ -112,7 +112,7 @@ null-modem cable (`console=ttyUSB0`). Root is `PARTUUID=4f4c5043-03`, the same c
    (the EC driver only does power-off), so expect "System halted" and a power-button recovery. Record what
    happens; the fix (a restart handler sending the EC's power-cycle command, 0x4b) comes after a first boot.
 **Attempt 3 (2026-11-14): the root cause of attempts 1-2 was the firmware dropping our appended device tree**
-(`docs/HW-REPORT-2026-11-12-xo4.md`). Any XO-4 kernel must pass `python3 -I scripts/zimage-dtb-fix.py --check FILE`
+(`docs/history/HW-REPORT-2026-11-12-xo4.md`). Any XO-4 kernel must pass `python3 -I scripts/zimage-dtb-fix.py --check FILE`
 before it goes on a card; builds from this commit on fix it automatically (post-image hook). For an existing kernel file,
 run `scripts/zimage-dtb-fix.py FILE` once on the agent before copying it.
 **Since c1642a1 the XO-4 kernel also carries `patches/linux-xo4/` (restart and power-off through the EC, watchdog
@@ -129,7 +129,7 @@ not "Reboot failed -- System halted"), then `poweroff` once (expect the machine 
    then compare `sha256sum` on both ends. Power the XO-1 off, move the card to the XO-4. Firmware names on the
    XO-4: `ext:` is the SD slot.
 6. **Accept:** the kernel reaches userspace from the card, SSH with the key works, no internal eMMC device, report
-   as `docs/HW-REPORT-<date>-xo4.md` with the serial log.
+   as `reports/hw-<date>-xo4.md` with the serial log.
 
 ### WP-03: SD image assembly
 * Do: `scripts/mk-sdimage.sh <buildroot>`, write the image to the 16 GB card, grow partition 4 (SPEC §4).
@@ -264,7 +264,7 @@ Steps (start the WP-07 step 2 rebuild first, in tmux; these don't need the build
    * Accept: the XO-1's `login:` prompt comes back through the broker. **Do not log in over serial:** the broker
      logs every keystroke, so a password typed there would land in the log. Stop the agetty afterwards.
    * Later (M3, the XO-4 kernel bring-up) the cable moves to the XO-4; the XO-1 runs mainline Linux already.
-3. Report: a short `docs/HW-REPORT-2026-11-09.md` with the commands run and their output tails.
+3. Report: a short `docs/history/HW-REPORT-2026-11-09.md` with the commands run and their output tails.
 
 ### WP-HW2: XO-1 Wi-Fi soft-MAC ("thinfirm") for WPA3 and PMF (Hermes, after M1)
 **Why.** The XO-1's 88W8388 runs Marvell's full-MAC firmware (`usb8388.bin`): association, the key handshake
@@ -324,7 +324,7 @@ with no visible users get removed (hgpk in 7.3, DCON in 6.13), so once this WP h
 "real XO-1 users, here's thinfirm on 6.18" report there. Agents never post to the list.
 Watch the list for libertas_tf changes before each kernel bump (WP-11).
 
-**Report** `docs/HW-REPORT-<date>-wifi.md`: the matrix with numbers, CPU use per driver, dmesg excerpts,
+**Report** `reports/hw-<date>-wifi.md`: the matrix with numbers, CPU use per driver, dmesg excerpts,
 and anything odd (scan results missing, rate stuck at 1 Mb/s, firmware resets).
 
 **Accept:** row C connects and holds for the soak, with download throughput at least 70% of the full-MAC
@@ -336,7 +336,7 @@ control may be weak; there is no AP mode (we don't need it). mac80211's software
 Geode; the Geode AES engine should carry CCMP, while SAE's one-off handshake math runs in userspace.
 
 ### WP-HW3: M1 on the XO-1 — rebuild from scratch, write the card and the boot stick (Hermes, 2026-11-10)
-Context: `docs/HW-REPORT-2026-11-10.md`, including its second-pass review. The old card failed in the XO-1's slot
+Context: `docs/history/HW-REPORT-2026-11-10.md`, including its second-pass review. The old card failed in the XO-1's slot
 because the firmware misparsed its boot partition; the corrected card has **not** been tried in the slot yet.
 So: **slot first** (`boot sd:`), the **boot stick** (`boot u:`) only as fallback.
 Also the first from-scratch test of `scripts/build-both.sh` with an empty output directory.
@@ -382,7 +382,7 @@ Also the first from-scratch test of `scripts/build-both.sh` with an empty output
      `lsmod | grep cafe; dmesg | grep -i -c nand` (both must show nothing / 0: no internal-flash driver).
 6. **Accept:** kernel reaches userspace with root on `PARTUUID=4f4c5043-02` (the card in the slot), the
    Ethernet adapter gets an address, SSH with the key works, `olpc_dcon` is loaded and `/sys/class/backlight/dcon-bl`
-   exists, serial log saved under `serial-logs/`. The report (`docs/HW-REPORT-<date>-m1.md`) states which boot
+   exists, serial log saved under `serial-logs/`. The report (`reports/hw-<date>-m1.md`) states which boot
    path worked: slot or stick.
 
 ### WP-09: robot client (absorbed into WP-15; kept as its first preset)
