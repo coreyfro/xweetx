@@ -49,12 +49,20 @@ case "$FROM" in *usb*|*USB*|*nand*|*NAND*)
   log "the $BOARD booted from $FROM, not its card: trials would change files the firmware never reads."
   log "Needs the owner: remove the USB stick (or boot the card) and reboot. Stopping."; exit 1 ;;
 esac
+# Take the XO lock as "systems" for the whole run (it lives on the card, so it holds across the reboots);
+# renewed before each trial, released at the end. Refuse if the apps agent holds it.
+xo "command -v xo-lock >/dev/null" || { log "this XO has no xo-lock: field-upgrade /usr/sbin/xo-lock first (WP-11)"; exit 1; }
+if ! xo "xo-lock take systems kernel-ab $* --ttl 120" >/dev/null; then
+  log "the XO is locked: $(xo xo-lock show | head -2 | tr '\n' ' ')"; log "stopping; try again when it's free"; exit 1
+fi
+trap 'xo "xo-lock release systems" >/dev/null 2>&1 || true' EXIT
 ACTIVE=$(active_tag)
 log "start: booted from ${FROM:-(not reported)}"
 log "start: running $(running_tag), active $ACTIVE; testing: $*"
 [ "$(running_tag)" = "$ACTIVE" ] || { log "not running the active kernel: reboot it first"; exit 1; }
 
 for t in "$@"; do
+  xo "xo-lock take systems kernel-ab $* --ttl 120" >/dev/null || { log "lost the XO lock: stopping"; break; }
   if [ "$t" != "$ACTIVE" ] && ! xo "test -f /boot/boot/k$t.$BOARD"; then
     log "SKIP $t: no k$t.$BOARD on the card"; echo "result=NOT-ON-CARD" > "$RAW/$t"; continue
   fi
