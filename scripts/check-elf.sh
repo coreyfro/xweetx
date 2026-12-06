@@ -6,13 +6,14 @@
 #   xo1: no SSE/AVX register use (the Geode LX has none). The only allowed exception
 #        is libgcc_s's _Float16/bfloat16 helpers, and only if no binary imports them.
 #   xo4: every ELF must be ARMv7 (Tag_CPU_arch v7) -- nothing for a newer CPU than the PJ4B.
+# XO1_OUT / XO4_OUT pick another output directory (default output/xo1, output/xo4), e.g. XO1_OUT=output/xo1-modern.
 # Exit status 0 = PASS.
 set -eu
 BR=$(cd "$1" && pwd); WHICH=${2:-both}
 rc=0
 
 check_xo1() {
-    T=$BR/output/xo1/target; H=$BR/output/xo1/host/bin
+    T=$BR/${XO1_OUT:-output/xo1}/target; H=$BR/${XO1_OUT:-output/xo1}/host/bin
     OD=$H/i586-buildroot-linux-musl-objdump; RE=$H/i586-buildroot-linux-musl-readelf
     n=0; bad=0
     for f in $(find "$T" -type f \( -perm -u+x -o -name '*.so*' -o -name '*.ko' \)); do
@@ -44,7 +45,7 @@ check_xo1() {
 }
 
 check_xo4() {
-    T=$BR/output/xo4/target; RE=$BR/output/xo4/host/bin/arm-buildroot-linux-musleabihf-readelf
+    T=$BR/${XO4_OUT:-output/xo4}/target; RE=$BR/${XO4_OUT:-output/xo4}/host/bin/arm-buildroot-linux-musleabihf-readelf
     n=0; bad=0
     for f in $(find "$T" -type f \( -perm -u+x -o -name '*.so*' -o -name '*.ko' \)); do
         head -c4 "$f" 2>/dev/null | grep -q ELF || continue

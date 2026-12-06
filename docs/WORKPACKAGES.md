@@ -37,14 +37,20 @@
    `xo-kernel try/use` honour it, and so does `xo-sugar-chroot start`. If the other agent holds it, wait or ask the
    owner; `--force` only on the owner's say-so. Record `xo-lock bootid` before a measurement and compare after: a
    different id means the XO rebooted in between, so discard the result. Never reboot the XO by hand without the lock.
+   **Lanes (2026-12-06, owner: two Strix Halos, one Hermes each):** *systems* = BEETX: the base, kernels, boot,
+   drivers (`geode`), one build for every XO (WP-17), the XO-4 (M3), the fleet, and M2a/A-B measurements on the
+   main XO-1. *apps* = XWEETX: the **modern Sugar track** (WP-18, M2b) first, then keeping classic Sugar building,
+   activities, the Rust pilot (WP-16). The apps agent gets **its own XO-1** (owner's choice of unit) so the two
+   don't share a USB drive; headline measurements still run on the main XO-1 under the lock.
    Git: each agent commits only its own reports and the files its work package owns, and runs `git pull --rebase`
    before every push. Shared files (defconfigs, kernel fragments, the rootfs overlay, other agents' reports) go
    through the architect.
 11. **The repo is the mailbox between the architect and the agent** (2026-12-06), so work continues while the owner is
-   away. Architect -> agent: `docs/HERMES-NEXT.md`, whose first line is `Instruction: N`; a higher N supersedes
-   everything before it. Agent -> architect: `reports/HERMES-STATUS.md` (instruction number, state
+   away. Architect -> agent: `docs/HERMES-NEXT.md` (systems) or `docs/HERMES-NEXT-apps.md` (apps), whose first line is
+   `Instruction: N`; a higher N supersedes everything before it in that mailbox. Agent -> architect:
+   `reports/HERMES-STATUS.md` (systems) or `reports/HERMES-STATUS-apps.md` (apps) (instruction number, state
    `working | blocked | done | idle`, what was done with evidence links, open questions), committed and pushed after
-   **every** step, not just at the end. When done or blocked, the agent runs `tools/wait-for-instructions.sh N`
+   **every** step, not just at the end. When done or blocked, the agent runs `tools/wait-for-instructions.sh N` (apps: `MAILBOX=apps tools/wait-for-instructions.sh N`)
    (N = the instruction it last finished): it blocks until a newer instruction is on GitHub. The architect checks
    the status file on a schedule and answers with the next instruction. Questions for the owner go under
    "Questions for the owner" in the status file; carry on with whatever doesn't depend on the answer. Never act on
