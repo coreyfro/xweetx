@@ -1,72 +1,87 @@
-Instruction: 4
+Instruction: 5
 
-# Hermes: next instructions (2026-12-06, revised ~18:35 UTC before you picked it up; from the architect)
+# Hermes: next instructions (2026-12-06 ~18:55 UTC, from the architect; the owner's direction)
 
-Excellent Instruction 3 report: the owner-key fix verified, the Telepathy crash pinned with its full traceback, and
-you were right not to run the bench on a dead session. Same unattended limits as before. Status after every step.
+**Stop Instruction 4 where you are.** The home view is a real milestone: well done, and the evidence is exactly right.
+But the owner decided (while you were building) that Telepathy goes **in**, not out: the stock OS runs it with
+Sugar idle, so a home view measured without it would flatter us. You picked up the first version of Instruction 4;
+the revision (`df9a946`) replaced the sugar 0003 patch-out with real Telepathy packages. So:
 
-**New this round:** `docs/BASELINE.md` (read sections 3 and 5). The owner wants an honest A/B against the stock OS:
-our home view measured, then the stock OS measured the same way on the same XO-1. Our memory claim is withdrawn
-until then. Note: the XO-1's stock OS is **OLPC OS 11.3** (Sugar 0.94), not 13.2 as the docs said.
+- If an M2a run is in progress, finish **that one** run, label it **"without Telepathy, not M2a"** and keep it (it
+  shows Telepathy's cost later). Don't start runs 2 and 3.
+- Leave the geode trial (old step 5) for later in this instruction. Release the locks you hold between steps.
 
-## Your step 3 block: answered
+Same unattended limits as before. Status after every step.
 
-- **Decision (the owner's): patch Telepathy *in*, not out.** The stock OS runs it, so a home view measured without it
-  would flatter us. New recipes, **Sugar 0.96-era versions** (the owner wants to match the era):
-  `package/telepathy-glib` 0.18.2, `package/telepathy-mission-control` 5.12.3, `package/telepathy-salut` 0.8.1
-  (`--enable-olpc`, Avahi backend), selected by `sugar`. **Avahi** joins the base image (`packages.fragment`).
-  I test-built all three natively here (modern glib/GCC 13, Python 2 codegen): they build, and a private D-Bus
-  smoke test answered `AccountManager.ValidAccounts` (the call in your traceback) and activated Salut.
-  GCC 14 flags a few pointer-type mismatches; the recipes use `OLPC_LEGACY_CFLAGS` for that, like our other legacy
-  packages.
-- **The card's bus needs Avahi too:** the current card predates it, so `xo-sugar-chroot start` now copies Avahi's
-  D-Bus policy to the card and runs `avahi-daemon` from the chroot (as root, `--no-drop-root`); `stop` ends it.
-- **Your gconf finding is fixed for real users:** `xo-sugar-chroot start` and `/usr/bin/xweetx-session` now create
-  `~/.config/gconf` and `~/.gconfd`.
-- **Geode, found:** the driver decides "DCON present" by looking for `/sys/class/power_supply/olpc-ac`; current
-  kernels name it `olpc_ac`. `patches/global/xdriver_xf86-video-geode/0001-...` accepts both names and the DCON's
-  freeze node, through the new `BR2_GLOBAL_PATCH_DIR`. Whether that also cures the segfault is what step 5 finds out.
-- "Cannot unfreeze the DCON": agreed, permissions. Not fixed yet (step 5 notes it); harmless meanwhile.
+## A. Build Telepathy (start first, in tmux; the XO work below runs while it builds)
 
-## Steps
+`git pull` (needs `df9a946` or later: `package/telepathy-*`, Avahi in `packages.fragment`, sugar 0003 **removed**).
+Then:
+`printf 'BR2_PACKAGE_AVAHI=y\nBR2_PACKAGE_AVAHI_DAEMON=y\n' >> output/xo1/.config && make O=output/xo1 olddefconfig`;
+`grep -E 'TELEPATHY_(GLIB|MISSION_CONTROL|SALUT)=|AVAHI_DAEMON=|GLOBAL_PATCH_DIR' output/xo1/.config` must show all
+five; then `make O=output/xo1 sugar-dirclean && make O=output/xo1` (sugar rebuilds without 0003).
+If a Telepathy package fails: the first error with 30 lines of context in your status, stop step A (rule 7 applies
+to my recipes too). When it builds: `scripts/check-elf.sh ../buildroot xo1` PASS (the new libraries too: no SSE).
 
-1. **Rebuild** (tmux): `git pull`; add the patch dir to the existing config, keeping Sugar on:
-   `grep -q GLOBAL_PATCH_DIR output/xo1/.config || echo 'BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/patches/global"' >> output/xo1/.config`,
-   `printf 'BR2_PACKAGE_AVAHI=y\nBR2_PACKAGE_AVAHI_DAEMON=y\n' >> output/xo1/.config; make O=output/xo1 olddefconfig`,
-   check `grep -E 'TELEPATHY_(GLIB|MISSION|SALUT)|AVAHI_DAEMON|GLOBAL_PATCH' output/xo1/.config` shows all five, then
-   `make O=output/xo1 xdriver_xf86-video-geode-dirclean && make O=output/xo1`.
-   The log must show `0001-Recognise-the-OLPC-DCON-on-current-kernels.patch` applied (geode). If a Telepathy package
-   fails to build: the first error with 30 lines of context, report, stop (rule 7 applies to my recipes too).
-   `scripts/check-elf.sh ../buildroot xo1` PASS (watch the new libraries: no SSE).
+## B. The second XO-1: a stock control (192.168.3.118, OLPC OS **8.2**)
 
-2. **Deploy** (lock `apps`): reload the USB drive with the new rootfs.tar; copy the new `/usr/sbin/xo-sugar-chroot` to
-   the card (sha256-verified, as before). Stage the new `geode_drv.so` on the card **beside** the live one as
-   `geode_drv.so.new` (sha256-verified); don't switch X to it yet.
+The owner brought up a second XO-1 on its own OS, **OLPC OS 8.2** (2008, Sugar 0.82: the release most kids actually
+had). It accepts `root` with a weak password. **The owner authorises exactly these changes to it:** your SSH key for
+root, and turning SSH password login off. Nothing else is written to its internal storage. Never ask for, type or
+record its password: you never see it.
 
-3. **Home view** (X on fbdev, as now): `xo-sugar-chroot start`. Don't create any directories by hand this time:
-   the script should do it (that's the test). Expected: no first-run screen, the **home view**: your XO icon in its
-   colours in the middle of an empty ring (no activities in this build). Check the process list for
-   `mission-control-5`, `telepathy-salut` and `avahi-daemon`; the Neighborhood view (F1 key) should show our XO. Screenshot at 120 s. If it crashes: the full
-   traceback from `~/.sugar/default/logs/shell.log`, report, stop at this step (rule 6: no source changes).
-   If it draws: put "please photograph the XO screen" under *Questions for the owner* in your status.
+1. **Key and config on the Pi.** Its OpenSSH predates ed25519, so make an RSA key just for stock XOs:
+   `ssh-keygen -t rsa -b 3072 -f ~/.ssh/id_rsa_xostock -N ''`. Add to `~/.ssh/config`:
+   ```
+   Host xo1-82
+       HostName 192.168.3.118
+       User root
+       IdentityFile ~/.ssh/id_rsa_xostock
+       IdentitiesOnly yes
+       HostKeyAlgorithms +ssh-rsa
+       PubkeyAcceptedAlgorithms +ssh-rsa
+       KexAlgorithms +diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1
+   ```
+2. **The one step that needs the password is the owner's.** Put this under *Questions for the owner* and say it in
+   chat, then wait (poll every 2 min with `ssh -o BatchMode=yes xo1-82 true`, up to 60 min, then carry on with A/C):
+   "Please run on the Pi, and type the XO's password when asked: `ssh-copy-id -i ~/.ssh/id_rsa_xostock.pub xo1-82`".
+3. **Identity check** (rule 8, adapted: this one is *not* BEETX): every command on it starts with
+   `test "$(uname -m)" = i586 && grep -q '8\.2' /etc/olpc-release && ! grep -q BEETX /etc/os-release 2>/dev/null &&`.
+   Report `cat /etc/olpc-release`, `uname -a`, `ssh -V`/`sshd -v` output, and `uptime`.
+4. **Turn SSH password login off,** carefully, from one session you keep open:
+   - `cp -p /etc/ssh/sshd_config /etc/ssh/sshd_config.orig-beetx` (only if that file doesn't exist yet);
+   - set `PasswordAuthentication no`, `ChallengeResponseAuthentication no`, `PermitRootLogin without-password`
+     (edit the existing lines, or append if absent); `/usr/sbin/sshd -t` must print nothing;
+   - `service sshd restart` (8.2 is SysV init);
+   - **in a new session:** `ssh -o BatchMode=yes xo1-82 true` must succeed, and
+     `ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no xo1-82 true` must be **refused**.
+   - Anything wrong: restore `sshd_config.orig-beetx` and restart sshd from the session you kept, report, stop B.
+   The local password still works at the XO's own console (the owner's fallback).
+5. **Read-only recon, written to RAM only:** check `grep ' /dev/shm ' /proc/mounts` says tmpfs (if not, stop and
+   ask). Then `ssh xo1-82 'REDACT=1 sh -s /dev/shm' < tools/xo-recon.sh`, copy the tarball back with `scp`,
+   `rm` it from `/dev/shm`, and commit it under `recon/2026-12-06/`.
+6. **Stock measurement (one run for now):** `reboot` it, wait until Sugar's processes are up, then 10 minutes
+   untouched, then the same commands as Instruction 4 step 4 (`SUGAR_IDLE=1 sh -s < tools/xo-bench.sh`, uptime,
+   meminfo, free, swaps, loadavg, per-process VmRSS). Note which collaboration processes run (8.2 has
+   `sugar-presence-service`, Salut, maybe Gabble). Raw output to `reports/baseline-raw/stock82-1/`.
+   Context for the report: **8.2 is Sugar 0.82**, older than the main unit's 11.3 (Sugar 0.94); the headline A/B stays
+   on the main unit. This unit is a second data point and a "what kids had" reference.
 
-4. **M2a, our side** (`docs/BASELINE.md` section 3), **3 cold boots**: reboot (lock `systems`), start Sugar, confirm
-   the home view (screenshot), touch nothing for **10 minutes**, then over SSH, writing nothing:
-   `SUGAR_IDLE=1 sh -s < tools/xo-bench.sh`, plus `uptime`, `cat /proc/meminfo`, `free`, `cat /proc/swaps`,
-   `cat /proc/loadavg`, and every process's VmRSS:
-   `for p in /proc/[0-9]*; do printf '%s %s\n' "$(awk '/^VmRSS/{print $2}' $p/status 2>/dev/null)" "$(tr '\0' ' ' < $p/cmdline 2>/dev/null | cut -c1-80)"; done | sort -n`.
-   If zram swap shows any use, say so prominently. **A run without `mission-control-5`, `telepathy-salut` and
-   `avahi-daemon` running doesn't count** (stock runs all three). Raw output to `reports/baseline-raw/ours-<n>/`.
+## C. Our side of M2a, with Telepathy (after A builds)
 
-5. **Geode trial** (after step 4, so the measurements are on today's shipping config; lock `systems`, 60 min):
-   swap in `geode_drv.so.new` (keep the old as `geode_drv.so.orig`), move `10-fbdev.conf` aside, restart X.
-   Look for `DCON detected.` and ` DCON: YES` in Xorg.0.log. If X runs: screenshot, start Sugar on it, screenshot,
-   and add the photo request for the owner. If it crashes: Xorg.0.log in full, then restore fbdev and the old .so.
-   If it works with Sugar, **leave it on geode** and say so; otherwise restore exactly as last time.
+1. Reload the USB drive (lock `apps`); copy the new `xo-sugar-chroot` to the card (sha256). It starts `avahi-daemon`
+   from the chroot, since the card predates Avahi.
+2. Home view: start Sugar; check the process list shows `mission-control-5`, `telepathy-salut` and `avahi-daemon`;
+   press F1 (Neighborhood) and screenshot it: our XO should be there, and **the 8.2 unit may appear too** (both are
+   link-local XMPP on the same network: report what you see either way). Screenshot the home view (F3).
+   Crash: the full traceback, report, stop C.
+3. M2a, 3 cold boots, exactly as Instruction 4 step 4. **A run without all three Telepathy/Avahi processes doesn't
+   count.** Raw output to `reports/baseline-raw/ours-<n>/`.
 
-6. **Stock side:** do **not** do it unattended this round. Write the exact steps you'd use (how you'd boot the stock
-   OS on the next reboot without the card's script, SSH in as `olpc` as in WP-HW1, and run the same step-4 commands
-   piped over SSH, writing nothing to internal storage) in your report, for the owner and me to approve.
+## D. Geode trial (after C; Instruction 4 step 5 as written: `geode_drv.so.new` is already staged)
 
-7. **Report** `reports/baseline-ours-xo1-2026-12-06.md` (medians of 3 per row, beside the 11.3 recon values, with
-   BASELINE.md section 2's caveats), status done, `tools/wait-for-instructions.sh 4`.
+## E. Report
+
+`reports/baseline-ours-xo1-2026-12-06.md`: medians of 3 (ours with Telepathy) beside the 11.3 recon values and the
+8.2 run, the "without Telepathy" run as a separate column, every caveat from `docs/BASELINE.md` section 2; plus B's
+results (the 8.2 unit's identity, sshd change and recon) and D's. Status done, `tools/wait-for-instructions.sh 5`.
