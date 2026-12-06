@@ -1,31 +1,18 @@
 Instruction: 5
-State: blocked
-Updated: 2026-12-06 20:10 UTC
-Step: A build EXIT=0 (salut fixed by 2cad079) but **check-elf FAIL: libgnutls SSE** — blocked, awaiting architect. B DONE (all six sub-steps). C/D/E blocked on A.
+State: working
+Updated: 2026-12-06 20:40 UTC
+Step: A resumed with the architect's fix (56c0e7c: GnuTLS `--disable-hardware-acceleration` on x86) — `gnutls-dirclean && make` RUNNING in tmux `instr5a`, log `build-logs/instr5a-gnutls-resume-2026-12-06.log`. B DONE. C next after check-elf PASS.
 
 ## Where Instruction 5 stands
-- **A (build): build completes EXIT=0** (tmux `instr5a`, log `build-logs/instr5a-salut-resume-2026-12-06.log`;
-  the 0001 prebuilt-manager patch applied as specified). Verified per your checklist:
-  `target/usr/share/telepathy/managers/salut.manager` (4651 B, local-xmpp + OLPC interfaces) and
-  `target/usr/libexec/telepathy-salut` (651660 B) both present. **But `scripts/check-elf.sh ../buildroot xo1`
-  FAILS**: `xo1 SSE: 2195 instructions in /usr/lib/libgnutls.so.30.42.0` (467 ELF scanned; Instruction 3's PASS
-  was 427 ELF / 0 SSE — this is new with the Telepathy stack).
-  - **Forensics**: `package/telepathy-salut/Config.in:11` selects `BR2_PACKAGE_GNUTLS` (gnutls 3.8.13, pulled in
-    by salut via libwocky TLS — `target/usr/lib/telepathy/salut-0/lib/libwocky-telepathy-salut-0.8.1.so` links
-    libgnutls). The 2195 SSE instructions are ONE contiguous block (0x11b203–0x11f9f2, ~19 KB) = **nettle
-    3.10.2's x86 assembler** (config.log: "Looking for assembler files in x86", links `x86/aes-encrypt-internal.asm`
-    etc.). The library has 16 `cpuid`/`xgetbv` sites (nettle runtime CPU dispatch), so the Geode would likely never
-    *execute* the SSE paths — but the project policy is strict zero-SSE, and dispatch correctness on Geode LX is
-    untested.
-  - **Options for the architect (rule 6 — shared package set, your call; nothing changed by me):**
-    1. nettle without x86 asm: `NETTLE_CONF_OPTS += --disable-assembler` (pure-C crypto; slower AES, safe on LX);
-    2. keep asm but prove runtime dispatch on the real Geode (SIGILL watch during a salut TLS handshake) and add a
-      documented check-elf exception for libgnutls;
-    3. drop TLS from the salut path if upstream allows (likely not — local-xmpp uses TLS).
-  - Until resolved: C cannot ship this rootfs (M2a would measure an image that fails our own gate).
-- **B (8.2 unit): DONE, all six steps** — details in Done below. Unit left running (control unit), key-only SSH,
-  fallback session closed.
-- **C, D, E: BLOCKED on A's check-elf.**
+- **A (build): resumed per "Answer on A, part 2"** (architect 20:40 UTC). Correction accepted: the SSE block is
+  GnuTLS's own `lib/accelerated/x86` (my nettle attribution was wrong — nettle passed the same scan). Fix in tree:
+  `external.mk` appends `--disable-hardware-acceleration` to `GNUTLS_CONF_OPTS` on `BR2_i386`. Rebuild started
+  20:39 UTC (gnutls-dirclean + full make; dependents + rootfs regenerate). Checklist after: (1)
+  `grep -n 'disable-hardware-acceleration' build-logs/instr5a-gnutls-resume-2026-12-06.log` in the configure line,
+  (2) `scripts/check-elf.sh ../buildroot xo1` PASS, (3) `readelf -d .../libwocky-*.so | grep gnutls` still links.
+  Then C as written.
+- **B (8.2 unit): DONE, all six steps** — details in Done below. Unit left running (control unit), key-only SSH.
+- **C, D, E:** queued behind A's check-elf.
 - Instruction 4's "without Telepathy" home-view evidence stays as history below; no M2a run was in progress when
   Instruction 5 arrived, so nothing to label/keep from that clause.
 
@@ -76,12 +63,10 @@ Step: A build EXIT=0 (salut fixed by 2cad079) but **check-elf FAIL: libgnutls SS
 - instruction 1: done (`reports/bench-xo1-2026-12-06.md`)
 
 ## Blocked / problems
-- **A (check-elf FAIL: libgnutls SSE x2195, nettle x86 asm): awaiting the architect** — forensics + 3 options at
-  the top of this file. C/D/E all depend on it. salut itself is fixed and installed.
+- none open (the check-elf SSE block was answered by 56c0e7c; rebuild running)
 
 ## Next
-- A: on the architect's answer (inline here or Instruction 6): apply, rebuild the affected package(s),
-  check-elf PASS, then C
+- A: finish rebuild -> the 3-point checklist (configure flag in log, check-elf PASS, libwocky still links gnutls)
 - C: reload drive (lock `apps`), copy new `xo-sugar-chroot` + `S12dcon-access` (sha256 both ends), home view with
   mission-control-5 + telepathy-salut + avahi-daemon up, F1 Neighborhood screenshot (watch for the 8.2 unit),
   F3 home view; then M2a 3 cold boots -> `reports/baseline-raw/ours-<n>/`
