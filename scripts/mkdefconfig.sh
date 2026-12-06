@@ -2,7 +2,7 @@
 # Assemble configs/<board>_defconfig = shared packages.fragment + board fragment.
 # Never edit configs/*_defconfig by hand; edit the fragments and re-run this.
 set -eu
-KVER=${KVER:-6.18.60}
+KVER=${KVER:-6.18.66}
 cd "$(dirname "$0")/.."
 for b in xo1 xo4; do
     {
