@@ -14,9 +14,14 @@ agents never touch it.
 ## Rules on smarty
 
 1. **Inference comes first.** Never stop, restart, reconfigure or update the model server, its files, GPU settings
-   or drivers; never `sudo` (packages are installed by the owner). Builds run as `nice -n 19` with
-   **`BR2_JLEVEL=16`** each (two agents = 32 jobs on 16 cores / 32 threads, leaving the memory bandwidth mostly to
-   the model). Check `free -g` before a build: under 16 GB available, don't start; ask the owner.
+   or drivers; never `sudo` (packages are installed by the owner).
+   **Memory is the tight resource** (setup report, 2026-12-06: 61 GB, the model server holds ~50 GB, ~11 GB free).
+   If a build ran the machine out of memory, the kernel's OOM killer would pick the **largest process: the model
+   server**. So every build runs inside its own memory-capped scope, where running out only kills the build:
+   `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 nice -n 19 make ...` with **`BR2_JLEVEL=8`**
+   (two lanes = 8 GB at most, 16 jobs on 32 threads). If a compile is killed inside the scope (`Killed`, exit 137),
+   rerun that build with `BR2_JLEVEL=4`; never raise `MemoryMax` without the owner. Check `free -g` first: under
+   10 GB available, don't start; ask the owner.
 2. **Folders:** `~/Build/dl` (one download cache for both; Buildroot locks each package's download),
    `~/Build/Personal/` (Hermes systems: `xweetx/`, `buildroot/`, `build-logs/`), `~/Build/Apps/` (Hermes apps: the
    same three). Each agent touches only its own folder and `dl/`.
@@ -24,7 +29,7 @@ agents never touch it.
    `rsync -a --delete ~/Build/<Personal|Apps>/xweetx/ smarty:Build/<Personal|Apps>/xweetx/`. smarty needs no GitHub
    access.
 4. **Builds in tmux on smarty**, so a dropped SSH session doesn't kill them, e.g.
-   `ssh smarty "tmux new -d -s apps-modern 'cd ~/Build/Apps/buildroot && BR2_DL_DIR=\$HOME/Build/dl BR2_JLEVEL=16 nice -n 19 make O=output/xo1-modern 2>&1 | tee ../build-logs/<name>.log'"`;
+   `ssh smarty "tmux new -d -s apps-modern 'cd ~/Build/Apps/buildroot && BR2_DL_DIR=\$HOME/Build/dl BR2_JLEVEL=8 systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 nice -n 19 make O=output/xo1-modern 2>&1 | tee ../build-logs/<name>.log'"`;
    check with `ssh smarty tmux ls` and `ssh smarty tail -n 30 Build/Apps/build-logs/<name>.log`.
 5. **Checks run on smarty** (`ssh smarty 'cd ~/Build/Apps/xweetx && XO1_OUT=output/xo1-modern scripts/check-elf.sh ../buildroot xo1'`).
 6. **Artifacts to an XO stream through the Pi**, nothing stored twice:
