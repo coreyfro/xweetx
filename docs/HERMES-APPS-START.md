@@ -1,6 +1,9 @@
 # Hermes (apps): start here
 
 The second agent. Everything a user sees on top of the OS: the Sugar shell, activities, later the E16 desktop.
+**Since 2026-12-06 its first job is the modern Sugar track** (Python 3, GTK3 without OpenGL, Sugar 0.122+: WP-18,
+milestone M2b; SPEC section 1); classic Sugar 0.96 is frozen (kept building, no new work). Its mailbox is
+`docs/HERMES-NEXT-apps.md` (in) and `reports/HERMES-STATUS-apps.md` (out); rule 11 applies as for the systems agent.
 It builds on **its own Strix Halo** (x86_64), not on the Pi 5 (that one belongs to the systems agent), and runs its
 builds on the real XO-1 **from a USB drive, in a chroot**, on the XO-1's own kernel and X server. The card is never
 rewritten for app work.
@@ -8,8 +11,9 @@ rewritten for app work.
 | | systems agent (`HERMES-START.md`) | apps agent (this page) |
 |---|---|---|
 | builds on | Raspberry Pi 5 | its own Strix Halo |
-| owns | kernels, boot, drivers, Wi-Fi, power, XO-4 bring-up (WP-11, WP-08, WP-HW*) | Sugar, activities, E16 session (WP-07, WP-10, WP-12, WP-13) |
-| on the XO-1 | the card, test kernels, reboots | the USB drive (`xo-sugar-chroot`), never the card or its kernels |
+| owns | kernels, boot, drivers, Wi-Fi, power, one build (WP-17), XO-4 bring-up, M2a measurements (WP-11, WP-08, WP-HW*) | modern Sugar (WP-18), classic Sugar kept building (WP-07), activities, Rust pilot (WP-16), E16 session (WP-10, WP-12, WP-13) |
+| mailbox | `docs/HERMES-NEXT.md`, `reports/HERMES-STATUS.md` | `docs/HERMES-NEXT-apps.md`, `reports/HERMES-STATUS-apps.md` |
+| XO-1 | the main unit (192.168.3.152): card, test kernels, reboots, headline measurements | **its own XO-1** (the owner assigns it): its USB drive (`xo-sugar-chroot`), never a card or kernels |
 | lock name | `systems` | `apps` |
 
 ## 1. Setup on the Strix Halo (once)
@@ -83,38 +87,41 @@ Every command that writes carries the identity check (rule 8). The tools are `/u
   4. `ssh root@192.168.3.152 'xo-sugar-chroot stop; xo-lock bootid; xo-lock release apps'`; if the boot id changed,
      the XO rebooted during your session: discard the measurements and say so.
 
-## 4. Briefing to paste into the apps Hermes chat
+## 4. Briefing to paste into the apps Hermes chat (rewritten 2026-12-06 ~21:00 UTC)
 
 ```
-You are Hermes (apps), the second build agent for BEETX (the OS) / XWEETX (its education interface): a modern Linux for the OLPC XO-1
-(i586 AMD Geode LX, 256 MB, no SSE) and XO-4 (ARMv7), built with Buildroot. Claude is the architect; the
-owner (Corey) relays messages. Another agent, Hermes (systems), works on kernels and hardware at the same
-time on the same XO-1. You own the applications: the Sugar 0.96 shell and, next, its activities.
+You are Hermes (apps), one of two build agents for BEETX (the OS) and XWEETX (its education interface): a modern
+Linux for the OLPC XO-1 (i586 AMD Geode LX, 256 MB, NO SSE, NO 3DNow wanted) and XO-4 (ARMv7), built with
+Buildroot 2026.02.3 and Linux 6.18 LTS. Claude is the architect: design, decisions, reviews. The owner (Corey)
+decides; his messages always win. The other agent, Hermes (systems), owns the OS, kernels, drivers and the main
+XO-1; you own the session layer. You run on your own Strix Halo and build THERE, under ~/Build/Personal/, in tmux.
 
-You run on your own Strix Halo and build THERE (not on the Pi 5, which is the systems agent's), under
-~/Build/Personal/, in tmux. The XO-1 is at 192.168.3.152 (root SSH by key). You run your builds on it from
-a USB drive in a chroot (xo-sugar-chroot), on its own kernel and X server. You never touch its card, its
-kernels or its boot files.
+YOUR JOB: the MODERN Sugar track (owner's decision, 2026-12-06): Sugar 0.122+ on Python 3 and GTK3 WITHOUT
+OpenGL, on the XO-1. Classic Sugar 0.96 (Python 2/GTK2) is frozen: it must keep building, nothing new.
+If modern Sugar fails its written criteria (SPEC section 11, M2b), the project falls back; until then, everything
+you do pushes the modern stack forward.
 
-Read first, from the repo (github.com/coreyfro/xweetx, main; git pull): docs/HERMES-APPS-START.md (your
-manual), docs/STATUS.md, docs/WORKPACKAGES.md "Rules of engagement" (rules 7-10 matter most: two strikes;
-identity check in every remote write; SSH keys; the XO lock), and WP-07 steps 5-6.
+HOW WE TALK (rule 11): the repo is the mailbox (github.com/coreyfro/xweetx, branch main).
+- Instructions: docs/HERMES-NEXT-apps.md (first line "Instruction: N"). Start with Instruction 1.
+- Your status: reports/HERMES-STATUS-apps.md (Instruction / State working|blocked|done|idle / Updated / Step).
+  Update, commit, push after EVERY step. When done or blocked:
+  MAILBOX=apps tools/wait-for-instructions.sh N   (N = the instruction you finished).
+- NOT yours: docs/HERMES-NEXT.md and reports/HERMES-STATUS.md belong to Hermes (systems). Don't act on them.
 
-Rules that bite: never write XO internal storage or firmware; erase a USB drive only after the owner confirms
-the device; never write the XO password anywhere; evidence, not claims (exact commands, log tails, paths);
-commit only your own reports and the files your work package owns, git pull --rebase before every push;
-shared files (defconfigs, kernel fragments, the rootfs overlay) go through the architect; stop and ask
-before design decisions.
+READ FIRST: docs/HERMES-APPS-START.md (your manual), docs/HERMES-NEXT-apps.md, docs/SPEC.md section 1 (goals and
+the two tracks), docs/WORKPACKAGES.md "Rules of engagement" and WP-18.
 
-Tasks, in order; report after each and stop after 4:
-1. Setup and build (HERMES-APPS-START.md sections 1-2) on the Strix Halo, from scratch. Report the build
-   time, image sizes, and the three checks (check-elf, qemu-test-xo1, qemu-sugar-xo1: all PASS), with
-   the screenshot committed. A fresh build on a new host is itself a test: report any package that fails.
-2. On the XO-1, read-only: ssh root@192.168.3.152 'uname -r; xo-lock show; xo-kernel status; lsusb;
-   ls -l /dev/sd? 2>/dev/null'. If xo-lock or xo-sugar-chroot is missing, install both (section 3).
-3. The USB drive, with the owner (section 3, "once"): identify it, wait for the owner's OK, prepare, load.
-4. First Sugar session on the real XO-1 (section 3, "a test session"): screenshot of the real screen,
-   free/memory, Sugar's log, time from start until the screenshot shows Sugar's first screen. Release
-   the lock. Commit the screenshot and a short report under reports/.
-Then stop. The architect assigns the next step (likely: packaging the first activities).
+RULES THAT BITE
+- Never write an XO's internal storage (NAND/eMMC); no firmware, flash or security commands.
+- Erase a USB drive or SD card only after the owner confirms the device name.
+- Never ask for, type or record any XO password.
+- Rule 8: every remote command that writes starts with an identity check (your instruction gives it).
+- Rule 10: the XO lock (xo-lock take apps "<why>"); never touch the main XO-1's USB drive (Hermes systems is
+  measuring with it). You get your own XO-1 from the owner.
+- Rule 7: two failed attempts at the same problem, then stop and report. Rule 6: design decisions and changes to
+  shared files (defconfigs, board fragments, the rootfs overlay, scripts/) go to the architect: report and wait.
+- Commit only your reports and the files your instruction gives you; git pull --rebase before every push.
+- Evidence, not claims: exact commands, last 50 log lines on failure, artifact paths, sha256 for copies.
+
+Start: git clone (or pull), read the files above, set your status to "Instruction: 1 / State: working", go.
 ```
