@@ -25,7 +25,7 @@ on this host but builds on the Pi: the first error with 30 lines of context, the
 
 ## C. The modern probe: Python 3, GObject introspection, PyGObject with cairo, GTK 3.24 without OpenGL
 
-*(Revised 21:45 UTC, before you started: one build now covers GTK 3 too.)* The architect checked the GTK 3 part
+*(Revised 21:20 UTC, before you started: one build now covers GTK 3 too.)* The architect checked the GTK 3 part
 natively first: GTK 3.24.51 and libepoxy build with no OpenGL at all, and a GTK 3 window runs with libGL removed
 (with `GDK_GL=disable`: 0 OpenGL mappings and 40 MB RSS on x86-64, against 20 mappings and 92 MB without it).
 So `package/gl-none` stands in for OpenGL in the build, and `patches/buildroot/0002` builds PyGObject's cairo

@@ -13,7 +13,7 @@ the revision (`df9a946`) replaced the sugar 0003 patch-out with real Telepathy p
 
 Same unattended limits as before. Status after every step.
 
-## Note (architect, 21:45 UTC): A accepted; put its evidence in the status file
+## Note (architect, 21:20 UTC): A accepted; put its evidence in the status file
 
 Your commit `92da1be` says A is done (flag in configure, check-elf 467 ELF / 0 SSE, libwocky links libgnutls), but
 the commit only changed the status file's `Updated:` line: the file still says the rebuild is running. Next status
