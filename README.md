@@ -1,10 +1,12 @@
-# BEETX
+# XWEETX
 
-*XWEETX come from BEETX.*
+**XWEETX** (X11 Window Environment for Education on Traditional XOs, say "Zweetz") is a modern, Sugar-compatible
+environment that keeps the OLPC XO-1 and XO-4 useful: Sugar 0.96 and its activities today, a native compiled Sugar
+later (`docs/SPEC.md` section 8). One SD card boots both laptops; their own storage is never touched.
 
-**BEETX** (Boot Environment for Education on Traditional XOs) is the operating system; **XWEETX**
-(X11 Window Environment for Education on Traditional XOs) is its education interface: Sugar 0.96 today, a native
-compiled Sugar later (`docs/SPEC.md` section 8).
+*XWEETX come from BEETX:* under the hood, **BEETX** (Boot Environment for Education on Traditional XOs) is the
+Buildroot-based Linux this repository builds for the XOs. It's the developers' layer; kids and teachers only ever
+see XWEETX.
 
 A modern, performance-first Linux for the OLPC **XO-1** (i586 Geode) and **XO-4 Touch**
 (ARMv7 MMP3): mainline 6.18 LTS kernel, musl + BusyBox userspace built with Buildroot,
