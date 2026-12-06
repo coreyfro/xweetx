@@ -1,0 +1,98 @@
+From: XWEETX project
+Subject: [PATCH] data: install a prebuilt salut.manager when cross-compiling
+
+data/Makefile builds src/write-mgr-file and runs it to write salut.manager.
+When cross-compiling, that program is built for the target and can't run on
+the build host (on an arm64 host with qemu-user registered it failed to find
+the target's musl loader). The file only describes the connection manager's
+protocols and parameters, so it doesn't depend on the target: install a copy
+generated from this release with the same options (--enable-olpc, Avahi
+backend) on a native build.
+
+---
+--- a/data/Makefile.in
++++ b/data/Makefile.in
+@@ -547,9 +547,10 @@
+ 		Makefile
+ 	$(AM_V_GEN)sed -e "s|[@]libexecdir[@]|$(libexecdir)|" $< > $@
+ 
++# xweetx: write-mgr-file is built for the target and can't run on the build host when cross-compiling;
++# install the file it writes, generated from this release with --enable-olpc and the Avahi backend.
+ $(manager_DATA): always-build
+-	$(MAKE) -C ../src write-mgr-file$(EXEEXT)
+-	$(AM_V_GEN)../src/write-mgr-file$(EXEEXT) > $@
++	$(AM_V_GEN)cp $(srcdir)/salut.manager.prebuilt $@
+ 
+ .PHONY: always-build
+ 
+--- /dev/null
++++ b/data/salut.manager.prebuilt
+@@ -0,0 +1,68 @@
++[ConnectionManager]
++BusName=org.freedesktop.Telepathy.ConnectionManager.salut
++ObjectPath=/org/freedesktop/Telepathy/ConnectionManager/salut
++Interfaces=
++
++[Protocol local-xmpp]
++param-nickname=s
++param-first-name=s required
++param-last-name=s required
++param-jid=s
++param-email=s
++param-published-name=s
++RequestableChannelClasses=contactlist-list-1;filetransfer-1on1-2;text-1on1-3;text-multi-4;tubes-multi-5;streamtube-multi-6;dbustube-multi-7;roomlist-8;tubes-1on1-9;streamtube-1on1-10;
++Interfaces=
++ConnectionInterfaces=org.freedesktop.Telepathy.Connection.Interface.Aliasing;org.freedesktop.Telepathy.Connection.Interface.Avatars;org.freedesktop.Telepathy.Connection.Interface.Contacts;org.freedesktop.Telepathy.Connection.Interface.Presence;org.freedesktop.Telepathy.Connection.Interface.SimplePresence;org.freedesktop.Telepathy.Connection.Interface.Requests;org.freedesktop.Telepathy.Connection.Interface.ContactCapabilities;org.freedesktop.Telepathy.Connection.Interface.ContactInfo;org.freedesktop.Telepathy.Connection.Interface.ContactList;org.freedesktop.Telepathy.Connection.FUTURE;org.laptop.Telepathy.BuddyInfo;org.laptop.Telepathy.ActivityProperties;
++VCardField=
++EnglishName=Link-local XMPP
++Icon=im-local-xmpp
++
++[contactlist-list-1]
++org.freedesktop.Telepathy.Channel.TargetHandleType u=3
++org.freedesktop.Telepathy.Channel.ChannelType s=org.freedesktop.Telepathy.Channel.Type.ContactList
++allowed=org.freedesktop.Telepathy.Channel.TargetHandle;org.freedesktop.Telepathy.Channel.TargetID;
++
++[filetransfer-1on1-2]
++org.freedesktop.Telepathy.Channel.TargetHandleType u=1
++org.freedesktop.Telepathy.Channel.ChannelType s=org.freedesktop.Telepathy.Channel.Type.FileTransfer
++allowed=org.freedesktop.Telepathy.Channel.Type.FileTransfer.ContentHashType;org.freedesktop.Telepathy.Channel.TargetHandle;org.freedesktop.Telepathy.Channel.TargetID;org.freedesktop.Telepathy.Channel.Type.FileTransfer.ContentType;org.freedesktop.Telepathy.Channel.Type.FileTransfer.Filename;org.freedesktop.Telepathy.Channel.Type.FileTransfer.Size;org.freedesktop.Telepathy.Channel.Type.FileTransfer.ContentHash;org.freedesktop.Telepathy.Channel.Type.FileTransfer.Description;org.freedesktop.Telepathy.Channel.Type.FileTransfer.Date;org.freedesktop.Telepathy.Channel.Type.FileTransfer.InitialOffset;org.freedesktop.Telepathy.Channel.Type.FileTransfer.URI;org.freedesktop.Telepathy.Channel.Interface.FileTransfer.Metadata.ServiceName;org.freedesktop.Telepathy.Channel.Interface.FileTransfer.Metadata.Metadata;
++
++[text-1on1-3]
++org.freedesktop.Telepathy.Channel.TargetHandleType u=1
++org.freedesktop.Telepathy.Channel.ChannelType s=org.freedesktop.Telepathy.Channel.Type.Text
++allowed=org.freedesktop.Telepathy.Channel.TargetHandle;org.freedesktop.Telepathy.Channel.TargetID;
++
++[text-multi-4]
++org.freedesktop.Telepathy.Channel.TargetHandleType u=2
++org.freedesktop.Telepathy.Channel.ChannelType s=org.freedesktop.Telepathy.Channel.Type.Text
++allowed=org.freedesktop.Telepathy.Channel.TargetHandle;org.freedesktop.Telepathy.Channel.TargetID;
++
++[tubes-multi-5]
++org.freedesktop.Telepathy.Channel.TargetHandleType u=2
++org.freedesktop.Telepathy.Channel.ChannelType s=org.freedesktop.Telepathy.Channel.Type.Tubes
++allowed=org.freedesktop.Telepathy.Channel.TargetHandle;org.freedesktop.Telepathy.Channel.TargetID;
++
++[streamtube-multi-6]
++org.freedesktop.Telepathy.Channel.TargetHandleType u=2
++org.freedesktop.Telepathy.Channel.ChannelType s=org.freedesktop.Telepathy.Channel.Type.StreamTube
++allowed=org.freedesktop.Telepathy.Channel.TargetHandle;org.freedesktop.Telepathy.Channel.TargetID;org.freedesktop.Telepathy.Channel.Type.StreamTube.Service;
++
++[dbustube-multi-7]
++org.freedesktop.Telepathy.Channel.TargetHandleType u=2
++org.freedesktop.Telepathy.Channel.ChannelType s=org.freedesktop.Telepathy.Channel.Type.DBusTube
++allowed=org.freedesktop.Telepathy.Channel.TargetHandle;org.freedesktop.Telepathy.Channel.TargetID;org.freedesktop.Telepathy.Channel.Type.DBusTube.ServiceName;
++
++[roomlist-8]
++org.freedesktop.Telepathy.Channel.TargetHandleType u=0
++org.freedesktop.Telepathy.Channel.ChannelType s=org.freedesktop.Telepathy.Channel.Type.RoomList
++allowed=
++
++[tubes-1on1-9]
++org.freedesktop.Telepathy.Channel.TargetHandleType u=1
++org.freedesktop.Telepathy.Channel.ChannelType s=org.freedesktop.Telepathy.Channel.Type.Tubes
++allowed=org.freedesktop.Telepathy.Channel.TargetHandle;
++
++[streamtube-1on1-10]
++org.freedesktop.Telepathy.Channel.TargetHandleType u=1
++org.freedesktop.Telepathy.Channel.ChannelType s=org.freedesktop.Telepathy.Channel.Type.StreamTube
++allowed=org.freedesktop.Telepathy.Channel.TargetHandle;org.freedesktop.Telepathy.Channel.TargetID;org.freedesktop.Telepathy.Channel.Type.StreamTube.Service;

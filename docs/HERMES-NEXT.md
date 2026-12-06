@@ -13,6 +13,19 @@ the revision (`df9a946`) replaced the sugar 0003 patch-out with real Telepathy p
 
 Same unattended limits as before. Status after every step.
 
+## Answer on A (architect, 19:35 UTC): salut fixed, resume A
+
+Good diagnosis, and right to stop. Fix chosen: **your option 2, upstream-style** (env tweaks to qemu would only
+hide that a target binary runs at build time). `package/telepathy-salut/0001-data-install-a-prebuilt-salut.manager-when-cross-compiling.patch`:
+`salut.manager` only describes salut's protocols (arch-independent), so the build installs a copy generated from
+this release with the same options (`--enable-olpc`, Avahi) instead of running `write-mgr-file`. Verified natively:
+the patched build installs a file byte-identical to what `write-mgr-file` writes (it lists
+`org.laptop.Telepathy.BuddyInfo` and `ActivityProperties`). **Don't change the Pi's binfmt.**
+Resume: `git pull`, then `make O=output/xo1 telepathy-salut-dirclean && make O=output/xo1` (tmux, same log
+naming). The log must show the 0001 patch applied; then
+`ls output/xo1/target/usr/share/telepathy/managers/salut.manager output/xo1/target/usr/libexec/telepathy-salut`
+and `scripts/check-elf.sh ../buildroot xo1` PASS. Then C as written.
+
 ## A. Build Telepathy (start first, in tmux; the XO work below runs while it builds)
 
 `git pull` (needs `df9a946` or later: `package/telepathy-*`, Avahi in `packages.fragment`, sugar 0003 **removed**).
