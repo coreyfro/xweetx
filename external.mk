@@ -11,6 +11,14 @@ ifeq ($(BR2_x86_geode),y)
 XAPIAN_CONF_OPTS += --disable-sse
 endif
 
+# GnuTLS ships its own x86 assembler (lib/accelerated/x86: AES-NI, SSSE3, SHA, PCLMUL) with run-time CPU
+# detection: 2195 SSE instructions in libgnutls (check-elf.sh, Hermes, 2026-12-06; salut needs GnuTLS for its
+# XMPP TLS). We don't rely on run-time dispatch being right on CPUs it was never tested on, so GnuTLS uses Nettle's
+# plain code instead (Nettle's own x86 build passes check-elf). For every x86 XO (section 1 of the SPEC).
+ifeq ($(BR2_i386),y)
+GNUTLS_CONF_OPTS += --disable-hardware-acceleration
+endif
+
 # X video drivers must bind lazily. They call into X server sub-modules (fbdevhw, shadow) that they load only
 # after they are loaded themselves; glibc resolves such calls lazily, and musl defers them only for lazily bound
 # objects. Buildroot's full RELRO links everything with -z now (BIND_NOW), so on the XO-1 both fbdev_drv.so and

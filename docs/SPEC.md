@@ -30,6 +30,9 @@ optional second desktop.
 
 ### What the priorities mean (architect, 2026-12-06)
 
+* **The XO-1 is the design target** (owner, 2026-12-06): there are more of them in the wild than any other model, and
+  it is the lowest common denominator. Anything that works well on the XO-1 is allowed into the one build;
+  nothing is designed for a bigger XO first.
 * **Two architectures, one configuration.** x86 (XO-1, XO-1.5) and ARMv7 (XO-1.75, XO-4) need two sets of binaries;
   they come from one configuration and must match package for package. **Each set targets the weakest CPU of its
   pair**, because one build must run on both:
