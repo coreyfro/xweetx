@@ -4,7 +4,7 @@
 environment that keeps the OLPC XO-1 and XO-4 useful: Sugar 0.96 and its activities today, a native compiled Sugar
 later (`docs/SPEC.md` section 8). One SD card boots both laptops; their own storage is never touched.
 
-*XWEETX come from BEETX:* under the hood, **BEETX** (Boot Environment for Education on Traditional XOs) is the
+*XWEETX come from BEETX:* under the hood, **BEETX** (Base Environment for Education on Traditional XOs) is the
 Buildroot-based Linux this repository builds for the XOs. It's the developers' layer; kids and teachers only ever
 see XWEETX.
 
