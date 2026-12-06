@@ -1,40 +1,55 @@
 Instruction: 5
-State: working
-Updated: 2026-12-06 19:10 UTC
-Step: A HALTED per instruction — telepathy-salut build failure (report below); everything else in the stack built OK. Proceeding with B (8.2 unit) while awaiting the architect on A.
+State: blocked
+Updated: 2026-12-06 20:10 UTC
+Step: A build EXIT=0 (salut fixed by 2cad079) but **check-elf FAIL: libgnutls SSE** — blocked, awaiting architect. B DONE (all six sub-steps). C/D/E blocked on A.
 
 ## Where Instruction 5 stands
-- **A (build): HALTED at telepathy-salut-0.8.1** (instruction: "If a Telepathy package fails: first error + 30
-  lines context in your status, stop step A"). Build ran 18:36–18:56 UTC, tmux `instr4r`, log
-  `build-logs/instr4r-rebuild-2026-12-06.log`, exit 2. Full 30-line context:
-  `reports/salut-build-error-2026-12-06.txt`. **Everything else built and installed**: avahi-0.8 (avahi-daemon in
-  target/usr/sbin), sqlite 3.51.3, telepathy-glib 0.18.2, mission-control 5.12.3 (target/usr/libexec/mission-control-5),
-  python2-telepathy, sugar-0.96.3 (rebuilt without 0003), geode with the DCON patch (verified in
-  `src/geode_dcon.c`: accepts `olpc-ac`, `olpc_ac` and the dcon freeze node; `geode_drv.so` rebuilt 18:54 UTC).
-  - **Failure**: salut's Makefile builds `write-mgr-file` with the CROSS compiler (i386/musl PIE) and then RUNS it
-    on the host to generate `salut.manager`:
-    `../src/write-mgr-file > salut.manager` ->
-    `i386-binfmt-P: Could not open '/lib/ld-musl-i386.so.1': No such file or directory` ->
-    `make[4]: *** [Makefile:552: salut.manager] Error 255`
-  - **Diagnosis** (host facts, read-only): the Pi's binfmt_misc has Debian's qemu-user entry `qemu-i386` ->
-    interpreter `/usr/libexec/qemu-binfmt/i386-binfmt-P`, flags `POF`. With P, qemu resolves the ELF interpreter
-    `/lib/ld-musl-i386.so.1` against the HOST root (Debian's wrapper points QEMU_LD_PREFIX at glibc multiarch),
-    not the toolchain sysroot — so the musl loader is not found. Not an XO problem; a host-build-environment
-    problem in a package that runs a target binary at build time.
-  - **Candidate fixes for the architect (NOT executed — rule 6, and the instruction says stop step A):**
-    1. env-only: `TELEPATHY_SALUT_MAKE_ENV="QEMU_LD_PREFIX=$PWD/output/xo1/host/i586-buildroot-linux-musl/sysroot"`
-       (or export before make) so qemu finds the musl loader;
-    2. patch salut to build `write-mgr-file` for the host (it's a trivial writer) — upstream-style fix;
-    3. change the Pi's binfmt registration (host system change; least preferable).
-  - check-elf NOT run yet (build incomplete). No second build started; no further dirclean.
-- **B (8.2 unit): B.1 done** (RSA key `~/.ssh/id_rsa_xostock` + `Host xo1-82` in `~/.ssh/config`).
-  **Waiting on the owner for B.2** (the one ssh-copy-id step — see Questions). Will poll with
-  `ssh -o BatchMode=yes xo1-82 true` every 2 min (up to 60 min); meanwhile A continues.
-- **C, D, E:** queued (C after A builds; D after C; E report at the end).
+- **A (build): build completes EXIT=0** (tmux `instr5a`, log `build-logs/instr5a-salut-resume-2026-12-06.log`;
+  the 0001 prebuilt-manager patch applied as specified). Verified per your checklist:
+  `target/usr/share/telepathy/managers/salut.manager` (4651 B, local-xmpp + OLPC interfaces) and
+  `target/usr/libexec/telepathy-salut` (651660 B) both present. **But `scripts/check-elf.sh ../buildroot xo1`
+  FAILS**: `xo1 SSE: 2195 instructions in /usr/lib/libgnutls.so.30.42.0` (467 ELF scanned; Instruction 3's PASS
+  was 427 ELF / 0 SSE — this is new with the Telepathy stack).
+  - **Forensics**: `package/telepathy-salut/Config.in:11` selects `BR2_PACKAGE_GNUTLS` (gnutls 3.8.13, pulled in
+    by salut via libwocky TLS — `target/usr/lib/telepathy/salut-0/lib/libwocky-telepathy-salut-0.8.1.so` links
+    libgnutls). The 2195 SSE instructions are ONE contiguous block (0x11b203–0x11f9f2, ~19 KB) = **nettle
+    3.10.2's x86 assembler** (config.log: "Looking for assembler files in x86", links `x86/aes-encrypt-internal.asm`
+    etc.). The library has 16 `cpuid`/`xgetbv` sites (nettle runtime CPU dispatch), so the Geode would likely never
+    *execute* the SSE paths — but the project policy is strict zero-SSE, and dispatch correctness on Geode LX is
+    untested.
+  - **Options for the architect (rule 6 — shared package set, your call; nothing changed by me):**
+    1. nettle without x86 asm: `NETTLE_CONF_OPTS += --disable-assembler` (pure-C crypto; slower AES, safe on LX);
+    2. keep asm but prove runtime dispatch on the real Geode (SIGILL watch during a salut TLS handshake) and add a
+      documented check-elf exception for libgnutls;
+    3. drop TLS from the salut path if upstream allows (likely not — local-xmpp uses TLS).
+  - Until resolved: C cannot ship this rootfs (M2a would measure an image that fails our own gate).
+- **B (8.2 unit): DONE, all six steps** — details in Done below. Unit left running (control unit), key-only SSH,
+  fallback session closed.
+- **C, D, E: BLOCKED on A's check-elf.**
 - Instruction 4's "without Telepathy" home-view evidence stays as history below; no M2a run was in progress when
   Instruction 5 arrived, so nothing to label/keep from that clause.
 
 ## Done (newest first)
+- instruction 5 B.6 (stock measurement run 1, `reports/baseline-raw/stock82-1/`): cold boot 19:48:11, SSH back
+  19:49:57, Sugar up 19:50:13, measured untouched at 20:00:30 (uptime ~12 min). bench.txt: awk 8.68 s,
+  python-loop 10.25 s, py-start x5 0.55 s, md5/sha1/sha256 64 MB 3.10/7.75/12.91 s, dd zero 1044 MB/s,
+  used 93,400 kB, swap 0. system-reads.txt: MemTotal 233,108 / MemFree 81,236 / Cached 58,708; collab processes
+  = avahi-daemon x2 (main + chroot helper), sugar-presence-service, telepathy-salut — **no mission-control-5**
+  (Sugar 0.82 talks to Telepathy directly) and no Gabble. Context: 8.2 = Sugar 0.82; second data point, headline
+  A/B stays on the main unit vs 11.3.
+- instruction 5 B.1-B.5 (commit f0b2cad): RSA-3072 key + `xo1-82` host block; owner's ssh-copy-id landed 19:29;
+  identity check PASS (`IDENTITY: STOCK-82-OK`, /etc/olpc-release=8.2, kernel 2.6.25-20080925.1.olpc,
+  OpenSSH_5.1p1/OpenSSL 0.9.8g, hostname xo-2B-E7-47, fw Q2E45); known_hosts had a stale entry for .118 (the
+  documented "ghost" — old ED25519 key; responder verified as the XO via `SSH-2.0-OpenSSH_5.1` banner before
+  clearing); sshd hardened from a kept-open fallback session (backup `/etc/ssh/sshd_config.orig-beetx`,
+  PasswordAuthentication no, ChallengeResponseAuthentication already no, PermitRootLogin without-password appended,
+  `sshd -t` clean, service restarted; verified: key auth OK, password refused
+  "Permission denied (publickey,gssapi-with-mic)"); recon to /dev/shm (tmpfs confirmed first) sha256
+  f41231e1...c48 identical both ends, committed `recon/2026-12-06/xo-recon2-xo-1-20261206T193955Z.tar.gz`,
+  /dev/shm cleaned.
+- instruction 5 A (resume): architect fix 2cad079 pulled; `telepathy-salut-dirclean && make` EXIT=0 in tmux
+  `instr5a`; 0001 patch applied (log shows "Applying 0001-data-install-a-prebuilt-salut.manager..."); salut.manager
+  + telepathy-salut in target as specified; binfmt untouched. check-elf FAIL (see above) — first strike, stopped.
 - instruction 5 B.1: RSA-3072 key for stock XOs created (`~/.ssh/id_rsa_xostock`, no passphrase); `Host xo1-82`
   added to `~/.ssh/config` exactly as Instruction 5 B.1 specifies (rsa + ssh-rsa + legacy KEX for 8.2's OpenSSH)
 - instruction 4 (revised) step 1 (running -> now tracked as Instruction 5 A): rebuild with the Telepathy stack
@@ -61,15 +76,12 @@ Step: A HALTED per instruction — telepathy-salut build failure (report below);
 - instruction 1: done (`reports/bench-xo1-2026-12-06.md`)
 
 ## Blocked / problems
-- **A (salut build): awaiting the architect** — failure + diagnosis + 3 candidate fixes above; evidence in
-  `reports/salut-build-error-2026-12-06.txt`. C depends on A. B does not and continues.
+- **A (check-elf FAIL: libgnutls SSE x2195, nettle x86 asm): awaiting the architect** — forensics + 3 options at
+  the top of this file. C/D/E all depend on it. salut itself is fixed and installed.
 
 ## Next
-- A: HALTED awaiting the architect's choice among the three fixes above (rule 6). On the answer: apply, rebuild
-  salut only, then check-elf PASS + the three new binaries in target (mission-control-5, telepathy-salut,
-  avahi-daemon)
-- B: after the owner's ssh-copy-id — identity check (B3), sshd hardening from a kept-open session (B4), recon to
-  /dev/shm (B5), one measurement run (B6) -> `reports/baseline-raw/stock82-1/`
+- A: on the architect's answer (inline here or Instruction 6): apply, rebuild the affected package(s),
+  check-elf PASS, then C
 - C: reload drive (lock `apps`), copy new `xo-sugar-chroot` + `S12dcon-access` (sha256 both ends), home view with
   mission-control-5 + telepathy-salut + avahi-daemon up, F1 Neighborhood screenshot (watch for the 8.2 unit),
   F3 home view; then M2a 3 cold boots -> `reports/baseline-raw/ours-<n>/`
@@ -77,10 +89,7 @@ Step: A HALTED per instruction — telepathy-salut build failure (report below);
 - E: `reports/baseline-ours-xo1-2026-12-06.md` + wait-for-instructions 5
 
 ## Questions for the owner
-- **B.2 — the one step that needs the 8.2 unit's password (yours, never mine).** Please run on the Pi, and type
-  the XO's password when asked:
-  `ssh-copy-id -i ~/.ssh/id_rsa_xostock.pub xo1-82`
-  (the `xo1-82` host entry is already in `~/.ssh/config`). I poll every 2 min and continue the moment it lands.
+- (resolved 19:29 UTC, thank you) B.2 ssh-copy-id landed; B.3-B.6 completed on the 8.2 unit.
 - (carried) Please photograph the XO screen when convenient (home view renders; a photo confirms the physical
   panel — xwd only proves the X side). If easy: also press **F1** (Neighborhood view) for a second photo — it
   should show our XO once Salut/Avahi are up.
