@@ -1,36 +1,24 @@
-Instruction: 2
+Instruction: 3
 State: working
-Updated: 2026-12-06 17:20 UTC
-Step: steps 1+3 done (6166m deployed; geode trial -> MSR fixed but driver segfaults — evidence below); step 4 running (BENCH=1 kernel-ab 618d/6166m/73, tmux kernbench2); step 2 still blocked (evidence carried below)
+Updated: 2026-12-06 17:40 UTC
+Step: Instruction 2 DONE (report `reports/geode-and-home-view-2026-12-06.md`); Instruction 3 step 1 starting (rebuild sugar+sugar-toolkit with the owner-key fix)
 
 ## Done (newest first)
-- step 3: geode trial on 6166m under lock systems — **the MSR fix works** (`/dev/cpu/0/msr` exists, crw------- 202:0) and geode_drv.so now loads and probes (matches PCI 1022:2081 @ 0@0:1:1, "AmdPciProbe", "Depth 24, framebuffer bpp 32") — but then prints **"No DCON is present"** and dies with **"(EE) Segmentation fault at address 0x0"** (signal 11, t=70.755) -> Xorg aborts. No screenshot possible (no display). Restored per instruction: 10-fbdev.conf back, rebooted to active 618d, X up on fbdev (16bpp, slot 0@0:1:1), xo-kernel status running=active=618d, lock released. Full evidence + hypothesis under "Blocked".
-- step 1 (remainder): `tools/xo-kernel-deploy.sh 192.168.3.152 xo1 kernel-xo1-6166m.tar` — deployed `/boot/boot/k6166m.xo1` (sha256 f668e354...37, script-verified) + modules; new `/usr/sbin/xo-sugar-chroot` (chmod-644 fix) copied the usual way — sha256 34e19890...77 identical both ends, 755.
-- step 2 (attempted, blocked): profile seeded per instruction (nick=XO-tester, color=#FF2B34,#005FE4), verified visible through gconfd — Sugar still shows the **About Me control-panel section** ("Click to change color:" + avatar + Back/Done) instead of the home view in 3 consecutive sessions (16:39, 16:50, 17:03 UTC); avatar color differs per session (not derived from the seeded color). Screenshots committed: `reports/sugar-aboutme-{1639,1650,1703}-2026-12-06.png`. Full forensics under "Blocked".
-- step 1 (build half): 6166m built — "already in the tree" (Pegasus), no MISMATCH, CONFIG_X86_MSR=y, release 6.18.66-olpcmodern-k6166m.
-- instruction 1: done (8ca6168) — bench report + screenshots.
+- instruction 2 step 5: report `reports/geode-and-home-view-2026-12-06.md` — step 2 (blocked -> architect answered: owner-key gate, fixed in 2308330), step 3 (geode on 6166m: MSR fixed, driver segfaults at the DCON check — evidence + hypothesis), step 4 table with the memory-breakdown rows; committed with this status
+- instruction 2 step 4: `BENCH=1 kernel-ab 618d 6166m 73` — all BOOTED, smoke ok, back on 618d; report `reports/kernel-ab-xo1-20261206T1717Z.md` + raw committed. Note for the architect: the breakdown rows do NOT localise the ~18.5 MB k73 gap (anon identical, k73 slab higher, bzImage sizes near-identical) — see the report's observation 2
+- instruction 2 steps 1+3: 6166m built+deployed (sha256-verified) + fixed xo-sugar-chroot copied; geode trial run + full restore (fbdev conf back, X up on fbdev, k618d active, lock free)
+- instruction 2 step 2: blocked -> answered by Instruction 3 (first-run gate = owner key pair, DSA-only in 0.96, no ssh-keygen in image); my forensics (gconf location, missing owner.keys, intro/window.pyc strings) fed the answer
+- instruction 1: done (8ca6168)
 
 ## Blocked / problems
-**Step 3 — geode segfaults on the trial kernel (driver-level; architect's call, rule 6):**
-- Sequence on k6166m: `/dev/cpu/0/msr` exists -> geode_drv.so loads -> PCI probe ok (Geode LX 1022:2081 @ 0@0:1:1) -> "No DCON is present" -> `Segmentation fault at address 0x0` -> Xorg aborts. So the MSR wall is gone; the failure moved deeper into the probe.
-- `geode_drv.so` strings: `/sys/devices/platform/dcon/freeze`, `/sys/devices/platform/dcon/sleep`, `No DCON is present`, `DCON detected.`, ` DCON: %s`.
-- At probe time **both nodes existed** (`/sys/devices/platform/dcon/freeze` = 0, `sleep` rw, plus mode/monochrome/resumeline/backlight) — yet geode said "No DCON is present" and then NULL-derefs. Hypothesis: geode's DCON detection fails despite the nodes (check mismatch — value read, path/name difference, or probe ordering), and the "no DCON" path dereferences a NULL DCON pointer. The driver source will show it in seconds; I have not touched the driver.
-- Related: Sugar's shell.log "Cannot unfreeze the DCON" is likely the same node with a permissions problem — `freeze` is root:root 644 and Sugar runs as olpc (write -> EACCES). Flagging for the architect (affects panel freeze/unfreeze management).
-- **Questions**: patch geode_drv's DCON path (tolerate/fix detection), or change the kernel/driver interface? Should the dcon sysfs nodes be group-writable for Sugar?
+- none open. (Geode segfault on the trial kernel is documented for the architect in the report; Instruction 3 does not ask me to patch the driver.)
 
-**Step 2 — what actually gates the first-run panel (carried, still unanswered):**
-- The screen is the **About Me CP section**, not jarabe.intro: "Click to change color:" lives in `/usr/share/sugar/extensions/cpsection/aboutme/view.pyo` (extension ships readable .py); `view.py` imports `jarabe.controlpanel.sectionview.SectionView`; Back/Done are CP chrome. `jarabe/intro/colorpicker.pyc` does NOT contain the string and **nothing imports `jarabe.intro`** (dead code in this build).
-- Seed visibility verified 3 ways (`--direct --config-source xml:readwrite:/home/olpc/.gconf --get` -> XO-tester; via the gconf daemon -> XO-tester once written to `/home/olpc/.config/gconf`).
-- **gconf source-location gotcha**: gconfd resolves `$(DEFAULTUSERSOURCE)` to `/home/olpc/.config/gconf` (XDG), NOT `~/.gconf` — the instruction's `--config-source xml:readwrite:/home/olpc/.gconf` writes where the daemon never reads. I seeded **both** locations; the panel still shows every session -> the gate is not (only) these two keys.
-- No `first_run`/`firstrun` logic in any jarabe .pyc; nothing in jarabe/ or sugar/ auto-opens the control panel (only homebox/buddymenu import controlpanel.gui, for the gear menu); no CP process; `~/.sugar/default/` holds only logs/data/datastore — no completion marker, no owner.keys.
-- `jarabe/intro/window.pyc` (unimported) is first-run identity provisioning: reads `/desktop/sugar/user/{nick,color}`, generates an SSH keypair ("Valid key pair found, skipping generation.", `ssh-keygen -q -t dsa`, owner.keys/.pubs) — the intended first-run flow apparently writes more than nick/color, but the module never runs here.
-- No click tooling on the card (no xdotool/xte/xprop/xwininfo/python-Xlib) — cannot complete the panel as a user would.
-- **Questions**: (1) what gates the panel in this Sugar version — another gconf key, a profile file, or unconditional on first session? (2) is the home view reachable at all in this build (no activities)? (3) should `xo-sugar-chroot` ship a completion step, or should the seed target a different location?
-- Cosmetic: gconfd "Failed to load source xml:readonly:/etc/gconf/gconf.xml.system: Permission denied" every session (harmless); `~/.sugar/debug` root-owned 600 (inert template the `sugar` wrapper tries to source as olpc).
-
-## Next (this cycle)
-- step 4 (running): `BENCH=1 tools/kernel-ab.sh 192.168.3.152 xo1 618d 6166m 73` — report + raw committed after; bench_mem_* rows side by side in the next status
-- step 5: report `reports/geode-and-home-view-2026-12-06.md` (step 2+3 results, step 4 table), commit, push, status done, `tools/wait-for-instructions.sh 2`
+## Next (Instruction 3)
+1. `make O=output/xo1 sugar-toolkit-dirclean sugar-dirclean && make O=output/xo1` (tmux); verify both 0002 patches applied, dropbearkey in target, check-elf.sh PASS
+2. reload the USB drive with the new rootfs.tar (lock apps)
+3. clean first run: delete stale profile dirs on the drive, run `jarabe.intro.window.create_profile("XO-tester")` as olpc, verify owner.key* (expect ssh-ed25519), start + 120 s screenshot (home view expected) + 180 s SUGAR_IDLE bench, stop, release
+4. DCON read-only check on the card (Sugar not running): ls dcon sysfs + backlight class, cat freeze, exact "Cannot unfreeze the DCON" line from shell.log — change nothing
+5. report `reports/sugar-home-view-2026-12-06.md`, status done, `tools/wait-for-instructions.sh 3`
 
 ## Questions for the owner
-- (carried) panel scan-out: what the physical XO-1 shows is still unverified remotely; the DCON freeze-node permission issue above makes an owner eyeball check valuable if convenient
+- (carried) panel scan-out: what the physical XO-1 shows is still unverified remotely; the DCON freeze-node permission issue makes an owner eyeball check valuable if convenient
