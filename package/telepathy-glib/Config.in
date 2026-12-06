@@ -1,0 +1,8 @@
+config BR2_PACKAGE_TELEPATHY_GLIB
+	bool "telepathy-glib"
+	select BR2_PACKAGE_LIBGLIB2
+	select BR2_PACKAGE_DBUS
+	select BR2_PACKAGE_DBUS_GLIB
+	help
+	  telepathy-glib 0.18.2 (July 2012, the Sugar 0.96 era): the
+	  GLib library Mission Control and Salut are built on.
