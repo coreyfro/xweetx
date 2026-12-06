@@ -8,9 +8,9 @@ its rules are strict because smarty serves a model.
 
 1. **Stop your Pi build:** `tmux kill-session -t apps-modern` (on the Pi). Keep its log; note in your status how far
    it got (last package). Don't delete `~/Build/Apps/buildroot/output/` yet (step 6).
-2. **smarty one-time setup**, `docs/SMARTY.md` "One-time setup", for the shared part (facts, tools, seeding
-   `~/Build/dl`) and your lane (`~/Build/Apps`). Missing tools: put the owner's `apt-get` line under *Questions for
-   the owner*, and wait for it.
+2. **smarty one-time setup:** the owner is having a separate Hermes tab set smarty up for both lanes; it reports in
+   `reports/smarty-setup-<date>.md`. Wait for that report to say **ready** (`git pull`, check every few minutes),
+   then check your lane: `ssh smarty 'ls ~/Build/Apps ~/Build/dl | head; cd ~/Build/Apps/buildroot && git log -1 --oneline'`.
 3. **The modern probe on smarty:** Instruction 1 step C exactly, with `~/Build/Apps` on smarty, `BR2_DL_DIR=$HOME/Build/dl`
    and `BR2_JLEVEL=16 nice -n 19` (SMARTY.md rule 4). Same stop rule: first error + 30 lines, stop. Report the wall
    time (it's the number that tells us what smarty buys).
