@@ -38,13 +38,23 @@ Collect (each command's output goes in the report):
    `du -sh /var/cache/apt /var/log /var/lib/docker /tmp 2>/dev/null` (use `sudo` only if it needs no password), and the
    20 largest files on the build filesystem: `find ~ -xdev -type f -size +200M -printf '%s %TY-%Tm-%Td %p\n' 2>/dev/null | sort -n | tail -20`.
 
-Then `reports/pi-disk-space-<date>.md`: a table of **candidates**, each with its size, what it is, and one of
+6. Duplicates, with `fdupes` (the owner installed it): **read-only flags only** (`-r`, `-S`, `-m`; never `-d`,
+   `-N` or `--delete`), and only where duplicates are likely, not across whole `build/` trees (millions of files):
+   `fdupes -rSm ~/Build/Personal/dl` then `fdupes -rS ~/Build/Personal/dl | head -60`, and the same for the image
+   folders: `fdupes -rS ~/Build/*/buildroot/output/*/images ~/Build/*/buildroot/output/sdimage 2>/dev/null | head -60`,
+   plus any large `*.img`, `*.tar*` or `*.xwd` files that item 5 found outside them.
+
+**The report stays local: it never goes in the repo** (owner, 22:50 UTC). Write it to
+`~/Build/disk-report/pi-disk-space-<date>.md` (create the folder; outside every git checkout), and don't `git add`
+it or paste its contents into your status or a commit message. In your status, one line only: "disk report done:
+`~/Build/disk-report/pi-disk-space-<date>.md`" (plus the under-10-GB warning below, if it applies). The report:
+a table of **candidates**, each with its size, what it is, and one of
 **free** (nothing needs it: old images, stale logs, duplicate tarballs, caches), **costs a rebuild** (e.g. an
 output's `build/` directory: deleting it makes the next build of that board start over; say how long that took),
 or **keep** (in use now: Hermes systems' `output/xo1` and `output/xo4`, the current card image, the download cache
 as a whole). Add what one modern build of yours is likely to need (the architect's guess: 25-35 GB) and how much
 headroom the Pi has for both agents building at once. Ideas worth a line each if they apply: one shared `ccache`,
-moving `dl/` or an output to another disk, a bigger SSD. Commit it while C keeps building. If free space on the build disk
+moving `dl/` or an output to another disk, a bigger SSD. Do it while C keeps building. If free space on the build disk
 drops under 10 GB during your build, put that at the top of your status (the owner may need to free space before
 both builds fail). (The build lock you started C under is no longer needed: both agents may build at once. Leave
 the running build as it is.)
