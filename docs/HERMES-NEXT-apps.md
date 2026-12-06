@@ -12,7 +12,7 @@ its rules are strict because smarty serves a model.
    `reports/smarty-setup-<date>.md`. Wait for that report to say **ready** (`git pull`, check every few minutes),
    then check your lane: `ssh smarty 'ls ~/Build/Apps ~/Build/dl | head; cd ~/Build/Apps/buildroot && git log -1 --oneline'`.
 3. **The modern probe on smarty:** Instruction 1 step C exactly, with `~/Build/Apps` on smarty, `BR2_DL_DIR=$HOME/Build/dl`
-   and `BR2_JLEVEL=16 nice -n 19` (SMARTY.md rule 4). Same stop rule: first error + 30 lines, stop. Report the wall
+   and the memory-capped command of SMARTY.md rules 1 and 4 (`BR2_JLEVEL=8`, `systemd-run --user --scope -p MemoryMax=4G ...`). Same stop rule: first error + 30 lines, stop. Report the wall
    time (it's the number that tells us what smarty buys).
 4. Then Instruction 1 C's checks 1-4, run on smarty (`qemu-i386` is in `output/xo1-modern/host/bin` there).
 5. **Report** `reports/apps-modern-probe-<date>.md` as Instruction 1 D says (host = smarty), status done,
