@@ -1,6 +1,6 @@
 Instruction: 5
 State: working
-Updated: 2026-12-06 20:40 UTC
+Updated: 2026-12-06 20:47 UTC
 Step: A resumed with the architect's fix (56c0e7c: GnuTLS `--disable-hardware-acceleration` on x86) — `gnutls-dirclean && make` RUNNING in tmux `instr5a`, log `build-logs/instr5a-gnutls-resume-2026-12-06.log`. B DONE. C next after check-elf PASS.
 
 ## Where Instruction 5 stands
