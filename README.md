@@ -47,7 +47,7 @@ its evidence in [`reports/`](reports/).
 ```
 
 Why Sugar 0.96: the XO-1's Geode is an i586 CPU without SSE2, which nearly all modern software now assumes, and
-today's GTK3 needs OpenGL, which the XOs don't have. 0.96 is the last Sugar on GTK2, so we rebuild that stack from
+Buildroot's GTK3 is built to need OpenGL and Rust, which the XO-1 lacks (a GL-free GTK3 is possible, and heavier). 0.96 is the last Sugar on GTK2, so we rebuild that stack from
 source on a current base. The reasoning for every such choice is in [`docs/SPEC.md`](docs/SPEC.md).
 
 ## Try it

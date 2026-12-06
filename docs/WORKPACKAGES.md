@@ -564,6 +564,14 @@ proven, add `panic=10 panic_on_oops=1` to the XO-4 trial path too. The guard app
 * Accept: WP-12 passes with both runtimes. Activity launch time and memory with and without
   the zygote are measured on the XO-1 and the XO-4.
 
+### WP-16: Rust pilot on the XO-1 (after M2a; owner, 2026-12-06)
+* Do: pick one small, self-contained BEETX component (candidates: a battery/power-state daemon reporting over D-Bus,
+  or xiox's connection helper). Write it in Rust under SPEC section 8's rules, built by Buildroot (`cargo-package`,
+  prebuilt host Rust), and keep or write a C equivalent of the same behaviour.
+* Accept: both pass the same functional test on the XO-1; `check-elf.sh` PASS; a report gives, for each:
+  stripped size, resident memory (VmRSS) idle and busy, startup time, CPU over 10 minutes idle (wake-ups), and lines
+  of code. The architect then recommends where Rust goes next, or where it shouldn't.
+
 ### WP-14: XWEETX prototype (gated: starts after M6)
 * Do: build Enlightenment 0.25 + EFL 1.28 with plain Lua (not LuaJIT) for both XOs.
   Then make a minimal XWEETX profile: home view ring of activity icons, frame,
