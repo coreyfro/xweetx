@@ -32,7 +32,7 @@
    `authorized_keys` is gone after the next reboot.
 10. **Two agents, one XO-1: take the lock** (2026-12-06). The **systems** agent (kernels, boot, drivers, Wi-Fi, power;
    builds in `~/Build/Personal/`) and the **apps** agent (Sugar and activities, builds in `~/Build/Apps/`; both run on the Pi 5,
-   one build at a time under `flock ~/Build/build.lock`; run from a USB drive with
+   building at the same time in separate folders; run from a USB drive with
    `xo-sugar-chroot`) share the XO-1. Before anything that reboots it, changes its kernels or measures it:
    `xo-lock take <systems|apps> <reason> --ttl <minutes>`; `xo-lock release <name>` when done. `kernel-ab.sh` and
    `xo-kernel try/use` honour it, and so does `xo-sugar-chroot start`. If the other agent holds it, wait or ask the

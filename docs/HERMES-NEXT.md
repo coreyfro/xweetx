@@ -18,9 +18,10 @@ Same unattended limits as before. Status after every step.
 Your session crashed and the owner restarted you. Before anything else: on .152, `xo-lock show` and
 `xo-sugar-chroot status`. A lock held by `systems` from before the crash is yours: carry on or release it. A
 measurement run that the crash interrupted (or whose `xo-lock bootid` changed) doesn't count: redo it.
-**New on the Pi (22:20 UTC):** a second Hermes session (apps) now runs on this Pi too, in `~/Build/Apps/`. Wrap every
-build of yours in `flock ~/Build/build.lock` (e.g. `flock ~/Build/build.lock make O=output/xo1`) so your builds and
-its builds queue instead of running at once. Don't touch `~/Build/Apps/`; it won't touch `~/Build/Personal/`.
+**New on the Pi (22:30 UTC):** a second Hermes session (apps) now runs on this Pi too, in `~/Build/Apps/`, and
+builds at the same time as you (owner's call). Don't touch `~/Build/Apps/`; it won't touch `~/Build/Personal/`
+(it shares your `dl/` cache, which Buildroot locks per package). If one of your compiles is killed (out of
+memory), rerun with `BR2_JLEVEL=2` and say so.
 
 ## F. A second BEETX XO-1 for the apps agent (new, owner 22:00 UTC; do it in C's 10-minute idle waits or after E)
 

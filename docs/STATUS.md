@@ -31,7 +31,7 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
   Pegasus dongle working, 0 receive errors. **Linux 7.3.4 now fully works on the XO-1** (network and touchpad). Ready for
   you: send the fix upstream (I'll prepare the mail), and approve moving the release kernel to 6.18.66.
 - **Two agents (2026-12-06):** a second Hermes for applications (both run on the Pi 5, each with its own model on a Strix Halo;
-  builds one at a time under `flock ~/Build/build.lock`), now on the modern Sugar track, running Sugar on the
+  building side by side in separate folders), now on the modern Sugar track, running Sugar on the
   XO-1 from a USB drive in a chroot (`xo-sugar-chroot`), the card untouched. A lock on the XO-1 (`xo-lock`) keeps it
   from colliding with the systems agent's kernel reboots. Tested end to end in QEMU with a virtual USB drive:
   `reports/sugar-chroot-qemu-xo1-2026-12-06.png`. Manual and briefing: `docs/HERMES-APPS-START.md`.
