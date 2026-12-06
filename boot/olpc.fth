@@ -1,4 +1,4 @@
-\ OLPC Modern -- one boot script for both XO-1 (x86) and XO-4 (ARM)
+\ BEETX -- one boot script for both XO-1 (x86) and XO-4 (ARM)
 \
 \ Location on the SD card: partition 1 (FAT32, label XOBOOT), file \boot\olpc.fth
 \ The XO-4 firmware (Q7C07) finds  ext:\boot\olpc.fth  on its own.
@@ -65,10 +65,10 @@
 
 : om-boot-xo4  ( -- )
    om-alt?  if
-      cr ." OLPC Modern: XO-4 (ARM) -- ALTERNATE (one boot): \boot\zalt.xo4" cr
+      cr ." BEETX: XO-4 (ARM) -- ALTERNATE (one boot): \boot\zalt.xo4" cr
       " ${DN}\boot\zalt.xo4" expand$  to boot-device
    else
-      cr ." OLPC Modern: XO-4 (ARM) -- loading \boot\zimage.xo4" cr
+      cr ." BEETX: XO-4 (ARM) -- loading \boot\zimage.xo4" cr
       " ${DN}\boot\zimage.xo4" expand$  to boot-device
    then
    " "  to ramdisk
@@ -84,11 +84,11 @@
 \ 10 s, which lands back on the active kernel because the firmware has already cleared the flag.
 : om-boot-xo1  ( -- )
    om-alt?  if
-      cr ." OLPC Modern: XO-1 (x86) -- ALTERNATE (one boot): \boot\bzalt.xo1" cr
+      cr ." BEETX: XO-1 (x86) -- ALTERNATE (one boot): \boot\bzalt.xo1" cr
       " ${DN}\boot\bzalt.xo1" expand$  to boot-device
       " console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6 xo.alt=1 panic=10 panic_on_oops=1 softlockup_panic=1"
    else
-      cr ." OLPC Modern: XO-1 (x86) -- loading \boot\bzimage.xo1" cr
+      cr ." BEETX: XO-1 (x86) -- loading \boot\bzimage.xo1" cr
       " ${DN}\boot\bzimage.xo1" expand$  to boot-device
       " console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6"
    then

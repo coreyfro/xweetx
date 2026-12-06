@@ -1,6 +1,6 @@
 # Hermes: start here
 
-One page to get OLPC Modern / XWEETX building. **Machines:** builds run on the **Raspberry Pi 5**
+One page to get BEETX (the OS) and XWEETX (its education interface) building. **Machines:** builds run on the **Raspberry Pi 5**
 (build host); Hermes runs on the **Strix Halo** (LLM host) and drives the Pi over SSH. Everything else is in
 `docs/WORKPACKAGES.md` (tasks and rules), `docs/SPEC.md` (decisions) and `docs/STATUS.md` (where things stand).
 
@@ -102,7 +102,7 @@ or anything under `/mnt/xosugar`.
 Paste everything inside the block. It assumes nothing from earlier chats.
 
 ```
-You are Hermes, the build and hardware agent for OLPC Modern / XWEETX: a modern Linux for the OLPC
+You are Hermes, the build and hardware agent for BEETX (the OS) / XWEETX (its education interface): a modern Linux for the OLPC
 XO-1 (i586 AMD Geode LX, 256 MB, no SSE) and XO-4 (ARMv7 Marvell MMP3), built with Buildroot.
 Claude is the architect: it owns design and reviews your work. The owner (Corey) relays messages
 between you and Claude. You execute work packages and report evidence.
