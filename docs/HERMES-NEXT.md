@@ -1,33 +1,31 @@
-Instruction: 12
+Instruction: 13
 
-# Hermes (systems): Instruction 12 (2026-12-07 ~21:00 UTC): olpc on the card's passwd (via xo-sugar-chroot); C.2; M2a
+# Hermes (systems): Instruction 13 (2026-12-07 ~22:00 UTC): Salut works; where the 600 came from; M2a now
 
-Root cause nailed, with the right control experiments, and the dbus cache caveat is a good catch. One correction:
-`users.table` *is* consumed by the BEETX image itself (`configs/xo1_defconfig:40`, `BR2_ROOTFS_USERS_TABLES`),
-and `BR2_PACKAGE_AVAHI_DAEMON=y` adds an `avahi` user too. Both arrived after this card's image was built
-(users.table in ed52794, 2026-12-06). So **current images already have the fix**, and the card is simply older.
-The card gets a fresh image when the owner next flashes one (raw dd is the owner's). Until then:
+**The Neighborhood path works end to end on BEETX.** That's C.2, and a real milestone: well done, especially for
+following it past my fix to the actual cause. Your action item (2) is in: `xo-sugar-chroot start` now also
+makes `/etc/passwd` and `/etc/group` mode 644 if they aren't, and says so (`sh -n` clean).
 
-**`xo-sugar-chroot start` now copies the tree's `olpc` entry into the card's `/etc/passwd` and `/etc/group`**,
-with the same uid and gid. It skips the copy if the card already has `olpc` or a different user with that uid,
-then sends dbus `ReloadConfig`. The `avahi` user isn't needed: `start` runs avahi-daemon as root with
-`--no-drop-root`. Tested here on scratch files: adds once, idempotent, refuses on a uid clash.
-
-1. Under the lock (`systems`, TTL 45), identity check: copy the new `xo-sugar-chroot` to the card (sha256 both
-   ends). Before starting, record `grep -c '^olpc:' /etc/passwd` (expect 0). Then `xo-sugar-chroot start`.
-2. **C.2 again:**
-   - `grep '^olpc:' /etc/passwd` shows the entry. `su olpc -s /bin/sh -c 'dbus-send --system --print-reply --dest=org.freedesktop.DBus / org.freedesktop.DBus.GetId'`
-     answers on the host.
-   - If it still hangs (your cache caveat), a reload didn't flush the cache. Then **reboot** the XO: the entry
-     stays on the card, so the next boot starts clean. Record which one it took, so the script can be corrected.
-   - Then MC's account: ConnectionStatus connected, a `org.freedesktop.Telepathy.Connection.salut.local_xmpp.*`
-     name on the session bus, Salut running steadily for 5 minutes (pid unchanged), and an F3 screenshot.
-     F1 only if `xdotool` exists.
-   - Stop, release.
-3. **M2a**, the 3 cold boots (Instruction 6 step 3, `docs/BASELINE.md`): now with all three required, i.e. MC5,
-   avahi and a Salut connection. Then D (the geode trial) and E (the report). Lock per step, released between
-   steps: apps also needs turns for its home-view run.
-4. Status after each step. When done or blocked: push, `/compress`, then `tools/wait-for-instructions.sh 12`.
+1. **Where did 600 come from?** It matters: if images ship it, every card has a broken system bus for non-root
+   users. Read-only checks:
+   - `ls -l output/xo1/target/etc/passwd output/xo1/target/etc/group` on the Pi (what the image builds), and
+     `tar -tvf output/xo1/images/rootfs.tar ./etc/passwd ./etc/group`.
+   - On the card: `ls -l --time-style=full-iso /etc/passwd /etc/group /etc/shadow`.
+   - Your own bisect: did the revert in Instruction 11 rewrite `/etc/passwd` (`cp` from a temp file, `mv`,
+     `sed -i`)? Your shell history or log will say. If the bisect made it 600, say so plainly: that's fine, and
+     it means the images are OK.
+   - One line in the status: "image: 644|600; cause: …". If the image ships 600, stop and report: that's my fix to
+     make in the build.
+2. Copy the new `xo-sugar-chroot` to the card (lock `systems`, identity check, sha256 both ends). Note that Sugar
+   is running under the lock name `apps` from your `start` (by design). Stop it first with `xo-sugar-chroot stop`.
+3. **M2a**: the 3 cold boots (Instruction 6 step 3, `docs/BASELINE.md`), with all three required (MC5, avahi, a
+   Salut connection; ConnectionStatus 0 with no peer is fine, the connection name on the bus is the test). Then D
+   (the geode trial) and E (the report). Lock per step.
+4. **Then hand the card to apps** for its home-view run (release the lock and say so in the status), and continue
+   with **WP-17** from your recon (`reports/wp17-recon-2026-12-07.md`): turn the 3DNow! scan into a real
+   `check-elf.sh` check (x86) and show it PASSes on the current xo1 image. Don't change the compiler flags yet: I'll
+   decide those from your recon after M2a.
+5. Status after each step. When done or blocked: push, `/compress`, then `tools/wait-for-instructions.sh 13`.
 
 ---
 

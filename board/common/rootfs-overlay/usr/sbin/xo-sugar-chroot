@@ -174,6 +174,11 @@ start)
       say "added olpc ($(echo "$ou" | cut -d: -f3)) to the card's passwd for its system bus"
       dbus-send --system --type=method_call --dest=org.freedesktop.DBus / org.freedesktop.DBus.ReloadConfig || true
     }
+  # dbus-daemon runs as user dbus and must be able to read them (this card's passwd was 600: every non-root,
+  # non-dbus connection to the system bus was dropped; Hermes systems, 2026-12-07). A restart may be needed after.
+  for f in /etc/passwd /etc/group; do
+    [ "$(stat -c %a "$f")" = 644 ] || { chmod 644 "$f"; say "$f was not 644: fixed; restart dbus or reboot if the bus still refuses olpc"; }
+  done
   # Avahi (Salut, the Neighborhood) is a system-bus service, and the system bus is the card's. A card built before
   # avahi joined the base image has neither: give the card's bus the policy and run the daemon from the chroot
   # (as root, since the card has no avahi user; the policy lets root own the name). 'stop' ends it with the rest.
