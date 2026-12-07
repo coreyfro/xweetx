@@ -16,7 +16,9 @@
    libertas/libertas_tf on 6.18, so the driver has users. You send it; agents never post to the list. Claude drafts it
    on request; the WP-HW2 results follow in a second mail.
 
-Decided on 2026-11-07 (SPEC sections 3, 9, 10, 11): Sugar 0.96.3 as XWEETX v1; XWEETX/Desktop sessions
+**Superseded 2026-12-06 (SPEC sections 1 and 8): modern Sugar (0.122+, Python 3 / GTK3, no OpenGL) is XWEETX's
+target; 0.96.3 is frozen as the yardstick and fallback; the native EFL shell is parked.** Decided on 2026-11-07
+(SPEC sections 3, 9, 10, 11): Sugar 0.96.3 as XWEETX v1 (superseded above); XWEETX/Desktop sessions
 switched in use ("Switch to XWEETX"); **v0.1 = proof of concept, no app sharing** (collaboration in v0.2/0.3,
 required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secure** (SSH) and **open**
 (direct TCP, **"xoom mode!"**) modes, chosen per bookmark; default secure, CoderBot preset defaults to xoom mode.
@@ -24,6 +26,14 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The docs follow the new direction (2026-12-07):** README, SPEC (sections 1, 3, 8, 9, 10, 12), BUILDING,
+  CONTRIBUTING and the docs index now say: one build for every XO with the XO-1 as the design target, then Sugar
+  compatibility, then performance; modern Sugar first, classic frozen, the EFL shell parked; no OpenGL anywhere. No
+  public announcement until the modern track is further along.
+- **Modern track, first results (2026-12-06/07):** GTK 3.24 runs without OpenGL (`gl-none`, `GDK_GL=disable`); the
+  Python 3 / PyGObject-with-cairo / GTK3 stack cross-builds for the XO-1 on smarty (after the GnuTLS SSE fix and
+  patch 0002's pycairo half). Both Sugars share .152's one USB drive as two trees (`XO_SUGAR_TREE`). The other
+  XO-1s are locked; OLPC's unlock firmware is behind a wiki password (the owner is asking OLPC's admins).
 - **Sugar on the XO-1's own screen (2026-12-06, owner's photo):** the physical panel shows Sugar's first-run colour
   page (`reports/sugar-first-run-xo1-photo-2026-12-06.jpg`). This settles Hermes's open question about panel
   scan-out: X on fbdev reaches the panel through the DCON. The photo is now the README picture.

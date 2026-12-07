@@ -11,14 +11,16 @@ Build a card ([`docs/BUILDING.md`](docs/BUILDING.md)), boot it, and open an issu
 - what the screen showed, ideally a photo; anything on the serial console if you have one;
 - once it's up: `uname -a`, `dmesg`, `lsusb`, and which USB network adapter you used.
 
-Failures are as valuable as successes. Please don't flash firmware or write the XO's internal storage for this
-project: the card never needs it, and we won't ask.
+Failures are as valuable as successes. Please don't write the XO's internal storage or flash firmware for this
+project: the card never needs it. The one exception is an XO that is locked (no developer key): booting any
+unsigned system needs OLPC's own persistent developer key firmware, which is your decision (`docs/BUILDING.md`).
 
 ## 2. Bring knowledge we don't have
 
 - **Sugar 0.96-era activities:** which versions ran on 0.96, where their bundles live, what they depend on.
 - **Geode LX, the DCON and OLPC Open Firmware** on the XO-1; **Marvell MMP3** and the EC on the XO-4.
-- **EFL/Enlightenment**, for the native, compiled Sugar (`docs/SPEC.md` section 8).
+- **Modern Sugar (Python 3 / GTK3)** on small machines: what makes it slow or heavy, and what can be trimmed
+  without losing compatibility (`docs/SPEC.md` sections 1 and 8).
 - **Teaching:** what kids and teachers actually need from these machines today.
 
 ## 3. Code

@@ -605,12 +605,12 @@ proven, add `panic=10 panic_on_oops=1` to the XO-4 trial path too. The guard app
   is required, not optional: without it GTK 3 loads OpenGL at start (20 mappings, 92 MB RSS against 40 MB).
 * Do: Sugar 0.122+ and sugar-toolkit-gtk3 with their stack (Python 3, PyGObject, gobject-introspection, GTK 3.24,
   libwnck3, GStreamer, libnm, Telepathy with introspection), built under section 1's rules: no OpenGL (an OpenGL
-  stand-in for the build, `GDK_GL=disable`), a lean XO-1 theme, metacity, no WebKit. Run it from a second USB drive
-  with `xo-sugar-chroot`, beside 0.96.
+  stand-in for the build, `GDK_GL=disable`), a lean XO-1 theme, metacity, no WebKit. Run it from the modern tree on
+  the USB drive (`XO_SUGAR_TREE=modern xo-sugar-chroot`), beside 0.96.
 * Accept: home view on the XO-1 with Telepathy; no OpenGL library mapped in any Sugar process; the M2a protocol on
   `fbdev` and `geode`; three modern activities launch (launch times recorded).
 
-### WP-14: XWEETX prototype (gated: starts after M6; **deprecated** 2026-12-06 while the modern Sugar track is tried)
+### WP-14: native EFL shell prototype (**parked** 2026-12-06: returns only if modern Sugar fails M2b and trimming doesn't fix it; SPEC section 8)
 * Do: build Enlightenment 0.25 + EFL 1.28 with plain Lua (not LuaJIT) for both XOs.
   Then make a minimal XWEETX profile: home view ring of activity icons, frame,
   Journal list from the real datastore, and launching a legacy activity through the WP-12 interface.
