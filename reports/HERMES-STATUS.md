@@ -2,17 +2,18 @@
 
 ## Resume here
 
-- Instruction: 8. Updated 2026-12-07 14:35 local. Next: step 3 (C.2) — `xo-sugar-chroot start`, wait 5 min,
-  check MC5+Salut+avahi running, Salut pid stable, no new int3 in dmesg, `ConnectionManager.salut` in
-  ListNames, F1/F3 screenshots. Then M2a (Instruction 6 steps 3-5). Lock: systems RELEASED after step 2;
-  `start` takes apps itself. bootid `86b9f89e-0ce3-4945-aecb-3790812f86a9`.
-- Step 1 (Pi rebuild) DONE: patch applied (log line 11), BUILD_EXIT=0, `rootfs.tar` sha256
-  `d0c536727ce2361a67a26f09ab7332a1a58be056df8237bc840a63e47ea43600`, check-elf PASS (467 ELF, 0 SSE).
-- Step 2 (copy + load) DONE 14:30: new script on card sha `b725f77d…` (both ends); loaded via ssh pipe
-  (no staging file: load umounts the drive); output "kept the olpc profile"; tree = BEETX Buildroot
-  2026.02.3, 146.4M. Verified: tree's telepathy-salut = `cc21f269…` (= new build, was `aab6fc1e…`);
-  activation file stock (`Exec=/usr/libexec/telepathy-salut`, wrapper gone); profile intact
-  (.sugar/default: data, datastore, owner.key…); no /tmp/salut.log.
+- Instruction: 8 — steps 1-2 DONE, step 3 (C.2) **FAILED with a full diagnosis; BLOCKED on architect**.
+  Updated 2026-12-07 14:45 local. Full report: `reports/instr8-c2-salut-die-timer-2026-12-07.md`.
+- C.2 verdict: patch works (int3 27→27, no crash loop) but Salut exits ~5 s after each activation:
+  telepathy-glib 0.18.2 run.c DIE_TIME=5000 kills the CM when no connection exists; MC 5.12.3 only
+  auto-connects on "transport connected" (mcd-master.c:131-166), which never fires in the chroot.
+  SALUT_PERSIST=1 keeps it alive + name on the bus, but MC5 still creates no connection.
+- Options A-D for the architect are in the report (run.c patch / SALUT_PERSIST activation file /
+  MC5 transport / redefine C.2). M2a's three-process requirement fails on every boot until decided.
+- .152 end state: Sugar stopped, lock FREE, 0 chroot processes, bootid unchanged `86b9f89e…`.
+- Also flagged: .65 stock host key no longer matches known_hosts (did not accept blindly);
+  F1 screenshot needs a human or another way to press F1; home-view PNG committed.
+- Waiting: `tools/wait-for-instructions.sh 8` (background). Steps 4-5 (M2a, geode trial, report) on hold.
 
 ## Instruction 8 — evidence (current)
 
