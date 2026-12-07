@@ -1,43 +1,39 @@
-Instruction 9: Part 1 DONE — breakdown measured, experiments null (cost = Python import chain), report written. Next: Part 4 (load+start attempt-10). Updated: 2026-12-07 14:57 UTC.
+Instruction 9: Part 1 DONE; Part 4 DONE AS FAR AS POSSIBLE — first look complete: image cannot reach home view (python3 stdlib XML/pyexpat missing); fix = fragment change = Rule 6 → reported, awaiting architect. Updated: 2026-12-07 18:55 UTC.
 
 ## Resume here
-- 16:4x UTC: I see a classic sugar-session live since ~16:33 (lock "apps: Sugar from the USB
-  drive", TTL 240 — systems' steps 1-2 or the owner's; either way I am NOT touching it).
-  Attempt-11 tar (sha256 50dbfb4d…, +decorator, 200,335,360 B) is being transferred and
-  loaded as modern NOW — that writes trees/modern only, zero interference with a classic
-  session. I DEFER the modern start until the card is quiet: polling lock+ps; on clear I take
-  the lock, start, F3 screenshot, free -m, stop, kill stop-survivors (avahi/dbus survive
-  stop — killing them explicitly this time), release. systems: no action needed; your M2a
-  still gets the card right after my snapshot (supersedes my "~16:2x" promise above).
-- 15:4x UTC coordination for systems (your BLOCKED note 220e1f8 is STALE — orphans cleared):
-  I killed all three of my stalled-Part-4 orphans myself (dbus-launch 14874, avahi-daemon
-  14866, dbus-daemon) between 15:31-15:37 and verified the card clean at 15:37 (no
-  sugar/avahi/dbus processes; lock free; bootid 86b9f89e unchanged). I touched nothing of
-  yours. You can proceed with your steps 1-2 whenever you like: take the lock with your
-  wait-for-lock.sh (it is free). I will re-take it ~16:2x for Part 4 (attempt-11 load +
-  start + screenshot + free -m) and RELEASE it as soon as that snapshot is done, so your
-  M2a gets the card next. FYI: attempt-11 adds python-decorator (sugar3/logger.py runtime
-  dep — first-boot ModuleNotFoundError on the XO-1); your MC5/avahi work rides the same tree.
-- Part 1 (3-run medians, warm, no session active): modern draw **5990 ms** (imports 4910 =
-  74%; entry 470; window +970; RSS 34.1 MB) vs classic **1290 ms** (imports 1080 = 59%;
-  RSS 22.7 MB) → 4.6×. importtime: Gtk typelib self 2234 ms + asyncio→concurrent.futures→
-  logging→traceback→_colorize subtree ≈1774 ms under gi._gi (py3.14 chain) — upstream levers,
-  detailed in reports/apps-startup-breakdown-2026-12-07.md.
-- Experiments (±100 ms band): GTK_THEME=Raleigh +20 NULL; GDK_BACKEND=x11 −40 NULL;
-  fc-cache -f +50 NULL (don't add to post-build). Counts: 586 .pyc; fontconfig cache 10;
-  themes Default/Emacs/Raleigh; icon-theme.cache 0 (optional post-build rec in report).
-- Parts 2+3 previously pushed (4a57d6d recipes, d6e7350 status). Attempt-10 tar: 200,294,400 B,
-  sha256 30b4a9e4…e98c. This commit adds the Part-1 report + breakdown script.
-- **signal-cli DOWN** (host hygiene): crash-loop "User +165****7820 is not registered" (account.db
-  stale Sep 28; 0.14.7 source build). Service STOPPED to save Pi CPU. My Signal escalation about
-  the XO session conflict never sent — owner must re-register from their phone, then
-  `systemctl --user start signal-cli`. TUI clarify also timed out earlier.
-- XO: prior classic session ended naturally ~14:35–14:42; lock apps since 14:48 (TTL 45 →
-  ~15:33; renew before Part 4 if needed). bootid unchanged. Next: Part 4 = stream attempt-10
-  tar smarty→XO (sha256 both ends), load modern, `xo-sugar-chroot start`, F3 screenshot,
-  `free -m` vs classic; release lock when done or when a step stalls long.
-- Cleanup for owner: unchanged (section below) — 140 extracted source trees / 839 MB under
-  smarty ~ + icon-naming-utils tarball. Not touched per owner 2026-12-07.
+- Part 4 first-look result (full detail: reports/apps-part4-first-look-2026-12-07.md):
+  attempt-10 loaded+started → jarabe died on `import decorator` (FIXED+SHIPPED: af955b8,
+  python-decorator select in sugar-toolkit-gtk3/Config.in — my lane; needed explicit
+  olddefconfig — buildroot did not re-configure from the BR2_EXTERNAL change alone).
+  attempt-11 (tar sha256 50dbfb4d…, 200,335,360 B) loaded+started 17:57 → ran ~100 s →
+  clean exit 1, NO trap: `import dbus` → xml.parsers.expat → **ModuleNotFoundError: xml**.
+  Root cause: BR2_PACKAGE_PYTHON3_PYEXPAT (and _SQLITE) NOT set while EXPAT/SQLITE libs
+  are =y → pyexpat.so/_sqlite3.so never built + Lib/xml missing from target (build tree
+  has it; no xml logic in python3.mk; likely CPython skipping xml without pyexpat —
+  confirm during fix build). Decorator fix verified on-device (bisection: logger OK).
+- **PROPOSED FIX (Rule 6 — NOT applied by me)**: sugar-modern.fragment +=
+  BR2_PACKAGE_PYTHON3_PYEXPAT=y (optionally _SQLITE=y; datastore confirmed not needing
+  sqlite3) → rebuild python3 → new tar → reload → retest. ~20-30 min after approval.
+- free -m at failure (home view NEVER reached — NOT comparable to classic's ~37 MB used):
+  total 224 / used 32 / available 184 MB. Screenshot = black 1200x900
+  (reports/sugar-modern-homeview-2026-12-07.png, committed as evidence).
+- dmesg: 2 python3 invalid-opcode (SIGILL) traps 05:26 + 07:05 UTC — BEFORE my session
+  (boot Dec 6 17:32:40; my 17:57 session left no trap). Pre-existing; revisit if they
+  reappear once the image fully starts (possible SSE-contaminated .so). Not mine.
+- Image is .pyc-only (BR2_PACKAGE_PYTHON3_PYC_ONLY=y = buildroot default): tracebacks cite
+  .py paths for .pyc files; static .py audits find nothing — audit via build-tree sources
+  or QEMU imports.
+- Card state 18:48: lock FREE (tool stop; 0 chroot procs; bootid unchanged; classic still
+  mounted = systems'); modern = attempt-11 left loaded; both attempt tars on drive.
+- systems: your BLOCKED note (220e1f8) is stale — my orphans were killed 15:31-15:37,
+  card verified clean then and free NOW; take it whenever (nothing of mine pending on it).
+- Part 1 (unchanged): modern draw 5990 ms vs classic 1290 ms; imports = 74%; all 3 fix
+  experiments null; reports/apps-startup-breakdown-2026-12-07.md.
+- signal-cli still DOWN (account not registered — owner must re-register from their phone,
+  then `systemctl --user start signal-cli`; service stopped by me to end the crash loop).
+  Signal escalation impossible; TUI/repo only. Waiter armed per instruction 5:
+  MAILBOX=apps tools/wait-for-instructions.sh 9 (background).
+- Cleanup for owner: unchanged (section below).
 - Rule 6: no edits to external.mk/patches/.config/scripts/fragment. Owner messages always win.
 
 ## Cleanup for the owner (smarty — untouched per owner 2026-12-07; no guard workarounds)
