@@ -3,7 +3,7 @@
 # xo-sugar-chroot -- run a newer OLPC Modern userspace (e.g. a Sugar build) from a USB drive, in a chroot, on
 # the XO's own kernel and X server. The card stays as it is: nothing is installed on it.
 #
-#   xo-sugar-chroot prepare DEV --yes-erase-DEV   format DEV (a whole USB drive, e.g. /dev/sda) as ext4, label XOSUGAR
+#   xo-sugar-chroot prepare DEV --yes-erase-DEV   format DEV (a whole USB drive, e.g. /dev/sda) as ext4, label $XO_SUGAR_LABEL
 #   xo-sugar-chroot load            < rootfs.tar  empty the drive and unpack a Buildroot rootfs.tar from stdin
 #   xo-sugar-chroot mount | umount               the drive on /mnt/xosugar plus the binds the chroot needs
 #   xo-sugar-chroot start [DISPLAY]               start Sugar as user olpc in the chroot (default display :0)
@@ -14,9 +14,14 @@
 # Takes the XO lock as "apps" while Sugar runs (xo-lock), so kernel trials (tools/kernel-ab.sh) wait.
 # The chroot shares the card's kernel, /dev, /proc, /sys, the system D-Bus and the X server; it has its own
 # session D-Bus, GConf defaults and user files. Logs: /mnt/xosugar/tmp/xo-sugar.log.
+#
+# Two drives can be plugged in at once (classic and modern Sugar): XO_SUGAR_LABEL picks the drive and, unless
+# XO_SUGAR_MNT says otherwise, its mount point, e.g. XO_SUGAR_LABEL=XOMODERN mounts on /mnt/xomodern. Only one
+# Sugar runs at a time: they share the X server and the lock.
 set -eu
-M=${XO_SUGAR_MNT:-/mnt/xosugar}
-LABEL=XOSUGAR
+LABEL=${XO_SUGAR_LABEL:-XOSUGAR}
+case "$LABEL" in *[!A-Z0-9]*|'') echo "xo-sugar-chroot: XO_SUGAR_LABEL must be A-Z/0-9 only" >&2; exit 1 ;; esac
+M=${XO_SUGAR_MNT:-/mnt/$(echo "$LABEL" | tr A-Z a-z)}
 say() { echo "xo-sugar-chroot: $*"; }
 die() { echo "xo-sugar-chroot: $*" >&2; exit 1; }
 mounted() { grep -q " $1 " /proc/mounts; }

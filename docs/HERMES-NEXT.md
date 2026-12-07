@@ -16,34 +16,16 @@ Instruction 5 for reference; the "Answers on C.2" section has the details.
    doesn't count. Raw output to `reports/baseline-raw/ours-<n>/`.
 4. **D**: stage `geode_drv.so.new` and run the geode trial (Instruction 4 step 5), lock `systems`, restore on failure.
 5. **E**: the report, as Instruction 5 E says (plus `ohmd` in stock's per-process table as a known difference).
-6. **F (changed again 2026-12-07 ~00:45 UTC, owner): xo1-apps is .118, the control is .65.** The owner moved the
-   card into **192.168.3.118** (the stock 8.2 unit: while it runs 8.2, `Host xo1-82` reaches it). **192.168.3.65**
-   is the control (xo1-132, stock 13.2.11, locked; no SSH to it until the owner sets that up; ping only). .118's
-   recon from yesterday (`recon/2026-12-06/xo-recon2-*`) says it is **locked** as well: mfg-data `wp`, no
-   `/security/develop.sig`, firmware Q2E45. It can't boot the card until the owner installs OLPC's persistent
-   developer key firmware (the owner's decision and the owner's hands; agents never touch firmware). Do this, between your other steps:
-   - **F.a, read-only, now.** Every command behind the 8.2 identity check:
-     `ssh xo1-82 'test "$(uname -m)" = i586 && grep -q "8\.2" /etc/olpc-release && ! grep -q BEETX /etc/os-release 2>/dev/null && { D=/ofw; [ -d $D ] || D=/proc/device-tree; ls -la /security/; ls $D/mfg-data | tr "\n" " "; echo; tr -d "\0" < $D/openprom/model; echo; tr -d "\0" < $D/options/boot-device; echo; cat /proc/partitions; }'`
-     Report: `develop.sig` yes/no, `wp`/`ww`, firmware, boot-device, and whether `mmcblk0` and its partitions show
-     with the card's size.
-   - **F.b, read-only: is the card written?** Same check, then `mkdir -p /dev/shm/card && mount -o ro /dev/mmcblk0p1 /dev/shm/card`,
-     list it, and check the boot files against `BOOTFILES.sha256` (copy it to `/dev/shm` with `ssh ... 'cat > ...'`;
-     adjust paths to the mount point; `sha256sum -c`). `umount` after. Never touch `mtd*` or any mount of NAND. If
-     the card is blank or doesn't match: stop, report; the owner puts it back in the Pi's reader for F.1-F.2.
-   - **F.c, keys on the card** (only if F.b passed: it is our card, in the slot the owner named). Same check, plus
-     `test -f /dev/shm/card/boot/olpc.fth` after a read-write mount of `mmcblk0p1` only; write `sshkeys.pub` (root of
-     partition 1, 8.3 name, as `S49sshkeys` reads it) with your public key, the Pi's and the apps agent's
-     (`~/.ssh/*.pub` of the apps tab, if it has one; public keys only); `sync; umount`. Report its line count.
-   - **F.d, stop for the owner.** The owner decides on and installs the persistent developer key firmware (`docs/BUILDING.md`).
-     Nothing from you here.
-   - **F.e, after the unlock.** The firmware's `boot-device` already lists `sd:\boot\olpc.fth` before `nand:`, so with
-     no USB drive holding `\boot\olpc.fth` (take the firmware-update drive out) it should boot the card by itself.
-     Then F.4 to F.7 as written below (address, read-only checks, per-unit ids for **both** BEETX XO-1s, its USB drive
-     identified, not prepared). On the Pi, add `Host xo1-apps` (HostName 192.168.3.118, User root, your key) with
-     `HostKeyAlias xo1-apps`, and give `Host xo1-82` `HostKeyAlias xo1-82`: same address, two host keys, kept apart.
-     Until the ids are in rule 8, writes on xo1-apps start with
-     `test "$(uname -m)" = i586 && test -x /usr/sbin/xo-kernel && ip -4 -o addr | grep -q " 192\.168\.3\.118/" &&`;
-     writes on the 8.2 side keep the 8.2 check. Each refuses on the other.
+6. **F is paused (owner, 2026-12-07 ~01:45 UTC).** .118 is locked and OLPC's unlock firmware is behind a password
+   (the owner is asking OLPC's admins), so there is **one BEETX XO-1 today: .152, shared by both agents** with
+   `xo-lock` (WORKPACKAGES rule 10). .118 goes back to being the stock 8.2 control (`Host xo1-82`, read-only); don't
+   run F.a-F.c. What changes for you:
+   - In step 2, `git pull` first: the `xo-sugar-chroot` you copy to the card now takes `XO_SUGAR_LABEL` (default
+     `XOSUGAR`, so your classic drive works as before). That lets the apps agent's modern drive (`XOMODERN`, on
+     `/mnt/xomodern`) sit in a second USB port. Check both ends' sha256 as before.
+   - Hold the lock only while you need the XO (a run, a boot series, the geode trial), with a TTL that fits, and
+     release it between steps, so the apps agent gets its turns. Note each take and release in your status.
+   - The F.a-F.e text stays in git history (commit d2d9b85) for when an unlock comes through.
 
 Status after every step; when done, `tools/wait-for-instructions.sh 6`.
 

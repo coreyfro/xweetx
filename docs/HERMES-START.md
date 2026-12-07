@@ -123,9 +123,9 @@ MACHINES
   serves a model, so its rules are strict). Instruction 6 builds only one small package, on the Pi.
 - xo1-sys = 192.168.3.152: YOUR XO-1 (BEETX card, Sugar from a USB drive in a chroot via xo-sugar-chroot, stock
   OLPC OS 11.3 on its internal NAND, never written). Every headline measurement runs here.
-- xo1-apps = 192.168.3.118: the apps agent's XO-1, card in its slot (owner 2026-12-07); stock OLPC OS 8.2 inside,
-  reached as Host xo1-82 while it runs 8.2. Locked: it boots the card only after the owner's firmware unlock
-  (Instruction 6 step 6).
+- Today xo1-sys is the only BEETX XO-1 and the apps agent shares it under xo-lock, from its own USB drive
+  (XOMODERN). Take the lock only while you need the XO, and release it between steps.
+- xo1-82 = 192.168.3.118 (Host xo1-82): stock OLPC OS 8.2, a control, read-only. Locked (no developer key).
 - xo1-132 = 192.168.3.65: stock OLPC OS 13.2.11, locked, the control. Testing only; no SSH set up yet.
 - XO-4s: leave alone.
 
