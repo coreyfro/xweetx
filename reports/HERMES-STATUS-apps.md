@@ -1,21 +1,26 @@
-Instruction 9: Parts 2+3 done & pushed (4a57d6d); Part 1 paused — a classic sugar-session is live on .152; owner asked how to proceed. Updated: 2026-12-07 14:30 UTC.
+Instruction 9: Part 1 DONE — breakdown measured, experiments null (cost = Python import chain), report written. Next: Part 4 (load+start attempt-10). Updated: 2026-12-07 14:57 UTC.
 
 ## Resume here
-- Pushed 4a57d6d (rebased onto systems' ea06fe1; 46 files; trailer "Co-Authored-By: Hermes
-  (apps lane)"). Attempt 10: rootfs.tar 200,294,400 B sha256 30b4a9e4…e98c; check-elf 569
-  ELFs / 0 SSE PASS; P6 scan 0 endbr32/nopl/nopw (98,098 plain-nop control); MC 5.12.3 +
-  Salut 0.8.1 build against tp-glib 0.24.2 ✓ (no stop needed).
-- Part 3 (tools/qemu-import-probe.sh; qemu-i386 -cpu pentium2 -L target): sugar3 ✓ jarabe ✓
-  TelepathyGLib-0.12 ✓ Wnck-3.0 ✓ Gst-1.0 ✓. `sugar --help` under qemu-user = path artifact
-  (wrapper tests absolute /usr/share/sugar/data/sugar-72.gtkrc against the HOST root); both
-  gtkrc files ARE in the image; the real check is Part 4 on the XO.
-- Part 1 blocked: classic sugar-session running since ~14:21 (8 procs; the chroot tool took
-  the lock as "apps", expires ~18:00, reason "Sugar from the USB drive"). Trees verified:
-  modern = faithful attempt-9 (151.3M, hello-window/probe-gtk in /tmp); classic = systems'
-  reload (salut cc21f269 patched, tool b725f77d). Owner asked: wait vs stop-it-and-proceed.
-  Breakdown script ready: reports/baseline-raw/hello-window-breakdown.py (5 marks, py2/py3).
-  Watcher proc_49429928089c armed for lock-free. Then: Part 1 runs → startup report;
-  Part 4 load attempt-10 + start + F3 + free -m; release lock between steps (owner #2).
+- Part 1 (3-run medians, warm, no session active): modern draw **5990 ms** (imports 4910 =
+  74%; entry 470; window +970; RSS 34.1 MB) vs classic **1290 ms** (imports 1080 = 59%;
+  RSS 22.7 MB) → 4.6×. importtime: Gtk typelib self 2234 ms + asyncio→concurrent.futures→
+  logging→traceback→_colorize subtree ≈1774 ms under gi._gi (py3.14 chain) — upstream levers,
+  detailed in reports/apps-startup-breakdown-2026-12-07.md.
+- Experiments (±100 ms band): GTK_THEME=Raleigh +20 NULL; GDK_BACKEND=x11 −40 NULL;
+  fc-cache -f +50 NULL (don't add to post-build). Counts: 586 .pyc; fontconfig cache 10;
+  themes Default/Emacs/Raleigh; icon-theme.cache 0 (optional post-build rec in report).
+- Parts 2+3 previously pushed (4a57d6d recipes, d6e7350 status). Attempt-10 tar: 200,294,400 B,
+  sha256 30b4a9e4…e98c. This commit adds the Part-1 report + breakdown script.
+- **signal-cli DOWN** (host hygiene): crash-loop "User +165****7820 is not registered" (account.db
+  stale Sep 28; 0.14.7 source build). Service STOPPED to save Pi CPU. My Signal escalation about
+  the XO session conflict never sent — owner must re-register from their phone, then
+  `systemctl --user start signal-cli`. TUI clarify also timed out earlier.
+- XO: prior classic session ended naturally ~14:35–14:42; lock apps since 14:48 (TTL 45 →
+  ~15:33; renew before Part 4 if needed). bootid unchanged. Next: Part 4 = stream attempt-10
+  tar smarty→XO (sha256 both ends), load modern, `xo-sugar-chroot start`, F3 screenshot,
+  `free -m` vs classic; release lock when done or when a step stalls long.
+- Cleanup for owner: unchanged (section below) — 140 extracted source trees / 839 MB under
+  smarty ~ + icon-naming-utils tarball. Not touched per owner 2026-12-07.
 - Rule 6: no edits to external.mk/patches/.config/scripts/fragment. Owner messages always win.
 
 ## Cleanup for the owner (smarty — untouched per owner 2026-12-07; no guard workarounds)
