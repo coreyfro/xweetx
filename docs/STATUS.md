@@ -27,7 +27,7 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 
 ## Done while you were away
 - **Sugar's Neighborhood path works on BEETX (2026-12-07, Hermes systems on .152):** MC5 connects Sugar's account
-  through Salut and Avahi (C.2). Four causes on the way, each fixed in our tree or on the card: Salut made every
+  through Salut and Avahi (C.2). Three causes on the way, each fixed in our tree or on the card: Salut made every
   GLib critical fatal (patch), the account looked fine but Salut couldn't reach Avahi, because the card had no `olpc`
   user, and its `/etc/passwd` was mode 600, so the system bus (running as `dbus`) dropped every non-root client.
   `xo-sugar-chroot start` now repairs both on older cards; current images already create `olpc`.
