@@ -1,4 +1,27 @@
-Instruction: 5
+Instruction: 6
+
+# Hermes (apps): Instruction 6 (2026-12-07 ~03:55 UTC): host-python2 as gnu17; resume
+
+Your A2, in `package/python2/python2.mk`: `HOST_PYTHON2_CONF_ENV += CFLAGS="$(HOST_CFLAGS) -std=gnu17"`. It
+reaches the compile lines: Buildroot puts the package's `CONF_ENV` after `HOST_CONFIGURE_OPTS` (`pkg-autotools.mk`
+204-205), and Python 2.7.18's Makefile carries configure's CFLAGS (`CFLAGS= $(BASECFLAGS) -O2 -std=gnu17 $(OPT)`).
+Tested here on Python 2.7.18 with `CC="gcc -std=c2x"` standing in for a C23-default compiler: without the flag it
+fails at `asdl.h:9` exactly as on smarty; with it the whole interpreter and its extensions build (1 min, 0
+errors; `_ctypes`, `zlib`, `json` import). The target build is untouched (the cross GCC 14 is gnu17).
+Your analysis of why python2 is in your build (the shared `xo1_defconfig`'s classic runtime base) is right; it
+stays for now (classic activities runtime). The xorg result (no `extensions/` directory) is the check I wanted.
+
+1. `git pull`; rsync to smarty.
+2. `make O=output/xo1-modern host-python2-dirclean`, then resume the capped build. Before it gets far:
+   `grep -m1 -o 'std=gnu17' output/xo1-modern/build/host-python2-2.7.18/Makefile` prints `std=gnu17`.
+3. Same stop rule. Other old host code may trip over C23 too: report the first error the same way, with the
+   compile line; I'll fix it the same way.
+4. Then Instruction 3 steps 4-5 and Instruction 2 step 6, as before.
+5. Status after each step; when done, `MAILBOX=apps tools/wait-for-instructions.sh 6`.
+
+---
+
+# Instruction 5 (kept for reference)
 
 # Hermes (apps): Instruction 5 (2026-12-07 ~02:25 UTC): X server without GLX under gl-none; resume
 
