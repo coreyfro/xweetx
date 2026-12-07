@@ -1,17 +1,22 @@
-Instruction: 7 — DONE. Waiter armed for Instruction 8. Updated: 2026-12-07 05:42 UTC.
+Instruction: 8 — WORKING (step 1: rebuild). Updated: 2026-12-07 06:58 UTC.
 
 ## Resume here
-- Repo HEAD `c705aff` (pushed). Evidence: reports/apps-hello-window-xo1-2026-12-07.md
-  (classic numbers, M1/M2 evidence, probe table, session log) + reports/apps-modern-probe-2026-12-07.md
-  (build history/checks) + reports/status-archive/apps-2026-12-07.md (this file's older detail).
-- Build: attempt 8 GREEN (all 4 checks; rootfs.tar 146,872,320 B, sha256 667293dd…e227e).
-  Pi `output/` deleted. smarty builds: capped scope, BR2_JLEVEL=4, never sudo.
-- XO .152: lock FREE; bootid 86b9f89e-… unchanged; trees = classic (untouched) + modern
-  (loaded; +21 DejaVu fonts = M1 workaround, revert: rm -rf trees/modern/usr/share/fonts/truetype).
-- Classic hello-window 5/5: medians first_draw_ms=1270, rss_kb=22532, gl_maps=0.
-- Modern 0/5 — BLOCKED: M1 image ships zero fonts (build gap; needs font package — architect);
-  M2 with fonts: SIGILL in GTK3/GDK/XCB draw path (dmesg ip in anonymous page; probes cairo PASS,
-  pango+harfbuzz PASS, minimal GTK3 window FAIL; reproducer trees/modern/tmp/probe-gtk.py;
-  check-elf coverage 461/461 verified → not SSE-in-ELF). M2 debugging = architect's call.
-- Rule 6: no edits to external.mk/patches/.config/scripts — file options for the architect.
-- Owner messages always win. Credentials never recorded.
+- Instruction 8 received: architect fixed M1 (BR2_PACKAGE_DEJAVU in sugar-modern.fragment) and
+  identified M2 = libffi 3.4.8 endbr32 in closure trampolines (patch 0002, NOPs unless CET).
+  Matches my evidence: fault ip page offset 0x038 = 3rd 28-byte closure slot; anonymous page ✓.
+- Step 1 RUNNING: attempt 9 on smarty (tmux apps-modern, started 06:54:23 UTC; capped scope,
+  JLEVEL=4). .config: DEJAVU=y + all 5 faces verified; BR2_GLOBAL_PATCH_DIR=patches/global ✓;
+  libffi-dirclean done; log ~/Build/Apps/build-logs/apps-modern-probe-2026-12-07-attempt9.log;
+  attempt-8 log archived as …-attempt8-success.log. Watcher proc_8df9c921e1c6 armed.
+  (Note: first launch self-killed by a pkill pattern that matched its own ssh shell; relaunched
+  clean — no build state affected.)
+- Next: step-1 checks (Applying-0002 log line; objdump endbr32 count = 0 + 0xfb1e0ff3 count or
+  explanation; dejavu font count > 0; check-elf strict; new rootfs.tar sha256) → step-2 P6-only
+  byte scan (script staged smarty:/tmp/p6-scan.sh: endbr32/nopl/nopw per ELF, nonzero only) →
+  step-3 XO session (lock+identity+bootid; ctypes closure proof on OLD tree expecting SIGILL;
+  reload new tar with sha256 both ends; ctypes must print 7; re-copy probe-gtk.py +
+  hello-window.py — reload empties the tree; 5 modern runs) → step-4 report section →
+  if green: WP-18 step 2 (Sugar 0.12x + toolkit-gtk3 + datastore + artwork recipes, QEMU first).
+- Standing facts: attempt 8 tar 146,872,320 B sha256 667293dd…e227e; classic medians 1270 ms /
+  22532 KB / gl_maps 0; XO lock FREE, bootid 86b9f89e-…; trees classic+modern on drive.
+- Rule 6: no edits to external.mk/patches/.config/scripts. Owner messages always win.
