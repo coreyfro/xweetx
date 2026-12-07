@@ -1,0 +1,16 @@
+config BR2_PACKAGE_SUGAR3_ARTWORK
+	bool "sugar3-artwork (GTK 3 theme for Sugar)"
+	depends on !BR2_PACKAGE_SUGAR_ARTWORK
+	select BR2_PACKAGE_LIBGTK3
+	select BR2_PACKAGE_LIBRSVG_LEGACY
+	help
+	  Sugar's default GTK 3 theme and SVG engine, from the v0.122
+	  GitHub tag archive. Built GTK 3 only (--without-gtk2; the tarball
+	  defaults to building the GTK 2 engine too, which the lean modern
+	  track does not want). Parallel to the classic BR2_PACKAGE_SUGAR_ARTWORK,
+	  which stays untouched.
+
+	  Uses librsvg-legacy (C, 2.40) rather than buildroot's librsvg
+	  (Rust, 2.50); the two guard each other.
+
+	  https://github.com/sugarlabs/sugar-artwork

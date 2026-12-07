@@ -1,0 +1,14 @@
+config BR2_PACKAGE_SUGAR3
+	bool "sugar3 (Sugar shell, GTK 3 / Python 3)"
+	depends on !BR2_PACKAGE_SUGAR
+	select BR2_PACKAGE_PYTHON3
+	select BR2_PACKAGE_PYTHON_GOBJECT
+	select BR2_PACKAGE_LIBGTK3
+	help
+	  Sugar desktop shell (jarabe) for GTK 3 and Python 3, from the
+	  v0.122 GitHub tag archive. Parallel to the classic BR2_PACKAGE_SUGAR
+	  (0.96, GTK 2 / Python 2), whose recipes stay untouched; both trees
+	  install /usr/bin/sugar and /usr/share/sugar, so the two are
+	  mutually exclusive (WP-18 decision (b)).
+
+	  https://github.com/sugarlabs/sugar

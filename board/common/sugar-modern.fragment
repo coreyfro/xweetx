@@ -14,3 +14,36 @@ BR2_TARGET_ROOTFS_TAR=y
 # Fonts: GTK 3 needs at least one outline font, or label sizes degenerate and the window never maps (M1).
 # DejaVu, as on the stock OS (its five faces default on).
 BR2_PACKAGE_DEJAVU=y
+# --- WP-18 step 2 (Instruction 9): Sugar 0.122 modern track ---
+# The four core packages (decision (b)): parallel to the classic recipes,
+# each depends on its classic counterpart being off; the classic side stays
+# untouched.
+BR2_PACKAGE_SUGAR3=y
+BR2_PACKAGE_SUGAR_TOOLKIT_GTK3=y
+BR2_PACKAGE_SUGAR3_DATASTORE=y
+BR2_PACKAGE_SUGAR3_ARTWORK=y
+# Window manager and tasklist library (decision (d)). metacity is named
+# metacity-gtk3: buildroot keeps BR2_PACKAGE_METACITY only as a legacy shim.
+BR2_PACKAGE_LIBWNCK3=y
+BR2_PACKAGE_METACITY_GTK3=y
+# Telepathy stack for jarabe (decision (c)): tp-glib switches to 0.24.2 when
+# BR2_PACKAGE_SUGAR3 is on; MC/Salut must still build against it.
+BR2_PACKAGE_TELEPATHY_MISSION_CONTROL=y
+BR2_PACKAGE_TELEPATHY_SALUT=y
+# jarabe's 0.122 imports (checked): dbus (python3-dbus, recipe added --
+# buildroot no longer ships python-dbus), xapian (via sugar3-datastore),
+# cairo and gi (above). gwebsockets is not in buildroot -- flagged for the
+# QEMU step only if `import jarabe` needs it. libnm (NetworkManager gi
+# typelib) is also not in buildroot; noted for the architect.
+BR2_PACKAGE_PYTHON3_DBUS=y
+# GStreamer base only, for the QEMU `import Gst` check (decision (d)).
+BR2_PACKAGE_GSTREAMER1=y
+BR2_PACKAGE_GST1_PLUGINS_BASE=y
+BR2_PACKAGE_GST1_PLUGINS_BASE_PLUGIN_ALSA=y
+BR2_PACKAGE_GST1_PLUGINS_BASE_PLUGIN_OGG=y
+BR2_PACKAGE_GST1_PLUGINS_BASE_PLUGIN_VORBIS=y
+# --- (e) trims: classic-only packages. Each is "not set" unless something
+# still selects it; if one survives olddefconfig, report what selects it. ---
+# BR2_PACKAGE_PYTHON2 is not set
+# BR2_PACKAGE_LIBGTK2 is not set
+# BR2_PACKAGE_GCONF_LEGACY is not set

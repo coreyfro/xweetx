@@ -1,0 +1,11 @@
+--- a/python3/Makefile.in
++++ b/python3/Makefile.in
+@@ -1365,7 +1365,7 @@
+ 
+ install-data-local:
+ 	$(mkinstalldirs) '$(DESTDIR)$(docdir)/python3'
+-	cp -R -p `test -r docs/html || echo '$(srcdir)/'`docs/html '$(DESTDIR)$(docdir)/python3'
++	if test -d docs/html; then cp -R -p `test -r docs/html || echo '$(srcdir)/'`docs/html '$(DESTDIR)$(docdir)/python3'; fi
+ 
+ all-local: $(sphinxdocs)
+ 

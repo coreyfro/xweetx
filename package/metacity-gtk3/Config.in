@@ -1,0 +1,26 @@
+config BR2_PACKAGE_METACITY_GTK3
+	bool "metacity-gtk3 (GTK 3 window manager)"
+	depends on BR2_PACKAGE_LIBGTK3
+	depends on !BR2_PACKAGE_METACITY_LEGACY
+	# buildroot's dependency check (Makefile CHECK_ONE_DEPENDENCY) requires
+	# every target _DEPENDENCIES entry to be =y, so each is selected here.
+	select BR2_PACKAGE_GSETTINGS_DESKTOP_SCHEMAS
+	select BR2_PACKAGE_STARTUP_NOTIFICATION
+	select BR2_PACKAGE_XLIB_LIBXCOMPOSITE
+	select BR2_PACKAGE_XLIB_LIBXFIXES
+	select BR2_PACKAGE_XLIB_LIBXRENDER
+	select BR2_PACKAGE_XLIB_LIBXDAMAGE
+	select BR2_PACKAGE_XLIB_LIBXRES
+	select BR2_PACKAGE_XLIB_LIBXPRESENT
+	help
+	  Metacity 3.58: the GTK 3 window manager of the classic GNOME
+	  stack, no OpenGL. Window manager for the modern Sugar shell
+	  (WP-18 decision (d)). Named metacity-gtk3 because buildroot
+	  removed the old GTK2 metacity and keeps BR2_PACKAGE_METACITY
+	  only as a Config.in.legacy shim that selects BR2_LEGACY and
+	  aborts the build. The classic XO-1 build uses the separate
+	  metacity-legacy package; the two are mutually exclusive.
+	  Canberra event sounds and X session management are disabled
+	  for the embedded build.
+
+	  https://gitlab.gnome.org/GNOME/metacity

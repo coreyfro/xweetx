@@ -1,0 +1,26 @@
+--- a/python3/Makefile.in
++++ b/python3/Makefile.in
+@@ -1315,13 +1315,17 @@
+ # are once installed - in particular this will fail if the SWIG shadow wrapper
+ # doesn't cope with being xapian/__init__.py (currently it needs fixing
+ # up, which is done by fixup-swig-py3-wrapper).
+-xapian/__pycache__/__init__.@PYTHON3_CACHE_TAG@.pyc: xapian/__init__.py xapian/_xapian$(PYTHON3_EXT_SUFFIX)
+-	$(MACOS_SIP_HACK_ENV) PYTHONOPTIMIZE= $(PYTHON3) -c 'import os;os.chdir("xapian");import _xapian'
+-	$(MACOS_SIP_HACK_ENV) PYTHONOPTIMIZE= $(PYTHON3) -c 'import xapian'
++# BEETX/OLPC cross-build note (patch 0003): the import smoke tests are
++# replaced by compileall. $(PYTHON3) is the build host's interpreter and
++# can never import the target's 32-bit _xapian extension (ELFCLASS32 vs
++# the host's ELFCLASS64); compileall writes the same .pyc artifacts
++# without importing (bytecode is arch-independent, and the cpython-314
++# cache tag matches the target's).
++xapian/__pycache__/__init__.@PYTHON3_CACHE_TAG@.pyc: xapian/__init__.py
++	$(PYTHON3) -m compileall -q -o 0 xapian/__init__.py
+ 
+-xapian/__pycache__/__init__.@PYTHON3_CACHE_OPT1_EXT@: xapian/__init__.py xapian/_xapian$(PYTHON3_EXT_SUFFIX)
+-	$(MACOS_SIP_HACK_ENV) $(PYTHON3) -O -c 'import os;os.chdir("xapian");import _xapian'
+-	$(MACOS_SIP_HACK_ENV) $(PYTHON3) -O -c 'import xapian'
++xapian/__pycache__/__init__.@PYTHON3_CACHE_OPT1_EXT@: xapian/__init__.py
++	$(PYTHON3) -m compileall -q -o 1 xapian/__init__.py
+ 
+ xapian/_xapian$(PYTHON3_EXT_SUFFIX): _xapian.la
+ 	$(MKDIR_P) xapian

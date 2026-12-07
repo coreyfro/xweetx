@@ -1,0 +1,12 @@
+config BR2_PACKAGE_LIBWNCK3
+	bool "libwnck3 (window list library, GTK 3)"
+	depends on BR2_PACKAGE_LIBGTK3
+	select BR2_PACKAGE_GOBJECT_INTROSPECTION
+	help
+	  libwnck 43: the tasklist/window-list library for GTK 3, with
+	  its Wnck-3.0 GObject-introspection typelib. Part of the modern
+	  Sugar shell stack (WP-18 decision (d)). Not referenced by the
+	  Sugar 0.122 sources themselves; kept because the architect's
+	  recipe list requires it.
+
+	  https://wiki.gnome.org/Projects/libwnck

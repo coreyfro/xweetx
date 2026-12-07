@@ -1,0 +1,16 @@
+config BR2_PACKAGE_SUGAR3_DATASTORE
+	bool "sugar3-datastore (Sugar activity datastore)"
+	depends on !BR2_PACKAGE_SUGAR_DATASTORE
+	select BR2_PACKAGE_PYTHON3
+	select BR2_PACKAGE_PYTHON3_XAPIAN
+	# python3-xapian's own "depends on BR2_PACKAGE_XAPIAN" would gate the
+	# symbol off (datastore selects python3-xapian directly); select
+	# xapian-core here so the dependency chain is =y as buildroot checks.
+	select BR2_PACKAGE_XAPIAN
+	help
+	  Sugar datastore (carquinyol: activity metadata store with a
+	  Xapian index and a D-Bus service), Python 3, from the v0.122
+	  GitHub tag archive. Parallel to the classic BR2_PACKAGE_SUGAR_DATASTORE
+	  (Python 2 / python2-xapian), which stays untouched.
+
+	  https://github.com/sugarlabs/sugar-datastore

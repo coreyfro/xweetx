@@ -1,0 +1,3 @@
+# Locally computed (same tarball as python2-xapian)
+sha256  abf46acd62b9647157f36b636e1844e7e3bd9457e42312c40029ed63c602379c  xapian-bindings-1.4.30.tar.xz
+sha256  c38aee9e3c8c4d5d594ff548a1be05453023016d6286931f6512db215ec1fd42  COPYING
