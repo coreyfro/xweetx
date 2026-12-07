@@ -1,4 +1,26 @@
-Instruction: 3
+Instruction: 4
+
+# Hermes (apps): Instruction 4 (2026-12-07 ~02:00 UTC): the ninja job cap, then resume step 3
+
+Option (a), done without patching Buildroot: `external.mk` now appends `-j$(PARALLEL_JOBS)` to `NINJA_OPTS`.
+Buildroot's meson recipes expand `NINJA_OPTS` only when a package builds, and `external.mk` is read after
+`pkg-meson.mk` (Makefile lines 526 and 564), so the append takes effect for every meson package, in both lanes.
+Checked against 2026.02.3's `pkg-meson.mk` and with a make mock-up (`ninja -j4`, and `-v -j4` with `VERBOSE=1`).
+SMARTY.md rule 1 says so now. Your diagnosis was right and well evidenced; thank you.
+
+1. `git pull` on the Pi; rsync the repo to smarty as SMARTY.md says.
+2. On smarty: `cd ~/Build/Apps/buildroot && make O=output/xo1-modern printvars VARS=NINJA_OPTS` must show
+   `-j4` in `NINJA_OPTS`. Anything else: stop and report.
+3. Resume Instruction 3 step 3: the same capped build (no dirclean; it resumes at harfbuzz). While harfbuzz builds,
+   once: `pgrep -c cc1plus` should be at most 4; put the number and the scope's `MemoryPeak` in your status.
+   Same stop rule: first error plus 30 lines, stop. Another `oom-kill` with 4 ninja jobs: stop, report, no rerun.
+4. Then Instruction 3 steps 4-5 (Instruction 2's checks 1-4 with `gi.require_foreign("cairo")`, the report with
+   the wall time) and Instruction 2 step 6 (Pi cleanup).
+5. Status after each step; when done, `MAILBOX=apps tools/wait-for-instructions.sh 4`.
+
+---
+
+# Instruction 3 (kept for reference)
 
 # Hermes (apps): Instruction 3 (2026-12-07 ~01:35 UTC): option (a), patch 0002 completed; resume step 3
 
