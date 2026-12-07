@@ -108,7 +108,7 @@ MACHINES
   (commit and push from here).
 - smarty: YOUR BUILD HOST, ready (reports/smarty-setup-2026-12-06.md). Read docs/SMARTY.md and follow it to the
   letter: smarty serves a model; every build runs in tmux inside
-  systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 nice -n 19, with BR2_JLEVEL=8, after
+  systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 nice -n 19, with BR2_JLEVEL=4 set in the .config (not the environment), after
   rsync -a --delete ~/Build/Apps/xweetx/ smarty:Build/Apps/xweetx/ ; never sudo, never touch the model server.
 - Your old Pi build (tmux "apps-modern", ~/Build/Apps/buildroot/output/xo1-modern) is being replaced by the smarty
   build: Instruction 2 says how.
