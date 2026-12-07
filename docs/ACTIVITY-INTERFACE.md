@@ -82,8 +82,7 @@ The service name is `org.laptop.Activity<activity_id>`. See `sugar/activity/acti
 | `_SUGAR_BUNDLE_ID` | the activity's toplevel window | Which bundle (icon, name) |
 | `_SUGAR_WINDOW_TYPE` | toolkit | e.g. `launcher` for the launch screen |
 
-The shell tracks windows with libwnck and reads these properties. XWEETX on Enlightenment
-reads them the same way.
+The shell tracks windows with libwnck and reads these properties (both Sugar layers do).
 
 ## 3. Bundle format (`*.activity/activity/activity.info`, `[Activity]` section)
 Keys read by the toolkit's `ActivityBundle` (both versions):
