@@ -6,15 +6,14 @@
   3 cold boots (required procs MC5+avahi; Salut "connection: yes/no" per boot) + D geode trial + E report;
   4 = WP-17 desk work (DONE). Options A/B/D declined; C direction, evidence first.
 - STEP 4 DONE -> reports/wp17-recon-2026-12-07.md + tools/scan-3dnow-draft.sh (committed 4c79914).
-- 15:12UTC: apps RELEASED the lock but left 3 ORPHANED modern-tree procs (avahi-daemon, dbus-launch…sugar,
-  dbus-daemon; NO sugar shell / MC5) from their stalled Part 4. They block `xo-sugar-chroot start` (classic)
-  — line 145 refuses while any drive proc runs. Both lock-waiters exited (saw the lock free).
-- NOT interfering (modern = apps' lane): will not kill their procs or reboot .152 without owner OK.
-  Reported to owner with options: clear orphans (`XO_SUGAR_TREE=modern xo-sugar-chroot stop`) / apps cleans /
-  reboot / wait. Apps' own Signal escalation about this "XO session conflict" never sent (signal-cli DOWN on
-  the Pi; owner must re-register), and their TUI clarify timed out — owner may be unaware.
-- Next: owner decides how to clear the orphans; then steps 1-2 (MC diagnosis; wrapper plan in prep notes
-  below), then step 3 (M2a). Step-1 prep is complete and ready to execute the moment .152 is clean.
+- INSTR 10 STEP 1 DONE (16:06 UTC): owner authorised clearing the modern-tree orphans (apps' Part 4 start
+  stalled on a missing python module — fixed af955b8, apps rebuilding). Took lock (systems, TTL 45), rule-8
+  identity check OK, ran `XO_SUGAR_TREE=modern xo-sugar-chroot stop`. The 3 orphans (avahi-daemon 14866,
+  dbus-launch 14874, dbus-daemon 14875) had ALREADY self-exited by lock time — status shows **0 processes**
+  (criterion met; stop exit 1 = nothing to stop). No reboot.
+- NOW: Instruction 9 step 1 = MC diagnosis via the AccountManager.service wrapper (MC_DEBUG=1
+  MC_LOGFILE=/tmp/mc.log); prep complete (see notes below). Then step 2 report, step 3 M2a (3 cold boots).
+  Release the lock between steps.
 
 ## Instruction 9 prep notes (desk, done while locked out)
 
