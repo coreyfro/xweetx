@@ -26,6 +26,14 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The modern stack builds for the XO-1 (2026-12-07, Hermes apps on smarty):** Python 3.14, PyGObject 3.54.5 with
+  cairo, pycairo 1.29.0 and GTK 3.24.51 import and run under QEMU on a CPU without SSE (`-cpu pentium2`); no OpenGL
+  library in the image; the X server built without GLX. Seven build stops on the way, each fixed in our tree: memory
+  (Buildroot's job limit, which never reached ninja), PyGObject's cairo half, the X server reading `gl-none` as real
+  OpenGL, smarty's C23 compiler against Python 2.7, and CPython's SSE-only BLAKE2 code. Next: the XO-1 itself
+  (a small GTK 3 window against GTK 2, from the `modern` tree on .152's drive).
+- **Telepathy on the XO-1 (2026-12-07, Hermes systems):** Mission Control runs on .152; Salut's crash loop was GLib
+  2.86 turning a harmless "source already removed" into a fatal critical. Fixed in the recipe; C.2 re-test next.
 - **The docs follow the new direction (2026-12-07):** README, SPEC (sections 1, 3, 8, 9, 10, 12), BUILDING,
   CONTRIBUTING and the docs index now say: one build for every XO with the XO-1 as the design target, then Sugar
   compatibility, then performance; modern Sugar first, classic frozen, the EFL shell parked; no OpenGL anywhere. No
