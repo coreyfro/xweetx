@@ -112,8 +112,9 @@ MACHINES
   rsync -a --delete ~/Build/Apps/xweetx/ smarty:Build/Apps/xweetx/ ; never sudo, never touch the model server.
 - Your old Pi build (tmux "apps-modern", ~/Build/Apps/buildroot/output/xo1-modern) is being replaced by the smarty
   build: Instruction 2 says how.
-- xo1-apps: YOUR XO-1 (new; its card is being written; Hermes systems sets it up). Not needed yet.
-- xo1-sys (192.168.3.152, Hermes systems') and xo1-82 (192.168.3.118, the stock control): don't touch.
+- xo1-apps = 192.168.3.118: YOUR XO-1 (BEETX card in its slot; stock 8.2 inside; locked until the owner's firmware
+  unlock; Hermes systems sets it up). Not needed yet.
+- xo1-sys (192.168.3.152, Hermes systems') and xo1-132 (192.168.3.65, the stock 13.2.11 control): don't touch.
 - luthic (the owner's laptop): never.
 
 HOW WE TALK (rule 11): the repo is the mailbox.

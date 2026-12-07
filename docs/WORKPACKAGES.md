@@ -41,9 +41,10 @@
    **Lanes (2026-12-06; two Hermes sessions on the Pi 5, each with its own model on a Strix Halo):** *systems* = BEETX: the base, kernels, boot,
    drivers (`geode`), one build for every XO (WP-17), the XO-4 (M3), the fleet, and M2a/A-B measurements on the
    main XO-1. *apps* = XWEETX: the **modern Sugar track** (WP-18, M2b) first, then keeping classic Sugar building,
-   activities, the Rust pilot (WP-16). The apps agent has **its own XO-1, xo1-apps** (added by the owner 2026-12-06),
-   so the two don't share a USB drive; systems keeps **xo1-sys** (.152), where every headline measurement runs (the
-   apps agent measures there only under the lock). **xo1-82** (.118, stock 8.2) is the control, testing only.
+   activities, the Rust pilot (WP-16). The apps agent has **its own XO-1, xo1-apps** (.118, stock 8.2 inside; owner
+   2026-12-07), so the two don't share a USB drive; systems keeps **xo1-sys** (.152), where every headline measurement
+   runs (the apps agent measures there only under the lock). **xo1-132** (.65, stock 13.2.11, locked) is the control,
+   testing only. xo1-apps is locked until the owner installs the persistent developer key firmware (`docs/BASELINE.md`).
    Git: each agent commits only its own reports and the files its work package owns, and runs `git pull --rebase`
    before every push. Shared files (defconfigs, kernel fragments, the rootfs overlay, other agents' reports) go
    through the architect.
@@ -253,8 +254,8 @@ The XOs are on the owner's LAN. **The password comes from the owner; never write
   `ssh -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa olpc@192.168.3.118`
   If key exchange also fails, add `-o KexAlgorithms=+diffie-hellman-group14-sha1,diffie-hellman-group1-sha1`
   and, if needed, `-o Ciphers=+aes128-cbc`. Never ssh-dss.
-* Second XO-1 (2026-12-06): `root@192.168.3.118` (`Host xo1-82` on the Pi), **OLPC OS 8.2** (Sugar 0.82), a stock
-  control. The owner authorised one change there: key-only SSH (Instruction 5, B). Recon goes to `/dev/shm`.
+* Second XO-1 (2026-12-06): `root@192.168.3.118` (`Host xo1-82` on the Pi), **OLPC OS 8.2** (Sugar 0.82) inside;
+  since 2026-12-07 it is **xo1-apps** and holds the BEETX card (`Host xo1-82` reaches its 8.2 side). The owner authorised one change there: key-only SSH (Instruction 5, B). Recon goes to `/dev/shm`.
 * **Read-only.** No installs, no config changes, nothing written to internal storage except `/tmp`.
   No firmware or security commands (WP-04 rules apply).
 
