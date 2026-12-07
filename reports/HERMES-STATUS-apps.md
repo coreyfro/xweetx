@@ -1,4 +1,4 @@
-Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc system-bus fix VERIFIED, Salut connected + stable ~20 min, all three procs up. M2a RUN 1 IN PROGRESS (cold boot + start done, three procs confirmed, idling to ~22:57). Updated: 2026-12-07 22:47 UTC.
+Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc system-bus fix VERIFIED, Salut connected + stable ~20 min, all three procs up. M2a OUR SIDE: runs 1+2 DONE + pushed (3-proc gate OK each, consistent); run 3 MEASURING (bootid 21d6f464, gate avahi=514/mc5=546/salut=548, fires ~00:04 UTC). STOCK SIDE BLOCKED: §3 needs 3 stock cold-boot runs = physical card removal from .152 (owner-only). Updated: 2026-12-07 23:53 UTC.
 
 ## Resume here (owner messages win)
 - Owner assigned systems' Instruction 12: verify the olpc system-bus fix + C.2 + M2a on the CLASSIC
@@ -17,17 +17,19 @@ Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc sy
   the dbus uid cache cleared ~21:04 — ReloadConfig alone did NOT flush it. Self-resolved, no reboot.
   M2a watch-item: confirm every cold boot re-establishes the connection (check host /etc/passwd
   persistence across reboot + whether Sugar autostarts at boot).
-- M2a IN PROGRESS (owner: "then M2a with all three processes required"; BASELINE §5 lists M2a under
-  systems, the owner assigned it to apps, the lock keeps systems out). RUN 1: cold boot 22:30 (SSH
-  'reboot'; firmware auto-boots the card, ~60 s to SSH), mount+start 22:39, three procs
-  mc5=1004/avahi=971/salut=1006, idling untouched to ~22:57, bg job proc_fdfa48c80197 measures to
-  reports/baseline-raw/ours-1/. COLD-BOOT MECHANICS RESOLVED: SSH reboot works (no console/owner
-  needed); the USB drive is NOT in fstab -> 'xo-sugar-chroot mount' after each boot; Sugar does NOT
-  autostart -> 'start' each boot; the lock survives reboots + 'start' renews it (240 min); 'start'
-  re-copies the host olpc passwd entry each boot (idempotent). NOTE: our avahi = ONE process
-  (--no-drop-root; the card has no avahi user) vs BASELINE §3's "two avahi-daemon" (stock's drop-root
-  fork); all three SERVICES are up -- flagging the count, not failing the run. THEN runs 2+3, then
-  D (geode trial) + E (report), Instruction 6 steps 4-5.
+- M2a IN PROGRESS (owner: "then M2a with all three processes required"). OUR SIDE: RUN 1 DONE +
+  pushed d5fee6b (gate mc5=1004/avahi=971/salut=1006; mem_used 69992 kB). RUN 2 DONE + pushed
+  a691e63 (fresh bootid 050eab3c; gate avahi=512/mc5=544/salut=546; mem_used 68920 kB) -- consistent
+  with run 1. RUN 3 MEASURING: cold boot 23:50 (bootid 21d6f464), mount+start 23:51, gate
+  avahi=514/mc5=546/salut=548, bg job proc_e3fceddc1c7a measures ~00:04 to ours-3/. COLD-BOOT
+  MECHANICS: SSH 'reboot' (firmware auto-boots card, ~48 s); USB NOT in fstab -> 'mount' each boot;
+  Sugar no autostart -> 'start' each boot; lock survives + renews (240 min); 'start' re-copies olpc
+  passwd each boot (idempotent). avahi = ONE proc (--no-drop-root; no avahi user on card) vs
+  BASELINE's "two avahi-daemon" -- all three SERVICES up; flagging count, not failing. STOCK SIDE
+  BLOCKED: §3 wants 3 stock cold-boot runs ("no card, normal power-on") = physical card removal from
+  .152 (owner-only, away). Report will use the 2026-11-09 stock-11.3 recon (123072 kB idle; awk 8.84/
+  py_loop 10.80/md5 2.77/sha1 6.95/sha256 12.80/dd 576) with that flagged. Comparison: scratch/
+  m2a-compare.py. THEN report baseline-ab-xo1-2026-12-07.md, then D (geode) + E, Instruction 6 4-5.
 - Apps Instruction 10 (modern tree: pyexpat rebuild attempt-12 per architect 2aa7a2c, home-view shot,
   import-cost desk work) is SEPARATE and NOT STARTED — owner's focus is Instr 12. signal-cli still
   DOWN (owner must re-register from their phone). Rule 6 respected. Cleanup-for-owner: section below.
