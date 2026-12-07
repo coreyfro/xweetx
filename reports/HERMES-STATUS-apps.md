@@ -1,61 +1,61 @@
 Instruction: 7
-State: steps 1-2 DONE — attempt 8 built clean and **every check PASSES** (check-elf strict: 461
-ELFs, 0 SSE). Your a1e5b09 HACL fix verified at every level (cache vars → config.log → pyconfig.h
-#undef → no Simd .o → identical eb7510fb digest via direct _blake2 import). Probe report written:
-reports/apps-modern-probe-2026-12-07.md. Next: step 3 (Pi cleanup, "now"), then step 4 (the XO —
-lock is free, identity OK, card tooling verified tree-aware and safe for a modern-only load).
-Updated: 2026-12-07 05:08 UTC
+State: steps 1-3 DONE (build+checks green, probe report, Pi cleanup). Step 4/5: classic side
+COMPLETE with numbers (5/5 runs, medians below); modern side BLOCKED on hardware by two findings
+(M1: image ships zero fontconfig fonts → GTK3 window never maps; M2: with a documented font
+workaround, SIGILL in the GTK3/GDK/XCB draw path — isolated by probes A/B/C, minimal reproducer
+left in trees/modern/tmp/). Full evidence + session log in reports/apps-hello-window-xo1-2026-12-07.md.
+Lock released, bootid unchanged, card left clean. Waiter armed for 8.
+Updated: 2026-12-07 05:38 UTC
 
-## Step 1: DONE (attempt 8: 04:56:54 → ~04:58:30 UTC; 1m30s wall, 3m33s CPU, 1.7G peak)
-- rsync + `make python3-dirclean` + same capped scope (run-p1731817-i1714495); log
-  build-logs/apps-modern-probe-2026-12-07.log; attempt-7 log archived as …-attempt7-success.log.
-- Your "(cached) no" check: the grep literal didn't match, but the mechanism is proven in three
-  places — build log line 96 shows both `ax_cv_check_cflags__Werror__msse…=no` / `…mavx2=no` passed
-  to configure; config.log 47135-47136 records them as `no`; **pyconfig.h carries
-  `/* #undef _Py_HACL_CAN_COMPILE_VEC128 */` + `…VEC256 */`**. No `*Simd*.o` anywhere in the build
-  tree (tarball .c/.h sources present, never compiled).
-- **check-elf: PASS — "scanned 461 ELF files; SSE problems: 0; half-float imports: 0"** (strict).
-- Checks 2-4 re-run: no libGL*/libEGL*; target 151M, python3.14 libs 18M, 42 typelibs incl.
-  Gtk-3.0.typelib; probes exit 0 — GTK stack `3.54.5 1.29.0 3 24 51`, and direct
-  `import _blake2, hmac` → blake2b(200KB)=`eb7510fb…` (same as pre-fix + your native test),
-  hmac-sha256=`b60090e3…`.
-- New rootfs.tar: **146,872,320 B, sha256 667293dddc8470c9598fa35d9092829ea675f78d2c42c2fe6437af22126e227e**
-  (543 KB smaller than attempt 7's SSE-carrying tar — ready for step 4's both-ends check).
+## Step 1: DONE (carried from 05:08 status — all green)
+- Attempt 8 (04:56:54→~04:58:30 UTC): check-elf PASS strict (461 ELFs, 0 SSE, 0 half-float);
+  HACL fix verified at every level (cache vars in configure cmdline + config.log `=no`,
+  pyconfig.h #undef VEC128/256, no Simd .o, identical eb7510fb digest); checks 2-4 re-run green
+  (no libGL/libEGL; 151M target / 18M python3.14 / 42 typelibs; probes exit 0);
+  rootfs.tar 146,872,320 B sha256 667293dd…e227e.
 
-## Step 2: DONE — reports/apps-modern-probe-2026-12-07.md
-- Checks 1-4, sizes, host facts, and the full 8-attempt history with causes+fixes+commits (JLEVEL
-  OOM ×2 → pycairo staging → ninja -j cap → xorg GLX/gl-none → host-python2 C23 → HACL SIMD SSE →
-  success). Active build time ≈ 59 min; no from-scratch timing per your note.
+## Step 2: DONE — reports/apps-modern-probe-2026-12-07.md (checks, sizes, host facts, 8-attempt
+history with causes+fixes+commits, ≈59 min active build time; no from-scratch timing).
 
-## Step 3: next — Pi cleanup (rm -rf ~/Build/Apps/buildroot/output, 8.3 GB), explicitly "now".
+## Step 3: DONE — Pi cleanup executed ("now"): rm -rf ~/Build/Apps/buildroot/output (8.3 GB);
+Pi free went 43G→51G (78%); source tree untouched.
 
-## Step 4 prep (recon done, read-only): XO .152 is ready
-- Identity check PASSES: i586, kernel 6.18.60-olpcmodern-k618d, /usr/sbin/xo-kernel present,
-  IP 192.168.3.152. SSH (key) works from the Pi.
-- Lock FREE (bootid 86b9f89e-0ce3-4945-aecb-3790812f86a9 recorded); chroot status: 0 running —
-  nothing to disturb; drive mounted (/dev/sda → /mnt/xosugar-drive, 26.6G free).
-- Drive has only `classic` today — expected; my `XO_SUGAR_TREE=modern load` creates /trees/modern.
-- **Card tooling safety verified before any load**: card's /usr/sbin/xo-sugar-chroot
-  (sha256 3a6592c5…) ≠ overlay (b725f77d…) — it predates a1e5b09, but read of its load():
-  TREE=${XO_SUGAR_TREE:-classic}; the destructive legacy branch only fires on old-layout drives
-  AND for classic; the tree path empties ONLY $DM/trees/$TREE then extracts. /trees/classic is
-  untouched by a modern load. xo-lock on the card matches the overlay exactly (dd520efe…).
-  I did NOT touch the card's /usr/sbin (internal storage — rule; the missing-tool exception
-  doesn't apply). The pre-a1e5b09 load has no profile-keep, which is irrelevant for a first
-  modern load (no profile exists yet).
-- hello-window.py outputs exactly the step-5 metrics (first_draw_ms, rss_kb, gl_maps, GDK_GL).
-  Plan: stream smarty→XO tar to the drive, sha256 both ends, load, copy the script to
-  /trees/{modern,classic}/tmp/, 5× modern + 5× classic runs, bootid after, release.
+## Step 4: DONE for classic, BLOCKED for modern (details in the hello-window report)
+- Lock discipline: taken as `apps` (ttl 45, then a 20-min retake for probes), identity check per
+  rule 8 (interim) passed before every write, bootid 86b9f89e-… identical before/after all
+  sessions, released after every session. Nothing of systems' was stopped or disturbed
+  (chroot idle throughout; their classic tree untouched — verified `trees: classic modern`).
+- Load: rootfs.tar streamed smarty→drive, **sha256 identical both ends**, `XO_SUGAR_TREE=modern
+  xo-sugar-chroot load` → /trees/modern created (141.9M), tar removed from drive afterwards.
+  Card's pre-a1e5b09 xo-sugar-chroot verified tree-safe by code read before loading; card's
+  /usr/sbin NOT touched (internal storage rule).
+- **Classic 5/5 runs**: medians first_draw_ms=1270, rss_kb=22532, gl_maps=0 (cold run 2870).
+- **Modern 0/5** — M1 (no fonts in image → Gdk >32767 warnings → window never maps → hang) and
+  M2 (with 21 DejaVu fonts copied from the classic tree as a documented, reversible workaround:
+  SIGILL, dmesg `trap invalid opcode ip:b51ed038` with NO file-mapping suffix → anonymous
+  executable page; faulthandler frame = Gtk.main(); probes: cairo-text PASS, pango+harfbuzz PASS,
+  minimal GTK3 window FAIL → fault isolated to the GTK3/GDK/XCB draw path; check-elf coverage
+  independently verified 461/461 so it is NOT an SSE-in-ELF issue; wild-jump/corruption is the
+  leading hypothesis, unproven — core-dump work is the architect's call).
+- hello-window.py copied to both trees' /tmp (sha256 f953471c…98b verified); probe scripts
+  (probe-cairo/probe-pango/probe-gtk.py) left in trees/modern/tmp/ as the reproducer kit.
+
+## Step 5: DONE — reports/apps-hello-window-xo1-2026-12-07.md (5 classic lines + medians, the
+modern blocker evidence, isolation-probe table, full session log, card state left-behind).
+The modern-vs-classic question gets its classic half today; the modern half needs M1 fixed in the
+build (font package) and M2 diagnosed (minimal reproducer ready).
 
 ## Done (newest first)
-- 05:05 UTC: all step-1 checks green; rootfs.tar sha256 recorded; attempts 1-2 causes confirmed
-  (host-gcc-initial s-attrtab OOM, JLEVEL=34 era).
-- 05:03 UTC: step-1 checks run (check-elf PASS; probes; sizes).
-- 04:56 UTC: attempt 8 launched (python3-dirclean + capped build); XO recon (identity, lock,
-  drive, card-script diff) all read-only and green.
+- 05:34 UTC: probes B/C run under a 20-min lock retake: pango+harfbuzz PASS, minimal GTK3 window
+  SIGILL (reproducer captured); lock released; bootid unchanged.
+- 05:32 UTC: 5 classic runs complete; probe A (cairo text) PASS; first lock released.
+- 05:26-05:29 UTC: modern smoke SIGILL + faulthandler frame + dmesg trap captured; check-elf
+  coverage verified on smarty (461/461, no filter gap).
+- 05:14-05:16 UTC: tar streamed + sha256 both ends + modern load; hello-window.py to both trees.
 
 ## Blocked / problems
-- None.
+- Modern-tree hardware runs blocked by M1 (build gap: no fonts in image) and M2 (SIGILL in the
+  GTK3/GDK/XCB draw path; evidence + reproducer filed). Classic numbers are final.
 
 ## Questions for the owner
-- (none)
+- (none — M1/M2 are architect decisions: font package for the modern build; M2 debugging approach)
