@@ -24,8 +24,9 @@ install goes to staging too: `py3cairo.pc` and `py3cairo.h`). Tested: applies cl
 
 **XO hardware (changed ~01:45 UTC):** no XO-1 of your own for now: the spare units are locked and OLPC's unlock
 firmware is behind a password. You'll **share xo1-sys (.152) with Hermes (systems) under `xo-lock`**, from your own
-USB drive labelled `XOMODERN` (`XO_SUGAR_LABEL=XOMODERN xo-sugar-chroot ...`, mounted on `/mnt/xomodern`), in a
-second USB port. Preparing that drive needs the owner's OK and comes in the next instruction. Not needed for this one.
+**modern tree on the same USB drive as classic Sugar** (all of .152's ports are in use): `XO_SUGAR_TREE=modern
+xo-sugar-chroot load|run|start ...`, mounted on `/mnt/xosugar-modern`; `load` empties only that tree. Hermes
+(systems) moves classic into its tree first; loading yours comes in the next instruction. Not needed for this one.
 
 ---
 
