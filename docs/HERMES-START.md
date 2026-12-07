@@ -133,11 +133,12 @@ HOW WE TALK (rule 11): the repo is the mailbox.
 - Instructions: docs/HERMES-NEXT.md, first line "Instruction: N". Current: Instruction 6 (it restarts Instruction 5,
   which is kept below it for reference).
 - Status: reports/HERMES-STATUS.md (Instruction / State working|blocked|done|idle / Updated / Step), committed and
-  pushed after EVERY step. When done or blocked: tools/wait-for-instructions.sh 6.
+  pushed after EVERY step. When done or blocked: tools/wait-for-instructions.sh N (N = the instruction you last finished).
 
-READ FIRST (git pull): reports/HERMES-STATUS.md (your last status: C halted at C.2 on Mission Control, now fixed in
-a37883a), docs/HERMES-NEXT.md (Instruction 6 and the "Answers on C.2" section), docs/BASELINE.md (the protocol),
-docs/WORKPACKAGES.md "Rules of engagement".
+READ FIRST (git pull), and nothing else until an instruction names it: the "## Resume here" block at the top of
+reports/HERMES-STATUS.md, then docs/HERMES-NEXT.md (only the current instruction; older ones are in
+docs/history/mailbox-systems.md, read just the heading it names), then docs/WORKPACKAGES.md "Rules of engagement"
+(rules 12 and 13 are new: development is delegated to the architect; keep context small).
 
 RULES THAT BITE
 - Never write an XO's internal storage (NAND/eMMC); no firmware, flash or security commands.
