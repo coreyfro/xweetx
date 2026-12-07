@@ -1,4 +1,4 @@
-Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc system-bus fix VERIFIED, Salut connected + stable ~20 min, all three procs up. Next: M2a. Updated: 2026-12-07 21:40 UTC.
+Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc system-bus fix VERIFIED, Salut connected + stable ~20 min, all three procs up. M2a RUN 1 IN PROGRESS (cold boot + start done, three procs confirmed, idling to ~22:57). Updated: 2026-12-07 22:47 UTC.
 
 ## Resume here (owner messages win)
 - Owner assigned systems' Instruction 12: verify the olpc system-bus fix + C.2 + M2a on the CLASSIC
@@ -17,9 +17,17 @@ Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc sy
   the dbus uid cache cleared ~21:04 — ReloadConfig alone did NOT flush it. Self-resolved, no reboot.
   M2a watch-item: confirm every cold boot re-establishes the connection (check host /etc/passwd
   persistence across reboot + whether Sugar autostarts at boot).
-- NEXT: M2a (Instruction 6 step 3 + docs/BASELINE.md): 3 cold boots, all three procs required, then
-  D (geode trial) + E (report). Open question being checked: how cold boots are triggered (remote
-  reboot vs owner at the console) and whether the classic session autostarts.
+- M2a IN PROGRESS (owner: "then M2a with all three processes required"; BASELINE §5 lists M2a under
+  systems, the owner assigned it to apps, the lock keeps systems out). RUN 1: cold boot 22:30 (SSH
+  'reboot'; firmware auto-boots the card, ~60 s to SSH), mount+start 22:39, three procs
+  mc5=1004/avahi=971/salut=1006, idling untouched to ~22:57, bg job proc_fdfa48c80197 measures to
+  reports/baseline-raw/ours-1/. COLD-BOOT MECHANICS RESOLVED: SSH reboot works (no console/owner
+  needed); the USB drive is NOT in fstab -> 'xo-sugar-chroot mount' after each boot; Sugar does NOT
+  autostart -> 'start' each boot; the lock survives reboots + 'start' renews it (240 min); 'start'
+  re-copies the host olpc passwd entry each boot (idempotent). NOTE: our avahi = ONE process
+  (--no-drop-root; the card has no avahi user) vs BASELINE §3's "two avahi-daemon" (stock's drop-root
+  fork); all three SERVICES are up -- flagging the count, not failing the run. THEN runs 2+3, then
+  D (geode trial) + E (report), Instruction 6 steps 4-5.
 - Apps Instruction 10 (modern tree: pyexpat rebuild attempt-12 per architect 2aa7a2c, home-view shot,
   import-cost desk work) is SEPARATE and NOT STARTED — owner's focus is Instr 12. signal-cli still
   DOWN (owner must re-register from their phone). Rule 6 respected. Cleanup-for-owner: section below.
