@@ -3,6 +3,10 @@ config BR2_PACKAGE_TELEPATHY_GLIB
 	select BR2_PACKAGE_LIBGLIB2
 	select BR2_PACKAGE_DBUS
 	select BR2_PACKAGE_DBUS_GLIB
+	# WP-18 step 2: 0.24.2 (chosen when BR2_PACKAGE_SUGAR3 is on) builds
+	# the TelepathyGLib typelib and needs gobject-introspection; the
+	# conditional select keeps the classic 0.18.2 build untouched.
+	select BR2_PACKAGE_GOBJECT_INTROSPECTION if BR2_PACKAGE_SUGAR3
 	help
 	  telepathy-glib 0.18.2 (July 2012, the Sugar 0.96 era): the
 	  GLib library Mission Control and Salut are built on.

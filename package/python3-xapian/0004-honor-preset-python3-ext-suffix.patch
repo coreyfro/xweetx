@@ -1,0 +1,11 @@
+--- a/configure
++++ b/configure
+@@ -20445,7 +20445,7 @@
+ 
+ 	{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for python3 module extension" >&5
+ printf %s "checking for python3 module extension... " >&6; }
+-				PYTHON3_EXT_SUFFIX=`$PYTHON3 -c 'import sysconfig;print(sysconfig.get_config_var("EXT_SUFFIX"))'`
++				test -n "$PYTHON3_EXT_SUFFIX" || PYTHON3_EXT_SUFFIX=`$PYTHON3 -c 'import sysconfig;print(sysconfig.get_config_var("EXT_SUFFIX"))'`
+ 
+ 	{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $PYTHON3_EXT_SUFFIX" >&5
+ printf "%s\n" "$PYTHON3_EXT_SUFFIX" >&6; }

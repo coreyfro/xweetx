@@ -1,0 +1,33 @@
+--- a/configure
++++ b/configure
+@@ -20408,7 +20408,8 @@
+       else
+ 	{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no (try installing package python3-sphinx" >&5
+ printf "%s\n" "no (try installing package python3-sphinx" >&6; }
+-	python3_ok=no
++	{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no (docs skipped)" >&5
++printf "%s\n" "no (docs skipped)" >&6; }
+       fi
+     fi
+     if test yes = "$python3_ok" ; then
+--- a/python3/Makefile.in
++++ b/python3/Makefile.in
+@@ -685,7 +685,7 @@
+ 	docs/examples/simplematchdecider.py \
+ 	docs/examples/simplesearch.py
+ 
+-sphinxdocs = docs/html/index.html
++sphinxdocs =
+ all: $(BUILT_SOURCES)
+ 	$(MAKE) $(AM_MAKEFLAGS) all-am
+ 
+do not let the sphinx docs check disable the python3 bindings
+
+xapian-bindings 1.4.30 python3 block: a missing host sphinx module
+clears python3_ok=no, silently dropping the bindings even though
+sphinx is only used for the (uninstalled) docs. Same pathology as
+python2-xapian/0001 fixed for the python2 block. Make the check
+non-fatal and empty sphinxdocs in python3/Makefile.in so all-local
+does not depend on docs/html/index.html.
+
+Written by Hermes (WP-18 step 2).

@@ -1,0 +1,15 @@
+--- a/configure.ac
++++ b/configure.ac
+@@ -71,9 +71,9 @@
+    AC_SUBST(ICONMAP)
+    AC_MSG_RESULT([yes])
+ else
+-   AC_MSG_RESULT([no])
+-   AC_MSG_ERROR([icon-naming-utils >= $ICON_NAMING_UTILS_REQUIRED is required to build
+-                 and install the icon theme])
++   AC_MSG_RESULT([no: legacy icon-name aliases will not be installed])
++   ICONMAP=true
++   AC_SUBST(ICONMAP)
+ fi
+ 
+ AC_CONFIG_FILES([

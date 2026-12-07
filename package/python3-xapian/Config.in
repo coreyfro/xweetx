@@ -1,0 +1,13 @@
+config BR2_PACKAGE_PYTHON3_XAPIAN
+	bool "python3-xapian (Xapian bindings for Python 3)"
+	depends on BR2_PACKAGE_PYTHON3
+	depends on BR2_PACKAGE_XAPIAN
+	depends on BR2_INSTALL_LIBSTDCPP
+	help
+	  Xapian 1.4.30 Python 3 bindings: the xapian module the Sugar
+	  datastore's carquinyol index uses. Same tarball as the classic
+	  python2-xapian, with two patches keeping the sphinx docs check
+	  non-fatal and honouring a pre-set PYTHON3_INC so the cross
+	  headers are used instead of the build host's.
+
+	  https://xapian.org/
