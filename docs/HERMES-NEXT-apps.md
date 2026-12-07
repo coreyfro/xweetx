@@ -22,9 +22,10 @@ install goes to staging too: `py3cairo.pc` and `py3cairo.h`). Tested: applies cl
    imports: `gi.require_foreign("cairo")`; it raises if the cairo integration is missing.
 5. Status after each step; when done, `MAILBOX=apps tools/wait-for-instructions.sh 3`.
 
-**Your XO-1:** the owner moved the card to **192.168.3.118** (xo1-apps; stock 8.2 inside). It turned out to be
-locked too (no developer key), so it boots the card only after the owner's firmware unlock. Hermes (systems) sets it
-up. Not needed for this instruction.
+**XO hardware (changed ~01:45 UTC):** no XO-1 of your own for now: the spare units are locked and OLPC's unlock
+firmware is behind a password. You'll **share xo1-sys (.152) with Hermes (systems) under `xo-lock`**, from your own
+USB drive labelled `XOMODERN` (`XO_SUGAR_LABEL=XOMODERN xo-sugar-chroot ...`, mounted on `/mnt/xomodern`), in a
+second USB port. Preparing that drive needs the owner's OK and comes in the next instruction. Not needed for this one.
 
 ---
 

@@ -74,7 +74,13 @@ video of the screen plus serial timestamps, as SPEC section 12 planned), and Wri
 
 The owner has **7 XO-1s, 5 XO-4s and two beta hardware versions**. The betas are **older than the XO-1** (pre-production
 boards); one has half the XO-1's RAM (128 MB), the other is not yet identified (read its firmware banner, change
-nothing). They're outside "every XO" (SPEC section 1); the 128 MB unit is a useful memory stress test. **The XO-1s in use (owner, 2026-12-07):** **xo1-sys** (192.168.3.152, BEETX card, stock 11.3 inside, firmware
+nothing). They're outside "every XO" (SPEC section 1); the 128 MB unit is a useful memory stress test. **Today (owner, 2026-12-07 ~01:45 UTC): one BEETX XO-1, two agents.** OLPC's wiki page with the persistent developer
+key firmware now needs a password, so neither locked unit can be unlocked yet (the owner is asking OLPC's admins).
+Until then **xo1-sys (.152) is the only XO-1 that boots our card, and both agents share it** with `xo-lock`
+(WORKPACKAGES rule 10): systems for kernels and M2a, apps for its Sugar runs, each from its own USB drive
+(`XO_SUGAR_LABEL`: `XOSUGAR` classic, `XOMODERN` modern). .118 goes back to being the stock 8.2 control (xo1-82);
+the spare card can wait in the Pi's drawer. The plan below stands for when an unlock comes through.
+**The XO-1s planned (owner, 2026-12-07):** **xo1-sys** (192.168.3.152, BEETX card, stock 11.3 inside, firmware
 Q2F20, developer key): Hermes (systems)'s unit, and the one every headline A/B and M2a/M2b measurement runs on.
 **xo1-apps** (192.168.3.118, the BEETX card moved here by the owner 2026-12-07): Hermes (apps)'s unit. Inside it
 runs stock **OLPC OS 8.2** (Sugar 0.82, kernel 2.6.25, firmware Q2E45; the 2008 release most kids actually had),
