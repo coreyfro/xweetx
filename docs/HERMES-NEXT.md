@@ -20,9 +20,14 @@ Instruction 5 for reference; the "Answers on C.2" section has the details.
    (the owner is asking OLPC's admins), so there is **one BEETX XO-1 today: .152, shared by both agents** with
    `xo-lock` (WORKPACKAGES rule 10). .118 goes back to being the stock 8.2 control (`Host xo1-82`, read-only); don't
    run F.a-F.c. What changes for you:
-   - In step 2, `git pull` first: the `xo-sugar-chroot` you copy to the card now takes `XO_SUGAR_LABEL` (default
-     `XOSUGAR`, so your classic drive works as before). That lets the apps agent's modern drive (`XOMODERN`, on
-     `/mnt/xomodern`) sit in a second USB port. Check both ends' sha256 as before.
+   - In step 2, `git pull` first. .152's USB ports are all in use, so **one drive holds both Sugars**: the new
+     `xo-sugar-chroot` keeps one root filesystem per tree in `/trees/NAME` on the drive (mounted on
+     `/mnt/xosugar-drive`). `XO_SUGAR_TREE` picks it: `classic` (the default, still on `/mnt/xosugar`, so your
+     commands don't change) or `modern` (the apps agent's, on `/mnt/xosugar-modern`). `load` empties only its own
+     tree. Order in step 2: `xo-sugar-chroot stop`, copy the new script to the card (sha256 both ends), **then**
+     `xo-sugar-chroot load < rootfs.tar`: on today's drive (classic at the top) that load moves classic into
+     `/trees/classic` and clears the old top level. Put `xo-sugar-chroot status` (it shows the trees and free space)
+     in your status. Tested in a container with a loop drive (old layout, migrate, both trees, reload one, unmount).
    - Hold the lock only while you need the XO (a run, a boot series, the geode trial), with a TTL that fits, and
      release it between steps, so the apps agent gets its turns. Note each take and release in your status.
    - The F.a-F.e text stays in git history (commit d2d9b85) for when an unlock comes through.

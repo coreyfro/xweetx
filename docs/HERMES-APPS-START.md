@@ -112,8 +112,8 @@ MACHINES
   rsync -a --delete ~/Build/Apps/xweetx/ smarty:Build/Apps/xweetx/ ; never sudo, never touch the model server.
 - Your old Pi build (tmux "apps-modern", ~/Build/Apps/buildroot/output/xo1-modern) is being replaced by the smarty
   build: Instruction 2 says how.
-- xo1-sys (192.168.3.152): the only BEETX XO-1 today; Hermes systems' unit, which you share under xo-lock from
-  your own USB drive (XOMODERN, /mnt/xomodern) once the owner OKs preparing it. Systems' headline measurements win.
+- xo1-sys (192.168.3.152): the only BEETX XO-1 today; Hermes systems' unit, which you share under xo-lock, from
+  the modern tree on its USB drive (XO_SUGAR_TREE=modern, /mnt/xosugar-modern; never load or touch the classic tree). Systems' headline measurements win.
 - xo1-82 (192.168.3.118, stock 8.2) and xo1-132 (192.168.3.65, stock 13.2.11): locked stock references; don't touch.
 - luthic (the owner's laptop): never.
 

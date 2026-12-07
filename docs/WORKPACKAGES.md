@@ -42,8 +42,8 @@
    drivers (`geode`), one build for every XO (WP-17), the XO-4 (M3), the fleet, and M2a/A-B measurements on the
    main XO-1. *apps* = XWEETX: the **modern Sugar track** (WP-18, M2b) first, then keeping classic Sugar building,
    activities, the Rust pilot (WP-16). **Today both agents share xo1-sys** (.152; owner 2026-12-07): the
-   other XO-1s are locked and OLPC's unlock firmware is behind a password. Each agent has its own USB drive on .152
-   (`XO_SUGAR_LABEL`: `XOSUGAR` classic, `XOMODERN` modern) and takes turns with `xo-lock`; headline measurements are
+   other XO-1s are locked and OLPC's unlock firmware is behind a password. Each agent has its own tree on .152's one USB
+   drive (`XO_SUGAR_TREE`: `classic`, the default, or `modern`) and takes turns with `xo-lock`; headline measurements are
    systems'. .118 (stock 8.2, `xo1-82`) and .65 (stock 13.2.11, `xo1-132`) are stock references, testing only. When
    an unlock comes through, apps gets its own XO-1 (`docs/BASELINE.md`).
    Git: each agent commits only its own reports and the files its work package owns, and runs `git pull --rebase`
