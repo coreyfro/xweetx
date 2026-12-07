@@ -1,0 +1,119 @@
+=== M2a measurement: ours-1 ===
+measured_at_utc: 2026-12-07T23:05:26Z
+host_boot_id: cd607154-6f1a-47b7-9085-d3582c3fb63b
+kernel: 6.18.60-olpcmodern-k618d
+
+=== three-process gate (a run counts only if MC5 + AVAHI + SALUT are all present) ===
+MC5_pid=1004
+SALUT_pid=1006
+MC5_pid=1262
+AVAHI_pid=971
+
+=== tools/xo-bench.sh (SUGAR_IDLE=1) ===
+bench_kernel=6.18.60-olpcmodern-k618d
+bench_sugar_idle=1
+bench_sugar_procs=1
+bench_load1=0.13
+bench_awk_loop_s=53.94
+bench_python=python2
+bench_py_loop_s=9.14
+bench_py_start_x5_s=1.08
+bench_md5_64mb_s=5.60
+bench_sha1_64mb_s=12.34
+bench_sha256_64mb_s=17.81
+bench_dd_zero_mbps=1066
+bench_mem_total_kb=229508
+bench_mem_used_kb=69992
+bench_mem_available_kb=155236
+bench_swap_used_kb=0
+bench_mem_anon_kb=39132
+bench_mem_slab_kb=8948
+bench_mem_kstack_kb=624
+bench_mem_pagetables_kb=788
+bench_mem_shmem_kb=272
+bench_mem_percpu_kb=32
+bench_mem_vmalloc_kb=428
+
+=== read-only: uptime / loadavg / swaps / free ===
+--uptime--
+ 23:07:10 up 36 min,  load average: 0.95, 0.35, 0.13
+--loadavg--
+0.96 0.36 0.14 2/78 1396
+--swaps--
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	114752		0		-2
+--free--
+              total        used        free      shared  buff/cache   available
+Mem:         229508       65596       29780         272      134132      155236
+Swap:        114752           0      114752
+
+=== read-only: /proc/meminfo ===
+MemTotal:         229508 kB
+MemFree:           29780 kB
+MemAvailable:     155236 kB
+Buffers:           13520 kB
+Cached:           116216 kB
+SwapCached:            0 kB
+Active:            52836 kB
+Inactive:         115912 kB
+Active(anon):        200 kB
+Inactive(anon):    39084 kB
+Active(file):      52636 kB
+Inactive(file):    76828 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:        114752 kB
+SwapFree:         114752 kB
+Dirty:                 8 kB
+Writeback:             0 kB
+AnonPages:         39024 kB
+Mapped:            48800 kB
+Shmem:               272 kB
+KReclaimable:       4396 kB
+Slab:               8944 kB
+SReclaimable:       4396 kB
+SUnreclaim:         4548 kB
+KernelStack:         616 kB
+PageTables:          780 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:      229504 kB
+Committed_AS:      87392 kB
+VmallocTotal:     782328 kB
+VmallocUsed:         428 kB
+VmallocChunk:          0 kB
+Percpu:               32 kB
+Balloon:               0 kB
+DirectMap4k:       28672 kB
+DirectMap4M:      212992 kB
+
+=== per-process resident memory (kB), sorted desc: RSS pid comm ===
+46744 975 python
+15032 996 python
+11940 186 Xorg
+11412 986 metacity
+9304 1006 telepathy-salut
+7632 194 NetworkManager
+5816 1004 mission-control
+4456 1014 upowerd
+3424 990 gconfd-2
+2080 236 wpa_supplicant
+1552 128 udevd
+1440 971 avahi-daemon
+1360 173 dbus-daemon
+1184 220 sh
+1180 979 dbus-launch
+1172 980 dbus-daemon
+1096 1400 dropbear
+1028 1401 sh
+988 218 getty
+984 200 chronyd
+976 1403 sort
+972 64 klogd
+944 1402 sh
+928 60 syslogd
+888 213 crond
+856 1 init
+832 219 dropbear
