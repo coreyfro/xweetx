@@ -2,18 +2,27 @@
 
 ## Resume here
 
-- Instruction: 9. Steps 1-2 = MC5 debug-log diagnosis (why MC never requests a Salut connection); 3 = M2a
-  3 cold boots (required procs MC5+avahi; Salut "connection: yes/no" per boot) + D geode trial + E report;
-  4 = WP-17 desk work (DONE). Options A/B/D declined; C direction, evidence first.
-- STEP 4 DONE -> reports/wp17-recon-2026-12-07.md + tools/scan-3dnow-draft.sh (committed 4c79914).
-- INSTR 10 STEP 1 DONE (16:06 UTC): owner authorised clearing the modern-tree orphans (apps' Part 4 start
-  stalled on a missing python module — fixed af955b8, apps rebuilding). Took lock (systems, TTL 45), rule-8
-  identity check OK, ran `XO_SUGAR_TREE=modern xo-sugar-chroot stop`. The 3 orphans (avahi-daemon 14866,
-  dbus-launch 14874, dbus-daemon 14875) had ALREADY self-exited by lock time — status shows **0 processes**
-  (criterion met; stop exit 1 = nothing to stop). No reboot.
-- NOW: Instruction 9 step 1 = MC diagnosis via the AccountManager.service wrapper (MC_DEBUG=1
-  MC_LOGFILE=/tmp/mc.log); prep complete (see notes below). Then step 2 report, step 3 M2a (3 cold boots).
-  Release the lock between steps.
+- **Instruction 9 steps 1-2 DONE (2026-12-07 ~17:10 UTC). Hypothesis OVERTURNED — report filed:**
+  `reports/instr9-mc-connect-2026-12-07.md` + evidence log `reports/mc-debug-2026-12-07.log` (665 lines).
+- **Finding:** MC5 *does* autoconnect salut/local_xmpp/account0 (Enabled=true, Valid=true,
+  ConnectAutomatically=true, no password; ValidAccounts=[account0], InvalidAccounts=[]). The connection
+  dies at `Calling Connect()` -> "Unable to initialize the avahi client: Failed to create avahi client:
+  An unexpected D-Bus error occurred" (AVAHI_ERR_DBUS_ERROR=-22) -> NetworkError -> backoff retries
+  3/9/27/81/243/729/1800s, forever. Root cause pinned: **olpc cannot register on the SYSTEM D-Bus**
+  (dbus-send --system as olpc: "Failed to register on connection ... Did not receive a reply", even with
+  explicit --bus path; root works on the same socket; olpc's SESSION bus works fine). avahi-daemon itself
+  is healthy (org.freedesktop.Avahi on system bus, policy allows anyone, socket 777). Profile untouched.
+- **WAITING ON ARCHITECT** for the fix direction (Rule 12): why olpc's system-bus registration fails
+  despite `<allow user="*"/>` + EXTERNAL auth. Candidates in the report (strace the handshake, dbus-daemon
+  log level, image D-Bus config). Do NOT start fixing unilaterally.
+- **Step 3 (M2a, 3 cold boots) deliberately NOT started yet** — flagged to owner alongside the finding;
+  protocol notes below still apply (BASELINE.md §3; confirm reboot path first; required procs MC5+avahi;
+  Salut connection will read "no" per boot = known open item, not a fail).
+- Machine state after step 1: Sugar STOPPED (`xo-sugar-chroot stop`, 0 processes), lock FREE, classic tree
+  still mounted. Diagnostic edits live in the tree and reset on next `load`: AccountManager.service Exec
+  wrapped -> /tmp/mc5-debug (backup .orig), plus /tmp/mc.log, /tmp/mc-stderr.log, /tmp/mcquery.sh.
+- Instruction 10 step 1 was DONE earlier (orphans had self-exited; status showed 0 processes).
+- Step 4 (WP-17 recon) DONE -> reports/wp17-recon-2026-12-07.md + tools/scan-3dnow-draft.sh (4c79914).
 
 ## Instruction 9 prep notes (desk, done while locked out)
 
