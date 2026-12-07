@@ -4,7 +4,8 @@
 # the XO's own kernel and X server. The card stays as it is: nothing is installed on it.
 #
 #   xo-sugar-chroot prepare DEV --yes-erase-DEV   format DEV (a whole USB drive, e.g. /dev/sda) as ext4, label XOSUGAR
-#   xo-sugar-chroot load            < rootfs.tar  empty this tree (only) and unpack a Buildroot rootfs.tar from stdin
+#   xo-sugar-chroot load [--fresh]  < rootfs.tar  empty this tree (only), unpack a rootfs.tar from stdin; keeps
+#                                                 /home/olpc (the Sugar profile) unless --fresh
 #   xo-sugar-chroot mount | umount               this tree on its mount point plus the binds the chroot needs
 #   xo-sugar-chroot start [DISPLAY]               start Sugar as user olpc in the chroot (default display :0)
 #   xo-sugar-chroot stop                          stop everything running in the chroot
@@ -110,16 +111,28 @@ load)
     die "this drive still has the old layout (classic Sugar at the top): load the classic tree first, which moves it into /trees/classic"
   fi
   T=$DM/trees/$TREE
+  # Keep the Sugar profile (/home/olpc) across reloads unless --fresh: a new build shouldn't send Sugar back to
+  # its first-run screen, and measurements compare against a stock OS whose profile exists (Hermes, 2026-12-07).
+  K=$DM/keep/$TREE
+  if [ "$TREE" = classic ] && legacy; then old=$DM; else old=$T; fi
+  if [ "${2:-}" != --fresh ] && [ -d "$old/home/olpc" ]; then
+    find "$DM/keep" -mindepth 1 -maxdepth 1 -name "$TREE" -exec rm -rf {} + 2>/dev/null || true
+    mkdir -p "$DM/keep"; mv "$old/home/olpc" "$K"
+  fi
   if [ "$TREE" = classic ] && legacy; then
     say "old layout: clearing the old classic tree at the top of the drive (other trees in /trees are kept)"
     [ -z "$(all_pids)" ] || die "something is running from the drive: stop it first"
-    find "$DM" -mindepth 1 -maxdepth 1 ! -name lost+found ! -name trees -exec rm -rf {} +
+    find "$DM" -mindepth 1 -maxdepth 1 ! -name lost+found ! -name trees ! -name keep -exec rm -rf {} +
   fi
   mkdir -p "$T"
   say "emptying $T and unpacking the new tree from stdin"
   find "$T" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
   tar -C "$T" -xf -
   [ -x "$T/bin/sh" ] || die "the tarball had no /bin/sh: not a root filesystem?"
+  if [ -d "$K" ]; then
+    mkdir -p "$T/home"; find "$T/home" -mindepth 1 -maxdepth 1 -name olpc -exec rm -rf {} +
+    mv "$K" "$T/home/olpc"; say "kept the olpc profile (load with --fresh to start over)"
+  fi
   sync; do_mount
   say "loaded $TREE: $(sed -n 's/^PRETTY_NAME=//p' "$M/etc/os-release" 2>/dev/null | tr -d '"')$(du -sh "$M" 2>/dev/null | cut -f1 | sed 's/^/, /'); drive: $(df -h "$DM" | awk 'NR==2 { print $4 " free" }')"
   ;;
@@ -144,7 +157,8 @@ start)
   fi
   chroot "$M" /bin/sh -c 'd=$(readlink /var/lib/dbus 2>/dev/null) && mkdir -p "$d"
     [ -s /etc/machine-id ] || dbus-uuidgen --ensure=/etc/machine-id' || true
-  chroot "$M" /bin/sh -c 'id olpc >/dev/null 2>&1 || adduser -D -h /home/olpc olpc; [ -x /etc/init.d/S36gconf-schemas ] && /etc/init.d/S36gconf-schemas start' || true
+  # (-H: /home/olpc may already be there, kept by 'load'; then make sure olpc owns it, whatever uid it gets)
+  chroot "$M" /bin/sh -c 'id olpc >/dev/null 2>&1 || adduser -D -H -h /home/olpc olpc; mkdir -p /home/olpc && chown -R olpc:olpc /home/olpc; [ -x /etc/init.d/S36gconf-schemas ] && /etc/init.d/S36gconf-schemas start' || true
   # olpc must be in video for the DCON and backlight (the card's S12dcon-access opens them to that group)
   # (edits /etc/group directly: our BusyBox addgroup can't add a user to a group, "group 'olpc' in use")
   chroot "$M" /bin/sh -c 'id -nG olpc | grep -qw video || sed -i "/^video:/ s/\$/,olpc/; /^video:/ s/:,olpc\$/:olpc/" /etc/group' || true
@@ -178,5 +192,5 @@ status)
   for p in $pids; do printf '  %s %s %s\n' "$p" "$(readlink /proc/$p/root)" "$(tr '\0' ' ' < /proc/$p/cmdline | cut -c1-60)"; done
   command -v xo-lock >/dev/null 2>&1 && xo-lock show
   ;;
-*) sed -n '3,25p' "$0"; exit 2 ;;
+*) sed -n '3,26p' "$0"; exit 2 ;;
 esac
