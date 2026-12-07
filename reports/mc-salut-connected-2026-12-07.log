@@ -1,0 +1,660 @@
+(process:936): mcd-DEBUG: 20:58:36.041: telepathy-mission-control version 5.12.3
+(process:936): mc-plugins-DEBUG: 20:58:36.043: loader.c:144 could not load plugins from /usr/lib/mission-control-plugins.0: Error opening directory “/usr/lib/mission-control-plugins.0”: No such file or directory
+(process:936): mcd-DEBUG: 20:58:36.044: mcd_service_init: called
+(process:936): mcd-DEBUG: 20:58:36.045: mcd_account_manager_init: 
+(process:936): mcd-DEBUG: 20:58:36.045: plugin_iface_init: 
+(process:936): mcd-DEBUG: 20:58:36.045: mcd_account_manager_init: loading plugins
+(process:936): mcd-DEBUG: 20:58:36.046: mcd_account_manager_default_class_init: mcd_account_manager_default_class_init
+(process:936): mcd-DEBUG: 20:58:36.046: mcd_account_manager_default_init: mcd_account_manager_default_init
+(process:936): mcd-DEBUG: 20:58:36.046: sort_and_cache_plugins: found plugin default-gkeyfile [McdAccountManagerDefault; priority 0]
+GKeyFile (default) account storage backend
+(process:936): mcd-DEBUG: 20:58:36.047: _have_config: checking for /home/olpc/.mission-control/accounts/accounts.cfg
+(process:936): mcd-DEBUG: 20:58:36.048: _storage_load: listing from plugin default-gkeyfile [prio: 0]
+(process:936): mcd-DEBUG: 20:58:36.049: _storage_load: fetching salut/local_xmpp/account0 from plugin default-gkeyfile [prio: 0]
+(process:936): mcd-DEBUG: 20:58:36.049: _mcd_plugin_account_manager_connect_signal: connecting handler to default-gkeyfile plugin signal created 
+(process:936): mcd-DEBUG: 20:58:36.050: _mcd_plugin_account_manager_connect_signal: connecting handler to default-gkeyfile plugin signal altered 
+(process:936): mcd-DEBUG: 20:58:36.050: _mcd_plugin_account_manager_connect_signal: connecting handler to default-gkeyfile plugin signal toggled 
+(process:936): mcd-DEBUG: 20:58:36.050: _mcd_plugin_account_manager_connect_signal: connecting handler to default-gkeyfile plugin signal deleted 
+(process:936): mcd-DEBUG: 20:58:36.051: _mcd_plugin_account_manager_connect_signal: connecting handler to default-gkeyfile plugin signal altered-one 
+(process:936): mcd-DEBUG: 20:58:36.053: mcd_client_registry_constructed: Starting to look for clients
+(process:936): mcd-DEBUG: 20:58:36.076: _mcd_account_constructed: 0xb75e78a0 (salut/local_xmpp/account0)
+(process:936): mcd-DEBUG: 20:58:36.094: mcd_manager_setup: Manager salut created
+(process:936): mcd-DEBUG: 20:58:36.095: _mcd_mission_set_parent: child = 0xb75e3378, parent = 0xb77662e8
+(process:936): mcd-DEBUG: 20:58:36.095: add_account: adding account salut/local_xmpp/account0 (0xb75e78a0) from keyfile
+(process:936): mcd-DEBUG: 20:58:36.095: add_account: account salut/local_xmpp/account0 validity: 0
+(process:936): mcd-DEBUG: 20:58:36.095: mcd_account_manager_write_conf_async: updating all 1 accounts
+(process:936): mcd-DEBUG: 20:58:36.096: _storage_commit: flushing plugin default-gkeyfile to long term storage
+(process:936): mcd-DEBUG: 20:58:36.096: _mcd_plugin_account_manager_ready: Unblocking async account ops by default-gkeyfile
+(process:936): mcd-DEBUG: 20:58:36.096: release_load_accounts_lock: called, count is now 1
+(process:936): mcd-DEBUG: 20:58:36.097: _mcd_mission_set_parent: child = 0xb75e9120, parent = 0xb75de838
+(process:936): mcd-DEBUG: 20:58:36.097: mcd_plugin_register_transport: called
+(process:936): mcd-DEBUG: 20:58:36.097: mcd_plugin_register_account_connection: called
+(process:936): mcd-DEBUG: 20:58:36.098: mcd_account_would_like_to_connect: salut/local_xmpp/account0 not Valid
+(process:936): mcd-DEBUG: 20:58:36.098: mcd_service_constructed: called
+(process:936): mcd-DEBUG: 20:58:36.098: mcd_service_obtain_bus_name: Requesting MC dbus service
+(process:936): GLib-DEBUG: 20:58:36.103: g_unix_open_pipe() called with FD_CLOEXEC; please migrate to using O_CLOEXEC instead
+(process:936): mcd-DEBUG: 20:58:36.105: mcd_client_registry_list_names_cb: ListNames returned
+(process:936): mcd-DEBUG: 20:58:36.114: list_connection_names_cb: 0 connections
+(process:936): mcd-DEBUG: 20:58:36.115: get_inactivity_status_cb: error getting inactivity status: The name org.freedesktop.Telepathy.MissionControl.Tests.MCE was not provided by any .service files
+(process:936): mcd-DEBUG: 20:58:36.119: mcd_client_registry_list_activatable_names_cb: ListActivatableNames returned
+(process:936): mcd-DEBUG: 20:58:36.119: _mcd_client_registry_dec_startup_lock: 1 -> 0
+(process:936): mcd-DEBUG: 20:58:36.119: mcd_dispatcher_client_registry_ready_cb: All initial clients have been inspected
+(process:936): mcd-DEBUG: 20:58:36.132: on_manager_ready: manager salut is ready
+(process:936): mcd-DEBUG: 20:58:36.132: mcd_account_check_parameters: called for salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:36.132: release_load_accounts_lock: called, count is now 0
+(process:936): mcd-DEBUG: 20:58:36.138: _mcd_master_account_replace_transport: Checking salut/local_xmpp/account0 [0 conditions, 1 plugins]
+(process:936): mcd-DEBUG: 20:58:36.138: mcd_kludge_transport_get_transport_status: we are allegedly online
+(process:936): mcd-DEBUG: 20:58:36.139: mcd_account_connection_bind_transport: binding account salut/local_xmpp/account0 to transport 0xb75db338
+(process:936): mcd-DEBUG: 20:58:36.139: _mcd_account_maybe_autoconnect: connecting account salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:36.139: mcd_account_changed_property: called: RequestedPresence
+(process:936): mcd-DEBUG: 20:58:36.139: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 20:58:36.140: mcd_account_request_presence_int: Requested presence: 2 available (null)
+(process:936): mcd-DEBUG: 20:58:36.140: mcd_account_changed_property: called: ChangingPresence
+(process:936): mcd-DEBUG: 20:58:36.140: _mcd_account_dup_parameters: called
+(process:936): mcd-DEBUG: 20:58:36.140: _mcd_account_set_connection_status: salut/local_xmpp/account0: 1 because 1
+(process:936): mcd-DEBUG: 20:58:36.141: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:36.141: _mcd_account_set_connection_status: changing connection status from 2 to 1
+(process:936): mcd-DEBUG: 20:58:36.141: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 20:58:36.142: mcd_account_changed_property: called: ConnectionStatus
+(process:936): mcd-DEBUG: 20:58:36.142: mcd_account_changed_property: called: ConnectionStatusReason
+(process:936): mcd-DEBUG: 20:58:36.142: mcd_account_changed_property: called: ConnectionError
+(process:936): mcd-DEBUG: 20:58:36.143: mcd_account_changed_property: called: ConnectionErrorDetails
+(process:936): mcd-DEBUG: 20:58:36.151: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:36.151: emit_property_changed: called
+(process:936): mcd-DEBUG: 20:58:36.158: mcd_account_connection_bind_transport: account salut/local_xmpp/account0 transport remains 0xb75db338
+(process:936): mcd-DEBUG: 20:58:36.159: _mcd_mission_set_parent: child = 0xb75dc8c0, parent = 0xb75e3378
+(process:936): mcd-DEBUG: 20:58:36.159: mcd_manager_create_connection: Created a connection 0xb75dc8c0 for account: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:36.160: _mcd_connection_connect: called for 0xb75dc8c0, account salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:36.160: _mcd_connection_connect_with_params: Trying connect account: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:36.160: _mcd_account_set_connection_status: salut/local_xmpp/account0: 1 because 1
+(process:936): mcd-DEBUG: 20:58:36.160: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:36.161: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:36.974: request_connection_cb: created /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2
+(process:936): mcd-DEBUG: 20:58:36.981: _mcd_connection_set_tp_connection: new connection is 0xb7e93ab0
+(process:936): mcd-DEBUG: 20:58:36.981: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 20:58:36.981: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 20:58:36.995: emit_property_changed: called
+(process:936): mcd-DEBUG: 20:58:37.001: on_connection_status_changed: status_changed called from tp (2)
+(process:936): mcd-DEBUG: 20:58:37.006: _mcd_connection_update_client_caps: Sending client caps to connection
+(process:936): mcd-DEBUG: 20:58:37.022: mcd_connection_early_get_statuses_cb: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2: Early Get(Statuses) succeeded
+(process:936): mcd-DEBUG: 20:58:37.022: presence_get_statuses_cb: account salut/local_xmpp/account0:
+(process:936): mcd-DEBUG: 20:58:37.022: presence_get_statuses_cb:   dnd
+(process:936): mcd-DEBUG: 20:58:37.023: presence_get_statuses_cb:   available
+(process:936): mcd-DEBUG: 20:58:37.023: presence_get_statuses_cb:   away
+(process:936): mcd-DEBUG: 20:58:37.023: _mcd_connection_set_presence: Setting status 'available' of type 2 ('available' was requested)
+(process:936): mcd-DEBUG: 20:58:37.032: _mcd_dispatcher_add_connection: 0xb75e9120: 0xb75dc8c0 (/org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2)
+(process:936): mcd-DEBUG: 20:58:37.032: _mcd_connection_start_dispatching: 0xb75dc8c0
+(process:936): mcd-DEBUG: 20:58:37.034: _mcd_connection_update_client_caps: Sending client caps to connection
+(process:936): mcd-DEBUG: 20:58:37.034: mcd_connection_done_task_before_connect: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2: Calling Connect()
+(process:936): mcd-DEBUG: 20:58:37.076: on_connection_status_changed: status_changed called from tp (2)
+(process:936): mcd-DEBUG: 20:58:37.076: mcd_connection_invalidated_cb: Proxy destroyed (Network error)!
+(process:936): mcd-DEBUG: 20:58:37.076: _mcd_connection_release_tp_connection: 0xb75dc8c0
+(process:936): mcd-DEBUG: 20:58:37.077: _mcd_account_set_connection_status: salut/local_xmpp/account0: 2 because 2
+(process:936): mcd-DEBUG: 20:58:37.077: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:37.077: _mcd_account_set_connection_status: changing detailed D-Bus error from '' to 'org.freedesktop.Telepathy.Error.NetworkError'
+(process:936): mcd-DEBUG: 20:58:37.077: _mcd_account_set_connection_status: changing error details
+(process:936): mcd-DEBUG: 20:58:37.077: _mcd_account_set_connection_status: changing connection status from 1 to 2
+(process:936): mcd-DEBUG: 20:58:37.078: _mcd_account_set_connection_status: changing connection status reason from 1 to 2
+(process:936): mcd-DEBUG: 20:58:37.078: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 20:58:37.078: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 20:58:37.092: mcd_account_changed_property: called: ConnectionStatus
+(process:936): mcd-DEBUG: 20:58:37.093: mcd_account_changed_property: called: ConnectionStatusReason
+(process:936): mcd-DEBUG: 20:58:37.093: mcd_account_changed_property: called: ConnectionError
+(process:936): mcd-DEBUG: 20:58:37.093: mcd_account_changed_property: called: ConnectionErrorDetails
+(process:936): mcd-DEBUG: 20:58:37.094: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:37.094: emit_property_changed: called
+(process:936): mcd-DEBUG: 20:58:37.096: mcd_connection_invalidated_cb: Preparing for reconnection in 3 seconds
+(process:936): mcd-DEBUG: 20:58:37.096: on_connection_ready: got error: Network error
+(process:936): mcd-DEBUG: 20:58:37.107: connect_cb: called for connection 0xb75dc8c0
+
+(process:936): mcd-WARNING **: 20:58:37.107: connect_cb: tp_conn_connect failed: Unable to initialize the avahi client: Failed to create avahi client: An unexpected D-Bus error occurred
+(process:936): mcd-DEBUG: 20:58:37.180: dbusprop_get: org.freedesktop.Telepathy.AccountManager, ValidAccounts
+(process:936): mcd-DEBUG: 20:58:37.180: get_mcddbusprop: org.freedesktop.Telepathy.AccountManager, ValidAccounts
+(process:936): mcd-DEBUG: 20:58:37.180: get_valid_accounts: called
+(process:936): mcd-DEBUG: 20:58:37.275: _mcd_account_manager_create_account: called
+(process:936): mcd-DEBUG: 20:58:37.276: update_storage: MCP:default-gkeyfile -> store gabble/jabber/c7fd34d20c4abfeb22fb9666856451fd3aaede6e_40jabber_2esugarlabs_2eorg0.manager
+(process:936): mcd-DEBUG: 20:58:37.276: update_storage: MCP:default-gkeyfile -> store gabble/jabber/c7fd34d20c4abfeb22fb9666856451fd3aaede6e_40jabber_2esugarlabs_2eorg0.protocol
+(process:936): mcd-DEBUG: 20:58:37.277: update_storage: MCP:default-gkeyfile -> store gabble/jabber/c7fd34d20c4abfeb22fb9666856451fd3aaede6e_40jabber_2esugarlabs_2eorg0.DisplayName
+(process:936): mcd-DEBUG: 20:58:37.277: _mcd_account_constructed: 0xb75e9d70 (gabble/jabber/c7fd34d20c4abfeb22fb9666856451fd3aaede6e_40jabber_2esugarlabs_2eorg0)
+(process:936): mcd-DEBUG: 20:58:37.281: mcd_manager_setup: Manager gabble created
+(process:936): mcd-DEBUG: 20:58:37.281: _mcd_mission_set_parent: child = 0xb75cfc38, parent = 0xb77662e8
+(process:936): mcd-DEBUG: 20:58:37.295: on_manager_ready: manager gabble is ready
+(process:936): mcd-DEBUG: 20:58:37.295: on_manager_ready: got error: The name org.freedesktop.Telepathy.ConnectionManager.gabble was not provided by any .service files
+(process:936): mcd-DEBUG: 20:58:37.296: _mcd_account_set_parameters: called
+(process:936): mcd-DEBUG: 20:58:37.296: _storage_commit: flushing plugin default-gkeyfile gabble/jabber/c7fd34d20c4abfeb22fb9666856451fd3aaede6e_40jabber_2esugarlabs_2eorg0 to long term storage
+(process:936): mcd-DEBUG: 20:58:37.297: _have_config: checking for /home/olpc/.mission-control/accounts/accounts.cfg
+(process:936): mcd-DEBUG: 20:58:37.314: mcd_account_delete: Forcing Account.Removed for gabble/jabber/c7fd34d20c4abfeb22fb9666856451fd3aaede6e_40jabber_2esugarlabs_2eorg0
+(process:936): mcd-DEBUG: 20:58:37.314: mcd_account_manager_write_conf_async: updating all 1 accounts
+(process:936): mcd-DEBUG: 20:58:37.315: _storage_commit: flushing plugin default-gkeyfile to long term storage
+(process:936): mcd-DEBUG: 20:58:37.319: mcd_account_would_like_to_connect: gabble/jabber/c7fd34d20c4abfeb22fb9666856451fd3aaede6e_40jabber_2esugarlabs_2eorg0 not Enabled
+(process:936): mcd-DEBUG: 20:58:37.325: _mcd_account_dispose: 0xb75e9d70 (gabble/jabber/c7fd34d20c4abfeb22fb9666856451fd3aaede6e_40jabber_2esugarlabs_2eorg0)
+(process:936): mcd-DEBUG: 20:58:37.325: _mcd_account_finalize: 0xb75e9d70 (gabble/jabber/c7fd34d20c4abfeb22fb9666856451fd3aaede6e_40jabber_2esugarlabs_2eorg0)
+(process:936): mcd-DEBUG: 20:58:37.338: dbusprop_get: org.freedesktop.Telepathy.Account, Connection
+(process:936): mcd-DEBUG: 20:58:37.339: get_mcddbusprop: org.freedesktop.Telepathy.Account, Connection
+(process:936): mcd-DEBUG: 20:58:37.353: get_mcddbusprop: org.freedesktop.Telepathy.Account, Enabled
+(process:936): mcd-DEBUG: 20:58:37.353: set_enabled: called for salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:37.379: dbusprop_get: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 20:58:37.379: get_mcddbusprop: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 20:58:38.258: _mcd_client_registry_found_name: Registering client org.freedesktop.Telepathy.Client.Sugar
+(process:936): mcd-DEBUG: 20:58:38.259: mcd_client_proxy_constructed: org.freedesktop.Telepathy.Client.Sugar
+(process:936): mcd-DEBUG: 20:58:38.261: mcd_client_proxy_introspect: No .client file for org.freedesktop.Telepathy.Client.Sugar. Ask on D-Bus.
+(process:936): mcd-DEBUG: 20:58:39.951: _mcd_client_proxy_add_interfaces: org.freedesktop.Telepathy.Client.Sugar: org.freedesktop.Telepathy.Client
+(process:936): mcd-DEBUG: 20:58:39.952: _mcd_client_proxy_add_interfaces: org.freedesktop.Telepathy.Client.Sugar: org.freedesktop.Telepathy.Client.Approver
+(process:936): mcd-DEBUG: 20:58:39.952: _mcd_client_proxy_add_interfaces: org.freedesktop.Telepathy.Client.Sugar: org.freedesktop.Telepathy.Client.Handler
+(process:936): mcd-DEBUG: 20:58:39.952: _mcd_client_proxy_add_interfaces: org.freedesktop.Telepathy.Client.Sugar: org.freedesktop.DBus.Properties
+(process:936): mcd-DEBUG: 20:58:39.952: _mcd_client_proxy_add_interfaces: org.freedesktop.Telepathy.Client.Sugar: org.freedesktop.Telepathy.Client.Interface.Requests
+(process:936): mcd-DEBUG: 20:58:39.953: _mcd_client_proxy_get_interfaces_cb: Client org.freedesktop.Telepathy.Client.Sugar
+(process:936): mcd-DEBUG: 20:58:39.953: _mcd_client_proxy_get_interfaces_cb: org.freedesktop.Telepathy.Client.Sugar is an Approver
+(process:936): mcd-DEBUG: 20:58:39.954: _mcd_client_proxy_get_interfaces_cb: org.freedesktop.Telepathy.Client.Sugar is a Handler
+(process:936): mcd-DEBUG: 20:58:39.972: _mcd_client_proxy_handler_get_all_cb: org.freedesktop.Telepathy.Client.Sugar has 1 HandlerChannelFilter entries
+(process:936): mcd-DEBUG: 20:58:39.973: _mcd_client_proxy_handler_get_all_cb: org.freedesktop.Telepathy.Client.Sugar has BypassApproval=F
+(process:936): mcd-DEBUG: 20:58:39.973: _mcd_client_proxy_handler_get_all_cb: org.freedesktop.Telepathy.Client.Sugar has BypassObservers=F
+(process:936): mcd-DEBUG: 20:58:39.973: _mcd_client_proxy_dup_handler_capabilities: org.freedesktop.Telepathy.Client.Sugar:
+(process:936): mcd-DEBUG: 20:58:39.973: _mcd_client_proxy_dup_handler_capabilities: - 1 channel filters
+(process:936): mcd-DEBUG: 20:58:39.974: _mcd_client_proxy_dup_handler_capabilities: - 0 capability tokens:
+(process:936): mcd-DEBUG: 20:58:39.974: _mcd_client_proxy_dup_handler_capabilities: -end-
+(process:936): mcd-DEBUG: 20:58:39.974: _mcd_connection_update_client_caps: Sending client caps to connection
+
+(process:936): tp-glib-CRITICAL **: 20:58:39.974: tp_cli_connection_interface_contact_capabilities_call_update_capabilities: assertion 'TP_IS_CONNECTION (proxy)' failed
+(process:936): mcd-DEBUG: 20:58:39.975: mcd_client_registry_ready_cb: org.freedesktop.Telepathy.Client.Sugar
+(process:936): mcd-DEBUG: 20:58:40.579: mcd_connection_reconnect: 0xb75dc8c0
+(process:936): mcd-DEBUG: 20:58:40.580: _mcd_connection_attempt: called for 0xb75dc8c0, account salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:40.580: _mcd_account_dup_parameters: called
+(process:936): mcd-DEBUG: 20:58:40.580: _mcd_account_set_connection_status: salut/local_xmpp/account0: 1 because 1
+(process:936): mcd-DEBUG: 20:58:40.581: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:40.581: _mcd_account_set_connection_status: changing connection status from 2 to 1
+(process:936): mcd-DEBUG: 20:58:40.581: _mcd_account_set_connection_status: changing connection status reason from 2 to 1
+(process:936): mcd-DEBUG: 20:58:40.581: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 20:58:40.581: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 20:58:40.582: mcd_account_changed_property: called: ConnectionStatus
+(process:936): mcd-DEBUG: 20:58:40.582: mcd_account_changed_property: called: ConnectionStatusReason
+(process:936): mcd-DEBUG: 20:58:40.583: mcd_account_changed_property: called: ConnectionError
+(process:936): mcd-DEBUG: 20:58:40.583: mcd_account_changed_property: called: ConnectionErrorDetails
+(process:936): mcd-DEBUG: 20:58:40.583: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:40.584: emit_property_changed: called
+(process:936): mcd-DEBUG: 20:58:40.586: mcd_account_connection_bind_transport: account salut/local_xmpp/account0 transport remains 0xb75db338
+(process:936): mcd-DEBUG: 20:58:40.586: _mcd_connection_connect: called for 0xb75dc8c0, account salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:40.586: _mcd_connection_connect_with_params: Trying connect account: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:40.590: _mcd_account_set_connection_status: salut/local_xmpp/account0: 1 because 1
+(process:936): mcd-DEBUG: 20:58:40.591: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:40.591: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:40.619: request_connection_cb: created /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2
+(process:936): mcd-DEBUG: 20:58:40.634: _mcd_connection_set_tp_connection: new connection is 0xb75db650
+(process:936): mcd-DEBUG: 20:58:40.634: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 20:58:40.634: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 20:58:40.648: emit_property_changed: called
+(process:936): mcd-DEBUG: 20:58:40.661: on_connection_status_changed: status_changed called from tp (2)
+(process:936): mcd-DEBUG: 20:58:40.676: _mcd_client_proxy_dup_handler_capabilities: org.freedesktop.Telepathy.Client.Sugar:
+(process:936): mcd-DEBUG: 20:58:40.676: _mcd_client_proxy_dup_handler_capabilities: - 1 channel filters
+(process:936): mcd-DEBUG: 20:58:40.677: _mcd_client_proxy_dup_handler_capabilities: - 0 capability tokens:
+(process:936): mcd-DEBUG: 20:58:40.677: _mcd_client_proxy_dup_handler_capabilities: -end-
+(process:936): mcd-DEBUG: 20:58:40.677: _mcd_connection_update_client_caps: Sending client caps to connection
+(process:936): mcd-DEBUG: 20:58:40.685: mcd_connection_early_get_statuses_cb: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2: Early Get(Statuses) succeeded
+(process:936): mcd-DEBUG: 20:58:40.685: presence_get_statuses_cb: account salut/local_xmpp/account0:
+(process:936): mcd-DEBUG: 20:58:40.685: presence_get_statuses_cb:   dnd
+(process:936): mcd-DEBUG: 20:58:40.685: presence_get_statuses_cb:   available
+(process:936): mcd-DEBUG: 20:58:40.686: presence_get_statuses_cb:   away
+(process:936): mcd-DEBUG: 20:58:40.686: _mcd_connection_set_presence: Setting status 'available' of type 2 ('available' was requested)
+(process:936): mcd-DEBUG: 20:58:40.693: _mcd_dispatcher_add_connection: 0xb75e9120: 0xb75dc8c0 (/org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2)
+(process:936): mcd-DEBUG: 20:58:40.694: _mcd_client_proxy_dup_handler_capabilities: org.freedesktop.Telepathy.Client.Sugar:
+(process:936): mcd-DEBUG: 20:58:40.694: _mcd_client_proxy_dup_handler_capabilities: - 1 channel filters
+(process:936): mcd-DEBUG: 20:58:40.694: _mcd_client_proxy_dup_handler_capabilities: - 0 capability tokens:
+(process:936): mcd-DEBUG: 20:58:40.694: _mcd_client_proxy_dup_handler_capabilities: -end-
+(process:936): mcd-DEBUG: 20:58:40.694: _mcd_connection_start_dispatching: 0xb75dc8c0
+(process:936): mcd-DEBUG: 20:58:40.696: _mcd_connection_update_client_caps: Sending client caps to connection
+(process:936): mcd-DEBUG: 20:58:40.711: mcd_connection_done_task_before_connect: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2: Calling Connect()
+(process:936): mcd-DEBUG: 20:58:40.713: dbusprop_get: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 20:58:40.713: get_mcddbusprop: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 20:58:40.748: on_connection_status_changed: status_changed called from tp (2)
+(process:936): mcd-DEBUG: 20:58:40.749: mcd_connection_invalidated_cb: Proxy destroyed (Network error)!
+(process:936): mcd-DEBUG: 20:58:40.749: _mcd_connection_release_tp_connection: 0xb75dc8c0
+(process:936): mcd-DEBUG: 20:58:40.749: _mcd_account_set_connection_status: salut/local_xmpp/account0: 2 because 2
+(process:936): mcd-DEBUG: 20:58:40.750: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:40.750: _mcd_account_set_connection_status: changing error details
+(process:936): mcd-DEBUG: 20:58:40.750: _mcd_account_set_connection_status: changing connection status from 1 to 2
+(process:936): mcd-DEBUG: 20:58:40.750: _mcd_account_set_connection_status: changing connection status reason from 1 to 2
+(process:936): mcd-DEBUG: 20:58:40.750: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 20:58:40.751: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 20:58:40.767: mcd_account_changed_property: called: ConnectionStatus
+(process:936): mcd-DEBUG: 20:58:40.767: mcd_account_changed_property: called: ConnectionStatusReason
+(process:936): mcd-DEBUG: 20:58:40.768: mcd_account_changed_property: called: ConnectionError
+(process:936): mcd-DEBUG: 20:58:40.768: mcd_account_changed_property: called: ConnectionErrorDetails
+(process:936): mcd-DEBUG: 20:58:40.768: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:40.768: emit_property_changed: called
+(process:936): mcd-DEBUG: 20:58:40.771: mcd_connection_invalidated_cb: Preparing for reconnection in 9 seconds
+(process:936): mcd-DEBUG: 20:58:40.771: on_connection_ready: got error: Network error
+(process:936): mcd-DEBUG: 20:58:40.775: connect_cb: called for connection 0xb75dc8c0
+
+(process:936): mcd-WARNING **: 20:58:40.775: connect_cb: tp_conn_connect failed: Unable to initialize the avahi client: Failed to create avahi client: An unexpected D-Bus error occurred
+(process:936): mcd-DEBUG: 20:58:40.850: dbusprop_get: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 20:58:40.850: get_mcddbusprop: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 20:58:49.584: mcd_connection_reconnect: 0xb75dc8c0
+(process:936): mcd-DEBUG: 20:58:49.585: _mcd_connection_attempt: called for 0xb75dc8c0, account salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:49.585: _mcd_account_dup_parameters: called
+(process:936): mcd-DEBUG: 20:58:49.585: _mcd_account_set_connection_status: salut/local_xmpp/account0: 1 because 1
+(process:936): mcd-DEBUG: 20:58:49.586: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:49.586: _mcd_account_set_connection_status: changing connection status from 2 to 1
+(process:936): mcd-DEBUG: 20:58:49.586: _mcd_account_set_connection_status: changing connection status reason from 2 to 1
+(process:936): mcd-DEBUG: 20:58:49.586: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 20:58:49.586: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 20:58:49.587: mcd_account_changed_property: called: ConnectionStatus
+(process:936): mcd-DEBUG: 20:58:49.587: mcd_account_changed_property: called: ConnectionStatusReason
+(process:936): mcd-DEBUG: 20:58:49.588: mcd_account_changed_property: called: ConnectionError
+(process:936): mcd-DEBUG: 20:58:49.588: mcd_account_changed_property: called: ConnectionErrorDetails
+(process:936): mcd-DEBUG: 20:58:49.588: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:49.588: emit_property_changed: called
+(process:936): mcd-DEBUG: 20:58:49.592: mcd_account_connection_bind_transport: account salut/local_xmpp/account0 transport remains 0xb75db338
+(process:936): mcd-DEBUG: 20:58:49.593: _mcd_connection_connect: called for 0xb75dc8c0, account salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:49.593: _mcd_connection_connect_with_params: Trying connect account: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:49.593: _mcd_account_set_connection_status: salut/local_xmpp/account0: 1 because 1
+(process:936): mcd-DEBUG: 20:58:49.594: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:49.594: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:49.638: dbusprop_get: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 20:58:49.638: get_mcddbusprop: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 20:58:49.834: request_connection_cb: created /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2
+(process:936): mcd-DEBUG: 20:58:49.846: _mcd_connection_set_tp_connection: new connection is 0xb75db640
+(process:936): mcd-DEBUG: 20:58:49.846: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 20:58:49.847: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 20:58:49.864: emit_property_changed: called
+(process:936): mcd-DEBUG: 20:58:49.883: on_connection_status_changed: status_changed called from tp (2)
+(process:936): mcd-DEBUG: 20:58:49.885: _mcd_client_proxy_dup_handler_capabilities: org.freedesktop.Telepathy.Client.Sugar:
+(process:936): mcd-DEBUG: 20:58:49.894: _mcd_client_proxy_dup_handler_capabilities: - 1 channel filters
+(process:936): mcd-DEBUG: 20:58:49.894: _mcd_client_proxy_dup_handler_capabilities: - 0 capability tokens:
+(process:936): mcd-DEBUG: 20:58:49.894: _mcd_client_proxy_dup_handler_capabilities: -end-
+(process:936): mcd-DEBUG: 20:58:49.895: _mcd_connection_update_client_caps: Sending client caps to connection
+(process:936): mcd-DEBUG: 20:58:49.928: mcd_connection_early_get_statuses_cb: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2: Early Get(Statuses) succeeded
+(process:936): mcd-DEBUG: 20:58:49.929: presence_get_statuses_cb: account salut/local_xmpp/account0:
+(process:936): mcd-DEBUG: 20:58:49.929: presence_get_statuses_cb:   dnd
+(process:936): mcd-DEBUG: 20:58:49.929: presence_get_statuses_cb:   available
+(process:936): mcd-DEBUG: 20:58:49.937: presence_get_statuses_cb:   away
+(process:936): mcd-DEBUG: 20:58:49.937: _mcd_connection_set_presence: Setting status 'available' of type 2 ('available' was requested)
+(process:936): mcd-DEBUG: 20:58:49.939: _mcd_dispatcher_add_connection: 0xb75e9120: 0xb75dc8c0 (/org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2)
+(process:936): mcd-DEBUG: 20:58:49.939: _mcd_client_proxy_dup_handler_capabilities: org.freedesktop.Telepathy.Client.Sugar:
+(process:936): mcd-DEBUG: 20:58:49.939: _mcd_client_proxy_dup_handler_capabilities: - 1 channel filters
+(process:936): mcd-DEBUG: 20:58:49.939: _mcd_client_proxy_dup_handler_capabilities: - 0 capability tokens:
+(process:936): mcd-DEBUG: 20:58:49.940: _mcd_client_proxy_dup_handler_capabilities: -end-
+(process:936): mcd-DEBUG: 20:58:49.940: _mcd_connection_start_dispatching: 0xb75dc8c0
+(process:936): mcd-DEBUG: 20:58:49.941: _mcd_connection_update_client_caps: Sending client caps to connection
+(process:936): mcd-DEBUG: 20:58:49.942: mcd_connection_done_task_before_connect: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2: Calling Connect()
+(process:936): mcd-DEBUG: 20:58:49.989: on_connection_status_changed: status_changed called from tp (2)
+(process:936): mcd-DEBUG: 20:58:49.989: mcd_connection_invalidated_cb: Proxy destroyed (Network error)!
+(process:936): mcd-DEBUG: 20:58:49.989: _mcd_connection_release_tp_connection: 0xb75dc8c0
+(process:936): mcd-DEBUG: 20:58:49.990: _mcd_account_set_connection_status: salut/local_xmpp/account0: 2 because 2
+(process:936): mcd-DEBUG: 20:58:49.990: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:49.990: _mcd_account_set_connection_status: changing error details
+(process:936): mcd-DEBUG: 20:58:49.990: _mcd_account_set_connection_status: changing connection status from 1 to 2
+(process:936): mcd-DEBUG: 20:58:49.991: _mcd_account_set_connection_status: changing connection status reason from 1 to 2
+(process:936): mcd-DEBUG: 20:58:49.991: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 20:58:49.991: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 20:58:50.003: mcd_account_changed_property: called: ConnectionStatus
+(process:936): mcd-DEBUG: 20:58:50.003: mcd_account_changed_property: called: ConnectionStatusReason
+(process:936): mcd-DEBUG: 20:58:50.004: mcd_account_changed_property: called: ConnectionError
+(process:936): mcd-DEBUG: 20:58:50.004: mcd_account_changed_property: called: ConnectionErrorDetails
+(process:936): mcd-DEBUG: 20:58:50.004: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:58:50.004: emit_property_changed: called
+(process:936): mcd-DEBUG: 20:58:50.007: mcd_connection_invalidated_cb: Preparing for reconnection in 27 seconds
+(process:936): mcd-DEBUG: 20:58:50.007: on_connection_ready: got error: Network error
+(process:936): mcd-DEBUG: 20:58:50.013: connect_cb: called for connection 0xb75dc8c0
+
+(process:936): mcd-WARNING **: 20:58:50.013: connect_cb: tp_conn_connect failed: Unable to initialize the avahi client: Failed to create avahi client: An unexpected D-Bus error occurred
+(process:936): mcd-DEBUG: 20:58:50.106: dbusprop_get: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 20:58:50.106: get_mcddbusprop: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 20:59:17.601: mcd_connection_reconnect: 0xb75dc8c0
+(process:936): mcd-DEBUG: 20:59:17.602: _mcd_connection_attempt: called for 0xb75dc8c0, account salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:59:17.602: _mcd_account_dup_parameters: called
+(process:936): mcd-DEBUG: 20:59:17.603: _mcd_account_set_connection_status: salut/local_xmpp/account0: 1 because 1
+(process:936): mcd-DEBUG: 20:59:17.603: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:59:17.603: _mcd_account_set_connection_status: changing connection status from 2 to 1
+(process:936): mcd-DEBUG: 20:59:17.603: _mcd_account_set_connection_status: changing connection status reason from 2 to 1
+(process:936): mcd-DEBUG: 20:59:17.603: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 20:59:17.604: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 20:59:17.604: mcd_account_changed_property: called: ConnectionStatus
+(process:936): mcd-DEBUG: 20:59:17.605: mcd_account_changed_property: called: ConnectionStatusReason
+(process:936): mcd-DEBUG: 20:59:17.605: mcd_account_changed_property: called: ConnectionError
+(process:936): mcd-DEBUG: 20:59:17.605: mcd_account_changed_property: called: ConnectionErrorDetails
+(process:936): mcd-DEBUG: 20:59:17.605: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:59:17.606: emit_property_changed: called
+(process:936): mcd-DEBUG: 20:59:17.608: mcd_account_connection_bind_transport: account salut/local_xmpp/account0 transport remains 0xb75db338
+(process:936): mcd-DEBUG: 20:59:17.608: _mcd_connection_connect: called for 0xb75dc8c0, account salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:59:17.608: _mcd_connection_connect_with_params: Trying connect account: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:59:17.613: _mcd_account_set_connection_status: salut/local_xmpp/account0: 1 because 1
+(process:936): mcd-DEBUG: 20:59:17.613: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:59:17.613: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:59:17.655: dbusprop_get: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 20:59:17.656: get_mcddbusprop: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 20:59:17.854: request_connection_cb: created /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2
+(process:936): mcd-DEBUG: 20:59:17.864: _mcd_connection_set_tp_connection: new connection is 0xb75db630
+(process:936): mcd-DEBUG: 20:59:17.864: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 20:59:17.865: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 20:59:17.887: emit_property_changed: called
+(process:936): mcd-DEBUG: 20:59:17.901: on_connection_status_changed: status_changed called from tp (2)
+(process:936): mcd-DEBUG: 20:59:17.905: _mcd_client_proxy_dup_handler_capabilities: org.freedesktop.Telepathy.Client.Sugar:
+(process:936): mcd-DEBUG: 20:59:17.905: _mcd_client_proxy_dup_handler_capabilities: - 1 channel filters
+(process:936): mcd-DEBUG: 20:59:17.906: _mcd_client_proxy_dup_handler_capabilities: - 0 capability tokens:
+(process:936): mcd-DEBUG: 20:59:17.906: _mcd_client_proxy_dup_handler_capabilities: -end-
+(process:936): mcd-DEBUG: 20:59:17.906: _mcd_connection_update_client_caps: Sending client caps to connection
+(process:936): mcd-DEBUG: 20:59:17.939: mcd_connection_early_get_statuses_cb: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2: Early Get(Statuses) succeeded
+(process:936): mcd-DEBUG: 20:59:17.939: presence_get_statuses_cb: account salut/local_xmpp/account0:
+(process:936): mcd-DEBUG: 20:59:17.940: presence_get_statuses_cb:   dnd
+(process:936): mcd-DEBUG: 20:59:17.940: presence_get_statuses_cb:   available
+(process:936): mcd-DEBUG: 20:59:17.940: presence_get_statuses_cb:   away
+(process:936): mcd-DEBUG: 20:59:17.940: _mcd_connection_set_presence: Setting status 'available' of type 2 ('available' was requested)
+(process:936): mcd-DEBUG: 20:59:17.945: _mcd_dispatcher_add_connection: 0xb75e9120: 0xb75dc8c0 (/org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2)
+(process:936): mcd-DEBUG: 20:59:17.946: _mcd_client_proxy_dup_handler_capabilities: org.freedesktop.Telepathy.Client.Sugar:
+(process:936): mcd-DEBUG: 20:59:17.946: _mcd_client_proxy_dup_handler_capabilities: - 1 channel filters
+(process:936): mcd-DEBUG: 20:59:17.946: _mcd_client_proxy_dup_handler_capabilities: - 0 capability tokens:
+(process:936): mcd-DEBUG: 20:59:17.947: _mcd_client_proxy_dup_handler_capabilities: -end-
+(process:936): mcd-DEBUG: 20:59:17.947: _mcd_connection_start_dispatching: 0xb75dc8c0
+(process:936): mcd-DEBUG: 20:59:17.952: _mcd_connection_update_client_caps: Sending client caps to connection
+(process:936): mcd-DEBUG: 20:59:17.964: mcd_connection_done_task_before_connect: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2: Calling Connect()
+(process:936): mcd-DEBUG: 20:59:17.995: on_connection_status_changed: status_changed called from tp (2)
+(process:936): mcd-DEBUG: 20:59:17.996: mcd_connection_invalidated_cb: Proxy destroyed (Network error)!
+(process:936): mcd-DEBUG: 20:59:17.996: _mcd_connection_release_tp_connection: 0xb75dc8c0
+(process:936): mcd-DEBUG: 20:59:18.008: _mcd_account_set_connection_status: salut/local_xmpp/account0: 2 because 2
+(process:936): mcd-DEBUG: 20:59:18.008: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:59:18.008: _mcd_account_set_connection_status: changing error details
+(process:936): mcd-DEBUG: 20:59:18.009: _mcd_account_set_connection_status: changing connection status from 1 to 2
+(process:936): mcd-DEBUG: 20:59:18.009: _mcd_account_set_connection_status: changing connection status reason from 1 to 2
+(process:936): mcd-DEBUG: 20:59:18.009: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 20:59:18.009: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 20:59:18.015: mcd_account_changed_property: called: ConnectionStatus
+(process:936): mcd-DEBUG: 20:59:18.015: mcd_account_changed_property: called: ConnectionStatusReason
+(process:936): mcd-DEBUG: 20:59:18.015: mcd_account_changed_property: called: ConnectionError
+(process:936): mcd-DEBUG: 20:59:18.016: mcd_account_changed_property: called: ConnectionErrorDetails
+(process:936): mcd-DEBUG: 20:59:18.016: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 20:59:18.016: emit_property_changed: called
+(process:936): mcd-DEBUG: 20:59:18.018: mcd_connection_invalidated_cb: Preparing for reconnection in 81 seconds
+(process:936): mcd-DEBUG: 20:59:18.019: on_connection_ready: got error: Network error
+(process:936): mcd-DEBUG: 20:59:18.029: connect_cb: called for connection 0xb75dc8c0
+
+(process:936): mcd-WARNING **: 20:59:18.029: connect_cb: tp_conn_connect failed: Unable to initialize the avahi client: Failed to create avahi client: An unexpected D-Bus error occurred
+(process:936): mcd-DEBUG: 20:59:18.128: dbusprop_get: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 20:59:18.128: get_mcddbusprop: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 21:00:39.655: mcd_connection_reconnect: 0xb75dc8c0
+(process:936): mcd-DEBUG: 21:00:39.656: _mcd_connection_attempt: called for 0xb75dc8c0, account salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:00:39.656: _mcd_account_dup_parameters: called
+(process:936): mcd-DEBUG: 21:00:39.657: _mcd_account_set_connection_status: salut/local_xmpp/account0: 1 because 1
+(process:936): mcd-DEBUG: 21:00:39.657: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:00:39.657: _mcd_account_set_connection_status: changing connection status from 2 to 1
+(process:936): mcd-DEBUG: 21:00:39.657: _mcd_account_set_connection_status: changing connection status reason from 2 to 1
+(process:936): mcd-DEBUG: 21:00:39.657: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 21:00:39.658: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 21:00:39.658: mcd_account_changed_property: called: ConnectionStatus
+(process:936): mcd-DEBUG: 21:00:39.659: mcd_account_changed_property: called: ConnectionStatusReason
+(process:936): mcd-DEBUG: 21:00:39.659: mcd_account_changed_property: called: ConnectionError
+(process:936): mcd-DEBUG: 21:00:39.659: mcd_account_changed_property: called: ConnectionErrorDetails
+(process:936): mcd-DEBUG: 21:00:39.660: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:00:39.660: emit_property_changed: called
+(process:936): mcd-DEBUG: 21:00:39.665: mcd_account_connection_bind_transport: account salut/local_xmpp/account0 transport remains 0xb75db338
+(process:936): mcd-DEBUG: 21:00:39.665: _mcd_connection_connect: called for 0xb75dc8c0, account salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:00:39.666: _mcd_connection_connect_with_params: Trying connect account: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:00:39.666: _mcd_account_set_connection_status: salut/local_xmpp/account0: 1 because 1
+(process:936): mcd-DEBUG: 21:00:39.666: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:00:39.666: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:00:39.707: dbusprop_get: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 21:00:39.707: get_mcddbusprop: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 21:00:39.905: request_connection_cb: created /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2
+(process:936): mcd-DEBUG: 21:00:39.913: _mcd_connection_set_tp_connection: new connection is 0xb75db660
+(process:936): mcd-DEBUG: 21:00:39.913: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 21:00:39.914: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 21:00:39.934: emit_property_changed: called
+(process:936): mcd-DEBUG: 21:00:39.936: on_connection_status_changed: status_changed called from tp (2)
+(process:936): mcd-DEBUG: 21:00:39.968: _mcd_client_proxy_dup_handler_capabilities: org.freedesktop.Telepathy.Client.Sugar:
+(process:936): mcd-DEBUG: 21:00:39.969: _mcd_client_proxy_dup_handler_capabilities: - 1 channel filters
+(process:936): mcd-DEBUG: 21:00:39.969: _mcd_client_proxy_dup_handler_capabilities: - 0 capability tokens:
+(process:936): mcd-DEBUG: 21:00:39.969: _mcd_client_proxy_dup_handler_capabilities: -end-
+(process:936): mcd-DEBUG: 21:00:39.969: _mcd_connection_update_client_caps: Sending client caps to connection
+(process:936): mcd-DEBUG: 21:00:40.001: mcd_connection_early_get_statuses_cb: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2: Early Get(Statuses) succeeded
+(process:936): mcd-DEBUG: 21:00:40.002: presence_get_statuses_cb: account salut/local_xmpp/account0:
+(process:936): mcd-DEBUG: 21:00:40.002: presence_get_statuses_cb:   dnd
+(process:936): mcd-DEBUG: 21:00:40.002: presence_get_statuses_cb:   available
+(process:936): mcd-DEBUG: 21:00:40.002: presence_get_statuses_cb:   away
+(process:936): mcd-DEBUG: 21:00:40.003: _mcd_connection_set_presence: Setting status 'available' of type 2 ('available' was requested)
+(process:936): mcd-DEBUG: 21:00:40.010: _mcd_dispatcher_add_connection: 0xb75e9120: 0xb75dc8c0 (/org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2)
+(process:936): mcd-DEBUG: 21:00:40.011: _mcd_client_proxy_dup_handler_capabilities: org.freedesktop.Telepathy.Client.Sugar:
+(process:936): mcd-DEBUG: 21:00:40.011: _mcd_client_proxy_dup_handler_capabilities: - 1 channel filters
+(process:936): mcd-DEBUG: 21:00:40.011: _mcd_client_proxy_dup_handler_capabilities: - 0 capability tokens:
+(process:936): mcd-DEBUG: 21:00:40.011: _mcd_client_proxy_dup_handler_capabilities: -end-
+(process:936): mcd-DEBUG: 21:00:40.012: _mcd_connection_start_dispatching: 0xb75dc8c0
+(process:936): mcd-DEBUG: 21:00:40.022: _mcd_connection_update_client_caps: Sending client caps to connection
+(process:936): mcd-DEBUG: 21:00:40.023: mcd_connection_done_task_before_connect: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2: Calling Connect()
+(process:936): mcd-DEBUG: 21:00:40.064: on_connection_status_changed: status_changed called from tp (2)
+(process:936): mcd-DEBUG: 21:00:40.064: mcd_connection_invalidated_cb: Proxy destroyed (Network error)!
+(process:936): mcd-DEBUG: 21:00:40.065: _mcd_connection_release_tp_connection: 0xb75dc8c0
+(process:936): mcd-DEBUG: 21:00:40.065: _mcd_account_set_connection_status: salut/local_xmpp/account0: 2 because 2
+(process:936): mcd-DEBUG: 21:00:40.075: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:00:40.075: _mcd_account_set_connection_status: changing error details
+(process:936): mcd-DEBUG: 21:00:40.075: _mcd_account_set_connection_status: changing connection status from 1 to 2
+(process:936): mcd-DEBUG: 21:00:40.075: _mcd_account_set_connection_status: changing connection status reason from 1 to 2
+(process:936): mcd-DEBUG: 21:00:40.076: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 21:00:40.076: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 21:00:40.078: mcd_account_changed_property: called: ConnectionStatus
+(process:936): mcd-DEBUG: 21:00:40.079: mcd_account_changed_property: called: ConnectionStatusReason
+(process:936): mcd-DEBUG: 21:00:40.079: mcd_account_changed_property: called: ConnectionError
+(process:936): mcd-DEBUG: 21:00:40.085: mcd_account_changed_property: called: ConnectionErrorDetails
+(process:936): mcd-DEBUG: 21:00:40.085: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:00:40.086: emit_property_changed: called
+(process:936): mcd-DEBUG: 21:00:40.087: mcd_connection_invalidated_cb: Preparing for reconnection in 243 seconds
+(process:936): mcd-DEBUG: 21:00:40.088: on_connection_ready: got error: Network error
+(process:936): mcd-DEBUG: 21:00:40.093: connect_cb: called for connection 0xb75dc8c0
+
+(process:936): mcd-WARNING **: 21:00:40.093: connect_cb: tp_conn_connect failed: Unable to initialize the avahi client: Failed to create avahi client: An unexpected D-Bus error occurred
+(process:936): mcd-DEBUG: 21:00:40.179: dbusprop_get: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 21:00:40.180: get_mcddbusprop: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 21:04:43.679: mcd_connection_reconnect: 0xb75dc8c0
+(process:936): mcd-DEBUG: 21:04:43.679: _mcd_connection_attempt: called for 0xb75dc8c0, account salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:04:43.679: _mcd_account_dup_parameters: called
+(process:936): mcd-DEBUG: 21:04:43.680: _mcd_account_set_connection_status: salut/local_xmpp/account0: 1 because 1
+(process:936): mcd-DEBUG: 21:04:43.680: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:04:43.680: _mcd_account_set_connection_status: changing connection status from 2 to 1
+(process:936): mcd-DEBUG: 21:04:43.681: _mcd_account_set_connection_status: changing connection status reason from 2 to 1
+(process:936): mcd-DEBUG: 21:04:43.681: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 21:04:43.681: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 21:04:43.682: mcd_account_changed_property: called: ConnectionStatus
+(process:936): mcd-DEBUG: 21:04:43.682: mcd_account_changed_property: called: ConnectionStatusReason
+(process:936): mcd-DEBUG: 21:04:43.682: mcd_account_changed_property: called: ConnectionError
+(process:936): mcd-DEBUG: 21:04:43.683: mcd_account_changed_property: called: ConnectionErrorDetails
+(process:936): mcd-DEBUG: 21:04:43.683: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:04:43.683: emit_property_changed: called
+(process:936): mcd-DEBUG: 21:04:43.688: mcd_account_connection_bind_transport: account salut/local_xmpp/account0 transport remains 0xb75db338
+(process:936): mcd-DEBUG: 21:04:43.689: _mcd_connection_connect: called for 0xb75dc8c0, account salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:04:43.689: _mcd_connection_connect_with_params: Trying connect account: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:04:43.689: _mcd_account_set_connection_status: salut/local_xmpp/account0: 1 because 1
+(process:936): mcd-DEBUG: 21:04:43.690: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:04:43.690: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:04:43.730: dbusprop_get: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 21:04:43.731: get_mcddbusprop: org.freedesktop.Telepathy.Account, ConnectionError
+(process:936): mcd-DEBUG: 21:04:43.927: request_connection_cb: created /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2
+(process:936): mcd-DEBUG: 21:04:43.946: _mcd_connection_set_tp_connection: new connection is 0xb75db650
+(process:936): mcd-DEBUG: 21:04:43.946: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 21:04:43.946: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 21:04:43.964: emit_property_changed: called
+(process:936): mcd-DEBUG: 21:04:43.970: on_connection_status_changed: status_changed called from tp (2)
+(process:936): mcd-DEBUG: 21:04:43.981: _mcd_client_proxy_dup_handler_capabilities: org.freedesktop.Telepathy.Client.Sugar:
+(process:936): mcd-DEBUG: 21:04:43.981: _mcd_client_proxy_dup_handler_capabilities: - 1 channel filters
+(process:936): mcd-DEBUG: 21:04:43.981: _mcd_client_proxy_dup_handler_capabilities: - 0 capability tokens:
+(process:936): mcd-DEBUG: 21:04:43.981: _mcd_client_proxy_dup_handler_capabilities: -end-
+(process:936): mcd-DEBUG: 21:04:43.982: _mcd_connection_update_client_caps: Sending client caps to connection
+(process:936): mcd-DEBUG: 21:04:43.999: mcd_connection_early_get_statuses_cb: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2: Early Get(Statuses) succeeded
+(process:936): mcd-DEBUG: 21:04:43.999: presence_get_statuses_cb: account salut/local_xmpp/account0:
+(process:936): mcd-DEBUG: 21:04:43.999: presence_get_statuses_cb:   dnd
+(process:936): mcd-DEBUG: 21:04:43.999: presence_get_statuses_cb:   available
+(process:936): mcd-DEBUG: 21:04:44.000: presence_get_statuses_cb:   away
+(process:936): mcd-DEBUG: 21:04:44.000: _mcd_connection_set_presence: Setting status 'available' of type 2 ('available' was requested)
+(process:936): mcd-DEBUG: 21:04:44.016: _mcd_dispatcher_add_connection: 0xb75e9120: 0xb75dc8c0 (/org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2)
+(process:936): mcd-DEBUG: 21:04:44.017: _mcd_client_proxy_dup_handler_capabilities: org.freedesktop.Telepathy.Client.Sugar:
+(process:936): mcd-DEBUG: 21:04:44.017: _mcd_client_proxy_dup_handler_capabilities: - 1 channel filters
+(process:936): mcd-DEBUG: 21:04:44.017: _mcd_client_proxy_dup_handler_capabilities: - 0 capability tokens:
+(process:936): mcd-DEBUG: 21:04:44.017: _mcd_client_proxy_dup_handler_capabilities: -end-
+(process:936): mcd-DEBUG: 21:04:44.017: _mcd_connection_start_dispatching: 0xb75dc8c0
+(process:936): mcd-DEBUG: 21:04:44.023: _mcd_connection_update_client_caps: Sending client caps to connection
+(process:936): mcd-DEBUG: 21:04:44.024: mcd_connection_done_task_before_connect: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2: Calling Connect()
+(process:936): mcd-DEBUG: 21:04:44.148: on_connection_status_changed: status_changed called from tp (1)
+(process:936): mcd-DEBUG: 21:04:44.148: _mcd_account_set_connection_status: salut/local_xmpp/account0: 1 because 1
+(process:936): mcd-DEBUG: 21:04:44.149: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:04:44.149: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 21:04:44.149: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 21:04:44.162: mcd_account_changed_property: called: ConnectionStatus
+(process:936): mcd-DEBUG: 21:04:44.162: mcd_account_changed_property: called: ConnectionStatusReason
+(process:936): mcd-DEBUG: 21:04:44.162: mcd_account_changed_property: called: ConnectionError
+(process:936): mcd-DEBUG: 21:04:44.163: mcd_account_changed_property: called: ConnectionErrorDetails
+(process:936): mcd-DEBUG: 21:04:44.163: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:04:44.163: emit_property_changed: called
+(process:936): mcd-DEBUG: 21:04:44.165: connect_cb: called for connection 0xb75dc8c0
+(process:936): mcd-DEBUG: 21:04:45.244: on_connection_status_changed: status_changed called from tp (0)
+(process:936): mcd-DEBUG: 21:04:45.244: _mcd_account_set_connection_status: salut/local_xmpp/account0: 0 because 1
+(process:936): mcd-DEBUG: 21:04:45.245: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:04:45.245: update_storage: MCP:default-gkeyfile -> store salut/local_xmpp/account0.HasBeenOnline
+(process:936): mcd-DEBUG: 21:04:45.245: _storage_commit: flushing plugin default-gkeyfile salut/local_xmpp/account0 to long term storage
+(process:936): mcd-DEBUG: 21:04:45.245: _have_config: checking for /home/olpc/.mission-control/accounts/accounts.cfg
+(process:936): mcd-DEBUG: 21:04:45.269: mcd_account_changed_property: called: HasBeenOnline
+(process:936): mcd-DEBUG: 21:04:45.269: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 21:04:45.270: _mcd_account_dup_parameters: called
+(process:936): mcd-DEBUG: 21:04:45.270: _mcd_account_set_connection_status: clearing connection error details
+(process:936): mcd-DEBUG: 21:04:45.271: _mcd_account_set_connection_status: changing connection status from 1 to 0
+(process:936): mcd-DEBUG: 21:04:45.271: mcd_account_changed_property: called: Connection
+(process:936): mcd-DEBUG: 21:04:45.277: mcd_account_changed_property: called: ConnectionStatus
+(process:936): mcd-DEBUG: 21:04:45.278: mcd_account_changed_property: called: ConnectionStatusReason
+(process:936): mcd-DEBUG: 21:04:45.278: mcd_account_changed_property: called: ConnectionError
+(process:936): mcd-DEBUG: 21:04:45.278: mcd_account_changed_property: called: ConnectionErrorDetails
+(process:936): mcd-DEBUG: 21:04:45.279: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:04:45.279: emit_property_changed: called
+(process:936): mcd-DEBUG: 21:04:45.285: on_connection_status_changed: setting probation timer (120) seconds, for /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2
+(process:936): mcd-DEBUG: 21:04:45.292: on_connection_ready: connection is ready
+(process:936): mcd-DEBUG: 21:04:45.295: _mcd_account_get_avatar_filename: data dir: /home/olpc/.mission-control/accounts/salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:04:45.297: request_unrequested_channels: called
+(process:936): mcd-DEBUG: 21:04:45.297: _mcd_account_set_connection_status: salut/local_xmpp/account0: 0 because 1
+(process:936): mcd-DEBUG: 21:04:45.297: mcd_account_freeze_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:04:45.297: _mcd_account_dup_parameters: called
+(process:936): mcd-DEBUG: 21:04:45.298: _mcd_account_set_connection_status: clearing connection error details
+(process:936): mcd-DEBUG: 21:04:45.298: mcd_account_thaw_properties: salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:04:45.309: _mcd_connection_set_nickname: setting nickname 'XO-tester' using Aliasing
+(process:936): mcd-DEBUG: 21:04:45.318: mcd_account_changed_property: called: CurrentPresence
+(process:936): mcd-DEBUG: 21:04:45.318: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 21:04:45.324: presence_get_statuses_cb: account salut/local_xmpp/account0:
+(process:936): mcd-DEBUG: 21:04:45.324: presence_get_statuses_cb:   dnd
+(process:936): mcd-DEBUG: 21:04:45.325: presence_get_statuses_cb:   available
+(process:936): mcd-DEBUG: 21:04:45.325: presence_get_statuses_cb:   away
+(process:936): mcd-DEBUG: 21:04:45.325: _mcd_connection_set_presence: Setting status 'available' of type 2 ('available' was requested)
+(process:936): mcd-DEBUG: 21:04:45.338: emit_property_changed: called
+(process:936): mcd-DEBUG: 21:04:45.339: _mcd_connection_get_aliases_cb: called
+(process:936): mcd-DEBUG: 21:04:45.340: _mcd_account_set_normalized_name: called (c7fd34d2@xo)
+(process:936): mcd-DEBUG: 21:04:45.341: update_storage: MCP:default-gkeyfile -> store salut/local_xmpp/account0.NormalizedName
+(process:936): mcd-DEBUG: 21:04:45.341: _storage_commit: flushing plugin default-gkeyfile salut/local_xmpp/account0 to long term storage
+(process:936): mcd-DEBUG: 21:04:45.341: _have_config: checking for /home/olpc/.mission-control/accounts/accounts.cfg
+(process:936): mcd-DEBUG: 21:04:45.372: mcd_account_changed_property: called: NormalizedName
+(process:936): mcd-DEBUG: 21:04:45.372: mcd_account_changed_property: First changed property
+(process:936): mcd-DEBUG: 21:04:45.387: mcd_account_changed_property: called: ChangingPresence
+(process:936): mcd-DEBUG: 21:04:45.391: emit_property_changed: called
+(process:936): mcd-DEBUG: 21:04:45.460: on_aliases_changed: called
+(process:936): mcd-DEBUG: 21:04:45.480: on_aliases_changed: called
+(process:936): mcd-DEBUG: 21:04:46.208: on_new_channels: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2/ContactList/subscribe
+(process:936): mcd-DEBUG: 21:04:46.209: on_new_channels:   "org.freedesktop.Telepathy.Channel.ChannelType" => "org.freedesktop.Telepathy.Channel.Type.ContactList"
+(process:936): mcd-DEBUG: 21:04:46.212: on_new_channels:   "org.freedesktop.Telepathy.Channel.TargetID" => "subscribe"
+(process:936): mcd-DEBUG: 21:04:46.212: on_new_channels:   "org.freedesktop.Telepathy.Channel.TargetHandle" => 1
+(process:936): mcd-DEBUG: 21:04:46.213: on_new_channels:   "org.freedesktop.Telepathy.Channel.InitiatorHandle" => 0
+(process:936): mcd-DEBUG: 21:04:46.213: on_new_channels:   "org.freedesktop.Telepathy.Channel.Interfaces" => ["org.freedesktop.Telepathy.Channel.Interface.Group"]
+(process:936): mcd-DEBUG: 21:04:46.213: on_new_channels:   "org.freedesktop.Telepathy.Channel.Requested" => FALSE
+(process:936): mcd-DEBUG: 21:04:46.213: on_new_channels:   "org.freedesktop.Telepathy.Channel.TargetHandleType" => 3
+(process:936): mcd-DEBUG: 21:04:46.214: on_new_channels:   "org.freedesktop.Telepathy.Channel.InitiatorID" => ""
+(process:936): mcd-DEBUG: 21:04:46.240: _mcd_mission_set_parent: child = 0xb75c7b18, parent = 0xb75dc8c0
+(process:936): mcd-DEBUG: 21:04:46.240: _mcd_dispatcher_take_channels: unrequested channel 0xb75c7b18 (only): /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2/ContactList/subscribe
+(process:936): mcd-DEBUG: 21:04:46.240: _mcd_dispatcher_take_channels: possible handler(s) found, dispatching 1 channels
+(process:936): mcd-DEBUG: 21:04:46.241: _mcd_channel_set_status: 0xb75c7b18, 3
+(process:936): mcd-DEBUG: 21:04:46.241: _mcd_dispatcher_enter_state_machine: CTXREF11 on 0xb7663550
+(process:936): mcd-DEBUG: 21:04:46.241: _mcd_dispatcher_enter_state_machine: new dispatcher context 0xb7663550 for unrequested channel 0xb75c7b18 (only): /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2/ContactList/subscribe
+(process:936): mcd-DEBUG: 21:04:46.242: mcd_dispatch_operation_constructor: do0/0xb75e4630: needs_approval=T
+(process:936): mcd-DEBUG: 21:04:46.242: mcd_dispatch_operation_constructor: Channel: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2/ContactList/subscribe
+(process:936): mcd-DEBUG: 21:04:46.243: plugin_iface_init: called
+(process:936): mcd-DEBUG: 21:04:46.243: _mcd_plugin_dispatch_operation_init: 0xb759f518
+(process:936): mcd-DEBUG: 21:04:46.244: _mcd_plugin_dispatch_operation_new: 0xb759f518 (for 0xb75e4630)
+(process:936): mcd-DEBUG: 21:04:46.244: _mcd_dispatcher_enter_state_machine: entering state machine for context 0xb7663550
+(process:936): mcd-DEBUG: 21:04:46.244: mcd_dispatcher_context_ref: CTXREF01 on 0xb7663550 (ref = 1)
+(process:936): mcd-DEBUG: 21:04:46.244: _mcd_dispatch_operation_run_clients: do0 0xb75e4630
+(process:936): mcd-DEBUG: 21:04:46.244: _mcd_dispatch_operation_handlers_can_bypass_observers: org.freedesktop.Telepathy.Client.Sugar has BypassObservers=F
+(process:936): mcd-DEBUG: 21:04:46.245: _mcd_dispatch_operation_run_clients: Running observers
+(process:936): mcd-DEBUG: 21:04:46.245: _mcd_dispatch_operation_run_clients: All necessary observers invoked
+(process:936): mcd-DEBUG: 21:04:46.245: _mcd_dispatch_operation_run_clients: Checking finished/locks
+(process:936): mcd-DEBUG: 21:04:46.245: _mcd_plugin_dispatch_operation_observers_finished: 0xb759f518
+(process:936): mcd-DEBUG: 21:04:46.256: _mcd_dispatch_operation_handlers_can_bypass_approval: org.freedesktop.Telepathy.Client.Sugar has BypassApproval=F
+(process:936): mcd-DEBUG: 21:04:46.257: mcd_dispatcher_context_unref: CTXREF01 on 0xb7663550 (ref = 2)
+(process:936): mcd-DEBUG: 21:04:46.257: mcd_dispatcher_context_unref: CTXREF11 on 0xb7663550 (ref = 1)
+(process:936): mcd-DEBUG: 21:04:46.257: mcd_dispatcher_context_unref: freeing the context 0xb7663550
+(process:936): mcd-DEBUG: 21:04:46.258: _mcd_dispatch_operation_inc_ado_pending: 0 -> 1
+(process:936): mcd-DEBUG: 21:04:46.258: _mcd_dispatch_operation_dec_ado_pending: 1 -> 0
+(process:936): mcd-DEBUG: 21:04:46.258: _mcd_dispatch_operation_dec_ado_pending: No approver accepted the channels; considering them to be approved
+(process:936): mcd-DEBUG: 21:04:46.258: _mcd_dispatch_operation_check_client_locks: trying next handler
+(process:936): mcd-DEBUG: 21:04:46.259: _mcd_dispatch_operation_try_next_handler: Possible handler: org.freedesktop.Telepathy.Client.Sugar (still exists: Y, already failed: N)
+(process:936): mcd-DEBUG: 21:04:46.259: mcd_dispatch_operation_try_handler: do0: channel ACL verification [1 channels]
+(process:936): mcd-DEBUG: 21:04:46.259: _mcd_client_proxy_handle_channels: calling HandleChannels on org.freedesktop.Telepathy.Client.Sugar
+(process:936): mcd-DEBUG: 21:04:46.260: _mcd_channel_set_status: 0xb75c7b18, 4
+(process:936): mcd-DEBUG: 21:04:46.286: on_new_channels: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2/ContactList/publish
+(process:936): mcd-DEBUG: 21:04:46.286: on_new_channels:   "org.freedesktop.Telepathy.Channel.ChannelType" => "org.freedesktop.Telepathy.Channel.Type.ContactList"
+(process:936): mcd-DEBUG: 21:04:46.287: on_new_channels:   "org.freedesktop.Telepathy.Channel.TargetID" => "publish"
+(process:936): mcd-DEBUG: 21:04:46.287: on_new_channels:   "org.freedesktop.Telepathy.Channel.TargetHandle" => 2
+(process:936): mcd-DEBUG: 21:04:46.287: on_new_channels:   "org.freedesktop.Telepathy.Channel.InitiatorHandle" => 0
+(process:936): mcd-DEBUG: 21:04:46.287: on_new_channels:   "org.freedesktop.Telepathy.Channel.Interfaces" => ["org.freedesktop.Telepathy.Channel.Interface.Group"]
+(process:936): mcd-DEBUG: 21:04:46.288: on_new_channels:   "org.freedesktop.Telepathy.Channel.Requested" => FALSE
+(process:936): mcd-DEBUG: 21:04:46.288: on_new_channels:   "org.freedesktop.Telepathy.Channel.TargetHandleType" => 3
+(process:936): mcd-DEBUG: 21:04:46.288: on_new_channels:   "org.freedesktop.Telepathy.Channel.InitiatorID" => ""
+(process:936): mcd-DEBUG: 21:04:46.303: _mcd_mission_set_parent: child = 0xb75a3338, parent = 0xb75dc8c0
+(process:936): mcd-DEBUG: 21:04:46.303: _mcd_dispatcher_take_channels: unrequested channel 0xb75a3338 (only): /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2/ContactList/publish
+(process:936): mcd-DEBUG: 21:04:46.303: _mcd_dispatcher_take_channels: possible handler(s) found, dispatching 1 channels
+(process:936): mcd-DEBUG: 21:04:46.304: _mcd_channel_set_status: 0xb75a3338, 3
+(process:936): mcd-DEBUG: 21:04:46.304: _mcd_dispatcher_enter_state_machine: CTXREF11 on 0xb75c64f0
+(process:936): mcd-DEBUG: 21:04:46.318: _mcd_dispatcher_enter_state_machine: new dispatcher context 0xb75c64f0 for unrequested channel 0xb75a3338 (only): /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2/ContactList/publish
+(process:936): mcd-DEBUG: 21:04:46.318: mcd_dispatch_operation_constructor: do1/0xb75dac50: needs_approval=T
+(process:936): mcd-DEBUG: 21:04:46.318: mcd_dispatch_operation_constructor: Channel: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2/ContactList/publish
+(process:936): mcd-DEBUG: 21:04:46.319: _mcd_plugin_dispatch_operation_init: 0xb7591718
+(process:936): mcd-DEBUG: 21:04:46.319: _mcd_plugin_dispatch_operation_new: 0xb7591718 (for 0xb75dac50)
+(process:936): mcd-DEBUG: 21:04:46.320: _mcd_dispatcher_enter_state_machine: entering state machine for context 0xb75c64f0
+(process:936): mcd-DEBUG: 21:04:46.320: mcd_dispatcher_context_ref: CTXREF01 on 0xb75c64f0 (ref = 1)
+(process:936): mcd-DEBUG: 21:04:46.320: _mcd_dispatch_operation_run_clients: do1 0xb75dac50
+(process:936): mcd-DEBUG: 21:04:46.320: _mcd_dispatch_operation_handlers_can_bypass_observers: org.freedesktop.Telepathy.Client.Sugar has BypassObservers=F
+(process:936): mcd-DEBUG: 21:04:46.321: _mcd_dispatch_operation_run_clients: Running observers
+(process:936): mcd-DEBUG: 21:04:46.321: _mcd_dispatch_operation_run_clients: All necessary observers invoked
+(process:936): mcd-DEBUG: 21:04:46.321: _mcd_dispatch_operation_run_clients: Checking finished/locks
+(process:936): mcd-DEBUG: 21:04:46.321: _mcd_plugin_dispatch_operation_observers_finished: 0xb7591718
+(process:936): mcd-DEBUG: 21:04:46.321: _mcd_dispatch_operation_handlers_can_bypass_approval: org.freedesktop.Telepathy.Client.Sugar has BypassApproval=F
+(process:936): mcd-DEBUG: 21:04:46.322: mcd_dispatcher_context_unref: CTXREF01 on 0xb75c64f0 (ref = 2)
+(process:936): mcd-DEBUG: 21:04:46.322: mcd_dispatcher_context_unref: CTXREF11 on 0xb75c64f0 (ref = 1)
+(process:936): mcd-DEBUG: 21:04:46.322: mcd_dispatcher_context_unref: freeing the context 0xb75c64f0
+(process:936): mcd-DEBUG: 21:04:46.323: _mcd_dispatch_operation_inc_ado_pending: 0 -> 1
+(process:936): mcd-DEBUG: 21:04:46.323: _mcd_dispatch_operation_dec_ado_pending: 1 -> 0
+(process:936): mcd-DEBUG: 21:04:46.323: _mcd_dispatch_operation_dec_ado_pending: No approver accepted the channels; considering them to be approved
+(process:936): mcd-DEBUG: 21:04:46.323: _mcd_dispatch_operation_check_client_locks: trying next handler
+(process:936): mcd-DEBUG: 21:04:46.324: _mcd_dispatch_operation_try_next_handler: Possible handler: org.freedesktop.Telepathy.Client.Sugar (still exists: Y, already failed: N)
+(process:936): mcd-DEBUG: 21:04:46.324: mcd_dispatch_operation_try_handler: do1: channel ACL verification [1 channels]
+(process:936): mcd-DEBUG: 21:04:46.324: _mcd_client_proxy_handle_channels: calling HandleChannels on org.freedesktop.Telepathy.Client.Sugar
+(process:936): mcd-DEBUG: 21:04:46.325: _mcd_channel_set_status: 0xb75a3338, 4
+(process:936): mcd-DEBUG: 21:04:46.338: on_channel_ready: channel 0xb75c7b18 is ready
+(process:936): mcd-DEBUG: 21:04:46.340: on_channel_ready: channel 0xb75a3338 is ready
+(process:936): mcd-DEBUG: 21:04:46.357: _mcd_channel_set_status: 0xb75c7b18, 5
+(process:936): mcd-DEBUG: 21:04:46.361: _mcd_dispatch_operation_finish: Result: Channel successfully handled by org.freedesktop.Telepathy.Client.Sugar
+(process:936): mcd-DEBUG: 21:04:46.361: _mcd_dispatch_operation_finish: do0/0xb75e4630 has finished
+(process:936): mcd-DEBUG: 21:04:46.361: mcd_dispatch_operation_actually_finish: do0/0xb75e4630: finished
+(process:936): mcd-DEBUG: 21:04:46.362: _mcd_dispatch_operation_check_client_locks: waiting for handler_is_suitable or HandleChannels to return
+(process:936): mcd-DEBUG: 21:04:46.362: _mcd_dispatch_operation_check_client_locks: already finished (or finishing): Channel successfully handled by org.freedesktop.Telepathy.Client.Sugar
+(process:936): mcd-DEBUG: 21:04:46.362: plugin_do_finalize: 0xb759f518
+(process:936): mcd-DEBUG: 21:04:46.373: _mcd_channel_set_status: 0xb75a3338, 5
+(process:936): mcd-DEBUG: 21:04:46.373: _mcd_dispatch_operation_finish: Result: Channel successfully handled by org.freedesktop.Telepathy.Client.Sugar
+(process:936): mcd-DEBUG: 21:04:46.374: _mcd_dispatch_operation_finish: do1/0xb75dac50 has finished
+(process:936): mcd-DEBUG: 21:04:46.374: mcd_dispatch_operation_actually_finish: do1/0xb75dac50: finished
+(process:936): mcd-DEBUG: 21:04:46.374: _mcd_dispatch_operation_check_client_locks: waiting for handler_is_suitable or HandleChannels to return
+(process:936): mcd-DEBUG: 21:04:46.374: _mcd_dispatch_operation_check_client_locks: already finished (or finishing): Channel successfully handled by org.freedesktop.Telepathy.Client.Sugar
+(process:936): mcd-DEBUG: 21:04:46.375: plugin_do_finalize: 0xb7591718
+(process:936): mcd-DEBUG: 21:05:41.888: dbusprop_get: org.freedesktop.Telepathy.Account, ConnectionStatus
+(process:936): mcd-DEBUG: 21:05:41.888: get_mcddbusprop: org.freedesktop.Telepathy.Account, ConnectionStatus
+(process:936): mcd-DEBUG: 21:06:32.989: dbusprop_get: org.freedesktop.Telepathy.Account, ConnectionStatus
+(process:936): mcd-DEBUG: 21:06:32.989: get_mcddbusprop: org.freedesktop.Telepathy.Account, ConnectionStatus
+(process:936): mcd-DEBUG: 21:06:45.585: mcd_connection_probation_ended_cb: probation finished, assuming connection is stable: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/c7fd34d2
+(process:936): mcd-DEBUG: 21:11:16.660: dbusprop_get_all: org.freedesktop.Telepathy.Account
+(process:936): mcd-DEBUG: 21:11:16.661: mcd_dbus_get_interfaces: called
+(process:936): mcd-DEBUG: 21:11:16.661: mcd_dbus_get_interfaces: skipping inactive optional iface org.freedesktop.Telepathy.Account.Interface.ExternalPasswordStorage.DRAFT
+(process:936): mcd-DEBUG: 21:11:16.662: _mcd_account_dup_parameters: called
+(process:936): mcd-DEBUG: 21:11:16.662: get_connect_automatically: called for salut/local_xmpp/account0
+(process:936): mcd-DEBUG: 21:11:20.563: dbusprop_get_all: org.freedesktop.Telepathy.Account
+(process:936): mcd-DEBUG: 21:11:20.563: mcd_dbus_get_interfaces: called
+(process:936): mcd-DEBUG: 21:11:20.563: mcd_dbus_get_interfaces: skipping inactive optional iface org.freedesktop.Telepathy.Account.Interface.ExternalPasswordStorage.DRAFT
+(process:936): mcd-DEBUG: 21:11:20.564: _mcd_account_dup_parameters: called
+(process:936): mcd-DEBUG: 21:11:20.565: get_connect_automatically: called for salut/local_xmpp/account0
