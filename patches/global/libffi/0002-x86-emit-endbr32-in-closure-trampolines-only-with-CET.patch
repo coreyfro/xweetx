@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Mon, 7 Dec 2026 06:50:00 +0000
+Subject: [PATCH] x86: emit endbr32 in closure trampolines only with CET
+
+ffi_prep_closure_loc() writes endbr32 (f3 0f 1e fb) at the start of
+every dynamic i386 trampoline, whether or not libffi was built with
+CET. endbr32 is a NOP only on CPUs that decode the 0F 1E hint-NOP
+space. The AMD Geode LX (OLPC XO-1) and other i586-class CPUs do not:
+the first call through any closure raises #UD, and the process dies
+with SIGILL at an address in an anonymous executable page. qemu's
+pentium2 model executes the instruction, so it does not show there.
+
+Write endbr32 only when ENDBR_PRESENT is defined (CET builds), as the
+assembly already does through _CET_ENDBR. Otherwise write four one-byte
+NOPs; the trampoline keeps its size and layout.
+---
+ src/x86/ffi.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+--- a/src/x86/ffi.c
++++ b/src/x86/ffi.c
+@@ -608,8 +608,16 @@
+ #endif
+ 
+   /* Initialize the dynamic trampoline. */
++#ifdef ENDBR_PRESENT
+   /* endbr32.  */
+   *(UINT32 *) tramp = 0xfb1e0ff3;
++#else
++  /* Four one-byte NOPs.  endbr32 decodes as a NOP only on CPUs with the
++     0F 1E hint-NOP space (P6 and later, but not all of them: the AMD
++     Geode LX and other i586-class CPUs raise #UD on it).  Without CET
++     nothing checks for it, so use NOPs that every x86 CPU executes.  */
++  *(UINT32 *) tramp = 0x90909090;
++#endif
+ 
+   /* movl or pushl immediate.  */
+   tramp[4] = op;
+-- 
+2.47.0

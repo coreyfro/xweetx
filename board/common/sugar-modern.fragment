@@ -11,3 +11,6 @@ BR2_PACKAGE_LIBGTK3=y
 BR2_PACKAGE_LIBGTK3_X11=y
 # BR2_PACKAGE_LIBGTK3_BROADWAY is not set
 BR2_TARGET_ROOTFS_TAR=y
+# Fonts: GTK 3 needs at least one outline font, or label sizes degenerate and the window never maps (M1).
+# DejaVu, as on the stock OS (its five faces default on).
+BR2_PACKAGE_DEJAVU=y

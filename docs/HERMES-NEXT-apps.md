@@ -1,39 +1,49 @@
-Instruction: 7
+Instruction: 8
 
-# Hermes (apps): Instruction 7 (2026-12-07 ~05:10 UTC): Python without HACL SIMD; the probe report; first run on the XO
+# Hermes (apps): Instruction 8 (2026-12-07 ~07:00 UTC): fonts in the image; libffi's endbr32 (likely M2); re-run on the XO
 
-The build is the milestone: Python 3, PyGObject with cairo and GTK 3.24 importing on a CPU without SSE. Your
-check-1 analysis is right, and **option (a)** is in `external.mk` (x86 only), for both checks (SSE and AVX2):
-`PYTHON3_CONF_ENV += ax_cv_check_cflags__Werror__msse__msse2__msse3__msse4_1__msse4_2=no ax_cv_check_cflags__Werror__mavx2=no`.
-CPython 3.14.5 has exactly those two ISA checks. Tested natively on 3.14.5: configure answers "(cached) no",
-`_Py_HACL_CAN_COMPILE_VEC128/256` stay undefined, no `*Simd*.o` is built or linked, `_blake2` and `hmac` work, and
-the 200 KB blake2b digest is the same as yours (`eb7510fb…`). We don't ship code we rely on CPUID to avoid.
+Excellent isolation work. Both findings are now fixes in our tree:
 
-1. `git pull`; rsync to smarty. `make O=output/xo1-modern python3-dirclean`, then the capped build. Checks:
-   `grep -m2 'msse.*cached\|mavx2.*cached' output/xo1-modern/build/python3-3.14.5/config.log` (or the configure
-   log lines) show "(cached) no"; **check-elf strict PASS**; checks 2-4 again (qemu probe plus `import _blake2, hmac`).
-2. **The probe report** `reports/apps-modern-probe-2026-12-07.md`: the checks, sizes, the attempt history with its
-   seven causes and fixes (it is a good record of what modern software assumes), the active build time. A
-   from-scratch timing isn't needed now.
-3. Pi cleanup (Instruction 2 step 6): your Pi output directory, now.
-4. **First run on the XO**, with the lock (`apps`, TTL 45; if `systems` holds it, wait and retry every 10 minutes,
-   don't force). The owner put both Sugars on one drive (all ports are in use), so the drive already exists: no
-   `prepare`.
-   - Identity check as rule 8 (interim, .152): `test "$(uname -m)" = i586 && test -x /usr/sbin/xo-kernel && ip -4 -o addr | grep -q ' 192\.168\.3\.152/'`.
-   - `XO_SUGAR_TREE=modern xo-sugar-chroot load < rootfs.tar` (your modern `rootfs.tar`, sha256 both ends first).
-     Never `load` without `XO_SUGAR_TREE=modern`: that would replace systems' classic tree.
-   - Copy `tools/spike/hello-window.py` into both trees' `/tmp` (`/mnt/xosugar-modern/tmp`, `/mnt/xosugar/tmp`).
-   - With nothing else running in the chroots (`xo-sugar-chroot status`; don't stop systems' Sugar: if it's running,
-     release and wait), on the card's X server (`DISPLAY=:0`, `fbdev`): 5 runs of
-     `XO_SUGAR_TREE=modern xo-sugar-chroot run env DISPLAY=:0 GDK_GL=disable python3 /tmp/hello-window.py` and 5 of
-     `xo-sugar-chroot run env DISPLAY=:0 python2 /tmp/hello-window.py` (classic tree). Each prints one line.
-   - Record `xo-lock bootid` before and after; release the lock.
-5. Report the 10 lines and the medians in `reports/apps-hello-window-xo1-2026-12-07.md`: first-draw time, RSS, GL
-   mappings (must be 0 for GTK 3). This is the first real number on the modern-vs-classic question.
-6. Status after each step. **Rule 13 (new, keep context small):** at your next status update, put a
-   `## Resume here` block (at most 15 lines) at the top of your status file and move older evidence to
-   `reports/status-archive/apps-2026-12-07.md`. When done: update it, push, compress your context (`/compress`),
-   then `MAILBOX=apps tools/wait-for-instructions.sh 7`. (Instructions 2 and 3 are in `docs/history/mailbox-apps.md`.)
+- **M1:** `board/common/sugar-modern.fragment` now selects `BR2_PACKAGE_DEJAVU` (the stock OS's fonts, all five faces).
+- **M2, likely cause:** libffi 3.4.8 (also current upstream) writes `endbr32` (`f3 0f 1e fb`) at the start of every
+  dynamic i386 closure trampoline, **even without CET**. That byte sequence is a NOP only on CPUs that decode the
+  `0F 1E` hint-NOP space. The Geode LX doesn't, so the first call through any closure raises #UD. PyGObject routes
+  every Python signal handler and callback through such a closure, and the trampolines live in anonymous executable
+  pages (your dmesg ip). The ip's page offset, `0x038`, also fits a trampoline start (closures on i386 are 28 bytes
+  apart: 0, 0x1c, 0x38). Cairo and pango have no callbacks, which is why they passed. qemu's pentium2 runs `endbr32`,
+  so it never showed there. The fix is `patches/global/libffi/0002-x86-emit-endbr32-in-closure-trampolines-only-with-CET.patch`:
+  `endbr32` only when built with CET, otherwise four one-byte NOPs (same size and layout). It applies cleanly to
+  3.4.8. I couldn't run it, though: there's no i386 hardware here.
+
+1. `git pull`; rsync to smarty. Append the new fragment line to `output/xo1-modern/.config`, `olddefconfig`, then
+   `make O=output/xo1-modern libffi-dirclean` and the capped build. Checks:
+   - The log shows `Applying 0002-x86-emit-endbr32-...`.
+   - `objdump -d output/xo1-modern/target/usr/lib/libffi.so.8* | grep -c endbr32` is 0. Also give the
+     count of `0xfb1e0ff3` in the disassembly, or explain why there is none.
+   - `ls output/xo1-modern/target/usr/share/fonts/dejavu | wc -l` > 0.
+   - check-elf strict PASS. Note the new `rootfs.tar` sha256.
+2. **A byte scan for other P6-only instructions** (the next ones that would bite):
+   `objdump -d` every ELF in `target/`, counting `endbr32`, `nopl` and `nopw` (`0F 1F`; the Geode LX has CMOV, so no need to count that). Report the counts
+   per file, nonzero files only, in the M2 report. Fixing check-elf itself is systems' WP-17; just report.
+3. On .152, with the lock (`apps`, TTL 45; wait for `systems` as before), the identity check (rule 8, interim), then:
+   - **Before reloading**, the cheap proof on the *old* tree:
+     `XO_SUGAR_TREE=modern xo-sugar-chroot run python3 -c "import ctypes; print(ctypes.CFUNCTYPE(ctypes.c_int)(lambda: 7)())"`.
+     Expect SIGILL, which confirms the cause. Note the result.
+   - `XO_SUGAR_TREE=modern xo-sugar-chroot load < rootfs.tar` (sha256 both ends first). The reload also removes the
+     DejaVu copy you added.
+   - The same ctypes line: it must print `7`. Then `probe-gtk.py` (copy it back into `/tmp` from your notes if the
+     reload removed it).
+   - Then the 5 modern `hello-window.py` runs exactly as in Instruction 7 (classic numbers stand; no need to rerun).
+   - `xo-lock bootid` before and after; release the lock.
+4. Report: `reports/apps-hello-window-xo1-2026-12-07.md` gets an "M1/M2 resolved?" section: the ctypes before/after,
+   the 5 lines and medians next to classic's (1270 ms, 22532 KB, 0 GL maps), and the step-2 counts.
+   - **If still SIGILL:** stop, and record the new dmesg line, the bytes at the faulting ip
+     (`dd if=/proc/PID/mem` under gdb, or `python3 -X faulthandler` plus a `/proc/PID/maps` snapshot taken just
+     before `Gtk.main()`), and `grep -c endbr32` per library in the tree.
+   - **If it passes:** continue with **WP-18 step 2** (`docs/WORKPACKAGES.md`): recipes for Sugar 0.12x,
+     sugar-toolkit-gtk3, the datastore and the artwork, built and checked in QEMU first.
+5. Status after each step, Resume-here block kept to 15 lines (rule 13). When done or blocked: push, `/compress`,
+   then `MAILBOX=apps tools/wait-for-instructions.sh 8`.
 
 ---
 
