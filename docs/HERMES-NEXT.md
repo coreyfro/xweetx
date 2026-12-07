@@ -16,11 +16,34 @@ Instruction 5 for reference; the "Answers on C.2" section has the details.
    doesn't count. Raw output to `reports/baseline-raw/ours-<n>/`.
 4. **D**: stage `geode_drv.so.new` and run the geode trial (Instruction 4 step 5), lock `systems`, restore on failure.
 5. **E**: the report, as Instruction 5 E says (plus `ohmd` in stock's per-process table as a known difference).
-6. **F (changed 2026-12-07):** the unit F was written for turned out **locked** (no developer key; it runs stock
-   13.2.11 and is now **xo1-132**, a stock reference like xo1-82). The owner picks another XO-1 with a developer key
-   as xo1-apps and moves the card there. F.3 onward applies to that unit. If the card's keys aren't on it yet, the
-   owner puts it back in the Pi's reader first. **F, whenever the owner says the card is written** (he runs the `dd`): F.3 onward (verify, keys, first boot of
-   xo1-apps with the owner, per-unit ids for both BEETX XO-1s, the USB drive identified, not prepared).
+6. **F (changed again 2026-12-07 ~00:45 UTC, owner): xo1-apps is .118, the control is .65.** The owner moved the
+   card into **192.168.3.118** (the stock 8.2 unit: while it runs 8.2, `Host xo1-82` reaches it). **192.168.3.65**
+   is the control (xo1-132, stock 13.2.11, locked; no SSH to it until the owner sets that up; ping only). .118's
+   recon from yesterday (`recon/2026-12-06/xo-recon2-*`) says it is **locked** as well: mfg-data `wp`, no
+   `/security/develop.sig`, firmware Q2E45. It can't boot the card until the owner installs OLPC's persistent
+   developer key firmware (the owner's decision and the owner's hands; agents never touch firmware). Do this, between your other steps:
+   - **F.a, read-only, now.** Every command behind the 8.2 identity check:
+     `ssh xo1-82 'test "$(uname -m)" = i586 && grep -q "8\.2" /etc/olpc-release && ! grep -q BEETX /etc/os-release 2>/dev/null && { D=/ofw; [ -d $D ] || D=/proc/device-tree; ls -la /security/; ls $D/mfg-data | tr "\n" " "; echo; tr -d "\0" < $D/openprom/model; echo; tr -d "\0" < $D/options/boot-device; echo; cat /proc/partitions; }'`
+     Report: `develop.sig` yes/no, `wp`/`ww`, firmware, boot-device, and whether `mmcblk0` and its partitions show
+     with the card's size.
+   - **F.b, read-only: is the card written?** Same check, then `mkdir -p /dev/shm/card && mount -o ro /dev/mmcblk0p1 /dev/shm/card`,
+     list it, and check the boot files against `BOOTFILES.sha256` (copy it to `/dev/shm` with `ssh ... 'cat > ...'`;
+     adjust paths to the mount point; `sha256sum -c`). `umount` after. Never touch `mtd*` or any mount of NAND. If
+     the card is blank or doesn't match: stop, report; the owner puts it back in the Pi's reader for F.1-F.2.
+   - **F.c, keys on the card** (only if F.b passed: it is our card, in the slot the owner named). Same check, plus
+     `test -f /dev/shm/card/boot/olpc.fth` after a read-write mount of `mmcblk0p1` only; write `sshkeys.pub` (root of
+     partition 1, 8.3 name, as `S49sshkeys` reads it) with your public key, the Pi's and the apps agent's
+     (`~/.ssh/*.pub` of the apps tab, if it has one; public keys only); `sync; umount`. Report its line count.
+   - **F.d, stop for the owner.** The owner decides on and installs the persistent developer key firmware (`docs/BUILDING.md`).
+     Nothing from you here.
+   - **F.e, after the unlock.** The firmware's `boot-device` already lists `sd:\boot\olpc.fth` before `nand:`, so with
+     no USB drive holding `\boot\olpc.fth` (take the firmware-update drive out) it should boot the card by itself.
+     Then F.4 to F.7 as written below (address, read-only checks, per-unit ids for **both** BEETX XO-1s, its USB drive
+     identified, not prepared). On the Pi, add `Host xo1-apps` (HostName 192.168.3.118, User root, your key) with
+     `HostKeyAlias xo1-apps`, and give `Host xo1-82` `HostKeyAlias xo1-82`: same address, two host keys, kept apart.
+     Until the ids are in rule 8, writes on xo1-apps start with
+     `test "$(uname -m)" = i586 && test -x /usr/sbin/xo-kernel && ip -4 -o addr | grep -q " 192\.168\.3\.118/" &&`;
+     writes on the 8.2 side keep the 8.2 check. Each refuses on the other.
 
 Status after every step; when done, `tools/wait-for-instructions.sh 6`.
 
@@ -89,15 +112,15 @@ memory), rerun with `BR2_JLEVEL=2` and say so.
 ## F. A second BEETX XO-1 for the apps agent (new, owner 22:00 UTC; do it in C's 10-minute idle waits or after E)
 
 The owner added an XO-1 to the fleet. It gets a BEETX card like .152's and becomes **Hermes (apps)'s own XO-1**;
-**.152 stays yours** (M2a and every headline A/B), **.118 stays the stock 8.2 control** (testing only).
-Names from now on: **xo1-sys** (.152), **xo1-apps** (the new one, address unknown), **xo1-82** (.118).
+**.152 stays yours** (M2a and every headline A/B). *(Superseded 2026-12-07, Instruction 6 step 6: xo1-apps is .118,
+which runs 8.2 inside; the control is .65.)* Names: **xo1-sys** (.152), **xo1-apps** (.118), **xo1-132** (.65, control).
 
 1. **Card image** (on the Pi): `cd ~/Build/Personal/buildroot && ../xweetx/scripts/mk-sdimage.sh .` assembles it
    from the current `output/xo1` (today's kernel and overlay, so it has `xo-lock`, `xo-sugar-chroot` and
    `S12dcon-access` built in) and `output/xo4`. Your `output/xo1` also has Sugar in its rootfs: fine, the drive
    is still where Sugar runs. Then `python3 -I ../xweetx/scripts/check-bootmedia.py output/sdimage/olpc-modern-sd.img --expect output/sdimage/BOOTFILES.sha256`
    PASS. Copy `olpc-modern-sd.img`, `SHA256SUMS` and `BOOTFILES.sha256` to the agent machine; `sha256sum -c` there.
-2. **The card is in the agent machine at `/dev/sda`** (the owner named it). Check it is what he said:
+2. **The card is in the agent machine at `/dev/sda`** (the owner named it). Check it is what the owner said:
    `lsblk -o NAME,SIZE,MODEL,TRAN,RM,MOUNTPOINTS /dev/sda` must show a removable (`RM 1`, `TRAN usb`) device of an SD
    card's size with nothing mounted from it. Put the line in your status. Anything else (not removable, mounted,
    wrong size, or `/dev/sda` holds the system): **write nothing, ask the owner.** If it matches: write and verify
@@ -115,7 +138,7 @@ Names from now on: **xo1-sys** (.152), **xo1-apps** (the new one, address unknow
 6. **Its USB drive** (empty, on xo1-apps): identify it as `docs/HERMES-APPS-START.md` section 3 says and report the
    line; **don't prepare it**: that is the apps agent's first hardware step, with the owner's OK.
 7. Also read-only: which stock OS is on its internal storage? At the `ok` prompt the firmware banner shows the
-   firmware version; the OS build is only visible if the owner boots it without the card (his call, not needed now).
+   firmware version; the OS build is only visible if the owner boots it without the card (the owner's call, not needed now).
 
 ## Note (architect, 21:20 UTC): A accepted; put its evidence in the status file
 

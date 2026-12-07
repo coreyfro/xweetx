@@ -74,15 +74,19 @@ video of the screen plus serial timestamps, as SPEC section 12 planned), and Wri
 
 The owner has **7 XO-1s, 5 XO-4s and two beta hardware versions**. The betas are **older than the XO-1** (pre-production
 boards); one has half the XO-1's RAM (128 MB), the other is not yet identified (read its firmware banner, change
-nothing). They're outside "every XO" (SPEC section 1); the 128 MB unit is a useful memory stress test. **The XO-1s in use (owner, 2026-12-06):** **xo1-sys** (192.168.3.152, BEETX card, stock 11.3 inside): Hermes
-(systems)'s unit, and the one every headline A/B and M2a/M2b measurement runs on. **xo1-132** (the unit added
-2026-12-06, address to come): runs **OLPC OS 13.2.11**, the last OLPC release for the XO-1, with a GTK3 Sugar
-(0.112, Python 2), and is **locked** (mfg-data `wp`, no `/security/develop.sig`, no Esc prompt at power-on; xo1-sys
-has `wp` *and* a 1260-byte `develop.sig`). It can't boot our card, so it stays stock: the reference for the modern
-track (M2b's A/B: our modern Sugar on an unlocked XO-1 against stock 13.2.11's GTK3 Sugar). **xo1-apps**: still to
-be chosen, another XO-1 *with* a developer key (owner, 2026-12-07); it gets the card written for it. **xo1-82** (192.168.3.118, stock 8.2): the control, testing only.
-The second XO-1 runs **OLPC OS 8.2** (Sugar 0.82,
-2008: the release most kids actually had); it's a second stock data point and a "what kids had" reference, while
+nothing). They're outside "every XO" (SPEC section 1); the 128 MB unit is a useful memory stress test. **The XO-1s in use (owner, 2026-12-07):** **xo1-sys** (192.168.3.152, BEETX card, stock 11.3 inside, firmware
+Q2F20, developer key): Hermes (systems)'s unit, and the one every headline A/B and M2a/M2b measurement runs on.
+**xo1-apps** (192.168.3.118, the BEETX card moved here by the owner 2026-12-07): Hermes (apps)'s unit. Inside it
+runs stock **OLPC OS 8.2** (Sugar 0.82, kernel 2.6.25, firmware Q2E45; the 2008 release most kids actually had),
+whose stock numbers are already in `reports/baseline-raw/stock82-1/`. It is **locked**, like xo1-132: its recon
+(`recon/2026-12-06/xo-recon2-*`) shows mfg-data `wp` and no `/security/develop.sig`. Until it is unlocked (OLPC's
+persistent developer key firmware, the owner's decision and the owner's hands; `docs/BUILDING.md`) it can't boot the
+card. Its firmware's `boot-device` already lists `sd:\boot\olpc.fth` before `nand:`, so once unlocked it should
+boot the card with no keys pressed. **xo1-132** (192.168.3.65 per the owner; to be confirmed read-only from `/etc/olpc-release` once SSH is set up): the control, testing only. It runs **OLPC OS
+13.2.11**, the last OLPC release for the XO-1, with a GTK3 Sugar (0.112, Python 2), and is locked (mfg-data `wp`,
+no `develop.sig`, no Esc prompt). It stays stock: the reference for the modern track (M2b's A/B: our modern Sugar
+on an unlocked XO-1 against stock 13.2.11's GTK3 Sugar). (xo1-sys has `wp` *and* a 1260-byte `develop.sig`.)
+The 8.2 data point is a "what kids had" reference;
 the headline A/B stays on the main unit against 11.3. How the fleet helps, in order:
 
 1. **A second unit stays on its stock OS as the control**, so stock runs don't need the main unit rebooted, and A/B
@@ -93,4 +97,5 @@ the headline A/B stays on the main unit against 11.3. How the fleet helps, in or
 3. **Coverage:** another board revision, firmware and battery, as a contributor would have.
 
 Rules unchanged for every unit: never write internal storage or firmware, run recon read-only, and a unit needs a
-developer key to boot our card (check it; don't request or install one without the owner).
+developer key to boot our card (check it; don't request or install one without the owner). Installing OLPC's
+persistent developer key firmware is the one firmware change allowed, and only the owner does it, at the laptop.
