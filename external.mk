@@ -24,6 +24,14 @@ endif
 # 2026-12-07). The meson recipes expand NINJA_OPTS only when they run, after this file is read, so appending works.
 NINJA_OPTS += -j$(PARALLEL_JOBS)
 
+# gl-none tells Buildroot "OpenGL is present" so that libepoxy builds its GLX part, which GTK3's X11 backend needs
+# (GTK3 itself never creates a GL context: GDK_GL=disable). The X server reads the same flag as "build GLX and DRI
+# against a real libGL" and its configure then needs gl.pc, which gl-none must not fake (Hermes apps, 2026-12-07).
+# So with gl-none the X server gets exactly its recipe's own no-OpenGL options (configure takes the last flag).
+ifeq ($(BR2_PACKAGE_GL_NONE),y)
+XSERVER_XORG_SERVER_CONF_OPTS += --disable-dri --disable-glx
+endif
+
 # X video drivers must bind lazily. They call into X server sub-modules (fbdevhw, shadow) that they load only
 # after they are loaded themselves; glibc resolves such calls lazily, and musl defers them only for lazily bound
 # objects. Buildroot's full RELRO links everything with -z now (BIND_NOW), so on the XO-1 both fbdev_drv.so and
