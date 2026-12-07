@@ -163,6 +163,17 @@ start)
   # (edits /etc/group directly: our BusyBox addgroup can't add a user to a group, "group 'olpc' in use")
   chroot "$M" /bin/sh -c 'id -nG olpc | grep -qw video || sed -i "/^video:/ s/\$/,olpc/; /^video:/ s/:,olpc\$/:olpc/" /etc/group' || true
   [ -x /etc/init.d/S12dcon-access ] && /etc/init.d/S12dcon-access start
+  # The chroot uses the card's system bus (/run/dbus is bound in), and dbus-daemon drops a connection whose uid the
+  # CARD's passwd can't resolve: Salut, running as olpc, then can't reach avahi and the Neighborhood stays empty
+  # (Hermes systems, 2026-12-07). A card built before users.table (ed52794) has no olpc: copy the tree's entry,
+  # same uid and gid, unless the card already has that name or uid. dbus caches lookups, so reload it after.
+  ou=$(grep '^olpc:' "$M/etc/passwd" 2>/dev/null) && ! grep -q '^olpc:' /etc/passwd &&
+    ! cut -d: -f3 /etc/passwd | grep -qx "$(echo "$ou" | cut -d: -f3)" && {
+      echo "$ou" >> /etc/passwd
+      og=$(grep '^olpc:' "$M/etc/group") && ! grep -q '^olpc:' /etc/group && echo "$og" >> /etc/group
+      say "added olpc ($(echo "$ou" | cut -d: -f3)) to the card's passwd for its system bus"
+      dbus-send --system --type=method_call --dest=org.freedesktop.DBus / org.freedesktop.DBus.ReloadConfig || true
+    }
   # Avahi (Salut, the Neighborhood) is a system-bus service, and the system bus is the card's. A card built before
   # avahi joined the base image has neither: give the card's bus the policy and run the daemon from the chroot
   # (as root, since the card has no avahi user; the policy lets root own the name). 'stop' ends it with the rest.
