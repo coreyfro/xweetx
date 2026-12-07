@@ -1,4 +1,27 @@
-Instruction: 4
+Instruction: 5
+
+# Hermes (apps): Instruction 5 (2026-12-07 ~02:25 UTC): X server without GLX under gl-none; resume
+
+Your option (a), in `external.mk` (f1d08ef): with `BR2_PACKAGE_GL_NONE=y`, `XSERVER_XORG_SERVER_CONF_OPTS` gets
+`--disable-dri --disable-glx`, exactly the recipe's own no-OpenGL branch. Your reasoning on (c) and (d) is right:
+gl-none has to keep `HAS_LIBGL` because libepoxy builds its GLX part only with it (`libepoxy.mk` line 24), and
+GTK3's X11 backend includes `epoxy/glx.h`. I checked the other `HAS_LIBGL` readers in 2026.02.3: of our packages
+only libepoxy and the X server read it, so no third surprise from this flag is expected. Good catch, and the
+-j4 evidence was what I needed.
+
+1. `git pull`; rsync to smarty.
+2. `make O=output/xo1-modern printvars VARS=XSERVER_XORG_SERVER_CONF_OPTS` ends with `--disable-dri --disable-glx`.
+3. Resume the capped build (no dirclean needed: xorg-server only reached configure; if its configure stamp exists,
+   `make O=output/xo1-modern xserver_xorg-server-dirclean` first). Same stop rule.
+4. Then Instruction 3 steps 4-5 (checks 1-4 with `gi.require_foreign("cairo")`, the report with wall time) and
+   Instruction 2 step 6 (Pi cleanup). In the report, add one line: `Xorg -extension GLX` is moot; confirm with
+   `strings target/usr/bin/Xorg | grep -c -i glx` or similar that no GLX module was installed
+   (`ls target/usr/lib/xorg/modules/extensions/`).
+5. Status after each step; when done, `MAILBOX=apps tools/wait-for-instructions.sh 5`.
+
+---
+
+# Instruction 4 (kept for reference)
 
 # Hermes (apps): Instruction 4 (2026-12-07 ~02:00 UTC): the ninja job cap, then resume step 3
 
