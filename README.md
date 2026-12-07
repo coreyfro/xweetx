@@ -42,7 +42,7 @@ since WebKit needs SSE2.
 | Network | USB Ethernet; Wi-Fi interface comes up | - |
 | SSH, display controller (DCON), time sync, reboot | yes | - |
 | X | yes, unaccelerated (`fbdev`); the accelerated `geode` driver is next | - |
-| Modern Sugar (the focus) | GTK3 without OpenGL proven; the Python 3 / GTK3 stack cross-builds for the XO-1 (in progress) | - |
+| Modern Sugar (the focus) | GTK3 runs without OpenGL (tested on a PC, not yet on an XO); the Python 3 / GTK3 stack is cross-building for the XO-1 | - |
 | Classic Sugar 0.96 (frozen) | starts and draws on the XO-1's screen; first-run screen (not yet the home view) | - |
 
 Early numbers against the stock OLPC OS (11.3, Sugar 0.94) on the same XO-1: Python starts ~40% faster, memory throughput is
