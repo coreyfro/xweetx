@@ -8,7 +8,11 @@ supports the XO-1's Geode CPU any more.
 
 - **A Linux build machine**, x86_64 or arm64, with about **40 GB** free on a fast disk. A Raspberry Pi 5 with an SSD
   works (about 1.5 hours per board); a desktop PC is much faster.
-- **An XO-1 and/or XO-4 with a developer key** (unlocked firmware), so it will boot an unsigned kernel. The XO-4
+- **An XO-1 and/or XO-4 with a developer key** (unlocked firmware), so it will boot an unsigned kernel. OLPC's
+  activation server, which issued developer keys, was shut down in September 2023. Instead, since October 2021 OLPC
+  offers signed "persistent developer key" firmware that unlocks a laptop for good: see the OLPC wiki page
+  *Persistent developer key firmware* (XO-1: `q2p01`, `bootfw0.zip`, installed from a USB drive with a charged
+  battery and mains power). It rewrites the laptop's firmware; follow OLPC's page exactly. The XO-4
   finds the card by itself; the XO-1 needs one command at its firmware prompt (below).
 - An SD card (4 GB or more). Its contents will be erased.
 
