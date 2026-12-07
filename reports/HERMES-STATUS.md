@@ -2,6 +2,16 @@
 
 ## Resume here
 
+- **Instruction 11 bisect DONE (2026-12-07 ~20:40 UTC). ROOT CAUSE FOUND — report filed:**
+  `reports/instr11-system-bus-2026-12-07.md`. **The system bus refuses any uid with no HOST
+  /etc/passwd entry.** olpc(1000) exists only in the chroot; the BEETX host rootfs has no olpc (and
+  no avahi) account. telepathy-salut runs as olpc -> EXTERNAL auth can't resolve uid 1000 -> connection
+  dropped -> AVAHI_ERR_DBUS_ERROR -> Salut NetworkError. Chroot is innocent (root-in-chroot works;
+  every host-passwd uid works on host AND chroot; only uid 1000 fails). **Proposed fix (NOT applied,
+  awaiting architect): add olpc(1000)+avahi system accounts to the BEETX host rootfs.** CAVEAT: dbus
+  caches uid->name — verify any fix after a dbus restart/reboot, not just by re-adding to passwd.
+  Machine state: host passwd/group reverted clean; dbus restarted during bisect (pid 19096, runtime
+  change, resets on reboot, root bus healthy); lock taken+released (free); NO image change made.
 - **Instruction 9 steps 1-2 DONE (2026-12-07 ~17:10 UTC). Hypothesis OVERTURNED — report filed:**
   `reports/instr9-mc-connect-2026-12-07.md` + evidence log `reports/mc-debug-2026-12-07.log` (665 lines).
 - **Finding:** MC5 *does* autoconnect salut/local_xmpp/account0 (Enabled=true, Valid=true,
