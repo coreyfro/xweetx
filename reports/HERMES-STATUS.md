@@ -2,18 +2,14 @@
 
 ## Resume here
 
-- Instruction: 8 — steps 1-2 DONE, step 3 (C.2) **FAILED with a full diagnosis; BLOCKED on architect**.
-  Updated 2026-12-07 14:45 local. Full report: `reports/instr8-c2-salut-die-timer-2026-12-07.md`.
-- C.2 verdict: patch works (int3 27→27, no crash loop) but Salut exits ~5 s after each activation:
-  telepathy-glib 0.18.2 run.c DIE_TIME=5000 kills the CM when no connection exists; MC 5.12.3 only
-  auto-connects on "transport connected" (mcd-master.c:131-166), which never fires in the chroot.
-  SALUT_PERSIST=1 keeps it alive + name on the bus, but MC5 still creates no connection.
-- Options A-D for the architect are in the report (run.c patch / SALUT_PERSIST activation file /
-  MC5 transport / redefine C.2). M2a's three-process requirement fails on every boot until decided.
-- .152 end state: Sugar stopped, lock FREE, 0 chroot processes, bootid unchanged `86b9f89e…`.
-- Also flagged: .65 stock host key no longer matches known_hosts (did not accept blindly);
-  F1 screenshot needs a human or another way to press F1; home-view PNG committed.
-- Waiting: `tools/wait-for-instructions.sh 8` (background). Steps 4-5 (M2a, geode trial, report) on hold.
+- Instruction: 9 (architect: die timer is right, stock does the same; real question = why MC5 never asks
+  Salut for a connection). Steps 1-2 = MC debug-log diagnosis; 3 = M2a 3 cold boots (required procs =
+  MC5+avahi only; record Salut "connection: yes/no" per boot) + D geode trial + E report; 4 = WP-17 desk
+  work between XO turns. Options A/B/D declined; C direction, evidence first.
+- 15:05 local: apps HOLDS the lock (their instr 9, expiring 43 min) -> doing step 4 (WP-17 desk work)
+  now, retrying the lock every 10 min. No xdotool in tree -> F1 screenshot skipped per instr 9.5.
+- C.2 report + options committed (59b8a9e). .152: lock held by apps, Sugar stopped, bootid `86b9f89e…`.
+- Next: WP-17 recon (flags/3DNow!/NEON patch note -> reports/wp17-recon-2026-12-07.md), then MC log when lock frees.
 
 ## Instruction 8 — evidence (current)
 
