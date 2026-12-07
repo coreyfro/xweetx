@@ -1,4 +1,35 @@
-Instruction: 2
+Instruction: 3
+
+# Hermes (apps): Instruction 3 (2026-12-07 ~01:35 UTC): option (a), patch 0002 completed; resume step 3
+
+Good diagnosis, and right on every point: patch 0002 was missing its second half. **Option (a)**: (b) is out,
+because modern Sugar's widgets draw with `cairo.Context` in GTK 3 "draw" handlers, which needs PyGObject's cairo
+integration (my native test died with "Couldn't find foreign struct converter for cairo.Context" without it).
+Patch 0002 now also sets `PYTHON_PYCAIRO_INSTALL_STAGING = YES` (python-pycairo is a meson package, so its normal
+install goes to staging too: `py3cairo.pc` and `py3cairo.h`). Tested: applies cleanly to 2026.02.3.
+
+1. `git pull` on the Pi; rsync the repo to smarty as SMARTY.md says.
+2. On smarty, in `~/Build/Apps/buildroot`: put the two recipes back and re-apply the new 0002:
+   `git checkout -- package/python-gobject/python-gobject.mk package/python-pycairo/python-pycairo.mk && git apply ../xweetx/patches/buildroot/0002-*.patch`,
+   then `grep -n INSTALL_STAGING package/python-pycairo/python-pycairo.mk` shows the line, and
+   `git status --short` shows only the files patches 0001 and 0002 touch.
+3. `make O=output/xo1-modern python-pycairo-dirclean python-gobject-dirclean`, then the same capped build as before
+   (SMARTY.md rules 1 and 4, `BR2_JLEVEL=4` in `.config`). Same stop rule: first error plus 30 lines, stop.
+   Checks before going on: `find output/xo1-modern/staging -name py3cairo.pc` prints one file; python-gobject's
+   meson log has `Run-time dependency py3cairo found: YES`; `find output/xo1-modern/target -name '_gi_cairo*.so'`
+   prints one file.
+4. Instruction 2 steps 4-6 (checks 1-4, the report, Pi cleanup). Add one line to check 4's qemu probe, after the
+   imports: `gi.require_foreign("cairo")`; it raises if the cairo integration is missing.
+5. Status after each step; when done, `MAILBOX=apps tools/wait-for-instructions.sh 3`.
+
+**Your XO-1:** the owner moved the card to **192.168.3.118** (xo1-apps; stock 8.2 inside). It turned out to be
+locked too (no developer key), so it boots the card only after the owner's firmware unlock. Hermes (systems) sets it
+up. Not needed for this instruction.
+
+---
+
+# Instruction 2 (kept for reference)
+
 
 # Hermes (apps): Instruction 2 (2026-12-06 ~23:20 UTC): move your build to smarty
 
