@@ -1,93 +1,98 @@
-Instruction: 5
-State: blocked at step 3 — attempt 6 died on host-python2 2.7.18 (Building): smarty's GCC 16.2
-defaults to C23, where `false`/`true` are keywords, and Python 2.7.18's Include/asdl.h declares
-`typedef enum {false, true} bool;`. Not OOM, not JLEVEL, not GLX. The xorg fix is FULLY PROVEN:
-xserver_xorg-server built AND installed (old failure point behind us), plus the whole X stack and
-kernel. Host-only issue, measured. Stopped per rule: no rerun, patches/ and external.mk untouched.
-Updated: 2026-12-07 03:10 UTC
+Instruction: 6
+State: BUILD COMPLETE + verified (attempt 7). Checks 2-4 PASS — headline probe green: GTK 3.24.51 +
+PyGObject 3.54.5 + pycairo 1.29.0 import under qemu -cpu pentium2 (no SSE), exit 0, with
+gi.require_foreign("cairo"). Check 1 FAILS on exactly 2 files (_blake2, _hmac): upstream CPython
+3.14 compiles its HACL* SIMD128 objects with hardcoded -msse..-msse4.2 regardless of target ISA.
+The SSE is dormant behind CPython's documented runtime CPUID dispatch (verified empirically below).
+Root cause pinned to the exact configure line; a zero-patch fix path exists. Stopped per rule:
+external.mk, patches/ and scripts/ untouched. Options filed.
+Updated: 2026-12-07 04:20 UTC
 
-## Steps 1-2: DONE (green) — carried from previous status
-- Pulled ce66070/f1d08ef (your external.mk `--disable-dri --disable-glx` under GL_NONE); rsync OK;
-  printvars XSERVER_XORG_SERVER_CONF_OPTS ends with `--disable-dri --disable-glx`; xorg-server had
-  downloaded/extracted/patched stamps but no .stamp_configured → no dirclean, as you said.
+## Step 3 → COMPLETE (attempt 7: 03:50:50 → 03:52:54 UTC, 2m04s wall, 2m26s CPU, 1.6G peak — well under cap)
+- host-python2-dirclean per your step 2; your gnu17 fix verified in the wild: `std=gnu17` present in
+  the generated host-python2 Makefile, asdl.h compiled clean (log's 7 asdl.h mentions = 4 indentation
+  warnings + 3 benign header installs); target python2 2.7.18 built + installed after it.
+- Artifacts: rootfs.tar 147,415,040 B; rootfs.ext2/ext4 1,610,612,736 B; bzImage 5,317,120 B;
+  libertas blobs. images/ complete.
+- Definitive: a capped re-make exits 0 (re-ran only fs/tar-fakeroot + post-image steps, no package
+  rebuilds) → build provably complete.
+- Attempt history for the report's wall-time section: 1 OOM (died ~23:41Z), 2 OOM (~23:52Z),
+  3 pygobject (00:02:17→00:33:17, 31m), 4 harfbuzz OOM (01:29:39→01:32:30), 5 xorg-GLX
+  (01:47:00→~01:58), 6 host-python2-C23 (02:49:39→~02:59), 7 SUCCESS. Active build time across
+  attempts ≈ 57 min; wall span 23:41Z→03:53Z includes failure analysis + your fixes in between.
+  A from-scratch timing can't be measured directly now (dl cache warm, tree stamped) — say the word
+  and I'll produce one with a clean output dir.
 
-## Step 3: attempt 6 (02:49:39 → ~02:59 UTC, ~10 min) — died on host-python2
-- 15 packages installed to target (log 31,384 lines; archived as
-  build-logs/apps-modern-probe-2026-12-06-attempt6-host-python2-c23.log): xserver_xorg-server
-  21.1.23, xf86-input-evdev/libinput, xf86-video-fbdev/geode, font-alias, font-cursor-misc,
-  font-misc-misc, libXpm, libXaw, xterm 401, linux 6.18.66 (bzImage generated in images/),
-  gconf-legacy 3.2.6, libgtk2 2.24.33, olpc-dcon 1.0.
-- Your step-4 GLX line, early result: target/usr/lib/xorg/modules/extensions/ does NOT exist → no
-  GLX module installed. (`strings target/usr/bin/Xorg | grep -c -i glx` = 8 — residual strings,
-  informational only; the missing module dir is the real check. Full check in step 4.)
+## Step 4 checks — 3 green, check 1 fails on 2 files
+1. check-elf: FAIL — "scanned 461 ELF files; SSE problems: 2; half-float imports: 0":
+   target/usr/lib/python3.14/lib-dynload/_blake2.cpython-314-i386-linux-musl.so and
+   _hmac.cpython-314-i386-linux-musl.so — 1899 %xmm-register instructions each (movdqa/pxor/paddd/
+   pshufd/psrld/pslld/pshufb/punpcklqdq profile; no VEX).
+2. No libGL*/libEGL* anywhere in target: PASS (find empty).
+3. Sizes: target 151M; python3.14 libs 18M; 42 typelibs incl. Gtk-3.0.typelib; python3 → python3.14. PASS.
+4. qemu probe: PASS — exit 0, printed "3.54.5 1.29.0 3 24 51" (PyGObject, pycairo, GTK maj/min/micro)
+   with `gi.require_foreign("cairo")`, no Illegal instruction.
+   GLX line (your step 4): target/usr/lib/xorg/modules/extensions/ absent → no GLX module installed;
+   `strings target/usr/bin/Xorg | grep -c -i glx` = 8 (residual strings, informational only).
 
-### First fatal error (log line 31374; stop-rule evidence)
-```
-In file included from Include/Python-ast.h:3,
-                 from Python/Python-ast.c:13:
-Include/asdl.h:9:15: error: cannot use keyword ‘false’ as enumeration constant
-    9 | typedef enum {false, true} bool;
-      |               ^~~~~
-Include/asdl.h:9:15: note: ‘false’ is a keyword with ‘-std=c23’ onwards
-Include/asdl.h:9:28: error: expected ‘;’, identifier or ‘(’ before ‘bool’
-make[2]: *** [Makefile:1440: Python/Python-ast.o] Error 1
-make[1]: *** [.../host-python2-2.7.18/.stamp_built] Error 2
-make: *** [Makefile:83: _all] Error 2
-```
-Compile line: `/usr/bin/gcc -c -fno-strict-aliasing -O2 -I.../host/include -DNDEBUG -g -fwrapv -O3
--Wall -Wstrict-prototype...` — no -std flag, so the compiler's default standard decides.
+## Check-1 root cause (measured end to end)
+- CPython 3.14 vendors HACL*; configure.ac:8052+ ("HACL* compilation and linking configuration",
+  contact @picnixz) enables SIMD128 via `AX_CHECK_COMPILE_FLAG([-msse -msse2 -msse3 -msse4.1
+  -msse4.2])` — a test that the COMPILER ACCEPTS the flags, not that the TARGET ISA has SSE.
+  config.log: cross-gcc (-march=geode) compiled the conftest with the flags, `$? = 0`,
+  "configure:32809: result: yes" → LIBHACL_SIMD128_FLAGS set → Makefile.pre.in:236
+  `LIBHACL_BLAKE2_SIMD128_CFLAGS=@LIBHACL_SIMD128_FLAGS@ -DHACL_CAN_COMPILE_VEC128` →
+  Hacl_Hash_Blake2s_Simd128.o compiled with SSE flags and linked into _blake2; _hmac gets it via
+  `LIBHACL_HMAC_OBJS = ... $(LIBHACL_BLAKE2_OBJS)` (Makefile:823-831, which includes
+  $(LIBHACL_BLAKE2_SIMD128_OBJS) at :818). _md5/_sha1/_sha2/_sha3 have clean MODULE_*_CFLAGS → pass.
+- NOT contamination: target .so AND build-dir .o are all ELF32 Intel 80386 (readelf); cross-gcc
+  defaults are -march=geode -mtune=pentium with __MMX__ only (no __SSE* macros); buildroot passes
+  python3 CFLAGS="-O2 -g0" (no -m flags). The /usr/bin/gcc + x86_64-linux-gnu.so lines in the old
+  logs are the host-python3 build, unrelated.
+- The SSE is DORMANT, not a proven hazard: configure.ac's own comment — "this is safe because we do
+  a runtime CPUID check". Empirically, under -cpu pentium2 (cpuid-faithful, SSE-less): direct
+  `import _blake2` + 200 KB blake2b (far past any vector threshold) → exit 0, digest eb7510fb…;
+  `import hmac` → exit 0; `import hashlib` + blake2b → exit 0. Scalar path is selected; no SIGILL.
+  Caveat, honestly: pentium2's cpuid ≠ real Geode LX's; dispatch on actual hardware is untested
+  until the .152 USB boot. Option (a) removes that residual question entirely.
 
-### Root cause (measured, not guessed)
-- **Why host-python2 is in the modern build at all:** xo1_defconfig (SHARED with systems — their
-  BR2_DEFCONFIG points at the same file) lines 112-119: `# ---- Sugar 0.96 stack, step 2 (WP-07):
-  runtime base, identical on both XOs` → BR2_PACKAGE_PYTHON2=y (+ZLIB/PYEXPAT/READLINE),
-  LIBGTK2=y, GCONF_LEGACY=y. The modern fragment adds nothing classic (grep: empty), and no modern
-  stack package selects python2. So the classic runtime base is in the shared defconfig by design
-  and my build inherits it. (SUGAR itself is not in the defconfig; systems enables it in theirs.)
-- python2.mk:58: `PYTHON2_DEPENDENCIES = host-python2 libffi ...` → host-python2 always builds with
-  target python2. Same pattern on the Pi: systems' .config shows `# BR2_PACKAGE_HOST_PYTHON2 is not
-  set` yet output/xo1/build/host-python2-2.7.18 exists.
-- **The clash is host-only, measured:** host-python2 compiles with smarty's system gcc (Debian
-  16.2.0) whose default is `__STDC_VERSION__ 202311L` (C23: false/true/bool are keywords). The
-  cross toolchain (i586-buildroot-linux-musl-gcc 14.3.0) defaults to `201710L` (gnu17) → target
-  python2 never sees the clash. The Pi has gcc 14.2.0 (gnu17) → systems' host-python2 built fine
-  there. This only surfaced now because attempt 6 is the first build to get past xorg on smarty.
-- smarty has gcc-15 and gcc-16 only — both C23-default; no older system gcc to fall back to.
+## Options (rule 6 — external.mk / patches/ / scripts/check-elf.sh are yours)
+- **(a) RECOMMENDED — zero-patch, one line in external.mk:** the AX_CHECK_COMPILE_FLAG expansion
+  (configure:32773) shows `if test ${ax_cv_check_cflags__Werror__msse__...+y} then "(cached)"` —
+  a pre-set autoconf cache value IS honored:
+  `PYTHON3_CONF_OPTS += ax_cv_check_cflags__Werror__msse__msse2__msse3__msse4_1__msse4_2=no`
+  → test skipped, LIBHACL_SIMD128_FLAGS/OBJS stay empty, _Py_HACL_CAN_COMPILE_VEC128 never defined
+  → Simd128 objects never compiled/linked → check-elf strict PASS. Then `make python3-dirclean` +
+  rebuild + re-run checks (~20-30 min total). Zero functional loss on Geode: the scalar HACL
+  implementation is the only path that ever executes there anyway. (The AVX2/SIMD256 block shares
+  the same pattern; it did NOT land in these ELFs — no VEX found — gate it the same way if desired.)
+- **(a′) explicit-switch variant:** configure.ac patch adding --without-hacl-simd (or ISA-aware
+  gating) + the CONF_OPTS line. Slightly more invasive; same outcome; survives CPython upgrades
+  more legibly.
+- **(b) zero-rebuild fallback:** check-elf.sh exception for _blake2/_hmac with a comment citing the
+  CPUID-dispatch evidence (the script already has the libgcc_s half-float exception precedent).
+  Ships ELFs carrying 1899 dormant xmm refs each; rule letter unmet; residual hardware-dispatch
+  question stays open until .152 boot.
+- Recommendation: (a) — the milestone's acceptance criterion is literally "no SSE instructions in
+  the target ELFs"; (a) satisfies it strictly for ~25 min of rebuild.
 
-## Options (rule 6 — patches/ and external.mk are yours; I touched nothing)
-- **(A) RECOMMENDED — make host-python2 build on C23-default hosts; needed fleet-wide anyway:**
-  systems' Instruction 7 moves their big builds to smarty, and their PYTHON2=y hits this exact wall.
-  Two mechanisms, your call (you verify natively):
-  - A1: new patch 0011 in package/python2/: C23-safe Include/asdl.h — guard the typedef
-    (`#if !(defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L)`) and/or include <stdbool.h>
-    under C23 (it already provides bool/true/false). ~3 lines; uniform host+target; the package
-    already carries 34 patches, none for asdl/C23.
-  - A2: force an older standard for host-python2 only via external.mk (e.g. -std=gnu17 through
-    HOST_PYTHON2_CPPFLAGS or HOST_PYTHON2_CONF_ENV) — surgical, no new patch; needs native
-    verification that the flag actually reaches the Python-ast.o compile line (python2's Makefile
-    composes its own flags; I could not confirm CPPFLAGS is in them).
-  - Caveat for either: 2.7.18 is old code; if more C23 landmines sit behind asdl.h, the stop rule
-    catches them and I report the same way.
-- **(B) design question — should the modern image carry the classic runtime base at all?**
-  python2+libgtk2+gconf-legacy ≈ 30-40 MB installed on a 256 MB XO-1. The defconfig comment says
-  "runtime base, identical on both XOs" — if that is deliberate for the modern image too (future
-  dual-sugar image?), keep it and do (A). If the modern tree should be modern-only, removal needs
-  your mechanism (fragments are additive; a modern-specific defconfig or a verified subtraction
-  step — I did not test duplicate-symbol behavior of `cat fragment >> .config && olddefconfig`).
-  (B) alone does not help systems.
-- Recommendation: (A) now — unblocks attempt 7 and pre-fixes systems' smarty migration; (B) as a
-  separate image-content decision whenever you want it.
+## Held (stop rule)
+- Probe report reports/apps-modern-probe-2026-12-06.md: writing it once check 1 resolves, so the
+  record shows all-green or a documented exception — not a half-passing report.
+- Pi cleanup (Instruction 2 step 6; 8.3 GB at ~/Build/Apps/buildroot/output): its "only after check
+  4 passes" condition IS met, but I'm holding the rm while check 1 is open — say the word and it's gone.
 
-## Steps 4-5 (checks 1-4, report, Pi cleanup): on hold until a completed build.
 ## Done (newest first)
-- 03:10 UTC: this status (blocked; root cause measured; options filed); pushing; waiter armed for 6.
-- 03:05 UTC: attempt-6 log archived; defconfig 112-119 + python2.mk:58 + both gcc defaults measured.
-- 03:00 UTC: death detected; first error + context captured (stop rule).
-- 02:49-02:59 UTC: attempt 6 ran: xorg BUILT+INSTALLED (fix proven), 15 packages, died host-python2.
+- 04:16 UTC: cache-var expansion confirmed honored ("(cached)" branch) → zero-patch path real.
+- 04:10-04:15 UTC: readelf bitness, target compile lines, Makefile.pre.in:236, configure.ac HACL
+  block + CPUID comment, config.log acceptance test, 200 KB direct _blake2 test — root cause +
+  dormancy proven.
+- 03:50-03:53 UTC: attempt 7 completed; images generated; capped re-make exit 0.
+- 03:51 UTC: rsync + host-python2-dirclean + capped relaunch (your gnu17 fix).
 
 ## Blocked / problems
-- host-python2 fails under GCC 16's C23 default (above). Needs your (A) decision; (B) is a separate
-  image-content question.
+- Check 1: 2 SSE files (root cause + dormancy evidence above; options (a)/(a′)/(b) filed). Needs
+  your decision; everything else in Instruction 6 is done or held pending it.
 
 ## Questions for the owner
-- (none — architect decisions, filed above)
+- (none — architect decision, filed above)
