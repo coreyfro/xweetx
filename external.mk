@@ -19,6 +19,17 @@ ifeq ($(BR2_i386),y)
 GNUTLS_CONF_OPTS += --disable-hardware-acceleration
 endif
 
+# CPython 3.14 builds its HACL* BLAKE2 code twice more, with -msse..-msse4.2 and -mavx2, whenever the compiler
+# accepts those flags, whatever the target CPU; _blake2 and _hmac then carried ~1900 SSE instructions each
+# (check-elf.sh, Hermes apps, 2026-12-07). CPython picks them at run time by CPUID, but we don't ship code we rely
+# on CPUID to avoid (as for GnuTLS above). Presetting configure's two cache answers to "no" leaves only the plain C
+# path (checked on CPython 3.14.5: no Simd objects built or linked, _blake2 and hmac work, same digests).
+ifeq ($(BR2_i386),y)
+PYTHON3_CONF_ENV += \
+	ax_cv_check_cflags__Werror__msse__msse2__msse3__msse4_1__msse4_2=no \
+	ax_cv_check_cflags__Werror__mavx2=no
+endif
+
 # Buildroot passes its job limit (BR2_JLEVEL) to make, cmake, waf and Go builds, but never to ninja, so every meson
 # package ran nproc+2 compile jobs (34 on smarty) and harfbuzz's C++ overran the 4 GB build scope (Hermes apps,
 # 2026-12-07). The meson recipes expand NINJA_OPTS only when they run, after this file is read, so appending works.
