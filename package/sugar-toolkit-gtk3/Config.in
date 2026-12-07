@@ -1,0 +1,27 @@
+config BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+	bool "sugar-toolkit-gtk3 (GTK 3 toolkit for Sugar)"
+	depends on !BR2_PACKAGE_SUGAR_TOOLKIT
+	select BR2_PACKAGE_PYTHON3
+	select BR2_PACKAGE_PYTHON_GOBJECT
+	select BR2_PACKAGE_GOBJECT_INTROSPECTION
+	select BR2_PACKAGE_LIBGTK3
+	# target _DEPENDENCIES entries must be =y (buildroot's dependency
+	# check), so each EXT module's package is selected here.
+	select BR2_PACKAGE_ALSA_LIB
+	select BR2_PACKAGE_LIBRSVG_LEGACY
+	select BR2_PACKAGE_XLIB_LIBSM
+	select BR2_PACKAGE_XLIB_LIBICE
+	select BR2_PACKAGE_XLIB_LIBXFIXES
+	select BR2_PACKAGE_XLIB_LIBXI
+	help
+	  Sugar toolkit: the sugar3 Python package plus its C widget
+	  library, for GTK 3, from the v0.122 GitHub tag archive. Builds
+	  the GObject-introspection typelib that jarabe and activities
+	  use. Parallel to the classic BR2_PACKAGE_SUGAR_TOOLKIT (GTK 2),
+	  which stays untouched.
+
+	  Uses librsvg-legacy (C, 2.40) rather than buildroot's librsvg
+	  (Rust, 2.50): lighter and no GL/toolchain risk on the XO-1; the
+	  two guard each other against being enabled together.
+
+	  https://github.com/sugarlabs/sugar-toolkit-gtk3

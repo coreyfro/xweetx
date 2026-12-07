@@ -1,0 +1,12 @@
+config BR2_PACKAGE_PYTHON3_DBUS
+	bool "python3-dbus (Python 3 bindings for D-Bus)"
+	depends on BR2_PACKAGE_PYTHON3
+	depends on BR2_PACKAGE_DBUS
+	help
+	  Python 3 bindings for D-Bus (dbus-python). jarabe imports dbus
+	  throughout, and buildroot no longer ships python-dbus, so the
+	  modern track rebuilds it from the dbus-python 1.4.0 sdist
+	  (autotools path). Mirrors the classic python2-dbus-python
+	  recipe's approach.
+
+	  https://dbus.freedesktop.org/

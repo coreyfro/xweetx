@@ -32,4 +32,19 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-base/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-toolkit/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-datastore/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar/Config.in"
+
+# --- WP-18 step 2: Sugar 0.122 modern track (parallel to the classic block
+# above; each modern package depends on its classic counterpart being off --
+# decision (b)). ---
+menu "Sugar (modern)"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar3/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-toolkit-gtk3/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar3-datastore/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar3-artwork/Config.in"
+endmenu
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libwnck3/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/metacity-gtk3/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python3-xapian/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python3-dbus/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python3-empy/Config.in.host"
 endmenu

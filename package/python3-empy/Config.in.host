@@ -1,0 +1,13 @@
+config BR2_PACKAGE_HOST_PYTHON3_EMPY
+	bool "host python3 empy"
+	select BR2_PACKAGE_HOST_PYTHON3
+	help
+	  Empy (em.py), the template engine the Sugar 0.122 shell
+	  configure hard-requires. Build-time only: installed into the
+	  host Python 3 site-packages, nothing goes into the target.
+
+	  Note: the 3.3.4 sdist carries no license file and its setup.py
+	  license field is the unrendered template placeholder; upstream
+	  empy (dirk-thomas/empy) is distributed under the LGPL.
+
+	  https://github.com/dirk-thomas/empy

@@ -1,0 +1,25 @@
+--- a/configure
++++ b/configure
+@@ -20397,7 +20397,9 @@
+       ;;
+     esac
+     if test yes = "$python3_ok" ; then
++	if test -z "$PYTHON3_INC" ; then
+       PYTHON3_INC=`$PYTHON3 -c 'import os,sysconfig;print(sysconfig.get_path("include").replace(os.sep,"/"))' 2>/dev/null`
++	fi
+ 
+ 
+       { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for python3 sphinx module" >&5
+honor a pre-set PYTHON3_INC
+
+The python3 block overwrites PYTHON3_INC unconditionally with
+sysconfig.get_path("include") from $(PYTHON3) -- the HOST python3.
+For cross builds that is the wrong header set (host pyconfig.h
+asserts LONG_BIT against the host word size; xapian_wrap.cc for
+i586 dies with "LONG_BIT definition appears wrong for platform").
+PYTHON3_LIB is already honored-if-set a few lines below; do the
+same for PYTHON3_INC so the recipe PYTHON3_INC pointing at
+$(STAGING_DIR)/usr/include/python3.14 is used. Mirrors
+python2-xapian/0002.
+
+Written by Hermes (WP-18 step 2).
