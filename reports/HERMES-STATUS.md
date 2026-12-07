@@ -2,6 +2,20 @@
 
 ## Resume here
 
+- **Instruction 12 DONE (2026-12-07 ~21:12 UTC). SALUT IS CONNECTED — IM path works end to end.**
+  Report: `reports/instr12-salut-connected-2026-12-07.md`; evidence `reports/mc-salut-connected-2026-12-07.log`
+  (last avahi error line 441 @21:00:40 pre-fix; `on_connection_ready: connection is ready` line 523 @21:04:45);
+  screenshot `reports/sugar-salut-connected-2026-12-07.png`. **C.2 met:** connection name
+  `org.freedesktop.Telepathy.Connection.salut.local_xmpp.c7fd34d2` on session bus, telepathy-salut pid 1696
+  steady >6 min, ContactList subscribe+publish handled by Client.Sugar, zero invalidations post-fix.
+  Account ConnectionStatus reads 0 = Salut link-local has no peer on the link yet (expected; need a 2nd
+  Salut peer for a Neighborhood ring). **TRUE ROOT CAUSE found beyond instr-11:** host `/etc/passwd` was
+  mode **600**; the dbus daemon (runs as user `dbus` via `<user>dbus</user>`) cannot read a 600 passwd, so
+  it silently drops ALL non-root/non-dbus connections. ab4ef28 appends `olpc` but does NOT chmod — I applied
+  `chmod 644 /etc/passwd /etc/group` + dbus restart → olpc connects, Salut up. **Architect action items:**
+  (1) confirm current images ship host passwd at 644 (this card's was 600); (2) add `chmod 644` to ab4ef28
+  after the olpc append so the fix is self-contained on pre-fix cards. Machine: passwd 644 + olpc present,
+  dbus healthy, Sugar RUNNING (9 procs), **lock held by apps** (left as-is), salut 1696 connected.
 - **Instruction 11 bisect DONE (2026-12-07 ~20:40 UTC). ROOT CAUSE FOUND — report filed:**
   `reports/instr11-system-bus-2026-12-07.md`. **The system bus refuses any uid with no HOST
   /etc/passwd entry.** olpc(1000) exists only in the chroot; the BEETX host rootfs has no olpc (and
