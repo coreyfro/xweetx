@@ -2,18 +2,17 @@
 
 ## Resume here
 
-- Instruction: 8 (salut recipe fix -> reload .152 -> C.2 bus test -> M2a). Updated 2026-12-07 14:20 local.
-- Step 1 (Pi rebuild) DONE, verified this session: log `build-logs/instr8-salut-rebuild-2026-12-07.log`
-  line 11 = `Applying 0002-salut-don-t-make-criticals-fatal.patch`; `BUILD_EXIT=0`;
-  `rootfs.tar` sha256 `d0c536727ce2361a67a26f09ab7332a1a58be056df8237bc840a63e47ea43600` (12-06 21:28);
-  `scripts/check-elf.sh` PASS (467 ELF, 0 SSE, 0 half-float). No tmux running, nothing to wait on.
-- Step 2 (copy script + load) NOT DONE: card's `/usr/sbin/xo-sugar-chroot` = `3a6592c5…` (old, no keep/fresh,
-  grep=0); repo copy = `b725f77d…` (keeps /home/olpc, `--fresh`). Card tree `classic` mounted, 0 running.
-- .152 state: lock free (apps expired), bootid `86b9f89e-0ce3-4945-aecb-3790812f86a9`, /dev/sda 26.5G free.
-- Next: step 2 — take lock (systems, TTL 60), identity check, pipe-copy new script + new rootfs.tar,
-  sha256 both ends, `xo-sugar-chroot load < rootfs.tar` (NO --fresh), release lock. Then C.2, then M2a.
-- Untracked `logs/` in checkout (one serial capture, 12-06): left untracked deliberately, not mine to commit.
-- Open questions: none.
+- Instruction: 8. Updated 2026-12-07 14:35 local. Next: step 3 (C.2) — `xo-sugar-chroot start`, wait 5 min,
+  check MC5+Salut+avahi running, Salut pid stable, no new int3 in dmesg, `ConnectionManager.salut` in
+  ListNames, F1/F3 screenshots. Then M2a (Instruction 6 steps 3-5). Lock: systems RELEASED after step 2;
+  `start` takes apps itself. bootid `86b9f89e-0ce3-4945-aecb-3790812f86a9`.
+- Step 1 (Pi rebuild) DONE: patch applied (log line 11), BUILD_EXIT=0, `rootfs.tar` sha256
+  `d0c536727ce2361a67a26f09ab7332a1a58be056df8237bc840a63e47ea43600`, check-elf PASS (467 ELF, 0 SSE).
+- Step 2 (copy + load) DONE 14:30: new script on card sha `b725f77d…` (both ends); loaded via ssh pipe
+  (no staging file: load umounts the drive); output "kept the olpc profile"; tree = BEETX Buildroot
+  2026.02.3, 146.4M. Verified: tree's telepathy-salut = `cc21f269…` (= new build, was `aab6fc1e…`);
+  activation file stock (`Exec=/usr/libexec/telepathy-salut`, wrapper gone); profile intact
+  (.sugar/default: data, datastore, owner.key…); no /tmp/salut.log.
 
 ## Instruction 8 — evidence (current)
 
