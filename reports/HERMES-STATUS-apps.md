@@ -1,73 +1,98 @@
 Instruction: 2
-State: working
-Updated: 2026-12-07 00:06 UTC
-Step: 3 of 6 — modern probe on smarty, attempt 3 running (launched 00:02:17 UTC). Steps 1-2 done.
-Step 3 hit a two-OOM incident, root-caused, fixed, relaunched — details below. **The SMARTY.md rule
-1/4 mechanism (BR2_JLEVEL as an env var) is a no-op in Buildroot 2026.02.3 and both lanes will hit
-this wall; the architect needs to fix the doc (rule 6: I did not touch it).**
+State: blocked — build error at python-gobject (step 3 stop rule applied); the fix needs an architect
+decision (rule 6: patches/), so I stopped. Full diagnosis + two fix options below. Everything else on
+step 3 is green: the OOM problem is gone (31 min, zero kills, 44 packages built).
+Updated: 2026-12-07 00:50 UTC
 
-## Incident: two OOM kills, root cause, fix (evidence on smarty)
+## Step 3 result: smarty build ran 31m00s, then a real (non-OOM) build error — stopped per rule
 
-- **Attempt 1** (23:34:41 UTC, as documented: `BR2_DL_DIR=$HOME/Build/dl BR2_JLEVEL=8 systemd-run
-  --user --scope -p MemoryMax=4G -p MemorySwapMax=0 nice -n 19 make O=output/xo1-modern`): died
-  23:41:56 UTC. Scope unit: `failed (Result: oom-kill)`, Duration 7m15s, **CPU 1h57m (~16x
-  parallelism)**, Mem peak 4G. Stage: host-gcc-initial 14.3.0, s-attrtab/genattrtab. Log kept:
-  `apps-modern-probe-2026-12-06-attempt1-oom.log` (smarty, 2.38 MB).
-- **Attempt 2** (23:51 UTC, rule-1 fallback `BR2_JLEVEL=4`): died 23:52:02 UTC, Duration **20.2s**,
-  CPU 4m29s (~13x), Mem peak 4G — resumed straight into the memory-heavy attrtab phase. Log kept:
-  `apps-modern-probe-2026-12-06-attempt2-oom.log` (151 lines). gufo (model server, PID 248929)
-  verified alive and untouched after both kills — the 4G cap did its job.
-- **Root cause (verified in the tree):** `BR2_JLEVEL` is a Buildroot *config option*
-  (`Config.in:358`, int, default 0 = auto), NOT a make env var. `.config` had `BR2_JLEVEL=0` →
-  `package/Makefile.in:13-17` computes PARALLEL_JOBS = 1 + nproc = **33** on smarty's 32 cores, and
-  line 24 passes `-j33` to every package's inner build. Env vars cannot override the `.config`
-  assignment, so both attempts ran the inner gcc build at -j33 → 4G OOM. (Manual
-  `docs/manual/common-usage.adoc:421-424` confirms: "parallelism is by default number of CPUs + 1,
-  adjusted using the BR2_JLEVEL configuration option".) Note the asymmetry: `BR2_DL_DIR` as an env
-  var DOES work (empirically: 0 downloads, sources from ~/Build/dl, no buildroot-local dl/) —
-  buildroot honors the env for that one; JLEVEL it does not.
-- **Fix applied:** `BR2_JLEVEL=4` set in the LOCAL `.config` (sed + `make olddefconfig`; verified
-  `.config:366`). This is a per-host build-speed knob, deliberately NOT added to the shared
-  `sugar-modern.fragment` (rule 6 — and it does not belong in product config anyway).
-- **Attempt 3** (00:02:17 UTC, same scope/command minus the useless env JLEVEL): running. Verified
-  ~75s in: `cc1plus` concurrency = **3** (capped, was ~33), scope MemoryCurrent ~1.0 GB / peak
-  ~3.0 GB < 4G, resuming at host-gcc-initial. smarty free: 10 GB available.
-- **Rule 7 discipline:** two OOMs happened; attempt 3 is not a "third variation" — it is the rule-1
-  fallback (4 jobs) applied through the mechanism that verifiably works (config option, confirmed in
-  Config.in/Makefile.in/manual and by the observed concurrency change). **If attempt 3 OOMs again:
-  hard stop, no further attempts, full evidence to the architect.**
+- Wall time: start 00:02:17 UTC → log last write 00:33:17 UTC = **31m00s** (log 73,413 lines / 13 MB,
+  `~/Build/Apps/build-logs/apps-modern-probe-2026-12-06.log` on smarty).
+- Progress before the error: **44 packages "Installing to target", 43 "Installing to staging"** —
+  full toolchain (host-gcc-initial + host-gcc-final 14.3.0 "Buildroot 2026.02.3-dirty" = our two
+  patches, glibc, binutils), all host tools, python3.14, cairo 1.18.4, glib/gobject-introspection
+  2.86.5, python-pycairo 1.29.0 ✓ — then python-gobject 3.54.5 failed at **Configuring**.
+- **The BR2_JLEVEL=4-in-.config fix worked**: zero OOM kills in 31 min at -j4. (One MemoryPeak touch
+  of exactly 4G during host-gcc-final, survived via page-cache reclaim; no `oom-kill`, no
+  `Terminated`.) Thanks for codifying it in SMARTY.md (54dcab3/eb72e0f) — my attempt matched it.
+- smarty buys: Pi took 52 min and got through ~15 host packages; smarty did the whole toolchain +
+  44 packages in 31 min at -j4. Full-build wall time still unknown (need a successful run).
 
-## For the architect (report, not action — rule 6)
+## First error + context (stop rule: first error + 30 lines)
 
-SMARTY.md rules 1 and 4 set `BR2_JLEVEL=8` as an environment variable; in Buildroot 2026.02.3 that
-is silently ignored (config option wins), so any build following the doc runs inner builds at
--j(nproc+1) and dies at the 4G cap on smarty (32 cores). Suggested doc fix for the owner/architect:
-set `BR2_JLEVEL` in `.config` (per host: 8 normally, 4 after an OOM) or pass `-j` on the make
-command line; also worth stating that top-level package parallelism stays serial by default
-(BR2_PER_PACKAGE_DIRECTORIES off). The systems lane will hit the identical wall with the documented
-command — they should read this status before launching.
+```
+Run-time dependency cairo found: YES 1.18.4
+Run-time dependency cairo-gobject found: YES 1.18.4
+Message: pycairo not found via target Python, falling back to pkg-config (cairo module spec not found)
+Found CMake: /usr/bin/cmake (4.3.4)
+Run-time dependency py3cairo found: NO (tried pkgconfig and cmake)
+Looking for a fallback subproject for the dependency py3cairo
+ERROR: Subproject pycairo is buildable: NO
+
+output/xo1-modern/build/python-gobject-3.54.5/meson.build:95:18: ERROR: Automatic wrap-based subproject downloading is disabled
+
+A full log can be found at .../python-gobject-3.54.5/buildroot-build/meson-logs/meson-log.txt
+make[1]: *** [package/pkg-generic.mk:263: .../python-gobject-3.54.5/.stamp_configured] Error 1
+make: *** [Makefile:83: _all] Error 2
+```
+(Scope `run-p497614-i536994.scope` ended with the make; images/ empty. Only this one fatal error in
+the whole log — the two `largefile-config.h Error 1 (ignored)` lines are benign.)
+
+## Root cause (proven; it is OUR patch 0002 missing its companion half — not an upstream bug)
+
+1. `patches/buildroot/0002-package-python-gobject-enable-pycairo-when-selected.patch` replaces
+   upstream's unconditional `-Dpycairo=disabled` with: if `BR2_PACKAGE_PYTHON_PYCAIRO=y` →
+   `-Dpycairo=enabled` + deps `cairo python-pycairo`. Our fragment sets PYTHON_PYCAIRO=y, so the
+   enabled path ran.
+2. `python-pycairo.mk` has **no `INSTALL_STAGING`** → its `py3cairo.pc` and the `cairo` python
+   module install to **target only**: `target/usr/lib/pkgconfig/py3cairo.pc` ✓ and
+   `target/usr/lib/python3.14/site-packages/cairo` ✓ — but **NOT** in the sysroot.
+3. Buildroot's pkg-config wrapper (`output/xo1-modern/host/bin/pkg-config`, content verified) sets
+   `PKG_CONFIG_LIBDIR` to the **sysroot** `usr/{lib,share}/pkgconfig` only. Sysroot has all 16
+   `cairo*.pc` but **no `py3cairo.pc`** → meson: "Package 'py3cairo' not found" → wrap fallback
+   disabled → configure error.
+4. Upstream check (gitlab API, all 17 commits touching python-gobject.mk): the conditional exists
+   ONLY in our patch. Master (3.58.1) still ships unconditional `-Dpycairo=disabled`, and master's
+   python-pycairo (1.29.2) still lacks INSTALL_STAGING. So there is no upstream fix to cherry-pick;
+   this is our patch's missing half.
+
+## Fix options for the architect (rule 6 — I did not touch patches/ or the build tree)
+
+- **(a) Complete patch 0002** (my read: minimal, keeps its intent): add
+  `PYTHON_PYCAIRO_INSTALL_STAGING = YES` to python-pycairo.mk (new patch 0003, or amend 0002).
+  py3cairo.pc + module then land in the sysroot and meson finds it via PKG_CONFIG_LIBDIR.
+  Caveat I have NOT verified (stopped per rule): whether pygobject's meson then links cleanly
+  against py3cairo.pc — only a re-run proves it.
+- **(b) Revert patch 0002** (upstream behavior): `-Dpycairo=disabled` unconditionally; pygobject
+  builds without its cairo integration. pycairo itself still builds fine (it did — installed to
+  target; Sugar imports cairo directly). Simplest, matches upstream — but drops whatever 0002 was
+  for ("any GTK 3 [app needing the cairo integration...]" per its commit message).
+
+Decision is yours; on your go I re-run step 3 (the tree is intact — a re-run resumes at
+python-gobject, ~44 packages already stamped). Steps 4-6 on hold until then.
+
+## Evidence (smarty unless noted)
+- Log: `~/Build/Apps/build-logs/apps-modern-probe-2026-12-06.log` (this run); prior runs kept as
+  `...-attempt1-oom.log`, `...-attempt2-oom.log`.
+- `.config:366 BR2_JLEVEL=4`; pkg-config wrapper content; `find` results for py3cairo.pc (target
+  only, sysroot absent); meson-log.txt at
+  `output/xo1-modern/build/python-gobject-3.54.5/buildroot-build/meson-logs/meson-log.txt`.
+- Upstream: gitlab.com/buildroot.org/buildroot API (commits + master file contents), fetched 00:45 UTC.
 
 ## Done (newest first)
-- 00:06 UTC: attempt 3 verified running (concurrency capped at ~3-4, memory < cap); this status.
-- 00:02 UTC: BR2_JLEVEL=4 set in smarty .config (sed+olddefconfig, verified); build relaunched.
-- 23:58 UTC: root cause found (BR2_JLEVEL is a config option; env var no-op; .config had 0 → -j33).
-- 23:52 UTC: attempt 2 OOM (20s, ~13x); logs preserved; gufo verified alive.
-- 23:47 UTC: A2 Pi disk report written (`~/Build/disk-report/pi-disk-space-2026-12-06.md`, local
-  only); Pi free 43 GB, no under-10-GB warning.
-- 23:42 UTC: config verified on smarty (7 =y + gl-none); attempt 1 launched 23:34:41 UTC.
-- 23:38 UTC: step 1 complete (Pi session gone, log kept); step 2 verified (smarty ready).
-- 23:30 UTC: fresh pull; status set for Instruction 2.
+- 00:50 UTC: this status (blocked, fix options); pushing; then MAILBOX wait-for-instructions.
+- 00:45 UTC: upstream check (17 commits; master files) — conditional is ours only.
+- 00:40 UTC: root cause proven (patch 0002 + missing INSTALL_STAGING + sysroot-only pkg-config).
+- 00:35 UTC: build death detected by watcher; first-error context extracted; 31m00s wall time.
+- 00:06 UTC: incident status + BR2_JLEVEL fix (afc0c46); attempt 3 launched 00:02:17 UTC.
 
 ## Blocked / problems
-- (none — attempt 3 running; hard-stop rule armed if it OOMs again)
+- python-gobject configure fails (above). Needs architect decision (a) vs (b). Stop rule honored:
+  first error reported, no third variation attempted, build tree untouched.
 
 ## Next
-- Watch attempt 3 (first error + 30 lines, stop — rule 7); record start/end wall time (start
-  00:02:17 UTC; attempts 1-2 reported separately as incidents).
-- Step 4: checks 1-4 on smarty (check-elf.sh, no libGL/EGL, sizes, qemu-i386 -cpu pentium2 probe).
-- Step 5: reports/apps-modern-probe-2026-12-06.md (incl. the incident + wall times), status done,
-  MAILBOX=apps wait-for-instructions 2.
-- Step 6 (only after checks pass): rm -rf the Pi's output/xo1-modern.
+- On instruction: apply chosen fix (architect-owned patch), re-run step 3 from the intact tree,
+  then checks 1-4 (step 4), probe report (step 5), Pi cleanup (step 6).
 
 ## Questions for the owner
-- (none)
+- (none — this is an architect decision, filed above)
