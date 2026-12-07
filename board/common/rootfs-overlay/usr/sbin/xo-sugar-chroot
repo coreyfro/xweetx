@@ -3,9 +3,9 @@
 # xo-sugar-chroot -- run a newer OLPC Modern userspace (e.g. a Sugar build) from a USB drive, in a chroot, on
 # the XO's own kernel and X server. The card stays as it is: nothing is installed on it.
 #
-#   xo-sugar-chroot prepare DEV --yes-erase-DEV   format DEV (a whole USB drive, e.g. /dev/sda) as ext4, label $XO_SUGAR_LABEL
-#   xo-sugar-chroot load            < rootfs.tar  empty the drive and unpack a Buildroot rootfs.tar from stdin
-#   xo-sugar-chroot mount | umount               the drive on /mnt/xosugar plus the binds the chroot needs
+#   xo-sugar-chroot prepare DEV --yes-erase-DEV   format DEV (a whole USB drive, e.g. /dev/sda) as ext4, label XOSUGAR
+#   xo-sugar-chroot load            < rootfs.tar  empty this tree (only) and unpack a Buildroot rootfs.tar from stdin
+#   xo-sugar-chroot mount | umount               this tree on its mount point plus the binds the chroot needs
 #   xo-sugar-chroot start [DISPLAY]               start Sugar as user olpc in the chroot (default display :0)
 #   xo-sugar-chroot stop                          stop everything running in the chroot
 #   xo-sugar-chroot status                        what is mounted and running
@@ -13,15 +13,20 @@
 #
 # Takes the XO lock as "apps" while Sugar runs (xo-lock), so kernel trials (tools/kernel-ab.sh) wait.
 # The chroot shares the card's kernel, /dev, /proc, /sys, the system D-Bus and the X server; it has its own
-# session D-Bus, GConf defaults and user files. Logs: /mnt/xosugar/tmp/xo-sugar.log.
+# session D-Bus, GConf defaults and user files. Logs: <mount point>/tmp/xo-sugar.log.
 #
-# Two drives can be plugged in at once (classic and modern Sugar): XO_SUGAR_LABEL picks the drive and, unless
-# XO_SUGAR_MNT says otherwise, its mount point, e.g. XO_SUGAR_LABEL=XOMODERN mounts on /mnt/xomodern. Only one
-# Sugar runs at a time: they share the X server and the lock.
+# One drive, several trees (owner 2026-12-07: no free USB port for a second drive). The drive (label XOSUGAR) is
+# mounted on /mnt/xosugar-drive and holds one root filesystem per tree in /trees/NAME. XO_SUGAR_TREE picks the
+# tree: "classic" (the default) is bind-mounted on /mnt/xosugar, any other NAME on /mnt/xosugar-NAME (e.g.
+# XO_SUGAR_TREE=modern -> /mnt/xosugar-modern). 'load' empties only its own tree. Only one Sugar runs at a time:
+# the trees share the X server and the lock. A drive from before trees (a root filesystem at the top) counts as
+# the classic tree until 'load' puts a new classic tree in /trees/classic and clears the old one.
 set -eu
-LABEL=${XO_SUGAR_LABEL:-XOSUGAR}
-case "$LABEL" in *[!A-Z0-9]*|'') echo "xo-sugar-chroot: XO_SUGAR_LABEL must be A-Z/0-9 only" >&2; exit 1 ;; esac
-M=${XO_SUGAR_MNT:-/mnt/$(echo "$LABEL" | tr A-Z a-z)}
+LABEL=XOSUGAR
+TREE=${XO_SUGAR_TREE:-classic}
+case "$TREE" in *[!a-z0-9]*|'') echo "xo-sugar-chroot: XO_SUGAR_TREE must be a-z/0-9 only" >&2; exit 1 ;; esac
+DM=/mnt/xosugar-drive
+if [ "$TREE" = classic ]; then M=/mnt/xosugar; else M=/mnt/xosugar-$TREE; fi
 say() { echo "xo-sugar-chroot: $*"; }
 die() { echo "xo-sugar-chroot: $*" >&2; exit 1; }
 mounted() { grep -q " $1 " /proc/mounts; }
@@ -39,24 +44,39 @@ drive() {   # the XOSUGAR partition
   echo "$d"
 }
 
+legacy() { [ -x "$DM/bin/sh" ]; }   # an old drive: one root filesystem at the top, no /trees
+tree_dir() {   # where this tree lives on the (mounted) drive
+  if [ "$TREE" = classic ] && legacy && [ ! -x "$DM/trees/classic/bin/sh" ]; then echo "$DM"; else echo "$DM/trees/$TREE"; fi
+}
+mount_drive() { mounted "$DM" || { mkdir -p "$DM"; mount -o noatime "$(drive)" "$DM"; }; }
 do_mount() {
-  mounted "$M" || { mkdir -p "$M"; mount -o noatime "$(drive)" "$M"; }
-  [ -x "$M/bin/sh" ] || return 0            # empty drive (before 'load'): no binds yet
+  mount_drive
+  T=$(tree_dir); mkdir -p "$T"
+  mounted "$M" || { mkdir -p "$M"; mount --bind "$T" "$M"; }
+  [ -x "$M/bin/sh" ] || return 0            # empty tree (before 'load'): no binds yet
   for d in proc sys dev dev/pts run/dbus tmp/.X11-unix; do
     mkdir -p "/$d" "$M/$d"
     mounted "$M/$d" || mount --bind "/$d" "$M/$d"
   done
 }
-do_umount() {
+do_umount() {   # this tree; the drive too once no tree is mounted from it
   for d in tmp/.X11-unix run/dbus dev/pts dev sys proc; do
     mounted "$M/$d" && umount "$M/$d"
   done
   mounted "$M" && umount "$M"
+  awk -v d="$DM" '$2 != d && $2 ~ /^\/mnt\/xosugar(-[a-z0-9]+)?$/ { f = 1 } END { exit !f }' /proc/mounts ||
+    { mounted "$DM" && umount "$DM"; }
   return 0
 }
 chroot_pids() {   # processes whose root is the chroot
   for p in /proc/[0-9]*; do
     [ "$(readlink "$p/root" 2>/dev/null)" = "$M" ] && echo "${p#/proc/}"
+  done
+  return 0
+}
+all_pids() {   # processes in any tree (they share the X server: one Sugar at a time)
+  for p in /proc/[0-9]*; do
+    case "$(readlink "$p/root" 2>/dev/null)" in /mnt/xosugar|/mnt/xosugar-*) echo "${p#/proc/}" ;; esac
   done
   return 0
 }
@@ -79,19 +99,29 @@ prepare)
   grep -q "^$dev" /proc/mounts && die "$dev is mounted: unmount it first"
   say "erasing $dev ($(($(cat /sys/block/${dev#/dev/}/size) / 2048)) MB) as ext4 '$LABEL'"
   mkfs.ext4 -q -F -L "$LABEL" -E lazy_itable_init=1 "$dev"
-  sync; say "done; next: xo-sugar-chroot load < rootfs.tar"
+  sync; say "done; next: [XO_SUGAR_TREE=NAME] xo-sugar-chroot load < rootfs.tar"
   ;;
 load)
-  [ -z "$(chroot_pids)" ] || die "Sugar is running from the drive: 'xo-sugar-chroot stop' first"
+  [ -z "$(chroot_pids)" ] || die "Sugar is running from this tree: 'xo-sugar-chroot stop' first"
   do_umount
-  mkdir -p "$M"; mount -o noatime "$(drive)" "$M"
+  mount_drive
   # (drive() only ever finds the partition by its XOSUGAR label, so this can't empty any other disk)
-  say "emptying $M and unpacking the new tree from stdin"
-  find "$M" -mindepth 1 -maxdepth 1 ! -name lost+found -exec rm -rf {} +
-  tar -C "$M" -xf -
-  [ -x "$M/bin/sh" ] || die "the tarball had no /bin/sh: not a root filesystem?"
+  if legacy && [ "$TREE" != classic ]; then
+    die "this drive still has the old layout (classic Sugar at the top): load the classic tree first, which moves it into /trees/classic"
+  fi
+  T=$DM/trees/$TREE
+  if [ "$TREE" = classic ] && legacy; then
+    say "old layout: clearing the old classic tree at the top of the drive (other trees in /trees are kept)"
+    [ -z "$(all_pids)" ] || die "something is running from the drive: stop it first"
+    find "$DM" -mindepth 1 -maxdepth 1 ! -name lost+found ! -name trees -exec rm -rf {} +
+  fi
+  mkdir -p "$T"
+  say "emptying $T and unpacking the new tree from stdin"
+  find "$T" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+  tar -C "$T" -xf -
+  [ -x "$T/bin/sh" ] || die "the tarball had no /bin/sh: not a root filesystem?"
   sync; do_mount
-  say "loaded: $(cat "$M/etc/os-release" 2>/dev/null | sed -n 's/^PRETTY_NAME=//p' | tr -d '"')$(du -sh "$M" 2>/dev/null | cut -f1 | sed 's/^/, /')"
+  say "loaded $TREE: $(sed -n 's/^PRETTY_NAME=//p' "$M/etc/os-release" 2>/dev/null | tr -d '"')$(du -sh "$M" 2>/dev/null | cut -f1 | sed 's/^/, /'); drive: $(df -h "$DM" | awk 'NR==2 { print $4 " free" }')"
   ;;
 mount) do_mount; say "mounted on $M" ;;
 umount) do_stop; do_umount; say "unmounted" ;;
@@ -99,7 +129,7 @@ start)
   disp=${2:-:0}
   do_mount
   [ -x "$M/usr/bin/sugar" ] || die "no Sugar in the chroot (load a build with BR2_PACKAGE_SUGAR=y)"
-  [ -z "$(chroot_pids)" ] || die "already running: 'xo-sugar-chroot stop' first"
+  [ -z "$(all_pids)" ] || die "Sugar (or something) is already running from the drive: 'xo-sugar-chroot stop' (with its XO_SUGAR_TREE) first"
   if command -v xo-lock >/dev/null 2>&1; then xo-lock take apps "Sugar from the USB drive" || die "the XO is locked by someone else"; fi
   # D-Bus needs a machine id (dbus-launch fails without one, and Sugar with it); nothing in the chroot runs the
   # init script that makes it, so share the XO's own, or make one.
@@ -138,11 +168,15 @@ start)
 stop) do_stop; say "stopped" ;;
 run) shift; do_mount; exec chroot "$M" "$@" ;;
 status)
-  if mounted "$M"; then echo "drive:   $(awk -v m="$M" '$2 == m { print $1 }' /proc/mounts) on $M"; else echo "drive:   not mounted"; fi
-  pids=$(chroot_pids)
-  echo "running: $(echo $pids | wc -w) process(es) in the chroot"
-  for p in $pids; do printf '  %s %s\n' "$p" "$(tr '\0' ' ' < /proc/$p/cmdline | cut -c1-70)"; done
+  if mounted "$DM"; then echo "drive:   $(awk -v m="$DM" '$2 == m { print $1 }' /proc/mounts) on $DM, $(df -h "$DM" | awk 'NR==2 { print $4 " free" }')"; else echo "drive:   not mounted"; fi
+  if mounted "$DM"; then
+    echo "trees:   $( { legacy && echo "classic(old layout)"; ls "$DM/trees" 2>/dev/null; } | tr '\n' ' ')"
+  fi
+  echo "tree:    $TREE on $M ($(mounted "$M" && echo mounted || echo not mounted))"
+  pids=$(all_pids)
+  echo "running: $(echo $pids | wc -w) process(es) in the chroots"
+  for p in $pids; do printf '  %s %s %s\n' "$p" "$(readlink /proc/$p/root)" "$(tr '\0' ' ' < /proc/$p/cmdline | cut -c1-60)"; done
   command -v xo-lock >/dev/null 2>&1 && xo-lock show
   ;;
-*) sed -n '3,14p' "$0"; exit 2 ;;
+*) sed -n '3,25p' "$0"; exit 2 ;;
 esac
