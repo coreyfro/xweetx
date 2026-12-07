@@ -1,6 +1,6 @@
 # Building and booting
 
-This builds **BEETX** (the base OS) for both XOs, with or without the **XWEETX** session (Sugar 0.96), and writes
+This builds **BEETX** (the base OS) for both XOs, with or without the **XWEETX** session (Sugar), and writes
 one SD card that boots either laptop. Everything is built from source with Buildroot: no Linux distribution
 supports the XO-1's Geode CPU any more.
 
@@ -50,12 +50,24 @@ It builds the XO-1, then the XO-4, then the combined card image, and resumes whe
 Progress: `tail -f ~/xo/build-logs/progress.txt` (ends with `DONE`). The card image is
 `buildroot/output/sdimage/olpc-modern-sd.img` (the file name predates the name BEETX), with its checksums next to it.
 
-**With Sugar (the XWEETX session):** the default images are the base OS only while Sugar matures. To add it, after
-the first build:
+**With Sugar (the XWEETX session):** the default images are the base OS only while Sugar matures. There are two
+Sugar layers on the same base (`docs/SPEC.md` section 1):
 
-```sh
-cd ~/xo/buildroot && echo BR2_PACKAGE_SUGAR=y >> output/xo1/.config && make O=output/xo1 olddefconfig && make O=output/xo1
-```
+- **Modern** (the focus; Python 3, GTK3 without OpenGL): the package list is `board/common/sugar-modern.fragment`.
+  Today it builds the stack under Sugar (Python 3, GObject introspection, PyGObject with cairo, GTK 3.24); Sugar
+  0.122 itself comes next. Build it in its own output directory:
+
+  ```sh
+  cd ~/xo/buildroot && make BR2_EXTERNAL=../xweetx O=output/xo1-modern xo1_defconfig && cat ../xweetx/board/common/sugar-modern.fragment >> output/xo1-modern/.config && make O=output/xo1-modern olddefconfig && make O=output/xo1-modern
+  ```
+
+  It needs about 4 GB of memory per build at `BR2_JLEVEL=4`: on a machine with many cores and little free memory,
+  set `BR2_JLEVEL` in the `.config` (Buildroot ignores it from the environment).
+- **Classic** (frozen; Sugar 0.96.3, Python 2, GTK2): add it to the base build, after the first build:
+
+  ```sh
+  cd ~/xo/buildroot && echo BR2_PACKAGE_SUGAR=y >> output/xo1/.config && make O=output/xo1 olddefconfig && make O=output/xo1
+  ```
 
 ## 3. Check what you built
 

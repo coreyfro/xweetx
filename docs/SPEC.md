@@ -8,7 +8,9 @@ under it and is not promoted on its own. The OS is **BEETX**, "Base Environment 
 (`BR2_EXTERNAL_OLPC_MODERN_PATH`, the `olpc-modern` patch authors): renaming them would touch every recipe for no
 visible gain.
 
-Owner/architect: Claude. Build agent: Hermes (local Qwen). Hardware owner: the user.
+Architect: Claude. Agents: two Hermes sessions on the owner's Raspberry Pi 5, each with its own local model:
+*systems* (BEETX: base, kernels, drivers, hardware) and *apps* (XWEETX: modern Sugar, activities). Big builds run
+on smarty, the owner's inference machine, in a memory-capped scope (`docs/SMARTY.md`). The owner decides.
 This document records decisions. Anything marked **OPEN** still needs a decision or data.
 **This is the project's one spec** (owner, 2026-11-11): sections 1 to 11 are build and design decisions, section 12 the
 lifecycle plan. The Claude Docs page "OLPC Modern: As-Built Specification" is a readable copy, not a source.
@@ -51,8 +53,7 @@ optional second desktop.
 * **The web is xiox on every XO.** WebKit needs SSE2, so it can't be in the one build; Browse is replaced by xiox.
 * **Sugar: modern Sugar (0.122+, Python 3 / GTK3) is the target,** because compatibility now outranks performance.
   0.96.3 is the running baseline until modern Sugar works on the XO-1 (M2b), and stays as a classic activity
-  runtime for 0.96-era activities that weren't ported (WP-13). The native compiled shell (section 8) is a
-  performance option that must not cost compatibility.
+  runtime for 0.96-era activities that weren't ported (WP-13). The native EFL shell is parked (section 8): it would cost compatibility.
 
 ### Two tracks, modern first (owner, 2026-12-06)
 
@@ -67,7 +68,7 @@ optional second desktop.
   recipes), and the native EFL shell (WP-14). Not deprecated: the shared base, the `geode` driver (GTK3 draws
   through the same XRender), Telepathy (carried forward with introspection), C librsvg (GTK3 without Rust likely
   needs it), Rust for new components.
-* **Backtracking is decided by M2b's failure criteria** (section 11), written before any result: first trim the
+* **Backtracking is decided by M2b's failure criteria** (section 12, milestones), written before any result: first trim the
   modern track (lean theme, no animations, precompiled bytecode, fewer idle services), then fall back to classic.
 * **No public announcement** (the OLPC-SF post or elsewhere) **until the modern track is further along**; the
   owner decides when.
@@ -94,25 +95,25 @@ optional second desktop.
 | XO-4 boot | zImage **with appended DTB**, bootargs in the DTB, no initrd | The firmware's own device tree uses vendor bindings that mainline won't bind. |
 | XO-1 boot | bzImage, bootargs from `olpc.fth`, no initrd; started by hand with `ok boot sd:\boot\olpc.fth` (fallback: a USB boot stick, `ok boot u:\boot\olpc.fth`, root still from the SD card) | Mainline supports the XO-1 directly. Open Firmware opens only 8.3 file names and miscounts FAT clusters near the FAT16/32 boundary (M0, 2026-11-10; confirmed in its source). Whether the corrected card boots from the slot is tested in WP-HW3. |
 | Root lookup | `root=PARTUUID=4f4c5043-0N` | Device numbering changes between kernels. |
-| CFLAGS XO-1 | `-march=geode` (Buildroot `BR2_x86_geode`), -O2 | Compare -Os at M6. |
-| CFLAGS XO-4 | `-mcpu=marvell-pj4 -mfpu=neon -mfloat-abi=hard -mthumb` | Needs our Buildroot patch (`patches/buildroot/0001`). |
+| CFLAGS XO-1 | `-march=geode` (Buildroot `BR2_x86_geode`), -O2 | **To change (WP-17):** plain i586, no 3DNow!, so the same binaries run on the XO-1.5 (section 1). Compare -Os at M6. |
+| CFLAGS XO-4 | `-mcpu=marvell-pj4 -mfpu=neon -mfloat-abi=hard -mthumb` | Needs our Buildroot patch (`patches/buildroot/0001`). **To change (WP-17):** ARMv7-A, VFPv3-D16, no NEON, for the XO-1.75 (section 1). |
 | Memory | zram swap at 50% of RAM, lz4, swappiness 100 | `S02zram` |
 | XO-4 lowmem | `VMSPLIT_2G` + HIGHMEM | Puts nearly all 2 GB in lowmem; HIGHMEM is being deprecated upstream. |
 | Network | NetworkManager + wpa_supplicant (iwd also shipped) | Sugar talks to NM over D-Bus. Power save off. The wpa_supplicant/iwd choice is made at M4. |
 | SSH | dropbear | Small. |
-| Python | **Python 3 is BEETX's system Python** (owner, 2026-12-06); **Python 2.7 is quarantined** to the Sugar 0.96 shell and 0.96-era activities: never system tools, never network services | 2.7 is out of security support. Python 3 needs no SSE on i586 (PyPy's JIT and CPython's experimental JIT don't help: SSE2 / 64-bit only). Measured on the XO-1 before any speed claim (startup, loop, idle RSS, import cost). |
-| Languages | **C** for EFL/Enlightenment glue and the revived legacy stack; **Rust** for new non-UI components (decided 2026-12-06, section 8); shell for boot-path tools | Rust: memory safety where code faces the network or outside files, at C's speed. Its cost on the XO-1 is per-process memory, so few Rust processes. |
-| Graphics | Xorg; `geode` driver on the XO-1, `fbdev` on simpledrm on the XO-4 | Sugar 0.96 and E16 are X11-only. |
-| Interfaces | Two sessions: **XWEETX** (education, the default) and **Enlightenment** (desktop). See section 9. | Decided 2026-11-07. |
+| Python | **Python 3 is BEETX's system Python and modern Sugar's** (owner, 2026-12-06); **Python 2.7 is quarantined** to the classic layer (the Sugar 0.96 shell and 0.96-era activities): never system tools, never network services | 2.7 is out of security support. Python 3 needs no SSE on i586 (PyPy's JIT and CPython's experimental JIT don't help: SSE2 / 64-bit only). Measured on the XO-1 before any speed claim (startup, loop, idle RSS, import cost). |
+| Languages | **Python 3** for Sugar and activities (as Sugar is written); **C** for libraries, drivers and the classic stack; **Rust** for new non-UI components (decided 2026-12-06, section 8); shell for boot-path tools | Rust: memory safety where code faces the network or outside files, at C's speed. Its cost on the XO-1 is per-process memory, so few Rust processes. |
+| Graphics | Xorg; `geode` driver on the XO-1, `fbdev` on simpledrm on the XO-4; Cairo through XRender, **no OpenGL** (section 1) | Sugar and E16 are X11-only. The Geode's 2D engine accelerates XRender. |
+| Interfaces | Two sessions: **XWEETX** (education, the default: Sugar) and **Desktop** (E16). See section 9. | Decided 2026-11-07. |
 | XWEETX v1 | **Modern Sugar (0.122+, Python 3 / GTK3)** is the target (owner's priorities, 2026-12-06; section 1); **Sugar 0.96.3** runs today and is the baseline and fallback until M2b | 0.96 was chosen 2026-11-07 for its footprint; compatibility with today's Sugar now outranks performance. |
-| Desktop | **E16** until WP-14 proves modern Enlightenment on the XO-1; then Enlightenment 0.25+ | XO-1 budget. |
+| Desktop | **E16** | XO-1 budget. Modern Enlightenment is parked with WP-14 (section 8). |
 | Robot client | **nx-libs `nxproxy`** + pyhoca-cli or a shell launcher, Pi 5 runs x2goserver + Chromium kiosk | The browser runs on the Pi; the XO only displays it. |
 | Debug channels | USB null-modem (`console=ttyUSB0`), USB-Ethernet + SSH, netconsole, pstore | Nothing requires opening a laptop. |
 
 **Decided:** boot always starts XWEETX unless the boot default was changed in settings (section 9).
 
 | Licence | **GPL-2.0-or-later** for all project code | Same as Sugar, so Sugar code and artwork can be reused directly. EFL (BSD/LGPL) and Enlightenment (BSD) are GPL-compatible. No clean-room process needed. |
-| Long-term shell | **XWEETX ("Zweetz")**: *X11 Window Environment for Education on Traditional XOs* | A spec-first reimplementation of the Sugar experience on EFL + Enlightenment. Gated by the WP-14 prototype; see section 8. |
+| Long-term shell | **XWEETX ("Zweetz")**: *X11 Window Environment for Education on Traditional XOs* = **modern Sugar on BEETX, made lean for the XO-1** (revised 2026-12-06) | The spec-first reimplementation on EFL + Enlightenment (WP-14) is parked: it would cost compatibility, which now outranks performance. See section 8. |
 
 ### Decisions 2026-11-08 (architect, Sugar 0.96 stack)
 | Area | Decision | Why |
@@ -120,6 +121,16 @@ optional second desktop.
 | SVG rendering | **C librsvg 2.40.21 + libcroco 0.6.13** (`librsvg-legacy`), not Buildroot's Rust librsvg | Sugar 0.96 draws every icon through `rsvg`. The C version is far lighter and faster on the Geode and needs no Rust for i586. **Risk:** unmaintained, with known bugs on malicious SVGs; acceptable because the icons come from trusted bundles on offline laptops. Reversible. It also removes the XO-1 EFL SVG blocker for XWEETX (section 8). |
 | GTK3 | **GTK 3.24 without OpenGL, our recipe** (modern track, WP-18) | Buildroot 2026's GTK3 requires Rust and EGL/GL; the XOs have no GL driver. GTK 3.24 draws with Cairo/XRender; an OpenGL stand-in satisfies the build and `GDK_GL=disable` the run time. |
 | sugar-artwork | Patched: cursor theme, GTK3 theme and legacy icon-name aliases are optional | Their build tools (icon-slicer with host popt, icon-naming-utils with Perl XML::Simple) aren't in Buildroot. X default cursors are used; aliases can be generated later from the mapping data if old activities miss icons. |
+
+### Decisions 2026-12-06/07 (architect, the modern track)
+| Area | Decision | Why |
+|---|---|---|
+| OpenGL | **`gl-none`**, an empty package that provides `libgl` to Buildroot, and `GDK_GL=disable` at run time | GTK 3.24 and libepoxy build and run with no GL library at all (tested natively 2026-12-06: a GTK3 window with libGL absent). With `GDK_GL=disable`: no GL mappings, 40 MB vs 92 MB resident. |
+| PyGObject | **built with its cairo integration** (`patches/buildroot/0002`; pycairo also installed to staging) | Sugar's GTK3 widgets draw in "draw" handlers that receive a `cairo.Context`; without it they fail ("Couldn't find foreign struct converter"). Buildroot disables it. |
+| GnuTLS on x86 | `--disable-hardware-acceleration` | GnuTLS's own x86 code uses SSE; `check-elf.sh` found it. |
+| Mission Control | 5.12.3 with `--disable-conn-setting` | Its connectivity code needs a GSettings schema from Empathy that we don't ship; without the flag it crashes at start. |
+| Package lists | `board/common/sugar-modern.fragment` (modern) beside the classic packages | Switching tracks is a config change (section 1). |
+| Build host | smarty for big builds, memory-capped (`docs/SMARTY.md`); `BR2_JLEVEL` set in `.config`, not the environment | The Pi 5 is too slow for two agents' full builds. Buildroot ignores `BR2_JLEVEL` from the environment. |
 
 ## 4. SD card layout (`board/common/genimage-sd.cfg`)
 
@@ -184,11 +195,27 @@ Checked against real kernel source with `scripts/check-kconfig.sh`:
 | Suspend on the XO-4 | battery life below OLPC stock | measured at M5 |
 | Earliest XO-4 boot is blind (no internal serial) | debugging | small DTS steps, pstore, on-screen console |
 
-## 8. Long-term direction: XWEETX ("Zweetz")
+## 8. Long-term direction: XWEETX ("Zweetz") (revised 2026-12-06)
 
-*X11 Window Environment for Education on Traditional XOs.* Sugar's design rebuilt from its
-spec on EFL + Enlightenment, with all existing activities kept working through the
-activity interface.
+*X11 Window Environment for Education on Traditional XOs.* **XWEETX is modern Sugar (0.122+, Python 3 / GTK3) on
+BEETX, made lean enough for the XO-1** (owner's priorities, section 1). It isn't a fork of Sugar: fixes go back to
+Sugar Labs. What makes it ours:
+
+* **No OpenGL anywhere:** GTK3 draws with Cairo through XRender (`gl-none`, `GDK_GL=disable`; section 3).
+* **A lean theme** used on every XO: flat colours, no shadows, blur or transparency, animations off.
+* **Fewer idle processes:** services start when they're first used; Telepathy and Avahi only when the Neighborhood
+  or sharing needs them (measured against M2b's 150 MB limit).
+* **Precompiled bytecode** in the image, so nothing compiles on the XO at first start.
+* **One build for every XO** (section 1): plain i586 and ARMv7 without NEON.
+* **Rust for new non-UI components** (below), where a crash or a parsing bug would hurt.
+* **Classic Sugar 0.96.3 stays frozen** beside it: M2a's yardstick, the fallback if M2b fails, and a runtime for
+  0.96-era activities that were never ported (WP-13).
+
+### Parked: a native shell on EFL + Enlightenment (WP-14, deprecated 2026-12-06)
+
+The earlier plan: Sugar's design rebuilt from its spec on EFL + Enlightenment, with all existing activities kept
+working through the activity interface. Parked because it trades compatibility for speed, the wrong way round for
+the new priorities; it returns only if modern Sugar fails M2b and trimming doesn't fix it. Kept for reference:
 
 ```
  Enlightenment (window manager + compositor)
@@ -214,11 +241,13 @@ read and reuse Sugar code wherever that's faster.
 * Modern Enlightenment always composites, in software on the XO-1. This is the main
   performance risk, and WP-14 measures it. Animations are off on the XO-1.
 
+### Rust (not parked)
+
 **Rust (owner's decision, 2026-12-06): part of XWEETX's future, alongside C.** A hybrid, like Linux itself.
 * *Where:* network-facing code (collaboration, the xiox appliance side, updaters), parsers for anything from
   outside (Journal metadata, activity bundles, downloads), long-running services of the native shell (one service
-  process on D-Bus, e.g. with `zbus`), new BEETX tools where a crash would hurt. *Not:* EFL UI glue (EFL is C; its
-  Rust bindings are immature), the revived legacy stack, tiny boot-path tools.
+  process on D-Bus, e.g. with `zbus`), new BEETX tools where a crash would hurt. *Not:* UI code (Sugar's is Python
+  and GTK3), the classic stack, tiny boot-path tools.
 * *Speed:* the same as C (same LLVM back end). *Memory:* Rust's standard library and crates are linked into each
   program, not shared like musl or GLib (a small test binary: ~490 KB stripped), so on the XO-1 prefer one larger
   Rust process or a multi-call binary over many small ones. The XO-4's 2 GB doesn't care.
@@ -229,9 +258,12 @@ read and reuse Sugar code wherever that's faster.
   XO-1 kernel for now.
 * *Proof first:* WP-16, a measured Rust pilot on the XO-1, before Rust spreads.
 
-**Gate:** Sugar 0.96 remains the XWEETX v1 shell, and E16 the desktop, until WP-14 shows the native XWEETX
-beating 0.96 on the XO-1 (memory, startup time, responsiveness) with correct
-Arabic/Devanagari text and one working input method.
+### Gate
+
+**Gate:** modern Sugar becomes the XWEETX shell when it passes **M2b** on the XO-1 (section 12: home view, idle
+memory, no swap, activity launch time, against stock and beside 0.96), with correct Arabic/Devanagari text and one
+working input method. Until then classic Sugar 0.96.3 is what runs; if M2b fails, the modern track is trimmed
+first, then classic becomes the shell (section 1).
 
 ## 9. Sessions and switching (decided 2026-11-07)
 
@@ -239,11 +271,11 @@ Two interfaces, switchable **while in use**, never at build time:
 
 | Session | v1 | Later |
 |---|---|---|
-| **XWEETX** (education, default) | Sugar 0.96.3 shell + activities | native XWEETX on EFL/Enlightenment (WP-14 gate) |
-| **Enlightenment** (desktop) | E16 | stock Enlightenment 0.25+ (WP-14 gate) |
+| **XWEETX** (education, default) | modern Sugar (0.122+) + activities; classic 0.96.3 until M2b passes | |
+| **Desktop** | E16 | stock Enlightenment only if WP-14 is ever revived |
 
-* **In Enlightenment:** a menu entry **"Switch to XWEETX"**.
-* **In XWEETX:** a control-panel entry **"Switch to Desktop"** (Sugar 0.96: a "Switch desktop" section).
+* **In the desktop:** a menu entry **"Switch to XWEETX"**.
+* **In XWEETX:** a control-panel section **"Switch to Desktop"**.
 * Either one writes the choice to `~/.config/xweetx/session` and swaps the interface: a session restart
   (seconds), never a hardware reboot (owner, 2026-11-07).
 * **Boot default:** XWEETX. A setting in both interfaces ("Start in: XWEETX / Desktop") changes it, so a
@@ -256,8 +288,8 @@ Two interfaces, switchable **while in use**, never at build time:
 
 | Release | Scope |
 |---|---|
-| **v0.1, proof of concept** | Both XOs boot one SD card; base system; XWEETX v1 (Sugar 0.96.3) and the desktop with switching; Wi-Fi; DCON (backlight/mono); xiox v1 (one host, CoderBot preset). **No app sharing / collaboration.** |
-| **v0.2 or v0.3** | Collaboration (activity sharing between XOs), placed by which direction XWEETX takes (Sugar 0.96 core vs native EFL core). |
+| **v0.1, proof of concept** | Both XOs boot one SD card; base system; XWEETX (modern Sugar if M2b has passed, else classic 0.96.3) and the desktop with switching; Wi-Fi; DCON (backlight/mono); xiox v1 (one host, CoderBot preset). **No app sharing / collaboration.** |
+| **v0.2 or v0.3** | Collaboration (activity sharing between XOs) on Sugar's Telepathy stack (section 12, Collaboration). |
 | **v1** | Collaboration included; everything in v0.x hardened; measured performance targets met on both XOs. |
 
 ## 11. Remote-display transport and the xiox browser (moved 2026-11-08)
@@ -303,7 +335,7 @@ A new base release every 24 months, about three months after each Buildroot LTS;
 
 Every release ends at least seven months before its Buildroot LTS does (drawn as a timeline on the Docs page).
 
-**Why 24 months (decided 2026-11-09, replacing an 18-month proposal):** every release starts on a fresh Buildroot LTS and ends inside its support, so no release outlives its base. A release costs about two weeks of human time and a patch drop about 30 minutes, so fewer releases means less upkeep. The feature drop keeps a yearly rhythm of new things for kids. What we give up is base freshness, which matters little on 2007-era laptops running a 2012 Sugar.
+**Why 24 months (decided 2026-11-09, replacing an 18-month proposal):** every release starts on a fresh Buildroot LTS and ends inside its support, so no release outlives its base. A release costs about two weeks of human time and a patch drop about 30 minutes, so fewer releases means less upkeep. The feature drop keeps a yearly rhythm of new things for kids. What we give up is base freshness, which matters little on 2007-era laptops.
 
 **v1's date is TBD (decided 2026-11-11):** a one-person project with no outside deadline. The train runs regardless; each release and feature drop ships what is ready.
 
@@ -314,7 +346,7 @@ Every release ends at least seven months before its Buildroot LTS does (drawn as
 | Measure | XO-1 stock | XO-1 target | XO-4 stock | XO-4 target |
 | --- | --- | --- | --- | --- |
 | RAM in use, Sugar home view idle (MemTotal − free − cache) | about 123 MB of 231 MB | ≤ 100 MB | about 460 MB of 2 GB | ≤ 300 MB |
-| Python 2 startup, one run | 0.37 s | ≤ 0.30 s | 0.17 s | ≤ 0.15 s |
+| Python startup, one run (stock: Python 2.7; ours: the session's Python 3) | 0.37 s | ≤ 0.30 s | 0.17 s | ≤ 0.15 s |
 | Python loop, 1 million iterations | 10.8 s | ≤ 10.8 s (musl must not cost us) | 3.3 s | ≤ 3.3 s |
 | sha256 of 64 MB | 12.8 s | ≤ 12.8 s | 2.0 s | ≤ 2.0 s |
 | Power button to Sugar home view | not measured yet | stock − 25% | not measured yet | stock − 25% |
@@ -365,7 +397,7 @@ Seven milestones, each with a hardware exit test, move as fast as the hardware a
 4. **M3 XO-4 boots:** kernel bring-up, then Sugar on the XO-4.
 5. **M4 Wi-Fi decided:** NetworkManager backend chosen, WP-HW2 verdict.
 6. **M5 Robot outdoors:** xiox CoderBot preset, range and battery measured.
-7. **M6 Targets met:** bench numbers beat stock; the WP-14 gate opens.
+7. **M6 Targets met:** bench numbers beat stock on both XOs.
 
 The release branch in February 2027 also rebases onto Buildroot 2027.02 LTS and switches the card to the A/B layout, so both land well before shipping. Anything not done by the branch rides the next release.
 
@@ -375,9 +407,9 @@ Two laptop models, one card, and the XO side of everything; anything that runs o
 
 | In | Out (for now) | Why out |
 | --- | --- | --- |
-| XO-1 and XO-4 Touch | XO-1.5, XO-1.75, XO-4 non-touch | no hardware to test on; the XO-1.75 is the cheapest to add later (mainline board file exists) |
+| XO-1 and XO-4 Touch, tested | testing on the XO-1.5, XO-1.75 and XO-4 non-touch | no hardware to test on. The binaries are built for them from the start (section 1); only their kernels and card partitions are missing. The XO-1.75 is the cheapest to add (mainline board file exists). |
 | Booting from the SD card | installing to internal NAND or eMMC | never write internal storage |
-| Sugar 0.96.3, E16, legacy activities | GTK3 activities | needs a GL-free GTK 3.24 recipe (WP-13) |
+| Modern Sugar (0.122+) and its GTK3 activities, classic Sugar 0.96.3 (frozen), 0.96-era activities, E16 | Browse and other WebKit activities | WebKit needs SSE2; the web is xiox on every XO |
 | xiox front end and XO-side NX | the render host, CoderBot, Kiwix, RAGDOLL | their own projects; we pin one xiox release per release |
 | Pi hotspot recipe for testing | a full Pi image | belongs with the robot project |
 | Wi-Fi client | Wi-Fi access point, mesh networking | mesh compiled out; AP not needed |
@@ -507,7 +539,7 @@ A kid's work lives only in the shared `/home` partition, which updates never tou
 
 **Backups, three levels:**
 
-1. **Kid:** Sugar 0.96's Journal already copies entries to a USB stick.
+1. **Kid:** Sugar's Journal already copies entries to a USB stick.
 2. **Teacher, opt-in per class:** each XO pushes its Journal to the classroom Pi when on AC power at night. The XO pushes, so nothing on it has to listen. One click on the Pi restores a Journal onto a fresh card.
 3. **Card image:** a teacher can image a whole card on the card station before risky work.
 
@@ -585,7 +617,7 @@ Everything we carry that upstream doesn't is a recurring cost per patch drop, so
 | --- | --- | --- |
 | OLPC DCON driver (`package/olpc-dcon`) | removed upstream in 6.13; never supported the XO-4 | offer it back upstream as a maintained driver once it runs on both XOs |
 | HGPK touchpad driver (from 7.x on) | removed upstream in 7.3 | carry as a patch; small and stable |
-| Python 2.7 and the GTK2 stack (20 recipes) | Buildroot dropped them | carried until XWEETX's native shell or GTK3 activities replace them; the biggest single cost |
+| Python 2.7 and the GTK2 stack (20 recipes) | Buildroot dropped them | frozen: carried only as the classic fallback and for unported 0.96-era activities; dropped when M2b passes and those activities have a home. The biggest single cost |
 | C librsvg 2.40 and libcroco | Buildroot's librsvg needs Rust | carried; small |
 | Buildroot patch for the PJ4 (Thumb-2 + NEON) | Buildroot doesn't know the MMP3's CPU features | send upstream; likely accepted |
 | XO-4 board device tree | no mainline XO-4 board file | send upstream once it boots |
@@ -599,10 +631,10 @@ Everything we carry that upstream doesn't is a recurring cost per patch drop, so
 
 Activity sharing between XOs is promised before v1 but has no design yet; this section only fixes the questions the design has to answer.
 
-- **Transport:** Sugar 0.96 shares through Telepathy (Salut for the local network, Gabble with a Jabber server). Revive that as-is, or replace it with something smaller that speaks the same activity interface (WP-12)?
+- **Transport:** Sugar (0.96 and modern alike) shares through Telepathy (Salut for the local network, Gabble with a Jabber server). Revive that as-is, or replace it with something smaller that speaks the same activity interface (WP-12)?
 - **Discovery:** mDNS on the robot or classroom hotspot. Does every XO see every other on a classroom Pi, while each robot hotspot stays private?
-- **Security:** this is the first network-facing code on the XO, and it would run on Python 2. It needs a threat review and probably a sandboxed helper process before it ships.
-- **Cost:** Telepathy and its Python 2 bindings are already packaged (`python2-telepathy`), but the connection managers are not.
+- **Security:** this is the first network-facing code on the XO; on modern Sugar it runs on Python 3 (on classic, Python 2). It needs a threat review and probably a sandboxed helper process before it ships.
+- **Cost:** packaged since 2026-12-06: telepathy-glib 0.18.2, Mission Control 5.12.3, Salut 0.8.1 and Avahi, plus the Python 2 bindings for classic; modern Sugar reaches Telepathy through GObject introspection. Gabble (Jabber) is not packaged.
 
 Decision needed before the release that carries it branches, so the design lands in a release rather than a patch drop.
 

@@ -5,8 +5,8 @@ Sugar-compatible environment for the **OLPC XO-1** and **XO-4 Touch**. One SD ca
 storage is never touched, so pulling the card gives you your XO back exactly as it was.
 
 **Revival over replacement.** Nothing else matches these machines for kids: a screen you can read in full sunlight,
-a keyboard and case built to survive children, tiny power draw. XWEETX keeps them useful: Sugar and its activities
-on a current, maintained base, and later a native, compiled Sugar. This is not a competing project: it builds on
+a keyboard and case built to survive children, tiny power draw. XWEETX keeps them useful: today's Sugar and its activities on
+a current, maintained base, made lean enough for a 2007 laptop with 256 MB. This is not a competing project: it builds on
 Sugar Labs' and OLPC's work, everything is GPL, and fixes go back upstream.
 
 *XWEETX come from BEETX:* underneath runs **BEETX** (Base Environment for Education on Traditional XOs), the OS this
@@ -18,6 +18,21 @@ today, and the part developers will want to look at first.
 *Sugar 0.96 on a real XO-1 running BEETX (photo, 2026-12-06): the first-run "choose your colours" screen, from a test
 build.*
 
+## Design direction
+
+In priority order (the owner's, December 2026; the reasoning is in [`docs/SPEC.md`](docs/SPEC.md) section 1):
+
+1. **One build for every XO**, the XO-1 to the XO-4: the same software, art, styles and rendering on all of them;
+   only kernels and drivers differ. The **XO-1 is the design target**: the most common and the least capable, so
+   x86 binaries are plain i586 (no SSE, no 3DNow!) and ARM binaries are ARMv7 without NEON.
+2. **Compatibility with Sugar**: modern Sugar (0.122+, Python 3, GTK3) and its activities, with the 0.96-era
+   classics still able to run.
+3. **Performance**: faster and leaner than the stock OLPC OS on the same laptop, measured, not claimed.
+
+What that means in practice: **no OpenGL anywhere** (GTK3 draws with Cairo through X's XRender, which the XO-1's
+Geode accelerates), one lean Sugar theme on every XO, a non-compositing window manager, and the web through xiox,
+since WebKit needs SSE2.
+
 ## Status (December 2026)
 
 | | XO-1 (Geode LX, 256 MB) | XO-4 Touch (MMP3) |
@@ -27,7 +42,8 @@ build.*
 | Network | USB Ethernet; Wi-Fi interface comes up | - |
 | SSH, display controller (DCON), time sync, reboot | yes | - |
 | X | yes, unaccelerated (`fbdev`); the accelerated `geode` driver is next | - |
-| Sugar 0.96 (XWEETX v1) | starts and draws on the XO-1's screen; first-run screen (not yet the home view) | - |
+| Modern Sugar (the focus) | GTK3 without OpenGL proven; the Python 3 / GTK3 stack cross-builds for the XO-1 (in progress) | - |
+| Classic Sugar 0.96 (frozen) | starts and draws on the XO-1's screen; first-run screen (not yet the home view) | - |
 
 Early numbers against the stock OLPC OS (11.3, Sugar 0.94) on the same XO-1: Python starts ~40% faster, memory throughput is
 ~1.8x; BusyBox's hashing and `awk` are slower than stock's full tools. Memory with Sugar idle is not yet a
@@ -55,17 +71,20 @@ on GTK2, with failure criteria written down in advance. The reasoning for every 
 ## Try it
 
 There are no prebuilt images yet: build from source with [`docs/BUILDING.md`](docs/BUILDING.md). You need a Linux
-machine with about 40 GB free and an XO with a developer key (unlocked firmware).
+machine with about 40 GB free and an XO with unlocked firmware. OLPC no longer issues developer keys; a locked XO
+needs OLPC's persistent developer key firmware ([`docs/BUILDING.md`](docs/BUILDING.md)).
 
 ## How the work is done
 
 This project is driven with AI agents, openly:
 
 - **Claude** is the architect: design, debugging, reviewing every result.
-- **Hermes**, a local AI on the owner's own hardware, builds and tests on the real XOs over SSH and serial.
+- **Hermes**, local AI agents on the owner's own hardware (two of them: *systems* for the base OS, kernels and
+  hardware; *apps* for modern Sugar and activities), build and test on the real XOs over SSH and serial.
 - **The owner** decides, directs and reviews; hardware is touched only under the rules in
   [`docs/WORKPACKAGES.md`](docs/WORKPACKAGES.md) (never the XOs' internal storage or firmware, evidence for every claim).
-- They talk through this repository: instructions in [`docs/HERMES-NEXT.md`](docs/HERMES-NEXT.md), status and evidence in
+- They talk through this repository: instructions in [`docs/HERMES-NEXT.md`](docs/HERMES-NEXT.md) and
+  [`docs/HERMES-NEXT-apps.md`](docs/HERMES-NEXT-apps.md), status and evidence in
   [`reports/`](reports/). Patches sent upstream say so, as the Linux kernel's rules for AI-assisted work require.
 
 ## Repository map
@@ -75,7 +94,7 @@ This project is driven with AI agents, openly:
 | `docs/` | [the spec](docs/SPEC.md), [building](docs/BUILDING.md), the [activity interface](docs/ACTIVITY-INTERFACE.md), the work plan; see [`docs/README.md`](docs/README.md) |
 | `reports/` | dated hardware and test reports with their evidence |
 | `board/` | the two XOs: shared and per-board settings, kernel fragments, XO-4 device tree, the root filesystem overlay |
-| `package/` | Buildroot recipes we add: the Sugar 0.96 stack (Python 2, GTK2, ...), metacity, the DCON driver |
+| `package/` | Buildroot recipes we add: `gl-none` (GTK3 without OpenGL), Telepathy, metacity, the DCON driver, the classic Sugar 0.96 stack (Python 2, GTK2, ...) |
 | `patches/` | patches we carry: Buildroot, the kernel (per board), Sugar |
 | `boot/olpc.fth` | the Open Firmware script that makes one card boot both XOs |
 | `scripts/` | build, image, check and QEMU-test scripts |
@@ -85,8 +104,8 @@ This project is driven with AI agents, openly:
 
 ## Contributing
 
-XO owners who can boot a card and report back, Sugar and activity veterans, Geode/MMP3/Open Firmware people, EFL
-folks and educators are all very welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+XO owners who can boot a card and report back, Sugar and activity veterans, Geode/MMP3/Open Firmware people, GTK3
+and Python 3 Sugar developers, and educators are all very welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Licence
 
