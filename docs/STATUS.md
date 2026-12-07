@@ -26,6 +26,12 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **GTK 3 runs on the XO-1 (2026-12-07, Hermes apps on .152):** two blockers fixed in our tree and proven on the
+  hardware. The image had no fonts (now DejaVu). And libffi wrote `endbr32`, an instruction the Geode can't run, into
+  every Python callback trampoline (`patches/global/libffi/0002-...`; still unfixed upstream, a candidate for you to
+  send later). A one-line ctypes test crashes on the old tree and prints `7` on the new one, and no ELF in the image
+  has `endbr32`/`nopl`/`nopw`. **But** a hello-window takes 5.9 s to first draw against classic's 1.3 s (34 MB
+  against 23 MB). Apps is breaking that down now, alongside the Sugar 0.122 recipes (Instruction 9).
 - **The modern stack builds for the XO-1 (2026-12-07, Hermes apps on smarty):** Python 3.14, PyGObject 3.54.5 with
   cairo, pycairo 1.29.0 and GTK 3.24.51 import and run under QEMU on a CPU without SSE (`-cpu pentium2`); no OpenGL
   library in the image; the X server built without GLX. Seven build stops on the way, each fixed in our tree: memory
