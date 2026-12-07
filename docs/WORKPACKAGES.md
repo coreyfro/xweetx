@@ -67,6 +67,20 @@
    owner's `dd`); smarty's model server and its `MemoryMax`; luthic; anything public (posts, the announcement,
    mailing lists, upstream sends); spending money; the unlock firmware. Agents still stop on the first error and
    report; "keep rolling" means the architect answers fast, not that agents skip the stop rules.
+13. **Keep context small** (owner, 2026-12-07). The agents are long-running chats; a full context makes them slow
+   and forgetful. So:
+   - **Read only what's current:** your mailbox holds only the current instruction; older ones are in
+     `docs/history/mailbox-<lane>.md`, read only the heading an instruction names. Don't re-read rules, manuals or
+     old reports you have already acted on.
+   - **Status files stay short:** the top is a `## Resume here` block of at most 15 lines (instruction and step;
+     what runs where: tmux sessions, build dirs, logs; locks held; the next action; open questions). Below it, only
+     the current instruction's evidence. When a new instruction starts, move the old evidence to
+     `reports/status-archive/<lane>-<date>.md` (append) and commit.
+   - **Checkpoint at the end of every instruction:** update `## Resume here`, commit, push, then compress your
+     context (Hermes: `/compress`) before `wait-for-instructions.sh`. If the chat is still heavy, say so under
+     "Questions for the owner"; the owner opens a fresh chat with your briefing (`HERMES-START.md` section 5,
+     `HERMES-APPS-START.md` section 4), and the `## Resume here` block is all it needs.
+   - **Logs stay out of the chat:** `grep`, `tail -n 30` and counts, never whole logs or `find` listings.
 
 ## Setup (once)
 
