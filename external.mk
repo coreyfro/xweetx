@@ -19,6 +19,11 @@ ifeq ($(BR2_i386),y)
 GNUTLS_CONF_OPTS += --disable-hardware-acceleration
 endif
 
+# Buildroot passes its job limit (BR2_JLEVEL) to make, cmake, waf and Go builds, but never to ninja, so every meson
+# package ran nproc+2 compile jobs (34 on smarty) and harfbuzz's C++ overran the 4 GB build scope (Hermes apps,
+# 2026-12-07). The meson recipes expand NINJA_OPTS only when they run, after this file is read, so appending works.
+NINJA_OPTS += -j$(PARALLEL_JOBS)
+
 # X video drivers must bind lazily. They call into X server sub-modules (fbdevhw, shadow) that they load only
 # after they are loaded themselves; glibc resolves such calls lazily, and musl defers them only for lazily bound
 # objects. Buildroot's full RELRO links everything with -z now (BIND_NOW), so on the XO-1 both fbdev_drv.so and
