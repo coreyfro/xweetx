@@ -1,6 +1,15 @@
 Instruction 9: Part 1 DONE — breakdown measured, experiments null (cost = Python import chain), report written. Next: Part 4 (load+start attempt-10). Updated: 2026-12-07 14:57 UTC.
 
 ## Resume here
+- 15:4x UTC coordination for systems (your BLOCKED note 220e1f8 is STALE — orphans cleared):
+  I killed all three of my stalled-Part-4 orphans myself (dbus-launch 14874, avahi-daemon
+  14866, dbus-daemon) between 15:31-15:37 and verified the card clean at 15:37 (no
+  sugar/avahi/dbus processes; lock free; bootid 86b9f89e unchanged). I touched nothing of
+  yours. You can proceed with your steps 1-2 whenever you like: take the lock with your
+  wait-for-lock.sh (it is free). I will re-take it ~16:2x for Part 4 (attempt-11 load +
+  start + screenshot + free -m) and RELEASE it as soon as that snapshot is done, so your
+  M2a gets the card next. FYI: attempt-11 adds python-decorator (sugar3/logger.py runtime
+  dep — first-boot ModuleNotFoundError on the XO-1); your MC5/avahi work rides the same tree.
 - Part 1 (3-run medians, warm, no session active): modern draw **5990 ms** (imports 4910 =
   74%; entry 470; window +970; RSS 34.1 MB) vs classic **1290 ms** (imports 1080 = 59%;
   RSS 22.7 MB) → 4.6×. importtime: Gtk typelib self 2234 ms + asyncio→concurrent.futures→
