@@ -41,10 +41,11 @@
    **Lanes (2026-12-06; two Hermes sessions on the Pi 5, each with its own model on a Strix Halo):** *systems* = BEETX: the base, kernels, boot,
    drivers (`geode`), one build for every XO (WP-17), the XO-4 (M3), the fleet, and M2a/A-B measurements on the
    main XO-1. *apps* = XWEETX: the **modern Sugar track** (WP-18, M2b) first, then keeping classic Sugar building,
-   activities, the Rust pilot (WP-16). The apps agent has **its own XO-1, xo1-apps** (.118, stock 8.2 inside; owner
-   2026-12-07), so the two don't share a USB drive; systems keeps **xo1-sys** (.152), where every headline measurement
-   runs (the apps agent measures there only under the lock). **xo1-132** (.65, stock 13.2.11, locked) is the control,
-   testing only. xo1-apps is locked until the owner installs the persistent developer key firmware (`docs/BASELINE.md`).
+   activities, the Rust pilot (WP-16). **Today both agents share xo1-sys** (.152; owner 2026-12-07): the
+   other XO-1s are locked and OLPC's unlock firmware is behind a password. Each agent has its own USB drive on .152
+   (`XO_SUGAR_LABEL`: `XOSUGAR` classic, `XOMODERN` modern) and takes turns with `xo-lock`; headline measurements are
+   systems'. .118 (stock 8.2, `xo1-82`) and .65 (stock 13.2.11, `xo1-132`) are stock references, testing only. When
+   an unlock comes through, apps gets its own XO-1 (`docs/BASELINE.md`).
    Git: each agent commits only its own reports and the files its work package owns, and runs `git pull --rebase`
    before every push. Shared files (defconfigs, kernel fragments, the rootfs overlay, other agents' reports) go
    through the architect.
