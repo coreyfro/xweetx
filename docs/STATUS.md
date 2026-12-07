@@ -26,6 +26,11 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Sugar's Neighborhood path works on BEETX (2026-12-07, Hermes systems on .152):** MC5 connects Sugar's account
+  through Salut and Avahi (C.2). Four causes on the way, each fixed in our tree or on the card: Salut made every
+  GLib critical fatal (patch), the account looked fine but Salut couldn't reach Avahi, because the card had no `olpc`
+  user, and its `/etc/passwd` was mode 600, so the system bus (running as `dbus`) dropped every non-root client.
+  `xo-sugar-chroot start` now repairs both on older cards; current images already create `olpc`.
 - **GTK 3 runs on the XO-1 (2026-12-07, Hermes apps on .152):** two blockers fixed in our tree and proven on the
   hardware. The image had no fonts (now DejaVu). And libffi wrote `endbr32`, an instruction the Geode can't run, into
   every Python callback trampoline (`patches/global/libffi/0002-...`; still unfixed upstream, a candidate for you to
