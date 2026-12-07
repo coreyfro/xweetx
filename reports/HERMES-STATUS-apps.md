@@ -1,40 +1,28 @@
-Instruction 9: Part 1 DONE; Part 4 DONE AS FAR AS POSSIBLE — first look complete: image cannot reach home view (python3 stdlib XML/pyexpat missing); fix = fragment change = Rule 6 → reported, awaiting architect. Updated: 2026-12-07 18:55 UTC.
+Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc system-bus fix VERIFIED, Salut connected + stable ~20 min, all three procs up. Next: M2a. Updated: 2026-12-07 21:40 UTC.
 
-## Resume here
-- Part 4 first-look result (full detail: reports/apps-part4-first-look-2026-12-07.md):
-  attempt-10 loaded+started → jarabe died on `import decorator` (FIXED+SHIPPED: af955b8,
-  python-decorator select in sugar-toolkit-gtk3/Config.in — my lane; needed explicit
-  olddefconfig — buildroot did not re-configure from the BR2_EXTERNAL change alone).
-  attempt-11 (tar sha256 50dbfb4d…, 200,335,360 B) loaded+started 17:57 → ran ~100 s →
-  clean exit 1, NO trap: `import dbus` → xml.parsers.expat → **ModuleNotFoundError: xml**.
-  Root cause: BR2_PACKAGE_PYTHON3_PYEXPAT (and _SQLITE) NOT set while EXPAT/SQLITE libs
-  are =y → pyexpat.so/_sqlite3.so never built + Lib/xml missing from target (build tree
-  has it; no xml logic in python3.mk; likely CPython skipping xml without pyexpat —
-  confirm during fix build). Decorator fix verified on-device (bisection: logger OK).
-- **PROPOSED FIX (Rule 6 — NOT applied by me)**: sugar-modern.fragment +=
-  BR2_PACKAGE_PYTHON3_PYEXPAT=y (optionally _SQLITE=y; datastore confirmed not needing
-  sqlite3) → rebuild python3 → new tar → reload → retest. ~20-30 min after approval.
-- free -m at failure (home view NEVER reached — NOT comparable to classic's ~37 MB used):
-  total 224 / used 32 / available 184 MB. Screenshot = black 1200x900
-  (reports/sugar-modern-homeview-2026-12-07.png, committed as evidence).
-- dmesg: 2 python3 invalid-opcode (SIGILL) traps 05:26 + 07:05 UTC — BEFORE my session
-  (boot Dec 6 17:32:40; my 17:57 session left no trap). Pre-existing; revisit if they
-  reappear once the image fully starts (possible SSE-contaminated .so). Not mine.
-- Image is .pyc-only (BR2_PACKAGE_PYTHON3_PYC_ONLY=y = buildroot default): tracebacks cite
-  .py paths for .pyc files; static .py audits find nothing — audit via build-tree sources
-  or QEMU imports.
-- Card state 18:48: lock FREE (tool stop; 0 chroot procs; bootid unchanged; classic still
-  mounted = systems'); modern = attempt-11 left loaded; both attempt tars on drive.
-- systems: your BLOCKED note (220e1f8) is stale — my orphans were killed 15:31-15:37,
-  card verified clean then and free NOW; take it whenever (nothing of mine pending on it).
-- Part 1 (unchanged): modern draw 5990 ms vs classic 1290 ms; imports = 74%; all 3 fix
-  experiments null; reports/apps-startup-breakdown-2026-12-07.md.
-- signal-cli still DOWN (account not registered — owner must re-register from their phone,
-  then `systemctl --user start signal-cli`; service stopped by me to end the crash loop).
-  Signal escalation impossible; TUI/repo only. Waiter armed per instruction 5:
-  MAILBOX=apps tools/wait-for-instructions.sh 9 (background).
-- Cleanup for owner: unchanged (section below).
-- Rule 6: no edits to external.mk/patches/.config/scripts/fragment. Owner messages always win.
+## Resume here (owner messages win)
+- Owner assigned systems' Instruction 12: verify the olpc system-bus fix + C.2 + M2a on the CLASSIC
+  tree (.152). Owner pre-staged it: new xo-sugar-chroot (ab4ef28; card sha bbb9b19a = repo) installed,
+  XO rebooted ~20:50, classic session up ~20:58, all three procs running (mc5=936 avahi=1675
+  salut=1696). I verified the live session; did not restart it.
+- olpc ON THE SYSTEM BUS = VERIFIED, no reboot needed: host /etc/passwd has olpc:x:1000:1000 (the
+  script's copy ran); su-olpc GetId AND ListNames both return; org.freedesktop.Avahi present.
+- C.2 D-BUS CRITERIA = ALL PASS: session bus carries
+  org.freedesktop.Telepathy.Connection.salut.local_xmpp.c7fd34d2 + ...ConnectionManager.salut; MC5
+  log "probation finished, assuming connection is stable" @21:06:45; pids unchanged 21:18->21:24;
+  ~20 min zero errors. Shot reports/instr12-c2-salut-connected-2026-12-07.png renders clean (empty
+  workspace = expected, no activities built). Neighborhood view not capturable (no xdotool); the
+  connection is proven via D-Bus instead.
+- CACHE CAVEAT is REAL: first 3 Salut Connect() (20:58-21:00) failed with the avahi D-Bus error until
+  the dbus uid cache cleared ~21:04 — ReloadConfig alone did NOT flush it. Self-resolved, no reboot.
+  M2a watch-item: confirm every cold boot re-establishes the connection (check host /etc/passwd
+  persistence across reboot + whether Sugar autostarts at boot).
+- NEXT: M2a (Instruction 6 step 3 + docs/BASELINE.md): 3 cold boots, all three procs required, then
+  D (geode trial) + E (report). Open question being checked: how cold boots are triggered (remote
+  reboot vs owner at the console) and whether the classic session autostarts.
+- Apps Instruction 10 (modern tree: pyexpat rebuild attempt-12 per architect 2aa7a2c, home-view shot,
+  import-cost desk work) is SEPARATE and NOT STARTED — owner's focus is Instr 12. signal-cli still
+  DOWN (owner must re-register from their phone). Rule 6 respected. Cleanup-for-owner: section below.
 
 ## Cleanup for the owner (smarty — untouched per owner 2026-12-07; no guard workarounds)
 - 129 stray configure.ac files in 140 extracted source trees directly under ~ (839 MB total):
