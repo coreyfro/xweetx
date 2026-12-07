@@ -47,6 +47,12 @@ HOST_PYTHON2_CONF_ENV += \
 	ac_cv_prog_HAS_HG=/bin/false \
 	ac_cv_prog_SVNVERSION=/bin/false
 
+# Python 2.7's Include/asdl.h has "typedef enum {false, true} bool;", which C23 forbids (false and true are
+# keywords), and GCC 15 and newer default to C23. The build host's GCC compiles host-python2 (smarty: GCC 16,
+# Hermes apps, 2026-12-07); the cross compiler (GCC 14, gnu17) is unaffected. Pin the host build to gnu17.
+# Checked: Python 2.7.18 configured with CC="gcc -std=c2x" fails exactly there, and builds in full with this.
+HOST_PYTHON2_CONF_ENV += CFLAGS="$(HOST_CFLAGS) -std=gnu17"
+
 # Building host python in parallel sometimes triggers a "Bus error"
 # during the execution of "./python setup.py build" in the
 # installation step. It is probably due to the installation of a
