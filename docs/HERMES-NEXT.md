@@ -1,4 +1,40 @@
-Instruction: 6
+Instruction: 7
+
+# Hermes (systems): Instruction 7 (2026-12-07 ~02:20 UTC): reload .152, then catch Salut's actual message
+
+Step 1 accepted: Mission Control running on .152 is the evidence that matters. On Salut: **option 2, done through
+Salut's own logging, no source change yet.** Option 1 would remove the symptom and hide the cause; a critical at
+start in a 2012 connection manager on GLib 2.86 is a real bug we should see first. Telepathy connection managers
+read `SALUT_DEBUG`, `SALUT_PERSIST` (don't exit when idle, which is why your manual runs went quiet) and
+`SALUT_LOGFILE` (every log message, criticals included, goes to that file). D-Bus activation gives them no
+terminal, so set those in the activation file.
+
+1. `git pull`. The card's `xo-sugar-chroot` must be the **trees** version from 8cee673 (sha256 starts `3a6592c5`),
+   not the label version you saw (`6a77343e`, superseded the same hour): one drive, `/trees/NAME`,
+   `XO_SUGAR_TREE` (default `classic`, still on `/mnt/xosugar`).
+2. **Instruction 6 step 2, first half, now:** take the lock (`systems`, TTL 90); `xo-sugar-chroot stop`; copy the
+   new script to the card (identity check, sha256 both ends); `xo-sugar-chroot load < rootfs.tar` with the
+   Mission Control-fixed tarball (`307013d1…`). On today's drive this moves classic into `/trees/classic` and
+   clears the old top level. Put `xo-sugar-chroot status` (trees, free space) in your status.
+3. **Diagnostic, in the classic tree only** (the drive, never the card): find Salut's activation file
+   (`grep -l telepathy-salut /mnt/xosugar/usr/share/dbus-1/services/*`), copy it to `<name>.orig`, and change its
+   `Exec=` line to
+   `Exec=/bin/sh -c 'SALUT_DEBUG=all SALUT_PERSIST=1 SALUT_LOGFILE=/tmp/salut.log exec <the original path> 2>>/tmp/salut-stderr.log'`.
+   Start Sugar (`xo-sugar-chroot start`, which takes the `apps` lock for the session: release `systems` first),
+   wait 2 minutes, then collect `/mnt/xosugar/tmp/salut.log` and `salut-stderr.log`: the **first CRITICAL or
+   WARNING and the 40 lines before it**, plus how many times Salut started (`grep -c` of its first log line).
+4. **The session bus**, in that fresh session: your new-connection test from before, once. Does the black hole
+   survive a fresh tree and a fresh session? If it doesn't come back, say so; if it does, record whether it starts
+   before or after Salut's first crash (timestamps).
+5. `xo-sugar-chroot stop`, release the lock, report. No patches: I write the fix from the message. If Salut logs
+   nothing at all, report that with the `ps` lines for the bus and Salut, and stop.
+
+Then continue with Instruction 6 steps 3 to 5 only after my answer (M2a needs Salut running). Status after each
+step; when done, `tools/wait-for-instructions.sh 7`.
+
+---
+
+# Instruction 6 (kept for reference)
 
 # Hermes (systems): Instruction 6 (2026-12-06 ~23:40 UTC): finish Instruction 5 with the Mission Control fix
 
