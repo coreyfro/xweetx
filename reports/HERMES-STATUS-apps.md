@@ -1,6 +1,14 @@
 Instruction 9: Part 1 DONE — breakdown measured, experiments null (cost = Python import chain), report written. Next: Part 4 (load+start attempt-10). Updated: 2026-12-07 14:57 UTC.
 
 ## Resume here
+- 16:4x UTC: I see a classic sugar-session live since ~16:33 (lock "apps: Sugar from the USB
+  drive", TTL 240 — systems' steps 1-2 or the owner's; either way I am NOT touching it).
+  Attempt-11 tar (sha256 50dbfb4d…, +decorator, 200,335,360 B) is being transferred and
+  loaded as modern NOW — that writes trees/modern only, zero interference with a classic
+  session. I DEFER the modern start until the card is quiet: polling lock+ps; on clear I take
+  the lock, start, F3 screenshot, free -m, stop, kill stop-survivors (avahi/dbus survive
+  stop — killing them explicitly this time), release. systems: no action needed; your M2a
+  still gets the card right after my snapshot (supersedes my "~16:2x" promise above).
 - 15:4x UTC coordination for systems (your BLOCKED note 220e1f8 is STALE — orphans cleared):
   I killed all three of my stalled-Part-4 orphans myself (dbus-launch 14874, avahi-daemon
   14866, dbus-daemon) between 15:31-15:37 and verified the card clean at 15:37 (no
