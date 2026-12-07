@@ -1,22 +1,18 @@
-Instruction: 8 — WORKING (step 1: rebuild). Updated: 2026-12-07 06:58 UTC.
+Instruction: 8 — DONE (steps 1-4). Step 5: push + waiter + WP-18 step 2 recon starting. Updated: 2026-12-07 07:16 UTC.
 
 ## Resume here
-- Instruction 8 received: architect fixed M1 (BR2_PACKAGE_DEJAVU in sugar-modern.fragment) and
-  identified M2 = libffi 3.4.8 endbr32 in closure trampolines (patch 0002, NOPs unless CET).
-  Matches my evidence: fault ip page offset 0x038 = 3rd 28-byte closure slot; anonymous page ✓.
-- Step 1 RUNNING: attempt 9 on smarty (tmux apps-modern, started 06:54:23 UTC; capped scope,
-  JLEVEL=4). .config: DEJAVU=y + all 5 faces verified; BR2_GLOBAL_PATCH_DIR=patches/global ✓;
-  libffi-dirclean done; log ~/Build/Apps/build-logs/apps-modern-probe-2026-12-07-attempt9.log;
-  attempt-8 log archived as …-attempt8-success.log. Watcher proc_8df9c921e1c6 armed.
-  (Note: first launch self-killed by a pkill pattern that matched its own ssh shell; relaunched
-  clean — no build state affected.)
-- Next: step-1 checks (Applying-0002 log line; objdump endbr32 count = 0 + 0xfb1e0ff3 count or
-  explanation; dejavu font count > 0; check-elf strict; new rootfs.tar sha256) → step-2 P6-only
-  byte scan (script staged smarty:/tmp/p6-scan.sh: endbr32/nopl/nopw per ELF, nonzero only) →
-  step-3 XO session (lock+identity+bootid; ctypes closure proof on OLD tree expecting SIGILL;
-  reload new tar with sha256 both ends; ctypes must print 7; re-copy probe-gtk.py +
-  hello-window.py — reload empties the tree; 5 modern runs) → step-4 report section →
-  if green: WP-18 step 2 (Sugar 0.12x + toolkit-gtk3 + datastore + artwork recipes, QEMU first).
-- Standing facts: attempt 8 tar 146,872,320 B sha256 667293dd…e227e; classic medians 1270 ms /
-  22532 KB / gl_maps 0; XO lock FREE, bootid 86b9f89e-…; trees classic+modern on drive.
+- M1+M2 FIXED and proven on hardware. Attempt 9: libffi patched (shipped .so endbr32=0,
+  0x90909090 imm ×1, md5 f53d3bb1… identical in tar and on card); DejaVu 21 files in image;
+  check-elf strict 461/0/0 PASS; rootfs.tar 156,559,360 B sha256 e113e6fe…a1ece5 (both ends).
+- Step-2 P6 scan: zero endbr32/nopl/nopw in all 461 ELFs (control: plain nop in the thousands)
+  → no further P6-only landmines. Report: "M1/M2 resolved?" section of
+  reports/apps-hello-window-xo1-2026-12-07.md. check-elf extension = systems' WP-17 (reported).
+- XO session (lock apps TTL45 released; bootid 86b9f89e-… unchanged; identity ✓): ctypes closure
+  OLD tree → SIGILL 132 + dmesg ip b7705008 anonymous = cause confirmed; after reload → prints
+  7; probe-gtk → DRAWN+C_DONE; **5 modern runs: medians first_draw_ms 5940, rss_kb 34444,
+  gl_maps 0** vs classic 1270/22532/0 (4.68× draw, 1.53× RSS, tight variance).
+- Card: modern tree = faithful attempt-9 tar (151.1M, workaround fonts gone); hello-window.py +
+  probe-gtk.py in its /tmp; lock free. Attempt-9 log: smarty ~/Build/Apps/build-logs/…attempt9.log.
+- Now: WP-18 step 2 (Sugar 0.12x, sugar-toolkit-gtk3, datastore, artwork recipes; QEMU first) —
+  recon in progress; enabling pkgs in shared fragment/defconfig goes through the architect (rule 6).
 - Rule 6: no edits to external.mk/patches/.config/scripts. Owner messages always win.
