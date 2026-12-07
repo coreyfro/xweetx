@@ -18,9 +18,13 @@ agents never touch it.
    **Memory is the tight resource** (setup report, 2026-12-06: 61 GB, the model server holds ~50 GB, ~11 GB free).
    If a build ran the machine out of memory, the kernel's OOM killer would pick the **largest process: the model
    server**. So every build runs inside its own memory-capped scope, where running out only kills the build:
-   `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 nice -n 19 make ...` with **`BR2_JLEVEL=8`**
-   (two lanes = 8 GB at most, 16 jobs on 32 threads). If a compile is killed inside the scope (`Killed`, exit 137),
-   rerun that build with `BR2_JLEVEL=4`; never raise `MemoryMax` without the owner. Check `free -g` first: under
+   `systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 nice -n 19 make ...` with **`BR2_JLEVEL=4` set
+   in the output directory's `.config`** (`sed -i 's/^BR2_JLEVEL=.*/BR2_JLEVEL=4/' output/<dir>/.config && make O=output/<dir> olddefconfig`).
+   **Not as an environment variable:** `BR2_JLEVEL` is a config option, and Buildroot ignores it in the environment;
+   with the default 0 every package builds at `-j33` on smarty, and GCC's own build blew the 4 GB cap twice (Hermes
+   apps found and fixed this, 2026-12-07). 4 jobs, not 8: GCC's generator steps need ~1 GB each. If a compile is
+   still killed inside the scope (`Killed`, exit 137, `Result: oom-kill`), stop and report; never raise `MemoryMax`
+   without the owner. Check `free -g` first: under
    10 GB available, don't start; ask the owner.
 2. **Folders:** `~/Build/dl` (one download cache for both; Buildroot locks each package's download),
    `~/Build/Personal/` (Hermes systems: `xweetx/`, `buildroot/`, `build-logs/`), `~/Build/Apps/` (Hermes apps: the
@@ -29,7 +33,8 @@ agents never touch it.
    `rsync -a --delete ~/Build/<Personal|Apps>/xweetx/ smarty:Build/<Personal|Apps>/xweetx/`. smarty needs no GitHub
    access.
 4. **Builds in tmux on smarty**, so a dropped SSH session doesn't kill them, e.g.
-   `ssh smarty "tmux new -d -s apps-modern 'cd ~/Build/Apps/buildroot && BR2_DL_DIR=\$HOME/Build/dl BR2_JLEVEL=8 systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 nice -n 19 make O=output/xo1-modern 2>&1 | tee ../build-logs/<name>.log'"`;
+   `ssh smarty "tmux new -d -s apps-modern 'cd ~/Build/Apps/buildroot && BR2_DL_DIR=\$HOME/Build/dl systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 nice -n 19 make O=output/xo1-modern 2>&1 | tee ../build-logs/<name>.log'"`
+   (with `BR2_JLEVEL=4` already in that `.config`, rule 1; `BR2_DL_DIR` does work from the environment);
    check with `ssh smarty tmux ls` and `ssh smarty tail -n 30 Build/Apps/build-logs/<name>.log`.
 5. **Checks run on smarty** (`ssh smarty 'cd ~/Build/Apps/xweetx && XO1_OUT=output/xo1-modern scripts/check-elf.sh ../buildroot xo1'`).
 6. **Artifacts to an XO stream through the Pi**, nothing stored twice:
