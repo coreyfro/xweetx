@@ -1,0 +1,28 @@
+From: XWEETX project
+Subject: [PATCH] salut: don't make criticals fatal
+
+Salut makes every g_critical fatal. Since GLib 2.39, removing a main-loop
+source that is already gone (g_source_remove on a stale ID) logs a
+critical; older GLib, as on the stock OLPC OS, ignored it silently. Salut
+0.8.1 does that early in each activation, so with GLib 2.86 it died with
+"Source ID 5 was not found when attempting to remove it" every time Mission
+Control started it, and the Neighborhood never worked. Keep criticals in
+the log (SALUT_LOGFILE shows them), but not fatal.
+
+---
+--- a/src/salut.c
++++ b/src/salut.c
+@@ -50,9 +50,11 @@
+ 
+   salut_symbol_hacks ();
+ 
+-  /* treat criticals as, well, critical */
++  /* Criticals used to be fatal here. GLib 2.39 and later log a critical when
++   * code removes a source that has already gone (it was silently ignored
++   * before), and Salut 0.8.1 hits that at start-up, so with GLib 2.86 every
++   * activation died. Keep criticals in the log, but not fatal. */
+   fatal_mask = g_log_set_always_fatal (G_LOG_FATAL_MASK);
+-  fatal_mask |= G_LOG_LEVEL_CRITICAL;
+   g_log_set_always_fatal (fatal_mask);
+ 
+ #ifdef ENABLE_DEBUG
