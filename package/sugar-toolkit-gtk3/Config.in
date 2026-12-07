@@ -3,6 +3,9 @@ config BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
 	depends on !BR2_PACKAGE_SUGAR_TOOLKIT
 	select BR2_PACKAGE_PYTHON3
 	select BR2_PACKAGE_PYTHON_GOBJECT
+	# sugar3/logger.py imports 'decorator' at runtime (first-boot find on
+	# the XO-1, 2026-12-07: jarabe/main.py died with ModuleNotFoundError).
+	select BR2_PACKAGE_PYTHON_DECORATOR
 	select BR2_PACKAGE_GOBJECT_INTROSPECTION
 	select BR2_PACKAGE_LIBGTK3
 	# target _DEPENDENCIES entries must be =y (buildroot's dependency
