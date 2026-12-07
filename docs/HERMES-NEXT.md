@@ -16,7 +16,10 @@ Instruction 5 for reference; the "Answers on C.2" section has the details.
    doesn't count. Raw output to `reports/baseline-raw/ours-<n>/`.
 4. **D**: stage `geode_drv.so.new` and run the geode trial (Instruction 4 step 5), lock `systems`, restore on failure.
 5. **E**: the report, as Instruction 5 E says (plus `ohmd` in stock's per-process table as a known difference).
-6. **F, whenever the owner says the card is written** (he runs the `dd`): F.3 onward (verify, keys, first boot of
+6. **F (changed 2026-12-07):** the unit F was written for turned out **locked** (no developer key; it runs stock
+   13.2.11 and is now **xo1-132**, a stock reference like xo1-82). The owner picks another XO-1 with a developer key
+   as xo1-apps and moves the card there. F.3 onward applies to that unit. If the card's keys aren't on it yet, the
+   owner puts it back in the Pi's reader first. **F, whenever the owner says the card is written** (he runs the `dd`): F.3 onward (verify, keys, first boot of
    xo1-apps with the owner, per-unit ids for both BEETX XO-1s, the USB drive identified, not prepared).
 
 Status after every step; when done, `tools/wait-for-instructions.sh 6`.

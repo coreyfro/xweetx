@@ -75,11 +75,12 @@ video of the screen plus serial timestamps, as SPEC section 12 planned), and Wri
 The owner has **7 XO-1s, 5 XO-4s and two beta hardware versions**. The betas are **older than the XO-1** (pre-production
 boards); one has half the XO-1's RAM (128 MB), the other is not yet identified (read its firmware banner, change
 nothing). They're outside "every XO" (SPEC section 1); the 128 MB unit is a useful memory stress test. **The XO-1s in use (owner, 2026-12-06):** **xo1-sys** (192.168.3.152, BEETX card, stock 11.3 inside): Hermes
-(systems)'s unit, and the one every headline A/B and M2a/M2b measurement runs on. **xo1-apps** (new, BEETX card,
-address to come): Hermes (apps)'s development unit. **Its internal storage runs OLPC OS 13.2.11** (owner,
-2026-12-07): the last OLPC release for the XO-1, with a GTK3 Sugar (0.112, Python 2). That makes it the stock
-reference for the modern track: M2b's A/B compares our modern Sugar against 13.2.11 on the same XO-1 model
-(card out = stock 13.2.11, card in = ours), beside xo1-sys's 11.3 for classic. **xo1-82** (192.168.3.118, stock 8.2): the control, testing only.
+(systems)'s unit, and the one every headline A/B and M2a/M2b measurement runs on. **xo1-132** (the unit added
+2026-12-06, address to come): runs **OLPC OS 13.2.11**, the last OLPC release for the XO-1, with a GTK3 Sugar
+(0.112, Python 2), and is **locked** (mfg-data `wp`, no `/security/develop.sig`, no Esc prompt at power-on; xo1-sys
+has `wp` *and* a 1260-byte `develop.sig`). It can't boot our card, so it stays stock: the reference for the modern
+track (M2b's A/B: our modern Sugar on an unlocked XO-1 against stock 13.2.11's GTK3 Sugar). **xo1-apps**: still to
+be chosen, another XO-1 *with* a developer key (owner, 2026-12-07); it gets the card written for it. **xo1-82** (192.168.3.118, stock 8.2): the control, testing only.
 The second XO-1 runs **OLPC OS 8.2** (Sugar 0.82,
 2008: the release most kids actually had); it's a second stock data point and a "what kids had" reference, while
 the headline A/B stays on the main unit against 11.3. How the fleet helps, in order:
