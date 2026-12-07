@@ -387,7 +387,7 @@ Seven milestones, each with a hardware exit test, move as fast as the hardware a
 3. **M2 Sugar on the XO-1:** home view and Journal; the WP-07 stack built.
    **M2b Modern Sugar on the XO-1:** Sugar 0.122+ (Python 3 / GTK3, no OpenGL, the lean theme) reaches its home view
    on the XO-1 and is measured with the M2a protocol, on `fbdev` and on `geode`, beside 0.96.
-   **Failure criteria** (fixed before results; thresholds proposed by the architect, **owner to confirm**):
+   **Failure criteria** (fixed before results; thresholds set by the architect under the owner's delegation of 2026-12-07 (WORKPACKAGES rule 12), fixed now that the first modern numbers are coming):
    *hard failure*: no home view on the XO-1 after two serious attempts at each blocker (GObject introspection,
    GTK3 without OpenGL); *poor performance*, any of: idle used memory (with Telepathy) above **150 MB**, any swap
    used at idle, an activity like Write launching in more than **1.5x** stock's time. Failing means trimming
