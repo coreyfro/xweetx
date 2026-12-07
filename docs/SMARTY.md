@@ -22,7 +22,9 @@ agents never touch it.
    in the output directory's `.config`** (`sed -i 's/^BR2_JLEVEL=.*/BR2_JLEVEL=4/' output/<dir>/.config && make O=output/<dir> olddefconfig`).
    **Not as an environment variable:** `BR2_JLEVEL` is a config option, and Buildroot ignores it in the environment;
    with the default 0 every package builds at `-j33` on smarty, and GCC's own build blew the 4 GB cap twice (Hermes
-   apps found and fixed this, 2026-12-07). 4 jobs, not 8: GCC's generator steps need ~1 GB each. If a compile is
+   apps found and fixed this, 2026-12-07). Buildroot never passed that limit to ninja (meson packages ran 34 jobs and
+   harfbuzz hit the cap); our `external.mk` now adds `-j$(PARALLEL_JOBS)` to `NINJA_OPTS`, so it covers meson too
+   (check: `make O=output/<dir> printvars VARS=NINJA_OPTS` shows `-j4`). 4 jobs, not 8: GCC's generator steps need ~1 GB each. If a compile is
    still killed inside the scope (`Killed`, exit 137, `Result: oom-kill`), stop and report; never raise `MemoryMax`
    without the owner. Check `free -g` first: under
    10 GB available, don't start; ask the owner.
