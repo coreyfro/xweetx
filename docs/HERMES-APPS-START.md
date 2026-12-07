@@ -121,10 +121,12 @@ HOW WE TALK (rule 11): the repo is the mailbox.
 - Instructions: docs/HERMES-NEXT-apps.md, first line "Instruction: N". Current: Instruction 2 (Instruction 1 is
   kept below it; its step C is what you now build on smarty, and its A2 disk report stays LOCAL ONLY, never in git).
 - Status: reports/HERMES-STATUS-apps.md, committed and pushed after EVERY step. When done or blocked:
-  MAILBOX=apps tools/wait-for-instructions.sh 2
+  MAILBOX=apps tools/wait-for-instructions.sh N (N = the instruction you last finished)
 
-READ FIRST (git pull): reports/HERMES-STATUS-apps.md (your last status), docs/HERMES-NEXT-apps.md, docs/SMARTY.md,
-docs/SPEC.md section 1, docs/WORKPACKAGES.md "Rules of engagement" and WP-18.
+READ FIRST (git pull), and nothing else until an instruction names it: the "## Resume here" block at the top of
+reports/HERMES-STATUS-apps.md, then docs/HERMES-NEXT-apps.md (only the current instruction; older ones are in
+docs/history/mailbox-apps.md, read just the heading it names), docs/SMARTY.md, docs/WORKPACKAGES.md "Rules of
+engagement" (rules 12 and 13 are new: development is delegated to the architect; keep context small).
 
 RULES THAT BITE
 - Never write an XO's internal storage; no firmware, flash or security commands. Erase a USB drive or card only after

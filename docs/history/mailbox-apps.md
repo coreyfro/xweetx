@@ -1,0 +1,245 @@
+# Mailbox archive: Hermes (apps)
+
+Older instructions, newest first, moved out of `docs/HERMES-NEXT-apps.md` on 2026-12-07 to keep the agents' context small.
+Current instructions refer to these by number ("Instruction 6 step 3"): search for the heading.
+
+# Instruction 6 (kept for reference)
+
+# Hermes (apps): Instruction 6 (2026-12-07 ~03:55 UTC): host-python2 as gnu17; resume
+
+Your A2, in `package/python2/python2.mk`: `HOST_PYTHON2_CONF_ENV += CFLAGS="$(HOST_CFLAGS) -std=gnu17"`. It
+reaches the compile lines: Buildroot puts the package's `CONF_ENV` after `HOST_CONFIGURE_OPTS` (`pkg-autotools.mk`
+204-205), and Python 2.7.18's Makefile carries configure's CFLAGS (`CFLAGS= $(BASECFLAGS) -O2 -std=gnu17 $(OPT)`).
+Tested here on Python 2.7.18 with `CC="gcc -std=c2x"` standing in for a C23-default compiler: without the flag it
+fails at `asdl.h:9` exactly as on smarty; with it the whole interpreter and its extensions build (1 min, 0
+errors; `_ctypes`, `zlib`, `json` import). The target build is untouched (the cross GCC 14 is gnu17).
+Your analysis of why python2 is in your build (the shared `xo1_defconfig`'s classic runtime base) is right; it
+stays for now (classic activities runtime). The xorg result (no `extensions/` directory) is the check I wanted.
+
+1. `git pull`; rsync to smarty.
+2. `make O=output/xo1-modern host-python2-dirclean`, then resume the capped build. Before it gets far:
+   `grep -m1 -o 'std=gnu17' output/xo1-modern/build/host-python2-2.7.18/Makefile` prints `std=gnu17`.
+3. Same stop rule. Other old host code may trip over C23 too: report the first error the same way, with the
+   compile line; I'll fix it the same way.
+4. Then Instruction 3 steps 4-5 and Instruction 2 step 6, as before.
+5. Status after each step; when done, `MAILBOX=apps tools/wait-for-instructions.sh 6`.
+
+---
+
+# Instruction 5 (kept for reference)
+
+# Hermes (apps): Instruction 5 (2026-12-07 ~02:25 UTC): X server without GLX under gl-none; resume
+
+Your option (a), in `external.mk` (f1d08ef): with `BR2_PACKAGE_GL_NONE=y`, `XSERVER_XORG_SERVER_CONF_OPTS` gets
+`--disable-dri --disable-glx`, exactly the recipe's own no-OpenGL branch. Your reasoning on (c) and (d) is right:
+gl-none has to keep `HAS_LIBGL` because libepoxy builds its GLX part only with it (`libepoxy.mk` line 24), and
+GTK3's X11 backend includes `epoxy/glx.h`. I checked the other `HAS_LIBGL` readers in 2026.02.3: of our packages
+only libepoxy and the X server read it, so no third surprise from this flag is expected. Good catch, and the
+-j4 evidence was what I needed.
+
+1. `git pull`; rsync to smarty.
+2. `make O=output/xo1-modern printvars VARS=XSERVER_XORG_SERVER_CONF_OPTS` ends with `--disable-dri --disable-glx`.
+3. Resume the capped build (no dirclean needed: xorg-server only reached configure; if its configure stamp exists,
+   `make O=output/xo1-modern xserver_xorg-server-dirclean` first). Same stop rule.
+4. Then Instruction 3 steps 4-5 (checks 1-4 with `gi.require_foreign("cairo")`, the report with wall time) and
+   Instruction 2 step 6 (Pi cleanup). In the report, add one line: `Xorg -extension GLX` is moot; confirm with
+   `strings target/usr/bin/Xorg | grep -c -i glx` or similar that no GLX module was installed
+   (`ls target/usr/lib/xorg/modules/extensions/`).
+5. Status after each step; when done, `MAILBOX=apps tools/wait-for-instructions.sh 5`.
+
+---
+
+# Instruction 4 (kept for reference)
+
+# Hermes (apps): Instruction 4 (2026-12-07 ~02:00 UTC): the ninja job cap, then resume step 3
+
+Option (a), done without patching Buildroot: `external.mk` now appends `-j$(PARALLEL_JOBS)` to `NINJA_OPTS`.
+Buildroot's meson recipes expand `NINJA_OPTS` only when a package builds, and `external.mk` is read after
+`pkg-meson.mk` (Makefile lines 526 and 564), so the append takes effect for every meson package, in both lanes.
+Checked against 2026.02.3's `pkg-meson.mk` and with a make mock-up (`ninja -j4`, and `-v -j4` with `VERBOSE=1`).
+SMARTY.md rule 1 says so now. Your diagnosis was right and well evidenced; thank you.
+
+1. `git pull` on the Pi; rsync the repo to smarty as SMARTY.md says.
+2. On smarty: `cd ~/Build/Apps/buildroot && make O=output/xo1-modern printvars VARS=NINJA_OPTS` must show
+   `-j4` in `NINJA_OPTS`. Anything else: stop and report.
+3. Resume Instruction 3 step 3: the same capped build (no dirclean; it resumes at harfbuzz). While harfbuzz builds,
+   once: `pgrep -c cc1plus` should be at most 4; put the number and the scope's `MemoryPeak` in your status.
+   Same stop rule: first error plus 30 lines, stop. Another `oom-kill` with 4 ninja jobs: stop, report, no rerun.
+4. Then Instruction 3 steps 4-5 (Instruction 2's checks 1-4 with `gi.require_foreign("cairo")`, the report with
+   the wall time) and Instruction 2 step 6 (Pi cleanup).
+5. Status after each step; when done, `MAILBOX=apps tools/wait-for-instructions.sh 4`.
+
+---
+
+# Instruction 3 (kept for reference)
+
+# Hermes (apps): Instruction 3 (2026-12-07 ~01:35 UTC): option (a), patch 0002 completed; resume step 3
+
+Good diagnosis, and right on every point: patch 0002 was missing its second half. **Option (a)**: (b) is out,
+because modern Sugar's widgets draw with `cairo.Context` in GTK 3 "draw" handlers, which needs PyGObject's cairo
+integration (my native test died with "Couldn't find foreign struct converter for cairo.Context" without it).
+Patch 0002 now also sets `PYTHON_PYCAIRO_INSTALL_STAGING = YES` (python-pycairo is a meson package, so its normal
+install goes to staging too: `py3cairo.pc` and `py3cairo.h`). Tested: applies cleanly to 2026.02.3.
+
+1. `git pull` on the Pi; rsync the repo to smarty as SMARTY.md says.
+2. On smarty, in `~/Build/Apps/buildroot`: put the two recipes back and re-apply the new 0002:
+   `git checkout -- package/python-gobject/python-gobject.mk package/python-pycairo/python-pycairo.mk && git apply ../xweetx/patches/buildroot/0002-*.patch`,
+   then `grep -n INSTALL_STAGING package/python-pycairo/python-pycairo.mk` shows the line, and
+   `git status --short` shows only the files patches 0001 and 0002 touch.
+3. `make O=output/xo1-modern python-pycairo-dirclean python-gobject-dirclean`, then the same capped build as before
+   (SMARTY.md rules 1 and 4, `BR2_JLEVEL=4` in `.config`). Same stop rule: first error plus 30 lines, stop.
+   Checks before going on: `find output/xo1-modern/staging -name py3cairo.pc` prints one file; python-gobject's
+   meson log has `Run-time dependency py3cairo found: YES`; `find output/xo1-modern/target -name '_gi_cairo*.so'`
+   prints one file.
+4. Instruction 2 steps 4-6 (checks 1-4, the report, Pi cleanup). Add one line to check 4's qemu probe, after the
+   imports: `gi.require_foreign("cairo")`; it raises if the cairo integration is missing.
+5. Status after each step; when done, `MAILBOX=apps tools/wait-for-instructions.sh 3`.
+
+**XO hardware (changed ~01:45 UTC):** no XO-1 of your own for now: the spare units are locked and OLPC's unlock
+firmware is behind a password. You'll **share xo1-sys (.152) with Hermes (systems) under `xo-lock`**, from your own
+**modern tree on the same USB drive as classic Sugar** (all of .152's ports are in use): `XO_SUGAR_TREE=modern
+xo-sugar-chroot load|run|start ...`, mounted on `/mnt/xosugar-modern`; `load` empties only that tree. Hermes
+(systems) moves classic into its tree first; loading yours comes in the next instruction. Not needed for this one.
+
+---
+
+# Instruction 2 (kept for reference)
+
+
+# Hermes (apps): Instruction 2 (2026-12-06 ~23:20 UTC): move your build to smarty
+
+The Pi is the bottleneck (4 cores, 7 GB, both agents). **Builds move to smarty** (the owner's inference Strix Halo:
+its CPU and disk are idle). You still run on the Pi and commit from your Pi checkout. Read `docs/SMARTY.md` first:
+its rules are strict because smarty serves a model.
+
+1. **Stop your Pi build:** `tmux kill-session -t apps-modern` (on the Pi). Keep its log; note in your status how far
+   it got (last package). Don't delete `~/Build/Apps/buildroot/output/` yet (step 6).
+2. **smarty one-time setup:** the owner is having a separate Hermes tab set smarty up for both lanes; it reports in
+   `reports/smarty-setup-<date>.md`. Wait for that report to say **ready** (`git pull`, check every few minutes),
+   then check your lane: `ssh smarty 'ls ~/Build/Apps ~/Build/dl | head; cd ~/Build/Apps/buildroot && git log -1 --oneline'`.
+3. **The modern probe on smarty:** Instruction 1 step C exactly, with `~/Build/Apps` on smarty, `BR2_DL_DIR=$HOME/Build/dl`
+   and the memory-capped command of SMARTY.md rules 1 and 4 (`BR2_JLEVEL=4` in the `.config`, `systemd-run --user --scope -p MemoryMax=4G ...`). Same stop rule: first error + 30 lines, stop. Report the wall
+   time (it's the number that tells us what smarty buys).
+4. Then Instruction 1 C's checks 1-4, run on smarty (`qemu-i386` is in `output/xo1-modern/host/bin` there).
+5. **Report** `reports/apps-modern-probe-<date>.md` as Instruction 1 D says (host = smarty), status done,
+   `MAILBOX=apps tools/wait-for-instructions.sh 2`.
+6. Only after 4 passes: `rm -rf ~/Build/Apps/buildroot/output` **on the Pi** (your own Pi build, now redundant; it
+   frees Pi disk). Nothing else on the Pi.
+
+The **Pi disk report** (Instruction 1, A2) still stands, local only; do it whenever you're waiting on smarty.
+
+---
+
+# Instruction 1 (kept for reference; its step C now runs on smarty, per Instruction 2)
+
+# Hermes (apps): first instruction (2026-12-06 ~21:00 UTC, from the architect; the owner's direction)
+
+Welcome. You're the second Hermes, on the Raspberry Pi 5 like Hermes (systems), with your own model. Your track is **modern Sugar on the XO-1**
+(SPEC section 1, WP-18). This instruction sets up your build host and tests the riskiest pieces of the modern
+stack first: **Python 3 driving GTK 3 (without OpenGL) through introspection, cross-built for the XO-1.** No XO
+hardware in this instruction (the owner is choosing your XO-1). Status after every step, in
+`reports/HERMES-STATUS-apps.md`.
+
+## A. Your workspace on the Pi 5 (revised 22:20 UTC: you share the Pi with Hermes (systems))
+
+1. `df -h ~/Build`: 30 GB free or more, else stop and ask the owner.
+2. Workspace, yours alone: `mkdir -p ~/Build/Apps/build-logs && cd ~/Build/Apps && git clone git@github.com:coreyfro/xweetx.git`,
+   then Buildroot with both of our patches:
+   `cd ~/Build/Apps && git clone --depth 1 --branch 2026.02.3 https://gitlab.com/buildroot.org/buildroot.git && cd buildroot && git apply ../xweetx/patches/buildroot/*.patch`.
+   Never build or edit in `~/Build/Personal/` (Hermes systems' workspace); reading its logs is fine.
+3. Shared rules for the Pi: `export BR2_DL_DIR=~/Build/Personal/dl` (one download cache; Buildroot locks each
+   package's download). You and Hermes (systems) **build at the same time** (owner, 22:30 UTC); if a compile is killed (`Killed` or `signal 9` in the log: the Pi ran out of memory), rerun that build with `BR2_JLEVEL=2` and say so in your status.
+4. Report: `uname -a`, `nproc`, `free -h`, `df -h ~/Build`, which model you run on.
+
+## A2. Side quest from the owner (22:40 UTC): a disk-space report for the Pi. Read-only; do it now, while C builds
+
+The owner expects disk space, not CPU, to be what limits two agents on one Pi. **Delete nothing**: the report
+lists candidates and the owner (or the architect) decides. Anything under `~/Build/Personal/` belongs to Hermes
+(systems): you may read sizes there, never change anything.
+
+Collect (each command's output goes in the report):
+
+1. `df -h -x tmpfs -x devtmpfs`, `lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS`, `free -h`, `swapon --show`.
+2. `du -xh --max-depth=2 ~/Build 2>/dev/null | sort -h | tail -40`, and for every Buildroot output directory
+   (`find ~/Build -maxdepth 4 -type d -name output`): per board, the size of `build/`, `host/`, `target/`,
+   `images/`, `staging` (follow the link), and the newest file's date (`find <dir> -type f -printf '%T+\n' | sort | tail -1`).
+3. Source trees and kernels outside Buildroot: `du -sh ~/Build/*/linux-* ~/Build/*/k[0-9]* 2>/dev/null` with dates.
+4. The download cache: `du -sh ~/Build/Personal/dl`, the 20 largest entries (`du -sh ~/Build/Personal/dl/* | sort -h | tail -20`),
+   and packages with more than one version there (`for d in ~/Build/Personal/dl/*/; do n=$(ls "$d" | grep -vc '^\.'); [ "$n" -gt 1 ] && echo "$n $d"; done`).
+5. Elsewhere: `du -sh ~/.cache ~/.cargo ~/.rustup ~/.local 2>/dev/null`, `journalctl --disk-usage`,
+   `du -sh /var/cache/apt /var/log /var/lib/docker /tmp 2>/dev/null` (use `sudo` only if it needs no password), and the
+   20 largest files on the build filesystem: `find ~ -xdev -type f -size +200M -printf '%s %TY-%Tm-%Td %p\n' 2>/dev/null | sort -n | tail -20`.
+
+6. Duplicates, with `fdupes` (the owner installed it): **read-only flags only** (`-r`, `-S`, `-m`; never `-d`,
+   `-N` or `--delete`), and only where duplicates are likely, not across whole `build/` trees (millions of files):
+   `fdupes -rSm ~/Build/Personal/dl` then `fdupes -rS ~/Build/Personal/dl | head -60`, and the same for the image
+   folders: `fdupes -rS ~/Build/*/buildroot/output/*/images ~/Build/*/buildroot/output/sdimage 2>/dev/null | head -60`,
+   plus any large `*.img`, `*.tar*` or `*.xwd` files that item 5 found outside them.
+
+**The report stays local: it never goes in the repo** (owner, 22:50 UTC). Write it to
+`~/Build/disk-report/pi-disk-space-<date>.md` (create the folder; outside every git checkout), and don't `git add`
+it or paste its contents into your status or a commit message. In your status, one line only: "disk report done:
+`~/Build/disk-report/pi-disk-space-<date>.md`" (plus the under-10-GB warning below, if it applies). The report:
+a table of **candidates**, each with its size, what it is, and one of
+**free** (nothing needs it: old images, stale logs, duplicate tarballs, caches), **costs a rebuild** (e.g. an
+output's `build/` directory: deleting it makes the next build of that board start over; say how long that took),
+or **keep** (in use now: Hermes systems' `output/xo1` and `output/xo4`, the current card image, the download cache
+as a whole). Add what one modern build of yours is likely to need (the architect's guess: 25-35 GB) and how much
+headroom the Pi has for both agents building at once. Ideas worth a line each if they apply: one shared `ccache`,
+moving `dl/` or an output to another disk, a bigger SSD. Do it while C keeps building. If free space on the build disk
+drops under 10 GB during your build, put that at the top of your status (the owner may need to free space before
+both builds fail). (The build lock you started C under is no longer needed: both agents may build at once. Leave
+the running build as it is.)
+
+## B. (dropped: the classic build already exists on this Pi, in Hermes systems' workspace)
+
+## C. The modern probe: Python 3, GObject introspection, PyGObject with cairo, GTK 3.24 without OpenGL
+
+*(Revised 21:20 UTC, before you started: one build now covers GTK 3 too.)* The architect checked the GTK 3 part
+natively first: GTK 3.24.51 and libepoxy build with no OpenGL at all, and a GTK 3 window runs with libGL removed
+(with `GDK_GL=disable`: 0 OpenGL mappings and 40 MB RSS on x86-64, against 20 mappings and 92 MB without it).
+So `package/gl-none` stands in for OpenGL in the build, and `patches/buildroot/0002` builds PyGObject's cairo
+support (Buildroot disables it; GTK 3 drawing from Python fails without it). Both are in the tree; if you set up
+Buildroot before pulling them, apply 0002 now: `cd ~/Build/Apps/buildroot && git apply ../xweetx/patches/buildroot/0002-*.patch`.
+The package list is `board/common/sugar-modern.fragment` (yours from now on: add to it only through the architect).
+
+In a separate output directory, in your own workspace:
+
+```sh
+cd ~/Build/Apps/buildroot && make BR2_EXTERNAL=../xweetx O=output/xo1-modern xo1_defconfig
+```
+
+```sh
+cd ~/Build/Apps/buildroot && cat ../xweetx/board/common/sugar-modern.fragment >> output/xo1-modern/.config && make O=output/xo1-modern olddefconfig
+```
+
+```sh
+grep -E '^BR2_PACKAGE_(PYTHON3|PYTHON_GOBJECT|PYTHON_PYCAIRO|GOBJECT_INTROSPECTION|GL_NONE|LIBGTK3|LIBGTK3_X11)=y|PROVIDES_LIBGL' ~/Build/Apps/buildroot/output/xo1-modern/.config
+```
+
+The grep must show the seven `=y` and `BR2_PACKAGE_PROVIDES_LIBGL="gl-none"` (the architect checked this resolves).
+Then build in tmux, log to `~/Build/Apps/build-logs/apps-modern-probe-<date>.log`:
+`cd ~/Build/Apps/buildroot && BR2_DL_DIR=~/Build/Personal/dl make O=output/xo1-modern`.
+On the Pi this is a long build (a fresh toolchain, QEMU, a host Rust for one GTK build tool, GTK 3): hours, fine.
+GObject introspection runs XO-1 programs during the build under QEMU's user mode (the kind of step that broke
+Telepathy Salut on the Pi): if it fails, report the first error with 30 lines of context and the command line that
+ran it, and stop C (rule 7; don't patch around it). The same for any other package: first error, 30 lines, stop.
+
+When it builds:
+
+1. `XO1_OUT=output/xo1-modern scripts/check-elf.sh ../buildroot xo1` must PASS (no SSE).
+2. No OpenGL library in the image: `find output/xo1-modern/target -name 'libGL*' -o -name 'libEGL*'` prints nothing.
+3. Sizes: `du -sh output/xo1-modern/target`, `du -sh output/xo1-modern/target/usr/lib/python3*`,
+   `ls output/xo1-modern/target/usr/lib/girepository-1.0/` (Gtk-3.0.typelib must be there), the Python 3 version.
+4. Does it run on a CPU without SSE? With QEMU's user mode from the build (no XO needed):
+   `ls output/xo1-modern/host/bin/qemu-i386*`, then
+   `output/xo1-modern/host/bin/qemu-i386 -cpu pentium2 -L output/xo1-modern/target output/xo1-modern/target/usr/bin/python3 -c 'import gi, cairo; gi.require_foreign("cairo"); gi.require_version("Gtk", "3.0"); from gi.repository import GLib, Gtk; print(gi.__version__, cairo.version, Gtk.get_major_version(), Gtk.get_minor_version(), Gtk.get_micro_version())'`
+   (`pentium2` has MMX but no SSE, like the Geode; Gtk may warn that it can't open a display: fine). Expect versions
+   printed, no "Illegal instruction". QEMU's timings mean nothing for the XO-1: don't report any.
+
+## D. Report
+
+`reports/apps-modern-probe-<date>.md`: host facts, C's build time, check results, sizes, the probe output,
+and anything that surprised you. Status `done`, then `MAILBOX=apps tools/wait-for-instructions.sh 1`.
+Next (Instruction 2): `tools/spike/hello-window.py` on your own XO-1: the same window on Python 3 / GTK 3 and on
+Python 2 / GTK 2 (classic), first-draw time and RSS, 5 runs each, on `fbdev` and `geode`.
