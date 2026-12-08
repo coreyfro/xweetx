@@ -9,6 +9,9 @@
 # and refuses to start with under 10 GB available. After the build: every fragment line must be in .config,
 # check-elf must pass in strict mode, and the rootfs.tar sha256 is printed.
 # FRESH=1 deletes the output directory first (a clean build; needed when the config changed under built packages).
+# DEDICATED=1: only while the owner has stopped inference on smarty (docs/SMARTY.md, "Dedicated mode"):
+# 12 jobs in a 24 GB scope, and refuses to start under 30 GB available, so it can never meet a running model
+# server. Two dedicated builds fit side by side. Default (shared mode): 4 jobs, 4 GB, 10 GB gate.
 set -eu
 flavour=${1:?usage: tools/build.sh classic|modern [BUILDROOT_DIR]}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
@@ -18,13 +21,15 @@ frag=$EXT/board/common/sugar-$flavour.fragment
 O=output/xo1-$flavour
 cd "$BR"
 
+if [ "${DEDICATED:-0}" = 1 ]; then jobs=12 memmax=24G minfree=30; else jobs=4 memmax=4G minfree=10; fi
 avail=$(free -g | awk '/^Mem:/ { print $7 }')
-[ "${avail:-0}" -ge 10 ] || { echo "only ${avail} GB available (< 10): not starting (docs/SMARTY.md)" >&2; exit 3; }
+[ "${avail:-0}" -ge "$minfree" ] || { echo "only ${avail} GB available (< $minfree): not starting (docs/SMARTY.md)" >&2; exit 3; }
+echo "mode: $([ "${DEDICATED:-0}" = 1 ] && echo dedicated || echo shared), -j$jobs, MemoryMax=$memmax, ${avail} GB available"
 
 if [ "${FRESH:-0}" = 1 ]; then echo "FRESH=1: removing $O"; rm -rf -- "$O"; fi
 make BR2_EXTERNAL="$EXT" O="$O" xo1_defconfig
 cat "$frag" >> "$O/.config"
-sed -i 's/^BR2_JLEVEL=.*/BR2_JLEVEL=4/' "$O/.config"
+sed -i "s/^BR2_JLEVEL=.*/BR2_JLEVEL=$jobs/" "$O/.config"
 make O="$O" olddefconfig
 
 # Every fragment line must have survived olddefconfig (a dependency can silently drop one).
@@ -34,7 +39,7 @@ grep -E '^(BR2_|# BR2_)' "$frag" | while IFS= read -r line; do
 done | grep -q x && bad=1
 [ "$bad" = 0 ] || { echo "fragment lines were dropped by olddefconfig: fix the fragment or its dependencies" >&2; exit 4; }
 
-systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 nice -n 19 make O="$O"
+systemd-run --user --scope -p MemoryMax=$memmax -p MemorySwapMax=0 nice -n 19 make O="$O"
 
 CHECK_ELF_STRICT=1 XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 echo "rootfs.tar: $(sha256sum "$O/images/rootfs.tar")"

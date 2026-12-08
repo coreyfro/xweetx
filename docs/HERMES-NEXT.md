@@ -9,6 +9,10 @@ step below names. **Builds go through `tools/build.sh classic|modern [BUILDROOT_
 checked-in fragment, never a hand-edited `.config`; it checks memory, verifies every fragment line survived, builds
 capped, runs check-elf strict and prints the sha256. `FRESH=1` gives a clean build.
 
+**smarty is yours (owner, 2026-12-08):** the owner is moving inference to luthic, so builds may use
+`DEDICATED=1 tools/build.sh ...` (12 jobs, 24 GB; `docs/SMARTY.md`, "Dedicated mode"). It refuses to start
+while the model server is still there; then use shared mode as before. Leave a build already running alone.
+
 The owner is asleep and **reimages the card in the morning: release the lock and stay off .152 after 14:00 UTC**.
 Work down the list, pushing status after each item. If an item blocks, write why and move to the next. The lock
 stays as a guard (`xo-lock take systems …`; `xo-sugar-chroot start` takes it as `apps` by design).
@@ -26,8 +30,9 @@ stays as a guard (`xo-lock take systems …`; `xo-sugar-chroot start` takes it a
 
    Then `reports/xo1-classic-rebuild-2026-12-08.md` with **the file to flash, its sha256 and the dd line with the
    device left blank**. Also put that in a "## For the owner" block at the top of your status.
-3. **Modern attempt 12**, in parallel if `free -g` still shows ≥ 10 GB, otherwise after item 2:
-   `tools/build.sh modern <the buildroot tree that holds output/xo1-modern>`. The PYEXPAT fix is in
+3. **Modern attempt 12**, in parallel with item 2:
+   `DEDICATED=1 tools/build.sh modern <the buildroot tree that holds output/xo1-modern>` (shared mode, without
+   `DEDICATED=1`, while the model server is still on smarty and `free -g` shows ≥ 10 GB; otherwise after item 2). The PYEXPAT fix is in
    `package/python3-dbus`. Then the checks from apps Instruction 10 step 1, and its step 2 on .152 **before 14:00
    UTC**: load it as `modern`, start, F3 home-view screenshot, `free -m`, stop, 0 processes, release.
 4. **If the home view came up**, before 14:00 UTC: M2b's first numbers (apps' overnight Q1): home-view memory after
@@ -37,7 +42,7 @@ stays as a guard (`xo-lock take systems …`; `xo-sugar-chroot start` takes it a
    `reports/apps-import-cost-2026-12-08.md`.
 6. **awk/sha256 attribution** (systems' overnight Q2): gawk and coreutils built in a side output dir, timed against
    BusyBox on .152 before 14:00 UTC. No defconfig change.
-7. **WP-17 i586 build** (systems' overnight Q3): build and compare only; no XO run after 14:00 UTC, no defconfig
+7. **WP-17 i586 build** (systems' overnight Q3), dedicated mode if free; build and compare only; no XO run after 14:00 UTC, no defconfig
    change.
 8. Install the new `xo-sugar-chroot` on the card **only if** there's a lock window before 14:00 UTC. Otherwise
    skip it: the reimaged card gets it from the image.
