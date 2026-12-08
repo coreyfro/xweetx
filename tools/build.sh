@@ -1,0 +1,40 @@
+#!/bin/sh
+# tools/build.sh classic|modern [BUILDROOT_DIR]
+#
+# The only way to build an XO-1 image (2026-12-08): always from configs/xo1_defconfig plus one checked-in
+# fragment (board/common/sugar-<flavour>.fragment), never from a hand-edited .config. A hand-edited .config
+# drifted for days and shipped an image without our kernel patches or the olpc user.
+#
+# Output: output/xo1-<flavour> in the Buildroot tree. Runs on smarty in the memory-capped scope (docs/SMARTY.md)
+# and refuses to start with under 10 GB available. After the build: every fragment line must be in .config,
+# check-elf must pass in strict mode, and the rootfs.tar sha256 is printed.
+# FRESH=1 deletes the output directory first (a clean build; needed when the config changed under built packages).
+set -eu
+flavour=${1:?usage: tools/build.sh classic|modern [BUILDROOT_DIR]}
+EXT=$(cd "$(dirname "$0")/.." && pwd)
+BR=$(cd "${2:-$EXT/../buildroot}" && pwd)
+frag=$EXT/board/common/sugar-$flavour.fragment
+[ -f "$frag" ] || { echo "no fragment $frag" >&2; exit 2; }
+O=output/xo1-$flavour
+cd "$BR"
+
+avail=$(free -g | awk '/^Mem:/ { print $7 }')
+[ "${avail:-0}" -ge 10 ] || { echo "only ${avail} GB available (< 10): not starting (docs/SMARTY.md)" >&2; exit 3; }
+
+if [ "${FRESH:-0}" = 1 ]; then echo "FRESH=1: removing $O"; rm -rf -- "$O"; fi
+make BR2_EXTERNAL="$EXT" O="$O" xo1_defconfig
+cat "$frag" >> "$O/.config"
+sed -i 's/^BR2_JLEVEL=.*/BR2_JLEVEL=4/' "$O/.config"
+make O="$O" olddefconfig
+
+# Every fragment line must have survived olddefconfig (a dependency can silently drop one).
+bad=0
+grep -E '^(BR2_|# BR2_)' "$frag" | while IFS= read -r line; do
+  grep -qxF -- "$line" "$O/.config" || { echo "NOT IN .config: $line" >&2; echo x; }
+done | grep -q x && bad=1
+[ "$bad" = 0 ] || { echo "fragment lines were dropped by olddefconfig: fix the fragment or its dependencies" >&2; exit 4; }
+
+systemd-run --user --scope -p MemoryMax=4G -p MemorySwapMax=0 nice -n 19 make O="$O"
+
+CHECK_ELF_STRICT=1 XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
+echo "rootfs.tar: $(sha256sum "$O/images/rootfs.tar")"
