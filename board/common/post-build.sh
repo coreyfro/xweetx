@@ -22,6 +22,20 @@ ln -sf ../run/NetworkManager/resolv.conf "$T/etc/resolv.conf"
 # A root shell on the USB serial cable (development images): see usr/sbin/xo-serial-console. No tty in the id
 # field: the adapter appears late, and the wrapper waits for it.
 grep -q xo-serial-console "$T/etc/inittab" || echo "::respawn:/usr/sbin/xo-serial-console" >> "$T/etc/inittab"
+# XO-1 X server: the geode driver segfaults at startup ("Cannot read int vect", then a NULL dereference;
+# reports/geode-and-home-view-2026-12-06.md), so X never comes up and Sugar can't draw. fbdev works (unaccelerated).
+# Ship that choice with the image whenever the geode driver is in it, i.e. on the XO-1 only. Remove when geode is fixed.
+if [ -f "$T/usr/lib/xorg/modules/drivers/geode_drv.so" ]; then
+    mkdir -p "$T/etc/X11/xorg.conf.d"
+    cat > "$T/etc/X11/xorg.conf.d/10-fbdev.conf" <<'XEOF'
+# XO-1: geode_drv segfaults at startup (reports/geode-and-home-view-2026-12-06.md); fbdev until it is fixed.
+# Written by board/common/post-build.sh.
+Section "Device"
+    Identifier "fb"
+    Driver "fbdev"
+EndSection
+XEOF
+fi
 # The OS is BEETX (SPEC, 2026-12-06): name it in os-release; ID stays buildroot (what tools key on).
 if [ -f "$T/usr/lib/os-release" ]; then
     sed -i -e 's/^NAME=.*/NAME="BEETX"/' -e 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/PRETTY_NAME="BEETX (\1)"/' "$T/usr/lib/os-release"
