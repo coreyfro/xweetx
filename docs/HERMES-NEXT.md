@@ -14,7 +14,7 @@ differs, unless `FRESH=1`. For `modern` it also runs an import probe under QEMU 
 corrected (0176886): `rootfs.ext2` goes to partition 2, never to the whole card. Keep that block as it is.
 
 **The card is back (owner, 2026-12-08 ~17:30 UTC):** a new card, `6.18.66-olpcmodern`, passwd 644 with `olpc` and
-`avahi`, host key `SHA256:PQv6xt1H…umSfY` (accept it once). Item 3 is open now; 3a is already confirmed.
+`avahi`, host key `SHA256:PQv6xt1H…umSfY` (accept it once). Item 3 is open now; start with 3a (the image check).
 
 1. **Modern attempt 13:** in tmux on smarty, `FRESH=1 DEDICATED=1 tools/build.sh modern <the Apps buildroot tree>`
    (mirror the repo first, docs/SMARTY.md rule 3). Must end with `import probe: OK`, check-elf strict PASS and the
@@ -30,7 +30,12 @@ corrected (0176886): `rootfs.ext2` goes to partition 2, never to the whole card.
    new Dropbear host key: `ssh-keygen -R 192.168.3.152` on the machine you run on is expected this once, then accept the new key.
    Root login works only with the keys the owner put in `sshkeys.pub` on XOBOOT; if it refuses, report it, don't
    work around it.
-   a. Check the new card: `uname -r` = 6.18.66, `stat -c %a /etc/passwd` = 644, `olpc` and `avahi` in it.
+   a. **Image acceptance check** (read-only, about a minute; new `tools/xo-image-check.sh`, kernel, boot, users and
+      modes, olpc on the system bus, overlay and post-build, classic Sugar imports, the libffi closure, dmesg):
+      `ssh root@192.168.3.152 'sh -s -- i586' < tools/xo-smoke.sh` then
+      `ssh root@192.168.3.152 "sh -s -- $(sha256sum board/common/rootfs-overlay/usr/sbin/xo-sugar-chroot | cut -c1-64)" < tools/xo-image-check.sh`.
+      Both outputs, whole, in `reports/xo1-image-check-2026-12-08.md`. A FAIL: say whether the check or the image is
+      wrong (the script is new and untested on an XO), and go on to b unless the FAIL would spoil b.
    b. Load attempt 13 as `modern`, start, F3 home-view screenshot, `free -m`, stop, 0 processes.
    c. If the home view came up: M2b's first numbers (Instruction 16 item 4) and `LD_DEBUG=statistics` on the Gtk
       import (item 2).
