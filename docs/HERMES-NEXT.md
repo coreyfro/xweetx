@@ -29,7 +29,11 @@ and `blkid /dev/sda | grep -q 'LABEL="XOSUGAR"'` first. Quote the e2fsck output.
 check that `trees/classic` still matches your backup (entry count, a few sha256s), and load attempt 14 as `modern`.
 If the owner chooses B, do B as written in your status.
 
-**Signal:** noted; re-registering is on the owner's list. Leave the service stopped.
+**Signal: turn it off for good (owner, 2026-12-08: "Kill signal, I am not using it").** On the Pi, disable the
+signal-cli service so it never restarts (`systemctl disable --now <unit>`, or `systemctl --user ...` if it is a user
+unit). If your own gateway or config has a Signal channel, remove it. Leave the signal-cli account data where it is
+(no deleting). From now on the only escalation channel is `reports/HERMES-STATUS.md`: drop item 3 from "For the
+owner" and the Signal mentions from Resume here. Quote `systemctl is-enabled` and `is-active` for the unit.
 
 **Order now:**
 1. **While attempt 14 builds:** Instruction 18 item 4a (the Xorg log check, no reboot). Item 4b's kernel build waits
