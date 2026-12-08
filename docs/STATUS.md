@@ -26,6 +26,10 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The asyncio patch works on the XO-1 (2026-12-08):** a GTK window's time to first draw went from 5.94 s to
+  4.55 s (-1.39 s, -23%) and memory from 34.3 to 31.3 MB, median of 3 alternating runs on the same build
+  (`reports/apps-asyncio-patch-2026-12-08.md`). The "before" side reproduces the unpatched build's 5.94 s of
+  2026-12-07 exactly. What's left: importing Gtk itself, 2.4 s. Attempt 15 (with the Sugar startup fixes) is building.
 - **What modern Sugar needs to start (2026-12-08):** on real hardware the 0.122 shell needs libraries our QEMU test
   never loaded. The agent found Soup 3.0 and Rsvg 2.0 (fixed in 0dfa92e). The architect added the other two as new
   recipes, GtkSource 3.0 (View Source, Pippy) and Xkl 1.0 (keyboard layouts). A Sugar patch makes View Help (WebKit,
