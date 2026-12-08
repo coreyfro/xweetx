@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 # tools/build.sh classic|modern [BUILDROOT_DIR]
 #
 # The only way to build an XO-1 image (2026-12-08): always from configs/xo1_defconfig plus one checked-in
@@ -8,7 +8,9 @@
 # Output: output/xo1-<flavour> in the Buildroot tree. Runs on smarty in the memory-capped scope (docs/SMARTY.md)
 # and refuses to start with under 10 GB available. After the build: every fragment line must be in .config,
 # check-elf must pass in strict mode, and the rootfs.tar sha256 is printed.
-# FRESH=1 deletes the output directory first (a clean build; needed when the config changed under built packages).
+# FRESH=1 deletes the output directory first (a clean build). Without it, the script refuses to build when the
+# config differs from the one the output directory was last built with: Buildroot does not rebuild a package
+# whose options changed (attempt 12: python3 kept --with-expat=none after PYEXPAT was turned on; no xml module).
 # DEDICATED=1: only while the owner has stopped inference on smarty (docs/SMARTY.md, "Dedicated mode"):
 # 12 jobs in a 24 GB scope, and refuses to start under 30 GB available, so it can never meet a running model
 # server. Two dedicated builds fit side by side. Default (shared mode): 4 jobs, 4 GB, 10 GB gate.
@@ -39,7 +41,25 @@ grep -E '^(BR2_|# BR2_)' "$frag" | while IFS= read -r line; do
 done | grep -q x && bad=1
 [ "$bad" = 0 ] || { echo "fragment lines were dropped by olddefconfig: fix the fragment or its dependencies" >&2; exit 4; }
 
+# Same config as the last build of this output directory, or FRESH=1 (see the header). BR2_JLEVEL may differ.
+if [ -d "$O/build" ]; then
+  [ -f "$O/.config.built" ] || { echo "$O was built without a recorded config: rerun with FRESH=1" >&2; exit 5; }
+  if ! diff <(grep -v '^BR2_JLEVEL=' "$O/.config.built") <(grep -v '^BR2_JLEVEL=' "$O/.config") >&2; then
+    echo "the config changed since $O was built (diff above): rerun with FRESH=1" >&2; exit 5
+  fi
+fi
+cp "$O/.config" "$O/.config.built"
+
 systemd-run --user --scope -p MemoryMax=$memmax -p MemorySwapMax=0 nice -n 19 make O="$O"
 
 CHECK_ELF_STRICT=1 XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
-echo "rootfs.tar: $(sha256sum "$O/images/rootfs.tar")"
+# Modern: the Python modules jarabe needs must import on a CPU without SSE (QEMU user mode, pentium2). Catches a
+# stdlib module left out by a config option (attempt 12) before the tree goes near an XO.
+if [ "$flavour" = modern ]; then
+  "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
+import xml.parsers.expat, dbus, sugar3, jarabe, gi
+gi.require_version("TelepathyGLib", "0.12"); from gi.repository import TelepathyGLib
+print("import probe: OK")' || { echo "import probe FAILED" >&2; exit 6; }
+fi
+for f in rootfs.tar rootfs.ext2; do [ -f "$O/images/$f" ] && echo "$f: $(sha256sum "$O/images/$f")"; done
+true

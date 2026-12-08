@@ -26,6 +26,11 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Clean classic XO-1 build from the checked-in config (2026-12-08, Hermes on smarty):** `tools/build.sh classic`,
+  kernel 6.18.66 with the Pegasus fix, `olpc`/`avahi` in `/etc/passwd` at 644, check-elf strict PASS. Flash steps
+  (partition 2 + the kernel on XOBOOT) are in `reports/HERMES-STATUS.md`. smarty now builds in dedicated mode
+  (inference on luthic). The modern home view failed on a stale Python build (no `xml`); `tools/build.sh` now
+  refuses a changed config without `FRESH=1` and probes the modern imports; attempt 13 is next.
 - **Sugar's Neighborhood path works on BEETX (2026-12-07, Hermes systems on .152):** MC5 connects Sugar's account
   through Salut and Avahi (C.2). Three causes on the way, each fixed in our tree or on the card: Salut made every
   GLib critical fatal (patch), the account looked fine but Salut couldn't reach Avahi, because the card had no `olpc`
