@@ -74,10 +74,10 @@ video of the screen plus serial timestamps, as SPEC section 12 planned), and Wri
 
 The owner has **7 XO-1s, 5 XO-4s and two beta hardware versions**. The betas are **older than the XO-1** (pre-production
 boards); one has half the XO-1's RAM (128 MB), the other is not yet identified (read its firmware banner, change
-nothing). They're outside "every XO" (SPEC section 1); the 128 MB unit is a useful memory stress test. **Today (owner, 2026-12-07 ~01:45 UTC): one BEETX XO-1, two agents.** OLPC's wiki page with the persistent developer
+nothing). They're outside "every XO" (SPEC section 1); the 128 MB unit is a useful memory stress test. **Today (owner, 2026-12-07 ~01:45 UTC; one agent since 2026-12-08): one BEETX XO-1.** OLPC's wiki page with the persistent developer
 key firmware now needs a password, so neither locked unit can be unlocked yet (the owner is asking OLPC's admins).
-Until then **xo1-sys (.152) is the only XO-1 that boots our card, and both agents share it** with `xo-lock`
-(WORKPACKAGES rule 10): systems for kernels and M2a, apps for its Sugar runs, each from its own tree on .152's one
+Until then **xo1-sys (.152) is the only XO-1 that boots our card, and the agent guards it** with `xo-lock`
+(WORKPACKAGES rule 10): kernels and M2a as well as the Sugar runs, each Sugar from its own tree on .152's one
 USB drive (`XO_SUGAR_TREE`: `classic`, the default, or `modern`; all of .152's ports are in use). .118 goes back to being the stock 8.2 control (xo1-82);
 the spare card can wait in the Pi's drawer. The plan below stands for when an unlock comes through.
 **The XO-1s planned (owner, 2026-12-07):** **xo1-sys** (192.168.3.152, BEETX card, stock 11.3 inside, firmware

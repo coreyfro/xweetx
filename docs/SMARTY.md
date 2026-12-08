@@ -1,13 +1,13 @@
 # smarty: the build host (from 2026-12-06)
 
-**Why:** the Raspberry Pi 5 (4 cores, 7 GB RAM) runs both Hermes sessions *and* both agents' builds, and became the
+**Why:** the Raspberry Pi 5 (**agent**: 4 cores, 7 GB RAM) runs Hermes, and running the builds too made it the
 bottleneck. **smarty** is the owner's Strix Halo dedicated to inference (it runs one agent's model); its CPU cores
 and disk sit idle. So the builds move there. The owner's laptop (**luthic**, the other model) is the owner's own machine:
 agents never touch it.
 
 | Machine | What runs there |
 |---|---|
-| **Pi 5** (`agent`) | both Hermes sessions, their git checkouts (where they commit), the bench: serial to the XOs, the SD card reader, SSH to the XOs |
+| **Pi 5** (`agent`) | Hermes, its git checkout (where it commits), the bench: serial to the XOs, SSH to the XOs. Hermes acts through smarty |
 | **smarty** | inference (owner's, untouchable) and **every Buildroot build**, in tmux, reached with `ssh smarty` from the Pi |
 | **luthic** | the other model, and the owner's desktop. Not for agents |
 
@@ -29,7 +29,7 @@ agents never touch it.
    without the owner. Check `free -g` first: under
    10 GB available, don't start; ask the owner.
 2. **Folders:** `~/Build/dl` (one download cache for both; Buildroot locks each package's download),
-   `~/Build/Personal/` (Hermes systems: `xweetx/`, `buildroot/`, `build-logs/`), `~/Build/Apps/` (Hermes apps: the
+   `~/Build/Personal/` (`xweetx/`, `buildroot/` with `output/xo1-classic`, `build-logs/`), `~/Build/Apps/` (the modern tree, `output/xo1-modern`: the
    same three). Each agent touches only its own folder and `dl/`.
 3. **Never edit on smarty.** The Pi checkout is the source of truth (you commit there). Before every build, mirror it:
    `rsync -a --delete ~/Build/<Personal|Apps>/xweetx/ smarty:Build/<Personal|Apps>/xweetx/`. smarty needs no GitHub

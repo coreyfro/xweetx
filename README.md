@@ -79,12 +79,11 @@ needs OLPC's persistent developer key firmware ([`docs/BUILDING.md`](docs/BUILDI
 This project is driven with AI agents, openly:
 
 - **Claude** is the architect: design, debugging, reviewing every result.
-- **Hermes**, local AI agents on the owner's own hardware (two of them: *systems* for the base OS, kernels and
-  hardware; *apps* for modern Sugar and activities), build and test on the real XOs over SSH and serial.
+- **Hermes**, a local AI agent on the owner's own hardware (one since 2026-12-08, covering the base OS, kernels and
+  hardware as well as modern Sugar and activities), builds and tests on the real XOs over SSH and serial.
 - **The owner** decides, directs and reviews; hardware is touched only under the rules in
   [`docs/WORKPACKAGES.md`](docs/WORKPACKAGES.md) (never the XOs' internal storage or firmware, evidence for every claim).
-- They talk through this repository: instructions in [`docs/HERMES-NEXT.md`](docs/HERMES-NEXT.md) and
-  [`docs/HERMES-NEXT-apps.md`](docs/HERMES-NEXT-apps.md), status and evidence in
+- They talk through this repository: instructions in [`docs/HERMES-NEXT.md`](docs/HERMES-NEXT.md), status and evidence in
   [`reports/`](reports/). Patches sent upstream say so, as the Linux kernel's rules for AI-assisted work require.
 
 ## Repository map
