@@ -30,6 +30,24 @@ rebuild from the defconfig, and the move to smarty that's been due since Instruc
    Until then, wait.
 5. Status after each step. When done or blocked: push, `/compress`, then `tools/wait-for-instructions.sh 15`.
 
+## Overnight queue (2026-12-08; the owner is asleep and reimages the card in the morning)
+
+When Instruction 15 is done, don't wait for me: go straight down this list, pushing status after each item. If an
+item blocks, write why in the status and move on to the next. Stop rules, rule 7 and the lock still apply. No
+flashing. **In the morning .152 goes offline for the reimage: release the lock and don't touch it after 14:00 UTC.**
+
+- **Q1, 14.3:** install the new `xo-sugar-chroot` on the card when apps releases it.
+- **Q2, awk/sha256 attribution (M2a's two slow rows):** in a separate output dir on smarty
+  (`output/xo1-gnu`, a copy of the xo1-classic `.config` plus `BR2_PACKAGE_GAWK=y` and `BR2_PACKAGE_COREUTILS=y`),
+  build only the target binaries. On .152, under the lock, run M2a's awk and sha256 lines 3 times each with
+  BusyBox, then with gawk and coreutils' `sha256sum`, copied to `/tmp` with sha256 checks. Report
+  `reports/m2a-tools-2026-12-08.md`: is the gap the tool? Don't add them to the defconfig.
+- **Q3, WP-17 flag build:** in `output/xo1-i586` (the xo1-classic config, but `BR2_x86_i586=y` with tune geode, or
+  the closest option your recon found), the capped build. Then check-elf strict (SSE and 3DNow!), image size and
+  `.text` size of busybox, libc and python2 against xo1-classic. On .152 (before 14:00 UTC only) as a
+  `XO_SUGAR_TREE=i586` tree: the M2a bench lines once, against classic. Report `reports/wp17-i586-2026-12-08.md`.
+  No defconfig change.
+
 ---
 
 Older instructions (referred to by number above): [`docs/history/mailbox-systems.md`](history/mailbox-systems.md).
