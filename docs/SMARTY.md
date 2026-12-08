@@ -2,7 +2,7 @@
 
 **Why:** the Raspberry Pi 5 (4 cores, 7 GB RAM) runs both Hermes sessions *and* both agents' builds, and became the
 bottleneck. **smarty** is the owner's Strix Halo dedicated to inference (it runs one agent's model); its CPU cores
-and disk sit idle. So the builds move there. The owner's laptop (**luthic**, the other model) is his own machine:
+and disk sit idle. So the builds move there. The owner's laptop (**luthic**, the other model) is the owner's own machine:
 agents never touch it.
 
 | Machine | What runs there |
@@ -43,6 +43,18 @@ agents never touch it.
    `ssh smarty cat Build/Apps/buildroot/output/xo1-modern/images/rootfs.tar | ssh root@<xo> '<identity check> && xo-sugar-chroot load'`.
    Card images: `rsync` to the Pi's `~/Build/<lane>/sdimage/` (the card reader is on the Pi; the owner runs `dd`).
 7. Evidence still lands in the repo from the Pi (logs: copy the tail you cite into the report).
+
+## Dedicated mode (owner, 2026-12-08)
+
+The owner can free smarty for builds by moving inference to luthic. **Only the owner starts or stops it**; agents
+never stop the model server, and still never touch luthic (an agent whose model is served from luthic only talks
+to it through the endpoint the owner configured).
+
+While smarty has no model server: `DEDICATED=1 tools/build.sh ...` builds at 12 jobs in a 24 GB scope, and refuses
+to start under 30 GB available, so if the model server is back (it holds ~50 GB) the build doesn't start. Two
+dedicated builds fit side by side (2 x 24 GB in ~58 GB). Everything else in rule 1 stays: the scope, nice 19, stop
+and report on an OOM kill inside the scope. A build already running in shared mode keeps its 4 GB scope: let it
+finish rather than kill it mid-package.
 
 ## One-time setup (done once, by a separate Hermes tab; result in `reports/smarty-setup-<date>.md`)
 
