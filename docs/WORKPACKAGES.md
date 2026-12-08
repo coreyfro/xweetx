@@ -369,6 +369,12 @@ hotspots for the robots), or soft-MAC as an option only.
 control may be weak; there is no AP mode (we don't need it). mac80211's software crypto costs CPU on a 433 MHz
 Geode; the Geode AES engine should carry CCMP, while SAE's one-off handshake math runs in userspace.
 
+**Known issue for row A (full-MAC, usb8xxx; seen on every kernel since 6.18.60, 2026-12-06 and on the clean image
+2026-12-08):** about 30 s after boot the first scan (command 0x0006) times out, the driver resets the chip through
+the EC ("Resetting OLPC wireless via EC...", logged at KERN_CRIT), and the chip re-enumerates and comes back.
+Firmware 5.110.22p23 also refuses PS mode (0x0074) and HOST_SLEEP_CFG (0x0043). Measure whether the reset costs
+anything (time to first association, dropped first scan) before row A is the baseline.
+
 ### WP-HW3: M1 on the XO-1 — rebuild from scratch, write the card and the boot stick (Hermes, 2026-11-10)
 Context: `docs/history/HW-REPORT-2026-11-10.md`, including its second-pass review. The old card failed in the XO-1's slot
 because the firmware misparsed its boot partition; the corrected card has **not** been tried in the slot yet.
