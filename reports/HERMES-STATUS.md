@@ -2,6 +2,11 @@
 
 ## For the owner
 
+**DONE 2026-12-08 ~17:30 UTC (owner): the card is back.** A **new** card, made by hand on smarty
+(`docs/SDCARD-BY-HAND.md`), boots .152: `6.18.66-olpcmodern`, `/etc/passwd` 644 with `olpc` and `avahi`, new
+host key `SHA256:PQv6xt1H…umSfY`, root login by key (smarty's). XO-4 partition empty, `/home` fresh. The **old
+card is untouched** (old system, trial kernels): keep it as the fallback. The steps below are history.
+
 **Classic rebuild DONE — all Instruction 15 checks PASS.** Full detail: `reports/xo1-classic-rebuild-2026-12-08.md`.
 - **XO-1 rootfs to flash:** smarty `~/Build/Personal/buildroot/output/xo1-classic/images/rootfs.ext2`
   - sha256 `82238b648fecabc75603eee17d3a2235070cd6a881e6d89f07d3c3ffbec2e3a9` (181 MB on disk)

@@ -26,6 +26,8 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The XO-1 runs the clean classic build (2026-12-08):** a new card made by hand on smarty (`docs/SDCARD-BY-HAND.md`)
+  boots .152 with kernel 6.18.66, `olpc`/`avahi` in a 644 `/etc/passwd`, SSH by key. The old card is the fallback.
 - **Clean classic XO-1 build from the checked-in config (2026-12-08, Hermes on smarty):** `tools/build.sh classic`,
   kernel 6.18.66 with the Pegasus fix, `olpc`/`avahi` in `/etc/passwd` at 644, check-elf strict PASS. Flash steps
   (partition 2 + the kernel on XOBOOT) are in `reports/HERMES-STATUS.md`. smarty now builds in dedicated mode
