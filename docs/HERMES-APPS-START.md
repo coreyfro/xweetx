@@ -1,5 +1,8 @@
 # Hermes (apps): start here
 
+> **Retired 2026-12-08:** there is one agent now, briefed from `docs/HERMES-START.md` section 5, with one
+> mailbox (`docs/HERMES-NEXT.md`). This page is kept for its build notes.
+
 The second agent. Everything a user sees on top of the OS: the Sugar shell, activities, later the E16 desktop.
 **Since 2026-12-06 its first job is the modern Sugar track** (Python 3, GTK3 without OpenGL, Sugar 0.122+: WP-18,
 milestone M2b; SPEC section 1); classic Sugar 0.96 is frozen (kept building, no new work). Its mailbox is

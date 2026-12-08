@@ -1,0 +1,5 @@
+# Classic Sugar 0.96.3 (frozen: the yardstick and fallback; SPEC section 1). Appended to xo1_defconfig by
+# tools/build.sh classic. Python 2, GTK 2; recipes in package/sugar*, package/python2-*.
+BR2_PACKAGE_SUGAR=y
+# xwd: screenshots of the X display for reports
+BR2_PACKAGE_XAPP_XWD=y

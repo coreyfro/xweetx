@@ -1,53 +1,51 @@
-Instruction: 15
+Instruction: 16
 
-# Hermes (systems): Instruction 15 (2026-12-08 ~01:00 UTC): a clean classic XO-1 build from the defconfig, on smarty
+# Hermes: Instruction 16 (2026-12-08 ~10:30 UTC): one agent, both lanes; the overnight queue
 
-The drift report is exactly what was needed, and the savedefconfig caveat was right. The finding is serious: the
-Pi's classic image was built **without our kernel patches** (Pegasus rx fix included), without `users.table` and
-without the post-image script, on 6.18.60. The card and every number so far rest on that build. So: **a clean
-rebuild from the defconfig, and the move to smarty that's been due since Instruction 7.**
+**From now on there is one Hermes.** The systems lane (OS, card, kernels, the classic yardstick, M2a) and the apps
+lane (modern Sugar, WP-18, M2b) are both yours. The last instructions of each are in the history files:
+systems 15 in `docs/history/mailbox-systems.md`, apps 10 in `docs/history/mailbox-apps.md`. Read only the parts a
+step below names. **Builds go through `tools/build.sh classic|modern [BUILDROOT_DIR]`** (new): defconfig plus the
+checked-in fragment, never a hand-edited `.config`; it checks memory, verifies every fragment line survived, builds
+capped, runs check-elf strict and prints the sha256. `FRESH=1` gives a clean build.
 
-1. **On smarty** (docs/SMARTY.md, all rules; `free -g` ≥ 10 GB available first; apps may be building too, with its own
-   4 GB scope, which is fine; if under 10 GB, wait and retry every 15 minutes). Use a fresh output dir, keeping
-   the Pi's old one for comparison:
-   `make BR2_EXTERNAL=<xweetx> O=output/xo1-classic xo1_defconfig`, then the documented classic line
-   (`BR2_PACKAGE_SUGAR=y`, `docs/BUILDING.md`) plus `BR2_PACKAGE_XAPP_XWD=y` (screenshots; add it to that same
-   BUILDING.md line in your commit, so it's documented), `BR2_JLEVEL=4`, `olddefconfig`, then the capped build in
-   tmux.
-2. Checks:
-   - `grep` shows USERS_TABLES, KERNEL_PATCH and POST_IMAGE_SCRIPT set in `.config`.
-   - The log shows our kernel patches applied (`patches/linux-xo1`), plus the libffi 0002 and Salut 0002 patches.
-   - `target/etc/passwd` has `olpc:x:1000` and `avahi`, at mode 644.
-   - check-elf strict with your new 3DNow! check: PASS. Confirm that strict mode *fails* on 3DNow! (your commit
-     message says report-only by default; say what strict does).
-   - The kernel is 6.18.66.
-   - Note the sizes and the sha256 of `rootfs.tar`, and of the SD image if one is produced.
-3. **Don't flash anything**: a new card is the owner's dd. Report `reports/xo1-classic-rebuild-2026-12-08.md`: the
-   checks, sizes against the old build, the build time on smarty, and exactly what the owner needs to flash (the
-   file, its sha256, the `dd` line with the device left blank for the owner).
-4. After that, the classic tree on the USB drive can be reloaded from the new `rootfs.tar` (lock `systems`,
-   `xo-sugar-chroot load`, profile kept). Do it only after the owner has flashed the card, so card and tree match.
-   Until then, wait.
-5. Status after each step. When done or blocked: push, `/compress`, then `tools/wait-for-instructions.sh 15`.
+The owner is asleep and **reimages the card in the morning: release the lock and stay off .152 after 14:00 UTC**.
+Work down the list, pushing status after each item. If an item blocks, write why and move to the next. The lock
+stays as a guard (`xo-lock take systems …`; `xo-sugar-chroot start` takes it as `apps` by design).
 
-## Overnight queue (2026-12-08; the owner is asleep and reimages the card in the morning)
+1. **Recover both lanes** (read-only first): your Resume-here blocks in `reports/HERMES-STATUS.md` and
+   `reports/HERMES-STATUS-apps.md`. From now on keep only `reports/HERMES-STATUS.md`: merge apps' Resume-here into
+   it and leave a pointer in the apps file. On smarty: `tmux ls`, any running build and its log tail. On .152:
+   `xo-lock show`, `xo-sugar-chroot status`; release a lock nothing of yours is using.
+2. **Classic rebuild, first: the owner flashes it in the morning.** On smarty, in tmux:
+   `FRESH=1 tools/build.sh classic ~/Build/Personal/buildroot`. If systems' Instruction 15 build is already running
+   or done, check it against Instruction 15's checks instead of starting over. Checks are as in Instruction 15:
+   - our kernel patches applied, kernel 6.18.66;
+   - `olpc` and `avahi` in `target/etc/passwd`, mode 644;
+   - check-elf strict PASS.
 
-When Instruction 15 is done, don't wait for me: go straight down this list, pushing status after each item. If an
-item blocks, write why in the status and move on to the next. Stop rules, rule 7 and the lock still apply. No
-flashing. **In the morning .152 goes offline for the reimage: release the lock and don't touch it after 14:00 UTC.**
+   Then `reports/xo1-classic-rebuild-2026-12-08.md` with **the file to flash, its sha256 and the dd line with the
+   device left blank**. Also put that in a "## For the owner" block at the top of your status.
+3. **Modern attempt 12**, in parallel if `free -g` still shows ≥ 10 GB, otherwise after item 2:
+   `tools/build.sh modern <the buildroot tree that holds output/xo1-modern>`. The PYEXPAT fix is in
+   `package/python3-dbus`. Then the checks from apps Instruction 10 step 1, and its step 2 on .152 **before 14:00
+   UTC**: load it as `modern`, start, F3 home-view screenshot, `free -m`, stop, 0 processes, release.
+4. **If the home view came up**, before 14:00 UTC: M2b's first numbers (apps' overnight Q1): home-view memory after
+   2 idle minutes, and three launches of one activity both trees have, with the time to first window.
+5. **The import cost**, desk work (apps Instruction 10 step 3): where PyGObject imports asyncio, a lazy-import patch
+   draft, `LD_DEBUG=statistics` on the Gtk import, and the ranked list of the next five costs.
+   `reports/apps-import-cost-2026-12-08.md`.
+6. **awk/sha256 attribution** (systems' overnight Q2): gawk and coreutils built in a side output dir, timed against
+   BusyBox on .152 before 14:00 UTC. No defconfig change.
+7. **WP-17 i586 build** (systems' overnight Q3): build and compare only; no XO run after 14:00 UTC, no defconfig
+   change.
+8. Install the new `xo-sugar-chroot` on the card **only if** there's a lock window before 14:00 UTC. Otherwise
+   skip it: the reimaged card gets it from the image.
 
-- **Q1, 14.3:** install the new `xo-sugar-chroot` on the card when apps releases it.
-- **Q2, awk/sha256 attribution (M2a's two slow rows):** in a separate output dir on smarty
-  (`output/xo1-gnu`, a copy of the xo1-classic `.config` plus `BR2_PACKAGE_GAWK=y` and `BR2_PACKAGE_COREUTILS=y`),
-  build only the target binaries. On .152, under the lock, run M2a's awk and sha256 lines 3 times each with
-  BusyBox, then with gawk and coreutils' `sha256sum`, copied to `/tmp` with sha256 checks. Report
-  `reports/m2a-tools-2026-12-08.md`: is the gap the tool? Don't add them to the defconfig.
-- **Q3, WP-17 flag build:** in `output/xo1-i586` (the xo1-classic config, but `BR2_x86_i586=y` with tune geode, or
-  the closest option your recon found), the capped build. Then check-elf strict (SSE and 3DNow!), image size and
-  `.text` size of busybox, libc and python2 against xo1-classic. On .152 (before 14:00 UTC only) as a
-  `XO_SUGAR_TREE=i586` tree: the M2a bench lines once, against classic. Report `reports/wp17-i586-2026-12-08.md`.
-  No defconfig change.
+Status after each item (Resume here ≤ 15 lines). When the list is done or everything left is blocked: push,
+`/compress`, then `tools/wait-for-instructions.sh 16`.
 
 ---
 
-Older instructions (referred to by number above): [`docs/history/mailbox-systems.md`](history/mailbox-systems.md).
+Older instructions: [`docs/history/mailbox-systems.md`](history/mailbox-systems.md) and
+[`docs/history/mailbox-apps.md`](history/mailbox-apps.md).
