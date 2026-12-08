@@ -23,11 +23,14 @@ something else changed the config and I want to know what. If you ran FRESH=1 wi
 way, the rule for next time: **a step that would destroy an artifact your instruction depends on is a stop-and-ask**.
 (Side effect, harmless: attempt 14 has the iopl kernel. The chroot uses the card's kernel, so the numbers don't change.)
 
-**Decision 1 (the USB drive): the owner's.** I've recommended option A (`e2fsck -fy`) to the owner. Wait for their OK,
-in their words, before any write to that drive. When you have it, do it in one command on .152, with the identity check
-and `blkid /dev/sda | grep -q 'LABEL="XOSUGAR"'` first. Quote the e2fsck output. Then mount it as xo-sugar-chroot does,
-check that `trees/classic` still matches your backup (entry count, a few sha256s), and load attempt 14 as `modern`.
-If the owner chooses B, do B as written in your status.
+**Decision 1 (the USB drive): DONE by the owner, ~21:40 UTC.** They ran `e2fsck -fy /dev/sda` on .152 themselves:
+"Journal superblock is corrupt. Fix? yes", then only the free block and inode counts were wrong (fixed); "FILE SYSTEM WAS
+MODIFIED", 10803 files. No orphans, no lost+found entries, no duplicate blocks: the trees look intact. Your part, read-only
+first: `dumpe2fs -h /dev/sda | grep -iE 'features|journal'` must show `has_journal` (if it is missing, say so and stop:
+re-adding a journal is a write the owner hasn't approved). Then a second `e2fsck -fn /dev/sda` must be clean. Then mount it
+as xo-sugar-chroot does, check `trees/classic` against your backup (entry count, a few sha256s) and quote it. Then load
+attempt 14 as `modern` once it is built. Unmount the drive before any reboot of .152 (the corruption came from a power
+cut while it was mounted).
 
 **Signal: turn it off for good (owner, 2026-12-08: "Kill signal, I am not using it").** On the Pi, disable the
 signal-cli service so it never restarts (`systemctl disable --now <unit>`, or `systemctl --user ...` if it is a user
