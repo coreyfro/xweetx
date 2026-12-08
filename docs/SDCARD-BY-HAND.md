@@ -47,6 +47,11 @@ card's `boot` folder if this card should also start an XO-4 later.)
     sudo mkfs.ext4 -q -L xo-home ${P}4
     sudo mount ${P}4 /mnt && sudo mkdir /mnt/olpc && sudo chown 1000:1000 /mnt/olpc && sudo umount /mnt
 
+**5b. SSH keys.** Without them nobody can log in over the network (`etc/init.d/S49sshkeys`: root has no password).
+Put the public keys allowed to log in as root (the Pi's, for Hermes, and your own) in `sshkeys.pub` at the **top**
+of XOBOOT, not in its `boot` folder: `sudo mount ${P}1 /mnt && cat <keys>.pub | sudo tee /mnt/sshkeys.pub && sudo umount /mnt`
+(or copy `sshkeys.pub` from the old card's XOBOOT).
+
 **6. Check:** `sudo blkid ${P}1 ${P}2 ${P}3 ${P}4` shows labels XOBOOT, xo1-root, xo4-root, xo-home and PARTUUIDs
 `4f4c5043-01` to `-04`. Then `sync`, take the card out, put it in the XO-1 and boot (`ok boot sd:\boot\olpc.fth`
 if it doesn't start by itself).

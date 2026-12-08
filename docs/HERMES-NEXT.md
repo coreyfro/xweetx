@@ -26,6 +26,10 @@ chat or in "For the owner"). Until then, items 1-2 only.
    (`reports/apps-startup-breakdown-2026-12-07.md`). `reports/apps-import-cost-2026-12-08.md`. `LD_DEBUG=statistics`
    on the XO waits for item 3.
 3. **When the card is back** (owner's word), on .152, identity check first, lock as usual:
+   The card is new (made by hand, `docs/SDCARD-BY-HAND.md`: empty XO-4 partition, fresh `/home`), so .152 has a
+   new Dropbear host key: `ssh-keygen -R 192.168.3.152` on the Pi is expected this once, then accept the new key.
+   Root login works only with the keys the owner put in `sshkeys.pub` on XOBOOT; if it refuses, report it, don't
+   work around it.
    a. Check the new card: `uname -r` = 6.18.66, `stat -c %a /etc/passwd` = 644, `olpc` and `avahi` in it.
    b. Load attempt 13 as `modern`, start, F3 home-view screenshot, `free -m`, stop, 0 processes.
    c. If the home view came up: M2b's first numbers (Instruction 16 item 4) and `LD_DEBUG=statistics` on the Gtk
