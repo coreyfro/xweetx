@@ -6,7 +6,6 @@ config BR2_PACKAGE_LIBXKLAVIER
 	select BR2_PACKAGE_XLIB_LIBX11
 	select BR2_PACKAGE_XLIB_LIBXKBFILE
 	select BR2_PACKAGE_XLIB_LIBXI
-	select BR2_PACKAGE_ISO_CODES
 	help
 	  X keyboard layout library (5.4): the Xkl-1.0 typelib. Sugar 0.122 applies the user's
 	  keyboard layouts with it at shell start (jarabe/model/keyboard.py) and its Keyboard control
