@@ -9,7 +9,17 @@ LIBRSVG_LEGACY_SITE = https://download.gnome.org/sources/librsvg/2.40
 LIBRSVG_LEGACY_SOURCE = librsvg-2.40.21.tar.xz
 LIBRSVG_LEGACY_DEPENDENCIES = libglib2 gdk-pixbuf cairo pango libxml2 libcroco-legacy
 LIBRSVG_LEGACY_CONF_ENV = CFLAGS="$(OLPC_LEGACY_CFLAGS)"
+# Introspection off by default: the classic path only needs the SVG pixbuf loader.
+# The modern Sugar track also needs the Rsvg 2.0 typelib -- sugar3/graphics/icon.py
+# does an unguarded gi.require_version('Rsvg', '2.0') at import (first real-hardware
+# boot, 2026-12-08; the QEMU probe only ran `import jarabe`, missing the chain).
+# Gated on SUGAR3 so the frozen classic yardstick build stays byte-identical.
+ifeq ($(BR2_PACKAGE_SUGAR3),y)
+LIBRSVG_LEGACY_CONF_OPTS = --enable-introspection --disable-vala --disable-tools --enable-pixbuf-loader --disable-gtk-doc
+LIBRSVG_LEGACY_DEPENDENCIES += gobject-introspection
+else
 LIBRSVG_LEGACY_CONF_OPTS = --disable-introspection --disable-vala --disable-tools --enable-pixbuf-loader --disable-gtk-doc
+endif
 LIBRSVG_LEGACY_INSTALL_STAGING = YES
 
 # The SVG pixbuf loader: every Sugar icon is an SVG, and GTK's icon theme ignores .svg files unless gdk-pixbuf
