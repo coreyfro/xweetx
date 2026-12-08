@@ -1,6 +1,30 @@
 # Hermes status
 
+## For the owner
+
+**Classic rebuild DONE — all Instruction 15 checks PASS.** Full detail: `reports/xo1-classic-rebuild-2026-12-08.md`.
+- **XO-1 rootfs to flash:** smarty `~/Build/Personal/buildroot/output/xo1-classic/images/rootfs.ext2`
+  - sha256 `82238b648fecabc75603eee17d3a2235070cd6a881e6d89f07d3c3ffbec2e3a9` (181 MB on disk)
+  - `sudo dd if=rootfs.ext2 of=/dev/<DEVICE> bs=4M conv=fsync status=progress`
+- **⚠️ Confirm the artifact before dd.** The card is a *combined dual-XO image* (`genimage-sd.cfg`: boot + xo1-root + xo4-root + home), assembled by `scripts/mk-sdimage.sh` from xo1 **and** xo4. This build is xo1-only and there is **no xo4 tree** on smarty, so **no combined `olpc-modern-sd.img` was produced** — a full-card reimage needs an xo4 build + `mk-sdimage.sh` first. `rootfs.ext2` alone is correct only for the card's xo1-root partition.
+- **No `rootfs.tar`** (classic defconfig leaves `BR2_TARGET_ROOTFS_TAR` off); only the `xo-sugar-chroot` USB-tree reload needs it.
+- Checks: kernel **6.18.66** + ADM8513 Pegasus patch in source ✓ · `olpc`+`avahi` in image `/etc/passwd` mode **644** ✓ · check-elf strict **PASS** (467 ELF) ✓.
+
 ## Resume here
+
+**Instruction 16 — one agent, both lanes. 2026-12-08 ~12:55 UTC.** smarty is dedicated (owner moved inference to luthic — do NOT restart/dig gufo). Builds: `DEDICATED=1 tools/build.sh`.
+- **Item 2 classic — DONE.** `FRESH=1 DEDICATED=1 build.sh classic` → `output/xo1-classic`; all Instr-15 checks PASS; report + "For the owner" above. (A transient metacity-legacy 404 was fixed by pre-staging the tarball in `~/Build/dl`.)
+- **Item 3 modern attempt 12 — DONE.** `DEDICATED=1 build.sh modern` (Apps buildroot) → `output/xo1-modern`; check-elf PASS; `rootfs.tar` sha256 `3ed04962c1c8…411092b`. Fixed a `sugar-modern.fragment` comment that false-tripped build.sh's verifier (06056d8). PYEXPAT present (`BR2_PACKAGE_PYTHON3_PYEXPAT=y`).
+- **Item 3 .152 modern home-view test — NEXT (hard deadline 14:00 UTC).** Lock was FREE, .152 reachable. After 14:00: release lock, stay off .152.
+- **Item 1 apps merge — DONE** (below; pointer left in HERMES-STATUS-apps.md).
+- Done/blocked → push, `/compress`, `tools/wait-for-instructions.sh 16`.
+
+## Apps lane (merged from HERMES-STATUS-apps.md — Instruction 16 item 1)
+
+Apps' lane is this agent's now. Live state that matters: .152 (xo1-sys, BEETX XO-1) runs Sugar from a USB chroot via `xo-sugar-chroot` (tree `classic` default / `modern`); host `/etc/passwd` must be mode 644 with `olpc`+`avahi` (instr-11/12 root cause — dbus drops uids absent from host passwd); M2a cold-boot baseline in `reports/baseline-ab-xo1-2026-12-07.md`. Apps' full prior Resume-here (Instr 12 / M2a detail) is preserved in git + `reports/status-archive/`. Pointer left in the apps file.
+
+## History (Instruction 15 and earlier)
+
 
 - **STAND-DOWN + RESUME ANCHOR (2026-12-08).** Owner: moving to a **single-agent series** (to avoid lock contention) — **stand down after the in-flight Instruction 15 process + closing actions. Do NOT start the overnight queue (Q1/Q2/Q3), do NOT do 14.3, no new work.** State: Instr15 build RUNNING on smarty (tmux `xo1-classic`, log `~/Build/Personal/build-logs/xo1-classic.log`, background monitor `proc_45e372cae5cd` notifies on completion; free -g avail 10G, build capped 4G). **On build completion:** run Instr15 checks (USERS_TABLES/KERNEL_PATCH/POST_IMAGE set; kernel patches applied; `target/etc/passwd` has olpc+avahi at 644; check-elf strict PASS and strict FAILS on planted 3DNow; kernel 6.18.66; image sizes + sha256) → write `reports/xo1-classic-rebuild-2026-12-08.md` (checks, sizes vs old, build time, owner dd line — NO flashing) → push status → then STOP.
 - **Instruction 15 IN PROGRESS — owner GO received (2026-12-08 ~09:31 UTC). smarty confirmed fine; capped build launched.**
