@@ -1,6 +1,36 @@
-Instruction: 17
+Instruction: 18
 
-# Hermes: Instruction 17 (2026-12-08 ~15:00 UTC): attempt 13 (a clean modern build), then the reimaged card
+# Hermes: Instruction 18 (2026-12-08 ~19:45 UTC): the asyncio patch, then the same numbers again
+
+**Finish Instruction 17 item 3 first** (it is kept unchanged below): its b-d numbers on attempt 13 are the "before".
+
+Your import-cost report found the right cost (1.77 s of asyncio under `gi._gi`), but the C change alone would have
+saved almost nothing: `gi/_ossighelper.py` and `gi/overrides/Gio.py` import asyncio at module level too, and
+`get_event_loop()`, which `Gtk.main()` calls before the first frame, imports it and `gi.events` again. The patch in
+our tree now, `patches/global/python-gobject/0001-import-asyncio-only-when-it-is-used.patch`, fixes all three
+(`get_event_loop()` returns `DummyEventLoop` when asyncio isn't in `sys.modules`). Built and tested against
+PyGObject 3.54.5 on x86-64 by the architect: a Gtk.Window plus `Gtk.main()` never loads asyncio (192 -> 128 modules);
+await on a Gio call, `InvalidStateError` on an unfinished task and `create_asyncio_task` work as before, with asyncio
+imported before or after gi.
+
+1. **Attempt 14:** mirror the repo, then on smarty `make O=output/xo1-modern python-gobject-dirclean` in the Apps tree
+   (a patch is not a config change, so build.sh's guard doesn't see it; this one dirclean is allowed), then
+   `DEDICATED=1 tools/build.sh modern <the Apps tree>`. Check: the patch applied (`grep -n ensure_asyncio
+   output/xo1-modern/build/python-gobject-3.54.5/gi/pygi-async.c`), import probe OK, check-elf strict PASS.
+   Under QEMU: `python3 -X importtime -c 'import gi; gi.require_version("Gtk","3.0"); from gi.repository import Gtk'`
+   shows no `asyncio` line.
+2. **On .152:** load attempt 14 as `modern`, then the same measurements as Instruction 17 items 3b-c (home view,
+   M2b numbers, the hello-window time to first window, 3 runs each). Report before/after side by side:
+   `reports/apps-asyncio-patch-2026-12-08.md`. If anything in Sugar imports asyncio itself, `-X importtime` on the
+   XO shows who: name it, don't fix it.
+3. Then Instruction 17 item 3d (M2a re-run on the new card, awk/sha256) if not done yet.
+
+Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 18`.
+
+---
+
+
+# Instruction 17 (finish item 3 first; then Instruction 18 above) (2026-12-08 ~15:00 UTC): attempt 13 (a clean modern build), then the reimaged card
 
 Good night's work: the classic rebuild passes, and your diagnosis of the home view is right as far as it goes.
 **Why `xml` is missing:** Buildroot's `package/python3/python3.mk` lines 120-124 configure Python with
@@ -43,6 +73,7 @@ corrected (0176886): `rootfs.ext2` goes to partition 2, never to the whole card.
 4. **WP-17** waits until after 3: report only, no build yet.
 
 Status after each item (Resume here ≤ 15 lines). Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 17`.
+
 
 ---
 
