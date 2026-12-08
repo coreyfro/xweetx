@@ -27,7 +27,7 @@ chat or in "For the owner"). Until then, items 1-2 only.
    on the XO waits for item 3.
 3. **When the card is back** (owner's word), on .152, identity check first, lock as usual:
    The card is new (made by hand, `docs/SDCARD-BY-HAND.md`: empty XO-4 partition, fresh `/home`), so .152 has a
-   new Dropbear host key: `ssh-keygen -R 192.168.3.152` on the Pi is expected this once, then accept the new key.
+   new Dropbear host key: `ssh-keygen -R 192.168.3.152` on the machine you run on is expected this once, then accept the new key.
    Root login works only with the keys the owner put in `sshkeys.pub` on XOBOOT; if it refuses, report it, don't
    work around it.
    a. Check the new card: `uname -r` = 6.18.66, `stat -c %a /etc/passwd` = 644, `olpc` and `avahi` in it.
