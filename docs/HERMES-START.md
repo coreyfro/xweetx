@@ -101,7 +101,7 @@ drivers, power; builds on the Pi 5. Rule 10 (the XO lock) applies to both: `tool
 the usual way (SSH pipe, identity check, chmod 755, sha256 on both ends). Don't remove the apps agent's USB drive
 or anything under `/mnt/xosugar`.
 
-## 5. Briefing to paste into a NEW Hermes (systems) chat (rewritten 2026-12-07 ~14:00 UTC)
+## 5. Briefing to paste into a NEW Hermes (systems) chat (rewritten 2026-12-08 ~10:00 UTC)
 
 Paste everything inside the block. It assumes nothing from earlier chats.
 
@@ -132,17 +132,17 @@ HOW WE TALK (rule 11): the repo is the mailbox.
 - Status: reports/HERMES-STATUS.md, committed and pushed after EVERY step, with a "## Resume here" block of at most
   15 lines at the top (rule 13). When done or blocked: tools/wait-for-instructions.sh N (N = the last one finished).
 
-FIRST: RECOVER (the last chat worked on Instruction 8 for hours but pushed nothing after 03:40 UTC)
-1. git pull. Read docs/HERMES-NEXT.md (Instruction 8), then WORKPACKAGES "Rules of engagement" (rules 12 and 13).
-   Your status file is stale (it still says Instruction 7).
+FIRST: RECOVER (the last chat stopped or filled its context)
+1. git pull. Read your Resume-here block, then docs/HERMES-NEXT.md (the current instruction plus any "Overnight
+   queue"), then WORKPACKAGES "Rules of engagement" (rules 12 and 13).
 2. Find where the last chat stopped, read-only: `git status` and `git stash list` in the checkout (commit any
-   unpushed status or report edits that are yours); `tmux ls`; `tail -50` of the newest instr8-* log (did the
-   telepathy-salut rebuild finish? did it show "Applying 0002-salut-don-t-make-criticals-fatal.patch"?);
-   `ls -l --time-style=+%H:%M output/xo1/images/`; on .152 (ssh, read-only): `xo-lock show`, `xo-sugar-chroot status`,
-   `sha256sum /usr/sbin/xo-sugar-chroot`.
-3. Write the "## Resume here" block from what you found (Instruction 8, which steps are done with evidence, the
-   next step), move Instruction 7's evidence into reports/status-archive/systems-2026-12-07.md, push.
-4. Continue Instruction 8 from the first step not proven done. Don't redo a finished build: check it instead.
+   unpushed status or report edits that are yours); on smarty `tmux ls` and `tail -50` of your newest build log
+   (output/xo1-classic and the queue's output dirs); on .152 (ssh, read-only): `xo-lock show`,
+   `xo-sugar-chroot status`, `sha256sum /usr/sbin/xo-sugar-chroot`. If you hold the lock and nothing of yours is
+   running: release it.
+3. Write the "## Resume here" block from what you found (the instruction, which steps are done with evidence, the
+   next step), move older evidence into reports/status-archive/systems-<date>.md, push.
+4. Continue from the first step not proven done. Don't redo a finished build: check it instead.
 
 RULES THAT BITE
 - Never write an XO's internal storage (NAND/eMMC); no firmware, flash or security commands.
