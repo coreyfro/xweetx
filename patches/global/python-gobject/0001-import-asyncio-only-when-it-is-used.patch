@@ -1,0 +1,176 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Tue, 8 Dec 2026 19:40:00 +0000
+Subject: [PATCH] Import asyncio only when it is used
+
+Every "import gi" imported asyncio, which pulls in concurrent.futures,
+logging and traceback: 1.77 s on the OLPC XO-1's 433 MHz Geode LX,
+about a third of a GTK 3 program's time to its first window. Three
+places did it, and none needs to unless asyncio is actually in use:
+
+- gi/pygi-async.c imported it at module init to cache two attributes
+  used only by gi.Async. Import it on first use instead (the GIL is
+  held there, so a NULL check is enough).
+- gi/_ossighelper.py imported it at module level, and get_event_loop(),
+  which Gtk.main(), GLib.MainLoop.run() and Gio.Application.run() call
+  before entering the main loop, imported it and gi.events. If asyncio
+  is not in sys.modules, no asyncio loop can be running and no
+  GLibEventLoopPolicy can be installed, so the answer is always
+  DummyEventLoop: return it without importing anything.
+- gi/overrides/Gio.py imported it at module level for
+  Application.create_asyncio_task() only.
+
+Tested (x86-64, Python 3.13, GTK 3.24.41): a Gtk.Window plus Gtk.main()
+no longer loads asyncio at all (192 -> 128 modules); await on a Gio
+async call, InvalidStateError on an unfinished task and
+create_asyncio_task behave as before, with asyncio imported before or
+after gi.
+
+Upstream-Status: Pending
+---
+--- a/gi/_ossighelper.py
++++ b/gi/_ossighelper.py
+@@ -17,7 +17,7 @@
+ import os
+ import socket
+ import signal
+-import asyncio
++import sys
+ import threading
+ from contextlib import closing, contextmanager
+ 
+@@ -256,6 +256,14 @@
+     """Return the correct GLibEventLoop or a dummy that just registers the
+     signal wakeup mechanism.
+     """
++    # Without asyncio imported nothing can be running an asyncio loop or have
++    # installed gi.events' policy, so the answer is the dummy. Importing asyncio
++    # here would cost ~1.8 s before the first frame on a 433 MHz Geode (XO-1).
++    if "asyncio" not in sys.modules:
++        return DummyEventLoop
++
++    import asyncio
++
+     from . import events
+ 
+     # Try to use the running loop. If there is none, get the policy and
+--- a/gi/overrides/Gio.py
++++ b/gi/overrides/Gio.py
+@@ -15,7 +15,6 @@
+ # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301
+ # USA
+ 
+-import asyncio
+ import warnings
+ 
+ from contextlib import suppress
+@@ -147,6 +146,8 @@
+         it is not done already.
+         """
+         # First create the task (in case it raises an exception)
++        import asyncio  # here, not at module level: costly on slow CPUs
++
+         task = asyncio.create_task(coro)
+ 
+         self.hold()
+--- a/gi/pygi-async.c
++++ b/gi/pygi-async.c
+@@ -32,6 +32,34 @@
+ 
+ static PyObject *asyncio_InvalidStateError;
+ static PyObject *asyncio_get_running_loop;
++
++/* Import asyncio on first use instead of at module init: asyncio pulls in
++ * concurrent.futures, logging and traceback, which costs ~1.8 s on a 433 MHz
++ * Geode, and a program that never creates a gi.Async never needs it.
++ * Called with the GIL held, so the NULL check is enough. */
++static int
++ensure_asyncio (void)
++{
++    PyObject *asyncio;
++
++    if (asyncio_get_running_loop != NULL) return 0;
++
++    asyncio = PyImport_ImportModule ("asyncio");
++    if (asyncio == NULL) return -1;
++
++    asyncio_InvalidStateError =
++        PyObject_GetAttrString (asyncio, "InvalidStateError");
++    if (asyncio_InvalidStateError != NULL)
++        asyncio_get_running_loop =
++            PyObject_GetAttrString (asyncio, "_get_running_loop");
++    Py_DECREF (asyncio);
++
++    if (asyncio_get_running_loop == NULL) {
++        Py_CLEAR (asyncio_InvalidStateError);
++        return -1;
++    }
++    return 0;
++}
+ #if defined(PYPY_VERSION)
+ static PyObject *contextvars_copy_context;
+ #endif
+@@ -84,6 +112,7 @@
+ async_result (PyGIAsync *self)
+ {
+     if (!self->result && !self->exception) {
++        if (ensure_asyncio () < 0) return NULL;
+         PyErr_SetString (asyncio_InvalidStateError,
+                          "Async task is still running!");
+         return NULL;
+@@ -107,6 +136,7 @@
+     PyObject *res;
+ 
+     if (!self->result && !self->exception) {
++        if (ensure_asyncio () < 0) return NULL;
+         PyErr_SetString (asyncio_InvalidStateError,
+                          "Async task is still running!");
+         return NULL;
+@@ -263,6 +293,7 @@
+         self->cancellable = PyObject_CallObject (cancellable_info, NULL);
+     }
+ 
++    if (ensure_asyncio () < 0) goto out;
+     self->loop = PyObject_CallObject (asyncio_get_running_loop, NULL);
+     if (!self->loop) goto out;
+ 
+@@ -572,7 +603,6 @@
+ int
+ pygi_async_register_types (PyObject *module)
+ {
+-    PyObject *asyncio = NULL;
+ #ifdef PYPY_VERSION
+     PyObject *contextvars = NULL;
+ #endif
+@@ -602,18 +632,6 @@
+         return -1;
+     }
+ 
+-    asyncio = PyImport_ImportModule ("asyncio");
+-    if (asyncio == NULL) {
+-        goto fail;
+-    }
+-    asyncio_InvalidStateError =
+-        PyObject_GetAttrString (asyncio, "InvalidStateError");
+-    if (asyncio_InvalidStateError == NULL) goto fail;
+-
+-    asyncio_get_running_loop =
+-        PyObject_GetAttrString (asyncio, "_get_running_loop");
+-    if (asyncio_get_running_loop == NULL) goto fail;
+-
+ #if defined(PYPY_VERSION)
+     contextvars = PyImport_ImportModule ("contextvars");
+     if (contextvars == NULL) {
+@@ -629,10 +647,10 @@
+     /* Only initialized when really needed! */
+     cancellable_info = NULL;
+ 
+-    Py_CLEAR (asyncio);
+     return 0;
+ 
++#if defined(PYPY_VERSION)
+ fail:
+-    Py_CLEAR (asyncio);
+     return -1;
++#endif
+ }
