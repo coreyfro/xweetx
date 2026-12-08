@@ -31,12 +31,14 @@ it isn't needed for the XO-1.
 
 ## Resume here
 
-**Instruction 16 — one agent, both lanes. 2026-12-08 ~12:55 UTC.** smarty is dedicated (owner moved inference to luthic — do NOT restart/dig gufo). Builds: `DEDICATED=1 tools/build.sh`.
+**Instruction 16 — one agent, both lanes. 2026-12-08 14:20 UTC.** smarty dedicated (inference → luthic; don't touch gufo). Builds: `DEDICATED=1 tools/build.sh`. **.152 off-limits after 14:00 UTC — lock released, 0 procs, classic tree idle-mounted.**
 - **Item 2 classic — DONE.** `FRESH=1 DEDICATED=1 build.sh classic` → `output/xo1-classic`; all Instr-15 checks PASS; report + "For the owner" above. (A transient metacity-legacy 404 was fixed by pre-staging the tarball in `~/Build/dl`.)
 - **Item 3 modern attempt 12 — DONE.** `DEDICATED=1 build.sh modern` (Apps buildroot) → `output/xo1-modern`; check-elf PASS; `rootfs.tar` sha256 `3ed04962c1c8…411092b`. Fixed a `sugar-modern.fragment` comment that false-tripped build.sh's verifier (06056d8). PYEXPAT present (`BR2_PACKAGE_PYTHON3_PYEXPAT=y`).
 - **Item 3 .152 modern home-view test — FAILED (Sugar never came up).** Loaded attempt 12 + started on :0; only avahi/dbus-launch/dbus-daemon ran, no sugar-session/metacity. **Root cause: the buildroot python3.14 is missing the `xml` stdlib package** — `ModuleNotFoundError: No module named 'xml'` when `jarabe.main`/dbus import it; confirmed absent in `output/xo1-modern/target/usr/lib/python3.14/` (190 stdlib entries, no `xml`; python2.7 *has* it). The PYEXPAT `select BR2_PACKAGE_PYTHON3_PYEXPAT` (=y) did **not** pull in `xml`. **Needs owner investigation + a rebuild** — not fixable by a recipe `select` alone. Cleaned up before 14:00: modern stopped, 0 procs, lock released.
 - **Item 1 apps merge — DONE** (below; pointer left in HERMES-STATUS-apps.md).
-- Done/blocked → push, `/compress`, `tools/wait-for-instructions.sh 16`.
+- **Item 4 M2b — BLOCKED** (home view never came up). **Item 6 awk/sha256 — BLOCKED** (needed .152 before 14:00 UTC). **Item 8 xo-sugar-chroot install — SKIP** (no pre-14:00 lock window; the reimaged card gets it from the image).
+- **Items 5 (import cost) + 7 (WP-17 i586 build) — not started; held for owner.** Item 7's .152 i586 bench half is past the 14:00 cutoff, and its build is a custom i586 tree outside build.sh's classic/modern flavours. Item 5's LD_DEBUG/import measurement runs against the modern tree item 3 showed is broken. Neither is safe to start half-finished at the cutoff.
+- → push, `/compress`, `tools/wait-for-instructions.sh 16`.
 
 ## Apps lane (merged from HERMES-STATUS-apps.md — Instruction 16 item 1)
 
