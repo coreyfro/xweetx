@@ -2,6 +2,17 @@
 
 ## Resume here
 
+- **Instruction 13 step 1 DONE + M2A STAND-DOWN (2026-12-08 ~00:15 UTC).**
+  **600 answer: `image: 644; cause: pre-existing on this card (older image) — not the current image, not my bisect.`**
+  Evidence: `rootfs.tar` (2026-12-06 21:28) ships `./etc/passwd`+`./etc/group` at 644, shadow at 600 (correct);
+  my instr-11 bisect only used `cp`/`>>` on `/etc/passwd` — both verified to preserve the destination's mode
+  (test: cp from a 600 src onto a 644 dst stays 644), so the bisect cannot have set 600. The card predates the
+  644 image; a fresh flash yields 644.
+  **M2a: stood down per owner (Option 1)** — apps' M2a is the real one (runs 1+2 pushed consistent, run 3 was
+  apps' at hand-off; card was under apps' lock with MC5+avahi+salut up). I did not touch the lock or the card.
+  **Side finding (feeds Instruction 14.2):** `configs/xo1_defconfig:40` sets `BR2_ROOTFS_USERS_TABLES` but the
+  built `output/xo1/.config` has it `""` — the Pi's classic build does not follow the defconfig; full drift
+  report in progress.
 - **Instruction 12 DONE (2026-12-07 ~21:12 UTC). SALUT IS CONNECTED — IM path works end to end.**
   Report: `reports/instr12-salut-connected-2026-12-07.md`; evidence `reports/mc-salut-connected-2026-12-07.log`
   (last avahi error line 441 @21:00:40 pre-fix; `on_connection_ready: connection is ready` line 523 @21:04:45);
