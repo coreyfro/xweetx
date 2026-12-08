@@ -42,7 +42,9 @@ done | grep -q x && bad=1
 [ "$bad" = 0 ] || { echo "fragment lines were dropped by olddefconfig: fix the fragment or its dependencies" >&2; exit 4; }
 
 # Same config as the last build of this output directory, or FRESH=1 (see the header). BR2_JLEVEL may differ.
-if [ -d "$O/build" ]; then
+# FRESH=1 wipes $O, but `make xo1_defconfig` recompiles kconfig into $O/build regardless, so the bare
+# directory check cannot tell a fresh tree from a previous build — skip the guard entirely on FRESH.
+if [ "${FRESH:-0}" != 1 ] && [ -d "$O/build" ]; then
   [ -f "$O/.config.built" ] || { echo "$O was built without a recorded config: rerun with FRESH=1" >&2; exit 5; }
   if ! diff <(grep -v '^BR2_JLEVEL=' "$O/.config.built") <(grep -v '^BR2_JLEVEL=' "$O/.config") >&2; then
     echo "the config changed since $O was built (diff above): rerun with FRESH=1" >&2; exit 5
