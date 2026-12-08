@@ -41,12 +41,14 @@ grep -E '^(BR2_|# BR2_)' "$frag" | while IFS= read -r line; do
 done | grep -q x && bad=1
 [ "$bad" = 0 ] || { echo "fragment lines were dropped by olddefconfig: fix the fragment or its dependencies" >&2; exit 4; }
 
-# Same config as the last build of this output directory, or FRESH=1 (see the header). BR2_JLEVEL may differ.
+# Same config as the last build of this output directory, or FRESH=1 (see the header). BR2_JLEVEL may differ, and so
+# may BR2_EXTERNAL_*_VERSION, which `make xo1_defconfig` rewrites from the external tree's git state at every commit.
 # FRESH=1 wipes $O, but `make xo1_defconfig` recompiles kconfig into $O/build regardless, so the bare
 # directory check cannot tell a fresh tree from a previous build — skip the guard entirely on FRESH.
 if [ "${FRESH:-0}" != 1 ] && [ -d "$O/build" ]; then
   [ -f "$O/.config.built" ] || { echo "$O was built without a recorded config: rerun with FRESH=1" >&2; exit 5; }
-  if ! diff <(grep -v '^BR2_JLEVEL=' "$O/.config.built") <(grep -v '^BR2_JLEVEL=' "$O/.config") >&2; then
+  ignore='^(BR2_JLEVEL|BR2_EXTERNAL_[A-Z0-9_]*_VERSION)='
+  if ! diff <(grep -Ev "$ignore" "$O/.config.built") <(grep -Ev "$ignore" "$O/.config") >&2; then
     echo "the config changed since $O was built (diff above): rerun with FRESH=1" >&2; exit 5
   fi
 fi

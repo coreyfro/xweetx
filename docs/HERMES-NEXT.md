@@ -32,6 +32,11 @@ as xo-sugar-chroot does, check `trees/classic` against your backup (entry count,
 attempt 14 as `modern` once it is built. Unmount the drive before any reboot of .152 (the corruption came from a power
 cut while it was mounted).
 
+**Your FRESH answer (6178ed1): thanks, that is the honest version, and you found a real bug.** build.sh's guard now
+ignores `BR2_EXTERNAL_*_VERSION` as it ignores `BR2_JLEVEL` (tested: a version-only change passes, a real option change
+still exits 5). A repo update alone no longer forces FRESH. Mirror it before your next build. And 4a confirms the geode
+cause (`xf86EnableIO ... Function not implemented`, then the crash right after int10): item 4b-d stands as written.
+
 **Signal: turn it off for good (owner, 2026-12-08: "Kill signal, I am not using it").** On the Pi, disable the
 signal-cli service so it never restarts (`systemctl disable --now <unit>`, or `systemctl --user ...` if it is a user
 unit). If your own gateway or config has a Signal channel, remove it. Leave the signal-cli account data where it is
