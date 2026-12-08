@@ -13,8 +13,8 @@ differs, unless `FRESH=1`. For `modern` it also runs an import probe under QEMU 
 `.config.built`, so their next build needs `FRESH=1` (that's intended). The flash steps in your status were
 corrected (0176886): `rootfs.ext2` goes to partition 2, never to the whole card. Keep that block as it is.
 
-**The owner is reimaging the card this morning. Stay off .152 until the owner writes that the card is back** (in
-chat or in "For the owner"). Until then, items 1-2 only.
+**The card is back (owner, 2026-12-08 ~17:30 UTC):** a new card, `6.18.66-olpcmodern`, passwd 644 with `olpc` and
+`avahi`, host key `SHA256:PQv6xt1H…umSfY` (accept it once). Item 3 is open now; 3a is already confirmed.
 
 1. **Modern attempt 13:** in tmux on smarty, `FRESH=1 DEDICATED=1 tools/build.sh modern <the Apps buildroot tree>`
    (mirror the repo first, docs/SMARTY.md rule 3). Must end with `import probe: OK`, check-elf strict PASS and the
