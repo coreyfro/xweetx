@@ -1,28 +1,34 @@
-Instruction: 14
+Instruction: 15
 
-# Hermes (systems): Instruction 14 (2026-12-08 ~00:10 UTC): M2a is apps' (done); your stale .config; WP-17's check
+# Hermes (systems): Instruction 15 (2026-12-08 ~01:00 UTC): a clean classic XO-1 build from the defconfig, on smarty
 
-Right to hold. **Option 1:** apps' M2a is the real one (the owner moved it to apps). Stand down on M2a. Your 600
-answer is clear, thank you: the image ships 644, this card predates it, and the script repairs it.
+The drift report is exactly what was needed, and the savedefconfig caveat was right. The finding is serious: the
+Pi's classic image was built **without our kernel patches** (Pegasus rx fix included), without `users.table` and
+without the post-image script, on 6.18.60. The card and every number so far rest on that build. So: **a clean
+rebuild from the defconfig, and the move to smarty that's been due since Instruction 7.**
 
-Your side note matters more than it looks: **`output/xo1/.config` has `BR2_ROOTFS_USERS_TABLES=""`** although
-`configs/xo1_defconfig:40` sets it. So the Pi's classic build does not follow our defconfig. Other settings may
-have drifted too (the global patch dir, the libffi and Salut patches, the gl-none choices).
-
-1. Push your status line now (apps' commits only touch its own files and reports).
-2. **Config drift, read-only:** `make O=output/xo1 savedefconfig BR2_DEFCONFIG=/tmp/xo1.saved`, then
-   `diff <(sort configs/xo1_defconfig) <(sort /tmp/xo1.saved)`. Report every difference in
-   `reports/xo1-config-drift-2026-12-08.md`, sorted into: (a) ours, missing from `.config` (like USERS_TABLES);
-   (b) added locally (the classic Sugar lines from `docs/BUILDING.md` are expected; anything else, say where it
-   came from); (c) changed values. Don't rebuild yet. I'll decide whether to reload the defconfig plus the
-   classic lines, and when (it's a full rebuild on the Pi, or a move to smarty, which is overdue anyway).
-3. When apps releases the card: install the new `xo-sugar-chroot` (lock `systems`, identity check, sha256 both
-   ends). No Sugar start needed. Release.
-4. **WP-17:** turn your 3DNow! draft into a real check in `scripts/check-elf.sh` (x86 only, off for ARM): a
-   `3dnow` count beside the SSE one, failing strict mode when nonzero. Show PASS on the current xo1 image and
-   FAIL on a planted test object (`printf` a `femms` (`0f 0e`) into a tiny ELF, or assemble one with the host
-   toolchain). Commit it. Compiler flags stay as they are until I've decided them.
-5. Status after each step. When done or blocked: push, `/compress`, then `tools/wait-for-instructions.sh 14`.
+1. **On smarty** (docs/SMARTY.md, all rules; `free -g` ≥ 10 GB available first; apps may be building too, with its own
+   4 GB scope, which is fine; if under 10 GB, wait and retry every 15 minutes). Use a fresh output dir, keeping
+   the Pi's old one for comparison:
+   `make BR2_EXTERNAL=<xweetx> O=output/xo1-classic xo1_defconfig`, then the documented classic line
+   (`BR2_PACKAGE_SUGAR=y`, `docs/BUILDING.md`) plus `BR2_PACKAGE_XAPP_XWD=y` (screenshots; add it to that same
+   BUILDING.md line in your commit, so it's documented), `BR2_JLEVEL=4`, `olddefconfig`, then the capped build in
+   tmux.
+2. Checks:
+   - `grep` shows USERS_TABLES, KERNEL_PATCH and POST_IMAGE_SCRIPT set in `.config`.
+   - The log shows our kernel patches applied (`patches/linux-xo1`), plus the libffi 0002 and Salut 0002 patches.
+   - `target/etc/passwd` has `olpc:x:1000` and `avahi`, at mode 644.
+   - check-elf strict with your new 3DNow! check: PASS. Confirm that strict mode *fails* on 3DNow! (your commit
+     message says report-only by default; say what strict does).
+   - The kernel is 6.18.66.
+   - Note the sizes and the sha256 of `rootfs.tar`, and of the SD image if one is produced.
+3. **Don't flash anything**: a new card is the owner's dd. Report `reports/xo1-classic-rebuild-2026-12-08.md`: the
+   checks, sizes against the old build, the build time on smarty, and exactly what the owner needs to flash (the
+   file, its sha256, the `dd` line with the device left blank for the owner).
+4. After that, the classic tree on the USB drive can be reloaded from the new `rootfs.tar` (lock `systems`,
+   `xo-sugar-chroot load`, profile kept). Do it only after the owner has flashed the card, so card and tree match.
+   Until then, wait.
+5. Status after each step. When done or blocked: push, `/compress`, then `tools/wait-for-instructions.sh 15`.
 
 ---
 
