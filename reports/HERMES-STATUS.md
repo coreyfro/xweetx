@@ -1,6 +1,49 @@
 # Hermes status
 
+## Resume here
+
+**Instruction 17 item 3b — BLOCKED on two owner decisions (escalated on Signal, Minions, 2026-12-08 ~21:25 UTC). See "For the owner".**
+- **Attempt 14 build RUNNING**: smarty tmux `modern14` (started 21:05 UTC), `FRESH=1 DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot`, log `~/Build/Apps/build-logs/xo1-modern14.log`; repo mirrored to 435b443 first (rule 3). FRESH was forced: the iopl fragment (435b443) changes the config, so build.sh's drift guard refuses any incremental build. Consequence: attempt 13's rootfs.tar was wiped (decision 2 below).
+- **.152**: identity OK, lock free, chroot unmounted, 0 procs, X not running, no `/etc/X11/xorg.conf.d/` (10-fbdev.conf to be created on the host per Instruction 18 before any X start). Clean; nothing of mine left running.
+- **USB drive /dev/sda (XOSUGAR): journal corrupt** — `JBD2: journal checksum error`, `e2fsck -fn` cannot proceed; all data reads fine `ro,norecovery`; no media errors in dmesg. Trees on it: classic (intact) + modern = attempt 12 (stale, no xml). **Classic tree backed up**: smarty `~/Build/Personal/usb-backup/trees-classic-2026-12-08.tar` sha256 `f4a4495d70971bfec0ca455fa2b183d404a998130cdb19f7bf210e02657eb652` (5244 entries) — the only off-drive copy; no classic rootfs.tar exists anywhere.
+- **Attempt 13 rootfs.tar (`3e10be8a…190`) gone** (FRESH wipe; no copies on smarty or the Pi). The "before" numbers need a rebuild from ba51a73 (ancestor of HEAD; verified: no asyncio patch dir, no IOPL in linux.fragment; plus the current build.sh, sha256-identical to what built attempt 13) or an architect ruling.
+- While waiting: the build runs; no other work is unblocked (.152 needs the drive decision; item 4 waits per the work order).
+
 ## For the owner
+
+**Two decisions needed — escalated on Signal (Minions), 2026-12-08 ~21:25 UTC.**
+
+**1. The USB chroot drive (/dev/sda, label XOSUGAR) has a corrupt journal; it will not mount writable.**
+`dmesg`: `JBD2: journal checksum error` + `EXT4-fs (sda): Could not load journal inode`; `e2fsck -fn`:
+"Journal superblock is corrupt … Cannot proceed". All file data reads fine (`ro,norecovery` works; the classic
+tree listed and tarred cleanly, TAR exit 0) and **dmesg shows no USB/media errors** — this looks like power loss
+with the drive mounted (the ~17:00 UTC card swap), not a dying stick. Options:
+- **A (recommended): `e2fsck -fy /dev/sda`** — repairs/recreates the journal, keeps both trees, ~1 minute.
+  I need your OK: writing to a USB drive needs your confirmation of the device (rule).
+- **B: reformat the drive** (`xo-sugar-chroot prepare /dev/sda --yes-erase-DEV`) — clean slate, but destroys
+  trees/classic (backed up to smarty first — `trees-classic-2026-12-08.tar`, sha256 `f4a4495d…652`), trees/modern
+  (attempt 12, stale anyway), `keep/` and the attempt10/11 tars.
+
+**2. Attempt 13's rootfs.tar — the "before" artifact for the asyncio A/B — was wiped by my FRESH=1 build.**
+Instruction 18 item 1 planned an incremental build (python-gobject-dirclean, no FRESH) so attempt 13 would
+survive to be measured. But 435b443 (the iopl fragment) landed after that text and changes the kernel config, so
+build.sh's drift guard now refuses any non-FRESH build; FRESH=1 was the only way through the guard. (The attempt's
+own kernel is never used on .152 — the chroot runs the card's kernel — so the measurement itself is unaffected.)
+FRESH deletes `output/xo1-modern` wholesale, and attempt 13's `rootfs.tar` (`3e10be8a…190`, check-elf PASS,
+import probe OK, built 16:36 UTC) had no copies anywhere (checked smarty + Pi). Instruction 17 3b's "before"
+numbers (home view, M2b, hello-window, LD_DEBUG) need that tree. Options:
+- **A: rebuild attempt 13** from commit ba51a73 (its exact tree — verified no asyncio patch, no IOPL — plus the
+  current build.sh), after attempt 14 finishes: one more full build (~1–1.5 h), save attempt 14's tar aside,
+  load 13 → measure before → reload 14 → measure after. Complete, honest A/B.
+- **B: rule the existing data the "before"** — `reports/apps-import-cost-2026-12-08.md` has the 1.77 s asyncio
+  cost measured on the XO with the same unpatched python-gobject, and STATUS.md carries the 5.9 s hello-window
+  figure from 2026-12-07; I then measure attempt 14 only. Faster, but the home-view/M2b "before" side stays
+  unmeasured.
+- **C: your alternative.**
+
+Attempt 14 is building now either way (tmux `modern14`, log `~/Build/Apps/build-logs/xo1-modern14.log`).
+
+## History — the card re-image and the flash steps (completed 2026-12-08; kept verbatim per Instruction 17)
 
 **DONE 2026-12-08 ~17:30 UTC (owner): the card is back.** A **new** card, made by hand on smarty
 (`docs/SDCARD-BY-HAND.md`), boots .152: `6.18.66-olpcmodern`, `/etc/passwd` 644 with `olpc` and `avahi`, new
@@ -33,17 +76,6 @@ root has modules for 6.18.66 only. On the Pi, card in the reader:
 
 A whole new card (`olpc-modern-sd.img`) needs an XO-4 build plus `scripts/mk-sdimage.sh`; that isn't built. **On a blank
 card, partition it by hand first: `docs/SDCARD-BY-HAND.md`** (the owner is using a new card, 2026-12-08).
-
-## Resume here
-
-**Instruction 16 — one agent, both lanes. 2026-12-08 14:20 UTC.** smarty dedicated (inference → luthic; don't touch gufo). Builds: `DEDICATED=1 tools/build.sh`. **.152 off-limits after 14:00 UTC — lock released, 0 procs, classic tree idle-mounted.**
-- **Item 2 classic — DONE.** `FRESH=1 DEDICATED=1 build.sh classic` → `output/xo1-classic`; all Instr-15 checks PASS; report + "For the owner" above. (A transient metacity-legacy 404 was fixed by pre-staging the tarball in `~/Build/dl`.)
-- **Item 3 modern attempt 12 — DONE.** `DEDICATED=1 build.sh modern` (Apps buildroot) → `output/xo1-modern`; check-elf PASS; `rootfs.tar` sha256 `3ed04962c1c8…411092b`. Fixed a `sugar-modern.fragment` comment that false-tripped build.sh's verifier (06056d8). PYEXPAT present (`BR2_PACKAGE_PYTHON3_PYEXPAT=y`).
-- **Item 3 .152 modern home-view test — FAILED (Sugar never came up).** Loaded attempt 12 + started on :0; only avahi/dbus-launch/dbus-daemon ran, no sugar-session/metacity. **Root cause: the buildroot python3.14 is missing the `xml` stdlib package** — `ModuleNotFoundError: No module named 'xml'` when `jarabe.main`/dbus import it; confirmed absent in `output/xo1-modern/target/usr/lib/python3.14/` (190 stdlib entries, no `xml`; python2.7 *has* it). The PYEXPAT `select BR2_PACKAGE_PYTHON3_PYEXPAT` (=y) did **not** pull in `xml`. **Needs owner investigation + a rebuild** — not fixable by a recipe `select` alone. Cleaned up before 14:00: modern stopped, 0 procs, lock released.
-- **Item 1 apps merge — DONE** (below; pointer left in HERMES-STATUS-apps.md).
-- **Item 4 M2b — BLOCKED** (home view never came up). **Item 6 awk/sha256 — BLOCKED** (needed .152 before 14:00 UTC). **Item 8 xo-sugar-chroot install — SKIP** (no pre-14:00 lock window; the reimaged card gets it from the image).
-- **Items 5 (import cost) + 7 (WP-17 i586 build) — not started; held for owner.** Item 7's .152 i586 bench half is past the 14:00 cutoff, and its build is a custom i586 tree outside build.sh's classic/modern flavours. Item 5's LD_DEBUG/import measurement runs against the modern tree item 3 showed is broken. Neither is safe to start half-finished at the cutoff.
-- → push, `/compress`, `tools/wait-for-instructions.sh 16`.
 
 ## Apps lane (merged from HERMES-STATUS-apps.md — Instruction 16 item 1)
 
