@@ -53,20 +53,18 @@ Progress: `tail -f ~/xo/build-logs/progress.txt` (ends with `DONE`). The card im
 **With Sugar (the XWEETX session):** the default images are the base OS only while Sugar matures. There are two
 Sugar layers on the same base (`docs/SPEC.md` section 1):
 
-- **Modern** (the focus; Python 3, GTK3 without OpenGL): the package list is `board/common/sugar-modern.fragment`.
-  Today it builds the stack under Sugar (Python 3, GObject introspection, PyGObject with cairo, GTK 3.24); Sugar
-  0.122 itself comes next. Build it in its own output directory:
+- **Modern** (the focus; Python 3, GTK 3 without OpenGL, Sugar 0.122): `board/common/sugar-modern.fragment`.
+- **Classic** (frozen; Sugar 0.96.3, Python 2, GTK 2): `board/common/sugar-classic.fragment`.
+
+  Build either with **`tools/build.sh modern|classic [BUILDROOT_DIR]`** (2026-12-08), never by editing `.config` by
+  hand: a hand-edited `.config` drifted and shipped an image without our kernel patches and the `olpc` user. The
+  script starts from `configs/xo1_defconfig` plus the fragment in `output/xo1-<flavour>`, checks that every fragment
+  line survived `olddefconfig`, builds at `BR2_JLEVEL=4` in a 4 GB memory-capped scope (it refuses to start with
+  under 10 GB available), runs `check-elf.sh` in strict mode and prints the `rootfs.tar` sha256. `FRESH=1` deletes
+  the output directory first.
 
   ```sh
-  cd ~/xo/buildroot && make BR2_EXTERNAL=../xweetx O=output/xo1-modern xo1_defconfig && cat ../xweetx/board/common/sugar-modern.fragment >> output/xo1-modern/.config && make O=output/xo1-modern olddefconfig && make O=output/xo1-modern
-  ```
-
-  It needs about 4 GB of memory per build at `BR2_JLEVEL=4`: on a machine with many cores and little free memory,
-  set `BR2_JLEVEL` in the `.config` (Buildroot ignores it from the environment).
-- **Classic** (frozen; Sugar 0.96.3, Python 2, GTK2): add it to the base build, after the first build:
-
-  ```sh
-  cd ~/xo/buildroot && echo BR2_PACKAGE_SUGAR=y >> output/xo1/.config && make O=output/xo1 olddefconfig && make O=output/xo1
+  cd ~/xo/xweetx && FRESH=1 tools/build.sh modern ../buildroot
   ```
 
 ## 3. Check what you built
