@@ -26,6 +26,11 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **What modern Sugar needs to start (2026-12-08):** on real hardware the 0.122 shell needs libraries our QEMU test
+  never loaded. The agent found Soup 3.0 and Rsvg 2.0 (fixed in 0dfa92e). The architect added the other two as new
+  recipes, GtkSource 3.0 (View Source, Pippy) and Xkl 1.0 (keyboard layouts). A Sugar patch makes View Help (WebKit,
+  impossible without SSE2), View Source and the keyboard module load only when used. The build's import test now
+  loads all 13 GI libraries the shell needs. Next: attempt 15.
 - **Why the X geode driver crashes (2026-12-08, from the source):** our XO-1 kernel had `CONFIG_X86_IOPL_IOPERM`
   off, so user space can't use I/O ports, and the driver reads the CS5536 GPIO (DDC) and VSA registers with
   `in`/`out`. The first one faults, which Xorg reports as "Segmentation fault at address 0x0". Both logged crashes

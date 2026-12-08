@@ -1,0 +1,115 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Tue, 8 Dec 2026 22:30:00 +0000
+Subject: [PATCH] Load View Source, View Help and the keyboard module when used
+
+The shell imported three optional GI libraries at start-up through
+unguarded gi.require_version calls, so a system without any one of them
+could not start Sugar at all:
+
+- WebKit2 4.1, through view/palettes.py -> view/viewhelp.py ->
+  view/viewhelp_webkit2.py. WebKitGTK needs SSE2, which the OLPC XO-1's
+  Geode LX does not have. Import the browser when a help window opens,
+  and don't offer View Help when WebKit2 4.1 is not installed.
+- GtkSource 3.0, through view/palettes.py -> view/viewsource.py. Import
+  it when View Source is chosen.
+- Xkl 1.0, through main.py -> model/keyboard.py. Import it where the
+  layouts are applied; log and carry on if it is missing.
+
+All three still work as before where the libraries are installed, and
+the shell imports less before its first frame.
+
+Upstream-Status: Pending
+---
+diff --git a/src/jarabe/main.py b/src/jarabe/main.py
+--- a/src/jarabe/main.py
++++ b/src/jarabe/main.py
+@@ -72,7 +72,6 @@
+ from jarabe.model import notifications
+ from jarabe.model import filetransfer
+ from jarabe.view import launcher
+-from jarabe.model import keyboard
+ from jarabe.desktop import homewindow
+ from jarabe.model.sound import sound
+ from jarabe import intro
+@@ -358,7 +357,12 @@
+ 
+     GLib.idle_add(setup_cursortracker_cb)
+     sound.restore()
+-    keyboard.setup()
++    try:
++        from jarabe.model import keyboard
++    except (ImportError, ValueError):
++        logging.exception('Keyboard layouts not applied: Xkl 1.0 unavailable')
++    else:
++        keyboard.setup()
+     brightness.get_instance()
+ 
+     sys.path.append(config.ext_path)
+diff --git a/src/jarabe/view/palettes.py b/src/jarabe/view/palettes.py
+--- a/src/jarabe/view/palettes.py
++++ b/src/jarabe/view/palettes.py
+@@ -35,7 +35,6 @@
+ from sugar3.activity.i18n import pgettext
+ 
+ from jarabe.model import shell
+-from jarabe.view.viewsource import setup_view_source
+ from jarabe.view.viewhelp import setup_view_help
+ from jarabe.view.viewhelp import should_show_view_help
+ from jarabe.journal import misc
+@@ -144,6 +143,7 @@
+         self.emit('done')
+ 
+     def __view_source__cb(self, menu_item):
++        from jarabe.view.viewsource import setup_view_source
+         setup_view_source(self._home_activity)
+         shell_model = shell.get_model()
+         if self._home_activity is not shell_model.get_active_activity():
+diff --git a/src/jarabe/view/viewhelp.py b/src/jarabe/view/viewhelp.py
+--- a/src/jarabe/view/viewhelp.py
++++ b/src/jarabe/view/viewhelp.py
+@@ -20,6 +20,8 @@
+ import os
+ import json
+ 
++import gi
++
+ from gi.repository import Gtk
+ from gi.repository import GObject
+ from gi.repository import Gdk
+@@ -33,7 +35,6 @@
+ from sugar3.graphics.radiotoolbutton import RadioToolButton
+ from sugar3.bundle.activitybundle import get_bundle_instance
+ from jarabe.model import shell
+-from jarabe.view.viewhelp_webkit2 import Browser
+ 
+ 
+ _logger = logging.getLogger('ViewHelp')
+@@ -115,7 +116,19 @@
+     return settings.get_string('social-help-server')
+ 
+ 
++def _webkit2_available():
++    # View Help renders with WebKit2 4.1, loaded only when a help window opens (XWEETX:
++    # WebKitGTK needs SSE2, which the XO-1 lacks, so the image may not have it).
++    try:
++        gi.require_version('WebKit2', '4.1')
++    except ValueError:
++        return False
++    return True
++
++
+ def should_show_view_help(activity):
++    if not _webkit2_available():
++        return False
+     url, title = get_help_url_and_title(activity)
+     return bool(get_social_help_server()) or url is not None
+ 
+@@ -179,6 +192,7 @@
+         self._toolbar.connect('stop-clicked', self.__stop_clicked_cb)
+         self._toolbar.connect('mode-changed', self.__mode_changed_cb)
+ 
++        from jarabe.view.viewhelp_webkit2 import Browser
+         self._browser = Browser(self._toolbar)
+ 
+         scrolled_window = Gtk.ScrolledWindow()

@@ -57,12 +57,19 @@ cp "$O/.config" "$O/.config.built"
 systemd-run --user --scope -p MemoryMax=$memmax -p MemorySwapMax=0 nice -n 19 make O="$O"
 
 CHECK_ELF_STRICT=1 XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
-# Modern: the Python modules jarabe needs must import on a CPU without SSE (QEMU user mode, pentium2). Catches a
-# stdlib module left out by a config option (attempt 12) before the tree goes near an XO.
+# Modern: the Python modules and GI libraries jarabe needs must load on a CPU without SSE (QEMU user mode,
+# pentium2). Catches a stdlib module left out by a config option (attempt 12) or a missing typelib (the first
+# real-hardware boot, 2026-12-08) before the tree goes near an XO.
 if [ "$flavour" = modern ]; then
   "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
-import xml.parsers.expat, dbus, sugar3, jarabe, gi
-gi.require_version("TelepathyGLib", "0.12"); from gi.repository import TelepathyGLib
+import importlib, xml.parsers.expat, dbus, sugar3, jarabe, gi
+# Every GI library the shell and the toolkit require (gi.require_version in sugar 0.122 and
+# sugar-toolkit-gtk3 0.122), loaded for real. Not WebKit2 (no SSE2 on the XO-1; our sugar3 patch
+# makes View Help optional) or Atspi (tests only).
+for ns, v in [("TelepathyGLib", "0.12"), ("Gtk", "3.0"), ("Gdk", "3.0"), ("GdkX11", "3.0"), ("GdkPixbuf", "2.0"),
+              ("Gst", "1.0"), ("Wnck", "3.0"), ("SugarExt", "1.0"), ("SugarGestures", "1.0"), ("Soup", "3.0"),
+              ("Rsvg", "2.0"), ("GtkSource", "3.0"), ("Xkl", "1.0")]:
+    gi.require_version(ns, v); importlib.import_module("gi.repository." + ns)
 print("import probe: OK")' || { echo "import probe FAILED" >&2; exit 6; }
 fi
 for f in rootfs.tar rootfs.ext2; do [ -f "$O/images/$f" ] && echo "$f: $(sha256sum "$O/images/$f")"; done
