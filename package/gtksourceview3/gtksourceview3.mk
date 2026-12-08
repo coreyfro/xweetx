@@ -15,6 +15,14 @@ GTKSOURCEVIEW3_DEPENDENCIES = host-pkgconf libglib2 libgtk3 libxml2 $(TARGET_NLS
 GTKSOURCEVIEW3_CONF_OPTS = --disable-glade-catalog --disable-gtk-doc --disable-vala \
 	--disable-installed-tests --disable-Werror
 
+# GCC 14 made -Wincompatible-pointer-types an error by default. gtksourceview
+# 3.24.11 (2017, EOL) has one latent instance: gtksourceview.c assigns a
+# GtkTextBuffer* to a GtkSourceBuffer* field after a GTK_SOURCE_IS_BUFFER
+# check (a harmless subclass type-pun). Downgrade that one diagnostic class to
+# a warning for this package only, instead of carrying a source patch.
+# (Instruction 20 item 2: two tries at the recipe before escalating.)
+GTKSOURCEVIEW3_CONF_ENV += CFLAGS="$(TARGET_CFLAGS) -Wno-error=incompatible-pointer-types"
+
 ifeq ($(BR2_PACKAGE_GOBJECT_INTROSPECTION),y)
 GTKSOURCEVIEW3_CONF_OPTS += --enable-introspection=yes
 GTKSOURCEVIEW3_DEPENDENCIES += gobject-introspection
