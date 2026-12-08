@@ -1,4 +1,4 @@
-Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc system-bus fix VERIFIED, Salut connected + stable ~20 min, all three procs up. M2a OUR SIDE: runs 1+2 DONE + pushed (3-proc gate OK each, consistent); run 3 MEASURING (bootid 21d6f464, gate avahi=514/mc5=546/salut=548, fires ~00:04 UTC). STOCK SIDE BLOCKED: §3 needs 3 stock cold-boot runs = physical card removal from .152 (owner-only). Updated: 2026-12-07 23:53 UTC.
+Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc system-bus fix VERIFIED, Salut connected + stable ~20 min, all three procs up. M2a OUR SIDE: 3/3 cold-boot runs DONE + pushed (gates OK, tight spread mem 68920-69992 kB); report reports/baseline-ab-xo1-2026-12-07.md WRITTEN (INTERIM: ours full n=3 medians, stock = 2026-11-09 recon placeholder; memory A/B WITHDRAWN per BASELINE §2 -- ours passes the absolute SPEC <=100 MB target, but no vs-stock claim until stock is re-measured). STOCK SIDE BLOCKED: §3 needs 3 stock cold-boot runs = physical card removal from .152 (owner-only, away). Updated: 2026-12-08 00:08 UTC.
 
 ## Resume here (owner messages win)
 - Owner assigned systems' Instruction 12: verify the olpc system-bus fix + C.2 + M2a on the CLASSIC
@@ -17,19 +17,19 @@ Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc sy
   the dbus uid cache cleared ~21:04 — ReloadConfig alone did NOT flush it. Self-resolved, no reboot.
   M2a watch-item: confirm every cold boot re-establishes the connection (check host /etc/passwd
   persistence across reboot + whether Sugar autostarts at boot).
-- M2a IN PROGRESS (owner: "then M2a with all three processes required"). OUR SIDE: RUN 1 DONE +
-  pushed d5fee6b (gate mc5=1004/avahi=971/salut=1006; mem_used 69992 kB). RUN 2 DONE + pushed
-  a691e63 (fresh bootid 050eab3c; gate avahi=512/mc5=544/salut=546; mem_used 68920 kB) -- consistent
-  with run 1. RUN 3 MEASURING: cold boot 23:50 (bootid 21d6f464), mount+start 23:51, gate
-  avahi=514/mc5=546/salut=548, bg job proc_e3fceddc1c7a measures ~00:04 to ours-3/. COLD-BOOT
-  MECHANICS: SSH 'reboot' (firmware auto-boots card, ~48 s); USB NOT in fstab -> 'mount' each boot;
-  Sugar no autostart -> 'start' each boot; lock survives + renews (240 min); 'start' re-copies olpc
-  passwd each boot (idempotent). avahi = ONE proc (--no-drop-root; no avahi user on card) vs
-  BASELINE's "two avahi-daemon" -- all three SERVICES up; flagging count, not failing. STOCK SIDE
+- M2a OUR SIDE DONE (owner: "then M2a with all three processes required"). 3/3 cold-boot runs +
+  pushed: run1 d5fee6b (mc5=1004/avahi=971/salut=1006, mem 69992), run2 a691e63 (bootid 050eab3c,
+  avahi=512/mc5=544/salut=546, mem 68920), run3 (bootid 21d6f464, avahi=514/mc5=546/salut=548,
+  mem 68924) -- tight spread, reproducible. REPORT WRITTEN: reports/baseline-ab-xo1-2026-12-07.md
+  (INTERIM: ours full n=3 medians; stock = 2026-11-09 recon placeholder; memory A/B WITHDRAWN per
+  BASELINE §2 -- ours passes the absolute SPEC <=100 MB target, no vs-stock claim until stock is
+  re-measured). COLD-BOOT MECHANICS: SSH 'reboot' (firmware auto-boots card, ~48 s); USB NOT in
+  fstab -> 'mount' each boot; Sugar no autostart -> 'start' each boot; lock survives + renews;
+  'start' re-copies olpc passwd each boot (idempotent). avahi = ONE proc (--no-drop-root; no avahi
+  user) vs BASELINE's "two avahi-daemon" -- all three SERVICES up; flagged for ruling. STOCK SIDE
   BLOCKED: §3 wants 3 stock cold-boot runs ("no card, normal power-on") = physical card removal from
-  .152 (owner-only, away). Report will use the 2026-11-09 stock-11.3 recon (123072 kB idle; awk 8.84/
-  py_loop 10.80/md5 2.77/sha1 6.95/sha256 12.80/dd 576) with that flagged. Comparison: scratch/
-  m2a-compare.py. THEN report baseline-ab-xo1-2026-12-07.md, then D (geode) + E, Instruction 6 4-5.
+  .152 (owner-only, away). Comparison tool: tools/m2a-compare.py. XO lock RELEASED for systems.
+  THEN Instruction 10 (modern pyexpat rebuild attempt-12 -> home view -> import cost).
 - Apps Instruction 10 (modern tree: pyexpat rebuild attempt-12 per architect 2aa7a2c, home-view shot,
   import-cost desk work) is SEPARATE and NOT STARTED — owner's focus is Instr 12. signal-cli still
   DOWN (owner must re-register from their phone). Rule 6 respected. Cleanup-for-owner: section below.
