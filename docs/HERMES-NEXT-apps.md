@@ -36,6 +36,21 @@ fails.
 4. Status after each step (Resume here ≤15 lines). When done or blocked: push, `/compress`, then
    `MAILBOX=apps tools/wait-for-instructions.sh 10`.
 
+## Overnight queue (2026-12-08; the owner is asleep and reimages the card in the morning)
+
+When Instruction 10 is done, don't wait for me: go down this list, pushing status after each item. If an item
+blocks, write why and move on. Rules as always. **.152 goes offline for the reimage in the morning: release the
+lock and don't touch it after 14:00 UTC.** Systems also needs the card tonight (its queue), so keep lock turns short.
+
+- **Q1:** if the home view came up, record M2b's first numbers on .152: the home view's memory after 2 idle
+  minutes, against classic's 37 MB, then three launches of one activity both trees have (Write or Calculate,
+  whichever exists) with the time to its first window. Use `tools/spike/` style marks or the shell's log.
+  Report `reports/apps-m2b-first-2026-12-08.md`.
+- **Q2:** the import-cost patch from step 3a, if it helped: rebuild with it (attempt 13), and rerun Q1's launch
+  timing.
+- **Q3, desk only:** a ranked list of the next five import or startup costs (from `-X importtime` on jarabe and
+  on an activity), each with the lever and an estimated gain. Report in the same import-cost file.
+
 ---
 
 Older instructions (referred to by number above): [`docs/history/mailbox-apps.md`](history/mailbox-apps.md).
