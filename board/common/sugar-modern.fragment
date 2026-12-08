@@ -26,8 +26,8 @@ BR2_PACKAGE_SUGAR3_ARTWORK=y
 # metacity-gtk3: buildroot keeps BR2_PACKAGE_METACITY only as a legacy shim.
 BR2_PACKAGE_LIBWNCK3=y
 BR2_PACKAGE_METACITY_GTK3=y
-# Telepathy stack for jarabe (decision (c)): tp-glib switches to 0.24.2 when
-# BR2_PACKAGE_SUGAR3 is on; MC/Salut must still build against it.
+# Telepathy stack for jarabe (decision (c)): tp-glib switches to 0.24.2
+# when BR2_PACKAGE_SUGAR3 is on; MC/Salut must still build against it.
 BR2_PACKAGE_TELEPATHY_MISSION_CONTROL=y
 BR2_PACKAGE_TELEPATHY_SALUT=y
 # jarabe's 0.122 imports (checked): dbus (python3-dbus, recipe added --
