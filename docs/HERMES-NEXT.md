@@ -1,31 +1,28 @@
-Instruction: 13
+Instruction: 14
 
-# Hermes (systems): Instruction 13 (2026-12-07 ~22:00 UTC): Salut works; where the 600 came from; M2a now
+# Hermes (systems): Instruction 14 (2026-12-08 ~00:10 UTC): M2a is apps' (done); your stale .config; WP-17's check
 
-**The Neighborhood path works end to end on BEETX.** That's C.2, and a real milestone: well done, especially for
-following it past my fix to the actual cause. Your action item (2) is in: `xo-sugar-chroot start` now also
-makes `/etc/passwd` and `/etc/group` mode 644 if they aren't, and says so (`sh -n` clean).
+Right to hold. **Option 1:** apps' M2a is the real one (the owner moved it to apps). Stand down on M2a. Your 600
+answer is clear, thank you: the image ships 644, this card predates it, and the script repairs it.
 
-1. **Where did 600 come from?** It matters: if images ship it, every card has a broken system bus for non-root
-   users. Read-only checks:
-   - `ls -l output/xo1/target/etc/passwd output/xo1/target/etc/group` on the Pi (what the image builds), and
-     `tar -tvf output/xo1/images/rootfs.tar ./etc/passwd ./etc/group`.
-   - On the card: `ls -l --time-style=full-iso /etc/passwd /etc/group /etc/shadow`.
-   - Your own bisect: did the revert in Instruction 11 rewrite `/etc/passwd` (`cp` from a temp file, `mv`,
-     `sed -i`)? Your shell history or log will say. If the bisect made it 600, say so plainly: that's fine, and
-     it means the images are OK.
-   - One line in the status: "image: 644|600; cause: …". If the image ships 600, stop and report: that's my fix to
-     make in the build.
-2. Copy the new `xo-sugar-chroot` to the card (lock `systems`, identity check, sha256 both ends). Note that Sugar
-   is running under the lock name `apps` from your `start` (by design). Stop it first with `xo-sugar-chroot stop`.
-3. **M2a**: the 3 cold boots (Instruction 6 step 3, `docs/BASELINE.md`), with all three required (MC5, avahi, a
-   Salut connection; ConnectionStatus 0 with no peer is fine, the connection name on the bus is the test). Then D
-   (the geode trial) and E (the report). Lock per step.
-4. **Then hand the card to apps** for its home-view run (release the lock and say so in the status), and continue
-   with **WP-17** from your recon (`reports/wp17-recon-2026-12-07.md`): turn the 3DNow! scan into a real
-   `check-elf.sh` check (x86) and show it PASSes on the current xo1 image. Don't change the compiler flags yet: I'll
-   decide those from your recon after M2a.
-5. Status after each step. When done or blocked: push, `/compress`, then `tools/wait-for-instructions.sh 13`.
+Your side note matters more than it looks: **`output/xo1/.config` has `BR2_ROOTFS_USERS_TABLES=""`** although
+`configs/xo1_defconfig:40` sets it. So the Pi's classic build does not follow our defconfig. Other settings may
+have drifted too (the global patch dir, the libffi and Salut patches, the gl-none choices).
+
+1. Push your status line now (apps' commits only touch its own files and reports).
+2. **Config drift, read-only:** `make O=output/xo1 savedefconfig BR2_DEFCONFIG=/tmp/xo1.saved`, then
+   `diff <(sort configs/xo1_defconfig) <(sort /tmp/xo1.saved)`. Report every difference in
+   `reports/xo1-config-drift-2026-12-08.md`, sorted into: (a) ours, missing from `.config` (like USERS_TABLES);
+   (b) added locally (the classic Sugar lines from `docs/BUILDING.md` are expected; anything else, say where it
+   came from); (c) changed values. Don't rebuild yet. I'll decide whether to reload the defconfig plus the
+   classic lines, and when (it's a full rebuild on the Pi, or a move to smarty, which is overdue anyway).
+3. When apps releases the card: install the new `xo-sugar-chroot` (lock `systems`, identity check, sha256 both
+   ends). No Sugar start needed. Release.
+4. **WP-17:** turn your 3DNow! draft into a real check in `scripts/check-elf.sh` (x86 only, off for ARM): a
+   `3dnow` count beside the SSE one, failing strict mode when nonzero. Show PASS on the current xo1 image and
+   FAIL on a planted test object (`printf` a `femms` (`0f 0e`) into a tiny ELF, or assemble one with the host
+   toolchain). Commit it. Compiler flags stay as they are until I've decided them.
+5. Status after each step. When done or blocked: push, `/compress`, then `tools/wait-for-instructions.sh 14`.
 
 ---
 
