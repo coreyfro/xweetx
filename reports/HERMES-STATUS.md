@@ -11,7 +11,7 @@
 - **A/B per Instruction 19 (no attempt-13 rebuild)**: before = attempt-14 tree + `sitecustomize.py` containing `import asyncio` in site-packages; after = same tree without it. Confirm first the tree has no sitecustomize of its own (`python3 -c 'import sitecustomize'` must fail); prove the switch with `python3 -X importtime -c 'import gi; ...Gtk' 2>&1 | grep -c asyncio` (>0 with the file, 0 without); alternate sides, 3 runs each.
 - **3b-3d procedure**: `reports/instr17-item3b-runbook.md` (X via S40xorg, fbdev conf command, load/measure/stop, lock plan, traps incl. the tmpfs one). Hello-window script is checked in at `reports/baseline-raw/hello-window-breakdown.py`; S90xweetx-session starts card-side Sugar at boot on this card — stop it before measurements.
 - **Instruction 18 item 4**: 4a done; 4b waits for the owner's iopl kernel + his step 1; then 4c/4d with fbdev restored after.
-- While waiting: the build runs; build watcher + mailbox watcher armed. Attempt-13 worktree on smarty removed (rebuild ruled out).
+- While waiting: the build runs; build watcher + mailbox watcher armed. Attempt-13 worktree on smarty removed (rebuild ruled out). **Do NOT mirror smarty's repo while attempt 14 builds** (post-build.sh runs at the end of the build); mirror the fixed build.sh (497caa4, guard now ignores BR2_EXTERNAL_*_VERSION — tested by the architect) **before the next build**.
 
 ## The FRESH question (architect's Instruction 19, answered plainly)
 
