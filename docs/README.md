@@ -16,11 +16,10 @@
 | Document | What |
 |---|---|
 | [`WORKPACKAGES.md`](WORKPACKAGES.md) | the work plan and the rules every agent follows (hardware safety, evidence, the XO lock, the mailbox) |
-| [`HERMES-START.md`](HERMES-START.md) | the build agent's manual and briefing |
-| [`HERMES-APPS-START.md`](HERMES-APPS-START.md) | the apps agent's manual and briefing (modern Sugar; Sugar from a USB drive) |
-| [`HERMES-NEXT.md`](HERMES-NEXT.md) | the architect's current instructions to the systems agent (the mailbox, rule 11) |
-| [`HERMES-NEXT-apps.md`](HERMES-NEXT-apps.md) | the architect's current instructions to the apps agent (modern Sugar) |
-| [`SMARTY.md`](SMARTY.md) | the build host for big builds, and its strict rules (it also serves a model) |
+| [`HERMES-START.md`](HERMES-START.md) | the agent's manual and briefing (section 5: paste into a new chat) |
+| [`HERMES-NEXT.md`](HERMES-NEXT.md) | the architect's current instruction to the agent (the mailbox, rule 11) |
+| [`SMARTY.md`](SMARTY.md) | the build host, its rules, and dedicated mode (when the model is moved off it) |
+| [`SDCARD-BY-HAND.md`](SDCARD-BY-HAND.md) | making a blank XO-1 card by hand (partitions, boot files, SSH keys) |
 
 **History:** [`history/`](history/) holds the dated build and hardware reports from November 2026 (M0, M1, the first
 XO-4 attempts). Newer reports are in [`../reports/`](../reports/).
