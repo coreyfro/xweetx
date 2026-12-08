@@ -2,13 +2,14 @@
 
 ## Resume here
 
-**Instruction 19 active (rebase c5706c0 read). 4a DONE. Attempt 14 building. 3b-3d gated on the owner's drive decision. 2026-12-08 ~21:45 UTC.**
-- **Attempt 14 build RUNNING**: smarty tmux `modern14` (started 21:05 UTC, FRESH=1 DEDICATED=1), log `~/Build/Apps/build-logs/xo1-modern14.log`. When it finishes: item 1's checks, then **save rootfs.tar to `~/Build/Apps/artifacts/attempt14/` — outside `output/`, so no later FRESH can wipe it.**
+**Instruction 19 (both updates read): drive REPAIRED by the owner and verified by me; Signal killed; 4a done; attempt 14 building. Next: load attempt 14 when the build finishes, then 3b-3d. 2026-12-08 ~22:15 UTC.**
+- **Attempt 14 build RUNNING**: smarty tmux `modern14` (started 21:05 UTC, FRESH=1 DEDICATED=1), log `~/Build/Apps/build-logs/xo1-modern14.log`. When it finishes: item 1's checks, then **save rootfs.tar to `~/Build/Apps/artifacts/attempt14/` — outside `output/`, so no later FRESH can wipe it.** Then load it as `modern` on .152 (drive is repaired and verified — see next bullet).
+- **USB drive /dev/sda (XOSUGAR): owner ran `e2fsck -fy` himself (~21:40 UTC); my verification (all quoted in the commit for this round)**: `dumpe2fs -h` shows `has_journal` (journal inode 8, 128 M) ✓; second `e2fsck -fn` clean, exit 0, 10803 files ✓; mounted `-o noatime` on /mnt/xosugar-drive as xo-sugar-chroot does: trees/classic = **5244/5244 backup entries present**, the only extras being 8 runtime `tmp/.ICE-unix` sockets (tar cannot archive sockets), and **3/3 sha256 spot-checks match the smarty backup** (libglib-2.0.so.0.8600.5, python2.7/_abcoll.pyc, libgtk-x11-2.0.so.0.2400.33). trees/modern (stale attempt 12) and the attempt10/11 tars are there; `keep/` is empty (noted, was not part of the backup). **Drive is unmounted again** — remount only for the attempt-14 load; unmount before any reboot.
+- **Signal: killed for good per the owner.** `systemctl --user disable --now signal-cli.service` done; quoted: `is-enabled` = disabled, `is-active` = inactive, 0 processes. Account data left in place; no Signal channel in the gateway config (only the unrelated `signal_interrupt_grace_timeout` setting). `reports/HERMES-STATUS.md` is the only escalation channel now.
 - **4a done**: the boot geode crash log is quoted in `reports/geode-iopl-2026-12-08.md` — line 85 `xf86EnableIO: failed to enable I/O ports access (Function not implemented)` (ENOSYS), segfault at 0x0 immediately after the int10 message, no dmesg trap line. Trap learned: **/var/log on .152 is a symlink to tmpfs — logs are RAM-only; copy any log off the card before a reboot.**
-- **.152**: identity OK, lock released, chroot unmounted, 0 procs, X dead, no `/etc/X11/xorg.conf.d/` yet (fbdev conf comes after the drive fix + attempt-14 load, per the order). My backup leftover (`/var/log/tar-err.log`) removed.
-- **USB drive decision is the owner's** (Instruction 19): wait for his explicit OK, then e2fsck in one command (identity + `blkid` label check first), quote the output, mount as xo-sugar-chroot does, verify trees/classic against the smarty backup (entry count + spot sha256s), load attempt 14 as modern. If he picks B (reformat), do B. Classic backup: smarty `~/Build/Personal/usb-backup/trees-classic-2026-12-08.tar` sha256 `f4a4495d…652` (5244 entries).
+- **.152**: identity OK, lock free, chroot unmounted, 0 processes, X dead, no `/etc/X11/xorg.conf.d/` yet (fbdev conf comes after the attempt-14 load, per the order). My backup leftover (`/var/log/tar-err.log`) removed.
 - **A/B per Instruction 19 (no attempt-13 rebuild)**: before = attempt-14 tree + `sitecustomize.py` containing `import asyncio` in site-packages; after = same tree without it. Confirm first the tree has no sitecustomize of its own (`python3 -c 'import sitecustomize'` must fail); prove the switch with `python3 -X importtime -c 'import gi; ...Gtk' 2>&1 | grep -c asyncio` (>0 with the file, 0 without); alternate sides, 3 runs each.
-- **3b-3d procedure**: `reports/instr17-item3b-runbook.md` (X via S40xorg, fbdev conf command, load/measure/stop, lock plan, traps). Runbook corrections this round: hello-window script is checked in at `reports/baseline-raw/hello-window-breakdown.py` (drive copies gone with the attempt-12 load); S90xweetx-session starts card-side Sugar at boot on this card — stop it before measurements.
+- **3b-3d procedure**: `reports/instr17-item3b-runbook.md` (X via S40xorg, fbdev conf command, load/measure/stop, lock plan, traps incl. the tmpfs one). Hello-window script is checked in at `reports/baseline-raw/hello-window-breakdown.py`; S90xweetx-session starts card-side Sugar at boot on this card — stop it before measurements.
 - **Instruction 18 item 4**: 4a done; 4b waits for the owner's iopl kernel + his step 1; then 4c/4d with fbdev restored after.
 - While waiting: the build runs; build watcher + mailbox watcher armed. Attempt-13 worktree on smarty removed (rebuild ruled out).
 
@@ -21,13 +22,9 @@
 
 ## For the owner
 
-**1. The USB chroot drive (/dev/sda, label XOSUGAR) — your call, per Instruction 19.** Journal corrupt (`JBD2: journal checksum error`; `e2fsck -fn`: "Journal superblock is corrupt … Cannot proceed"); all data reads fine `ro,norecovery`, no USB/media errors in dmesg — looks like power loss with the drive mounted, not a dying stick.
-- **A (recommended): `e2fsck -fy /dev/sda`** — repairs/recreates the journal, keeps both trees, ~1 minute. I need your explicit OK naming the device (rule: writing a USB drive needs your confirmation). Then: quote the e2fsck output, verify trees/classic against the smarty backup, load attempt 14 as modern.
-- **B: reformat** (`xo-sugar-chroot prepare /dev/sda --yes-erase-DEV`) — clean slate; destroys trees/classic (backed up: smarty `~/Build/Personal/usb-backup/trees-classic-2026-12-08.tar`, sha256 `f4a4495d…652`), trees/modern (stale attempt 12), `keep/`, attempt10/11 tars.
+**1. iopl trial kernel (Instruction 18 item 4b) waits on you:** build it (owner step 1) + your OK before any `xo-kernel try` on .152. 4a is done — the geode crash log confirms `xf86EnableIO: failed to enable I/O ports access (Function not implemented)` (`reports/geode-iopl-2026-12-08.md`), so the trial kernel is the next lever for geode.
 
-**2. Signal channel still down** (account not registered; re-registration needs your phone). Per Instruction 19 the service stays stopped; re-registration is on your list. This status file remains the escalation channel meanwhile.
-
-**3. iopl trial kernel (Instruction 18 item 4b)** waits on you: build it (owner step 1) + your OK before any `xo-kernel try` on .152.
+Resolved this round (no action needed): the USB drive (you ran `e2fsck -fy`; I verified journal + trees, all quoted above) and Signal (killed for good; `reports/HERMES-STATUS.md` is the only escalation channel).
 
 ## History — the card re-image and the flash steps (completed 2026-12-08; kept verbatim per Instruction 17)
 
