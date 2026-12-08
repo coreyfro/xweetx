@@ -2,6 +2,13 @@
 
 ## Resume here
 
+- **Instruction 15 HOLD — smarty post-crash forensics (2026-12-08 09:20 UTC). Verdict: my build did NOT cause the downtime; the downtime cause is unexplained, so I am NOT restarting the build — owner decides.**
+  **My Instruction 15 build never ran.** smarty: `~/Build/Personal/buildroot/output/` does not exist, `build-logs/` is empty, no `xo1-classic` anywhere, and no make/gcc/buildroot process is running. smarty was unreachable (ARP incomplete, "No route to host") when I last checked, so per the rules I stopped and reported instead of starting it. (Apps' lane separately has its own `xo1-modern` build, last log Dec 7 08:18 — apps' work, not mine.)
+  **What the previous boot (`journalctl -b -1`) shows:** NO OOM kills, NO thermal events, NO amdgpu/GPU errors — the only "amdgpu" lines are routine `screen-control.sh` backlight updates. The sole recurring failure is **`llama-portfolio.service` crash-looping with restart counter 57,781**: `llama-server: error while loading shared libraries: libomp.so`, and its `--model` path points into `models-deactivated/` (exit 127). That is a **pre-existing smarty inference-service misconfiguration, unrelated to any build** — I did not touch it.
+  **The downtime:** previous boot ended abruptly **Mon 2026-12-07 18:53:36 PST**; current boot began **Tue 2026-12-08 01:00:09 PST** — a ~6 h gap with no shutdown/reboot message, i.e. smarty lost power / was off, not a hang under build load. **Why it was off for 6 h is not determinable from the journal → cause unclear → holding.**
+  **smarty now:** up; `gufo` (the real model server) running healthy (96% CPU, 26% mem); `free -g` = **15 GB available** (≥10 gate passes); the broken llama-portfolio.service is still auto-restart-looping. No build running.
+  **Decision:** the build clearly wasn't the cause and free -g passes, but the downtime cause is unexplained and this is the owner's inference box — so I am not restarting unilaterally. **Awaiting owner go-ahead** (or a word on why smarty was off). On go I run: rsync mirror → fresh `output/xo1-classic` → `xo1_defconfig` + `BR2_PACKAGE_SUGAR=y` + `BR2_PACKAGE_XAPP_XWD=y` + `BR2_JLEVEL=4` → `olddefconfig` → capped tmux build (`MemoryMax=4G`, `BR2_DL_DIR=~/Build/dl`).
+  **14.3 still queued** (apps holds the card lock; script `3fc12c12…` ready with the chmod-644 fix).
 - **Instruction 13 step 1 DONE + M2A STAND-DOWN (2026-12-08 ~00:15 UTC).**
   **600 answer: `image: 644; cause: pre-existing on this card (older image) — not the current image, not my bisect.`**
   Evidence: `rootfs.tar` (2026-12-06 21:28) ships `./etc/passwd`+`./etc/group` at 644, shadow at 600 (correct);
