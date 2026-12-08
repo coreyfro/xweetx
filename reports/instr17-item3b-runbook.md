@@ -78,6 +78,9 @@ awk/sha256 attribution (Instruction 16 item 6) runs in the same session.
 
 ## Known traps
 
+- **/var/log on .152 is a symlink to ../tmp (tmpfs)** — Xorg logs (and every log)
+  are RAM-only and die with a reboot. Copy `/var/log/Xorg.0.0.log` off the card
+  (SSH pipe) before any reboot, or the evidence is gone.
 - `pgrep` does not exist on the card: use `ps w | grep …`.
 - The drive mounts read-only with `norecovery` until repaired; never write to it before the repair.
 - Attempt 12's tree is still on the drive (stale, no xml) — `load` empties only its own tree.
