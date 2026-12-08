@@ -48,7 +48,7 @@ card's `boot` folder if this card should also start an XO-4 later.)
     sudo mount ${P}4 /mnt && sudo mkdir /mnt/olpc && sudo chown 1000:1000 /mnt/olpc && sudo umount /mnt
 
 **5b. SSH keys.** Without them nobody can log in over the network (`etc/init.d/S49sshkeys`: root has no password).
-Put the public keys allowed to log in as root (the Pi's, for Hermes, and your own) in `sshkeys.pub` at the **top**
+Put the public keys allowed to log in as root (**agent's**, the Pi 5 Hermes runs on: without it the agent can't reach the XO; add smarty's or yours to log in from there) in `sshkeys.pub` at the **top**
 of XOBOOT, not in its `boot` folder: `sudo mount ${P}1 /mnt && cat <keys>.pub | sudo tee /mnt/sshkeys.pub && sudo umount /mnt`
 (or copy `sshkeys.pub` from the old card's XOBOOT).
 
