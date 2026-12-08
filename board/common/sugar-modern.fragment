@@ -46,7 +46,7 @@ BR2_PACKAGE_PYTHON3_DBUS=y
 #              demands the exact version -- tested on the card: Soup-2.4 typelib
 #              answers require_version 2.4 but not 2.5 or 3.0. Reported.)
 # libsoup3 (buildroot 3.6.6) carries the Soup-3.0 typelib because
-# BR2_PACKAGE_GOBJECT_INTROSPECTION=y. The Rsvg typelib comes from our
+# GOBJECT_INTROSPECTION is enabled in the config. The Rsvg typelib comes from our
 # librsvg-legacy recipe (introspection enabled for SUGAR3 builds); gtksourceview
 # and Xkl 1.0 (jarabe/model/keyboard.py, main.py:75, no buildroot package at
 # all) await the architect. WebKit2 4.1 is lazy (viewhelp_webkit2, webactivity)
