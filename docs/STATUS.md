@@ -28,6 +28,11 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 ## Done while you were away
 - **The XO-1 runs the clean classic build (2026-12-08):** a new card made by hand on smarty (`docs/SDCARD-BY-HAND.md`)
   boots .152 with kernel 6.18.66, `olpc`/`avahi` in a 644 `/etc/passwd`, SSH by key. The old card is the fallback.
+  `tools/xo-image-check.sh` on it: **33/33 PASS** (classic Sugar imports, the libffi closure, olpc on the system bus,
+  clean dmesg; `reports/xo1-image-check-2026-12-08.md`). Modern attempt 13 builds clean and passes the import probe.
+- **Why modern Sugar starts slowly (2026-12-08, desk work):** PyGObject's C module imports all of asyncio at load time
+  (~1.8 s on the Geode) only to cache two names used by async GIO calls; a lazy-import patch is drafted. The Gtk
+  import itself (~2.2 s) is the other big cost. `reports/apps-import-cost-2026-12-08.md`.
 - **Clean classic XO-1 build from the checked-in config (2026-12-08, Hermes on smarty):** `tools/build.sh classic`,
   kernel 6.18.66 with the Pegasus fix, `olpc`/`avahi` in `/etc/passwd` at 644, check-elf strict PASS. Flash steps
   (partition 2 + the kernel on XOBOOT) are in `reports/HERMES-STATUS.md`. smarty now builds in dedicated mode
