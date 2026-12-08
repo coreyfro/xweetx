@@ -38,9 +38,26 @@ Build completed **2026-12-08 03:43 PST (11:43 UTC)**, FRESH `-j12` dedicated (24
 
 The classic build's root filesystem is **`rootfs.ext2`** (`rootfs.ext4` is a symlink to it):
 
-```
-sudo dd if=rootfs.ext2 of=/dev/<DEVICE> bs=4M conv=fsync status=progress
-```
+~~`sudo dd if=rootfs.ext2 of=/dev/<DEVICE> …`~~ **Wrong target (architect): this would overwrite the whole card.**
+
+**How to flash it: onto partition 2 of the card, NOT the whole card** (architect, 2026-12-08 13:50 UTC).
+`rootfs.ext2` is a filesystem image, not a card image: a dd onto `/dev/<DEVICE>` would overwrite the partition
+table, the boot partition (kernels, `olpc.fth`), the XO-4 root and `/home`. The kernel must change too: the new
+root has modules for 6.18.66 only. On the Pi, card in the reader:
+
+1. Fetch and check: `rsync -S smarty:Build/Personal/buildroot/output/xo1-classic/images/{rootfs.ext2,bzImage} ~/Build/Personal/sdimage/`
+   then `cd ~/Build/Personal/sdimage && sha256sum rootfs.ext2 bzImage` must give `82238b64…e3a9` and `d364ad5a…54eb`.
+2. Find the card: `lsblk -o NAME,SIZE,LABEL,PARTUUID`: the device whose partitions are `4f4c5043-01` (XOBOOT) to
+   `-04`. Partition 2 (`4f4c5043-02`, label xo1-root) is the target. Unmount any of its partitions the desktop mounted.
+3. Size check: `stat -c %s rootfs.ext2` must be ≤ `sudo blockdev --getsize64 /dev/<DEVICE>2` (both 1536 MiB
+   if the card was made since 2026-11-12). If partition 2 is smaller, stop: don't dd.
+4. Root: `sudo dd if=rootfs.ext2 of=/dev/<DEVICE>2 bs=4M conv=fsync status=progress`, then
+   `sudo e2fsck -f /dev/<DEVICE>2`.
+5. Kernel: `sudo mount /dev/<DEVICE>1 /mnt && sudo cp /mnt/bzimage.xo1 /mnt/kprev.xo1 && for f in bzimage.xo1 bzalt.xo1 k618.xo1; do sudo cp bzImage /mnt/$f; done && sha256sum /mnt/bzimage.xo1 && sudo umount /mnt`
+   (`kprev.xo1` keeps the old kernel; the XO-4 files and `olpc.fth` stay as they are.)
+
+A whole new card (`olpc-modern-sd.img`) needs an XO-4 build plus `scripts/mk-sdimage.sh`; that isn't built, and
+it isn't needed for the XO-1.
 
 **⚠️ Owner — confirm the target/artifact before dd.** This build does **not** produce two sibling
 images, and I did not want to guess and have you brick a card:

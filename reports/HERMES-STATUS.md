@@ -5,10 +5,29 @@
 **Classic rebuild DONE — all Instruction 15 checks PASS.** Full detail: `reports/xo1-classic-rebuild-2026-12-08.md`.
 - **XO-1 rootfs to flash:** smarty `~/Build/Personal/buildroot/output/xo1-classic/images/rootfs.ext2`
   - sha256 `82238b648fecabc75603eee17d3a2235070cd6a881e6d89f07d3c3ffbec2e3a9` (181 MB on disk)
-  - `sudo dd if=rootfs.ext2 of=/dev/<DEVICE> bs=4M conv=fsync status=progress`
+  - **Not to the whole card**: see "How to flash it" below.
 - **⚠️ Confirm the artifact before dd.** The card is a *combined dual-XO image* (`genimage-sd.cfg`: boot + xo1-root + xo4-root + home), assembled by `scripts/mk-sdimage.sh` from xo1 **and** xo4. This build is xo1-only and there is **no xo4 tree** on smarty, so **no combined `olpc-modern-sd.img` was produced** — a full-card reimage needs an xo4 build + `mk-sdimage.sh` first. `rootfs.ext2` alone is correct only for the card's xo1-root partition.
 - **No `rootfs.tar`** (classic defconfig leaves `BR2_TARGET_ROOTFS_TAR` off); only the `xo-sugar-chroot` USB-tree reload needs it.
 - Checks: kernel **6.18.66** + ADM8513 Pegasus patch in source ✓ · `olpc`+`avahi` in image `/etc/passwd` mode **644** ✓ · check-elf strict **PASS** (467 ELF) ✓.
+
+**How to flash it: onto partition 2 of the card, NOT the whole card** (architect, 2026-12-08 13:50 UTC).
+`rootfs.ext2` is a filesystem image, not a card image: a dd onto `/dev/<DEVICE>` would overwrite the partition
+table, the boot partition (kernels, `olpc.fth`), the XO-4 root and `/home`. The kernel must change too: the new
+root has modules for 6.18.66 only. On the Pi, card in the reader:
+
+1. Fetch and check: `rsync -S smarty:Build/Personal/buildroot/output/xo1-classic/images/{rootfs.ext2,bzImage} ~/Build/Personal/sdimage/`
+   then `cd ~/Build/Personal/sdimage && sha256sum rootfs.ext2 bzImage` must give `82238b64…e3a9` and `d364ad5a…54eb`.
+2. Find the card: `lsblk -o NAME,SIZE,LABEL,PARTUUID`: the device whose partitions are `4f4c5043-01` (XOBOOT) to
+   `-04`. Partition 2 (`4f4c5043-02`, label xo1-root) is the target. Unmount any of its partitions the desktop mounted.
+3. Size check: `stat -c %s rootfs.ext2` must be ≤ `sudo blockdev --getsize64 /dev/<DEVICE>2` (both 1536 MiB
+   if the card was made since 2026-11-12). If partition 2 is smaller, stop: don't dd.
+4. Root: `sudo dd if=rootfs.ext2 of=/dev/<DEVICE>2 bs=4M conv=fsync status=progress`, then
+   `sudo e2fsck -f /dev/<DEVICE>2`.
+5. Kernel: `sudo mount /dev/<DEVICE>1 /mnt && sudo cp /mnt/bzimage.xo1 /mnt/kprev.xo1 && for f in bzimage.xo1 bzalt.xo1 k618.xo1; do sudo cp bzImage /mnt/$f; done && sha256sum /mnt/bzimage.xo1 && sudo umount /mnt`
+   (`kprev.xo1` keeps the old kernel; the XO-4 files and `olpc.fth` stay as they are.)
+
+A whole new card (`olpc-modern-sd.img`) needs an XO-4 build plus `scripts/mk-sdimage.sh`; that isn't built, and
+it isn't needed for the XO-1.
 
 ## Resume here
 
