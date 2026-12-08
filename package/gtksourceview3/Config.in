@@ -1,0 +1,12 @@
+config BR2_PACKAGE_GTKSOURCEVIEW3
+	bool "gtksourceview3"
+	depends on BR2_PACKAGE_LIBGTK3
+	select BR2_PACKAGE_LIBGLIB2
+	select BR2_PACKAGE_LIBXML2
+	help
+	  GtkSourceView 3.24, the last GTK 3 series: the GtkSource-3.0 typelib. Sugar 0.122's View
+	  Source (jarabe/view/viewsource.py) and activities such as Pippy require exactly version
+	  3.0; Buildroot's gtksourceview package is the GtkSource-5.0 API (GTK 4), and GI refuses a
+	  different major version. Installs beside it without conflicts (-3.0 names).
+
+	  https://gitlab.gnome.org/GNOME/gtksourceview
