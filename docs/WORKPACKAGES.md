@@ -30,31 +30,25 @@
 9. **SSH keys for the XOs go in `\sshkeys.pub`** on the card's boot partition (`/boot/sshkeys.pub` on a running XO).
    `S49sshkeys` rebuilds root's `authorized_keys` from that file at every boot, so a key added only to
    `authorized_keys` is gone after the next reboot.
-10. **Two agents, one XO-1: take the lock** (2026-12-06). The **systems** agent (kernels, boot, drivers, Wi-Fi, power;
-   builds in `~/Build/Personal/`) and the **apps** agent (Sugar and activities, builds in `~/Build/Apps/`; both run on the Pi 5,
-   building at the same time in separate folders; run from a USB drive with
-   `xo-sugar-chroot`) share the XO-1. Before anything that reboots it, changes its kernels or measures it:
-   `xo-lock take <systems|apps> <reason> --ttl <minutes>`; `xo-lock release <name>` when done. `kernel-ab.sh` and
-   `xo-kernel try/use` honour it, and so does `xo-sugar-chroot start`. If the other agent holds it, wait or ask the
-   owner; `--force` only on the owner's say-so. Record `xo-lock bootid` before a measurement and compare after: a
-   different id means the XO rebooted in between, so discard the result. Never reboot the XO by hand without the lock.
-   **Lanes (2026-12-06; two Hermes sessions on the Pi 5, each with its own model on a Strix Halo):** *systems* = BEETX: the base, kernels, boot,
-   drivers (`geode`), one build for every XO (WP-17), the XO-4 (M3), the fleet, and M2a/A-B measurements on the
-   main XO-1. *apps* = XWEETX: the **modern Sugar track** (WP-18, M2b) first, then keeping classic Sugar building,
-   activities, the Rust pilot (WP-16). **Today both agents share xo1-sys** (.152; owner 2026-12-07): the
-   other XO-1s are locked and OLPC's unlock firmware is behind a password. Each agent has its own tree on .152's one USB
-   drive (`XO_SUGAR_TREE`: `classic`, the default, or `modern`) and takes turns with `xo-lock`; headline measurements are
-   systems'. .118 (stock 8.2, `xo1-82`) and .65 (stock 13.2.11, `xo1-132`) are stock references, testing only. When
-   an unlock comes through, apps gets its own XO-1 (`docs/BASELINE.md`).
-   Git: each agent commits only its own reports and the files its work package owns, and runs `git pull --rebase`
-   before every push. Shared files (defconfigs, kernel fragments, the rootfs overlay, other agents' reports) go
-   through the architect.
+10. **One agent, one XO-1: the lock stays as a guard** (2026-12-06; one agent since 2026-12-08). Hermes runs on
+   **agent** (the Pi 5) and builds on smarty (`docs/SMARTY.md`). Its work has two lanes: *systems* = BEETX (the base,
+   kernels, boot, drivers, one build for every XO (WP-17), the XO-4 (M3), M2a and the A/B measurements) and *apps* =
+   XWEETX (the modern Sugar track (WP-18, M2b) first, classic Sugar kept building, activities, the Rust pilot
+   (WP-16)). Before anything that reboots the XO-1, changes its kernels or measures it: `xo-lock take systems
+   <reason> --ttl <minutes>`; `xo-lock release systems` when done. `kernel-ab.sh` and `xo-kernel try/use` honour it;
+   `xo-sugar-chroot start` takes it as `apps` by design. A lock you didn't take: ask the owner; `--force` only on the
+   owner's say-so. Record `xo-lock bootid` before a measurement and compare after: a different id means the XO
+   rebooted in between, so discard the result. Never reboot the XO by hand without the lock. xo1-sys (.152) is the
+   XO-1 that boots our card; Sugar runs from its USB drive (`XO_SUGAR_TREE`: `classic`, the default, or `modern`).
+   .118 (stock 8.2, `xo1-82`) and .65 (stock 13.2.11, `xo1-132`) are stock references, testing only, until the owner
+   unlocks them (`docs/BASELINE.md`). Git: `git pull --rebase` before every push; shared files (defconfigs, kernel
+   fragments, the rootfs overlay) change through the architect.
 11. **The repo is the mailbox between the architect and the agent** (2026-12-06), so work continues while the owner is
-   away. Architect -> agent: `docs/HERMES-NEXT.md` (systems) or `docs/HERMES-NEXT-apps.md` (apps), whose first line is
+   away. Architect -> agent: `docs/HERMES-NEXT.md`, whose first line is
    `Instruction: N`; a higher N supersedes everything before it in that mailbox. Agent -> architect:
-   `reports/HERMES-STATUS.md` (systems) or `reports/HERMES-STATUS-apps.md` (apps) (instruction number, state
+   `reports/HERMES-STATUS.md` (instruction number, state
    `working | blocked | done | idle`, what was done with evidence links, open questions), committed and pushed after
-   **every** step, not just at the end. When done or blocked, the agent runs `tools/wait-for-instructions.sh N` (apps: `MAILBOX=apps tools/wait-for-instructions.sh N`)
+   **every** step, not just at the end. When done or blocked, the agent runs `tools/wait-for-instructions.sh N`
    (N = the instruction it last finished): it blocks until a newer instruction is on GitHub. The architect checks
    the status file on a schedule and answers with the next instruction. Questions for the owner go under
    "Questions for the owner" in the status file; carry on with whatever doesn't depend on the answer. Never act on
