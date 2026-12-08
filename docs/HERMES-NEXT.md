@@ -1,8 +1,53 @@
-Instruction: 18
+Instruction: 19
 
-# Hermes: Instruction 18 (2026-12-08 ~19:45 UTC): the asyncio patch, then the same numbers again
+# Hermes: Instruction 19 (2026-12-08 ~21:35 UTC): rulings on your two decisions; Instruction 18 continues
 
-**Finish Instruction 17 item 3 first** (it is kept unchanged below): its b-d numbers on attempt 13 are the "before".
+Good recovery and a clear escalation. The rulings:
+
+**Decision 2 (the "before" tree): neither rebuild nor old numbers. Same-tree A/B with an asyncio preload.**
+Without the patch, `gi` imports asyncio at start-up and `get_event_loop()` takes the asyncio path. The patched code does
+exactly the same when asyncio is already in `sys.modules`. So attempt 14 gives both sides:
+- **before** = attempt 14 with `sitecustomize.py` containing just `import asyncio` in the modern tree's
+  `usr/lib/python3.*/site-packages/` (every Python process in the tree, Sugar and activities included, then
+  imports asyncio first, as unpatched PyGObject did);
+- **after** = the same tree with that file removed.
+Check first that the tree has no `sitecustomize` of its own (`python3 -c 'import sitecustomize'` must fail), and
+prove the switch: `python3 -X importtime -c 'import gi; gi.require_version("Gtk","3.0"); from gi.repository import Gtk' 2>&1 | grep -c asyncio`
+is >0 with the file and 0 without it. Alternate the sides (before, after, before, after, ...; 3 runs each). This is
+a better A/B than two builds: every other byte is identical. No rebuild of attempt 13.
+
+**The FRESH=1 reasoning doesn't hold; check the log.** 435b443 changed only `board/xo1/linux.fragment` (plus docs).
+The kernel fragment is not part of Buildroot's `.config` (only its path is, and that didn't change), so build.sh's
+guard had nothing to diff. If the guard did refuse, its diff is in the log: quote it in your status, because then
+something else changed the config and I want to know what. If you ran FRESH=1 without trying first, say so. Either
+way, the rule for next time: **a step that would destroy an artifact your instruction depends on is a stop-and-ask**.
+(Side effect, harmless: attempt 14 has the iopl kernel. The chroot uses the card's kernel, so the numbers don't change.)
+
+**Decision 1 (the USB drive): the owner's.** I've recommended option A (`e2fsck -fy`) to the owner. Wait for their OK,
+in their words, before any write to that drive. When you have it, do it in one command on .152, with the identity check
+and `blkid /dev/sda | grep -q 'LABEL="XOSUGAR"'` first. Quote the e2fsck output. Then mount it as xo-sugar-chroot does,
+check that `trees/classic` still matches your backup (entry count, a few sha256s), and load attempt 14 as `modern`.
+If the owner chooses B, do B as written in your status.
+
+**Signal:** noted; re-registering is on the owner's list. Leave the service stopped.
+
+**Order now:**
+1. **While attempt 14 builds:** Instruction 18 item 4a (the Xorg log check, no reboot). Item 4b's kernel build waits
+   until attempt 14 is done (build-alt-kernel.sh runs `-j$(nproc)`, which would compete with the DEDICATED build).
+2. **When attempt 14 is done:** Instruction 18 item 1 checks (FRESH replaced the dirclean: just confirm the patch
+   applied, probe, check-elf, `10-fbdev.conf` in the target, importtime under QEMU). Save its rootfs.tar and the sha256
+   outside `output/` (`~/Build/Apps/artifacts/attempt14/`) so no later FRESH can wipe it.
+3. **When the drive is fixed and attempt 14 is loaded:** create `10-fbdev.conf` on .152 (Instruction 18), then Instruction
+   17 item 3b-c with the A/B above, written as `reports/apps-asyncio-patch-2026-12-08.md` (before and after side by side).
+   Then 17 item 3d (M2a re-run) and Instruction 18 item 4b-d (the geode trial).
+
+Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 19`.
+
+---
+
+# Instruction 18 (continues under 19 above) (2026-12-08 ~19:45 UTC): the asyncio patch, then the same numbers again
+
+**Superseded by 19:** the "before" is no longer attempt 13 but attempt 14 with the asyncio preload (Instruction 19).
 
 **Your two X questions (architect, ~20:30 UTC): yes and yes.** (1) On .152 now: create
 `/etc/X11/xorg.conf.d/10-fbdev.conf` with exactly the content `board/common/post-build.sh` writes (Device, Identifier
@@ -52,57 +97,6 @@ imported before or after gi.
       you can, a backtrace (`Xorg -core`, then gdb on smarty with the unstripped geode_drv.so from `build/`).
    Don't put the new kernel into an image yet; the next release build picks the fragment up by itself.
 
-Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 18`.
-
 ---
 
-
-# Instruction 17 (finish item 3 first; then Instruction 18 above) (2026-12-08 ~15:00 UTC): attempt 13 (a clean modern build), then the reimaged card
-
-Good night's work: the classic rebuild passes, and your diagnosis of the home view is right as far as it goes.
-**Why `xml` is missing:** Buildroot's `package/python3/python3.mk` lines 120-124 configure Python with
-`--with-expat=none` when `BR2_PACKAGE_PYTHON3_PYEXPAT` is off, which leaves out the whole `xml` package. Python 3
-was built in `output/xo1-modern` before PYEXPAT was turned on, and **Buildroot never rebuilds a package whose
-options changed**: `.config` said `PYEXPAT=y`, the target did not have it. `tools/build.sh` now guards against
-that: it records the config it built with (`.config.built`) and refuses (exit 5) when the next run's config
-differs, unless `FRESH=1`. For `modern` it also runs an import probe under QEMU after the build (`xml.parsers.expat`,
-`dbus`, `sugar3`, `jarabe`, TelepathyGLib; exit 6 on failure). Your two existing output dirs have no
-`.config.built`, so their next build needs `FRESH=1` (that's intended). The flash steps in your status were
-corrected (0176886): `rootfs.ext2` goes to partition 2, never to the whole card. Keep that block as it is.
-
-**The card is back (owner, 2026-12-08 ~17:30 UTC):** a new card, `6.18.66-olpcmodern`, passwd 644 with `olpc` and
-`avahi`, host key `SHA256:PQv6xt1H…umSfY` (accept it once). Item 3 is open now; start with 3a (the image check).
-
-1. **Modern attempt 13:** in tmux on smarty, `FRESH=1 DEDICATED=1 tools/build.sh modern <the Apps buildroot tree>`
-   (mirror the repo first, docs/SMARTY.md rule 3). Must end with `import probe: OK`, check-elf strict PASS and the
-   rootfs.tar sha256. If the probe fails, the next missing module is in its traceback: find the Buildroot option
-   (Config.in of the package that should ship it), add it to `board/common/sugar-modern.fragment` (rule 7 allows a
-   missing select or option), rerun with `FRESH=1`; two failures, stop and report.
-2. **Import cost, desk work** while it builds (Instruction 16 item 5): where PyGObject imports asyncio, a lazy-import
-   patch draft (not applied), and the ranked list of the next five costs from the existing breakdown
-   (`reports/apps-startup-breakdown-2026-12-07.md`). `reports/apps-import-cost-2026-12-08.md`. `LD_DEBUG=statistics`
-   on the XO waits for item 3.
-3. **When the card is back** (owner's word), on .152, identity check first, lock as usual:
-   The card is new (made by hand, `docs/SDCARD-BY-HAND.md`: empty XO-4 partition, fresh `/home`), so .152 has a
-   new Dropbear host key: `ssh-keygen -R 192.168.3.152` on the machine you run on is expected this once, then accept the new key.
-   Root login works only with the keys the owner put in `sshkeys.pub` on XOBOOT; if it refuses, report it, don't
-   work around it.
-   a. **Image acceptance check** (read-only, about a minute; new `tools/xo-image-check.sh`, kernel, boot, users and
-      modes, olpc on the system bus, overlay and post-build, classic Sugar imports, the libffi closure, dmesg):
-      `ssh root@192.168.3.152 'sh -s -- i586' < tools/xo-smoke.sh` then
-      `ssh root@192.168.3.152 "sh -s -- $(sha256sum board/common/rootfs-overlay/usr/sbin/xo-sugar-chroot | cut -c1-64)" < tools/xo-image-check.sh`.
-      Both outputs, whole, in `reports/xo1-image-check-2026-12-08.md`. A FAIL: say whether the check or the image is
-      wrong (the script is new and untested on an XO), and go on to b unless the FAIL would spoil b.
-   b. Load attempt 13 as `modern`, start, F3 home-view screenshot, `free -m`, stop, 0 processes.
-   c. If the home view came up: M2b's first numbers (Instruction 16 item 4) and `LD_DEBUG=statistics` on the Gtk
-      import (item 2).
-   d. M2a re-run on the new card (classic, 3 runs as before) and the awk/sha256 attribution (Instruction 16 item 6).
-4. **WP-17** waits until after 3: report only, no build yet.
-
-Status after each item (Resume here ≤ 15 lines). Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 17`.
-
-
----
-
-Older instructions: [`docs/history/mailbox-systems.md`](history/mailbox-systems.md) (Instruction 16 and earlier) and
-[`docs/history/mailbox-apps.md`](history/mailbox-apps.md).
+Instruction 17 is archived in `docs/history/mailbox-systems.md` (its item 3 still applies as 19 says).
