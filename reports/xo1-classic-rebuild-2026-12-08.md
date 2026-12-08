@@ -53,7 +53,7 @@ root has modules for 6.18.66 only. On the Pi, card in the reader:
    if the card was made since 2026-11-12). If partition 2 is smaller, stop: don't dd.
 4. Root: `sudo dd if=rootfs.ext2 of=/dev/<DEVICE>2 bs=4M conv=fsync status=progress`, then
    `sudo e2fsck -f /dev/<DEVICE>2`.
-5. Kernel: `sudo mount /dev/<DEVICE>1 /mnt && sudo cp /mnt/bzimage.xo1 /mnt/kprev.xo1 && for f in bzimage.xo1 bzalt.xo1 k618.xo1; do sudo cp bzImage /mnt/$f; done && sha256sum /mnt/bzimage.xo1 && sudo umount /mnt`
+5. Kernel (the files live in a `boot` folder on XOBOOT): `sudo mount /dev/<DEVICE>1 /mnt && sudo cp /mnt/boot/bzimage.xo1 /mnt/boot/kprev.xo1 && for f in bzimage.xo1 bzalt.xo1 k618.xo1; do sudo cp bzImage /mnt/boot/$f; done && sha256sum /mnt/boot/bzimage.xo1 && sudo umount /mnt`
    (`kprev.xo1` keeps the old kernel; the XO-4 files and `olpc.fth` stay as they are.)
 
 A whole new card (`olpc-modern-sd.img`) needs an XO-4 build plus `scripts/mk-sdimage.sh`; that isn't built, and
