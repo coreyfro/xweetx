@@ -29,7 +29,7 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 - **Why the X geode driver crashes (2026-12-08, from the source):** our XO-1 kernel had `CONFIG_X86_IOPL_IOPERM`
   off, so user space can't use I/O ports, and the driver reads the CS5536 GPIO (DDC) and VSA registers with
   `in`/`out`. The first one faults, which Xorg reports as "Segmentation fault at address 0x0". Both logged crashes
-  stop at such a read. Fix in `board/xo1/linux.fragment`; the agent tests it as a trial kernel (Instruction 18
+  stop at such a read; the Xorg log confirms it (`xf86EnableIO: ... Function not implemented`, then the crash). Fix in `board/xo1/linux.fragment`; the agent tests it as a trial kernel (Instruction 18
   item 4). Payoff if it works: 2D acceleration (EXA) instead of fbdev, for both Sugars. fbdev stays the default
   until then.
 - **The XO-1 runs the clean classic build (2026-12-08):** a new card made by hand on smarty (`docs/SDCARD-BY-HAND.md`)
