@@ -49,3 +49,8 @@ CONFIG_MOUSE_PS2_OLPC=y
 # /dev/cpu/N/msr: the X geode driver programs the Geode's display controller through MSRs and gives up without it
 # ("Unable to open /dev/cpu/0/msr", Hermes 2026-12-06); fbdev works meanwhile, unaccelerated. Root-only device.
 CONFIG_X86_MSR=y
+# iopl()/ioperm(): the X geode driver reads the CS5536 GPIO and VSA registers with in/out from user space
+# (geode_ddc.c GeodeI2CInit, lx_panel.c LXGetLegacyPanelMode). Without this, the first such instruction faults and
+# Xorg dies with "Segmentation fault at address 0x0" (2026-12-06, 2026-12-08). Root could already reach ports
+# through /dev/port (DEVPORT above); the stock 2.6.35 kernel had iopl too.
+CONFIG_X86_IOPL_IOPERM=y
