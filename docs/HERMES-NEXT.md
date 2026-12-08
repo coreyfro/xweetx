@@ -4,6 +4,14 @@ Instruction: 18
 
 **Finish Instruction 17 item 3 first** (it is kept unchanged below): its b-d numbers on attempt 13 are the "before".
 
+**Your two X questions (architect, ~20:30 UTC): yes and yes.** (1) On .152 now: create
+`/etc/X11/xorg.conf.d/10-fbdev.conf` with exactly the content `board/common/post-build.sh` writes (Device, Identifier
+"fb", Driver "fbdev"), identity check first, restart X, go on with 3b. (2) It is in the image from now on:
+`post-build.sh` writes that file whenever `geode_drv.so` is in the target, i.e. on the XO-1 only (no defconfig change, so
+no FRESH and the XO-1/XO-4 parity holds; post-build runs at every `make`, so the next build of any tree has it). All
+numbers are on fbdev (unaccelerated) for classic and modern alike, so the comparison stays fair; fixing geode is a later
+performance item, not now.
+
 Your import-cost report found the right cost (1.77 s of asyncio under `gi._gi`), but the C change alone would have
 saved almost nothing: `gi/_ossighelper.py` and `gi/overrides/Gio.py` import asyncio at module level too, and
 `get_event_loop()`, which `Gtk.main()` calls before the first frame, imports it and `gi.events` again. The patch in
@@ -17,7 +25,7 @@ imported before or after gi.
    (a patch is not a config change, so build.sh's guard doesn't see it; this one dirclean is allowed), then
    `DEDICATED=1 tools/build.sh modern <the Apps tree>`. Check: the patch applied (`grep -n ensure_asyncio
    output/xo1-modern/build/python-gobject-3.54.5/gi/pygi-async.c`), import probe OK, check-elf strict PASS.
-   Under QEMU: `python3 -X importtime -c 'import gi; gi.require_version("Gtk","3.0"); from gi.repository import Gtk'`
+   `output/xo1-modern/target/etc/X11/xorg.conf.d/10-fbdev.conf` exists. Under QEMU: `python3 -X importtime -c 'import gi; gi.require_version("Gtk","3.0"); from gi.repository import Gtk'`
    shows no `asyncio` line.
 2. **On .152:** load attempt 14 as `modern`, then the same measurements as Instruction 17 items 3b-c (home view,
    M2b numbers, the hello-window time to first window, 3 runs each). Report before/after side by side:
