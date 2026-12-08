@@ -33,6 +33,25 @@ imported before or after gi.
    XO shows who: name it, don't fix it.
 3. Then Instruction 17 item 3d (M2a re-run on the new card, awk/sha256) if not done yet.
 
+4. **The geode driver (architect, ~21:00 UTC; after 1-3, numbers stay on fbdev).** Cause found by reading the source:
+   our kernel has `# CONFIG_X86_IOPL_IOPERM is not set`, so iopl()/ioperm() fail and any `in`/`out` from user space
+   faults. Xorg reports that as "Segmentation fault at address 0x0". Both crashes fit: before the DCON patch,
+   `LXGetLegacyPanelMode` (VSA reads via ports 0xAC1C/0xAC1E) right after "No DCON is present"; after it,
+   `LXSetupOutput` -> `GeodeI2CInit` (`inl` on the CS5536 GPIO base) right after the int10 message. The int10
+   failure itself is harmless (no /dev/mem, no VGA BIOS under OFW; the driver sets useVGA off and carries on).
+   `board/xo1/linux.fragment` now has `CONFIG_X86_IOPL_IOPERM=y`.
+   a. Cheap confirmation first, no reboot: in the Xorg log of the geode crash (or one more start with geode under
+      the lock), look for `xf86EnableIO: failed to enable I/O ports`. Quote what you find either way.
+   b. Trial kernel: `scripts/build-alt-kernel.sh xo1 <the 6.18.66 source> iopl <the classic tree>` on smarty, check
+      `CONFIG_X86_IOPL_IOPERM=y` in its .config, `tools/xo-kernel-deploy.sh 192.168.3.152 xo1 <tar>`, under the lock
+      `xo-kernel try iopl` + reboot (one-shot: a hang falls back by itself).
+   c. On the trial kernel: move `10-fbdev.conf` aside, start X with geode, keep `/var/log/Xorg.0.log`. Success = X
+      stays up, the log shows EXA enabled and the 1200x900 DCON mode; take a screenshot. Then the smoke test.
+   d. Restore `10-fbdev.conf` and the active kernel whatever happened (the numbers stay on fbdev until I say). Report:
+      `reports/geode-iopl-2026-12-08.md` with the log excerpts. If it still crashes, the log's last lines and, if
+      you can, a backtrace (`Xorg -core`, then gdb on smarty with the unstripped geode_drv.so from `build/`).
+   Don't put the new kernel into an image yet; the next release build picks the fragment up by itself.
+
 Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 18`.
 
 ---
