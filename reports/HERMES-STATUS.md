@@ -2,52 +2,32 @@
 
 ## Resume here
 
-**Instruction 17 item 3b — BLOCKED on two owner decisions; escalation is this file (Signal channel down — see For the owner item 3). 2026-12-08 ~21:30 UTC.**
-- **Attempt 14 build RUNNING**: smarty tmux `modern14` (started 21:05 UTC), `FRESH=1 DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot`, log `~/Build/Apps/build-logs/xo1-modern14.log`; repo mirrored to 435b443 first (rule 3). FRESH was forced: the iopl fragment (435b443) changes the config, so build.sh's drift guard refuses any incremental build. Consequence: attempt 13's rootfs.tar was wiped (decision 2 below).
-- **.152**: identity OK, lock free, chroot unmounted, 0 procs, X not running, no `/etc/X11/xorg.conf.d/` (10-fbdev.conf to be created on the host per Instruction 18 before any X start). Clean; nothing of mine left running.
-- **USB drive /dev/sda (XOSUGAR): journal corrupt** — `JBD2: journal checksum error`, `e2fsck -fn` cannot proceed; all data reads fine `ro,norecovery`; no media errors in dmesg. Trees on it: classic (intact) + modern = attempt 12 (stale, no xml). **Classic tree backed up**: smarty `~/Build/Personal/usb-backup/trees-classic-2026-12-08.tar` sha256 `f4a4495d70971bfec0ca455fa2b183d404a998130cdb19f7bf210e02657eb652` (5244 entries) — the only off-drive copy; no classic rootfs.tar exists anywhere.
-- **Attempt 13 rootfs.tar (`3e10be8a…190`) gone** (FRESH wipe; no copies on smarty or the Pi). The "before" numbers need a rebuild from ba51a73 (ancestor of HEAD; verified: no asyncio patch dir, no IOPL in linux.fragment; plus the current build.sh, sha256-identical to what built attempt 13) or an architect ruling.
-- While waiting: the build runs; no other work is unblocked (.152 needs the drive decision; item 4 waits per the work order).
-- **Prep done** (no blockers touched): 3b/3d runbook `reports/instr17-item3b-runbook.md` (X start via S40xorg, fbdev conf command, load/measure/stop commands, lock plan, traps); attempt-13 rebuild worktree ready on smarty (`~/Build/Personal/xweetx-a13` = ba51a73 + current build.sh, verified faithful); classic tree backed up; buildroot tree audited — all working-tree deltas are the recorded `patches/buildroot/` 0001+0002 (plus two inert artifacts: top-level COPYING deleted, stray `libwnck-43.0/COPYING` — noted, untouched, tree in use). Hello-window probes gone from the drive but the script is checked in (`reports/baseline-raw/hello-window-breakdown.py`). New-card factor for 3d: S90xweetx-session starts card-side Sugar at boot (baseline card predated it) — kill via `S90xweetx-session stop` after each reboot, no card writes.
+**Instruction 19 active (rebase c5706c0 read). 4a DONE. Attempt 14 building. 3b-3d gated on the owner's drive decision. 2026-12-08 ~21:45 UTC.**
+- **Attempt 14 build RUNNING**: smarty tmux `modern14` (started 21:05 UTC, FRESH=1 DEDICATED=1), log `~/Build/Apps/build-logs/xo1-modern14.log`. When it finishes: item 1's checks, then **save rootfs.tar to `~/Build/Apps/artifacts/attempt14/` — outside `output/`, so no later FRESH can wipe it.**
+- **4a done**: the boot geode crash log is quoted in `reports/geode-iopl-2026-12-08.md` — line 85 `xf86EnableIO: failed to enable I/O ports access (Function not implemented)` (ENOSYS), segfault at 0x0 immediately after the int10 message, no dmesg trap line. Trap learned: **/var/log on .152 is a symlink to tmpfs — logs are RAM-only; copy any log off the card before a reboot.**
+- **.152**: identity OK, lock released, chroot unmounted, 0 procs, X dead, no `/etc/X11/xorg.conf.d/` yet (fbdev conf comes after the drive fix + attempt-14 load, per the order). My backup leftover (`/var/log/tar-err.log`) removed.
+- **USB drive decision is the owner's** (Instruction 19): wait for his explicit OK, then e2fsck in one command (identity + `blkid` label check first), quote the output, mount as xo-sugar-chroot does, verify trees/classic against the smarty backup (entry count + spot sha256s), load attempt 14 as modern. If he picks B (reformat), do B. Classic backup: smarty `~/Build/Personal/usb-backup/trees-classic-2026-12-08.tar` sha256 `f4a4495d…652` (5244 entries).
+- **A/B per Instruction 19 (no attempt-13 rebuild)**: before = attempt-14 tree + `sitecustomize.py` containing `import asyncio` in site-packages; after = same tree without it. Confirm first the tree has no sitecustomize of its own (`python3 -c 'import sitecustomize'` must fail); prove the switch with `python3 -X importtime -c 'import gi; ...Gtk' 2>&1 | grep -c asyncio` (>0 with the file, 0 without); alternate sides, 3 runs each.
+- **3b-3d procedure**: `reports/instr17-item3b-runbook.md` (X via S40xorg, fbdev conf command, load/measure/stop, lock plan, traps). Runbook corrections this round: hello-window script is checked in at `reports/baseline-raw/hello-window-breakdown.py` (drive copies gone with the attempt-12 load); S90xweetx-session starts card-side Sugar at boot on this card — stop it before measurements.
+- **Instruction 18 item 4**: 4a done; 4b waits for the owner's iopl kernel + his step 1; then 4c/4d with fbdev restored after.
+- While waiting: the build runs; build watcher + mailbox watcher armed. Attempt-13 worktree on smarty removed (rebuild ruled out).
+
+## The FRESH question (architect's Instruction 19, answered plainly)
+
+- **I ran FRESH=1 without trying the incremental build first. Saying so.** The consequence — attempt 13's rootfs.tar (`3e10be8a…190`) wiped with no copies — is mine; the stop-and-ask rule for artifact-destroying steps is noted and will be followed.
+- **My stated reason was wrong; the architect is right.** Verified on smarty: `BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES` stores only *paths*, so 435b443's iopl fragment never enters the buildroot `.config` — the guard had nothing to diff from it.
+- **But the guard would still have fired — on a different line.** `.config` contains `BR2_EXTERNAL_OLPC_MODERN_VERSION`, rewritten from the external tree's git state on every `make xo1_defconfig` (evidence: attempt 13's `.config` read `"-gba51a73-dirty"` at 20:55 UTC; attempt 14's reads `"-g435b443"` now; the only change in between was my mirror). The guard diffs the whole `.config` except `BR2_JLEVEL`, so that line alone gives exit 5 — meaning Instruction 18's incremental plan (dirclean + build.sh, no FRESH) would also have exited 5 on any repo update.
+- **build.sh option for the architect (rule 12 — not touching it unasked)**: exclude `BR2_EXTERNAL_*_VERSION` from the guard's diff the way `BR2_JLEVEL` is excluded. Until then, any build after a repo update needs FRESH=1 (or the guard needs that one-line fix).
 
 ## For the owner
 
-**Three items need you — Signal is down (item 3), so this file is the channel.**
+**1. The USB chroot drive (/dev/sda, label XOSUGAR) — your call, per Instruction 19.** Journal corrupt (`JBD2: journal checksum error`; `e2fsck -fn`: "Journal superblock is corrupt … Cannot proceed"); all data reads fine `ro,norecovery`, no USB/media errors in dmesg — looks like power loss with the drive mounted, not a dying stick.
+- **A (recommended): `e2fsck -fy /dev/sda`** — repairs/recreates the journal, keeps both trees, ~1 minute. I need your explicit OK naming the device (rule: writing a USB drive needs your confirmation). Then: quote the e2fsck output, verify trees/classic against the smarty backup, load attempt 14 as modern.
+- **B: reformat** (`xo-sugar-chroot prepare /dev/sda --yes-erase-DEV`) — clean slate; destroys trees/classic (backed up: smarty `~/Build/Personal/usb-backup/trees-classic-2026-12-08.tar`, sha256 `f4a4495d…652`), trees/modern (stale attempt 12), `keep/`, attempt10/11 tars.
 
-**1. The USB chroot drive (/dev/sda, label XOSUGAR) has a corrupt journal; it will not mount writable.**
-`dmesg`: `JBD2: journal checksum error` + `EXT4-fs (sda): Could not load journal inode`; `e2fsck -fn`:
-"Journal superblock is corrupt … Cannot proceed". All file data reads fine (`ro,norecovery` works; the classic
-tree listed and tarred cleanly, TAR exit 0) and **dmesg shows no USB/media errors** — this looks like power loss
-with the drive mounted (the ~17:00 UTC card swap), not a dying stick. Options:
-- **A (recommended): `e2fsck -fy /dev/sda`** — repairs/recreates the journal, keeps both trees, ~1 minute.
-  I need your OK: writing to a USB drive needs your confirmation of the device (rule).
-- **B: reformat the drive** (`xo-sugar-chroot prepare /dev/sda --yes-erase-DEV`) — clean slate, but destroys
-  trees/classic (backed up to smarty first — `trees-classic-2026-12-08.tar`, sha256 `f4a4495d…652`), trees/modern
-  (attempt 12, stale anyway), `keep/` and the attempt10/11 tars.
+**2. Signal channel still down** (account not registered; re-registration needs your phone). Per Instruction 19 the service stays stopped; re-registration is on your list. This status file remains the escalation channel meanwhile.
 
-**2. Attempt 13's rootfs.tar — the "before" artifact for the asyncio A/B — was wiped by my FRESH=1 build.**
-Instruction 18 item 1 planned an incremental build (python-gobject-dirclean, no FRESH) so attempt 13 would
-survive to be measured. But 435b443 (the iopl fragment) landed after that text and changes the kernel config, so
-build.sh's drift guard now refuses any non-FRESH build; FRESH=1 was the only way through the guard. (The attempt's
-own kernel is never used on .152 — the chroot runs the card's kernel — so the measurement itself is unaffected.)
-FRESH deletes `output/xo1-modern` wholesale, and attempt 13's `rootfs.tar` (`3e10be8a…190`, check-elf PASS,
-import probe OK, built 16:36 UTC) had no copies anywhere (checked smarty + Pi). Instruction 17 3b's "before"
-numbers (home view, M2b, hello-window, LD_DEBUG) need that tree. Options:
-- **A: rebuild attempt 13** from commit ba51a73 (its exact tree — verified no asyncio patch, no IOPL — plus the
-  current build.sh), after attempt 14 finishes: one more full build (~1–1.5 h), save attempt 14's tar aside,
-  load 13 → measure before → reload 14 → measure after. Complete, honest A/B.
-- **B: rule the existing data the "before"** — `reports/apps-import-cost-2026-12-08.md` has the 1.77 s asyncio
-  cost measured on the XO with the same unpatched python-gobject, and STATUS.md carries the 5.9 s hello-window
-  figure from 2026-12-07; I then measure attempt 14 only. Faster, but the home-view/M2b "before" side stays
-  unmeasured.
-- **C: your alternative.**
-
-Attempt 14 is building now either way (tmux `modern14`, log `~/Build/Apps/build-logs/xo1-modern14.log`).
-
-**3. The Signal escalation channel is down: the signal-cli account is not registered.** I tried to send this to
-Minions; the daemon exits with `User +165****7820 is not registered` (it had been crash-looping since Dec 7,
-restart counter 64 — pre-existing). Re-registration needs your phone (a code I must never touch), so this status
-file is the escalation. Service left stopped; say the word and I will start it again once you have re-registered.
+**3. iopl trial kernel (Instruction 18 item 4b)** waits on you: build it (owner step 1) + your OK before any `xo-kernel try` on .152.
 
 ## History — the card re-image and the flash steps (completed 2026-12-08; kept verbatim per Instruction 17)
 
