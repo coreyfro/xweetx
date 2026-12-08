@@ -41,6 +41,8 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar3/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-toolkit-gtk3/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar3-datastore/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar3-artwork/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/gtksourceview3/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libxklavier/Config.in"
 endmenu
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libwnck3/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/metacity-gtk3/Config.in"
