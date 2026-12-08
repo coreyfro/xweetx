@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Instruction 17 item 3b — BLOCKED on two owner decisions (escalated on Signal, Minions, 2026-12-08 ~21:25 UTC). See "For the owner".**
+**Instruction 17 item 3b — BLOCKED on two owner decisions; escalation is this file (Signal channel down — see For the owner item 3). 2026-12-08 ~21:30 UTC.**
 - **Attempt 14 build RUNNING**: smarty tmux `modern14` (started 21:05 UTC), `FRESH=1 DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot`, log `~/Build/Apps/build-logs/xo1-modern14.log`; repo mirrored to 435b443 first (rule 3). FRESH was forced: the iopl fragment (435b443) changes the config, so build.sh's drift guard refuses any incremental build. Consequence: attempt 13's rootfs.tar was wiped (decision 2 below).
 - **.152**: identity OK, lock free, chroot unmounted, 0 procs, X not running, no `/etc/X11/xorg.conf.d/` (10-fbdev.conf to be created on the host per Instruction 18 before any X start). Clean; nothing of mine left running.
 - **USB drive /dev/sda (XOSUGAR): journal corrupt** — `JBD2: journal checksum error`, `e2fsck -fn` cannot proceed; all data reads fine `ro,norecovery`; no media errors in dmesg. Trees on it: classic (intact) + modern = attempt 12 (stale, no xml). **Classic tree backed up**: smarty `~/Build/Personal/usb-backup/trees-classic-2026-12-08.tar` sha256 `f4a4495d70971bfec0ca455fa2b183d404a998130cdb19f7bf210e02657eb652` (5244 entries) — the only off-drive copy; no classic rootfs.tar exists anywhere.
@@ -11,7 +11,7 @@
 
 ## For the owner
 
-**Two decisions needed — escalated on Signal (Minions), 2026-12-08 ~21:25 UTC.**
+**Three items need you — Signal is down (item 3), so this file is the channel.**
 
 **1. The USB chroot drive (/dev/sda, label XOSUGAR) has a corrupt journal; it will not mount writable.**
 `dmesg`: `JBD2: journal checksum error` + `EXT4-fs (sda): Could not load journal inode`; `e2fsck -fn`:
@@ -42,6 +42,11 @@ numbers (home view, M2b, hello-window, LD_DEBUG) need that tree. Options:
 - **C: your alternative.**
 
 Attempt 14 is building now either way (tmux `modern14`, log `~/Build/Apps/build-logs/xo1-modern14.log`).
+
+**3. The Signal escalation channel is down: the signal-cli account is not registered.** I tried to send this to
+Minions; the daemon exits with `User +165****7820 is not registered` (it had been crash-looping since Dec 7,
+restart counter 64 — pre-existing). Re-registration needs your phone (a code I must never touch), so this status
+file is the escalation. Service left stopped; say the word and I will start it again once you have re-registered.
 
 ## History — the card re-image and the flash steps (completed 2026-12-08; kept verbatim per Instruction 17)
 
