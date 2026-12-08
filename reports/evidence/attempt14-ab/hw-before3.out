@@ -1,0 +1,1 @@
+toolkit=gtk3 python=3.14 entry=2330 imports=4870 window=5830 show_all=5900 draw=5940 rss_kb=34280 gl_maps=0 GDK_GL=disable GTK_THEME=- GDK_BACKEND=-
