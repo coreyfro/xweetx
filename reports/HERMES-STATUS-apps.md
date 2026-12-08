@@ -1,3 +1,5 @@
+> **MERGED (Instruction 16 item 1, 2026-12-08):** this apps lane is now the single agent's. The live status and Resume-here are in `reports/HERMES-STATUS.md`. This file is kept as a pointer + archive; apps' prior detail is preserved in git and `reports/status-archive/`.
+
 Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc system-bus fix VERIFIED, Salut connected + stable ~20 min, all three procs up. M2a OUR SIDE: 3/3 cold-boot runs DONE + pushed (gates OK, tight spread mem 68920-69992 kB); report reports/baseline-ab-xo1-2026-12-07.md WRITTEN (INTERIM: ours full n=3 medians, stock = 2026-11-09 recon placeholder; memory A/B WITHDRAWN per BASELINE §2 -- ours passes the absolute SPEC <=100 MB target, but no vs-stock claim until stock is re-measured). STOCK SIDE BLOCKED: §3 needs 3 stock cold-boot runs = physical card removal from .152 (owner-only, away). Updated: 2026-12-08 00:08 UTC.
 
 ## Resume here (owner messages win)
