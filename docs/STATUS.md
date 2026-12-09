@@ -26,6 +26,10 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Your direction, recorded (2026-12-09):** the XO-1 is the king of our x86 platform; the XO-1 and XO-4 are the
+  targets and every other model is a stretch goal. New milestone **M2c** and work package **WP-19**: an in-depth XO-1
+  performance pass after the modern home view, every change measured on .152 and kept only if it wins. Any change
+  that weakens security hardening (PIE, RELRO, stack protector) comes to you with its numbers first.
 - **Your decision, recorded (2026-12-09):** one root image per model on the SD card is fine, and the XO-1 keeps 3DNow!
   where it gives real gains (XO-4 keeps NEON). SPEC section 1 and 4, WP-17 (rewritten), README and the briefing now
   say so; `check-elf.sh` lists 3DNow! but no longer fails on it. GCC emits almost none on its own, so any gain will come

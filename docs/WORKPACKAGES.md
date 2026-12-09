@@ -616,8 +616,9 @@ proven, add `panic=10 panic_on_oops=1` to the XO-4 trial path too. The guard app
 * Do, XO-1: `check-elf.sh` lists 3DNow! per file but no longer fails on it. Inventory the packages that have their own
   3DNow! code paths (configure options such as `--enable-3dnow`, or run-time detection) among those we ship; enable one
   only where a measurement on .152 shows a gain. No SSE, as always.
-* Then, as hardware appears: an XO-1.5 image (x86, SSE2, no 3DNow!) and an XO-1.75 image (ARMv7, no NEON), each with
-  its own kernel config, partition and `check-elf.sh` rule; `boot/olpc.fth` picks kernel and root by firmware model.
+* Stretch goal only (owner, 2026-12-09), and not before M2c: an XO-1.5 image (x86, SSE2, no 3DNow!) and an XO-1.75
+  image (ARMv7, no NEON), each with its own kernel config, partition and `check-elf.sh` rule; `boot/olpc.fth` picks
+  kernel and root by firmware model.
 * Accept: each image passes its own `check-elf.sh` rule; the packages list (`scripts/check-parity.sh`) matches across
   images.
 
@@ -636,6 +637,30 @@ proven, add `panic=10 panic_on_oops=1` to the XO-4 trial path too. The guard app
   the USB drive (`XO_SUGAR_TREE=modern xo-sugar-chroot`), beside 0.96.
 * Accept: home view on the XO-1 with Telepathy; no OpenGL library mapped in any Sugar process; the M2a protocol on
   `fbdev` and `geode`; three modern activities launch (launch times recorded).
+
+### WP-19: the XO-1 performance pass (M2c; owner, 2026-12-09: "every first-class attempt to boost its performance")
+The XO-1 (Geode LX 433 MHz, 128 KB L2, 256 MB) is the king of our x86 platform, and this pass comes long before any
+other x86 model. Starts once M2b's home view is measured, so there's a baseline to beat.
+* **Method, for every item:** one change at a time; A/B on .152 with the M2a protocol (medians of 3: boot to home view,
+  first draw, an activity launch such as Write, idle used memory, swap); keep it only if it wins and costs no
+  compatibility. Results go in `reports/` with the numbers; losers are recorded too, so nobody retries them.
+* **Profile first:** where the time goes, boot to home view by phase (kernel, init, X, Python imports, GTK, Sugar);
+  `python3 -X importtime` for the shell; the largest resident sets. Order the list below by what the profile shows.
+* **Candidates** (a starting list, not a commitment):
+  - *Compiler and linker:* `-O2` vs `-Os` (the Geode's caches are small); LTO for the hottest libraries; profile-guided
+    optimisation for CPython (profiles can be collected under QEMU); `-march=geode` scheduling as now.
+  - *Buildroot's hardening defaults*, each a measurable cost on a 32-bit x86 with few registers: PIE (`BR2_PIC_PIE`),
+    full RELRO (binds every symbol at load; GTK has thousands), `-fstack-protector-strong`, `_FORTIFY_SOURCE`. Any
+    change here is a security trade-off: the numbers go to the owner, who decides.
+  - *Memory:* zram swap tuning (compression, size, swappiness); musl's allocator vs a faster one, weighed against
+    its memory overhead; fewer resident daemons; smaller Python heaps.
+  - *Python:* more lazy imports in the startup path (as the asyncio one, -1.39 s); bytecode and frozen modules;
+    the zygote activity launcher (WP-13).
+  - *Graphics:* the `geode` X driver with its 2D acceleration (Instruction 18 item 4) and Xv; the lean theme.
+  - *Kernel and storage:* scheduler and timer settings, ext4 mount options, read-ahead and I/O scheduler on SD.
+  - *3DNow!:* packages with their own 3DNow! code paths (WP-17), enabled where they win.
+* **Accept:** a report with every candidate tried, its numbers and verdict, and the XO-1 image carrying the winners;
+  the M2a numbers re-run against the stock OS (M6 is the bar: beat stock on the XO-1).
 
 ### WP-14: native EFL shell prototype (**parked** 2026-12-06: returns only if modern Sugar fails M2b and trimming doesn't fix it; SPEC section 8)
 * Do: build Enlightenment 0.25 + EFL 1.28 with plain Lua (not LuaJIT) for both XOs.
