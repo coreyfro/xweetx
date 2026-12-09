@@ -72,8 +72,78 @@ ModuleNotFoundError; also absent from rootfs.tar). Proof of the switch, every bl
 - Artifact: smarty `~/Build/Apps/artifacts/attempt14/rootfs.tar`, sha256
   `6e5e67d487a476416a6708dea244563c9c457a4471299af0476e55ec2f01ba69` (verified twice).
 
-## Attempt 15 (item 3 — to be filled in)
+## Attempt 15 (item 3 — superseded, never measured)
 
 Pending: home view, M2b numbers, hello window with the same A/B, View Help absent from an activity
 palette, View Source opens (one screenshot). Build: `FRESH=1 DEDICATED=1 tools/build.sh modern`
 with the architect's gtksourceview3 + libxklavier recipes and the 13-typelib probe.
+**Not measured:** attempt 15 was never booted to a shell (crashed pre-home); the tree moved on to
+attempts 16-20. The measurements below (attempt 20) supersede this section.
+
+## Attempt 20 (Instruction 29 item 3, 2026-12-09) — home view, M2b, hello window A/B
+
+Tree: attempt 20, FRESH build (rc=0; check-elf PASS, 498 ELFs, 0 SSE / 0 3DNow!; import probe OK incl.
+the 17-schema assert), tar sha256 `363ef002174284ad0e9cdf03dede09032c207b1cf357f04bd5a7a4790d848315`,
+loaded with `XO_SUGAR_TREE=modern xo-sugar-chroot load --fresh` (target gschemas.compiled sha256
+`48d56edc...` byte-identical on .152; 25 org.sugarlabs.* + metacity schemas present).
+
+### First-run test (Instruction 23 item 3) — PASSED
+
+Start on the fresh tree: no crash (attempt 19 died ~14 s in; jarabe.main + metacity stayed up, zero new
+int3 traps). The first-run intro came up; driven with a ctypes XTEST injector (no xdotool on the card):
+colour click changed the icon (magenta/crimson -> green/yellow), grade "Adult" selected, Done pressed.
+Profile created: owner.key/owner.key.pub generated; keyfile (patch 0003's backend, no dconf in tree)
+holds `nick='OLPC user'`, `color='#008009,#F8E800'`, `group-label='Adult'`, `metacity compositor='none'`.
+Home view reached (frame + empty viewport + the chosen-colour avatar; empty ring expected - no activities
+in the tree). Stop -> start: **home view straight up, no intro** - profile and settings persisted.
+shell.log: warnings only (activity-journal icon absent from theme; Gst/espeak plugin not installed;
+Telepathy NotImplemented 'jabber' on CM 'gabble'). Evidence: `reports/evidence/attempt20/home-after-intro.png`,
+`home-restart.png` (xwd captures, 1200x900).
+
+### M2b home-view memory A/B (2+ min idle, home view, single-shot per side)
+
+| metric | A after (as built) | B before (+sitecustomize) | delta |
+|---|---|---|---|
+| jarabe.main RSS | 59268 kB (57.9 MB) | 60368 kB (59.0 MB) | +1100 kB |
+| datastore-service RSS | 24808 kB (24.2 MB) | 26192 kB (25.6 MB) | +1384 kB |
+| metacity RSS | 16968 kB | 17140 kB | +172 kB |
+| Xorg RSS | 10648 kB | 10632 kB | -16 kB |
+| telepathy-salut RSS | 9484 kB | 9484 kB | 0 |
+| mission-control-5 RSS | 5936 kB | 5924 kB | -12 kB |
+| MemAvailable | 115452 kB (112.7 MB) | 113992 kB (111.3 MB) | -1460 kB |
+| zram swap used | 10288 kB (10.0 MB) | 12336 kB (12.0 MB) | +2048 kB |
+| loadavg (at capture) | 0.15/0.28/0.23 | 0.07/0.19/0.22 | - |
+
+M2a parity: mission-control-5, telepathy-salut and two avahi-daemon processes all running at idle.
+B = `sitecustomize.py` (`import asyncio`) present = pre-patch eager-import profile; A = tree as built
+(patched, asyncio imported only when used). Preloading asyncio costs ~1.1-1.4 MB RSS in the python
+processes; the patched tree keeps the idle shell leaner.
+
+### Hello window A/B (6 blocks B,A,B,A,B,A; `-X importtime` capture + one run each)
+
+| block | side | asyncio mentions | entry ms | imports ms | window ms | show_all ms | draw ms | rss_kb |
+|---|---|---|---|---|---|---|---|---|
+| 1 | B | 31 | 2350 | 5000 | 5950 | 6020 | 6080 | 34360 |
+| 2 | A | 0 | 480 | 3570 | 4490 | 4560 | 4600 | 31184 |
+| 3 | B | 31 | 2340 | 5000 | 5940 | 6010 | 6070 | 34364 |
+| 4 | A | 0 | 480 | 3600 | 4530 | 4600 | 4640 | 31124 |
+| 5 | B | 31 | 2350 | 5030 | 5970 | 6050 | 6100 | 34372 |
+| 6 | A | 0 | 490 | 3560 | 4490 | 4560 | 4600 | 31092 |
+
+Means: B entry 2347 / imports 5010 / draw 6083 ms / rss 34365 kB; A entry 483 / imports 3577 /
+draw 4613 ms / rss 31133 kB. Deltas (B-A): entry +1863 ms, imports +1433 ms, **time to first window
+(draw) +1470 ms (~24% slower unpatched profile)**, rss +3232 kB. asyncio mentions 31 (B) vs 0 (A) -
+the same signature as attempt 14. All runs `gl_maps=0 GDK_GL=disable` (software rendering, as required).
+
+### Not done
+
+- View Help absent from an activity palette / View Source opens (one screenshot): **blocked** - the
+  modern tree contains no activities yet (empty ring is expected; BASELINE.md "ours is empty").
+- M2a protocol proper (10-min idle, xo-bench.sh, stock comparison): not in Instruction 29's scope;
+  the 2-min-idle M2b numbers above are Instruction 17 item 4's "first M2b numbers".
+
+Method notes: hello window = `reports/baseline-raw/hello-window-breakdown.py` via
+`XO_SUGAR_TREE=modern xo-sugar-chroot run env DISPLAY=:0 GDK_GL=disable HOME=/root python3 ...`
+(Sugar stopped; X-only, matching attempt 14's conditions). sitecustomize toggled per block
+(`usr/lib/python3.14/site-packages/sitecustomize.py`, mode 644); tree verified as built afterwards
+(`import sitecustomize` -> ModuleNotFoundError). Importtime logs: .152:/tmp/it-1..6.log.
