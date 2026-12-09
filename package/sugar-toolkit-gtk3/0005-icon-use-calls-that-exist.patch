@@ -1,0 +1,66 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Wed, 9 Dec 2026 17:00:00 +0000
+Subject: [PATCH] icon: use calls that exist (Rsvg get_pixbuf, Gdk
+ cairo_set_source_color)
+
+Two calls in sugar3/graphics/icon.py name methods that do not exist,
+so those paths raise AttributeError when they run:
+
+- Rsvg.Handle.render_pixbuf() (badge icons, and every insensitive SVG
+  icon): librsvg has get_pixbuf(), and get_pixbuf_and_error() from
+  2.59. Use the latter where it exists, else the former.
+- cairo.Context.set_source_color() (icons drawn on a background
+  colour, e.g. the Journal's expanded entry): pycairo has no such
+  method; Gdk.cairo_set_source_color() takes the Gdk.Color given.
+
+Both are present in upstream master as of 2026-12-09.
+
+Upstream-Status: Pending
+---
+diff --git a/src/sugar3/graphics/icon.py b/src/sugar3/graphics/icon.py
+index fd94b45..a4f08b0 100644
+--- a/src/sugar3/graphics/icon.py
++++ b/src/sugar3/graphics/icon.py
+@@ -112,6 +112,14 @@ from sugar3.util import LRU
+ _BADGE_SIZE = 0.45
+ 
+ 
++def _handle_pixbuf(handle):
++    # Rsvg.Handle has get_pixbuf() (and, from librsvg 2.59,
++    # get_pixbuf_and_error()); there is no render_pixbuf().
++    if hasattr(handle, 'get_pixbuf_and_error'):
++        return handle.get_pixbuf_and_error()
++    return handle.get_pixbuf()
++
++
+ class _SVGLoader(object):
+ 
+     def __init__(self):
+@@ -261,7 +269,7 @@ class _IconBuffer(object):
+                 icon_width = handle.props.width
+                 icon_height = handle.props.height
+ 
+-                pixbuf = handle.render_pixbuf()
++                pixbuf = _handle_pixbuf(handle)
+             else:
+                 pixbuf = GdkPixbuf.Pixbuf.new_from_file(badge_file_name)
+ 
+@@ -398,7 +406,7 @@ class _IconBuffer(object):
+             surface = cairo.ImageSurface(cairo.FORMAT_RGB24, int(width),
+                                          int(height))
+             context = cairo.Context(surface)
+-            context.set_source_color(self.background_color)
++            Gdk.cairo_set_source_color(context, self.background_color)
+             context.paint()
+ 
+         context.scale(float(width) / (icon_width + padding * 2),
+@@ -410,7 +418,7 @@ class _IconBuffer(object):
+             if sensitive:
+                 handle.render_cairo(context)
+             else:
+-                pixbuf = handle.render_pixbuf()
++                pixbuf = _handle_pixbuf(handle)
+                 pixbuf = self._get_insensitive_pixbuf(pixbuf, widget)
+ 
+                 Gdk.cairo_set_source_pixbuf(context, pixbuf, 0, 0)
