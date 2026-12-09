@@ -40,11 +40,6 @@ fi
 if [ -f "$T/usr/lib/os-release" ]; then
     sed -i -e 's/^NAME=.*/NAME="BEETX"/' -e 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/PRETTY_NAME="BEETX (\1)"/' "$T/usr/lib/os-release"
 fi
-# GSettings: compile every schema the target carries. Buildroot's libglib2 finalize hook compiles only the schemas in
-# staging, and the Sugar, metacity and GTK schema XMLs are installed to the target alone (some mode 600), so the modern
-# shell found no gschemas.compiled and stopped ("No GSettings schemas are installed", .152, 2026-12-09).
-S="$T/usr/share/glib-2.0/schemas"
-if ls "$S"/*.gschema.xml >/dev/null 2>&1; then
-    find "$S" -maxdepth 1 -type f -exec chmod 644 {} +
-    "${HOST_DIR:?HOST_DIR not set}/bin/glib-compile-schemas" "$S"
-fi
+# GSettings schemas are compiled by Buildroot's libglib2 hook, from staging; external.mk (OLPC_STAGE_TARGET_SCHEMAS)
+# copies the target-only schema XMLs there first. (A compile step here never ran: by the time post-build scripts run,
+# that hook has already deleted the target's XMLs. attempt 19, 2026-12-09.)
