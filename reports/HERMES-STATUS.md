@@ -2,21 +2,26 @@
 
 ## Resume here
 
-**Instruction 29 COMPLETE (2026-12-09 ~23:25 UTC): attempt 20 built, loaded, first-run test PASSED, measurements reported. Waiting on the architect.**
-- Attempt 20: FRESH build rc=0 (check-elf PASS 498 ELFs/0 SSE/0 3DNow!, probe OK incl. 17-schema assert);
-  tar smarty `~/Build/Apps/artifacts/attempt20/rootfs.tar` sha256 `363ef002...d848315`; loaded on .152
-  (`load --fresh`, gschemas.compiled sha256 48d56edc... byte-identical; 25 org.sugarlabs.* schemas in tree).
-- **First-run test PASSED**: intro once (drove it with the XTEST injector - colour click, Adult, Done;
-  owner.key generated; keyfile holds nick/color/group-label), restart -> straight to home view, no intro,
-  no traps. Screenshots: reports/evidence/attempt20/.
-- **Measurements reported** in reports/apps-asyncio-patch-2026-12-08.md (attempt-20 section): M2b memory
-  A/B (asyncio preload +1.1-1.4 MB RSS per python proc; MemAvailable 112.7 vs 111.3 MB) + hello-window
-  6-block A/B (B 31 asyncio mentions/entry 2347/draw 6083 ms/rss 34365 kB vs A 0/483/4613/31133;
-  patch saves ~1.5 s to first window + ~3.2 MB per hello window). M2a-parity services all present.
-- View Help/View Source checks BLOCKED: modern tree has no activities (stated in the report).
-- .152 end state: Sugar stopped, 0 processes, lock free, tree as built (sitecustomize removed,
-  `import sitecustomize` -> ModuleNotFoundError), bootid unchanged.
-- Next step when a new instruction lands: read docs/HERMES-NEXT.md, then act. `tools/wait-for-instructions.sh 29` was started.
+**Instruction 30 in progress (2026-12-10 ~00:10 UTC): M2b by the M2a protocol - 3 cold boots of .152 on attempt 20.**
+- Each boot: umount drive -> systems lock -> reboot -> new bootid -> release systems -> `xo-sugar-chroot start`
+  (takes apps) -> time start-to-home-view (xwd every 5 s + PIL detector: dark frame bar at y=50 + light viewport;
+  verified on known captures) -> 10 min untouched -> xo-bench.sh + meminfo/free/ps-RSS/loadavg/swaps + service
+  check (mission-control-5, telepathy-salut, avahi x2 or run doesn't count) -> bootid re-check -> stop.
+- Limits (SPEC s12, fixed pre-results): idle used memory with Telepathy <= 150 MB; NO swap used at idle.
+  Report: reports/m2b-attempt20-2026-12-10.md (per boot + medians, plain pass/fail each).
+- Item 3 (read-only): activity-journal icon - which package/theme should provide it, what the tree has, the file
+  Sugar looks for. Don't fix.
+- Lock dir is /boot/xo-lock.d (survives reboot) - release systems after each reboot before start.
+- Boot 1: starting now. If .152 doesn't come back in 10 min: stop, "For the owner".
+
+## Status push — 2026-12-10 00:10 UTC — Instruction 30 started: M2b cold-boot protocol (3 boots), home-view detector built and verified
+
+Detector verified on known captures (HOME for the three attempt-20 home views; NO for blank-black and the
+intro). Instruction-29 completion record: attempt 20 built+loaded (tar `363ef002...`, gschemas byte-identical
+on .152), first-run test PASSED (intro once via the XTEST injector; restart straight to home view),
+measurements reported in reports/apps-asyncio-patch-2026-12-08.md (memory A/B + hello-window 6-block A/B;
+patch saves ~1.5 s to first window + ~3.2 MB RSS), View Help/View Source blocked (no activities in the tree),
+.152 left clean (0 processes, lock free, tree as built).
 
 ## Status push — 2026-12-09 23:15 UTC — Instruction 29 item 3: M2b memory A/B measured (asyncio preload costs ~1-1.4 MB RSS); hello-window A/B running
 
