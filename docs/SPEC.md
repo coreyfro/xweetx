@@ -300,7 +300,8 @@ Two interfaces, switchable **while in use**, never at build time:
 
 | Release | Scope |
 |---|---|
-| **v0.1, proof of concept** (to share with the greater OLPC community; owner, 2026-12-09) | Both XOs boot one SD card; base system; XWEETX (modern Sugar if M2b has passed, else classic 0.96.3) and the desktop with switching; **Sugar's activities: WP-12's reference set launches, saves to the Journal and resumes** (the first priority within v0.1); Wi-Fi; DCON (backlight/mono); xiox v1 (one host, CoderBot preset). **No app sharing / collaboration.** Performance work only where it blocks a usable POC; the full pass (M2c) follows. |
+| **v0.1, proof of concept** (to share with the greater OLPC community; owner, 2026-12-09; narrowed the same day) | The XO-1 and the XO-4 boot one SD card; base system; **modern Sugar** with **WP-12's reference activities**: each launches, saves to the Journal and resumes (Chat without sharing); Wi-Fi. Performance work only where it blocks a usable POC; the full pass (M2c) follows. **No app sharing / collaboration.** |
+| **v0.2** | Moved from v0.1 (2026-12-09): the desktop session and switching (section 9); DCON outdoor mono mode (the backlight already works); xiox v1 (one host, CoderBot preset). Collaboration in v0.2 or v0.3. |
 | **v0.2 or v0.3** | Collaboration (activity sharing between XOs) on Sugar's Telepathy stack (section 12, Collaboration). |
 | **v1** | Collaboration included; everything in v0.x hardened; measured performance targets met on both XOs. |
 
@@ -406,8 +407,8 @@ Seven milestones, each with a hardware exit test, move as fast as the hardware a
    first, then falling back to classic (section 1).
    **M2a Recon parity:** our home view measured against the stock OS on the same XO-1, same protocol, medians of 3
    (`docs/BASELINE.md`). Memory and speed claims wait for it.
-   **M2c XO-1 performance pass** (owner, 2026-12-09; WP-19): after v0.1 (the full system, Sugar's activities
-   working), an in-depth optimisation of the whole XO-1
+   **M2c XO-1 performance pass** (owner, 2026-12-09; WP-19): after v0.1 (both XOs, modern Sugar and its
+   reference activities, Wi-Fi), an in-depth optimisation of the whole XO-1
    image, every change measured on the XO-1 with the M2a protocol and kept only if it wins.
 4. **M3 XO-4 boots:** kernel bring-up, then Sugar on the XO-4.
 5. **M4 Wi-Fi decided:** NetworkManager backend chosen, WP-HW2 verdict.

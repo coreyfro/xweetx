@@ -26,6 +26,9 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.1 narrowed (your OK, 2026-12-09):** the community POC is the XO-1 and XO-4 on one SD card running modern
+  Sugar with the 10 reference activities (each launches, saves to the Journal, resumes) and Wi-Fi. Desktop switching,
+  DCON outdoor mode and xiox move to v0.2 (SPEC section 10).
 - **Your direction, recorded (2026-12-09):** the XO-1 is the king of our x86 platform; the XO-1 and XO-4 are the
   targets and every other model is a stretch goal. New milestone **M2c** and work package **WP-19**: an in-depth XO-1
   performance pass, every change measured on .152 and kept only if it wins. **Order (your call):** Sugar's activities
