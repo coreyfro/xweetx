@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Wed, 9 Dec 2026 02:30:00 +0000
+Subject: [PATCH] libsugarext: link the event controller library
+
+sugar-gesture-grabber.c calls sugar_event_controller_handle_event(),
+_get_state() and _reset(), which live in libsugar-eventcontroller, but
+libsugarext was not linked against it, so it carried no DT_NEEDED for
+it. With immediate binding (-z now) libsugarext.so cannot be opened on
+its own; GObject Introspection then falls through to the next library
+in the SugarExt typelib and fails with "undefined symbol:
+acme_volume_alsa_new" on the first SugarExt call (jarabe/model/sound.py).
+
+event-controller is built before this directory (SUBDIRS), so the .la
+exists when libsugarext links.
+
+Upstream-Status: Pending
+---
+diff --git a/src/sugar3/Makefile.am b/src/sugar3/Makefile.am
+index addb15b..f2da64e 100644
+--- a/src/sugar3/Makefile.am
++++ b/src/sugar3/Makefile.am
+@@ -29,7 +29,8 @@ libsugarext_la_CFLAGS = \
+ 	$(WARN_CFLAGS)
+ 
+ libsugarext_la_LDFLAGS = $(LDADD)
+-libsugarext_la_LIBADD = $(EXT_LIBS)
++libsugarext_la_LIBADD = $(EXT_LIBS) \
++	$(top_builddir)/src/sugar3/event-controller/libsugar-eventcontroller.la
+ 
+ libsugarext_la_SOURCES =		\
+ 	$(BUILT_SOURCES)		\
