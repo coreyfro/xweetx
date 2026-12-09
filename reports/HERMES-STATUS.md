@@ -2,12 +2,54 @@
 
 ## Resume here
 
-**Instruction 20 item 2 DONE: attempt 15 built — check-elf strict PASS (493 ELF, 0 SSE/half-float/3DNow!), the new 13-typelib probe OK, rootfs.tar sha256 `d8062c08…c064d` saved to smarty `~/Build/Apps/artifacts/attempt15/` (verified). Item 3 (.152 session) starting. 2026-12-09 ~00:05 UTC.**
+**Instruction 20 item 2 DONE: attempt 15 built — check-elf strict PASS (493 ELF, 0 SSE/half-float/3DNow!), the new 13-typelib probe OK, rootfs.tar sha256 `d8062c08…c064d` saved to smarty `~/Build/Apps/artifacts/attempt15/` (verified). Item 3 (.152 session) IN PROGRESS — shell now reaches main.py:366; pkexec (polkit) is the last startup blocker; details below. 2026-12-09 ~01:00 UTC.**
 - **Two build failures on the way, both fixed on try 1** (detail in git: e1777c0, 0d38082): (1) gtksourceview3 vs GCC 14.3's new default-error `-Wincompatible-pointer-types` (one latent harmless type-pun in the 2017 code) -> per-package CFLAGS downgrade; the cast-patch alternative stands if the architect prefers. (2) libxklavier's `iso-codes` dependency does not exist in Buildroot, and no iso-codes release (3.79 last-3.x, 4.20.1 — verified from the tarballs) ships the flat XML the runtime reader wants; Sugar 0.122 never calls the reader (zero callers of `xkl_get_country_name`/`xkl_get_language_name`; keyboard.py uses Xkl.Engine/ConfigRec only) -> dependency replaced by a minimal stub `iso-codes.pc` (prefix=/usr) via PRE_CONFIGURE hook. **Architect flag**: real country/language names would need the reader patched to JSON or old XML vendored — his call, not blocking.
 - **Item 3 session plan (.152, lock `apps` ttl 240)**: load attempt 15 as `modern`; start X (fbdev) + shell — first build that can start it (Soup 3.0 + GtkSource 3.0 + Xkl 1.0 + lazy-load patch). Then, each with the asyncio A/B (sitecustomize switch, attempt 14's method), 3 runs, into `reports/apps-asyncio-patch-2026-12-08.md` beside attempt 14's numbers: (a) home view (F3 screenshot via the HOST xwd — xwd is not in the modern tree; `free -m`), (b) M2b (home-view memory after 2 idle min vs classic 37 MB; three launches of Write/Calculate — whichever the trees have — time to first window), (c) hello window. Plus: View Help absent from an activity palette, View Source opens (one screenshot). Procedure: `reports/instr17-item3b-runbook.md`; traps: /var/log is tmpfs (copy logs off before any reboot), no pgrep (ps w), S90xweetx-session must stay dead, smarty is PST / .152 is UTC.
 - **Attempt-14 tree** is loaded as `modern` and mounted; the attempt-15 load replaces it (load keeps /home/olpc). Attempt-14 tar safe in `~/Build/Apps/artifacts/attempt14/` (`6e5e67d4…1ba69`).
 - **Next after item 3**: Instruction 17 item 3d (M2a re-run, 3 cold boots), then Instruction 18 item 4b-d (geode trial kernel `iopl` — buildable now that attempt 15 is done; `scripts/build-alt-kernel.sh` + `xo-kernel try` under the lock; fbdev + active kernel restored after).
 - **Tooling trap**: a literal `XO_SUGAR_TREE=modern` inside heredocs sometimes arrives as `***` — prefer `chroot /mnt/xosugar-modern …` while the tree is mounted, or verify counts after writing scripts to the card.
+
+## Modern shell startup on .152 — Instruction 20 item 3 (in progress)
+
+**Where it stands (2026-12-09 ~01:00 UTC):** attempt 15 is loaded as `modern`, X runs on fbdev
+(`10-fbdev.conf` present), and the Sugar shell now starts all the way to `jarabe/main.py:366`
+(brightness setup) — the last stage before the home view. `metacity`, the session `dbus-daemon`,
+`at-spi-bus-launcher` and `at-spi2-registryd` are all up. Three startup blockers were found, in
+order; two are fixed tree-side, one is a missing build dependency:
+
+1. **GSettings schemas (fixed tree-side).** `gschemas.compiled` was absent from the tree, and the
+   three raw schema XMLs (`org.gnome.metacity`, `org.gtk.Settings.Debug`, `org.sugarlabs.*`) shipped
+   mode **600**, so `glib-compile-schemas` could not read them. Recompiled all three to mode 644 with
+   the host `glib-compile-schemas`; the shell then got past `No GSettings schemas are installed`.
+   *Build bug:* the sugar3/metacity/gtk3 recipes must install the XML into staging and compile it
+   (the `.packaging` step only installs the compiled file if staging has the XML — it didn't).
+2. **libsugarext (fixed tree-side).** `libsugarext-18.so` calls into `libsugar-eventcontroller-18`
+   but carries no `DT_NEEDED` for it (the eventcontroller link is commented out in
+   `extensions/Makefile.am`), so the shell died with `undefined symbol: acme_volume_alsa_new` on
+   `import sugar`. Fixed with `patchelf --add-needed libsugar-eventcontroller-18.so`.
+   *Build bug (rule 12 — architect's call):* the recipe should add `-lsugar-eventcontroller` to
+   libsugarext's `LDADD`/`LIBS` (or run a post-install patchelf hook) so every image ships it.
+3. **pkexec (REMAINING — the current blocker).** `jarabe/model/brightness.py:_setup` runs
+   `pkexec sugar-backlight-setup` via `GLib.spawn_command_line_sync`; the spawn failure raises
+   `GLib.GError: Failed to execute child process "pkexec"`. The tree has the sugar helpers
+   (`/usr/bin/sugar-backlight-setup`, `sugar-backlight-helper`) and the polkit `.policy` files
+   (`org.sugar.brightness.policy`, `org.sugar.serial-number.policy`), but **`BR2_PACKAGE_POLKIT is
+   not set`**, so `pkexec`/`polkitd` are absent. *Fix:* enable `BR2_PACKAGE_POLKIT` — a missing
+   runtime dependency, the category Hermes may add — then rebuild.
+
+**Recommended path to finish item 3:** enable `BR2_PACKAGE_POLKIT`, bake fixes 1 and 2 into the
+recipes (so a reload doesn't wipe them), rebuild as attempt 16, reload `modern`, start the shell,
+screenshot the home view (host `xwd`), then run the item-3 A/B measurements. The recipe changes for
+1 and 2 are rule 12 (architect's call); the polkit enable is an allowed dependency add. **Holding for
+the architect's GO before the rebuild** — a reload wipes the tree-side fixes, so the recipe fixes
+should land first. (Orphaned `metacity` pid from the dead shell run should be cleaned before the
+next start.)
+
+**Evidence:** shell traceback in
+`.152:/mnt/xosugar-modern/home/olpc/.sugar/default/logs/shell.log`
+(`main.py:366 -> brightness.py:56 -> pkexec`); `BR2_PACKAGE_POLKIT is not set` in
+`output/xo1-modern/.config`; `pkexec` and `usr/lib/polkit-1` absent from the tree while the sugar
+helpers + `.policy` files are present.
 
 ## The FRESH question (architect's Instruction 19, answered plainly)
 
