@@ -18,6 +18,13 @@ Either one raises AttributeError when that path draws. The patch uses `get_pixbu
 2. **Attempt 19 on smarty while you're on the XO:** pull and mirror, then run `make sugar-toolkit-gtk3-dirclean` in
    build.sh's output directory, then `DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot` with **no FRESH** (no
    config change). Checks: check-elf strict and the probe. Save the tar to `artifacts/attempt19/`.
+**Before you load anything on .152:** an independent read-only check at ~16:55 UTC found six processes left over
+from the 09:35 crash, all still running in the modern chroot: dbus-launch, two dbus-daemons, at-spi-bus-launcher,
+metacity and at-spi2-registryd. Together they hold about 31 MB. Stop them (`xo-sugar-chroot stop`, or kill those
+PIDs) before any load or measurement, or every memory number will be off by that much. The same check confirmed the
+crash was `iconentry.py:57` (fixed by 0004). It also found no `owner.key.pub` in the attempt-16 tree, which is the
+missing-ssh-keygen problem that Instruction 23 fixes.
+
 3. **Measure on attempt 19, not 18:** load it (keeps /home/olpc, so the profile and settings should survive; say if
    they don't), then the measurements (Instruction 20 item 3, archived in `docs/history/mailbox-systems.md`). If the
    shell log shows any AttributeError or Traceback, put the first one in your status with `file:line`.
