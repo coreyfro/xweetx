@@ -1,0 +1,64 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Wed, 9 Dec 2026 09:10:00 +0000
+Subject: [PATCH] Make the profile with a key type OpenSSH still has; keep
+ settings without dconf
+
+Two first-run failures on a current system, found on an OLPC XO-1:
+
+- The intro made the user's identity key with "ssh-keygen -t dsa".
+  OpenSSH 10 removed DSA, so the key was never made, the profile never
+  became valid, and the intro came back. Try ed25519, then RSA, then
+  DSA (old systems). sugar3.profile reads all three (toolkit patch).
+- Without dconf, GLib keeps GSettings in memory, so the nick and colour
+  chosen in the intro were gone at the next start. When the dconf GIO
+  module is absent, the sugar script selects GLib's keyfile backend
+  (no daemon; ~/.config/glib-2.0/settings/keyfile).
+
+Upstream-Status: Pending
+---
+diff --git a/bin/sugar.in b/bin/sugar.in
+index b7e8d60..e805830 100644
+--- a/bin/sugar.in
++++ b/bin/sugar.in
+@@ -32,6 +32,14 @@ if test -z "$SUGAR_ACTIVITIES_HIDDEN"; then
+     export SUGAR_ACTIVITIES_HIDDEN="$sugardatadir/activities.hidden"
+ fi
+ 
++# Without dconf, GLib keeps GSettings in memory and the profile (nick,
++# colour) is lost each session, so the intro returns every time. Store
++# them in GLib's keyfile backend then (no daemon needed).
++if test -z "$GSETTINGS_BACKEND" && \
++   ! ls @prefix@/lib/gio/modules/libdconfsettings.so >/dev/null 2>&1; then
++    export GSETTINGS_BACKEND=keyfile
++fi
++
+ export GTK2_RC_FILES="@prefix@/share/sugar/data/sugar-$SUGAR_SCALING.gtkrc"
+ 
+ if ! test -f "$GTK2_RC_FILES"; then
+diff --git a/src/jarabe/intro/window.py b/src/jarabe/intro/window.py
+index c7e71cc..e52fbec 100644
+--- a/src/jarabe/intro/window.py
++++ b/src/jarabe/intro/window.py
+@@ -80,10 +80,17 @@ def create_profile(user_profile):
+ 
+     logging.debug("Generating user keypair")
+ 
+-    cmd = "ssh-keygen -q -t dsa -f %s -C '' -N ''" % (keypath, )
+-    (s, o) = subprocess.getstatusoutput(cmd)
+-    if s != 0:
+-        logging.error('Could not generate key pair: %d %s', s, o)
++    # OpenSSH 10 removed DSA; try the modern types first. The key is only
++    # the user's identity (sugar3.profile reads any of these types).
++    for key_type in ('ed25519', 'rsa', 'dsa'):
++        cmd = "ssh-keygen -q -t %s -f %s -C '' -N ''" % (key_type, keypath)
++        (s, o) = subprocess.getstatusoutput(cmd)
++        if s == 0:
++            break
++        logging.warning('Could not generate a %s key pair: %d %s',
++                        key_type, s, o)
++    else:
++        logging.error('Could not generate key pair')
+ 
+     logging.debug("User keypair generated")
+ 

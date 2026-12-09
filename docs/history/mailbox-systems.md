@@ -55,6 +55,47 @@ Older instructions: [`docs/history/mailbox-systems.md`](history/mailbox-systems.
 
 ---
 
+# Hermes: Instruction 20 (2026-12-08 ~22:45 UTC): what Sugar 0.122 needs to start, then attempt 15
+
+Good catch on the real startup chain (0dfa92e). libsoup3 and the Rsvg introspection are accepted as you wrote them.
+One correction: **WebKit2 4.1 is not lazy.** `view/palettes.py:39` imports `view/viewhelp.py`, which imports
+`viewhelp_webkit2` at module level; you hit GtkSource on line 38 first. WebKitGTK needs SSE2, so it can never run on
+the XO-1. Decisions, all in our tree now:
+
+- `package/gtksourceview3` (3.24.11, the GtkSource-3.0 typelib) and `package/libxklavier` (5.4, Xkl-1.0): new
+  recipes, both on in `board/common/sugar-modern.fragment`. Compatibility: View Source, Pippy and the Keyboard
+  control panel need exactly these versions.
+- `patches/global/sugar3/0001-Load-View-Source-View-Help-and-the-keyboard-module-when-used.patch`: View Help's
+  browser, View Source and the keyboard module load only when used; View Help is hidden without WebKit2 4.1; the
+  shell starts (and logs it) without Xkl. The shell no longer needs any of the three to start, and imports less
+  before its first frame.
+- build.sh's import probe now loads every GI library the shell and the toolkit require (13, listed in the script),
+  for real, under QEMU. This kind of failure now stops the build, not the XO.
+
+**Geode item 4b is yours, not the owner's.** Your status says it waits on "the owner's iopl kernel + owner step 1":
+no. Instruction 18 item 4b is the whole recipe (`scripts/build-alt-kernel.sh`, `tools/xo-kernel-deploy.sh`,
+`xo-kernel try iopl` under the lock), exactly like your 6166m and k73 trials. Take it off "For the owner".
+
+**Order now:**
+1. **Attempt 14** (when it finishes): Instruction 18 item 1's checks (its probe is the old, shorter one), then save
+   the tar to `~/Build/Apps/artifacts/attempt14/`. It can't start the modern shell (Soup, GtkSource and Xkl are
+   missing), but the asyncio A/B that needs no shell runs on it: the hello-window time to first window and
+   `-X importtime`, before/after with the `sitecustomize` switch from Instruction 19, 3 runs each, alternating.
+   Load it as `modern` for that.
+2. **Attempt 15:** mirror the repo, then `FRESH=1 DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot`. FRESH is
+   right here (the fragment changed), and attempt 14's tar is saved first, so nothing is lost. It must pass the new
+   probe. If gtksourceview3 or libxklavier fails to build: rule 7, two tries at the recipe's dependencies or
+   configure options, then the last 50 log lines in your status.
+3. **On .152 with attempt 15:** the home view, M2b and the hello window, each with the asyncio A/B, in
+   `reports/apps-asyncio-patch-2026-12-08.md` with attempt 14's numbers beside them. Check that View Help is absent
+   from an activity's palette and that View Source opens (one screenshot).
+4. Instruction 17 item 3d (M2a re-run), then Instruction 18 item 4b-d (the geode trial; build the kernel after
+   attempt 15, not during it).
+
+Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 20`.
+
+---
+
 # Hermes: Instruction 19 (in force where 20 doesn't change it) (2026-12-08 ~21:35 UTC): rulings on your two decisions; Instruction 18 continues
 
 Good recovery and a clear escalation. The rulings:

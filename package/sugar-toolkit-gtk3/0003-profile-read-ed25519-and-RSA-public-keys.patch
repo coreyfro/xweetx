@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Wed, 9 Dec 2026 09:10:00 +0000
+Subject: [PATCH] profile: read ed25519 and RSA public keys, not only DSA
+
+OpenSSH 10 removed DSA, so a profile made on a current system holds an
+ed25519 or RSA key (sugar patch "Make the profile with a key type
+OpenSSH still has"). The key is only the user's identity: accept all
+three types and keep returning the part after the type, as before.
+
+Upstream-Status: Pending
+---
+diff --git a/src/sugar3/profile.py b/src/sugar3/profile.py
+index 1360830..b14616c 100644
+--- a/src/sugar3/profile.py
++++ b/src/sugar3/profile.py
+@@ -87,12 +87,13 @@ class Profile(object):
+             logging.exception('Error reading public key')
+             return None
+ 
+-        magic = 'ssh-dss '
++        # DSA was Sugar's key type; OpenSSH 10 removed it, so newer
++        # profiles hold an ed25519 or RSA key.
+         for line in lines:
+             line = line.strip()
+-            if not line.startswith(magic):
+-                continue
+-            return line[len(magic):]
++            for magic in ('ssh-dss ', 'ssh-ed25519 ', 'ssh-rsa '):
++                if line.startswith(magic):
++                    return line[len(magic):]
+         else:
+             logging.error('Error parsing public key.')
+             return None
