@@ -70,6 +70,9 @@ for ns, v in [("TelepathyGLib", "0.12"), ("Gtk", "3.0"), ("Gdk", "3.0"), ("GdkX1
               ("Gst", "1.0"), ("Wnck", "3.0"), ("SugarExt", "1.0"), ("SugarGestures", "1.0"), ("Soup", "3.0"),
               ("Rsvg", "2.0"), ("GtkSource", "3.0"), ("Xkl", "1.0")]:
     gi.require_version(ns, v); importlib.import_module("gi.repository." + ns)
+# Resolve one SugarExt GType: this opens libsugarext.so for real (a typelib import alone does not), which is
+# where its missing link to libsugar-eventcontroller showed (.152, 2026-12-09).
+from gi.repository import SugarExt; SugarExt.VolumeAlsa.__gtype__
 print("import probe: OK")' || { echo "import probe FAILED" >&2; exit 6; }
 fi
 for f in rootfs.tar rootfs.ext2; do [ -f "$O/images/$f" ] && echo "$f: $(sha256sum "$O/images/$f")"; done

@@ -1,0 +1,107 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Wed, 9 Dec 2026 02:30:00 +0000
+Subject: [PATCH] Set the brightness without pkexec when the user may
+
+The brightness model ran "pkexec sugar-backlight-setup" when the shell
+started and "pkexec sugar-backlight-helper" for every change. On a
+system without polkit the first spawn raised GLib.Error and stopped the
+shell before the home view.
+
+polkit is a daemon on the system bus; a 256 MB OLPC XO-1 should not
+carry it only to set one sysfs file that the image already makes
+writable for the session user's group. So:
+
+- Find the backlight under /sys/class/backlight when the
+  /var/run/sugar-backlight link is absent, and skip the setup helper
+  when pkexec is not installed.
+- Read brightness and max_brightness directly (no helper process).
+- Write directly when the user may; fall back to pkexec when it exists,
+  else log a warning instead of raising.
+
+Systems with polkit and the setup link behave as before.
+
+Upstream-Status: Pending
+---
+diff --git a/src/jarabe/model/brightness.py b/src/jarabe/model/brightness.py
+index e046d4f..6da936a 100644
+--- a/src/jarabe/model/brightness.py
++++ b/src/jarabe/model/brightness.py
+@@ -13,6 +13,8 @@
+ # You should have received a copy of the GNU General Public License
+ # along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ 
++import glob
++import logging
+ import os
+ 
+ from gi.repository import GLib
+@@ -52,6 +54,11 @@ class Brightness(GObject.GObject):
+         self._restore()
+ 
+     def _setup(self):
++        # Without polkit (no pkexec) the backlight is found directly in
++        # get_path(); spawning a missing pkexec raised and stopped the shell.
++        if os.path.exists(self._SUGAR_LINK) or \
++                GLib.find_program_in_path('pkexec') is None:
++            return
+         cmd = 'pkexec sugar-backlight-setup'
+         GLib.spawn_command_line_sync(cmd)
+ 
+@@ -76,7 +83,25 @@ class Brightness(GObject.GObject):
+         self._monitor_changed_hid = \
+             self._monitor.connect('changed', self.__monitor_changed_cb)
+ 
++    _FILES = {'get-brightness': 'brightness',
++              'get-max-brightness': 'max_brightness',
++              'set-brightness': 'brightness'}
++
++    def _file(self, option):
++        path = self.get_path()
++        if path is None:
++            return None
++        return os.path.join(path, self._FILES[option])
++
+     def _helper_read(self, option):
++        # Read sysfs directly: no helper process on a 256 MB machine.
++        name = self._file(option)
++        if name is not None:
++            try:
++                with open(name) as f:
++                    return f.read().strip()
++            except OSError:
++                logging.exception('Cannot read %s', name)
+         cmd = 'sugar-backlight-helper --%s' % option
+         result, output, error, status = GLib.spawn_command_line_sync(cmd)
+         if status != 0:
+@@ -84,6 +109,19 @@ class Brightness(GObject.GObject):
+         return output.rstrip(b'\0\n')
+ 
+     def _helper_write(self, option, value):
++        # Write directly when the session user may (the image makes the
++        # brightness file group-writable); pkexec only as a fallback.
++        name = self._file(option)
++        if name is not None and os.access(name, os.W_OK):
++            try:
++                with open(name, 'w') as f:
++                    f.write('%d\n' % value)
++                return
++            except OSError:
++                logging.exception('Cannot write %s', name)
++        if GLib.find_program_in_path('pkexec') is None:
++            logging.warning('Cannot set the brightness: no write access and no pkexec')
++            return
+         cmd = 'pkexec sugar-backlight-helper --%s %d' % (option, value)
+         GLib.spawn_command_line_sync(cmd)
+ 
+@@ -127,6 +165,10 @@ class Brightness(GObject.GObject):
+         if self._path is None:
+             if os.path.exists(self._SUGAR_LINK):
+                 self._path = self._SUGAR_LINK
++            else:
++                devices = sorted(glob.glob('/sys/class/backlight/*'))
++                if devices:
++                    self._path = devices[0]
+         return self._path
+ 
+     def get_brightness(self):
