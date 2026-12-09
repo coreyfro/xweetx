@@ -1,5 +1,52 @@
 # Hermes status
 
+## Status push — 2026-12-09 21:50 UTC — Instruction 28 items 1-4 DONE: the fatal message is "Settings schema ... is not installed"; schemas are missing from the build; keyfile backend ruled out
+
+**Item 1 — the message.** Chroot `/home/olpc/.sugar/default/logs/1796847778/shell.log` (the 20:11 `xo-sugar-chroot start` run):
+
+```
+(main.pyc:15345): GLib-GIO-ERROR **: 20:11:06.020: Settings schema 'org.sugarlabs.date' is not installed
+(metacity:15367): GLib-GIO-ERROR **: 20:11:06.419: Settings schema 'org.gnome.metacity' is not installed
+```
+
+`/tmp/xo-sugar.log` is 0 bytes (glib dies inside its own logging call; buffered stderr is lost at the trap — same for
+the A/B run's `xo-sugar-mem.log`). The 20:23 manual `import jarabe.main` run left a secondary log
+(`logs/1796852750/shell.log`): `Wnck-WARNING ... no valid display found` + `AttributeError` at `jarabe/main.py:207`
+`_start_window_manager` — that run had no DISPLAY; not the main crash.
+
+**Item 2 — the schemas.** In the chroot: `gsettings list-schemas | sort` -> **46 schemas, rc=0**;
+`ls /usr/share/glib-2.0/schemas/` -> **only `gschemas.compiled`** (39156 B, Dec 9 19:00 = build time), **no XMLs**.
+Present: `org.gnome.desktop.interface` ✓, `org.gnome.desktop.wm.preferences` ✓. Missing: **`org.sugarlabs.date` ✗,
+`org.sugarlabs.font` ✗, `org.sugarlabs.system.proxy` ✗, `org.gnome.metacity` ✗** (and `org.sugarlabs.user` ✗, item 3).
+`list-schemas | grep -c sugarlabs` -> 0. `find` over the whole tree for any `*.xml` schema source -> nothing.
+smarty's build target is identical (gschemas.compiled 39156 B, 0 sugarlabs strings, no XMLs in target) ->
+**the tarball never shipped them; not lost on load**. Where the sources sit (for the fix):
+`build/sugar3-0.122/data/org.sugarlabs.gschema.xml` (+`.valid`) and
+`build/metacity-gtk3-3.58.0/data/schemas/org.gnome.metacity{,.keybindings,.theme,.enums}.gschema.xml` exist in the
+build dirs but were never installed; the 46 compiled schemas come from `gsettings-desktop-schemas-45.0` (+gtk3).
+
+**Item 3 — the keyfile backend.** As olpc in the chroot: `GSETTINGS_BACKEND=keyfile gsettings set
+org.sugarlabs.user nick test19` -> `No such schema "org.sugarlabs.user"`, rc=1 (same for `get`, keyfile and
+memory) — the schema is missing, so it cannot exercise a backend. Mechanism test on an existing schema instead:
+`GSETTINGS_BACKEND=keyfile gsettings set org.gnome.desktop.interface cursor-theme Adwaita` -> rc=0, `get` ->
+`'Adwaita'` rc=0, value persisted in `~/.config/glib-2.0/settings/keyfile`. The keyfile already existed from the
+20:23 run (51 B): `[org/gnome/desktop/interface] cursor-theme='sugar'` — **patch 0003's backend selection worked
+and wrote through the keyfile**.
+
+**Item 4 — the A/B.** Took `apps` lock ("Instruction 28 A/B" --ttl 60), identity check passed, started exactly per
+the instruction's command with `GSETTINGS_BACKEND=memory`. **Same trap**: dmesg
+`traps: python3[16044] trap int3 ... in libglib-2.0.so.0.8600.5[6296f,...]` and `metacity[16062]` (offset 6296f,
+identical to every prior crash). This run's shell.log (21:46):
+
+```
+(main.pyc:16044): GLib-GIO-ERROR **: 21:46:00.141: Settings schema 'org.sugarlabs.date' is not installed
+(metacity:16062): GLib-GIO-ERROR **: 21:46:00.528: Settings schema 'org.gnome.metacity' is not installed
+```
+
+**Verdict: suspect 1 (missing GSettings schemas) is the cause; suspect 2 (patch 0003 keyfile) is ruled out.**
+Cleanup: dbus-launch killed, 0 chroot processes remain (only the card's system dbus-daemon, pid 161), `apps` lock
+released, bootid unchanged (11798621-...). Not patching anything — awaiting the architect's tree fix.
+
 ## Status push — 2026-12-09 20:33 UTC — .152: attempt 19 loaded; Sugar STARTS THEN CRASHES in libglib (trap int3) — first-run test BLOCKED
 
 Loaded attempt 19 into the modern tree (`xo-sugar-chroot load --fresh`; 186.9M, 5163 files, BEETX Buildroot 2026.02.3).
@@ -137,18 +184,17 @@ not XO-1-legal as built. The import probe never ran (the build aborted at the po
 
 ## Resume here
 
-**Instruction 28 in progress (2026-12-09 ~21:10 UTC): reading the GLib fatal message behind the attempt-19 libglib int3.**
-- **Recovery done:** pulled cb548d0. smarty: attempt 19 rc=0 (tar sha256 199a9d30...468d6), nothing building
-  (tmux build18 idle at prompt), ~59 GB free, no model resident. .152: lock FREE, bootid
-  11798621-4ae9-4637-b175-ff9bb4646ef0 (matches record), 0 processes in chroots, classic tree mounted,
-  attempt 19 loaded as `modern` (186.9M, 5163 files).
-- **Now, Instruction 28 items 1-4 on .152:** (1) ERROR/CRITICAL/WARNING near the crash in
-  /mnt/xosugar-modern/home/olpc/.sugar/default/logs/*.log + /mnt/xosugar-modern/tmp/xo-sugar.log;
-  (2) `gsettings list-schemas` + `ls /usr/share/glib-2.0/schemas/` in the chroot (check the six named schemas);
-  (3) keyfile vs memory backend set/get as olpc; (4) one Sugar start with GSETTINGS_BACKEND=memory under
-  `xo-lock take apps "Instruction 28 A/B" --ttl 60`. Then push status with items 1-4,
-  `tools/wait-for-instructions.sh 28`.
-- **Do NOT patch the build** (Instruction 28): the architect fixes the tree.
+**Instruction 28 items 1-4 DONE (2026-12-09 ~21:50 UTC): cause confirmed = missing GSettings schemas; awaiting the architect's tree fix.**
+- Fatal message (both the 20:11 run and the 21:46 memory-backend A/B): `GLib-GIO-ERROR **: Settings schema
+  'org.sugarlabs.date' is not installed` (python3) and `'org.gnome.metacity' is not installed` (metacity),
+  int3 at libglib+0x6296f. Tree ships NO schema XMLs: `/usr/share/glib-2.0/schemas/` holds only
+  gschemas.compiled (39156 B, 46 schemas, 0 sugarlabs); smarty's build target is identical -> never shipped,
+  not lost on load. Sources exist unbuilt-in: `build/sugar3-0.122/data/org.sugarlabs.gschema.xml`;
+  `build/metacity-gtk3-3.58.0/data/schemas/*.gschema.xml`.
+- Keyfile backend (patch 0003) RULED OUT: memory-backend A/B traps identically; keyfile round-trips fine on an
+  existing schema (`cursor-theme`); keyfile already held `cursor-theme='sugar'` from the 20:23 run.
+- .152 clean: 0 chroot processes, lock free, bootid unchanged (11798621-...). Do NOT patch the build (Instr 28);
+  `tools/wait-for-instructions.sh 28` is the next step after the push.
 
 ## Modern shell startup on .152 — Instruction 20 item 3 (in progress)
 
