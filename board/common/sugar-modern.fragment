@@ -83,3 +83,10 @@ BR2_PACKAGE_GST1_PLUGINS_BASE_PLUGIN_VORBIS=y
 # level, apisocket.py:25 imports gwebsockets.server, and main.py:158 starts the socket. Recipe:
 # package/python3-gwebsockets (PyPI sdist 0.7, identical to the sugarlabs v0.7 tag).
 BR2_PACKAGE_PYTHON3_GWEBSOCKETS=y
+# ssh-keygen only (architect, 2026-12-09): Sugar's first run makes the user's identity key with ssh-keygen (jarabe
+# intro/window.py), and the card has dropbear, not OpenSSH. Key utilities only: no ssh client, no sshd (dropbear
+# stays the server). Sugar patch 0003 asks for ed25519, since OpenSSH 10 has no DSA.
+BR2_PACKAGE_OPENSSH=y
+# BR2_PACKAGE_OPENSSH_CLIENT is not set
+# BR2_PACKAGE_OPENSSH_SERVER is not set
+BR2_PACKAGE_OPENSSH_KEY_UTILS=y
