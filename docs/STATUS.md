@@ -26,6 +26,13 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Modern Sugar gets to the last step before the home view (2026-12-09):** on the XO-1, attempt 15's shell ran up
+  to brightness setup. Its three startup blockers are now fixed in the recipes, not by hand:
+  - GSettings schemas are compiled at post-build.
+  - libsugarext is linked to the event-controller library: a toolkit patch for an upstream underlinking bug.
+  - Brightness works without polkit: a Sugar patch writes sysfs directly. No new daemon on the 256 MB machine.
+
+  Hermes builds attempt 16 next, then takes the home-view screenshot and its measurements (Instruction 21).
 - **The asyncio patch works on the XO-1 (2026-12-08):** a GTK window's time to first draw went from 5.94 s to
   4.55 s (-1.39 s, -23%) and memory from 34.3 to 31.3 MB, median of 3 alternating runs on the same build
   (`reports/apps-asyncio-patch-2026-12-08.md`). The "before" side reproduces the unpatched build's 5.94 s of
