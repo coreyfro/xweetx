@@ -26,6 +26,10 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Your decision, recorded (2026-12-09):** one root image per model on the SD card is fine, and the XO-1 keeps 3DNow!
+  where it gives real gains (XO-4 keeps NEON). SPEC section 1 and 4, WP-17 (rewritten), README and the briefing now
+  say so; `check-elf.sh` lists 3DNow! but no longer fails on it. GCC emits almost none on its own, so any gain will come
+  from packages with their own 3DNow! code, each enabled only after a measurement on .152.
 - **Attempt 18 failed the XO-1 instruction check (2026-12-09, ~17:22 UTC), fixed for attempt 19:** OpenSSL, new in the
   image for `ssh-keygen`, came with 6518 SSE instructions, which the XO-1 can't run. Hermes caught it at the gate and
   asked before rebuilding. OpenSSL is now built as plain C (`no-asm` in `external.mk`), like GnuTLS and Python's
