@@ -2,27 +2,21 @@
 
 ## Resume here
 
-**Instruction 29 item 3 in progress (2026-12-09 ~23:15 UTC): memory A/B measured; hello-window A/B (6 blocks) running in background (proc_9db8599bb118, log ~/.hermes/cache/scratch/ab-blocks.log).**
-- Attempt 20 loaded; FIRST-RUN TEST PASSED (intro once via XTEST injector -> profile created -> restart straight
-  to home view; no traps).
-- **M2b home-view memory A/B DONE (2+ min idle, home view, single-shot):**
-  | metric | A after (as built) | B before (+sitecustomize) | delta |
-  |---|---|---|---|
-  | jarabe.main RSS | 59268 kB (57.9 MB) | 60368 kB (59.0 MB) | +1100 kB |
-  | datastore-service RSS | 24808 kB (24.2 MB) | 26192 kB (25.6 MB) | +1384 kB |
-  | metacity RSS | 16968 kB | 17140 kB | +172 kB |
-  | Xorg RSS | 10648 kB | 10632 kB | -16 kB |
-  | MemAvailable | 115452 kB (112.7 MB) | 113992 kB (111.3 MB) | -1460 kB |
-  | zram swap used | 10288 kB (10.0 MB) | 12336 kB (12.0 MB) | +2048 kB |
-  | loadavg | 0.15/0.28/0.23 | 0.07/0.19/0.22 | - |
-  Services present per M2a parity: mission-control-5 (5936/5924 kB), telepathy-salut (9484 kB), avahi-daemon x2.
-  Interpretation: preloading asyncio (pre-patch profile) costs ~1-1.4 MB RSS in the python processes; the patched
-  tree (as built) keeps the shell leaner. A-side sanity hello window: entry=2350 imports=5270 window=6140
-  show_all=6210 draw=6280 ms, rss_kb=34136, gl_maps=0 (software rendering confirmed).
-- Next: hello-window A/B blocks finish -> write reports/apps-asyncio-patch-2026-12-08.md (attempt 20 section:
-  memory A/B + hello-window table + importtime asyncio counts) -> remove sitecustomize (tree as built) ->
-  verify 0 processes + lock free -> push -> tools/wait-for-instructions.sh 29.
-- View Help/View Source checks remain BLOCKED (modern tree has no activities) - will state so in the report.
+**Instruction 29 COMPLETE (2026-12-09 ~23:25 UTC): attempt 20 built, loaded, first-run test PASSED, measurements reported. Waiting on the architect.**
+- Attempt 20: FRESH build rc=0 (check-elf PASS 498 ELFs/0 SSE/0 3DNow!, probe OK incl. 17-schema assert);
+  tar smarty `~/Build/Apps/artifacts/attempt20/rootfs.tar` sha256 `363ef002...d848315`; loaded on .152
+  (`load --fresh`, gschemas.compiled sha256 48d56edc... byte-identical; 25 org.sugarlabs.* schemas in tree).
+- **First-run test PASSED**: intro once (drove it with the XTEST injector - colour click, Adult, Done;
+  owner.key generated; keyfile holds nick/color/group-label), restart -> straight to home view, no intro,
+  no traps. Screenshots: reports/evidence/attempt20/.
+- **Measurements reported** in reports/apps-asyncio-patch-2026-12-08.md (attempt-20 section): M2b memory
+  A/B (asyncio preload +1.1-1.4 MB RSS per python proc; MemAvailable 112.7 vs 111.3 MB) + hello-window
+  6-block A/B (B 31 asyncio mentions/entry 2347/draw 6083 ms/rss 34365 kB vs A 0/483/4613/31133;
+  patch saves ~1.5 s to first window + ~3.2 MB per hello window). M2a-parity services all present.
+- View Help/View Source checks BLOCKED: modern tree has no activities (stated in the report).
+- .152 end state: Sugar stopped, 0 processes, lock free, tree as built (sitecustomize removed,
+  `import sitecustomize` -> ModuleNotFoundError), bootid unchanged.
+- Next step when a new instruction lands: read docs/HERMES-NEXT.md, then act. `tools/wait-for-instructions.sh 29` was started.
 
 ## Status push — 2026-12-09 23:15 UTC — Instruction 29 item 3: M2b memory A/B measured (asyncio preload costs ~1-1.4 MB RSS); hello-window A/B running
 
