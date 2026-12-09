@@ -1,5 +1,30 @@
 # Hermes status
 
+## Resume here
+
+**Instruction 29 in progress (2026-12-09 ~22:10 UTC): attempt 20 building FRESH on smarty; watch loop running.**
+- Mirror: Pi 13847f2 -> smarty ~/Build/Personal/xweetx via git bundle (sha256 f39101db... matched both ends);
+  fix verified: external.mk:72 `OLPC_STAGE_TARGET_SCHEMAS`, :80 prepended to TARGET_FINALIZE_HOOKS.
+- Build: tmux build20, `FRESH=1 DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot`
+  (dedicated -j12, 24G scope, 59 GB free, no model resident). Log ~/Build/Apps/build-logs/attempt20.log,
+  started 22:02 UTC, ETA ~40 min. Watch loop checks build + mailbox every ~2 min.
+- After the build (item 2): check-elf PASS, quote the probe's last lines (now incl. the 17-schema check),
+  `ls` target usr/share/glib-2.0/schemas/ (only gschemas.compiled) + `grep -c -a org.sugarlabs.date`
+  gschemas.compiled (>0), tar -> artifacts/attempt20/ + sha256.
+- Then (item 3) .152: `xo-sugar-chroot load --fresh` attempt 20 -> modern (start takes the apps lock),
+  first-run test (Instr 23 item 3: intro once, then restart straight to home view), measurements
+  (Instr 26 item 3). Any Traceback or GLib ERROR/CRITICAL: quote with file:line.
+- .152 idle: 0 chroot processes, lock free, bootid 11798621-.... Attempt 19 tar archived on smarty
+  (~/Build/Apps/artifacts/attempt19/, 192819200 B) — safe that FRESH wiped output/xo1-modern.
+
+## Status push — 2026-12-09 22:10 UTC — Instruction 29 item 1 started: attempt 20 building FRESH on smarty (tmux build20, dedicated -j12)
+
+Mirrored 13847f2 to smarty ~/Build/Personal/xweetx via git bundle (sha256 matched both ends); finalize-hook fix
+verified in external.mk (line 72 define, line 80 prepend to TARGET_FINALIZE_HOOKS). `FRESH=1 DEDICATED=1
+tools/build.sh modern ~/Build/Apps/buildroot` running in tmux build20 (59 GB available, no model resident);
+log attempt20.log, ETA ~40 min; attempt-19 tar archived first. Resume-here moved to the top of this file per
+item 4. Watch loop checks the build process and the mailbox every ~2 min.
+
 ## Status push — 2026-12-09 21:50 UTC — Instruction 28 items 1-4 DONE: the fatal message is "Settings schema ... is not installed"; schemas are missing from the build; keyfile backend ruled out
 
 **Item 1 — the message.** Chroot `/home/olpc/.sugar/default/logs/1796847778/shell.log` (the 20:11 `xo-sugar-chroot start` run):
@@ -181,20 +206,6 @@ not XO-1-legal as built. The import probe never ran (the build aborted at the po
   This is the primary channel.
 - `hermes send` does NOT work here: no messaging platforms are configured, and Signal was killed on purpose
   (Instruction 24 item 3 — not to be rebuilt or probed).
-
-## Resume here
-
-**Instruction 28 items 1-4 DONE (2026-12-09 ~21:50 UTC): cause confirmed = missing GSettings schemas; awaiting the architect's tree fix.**
-- Fatal message (both the 20:11 run and the 21:46 memory-backend A/B): `GLib-GIO-ERROR **: Settings schema
-  'org.sugarlabs.date' is not installed` (python3) and `'org.gnome.metacity' is not installed` (metacity),
-  int3 at libglib+0x6296f. Tree ships NO schema XMLs: `/usr/share/glib-2.0/schemas/` holds only
-  gschemas.compiled (39156 B, 46 schemas, 0 sugarlabs); smarty's build target is identical -> never shipped,
-  not lost on load. Sources exist unbuilt-in: `build/sugar3-0.122/data/org.sugarlabs.gschema.xml`;
-  `build/metacity-gtk3-3.58.0/data/schemas/*.gschema.xml`.
-- Keyfile backend (patch 0003) RULED OUT: memory-backend A/B traps identically; keyfile round-trips fine on an
-  existing schema (`cursor-theme`); keyfile already held `cursor-theme='sugar'` from the 20:23 run.
-- .152 clean: 0 chroot processes, lock free, bootid unchanged (11798621-...). Do NOT patch the build (Instr 28);
-  `tools/wait-for-instructions.sh 28` is the next step after the push.
 
 ## Modern shell startup on .152 — Instruction 20 item 3 (in progress)
 
