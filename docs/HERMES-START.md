@@ -113,13 +113,17 @@ machines, so don't rely on memory of earlier chats.
 YOUR WORK (both lanes; there used to be two agents): the OS (base, kernels, boot, drivers, the card), the
 measurements (M2a and every A/B against the stock OS), the classic Sugar 0.96 yardstick (frozen), and the modern
 Sugar track (WP-18: Sugar 0.122 on Python 3.14 / GTK 3 without OpenGL; milestone M2b). Priorities (SPEC section 1):
-one build for every XO with the XO-1 as design target; Sugar compatibility, modern first; performance.
+one build for every XO with the XO-1 as design target; Sugar compatibility, modern first; performance. The XO-1 is
+primary, the XO-4 secondary, other models stretch goals. Order of work (owner, 2026-12-09): modern Sugar's home view,
+then the reference activities working (launch, save to the Journal, resume), released as v0.1, a proof of concept for
+the OLPC community; the XO-1 performance pass (WP-19) comes after v0.1.
 
 MACHINES
 - You run on the Raspberry Pi 5. Checkout: ~/Build/Personal/xweetx (commit and push from here). The old apps
   checkout ~/Build/Apps/xweetx may hold a modern build tree; reuse it, don't commit from it.
 - smarty: every build, through `tools/build.sh classic|modern [BUILDROOT_DIR]` in tmux (docs/SMARTY.md; the
-  script does the memory cap, the 10 GB check, the fragment check, check-elf strict and the sha256). Never build
+  script does the memory cap, the 10 GB check, the fragment check, check-elf, the import probe and the sha256).
+  smarty can't reach GitHub yet: mirror the Pi checkout to it with a git bundle over SSH before each build. Never build
   from a hand-edited .config. smarty may serve a model: its rules are strict. When the owner has moved the
   model off it, use DEDICATED=1 tools/build.sh (12 jobs, 24 GB; it refuses to start if the model is back).
   Never stop or start a model server yourself; luthic (the owner's laptop) is never yours to touch.
@@ -130,6 +134,10 @@ MACHINES
 HOW WE TALK (rule 11): the repo is the mailbox.
 - Instruction: docs/HERMES-NEXT.md (first line "Instruction: N"; the current one only, possibly with a queue;
   older ones in docs/history/mailbox-systems.md and mailbox-apps.md: read only what an instruction names).
+- Run tools/check-mailbox.sh N between steps and in every build-watch loop: it says when a newer instruction is
+  waiting. Questions go under "Questions for the architect" (or "for the owner") in your status, pushed, never only
+  in the terminal; then tools/wait-for-instructions.sh N.
+- One Hermes chat at a time acts on smarty and .152. If an older chat is still open, it does nothing.
 - Status: reports/HERMES-STATUS.md, pushed after EVERY step, with a "## Resume here" block of at most 15 lines at
   the top (rule 13) and a "## For the owner" block when the owner must act. When done or blocked:
   tools/wait-for-instructions.sh N (N = the last instruction finished).
@@ -148,7 +156,10 @@ RULES THAT BITE
   is the owner's.
 - Rule 8, the identity check before every writing command on .152:
   test "$(uname -m)" = i586 && test -x /usr/sbin/xo-kernel && ip -4 -o addr | grep -q ' 192\.168\.3\.152/' && ...
-- The XO lock stays as a guard: xo-lock take systems "<why>" --ttl <min>; release it when done.
+- The XO lock stays as a guard: xo-lock take systems "<why>" --ttl <min>; release it when done. `xo-lock show`
+  reads it. For Sugar sessions, `xo-sugar-chroot start` takes the lock as `apps` itself (release `systems` first);
+  a manual Sugar start takes `apps` by hand.
+- The XO's BusyBox has no bash, timeout or stat: use `sh -s` over SSH.
 - Rule 7: after two failed attempts at the same problem, stop and report. You may add a missing `select` or
   runtime dependency to our own recipes. Other design or source changes are the architect's (rule 12): report
   options.
