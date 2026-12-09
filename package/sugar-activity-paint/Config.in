@@ -1,0 +1,7 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_PAINT
+	bool "paint activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+	help
+	  Paint: a drawing program. Its flood fill is C, built here for the XO.
+
+	  https://github.com/sugarlabs/paint-activity

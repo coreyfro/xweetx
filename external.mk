@@ -2,6 +2,8 @@
 include $(BR2_EXTERNAL_OLPC_MODERN_PATH)/package/olpc-python2.mk
 # olpc-python3.mk sits at package/ top level, so the wildcard below misses it.
 include $(BR2_EXTERNAL_OLPC_MODERN_PATH)/package/olpc-python3.mk
+# Shared parts of the Sugar activity recipes; also at package/ top level.
+include $(BR2_EXTERNAL_OLPC_MODERN_PATH)/package/olpc-sugar-activity.mk
 include $(sort $(wildcard $(BR2_EXTERNAL_OLPC_MODERN_PATH)/package/*/*.mk))
 
 # Overrides for Buildroot's own packages (their CONF_OPTS are expanded when the configure step runs,

@@ -1,0 +1,9 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_TURTLEART
+	bool "turtleart activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+	select BR2_PACKAGE_GSTREAMER1
+	select BR2_PACKAGE_GST1_PLUGINS_BASE
+	help
+	  Turtle Blocks (Turtle Art): programming with snap-together blocks.
+
+	  https://github.com/sugarlabs/turtleart-activity

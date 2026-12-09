@@ -1,0 +1,8 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_CHAT
+	bool "chat activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+	select BR2_PACKAGE_GSTREAMER1
+	help
+	  Chat: text chat with other XOs (sharing comes in v0.2).
+
+	  https://github.com/sugarlabs/chat

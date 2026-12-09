@@ -1,0 +1,7 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_MEMORIZE
+	bool "memorize activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+	help
+	  Memorize: make and play memory (matching) games.
+
+	  https://github.com/sugarlabs/memorize-activity

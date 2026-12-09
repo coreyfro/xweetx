@@ -26,6 +26,10 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The first six activities are packaged (2026-12-10):** Calculate, Chat, Maze, Memorize, Paint and Turtle Blocks,
+  each from its Sugar Labs release tag, installed the way Sugar installs a bundle (translations and bytecode compiled).
+  Hermes builds them as attempt 21 after the M2b measurements, then launches, saves and resumes each on .152. Still to
+  package for v0.1: Terminal, Read, Write and Etoys, each needing a large library we don't build yet.
 - **Modern Sugar's home view on the XO-1 (2026-12-09, ~23:00 UTC):** attempt 20 (built from scratch in 36 min)
   starts Sugar 0.122 on .152. The first-run screen appears once, and after a restart Sugar goes straight to the home
   view with the profile kept (`reports/evidence/attempt20/`). Idle at the home view: Sugar's shell 59 MB, the Journal
