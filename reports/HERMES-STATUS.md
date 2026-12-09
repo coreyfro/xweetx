@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Instruction 20 item 2 DONE: attempt 15 built — check-elf strict PASS (493 ELF, 0 SSE/half-float/3DNow!), the new 13-typelib probe OK, rootfs.tar sha256 `d8062c08…c064d` saved to smarty `~/Build/Apps/artifacts/attempt15/` (verified). Instruction 21 received — all three blockers fixed in the recipes. **Attempt 16 building now** (DEDICATED, incremental after dirclean; guard passed); the libsugarext→eventcontroller link is already in the build log. Evidence below. 2026-12-09 ~01:30 UTC.**
+**Instruction 20 item 2 DONE: attempt 15 built — check-elf strict PASS (493 ELF, 0 SSE/half-float/3DNow!), the new 13-typelib probe OK, rootfs.tar sha256 `d8062c08…c064d` saved to smarty `~/Build/Apps/artifacts/attempt15/` (verified). Instruction 21: all three blockers fixed in the recipes. **Attempt 16 DONE + verified** — check-elf strict PASS (493 ELF, 0 SSE), probe OK (incl. SugarExt.VolumeAlsa), libsugarext now NEEDEDs libsugar-eventcontroller, gschemas.compiled complete (67 schemas), no pkexec; tar `7eef1aa6…f770f43` saved to `artifacts/attempt16/`. Deploying to .152 next. 2026-12-09 ~01:45 UTC.**
 - **Two build failures on the way, both fixed on try 1** (detail in git: e1777c0, 0d38082): (1) gtksourceview3 vs GCC 14.3's new default-error `-Wincompatible-pointer-types` (one latent harmless type-pun in the 2017 code) -> per-package CFLAGS downgrade; the cast-patch alternative stands if the architect prefers. (2) libxklavier's `iso-codes` dependency does not exist in Buildroot, and no iso-codes release (3.79 last-3.x, 4.20.1 — verified from the tarballs) ships the flat XML the runtime reader wants; Sugar 0.122 never calls the reader (zero callers of `xkl_get_country_name`/`xkl_get_language_name`; keyboard.py uses Xkl.Engine/ConfigRec only) -> dependency replaced by a minimal stub `iso-codes.pc` (prefix=/usr) via PRE_CONFIGURE hook. **Architect flag**: real country/language names would need the reader patched to JSON or old XML vendored — his call, not blocking.
 - **Item 3 session plan (.152, lock `apps` ttl 240)**: load attempt 15 as `modern`; start X (fbdev) + shell — first build that can start it (Soup 3.0 + GtkSource 3.0 + Xkl 1.0 + lazy-load patch). Then, each with the asyncio A/B (sitecustomize switch, attempt 14's method), 3 runs, into `reports/apps-asyncio-patch-2026-12-08.md` beside attempt 14's numbers: (a) home view (F3 screenshot via the HOST xwd — xwd is not in the modern tree; `free -m`), (b) M2b (home-view memory after 2 idle min vs classic 37 MB; three launches of Write/Calculate — whichever the trees have — time to first window), (c) hello window. Plus: View Help absent from an activity palette, View Source opens (one screenshot). Procedure: `reports/instr17-item3b-runbook.md`; traps: /var/log is tmpfs (copy logs off before any reboot), no pgrep (ps w), S90xweetx-session must stay dead, smarty is PST / .152 is UTC.
 - **Attempt-14 tree** is loaded as `modern` and mounted; the attempt-15 load replaces it (load keeps /home/olpc). Attempt-14 tar safe in `~/Build/Apps/artifacts/attempt14/` (`6e5e67d4…1ba69`).
@@ -57,6 +57,19 @@ patch is taking effect.
   `sugar_event_controller_get_state`, `sugar_event_controller_get_type`,
   `sugar_event_controller_handle_event`, `sugar_event_controller_reset` (called from
   `sugar-gesture-grabber.c`, never linked). Matches the diagnosis; building anyway.
+
+**Attempt 16 build results (verified on smarty):** incremental (`sugar3-dirclean
+sugar-toolkit-gtk3-dirclean`, no FRESH; guard passed). check-elf strict **PASS** (493 ELF, 0 SSE /
+half-float / 3DNow!); import probe **OK** including the new `SugarExt.VolumeAlsa.__gtype__` line.
+In the saved tar (`artifacts/attempt16/rootfs.tar`, sha256 `7eef1aa6…f770f43`):
+`readelf -d libsugarext.so.0.0.0` now lists `NEEDED libsugar-eventcontroller.so.0` (+ `FLAGS_1:
+NOW`); `usr/share/glib-2.0/schemas/gschemas.compiled` present (mode 644, 50284 B) and **complete** —
+67 schema IDs incl. 28 `org.gnome.desktop.*` (with `org.gnome.desktop.interface`, which GTK uses),
+all `org.sugarlabs.*`, `org.gnome.metacity.*`, `org.gtk.Settings.*`; **no `pkexec`** in the image.
+Observation for the architect: the gschema.xml *sources* are not shipped in the image (0 in the tar;
+the target schemas dir holds only gschemas.compiled) — they were present at post-build time (the log
+shows `install -m 644 org.sugarlabs.gschema.xml` and the 67-schema compile), so the runtime reads the
+complete compiled file. Flagging in case the source absence is unexpected; functionally correct either way.
 
 ## The FRESH question (architect's Instruction 19, answered plainly)
 
