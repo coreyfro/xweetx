@@ -34,7 +34,9 @@ optional second desktop.
 ### What the priorities mean (architect, 2026-12-06)
 
 * **The XO-1 is the design target** (owner, 2026-12-06): there are more of them in the wild than any other model, and
-  it is the lowest common denominator. Anything that works well on the XO-1 is allowed into the one build;
+  it is the lowest common denominator. **It is the king of our x86 platform** (owner, 2026-12-09): because it is so
+  anemic, it gets every first-class attempt to boost its performance, and an in-depth XO-1 performance pass (M2c,
+  WP-19) comes long before any work on the other x86 models. Anything that works well on the XO-1 is allowed into the one build;
   nothing is designed for a bigger XO first.
 * **One configuration, one image per model** (owner, 2026-12-09; replaces "each architecture targets the weakest
   CPU of its pair"). Every model's image comes from the same configuration and must match package for package;
@@ -43,9 +45,10 @@ optional second desktop.
     real performance gains on it, it gets them. GCC 14 itself emits almost none (2 instructions in 498 files, attempt
     18, both in OpenSSL's hand-written assembler), so the gains can only come from packages with their own 3DNow!
     code paths (mostly audio and video decoders); each one is enabled where a measurement shows a gain.
-  - **XO-1.5 (VIA C7): its own x86 image, with SSE2 and without 3DNow!** (the C7 has none), when we have one to test.
-  - **XO-4 (secondary target): NEON**, as today. **XO-1.75: its own ARM image, ARMv7-A, VFPv3-D16, without NEON**
-    (the Armada 610 has none), when we have one to test.
+  - **XO-4 (secondary target): NEON**, as today.
+  - **Stretch goals only: the XO-1.5 and XO-1.75** (owner, 2026-12-09: "any platform other than the XO-1 and the XO-4
+    is a stretch goal"). If they come: an XO-1.5 image (VIA C7: SSE2, no 3DNow!) and an XO-1.75 image (ARMv7-A,
+    VFPv3-D16, no NEON). No work on them comes before the XO-1 performance pass (M2c).
   - `check-elf.sh` checks each image against its own CPU (today: XO-1 no SSE, XO-4 ARMv7).
 * **Kernels per machine** (hardware forces it); `boot/olpc.fth` picks by the firmware's model, not just the
   architecture. We own no XO-1.5 or XO-1.75 yet (the owner's two beta units may teach us something).
@@ -399,6 +402,8 @@ Seven milestones, each with a hardware exit test, move as fast as the hardware a
    first, then falling back to classic (section 1).
    **M2a Recon parity:** our home view measured against the stock OS on the same XO-1, same protocol, medians of 3
    (`docs/BASELINE.md`). Memory and speed claims wait for it.
+   **M2c XO-1 performance pass** (owner, 2026-12-09; WP-19): after M2b, an in-depth optimisation of the whole XO-1
+   image, every change measured on the XO-1 with the M2a protocol and kept only if it wins.
 4. **M3 XO-4 boots:** kernel bring-up, then Sugar on the XO-4.
 5. **M4 Wi-Fi decided:** NetworkManager backend chosen, WP-HW2 verdict.
 6. **M5 Robot outdoors:** xiox CoderBot preset, range and battery measured.
