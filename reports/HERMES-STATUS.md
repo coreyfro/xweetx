@@ -1,5 +1,17 @@
 # Hermes status
 
+## Status push — 2026-12-09 ~18:39 UTC — Hermes "test" session: ACK Instruction 27, attempt 19 starting (OpenSSL no-asm)
+
+ACK Instruction 27 (read 2026-12-09 18:33 UTC; pulled b9203a1). Both open questions answered: the attempt-18
+check-elf gate FAIL (6518 SSE + 2 3DNow! in libcrypto.so.3) is fixed at the root — `external.mk` now appends
+`no-asm` to `LIBOPENSSL_TARGET_ARCH` for `BR2_i386` (verified at external.mk:41), so OpenSSL 3.6.2 builds as
+plain C, which implies `no-sse2` and also removes the 2 3DNow! instructions. It is external.mk, not `.config`,
+so build.sh's config guard will not trip → **no FRESH needed**. Starting attempt 19 per Instruction 27's order.
+I am the sole actor on smarty + .152 (`xo-lock` is the arbiter on .152); check-mailbox stays in the build watch
+loop; this status is pushed after every step (rule 11). Attempt 18's tar is recorded built-but-not-XO-1-legal
+and is skipped on the XO (item 3); attempt 19 carries every 18 fix plus patch 0005 (present:
+`package/sugar-toolkit-gtk3/0005-icon-use-calls-that-exist.patch`).
+
 ## Status push — 2026-12-09 ~17:22 UTC — Hermes "test" session (Pi), working per owner's direct order
 
 ACK Instruction 25 (read ~16:45 UTC) and Instruction 26 incl. the ~16:55 amendment (read ~17:19 UTC) — Hermes
@@ -77,12 +89,12 @@ not XO-1-legal as built. The import probe never ran (the build aborted at the po
 
 ## Resume here
 
-**Attempt 18 building on smarty now (Instruction 24); the iconentry/Rsvg fix is in as toolkit patch 0004. 2026-12-09 16:03 UTC.**
-- **Instruction 24 — all three decisions resolved.** Build = (b), fix in: `package/sugar-toolkit-gtk3/0004-iconentry-fall-back-to-get_pixbuf-on-older-librsvg.patch` (uses `get_pixbuf_and_error()` on librsvg 2.59+, else `get_pixbuf()`; the only call site, `iconentry.py:57`). GitHub = **read-only** deploy key, the owner's step; never copy the private key; mirror from the Pi until the key is added. Signal = killed by the owner on purpose; **this file is the only channel** (no rebuild, no probe).
-- **Mirrored Pi→smarty** (thin bundle, fast-forward): smarty at `4014f20` (Instruction 24). Pre-build checks ALL PASS — 0004 iconentry patch present; `BR2_PACKAGE_PYTHON3_GWEBSOCKETS=y` (fragment line 85); both 0003 patches (toolkit profile + global sugar3); `BR2_PACKAGE_OPENSSH` (ssh-keygen) in the fragment.
-- **Attempt 18 RUNNING** on smarty: tmux `build18`, `FRESH=1 DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot` (dedicated `-j12` / `MemoryMax=24G`; FRESH wiped `output/xo1-modern`). Log `~/Build/Apps/build-logs/attempt18.log`. Started ~16:02 UTC; full no-ccache rebuild ~1 h. Success signature (per attempt 17): `import probe: OK` (imports `dateutil.parser` + `gwebsockets.server`) + rootfs.tar/ext2 sha256. If gwebsockets fails: rule 7 (two tries), then the last 50 log lines.
-- **After the build:** Instruction 23 item 2 post-build checks — `usr/bin/ssh-keygen` present, no `sshd`, and `ssh-keygen -q -t ed25519 -f /tmp/k -N ''` under `qemu-i386 -cpu pentium2` — plus Instruction 21 item 2's list + check-elf strict; save the tar to `artifacts/attempt18/`. Then Instruction 23 item 3 on .152: start **without** `SUGAR_PROFILE_NAME`, go through the intro once (name + colour), stop, restart, confirm the home view comes straight up; then Instruction 21 item 3 onwards.
-- **.152 now:** attempt-16 tree still the loaded `modern` tree; will redeploy attempt 18 once built. smarty idle otherwise (no model resident, 59 GB avail, 260 GB disk).
+**Attempt 19 on smarty (Instruction 27): OpenSSL no-asm fix; incremental build, NO FRESH. 2026-12-09 ~18:40 UTC.**
+- **Instruction 27 — both questions answered, proceeding.** The check-elf FAIL (attempt 18: 6518 SSE + 2 3DNow! in libcrypto.so.3) is fixed at the root: `external.mk` appends `no-asm` to `LIBOPENSSL_TARGET_ARCH` for BR2_i386 (verified external.mk:41; plain C, implies no-sse2, drops the 2 3DNow!). It is external.mk, not .config, so build.sh's config guard won't trip → no FRESH. Attempt 18's tar is not XO-1-legal and is skipped on the XO (item 3); attempt 19 carries every 18 fix plus patch 0005 (`0005-icon-use-calls-that-exist.patch`).
+- **Attempt 19 steps (item 1):** smarty pull+mirror to b9203a1; in the buildroot output dir run `make libopenssl-dirclean sugar-toolkit-gtk3-dirclean`, then `DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot` (NO FRESH). Early in the build confirm `Configure linux-x86... no-asm` in the libopenssl configure output (or `grep no-asm .../build/libopenssl-3.6.2/configdata.pm`). check-mailbox stays in the build watch loop.
+- **Checks (item 2):** check-elf strict PASS with 0 SSE + 0 3DNow! in libcrypto.so.3; import probe OK; then `qemu-i386 -cpu pentium2 -L <target> <target>/usr/bin/ssh-keygen -q -t ed25519 -N '' -f /tmp/k19 && cat /tmp/k19.pub` (quote cmd + output). Save the tar to `artifacts/attempt19/` with sha256.
+- **.152 (item 4):** stop the six leftover crash processes (Instruction 26), load attempt 19, first-run test (Instruction 23 item 3: intro once, then restart straight to home view), then measurements (Instruction 26 item 3). Any Traceback → first one with `file:line` in this status. Then Instruction 17 3d + 18 4b-d. I am the sole actor on smarty + .152; `xo-lock` is the arbiter on .152.
+- **.152 state (my ~17:15 UTC read-only check):** pre-0004 tree (libsugarext 2026-12-09 03:47 UTC, bytecode-only); Sugar shell CRASHED 09:35 UTC on `iconentry.py:57 get_pixbuf_and_error` (the bug 0004 fixes); 6 leftover processes (~31 MB); lock free; no ssh-keygen / owner.key.pub (tree predates Instr 21/23); memory healthy, no OOM. smarty idle otherwise (no model resident).
 
 ## Modern shell startup on .152 — Instruction 20 item 3 (in progress)
 
