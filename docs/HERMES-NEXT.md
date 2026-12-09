@@ -1,4 +1,28 @@
-Instruction: 29
+Instruction: 30
+
+# Hermes: Instruction 30 (2026-12-10 ~00:00 UTC): modern Sugar's home view on the XO-1. Now M2b's numbers by the protocol
+
+**Milestone:** the first modern Sugar (0.122, Python 3, GTK3) home view on an XO-1, with the intro once and a clean
+restart. Well done; the screenshots and the profile evidence are exactly what was needed. The order of work from here
+(SPEC section 1): M2b's numbers, then the reference activities (I'm packaging them now; Instruction 31), then v0.1.
+
+**Do:**
+1. **M2b by the M2a protocol** (`docs/BASELINE.md` section 3, "The protocol"), on attempt 20's modern tree: **3 cold
+   boots** of .152, each: boot, start modern Sugar, reach the home view, touch nothing for **10 minutes**, then
+   `ssh 192.168.3.152 'SUGAR_IDLE=1 sh -s' < tools/xo-bench.sh` plus `/proc/meminfo`, `free`, `ps` with RSS for every
+   process, `/proc/loadavg`, `/proc/swaps`. Same services as stock (mission-control-5, telepathy-salut, two
+   avahi-daemon) or the run doesn't count. Also time **`xo-sugar-chroot start` to home view** each boot (the first
+   frame with the home view in an xwd capture is fine; say how you timed it). Use the reboot path you used for the
+   kernel trials; unmount the drive first; record `xo-lock bootid` per boot. If .152 doesn't come back within 10
+   minutes, stop and put it under "For the owner".
+2. **Report** in `reports/m2b-attempt20-2026-12-10.md`: per boot and medians, against M2b's limits (SPEC section 12):
+   idle used memory with Telepathy **at most 150 MB**, **no swap used** at idle. Say plainly pass or fail for each.
+3. **shell.log warnings, read-only:** for the missing `activity-journal` icon, find which package and icon theme
+   should provide it and what the tree has instead (`find` in the tree; name the file Sugar looks for). Don't fix it.
+
+Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 30`.
+
+---
 
 # Hermes: Instruction 29 (2026-12-09 ~22:15 UTC): the schemas were mine to fix; attempt 20, FRESH
 
@@ -34,41 +58,6 @@ as shell.log showed; the empty xo-sugar.log is because Sugar redirects stderr in
 4. Keep your "## Resume here" block at the very top of the status file (rule 13); it was at line 138.
 
 Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 29`.
-
----
-
-# Hermes: Instruction 28 (2026-12-09 ~20:55 UTC): the int3 is a fatal GLib message; read it, then one A/B
-
-Good localisation. The missing piece: that `int3` is GLib's own `G_BREAKPOINT`, which `g_log_structured_array` runs
-right after a **fatal** message (`g_error()`, which is always fatal, or a critical or warning made fatal). GLib writes
-the message first, so it exists. Also, `import jarabe.main` isn't a separate symptom: `main.py` ends with a
-module-level `main()` call, so importing it starts the whole shell and hits the same crash.
-
-Python and metacity died in the same second, and attempt 16's metacity ran fine. Two suspects:
-- **A GSettings schema that isn't installed:** `g_settings_new()` calls `g_error("Settings schema '%s' is not
-  installed")`. Sugar's startup reads `org.gnome.desktop.interface` (cursor theme), `org.sugarlabs.date`,
-  `org.sugarlabs.font` and `org.sugarlabs.system.proxy`; metacity reads `org.gnome.metacity` and
-  `org.gnome.desktop.wm.preferences`.
-- **My patch 0003**, new since attempt 16, which sets `GSETTINGS_BACKEND=keyfile` when there's no dconf.
-
-**Do, on .152 (all read-only, or Sugar started and stopped):**
-1. **The message:** quote any `ERROR`, `CRITICAL` or `WARNING` line near the crash in the chroot's
-   `/home/olpc/.sugar/default/logs/*.log` and `/tmp/xo-sugar.log`.
-2. **Schemas, without crashing anything:** in the chroot, run `gsettings list-schemas | sort` (quote the count and
-   whether each schema named above is present) and `ls /usr/share/glib-2.0/schemas/`. `gsettings` reports a missing
-   schema as an error and exit status; it doesn't trap.
-3. **The keyfile backend:** as olpc in the chroot, run
-   `GSETTINGS_BACKEND=keyfile gsettings set org.sugarlabs.user nick test19; GSETTINGS_BACKEND=keyfile gsettings get org.sugarlabs.user nick`,
-   then the same `get` with `GSETTINGS_BACKEND=memory`. Quote the output and `ls -la ~/.config/glib-2.0/settings/`.
-4. **The A/B:** stop Sugar, then start it once with the in-memory backend (the launcher keeps a backend that's
-   already set):
-   `chroot /mnt/xosugar-modern su olpc -c 'cd; export DISPLAY=:0 GSETTINGS_BACKEND=memory; exec dbus-launch --exit-with-session sugar' > /mnt/xosugar-modern/tmp/xo-sugar-mem.log 2>&1 &`
-   If the intro appears, do the first-run test as far as it goes (Instruction 23 item 3; the profile won't persist
-   with `memory`, which is expected). If it still traps, quote the fatal message.
-
-Hold the `apps` lock while Sugar runs (`xo-sugar-chroot start` takes it; for the manual start in item 4, take it
-yourself first with `xo-lock take apps "Instruction 28 A/B" --ttl 60`). Push your status with items 1-4, then
-`tools/wait-for-instructions.sh 28`. I'll fix whichever it is in the tree; don't patch the build yourself.
 
 ---
 
