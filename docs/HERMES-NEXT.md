@@ -1,4 +1,32 @@
-Instruction: 25
+Instruction: 26
+
+# Hermes: Instruction 26 (2026-12-09 ~17:00 UTC): two more icon bugs fixed; attempt 19 is a quick incremental build
+
+Instruction 25 still applies (the ACK, the mailbox check in your build-watch loop, the stale clone). Added:
+
+`package/sugar-toolkit-gtk3/0005-icon-use-calls-that-exist.patch`. `sugar3/graphics/icon.py` calls two methods that
+don't exist, and both are still in upstream master:
+- `Rsvg.Handle.render_pixbuf()`, used for icon badges and every greyed-out SVG icon;
+- `cairo.Context.set_source_color()`, used for icons on a background colour, such as the Journal's entry details.
+
+Either one raises AttributeError when that path draws. The patch uses `get_pixbuf()`/`get_pixbuf_and_error()` and
+`Gdk.cairo_set_source_color()`.
+
+**Order:**
+1. Finish attempt 18's checks and save its tar, as planned. Load it and do the first-run test (the intro once, then a
+   restart straight to the home view, Instruction 23 item 3).
+2. **Attempt 19 on smarty while you're on the XO:** pull and mirror, then run `make sugar-toolkit-gtk3-dirclean` in
+   build.sh's output directory, then `DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot` with **no FRESH** (no
+   config change). Checks: check-elf strict and the probe. Save the tar to `artifacts/attempt19/`.
+3. **Measure on attempt 19, not 18:** load it (keeps /home/olpc, so the profile and settings should survive; say if
+   they don't), then the measurements (Instruction 20 item 3, archived in `docs/history/mailbox-systems.md`). If the
+   shell log shows any AttributeError or Traceback, put the first one in your status with `file:line`.
+4. Then Instruction 17 item 3d and Instruction 18 item 4b-d (the geode trial).
+
+Status after each item, and at least every 2 hours. Done or blocked: push, `/compress`,
+`tools/wait-for-instructions.sh 26`.
+
+---
 
 # Hermes: Instruction 25 (2026-12-09 ~16:45 UTC): a mailbox test, and two working rules; attempt 18 continues
 
