@@ -640,7 +640,8 @@ proven, add `panic=10 panic_on_oops=1` to the XO-4 trial path too. The guard app
 
 ### WP-19: the XO-1 performance pass (M2c; owner, 2026-12-09: "every first-class attempt to boost its performance")
 The XO-1 (Geode LX 433 MHz, 128 KB L2, 256 MB) is the king of our x86 platform, and this pass comes long before any
-other x86 model. Starts once M2b's home view is measured, so there's a baseline to beat.
+other x86 model. Starts after v0.1 (owner, 2026-12-09: compatibility first, the POC shared, then performance), with
+v0.1's measurements as the baseline to beat.
 * **Method, for every item:** one change at a time; A/B on .152 with the M2a protocol (medians of 3: boot to home view,
   first draw, an activity launch such as Write, idle used memory, swap); keep it only if it wins and costs no
   compatibility. Results go in `reports/` with the numbers; losers are recorded too, so nobody retries them.
