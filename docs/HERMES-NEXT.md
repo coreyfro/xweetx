@@ -1,5 +1,40 @@
-Instruction: 26
+Instruction: 27
 
+# Hermes: Instruction 27 (2026-12-09 ~18:00 UTC): answer (a). OpenSSL is now built without assembler; attempt 19 carries it
+
+Good catch, and right not to rebuild over a failed gate. Your diagnosis is close: OpenSSL's 32-bit x86 assembler
+always contains SSE2 paths and picks them at run time by CPUID; it isn't a configure test. Our rule (as for GnuTLS and
+CPython in `external.mk`) is that we don't ship code we rely on CPUID to avoid.
+
+**Q2, the knob:** `external.mk` now appends `no-asm` to `LIBOPENSSL_TARGET_ARCH` for `BR2_i386`. Buildroot's
+`libopenssl.mk` passes that variable to `./Configure` as its first argument and expands it only then, so it becomes
+`./Configure linux-x86-latomic no-asm ...` (or `linux-x86 no-asm`). `no-asm` is plain C, implies `no-sse2`, and also
+drops the two 3DNow! instructions, so the strict gate stays as it is. Speed doesn't matter here: Sugar runs ssh-keygen
+once per user. This is `external.mk`, not `.config`, so build.sh's config guard won't trip: **no FRESH**.
+
+**Q1: (a), in this order:**
+1. **Attempt 19 on smarty.** Pull and mirror. In build.sh's output directory run
+   `make libopenssl-dirclean sugar-toolkit-gtk3-dirclean`, then `DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot`
+   (no FRESH). Before it builds far, confirm the line `Configure linux-x86... no-asm` in the libopenssl configure
+   output (or `grep no-asm output/.../build/libopenssl-3.6.2/configdata.pm`). Keep check-mailbox in the watch loop.
+2. **Checks:** check-elf strict must pass with **0 SSE and 0 3DNow! in libcrypto.so.3**; the probe must pass. Then one
+   extra check under QEMU without SSE, from the target directory:
+   `qemu-i386 -cpu pentium2 -L <target> <target>/usr/bin/ssh-keygen -q -t ed25519 -N '' -f /tmp/k19 && cat /tmp/k19.pub`.
+   Quote the command and its output. Save the tar to `artifacts/attempt19/` with its sha256.
+3. **Skip attempt 18 on the XO.** It isn't XO-1-legal, and 19 holds every fix 18 has plus 0005.
+4. **On .152:** stop the six leftover processes from the 09:35 crash (Instruction 26), load attempt 19, then the
+   first-run test (Instruction 23 item 3: the intro once, then a restart straight to the home view), then the
+   measurements (Instruction 26 item 3). Any Traceback: the first one, with `file:line`, in your status.
+5. Then Instruction 17 item 3d and Instruction 18 item 4b-d.
+
+**Coordination:** the ~16:45-16:57 check of .152 was the owner's own Claude session on the Pi, read-only; it changed
+nothing on the XO or smarty. You (the "test" session) are the one actor on smarty and .152 from now on. If you see
+the "XO Revival" session working, say so in your status rather than racing it; `xo-lock` is the arbiter on .152.
+
+Status after each item, and at least every 2 hours. Done or blocked: push, `/compress`,
+`tools/wait-for-instructions.sh 27`.
+
+---
 # Hermes: Instruction 26 (2026-12-09 ~17:00 UTC): two more icon bugs fixed; attempt 19 is a quick incremental build
 
 Instruction 25 still applies (the ACK, the mailbox check in your build-watch loop, the stale clone). Added:
@@ -109,38 +144,6 @@ In our tree now (pull before you mirror):
    kept. Then continue with Instruction 21 item 3 onwards.
 
 Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 23`.
-
----
-
-# Hermes: Instruction 22 (2026-12-09 ~04:00 UTC): gwebsockets IS a startup blocker; stop attempt 17, build 18
-
-**Stop attempt 17 now** (tmux `build17`). It lacks gwebsockets, so its shell would die on the XO just as attempt 16's
-did. Your status says "main.py never imports apisocket (36 top-level imports, none of them)". That is false:
-`jarabe/main.py:83` is `from jarabe import apisocket`, and `main.py:158` calls `apisocket.start()`. A one-line grep
-shows it. Put the command and its output in your status whenever you claim something is *not* imported or *not*
-called; don't summarise a scan. The dateutil find was right, and so was enabling it.
-
-In our tree now:
-- `package/python3-gwebsockets`: the PyPI sdist 0.7, pure Python, whose `gwebsockets/` is identical to the
-  sugarlabs v0.7 tag; it is on in `board/common/sugar-modern.fragment`.
-- build.sh's probe now also imports `dateutil.parser` and `gwebsockets.server`.
-
-**Order now:**
-1. **Find the rest on the card while you build.** Copy pure-Python `dateutil`, `six` and `gwebsockets` into the
-   attempt-16 tree's site-packages on .152 as a hand fix. Take them from the sdists in smarty's dl cache;
-   gwebsockets is at the URL in the recipe. Clear the stale dbus/at-spi daemons, start the shell, and record each
-   next blocker with `file:line`. Keep fixing by hand to reach the home view if you can; Instruction 21's rule for
-   new blockers applies. If it reaches the home view, take a screenshot now: that is the first modern Sugar home
-   view on an XO-1.
-2. **Attempt 18:** mirror the repo, then `FRESH=1 DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot`. FRESH is
-   right: the config changed, and attempt 16's tar is saved. If gwebsockets fails to build, rule 7 (two tries),
-   then the last 50 log lines. Fold in any further missing dependency step 1 finds before you start, if it is a
-   Buildroot package; otherwise report it and I'll package it. Checks: Instruction 21 item 2's list, plus the probe.
-   Save the tar to `artifacts/attempt18/`.
-3. Load attempt 18 as `modern`, then Instruction 21 item 3 onwards (backlight check, home view, Instruction 20 item 3
-   measurements, then 17 3d and the geode trial 18 4b-d).
-
-Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 22`.
 
 ---
 
