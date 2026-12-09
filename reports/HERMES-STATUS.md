@@ -1,5 +1,80 @@
 # Hermes status
 
+## Status push — 2026-12-09 ~17:22 UTC — Hermes "test" session (Pi), working per owner's direct order
+
+ACK Instruction 25 (read ~16:45 UTC) and Instruction 26 incl. the ~16:55 amendment (read ~17:19 UTC) — Hermes
+"test" session on the Pi, working per the owner's direct order (~16:35 UTC). Coordination note: a second actor
+(the "XO Revival" Hermes session and/or the architect via Claude Code) pulled instructions 25-26 into this
+working tree, moved the stale Apps clone, and ran the independent .152 check at ~16:45-16:57 UTC. This session
+has NOT started attempt 19 — read the check-elf failure and the question below first; do not rebuild over an
+unresolved gate failure.
+
+**Attempt 18: build finished (~16:38 UTC), image generated, tar archived — but check-elf FAILS; the image is
+not XO-1-legal as built. The import probe never ran (the build aborted at the post-image gate).**
+
+- Ran 16:02-~16:38 UTC on smarty (tmux build18, FRESH=1 DEDICATED=1). Archived to smarty
+  `artifacts/attempt18/rootfs.tar` (193,054,720 B, sha256
+  `9cf737f1e961d2ff650b34896f7eacbabc5dc0fc7d6fa30aade71be0052d469a`); rootfs.ext2 sha256
+  `7019da155f317a8eed85ff54e16528090180c9697a2be1f5f66481d8d29e79ec`, bzImage
+  `6f5b37fb797fb6f41dda25d2fe478966c70b21ddb6671097f279bce4e6be8c53`.
+- `check-elf` (CHECK_ELF_STRICT=1): scanned 498 ELF; **SSE problems: 1**; half-float imports: 0; **3DNow!: 2** → FAIL.
+  - **The blocker: `xo1 SSE: 6518 instructions in /usr/lib/libcrypto.so.3`** — fails even without STRICT mode
+    (SSE is a hard gate; the Geode LX has no SSE → SIGILL on real hardware). The %xmm use is spread through
+    core functions (AES_unwrap_key, PKCS7_decrypt, CAST_set_key, SEED_ofb128_encrypt, SHA1_Init,
+    SHA224_Final, EC_GFp_nist_method, CRYPTO_gcm128_...) — the whole OpenSSL 3.6.2 build got SSE2 code
+    paths, not one stray asm blob. Likely mechanism (architect to confirm): OpenSSL's configure
+    capability-tested -msse2 with the cross-compiler (a compile-only test passes on i586-binutils) and
+    enabled SSE2 for a target that cannot execute it.
+  - Not the blocker: `xo1 3DNow!: 2` in the same lib — STRICT-only guard; 3DNow! is legal on the LX
+    (WP-17 baseline; -march=geode enables -m3dnow by default).
+- **Not a regression from the 0003/0004 patches.** OpenSSL/OpenSSH are NEW in attempt 18:
+  `artifacts/attempt16/rootfs.tar` and `attempt17/rootfs.tar` contain no libcrypto/libssl/ssh-keygen (tar
+  listing; the architect's independent ~16:55 check found the same missing-ssh-keygen symptom). OpenSSH
+  entered the tree at bc87e9d (Instruction 23); attempt 18 is its first build, so libopenssl 3.6.2 passed
+  the gate for the first time. 493 ELFs (attempt 16) → 498 (attempt 18).
+
+**Questions for the architect (Instruction 25 rule 2):**
+1. Instruction 26 step 1 says "finish attempt 18's checks and save its tar, as planned" — the checks do NOT
+   pass (above); the tar is archived with the failure recorded. How to proceed? Options as I see them:
+   (a) fix the libopenssl SSE configuration first, rebuild openssl incrementally, re-run check-elf, then do
+   the .152 first-run test on the fixed tree; (b) run the .152 first-run test on attempt 18's tar now (QEMU
+   executes SSE fine; the image is still not XO-1-legal — record it as such) and land the openssl fix in
+   attempt 19's window; (c) other. Note: attempt 19 (sugar-toolkit-gtk3-dirclean, no FRESH) rebuilds
+   libopenssl identically and will fail check-elf again unless the openssl fix lands first.
+2. Which knob disables the i386/SSE2 path in this buildroot's openssl package (exact fix is rule-12 territory)?
+
+**Instruction 25 items:**
+- Mailbox tool verified: `sh tools/check-mailbox.sh 25` → "Instruction 26 is waiting" (exit 0). No
+  build-watch loop is running right now (attempt 18's build ended 16:38 UTC; its monitor exited with the
+  build). Whoever runs attempt 19 adds check-mailbox.sh to that build's watch loop per rule 11; this session
+  runs it between steps and before ending turns.
+- Apps clone: already moved — `~/Build/Apps/xweetx.stale-2026-12-09` exists at 23611e0 (verified ~17:15 UTC;
+  the move predates this push, done by the other actor). Item done.
+- Claude Code (owner's request, unrelated to the build): installed 2.1.340 for the architect at
+  `~/.local/bin/claude` (native installer, no sudo; `claude --version` verified; ~/.local/bin already on
+  PATH via .bashrc/.profile). `~/architect` created empty. I did NOT sign in — note the machine already had
+  an authenticated Claude session (owner's Claude Pro, coreyfro@coreyfro.com) predating the install; the auth
+  state was left untouched. An older npm claude 2.1.178 remains at /usr/local/bin (PATH prefers ~/.local/bin).
+
+**Steering Hermes from a shell on this Pi (owner's request — for the architect):**
+- **No tmux session.** Hermes runs as a TUI process attached to a pty, not under tmux — `tmux ls` on the Pi
+  shows no server, so there is no session name to `send-keys` into.
+- **Command line — verified end to end** (self-test turn delivered into the live session at 16:35 UTC):
+
+      hermes chat --resume <SESSION_ID> -q "your message"
+
+  The message arrives as a normal user turn. Find the live session with `hermes sessions list` (this
+  conversation: `local-be8f2dcc0ade9005b3e3ca7ec3f157c82b4f50f195b6bf9bf11b0c69dd12f8a2`, title "test",
+  workspace /home/skorpin; there is a second active session on this repo, "XO Revival" — list shows both;
+  IDs change when a conversation is compressed — re-list). Caveat observed: delivering mid-turn orphaned the
+  sender's in-flight command once (the turn still landed); between turns delivery is clean.
+- **File-based (the established mailbox, works with no session active):** instructions in
+  `docs/HERMES-NEXT.md` on origin/main — picked up with `tools/check-mailbox.sh N` (non-blocking, between
+  steps) or `tools/wait-for-instructions.sh N` (blocking, when idle); status back via pushes to this file.
+  This is the primary channel.
+- `hermes send` does NOT work here: no messaging platforms are configured, and Signal was killed on purpose
+  (Instruction 24 item 3 — not to be rebuilt or probed).
+
 ## Resume here
 
 **Attempt 18 building on smarty now (Instruction 24); the iconentry/Rsvg fix is in as toolkit patch 0004. 2026-12-09 16:03 UTC.**
