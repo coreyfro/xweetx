@@ -5,10 +5,9 @@
 # Static checks on every ELF file in output/<board>/target:
 #   xo1: no SSE/AVX register use (the Geode LX has none). The only allowed exception
 #        is libgcc_s's _Float16/bfloat16 helpers, and only if no binary imports them.
-#        Also counts 3DNow! (pf*/pi2f*/femms): legal on the Geode LX (it has 3dnow/3dnowext,
-#        no SSE), but GCC's geode arch turns on -m3dnow/-m3dnowa by default, so this is a
-#        baseline inventory (WP-17). CHECK_ELF_STRICT=1 turns a non-zero count into a FAIL --
-#        the guard for a compiler-flag/baseline change. x86 only; the ARM (xo4) pass is untouched.
+#        Also lists 3DNow! (pf*/pi2f*/femms) per file: legal on the Geode LX (it has 3dnow/3dnowext,
+#        no SSE), and allowed in the XO-1 image (owner, 2026-12-09: one image per model), so it is an
+#        inventory only, never a failure (WP-17). The XO-1.5 image, when it exists, gets its own rule.
 #   xo4: every ELF must be ARMv7 (Tag_CPU_arch v7) -- nothing for a newer CPU than the PJ4B.
 # XO1_OUT / XO4_OUT pick another output directory (default output/xo1, output/xo4), e.g. XO1_OUT=output/xo1-modern.
 # Exit status 0 = PASS.
@@ -28,8 +27,7 @@ check_xo1() {
         head -c4 "$f" 2>/dev/null | grep -q ELF || continue
         n=$((n+1))
         dis=$("$OD" -d --no-show-raw-insn "$f" 2>/dev/null || true)
-        # WP-17 3DNow! inventory: legal on the Geode LX, but GCC's geode arch enables
-        # -m3dnow/-m3dnowa by default, so count it; CHECK_ELF_STRICT=1 fails on non-zero.
+        # WP-17 3DNow! inventory: legal on the Geode LX and allowed in the XO-1 image; listed, never a failure.
         d=$(printf '%s\n' "$dis" | grep -cE "$DNOW_PAT" || true)
         if [ "$d" -gt 0 ]; then
             dnow=$((dnow+d))
@@ -59,10 +57,6 @@ check_xo1() {
     done
     echo "xo1: scanned $n ELF files; SSE problems: $bad; half-float imports: $imp; 3DNow! instructions: $dnow"
     [ "$bad" = 0 ] && [ "$imp" = 0 ] || rc=1
-    if [ "${CHECK_ELF_STRICT:-0}" = 1 ] && [ "$dnow" != 0 ]; then
-        echo "  xo1 STRICT: $dnow 3DNow! instructions present (Geode baseline change? -march=geode enables -m3dnow by default)"
-        rc=1
-    fi
 }
 
 check_xo4() {

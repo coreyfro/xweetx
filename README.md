@@ -23,8 +23,9 @@ build.*
 In priority order (the owner's, December 2026; the reasoning is in [`docs/SPEC.md`](docs/SPEC.md) section 1):
 
 1. **One build for every XO**, the XO-1 to the XO-4: the same software, art, styles and rendering on all of them;
-   only kernels and drivers differ. The **XO-1 is the design target**: the most common and the least capable, so
-   x86 binaries are plain i586 (no SSE, no 3DNow!) and ARM binaries are ARMv7 without NEON.
+   only kernels, drivers and CPU tuning differ, with one root image per model on the SD card. The **XO-1 is the
+   design target**: the most common and the least capable. Its image is built for the Geode (no SSE; 3DNow! where it
+   helps); the XO-4's uses NEON.
 2. **Compatibility with Sugar**: modern Sugar (0.122+, Python 3, GTK3) and its activities, with the 0.96-era
    classics still able to run.
 3. **Performance**: faster and leaner than the stock OLPC OS on the same laptop, measured, not claimed.

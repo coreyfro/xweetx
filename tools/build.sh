@@ -7,7 +7,7 @@
 #
 # Output: output/xo1-<flavour> in the Buildroot tree. Runs on smarty in the memory-capped scope (docs/SMARTY.md)
 # and refuses to start with under 10 GB available. After the build: every fragment line must be in .config,
-# check-elf must pass in strict mode, and the rootfs.tar sha256 is printed.
+# check-elf must pass, and the rootfs.tar sha256 is printed.
 # FRESH=1 deletes the output directory first (a clean build). Without it, the script refuses to build when the
 # config differs from the one the output directory was last built with: Buildroot does not rebuild a package
 # whose options changed (attempt 12: python3 kept --with-expat=none after PYEXPAT was turned on; no xml module).
@@ -56,7 +56,7 @@ cp "$O/.config" "$O/.config.built"
 
 systemd-run --user --scope -p MemoryMax=$memmax -p MemorySwapMax=0 nice -n 19 make O="$O"
 
-CHECK_ELF_STRICT=1 XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
+XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # Modern: the Python modules and GI libraries jarabe needs must load on a CPU without SSE (QEMU user mode,
 # pentium2). Catches a stdlib module left out by a config option (attempt 12) or a missing typelib (the first
 # real-hardware boot, 2026-12-08) before the tree goes near an XO.

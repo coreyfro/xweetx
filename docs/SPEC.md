@@ -20,8 +20,9 @@ lifecycle plan. The Claude Docs page "OLPC Modern: As-Built Specification" is a 
 **Reordered by the owner, 2026-12-06** (previously: performance first, then identical software on both XOs).
 
 1. **One build for every XO: the XO-1, XO-1.5, XO-1.75 and XO-4.** One configuration and the same software,
-   versions, **art, styles and rendering** on all of them; only the kernel and drivers differ where the hardware
-   forces it (`scripts/check-parity.sh`). One SD card boots them all and leaves the internal OS untouched.
+   versions, **art, styles and rendering** on all of them; only the kernel, drivers and CPU tuning differ
+   (`scripts/check-parity.sh`). One SD card boots them all and leaves the internal OS untouched: **one root image
+   per model, each on its own partition** (owner, 2026-12-09), so each image is compiled for its own CPU.
 2. **Compatibility with Sugar:** Sugar is the primary interface, and Sugar's activities run, today's (Python 3 /
    GTK3) and the 0.96-era classics.
 3. **Performance:** faster and leaner than the stock OLPC OS on the same machine (OLPC OS 11.3 on our XO-1,
@@ -35,14 +36,17 @@ optional second desktop.
 * **The XO-1 is the design target** (owner, 2026-12-06): there are more of them in the wild than any other model, and
   it is the lowest common denominator. Anything that works well on the XO-1 is allowed into the one build;
   nothing is designed for a bigger XO first.
-* **Two architectures, one configuration.** x86 (XO-1, XO-1.5) and ARMv7 (XO-1.75, XO-4) need two sets of binaries;
-  they come from one configuration and must match package for package. **Each set targets the weakest CPU of its
-  pair**, because one build must run on both:
-  - **x86 = plain i586, tuned for the Geode:** no SSE (the XO-1 has none) **and no 3DNow!** (the XO-1.5's VIA C7 has
-    none; `-march=geode` lets GCC emit 3DNow! prefetches). Today's XO-1 build uses `-march=geode`: to change (WP-17).
-  - **ARM = ARMv7-A, VFPv3-D16, Thumb-2, no NEON** (the XO-1.75's Armada 610 has none). Today's XO-4 build enables
-    NEON: to change (WP-17). Libraries with run-time CPU detection (pixman, libjpeg-turbo) still use NEON on the XO-4.
-  - `check-elf.sh` grows to enforce both (3DNow! on x86, NEON on ARM).
+* **One configuration, one image per model** (owner, 2026-12-09; replaces "each architecture targets the weakest
+  CPU of its pair"). Every model's image comes from the same configuration and must match package for package;
+  only the CPU flags differ, so each model gets everything its own CPU can do:
+  - **XO-1: `-march=geode`, no SSE, 3DNow! allowed.** The owner: the XO-1 is the primary target, so if 3DNow! gives
+    real performance gains on it, it gets them. GCC 14 itself emits almost none (2 instructions in 498 files, attempt
+    18, both in OpenSSL's hand-written assembler), so the gains can only come from packages with their own 3DNow!
+    code paths (mostly audio and video decoders); each one is enabled where a measurement shows a gain.
+  - **XO-1.5 (VIA C7): its own x86 image, with SSE2 and without 3DNow!** (the C7 has none), when we have one to test.
+  - **XO-4 (secondary target): NEON**, as today. **XO-1.75: its own ARM image, ARMv7-A, VFPv3-D16, without NEON**
+    (the Armada 610 has none), when we have one to test.
+  - `check-elf.sh` checks each image against its own CPU (today: XO-1 no SSE, XO-4 ARMv7).
 * **Kernels per machine** (hardware forces it); `boot/olpc.fth` picks by the firmware's model, not just the
   architecture. We own no XO-1.5 or XO-1.75 yet (the owner's two beta units may teach us something).
 * **One look and one drawing path on all.** Sugar's theme is designed for the XO-1 and used unchanged everywhere: a
@@ -141,6 +145,7 @@ MBR with disk signature `0x4f4c5043`.
 | 1 | XOBOOT | FAT32 (forced: Open Firmware misparses FAT16 near the 65525-cluster boundary) | 128 MB | `\boot\olpc.fth`, `bzimage.xo1`, `zimage.xo4` (8.3 names only) |
 | 2 | xo1-root | ext4 | 1.5 GB | XO-1 root |
 | 3 | xo4-root | ext4 | 1.5 GB | XO-4 root |
+| | (later) xo15-root, xo175-root | ext4 | 1.5 GB each | one root per model (owner, 2026-12-09), added when we have the hardware; needs an extended partition, since MBR holds four primaries |
 | 4 | xo-home | ext4 | rest | shared `/home` |
 
 The image ships partition 4 at 256 MB. After writing it to the card, grow it from a Linux host:
