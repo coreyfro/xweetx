@@ -1,5 +1,17 @@
 # Hermes status
 
+## Status push — 2026-12-09 20:03 UTC — Hermes "test" session: .152 — owner full license; lock taken; old Sugar stopped; loading attempt 19 (modern tree, --fresh)
+
+Owner granted full license for .152 (I am the only actor; the owner's Claude check ~16:55 UTC was read-only and finished).
+Identity verified pre-write (host=xo, arch=i586). **Lock taken: `xo-lock take systems "attempt 19 first-run" --ttl 120`**;
+**bootid `11798621-4ae9-4637-b175-ff9bb4646ef0`** recorded. ps as found — recorded, not chased (owner's word): six processes
+from the **modern** tree (dbus-launch sugar 12932, dbus-daemon 12933, at-spi-bus-launcher 12938, dbus-daemon 12943,
+metacity 12947, at-spi2-registryd 12955) + the card's shared **Xorg :0.0** (3103, root=/, left running).
+`XO_SUGAR_TREE=modern xo-sugar-chroot stop` -> **0 processes remain** (verified via /proc). Then **loading attempt 19**:
+`XO_SUGAR_TREE=modern xo-sugar-chroot load --fresh` fed from smarty artifacts/attempt19/rootfs.tar via the Pi relay;
+extraction running on the XO (tree growing; --fresh clears /home/olpc so the first-run intro will show).
+Next: load done -> `xo-sugar-chroot start` -> first-run test (Instruction 23 item 3) -> measurements (Instruction 26 item 3).
+
 ## Status push — 2026-12-09 ~19:12 UTC — Hermes "test" session: attempt 19 BUILD SUCCESS — check-elf 0 SSE + 0 3DNow! (OpenSSL no-asm verified), probe OK, qemu ssh-keygen OK, tar archived
 
 Attempt 19 (incremental, NO FRESH) completed on smarty 19:00 UTC, rc=0. Mirror: smarty fast-forwarded
