@@ -61,7 +61,7 @@ XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # pentium2). Catches a stdlib module left out by a config option (attempt 12) or a missing typelib (the first
 # real-hardware boot, 2026-12-08) before the tree goes near an XO.
 if [ "$flavour" = modern ]; then
-  "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
+  XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, xml.parsers.expat, dbus, sugar3, jarabe, gi
 # Plain-Python modules the shell imports at the top level (toolkit activity/i18n.py:23, jarabe/apisocket.py:25).
 import dateutil.parser, gwebsockets.server
@@ -75,6 +75,17 @@ for ns, v in [("TelepathyGLib", "0.12"), ("Gtk", "3.0"), ("Gdk", "3.0"), ("GdkX1
 # Resolve one SugarExt GType: this opens libsugarext.so for real (a typelib import alone does not), which is
 # where its missing link to libsugar-eventcontroller showed (.152, 2026-12-09).
 from gi.repository import SugarExt; SugarExt.VolumeAlsa.__gtype__
+# GSettings schemas the shell and metacity read at startup: a missing one is a g_error, which stops the process with
+# a trap (attempt 19 on .152: org.sugarlabs.date and org.gnome.metacity). lookup() checks without aborting.
+from gi.repository import Gio
+src = Gio.SettingsSchemaSource.get_default()
+need = ["org.sugarlabs", "org.sugarlabs.user", "org.sugarlabs.date", "org.sugarlabs.font", "org.sugarlabs.desktop",
+        "org.sugarlabs.frame", "org.sugarlabs.journal", "org.sugarlabs.sound", "org.sugarlabs.screen",
+        "org.sugarlabs.power", "org.sugarlabs.network", "org.sugarlabs.collaboration", "org.sugarlabs.system.proxy",
+        "org.sugarlabs.peripherals.keyboard", "org.gnome.desktop.interface", "org.gnome.desktop.wm.preferences",
+        "org.gnome.metacity"]
+missing = [s for s in need if src is None or src.lookup(s, True) is None]
+assert not missing, "GSettings schemas missing: " + " ".join(missing)
 print("import probe: OK")' || { echo "import probe FAILED" >&2; exit 6; }
 fi
 for f in rootfs.tar rootfs.ext2; do [ -f "$O/images/$f" ] && echo "$f: $(sha256sum "$O/images/$f")"; done
