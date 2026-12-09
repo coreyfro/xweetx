@@ -32,6 +32,15 @@ PYTHON3_CONF_ENV += \
 	ax_cv_check_cflags__Werror__mavx2=no
 endif
 
+# OpenSSL (in the image since Instruction 23, for OpenSSH's ssh-keygen) builds its x86 assembler with SSE2 paths it
+# picks at run time by CPUID: 6518 SSE and 2 3DNow! instructions in libcrypto.so.3 (check-elf.sh strict, attempt 18,
+# 2026-12-09). As for GnuTLS and CPython above, we don't ship code we rely on CPUID to avoid. no-asm (plain C; it
+# implies no-sse2) also drops the 3DNow!; speed doesn't matter, as Sugar runs ssh-keygen once per user. Buildroot
+# passes LIBOPENSSL_TARGET_ARCH to ./Configure as its first argument, and expands it only then.
+ifeq ($(BR2_i386),y)
+LIBOPENSSL_TARGET_ARCH += no-asm
+endif
+
 # Buildroot passes its job limit (BR2_JLEVEL) to make, cmake, waf and Go builds, but never to ninja, so every meson
 # package ran nproc+2 compile jobs (34 on smarty) and harfbuzz's C++ overran the 4 GB build scope (Hermes apps,
 # 2026-12-07). The meson recipes expand NINJA_OPTS only when they run, after this file is read, so appending works.
