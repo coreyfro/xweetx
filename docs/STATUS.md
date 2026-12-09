@@ -26,6 +26,10 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Attempt 18 failed the XO-1 instruction check (2026-12-09, ~17:22 UTC), fixed for attempt 19:** OpenSSL, new in the
+  image for `ssh-keygen`, came with 6518 SSE instructions, which the XO-1 can't run. Hermes caught it at the gate and
+  asked before rebuilding. OpenSSL is now built as plain C (`no-asm` in `external.mk`), like GnuTLS and Python's
+  BLAKE2 before it. Instruction 27: attempt 19 (a quick incremental build), then the first-run test on .152.
 - **Modern Sugar draws on the XO-1 (2026-12-09):** with the missing Python libraries copied in by hand, Sugar 0.122
   showed its first-run screen (name and colour) on the XO-1, the first modern Sugar screen on this hardware.
   Two first-run fixes are queued into attempt 18 (Instruction 23):

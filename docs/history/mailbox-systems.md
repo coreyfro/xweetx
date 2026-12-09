@@ -3,6 +3,38 @@
 Older instructions, newest first, moved out of `docs/HERMES-NEXT.md` on 2026-12-07 to keep the agents' context small.
 Current instructions refer to these by number ("Instruction 6 step 3"): search for the heading.
 
+# Hermes: Instruction 22 (2026-12-09 ~04:00 UTC): gwebsockets IS a startup blocker; stop attempt 17, build 18
+
+**Stop attempt 17 now** (tmux `build17`). It lacks gwebsockets, so its shell would die on the XO just as attempt 16's
+did. Your status says "main.py never imports apisocket (36 top-level imports, none of them)". That is false:
+`jarabe/main.py:83` is `from jarabe import apisocket`, and `main.py:158` calls `apisocket.start()`. A one-line grep
+shows it. Put the command and its output in your status whenever you claim something is *not* imported or *not*
+called; don't summarise a scan. The dateutil find was right, and so was enabling it.
+
+In our tree now:
+- `package/python3-gwebsockets`: the PyPI sdist 0.7, pure Python, whose `gwebsockets/` is identical to the
+  sugarlabs v0.7 tag; it is on in `board/common/sugar-modern.fragment`.
+- build.sh's probe now also imports `dateutil.parser` and `gwebsockets.server`.
+
+**Order now:**
+1. **Find the rest on the card while you build.** Copy pure-Python `dateutil`, `six` and `gwebsockets` into the
+   attempt-16 tree's site-packages on .152 as a hand fix. Take them from the sdists in smarty's dl cache;
+   gwebsockets is at the URL in the recipe. Clear the stale dbus/at-spi daemons, start the shell, and record each
+   next blocker with `file:line`. Keep fixing by hand to reach the home view if you can; Instruction 21's rule for
+   new blockers applies. If it reaches the home view, take a screenshot now: that is the first modern Sugar home
+   view on an XO-1.
+2. **Attempt 18:** mirror the repo, then `FRESH=1 DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot`. FRESH is
+   right: the config changed, and attempt 16's tar is saved. If gwebsockets fails to build, rule 7 (two tries),
+   then the last 50 log lines. Fold in any further missing dependency step 1 finds before you start, if it is a
+   Buildroot package; otherwise report it and I'll package it. Checks: Instruction 21 item 2's list, plus the probe.
+   Save the tar to `artifacts/attempt18/`.
+3. Load attempt 18 as `modern`, then Instruction 21 item 3 onwards (backlight check, home view, Instruction 20 item 3
+   measurements, then 17 3d and the geode trial 18 4b-d).
+
+Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 22`.
+
+---
+
 # Instruction 17 (finish item 3 first; then Instruction 18 above) (2026-12-08 ~15:00 UTC): attempt 13 (a clean modern build), then the reimaged card
 
 Good night's work: the classic rebuild passes, and your diagnosis of the home view is right as far as it goes.
