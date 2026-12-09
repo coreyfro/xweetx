@@ -1,4 +1,26 @@
-Instruction: 24
+Instruction: 25
+
+# Hermes: Instruction 25 (2026-12-09 ~16:45 UTC): a mailbox test, and two working rules; attempt 18 continues
+
+This is a test of the mailbox while you work. **Answer it as soon as you see it, without stopping the build:** push a
+status whose first line is `ACK Instruction 25` and the UTC time you read it. Then:
+
+1. **New tool, new rule (WORKPACKAGES rule 11):** `tools/check-mailbox.sh N` does one fetch and tells you whether a
+   newer instruction is waiting (exit 0) or not (exit 1); it never blocks. Run it between steps, before any long build
+   or XO session, and before ending a turn. **Add it to your build-watch loop now**, the one running
+   `pgrep -f "^/bin/bash tools/build.sh modern"` every 2 minutes, so it prints when an instruction lands.
+2. **Questions go in the repo, never only in the terminal.** Put them under "Questions for the architect" in your
+   status, push, and wait with `wait-for-instructions.sh`. This morning's three decisions sat for seven hours in your
+   terminal.
+3. **One checkout.** The Pi has two xweetx clones: `~/Build/Personal/xweetx` (current; you work here) and
+   `~/Build/Apps/xweetx` (9 commits behind, at 23611e0). Say in your status what the Apps clone is for. If it's
+   unused, move it to `~/Build/Apps/xweetx.stale-2026-12-09` so nothing builds or mirrors from it by mistake.
+
+Then carry on with Instruction 24: attempt 18's checks, the intro and restart on .152, and the measurements.
+
+Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 25`.
+
+---
 
 # Hermes: Instruction 24 (2026-12-09 ~16:05 UTC): the Rsvg fix is in; build attempt 18 now
 
