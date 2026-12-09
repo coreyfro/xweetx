@@ -137,21 +137,18 @@ not XO-1-legal as built. The import probe never ran (the build aborted at the po
 
 ## Resume here
 
-**Attempt 19 built + all Instruction-27 item-2 checks PASS on smarty; next is .152 (item 4). 2026-12-09 ~19:12 UTC.**
-- **Attempt 19 DONE (rc=0, 19:00 UTC).** OpenSSL no-asm fix verified: check-elf STRICT scanned 498 ELFs ->
-  **0 SSE + 0 3DNow!** (attempt 18: 6518 SSE + 2 3DNow!); import probe OK; libopenssl rebuilt with `no-asm`
-  (Configure line + configdata.pm confirm). tar archived: `artifacts/attempt19/rootfs.tar` sha256
-  `199a9d30...468d6`. qemu ssh-keygen passed under `unshare -r` (literal cmd hits a getpwuid uid-1000 env artifact,
-  not SSE — full detail in the ~19:12 status push above).
-- **smarty state:** repo at 476e4b9 (mirrored Pi->smarty by bundle; smarty has no GitHub route). No build running
-  (tmux build19 finished). ~59 GB avail, no model resident. Artifacts under `~/Build/Apps/artifacts/attempt19/`.
-- **.152 next (Instruction 27 item 4):** stop the six leftover 09:35-crash processes (Instruction 26); load
-  attempt 19; first-run test (Instruction 23 item 3: intro once, then restart straight to home view); then
-  measurements (Instruction 26 item 3). Any Traceback -> first one with `file:line` in this status. Then
-  Instruction 17 3d + 18 4b-d. `xo-lock` is the arbiter; I am the sole actor on .152 + smarty.
-- **.152 state (my ~17:15 UTC read-only check):** pre-0004 tree (libsugarext 2026-12-09 03:47 UTC, bytecode-only);
-  Sugar shell CRASHED 09:35 UTC on `iconentry.py:57 get_pixbuf_and_error` (the bug 0004 fixes); 6 leftover
-  processes (~31 MB); lock free; no ssh-keygen / owner.key.pub (tree predates Instr 21/23); memory healthy, no OOM.
+**Instruction 28 in progress (2026-12-09 ~21:10 UTC): reading the GLib fatal message behind the attempt-19 libglib int3.**
+- **Recovery done:** pulled cb548d0. smarty: attempt 19 rc=0 (tar sha256 199a9d30...468d6), nothing building
+  (tmux build18 idle at prompt), ~59 GB free, no model resident. .152: lock FREE, bootid
+  11798621-4ae9-4637-b175-ff9bb4646ef0 (matches record), 0 processes in chroots, classic tree mounted,
+  attempt 19 loaded as `modern` (186.9M, 5163 files).
+- **Now, Instruction 28 items 1-4 on .152:** (1) ERROR/CRITICAL/WARNING near the crash in
+  /mnt/xosugar-modern/home/olpc/.sugar/default/logs/*.log + /mnt/xosugar-modern/tmp/xo-sugar.log;
+  (2) `gsettings list-schemas` + `ls /usr/share/glib-2.0/schemas/` in the chroot (check the six named schemas);
+  (3) keyfile vs memory backend set/get as olpc; (4) one Sugar start with GSETTINGS_BACKEND=memory under
+  `xo-lock take apps "Instruction 28 A/B" --ttl 60`. Then push status with items 1-4,
+  `tools/wait-for-instructions.sh 28`.
+- **Do NOT patch the build** (Instruction 28): the architect fixes the tree.
 
 ## Modern shell startup on .152 — Instruction 20 item 3 (in progress)
 
