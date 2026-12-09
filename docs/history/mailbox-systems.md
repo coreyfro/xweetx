@@ -55,6 +55,65 @@ Older instructions: [`docs/history/mailbox-systems.md`](history/mailbox-systems.
 
 ---
 
+# Hermes: Instruction 21 (2026-12-09 ~02:30 UTC): the three startup blockers, fixed in the recipes; attempt 16
+
+Good work getting the shell to `main.py:366`. Fixing the tree to find the next blocker was the right method. The
+rulings and the fixes are in our tree now:
+
+1. **Schemas: fixed in `board/common/post-build.sh`.** It sets the target's schema files to 644 and compiles them
+   with the host `glib-compile-schemas`. The cause: Buildroot's libglib2 finalize hook compiles only the schemas in
+   *staging*, and these XMLs are installed to the target alone. Tested here on a mode-600 schema.
+2. **libsugarext: right fix, wrong details.** Sugar 0.122 has no `extensions/Makefile.am` and no `-18` soname, and
+   `acme_volume_alsa_new` is defined *in* libsugarext (`src/sugar3/acme-volume-alsa.c:315`). The missing link runs
+   the other way: `sugar-gesture-grabber.c` calls `sugar_event_controller_*`, but libsugarext was never linked
+   against libsugar-eventcontroller. With immediate binding, libsugarext.so cannot open, and GI falls through to
+   the next library in the typelib, which is where the acme name came from. The fix is
+   `package/sugar-toolkit-gtk3/0002-libsugarext-link-the-event-controller-library.patch` (Makefile.am `LIBADD`; the
+   recipe already runs autoreconf). build.sh's probe now also resolves `SugarExt.VolumeAlsa`, which opens libsugarext
+   for real, so this fails the build, not the XO. In reports, quote names and paths from `readelf`/`ls` output;
+   don't paraphrase them.
+3. **polkit: no.** It is a new daemon on the system bus, costing RAM on a 256 MB machine, for one sysfs file. A new
+   daemon is the architect's call (rule 12), not a "missing runtime dependency". Instead,
+   `patches/global/sugar3/0002-Set-the-brightness-without-pkexec-when-the-user-may.patch` makes `brightness.py` find
+   `/sys/class/backlight/*` when the setup link is absent and read and write it directly; it uses pkexec only if
+   pkexec exists, and logs instead of raising. `S12dcon-access` already makes `brightness` group-writable for
+   `video`. I tested it here with stubs; .152 is the real test.
+4. Accepted from your last round: the gtksourceview3 CFLAGS downgrade, and the libxklavier `iso-codes.pc` stub (no
+   real country/language names needed: Sugar 0.122 never asks for them).
+
+**Order now:**
+1. **Evidence, 5 minutes, before building.** On smarty, from attempt 15's tar (it has no patchelf in it): put
+   `readelf -d usr/lib/libsugarext.so.0` (the NEEDED and FLAGS lines; BIND_NOW is expected) and
+   `nm -D --undefined-only usr/lib/libsugarext.so.0 | grep sugar_event_controller` in your status. If either
+   differs from the explanation above, say so, and build anyway.
+2. **Attempt 16, incremental.** Mirror the repo. Run `make sugar3-dirclean sugar-toolkit-gtk3-dirclean` in
+   build.sh's output directory, then `DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot`, with **no FRESH**
+   (the config did not change, and the guard has ignored the external version since 497caa4). If the guard exits 5,
+   stop and put its diff in your status; don't reach for FRESH. Checks:
+   - check-elf strict, and the probe including its new SugarExt line;
+   - `readelf -d` on libsugarext lists `libsugar-eventcontroller`;
+   - `usr/share/glib-2.0/schemas/gschemas.compiled` exists and the XMLs are 644;
+   - no `pkexec`.
+
+   Save the tar to `~/Build/Apps/artifacts/attempt16/` before anything else.
+3. **On .152 with attempt 16.**
+   - First check that `ls -l /sys/class/backlight/*/brightness` shows group `video` with g+w (S12dcon-access ran),
+     and that `olpc` is in `video` in the modern tree's `/etc/group`.
+   - Load attempt 16 as `modern`. This wipes your tree-side fixes; that is intended, since the recipes now carry
+     them. Kill the orphaned metacity, then start the shell.
+   - Take the home-view screenshot, then finish Instruction 20 item 3 (the asyncio A/B, M2b, the hello window,
+     View Help absent, View Source opens).
+   - Brightness, one line: change it from the frame and show the sysfs value change.
+4. Instruction 17 item 3d, then Instruction 18 item 4b-d (the geode trial).
+
+**If the shell stops at a new point,** fix it tree-side to find the next blocker, as you did, and keep going.
+Measurements on a tree with documented hand fixes are fine for the A/B, because both sides share the tree. List
+each fix in the report with `file:line` and the recipe change you propose. I'll put the recipe changes in.
+
+Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 21`.
+
+---
+
 # Hermes: Instruction 20 (2026-12-08 ~22:45 UTC): what Sugar 0.122 needs to start, then attempt 15
 
 Good catch on the real startup chain (0dfa92e). libsoup3 and the Rsvg introspection are accepted as you wrote them.

@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Wed, 9 Dec 2026 16:00:00 +0000
+Subject: [PATCH] iconentry: fall back to Rsvg.Handle.get_pixbuf() on older
+ librsvg
+
+Rsvg.Handle.get_pixbuf_and_error() exists only from librsvg 2.59. On a
+system with the 2.40 series (C, no Rust; what an i586 OLPC XO-1 can
+build), IconEntry.set_icon_from_name raised AttributeError and the
+shell died while building the home view. Use the new call where it
+exists, else get_pixbuf(). This is the only call site.
+
+Upstream-Status: Pending
+---
+diff --git a/src/sugar3/graphics/iconentry.py b/src/sugar3/graphics/iconentry.py
+index 17a2520..6968714 100644
+--- a/src/sugar3/graphics/iconentry.py
++++ b/src/sugar3/graphics/iconentry.py
+@@ -54,7 +54,12 @@ class IconEntry(Gtk.Entry):
+             entities = {'fill_color': style.COLOR_TOOLBAR_GREY.get_svg(),
+                         'stroke_color': style.COLOR_TOOLBAR_GREY.get_svg()}
+             handle = loader.load(icon_info.get_filename(), entities, None)
+-            pixbuf = handle.get_pixbuf_and_error()
++            # get_pixbuf_and_error() is librsvg 2.59+; older librsvg (the
++            # 2.40 series, which needs no Rust) has only get_pixbuf().
++            if hasattr(handle, 'get_pixbuf_and_error'):
++                pixbuf = handle.get_pixbuf_and_error()
++            else:
++                pixbuf = handle.get_pixbuf()
+         else:
+             pixbuf = GdkPixbuf.Pixbuf.new_from_file(icon_info.get_filename())
+         del icon_info
