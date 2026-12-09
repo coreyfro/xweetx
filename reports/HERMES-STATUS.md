@@ -2,23 +2,36 @@
 
 ## Resume here
 
-**Instruction 29 item 3 in progress (2026-12-09 ~23:00 UTC): attempt 20 loaded; FIRST-RUN TEST PASSED; measuring now.**
-- Loaded attempt 20 (`xo-sugar-chroot load --fresh`, 186.9M; gschemas.compiled sha256 48d56edc... identical to
-  smarty's target; ssh-keygen present; /home/olpc fresh).
-- **First-run test (Instr 23 item 3) PASSED.** Started with `xo-sugar-chroot start` (apps lock, 240 min):
-  metacity + jarabe.main survived past the old 14 s crash point, no int3 (last trap in dmesg is the old 21:46 one).
-  Intro came up ("Click to change color" + grade picker); drove it with the XTEST injector (xinject.py): clicked
-  the colour (magenta/crimson -> green/yellow), selected Adult, pressed Done. Profile created: owner.key +
-  owner.key.pub generated, keyfile holds nick='OLPC user', color='#008009,#F8E800', group-label='Adult',
-  metacity compositor='none'. Home view up (frame + empty viewport + the chosen-colour avatar; empty ring is
-  expected, no activities in the tree). Stopped (0 procs, lock released), restarted: **straight to home view,
-  no intro** - profile + settings persisted. shell.log warnings only: activity-journal icon missing from theme,
-  "Gst or the espeak plugin is not installed", Telepathy NotImplemented 'jabber' on CM 'gabble'.
-- Now measuring (Instr 20 item 3): M2b home-view memory after 2 idle min (current session = "after" side, no
-  sitecustomize), then hello-window x3, then the asyncio A/B (sitecustomize on/off, alternating, importtime
-  asyncio counts), then home-view memory on the "before" side. View Help/View Source checks are BLOCKED: the
-  modern tree has no activities.
-- End state: stop Sugar, release lock, remove sitecustomize (tree as built), push, wait-for-instructions.sh 29.
+**Instruction 29 item 3 in progress (2026-12-09 ~23:15 UTC): memory A/B measured; hello-window A/B (6 blocks) running in background (proc_9db8599bb118, log ~/.hermes/cache/scratch/ab-blocks.log).**
+- Attempt 20 loaded; FIRST-RUN TEST PASSED (intro once via XTEST injector -> profile created -> restart straight
+  to home view; no traps).
+- **M2b home-view memory A/B DONE (2+ min idle, home view, single-shot):**
+  | metric | A after (as built) | B before (+sitecustomize) | delta |
+  |---|---|---|---|
+  | jarabe.main RSS | 59268 kB (57.9 MB) | 60368 kB (59.0 MB) | +1100 kB |
+  | datastore-service RSS | 24808 kB (24.2 MB) | 26192 kB (25.6 MB) | +1384 kB |
+  | metacity RSS | 16968 kB | 17140 kB | +172 kB |
+  | Xorg RSS | 10648 kB | 10632 kB | -16 kB |
+  | MemAvailable | 115452 kB (112.7 MB) | 113992 kB (111.3 MB) | -1460 kB |
+  | zram swap used | 10288 kB (10.0 MB) | 12336 kB (12.0 MB) | +2048 kB |
+  | loadavg | 0.15/0.28/0.23 | 0.07/0.19/0.22 | - |
+  Services present per M2a parity: mission-control-5 (5936/5924 kB), telepathy-salut (9484 kB), avahi-daemon x2.
+  Interpretation: preloading asyncio (pre-patch profile) costs ~1-1.4 MB RSS in the python processes; the patched
+  tree (as built) keeps the shell leaner. A-side sanity hello window: entry=2350 imports=5270 window=6140
+  show_all=6210 draw=6280 ms, rss_kb=34136, gl_maps=0 (software rendering confirmed).
+- Next: hello-window A/B blocks finish -> write reports/apps-asyncio-patch-2026-12-08.md (attempt 20 section:
+  memory A/B + hello-window table + importtime asyncio counts) -> remove sitecustomize (tree as built) ->
+  verify 0 processes + lock free -> push -> tools/wait-for-instructions.sh 29.
+- View Help/View Source checks remain BLOCKED (modern tree has no activities) - will state so in the report.
+
+## Status push — 2026-12-09 23:15 UTC — Instruction 29 item 3: M2b memory A/B measured (asyncio preload costs ~1-1.4 MB RSS); hello-window A/B running
+
+First-run test passed earlier tonight (see the 23:00 push). Since then: M2b home-view memory measured on both
+sides of the asyncio A/B (2+ min idle, home view, single-shot): jarabe.main 59268 kB as built vs 60368 kB with
+sitecustomize (+1100 kB), datastore-service 24808 vs 26192 (+1384 kB), MemAvailable 115452 vs 113992 kB,
+zram-used 10288 vs 12336 kB; M2a-parity services all present (mission-control-5, telepathy-salut, avahi x2).
+A-side sanity hello window: entry=2350 imports=5270 draw=6280 ms, rss_kb=34136, gl_maps=0. The 6-block
+hello-window A/B (B,A,B,A,B,A) is running in the background now.
 
 ## Status push — 2026-12-09 23:00 UTC — Instruction 29 item 3: attempt 20 on .152; FIRST-RUN TEST PASSED (intro once, restart straight to home view); measuring
 
