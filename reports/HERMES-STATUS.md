@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Instruction 20 item 2 DONE: attempt 15 built — check-elf strict PASS (493 ELF, 0 SSE/half-float/3DNow!), the new 13-typelib probe OK, rootfs.tar sha256 `d8062c08…c064d` saved to smarty `~/Build/Apps/artifacts/attempt15/` (verified). Item 3 (.152 session) IN PROGRESS — shell now reaches main.py:366; pkexec (polkit) is the last startup blocker; details below. 2026-12-09 ~01:00 UTC.**
+**Instruction 20 item 2 DONE: attempt 15 built — check-elf strict PASS (493 ELF, 0 SSE/half-float/3DNow!), the new 13-typelib probe OK, rootfs.tar sha256 `d8062c08…c064d` saved to smarty `~/Build/Apps/artifacts/attempt15/` (verified). Instruction 21 received — all three blockers fixed in the recipes. **Attempt 16 building now** (DEDICATED, incremental after dirclean; guard passed); the libsugarext→eventcontroller link is already in the build log. Evidence below. 2026-12-09 ~01:30 UTC.**
 - **Two build failures on the way, both fixed on try 1** (detail in git: e1777c0, 0d38082): (1) gtksourceview3 vs GCC 14.3's new default-error `-Wincompatible-pointer-types` (one latent harmless type-pun in the 2017 code) -> per-package CFLAGS downgrade; the cast-patch alternative stands if the architect prefers. (2) libxklavier's `iso-codes` dependency does not exist in Buildroot, and no iso-codes release (3.79 last-3.x, 4.20.1 — verified from the tarballs) ships the flat XML the runtime reader wants; Sugar 0.122 never calls the reader (zero callers of `xkl_get_country_name`/`xkl_get_language_name`; keyboard.py uses Xkl.Engine/ConfigRec only) -> dependency replaced by a minimal stub `iso-codes.pc` (prefix=/usr) via PRE_CONFIGURE hook. **Architect flag**: real country/language names would need the reader patched to JSON or old XML vendored — his call, not blocking.
 - **Item 3 session plan (.152, lock `apps` ttl 240)**: load attempt 15 as `modern`; start X (fbdev) + shell — first build that can start it (Soup 3.0 + GtkSource 3.0 + Xkl 1.0 + lazy-load patch). Then, each with the asyncio A/B (sitecustomize switch, attempt 14's method), 3 runs, into `reports/apps-asyncio-patch-2026-12-08.md` beside attempt 14's numbers: (a) home view (F3 screenshot via the HOST xwd — xwd is not in the modern tree; `free -m`), (b) M2b (home-view memory after 2 idle min vs classic 37 MB; three launches of Write/Calculate — whichever the trees have — time to first window), (c) hello window. Plus: View Help absent from an activity palette, View Source opens (one screenshot). Procedure: `reports/instr17-item3b-runbook.md`; traps: /var/log is tmpfs (copy logs off before any reboot), no pgrep (ps w), S90xweetx-session must stay dead, smarty is PST / .152 is UTC.
 - **Attempt-14 tree** is loaded as `modern` and mounted; the attempt-15 load replaces it (load keeps /home/olpc). Attempt-14 tar safe in `~/Build/Apps/artifacts/attempt14/` (`6e5e67d4…1ba69`).
@@ -37,19 +37,26 @@ order; two are fixed tree-side, one is a missing build dependency:
    not set`**, so `pkexec`/`polkitd` are absent. *Fix:* enable `BR2_PACKAGE_POLKIT` — a missing
    runtime dependency, the category Hermes may add — then rebuild.
 
-**Recommended path to finish item 3:** enable `BR2_PACKAGE_POLKIT`, bake fixes 1 and 2 into the
-recipes (so a reload doesn't wipe them), rebuild as attempt 16, reload `modern`, start the shell,
-screenshot the home view (host `xwd`), then run the item-3 A/B measurements. The recipe changes for
-1 and 2 are rule 12 (architect's call); the polkit enable is an allowed dependency add. **Holding for
-the architect's GO before the rebuild** — a reload wipes the tree-side fixes, so the recipe fixes
-should land first. (Orphaned `metacity` pid from the dead shell run should be cleaned before the
-next start.)
+**Superseded by Instruction 21 — attempt 16 building now.** The architect fixed all three blockers
+in the recipes: schemas via `board/common/post-build.sh` (chmod 644 + compile); libsugarext via
+`package/sugar-toolkit-gtk3/0002-libsugarext-link-the-event-controller-library.patch`; brightness via
+`patches/global/sugar3/0002-Set-the-brightness-without-pkexec-when-the-user-may.patch` (writes
+`/sys/class/backlight/*` directly, uses pkexec only if present, logs instead of raising). **No
+polkit** — a new system-bus daemon is too costly on 256 MB for one sysfs file (rule 12, his call).
 
-**Evidence:** shell traceback in
-`.152:/mnt/xosugar-modern/home/olpc/.sugar/default/logs/shell.log`
-(`main.py:366 -> brightness.py:56 -> pkexec`); `BR2_PACKAGE_POLKIT is not set` in
-`output/xo1-modern/.config`; `pkexec` and `usr/lib/polkit-1` absent from the tree while the sugar
-helpers + `.policy` files are present.
+Attempt 16: mirrored the repo to smarty, `make sugar3-dirclean sugar-toolkit-gtk3-dirclean`, then
+`DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot` (59 GB free, no model resident on
+smarty). The config guard passed (no FRESH). The build log already shows
+`libsugar-eventcontroller.so` on the libsugarext link line (`-Wl,--no-as-needed`), i.e. the 0002
+patch is taking effect.
+
+**Evidence from attempt 15's tar (pristine, no patchelf), `usr/lib/libsugarext.so.0.0.0`:**
+- `readelf -d`: no `libsugar-eventcontroller` among the NEEDED entries; `FLAGS_1: Flags: NOW`
+  (BIND_NOW, as predicted — with immediate binding an unresolved symbol stops the .so opening).
+- `nm -D --undefined-only | grep sugar_event_controller`: four undefined symbols —
+  `sugar_event_controller_get_state`, `sugar_event_controller_get_type`,
+  `sugar_event_controller_handle_event`, `sugar_event_controller_reset` (called from
+  `sugar-gesture-grabber.c`, never linked). Matches the diagnosis; building anyway.
 
 ## The FRESH question (architect's Instruction 19, answered plainly)
 
