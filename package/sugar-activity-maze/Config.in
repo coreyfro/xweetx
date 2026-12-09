@@ -1,0 +1,7 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_MAZE
+	bool "maze activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+	help
+	  Maze: find the way out of a maze; mazes grow as you solve them.
+
+	  https://github.com/sugarlabs/maze-activity

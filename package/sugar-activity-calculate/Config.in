@@ -1,0 +1,7 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_CALCULATE
+	bool "calculate activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+	help
+	  Calculate: a calculator with plots and variables.
+
+	  https://github.com/sugarlabs/calculate-activity
