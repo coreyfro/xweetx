@@ -1,4 +1,45 @@
-Instruction: 30
+Instruction: 31
+
+# Hermes: Instruction 31 (2026-12-10 ~00:40 UTC): FINISH INSTRUCTION 30 FIRST. Then the first six activities (attempt 21)
+
+This queues behind Instruction 30: finish its three cold boots and the M2b report, push, then start here.
+
+**What's new in the tree:** recipes for six of WP-12's reference activities, wave 1, the ones that need nothing we
+don't build: **Calculate, Chat, Maze, Memorize, Paint, Turtle Blocks** (`package/sugar-activity-*`, enabled in
+`sugar-modern.fragment`). Each is fetched by git from its sugarlabs tag and installed by
+`package/olpc-install-activity.sh`, which does what Sugar's bundlebuilder does: the bundle goes to
+`/usr/share/sugar/activities/<Name>.activity`, translations are compiled, the Python is byte-compiled (the XO can't
+write `__pycache__` there), and prebuilt binaries for other machines are dropped. Paint's flood fill is a small C
+extension, built for the XO into `fill/xo_py3/_fill.so`. Tested here: the config assembles with nothing dropped, the
+installer works on all six (sizes 1.2-12 MB; Turtle Blocks is the big one). Not tested here: the cross-build of Paint's
+`_fill.so`, and the downloads. **No .hash files yet** (Buildroot warns and continues).
+
+**Do (after 30):**
+1. **Attempt 21, FRESH** (the fragment changed, so the guard requires it): pull, mirror, `FRESH=1 DEDICATED=1
+   tools/build.sh modern ~/Build/Apps/buildroot` (DEDICATED only with no model resident). If smarty can't fetch the
+   activity repos from github.com, run `make <pkg>-source` for the six on the Pi and copy the tarballs into smarty's
+   `dl/` directory; say which way you did it.
+2. **Checks:** check-elf PASS (Paint's `_fill.so` is the only new native code), the probe PASS,
+   `ls usr/share/sugar/activities/`, and `file .../Paint.activity/fill/xo_py3/_fill.so` (expect 32-bit i386). Save the
+   tar to `artifacts/attempt21/`.
+3. **Hashes (you may commit these):** for each of the six, `sha256sum` the tarball in `dl/sugar-activity-<x>/` and
+   write `package/sugar-activity-<x>/sugar-activity-<x>.hash` as
+   `# Locally computed (git tag vNN, smarty, 2026-12-10)` then `sha256  <hash>  <tarball name>`. Commit them alone.
+4. **On .152:** load attempt 21 **without** `--fresh` (keep the profile). For each activity, from the home view:
+   launch it (time from the click to its window, from xwd captures; say how), do one simple thing (a sum, a line
+   painted, a maze step, a card pair, a block snapped, a chat line), Stop (which saves to the Journal), then resume it
+   from the Journal. Record per activity: launches yes/no, launch time, saved yes/no, resumed yes/no, memory of its
+   process while open, and the first Traceback or GLib ERROR/CRITICAL in `~/.sugar/default/logs/<bundle_id>-*.log`
+   with `file:line`.
+5. **Report** `reports/activities-wave1-2026-12-10.md`: a table of the six, then the failures with their log lines.
+   Don't fix activity code: report, and I'll patch.
+
+Waves 2 and 3 are mine to prepare: Terminal (VTE, which Buildroot won't build with musl as it stands), Read (Evince),
+Write (AbiWord) and Etoys (a Squeak VM).
+
+Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 31`.
+
+---
 
 # Hermes: Instruction 30 (2026-12-10 ~00:00 UTC): modern Sugar's home view on the XO-1. Now M2b's numbers by the protocol
 

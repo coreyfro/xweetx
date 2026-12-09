@@ -44,6 +44,16 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar3-artwork/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/gtksourceview3/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libxklavier/Config.in"
 endmenu
+# v0.1: WP-12's reference activities, wave 1 (pure Python, plus Paint's small C fill). Shared recipe parts:
+# package/olpc-sugar-activity.mk and package/olpc-install-activity.sh.
+menu "Sugar activities (modern)"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-calculate/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-chat/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-maze/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-memorize/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-paint/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-turtleart/Config.in"
+endmenu
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libwnck3/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/metacity-gtk3/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python3-xapian/Config.in"
