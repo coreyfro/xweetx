@@ -26,6 +26,11 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Modern Sugar draws on the XO-1 (2026-12-09):** with the missing Python libraries copied in by hand, Sugar 0.122
+  showed its first-run screen (name and colour) on the XO-1, the first modern Sugar screen on this hardware.
+  Two first-run fixes are queued into attempt 18 (Instruction 23):
+  - The identity key is now made as ed25519, because OpenSSH 10 has no DSA.
+  - Settings are saved without dconf, using GLib's keyfile backend.
 - **Modern Sugar gets to the last step before the home view (2026-12-09):** on the XO-1, attempt 15's shell ran up
   to brightness setup. Its three startup blockers are now fixed in the recipes, not by hand:
   - GSettings schemas are compiled at post-build.
