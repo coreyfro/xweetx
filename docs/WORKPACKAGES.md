@@ -608,17 +608,18 @@ proven, add `panic=10 panic_on_oops=1` to the XO-4 trial path too. The guard app
   stripped size, resident memory (VmRSS) idle and busy, startup time, CPU over 10 minutes idle (wake-ups), and lines
   of code. The architect then recommends where Rust goes next, or where it shouldn't.
 
-### WP-17: one build for every XO (owner's priority 1, 2026-12-06; after M2a)
-* Note: `patches/buildroot/0001` makes Buildroot's `pj4` select NEON (written for the XO-4); WP-17 reverses that for
-  the shared ARM build.
-* Do: x86 userspace for plain i586 tuned for the Geode (`-mtune=geode`), no SSE and no 3DNow!, so it runs on the
-  XO-1 and the XO-1.5; ARM userspace for ARMv7-A + VFPv3-D16 + Thumb-2 without NEON (XO-1.75 and XO-4), keeping
-  run-time NEON in libraries that detect it. Extend `check-elf.sh`: no 3DNow! (x86), no NEON outside run-time
-  dispatch (ARM). Rust targets follow (i586-musl; armv7 musl hard-float without NEON).
-* Then: `boot/olpc.fth` picks the kernel by firmware model; kernel configs for the XO-1.5 and XO-1.75 (mainline
-  supports both) as hardware appears.
-* Accept: `check-elf.sh both` PASS with the new checks; the XO-1 benchmarks re-run against M2a's numbers (the cost of
-  dropping `-march=geode`, expected small) and the XO-4 boots the same ARM userspace.
+### WP-17: one image per model, from one configuration (rewritten 2026-12-09: owner's decision)
+* The owner (2026-12-09): a separate root image per model on its own SD partition is fine, and the XO-1 (primary)
+  keeps 3DNow! if it gives real gains; the XO-4 (secondary) keeps NEON. This replaces the old plan of building x86
+  for plain i586 and ARM without NEON so that one image ran on two models. Nothing to undo: the XO-1 build already
+  uses `-march=geode` and the XO-4 build NEON (`patches/buildroot/0001`).
+* Do, XO-1: `check-elf.sh` lists 3DNow! per file but no longer fails on it. Inventory the packages that have their own
+  3DNow! code paths (configure options such as `--enable-3dnow`, or run-time detection) among those we ship; enable one
+  only where a measurement on .152 shows a gain. No SSE, as always.
+* Then, as hardware appears: an XO-1.5 image (x86, SSE2, no 3DNow!) and an XO-1.75 image (ARMv7, no NEON), each with
+  its own kernel config, partition and `check-elf.sh` rule; `boot/olpc.fth` picks kernel and root by firmware model.
+* Accept: each image passes its own `check-elf.sh` rule; the packages list (`scripts/check-parity.sh`) matches across
+  images.
 
 ### WP-18: modern Sugar on the XO-1 (M2b; owner's priority 2, 2026-12-06; after M2a)
 * **Step 1, the spike (first, smallest, riskiest):** Python 3 + PyGObject + gobject-introspection + GTK 3.24
