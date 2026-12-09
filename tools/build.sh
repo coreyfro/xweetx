@@ -63,6 +63,8 @@ CHECK_ELF_STRICT=1 XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 if [ "$flavour" = modern ]; then
   "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, xml.parsers.expat, dbus, sugar3, jarabe, gi
+# Plain-Python modules the shell imports at the top level (toolkit activity/i18n.py:23, jarabe/apisocket.py:25).
+import dateutil.parser, gwebsockets.server
 # Every GI library the shell and the toolkit require (gi.require_version in sugar 0.122 and
 # sugar-toolkit-gtk3 0.122), loaded for real. Not WebKit2 (no SSE2 on the XO-1; our sugar3 patch
 # makes View Help optional) or Atspi (tests only).

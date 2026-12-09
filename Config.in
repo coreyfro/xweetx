@@ -48,5 +48,6 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libwnck3/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/metacity-gtk3/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python3-xapian/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python3-dbus/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python3-gwebsockets/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python3-empy/Config.in.host"
 endmenu
