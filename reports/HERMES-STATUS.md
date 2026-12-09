@@ -1,5 +1,18 @@
 # Hermes status
 
+## Status push — 2026-12-09 20:33 UTC — .152: attempt 19 loaded; Sugar STARTS THEN CRASHES in libglib (trap int3) — first-run test BLOCKED
+
+Loaded attempt 19 into the modern tree (`xo-sugar-chroot load --fresh`; 186.9M, 5163 files, BEETX Buildroot 2026.02.3).
+Started Sugar — note: `xo-sugar-chroot start` requires the **apps** lock, so I released my `systems` lock and start
+took `apps` (240 min). Sugar's dbus layer came up (dbus-launch, session bus, at-spi), but ~14 s in the kernel logged:
+`traps: python3[jarabe 15345] trap int3 ... in libglib-2.0.so.0.8600.5` AND `traps: metacity[15367] trap int3` same lib.
+`python3 -c "import jarabe.main"` also dies (signal-level, no traceback). objdump on smarty pins the crash to an
+**`int3` at libglib+0x6296e inside `g_log_structured_array`**; libglib has **0 SSE/XMM mnemonics** (so NOT the SSE
+class the OpenSSL no-asm fix targeted — a glib-internal trap; the empty xo-sugar.log is because glib dies inside its
+own logging call). Clue: STATUS.md says attempt 16 reached the first-run screen only "after manually copying missing
+Python libraries" — the clean attempt-19 build may be missing something, or glib 2.86 traps on the XO-1. First-run
+test + measurements are blocked on this. Sugar stopped, lock released, attempt 19 still loaded. Awaiting direction.
+
 ## Status push — 2026-12-09 20:03 UTC — Hermes "test" session: .152 — owner full license; lock taken; old Sugar stopped; loading attempt 19 (modern tree, --fresh)
 
 Owner granted full license for .152 (I am the only actor; the owner's Claude check ~16:55 UTC was read-only and finished).
