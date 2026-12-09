@@ -36,6 +36,15 @@ BR2_PACKAGE_TELEPATHY_SALUT=y
 # QEMU step only if `import jarabe` needs it. libnm (NetworkManager gi
 # typelib) is also not in buildroot; noted for the architect.
 BR2_PACKAGE_PYTHON3_DBUS=y
+# dateutil -- second missing runtime dep, found by a module-level .pyc import
+# probe on the card (384 pyc scanned, 0 bad, 2026-12-09): sugar3's
+# activity/i18n.py:23 hard-imports dateutil and the classic tree's
+# python2-dateutil has no python3 counterpart enabled here. python-dateutil
+# selects python-six. Rule 7 (missing runtime dependency). NOTE: the same probe
+# found gwebsockets (jarabe/apisocket.py:25, unguarded; main.py imports
+# apisocket) also missing -- NOT in buildroot and not a standard package; that
+# one is a sourcing decision, reported to the architect (HERMES-STATUS.md).
+BR2_PACKAGE_PYTHON_DATEUTIL=y
 # --- First real-hardware boot (2026-12-08, Instruction 17 item 3b). The QEMU-era
 # `import jarabe` probe never ran the full jarabe.main startup chain; three
 # unguarded gi.require_version calls in it were missing from the tree:
