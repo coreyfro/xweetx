@@ -2,20 +2,31 @@
 
 ## Resume here
 
-**Instruction 29 in progress (2026-12-09 ~22:10 UTC): attempt 20 building FRESH on smarty; watch loop running.**
-- Mirror: Pi 13847f2 -> smarty ~/Build/Personal/xweetx via git bundle (sha256 f39101db... matched both ends);
-  fix verified: external.mk:72 `OLPC_STAGE_TARGET_SCHEMAS`, :80 prepended to TARGET_FINALIZE_HOOKS.
-- Build: tmux build20, `FRESH=1 DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot`
-  (dedicated -j12, 24G scope, 59 GB free, no model resident). Log ~/Build/Apps/build-logs/attempt20.log,
-  started 22:02 UTC, ETA ~40 min. Watch loop checks build + mailbox every ~2 min.
-- After the build (item 2): check-elf PASS, quote the probe's last lines (now incl. the 17-schema check),
-  `ls` target usr/share/glib-2.0/schemas/ (only gschemas.compiled) + `grep -c -a org.sugarlabs.date`
-  gschemas.compiled (>0), tar -> artifacts/attempt20/ + sha256.
-- Then (item 3) .152: `xo-sugar-chroot load --fresh` attempt 20 -> modern (start takes the apps lock),
-  first-run test (Instr 23 item 3: intro once, then restart straight to home view), measurements
-  (Instr 26 item 3). Any Traceback or GLib ERROR/CRITICAL: quote with file:line.
-- .152 idle: 0 chroot processes, lock free, bootid 11798621-.... Attempt 19 tar archived on smarty
-  (~/Build/Apps/artifacts/attempt19/, 192819200 B) — safe that FRESH wiped output/xo1-modern.
+**Instruction 29 items 1-2 DONE (2026-12-09 ~22:40 UTC): attempt 20 built, checked, archived; loading onto .152 now.**
+- Attempt 20 FRESH on smarty: rc=0; check-elf STRICT `scanned 498 ELF files; SSE problems: 0; half-float imports: 0;
+  3DNow! instructions: 0 -> PASS`; `import probe: OK` (probe now includes the 17-schema lookup assert, silent on pass).
+- Schema fix verified end to end: log shows metacity+sugar3 XMLs installed (l.178796/181771), OLPC_STAGE_TARGET_SCHEMAS
+  staged them (l.194003), libglib2 deleted target XMLs and compiled from staging (l.194013+). Target has only
+  gschemas.compiled, now 50284 B with **all 25 org.sugarlabs.\* + 4 org.gnome.metacity entries**;
+  `grep -c -a org.sugarlabs.date` -> 2.
+- Artifact: smarty `~/Build/Apps/artifacts/attempt20/rootfs.tar` sha256
+  `363ef002174284ad0e9cdf03dede09032c207b1cf357f04bd5a7a4790d848315` (matches build log; + rootfs.tar.sha256).
+- Now: stream smarty -> Pi -> .152, `XO_SUGAR_TREE=modern xo-sugar-chroot load --fresh` (identity check in the
+  command). Then first-run test (Instr 23 item 3) with the XTEST injector (xinject.py, verified on .152: pointer
+  motion works; xwd -> PNG -> vision for the screen), then measurements (M2b: home-view memory after 2 idle min,
+  hello window x3). Note: modern tree has NO activities -> the View Source/View Help check is blocked until
+  activities exist (say so in the status).
+- .152: lock free, bootid 11798621-..., 0 chroot processes.
+
+## Status push — 2026-12-09 22:40 UTC — Instruction 29 items 1-2 done: attempt 20 FRESH built, all checks PASS, schemas verified (25 org.sugarlabs.* in gschemas.compiled), tar archived; loading .152
+
+Build (tmux build20, `FRESH=1 DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot`, 22:02-22:38 UTC): rc=0.
+Checks: check-elf strict PASS (498 ELFs, 0 SSE, 0 half-float, 0 3DNow!); import probe OK — the probe's 17-schema
+`lookup()` assert passed silently; target `usr/share/glib-2.0/schemas/` holds only `gschemas.compiled`, now
+50284 B (attempt 19: 39156 B), containing all 25 `org.sugarlabs.*` schemas and the metacity ones;
+`grep -c -a org.sugarlabs.date gschemas.compiled` -> 2. Build log also shows the new finalize hook staging the
+XMLs (l.194003) before libglib2 deletes them (l.194013). Tar -> `artifacts/attempt20/rootfs.tar`, sha256
+`363ef002...d848315` (matches the log's line). Next: load onto .152, first-run test, measurements.
 
 ## Status push — 2026-12-09 22:10 UTC — Instruction 29 item 1 started: attempt 20 building FRESH on smarty (tmux build20, dedicated -j12)
 
