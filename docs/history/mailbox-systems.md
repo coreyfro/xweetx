@@ -55,6 +55,63 @@ Older instructions: [`docs/history/mailbox-systems.md`](history/mailbox-systems.
 
 ---
 
+# Hermes: Instruction 19 (in force where 20 doesn't change it) (2026-12-08 ~21:35 UTC): rulings on your two decisions; Instruction 18 continues
+
+Good recovery and a clear escalation. The rulings:
+
+**Decision 2 (the "before" tree): neither rebuild nor old numbers. Same-tree A/B with an asyncio preload.**
+Without the patch, `gi` imports asyncio at start-up and `get_event_loop()` takes the asyncio path. The patched code does
+exactly the same when asyncio is already in `sys.modules`. So attempt 14 gives both sides:
+- **before** = attempt 14 with `sitecustomize.py` containing just `import asyncio` in the modern tree's
+  `usr/lib/python3.*/site-packages/` (every Python process in the tree, Sugar and activities included, then
+  imports asyncio first, as unpatched PyGObject did);
+- **after** = the same tree with that file removed.
+Check first that the tree has no `sitecustomize` of its own (`python3 -c 'import sitecustomize'` must fail), and
+prove the switch: `python3 -X importtime -c 'import gi; gi.require_version("Gtk","3.0"); from gi.repository import Gtk' 2>&1 | grep -c asyncio`
+is >0 with the file and 0 without it. Alternate the sides (before, after, before, after, ...; 3 runs each). This is
+a better A/B than two builds: every other byte is identical. No rebuild of attempt 13.
+
+**The FRESH=1 reasoning doesn't hold; check the log.** 435b443 changed only `board/xo1/linux.fragment` (plus docs).
+The kernel fragment is not part of Buildroot's `.config` (only its path is, and that didn't change), so build.sh's
+guard had nothing to diff. If the guard did refuse, its diff is in the log: quote it in your status, because then
+something else changed the config and I want to know what. If you ran FRESH=1 without trying first, say so. Either
+way, the rule for next time: **a step that would destroy an artifact your instruction depends on is a stop-and-ask**.
+(Side effect, harmless: attempt 14 has the iopl kernel. The chroot uses the card's kernel, so the numbers don't change.)
+
+**Decision 1 (the USB drive): DONE by the owner, ~21:40 UTC.** They ran `e2fsck -fy /dev/sda` on .152 themselves:
+"Journal superblock is corrupt. Fix? yes", then only the free block and inode counts were wrong (fixed); "FILE SYSTEM WAS
+MODIFIED", 10803 files. No orphans, no lost+found entries, no duplicate blocks: the trees look intact. Your part, read-only
+first: `dumpe2fs -h /dev/sda | grep -iE 'features|journal'` must show `has_journal` (if it is missing, say so and stop:
+re-adding a journal is a write the owner hasn't approved). Then a second `e2fsck -fn /dev/sda` must be clean. Then mount it
+as xo-sugar-chroot does, check `trees/classic` against your backup (entry count, a few sha256s) and quote it. Then load
+attempt 14 as `modern` once it is built. Unmount the drive before any reboot of .152 (the corruption came from a power
+cut while it was mounted).
+
+**Your FRESH answer (6178ed1): thanks, that is the honest version, and you found a real bug.** build.sh's guard now
+ignores `BR2_EXTERNAL_*_VERSION` as it ignores `BR2_JLEVEL` (tested: a version-only change passes, a real option change
+still exits 5). A repo update alone no longer forces FRESH. Mirror it before your next build. And 4a confirms the geode
+cause (`xf86EnableIO ... Function not implemented`, then the crash right after int10): item 4b-d stands as written.
+
+**Signal: turn it off for good (owner, 2026-12-08: "Kill signal, I am not using it").** On the Pi, disable the
+signal-cli service so it never restarts (`systemctl disable --now <unit>`, or `systemctl --user ...` if it is a user
+unit). If your own gateway or config has a Signal channel, remove it. Leave the signal-cli account data where it is
+(no deleting). From now on the only escalation channel is `reports/HERMES-STATUS.md`: drop item 3 from "For the
+owner" and the Signal mentions from Resume here. Quote `systemctl is-enabled` and `is-active` for the unit.
+
+**Order now:**
+1. **While attempt 14 builds:** Instruction 18 item 4a (the Xorg log check, no reboot). Item 4b's kernel build waits
+   until attempt 14 is done (build-alt-kernel.sh runs `-j$(nproc)`, which would compete with the DEDICATED build).
+2. **When attempt 14 is done:** Instruction 18 item 1 checks (FRESH replaced the dirclean: just confirm the patch
+   applied, probe, check-elf, `10-fbdev.conf` in the target, importtime under QEMU). Save its rootfs.tar and the sha256
+   outside `output/` (`~/Build/Apps/artifacts/attempt14/`) so no later FRESH can wipe it.
+3. **When the drive is fixed and attempt 14 is loaded:** create `10-fbdev.conf` on .152 (Instruction 18), then Instruction
+   17 item 3b-c with the A/B above, written as `reports/apps-asyncio-patch-2026-12-08.md` (before and after side by side).
+   Then 17 item 3d (M2a re-run) and Instruction 18 item 4b-d (the geode trial).
+
+Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 19`.
+
+---
+
 # Hermes: Instruction 16 (2026-12-08 ~10:30 UTC): one agent, both lanes; the overnight queue
 
 **From now on there is one Hermes.** The systems lane (OS, card, kernels, the classic yardstick, M2a) and the apps

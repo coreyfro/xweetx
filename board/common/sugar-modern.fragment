@@ -79,3 +79,7 @@ BR2_PACKAGE_GST1_PLUGINS_BASE_PLUGIN_VORBIS=y
 # BR2_PACKAGE_PYTHON2 is not set
 # BR2_PACKAGE_LIBGTK2 is not set
 # BR2_PACKAGE_GCONF_LEGACY is not set
+# gwebsockets (architect, 2026-12-09). It IS a startup blocker: jarabe/main.py:83 imports jarabe.apisocket at the top
+# level, apisocket.py:25 imports gwebsockets.server, and main.py:158 starts the socket. Recipe:
+# package/python3-gwebsockets (PyPI sdist 0.7, identical to the sugarlabs v0.7 tag).
+BR2_PACKAGE_PYTHON3_GWEBSOCKETS=y
