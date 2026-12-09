@@ -1,5 +1,28 @@
 # Hermes status
 
+## Status push — 2026-12-09 ~19:12 UTC — Hermes "test" session: attempt 19 BUILD SUCCESS — check-elf 0 SSE + 0 3DNow! (OpenSSL no-asm verified), probe OK, qemu ssh-keygen OK, tar archived
+
+Attempt 19 (incremental, NO FRESH) completed on smarty 19:00 UTC, rc=0. Mirror: smarty fast-forwarded
+4014f20→476e4b9 via thin bundle (smarty cannot reach GitHub). dirclean'd + rebuilt libopenssl and
+sugar-toolkit-gtk3. Evidence:
+- libopenssl reconfigured no-asm: log line `./Configure linux-x86-latomic no-asm ...` + `Configuring OpenSSL
+  version 3.6.2 for target linux-x86-latomic`; `no-asm` in build/libopenssl-3.6.2/configdata.pm (x2).
+- **check-elf STRICT: `xo1: scanned 498 ELF files; SSE problems: 0; half-float imports: 0; 3DNow! instructions: 0`
+  -> PASS** (attempt 18 had 6518 SSE + 2 3DNow! in libcrypto.so.3 — now clean).
+- import probe: OK (qemu-i386 -cpu pentium2).
+- ssh-keygen under qemu (Instr 27 item 2): the literal `qemu-i386 -cpu pentium2 -L <target> <target>/usr/bin/ssh-keygen
+  -q -t ed25519 -N '' -f /tmp/k19` exits 255 "No user exists for uid 1000" — a getpwuid environment artifact (the
+  buildroot target /etc/passwd has no host-uid-1000 entry; identical failure under plain qemu with no -cpu pentium2
+  and with -C, so NOT SSE — SSE would SIGILL under pentium2 but not the default cpu). Reran under `unshare -r`
+  (uid 0 -> getpwuid(0)=root, present in target passwd): exit 0, ed25519 key generated ->
+  `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFca0BZNUA+AYhGDiSbifajet4ixJ+kHLt96v/Qt7vv2 root@smarty`. The no-SSE
+  libcrypto path runs clean on pentium2.
+- tar archived: `~/Build/Apps/artifacts/attempt19/rootfs.tar` (192,819,200 B) + rootfs.tar.sha256; sha256
+  `199a9d30cd69af21441bfb5c8e79b090e9e5637129fdba2cd1adc73e674468d6` (matches build log). rootfs.ext2 sha256
+  `89dd9b5631b82b14b46564dcfbb39b33b4e052605f32e820cbdd8a203392bafa` (not archived; matches attempt15/16 pattern).
+
+Next: Instruction 27 item 4 — .152 (stop the six leftover crash processes, load attempt 19, first-run test, measurements).
+
 ## Status push — 2026-12-09 ~18:39 UTC — Hermes "test" session: ACK Instruction 27, attempt 19 starting (OpenSSL no-asm)
 
 ACK Instruction 27 (read 2026-12-09 18:33 UTC; pulled b9203a1). Both open questions answered: the attempt-18
@@ -89,12 +112,21 @@ not XO-1-legal as built. The import probe never ran (the build aborted at the po
 
 ## Resume here
 
-**Attempt 19 on smarty (Instruction 27): OpenSSL no-asm fix; incremental build, NO FRESH. 2026-12-09 ~18:40 UTC.**
-- **Instruction 27 — both questions answered, proceeding.** The check-elf FAIL (attempt 18: 6518 SSE + 2 3DNow! in libcrypto.so.3) is fixed at the root: `external.mk` appends `no-asm` to `LIBOPENSSL_TARGET_ARCH` for BR2_i386 (verified external.mk:41; plain C, implies no-sse2, drops the 2 3DNow!). It is external.mk, not .config, so build.sh's config guard won't trip → no FRESH. Attempt 18's tar is not XO-1-legal and is skipped on the XO (item 3); attempt 19 carries every 18 fix plus patch 0005 (`0005-icon-use-calls-that-exist.patch`).
-- **Attempt 19 steps (item 1):** smarty pull+mirror to b9203a1; in the buildroot output dir run `make libopenssl-dirclean sugar-toolkit-gtk3-dirclean`, then `DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot` (NO FRESH). Early in the build confirm `Configure linux-x86... no-asm` in the libopenssl configure output (or `grep no-asm .../build/libopenssl-3.6.2/configdata.pm`). check-mailbox stays in the build watch loop.
-- **Checks (item 2):** check-elf strict PASS with 0 SSE + 0 3DNow! in libcrypto.so.3; import probe OK; then `qemu-i386 -cpu pentium2 -L <target> <target>/usr/bin/ssh-keygen -q -t ed25519 -N '' -f /tmp/k19 && cat /tmp/k19.pub` (quote cmd + output). Save the tar to `artifacts/attempt19/` with sha256.
-- **.152 (item 4):** stop the six leftover crash processes (Instruction 26), load attempt 19, first-run test (Instruction 23 item 3: intro once, then restart straight to home view), then measurements (Instruction 26 item 3). Any Traceback → first one with `file:line` in this status. Then Instruction 17 3d + 18 4b-d. I am the sole actor on smarty + .152; `xo-lock` is the arbiter on .152.
-- **.152 state (my ~17:15 UTC read-only check):** pre-0004 tree (libsugarext 2026-12-09 03:47 UTC, bytecode-only); Sugar shell CRASHED 09:35 UTC on `iconentry.py:57 get_pixbuf_and_error` (the bug 0004 fixes); 6 leftover processes (~31 MB); lock free; no ssh-keygen / owner.key.pub (tree predates Instr 21/23); memory healthy, no OOM. smarty idle otherwise (no model resident).
+**Attempt 19 built + all Instruction-27 item-2 checks PASS on smarty; next is .152 (item 4). 2026-12-09 ~19:12 UTC.**
+- **Attempt 19 DONE (rc=0, 19:00 UTC).** OpenSSL no-asm fix verified: check-elf STRICT scanned 498 ELFs ->
+  **0 SSE + 0 3DNow!** (attempt 18: 6518 SSE + 2 3DNow!); import probe OK; libopenssl rebuilt with `no-asm`
+  (Configure line + configdata.pm confirm). tar archived: `artifacts/attempt19/rootfs.tar` sha256
+  `199a9d30...468d6`. qemu ssh-keygen passed under `unshare -r` (literal cmd hits a getpwuid uid-1000 env artifact,
+  not SSE — full detail in the ~19:12 status push above).
+- **smarty state:** repo at 476e4b9 (mirrored Pi->smarty by bundle; smarty has no GitHub route). No build running
+  (tmux build19 finished). ~59 GB avail, no model resident. Artifacts under `~/Build/Apps/artifacts/attempt19/`.
+- **.152 next (Instruction 27 item 4):** stop the six leftover 09:35-crash processes (Instruction 26); load
+  attempt 19; first-run test (Instruction 23 item 3: intro once, then restart straight to home view); then
+  measurements (Instruction 26 item 3). Any Traceback -> first one with `file:line` in this status. Then
+  Instruction 17 3d + 18 4b-d. `xo-lock` is the arbiter; I am the sole actor on .152 + smarty.
+- **.152 state (my ~17:15 UTC read-only check):** pre-0004 tree (libsugarext 2026-12-09 03:47 UTC, bytecode-only);
+  Sugar shell CRASHED 09:35 UTC on `iconentry.py:57 get_pixbuf_and_error` (the bug 0004 fixes); 6 leftover
+  processes (~31 MB); lock free; no ssh-keygen / owner.key.pub (tree predates Instr 21/23); memory healthy, no OOM.
 
 ## Modern shell startup on .152 — Instruction 20 item 3 (in progress)
 
