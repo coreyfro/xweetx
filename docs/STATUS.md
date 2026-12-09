@@ -26,6 +26,11 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Why Sugar crashed on attempt 19 (2026-12-09, ~21:50 UTC), and the fix:** Sugar's and the window manager's
+  settings definitions (GSettings schemas) were missing from the image. Buildroot deletes them and compiles only the
+  ones in its staging area; my earlier fix ran too late to help. A new step in `external.mk` saves them first, and
+  the build's probe now fails if any of the 17 that Sugar needs at startup is missing. Hermes builds attempt 20 from
+  scratch (~40 min), then the first-run test on .152.
 - **Attempt 19 passes every check (2026-12-09, 19:00 UTC):** OpenSSL now plain C; 498 files, 0 SSE, 0 3DNow!; the
   import probe passes; ssh-keygen makes an ed25519 key under emulation without SSE. Hermes has full license on .152
   (your OK) and is loading it for the first-run test: the intro, then a restart toward the home view.

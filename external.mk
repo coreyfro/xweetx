@@ -62,3 +62,19 @@ endif
 # last -z option, so -z lazy here wins for these two packages only.
 XDRIVER_XF86_VIDEO_FBDEV_CONF_ENV += LDFLAGS="$(TARGET_LDFLAGS) -Wl,-z,lazy"
 XDRIVER_XF86_VIDEO_GEODE_CONF_ENV += LDFLAGS="$(TARGET_LDFLAGS) -Wl,-z,lazy"
+
+# GSettings schemas: Buildroot's libglib2 deletes every schema XML from the target at target-finalize and compiles
+# gschemas.compiled from STAGING alone. Sugar, metacity and other target-only packages install their XMLs to the
+# target only, so their schemas vanished: Sugar and metacity then stop in g_error ("Settings schema
+# 'org.sugarlabs.date' is not installed", "'org.gnome.metacity' is not installed"; .152, attempt 19, 2026-12-09).
+# Our post-build step could not help: it runs after that hook, when the XMLs are already gone. So, before libglib2's
+# hooks, copy the target's schema files (gschema XMLs, enums XMLs, overrides) into staging, where they get compiled.
+define OLPC_STAGE_TARGET_SCHEMAS
+	if [ -d $(TARGET_DIR)/usr/share/glib-2.0/schemas ]; then \
+		mkdir -p $(STAGING_DIR)/usr/share/glib-2.0/schemas && \
+		find $(TARGET_DIR)/usr/share/glib-2.0/schemas -maxdepth 1 -type f \
+			\( -name '*.xml' -o -name '*.override' \) \
+			-exec install -m 0644 -t $(STAGING_DIR)/usr/share/glib-2.0/schemas {} + ; \
+	fi
+endef
+TARGET_FINALIZE_HOOKS := OLPC_STAGE_TARGET_SCHEMAS $(TARGET_FINALIZE_HOOKS)

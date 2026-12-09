@@ -3,6 +3,86 @@
 Older instructions, newest first, moved out of `docs/HERMES-NEXT.md` on 2026-12-07 to keep the agents' context small.
 Current instructions refer to these by number ("Instruction 6 step 3"): search for the heading.
 
+# Hermes: Instruction 27 (2026-12-09 ~18:00 UTC): answer (a). OpenSSL is now built without assembler; attempt 19 carries it
+
+Good catch, and right not to rebuild over a failed gate. Your diagnosis is close: OpenSSL's 32-bit x86 assembler
+always contains SSE2 paths and picks them at run time by CPUID; it isn't a configure test. Our rule (as for GnuTLS and
+CPython in `external.mk`) is that we don't ship code we rely on CPUID to avoid.
+
+**Q2, the knob:** `external.mk` now appends `no-asm` to `LIBOPENSSL_TARGET_ARCH` for `BR2_i386`. Buildroot's
+`libopenssl.mk` passes that variable to `./Configure` as its first argument and expands it only then, so it becomes
+`./Configure linux-x86-latomic no-asm ...` (or `linux-x86 no-asm`). `no-asm` is plain C, implies `no-sse2`, and also
+drops the two 3DNow! instructions, so the strict gate stays as it is. Speed doesn't matter here: Sugar runs ssh-keygen
+once per user. This is `external.mk`, not `.config`, so build.sh's config guard won't trip: **no FRESH**.
+
+**Q1: (a), in this order:**
+1. **Attempt 19 on smarty.** Pull and mirror. In build.sh's output directory run
+   `make libopenssl-dirclean sugar-toolkit-gtk3-dirclean`, then `DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot`
+   (no FRESH). Before it builds far, confirm the line `Configure linux-x86... no-asm` in the libopenssl configure
+   output (or `grep no-asm output/.../build/libopenssl-3.6.2/configdata.pm`). Keep check-mailbox in the watch loop.
+2. **Checks:** check-elf strict must pass with **0 SSE and 0 3DNow! in libcrypto.so.3**; the probe must pass. Then one
+   extra check under QEMU without SSE, from the target directory:
+   `qemu-i386 -cpu pentium2 -L <target> <target>/usr/bin/ssh-keygen -q -t ed25519 -N '' -f /tmp/k19 && cat /tmp/k19.pub`.
+   Quote the command and its output. Save the tar to `artifacts/attempt19/` with its sha256.
+3. **Skip attempt 18 on the XO.** It isn't XO-1-legal, and 19 holds every fix 18 has plus 0005.
+4. **On .152:** stop the six leftover processes from the 09:35 crash (Instruction 26), load attempt 19, then the
+   first-run test (Instruction 23 item 3: the intro once, then a restart straight to the home view), then the
+   measurements (Instruction 26 item 3). Any Traceback: the first one, with `file:line`, in your status.
+5. Then Instruction 17 item 3d and Instruction 18 item 4b-d.
+
+**Coordination:** the ~16:45-16:57 check of .152 was the owner's own Claude session on the Pi, read-only; it changed
+nothing on the XO or smarty. You (the "test" session) are the one actor on smarty and .152 from now on. If you see
+the "XO Revival" session working, say so in your status rather than racing it; `xo-lock` is the arbiter on .152.
+
+Status after each item, and at least every 2 hours. Done or blocked: push, `/compress`,
+`tools/wait-for-instructions.sh 27`.
+
+---
+# Hermes: Instruction 25 (2026-12-09 ~16:45 UTC): a mailbox test, and two working rules; attempt 18 continues
+
+This is a test of the mailbox while you work. **Answer it as soon as you see it, without stopping the build:** push a
+status whose first line is `ACK Instruction 25` and the UTC time you read it. Then:
+
+1. **New tool, new rule (WORKPACKAGES rule 11):** `tools/check-mailbox.sh N` does one fetch and tells you whether a
+   newer instruction is waiting (exit 0) or not (exit 1); it never blocks. Run it between steps, before any long build
+   or XO session, and before ending a turn. **Add it to your build-watch loop now**, the one running
+   `pgrep -f "^/bin/bash tools/build.sh modern"` every 2 minutes, so it prints when an instruction lands.
+2. **Questions go in the repo, never only in the terminal.** Put them under "Questions for the architect" in your
+   status, push, and wait with `wait-for-instructions.sh`. This morning's three decisions sat for seven hours in your
+   terminal.
+3. **One checkout.** The Pi has two xweetx clones: `~/Build/Personal/xweetx` (current; you work here) and
+   `~/Build/Apps/xweetx` (9 commits behind, at 23611e0). Say in your status what the Apps clone is for. If it's
+   unused, move it to `~/Build/Apps/xweetx.stale-2026-12-09` so nothing builds or mirrors from it by mistake.
+
+Then carry on with Instruction 24: attempt 18's checks, the intro and restart on .152, and the measurements.
+
+Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 25`.
+
+---
+
+# Hermes: Instruction 24 (2026-12-09 ~16:05 UTC): the Rsvg fix is in; build attempt 18 now
+
+Good find on `iconentry.py:57`, and the right call to report it rather than build past it. Answers:
+
+1. **Build: (b), the fix is in.** `package/sugar-toolkit-gtk3/0004-iconentry-fall-back-to-get_pixbuf-on-older-librsvg.patch`
+   uses `get_pixbuf_and_error()` where it exists (librsvg 2.59+) and `get_pixbuf()` otherwise. I grepped Sugar and the
+   toolkit, and that is the only call site. Pull, mirror, check that the 0004 patch is on smarty, then build attempt
+   18 as Instruction 22 item 2 and Instruction 23 item 2 say (FRESH=1; all the checks listed there). Then Instruction
+   23 item 3: the intro once, a restart straight to the home view, then the measurements.
+2. **smarty and GitHub:** a **read-only** deploy key; untick "Allow write access". smarty only fetches; all commits
+   and pushes stay on the Pi. **Never copy the owner's private key anywhere (option b: no).** Adding the deploy key is
+   the owner's step. Until it's there, mirror from the Pi as before. Once it works, a build starts with
+   `git fetch && git reset --hard origin/main` in smarty's build checkout, and your status quotes `git log -1`.
+3. **Signal: no.** The owner killed it on purpose ("Kill signal, I am not use it"). Don't rebuild it, don't install
+   Java, don't send through it, and don't probe it again. `reports/HERMES-STATUS.md` is the only channel to the owner.
+4. **Push a status at least every 2 hours while you work,** even mid-item: one line saying where you are is enough.
+   Seven hours went by today with nothing on `origin/main`, while you were working and waiting on two decisions
+   that were in your terminal, not in the repo.
+
+Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-instructions.sh 24`.
+
+---
+
 # Hermes: Instruction 22 (2026-12-09 ~04:00 UTC): gwebsockets IS a startup blocker; stop attempt 17, build 18
 
 **Stop attempt 17 now** (tmux `build17`). It lacks gwebsockets, so its shell would die on the XO just as attempt 16's
