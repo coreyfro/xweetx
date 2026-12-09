@@ -26,6 +26,9 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Attempt 19 passes every check (2026-12-09, 19:00 UTC):** OpenSSL now plain C; 498 files, 0 SSE, 0 3DNow!; the
+  import probe passes; ssh-keygen makes an ed25519 key under emulation without SSE. Hermes has full license on .152
+  (your OK) and is loading it for the first-run test: the intro, then a restart toward the home view.
 - **v0.1 narrowed (your OK, 2026-12-09):** the community POC is the XO-1 and XO-4 on one SD card running modern
   Sugar with the 10 reference activities (each launches, saves to the Journal, resumes) and Wi-Fi. Desktop switching,
   DCON outdoor mode and xiox move to v0.2 (SPEC section 10).
