@@ -35,8 +35,8 @@ optional second desktop.
 
 * **The XO-1 is the design target** (owner, 2026-12-06): there are more of them in the wild than any other model, and
   it is the lowest common denominator. **It is the king of our x86 platform** (owner, 2026-12-09): because it is so
-  anemic, it gets every first-class attempt to boost its performance, and an in-depth XO-1 performance pass (M2c,
-  WP-19) comes long before any work on the other x86 models. Anything that works well on the XO-1 is allowed into the one build;
+  anemic, it gets every first-class attempt to boost its performance: an in-depth XO-1 performance pass (M2c,
+  WP-19) follows v0.1 and comes long before any work on the other x86 models. Anything that works well on the XO-1 is allowed into the one build;
   nothing is designed for a bigger XO first.
 * **One configuration, one image per model** (owner, 2026-12-09; replaces "each architecture targets the weakest
   CPU of its pair"). Every model's image comes from the same configuration and must match package for package;
@@ -77,8 +77,12 @@ optional second desktop.
   needs it), Rust for new components.
 * **Backtracking is decided by M2b's failure criteria** (section 12, milestones), written before any result: first trim the
   modern track (lean theme, no animations, precompiled bytecode, fewer idle services), then fall back to classic.
-* **No public announcement** (the OLPC-SF post or elsewhere) **until the modern track is further along**; the
-  owner decides when.
+* **Order of work (owner, 2026-12-09):** first the full system with **Sugar's activities working** (compatibility
+  first), released as **v0.1, a proof of concept to share with the greater OLPC community** (section 10); **then** the
+  XO-1 performance pass (M2c). Performance work before v0.1 only where it blocks a usable POC (an activity too slow
+  to use, memory that runs out).
+* **No public announcement** (the OLPC-SF post or elsewhere) **before v0.1**; the owner decides when and shares it
+  (agents never post).
 
 ## 2. Hardware summary
 
@@ -296,7 +300,7 @@ Two interfaces, switchable **while in use**, never at build time:
 
 | Release | Scope |
 |---|---|
-| **v0.1, proof of concept** | Both XOs boot one SD card; base system; XWEETX (modern Sugar if M2b has passed, else classic 0.96.3) and the desktop with switching; Wi-Fi; DCON (backlight/mono); xiox v1 (one host, CoderBot preset). **No app sharing / collaboration.** |
+| **v0.1, proof of concept** (to share with the greater OLPC community; owner, 2026-12-09) | Both XOs boot one SD card; base system; XWEETX (modern Sugar if M2b has passed, else classic 0.96.3) and the desktop with switching; **Sugar's activities: WP-12's reference set launches, saves to the Journal and resumes** (the first priority within v0.1); Wi-Fi; DCON (backlight/mono); xiox v1 (one host, CoderBot preset). **No app sharing / collaboration.** Performance work only where it blocks a usable POC; the full pass (M2c) follows. |
 | **v0.2 or v0.3** | Collaboration (activity sharing between XOs) on Sugar's Telepathy stack (section 12, Collaboration). |
 | **v1** | Collaboration included; everything in v0.x hardened; measured performance targets met on both XOs. |
 
@@ -402,7 +406,8 @@ Seven milestones, each with a hardware exit test, move as fast as the hardware a
    first, then falling back to classic (section 1).
    **M2a Recon parity:** our home view measured against the stock OS on the same XO-1, same protocol, medians of 3
    (`docs/BASELINE.md`). Memory and speed claims wait for it.
-   **M2c XO-1 performance pass** (owner, 2026-12-09; WP-19): after M2b, an in-depth optimisation of the whole XO-1
+   **M2c XO-1 performance pass** (owner, 2026-12-09; WP-19): after v0.1 (the full system, Sugar's activities
+   working), an in-depth optimisation of the whole XO-1
    image, every change measured on the XO-1 with the M2a protocol and kept only if it wins.
 4. **M3 XO-4 boots:** kernel bring-up, then Sugar on the XO-4.
 5. **M4 Wi-Fi decided:** NetworkManager backend chosen, WP-HW2 verdict.

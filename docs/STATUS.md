@@ -28,7 +28,8 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 ## Done while you were away
 - **Your direction, recorded (2026-12-09):** the XO-1 is the king of our x86 platform; the XO-1 and XO-4 are the
   targets and every other model is a stretch goal. New milestone **M2c** and work package **WP-19**: an in-depth XO-1
-  performance pass after the modern home view, every change measured on .152 and kept only if it wins. Any change
+  performance pass, every change measured on .152 and kept only if it wins. **Order (your call):** Sugar's activities
+  working first, then v0.1 as a proof of concept for the OLPC community (you share it), then the performance pass. Any change
   that weakens security hardening (PIE, RELRO, stack protector) comes to you with its numbers first.
 - **Your decision, recorded (2026-12-09):** one root image per model on the SD card is fine, and the XO-1 keeps 3DNow!
   where it gives real gains (XO-4 keeps NEON). SPEC section 1 and 4, WP-17 (rewritten), README and the briefing now
