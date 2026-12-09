@@ -1,0 +1,4 @@
+# From PyPI's JSON API, checked against a local download (2026-12-09)
+sha256  f5c446cabbde5ab9e5c67e474fc14f5b6220f34dcc4da75a87b982af353ff84d  gwebsockets-0.7.tar.gz
+# Locally computed
+sha256  cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  LICENSE

@@ -1,0 +1,13 @@
+config BR2_PACKAGE_PYTHON3_GWEBSOCKETS
+	bool "python3-gwebsockets (GLib websocket server)"
+	depends on BR2_PACKAGE_PYTHON3
+	select BR2_PACKAGE_PYTHON_GOBJECT # runtime: GLib, GObject, Gio
+	help
+	  A websocket server on GIO and the GLib main loop, by Sugar Labs.
+	  jarabe/main.py imports jarabe/apisocket.py at the top level and
+	  starts it (main.py:83 and :158). apisocket serves the activity
+	  API to web activities, and imports gwebsockets.server
+	  unguarded, so the modern shell cannot start without it. Pure
+	  Python.
+
+	  https://github.com/sugarlabs/gwebsockets
