@@ -54,3 +54,10 @@ CONFIG_X86_MSR=y
 # Xorg dies with "Segmentation fault at address 0x0" (2026-12-06, 2026-12-08). Root could already reach ports
 # through /dev/port (DEVPORT above); the stock 2.6.35 kernel had iopl too.
 CONFIG_X86_IOPL_IOPERM=y
+# /dev/mem: the X geode driver maps the display controller's registers through it; without it ScreenInit fails with
+# "GEODE(0): Failed to open /dev/mem" (2026-12-10, Instruction 35, after the iopl fix got it that far). STRICT_DEVMEM
+# keeps system RAM off-limits; only PCI/MMIO and BIOS regions stay mappable, root-only. IO_STRICT_DEVMEM stays off:
+# it would also block regions a kernel driver claims, and lxfb claims the framebuffer geode needs.
+CONFIG_DEVMEM=y
+CONFIG_STRICT_DEVMEM=y
+# CONFIG_IO_STRICT_DEVMEM is not set

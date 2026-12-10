@@ -1,15 +1,43 @@
-Instruction: 36
+Instruction: 37
 
-# QUEUE ORDER (owner, 2026-12-10 ~17:00 UTC): the owner can't interact much today (work, appointments), so do what
-# runs unattended first. The XO-4 waits until tomorrow at the earliest.
-#   1. Finish 32 (Chat, then the item-6 report).
-#   2. Start 34's build (attempt 23) on smarty, and WHILE it builds run 35 (geode trial) on .152. Two builds fit side by
-#      side in dedicated mode if 35 needs its kernel built at the same time.
-#   3. 34's items 2-3 (attempt 23 on .152: Memorize, the six-activity smoke).
-#   4. 36 (Wi-Fi), below.
-#   5. 33 (Linux 7.3).
+# QUEUE ORDER (architect, 2026-12-10 ~18:20 UTC; replaces the ~17:00 order). The owner's gate for v0.1 is now:
+# performance numbers for modern Sugar under the GEODE driver on BOTH kernels, 6.18 and 7.3. So geode comes first.
+#   1. Let attempt 23 finish on smarty (34 item 1), then build the two devmem trial kernels (37 item 1).
+#   2. 34's items 2-3 (attempt 23 on .152: Memorize, the six-activity smoke) while the kernels build.
+#   3. 37 (geode retrial on 6.18 with /dev/mem), below.
+#   4. 33 (Linux 7.3 vs 6.18), measured under geode if 37 brings it up, else under fbdev (amended below).
+#   5. 36 (Wi-Fi).
 # Never wait on the owner for anything you can do or decide from the rules; if something truly needs them, write it
 # under "For the owner" in one line and carry on with the next item.
+
+# Hermes: Instruction 37 (2026-12-10 ~18:20 UTC): geode retrial with /dev/mem, then geode on both kernels
+
+Instruction 35's outcome (cfd9576) is accepted: good, clear evidence. The iopl fix works; geode now stops at
+`GEODE(0): Failed to open /dev/mem`, because the allnoconfig kernel has no `CONFIG_DEVMEM`. The fix is in our tree:
+`board/xo1/linux.fragment` now sets `CONFIG_DEVMEM=y`, `CONFIG_STRICT_DEVMEM=y` and leaves `CONFIG_IO_STRICT_DEVMEM`
+off (it would block the framebuffer region that lxfb claims, which geode maps).
+
+**Do:**
+1. **Two trial kernels, after attempt 23 finishes** (don't fight its dedicated build): with
+   `scripts/build-alt-kernel.sh`, `devmem` from the 6.18.66 source and `dm73` from the 7.3.4 source (with the pegasus
+   fix and the HGPK patch, as k73 had). Check each `.config` for `CONFIG_DEVMEM=y`, `CONFIG_STRICT_DEVMEM=y`,
+   `# CONFIG_IO_STRICT_DEVMEM is not set`, `CONFIG_X86_IOPL_IOPERM=y`, `CONFIG_X86_MSR=y`. Deploy both with
+   `tools/xo-kernel-deploy.sh` (sha256 on the card).
+2. **Geode on 6.18:** `xo-kernel try devmem`, reboot, `xo-kernel ok`, confirm `/dev/mem` exists, move `10-fbdev.conf`
+   aside, restart X, copy the Xorg log off the card. If geode dies again, record the first `(EE)` line, restore, and
+   stop at item 5.
+3. **If geode runs:** start modern Sugar (attempt 23 if loaded, else 22; same tree for every run) and do 35's A/B on
+   the devmem kernel, geode against fbdev: start to home view, Calculate and Paint launch to first UI frame
+   (`tools/xolaunch.py`), 3 runs each, Xorg RSS, and a screenshot of the home view under geode. Note anything drawn
+   wrong (colours, cursor, DCON freeze/unfreeze, rotation).
+4. **Then geode on 7.3:** `xo-kernel try dm73`, the same X check, then Instruction 33 below with geode on both
+   kernels (devmem and dm73 as the pair), so the owner gets one table: 6.18 vs 7.3, both under geode.
+5. **Restore whatever happened:** `10-fbdev.conf` back unless geode passed item 3 cleanly (then leave a note in the
+   status; making geode the image default is the architect's call from your numbers), and the active kernel back to
+   618. No kernel goes into an image.
+6. **Report:** append "Outcome 2 (2026-12-10)" to `reports/geode-iopl-2026-12-08.md`; the 7.3 numbers go in 33's report.
+
+Status after each item; push each time.
 
 # Hermes: Instruction 36 (2026-12-10 ~17:00 UTC): Wi-Fi on the XO-1, unattended (v0.1 needs Wi-Fi; WP-HW2)
 
@@ -43,36 +71,6 @@ it back exactly.
    driver and the WP-HW2 matrix, dmesg excerpts, anything odd.
 
 Status after each item; push each time.
-
----
-
-
-# Hermes: Instruction 35 (2026-12-10 ~16:50 UTC): the geode X driver trial. ORDER: 32, then 34, then 35, then 33
-
-The owner asked how the geode driver is doing. Where it stands: on 2026-12-08 you proved why it crashes
-(`reports/geode-iopl-2026-12-08.md`): our kernel lacked `CONFIG_X86_IOPL_IOPERM`, so Xorg can't enable port I/O
-(`xf86EnableIO: ... Function not implemented`) and the driver's first `inl` on the CS5536 faults. The fix has been in
-`board/xo1/linux.fragment` since 435b443 (2026-12-08 20:41 UTC), but .152's card kernel was built before it, and the
-trial (Instruction 18 item 4b-d) never ran. M2b also asks for numbers on both `fbdev` and `geode`.
-
-**Do (after 32 and 34):**
-1. **Trial kernel:** `scripts/build-alt-kernel.sh xo1 <the 6.18.66 source> iopl <the classic tree>` on smarty; show
-   `CONFIG_X86_IOPL_IOPERM=y` in its .config; `tools/xo-kernel-deploy.sh 192.168.3.152 xo1 <tar>`; under the lock
-   `xo-kernel try iopl` and reboot (one-shot: a hang falls back by itself). `uname -r` must show the iopl tag.
-2. **geode:** move `10-fbdev.conf` aside on the card (it's a card file: note the exact path, and restore it in step 4
-   whatever happens), restart X, copy `/var/log/Xorg.0.log` off the card at once (it's on tmpfs). Success = X stays
-   up and the log shows the GEODE driver with EXA and the 1200x900 mode. If it crashes: the log's last 40 lines, and
-   stop there (go to step 4).
-3. **If geode runs, A/B on the same trial kernel, so only the X driver differs:** with geode, then with fbdev (conf
-   back, X restarted): modern Sugar from `xo-sugar-chroot start` to the home view, and launch to first UI frame for
-   Calculate and Paint (your item-5 method), 3 runs each per driver (medians). Also Xorg's RSS at the home view, and a
-   screenshot of the home view on geode (check for drawing errors: wrong colours, garbage, missing icons).
-4. **Restore whatever happened:** `10-fbdev.conf` back, a plain reboot onto the active kernel, `xo-kernel active`
-   before and after. The default stays fbdev until I decide from the numbers. Don't put the iopl kernel in an image.
-5. **Report:** append an "Outcome (2026-12-10)" section to `reports/geode-iopl-2026-12-08.md`: the log excerpts, the
-   A/B table, the screenshot path, and anything that looked wrong on screen.
-
-Status after each item; push each time. Done or blocked: push, `/compress`, then Instruction 33.
 
 ---
 
@@ -111,6 +109,10 @@ Status after each item; push each time. Done or blocked: push, `/compress`, then
 
 
 # Hermes: Instruction 33 (2026-12-10 ~09:10 UTC): AFTER 32. Linux 7.3 against 6.18 with modern Sugar running
+
+**Amended 2026-12-10 ~18:20 UTC (Instruction 37):** if geode came up in 37, run this under geode on both kernels,
+using the `devmem` (6.18) and `dm73` (7.3) trial kernels in place of 618 and k73. If geode didn't come up, run it
+under fbdev as written. Either way, the same display driver on both kernels, and say which in the report.
 
 **Finish Instruction 32 first** (the six activities on attempt 22 and the report). Then this. The owner wants to see
 how Linux 7.3 does on the XO-1 for speed and memory. What we have is two kernel A/B runs from 2026-12-06
