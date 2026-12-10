@@ -50,3 +50,30 @@ Notes:
 
 Evidence gathered 2026-12-08 ~21:10 UTC under `xo-lock systems` (released);
 read-only inspection of /var/log/Xorg.0.0.log (7716 bytes, Dec 8 17:00).
+
+## Outcome (2026-12-10) — Instruction 35, geode trial on the iopl kernel
+
+**Trial kernel built and booted clean.** `scripts/build-alt-kernel.sh xo1 <6.18.66 source> iopl <classic tree>` on smarty: 6.18.66 + the xo1 fragments (including `board/xo1/linux.fragment`'s `CONFIG_X86_IOPL_IOPERM=y`, confirmed in the trial `.config`). Deployed with `tools/xo-kernel-deploy.sh` (sha256 OK), one-shot trial (`XO_LOCK_AS=apps xo-kernel try iopl` + reboot) **booted**: `uname -r` = `6.18.66-olpcmodern-kiopl`; `xo-kernel ok` held off the guard. (The lock lives on the card and held across the reboot.)
+
+**Geode still does not come up — but it fails much later than 2026-12-08, and the IOPL fix is confirmed to work.** With the card's `/etc/X11/xorg.conf.d/10-fbdev.conf` moved aside and X restarted (`S40xorg restart`), the log shows geode getting past the exact point that killed it on Dec 8:
+
+- `Matched geode as autoconfigured driver 0` → `Loading …/geode_drv.so` → `GEODE: Driver for AMD Geode Chipsets` — and **no** `xf86EnableIO … Function not implemented` this time (the IOPL syscall fix worked)
+- geode was **committed**: EXA loaded (`libexa.so`), modesetting and fbdev **unloaded**
+- then a new fatal error:
+
+```
+[  181.312] (EE) GEODE(0): Failed to open /dev/mem: No such file or directory
+[  181.313] (EE) Fatal server error:
+[  181.313] (EE) AddScreen/ScreenInit failed for driver 0
+[  181.344] (EE) Server terminated with error (1). Closing log file.
+```
+
+**Root cause:** the trial kernel is `allnoconfig` + fragments, and that config has **`# CONFIG_DEVMEM is not set`** — so devtmpfs (mounted on /dev) never creates `/dev/mem`, and geode's ScreenInit cannot open it. fbdev does not need `/dev/mem`, which is why fbdev keeps working. `CONFIG_X86_IOPL_IOPERM=y` is present; `CONFIG_DEVMEM` is the missing piece.
+
+**No A/B, no home-view screenshot:** geode never reached a running X, so there were no numbers to compare (instruction 35: stop on crash, go to restore).
+
+**Restore (instruction 35 step 4), verified:** `10-fbdev.conf` moved back to `/etc/X11/xorg.conf.d/`; plain reboot landed on the active kernel — `running: 6.18.66-olpcmodern (tag 618)`, `active: 618` before and after; X back up on `fbdev_drv.so`. The iopl kernel was not put into any image.
+
+**For the architect / next step:** geode needs **both** `CONFIG_X86_IOPL_IOPERM=y` (now proven sufficient to get past the Dec 8 crash) **and** `CONFIG_DEVMEM=y` (missing from the allnoconfig trial). Rebuilding the trial kernel with `CONFIG_DEVMEM=y` added (to `board/xo1/linux.fragment` or the alt-kernel config) and re-running this trial is the obvious next attempt. Whether the release 618 kernel sets `CONFIG_DEVMEM` is unverified — the Dec 8 crash happened before geode reached the `/dev/mem` step, so it never got that far either way.
+
+Full trial log: `~/Build/Apps/artifacts/Xorg.0.0.log.geode-iopl-trial` (on the Pi; the card's `/var/log` is tmpfs and does not survive a reboot). Evidence gathered 2026-12-10 ~17:55–18:02 UTC under `xo-lock apps`.
