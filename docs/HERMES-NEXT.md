@@ -1,4 +1,51 @@
-Instruction: 35
+Instruction: 36
+
+# QUEUE ORDER (owner, 2026-12-10 ~17:00 UTC): the owner can't interact much today (work, appointments), so do what
+# runs unattended first. The XO-4 waits until tomorrow at the earliest.
+#   1. Finish 32 (Chat, then the item-6 report).
+#   2. Start 34's build (attempt 23) on smarty, and WHILE it builds run 35 (geode trial) on .152. Two builds fit side by
+#      side in dedicated mode if 35 needs its kernel built at the same time.
+#   3. 34's items 2-3 (attempt 23 on .152: Memorize, the six-activity smoke).
+#   4. 36 (Wi-Fi), below.
+#   5. 33 (Linux 7.3).
+# Never wait on the owner for anything you can do or decide from the rules; if something truly needs them, write it
+# under "For the owner" in one line and carry on with the next item.
+
+# Hermes: Instruction 36 (2026-12-10 ~17:00 UTC): Wi-Fi on the XO-1, unattended (v0.1 needs Wi-Fi; WP-HW2)
+
+v0.1 needs Wi-Fi: modern Sugar joining a WPA2 network. Do it with a throwaway hotspot on the Pi, so nothing needs the
+owner. WORKPACKAGES WP-HW2 has the full method; this is the order and the v0.1 part first.
+
+**0. Safety checks on the Pi, before touching its Wi-Fi.** Record `ip route get 1.1.1.1`, `nmcli -t -f DEVICE,STATE,CONNECTION dev`.
+If the Pi's own uplink (or your SSH to smarty/.152) goes through `wlan0`, STOP: one line under "For the owner" and skip
+to Instruction 33. `sudo -n true` must work without a password; if not, the same. Record wlan0's state so you can put
+it back exactly.
+1. **Hotspot:** generate a throwaway passphrase on the Pi (`head -c 12 /dev/urandom | base64`), keep it in a mode-600
+   file in your home, outside the repo; never print it in a report or status (write `<redacted>`).
+   `sudo tools/pi5/setup-hotspot.sh xweetx-test "$(cat <file>)" 6`. Note the script is marked "written without a Pi
+   to test on": fix it if it fails (rule 7: two tries, then report).
+2. **Full-MAC (the default driver), from the card OS:** keep SSH on the USB Ethernet. `nmcli dev wifi connect
+   xweetx-test password ...` (the throwaway). Record `iw dev wlan0 link`, the 10.42.0.x address, `ping -c 300 -i 0.2
+   10.42.0.1` (loss, max latency), three `wget -O /dev/null` of a 50 MB blob from the Pi (WP-HW2 step 1), and `top`
+   during a download (system + softirq).
+3. **From modern Sugar (the v0.1 test):** delete the nmcli connection, start modern Sugar, open the Neighborhood (F1),
+   find `xweetx-test`, click it and enter the passphrase in Sugar's dialog (xo-xtest type; redact it in anything you
+   commit). Pass = the card's NetworkManager shows the connection up and a ping to 10.42.0.1 works. Screenshot of the
+   Neighborhood with the network connected (the passphrase must not be visible).
+4. **Soft-MAC (WP-HW2 steps 2-4), if 1-3 pass:** rows A (WPA2), B (WPA2 + PMF required) and C (WPA3-SAE) with iwd;
+   re-run B and C on full-MAC once to show they fail; `/proc/crypto` geode-aes refcnt; then the 30-minute row-C soak
+   with one hotspot restart. Change the hotspot's security with nmcli on the Pi between rows.
+5. **Clean up, whatever happened:** on the Pi `sudo nmcli con delete robot-ap`, remove
+   `/etc/NetworkManager/dispatcher.d/90-robot-ap-powersave`, and check wlan0 is back as recorded in 0. On the XO,
+   delete every connection that holds the test passphrase (`nmcli con delete`, and Sugar's if it made its own), then
+   reboot it (that also reverts the driver). Delete the passphrase file.
+6. **Report** `reports/hw-2026-12-10-wifi.md`: v0.1 verdict first (Sugar joins WPA2: yes/no), then the numbers per
+   driver and the WP-HW2 matrix, dmesg excerpts, anything odd.
+
+Status after each item; push each time.
+
+---
+
 
 # Hermes: Instruction 35 (2026-12-10 ~16:50 UTC): the geode X driver trial. ORDER: 32, then 34, then 35, then 33
 
