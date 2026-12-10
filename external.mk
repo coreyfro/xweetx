@@ -80,3 +80,15 @@ define OLPC_STAGE_TARGET_SCHEMAS
 	fi
 endef
 TARGET_FINALIZE_HOOKS := OLPC_STAGE_TARGET_SCHEMAS $(TARGET_FINALIZE_HOOKS)
+
+# Keep glib-compile-schemas on the target (libglib2's LIBGLIB2_REMOVE_DEV_FILES deletes it). Sugar activities compile
+# their own settings schema at run time into their data directory: Turtle Blocks runs `glib-compile-schemas` on its
+# bundled org.laptop.TurtleArtActivity.gschema.xml (TurtleArtActivity.py:183, TurtleArt/turtleblocks.py) and died at
+# launch without it (.152, attempt 21). This hook is added after REMOVE_DEV_FILES (external.mk is read after the
+# packages), so it puts the target binary back from libglib2's meson build directory.
+ifeq ($(BR2_PACKAGE_SUGAR_TOOLKIT_GTK3),y)
+define OLPC_LIBGLIB2_KEEP_COMPILE_SCHEMAS
+	$(INSTALL) -D -m 0755 $(@D)/buildroot-build/gio/glib-compile-schemas $(TARGET_DIR)/usr/bin/glib-compile-schemas
+endef
+LIBGLIB2_POST_INSTALL_TARGET_HOOKS += OLPC_LIBGLIB2_KEEP_COMPILE_SCHEMAS
+endif

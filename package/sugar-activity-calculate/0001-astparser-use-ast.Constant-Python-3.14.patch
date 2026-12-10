@@ -1,0 +1,74 @@
+From: XWEETX <xweetx@localhost>
+Subject: [PATCH] astparser: use ast.Constant (ast.Num and ast.Str are gone in Python 3.14)
+
+Python 3.14 removed ast.Num, ast.Str, ast.Bytes, ast.NameConstant and ast.Ellipsis
+(deprecated since 3.8). Every evaluation went through isinstance(node, ast.Num),
+so Calculate failed on any input. ast.Constant has covered all literals since 3.8.
+
+Upstream: calculate-activity master still uses ast.Num (checked 2026-12-10).
+---
+--- a/astparser.py
++++ b/astparser.py
+@@ -141,8 +141,8 @@
+     def get_help(self, topic=None):
+         if isinstance(topic, ast.Name):
+             topic = topic.id
+-        elif isinstance(topic, ast.Str):
+-            topic = topic.s
++        elif isinstance(topic, ast.Constant) and isinstance(topic.value, str):
++            topic = topic.value
+         elif type(topic) not in (bytes, str) or \
+                 len(topic) == 0:
+             return _("Use help(test) for help about 'test',"
+@@ -421,8 +421,9 @@
+             if val == self._ARG_STRING:
+                 if isinstance(arg, ast.Name):
+                     return arg.id
+-                elif isinstance(arg, ast.Str):
+-                    return arg.s
++                elif isinstance(arg, ast.Constant) and \
++                        isinstance(arg.value, str):
++                    return arg.value
+                 else:
+                     logging.error('Unable to resolve special arg %r', arg)
+         else:
+@@ -490,11 +491,8 @@
+                 msg = str(e)
+                 raise ArgumentError(msg)
+ 
+-        elif isinstance(node, ast.Num):
+-            return node.n
+-
+-        elif isinstance(node, ast.Str):
+-            return node.s
++        elif isinstance(node, ast.Constant):
++            return node.value
+ 
+         elif isinstance(node, ast.Tuple):
+             ls = [self._process_node(i, state) for i in node.elts]
+@@ -596,20 +594,18 @@
+ 
+     def _parse_func(self, node, level):
+         if isinstance(node, ast.BinOp):
+-            if isinstance(node.left, ast.Num) and isinstance(node.right,
+-                                                             ast.Num):
++            if isinstance(node.left, ast.Constant) and \
++                    isinstance(node.right, ast.Constant):
+                 func = self.BINOP_MAP[type(node.op)]
+-                ans = func(node.left.n, node.right.n)
+-                ret = ast.Num()
+-                ret.n = ans
++                ans = func(node.left.value, node.right.value)
++                ret = ast.Constant(value=ans)
+                 return ret
+             else:
+                 return None
+         elif isinstance(node, ast.Name):
+             if node.id in self._namespace:
+                 var = self.get_var(node.id)
+-                ret = ast.Num()
+-                ret.n = var
++                ret = ast.Constant(value=var)
+                 return ret
+ 
+     def parse_symbolic(self, tree):

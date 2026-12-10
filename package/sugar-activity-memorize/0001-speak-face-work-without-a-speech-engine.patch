@@ -1,0 +1,25 @@
+From: XWEETX <xweetx@localhost>
+Subject: [PATCH] speak/face: work without a speech engine
+
+speech.get_speech_manager() returns None when no text-to-speech engine is
+available (no espeak GStreamer element). View.say() and View.shut_up() then
+raised AttributeError, and shut_up() runs while the game is set up, so
+Memorize died at launch. Without speech, the cards stay silent.
+---
+--- a/speak/face.py
++++ b/speak/face.py
+@@ -142,10 +142,12 @@
+         self._mouthbox.add(self._mouth)
+ 
+     def say(self, something):
+-        self.speech.say_text(something)
++        if self.speech is not None:
++            self.speech.say_text(something)
+ 
+     def shut_up(self):
+-        self.speech.stop()
++        if self.speech is not None:
++            self.speech.stop()
+ 
+     def _size_allocate_cb(self, widget, allocation):
+         self._mouthbox.set_size_request(-1, int(allocation.height / 2.5))
