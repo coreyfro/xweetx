@@ -26,6 +26,11 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The geode X driver gets much further (2026-12-10, ~18:00 UTC).** On a trial kernel with iopl, geode loads,
+  takes over from fbdev and reaches screen setup; then it stops for want of `/dev/mem`, which the kernel didn't have.
+  That's now on in the XO-1 kernel config (with system RAM still off-limits), and Instruction 37 retries geode on
+  6.18, then measures modern Sugar on 6.18 against 7.3, both under geode: the numbers you want for v0.1. The card is
+  back on the release kernel and fbdev meanwhile.
 - **Activities wave 1 done on the XO-1 (2026-12-10, ~17:00 UTC).** On .152 with attempt 22, five of six work and
   resume from the Journal: Calculate, Paint, Maze, Turtle Blocks and Chat (offline, as v0.1 intends). Launch to the
   activity's own window takes 25-36 s and to its first drawn screen 38-55 s; each uses 39-60 MB. Maze restores
