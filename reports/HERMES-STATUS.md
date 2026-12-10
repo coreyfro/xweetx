@@ -2,7 +2,22 @@
 
 ## Resume here
 
-**Instruction 30 in progress (2026-12-10 ~00:10 UTC): M2b by the M2a protocol - 3 cold boots of .152 on attempt 20.**
+**Instruction 30 in progress (2026-12-10 ~00:15 UTC): boot 1 measured-pending; 10-min idle window running (proc_412884f187f1).**
+- Boot 1 (bootid cddc2da4-c732-4d70-a2d0-f64ecf40256a, was 11798621-...): rebooted 23:53:56 UTC, back in
+  ~45 s; start -> home view **41.6 s** (xwd poll every ~5 s + PIL detector, iter 5; capture verified by vision).
+  10-min untouched window running; then raw idle capture + xo-bench (m2b-boot1-raw.txt / m2b-boot1-bench.txt
+  in ~/.hermes/cache/scratch/).
+- Item 3 (icon) findings so far: warning from sugar3/graphics/icon.py:256 (CanvasIcon lookup_icon); icon IS in
+  the tree: usr/share/icons/sugar/scalable/apps/activity-journal.svg (sugar3-artwork), indexed in the sugar
+  theme's icon-theme.cache; theme 'sugar' set by jarabe/main.py:351 setup_theme() before desktop startup;
+  setup_theme also appends /usr/share/sugar/icons to the search path - that dir does NOT exist in the tree;
+  sugar theme index.theme Directories omits scalable/apps; hicolor/scalable/apps has only htop.svg.
+  Open question: why the lookup fails despite icon+theme+cache - shell.log timing after the window will say
+  (before-theme vs at-desktop-startup).
+- Next: boots 2 and 3 same cycle; then report reports/m2b-attempt20-2026-12-10.md (per boot + medians vs
+  <=150 MB used / no swap), push, wait-for-instructions.sh 30.
+
+## Status push — 2026-12-10 00:15 UTC — Instruction 30: boot 1 up in ~45 s, start->home-view 41.6 s; idle window running; icon investigation mostly answered
 - Each boot: umount drive -> systems lock -> reboot -> new bootid -> release systems -> `xo-sugar-chroot start`
   (takes apps) -> time start-to-home-view (xwd every 5 s + PIL detector: dark frame bar at y=50 + light viewport;
   verified on known captures) -> 10 min untouched -> xo-bench.sh + meminfo/free/ps-RSS/loadavg/swaps + service
@@ -12,7 +27,7 @@
 - Item 3 (read-only): activity-journal icon - which package/theme should provide it, what the tree has, the file
   Sugar looks for. Don't fix.
 - Lock dir is /boot/xo-lock.d (survives reboot) - release systems after each reboot before start.
-- Boot 1: starting now. If .152 doesn't come back in 10 min: stop, "For the owner".
+- Boot 1: up in ~45 s, home view at 41.6 s; idle window running now. If .152 doesn't come back in 10 min: stop, "For the owner".
 
 ## Status push — 2026-12-10 00:10 UTC — Instruction 30 started: M2b cold-boot protocol (3 boots), home-view detector built and verified
 
