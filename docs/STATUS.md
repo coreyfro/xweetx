@@ -26,6 +26,13 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The first activities run on the XO-1 (2026-12-10, ~06:00 UTC).** On .152 with attempt 21, Paint, Maze and Chat
+  launch from the home view, do their job, and save to the Journal when stopped (Chat offline, as v0.1 intends).
+  Calculate, Memorize and Turtle Blocks failed, each for a reason I confirmed in its source and fixed in our tree:
+  Calculate used parts of Python removed in 3.14, Memorize assumed a speech engine, and Turtle Blocks needs a settings
+  tool Buildroot leaves out of the image. Hermes builds attempt 22 with the fixes, then repeats all six, this time
+  resuming each from the Journal. Its launch times (under 1.3 s) look like the launcher placeholder, not the
+  activity, so they're being measured again.
 - **M2b, memory and swap: PASS (2026-12-10, ~02:45 UTC).** Hermes measured attempt 20's modern Sugar on .152 by the
   protocol: cold boot, home view, 10 untouched minutes. With the card's own old Sugar stopped first (it starts at
   boot and was running underneath ours), modern Sugar uses **64.1 MiB** at idle (63.8 and 64.4 MiB on the two clean
