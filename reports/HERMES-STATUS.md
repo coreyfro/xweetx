@@ -2,25 +2,24 @@
 
 ## Resume here
 
-- **Instruction 32, state: working.** Items 1-3 DONE. Sugar RUNNING (jarabe.main pid 3977), bootid 92da58c0, lock = apps (mine, ttl 240).
-- **Item 4: 5 of 6 done.** Calculate OK, Paint OK, Maze OK (action did NOT survive), Memorize FAILED (crash — zlib), TurtleBlocks OK (action DID survive). **Next: Chat (6/6).** Then item 6 report (reports/activities-wave1-attempt22-2026-12-10.md), then Instruction 33.
-- **MEMORIZE FAILED — build gap (for architect):** crashes at startup ("Memorize failed to start."). Traceback: model.py:178 `zipFile.read(each)` -> **RuntimeError: Compression requires the (missing) zlib module**. BEETX Python build has NO zlib. The face.py speech patch DID work (espeak/Gst now a non-fatal log line), but zlib is a separate fatal crash. Fix = add zlib to the Python build (runtime dependency, allowed) + rebuild (attempt 23). Awaiting architect go-ahead; did NOT rebuild mid-instruction.
-- **Maze finding:** resumes the SAME maze layout but RESETS the player to start — Down x3 action did NOT survive. Calculate + Paint + TurtleBlocks actions DID survive.
-- **TurtleBlocks finding:** block stack (start -> forward 100) SURVIVED stop->resume (post vs resumed AE = 462 px of 1.08M = 0.04%).
-- **Item 5 method:** 5a = xolaunch FOUND (window _SUGAR_BUNDLE_ID=bundle AND _NET_WM_PID != shell 3977). 5b = first frame whose PNG jumps from placeholder (~2-4 KB) to UI, cross-checked vs known UI size. xolaunch post-FOUND 30 s; timeout>=150. UI draws ~7-19 s AFTER the window maps.
-- **Navigation:** F3 = zoom_home -> Home. Home icons (x,y): Calculate (605,270), Turtle (437,372), Chat (775,372), Paint (437,565), Maze (775,565), Memorize (605,665), Journal (600,522). Stop: Calculate (1118,27), Paint (1155,30), Maze (1120,35), TurtleBlocks (1120,30). Journal row-1 icon ~ (110,90). Error-dialog Stop ~ (600,590).
+- **Instruction 32, state: item 4 COMPLETE (6/6 activities tested on attempt 22).** Items 1-3 + item 5 DONE. Sugar RUNNING (jarabe.main pid 3977), bootid 92da58c0, lock = apps (mine).
+- **Item 4 final (attempt 22):** Calculate OK (equation survived) · Paint OK (line survived) · Maze **saved-as-designed** (player reset is upstream design — write_file saves the maze, not the player) · Memorize FAILED (zlib — FIXED in attempt 23 / Instruction 34) · TurtleBlocks OK (block stack survived) · Chat OK (entry field inert offline — expected for Chat-without-sharing; resumes cleanly; logs clean).
+- **Next (mailbox queue order):** item-6 report (reports/activities-wave1-attempt22-2026-12-10.md) → start attempt-23 build on smarty (Instruction 34 item 1) → run 35 (geode trial) on .152 while it builds → 34 items 2-3 → 36 (Wi-Fi) → 33. Push after each step.
+- **Instruction 34 (zlib fix committed a352f8f):** fragment now has BR2_PACKAGE_PYTHON3_ZLIB + BR2_PACKAGE_PYTHON3_DECIMAL; probe imports zlib AND _decimal + does a zlib compress round-trip. Maze is NOT our bug — record as "saved as designed".
+- **Item 5 method:** 5a = xolaunch FOUND (window _SUGAR_BUNDLE_ID=bundle AND _NET_WM_PID != shell 3977). 5b = first frame whose PNG jumps from placeholder (~2-4 KB) to UI. xolaunch post-FOUND 30 s; timeout>=150. UI draws ~7-19 s AFTER the window maps.
+- **Navigation:** F3 = zoom_home -> Home. Home icons (x,y): Calculate (605,270), Turtle (437,372), Chat (775,372), Paint (437,565), Maze (775,565), Memorize (605,665), Journal (600,522). **Stop button (top-right toolbar): (1120,30)** — confirmed for Chat; Calculate (1118,27), Paint (1155,30), Maze (1120,35), TurtleBlocks (1120,30). Journal row-1 icon ~ (110-133, 91).
 - **VERIFY:** xodump prints `bun=u'org...` — use `grep -cE "win=.*<Bundle>"`.
 - **Tools committed (c636859):** tools/xo-xtest.py (shifted-symbol fix), tools/xolaunch.py. Both on .152.
-- One question for the architect: memorize-zlib fix + rebuild (attempt 23) — do now / batch / defer?
+- **LOCK: renew before ~18:09 UTC** (expires ~94 min after 16:35). Renew ASAP.
 
-## Status push — 2026-12-10 ~17:20 UTC — Item 4: TurtleBlocks (5/6) DONE; action survived resume
+## Status push — 2026-12-10 ~17:45 UTC — Item 4 COMPLETE: Chat (6/6) done; all six activities tested
 
-- **TurtleBlocks (org.laptop.TurtleArtActivity), attempt 22:**
-  - 5a = **35.93 s** (click 1796917364.080 -> FOUND 1796917400.008, pid 8590, win 0x01000002).
-  - 5b = **f_149 @ click+54.62 s** (32739 B, jumping from placeholder 3557 B at f_148 +54.05 s). The turtle-logo frames (3.5-4.1 KB) are the launcher placeholder (f_090 pre-FOUND confirms). Window mapped +35.93 s, first drawn +54.62 s (~18.7 s draw lag — the longest of the six).
-  - Action: first drag (228,360)->(520,480) unexpectedly OPENED the block palette drawer; a second drag took the "forward" block from the palette (43,162) and **snapped it into the "start" block** -> program start -> forward 100 (pink `100` auto-attached). Verified on screen.
-  - Memory: **VmRSS 58408 kB (~58.4 MB)**.
-  - Stop (1120,30): closed. Resume from Journal (row 1 "TurtleBlocks Activity — Seconds ago", icon 110,91 -> pid 8942, SAME activity-id f691dd16...): **block stack SURVIVED** — post-resume vs post-action AE = 462 px of 1,080,000 (0.04%), essentially identical. UI re-draw took ~20 s after resume (splash 3708 B at +3 s, full 50412 B at +23 s).
-  - Logs: org.laptop.TurtleArtActivity-1.log, -2.log CLEAN.
-- **Calculate/Paint/Maze/Memorize: DONE** — detail in commits c636859 / a5c8d14 / 18402d5 / b37688f. Calculate launch 25.3/26.8 s, UI 41.4 s, equation 6*7=42 survived, RSS 41.6 MB. Paint launch 30.5/42.0 s, UI 46.0 s, line survived, RSS 59.7 MB. Maze launch 30.3 s, UI 38.0 s, player RESET (action did not survive), RSS 39.3 MB. Memorize FAILED (zlib), RSS N/A. All logs clean except Memorize's zlib Traceback.
-- Next: Chat (6/6) — type-a-chat-line action, stop, resume, verify; then the item-6 report; then Instruction 33.
+- **Chat (org.laptop.Chat), attempt 22:**
+  - 5a = **26.63 s** (click 1796921039.522 -> FOUND 1796921066.149, pid 9074, win 0x01000007).
+  - 5b = **f_111 @ click+44.52 s** (first non-placeholder, 6730 B, from placeholder 2901 B at f_110). Intermediate "Off-line / Share, or invite someone" banner state (~10.6 KB, f_114-f_121); **stable UI f_124 @ +48.77 s** (9352 B). Draw lag ~18 s after FOUND.
+  - Action: message entry field (bottom-center ~600,864) is **inert offline** — placeholder "You must be connected to a friend before starting to chat." Click + type "hello" twice -> AE=0 (no visible change). Cannot type a chat line offline — EXPECTED (v0.1 is Chat-without-sharing).
+  - Memory: **VmRSS 42988 kB (~43.0 MB)**.
+  - Stop (1120,30): closed. **An empty/offline session DOES create a Journal entry** ("Chat Activity — Seconds ago", row 1). Resume from Journal (icon 133,91 -> pid 9411, SAME activity-id d077690d...): window mapped ~12 s (faster than the 26.6 s cold launch), same empty UI, entry field still inert, timestamp advanced (10h54m -> 11h6m).
+  - Logs: org.laptop.Chat-1.log, -2.log CLEAN (0 error lines), both "Normal successful completion".
+- **All 6 item-4 activities tested on attempt 22.** Table goes in the item-6 report (next).
+- Next: item-6 report, then attempt-23 build (Instruction 34). Renew the lock first.
