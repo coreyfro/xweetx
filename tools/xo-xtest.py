@@ -78,7 +78,7 @@ def main():
         x11.XFlush(d); time.sleep(0.08)
         xtst.XTestFakeButtonEvent(d, b, 0, 0)
         x11.XFlush(d); x11.XSync(d, 0)
-        print("clicked button", b, "at", pos(d))
+        print("clicked button", b, "at", pos(d), "t=%.3f" % time.time())
     elif cmd == "drag":
         x1, y1 = int(sys.argv[2]), int(sys.argv[3])
         x2, y2 = int(sys.argv[4]), int(sys.argv[5])
