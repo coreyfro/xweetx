@@ -2,20 +2,30 @@
 
 ## Resume here
 
-**Instruction 30 in progress (2026-12-10 ~00:15 UTC): boot 1 measured-pending; 10-min idle window running (proc_412884f187f1).**
-- Boot 1 (bootid cddc2da4-c732-4d70-a2d0-f64ecf40256a, was 11798621-...): rebooted 23:53:56 UTC, back in
-  ~45 s; start -> home view **41.6 s** (xwd poll every ~5 s + PIL detector, iter 5; capture verified by vision).
-  10-min untouched window running; then raw idle capture + xo-bench (m2b-boot1-raw.txt / m2b-boot1-bench.txt
-  in ~/.hermes/cache/scratch/).
-- Item 3 (icon) findings so far: warning from sugar3/graphics/icon.py:256 (CanvasIcon lookup_icon); icon IS in
-  the tree: usr/share/icons/sugar/scalable/apps/activity-journal.svg (sugar3-artwork), indexed in the sugar
-  theme's icon-theme.cache; theme 'sugar' set by jarabe/main.py:351 setup_theme() before desktop startup;
-  setup_theme also appends /usr/share/sugar/icons to the search path - that dir does NOT exist in the tree;
-  sugar theme index.theme Directories omits scalable/apps; hicolor/scalable/apps has only htop.svg.
-  Open question: why the lookup fails despite icon+theme+cache - shell.log timing after the window will say
-  (before-theme vs at-desktop-startup).
-- Next: boots 2 and 3 same cycle; then report reports/m2b-attempt20-2026-12-10.md (per boot + medians vs
-  <=150 MB used / no swap), push, wait-for-instructions.sh 30.
+**Instruction 30 (architect ruling (b)): boot 1 = COMBINED figure; boots 2+3 CLEAN via S90-stop-before-start. Boot 2 rebooting (watcher proc_6ba06e8b04b3).**
+- Architect ruling 2026-12-10: (b) stop the card-OS Sugar so M2b measures OUR build. Order + one check below.
+- BOOT 1 = COMBINED figure: **84 MiB used (86340 kB)**, swap 680 kB resident / pswpin=0 / pswpout static 30 s.
+  start->home-view 41.6 s; reboot->OS ~45 s; services present (mission-control-5, telepathy-salut, avahi x2).
+- BOOT 1 EVIDENCE (m2b-boot1-evidence.md): card's OWN Sugar IS actually running (not just the keeper) -
+  pid 243 python /usr/bin/sugar-session 30004 kB, 331 datastore 11240, 259 metacity 9064, 322 gconfd 2568,
+  249 dbus-launch 1108, 251 dbus-daemon 1032 (all uid=1000 olpc, root=/); keeper pid 226 xweetx-session (root).
+  Xorg pid 181 uid=0 -> SURVIVES S90 stop (olpc can't signal root). Card-Sugar RSS subtotal ~55 MB.
+- S90xweetx-session stop = start-stop-daemon -K (keeper) + `su olpc -c 'kill -TERM -1'` (EVERY olpc proc).
+  Must run BEFORE our start (our chroot Sugar also runs as olpc). Do NOT edit card files (no XWEETX_ENABLE=0);
+  reboot restores the keeper. After stop: confirm no olpc procs left, then start.
+- CLEAN BOOT PROCEDURE (boots 2+3): umount drive -> systems lock -> reboot -> new bootid -> release systems ->
+  `/etc/init.d/S90xweetx-session stop` -> confirm no olpc procs -> XO_SUGAR_TREE=modern xo-sugar-chroot start ->
+  time start->home-view -> 10 min untouched -> raw capture + xo-bench + vmstat swap + services + bootid recheck -> stop.
+- "Clean re-measure of boot 1": NOT cleanly possible - boot 1 is already started and S90 stop TERMs our olpc Sugar
+  too, so it would force a fresh restart (a new measurement, not a re-measure of boot 1's state). Boots 2+3 are the
+  clean boots; ours-alone = median of those. (Offered to architect; skipping unless directed.)
+- Item 3 (icon) findings: warning sugar3/graphics/icon.py:256; icon IS in tree (usr/share/icons/sugar/scalable/apps/
+  activity-journal.svg, sugar3-artwork, in icon-theme.cache); theme 'sugar' set main.py:351 setup_theme() pre-desktop;
+  setup_theme appends /usr/share/sugar/icons (dir does NOT exist); sugar index.theme omits scalable/apps; hicolor has
+  only htop.svg. Why lookup fails: pin down from new-session shell.log timing.
+- Next: boot 2 + boot 3 clean cycle; report reports/m2b-attempt20-2026-12-10.md = COMBINED (boot 1 84 MiB) +
+  OURS-ALONE (median boots 2+3) + swap statement (680 kB resident, pswpin=0, no pswpout/30s; "no swap" limit was
+  written for active swapping - architect rules); push, wait-for-instructions.sh 30.
 
 ## Status push — 2026-12-10 00:15 UTC — Instruction 30: boot 1 up in ~45 s, start->home-view 41.6 s; idle window running; icon investigation mostly answered
 - Each boot: umount drive -> systems lock -> reboot -> new bootid -> release systems -> `xo-sugar-chroot start`
