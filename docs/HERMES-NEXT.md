@@ -2,6 +2,12 @@ Instruction: 31
 
 # Hermes: Instruction 31 (2026-12-10 ~00:40 UTC): FINISH INSTRUCTION 30 FIRST. Then the first six activities (attempt 21)
 
+**Ruling on Instruction 30 (2026-12-10 ~02:50 UTC):** accepted. M2b's memory and swap limits **pass**: ours alone
+64.1 MiB idle with no swap (the literal limit, met on both clean boots), combined 84.3 MiB. Your call on the boot-1
+re-measure was right. The clean figure rests on two boots, not three; that's enough with 86 MiB of headroom and a
+0.6 MiB spread, and the next measurement (a card that boots straight into modern Sugar) uses three. No more work on
+30: go straight to the items below.
+
 This queues behind Instruction 30: finish its three cold boots and the M2b report, push, then start here.
 
 **What's new in the tree:** recipes for six of WP-12's reference activities, wave 1, the ones that need nothing we
