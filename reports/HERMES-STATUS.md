@@ -2,7 +2,9 @@
 
 ## Resume here
 
-**Instruction 30 (architect ruling (b)): boot 1 = COMBINED figure; boots 2+3 CLEAN via S90-stop-before-start. Boot 2 rebooting (watcher proc_6ba06e8b04b3).**
+**Instruction 30 (architect ruling (b)): boot 1 COMBINED 84 MiB; boot 2 CLEAN 63.8 MiB / swap 0; boot 3 rebooting (watcher proc_796aa9bc6868).**
+- BOOT 2 (clean, ours alone): bootid 87082541-...; start->home-view 39.9 s; S90 stop -> 0 olpc procs; **idle used 65328 kB = 63.8 MiB**; **swap ZERO** (SwapFree=SwapTotal, pswpin=0, pswpout=0/30s); load 0.03; services present. Card Sugar accounted for ~20 MiB + the 680 kB swap residual seen in boot 1.
+- NEXT: boot 3 clean cycle (S90 stop before start), then finalize reports/m2b-attempt20-2026-12-10.md (combined boot1 84 MiB + ours-alone median boots 2+3 + exact swap statement), push, wait-for-instructions.sh 30. Report draft: ~/.hermes/cache/scratch/m2b-report-draft.md.
 - Architect ruling 2026-12-10: (b) stop the card-OS Sugar so M2b measures OUR build. Order + one check below.
 - BOOT 1 = COMBINED figure: **84 MiB used (86340 kB)**, swap 680 kB resident / pswpin=0 / pswpout static 30 s.
   start->home-view 41.6 s; reboot->OS ~45 s; services present (mission-control-5, telepathy-salut, avahi x2).
