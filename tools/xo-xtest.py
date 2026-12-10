@@ -30,6 +30,8 @@ x11.XStringToKeysym.restype = ctypes.c_ulong
 x11.XStringToKeysym.argtypes = [ctypes.c_char_p]
 x11.XKeysymToKeycode.restype = ctypes.c_uint
 x11.XKeysymToKeycode.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
+x11.XKeycodeToKeysym.restype = ctypes.c_ulong
+x11.XKeycodeToKeysym.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_int]
 
 xtst.XTestFakeMotionEvent.argtypes = [ctypes.c_void_p, ctypes.c_int,
     ctypes.c_int, ctypes.c_int, ctypes.c_ulong]
@@ -49,14 +51,41 @@ def pos(d):
         ctypes.byref(mask))
     return rx.value, ry.value
 
+KEYSYM_NAMES = {
+    "*": "asterisk", "=": "equal", "+": "plus", "-": "minus", "/": "slash",
+    "(": "parenleft", ")": "parenright", ".": "period", ",": "comma",
+    "?": "question", "!": "exclam", '"': "quotedbl", "'": "apostrophe",
+    ":": "colon", ";": "semicolon", "<": "less", ">": "greater",
+    "[": "bracketleft", "]": "bracketright", "{": "braceleft",
+    "}": "braceright", "\\": "backslash", "|": "bar", "_": "underscore",
+    "#": "numbersign", "$": "dollar", "%": "percent", "&": "ampersand",
+    "@": "at", "~": "asciitilde", "^": "asciicircum", "`": "grave",
+}
+
+def _fake(d, kc, press):
+    xtst.XTestFakeKeyEvent(d, kc, 1 if press else 0, 0)
+
 def key(d, sym, press):
-    ks = x11.XStringToKeysym(sym.encode())
+    ks = x11.XStringToKeysym(KEYSYM_NAMES.get(sym, sym).encode())
     if not ks:
         print("no keysym", sym); return False
     kc = x11.XKeysymToKeycode(d, ks)
     if not kc:
         print("no keycode for", sym); return False
-    xtst.XTestFakeKeyEvent(d, kc, 1 if press else 0, 0)
+    # A symbol can live on a shifted keymap level (e.g. * = shift+8 on US):
+    # XKeysymToKeycode finds it, but pressing the keycode alone would type the
+    # level-0 character (8, not *). Hold Shift when the symbol is not level 0.
+    hold_shift = False
+    if x11.XKeycodeToKeysym(d, kc, 0) != ks:
+        for lvl in (1, 2):
+            if x11.XKeycodeToKeysym(d, kc, lvl) == ks:
+                hold_shift = (lvl == 1)
+                break
+    if hold_shift and press:
+        _fake(d, x11.XKeysymToKeycode(d, x11.XStringToKeysym(b"Shift_L")), True)
+    _fake(d, kc, press)
+    if hold_shift and not press:
+        _fake(d, x11.XKeysymToKeycode(d, x11.XStringToKeysym(b"Shift_L")), False)
     return True
 
 def main():
