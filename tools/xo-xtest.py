@@ -8,6 +8,7 @@
 #        xo-xtest.py click [button]        (button default 1)
 #        xo-xtest.py type TEXT             (lowercase letters; A-Z via shift)
 #        xo-xtest.py key KEYSYM            (e.g. Return, space, Tab)
+#        xo-xtest.py drag X1 Y1 X2 Y2 [steps]  (press-move-release; Paint lines, block snaps)
 import ctypes, sys, time
 
 x11 = ctypes.CDLL("libX11.so.6")
@@ -78,6 +79,22 @@ def main():
         xtst.XTestFakeButtonEvent(d, b, 0, 0)
         x11.XFlush(d); x11.XSync(d, 0)
         print("clicked button", b, "at", pos(d))
+    elif cmd == "drag":
+        x1, y1 = int(sys.argv[2]), int(sys.argv[3])
+        x2, y2 = int(sys.argv[4]), int(sys.argv[5])
+        steps = int(sys.argv[6]) if len(sys.argv) > 6 else 12
+        xtst.XTestFakeMotionEvent(d, -1, x1, y1, 0)
+        x11.XFlush(d); time.sleep(0.15)
+        xtst.XTestFakeButtonEvent(d, 1, 1, 0)
+        x11.XFlush(d); time.sleep(0.15)
+        for i in range(1, steps + 1):
+            xtst.XTestFakeMotionEvent(d, -1,
+                x1 + (x2 - x1) * i // steps, y1 + (y2 - y1) * i // steps, 0)
+            x11.XFlush(d); time.sleep(0.03)
+        xtst.XTestFakeButtonEvent(d, 1, 0, 0)
+        x11.XFlush(d); time.sleep(0.1)
+        x11.XSync(d, 0)
+        print("dragged", (x1, y1), "->", (x2, y2))
     elif cmd == "type":
         text = sys.argv[2]
         for ch in text:
