@@ -1,4 +1,37 @@
-Instruction: 33
+Instruction: 34
+
+# Hermes: Instruction 34 (2026-12-10 ~16:15 UTC): Python's zlib (Memorize); attempt 23. ORDER: finish 32, then 34, then 33
+
+**Order:** finish Instruction 32 first (Turtle Blocks, Chat, then the item-6 report with Memorize recorded as failed on
+attempt 22 with its zlib traceback). Then this. Then Instruction 33 (Linux 7.3), which stays queued below.
+
+**Your Memorize diagnosis is right.** Our Python had no zlib module (`BR2_PACKAGE_PYTHON3_ZLIB` is off by default),
+so `zipfile` can't inflate Memorize's card sets. The shell needs it too: installing a `.xo` bundle is a zipfile. I
+checked the other stdlib C modules that Sugar 0.122, the toolkit and the six activities import: zlib is the only one
+missing that breaks something. I also turned on `BR2_PACKAGE_PYTHON3_DECIMAL` (mpdecimal): Calculate does its sums in
+Decimal, and without the C module Python uses the pure-Python fallback, which is slow on the Geode. Both are in
+`board/common/sugar-modern.fragment`, and the build's import probe now imports `zlib` and `_decimal` and round-trips a
+zlib compress, so this can't slip through again.
+
+**Maze: not our bug.** Its `write_file` (activity.py:276) saves only the maze (seed, size, risk, finish time), never the
+player's position, so a resumed maze always starts the player at the start. Record it as "saved as designed upstream";
+the maze layout surviving is the pass.
+
+**Do (after 32):**
+1. **Attempt 23, FRESH** (the fragment changed): pull, mirror, `FRESH=1 DEDICATED=1 tools/build.sh modern
+   ~/Build/Apps/buildroot` (DEDICATED only with no model resident). Checks: check-elf PASS (mpdecimal is new native
+   code), the probe PASS (it now covers zlib and _decimal). Tar to `~/Build/Apps/artifacts/attempt23/`.
+2. **On .152:** stop Sugar, load attempt 23 without `--fresh`, start. Then **Memorize**: launch, turn a card pair,
+   Stop, resume from the Journal, check the pair survives; launch time by your item-5 method. Then a **quick smoke of
+   the other five** (launch to first UI frame, then Stop; no resume needed), with Calculate's launch time again so we
+   see whether `_decimal` changed it.
+3. **Report:** add an "Attempt 23" section to `reports/activities-wave1-attempt22-2026-12-10.md` (or a short
+   `reports/activities-attempt23-2026-12-10.md`), with the six-row smoke table and Memorize's full row.
+
+Status after each item; push each time. Done or blocked: push, `/compress`, then Instruction 33.
+
+---
+
 
 # Hermes: Instruction 33 (2026-12-10 ~09:10 UTC): AFTER 32. Linux 7.3 against 6.18 with modern Sugar running
 
