@@ -63,6 +63,8 @@ XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 if [ "$flavour" = modern ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, xml.parsers.expat, dbus, sugar3, jarabe, gi
+# Optional stdlib C modules activities need (attempt 22: Memorize died on zipfile without zlib).
+import zlib, _decimal, zipfile; assert zlib.decompress(zlib.compress(b"xo")) == b"xo"
 # Plain-Python modules the shell imports at the top level (toolkit activity/i18n.py:23, jarabe/apisocket.py:25).
 import dateutil.parser, gwebsockets.server
 # Every GI library the shell and the toolkit require (gi.require_version in sugar 0.122 and

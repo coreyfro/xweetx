@@ -2,6 +2,12 @@
 # (docs/HERMES-NEXT-apps.md), not merged into the defconfigs until M2b passes.
 # Python 3 and GObject introspection (PyGObject selects it)
 BR2_PACKAGE_PYTHON3=y
+# zlib: zipfile/gzip/tarfile compression. Memorize reads its zipped card sets (model.py:178) and the shell installs .xo
+# bundles with zipfile; without it, "Compression requires the (missing) zlib module" (.152, attempt 22).
+BR2_PACKAGE_PYTHON3_ZLIB=y
+# decimal in C (mpdecimal): Calculate does its arithmetic in Decimal; without _decimal Python falls back to the
+# pure-Python _pydecimal, far slower on the Geode.
+BR2_PACKAGE_PYTHON3_DECIMAL=y
 BR2_PACKAGE_PYTHON_GOBJECT=y
 # cairo drawing from Python (Sugar draws everywhere; needs patches/buildroot/0002)
 BR2_PACKAGE_PYTHON_PYCAIRO=y
