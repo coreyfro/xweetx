@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+# xo-xtest.py - minimal XTEST input injector for the XO-1 / Sugar (no xdotool on the card).
+# Plain Python 3 + ctypes on libX11/libXtst; no other dependencies. Synthesizes
+# pointer/keyboard input so activity launch + resume tests can be driven headlessly.
+# Runs inside the chroot as olpc, same env Sugar gets: DISPLAY=:0, no XAUTHORITY.
+# usage: xo-xtest.py pos
+#        xo-xtest.py move X Y
+#        xo-xtest.py click [button]        (button default 1)
+#        xo-xtest.py type TEXT             (lowercase letters; A-Z via shift)
+#        xo-xtest.py key KEYSYM            (e.g. Return, space, Tab)
+import ctypes, sys, time
+
+x11 = ctypes.CDLL("libX11.so.6")
+xtst = ctypes.CDLL("libXtst.so.6")
+
+x11.XOpenDisplay.restype = ctypes.c_void_p
+x11.XOpenDisplay.argtypes = [ctypes.c_char_p]
+x11.XCloseDisplay.argtypes = [ctypes.c_void_p]
+x11.XFlush.argtypes = [ctypes.c_void_p]
+x11.XSync.argtypes = [ctypes.c_void_p, ctypes.c_int]
+x11.XDefaultRootWindow.restype = ctypes.c_void_p
+x11.XDefaultRootWindow.argtypes = [ctypes.c_void_p]
+x11.XQueryPointer.argtypes = [ctypes.c_void_p, ctypes.c_void_p,
+    ctypes.POINTER(ctypes.c_void_p), ctypes.POINTER(ctypes.c_void_p),
+    ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int),
+    ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int),
+    ctypes.POINTER(ctypes.c_uint)]
+x11.XStringToKeysym.restype = ctypes.c_ulong
+x11.XStringToKeysym.argtypes = [ctypes.c_char_p]
+x11.XKeysymToKeycode.restype = ctypes.c_uint
+x11.XKeysymToKeycode.argtypes = [ctypes.c_void_p, ctypes.c_ulong]
+
+xtst.XTestFakeMotionEvent.argtypes = [ctypes.c_void_p, ctypes.c_int,
+    ctypes.c_int, ctypes.c_int, ctypes.c_ulong]
+xtst.XTestFakeButtonEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint,
+    ctypes.c_int, ctypes.c_ulong]
+xtst.XTestFakeKeyEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint,
+    ctypes.c_int, ctypes.c_ulong]
+
+def pos(d):
+    root = x11.XDefaultRootWindow(d)
+    rx, ry = ctypes.c_int(), ctypes.c_int()
+    wx, wy = ctypes.c_int(), ctypes.c_int()
+    r, c = ctypes.c_void_p(), ctypes.c_void_p()
+    mask = ctypes.c_uint()
+    x11.XQueryPointer(d, root, ctypes.byref(r), ctypes.byref(c),
+        ctypes.byref(rx), ctypes.byref(ry), ctypes.byref(wx), ctypes.byref(wy),
+        ctypes.byref(mask))
+    return rx.value, ry.value
+
+def key(d, sym, press):
+    ks = x11.XStringToKeysym(sym.encode())
+    if not ks:
+        print("no keysym", sym); return False
+    kc = x11.XKeysymToKeycode(d, ks)
+    if not kc:
+        print("no keycode for", sym); return False
+    xtst.XTestFakeKeyEvent(d, kc, 1 if press else 0, 0)
+    return True
+
+def main():
+    d = x11.XOpenDisplay(b":0")
+    if not d:
+        print("FAIL: XOpenDisplay(:0) returned NULL"); sys.exit(1)
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "pos"
+    if cmd == "pos":
+        x, y = pos(d)
+        print("pointer at", x, y)
+    elif cmd == "move":
+        x, y = int(sys.argv[2]), int(sys.argv[3])
+        xtst.XTestFakeMotionEvent(d, -1, x, y, 0)
+        x11.XFlush(d); time.sleep(0.1); x11.XSync(d, 0)
+        print("moved to", pos(d))
+    elif cmd == "click":
+        b = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+        xtst.XTestFakeButtonEvent(d, b, 1, 0)
+        x11.XFlush(d); time.sleep(0.08)
+        xtst.XTestFakeButtonEvent(d, b, 0, 0)
+        x11.XFlush(d); x11.XSync(d, 0)
+        print("clicked button", b, "at", pos(d))
+    elif cmd == "type":
+        text = sys.argv[2]
+        for ch in text:
+            if ch == " ":
+                key(d, "space", True); key(d, "space", False)
+            elif ch.isupper():
+                key(d, "Shift_L", True); time.sleep(0.03)
+                key(d, ch.lower(), True); key(d, ch.lower(), False)
+                key(d, "Shift_L", False)
+            else:
+                key(d, ch, True); key(d, ch, False)
+            x11.XFlush(d); time.sleep(0.05)
+        x11.XSync(d, 0)
+        print("typed", repr(text))
+    elif cmd == "key":
+        sym = sys.argv[2]
+        key(d, sym, True); key(d, sym, False)
+        x11.XFlush(d); x11.XSync(d, 0)
+        print("pressed", sym)
+    else:
+        print("unknown command", cmd); sys.exit(2)
+    x11.XCloseDisplay(d)
+
+if __name__ == "__main__":
+    main()
