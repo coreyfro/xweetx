@@ -34,6 +34,14 @@ installer works on all six (sizes 1.2-12 MB; Turtle Blocks is the big one). Not 
 5. **Report** `reports/activities-wave1-2026-12-10.md`: a table of the six, then the failures with their log lines.
    Don't fix activity code: report, and I'll patch.
 
+**Also in attempt 21 (2026-12-10 ~01:55 UTC): the Journal icon.** Your Instruction 30 item 3 clue was the answer:
+Sugar's icon theme index (`index.theme`) lists every icon directory except `scalable/apps`, where
+`activity-journal.svg` lives, so GTK never looks there and the home view has no Journal icon. The bug is upstream
+too (sugar-artwork master). `package/sugar3-artwork/0002-*.patch` adds the directory; checked here with
+`Gtk.IconTheme`: "not found" before, "found" after. You can stop investigating item 3; in attempt 21, confirm the
+`activity-journal` warning is gone from shell.log and the Journal icon shows in the home view (you'll need it to
+resume activities in item 4).
+
 Waves 2 and 3 are mine to prepare: Terminal (VTE, which Buildroot won't build with musl as it stands), Read (Evince),
 Write (AbiWord) and Etoys (a Squeak VM).
 

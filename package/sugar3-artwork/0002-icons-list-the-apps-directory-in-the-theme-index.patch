@@ -1,0 +1,25 @@
+icons: list the apps directory in the theme index
+
+index.theme names every icon directory except scalable/apps, which holds activity-journal.svg, so
+GTK never looks there: Sugar logs that the activity-journal icon is missing and the home view has no
+Journal icon (.152, attempt 20). Checked with Gtk.IconTheme: not found before, found after.
+Still missing upstream (master, 2026-12-10).
+
+--- a/icons/index.theme
++++ b/icons/index.theme
+@@ -2,7 +2,14 @@
+ Name=Sugar
+ Comment=Default Sugar Theme
+ 
+-Directories=scalable/mimetypes,scalable/device,scalable/control,scalable/actions,scalable/status,scalable/emblems,scalable/categories
++Directories=scalable/apps,scalable/mimetypes,scalable/device,scalable/control,scalable/actions,scalable/status,scalable/emblems,scalable/categories
++
++[scalable/apps]
++Size=55
++MinSize=32
++MaxSize=256
++Context=Applications
++Type=Scalable
+ 
+ [scalable/actions]
+ Size=55
