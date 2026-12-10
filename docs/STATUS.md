@@ -20,7 +20,7 @@
 target; 0.96.3 is frozen as the yardstick and fallback; the native EFL shell is parked.** Decided on 2026-11-07
 (SPEC sections 3, 9, 10, 11): Sugar 0.96.3 as XWEETX v1 (superseded above); XWEETX/Desktop sessions
 switched in use ("Switch to XWEETX"); **v0.1 = proof of concept, no app sharing** (collaboration in v0.2/0.3,
-required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secure** (SSH) and **open**
+required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secure** (SSH) and **open**
 (direct TCP, **"xoom mode!"**) modes, chosen per bookmark; default secure, CoderBot preset defaults to xoom mode.
 
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
@@ -60,7 +60,7 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
   (your OK) and is loading it for the first-run test: the intro, then a restart toward the home view.
 - **v0.1 narrowed (your OK, 2026-12-09):** the community POC is the XO-1 and XO-4 on one SD card running modern
   Sugar with the 10 reference activities (each launches, saves to the Journal, resumes) and Wi-Fi. Desktop switching,
-  DCON outdoor mode and xiox move to v0.2 (SPEC section 10).
+  DCON outdoor mode and XIOX move to v0.2 (SPEC section 10).
 - **Your direction, recorded (2026-12-09):** the XO-1 is the king of our x86 platform; the XO-1 and XO-4 are the
   targets and every other model is a stretch goal. New milestone **M2c** and work package **WP-19**: an in-depth XO-1
   performance pass, every change measured on .152 and kept only if it wins. **Order (your call):** Sugar's activities
@@ -310,17 +310,17 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
   QEMU 9/9 on both, Python 2 smoke tests identical on both. Roots: 106 MB (XO-1), 81 MB (XO-4). New SD image 05:21 UTC.
 - **WP-HW1 PASS (Hermes):** recon of both real XOs is in `recon/2026-11-09/`; serial link to the XO-1 works.
   XO-4 has security off (`ww`), XO-1 has a developer key: both can boot our SD card.
-- **xiox front-end engine works end to end in secure mode (2026-11-08, xiox repo `frontends/common/`).**
+- **XIOX front-end engine works end to end in secure mode (2026-11-08, XIOX repo `frontends/common/`).**
   Python 2.7/3 library: SSH control + tunnel (Dropbear-compatible), nxproxy, DevTools, tuning, embedding the
   remote page into the activity's page area. Tested through a real SSH server with the restricted key:
   page shown, navigation and mono mode work, cleanup is complete, and attacks with the key fail. 3/3, three
   runs in a row. **Security fixes along the way:** a client could have run any program on the render host
   (`--chromium`) or smuggled Chromium flags in as a URL; both closed and tested. **Installer note:** new
   render accounts must be unlocked with password field `*`, or sshd refuses key logins.
-- **xiox render host works end to end (2026-11-08, in the xiox repo).** `xiox-render` launches nxagent + Chromium
+- **XIOX render host works end to end (2026-11-08, in the XIOX repo).** `xiox-render` launches nxagent + Chromium
   sized to the page area and prints the session JSON. A test playing the front end connects nxproxy to a 16-bit
   screen and **checks the page's pixels on the client side, through NX**: 3/3 pass. Lessons are recorded in
-  xiox `renderer/README.md`.
+  XIOX `renderer/README.md`.
 - The Journal conformance suite also **compiles under Python 2.7.18**, so it runs as-is on our 0.96 build.
 - **WP-12 part 2: Journal conformance suite** (`tools/conformance/`, 2026-11-08). 19 checks of the datastore D-Bus
   interface, on-disk layout v6 included. **19/19 pass against a real Sugar 0.122 datastore** run in this container,
@@ -330,7 +330,7 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
   Decisions recorded in SPEC section 3: C librsvg 2.40 instead of the Rust one (speed on the Geode; trusted
   SVGs only), no GTK3 for now (Buildroot's needs Rust + GL), sugar-artwork patched so three missing build tools
   are optional. **Next: Hermes builds it for real (WP-07 step 4).**
-- **xiox split finished (2026-11-08):** xiox lives in https://github.com/coreyfro/xiox. xweetx dropped
+- **XIOX split finished (2026-11-08):** XIOX lives in https://github.com/coreyfro/xiox. xweetx dropped
   `renderer/`, and SPEC section 11 and WP-15 are now pointers. They can be merged back into one project later.
 - **XO-4 QEMU boot test: PASS** (`scripts/qemu-test-xo4.sh`, 2026-11-08): real XO-4 root filesystem on QEMU `virt`,
   Cortex-A15 (superset of the PJ4B: ARMv7, NEON, VFPv3), 2 GB, 2 cores. 9/9 services OK, no illegal instructions,

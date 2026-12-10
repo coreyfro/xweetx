@@ -57,7 +57,7 @@ optional second desktop.
   through X's XRender (accelerated by the Geode's 2D engine with the `geode` driver); **no OpenGL anywhere**, on the
   XO-4 too (`GDK_GL=disable` for the session; GTK3 links an OpenGL stand-in only to satisfy its build). Window
   manager: non-compositing (metacity). Video: Xv overlays, never GL sinks.
-* **The web is xiox on every XO.** WebKit needs SSE2, so it can't be in the one build; Browse is replaced by xiox.
+* **The web is XIOX on every XO.** WebKit needs SSE2, so it can't be in the one build; Browse is replaced by XIOX.
 * **Sugar: modern Sugar (0.122+, Python 3 / GTK3) is the target,** because compatibility now outranks performance.
   0.96.3 is the running baseline until modern Sugar works on the XO-1 (M2b), and stays as a classic activity
   runtime for 0.96-era activities that weren't ported (WP-13). The native EFL shell is parked (section 8): it would cost compatibility.
@@ -162,7 +162,7 @@ The image ships partition 4 at 256 MB. After writing it to the card, grow it fro
 ## 5. Robot client over Wi-Fi
 
 * **Pairing (owner, 2026-11-07): one robot and one XO per kid.** Each robot's Pi runs its own hotspot;
-  each kid's xiox has a CoderBot bookmark (xoom mode by default).
+  each kid's XIOX has a CoderBot bookmark (xoom mode by default).
 * **Pi 5 hotspot:** 2.4 GHz, a fixed channel (1, 6 or 11), WPA2-PSK with CCMP
   only, **PMF disabled**, no WPA3. The XO-1's full-MAC firmware can't do WPA3 or PMF.
   The recipe is `tools/pi5/setup-hotspot.sh`.
@@ -256,7 +256,7 @@ read and reuse Sugar code wherever that's faster.
 ### Rust (not parked)
 
 **Rust (owner's decision, 2026-12-06): part of XWEETX's future, alongside C.** A hybrid, like Linux itself.
-* *Where:* network-facing code (collaboration, the xiox appliance side, updaters), parsers for anything from
+* *Where:* network-facing code (collaboration, the XIOX appliance side, updaters), parsers for anything from
   outside (Journal metadata, activity bundles, downloads), long-running services of the native shell (one service
   process on D-Bus, e.g. with `zbus`), new BEETX tools where a crash would hurt. *Not:* UI code (Sugar's is Python
   and GTK3), the classic stack, tiny boot-path tools.
@@ -294,27 +294,27 @@ Two interfaces, switchable **while in use**, never at build time:
   kid can't be stranded in the desktop by accident, but a teacher or owner can choose otherwise.
 * **Session launcher** (`/usr/bin/xweetx-session`, started by the display init script): reads the choice,
   starts that session, and falls back to the other if it fails to start within 30 seconds.
-* The xiox browser (WP-15) and the shared apps appear in both sessions.
+* The XIOX browser (WP-15) and the shared apps appear in both sessions.
 
 ## 10. Releases (decided 2026-11-07)
 
 | Release | Scope |
 |---|---|
 | **v0.1, proof of concept** (to share with the greater OLPC community; owner, 2026-12-09; narrowed the same day) | The XO-1 and the XO-4 boot one SD card; base system; **modern Sugar** with **WP-12's reference activities**: each launches, saves to the Journal and resumes (Chat without sharing); Wi-Fi. Performance work only where it blocks a usable POC; the full pass (M2c) follows. **No app sharing / collaboration.** |
-| **v0.2** | Moved from v0.1 (2026-12-09): the desktop session and switching (section 9); DCON outdoor mono mode (the backlight already works); xiox v1 (one host, CoderBot preset). Collaboration in v0.2 or v0.3. |
+| **v0.2** | Moved from v0.1 (2026-12-09): the desktop session and switching (section 9); DCON outdoor mono mode (the backlight already works); XIOX v1 (one host, CoderBot preset). Collaboration in v0.2 or v0.3. |
 | **v0.2 or v0.3** | Collaboration (activity sharing between XOs) on Sugar's Telepathy stack (section 12, Collaboration). |
 | **v1** | Collaboration included; everything in v0.x hardened; measured performance targets met on both XOs. |
 
-## 11. Remote-display transport and the xiox browser (moved 2026-11-08)
+## 11. Remote-display transport and the XIOX browser (moved 2026-11-08)
 
-xiox has its own repository: **https://github.com/coreyfro/xiox** (`docs/SPEC.md` there: transport modes
+XIOX has its own repository: **https://github.com/coreyfro/xiox** (`docs/SPEC.md` there: transport modes
 "secure" and "xoom mode!", downloads, render-host tuning, renderer distribution). Decisions keep their dates.
 
 What this repository still owns:
-* The XO images ship the xiox front end for XWEETX (`frontends/xweetx-sugar`), XO-side `nx-libs`
+* The XO images ship the XIOX front end for XWEETX (`frontends/xweetx-sugar`), XO-side `nx-libs`
   (nxproxy, built against libjpeg-turbo: MMX on the Geode, NEON on the XO-4) and the dropbear SSH client.
-* Each image **pins one xiox release** (version + checksums).
-* The CoderBot preset is xiox's first preset and replaces the separate robot client (WP-09).
+* Each image **pins one XIOX release** (version + checksums).
+* The CoderBot preset is XIOX's first preset and replaces the separate robot client (WP-09).
 
 ## 12. Lifecycle plan (draft, 2026-11-09)
 
@@ -332,7 +332,7 @@ A new base release every 24 months, about three months after each Buildroot LTS;
 
 1. **Versions are dates.** A release is `YYYY.MM` (for example `2027.05`); its drops are `.1`, `.2`, `.3` and so on. The v0.1 / v0.2 / v1 names stay as feature milestones. **v1 has no date** (owner, 2026-11-11): it ships with whichever release or feature drop is ready for it.
 2. **Patch drops on fixed dates:** the first Tuesday of February, May, August and November. A drop takes the newest Buildroot LTS point release, the newest kernel stable for our longterm series, and our own fixes. No new features, no new packages, no Buildroot version jump.
-3. **A feature drop at month 12, optional:** the May drop in even years may also add activities, apps or xiox features, on the same Buildroot and kernel base. Same gates as a patch drop, plus a feature review. If nothing is ready, it's an ordinary patch drop.
+3. **A feature drop at month 12, optional:** the May drop in even years may also add activities, apps or XIOX features, on the same Buildroot and kernel base. Same gates as a patch drop, plus a feature review. If nothing is ready, it's an ordinary patch drop.
 4. **One kernel hop allowed inside a release.** If the release's longterm kernel ends before the release does, a patch drop moves to the next longterm kernel. That kernel has already been running in the WP-11 tracking build for a year, so the hop is tested before it's needed.
 5. **A new base every 24 months,** shipped in May of odd years and branched in February, right after Buildroot's LTS comes out. A release moves to the newest Buildroot LTS and the newest longterm kernel (the one from the December before), and may change anything, including the card layout.
 6. **Support:** each release gets drops until 3 months after the next release ships, 27 months in all, ending well inside its Buildroot's 36 months. At most two releases are supported at once, and every user gets one full patch cycle to move.
@@ -364,11 +364,11 @@ Every release ends at least seven months before its Buildroot LTS does (drawn as
 | sha256 of 64 MB | 12.8 s | ≤ 12.8 s | 2.0 s | ≤ 2.0 s |
 | Power button to Sugar home view | not measured yet | stock − 25% | not measured yet | stock − 25% |
 | Write activity: tap to typing | not measured yet | stock − 20% | not measured yet | stock − 20% |
-| Battery, xiox session in sunlight mono mode | not measured yet | ≥ stock | not measured yet | ≥ stock |
+| Battery, XIOX session in sunlight mono mode | not measured yet | ≥ stock | not measured yet | ≥ stock |
 
 How the stock side is re-measured, and an honest account of what the recon numbers can and can't support: `docs/BASELINE.md`. Open: the three "not measured yet" baselines are taken on the stock OS at M1 (video of the screen plus serial timestamps) before our numbers are allowed to count.
 
-**Functional requirements for the first release:** Sugar home view, Journal and the 10 WP-12 reference activities; switching to E16 and back; Wi-Fi with WPA2 (WPA3 if WP-HW2 passes); DCON backlight and sunlight mono mode; xiox with the CoderBot preset; an update installed from a USB stick; recovery by pulling the card.
+**Functional requirements for the first release:** Sugar home view, Journal and the 10 WP-12 reference activities; switching to E16 and back; Wi-Fi with WPA2 (WPA3 if WP-HW2 passes); DCON backlight and sunlight mono mode; XIOX with the CoderBot preset; an update installed from a USB stick; recovery by pulling the card.
 
 **How it's enforced:** `tools/xo-bench.sh` (to be written, from the recon's benchmark section) runs at every patch drop on the test bench. A drop that misses a target by more than 10% fails its gate.
 
@@ -378,15 +378,15 @@ Three kinds of people use a card, and the design rule is that each can do their 
 
 | Who | Does | Must never be able to |
 | --- | --- | --- |
-| Kid (6 to 14) | Sugar activities, the Journal, drives their robot through xiox, reads offline content | lose their Journal by accident, get stuck in the desktop session, brick the laptop |
+| Kid (6 to 14) | Sugar activities, the Journal, drives their robot through XIOX, reads offline content | lose their Journal by accident, get stuck in the desktop session, brick the laptop |
 | Teacher or parent | hands out cards, pairs XOs with robots, installs updates from a USB stick or the classroom Pi, restores a broken card | need a terminal for any of that |
 | Owner / maintainer | builds, signs and publishes releases, decides at gates | need more than about a day per patch drop |
 
 **Use cases, in priority order:**
 
-1. **Robot coding outdoors:** one XO per robot, the Pi's hotspot, CoderBot's Blockly editor through xiox in xoom mode, sunlight mono mode on.
+1. **Robot coding outdoors:** one XO per robot, the Pi's hotspot, CoderBot's Blockly editor through XIOX in xoom mode, sunlight mono mode on.
 2. **Learning offline:** Sugar activities, Kiwix (offline Wikipedia) and RAGDOLL answers served by a classroom Pi, saved to the Journal.
-3. **Everyday laptop:** the E16 desktop, a terminal, the web through xiox.
+3. **Everyday laptop:** the E16 desktop, a terminal, the web through XIOX.
 4. **Collaboration (v0.2 and later):** two kids sharing an activity over the local network.
 
 Open: is there a classroom-wide Pi (Kiwix, RAGDOLL, updates) in addition to each robot's Pi, or does each robot's Pi do everything? The update and data sections below assume an optional classroom Pi.
@@ -412,7 +412,7 @@ Seven milestones, each with a hardware exit test, move as fast as the hardware a
    image, every change measured on the XO-1 with the M2a protocol and kept only if it wins.
 4. **M3 XO-4 boots:** kernel bring-up, then Sugar on the XO-4.
 5. **M4 Wi-Fi decided:** NetworkManager backend chosen, WP-HW2 verdict.
-6. **M5 Robot outdoors:** xiox CoderBot preset, range and battery measured.
+6. **M5 Robot outdoors:** XIOX CoderBot preset, range and battery measured.
 7. **M6 Targets met:** bench numbers beat stock on both XOs.
 
 The release branch in February 2027 also rebases onto Buildroot 2027.02 LTS and switches the card to the A/B layout, so both land well before shipping. Anything not done by the branch rides the next release.
@@ -425,8 +425,8 @@ Two laptop models, one card, and the XO side of everything; anything that runs o
 | --- | --- | --- |
 | XO-1 and XO-4 Touch, tested | testing on the XO-1.5, XO-1.75 and XO-4 non-touch | no hardware to test on. The binaries are built for them from the start (section 1); only their kernels and card partitions are missing. The XO-1.75 is the cheapest to add (mainline board file exists). |
 | Booting from the SD card | installing to internal NAND or eMMC | never write internal storage |
-| Modern Sugar (0.122+) and its GTK3 activities, classic Sugar 0.96.3 (frozen), 0.96-era activities, E16 | Browse and other WebKit activities | WebKit needs SSE2; the web is xiox on every XO |
-| xiox front end and XO-side NX | the render host, CoderBot, Kiwix, RAGDOLL | their own projects; we pin one xiox release per release |
+| Modern Sugar (0.122+) and its GTK3 activities, classic Sugar 0.96.3 (frozen), 0.96-era activities, E16 | Browse and other WebKit activities | WebKit needs SSE2; the web is XIOX on every XO |
+| XIOX front end and XO-side NX | the render host, CoderBot, Kiwix, RAGDOLL | their own projects; we pin one XIOX release per release |
 | Pi hotspot recipe for testing | a full Pi image | belongs with the robot project |
 | Wi-Fi client | Wi-Fi access point, mesh networking | mesh compiled out; AP not needed |
 | Cameras | (deferred) | the XO-4's SIV120D has no mainline driver |
@@ -437,7 +437,7 @@ Adding a laptop model later is a release-level change (new board files, new part
 
 Anyone with a Linux machine and the release's source archive can rebuild the exact image, without our build host and without an agent; every artifact is signed and every licence obligation is met by publishing source next to the image.
 
-**Pinned inputs:** a Buildroot tag plus our patches, the kernel version, every package tarball by SHA-256 (already true), the xiox release by version and checksum, and the build environment itself as a container image (`builder/Containerfile`, pinned base image by digest). One command builds everything: `./release.sh 2027.05.2`.
+**Pinned inputs:** a Buildroot tag plus our patches, the kernel version, every package tarball by SHA-256 (already true), the XIOX release by version and checksum, and the build environment itself as a container image (`builder/Containerfile`, pinned base image by digest). One command builds everything: `./release.sh 2027.05.2`.
 
 **Reproducibility check:** each patch drop is built twice, on the Pi 5 build host and on a cloud runner, with Buildroot's reproducible-build option on. The root filesystems must hash the same; a difference blocks the drop until it's explained.
 
@@ -521,7 +521,7 @@ Every card leaves the writer identical; everything personal is created on the la
 4. Pick language and keyboard from the laptop's own manufacturing data (OLPC laptops carry keyboard and language tags in firmware), so a Spanish-keyboard XO comes up in Spanish without asking. Open: confirm which tags our two XOs carry.
 5. Start Sugar's own intro: the kid picks a name and the XO colours.
 
-**Pairing an XO with its robot (teacher, about a minute):** in Sugar's control panel, a "My robot" section lists the robot hotspots in range; pick one and type the code printed on the robot's sticker (its Wi-Fi passphrase). That saves the Wi-Fi connection and creates the xiox CoderBot bookmark in one step. Secure-mode xiox keys come from xiox's own setup wizard.
+**Pairing an XO with its robot (teacher, about a minute):** in Sugar's control panel, a "My robot" section lists the robot hotspots in range; pick one and type the code printed on the robot's sticker (its Wi-Fi passphrase). That saves the Wi-Fi connection and creates the XIOX CoderBot bookmark in one step. Secure-mode XIOX keys come from XIOX's own setup wizard.
 
 **XO-1 only:** a sticker on each XO-1 reads "Esc, then `boot sd:\boot\olpc.fth`". A permanent firmware setting (SD card first, internal NAND as fallback) would remove the typing and is fully reversible from the `ok` prompt; that's the owner's decision. If WP-HW3 shows the slot can't be used after all, each XO-1 also gets a boot stick and the sticker says `boot u:`.
 
@@ -549,7 +549,7 @@ The XO is built to be boring to attack: nothing listens on the network by defaul
 
 A kid's work lives only in the shared `/home` partition, which updates never touch, so the Journal follows the card: move a card from an XO-1 to an XO-4 and the same Journal opens.
 
-**What's in `/home`:** the Sugar profile and Journal (`~/.sugar`: datastore files plus a Xapian index, which is portable between architectures and rebuilt from the files if damaged), GConf settings, xiox bookmarks, the session choice.
+**What's in `/home`:** the Sugar profile and Journal (`~/.sugar`: datastore files plus a Xapian index, which is portable between architectures and rebuilt from the files if damaged), GConf settings, XIOX bookmarks, the session choice.
 
 **Migrations:** `/home` carries a format version. A new release migrates it on its first boot, and every migration must still be readable by the previous release (add first, remove one release later), so rolling back with the O key never strands a Journal.
 

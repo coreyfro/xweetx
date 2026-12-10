@@ -31,7 +31,7 @@ In priority order (the owner's, December 2026; the reasoning is in [`docs/SPEC.m
 3. **Performance**: faster and leaner than the stock OLPC OS on the same laptop, measured, not claimed.
 
 What that means in practice: **no OpenGL anywhere** (GTK3 draws with Cairo through X's XRender, which the XO-1's
-Geode accelerates), one lean Sugar theme on every XO, a non-compositing window manager, and the web through xiox,
+Geode accelerates), one lean Sugar theme on every XO, a non-compositing window manager, and the web through XIOX,
 since WebKit needs SSE2.
 
 ## Status (December 2026)
@@ -58,7 +58,7 @@ its evidence in [`reports/`](reports/).
  XWEETX   the session kids and teachers see
           modern (the focus): Sugar 0.122+ on Python 3 and GTK3 without OpenGL. Not built yet.
           classic (runs today, frozen): Sugar 0.96.3 on Python 2 / GTK2, the yardstick and the fallback
-          also: an E16 desktop session, switchable without a reboot; xiox, an NX "thick terminal" for appliances
+          also: an E16 desktop session, switchable without a reboot; XIOX, an NX "thick terminal" for appliances
  BEETX    the base OS: Linux 6.18 LTS + our carried patches, musl, BusyBox, Xorg, NetworkManager
           one SD card, two architectures (i586 and ARMv7), an Open Firmware boot script that picks the right kernel
 ```

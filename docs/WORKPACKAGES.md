@@ -602,7 +602,7 @@ proven, add `panic=10 panic_on_oops=1` to the XO-4 trial path too. The guard app
 
 ### WP-16: Rust pilot on the XO-1 (after M2a; owner, 2026-12-06)
 * Do: pick one small, self-contained BEETX component (candidates: a battery/power-state daemon reporting over D-Bus,
-  or xiox's connection helper). Write it in Rust under SPEC section 8's rules, built by Buildroot (`cargo-package`,
+  or XIOX's connection helper). Write it in Rust under SPEC section 8's rules, built by Buildroot (`cargo-package`,
   prebuilt host Rust), and keep or write a C equivalent of the same behaviour.
 * Accept: both pass the same functional test on the XO-1; `check-elf.sh` PASS; a report gives, for each:
   stripped size, resident memory (VmRSS) idle and busy, startup time, CPU over 10 minutes idle (wake-ups), and lines
@@ -672,10 +672,10 @@ v0.1's measurements as the baseline to beat.
 * Check: Arabic and Devanagari labels shape correctly; one input method works in an Elementary entry.
 * Accept: a report with numbers. The architect decides whether to go ahead.
 
-### WP-15: xiox, remote-rendered web browser (moved 2026-11-08)
+### WP-15: XIOX, remote-rendered web browser (moved 2026-11-08)
 * Lives in **https://github.com/coreyfro/xiox**: renderer, front ends, protocol, spec and its work items.
-* Here, only the XO-image side: package the pinned xiox release's `xweetx-sugar` front end plus XO-side
-  nx-libs, and run xiox's v1 acceptance (one host, one tab, wizard, CoderBot preset) from both XOs.
+* Here, only the XO-image side: package the pinned XIOX release's `xweetx-sugar` front end plus XO-side
+  nx-libs, and run XIOX's v1 acceptance (one host, one tab, wizard, CoderBot preset) from both XOs.
 
 ---
 
