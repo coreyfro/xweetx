@@ -164,6 +164,10 @@ RULES THAT BITE
   runtime dependency to our own recipes. Other design or source changes are the architect's (rule 12): report
   options.
 - Dropbear has no scp: copy with an SSH pipe (cat > file) and compare sha256 on both ends.
+- Driving Sugar on the XO: tools/xo-xtest.py (clicks, keys, drags through XTEST; no xdotool on the card) and
+  tools/xwaitwin.py (waits for a window by its Sugar properties). Sugar's sources are on smarty in the build
+  directory (sugar3-0.122/src/jarabe, sugar-toolkit-gtk3-*); the image ships only .pyc.
+- Push often: a status push at least every hour while working, so the architect can tell you from a stalled chat.
 - Evidence, not claims: exact commands, outputs, artifact paths; on failure, the last 50 log lines.
 - Commits: no Signed-off-by, no model names in the repo. Nothing public (no posts, mailing lists, upstream sends).
 - Keep your context small (rule 13): logs via grep and tail, never whole; after each instruction, push, then
