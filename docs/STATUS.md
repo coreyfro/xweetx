@@ -36,7 +36,8 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
   activity's own window takes 25-36 s and to its first drawn screen 38-55 s; each uses 39-60 MB. Maze restores
   the maze but not the player's position; that is how upstream saves it. Memorize still failed: the image's Python
   had no zlib. That is fixed in our tree (zlib and decimal on, checked by the build probe). **Update ~19:20 UTC:**
-  attempt 23 built clean and Memorize now launches and draws (37.9 s); the six-activity smoke test is next. Report:
+  attempt 23 built clean, and all six activities launch on it: Memorize draws its 4x4 board (37.9 s), and Calculate
+  is unchanged at 25.1 s. Geode on both kernels is next. Report:
   `reports/activities-wave1-attempt22-2026-12-10.md`.
 - **The first activities run on the XO-1 (2026-12-10, ~06:00 UTC).** On .152 with attempt 21, Paint, Maze and Chat
   launch from the home view, do their job, and save to the Journal when stopped (Chat offline, as v0.1 intends).
