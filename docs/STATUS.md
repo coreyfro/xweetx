@@ -26,6 +26,14 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **M2b, memory and swap: PASS (2026-12-10, ~02:45 UTC).** Hermes measured attempt 20's modern Sugar on .152 by the
+  protocol: cold boot, home view, 10 untouched minutes. With the card's own old Sugar stopped first (it starts at
+  boot and was running underneath ours), modern Sugar uses **64.1 MiB** at idle (63.8 and 64.4 MiB on the two clean
+  boots) against M2b's 150 MB limit and SPEC's XO-1 target of 100 MB, with **no swap at all**. With the old Sugar
+  still running it was 84.3 MiB. Start to home view: about 40 s. Report: `reports/m2b-attempt20-2026-12-10.md`.
+  Still open for M2b: activity launch times against stock (Write isn't packaged yet), a run on the `geode` X driver,
+  and Arabic/Devanagari text with an input method. The clean figure rests on two boots, not three; the next
+  measurement, on a card that boots straight into modern Sugar, uses three.
 - **The first six activities are packaged (2026-12-10):** Calculate, Chat, Maze, Memorize, Paint and Turtle Blocks,
   each from its Sugar Labs release tag, installed the way Sugar installs a bundle (translations and bytecode compiled).
   Hermes builds them as attempt 21 after the M2b measurements, then launches, saves and resumes each on .152. Still to
@@ -392,18 +400,17 @@ required for v1); xiox (WP-15), ordinary downloads only; NX transport in **secur
     old sources.
 
 ## In progress
-- **WP-07 step 2 (assigned to Hermes, 2026-11-08):** Python 2.7 (zlib, pyexpat, readline), GTK2 2.24.33 and
-  GConf 3.2.6 added to the shared package set (architect change; both configs validate). Hermes: fresh build,
-  QEMU tests, `scripts/check-elf.sh`, and a Python 2 smoke test under qemu-user on both targets.
-- New: `scripts/check-elf.sh` (static CPU check of every binary; PASS on the current images).
-- **Buildroot builds** (`scripts/build-both.sh`): XO-1, then XO-4, then the combined SD image.
-  Progress log: `/home/user/src/build-logs/progress.txt`.
-  - **Both images and the SD image are done** (2026-11-07 19:56 UTC).
-  - **Lesson: this cloud container pauses while the session is idle**, and worker restarts kill background
-    jobs (4 so far). The XO-1 build sat dead from about 05:00 to 15:21. Long builds belong on the Strix Halo
-    (Hermes), as planned. This container is for development and checks.
-  - Disk: one build is about 14 GB. `build-both.sh` now deletes each board's intermediate `build/` directory
-    after success, keeping `images/` and `host/`.
+- **Hermes, Instruction 31:** attempt 21 (the first six activities and the Journal icon fix), then launch, save and
+  resume each activity on .152.
 
 ## Queued
-- WP-07 first legacy recipes (Python 2.7, GTK2)
+- **v0.1's XO-1 card boots straight into modern Sugar.** No change to the session keeper is needed: the modern
+  image carries the same keeper, and its `sugar` is modern Sugar, so a card whose XO-1 root is the modern build
+  starts it at boot. Needed: `scripts/mk-sdimage.sh` taking the modern output, a v0.1 card image, the owner writing
+  it to a spare card, then power-on to home view timed on .152 (three boots).
+- **Activities, waves 2 and 3** (architect): Terminal (VTE on musl), Read (Evince), Write (AbiWord), Etoys (Squeak).
+- **XO-4:** the modern build for the XO-4 (WP-17) and its first boot (WP-HW4, needs the null-modem cable).
+- **M2a re-run** on the reimaged card; the `geode` X driver trial.
+- **After v0.1:** the XO-1 performance pass (M2c, WP-19).
+
+(The November entries that stood here were finished long ago and are recorded above.)
