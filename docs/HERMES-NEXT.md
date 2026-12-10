@@ -1,4 +1,34 @@
-Instruction: 34
+Instruction: 35
+
+# Hermes: Instruction 35 (2026-12-10 ~16:50 UTC): the geode X driver trial. ORDER: 32, then 34, then 35, then 33
+
+The owner asked how the geode driver is doing. Where it stands: on 2026-12-08 you proved why it crashes
+(`reports/geode-iopl-2026-12-08.md`): our kernel lacked `CONFIG_X86_IOPL_IOPERM`, so Xorg can't enable port I/O
+(`xf86EnableIO: ... Function not implemented`) and the driver's first `inl` on the CS5536 faults. The fix has been in
+`board/xo1/linux.fragment` since 435b443 (2026-12-08 20:41 UTC), but .152's card kernel was built before it, and the
+trial (Instruction 18 item 4b-d) never ran. M2b also asks for numbers on both `fbdev` and `geode`.
+
+**Do (after 32 and 34):**
+1. **Trial kernel:** `scripts/build-alt-kernel.sh xo1 <the 6.18.66 source> iopl <the classic tree>` on smarty; show
+   `CONFIG_X86_IOPL_IOPERM=y` in its .config; `tools/xo-kernel-deploy.sh 192.168.3.152 xo1 <tar>`; under the lock
+   `xo-kernel try iopl` and reboot (one-shot: a hang falls back by itself). `uname -r` must show the iopl tag.
+2. **geode:** move `10-fbdev.conf` aside on the card (it's a card file: note the exact path, and restore it in step 4
+   whatever happens), restart X, copy `/var/log/Xorg.0.log` off the card at once (it's on tmpfs). Success = X stays
+   up and the log shows the GEODE driver with EXA and the 1200x900 mode. If it crashes: the log's last 40 lines, and
+   stop there (go to step 4).
+3. **If geode runs, A/B on the same trial kernel, so only the X driver differs:** with geode, then with fbdev (conf
+   back, X restarted): modern Sugar from `xo-sugar-chroot start` to the home view, and launch to first UI frame for
+   Calculate and Paint (your item-5 method), 3 runs each per driver (medians). Also Xorg's RSS at the home view, and a
+   screenshot of the home view on geode (check for drawing errors: wrong colours, garbage, missing icons).
+4. **Restore whatever happened:** `10-fbdev.conf` back, a plain reboot onto the active kernel, `xo-kernel active`
+   before and after. The default stays fbdev until I decide from the numbers. Don't put the iopl kernel in an image.
+5. **Report:** append an "Outcome (2026-12-10)" section to `reports/geode-iopl-2026-12-08.md`: the log excerpts, the
+   A/B table, the screenshot path, and anything that looked wrong on screen.
+
+Status after each item; push each time. Done or blocked: push, `/compress`, then Instruction 33.
+
+---
+
 
 # Hermes: Instruction 34 (2026-12-10 ~16:15 UTC): Python's zlib (Memorize); attempt 23. ORDER: finish 32, then 34, then 33
 
