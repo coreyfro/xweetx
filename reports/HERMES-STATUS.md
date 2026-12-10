@@ -2,9 +2,11 @@
 
 ## Resume here
 
-**Instruction 30 (architect ruling (b)): boot 1 COMBINED 84 MiB; boot 2 CLEAN 63.8 MiB / swap 0; boot 3 rebooting (watcher proc_796aa9bc6868).**
-- BOOT 2 (clean, ours alone): bootid 87082541-...; start->home-view 39.9 s; S90 stop -> 0 olpc procs; **idle used 65328 kB = 63.8 MiB**; **swap ZERO** (SwapFree=SwapTotal, pswpin=0, pswpout=0/30s); load 0.03; services present. Card Sugar accounted for ~20 MiB + the 680 kB swap residual seen in boot 1.
-- NEXT: boot 3 clean cycle (S90 stop before start), then finalize reports/m2b-attempt20-2026-12-10.md (combined boot1 84 MiB + ours-alone median boots 2+3 + exact swap statement), push, wait-for-instructions.sh 30. Report draft: ~/.hermes/cache/scratch/m2b-report-draft.md.
+**Instruction 30 COMPLETE (2026-12-10 ~02:45 UTC): M2b measured on .152, 3 cold boots. Report: reports/m2b-attempt20-2026-12-10.md. Machine at rest (Sugar stopped, drive unmounted, locks free, bootid 92da58c0).**
+- RESULT — Combined (boot 1, card Sugar up): **84.3 MiB (86340 kB)** idle used, 680 kB swap resident (pswpin=0, pswpout static). PASS <=150 MB.
+- RESULT — Ours alone (median clean boots 2+3): **64.1 MiB (65626 kB)** idle used, **swap 0 at idle**. PASS <=150 MB (85.9 MiB headroom). boot2 63.8 MiB / boot3 64.4 MiB. Card Sugar = 20.2 MiB + the 680 kB residual.
+- Start->home-view: boot1 41.6 s, boot2 39.9 s, boot3 40.2 s (clean median 40.05 s). Services present all boots. Item 3 (icon) resolved by architect commit ab59b34; verify gone in attempt 21.
+- Swap ruling left to architect (statement in report). NEXT: wait-for-instructions.sh 30.
 - Architect ruling 2026-12-10: (b) stop the card-OS Sugar so M2b measures OUR build. Order + one check below.
 - BOOT 1 = COMBINED figure: **84 MiB used (86340 kB)**, swap 680 kB resident / pswpin=0 / pswpout static 30 s.
   start->home-view 41.6 s; reboot->OS ~45 s; services present (mission-control-5, telepathy-salut, avahi x2).
