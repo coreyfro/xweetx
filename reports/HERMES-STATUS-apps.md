@@ -33,8 +33,8 @@ Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc sy
   .152 (owner-only, away). Comparison tool: tools/m2a-compare.py. XO lock RELEASED for systems.
   THEN Instruction 10 (modern pyexpat rebuild attempt-12 -> home view -> import cost).
 - Apps Instruction 10 (modern tree: pyexpat rebuild attempt-12 per architect 2aa7a2c, home-view shot,
-  import-cost desk work) is SEPARATE and NOT STARTED — owner's focus is Instr 12. signal-cli still
-  DOWN (owner must re-register from their phone). Rule 6 respected. Cleanup-for-owner: section below.
+  import-cost desk work) is SEPARATE and NOT STARTED — owner's focus is Instr 12.
+  Rule 6 respected. Cleanup-for-owner: section below.
 
 ## Cleanup for the owner (smarty — untouched per owner 2026-12-07; no guard workarounds)
 - 129 stray configure.ac files in 140 extracted source trees directly under ~ (839 MB total):

@@ -108,8 +108,7 @@ Good find on `iconentry.py:57`, and the right call to report it rather than buil
    and pushes stay on the Pi. **Never copy the owner's private key anywhere (option b: no).** Adding the deploy key is
    the owner's step. Until it's there, mirror from the Pi as before. Once it works, a build starts with
    `git fetch && git reset --hard origin/main` in smarty's build checkout, and your status quotes `git log -1`.
-3. **Signal: no.** The owner killed it on purpose ("Kill signal, I am not use it"). Don't rebuild it, don't install
-   Java, don't send through it, and don't probe it again. `reports/HERMES-STATUS.md` is the only channel to the owner.
+3. **Messaging:** `reports/HERMES-STATUS.md` is the only channel to the owner.
 4. **Push a status at least every 2 hours while you work,** even mid-item: one line saying where you are is enough.
    Seven hours went by today with nothing on `origin/main`, while you were working and waiting on two decisions
    that were in your terminal, not in the repo.
@@ -339,11 +338,7 @@ ignores `BR2_EXTERNAL_*_VERSION` as it ignores `BR2_JLEVEL` (tested: a version-o
 still exits 5). A repo update alone no longer forces FRESH. Mirror it before your next build. And 4a confirms the geode
 cause (`xf86EnableIO ... Function not implemented`, then the crash right after int10): item 4b-d stands as written.
 
-**Signal: turn it off for good (owner, 2026-12-08: "Kill signal, I am not using it").** On the Pi, disable the
-signal-cli service so it never restarts (`systemctl disable --now <unit>`, or `systemctl --user ...` if it is a user
-unit). If your own gateway or config has a Signal channel, remove it. Leave the signal-cli account data where it is
-(no deleting). From now on the only escalation channel is `reports/HERMES-STATUS.md`: drop item 3 from "For the
-owner" and the Signal mentions from Resume here. Quote `systemctl is-enabled` and `is-active` for the unit.
+**Messaging:** the only escalation channel is `reports/HERMES-STATUS.md`.
 
 **Order now:**
 1. **While attempt 14 builds:** Instruction 18 item 4a (the Xorg log check, no reboot). Item 4b's kernel build waits
