@@ -219,6 +219,83 @@ Results (full transcript in session log):
   XGetImage over ssh) or card-side xwd; M2b can use the tree's xwd.
 
 i38_measure's full XTEST click path gets exercised in 4b (stock Sugar running).
+
+### 4b. Stock Sugar attempts — stock113 DONE ~21:35 UTC: HOME VIEW REACHED, all artifacts recorded
+
+Single-stack procedure executed as documented (report §3): killed xweetx-session
+first (pid 1418), then the sugar chain (1430/1433/1440), residue 0 → started
+`XO_SUGAR_TREE=stock113 xo-sugar-chroot start` (tool took the lock as apps,
+240 min; created olpc user/home handling; stack came up complete: sugar-session
+2139 + metacity 2151 + gconfd-2 2154 + datastore-service 2161, later
+mission-control-5 2469 + gnome-keyring-daemon 2471). Xorg log clean.
+
+**First-run wizard (as predicted — factory-empty profile):** start ~75 s to first
+paint; wizard = **Name step** (field ~(620,432), caret-focused; **Next ~(1143,858)**
+disabled until non-empty) → **color step** ("Click to change color:" + yellow
+figure ~(600,430); Back ~(60,858); **Done ~(1140,858)**) → **home view reached**.
+Typed nick "xo39" via XTEST keys (type.py: XKeysymToKeycode + FakeKeyEvent —
+works; note: piped py2 scripts must be pure ASCII or carry a coding line —
+em-dash in my header comments broke the first pipe, fixed).
+
+**Keyring storm (behavioral finding):** after Done, gnome-keyring-daemon began
+repeatedly prompting "New Keyring Password … create a new keyring called
+'Default'". Cancel-click, Esc, and killing the prompt process did NOT stick —
+a fresh gnome-keyring-prompt spawns each time (daemon re-requests). It only
+covers the canvas CENTER (dialog window 448x241 @ (380,348)) — **ring icons,
+toolbars and the top bar stay clickable**, so it does not block measurements.
+Left in place for the run. (M2a checklist: owner may set any password once to
+stop it, or ignore.)
+
+**Home view (t6/t13):** dark top bar (search pill left ~(50-225,30); circle-dot
+button ~(1062,27); hamburger ~(1120,27)); ~26 gray line-art icons in a RING on
+off-white canvas. **Paint icon renders ORANGE after use** (used-activity
+highlight). Ring positions (1200x900, stock-883 geometry — DIFFERENT from the
+modern campaign ring):
+- **Calculate ≈ (750,735)** — CLICK-VERIFIED: launched `calculate.Calculate -s
+  -b org.laptop.Calculate` (pid 2983), window `bun=org.laptop.Calculate name=
+  "Calculate Activity"` viewable 1200x900.
+- **Paint ≈ (350,290)** — CLICK-VERIFIED: launched `OficinaActivity.OficinaActivity
+  -b org.laptop.Oficina` (pid 2820), window `bun=org.laptop.Oficina name=
+  "Paint Activity"` viewable.
+- Decoys distinguished by full-res region-crop vision: **Abacus ≈ (915,355)**
+  (beads glyph — earlier passes mislabeled it "Calculate"), 3×3 grid ≈ (930,500)
+  (likely Memorize), turtle ≈ (870,290), snake ≈ (820,235), edit-doc ≈ (935,430),
+  globe ≈ (820,695), waveform ≈ (680,760), clock ≈ (610,160).
+
+**Stop-button flow (stock-883-specific!):** Stop = white octagon top-right of
+the dark activity toolbar (y 0-55) at **(1118,30) for BOTH Calculate and Paint**
+(modern campaign: Calc 1120,30 / Paint 1155,30 — different geometry). BUT stock
+883 stop ≠ instant close: **Stop → Journal "Name this entry" view** (header bar
+y~60-110: notebook icon, title prefilled "Paint Activity"/"Calculate Activity",
+**checkmark/save button ~(1120,85)**) → checkmark → activity process exits,
+frame/ring returns (verified: pids 2820/2983 gone, frame window viewable again,
+t13/t15 ring restored ~67 KB). The M2a runner MUST handle this extra step (and
+the save-to-journal side effect: two journal entries now exist in the rehearsal
+tree's datastore — harmless, on USB).
+
+**Frame-hides-during-activity:** with an activity running, the ring is not
+drawn (t10 "empty canvas" was the normal transition, not a crash) — captures
+must target the activity state, and waitgone semantics apply to the activity
+window, not the frame.
+
+**Log noise (all benign, consistent with the architect's note):** "Cannot
+unfreeze the DCON" appears in the STOCK tree's own shell.log too (expected on
+6.13+ regardless of userland); telepathy `GetStatus` UnknownMethod warnings
+(mission-control version mismatch); `No gtk.AccelGroup` warnings; ohm
+ServiceUnknown absent here (stock stack doesn't call ohm).
+
+**i38 tool compatibility proven end-to-end on stock userland:** the scan
+pattern (`_SUGAR_BUNDLE_ID` via xwdump) found both activity windows exactly as
+on modern; waitgone/measure plumbing unchanged. stock113 has NO xwd binary →
+M2a screenshots must use card-side xwd (as done here: `DISPLAY=:0 xwd -root
+-silent` on the card, piped to the Pi) or a ctypes capture fallback.
+
+Artifacts: /tmp/m2-stock113-t{1..15}.xwd on the card + /tmp/m2-stock113-t*.png
+on the Pi (t6 home view, t11 Paint, t13 ring+orange-Paint, t14 Calculate,
+t15 ring restored); wizard clicks via artifacts/m2-stock/{click,type}.py.
+
+**stock1311 attempt: next** (its wizard may differ — python2 jarabe 0.10x-era
+first-run flow; rule 7 applies if it won't reach home view in two attempts).
 Numbers from this section are ALWAYS labeled "stock userland on our kernel" — never
 "stock baseline".
 
