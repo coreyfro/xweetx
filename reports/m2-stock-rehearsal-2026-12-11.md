@@ -90,7 +90,7 @@ Measurement-relevant stock bundle ids (from official metadata; confirm against t
 contents in item 3): **883: Calculate-37, Paint-37**, Terminal-35, Log-26 ·
 **32023o0: Calculate-45.1, Paint-69**, Terminal-46.2, Log-40.1.
 
-## 3. Unpack + transfer to the card's USB drive [IN PROGRESS]
+## 3. Unpack + transfer to the card's USB drive [DONE ~20:05 UTC]
 
 Transfer: tar-over-ssh pipe (scp died — see Log; card sshd likely lacks the SFTP
 subsystem). Both lzma → /mnt/xosugar-drive/m2-stock/ (drive: 28.2G, 18.1G free;
@@ -179,6 +179,15 @@ Then attempt each stock Sugar session against our X (:0): if home view is reache
 screenshot (xwd, piped), record stock bundle ids for Calculate/Paint, icon positions
 in the ring, Stop button position. If a stock Sugar won't start after two attempts
 (rule 7), write up why and move on — the tools check still counts.
+**Rehearsal finding (~20:25 UTC): both stock trees ship a FACTORY-EMPTY home/ (no
+olpc dir; mtime Nov 2 2007).** xo-sugar-chroot start creates the user/home, so each
+stock sugar will likely present its OWN first-run wizard before any frame — same
+family as the resting stack's wizard (see the Instruction-38 report correction).
+Handling: attempt wizard completion via XTEST clicks with a screenshot per step;
+if blocked (e.g. nickname keyboard input) after two attempts, write it up per rule 7
+(the tools check still counts). The frame-vs-wizard pre-check (b59c55f) applies to
+the stock attempt itself: capture first, verify what's on screen before recording
+positions.
 Numbers from this section are ALWAYS labeled "stock userland on our kernel" — never
 "stock baseline".
 
@@ -199,7 +208,7 @@ same SSH procedure, run, put the card back).
 ## Done-when checklist (copied from the instruction)
 
 - [x] both images fetched + checksum-verified, URLs+sums recorded here [45m] — DONE ~19:15 UTC: MD5s OK (§1), xz -t clean, metadata txt fetched; trees on Pi in ~/Build/Apps/artifacts/m2-stock/, scp to card running (proc_8078bae7488e)
-- [ ] both root trees unpacked + on the card's USB drive (stock113, stock1311) [60m]
+- [x] both root trees unpacked + on the card's USB drive (stock113, stock1311) [60m] — DONE ~20:05 UTC: stock113 = 983.2M (inner versions/pristine/883; Fedora-14 era, no os-release), stock1311 = 1.3G (inner versions/run/23; PRETTY_NAME "Fedora 18 (Spherical Cow)"); both loaded via xo-sugar-chroot + mounted with binds (proc/sys/dev/dev-pts/run-dbus/tmp-X11); lock free; drive 15.0G free; Pi staging kept in artifacts/m2-stock/{x883,x1311} (sudo rm when no longer needed)
 - [ ] tools run with each stock tree's Python/libX11 in the chroot on .152, output quoted [45m]
 - [ ] each stock Sugar started in the chroot to home view, or two attempts written up; stock bundle ids + icon/Stop positions recorded [90m]
 - [ ] tools/m2_stock_run.sh committed + dry-run against the chroot [60m]
@@ -230,3 +239,12 @@ same SSH procedure, run, put the card back).
   rule, tool dependency list (libXtst + xwd for i38_measure; xwd-free capture noted
   for item 4). Card-side md5sum is CPU-bound (60 s timeout hit at ~950 MB — expect
   minutes; avoid competing hashes during transfer). Transfer ~90% at 19:25.
+- 20:05 UTC — item 2 DONE (=LOAD-DONE=): stock113 983.2M + stock1311 1.3G ("Fedora
+  18 (Spherical Cow)") loaded + mounted; three failures root-caused en route (dropbear
+  no-SFTP; inert BusyBox xz stubs; mknod EPERM unprivileged) → sudo root-extract on
+  the Pi (architect-approved, b59c55f). Display "anomaly" CORRECTED same window:
+  resting screen = old-stack Sugar first-run wizard (empty gconf profile — normal),
+  1200x900 native, DCON log line benign on 6.13+, pair failure re-root-caused
+  (wizard overlay, not coords); power-cycle request withdrawn; full corrections in
+  the Instruction-38 report + STATUS. Stock trees have factory-empty home/ → stock
+  sugars will likely show their own first-run wizards in item 3b (§4 updated).
