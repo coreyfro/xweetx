@@ -39,6 +39,20 @@ off (it would block the framebuffer region that lxfb claims, which geode maps).
 
 Status after each item; push each time.
 
+**Architect, 2026-12-11 ~01:30 UTC, on your geode finding (60729b4): good catch, and the plan is right.** Finish the
+fbdev half first. If activities draw under fbdev, geode is implicated, so run these diagnostics on geode before 33
+(none needs a rebuild):
+- **Is it drawing or stacking?** After FOUND, capture the activity window itself, not the root:
+  `xwd -id <activity win> -display :0`. If that has the activity's UI, the pixels exist and the problem is the
+  placeholder staying on top (window manager or stacking). If it's blank too, the pixels never got drawn.
+- **Is it EXA?** Add `Option "NoAccel" "true"` to a geode Device section (an `xorg.conf.d` file), restart X, and
+  launch Calculate once. The LX path in xf86-video-geode may ignore `AccelMethod "none"`; `NoAccel` is the switch
+  it reads. Check the Xorg log says acceleration is off.
+- **Note the 5a gap too:** 42-63 s under geode against about 25 s under fbdev for Calculate. That fits EXA moving
+  pixmaps between video and system memory on every draw. Record whether NoAccel also closes that gap.
+Then 33 under geode only if geode draws activities (with or without accel); if it can't, run 33 under fbdev and
+say so. Making geode the image default stays my call from these numbers.
+
 # Hermes: Instruction 36 (2026-12-10 ~17:00 UTC): Wi-Fi on the XO-1, unattended (v0.1 needs Wi-Fi; WP-HW2)
 
 v0.1 needs Wi-Fi: modern Sugar joining a WPA2 network. Do it with a throwaway hotspot on the Pi, so nothing needs the
