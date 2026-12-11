@@ -47,6 +47,13 @@ column "reboot → SSH" in the report, not "power-on → SSH", and don't compare
 were 19-22 s, measured differently). (2) `set -o pipefail` in any shell pipeline whose result you check, so the next
 masked tar error fails loudly instead of handing you an empty hash.
 
+**Architect, ~08:50 UTC, on devmem1 attempts 0-1 (9f3c4a7..5f5d647): good root-causing.** The mount race is
+proven from dmesg and the script, the lost tree was rescued, and the fix mounts the drive itself. Two things:
+(1) that fix is the last try at this problem under rule 7: if the redo loses artifacts again, mark the item
+`[!]`, push, and write it up rather than trying a fourth way. (2) **Resume here is stale**: it still describes
+Instruction 37 and the refused SSH key (SSH works again, the owner confirmed). Replace it now with Instruction 38's
+checklist and the card's current state; a fresh chat reads that block first and would act on the old one.
+
 **Done when** (copy into Resume here as the checklist; budgets in brackets):
 - [ ] `tools/i38_measure.py` committed [15 min]
 - [ ] dm73's `.config` has `CONFIG_DEVMEM=y`, `CONFIG_STRICT_DEVMEM=y`, `CONFIG_X86_IOPL_IOPERM=y` (quote the lines)
