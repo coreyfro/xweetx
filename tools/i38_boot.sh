@@ -2,19 +2,32 @@
 # i38_boot.sh LABEL — Instruction 38 per-boot lean measurement, runs ON THE CARD.
 #
 # Sequence (architect directive 2026-12-11, Instruction 38 items 2-3):
-#   kernel//dev/mem/GEODE checks -> S90 keeper stop + single-Sugar-stack confirm
-#   (/proc scan; strays killed and recorded) -> XO_SUGAR_TREE=modern start with a
-#   window-tree start->home proxy (1 Hz polls, no GetImage) -> single confirm shot
-#   -> 10 untouched minutes -> meminfo/RSS/vmstat/zram/swaps/dmesg captures
-#   -> Calculate then Paint, lean (tools/i38_measure.py), stop by toolbar button
-#   (Calculate 1120,30; Paint 1155,30), F3 home between.
+#   WAIT FOR THE USB DRIVE MOUNT -> kernel//dev/mem/GEODE checks -> S90 keeper
+#   stop + single-Sugar-stack confirm (/proc scan; strays killed and recorded)
+#   -> XO_SUGAR_TREE=modern start with a window-tree start->home proxy (1 Hz
+#   polls, no GetImage) -> single confirm shot -> 10 untouched minutes ->
+#   meminfo/RSS/vmstat/zram/swaps/dmesg captures -> Calculate then Paint, lean
+#   (tools/i38_measure.py), stop by toolbar button (Calculate 1120,30; Paint
+#   1155,30), F3 home between -> bench last (end of cycle, home-idle).
 #
 # All logs/artifacts land in /mnt/xosugar-drive/i38/LABEL/ (USB drive, never /tmp).
-# Usage: nohup sh /root/i38_boot.sh LABEL </dev/null >/dev/null 2>&1 &
+# Usage: nohup sh /root/i38_boot.sh LABEL </dev/null >>/root/i38_boot-LABEL.nohup.log 2>&1 &
 set -u
 L=${1:?usage: i38_boot.sh LABEL}
 DM=/mnt/xosugar-drive
 D=$DM/i38/$L
+
+# THE DRIVE MUST BE MOUNTED FIRST. On the 2026-12-11 07:25 boot the script
+# started ~30 s after boot but the drive only mounted at +37 s (dmesg), so
+# mkdir/exec-log landed on the rootfs and the mount later covered the whole
+# artifact tree. Wait for the mount (up to 240 s); fail loudly if it never comes.
+i=0
+until grep -q " $DM " /proc/mounts 2>/dev/null; do
+  mount -a 2>/dev/null || true
+  i=$((i+1))
+  if [ $i -gt 120 ]; then echo "FATAL: $DM never mounted (waited 240 s)" >&2; exit 1; fi
+  sleep 2
+done
 mkdir -p "$D" || { echo "FATAL: cannot mkdir $D" >&2; exit 1; }
 exec >>"$D/log" 2>&1
 
@@ -22,13 +35,13 @@ echo "== i38_boot $L start $(date -u '+%FT %T') UTC uptime=$(cut -d' ' -f1 /proc
 echo "== kernel: $(uname -r)"
 echo "== lock bootid: $(xo-lock bootid 2>/dev/null)"
 echo "== /dev/mem:"; ls -la /dev/mem 2>&1
+echo "== drive mount: $(grep " $DM " /proc/mounts | head -1)"
 XLOG=$(ls /var/log/Xorg.0.*log 2>/dev/null | head -1)
 echo "== Xorg log: $XLOG"
 if [ -n "$XLOG" ]; then
   echo "-- GEODE lines:"; grep -a -m2 "GEODE" "$XLOG" | head -2
   echo "-- EE count: $(grep -ac '\[EE\]' "$XLOG")"
 fi
-grep -q " $DM " /proc/mounts || { mount -a 2>/dev/null; grep -q " $DM " /proc/mounts || echo "WARN: drive not mounted"; }
 
 # ---- one Sugar stack only (38 item 2) ----
 stackscan() {
@@ -102,7 +115,13 @@ echo "== idle 600 s start $(date -u +%T)"
 sleep 600
 echo "== idle end $(date -u +%T)"
 
-# ---- captures (33 item 2, minus the bench per the 2026-12-11 directive) ----
+# ---- late geode re-check (Xorg log may not have existed at script start) ----
+if [ -n "$XLOG" ]; then
+  echo "-- late GEODE lines:"; grep -a -m2 "GEODE" "$XLOG" | head -2
+  echo "-- late EE count: $(grep -ac '\[EE\]' "$XLOG")"
+fi
+
+# ---- captures (33 item 2) ----
 cp /proc/meminfo "$D/meminfo.txt"
 cp /proc/vmstat "$D/vmstat.txt"
 grep -iE "pswpin|pswpout" /proc/vmstat > "$D/vmstat-swap.txt" 2>&1
