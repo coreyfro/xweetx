@@ -69,3 +69,20 @@ Written up as **Outcome 2 (2026-12-10)** in `reports/geode-iopl-2026-12-08.md`: 
 ### Next
 
 Step 2 A/B (geode vs fbdev on devmem): renew lock first, build console-channel helper + httpd transfer, verify /dev/mem, then Calculate+Paint ×3 per driver + start→home + RSS. Then step 3 (Instruction 33 boots), step 4 (restore + 36).
+
+---
+
+## 2026-12-11 session — lean control + geode redo (SUPERSEDES the "Next" above)
+
+Architect note **e7b25d4** executed. Full write-up: `reports/lean-control-geode-redo-2026-12-11.md`.
+
+- **`tools/xwdump.py` fixed** (commit 914478f): XWindowAttributes to Xlib i386 layout (sizeof 92), window ids as c_ulong, plus two return-value bugs (XGetWindowAttributes returns non-zero on SUCCESS — guard was inverted; XGetWindowProperty Status is 0 even on success on this Xorg — key off actual_type_return). Now dumps the full window tree with map_state/pid/bundle.
+- **Lean fbdev control** (no capture loop, no HTTP server): 5a = **29.5 s**, Calculate UI **draws** (visually confirmed). Loop-era ~50 s numbers demoted to load-era datapoints.
+- **Geode lean redo** (the note's branch): 5a = **29.3 s**, Calculate window **viewable above the launcher** at +30 s (probe), UI **draws** (visually confirmed). **Geode draws activities under lean** — the prior "geode never draws" finding was a capture-loop artifact. **No NoAccel check needed.**
+- **Conclusion: the capture loop was the problem** (it starved the 433 MHz Geode's render path; fbdev was less affected, which masked it). Clean 5a ≈ 25–30 s on both drivers (attempt-23 baseline 25.1 s).
+- **Card state restored** to pre-session default: fbdev X + modern chroot Sugar at home view (251/40). Geode switch is a documented conf-swap + `S40xorg restart`.
+- **Gotchas recorded**: busybox `pkill -f` no-ops (kill httpd by pid); `xo-sugar-chroot` defaults to the **classic** tree — always `XO_SUGAR_TREE=modern`; card runs a double Sugar stack (root `xweetx-session` keeper + chroot modern) — root stack stays unmapped, not the cause of anything here.
+
+### Next (revised)
+
+Instruction 33 (6.18 vs 7.3 boot A/B) should run **under geode** now that geode draws activities. Remember: 618 has no /dev/mem, so put `10-fbdev.conf` back before any reboot landing on 618.
