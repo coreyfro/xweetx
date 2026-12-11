@@ -147,8 +147,15 @@ dmesg > "$D/dmesg.txt" 2>&1
 echo "== captures done $(date -u +%T)"
 
 # ---- launches (38 item 3): Calculate then Paint; lean; stop-button + F3 between ----
+# Paint target bundle: the attempt-23 tree's Paint icon launches the activity
+# bundled as org.laptop.Oficina (window name "Paint Activity", sugar-activity3,
+# proven by full-tree dump 2026-12-11 09:22 UTC). Measuring against
+# org.laptop.Paint finds nothing -- that was boot 1 attempt 2's false timeout.
+# waitgone after each stop: a missed stop button gets recorded as a WARN
+# instead of silently poisoning the next measurement.
 XT="chroot /mnt/xosugar-modern env DISPLAY=:0 /usr/bin/python3 /root/xo-xtest.py"
 $XT key Escape >/dev/null 2>&1; sleep 2
+python /root/i38_waitgone.py org.laptop.Calculate 3 >/dev/null 2>&1 || echo "== WARN: Calculate windows present before launch"
 echo "== Calculate launch $(date -u +%T)"
 python /root/i38_measure.py org.laptop.Calculate 605 270 "$D/calc-t10.xwd" 150 1.0 > "$D/calc.txt" 2>&1
 CALCRC=$?; cat "$D/calc.txt"
@@ -158,18 +165,25 @@ if [ $CALCRC -ne 0 ]; then
   python /root/i38_measure.py org.laptop.Calculate 605 270 "$D/calc-t10-retry.xwd" 150 1.0 > "$D/calc-retry.txt" 2>&1
   CALCRC=$?; cat "$D/calc-retry.txt"
 fi
-sleep 2; $XT move 1120 30 >/dev/null 2>&1; sleep 0.5; $XT click 1 >/dev/null 2>&1; sleep 3; $XT key F3 >/dev/null 2>&1; sleep 5
+echo "== stop Calculate $(date -u +%T)"
+sleep 2; $XT move 1120 30 >/dev/null 2>&1; sleep 0.5; $XT click 1 >/dev/null 2>&1; sleep 3
+python /root/i38_waitgone.py org.laptop.Calculate 15 || echo "== WARN: Calculate window still present after stop click"
+$XT key F3 >/dev/null 2>&1; sleep 5
 $XT key Escape >/dev/null 2>&1; sleep 2
+python /root/i38_waitgone.py org.laptop.Oficina 3 >/dev/null 2>&1 || echo "== WARN: Paint/Oficina windows present before launch"
 echo "== Paint launch $(date -u +%T)"
-python /root/i38_measure.py org.laptop.Paint 437 565 "$D/paint-t10.xwd" 150 1.0 > "$D/paint.txt" 2>&1
+python /root/i38_measure.py org.laptop.Oficina 437 565 "$D/paint-t10.xwd" 150 1.0 > "$D/paint.txt" 2>&1
 PAINTCRC=$?; cat "$D/paint.txt"
 if [ $PAINTCRC -ne 0 ]; then
   echo "== paint failed (rc=$PAINTCRC): F3 + Escape, one retry"
   $XT key F3 >/dev/null 2>&1; sleep 5; $XT key Escape >/dev/null 2>&1; sleep 2
-  python /root/i38_measure.py org.laptop.Paint 437 565 "$D/paint-t10-retry.xwd" 150 1.0 > "$D/paint-retry.txt" 2>&1
+  python /root/i38_measure.py org.laptop.Oficina 437 565 "$D/paint-t10-retry.xwd" 150 1.0 > "$D/paint-retry.txt" 2>&1
   PAINTCRC=$?; cat "$D/paint-retry.txt"
 fi
-sleep 2; $XT move 1155 30 >/dev/null 2>&1; sleep 0.5; $XT click 1 >/dev/null 2>&1; sleep 3; $XT key F3 >/dev/null 2>&1; sleep 5
+echo "== stop Paint $(date -u +%T)"
+sleep 2; $XT move 1155 30 >/dev/null 2>&1; sleep 0.5; $XT click 1 >/dev/null 2>&1; sleep 3
+python /root/i38_waitgone.py org.laptop.Oficina 15 || echo "== WARN: Paint/Oficina window still present after stop click"
+$XT key F3 >/dev/null 2>&1; sleep 5
 xwd -root -display :0 -silent -out "$D/final.xwd" 2>/dev/null
 echo "== calc rc=$CALCRC paint rc=$PAINTCRC"
 
