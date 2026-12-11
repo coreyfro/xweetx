@@ -296,6 +296,35 @@ t15 ring restored); wizard clicks via artifacts/m2-stock/{click,type}.py.
 
 **stock1311 attempt: next** (its wizard may differ — python2 jarabe 0.10x-era
 first-run flow; rule 7 applies if it won't reach home view in two attempts).
+
+### 4c. stock1311 (13.2.11) — wizard walked via XTEST, ~21:55 UTC
+
+Started after `XO_SUGAR_TREE=stock113 xo-sugar-chroot stop` (clean) +
+`XO_SUGAR_TREE=stock1311 xo-sugar-chroot start` (lock retaken as apps, 240 min).
+Stack: `python2 -m jarabe.main` (3379) + dbus + **dconf-service** (this
+generation ships dconf — unlike the modern tree that needs the
+GSETTINGS_BACKEND=keyfile workaround) + at-spi; NO metacity in the initial
+process list (jarabe.main manages its own compositing path — to confirm).
+First paint ~80 s (slower than 883's ~75 s cold). shell.log: only benign
+GTK theme-parse warnings (gtk-widgets.css pseudo-classes), no errors.
+
+**Wizard (differs from 883 — 4 steps, Next-style nav):**
+1. **Name** — field ~(600,437) caret-focused; typed "xo39" via type.py ✓;
+   **Next ~(1143,857)**.
+2. **Color** — figure ~(600,430); Back ~(60,857); **Next ~(1143,857)**
+   (NEXT, not Done — unlike 883's Done here).
+3. **Gender** — "Select gender:" ~(600,381); female glyph ~(525,435)
+   (rendered larger/default), neutral dot ~(600,435), male ~(675,435);
+   Back ~(60,857) + Next ~(1142,857); advanced without clicking a glyph.
+4. **Grade (final)** — "Select grade:" ~(600,381); 11 stick figures
+   Preschool(148,430) → Adult(1050,430), 4th Grade pre-enlarged ~(600,425);
+   Back ~(60,857) + **Done ~(1145,857)**. **Done is DISABLED until a grade is
+   picked**: first Done click was a no-op (t7 stats == t6); clicked 4th Grade
+   (600,425) → Done → wizard completed (t8 = blank transition, same signature
+   as 883's post-Done frame-rebuild).
+
+Artifacts: /tmp/m2-stock1311-t{1..8}.xwd (card) + .png (Pi). Home-view capture
+and ring/bundle/stop data: next (t9+).
 Numbers from this section are ALWAYS labeled "stock userland on our kernel" — never
 "stock baseline".
 
