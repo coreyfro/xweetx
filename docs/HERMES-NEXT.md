@@ -62,6 +62,16 @@ measurements and bench, same boot:** start the card-OS keeper again (as the card
 sugar-session and metacity are up, then launch Calculate twice, lean, and record 5a/5b plus MemAvailable and swap
 used. Stop the keeper again before you reboot. [20 min]
 
+**Architect, ~10:55 UTC, on devmem boots 1-2 (68f27a4, 8ee800b): clean runs, thank you. One correction to how the
+numbers are read, no rerun needed.** `i38_boot.sh` calls `i38_measure.py` with poll 1.0 s, so every 5a and 5b is a
+whole number of polls (sleep 1.0 s plus a few ms of tree walk): Calculate's 13.043 / 13.053 / 13.046 means "found on
+the 13th poll", i.e. somewhere between about 12.04 and 13.05 s. The "±10 ms" in the report is the poll period, not
+the launch. In the report: (1) say 5a and 5b have 1 s resolution, and give them as "≤ 13.0 s (1 s polls)" or to one
+decimal; (2) keep poll 1.0 for every remaining run (dm73, fbdev, the double-stack control) so the kernels stay
+comparable; don't change it mid-campaign; (3) note that Calculate and Paint both land on the 13th poll, which
+suggests 5a times the Sugar toolkit creating the activity window, shared by every activity, before the activity's own
+code runs. "Drawn" is bracketed by 5b and the t+10 shot; say that rather than calling 5b "first UI frame".
+
 **Done when** (copy into Resume here as the checklist; budgets in brackets):
 - [ ] `tools/i38_measure.py` committed [15 min]
 - [ ] dm73's `.config` has `CONFIG_DEVMEM=y`, `CONFIG_STRICT_DEVMEM=y`, `CONFIG_X86_IOPL_IOPERM=y` (quote the lines)
