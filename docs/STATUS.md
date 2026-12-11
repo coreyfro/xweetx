@@ -5,9 +5,8 @@
 ## When you're back
 * **Getting Hermes going:** `docs/HERMES-START.md` has setup commands, the build command and a ready-to-paste briefing.
 
-* **The XO-1 (.152) is down and needs a power cycle (2026-12-11, 11:08 UTC):** it didn't come back from a reboot
-  between 7.3 boots; no network, no serial console. Hold the power button until it turns off, then press it again.
-  It should boot the 6.18 trial kernel, which has what geode needs, so the screen will work. Hermes resumes by itself.
+* **The XO-1 (.152) hung on a reboot at 11:08 UTC (2026-12-11);** the owner power-cycled it at ~15:25. If it
+  happens again, it's a finding for the v0.1 image (Hermes writes it up).
 * **Hermes's engine (owner, 2026-12-11 ~07:30 UTC):** llama.cpp now runs with `--presence-penalty 1.0` against the
   repetition loops. Watch for its known side effect: slightly mangled repeats of names, paths or commands (one
   "Devmon" for "devmem" seen in a summary the same morning).
