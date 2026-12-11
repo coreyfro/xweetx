@@ -5,6 +5,10 @@
 ## When you're back
 * **Getting Hermes going:** `docs/HERMES-START.md` has setup commands, the build command and a ready-to-paste briefing.
 
+* **Hermes's engine (owner, 2026-12-11 ~07:30 UTC):** llama.cpp now runs with `--presence-penalty 1.0` against the
+  repetition loops. Watch for its known side effect: slightly mangled repeats of names, paths or commands (one
+  "Devmon" for "devmem" seen in a summary the same morning).
+
 ## Needs you (none blocking)
 * **Workshop network (2026-12-11, ~23:35 UTC Dec 10):** the Pi's wired link went dead (eth0 no carrier) and the Pi
   fell back to Wi-Fi; smarty isn't reachable from the Pi. Please check the Pi's Ethernet cable/switch. (SSH to the XO
