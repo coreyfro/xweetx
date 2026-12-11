@@ -6,6 +6,8 @@ Instruction: 38
 #   2. 36 (Wi-Fi), after 38. Re-check its step 0: the Pi's uplink is wlan0 now.
 # Never wait on the owner for anything you can do or decide from the rules; if something truly needs them, write it
 # under "For the owner" in one line and carry on with the next item.
+# Don't ask permission to start the next step or the next instruction: just push and start it (HERMES-START
+# section 5, "KEEP GOING"). Check the card once before each timed run, not repeatedly.
 
 # Hermes: Instruction 38 (2026-12-11 ~02:50 UTC): Linux 6.18 vs 7.3 under geode, measured lean (Instruction 33's method)
 
