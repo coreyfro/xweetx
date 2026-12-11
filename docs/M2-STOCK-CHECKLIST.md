@@ -81,11 +81,25 @@ other work; stock OS runs only when the owner pulls the card.
 ---
 
 ## Known caveats carried into both runs
-- DCON anomaly (Instruction 38 report, "For the owner"): .152's panel shows a bogus
-  1200x900 fallback UI since ~16:45 UTC 2026-12-11; power cycle pending owner.
-  Does not block M2 (xwd/XTEST work through X), but on-screen icon coordinates must
-  be re-derived for the actual mode in effect — the runner takes coords as arguments,
-  never hardcodes.
-- Stock Sugar in the chroot rehearsal: [FILL: outcome — started OK / two attempts +
-  why not] — determines whether M2a/M2b home-view verification can be screenshot-
-  matched or must be owner-by-eye.
+
+- **Optional owner step (~30 s, anytime, unrelated to M2):** .152's resting Sugar
+  (old stack, python2.7) shows its FIRST-RUN WIZARD ("Click to change color" +
+  stick figure + Back/Done) because its gconf profile has no nick/color — that is
+  its NORMAL state until completed once. Completing it by eye makes the resting
+  state show the icon frame on every boot. Measurements never need it (the chroot
+  flow TERMs the resting sugar during runs). See the corrected anomaly analysis in
+  reports/kernel-73-vs-618-geode-2026-12-11.md ("ANOMALY — CORRECTED").
+- DCON anomaly note SUPERSEDED: there is no display anomaly — 1200x900 is the
+  panel's native mode and "Cannot unfreeze the DCON" is expected/benign on
+  kernels 6.13+ (upstream removed the OLPC DCON driver). The power-cycle request
+  was withdrawn 2026-12-11 ~20:30 UTC. Icon coordinates for on-screen runs are
+  the campaign standards (Calculate 605,270 / Paint 437,565 / Stop 1120,30 /
+  1155,30) — verified correct for the native 1200x900 frame; the runner still
+  takes coords as arguments, never hardcodes, and every on-screen run starts
+  with a capture + frame-vs-wizard pre-check (architect note b59c55f).
+- Stock Sugar in the chroot rehearsal: [FILL: outcome — started OK / wizard
+  encountered / two attempts + why not] — determines whether M2a/M2b home-view
+  verification can be screenshot-matched or must be owner-by-eye. NOTE: both
+  stock trees ship a factory-empty home/ until the rehearsal merged the
+  tarball's home/olpc (Activities + Library) into them — a stock sugar started
+  on a truly pristine home will present its OWN first-run experience.
