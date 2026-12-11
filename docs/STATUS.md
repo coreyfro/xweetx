@@ -6,10 +6,9 @@
 * **Getting Hermes going:** `docs/HERMES-START.md` has setup commands, the build command and a ready-to-paste briefing.
 
 ## Needs you (none blocking)
-* **Workshop network (2026-12-11, ~23:35 UTC Dec 10):** the Pi's wired link went dead (eth0 no carrier), the Pi fell
-  back to Wi-Fi, and the XO now answers at 192.168.3.152, where its SSH refuses the agent's key. Hermes carries on
-  through the XO's serial console. Please check the Pi's Ethernet cable/switch, then look at why the key is refused
-  (an agent may not change SSH keys or auth on the XO). Keep the serial cable plugged in meanwhile.
+* **Workshop network (2026-12-11, ~23:35 UTC Dec 10):** the Pi's wired link went dead (eth0 no carrier) and the Pi
+  fell back to Wi-Fi; smarty isn't reachable from the Pi. Please check the Pi's Ethernet cable/switch. (SSH to the XO
+  at 192.168.3.152 works again: the owner confirmed `uname -r` over key auth on 2026-12-11.)
 0. **Side quest, whenever:** send the Pegasus fix upstream. `upstream/0001-...patch` is ready; `upstream/README.md`
    has the recipients and the steps. Only you can add the Signed-off-by.
 1. Robot program, whenever: which Raspberry Pi OS release and CoderBot version? (Decided: **one robot and one XO per kid**.)
