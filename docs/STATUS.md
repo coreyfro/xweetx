@@ -36,7 +36,11 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 - **Geode works on the XO-1 (2026-12-10, ~21:30 UTC).** On the `devmem` trial kernel (6.18.66 with iopl and
   `/dev/mem`), the geode X driver comes all the way up: 1200x900, the DCON detected, EXA acceleration with its
   offscreen memory, Xorg at 8.6 MB. Modern Sugar (attempt 23) draws its home view under it with correct colours and
-  no artifacts. Both trial kernels (6.18 `devmem`, 7.3 `dm73`) are on the card. **Solved (2026-12-11, ~02:30 UTC):** the activities that "never drew" were
+  no artifacts. Both trial kernels (6.18 `devmem`, 7.3 `dm73`) are on the card. **First 6.18 numbers under geode (2026-12-11, ~09:30 UTC, one boot, not yet official):**
+  start to home view 31.0 s; Calculate opens in 13.0 s and has drawn by 18.7 s (it was 25-30 s before today);
+  Paint 13.1 / 19.5 s; 158 MB available, no swap in use. The likely reason for the faster launch: this time only one
+  Sugar was running (until now the card also ran its own second Sugar alongside). Hermes measures that directly on
+  the third 6.18 boot. **Solved (2026-12-11, ~02:30 UTC):** the activities that "never drew" were
   a measuring problem. Taking a screenshot every 2 s starved the 433 MHz CPU. Without that loop, Calculate opens in
   29.3 s under geode and 29.5 s under fbdev (one run each; it was 25.1 s on the release kernel), and draws fully under
   both. Next (Instruction 38): 6.18 against 7.3 under geode, three boots each, with launch times; that is the v0.1
