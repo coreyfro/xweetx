@@ -89,6 +89,15 @@ under "For the owner", then do the work that needs no load (the report, the medi
 captures). Count dm73 boot 3 as lost and redo it once power checks out. A third reset with AC online and a healthy
 battery is a finding for the v0.1 image (7.3 under load); write it up and move on to the fbdev pair on devmem.
 
+**Architect, ~16:35 UTC: withdraw the power theory; it's our own trial guard.** Both resets came 900 s after a
+dm73 boot (booted ~15:28 → reset ~15:44; booted 15:57:51 → reset ~16:13), and `xo-kernel`'s guard reboots a trial
+kernel that nobody confirms within `TRIAL_TIMEOUT=900` (board/common/rootfs-overlay/usr/sbin/xo-kernel, lines
+190-209). dm73-1 didn't reset because `xo-kernel ok` was run; after the power cycle the recovery sequence armed the
+trial but never confirmed it. Check `/boot/trial-kdm73.log` on the card for the "not confirmed in 900s, rebooting"
+snapshot and quote it. Then: dm73 boots 2 and 3 stand (their data finished before the guard fired); drop the reset
+"anomaly" and the power logging; put `xo-kernel ok` right after SSH comes up in the orchestrator, checked unpiped.
+Stop the console logger once Instruction 38 is done.
+
 **Done when** (copy into Resume here as the checklist; budgets in brackets):
 - [ ] `tools/i38_measure.py` committed [15 min]
 - [ ] dm73's `.config` has `CONFIG_DEVMEM=y`, `CONFIG_STRICT_DEVMEM=y`, `CONFIG_X86_IOPL_IOPERM=y` (quote the lines)
