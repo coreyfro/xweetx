@@ -38,6 +38,15 @@ while ! grep -q " $DM " /proc/mounts 2>/dev/null; do
   sleep 2
 done
 grep -q " $DM " /proc/mounts || { echo "FATAL: $DM not mounted after mount attempts" >&2; exit 1; }
+# Archive any STALE artifact dir from a previous run BEFORE starting: a leftover
+# DONE marker would make the orchestrator's poll see a false completion, and
+# appended files (log, xo-sugar-start.log) would mix two boots together. (Boot 1
+# redo found attempt 2's stale files this way; the 900 s first-poll delay masked
+# the stale DONE, but an early-crash script would have been falsely "done".)
+if [ -d "$D" ]; then
+  mkdir -p "$DM/i38/archive" && mv "$D" "$DM/i38/archive/$L-$(date -u +%Y%m%d%H%M%S)" \
+    && echo "== archived stale $D -> $DM/i38/archive/"
+fi
 mkdir -p "$D" || { echo "FATAL: cannot mkdir $D" >&2; exit 1; }
 exec >>"$D/log" 2>&1
 
