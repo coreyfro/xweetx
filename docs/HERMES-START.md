@@ -179,6 +179,10 @@ RULES THAT BITE
 - Never write an XO's internal storage (NAND/eMMC); no firmware, flash or security commands. Never ask for, type or
   record a password. Writing or erasing an SD card or USB drive needs the owner's confirmation of the device; raw dd
   is the owner's.
+- Signal is dead (owner, Instruction 19): never start, restart, probe, rebuild or message through it, not even to
+  escalate. The only channel to the owner and the architect is your status file ("For the owner"), pushed.
+- No new cron jobs, timers or daemons unless an instruction asks for one; a watcher for the current task is fine, and
+  you stop it when the task ends. Jobs on the Pi that aren't this project's are the owner's: don't change them.
 - Rule 8, the identity check before every writing command on .152:
   test "$(uname -m)" = i586 && test -x /usr/sbin/xo-kernel && ip -4 -o addr | grep -q ' 192\.168\.3\.152/' && ...
 - The XO lock stays as a guard: xo-lock take systems "<why>" --ttl <min>; release it when done. `xo-lock show`
