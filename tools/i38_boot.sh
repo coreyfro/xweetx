@@ -42,7 +42,7 @@ stackscan() {
 }
 echo "== stack BEFORE:"; stackscan | tee "$D/stack-before.txt"
 # keeper FIRST: its stop TERMs every olpc process, so it must precede any chroot Sugar start
-if [ -f /var/run/xweetx-session.pid ] || pgrep -f xweetx-session >/dev/null 2>&1; then
+if [ -f /var/run/xweetx-session.pid ] || ps 2>/dev/null | grep -q "[x]weetx-session"; then
   echo "== stopping S90 keeper (/etc/init.d/S90xweetx-session stop)"
   /etc/init.d/S90xweetx-session stop; sleep 3
 fi
@@ -62,7 +62,9 @@ echo "== stack AFTER stops:"; stackscan | tee "$D/stack-after.txt"
 
 # ---- start modern Sugar; time start -> home view (tree proxy, 1 Hz, no GetImage) ----
 echo "== t_start $(date +%s.%N)"; date +%s.%N > "$D/t_start"
-XO_SUGAR_TREE=modern /usr/sbin/xo-sugar-chroot start
+# start in a backgrounded subshell: whether xo-sugar-chroot start returns promptly
+# or blocks holding the session, the measurement sequence must proceed to polling
+( XO_SUGAR_TREE=modern /usr/sbin/xo-sugar-chroot start >>"$D/xo-sugar-start.log" 2>&1 & )
 JPID=""
 i=0
 while [ $i -lt 15 ]; do
@@ -140,6 +142,14 @@ if [ $PAINTCRC -ne 0 ]; then
 fi
 sleep 2; $XT move 1155 30 >/dev/null 2>&1; sleep 0.5; $XT click 1 >/dev/null 2>&1; sleep 3; $XT key F3 >/dev/null 2>&1; sleep 5
 xwd -root -display :0 -silent -out "$D/final.xwd" 2>/dev/null
-echo "== calc rc=$CALCRC paint rc=$PAINTCRC end $(date -u '+%FT %T') UTC"
-echo "== i38_boot $L DONE"
+echo "== calc rc=$CALCRC paint rc=$PAINTCRC"
+
+# ---- bench (SPEC 12 targets, SUGAR_IDLE=1) — END of cycle, AFTER the timed launches:
+# the 2026-12-11 directive sequences capture -> Calculate -> Paint with nothing
+# between, so the bench runs last, in home-idle state; same position on every boot. ----
+echo "== bench start $(date -u +%T)"
+SUGAR_IDLE=1 sh /root/xo-bench.sh > "$D/bench.txt" 2>&1
+echo "== bench end $(date -u +%T) rc=$?"
+
+echo "== i38_boot $L DONE $(date -u '+%FT %T') UTC"
 touch "$D/DONE"
