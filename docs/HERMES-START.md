@@ -160,6 +160,10 @@ HOW TO WORK AN INSTRUCTION (2026-12-11; replaces "wait for permission" habits)
 4. PROGRESS TEST. Every turn must leave a mark: a file written, a commit, a change of card state, or a new measured
    number. A turn that only reads or checks is allowed once per item. Two read-only turns in a row means you are
    stuck: do the item's next action, or mark it `- [!] stuck: <why>`, push, and go to step 2.
+   LATE NOTIFICATIONS: a "background process finished / matched" notice about a job you already handled is not
+   a turn's work. Answer it in one line ("stale, <job> was handled at <time>") and, in the same turn, do the next
+   action from step 2. Never end a turn on a stale notice. Start background jobs without completion or watch-pattern
+   notifications; check them yourself with process poll/log.
 5. TIME BUDGET. Each item has the budget the instruction gives (default 45 minutes). At 2x the budget: write what
    happened in your status, push, and either make one different attempt (rule 7 allows two in all) or mark it
    `- [!]` and go to step 2.
