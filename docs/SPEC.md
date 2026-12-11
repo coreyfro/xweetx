@@ -174,7 +174,7 @@ The image ships partition 4 at 256 MB. After writing it to the card, grow it fro
 * **NX settings to start from:** link `adsl`, pack `16m-jpeg-7`, rootless, 16 bpp, no sound.
 * **Measure at M5:** outdoor range, battery runtime in client mode, Blockly responsiveness, camera frame rate.
 
-## 6. Kernel: 6.18 LTS now, 7.x tracked
+## 6. Kernel: newest longterm by default (6.18 now), current stable tracked
 
 Checked against real kernel source with `scripts/check-kconfig.sh`:
 
@@ -193,6 +193,23 @@ Checked against real kernel source with `scripts/check-kconfig.sh`:
   `tools/kernel-ab.sh` runs a list of kernels this way and writes a comparison report. The O game key boots the
   alternate slot, which outside a trial holds the release kernel (manual rescue).
 * i486 removal (7.1) doesn't affect the Geode LX, which is 586-class with TSC and CX8.
+
+### Kernel policy (owner and architect, 2026-12-11)
+
+* **The image's default kernel is the newest longterm kernel that passes our three-boot benchmark** (Instruction 38's
+  method: start to home view, Calculate and Paint launch, idle memory and swap, reboot to SSH, the bench; medians of
+  3 boots, under the image's display driver). For v0.1 that is **6.18**.
+* **The trial slot always runs the current stable kernel** (7.3 on 2026-12-11, 7.4 next), measured the same way on
+  every new release we pick up, so the platform is never more than one step behind mainline.
+* **When a new longterm kernel is declared** (usually the last release of the year; 7.4 is the likely one for
+  2026) and passes the benchmark, it becomes the default in the next image.
+* **Why not ship a non-longterm kernel:** it stops getting fixes a few weeks after the next release, so an image on
+  it goes unmaintained within months. The first measurement (2026-12-11) found 6.18 and 7.3 equal for Sugar (start
+  to home 31 s, launches ~13 / ~19 s, ~3 MB more free on 7.3) with 7.3 ~8 s slower to reach SSH.
+* **Use is the argument for support (owner):** upstream removes what nobody uses: the OLPC DCON driver went in
+  6.13, the HGPK touchpad driver in 7.x, i486 in 7.1. Running current kernels on real XOs, reporting regressions
+  early and getting our carried patches (Pegasus, HGPK, DCON in WP-05) accepted upstream is how this platform puts
+  its thumb on the scale. Upstream sends are the owner's (agents never post to lists or add Signed-off-by).
 
 ## 7. Known gaps / risks
 
