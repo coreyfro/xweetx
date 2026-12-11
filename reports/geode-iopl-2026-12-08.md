@@ -99,3 +99,15 @@ Full trial log: `~/Build/Apps/artifacts/Xorg.0.0.log.geode-iopl-trial` (on the P
 **Trap reminder:** the release 618 kernel has NO `/dev/mem` — before any reboot that lands on 618, put `10-fbdev.conf` back (`/root/10-fbdev.conf.geode-devmem` → `/etc/X11/xorg.conf.d/`), or X comes up with no display.
 
 Evidence gathered 2026-12-10 ~19:53–20:00 UTC (geode up + home-view screenshot), re-verified 23:10–23:55 UTC (state check, full log copy, frame re-decode) under `xo-lock apps`.
+
+## Outcome 2 addendum (2026-12-11) — step 2 A/B, geode side: activity windows come up but never draw
+
+Under geode (devmem kernel) the home view renders correctly, but **activity UIs never appear on screen**, even though the activity windows are created:
+
+- Calculate ×3 + Paint ×3 (attempt-23 tree, `tools/xolaunch.py`): every run reached FOUND — a NEW X window with matching `_SUGAR_BUNDLE_ID` and `_NET_WM_PID` ≠ the shell's (so the activity process was alive and registered its window). 5a (click→window): Calculate 47.4 / 63.1 / 42.3 s; Paint 56.7 / 56.5 / 53.1 s.
+- Yet root captures show the **launch placeholder (pale screen + centred activity icon) for the whole capture window** — Calculate still placeholder at +65 s (18 s past FOUND), Paint at +71 s (15 s past FOUND). No window frame, toolbar, or canvas. Frames decoded pixel-exact and vision-verified; on the card under `/mnt/xosugar-drive/ab37/{calcG1..3,paintG1..3}/`.
+- Sugar's log clean (no errors/tracebacks); Xorg healthy throughout (RSS 6944 → 6996 kB across the phase); home view perfect (`~/Build/Apps/artifacts/geode-home-attempt24.png`). One episode: a "Calculate failed to start" error screen on one attempt (dismissed via its Stop button; system healthy — 149 MB available, no stray processes; clean re-run followed).
+- **5b (first UI frame) is therefore unmeasurable under geode.** The gzip-size heuristic also fails here: placeholder, home, and any pale line-art UI all compress to ~6–10 kB, so size jumps don't mark the transition.
+- start→home view under geode: ≤34.3 / 39.98 / 49.86 s (first confirmed home frame, card clock, 2 s capture cadence; first run coarser).
+
+**Hypothesis (unverified):** the geode driver's EXA/expose path drops activity-window pixels (home view draws; activity windows don't). The fbdev side of the A/B will confirm or deny; if geode is implicated, the follow-up diagnostic is geode with `AccelMethod "none"`.

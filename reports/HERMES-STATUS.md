@@ -2,7 +2,7 @@
 
 ## Resume here
 
-- **Instruction 37 IN PROGRESS — steps 0+1 done (pushed 00:1x UTC). Next: step 2, geode-vs-fbdev A/B on the devmem kernel.** Card: devmem kernel running (6.18.66-olpcmodern-kdevmem, trial confirmed, active=618), /dev/mem present, geode X up (1200x900 DCON, EXA 7.6 MB offscreen, RSS 6232 kB), modern Sugar (attempt 23) at home view, card-OS Sugar/keeper stopped, lock=apps (hermes, taken 23:10 UTC, **expires 03:10 UTC — RENEW before A/B**).
+- **Instruction 37 IN PROGRESS — step 2 geode half DONE (pushed 01:2x UTC). Next: step 2 fbdev half, then step 3, step 4.** Card: devmem kernel (6.18.66-olpcmodern-kdevmem), geode X up, modern Sugar (attempt 23) at home view, lock=apps (re-took 00:52 UTC, **expires ~04:52 UTC — renew at the fbdev phase**). **GEODE FINDING: activity windows are created (xolaunch FOUND ×6) but the UI never draws — launch placeholder on screen for the whole capture window; 5b unmeasurable under geode.** Geode numbers: start→home ≤34.3/39.98/49.86 s; Calculate 5a 47.4/63.1/42.3 s; Paint 5a 56.7/56.5/53.1 s; Xorg RSS 6944→6996 kB. Details + hypothesis in the 01:2x section and the geode-report addendum.
 - **NETWORK CHANGE ~23:35 UTC:** card is now **192.168.3.152**/24 (DHCP; USB-eth ASIX `enp0s15f5u2`, MAC 10:9a:dd:42:c6:4d; carrier up). 192.168.0.152 unreachable; Pi eth0 NO-CARRIER (Pi now wlan0 192.168.3.147). Ping to .3.152 OK, but **SSH key auth to .3.152 is refused** (dropbear; not investigated — approval gate blocked key inspection). **Working card channel: serial console** — Pi `/dev/ttyUSB0` (FT232 115200, root shell, use pyserial). File transfers: busybox `httpd` on the card + wget from the Pi.
 - **TRAPS:** 618 has NO /dev/mem — `cp /root/10-fbdev.conf.geode-devmem /etc/X11/xorg.conf.d/10-fbdev.conf` before ANY reboot landing on 618, or the XO comes up blind. Trial kernels boot once: `XO_LOCK_AS=apps xo-kernel try <tag>` → reboot → `xo-kernel ok` within 900 s. Check /dev/mem exists before X-under-geode. Frames → USB drive `/mnt/xosugar-drive/ab37/`, NEVER /tmp (112 M tmpfs). busybox `ps -p` lies — use /proc/<pid>/status.
 - **Ops constants:** F3 = home. Icons: Calculate (605,270), Paint (437,565). Stop button: Paint (1155,30), most others (1120,30). 5a = xolaunch FOUND − click epoch. 5b = first frame whose gzip -1 size jumps over ~1.8x the pre-launch baseline (UI draws 7-19 s after FOUND). Bundle ids: Paint org.laptop.Oficina, Maze vu.lux.olpc.Maze, Turtle org.laptop.TurtleArtActivity, Calculate org.laptop.Calculate, Chat org.laptop.Chat, Memorize org.laptop.Memorize.
@@ -10,6 +10,34 @@
 - **Step 2 method:** same attempt-23 tree for every run. Per driver (geode / fbdev): Calculate+Paint ×3 (5a, 5b via gzip frames), plus start→home-view (xo-sugar-chroot start, xwd poll 5 s) and Xorg RSS. fbdev = conf back + `S40xorg restart`; geode = conf removed + restart. Discard the interrupted chat's partial numbers.
 - **Step 3:** Instruction 33 under geode — devmem ×3 boots, dm73 ×3 boots (reboot → SSH/console up → S90 stop → chroot start → hv timing → 10 min idle → capture meminfo/RSS/vmstat/zram/bench to the drive → power-on-to-SSH). **Step 4:** restore per item 5, then Instruction 36 (Pi uplink is wlan0 now — re-evaluate 36 step 0).
 - **For the owner:** (1) workshop network changed ~23:35 UTC — Pi eth0 down, card on 192.168.3.152, SSH keys refused by the card's dropbear; needs a physical/dropbear look (I worked around it via the serial console). (2) Keep the FT232 console cable (ttyUSB0) plugged in — it is the only working card channel right now.
+
+## Status push — 2026-12-11 01:2x UTC — Instruction 37 step 2, geode half: A/B numbers + key finding — activity windows come up but never draw under geode
+
+### Geode-side numbers (devmem kernel, geode driver, attempt-23 tree, under `xo-lock apps`)
+
+| metric | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| start→home view (s) | ≤34.3* | 39.98 | 49.86 |
+| Calculate 5a click→window (s) | 47.36 | 63.07 | 42.34 |
+| Paint 5a click→window (s) | 56.71 | 56.53 | 53.14 |
+
+\* run 1 used a coarser 10 s cadence (bound); runs 2-3: card-side 2 s capture loop + Pi-side detection, card clock both ends, 8 s stale-frame floor; pre-start frames read dark (no stale-framebuffer artifact).
+
+**5b (first UI frame): UNMEASURABLE under geode — the finding.** All six runs reached FOUND (new X window, matching `_SUGAR_BUNDLE_ID`, pid ≠ shell — activity process alive and registered), but the screen stayed on the launch placeholder (pale + centred icon) for the entire capture window: Calculate at +65 s (18 s past FOUND), Paint at +71 s (15 s past FOUND). Frames decoded pixel-exact + vision-verified. Sugar log clean; Xorg RSS 6944→6996 kB across the phase (no leak); home view perfect (`~/Build/Apps/artifacts/geode-home-attempt24.png`). One "Calculate failed to start" episode (first calcG3 attempt — dismissed via the error screen's Stop button; system healthy; clean re-run). The gzip-size 5b heuristic is invalid on these pale line-art screens (placeholder/home/UI all ~6-10 kB gz).
+
+**Hypothesis (unverified):** geode's EXA/expose path drops activity-window pixels (home draws, activity windows don't). The fbdev half will confirm/deny; follow-up diagnostic if geode is implicated: `AccelMethod "none"` under geode.
+
+### Tooling notes (new this session)
+
+- File transfer card→Pi: busybox has NO httpd applet → `python -m SimpleHTTPServer 8081` on the card (serves `/mnt/xosugar-drive/ab37`), wget from the Pi (~5.5 MB/s).
+- `xo-sugar-chroot stop` needs `XO_SUGAR_TREE=modern` (without it it silently stops nothing) and it RELEASES the apps lock — re-take after stops (`xo-lock take apps ... --ttl 240`).
+- busybox `date` lacks `%N` — use card python for sub-second epochs; no `stat` on the card (xo-sugar-chroot start prints a harmless "stat: not found").
+- Modules in `~/.hermes/cache/scratch/xweetx-ab/`: `cardsh.py` (serial console), `ab_run.py` (hv_measure / launch_run / sizes / b5), `homeview.py` (crop-only home detector, 0.1 s/frame), `xwd2png.py` (pixel-exact decoder).
+- pid 434 root-level `sugar-session` (Dec 8 leftover) is NOT connected to X — harmless; screen goes dark when the chroot Sugar stops.
+
+### Next
+
+fbdev half: `cp /root/10-fbdev.conf.geode-devmem /etc/X11/xorg.conf.d/10-fbdev.conf`, `S40xorg restart`, verify 16bpp frames (~2160875 B) + Xorg log driver line, then start→home ×2-3 + Calculate ×3 + Paint ×3 with the same method (5b observable if UIs draw under fbdev). Then step 3 (Instruction 33 under geode: devmem vs dm73), step 4 (restore per item 5 + instruction 36 Wi-Fi).
 
 ## Status push — 2026-12-11 00:10 UTC — Instruction 37 steps 0-1: card state recorded; geode success written up; network incident + console workaround
 
