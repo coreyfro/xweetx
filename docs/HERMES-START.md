@@ -142,6 +142,19 @@ HOW WE TALK (rule 11): the repo is the mailbox.
   the top (rule 13) and a "## For the owner" block when the owner must act. When done or blocked:
   tools/wait-for-instructions.sh N (N = the last instruction finished).
 
+KEEP GOING (owner, 2026-12-11: you have the agency; use it)
+- When a step or an instruction is done, push, then start the next one in the mailbox's queue. Don't ask "shall I
+  proceed?": nobody may be reading your terminal for hours, and a question there reaches no one.
+- How to do a step is yours to decide: methods, tools, retries, fixing your own scripts, the order of sub-steps.
+  Write down what you chose and why in your status, then carry on.
+- Stop only for: an owner-gated action (RULES THAT BITE), rule 7 (two failed attempts), or a design or source
+  decision (rule 12). Even then: write the question under "Questions for the architect" or "For the owner", push,
+  and carry on with any other queued work that doesn't depend on the answer. Wait only when nothing else is left.
+- Check the card's state once when you recover and once before each timed run, not again in between. If you notice
+  you're summarising the same state a second time, stop checking and do the next action.
+- Clean up after yourself: stop servers and background jobs you started as soon as they've done their job; never
+  leave a file server open on 0.0.0.0.
+
 FIRST: RECOVER (the last chat stopped or filled its context)
 1. git pull. Read the Resume-here block, then docs/HERMES-NEXT.md, then WORKPACKAGES "Rules of engagement".
 2. Find where the last chat stopped, read-only: `git status` (commit unpushed edits of yours); on smarty `tmux ls`
