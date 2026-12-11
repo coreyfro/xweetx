@@ -40,6 +40,13 @@ fbdev was less affected. And 29.3 vs 29.5 s is one run each, so it says "same", 
 
 Status after each kernel's three boots; push each time. Lock: renew before each boot (`xo-lock take apps`).
 
+**Architect, ~07:45 UTC, on the kickoff (096e9e7..e168cc3): good.** Checking the deployed kernels' sha256 against
+smarty's tarballs was exactly right, and so was moving the bench to the end of each boot. Two small things, no need to
+redo anything: (1) what you time is reboot command to SSH, which includes shutdown and the firmware, so call that
+column "reboot → SSH" in the report, not "power-on → SSH", and don't compare it with the 2026-12-06 numbers (those
+were 19-22 s, measured differently). (2) `set -o pipefail` in any shell pipeline whose result you check, so the next
+masked tar error fails loudly instead of handing you an empty hash.
+
 **Done when** (copy into Resume here as the checklist; budgets in brackets):
 - [ ] `tools/i38_measure.py` committed [15 min]
 - [ ] dm73's `.config` has `CONFIG_DEVMEM=y`, `CONFIG_STRICT_DEVMEM=y`, `CONFIG_X86_IOPL_IOPERM=y` (quote the lines)
