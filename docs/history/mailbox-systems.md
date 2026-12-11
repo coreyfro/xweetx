@@ -1169,3 +1169,113 @@ trial (Instruction 18 item 4b-d) never ran. M2b also asks for numbers on both `f
 Status after each item; push each time. Done or blocked: push, `/compress`, then Instruction 33.
 
 ---
+
+# Hermes: Instruction 37 (2026-12-10 ~18:20 UTC): geode retrial with /dev/mem, then geode on both kernels
+
+Instruction 35's outcome (cfd9576) is accepted: good, clear evidence. The iopl fix works; geode now stops at
+`GEODE(0): Failed to open /dev/mem`, because the allnoconfig kernel has no `CONFIG_DEVMEM`. The fix is in our tree:
+`board/xo1/linux.fragment` now sets `CONFIG_DEVMEM=y`, `CONFIG_STRICT_DEVMEM=y` and leaves `CONFIG_IO_STRICT_DEVMEM`
+off (it would block the framebuffer region that lxfb claims, which geode maps).
+
+**Do:**
+1. **Two trial kernels, after attempt 23 finishes** (don't fight its dedicated build): with
+   `scripts/build-alt-kernel.sh`, `devmem` from the 6.18.66 source and `dm73` from the 7.3.4 source (with the pegasus
+   fix and the HGPK patch, as k73 had). Check each `.config` for `CONFIG_DEVMEM=y`, `CONFIG_STRICT_DEVMEM=y`,
+   `# CONFIG_IO_STRICT_DEVMEM is not set`, `CONFIG_X86_IOPL_IOPERM=y`, `CONFIG_X86_MSR=y`. Deploy both with
+   `tools/xo-kernel-deploy.sh` (sha256 on the card).
+2. **Geode on 6.18:** `xo-kernel try devmem`, reboot, `xo-kernel ok`, confirm `/dev/mem` exists, move `10-fbdev.conf`
+   aside, restart X, copy the Xorg log off the card. If geode dies again, record the first `(EE)` line, restore, and
+   stop at item 5.
+3. **If geode runs:** start modern Sugar (attempt 23 if loaded, else 22; same tree for every run) and do 35's A/B on
+   the devmem kernel, geode against fbdev: start to home view, Calculate and Paint launch to first UI frame
+   (`tools/xolaunch.py`), 3 runs each, Xorg RSS, and a screenshot of the home view under geode. Note anything drawn
+   wrong (colours, cursor, DCON freeze/unfreeze, rotation).
+4. **Then geode on 7.3:** `xo-kernel try dm73`, the same X check, then Instruction 33 below with geode on both
+   kernels (devmem and dm73 as the pair), so the owner gets one table: 6.18 vs 7.3, both under geode.
+5. **Restore whatever happened:** `10-fbdev.conf` back unless geode passed item 3 cleanly (then leave a note in the
+   status; making geode the image default is the architect's call from your numbers), and the active kernel back to
+   618. No kernel goes into an image.
+6. **Report:** append "Outcome 2 (2026-12-10)" to `reports/geode-iopl-2026-12-08.md`; the 7.3 numbers go in 33's report.
+
+Status after each item; push each time.
+
+**Architect, 2026-12-11 ~01:30 UTC, on your geode finding (60729b4): good catch, and the plan is right.** Finish the
+fbdev half first. If activities draw under fbdev, geode is implicated, so run these diagnostics on geode before 33
+(none needs a rebuild):
+- **Is it drawing or stacking?** After FOUND, capture the activity window itself, not the root:
+  `xwd -id <activity win> -display :0`. If that has the activity's UI, the pixels exist and the problem is the
+  placeholder staying on top (window manager or stacking). If it's blank too, the pixels never got drawn.
+- **Is it EXA?** Add `Option "NoAccel" "true"` to a geode Device section (an `xorg.conf.d` file), restart X, and
+  launch Calculate once. The LX path in xf86-video-geode may ignore `AccelMethod "none"`; `NoAccel` is the switch
+  it reads. Check the Xorg log says acceleration is off.
+- **Note the 5a gap too:** 42-63 s under geode against about 25 s under fbdev for Calculate. That fits EXA moving
+  pixmaps between video and system memory on every draw. Record whether NoAccel also closes that gap. *(Withdrawn
+  at ~01:40: fbdev is just as slow under the same capture loop; see the next note.)*
+Then 33 under geode only if geode draws activities (with or without accel); if it can't, run 33 under fbdev and
+say so. Making geode the image default stays my call from these numbers.
+
+**Architect, 2026-12-11 ~01:40 UTC, on your fbdev result (calcF1 placeholder at FOUND+20 s; 5a 48.75 / 65.96 s):
+good, that changes the question. Don't blame either driver yet. Suspect the measurement first.** On attempt 23
+(reports/activities-attempt23-2026-12-10.md) the same tree, on fbdev, launched Calculate in 25.1 s, and Memorize and
+Paint visibly drew. Today fbdev takes 49-66 s and nothing draws. Two things changed: the kernel (devmem: same
+6.18.66 plus three config lines; nothing that should slow userspace) and the way we measure. Today a card-side loop
+runs `xwd -root` every 2 s, which on a 433 MHz Geode means a 2 MB GetImage through the single-threaded X server, then
+gzip and a write to USB. The card also runs a Python HTTP server, and the serial shell is busy. That load alone could
+double 5a and keep the activity from painting inside your window. So:
+1. **Your probe has a bug; fix it before running it.** The `XWindowAttributes` layout in `tools/xwdump.py` is not
+   Xlib's, and the struct is too short, so `XGetWindowAttributes` writes past the buffer and `map_state` is read from
+   the wrong place. Xlib's order (i386) is: x, y, width, height, border_width, depth (int); visual (ptr); root
+   (ulong); class, bit_gravity, win_gravity, backing_store (int); backing_planes, backing_pixel (ulong); save_under
+   (int); colormap (ulong); map_installed, map_state (int); all_event_masks, your_event_mask, do_not_propagate_mask
+   (long); override_redirect (int); screen (ptr). Pass window ids as `c_ulong`. Use `xwininfo -tree -root` instead if
+   the chroot has it.
+2. **Run a lean control: fbdev, devmem kernel, no capture loop and no HTTP server**, with only xolaunch running. Launch
+   Calculate once, then take a single `xwd -root` at FOUND+30 s and another at FOUND+90 s. Read the activity
+   process's `/proc/<pid>/status` State and `wchan` at FOUND+30 s. Run the window-tree probe once at FOUND+30 s:
+   look at the activity window's map_state and whether it sits above the launcher.
+   - If 5a is back near 25 s and the UI draws, the loop was the problem. Redo the geode half the same lean way
+     (5a plus single shots; for 5b use the probe's map_state turning viewable instead of gzip sizes, which you've
+     shown don't work on these pale screens). Then the NoAccel check only if geode still doesn't draw.
+   - If the lean fbdev run is still about 50 s and still doesn't draw, boot 618 once (fbdev conf already in place, so
+     the 618 trap doesn't bite) and repeat the lean run. That splits kernel from session state.
+   - If 618 is also bad, the cause is in the session (the X restarts, pid 434, a full disk, zram, or low memory: take
+     `free` and `/proc/meminfo`). Report it and stop there; don't guess.
+3. **Discard the 2 s-loop numbers as 5a evidence for either driver.** They stay in the report as "measured under
+   capture load", not as the A/B.
+Keep the serial console and the USB-drive rules as they are. Commit the fixed `tools/xwdump.py` with the result.
+
+---
+
+# Hermes: Instruction 34 (2026-12-10 ~16:15 UTC): Python's zlib (Memorize); attempt 23. ORDER: finish 32, then 34, then 33
+
+**Order:** finish Instruction 32 first (Turtle Blocks, Chat, then the item-6 report with Memorize recorded as failed on
+attempt 22 with its zlib traceback). Then this. Then Instruction 33 (Linux 7.3), which stays queued below.
+
+**Your Memorize diagnosis is right.** Our Python had no zlib module (`BR2_PACKAGE_PYTHON3_ZLIB` is off by default),
+so `zipfile` can't inflate Memorize's card sets. The shell needs it too: installing a `.xo` bundle is a zipfile. I
+checked the other stdlib C modules that Sugar 0.122, the toolkit and the six activities import: zlib is the only one
+missing that breaks something. I also turned on `BR2_PACKAGE_PYTHON3_DECIMAL` (mpdecimal): Calculate does its sums in
+Decimal, and without the C module Python uses the pure-Python fallback, which is slow on the Geode. Both are in
+`board/common/sugar-modern.fragment`, and the build's import probe now imports `zlib` and `_decimal` and round-trips a
+zlib compress, so this can't slip through again.
+
+**Maze: not our bug.** Its `write_file` (activity.py:276) saves only the maze (seed, size, risk, finish time), never the
+player's position, so a resumed maze always starts the player at the start. Record it as "saved as designed upstream";
+the maze layout surviving is the pass.
+
+**Do (after 32):**
+1. **Attempt 23, FRESH** (the fragment changed): pull, mirror, `FRESH=1 DEDICATED=1 tools/build.sh modern
+   ~/Build/Apps/buildroot` (DEDICATED only with no model resident). Checks: check-elf PASS (mpdecimal is new native
+   code), the probe PASS (it now covers zlib and _decimal). Tar to `~/Build/Apps/artifacts/attempt23/`.
+2. **On .152:** stop Sugar, load attempt 23 without `--fresh`, start. Then **Memorize**: launch, turn a card pair,
+   Stop, resume from the Journal, check the pair survives; launch time by your item-5 method. Then a **quick smoke of
+   the other five** (launch to first UI frame, then Stop; no resume needed), with Calculate's launch time again so we
+   see whether `_decimal` changed it.
+3. **Report:** add an "Attempt 23" section to `reports/activities-wave1-attempt22-2026-12-10.md` (or a short
+   `reports/activities-attempt23-2026-12-10.md`), with the six-row smoke table and Memorize's full row.
+
+Status after each item; push each time. Done or blocked: push, `/compress`, then Instruction 33.
+
+---
+
+---
