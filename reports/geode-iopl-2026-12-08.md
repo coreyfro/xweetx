@@ -77,3 +77,25 @@ read-only inspection of /var/log/Xorg.0.0.log (7716 bytes, Dec 8 17:00).
 **For the architect / next step:** geode needs **both** `CONFIG_X86_IOPL_IOPERM=y` (now proven sufficient to get past the Dec 8 crash) **and** `CONFIG_DEVMEM=y` (missing from the allnoconfig trial). Rebuilding the trial kernel with `CONFIG_DEVMEM=y` added (to `board/xo1/linux.fragment` or the alt-kernel config) and re-running this trial is the obvious next attempt. Whether the release 618 kernel sets `CONFIG_DEVMEM` is unverified — the Dec 8 crash happened before geode reached the `/dev/mem` step, so it never got that far either way.
 
 Full trial log: `~/Build/Apps/artifacts/Xorg.0.0.log.geode-iopl-trial` (on the Pi; the card's `/var/log` is tmpfs and does not survive a reboot). Evidence gathered 2026-12-10 ~17:55–18:02 UTC under `xo-lock apps`.
+
+## Outcome 2 (2026-12-10) — Instruction 37: geode comes up fully on the devmem kernel
+
+**The devmem trial kernel cleared the instruction-35 blocker.** 6.18.66 + `CONFIG_DEVMEM=y` (built on smarty per instruction 37 item 1, `.config` verified, deployed with `tools/xo-kernel-deploy.sh`, one-shot trial `XO_LOCK_AS=apps xo-kernel try devmem` + reboot + `xo-kernel ok`). `/dev/mem` exists on the running system.
+
+**Geode comes up fully** with `/etc/X11/xorg.conf.d/10-fbdev.conf` moved aside and X restarted (log: `~/Build/Apps/artifacts/Xorg.0.0.log.geode-devmem`, 15327 B = the card's `/var/log/Xorg.0.0.log`; X started 19:54 UTC on `6.18.66-olpcmodern-kdevmem`):
+
+- `GEODE: Driver for AMD Geode Chipsets` loads; `DCON detected`, `PANEL: YES`; depth 24, framebuffer bpp 32
+- initial mode **1200x900** @ 50.6 Hz (modeline 57.27 MHz, 46.2 kHz); physical size 317×238 mm
+- **EXA active**: `EXA(0): Offscreen pixmap area of 7597056 bytes` (7.6 MB); `GEODE(0): EXA: 0x73ec00 bytes`
+- modesetting + fbdev probed as fallback candidates, then **unloaded** — geode committed
+- non-fatal quirks (X survives): `V_BIOS address 0x3440 out of range`, `Unable to initialize 1NT10 support`, `1000000 bytes of video memory is less then optimal ... Disabling compression`
+- **zero (EE)/(WW) lines after init**; X stays up (`-noreset`) and Sugar connects
+- Xorg RSS: 8652 kB shortly after start (previous chat, ~19:55 UTC); 6232 kB at 23:55 UTC
+
+**Modern Sugar (attempt 23) draws its home view under geode with correct colours** — screenshot `~/Build/Apps/artifacts/geode-home2.png` (1200×900; frame bar, search pill, icon grid; vision-verified). The root capture `geode-home2.xwd` re-decodes pixel-exact (32bpp, little-endian, no flip) with the current xwd converter.
+
+**Not in this outcome:** no geode-vs-fbdev A/B numbers yet (instruction 37 item 3 — interrupted mid-run in the previous chat, partial numbers discarded; re-running per plan), and no dm73 (7.3.4) geode test yet (instruction 37 item 3 / instruction 33 under geode).
+
+**Trap reminder:** the release 618 kernel has NO `/dev/mem` — before any reboot that lands on 618, put `10-fbdev.conf` back (`/root/10-fbdev.conf.geode-devmem` → `/etc/X11/xorg.conf.d/`), or X comes up with no display.
+
+Evidence gathered 2026-12-10 ~19:53–20:00 UTC (geode up + home-view screenshot), re-verified 23:10–23:55 UTC (state check, full log copy, frame re-decode) under `xo-lock apps`.
