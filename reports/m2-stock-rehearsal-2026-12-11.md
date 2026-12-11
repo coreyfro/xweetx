@@ -188,6 +188,37 @@ if blocked (e.g. nickname keyboard input) after two attempts, write it up per ru
 (the tools check still counts). The frame-vs-wizard pre-check (b59c55f) applies to
 the stock attempt itself: capture first, verify what's on screen before recording
 positions.
+
+### 4a. Tools check — DONE ~20:55 UTC, PASS on both trees (item 3, first clause)
+
+Factory-home merge completed first: home/olpc 287.2M / 33 activities into
+stock113, 296.4M / 30 into stock1311 (Activities + Library). Previously-missing
+files verified present post-merge (Record/collab.py, Maze *.eml ×2,
+Library/Biology/library.info). Two merge gotchas logged: (1) Pi-side staging is
+root-owned (sudo extract) → an unprivileged tar silently skipped 15
+restrictive-mode files, and the pipeline masked tar's failure exit (pipeline rc =
+the ssh side's) — fixed with sudo-tar-to-staging-file + stdin redirect;
+(2) the trees' `root` entries were DANGLING SYMLINKS from the image (busybox
+`mkdir -p` reports that as ENOENT — the earlier "drive vanished" scare was this,
+not a mount problem); replaced with real dirs, tools staged at <tree>/root/*.py
+via cat-pipe (dropbear has no SFTP).
+
+Results (full transcript in session log):
+- **stock113**: `/usr/bin/python -V` → **Python 2.7** · xwdump.py → 14-line window
+  dump of live :0, rc=0 (root 1200x900; metacity pid 1440; sugar frame 0x00800003
+  1200x900 viewable pid 1430) · i38_waitgone.py org.laptop.Calculate 5 →
+  **"GONE after 0.0 s (org.laptop.Calculate)" rc=0** · i38_measure.py (no args)
+  reached main()→argv — and since x11/xtst CDLLs are MODULE-LEVEL (lines 10/34),
+  that proves **libX11.so.6 + libXtst.so.6 load under the stock tree's own
+  python** (waitgone's success re-proves it via its runtime import of
+  i38_measure).
+- **stock1311**: identical — **Python 2.7.3** · xwdump rc=0 (same 14 lines) ·
+  waitgone **GONE rc=0** · measure module-init proven.
+- **xwd availability differs** as flagged in §2: stock113 has NO xwd binary;
+  stock1311 HAS /usr/bin/xwd → M2a capture needs the piped fallback (ctypes
+  XGetImage over ssh) or card-side xwd; M2b can use the tree's xwd.
+
+i38_measure's full XTEST click path gets exercised in 4b (stock Sugar running).
 Numbers from this section are ALWAYS labeled "stock userland on our kernel" — never
 "stock baseline".
 
@@ -209,7 +240,7 @@ same SSH procedure, run, put the card back).
 
 - [x] both images fetched + checksum-verified, URLs+sums recorded here [45m] — DONE ~19:15 UTC: MD5s OK (§1), xz -t clean, metadata txt fetched; trees on Pi in ~/Build/Apps/artifacts/m2-stock/, scp to card running (proc_8078bae7488e)
 - [x] both root trees unpacked + on the card's USB drive (stock113, stock1311) [60m] — DONE ~20:05 UTC: stock113 = 983.2M (inner versions/pristine/883; Fedora-14 era, no os-release), stock1311 = 1.3G (inner versions/run/23; PRETTY_NAME "Fedora 18 (Spherical Cow)"); both loaded via xo-sugar-chroot + mounted with binds (proc/sys/dev/dev-pts/run-dbus/tmp-X11); lock free; drive 15.0G free; Pi staging kept in artifacts/m2-stock/{x883,x1311} (sudo rm when no longer needed)
-- [ ] tools run with each stock tree's Python/libX11 in the chroot on .152, output quoted [45m]
+- [x] tools run with each stock tree's Python/libX11 in the chroot on .152, output quoted [45m] — DONE ~20:55 UTC (§4a): stock113 Python 2.7 / stock1311 Python 2.7.3; xwdump.py full 14-line dump rc=0 on both; i38_waitgone.py "GONE after 0.0 s" rc=0 on both; i38_measure.py module-level libX11+libXtst CDLLs proven loaded under stock libs; xwd missing in stock113 / present in stock1311 (capture fallback noted for item 4)
 - [ ] each stock Sugar started in the chroot to home view, or two attempts written up; stock bundle ids + icon/Stop positions recorded [90m]
 - [ ] tools/m2_stock_run.sh committed + dry-run against the chroot [60m]
 - [ ] docs/M2-STOCK-CHECKLIST.md committed [20m]
