@@ -5,6 +5,9 @@
 ## When you're back
 * **Getting Hermes going:** `docs/HERMES-START.md` has setup commands, the build command and a ready-to-paste briefing.
 
+* **The XO-1 (.152) is down and needs a power cycle (2026-12-11, 11:08 UTC):** it didn't come back from a reboot
+  between 7.3 boots; no network, no serial console. Hold the power button until it turns off, then press it again.
+  It should boot the 6.18 trial kernel, which has what geode needs, so the screen will work. Hermes resumes by itself.
 * **Hermes's engine (owner, 2026-12-11 ~07:30 UTC):** llama.cpp now runs with `--presence-penalty 1.0` against the
   repetition loops. Watch for its known side effect: slightly mangled repeats of names, paths or commands (one
   "Devmon" for "devmem" seen in a summary the same morning).
@@ -36,11 +39,11 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 - **Geode works on the XO-1 (2026-12-10, ~21:30 UTC).** On the `devmem` trial kernel (6.18.66 with iopl and
   `/dev/mem`), the geode X driver comes all the way up: 1200x900, the DCON detected, EXA acceleration with its
   offscreen memory, Xorg at 8.6 MB. Modern Sugar (attempt 23) draws its home view under it with correct colours and
-  no artifacts. Both trial kernels (6.18 `devmem`, 7.3 `dm73`) are on the card. **6.18 under geode, boots 1-2 of 3 done (2026-12-11, ~10:15 UTC):** start to home
-  view 31-37 s; Calculate's window appears by about 13 s and is on screen by about 19 s (1 s resolution; it was
-  25-30 s before today); Paint the same; about 160 MB available at idle, no swap. The likely reason for the faster
-  launch: only one Sugar is running now (until today the card also ran its own second Sugar). Boot 3 measures that
-  directly; then 7.3. **Solved (2026-12-11, ~02:30 UTC):** the activities that "never drew" were
+  no artifacts. Both trial kernels (6.18 `devmem`, 7.3 `dm73`) are on the card. **6.18 under geode done; the second Sugar was the slowdown (2026-12-11, ~10:50
+  UTC):** medians of 3 boots: start to home view 31 s; Calculate's window by about 13 s, on screen by about 19 s;
+  Paint the same; about 158 MB available at idle, no swap. With the card's second Sugar turned back on, Calculate went
+  back to 24 / 29 s and the XO swapped about 19 MB. So the v0.1 image must run one Sugar. 7.3 boot 1 looks the same
+  (home 32 s, Calculate 13 / 19 s). **Solved (2026-12-11, ~02:30 UTC):** the activities that "never drew" were
   a measuring problem. Taking a screenshot every 2 s starved the 433 MHz CPU. Without that loop, Calculate opens in
   29.3 s under geode and 29.5 s under fbdev (one run each; it was 25.1 s on the release kernel), and draws fully under
   both. Next (Instruction 38): 6.18 against 7.3 under geode, three boots each, with launch times; that is the v0.1
