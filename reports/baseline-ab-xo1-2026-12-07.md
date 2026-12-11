@@ -4,7 +4,7 @@
 
 > **Lane note:** BASELINE §5 lists M2a under *systems*; the owner assigned it to *apps* (Instruction 12). Run on .152 under the apps `xo-lock`, which kept systems out. Disclosed per the owner's "report to architect" rule rather than silently assumed.
 
-**STATUS: INTERIM.** Ours: 3/3 cold-boot runs complete, all three pass the three-process gate. Stock: **BLOCKED** — §3 requires three stock cold-boot runs with *"no card, normal power-on"*, which means physically removing the BEETX card from .152 (owner-only action; owner away, Signal escalation channel down). **M2a is NOT done** until stock is re-measured under protocol. This report gives ours in full and uses the 2026-11-09 stock recon as a clearly-flagged placeholder.
+**STATUS: INTERIM.** Ours: 3/3 cold-boot runs complete, all three pass the three-process gate. Stock: **BLOCKED** — §3 requires three stock cold-boot runs with *"no card, normal power-on"*, which means physically removing the BEETX card from .152 (owner-only action; owner away). **M2a is NOT done** until stock is re-measured under protocol. This report gives ours in full and uses the 2026-11-09 stock recon as a clearly-flagged placeholder.
 
 ---
 
