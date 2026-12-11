@@ -679,6 +679,22 @@ v0.1's measurements as the baseline to beat.
 
 ---
 
+## Standing backlog (when the mailbox queue is empty)
+
+HERMES-START section 5, step 2c. Take the first item not done and not blocked. Each one ends with a report under
+`reports/` and a status push. None of them changes the image or needs the owner; a design question it raises goes to
+the architect (rule 12).
+1. **Journal round trip for the six reference activities** (v0.1 needs launch, save and resume): for Calculate,
+   Paint, Maze, Memorize, Turtle Blocks and Chat, make a change, Stop, reopen from the Journal, and check the change
+   survived (screenshot). Lean method. Done when there's a pass/fail table with screenshots. [3 h]
+2. **Calculate's launch cost, broken down:** `python3 -X importtime` for the Calculate activity on the XO (lean, under
+   fbdev), top 20 imports by cumulative time. Done when the report names what takes the ~25 s. [1 h]
+3. **The double Sugar stack:** document how `xweetx-session` (the card-OS keeper) and the chroot Sugar both start,
+   and list options for running only one in the v0.1 image, with the cost of each. Done when the options are in the
+   report; the choice is the architect's. [1 h]
+4. **WP-17 (XO-4) groundwork, read-only:** what the XO-4 needs from our tree (kernel config, DT, firmware files,
+   display), listed against what exists. Done when the list is in a report. [2 h]
+
 ## Parked (pinned, not dismissed)
 
 ### PARKED-01: 88W8388 firmware reverse engineering (pinned 2026-11-09 by the owner)
