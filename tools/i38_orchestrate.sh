@@ -37,7 +37,7 @@ T1=$(date +%s.%N)
 awk -v a="$T0" -v b="$T1" 'BEGIN{printf "== reboot-cmd->SSH: %.1f s\n", b-a}' | tee -a "$LOG"
 ssh $SSHO $CARD "echo card-uptime-at-first-contact=\$(cut -d' ' -f1 /proc/uptime); uname -r; ls -la /dev/mem; xo-lock bootid; xo-lock show" 2>&1 | tee -a "$LOG"
 ssh $SSHO $CARD "xo-lock take apps 'Instruction 38 $L (post-boot)'" 2>&1 | tee -a "$LOG"
-[ -n "$PRE" ] && { log "cancelling trial guard (xo-kernel ok)"; ssh $SSHO $CARD 'xo-kernel ok' 2>&1 | tee -a "$LOG"; }
+[ -n "$PRE" ] && { log "cancelling trial guard (xo-kernel ok)"; okout=$(ssh $SSHO $CARD 'xo-kernel ok' 2>&1); okrc=$?; printf '%s\n' "$okout" >> "$LOG"; [ $okrc -eq 0 ] || log "WARN: xo-kernel ok FAILED rc=$okrc -- trial guard WILL fire at TRIAL_TIMEOUT"; }
 
 log "launching card-side boot script"
 ssh $SSHO $CARD "nohup sh /root/i38_boot.sh $L </dev/null >>/root/i38_boot-$L.nohup.log 2>&1 & echo launched-pid=\$!" 2>&1 | tee -a "$LOG"
