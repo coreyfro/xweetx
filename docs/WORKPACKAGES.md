@@ -697,6 +697,20 @@ the architect (rule 12).
 
 ## Parked (pinned, not dismissed)
 
+### PARKED-00: draw benchmark and the display depth (pinned 2026-12-11 by the owner)
+The owner's view: **16-bit is the right move** for the XO-1 display. Not decided yet; parked until after v0.1's
+gate (Instruction 38). Why it may be right: the Geode LX has no video memory of its own; at 24-bit (32 bpp) the
+screen takes 4.3 MB of the shared-RAM carve-out, leaves ~1 MB so frame-buffer compression is disabled ("1000000
+bytes of video memory is less then optimal"), and the 50 Hz refresh reads ~215 MB/s from the RAM the CPU uses. At
+16-bit the screen is 2.2 MB, so compression and a larger EXA pool may fit, and the refresh traffic halves.
+* **Plan when unpinned:** x11perf (Buildroot `xapp_x11perf`; a chosen subset: text, aa text, fills, copies/scroll,
+  putimage, polygons, composite) plus our own GTK3/PyGObject draw script in `tools/` (scrolling text view, widget
+  grid redraw, cairo canvas with polygons, lines and text; frames per second, lean method), on three setups: fbdev
+  16-bit, geode 16-bit, geode 24-bit. Quote the Xorg log's memory lines (EXA size, compression) for each.
+  cairo-perf-trace is the optional third tool (needs cairo's perf utilities built).
+* **Decides:** the default driver and depth in the image (the architect's call from the numbers, owner leaning
+  16-bit).
+
 ### PARKED-01: 88W8388 firmware reverse engineering (pinned 2026-11-09 by the owner)
 *"Seems like something agents could do if they believed in themselves!"* Kept here so it isn't forgotten.
 * **Idea:** understand, and eventually modify or replace, the 88W8388's firmware. Possible goals, from small to
