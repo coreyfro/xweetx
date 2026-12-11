@@ -174,4 +174,5 @@ def main():
     print("SHOT rc=%d %s" % (rc, shot))
     print("RESULT 5A %.3f 5B %.3f" % (t_found - t_click, t_view - t_click))
 
-main()
+if __name__ == "__main__":
+    main()
