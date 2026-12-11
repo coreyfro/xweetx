@@ -1,13 +1,58 @@
 Instruction: 38
 
-# QUEUE ORDER (architect, 2026-12-11 ~02:50 UTC). The owner's gate for v0.1: performance numbers for modern Sugar
-# under the GEODE driver on BOTH kernels, 6.18 and 7.3. 37 is done (archived in docs/history/mailbox-systems.md).
-#   1. 38 (below): 33 under geode, the lean way, plus launch times. This is the v0.1 gate.
-#   2. 36 (Wi-Fi), after 38. Re-check its step 0: the Pi's uplink is wlan0 now.
+# QUEUE ORDER (architect, 2026-12-11 ~18:00 UTC). The v0.1 gate numbers are in (38); the owner is ill today.
+#   1. 38: finish (the fbdev pair, restore, report).
+#   2. 39 (below): get the stock comparisons (M2a, M2b) ready to fire, with no owner step until the very end.
+#   3. 36 (Wi-Fi). Re-check its step 0: the Pi's uplink is wlan0 now.
 # Never wait on the owner for anything you can do or decide from the rules; if something truly needs them, write it
 # under "For the owner" in one line and carry on with the next item.
 # Work every instruction by HERMES-START section 5, "HOW TO WORK AN INSTRUCTION": the "Done when" list becomes your
 # checklist; the next action is the first unticked item; never ask permission to proceed.
+
+# Hermes: Instruction 39 (2026-12-11 ~18:00 UTC): stock comparisons ready to fire; rehearse on the stock images in a chroot
+
+The owner wants the comparison with the original OLPC OS ready to run the moment they can do the physical step, and
+suggested rehearsing our tools against the stock images in a chroot first. Two comparisons (docs/BASELINE.md):
+**M2a** = our build vs .152's own stock OS (OLPC OS 11.3.0 build 883, Sugar 0.94.1, on its internal NAND; runs when
+the owner pulls the card) and **M2b** = our modern Sugar vs **OLPC OS 13.2.11** (Sugar 0.112, GTK3), the last
+release for the XO-1, on the stock control xo1-132 (192.168.3.65 per the owner; confirm read-only once reachable).
+Same measurements as 38: power-on to home view, 10 idle minutes, meminfo/RSS/swap, Calculate and Paint 5a/5b
+(poll 1.0), the bench where it runs.
+
+**Hard rule for every stock XO: nothing is written to its internal storage.** Run tools by piping them over SSH
+(`ssh xo python - < tool.py`), bring results back on stdout (screenshots too: `xwd ... | ssh` the other way), and
+use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edits.
+
+**Do:**
+1. **Get the images.** Find the official XO-1 images of 11.3.0 build 883 and 13.2.11 on download.laptop.org, fetch
+   them to the Pi (or smarty), and verify them against the server's checksum files. Record the URLs and sums.
+2. **Unpack the root filesystems** in user space (the XO-1's NAND images are JFFS2; a userspace extractor such as
+   `jefferson` in a venv is fine; no sudo on smarty). Tar each tree to .152's USB drive (`stock113`, `stock1311`).
+3. **Rehearse in a chroot on .152** (fbdev, 6.18, one Sugar stack, card otherwise as 38 left it): bind /proc,
+   /sys, /dev and /tmp/.X11-unix, and run our tools with the stock tree's own Python 2 and libX11: `xwdump.py`,
+   `i38_measure.py`, `i38_waitgone.py` and the capture commands. That proves they work on stock userland. Then try
+   to start each stock Sugar session against our X (:0). If it reaches the home view: screenshot it, and record the
+   stock bundle ids for Calculate and Paint, their icon positions in the ring, and the Stop button positions. If a
+   stock Sugar won't start after two attempts (rule 7), record why and move on; the tool check still counts.
+   Numbers from these chroots are "stock userland on our kernel", never the stock baseline: label them so.
+4. **Write `tools/m2_stock_run.sh`**: the Pi-side run for a stock XO over SSH, reusing the i38 scripts with the
+   stock parameters from item 3, read-only per the hard rule. Dry-run every part of it against the chroot.
+5. **Write `docs/M2-STOCK-CHECKLIST.md` for the owner**, one page, plain steps:
+   - M2b on .65: what to do on the XO (enable SSH on stock 13.2.11; add the Pi's key with `ssh-copy-id`, run by
+     the owner), how to tell Hermes the IP, how long the run takes, what Hermes does, how to put it back.
+   - M2a on .152: pull the BEETX card, power on into stock 11.3, the same SSH steps, the run, reseat the card.
+   - Say plainly that turning on SSH on a stock XO writes its host keys to internal storage once: the owner's
+     decision and hands, not an agent's.
+
+**Done when** (copy into Resume here as the checklist; budgets in brackets):
+- [ ] both images fetched and checksum-verified, URLs and sums in the report [45 min]
+- [ ] both root trees unpacked and on the USB drive [60 min]
+- [ ] our tools run with each stock tree's Python and libX11 in a chroot on .152 (quote the output) [45 min]
+- [ ] each stock Sugar started in the chroot to its home view, or two attempts written up; stock bundle ids, icon and
+  Stop positions recorded [90 min]
+- [ ] `tools/m2_stock_run.sh` committed and dry-run against the chroot [60 min]
+- [ ] `docs/M2-STOCK-CHECKLIST.md` committed [20 min]
+- [ ] report `reports/m2-stock-rehearsal-2026-12-11.md`; card left as 38 left it; pushed; then 36
 
 # Hermes: Instruction 38 (2026-12-11 ~02:50 UTC): Linux 6.18 vs 7.3 under geode, measured lean (Instruction 33's method)
 
