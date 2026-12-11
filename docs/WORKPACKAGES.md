@@ -725,7 +725,8 @@ frame, so frames per second at full emulated speed is a clean number). Joins PAR
   Candidates, to score against those on the XO-1 (i586, no SSE, 256 MB): MAME's apple2e (the most accurate and the
   most scriptable: `-nothrottle`, `-bench`, Lua; but likely too heavy for the Geode, and "too slow at 1 MHz" is
   itself a result), AppleWin's Linux frontend (SDL2; check for a built-in benchmark mode), LinApple (AppleWin-
-  derived, SDL 1.2, light). Report a table: each criterion, each candidate, with evidence; the architect picks.
+  derived, SDL 1.2, light; **the owner has run LinApple on an XO before**, so it is the known-good baseline).
+  Report a table: each criterion, each candidate, with evidence; the architect picks.
 * **Sugar:** wrap it as an activity (launch, a disk picker from the Journal, Stop saves nothing it can't resume).
 * **Rights, before anything ships in an image or is shown publicly:** the Apple IIe ROMs are Apple's copyright, and
   most classic education titles (MECC and others) are still owned by someone. The image ships the emulator only; the
