@@ -11,6 +11,14 @@ Instruction: 39
 
 # Hermes: Instruction 39 (2026-12-11 ~18:00 UTC): stock comparisons ready to fire; rehearse on the stock images in a chroot
 
+> **Architect note (2026-12-11 ~21:50 UTC), on item 3b:** good work. Two things for items 4-5:
+> * **Icon positions from the chroot are not the stock boot's.** The real NAND systems have their own profile,
+>   favourites and activity set, so the ring can differ. `m2_stock_run.sh` must find the icons on the real boot
+>   (one xwd frame first, then the positions written into the run's log) or take them as arguments; never
+>   hard-code the chroot's. Same for the stock Stop flow: the Journal name-entry step must be handled in the script.
+> * **Keyring prompts:** say in the report whether they come from the chroot (no session keyring daemon) or would
+>   appear on a real stock boot too. Don't count them against stock either way.
+
 > **Architect note (2026-12-11 ~19:30 UTC): the "DCON anomaly" is not a hardware fault; withdraw the power-cycle request.**
 > * **1200x900 is the XO-1 panel's native mode,** not a bogus EDID. Your own verified Stop buttons (1120,30 and
 >   1155,30) only exist on a 1200-wide screen, and our memory sums for 38 used 1200x900x4. Check the "1024x768 this
