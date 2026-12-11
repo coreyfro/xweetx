@@ -33,12 +33,14 @@ if [ $UP != 1 ]; then log "FAIL: SSH not up within 305 s"; exit 1; fi
 T1=$(date +%s.%N)
 awk -v a="$T0" -v b="$T1" 'BEGIN{printf "== power-on(to SSH): %.1f s\n", b-a}' | tee -a "$LOG"
 ssh $SSHO $CARD "echo card-uptime-at-first-contact=\$(cut -d' ' -f1 /proc/uptime); uname -r; ls -la /dev/mem; xo-lock bootid; xo-lock show" 2>&1 | tee -a "$LOG"
+ssh $SSHO $CARD "xo-lock take apps 'Instruction 38 $L (post-boot)'" 2>&1 | tee -a "$LOG"
 [ -n "$PRE" ] && { log "cancelling trial guard (xo-kernel ok)"; ssh $SSHO $CARD 'xo-kernel ok' 2>&1 | tee -a "$LOG"; }
 
 log "launching card-side boot script"
 ssh $SSHO $CARD "mkdir -p /mnt/xosugar-drive/i38/$L && nohup sh /root/i38_boot.sh $L </dev/null >/dev/null 2>&1 & echo launched-pid=\$!" 2>&1 | tee -a "$LOG"
 
-sleep 660   # stay off the card through the 10-untouched-minutes window
+sleep 900   # stay off the card through the idle window AND captures; first poll
+            # lands in the bench/launch phase (passive tail only, never X traffic)
 DONE=0
 for i in $(seq 1 100); do
   if ssh $SSHO $CARD "test -f /mnt/xosugar-drive/i38/$L/DONE" 2>/dev/null; then DONE=1; break; fi
