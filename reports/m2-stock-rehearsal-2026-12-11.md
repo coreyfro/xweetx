@@ -111,12 +111,21 @@ minutes, not seconds; do NOT run competing md5sums while it transfers).
    0 bytes, 0 errors, `tar: short read` rc=1 on both archives). Not OOM (MemAvailable
    180 MB, no oom lines in dmesg); card python is 2.7.18 (no lzma module). The
    earlier "card has xz/unxz" note was wrong — they exist but are inert.
-   **Fix: extract on the Pi (real xz), stream the INNER rootfs tar straight into
-   `xo-sugar-chroot load` on the card** (busybox `tar -xf` over the exec pipe is
-   proven — the lzma transfer used it; dropbear has no SFTP, so no scp). Wire is
-   uncompressed (~2.3 MB/s observed) → ~11-15 min/tree. Runner: Pi-side
-   `m2-load-trees.sh` (tracked job; =LOAD-DONE=/=FAIL markers; reads
-   process_manage log — completion notifications do NOT arrive in this TUI session).
+   **Fix v2 (20:0x UTC): extract on the Pi AS ROOT (sudo NOPASSWD — noted per SOP),
+   stream the INNER rootfs tar into `xo-sugar-chroot load` on the card.** Two prior
+   failures root-caused: (1) card-side extract — inert BusyBox xz stubs above;
+   (2) unprivileged Pi-side extract — `tar: Cannot mknod: Operation not permitted`
+   on the tree's device nodes (dev/zero, udev/devices/loop*, …) as skorpin. Root
+   extraction keeps full fidelity (uid/gid/mode/setuid/devices); the card-side root
+   tar inside `load` restores it all from the headers. Inner-tree choice: **883 →
+   `versions/pristine/883/`** (factory-canonical stock 11.3.0-883; the tarball also
+   carries `versions/run/883/` — the deployed copy — sizes recorded when extracted);
+   **13.2.11 → `versions/run/23/`** (its only version dir). Pi staging cleaned with
+   sudo before re-extract (the partial 1.3G skorpin-owned staging could not be
+   rm'd as the user — sudo rm handles it). Wire stays uncompressed (~2.3 MB/s) →
+   ~11-15 min/tree. Runner: Pi-side `m2-load-trees.sh` v2 (tracked job;
+   =LOAD-DONE=/=FAIL markers; results read via process_manage — completion
+   notifications do NOT arrive in this TUI session).
 2. Verify inner rootfs (now on the Pi before streaming): `<inner>/bin/sh` executable
    (load dies without it), `<inner>/usr/bin/sugar`, du -sh.
 3. Placement via the campaign loader (per tree):
