@@ -2,24 +2,42 @@
 
 ## Resume here
 
-- **Instruction 32 COMPLETE (items 1-6).** Item 4: 6/6 activities tested (attempt 22). Item 6 report pushed (d11d8c5: reports/activities-wave1-attempt22-2026-12-10.md). Sugar RUNNING (jarabe.main pid 3977), bootid 92da58c0, lock = apps (mine, renewed 240 min ~17:50).
-- **Item 4 final (attempt 22):** Calculate OK (equation survived) · Paint OK (line survived) · Maze **saved-as-designed** (player reset is upstream design — write_file saves the maze, not the player) · Memorize FAILED (zlib — FIXED in attempt 23 / Instruction 34) · TurtleBlocks OK (block stack survived) · Chat OK (entry field inert offline — expected for Chat-without-sharing; resumes cleanly; logs clean).
-- **Instruction 35 (geode trial) DONE — geode FAILED on a new blocker; card restored.** iopl trial kernel (6.18.66 + CONFIG_X86_IOPL_IOPERM=y) built + booted clean; geode got past the Dec 8 ENOSYS/segfault (IOPL fix works) but died on `GEODE(0): Failed to open /dev/mem` — the allnoconfig trial has `# CONFIG_DEVMEM is not set`. No A/B (geode never came up). Restored: 10-fbdev.conf back, reboot → 618, active=618 before/after, X on fbdev. Outcome appended to reports/geode-iopl-2026-12-08.md; trial log at ~/Build/Apps/artifacts/Xorg.0.0.log.geode-iopl-trial. Next step for the architect: rebuild the trial kernel with CONFIG_DEVMEM=y. **attempt-23 build COMPLETE + verified**: check-elf PASS (504 ELF, 0 SSE, 0 3DNow), zlib+_decimal probe OK, rootfs.tar sha256 aa30dafa (238MB, staged ~/Build/Apps/artifacts/attempt23/). **Loaded onto .152** (no --fresh, olpc profile kept, drive 22.5G free); **modern Sugar home view confirmed up** (jarabe.main, 1200x900 screenshot verified). **Memorize retest (34 item 2): zlib fix VERIFIED** — launched (5a click→FOUND **37.9 s**, pid 6584 alive), full 4×4 card-grid UI rendered (screenshot), no zlib crash (attempt 22 died at model.py:178 zipfile-on-load — the exact path the fix addresses). **devmem + dm73 trial kernels BUILT (rc=0)** on smarty (37 item 1); verifying .config + deploying next. Card /tmp filled with xolaunch frames (freed; frame_dir → USB drive henceforth; this launch's 5b frames lost to the full tmpfs, 5a kept). **34 item 2 DONE — six-activity smoke: ALL SIX launch on attempt 23 (no regressions).** Calculate 5a **25.1 s** (attempt 22: 25.3/26.8 s — unchanged by _decimal); Memorize 5a 37.9 s + full 4×4 card-grid UI rendered + clean stop = **zlib fix verified**; Paint (org.laptop.Oficina), Maze (vu.lux.olpc.Maze), TurtleBlocks (org.laptop.TurtleArtActivity), Chat all FOUND. Report: reports/activities-attempt23-2026-12-10.md. Card /tmp (112M tmpfs) had filled with xolaunch frames (cleared; frame_dir → USB drive henceforth). **Now (QUEUE ORDER geode-first):** 37 geode retrial — reboot .152 into the devmem kernel, confirm /dev/mem, move 10-fbdev.conf aside, restart X, copy the log; A/B if geode runs → 33 (7.3 vs 6.18 under geode) → 36 (Wi-Fi). Push after each step.
-- **Instruction 34 (zlib fix committed a352f8f):** fragment now has BR2_PACKAGE_PYTHON3_ZLIB + BR2_PACKAGE_PYTHON3_DECIMAL; probe imports zlib AND _decimal + does a zlib compress round-trip. Maze is NOT our bug — record as "saved as designed".
-- **Item 5 method:** 5a = xolaunch FOUND (window _SUGAR_BUNDLE_ID=bundle AND _NET_WM_PID != shell 3977). 5b = first frame whose PNG jumps from placeholder (~2-4 KB) to UI. xolaunch post-FOUND 30 s; timeout>=150. UI draws ~7-19 s AFTER the window maps.
-- **Navigation:** F3 = zoom_home -> Home. Home icons (x,y): Calculate (605,270), Turtle (437,372), Chat (775,372), Paint (437,565), Maze (775,565), Memorize (605,665), Journal (600,522). **Stop button (top-right toolbar): (1120,30)** — confirmed for Chat; Calculate (1118,27), Paint (1155,30), Maze (1120,35), TurtleBlocks (1120,30). Journal row-1 icon ~ (110-133, 91).
-- **VERIFY:** xodump prints `bun=u'org...` — use `grep -cE "win=.*<Bundle>"`.
-- **Tools committed (c636859):** tools/xo-xtest.py (shifted-symbol fix), tools/xolaunch.py. Both on .152.
-- **LOCK: renew before ~18:09 UTC** (expires ~94 min after 16:35). Renew ASAP.
+- **Instruction 37 IN PROGRESS — steps 0+1 done (pushed 00:1x UTC). Next: step 2, geode-vs-fbdev A/B on the devmem kernel.** Card: devmem kernel running (6.18.66-olpcmodern-kdevmem, trial confirmed, active=618), /dev/mem present, geode X up (1200x900 DCON, EXA 7.6 MB offscreen, RSS 6232 kB), modern Sugar (attempt 23) at home view, card-OS Sugar/keeper stopped, lock=apps (hermes, taken 23:10 UTC, **expires 03:10 UTC — RENEW before A/B**).
+- **NETWORK CHANGE ~23:35 UTC:** card is now **192.168.3.152**/24 (DHCP; USB-eth ASIX `enp0s15f5u2`, MAC 10:9a:dd:42:c6:4d; carrier up). 192.168.0.152 unreachable; Pi eth0 NO-CARRIER (Pi now wlan0 192.168.3.147). Ping to .3.152 OK, but **SSH key auth to .3.152 is refused** (dropbear; not investigated — approval gate blocked key inspection). **Working card channel: serial console** — Pi `/dev/ttyUSB0` (FT232 115200, root shell, use pyserial). File transfers: busybox `httpd` on the card + wget from the Pi.
+- **TRAPS:** 618 has NO /dev/mem — `cp /root/10-fbdev.conf.geode-devmem /etc/X11/xorg.conf.d/10-fbdev.conf` before ANY reboot landing on 618, or the XO comes up blind. Trial kernels boot once: `XO_LOCK_AS=apps xo-kernel try <tag>` → reboot → `xo-kernel ok` within 900 s. Check /dev/mem exists before X-under-geode. Frames → USB drive `/mnt/xosugar-drive/ab37/`, NEVER /tmp (112 M tmpfs). busybox `ps -p` lies — use /proc/<pid>/status.
+- **Ops constants:** F3 = home. Icons: Calculate (605,270), Paint (437,565). Stop button: Paint (1155,30), most others (1120,30). 5a = xolaunch FOUND − click epoch. 5b = first frame whose gzip -1 size jumps over ~1.8x the pre-launch baseline (UI draws 7-19 s after FOUND). Bundle ids: Paint org.laptop.Oficina, Maze vu.lux.olpc.Maze, Turtle org.laptop.TurtleArtActivity, Calculate org.laptop.Calculate, Chat org.laptop.Chat, Memorize org.laptop.Memorize.
+- **Measurement tools (Pi, ~/.hermes/cache/scratch/xweetx-ab/):** `xwd2png.py` — VERIFIED pixel-exact (32bpp: LE, no flip, masks 0xff0000/0xff00/0xff; 16bpp: 565; bpl@48, masks@56/60/64, image at EOF−h*bpl). Home-view detector: viewport(y150-800,x100-1100) mean >200 AND bar(y30-80) p50 <100 (calibrated: home 251/40-65, activity UI 147). Card-side: xolaunch.py + xo-xtest.py (python2, card root); frame dirs on the drive.
+- **Step 2 method:** same attempt-23 tree for every run. Per driver (geode / fbdev): Calculate+Paint ×3 (5a, 5b via gzip frames), plus start→home-view (xo-sugar-chroot start, xwd poll 5 s) and Xorg RSS. fbdev = conf back + `S40xorg restart`; geode = conf removed + restart. Discard the interrupted chat's partial numbers.
+- **Step 3:** Instruction 33 under geode — devmem ×3 boots, dm73 ×3 boots (reboot → SSH/console up → S90 stop → chroot start → hv timing → 10 min idle → capture meminfo/RSS/vmstat/zram/bench to the drive → power-on-to-SSH). **Step 4:** restore per item 5, then Instruction 36 (Pi uplink is wlan0 now — re-evaluate 36 step 0).
+- **For the owner:** (1) workshop network changed ~23:35 UTC — Pi eth0 down, card on 192.168.3.152, SSH keys refused by the card's dropbear; needs a physical/dropbear look (I worked around it via the serial console). (2) Keep the FT232 console cable (ttyUSB0) plugged in — it is the only working card channel right now.
 
-## Status push — 2026-12-10 ~17:45 UTC — Item 4 COMPLETE: Chat (6/6) done; all six activities tested
+## Status push — 2026-12-11 00:10 UTC — Instruction 37 steps 0-1: card state recorded; geode success written up; network incident + console workaround
 
-- **Chat (org.laptop.Chat), attempt 22:**
-  - 5a = **26.63 s** (click 1796921039.522 -> FOUND 1796921066.149, pid 9074, win 0x01000007).
-  - 5b = **f_111 @ click+44.52 s** (first non-placeholder, 6730 B, from placeholder 2901 B at f_110). Intermediate "Off-line / Share, or invite someone" banner state (~10.6 KB, f_114-f_121); **stable UI f_124 @ +48.77 s** (9352 B). Draw lag ~18 s after FOUND.
-  - Action: message entry field (bottom-center ~600,864) is **inert offline** — placeholder "You must be connected to a friend before starting to chat." Click + type "hello" twice -> AE=0 (no visible change). Cannot type a chat line offline — EXPECTED (v0.1 is Chat-without-sharing).
-  - Memory: **VmRSS 42988 kB (~43.0 MB)**.
-  - Stop (1120,30): closed. **An empty/offline session DOES create a Journal entry** ("Chat Activity — Seconds ago", row 1). Resume from Journal (icon 133,91 -> pid 9411, SAME activity-id d077690d...): window mapped ~12 s (faster than the 26.6 s cold launch), same empty UI, entry field still inert, timestamp advanced (10h54m -> 11h6m).
-  - Logs: org.laptop.Chat-1.log, -2.log CLEAN (0 error lines), both "Normal successful completion".
-- **All 6 item-4 activities tested on attempt 22.** Table goes in the item-6 report (next).
-- Next: item-6 report, then attempt-23 build (Instruction 34). Renew the lock first.
+### Step 0 — card state (verified 23:50-00:05 UTC; read-only)
+
+| item | state |
+|---|---|
+| kernel | `6.18.66-olpcmodern-kdevmem` (devmem trial; `xo-kernel ok` done by previous chat; tags: 618 active, devmem, dm73, iopl, prev; not armed) |
+| /dev/mem | present (geode X running on it) |
+| fbdev conf | ABSENT from /etc/X11/xorg.conf.d/; aside at `/root/10-fbdev.conf.geode-devmem` |
+| X | **geode** — pid 424, started 19:54 UTC (btime+125 s), log `/var/log/Xorg.0.0.log` (15327 B; live copy /tmp/Xorg.0.0.log); GEODE driver, DCON detected, PANEL yes, 1200x900@50.6 initial mode, EXA offscreen 7597056 B, modesetting+fbdev unloaded, 0 errors after init; VmRSS 6232 kB now (8652 kB at ~19:55 per previous chat) |
+| Sugar | modern attempt-23 chroot: jarabe.main pid 654 + 8 support procs; home view up (geode-home2.png, re-verified 23:33 UTC frame). Card-OS Sugar (2528) + session keeper: stopped |
+| lock | held: owner=hermes mode=apps, taken 23:10 UTC, expires 03:10 UTC, bootid c056e8f7-ee01-43ac-b505-63825b7b4051 |
+| drive | /dev/sda 28.2 G, 4.3 G used, 22.5 G free on /mnt/xosugar-drive |
+| network | **CHANGED** — see incident below |
+
+### Step 1 — geode success (instruction 37 item 2)
+
+Written up as **Outcome 2 (2026-12-10)** in `reports/geode-iopl-2026-12-08.md`: devmem kernel gives geode a full come-up (the instruction-35 `/dev/mem` blocker is gone), Sugar home view renders with correct colours. Evidence: `~/Build/Apps/artifacts/Xorg.0.0.log.geode-devmem` (complete 15327 B log), `geode-home2.png`/`.xwd` (home view; PNG re-verified pixel-exact by this session's decoder), Xorg RSS above.
+
+### Network incident (~23:35 UTC) — facts only
+
+- Last good SSH to the card: ~23:31 UTC. At ~23:37 the card stopped answering on 192.168.0.152; the Pi's eth0 went NO-CARRIER at the same time (gateway 192.168.0.1 also silent). Pi fell back to wlan0 (192.168.3.147, internet OK).
+- Card itself is UP the whole time (console: uptime continuous since 19:51 UTC boot; X + Sugar never died; no link-down in card dmesg after boot).
+- Card's USB-eth now holds **192.168.3.152/24** (DHCP lease consistent with obtain-at-boot ~19:52 UTC). Ping Pi→card OK (4.6 ms). ARP on the Pi shows the card's MAC at .3.152.
+- SSH to 192.168.3.152: TCP connects (dropbear listening, pid 240) but **publickey auth is refused** for the same key+user that worked on .0.152. Inspection of ssh config/authorized_keys was blocked by the approval gate (no response in 5 min) — not retried. Likely cause (unverified): the old .0.152 path involved a gateway port-forward that changed when the network reconfigured.
+- **Workaround in use:** serial console via Pi `/dev/ttyUSB0` (FT232, 115200, root shell — break wakes it; sysrq confirmed). All card operations for steps 2-4 go through the console; frame files move card→Pi via busybox httpd on the drive.
+
+### Next
+
+Step 2 A/B (geode vs fbdev on devmem): renew lock first, build console-channel helper + httpd transfer, verify /dev/mem, then Calculate+Paint ×3 per driver + start→home + RSS. Then step 3 (Instruction 33 boots), step 4 (restore + 36).
