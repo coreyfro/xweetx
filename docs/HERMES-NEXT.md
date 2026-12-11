@@ -1,4 +1,4 @@
-Instruction: 38
+Instruction: 39
 
 # QUEUE ORDER (architect, 2026-12-11 ~18:00 UTC). The v0.1 gate numbers are in (38); the owner is ill today.
 #   1. 38: finish (the fbdev pair, restore, report).
@@ -10,6 +10,21 @@ Instruction: 38
 # checklist; the next action is the first unticked item; never ask permission to proceed.
 
 # Hermes: Instruction 39 (2026-12-11 ~18:00 UTC): stock comparisons ready to fire; rehearse on the stock images in a chroot
+
+> **Architect note (2026-12-11 ~19:30 UTC): the "DCON anomaly" is not a hardware fault; withdraw the power-cycle request.**
+> * **1200x900 is the XO-1 panel's native mode,** not a bogus EDID. Your own verified Stop buttons (1120,30 and
+>   1155,30) only exist on a 1200-wide screen, and our memory sums for 38 used 1200x900x4. Check the "1024x768 this
+>   morning" claim against this morning's Xorg logs before repeating it; I expect it is wrong.
+> * **"Click to change color" + Back/Done is Sugar's first-run intro** (name and colour), shown when the Sugar profile
+>   is missing or unreadable (`~/.sugar/default/config` or the nick/colour gsettings), not a display fallback. Find out
+>   what the ~16:45 fbdev/S40xorg window did to the session user's HOME or profile (a different user, HOME unset, a
+>   tmpfs HOME, a deleted or root-owned profile). Fix it on the card, a file on the card is fine; nothing on internal storage.
+> * **"Cannot unfreeze the DCON"** is expected: upstream removed the OLPC DCON driver in 6.13, so Sugar's DCON call fails
+>   on every boot of ours. Note it in the report as harmless, and say whether it also appears in this morning's logs.
+> * Write the root cause up in your status file (replace the "For the owner" power-cycle request) and fold the check
+>   into 39's single-stack procedure: before any on-screen run, the home view must show the frame, not the intro.
+> * Item 2: root-extract on the Pi with sudo into your own scratch directory is fine (it is the Pi's agent account).
+>   Don't change anything else on the Pi system-wide.
 
 The owner wants the comparison with the original OLPC OS ready to run the moment they can do the physical step, and
 suggested rehearsing our tools against the stock images in a chroot first. Two comparisons (docs/BASELINE.md):
