@@ -715,9 +715,17 @@ bytes of video memory is less then optimal"), and the 50 Hz refresh reads ~215 M
 The owner's idea: there is a vast library of Apple IIe education software, much of it timeless; an emulator puts it
 on the XO, and it makes a good draw benchmark (a fixed 1 MHz machine whose whole screen is redrawn and scaled every
 frame, so frames per second at full emulated speed is a clean number). Joins PARKED-00's benchmark set.
-* **Candidates** (to check on the XO-1: i586, no SSE, 256 MB): LinApple (AppleWin-derived, SDL 1.2, light),
-  AppleWin's Linux frontend (SDL2), MAME's apple2e (accurate but likely too heavy for the Geode). Pick the lightest
-  that runs at 100% speed; build it with our recipes, check-elf clean.
+* **Two benchmark modes (owner):** (1) **at 1 MHz**, the real machine's speed: does it hold 100% with no dropped
+  frames, and how much CPU is left over (idle %, from /proc/stat); (2) **unbound** (throttle off): how fast it can
+  run, reported as a multiple of the real 1.023 MHz. Both with the same disk, the same scripted input and a fixed
+  run length; lean method; each display setup from PARKED-00.
+* **Choosing the engine (owner: no preference among them).** In order: (1) easiest to automate: command-line ROM
+  and disk, a throttle switch, a way to script keystrokes, a speed or frame counter it reports itself; (2) high
+  fidelity: runs the education titles correctly; (3) then, as a tiebreak, easiest to make look Sugar-native.
+  Candidates, to score against those on the XO-1 (i586, no SSE, 256 MB): MAME's apple2e (the most accurate and the
+  most scriptable: `-nothrottle`, `-bench`, Lua; but likely too heavy for the Geode, and "too slow at 1 MHz" is
+  itself a result), AppleWin's Linux frontend (SDL2; check for a built-in benchmark mode), LinApple (AppleWin-
+  derived, SDL 1.2, light). Report a table: each criterion, each candidate, with evidence; the architect picks.
 * **Sugar:** wrap it as an activity (launch, a disk picker from the Journal, Stop saves nothing it can't resume).
 * **Rights, before anything ships in an image or is shown publicly:** the Apple IIe ROMs are Apple's copyright, and
   most classic education titles (MECC and others) are still owned by someone. The image ships the emulator only; the
