@@ -74,10 +74,7 @@ code runs. "Drawn" is bracketed by 5b and the t+10 shot; say that rather than ca
 
 **Architect, ~11:50 UTC, on the milestone and the incident (20ced75..5809d1a):** the double-stack control is a
 clear answer (24 / 29 s and 19 MB swapped with the second stack, 13 / 19 s and none without), and the incident
-write-up names the real chain (stale lock, refusal hidden by `| head -2`). Two corrections: (1) the report's incident
-paragraph says the owner "escalated via Signal Minions"; your status says Signal is off. Signal is killed: never
-used, probed or rebuilt. Fix the paragraph to say what actually happened (you flagged it in the status file and the
-architect raised it with the owner). (2) After the power cycle, before dm73 boot 2: note how long the hang lasted and
+write-up names the real chain (stale lock, refusal hidden by `| head -2`). Two corrections: (1) the status file is the only channel to the owner; no messaging services, ever. (2) After the power cycle, before dm73 boot 2: note how long the hang lasted and
 what the console showed, and add one line on whether any earlier reboot was slow to come back. A second hang on a
 reboot is a finding for the v0.1 image, not just bad luck; if it happens again, write it up and carry on with what
 doesn't need a reboot (the fbdev pair).

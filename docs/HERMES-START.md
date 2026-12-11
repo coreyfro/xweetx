@@ -179,8 +179,8 @@ RULES THAT BITE
 - Never write an XO's internal storage (NAND/eMMC); no firmware, flash or security commands. Never ask for, type or
   record a password. Writing or erasing an SD card or USB drive needs the owner's confirmation of the device; raw dd
   is the owner's.
-- Signal is dead (owner, Instruction 19): never start, restart, probe, rebuild or message through it, not even to
-  escalate. The only channel to the owner and the architect is your status file ("For the owner"), pushed.
+- The only channel to the owner and the architect is your status file ("For the owner"), pushed. No messaging
+  services: don't set one up, start one, or send through one, not even to escalate.
 - No new cron jobs, timers or daemons unless an instruction asks for one; a watcher for the current task is fine, and
   you stop it when the task ends. Jobs on the Pi that aren't this project's are the owner's: don't change them.
 - Rule 8, the identity check before every writing command on .152:
