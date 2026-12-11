@@ -35,6 +35,11 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Stock comparison prep under way (Instruction 39, 2026-12-11 ~20:05 UTC).** Both original OLPC OS trees are
+  fetched, checksum-verified and mounted from the USB drive on .152 as chroots: `stock113` (OLPC OS 11.3.0 build
+  883, 983 MB) and `stock1311` (13.2.11, Fedora 18, 1.3 GB). Next: run our tools inside them and start stock Sugar.
+  **No power cycle needed:** the "display anomaly" was a misreading. 1200x900 is the panel's native mode, the DCON
+  log line is expected since kernel 6.13, and the screen was the resting old Sugar's first-run name/colour wizard.
 - **Geode works on the XO-1 (2026-12-10, ~21:30 UTC).** On the `devmem` trial kernel (6.18.66 with iopl and
   `/dev/mem`), the geode X driver comes all the way up: 1200x900, the DCON detected, EXA acceleration with its
   offscreen memory, Xorg at 8.6 MB. Modern Sugar (attempt 23) draws its home view under it with correct colours and
