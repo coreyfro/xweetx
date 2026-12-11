@@ -17,17 +17,27 @@ L=${1:?usage: i38_boot.sh LABEL}
 DM=/mnt/xosugar-drive
 D=$DM/i38/$L
 
-# THE DRIVE MUST BE MOUNTED FIRST. On the 2026-12-11 07:25 boot the script
-# started ~30 s after boot but the drive only mounted at +37 s (dmesg), so
-# mkdir/exec-log landed on the rootfs and the mount later covered the whole
-# artifact tree. Wait for the mount (up to 240 s); fail loudly if it never comes.
+# THE DRIVE MUST BE MOUNTED FIRST — and nothing else will mount it early: the
+# only mounter in the whole flow is xo-sugar-chroot's mount_drive(), which runs
+# AFTER this script's own setup (start -> do_mount). On the 2026-12-11 07:25
+# boot the old script created its artifact tree on the rootfs ~10 s before
+# chroot's mount_drive covered it; on the 08:19 redo a passive wait-for-mount
+# FATAL'd after 240 s because nothing would ever mount it. So mount it HERE,
+# the same way (LABEL=XOSUGAR, noatime), before any mkdir. chroot's mount_drive
+# is idempotent (mounted || ...) and becomes a no-op.
 i=0
-until grep -q " $DM " /proc/mounts 2>/dev/null; do
-  mount -a 2>/dev/null || true
+while ! grep -q " $DM " /proc/mounts 2>/dev/null; do
+  DEV=$(blkid -L XOSUGAR 2>/dev/null | head -1 | cut -d: -f1)
+  [ -z "$DEV" ] && DEV=$(blkid 2>/dev/null | grep 'LABEL="XOSUGAR"' | head -1 | cut -d: -f1)
+  [ -z "$DEV" ] && DEV=$(blkid -t TYPE=ext4 -o device 2>/dev/null | grep "^/dev/sd" | head -1)
+  if [ -n "$DEV" ] && [ -b "$DEV" ]; then
+    mount -o noatime "$DEV" "$DM" 2>/dev/null && break
+  fi
   i=$((i+1))
-  if [ $i -gt 120 ]; then echo "FATAL: $DM never mounted (waited 240 s)" >&2; exit 1; fi
+  if [ $i -gt 90 ]; then echo "FATAL: could not mount XOSUGAR drive (last DEV='$DEV', i=$i)" >&2; exit 1; fi
   sleep 2
 done
+grep -q " $DM " /proc/mounts || { echo "FATAL: $DM not mounted after mount attempts" >&2; exit 1; }
 mkdir -p "$D" || { echo "FATAL: cannot mkdir $D" >&2; exit 1; }
 exec >>"$D/log" 2>&1
 

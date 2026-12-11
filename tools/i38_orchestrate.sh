@@ -50,6 +50,11 @@ sleep 750   # stay off the card through the idle window AND captures; later poll
             # land in the launch/bench phase (passive tail only, never X traffic)
 DONE=0
 for i in $(seq 1 100); do
+  if ssh $SSHO $CARD "grep -q FATAL /root/i38_boot-$L.nohup.log 2>/dev/null" 2>/dev/null; then
+    log "FAIL: card script reported FATAL — nohup log follows:"
+    ssh $SSHO $CARD "cat /root/i38_boot-$L.nohup.log" 2>&1 | tee -a "$LOG"
+    break
+  fi
   if ssh $SSHO $CARD "test -f /mnt/xosugar-drive/i38/$L/DONE" 2>/dev/null; then DONE=1; break; fi
   ssh $SSHO $CARD "tail -2 /mnt/xosugar-drive/i38/$L/log 2>/dev/null; tail -2 /root/i38_boot-$L.nohup.log 2>/dev/null" 2>/dev/null | tee -a "$LOG"
   sleep 30
