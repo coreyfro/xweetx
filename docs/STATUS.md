@@ -33,12 +33,11 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 - **Geode works on the XO-1 (2026-12-10, ~21:30 UTC).** On the `devmem` trial kernel (6.18.66 with iopl and
   `/dev/mem`), the geode X driver comes all the way up: 1200x900, the DCON detected, EXA acceleration with its
   offscreen memory, Xorg at 8.6 MB. Modern Sugar (attempt 23) draws its home view under it with correct colours and
-  no artifacts. Both trial kernels (6.18 `devmem`, 7.3 `dm73`) are on the card. Next: geode vs fbdev timings, then
-  6.18 vs 7.3 under geode. **Catch (2026-12-11, ~01:00 UTC):** under geode the activities open but never draw;
-  the screen stays on the launch placeholder, and they take 42-63 s to open instead of about 25 s. **Update (~01:40
-  UTC):** fbdev does the same today (Calculate 49-66 s, no UI drawn), so it isn't geode. The likely cause is the new
-  measuring method (a screenshot every 2 s on a 433 MHz CPU). Hermes reruns a lean control (no capture loop) to check
-  this, then 618 if needed. Report: `reports/geode-iopl-2026-12-08.md`.
+  no artifacts. Both trial kernels (6.18 `devmem`, 7.3 `dm73`) are on the card. **Solved (2026-12-11, ~02:30 UTC):** the activities that "never drew" were
+  a measuring problem. Taking a screenshot every 2 s starved the 433 MHz CPU. Without that loop, Calculate opens in
+  29.3 s under geode and 29.5 s under fbdev (one run each; it was 25.1 s on the release kernel), and draws fully under
+  both. Next (Instruction 38): 6.18 against 7.3 under geode, three boots each, with launch times; that is the v0.1
+  gate. Reports: `reports/geode-iopl-2026-12-08.md`, `reports/lean-control-geode-redo-2026-12-11.md`.
 - **The geode X driver gets much further (2026-12-10, ~18:00 UTC).** On a trial kernel with iopl, geode loads,
   takes over from fbdev and reaches screen setup; then it stops for want of `/dev/mem`, which the kernel didn't have.
   That's now on in the XO-1 kernel config (with system RAM still off-limits), and Instruction 37 retries geode on
