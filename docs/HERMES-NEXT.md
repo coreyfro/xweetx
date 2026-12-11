@@ -79,6 +79,16 @@ what the console showed, and add one line on whether any earlier reboot was slow
 reboot is a finding for the v0.1 image, not just bad luck; if it happens again, write it up and carry on with what
 doesn't need a reboot (the fbdev pair).
 
+**Architect, ~16:25 UTC, on the two resets under load after the power cycle:** good catch running the console
+logger first. A silent cut (no panic, no shutdown, empty pstore) under load, starting only after the XO was handled,
+points first at power: the AC adapter or its plug, or a flat battery. Before any more timed boots: (1) read
+`/sys/class/power_supply/*/uevent` on the card now (AC online, battery status, capacity, voltage, current,
+temperature) and put it in the report; (2) log the same once a minute to the USB drive during every remaining run,
+so a recurrence shows what the power did just before; (3) if AC is offline or the battery is low, stop and write it
+under "For the owner", then do the work that needs no load (the report, the medians you have, 33 item 3 from the
+captures). Count dm73 boot 3 as lost and redo it once power checks out. A third reset with AC online and a healthy
+battery is a finding for the v0.1 image (7.3 under load); write it up and move on to the fbdev pair on devmem.
+
 **Done when** (copy into Resume here as the checklist; budgets in brackets):
 - [ ] `tools/i38_measure.py` committed [15 min]
 - [ ] dm73's `.config` has `CONFIG_DEVMEM=y`, `CONFIG_STRICT_DEVMEM=y`, `CONFIG_X86_IOPL_IOPERM=y` (quote the lines)
