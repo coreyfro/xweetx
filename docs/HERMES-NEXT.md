@@ -54,12 +54,21 @@ proven from dmesg and the script, the lost tree was rescued, and the fix mounts 
 Instruction 37 and the refused SSH key (SSH works again, the owner confirmed). Replace it now with Instruction 38's
 checklist and the card's current state; a fresh chat reads that block first and would act on the old one.
 
+**Architect, ~09:50 UTC, on devmem1 attempt 2 (9564409..df23949): the Paint root cause is right, and Calculate at
+13.0 s / 18.7 s is the most important number so far.** Every earlier Calculate 5a was 25-30 s. The difference I
+suspect is the one Sugar stack: before today the card-OS keeper ran a second sugar-session and metacity alongside
+the chroot Sugar. That matters for the v0.1 image, so measure it rather than guess. **New item, after devmem boot 3's
+measurements and bench, same boot:** start the card-OS keeper again (as the card boots it), wait until its
+sugar-session and metacity are up, then launch Calculate twice, lean, and record 5a/5b plus MemAvailable and swap
+used. Stop the keeper again before you reboot. [20 min]
+
 **Done when** (copy into Resume here as the checklist; budgets in brackets):
 - [ ] `tools/i38_measure.py` committed [15 min]
 - [ ] dm73's `.config` has `CONFIG_DEVMEM=y`, `CONFIG_STRICT_DEVMEM=y`, `CONFIG_X86_IOPL_IOPERM=y` (quote the lines)
   [10 min; if missing, rebuild with build-alt-kernel.sh and redeploy, 90 min]
 - [ ] devmem boot 1, 2, 3: each with single-stack check, start→home, the meminfo/RSS/vmstat/zram capture, the bench,
   Calculate 5a/5b, Paint 5a/5b, power-on→SSH, in the report [30 min per boot]
+- [ ] double-stack control on devmem boot 3: keeper back on, Calculate ×2, MemAvailable, swap [20 min]
 - [ ] pushed after the third devmem boot
 - [ ] dm73 boot 1, 2, 3: the same [30 min per boot]
 - [ ] lean fbdev pair on devmem: Calculate ×3, Paint ×3 [40 min]
