@@ -34,7 +34,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
   `/dev/mem`), the geode X driver comes all the way up: 1200x900, the DCON detected, EXA acceleration with its
   offscreen memory, Xorg at 8.6 MB. Modern Sugar (attempt 23) draws its home view under it with correct colours and
   no artifacts. Both trial kernels (6.18 `devmem`, 7.3 `dm73`) are on the card. Next: geode vs fbdev timings, then
-  6.18 vs 7.3 under geode. (From Hermes's chat; its report isn't pushed yet.)
+  6.18 vs 7.3 under geode. **Catch (2026-12-11, ~01:00 UTC):** under geode the activities open but never draw;
+  the screen stays on the launch placeholder, and they take 42-63 s to open instead of about 25 s. Hermes is checking
+  fbdev next, then whether it's geode's acceleration. Report: `reports/geode-iopl-2026-12-08.md`.
 - **The geode X driver gets much further (2026-12-10, ~18:00 UTC).** On a trial kernel with iopl, geode loads,
   takes over from fbdev and reaches screen setup; then it stops for want of `/dev/mem`, which the kernel didn't have.
   That's now on in the XO-1 kernel config (with system RAM still off-limits), and Instruction 37 retries geode on
