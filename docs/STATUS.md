@@ -38,11 +38,14 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 - **Geode works on the XO-1 (2026-12-10, ~21:30 UTC).** On the `devmem` trial kernel (6.18.66 with iopl and
   `/dev/mem`), the geode X driver comes all the way up: 1200x900, the DCON detected, EXA acceleration with its
   offscreen memory, Xorg at 8.6 MB. Modern Sugar (attempt 23) draws its home view under it with correct colours and
-  no artifacts. Both trial kernels (6.18 `devmem`, 7.3 `dm73`) are on the card. **6.18 under geode done; the second Sugar was the slowdown (2026-12-11, ~10:50
-  UTC):** medians of 3 boots: start to home view 31 s; Calculate's window by about 13 s, on screen by about 19 s;
-  Paint the same; about 158 MB available at idle, no swap. With the card's second Sugar turned back on, Calculate went
-  back to 24 / 29 s and the XO swapped about 19 MB. So the v0.1 image must run one Sugar. 7.3 boot 1 looks the same
-  (home 32 s, Calculate 13 / 19 s). **Solved (2026-12-11, ~02:30 UTC):** the activities that "never drew" were
+  no artifacts. Both trial kernels (6.18 `devmem`, 7.3 `dm73`) are on the card. **The v0.1 gate numbers are in: modern Sugar under geode on Linux 6.18 and 7.3
+  (2026-12-11, ~16:30 UTC; medians of 3 boots each).** Start to home view 31 s on both; Calculate's window by ~13 s,
+  on screen by ~19 s, on both; Paint the same (19-20 s on screen); memory available at idle 158 MB (6.18) vs 162 MB
+  (7.3), next to no swap on either; reboot to SSH 54 s vs 62 s (7.3 is ~8 s slower to boot, as on 2026-12-06).
+  Same compute speed. So for Sugar, the two kernels perform the same; 7.3 boots a little slower and has ~3 MB more
+  free. Running one Sugar instead of two halves cold launch time (Calculate 24 s with the card's second Sugar,
+  13 s without), so the v0.1 image runs one. Still to come in Instruction 38: fbdev launch times on 6.18, putting the
+  card back to normal, and the report. Report: `reports/kernel-73-vs-618-geode-2026-12-11.md`. **Solved (2026-12-11, ~02:30 UTC):** the activities that "never drew" were
   a measuring problem. Taking a screenshot every 2 s starved the 433 MHz CPU. Without that loop, Calculate opens in
   29.3 s under geode and 29.5 s under fbdev (one run each; it was 25.1 s on the release kernel), and draws fully under
   both. Next (Instruction 38): 6.18 against 7.3 under geode, three boots each, with launch times; that is the v0.1
