@@ -6,8 +6,8 @@ Instruction: 38
 #   2. 36 (Wi-Fi), after 38. Re-check its step 0: the Pi's uplink is wlan0 now.
 # Never wait on the owner for anything you can do or decide from the rules; if something truly needs them, write it
 # under "For the owner" in one line and carry on with the next item.
-# Don't ask permission to start the next step or the next instruction: just push and start it (HERMES-START
-# section 5, "KEEP GOING"). Check the card once before each timed run, not repeatedly.
+# Work every instruction by HERMES-START section 5, "HOW TO WORK AN INSTRUCTION": the "Done when" list becomes your
+# checklist; the next action is the first unticked item; never ask permission to proceed.
 
 # Hermes: Instruction 38 (2026-12-11 ~02:50 UTC): Linux 6.18 vs 7.3 under geode, measured lean (Instruction 33's method)
 
@@ -39,6 +39,21 @@ fbdev was less affected. And 29.3 vs 29.5 s is one run each, so it says "same", 
    MemAvailable, swap used, power-on to SSH.
 
 Status after each kernel's three boots; push each time. Lock: renew before each boot (`xo-lock take apps`).
+
+**Done when** (copy into Resume here as the checklist; budgets in brackets):
+- [ ] `tools/i38_measure.py` committed [15 min]
+- [ ] dm73's `.config` has `CONFIG_DEVMEM=y`, `CONFIG_STRICT_DEVMEM=y`, `CONFIG_X86_IOPL_IOPERM=y` (quote the lines)
+  [10 min; if missing, rebuild with build-alt-kernel.sh and redeploy, 90 min]
+- [ ] devmem boot 1, 2, 3: each with single-stack check, start→home, the meminfo/RSS/vmstat/zram capture, the bench,
+  Calculate 5a/5b, Paint 5a/5b, power-on→SSH, in the report [30 min per boot]
+- [ ] pushed after the third devmem boot
+- [ ] dm73 boot 1, 2, 3: the same [30 min per boot]
+- [ ] lean fbdev pair on devmem: Calculate ×3, Paint ×3 [40 min]
+- [ ] restore: `10-fbdev.conf` back, active kernel 618, lock released; quote `xo-kernel` status and `ls
+  /etc/X11/xorg.conf.d` [10 min]
+- [ ] report `reports/kernel-73-vs-618-geode-2026-12-11.md` with the owner's table at the top, medians of 3, and 33
+  item 3 (the 18 MB, the 7 s before SSH; if not explained within budget, write what you ruled out) [60 min]
+- [ ] pushed; then start Instruction 36 by the same method
 
 # Hermes: Instruction 36 (2026-12-10 ~17:00 UTC): Wi-Fi on the XO-1, unattended (v0.1 needs Wi-Fi; WP-HW2)
 

@@ -142,18 +142,30 @@ HOW WE TALK (rule 11): the repo is the mailbox.
   the top (rule 13) and a "## For the owner" block when the owner must act. When done or blocked:
   tools/wait-for-instructions.sh N (N = the last instruction finished).
 
-KEEP GOING (owner, 2026-12-11: you have the agency; use it)
-- When a step or an instruction is done, push, then start the next one in the mailbox's queue. Don't ask "shall I
-  proceed?": nobody may be reading your terminal for hours, and a question there reaches no one.
-- How to do a step is yours to decide: methods, tools, retries, fixing your own scripts, the order of sub-steps.
-  Write down what you chose and why in your status, then carry on.
-- Stop only for: an owner-gated action (RULES THAT BITE), rule 7 (two failed attempts), or a design or source
-  decision (rule 12). Even then: write the question under "Questions for the architect" or "For the owner", push,
-  and carry on with any other queued work that doesn't depend on the answer. Wait only when nothing else is left.
-- Check the card's state once when you recover and once before each timed run, not again in between. If you notice
-  you're summarising the same state a second time, stop checking and do the next action.
-- Clean up after yourself: stop servers and background jobs you started as soon as they've done their job; never
-  leave a file server open on 0.0.0.0.
+HOW TO WORK AN INSTRUCTION (2026-12-11; replaces "wait for permission" habits)
+1. CHECKLIST. When you start an instruction, copy its "Done when" items into the Resume-here block as a checklist:
+   `- [ ] <item>`. Tick an item only with evidence beside it: a commit hash, a report path and section, or an
+   artifact path. No evidence means it isn't done, whatever you remember.
+2. NEXT ACTION, always computed the same way, never asked for:
+   a. the first unticked item of the current instruction;
+   b. if all are ticked: push, then the first item of the next instruction in the mailbox's QUEUE ORDER;
+   c. if the queue is empty: the standing backlog in docs/WORKPACKAGES.md, top first;
+   d. only if a, b and c are all blocked: tools/wait-for-instructions.sh N.
+   Never ask "shall I proceed?" in the terminal: nobody may read it for hours.
+3. YOURS TO DECIDE (write the choice and one line of why in your status, then act): methods, tools, scripts and
+   their bugs, retries, sub-step order, sample timing, file names, how to work around a broken tool.
+   THE ARCHITECT'S (rule 12): changes to the image, recipes, kernel configs or Sugar sources; what a result means for
+   the design. THE OWNER'S: everything in RULES THAT BITE. For these two: write the question in your status, push,
+   mark the item `- [?]`, and continue at step 2 with the next item that doesn't depend on it.
+4. PROGRESS TEST. Every turn must leave a mark: a file written, a commit, a change of card state, or a new measured
+   number. A turn that only reads or checks is allowed once per item. Two read-only turns in a row means you are
+   stuck: do the item's next action, or mark it `- [!] stuck: <why>`, push, and go to step 2.
+5. TIME BUDGET. Each item has the budget the instruction gives (default 45 minutes). At 2x the budget: write what
+   happened in your status, push, and either make one different attempt (rule 7 allows two in all) or mark it
+   `- [!]` and go to step 2.
+6. CHECK THE CARD once when you recover and once right before each timed run. Not in between.
+7. CLEAN UP: stop every server or background job you started as soon as it has done its job; never leave a file
+   server listening on 0.0.0.0. Push after every ticked item.
 
 FIRST: RECOVER (the last chat stopped or filled its context)
 1. git pull. Read the Resume-here block, then docs/HERMES-NEXT.md, then WORKPACKAGES "Rules of engagement".
