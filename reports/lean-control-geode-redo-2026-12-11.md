@@ -82,8 +82,10 @@ above the launcher at +30 s.
 
 - **The capture loop was the problem** — for fbdev (5a ~50 s -> ~29.5 s lean) and
   for geode (created-but-never-drew -> draws lean). The 433 MHz Geode's render
-  path is starved by the 2 s capture loop; fbdev's direct-framebuffer path was
-  less affected, which is why only geode appeared "broken".
+  path is starved by the 2 s capture loop. Correction (architect, Instruction 38,
+2026-12-11): fbdev did not draw under the loop either (calcF1 frame at FOUND+20 s),
+so the loop hurt BOTH drivers — do not read the fbdev 5a as proof it was less
+affected. And 29.3 vs 29.5 s is one run each: it says "same", not "geode is faster".
 - **No NoAccel check is needed** (the note: "only if geode still doesn't draw" —
   it does).
 - Per the standing plan, **Instruction 33 (6.18 vs 7.3) should run under geode**
