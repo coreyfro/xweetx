@@ -105,19 +105,31 @@ minutes, not seconds; do NOT run competing md5sums while it transfers).
   usr/ inside it; top level also has skeleton security/, sys/, proc/, lost+found/).
 
 **Plan (reuse campaign tooling, no hand-rolled mounts):**
-1. Stage-extract on the card: `xz -dc <lzma> | tar -xf - -C m2-stock/x883|x1311/`
-   (card has xz/unxz; BusyBox tar has no -z but xz pipes pre-decompressed data).
-2. Verify inner rootfs: `<inner>/bin/sh`, `<inner>/usr/bin/sugar`, du -sh.
-3. Feed each inner tree through the campaign loader:
-   `(cd <inner> && tar -cf - .) | XO_SUGAR_TREE=stock113 xo-sugar-chroot load`
-   (same for stock1311). The tool empties /mnt/xosugar-drive/trees/NAME, unpacks,
-   bind-mounts proc/sys/dev/dev/pts/run/dbus/tmp/.X11-unix onto /mnt/xosugar-NAME,
-   validates /bin/sh, and on `start` handles olpc user, video group, machine-id,
-   session dbus, avahi policy — all previously debugged edge cases. Tree names
-   stock113/stock1311 satisfy its [a-z0-9] rule.
-4. Sanity per tree: etc/os-release PRETTY_NAME, python version (usr/bin/python*),
-   activities dir (Calculate/Paint ids vs metadata §2), libX11.so.6 + libXtst.so.6
-   present, xwd binary present?, usr/bin/sugar*.
+1. ~~Stage-extract on the card~~ — **FAILED 19:28 UTC, root-caused:** the card's
+   `xz`/`unxz`/`lzma` are all BusyBox v1.37.0 multicall stubs (`/usr/bin/xz ->
+   ../../bin/busybox`) that silently emit NOTHING on real .xz streams (pipe test:
+   0 bytes, 0 errors, `tar: short read` rc=1 on both archives). Not OOM (MemAvailable
+   180 MB, no oom lines in dmesg); card python is 2.7.18 (no lzma module). The
+   earlier "card has xz/unxz" note was wrong — they exist but are inert.
+   **Fix: extract on the Pi (real xz), stream the INNER rootfs tar straight into
+   `xo-sugar-chroot load` on the card** (busybox `tar -xf` over the exec pipe is
+   proven — the lzma transfer used it; dropbear has no SFTP, so no scp). Wire is
+   uncompressed (~2.3 MB/s observed) → ~11-15 min/tree. Runner: Pi-side
+   `m2-load-trees.sh` (tracked job; =LOAD-DONE=/=FAIL markers; reads
+   process_manage log — completion notifications do NOT arrive in this TUI session).
+2. Verify inner rootfs (now on the Pi before streaming): `<inner>/bin/sh` executable
+   (load dies without it), `<inner>/usr/bin/sugar`, du -sh.
+3. Placement via the campaign loader (per tree):
+   `(cd <inner> && tar -cf - .) | ssh card 'XO_SUGAR_TREE=stock113|stock1311 xo-sugar-chroot load'`
+   The tool empties /mnt/xosugar-drive/trees/NAME, unpacks, bind-mounts
+   proc/sys/dev/dev/pts/run/dbus/tmp/.X11-unix onto /mnt/xosugar-NAME, validates
+   /bin/sh, and on `start` handles olpc user, video group, machine-id, session dbus,
+   avahi policy — all previously debugged edge cases. Tree names satisfy its
+   [a-z0-9] rule. Stock trees carry their OWN /home/olpc profile from the image
+   (no keep/ dir yet) — stock fidelity preserved.
+4. Sanity per tree (post-load, via `xo-sugar-chroot run`): etc/os-release PRETTY_NAME,
+   python version (usr/bin/python*), activities dir (Calculate/Paint ids vs metadata
+   §2), libX11.so.6 + libXtst.so.6 present, xwd binary present?, usr/bin/sugar*.
 
 **Single-Sugar-stack procedure for the stock-Sugar attempt (item 3b).** The card's
 resting sugar is NOT init-spawned directly: `/etc/init.d/S90xweetx-session` runs
