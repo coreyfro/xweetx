@@ -711,6 +711,20 @@ bytes of video memory is less then optimal"), and the 50 Hz refresh reads ~215 M
 * **Decides:** the default driver and depth in the image (the architect's call from the numbers, owner leaning
   16-bit).
 
+### PARKED-00b: an Apple IIe emulator as an activity and a benchmark (pinned 2026-12-11 by the owner)
+The owner's idea: there is a vast library of Apple IIe education software, much of it timeless; an emulator puts it
+on the XO, and it makes a good draw benchmark (a fixed 1 MHz machine whose whole screen is redrawn and scaled every
+frame, so frames per second at full emulated speed is a clean number). Joins PARKED-00's benchmark set.
+* **Candidates** (to check on the XO-1: i586, no SSE, 256 MB): LinApple (AppleWin-derived, SDL 1.2, light),
+  AppleWin's Linux frontend (SDL2), MAME's apple2e (accurate but likely too heavy for the Geode). Pick the lightest
+  that runs at 100% speed; build it with our recipes, check-elf clean.
+* **Sugar:** wrap it as an activity (launch, a disk picker from the Journal, Stop saves nothing it can't resume).
+* **Rights, before anything ships in an image or is shown publicly:** the Apple IIe ROMs are Apple's copyright, and
+  most classic education titles (MECC and others) are still owned by someone. The image ships the emulator only; the
+  user supplies the ROM and the disks, unless a ROM or title is clearly free to redistribute (verify the licence and
+  record it). This is the owner's call to make, not an agent's.
+* **When:** after v0.1, with or after PARKED-00.
+
 ### PARKED-01: 88W8388 firmware reverse engineering (pinned 2026-11-09 by the owner)
 *"Seems like something agents could do if they believed in themselves!"* Kept here so it isn't forgotten.
 * **Idea:** understand, and eventually modify or replace, the 88W8388's firmware. Possible goals, from small to
