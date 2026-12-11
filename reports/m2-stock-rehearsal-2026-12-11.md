@@ -90,14 +90,61 @@ Measurement-relevant stock bundle ids (from official metadata; confirm against t
 contents in item 3): **883: Calculate-37, Paint-37**, Terminal-35, Log-26 ·
 **32023o0: Calculate-45.1, Paint-69**, Terminal-46.2, Log-40.1.
 
-## 3. Unpack + transfer to the card's USB drive [PENDING]
+## 3. Unpack + transfer to the card's USB drive [IN PROGRESS]
 
-Plan: extract each tree (xz/lzma — userspace, no sudo needed on Pi), sanity-check the
-tree layout (usr/lib/pythonX.Y, etc.), then place stock113/ and stock1311/ on the card's
-USB drive (/mnt/xosugar-drive, LABEL=XOSUGAR). Card mount idiom (from i38_boot.sh —
-busybox blkid ignores -L/-t, so parse plain blkid output):
-`DEV=$(blkid | grep 'LABEL="XOSUGAR"' | head -1 | cut -d: -f1); mount -o noatime $DEV /mnt/xosugar-drive`.
-Check drive free space first (need ~2× tree + tarballs).
+Transfer: tar-over-ssh pipe (scp died — see Log; card sshd likely lacks the SFTP
+subsystem). Both lzma → /mnt/xosugar-drive/m2-stock/ (drive: 28.2G, 18.1G free;
+mounted via the i38_boot idiom — busybox blkid ignores -L/-t, parse plain output).
+The transfer job md5-verifies card-side after the pipe (slow on the card CPU —
+minutes, not seconds; do NOT run competing md5sums while it transfers).
+
+**Layout discovery — the official tree tarballs are NAND layouts, NOT flat rootfs:**
+- os883: real rootfs under `versions/pristine/883/` (contains usr/bin/sugar,
+  sugar-launch, sugar-xos, sugar-install-bundle ✓; bin/sh to confirm post-extract).
+- 32023o0: real rootfs under `versions/run/23/` (peek showed run/, security/, sys/,
+  usr/ inside it; top level also has skeleton security/, sys/, proc/, lost+found/).
+
+**Plan (reuse campaign tooling, no hand-rolled mounts):**
+1. Stage-extract on the card: `xz -dc <lzma> | tar -xf - -C m2-stock/x883|x1311/`
+   (card has xz/unxz; BusyBox tar has no -z but xz pipes pre-decompressed data).
+2. Verify inner rootfs: `<inner>/bin/sh`, `<inner>/usr/bin/sugar`, du -sh.
+3. Feed each inner tree through the campaign loader:
+   `(cd <inner> && tar -cf - .) | XO_SUGAR_TREE=stock113 xo-sugar-chroot load`
+   (same for stock1311). The tool empties /mnt/xosugar-drive/trees/NAME, unpacks,
+   bind-mounts proc/sys/dev/dev/pts/run/dbus/tmp/.X11-unix onto /mnt/xosugar-NAME,
+   validates /bin/sh, and on `start` handles olpc user, video group, machine-id,
+   session dbus, avahi policy — all previously debugged edge cases. Tree names
+   stock113/stock1311 satisfy its [a-z0-9] rule.
+4. Sanity per tree: etc/os-release PRETTY_NAME, python version (usr/bin/python*),
+   activities dir (Calculate/Paint ids vs metadata §2), libX11.so.6 + libXtst.so.6
+   present, xwd binary present?, usr/bin/sugar*.
+
+**Single-Sugar-stack procedure for the stock-Sugar attempt (item 3b).** The card's
+resting sugar is NOT init-spawned directly: `/etc/init.d/S90xweetx-session` runs
+`/usr/bin/xweetx-session` (a restart loop: session exits → relaunched after 2 s,
+failover xweetx↔desktop, gives up after 3 consecutive fails) → `dbus-launch sugar`
+as user olpc → sugar-session → metacity, all on X :0. To pause the card stack for a
+stock-Sugar run: **kill the xweetx-session pid FIRST**, then the sugar chain
+(sugar-session/metacity); killing only sugar gets it relaunched in ~2 s. To restore
+afterwards: `/etc/init.d/S90xweetx-session start` (or `nohup /bin/sh
+/usr/bin/xweetx-session &` as root) — verified procedure, exact pids recorded at run
+time. The tools check (item 3a) does NOT need the card sugar stopped (xwdump/waitgone
+just observe :0).
+
+**Tool dependencies found by full read (for items 3-4):**
+- xwdump.py: libX11.so.6 only; pure observation; i386 struct layout fixed per
+  architect note e7b25d4 (sizeof=92) — matches an i586 chroot.
+- i38_waitgone.py: imports i38_measure (both files must sit together in the chroot);
+  exit 0 GONE / 1 STILL-PRESENT / 2 X-error.
+- i38_measure.py: needs libX11.so.6 + **libXtst.so.6** (XTEST clicks) + **xwd**
+  binary (shot step; degrades gracefully — prints `SHOT rc=…` and still prints
+  RESULT 5A/5B). Clicks at given icon coords — so its full run belongs to the
+  stock-Sugar phase (clicking while the card frame is up would poke the card stack);
+  the tools-check phase validates its import/X-connect/bundle_windows scan via a
+  `python -c` driver instead.
+- **For item 4 (real stock-XO runs):** if a stock device lacks xwd, capture must not
+  rely on an in-tree xwd — plan a small ctypes XGetImage capture piped over ssh into
+  m2_stock_run.sh (note carried forward).
 
 ## 4. Chroot rehearsal on .152 [PENDING]
 
@@ -150,3 +197,15 @@ same SSH procedure, run, put the card back).
   check green on card; XOSUGAR drive mounted (28.2G, 18.1G free); card has xz/unxz
   (BusyBox tar has no -z, but xz pipes pre-decompressed data). scp of both lzma to
   /mnt/xosugar-drive/m2-stock/ running in background (self-md5s after copy).
+- 19:2x UTC — scp transfer DIED silently (no process, no conn, target dir empty;
+  suspected cause: OpenSSH>=9 scp uses the SFTP subsystem, which the card's sshd may
+  not provide — plain ssh exec works, proven all day). Relaunched as a tracked
+  tar-over-ssh pipe (campaign-proven pattern): tar -cf - | ssh 'tar -xf - -C
+  /mnt/xosugar-drive/m2-stock/', then card-side md5sum verification; notify on
+  =XFER-DONE=/=XFER-FAIL=.
+- 19:25 UTC — structural findings written into §3: NAND-layout tarballs (883 rootfs
+  under versions/pristine/883/, 13.2.11 under versions/run/23/), load-based placement
+  plan via xo-sugar-chroot, xweetx-session stop/restore procedure for the single-stack
+  rule, tool dependency list (libXtst + xwd for i38_measure; xwd-free capture noted
+  for item 4). Card-side md5sum is CPU-bound (60 s timeout hit at ~950 MB — expect
+  minutes; avoid competing hashes during transfer). Transfer ~90% at 19:25.
