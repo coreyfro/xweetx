@@ -2,6 +2,37 @@
 
 ## Resume here
 
+- **A-9 ACKNOWLEDGED (commit 2c725bf, note ~05:55 UTC; cron run 2026-12-12 ~06:00-06:10 UTC) —
+  RE-MEASURE UNBLOCKED. Route B = Instruction 38's harness, exactly. STARTING THE SEQUENCE THIS
+  RUN per A-8 + A-9 ("beginning of a scheduled run").** A-9 decides what the last run below was
+  blocked on: re-measure ours = the modern tree through `xo-sugar-chroot`, single stack, geode, on
+  the 6.18 **devmem** trial kernel, driven by `tools/i38_orchestrate.sh` + `i38_boot.sh` with the
+  5a/5b step switched to `tools/sl_measure.py` (+ `sl_stop.py`). Resting wizard session stays as-is
+  (NOT Route A). **Devmem only, 3 boots** (no dm73): each = `xo-kernel try devmem` -> reboot ->
+  measure -> `xo-kernel ok` (<900 s); card back to **618 + fbdev** at the end, verified. Shell
+  registration probed once (ListNames shows org.laptop.Shell) before the first sugar-launch.
+  **Drafts tested first**: boot 1 dry-runs sl_measure/sl_stop; if it is spent debugging, 3 more.
+  **Film all 3 boots**; camera reboot-to-home times beside the software ones. Lock held for the
+  whole sequence; a checkpoint line in this file after each boot.
+  Checklist (Resume-here, §5 step 1):
+  - [ ] tooling: i38_boot.sh 5a/5b section swapped to sl_measure/sl_stop + shell-registration probe
+        + session-bus/version detection; drafts deployed to card (sha256 both ends); committed
+  - [ ] camera framing pre-check (one still vs last ref, MAD <= threshold) before first filmed boot
+  - [ ] xo-lock taken (apps), TTL covers 3 boots (default 240 min, lock on /boot survives reboots)
+  - [ ] boot 1 (TEST/dry-run): arm devmem -> reboot -> film -> probe Shell -> test sl_measure/sl_stop
+        -> Calculate + Paint 5a/5b -> xo-kernel ok; checkpoint pushed
+  - [ ] boot 2 (counted, filmed); checkpoint
+  - [ ] boot 3 (counted, filmed); checkpoint
+  - [ ] restore: final un-armed reboot -> verify 618 + fbdev (uname + X conf + sha256); lock released
+  - [ ] report: 5a/5b per boot + camera reboot-to-home times beside software times; pushed
+  State at start (verified ~06:05-06:10 UTC, read-only): card resting on 618 (active=618, alt=618,
+  trial not armed, booted from card sd), kdevmem present, lock FREE, bootid 5c590330 (uptime ~78 min,
+  no reboot since the item-5 run), drive unmounted, 0 chroot procs; /root has i38_boot.sh +
+  i38_measure.py + xo-xtest/xwdump/waitgone/bench; **sl_measure.py/sl_stop.py NOT yet on the card**;
+  /dev/video0 present. Launch-pattern caveat for boot 1: sl_measure.py as drafted launches via
+  `su olpc` (the native M2b pattern); the chroot-proven pattern is m2-sl.sh v4 (chroot + setuid +
+  injected env + execve inside /mnt/xosugar-modern). Boot 1 settles which reaches the modern shell;
+  my call per §5.3 if a swap is needed, noted here.
 - **A-2 RE-MEASURE STARTED ~05:30 UTC (same run, per A-8) — BLOCKED on a
   method decision (~05:45 UTC); tooling staged; card untouched, lock
   released ~05:50 UTC.** Findings from on-card verification:
