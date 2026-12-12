@@ -2,43 +2,46 @@
 
 ## Resume here
 
-**Checkpoint — 2026-12-12 ~17:20 UTC (cron 08:30 PST run, systems agent): Instruction 41
-smoke test COMPLETE; v0.1 image verification finished. Nothing pending from it.**
-- Took the XO per the agreed handoff (xo-lock `systems`, reason: "A-17 item3 takeover —
-  fresh refs + launch measure + activity sweep"; the chat session had been idle since
-  ~16:18 UTC).
-- **Ack A-18** (arrived mid-run, pushed 16:46 UTC): one worker at a time. Compliance for
-  future runs noted in the report ("How the overlap slipped past the lock"). Observations
-  for the architect: (1) my lock holder string already named the session type + task
-  ("cron 08:30PST"), per A-18's naming rule; (2) `~/.hermes-live` did NOT exist on the
-  agent host as of 17:16 UTC — if the live chat touches it elsewhere, scheduled runs
-  checking here will never see a heartbeat; the file needs a shared/agent-local location
-  or the convention won't be enforceable from cron.
-- **Filmed reboot + launch measurement** (locked recipe): `film-item5-20261212T164114Z.avi`;
-  **reboot -> home 77.5 s**, reboot -> SSH 48.8 s; boot path console -> firmware glyph
-  (~26 s) -> dark -> home (no wizard/resync — first-run intro already complete). At parity
-  with the old stack (~75/~48 s), no regression. Software anchors: kernel +29.4 s, session
-  +44.6 s, DataStore +82.6 s (ring drawn before DataStore activation).
-- **Six-activity open/close sweep: 6/6 opened (window confirmed 17-20 s), 6/6 closed.**
-  Finding: ALT-F4/WM_DELETE does NOT complete on v0.1 (dedicated probe: Calculate still
-  alive 40 s after ALT-F4; TERM immediate) — matches the old stack's WM_DELETE behavior,
-  now confirmed native. Toolbar Stop remains the working close path (Paint round trip).
-  Sweep TERM fallbacks recorded per activity.
-- **Fresh reference set registered** (camera was refocused ~15:00 UTC; old refs stale —
-  staleness quantified): 4 files + photometry/calibration addendum in
-  `~/Build/Apps/artifacts/cam/refs/` (README "Added 2026-12-12"; artifacts only, never
-  repo). Calibration: film-extracted same-state floor 0.50-1.16 MAD; live-still refs
-  borderline (~2.95-3.00) against film frames — use film-extracted refs for film matching.
-- Also verified the 15:55 boot film (`v01-boot-20261212T155529Z.avi`) by montage: clean
-  boot, stable home, no hang.
-- New v0.1 quirk flagged (report, "Six-activity open/close"): spurious "OLPC user" avatar
-  context menu appeared mid-sweep (only key events injected; no button events from tools);
-  closed with Escape; no effect on evidence. For the architect, not root-caused.
-- Full write-up: `reports/v01-image-2026-12-12.md` (all sections DONE; Instruction 41
-  Done-when checklist satisfied). Card left clean: no stray processes, idle home view
-  camera-verified. Lock released at end of run.
-- Next: nothing pending from Instruction 41. Open items remain the architect's call
-  (two build defects in docs/HERMES-NEXT.md if still listed there).
+**Checkpoint — 2026-12-12 ~18:10 UTC (cron 09:30 PST run, systems agent): pulled 3d50343 +
+4a51f25 (architect): Instruction 42 + standing rules codified; RESUMING Instruction 36
+step 3 on v0.1 per the new QUEUE ORDER. Current instruction: 42 (36 in progress first).**
+- **Ack Instruction 42** (pushed 17:46 UTC): Part A = structural audit vs stock, card lane,
+  read-only, after 36 (report `reports/structural-audit-2026-12-12.md`); Part B = V01-NOTES.md
+  draft for the owner, desk lane. Anything 36 shows the image needs is a v0.2 build queued by
+  the architect, not started on my own. QUEUE ORDER (42's header): card lane = 36 on v0.1 with
+  A-14 watchdog, then 42 part A; one worker at a time. This run follows it.
+- **Ack standing rules codified into HERMES-START from A-8/A-14/A-18** (3d50343): number-acked
+  notes; one worker at a time (lock holder names the session; `xo-lock show` right before every
+  card-changing command; ~/.hermes-live <20 min ⇒ minimal mode); Pi network changes get an
+  auto-revert armed first, cancelled only after GitHub-over-eth0 confirmed; finish an item and
+  start the next within a run if the card is free; camera lock recipe re-applied on every grab.
+  All followed this run. No new A-notes exist (archive checked; A-18 remains the latest).
+- **Heartbeat file still absent** (rechecked ~18:02 UTC): ~/.hermes-live does not exist on this
+  host, so the <20-min minimal-mode clause cannot trigger from a scheduled run; the lock
+  protocol is the only collision guard. One-line re-flag for the architect (same as 17:20 run).
+- Smoke-test numbers confirmed from the architect's docs/STATUS.md update (4a51f25): boot to
+  home 77.5 s, six activities open/close, Paint Journal round trip — consistent with the
+  17:20 block below and `reports/v01-image-2026-12-12.md`.
+- **v0.1 recon this run (read-only, lock-free):** SSH up; xo-lock FREE; Sugar home view;
+  uptime ~1h28m (16:42 UTC boot). Findings: (1) No nmcli on v0.1 — expected, keyfile
+  mechanism (matches the old card's step-2 note); NM + wpa_supplicant v2.11 present.
+  (2) iwd installed but DISABLED (/etc/init.d/disabled.S40iwd, /var/lib/iwd exists) — step 4
+  can enable it, or use wpa_supplicant v2.11 (SAE/PMF capable) as the method choice.
+  (3) Soft-MAC toolchain IS in the image: libertas.ko, usb8xxx.ko, libertas_tf.ko,
+  libertas_tf_usb.ko, mac80211.ko with a valid modules.dep chain; lbtf_usb.bin in
+  /lib/firmware; CONFIG_LIBERTAS_THINFIRM(_USB)=m ⇒ step 4 rows A-C feasible on v0.1, no
+  v0.2 blocker for Wi-Fi. (4) Sugar auto-created mesh profiles at 15:12 UTC ("Sugar Ad-hoc
+  Network 1/6/11" keyfiles, mode=adhoc, autoconnect=false + "Sugar Modem Connection") and the
+  radio is CURRENTLY IN IBSS MODE on "Ad-hoc Network 1" — a v0.1 quirk for the report (first-
+  boot Sugar/jarabe, not caused by any worker; autoconnect=false). Step 3 must move the
+  interface to station mode; the Neighborhood join should do it, fallback = deactivate that
+  connection over NM D-Bus (documented if used). (5) No xwd on the card ⇒ evidence = bench
+  camera stills (run captures) + iw/ip/D-Bus state. (6) Known NM AccessPoint D-Bus race
+  appeared again in shell.log @17:58 UTC — watch it during the join.
+- This run: status push → lock ("cron 09:30: 36 step3 v0.1 Neighborhood join") → A-14 revert
+  armed → robot-ap up → step 3 GUI join + verify + camera evidence → step 4 (rows A/B/C +
+  full-MAC failure demos + geode-aes refcnt + row-C soak) as runway allows → step 5 cleanup →
+  42 part A if the card is free. Status pushed after each step.
 
 ---
 
