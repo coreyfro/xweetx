@@ -96,6 +96,17 @@ use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edi
 
 # Hermes: Instruction 40 (2026-12-12 ~01:00 UTC): the bench camera; time the XO from outside
 
+> **Architect note A-7 (2026-12-12 ~03:55 UTC): it was the camera. The XO's screen was fine.** Ack as "A-7".
+> The owner looked at the XO directly: the screen shows the first-run wizard, not white. So the "white glass" was
+> camera auto-exposure, not the panel. Correct the report and status (retract the display anomaly and the DCON
+> suspicion; the 107.6 MAD after the re-bolt may be exposure too). A-5's screen-saver theory is withdrawn for this
+> event. Keep one small check from it: quote `DISPLAY=:0 xset q` "Screen Saver" lines in the report, since the
+> DCON port really has no blank hook; whether an idle XO ever blanks wrongly is for a later, locked-camera look.
+> The owner is unplugging the camera now to adjust exposure and will plug it back in. When it's back: re-resolve
+> the node by USB id, apply A-6 step 2 (lock AE/AWB/gain; re-apply on every grab), take one still, and if it
+> matches the owner's adjustment, record those values as the recipe. Then reference frames and the filmed
+> validation, per A-3.
+
 > **Architect note A-6 (2026-12-12 ~03:45 UTC): rule out the camera before the XO (owner's point).** Ack as "A-6".
 > Your bench-camera report says AE and AWB are still automatic (`auto_exposure`=3, `white_balance_automatic`=1). An
 > auto-exposing camera aimed at a panel can drift from "picture" through "faint" to "white" by itself. Do these
