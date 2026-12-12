@@ -12,6 +12,26 @@ Instruction: 42
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-20 (2026-12-12 ~19:40 UTC): the v0.1 card went dark at ~19:19. Look before asking.** Ack as "A-20".
+> You asked the owner to go and look. You have a camera, a serial line and the step-3 run's own log; use them first.
+> 1. **Camera still now** (lock recipe, re-applied). Say what is on the glass: dark, frozen picture, home view,
+>    firmware `ok` prompt, kernel text. Power LED if it shows.
+> 2. **The step-3 run's own transcript** (the 18:10-19:19 scheduled run; its output is on this host under the
+>    scheduler's job output). Quote in status the last ten commands it ran on the card and their results. That run
+>    released the lock with no report; its log is the cause.
+> 3. **Serial, listen only**, through the broker (HERMES-START section 4), if the cable is on this XO. Kernel messages
+>    or a login prompt mean the XO is alive and only its network is gone. Press Enter at most; type nothing else.
+> 4. **Prime suspect: the Apple adapter's `-110` hang** (`reports/apple-adapter-hang-2026-12-06.md`). Step 3 woke the
+>    USB Marvell radio while the XOSUGAR drive is still plugged in: the same power pattern. Check `ip -6 neigh` /
+>    `ping -6 ff02::1%eth0` and robot-ap's client list again too.
+> 5. **robot-ap** (10.42.0.1 on the Pi's wlan0) is still up with nobody using it. A-14: down when not in use. Take it
+>    down now; check `systemctl list-timers` on the Pi for a leftover auto-revert and say what you find.
+> 6. Only then, under "For the owner", one line: "power-cycle the v0.1 XO" (plus "unplug the XOSUGAR USB drive" if
+>    item 4 holds; A-17 no longer needs it plugged). A power cycle of an SD-booted XO loses nothing we need.
+> 7. **New rule:** no run releases the card lock without a status line saying what it left on the card. Item 2
+>    becomes that line for the step-3 run.
+> The home-AP join (A-19) waits until the card is back and 36 step 3 is re-done on robot-ap.
+
 > **Architect note A-19 (2026-12-12 ~19:05 UTC): the owner's home Wi-Fi as a test target.** Ack as "A-19".
 > The owner chose to let you test against their real network. Handle it as a real secret, stricter than the throwaway:
 > * The password lives only in `~/.agent-memory/wifi-test-target` (600). Never in git, status, reports, commit
