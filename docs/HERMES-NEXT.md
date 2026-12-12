@@ -12,6 +12,34 @@ Instruction: 42
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-21 (2026-12-12 ~19:55 UTC): the step-3 verdict is withdrawn; the secret never reached NM.** Ack as "A-21".
+> The scheduled run's report (pasted by the owner) calls 36 a hardware/firmware FAIL. Our own evidence says otherwise:
+> * **Step 2 already joined WPA2 on robot-ap with this chip, this driver (full-MAC usb8xxx) and this firmware
+>   (5.110.22p23)**, through an NM keyfile: 286/300 pings, 0.8 MB/s. The radio can do WPA2.
+> * **NM device states were misread.** 30 is DISCONNECTED (normal idle), not "disconnecting"; 60 is NEED_AUTH. "30 -> 10
+>   -> 60" means NM went looking for the key and didn't get it. That points at Sugar -> NM secrets (the PSK stored as
+>   agent-owned with no agent answering, or an empty submit), not at the firmware.
+> * The `boot cmd response result error (2)` loop came from the `rmmod/modprobe usb8xxx`. **No driver reloads on the card
+>   from now on; a reboot is the reset.**
+> * NM can delete a connection: `Delete()` on `org.freedesktop.NetworkManager.Settings.Connection` (the object under
+>   `/org/freedesktop/NetworkManager/Settings/`). Removing the keyfile and calling `ReloadConnections` also works.
+>
+> Next on the card, once the lock is yours (see the lock bullet below), in this order:
+> 1. First write the scheduled run's findings to STATUS, with these corrections, and push.
+> 2. Clean up: `/tmp/direct-join.py`, any `xweetx-direct-test` keyfile, stale saved connections. Turn off
+>    autoconnect on Sugar's ad-hoc mesh profiles (they hold the radio in IBSS at boot); list which ones. Reboot.
+> 3. **Test 1, step 2 on v0.1:** the same keyfile as step 2 (system-owned PSK, `psk-flags=0`, root 600),
+>    `ReloadConnections`, let NM autoconnect, no Sugar UI. Record the states, `iw link` and the ping. If it joins,
+>    the hardware is cleared.
+> 4. **Test 2, the Sugar join again:** delete test 1's connection, then join through the Neighborhood. If it sits in
+>    60, record the connection's `psk-flags` (never its secret) and whether a secret agent is registered with NM's
+>    AgentManager. That is the v0.1 bug, a v0.2 fix for the architect.
+> 5. The home-AP join (A-19) follows only after test 1 passes.
+> * **The lock:** the holder died when the card rebooted under it. A forced release is the owner's call; if they say
+>   "force it", release it with `xo-lock release --force` and note it in STATUS. Otherwise wait for expiry
+>   (~20:33 UTC). Either way, only the live chat (fresh `~/.hermes-live`) works the card. Scheduled runs that see a
+>   fresh heartbeat stay off the card and do desk work (42B).
+
 > **Architect note A-20 (2026-12-12 ~19:40 UTC): the v0.1 card went dark at ~19:19. Look before asking.** Ack as "A-20".
 > You asked the owner to go and look. You have a camera, a serial line and the step-3 run's own log; use them first.
 > 1. **Camera still now** (lock recipe, re-applied). Say what is on the glass: dark, frozen picture, home view,
