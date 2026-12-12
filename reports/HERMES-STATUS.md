@@ -2,6 +2,33 @@
 
 ## Resume here
 
+- **Owner note (2026-12-11 ~23:20 UTC, out-of-band):** camera taken to the hardware
+  store for a fastener to bolt it to the table; LEFT IN PLACE but the mount is now
+  sub-optimal. No active dependency tonight (all captures are xwd-over-SSH; console
+  logger stopped in 38). ACTION before any physical M2 run that uses the camera rig:
+  verify the camera is still aimed/secured, or re-seat it after the owner re-bolts.
+- **Architect note A-1 (1397408) ACKNOWLEDGED — "A-1 doing".** Method change for all
+  measurements: launch via `sugar-launch <bundle_id>` (D-Bus to org.laptop.Shell — shell
+  sees the launch; run as session user with the shell's DISPLAY +
+  DBUS_SESSION_BUS_ADDRESS from /proc/<pid>/environ); 5a/5b = sugar-launch → window
+  `_SUGAR_BUNDLE_ID`/viewable on EVERY system incl. ours (re-measure ours 3 boots,
+  618 + driver 38 used; click numbers from 38 kept as second column); icon positions
+  only for the optional click check (found from xwd frame at run time, never hard-coded).
+  Vision budget: ≤2 calls/question, else program (xwininfo/xprop/D-Bus/files) or `[?]`.
+  KEYRING: Cancel only, NEVER type/set a password (RULES THAT BITE) — complied so far
+  (only Cancel clicked); appears on BOTH 883 and 13.2.11 chroots; cause: chroot has no
+  PAM login (gnome-keyring normally unlocked at login); time not counted against stock.
+  Queued after 39: re-measure ours via sugar-launch (3 boots) per A-1. All future
+  architect notes are numbered — ack each in status.
+  **A-1 LIVE-VERIFIED on stock1311 ~23:45 UTC (report §4d):** Calc 5a=39.0s/5b=39.1s;
+  Paint 5a≈30s/5b≈37s (placeholder-window first, real window ~7s later); stop 5/5
+  clean. Two corrections to A-1's assumptions: (1) 1311's sugar-launch does NOT
+  delegate to the shell — it asks GetBundlePath then execs the activity itself
+  (verify 883's + ours the same way before relying on it); (2) sugar3's
+  get_environment() omits SUGAR_VERSION/SUGAR_BUNDLE_VERSION → Paint's telemetry
+  KeyErrors — fixed by /root/m2-sl.sh v4 injecting all three SUGAR_* vars (+detach
+  `&` lesson: without it the ssh channel attaches to the activity and polling
+  deadlocks). Runner (item 4) being built on this proven pattern.
 - **SCHEDULER NOTE (owner-approved 2026-12-11, out-of-band):** Hermes cron job
   **c38d63fa6241** ("xweetx-mailbox-30m", `0,30 * * * *`, workdir
   ~/Build/Personal/xweetx, deliver origin): pull xweetx; acknowledge changed
