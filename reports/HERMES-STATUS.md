@@ -2,6 +2,46 @@
 
 ## Resume here
 
+- **INSTRUCTION 40 STARTED ~01:35 UTC (bench camera, ca0f0a7)** — done-when copied
+  from the instruction:
+  - [x] Camera found on the Pi, settings locked + recorded — DONE ~01:55 UTC:
+        H264 USB Camera 05a3:9422 (Sonix/ARC) -> /dev/video0 (+ metadata nodes;
+        node NOT stable across replugs -> tools re-resolve by USB id). Formats
+        MJPG (1080p/720p/800x600/640x480 @15-30fps) + YUYV, NO H264 stream despite
+        the name. LOCKED: MJPG 1920x1080 @ 15 fps (v4l2-ctl --set-parm=15; recorded
+        in reports/bench-camera-2026-12-12.md). v4l2-ctl+ffmpeg already installed.
+  - [ ] Framing still confirmed by owner — STILL CAPTURED ~01:50 UTC
+        (cam/probe-171837.png 720p + probe-1080p.png; vision check: privacy PASS,
+        nothing beyond XO/bezel; panel dominant but bezel margin left/top/bottom;
+        soft + LCD moiré, fine for MAD). Owner asked (status file): accept framing
+        vs re-aim so panel fills frame; + crop-for-report approval.
+  - [x] tools/cam_grab.sh + tools/cam_match.py committed — DONE ~01:25 UTC (report
+        bench-camera-2026-12-12.md): grab verified end-to-end (USB-id node
+        resolution, parm re-apply, one frame/call, timestamped paths in cam/);
+        match verified: self MAD 0.0, same-scene MAD 7.5 MATCH (noise floor ~7.5,
+        threshold 12 sensible), caught the real pre/post-re-aim framing change
+        (MAD 37 DIFFERS) — unintentional validation. Mask-artifact note: write tool
+        redacted the hex literal 05a3 in cam_grab.sh once; fixed via split literal.
+  - [ ] Reference frames labeled (dark, boot splash, firmware/boot loader, desktop,
+        hang/error if any) [30m]
+  - [ ] Verification: film a warm reboot of the card's resting setup at 5 fps;
+        camera-detected timings match the software log within 1 s [45m]
+  - [ ] Update docs/M2-STOCK-CHECKLIST.md: camera first for M2a/M2b, SSH fallback [20m]
+  - [ ] Report reports/bench-camera-2026-12-12.md; card as found; camera idle; push;
+        then 36.
+  Privacy rules (RULES THAT BITE): capture ONLY during runs/framing checks; no
+  always-on recording/streaming/HTTP/audio; frames -> ~/Build/Apps/artifacts/cam/
+  or the USB drive, NEVER the repo; cropped stills in reports only AFTER owner
+  approves via the status file; frame shows beyond the bench -> STOP + ask owner to
+  re-aim; v4l-utils+ffmpeg apt-install on the Pi OK (note in status); python helper
+  in a home venv, nothing else system-wide. OWNER STATUS: camera left in place but
+  mount SUB-OPTIMAL (owner at hardware store for a fastener).
+  **DISCOVERY RESOLVED ~01:47 UTC:** initial lsusb showed no UVC device because the
+  owner had unplugged the camera to focus it on his laptop (dmesg confirms the
+  disconnect/reconnect cycle; owner note: "should be stable"). Replugged: camera =
+  H264 USB Camera 05a3:9422. /dev/video19-35 = Pi5 internal video cores (pispbe +
+  rpi-hevc-dec), not cameras. v4l2-ctl + ffmpeg were already installed (no apt).
+  Framing question filed under "For the owner".
 - **Owner note (2026-12-11 ~23:20 UTC, out-of-band):** camera taken to the hardware
   store for a fastener to bolt it to the table; LEFT IN PLACE but the mount is now
   sub-optimal. No active dependency tonight (all captures are xwd-over-SSH; console
@@ -70,6 +110,22 @@
 - **TRAPS:** 618 has NO /dev/mem — put `10-fbdev.conf` back before ANY reboot landing on 618 or the XO comes up blind. Trial kernels boot once: `xo-kernel try <tag>` -> reboot -> `xo-kernel ok` within 900 s. Frames -> USB drive, NEVER /tmp (112 M tmpfs). Card's busybox blkid silently ignores -L/-t (plain-grep fallback works). **Card's xz/unxz/lzma are inert BusyBox stubs (silent no-op on real .xz; python 2.7, no lzma module) — decompress on the Pi; card sshd is dropbear (no SFTP → no scp; exec pipes work).** Card's busybox also lacks pkill (kill explicit pids); /proc pattern-kills self-match the killer's own `sh -c` cmdline (lexicographic order hits it first) — enumerate read-only, then kill explicit pids. **Card rootfs = OLD Sugar stack ONLY (python2.7 jarabe 0.94-era; /usr/bin/sugar wrapper ends `exec sugar-session` + metacity; resting first-run wizard with empty gconf profile is its NORMAL state — complete once or ignore, measurements TERM it anyway); the MODERN stack (python3.14 jarabe; GSETTINGS_BACKEND=keyfile wrapper fix) lives ONLY in the USB trees via xo-sugar-chroot — that's what measurements use.** 1200x900 = native panel mode (not a bogus EDID); "Cannot unfreeze the DCON" + ohm ServiceUnknown = expected/benign on 6.13+. Terminal background-job completion notifications do NOT arrive in this TUI session — poll results with process_manage (poll/log) instead. Card clock accurate ±1 s vs Pi. Poll background jobs directly every few minutes (owner directive, 2026-12-11). Rule 7: the self-mount fix was the last try at the mount problem — if artifacts are lost again, mark [!], push, write it up.
 
 ## For the owner
+
+- **Bench camera framing — YOUR CONFIRMATION NEEDED (Instruction 40 item 2, ~01:50 UTC):**
+  camera found (H264 USB Camera 05a3:9422 on /dev/video0, stable per your note),
+  formats probed (MJPG 1080p/720p/800x600/640x480 @15-30fps + YUYV — no H264 stream
+  despite the name), test grab OK. Framing still:
+  `~/Build/Apps/artifacts/cam/probe-171837.png` (1280x720, MJPG grab). My vision
+  check: XO screen dominates the frame showing the resting first-run wizard (color
+  step); **privacy PASS — nothing beyond the XO/bezel is visible**; slightly soft +
+  LCD moiré (fine for frame-matching). Two questions: (1) the lit panel does NOT
+  fill the frame edge-to-edge (bezel margin left/top/bottom) — accept this framing,
+  or adjust aim/zoom so the panel fills it? (2) May I include a CROP of this still
+  in the report (privacy rule: cropped stills need your OK via this file)? Settings
+  I plan to lock: MJPG 1920x1080@15 (more panel pixels than the 720p probe; 5 fps
+  recording needs ≤15) with node re-resolved by USB id each grab (replug changes the
+  node number). Meanwhile building cam_grab.sh + cam_match.py (item 3) — no captures
+  beyond the single probe; nothing streamed/recorded.
 
 **Display "anomaly" — CORRECTION: no power cycle needed; request withdrawn.**
 
