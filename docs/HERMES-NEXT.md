@@ -12,6 +12,20 @@ Instruction: 42
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-19 (2026-12-12 ~19:05 UTC): the owner's home Wi-Fi as a test target.** Ack as "A-19".
+> The owner chose to let you test against their real network. Handle it as a real secret, stricter than the throwaway:
+> * The password lives only in `~/.agent-memory/wifi-test-target` (600). Never in git, status, reports, commit
+>   messages, command lines, logs or camera stills. Type it into Sugar's dialog with `xo-xtest type -` (stdin), and
+>   check the dialog masks it before any still is taken.
+> * The SSID: ask the owner in your chat (their message lost it to redaction); in the repo write "home AP" only.
+> * Use: one Sugar Neighborhood join to the home AP (the real-world v0.1 test), ping its gateway and one HTTPS fetch;
+>   then **delete the connection from the XO** (the NM keyfile under /etc/NetworkManager/system-connections and any
+>   Sugar copy) and say so. The robot-ap tests (rows A-C, WPA3) stay on robot-ap.
+> * Don't leave the XO joined to the home network unattended, and never with SSH or other services reachable there
+>   beyond what v0.1 ships.
+> * Heartbeat (A-18): the live chat creates and touches `~/.hermes-live` itself on every turn; that's the whole
+>   mechanism. Scheduled runs on the same host and user see it. If they don't, say exactly why.
+
 v0.1 boots and passes its smoke test. Before anyone compares it with the original OS, we need to know what the
 original OS does at idle that v0.1 doesn't (the owner asked: "are we measuring before the OS is structurally
 complete?"). A lighter OS that is lighter only because it leaves things out is not a fair win.
