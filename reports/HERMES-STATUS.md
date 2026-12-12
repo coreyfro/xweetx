@@ -2,6 +2,24 @@
 
 ## Resume here
 
+> **🔴 ESCALATION — CARD OFF-NETWORK, RB4 BLOCKED (this run ~09:25-09:55 UTC).**
+> The bench XO card (192.168.0.194) went unreachable between runs. Verified healthy at
+> end of last run (~08:5x UTC: resting wizard up, lock free, xwd 2160875 B) and nothing
+> touched it since — it dropped on its own. Evidence it's really down, not a moved lease:
+> SSH timeouts x3, ping 100% loss, no ARP, mDNS dead, and a threaded TCP/22 sweep of ALL
+> 192.168.0.1-254 found ZERO hosts; serial /dev/ttyUSB0 silent 5 s (caveat: that port's last
+> log is Nov-15 XO-1 era, may not even be wired to this card). **This blocks A-11's RB4 and
+> the restore-after — both need the card.** A bounded SSH-retry loop (~14 min) runs in this
+> session; if the card returns, RB4 + restore execute automatically. If it does not, this
+> needs a physical power/cable check by the owner (I can't reach it any other way). No agent
+> action available until it's back on the network. Details: report §"RB4 blocked".
+
+- **A-11 5 fps camera re-read DONE (this run):** home arrival at film-time **96.4 / 103.8 /
+  106.2 s** (boot1/rb2/rb3), 0.2 s resolution, via new `tools/cam_timeline.py` (cam_match method
+  per-frame; home ref + full MAD calibration in refs/README.md). rb1 = clean negative control
+  (no sustained match). The earlier 3-s-sampling estimates (≈102/109/112) ran ~5.2-5.8 s high —
+  coarse-method bias, now corrected. boot1/rb2 land inside the software 96-104 s band; rb3 is
+  2.2 s above its top edge. Report §"Camera column — full 5 fps re-read".
 - **A-9 DONE + verified; A-10 DONE (this run, pushed).** Re-measure: 4 valid cycles
   (boot1 dry fbdev+618; RB2/RB3 geode+kdevmem counted 1/3, 2/3; a9-restore = restore
   verification + 4th reproducibility point); RB1 = wrong-config data point (geode needs
@@ -714,3 +732,33 @@ Instruction 33 (6.18 vs 7.3 boot A/B) should run **under geode** now that geode 
 - **Instruction 39 confirmed fully done** (M2-STOCK-CHECKLIST.md 158 lines committed 600a839
   incl. Instruction-40 camera-first update; m2-stock-rehearsal report committed 6611947).
   Checklist gained the A-10 launcher-cost note this run. **Next per queue order: 36 (Wi-Fi).**
+
+## 2026-12-12 00:30 PST run (08:30-10:0x UTC) — A-11 acked, 5 fps re-read done, RB4 BLOCKED (card down)
+
+- **git pull brought A-11** (commit acd5a80, ~08:50 UTC): the counted geode+devmem total is
+  **2 of 3, not 3 of 3** — only RB2 (1/3) + RB3 (2/3) qualify (dry boot1 was fbdev+618, RB1
+  failed). This resolved my flagged Q-A9-1 exactly. Acked (d22b0b3); labels corrected in the
+  report table + status; Q-A9-1 block marked RESOLVED.
+- **A-11's 5 fps camera re-read DONE** (the part that needs no card): new `tools/cam_timeline.py`
+  (cam_match.py method — 160x90 gray MAD — applied per frame across each whole film; arrival =
+  first of >=3 consecutive MATCH frames). Home reference `refs/20261212-sugar-home-t126s-rb3.png`
+  (vision-verified idle home view) + full per-pair MAD calibration filed in refs/README.md.
+  **Home arrival (film-time, 0.2 s step): boot1 96.4 s (fr 482), rb2 103.8 s (fr 519),
+  rb3 106.2 s (fr 531); rb1 = no sustained match (clean negative control).** The prior 3-s
+  sampling (≈102/109/112) ran ~5.2-5.8 s high — coarse-method bias, corrected. boot1/rb2 inside
+  the software 96-104 s band; rb3 2.2 s above its top. Calibration caught a real trap: the
+  inherited 12.0 threshold false-positives on the teal boot splash (MAD ~6.0) AND wizard-resting
+  (~10.4); 3.0 separates home (<=1.1) from both. Boot-path states vision-identified (console ->
+  teal splash -> dark X-init w/ cursor -> home). Report §"Camera column — full 5 fps re-read".
+- **RB4 + restore-after BLOCKED — card off-network (~09:25-10:0x UTC).** Card verified healthy at
+  end of last run and untouched since; dropped on its own. Ruled out a moved lease: threaded
+  TCP/22 sweep of all 192.168.0.1-254 = ZERO hosts; ping 100% loss; no ARP; mDNS dead; SSH
+  timeout x3; serial ttyUSB0 silent 5 s (port's last log is Nov-15 XO-1 era — may not be wired
+  to this card). **Escalated at top of Resume-here for a physical power/cable check.** Bounded
+  ~14-min SSH-retry loop running in this session; if the card returns, RB4 (same sequence, filmed)
+  + restore execute, then this checkpoint is extended. Nothing else on the A-9/A-10/A-11 thread
+  is blocked on the card.
+- **Committed + pushed this run:** d22b0b3 (A-11 ack + label fixes), then this checkpoint +
+  cam_timeline.py + report camera-column/RB4-blocked sections + refs README calibration.
+  (Prior-segment tooling — gen_sl_timed/sl_launch_timed/sl_cost + the xo-sugar-chroot do_stop
+  fix — rebased onto acd5a80 as ff6aa99 / 537567e and pushed with the ack.)
