@@ -75,9 +75,14 @@
         Next per A-3 order: item 5 filmed validation.
   - [ ] Verification: film a warm reboot of the card's resting setup at 5 fps;
         camera-detected timings match the software log within 1 s [45m] — gate
-        REMOVED by A-3; runs after the references (A-3 order). Note: cam_grab.sh
-        is one-still-per-call by design; an N-fps mode (or direct ffmpeg burst)
-        is needed for the filming — my call, before item 5.
+        REMOVED by A-3; runs after the references (A-3 order). TOOL READY
+        ~04:27 UTC: tools/cam_film.sh (bounded <=300 s recordings, 5 fps
+        default, same lock re-applied + enforced, artifacts-only, no audio —
+        sanctioned exception to cam_grab.sh's one-still rule for item 5);
+        demoed: 5 s capture -> 1920x1080 @ exactly 5/1 fps, 1.1 MB. Remaining:
+        the filmed reboot itself + concurrent software-side timing log + the
+        ±1 s comparison. Refs for stage matching: cam/refs/ README (region-
+        restricted diffs for the console~=dark / blankfield~=wizard pairs).
   - [ ] (A-2, queued after verification): re-measure ours via sugar-launch
         (3 boots, 618 + the driver 38 used); film those boots too, so camera
         validation gets three samples.
