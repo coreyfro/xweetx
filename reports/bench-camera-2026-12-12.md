@@ -513,8 +513,9 @@ launches, films on the Pi (`cam/a9-*`) and card (`/root/a9-films/`).
 |---|---|---|---|---|---|---|---|---|
 | a9-boot1 | fbdev + std 618 | dry run — draft validation PASSED | 51.0 s | 29.0 s | 16.06/21.71 | 16.86/21.82 | rc=0 | ≈102 s |
 | a9-rb1 | geode + std 618 | NOT counted — wrong config | — | — | — | — | FAILED | console only |
-| a9-rb2 | geode + kdevmem | counted (label "1/3") | 54.3 s | 33.0 s | 16.94/22.89 | 17.47/23.02 | rc=0 | ≈109 s |
-| a9-rb3 | geode + kdevmem | counted (label "3/3"; see Q-A9-1) | 59.1 s | 29.0 s | 16.83/22.84 | 17.59/23.16 | rc=0 | ≈112 s |
+| a9-rb2 | geode + kdevmem | **COUNTED 1/3** | 54.3 s | 33.0 s | 16.94/22.89 | 17.47/23.02 | rc=0 | ≈109 s |
+| a9-rb3 | geode + kdevmem | **COUNTED 2/3** (per A-11) | 59.1 s | 29.0 s | 16.83/22.84 | 17.59/23.16 | rc=0 | ≈112 s |
+| a9-rb4 | geode + kdevmem | COUNTED 3/3 — per A-11, run this cycle | (pending) | | | | | |
 | a9-restore | fbdev + std 618 | restore verification + 4th reproducibility point | 54.2 s | 29.0 s | 15.92/21.83 | 16.93/22.23 | rc=0 | not filmed |
 
 - **RB1's data point stands:** geode needs /dev/mem — without the devmem kernel
@@ -526,13 +527,12 @@ launches, films on the Pi (`cam/a9-*`) and card (`/root/a9-films/`).
   ≈102/109/112 s vs software-chain prediction 96-104 s — agreement within ~5 s
   (RB3's ≈112 s sits a few seconds above the predicted band; noted, not chased).
 
-**Q-A9-1 (question for the architect, flagged not resolved):** A-9 asked for
-three devmem boots. The checkpoint labels read RB2 "COUNTED 1/3" and RB3
-"COUNTED 3/3" with no 2/3 checkpoint, and the artifact dirs hold exactly two
-counted devmem boots (a9-rb2, a9-rb3) plus dry boot1 and a9-restore (both
-fbdev+618). The previous run declared Route B complete at 3/3. The data above
-is reported as it stands; if a third counted devmem boot is strictly required,
-one ~18-minute cycle fills it. The count is the architect's call.
+**Q-A9-1 — RESOLVED by architect note A-11 (2026-12-12 ~08:50 UTC):** the count was
+2 of 3, not 3 of 3 — the counted config is geode + kdevmem and only RB2/RB3 are in it
+(dry boot1 was fbdev+618, RB1 failed); RB3 is 2/3. A-11 orders one more counted boot
+(RB4, same sequence, filmed) after the restore check, then restore again; labels fixed
+here and in status per the note. Camera column: A-11 also asks for the films re-read at
+full 5 fps around the home-view frame (0.2 s resolution, as item 5 had) — applied below.
 
 ### A-10 — the launcher's own cost ("with and without the launcher" column)
 
