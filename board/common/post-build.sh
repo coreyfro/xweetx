@@ -36,6 +36,18 @@ Section "Device"
 EndSection
 XEOF
 fi
+# v0.1 (Instruction 41, 2026-12-12): the v01 flavour passes "v01" as a post-build argument
+# (BR2_ROOTFS_POST_BUILD_SCRIPT_ARGS in board/common/sugar-v01.fragment). geode is the v0.1 default
+# -- the RB2/RB3 counted config ran geode + kdevmem on this kernel -- so the fbdev choice above ships
+# as an INACTIVE documented fallback instead of active. X loads only *.conf from xorg.conf.d, so the
+# .inactive file is inert as shipped; classic/modern pass no argument and keep the active choice.
+V01FOUND=0
+for a in "$@"; do [ "$a" = v01 ] && V01FOUND=1; done
+if [ "$V01FOUND" = 1 ] && [ -f "$T/etc/X11/xorg.conf.d/10-fbdev.conf" ]; then
+    mv "$T/etc/X11/xorg.conf.d/10-fbdev.conf" "$T/etc/X11/xorg.conf.d/10-fbdev.conf.inactive"
+    sed -i '1i # DOCUMENTED FALLBACK, NOT ACTIVE (v0.1, Instruction 41): geode is the default X driver.\n# If geode ever fails to bring the panel up, activate this with:\n#   mv /etc/X11/xorg.conf.d/10-fbdev.conf.inactive /etc/X11/xorg.conf.d/10-fbdev.conf\n# and reboot. X reads only *.conf from xorg.conf.d, so this file does nothing as shipped.' \
+        "$T/etc/X11/xorg.conf.d/10-fbdev.conf.inactive"
+fi
 # The OS is BEETX (SPEC, 2026-12-06): name it in os-release; ID stays buildroot (what tools key on).
 if [ -f "$T/usr/lib/os-release" ]; then
     sed -i -e 's/^NAME=.*/NAME="BEETX"/' -e 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/PRETTY_NAME="BEETX (\1)"/' "$T/usr/lib/os-release"

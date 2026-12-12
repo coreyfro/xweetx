@@ -1,9 +1,13 @@
 #!/bin/bash
-# tools/build.sh classic|modern [BUILDROOT_DIR]
+# tools/build.sh classic|modern|v01 [BUILDROOT_DIR]
 #
 # The only way to build an XO-1 image (2026-12-08): always from configs/xo1_defconfig plus one checked-in
 # fragment (board/common/sugar-<flavour>.fragment), never from a hand-edited .config. A hand-edited .config
 # drifted for days and shipped an image without our kernel patches or the olpc user.
+#
+# v01 (Instruction 41, 2026-12-12) adds the v0.1 SD card image: after the usual checks it verifies the
+# built kernel's config carries MSR/IOPL/DEVMEM (STRICT on, IO_STRICT off) and runs
+# scripts/mk-v01-sdimage.sh for the XO-1-only SD image (output/sdimage-v01/beetx-v01-xo1.img).
 #
 # Output: output/xo1-<flavour> in the Buildroot tree. Runs on smarty in the memory-capped scope (docs/SMARTY.md)
 # and refuses to start with under 10 GB available. After the build: every fragment line must be in .config,
@@ -59,8 +63,8 @@ systemd-run --user --scope -p MemoryMax=$memmax -p MemorySwapMax=0 nice -n 19 ma
 XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # Modern: the Python modules and GI libraries jarabe needs must load on a CPU without SSE (QEMU user mode,
 # pentium2). Catches a stdlib module left out by a config option (attempt 12) or a missing typelib (the first
-# real-hardware boot, 2026-12-08) before the tree goes near an XO.
-if [ "$flavour" = modern ]; then
+# real-hardware boot, 2026-12-08) before the tree goes near an XO. v01 runs the same stack, so the same probe.
+if [ "$flavour" = modern ] || [ "$flavour" = v01 ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, xml.parsers.expat, dbus, sugar3, jarabe, gi
 # Optional stdlib C modules activities need (attempt 22: Memorize died on zipfile without zlib).
@@ -89,6 +93,18 @@ need = ["org.sugarlabs", "org.sugarlabs.user", "org.sugarlabs.date", "org.sugarl
 missing = [s for s in need if src is None or src.lookup(s, True) is None]
 assert not missing, "GSettings schemas missing: " + " ".join(missing)
 print("import probe: OK")' || { echo "import probe FAILED" >&2; exit 6; }
+fi
+# v01 (Instruction 41): the image's kernel must be the one 38 measured as 'devmem' -- verify it in
+# the built kernel's config, don't assume. Then build the XO-1-only SD image.
+if [ "$flavour" = v01 ]; then
+  KCONF=$(ls "$O"/build/linux-*/.config 2>/dev/null | head -1)
+  [ -n "$KCONF" ] || { echo "v01: no built kernel config found under $O/build" >&2; exit 7; }
+  for opt in CONFIG_X86_MSR CONFIG_X86_IOPL_IOPERM CONFIG_DEVMEM CONFIG_STRICT_DEVMEM; do
+    grep -q "^$opt=y$" "$KCONF" || { echo "v01: kernel config missing $opt=y ($KCONF)" >&2; exit 7; }
+  done
+  grep -q '^# CONFIG_IO_STRICT_DEVMEM is not set$' "$KCONF" || { echo "v01: CONFIG_IO_STRICT_DEVMEM must be off ($KCONF)" >&2; exit 7; }
+  echo "kernel config check ok ($KCONF): MSR, IOPL/IOPERM, DEVMEM, STRICT_DEVMEM on; IO_STRICT off"
+  "$EXT/scripts/mk-v01-sdimage.sh" "$BR" "$O"
 fi
 for f in rootfs.tar rootfs.ext2; do [ -f "$O/images/$f" ] && echo "$f: $(sha256sum "$O/images/$f")"; done
 true
