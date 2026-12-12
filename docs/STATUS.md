@@ -36,7 +36,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 
 ## Done while you were away
 - **v0.1 boots (2026-12-12 ~15:00 UTC).** The owner wrote the v0.1 image to a second SD card and booted the XO-1 from
-  it: it reached Sugar's first-run screen (name and colour) on its own, with no USB drive and no chroot. Hermes's smoke
+  it: it reached Sugar's first-run screen on its own, with no chroot; Hermes walked the intro to the **home view**.
+  Verified on the running system: geode at **1200x900, 16 bpp** (the owner's preferred depth, first try), one Sugar
+  session, the kernel's MSR/IOPL/DEVMEM options, olpc_dcon and zram up, all six activities installed. Hermes's smoke
   test (filmed boot, one Sugar, depth, six activities, Journal round trip) is next; SSH may first need the owner to put
   `sshkeys.pub` on the card's boot partition.
 - **The v0.1 image is built (Instruction 41, 2026-12-12 ~11:14 UTC).** One SD image (`beetx-v01-xo1.img`, 2.0 GB,
