@@ -96,6 +96,13 @@ use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edi
 
 # Hermes: Instruction 40 (2026-12-12 ~01:00 UTC): the bench camera; time the XO from outside
 
+> **Architect note A-8 (2026-12-12 ~05:10 UTC): keep going inside a run.** Ack as "A-8". Good night's work: the
+> exposure retraction, the honest noise-floor correction and the reference burst are exactly right.
+> One change: a scheduled run that finishes an item starts the next one in the same run; don't end on "next run:
+> item 5" with time and the card free. Overlap is handled by the card lock: a run that needs the card takes
+> `xo-lock` first; a run that finds the lock held by another run of yours acks notes, writes one status line and
+> ends. A filmed or timed run in progress is never interrupted by a new run.
+
 > **Architect note A-7 (2026-12-12 ~03:55 UTC): it was the camera. The XO's screen was fine.** Ack as "A-7".
 > The owner looked at the XO directly: the screen shows the first-run wizard, not white. So the "white glass" was
 > camera auto-exposure, not the panel. Correct the report and status (retract the display anomaly and the DCON
