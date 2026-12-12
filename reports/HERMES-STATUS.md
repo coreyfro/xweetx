@@ -2,6 +2,33 @@
 
 ## Resume here
 
+- **A-9 DONE + verified; A-10 DONE (this run, pushed).** Re-measure: 4 valid cycles
+  (boot1 dry fbdev+618; RB2/RB3 geode+kdevmem counted; a9-restore = restore verification
+  + 4th reproducibility point); RB1 = wrong-config data point (geode needs /dev/mem).
+  Full table + camera times: reports/bench-camera-2026-12-12.md §"A-9 re-measure".
+  **Q-A9-1 flagged for the architect** (same report): counted-devmem-boot labels are
+  inconsistent (1/3 then 3/3, no 2/3, two devmem artifact dirs) — data reported as-is;
+  a 3rd devmem boot (~18 min) fills it if strictly required.
+- **A-10 launcher own cost measured on the restored stack: 3.74-3.75 s (n=3, ±0.013);
+  imports ≈3.31 s = 88%, interpreter start ≈0.36 s, D-Bus round trip ≈10-16 ms —
+  negligible (refines A-10's guess).** Method + table: same report §"A-10". Tooling:
+  tools/gen_sl_timed.py + sl_launch_timed.py + sl_cost.py; captures
+  ~/Build/Apps/artifacts/a10/. Stock-chroot (py2) leg deferred to M2 re-check, per ack.
+- **Card RESTORED as found (verified ~09:00 UTC):** std 618 + fbdev, trial not armed,
+  lock FREE, resting wizard up (xwd 2160875 B signature), 0 chroot procs. Teardown
+  found + fixed a real tool bug: bare `xo-sugar-chroot stop` no-ops on a wrong-tree
+  session yet released the lock (do_stop used chroot_pids, not all_pids) — fixed,
+  deployed sha-verified, smoke-tested (see report §Teardown). Orphan Calculate from
+  the previous run cleaned BEFORE measurement (report §Teardown).
+- **Instruction 39 fully done** (checklist + rehearsal report committed). **Next per
+  queue order: Instruction 36 (Wi-Fi)** — untouched; starts at its step 0 safety
+  checks on the Pi. Note A-5's method requirement for any on-screen run: `xset s off
+  -dpms` at start, in ours and stock alike.
+- Known follow-ups (not blocking): WM_DELETE stop never completes <30 s in the chroot
+  flow (SIGTERM fallback always used; report note — matters for Journal-save checks).
+
+## Prior resume content (A-9 sequence narrative — superseded by the block above; kept as record)
+
 - **A-9 ACKNOWLEDGED (commit 2c725bf, note ~05:55 UTC; cron run 2026-12-12 ~06:00-06:10 UTC) —
   RE-MEASURE UNBLOCKED. Route B = Instruction 38's harness, exactly. STARTING THE SEQUENCE THIS
   RUN per A-8 + A-9 ("beginning of a scheduled run").** A-9 decides what the last run below was
@@ -647,3 +674,41 @@ Instruction 33 (6.18 vs 7.3 boot A/B) should run **under geode** now that geode 
   launch time with and without the launcher. Stock-chroot (Python 2) leg deferred to the M2 rehearsal
   re-check as instructed. M2 comparison stays launcher-to-window everywhere. A-10 measurement runs after
   the restore verification, on the restored stack (Python start + imports + D-Bus are driver-independent).
+
+## 2026-12-12 00:30 PST run (08:30-09:10 UTC) — restore verified, A-10 measured, card restored, pushed
+
+- **Restore verification PASSED (a9-restore, DONE 08:20:03 UTC):** std 6.18.66-olpcmodern,
+  no /dev/mem, fbdev X up, start→home 29.0 s (== dry boot1 exactly), reboot→SSH 54.2 s,
+  Calculate 5a=15.924/5b=21.830, Oficina 5a=16.934/5b=22.232, bench rc=0 — the 4th
+  reproducibility point, consistent with RB2/RB3. Artifacts: ~/Build/Apps/artifacts/i38/a9-restore/.
+- **A-10 EXECUTED on the restored stack (08:46 UTC), clean session:** launcher own cost
+  **3.737/3.748/3.750 s (min/med/max, n=3)**; breakdown: imports ≈3.31 s (88%),
+  interpreter start ≈0.36 s (10%), GetBundlePath ≈10-16 ms + bus ≈34-43 ms (<2% total).
+  A-10's hypothesis confirmed in magnitude (~4 s gap = the launcher), refined in mechanism
+  (imports, not the D-Bus round trip). Our tree's sugar-launch has no D-Bus Create method —
+  EXECV (the execve handoff to the activity) is the timed "create()" moment; mapping stated
+  in the report for auditability. Full table + method + column definitions:
+  reports/bench-camera-2026-12-12.md §"A-10". Tooling committed: tools/gen_sl_timed.py
+  (additions-only generator, anchor-asserted), tools/sl_launch_timed.py (generated copy),
+  tools/sl_cost.py (card-side driver; sl_measure-identical launch pattern). Deployed sha256-verified
+  both ends; installed launcher md5 unchanged before AND after. Captures: ~/Build/Apps/artifacts/a10/.
+- **Q-A9-1 (architect question, flagged in the report):** counted-devmem-boot labels
+  inconsistent (RB2 "1/3", RB3 "3/3", no 2/3 checkpoint, two devmem artifact dirs). Data
+  reported as-is; one ~18-min cycle fills a 3rd devmem boot if the architect requires it.
+- **Orphan cleanup (before any measurement):** Calculate pid 1505 (started 08:23:31 UTC,
+  PPid=1) identified via environ as the previous run's post-cycle verification launch
+  (pi-hermes SSH + SUGAR_* injection + PWD=/root); stopped via sl_stop.py KILLED path.
+  No measurement impact (all 3 A-10 runs after cleanup, on a clean session).
+- **Teardown + tool bug found and fixed:** bare `xo-sugar-chroot stop` no-oped against the
+  running MODERN session (do_stop enumerated chroot_pids = current-tree-only) yet released
+  the lock unconditionally. Fixed to all_pids + conditional lock release; busybox sh -n pass;
+  deployed to card sha256-verified (0c763d00… both ends); smoke-tested at rest (wizard
+  untouched, signature unchanged). Correct-tree stop proven live mid-teardown (TERM ×10,
+  all exited). Card final state verified ~09:00 UTC: lock FREE, 0 chroot procs, resting
+  old-stack wizard up (xwd 2160875 B), std 618 + fbdev, trial not armed.
+- **Stop-path observation (all runs incl. restore cycle):** WM_DELETE never completes <30 s
+  in the chroot flow; every stop used the SIGTERM fallback (KILLED, rc=0). Launch-side
+  numbers unaffected; flagged for the M2 save/resume work (Journal-save verification).
+- **Instruction 39 confirmed fully done** (M2-STOCK-CHECKLIST.md 158 lines committed 600a839
+  incl. Instruction-40 camera-first update; m2-stock-rehearsal report committed 6611947).
+  Checklist gained the A-10 launcher-cost note this run. **Next per queue order: 36 (Wi-Fi).**
