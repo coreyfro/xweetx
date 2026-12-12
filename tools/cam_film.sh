@@ -40,6 +40,9 @@ apply_lock() {
 if ! apply_lock; then sleep 1; apply_lock || { echo "cam_film: camera lock failed — refusing an unlocked recording" >&2; exit 2; }; fi
 sleep 0.5
 OUT="${2:-$CAMDIR/film-$(date -u +%Y%m%dT%H%M%SZ)-${FPS}fps.avi}"
+# Timing anchor for filmed validations (item 5): the instant the recorder starts,
+# so frame times can be mapped to the wall clock (first frame adds ffmpeg init).
+echo "film_start_epoch=$(date -u +%s.%3N)"
 # -an: no audio, ever. MJPG in AVI (all-intra): robust + frame-exact for analysis.
 timeout $(( DUR + 30 )) ffmpeg -hide_banner -loglevel error -f v4l2 -input_format "$FMT" \
   -video_size "$SIZE" -framerate 15 -i "$NODE" -vf "fps=$FPS" -an -c:v mjpeg -q:v 5 -t "$DUR" -y "$OUT"
