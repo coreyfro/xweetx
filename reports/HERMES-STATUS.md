@@ -2,6 +2,14 @@
 
 ## Resume here
 
+**Checkpoint — 2026-12-12 18:13 UTC (same run): 36 step-3 prep DONE on v0.1.** Lock held
+("systems" — cron 09:30 PST run named per A-18, TTL 150 min). A-14 revert armed
+(xweetx36-revert.timer, fires 10:19:20 PST, refreshes before expiry while working); robot-ap
+UP: AP mode, SSID xweetx-test, ch6 20 MHz, 10.42.0.1/24, powersave dispatcher active. Verified
+after the change: default route via eth0 unchanged, GitHub HTTPS 200, git ls-remote OK, card
+SSH + lock holder OK. Next: Neighborhood GUI join (F1) on the card; heartbeat file still
+absent (flagged once in the block above, not repeating).
+
 **Checkpoint — 2026-12-12 ~18:10 UTC (cron 09:30 PST run, systems agent): pulled 3d50343 +
 4a51f25 (architect): Instruction 42 + standing rules codified; RESUMING Instruction 36
 step 3 on v0.1 per the new QUEUE ORDER. Current instruction: 42 (36 in progress first).**
