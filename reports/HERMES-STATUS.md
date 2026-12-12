@@ -32,7 +32,21 @@
         ((1) refs, (2) filmed validation, (3) sugar-launch re-measure). Before
         each filmed run: one still vs the last reference; MAD above threshold =
         camera moved -> re-take refs and carry on; re-check once when the owner
-        re-bolts. IN PROGRESS this cron run (~02:55 UTC).
+        re-bolts. **IN PROGRESS (cron ~02:42-03:00 UTC):** warm restart of .152
+        filmed (27+3 stills, vision-labelled contact sheets): dark / kernel
+        console / white flash / boot-splash glyph / wizard-restored all captured
+        (boot-to-Sugar ~25-30 s; command->SSH ~107 s; single clean boot, boot_id
+        759b4dad). KEY FINDING: resting screen is NOT photometrically stable —
+        X content unchanged (xwd ground truth = wizard) but the camera view
+        drifted (MAD 84 faint, then a step at ~02:54 to a dimmed-but-stable
+        render): resting X has DPMS enabled + camera AE/AWB unlocked. Full
+        write-up + procedural calls (xset -dpms in our run procedure; try
+        locking exposure/WB; M2a stock boot stays unconfigurable -> checklist
+        flag) in reports/bench-camera-2026-12-12.md "Reference-frame run".
+        NEXT STEP (next cron run): label-into-cam/refs/ the captured boot
+        stages, then re-take the controlled set (DPMS off, AE locked/settled):
+        dark, home view, wizard-restored; no hang/error frame from this cycle
+        (clean boot).
   - [ ] Verification: film a warm reboot of the card's resting setup at 5 fps;
         camera-detected timings match the software log within 1 s [45m] — gate
         REMOVED by A-3; runs after the references (A-3 order). Note: cam_grab.sh

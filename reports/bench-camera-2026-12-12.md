@@ -97,20 +97,94 @@ state. M2a needs exactly this: no tools run on that boot at all.
       wanted); item ticked. Crop-for-report approval still OPEN with the owner
       (status file); no camera image goes in the repo until they answer.
 - [ ] Item 4: reference frames labeled (dark, boot splash, firmware/boot loader,
-      desktop, hang/error) — refs live in cam/refs/ (not repo). **Gated (cron
-      decision, ~02:10 UTC): after the owner re-bolts the camera mount + the A-2
-      one-still re-check** — the mount is sub-optimal right now (camera left in
-      place, fastener not yet fitted), and labeling refs against an unsecured
-      mount risks re-taking them all after the re-bolt. Aim verified stable
-      tonight anyway (MAD 3.1, see Framing).
-- [ ] Item 5: warm-reboot verification at 5 fps vs software log (±1 s). Same gate
-      as item 4 (a filmed run with an unsecured camera can shift mid-run).
+      desktop, hang/error) — refs live in cam/refs/ (not repo). **Gate REMOVED by
+      architect note A-3 (0e8e04e): don't wait for the re-bolt.** IN PROGRESS
+      (cron ~02:42-03:00 UTC): warm-restart cycle filmed (still-per-call), boot
+      stages captured + vision-labelled — see "Reference-frame run" section
+      below, incl. the photometric-stability finding (DPMS + unlocked AE/AWB)
+      that governs how refs must be taken. Label-into-refs/ + controlled re-take
+      = next step. Re-check framing once when the owner re-bolts (A-3).
+- [ ] Item 5: warm-reboot verification at 5 fps vs software log (±1 s). Gate
+      REMOVED by A-3; runs after the references (A-3 order). Needs an N-fps mode
+      for cam_grab.sh (one-still-per-call today) — my call. Note: this cycle's
+      restart gave a first software-side datapoint: command->SSH ~107 s.
 - [ ] Item 6: ~~M2-STOCK-CHECKLIST.md camera-first amendment~~ DONE — commit
       600a839 ("Camera-first flow" section + per-step pointers).
 - [ ] (A-2, queued after item 5): re-measure ours via sugar-launch (3 boots, 618
       + the driver 38 used); film those boots too so camera validation gets three
-      samples.
+      samples. Unblocked by A-3 (never depended on the camera); still runs after
+      item 5 per A-3's order.
 - [x] A-2 tool item: xo-sugar-chroot stop fix (TERM → 5 s → KILL leftovers →
       report survivors) — commit f69919e, stub-harness tested (3 paths, rc=0);
       deployed to the card /usr/sbin (sha256-verified) — see status.
-- [ ] Item 7: card as found; camera idle; final push; then Instruction 36.
+
+## Reference-frame run — A-3 step 1 (cron run ~02:42-03:00 UTC)
+
+A-3 (0e8e04e) removed the re-bolt gate: references first, then the filmed
+validation, then the sugar-launch re-measure. Pre-run framing check passed
+(MAD 0.466 vs the 02:06 frame — camera rock-stable), then a warm restart of
+.152 was filmed (still-per-call captures) for the boot-stage references.
+
+### The restart cycle (all times UTC, Pi clock = card clock)
+
+- 02:42:56.6 the card's `reboot` command issued over SSH (card idle beforehand:
+  lock free, 0 chroot procs).
+- 02:42:57 first still: panel DARK (good dark-screen reference candidate).
+- 02:42:59-02:43:02 kernel console on the panel: shutdown messages ending
+  "reboot: machine restart" (printk takes over the fb from X).
+- ~02:43:03 reset; 02:43:05-07 white flash; 02:43:09-19 boot splash — XO
+  "person" glyph fading in on white (vision-labelled contact sheets).
+- 02:43:22-35 the RESTING WIZARD is back and matches the pre-restart reference
+  at MAD 0.8-11 (pixel-identical at 160x90) — boot-to-Sugar ≈ 25-30 s.
+- 02:43:27 new kernel start (card `uptime -s`; single clean boot, new boot_id
+  759b4dad-5af4-4388-9273-dd3c41a295a3). 02:44:43 SSH back (~107 s from the
+  command; Xorg + sugar-session(olpc) up). No hang, no error screen — so no
+  hang/error reference from this cycle.
+- 27 burst stills + 3 calibration stills in cam/; contact sheets labelled via
+  vision (permitted: labelling reference frames). Frames stay out of the repo.
+
+### Finding: the resting screen is NOT photometrically stable (matters for refs)
+
+After the boot the X CONTENT stayed the wizard the whole time — proven by xwd
+over SSH at 02:53 (ground truth: wizard, vivid, unchanged; xwd reads X, not the
+glass) — but what the CAMERA saw drifted:
+
+- 02:50:43 still: wizard rendered "faint", MAD 84 vs the pre-restart reference.
+- ~02:54:08 a step change (MAD 110 vs the prior state), then stable (consecutive
+  stills MAD 0.87). Current view: wizard, dull/grayish — "backlight dimmed
+  after idle".
+- Mechanism: the resting X has **DPMS enabled** (`xset q`: DPMS Enabled;
+  screensaver timeout 0), so an untouched panel dims/blanks on idle; AND the
+  camera's **AE/AWB are unlocked** (`auto_exposure` menu=3,
+  `white_balance_automatic`=1; `exposure_time_absolute` inactive while AE on)
+  — the report's calibration note (3) anticipated this.
+- Consequences (procedural calls, §5 step 3):
+  1. A-3's one-still-before-each-filmed-run check is mandatory, and refs may
+     need re-taking between runs — A-3 already accepts that (~30 min).
+  2. Our-own-stack run procedure: `xset -dpms` before any timed/filmed run so
+     the panel holds brightness (mine to add to the run scripts). M2a's stock
+     NAND boot CANNOT be configured (read-only hard rule) -> the owner's M2a
+     runs keep whatever DPMS the stock OS has; flagged for the checklist.
+  3. Camera calibration gap: try locking exposure/WB (auto_exposure menu mode
+     0 may enable manual `exposure_time_absolute`; WB temperature 2800-6500
+     once `white_balance_automatic`=0) and record the recipe + re-measure the
+     same-scene noise floor afterwards.
+
+### Reference status
+
+Boot-stage candidates CAPTURED this cycle (dark 02:42:57; console
+02:42:59-02:43:02; splash 02:43:09-19; wizard-restored 02:43:22-35). Labelling
+into cam/refs/ + the home-view/dark set re-take under controlled conditions
+(DPMS off, AE locked or settled) = the immediate next step; item 4 stays open.
+Privacy note: the unchanged framing shows a dark out-of-focus shelf/background
+at frame-left (same scene that passed the 01:23/02:06 privacy checks; nothing
+identifiable, no people) — folded into the owner's crop-approval question.
+- [x] Item 7: card as found; camera idle; final push; then Instruction 36 — DONE
+      (cron ~02:30-02:50 UTC, commit 8ff48fd): card verified as found 02:34 UTC
+      (lock free, 0 chroot procs, bootid unchanged at the time); camera idle
+      (no capture processes); report + status pushed. Instruction 36 then ran its
+      step 0 -> STOP condition (Pi uplink = wlan0, eth0 no link) -> one line to
+      the owner; its fallback Instruction 33 is already done (kernel-73-vs-618-
+      geode report). NOTE: A-3 (02:40 UTC) re-opened item 4 — the card was
+      warm-restarted at 02:42:56 UTC for the reference capture and came back to
+      the same resting state (wizard on screen; DPMS idle-dimming since).
