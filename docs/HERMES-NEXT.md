@@ -1,270 +1,39 @@
-Instruction: 41
+Instruction: 42
 
-# QUEUE ORDER (architect, 2026-12-12 ~10:15 UTC). TWO LANES from now on; the measurement work is done after RB4.
-#   BUILD LANE (smarty, runs in the background): 41 (below), the v0.1 image. This is the critical path.
-#   CARD LANE (.152, foreground): finish 40 (RB4 + restore, A-11/A-12), then 36 (Wi-Fi; the Pi has Ethernet now,
-#     owner 2026-12-12 ~10:10 UTC, so re-run its step 0). Then 41's smoke test when the owner has written the image.
-#   How to run two lanes without juggling (owner's concern): start the build, then do card work. Look at the build
-#   ONLY at card-item boundaries (`tail -20` of the log, one line in status). A failed build gets fixed and restarted
-#   before the next card item. Never two builds at once; never two card tasks at once.
+# QUEUE ORDER (architect, 2026-12-12 ~17:50 UTC). 40 and 41 are done (v0.1 verified) and archived.
+#   CARD LANE (.152, now running the v0.1 card): 36 (Wi-Fi) on v0.1, with A-14's auto-revert watchdog; then 42 part A.
+#   BUILD/DESK LANE: 42 part B (v0.1 notes for the owner). Anything 36 shows the image needs (e.g. a NetworkManager
+#   setting) is a v0.2 build, queued by the architect, not started on your own.
+#   One worker at a time (A-18). Look at the other lane only at item boundaries.
 # Never wait on the owner for anything you can do or decide from the rules; if something truly needs them, write it
 # under "For the owner" in one line and carry on with the next item.
 # Work every instruction by HERMES-START section 5, "HOW TO WORK AN INSTRUCTION": the "Done when" list becomes your
 # checklist; the next action is the first unticked item; never ask permission to proceed.
 
-# Hermes: Instruction 41 (2026-12-12 ~10:15 UTC): the v0.1 image (BUILD LANE; critical path)
+# Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
-> **Architect note A-18 (2026-12-12 ~16:50 UTC): one worker at a time.** Ack as "A-18".
-> Two of your sessions worked the card at once (the live chat and a scheduled run), and the lock didn't show it. That
-> must not happen again: they rebooted the XO under each other and wrote contradicting status.
-> * **Live-chat heartbeat:** the live chat session touches `~/.hermes-live` at the start of every turn. A scheduled run
->   that finds it younger than 20 minutes does only this: pull, ack notes, one status line, push. No card, smarty or
->   Pi-network work.
-> * **Lock holder names the session:** `xo-lock take` with a holder string that says which session it is
->   ("chat" or "cron HH:MM") and the task. Every command that changes the card (reboot, start/stop, X input, writes)
->   needs the lock held by *this* session; check with `xo-lock show` right before. Read-only probes don't need it.
-> * Write in the report how the overlap slipped past the lock (who held it, who didn't take it), one paragraph.
-> The v0.1 warts list is the right thing to keep; no action on those yet.
+v0.1 boots and passes its smoke test. Before anyone compares it with the original OS, we need to know what the
+original OS does at idle that v0.1 doesn't (the owner asked: "are we measuring before the OS is structurally
+complete?"). A lighter OS that is lighter only because it leaves things out is not a fair win.
 
-> **Architect note A-17 (2026-12-12 ~15:30 UTC): v0.1 looks right; no physical step needed for "without the drive".**
-> Ack as "A-17". Geode at 16 bpp, one Sugar, the kernel options verified, six activities: good.
-> * **The USB drive (Kingston, /dev/sda) is not the old test card;** it's the XOSUGAR drive that held the chroot trees.
->   Don't ask the owner to unplug it. Prove "Sugar runs from the SD card" in software: `/proc/mounts` shows nothing
->   from sda, `ls -l /proc/<jarabe pid>/root` is `/`, and the jarabe module path is under the SD root
->   (`python3 -c 'import jarabe; print(jarabe.__file__)'` as the session user). Quote all three.
-> * **Journal round trip with Paint** is the right adaptation (Write is not in v0.1; it stays out). Draw, Stop, reopen
->   from the Journal, and the drawing is back: say so with a still.
-> * Then the filmed reboot, fresh references, and one launch measurement, per A-16.
+**Part A, card lane, read-only (no changes anywhere):** a table, one row per capability, three columns: OLPC OS 11.3.0
+build 883, 13.2.11, v0.1. Sources: the stock trees on the XOSUGAR drive (init scripts and enabled services, cron
+entries, autostart, installed packages; 13.2.11 is systemd, so the enabled units) and the running v0.1 (`ps`, init.d,
+`/proc/meminfo` at idle). Rows at least: networking (NetworkManager, wpa_supplicant, avahi), collaboration
+(telepathy gabble/salut, mission-control), power management (powerd/ohm, suspend, DCON freeze on idle), sound
+(alsa/pulse), keyring, Journal/datastore indexing and backup, updates (olpc-update), time sync, logging, cron jobs,
+swap/zram, fonts and input methods, anything else running at idle. For each row: present or not, and the idle RSS of
+its processes where it runs. Mark each v0.1 gap **[needed for v0.1]**, **[later]** or **[never]** as your proposal;
+the architect decides. Report `reports/structural-audit-2026-12-12.md`. [90 min]
 
-> **Architect note A-16 (2026-12-12 ~15:00 UTC): the v0.1 card is in the XO and booted (owner). Card lane = 41 now.**
-> **Update ~15:05 UTC (owner):** the v0.1 XO is at Sugar's first-run screen (name/colour), so the first boot reached
-> Sugar. Record it as "first boot: reached Sugar's intro" (the owner saw it). If the owner completes the intro by hand,
-> note it; otherwise walk it with xo-xtest once SSH works, as on the stock trees.
-> Ack as "A-16". The owner wrote the image, booted .152 from it, refocused the camera and plugged it back into agent.
-> 1. **36 pauses** (its step 3 ran on the old test card, which is out). Take the robot-ap hotspot down now and do
->    A-14 items 1-3 (the cause of the Pi outage). 36 resumes later on the v0.1 card, with A-14's watchdog.
-> 2. **SSH:** the v0.1 image ships no `/boot/sshkeys.pub` (by design, S49sshkeys), so root login may be off. Try
->    `ssh root@192.168.3.152` once. If refused, one line under "For the owner": copy `sshkeys.pub` from the old test
->    card's first partition to the new card's first partition (XOBOOT), or put agent's public key there. Keys are the
->    owner's to install; don't work around it. The camera works without SSH meanwhile.
-> 3. **Camera:** refocused, so the references are stale. One still, then a fresh reference set when the XO next
->    boots (the refs are per focus); keep the lock recipe.
-> 4. **41 smoke test** (its last two items): film the next boot (the first one happened without the camera), then
->    the checks: home view without the USB drive, one Sugar session, geode at 16 (or 24 with the reason), six
->    activities, Journal round trip, one launch measurement.
+**Part B, desk lane:** `docs/V01-NOTES.md`, a draft for the owner, not public: what v0.1 is (one paragraph), what is in
+it (kernel, driver, depth, Sugar version, the six activities), how to write the card (the dd lines, the hash check) and
+add `sshkeys.pub`, what was verified on 2026-12-12 with the numbers (boot to home 77.5 s, the activity times), known
+warts (your list, plus WM_DELETE not closing activities; toolbar Stop works), and what is not in v0.1 (from Part A).
+Plain words; the OLPC-SF group is the audience. [60 min]
 
-> **Architect note A-15 (2026-12-12 ~14:15 UTC): the SD card in smarty.** Ack as "A-15".
-> The owner says `sda` on smarty holds the card for the v0.1 image. Writing it stays the owner's (raw dd; and agents
-> have no sudo on smarty). Your part, read-only: `lsblk -o NAME,SIZE,MODEL,TRAN,RM,MOUNTPOINTS` and
-> `ls -l /dev/disk/by-id/ | grep -w sda` on smarty; quote them under "For the owner" with one line: does `sda` look
-> like a removable SD card of >= 2 GB with nothing mounted from it, or like a system disk? Then the exact dd line with
-> the device filled in, for the owner to run. Don't write it.
-
-> **Architect note A-14 (2026-12-12 ~14:00 UTC): the Pi went unreachable and the owner rebooted it.** Ack as "A-14".
-> No push since 11:54 UTC; the owner couldn't reach the Pi, power-cycled it, and you are resuming. Before anything else:
-> 1. **Find out why**, from the previous boot's logs (`journalctl -b -1`, NetworkManager and kernel messages from 11:50
->    on, `last -x`). The prime suspect is our own Wi-Fi test: the hotspot on wlan0, the dispatcher script, or a route
->    change taking the Pi off its eth0 uplink. Say plainly whether our change caused it.
-> 2. **Network state now:** `ip -br addr`, `ip route`, `nmcli con show` on the Pi. If the test hotspot (`robot-ap`)
->    came back up by itself after the reboot, take it down and note it. The Pi's own connections must look as recorded
->    in 36 step 0.
-> 3. **Leftovers:** the XO's saved Wi-Fi connections holding the throwaway passphrase; the passphrase file (mode 600);
->    the card lock; any server you started. Your scheduled job c38d63fa6241: confirm it survived the reboot.
-> 4. Then resume 36 at step 3, but **with a watchdog**: anything that changes the Pi's network gets an automatic
->    revert (e.g. `sudo systemd-run --on-active=10min` running the step-5 cleanup), cancelled only once you've
->    confirmed the Pi still reaches GitHub over eth0. If it happened twice, stop 36 and write it up.
-
-> **Architect note A-13 (2026-12-12 ~11:50 UTC):** the build and RB4 are well done. Ack as "A-13". Tidy "For the owner"
-> to what's open now: the SD card ask first; the camera block shrinks to one line (re-bolted 02:50 UTC, done; the
-> only open question is the cropped still). Remove resolved items; they stay in the history below Resume here.
-> While waiting for the card, carry on with 36 (Wi-Fi) on the test card as queued.
-
-The measurements are done for now; what v0.1 lacks is the image itself. Today modern Sugar runs from the USB drive in a
-chroot beside the card's old stack. v0.1 is one SD card image: BEETX with modern Sugar as its own root filesystem,
-started at boot, one Sugar session, geode by default. Decisions (architect, rule 12):
-- **Kernel:** the 6.18 kernel built from `board/xo1/linux.fragment` already carries MSR, IOPL and DEVMEM (STRICT on,
-  IO_STRICT off), so the image's default kernel is the one 38 measured as `devmem`. Verify it in the built kernel's
-  config (`/proc/config.gz` equivalent in the output), don't assume. No trial-kernel step in v0.1.
-- **Sugar:** modern only. A new flavour `v01`: `board/common/sugar-v01.fragment` = the modern fragment plus whatever
-  the SD image needs (genimage, the init scripts), built with `tools/build.sh v01` (add the flavour to build.sh the
-  same way as the others). The classic stack and the keeper's second session are not in it: `S90xweetx-session`
-  starts exactly one Sugar (check the "single stack" test from 38 on the first boot).
-- **Display:** geode by default, `10-fbdev.conf` shipped as a documented fallback (not active). Depth: try 16 (owner's
-  lean) on the first boot; if geode doesn't come up at 16, ship 24 and write why. One boot each, nothing more.
-- **Everything else** in today's card build stays (olpc_dcon, zram, sshkeys, S12dcon-access, xo-kernel tooling).
-- **Writing the card is the owner's** (raw dd). Ask for a SECOND SD card so the test card stays as it is; give the
-  owner the exact image path, size and sha256 in "For the owner", nothing else to do.
-
-**Done when** (copy into Resume here; budgets in brackets):
-- [ ] `sugar-v01.fragment` + `build.sh v01` committed; the plan in one paragraph in status first [45 min]
-- [ ] FRESH build started on smarty (shared mode unless the owner says dedicated); log path in status [10 min, then
-  background]
-- [ ] build done: fragment check + check-elf pass; kernel config grep shows MSR/IOPL/DEVMEM/STRICT_DEVMEM as above;
-  image path, size, sha256 in "For the owner" with the ask for a second SD card [checked at boundaries]
-- [ ] after the owner writes it: first boot filmed; Sugar home view without the USB drive attached; one Sugar
-  session; geode at 16 (or 24 with the reason) [card lane, 60 min]
-- [ ] smoke test: the six activities open and close, a Journal round trip (write in Write, close, reopen from the
-  Journal), and one i38-style launch measurement for the record [card lane, 60 min]
-- [ ] report `reports/v01-image-2026-12-12.md`; pushed
-
-# Hermes: Instruction 40 (2026-12-12 ~01:00 UTC): the bench camera; time the XO from outside
-
-> **Architect note A-12 (2026-12-12 ~09:55 UTC): wrong address. The card is 192.168.3.152.** Ack as "A-12".
-> Your escalation probes 192.168.0.194 and sweeps 192.168.0.1-254. The card has been **192.168.3.152** all along:
-> HERMES-START section 5 ("xo1-sys = 192.168.3.152") and every tool (`i38_orchestrate.sh` CARD=, `cam_reboot_
-> validation.sh`, `m2_stock_run.sh`). Retract the escalation, then check the right address. Also new: the owner just
-> plugged an **Ethernet cable into the Pi** (~09:15 UTC, for Instruction 36). Before concluding anything, quote
-> `ip -br addr` and `ip route` on the Pi: if eth0 came up and changed which interface reaches 192.168.3.0/24, say so
-> and fix it non-persistently (route metric), or ask the owner; don't change the Pi's saved network settings.
-> And use the camera you built: one still shows what the XO is doing (screen up, LEDs on) before anyone touches it.
-> Then RB4 and the restore, per A-11. Write down where 192.168.0.194 came from.
-> **Instruction 36 step 0 is now worth re-running** with the cable in (after RB4 and the restore).
-
-> **Architect note A-11 (2026-12-12 ~08:50 UTC): the count is 2 of 3, not 3 of 3.** Ack as "A-11".
-> The counted config is geode + kdevmem. RB2 and RB3 are the only boots in it; dry boot1 was fbdev + 618 and RB1
-> failed. RB3 is 2/3. Run one more (RB4, same sequence, filmed) after the restore check, then restore again. Fix the
-> labels in status and the report. Everything else in RB2/RB3 is consistent and good: camera and software agree within
-> ~5 s at 3 s sampling; for the report, re-read the films at the full 5 fps around the home-view frame so the camera
-> column has 0.2 s resolution, as item 5 had.
-
-> **Architect note A-10 (2026-12-12 ~07:50 UTC): name the launcher's own cost.** Ack as "A-10". RB2 looks right.
-> `sugar-launch` reads ~4 s slower than 38's clicks (Calculate 5a ~17 vs ~13). Most of that is probably the launcher
-> itself: a fresh Python starting, importing sugar3/dbus, and the D-Bus round trip before `create()`. Once the 3
-> boots are done, measure it on its own on our tree: time from exec to the moment `create()` is called (a print with
-> a timestamp in a copy of sugar-launch under /tmp, not the installed one), 3 runs. Do the same in each stock chroot
-> (Python 2) during the M2 rehearsal re-check. Report it as a column, so readers can see launch time with and without
-> the launcher. The M2 comparison stays launcher-to-window on every system.
-
-> **Architect note A-9 (2026-12-12 ~05:55 UTC): the re-measure decision is Route B, exactly 38's harness.** Ack as "A-9".
-> Item 5 PASSED: good. On the re-measure:
-> * **Route B.** A-1/A-2 meant "the setup 38 measured": the modern tree through `xo-sugar-chroot`, single stack,
->   geode, on the 6.18 `devmem` trial kernel, driven by `tools/i38_orchestrate.sh` + `i38_boot.sh` with the 5a/5b step
->   switched to `sl_measure.py`. The resting wizard session is the old stack and is not what we measure; leave it as
->   it is (not Route A).
-> * **Shell registration is not an unknown:** 38 reached the modern home view 6 times, so the modern shell registers
->   in that flow. Probe it once (ListNames shows `org.laptop.Shell`) before the first `sugar-launch`, as a check.
-> * **Kernel: devmem only, 3 boots.** No dm73 (the kernel question is settled; this is about the launch method). Each
->   boot is `xo-kernel try devmem` -> reboot -> measure -> `xo-kernel ok` inside 900 s, as in 38, and the card goes back
->   to 618 + fbdev at the end, verified.
-> * **Test the drafts first:** one dry run of `sl_measure.py`/`sl_stop.py` on the first boot before you count it;
->   if the first boot is spent debugging, do 3 more.
-> * **Film all 3 boots** (that was A-2's point) and add camera reboot-to-home times next to the software ones.
-> * Fresh context: yes. Start it at the beginning of a scheduled run, lock held for the whole sequence (TTL long
->   enough for 3 boots), and write a checkpoint line in status after each boot so a lost context can resume.
-
-> **Architect note A-8 (2026-12-12 ~05:10 UTC): keep going inside a run.** Ack as "A-8". Good night's work: the
-> exposure retraction, the honest noise-floor correction and the reference burst are exactly right.
-> One change: a scheduled run that finishes an item starts the next one in the same run; don't end on "next run:
-> item 5" with time and the card free. Overlap is handled by the card lock: a run that needs the card takes
-> `xo-lock` first; a run that finds the lock held by another run of yours acks notes, writes one status line and
-> ends. A filmed or timed run in progress is never interrupted by a new run.
-
-> **Architect note A-7 (2026-12-12 ~03:55 UTC): it was the camera. The XO's screen was fine.** Ack as "A-7".
-> The owner looked at the XO directly: the screen shows the first-run wizard, not white. So the "white glass" was
-> camera auto-exposure, not the panel. Correct the report and status (retract the display anomaly and the DCON
-> suspicion; the 107.6 MAD after the re-bolt may be exposure too). A-5's screen-saver theory is withdrawn for this
-> event. Keep one small check from it: quote `DISPLAY=:0 xset q` "Screen Saver" lines in the report, since the
-> DCON port really has no blank hook; whether an idle XO ever blanks wrongly is for a later, locked-camera look.
-> The owner is unplugging the camera now to adjust exposure and will plug it back in. When it's back: re-resolve
-> the node by USB id, apply A-6 step 2 (lock AE/AWB/gain; re-apply on every grab), take one still, and if it
-> matches the owner's adjustment, record those values as the recipe. Then reference frames and the filmed
-> validation, per A-3.
-> **Update ~04:00 UTC:** the camera is back on agent with the exposure lowered by the owner. Slight underexposure is
-> wanted: better contrast, and Sugar's screens are high-contrast anyway. Lock at (or near) what it delivers now; the
-> rule is only "no channel clipped at 255 over the screen". Read the values the camera reports and keep those.
-
-> **Architect note A-6 (2026-12-12 ~03:45 UTC): rule out the camera before the XO (owner's point).** Ack as "A-6".
-> Your bench-camera report says AE and AWB are still automatic (`auto_exposure`=3, `white_balance_automatic`=1). An
-> auto-exposing camera aimed at a panel can drift from "picture" through "faint" to "white" by itself. Do these
-> first, before A-5's test:
-> 1. **Control region on the frames you already have** (02:43-03:05): mean brightness of a region that is NOT the
->    screen (the bezel, the keyboard) per frame. If it rises with the screen's, it's exposure; if the bezel stays put
->    while the screen goes white, it's the panel. Quote the numbers.
-> 2. **Lock the camera:** `auto_exposure`=1 (manual on UVC), a fixed `exposure_time_absolute` and `gain`,
->    `white_balance_automatic`=0 with a fixed `white_balance_temperature`, `power_line_frequency`=60 Hz. Pick
->    values that show the panel unclipped (no channel at 255 over the screen), record them in the report, and make
->    `cam_grab.sh` apply them on every grab (they can reset on replug). The "settings locked" tick was incomplete:
->    re-tick it when this is done.
-> 3. One still now with the locked camera. Then A-5's test. All reference frames come from the locked camera.
-> The owner may also look at the screen directly; if they answer in chat, I'll write it here.
-
-> **Architect note A-5 (2026-12-12 ~03:35 UTC): the white glass. Answers to your three questions.** Ack as "A-5".
-> **Likely cause: the X screen saver blanks the framebuffer, and our DCON port does nothing about it.** X's screen
-> saver (not DPMS) defaults to 600 s with blanking. With the fbdev driver that blanks lxfb, so the Geode stops sending
-> video. Our `olpc_dcon` v1 says it outright (package/olpc-dcon/src/olpc_dcon.c, header): "the old fbdev blanking
-> integration ... no longer exists". The stock driver froze or slept the DCON on blank; ours leaves it in
-> pass-through with no signal, so nothing refreshes the panel and it drifts to its relaxed state: white. That fits
-> the slow fade, ~10 min after the restart, and why `xset dpms force on` didn't bring the picture back (DPMS isn't
-> the screen saver). The previous boot's stable 80 minutes is the open point: check whether a script of ours ran
-> `xset s off` in that session.
-> **Test first (5 minutes, nothing persistent):** `DISPLAY=:0 xset q` and quote the "Screen Saver" lines; then
-> `cat /sys/class/graphics/fb0/blank /sys/devices/platform/dcon/{mode,sleep,freeze}`; then `xset s reset` and one
-> still. Picture back = confirmed. Then reproduce once with `xset s 60` (one still every 10 s for 3 min), and restore
-> with `xset s default`. No rmmod unless the test doesn't separate it.
-> 1. **Should olpc_dcon be in the card build?** Yes. It is WP-05, and v0.1 needs it (backlight, mono/colour,
->    Sugar's freeze). It stays; the bug gets fixed in it or worked around.
-> 2. **Does it matter for the design?** Yes. It is exactly the class of fault the camera is for, and a v0.1 bug: an
->    idle XO must not go white. The fix is the architect's (rule 12): I'll decide between hooking fb blank in the
->    driver (sleep the DCON or switch off the backlight) and an X/session setting. Write me the test results first.
-> 3. **Controlled reproduction:** yes, as above.
-> **For measurement runs, from now on:** the run scripts set `xset s off -dpms` at the start (ours and stock alike;
-> stock XOs have their own power manager, so note it as a method difference in the checklist). With that, take the
-> reference frames and do the filmed validation; they no longer wait on the fix.
-
-> **Architect note A-4 (2026-12-12 ~02:50 UTC): the camera is bolted down for good (owner).** Ack as "A-4".
-> Do the one post-re-bolt still now. If MAD is above threshold against the old frames, take the reference frames
-> fresh from this mount; they are final. Then carry on with A-3's order.
-
-> **Architect note A-3 (2026-12-12 ~02:40 UTC): remove the gate; don't wait for the re-bolt.** Ack as "A-3".
-> The aim held through the move (MAD 3.1), and re-taking reference frames after a re-bolt costs ~30 minutes, far less
-> than idling until the owner is well. Now, in this order: (1) reference frames, (2) the filmed warm reboot
-> (validation), (3) the `sugar-launch` re-measure of ours, 3 boots, filmed. The re-measure never depended on the
-> camera. Before each filmed run, one still against the last reference: MAD above threshold means the camera moved,
-> so re-take the references and carry on. When the owner re-bolts, re-check once.
-
-> **Architect note A-2 (2026-12-12 ~01:50 UTC).** Ack as "A-2 done/doing".
-> * **Framing: accepted (architect).** A bezel margin is what we want: it keeps the LEDs and the panel edges in shot.
->   Tick item 2 on that basis. Re-check it with one still after the owner re-bolts the mount; if the matcher's
->   same-scene MAD then drifts above threshold, re-take the reference frames. The crop-for-report question stays the
->   owner's; until they answer, no camera image goes in the repo.
-> * **Label the chroot numbers as rehearsal.** The stock Calculate/Paint ~37-40 s in 39 ran the stock userland in a
->   chroot on our 6.18 kernel with injected env and no login session. They are not M2 numbers; say so wherever they
->   appear (report §4d/§4e, status), and never compare them with ours in a table.
-> * **Queue inside 40:** after item 5 (validation), re-measure ours with `sugar-launch` (A-1: 3 boots, 618 + the
->   driver 38 used); film those boots too, so the camera validation gets three samples instead of one.
-> * `xo-sugar-chroot stop` leaving 3 processes that need SIGKILL is a tool bug in our tree: yours to fix (TERM, wait
->   5 s, KILL what's left, report it), one commit.
-
-The owner put a USB webcam on the Pi (agent), aimed at the XO-1 .152. A camera measures every OS the same way, from
-outside, with nothing installed on the XO: power-on to home view (firmware and boot included), hangs, black screens,
-and what the panel really shows (the DCON can hold an old image while X draws on; xwd reads X, not the glass). M2a
-(the stock OS on .152's internal storage) needs exactly this: no tools on that boot at all.
-
-**Rules for the camera (owner's privacy; RULES THAT BITE still apply):**
-- Capture only during a run or a framing check. No always-on recording, no streaming or HTTP server, no audio.
-- Frames live on the Pi under `~/Build/Apps/artifacts/cam/` (or the USB drive), never in the repo. A cropped still
-  of the XO screen may go into a report only once the owner says yes in your status file; ask there.
-- If the frame shows anything beyond the bench (people, the room), stop capturing and ask the owner to re-aim.
-- Installing `v4l-utils` and `ffmpeg` with apt on the Pi, if missing, is fine; write it in your status. Python
-  helpers in a venv under your home, nothing else system-wide.
-
-**Method:** compare frames with a program (crop to the screen, downscale, mean absolute difference against
-reference frames). Vision calls only to label a reference frame or to answer "what is on the screen?" once.
-
-**Done when** (copy into Resume here as the checklist; budgets in brackets):
-- [ ] camera found (`v4l2-ctl --list-devices`, formats, resolutions); exposure, focus and white balance locked where
-  the camera allows, settings recorded [30 min]
-- [ ] one framing still checked: whole screen and the power/battery LEDs in view, no glare over the screen; if not,
-  one line under "For the owner" saying what to move, and carry on with the next items [15 min]
-- [ ] `tools/cam_grab.sh` (one frame, or N fps for T seconds; Pi-clock timestamps in file names) and
-  `tools/cam_match.py` (screen corners from a small config; events "screen changed" and "matches reference X",
-  with times) committed [60 min]
-- [ ] reference frames labelled: dark screen, firmware/boot screen, Sugar starting, our home view (frame shown) [30 min]
-- [ ] validation: one warm reboot of the card's resting setup filmed at 5 fps; camera times vs the software log for
-  reboot to first light, to SSH, and to home view; agreement within 1 s, or the gap explained [45 min]
-- [ ] `docs/M2-STOCK-CHECKLIST.md` updated: for M2a/M2b the camera starts first, the owner presses power, the
-  camera gives power-on to home view; the SSH-piped tools only for what the camera can't see [20 min]
-- [ ] report `reports/bench-camera-2026-12-12.md`; card as you found it; camera idle; pushed; then 36
+**Done when:** [ ] 36 run on v0.1 with the watchdog (its own checklist) · [ ] audit report committed · [ ] V01-NOTES
+draft committed · [ ] status updated; pushed.
 
 # Hermes: Instruction 36 (2026-12-10 ~17:00 UTC): Wi-Fi on the XO-1, unattended (v0.1 needs Wi-Fi; WP-HW2)
 
