@@ -25,14 +25,22 @@ pings; hardware cleared. Test 2 (Neighborhood) setting up. Lock cron-1330 to ~23
   rtt 3.5/7.7/93.3 ms** (step 2 on the old card: 286/300). Per A-21: **hardware cleared for
   WPA2**. pskflags roundtrip via GetSettings: wpa-psk/rsn/ccmp/ccmp, psk value not exposed
   (by design), flags unset (=NONE).
-- **BUG FOUND (reproducible, Part A material)**: the wifi device sticks at NM state 100
-  (DEACTIVATING) with the link still fully working (association, IP, pings all fine) and a
-  dangling ActiveConnection object. First seen after my Delete+Reload during an IBSS session;
-  **then reproduced on a totally fresh boot** shortly after the Sugar session starts — so NOT
-  caused by my operations. Suspect: Sugar session-start NM activity + the usb8xxx/Marvell
-  firmware (dmesg at boot: "Firmware does not seem to support PS mode", PREP_CMD failures) —
-  deactivation hangs before teardown completes. Trigger investigation ongoing; recorded in
-  syslog pulls below. If it blocks test 2's join, that is the handoff blocker.
+- **CORRECTION (23:1x UTC) — the "stuck DEACTIVATING bug" above was MY MISLABEL, not real.**
+  My nm-ops.py state-name table was off-by-one against NM's actual enum (verified against
+  jarabe/model/network.py constants on the card): NM state 100 = **ACTIVATED** (not
+  DEACTIVATING — 110), state 30 = **DISCONNECTED** (not PREPARE — 40). So test 1's device was
+  ACTIVATED the whole time (syslog "Activation: successful" was right; the working link was
+  consistent), and post-delete state 30 = clean idle DISCONNECTED. **No NM state-machine bug
+  exists; retract that claim entirely.** The delete of the stale connection left the device
+  cleanly disconnected — NM behaved correctly end to end.
+- **Genuine residual observation (Part A note, minor)**: at the test-1 boot, the FIRST WPA join
+  attempt hit usb8xxx firmware command timeouts mid-activation (`command 0x0013 timed out`,
+  `PREP_CMD failed: -110`, `DNLD_CMD hw_host_to_card failed: -19`) around t=+21 s; the
+  supplicant/device cycled (unavailable->disconnected, NM device object re-created 4->5) and
+  NM's auto-retry joined cleanly ~11 s later (4-way handshake 0.15 s). Reading: first-join
+  flakiness on this Marvell/usb8xxx card, self-recovering — worth one line in the audit, not a
+  state bug. (The dmesg "Firmware does not seem to support PS mode" line also stands as an
+  A-20.5 note: card wifi firmware rejects power-save configuration.)
 - **Sugar registers an NM secret agent at session start** (syslog: `agent-manager:
   agent[...org.sugarlabs.sugar/1000]: agent registered`) — direct answer to A-21's
   AgentManager question for the Sugar path.
