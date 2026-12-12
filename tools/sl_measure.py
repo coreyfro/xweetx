@@ -149,8 +149,13 @@ def find_dbus(tree):
 
 def bundle_version(tree, bundle):
     # m2-sl.sh: read activity_version from the bundle's activity/activity.info in the tree.
+    # Activities live under /home/olpc/Activities (stock) OR usr/share/sugar/activities
+    # (modern/Buildroot -- verified on the card 2026-12-11: Calculate=47, Oficina/Paint=72).
     import glob
-    for info in glob.glob(os.path.join(tree, "home", "olpc", "Activities", "*", "activity", "activity.info")):
+    infos = []
+    infos += glob.glob(os.path.join(tree, "home", "olpc", "Activities", "*", "activity", "activity.info"))
+    infos += glob.glob(os.path.join(tree, "usr", "share", "sugar", "activities", "*", "activity", "activity.info"))
+    for info in infos:
         try:
             txt = open(info).read()
             if ("bundle_id = %s" % bundle) in txt or ("bundle_id=\"%s\"" % bundle) in txt \
