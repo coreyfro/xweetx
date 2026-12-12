@@ -1,14 +1,16 @@
 #!/bin/sh
 # i38_boot.sh LABEL — Instruction 38 per-boot lean measurement, runs ON THE CARD.
 #
-# Sequence (architect directive 2026-12-11, Instruction 38 items 2-3):
+# Sequence (architect directive 2026-12-11, Instruction 38 items 2-3; 5a/5b method
+# switched per A-9 re-measure):
 #   WAIT FOR THE USB DRIVE MOUNT -> kernel//dev/mem/GEODE checks -> S90 keeper
 #   stop + single-Sugar-stack confirm (/proc scan; strays killed and recorded)
 #   -> XO_SUGAR_TREE=modern start with a window-tree start->home proxy (1 Hz
 #   polls, no GetImage) -> single confirm shot -> 10 untouched minutes ->
-#   meminfo/RSS/vmstat/zram/swaps/dmesg captures -> Calculate then Paint, lean
-#   (tools/i38_measure.py), stop by toolbar button (Calculate 1120,30; Paint
-#   1155,30), F3 home between -> bench last (end of cycle, home-idle).
+#   meminfo/RSS/vmstat/zram/swaps/dmesg captures -> Calculate then Paint via
+#   sugar-launch INSIDE the chroot (tools/sl_measure.py, A-1 method; shell-
+#   registration probe first), programmatic stop (tools/sl_stop.py), F3 home
+#   between -> bench last (end of cycle, home-idle).
 #
 # All logs/artifacts land in /mnt/xosugar-drive/i38/LABEL/ (USB drive, never /tmp).
 # Usage: nohup sh /root/i38_boot.sh LABEL </dev/null >>/root/i38_boot-LABEL.nohup.log 2>&1 &
