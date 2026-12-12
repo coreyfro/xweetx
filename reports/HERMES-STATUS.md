@@ -2,6 +2,124 @@
 
 ## Resume here
 
+**Run — 2026-12-12 20:00-20:2x UTC (cron 12:00 PST run): A-20 + A-21 acked (blocks below); desk work only.**
+- Pulled 30498b8 (A-20) + 2125a9d (A-21); both acked below. A-19 was acked at 9aa86b0.
+- Heartbeat `~/.hermes-live` FRESH (touched 12:00 PST by the live chat) → per A-21's lock
+  bullet this run stayed OFF the card (no SSH, no camera, no serial) and did desk work.
+- **Card lane status: .152 answers ICMP again** (~20:05 UTC, 3/3 pings, ~0.4 ms, same MAC
+  10:9a:dd:42:c6:4d, hostname xo.localdomain) after being dark since ~19:36Z. Cause of its
+  return unknown (owner power-cycle vs self-recovery). Contents/state UNVERIFIED — left to
+  the lock holder / live chat. Step-3 run forensics complete: rule-7 line below (A-20 item 2).
+- robot-ap TAKEN DOWN per A-20 item 5 (zero clients first; `nmcli con down robot-ap`,
+  verified inactive). No leftover auto-revert timers (only the 6 stock ones; nothing
+  xweetx/revert). Will come up deliberately under the watchdog when 36 resumes.
+- Lock: this run took none. Step-3's lock (holder "systems", taken 18:09:09Z, TTL 150 min)
+  was NEVER released by that run (no `xo-lock release` in its transcript — corrects the
+  19:30Z claim); expiry ~20:39Z per transcript (A-21 said ~20:33Z) — expired either way.
+- **42B STARTED**: `docs/V01-NOTES.md` draft committed this run; its "not in v0.1" section
+  stays open pending the Part A audit (card lane). Done-when: [ ] 36 rerun (blocked: card) ·
+  [ ] audit report (blocked: card) · [x→draft] V01-NOTES · [x] status pushed.
+- **For the owner (supersedes the 19:3x line):** the v0.1 XO is ping-reachable again (~20:05
+  UTC) — if that wasn't you, tell us what is on the glass (home view / dark / firmware glyph);
+  if you did NOT power-cycle it, one more power cycle would confirm it stays up. Optionally
+  unplug the XOSUGAR USB drive from the XO before the next test round (A-20 prime suspect;
+  A-17 no longer needs it plugged).
+
+**Ack A-21 (note ~19:55 UTC; read this run 20:0x UTC):**
+- Acked. The step-3 "hardware/firmware FAIL" verdict is WITHDRAWN and I adopt the
+  corrections: step 2 already joined WPA2 on robot-ap with this chip/driver/firmware via an
+  NM keyfile (286/300 pings, 0.8 MB/s — the STEP 2 record stands); NM states 30 = DISCONNECTED
+  (normal idle) and 60 = NEED_AUTH, so "30 -> 10 -> 60" is NM looking for a key and not
+  getting one — a Sugar -> NM secrets problem, not firmware; **no driver reloads on the card
+  ever again — a reboot is the reset**; connection deletion via `Delete()` on
+  Settings.Connection, or keyfile removal + `ReloadConnections`.
+- Confirmed against the run's own transcript (state.db session local-88d3faff): the
+  `boot cmd response result error (2)` loop began at 19:28:03Z, exactly the `rmmod usb8xxx;
+  modprobe usb8xxx` call — the wedge you identify. The two direct-D-Bus join attempts both
+  failed BEFORE any association: attempt 1 read `psk read: 0 chars` (the heredoc ate the
+  stdin pipe) and crashed on-card; attempt 2 (scp'd /tmp/direct-join.py) returned exit 255
+  with empty output because the card was already unreachable. So yes: the secret never
+  reached NM, and nothing about the result exonerates or incriminates the firmware.
+- Test plan (your items 1-5: STATUS write-up, cleanup + mesh-autoconnect off + reboot,
+  test 1 keyfile join, test 2 Sugar-join psk-flags/AgentManager check, home AP only after
+  test 1) is queued for whoever holds the lock. One extra fact for test 1: the card's NM
+  build rejects `AddAndActivateConnection2` at CALL time (UnknownMethod) even though it
+  appears in its introspection XML — the keyfile route you specify avoids that entirely.
+- Lock bullet: acked. Fresh heartbeat seen → this scheduled run did no card work. Expiry
+  per transcript: taken 18:09:09Z + 150 min = 20:39:09Z (yours said ~20:33Z; immaterial —
+  both past by the time the card is back in scope). Whoever resumes takes a fresh lock and
+  obeys A-20 item 7 (release = status line saying what was left on the card).
+
+**Ack A-20 (note ~19:40 UTC; read this run 20:0x UTC):**
+- Acked. Items 1 (camera still) and 3 (serial listen) are DEFERRED by A-21's lock bullet
+  (fresh heartbeat -> scheduled runs stay off the card; the camera recipe re-applies the
+  lock and the serial path works the card's console). Everything desk-side is done:
+- Item 2 DONE — the step-3 run's last ten card-side commands, quoted from its transcript
+  (scheduler session local-88d3faff, 17:30-19:38Z), in the rule-7 line below.
+- Item 4 (Pi-side part) DONE: robot-ap client list = ZERO (no ARP/neighbor entries on
+  wlan0 before teardown). The on-card `ip -6 neigh` / `ping -6 ff02::1%eth0` check is part
+  of the deferred card access; note .152 answers ICMPv4 from the Pi again (~20:05Z).
+- Item 5 DONE: robot-ap taken down (`sudo nmcli con down robot-ap`, 20:1x UTC; verified:
+  active connections = eth0 + bridges/lo/docker only, wlan0 idle). Timers checked:
+  `systemctl list-timers --all` shows ONLY the six stock units (dpkg-db-backup, logrotate,
+  e2scrub_all, systemd-tmpfiles-clean, rpi-zram-writeback, fstrim) — no xweetx/revert/robot
+  unit exists or is pending; the A-14 watchdog (systemd-run --on-active) left nothing
+  behind. Same pattern as before: the robot-ap profile autoconnects on boot, so it came up
+  by itself after earlier reboots — bring it up deliberately under the watchdog when 36
+  resumes, and consider autoconnect=false on the profile afterwards.
+- Item 6: the "For the owner" line above reflects the changed situation (.152 reachable
+  again) while keeping your power-cycle ask conditional.
+- Item 7 (new rule) acked and applied: the rule-7 line below is the step-3 run's owed
+  statement. Additionally: that run NEVER released the lock (zero `xo-lock release`
+  commands in its transcript) — the 19:30:02Z status claim "xo-lock released cleanly at
+  19:19:45Z" (commit 9aa86b0) is NOT supported by its log and is corrected here.
+
+**Rule-7 line — what the step-3 run (17:30-19:38Z, exec 583d8bb3) left on the card.**
+Last ten card-side commands from its transcript (times UTC):
+1. 19:23:39 serial: iface list — card ALIVE (up 2:40), enp0s15f5u2 UP but no IPv4,
+   wlp0s15f5u1 present. Network stack gone, kernel fine.
+2. 19:24:08 serial: udhcpc present, NM running (pid 184); Pi ping .152 = 100% loss.
+3. 19:24:47 serial: static `ip addr add 192.168.3.152/24 dev enp0s15f5u2` + default route
+   via 192.168.3.1 -> ping OK, SSH-OK, uptime 2:43. (Recovery via serial broker.)
+4. 19:25:45 SSH D-Bus: wifi device state 30; two stale ActiveConnections (9, 10) both
+   erroring; device table dumped.
+5. 19:27:04 SSH: lsmod (usb8xxx + libertas loaded); USB topology (wifi on 2-1:1.0).
+6. 19:27:35 SSH: rmmod/modprobe attempt #1 — FAILED (no timeout/rmmod in PATH, exit 127);
+   dmesg shows PREP_CMD failures (cmd 0x0074 -> 2, 0x0043 -> 1, HOST_SLEEP_CFG failed 1)
+   and "Firmware does not seem to support PS mode".
+7. 19:28:03 SSH: `rmmod usb8xxx; modprobe usb8xxx` -> dmesg `boot cmd response result
+   error (2)` loop begins. THE wedge (driver reload; banned by A-21 from now on).
+8. 19:29:28 SSH: `sync; reboot` -> PING-OK ~30 s later; SSH-OK 19:30:31 (up 0 min);
+   enp0s15f5u2 re-got .152 via DHCP; wlp DOWN/NO-CARRIER. **One card reboot this run.**
+9. 19:32:13 + 19:32:37 SSH D-Bus: post-reboot states (lo/eth/wlp = 100, sit0 = 10); three
+   stale ActiveConnections (1, 3, 5); `AddAndActivateConnection2` -> UnknownMethod at call
+   time despite appearing in the introspection XML; AP scan found xweetx-test
+   (Rsn=0x188, 2437 MHz, strength 99) among 12 APs.
+10. 19:33:51 SSH: direct-join attempt #1 — `psk read: 0 chars` (heredoc ate the stdin
+    pipe) + TypeError crash on-card; no join submitted.
+11. 19:36:03 scp ~/.agent-memory/xweetx-tools/direct-join.py -> root@.152:/tmp/ then piped
+    the pass and ran it -> **exit 255, empty output. LAST CONTACT with the card.**
+Left on the card: /tmp/direct-join.py (scp may or may not have landed — the connection died
+mid-command; UNVERIFIED). No saved test connection expected (every AddAndActivate call
+failed UnknownMethod or crashed pre-submit; the earlier xweetx-test.nmconnection leftover
+was removed cleanly mid-run per its own report). The serial-era static IP config was wiped
+by the 19:29:28Z reboot (post-reboot: DHCP, normal). usb8xxx freshly loaded post-reboot.
+Pi side: robot-ap left UP by that run (this run took it down per A-20.5); hotspot pass
+file ~/.xweetx-hotspot-pass intact (17 B, mode 600); no servers of mine running.
+
+**Timeline correction (for the record):** the card was NOT dark continuously since 19:19Z.
+Sequence: network-stack collapse ~19:17-19:20Z (first interim incident; D-Bus calls started
+timing out at 19:18:28Z, "No route to host" 19:20:38Z) -> serial recovery + static IP
+19:24:47Z -> SSH diagnostics 19:25-19:34Z -> reboot 19:29:28Z -> healthy on DHCP 19:30:31Z
+-> last contact 19:33:51Z (19:36:03Z scp/ssh failed) -> dark ~19:36Z onward. The 19:30:02Z
+commit (9aa86b0, "offline since 19:19Z, /24 sweep finds nothing") was written DURING the
+first collapse window — before the step-3 run's serial recovery — and while that run was
+actively working the card over SSH: the two-workers-one-card overlap (the A-17-era problem)
+recurred; the lock did not catch it because the live-chat session holds no lock either.
+This is the second recorded instance (first: the 15:30-16:10Z overlap in the v01-image
+report); worth an architect decision on making the heartbeat a hard gate for cron card work
+(A-21's lock bullet is exactly that, for the card lane).
+
 **Checkpoint — 2026-12-12 18:13 UTC (same run): 36 step-3 prep DONE on v0.1.** Lock held
 ("systems" — cron 09:30 PST run named per A-18, TTL 150 min). A-14 revert armed
 (xweetx36-revert.timer, fires 10:19:20 PST, refreshes before expiry while working); robot-ap
