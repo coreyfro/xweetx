@@ -35,6 +35,12 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The v0.1 image is built (Instruction 41, 2026-12-12 ~11:14 UTC).** One SD image (`beetx-v01-xo1.img`, 2.0 GB,
+  sha256 `c936fdf0…7257a9`, on smarty under `buildroot/output/sdimage-v01/`): modern Sugar as the image's own system,
+  one Sugar session, geode by default (fbdev shipped as an inactive fallback), the 6.18 kernel with MSR/IOPL/DEVMEM
+  verified in its config. **Needs the owner:** write it to a second SD card (raw dd is theirs). Then Hermes smoke-tests
+  it on camera. Also done: the launch-command re-measure (3 boots: Calculate ~17/23 s, Paint ~17.5/23 s, home 29-33 s,
+  camera reboot-to-home ~104 s); Wi-Fi (36) has started now that the Pi has Ethernet.
 - **Stock comparisons ready to fire (Instruction 39 done, 2026-12-12 ~01:25 UTC).** Both original OS versions
   (11.3.0 build 883 and 13.2.11) reached their home views in a chroot on .152; the run script
   (`tools/m2_stock_run.sh`, launching with `sugar-launch`) dry-ran cleanly and `docs/M2-STOCK-CHECKLIST.md` lists the
