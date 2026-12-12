@@ -374,6 +374,58 @@ boot shows it is UNKNOWN — not counted against stock either way.
 Launch timing: Memorize and Paint both up ≤15 s from ring click (vs 883's
 ~13 s) — same order, slower generation. Artifacts: t9-t18 on card /tmp +
 Pi /tmp (PNG).
+
+### 4d. A-1 method live-verified on stock1311 (sugar-launch), ~23:45 UTC
+
+Architect note A-1 (1397408) tested against the LIVE stock1311 chroot session:
+
+**Mechanism (as observed — corrects A-1's assumption for this tree):** 13.2.11's
+`/usr/bin/sugar-launch` does NOT delegate the launch to the shell. It asks the
+shell over D-Bus only for `org.laptop.Shell.GetBundlePath(bundle_id)`, then
+**execs the activity itself** (`os.execvpe(cmd, sugar3.activityfactory.
+get_environment(bundle))`). So "the shell still sees the launch" is FALSE for
+1311's sugar-launch (the activity registers with the shell afterwards, once up).
+883's sugar-launch (2612 B) and ours: verify their mechanism the same way before
+relying on A-1 there.
+
+**Env gap (found via crash):** `get_environment()` sets only SUGAR_BUNDLE_PATH /
+SUGAR_BUNDLE_ID / SUGAR_ACTIVITY_ROOT / PATH (+SUGAR_LOCALEDIR for user
+activities). Paint's `telemetry.py:102` reads `os.environ['SUGAR_BUNDLE_VERSION']`
+unconditionally → **KeyError, activity dies before any window** (first Paint
+sugar-launch attempt). Calculate has no such dependency → launched fine.
+Fix deployed: `/root/m2-sl.sh` v4 (card) injects SUGAR_VERSION (per tree:
+1311=0.112, 883=0.94.1), SUGAR_BUNDLE_ID, SUGAR_BUNDLE_VERSION (auto-read from
+the bundle's `activity/activity.info`), runs as uid 1000 via python setuid
+(no setpriv in tree), DETACHED (trailing `&` — v3 lost it; without it the ssh
+channel stays attached to the activity and any Pi-side polling deadlocks; the
+v3 "Paint failure" was exactly this, not the env).
+
+**Measured (Pi-side xwdump polling ~1.5 s/iter incl. ssh overhead; T0 = launch cmd):**
+- Calculate (org.laptop.Calculate): **5a = 39.0 s, 5b = 39.1 s** (pid 4682,
+  1200x900 map=viewable "Calculate Activity") — FIRST launch after a stop.
+- Paint (org.laptop.Oficina): **5a ≈ 30.0 s** (200x200 unmapped placeholder
+  window with bun= set), **5b ≈ 37.0 s** (1200x900 map=viewable, pid 5387).
+  Window lifecycle: placeholder-first, real window ~7 s later. One earlier
+  instance mapped at **1215x900** (15 px wider than screen — geometry quirk,
+  second instance 1200x900; noted, not chased).
+- Launch cmd returns in <1 s when detached ✓.
+- **Stop: immediate, clean — 5/5 verifications** (incl. two stacked activities
+  stopped sequentially; proc scan empty ≤6 s after click at (1120,28) with an
+  activity focused).
+
+**Other findings:**
+- Stray home-view background click (~center) launched **HelpActivity** via an
+  open menu — avoid stray clicks; stop coords only valid with activity focused.
+- **metacity IS running on 1311** (pid 3426) — §4c's "NO metacity in initial
+  process list" corrected: it starts later in the session (jarabe.main path).
+- Keyring dialog: Cancel-only policy per A-1/RULES THAT BITE — complied
+  throughout (never typed a password). Appears on BOTH stock trees' chroots;
+  cause: chroot has no PAM login (gnome-keyring normally unlocked at login);
+  real-boot presence unknown; time not counted against stock.
+- sugar-launch exists in BOTH stock trees (1311: 2740 B, 113: 2612 B, dated
+  Nov 2007 — image build timestamps). Ours (/mnt/xosugar-modern): tree was not
+  mounted at check time — verify `usr/bin/sugar-launch` when the modern tree is
+  mounted for the A-1 re-measurement phase.
 Numbers from this section are ALWAYS labeled "stock userland on our kernel" — never
 "stock baseline".
 
