@@ -87,7 +87,14 @@ pidnames() {   # pidnames PIDS: "pid(cmd…)" summary for stop reporting (busybo
   done
 }
 do_stop() {
-  pids=$(chroot_pids)
+  # A-2 bug class 2 (found 2026-12-12, A-9 teardown): chroot_pids matches ONLY
+  # the current tree's mount ($M), so a bare 'xo-sugar-chroot stop' (default
+  # tree classic -> /mnt/xosugar) silently no-ops against a running MODERN
+  # session (/mnt/xosugar-modern) -- and STILL released the lock, inviting the
+  # next run onto a busy card. all_pids covers every tree; the tool's own
+  # comment says one Sugar at a time anyway (they share the X server), so stop
+  # kills whatever runs from the drive, whichever tree mounted it.
+  pids=$(all_pids)
   if [ -n "$pids" ]; then
     say "TERM to $(echo $pids | wc -w) process(es): $(pidnames "$pids")"
     kill $pids 2>/dev/null || true
@@ -96,7 +103,7 @@ do_stop() {
     # silently). Now: wait up to 5 s, KILL whatever is left, and REPORT both rounds.
     i=0
     while [ $i -lt 5 ]; do
-      pids=$(chroot_pids)
+      pids=$(all_pids)
       if [ -z "$pids" ]; then break; fi
       sleep 1
       i=$((i+1))
@@ -105,7 +112,7 @@ do_stop() {
       say "$(echo $pids | wc -w) survived TERM after 5 s — KILL: $(pidnames "$pids")"
       kill -9 $pids 2>/dev/null || true
       sleep 1
-      left=$(chroot_pids)
+      left=$(all_pids)
       if [ -n "$left" ]; then
         say "WARNING: still alive after KILL (bug — report): $(pidnames "$left")"
       fi
@@ -113,7 +120,11 @@ do_stop() {
       say "all exited on TERM"
     fi
   fi
-  command -v xo-lock >/dev/null 2>&1 && xo-lock release apps >/dev/null 2>&1
+  # Release the lock only when nothing is left running (A-8 overlap protection:
+  # a lock held by a live session must not hand the card to the next run).
+  if [ -z "$(all_pids)" ]; then
+    command -v xo-lock >/dev/null 2>&1 && xo-lock release apps >/dev/null 2>&1
+  fi
   return 0
 }
 
