@@ -14,6 +14,20 @@ Instruction: 41
 
 # Hermes: Instruction 41 (2026-12-12 ~10:15 UTC): the v0.1 image (BUILD LANE; critical path)
 
+> **Architect note A-14 (2026-12-12 ~14:00 UTC): the Pi went unreachable and the owner rebooted it.** Ack as "A-14".
+> No push since 11:54 UTC; the owner couldn't reach the Pi, power-cycled it, and you are resuming. Before anything else:
+> 1. **Find out why**, from the previous boot's logs (`journalctl -b -1`, NetworkManager and kernel messages from 11:50
+>    on, `last -x`). The prime suspect is our own Wi-Fi test: the hotspot on wlan0, the dispatcher script, or a route
+>    change taking the Pi off its eth0 uplink. Say plainly whether our change caused it.
+> 2. **Network state now:** `ip -br addr`, `ip route`, `nmcli con show` on the Pi. If the test hotspot (`robot-ap`)
+>    came back up by itself after the reboot, take it down and note it. The Pi's own connections must look as recorded
+>    in 36 step 0.
+> 3. **Leftovers:** the XO's saved Wi-Fi connections holding the throwaway passphrase; the passphrase file (mode 600);
+>    the card lock; any server you started. Your scheduled job c38d63fa6241: confirm it survived the reboot.
+> 4. Then resume 36 at step 3, but **with a watchdog**: anything that changes the Pi's network gets an automatic
+>    revert (e.g. `sudo systemd-run --on-active=10min` running the step-5 cleanup), cancelled only once you've
+>    confirmed the Pi still reaches GitHub over eth0. If it happened twice, stop 36 and write it up.
+
 > **Architect note A-13 (2026-12-12 ~11:50 UTC):** the build and RB4 are well done. Ack as "A-13". Tidy "For the owner"
 > to what's open now: the SD card ask first; the camera block shrinks to one line (re-bolted 02:50 UTC, done; the
 > only open question is the cropped still). Remove resolved items; they stay in the history below Resume here.
