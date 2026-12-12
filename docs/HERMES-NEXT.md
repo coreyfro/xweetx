@@ -106,6 +106,9 @@ use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edi
 > the node by USB id, apply A-6 step 2 (lock AE/AWB/gain; re-apply on every grab), take one still, and if it
 > matches the owner's adjustment, record those values as the recipe. Then reference frames and the filmed
 > validation, per A-3.
+> **Update ~04:00 UTC:** the camera is back on agent with the exposure lowered by the owner. Slight underexposure is
+> wanted: better contrast, and Sugar's screens are high-contrast anyway. Lock at (or near) what it delivers now; the
+> rule is only "no channel clipped at 255 over the screen". Read the values the camera reports and keep those.
 
 > **Architect note A-6 (2026-12-12 ~03:45 UTC): rule out the camera before the XO (owner's point).** Ack as "A-6".
 > Your bench-camera report says AE and AWB are still automatic (`auto_exposure`=3, `white_balance_automatic`=1). An
