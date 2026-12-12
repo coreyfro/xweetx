@@ -190,8 +190,10 @@ FINAL" stands — the mount has not moved since the re-bolt.
       refs README for item 5. Framing re-check after the owner's replug: DONE
       via the locked still (unchanged, vision-verified).
 - [ ] Item 5: warm-reboot verification at 5 fps vs software log (±1 s). Gate
-      REMOVED by A-3; runs after the references (A-3 order). Needs an N-fps mode
-      for cam_grab.sh (one-still-per-call today) — my call. Note: this cycle's
+      REMOVED by A-3; runs after the references (A-3 order). TOOL READY ~04:27
+      UTC: tools/cam_film.sh (bounded <=300 s, 5 fps default, lock enforced,
+      artifacts-only, no audio; demoed 5 s -> exactly 5/1 fps). Remaining: the
+      filmed reboot + software-side timing log + comparison. Note: this cycle's
       restart gave a first software-side datapoint: command->SSH ~107 s.
 - [ ] Item 6: ~~M2-STOCK-CHECKLIST.md camera-first amendment~~ DONE — commit
       600a839 ("Camera-first flow" section + per-step pointers).
