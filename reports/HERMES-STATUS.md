@@ -20,9 +20,11 @@
 > touched the card:** artifacts/cam/a12-precheck-20261212T100438Z.jpg — screen up, first-run
 > wizard visible, no clipping (locked-settings recipe unchanged). The ~14-min retry loop of the
 > last run had already exhausted by this run's start; nothing of it is running now.
-> **Next per the two-lane queue (mailbox c0450d8):** BUILD LANE = Instruction 41 (plan below,
-> build starting this run); CARD LANE = RB4 next (harness documented below), then 36 step 0 rerun
-> with the cable in, then 41's smoke test after the owner writes the image.
+> **Next per the two-lane queue (mailbox c0450d8):** BUILD LANE = Instruction 41 (plan
+> below; FRESH build RUNNING on smarty since ~10:27 UTC, log path in the checklist);
+> CARD LANE = RB4 DONE this run (count 3/3 + restore verified — bullet below), next is
+> Instruction 36 step 0 rerun with the Ethernet cable in, then 41's smoke test after
+> the owner writes the image.
 
 - **Instruction 41 (BUILD LANE) — PLAN, one paragraph (Done-when item 1 requires it here first):**
   v0.1 builds from the unchanged xo1_defconfig plus a new flavour fragment
@@ -49,22 +51,29 @@
   build on smarty, shared mode (the owner's model is resident there; build.sh gates <10 GB free),
   BR2_DL_DIR=$HOME/Build/dl, tmux; mirror = rsync per docs/SMARTY.md rule 3 after commit+push.
 - **Instruction 41 checklist (copied from Done-when; tick only with evidence):**
-  - [ ] `sugar-v01.fragment` + `build.sh v01` committed; plan in status first (this block)
-  - [ ] FRESH build started on smarty (shared mode); log path in status
+  - [x] `sugar-v01.fragment` + `build.sh v01` committed; plan in status first (this block) —
+        commits 5cf1752 (status) + 1c961f6 (code), pushed to origin/main
+  - [x] FRESH build started on smarty (shared mode); log path in status — tmux session
+        `v01-build` on smarty, log `~/Build/Apps/build-logs/v01-fresh-20261212.log`,
+        "mode: shared, -j4, MemoryMax=4G, 59 GB available"; fragment survived olddefconfig
+        (.config line 482 `BR2_ROOTFS_POST_BUILD_SCRIPT_ARGS="v01"`, line 4316
+        `BR2_PACKAGE_HOST_GENIMAGE=y`); host toolchain compiling as of ~10:35 UTC
   - [ ] build done: fragment check + check-elf pass; kernel config grep MSR/IOPL/DEVMEM/STRICT_DEVMEM;
         image path, size, sha256 in "For the owner" with the ask for a SECOND SD card
   - [ ] after the owner writes it: first boot filmed; home view without the USB drive; one Sugar
         session; geode at 16 (or 24 with the reason) [card lane]
   - [ ] smoke test: six activities open/close, Journal round trip, one i38-style launch measurement [card lane]
   - [ ] report `reports/v01-image-2026-12-12.md`; pushed
-- **RB4 ready to fire (CARD LANE, A-11):** same harness as a9-rb2/rb3 — move
-  /etc/X11/xorg.conf.d/10-fbdev.conf aside on the card (RB2/RB3 ran geode autoconfig; the file
-  blocks it), then `FILM_DIR=~/Build/Apps/artifacts/cam/a9-rb4 tools/i38_orchestrate.sh a9-rb4
-  'xo-kernel try devmem'` (~20 min: lock apps 240, film 280 s, reboot, xo-kernel ok, card-side
-  i38_boot.sh = stop keeper, modern Sugar from chroot, 5a/5b, 600 s idle, captures); then 5 fps
-  camera re-read (cam_timeline.py), report table row + labels fixed, and restore: fbdev conf back,
-  trial not armed, one reboot, verify 618 + fbdev + wizard, lock released. After RB4: Instruction
-  36 step 0 rerun with the Ethernet cable in (A-12).
+- **RB4 DONE — count complete 3/3 + restore re-verified (this run ~10:34-10:57 UTC).**
+  Same harness as RB2/RB3 (fbdev conf aside, `xo-kernel try devmem`, filmed): reboot→SSH
+  55.5 s on 6.18.66-olpcmodern-kdevmem; start→home 31.0 s; Calculate 17.04/23.05,
+  Oficina 17.50/23.04, rc=0 — inside every existing span. Camera re-read: home at frame
+  519, **103.8 s** (inside the 96-104 s band). Restore: fbdev conf back before reboot,
+  landed 618 + fbdev, xwd 2160875 B resting signature, wizard vision-verified
+  (cam/rb4-restore-20261212T105624Z.jpg), trial not armed, **xo-lock FREE**. Full
+  record: reports/bench-camera-2026-12-12.md §"RB4 — executed"; prior "card unreachable"
+  escalation retracted (A-12: card is 192.168.3.152; .0.194 was a notes error).
+  Card lane next per queue: Instruction 36 step 0 rerun with the Ethernet cable in.
 
 - **A-11 5 fps camera re-read DONE (this run):** home arrival at film-time **96.4 / 103.8 /
   106.2 s** (boot1/rb2/rb3), 0.2 s resolution, via new `tools/cam_timeline.py` (cam_match method
