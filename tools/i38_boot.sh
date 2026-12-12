@@ -155,44 +155,72 @@ awk '/^VmRSS:/{s+=$2} END{printf "TOTAL-VmRSS-MB %.1f\n", s/1024}' /proc/[0-9]*/
 dmesg > "$D/dmesg.txt" 2>&1
 echo "== captures done $(date -u +%T)"
 
-# ---- launches (38 item 3): Calculate then Paint; lean; stop-button + F3 between ----
-# Paint target bundle: the attempt-23 tree's Paint icon launches the activity
-# bundled as org.laptop.Oficina (window name "Paint Activity", sugar-activity3,
-# proven by full-tree dump 2026-12-11 09:22 UTC). Measuring against
-# org.laptop.Paint finds nothing -- that was boot 1 attempt 2's false timeout.
-# waitgone after each stop: a missed stop button gets recorded as a WARN
-# instead of silently poisoning the next measurement.
-XT="chroot /mnt/xosugar-modern env DISPLAY=:0 /usr/bin/python3 /root/xo-xtest.py"
+# ---- launches (A-9 / A-2 re-measure): sugar-launch 5a/5b, measured by sl_measure.py ----
+# A-9: the 5a/5b step is switched from 38's icon-click (i38_measure.py at hard-coded
+# 1024x768 coords, unusable at fbdev 1200x900) to `sugar-launch`, the A-1 method.
+#   * shell registration is probed ONCE before the first sugar-launch (ListNames must
+#     show org.laptop.Shell); a miss is a WARN, the first launch still confirms it.
+#   * the session bus address is read from the running sugar-session/jarabe environ.
+#   * the launch itself happens INSIDE the tree: sl_measure.py uses the proven
+#     m2-sl.sh v4 pattern (chroot + setuid olpc + injected SUGAR_*/DISPLAY/DBUS +
+#     execve /usr/bin/sugar-launch). su-olpc NATIVE cannot reach the chroot bundles.
+#   * stop is programmatic: sl_stop.py sends WM_DELETE_WINDOW (Journal-saving close),
+#     SIGTERM fallback -- 38's toolbar coords are unusable at 1200x900.
+# Paint target bundle stays org.laptop.Oficina (the attempt-23 tree's Paint icon
+# launches Oficina; org.laptop.Paint finds nothing -- boot 1 attempt 2's false timeout).
+# waitgone after each stop: a missed stop is recorded as a WARN instead of silently
+# poisoning the next measurement.
+TREE=/mnt/xosugar-modern
+SPID=""
+for p in /proc/[0-9]*; do
+  c=$(tr '\0' ' ' < "$p/cmdline" 2>/dev/null)
+  case "$c" in *sugar-session*|*jarabe.main*) SPID=${p#/proc/}; break ;; esac
+done
+DBUS=""
+[ -n "$SPID" ] && DBUS=$(tr '\0' '\n' < /proc/$SPID/environ 2>/dev/null | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p' | head -1)
+echo "== sugar-session pid=$SPID"
+echo "== session bus: $(printf '%s' "$DBUS" | cut -c1-40)"
+if [ -z "$DBUS" ]; then echo "== FATAL: no session bus; cannot probe or launch"; touch "$D/FAILED"; exit 1; fi
+# one-time shell-registration probe (A-9): try root, then olpc; record; continue on miss.
+PROBE=""
+for RUNAS in root olpc; do
+  if [ "$RUNAS" = root ]; then
+    PROBE=$(dbus-send --address="$DBUS" --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.ListNames 2>&1)
+  else
+    PROBE=$(su olpc -s /bin/sh -c "DBUS_SESSION_BUS_ADDRESS='$DBUS' dbus-send --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.ListNames" 2>&1)
+  fi
+  printf '%s\n' "$PROBE" > "$D/shell-probe-$RUNAS.txt" 2>&1
+  if printf '%s' "$PROBE" | grep -q "org.laptop.Shell"; then echo "== SHELL REGISTERED (probe as $RUNAS)"; break; fi
+  echo "== probe as $RUNAS did not show org.laptop.Shell"
+done
+printf '%s' "$PROBE" | grep -q "org.laptop.Shell" || echo "== WARN: org.laptop.Shell NOT seen; first sugar-launch will confirm"
+# SUGAR_VERSION to inject (m2-sl.sh lesson: Paint telemetry KeyErrors without SUGAR_*).
+SV=""
+for f in "$TREE"/usr/lib/python3*/site-packages/sugar/__init__.py "$TREE"/usr/lib/python2*/site-packages/sugar/__init__.py; do
+  [ -f "$f" ] || continue
+  SV=$(sed -n 's/^__version__ *= *//p' "$f" | head -1 | tr -d "\"'")
+  [ -n "$SV" ] && break
+done
+[ -z "$SV" ] && SV=0.122   # documented fallback: the tree is Sugar 0.122 (WP-18)
+echo "== SUGAR_VERSION=$SV"
+XT="chroot $TREE env DISPLAY=:0 /usr/bin/python3 /root/xo-xtest.py"
 $XT key Escape >/dev/null 2>&1; sleep 2
-python /root/i38_waitgone.py org.laptop.Calculate 3 >/dev/null 2>&1 || echo "== WARN: Calculate windows present before launch"
-echo "== Calculate launch $(date -u +%T)"
-python /root/i38_measure.py org.laptop.Calculate 605 270 "$D/calc-t10.xwd" 150 1.0 > "$D/calc.txt" 2>&1
-CALCRC=$?; cat "$D/calc.txt"
-if [ $CALCRC -ne 0 ]; then
-  echo "== calc failed (rc=$CALCRC): F3 + Escape, one retry"
-  $XT key F3 >/dev/null 2>&1; sleep 5; $XT key Escape >/dev/null 2>&1; sleep 2
-  python /root/i38_measure.py org.laptop.Calculate 605 270 "$D/calc-t10-retry.xwd" 150 1.0 > "$D/calc-retry.txt" 2>&1
-  CALCRC=$?; cat "$D/calc-retry.txt"
-fi
-echo "== stop Calculate $(date -u +%T)"
-sleep 2; $XT move 1120 30 >/dev/null 2>&1; sleep 0.5; $XT click 1 >/dev/null 2>&1; sleep 3
-python /root/i38_waitgone.py org.laptop.Calculate 15 || echo "== WARN: Calculate window still present after stop click"
-$XT key F3 >/dev/null 2>&1; sleep 5
-$XT key Escape >/dev/null 2>&1; sleep 2
-python /root/i38_waitgone.py org.laptop.Oficina 3 >/dev/null 2>&1 || echo "== WARN: Paint/Oficina windows present before launch"
-echo "== Paint launch $(date -u +%T)"
-python /root/i38_measure.py org.laptop.Oficina 437 565 "$D/paint-t10.xwd" 150 1.0 > "$D/paint.txt" 2>&1
-PAINTCRC=$?; cat "$D/paint.txt"
-if [ $PAINTCRC -ne 0 ]; then
-  echo "== paint failed (rc=$PAINTCRC): F3 + Escape, one retry"
-  $XT key F3 >/dev/null 2>&1; sleep 5; $XT key Escape >/dev/null 2>&1; sleep 2
-  python /root/i38_measure.py org.laptop.Oficina 437 565 "$D/paint-t10-retry.xwd" 150 1.0 > "$D/paint-retry.txt" 2>&1
-  PAINTCRC=$?; cat "$D/paint-retry.txt"
-fi
-echo "== stop Paint $(date -u +%T)"
-sleep 2; $XT move 1155 30 >/dev/null 2>&1; sleep 0.5; $XT click 1 >/dev/null 2>&1; sleep 3
-python /root/i38_waitgone.py org.laptop.Oficina 15 || echo "== WARN: Paint/Oficina window still present after stop click"
-$XT key F3 >/dev/null 2>&1; sleep 5
+CALCRC=1; PAINTCRC=1
+for BUNDLE in org.laptop.Calculate org.laptop.Oficina; do
+  TAG=$(printf '%s' "$BUNDLE" | tr '.' '-')
+  python /root/i38_waitgone.py "$BUNDLE" 3 >/dev/null 2>&1 || echo "== WARN: $BUNDLE windows present before launch"
+  echo "== $BUNDLE sugar-launch $(date -u +%T)"
+  python /root/sl_measure.py "$BUNDLE" 150 "$TREE" "$DBUS" "$SV" > "$D/$TAG.txt" 2>&1
+  RC=$?; cat "$D/$TAG.txt"
+  if [ "$BUNDLE" = org.laptop.Calculate ]; then CALCRC=$RC; else PAINTCRC=$RC; fi
+  echo "== stop $BUNDLE $(date -u +%T)"
+  sleep 2
+  python /root/sl_stop.py "$BUNDLE" 30 >> "$D/$TAG.txt" 2>&1
+  echo "stop rc=$?"
+  python /root/i38_waitgone.py "$BUNDLE" 15 || echo "== WARN: $BUNDLE window still present after stop"
+  $XT key F3 >/dev/null 2>&1; sleep 5
+  $XT key Escape >/dev/null 2>&1; sleep 2
+done
 xwd -root -display :0 -silent -out "$D/final.xwd" 2>/dev/null
 echo "== calc rc=$CALCRC paint rc=$PAINTCRC"
 

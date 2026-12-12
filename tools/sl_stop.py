@@ -20,7 +20,7 @@ x11.XQueryTree.argtypes = [ctypes.c_void_p, ctypes.c_void_p,
     ctypes.POINTER(ctypes.c_void_p), ctypes.POINTER(ctypes.c_void_p),
     ctypes.POINTER(ctypes.POINTER(ctypes.c_void_p)), ctypes.POINTER(ctypes.c_uint)]
 x11.XInternAtom.restype = ctypes.c_ulong
-x11.XInternAtom.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_int]
+x11.XInternAtom.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
 x11.XGetWindowProperty.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_ulong,
     ctypes.c_ulong, ctypes.c_ulong, ctypes.c_int, ctypes.c_ulong,
     ctypes.POINTER(ctypes.c_ulong), ctypes.POINTER(ctypes.c_int),
@@ -29,6 +29,11 @@ x11.XGetWindowProperty.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_ul
 x11.XFree.argtypes = [ctypes.c_void_p]
 x11.XSendEvent.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int,
     ctypes.c_ulong, ctypes.c_void_p]
+# Ignore X errors (window destroyed mid-wait must not abort) -- i38_measure.py's pattern.
+_XErrProc = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_void_p, ctypes.c_void_p)
+def _ignore_xerr(_d, _e):
+    return 0
+_xerr_cb = _XErrProc(_ignore_xerr)
 _KIDS = ctypes.POINTER(ctypes.c_void_p)
 _UB = ctypes.POINTER(ctypes.c_ubyte)
 WM_DELETE_WINDOW = None  # set in main
@@ -82,12 +87,13 @@ def main():
     wait = float(sys.argv[2]) if len(sys.argv) > 2 else 30.0
     d = x11.XOpenDisplay(b":0")
     if not d: print("FAIL XOpenDisplay NULL"); sys.exit(1)
+    x11.XSetErrorHandler(_xerr_cb)
     root = x11.XDefaultRootWindow(d)
-    WM_DELETE_WINDOW = x11.XInternAtom(b"WM_DELETE_WINDOW", 0)
-    a_bun = x11.XInternAtom(b"_SUGAR_BUNDLE_ID", 0)
-    a_act = x11.XInternAtom(b"_SUGAR_ACTIVITY_ID", 0)
-    a_wt  = x11.XInternAtom(b"_SUGAR_WINDOW_TYPE", 0)
-    a_pid = x11.XInternAtom(b"_NET_WM_PID", 0)
+    WM_DELETE_WINDOW = x11.XInternAtom(d, b"WM_DELETE_WINDOW", 0)
+    a_bun = x11.XInternAtom(d, b"_SUGAR_BUNDLE_ID", 0)
+    a_act = x11.XInternAtom(d, b"_SUGAR_ACTIVITY_ID", 0)
+    a_wt  = x11.XInternAtom(d, b"_SUGAR_WINDOW_TYPE", 0)
+    a_pid = x11.XInternAtom(d, b"_NET_WM_PID", 0)
     def targets():
         wins = []; walk(d, root, 0, wins)
         out = []
