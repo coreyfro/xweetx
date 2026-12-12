@@ -2,17 +2,69 @@
 
 ## Resume here
 
-> **🔴 ESCALATION — CARD OFF-NETWORK, RB4 BLOCKED (this run ~09:25-09:55 UTC).**
-> The bench XO card (192.168.0.194) went unreachable between runs. Verified healthy at
-> end of last run (~08:5x UTC: resting wizard up, lock free, xwd 2160875 B) and nothing
-> touched it since — it dropped on its own. Evidence it's really down, not a moved lease:
-> SSH timeouts x3, ping 100% loss, no ARP, mDNS dead, and a threaded TCP/22 sweep of ALL
-> 192.168.0.1-254 found ZERO hosts; serial /dev/ttyUSB0 silent 5 s (caveat: that port's last
-> log is Nov-15 XO-1 era, may not even be wired to this card). **This blocks A-11's RB4 and
-> the restore-after — both need the card.** A bounded SSH-retry loop (~14 min) runs in this
-> session; if the card returns, RB4 + restore execute automatically. If it does not, this
-> needs a physical power/cable check by the owner (I can't reach it any other way). No agent
-> action available until it's back on the network. Details: report §"RB4 blocked".
+> **✅ A-12 ACKNOWLEDGED + ESCALATION RETRACTED (note ~09:55 UTC; this run 2026-12-12 10:00-10:2x UTC).**
+> The card is **192.168.3.152** — the last run escalated against 192.168.0.194, a wrong address.
+> Where .0.194 came from, per A-12: it first appears in commit 71c6d5a's status block (~09:17 UTC
+> Dec 11); nothing earlier in the repo, any tool (`i38_orchestrate.sh CARD=`,
+> `cam_reboot_validation.sh`, `m2_stock_run.sh` — all `root@192.168.3.152`), any report, or any
+> earlier git history contains it. It was an address error in that run's notes, not a device or a
+> moved lease; the 192.168.0.x sweep found zero hosts because the card was never on that subnet.
+> **Card verified LIVE this run:** ping 0% loss (~0.5 ms), SSH ok; state exactly as the restore
+> left it — 6.18.66-olpcmodern, active=618, alternate=618, trial not armed, lock FREE, USB drive
+> mounted (/mnt/xosugar-drive, /mnt/xosugar-modern), resting wizard up (camera still below).
+> **Pi routing quoted per A-12** (`ip -br addr` / `ip route`, after the owner's Ethernet cable
+> ~09:15 UTC): eth0 UP 192.168.3.146/24 — default route via 192.168.3.1 metric 100; wlan0 UP
+> 192.168.3.147/24 metric 600; `ip route get 192.168.3.152` -> dev eth0 src 192.168.3.146. Both
+> interfaces are on 192.168.3.0/24 now and eth0 is preferred, so the card is reached over the new
+> cable; no metric change needed, no saved network settings touched. **Camera still before anyone
+> touched the card:** artifacts/cam/a12-precheck-20261212T100438Z.jpg — screen up, first-run
+> wizard visible, no clipping (locked-settings recipe unchanged). The ~14-min retry loop of the
+> last run had already exhausted by this run's start; nothing of it is running now.
+> **Next per the two-lane queue (mailbox c0450d8):** BUILD LANE = Instruction 41 (plan below,
+> build starting this run); CARD LANE = RB4 next (harness documented below), then 36 step 0 rerun
+> with the cable in, then 41's smoke test after the owner writes the image.
+
+- **Instruction 41 (BUILD LANE) — PLAN, one paragraph (Done-when item 1 requires it here first):**
+  v0.1 builds from the unchanged xo1_defconfig plus a new flavour fragment
+  `board/common/sugar-v01.fragment` — a verbatim copy of `sugar-modern.fragment` at c0450d8 (the
+  measured modern track) plus two lines: `BR2_PACKAGE_HOST_GENIMAGE=y` (re-affirm; base already
+  carries it) and `BR2_ROOTFS_POST_BUILD_SCRIPT_ARGS="v01"` (tells post-build.sh the flavour).
+  `tools/build.sh v01` runs the usual checks (fragment survival, check-elf, the modern import
+  probe — v01 is the same stack) plus a new kernel-config verification against the BUILT kernel's
+  .config (MSR, IOPL/IOPERM, DEVMEM, STRICT_DEVMEM =y; IO_STRICT_DEVMEM off — the config 38
+  measured as devmem), then `scripts/mk-v01-sdimage.sh` (new, with `board/common/genimage-v01.cfg`)
+  assembles the XO-1-only SD image: MBR disk signature 0x4f4c5043, partition 1 = FAT32 XOBOOT
+  (olpc.fth + bzimage/bzalt/k618 — three copies of the ONE v01 kernel, the set xo-kernel expects),
+  partition 2 = rootfs.ext4 (= PARTUUID 4f4c5043-02, what olpc.fth boots), partition 3 = 256M
+  xo-home (fstab finds it by LABEL) -> `output/sdimage-v01/beetx-v01-xo1.img` + SHA256SUMS.
+  Display: geode by default — post-build.sh ships the fbdev choice as `10-fbdev.conf.inactive`
+  (documented, inert; X reads only *.conf) for the v01 argument only; classic/modern behaviour is
+  byte-identical. No depth pin ships: geode's own default (24) is the RB2/RB3 counted config, so
+  "try 16 on first boot" is a card-lane experiment with a temporary conf, one boot each, remotely
+  recoverable (dropbear + sshkeys ship). One Sugar at boot: S90xweetx-session starts
+  `dbus-launch --exit-with-session sugar`, which in this image is modern jarabe natively
+  (/usr/bin/sugar from sugar3); no classic stack (no python2), the e16 fallback isn't installed so
+  it's skipped, machine-id comes from Buildroot's S30dbus-daemon, olpc is in video via users.table,
+  DCON sysfs via S12dcon-access — all already in the base overlay; nothing extra needed. FRESH
+  build on smarty, shared mode (the owner's model is resident there; build.sh gates <10 GB free),
+  BR2_DL_DIR=$HOME/Build/dl, tmux; mirror = rsync per docs/SMARTY.md rule 3 after commit+push.
+- **Instruction 41 checklist (copied from Done-when; tick only with evidence):**
+  - [ ] `sugar-v01.fragment` + `build.sh v01` committed; plan in status first (this block)
+  - [ ] FRESH build started on smarty (shared mode); log path in status
+  - [ ] build done: fragment check + check-elf pass; kernel config grep MSR/IOPL/DEVMEM/STRICT_DEVMEM;
+        image path, size, sha256 in "For the owner" with the ask for a SECOND SD card
+  - [ ] after the owner writes it: first boot filmed; home view without the USB drive; one Sugar
+        session; geode at 16 (or 24 with the reason) [card lane]
+  - [ ] smoke test: six activities open/close, Journal round trip, one i38-style launch measurement [card lane]
+  - [ ] report `reports/v01-image-2026-12-12.md`; pushed
+- **RB4 ready to fire (CARD LANE, A-11):** same harness as a9-rb2/rb3 — move
+  /etc/X11/xorg.conf.d/10-fbdev.conf aside on the card (RB2/RB3 ran geode autoconfig; the file
+  blocks it), then `FILM_DIR=~/Build/Apps/artifacts/cam/a9-rb4 tools/i38_orchestrate.sh a9-rb4
+  'xo-kernel try devmem'` (~20 min: lock apps 240, film 280 s, reboot, xo-kernel ok, card-side
+  i38_boot.sh = stop keeper, modern Sugar from chroot, 5a/5b, 600 s idle, captures); then 5 fps
+  camera re-read (cam_timeline.py), report table row + labels fixed, and restore: fbdev conf back,
+  trial not armed, one reboot, verify 618 + fbdev + wizard, lock released. After RB4: Instruction
+  36 step 0 rerun with the Ethernet cable in (A-12).
 
 - **A-11 5 fps camera re-read DONE (this run):** home arrival at film-time **96.4 / 103.8 /
   106.2 s** (boot1/rb2/rb3), 0.2 s resolution, via new `tools/cam_timeline.py` (cam_match method
@@ -40,10 +92,10 @@
   session yet released the lock (do_stop used chroot_pids, not all_pids) — fixed,
   deployed sha-verified, smoke-tested (see report §Teardown). Orphan Calculate from
   the previous run cleaned BEFORE measurement (report §Teardown).
-- **Instruction 39 fully done** (checklist + rehearsal report committed). **Next per
-  queue order: Instruction 36 (Wi-Fi)** — untouched; starts at its step 0 safety
-  checks on the Pi. Note A-5's method requirement for any on-screen run: `xset s off
-  -dpms` at start, in ours and stock alike.
+- **Instruction 39 fully done** (checklist + rehearsal report committed; archived in the mailbox).
+  **Next per the OLD queue order was: Instruction 36 (Wi-Fi)** — superseded by the two-lane queue
+  above (36 runs after RB4, step 0 rerun with the Ethernet cable in). Note A-5's method requirement
+  for any on-screen run: `xset s off -dpms` at start, in ours and stock alike.
 - Known follow-ups (not blocking): WM_DELETE stop never completes <30 s in the chroot
   flow (SIGTERM fallback always used; report note — matters for Journal-save checks).
 
