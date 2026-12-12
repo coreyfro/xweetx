@@ -2,6 +2,12 @@
 
 ## Resume here
 
+> **✅ A-13 ACKNOWLEDGED (note ~11:50 UTC; this run ~11:55 UTC).** Build and RB4
+> approved. "For the owner" tidied per the note: SD-card ask first, camera block
+> shrunk to the one open question (the cropped still), resolved items moved out
+> of the active list into the "Resolved owner items" history section below.
+> Per the note, 36 continues while the card is pending: STEP 2 DONE above;
+> step 3 (modern Sugar joins via the Neighborhood) starting this run.
 > **✅ A-12 ACKNOWLEDGED + ESCALATION RETRACTED (note ~09:55 UTC; this run 2026-12-12 10:00-10:2x UTC).**
 > The card is **192.168.3.152** — the last run escalated against 192.168.0.194, a wrong address.
 > Where .0.194 came from, per A-12: it first appears in commit 71c6d5a's status block (~09:17 UTC
@@ -630,19 +636,16 @@
   The current test card stays exactly as it is. Once the new image is written, tell Hermes
   and the card-lane smoke test (first boot filmed, Sugar home without the USB drive, geode
   at 16, six activities + Journal round trip) follows.
-- **Bench camera framing — RESOLVED by architect; ONE QUESTION LEFT FOR YOU (Instruction 40, ~02:15 UTC):**
-  architect note A-2 ACCEPTS the current framing (bezel margin wanted — keeps the
-  LEDs and panel edges in shot), so item 2 is ticked; no re-aim needed. Tonight's
-  re-check still (MAD 3.1 vs the 01:23 frame) shows the aim held through the
-  hardware-store trip; privacy PASS, nothing beyond the bench visible. Two things
-  when convenient (you're ill — no rush on either): (1) **let Hermes know when
-  you've re-bolted the camera mount** — Hermes will re-check framing with one
-  still before any timed run (A-2); (2) the still-open question from before: may
-  Hermes include a CROP of a framing still in the report? (privacy rule: cropped
-  stills need your OK via this file; until then no camera image goes in the repo.)
-  Settings locked: MJPG 1920x1080@15, node re-resolved by USB id each grab —
-  plus AE/exposure/gain/WB/plf locked ~03:53 UTC per A-6 step 2 (cam_grab.sh
-  re-applies + verifies per grab; unlocked frames are refused).
+- **Bench camera (A-13): nothing to do — mount re-bolted 02:50 UTC, references final
+  from this mount, framing accepted. ONE optional question left: may Hermes include
+  a CROP of a framing still in the report?** (privacy rule: cropped stills need your
+  OK via this file; until then no camera image goes in the repo.)
+
+## Resolved "For the owner" items — history per A-13 (~11:55 UTC)
+
+> Resolved; moved out of the active list per architect note A-13 ("remove resolved
+> items; they stay in the history below Resume here"). Kept verbatim for the record.
+
 - **Instruction 36 (Wi-Fi) needs ONE thing from you when convenient (you're ill —
   no rush):** the Pi's only uplink is Wi-Fi (wlan0) right now and eth0 shows no
   link, so 36's step 0 safety rule stops it — a throwaway hotspot on wlan0 would
