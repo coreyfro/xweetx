@@ -35,6 +35,12 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Wi-Fi on v0.1, first try (2026-12-12 ~18:10-19:40 UTC): not working yet, the radio isn't the cause.** Sugar's
+  Neighborhood dialog works up to the password, but NetworkManager then sat waiting for the key (state 60, NEED_AUTH):
+  the password never reached it. The same radio, driver and firmware joined WPA2 on the earlier build (step 2), so the
+  "firmware FAIL" verdict is withdrawn (A-21). A driver reload during the run wedged the chip until a reboot; reloads
+  are now banned. Next: repeat step 2's keyfile join on v0.1, then the Sugar join with the key's flags recorded. The
+  home AP waits for that. The v0.1 notes for the group are drafted (`docs/V01-NOTES.md`), revisions in A-22.
 - **v0.1 boots (2026-12-12 ~15:00 UTC).** The owner wrote the v0.1 image to a second SD card and booted the XO-1 from
   it: it reached Sugar's first-run screen on its own, with no chroot; Hermes walked the intro to the **home view**.
   Verified on the running system: geode at **1200x900, 16 bpp** (the owner's preferred depth, first try), one Sugar
