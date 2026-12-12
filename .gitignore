@@ -1,3 +1,4 @@
 output/
 *.img
 serial-logs/
+__pycache__/

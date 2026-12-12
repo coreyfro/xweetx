@@ -511,11 +511,11 @@ launches, films on the Pi (`cam/a9-*`) and card (`/root/a9-films/`).
 
 | Cycle | Config | Status | reboot→SSH | start→home | Calc 5a/5b | Oficina 5a/5b | bench | Camera home t |
 |---|---|---|---|---|---|---|---|---|
-| a9-boot1 | fbdev + std 618 | dry run — draft validation PASSED | 51.0 s | 29.0 s | 16.06/21.71 | 16.86/21.82 | rc=0 | ≈102 s |
-| a9-rb1 | geode + std 618 | NOT counted — wrong config | — | — | — | — | FAILED | console only |
-| a9-rb2 | geode + kdevmem | **COUNTED 1/3** | 54.3 s | 33.0 s | 16.94/22.89 | 17.47/23.02 | rc=0 | ≈109 s |
-| a9-rb3 | geode + kdevmem | **COUNTED 2/3** (per A-11) | 59.1 s | 29.0 s | 16.83/22.84 | 17.59/23.16 | rc=0 | ≈112 s |
-| a9-rb4 | geode + kdevmem | COUNTED 3/3 — per A-11, run this cycle | (pending) | | | | | |
+| a9-boot1 | fbdev + std 618 | dry run — draft validation PASSED | 51.0 s | 29.0 s | 16.06/21.71 | 16.86/21.82 | rc=0 | **96.4 s** |
+| a9-rb1 | geode + std 618 | NOT counted — wrong config | — | — | — | — | FAILED | never reached home |
+| a9-rb2 | geode + kdevmem | **COUNTED 1/3** | 54.3 s | 33.0 s | 16.94/22.89 | 17.47/23.02 | rc=0 | **103.8 s** |
+| a9-rb3 | geode + kdevmem | **COUNTED 2/3** (per A-11) | 59.1 s | 29.0 s | 16.83/22.84 | 17.59/23.16 | rc=0 | **106.2 s** |
+| a9-rb4 | geode + kdevmem | COUNTED 3/3 — per A-11, run this cycle | (pending — card unreachable, see below) | | | | | |
 | a9-restore | fbdev + std 618 | restore verification + 4th reproducibility point | 54.2 s | 29.0 s | 15.92/21.83 | 16.93/22.23 | rc=0 | not filmed |
 
 - **RB1's data point stands:** geode needs /dev/mem — without the devmem kernel
@@ -523,9 +523,12 @@ launches, films on the Pi (`cam/a9-*`) and card (`/root/a9-films/`).
 - **Reproducibility:** across the four valid cycles Calculate 5a spans 15.92-16.94 s
   (1.0 s) and 5b 21.71-22.89 s; Oficina 5a 16.83-17.59 s, 5b 21.82-23.16 s.
   fbdev and geode runs agree within that spread; start→home 29.0-33.0 s.
-- **Camera vs software (prior run's frame analysis, 3 s sampling):** home at
-  ≈102/109/112 s vs software-chain prediction 96-104 s — agreement within ~5 s
-  (RB3's ≈112 s sits a few seconds above the predicted band; noted, not chased).
+- **Camera vs software (full 5 fps re-read per A-11; details in the subsection
+  below):** home arrival at film-time 96.4 / 103.8 / 106.2 s (boot1/rb2/rb3) vs
+  the software-chain prediction band 96-104 s: boot1 and rb2 land inside the
+  band; rb3 sits 2.2 s above its top edge. The earlier 3-s-sampling estimates
+  (≈102/109/112 s) ran ~5.2-5.8 s high — a systematic bias of the coarse method
+  that the per-frame read corrects.
 
 **Q-A9-1 — RESOLVED by architect note A-11 (2026-12-12 ~08:50 UTC):** the count was
 2 of 3, not 3 of 3 — the counted config is geode + kdevmem and only RB2/RB3 are in it
@@ -533,6 +536,53 @@ launches, films on the Pi (`cam/a9-*`) and card (`/root/a9-films/`).
 (RB4, same sequence, filmed) after the restore check, then restore again; labels fixed
 here and in status per the note. Camera column: A-11 also asks for the films re-read at
 full 5 fps around the home-view frame (0.2 s resolution, as item 5 had) — applied below.
+
+### Camera column — full 5 fps re-read (A-11), 0.2 s resolution
+
+Method (new tool `tools/cam_timeline.py`, committed this run): the cam_match.py
+method (downscale 160x90, grayscale, MAD) applied frame-by-frame across the whole
+film instead of one frame at a time. Reference: `refs/20261212-sugar-home-t126s-rb3.png`
+(Sugar home view — Frame icon ring on teal; vision-verified, extracted from the rb3
+film at t=126 s; documented in refs/README.md with full calibration). Films are
+natively 5 fps (1400 frames / 280 s), so the timeline step is 0.2 s. Arrival =
+first frame of the first run of >=3 consecutive MATCH frames (sustained match;
+threshold MAD < 3.0).
+
+Calibration for this reference pair (measured, recorded in refs/README.md):
+home-vs-home 0.65-1.1 (noise floor); nearest non-home stable state — the teal boot
+splash with the centered Sugar glyph (seen t≈8-58 s in these films) — MAD ≈6.0;
+console and dark X-init phases 77-82; wizard-resting/blankfield refs 10.35-10.39.
+Threshold 3.0 sits ~3x above the floor and ~2x below the nearest signal. Note: the
+inherited cam_match default of 12.0 would false-positive on the splash AND on the
+wizard-resting state — per-reference-pair calibration is load-bearing here.
+
+| Film | Home arrival (frame, film-time) | Transition's far edge | Same-state MAD band after arrival |
+|---|---|---|---|
+| boot1 | frame 482, **96.4 s** | 96.2 s (MAD 79.5) | 1.05-2.96, mean 1.51 |
+| rb2 | frame 519, **103.8 s** | 103.6 s (MAD 79.5) | 0.72-1.17, mean 1.13 |
+| rb3 | frame 531, **106.2 s** | 106.0 s (MAD 4.6, mid-transition) | 0.65-1.10, mean 1.06 |
+| rb1 | **no sustained match** — negative control passes (it never reached home) | — | — |
+
+Boot-path states identified while calibrating (rb3 film, vision-verified frames):
+t=0-7.6 s kernel/init console (this boot's `xo-kernel: trial boot of kdevmem` line
+visible) -> t≈8-58 s teal splash, centered Sugar glyph -> t≈60-106 s near-black
+X-init phase, lone center cursor -> home from ≈106 s (idle to film end; the 280 s
+films end before the bench launches activities, so no activity windows appear).
+Basis: film-time from T0 (film start ≈ reboot command), same basis as the earlier
+estimates — the correction above is method bias, not a T0 change.
+
+### RB4 blocked — card unreachable (this run, ~09:25-09:55 UTC)
+
+A-11's RB4 (and the restore-after) cannot run: the card went off-network between
+runs. Evidence: SSH timeouts x3; ping 100% loss; no ARP entries; mDNS dead; a
+threaded TCP/22 sweep of all of 192.168.0.1-254 found ZERO hosts (not a moved
+lease); serial console on /dev/ttyUSB0 silent for 5 s (caveat: last serial-log
+entry is Nov-15 XO-1 era, so that port may not even be wired to this card). The
+card was verified healthy at the end of the previous run (~08:5x UTC: resting
+wizard up, lock free, xwd signature intact) and nothing touched it afterwards —
+it went down on its own. Escalated via reports/HERMES-STATUS.md (the escalation
+channel) for possible physical power/cable check; a bounded SSH retry loop runs
+in this session and RB4 + restore will execute if the card returns.
 
 ### A-10 — the launcher's own cost ("with and without the launcher" column)
 
