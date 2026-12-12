@@ -20,11 +20,36 @@
 > touched the card:** artifacts/cam/a12-precheck-20261212T100438Z.jpg — screen up, first-run
 > wizard visible, no clipping (locked-settings recipe unchanged). The ~14-min retry loop of the
 > last run had already exhausted by this run's start; nothing of it is running now.
-> **Next per the two-lane queue (mailbox c0450d8):** BUILD LANE = Instruction 41 (plan
-> below; FRESH build RUNNING on smarty since ~10:27 UTC, log path in the checklist);
-> CARD LANE = RB4 DONE this run (count 3/3 + restore verified — bullet below), next is
-> Instruction 36 step 0 rerun with the Ethernet cable in, then 41's smoke test after
-> the owner writes the image.
+> **Next per the two-lane queue (mailbox c0450d8; updated this run ~11:40 UTC):**
+> BUILD LANE = Instruction 41 items 1-3 DONE: FRESH build finished on smarty (~11:14 UTC,
+> ~47 min), all checks PASS, image + sha256 filed under "For the owner" (ask: SECOND SD
+> card). Items 4-6 wait on the owner writing the image. CARD LANE = Instruction 36:
+> steps 0-1 DONE (hotspot up); NEXT = step 2 (full-MAC connect + baseline from the card).
+- **Instruction 41 BUILD DONE (this run ~11:31-11:40 UTC boundary check).** Build ran
+  10:27 -> ~11:14 UTC (shared -j4). Log `~/Build/Apps/build-logs/v01-fresh-20261212.log`
+  on smarty: line 196122 `PASS` (check-elf), 196123 `import probe: OK`, 196124
+  `kernel config check ok (output/xo1-v01/build/linux-6.18.66/.config): MSR, IOPL/IOPERM,
+  DEVMEM, STRICT_DEVMEM on; IO_STRICT off` — re-verified independently against the built
+  kernel .config: CONFIG_X86_MSR=y, CONFIG_X86_IOPL_IOPERM=y, CONFIG_DEVMEM=y,
+  CONFIG_STRICT_DEVMEM=y, IO_STRICT_DEVMEM not set. Fragment survived (xo1-v01/.config:482
+  `BR2_ROOTFS_POST_BUILD_SCRIPT_ARGS="v01"`, :4316 `BR2_PACKAGE_HOST_GENIMAGE=y`; kernel
+  fragment redefinitions logged at 172910-172920). `10-fbdev.conf.inactive` (547 B) is the
+  only file in target/etc/X11/xorg.conf.d/ — geode default, fbdev documented fallback,
+  as planned. Image assembled 03:14 smarty-local (= ~11:14 UTC):
+  `output/sdimage-v01/beetx-v01-xo1.img`, 2,017,460,224 bytes,
+  sha256 c936fdf0f48ddd90e56ee2a03e2b3998f4827bebf3dc8d9d454d18884d7257a9 (SHA256SUMS
+  beside it; script's "(294M)" line is `du -h` on the sparse file — dd writes full size).
+  NB: tmux `v01-build` no longer listed on smarty (session ended with the build; the log
+  is the record). For the owner filed below.
+- **Instruction 36 checklist (card lane, copied from the mailbox steps):**
+  - [x] step 0 re-run with cable in (uplink eth0, sudo ok, wlan0 state recorded) — ~11:05 UTC
+  - [x] step 1 throwaway hotspot up (robot-ap / xweetx-test ch6 / 10.42.0.1/24) — ~11:08 UTC
+  - [ ] step 2 full-MAC from the card OS: iw link, 10.42.0.x, ping 300x0.2 s, 3x 50 MB wget, top
+  - [ ] step 3 modern Sugar joins via Neighborhood (F1) + passphrase dialog; screenshot
+  - [ ] step 4 soft-MAC rows A/B/C (+ iwd), geode-aes refcnt, 30-min row-C soak
+  - [ ] step 5 cleanup both ends (Pi: robot-ap + dispatcher + wlan0 client restore + pass
+        file; XO: test connections deleted, reboot) + verify
+  - [ ] step 6 report reports/hw-2026-12-10-wifi.md; pushed
 
 - **Instruction 41 (BUILD LANE) — PLAN, one paragraph (Done-when item 1 requires it here first):**
   v0.1 builds from the unchanged xo1_defconfig plus a new flavour fragment
@@ -58,8 +83,10 @@
         "mode: shared, -j4, MemoryMax=4G, 59 GB available"; fragment survived olddefconfig
         (.config line 482 `BR2_ROOTFS_POST_BUILD_SCRIPT_ARGS="v01"`, line 4316
         `BR2_PACKAGE_HOST_GENIMAGE=y`); host toolchain compiling as of ~10:35 UTC
-  - [ ] build done: fragment check + check-elf pass; kernel config grep MSR/IOPL/DEVMEM/STRICT_DEVMEM;
-        image path, size, sha256 in "For the owner" with the ask for a SECOND SD card
+  - [x] build done: fragment check + check-elf pass; kernel config grep MSR/IOPL/DEVMEM/STRICT_DEVMEM;
+        image path, size, sha256 in "For the owner" with the ask for a SECOND SD card — DONE
+        this run (~11:14 UTC build finish; evidence in the BUILD DONE bullet above;
+        For-the-owner ask filed below)
   - [ ] after the owner writes it: first boot filmed; home view without the USB drive; one Sugar
         session; geode at 16 (or 24 with the reason) [card lane]
   - [ ] smoke test: six activities open/close, Journal round trip, one i38-style launch measurement [card lane]
@@ -560,6 +587,17 @@
 
 ## For the owner
 
+- **Instruction 41 (v0.1 image): BUILD DONE — the one thing needed from you is a SECOND SD
+  card (you're ill — no rush).** The FRESH build finished on smarty ~11:14 UTC with every
+  check PASS. When you have a spare card >= 2 GB (4 GB or larger is comfortable), write the
+  image to it with your usual raw dd — that step is yours by design; nothing else to do:
+  - path (on smarty): `/home/redacted/Build/Apps/buildroot/output/sdimage-v01/beetx-v01-xo1.img`
+  - size: 2,017,460,224 bytes (~1.9 GiB; the file is sparse — `du` shows 294M — but dd
+    writes the full size; SHA256SUMS sits next to it)
+  - sha256: `c936fdf0f48ddd90e56ee2a03e2b3998f4827bebf3dc8d9d454d18884d7257a9`
+  The current test card stays exactly as it is. Once the new image is written, tell Hermes
+  and the card-lane smoke test (first boot filmed, Sugar home without the USB drive, geode
+  at 16, six activities + Journal round trip) follows.
 - **Bench camera framing — RESOLVED by architect; ONE QUESTION LEFT FOR YOU (Instruction 40, ~02:15 UTC):**
   architect note A-2 ACCEPTS the current framing (bezel margin wanted — keeps the
   LEDs and panel edges in shot), so item 2 is ticked; no re-aim needed. Tonight's
