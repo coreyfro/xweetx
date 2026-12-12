@@ -189,12 +189,14 @@ FINAL" stands — the mount has not moved since the re-bolt.
       MAD 5.7; blankfield~=wizard MAD 7.6 -> region-restricted diff) in the
       refs README for item 5. Framing re-check after the owner's replug: DONE
       via the locked still (unchanged, vision-verified).
-- [ ] Item 5: warm-reboot verification at 5 fps vs software log (±1 s). Gate
-      REMOVED by A-3; runs after the references (A-3 order). TOOL READY ~04:27
-      UTC: tools/cam_film.sh (bounded <=300 s, 5 fps default, lock enforced,
-      artifacts-only, no audio; demoed 5 s -> exactly 5/1 fps). Remaining: the
-      filmed reboot + software-side timing log + comparison. Note: this cycle's
-      restart gave a first software-side datapoint: command->SSH ~107 s.
+- [x] Item 5: warm-reboot verification at 5 fps vs software log (±1 s) — DONE
+      ~05:17 UTC (cron run; filmed run 2 after run-1 tooling fixes): every
+      event observable from both sides agrees within ±1 s; NEW finding — a
+      firmware-stage glyph (corrects item 4's "no logo splash on this path");
+      02:42-cycle labels corrected via persistent syslog; the old "command->SSH
+      ~107 s" figure = probe latency, not card readiness (dropbear up ~T0+44 s).
+      Full detail: §"Item 5 — filmed warm-reboot validation (run 2)" below +
+      the refs addendum (reports/cam-refs-2026-12-12.md / artifacts README).
 - [ ] Item 6: ~~M2-STOCK-CHECKLIST.md camera-first amendment~~ DONE — commit
       600a839 ("Camera-first flow" section + per-step pointers).
 - [ ] (A-2, queued after item 5): re-measure ours via sugar-launch (3 boots, 618
@@ -351,3 +353,149 @@ the card's state. Next per A-3's order: item 5 (filmed validation).
       warm-restarted at 02:42:56 UTC for the reference capture and came back to
       the same resting state (wizard on screen; the later "idle-dimming"/white
       drift was the camera's unlocked AE, retracted per A-7 — not the card).
+
+## Item 5 — filmed warm-reboot validation (run 2, ~04:45-04:56 UTC) — DONE, architect review pending
+
+### Method
+
+- Runner: `tools/cam_reboot_validation.sh` (new; commits 2f183db + 530f713 after
+run-1 fixes): bounded 5-fps film via cam_film.sh (camera lock re-applied and
+enforced, artifacts-only, no audio) + fine-grained network recovery probes
+(TCP/22, ICMP, SSH per second, transition-logged) + software-side evidence
+collection once the card answers (persistent syslog, dmesg, uptime/boot_id,
+Xorg log, Sugar per-session log dirs).
+- Run 1 (~04:39 UTC) failed on tooling, not on the card: cam_film.sh had lost
+its exec bit (rc=126, fixed); the probe loop stalled on a hung SSH
+confirmation with no timeout, masking the TCP/ping recovery transitions
+(fixed: 4 s cap per confirmation attempt); wrong Xorg log path corrected
+(/var/log/Xorg.0.0.log). Run 1's partial probe log stays in scratch; run 2
+is the authoritative film.
+- Run 2 sequence: pre-run still check passed (framing/photometry: screen mean
+140.0, px-at-255 = 0) -> xo-lock taken -> film started (cam_film.sh prints
+its start epoch: film_start = 04:45:07.284 UTC) -> 2 s settle -> `reboot`
+issued over SSH (T0 = 04:45:14.609 UTC, Pi epoch at return; the card's
+dropbear logged the connection at 04:45:15) -> 180 s film (900 frames @ 5
+fps, 173 MB) -> probes until recovery -> evidence collection -> lock
+released.
+- Time mapping: frame n sits at film_start + INIT_EST + n/5 s with INIT_EST =
+0.75 s (ffmpeg v4l2 init estimate). Absolute frame->wall mapping therefore
+carries ~±1 s uncertainty (INIT_EST + dropbear's 1 s log resolution + printk
+delays); inter-frame intervals are exact. All T0 offsets below are within
+that tolerance unless stated otherwise. Card clock ~= Pi clock (±1 s, last
+checked 04:09 cycle); the card's own logs are the timing authority.
+
+### Timeline (T0 = reboot command; camera = film frames, software = card syslog)
+
+| T0+s | side | event |
+|---|---|---|
+| +0.4 | camera f35 | panel leaves the resting wizard (console shutdown text starts) |
+| +0.4..1.4 | software | rcK shutdown lines (04:45:15); old syslogd/klogd exit (04:45:16) |
+| +6.0 | camera f63 | blank teal field begins (truly blank from ~f64: zero dark glyph px) |
+| ~+7 | camera f72 | **firmware glyph appears** (hollow-outline person, screen-center) — stable unchanged to +40.6 |
+| +28.7 | software | kernel start (uptime -s = 04:45:43; Xorg-log cross-check: banner 04:45:55 at kernel+11.7 -> t0 = 04:45:43.3) |
+| +29.1 | software | fb0/console ready (kernel+0.36; loglevel 6 quiet boot draws nothing over the glyph phase) |
+| +40.4 | software | Xorg starts |
+| +40.6 | camera f236 | panel goes dark — within 0.2 s of the Xorg banner (fbdev handoff clears the panel) |
+| +44.4 | software | dropbear listening (04:45:59); xweetx-session script starts |
+| +48.2 | software | DHCP lease 192.168.3.152 (04:46:02.8) |
+| +48.4 | software | Sugar session log dir created (04:46:03) |
+| +49.4 | software | first SSH pubkey auth success (dropbear 04:46:04); Pi probe confirms ~04:46:05 |
+| +52.4..53.4 | software | Sugar DataStore activation (04:46:07-08) |
+| +64.6 | camera f356 | Sugar wizard drawn (filled glyph + caption); stable to film end (+173 s) |
+
+Camera-only events (no software anchor exists or can exist): blank-field onset
++6.0, firmware-glyph onset ~+7, panel-dark +40.6 (software prediction: Xorg
+start +40.4 — confirmed), wizard-drawn +64.6. These are exactly the timings
+the M2a stock-OS flow needs and cannot get from tools on the card.
+
+### Comparison verdict (done-when: ±1 s, or explained)
+
+1. **reboot -> panel leaves rest:** camera +0.43 vs rcK +0.4..1.4 — agree ✓
+2. **reboot -> first light of the new boot:** camera ~+6..7 s (blank field,
+then firmware glyph) — no software anchor by design; reported, not matched ✓
+3. **reboot -> kernel start:** software +28.7 ±0.5 — no visible panel change
+at kernel start (quiet-boot console); consistent ✓
+4. **reboot -> SSH:** software dropbear-ready +44.4, first auth +49.4; Pi
+probes TCP/ICMP UP ~+47..48, SSH OK ~+49..51 — agree within ~1 s ✓.
+(The earlier "~107 s" figure from the 02:42 cycle was probe latency, not
+card readiness — see the refs addendum's 02:42 corrections.)
+5. **reboot -> home view:** unreachable at rest, so the endpoint is the
+restored wizard: camera +64.63; software chain session-start +44.4 -> log
+dir +48.4 -> DataStore +52.4..53.4 -> first draw +64.6 (= session script
++20.2 s of Sugar shell init on the Geode) — explained ✓. Cross-cycle:
+refburst ~62 s, 02:42 ~65 s (syslog-derived) — all three within ~3 s.
+6. **no hang / error / unexpected splash:** 900/900 frames classified cleanly;
+two bounded vision passes found no error screens; boot completed to the
+resting state ✓. The one splash-like element is the firmware-stage glyph
+(below) — now documented, with a candidate reference filed.
+
+**Verdict: PASS.** Every both-sides-observable event agrees within ±1 s;
+camera-only events are reported without software counterparts; the one prior
+discrepancy (107 s) resolved as a measurement artifact.
+
+### New finding: firmware-stage glyph (corrects item 4's "no logo splash")
+
+During the blank phase a hollow-outline OLPC person glyph appears at screen
+center at T0+~7 s — ~22 s BEFORE the Linux kernel starts, while OpenFirmware
+is the only code running — and persists unchanged for 33 s until Xorg blanks
+the panel. Same geometry/position/size as the wizard glyph, outline instead of
+filled (thin dark-blue strokes: glyph-box min luminance 35-45 vs 4-8 for the
+filled wizard, vs >=85 for the truly blank field). Detection story: the
+region-restricted classifier called the phase "blank" (the outline glyph is
+photometrically weak — global MAD to the blankfield ref only ~8-9), a bounded
+vision pass flagged f150/f235, and full-res silhouette tests + onset bisect
+confirmed real, abrupt-onset, stable content. Details, the matcher statistic
+that separates the three teal-field states (min luminance in the glyph box),
+the cycle-variability table, and a filed candidate reference
+(20261212-firmware-glyph-CANDIDATE-t30s.png, artifacts only) are in the refs
+addendum — reports/cam-refs-2026-12-12.md §"Addendum".
+
+Consequences: item 4's "NO logo splash on this path" is corrected — this path
+DOES carry splash-like content at the firmware stage. The 02:42 AE-era "splash"
+observation gains a confirmed real counterpart (its "white background / fading
+in" rendering was AE drift). A-7's display-anomaly retraction is unaffected.
+
+### The 02:42 cycle, resolved (persistent syslog cross-check)
+
+The card's persistent syslog (/var/lib/xo-log/messages, covering from
+02:43:49) disproves three labels in the 02:42-cycle log above (§"Reference-
+frame run"): the wizard was NOT back at 02:43:22-35 (Sugar's DataStore for
+that boot activated at 02:43:49 — it cannot draw before that; real wizard
+~02:44:01-05); boot-to-Sugar is ~65 s, not 25-30 s (all three cycles:
+62 / 64.6 / ~65 s); and "02:44:43 SSH back (~107 s)" was when a probe
+connected, not when the card was ready (dropbear up ~T0+44 s in both measured
+cycles). The 02:42 boot itself was normal and fast (DataStore at kernel+25 s,
+identical to run 2; only routine Marvell WiFi firmware noise; no crash/hang).
+The history sections above stay as written; this paragraph is the correction
+of record.
+
+### Tooling fixed/added this run
+
+- tools/cam_film.sh: exec bit restored (run-1 rc=126); start-epoch printed as
+the frame-time anchor (fa859cc, 2f183db).
+- tools/cam_reboot_validation.sh: new runner — film + transition-logged
+probes + software-evidence collection; run-1 fixes folded in (per-probe
+logging, first-down/first-up tracking, 4 s SSH-confirmation cap, correct
+Xorg log path) (2f183db, 530f713).
+- Analysis scripts live in scratch (~/.hermes/cache/scratch/item5_*.py:
+phase classifier, glyph checks, onset bisect, contact sheets); the durable
+record is the film + this report + the refs addendum.
+
+### Artifacts (never in the repo)
+
+- Film: ~/Build/Apps/artifacts/cam/film-item5-20261212T044506Z.avi (173 MB,
+900 frames @ 5 fps, MJPG, no audio).
+- Extracted frames (480x270 analysis set + 4 full-res), contact sheet, glyph
+zoom, probe/evidence logs: ~/.hermes/cache/scratch/item5-20261212T044505Z/
+(scratch — prunable; the AVI is the durable record).
+- Candidate reference: ~/Build/Apps/artifacts/cam/refs/20261212-firmware-glyph-CANDIDATE-t30s.png.
+
+### Privacy + card-as-found
+
+Capture only during the run (one bounded 180 s film); camera lock enforced by
+cam_film.sh; no audio; frames/stills went to artifacts/scratch only — no
+camera image entered the repo and no crop approval was needed (all analysis
+numeric). Post-run verification 05:16 UTC: xo-lock FREE and released, wizard
+on screen (xwd 2160875 B = the 16bpp resting signature), no reboot since
+run-2's boot (uptime -s 04:45:43), camera idle (no ffmpeg/cam_grab/v4l2
+processes). Card left as found.
