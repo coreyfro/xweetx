@@ -32,6 +32,40 @@ Verdict: removable SD slot, nothing mounted from media (stale mount only), NOT a
 disk. The dd line was already run by the owner (card written + XO booted from it) —
 A-15 delivered ahead of schedule; nothing further needed from me on smarty's sda.
 
+**v0.1 verification — A-17 ITEMS DONE (15:55 UTC):**
+- **SD-only Sugar proven in software (A-17 item 1)** — three citations on the box:
+  (1) /proc/mounts: zero sda entries (XOSUGAR drive plugged but untouched);
+  (2) /proc/<jarabe pid>/root -> / (session-user process rooted at the SD rootfs,
+  no chroot); (3) `su olpc -c 'import jarabe'` -> /usr/lib/python3.14/site-packages/
+  jarabe/__init__.pyc, and df puts that path on /dev/root (mmcblk0 ext4, 1.5GB).
+  Jarabe cwd = /home/olpc (SD home partition, mmcblk0p3). No unplugging needed;
+  owner action retracted.
+- **Journal round trip via Paint (A-17 item 2) — DONE, stills as evidence:**
+  launched Paint (ring-icon click), pencil tool, drew X + horizontal line (verified
+  on canvas), stopped via toolbar button (verified stop coords ~screen 1080,36 —
+  window-gone polling), reopened via Journal (book glyph on home view -> entry
+  detail showed the saved drawing thumbnail, image/png 18KB -> thumbnail click ->
+  Paint reopened WITH THE DRAWING RESTORED ON THE CANVAS). Evidence stills:
+  artifacts/cam/20261212T154141Z (drawn), 154626 (journal list, 2 Paint entries),
+  154924 (detail view, thumbnail = the drawing), 155308 (restored canvas).
+- **RETRACTION**: an earlier "Paint canvas dead to pointer events" suspicion was
+  MY OWN shell-quoting bug ($X word-splitting made every draw command a no-op —
+  "DISPLAY=:0: not found" hidden by tail). With full-path commands the canvas
+  draws fine. No v0.1 image bug; nothing to report to the architect on that front.
+- **Finding for the record (not a failure)**: after killing an activity process
+  directly, `sugar-launch <bundle>` silently no-ops (stale resume state in Frame);
+  the ring-icon click path launches fine. Relevant to how the launch measurement
+  is taken post-reboot (use a clean boot state, or the icon path).
+- Environment versions for the record: python 3.14.5, GTK 3.24.51, Paint/Oficina
+  activity_version 72, Calculate v47. Journal is NOT a launchable bundle here
+  ("Cannot find org.laptop.JournalActivity bundle") — it's the frame's built-in
+  widget, opened from the home-view book glyph.
+- Shell-log noise noted (harmless on a minimal image): missing telepathy jabber
+  protocol, missing espeak/Gst audio, NetworkManager AP property error.
+- **Filmed next boot: IN FLIGHT** — cam_film.sh 180s (locked exposure/WB recipe),
+  reboot sent ~15:53 UTC; footage -> artifacts/cam/v01-boot-*.avi (never repo).
+  Post-boot: fresh refs, one launch measurement, six-activity open/close.
+
 **v0.1 verification — MAJOR PROGRESS (15:15 UTC):**
 - SSH in as root on .152 (key onboard via XOBOOT/S49sshkeys path — owner installed).
 - Kernel 6.18.66-olpcmodern (i586, built 03:09 PST); config VERIFIED in the built
