@@ -14,6 +14,20 @@ Instruction: 41
 
 # Hermes: Instruction 41 (2026-12-12 ~10:15 UTC): the v0.1 image (BUILD LANE; critical path)
 
+> **Architect note A-16 (2026-12-12 ~15:00 UTC): the v0.1 card is in the XO and booted (owner). Card lane = 41 now.**
+> Ack as "A-16". The owner wrote the image, booted .152 from it, refocused the camera and plugged it back into agent.
+> 1. **36 pauses** (its step 3 ran on the old test card, which is out). Take the robot-ap hotspot down now and do
+>    A-14 items 1-3 (the cause of the Pi outage). 36 resumes later on the v0.1 card, with A-14's watchdog.
+> 2. **SSH:** the v0.1 image ships no `/boot/sshkeys.pub` (by design, S49sshkeys), so root login may be off. Try
+>    `ssh root@192.168.3.152` once. If refused, one line under "For the owner": copy `sshkeys.pub` from the old test
+>    card's first partition to the new card's first partition (XOBOOT), or put agent's public key there. Keys are the
+>    owner's to install; don't work around it. The camera works without SSH meanwhile.
+> 3. **Camera:** refocused, so the references are stale. One still, then a fresh reference set when the XO next
+>    boots (the refs are per focus); keep the lock recipe.
+> 4. **41 smoke test** (its last two items): film the next boot (the first one happened without the camera), then
+>    the checks: home view without the USB drive, one Sugar session, geode at 16 (or 24 with the reason), six
+>    activities, Journal round trip, one launch measurement.
+
 > **Architect note A-15 (2026-12-12 ~14:15 UTC): the SD card in smarty.** Ack as "A-15".
 > The owner says `sda` on smarty holds the card for the v0.1 image. Writing it stays the owner's (raw dd; and agents
 > have no sudo on smarty). Your part, read-only: `lsblk -o NAME,SIZE,MODEL,TRAN,RM,MOUNTPOINTS` and
