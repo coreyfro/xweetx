@@ -18,6 +18,11 @@ Hermes launches activities via `sugar-launch <bundle>` (D-Bus) and times
 command→window (`_SUGAR_BUNDLE_ID`) → viewable — the same 5a/5b method on every
 system including ours; icon-click numbers are kept as a second column. No icon
 positions are hard-coded anywhere.
+Launcher own cost (A-10, measured on our tree 2026-12-12): ≈3.75 s per launch,
+88% of it the sugar3/dbus import chain (D-Bus round trip ≈10-16 ms — negligible);
+so readers can see launch time with and without the launcher. The stock-side
+(Python 2) leg gets measured in the M2 rehearsal re-check. Numbers + method:
+`reports/bench-camera-2026-12-12.md` §A-10.
 
 ---
 
