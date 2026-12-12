@@ -27,13 +27,17 @@
         (MAD 37 DIFFERS) — unintentional validation. Mask-artifact note: write tool
         redacted the hex literal 05a3 in cam_grab.sh once; fixed via split literal.
   - [ ] Reference frames labeled (dark, boot splash, firmware/boot loader, desktop,
-        hang/error if any) [30m] — GATED ~02:10 UTC (my sub-step-order call, §5
-        step 3): wait for the owner's re-bolt + the A-2 one-still re-check; refs
-        taken against the sub-optimal mount risk a full re-take after it. Aim
-        verified stable tonight anyway (MAD 3.1, see above).
+        hang/error if any) [30m] — GATE REMOVED by architect note A-3 (0e8e04e,
+        ~02:40 UTC): don't wait for the re-bolt — refs now, in A-3 order
+        ((1) refs, (2) filmed validation, (3) sugar-launch re-measure). Before
+        each filmed run: one still vs the last reference; MAD above threshold =
+        camera moved -> re-take refs and carry on; re-check once when the owner
+        re-bolts. IN PROGRESS this cron run (~02:55 UTC).
   - [ ] Verification: film a warm reboot of the card's resting setup at 5 fps;
-        camera-detected timings match the software log within 1 s [45m] — same
-        gate (an unsecured camera can shift mid-run).
+        camera-detected timings match the software log within 1 s [45m] — gate
+        REMOVED by A-3; runs after the references (A-3 order). Note: cam_grab.sh
+        is one-still-per-call by design; an N-fps mode (or direct ffmpeg burst)
+        is needed for the filming — my call, before item 5.
   - [ ] (A-2, queued after verification): re-measure ours via sugar-launch
         (3 boots, 618 + the driver 38 used); film those boots too, so camera
         validation gets three samples.
@@ -61,6 +65,18 @@
   H264 USB Camera 05a3:9422. /dev/video19-35 = Pi5 internal video cores (pispbe +
   rpi-hevc-dec), not cameras. v4l2-ctl + ffmpeg were already installed (no apt).
   Framing question filed under "For the owner".
+- **Architect note A-3 (0e8e04e, 2026-12-12 ~02:40 UTC) ACKNOWLEDGED — "A-3 doing"
+  (cron run ~02:55 UTC):** gate removed; do NOT wait for the re-bolt. Order now:
+  (1) reference frames, (2) the filmed warm-reboot validation, (3) the sugar-launch
+  re-measure of ours (3 boots, 618 + driver 38 used, filmed) — which never depended
+  on the camera. Before each filmed run: one still vs the last reference; MAD above
+  threshold = camera moved -> re-take refs and carry on. Re-check framing once when
+  the owner re-bolts. Consequence for the bullet below: the "queue exhausted /
+  backlog next" conclusion is SUPERSEDED — instruction 40 is the current work
+  again; the backlog triage (Memorize round-trip, then Calculate importtime)
+  stands only for after 40. Items 4/5/A-2-queued un-gated in the checklist above.
+  Reference capture started this run: framing still first (vs the 02:06 frame),
+  then a warm-reboot burst for the boot-stage refs.
 - **Cron run ~02:30-02:50 UTC (scheduler c38d63fa6241):** git pull = already up to
   date (HEAD 2f1808f); NO HERMES-NEXT/START changes since the last check — 426aa2f
   (A-2) is still the latest architect note and stays acknowledged above; nothing
