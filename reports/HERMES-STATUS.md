@@ -2,8 +2,55 @@
 
 ## Resume here
 
-- **A-2 RE-MEASURE STARTED ~05:30 UTC (same run, per A-8) — plan + decisions
-  (commit after each boot = recovery point).** Scope (A-1/A-2): re-measure
+- **A-2 RE-MEASURE STARTED ~05:30 UTC (same run, per A-8) — BLOCKED on a
+  method decision (~05:45 UTC); tooling staged; card untouched, lock
+  released ~05:50 UTC.** Findings from on-card verification:
+  1. **Native resting session cannot serve sugar-launch**: `org.laptop.Shell`
+     is NOT registered on the session bus (ListNames: 8 names total; only
+     Sugar-related one is org.laptop.sugar.DataStore). sugar-launch's
+     GetBundlePath therefore fails in the resting (wizard) state — A-1's
+     method needs the shell up, which needs the first-run intro completed /
+     a readable profile. This CONFIRMS the mechanism behind the 19:30 note's
+     hypothesis (profile missing/unreadable -> intro blocks shell init),
+     though what broke the profile at ~16:45 Dec 11 remains open.
+  2. **Chroot-tree route (Instruction 38's harness) viability UNKNOWN, not
+     blocked**: /mnt/xosugar-modern has NO olpc profile (first-run risk), but
+     stock1311's successful chroot verification (~23:45 Dec 11) ALSO had no
+     config file yet its shell registered fine — tree/version-dependent.
+     xo-sugar-chroot keeps profiles across reloads by design (2026-12-07
+     note). Testing this requires the invasive flow (drive mount, S90 stop,
+     single-stack check, XO_SUGAR_TREE=modern start) = Instruction 38's
+     boot sequence, which took attempts 0-2 to get right yesterday.
+  3. USB drive IS present (/dev/sda LABEL=XOSUGAR, just unmounted) — the
+     i38_boot.sh flow is runnable if route B is chosen (mount first).
+  4. Framing pre-check PASSED 05:22 UTC (still vs wizard ref MAD 5.36 < 12;
+     clip 1 edge px = known sensor-noise signature). Camera side is READY.
+  **Two routes, both need a decision I won't take unilaterally at 05:45 UTC
+  with the owner away:**
+  - Route A (native): repair the profile so the resting session completes
+    first-run -> shell registers -> sugar-launch works natively. COST: the
+    resting state changes from wizard to normal UI — item 4/5 refs and the
+    owner's "as found" expectation document the wizard; this is an
+    owner/architect call (the 19:30 note invited exactly this diagnosis).
+  - Route B (chroot modern tree, Instruction 38's pattern): rebuild the
+    measurement-boot flow (mount drive, stop S90, single-stack check,
+    xo-sugar-chroot start modern), FIRST verify Shell registration on the
+    modern tree (unknown), then 3 filmed boots (618 x2 + dm73 x1) with
+    sugar-launch measurements + verified kernel restore. Multi-hour,
+    kernel-switching — recommended as a FRESH-context run, not the tail of
+    a compacted one (a lost context mid-dm73-switch = card on wrong kernel).
+  **Staged for whichever route** (committed, UNTESTED drafts — test on first
+  deploy): tools/sl_measure.py (sugar-launch 5a/5b, adapted from xwaitwin.py;
+  5a = first bundle-id window outside baseline incl. placeholder, 5b = first
+  viewable _SUGAR_ACTIVITY_ID window; runs on-card via su olpc + injected env,
+  m2-sl.sh v4 pattern) and tools/sl_stop.py (WM_DELETE_WINDOW graceful close,
+  SIGTERM fallback — the programmatic Stop since 38's toolbar coords are
+  unusable at 1200x900). Readiness probe pattern: bus ListNames as olpc via
+  the sugar-session /proc/PID/environ dbus address. Lock was taken 05:28 UTC
+  (TTL 120, bootid 5c590330...) and RELEASED at run end; card verified
+  as-found (session pid 243 alive, X config + /boot untouched, /tmp probe
+  script removed).
+- **Superseded plan detail (kept for route B)**:
   ours with sugar-launch — 3 FILMED boots spanning Instruction 38's two
   kernels (618 x2 + dm73 x1), Calculate + Paint 5a/5b per boot; 38's click
   numbers kept as a reference column (kernel-73-vs-618 report).
