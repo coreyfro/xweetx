@@ -35,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.1 boots (2026-12-12 ~15:00 UTC).** The owner wrote the v0.1 image to a second SD card and booted the XO-1 from
+  it: it reached Sugar's first-run screen (name and colour) on its own, with no USB drive and no chroot. Hermes's smoke
+  test (filmed boot, one Sugar, depth, six activities, Journal round trip) is next; SSH may first need the owner to put
+  `sshkeys.pub` on the card's boot partition.
 - **The v0.1 image is built (Instruction 41, 2026-12-12 ~11:14 UTC).** One SD image (`beetx-v01-xo1.img`, 2.0 GB,
   sha256 `c936fdf0…7257a9`, on smarty under `buildroot/output/sdimage-v01/`): modern Sugar as the image's own system,
   one Sugar session, geode by default (fbdev shipped as an inactive fallback), the 6.18 kernel with MSR/IOPL/DEVMEM
