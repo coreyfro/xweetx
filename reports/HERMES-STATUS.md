@@ -64,6 +64,14 @@
         session; geode at 16 (or 24 with the reason) [card lane]
   - [ ] smoke test: six activities open/close, Journal round trip, one i38-style launch measurement [card lane]
   - [ ] report `reports/v01-image-2026-12-12.md`; pushed
+- **Instruction 36 step 0 PASSED + re-run (this run ~11:05 UTC, cable in).** Per A-12/queue:
+  `ip route get 1.1.1.1` -> via 192.168.3.1 **dev eth0** (uplink is NOT wlan0; SSH to smarty
+  192.168.3.142 and card 192.168.3.152 also eth0 — same subnet, `ip route get 192.168.3.152`
+  -> dev eth0 src 192.168.3.146); `sudo -n true` OK; wlan0 state recorded for exact restore:
+  UP 192.168.3.147/24, NM connection "Wi-Fi connection 1" (client mode, associated to the
+  owner's AP; p2p-dev-wlan0 present = normal). Stop-gates clear -> step 1 (throwaway hotspot)
+  is next. **Build boundary check (~11:05 UTC):** host toolchain done, compiling gtk+-3
+  (ninja 458/934), no errors; tmux `v01-build` alive.
 - **RB4 DONE — count complete 3/3 + restore re-verified (this run ~10:34-10:57 UTC).**
   Same harness as RB2/RB3 (fbdev conf aside, `xo-kernel try devmem`, filmed): reboot→SSH
   55.5 s on 6.18.66-olpcmodern-kdevmem; start→home 31.0 s; Calculate 17.04/23.05,
