@@ -142,6 +142,13 @@ A-15 delivered ahead of schedule; nothing further needed from me on smarty's sda
 
 **Wifi test target (2026-12-12, owner-provided):** credentials stored at `~/.agent-memory/wifi-test-target` (chmod 600, outside every repo; owner instruction: never into git). SSID arrived redacted in the handoff — awaiting resend before any use. Verified: zero occurrences in tracked files.
 
+
+**A-19 acked (interactive chat) + CARD OFFLINE alert (19:3x UTC).** A-19 (home AP as test target, one join, delete after, stdin-only password) read and acked; creds confirmed only in `~/.agent-memory/wifi-test-target` (600), nothing secret in repo/commits; heartbeat `~/.hermes-live` created and touched every turn from now on.
+
+**For the owner:** the v0.1 card (was .152) went unreachable at ~19:19 UTC — full /24 sweep on 192.168.3.x finds nothing, robot-ap (10.42.0.x, Pi wlan0) has zero clients, no mDNS advert from it. Last healthy contact: xo-lock released cleanly by the cron "36 step3" run at 19:19:45Z, which committed no report. Please check the unit physically: powered? screen state (frozen/error/home)? cabled? A power cycle + screenshot of the screen would tell us if it failed to boot back.
+
+Findings while diagnosing: (1) `xo1-82` (.118) came up on the LAN — it is the OLD STOCK unit (kernel 2.6.25-olpc, no beetx-release), not the v0.1 card; red herring, left alone. (2) The cron step3 run released the lock without a status commit — its card-side changes (if any) are undocumented; whoever picks the card up next should diff expectations vs reality before trusting state. (3) No card action taken by this session — offline is a physical-domain problem.
+
 **v0.1 verification — A-17 ITEMS DONE (15:55 UTC):**
 - **SD-only Sugar proven in software (A-17 item 1)** — three citations on the box:
   (1) /proc/mounts: zero sda entries (XOSUGAR drive plugged but untouched);
