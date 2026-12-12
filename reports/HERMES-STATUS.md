@@ -32,6 +32,33 @@ Verdict: removable SD slot, nothing mounted from media (stale mount only), NOT a
 disk. The dd line was already run by the owner (card written + XO booted from it) —
 A-15 delivered ahead of schedule; nothing further needed from me on smarty's sda.
 
+**v0.1 verification — MAJOR PROGRESS (15:15 UTC):**
+- SSH in as root on .152 (key onboard via XOBOOT/S49sshkeys path — owner installed).
+- Kernel 6.18.66-olpcmodern (i586, built 03:09 PST); config VERIFIED in the built
+  kernel: CONFIG_DEVMEM=y, CONFIG_STRICT_DEVMEM=y, IO_STRICT_DEVMEM not set — exactly
+  the Instruction-41 requirement (geode-by-default kernel = the one 38 measured).
+- Display: **Geode LX @ 1200x900 @ 16bpp** — geode at 16, the owner's lean, no fallback
+  needed. DCON v2 loaded, "display was frozen by firmware; released" ✓. zram0 112MB ✓.
+- **Single Sugar session** verified (one jarabe.main pid 251 + its dbus launcher; the
+  38 "single stack" check passes on first boot).
+- Activities: exactly the six — Calculate, Chat, Maze, Memorize, Paint, TurtleBlocks.
+  NOTE: **Write is NOT in the image**, so the Journal round trip ("write in Write")
+  adapts to Paint (create → save → close → reopen from Journal); flagging the
+  checklist/image mismatch for the record rather than treating it as a failure.
+- **First-run intro walked with xo-xtest per A-16**: colour-chooser (clicked figure,
+  color cycled green→maroon) → age picker ("Select grade:", 4th Grade selected,
+  filled+enlarged) → "Done" → **Sugar HOME VIEW reached** (teal frame, top bar with
+  search pill + frame/menu buttons, centre avatar reflecting the chosen color/grade,
+  ring of activity icons). One still per step, all in artifacts/cam/ (never repo).
+- Network: reached via Marvell USB wifi (1286:2001) at .152; busybox ip on-board.
+- Old test card (Kingston DataTraveler, /dev/sda) STILL PLUGGED into the XO (not
+  mounted). Asked owner to pull it — the "home view WITHOUT the USB drive attached"
+  check needs it out; will re-still after removal.
+- Camera: back on the bus (05a3:9422, /dev/video0); one still taken per A-16 item 3;
+  fresh reference set will come at the filmed next boot (refs are per focus).
+- FT232 on Pi ttyUSB0: still unidentified (silent); the XO enumerates its own FTDI
+  DCSD internally — probably unrelated; not touching either until owner says.
+
 **Ack A-16 (v0.1 booted; 36 pauses; 41 smoke test is current):**
 - First boot: **reached Sugar's intro** (owner saw it — name/colour first-run screen).
   If the owner completes the intro by hand I note it; otherwise I walk it with xo-xtest
