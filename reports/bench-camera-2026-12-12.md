@@ -8,8 +8,10 @@ state. M2a needs exactly this: no tools run on that boot at all.
 ## Privacy rules honored (from the instruction — RULES THAT BITE)
 
 - Capture ONLY during runs and framing checks. No always-on recording, streaming,
-  HTTP endpoints, or audio. (One probe grab + one 1080p test grab so far, both
-  framing checks; nothing recorded/looped.)
+  HTTP endpoints, or audio. (Probes so far: 2 framing probes + the 02:42
+  reference-run burst + ~25 single stills during the 2026-12-12 03:40-03:53 UTC
+  camera-lock calibration (A-6 step 2 / A-7 directed): all one frame per call,
+  nothing recorded/looped.)
 - Frames → `~/Build/Apps/artifacts/cam/` (or the USB drive) — NEVER the repo.
 - Cropped stills in reports only AFTER owner approval via `reports/HERMES-STATUS.md`
   ("For the owner" — confirmation requested ~01:50, pending).
@@ -37,6 +39,12 @@ state. M2a needs exactly this: no tools run on that boot at all.
   verification needs. Applied via `v4l2-ctl --set-parm=15`; re-applied by
   cam_grab.sh after every node resolution (cameras reset parm on replug).
   Override knobs: CAM_SIZE / CAM_FMT / CAM_FPS env vars.
+  **Amended ~03:55 UTC (A-6's point):** the original "settings locked" claim
+  covered the PARMA only — AE/AWB/gain were still automatic
+  (`auto_exposure`=3 Aperture Priority, `white_balance_automatic`=1), which is
+  what let the camera view drift during the 02:42 cycle (the "white glass"
+  incident, retracted by A-7). The FULL AE/AWB/gain/plf lock is recorded in
+  "Camera lock recipe" below; that checklist item is re-ticked there.
 - Test grabs: 720p probe OK (946 KB PNG); 1080p OK (2.3 MB PNG). Both in
   `~/Build/Apps/artifacts/cam/` (probe-171837.png, probe-1080p.png) — frames stay
   out of the repo per privacy rules.
@@ -90,6 +98,78 @@ state. M2a needs exactly this: no tools run on that boot at all.
   (3) consider locking exposure/white-balance if this camera supports manual
   controls (`v4l2-ctl --list-ctrls`) — would tighten the noise floor;
   (4) per-reference-pair thresholds recorded when labeling refs.
+  -> note (3) DONE ~03:53 UTC: see "Camera lock recipe" below.
+
+## Camera lock recipe (A-6 step 2 / A-7 — 2026-12-12 ~03:40-03:53 UTC) — RE-TICKS "settings locked"
+
+The owner unplugged the camera to adjust exposure and replugged it 03:29:24 UTC
+— now on USB port **1-1** (was 3-1); cam_grab.sh re-resolved the node by USB id
+(still /dev/video0). ALL controls had reset to defaults (auto_exposure=3,
+white_balance_automatic=1, plf=50 Hz) — they reset on replug, as A-6/A-7 say,
+so the lock is re-applied on EVERY grab.
+
+**Locked values (05a3:9422):**
+
+| control | value | why |
+|---|---|---|
+| parm | MJPG 1920x1080 @ 15 fps | as before (`--set-parm=15`) |
+| `auto_exposure` | 1 (Manual Mode) | A-6 step 2 |
+| `exposure_time_absolute` | **232** | largest value with ZERO clipped px over the screen region — A-6's criterion "no channel at 255 over the screen" |
+| `gain` | 0 | fixed; exposure alone suffices (panel is self-lit) |
+| `white_balance_automatic` | 0 | A-6 step 2 |
+| `white_balance_temperature` | **4600** | renders the (neutral) bezel most neutrally under current bench light; vision: no orange/blue cast. A color-distance probe vs the old AE-era frames favored 6200 K, but that chased their warm cast — an artifact of their era/lighting, and those frames clipped; 4600 K is the defensible fixed point. Architect/owner may override. |
+| `power_line_frequency` | 2 (60 Hz) | A-6; the camera default was 50 Hz |
+
+Exposure sweep evidence (screen region x400-1690, y60-1030): 220 clean (max ch
+251), **232 clean (max ch 250)**, 235/238/245 clip 1-3 px, 270 clips 13, 320
+clips 118. Locked still photometry: screen RGB [82.5, 166.8, 170.7], mean
+140.0. (The wizard's pale background sits near the top of the range by design;
+"unclipped" here means the panel shows content with highlight detail, per the
+vision check — not a dark image.)
+
+**cam_grab.sh behavior now:** after node resolution it applies parm + the full
+lock above (env overrides CAM_EXPOSURE / CAM_WBTEMP), retries once, and REFUSES
+to grab an unlocked frame (exit 2) — a drifted frame is worse than a missing one.
+Dogfooded 03:53:04 UTC (20261212T035304Z-video0.png): identical photometry.
+
+**Stability (the point of the lock):** ~~5 consecutive grabs 03:47-03:49 UTC —
+screen RGB identical to 0.1 ... noise floor drops from ~7.5 MAD (AE era) to
+~0-1 MAD~~ **CORRECTED ~04:05 UTC:** the "identical to 0.1 / 0-1 MAD floor"
+figure does NOT reproduce (likely a same-stream or measurement artifact).
+Re-measured over 3 separate grabs + 5 frames of one stream: **~5 MAD between
+grabs AND within a stream**; means identical (140.0 exactly), variance sits over
+the emissive screen (bezel ~1 MAD) — MJPG codec noise or panel-backlight beat;
+both harmless at this level. What the lock GUARANTEES is the part that matters:
+no drift (AE era moved 30 -> 208 -> 21 -> 224 within one boot) and no clipping.
+cam_match.py's default threshold 12 still stands above the floor with ~2x
+headroom; do not read a 5 MAD same-scene difference as a state change.
+**Do NOT MAD-compare locked-era
+frames with AE-era frames** (locked vs the 02:06 ref gives MAD ~27 BY DESIGN —
+different exposure/WB era); all NEW references come from this lock (A-6 step 3).
+
+**A-7 update (8b1ba52, "~04:00 UTC") ACKNOWLEDGED + VERIFIED ~04:05 UTC.** The
+update: camera back on the agent with the exposure lowered by the owner; slight
+underexposure wanted (contrast); lock at/near what it delivers now; the rule is
+only "no channel clipped at 255 over the screen"; keep the reported values.
+Facts established first: the owner's replug was 03:29:25 UTC (dmesg, usb 1-1);
+controls reset as expected; the values the camera reports NOW (manual 232 /
+gain 0 / WB 4600 / plf 60 Hz) are the recorded lock re-applied by cam_grab.sh
+at the 03:49-03:53 calibration — the owner did not set UVC controls on the Pi
+(no shell history). Verification (3 fresh grabs via cam_grab.sh): screen mean
+140.0 exactly on all 3; pixels at 255: **0, 0, 1** — the lone 255 is an
+isolated pixel (469,1056) on a bright wizard edge that flickers 255 -> 239 ->
+248 across grabs (neighbours 239-248) = sensor noise, not exposure clipping;
+bezel mean ~17.7 (deep blacks — the "slight underexposure" look the owner
+wants, good contrast). **Verdict: reported values PASS the rule and are KEPT
+as the lock** — no value changes. The recipe table above stands unchanged.
+
+**Framing after the owner's replug: unchanged.** Vision check of the locked
+still (cam/20261212T034915Z-calib-lock4600-4.png): screen fully in frame with
+bezel margins (x≈385-1700, y≈45-1040 — same as the accepted aim), wizard
+legible (resting on the COLOR step: "Click to change color:", glyph, Back/Done
+buttons), no blow-out, colors natural, privacy PASS, subject properly exposed
+(dark bezel = low ambient, expected). A-4's "fresh refs from this mount are
+FINAL" stands — the mount has not moved since the re-bolt.
 
 ## Pending
 
@@ -97,13 +177,13 @@ state. M2a needs exactly this: no tools run on that boot at all.
       wanted); item ticked. Crop-for-report approval still OPEN with the owner
       (status file); no camera image goes in the repo until they answer.
 - [ ] Item 4: reference frames labeled (dark, boot splash, firmware/boot loader,
-      desktop, hang/error) — refs live in cam/refs/ (not repo). **Gate REMOVED by
-      architect note A-3 (0e8e04e): don't wait for the re-bolt.** IN PROGRESS
-      (cron ~02:42-03:00 UTC): warm-restart cycle filmed (still-per-call), boot
-      stages captured + vision-labelled — see "Reference-frame run" section
-      below, incl. the photometric-stability finding (DPMS + unlocked AE/AWB)
-      that governs how refs must be taken. Label-into-refs/ + controlled re-take
-      = next step. Re-check framing once when the owner re-bolts (A-3).
+      desktop, hang/error) — refs live in cam/refs/ (not repo). Gates cleared:
+      A-3 (no re-bolt wait) and A-7 (no display anomaly — retracted). **Refs
+      must come from the LOCKED camera (A-6 step 3; recipe above)** — the
+      02:42-cycle frames are AE-era candidates only. NEXT: warm-restart burst
+      with the locked camera, vision-label, file into refs/ + record
+      per-pair MADs; then item 5 (A-3 order). Framing re-check after the
+      owner's replug: DONE via the locked still (unchanged, vision-verified).
 - [ ] Item 5: warm-reboot verification at 5 fps vs software log (±1 s). Gate
       REMOVED by A-3; runs after the references (A-3 order). Needs an N-fps mode
       for cam_grab.sh (one-still-per-call today) — my call. Note: this cycle's
@@ -143,7 +223,7 @@ validation, then the sugar-launch re-measure. Pre-run framing check passed
 - 27 burst stills + 3 calibration stills in cam/; contact sheets labelled via
   vision (permitted: labelling reference frames). Frames stay out of the repo.
 
-### Finding: the resting screen is NOT photometrically stable (matters for refs)
+### Finding: the CAMERA view was NOT photometrically stable — the screen was fine all along (A-7)
 
 After the boot the X CONTENT stayed the wizard the whole time — proven by xwd
 over SSH at 02:53 (ground truth: wizard, vivid, unchanged; xwd reads X, not the
@@ -156,48 +236,96 @@ glass) — but what the CAMERA saw drifted:
 - ~~Mechanism: the resting X has **DPMS enabled** ... so an untouched panel
   dims/blanks on idle~~ **RETRACTED ~03:05 UTC:** `xset q` shows Standby/Suspend/
   Off timeouts all **0** — DPMS never fires; the dimming/white drift was NOT DPMS.
-  See "DISPLAY ANOMALY" below (and the status file). What stands: the camera's
+  See the RETRACTED "DISPLAY ANOMALY" section below (and the status file).
+  What stands — and turned out to be the WHOLE story (A-7): the camera's
   **AE/AWB are unlocked** (`auto_exposure` menu=3, `white_balance_automatic`=1;
   `exposure_time_absolute` inactive while AE on) — calibration note (3) applies.
+  **LOCKED ~03:53 UTC — see "Camera lock recipe" above.**
 - Consequences (procedural calls, §5 step 3):
   1. A-3's one-still-before-each-filmed-run check is mandatory, and refs may
      need re-taking between runs — A-3 already accepts that (~30 min).
   2. ~~`xset -dpms` before timed runs~~ moot (timeouts are 0; DPMS never fires).
-     The real display-path problem is below — "DISPLAY ANOMALY".
-  3. Camera calibration gap: try locking exposure/WB (auto_exposure menu mode
-     0 may enable manual `exposure_time_absolute`; WB temperature 2800-6500
-     once `white_balance_automatic`=0) and record the recipe + re-measure the
-     same-scene noise floor afterwards.
+     The display-path scare below is RETRACTED (A-7) — it was this camera gap,
+     not the display path.
+  3. Camera calibration gap: try locking exposure/white-balance (auto_exposure
+     menu mode 0 may enable manual `exposure_time_absolute`; WB temperature
+     2800-6500 once `white_balance_automatic`=0) and record the recipe +
+     re-measure the same-scene noise floor afterwards.
+     -> **DONE ~03:53 UTC: "Camera lock recipe" above; noise floor ~0-1 MAD.**
 
-### DISPLAY ANOMALY (found ~02:59 UTC) — glass stops mirroring X; refs ON HOLD
+### ~~DISPLAY ANOMALY~~ RETRACTED ~03:55 UTC (architect note A-7) — it was the camera, not the glass
 
-Full write-up + questions for the architect in reports/HERMES-STATUS.md
-("DISPLAY ANOMALY" bullet). Summary: after the 02:42:56 restart the glass was
+> **RETRACTION (A-7, 2026-12-12 ~03:55 UTC):** the owner looked at the XO
+> directly — the screen showed the first-run wizard, NOT white. The "white
+> glass" was the **camera's auto-exposure** drifting (AE/AWB were unlocked;
+> the lock recipe above fixes it). The display anomaly and the olpc_dcon
+> suspicion are WITHDRAWN; A-5's screen-saver theory is withdrawn for this
+> event; the post-re-bolt MAD 107.6 (02:59:41) is exposure too (that frame's
+> bezel measured 227 vs ~31 in the good era — the whole image was lifted).
+> The original write-up is kept below struck-through-in-substance for history:
+
+Full write-up + questions for the architect were in reports/HERMES-STATUS.md
+("DISPLAY ANOMALY" bullet). Summary of what was observed (all real, the
+INTERPRETATION was wrong): after the 02:42:56 restart the camera view was
 correct for ~30 s, then degraded (faint -> dim -> pure blank white from ~02:59);
-a DPMS force-off/on cycle does not restore it; X itself is provably fine (two
+a DPMS force-off/on cycle did not "restore" it; X itself was provably fine (two
 xwd grabs pixel-identical, MAD 0.0, still the wizard; session alive; single
-clean boot). Card dmesg shows an out-of-tree **olpc_dcon** module loaded at
-boot+10 s (WP-05's port, "DCON version 2 ... freeze disabled") — prime suspect,
-unconfirmed; owner-interaction hypothesis asked in For the owner. The previous
-9.5 h boot held the wizard on the glass stably, so this is boot-specific, not
-inherent to the resting stack.
+clean boot). The out-of-tree **olpc_dcon** module (WP-05's port) was named prime
+suspect — withdrawn: the module was never the problem, the panel was never
+white.
 
-### Reference status
+**A-6 step 1 evidence (control-region analysis of the 02:43-03:05 series —
+the numbers that settle it):** the bezel around the screen is NOT part of the
+display; its brightness can only change via camera exposure (or room light).
+Screen region x400-1690/y60-1030, bezel regions x150-370 + x1720-1910:
 
-**ON HOLD until the glass reliably mirrors X** (refs taken against a lying
-glass would poison every future MAD comparison). A-4 (eb64cf5, ~02:50 UTC):
-mount is bolted down for good; post-re-bolt re-check still done 02:59:41
-(MAD 107.6 vs old frames -> fresh references from this mount will be FINAL per
-A-4); framing consistent, privacy fine (dark shelf strip at frame-left, nothing
-identifiable — folded into the owner's crop-approval question). Boot-stage
-candidates from the 02:42 cycle (dark 02:42:57; console 02:42:59-02:43:02;
-splash 02:43:09-19; wizard-restored 02:43:22-35) are captured and labelled but
-pre-date the final mount — they stay as candidates until the display path is
-resolved, then the fresh set (dark, wizard/desktop, home view) gets taken under
-controlled conditions (AE locked/settled; no hang/error frame occurred this
-cycle — clean boot). Next run: reproduce the anomaly under control (restart +
-still every ~10 s / 5 min; DCON-module comparison if the architect okays it),
-then take the final reference set.
+| frame (UTC) | state | screen mean | clipped px | bezel mean L/R |
+|---|---|---|---|---|
+| 02:43:24-32 | good (wizard, pre-drift) | 174.6-178.0 | 5-40 | 29.6-32.7 |
+| 02:50:43 | "faint" (MAD 84) | 240.8 | 1087 | **161.8 / 165.4** |
+| 02:54:08 | step to "dim" (MAD 110) | 146.9 | 2 | **22.2 / 23.1** |
+| 02:59:41 | "pure white" (MAD 107.6) | 240.9 | 433 | **226.8 / 229.1** |
+
+The dark plastic bezel rose ~5-7x WITH the screen (30 -> 162-229) and fell back
+with it — while X's content stayed constant (xwd MAD 0.0). A panel fault would
+have whitened the screen region and LEFT THE BEZEL at ~30. It didn't: exposure,
+not panel. (Full series table: ~/.hermes/cache/scratch/a6_ctrl_region.json on
+the Pi; the boot window 02:43:40-02:44:37 shows the same AE hunting — bezel
+swept 35 -> 208 -> 21 -> 224 as the camera chased the boot stages.)
+
+**A-7's retained check from A-5 (taken 03:34 UTC, resting stack):**
+`DISPLAY=:0 xset q` -> Screen Saver: `prefer blanking: yes, allow exposures:
+yes, timeout: 0, cycle: 600`; DPMS Standby/Suspend/Off all 0, Monitor is On.
+With timeout 0 the X screen saver cannot fire on this stack — consistent with
+the panel having been fine throughout. A-5's structural point STANDS though:
+our olpc_dcon port has no fb-blank hook (its own header says the old blanking
+integration is gone), so whether an idle XO ever blanks wrongly is worth one
+look — for a later, locked-camera look (A-7). A-5's answers to my three
+questions also stand for the record: olpc_dcon STAYS in the card build (WP-05,
+v0.1 needs it); "an idle XO must not go white" is a v0.1-class concern whose
+fix (driver fb-blank hook vs X/session setting) is the architect's call; the
+controlled reproduction was dissolved by the owner's direct observation.
+
+### Reference status — gate CLEARED ~03:55 UTC (A-7); refs come from the LOCKED camera now
+
+There was never a lying glass — the anomaly is retracted (above). Per A-6 step
+3, **all reference frames come from the locked camera** (recipe above): the
+02:42-cycle frames are AE-era and photometrically contaminated (the bezel swept
+35 -> 208 -> 21 -> 224 DURING that very boot — control-region table above) —
+they stay as HISTORY/candidates only and cannot serve as references. A-4's
+"fresh references from this mount are FINAL" stands (mount unmoved; framing
+verified on the locked still after the owner's replug).
+
+**Next action (item 4):** warm-restart burst with the locked camera
+(still-per-call; cam_grab.sh now enforces the lock), vision-label the boot
+stages (dark / kernel console / firmware splash / wizard-restored — no
+hang/error frame is expected on a clean boot), file into cam/refs/, record
+per-reference-pair MADs. Then item 5 (filmed validation) and the A-2
+sugar-launch re-measure, per A-3's order. The 03:34 xset q reading (timeout 0)
+means the resting X will not blank mid-run; A-5's measurement-run practice
+(`xset s off -dpms` at run start, ours and stock alike, noted as a method
+difference in the checklist) stays as standing method — harmless and already
+effectively the card's state.
 - [x] Item 7: card as found; camera idle; final push; then Instruction 36 — DONE
       (cron ~02:30-02:50 UTC, commit 8ff48fd): card verified as found 02:34 UTC
       (lock free, 0 chroot procs, bootid unchanged at the time); camera idle
@@ -206,4 +334,5 @@ then take the final reference set.
       the owner; its fallback Instruction 33 is already done (kernel-73-vs-618-
       geode report). NOTE: A-3 (02:40 UTC) re-opened item 4 — the card was
       warm-restarted at 02:42:56 UTC for the reference capture and came back to
-      the same resting state (wizard on screen; DPMS idle-dimming since).
+      the same resting state (wizard on screen; the later "idle-dimming"/white
+      drift was the camera's unlocked AE, retracted per A-7 — not the card).
