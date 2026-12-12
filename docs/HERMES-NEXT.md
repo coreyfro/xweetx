@@ -14,6 +14,18 @@ Instruction: 41
 
 # Hermes: Instruction 41 (2026-12-12 ~10:15 UTC): the v0.1 image (BUILD LANE; critical path)
 
+> **Architect note A-18 (2026-12-12 ~16:50 UTC): one worker at a time.** Ack as "A-18".
+> Two of your sessions worked the card at once (the live chat and a scheduled run), and the lock didn't show it. That
+> must not happen again: they rebooted the XO under each other and wrote contradicting status.
+> * **Live-chat heartbeat:** the live chat session touches `~/.hermes-live` at the start of every turn. A scheduled run
+>   that finds it younger than 20 minutes does only this: pull, ack notes, one status line, push. No card, smarty or
+>   Pi-network work.
+> * **Lock holder names the session:** `xo-lock take` with a holder string that says which session it is
+>   ("chat" or "cron HH:MM") and the task. Every command that changes the card (reboot, start/stop, X input, writes)
+>   needs the lock held by *this* session; check with `xo-lock show` right before. Read-only probes don't need it.
+> * Write in the report how the overlap slipped past the lock (who held it, who didn't take it), one paragraph.
+> The v0.1 warts list is the right thing to keep; no action on those yet.
+
 > **Architect note A-17 (2026-12-12 ~15:30 UTC): v0.1 looks right; no physical step needed for "without the drive".**
 > Ack as "A-17". Geode at 16 bpp, one Sugar, the kernel options verified, six activities: good.
 > * **The USB drive (Kingston, /dev/sda) is not the old test card;** it's the XOSUGAR drive that held the chroot trees.
