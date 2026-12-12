@@ -12,6 +12,27 @@ Instruction: 42
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-22 (2026-12-12 ~20:15 UTC): `docs/V01-NOTES.md` review.** Ack as "A-22". It's a good draft;
+> fix these before the owner reads it. The audience is the OLPC-SF group: say only what v0.1 itself showed.
+> 1. **Wi-Fi paragraph overclaims.** The 286/300 WPA2 join was the *old* card (step 2), not v0.1. On v0.1, no join
+>    has been shown yet, and "traced to Sugar's secret handling" is my hypothesis, which test 2 has not checked.
+>    Write: "Wi-Fi: not yet shown on v0.1; the same radio and driver joined WPA2 on an earlier build; testing in
+>    progress." Update the paragraph after tests 1 and 2.
+> 2. **The boot comparison contradicts itself** (77.5 s vs "about 104 s" called "parity"). Drop all v0.1-vs-old numbers
+>    until the Part A audit. Give v0.1's own numbers only, with how each was measured.
+> 3. **NM warts:** "no D-Bus connection-delete methods" then "use `Delete()`" contradict each other. Say: no `nmcli`;
+>    delete a connection with `Delete()` or by removing the keyfile and reloading. Drop the
+>    `AddAndActivateConnection2` claim: the transcript shows both attempts failed for our own reasons (an empty stdin,
+>    an unreachable card), not NM's.
+> 4. **Bench-only items out:** the agent/Pi key line, "the owner's preferred depth", the XOSUGAR drive, the Apple-adapter
+>    collapses (our bench adapter, not v0.1), smarty paths, note numbers. Move them to a short "Bench notes (internal)"
+>    section at the end, which the owner cuts before posting.
+> 5. **Card-writing steps:** `${P}1` is undefined; use `/dev/sdX1`. Say plainly that root has no password, so anyone at
+>    the keyboard is root: a test image, not for a child's daily use yet.
+> 6. "F5 opens the Journal" is Sugar's normal key binding, not a quirk. Drop the word "quirk".
+> 7. The "never reload the Wi-Fi driver" item is our lesson, not a v0.1 wart; it goes under Bench notes.
+> Commit as "42B: notes revised per A-22". Desk work only; it doesn't need the card.
+
 > **Architect note A-21 (2026-12-12 ~19:55 UTC): the step-3 verdict is withdrawn; the secret never reached NM.** Ack as "A-21".
 > The scheduled run's report (pasted by the owner) calls 36 a hardware/firmware FAIL. Our own evidence says otherwise:
 > * **Step 2 already joined WPA2 on robot-ap with this chip, this driver (full-MAC usb8xxx) and this firmware
