@@ -625,6 +625,27 @@
 
 ## For the owner
 
+- **v0.1 image write needs your root on smarty (Instruction 41, ~14:40 UTC):**
+  you said sda on smarty is ready — confirmed: 7.4G USB card reader, old Dec-8 test
+  layout on it (boot/ + sshkeys.pub, 21M — replacing it is what "ready" implies;
+  nothing else mounted, no processes using it). BUT /dev/sda writes need root and
+  smarty's sudo demands an interactive password (mine can't and shouldn't). Four
+  commands, from your smarty shell (image + hash already there, verified):
+      sudo umount /mnt
+      sudo dd if=~/Build/Apps/buildroot/output/sdimage-v01/beetx-v01-xo1.img of=/dev/sda bs=4M conv=fsync status=progress
+      sync
+      sudo sh -c 'head -c 2017460224 /dev/sda | sha256sum'
+  Expected hash: c936fdf0f48ddd90e56ee2a03e2b3998f4827bebf3dc8d9d454d18884d7257a9
+  (image 1924M apparent / 294M actual-sparse; card 7.4G fits). Tell me when done and
+  I'll verify + log it; or give me any non-interactive root path you prefer and I'll
+  run it. Card lane continues meanwhile (36 step 3 retry in progress this session).
+- **Post-owner-reboot triage (~14:30 UTC):** Pi back up 5 min; repo synced (HEAD
+  7dada48, nothing lost — everything was pushed); v0.1 build DONE on smarty (all
+  checks PASS, waiting only on this write); card .152 survived (uptime 3:37), step-3
+  test env intact (modern Sugar jarabe pid 1253, wifi idle, drive mounted); robot-ap
+  hotspot auto-recovered after reboot (10.42.0.1/24 beaconing); bench camera back on
+  USB (05a3:9422) — cam_grab re-resolves nodes by id by design. The two failed cron
+  runs were the reboot itself; no corrupted state anywhere.
 - **Instruction 41 (v0.1 image): BUILD DONE — the one thing needed from you is a SECOND SD
   card (you're ill — no rush).** The FRESH build finished on smarty ~11:14 UTC with every
   check PASS. When you have a spare card >= 2 GB (4 GB or larger is comfortable), write the
