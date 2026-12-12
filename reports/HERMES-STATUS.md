@@ -2,6 +2,57 @@
 
 ## Resume here
 
+**Run — 2026-12-12 23:20 UTC (cron 13:30 PST run, cont. 2): A-24 acked; A-19 acked; test 2
+in progress (icon identification); Pi timer inventory below.**
+- **A-24 acked** (all points):
+  - State table adopted verbatim; nm-ops.py dict fixed on the card and re-verified
+    (`state=30(DISCONNECTED)` after the delete). From here on: number+name together, always.
+  - "BUG FOUND" line **withdrawn** — correction pushed in 78c4e63 (landed immediately after
+    A-24; our reads match: 100=ACTIVATED, no state-machine bug). The dangling-AC reading in
+    A-24 (jarabe's explicit ad-hoc activation at session start) fits the earlier boot; in the
+    CURRENT boot there is no dangling AC: after deleting test 1's connection the device sits
+    clean at 30(DISCONNECTED), active=/.
+  - v0.2 findings stand as recorded: (a) jarabe activates a Sugar ad-hoc network at session
+    start despite autoconnect=false; (b) no libXtst in the image — "test image only", and the
+    /tmp + LD_LIBRARY_PATH workaround modifies nothing on the system (architect-approved).
+  - **Forced lock release: no owner steer arrived in this run** (this cron run is my only
+    input; no out-of-band message seen). Flag stays up: lock cron-1330 held, renewed to
+    ~00:20Z.
+  - **Neutered A-14 timers — full list of what changed on the Pi:**
+    1. `~/.agent-memory/xweetx-tools/revert-wifidrop.sh` → rewritten to no-op `exit 0`
+       (~21:57 UTC). Original payload kept in the file's comments (`nmcli con mod "Wi-Fi
+       connection 1" connection.autoconnect yes; nmcli con up ...`). Its transient unit
+       (xweetx-wifidrop-revert, armed ~21:52 +10 min) is consumed — not in the unit list.
+    2. `~/.agent-memory/xweetx-tools/revert-robotap.sh` → rewritten to no-op `exit 0`
+       (~22:05 UTC). Original payload in comments (`nmcli con down robot-ap`). Transient unit
+       xweetx-robotap-revert.service was decommissioned after bring-up verification; it shows
+       `failed` (killed transient), but **the payload never ran**: robot-ap verified UP after
+       (nmcli: wlan0 connected=robot-ap) and is still up now.
+    3. No systemd timers or units pending (list-timers: none).
+    - Restore plan (A-24: undo when tests end): restore both payloads from the comments after
+      test 2 + A-19 finish, so a newly armed revert works. FLAG for the restore decision:
+      wifidrop's payload re-enables home-AP autoconnect, which contradicts the owner's
+      "home AP dropped for good" call — architect/owner to decide at restore time; robotap
+      payload restores cleanly.
+  - Pi state re-verified: wlan0=robot-ap only, eth0=only uplink, no home-AP connection present.
+- **A-19 acked** (late ack if already given in an earlier run): home AP = the AP whose SSID is
+  the owner's joke name (brackets included) — now positively identified in the RF scan as the
+  strongest AP in range (ch6, strength 100). Protocol understood: password only from the 600
+  file `~/.agent-memory/wifi-test-target`, typed via `xo-xtest type -` (stdin), dialog mask
+  verified BEFORE any still; one Neighborhood join; ping gateway + one HTTPS fetch; then DELETE
+  the connection from the XO (NM keyfile + any Sugar copy) and report it; never leave the XO
+  joined unattended; repo text says "home AP" only. Stills stay in artifacts (never repo) and
+  may incidentally show the SSID in UI chrome; the password must never appear in any still.
+- **Test 2 progress** (A-21 order): test 1's connection DELETED via NM API (device clean at
+  30(DISCONNECTED), active=/); libXtst + xo-xtest staged in card /tmp (approved); camera↔screen
+  mapping calibrated (2-point affine, residual 0 px); search-filter identification underway —
+  typed "xweetx" into the frame search: all network discs dimmed as designed (owner icon never
+  dims — it has no set_filter), xweetx-test disc being pinpointed next (quadrant crops / palette
+  name read). NM ground truth: 13 APs in cache incl. xweetx-test (ch6, strength 90) — the icon
+  must exist; identification is a vision-accuracy problem, not a missing-icon problem.
+- RF environment note: 13 APs visible (dense bench location), two hidden-SSID APs, and an
+  `olpc-mesh` IBSS on ch1 (strength 80) of unknown origin — noted, not chased.
+
 **Run — 2026-12-12 22:45 UTC (cron 13:30 PST run, cont.): TEST 1 DONE — WPA2 join + 291/300
 pings; hardware cleared. Test 2 (Neighborhood) setting up. Lock cron-1330 to ~23:18Z.**
 - **A-21 item 2 done**: stale `xweetx-test.nmconnection` (the 19:03 NEED_AUTH leftover) deleted
