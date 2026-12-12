@@ -426,6 +426,32 @@ v3 "Paint failure" was exactly this, not the env).
   Nov 2007 — image build timestamps). Ours (/mnt/xosugar-modern): tree was not
   mounted at check time — verify `usr/bin/sugar-launch` when the modern tree is
   mounted for the A-1 re-measurement phase.
+
+### 4e. Runner dry-run (item 4) — 2026-12-12 00:58 UTC, rc=0
+
+`tools/m2_stock_run.sh` completed (was a v0.1 skeleton): A-1 sugar-launch mode
+default + optional `--click bundle=x,y` cross-check; pipe-only tool discipline
+(stdin-piped xwdump/click/type; i38_waitgone staged on our card, pipe-scan
+fallback for real stock devices); native mode coded for M2b (.65: su + native
+sugar-launch + tmpfs-only staging — NOT exercised, first real run validates);
+runtime-supplied stop coords (never hardcoded); keyring Cancel-only handling.
+Helpers moved into the repo: tools/click.py, tools/type.py, tools/m2-sl.sh
+(v5: chroot|native modes, M2SL_LOGDIR).
+
+Dry-run vs the LIVE stock1311 chroot session (Calc + Paint):
+- stage ✓ (6 tools + launcher → card /root/m2-tools) · discovery ✓ (shell pid
+  3379, session D-Bus from /proc environ) · pre-capture ✓ (2,160,875 B = the
+  fb0-native frame signature) · keyring check ✓ (none present).
+- **Calculate: 5a=39.7 s, 5b=39.7 s** (pid 5658, 1200x900 map=viewable) —
+  reproduces the manual 39.0/39.1 (§4d). Stop: **GONE after 0.1 s** via the
+  reused i38_waitgone.py (stock-userland proof through the runner).
+- **Paint: 5a=37.6 s, 5b=37.6 s** (pid 5701, **1215x900** — wide-geometry
+  quirk reproduced; one earlier instance mapped 1200x900; both logged, not
+  chased). Stop: GONE after 1.3 s.
+- rc=0; artifacts: ~/Build/Apps/artifacts/m2-stock/runs/192.168.3.152-stock1311-20261212T005813Z/
+  (pre.xwd, per-bundle 5b shots, run.log).
+- Timings stable ~35-40 s for this tree via sugar-launch (vs ~13-15 s ring
+  click on 883) — slow generation + D-Bus path; consistent across 3 runs.
 Numbers from this section are ALWAYS labeled "stock userland on our kernel" — never
 "stock baseline".
 
