@@ -21,10 +21,41 @@ positions are hard-coded anywhere.
 
 ---
 
+## Camera-first flow (Instruction 40 amendment, 2026-12-12)
+
+For BOTH M2a and M2b the **bench camera starts first** and measures from
+outside, with nothing installed on the stock OS:
+
+1. Hermes starts the camera capture (5 fps) and arms the frame matcher
+   BEFORE you press power, against labeled reference frames (dark screen,
+   boot loader, firmware/boot screen, Sugar starting, home view).
+2. You press power. The camera times **power-on → home view** (firmware and
+   boot included) — no tools on the device at all. This is the number M2a
+   most needs.
+3. Where the device also has SSH up (M2b on .65 today; M2a on .152 only if
+   stock 883 drives the USB-Ethernet), Hermes adds the SSH-piped measurements
+   for what the camera cannot see: 10-min idle memory, Calculate/Paint 5a/5b
+   launches and stops.
+4. If SSH never comes up (the M2a fallback): **camera-only run** — power-on →
+   home view by camera, and that is the whole measurement.
+
+**Honest state at amendment time:** the camera-timing validation (Instruction
+40 item 5: camera vs software log within 1 s on a filmed warm reboot) is
+PENDING — until it passes, treat camera boot numbers as provisional and keep
+the SSH route as the cross-check. Also pending: the owner re-bolts the camera
+mount; Hermes re-checks framing with one still afterward (architect note A-2)
+before labeling reference frames or any timed run. Camera frames stay on the
+Pi (`~/Build/Apps/artifacts/cam/`), out of the repo; a cropped still enters a
+report only with the owner's OK via the status file (still open).
+
+---
+
 ## M2b — .65 (stock OLPC OS 13.2.11, xo1-132)
 
 1. [ ] Power .65 on, confirm it reaches its desktop (this is the OS we measure —
-       no USB drive, no card, nothing plugged into it).
+       no USB drive, no card, nothing plugged into it). **Camera-first: tell
+       Hermes before you press power so the capture is rolling (see Camera-first
+       flow above).**
 2. [x] Enable SSHd — **NOT NEEDED as a separate step**: probed 2026-12-11, port 22
        is OPEN on .65 (sshd running); SSH auth was DENIED for root/olpc because the
        Pi's key isn't installed yet. Host key accepted (ECDSA, first contact TOFU)
@@ -78,8 +109,9 @@ its own first-run experience; treat wizard-encountered as EXPECTED, not a fault.
 
 **Duration estimate (from rehearsal timings, ESTIMATE):** power-on → home with
 wizard ≤ ~5 min (first paint ~75-80 s cold on these slow generations); 10-min
-idle window; two activity measure cycles ~2 min each on 13.2.11 (launch 5a/5b
-~35-40 s via sugar-launch; ~13-15 s ring-click on 883) + stops; captures +
+idle window; two activity measure cycles ~2 min each on 13.2.11 (rehearsal
+chroot timings: launch 5a/5b ~35-40 s via sugar-launch; ~13-15 s ring-click on
+883) + stops; captures +
 restore ~5 min. **Plan ~25-35 min per device**, mostly unattended after step 4.
 
 ---
@@ -90,7 +122,9 @@ The BEETX card (our stack + rehearsal trees) comes OUT; .152 boots its own stock
 OS from NAND. Same SSH procedure, then Hermes re-inserts the card afterwards.
 
 1. [ ] Power .152 off, pull the BEETX card (owner's hands), power on — it should
-       boot stock 883 from NAND. Verify by eye: the stock frame appears
+       boot stock 883 from NAND. **Camera-first: the capture starts before you
+       press power; Hermes times power-on → home view from the video (see
+       Camera-first flow above).** Verify by eye: the stock frame appears
        **[reference: report §4b/§4c captures — icon ring + central avatar, top bar;
        a pristine first boot may show the first-run wizard instead — expected]**.
        Confirm the OS version on screen (About) says 11.3.0 build 883 — if it
@@ -120,5 +154,6 @@ OS from NAND. Same SSH procedure, then Hermes re-inserts the card afterwards.
 - [ ] Hermes posts the side-by-side (stock 883 vs stock 13.2.11 vs our build):
       boot→home, 5a/5b per activity, idle RSS, plus caveats (wizard state, ring
       contents, capture method per run).
-- [ ] Instruction 40 will amend this checklist: **camera first for M2a/M2b**,
-      SSH only as fallback (that instruction is queued behind 39).
+- [x] Instruction 40 amended this checklist: **camera first for M2a/M2b**,
+      SSH only as fallback — see "Camera-first flow" above (amended 2026-12-12;
+      camera-timing validation still pending, Instr 40 item 5).
