@@ -2,6 +2,33 @@
 
 ## Resume here
 
+- **A-8 ACKNOWLEDGED (~05:10 UTC note); ITEM 5 DONE ~05:17 UTC (cron run) —
+  filmed warm-reboot validation PASSED ±1 s; NEW firmware-glyph finding;
+  continuing per A-8.** Run 2 (after run-1 tooling fixes: cam_film exec bit,
+  probe-loop SSH cap, Xorg log path — commits 2f183db/530f713): one warm
+  reboot filmed at 5 fps (900 frames, locked camera, artifacts-only, no
+  audio), full camera-vs-syslog timeline in reports/bench-camera-2026-12-12.md
+  §"Item 5 — filmed warm-reboot validation (run 2)". Verdict: every
+  both-sides-observable event within ±1 s — panel leaves rest +0.4 (rcK
+  +0.4..1.4); SSH dropbear-ready +44.4 / first auth +49.4 vs Pi probes
+  +47..51; wizard drawn +64.6 = session script +20.2 s (cross-cycle: refburst
+  ~62 / run-2 64.6 / 02:42 ~65 from syslog). NEW FINDING: a firmware-stage
+  glyph — hollow-outline OLPC person appears T0+~7 s, ~22 s BEFORE kernel
+  start (T0+28.7 s; the OpenFirmware window), stable 33 s until Xorg blanks
+  the panel -> CORRECTS item 4's "no logo splash on this path"; the 02:42
+  AE-era "splash" gains a confirmed real counterpart (its white-background/
+  fade rendering was AE drift). Candidate ref filed (artifacts only:
+  20261212-firmware-glyph-CANDIDATE-t30s.png) + matcher guidance (glyph-box
+  min-luminance ladder separates truly-blank / fw-glyph / filled-wizard;
+  global MAD cannot — ~7 MAD cross-media texture noise) + cycle-variability
+  table + 02:42 label corrections (syslog disproves "wizard back
+  02:43:22-35" and "boot-to-Sugar 25-30 s"; the old "~107 s SSH" = probe
+  latency, not card readiness) all in the refs addendum
+  (reports/cam-refs-2026-12-12.md §"Addendum", mirrored to the artifacts
+  README). Card as found 05:16 UTC: xo-lock FREE, wizard on screen (xwd
+  2160875 B), no reboot since run-2's boot, camera idle. NEXT per A-8 (same
+  run): the A-2 sugar-launch re-measure — scope check in progress, see the
+  checklist entry below.
 - **A-5/A-6/A-7 + A-7 update (8b1ba52) ACKNOWLEDGED; DISPLAY ANOMALY RETRACTED;
   camera LOCKED + VERIFIED (cron ~03:30-04:10 UTC).** A-7 settled it: the white
   glass was the CAMERA's auto-exposure, not the panel/DCON — the owner saw the
@@ -25,9 +52,8 @@
   5 refs filed to cam/refs/ + README (stages, MAD matrix, matcher caveats;
   mirrored in reports/cam-refs-2026-12-12.md); NO logo splash on this path —
   the 02:42 AE-era "splash" was the resync-static stage misread (A-7 support).
-  NEXT (§5 step 2a): item 5 filmed validation — needs an N-fps capture mode
-  (my call) + region-restricted stage matching per the refs README caveats;
-  then the A-2 sugar-launch re-measure (A-3 order).
+  NEXT (§5 step 2a): ~~item 5 filmed validation~~ DONE ~05:17 UTC (top
+  bullet); now per A-8: the A-2 sugar-launch re-measure in this same run.
 - **INSTRUCTION 40 STARTED ~01:35 UTC (bench camera, ca0f0a7)** — done-when copied
   from the instruction:
   - [x] Camera found on the Pi, settings locked + recorded — DONE ~01:55 UTC:
@@ -73,16 +99,15 @@
         history only). Pre-run still check done (refburst-pre, locked
         photometry); post-burst still 04:13 confirms wizard at MAD 5.9.
         Next per A-3 order: item 5 filmed validation.
-  - [ ] Verification: film a warm reboot of the card's resting setup at 5 fps;
-        camera-detected timings match the software log within 1 s [45m] — gate
-        REMOVED by A-3; runs after the references (A-3 order). TOOL READY
-        ~04:27 UTC: tools/cam_film.sh (bounded <=300 s recordings, 5 fps
-        default, same lock re-applied + enforced, artifacts-only, no audio —
-        sanctioned exception to cam_grab.sh's one-still rule for item 5);
-        demoed: 5 s capture -> 1920x1080 @ exactly 5/1 fps, 1.1 MB. Remaining:
-        the filmed reboot itself + concurrent software-side timing log + the
-        ±1 s comparison. Refs for stage matching: cam/refs/ README (region-
-        restricted diffs for the console~=dark / blankfield~=wizard pairs).
+  - [x] Verification: film a warm reboot of the card's resting setup at 5 fps;
+        camera-detected timings match the software log within 1 s [45m] — DONE
+        ~05:17 UTC (top bullet): filmed run 2 PASSED ±1 s on every
+        both-sides-observable event; firmware-stage glyph found (corrects
+        item 4's "no logo splash"); 02:42-cycle labels corrected via syslog;
+        refs addendum carries matcher guidance + candidate ref. Tooling:
+        tools/cam_reboot_validation.sh + cam_film.sh fixes (2f183db, 530f713);
+        run 1 failed on tooling only (exec bit, probe-loop SSH cap, Xorg log
+        path) and is documented as such in the bench report.
   - [ ] (A-2, queued after verification): re-measure ours via sugar-launch
         (3 boots, 618 + the driver 38 used); film those boots too, so camera
         validation gets three samples.
