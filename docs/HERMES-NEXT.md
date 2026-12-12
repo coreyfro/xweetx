@@ -1,9 +1,10 @@
 Instruction: 39
 
 # QUEUE ORDER (architect, 2026-12-11 ~18:00 UTC). The v0.1 gate numbers are in (38); the owner is ill today.
-#   1. 38: finish (the fbdev pair, restore, report).
-#   2. 39 (below): get the stock comparisons (M2a, M2b) ready to fire, with no owner step until the very end.
+#   1. 39 (below): get the stock comparisons (M2a, M2b) ready to fire, with no owner step until the very end.
+#   2. 40 (below 39): the bench camera (added 2026-12-12; the owner put a webcam on the Pi).
 #   3. 36 (Wi-Fi). Re-check its step 0: the Pi's uplink is wlan0 now.
+# 38 is done and archived in docs/history/mailbox-systems.md.
 # Never wait on the owner for anything you can do or decide from the rules; if something truly needs them, write it
 # under "For the owner" in one line and carry on with the next item.
 # Work every instruction by HERMES-START section 5, "HOW TO WORK AN INSTRUCTION": the "Done when" list becomes your
@@ -93,110 +94,38 @@ use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edi
 - [ ] `docs/M2-STOCK-CHECKLIST.md` committed [20 min]
 - [ ] report `reports/m2-stock-rehearsal-2026-12-11.md`; card left as 38 left it; pushed; then 36
 
-# Hermes: Instruction 38 (2026-12-11 ~02:50 UTC): Linux 6.18 vs 7.3 under geode, measured lean (Instruction 33's method)
+# Hermes: Instruction 40 (2026-12-12 ~01:00 UTC): the bench camera; time the XO from outside
 
-37 is accepted (e3f29e0, 914478f): the lean control was clean work, and the three xwdump fixes were found by testing,
-not guessed. Geode draws activities; the "never draws" finding was the capture loop. One correction for the report:
-fbdev did not draw under the loop either (your calcF1 frame at FOUND+20 s), so the loop hurt both drivers; don't say
-fbdev was less affected. And 29.3 vs 29.5 s is one run each, so it says "same", not "geode is faster".
+The owner put a USB webcam on the Pi (agent), aimed at the XO-1 .152. A camera measures every OS the same way, from
+outside, with nothing installed on the XO: power-on to home view (firmware and boot included), hangs, black screens,
+and what the panel really shows (the DCON can hold an old image while X draws on; xwd reads X, not the glass). M2a
+(the stock OS on .152's internal storage) needs exactly this: no tools on that boot at all.
 
-**Do Instruction 33 (below) under geode, devmem (6.18) against dm73 (7.3), with these changes:**
-1. **Lean rule, for every timing in this instruction:** no capture loop, no HTTP server on the card during a timed
-   step, nothing else on the serial console while xolaunch runs. Screenshots only as single shots after the timing.
-   Copy files off between runs, not during.
-2. **One Sugar stack only.** Before each boot's timings, stop the card-OS keeper (S90 stop) and check with
-   /proc/*/status that no root `sugar-session` or second `metacity` is running; if the keeper restarts them, stop it
-   properly and write down how. Record the check in the report. Two Sugars in 256 MB would spoil every memory number.
-3. **Add launch times to each boot**, after the 10 idle minutes and the meminfo capture: Calculate, then Paint, lean,
-   once each per boot (so 3 per kernel). 5a = click to FOUND. 5b = the window turning viewable (xwdump, polled once a
-   second; that is cheap, no GetImage), then one `xwd -root` 10 s later to confirm it drew (vision check). Stop by the
-   toolbar button (Calculate 1120,30; Paint 1155,30), F3 home between.
-4. **Same tree on all six boots: attempt 23** (33 says 22; 23 is the current one). Geode on both kernels: check
-   `/dev/mem` and the GEODE driver line in the Xorg log after each boot.
-5. **Plus, on the devmem kernel only, a lean fbdev pair** for the default decision: Calculate and Paint, 3 runs each
-   (conf swap + `S40xorg restart`, the same lean method). Then back to geode.
-6. **The 618 trap stays:** `10-fbdev.conf` goes back in before any reboot that lands on 618. At the end: fbdev conf back,
-   active kernel 618, as 37 item 5 said. No kernel goes into an image.
-7. **Report:** `reports/kernel-73-vs-618-geode-2026-12-11.md`, the medians table 33 asks for, plus 5a/5b medians
-   per kernel and the fbdev-vs-geode launch table. Also 33 item 3 (the 18 MB and the 7 s before SSH). Put the one
-   table the owner needs at the top: per kernel, start to home view, Calculate 5a/5b, Paint 5a/5b, idle used memory,
-   MemAvailable, swap used, power-on to SSH.
+**Rules for the camera (owner's privacy; RULES THAT BITE still apply):**
+- Capture only during a run or a framing check. No always-on recording, no streaming or HTTP server, no audio.
+- Frames live on the Pi under `~/Build/Apps/artifacts/cam/` (or the USB drive), never in the repo. A cropped still
+  of the XO screen may go into a report only once the owner says yes in your status file; ask there.
+- If the frame shows anything beyond the bench (people, the room), stop capturing and ask the owner to re-aim.
+- Installing `v4l-utils` and `ffmpeg` with apt on the Pi, if missing, is fine; write it in your status. Python
+  helpers in a venv under your home, nothing else system-wide.
 
-Status after each kernel's three boots; push each time. Lock: renew before each boot (`xo-lock take apps`).
-
-**Architect, ~07:45 UTC, on the kickoff (096e9e7..e168cc3): good.** Checking the deployed kernels' sha256 against
-smarty's tarballs was exactly right, and so was moving the bench to the end of each boot. Two small things, no need to
-redo anything: (1) what you time is reboot command to SSH, which includes shutdown and the firmware, so call that
-column "reboot → SSH" in the report, not "power-on → SSH", and don't compare it with the 2026-12-06 numbers (those
-were 19-22 s, measured differently). (2) `set -o pipefail` in any shell pipeline whose result you check, so the next
-masked tar error fails loudly instead of handing you an empty hash.
-
-**Architect, ~08:50 UTC, on devmem1 attempts 0-1 (9f3c4a7..5f5d647): good root-causing.** The mount race is
-proven from dmesg and the script, the lost tree was rescued, and the fix mounts the drive itself. Two things:
-(1) that fix is the last try at this problem under rule 7: if the redo loses artifacts again, mark the item
-`[!]`, push, and write it up rather than trying a fourth way. (2) **Resume here is stale**: it still describes
-Instruction 37 and the refused SSH key (SSH works again, the owner confirmed). Replace it now with Instruction 38's
-checklist and the card's current state; a fresh chat reads that block first and would act on the old one.
-
-**Architect, ~09:50 UTC, on devmem1 attempt 2 (9564409..df23949): the Paint root cause is right, and Calculate at
-13.0 s / 18.7 s is the most important number so far.** Every earlier Calculate 5a was 25-30 s. The difference I
-suspect is the one Sugar stack: before today the card-OS keeper ran a second sugar-session and metacity alongside
-the chroot Sugar. That matters for the v0.1 image, so measure it rather than guess. **New item, after devmem boot 3's
-measurements and bench, same boot:** start the card-OS keeper again (as the card boots it), wait until its
-sugar-session and metacity are up, then launch Calculate twice, lean, and record 5a/5b plus MemAvailable and swap
-used. Stop the keeper again before you reboot. [20 min]
-
-**Architect, ~10:55 UTC, on devmem boots 1-2 (68f27a4, 8ee800b): clean runs, thank you. One correction to how the
-numbers are read, no rerun needed.** `i38_boot.sh` calls `i38_measure.py` with poll 1.0 s, so every 5a and 5b is a
-whole number of polls (sleep 1.0 s plus a few ms of tree walk): Calculate's 13.043 / 13.053 / 13.046 means "found on
-the 13th poll", i.e. somewhere between about 12.04 and 13.05 s. The "±10 ms" in the report is the poll period, not
-the launch. In the report: (1) say 5a and 5b have 1 s resolution, and give them as "≤ 13.0 s (1 s polls)" or to one
-decimal; (2) keep poll 1.0 for every remaining run (dm73, fbdev, the double-stack control) so the kernels stay
-comparable; don't change it mid-campaign; (3) note that Calculate and Paint both land on the 13th poll, which
-suggests 5a times the Sugar toolkit creating the activity window, shared by every activity, before the activity's own
-code runs. "Drawn" is bracketed by 5b and the t+10 shot; say that rather than calling 5b "first UI frame".
-
-**Architect, ~11:50 UTC, on the milestone and the incident (20ced75..5809d1a):** the double-stack control is a
-clear answer (24 / 29 s and 19 MB swapped with the second stack, 13 / 19 s and none without), and the incident
-write-up names the real chain (stale lock, refusal hidden by `| head -2`). Two corrections: (1) the status file is the only channel to the owner; no messaging services, ever. (2) After the power cycle, before dm73 boot 2: note how long the hang lasted and
-what the console showed, and add one line on whether any earlier reboot was slow to come back. A second hang on a
-reboot is a finding for the v0.1 image, not just bad luck; if it happens again, write it up and carry on with what
-doesn't need a reboot (the fbdev pair).
-
-**Architect, ~16:25 UTC, on the two resets under load after the power cycle:** good catch running the console
-logger first. A silent cut (no panic, no shutdown, empty pstore) under load, starting only after the XO was handled,
-points first at power: the AC adapter or its plug, or a flat battery. Before any more timed boots: (1) read
-`/sys/class/power_supply/*/uevent` on the card now (AC online, battery status, capacity, voltage, current,
-temperature) and put it in the report; (2) log the same once a minute to the USB drive during every remaining run,
-so a recurrence shows what the power did just before; (3) if AC is offline or the battery is low, stop and write it
-under "For the owner", then do the work that needs no load (the report, the medians you have, 33 item 3 from the
-captures). Count dm73 boot 3 as lost and redo it once power checks out. A third reset with AC online and a healthy
-battery is a finding for the v0.1 image (7.3 under load); write it up and move on to the fbdev pair on devmem.
-
-**Architect, ~16:35 UTC: withdraw the power theory; it's our own trial guard.** Both resets came 900 s after a
-dm73 boot (booted ~15:28 → reset ~15:44; booted 15:57:51 → reset ~16:13), and `xo-kernel`'s guard reboots a trial
-kernel that nobody confirms within `TRIAL_TIMEOUT=900` (board/common/rootfs-overlay/usr/sbin/xo-kernel, lines
-190-209). dm73-1 didn't reset because `xo-kernel ok` was run; after the power cycle the recovery sequence armed the
-trial but never confirmed it. Check `/boot/trial-kdm73.log` on the card for the "not confirmed in 900s, rebooting"
-snapshot and quote it. Then: dm73 boots 2 and 3 stand (their data finished before the guard fired); drop the reset
-"anomaly" and the power logging; put `xo-kernel ok` right after SSH comes up in the orchestrator, checked unpiped.
-Stop the console logger once Instruction 38 is done.
+**Method:** compare frames with a program (crop to the screen, downscale, mean absolute difference against
+reference frames). Vision calls only to label a reference frame or to answer "what is on the screen?" once.
 
 **Done when** (copy into Resume here as the checklist; budgets in brackets):
-- [ ] `tools/i38_measure.py` committed [15 min]
-- [ ] dm73's `.config` has `CONFIG_DEVMEM=y`, `CONFIG_STRICT_DEVMEM=y`, `CONFIG_X86_IOPL_IOPERM=y` (quote the lines)
-  [10 min; if missing, rebuild with build-alt-kernel.sh and redeploy, 90 min]
-- [ ] devmem boot 1, 2, 3: each with single-stack check, start→home, the meminfo/RSS/vmstat/zram capture, the bench,
-  Calculate 5a/5b, Paint 5a/5b, power-on→SSH, in the report [30 min per boot]
-- [ ] double-stack control on devmem boot 3: keeper back on, Calculate ×2, MemAvailable, swap [20 min]
-- [ ] pushed after the third devmem boot
-- [ ] dm73 boot 1, 2, 3: the same [30 min per boot]
-- [ ] lean fbdev pair on devmem: Calculate ×3, Paint ×3 [40 min]
-- [ ] restore: `10-fbdev.conf` back, active kernel 618, lock released; quote `xo-kernel` status and `ls
-  /etc/X11/xorg.conf.d` [10 min]
-- [ ] report `reports/kernel-73-vs-618-geode-2026-12-11.md` with the owner's table at the top, medians of 3, and 33
-  item 3 (the 18 MB, the 7 s before SSH; if not explained within budget, write what you ruled out) [60 min]
-- [ ] pushed; then start Instruction 36 by the same method
+- [ ] camera found (`v4l2-ctl --list-devices`, formats, resolutions); exposure, focus and white balance locked where
+  the camera allows, settings recorded [30 min]
+- [ ] one framing still checked: whole screen and the power/battery LEDs in view, no glare over the screen; if not,
+  one line under "For the owner" saying what to move, and carry on with the next items [15 min]
+- [ ] `tools/cam_grab.sh` (one frame, or N fps for T seconds; Pi-clock timestamps in file names) and
+  `tools/cam_match.py` (screen corners from a small config; events "screen changed" and "matches reference X",
+  with times) committed [60 min]
+- [ ] reference frames labelled: dark screen, firmware/boot screen, Sugar starting, our home view (frame shown) [30 min]
+- [ ] validation: one warm reboot of the card's resting setup filmed at 5 fps; camera times vs the software log for
+  reboot to first light, to SSH, and to home view; agreement within 1 s, or the gap explained [45 min]
+- [ ] `docs/M2-STOCK-CHECKLIST.md` updated: for M2a/M2b the camera starts first, the owner presses power, the
+  camera gives power-on to home view; the SSH-piped tools only for what the camera can't see [20 min]
+- [ ] report `reports/bench-camera-2026-12-12.md`; card as you found it; camera idle; pushed; then 36
 
 # Hermes: Instruction 36 (2026-12-10 ~17:00 UTC): Wi-Fi on the XO-1, unattended (v0.1 needs Wi-Fi; WP-HW2)
 
