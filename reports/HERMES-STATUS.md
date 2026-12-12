@@ -2,6 +2,51 @@
 
 ## Resume here
 
+**Run — 2026-12-12 22:45 UTC (cron 13:30 PST run, cont.): TEST 1 DONE — WPA2 join + 291/300
+pings; hardware cleared. Test 2 (Neighborhood) setting up. Lock cron-1330 to ~23:18Z.**
+- **A-21 item 2 done**: stale `xweetx-test.nmconnection` (the 19:03 NEED_AUTH leftover) deleted
+  via NM's own API (`Settings.Connection.Delete` — note: connection objects live at
+  `/Settings/<n>` index paths, NOT `/Settings/Connections/<uuid>`; `RemoveConnection` does not
+  exist on this build). NM's delete path works on v0.1 (audit line in syslog). Sugar mesh
+  profiles confirmed all `autoconnect=False` (listed earlier); the IBSS-at-boot grab is an
+  EXPLICIT jarabe `AddAndActivateConnection` at session start — autoconnect=false does not
+  prevent it (reconfirmed both boots).
+- **Reboot x2** (A-21 item 2): busybox `reboot` works reliably (~30 s cycle, fresh kernel each
+  time; my first "failed reboot" read was a stale capture — the verify ssh connected mid-
+  shutdown). Lock survived both reboots via /boot, as designed.
+- **TEST 1 (A-21 item 4) PASSED**: `xweetx-direct-test` keyfile added via NM `AddConnection`
+  D-Bus API (python-dbus; PSK via stdin, never argv/log); NM persisted it root:root 600.
+  `autoconnect=true` and `psk-flags=0` were passed explicitly; NM normalized both to defaults
+  (no keyfile lines — semantics intact: default autoconnect ON, secret-flags NONE =
+  system-owned). After reboot: **NM auto-activated at boot with no Sugar involvement** —
+  syslog: `policy: auto-activating connection 'xweetx-direct-test'` ... `secrets exist. No new
+  secrets needed` -> activated. Result: **joined xweetx-test ch6 (2437 MHz), signal -46 dBm,
+  DHCP 10.42.0.209/24 from robot-ap dnsmasq; ping -c 300 -i 0.2 -> 291/300 (3% loss),
+  rtt 3.5/7.7/93.3 ms** (step 2 on the old card: 286/300). Per A-21: **hardware cleared for
+  WPA2**. pskflags roundtrip via GetSettings: wpa-psk/rsn/ccmp/ccmp, psk value not exposed
+  (by design), flags unset (=NONE).
+- **BUG FOUND (reproducible, Part A material)**: the wifi device sticks at NM state 100
+  (DEACTIVATING) with the link still fully working (association, IP, pings all fine) and a
+  dangling ActiveConnection object. First seen after my Delete+Reload during an IBSS session;
+  **then reproduced on a totally fresh boot** shortly after the Sugar session starts — so NOT
+  caused by my operations. Suspect: Sugar session-start NM activity + the usb8xxx/Marvell
+  firmware (dmesg at boot: "Firmware does not seem to support PS mode", PREP_CMD failures) —
+  deactivation hangs before teardown completes. Trigger investigation ongoing; recorded in
+  syslog pulls below. If it blocks test 2's join, that is the handoff blocker.
+- **Sugar registers an NM secret agent at session start** (syslog: `agent-manager:
+  agent[...org.sugarlabs.sugar/1000]: agent registered`) — direct answer to A-21's
+  AgentManager question for the Sugar path.
+- **Test 2 tooling**: v0.1 image lacks **libXtst** (xo-xtest.py needs libXtst.so.6; all other
+  X libs present; Xorg runs no -auth so SSH clients use DISPLAY=:0). Bench workaround, zero
+  system modification: libXtst.so.6.1.0 (from smarty's build tree, ELF i386 verified, md5
+  f098d331...) + xo-xtest.py deployed to card /tmp, run with LD_LIBRARY_PATH=/tmp. Image gap
+  itself = v0.2 candidate (Part A audit: "stock has what v0.1 lacks").
+- Earlier-in-run items (already pushed in 46cd433): A-23 acked (all 4), A-23.4 owner wifi drop
+  DONE + verified, camera still = Sugar home view, robot-ap deliberately up (revert neutered).
+- Lock: cron-1330, expires ~23:18Z (renew before test 2 commit points). Done-when (42):
+  [~] 36 rerun (card lane) — test 1 done, test 2 next · [ ] audit report (card lane) ·
+  [x] V01-NOTES · [x] status pushed.
+
 **Run — 2026-12-12 21:30-22:1x UTC (cron 13:30 PST run): A-23 acked (all 4 items); card
 TAKEN (lock cron-1330); owner's Wi-Fi drop DONE; A-21 items 2-4 in progress.**
 - Pulled bea0629 (A-23 items 1-4; HERMES-START.md unchanged; mailbox re-checked: nothing
