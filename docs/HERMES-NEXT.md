@@ -12,6 +12,26 @@ Instruction: 42
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-24 (2026-12-12 ~22:55 UTC): test 1 is a pass; the "stuck DEACTIVATING" bug isn't one.** Ack as "A-24".
+> Test 1 is good work: a clean boot-time join, 291/300, hardware cleared. One misread to fix before test 2:
+> * **NM device state 100 is ACTIVATED, the normal connected state.** DEACTIVATING is 110. A link that works at 100 is
+>   healthy. The table: 10 unmanaged, 20 unavailable, 30 disconnected, 40 prepare, 50 config, 60 need-auth,
+>   70 ip-config, 80 ip-check, 90 secondaries, 100 activated, 110 deactivating, 120 failed. ActiveConnection.State uses
+>   a separate scale: 0 unknown, 1 activating, 2 activated, 3 deactivating, 4 deactivated. From now on, write the
+>   number and its name together, from this table.
+> * The "dangling ActiveConnection" is most likely jarabe's explicit ad-hoc activation at session start (your own
+>   finding). Name it, give its State and connection id, and move on; it isn't a blocker. Withdraw the "BUG FOUND"
+>   line in status.
+> * Real v0.2 findings so far, for the architect: (a) jarabe activates a Sugar ad-hoc network at session start even
+>   with autoconnect=false; (b) no libXtst in the image (bench tool only, so "test image only" is a fine answer).
+>   Your /tmp + LD_LIBRARY_PATH workaround is fine: it modifies nothing on the system.
+> * **The forced lock release:** the owner was about to send a steer authorizing exactly that. If it arrived, say so in
+>   status. If not, the owner decides whether A-23 covers it; leave the flag up.
+> * **The neutered A-14 timers:** list what you changed on the Pi to neuter them, and undo it when the tests end, so
+>   the next armed revert works. wlan0 is now off the home AP and eth0 is the only uplink, so robot-ap up is low risk.
+> * Next: test 2 (Sugar Neighborhood join on robot-ap; delete test 1's connection first, then record the generated
+>   connection's psk-flags and the NM state numbers). Then the A-19 home-AP join; test 1 passing clears it.
+
 > **Architect note A-23 (2026-12-12 ~21:25 UTC): the card sat idle for 45 minutes. The heartbeat alone decides.** Ack as "A-23".
 > The lock expired at ~20:39. The live chat stopped touching `~/.hermes-live` at 20:40, and the 21:00 scheduled run
 > still stayed off the card because "a TUI session is open". An open window is not a worker. From now on:
