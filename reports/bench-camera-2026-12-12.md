@@ -515,20 +515,21 @@ launches, films on the Pi (`cam/a9-*`) and card (`/root/a9-films/`).
 | a9-rb1 | geode + std 618 | NOT counted — wrong config | — | — | — | — | FAILED | never reached home |
 | a9-rb2 | geode + kdevmem | **COUNTED 1/3** | 54.3 s | 33.0 s | 16.94/22.89 | 17.47/23.02 | rc=0 | **103.8 s** |
 | a9-rb3 | geode + kdevmem | **COUNTED 2/3** (per A-11) | 59.1 s | 29.0 s | 16.83/22.84 | 17.59/23.16 | rc=0 | **106.2 s** |
-| a9-rb4 | geode + kdevmem | COUNTED 3/3 — per A-11, run this cycle | (pending — card unreachable, see below) | | | | | |
+| a9-rb4 | geode + kdevmem | **COUNTED 3/3** (per A-11; run 2026-12-12 ~10:34-10:51 UTC) | 55.5 s | 31.0 s | 17.04/23.05 | 17.50/23.04 | rc=0 | **103.8 s** |
 | a9-restore | fbdev + std 618 | restore verification + 4th reproducibility point | 54.2 s | 29.0 s | 15.92/21.83 | 16.93/22.23 | rc=0 | not filmed |
 
 - **RB1's data point stands:** geode needs /dev/mem — without the devmem kernel
   geode_drv kills X ~11 s after start. The devmem pairing is load-bearing.
-- **Reproducibility:** across the four valid cycles Calculate 5a spans 15.92-16.94 s
-  (1.0 s) and 5b 21.71-22.89 s; Oficina 5a 16.83-17.59 s, 5b 21.82-23.16 s.
-  fbdev and geode runs agree within that spread; start→home 29.0-33.0 s.
+- **Reproducibility:** across the five valid cycles Calculate 5a spans 15.92-17.04 s
+  (1.1 s) and 5b 21.71-23.05 s; Oficina 5a 16.83-17.59 s, 5b 21.82-23.16 s (rb4
+  lands inside every existing span). fbdev and geode runs agree within that spread;
+  start→home 29.0-33.0 s.
 - **Camera vs software (full 5 fps re-read per A-11; details in the subsection
-  below):** home arrival at film-time 96.4 / 103.8 / 106.2 s (boot1/rb2/rb3) vs
-  the software-chain prediction band 96-104 s: boot1 and rb2 land inside the
-  band; rb3 sits 2.2 s above its top edge. The earlier 3-s-sampling estimates
-  (≈102/109/112 s) ran ~5.2-5.8 s high — a systematic bias of the coarse method
-  that the per-frame read corrects.
+  below):** home arrival at film-time 96.4 / 103.8 / 106.2 / 103.8 s
+  (boot1/rb2/rb3/rb4) vs the software-chain prediction band 96-104 s: boot1, rb2
+  and rb4 land inside the band; rb3 sits 2.2 s above its top edge. The earlier
+  3-s-sampling estimates (≈102/109/112 s) ran ~5.2-5.8 s high — a systematic bias of
+  the coarse method that the per-frame read corrects.
 
 **Q-A9-1 — RESOLVED by architect note A-11 (2026-12-12 ~08:50 UTC):** the count was
 2 of 3, not 3 of 3 — the counted config is geode + kdevmem and only RB2/RB3 are in it
@@ -536,6 +537,11 @@ launches, films on the Pi (`cam/a9-*`) and card (`/root/a9-films/`).
 (RB4, same sequence, filmed) after the restore check, then restore again; labels fixed
 here and in status per the note. Camera column: A-11 also asks for the films re-read at
 full 5 fps around the home-view frame (0.2 s resolution, as item 5 had) — applied below.
+**UPDATE: RB4 executed 2026-12-12 ~10:34-10:51 UTC and the restore re-verified — the
+count is complete at 3/3 (details in §"RB4 — executed" below).** The previous run's
+"card unreachable" escalation was an addressing error, retracted by A-12 (the card is
+192.168.3.152; the run had probed 192.168.0.194, which appears nowhere before commit
+71c6d5a's notes).
 
 ### Camera column — full 5 fps re-read (A-11), 0.2 s resolution
 
@@ -561,6 +567,7 @@ wizard-resting state — per-reference-pair calibration is load-bearing here.
 | boot1 | frame 482, **96.4 s** | 96.2 s (MAD 79.5) | 1.05-2.96, mean 1.51 |
 | rb2 | frame 519, **103.8 s** | 103.6 s (MAD 79.5) | 0.72-1.17, mean 1.13 |
 | rb3 | frame 531, **106.2 s** | 106.0 s (MAD 4.6, mid-transition) | 0.65-1.10, mean 1.06 |
+| rb4 | frame 519, **103.8 s** | 103.6 s (MAD 79.5) | 1.08-1.36, mean 1.34 |
 | rb1 | **no sustained match** — negative control passes (it never reached home) | — | — |
 
 Boot-path states identified while calibrating (rb3 film, vision-verified frames):
@@ -571,18 +578,49 @@ films end before the bench launches activities, so no activity windows appear).
 Basis: film-time from T0 (film start ≈ reboot command), same basis as the earlier
 estimates — the correction above is method bias, not a T0 change.
 
-### RB4 blocked — card unreachable (this run, ~09:25-09:55 UTC)
+### RB4 — executed 2026-12-12 ~10:34-10:51 UTC (count complete, 3/3)
 
-A-11's RB4 (and the restore-after) cannot run: the card went off-network between
-runs. Evidence: SSH timeouts x3; ping 100% loss; no ARP entries; mDNS dead; a
-threaded TCP/22 sweep of all of 192.168.0.1-254 found ZERO hosts (not a moved
-lease); serial console on /dev/ttyUSB0 silent for 5 s (caveat: last serial-log
-entry is Nov-15 XO-1 era, so that port may not even be wired to this card). The
-card was verified healthy at the end of the previous run (~08:5x UTC: resting
-wizard up, lock free, xwd signature intact) and nothing touched it afterwards —
-it went down on its own. Escalated via reports/HERMES-STATUS.md (the escalation
-channel) for possible physical power/cable check; a bounded SSH retry loop runs
-in this session and RB4 + restore will execute if the card returns.
+**The previous run's "card unreachable" escalation is RETRACTED.** It probed
+192.168.0.194 — an address that appears nowhere in the repo, tools or earlier
+history before that run's own notes (first seen in commit 71c6d5a's status
+block); the card never lived on that subnet, which is why the 192.168.0.x
+sweep found zero hosts. Architect note A-12 (~09:55 UTC) gave the real address,
+**192.168.3.152** (the default in every harness tool all along), plus the Pi's
+new Ethernet routing (eth0 192.168.3.146/24, default route, metric 100;
+wlan0 192.168.3.147/24 metric 600 — same subnet, eth0 preferred, no metric
+change needed). Card verified live before touching it: ping 0% loss, SSH ok,
+state as a9-restore left it (618 active, trial not armed, lock free, USB
+trees mounted, resting wizard up — camera stills
+`cam/a12-precheck-20261212T100438Z.jpg` and `cam/rb4-precheck-20261212T103417Z.jpg`,
+both vision-verified: wizard color page, no clipping).
+
+**Sequence (identical to RB2/RB3):** 10-fbdev.conf moved aside (geode
+autoconfig; the file blocks it) -> `xo-kernel try devmem` armed -> lock taken
+-> film started (`cam/a9-rb4/film-a9-rb4.avi`, 280 s, film_start_epoch
+1797071674.089) -> reboot -> SSH up in **55.5 s** on
+**6.18.66-olpcmodern-kdevmem** with /dev/mem present -> `xo-kernel ok` (trial
+guard cancelled) -> card-side i38_boot.sh (pid 412) -> DONE. Artifacts:
+`~/Build/Apps/artifacts/i38/a9-rb4/` (bench, dmesg, xwd, logs, films' sidecars).
+
+**Results — COUNTED 3/3 (geode + kdevmem):** start→home **31.0 s**; Calculate
+5a/5b **17.04/23.05 s**, Oficina 5a/5b **17.50/23.04 s**, calc rc=0, paint
+rc=0; SUGAR_VERSION 0.122; EE count 5 (steady-state, same as RB2/RB3). Every
+value lands inside the existing five-cycle spans (table above).
+
+**Camera re-read (same method/reference as RB2/RB3):** home arrival frame 519,
+film-time **103.8 s** (MAD 1.29 sustained; transition's far edge frame 518,
+MAD 79.5) — inside the 96-104 s software-chain band, identical to rb2's read.
+
+**Restore re-verified (A-11: "then restore again"):** fbdev conf moved back
+BEFORE the reboot (618 has no /dev/mem), one reboot at 10:54:37 UTC -> landed
+on **6.18.66-olpcmodern**, X loaded **fbdev** (Xorg.0.0.log: LoadModule
+"fbdev"), xwd root dump **2160875 B** = the exact 16bpp resting signature,
+camera still `cam/rb4-restore-20261212T105624Z.jpg` vision-verified (wizard
+color page, no corruption), `xo-kernel` active=618/alternate=618/trial not
+armed, **xo-lock released — FREE**. Card as found. (Verification-only restore:
+no extra measured cycle this time — A-11's "restore again" read as returning
+the bench to rest; a9-restore's extra data point was a bonus, not a
+requirement.)
 
 ### A-10 — the launcher's own cost ("with and without the launcher" column)
 
