@@ -139,6 +139,9 @@ Verdict: removable SD slot, nothing mounted from media (stale mount only), NOT a
 disk. The dd line was already run by the owner (card written + XO booted from it) —
 A-15 delivered ahead of schedule; nothing further needed from me on smarty's sda.
 
+
+**Wifi test target (2026-12-12, owner-provided):** credentials stored at `~/.agent-memory/wifi-test-target` (chmod 600, outside every repo; owner instruction: never into git). SSID arrived redacted in the handoff — awaiting resend before any use. Verified: zero occurrences in tracked files.
+
 **v0.1 verification — A-17 ITEMS DONE (15:55 UTC):**
 - **SD-only Sugar proven in software (A-17 item 1)** — three citations on the box:
   (1) /proc/mounts: zero sda entries (XOSUGAR drive plugged but untouched);
