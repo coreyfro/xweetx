@@ -61,7 +61,9 @@ XLOG=$(ls /var/log/Xorg.0.*log 2>/dev/null | head -1)
 echo "== Xorg log: $XLOG"
 if [ -n "$XLOG" ]; then
   echo "-- GEODE lines:"; grep -a -m2 "GEODE" "$XLOG" | head -2
-  echo "-- EE count: $(grep -ac '\[EE\]' "$XLOG")"
+  # Xorg fatal lines are "(EE)" -- the old '\[EE\]' pattern matched nothing (broken
+  # metric since 38; RB1's geode-without-devmem crash was invisible to it).
+  echo "-- EE count: $(grep -ac '(EE)' "$XLOG")"
 fi
 
 # ---- one Sugar stack only (38 item 2) ----
@@ -139,7 +141,10 @@ echo "== idle end $(date -u +%T)"
 # ---- late geode re-check (Xorg log may not have existed at script start) ----
 if [ -n "$XLOG" ]; then
   echo "-- late GEODE lines:"; grep -a -m2 "GEODE" "$XLOG" | head -2
-  echo "-- late EE count: $(grep -ac '\[EE\]' "$XLOG")"
+  echo "-- late EE count: $(grep -ac '(EE)' "$XLOG")"
+  # Xorg's fate is sealed by now (idle done): keep the log in the artifacts so a
+  # crash is self-documenting (RB1: geode_drv without /dev/mem -> Server terminated).
+  cp "$XLOG" "$D/xorg.log" 2>/dev/null && echo "== xorg.log copied ($(wc -c < "$D/xorg.log") bytes)"
 fi
 
 # ---- captures (33 item 2) ----
