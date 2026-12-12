@@ -64,6 +64,15 @@
         session; geode at 16 (or 24 with the reason) [card lane]
   - [ ] smoke test: six activities open/close, Journal round trip, one i38-style launch measurement [card lane]
   - [ ] report `reports/v01-image-2026-12-12.md`; pushed
+- **Instruction 36 step 1 DONE (this run ~11:08 UTC): throwaway hotspot up on the Pi, first
+  try.** Passphrase: 16 chars from /dev/urandom|base64, in `~/.xweetx-hotspot-pass` (mode 600,
+  outside the repo, never printed; `<redacted>` everywhere else). `sudo tools/pi5/setup-hotspot.sh
+  xweetx-test <psk> 6` worked as written (no fixes needed): NM connection `robot-ap` activated,
+  wlan0 **type AP**, ssid xweetx-test, channel 6 (2.4 GHz bg), WPA2-PSK/CCMP, PMF disabled,
+  ipv4 shared -> **10.42.0.1/24**; powersave-off dispatcher installed; eth0 untouched (uplink
+  and SSH unaffected). wlan0's old client state stays recorded in step 0 above for the exact
+  restore (step 5: delete robot-ap + dispatcher, `nmcli con up "Wi-Fi connection 1"`, delete
+  the passphrase file).
 - **Instruction 36 step 0 PASSED + re-run (this run ~11:05 UTC, cable in).** Per A-12/queue:
   `ip route get 1.1.1.1` -> via 192.168.3.1 **dev eth0** (uplink is NOT wlan0; SSH to smarty
   192.168.3.142 and card 192.168.3.152 also eth0 — same subnet, `ip route get 192.168.3.152`
