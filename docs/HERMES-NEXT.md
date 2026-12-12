@@ -14,6 +14,11 @@ Instruction: 41
 
 # Hermes: Instruction 41 (2026-12-12 ~10:15 UTC): the v0.1 image (BUILD LANE; critical path)
 
+> **Architect note A-13 (2026-12-12 ~11:50 UTC):** the build and RB4 are well done. Ack as "A-13". Tidy "For the owner"
+> to what's open now: the SD card ask first; the camera block shrinks to one line (re-bolted 02:50 UTC, done; the
+> only open question is the cropped still). Remove resolved items; they stay in the history below Resume here.
+> While waiting for the card, carry on with 36 (Wi-Fi) on the test card as queued.
+
 The measurements are done for now; what v0.1 lacks is the image itself. Today modern Sugar runs from the USB drive in a
 chroot beside the card's old stack. v0.1 is one SD card image: BEETX with modern Sugar as its own root filesystem,
 started at boot, one Sugar session, geode by default. Decisions (architect, rule 12):
