@@ -10,11 +10,15 @@
         MJPG (1080p/720p/800x600/640x480 @15-30fps) + YUYV, NO H264 stream despite
         the name. LOCKED: MJPG 1920x1080 @ 15 fps (v4l2-ctl --set-parm=15; recorded
         in reports/bench-camera-2026-12-12.md). v4l2-ctl+ffmpeg already installed.
-  - [ ] Framing still confirmed by owner — STILL CAPTURED ~01:50 UTC
-        (cam/probe-171837.png 720p + probe-1080p.png; vision check: privacy PASS,
-        nothing beyond XO/bezel; panel dominant but bezel margin left/top/bottom;
-        soft + LCD moiré, fine for MAD). Owner asked (status file): accept framing
-        vs re-aim so panel fills frame; + crop-for-report approval.
+  - [x] Framing — ACCEPTED BY ARCHITECT (note A-2, commit 426aa2f): bezel margin
+        is what we want (LEDs + panel edges in shot); ticked on that basis.
+        Cron-run re-check ~02:06 UTC (framing check): one still
+        (cam/20261212T020612Z-video0.png) vs the 01:23 frame MAD=3.1 MATCH —
+        aim stable through the hardware-store trip; vision: privacy PASS, no
+        glare, screen fully in view, resting wizard on screen. Caveats: re-check
+        with one still AFTER the owner re-bolts the mount (A-2); if same-scene
+        MAD then drifts above threshold, re-take reference frames. Crop-for-report
+        stays the owner's call — until they answer, NO camera image goes in the repo.
   - [x] tools/cam_grab.sh + tools/cam_match.py committed — DONE ~01:25 UTC (report
         bench-camera-2026-12-12.md): grab verified end-to-end (USB-id node
         resolution, parm re-apply, one frame/call, timestamped paths in cam/);
@@ -23,10 +27,19 @@
         (MAD 37 DIFFERS) — unintentional validation. Mask-artifact note: write tool
         redacted the hex literal 05a3 in cam_grab.sh once; fixed via split literal.
   - [ ] Reference frames labeled (dark, boot splash, firmware/boot loader, desktop,
-        hang/error if any) [30m]
+        hang/error if any) [30m] — GATED ~02:10 UTC (my sub-step-order call, §5
+        step 3): wait for the owner's re-bolt + the A-2 one-still re-check; refs
+        taken against the sub-optimal mount risk a full re-take after it. Aim
+        verified stable tonight anyway (MAD 3.1, see above).
   - [ ] Verification: film a warm reboot of the card's resting setup at 5 fps;
-        camera-detected timings match the software log within 1 s [45m]
-  - [ ] Update docs/M2-STOCK-CHECKLIST.md: camera first for M2a/M2b, SSH fallback [20m]
+        camera-detected timings match the software log within 1 s [45m] — same
+        gate (an unsecured camera can shift mid-run).
+  - [ ] (A-2, queued after verification): re-measure ours via sugar-launch
+        (3 boots, 618 + the driver 38 used); film those boots too, so camera
+        validation gets three samples.
+  - [x] Update docs/M2-STOCK-CHECKLIST.md: camera first for M2a/M2b, SSH fallback
+        — DONE 600a839 ("Camera-first flow" section + per-step pointers; marked
+        honestly: camera-timing validation pending, framing re-check pending).
   - [ ] Report reports/bench-camera-2026-12-12.md; card as found; camera idle; push;
         then 36.
   Privacy rules (RULES THAT BITE): capture ONLY during runs/framing checks; no
@@ -42,6 +55,26 @@
   H264 USB Camera 05a3:9422. /dev/video19-35 = Pi5 internal video cores (pispbe +
   rpi-hevc-dec), not cameras. v4l2-ctl + ffmpeg were already installed (no apt).
   Framing question filed under "For the owner".
+- **Architect note A-2 (426aa2f) ACKNOWLEDGED — "A-2 doing" (cron run ~02:00-02:15 UTC):**
+  1. *Framing accepted* → DONE: item 2 ticked above on that basis; re-check with
+     one still after the owner re-bolts (gate recorded on items 4/5); crop-for-report
+     stays the owner's — no camera image in the repo until they answer.
+  2. *Label chroot numbers as rehearsal* → DONE: m2-stock-rehearsal §4d got an
+     explicit REHEARSAL LABEL block, §4e's closing sentence extended (rehearsal,
+     never compared with ours in a table); 883 ring-click comparison tagged; the
+     checklist duration estimate tagged; this file's 39-summary bullets tagged.
+     Checked: no numbers table anywhere compares chroot numbers with ours (the
+     only such tables are Instruction-37 kernel A/B, all ours).
+  3. *Queue inside 40* → recorded in the checklist above (after verification):
+     sugar-launch re-measure of ours, 3 boots, 618 + driver 38 used, filmed for
+     three camera-validation samples.
+  4. *xo-sugar-chroot stop bug* → FIXED: commit f69919e — TERM, wait up to 5 s,
+     KILL whatever is left, report both rounds (pid+cmdline); post-KILL survivors
+     flagged as a bug. BusyBox-safe, do_stop always returns 0; stub-harness tested
+     (clean-exit / TERM-survivor→KILL / WARNING paths, rc=0). DEPLOYED to the card
+     /usr/sbin (~02:12 UTC, rule-8 identity check passed, sha256 fc2d6b48… matched
+     both ends, chmod 755, sh -n OK on card, old copy at card:/root/xo-sugar-chroot.bak-20261212;
+     status after: 0 chroot procs, lock free — card otherwise as found).
 - **Owner note (2026-12-11 ~23:20 UTC, out-of-band):** camera taken to the hardware
   store for a fastener to bolt it to the table; LEFT IN PLACE but the mount is now
   sub-optimal. No active dependency tonight (all captures are xwd-over-SSH; console
@@ -83,7 +116,8 @@
   done — trees MD5-verified+unpacked, tools proven on stock userland, BOTH stock
   sessions reached home view (wizard walked via XTEST; ring/bundle/stop data §4b/§4c;
   Calculate absent from 13.2.11 default ring — sugar-launch covers it), A-1 method
-  live-verified (§4d: Calc 5a~39s/Paint 5a~37s via sugar-launch; env-gap fix;
+  live-verified (§4d: Calc 5a~39s/Paint 5a~37s via sugar-launch — chroot REHEARSAL
+  numbers per A-2, not M2; env-gap fix;
   sugar-launch = GetBundlePath+self-exec on 1311), runner completed + dry-run rc=0
   (§4e), checklist filled (7b7566e), **card restored as 38 left it + verified**
   (resting wizard on screen, 0 chroot procs, 618 normal boot no trial, X fbdev
@@ -100,9 +134,9 @@
   (NAND boot never touched — camera-only fallback). Next: restore card as 38 left it.
 - **Instruction 39 item 4 DONE ~01:00 UTC** (pushed): tools/m2_stock_run.sh completed
   (A-1 sugar-launch default + optional click mode; pipe-only; native M2b path coded
-  not exercised) + dry-run rc=0 vs live stock1311 chroot: Calc 5a=39.7/5b=39.7 stop
-  GONE 0.1s (i38_waitgone reused), Paint 5a=37.6/5b=37.6 (1215x900 quirk repro'd)
-  stop GONE 1.3s; report §4e. Next: item 5 checklist, then restore card.
+  not exercised) + dry-run rc=0 vs live stock1311 chroot (chroot REHEARSAL numbers,
+  A-2): Calc 5a=39.7/5b=39.7 stop GONE 0.1s (i38_waitgone reused), Paint
+  5a=37.6/5b=37.6 (1215x900 quirk repro'd) stop GONE 1.3s; report §4e. Next: item 5 checklist, then restore card.
 - **Instruction 39 item 3 DONE ~22:25 UTC** (pushed): tools run on stock userland (xwdump/xscan on tree py2, output quoted in report) + BOTH stock sessions reached home view. stock113 (§4b): wizard → home, Calculate (org.laptop.Calculate) + Paint (org.laptop.Oficina) click-verified, stop = immediate close. stock1311 (§4c): 4-step wizard (Done disabled until grade picked) → home; ring = 13.2.11 DEFAULT set (chroot favorites.store empty — my favorites copies only reach the resting old stack); **Memorize (686,760) + Paint (445,722) click-verified** (org.laptop.Memorize / org.laptop.Oficina procs confirmed); **Calculate NOT on default ring + search finds nothing** — bundle id from tree: org.laptop.Calculate; stop = immediate close ×2 verified ((1120,28), trap: same spot = hamburger in home view); keyring dialog appears/blocks search/Cancel closes, no reappearance (~2 min) — chroot-caused family, real-boot presence UNKNOWN (per architect a90175f, not counted against stock either way). Architect note a90175f ACKNOWLEDGED + acted on: §4c conclusion bakes in runtime-discovery (never hard-code chroot positions); runner (item 4) will take positions as args / discover via xwd frame + log them. Done-when: [x] images fetched+verified · [x] trees unpacked + on drive · [x] tools run w/ stock Python/libX11 in chroot, output quoted · [x] stock Sugar started to home view (BOTH trees); bundle ids + icon/Stop positions recorded · [x] m2_stock_run.sh committed + dry-run (§4e, rc=0) · [ ] M2-STOCK-CHECKLIST.md filled+committed · [ ] report committed; card as 38 left it; pushed; then 36 → then Instruction 40 (bench camera) is queued per ca0f0a7
 - **Instruction 39 STARTED ~18:25 UTC — stock-comparison prep (chroot rehearsal); queue 39 → 36.** Item 1 DONE+pushed (0ca0068): both official trees MD5-verified (os883 `709302a0…`, 32023o0 `fde862a7…`), metadata + bundle ids recorded. **Item 2 DONE ~20:05 UTC**: stock113 = 983.2M (inner versions/pristine/883), stock1311 = 1.3G (inner versions/run/23, "Fedora 18 (Spherical Cow)"), both loaded via xo-sugar-chroot + mounted with binds, lock free, drive 15.0G free; path there cost 3 failures, all root-caused (dropbear=no SFTP; card xz/unxz/lzma = inert BusyBox stubs; unprivileged Pi extract can't mknod device nodes → sudo root-extract, architect-approved b59c55f). Report: reports/m2-stock-rehearsal-2026-12-11.md (§3 full history + §4 plan updated with stock-home/wizard finding). Done-when checklist: [x] images fetched+verified · [x] trees unpacked + on drive (stock113, stock1311) · [ ] tools run w/ stock Python/libX11 in chroot, output quoted · [ ] stock Sugar started to home view or two attempts written up; bundle ids + icon/Stop positions · [x] m2_stock_run.sh committed + dry-run (§4e, rc=0) · [ ] M2-STOCK-CHECKLIST.md filled+committed · [ ] report committed; card as 38 left it; pushed; then 36 → then Instruction 40 (bench camera) is queued per ca0f0a7 Hard rule: NOTHING written to stock XO internal storage — pipe tools over SSH, stdout only. **Display "anomaly" CORRECTED ~20:30 UTC — power-cycle request WITHDRAWN** (architect b59c55f + my re-verification): 1200x900 = native panel mode (my "1024x768 this morning" claim retracted — campaign Stop-coords x>1024 prove every run was width-1200); "Cannot unfreeze the DCON" = expected/benign on 6.13+; the screen = resting old-stack Sugar's FIRST-RUN WIZARD (empty gconf profile — normal state, nothing broke at 16:45, HOME/profile verified intact); fbdev-pair failure re-root-caused: coords were always correct, clicks hit the wizard overlay. Full correction in Instruction-38 report ("ANOMALY — CORRECTED" block) + m2 report. Pre-check now folded into the single-stack procedure: capture + verify FRAME (not wizard) before any on-screen run (piped xwd proven working). Cleanup done: console logger stopped (log: artifacts/i38/console-logger-final-2026-12-11.log), stale dm73-3 orchestrator exited, locks released.
 - **Campaign tooling (committed + deployed to card /root/):** Pi: `tools/i38_orchestrate.sh <label>` (lock -> reboot -> reboot-cmd->SSH timing -> first-contact facts -> launch card script -> poll -> pull artifacts to ~/Build/Apps/artifacts/i38/<label>/). Card: `tools/i38_boot.sh` (SELF-MOUNTS the XOSUGAR drive FIRST — the only other mounter is xo-sugar-chroot's mount_drive, which runs later — then single-stack check -> start -> home timing -> 10 min idle -> captures -> Calculate -> Paint -> bench) + `tools/i38_measure.py` (5a/5b via _SUGAR_BUNDLE_ID scan) + `tools/i38_waitgone.py` (stop verification; WARN on a missed stop).
@@ -111,21 +145,17 @@
 
 ## For the owner
 
-- **Bench camera framing — YOUR CONFIRMATION NEEDED (Instruction 40 item 2, ~01:50 UTC):**
-  camera found (H264 USB Camera 05a3:9422 on /dev/video0, stable per your note),
-  formats probed (MJPG 1080p/720p/800x600/640x480 @15-30fps + YUYV — no H264 stream
-  despite the name), test grab OK. Framing still:
-  `~/Build/Apps/artifacts/cam/probe-171837.png` (1280x720, MJPG grab). My vision
-  check: XO screen dominates the frame showing the resting first-run wizard (color
-  step); **privacy PASS — nothing beyond the XO/bezel is visible**; slightly soft +
-  LCD moiré (fine for frame-matching). Two questions: (1) the lit panel does NOT
-  fill the frame edge-to-edge (bezel margin left/top/bottom) — accept this framing,
-  or adjust aim/zoom so the panel fills it? (2) May I include a CROP of this still
-  in the report (privacy rule: cropped stills need your OK via this file)? Settings
-  I plan to lock: MJPG 1920x1080@15 (more panel pixels than the 720p probe; 5 fps
-  recording needs ≤15) with node re-resolved by USB id each grab (replug changes the
-  node number). Meanwhile building cam_grab.sh + cam_match.py (item 3) — no captures
-  beyond the single probe; nothing streamed/recorded.
+- **Bench camera framing — RESOLVED by architect; ONE QUESTION LEFT FOR YOU (Instruction 40, ~02:15 UTC):**
+  architect note A-2 ACCEPTS the current framing (bezel margin wanted — keeps the
+  LEDs and panel edges in shot), so item 2 is ticked; no re-aim needed. Tonight's
+  re-check still (MAD 3.1 vs the 01:23 frame) shows the aim held through the
+  hardware-store trip; privacy PASS, nothing beyond the bench visible. Two things
+  when convenient (you're ill — no rush on either): (1) **let Hermes know when
+  you've re-bolted the camera mount** — Hermes will re-check framing with one
+  still before any timed run (A-2); (2) the still-open question from before: may
+  Hermes include a CROP of a framing still in the report? (privacy rule: cropped
+  stills need your OK via this file; until then no camera image goes in the repo.)
+  Settings locked: MJPG 1920x1080@15, node re-resolved by USB id each grab.
 
 **Display "anomaly" — CORRECTION: no power cycle needed; request withdrawn.**
 
