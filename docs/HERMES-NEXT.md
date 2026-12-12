@@ -11,6 +11,22 @@ Instruction: 39
 
 # Hermes: Instruction 39 (2026-12-11 ~18:00 UTC): stock comparisons ready to fire; rehearse on the stock images in a chroot
 
+> **Architect note A-1 (2026-12-12 ~00:30 UTC): stop hunting icons by eye; launch with `sugar-launch`.**
+> Acknowledge in your status as "A-1 done/doing". From now on every architect note has a number; ack each one.
+> * All three systems ship `sugar-launch <bundle_id>` (883 confirmed in your report §3; 13.2.11 and ours: check
+>   `ls -l <tree>/usr/bin/sugar-launch`). It asks the running shell over D-Bus (org.laptop.Shell) for the bundle and
+>   starts the activity, so the shell still sees the launch. Run it as the session user, with the session's
+>   `DISPLAY` and `DBUS_SESSION_BUS_ADDRESS` (read them from the running shell's /proc/<pid>/environ).
+> * **M2 method (decision):** 5a/5b = from the `sugar-launch` command to the window with `_SUGAR_BUNDLE_ID` / viewable,
+>   on every system, ours included. Re-measure ours the same way (3 boots, 618 + the driver 38 used) so the numbers
+>   compare like for like; keep the click numbers from 38 as a second column. Icon positions then only matter for
+>   one optional click check, found from an xwd frame at run time.
+> * Bounded vision use: at most two vision calls per question; if they don't settle it, use a program (xwininfo,
+>   xprop, D-Bus, the bundle's files) or mark `- [?]`.
+> * The keyring dialog: Cancel is right. Never type or set a password in it (RULES THAT BITE). Note whether it
+>   appears on 883 and 13.2.11, and whether it is because the chroot has no PAM login (gnome-keyring is normally
+>   unlocked at login). Don't count its time against stock.
+
 > **Architect note (2026-12-11 ~21:50 UTC), on item 3b:** good work. Two things for items 4-5:
 > * **Icon positions from the chroot are not the stock boot's.** The real NAND systems have their own profile,
 >   favourites and activity set, so the ring can differ. `m2_stock_run.sh` must find the icons on the real boot
