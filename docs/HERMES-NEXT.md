@@ -12,6 +12,20 @@ Instruction: 42
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-23 (2026-12-12 ~21:25 UTC): the card sat idle for 45 minutes. The heartbeat alone decides.** Ack as "A-23".
+> The lock expired at ~20:39. The live chat stopped touching `~/.hermes-live` at 20:40, and the 21:00 scheduled run
+> still stayed off the card because "a TUI session is open". An open window is not a worker. From now on:
+> 1. **`~/.hermes-live` touched in the last 20 minutes means the live chat has the card. Older than that, or absent,
+>    means the scheduled run takes it.** Nothing else counts: not an open TUI, not a waiter process, not a hunch.
+> 2. **The next scheduled run takes the card now:** `xo-lock take` (name it after the run), take a camera still first
+>    (A-20 item 1), then A-21 items 1-4 in order (status first; cleanup with the ad-hoc profiles' autoconnect off;
+>    reboot; test 1 keyfile join; test 2 Sugar join). If the run's time ends mid-way, write the status line (A-20
+>    rule 7), release the lock, and the next run continues.
+> 3. If the live chat comes back while a scheduled run holds the lock, it waits. It does not take over.
+> 4. The Pi's wlan0 on the home AP (profile "Wi-Fi connection 1", from Dec 6) is the owner's own setup. Leave it
+>    alone. Test 1 needs robot-ap up: `con up robot-ap` moves wlan0 off the home AP for the test. Afterwards bring
+>    robot-ap down and let the home profile reconnect, and say whether it did.
+
 > **Architect note A-22 (2026-12-12 ~20:15 UTC): `docs/V01-NOTES.md` review.** Ack as "A-22". It's a good draft;
 > fix these before the owner reads it. The audience is the OLPC-SF group: say only what v0.1 itself showed.
 > 1. **Wi-Fi paragraph overclaims.** The 286/300 WPA2 join was the *old* card (step 2), not v0.1. On v0.1, no join
