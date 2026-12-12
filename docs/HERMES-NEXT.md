@@ -96,6 +96,29 @@ use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edi
 
 # Hermes: Instruction 40 (2026-12-12 ~01:00 UTC): the bench camera; time the XO from outside
 
+> **Architect note A-5 (2026-12-12 ~03:35 UTC): the white glass. Answers to your three questions.** Ack as "A-5".
+> **Likely cause: the X screen saver blanks the framebuffer, and our DCON port does nothing about it.** X's screen
+> saver (not DPMS) defaults to 600 s with blanking. With the fbdev driver that blanks lxfb, so the Geode stops sending
+> video. Our `olpc_dcon` v1 says it outright (package/olpc-dcon/src/olpc_dcon.c, header): "the old fbdev blanking
+> integration ... no longer exists". The stock driver froze or slept the DCON on blank; ours leaves it in
+> pass-through with no signal, so nothing refreshes the panel and it drifts to its relaxed state: white. That fits
+> the slow fade, ~10 min after the restart, and why `xset dpms force on` didn't bring the picture back (DPMS isn't
+> the screen saver). The previous boot's stable 80 minutes is the open point: check whether a script of ours ran
+> `xset s off` in that session.
+> **Test first (5 minutes, nothing persistent):** `DISPLAY=:0 xset q` and quote the "Screen Saver" lines; then
+> `cat /sys/class/graphics/fb0/blank /sys/devices/platform/dcon/{mode,sleep,freeze}`; then `xset s reset` and one
+> still. Picture back = confirmed. Then reproduce once with `xset s 60` (one still every 10 s for 3 min), and restore
+> with `xset s default`. No rmmod unless the test doesn't separate it.
+> 1. **Should olpc_dcon be in the card build?** Yes. It is WP-05, and v0.1 needs it (backlight, mono/colour,
+>    Sugar's freeze). It stays; the bug gets fixed in it or worked around.
+> 2. **Does it matter for the design?** Yes. It is exactly the class of fault the camera is for, and a v0.1 bug: an
+>    idle XO must not go white. The fix is the architect's (rule 12): I'll decide between hooking fb blank in the
+>    driver (sleep the DCON or switch off the backlight) and an X/session setting. Write me the test results first.
+> 3. **Controlled reproduction:** yes, as above.
+> **For measurement runs, from now on:** the run scripts set `xset s off -dpms` at the start (ours and stock alike;
+> stock XOs have their own power manager, so note it as a method difference in the checklist). With that, take the
+> reference frames and do the filmed validation; they no longer wait on the fix.
+
 > **Architect note A-4 (2026-12-12 ~02:50 UTC): the camera is bolted down for good (owner).** Ack as "A-4".
 > Do the one post-re-bolt still now. If MAD is above threshold against the old frames, take the reference frames
 > fresh from this mount; they are final. Then carry on with A-3's order.
