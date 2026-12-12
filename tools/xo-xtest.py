@@ -152,7 +152,29 @@ def main():
             print("typed", repr(text))
     elif cmd == "key":
         sym = sys.argv[2]
-        key(d, sym, True); key(d, sym, False)
+        # Combo support: "ALT-F4", "CTRL-ALT-T" — modifiers held while the
+        # main key is pressed/released, released in reverse order.
+        MODMAP = {"ALT": "Alt_L", "CTRL": "Control_L", "SHIFT": "Shift_L",
+                  "META": "Super_L", "SUPER": "Super_L"}
+        if "-" in sym and sym.upper() not in ("PAGE-UP", "PAGE-DOWN"):
+            parts = sym.split("-")
+            mods = [MODMAP.get(m.upper(), m) for m in parts[:-1]]
+            main = parts[-1]
+            for m in mods:
+                if not key(d, m, True):
+                    sys.exit(2)
+            time.sleep(0.05)
+            ok = key(d, main, True)
+            time.sleep(0.05)
+            key(d, main, False)
+            for m in reversed(mods):
+                key(d, m, False)
+            if not ok:
+                sys.exit(2)
+        else:
+            if not key(d, sym, True):
+                sys.exit(2)
+            key(d, sym, False)
         x11.XFlush(d); x11.XSync(d, 0)
         print("pressed", sym)
     else:
