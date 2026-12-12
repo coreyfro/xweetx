@@ -21,7 +21,7 @@ state. M2a needs exactly this: no tools run on that boot at all.
 
 ## Findings so far
 
-### Camera identity + settings (item 1 — done pending owner framing confirm)
+### Camera identity + settings (item 1 — done; framing since accepted, A-2)
 
 - **H264 USB Camera**, USB `05a3:9422` (Sonix Technology / "ARC International
   Camera" per udevadm ID_MODEL), UVC 1.00. Enumerates as `/dev/video0` (+ video1/2
@@ -41,7 +41,7 @@ state. M2a needs exactly this: no tools run on that boot at all.
   `~/Build/Apps/artifacts/cam/` (probe-171837.png, probe-1080p.png) — frames stay
   out of the repo per privacy rules.
 
-### Framing (item 2 — still pending owner confirmation)
+### Framing (item 2 — ACCEPTED by architect, note A-2; ticked ~02:10 UTC)
 
 - Probe (720p, resting wizard on screen): XO dominates the frame; **privacy PASS**
   (nothing beyond the XO/bezel); lit panel does NOT fill edge-to-edge (bezel margin
@@ -51,6 +51,17 @@ state. M2a needs exactly this: no tools run on that boot at all.
   are the signal, not fine detail).
 - Asked owner (status file): accept current framing vs adjust so the panel fills the
   frame; + permission for a cropped still in this report once approved.
+- **Architect note A-2 (426aa2f): framing ACCEPTED — the bezel margin is what we
+  want (keeps LEDs + panel edges in shot). Item 2 ticked on that basis.** Crop-for-
+  report stays the owner's call; until they answer, no camera image goes in the repo.
+- **Post-mount-trip re-check (cron run, ~02:06 UTC):** one still
+  (`cam/20261212T020612Z-video0.png`, framing check — allowed capture) vs the 01:23
+  UTC frame: **MAD 3.1 → MATCH** (noise floor ~7.5) — the hardware-store trip did
+  NOT shift the aim. Vision check: privacy PASS, no glare, screen fully in view,
+  resting wizard on screen; top/bottom body edges crop at the frame edge (LED area
+  may sit at the very edge — flagged for the A-2 re-check with one still AFTER the
+  owner re-bolts the mount; if same-scene MAD then drifts above threshold, re-take
+  the reference frames).
 
 ### Tools (item 3 — committed with this report)
 
@@ -82,10 +93,24 @@ state. M2a needs exactly this: no tools run on that boot at all.
 
 ## Pending
 
-- [x] Owner: framing confirmation + crop approval — REQUESTED (status file);
-      awaiting reply. (Tools + settings done regardless.)
+- [x] Owner: framing — RESOLVED by architect (note A-2: accepted, bezel margin
+      wanted); item ticked. Crop-for-report approval still OPEN with the owner
+      (status file); no camera image goes in the repo until they answer.
 - [ ] Item 4: reference frames labeled (dark, boot splash, firmware/boot loader,
-      desktop, hang/error) — needs camera runs; refs live in cam/refs/ (not repo).
-- [ ] Item 5: warm-reboot verification at 5 fps vs software log (±1 s).
-- [ ] Item 6: M2-STOCK-CHECKLIST.md camera-first amendment.
+      desktop, hang/error) — refs live in cam/refs/ (not repo). **Gated (cron
+      decision, ~02:10 UTC): after the owner re-bolts the camera mount + the A-2
+      one-still re-check** — the mount is sub-optimal right now (camera left in
+      place, fastener not yet fitted), and labeling refs against an unsecured
+      mount risks re-taking them all after the re-bolt. Aim verified stable
+      tonight anyway (MAD 3.1, see Framing).
+- [ ] Item 5: warm-reboot verification at 5 fps vs software log (±1 s). Same gate
+      as item 4 (a filmed run with an unsecured camera can shift mid-run).
+- [ ] Item 6: ~~M2-STOCK-CHECKLIST.md camera-first amendment~~ DONE — commit
+      600a839 ("Camera-first flow" section + per-step pointers).
+- [ ] (A-2, queued after item 5): re-measure ours via sugar-launch (3 boots, 618
+      + the driver 38 used); film those boots too so camera validation gets three
+      samples.
+- [x] A-2 tool item: xo-sugar-chroot stop fix (TERM → 5 s → KILL leftovers →
+      report survivors) — commit f69919e, stub-harness tested (3 paths, rc=0);
+      deployed to the card /usr/sbin (sha256-verified) — see status.
 - [ ] Item 7: card as found; camera idle; final push; then Instruction 36.
