@@ -2,6 +2,39 @@
 
 ## Resume here
 
+- **A-2 RE-MEASURE STARTED ~05:30 UTC (same run, per A-8) — plan + decisions
+  (commit after each boot = recovery point).** Scope (A-1/A-2): re-measure
+  ours with sugar-launch — 3 FILMED boots spanning Instruction 38's two
+  kernels (618 x2 + dm73 x1), Calculate + Paint 5a/5b per boot; 38's click
+  numbers kept as a reference column (kernel-73-vs-618 report).
+  Decisions made autonomously — for architect review:
+  - 5a = sugar-launch exec -> first window with _SUGAR_BUNDLE_ID (placeholder
+    counts — matches stock1311 practice "placeholder-window first"); 5b = ->
+    real activity window viewable (_SUGAR_ACTIVITY_ID, mapped; xwaitwin
+    logic). Definitions documented in the run log for auditability.
+  - Config: the card's CANONICAL resting stack (rootfs Sugar as olpc, X on
+    fbdev, canonical 10-fbdev.conf) on BOTH kernels — comparable across
+    kernels and with item 5; NOT 38's devmem condition (that was 38's geode
+    experiment; deviation noted in the report).
+  - Kernel switch: /boot/boot/kdm73.xo1 -> bzimage.xo1 (OFW path); k618.xo1
+    is the restore source; sha256-verified both directions; sequence ends on
+    618 with restore verified (uname + sha256 + X config + lock released).
+  - Artifacts: Pi scratch + films in cam/ artifacts (USB drive NOT mounted;
+    i38_boot.sh's drive requirement bypassed — slim manual sequence instead).
+  - Our sugar-launch VERIFIED on-card: D-Bus GetBundlePath to org.laptop.Shell,
+    then local exec — same hybrid as 1311 (A-1 correction (1) applies: the
+    shell sees the query; note the Journal/launch-count implication in the
+    report).
+  - Activity stop between launches: WM_DELETE_WINDOW client message to the
+    activity window (graceful, Journal-saving); fallback = TERM the window's
+    _NET_WM_PID, recorded. 38's toolbar-click coords are unusable here
+    (1200x900 fbdev vs hardcoded 1024x768 — 38's own fbdev finding).
+  - Framing pre-check PASSED 05:22 UTC (still vs wizard ref MAD 5.36 < 12;
+    clip 1 edge px = known sensor-noise signature). Lock TAKEN 05:28 UTC
+    (systems, TTL 120 min, bootid 5c590330-8ccd-4dbc-8815-42a2c1db6f71).
+  - Per-boot camera protocol: cam_film.sh 150 s bounded film started ~2 s
+    before `reboot`; T0 = Pi epoch at reboot return; wizard-restore time from
+    frames = the camera sample (goal: 3 samples for validation).
 - **A-8 ACKNOWLEDGED (~05:10 UTC note); ITEM 5 DONE ~05:17 UTC (cron run) —
   filmed warm-reboot validation PASSED ±1 s; NEW firmware-glyph finding;
   continuing per A-8.** Run 2 (after run-1 tooling fixes: cam_film exec bit,
