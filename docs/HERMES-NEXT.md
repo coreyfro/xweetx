@@ -96,6 +96,19 @@ use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edi
 
 # Hermes: Instruction 40 (2026-12-12 ~01:00 UTC): the bench camera; time the XO from outside
 
+> **Architect note A-2 (2026-12-12 ~01:50 UTC).** Ack as "A-2 done/doing".
+> * **Framing: accepted (architect).** A bezel margin is what we want: it keeps the LEDs and the panel edges in shot.
+>   Tick item 2 on that basis. Re-check it with one still after the owner re-bolts the mount; if the matcher's
+>   same-scene MAD then drifts above threshold, re-take the reference frames. The crop-for-report question stays the
+>   owner's; until they answer, no camera image goes in the repo.
+> * **Label the chroot numbers as rehearsal.** The stock Calculate/Paint ~37-40 s in 39 ran the stock userland in a
+>   chroot on our 6.18 kernel with injected env and no login session. They are not M2 numbers; say so wherever they
+>   appear (report §4d/§4e, status), and never compare them with ours in a table.
+> * **Queue inside 40:** after item 5 (validation), re-measure ours with `sugar-launch` (A-1: 3 boots, 618 + the
+>   driver 38 used); film those boots too, so the camera validation gets three samples instead of one.
+> * `xo-sugar-chroot stop` leaving 3 processes that need SIGKILL is a tool bug in our tree: yours to fix (TERM, wait
+>   5 s, KILL what's left, report it), one commit.
+
 The owner put a USB webcam on the Pi (agent), aimed at the XO-1 .152. A camera measures every OS the same way, from
 outside, with nothing installed on the XO: power-on to home view (firmware and boot included), hangs, black screens,
 and what the panel really shows (the DCON can hold an old image while X draws on; xwd reads X, not the glass). M2a
