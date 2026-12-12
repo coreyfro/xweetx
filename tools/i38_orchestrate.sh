@@ -65,9 +65,13 @@ sleep 750   # stay off the card through the idle window AND captures; later poll
             # land in the launch/bench phase (passive tail only, never X traffic)
 DONE=0
 for i in $(seq 1 100); do
-  if ssh $SSHO $CARD "grep -q FATAL /root/i38_boot-$L.nohup.log 2>/dev/null" 2>/dev/null; then
-    log "FAIL: card script reported FATAL — nohup log follows:"
-    ssh $SSHO $CARD "cat /root/i38_boot-$L.nohup.log" 2>&1 | tee -a "$LOG"
+  # FATAL lives in the DRIVE log (the card script exec-redirects there after mount);
+  # the nohup log only carries pre-exec output. Check both + the FAILED marker
+  # (RB1 lesson: a hard failure without DONE would otherwise burn the whole
+  # 50-min poll budget before the artifacts even get pulled).
+  if ssh $SSHO $CARD "grep -q FATAL /root/i38_boot-$L.nohup.log /mnt/xosugar-drive/i38/$L/log 2>/dev/null || test -f /mnt/xosugar-drive/i38/$L/FAILED" 2>/dev/null; then
+    log "FAIL: card script reported FATAL — logs follow:"
+    ssh $SSHO $CARD "echo '-- nohup log:'; cat /root/i38_boot-$L.nohup.log 2>/dev/null; echo '-- drive log (tail 30):'; tail -30 /mnt/xosugar-drive/i38/$L/log 2>/dev/null" 2>&1 | tee -a "$LOG"
     break
   fi
   if ssh $SSHO $CARD "test -f /mnt/xosugar-drive/i38/$L/DONE" 2>/dev/null; then DONE=1; break; fi
