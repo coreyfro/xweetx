@@ -641,3 +641,9 @@ Instruction 33 (6.18 vs 7.3 boot A/B) should run **under geode** now that geode 
 - **RESTORE (in progress)**: 10-fbdev.conf moved back, lock released, trial not armed,
   active=618; verification cycle `a9-restore` launched 08:05 UTC (standard harness, no PRE ->
   lands on std 618 + fbdev; doubles as a 4th reproducibility datapoint, same config as dry boot1).
+- **A-10 ACKNOWLEDGED (architect 2026-12-12 ~07:50 UTC): name the launcher's own cost.** "RB2 looks right."
+  After the 3 boots (done): measure sugar-launch's own overhead on our tree — exec -> `create()` call,
+  timestamped copy under /tmp (not the installed one), 3 runs; report as a separate column so readers see
+  launch time with and without the launcher. Stock-chroot (Python 2) leg deferred to the M2 rehearsal
+  re-check as instructed. M2 comparison stays launcher-to-window everywhere. A-10 measurement runs after
+  the restore verification, on the restored stack (Python start + imports + D-Bus are driver-independent).
