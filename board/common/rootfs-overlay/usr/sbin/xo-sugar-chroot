@@ -81,9 +81,38 @@ all_pids() {   # processes in any tree (they share the X server: one Sugar at a 
   done
   return 0
 }
+pidnames() {   # pidnames PIDS: "pid(cmd…)" summary for stop reporting (busybox-safe)
+  for p in $1; do
+    printf '%s(%s) ' "$p" "$(tr '\0' ' ' < /proc/$p/cmdline 2>/dev/null | cut -c1-40)"
+  done
+}
 do_stop() {
   pids=$(chroot_pids)
-  [ -n "$pids" ] && { kill $pids 2>/dev/null || true; sleep 3; pids=$(chroot_pids); [ -n "$pids" ] && kill -9 $pids 2>/dev/null; }
+  if [ -n "$pids" ]; then
+    say "TERM to $(echo $pids | wc -w) process(es): $(pidnames "$pids")"
+    kill $pids 2>/dev/null || true
+    # A-2 (2026-12-12): a 3 s wait let Sugar/metacity/dbus-launch outlive TERM
+    # (Instr 39 §4f: su/dbus-launch/metacity survived and needed a manual SIGKILL,
+    # silently). Now: wait up to 5 s, KILL whatever is left, and REPORT both rounds.
+    i=0
+    while [ $i -lt 5 ]; do
+      pids=$(chroot_pids)
+      if [ -z "$pids" ]; then break; fi
+      sleep 1
+      i=$((i+1))
+    done
+    if [ -n "$pids" ]; then
+      say "$(echo $pids | wc -w) survived TERM after 5 s — KILL: $(pidnames "$pids")"
+      kill -9 $pids 2>/dev/null || true
+      sleep 1
+      left=$(chroot_pids)
+      if [ -n "$left" ]; then
+        say "WARNING: still alive after KILL (bug — report): $(pidnames "$left")"
+      fi
+    else
+      say "all exited on TERM"
+    fi
+  fi
   command -v xo-lock >/dev/null 2>&1 && xo-lock release apps >/dev/null 2>&1
   return 0
 }
