@@ -580,3 +580,32 @@ Architect note **e7b25d4** executed. Full write-up: `reports/lean-control-geode-
 ### Next (revised)
 
 Instruction 33 (6.18 vs 7.3 boot A/B) should run **under geode** now that geode draws activities. Remember: 618 has no /dev/mem, so put `10-fbdev.conf` back before any reboot landing on 618.
+## 2026-12-11 22:50 PST — A-9 Route B: tools fixed + deployed, boot 1 IN FLIGHT
+
+- **A-9 acknowledged** (note 5c2f1f6): re-measure unblocked; sugar-launch 5a/5b sequence
+  being executed this run. Full context: `docs/HERMES-NEXT.md` A-9 section.
+- **Draft-test mandate honored — two real bugs caught pre-deploy** (local tests on the Pi):
+  1. `sl_measure.py` draft called `XIsViewable` — **not an Xlib symbol**. Replaced with
+     `XGetWindowAttributes` → `map_state == 2` (the field i38_measure.py proved in 38).
+  2. Draft launched activities via `su olpc` NATIVE — cannot reach chroot bundles.
+     Replaced with the proven m2-sl.sh v4 pattern: `chroot tree` + setuid olpc +
+     injected SUGAR_*/DISPLAY/DBUS + `execve /usr/bin/sugar-launch` INSIDE the tree.
+  Also fixed: XInternAtom missing display arg; bundle_version now scans
+  `usr/share/sugar/activities` (modern tree layout; verified Calculate=47, Oficina=72
+  on the card's python 2.7 against the mounted tree).
+- **Deployed + SHA-verified** to the card: `sl_measure.py`, `sl_stop.py`, `i38_boot.sh`
+  (old icon-click version backed up as `/root/i38_boot.iconclick.bak`). Card-side
+  busybox `sh -n` + py2.7 `py_compile` pass. `xo-xtest.py` hash-matches repo.
+- **Orchestrator**: optional `FILM_DIR` hook films from T0 (bounded 280 s ≤ 300 s cap,
+  anchored 0.34 s before T0); exec bit lost in a rewrite once — restored (eede1da).
+- **Camera framing pre-check passed** (`cam/a9_framing_boot1.jpg`, full screen in frame,
+  no glare/obstruction). Drive unmounted for inspection, remounted by the boot flow.
+- **Boot 1 (`a9-boot1`) launched 06:37 UTC**: lock taken; **reboot-cmd→SSH 51.0 s**;
+  kernel 6.18.66-olpcmodern (standard BEETX, no trial); **fbdev X up, EE=0** (the
+  documented pre-618-reboot requirement was already satisfied — 10-fbdev.conf in place);
+  **start→home 29.0 s** (lean-fbdev baseline range 25–30 s holds); home-confirm shot
+  saved; 600 s idle running. Film: `cam/a9-boot1/film-a9-boot1.avi` (covers reboot →
+  home → idle; the 300 s bounded cap cannot reach the launch phase — logs cover it).
+- **Note**: 6.18 has no /dev/mem (known, per the 2026-12-11 session note) — not a
+  regression; dm73 runs had it only because they booted the kdm73 trial kernel.
+- Polling continues in-run; results + film copy to the card follow when DONE lands.
