@@ -629,4 +629,15 @@ Instruction 33 (6.18 vs 7.3 boot A/B) should run **under geode** now that geode 
   V_BIOS/1NT10 — X + input fine); **start->home 33.0 s**; chroot probe connected but ListNames
   -> NoReply (root-peer quirk; WARN as designed — launches confirm registration);
   **Calculate 5a=16.94/5b=22.89, Oficina 5a=17.47/5b=23.02**, both stop rc=0/GONE 0.0 s;
-  bench rc=0; DONE 07:36:44. reboot-cmd->SSH 54.3 s. Film: Pi `cam/a9-rb2/`, card copy next.
+  bench rc=0; DONE 07:36:44. reboot-cmd->SSH 54.3 s. Film: Pi `cam/a9-rb2/`, card `/root/a9-films/rb2-geode-devmem.avi`.
+- **RB3 (COUNTED 3/3: geode + kdevmem, 07:42-07:59 UTC)**: try devmem ARMED (lock free);
+  kernel kdevmem, /dev/mem present; **start->home 29.0 s**; probe WARN again (ListNames
+  NoReply — root-peer quirk; launches confirm); **Calculate 5a=16.83/5b=22.84,
+  Oficina 5a=17.59/5b=23.16**, both stop rc=0/GONE 0.0 s; bench rc=0; DONE 07:58:35.
+  Film: Pi `cam/a9-rb3/`, card `/root/a9-films/rb3-geode-devmem.avi` (SHA-verified).
+- **Camera reboot-to-home (film frame analysis, 3 s sampling)**: boot1 (fbdev+618) home at
+  t≈102 s; RB2 (geode+devmem) t≈109 s; RB3 t≈112 s; RB1 console-only from t=40 s (X crashed,
+  never reached home). Software chains predict 96-104 s — camera and software agree within ~5 s.
+- **RESTORE (in progress)**: 10-fbdev.conf moved back, lock released, trial not armed,
+  active=618; verification cycle `a9-restore` launched 08:05 UTC (standard harness, no PRE ->
+  lands on std 618 + fbdev; doubles as a 4th reproducibility datapoint, same config as dry boot1).
