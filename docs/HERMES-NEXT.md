@@ -22,9 +22,11 @@ Instruction: 42
 >    reboot; test 1 keyfile join; test 2 Sugar join). If the run's time ends mid-way, write the status line (A-20
 >    rule 7), release the lock, and the next run continues.
 > 3. If the live chat comes back while a scheduled run holds the lock, it waits. It does not take over.
-> 4. The Pi's wlan0 on the home AP (profile "Wi-Fi connection 1", from Dec 6) is the owner's own setup. Leave it
->    alone. Test 1 needs robot-ap up: `con up robot-ap` moves wlan0 off the home AP for the test. Afterwards bring
->    robot-ap down and let the home profile reconnect, and say whether it did.
+> 4. **The owner (21:30 UTC): "We don't need the wifi if the wire is connected. We should drop that."** The Pi's
+>    wlan0 comes off the home AP for good; eth0 is the Pi's only uplink, and wlan0 is for robot-ap alone. First check
+>    `ip route get 1.1.1.1` and `ip route get 192.168.3.152` both leave by eth0. Then set
+>    `connection.autoconnect no` on "Wi-Fi connection 1", `con down` it, and re-check GitHub over eth0. Keep the
+>    profile; don't delete it (it's the owner's). Put one line in status: wlan0 state, and the routes before and after.
 
 > **Architect note A-22 (2026-12-12 ~20:15 UTC): `docs/V01-NOTES.md` review.** Ack as "A-22". It's a good draft;
 > fix these before the owner reads it. The audience is the OLPC-SF group: say only what v0.1 itself showed.
