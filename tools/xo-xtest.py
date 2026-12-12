@@ -7,6 +7,8 @@
 #        xo-xtest.py move X Y
 #        xo-xtest.py click [button]        (button default 1)
 #        xo-xtest.py type TEXT             (lowercase letters; A-Z via shift)
+#        xo-xtest.py type -                (text from stdin; for secrets — never
+#                                           echoed, never in argv)
 #        xo-xtest.py key KEYSYM            (e.g. Return, space, Tab)
 #        xo-xtest.py drag X1 Y1 X2 Y2 [steps]  (press-move-release; Paint lines, block snaps)
 import ctypes, sys, time
@@ -125,7 +127,14 @@ def main():
         x11.XSync(d, 0)
         print("dragged", (x1, y1), "->", (x2, y2))
     elif cmd == "type":
-        text = sys.argv[2]
+        # "type -" reads the text from stdin instead of argv: for secrets
+        # (e.g. the WP-HW2 throwaway passphrase) that must never appear in
+        # ps/argv/transcripts. Stdin mode never echoes the text either.
+        from_stdin = len(sys.argv) > 2 and sys.argv[2] == "-"
+        if from_stdin:
+            text = sys.stdin.read().rstrip("\n")
+        else:
+            text = sys.argv[2]
         for ch in text:
             if ch == " ":
                 key(d, "space", True); key(d, "space", False)
@@ -137,7 +146,10 @@ def main():
                 key(d, ch, True); key(d, ch, False)
             x11.XFlush(d); time.sleep(0.05)
         x11.XSync(d, 0)
-        print("typed", repr(text))
+        if from_stdin:
+            print("typed %d chars from stdin" % len(text))
+        else:
+            print("typed", repr(text))
     elif cmd == "key":
         sym = sys.argv[2]
         key(d, sym, True); key(d, sym, False)
