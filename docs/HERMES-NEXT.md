@@ -1,4 +1,4 @@
-Instruction: 39
+Instruction: 41
 
 # QUEUE ORDER (architect, 2026-12-12 ~10:15 UTC). TWO LANES from now on; the measurement work is done after RB4.
 #   BUILD LANE (smarty, runs in the background): 41 (below), the v0.1 image. This is the critical path.
@@ -41,90 +41,6 @@ started at boot, one Sugar session, geode by default. Decisions (architect, rule
 - [ ] smoke test: the six activities open and close, a Journal round trip (write in Write, close, reopen from the
   Journal), and one i38-style launch measurement for the record [card lane, 60 min]
 - [ ] report `reports/v01-image-2026-12-12.md`; pushed
-
-# Hermes: Instruction 39 (2026-12-11 ~18:00 UTC): stock comparisons ready to fire; rehearse on the stock images in a chroot
-
-> **Architect note A-1 (2026-12-12 ~00:30 UTC): stop hunting icons by eye; launch with `sugar-launch`.**
-> Acknowledge in your status as "A-1 done/doing". From now on every architect note has a number; ack each one.
-> * All three systems ship `sugar-launch <bundle_id>` (883 confirmed in your report §3; 13.2.11 and ours: check
->   `ls -l <tree>/usr/bin/sugar-launch`). It asks the running shell over D-Bus (org.laptop.Shell) for the bundle and
->   starts the activity, so the shell still sees the launch. Run it as the session user, with the session's
->   `DISPLAY` and `DBUS_SESSION_BUS_ADDRESS` (read them from the running shell's /proc/<pid>/environ).
-> * **M2 method (decision):** 5a/5b = from the `sugar-launch` command to the window with `_SUGAR_BUNDLE_ID` / viewable,
->   on every system, ours included. Re-measure ours the same way (3 boots, 618 + the driver 38 used) so the numbers
->   compare like for like; keep the click numbers from 38 as a second column. Icon positions then only matter for
->   one optional click check, found from an xwd frame at run time.
-> * Bounded vision use: at most two vision calls per question; if they don't settle it, use a program (xwininfo,
->   xprop, D-Bus, the bundle's files) or mark `- [?]`.
-> * The keyring dialog: Cancel is right. Never type or set a password in it (RULES THAT BITE). Note whether it
->   appears on 883 and 13.2.11, and whether it is because the chroot has no PAM login (gnome-keyring is normally
->   unlocked at login). Don't count its time against stock.
-
-> **Architect note (2026-12-11 ~21:50 UTC), on item 3b:** good work. Two things for items 4-5:
-> * **Icon positions from the chroot are not the stock boot's.** The real NAND systems have their own profile,
->   favourites and activity set, so the ring can differ. `m2_stock_run.sh` must find the icons on the real boot
->   (one xwd frame first, then the positions written into the run's log) or take them as arguments; never
->   hard-code the chroot's. Same for the stock Stop flow: the Journal name-entry step must be handled in the script.
-> * **Keyring prompts:** say in the report whether they come from the chroot (no session keyring daemon) or would
->   appear on a real stock boot too. Don't count them against stock either way.
-
-> **Architect note (2026-12-11 ~19:30 UTC): the "DCON anomaly" is not a hardware fault; withdraw the power-cycle request.**
-> * **1200x900 is the XO-1 panel's native mode,** not a bogus EDID. Your own verified Stop buttons (1120,30 and
->   1155,30) only exist on a 1200-wide screen, and our memory sums for 38 used 1200x900x4. Check the "1024x768 this
->   morning" claim against this morning's Xorg logs before repeating it; I expect it is wrong.
-> * **"Click to change color" + Back/Done is Sugar's first-run intro** (name and colour), shown when the Sugar profile
->   is missing or unreadable (`~/.sugar/default/config` or the nick/colour gsettings), not a display fallback. Find out
->   what the ~16:45 fbdev/S40xorg window did to the session user's HOME or profile (a different user, HOME unset, a
->   tmpfs HOME, a deleted or root-owned profile). Fix it on the card, a file on the card is fine; nothing on internal storage.
-> * **"Cannot unfreeze the DCON"** is expected: upstream removed the OLPC DCON driver in 6.13, so Sugar's DCON call fails
->   on every boot of ours. Note it in the report as harmless, and say whether it also appears in this morning's logs.
-> * Write the root cause up in your status file (replace the "For the owner" power-cycle request) and fold the check
->   into 39's single-stack procedure: before any on-screen run, the home view must show the frame, not the intro.
-> * Item 2: root-extract on the Pi with sudo into your own scratch directory is fine (it is the Pi's agent account).
->   Don't change anything else on the Pi system-wide.
-
-The owner wants the comparison with the original OLPC OS ready to run the moment they can do the physical step, and
-suggested rehearsing our tools against the stock images in a chroot first. Two comparisons (docs/BASELINE.md):
-**M2a** = our build vs .152's own stock OS (OLPC OS 11.3.0 build 883, Sugar 0.94.1, on its internal NAND; runs when
-the owner pulls the card) and **M2b** = our modern Sugar vs **OLPC OS 13.2.11** (Sugar 0.112, GTK3), the last
-release for the XO-1, on the stock control xo1-132 (192.168.3.65 per the owner; confirm read-only once reachable).
-Same measurements as 38: power-on to home view, 10 idle minutes, meminfo/RSS/swap, Calculate and Paint 5a/5b
-(poll 1.0), the bench where it runs.
-
-**Hard rule for every stock XO: nothing is written to its internal storage.** Run tools by piping them over SSH
-(`ssh xo python - < tool.py`), bring results back on stdout (screenshots too: `xwd ... | ssh` the other way), and
-use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edits.
-
-**Do:**
-1. **Get the images.** Find the official XO-1 images of 11.3.0 build 883 and 13.2.11 on download.laptop.org, fetch
-   them to the Pi (or smarty), and verify them against the server's checksum files. Record the URLs and sums.
-2. **Unpack the root filesystems** in user space (the XO-1's NAND images are JFFS2; a userspace extractor such as
-   `jefferson` in a venv is fine; no sudo on smarty). Tar each tree to .152's USB drive (`stock113`, `stock1311`).
-3. **Rehearse in a chroot on .152** (fbdev, 6.18, one Sugar stack, card otherwise as 38 left it): bind /proc,
-   /sys, /dev and /tmp/.X11-unix, and run our tools with the stock tree's own Python 2 and libX11: `xwdump.py`,
-   `i38_measure.py`, `i38_waitgone.py` and the capture commands. That proves they work on stock userland. Then try
-   to start each stock Sugar session against our X (:0). If it reaches the home view: screenshot it, and record the
-   stock bundle ids for Calculate and Paint, their icon positions in the ring, and the Stop button positions. If a
-   stock Sugar won't start after two attempts (rule 7), record why and move on; the tool check still counts.
-   Numbers from these chroots are "stock userland on our kernel", never the stock baseline: label them so.
-4. **Write `tools/m2_stock_run.sh`**: the Pi-side run for a stock XO over SSH, reusing the i38 scripts with the
-   stock parameters from item 3, read-only per the hard rule. Dry-run every part of it against the chroot.
-5. **Write `docs/M2-STOCK-CHECKLIST.md` for the owner**, one page, plain steps:
-   - M2b on .65: what to do on the XO (enable SSH on stock 13.2.11; add the Pi's key with `ssh-copy-id`, run by
-     the owner), how to tell Hermes the IP, how long the run takes, what Hermes does, how to put it back.
-   - M2a on .152: pull the BEETX card, power on into stock 11.3, the same SSH steps, the run, reseat the card.
-   - Say plainly that turning on SSH on a stock XO writes its host keys to internal storage once: the owner's
-     decision and hands, not an agent's.
-
-**Done when** (copy into Resume here as the checklist; budgets in brackets):
-- [ ] both images fetched and checksum-verified, URLs and sums in the report [45 min]
-- [ ] both root trees unpacked and on the USB drive [60 min]
-- [ ] our tools run with each stock tree's Python and libX11 in a chroot on .152 (quote the output) [45 min]
-- [ ] each stock Sugar started in the chroot to its home view, or two attempts written up; stock bundle ids, icon and
-  Stop positions recorded [90 min]
-- [ ] `tools/m2_stock_run.sh` committed and dry-run against the chroot [60 min]
-- [ ] `docs/M2-STOCK-CHECKLIST.md` committed [20 min]
-- [ ] report `reports/m2-stock-rehearsal-2026-12-11.md`; card left as 38 left it; pushed; then 36
 
 # Hermes: Instruction 40 (2026-12-12 ~01:00 UTC): the bench camera; time the XO from outside
 
