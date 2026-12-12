@@ -40,8 +40,14 @@
   - [x] Update docs/M2-STOCK-CHECKLIST.md: camera first for M2a/M2b, SSH fallback
         — DONE 600a839 ("Camera-first flow" section + per-step pointers; marked
         honestly: camera-timing validation pending, framing re-check pending).
-  - [ ] Report reports/bench-camera-2026-12-12.md; card as found; camera idle; push;
-        then 36.
+  - [x] Report reports/bench-camera-2026-12-12.md; card as found; camera idle; push;
+        then 36. — DONE (cron run ~02:30-02:50 UTC): report current incl. Pending
+        section (gates recorded); card-as-found VERIFIED 02:34 UTC (xo-lock free,
+        0 chroot procs, bootid 7d34a2d6 unchanged since the 02:12 deploy check,
+        trees classic/modern/stock113/stock1311 intact); camera idle (no
+        ffmpeg/cam_grab/v4l2 processes; last camera USB event 01:14 UTC = owner's
+        pre-framing-check replug, nothing since — no sign of the re-bolt yet, so
+        items 4/5 gate stands); pushed. Then 36 -> see the cron-run bullet below.
   Privacy rules (RULES THAT BITE): capture ONLY during runs/framing checks; no
   always-on recording/streaming/HTTP/audio; frames -> ~/Build/Apps/artifacts/cam/
   or the USB drive, NEVER the repo; cropped stills in reports only AFTER owner
@@ -55,6 +61,44 @@
   H264 USB Camera 05a3:9422. /dev/video19-35 = Pi5 internal video cores (pispbe +
   rpi-hevc-dec), not cameras. v4l2-ctl + ffmpeg were already installed (no apt).
   Framing question filed under "For the owner".
+- **Cron run ~02:30-02:50 UTC (scheduler c38d63fa6241):** git pull = already up to
+  date (HEAD 2f1808f); NO HERMES-NEXT/START changes since the last check — 426aa2f
+  (A-2) is still the latest architect note and stays acknowledged above; nothing
+  new to ack. check-mailbox: nothing newer than 40 waiting. Instruction 40 item 7
+  closed (evidence above) -> per QUEUE ORDER, on to 36:
+  - **Instruction 36 step 0 CHECKED (read-only) -> STOP condition met.** The queue
+    note's warning is confirmed: `ip route get 1.1.1.1` -> via 192.168.3.1
+    **dev wlan0** src 192.168.3.147; the route to .152 also goes dev wlan0;
+    `nmcli dev`: wlan0 connected:"Wi-Fi connection 1", **eth0 unavailable** (no
+    link); `sudo -n true` OK. Per 36 step 0 (uplink — or SSH to smarty/.152 — via
+    wlan0): STOP. A throwaway hotspot on wlan0 would cut the Pi's only uplink and
+    this agent's own SSH mid-run. One line filed under "For the owner"; the
+    instruction says skip to Instruction 33.
+  - **Instruction 33 is already DONE** (its substance ran as 37+38 under geode per
+    37's amendment — verified against the report this run, not just the status):
+    reports/kernel-73-vs-618-geode-2026-12-11.md carries "## 18 MB / 7 s
+    investigation (33 item 3)" with both RESOLVED (7 s before SSH = asix PHY
+    link-up +6.9 s on 7.3, 6/6 boots ±0.03 s; 18 MB = double-stack artifact, does
+    not reproduce single-stack — dm73 idles ~3.6 MB LOWER) plus a filled "##
+    Verdict". The mailbox queue is therefore EXHAUSTED: 39 done, 40 gated on the
+    owner's re-bolt (items 4/5 + the A-2 sugar-launch re-measure), 36 stopped at
+    step 0, 33 done.
+  - **Standing backlog triage (§5 step 2c)** — first item not done and not blocked:
+    1. Journal round-trip, six reference activities: 5/6 verified end-to-end
+       (reports/activities-wave1-attempt22-2026-12-10.md table); **Memorize's
+       Stop -> Journal-resume -> pair-survived cycle was left incomplete**
+       (reports/activities-attempt23-2026-12-10.md notes: XTEST frame-menu
+       navigation fiddly; "a full flip-a-pair->resume->survived check can
+       follow"). -> NEXT ACTION; needs no owner and changes no image. Card holds
+       the attempt-23 tree (zlib fix verified 6/6 launch). Known constraints from
+       attempt23: card /tmp is a 112 MB tmpfs (frame captures must target the USB
+       drive), stop-button positions vary per activity (~1120 vs ~1155,30).
+    2. Calculate launch-cost breakdown (`python3 -X importtime` on the XO): NOT
+       done — reports/apps-import-cost-2026-12-08.md is the apps-lane desk
+       analysis of gi._gi/asyncio, not the on-XO Calculate breakdown. Next after
+       item 1.
+    3/4: untouched. Next cron run: start backlog item 1's Memorize cycle per §5
+    step 1 (copy its done-when into Resume here as a checklist first).
 - **Architect note A-2 (426aa2f) ACKNOWLEDGED — "A-2 doing" (cron run ~02:00-02:15 UTC):**
   1. *Framing accepted* → DONE: item 2 ticked above on that basis; re-check with
      one still after the owner re-bolts (gate recorded on items 4/5); crop-for-report
@@ -156,6 +200,12 @@
   Hermes include a CROP of a framing still in the report? (privacy rule: cropped
   stills need your OK via this file; until then no camera image goes in the repo.)
   Settings locked: MJPG 1920x1080@15, node re-resolved by USB id each grab.
+- **Instruction 36 (Wi-Fi) needs ONE thing from you when convenient (you're ill —
+  no rush):** the Pi's only uplink is Wi-Fi (wlan0) right now and eth0 shows no
+  link, so 36's step 0 safety rule stops it — a throwaway hotspot on wlan0 would
+  cut the Pi's internet and Hermes' own SSH to smarty/.152 mid-run. Plug an
+  Ethernet cable into the Pi (any LAN port) and say so here; 36 then runs
+  unattended from its step 0. (The architect's queue note anticipated this.)
 
 **Display "anomaly" — CORRECTION: no power cycle needed; request withdrawn.**
 
