@@ -183,19 +183,19 @@ DBUS=""
 echo "== sugar-session pid=$SPID"
 echo "== session bus: $(printf '%s' "$DBUS" | cut -c1-40)"
 if [ -z "$DBUS" ]; then echo "== FATAL: no session bus; cannot probe or launch"; touch "$D/FAILED"; exit 1; fi
-# one-time shell-registration probe (A-9): try root, then olpc; record; continue on miss.
-PROBE=""
-for RUNAS in root olpc; do
-  if [ "$RUNAS" = root ]; then
-    PROBE=$(dbus-send --address="$DBUS" --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.ListNames 2>&1)
-  else
-    PROBE=$(su olpc -s /bin/sh -c "DBUS_SESSION_BUS_ADDRESS='$DBUS' dbus-send --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.ListNames" 2>&1)
-  fi
-  printf '%s\n' "$PROBE" > "$D/shell-probe-$RUNAS.txt" 2>&1
-  if printf '%s' "$PROBE" | grep -q "org.laptop.Shell"; then echo "== SHELL REGISTERED (probe as $RUNAS)"; break; fi
-  echo "== probe as $RUNAS did not show org.laptop.Shell"
-done
-printf '%s' "$PROBE" | grep -q "org.laptop.Shell" || echo "== WARN: org.laptop.Shell NOT seen; first sugar-launch will confirm"
+# one-time shell-registration probe (A-9): the session bus socket lives in the
+# CHROOT's /tmp namespace -- boot 1 lesson: native dbus-send cannot see the path
+# ("No such file or directory"), so probe INSIDE the tree. Root suffices: the
+# socket is 0777 and ListNames shows every registered name regardless of owner.
+# Record; a miss is a WARN -- the first sugar-launch confirms registration anyway.
+PROBE=$(chroot "$TREE" /usr/bin/dbus-send --address="$DBUS" --print-reply \
+  --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.ListNames 2>&1)
+printf '%s\n' "$PROBE" > "$D/shell-probe-chroot.txt" 2>&1
+if printf '%s' "$PROBE" | grep -q "org.laptop.Shell"; then
+  echo "== SHELL REGISTERED (chroot ListNames probe)"
+else
+  echo "== WARN: org.laptop.Shell NOT seen in chroot probe; first sugar-launch will confirm"
+fi
 # SUGAR_VERSION to inject (m2-sl.sh lesson: Paint telemetry KeyErrors without SUGAR_*).
 SV=""
 for f in "$TREE"/usr/lib/python3*/site-packages/sugar/__init__.py "$TREE"/usr/lib/python2*/site-packages/sugar/__init__.py; do
