@@ -323,8 +323,57 @@ GTK theme-parse warnings (gtk-widgets.css pseudo-classes), no errors.
    (600,425) → Done → wizard completed (t8 = blank transition, same signature
    as 883's post-Done frame-rebuild).
 
-Artifacts: /tmp/m2-stock1311-t{1..8}.xwd (card) + .png (Pi). Home-view capture
-and ring/bundle/stop data: next (t9+).
+Artifacts: /tmp/m2-stock1311-t{1..8}.xwd (card) + .png (Pi).
+
+**Home view (t9+, ~22:10 UTC):** frame = top bar y0-55 (search pill ~(135,28),
+view-switch ~(1063,28), hamburger ~(1120,28)), light field, radial ring of
+**15 icons** around the green figure (~(600,465)) + notebook (~(600,525)).
+Bottom taskbar appears with an activity open (friend icon ~(25,875) + "xo39").
+
+Ring inventory (pixel-level scans, normal contrast — two passes agreed):
+StopWatch (325,343) · face/Speak? (307,427) · cat/Record? (308,511) ·
+ImageViewer (335,595) · S-curve/? (377,670) · **PAINT (445,722) —
+CLICK-VERIFIED: bun=org.laptop.Oficina, window "Paint Activity", proc
+`python2 /usr/bin/sugar-activity OficinaActivity.OficinaActivity` (pid 3948)** ·
+piano/MusicKeyboard (521,760) · Moon (605,770) · **MEMORIZE (686,760) —
+CLICK-VERIFIED: bun=org.laptop.Memorize (pid 3676)** · waveform/Measure? (770,722) ·
+Maze/Labyrinth (835,670) · blocks/TurtleBlocks? (880,597) · Help "?" (910,515) ·
+book+globe/Read? (900,423) · hand+waves/Clock? (882,342). (? = glyph not
+matched to an activity with confidence.)
+
+**Calculate: NOT on the default ring.** Installed in the tree
+(Calculate.activity present) but the chroot profile's favorites.store is
+EMPTY — my favorites/keyfile copies went to the card's real /home/olpc (which
+only the resting old stack reads), so this ring is 13.2.11's DEFAULT set,
+which differs from 883's. Frame search ("Search in Home" pill): typing
+"Calculate" + Return (keycode 36 via keysym 0xFF0D) produced NO results
+dropdown and no launch (two captures, 10 s apart, stable). Bundle id read
+from the tree instead (read-only): `Calculate.activity/activity/activity.info`
+→ **`bundle_id = org.laptop.Calculate`** (matches campaign expectation;
+launch on this tree NOT verified — no ring icon, no search result).
+Conclusion:
+**positions/ring content are boot-and-profile specific — runner must discover
+at runtime (architect note a90175f); never hardcode.** To exercise Calculate
+on a real stock boot: add it to favorites first, or locate its icon on the
+actual boot's ring.
+
+**Stop flow: immediate close, no dialog — verified twice** (Memorize and
+Paint, both via (1120,28), activity procs gone ≤6 s). Same as 883; DIFFERENT
+from the modern tree's Journal-name-entry stop. TRAP: (1120,28) in the HOME
+view is the hamburger menu — stop coords are only valid with an activity
+window open (runner must check window presence first).
+
+**Keyring dialog** ("Choose password for new keyring" / 'Default'; Password +
+Confirm fields; Cancel (777,277) / Continue (872,277)): appears over the home
+view shortly after first paint; **blocks the frame search UI while open**;
+Cancel closes it (t14 blank-transition signature); no reappearance observed
+in ~2 min afterwards. Same behavior family as stock113 → chroot-caused (no
+session keyring daemon in chroot). Per architect note: whether a real stock
+boot shows it is UNKNOWN — not counted against stock either way.
+
+Launch timing: Memorize and Paint both up ≤15 s from ring click (vs 883's
+~13 s) — same order, slower generation. Artifacts: t9-t18 on card /tmp +
+Pi /tmp (PNG).
 Numbers from this section are ALWAYS labeled "stock userland on our kernel" — never
 "stock baseline".
 
