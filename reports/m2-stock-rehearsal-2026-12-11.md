@@ -455,13 +455,34 @@ Dry-run vs the LIVE stock1311 chroot session (Calc + Paint):
 Numbers from this section are ALWAYS labeled "stock userland on our kernel" — never
 "stock baseline".
 
-## 5. tools/m2_stock_run.sh [PENDING]
+### 4f. Card restore (as 38 left it) — 2026-12-12 ~01:25 UTC, verified
+
+- `xo-sugar-chroot stop` → session shell died but launcher remnants survived
+  (su 3374 / dbus-launch 3382 / metacity 3426 — SIGKILL needed for two; recorded:
+  `stop` does not guarantee full process cleanup on this tool version).
+- Resting session restarted cleanly via `/etc/init.d/S90xweetx-session stop+start`
+  (single session: sugar-session 6213 + own metacity 6223 `-d :0`).
+- **Screen = first-run wizard (color step) = the normal resting state** (vision-
+  verified capture: artifacts dir runs/…; wizard ≠ fault — empty gconf profile).
+- xo-sugar-chroot: **0 processes**, trees unmounted; kernel 6.18.66-olpcmodern
+  (tag 618) normal boots, no trial armed; X on fbdev, 1200x900 single mode
+  (canonical config untouched — Instruction 39 never touched kernel/X config).
+- Benign leftovers on card (our device, documented): /root/m2-tools/ (runner
+  staging), /root/m2-sl*.log (launcher logs), /tmp/m2-stock1311-* captures
+  (tmpfs — gone on reboot). All durable artifacts already pulled to the Pi
+  (runs/ dirs + report).
+
+**Instruction 39 COMPLETE** (items 1-5 done, all pushed: 0ca0068 → 7b7566e;
+card as 38 left it). Queue next: Instruction 40 (bench camera, ca0f0a7) → 36.
+
+## 5. tools/m2_stock_run.sh [DONE — §4e, commit ff0590a]
 
 Pi-side runner for the stock XOs over SSH, reusing the i38 scripts with the stock
 parameters found in item 4. Read-only per the hard rule. Dry-run every part against
-the chroot first.
+the chroot first. — Completed per A-1 (sugar-launch default mode); dry-run rc=0 vs
+live stock1311 chroot (§4e); native M2b path coded, unexercised.
 
-## 6. docs/M2-STOCK-CHECKLIST.md (owner checklist) [PENDING]
+## 6. docs/M2-STOCK-CHECKLIST.md (owner checklist) [DONE — filled from rehearsal, commit 7b7566e]
 
 One page, plain steps: M2b on .65 (enable SSH on stock 13.2.11 — note enabling SSH on
 a stock XO writes host keys to internal storage exactly once; owner decision, owner
@@ -474,12 +495,15 @@ same SSH procedure, run, put the card back).
 - [x] both images fetched + checksum-verified, URLs+sums recorded here [45m] — DONE ~19:15 UTC: MD5s OK (§1), xz -t clean, metadata txt fetched; trees on Pi in ~/Build/Apps/artifacts/m2-stock/, scp to card running (proc_8078bae7488e)
 - [x] both root trees unpacked + on the card's USB drive (stock113, stock1311) [60m] — DONE ~20:05 UTC: stock113 = 983.2M (inner versions/pristine/883; Fedora-14 era, no os-release), stock1311 = 1.3G (inner versions/run/23; PRETTY_NAME "Fedora 18 (Spherical Cow)"); both loaded via xo-sugar-chroot + mounted with binds (proc/sys/dev/dev-pts/run-dbus/tmp-X11); lock free; drive 15.0G free; Pi staging kept in artifacts/m2-stock/{x883,x1311} (sudo rm when no longer needed)
 - [x] tools run with each stock tree's Python/libX11 in the chroot on .152, output quoted [45m] — DONE ~20:55 UTC (§4a): stock113 Python 2.7 / stock1311 Python 2.7.3; xwdump.py full 14-line dump rc=0 on both; i38_waitgone.py "GONE after 0.0 s" rc=0 on both; i38_measure.py module-level libX11+libXtst CDLLs proven loaded under stock libs; xwd missing in stock113 / present in stock1311 (capture fallback noted for item 4)
-- [ ] each stock Sugar started in the chroot to home view, or two attempts written up; stock bundle ids + icon/Stop positions recorded [90m]
-- [ ] tools/m2_stock_run.sh committed + dry-run against the chroot [60m]
-- [ ] docs/M2-STOCK-CHECKLIST.md committed [20m]
-- [ ] this report committed; card left as 38 left it; pushed; then Instruction 36
+- [x] each stock Sugar started in the chroot to home view — DONE ~22:25 UTC (§4b/§4c): BOTH trees reached home view (first-run wizard walked via XTEST); bundle ids verified vs tree (Calculate org.laptop.Calculate v45.1, Paint org.laptop.Oficina v69 on 13.2.11; Calculate v37 on 883); Memorize (686,760) + Paint (445,722) click-verified on 1311; stop = immediate close ((1120,28) with activity focused; hamburger trap in home view); Calculate NOT on the 1311 default ring (empty favorites) + search finds nothing — sugar-launch (A-1) covers it (§4d)
+- [x] tools/m2_stock_run.sh committed + dry-run against the chroot — DONE ~01:00 UTC (§4e, commit ff0590a): A-1 sugar-launch mode + optional click mode; dry-run rc=0 vs live stock1311 (Calc 5a=39.7/5b=39.7, Paint 5a=37.6/5b=37.6, stops GONE 0.1s/1.3s via reused i38_waitgone.py)
+- [x] docs/M2-STOCK-CHECKLIST.md committed — DONE ~01:10 UTC (commit 7b7566e): all [FILL]s resolved from rehearsal; real-hardware-only unknowns honestly marked [?] (M2a SSH/net; xo-enable-ssh.sh unexercised on hardware)
+- [x] this report committed; card left as 38 left it — DONE ~01:30 UTC (§4f: resting wizard on screen verified, 0 chroot procs, 618 normal boot no trial, X fbdev 1200x900; xo-sugar-chroot stop remnants needed SIGKILL — noted); pushed. Queue: Instruction 40 (bench camera, ca0f0a7) inserted BEFORE 36
 
 ## Log
+
+- 01:30 UTC — Instruction 39 COMPLETE: report+STATUS final commit; card restored
+  as 38 left it and verified (§4f). Next per queue: Instruction 40 (ca0f0a7).
 
 - 18:0x UTC — push of Instruction 38 report/status (pre-approved, §5); pull brought
   Instruction 39 (fdf4ff8) + architect STATUS update (837a244); rebased clean, pushed.
