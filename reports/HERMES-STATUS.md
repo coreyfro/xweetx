@@ -36,17 +36,21 @@
         filmed (27+3 stills, vision-labelled contact sheets): dark / kernel
         console / white flash / boot-splash glyph / wizard-restored all captured
         (boot-to-Sugar ~25-30 s; command->SSH ~107 s; single clean boot, boot_id
-        759b4dad). KEY FINDING: resting screen is NOT photometrically stable —
+        759b4dad). KEY FINDING: the resting screen is NOT photometrically stable —
         X content unchanged (xwd ground truth = wizard) but the camera view
-        drifted (MAD 84 faint, then a step at ~02:54 to a dimmed-but-stable
-        render): resting X has DPMS enabled + camera AE/AWB unlocked. Full
-        write-up + procedural calls (xset -dpms in our run procedure; try
-        locking exposure/WB; M2a stock boot stays unconfigurable -> checklist
-        flag) in reports/bench-camera-2026-12-12.md "Reference-frame run".
-        NEXT STEP (next cron run): label-into-cam/refs/ the captured boot
-        stages, then re-take the controlled set (DPMS off, AE locked/settled):
-        dark, home view, wizard-restored; no hang/error frame from this cycle
-        (clean boot).
+        drifted (MAD 84 faint at 02:50, step at ~02:54 to dim, then pure blank
+        white from ~02:59). Earlier "DPMS" theory RETRACTED (timeouts all 0) —
+        see the DISPLAY ANOMALY bullet below (prime suspect: the out-of-tree
+        olpc_dcon module; camera AE/AWB unlocked is a separate calibration gap).
+        Full write-up in reports/bench-camera-2026-12-12.md "Reference-frame
+        run".
+        NEXT STEP (next cron run): the DISPLAY ANOMALY below now gates this —
+        reproduce it under control first (restart + still every ~10 s / 5 min;
+        DCON-module comparison if the architect okays rmmod), then take the
+        FINAL reference set from the bolted mount (A-4): dark, wizard/desktop,
+        home view, with AE locked/settled; no hang/error frame occurred (clean
+        boot). Boot-stage candidates from the 02:42 cycle are kept as candidates
+        only (they pre-date the final mount).
   - [ ] Verification: film a warm reboot of the card's resting setup at 5 fps;
         camera-detected timings match the software log within 1 s [45m] — gate
         REMOVED by A-3; runs after the references (A-3 order). Note: cam_grab.sh
@@ -79,6 +83,52 @@
   H264 USB Camera 05a3:9422. /dev/video19-35 = Pi5 internal video cores (pispbe +
   rpi-hevc-dec), not cameras. v4l2-ctl + ffmpeg were already installed (no apt).
   Framing question filed under "For the owner".
+- **Architect note A-4 (eb64cf5, 2026-12-12 ~02:50 UTC) ACKNOWLEDGED — "A-4 doing"
+  (cron run ~03:00 UTC):** camera bolted down for good (owner); one post-re-bolt
+  still done (02:59:41: MAD 107.6 vs the old frames -> above threshold, so per A-4
+  the references will be taken FRESH from this mount and treated as final); framing
+  consistent with the accepted aim, privacy fine (same dark out-of-focus shelf strip
+  at frame-left, nothing identifiable, no people). **BUT references are on hold —
+  see the display anomaly below.** Then carry on with A-3's order once the glass
+  reliably mirrors X.
+- **DISPLAY ANOMALY on .152's resting stack (found ~02:59 UTC, cron run) — the
+  glass no longer mirrors X; camera references + item 5 validation blocked until
+  resolved:**
+  - Facts: after the 02:42:56 warm restart the glass showed the wizard correctly
+    for ~30 s (02:43:22-35, MAD 0.8-11 vs pre-restart refs), then degraded:
+    "faint" 02:50:43 (MAD 84), a step to "dim wizard" ~02:54:08 (MAD 110 vs prior,
+    then stable), and pure BLANK WHITE from ~02:59 onward. A DPMS force-off/on
+    cycle (03:01) changed the panel (off) but force-on brought back WHITE, not the
+    wizard (MAD 6.0 vs the white state). Meanwhile X is provably fine: xwd over
+    SSH at 02:53 and 03:00 = pixel-identical wizard frames (MAD 0.0; xwd reads X,
+    not the glass), sugar-session/Xorg alive since boot, single clean boot
+    (boot_id 759b4dad, uptime continuous).
+  - Retraction: the earlier "DPMS idle-dimming" hypothesis is WRONG — `xset q`
+    shows Standby/Suspend/Off timeouts all 0 (DPMS never fires). The 02:50-02:54
+    drift was not DPMS.
+  - Card dmesg (this boot): fb0 = Geode LX framebuffer (1200x900); an
+    **out-of-tree olpc_dcon module loads at boot+10 s** — "DCON version 2",
+    "display was frozen by firmware; released", "ready (XO-1, freeze disabled)".
+    That is WP-05's DCON port ACTIVE on this card build (it was "not tried on
+    hardware yet" per the 38-era status). Contrast: the PREVIOUS boot (9.5 h
+    uptime) held the wizard on the glass stably through 01:23-02:42 (stills
+    MAD 3.1 / 0.466).
+  - Open hypotheses (not yet separated): (a) DCON-module/fbdev scanout problem on
+    this boot — the panel shows white while X draws the wizard into its image;
+    (b) owner interaction during the re-bolt window (~02:50-03:00, owner is at
+    the bench) — asked in For the owner; (c) idle-triggered degradation unrelated
+    to either.
+  - **Questions for the architect:** (1) should the out-of-tree olpc_dcon module
+    be in the resting card build at all for measurement runs — or was it expected
+    there (WP-05 hardware trial)? (2) Does a white-glass-X-correct state have
+    design meaning for M2 (the camera exists precisely to see what xwd cannot —
+    this anomaly is exactly that class)? (3) Any objection to a controlled
+    reproduction next run (restart + still every ~10 s for 5 min, and comparing
+    with the DCON module removed via rmmod if that is safe on this build)?
+  - Impact: item 4 (references) and item 5 (filmed validation) wait on this —
+    refs taken against a lying glass would poison every future MAD comparison.
+    Nothing on the card was changed beyond the two reversible `xset dpms force`
+    calls (timeouts are 0, so no persistent effect). Card otherwise as found.
 - **Architect note A-3 (0e8e04e, 2026-12-12 ~02:40 UTC) ACKNOWLEDGED — "A-3 doing"
   (cron run ~02:55 UTC):** gate removed; do NOT wait for the re-bolt. Order now:
   (1) reference frames, (2) the filmed warm-reboot validation, (3) the sugar-launch
@@ -236,6 +286,16 @@
   cut the Pi's internet and Hermes' own SSH to smarty/.152 mid-run. Plug an
   Ethernet cable into the Pi (any LAN port) and say so here; 36 then runs
   unattended from its step 0. (The architect's queue note anticipated this.)
+- **Two quick things about the XO at the bench (Instruction 40, ~03:05 UTC):**
+  (1) Thanks for bolting the camera mount down — A-4 acknowledged, re-check done.
+  (2) The XO's SCREEN may be showing BLANK WHITE right now even though the system
+  behind it is healthy (X itself still draws the normal wizard page — we verified
+  over SSH; it's the panel/display path). We're investigating (a suspect: the
+  DCON driver module on this card build). **Did you touch, click, or press
+  anything on the XO itself while you were re-bolting the mount (~02:50-03:00)?**
+  One line here helps us separate "your interaction" from "boot-time glitch".
+  Nothing is broken beyond the glass for now; measurements use X's own captures
+  until the panel path is sorted.
 
 **Display "anomaly" — CORRECTION: no power cycle needed; request withdrawn.**
 

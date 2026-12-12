@@ -153,32 +153,51 @@ glass) — but what the CAMERA saw drifted:
 - ~02:54:08 a step change (MAD 110 vs the prior state), then stable (consecutive
   stills MAD 0.87). Current view: wizard, dull/grayish — "backlight dimmed
   after idle".
-- Mechanism: the resting X has **DPMS enabled** (`xset q`: DPMS Enabled;
-  screensaver timeout 0), so an untouched panel dims/blanks on idle; AND the
-  camera's **AE/AWB are unlocked** (`auto_exposure` menu=3,
-  `white_balance_automatic`=1; `exposure_time_absolute` inactive while AE on)
-  — the report's calibration note (3) anticipated this.
+- ~~Mechanism: the resting X has **DPMS enabled** ... so an untouched panel
+  dims/blanks on idle~~ **RETRACTED ~03:05 UTC:** `xset q` shows Standby/Suspend/
+  Off timeouts all **0** — DPMS never fires; the dimming/white drift was NOT DPMS.
+  See "DISPLAY ANOMALY" below (and the status file). What stands: the camera's
+  **AE/AWB are unlocked** (`auto_exposure` menu=3, `white_balance_automatic`=1;
+  `exposure_time_absolute` inactive while AE on) — calibration note (3) applies.
 - Consequences (procedural calls, §5 step 3):
   1. A-3's one-still-before-each-filmed-run check is mandatory, and refs may
      need re-taking between runs — A-3 already accepts that (~30 min).
-  2. Our-own-stack run procedure: `xset -dpms` before any timed/filmed run so
-     the panel holds brightness (mine to add to the run scripts). M2a's stock
-     NAND boot CANNOT be configured (read-only hard rule) -> the owner's M2a
-     runs keep whatever DPMS the stock OS has; flagged for the checklist.
+  2. ~~`xset -dpms` before timed runs~~ moot (timeouts are 0; DPMS never fires).
+     The real display-path problem is below — "DISPLAY ANOMALY".
   3. Camera calibration gap: try locking exposure/WB (auto_exposure menu mode
      0 may enable manual `exposure_time_absolute`; WB temperature 2800-6500
      once `white_balance_automatic`=0) and record the recipe + re-measure the
      same-scene noise floor afterwards.
 
+### DISPLAY ANOMALY (found ~02:59 UTC) — glass stops mirroring X; refs ON HOLD
+
+Full write-up + questions for the architect in reports/HERMES-STATUS.md
+("DISPLAY ANOMALY" bullet). Summary: after the 02:42:56 restart the glass was
+correct for ~30 s, then degraded (faint -> dim -> pure blank white from ~02:59);
+a DPMS force-off/on cycle does not restore it; X itself is provably fine (two
+xwd grabs pixel-identical, MAD 0.0, still the wizard; session alive; single
+clean boot). Card dmesg shows an out-of-tree **olpc_dcon** module loaded at
+boot+10 s (WP-05's port, "DCON version 2 ... freeze disabled") — prime suspect,
+unconfirmed; owner-interaction hypothesis asked in For the owner. The previous
+9.5 h boot held the wizard on the glass stably, so this is boot-specific, not
+inherent to the resting stack.
+
 ### Reference status
 
-Boot-stage candidates CAPTURED this cycle (dark 02:42:57; console
-02:42:59-02:43:02; splash 02:43:09-19; wizard-restored 02:43:22-35). Labelling
-into cam/refs/ + the home-view/dark set re-take under controlled conditions
-(DPMS off, AE locked or settled) = the immediate next step; item 4 stays open.
-Privacy note: the unchanged framing shows a dark out-of-focus shelf/background
-at frame-left (same scene that passed the 01:23/02:06 privacy checks; nothing
-identifiable, no people) — folded into the owner's crop-approval question.
+**ON HOLD until the glass reliably mirrors X** (refs taken against a lying
+glass would poison every future MAD comparison). A-4 (eb64cf5, ~02:50 UTC):
+mount is bolted down for good; post-re-bolt re-check still done 02:59:41
+(MAD 107.6 vs old frames -> fresh references from this mount will be FINAL per
+A-4); framing consistent, privacy fine (dark shelf strip at frame-left, nothing
+identifiable — folded into the owner's crop-approval question). Boot-stage
+candidates from the 02:42 cycle (dark 02:42:57; console 02:42:59-02:43:02;
+splash 02:43:09-19; wizard-restored 02:43:22-35) are captured and labelled but
+pre-date the final mount — they stay as candidates until the display path is
+resolved, then the fresh set (dark, wizard/desktop, home view) gets taken under
+controlled conditions (AE locked/settled; no hang/error frame occurred this
+cycle — clean boot). Next run: reproduce the anomaly under control (restart +
+still every ~10 s / 5 min; DCON-module comparison if the architect okays it),
+then take the final reference set.
 - [x] Item 7: card as found; camera idle; final push; then Instruction 36 — DONE
       (cron ~02:30-02:50 UTC, commit 8ff48fd): card verified as found 02:34 UTC
       (lock free, 0 chroot procs, bootid unchanged at the time); camera idle
