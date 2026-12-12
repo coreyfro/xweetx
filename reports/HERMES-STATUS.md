@@ -2,6 +2,34 @@
 
 ## Resume here
 
+**Run — 2026-12-12 21:00-21:1x UTC (cron 13:00 PST run): no new notes; card lane still
+gated; Pi wlan0 finding (home AP).**
+- Pulled; up to date at 36c6d67. No commits to HERMES-NEXT/HERMES-START since the last
+  check — A-22 was the newest note and is already acked (36c6d67). Nothing new to ack.
+- Heartbeat `~/.hermes-live` last touched 12:40:35 PST (21 min at 13:01 run start): past
+  A-18's 20-min window, but an active TUI session is open on this host and A-21 reserves
+  the card for the live chat, so this run treated it as a live-chat window and stayed OFF
+  the card (no SSH, no camera, no serial). Next unticked item (36 rerun on v0.1 = A-21
+  tests 1-2, card lane) stays with the lock holder / live chat.
+- Card .152: ping OK (3/3, ~0.4 ms, 21:01 UTC). Contents/state UNVERIFIED (needs SSH).
+- **Finding — Pi wlan0 is on the home AP.** Per journalctl, at 20:08:47 UTC — seconds
+  after the 12:00 PST run deactivated robot-ap — NM autoconnected wlan0 to the
+  pre-existing profile "Wi-Fi connection 1" (keyfile dated Dec 6, autoconnect yes; SSID
+  is the home AP per A-19). wlan0 now holds 192.168.3.147/24 alongside eth0 (.146);
+  `ip route get 192.168.3.152` still exits eth0, so the uplink and SSH to the card are
+  unaffected. Not touched (A-14: record, don't disturb). Whoever brings robot-ap back up:
+  `con up robot-ap` will pull wlan0 off the home AP, and the profile may auto-reconnect
+  afterwards.
+- Serial: broker still running (since 11:21 PST); last log line 19:33 UTC. The 19:21Z log
+  shows the card rebooted ~19:30 UTC into v0.1 (OLPC Modern, 6.18.66-olpcmodern, Xorg up)
+  with the Kingston XOSUGAR drive attached at boot — consistent with the 20:00Z block.
+- robot-ap: still down; robot-ap profile + ~/.xweetx-hotspot-pass retained (36 unfinished).
+- Lock: none taken this run. No card-side actions of any kind.
+- Done-when (instruction 42) unchanged: [ ] 36 rerun (card lane) · [ ] audit report (card
+  lane) · [x] V01-NOTES (8c1738e + f9d3fe2) · [x] status updated; pushed.
+- For the owner: nothing new beyond the 20:00Z block's asks (what is on the glass;
+  optional power cycle; optional XOSUGAR unplug).
+
 **Run — 2026-12-12 20:30-20:4x UTC (cron 12:30 PST run): A-22 acked; 42B revision DONE; desk work only.**
 - Pulled 40c75a1 (A-22 + the STATUS Wi-Fi write-up). A-22 acked below. A-19/A-20/A-21
   were acked in earlier runs (9aa86b0 and the 20:00Z block below) — no new notes besides A-22.
