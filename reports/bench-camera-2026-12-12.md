@@ -176,14 +176,19 @@ FINAL" stands — the mount has not moved since the re-bolt.
 - [x] Owner: framing — RESOLVED by architect (note A-2: accepted, bezel margin
       wanted); item ticked. Crop-for-report approval still OPEN with the owner
       (status file); no camera image goes in the repo until they answer.
-- [ ] Item 4: reference frames labeled (dark, boot splash, firmware/boot loader,
-      desktop, hang/error) — refs live in cam/refs/ (not repo). Gates cleared:
-      A-3 (no re-bolt wait) and A-7 (no display anomaly — retracted). **Refs
-      must come from the LOCKED camera (A-6 step 3; recipe above)** — the
-      02:42-cycle frames are AE-era candidates only. NEXT: warm-restart burst
-      with the locked camera, vision-label, file into refs/ + record
-      per-pair MADs; then item 5 (A-3 order). Framing re-check after the
-      owner's replug: DONE via the locked still (unchanged, vision-verified).
+- [x] Item 4: reference frames labeled — DONE ~04:20 UTC (refs in
+      ~/Build/Apps/artifacts/cam/refs/ + README; report §"Reference status").
+      Locked-camera warm-restart burst (tools/refburst.sh, 103 grabs, 0 fail):
+      console-shutdown / blankfield / static / dark / wizard-resting filed +
+      vision-verified (3 passes) + pairwise MAD matrix recorded. Mapped to the
+      done-when list: dark ✓, boot splash/firmware-bootloader -> NO logo splash
+      on this path; the transition stages (blank field, resync static) filed
+      instead — the 02:42 AE-era "splash" was that static misread (A-7
+      support); desktop = resting wizard (home view unreachable, wizard
+      incomplete); hang/error — none (clean boot). Matcher caveats (console~=dark
+      MAD 5.7; blankfield~=wizard MAD 7.6 -> region-restricted diff) in the
+      refs README for item 5. Framing re-check after the owner's replug: DONE
+      via the locked still (unchanged, vision-verified).
 - [ ] Item 5: warm-reboot verification at 5 fps vs software log (±1 s). Gate
       REMOVED by A-3; runs after the references (A-3 order). Needs an N-fps mode
       for cam_grab.sh (one-still-per-call today) — my call. Note: this cycle's
@@ -316,16 +321,24 @@ they stay as HISTORY/candidates only and cannot serve as references. A-4's
 "fresh references from this mount are FINAL" stands (mount unmoved; framing
 verified on the locked still after the owner's replug).
 
-**Next action (item 4):** warm-restart burst with the locked camera
-(still-per-call; cam_grab.sh now enforces the lock), vision-label the boot
-stages (dark / kernel console / firmware splash / wizard-restored — no
-hang/error frame is expected on a clean boot), file into cam/refs/, record
-per-reference-pair MADs. Then item 5 (filmed validation) and the A-2
-sugar-launch re-measure, per A-3's order. The 03:34 xset q reading (timeout 0)
-means the resting X will not blank mid-run; A-5's measurement-run practice
-(`xset s off -dpms` at run start, ours and stock alike, noted as a method
-difference in the checklist) stays as standing method — harmless and already
-effectively the card's state.
+**Item 4 DONE ~04:20 UTC — references taken from the LOCKED camera.** Warm-restart
+burst `tools/refburst.sh` (new, committed): trigger 04:09:15.9 UTC, 103 grabs
+@ 2.04 s, 0 failures; card back to the wizard ~62 s after trigger (post-burst
+still 04:13 MAD 5.9 vs the burst's wizard frame). Stages observed (vision-
+verified, 3 passes): shutdown console (t 0-4 s) -> blank teal field (6-8 s) ->
+display-resync static, horizontal scan lines (10-37 s, ~8k px clip even
+locked) -> dark/backlight-off (39-60 s) -> wizard-restored (62 s+, stable).
+NO logo splash on this path — the 02:42 AE-era "splash" was almost certainly
+this static stage misread under drifting exposure (more support for A-7); no
+hang/error frame (clean boot). Five refs filed to cam/refs/ with a full
+README (photometry, pairwise MAD matrix, matcher caveats): console-shutdown /
+blankfield / static / dark / wizard-resting. Two caveats item 5 must respect:
+console~=dark (MAD 5.7, one class) and blankfield~=wizard (MAD 7.6 — sparse
+content; use region-restricted diff on glyph+buttons or content-px count).
+The 03:34 xset q reading (timeout 0) means the resting X will not blank
+mid-run; A-5's measurement-run practice (`xset s off -dpms` at run start, ours
+and stock alike) stays as standing method — harmless and already effectively
+the card's state. Next per A-3's order: item 5 (filmed validation).
 - [x] Item 7: card as found; camera idle; final push; then Instruction 36 — DONE
       (cron ~02:30-02:50 UTC, commit 8ff48fd): card verified as found 02:34 UTC
       (lock free, 0 chroot procs, bootid unchanged at the time); camera idle

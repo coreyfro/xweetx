@@ -20,10 +20,14 @@
   recipe"). CORRECTION: the earlier "identical to 0.1 / 0-1 MAD floor" did not
   reproduce — real floor ~5 MAD (no drift, no clipping; far below the 30+ MAD
   thresholds in use). OWNER (optional, non-blocking): if you want the lock
-  darker than 232, say your values in chat. NEXT (§5 step 2a, item 4):
-  references re-taken from the LOCKED camera (warm-restart burst, label,
-  refs/) — the 02:42 AE-era frames are history only; then item 5 filmed
-  validation, then the A-2 sugar-launch re-measure.
+  darker than 232, say your values in chat. ITEM 4 DONE ~04:20 UTC:
+  locked-camera warm-restart burst (tools/refburst.sh, 103 grabs, 0 fail) ->
+  5 refs filed to cam/refs/ + README (stages, MAD matrix, matcher caveats;
+  mirrored in reports/cam-refs-2026-12-12.md); NO logo splash on this path —
+  the 02:42 AE-era "splash" was the resync-static stage misread (A-7 support).
+  NEXT (§5 step 2a): item 5 filmed validation — needs an N-fps capture mode
+  (my call) + region-restricted stage matching per the refs README caveats;
+  then the A-2 sugar-launch re-measure (A-3 order).
 - **INSTRUCTION 40 STARTED ~01:35 UTC (bench camera, ca0f0a7)** — done-when copied
   from the instruction:
   - [x] Camera found on the Pi, settings locked + recorded — DONE ~01:55 UTC:
@@ -48,32 +52,27 @@
         threshold 12 sensible), caught the real pre/post-re-aim framing change
         (MAD 37 DIFFERS) — unintentional validation. Mask-artifact note: write tool
         redacted the hex literal 05a3 in cam_grab.sh once; fixed via split literal.
-  - [ ] Reference frames labeled (dark, boot splash, firmware/boot loader, desktop,
-        hang/error if any) [30m] — GATE REMOVED by architect note A-3 (0e8e04e,
-        ~02:40 UTC): don't wait for the re-bolt — refs now, in A-3 order
-        ((1) refs, (2) filmed validation, (3) sugar-launch re-measure). Before
-        each filmed run: one still vs the last reference; MAD above threshold =
-        camera moved -> re-take refs and carry on; re-check once when the owner
-        re-bolts. **IN PROGRESS (cron ~02:42-03:00 UTC):** warm restart of .152
-        filmed (27+3 stills, vision-labelled contact sheets): dark / kernel
-        console / white flash / boot-splash glyph / wizard-restored all captured
-        (boot-to-Sugar ~25-30 s; command->SSH ~107 s; single clean boot, boot_id
-        759b4dad). KEY FINDING: the resting screen is NOT photometrically stable —
-        X content unchanged (xwd ground truth = wizard) but the camera view
-        drifted (MAD 84 faint at 02:50, step at ~02:54 to dim, then pure blank
-        white from ~02:59). Earlier "DPMS" theory RETRACTED (timeouts all 0) —
-        see the DISPLAY ANOMALY bullet below (prime suspect: the out-of-tree
-        olpc_dcon module; camera AE/AWB unlocked is a separate calibration gap).
-        Full write-up in reports/bench-camera-2026-12-12.md "Reference-frame
-        run".
-        NEXT STEP (next cron run): ~~the DISPLAY ANOMALY gates this~~ CLEARED
-        (A-7 ~03:55 UTC: retracted — camera AE, not the panel). Take the FINAL
-        reference set from the bolted mount (A-4) WITH THE LOCKED CAMERA
-        (A-6 step 3; recipe in the report): warm-restart burst -> dark, kernel
-        console, firmware/boot splash, wizard/desktop (+ home view when
-        reachable); no hang/error frame expected (clean boots so far). The
-        02:42-cycle frames are AE-era history only. Then item 5 filmed
-        validation, then the A-2 sugar-launch re-measure (A-3 order).
+  - [x] Reference frames labeled (dark, boot splash, firmware/boot loader, desktop,
+        hang/error if any) [30m] — DONE ~04:20 UTC (cron run; refs README
+        mirrored in reports/cam-refs-2026-12-12.md). Locked-camera warm-restart
+        burst via tools/refburst.sh (trigger 04:09:15.9 UTC; 103 grabs @ 2.04 s,
+        0 failures): stages
+        console-shutdown (0-4 s) / blank teal field (6-8 s) / display-resync
+        static (10-37 s) / dark (39-60 s) / wizard-restored (62 s+, stable) —
+        all vision-verified (3 passes). FIVE refs filed to
+        ~/Build/Apps/artifacts/cam/refs/ + README (photometry, pairwise MAD
+        matrix, matcher caveats: console~=dark MAD 5.7 = one class;
+        blankfield~=wizard MAD 7.6 -> region-restricted diff needed). NO logo
+        splash on this path — the 02:42 AE-era "splash" was the resync-static
+        stage misread under drifting exposure (further A-7 support); no
+        hang/error (clean boot); desktop = resting wizard (home view
+        unreachable, wizard incomplete). Gate history: A-3 removed the re-bolt
+        wait; A-7 retracted the display anomaly that had put refs ON HOLD;
+        A-6 step 3 satisfied (all refs from the locked camera — recipe in the
+        report §"Camera lock recipe"; the 02:42-cycle frames stay AE-era
+        history only). Pre-run still check done (refburst-pre, locked
+        photometry); post-burst still 04:13 confirms wizard at MAD 5.9.
+        Next per A-3 order: item 5 filmed validation.
   - [ ] Verification: film a warm reboot of the card's resting setup at 5 fps;
         camera-detected timings match the software log within 1 s [45m] — gate
         REMOVED by A-3; runs after the references (A-3 order). Note: cam_grab.sh
