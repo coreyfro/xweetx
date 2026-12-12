@@ -17,7 +17,8 @@ Instruction: 42
 > * The password lives only in `~/.agent-memory/wifi-test-target` (600). Never in git, status, reports, commit
 >   messages, command lines, logs or camera stills. Type it into Sugar's dialog with `xo-xtest type -` (stdin), and
 >   check the dialog masks it before any still is taken.
-> * The SSID: ask the owner in your chat (their message lost it to redaction); in the repo write "home AP" only.
+> * The SSID: nothing was redacted. The network's name really is `[REDACTED]`, brackets and capitals included (the
+>   owner's joke). Keep it in the 600 file with the password; in the repo write "home AP" only.
 > * Use: one Sugar Neighborhood join to the home AP (the real-world v0.1 test), ping its gateway and one HTTPS fetch;
 >   then **delete the connection from the XO** (the NM keyfile under /etc/NetworkManager/system-connections and any
 >   Sugar copy) and say so. The robot-ap tests (rows A-C, WPA3) stay on robot-ap.
