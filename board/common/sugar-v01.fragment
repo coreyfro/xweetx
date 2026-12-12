@@ -1,0 +1,131 @@
+# sugar-v01.fragment -- the v0.1 SD card image flavour (Instruction 41, 2026-12-12).
+# LINEAGE: a copy of board/common/sugar-modern.fragment at commit c0450d8 (the modern track as
+# measured; M2b passed, RB2/RB3 counted). Re-sync from the modern fragment if it changes before
+# v0.1 ships; after the release this flavour is frozen. Built with tools/build.sh v01, which also
+# runs the kernel-config check and scripts/mk-v01-sdimage.sh for the SD image.
+#
+# What v0.1 is: one SD card image -- BEETX with modern Sugar (jarabe) as its own root filesystem,
+# started at boot by S90xweetx-session as exactly one Sugar session (no classic stack, no chroot
+# second session), geode as the default X driver. The kernel is the stock xo1 build (6.18 +
+# board/xo1/linux.fragment: MSR, IOPL/IOPERM, DEVMEM with STRICT_DEVMEM on and IO_STRICT off --
+# the config 38 measured as 'devmem'); build.sh verifies that in the built kernel's .config.
+#
+# Everything below the v0.1 section is the modern fragment verbatim (Python 3, GTK 3 without
+# OpenGL, the six wave-1 activities -- the v0.1 reference set).
+# Python 3 and GObject introspection (PyGObject selects it)
+BR2_PACKAGE_PYTHON3=y
+# zlib: zipfile/gzip/tarfile compression. Memorize reads its zipped card sets (model.py:178) and the shell installs .xo
+# bundles with zipfile; without it, "Compression requires the (missing) zlib module" (.152, attempt 22).
+BR2_PACKAGE_PYTHON3_ZLIB=y
+# decimal in C (mpdecimal): Calculate does its arithmetic in Decimal; without _decimal Python falls back to the
+# pure-Python _pydecimal, far slower on the Geode.
+BR2_PACKAGE_PYTHON3_DECIMAL=y
+BR2_PACKAGE_PYTHON_GOBJECT=y
+# cairo drawing from Python (Sugar draws everywhere; needs patches/buildroot/0002)
+BR2_PACKAGE_PYTHON_PYCAIRO=y
+# GTK 3.24, X11 only, without OpenGL (gl-none stands in; run with GDK_GL=disable)
+BR2_PACKAGE_GL_NONE=y
+BR2_PACKAGE_LIBGTK3=y
+BR2_PACKAGE_LIBGTK3_X11=y
+# BR2_PACKAGE_LIBGTK3_BROADWAY is not set
+BR2_TARGET_ROOTFS_TAR=y
+# Fonts: GTK 3 needs at least one outline font, or label sizes degenerate and the window never maps (M1).
+# DejaVu, as on the stock OS (its five faces default on).
+BR2_PACKAGE_DEJAVU=y
+# --- WP-18 step 2 (Instruction 9): Sugar 0.122 modern track ---
+# The four core packages (decision (b)): parallel to the classic recipes,
+# each depends on its classic counterpart being off; the classic side stays
+# untouched.
+BR2_PACKAGE_SUGAR3=y
+BR2_PACKAGE_SUGAR_TOOLKIT_GTK3=y
+BR2_PACKAGE_SUGAR3_DATASTORE=y
+BR2_PACKAGE_SUGAR3_ARTWORK=y
+# Window manager and tasklist library (decision (d)). metacity is named
+# metacity-gtk3: buildroot keeps BR2_PACKAGE_METACITY only as a legacy shim.
+BR2_PACKAGE_LIBWNCK3=y
+BR2_PACKAGE_METACITY_GTK3=y
+# Telepathy stack for jarabe (decision (c)): tp-glib switches to 0.24.2
+# when BR2_PACKAGE_SUGAR3 is on; MC/Salut must still build against it.
+BR2_PACKAGE_TELEPATHY_MISSION_CONTROL=y
+BR2_PACKAGE_TELEPATHY_SALUT=y
+# jarabe's 0.122 imports (checked): dbus (python3-dbus, recipe added --
+# buildroot no longer ships python-dbus), xapian (via sugar3-datastore),
+# cairo and gi (above). gwebsockets is not in buildroot -- flagged for the
+# QEMU step only if `import jarabe` needs it. libnm (NetworkManager gi
+# typelib) is also not in buildroot; noted for the architect.
+BR2_PACKAGE_PYTHON3_DBUS=y
+# dateutil -- second missing runtime dep, found by a module-level .pyc import
+# probe on the card (384 pyc scanned, 0 bad, 2026-12-09): sugar3's
+# activity/i18n.py:23 hard-imports dateutil and the classic tree's
+# python2-dateutil has no python3 counterpart enabled here. python-dateutil
+# selects python-six. Rule 7 (missing runtime dependency). NOTE: the same probe
+# found gwebsockets (jarabe/apisocket.py:25, unguarded; main.py imports
+# apisocket) also missing -- NOT in buildroot and not a standard package; that
+# one is a sourcing decision, reported to the architect (HERMES-STATUS.md).
+BR2_PACKAGE_PYTHON_DATEUTIL=y
+# --- First real-hardware boot (2026-12-08, Instruction 17 item 3b). The QEMU-era
+# `import jarabe` probe never ran the full jarabe.main startup chain; three
+# unguarded gi.require_version calls in it were missing from the tree:
+#   Soup 3.0  jarabe/util/downloader.py <- model/update/updater.py <- main.py:66
+#   Rsvg 2.0  sugar3/graphics/icon.py <- the frame/toolbar chain (palettes.py:32)
+#   GtkSource 3.0  jarabe/view/viewsource.py <- view/palettes.py:38 (NO FIX YET:
+#              buildroot ships gtksourceview 5.18 = GtkSource-5.0 only, and GI
+#              demands the exact version -- tested on the card: Soup-2.4 typelib
+#              answers require_version 2.4 but not 2.5 or 3.0. Reported.)
+# libsoup3 (buildroot 3.6.6) carries the Soup-3.0 typelib because
+# GOBJECT_INTROSPECTION is enabled in the config. The Rsvg typelib comes from our
+# librsvg-legacy recipe (introspection enabled for SUGAR3 builds); gtksourceview
+# and Xkl 1.0 (jarabe/model/keyboard.py, main.py:75, no buildroot package at
+# all) await the architect. (WebKit2 4.1: see the architect's note below; buildroot's
+# webkitgtk 2.52 is the 6.0 API anyway.)
+BR2_PACKAGE_LIBSOUP3=y
+# Architect, 2026-12-08: GtkSource and Xkl, as our own recipes (Buildroot has neither). GtkSource 3.0 is
+# View Source and activities such as Pippy; Xkl 1.0 applies the keyboard layouts at shell start.
+# WebKit2 4.1 is NOT lazy: viewhelp.py imports viewhelp_webkit2 at module level, via palettes.py:39.
+# WebKitGTK needs SSE2 (never on the XO-1), so patches/global/sugar3/0001 loads View Help, View Source
+# and the keyboard module only when used and hides View Help when WebKit2 4.1 is absent.
+BR2_PACKAGE_GTKSOURCEVIEW3=y
+BR2_PACKAGE_LIBXKLAVIER=y
+# GStreamer base only, for the QEMU `import Gst` check (decision (d)).
+BR2_PACKAGE_GSTREAMER1=y
+BR2_PACKAGE_GST1_PLUGINS_BASE=y
+BR2_PACKAGE_GST1_PLUGINS_BASE_PLUGIN_ALSA=y
+BR2_PACKAGE_GST1_PLUGINS_BASE_PLUGIN_OGG=y
+BR2_PACKAGE_GST1_PLUGINS_BASE_PLUGIN_VORBIS=y
+# --- (e) trims: classic-only packages. Each is "not set" unless something
+# still selects it; if one survives olddefconfig, report what selects it. ---
+# BR2_PACKAGE_PYTHON2 is not set
+# BR2_PACKAGE_LIBGTK2 is not set
+# BR2_PACKAGE_GCONF_LEGACY is not set
+# gwebsockets (architect, 2026-12-09). It IS a startup blocker: jarabe/main.py:83 imports jarabe.apisocket at the top
+# level, apisocket.py:25 imports gwebsockets.server, and main.py:158 starts the socket. Recipe:
+# package/python3-gwebsockets (PyPI sdist 0.7, identical to the sugarlabs v0.7 tag).
+BR2_PACKAGE_PYTHON3_GWEBSOCKETS=y
+# ssh-keygen only (architect, 2026-12-09): Sugar's first run makes the user's identity key with ssh-keygen (jarabe
+# intro/window.py), and the card has dropbear, not OpenSSH. Key utilities only: no ssh client, no sshd (dropbear
+# stays the server). Sugar patch 0003 asks for ed25519, since OpenSSH 10 has no DSA.
+BR2_PACKAGE_OPENSSH=y
+# BR2_PACKAGE_OPENSSH_CLIENT is not set
+# BR2_PACKAGE_OPENSSH_SERVER is not set
+BR2_PACKAGE_OPENSSH_KEY_UTILS=y
+# v0.1: the reference activities, wave 1 (Instruction 31)
+BR2_PACKAGE_SUGAR_ACTIVITY_CALCULATE=y
+BR2_PACKAGE_SUGAR_ACTIVITY_CHAT=y
+BR2_PACKAGE_SUGAR_ACTIVITY_MAZE=y
+BR2_PACKAGE_SUGAR_ACTIVITY_MEMORIZE=y
+BR2_PACKAGE_SUGAR_ACTIVITY_PAINT=y
+BR2_PACKAGE_SUGAR_ACTIVITY_TURTLEART=y
+# --- v0.1 SD image specifics (Instruction 41) ---------------------------------------
+# genimage: already enabled by the base (configs/xo1_defconfig + packages.fragment carry
+# HOST_GENIMAGE=y); re-affirmed here so the SD-image step in build.sh can rely on
+# output/xo1-v01/host/bin/genimage even if the base selection ever changes.
+BR2_PACKAGE_HOST_GENIMAGE=y
+# Tell post-build.sh this is the v01 flavour: it then ships the fbdev X config as an INACTIVE
+# documented fallback (10-fbdev.conf.inactive) instead of active -- geode is the v0.1 default
+# (the RB2/RB3 counted config). classic/modern pass no argument and keep today's behaviour.
+# Passed to every post-build script as an extra argument (BR2_ROOTFS_POST_BUILD_SCRIPT_ARGS).
+BR2_ROOTFS_POST_BUILD_SCRIPT_ARGS="v01"
+# Depth policy (architect, Instruction 41): no DefaultDepth pin ships -- the geode driver's own
+# default came up on RB2/RB3 (depth 24, the counted config). "Try 16 on first boot" is a card-lane
+# experiment: a temporary xorg conf on the written card, one boot; if geode doesn't come up at 16,
+# the card returns to the shipped state (geode auto/24) and the report says why. One boot each.
