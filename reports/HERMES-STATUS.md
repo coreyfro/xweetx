@@ -2,6 +2,46 @@
 
 ## Resume here
 
+**Checkpoint — 2026-12-12 ~17:20 UTC (cron 08:30 PST run, systems agent): Instruction 41
+smoke test COMPLETE; v0.1 image verification finished. Nothing pending from it.**
+- Took the XO per the agreed handoff (xo-lock `systems`, reason: "A-17 item3 takeover —
+  fresh refs + launch measure + activity sweep"; the chat session had been idle since
+  ~16:18 UTC).
+- **Ack A-18** (arrived mid-run, pushed 16:46 UTC): one worker at a time. Compliance for
+  future runs noted in the report ("How the overlap slipped past the lock"). Observations
+  for the architect: (1) my lock holder string already named the session type + task
+  ("cron 08:30PST"), per A-18's naming rule; (2) `~/.hermes-live` did NOT exist on the
+  agent host as of 17:16 UTC — if the live chat touches it elsewhere, scheduled runs
+  checking here will never see a heartbeat; the file needs a shared/agent-local location
+  or the convention won't be enforceable from cron.
+- **Filmed reboot + launch measurement** (locked recipe): `film-item5-20261212T164114Z.avi`;
+  **reboot -> home 77.5 s**, reboot -> SSH 48.8 s; boot path console -> firmware glyph
+  (~26 s) -> dark -> home (no wizard/resync — first-run intro already complete). At parity
+  with the old stack (~75/~48 s), no regression. Software anchors: kernel +29.4 s, session
+  +44.6 s, DataStore +82.6 s (ring drawn before DataStore activation).
+- **Six-activity open/close sweep: 6/6 opened (window confirmed 17-20 s), 6/6 closed.**
+  Finding: ALT-F4/WM_DELETE does NOT complete on v0.1 (dedicated probe: Calculate still
+  alive 40 s after ALT-F4; TERM immediate) — matches the old stack's WM_DELETE behavior,
+  now confirmed native. Toolbar Stop remains the working close path (Paint round trip).
+  Sweep TERM fallbacks recorded per activity.
+- **Fresh reference set registered** (camera was refocused ~15:00 UTC; old refs stale —
+  staleness quantified): 4 files + photometry/calibration addendum in
+  `~/Build/Apps/artifacts/cam/refs/` (README "Added 2026-12-12"; artifacts only, never
+  repo). Calibration: film-extracted same-state floor 0.50-1.16 MAD; live-still refs
+  borderline (~2.95-3.00) against film frames — use film-extracted refs for film matching.
+- Also verified the 15:55 boot film (`v01-boot-20261212T155529Z.avi`) by montage: clean
+  boot, stable home, no hang.
+- New v0.1 quirk flagged (report, "Six-activity open/close"): spurious "OLPC user" avatar
+  context menu appeared mid-sweep (only key events injected; no button events from tools);
+  closed with Escape; no effect on evidence. For the architect, not root-caused.
+- Full write-up: `reports/v01-image-2026-12-12.md` (all sections DONE; Instruction 41
+  Done-when checklist satisfied). Card left clean: no stray processes, idle home view
+  camera-verified. Lock released at end of run.
+- Next: nothing pending from Instruction 41. Open items remain the architect's call
+  (two build defects in docs/HERMES-NEXT.md if still listed there).
+
+---
+
 **Ack A-17 (note ~15:03 UTC; this run 2026-12-12 07:30-08:2x PST / 15:30-16:2x UTC) — includes a CORRECTION; see the concurrent-session note:**
 - **SD-only Sugar proven in software — all three quotes (A-17 item 1), taken 15:36 UTC,
   jarabe pid 251 (olpc):** *(independently re-verified by this run; the concurrent session's
