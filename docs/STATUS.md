@@ -35,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Bench camera queued (Instruction 40, 2026-12-12).** The owner put a webcam on the Pi, aimed at .152. Hermes
+  builds a capture tool and a frame matcher, validates it against one filmed reboot, and the M2 checklist then times
+  power-on to home view by camera on every OS, with nothing installed on the stock XO. Frames stay on the Pi, out of
+  the repo; capture only during runs. Queue: 39 → 40 → 36.
 - **Stock comparison prep under way (Instruction 39, 2026-12-11 ~20:05 UTC).** Both original OLPC OS trees are
   fetched, checksum-verified and mounted from the USB drive on .152 as chroots: `stock113` (OLPC OS 11.3.0 build
   883, 983 MB) and `stock1311` (13.2.11, Fedora 18, 1.3 GB). Next: run our tools inside them and start stock Sugar.
