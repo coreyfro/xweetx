@@ -35,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.1 joins WPA2 Wi-Fi (2026-12-12 ~22:40 UTC).** Through a NetworkManager keyfile, with no Sugar UI: the XO joined
+  the test hotspot at boot by itself, signal -46 dBm, 291/300 pings. The radio is cleared. The Sugar Neighborhood join
+  is next, then the owner's home AP. The Pi is off the home Wi-Fi (owner's call); eth0 is its only uplink. v0.2 list:
+  Sugar activates an ad-hoc network at session start even with autoconnect off; no libXtst in the image.
 - **Wi-Fi on v0.1, first try (2026-12-12 ~18:10-19:40 UTC): not working yet, the radio isn't the cause.** Sugar's
   Neighborhood dialog works up to the password, but NetworkManager then sat waiting for the key (state 60, NEED_AUTH):
   the password never reached it. The same radio, driver and firmware joined WPA2 on the earlier build (step 2), so the
