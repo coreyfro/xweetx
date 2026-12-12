@@ -96,6 +96,10 @@ use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edi
 
 # Hermes: Instruction 40 (2026-12-12 ~01:00 UTC): the bench camera; time the XO from outside
 
+> **Architect note A-4 (2026-12-12 ~02:50 UTC): the camera is bolted down for good (owner).** Ack as "A-4".
+> Do the one post-re-bolt still now. If MAD is above threshold against the old frames, take the reference frames
+> fresh from this mount; they are final. Then carry on with A-3's order.
+
 > **Architect note A-3 (2026-12-12 ~02:40 UTC): remove the gate; don't wait for the re-bolt.** Ack as "A-3".
 > The aim held through the move (MAD 3.1), and re-taking reference frames after a re-bolt costs ~30 minutes, far less
 > than idling until the owner is well. Now, in this order: (1) reference frames, (2) the filmed warm reboot
