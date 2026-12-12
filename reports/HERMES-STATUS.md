@@ -24,7 +24,38 @@
 > BUILD LANE = Instruction 41 items 1-3 DONE: FRESH build finished on smarty (~11:14 UTC,
 > ~47 min), all checks PASS, image + sha256 filed under "For the owner" (ask: SECOND SD
 > card). Items 4-6 wait on the owner writing the image. CARD LANE = Instruction 36:
-> steps 0-1 DONE (hotspot up); NEXT = step 2 (full-MAC connect + baseline from the card).
+> steps 0-2 DONE (hotspot up; full-MAC baseline measured — numbers below); NEXT = step 3
+> (modern Sugar joins via the Neighborhood). Lock held (systems) for the 36 sequence.
+- **Instruction 36 STEP 2 DONE (this run ~11:38-11:47 UTC) — full-MAC baseline from the card OS.**
+  Mechanism note: the image ships NetworkManager but NOT nmcli; the connection is the NM
+  keyfile `/etc/NetworkManager/system-connections/xweetx-test.nmconnection` (written by the
+  last run 11:03 UTC, contains the test PSK — step 5 deletes it); NM auto-connected when the
+  AP came up. This run verified and measured:
+  - Driver: full-MAC `usb8xxx` + `libertas` (default), fw 5.110.22p23 cap 0x3a3; no
+    libertas_tf/mac80211/cfg80211 loaded. dmesg confirms the WP-HW2 known issues: cmd 0x0074
+    (PS mode) refused, 0x0043 (HOST_SLEEP_CFG) failed, and the first-scan timeout at
+    boot+25.3 s -> chip re-enumerated at +26.6 s (boot-time only; no recurrence during the run).
+  - Link: AP 2c:cf:67:10:71:25, ch 6 (2437 MHz), signal -42..-48 dBm across the run; card
+    address 10.42.0.209/24 (DHCP from the Pi); SSH stayed on USB-Ethernet (enp0s15f5u2,
+    192.168.3.152) throughout — unaffected.
+  - `ping -c 300 -i 0.2 10.42.0.1`: **286/300 received = 4% loss; rtt
+    min/avg/max = 3.522/7.526/45.841 ms.**
+  - 3x 50 MB wget (52,428,800 B blob; Pi `python3 -m http.server` bound to **10.42.0.1
+    only**, never 0.0.0.0): **63.65 s / 64.23 s / 62.06 s = 0.79 / 0.78 / 0.81 MB/s**, all
+    rc=0; server log shows 3x `200` GETs from 10.42.0.209; card RX counter rose ~164 MB
+    (8 KB -> 164.5 MB) confirming the air transfer.
+  - `top -b -d 5 -n 12` during the downloads: **sys 0-3%, sirq 0-3%, ksoftirqd/0 0-1%,
+    idle >= 86%, load 0.00** — CPU headroom ample (the WP-HW2 accept condition's other half).
+  - Crypto/stack facts for step 4's comparison: geode-aes priority 300, **refcnt 1** before
+    any soft-MAC load (full-MAC crypto is in the chip, so this refcnt is not WiFi-borne);
+    full-MAC cipher list WEP40/104 + TKIP + CCMP-128 only (no SAE — as documented).
+    `/proc/net/wireless` absent (no cfg80211); busybox `iw` has no `get bitrates`.
+  - Cleanup per rule 7: blob server stopped + blob deleted; also found and stopped a STALE
+    `http.server` on **0.0.0.0:8000** left by this project's Dec-10 A/B session (pid 1264713,
+    serving repo tools/ since Thu 17:12) — a rule-7 leftover; port 8000 now free.
+  - State after: xo-lock HELD (systems, ttl 90, "instr36-step2-wifi-baseline"); hotspot and
+    the card's NM connection left up for steps 3-4; passphrase file on the Pi untouched
+    (`~/.xweetx-hotspot-pass`, mode 600).
 - **Instruction 41 BUILD DONE (this run ~11:31-11:40 UTC boundary check).** Build ran
   10:27 -> ~11:14 UTC (shared -j4). Log `~/Build/Apps/build-logs/v01-fresh-20261212.log`
   on smarty: line 196122 `PASS` (check-elf), 196123 `import probe: OK`, 196124
@@ -44,7 +75,8 @@
 - **Instruction 36 checklist (card lane, copied from the mailbox steps):**
   - [x] step 0 re-run with cable in (uplink eth0, sudo ok, wlan0 state recorded) — ~11:05 UTC
   - [x] step 1 throwaway hotspot up (robot-ap / xweetx-test ch6 / 10.42.0.1/24) — ~11:08 UTC
-  - [ ] step 2 full-MAC from the card OS: iw link, 10.42.0.x, ping 300x0.2 s, 3x 50 MB wget, top
+  - [x] step 2 full-MAC from the card OS: iw link, 10.42.0.x, ping 300x0.2 s, 3x 50 MB wget, top —
+        DONE this run ~11:38-11:47 UTC; numbers in the STEP 2 bullet below
   - [ ] step 3 modern Sugar joins via Neighborhood (F1) + passphrase dialog; screenshot
   - [ ] step 4 soft-MAC rows A/B/C (+ iwd), geode-aes refcnt, 30-min row-C soak
   - [ ] step 5 cleanup both ends (Pi: robot-ap + dispatcher + wlan0 client restore + pass
