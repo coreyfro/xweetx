@@ -609,3 +609,24 @@ Instruction 33 (6.18 vs 7.3 boot A/B) should run **under geode** now that geode 
 - **Note**: 6.18 has no /dev/mem (known, per the 2026-12-11 session note) — not a
   regression; dm73 runs had it only because they booted the kdm73 trial kernel.
 - Polling continues in-run; results + film copy to the card follow when DONE lands.
+
+### A-9 Route B checkpoints (per-boot, resumable)
+
+- **dry boot1 (fbdev + std 618, 06:37-06:53 UTC)**: draft validation PASSED — first clean
+  sl_measure/sl_stop run; Calculate 5a=16.06/5b=21.71, Oficina 5a=16.86/5b=21.82; start->home
+  29.0 s; reboot-cmd->SSH 51.0 s. Films: Pi `cam/a9-boot1/`, card `/root/a9-films/boot1-fbdev-618.avi`.
+- **RB1 (geode + std 618 — WRONG CONFIG, 07:00-07:19 UTC)**: `xo-kernel try devmem` REFUSED
+  (lock held by my own pre-sequence renewal; xo-kernel needs the lock FREE to switch kernels)
+  -> landed on std 618, no /dev/mem -> **geode_drv terminated X ~11 s after start** ("Server
+  terminated with error (1)", Xorg log pulled to artifacts `xorg-from-card.log`). Sugar stack
+  died with X; boot script recorded FAILED (no session bus). Data point: **geode needs /dev/mem**
+  — the devmem pairing is load-bearing, not conventional. Fixes applied: orchestrator FATAL
+  detection now covers the drive log + FAILED marker (5043dc7); boot-script EE grep fixed
+  (`(EE)` not `[EE]`, broken since 38) + Xorg log copied to artifacts (533e642); chroot-wrapped
+  probe (d903753).
+- **RB2 (COUNTED 1/3: geode + kdevmem, 07:20-07:37 UTC)**: try devmem ARMED with lock free;
+  kernel 6.18.66-olpcmodern-kdevmem, /dev/mem present; geode X up (5 cosmetic EEs: vesa/dri/
+  V_BIOS/1NT10 — X + input fine); **start->home 33.0 s**; chroot probe connected but ListNames
+  -> NoReply (root-peer quirk; WARN as designed — launches confirm registration);
+  **Calculate 5a=16.94/5b=22.89, Oficina 5a=17.47/5b=23.02**, both stop rc=0/GONE 0.0 s;
+  bench rc=0; DONE 07:36:44. reboot-cmd->SSH 54.3 s. Film: Pi `cam/a9-rb2/`, card copy next.
