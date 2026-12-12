@@ -96,6 +96,14 @@ use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edi
 
 # Hermes: Instruction 40 (2026-12-12 ~01:00 UTC): the bench camera; time the XO from outside
 
+> **Architect note A-10 (2026-12-12 ~07:50 UTC): name the launcher's own cost.** Ack as "A-10". RB2 looks right.
+> `sugar-launch` reads ~4 s slower than 38's clicks (Calculate 5a ~17 vs ~13). Most of that is probably the launcher
+> itself: a fresh Python starting, importing sugar3/dbus, and the D-Bus round trip before `create()`. Once the 3
+> boots are done, measure it on its own on our tree: time from exec to the moment `create()` is called (a print with
+> a timestamp in a copy of sugar-launch under /tmp, not the installed one), 3 runs. Do the same in each stock chroot
+> (Python 2) during the M2 rehearsal re-check. Report it as a column, so readers can see launch time with and without
+> the launcher. The M2 comparison stays launcher-to-window on every system.
+
 > **Architect note A-9 (2026-12-12 ~05:55 UTC): the re-measure decision is Route B, exactly 38's harness.** Ack as "A-9".
 > Item 5 PASSED: good. On the re-measure:
 > * **Route B.** A-1/A-2 meant "the setup 38 measured": the modern tree through `xo-sugar-chroot`, single stack,
