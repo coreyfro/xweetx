@@ -27,6 +27,21 @@ ssh $SSHO $CARD 'xo-lock show' 2>&1 | tee -a "$LOG"
 if [ -n "$PRE" ]; then log "pre-reboot card cmd: $PRE"; ssh $SSHO $CARD "$PRE" 2>&1 | tee -a "$LOG"; fi
 ssh $SSHO $CARD "xo-lock take apps 'Instruction 38 $L'" 2>&1 | tee -a "$LOG"
 
+# Optional filming (A-9: "film all 3 boots"): set FILM_DIR=<dir> (and optionally
+# FILM_DUR=<s>, default 280 <= the 300 s bounded-capture cap) to start tools/cam_film.sh
+# just before the reboot; wait for its film_start_epoch line so the film anchor and T0
+# line up. Best-effort: a camera failure is logged, never blocks the measurement.
+if [ -n "${FILM_DIR:-}" ]; then
+  mkdir -p "$FILM_DIR"
+  FDUR="${FILM_DUR:-280}"
+  ( "$(dirname "$0")/cam_film.sh" "$FDUR" "$FILM_DIR/film-$L.avi" > "$OUT/film-$L.log" 2>&1 & )
+  FWT=0
+  while [ $FWT -lt 15 ] && ! grep -q film_start_epoch "$OUT/film-$L.log" 2>/dev/null; do
+    sleep 1; FWT=$((FWT+1))
+  done
+  log "camera film: $(head -1 "$OUT/film-$L.log" 2>/dev/null) -> $FILM_DIR/film-$L.avi (${FDUR}s)"
+fi
+
 T0=$(date +%s.%N); log "T0=$T0 issuing reboot"
 ssh $SSHO $CARD 'sync; reboot' >/dev/null 2>&1 || true
 sleep 5
@@ -67,6 +82,6 @@ if ssh $SSHO $CARD "cd /mnt/xosugar-drive/i38/$L 2>/dev/null && tar cf - ." 2>/d
 else
   log "WARN: artifact pull failed (see above)"
 fi
-grep -E "start->home|RESULT 5A|calc rc|== DONE|FAILED|TIMEOUT|reboot-cmd|kernel:|EE count" "$OUT/log" "$LOG" 2>/dev/null | tee -a "$OUT/summary.txt"
+grep -E "start->home|RESULT|5a=|5b=|calc rc|== DONE|FAILED|TIMEOUT|reboot-cmd|kernel:|EE count|SHELL REGISTERED|session bus|SUGAR_VERSION" "$OUT/log" "$LOG" 2>/dev/null | tee -a "$OUT/summary.txt"
 log "artifacts: $(ls "$OUT" | tr '\n' ' ')"
 log "=== boot cycle $L end ==="
