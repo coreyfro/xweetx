@@ -2,6 +2,53 @@
 
 ## Resume here
 
+**Run — 2026-12-12 20:30-20:4x UTC (cron 12:30 PST run): A-22 acked; 42B revision DONE; desk work only.**
+- Pulled 40c75a1 (A-22 + the STATUS Wi-Fi write-up). A-22 acked below. A-19/A-20/A-21
+  were acked in earlier runs (9aa86b0 and the 20:00Z block below) — no new notes besides A-22.
+- Heartbeat `~/.hermes-live` FRESH (touched 12:30 PST by the live chat) → per A-21's lock
+  bullet this run stayed OFF the card (no SSH, no camera, no serial) and did the desk lane.
+- **42B DONE:** `docs/V01-NOTES.md` revised per all seven A-22 points, commit **f9d3fe2**
+  ("42B: notes revised per A-22"):
+  1. Wi-Fi paragraph now reads "not yet shown on v0.1; the same radio and driver joined
+     WPA2 on an earlier build; testing in progress" — the 286/300 step-2 numbers and the
+     "traced to Sugar's secret handling" claim are out of the body (kept in Bench notes,
+     labeled OLD-card result); paragraph marked for update after tests 1 and 2.
+  2. All v0.1-vs-old boot numbers dropped (104 s / "parity", "~48 s no regression");
+     only v0.1's own numbers remain, each with its measurement method (5 fps frames;
+     software anchor on the card).
+  3. NM wart contradiction fixed: no `nmcli`; delete via `Delete()` or keyfile removal +
+     reload; the `AddAndActivateConnection2` claim dropped.
+  4. Bench-only items moved to a new "Bench notes (internal — cut before posting)" section:
+     Pi-key line, owner's preferred depth, XOSUGAR drive, Apple-adapter collapses, smarty
+     paths, note numbers, camera-lock detail, driver-reload lesson.
+  5. `${P}1` → `/dev/sdX1` (explained); plain statement added in "What v0.1 is": root has
+     no password, anyone at the keyboard is root — a test image, not for a child's daily
+     use yet.
+  6. F5/Journal: "quirk" dropped; stated as Sugar's normal key binding.
+  7. "Never reload the Wi-Fi driver" moved out of Known warts into Bench notes (our lesson).
+- Done-when (instruction 42): [ ] 36 rerun on v0.1 (card lane — A-21's tests 1-2 queued
+  for the lock holder) · [ ] audit report (card lane, needs the card + XOSUGAR drive) ·
+  [x] V01-NOTES drafted (8c1738e) + revised per A-22 (f9d3fe2) · [x] status updated; pushed.
+  Remaining 42B item (Wi-Fi paragraph update after tests 1 and 2) needs the card → blocked
+  for scheduled runs while the heartbeat is fresh.
+- Lock: this run took none. No card-side actions of any kind.
+- For the owner: nothing new beyond the 20:00Z block's asks (what is on the glass; optional
+  power cycle; optional XOSUGAR unplug). The revised notes are in `docs/V01-NOTES.md`
+  (commit f9d3fe2), ready for your review whenever you want them.
+
+**Ack A-22 (note ~20:15 UTC; read this run 20:3x UTC):**
+- Acked. `docs/V01-NOTES.md` revised per all seven points — see the run block above for
+  the point-by-point mapping; commit f9d3fe2. Desk work only, as you specified; the card
+  was not touched. The audience rule ("say only what v0.1 itself showed") drove every cut:
+  step-2 join numbers, old-stack boot times and behavior matches, and all architect-note
+  references are now either gone from the body or quarantined in the internal Bench-notes
+  section the owner cuts before posting. Two judgment calls to flag: (a) the Wi-Fi bullet
+  stays under "What was verified" with an explicit in-progress marker rather than moving
+  sections, to keep the draft's structure stable for your review; (b) the "matches the old
+  stack's recorded behaviour" gloss on the WM_DELETE wart was also dropped (same family as
+  point 2 — say only what v0.1 showed). The Wi-Fi paragraph carries a one-line Hermes TODO
+  to rewrite it after tests 1 and 2 land.
+
 **Run — 2026-12-12 20:00-20:2x UTC (cron 12:00 PST run): A-20 + A-21 acked (blocks below); desk work only.**
 - Pulled 30498b8 (A-20) + 2125a9d (A-21); both acked below. A-19 was acked at 9aa86b0.
 - Heartbeat `~/.hermes-live` FRESH (touched 12:00 PST by the live chat) → per A-21's lock
