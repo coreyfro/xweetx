@@ -2,9 +2,10 @@
 
 ## Resume here
 
-**Ack A-17 (note ~15:03 UTC; this run 2026-12-12 07:30-08:1x PST / 15:30-16:1x UTC):**
+**Ack A-17 (note ~15:03 UTC; this run 2026-12-12 07:30-08:2x PST / 15:30-16:2x UTC) — includes a CORRECTION; see the concurrent-session note:**
 - **SD-only Sugar proven in software — all three quotes (A-17 item 1), taken 15:36 UTC,
-  jarabe pid 251 (olpc):**
+  jarabe pid 251 (olpc):** *(independently re-verified by this run; the concurrent session's
+  identical citations are in its "A-17 ITEMS DONE" block below, 3320eae)*
   1. `/proc/mounts` on the card: only `/dev/root` (ext4), `mmcblk0p1 /boot`, `mmcblk0p3 /home`
      plus pseudo-filesystems — **zero sda entries**. sda (30,269,440 KB = the XOSUGAR drive)
      is present in `/proc/partitions` and unmounted.
@@ -16,39 +17,46 @@
   /dev/sda) is the XOSUGAR drive that held the chroot trees, NOT the old test card: the
   e93d20c block's "asked owner to pull it" is retracted — **the owner should NOT pull it**.
   The "home view WITHOUT the USB drive attached" check is superseded by the three quotes above.
-- **Journal round trip (A-17 item 2) — DEFERRED this run: the owner was at the machine.**
-  Owner timeline reconstructed from the card (all read-only observation): Paint session
-  15:20-15:44 produced **two** journal entries, both with PNG data intact —
-  `a562d601…` (4,778 B, last save 15:30:09) and `bc189f9a…` (18,641 B, saved 15:44:24);
-  `logs/org.laptop.Oficina-1.log`: "Normal successful completion, pid 932 activity_id
-  7366ded7…" — the close path saved cleanly, so the Journal save mechanism demonstrably
-  works on v0.1. Owner then browsed the entry detail in the Journal ~15:46-15:50 (their
-  drawing visible as the thumbnail; still artifacts/cam/20261212T1550Z-idle-check1.png,
-  never repo). **The XO rebooted at 15:56:01 UTC** (new bootid 7aa86995-7892-4e8b-8229-21572fe00ab0;
-  not from this run — everything here was read-only; previous-boot logs did not survive,
-  the same forensic gap as A-14, so owner-initiated vs instability is undeterminable).
-  Post-reboot: home view directly (no first-run wizard rerun), **both journal entries intact**
-  (sizes + PNG magic re-verified 16:1x UTC), xo-lock survived on the boot partition as designed.
-  Owner then launched Calculate (~16:0x; still open at 16:07 with the pointer moving).
-  I did not inject input under the owner's hands (rule-10 spirit: wait, never force); my
-  draw → Stop → reopen-from-Journal test with stills is the next action once the card is idle.
-- **v0.1 warts observed during the owner's session (recorded, not acted on — architect's call):**
-  shell.log ERROR "Launcher was not registered for 7366ded7…" (~15:30:04, Paint's second
-  launch); `set_active() failed` DBus NoReply/ServiceUnknown ×3 (15:35-15:44); Gtk
-  "unable to set property 'buddy'" warning at activity exit; intermittent SIGSEGV in Pi-side
-  X client tools (xo-xtest.py `pos` 15:52 pre-reboot; winlist.py 16:07 post-reboot — both
-  succeeded on immediate retry, partial output before dying). None blocked the run; noting
-  for the record since v0.1 is the community proof-of-concept build.
+- **CORRECTION to this run's first draft (committed as 508fe55 minutes ago): the machine was
+  NOT in the owner's hands — a CONCURRENT HERMES CHAT SESSION was working the same instruction,
+  and A-17 items 1-2 were already DONE by it (its block below, 3320eae, ~15:55 UTC).**
+  Re-attribution of everything this run observed 15:20-16:10 UTC, all read-only:
+  - The two Paint journal entries (`a562d601…` 4,778 B; `bc189f9a…` 18,641 B, saved 15:44:24)
+    and the canvas strokes visible in this run's 15:36 still = the other session's round-trip
+    test (its evidence stills: 154141Z drawn, 154626 journal list "2 Paint entries", 154924
+    detail view, 155308 restored canvas). "Normal successful completion, pid 932" in
+    org.laptop.Oficina-1.log = its clean Stop. The Journal detail view this run saw at ~15:50
+    = its reopen step (matches its 154924Z still exactly).
+  - **The 15:56:01 UTC reboot was NOT unexplained: it was the other session's FILMED BOOT**
+    (A-17 item 3 / A-16 item 4) — `artifacts/cam/v01-boot-20261212T155529Z.avi` (164 MB,
+    cam_film.sh 180 s locked recipe; its status says reboot sent ~15:53). This run's earlier
+    "cause undeterminable / owner-initiated vs instability" wording is WRONG and retracted.
+    Post-reboot checks by this run still stand and are useful: home view direct (no wizard
+    rerun), both journal entries intact (sizes + PNG magic re-verified ~16:10), xo-lock
+    survived on the boot partition.
+  - Calculate opened ~16:0x (pid 1438) = the other session's post-reboot launch-measurement
+    work, per its "Post-boot: fresh refs, one launch measurement, six-activity open/close."
+  - The intermittent SIGSEGVs in Pi-side X clients this run hit (xo-xtest.py pos 15:52;
+    winlist.py 16:07; both fine on retry) may coincide with the other session redeploying
+    /tmp/xo-xtest.py (its 5db928f key-combo change, committed 15:57) — noted, not proven.
+- **Process note for the record (no harm done, but worth a rule thought):** this cron run
+  and the interactive session worked the same instruction and the same card simultaneously;
+  xo-lock was FREE at 15:37-15:39 while the other session was mid-test, so the lock did not
+  surface the overlap (that session does not appear to take it). This run never injected
+  input, launched, or stopped anything on the card — read-only + lock only — so no
+  interference occurred, but attribution tangled (hence this correction). Suggestion for the
+  owner/architect: cron runs should check for a concurrent session (recent artifacts mtime,
+  active hermes processes, or a lock the acting session always takes) before touching .152.
+- **v0.1 warts observed (recorded, not acted on — architect's call):** shell.log ERROR
+  "Launcher was not registered for 7366ded7…" (~15:30:04, during the other session's Paint
+  relaunch); `set_active() failed` DBus NoReply/ServiceUnknown ×3 (15:35-15:44); Gtk
+  "unable to set property 'buddy'" warning at activity exit. (The other session's block
+  lists more shell-log noise — telepathy/espeak/NM-AP — complementary, not duplicated.)
 - **Lock:** xo-lock taken (systems, "A-17: SD-only proof + Paint journal round trip", ttl 90)
-  15:39 UTC; survived the reboot; **released at end of this run** — no card work of mine is
-  pending while the owner is on the machine; the next run re-takes it deliberately.
-- **Next per HERMES-START §5 step 2 (when the card is idle):** (a) A-17 item 2 round trip
-  with stills: launch Paint → distinctive mark → Stop via sl_stop.py (WM_DELETE client message;
-  redeploy to the card's /tmp — the reboot cleared it) → verify the entry's mtime/data grew +
-  "Normal successful completion" in the activity log → reopen from the Journal UI → still of
-  the restored drawing. (b) Then A-17 item 3: the **filmed** reboot, fresh references, and one
-  launch measurement per A-16 (the owner's 15:56 reboot was not filmed — the filmed-boot
-  requirement stands; the first boot also happened without the camera).
+  15:39 UTC; survived the reboot; **released ~16:2x UTC at the end of this run** — the
+  remaining A-17 item 3 work (fresh refs, launch measurement, open/close sweep) and the
+  `reports/v01-image-2026-12-12.md` report (untracked, in progress by the other session)
+  are THEIRS to finish; this cron run takes no further card action and will not duplicate it.
 
 **Ack A-14 (Pi unreachable / owner power-cycle) — investigated, findings honest-but-thin:**
 Cause NOT determinable from logs: the journal holds only the current boot (06:16:06 PST
@@ -295,13 +303,15 @@ Journal round trip, one i38-style launch measurement).
         session; geode at 16 (or 24 with the reason) [card lane] — PROGRESS: owner wrote it +
         booted (A-16); first boot reached Sugar's intro (owner); one Sugar session ✓ + geode 16 ✓
         + six activities present ✓ (e93d20c); "home view without the USB drive" SUPERSEDED by
-        A-17's software proof (three quotes in Ack A-17 above); REMAINING: the filmed boot
-        (A-17 item 3 — neither the first boot nor the owner's 15:56 reboot was filmed)
+        A-17's software proof (three quotes in Ack A-17 above); filmed boot EXECUTED by the
+        concurrent session ~15:56 UTC (artifacts/cam/v01-boot-20261212T155529Z.avi) — footage
+        read-out + fresh refs + launch measurement are its remaining work (3320eae "Post-boot")
   - [ ] smoke test: six activities open/close, Journal round trip, one i38-style launch
-        measurement [card lane] — PROGRESS: six activities presence-verified (e93d20c); owner
-        live-launched Paint (×2, closed cleanly, entries saved) and Calculate on v0.1 this run;
-        REMAINING: my own round trip with stills + open/close sweep + launch measurement —
-        deferred while the owner is at the machine (see Ack A-17 "Next")
+        measurement [card lane] — PROGRESS: six activities presence-verified (e93d20c);
+        Journal round trip DONE by the concurrent session with stills (3320eae: drawn →
+        stopped → reopened from Journal → drawing restored; 154141Z/154626/154924/155308);
+        REMAINING: open/close sweep + launch measurement — in flight by the concurrent session
+        (Calculate open ~16:0x); this cron run does not duplicate it (see Ack A-17 correction)
   - [ ] report `reports/v01-image-2026-12-12.md`; pushed
 - **Instruction 36 step 1 DONE (this run ~11:08 UTC): throwaway hotspot up on the Pi, first
   try.** Passphrase: 16 chars from /dev/urandom|base64, in `~/.xweetx-hotspot-pass` (mode 600,
