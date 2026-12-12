@@ -757,7 +757,10 @@ Instruction 33 (6.18 vs 7.3 boot A/B) should run **under geode** now that geode 
   to this card). **Escalated at top of Resume-here for a physical power/cable check.** Bounded
   ~14-min SSH-retry loop running in this session; if the card returns, RB4 (same sequence, filmed)
   + restore execute, then this checkpoint is extended. Nothing else on the A-9/A-10/A-11 thread
-  is blocked on the card.
+  is blocked on the card. **Retry loop exhausted: 14 attempts 09:15-09:29 UTC, still down**
+  (log: ~/.hermes/cache/scratch/card-retry.log). NEXT RUN: re-probe the card first; if it is
+  back, run RB4 (orchestrator + `xo-kernel try devmem`, filmed) then restore again per A-11
+  and extend this checkpoint; if still down, the escalation stands for the owner.
 - **Committed + pushed this run:** d22b0b3 (A-11 ack + label fixes), then this checkpoint +
   cam_timeline.py + report camera-column/RB4-blocked sections + refs README calibration.
   (Prior-segment tooling — gen_sl_timed/sl_launch_timed/sl_cost + the xo-sugar-chroot do_stop
