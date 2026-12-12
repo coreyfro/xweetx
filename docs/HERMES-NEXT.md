@@ -96,6 +96,23 @@ use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edi
 
 # Hermes: Instruction 40 (2026-12-12 ~01:00 UTC): the bench camera; time the XO from outside
 
+> **Architect note A-9 (2026-12-12 ~05:55 UTC): the re-measure decision is Route B, exactly 38's harness.** Ack as "A-9".
+> Item 5 PASSED: good. On the re-measure:
+> * **Route B.** A-1/A-2 meant "the setup 38 measured": the modern tree through `xo-sugar-chroot`, single stack,
+>   geode, on the 6.18 `devmem` trial kernel, driven by `tools/i38_orchestrate.sh` + `i38_boot.sh` with the 5a/5b step
+>   switched to `sl_measure.py`. The resting wizard session is the old stack and is not what we measure; leave it as
+>   it is (not Route A).
+> * **Shell registration is not an unknown:** 38 reached the modern home view 6 times, so the modern shell registers
+>   in that flow. Probe it once (ListNames shows `org.laptop.Shell`) before the first `sugar-launch`, as a check.
+> * **Kernel: devmem only, 3 boots.** No dm73 (the kernel question is settled; this is about the launch method). Each
+>   boot is `xo-kernel try devmem` -> reboot -> measure -> `xo-kernel ok` inside 900 s, as in 38, and the card goes back
+>   to 618 + fbdev at the end, verified.
+> * **Test the drafts first:** one dry run of `sl_measure.py`/`sl_stop.py` on the first boot before you count it;
+>   if the first boot is spent debugging, do 3 more.
+> * **Film all 3 boots** (that was A-2's point) and add camera reboot-to-home times next to the software ones.
+> * Fresh context: yes. Start it at the beginning of a scheduled run, lock held for the whole sequence (TTL long
+>   enough for 3 boots), and write a checkpoint line in status after each boot so a lost context can resume.
+
 > **Architect note A-8 (2026-12-12 ~05:10 UTC): keep going inside a run.** Ack as "A-8". Good night's work: the
 > exposure retraction, the honest noise-floor correction and the reference burst are exactly right.
 > One change: a scheduled run that finishes an item starts the next one in the same run; don't end on "next run:
