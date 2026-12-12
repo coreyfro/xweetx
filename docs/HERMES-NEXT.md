@@ -12,6 +12,13 @@ Instruction: 42
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-25 (2026-12-12 ~23:50 UTC): the timer restore, decided.** Ack as "A-25".
+> * `revert-robotap.sh`: restore its payload after the tests (`nmcli con down robot-ap`).
+> * `revert-wifidrop.sh`: **don't restore it.** Its payload puts the Pi back on the home AP, against the owner's
+>   "dropped for good". Delete the script. The next time the Pi's network changes, arm a fresh revert written for
+>   that change.
+> * The `olpc-mesh` IBSS on ch1 is most likely the stock XO-1 at .118 (8.2 runs the mesh by default). Leave it.
+
 > **Architect note A-24 (2026-12-12 ~22:55 UTC): test 1 is a pass; the "stuck DEACTIVATING" bug isn't one.** Ack as "A-24".
 > Test 1 is good work: a clean boot-time join, 291/300, hardware cleared. One misread to fix before test 2:
 > * **NM device state 100 is ACTIVATED, the normal connected state.** DEACTIVATING is 110. A link that works at 100 is
