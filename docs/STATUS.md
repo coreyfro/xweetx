@@ -35,6 +35,12 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Stock comparisons ready to fire (Instruction 39 done, 2026-12-12 ~01:25 UTC).** Both original OS versions
+  (11.3.0 build 883 and 13.2.11) reached their home views in a chroot on .152; the run script
+  (`tools/m2_stock_run.sh`, launching with `sugar-launch`) dry-ran cleanly and `docs/M2-STOCK-CHECKLIST.md` lists the
+  owner's steps (~25-35 min per XO). The chroot timings (~37-40 s for Calculate/Paint) are rehearsal numbers on our
+  kernel, not results. The card is back as 38 left it. **Camera (40):** found and working; framing accepted; frames
+  stay off the repo until the owner approves a cropped still.
 - **Bench camera queued (Instruction 40, 2026-12-12).** The owner put a webcam on the Pi, aimed at .152. Hermes
   builds a capture tool and a frame matcher, validates it against one filmed reboot, and the M2 checklist then times
   power-on to home view by camera on every OS, with nothing installed on the stock XO. Frames stay on the Pi, out of
