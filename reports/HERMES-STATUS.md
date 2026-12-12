@@ -2,6 +2,28 @@
 
 ## Resume here
 
+- **A-5/A-6/A-7 + A-7 update (8b1ba52) ACKNOWLEDGED; DISPLAY ANOMALY RETRACTED;
+  camera LOCKED + VERIFIED (cron ~03:30-04:10 UTC).** A-7 settled it: the white
+  glass was the CAMERA's auto-exposure, not the panel/DCON — the owner saw the
+  wizard directly; anomaly + DCON suspicion retracted (report §"DISPLAY ANOMALY
+  RETRACTED"; A-6 step-1 evidence: bezel control region brightened WITH the
+  screen 30 -> 162-229 while X stayed constant; post-re-bolt MAD 107.6 =
+  exposure too). A-5's retained check taken (xset q timeout 0 — quoted in
+  report); olpc_dcon STAYS (WP-05); "idle XO must not go white" = a v0.1
+  concern for a later locked-camera look. Camera LOCKED per A-6 step 2 after
+  the owner's 03:29:25 replug: manual 232 / gain 0 / WB 4600 K / plf 60 Hz;
+  cam_grab.sh re-applies per grab and refuses unlocked frames. A-7 update
+  (~04:00): keep the reported values, slight underexposure wanted, rule = "no
+  channel clipped at 255 over the screen" — VERIFIED over 3 grabs: screen mean
+  140.0 exact, px-at-255 = 0/0/1 (one flickering edge px = sensor noise), bezel
+  ~17.7 deep blacks; values KEPT, recipe unchanged (report §"Camera lock
+  recipe"). CORRECTION: the earlier "identical to 0.1 / 0-1 MAD floor" did not
+  reproduce — real floor ~5 MAD (no drift, no clipping; far below the 30+ MAD
+  thresholds in use). OWNER (optional, non-blocking): if you want the lock
+  darker than 232, say your values in chat. NEXT (§5 step 2a, item 4):
+  references re-taken from the LOCKED camera (warm-restart burst, label,
+  refs/) — the 02:42 AE-era frames are history only; then item 5 filmed
+  validation, then the A-2 sugar-launch re-measure.
 - **INSTRUCTION 40 STARTED ~01:35 UTC (bench camera, ca0f0a7)** — done-when copied
   from the instruction:
   - [x] Camera found on the Pi, settings locked + recorded — DONE ~01:55 UTC:
@@ -44,13 +66,14 @@
         olpc_dcon module; camera AE/AWB unlocked is a separate calibration gap).
         Full write-up in reports/bench-camera-2026-12-12.md "Reference-frame
         run".
-        NEXT STEP (next cron run): the DISPLAY ANOMALY below now gates this —
-        reproduce it under control first (restart + still every ~10 s / 5 min;
-        DCON-module comparison if the architect okays rmmod), then take the
-        FINAL reference set from the bolted mount (A-4): dark, wizard/desktop,
-        home view, with AE locked/settled; no hang/error frame occurred (clean
-        boot). Boot-stage candidates from the 02:42 cycle are kept as candidates
-        only (they pre-date the final mount).
+        NEXT STEP (next cron run): ~~the DISPLAY ANOMALY gates this~~ CLEARED
+        (A-7 ~03:55 UTC: retracted — camera AE, not the panel). Take the FINAL
+        reference set from the bolted mount (A-4) WITH THE LOCKED CAMERA
+        (A-6 step 3; recipe in the report): warm-restart burst -> dark, kernel
+        console, firmware/boot splash, wizard/desktop (+ home view when
+        reachable); no hang/error frame expected (clean boots so far). The
+        02:42-cycle frames are AE-era history only. Then item 5 filmed
+        validation, then the A-2 sugar-launch re-measure (A-3 order).
   - [ ] Verification: film a warm reboot of the card's resting setup at 5 fps;
         camera-detected timings match the software log within 1 s [45m] — gate
         REMOVED by A-3; runs after the references (A-3 order). Note: cam_grab.sh
@@ -88,12 +111,16 @@
   still done (02:59:41: MAD 107.6 vs the old frames -> above threshold, so per A-4
   the references will be taken FRESH from this mount and treated as final); framing
   consistent with the accepted aim, privacy fine (same dark out-of-focus shelf strip
-  at frame-left, nothing identifiable, no people). **BUT references are on hold —
-  see the display anomaly below.** Then carry on with A-3's order once the glass
-  reliably mirrors X.
-- **DISPLAY ANOMALY on .152's resting stack (found ~02:59 UTC, cron run) — the
-  glass no longer mirrors X; camera references + item 5 validation blocked until
-  resolved:**
+  at frame-left, nothing identifiable, no people). References were put ON HOLD
+  by the display anomaly — **HOLD CLEARED by A-7 (anomaly retracted: that
+  MAD 107.6 was camera exposure too)**; refs now wait only on the locked-camera
+  re-take (top bullet), then carry on with A-3's order.
+- **~~DISPLAY ANOMALY~~ RETRACTED ~03:55 UTC (A-7) — it was the camera's unlocked
+  AE, not the glass; kept struck-through for history** (found ~02:59 UTC, cron
+  run; full retraction + numbers in reports/bench-camera-2026-12-12.md
+  §"DISPLAY ANOMALY RETRACTED"): the camera view no longer mirrored X; camera
+  references + item 5 validation were blocked until resolved — gate now CLEARED
+  (refs wait only on the locked-camera re-take, top bullet):
   - Facts: after the 02:42:56 warm restart the glass showed the wizard correctly
     for ~30 s (02:43:22-35, MAD 0.8-11 vs pre-restart refs), then degraded:
     "faint" 02:50:43 (MAD 84), a step to "dim wizard" ~02:54:08 (MAD 110 vs prior,
@@ -118,17 +145,16 @@
     (b) owner interaction during the re-bolt window (~02:50-03:00, owner is at
     the bench) — asked in For the owner; (c) idle-triggered degradation unrelated
     to either.
-  - **Questions for the architect:** (1) should the out-of-tree olpc_dcon module
-    be in the resting card build at all for measurement runs — or was it expected
-    there (WP-05 hardware trial)? (2) Does a white-glass-X-correct state have
-    design meaning for M2 (the camera exists precisely to see what xwd cannot —
-    this anomaly is exactly that class)? (3) Any objection to a controlled
-    reproduction next run (restart + still every ~10 s for 5 min, and comparing
-    with the DCON module removed via rmmod if that is safe on this build)?
-  - Impact: item 4 (references) and item 5 (filmed validation) wait on this —
-    refs taken against a lying glass would poison every future MAD comparison.
-    Nothing on the card was changed beyond the two reversible `xset dpms force`
-    calls (timeouts are 0, so no persistent effect). Card otherwise as found.
+  - **Questions for the architect:** ANSWERED — (1) olpc_dcon stays in the card
+    build (A-5: yes, WP-05, v0.1 needs it); (2) design meaning: yes — "an idle
+    XO must not go white" is a v0.1-class concern, fix (driver fb-blank hook vs
+    X/session setting) is the architect's call (A-5); moot for THIS event per
+    A-7, stands for a later locked-camera idle look; (3) controlled reproduction:
+    dissolved — the owner's direct look settled it (A-7).
+  - Impact: CLEARED ~03:55 UTC — refs wait only on the locked-camera re-take
+    (top bullet); nothing on the card was changed beyond the two reversible
+    `xset dpms force` calls (timeouts are 0, so no persistent effect). Card
+    otherwise as found.
 - **Architect note A-3 (0e8e04e, 2026-12-12 ~02:40 UTC) ACKNOWLEDGED — "A-3 doing"
   (cron run ~02:55 UTC):** gate removed; do NOT wait for the re-bolt. Order now:
   (1) reference frames, (2) the filmed warm-reboot validation, (3) the sugar-launch
@@ -279,23 +305,28 @@
   still before any timed run (A-2); (2) the still-open question from before: may
   Hermes include a CROP of a framing still in the report? (privacy rule: cropped
   stills need your OK via this file; until then no camera image goes in the repo.)
-  Settings locked: MJPG 1920x1080@15, node re-resolved by USB id each grab.
+  Settings locked: MJPG 1920x1080@15, node re-resolved by USB id each grab —
+  plus AE/exposure/gain/WB/plf locked ~03:53 UTC per A-6 step 2 (cam_grab.sh
+  re-applies + verifies per grab; unlocked frames are refused).
 - **Instruction 36 (Wi-Fi) needs ONE thing from you when convenient (you're ill —
   no rush):** the Pi's only uplink is Wi-Fi (wlan0) right now and eth0 shows no
   link, so 36's step 0 safety rule stops it — a throwaway hotspot on wlan0 would
   cut the Pi's internet and Hermes' own SSH to smarty/.152 mid-run. Plug an
   Ethernet cable into the Pi (any LAN port) and say so here; 36 then runs
   unattended from its step 0. (The architect's queue note anticipated this.)
-- **Two quick things about the XO at the bench (Instruction 40, ~03:05 UTC):**
+- **XO at the bench (Instruction 40): white-glass question RESOLVED ~03:55 UTC —
+  no action needed; ONE OPTIONAL thing left (you're ill — no rush):**
   (1) Thanks for bolting the camera mount down — A-4 acknowledged, re-check done.
-  (2) The XO's SCREEN may be showing BLANK WHITE right now even though the system
-  behind it is healthy (X itself still draws the normal wizard page — we verified
-  over SSH; it's the panel/display path). We're investigating (a suspect: the
-  DCON driver module on this card build). **Did you touch, click, or press
-  anything on the XO itself while you were re-bolting the mount (~02:50-03:00)?**
-  One line here helps us separate "your interaction" from "boot-time glitch".
-  Nothing is broken beyond the glass for now; measurements use X's own captures
-  until the panel path is sorted.
+  (2) ~~The XO's SCREEN may be showing BLANK WHITE right now… Did you touch
+  anything on the XO itself while re-bolting?~~ RESOLVED: your direct look at the
+  glass (it showed the wizard) + architect note A-7 settled it — the white view
+  was the BENCH CAMERA's auto-exposure drifting, not the panel. Nothing was
+  broken beyond the glass ever; the DCON suspicion is withdrawn. The camera is
+  now LOCKED (AE/exposure/gain/WB/plf pinned; recipe in the report), so this
+  class of drift can't recur — every grab refuses to run unlocked.
+  (3) OPTIONAL (A-7): the locked still uses exposure 232 / WB 4600 K / gain 0.
+  If you'd previously adjusted the camera to your taste and want it matched,
+  say your values in chat and I'll set them; otherwise the lock stays as is.
 
 **Display "anomaly" — CORRECTION: no power cycle needed; request withdrawn.**
 
