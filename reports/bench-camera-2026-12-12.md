@@ -499,3 +499,129 @@ numeric). Post-run verification 05:16 UTC: xo-lock FREE and released, wizard
 on screen (xwd 2160875 B = the 16bpp resting signature), no reboot since
 run-2's boot (uptime -s 04:45:43), camera idle (no ffmpeg/cam_grab/v4l2
 processes). Card left as found.
+
+## A-9 re-measure results + A-10 launcher cost (cron run 2026-12-12 ~08:30-09:05 UTC)
+
+### A-9 Route B — sugar-launch 5a/5b, every cycle (all times UTC 2026-12-12)
+
+Method throughout: Instruction 38's harness (`tools/i38_orchestrate.sh` +
+`i38_boot.sh`), 5a/5b via `tools/sl_measure.py` (chroot + setuid olpc +
+injected env + execve sugar-launch inside the tree), `sl_stop.py` between
+launches, films on the Pi (`cam/a9-*`) and card (`/root/a9-films/`).
+
+| Cycle | Config | Status | reboot→SSH | start→home | Calc 5a/5b | Oficina 5a/5b | bench | Camera home t |
+|---|---|---|---|---|---|---|---|---|
+| a9-boot1 | fbdev + std 618 | dry run — draft validation PASSED | 51.0 s | 29.0 s | 16.06/21.71 | 16.86/21.82 | rc=0 | ≈102 s |
+| a9-rb1 | geode + std 618 | NOT counted — wrong config | — | — | — | — | FAILED | console only |
+| a9-rb2 | geode + kdevmem | counted (label "1/3") | 54.3 s | 33.0 s | 16.94/22.89 | 17.47/23.02 | rc=0 | ≈109 s |
+| a9-rb3 | geode + kdevmem | counted (label "3/3"; see Q-A9-1) | 59.1 s | 29.0 s | 16.83/22.84 | 17.59/23.16 | rc=0 | ≈112 s |
+| a9-restore | fbdev + std 618 | restore verification + 4th reproducibility point | 54.2 s | 29.0 s | 15.92/21.83 | 16.93/22.23 | rc=0 | not filmed |
+
+- **RB1's data point stands:** geode needs /dev/mem — without the devmem kernel
+  geode_drv kills X ~11 s after start. The devmem pairing is load-bearing.
+- **Reproducibility:** across the four valid cycles Calculate 5a spans 15.92-16.94 s
+  (1.0 s) and 5b 21.71-22.89 s; Oficina 5a 16.83-17.59 s, 5b 21.82-23.16 s.
+  fbdev and geode runs agree within that spread; start→home 29.0-33.0 s.
+- **Camera vs software (prior run's frame analysis, 3 s sampling):** home at
+  ≈102/109/112 s vs software-chain prediction 96-104 s — agreement within ~5 s
+  (RB3's ≈112 s sits a few seconds above the predicted band; noted, not chased).
+
+**Q-A9-1 (question for the architect, flagged not resolved):** A-9 asked for
+three devmem boots. The checkpoint labels read RB2 "COUNTED 1/3" and RB3
+"COUNTED 3/3" with no 2/3 checkpoint, and the artifact dirs hold exactly two
+counted devmem boots (a9-rb2, a9-rb3) plus dry boot1 and a9-restore (both
+fbdev+618). The previous run declared Route B complete at 3/3. The data above
+is reported as it stands; if a third counted devmem boot is strictly required,
+one ~18-minute cycle fills it. The count is the architect's call.
+
+### A-10 — the launcher's own cost ("with and without the launcher" column)
+
+Per A-10 (2026-12-12 ~07:50 UTC): measured on the RESTORED stack (std 618 +
+fbdev, modern tree chroot) after the boots, on a clean session.
+
+**Method mapping:** this tree's `sugar-launch` has NO D-Bus Create method — it
+resolves the bundle path via `org.laptop.Shell.GetBundlePath`, then `execve`s
+the activity itself. A-10's "create()" therefore = that final execve handoff
+(`EXECV`), stated here so the number is auditable.
+
+**Tooling:** `tools/gen_sl_timed.py` generates the timed copy from the pristine
+`/usr/bin/sugar-launch` (orig md5 `ba81e942aa73ce1440ad7617d2a7c934`); additions
+only — `A10T` stderr prints at START/IMPORTS/BUS/BUNDLE/CMD/EXECV + a stdout
+flush before execvpe (diff-verified: zero modified lines). Deployed as
+`<tree>/tmp/sugar-launch-timed` (sha256 `3574d907…`, both ends; installed
+launcher untouched, md5 re-checked after the runs). Driver `tools/sl_cost.py`
+(sha256 `47d836eb…`, card python2.7) launches through EXACTLY sl_measure.py's
+proven chroot+setuid+env pattern, 3 runs of org.laptop.Calculate, sl_stop +
+/proc-verify between runs; DBUS/SV/SBV auto-detected (sv=0.122, sbv=47). One
+clock (card), parent t0 + child A10T epochs. Captures:
+`~/Build/Apps/artifacts/a10/` (results + 3 raw run files).
+
+**Results (08:46 UTC):**
+
+| Run | harness WRAP−t0 | interp START−WRAP | imports | bus | GetBundlePath | cmd | **LAUNCHER EXECV−WRAP** | e2e t0−EXECV |
+|---|---|---|---|---|---|---|---|---|
+| 1 | +0.344 | +0.366 | +3.308 | +0.043 | +0.010 | +0.022 | **+3.748** | +4.092 |
+| 2 | +0.341 | +0.361 | +3.316 | +0.034 | +0.016 | +0.022 | **+3.750** | +4.091 |
+| 3 | +0.347 | +0.360 | +3.305 | +0.034 | +0.016 | +0.022 | **+3.737** | +4.084 |
+
+**Launcher own cost: min 3.737 / median 3.748 / max 3.750 s (n=3, spread ±0.013).**
+Column meanings: LAUNCHER = WRAP (wrapper's pre-execve write — excludes fork +
+chroot + wrapper-python harness) → EXECV (activity handoff). interp = kernel
+execve + fresh-interpreter start. imports = the sugar3/dbus/argparse import
+chain. bus = SessionBus + get_object. GetBundlePath = the D-Bus round trip to
+the shell. cmd = ActivityBundle + get_command. harness/e2e carry measurement
+artifacts and are labeled, not headline.
+
+**Finding — A-10's hypothesis confirmed in magnitude, refined in mechanism:**
+- The ~4 s gap between 38's clicks (~13 s) and sugar-launch 5a (~17 s) IS the
+  launcher itself: 3.75 s. 13 + 3.75 ≈ 16.8 ✓ matches the measured 5a band.
+- The D-Bus round trip is NOT the cost: GetBundlePath ≈ 10-16 ms,
+  SessionBus+get_object ≈ 34-43 ms — together < 2% of the launcher cost.
+- The cost is the **import chain**: ≈3.31 s = 88% of launcher cost, plus
+  fresh-interpreter start ≈0.36 s = 10%. (Whether to lazy-import sugar3 is a
+  design call — rule 12 — noted here as numbers only.)
+- Driver-independence holds: measured on fbdev+618; RB2/RB3's geode 5a values
+  (16.83-16.94) agree within the same spread.
+
+**M2 usage (per A-10):** every M2 comparison stays launcher-to-window; this
+column lets readers subtract ~3.75 s (our tree) to see activity-only launch.
+The stock-chroot (Python 2) leg is deferred to the M2 rehearsal re-check, as
+acknowledged.
+
+**Stop-path method note:** WM_DELETE_WINDOW never completed within 30 s in ANY
+run — the three A-10 runs, the restore cycle's two activities, and the orphan
+cleanup below all stopped via sl_stop.py's SIGTERM fallback (KILLED, rc=0).
+The 5a/5b numbers are launch-side and unaffected, but "Stop-by-button saves to
+the Journal" in this chroot flow rests on the activity's signal handling —
+worth a dedicated look if Journal-save verification matters (M2 save/resume).
+
+### Teardown findings: card restored as found + one tool bug fixed
+
+**Card final state (verified ~08:55-09:00 UTC):** std 618 active, fbdev
+(10-fbdev.conf back, proven by a9-restore), trial not armed, xo-lock FREE,
+0 chroot processes, resting old-stack wizard session up — xwd root = 2160875 B,
+the documented resting signature. A-10's instrumented launcher moved out of the
+tree's /tmp to `/root/sugar-launch-timed.a10.used`; `/root` keeps sl_cost.py +
+sl-cost-results.txt (all captures pulled to the Pi).
+
+**Orphan cleanup at run start:** a Calculate activity (pid 1505, started
+08:23:31 UTC, PPid=1) was running before this run's first measurement. Its
+environ identified it as a sugar-launch-pattern launch from the Pi
+(SSH_PUBKEYINFO=pi-hermes, injected SUGAR_*, PWD=/root) — residue of the
+previous cron run's post-cycle verification (last commit 08:05:54 UTC), left
+when that run ended. Stopped via sl_stop.py (KILLED path) BEFORE any A-10
+measurement; the session was clean for all three runs.
+
+**Tool bug found + fixed (A-2 class):** a bare `xo-sugar-chroot stop` (default
+tree classic) silently no-ops against a running MODERN session — `do_stop`
+enumerated `chroot_pids` (exact match on the CURRENT tree's mount `$M`) instead
+of `all_pids` — and STILL released the lock unconditionally, inviting the next
+run onto a busy card. Found live during this teardown (stop printed "stopped"
+with all 10 chroot processes alive and the lock released). Fixed: `do_stop`
+now uses `all_pids` (kills whichever tree's session — the tool's own comment:
+one Sugar at a time) and releases the lock only when nothing survives.
+busybox `sh -n` passed; deployed to the card (`/usr/sbin/xo-sugar-chroot`,
+sha256 `0c763d00…` both ends); smoke-tested at rest (stop no-ops, wizard
+untouched, screen signature unchanged). The correct-tree invocation
+(`XO_SUGAR_TREE=modern … stop`) was proven live mid-teardown: TERM ×10, all
+exited on TERM.
