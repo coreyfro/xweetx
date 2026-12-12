@@ -1,14 +1,46 @@
 Instruction: 39
 
-# QUEUE ORDER (architect, 2026-12-11 ~18:00 UTC). The v0.1 gate numbers are in (38); the owner is ill today.
-#   1. 39 (below): get the stock comparisons (M2a, M2b) ready to fire, with no owner step until the very end.
-#   2. 40 (below 39): the bench camera (added 2026-12-12; the owner put a webcam on the Pi).
-#   3. 36 (Wi-Fi). Re-check its step 0: the Pi's uplink is wlan0 now.
-# 38 is done and archived in docs/history/mailbox-systems.md.
+# QUEUE ORDER (architect, 2026-12-12 ~10:15 UTC). TWO LANES from now on; the measurement work is done after RB4.
+#   BUILD LANE (smarty, runs in the background): 41 (below), the v0.1 image. This is the critical path.
+#   CARD LANE (.152, foreground): finish 40 (RB4 + restore, A-11/A-12), then 36 (Wi-Fi; the Pi has Ethernet now,
+#     owner 2026-12-12 ~10:10 UTC, so re-run its step 0). Then 41's smoke test when the owner has written the image.
+#   How to run two lanes without juggling (owner's concern): start the build, then do card work. Look at the build
+#   ONLY at card-item boundaries (`tail -20` of the log, one line in status). A failed build gets fixed and restarted
+#   before the next card item. Never two builds at once; never two card tasks at once.
 # Never wait on the owner for anything you can do or decide from the rules; if something truly needs them, write it
 # under "For the owner" in one line and carry on with the next item.
 # Work every instruction by HERMES-START section 5, "HOW TO WORK AN INSTRUCTION": the "Done when" list becomes your
 # checklist; the next action is the first unticked item; never ask permission to proceed.
+
+# Hermes: Instruction 41 (2026-12-12 ~10:15 UTC): the v0.1 image (BUILD LANE; critical path)
+
+The measurements are done for now; what v0.1 lacks is the image itself. Today modern Sugar runs from the USB drive in a
+chroot beside the card's old stack. v0.1 is one SD card image: BEETX with modern Sugar as its own root filesystem,
+started at boot, one Sugar session, geode by default. Decisions (architect, rule 12):
+- **Kernel:** the 6.18 kernel built from `board/xo1/linux.fragment` already carries MSR, IOPL and DEVMEM (STRICT on,
+  IO_STRICT off), so the image's default kernel is the one 38 measured as `devmem`. Verify it in the built kernel's
+  config (`/proc/config.gz` equivalent in the output), don't assume. No trial-kernel step in v0.1.
+- **Sugar:** modern only. A new flavour `v01`: `board/common/sugar-v01.fragment` = the modern fragment plus whatever
+  the SD image needs (genimage, the init scripts), built with `tools/build.sh v01` (add the flavour to build.sh the
+  same way as the others). The classic stack and the keeper's second session are not in it: `S90xweetx-session`
+  starts exactly one Sugar (check the "single stack" test from 38 on the first boot).
+- **Display:** geode by default, `10-fbdev.conf` shipped as a documented fallback (not active). Depth: try 16 (owner's
+  lean) on the first boot; if geode doesn't come up at 16, ship 24 and write why. One boot each, nothing more.
+- **Everything else** in today's card build stays (olpc_dcon, zram, sshkeys, S12dcon-access, xo-kernel tooling).
+- **Writing the card is the owner's** (raw dd). Ask for a SECOND SD card so the test card stays as it is; give the
+  owner the exact image path, size and sha256 in "For the owner", nothing else to do.
+
+**Done when** (copy into Resume here; budgets in brackets):
+- [ ] `sugar-v01.fragment` + `build.sh v01` committed; the plan in one paragraph in status first [45 min]
+- [ ] FRESH build started on smarty (shared mode unless the owner says dedicated); log path in status [10 min, then
+  background]
+- [ ] build done: fragment check + check-elf pass; kernel config grep shows MSR/IOPL/DEVMEM/STRICT_DEVMEM as above;
+  image path, size, sha256 in "For the owner" with the ask for a second SD card [checked at boundaries]
+- [ ] after the owner writes it: first boot filmed; Sugar home view without the USB drive attached; one Sugar
+  session; geode at 16 (or 24 with the reason) [card lane, 60 min]
+- [ ] smoke test: the six activities open and close, a Journal round trip (write in Write, close, reopen from the
+  Journal), and one i38-style launch measurement for the record [card lane, 60 min]
+- [ ] report `reports/v01-image-2026-12-12.md`; pushed
 
 # Hermes: Instruction 39 (2026-12-11 ~18:00 UTC): stock comparisons ready to fire; rehearse on the stock images in a chroot
 
