@@ -2,6 +2,49 @@
 
 ## Resume here
 
+**Ack A-14 (Pi unreachable / owner power-cycle) — investigated, findings honest-but-thin:**
+Cause NOT determinable from logs: the journal holds only the current boot (06:16:06 PST
+first entry; `journalctl --list-boots` shows one boot; `last -x` empty — previous boot's
+records did not survive the power cycle). Timeline from available evidence: cron workers
+died 13:30 + 14:00 UTC with SIGTERM (-15/interrupted — processes killed, pre-reboot);
+owner power-cycled ~14:16 UTC. Our changes in that window were wlan0-only (robot-ap
+hotspot bring-up); eth0 and the default route are identical before/after (default via
+192.168.3.1 dev eth0 metric 100 — post-reboot table matches 36 step 0). Cannot prove or
+disprove that hotspot churn contributed; per A-14 item 4, step 3 resumes WITH the
+watchdog (systemd-run --on-active auto-revert, cancelled only after GitHub-over-eth0
+re-check); if the Pi goes unreachable a second time, 36 stops and gets written up.
+**robot-ap: came back by itself after reboot (autoconnect) → TAKEN DOWN per A-14**
+(nmcli con down robot-ap; wlan0 DOWN, verified inactive). Will be brought up
+deliberately for step 3 under the watchdog.
+Leftovers (A-14 item 3): XO saved connection holding the throwaway PSK — removed by
+step 5 cleanup (pending); passphrase file ~/.xweetx-hotspot-pass (mode 600) kept until
+step 5; no servers of mine running (step-2 blob server cleaned at the time); card lock
+state unknown (see smoke-test blocker below). **Cron job c38d63fa6241 survived the
+reboot** (active; its 06:30 run registered; scheduler idle, no worker contention).
+
+**Ack A-15 (SD card on smarty) — read-only identification done:**
+`lsblk -o NAME,SIZE,MODEL,TRAN,RM,MOUNTPOINTS /dev/sda`: sda = USB card reader
+(MODEL "USB3.0 CRW -SD", TRAN=usb, RM=1 = removable), SIZE 0B NOW — the card is out
+(owner wrote the image and pulled it). Stale sda1→/mnt vfat mount from the previous
+card lingers (kernel cache; harmless; clears on reboot or `sudo umount -l /mnt`).
+`/dev/disk/by-id`: usb-Generic-_USB3.0_CRW_-SD_201510191731-0:0 → ../../sda.
+Verdict: removable SD slot, nothing mounted from media (stale mount only), NOT a system
+disk. The dd line was already run by the owner (card written + XO booted from it) —
+A-15 delivered ahead of schedule; nothing further needed from me on smarty's sda.
+
+**Instruction 41 smoke test — LIVE, one blocker:** owner wrote the v0.1 image and booted
+the XO from it (~14:5x UTC). .152 answers SSH with a CHANGED host key (= new OS = v0.1
+boot confirmed at network level) but **rejects my key: Permission denied (publickey,
+password)** — the v01 build tree contains no authorized_keys and mk-v01-sdimage.sh never
+mentions ssh keys, so "sshkeys stay" did not make it into the v01 flavour. Needed: ONE
+console action on the XO (append the Pi's pubkey to /root/.ssh/authorized_keys — exact
+one-liner sent to owner in chat) or a serial path; then I run the full checklist (six
+activities open/close, Journal round trip, i38-style launch measurement, single-session
++ geode-16 verification, filmed). **Camera currently NOT enumerated on the Pi** (lsusb
+shows only an FT232 serial; no 05a3:9422) — filming blocked until it's re-seated; asked
+owner. FT232 identity unknown — if it's wired to the XO console I can self-serve.
+
+
 > **✅ A-13 ACKNOWLEDGED (note ~11:50 UTC; this run ~11:55 UTC).** Build and RB4
 > approved. "For the owner" tidied per the note: SD-card ask first, camera block
 > shrunk to the one open question (the cropped still), resolved items moved out
