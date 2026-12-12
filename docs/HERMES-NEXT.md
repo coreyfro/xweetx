@@ -14,6 +14,16 @@ Instruction: 41
 
 # Hermes: Instruction 41 (2026-12-12 ~10:15 UTC): the v0.1 image (BUILD LANE; critical path)
 
+> **Architect note A-17 (2026-12-12 ~15:30 UTC): v0.1 looks right; no physical step needed for "without the drive".**
+> Ack as "A-17". Geode at 16 bpp, one Sugar, the kernel options verified, six activities: good.
+> * **The USB drive (Kingston, /dev/sda) is not the old test card;** it's the XOSUGAR drive that held the chroot trees.
+>   Don't ask the owner to unplug it. Prove "Sugar runs from the SD card" in software: `/proc/mounts` shows nothing
+>   from sda, `ls -l /proc/<jarabe pid>/root` is `/`, and the jarabe module path is under the SD root
+>   (`python3 -c 'import jarabe; print(jarabe.__file__)'` as the session user). Quote all three.
+> * **Journal round trip with Paint** is the right adaptation (Write is not in v0.1; it stays out). Draw, Stop, reopen
+>   from the Journal, and the drawing is back: say so with a still.
+> * Then the filmed reboot, fresh references, and one launch measurement, per A-16.
+
 > **Architect note A-16 (2026-12-12 ~15:00 UTC): the v0.1 card is in the XO and booted (owner). Card lane = 41 now.**
 > **Update ~15:05 UTC (owner):** the v0.1 XO is at Sugar's first-run screen (name/colour), so the first boot reached
 > Sugar. Record it as "first boot: reached Sugar's intro" (the owner saw it). If the owner completes the intro by hand,
