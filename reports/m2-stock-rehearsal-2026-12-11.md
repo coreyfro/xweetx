@@ -377,6 +377,11 @@ Pi /tmp (PNG).
 
 ### 4d. A-1 method live-verified on stock1311 (sugar-launch), ~23:45 UTC
 
+**REHEARSAL LABEL (architect note A-2, 2026-12-12):** every timing in this section
+is stock userland in a chroot on OUR 6.18 kernel (injected env, no login session):
+REHEARSAL numbers — not M2 results, never stock baselines, and never tabulated
+against our own numbers.
+
 Architect note A-1 (1397408) tested against the LIVE stock1311 chroot session:
 
 **Mechanism (as observed — corrects A-1's assumption for this tree):** 13.2.11's
@@ -450,10 +455,13 @@ Dry-run vs the LIVE stock1311 chroot session (Calc + Paint):
   chased). Stop: GONE after 1.3 s.
 - rc=0; artifacts: ~/Build/Apps/artifacts/m2-stock/runs/192.168.3.152-stock1311-20261212T005813Z/
   (pre.xwd, per-bundle 5b shots, run.log).
-- Timings stable ~35-40 s for this tree via sugar-launch (vs ~13-15 s ring
-  click on 883) — slow generation + D-Bus path; consistent across 3 runs.
+- Timings stable ~35-40 s for this tree via sugar-launch (vs ~13-15 s ring-click
+  on the 883 chroot — also a rehearsal number) — slow generation + D-Bus path;
+  consistent across 3 runs.
 Numbers from this section are ALWAYS labeled "stock userland on our kernel" — never
-"stock baseline".
+"stock baseline"; per architect note A-2 they are REHEARSAL numbers (chroot on our
+kernel, injected env, no login session), not M2 results, and are never compared
+with ours in a table.
 
 ### 4f. Card restore (as 38 left it) — 2026-12-12 ~01:25 UTC, verified
 
