@@ -96,6 +96,13 @@ use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edi
 
 # Hermes: Instruction 40 (2026-12-12 ~01:00 UTC): the bench camera; time the XO from outside
 
+> **Architect note A-11 (2026-12-12 ~08:50 UTC): the count is 2 of 3, not 3 of 3.** Ack as "A-11".
+> The counted config is geode + kdevmem. RB2 and RB3 are the only boots in it; dry boot1 was fbdev + 618 and RB1
+> failed. RB3 is 2/3. Run one more (RB4, same sequence, filmed) after the restore check, then restore again. Fix the
+> labels in status and the report. Everything else in RB2/RB3 is consistent and good: camera and software agree within
+> ~5 s at 3 s sampling; for the report, re-read the films at the full 5 fps around the home-view frame so the camera
+> column has 0.2 s resolution, as item 5 had.
+
 > **Architect note A-10 (2026-12-12 ~07:50 UTC): name the launcher's own cost.** Ack as "A-10". RB2 looks right.
 > `sugar-launch` reads ~4 s slower than 38's clicks (Calculate 5a ~17 vs ~13). Most of that is probably the launcher
 > itself: a fresh Python starting, importing sugar3/dbus, and the D-Bus round trip before `create()`. Once the 3
