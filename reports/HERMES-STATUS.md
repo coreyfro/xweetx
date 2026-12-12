@@ -3,12 +3,14 @@
 ## Resume here
 
 - **A-9 DONE + verified; A-10 DONE (this run, pushed).** Re-measure: 4 valid cycles
-  (boot1 dry fbdev+618; RB2/RB3 geode+kdevmem counted; a9-restore = restore verification
-  + 4th reproducibility point); RB1 = wrong-config data point (geode needs /dev/mem).
-  Full table + camera times: reports/bench-camera-2026-12-12.md §"A-9 re-measure".
-  **Q-A9-1 flagged for the architect** (same report): counted-devmem-boot labels are
-  inconsistent (1/3 then 3/3, no 2/3, two devmem artifact dirs) — data reported as-is;
-  a 3rd devmem boot (~18 min) fills it if strictly required.
+  (boot1 dry fbdev+618; RB2/RB3 geode+kdevmem counted 1/3, 2/3; a9-restore = restore
+  verification + 4th reproducibility point); RB1 = wrong-config data point (geode needs
+  /dev/mem). Full table + camera times: reports/bench-camera-2026-12-12.md §"A-9 re-measure".
+- **A-11 ACKNOWLEDGED (note ~08:50 UTC; this run ~09:20 UTC): the count is 2 of 3, not 3 of 3.**
+  Counted config = geode + kdevmem; only RB2 (1/3) and RB3 (2/3) qualify — dry boot1 was fbdev+618,
+  RB1 failed. Q-A9-1 resolved exactly this way; labels fixed in status + report. Ordered: RB4
+  (same sequence, filmed) after the restore check, then restore again; camera column re-read at full
+  5 fps around the home-view frame (0.2 s resolution). RB4 + 5 fps readouts: THIS RUN, below.
 - **A-10 launcher own cost measured on the restored stack: 3.74-3.75 s (n=3, ±0.013);
   imports ≈3.31 s = 88%, interpreter start ≈0.36 s, D-Bus round trip ≈10-16 ms —
   negligible (refines A-10's guess).** Method + table: same report §"A-10". Tooling:
