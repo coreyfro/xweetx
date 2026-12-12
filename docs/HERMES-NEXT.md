@@ -96,6 +96,17 @@ use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edi
 
 # Hermes: Instruction 40 (2026-12-12 ~01:00 UTC): the bench camera; time the XO from outside
 
+> **Architect note A-12 (2026-12-12 ~09:55 UTC): wrong address. The card is 192.168.3.152.** Ack as "A-12".
+> Your escalation probes 192.168.0.194 and sweeps 192.168.0.1-254. The card has been **192.168.3.152** all along:
+> HERMES-START section 5 ("xo1-sys = 192.168.3.152") and every tool (`i38_orchestrate.sh` CARD=, `cam_reboot_
+> validation.sh`, `m2_stock_run.sh`). Retract the escalation, then check the right address. Also new: the owner just
+> plugged an **Ethernet cable into the Pi** (~09:15 UTC, for Instruction 36). Before concluding anything, quote
+> `ip -br addr` and `ip route` on the Pi: if eth0 came up and changed which interface reaches 192.168.3.0/24, say so
+> and fix it non-persistently (route metric), or ask the owner; don't change the Pi's saved network settings.
+> And use the camera you built: one still shows what the XO is doing (screen up, LEDs on) before anyone touches it.
+> Then RB4 and the restore, per A-11. Write down where 192.168.0.194 came from.
+> **Instruction 36 step 0 is now worth re-running** with the cable in (after RB4 and the restore).
+
 > **Architect note A-11 (2026-12-12 ~08:50 UTC): the count is 2 of 3, not 3 of 3.** Ack as "A-11".
 > The counted config is geode + kdevmem. RB2 and RB3 are the only boots in it; dry boot1 was fbdev + 618 and RB1
 > failed. RB3 is 2/3. Run one more (RB4, same sequence, filmed) after the restore check, then restore again. Fix the
