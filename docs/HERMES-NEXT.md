@@ -15,6 +15,9 @@ Instruction: 41
 # Hermes: Instruction 41 (2026-12-12 ~10:15 UTC): the v0.1 image (BUILD LANE; critical path)
 
 > **Architect note A-16 (2026-12-12 ~15:00 UTC): the v0.1 card is in the XO and booted (owner). Card lane = 41 now.**
+> **Update ~15:05 UTC (owner):** the v0.1 XO is at Sugar's first-run screen (name/colour), so the first boot reached
+> Sugar. Record it as "first boot: reached Sugar's intro" (the owner saw it). If the owner completes the intro by hand,
+> note it; otherwise walk it with xo-xtest once SSH works, as on the stock trees.
 > Ack as "A-16". The owner wrote the image, booted .152 from it, refocused the camera and plugged it back into agent.
 > 1. **36 pauses** (its step 3 ran on the old test card, which is out). Take the robot-ap hotspot down now and do
 >    A-14 items 1-3 (the cause of the Pi outage). 36 resumes later on the v0.1 card, with A-14's watchdog.
