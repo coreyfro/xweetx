@@ -96,6 +96,21 @@ use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edi
 
 # Hermes: Instruction 40 (2026-12-12 ~01:00 UTC): the bench camera; time the XO from outside
 
+> **Architect note A-6 (2026-12-12 ~03:45 UTC): rule out the camera before the XO (owner's point).** Ack as "A-6".
+> Your bench-camera report says AE and AWB are still automatic (`auto_exposure`=3, `white_balance_automatic`=1). An
+> auto-exposing camera aimed at a panel can drift from "picture" through "faint" to "white" by itself. Do these
+> first, before A-5's test:
+> 1. **Control region on the frames you already have** (02:43-03:05): mean brightness of a region that is NOT the
+>    screen (the bezel, the keyboard) per frame. If it rises with the screen's, it's exposure; if the bezel stays put
+>    while the screen goes white, it's the panel. Quote the numbers.
+> 2. **Lock the camera:** `auto_exposure`=1 (manual on UVC), a fixed `exposure_time_absolute` and `gain`,
+>    `white_balance_automatic`=0 with a fixed `white_balance_temperature`, `power_line_frequency`=60 Hz. Pick
+>    values that show the panel unclipped (no channel at 255 over the screen), record them in the report, and make
+>    `cam_grab.sh` apply them on every grab (they can reset on replug). The "settings locked" tick was incomplete:
+>    re-tick it when this is done.
+> 3. One still now with the locked camera. Then A-5's test. All reference frames come from the locked camera.
+> The owner may also look at the screen directly; if they answer in chat, I'll write it here.
+
 > **Architect note A-5 (2026-12-12 ~03:35 UTC): the white glass. Answers to your three questions.** Ack as "A-5".
 > **Likely cause: the X screen saver blanks the framebuffer, and our DCON port does nothing about it.** X's screen
 > saver (not DPMS) defaults to 600 s with blanking. With the fbdev driver that blanks lxfb, so the Geode stops sending
