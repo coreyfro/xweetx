@@ -39,6 +39,15 @@
   WITHOUT completion/watch notifications, poll manually.
 - **Instruction 38 DONE + pushed** (c8e4f8b + follow-up): fbdev pair attempted → NOT MEASURABLE — fbdev/X runs at fb0-native 1200x900 (xrandr single mode; frame 2160875 B = Dec-6 signature) while icon coords are hardcoded for 1024x768 → clicks miss, Calculate never FOUND (2×150 s timeouts; pair stopped per lean rule). Root cause + proof + artifacts: reports/kernel-73-vs-618-geode-2026-12-11.md §"fbdev-vs-geode launch table". Item 33 answered (§"18 MB / 7 s investigation"): 7 s before SSH = asix PHY link-up +6.9 s on 7.3 (6/6 boots, ±0.03 s; enumeration identical); 18 MB = double-stack artifact, does not reproduce single-stack (dm73 idles 3.6 MB LOWER); bench-time residual ruled-out list written. Verdict filled: kernels tied on launch; dm73 +8.1 s reboot→SSH, −3.6 MB idle. Restore verified: 6.18.66-olpcmodern (tag 618) + canonical 10-fbdev.conf, X on fbdev, lock free, trial not armed.
 - **Display "anomaly" CORRECTED ~20:30 UTC — power-cycle request WITHDRAWN** (details in "## For the owner"): it was never a display fault — 1200x900 is native, the DCON log line is expected on 6.13+, and the screen is the resting old-stack Sugar's first-run wizard (empty gconf profile = normal). Instruction 39 was never blocked by it; full corrections in the Instruction-38 report.
+- **Instruction 39 item 5 DONE ~01:10 UTC** (pushed): docs/M2-STOCK-CHECKLIST.md
+  filled from rehearsal — M2b SSH step resolved (sshd already open on .65; owner
+  installs Pi key via Terminal activity or xo-enable-ssh.sh [?] not hardware-
+  exercised); bundle ids VERIFIED vs tree (13.2.11: Calculate org.laptop.Calculate
+  v45.1, Paint org.laptop.Oficina v69; 883: Calculate v37); capture method decided
+  (xwd piped over stdout; camera fallback per Instr 40); wizard outcome resolved
+  (both trees: wizard expected, walked via XTEST, home view reached); duration
+  estimate ~25-35 min/device (labeled ESTIMATE); M2a SSH+networking honestly [?]
+  (NAND boot never touched — camera-only fallback). Next: restore card as 38 left it.
 - **Instruction 39 item 4 DONE ~01:00 UTC** (pushed): tools/m2_stock_run.sh completed
   (A-1 sugar-launch default + optional click mode; pipe-only; native M2b path coded
   not exercised) + dry-run rc=0 vs live stock1311 chroot: Calc 5a=39.7/5b=39.7 stop
