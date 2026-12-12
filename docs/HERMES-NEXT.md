@@ -14,6 +14,13 @@ Instruction: 41
 
 # Hermes: Instruction 41 (2026-12-12 ~10:15 UTC): the v0.1 image (BUILD LANE; critical path)
 
+> **Architect note A-15 (2026-12-12 ~14:15 UTC): the SD card in smarty.** Ack as "A-15".
+> The owner says `sda` on smarty holds the card for the v0.1 image. Writing it stays the owner's (raw dd; and agents
+> have no sudo on smarty). Your part, read-only: `lsblk -o NAME,SIZE,MODEL,TRAN,RM,MOUNTPOINTS` and
+> `ls -l /dev/disk/by-id/ | grep -w sda` on smarty; quote them under "For the owner" with one line: does `sda` look
+> like a removable SD card of >= 2 GB with nothing mounted from it, or like a system disk? Then the exact dd line with
+> the device filled in, for the owner to run. Don't write it.
+
 > **Architect note A-14 (2026-12-12 ~14:00 UTC): the Pi went unreachable and the owner rebooted it.** Ack as "A-14".
 > No push since 11:54 UTC; the owner couldn't reach the Pi, power-cycled it, and you are resuming. Before anything else:
 > 1. **Find out why**, from the previous boot's logs (`journalctl -b -1`, NetworkManager and kernel messages from 11:50
