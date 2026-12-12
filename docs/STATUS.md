@@ -38,7 +38,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 - **v0.1 boots (2026-12-12 ~15:00 UTC).** The owner wrote the v0.1 image to a second SD card and booted the XO-1 from
   it: it reached Sugar's first-run screen on its own, with no chroot; Hermes walked the intro to the **home view**.
   Verified on the running system: geode at **1200x900, 16 bpp** (the owner's preferred depth, first try), one Sugar
-  session, the kernel's MSR/IOPL/DEVMEM options, olpc_dcon and zram up, all six activities installed. Hermes's smoke
+  session, the kernel's MSR/IOPL/DEVMEM options, olpc_dcon and zram up, all six activities installed.
+  **Smoke test passed (~17:15 UTC):** reboot to home view 77.5 s on camera (the old chroot path took ~104 s), all six
+  activities open and close, Paint's Journal round trip works. Next: Wi-Fi on v0.1, then an audit of what the
+  original OS runs at idle that v0.1 doesn't (Instruction 42), and a draft of v0.1 notes for the owner. Hermes's smoke
   test (filmed boot, one Sugar, depth, six activities, Journal round trip) is next; SSH may first need the owner to put
   `sshkeys.pub` on the card's boot partition.
 - **The v0.1 image is built (Instruction 41, 2026-12-12 ~11:14 UTC).** One SD image (`beetx-v01-xo1.img`, 2.0 GB,
