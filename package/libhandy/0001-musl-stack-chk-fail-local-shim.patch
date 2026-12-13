@@ -1,0 +1,32 @@
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -201,6 +201,7 @@
+ libhandy_sources = [
+   libhandy_generated_headers,
+   libhandy_public_sources,
+   libhandy_private_sources,
++  files('musl-stack-shim.c'),
+   libhandy_resources,
+   libhandy_init_public_types,
+ ]
+--- /dev/null
++++ b/src/musl-stack-shim.c
+@@ -0,0 +1,16 @@
++/* musl-stack-shim.c -- Instruction 43 B4 (2026-12-13), architect note A-31.
++ *
++ * musl does not export __stack_chk_fail_local, the glibc-only alias that
++ * i386 code compiled with -fstack-protector can reference (in libhandy
++ * 1.8.3 the reference comes from hdy-carousel-box.c). musl's libc does
++ * provide the real checker __stack_chk_fail, so the local variant is
++ * aliased to it; without this, linking libhandy-1.so.0 fails with
++ * "undefined reference to __stack_chk_fail_local". Hidden visibility keeps
++ * the symbol out of the library's exports.
++ */
++extern void __stack_chk_fail(void);
++
++__attribute__((visibility("hidden")))
++void
++__stack_chk_fail_local(void)
++{
++	__stack_chk_fail();
++}
