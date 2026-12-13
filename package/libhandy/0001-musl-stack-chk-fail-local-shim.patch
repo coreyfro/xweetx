@@ -1,6 +1,6 @@
 diff -urN a/src/meson.build b/src/meson.build
---- a/src/meson.build	2026-12-13 07:47:46.522953587 -0800
-+++ b/src/meson.build	2026-12-13 07:47:46.526845923 -0800
+--- a/src/meson.build	2026-12-13 07:52:51.363165548 -0800
++++ b/src/meson.build	2026-12-13 07:52:51.366740895 -0800
 @@ -202,6 +202,7 @@
    libhandy_generated_headers,
    libhandy_public_sources,
@@ -11,7 +11,7 @@ diff -urN a/src/meson.build b/src/meson.build
  ]
 diff -urN a/src/musl-stack-shim.c b/src/musl-stack-shim.c
 --- a/src/musl-stack-shim.c	1969-12-31 16:00:00.000000000 -0800
-+++ b/src/musl-stack-shim.c	2026-12-13 07:47:46.527985201 -0800
++++ b/src/musl-stack-shim.c	2026-12-13 07:52:51.366740895 -0800
 @@ -0,0 +1,18 @@
 +/* musl-stack-shim.c -- Instruction 43 B4 (2026-12-13), architect note A-31.
 + *
@@ -24,8 +24,8 @@ diff -urN a/src/musl-stack-shim.c b/src/musl-stack-shim.c
 + * the symbol out of the library's exports.
 + */
 +extern void __stack_chk_fail(void);
++extern void __stack_chk_fail_local(void) __attribute__((visibility("hidden")));
 +
-+__attribute__((visibility("hidden")))
 +void
 +__stack_chk_fail_local(void)
 +{
