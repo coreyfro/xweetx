@@ -13,10 +13,10 @@
 # sugar-v02read.fragment -- the Read stack experiment on the v02 line (Instruction 43 B4,
 # 2026-12-13). LINEAGE: a verbatim copy of board/common/sugar-v02.fragment (the v0.2-pre deltas:
 # res_init, syslog, ssl+ca-certs, libXtst, espeak-ng) plus the B4 additions at the bottom:
-# BR2_PACKAGE_EVINCE (48.5, libevince + the EvinceDocument/EvinceView 3.0 typelibs the Read
-# activity embeds), BR2_PACKAGE_LIBHANDY (evince's unconditional configure dep), BR2_PACKAGE_POPPLER
-# (the PDF backend's poppler-glib; no Qt bindings anywhere), BR2_PACKAGE_SUGAR_ACTIVITY_READ
-# (tag v124) and BR2_PACKAGE_PYTHON_PYCAIRO (readactivity.py imports cairo at the top level).
+# evince 48.5 (libevince + the EvinceDocument/EvinceView 3.0 typelibs the Read activity
+# embeds), libhandy (evince's unconditional configure dep), poppler (the PDF backend's
+# poppler-glib; no Qt bindings anywhere), the read activity (tag v124) and pycairo
+# (readactivity.py imports cairo at the top level).
 # Built with tools/build.sh v02read -> output/xo1-v02read, in its OWN output dir so the verified
 # v0.2-pre image (output/sdimage-v02/beetx-v02pre-xo1.img, waiting for the owner to write a card)
 # stays untouched; no SD image from this flavour until the stack is folded back into v02.
