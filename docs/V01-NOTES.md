@@ -136,21 +136,54 @@ off video frames of the boot (the bench camera was locked for the session):
 
 ## What is NOT in v0.1
 
-**[To be completed by the structural audit — Instruction 42 part A,
-`reports/structural-audit-2026-12-12.md`.]** Known already, from the build record:
+Written from the structural audit — every capability of the two stock OLPC OS trees
+on the bench (OLPC OS 11.3.0 build 883 and 13.2.11) checked against the running v0.1
+(full table with present/absent per capability and the measured idle process list:
+`reports/structural-audit-2026-12-12.md`) — plus the build record:
 
-- Activities beyond the six: **Write, Terminal, Read and Etoys** are not packaged yet
+- **Activities beyond the six:** Write, Terminal, Read and Etoys are not packaged yet
   (each needs a large library the image doesn't build today — VTE, Evince, AbiWord,
-  Squeak VM). Wave 2/3 work is queued.
-- **No app-sharing/collaboration stack** (telepathy/gabble/salut, mission-control) —
-  deliberate for v0.1.
-- Whatever else stock OLPC OS runs at idle that this image doesn't — that is exactly
-  the audit's table (one row per capability: networking, collaboration, power
-  management, sound, keyring, datastore indexing/backup, updates, time sync, logging,
-  cron, swap/zram, fonts and input methods), each gap marked needed/later/never for
-  the architect's decision. Until it lands, this section is open.
+  Squeak VM). Queued as v0.2 build-lane work.
+- **No Jabber/XMPP chat.** The mesh half of collaboration IS here — telepathy-salut
+  and mission-control run at idle (measured) — but the Gabble Jabber protocol
+  (telepathy-gabble) is not in the image, so chat stays link-local. Stock OLPC OS
+  ships both protocols. (The shell-log startup noise about a "missing telepathy
+  Jabber protocol" is this gap.)
+- **No TLS anywhere.** No HTTPS client of any kind: Python has no ssl module, there
+  is no curl or openssl, and busybox wget speaks http/ftp only. Plain HTTP works —
+  verified fetching from the internet and, across the Wi-Fi test access point, from
+  the Pi's web server (status 200). Stock OLPC OS ships curl, openssl and a TLS-capable
+  wget. This is the audit's one *needed* gap — Browse and updates require it; the fix
+  (python ssl + ca-certificates) is already building for v0.2.
+- **No Journal backup.** Stock runs a backup job every 30 minutes (ds-backup); v0.1
+  has the Journal and its indexing service, but nothing backs it up yet.
+- **No power-management daemon.** Stock runs powerd (and, on the older tree, a battery
+  indicator); v0.1 runs only upowerd (monitoring). The kernel has suspend states, but
+  nothing policies them.
+- **No keyring / secret storage.** Stock autostarts gnome-keyring (secrets, ssh, gpg,
+  pkcs11); v0.1 has none — see "Known warts": everything runs as root. Test image,
+  not a child's daily use yet.
+- **No scheduled jobs at all.** Stock enables cron jobs (backup, update query,
+  logrotate, anacron) or systemd timers; v0.1 runs a cron daemon with zero crontabs.
+- **English-first fonts, no input-method framework.** Stock carries Indic, Khmer,
+  Lao, Amharic and Naskh font families plus an input-method selector (imsettings);
+  v0.1 has DejaVu + X11 fonts (21 faces) and GTK's built-in input modules only.
+- **No authorization framework.** Stock runs polkit with an authentication agent;
+  v0.1 has no polkit at all.
+- **Not carried over, deliberately:** OLPC's own update machinery (olpc-update and
+  its query daemon — BEETX updates by new SD image), dnsmasq, rdisc, netconsole,
+  mdmonitor, a boot splash, GNOME's settings daemon and file-manager autostart (the
+  Sugar home view and the Neighborhood replace them).
+- **Smaller log retention:** busybox syslog with a ~1 MB ring (four rotated files)
+  instead of stock rsyslog; no logrotate.
 
-*Sources: `reports/v01-image-2026-12-12.md` (verification record), `docs/STATUS.md`
+What v0.1 has that the stock trees don't show: a synced time source (chronyd, stratum 2
+and 62 µs off NTP at measurement — no NTP client binary was found in the stock 11.3.0
+tree), 112 MB of zram swap (idle at measurement), and the DCON display-controller path
+(module loaded + access script, matching stock 11.3.0).
+
+*Sources: `reports/structural-audit-2026-12-12.md` (the audit), 
+`reports/v01-image-2026-12-12.md` (verification record), `docs/STATUS.md`
 (smoke-test summary).*
 
 ---
