@@ -2,6 +2,38 @@
 
 ## Resume here
 
+**Run — 2026-12-12 21:30 PST (cron 21:30): B3 STARTED — Terminal stack provisioned and
+building on smarty (tmux `buildv02term`); VTE's Kconfig walls found and patched (attempt 1
+running). Mailbox rechecked: nothing new since Instruction 43 (acked by the 20:30 run).**
+- **BUILD lane — B3 attempt 1 RUNNING:** `FRESH=1 tools/build.sh v02term` on smarty; tmux
+  `buildv02term`; log `~/Build/Apps/build-logs/v02term-fresh-20261212.log`; output
+  `output/xo1-v02term` (own dir — the verified v0.2-pre image stays untouched; no SD image
+  from this flavour until the stack folds back into v02). Commits: 9aebe93 (recipe
+  sugar-activity-terminal v47 + board/common/sugar-v02term.fragment + build.sh v02term
+  flavour: import+ssl probes, kernel check, no sdimage) + e5d5200 (hash + patch 0003).
+- **B3 finding — the musl fight started at the Kconfig level, not the compiler:**
+  buildroot's vte package carries `depends on !BR2_TOOLCHAIN_USES_MUSL` AND
+  `depends on HAS_LIBEGL||HAS_LIBGL`; our stack is musl + GL_NONE, so `BR2_PACKAGE_VTE=y`
+  was dropped by olddefconfig before any compilation (build.sh's fragment gate caught it).
+  VTE 0.66.2's meson.build has ZERO EGL/GL references (checked at the tag), so
+  `patches/buildroot/0003-package-vte-allow-musl-drop-gl-dependency.patch` drops both deps
+  (verified: applies clean to pristine 2026.02.3; only v02term selects VTE, so v01/v02
+  configs are untouched). Whether 0.66.2 COMPILES on musl/i586 is attempt 1's question.
+  **Next run: read the log** — VTE compile result, then check-elf + import + ssl probes.
+  If VTE fails to compile: attempt 2 = a vte-legacy recipe (0.60/0.62, C-only, autotools,
+  pre-C++20 rewrite) or `[!]` and on to B4, per the item's two-attempt rule.
+- Terminal activity hash computed on smarty and cross-checked (recomputing calculate's
+  git4 archive reproduces its recorded hash exactly). v47 layout verified against the
+  shared installer: exec = `sugar-activity3 terminal.TerminalActivity`, modules at bundle
+  root; needs the Vte-2.91 typelib from VTE's gir (GOBJECT_INTROSPECTION=y in base config).
+- **CARD lane:** card up (ping ok, 6.18.66-olpcmodern, lock free); left as found — no card
+  work this run. First open card item: **C3** (Journal round trip, the other five
+  activities; 2 h; wants a focused session). **DESK lane:** D3 next if the card stays busy.
+- **Next run:** (1) build lane: record the v02term result at a milestone; (2) card: C3 with
+  the lock; (3) recheck the mailbox (tools/check-mailbox.sh 43); push at every milestone.
+
+## Resume block of the 2026-12-12 20:30 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-12 20:30 PST (cron 20:30): Instruction 43 acked; C2 structural audit
 DONE and pushed; D1 (V01-NOTES) DONE; card left as found; card lock released (A-20 r7
 satisfied — status pushed before release). Build lane still running. Next desk item: D2.**
