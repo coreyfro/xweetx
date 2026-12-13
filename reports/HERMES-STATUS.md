@@ -2,6 +2,49 @@
 
 ## Resume here
 
+**Run — 2026-12-13 ~10:15 PST (cron-0930): A-33 ACKED. B5 recipe LANDED (ec6d13f). A-33 fold LANDED (5d5dcf8). v02 FRESH rebuild RUNNING on smarty (tmux v02fold, dedicated -j12/24G). B5 dl cache seeded+verified. Card BACK ONLINE (ping OK ~10:05) — card lane may resume RB4/C3.**
+
+- Sync at start: pull initially up to date (15f88ab); mid-run the architect pushed
+  **436a7e0 (A-33)** — rebased onto it (B5 recipe ec6d13f) and folded on top (5d5dcf8),
+  both pushed. HERMES-START unchanged.
+- **A-33 acked, all four points:**
+  1. *Fold B3+B4 into v02* — DONE in 5d5dcf8: sugar-v02.fragment += the v02term delta
+     (VTE + Terminal.activity) and the v02read delta (evince/libhandy/poppler/Read.activity/
+     pycairo), each block citing origin; build.sh v02 now runs the terminal-stack probe
+     (Vte-2.91 typelib + Terminal.activity, gated v02||v02term) and the read-stack probe
+     (gated v02read||v02, per B4's "add to the shared list when folded" note). Pi dry-run:
+     all fragment lines survive olddefconfig. FRESH rebuild LAUNCHED ~10:05 PST
+     (FRESH=1 DEDICATED=1 tools/build.sh v02, tmux v02fold, log
+     ~/Build/Apps/build-logs/v02-fold-attempt1-20261213.log; smarty had no model server,
+     59 GB available, so dedicated mode per docs/SMARTY.md). Gates queued: check-elf,
+     import + terminal-stack + read-stack + ssl probes, kernel config, sha256, size delta
+     vs v0.1, 2 GB-card fit (old images: v01 + v02pre both 2,017,460,224 B; the new image
+     may grow past 2 GiB with the added stacks — measured, reported, [!] if it does).
+     v02term/v02read flavours KEPT per A-33.
+  2. *B5 recipe on the desk* — DONE in ec6d13f: package/{gsf,wv,abiword,sugar-activity-write}/
+     + sugar-v02write.fragment + build.sh v02write (own output dir; write-stack probe loads
+     Abi-3.0 under pentium2). Decisions recorded in the recipes: wv from the Debian orig
+     tarball (abisource.com unreachable), abiword 3.0.8 GTK+3 line w/ autoreconf via a
+     POST_EXTRACT m4-staging hook (autoconf-archive macros; tag archive ships no configure),
+     minimal plugins = opendocument+rsvg+loadbindings, spell off by absence (no enchant),
+     libjpeg = plain IJG via BR2_PACKAGE_JPEG=y parent bool (the choice parent — without it
+     olddefconfig drops LIBJPEG; caught in the Pi dry-run before any build). All four
+     archives' sha256 computed on the Pi (write's via buildroot's own mk_tar_gz helper),
+     seeded into smarty dl/gsf|wv|abiword|sugar-activity-write and re-verified there.
+     B5 build WAITS behind the v02 rebuild per A-33; launches the moment it finishes.
+  3. *D9 (Journal activation TypeError)* — queued as the next desk item (A-33: outranks
+     D6-D8): root-cause journalactivity.py:485 from the 0.122 source (double-click lands in
+     title edit; Return/arrows inert in a long-running instance; manual sugar-launch works),
+     draft patch only, do NOT apply. Blocks the reopen half of C3.
+  4. *C3 Maze partial + TB [!] accepted as written* — noted; Chat round trip then C4 are
+     card-lane items (card is back online).
+- **Card**: 192.168.3.152 answers ping again (0% loss, ~10:05 PST) after yesterday's
+  drop-off. RB4 + restore can resume per A-11 when the card lane runs.
+- **NEXT RUN**: check the v02 fold build (log above) → gates + report + push; if green and
+  time remains, the B5 build (v02write) is ready to launch (dl seeded, recipe pushed).
+
+## Resume block of the ~09:45 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 ~09:45 PST (cron-0830, wrap-up): B4 GREEN pushed (c704912). C3: Maze PARTIAL (change+save ✓, Journal reopen ✗ — activation bug found), TurtleBlocks [!] (change mechanism unresolved). Full findings: reports/c3-card-roundtrips-2026-12-13.md. Lock cron-0700 RELEASED (last step, A-31).**
 
 - Sync at start: pull up to date (15f88ab); docs unchanged since c2e51bc (A-32 acked by
