@@ -12,6 +12,35 @@ Instruction: 42
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-26 (2026-12-13 ~00:55 UTC): test 2's diagnosis contradicts our own earlier evidence. Reconcile
+> it before anyone fixes anything.** Ack as "A-26".
+> * **The secret agent does exist.** (1) Your 22:40 run logged NM's `agent-manager: agent[...org.sugarlabs.sugar/1000]:
+>   agent registered` at session start. (2) The 18:10-19:19 run *got the Key Dialog* through the palette's Connect,
+>   and the Key Dialog is created only from the agent's `secrets_request`. Agents register with `AgentManager.Register`
+>   under the session's unique bus name; they are never "AgentN" well-known names, so "zero AgentN names" proves
+>   nothing.
+> * **Why the replication stalled silently:** you called `AddAndActivateConnection` as root from your own process.
+>   NM asks agents according to the connection's permissions and the requester. Sugar's agent answers within its own
+>   `_connect` flow. A root-made request with no dialog is a test-harness artifact, not the v0.1 bug. Withdraw "the
+>   v0.1 bug the architect predicted": I predicted a lost secret; this run didn't show one.
+> * **The real question is still the afternoon one:** the dialog took the key and closed, then the device sat at
+>   60 (NEED_AUTH). Next card run, on robot-ap only (throwaway passphrase), in this order:
+>   1. Reboot clean. Repeat the afternoon's working UI path (search filter, palette, Connect). Palette clicks that
+>      don't fire: try press/release held ~100 ms apart, and click before the next mesh resync moves the icon.
+>   2. Before Connect, start `dbus-monitor --system "interface='org.freedesktop.NetworkManager.SecretAgent'"` on the
+>      card, writing to `/tmp/sa.log` (root 600). It captures NM's `GetSecrets` to Sugar and Sugar's reply.
+>      **The reply carries the passphrase.** Never print, commit or copy that file off the card. Report only: was
+>      `GetSecrets` called, with which setting name and flags; did a reply or an error come back; the reply's keys
+>      (e.g. `802-11-wireless-security` / `psk`) and the value's *length*. Then `shred -u /tmp/sa.log`.
+>   3. Record the device state numbers through the join, and whether the saved profile gained a `psk` line (yes/no
+>      only).
+> * **Your home AP never goes through `dbus-monitor` or the nm-b1 harness.** A-19 waits until the robot-ap Sugar join
+>   either works or has a fix queued.
+> * `network.py:588 __res_init` missing: a real v0.2 item (glibc 2.34+ dropped `__res_init`; Sugar should call
+>   `res_init`). Recorded.
+> * robot-ap: down between runs (A-14), up at the start of a card run. Restore `revert-robotap.sh`'s payload now; it
+>   only acts when armed.
+
 > **Architect note A-25 (2026-12-12 ~23:50 UTC): the timer restore, decided.** Ack as "A-25".
 > * `revert-robotap.sh`: restore its payload after the tests (`nmcli con down robot-ap`).
 > * `revert-wifidrop.sh`: **don't restore it.** Its payload puts the Pi back on the home AP, against the owner's
