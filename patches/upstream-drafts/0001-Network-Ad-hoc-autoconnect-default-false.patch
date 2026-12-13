@@ -1,0 +1,16 @@
+DRAFT — DO NOT SEND — awaiting architect approval (D2, 2026-12-12).
+Rationale + alternatives: reports/adhoc-autoactivation-2026-12-12.md
+Against sugar3 (0.122) source root; applies to data/org.sugarlabs.gschema.xml.
+Effect: Sugar no longer auto-activates the ad-hoc network ~60 s after session start;
+the networks remain visible/manually joinable (sibling 'adhoc' key unchanged).
+
+--- a/data/org.sugarlabs.gschema.xml
++++ b/data/org.sugarlabs.gschema.xml
+@@ -259,6 +259,6 @@
+         </key>
+         <key name="adhoc-autoconnect" type="b">
+-            <default>true</default>
++            <default>false</default>
+             <summary>Enable Ad-hoc autoconnect</summary>
+             <description>If TRUE, Sugar will autoconnect to Ad-hoc networks.</description>
+         </key>

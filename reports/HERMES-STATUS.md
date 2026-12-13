@@ -54,8 +54,15 @@ satisfied — status pushed before release). Build lane still running. Next desk
 - **DESK lane:** **D1 DONE** — `docs/V01-NOTES.md` "What is NOT in v0.1" filled from
   the audit (commit a12ca93): plain-words section for the OLPC-SF audience; corrects the
   old placeholder's overclaim (collaboration is HALF here — salut + mission-control
-  run; only gabble/Jabber is missing). Next desk item: **D2** (ad-hoc auto-activation
-  source read in jarabe; draft patch, don't apply) — started this run, see below.
+  run; only gabble/Jabber is missing). **D2 DONE** — ad-hoc auto-activation root-caused
+  and DRAFTED: jarabe's explicit `ActivateConnection` ignores the NM profile
+  `autoconnect` flag; the real gate is gsetting `adhoc-autoconnect` (schema default
+  TRUE, data/org.sugarlabs.gschema.xml:260). Analysis:
+  `reports/adhoc-autoactivation-2026-12-12.md`; draft patch
+  `patches/upstream-drafts/0001-Network-Ad-hoc-autoconnect-default-false.patch`
+  (dry-run verified vs the 0.122 tree; DRAFT — do not send; not applied anywhere).
+  **Awaiting the architect's one-liner:** vehicle (A) source-patch default flip vs
+  (C) image-level dconf default; recommendation A.
 - C2 checklist (Instruction 42 Part A): [x] v0.1 idle inventory (RSS table in report) ·
   [x] stock trees inventoried (provenance: M2-rehearsal unpacks on the drive) ·
   [x] table drafted · [x] gaps marked [needed]/[later]/[never] · [x] report committed ·
