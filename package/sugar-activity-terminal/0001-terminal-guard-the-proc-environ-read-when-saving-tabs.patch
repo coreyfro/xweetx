@@ -1,0 +1,50 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Sun, 13 Dec 2026 23:58:00 +0000
+Subject: [PATCH] terminal.py: guard the /proc/<pid>/environ read when saving tabs
+
+Terminal saves each tab's state on close (_save_tab_state): it reads the
+shell child's /proc/<pid>/environ and /proc/<pid>/cwd. For a non-dumpable VTE
+child both reads raise (PermissionError), and if the child exited between the
+isfile check and the read, they raise FileNotFoundError. The exception killed
+the save/close handler -- the v0.2 card sweep saw exactly this: "Terminal
+opens but won't close (an unguarded /proc read)" (A-37; docs/STATUS.md,
+2026-12-13).
+
+Guard the reads with try/except OSError and fall back to no saved
+environment (environment = [], cwd = '~'), the same fallback the
+killed-terminal branch below already uses. Saving the remaining tabs and
+closing the window then succeed regardless of the child's dumpability.
+
+Fix approved by architect note A-37 (2026-12-13): "Terminal close: guard the
+/proc/<pid>/environ read in terminal.py (try/except, fall back to no saved
+environment), as a patch to the Terminal activity."
+
+Upstream-Status: Pending
+---
+diff --git a/terminal.py b/terminal.py
+index f109061..2fe5f30 100644
+--- a/terminal.py
++++ b/terminal.py
+@@ -563,9 +563,18 @@ class TerminalActivity(activity.Activity):
+                 # Note- this currently gets the child's initial environment
+                 # rather than the current environment,
+                 # making it not very useful.
+-                environment = open(environ_file, 'r').read().split('\0')
+-
+-                cwd = os.readlink('/proc/%d/cwd' % page.pid)
++                # Guarded (XWEETX A-37): a non-dumpable VTE child -- or one
++                # that exited between the isfile check above and here -- makes
++                # both reads raise. This runs when Terminal saves its tabs on
++                # close; an unguarded read killed the close handler and the
++                # window would not close. Fall back to no saved environment,
++                # as the killed-terminal branch below does.
++                try:
++                    environment = open(environ_file, 'r').read().split('\0')
++                    cwd = os.readlink('/proc/%d/cwd' % page.pid)
++                except OSError:
++                    environment = []
++                    cwd = '~'
+             else:
+                 # terminal killed by the user
+                 environment = []
