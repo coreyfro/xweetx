@@ -97,9 +97,13 @@ off video frames of the boot (the bench camera was locked for the session):
 - **Single Sugar session** on both boots tested; first-run state persisted across
   reboot; geode at 1200x900@16 bpp held pre- and post-reboot; `olpc_dcon` released the
   firmware freeze; `zram0` active; kernel config verified in the built kernel.
-- **Wi-Fi:** not yet shown on v0.1; the same radio and driver joined WPA2 on an earlier
-  build; testing in progress. *(Hermes: update this paragraph once tests 1 and 2 —
-  the NetworkManager keyfile join and the Sugar Neighborhood join — have run on v0.1.)*
+- **Wi-Fi:** shown at the system level on v0.1: a boot-time WPA2 keyfile join held
+  291/300 pings (`ping -c 300 -i 0.2`) to the test hotspot's gateway, 2026-12-12.
+  Joining through Sugar's Neighborhood view is mid-testing: the key dialog appears and
+  takes the passphrase, but activation stalls afterwards — under investigation, fix
+  targeted for v0.2. v0.1 workaround: create the connection as a root-owned keyfile
+  (with its `psk`) under `/etc/NetworkManager/system-connections`; NetworkManager then
+  joins it automatically at boot.
 
 ## Known warts
 
