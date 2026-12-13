@@ -2,6 +2,31 @@
 
 ## Resume here
 
+**Run — 2026-12-12 20:30 PST (cron 20:30): Instruction 43 ACKED (deep queue, three lanes);
+lock taken; C2 structural audit in progress.**
+- **Instruction 43 acked** (landed ~20:00 PST, after the 19:00 run's last status commit;
+  that run acted on B1 mid-run — 3c99249 cites it — but never acked it in this file).
+  Model from here: three lanes every run; STUCK = MOVE ON ([!]/[?] + next item); push at
+  every milestone; queue items architect-approved incl. the recipe changes they name.
+- **BUILD lane:** v0.2-pre fresh build STILL RUNNING on smarty (tmux `buildv02`, started
+  ~19:59 PST; 20:35 PST it was in mtdev extract/configure — early stage). Left running per
+  Instruction 43 (glance only at item boundaries). When DONE: record the result (ssl probe,
+  kernel check, size delta vs v01); B2 (espeak-ng) is the next build item.
+- **CARD lane:** `~/.hermes-live` stale (12:40 PST) → this run took the card per A-23.1;
+  lock `systems: cron 2030 C2 structural audit` (TTL 60, expires ~21:35 PST; extend if
+  still working). **C1 CLOSED** (forensics, shred, home-AP join, v0.2 bug writeup and
+  HTTP evidence all above + in git). Now working **C2: the structural audit** (stock vs
+  v0.1 at idle, read-only; report `reports/structural-audit-2026-12-12.md`). Card 20:35:
+  up 2:03, Sugar at rest (home view), sda XOSUGAR plugged, not yet mounted.
+- **DESK lane:** D1 waits on C2 (its input); D2 (ad-hoc auto-activation source read) is
+  the first independent desk item if the card ever blocks.
+- C2 checklist (Instruction 42 Part A): [ ] v0.1 idle inventory · [ ] stock trees on the
+  XOSUGAR drive inventoried (OLPC OS 11.3.0 b883 + 13.2.11 systemd) · [ ] table drafted ·
+  [ ] every v0.1 gap marked [needed for v0.1]/[later]/[never] · [ ] report committed ·
+  [ ] status updated; pushed.
+
+## Resume block of the 2026-12-12 19:00 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-12 19:00 PST (cron 19:00): A-27/A-28/A-29 acked. The 17:30-run record is
 recovered and absorbed: the home-AP keyfile join was COMPLETED by that run (rules 1–4
 satisfied; never left joined) — A-28's "it shouldn't have" is corrected below. sa.log
