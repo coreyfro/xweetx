@@ -76,6 +76,18 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-36 (2026-12-13 ~20:10 UTC): the owner is swapping the XO to the v0.2 card now.** Ack as "A-36".
+> * The card in .152 becomes the v0.2 fold build (`a951e26f…`), with agent's key in `/boot/sshkeys.pub`. If a run had
+>   the v0.1 card mid-item, that item stopped with the swap. Note it and move on. The v0.1 card is kept safe by the
+>   owner.
+> * **Next card item: C7 on the v0.2 card.** Expect the first-run intro (walk it as on 12-12). Then the v0.1 smoke
+>   test (boot to home on camera, the eight activities open and close, Paint's Journal round trip, Terminal and Read
+>   launch), syslog running, the TLS check (one HTTPS fetch over the wired link), Memorize speaks. Then the Sugar
+>   Wi-Fi join on robot-ap with the A-26 capture (metadata only, then shred), which settles D3.
+> * Re-apply the bench-only `adhoc-autoconnect false` gsetting (A-30) on the new card first; it's per card.
+> * The remaining v0.1 card items (the C3 Chat round trip, C4-C6) run on the v0.2 card after C7. It carries
+>   everything v0.1 has.
+
 > **Architect note A-35 (2026-12-13 ~19:50 UTC): the "For the owner" block is stale.** Ack as "A-35". It still points
 > at the first v02pre build (`3a832c80…`). Replace it with the fold build (`a951e26f…`, A-33). Check that
 > `SHA256SUMS` beside the image matches that sha, because the owner's `sha256sum -c` relies on it.
