@@ -48,6 +48,41 @@ if [ "$V01FOUND" = 1 ] && [ -f "$T/etc/X11/xorg.conf.d/10-fbdev.conf" ]; then
     sed -i '1i # DOCUMENTED FALLBACK, NOT ACTIVE (v0.1, Instruction 41): geode is the default X driver.\n# If geode ever fails to bring the panel up, activate this with:\n#   mv /etc/X11/xorg.conf.d/10-fbdev.conf.inactive /etc/X11/xorg.conf.d/10-fbdev.conf\n# and reboot. X reads only *.conf from xorg.conf.d, so this file does nothing as shipped.' \
         "$T/etc/X11/xorg.conf.d/10-fbdev.conf.inactive"
 fi
+# v0.2-pre (A-29 delta 2 / Instruction 43 B1, 2026-12-13): start busybox syslogd + klogd at boot
+# so NetworkManager, wpa_supplicant and the kernel leave logs on the card. The applets are already
+# compiled in (stock package/busybox/busybox.config: CONFIG_SYSLOGD=y, CONFIG_KLOGD=y; busybox
+# 1.37's syslogd supports -O/-s/-b, matching /etc/default/syslogd in the overlay) -- nothing
+# started them, which is why v0.1 had no syslog. Scoped to the v02 flavour ("v02" in the
+# post-build args) so other images are unchanged. On-card verification: Instruction 43 C7.
+V02FOUND=0
+for a in "$@"; do [ "$a" = v02 ] && V02FOUND=1; done
+if [ "$V02FOUND" = 1 ]; then
+    cat > "$T/etc/init.d/S11syslog" <<'SEOF'
+#!/bin/sh
+# Start the system log at boot (written by board/common/post-build.sh for the v02 flavour).
+# Args come from /etc/default/syslogd (rootfs-overlay): persistent, rotated, on disk
+# (/var/lib/xo-log/messages) instead of RAM (/var/log -> /tmp).
+PIDFILE_SYSLOGD=/var/run/syslogd.pid
+PIDFILE_KLOGD=/var/run/klogd.pid
+[ -r /etc/default/syslogd ] && . /etc/default/syslogd
+case "$1" in
+start)
+    mkdir -p /var/lib/xo-log
+    printf "Starting syslogd: "
+    start-stop-daemon -S -q -b -m -p "$PIDFILE_SYSLOGD" -x /sbin/syslogd -- $SYSLOGD_ARGS && echo OK || echo FAIL
+    printf "Starting klogd: "
+    start-stop-daemon -S -q -b -m -p "$PIDFILE_KLOGD" -x /sbin/klogd && echo OK || echo FAIL
+    ;;
+stop)
+    start-stop-daemon -K -q -p "$PIDFILE_SYSLOGD"
+    start-stop-daemon -K -q -p "$PIDFILE_KLOGD"
+    ;;
+restart) "$0" stop; sleep 1; "$0" start ;;
+*) echo "Usage: $0 {start|stop|restart}"; exit 1 ;;
+esac
+SEOF
+    chmod 755 "$T/etc/init.d/S11syslog"
+fi
 # The OS is BEETX (SPEC, 2026-12-06): name it in os-release; ID stays buildroot (what tools key on).
 if [ -f "$T/usr/lib/os-release" ]; then
     sed -i -e 's/^NAME=.*/NAME="BEETX"/' -e 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/PRETTY_NAME="BEETX (\1)"/' "$T/usr/lib/os-release"
