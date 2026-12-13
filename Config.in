@@ -61,5 +61,8 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/metacity-gtk3/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python3-xapian/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python3-dbus/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python3-gwebsockets/Config.in"
+# Instruction 43 B2 (A-30): voice for Memorize/Speak -- espeak-ng + its GStreamer element.
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/espeak-ng/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/gst-plugins-espeak/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python3-empy/Config.in.host"
 endmenu
