@@ -2,6 +2,32 @@
 
 ## Resume here
 
+**Run — 2026-12-13 05:30 PST (cron): repo up to date (21a9c1f; A-31 already acked by the 05:00
+run — nothing new to ack); B3 attempt 3 HEALTHY (gtk ninja [591/934] at 05:38, log growing);
+card still held by the FINISHED cron-0200 lock (~06:51 expiry; A-21: no force) -> desk lane:
+D5 DONE.**
+- Sync: pull up to date; check-mailbox 43 -> exit 1 (nothing newer than Instruction 43).
+  HERMES-NEXT/HERMES-START unchanged since 21a9c1f (A-31, acked item-by-item in the 05:00
+  block). Heartbeat ~17 h old -> no live chat; full action allowed for this run.
+- **Build**: boundary glance only — B3 attempt 3 (tmux v02term-r3, smarty, DEDICATED=1
+  FRESH=1) healthy: libgtk-3 ninja [591/934], log mtime = check time (05:38). Left running.
+- **Card**: lock still held by cron-0200 (taken 02:52, expires ~06:51 PST); its run ended
+  (A-31). NOT force-released (A-21: owner's call). Untouched. Next run: lock expired -> take
+  it 40 min per A-31, camera still first, continue C3 (TurtleBlocks/Maze/Chat remain).
+- **Desk: D5 DONE** — reports/wp19-hardening-d5-2026-12-13.md (numbers only, no changes).
+  Findings: config = PIE ON + full RELRO ON (both baked into the toolchain spec — every link
+  gets -fPIE -pie -z relro -z now); SSP OFF and unusable on musl (no -lssp, zero
+  __stack_chk_* exports); FORTIFY a byte-identical no-op on musl. Measured costs: PIE +8-15%
+  per TU file / +4-10% .text (4 real python3.14 TUs); RELRO segment ~+3.6 KB alignment
+  padding per binary (hello-world; negligible for big libs); BIND_NOW load-time workload
+  ~25.6k dynamic relocations per start (libpython 19,101 + libgtk-3 6,072 + libglib 436 +
+  python exe 13) — lands in WP-19's boot metric. Trade-off is the owner's; whole-image
+  numbers would need a two-build A/B (build-lane item, not done).
+- Next open desk items: D6 (WP-12 conformance tests, [3 h]), then D7, D8. Build lane when B3
+  goes green: B4 (its Evince recipes are desk work, per A-31); B7/B8 free to start.
+
+## Resume block of the 2026-12-13 05:00 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 05:00 PST (cron): A-31 ACKED; B3 ATTEMPT 3 LAUNCHED (0005: -Dvapi=false,
 host-vala dropped); card lock still held by the FINISHED cron-0200 run (expires ~06:51) --
 untouched; D3 "no NM timeout" claim CORRECTED (120 s cap, source-verified); fbcap.sh COMMITTED.**
