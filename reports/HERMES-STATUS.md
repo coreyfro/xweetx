@@ -3,40 +3,41 @@
 ## Resume here
 
 **Run — 2026-12-13 06:00 PST (cron): B3 GREEN — Terminal stack built clean (report:
-reports/v02term-b3-green-2026-12-13.md). B4 started: feasibility confirmed, recipes
-being written (libhandy + evince + sugar-activity-read).**
-- Sync: pull up to date (00bc87d); HERMES-NEXT/HERMES-START unchanged since 21a9c1f
-  (A-31, acked item-by-item by the 05:00 run) — nothing new to ack. check-mailbox 43 ->
-  exit 1. Heartbeat ~18 h old -> no live chat; full action allowed.
+reports/v02term-b3-green-2026-12-13.md). B4 LAUNCHED — v02read build running on smarty
+(tmux v02read-r1, attempt 1).**
+- Sync: pull up to date (00bc87d at run start); HERMES-NEXT/HERMES-START unchanged since
+  21a9c1f (A-31, acked by the 05:00 run) — nothing new to ack. check-mailbox 43 -> exit 1.
+  Heartbeat ~18 h old -> no live chat; full action allowed.
 - **B3 DONE**: attempt 3 finished 05:50 (~36 min, FRESH, dedicated -j12). rootfs.tar
-  `bc362d9a…`, rootfs.ext2 `e29f6819…`; check-elf PASS (509 ELF, 0 SSE); import+ssl
-  probes OK; Vte-2.91 typelib + Terminal.activity in target; extra probe: typelib loads
-  under qemu pentium2, `Pty: True`. v02pre image untouched. Fold-back into v02 =
-  architect's call (changes the image the owner writes).
-- **Card**: lock still held by the FINISHED cron-0200 run, expires ~06:51 (A-21
-  precedent: no force-release). Next run: if expired, take it 40 min per A-31, camera
-  still first, continue C3 (TurtleBlocks/Maze/Chat remain; Memorize FAIL(demo,no-file)
-  already recorded by cron-0200).
-- **B4 (Read: Evince + Read activity, [4 h])** — feasibility CONFIRMED:
-  - Evince **48.5** (latest stable; 49 is alpha-only) ships `EvinceDocument-3.0` /
-    `EvinceView-3.0` typelibs (`ev_api_version='3.0'`) — exactly what read-activity
-    **v124** (latest tag; activity_version=124) requires. Its Evince-version fix
-    (e6f65c4, 2024-03) was tested against contemporary Evince.
-  - buildroot poppler 25.10.0 builds poppler-glib by default (ENABLE_GLIB=ON) — evince
-    needs poppler-glib >= 22.05 ✓. No Poppler-Qt anywhere (QT5/QT6 off) ✓.
-  - **New dep found**: libhandy >= 1.5 is an UNCONDITIONAL configure requirement of
-    evince 48 (used only by shell/previewer); buildroot has no libhandy package ->
-    also writing `package/libhandy` (GNOME stable series up to 1.8.x).
-  - Plan: `package/libhandy` + `package/evince` (PDF only: pdf=enabled;
-    comics/djvu/dvi/tiff/xps/ps/keyring/multimedia/gspell/thumbnail_cache OFF;
-    viewer/previewer/thumbnailer OFF — libevince only; gtk_doc/user_doc OFF; dbus OFF
-    (gated, avoids dbus-1 dep); introspection ON; gschema compile hook for
-    org.gnome.Evince) + `package/sugar-activity-read` (v124, git site) +
-    `board/common/sugar-v02read.fragment` (copy of v02 fragment + B4 additions, same
-    shape as v02term) + build.sh flavor `v02read` (probe/kernel-check/SD-image cases).
-- Next: finish B4 recipes -> rsync mirror to smarty (SMARTY.md rule 3) -> launch v02read
-  build (DEDICATED=1 FRESH=1, tmux; smarty has 59 GB free, no model running) -> verify
-  healthy start -> status + push. Then D6 (WP-12 conformance, [3 h]) if lanes idle.
+  `bc362d9a…`, rootfs.ext2 `e29f6819…`; check-elf PASS (509 ELF, 0 SSE); import+ssl OK;
+  Vte-2.91 typelib + Terminal.activity in target; extra probe: typelib loads under qemu
+  pentium2, `Pty: True`. v02pre image untouched. Fold-back into v02 = architect's call.
+- **B4 (Read: Evince + Read activity) LAUNCHED 06:54**: new recipes — package/libhandy
+  1.8.3 (evince 48's unconditional configure dep; vapi/tests/examples off, introspection
+  on), package/evince 48.5 latest stable (PDF only; ships EvinceDocument-3.0/
+  EvinceView-3.0 typelibs — exactly what Read v124 requires; viewer/previewer/thumbnailer
+  off; no gschema hook needed: GSettings is touched only by the disabled viewer),
+  package/sugar-activity-read v124 (git4 hash `4455a172…` recomputed with buildroot's own
+  mk_tar_gz and staged in smarty's dl cache), board/common/sugar-v02read.fragment (v02 +
+  evince/libhandy/poppler/read/pycairo — readactivity.py:27 imports cairo at top level),
+  build.sh flavor v02read (import+ssl+kernel checks as v02 + a dedicated probe: both
+  Evince typelibs load under pentium2, Read.activity installed). A kconfig pre-check on
+  smarty caught one gate-4 trap (a prose line starting "# BR2_") — fixed pre-launch
+  (deca7fd); all 5 packages survived olddefconfig. Known v0.2 limitation: the EPUB
+  adapter needs WebKit2 (no SSE2 on the XO) — epubs won't open; PDF/text/comics in scope.
+  Log: smarty ~/Build/Apps/build-logs/v02read-attempt1-20261213.log; healthy at 06:57
+  (host tools building, no errors); ETA ~07:40-08:10.
+- **Card**: cron-0200's lock EXPIRED ~06:52 on its own (not force-released; no parallel
+  run took a new lock). Next run: card lane FREE -> take per A-31 (40 min, renew at
+  milestones, camera still first, continue C3: TurtleBlocks/Maze/Chat; Memorize
+  FAIL(demo,no-file) already recorded), release as the last step with a status line
+  (A-20 r7).
+- **Next run, in order**: (1) glance v02read-r1 (tmux ls; tail log; watch ">>> evince" /
+  ">>> libhandy" / ">>> poppler" + errors). FAILED -> diagnose per the stuck rule (2
+  attempts, then [!] + report). GREEN -> verify gates (check-elf, import + ssl +
+  read-stack probes, Read.activity + EvinceDocument/EvinceView typelibs in target), write
+  the B4 report, status + push. (2) Card lane per above. (3) Desk: D6 (WP-12 conformance,
+  [3 h]) if both lanes idle. Folding B3+B4 back into v02 stays the architect's call.
 
 ## Resume block of the 2026-12-13 05:30 PST run (superseded by the block above; kept as record)
 
