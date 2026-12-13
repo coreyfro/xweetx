@@ -2,6 +2,41 @@
 
 ## Resume here
 
+**Run — 2026-12-13 02:00 PST (cron): v02 rebuild GREEN (B2 complete, hashes below); B3 (v02term)
+LAUNCHED on smarty and left running. Card lane: C3 resumes (Memorize next).**
+- Mailbox: check-mailbox 43 -> nothing newer (exit 1). HERMES-NEXT/START unchanged since
+  b8353f4 (A-30, acked by the 21:30 run) -- nothing new to ack. Repo up to date at start;
+  smarty mirror bundle-synced to 2f88a82 before the B3 launch.
+- **B2/v02 rebuild GREEN** (tmux v02rebuild finished ~01:21; log /tmp/v02-build-b2.log):
+  check-elf PASS · import probe OK · ssl probe OK (OpenSSL 3.6.2) · kernel config check ok.
+  New image `output/sdimage-v02/beetx-v02pre-xo1.img` on smarty, sha256
+  **237c3821d05f3bb6a5df5c8738cb1a789969ddcd85b999668eb310ecf9a2bc77**, 2,017,460,224 B
+  (same geometry as v0.1). B1 backup verified present: output/sdimage-v02-b1-pre-espeak
+  (3a832c80…).
+- **Size delta vs B1: rootfs.tar 239,513,600 -> 266,147,840 B = +26,634,240 (+25.4 MiB)** --
+  far more than the ~1.5 MiB baseline. Cause MEASURED: **espeak-ng-data = 25 MB** in the
+  image; language dictionaries dominate (ru_dict 9M, fo_dict 6M, cmn_dict 2M, yue/xex 1M
+  each). The engine itself is small: libespeak-ng.so.1.1.51 564K + libgstespeak.so + vim
+  addons 16K. `/usr/bin/espeak` -> espeak-ng symlink confirmed in target (the gst espeak
+  element's convention). **[?] for the architect:** trim espeak-ng-data to the voices needed
+  (en only?) as a size lever? Not started -- image change, architect's call (WP-19 size-pass
+  family). Card budget unaffected: image geometry unchanged, fits the 2 GB card.
+- **B3 LAUNCHED** (A-30 "B2, then B3"): tmux **v02term** on smarty, DEDICATED=1 -j12/24G
+  (smarty idle at start: load 0.16, no model, 58 GB free), FRESH=1 tools/build.sh v02term
+  ~/Build/Apps/buildroot; log ~/Build/Apps/build-logs/v02term-fresh-20261213.log; compiling
+  as of 02:05. The question is VTE-on-musl/i586; two-attempt stuck rule per Instruction 43.
+  Do NOT stop the session. When green: rootfs + checks are the milestone (this flavour ships
+  no SD image); record + status line, then B4 (Evince/Read) per the queue.
+- tools: xo-xtest.py **dclick** committed (2f88a82) -- real double-click for journal rows
+  (select+Return is focus-flaky); its live verification rides with this run's C3 work.
+- **Card lane:** heartbeat ~/.hermes-live stale (Dec 12 12:40 PST) -> this run may take the
+  card (A-23). Check xo-lock first: the 00:30 run's cron-0030 lock may still hold (its TTL
+  or expiry decides). C3 next: Memorize (first real run since the zlib fix), Maze, Chat,
+  TurtleBlocks -- Journal round trip each (change, Stop, reopen, survived). Calculate already
+  PASS (record below). Camera stills per the lock recipe.
+
+## Resume block of the 2026-12-13 00:30 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 00:30 PST (cron): B2 test build GREEN (run 6) after fix 5; hashes pinned;
 v02 FRESH rebuild RUNNING on smarty; C3 next on the card.**
 - Mailbox: nothing new (check-mailbox 43 -> exit 1). HERMES-NEXT/START unchanged since
@@ -222,10 +257,13 @@ satisfied — status pushed before release). Build lane still running. Next desk
   Writing it to a card is the owner's job (RULES THAT BITE); card-lane C7 (smoke test +
   Sugar Wi-Fi join with syslog running on a v0.2-pre card) waits on that. The image sits
   on smarty untouched until then.
-  UPDATE (00:30 cron run): the FRESH v02 rebuild adding espeak-ng (B2, approved by A-30)
-  is running on smarty now; when green (~1 h) the NEW beetx-v02pre-xo1.img supersedes this
-  one (same name/path; the B1 image is backed up to output/sdimage-v02-b1-pre-espeak).
-  A status line with the new sha256 lands here before any card is written.
+  UPDATE (02:00 cron run): the FRESH v02 rebuild adding espeak-ng (B2, approved by A-30) is
+  **GREEN** -- the NEW beetx-v02pre-xo1.img (sha256 `237c3821…2bc77`, same name/path on
+  smarty) supersedes the one above; the B1 image is backed up to
+  output/sdimage-v02-b1-pre-espeak. Rootfs is +25.4 MiB vs B1, almost all espeak-ng language
+  data (25 MB); trimming it to the needed voices is flagged `[?]` for the architect above --
+  not started. Writing THIS image to a card remains the owner's job (C7 waits on it); the
+  image sits on smarty untouched until then.
 
 ## Resume block of the 2026-12-12 19:00 PST run (superseded by the block above; kept as record)
 
