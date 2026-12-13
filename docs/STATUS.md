@@ -35,6 +35,12 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.1 joined the owner's home Wi-Fi (2026-12-13 ~02:00 UTC), then forgot it.** A saved system connection, no Sugar
+  UI: signal 100/100, an address from the home router, 30/30 pings to the gateway (0% loss, ~0.6 ms), DNS works. It
+  joined at boot by itself in 2 of 4 tries; the other 2 needed a manual activate (v0.2 item). Every cycle ended with the
+  connection deleted and no password left on the XO, verified three ways. **v0.1 has no secure-web (TLS) client at
+  all**: no Python `ssl`, no curl/openssl, and busybox wget is HTTP-only. That is a v0.1 gap; the v0.2 preview adds
+  it. Sugar's own Wi-Fi dialog still stalls after taking the password; written up for v0.2 and closed for v0.1.
 - **v0.1 joins WPA2 Wi-Fi (2026-12-12 ~22:40 UTC).** Through a NetworkManager keyfile, with no Sugar UI: the XO joined
   the test hotspot at boot by itself, signal -46 dBm, 291/300 pings. The radio is cleared. The Sugar Neighborhood join
   is next, then the owner's home AP. The Pi is off the home Wi-Fi (owner's call); eth0 is its only uplink. v0.2 list:
