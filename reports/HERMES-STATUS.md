@@ -2,6 +2,79 @@
 
 ## Resume here
 
+**Run — 2026-12-13 ~14:00 PST (cron-1400): B5 attempt 2 root-caused + fixed (libtoolize
+ACLOCAL_AMFLAGS conflict, 602895d); attempt 3 died on boost, fixed header-only (dd29f1d);
+attempt 4 running FRESH+DEDICATED since 14:21 PST (tmux v02write-r4, healthy at the 15:20
+boundary glance). Card lane: A-30 gsetting already false; TLS check PASS on the wired link
+(HTTPS 200, certs verified — B1 delta 3 confirmed on hardware); espeak element instantiable
+(B2 stack present). Lock taken + released cleanly. Docs: no HERMES-NEXT/START changes since
+the A-36 ack — nothing new to ack. The 13:00 run committed its C7 report (9e35fed) but did
+not update this file; absorbed below.**
+
+- **Docs ack:** pull up to date at 14:00 (9e35fed); latest HERMES-NEXT/HERMES-START change
+  is still b307e46 (A-36 addendum), acked 12:43 (a2729b5). Mailbox quiet (check-mailbox 43,
+  exit 1). No new architect notes this run.
+- **B5 build lane — three distinct failures, each root-caused and fixed (all A-31
+  build-option/dependency fixes inside the approved item; the AbiWord recipe is B5's work
+  per A-36):**
+  - Attempt 2 (~13:15 end): abiword autoreconf — libtoolize refuses
+    AC_CONFIG_MACRO_DIRS([m4]) (our hook's) when it differs from the FIRST -I dir of
+    ACLOCAL_AMFLAGS (upstream ships `-I .`). The message's "-I .." is `.` + the sentence
+    period — traced with `sh -x` (am_macro_dir=. at the fatal). Fix: the hook rewrites
+    ACLOCAL_AMFLAGS to `-I m4 -I .` (first -I matches; `-I .` keeps autogen-common.sh's
+    plugin-m4 symlinks visible). Verified libtoolize exits 0 on the failed tree before
+    committing. **602895d.**
+  - Attempt 3 (14:21, short): abiword configure — AX_BOOST_BASE([1.40.0]) unconditional
+    and fatal. Boost IS needed (50 files include boost/{bind,function,shared_ptr}.hpp) but
+    HEADER-ONLY: no BOOST_LIBS in configure.ac, no boost link in any Makefile.am. Fix:
+    BR2_PACKAGE_BOOST=y with ZERO sub-libs selected (b2 builds headers only; Buildroot's
+    own BOOST_REMOVE_TARGET_LIBRARIES hook keeps libboost_* off the target) +
+    --with-boost=$(STAGING_DIR)/usr (the macro checks <prefix>/include; its lib-dir probe
+    stays empty, correctly). Pi dry-run: boost survives olddefconfig, 0 sub-libs, every
+    fragment line survives. smarty reaches archives.boost.org directly (HTTP 200) — no dl
+    seeding needed. **dd29f1d.**
+  - **Attempt 4 (running):** FRESH=1 (config changed, so the guard requires it) DEDICATED=1
+    -j12/24G, 57 GB free, no model server on smarty; tmux `v02write-r4`, log
+    `~/Build/Apps/build-logs/v02write-attempt4-20261213.log`. Started 14:21 PST; at the
+    15:20 glance it was compiling early host deps — boost/abiword still ahead. Do NOT stop.
+    Green milestone = build.sh's own gates (check-elf + Abi-3.0 write-stack probe under
+    pentium2 + Write.activity + abiword binary) → report + push. On the record: ~90 MB of
+    unused boost headers land in this experimental flavour's target; trimming before any
+    fold into v02 is the architect's call (noted in the fragment + recipe header).
+- **Card lane (C7 remainder on .152 v0.2, bootid d441da77 unchanged):** lock taken
+  ~15:10 (`cron-1400 C7 remainder: A-30 gsetting, TLS check, espeak element`, TTL 40 per
+  A-31), released before the status push; card free at run end.
+  - **A-30 gsetting:** `org.sugarlabs.network adhoc-autoconnect` reads **false** already on
+    this card (via the session bus as olpc) — nothing to apply.
+  - **TLS check (A-36 smoke list): PASS.** python3 ssl.create_default_context() fetched
+    https://www.wikipedia.org over the wired USB-eth link: **HTTP 200** (ATS/9.2.16),
+    cert chain verified. (A first fetch without a User-Agent got HTTP 403 from Wikipedia —
+    which itself proves DNS+TCP+TLS+certs all worked; the UA retry is the clean confirmation.)
+    B1 delta 3 (python ssl + ca-certificates) confirmed on hardware.
+  - **Memorize speaks (A-36): stack present + element instantiable.** /usr/bin/espeak-ng,
+    libespeak-ng.so.1.1.51, libgstespeak.so all on the card;
+    Gst.ElementFactory.make("espeak") returns a GstEspeak object. The full UX utterance
+    (activity interaction + audio out) was not exercised this run — queued with the
+    Wi-Fi-join session.
+  - **Remaining C7:** the Sugar Wi-Fi join on robot-ap with the A-26 capture (metadata
+    only, then shred — settles D3), and the camera reference retake (A-36; must precede any
+    camera timing). robot-ap's state was not probed this run; next run checks it first and
+    follows the A-26/A-27 procedure.
+- **13:00 run absorbed:** it committed the C7 smoke-sweep report (9e35fed,
+  reports/v02-card-smoke-c7-2026-12-13.md: 6/6 ring activities PASS; Terminal close FAIL;
+  Read launch FAIL; Journal save+thumbnail confirmed; Paint resume blocked by D9; syslog
+  running) but left this file untouched (its own "process slip" note covers the lock).
+  Its open items for the architect stand: (1) Terminal close bug (unguarded /proc environ
+  read + non-dumpable VTE child); (2) sugar3/network.py SimpleHTTPServer import blocks Read
+  on py3.14; (3) D9 patch status blocks Journal resume (the reopen half of C3).
+- **NEXT RUN:** (1) build: boundary glance at v02write-r4; green → the gates are build.sh's
+  own, write the B5 report + push; another abiword failure → root-cause per the two-attempt
+  rule, fix or mark `[!]` and move to B6. (2) card: robot-ap up? → Sugar Wi-Fi join + A-26
+  capture (settles D3), then the camera reference retake (A-36), then the Memorize UX
+  utterance while on the card. (3) mailbox recheck. Push at every milestone.
+
+## Resume block of the ~12:30 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 ~12:30 PST (cron-1230): A-36 addendum ACKED (b307e46). v0.2 card CONFIRMED BOOTED via serial (fresh boot 20:32:05 UTC; old card showed mmc journal-abort I/O errors 20:28:55 UTC = the swap pull, noted). Glass = first-run intro wizard ("Click to change color" step) — A-36's expected state. Camera: node re-resolved after the owner's reframe, lock recipe re-applied, framing checked on a still (full screen centered, no glare; mild moiré = normal for LCD photography). CARD LANE BLOCKED: SSH publickey refused for every agent key — the v0.2 card needs sshkeys.pub (For the owner). B5 attempt 1 FAILED on a wrong dependency token (glib2 vs libglib2); fixed in 64a5451 (A-31 dependency fix); attempt 2 relaunched FRESH 12:39 PST, healthy.**
 
 - Sync: pull up to date (64a5451); mailbox exit 1 (nothing newer than 43). Architect pushed
@@ -679,16 +752,12 @@ satisfied — status pushed before release). Build lane still running. Next desk
 
 ## For the owner
 
-- **ACTION — the v0.2 card needs the agent's SSH key before the card lane can resume:** put
-  the agent's public key (the Pi's `~/.ssh/id_ed25519.pub`) into a file named `sshkeys.pub`
-  at the **top level** of the card's XOBOOT partition — not inside its `boot/` folder
-  (SDCARD-BY-HAND 5b), or simply copy `sshkeys.pub` from the old (v0.1) card's XOBOOT. The
-  card itself is fine: it booted at 20:32 UTC (serial-verified) and is sitting at the
-  first-run intro wizard (camera-verified). Only SSH login fails — every agent key is
-  refused, so no lock can be taken and the intro walk + C7 wait. After copying the key
-  file, give the XO one power-cycle: S49sshkeys installs it for root at every boot, and
-  the card is already up without it.
-- **THE v0.2-pre image to write is the FOLD build (A-33/A-35):** `beetx-v02pre-xo1.img`,
+- **DONE (owner acted, ~20:20 UTC per A-36): the v0.2 card's SSH key.** `sshkeys.pub` is in
+  place and SSH to root@192.168.3.152 works — verified again by the cron-1400 run (lock
+  taken, card commands ran, lock released cleanly). The card is past the intro wizard; the
+  C7 smoke sweep ran on it at 13:00 (reports/v02-card-smoke-c7-2026-12-13.md). No action.
+- **DONE: the fold build is on the card and booted** (`a951e26f…`, SHA256SUMS verified per
+  A-35). Kept for the record:
   sha256 `a951e26f7d1bc20ea5e9258a6bbf4f6ca3e1fed119d8243b879bc97d29e4b40b`, on smarty at
   `~/Build/Apps/buildroot/output/sdimage-v02/` (2,017,460,224 B, ~1.88 GiB — fits a 2 GB
   card; leftover capacity unallocated). Carries v0.1 + res_init/syslog/ssl/libXtst +
@@ -696,8 +765,8 @@ satisfied — status pushed before release). Build lane still running. Next desk
   incl. the Terminal/Read stack probes; rootfs +44.9 MiB vs v0.1. Detail:
   reports/v02-fold-green-2026-12-13.md. A-35's check done: `SHA256SUMS` beside the image
   matches this sha — `sha256sum -c` run on smarty 11:58 PST: `beetx-v02pre-xo1.img: OK`.
-  Writing it to a card is the owner's job (RULES THAT BITE); card-lane C7 (smoke test +
-  Sugar Wi-Fi join with syslog running) waits on that. The image sits on smarty untouched.
+  The owner wrote it to the card (~20:20 UTC, A-36); the image stays on smarty as the
+  source of record. C7 on the card: smoke sweep done at 13:00; the Wi-Fi join remains.
 - Superseded (history): first v02pre `3a832c80…feff9a1` (B1; backed up to
   output/sdimage-v02-b1-pre-espeak) and the espeak rebuild `237c3821…2bc77` (B2; same
   name/path, overwritten by the fold build). Neither should be written to a card.
