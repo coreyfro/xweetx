@@ -485,17 +485,16 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
     old sources.
 
 ## In progress
-- **Hermes, Instruction 31:** attempt 21 (the first six activities and the Journal icon fix), then launch, save and
-  resume each activity on .152.
+- **Hermes, Instruction 43: the deep queue** (2026-12-13), in three lanes that run side by side; stuck items are
+  marked and skipped:
+  - **XO:** close out Wi-Fi with the home-network join; the audit of what stock runs that v0.1 doesn't; Journal
+    round trips for all six activities; launch-cost and boot-phase profiles; the geode driver's acceleration.
+  - **Builds on smarty:** a v0.2 preview (fixes found this week), then a speech voice for Memorize; Terminal, Read,
+    Write and the Chat collaboration stack; the XO-4 build; an `-Os` size test; the Rust pilot; Etoys.
+  - **Desk:** draft fixes for Sugar's ad-hoc network and password-dialog bugs; XO-4 groundwork; the cost of the
+    hardening defaults; activity conformance tests; XIOX's renderer launcher in a container; upstream patch drafts.
 
 ## Queued
-- **v0.1's XO-1 card boots straight into modern Sugar.** No change to the session keeper is needed: the modern
-  image carries the same keeper, and its `sugar` is modern Sugar, so a card whose XO-1 root is the modern build
-  starts it at boot. Needed: `scripts/mk-sdimage.sh` taking the modern output, a v0.1 card image, the owner writing
-  it to a spare card, then power-on to home view timed on .152 (three boots).
-- **Activities, waves 2 and 3** (architect): Terminal (VTE on musl), Read (Evince), Write (AbiWord), Etoys (Squeak).
-- **XO-4:** the modern build for the XO-4 (WP-17) and its first boot (WP-HW4, needs the null-modem cable).
-- **M2a re-run** on the reimaged card; the `geode` X driver trial.
-- **After v0.1:** the XO-1 performance pass (M2c, WP-19).
-
-(The November entries that stood here were finished long ago and are recorded above.)
+- **For you, when they're ready:** write the v0.2 preview to a card; the XO-4 serial cable for its first boot.
+- **After v0.1 (pinned by you):** the draw benchmark (PARKED-00), the Apple IIe emulator (PARKED-00b), then the XO-1
+  performance pass (WP-19), which the profiles above feed.
