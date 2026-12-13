@@ -1,5 +1,5 @@
 #!/bin/bash
-# tools/build.sh classic|modern|v01|v02 [BUILDROOT_DIR]
+# tools/build.sh classic|modern|v01|v02|v02term [BUILDROOT_DIR]
 #
 # The only way to build an XO-1 image (2026-12-08): always from configs/xo1_defconfig plus one checked-in
 # fragment (board/common/sugar-<flavour>.fragment), never from a hand-edited .config. A hand-edited .config
@@ -13,6 +13,10 @@
 # ca-certificates, libXtst pinned). Same checks as v01, plus an ssl import probe under
 # pentium2; SD image via scripts/mk-v02-sdimage.sh (output/sdimage-v02/beetx-v02pre-xo1.img).
 # The v0.1 image and its SHA256SUMS stay untouched.
+# v02term (Instruction 43 B3, 2026-12-12) is the Terminal stack experiment: the v02 fragment plus
+# BR2_PACKAGE_VTE + the terminal activity, in its own output dir (output/xo1-v02term) so the
+# verified v0.2-pre image stays untouched. Same import + ssl probes and kernel check as v02; no
+# SD image from this flavour until the stack is folded back into v02.
 #
 # Output: output/xo1-<flavour> in the Buildroot tree. Runs on smarty in the memory-capped scope (docs/SMARTY.md)
 # and refuses to start with under 10 GB available. After the build: every fragment line must be in .config,
@@ -69,7 +73,7 @@ XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # Modern: the Python modules and GI libraries jarabe needs must load on a CPU without SSE (QEMU user mode,
 # pentium2). Catches a stdlib module left out by a config option (attempt 12) or a missing typelib (the first
 # real-hardware boot, 2026-12-08) before the tree goes near an XO. v01 runs the same stack, so the same probe.
-if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v02 ]; then
+if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, xml.parsers.expat, dbus, sugar3, jarabe, gi
 # Optional stdlib C modules activities need (attempt 22: Memorize died on zipfile without zlib).
@@ -102,13 +106,13 @@ fi
 # v02 (A-29 delta 3): the ssl module must really import under pentium2 (no SSE) -- A-28's card
 # check found no TLS client at all in v0.1; this delta adds it, and this probe is where a
 # missing or broken one gets caught before the tree goes near an XO.
-if [ "$flavour" = v02 ]; then
-  XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c 'import ssl; print("ssl probe: OK,", ssl.OPENSSL_VERSION)' || { echo "v02: ssl probe FAILED" >&2; exit 6; }
+if [ "$flavour" = v02 ] || [ "$flavour" = v02term ]; then
+  XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c 'import ssl; print("ssl probe: OK,", ssl.OPENSSL_VERSION)' || { echo "v02 line: ssl probe FAILED" >&2; exit 6; }
 fi
 # v01 (Instruction 41): the image's kernel must be the one 38 measured as 'devmem' -- verify it in
 # the built kernel's config, don't assume. Then build the XO-1-only SD image. v02 keeps the same
 # kernel requirement and builds its own SD image name (beetx-v02pre-xo1.img).
-if [ "$flavour" = v01 ] || [ "$flavour" = v02 ]; then
+if [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ]; then
   KCONF=$(ls "$O"/build/linux-*/.config 2>/dev/null | head -1)
   [ -n "$KCONF" ] || { echo "kernel: no built kernel config found under $O/build" >&2; exit 7; }
   for opt in CONFIG_X86_MSR CONFIG_X86_IOPL_IOPERM CONFIG_DEVMEM CONFIG_STRICT_DEVMEM; do
@@ -116,11 +120,13 @@ if [ "$flavour" = v01 ] || [ "$flavour" = v02 ]; then
   done
   grep -q '^# CONFIG_IO_STRICT_DEVMEM is not set$' "$KCONF" || { echo "kernel: CONFIG_IO_STRICT_DEVMEM must be off ($KCONF)" >&2; exit 7; }
   echo "kernel config check ok ($KCONF): MSR, IOPL/IOPERM, DEVMEM, STRICT_DEVMEM on; IO_STRICT off"
-  if [ "$flavour" = v02 ]; then
-    "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O"
-  else
-    "$EXT/scripts/mk-v01-sdimage.sh" "$BR" "$O"
-  fi
+  case "$flavour" in
+    v02)     "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" ;;
+    v01)     "$EXT/scripts/mk-v01-sdimage.sh" "$BR" "$O" ;;
+    # B3 milestone = rootfs + checks in output/xo1-v02term; the verified v0.2-pre SD image stays
+    # untouched, and no v02term SD image ships until the stack is folded back into v02.
+    v02term) echo "v02term: no SD image (rootfs + checks are the milestone; see the fragment header)" ;;
+  esac
 fi
 for f in rootfs.tar rootfs.ext2; do [ -f "$O/images/$f" ] && echo "$f: $(sha256sum "$O/images/$f")"; done
 true
