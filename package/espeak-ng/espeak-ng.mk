@@ -16,8 +16,14 @@
 # does mkdir -p m4 too; the tarball/git tree has none).
 #
 # all-local compiles the phoneme tables and dictionaries by RUNNING the
-# just-built target src/espeak-ng (--compile-*) on the build host: an i586
-# binary running natively on the x86_64 builder. The compiled tables land in
+# espeak-ng binary (--compile-*). A cross-built i586 binary CANNOT run on
+# the x86_64 builder (b2test run 3: "cannot execute: required file not
+# found" -- interpreter /lib/ld-musl-i386.so.1 absent on the host), so the
+# compiler is the host-espeak-ng companion package (same version, native
+# x86_64): a POST_PATCH hook below redirects the five --compile-* invocations
+# in Makefile.am to $(HOST_DIR)/bin/espeak-ng, asserted by grep. The tables
+# written are data with an arch-independent (little-endian both ways) format.
+# The compiled tables land in
 # /usr/share/espeak-ng-data via install-data-hook; the library carries
 # PATH_ESPEAK_DATA pointing there. The CLI binaries (espeak-ng, speak-ng)
 # come along with no audio backend configured (pcaudiolib/sonic absent) --
@@ -29,7 +35,8 @@ ESPEAK_NG_SITE = https://github.com/espeak-ng/espeak-ng.git
 ESPEAK_NG_SITE_METHOD = git
 ESPEAK_NG_LICENSE = GPL-3.0+ (components: BSD-2-Clause, Apache-2.0, UCD)
 ESPEAK_NG_LICENSE_FILES = COPYING COPYING.BSD2 COPYING.APACHE COPYING.UCD
-ESPEAK_NG_DEPENDENCIES = host-autoconf host-automake host-libtool
+ESPEAK_NG_DEPENDENCIES = \
+	host-autoconf host-automake host-libtool host-espeak-ng
 ESPEAK_NG_AUTORECONF = YES
 
 # autogen.sh's "mkdir -p m4" equivalent: AC_CONFIG_MACRO_DIR([m4]) needs the
@@ -62,5 +69,23 @@ ESPEAK_NG_POST_PATCH_HOOKS += ESPEAK_NG_TOUCH_STANDARD_FILES
 # pkg-autotools.mk:269 -- $(PKG)_MAKE_OPTS lands on the make command
 # line, which overrides makefile assignments); -lm kept as upstream.
 ESPEAK_NG_MAKE_OPTS = src_speak_ng_LDFLAGS=-lm
+
+# Redirect every data-compilation invocation from the target binary (cannot
+# run on the build host) to the native host-espeak-ng companion. Two textual
+# forms exist in Makefile.am 1.52.0 (verified by grep, 2026-12-12):
+#   " src/espeak-ng --compile..."   (phonemes.stamp, mbrola rules)
+#   " ../src/espeak-ng --compile..." (dict rules, after "cd dictsource")
+# The trailing grep asserts at least one redirect landed: if a version bump
+# changes the invocation form, the build fails HERE loudly instead of running
+# an unrunnable i386 binary. $(HOST_DIR) and $(@D) expand in hook context
+# (the m4/touch hooks above prove it); host-espeak-ng is a hard dependency,
+# so the native binary exists before all-local runs inside the build.
+define ESPEAK_NG_USE_HOST_COMPILER
+	sed -i -e 's| src/espeak-ng --compile| $(HOST_DIR)/bin/espeak-ng --compile|g' \
+	       -e 's| \.\./src/espeak-ng --compile| $(HOST_DIR)/bin/espeak-ng --compile|g' \
+	       $(@D)/Makefile.am
+	grep -q '$(HOST_DIR)/bin/espeak-ng --compile' $(@D)/Makefile.am
+endef
+ESPEAK_NG_POST_PATCH_HOOKS += ESPEAK_NG_USE_HOST_COMPILER
 
 $(eval $(autotools-package))
