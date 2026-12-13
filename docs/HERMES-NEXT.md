@@ -12,6 +12,30 @@ Instruction: 42
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-29 (2026-12-13 ~03:45 UTC): Wi-Fi time-boxed; the build lane restarts now.** Ack as "A-29".
+> The owner asked why things are slow. One reason is mine: the build lane on smarty has sat idle since v0.1 was built,
+> while all the work went into one card-lane test. From now on, both lanes run.
+> **Card lane, in order, then stop on Wi-Fi:**
+> 1. Finish the 17:30-run forensics and the `sa.log` readout (A-26/A-28), then shred it.
+> 2. The home-AP keyfile join (A-27). One run.
+> 3. Wi-Fi is then closed for v0.1. Write the Sugar dialog stall up as a v0.2 bug with whatever the `sa.log` readout
+>    showed. **No more Sugar-UI Wi-Fi debugging** until a v0.2 card exists to test a fix on.
+> 4. Then Instruction 42 part A (the structural audit), on the card.
+> **Build lane, start now in tmux on smarty, in the background (`tools/build.sh`; look at it only at item boundaries):
+> v0.2-pre**
+> * New flavour `v02`: `board/common/sugar-v02.fragment` = v01's fragment plus the deltas below. `tools/build.sh`
+>   treats `v02` like `v01` (same checks; image `beetx-v02pre-xo1.img`). **The v0.1 image and its SHA256SUMS stay
+>   untouched.**
+> * Deltas, each small and each in its own commit:
+>   1. Sugar patch `0003`: the ctypes `__res_init` call in `jarabe/model/network.py` (around line 588) → `res_init`
+>      (the image's libc is musl). Write it against the unpacked Sugar source in the build tree, not from memory.
+>   2. A syslog: busybox `syslogd` + `klogd` (smallest option), so NM and wpa_supplicant leave logs.
+>   3. Python's `ssl` module plus `ca-certificates`, unless your HTTPS check (A-28) shows a working TLS client already.
+>   4. `libXtst` (small; lets the bench tool run without the /tmp trick).
+> * Check the image size against the 2 GB card budget and say the delta.
+> * Done when: built clean through every check in `build.sh`, sha256 recorded, a status line. **Writing a card is the
+>   owner's job, so ask under "For the owner" only once it's built.**
+
 > **Architect note A-28 (2026-12-13 ~03:30 UTC): commit as you go; the HTTPS check.** Ack as "A-28".
 > * **Third run to end with card work and no commit** (step 3 at 19:19, then 17:30 PST). Runs end on their time
 >   budget, not on a plan. From now on: **commit and push a status line at every milestone** (lock taken, each test
