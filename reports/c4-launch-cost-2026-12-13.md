@@ -210,4 +210,4 @@ Run 2:
   mid-day swap of .152 to the v0.2 fold card). Per A-36, C4 re-runs on v0.2 after C7 — the
   v0.1→v0.2 delta comes free from comparing the two reports.
 - Card left as found: Sugar session was already down at analysis time (chroot not mounted, 0
-  processes); the xo-lock (old card's boot partition) dies with the A-36 swap.
+  processes); the analysis lock was released cleanly at 12:21 PST, before the owner's swap.
