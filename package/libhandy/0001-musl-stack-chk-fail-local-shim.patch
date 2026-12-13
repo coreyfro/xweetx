@@ -1,7 +1,7 @@
---- a/src/meson.build
-+++ b/src/meson.build
-@@ -201,7 +201,8 @@
- libhandy_sources = [
+diff -urN a/src/meson.build b/src/meson.build
+--- a/src/meson.build	2026-12-13 07:47:46.522953587 -0800
++++ b/src/meson.build	2026-12-13 07:47:46.526845923 -0800
+@@ -202,6 +202,7 @@
    libhandy_generated_headers,
    libhandy_public_sources,
    libhandy_private_sources,
@@ -9,8 +9,9 @@
    libhandy_resources,
    libhandy_init_public_types,
  ]
---- /dev/null
-+++ b/src/musl-stack-shim.c
+diff -urN a/src/musl-stack-shim.c b/src/musl-stack-shim.c
+--- a/src/musl-stack-shim.c	1969-12-31 16:00:00.000000000 -0800
++++ b/src/musl-stack-shim.c	2026-12-13 07:47:46.527985201 -0800
 @@ -0,0 +1,18 @@
 +/* musl-stack-shim.c -- Instruction 43 B4 (2026-12-13), architect note A-31.
 + *
