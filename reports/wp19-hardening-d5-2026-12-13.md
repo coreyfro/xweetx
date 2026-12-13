@@ -11,7 +11,7 @@ toggle experiments ran in `/tmp/d5-hardening` on smarty.
 |---|---|---|
 | PIE | `BR2_PIC_PIE=y` (v01, v02, v02term — identical cluster) | **ON**; baked into the toolchain: every gcc link passes `-fPIE -pie` by default (`gcc -###` evidence) |
 | Full RELRO | `BR2_RELRO_FULL=y` | **ON**; baked in: every link gets `-z relro -z now`; only explicit `-Wl,-z,norelro -Wl,-z,lazy` removes them |
-| Stack protector | `# BR2_ENABLE_SSP is not set` | **OFF — and unusable on musl**: linking `-fstack-protector-strong` fails (`ld: cannot find -lssp`), and musl's libc exports zero `__stack_chk_*` symbols (dynamic and static nm counts: 0) |
+| Stack protector | `# BR2_ENABLE_SSP is not set` | **OFF** — ~~and unusable on musl~~ **CORRECTED, see Errata E1/E2**: musl exports `__stack_chk_fail`/`__stack_chk_guard`; blocked by the missing `_local` alias + no libssp for single-step builds |
 | `_FORTIFY_SOURCE` | needs glibc (`.config` comment: "Fortify Source needs a glibc toolchain and optimization") | **OFF; a no-op on musl**: objects compiled with and without `-D_FORTIFY_SOURCE=2` are byte-identical (md5 `46b93b762258d56e2dfd8a31a314ad15`) |
 
 Provenance: `board/common/sugar-*.fragment` contain **no** hardening lines — everything above is
@@ -83,7 +83,9 @@ toolchain's relro+now defaults, so this isolates PIE alone).
 ## 4. Notes for the owner's trade-off decision (no recommendation here)
 
 - On today: PIE + full RELRO/BIND_NOW. Off, and staying off without a toolchain/libc change:
-  SSP (musl has no guard) and FORTIFY (glibc-only).
+  SSP (**see Errata E1/E2** — blocked by the missing `_local` alias and absent libssp for
+  single-step builds, not by a missing guard implementation; the v02read libhandy build now
+  proves SSP works via the shim + separate compile/link steps) and FORTIFY (glibc-only).
 - Turning any of these off is an image change → architect's call (rule 12); per WP-19 the
   security trade-off itself is the owner's.
 - Exact whole-image numbers would need two full builds (hardened vs not) A/B-ed on .152 per
@@ -102,3 +104,64 @@ toolchain's relro+now defaults, so this isolates PIE alone).
 - Artifacts: `/tmp/d5-hardening/` on smarty (objects, test apps, error logs). Build tree
   untouched; B3 attempt 3 (tmux `v02term-r3`) untouched — ninja [591/934] compiling libgtk-3
   at 05:38 PST, log growing.
+---
+
+## Errata — 2026-12-13 (after A-32 + B4 attempt 2)
+
+The architect's A-32 note and the libhandy build saga on v02read exposed errors in this
+report and in the shim history. Everything below is re-measured on smarty; commands and
+outputs are reproducible.
+
+### E1 — "musl exports zero __stack_chk_* symbols" is WRONG (§1 table, §4)
+
+`readelf --dyn-syms <sysroot>/lib/libc.so` on **both** output trees (xo1-v01 and
+xo1-v02read, i586-buildroot-linux-musl, musl 1.2.6):
+
+    202: 00042370     2 FUNC    GLOBAL DEFAULT    8 __stack_chk_fail
+    422: 000b3d00     4 OBJECT  GLOBAL DEFAULT   17 __stack_chk_guard
+
+musl **does** export the guard pair. What it does **not** export is
+`__stack_chk_fail_local` — the variant this toolchain's i386/geode SSP codegen references
+(old i386 convention). The original measurement ("dynamic and static nm counts: 0") must
+have counted only the `_local` variant (or the wrong file) and generalized to the family.
+So §1's "OFF — and unusable on musl" and §4's "SSP (musl has no guard)" overstate: SSP on
+musl is blocked by the missing `_local` alias and by libssp's absence for single-step
+compile+link (E2) — not by a missing guard implementation.
+
+### E2 — `-lssp` was never the real blocker (§1 table)
+
+"linking -fstack-protector-strong fails (ld: cannot find -lssp)" was true for my
+single-step compile+link probe, but it misdiagnosed meson-built packages:
+
+- Buildroot's gcc ships **no** libssp anywhere in the toolchain (`find` = 0 files).
+- The driver adds `-lssp` only when SSP is used in the **same** step as linking;
+  meson/ninja compile and link separately → libhandy's real link command carries no
+  `-lssp` (verified in its ninja link line).
+- The actual linker failure for libhandy was the unresolved `__stack_chk_fail_local`
+  reference — hence the shim.
+
+### E3 — Full libhandy shim iteration history (A-32 asked for every iteration + cause)
+
+Patch: `package/libhandy/0001-musl-stack-chk-fail-local-shim.patch` (xweetx repo):
+
+| Step | Commit | Change | Actual failure cause |
+|---|---|---|---|
+| 0 | 8051bcd | first hand-written shim patch | — |
+| 1 | 646bc32 | fix hunk line counts | apply failed: header claimed 6 context lines, body had 7; new-file count 16 vs 18 (hand-count error) |
+| 2 | 3a5fe54 | add trailing newline | apply failed: "unexpectedly ends in middle of line" (no final newline) |
+| 3 | 923914c | regenerate with real `diff` | apply needed fuzz 1 — hand-written context did not match byte-exact and Buildroot applies with -F0; regenerated from a fresh 1.8.3 extract, verified with Buildroot's exact flags |
+| 4 | f0eec24 | declare before define | build failed: `-Werror=missing-declarations` — `__stack_chk_fail_local` used before declaration; `hidden` attribute moved onto the declaration |
+| 5 | — | (no code change) | libhandy 1.8.3 **built + target-installed cleanly** |
+| 6 | ee05194 | `LIBHANDY_INSTALL_STAGING = YES` | not a shim issue: evince configure failed "Run-time dependency libhandy-1 found: NO" — Buildroot 2026.02 defaults `_INSTALL_STAGING` to NO (opt-in per package; pattern libgtk3.mk:15). .pc/headers/libs landed only in target/; evince's meson reads pkg-config from STAGING_DIR. |
+
+### E4 — A-32 gate: PASS (measured)
+
+`readelf --dyn-syms output/xo1-v02read/target/usr/lib/libhandy-1.so.0`:
+
+    63: 00000000     0 OBJECT  GLOBAL DEFAULT  UND __stack_chk_guard
+    346: 00000000     0 FUNC    GLOBAL DEFAULT  UND __stack_chk_fail
+
+Both guard symbols are UNDEFINED in the built library (resolved from musl's libc at load —
+exactly what A-32 asked for); no `_local` reference appears in the dynamic symbol table
+(the shim satisfies `_local` internally as a hidden symbol). SSP works on this toolchain
+for meson-built packages.
