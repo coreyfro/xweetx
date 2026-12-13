@@ -8,6 +8,21 @@ satisfied; never left joined) — A-28's "it shouldn't have" is corrected below.
 readout: zero SecretAgent traffic; shred pending. Sugar-UI Wi-Fi debugging STOPPED per A-29
 (the robot-ap UI join queued by the 17:30 report is CANCELLED). Build lane v0.2-pre starts
 now on smarty.**
+- **BUILD LANE MILESTONE (~20:00 PST): v0.2-pre committed and building.** Five commits,
+  each delta separate (A-29): infra (build.sh v02 flavour + sugar-v02.fragment skeleton +
+  mk-v02-sdimage.sh + genimage-v02.cfg; POST_BUILD args "v01 v02" keeps geode-default and
+  adds S11syslog), delta 1 sugar3 0004 res_init (written against the unpacked build-tree
+  source, sha256 59229c87..., git-apply verified), delta 2 post-build S11syslog (busybox
+  syslogd+klogd at boot; -O/-s/-b args checked against the built 1.37 applet), delta 3
+  python ssl + ca-certificates, delta 4 libXtst pin. Fresh build launched on smarty
+  (tmux `buildv02`, log `~/Build/Apps/build-logs/v02-fresh-20261212.log`, shared -j4
+  MemoryMax=4G, 59 GB free, FRESH=1): fragment-survival gate PASSED (all three new package
+  lines survived olddefconfig), host tools compiling as of ~20:01 PST. Expected image
+  `output/sdimage-v02/beetx-v02pre-xo1.img` + SHA256SUMS; v0.1 image untouched. Next run
+  records the build result (ssl probe, kernel check, size delta vs v01).
+- **CARD LANE this run (lock cron-1900):** shred /root/sa.log (A-28 pending item), then
+  robot-ap NAT join -> plain-HTTP fetch evidence -> connection deleted, Wi-Fi closed per
+  A-29 (item 3 closes). Audit (item 4) queues next; XOSUGAR drive check rides along.
 - Mailbox: pulled to `e30a699` (A-28 `6e91d22` + A-29 `e30a699` landed mid-run; A-27
   `1580b9e` was already in). Heartbeat stale (12:40 PST) → this run holds the card per
   A-23.1; card-side lock `cron-1900` (expires ~20:30; extend if still working).
