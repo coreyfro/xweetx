@@ -43,6 +43,17 @@
 #   nothing links). Recorded per A-31 (dependency fix inside an approved item).
 #   Cost on the record: ~90 MB of unused boost headers land in this experimental
 #   flavour's target; trimming before any fold into v02 is the architect's.
+# - Attempt 4 died compiling AbiWord's bundled goffice (goffice-bits):
+#   go-combo-box.c:176 assigns g_object_ref() of a GtkWidget* to a GObject*,
+#   and glib >= 2.76's type-preserving g_object_ref macro (glib_typeof, in our
+#   sysroot's gobject.h:533) makes the ref return GtkWidget* -- an
+#   incompatible-pointer assignment, a hard error under GCC 14. Fix: the
+#   G_OBJECT() cast the code always meant (package patch 0001; same pointer,
+#   no runtime change). Recorded per A-31 (build-compat fix inside an approved
+#   item). The only such site in goffice-bits: goffice-gtk.c:188 refs
+#   GdkPixbuf* into GdkPixbuf* (types match, compiled clean), and the
+#   goffice-bits2 copy of go-combo-box.c does not contain the line at all
+#   (both verified on smarty, 2026-12-13).
 # - Plugins: the item says "minimal plugins". The core impexp filters cover
 #   AbiWord-native/RTF/HTML/text; the plugins covering Write's remaining mime
 #   types and image embedding are enabled explicitly: opendocument (odt),
