@@ -1,0 +1,186 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Sun, 13 Dec 2026 23:58:00 +0000
+Subject: [PATCH] Journal: reversible title-edit suspension; double-click activates
+
+Two halves of one Journal bug (D9, root-caused 2026-12-13 in
+reports/d9-journal-activation-typeerror-2026-12-13.md):
+
+1. journalactivity.py suspends its key handler on title-edit-start via
+   disconnect_by_func and never restores it: one aborted rename left a
+   long-running Journal without Return/arrows/Ctrl-F/Escape handling, and
+   the next title-edit-started raised TypeError "nothing connected" at
+   journalactivity.py:485. A flag mutes the handler reversibly instead;
+   a new 'title-edit-canceled' signal covers every way out of edit mode
+   that emitted nothing (cancelled edit, no-change commit).
+2. listview.py started a forced rename on EVERY button release over the
+   title column, so a double-click meant to activate an entry landed in
+   title-edit mode. The rename is now deferred by one double-click
+   interval; a second press cancels it. Click-again-to-rename still works.
+
+This blocked the reopen half of every Journal round trip on the card
+(C3/C7 sweeps). Approved to apply as a sugar patch in v02 by architect
+note A-37 (2026-12-13). The upstream-drafts copy (0003-...) stays as the
+candidate for an upstream send; the owner sends, never the agent.
+
+Upstream-Status: Pending
+---
+diff --git a/src/jarabe/journal/journalactivity.py b/src/jarabe/journal/journalactivity.py
+--- a/src/jarabe/journal/journalactivity.py
++++ b/src/jarabe/journal/journalactivity.py
+@@ -209,6 +209,7 @@
+         self._active_view = JournalViews.MAIN
+         self.project_metadata = None
+         self._editing_mode = False
++        self._title_editing = False
+ 
+         self._setup_main_view()
+         self._setup_secondary_view()
+@@ -266,6 +267,8 @@
+                           self.__title_edit_started_cb)
+         list_view.connect('title-edit-finished',
+                           self.__title_edit_finished_cb)
++        list_view.connect('title-edit-canceled',
++                          self.__title_edit_canceled_cb)
+         list_view.connect('selection-changed',
+                           self.__selection_changed_cb)
+         list_view.connect('project-view-activate',
+@@ -394,6 +397,9 @@
+         Pressing 'Return' in Detail View starts the activity
+         '''
+ 
++        if self._title_editing:
++            return
++
+         keyname = Gdk.keyval_name(event.keyval)
+ 
+         if self._active_view == JournalViews.MAIN:
+@@ -482,12 +488,28 @@
+         self._main_view.grab_focus()
+ 
+     def __title_edit_started_cb(self, list_view):
+-        self.disconnect_by_func(self.__key_press_event_cb)
++        # Keystrokes while a title cell is edited belong to the cell editor,
++        # not to Journal-level shortcuts. The old code disconnected
++        # __key_press_event_cb here and never restored it:
++        # __title_edit_finished_cb does not reconnect, and a cancelled or
++        # no-change edit emits no signal at all -- so one aborted rename left
++        # a long-running Journal without Return/arrows/Ctrl-F/Escape handling
++        # for the rest of its life, and the next title-edit-started raised
++        # TypeError "nothing connected" from disconnect_by_func (line 485).
++        # A flag mutes the handler the same way, reversibly.
++        self._title_editing = True
+ 
+     def __title_edit_finished_cb(self, list_view, new_text, path):
+         list_view_model = list_view.get_model()
+         iterator = list_view_model.get_iter(path)
+         list_view_model[iterator][ListModel.COLUMN_TITLE] = new_text
++        self._title_editing = False
++
++    def __title_edit_canceled_cb(self, list_view):
++        # Any way out of edit mode that is not a committed change (Escape,
++        # focus loss, no-change commit -- see listview.py) lands here; the
++        # Journal-level key handler must come back.
++        self._title_editing = False
+ 
+     def show_main_view(self):
+         self._active_view = JournalViews.MAIN
+diff --git a/src/jarabe/journal/listview.py b/src/jarabe/journal/listview.py
+--- a/src/jarabe/journal/listview.py
++++ b/src/jarabe/journal/listview.py
+@@ -723,6 +723,8 @@
+                                ([])),
+         'title-edit-finished': (GObject.SignalFlags.RUN_FIRST, None,
+                                 ([str, object])),
++        'title-edit-canceled': (GObject.SignalFlags.RUN_FIRST, None,
++                                ([])),
+         'project-view-activate': (GObject.SignalFlags.RUN_FIRST, None,
+                                   ([object])),
+     }
+@@ -730,9 +732,13 @@
+     def __init__(self, journalactivity, enable_multi_operations=False):
+         BaseListView.__init__(self, journalactivity, enable_multi_operations)
+         self._is_dragging = False
++        self._rename_timeout_id = None
++        self._rename_target = None
+ 
+         self.tree_view.connect('drag-begin', self.__drag_begin_cb)
+         self.tree_view.connect('drag-data-get', self.__drag_data_get_cb)
++        self.tree_view.connect('button-press-event',
++                               self._button_press_event_cb)
+         self.tree_view.connect('button-release-event',
+                                self.__button_release_event_cb)
+         self.tree_view.connect('key-press-event', self._key_press_event_cb)
+@@ -803,6 +809,16 @@
+         model = self.tree_view.get_model()
+         model.do_drag_data_get(path, selection)
+ 
++    def _button_press_event_cb(self, tree_view, event):
++        # Any new press cancels a pending deferred rename: either this is the
++        # second half of a double-click (which must activate the entry, not
++        # rename it), or the user has moved on to another click.
++        if self._rename_timeout_id is not None:
++            GLib.source_remove(self._rename_timeout_id)
++            self._rename_timeout_id = None
++            self._rename_target = None
++        return False
++
+     def __button_release_event_cb(self, tree_view, event):
+         try:
+             if self._is_dragging:
+@@ -821,11 +837,31 @@
+         row = self.tree_view.get_model()[path]
+         metadata = model.get(row[ListModel.COLUMN_UID])
+         self.cell_title.props.editable = model.is_editable(metadata)
+-        if self.cell_title.props.editable:
+-            self.emit('title-edit-started')
++        if not self.cell_title.props.editable:
++            return
+ 
+-        tree_view.set_cursor_on_cell(path, column, self.cell_title,
+-                                     start_editing=True)
++        # Defer the forced rename until we know this release is not the first
++        # half of a double-click. The old code started editing on EVERY
++        # button release over the title column, so a double-click meant to
++        # activate an entry landed in title-edit mode instead (and emitted
++        # title-edit-started, which suspended the Journal's key handler).
++        # Click-again-to-rename still works: the second of two separate,
++        # slow clicks finds no pending timer to cancel and renames as before.
++        self._rename_target = (path, column)
++        self._rename_timeout_id = GLib.timeout_add(
++            Gtk.get_double_click_time(), self.__maybe_start_rename_cb)
++
++    def __maybe_start_rename_cb(self):
++        self._rename_timeout_id = None
++        target = self._rename_target
++        self._rename_target = None
++        if target is None or self._is_dragging:
++            return False
++        path, column = target
++        self.emit('title-edit-started')
++        self.tree_view.set_cursor_on_cell(path, column, self.cell_title,
++                                          start_editing=True)
++        return False
+ 
+     def __detail_cell_clicked_cb(self, cell, path):
+         row = self.tree_view.get_model()[path]
+@@ -856,6 +892,11 @@
+         if old_text != new_text:
+             self._model[iterator][ListModel.COLUMN_TITLE] = new_text
+             self.emit('title-edit-finished', new_text, path)
++        else:
++            # A committed edit that changed nothing emits no signal of its
++            # own; it is still a way out of edit mode, and the Journal must
++            # be told so its key handler comes back.
++            self.emit('title-edit-canceled')
+ 
+     def _cell_title_alert_response_cb(self, alert, response_id, path, new_text):
+         journalwindow.get_journal_window().remove_alert(alert)
+@@ -867,6 +908,7 @@
+ 
+     def __editing_canceled_cb(self, cell):
+         self.cell_title.props.editable = False
++        self.emit('title-edit-canceled')
+ 
+ 
+ class CellRendererFavorite(CellRendererIcon):
