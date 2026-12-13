@@ -39,6 +39,17 @@ ESPEAK_NG_DEPENDENCIES = \
 	host-autoconf host-automake host-libtool host-espeak-ng
 ESPEAK_NG_AUTORECONF = YES
 
+# b2test failure 2026-12-13 (run 5, first wall past the build): gst-plugins-espeak's
+# configure died "ld: cannot find -lespeak-ng" -- this buildroot's pkg-generic.mk
+# defaults $(PKG)_INSTALL_STAGING ?= NO (line ~890; staging install is opt-in, target
+# installs go straight from the build dir), so libespeak-ng.so never reached the sysroot
+# even though the dependency order was right. Libraries another package's configure
+# links against must stage: gstreamer1/gst1-plugins-base set INSTALL_STAGING = YES for
+# the same reason. With YES the flow becomes build -> install to staging -> target
+# installed from staging (pkg-generic.mk lines ~896-915), and the stale .stamp_installed
+# re-runs because its new prerequisite (.stamp_staging_installed) is newer.
+ESPEAK_NG_INSTALL_STAGING = YES
+
 # autogen.sh's "mkdir -p m4" equivalent: AC_CONFIG_MACRO_DIR([m4]) needs the
 # dir to exist before aclocal runs (the tree ships no m4/).
 define ESPEAK_NG_MKDIR_M4
