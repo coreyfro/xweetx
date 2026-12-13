@@ -15,6 +15,10 @@
 # 0001-unistd-include.patch: sugar-fatattr.c calls close() without including
 #   <unistd.h>. GCC 14+ (buildroot 2026.02) treats implicit function
 #   declarations as hard errors; the include is added explicitly.
+# 0006-network-import-SimpleHTTPRequestHandler-from-http-server.patch: A-37
+#   fix 1 (2026-12-13) -- `from http.server import SimpleHTTPServer` (py2 name)
+#   is an ImportError on Python 3, killing `import sugar3.network` at startup:
+#   Read's launch failure on the v0.2 card. Import the class directly.
 SUGAR_TOOLKIT_GTK3_VERSION = 0.122
 SUGAR_TOOLKIT_GTK3_SITE = https://github.com/sugarlabs/sugar-toolkit-gtk3/archive/refs/tags
 SUGAR_TOOLKIT_GTK3_SOURCE = v0.122.tar.gz
