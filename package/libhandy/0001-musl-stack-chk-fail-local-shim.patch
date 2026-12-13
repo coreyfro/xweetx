@@ -1,6 +1,6 @@
 --- a/src/meson.build
 +++ b/src/meson.build
-@@ -201,6 +201,7 @@
+@@ -201,7 +201,8 @@
  libhandy_sources = [
    libhandy_generated_headers,
    libhandy_public_sources,
@@ -11,7 +11,7 @@
  ]
 --- /dev/null
 +++ b/src/musl-stack-shim.c
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,18 @@
 +/* musl-stack-shim.c -- Instruction 43 B4 (2026-12-13), architect note A-31.
 + *
 + * musl does not export __stack_chk_fail_local, the glibc-only alias that
