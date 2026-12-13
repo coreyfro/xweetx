@@ -131,3 +131,8 @@ BR2_ROOTFS_POST_BUILD_SCRIPT_ARGS="v01 v02"
 # comes in as the dependency. build.sh's v02 probe imports ssl under pentium2 before hardware.
 BR2_PACKAGE_PYTHON3_SSL=y
 BR2_PACKAGE_CA_CERTIFICATES=y
+# Delta 4: libXtst, pinned explicitly. It already rides in via the v01 dependency graph
+# (v01's .config.built has BR2_PACKAGE_XLIB_LIBXTST=y; the card has /usr/lib/libXtst.so.6),
+# so this is a pin, not an addition -- it keeps the bench tooling's XTEST clicks working
+# without the /tmp+LD_LIBRARY_PATH trick if a dependency ever drops it.
+BR2_PACKAGE_XLIB_LIBXTST=y
