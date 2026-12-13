@@ -55,6 +55,8 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-paint/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-turtleart/Config.in"
 # Instruction 43 B3: the Terminal activity (VTE-based); its fragment companion is board/common/sugar-v02term.fragment.
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-terminal/Config.in"
+# Instruction 43 B4: the Read activity (Evince-based PDF viewer); its fragment companion is board/common/sugar-v02read.fragment.
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-read/Config.in"
 endmenu
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libwnck3/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/metacity-gtk3/Config.in"
@@ -66,3 +68,8 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/espeak-ng/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/gst-plugins-espeak/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/python3-empy/Config.in.host"
 endmenu
+# Instruction 43 B4 (Read stack): libhandy (Evince 48's unconditional configure dep) and
+# evince (libevince + the EvinceDocument/EvinceView 3.0 typelibs the Read activity embeds;
+# PDF backend only, viewer/previewer/thumbnailer apps off -- see package/evince/evince.mk).
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libhandy/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/evince/Config.in"
