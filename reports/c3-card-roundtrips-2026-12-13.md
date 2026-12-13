@@ -133,6 +133,6 @@ it is NOT applied) → confirm the message survived in the reopened Chat. Log ea
 
 Card state at supplement time (12:2x PST): Sugar session down (chroot not mounted, 0 processes —
 as found at cron-1200 arrival; cron-1030 left it at rest or it ended with the session), bootid
-d4950eea unchanged all day, lock taken read-only for the C4 analysis. The owner's A-36 swap of
-.152 to the v0.2 card then made lock release moot; per A-36 this Chat re-verify runs on the v0.2
-card after C7 (it carries everything v0.1 has).
+d4950eea unchanged all day; the analysis lock was released cleanly at 12:21 PST, before the
+owner's A-36 swap. Per A-36 this Chat re-verify runs on the v0.2 card after C7 (it carries
+everything v0.1 has).

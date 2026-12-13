@@ -32,9 +32,11 @@
   via workaround". Change/Stop mechanics recorded nowhere surviving -> row marked partial PASS;
   re-verify procedure written into the report (~20 min once Sugar is up).
 - **CARD:** found with Sugar down (chroot not mounted, 0 processes; cron-1030's lock expired).
-  Lock taken read-only for the analysis; card left exactly as found. The swap then made lock
-  release moot (the lock lives on the old card's boot partition). Next card run per A-36:
-  wait for/confirm the v0.2 card is in and boots -> `adhoc-autoconnect false` (A-30) -> **C7**.
+  Lock taken read-only for the analysis, card left exactly as found, then **released cleanly at
+  12:21 PST** — .152 was verified still on the old boot (bootid d4950eea unchanged) at release
+  time; the owner's swap had not happened yet (when it does, the lock directory goes with the old
+  card and the v0.2 card starts lock-free). Next card run per A-36: wait for/confirm the v0.2
+  card is in and boots -> `adhoc-autoconnect false` (A-30) -> **C7**.
 - **BUILD:** B5 v02write running on smarty (tmux v02write, started 11:33 PST; at the ~12:05
   check: python-six dep stage, healthy, ~30 min into its 6 h budget). Next run: tail the log,
   then output/xo1-v02write rootfs + gates; if green -> report + push.
