@@ -1,1 +1,4 @@
-# Locally computed (git tag v47, smarty) -- hash filled in after the first source fetch (Instruction 43 B3).
+# Locally computed (git tag v47, smarty, 2026-12-12): sha256 of the git4 archive the
+# buildroot git backend generates from the clone; cross-checked by recomputing
+# sugar-activity-calculate-v47-git4.tar.gz, which matches its recorded hash exactly.
+sha256  86e814cae020bba949bb713c437c44d040bcb8f5b3c7376724a875198a95d8b0  sugar-activity-terminal-v47-git4.tar.gz
