@@ -2,6 +2,35 @@
 
 ## Resume here
 
+**Run — 2026-12-13 00:30 PST (cron): B2 test build GREEN (run 6) after fix 5; hashes pinned;
+v02 FRESH rebuild RUNNING on smarty; C3 next on the card.**
+- Mailbox: nothing new (check-mailbox 43 -> exit 1). HERMES-NEXT/START unchanged since
+  b8353f4 (A-30, acked by the 21:30 run) -- nothing new to ack. Repo up to date at start.
+- **B2 run 5 wall + fix 5 (07d9252):** gst-plugins-espeak configure died "ld: cannot find
+  -lespeak-ng" -- this buildroot defaults <PKG>_INSTALL_STAGING ?= NO (pkg-generic.mk
+  ~890): espeak-ng built + target-installed but never staged, so the plugin's configure
+  found no libespeak-ng in the sysroot. Fix: ESPEAK_NG_INSTALL_STAGING = YES (gstreamer1/
+  gst1-plugins-base opt in the same way). Run 6 (tmux b2test, /tmp/b2-build-run6.log):
+  green in ~45 s (everything else cached from run 5), zero errors.
+- **B2 verified:** readelf -d libgstespeak.so -> NEEDED libespeak-ng.so.1 (the upstream
+  empty-ESPEAK_LIBS fix works end to end); sysroot now carries libespeak-ng.so{,.1,.1.51}.
+  Hash pins (031a0fc): espeak-ng 1.52.0 (=4870adfa) sha256 15862808...; gst-plugins-espeak
+  v0.6.0 (=5cace12) sha256 cb727726.... Pushed + bundle-synced to smarty.
+- **v02 FRESH rebuild RUNNING** (tmux v02rebuild on smarty, log /tmp/v02-build-b2.log;
+  DEDICATED -j12/24G, smarty idle at start: load 0.28, no model, 58 GB free): espeak-ng +
+  gst-plugins-espeak + A-30 Q2/Q4 into the real v0.2 image. B1's SD image backed up first
+  to output/sdimage-v02-b1-pre-espeak (mk-v02-sdimage.sh rm -rf's that dir). When green:
+  record sha256 + rootfs size delta vs B1 (+1.5 MiB baseline), status line, then B3
+  (Terminal/VTE) per A-30 "B2, then B3". Do NOT stop the v02rebuild tmux session.
+- smarty layout: the build mirror is ~/Build/Personal/xweetx (BR2_EXTERNAL per
+  xo1-b2test/.config); ~/Build/Apps/xweetx is a stale pre-rebase checkout (e5d5200),
+  unused by builds. .broken-run evidence dirs kept (cron blocks rm -rf).
+- **Card lane:** C3 (Journal round trip, five activities) next. 22:00 run's lock expired
+  ~00:26; ~/.hermes-live touched 11.9 h ago -> this scheduled run may take the card (A-23):
+  xo-lock show first, camera still per the lock recipe, then C3.
+
+## Resume block of the 2026-12-12 23:00 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-12 23:00 PST (cron 23:00): B2 needed 4 recipe fixes tonight (runs 1-4);
 run 5 RUNNING on smarty and past the first wall (host-espeak-ng building clean). Card lane
 untouched this run; C3 next.**
@@ -184,6 +213,10 @@ satisfied — status pushed before release). Build lane still running. Next desk
   Writing it to a card is the owner's job (RULES THAT BITE); card-lane C7 (smoke test +
   Sugar Wi-Fi join with syslog running on a v0.2-pre card) waits on that. The image sits
   on smarty untouched until then.
+  UPDATE (00:30 cron run): the FRESH v02 rebuild adding espeak-ng (B2, approved by A-30)
+  is running on smarty now; when green (~1 h) the NEW beetx-v02pre-xo1.img supersedes this
+  one (same name/path; the B1 image is backed up to output/sdimage-v02-b1-pre-espeak).
+  A status line with the new sha256 lands here before any card is written.
 
 ## Resume block of the 2026-12-12 19:00 PST run (superseded by the block above; kept as record)
 
