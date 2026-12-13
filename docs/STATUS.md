@@ -35,6 +35,12 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.2 preview on the XO (2026-12-13 ~21:00 UTC).** The owner wrote and booted the card (kernel built today, 10:46
+  PST). First results: the six v0.1 activities open and close; syslog runs; an HTTPS fetch with certificate checks
+  works (v0.1 couldn't); Journal saves with thumbnails; the speech element loads. Three bugs, all fixes approved for the
+  next v02 build: Read fails at start (a Python 2 import left in `sugar3/network.py`); Terminal opens but won't close
+  (an unguarded `/proc` read); Journal reopen (the title-edit bug, D9). Sugar's Wi-Fi join test is under way with
+  logging on. Write (AbiWord) is on its fourth build attempt on smarty.
 - **Terminal and Read build clean (2026-12-13).** Terminal (VTE 0.66 on musl, three attempts) and Read (Evince
   plus libhandy, two attempts) each built in their own output directory with every check green; the v0.1 and v0.2
   images are untouched. They join the image once tested on a card. Next on smarty: Write (AbiWord).
