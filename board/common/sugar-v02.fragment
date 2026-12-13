@@ -124,3 +124,10 @@ BR2_ROOTFS_POST_BUILD_SCRIPT_ARGS="v01 v02"
 # default came up on RB2/RB3 (depth 24, the counted config). "Try 16 on first boot" is a card-lane
 # experiment: a temporary xorg conf on the written card, one boot; if geode doesn't come up at 16,
 # the card returns to the shipped state (geode auto/24) and the report says why. One boot each.
+
+# --- v0.2-pre deltas (A-29 / Instruction 43 B1, 2026-12-13) ---
+# Delta 3: a real TLS client. A-28's card check found none in v0.1 (python has no _ssl, no
+# curl/openssl; busybox wget is http/ftp-only). python's ssl module + the CA store; openssl
+# comes in as the dependency. build.sh's v02 probe imports ssl under pentium2 before hardware.
+BR2_PACKAGE_PYTHON3_SSL=y
+BR2_PACKAGE_CA_CERTIFICATES=y
