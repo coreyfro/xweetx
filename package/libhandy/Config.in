@@ -1,0 +1,18 @@
+config BR2_PACKAGE_LIBHANDY
+	bool "libhandy"
+	depends on BR2_PACKAGE_LIBGTK3
+	select BR2_PACKAGE_LIBFRIBIDI
+
+	help
+	  libhandy: a library with GTK+ widgets and utilities for
+	  mobile-friendly UIs (the Hdy* widgets). Needed here by Evince
+	  48: its top-level meson.build requires libhandy-1 >= 1.5
+	  unconditionally (meson.build:164), even though the only users
+	  are shell/ and previewer/ -- both disabled for our libevince-
+	  only build. So libhandy must be present at configure time;
+	  nothing links it at runtime once viewer/previewer are off.
+
+	  Built with vapi=false (no Vala -- the lesson of B3 attempt 2),
+	  tests/examples off, introspection on.
+
+	  https://gitlab.gnome.org/GNOME/libhandy

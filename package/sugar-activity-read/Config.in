@@ -1,0 +1,18 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_READ
+	bool "read activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+
+	help
+	  Read: the document viewer activity (exec = sugar-activity3
+	  readactivity.ReadActivity). PDF support comes from
+	  BR2_PACKAGE_EVINCE (EvinceDocument/EvinceView 3.0 typelibs,
+	  required lazily by evinceadapter.py per mime type); the text
+	  and comic adapters are pure Python/GI. The EPUB adapter needs
+	  WebKit2 (via the bundled epubview/), which is deliberately not
+	  in the XO image (no SSE2) -- epubs will not open on v0.2.
+	  Top-level imports beyond the toolkit: cairo
+	  (BR2_PACKAGE_PYTHON_PYCAIRO, readactivity.py:27) and dbus
+	  (BR2_PACKAGE_PYTHON3_DBUS, readactivity.py:30); the fragment
+	  enables them together with this recipe.
+
+	  https://github.com/sugarlabs/read-activity

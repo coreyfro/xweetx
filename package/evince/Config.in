@@ -1,0 +1,15 @@
+config BR2_PACKAGE_EVINCE
+	bool "evince (libevince, PDF only)"
+	depends on BR2_PACKAGE_LIBGTK3
+	depends on BR2_PACKAGE_POPPLER
+	depends on BR2_PACKAGE_LIBHANDY
+
+	help
+	  Evince document library (libevince + libevview) with the
+	  EvinceDocument-3.0 / EvinceView-3.0 GObject-introspection
+	  typelibs Sugar's Read activity embeds (evinceadapter.py:7-8).
+	  PDF backend only (poppler-glib); viewer/previewer/thumbnailer
+	  apps not built -- libraries + typelibs are the deliverable.
+	  Every option choice is documented in evince.mk.
+
+	  https://gitlab.gnome.org/GNOME/evince
