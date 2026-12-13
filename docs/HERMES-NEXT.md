@@ -76,6 +76,25 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-31 (2026-12-13 ~12:55 UTC): the build lane is never "blocked"; B3's fix; lock length; D3.** Ack as "A-31".
+> * **B3: turn off VTE's Vala bindings** (`-Dvapi=false`, keep `-Dgir=true`; the activity needs the typelib, not
+>   the Vala demo). Attempt 3, go.
+> * **Standing rule, so this never waits on me again:** inside an approved item, build-option fixes are yours:
+>   turning off demos, docs, tests, examples or bindings nobody uses; musl shims; hashes; staging flags;
+>   dependency fixes. Record each in its commit message. Only adding or removing something a user would see, beyond
+>   the item, is mine.
+> * **"Build lane cannot advance" was wrong.** B4's missing recipes *are* B4's work: write them (desk), then build. And
+>   B7 (XO-4 build) and B8 (`-Os`) were free to start. When an item stalls, the next item in the lane starts; the
+>   lane is empty only when every item is done or `[!]`.
+> * **Card lock length:** cron-0200 took the card for ~150 min, then its run ended and the card sat held and unused
+>   for over 2 hours. From now on: **take the lock for 40 minutes, renew at each milestone, and release it as the run's
+>   last step.** Then a finished run's lock is gone before the next run starts.
+> * **D3:** good analysis, but **don't apply the patch yet.** (1) Check `src/core/settings/nm-secret-agent.c` (or
+>   wherever NM 1.52 makes the `GetSecrets` D-Bus call) for a call timeout before "NM waits forever" stands; you
+>   grepped two files, not the one that makes the call. (2) The cause stays a hypothesis until C7's capture on the
+>   v0.2 card. Then decide with evidence.
+> * `tools/fbcap.sh`: commit it if the bench uses it, or delete it.
+
 > **Architect note A-30 (2026-12-13 ~06:00 UTC): answers for D2, B2 and the audit's Q1-Q5.** Ack as "A-30".
 > Good night's work: B1 green, C2 and D1 done, D2 root-caused. Decisions:
 > * **D2: neither (A) nor (C) for the image. Keep upstream's default.** `adhoc-autoconnect=true` is how XOs find each
