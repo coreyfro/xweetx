@@ -12,7 +12,10 @@
 # architect-approved deltas (sugar3 0004 res_init, busybox syslog at boot, python ssl +
 # ca-certificates, libXtst pinned). Same checks as v01, plus an ssl import probe under
 # pentium2; SD image via scripts/mk-v02-sdimage.sh (output/sdimage-v02/beetx-v02pre-xo1.img).
-# The v0.1 image and its SHA256SUMS stay untouched.
+# The v0.1 image and its SHA256SUMS stay untouched. A-33 (2026-12-13): B3 (Terminal) and B4
+# (Read) folded into the v02 fragment; the FRESH rebuild carries both stacks and runs their
+# stack probes (terminal-stack, read-stack) below; the SD image it produces supersedes the
+# previous one (the old image is superseded, never on a card).
 # v02term (Instruction 43 B3, 2026-12-12) is the Terminal stack experiment: the v02 fragment plus
 # BR2_PACKAGE_VTE + the terminal activity, in its own output dir (output/xo1-v02term) so the
 # verified v0.2-pre image stays untouched. Same import + ssl probes and kernel check as v02; no
@@ -116,17 +119,27 @@ missing = [s for s in need if src is None or src.lookup(s, True) is None]
 assert not missing, "GSettings schemas missing: " + " ".join(missing)
 print("import probe: OK")' || { echo "import probe FAILED" >&2; exit 6; }
 fi
+# B3 (Instruction 43; folded into v02 by A-33): the Terminal stack's GI library -- the Vte-2.91
+# typelib from BR2_PACKAGE_VTE that terminal-activity drives. Same QEMU user-mode pentium2 trick
+# as the shared probe; the activity check mirrors the read-stack one below.
+if [ "$flavour" = v02term ] || [ "$flavour" = v02 ]; then
+  XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
+import importlib, gi
+gi.require_version("Vte", "2.91"); importlib.import_module("gi.repository.Vte")
+print("terminal-stack probe: OK")' || { echo "terminal-stack probe FAILED ($flavour)" >&2; exit 6; }
+  [ -d "$O/target/usr/share/sugar/activities/Terminal.activity" ] || { echo "Terminal.activity not installed ($flavour)" >&2; exit 6; }
+fi
 # B4 (Instruction 43): the Read stack's own GI libraries -- the EvinceDocument/EvinceView 3.0
 # typelibs from BR2_PACKAGE_EVINCE that readactivity's evinceadapter requires (evinceadapter.py:7-8).
-# Kept out of the shared probe above because v01/v02/v02term have no Evince (it would fail there);
-# add it to the shared list only when the stack folds back into v02.
-if [ "$flavour" = v02read ]; then
+# Kept out of the shared probe above because v01/v02term have no Evince (it would fail there);
+# A-33 (2026-12-13) folded B4 into v02, so the probe now runs for v02 as well.
+if [ "$flavour" = v02read ] || [ "$flavour" = v02 ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, gi
 for ns, v in [("EvinceDocument", "3.0"), ("EvinceView", "3.0")]:
     gi.require_version(ns, v); importlib.import_module("gi.repository." + ns)
-print("read-stack probe: OK")' || { echo "v02read: read-stack probe FAILED" >&2; exit 6; }
-  [ -d "$O/target/usr/share/sugar/activities/Read.activity" ] || { echo "v02read: Read.activity not installed" >&2; exit 6; }
+print("read-stack probe: OK")' || { echo "read-stack probe FAILED ($flavour)" >&2; exit 6; }
+  [ -d "$O/target/usr/share/sugar/activities/Read.activity" ] || { echo "Read.activity not installed ($flavour)" >&2; exit 6; }
 fi
 # B5 (Instruction 43): the Write stack's own GI libraries -- the Abi-3.0 typelib from BR2_PACKAGE_ABIWORD
 # that write-activity's widgets.py requires (widgets.py: gi.require_version("Abi", "2.9"), falling back to

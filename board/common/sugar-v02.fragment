@@ -10,6 +10,13 @@
 # scripts/mk-v02-sdimage.sh -> output/sdimage-v02/beetx-v02pre-xo1.img. The v0.1
 # image and its SHA256SUMS stay untouched. Everything below the header is the v01
 # fragment verbatim except the post-build argument line.
+# A-33 (2026-12-13): B3 and B4 fold into THIS fragment -- the Terminal stack (VTE + the terminal
+# activity, from sugar-v02term.fragment) and the Read stack (evince + libhandy + poppler + the
+# read activity + pycairo, from sugar-v02read.fragment), each block at the bottom citing its
+# origin. Rebuilt FRESH (one build); the v0.2-pre SD image this flavour produces supersedes the
+# old one ("for the owner" points at the new image; the old one is superseded, never on a card).
+# The v02term/v02read flavours stay until v02 passes C7 on a card; B5 (Write) waits behind this
+# rebuild and ships as its own flavour (sugar-v02write.fragment) until told to fold too.
 # Python 3 and GObject introspection (PyGObject selects it)
 BR2_PACKAGE_PYTHON3=y
 # zlib: zipfile/gzip/tarfile compression. Memorize reads its zipped card sets (model.py:178) and the shell installs .xo
@@ -150,3 +157,34 @@ BR2_PACKAGE_XLIB_LIBXTST=y
 # recorded in reports/ (B2 report).
 BR2_PACKAGE_ESPEAK_NG=y
 BR2_PACKAGE_GST_PLUGINS_ESPEAK=y
+
+# --- A-33 fold of B3 (2026-12-12): the Terminal stack, now part of v02 ---
+# Was sugar-v02term.fragment's delta, verbatim. VTE 0.66.2 (buildroot's own package, meson,
+# C++20): the terminal library the Terminal activity drives through its Vte-2.91 typelib --
+# GOBJECT_INTROSPECTION=y in the base config turns -Dgir=true on in vte.mk, so the typelib ships.
+# B3's question (does VTE build on musl/i586 at all) was answered GREEN on 2026-12-12.
+BR2_PACKAGE_VTE=y
+# The Terminal activity itself (sugarlabs/terminal-activity tag v47; recipe
+# package/sugar-activity-terminal/, same shape as the wave-1 activities).
+BR2_PACKAGE_SUGAR_ACTIVITY_TERMINAL=y
+
+# --- A-33 fold of B4 (2026-12-13): the Read stack, now part of v02 ---
+# Was sugar-v02read.fragment's delta, verbatim. Evince 48.5 (GNOME stable; 49 is alpha-only):
+# libevince + the EvinceDocument-3.0 / EvinceView-3.0 typelibs the Read activity's evinceadapter
+# requires (meson nsversion='3.0'; PDF backend only, viewer/previewer/thumbnailer off -- every
+# option choice is documented in package/evince/evince.mk). B4's question (does the stack build
+# on musl/i586 at all) was answered GREEN on 2026-12-13 (attempt 2; the libhandy staging fix and
+# the A-32 gate are in reports/v02read-b4-green-2026-12-13.md).
+BR2_PACKAGE_EVINCE=y
+# libhandy: Evince's unconditional configure dep (used only by the shell/previewer we disable;
+# packaged because meson requires it at configure time -- see package/libhandy/). Staging-enabled
+# (ee05194) so evince's meson finds libhandy-1.
+BR2_PACKAGE_LIBHANDY=y
+# poppler 25.10 (buildroot's own package): the PDF backend's poppler-glib (ENABLE_GLIB=ON by
+# default; >= 22.05 as evince requires). No Poppler-Qt, per the item ("no Poppler-Qt").
+BR2_PACKAGE_POPPLER=y
+# The Read activity itself (sugarlabs/read-activity tag v124; recipe package/sugar-activity-read/,
+# same shape as the wave-1 activities).
+BR2_PACKAGE_SUGAR_ACTIVITY_READ=y
+# pycairo: readactivity.py imports cairo at the top level (readactivity.py:27).
+BR2_PACKAGE_PYTHON_PYCAIRO=y
