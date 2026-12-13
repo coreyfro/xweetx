@@ -25,7 +25,10 @@ GSF_SOURCE = libgsf-$(GSF_VERSION).tar.xz
 GSF_LICENSE = LGPL-2.1+
 GSF_LICENSE_FILES = COPYING
 GSF_INSTALL_STAGING = YES
-GSF_DEPENDENCIES = host-pkgconf glib2 libxml2 gobject-introspection
+# 'glib2' -> 'libglib2': Buildroot's package token is libglib2 (BR2_PACKAGE_LIBGLIB2);
+# the wrong name killed attempt 1 at gsf's .stamp_configured ("No rule to make
+# target 'glib2'"). Dependency-name fix, B5/A-31 standing rule.
+GSF_DEPENDENCIES = host-pkgconf libglib2 libxml2 gobject-introspection
 GSF_CONF_OPTS = \
 	--enable-introspection=yes \
 	--disable-static \
