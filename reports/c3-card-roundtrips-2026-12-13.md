@@ -11,7 +11,7 @@
 | Memorize | ✓ | — | ✓ | — | — | FAIL(demo,no-file) recorded earlier |
 | TurtleBlocks | ✓ | **unresolved** | ✓ | not attempted | — | **[!] change mechanism unresolved** |
 | Maze | ✓ | ✓ (arrow keys moved player) | ✓ | **✗ journal activation broken** | unverified | **partial — save ✓, reopen ✗ (bug found)** |
-| Chat | — | — | — | — | — | next |
+| Chat | ✓ (18:33 UTC launch, c3-chat-1030.log) | ? not recorded | ? not recorded | ✓ **PASS via workaround** (committed lock reason, status 9475823) | ✓ (newest Journal row, 18:58 UTC) | **partial PASS — reopen+survived proven; change/stop mechanics lost with the cron-1030 session; re-verify to close** (§Chat supplement) |
 
 ## What works now (proven this run, reuse these)
 
@@ -100,3 +100,39 @@ Lock cron-0700 released as this run's last step (A-31).
 - Card logs: /tmp/tb-atspi*.txt, /tmp/maze-tree.txt, /tmp/journal-now.txt,
   /tmp/tb-tree-now.txt (on .152); shell.log traceback above; Maze/TB datastore entries.
 - Commits this run: c704912 (B4 green report + status), this report + status update.
+
+## Chat round trip — supplement (cron-1200, 2026-12-13 ~12:15 PST: artifact recovery)
+
+The Chat fieldwork was done by **cron-1030** (~18:30–19:12 UTC), whose session ended without
+pushing and without releasing the lock (it expired). Its result is preserved in the committed
+record: the lock reason quoted in status 9475823 — *"C3 Chat roundtrip: reopen PASS via
+workaround; writing up"* — and the write-up never landed. The detailed procedure log is lost
+with that session; what survived is on the card in `/tmp` (text artifacts archived in-repo at
+`reports/c3-chat-evidence-2026-12-13/`; card files listed with their UTC mtimes):
+
+| Artifact (card /tmp) | mtime UTC | What it proves |
+|---|---|---|
+| `c3-chat-1030.log` | 18:33–18:34 | Chat activity running: sugar-activity3 stderr — SESSION_MANAGER warning at launch 18:33:09, three `impl_GetExtents` AT-SPI assertions 18:33:59–18:34:47 (live probing of the Chat window) |
+| `chat-win.raw`, `journal-win.raw`, `frame-win.raw` | 18:43 | X window captures (xgetimg.py, 4.3 MB each) — visual evidence Chat window + Journal + frame existed simultaneously |
+| `chat-tree.txt`, `jchat.txt` | 18:34 era | AT-SPI desktop trees: Journal frame open with the entry-action toolbar **[Resume, Copy to, Duplicate, Erase]** = a row in selected state. The Resume button is the activation path that bypasses the broken dclick→title-edit route (Finding 1 / D9) — the likely "workaround", though no committed artifact names it explicitly |
+| `journal-now.txt` | 17:00 | 'Chat Activity' already in the Journal list view (row 2) — Chat had been run before this session too |
+| `journal-now2.txt` | 18:58 | **'Chat Activity' is now the newest row (y=61)** — a fresh Chat entry on top, the same save-on-stop-creates-a-new-entry pattern proven for Maze (233c7402). This is the survived/reopen-after evidence |
+| `jdetail.txt`, `jafter.txt` | 19:06–19:09 | Journal window state before/after (list view, Favorites/List radios) |
+
+**Verdict basis:** Launch ✓ (18:33 log). Reopen ✓ PASS via workaround (committed lock reason;
+Resume-state tree dumps consistent). Survived ✓ (fresh entry = newest row at 18:58, after the
+round trip). **Change** and **Stop mechanics**: not recorded anywhere surviving — what was typed
+/sent in Chat, and how Stop was actuated + confirmed, are unknown. The row stays
+*partial PASS — re-verify to close* until one clean pass logs all five steps.
+
+**Re-verify procedure (next card run, ~20 min once Sugar is up):** launch Chat (proven
+`sugar-launch` mechanics above) → type+send a distinctive message (the "change") → Stop via the
+(1090,34) slot → confirm process gone → reopen the fresh entry from the Journal via the **Resume
+toolbar button** (workaround candidate; also retry dclick to see if D9's patch changes anything —
+it is NOT applied) → confirm the message survived in the reopened Chat. Log each step this time.
+
+Card state at supplement time (12:2x PST): Sugar session down (chroot not mounted, 0 processes —
+as found at cron-1200 arrival; cron-1030 left it at rest or it ended with the session), bootid
+d4950eea unchanged all day, lock taken read-only for the C4 analysis. The owner's A-36 swap of
+.152 to the v0.2 card then made lock release moot; per A-36 this Chat re-verify runs on the v0.2
+card after C7 (it carries everything v0.1 has).

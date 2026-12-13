@@ -1,0 +1,9 @@
+
+** (sugar-activity3:6766): WARNING **: 18:33:09.953: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+
+** (sugar-activity3:6766): CRITICAL **: 18:33:59.413: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:6766): CRITICAL **: 18:34:34.295: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:6766): CRITICAL **: 18:34:47.062: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
