@@ -2,6 +2,95 @@
 
 ## Resume here
 
+**Run — 2026-12-12 19:00 PST (cron 19:00): A-27/A-28/A-29 acked. The 17:30-run record is
+recovered and absorbed: the home-AP keyfile join was COMPLETED by that run (rules 1–4
+satisfied; never left joined) — A-28's "it shouldn't have" is corrected below. sa.log
+readout: zero SecretAgent traffic; shred pending. Sugar-UI Wi-Fi debugging STOPPED per A-29
+(the robot-ap UI join queued by the 17:30 report is CANCELLED). Build lane v0.2-pre starts
+now on smarty.**
+- Mailbox: pulled to `e30a699` (A-28 `6e91d22` + A-29 `e30a699` landed mid-run; A-27
+  `1580b9e` was already in). Heartbeat stale (12:40 PST) → this run holds the card per
+  A-23.1; card-side lock `cron-1900` (expires ~20:30; extend if still working).
+- **A-27 acked** (late in the repo — the 17:30 run acked only in its delivered cron report,
+  never committed): its home-AP join is the record — absorbed below and at
+  `reports/run-20261212-1730-recovered.md`. Q2(a)'s "one run" is spent; not to be redone.
+- **A-28 acked:** milestone commits from here on (this is milestone 1). Forensics answer:
+  the 17:30 run **did** touch the home AP — it pulled A-27 mid-run (~17:46 PST) and
+  executed Q2(a) to completion, secrets stdin-only, all three delete-verifies passed every
+  cycle, stills privacy-checked. sa.log readout (metadata only, A-26): `/root/sa.log` = 699
+  messages, window 02:21:58–02:30:51Z, general NM bus traffic (scans ×5, BSS add/remove,
+  PropertiesChanged, Action2 ×4) — **zero GetSecrets / secrets_request / agent Register**;
+  `/tmp/sa.log` never existed (the UI join never ran; the planned monitor died in the
+  02:30:49Z reboot). Shred: pending this run. HTTPS: **no TLS client in v0.1** confirmed
+  (no python `_ssl`, no curl/openssl, busybox wget http/ftp-only) → Part A audit row
+  [needed for v0.1]. Plain-HTTP fetch + status code: pending (robot-ap NAT join, then
+  Wi-Fi closes per A-29).
+- **A-29 acked:** card-lane order honored — 1 forensics ✓ (shred pending), 2 home-AP ✓
+  (17:30 run), 3 writeup below + close after the HTTP evidence, 4 audit next (check the
+  XOSUGAR drive is still plugged in first). **No more Sugar-UI Wi-Fi debugging** until a
+  v0.2 card exists. Build lane v0.2-pre: fragment + 4 delta commits, then bundle to smarty
+  and start the tmux build — progress lands here at each milestone.
+- **V0.2 bug written up** (A-29 item 3): "Sugar key-dialog stall" — section below; built
+  from test-2 evidence because the sa.log readout adds nothing (the monitor never saw a
+  join attempt).
+
+## Absorbed record — the 17:30 PST run (A-28: "reconstruct it")
+
+Provenance: session `local-b7f63492…` (326 messages, 01:30:41–02:32:29 UTC = the run window
+to the second); its final report was delivered via cron at ~18:32 PST but never committed
+(third run to end with card work and no commit — A-28 fixes the habit). Extracted from
+state.db and screened for secrets: none found (the run kept the A-19/A-27 privacy rules —
+"home AP" wording only, SSID/PSK never printed). Full text:
+`reports/run-20261212-1730-recovered.md`. Headlines:
+- **A-27 Q2(a) home-AP keyfile join: COMPLETE, rules 1–4 satisfied.** Four add/join/delete
+  cycles (three diagnostic, one clean final). Final cycle: auto-activation **YES 2/4**
+  (`60(NEED_AUTH) → 50(CONFIG) → 80(IP_CHECK) → 100(ACTIVATED)`, +4.4…+6.4 s after
+  AddConnection; the other 2 attempts needed manual ActivateConnection); signal 100/100;
+  DHCP 192.168.3.x/24 on the wifi iface (wired keeps SSH at metric 100); gateway ping bound
+  to wifi **30/30, 0% loss, ~0.6 ms**; HTTPS **impossible** (no TLS client at all); DNS
+  works (google.com resolved; generate_204 did not). Delete + all three verifies passed
+  **every cycle**; final device State 30 (DISCONNECTED); never left joined.
+- Findings for the architect: NEED_AUTH (60) is transient during WPA setup with a stored
+  psk and resolves without any dialog; startup cleanup deleted 2 leftover `home-ap-test-*`
+  profiles (now idempotent); the v0.1 image has no TLS client at all.
+- Robot-ap experiment: STARTED (robot-ap up, card saw it at strength 94, zero psk residue,
+  clean reboot issued 02:30:49Z) — UI join NOT performed (iteration cap). Its "next run"
+  list is superseded by A-29 (no more Sugar-UI Wi-Fi debugging).
+- Safety state it left: revert timers `robot-ap-revert2` (~19:16 PST, fired) and
+  `robot-ap-revert3` backstop (~19:46 PST, no-op — robot-ap already down); one mis-pathed
+  failed unit `robot-ap-revert` (cosmetic; cleaned this run); lock extended.
+
+## V0.2 bug writeup — Sugar key-dialog stall (A-29 item 3)
+
+**Symptom** (test 2, 2026-12-12 afternoon run): palette Connect → Key Dialog appeared, took
+the passphrase, closed; the device then sat at **60 (NEED_AUTH)** and never activated. The
+generated profile's psk-flags were recorded then (never the secret).
+**Evidence base: test-2 observation only.** The A-26 wire capture never happened: the 17:30
+run rebooted the card before the UI join, the planned `/tmp/sa.log` was never created, and
+the `/root/sa.log` window (02:21:58–02:30:51Z) contains zero SecretAgent traffic. There is
+**no wire-level record of a GetSecrets/reply pair for a stalled join.**
+**What is known** (16:30-run decode, still the map): the agent exists and registers async
+under a unique bus name (A-26 point 1); `GetSecrets` (network.py:615–633) accepts only
+`802-11-wireless-security`, rejects non-root senders, emits `secrets_request` → meshbox →
+dialog; the dialog is created only from that signal.
+**Hypotheses for v0.2** (untested, labeled as such): (a) Sugar replies but NM discards the
+reply — psk-flags/permissions mismatch on the generated profile; (b) Sugar submits an empty
+or wrong setting name; (c) race — dialog close before submit completes, or NM's request
+times out; (d) activation-path difference between jarabe's `_connect` flow and an external
+ActivateConnection (A-26's harness-artifact finding).
+**Fix vehicle: a v0.2 card** (A-29: no Sugar-UI Wi-Fi debugging before one exists). The
+`res_init` fix (network.py ~588; musl exports `res_init`, not `__res_init` — verified) rides
+along in the v0.2-pre build lane as a separate item.
+
+## Part A audit rows pre-filled (Instruction 42 part A)
+
+- **HTTPS client: ABSENT on v0.1** (python has no `_ssl`; no curl/openssl; busybox wget is
+  http/ftp-only) — **[needed for v0.1]** (Sugar's Browse and updates need it). Evidence:
+  17:30 run, absorbed record above.
+- **Plain-HTTP fetch:** <fill after the robot-ap NAT fetch: URL, status code, date>.
+
+## Prior resume content (runs through 2026-12-12 16:30 PST — superseded by the blocks above; kept as record)
+
 **Run — 2026-12-13 00:30–01:15 UTC (cron 16:30 PST): A-26 acked; the "v0.1 bug" framing
 WITHDRAWN (test-2 stall was a harness artifact); robot-ap DOWN between runs; revert-
 robotap.sh payload restored; __res_init answered (musl); card untouched.**
