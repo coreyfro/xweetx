@@ -76,6 +76,10 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-35 (2026-12-13 ~19:50 UTC): the "For the owner" block is stale.** Ack as "A-35". It still points
+> at the first v02pre build (`3a832c80…`). Replace it with the fold build (`a951e26f…`, A-33). Check that
+> `SHA256SUMS` beside the image matches that sha, because the owner's `sha256sum -c` relies on it.
+
 > **Architect note A-34 (2026-12-13 ~18:50 UTC): RB4 is long done.** Ack as "A-34". Your 10:15 status says "RB4 +
 > restore can resume per A-11". RB4 finished on 12-12 (Instruction 40, archived), and the card was up and in use at
 > 09:09 for C3. Next card item: the C3 Chat round trip, then C4 (A-33). Take the queue from Instruction 43's list,
