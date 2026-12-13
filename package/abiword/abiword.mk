@@ -23,6 +23,15 @@
 #   (b) declares AC_CONFIG_MACRO_DIRS([m4]) so aclocal finds them, and (c) runs
 #   upstream's autogen-common.sh, which generates the plugin m4 fragments
 #   configure.ac includes.
+# - Attempt 2 (2026-12-13) died in autoreconf: libtoolize refuses when
+#   AC_CONFIG_MACRO_DIRS([m4]) and the FIRST -I dir of ACLOCAL_AMFLAGS differ
+#   ("AC_CONFIG_MACRO_DIRS([m4]) conflicts with ACLOCAL_AMFLAGS=-I .." -- the
+#   trailing dot of the message is the sentence period; the real value was ".").
+#   Upstream's Makefile.am ships ACLOCAL_AMFLAGS = -I . (the hook's symlinks
+#   from autogen-common.sh put plugin .m4 files in the top dir, so "-I ." must
+#   stay). Fix: rewrite the line to ACLOCAL_AMFLAGS = -I m4 -I . -- first -I
+#   matches AC_CONFIG_MACRO_DIRS (libtoolize ok), and aclocal still sees both
+#   m4/ and the top dir. Idempotent; recorded per A-31 (build-option fix).
 # - Plugins: the item says "minimal plugins". The core impexp filters cover
 #   AbiWord-native/RTF/HTML/text; the plugins covering Write's remaining mime
 #   types and image embedding are enabled explicitly: opendocument (odt),
@@ -55,13 +64,15 @@ ABIWORD_CONF_OPTS = \
 	--disable-dependency-tracking
 
 # Runs in the extract step, before AUTORECONF_HOOK (which runs at configure
-# time): stage the autoconf-archive macros, declare the macro dir, and run
+# time): stage the autoconf-archive macros, declare the macro dir, align
+# ACLOCAL_AMFLAGS with it (libtoolize conflict fix, attempt 2), and run
 # upstream's plugin-m4 generator. Idempotent.
 define ABIWORD_PREPARE_AUTORECONF
 	mkdir -p $(@D)/m4
 	cp $(HOST_DIR)/share/autoconf-archive/*.m4 $(@D)/m4/
 	grep -q AC_CONFIG_MACRO_DIRS $(@D)/configure.ac || \
 		echo 'AC_CONFIG_MACRO_DIRS([m4])' >> $(@D)/configure.ac
+	sed -i 's/^ACLOCAL_AMFLAGS[ 	]*=.*/ACLOCAL_AMFLAGS = -I m4 -I ./' $(@D)/Makefile.am
 	(cd $(@D) && ./autogen-common.sh)
 endef
 ABIWORD_POST_EXTRACT_HOOKS += ABIWORD_PREPARE_AUTORECONF
