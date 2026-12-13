@@ -22,19 +22,53 @@ satisfied — status pushed before release). Build lane still running. Next desk
   unmeasured (needs stock booted = the M2a/M2b runs). Read-only honored: drive mounted
   `ro,noload`, unmounted + dir removed after (/mnt empty as found); nothing on the card
   changed; lock `systems: cron 2030...` released once this line is pushed.
-- **BUILD lane:** v0.2-pre fresh build STILL RUNNING on smarty (tmux `buildv02`;
-  ~20:35 PST it was in mtdev extract/configure). Left running per Instruction 43.
-  Next run: check DONE; if done record the result (ssl probe, kernel check, size delta
-  vs v01) and start B2 (espeak-ng).
+- **BUILD lane — B1 DONE, all checks green (recorded 21:20 PST):** v0.2-pre fresh build
+  finished on smarty ~20:47 PST. **check-elf PASS** (506 ELF files; SSE 0, half-float 0,
+  3DNow! 0) · **import probe OK** · **ssl probe OK — OpenSSL 3.6.2** (delta 3 works: the
+  one [needed for v0.1] audit gap is fixed in the image) · **kernel config check ok**
+  (MSR, IOPL/IOPERM, DEVMEM, STRICT_DEVMEM on; IO_STRICT off) · image
+  `output/sdimage-v02/beetx-v02pre-xo1.img`, sha256 `3a832c80…feff9a1` (verified with
+  `sha256sum -c`; SHA256SUMS beside it; rootfs.tar `b9b15565…`, rootfs.ext2
+  `f2b9d104…`). **Size vs v0.1 (A-29's ask):** image file 2,017,460,224 B — IDENTICAL
+  geometry to v0.1, fits the 2 GB card budget, leftover capacity unallocated (no resize
+  step); real content delta = rootfs.tar **237,946,880 → 239,513,600 B = +1,566,720 B
+  (+1.5 MiB, +0.66%)** for the four deltas (build.sh's own summary line says 296M of
+  partition content). **v0.1 image untouched** (sdimage-v01 sha file unchanged since
+  Dec 12 03:14). buildv02 tmux session now an idle shell — released.
+- **B2 `[?]` (espeak-ng not in Buildroot 2026.02.3):** both buildroot trees carry only
+  legacy `espeak` (2,962 packages, no espeak-ng; nothing in smarty's dl cache). Options:
+  **(A)** write an espeak-ng package recipe here (Config.in + .mk + hash; source from
+  GitHub releases staged via the Pi — smarty can't reach GitHub; musl/i586 build
+  unverified) — realizes the item as written, my recommendation if the architect wants
+  the newer engine specifically; **(B)** use the legacy `espeak` package already present
+  (zero new recipe work, older engine; note Memorize's Speak-face currently runs WITHOUT
+  any engine via our 0001 patch); **(C)** defer B2, move to B3. Awaiting the answer;
+  moved on per Instruction 43.
+- **B3 next in the build lane — prerequisite noted, not started:** the Terminal ACTIVITY
+  is not packaged (no `sugar-activity-terminal` in package/, no terminal tarball in dl/);
+  VTE itself IS available (BR2_PACKAGE_VTE in the tree). First step = source provisioning
+  (clone sugarlabs/terminal-activity on the Pi, stage the snapshot into smarty's dl cache)
+  + a new package recipe on the olpc-sugar-activity.mk pattern, then the VTE-on-musl build
+  with the item's own two-attempt stuck rule. Left for a fresh focused session rather than
+  a half-start at the end of this run.
 - **DESK lane:** **D1 DONE** — `docs/V01-NOTES.md` "What is NOT in v0.1" filled from
-  the audit (commit below): plain-words section for the OLPC-SF audience; corrects the
+  the audit (commit a12ca93): plain-words section for the OLPC-SF audience; corrects the
   old placeholder's overclaim (collaboration is HALF here — salut + mission-control
-  run; only gabble/Jabber is missing). Next desk item if the run continues: **D2**
-  (ad-hoc auto-activation source read in jarabe; draft patch, don't apply).
+  run; only gabble/Jabber is missing). Next desk item: **D2** (ad-hoc auto-activation
+  source read in jarabe; draft patch, don't apply) — started this run, see below.
 - C2 checklist (Instruction 42 Part A): [x] v0.1 idle inventory (RSS table in report) ·
   [x] stock trees inventoried (provenance: M2-rehearsal unpacks on the drive) ·
   [x] table drafted · [x] gaps marked [needed]/[later]/[never] · [x] report committed ·
   [x] status updated; pushed.
+
+## For the owner
+
+- **The v0.2-pre image is built and verified** (A-29's done-when): `beetx-v02pre-xo1.img`
+  on smarty, `~/Build/Apps/buildroot/output/sdimage-v02/` (sha256 `3a832c80…feff9a1`,
+  verified; rootfs +1.5 MiB vs v0.1; every build.sh check green, including the TLS fix).
+  Writing it to a card is the owner's job (RULES THAT BITE); card-lane C7 (smoke test +
+  Sugar Wi-Fi join with syslog running on a v0.2-pre card) waits on that. The image sits
+  on smarty untouched until then.
 
 ## Resume block of the 2026-12-12 19:00 PST run (superseded by the block above; kept as record)
 
