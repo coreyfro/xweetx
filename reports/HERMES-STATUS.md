@@ -2,28 +2,37 @@
 
 ## Resume here
 
-**Run — 2026-12-12 20:30 PST (cron 20:30): Instruction 43 ACKED (deep queue, three lanes);
-lock taken; C2 structural audit in progress.**
+**Run — 2026-12-12 20:30 PST (cron 20:30): Instruction 43 acked; C2 structural audit
+DONE and pushed; card left as found; lock released after this line is pushed (A-20 r7).
+Build lane still running. Desk next: D1 (unblocked by C2).**
 - **Instruction 43 acked** (landed ~20:00 PST, after the 19:00 run's last status commit;
   that run acted on B1 mid-run — 3c99249 cites it — but never acked it in this file).
   Model from here: three lanes every run; STUCK = MOVE ON ([!]/[?] + next item); push at
-  every milestone; queue items architect-approved incl. the recipe changes they name.
-- **BUILD lane:** v0.2-pre fresh build STILL RUNNING on smarty (tmux `buildv02`, started
-  ~19:59 PST; 20:35 PST it was in mtdev extract/configure — early stage). Left running per
-  Instruction 43 (glance only at item boundaries). When DONE: record the result (ssl probe,
-  kernel check, size delta vs v01); B2 (espeak-ng) is the next build item.
-- **CARD lane:** `~/.hermes-live` stale (12:40 PST) → this run took the card per A-23.1;
-  lock `systems: cron 2030 C2 structural audit` (TTL 60, expires ~21:35 PST; extend if
-  still working). **C1 CLOSED** (forensics, shred, home-AP join, v0.2 bug writeup and
-  HTTP evidence all above + in git). Now working **C2: the structural audit** (stock vs
-  v0.1 at idle, read-only; report `reports/structural-audit-2026-12-12.md`). Card 20:35:
-  up 2:03, Sugar at rest (home view), sda XOSUGAR plugged, not yet mounted.
-- **DESK lane:** D1 waits on C2 (its input); D2 (ad-hoc auto-activation source read) is
-  the first independent desk item if the card ever blocks.
-- C2 checklist (Instruction 42 Part A): [ ] v0.1 idle inventory · [ ] stock trees on the
-  XOSUGAR drive inventoried (OLPC OS 11.3.0 b883 + 13.2.11 systemd) · [ ] table drafted ·
-  [ ] every v0.1 gap marked [needed for v0.1]/[later]/[never] · [ ] report committed ·
-  [ ] status updated; pushed.
+  every milestone.
+- **C2 DONE: `reports/structural-audit-2026-12-12.md`.** All rows filled: stock113
+  (OLPC OS 11.3.0 b883 tree) + stock1311 (13.2.11 tree) + v0.1 measured live at idle.
+  Headline: exactly ONE **[needed for v0.1]** gap — the TLS client (v0.2 delta 3
+  building now); ~13 [later] candidates (gabble→B6, Journal backup, powerd/batti/
+  suspend, keyring, localization fonts+IM, polkit/non-root, kbdshim, flash-full guard,
+  readahead, firewall, SSH posture); ~10 [never]; NO gap on NM/wpa/avahi/salut/
+  mission-control/upowerd/ALSA/datastore-index/copy-journal-tools/chronyd (synced,
+  strongest of the three)/zram/DCON/at-spi/Sugar-session. 5 architect questions in the
+  report (Q1 stock113 rc5 K-link oddity · Q2 v0.1's empty crond · Q3 dnsmasq disabled
+  by default · Q4 gconf vestige · Q5 1311 time sync) — none blocking. Stock idle RSS
+  unmeasured (needs stock booted = the M2a/M2b runs). Read-only honored: drive mounted
+  `ro,noload`, unmounted + dir removed after (/mnt empty as found); nothing on the card
+  changed; lock `systems: cron 2030...` released once this line is pushed.
+- **BUILD lane:** v0.2-pre fresh build STILL RUNNING on smarty (tmux `buildv02`;
+  ~20:35 PST it was in mtdev extract/configure). Left running per Instruction 43.
+  Next run: check DONE; if done record the result (ssl probe, kernel check, size delta
+  vs v01) and start B2 (espeak-ng).
+- **DESK lane next:** **D1 unblocked by C2** — refresh `docs/V01-NOTES.md` "What is NOT
+  in v0.1" from the audit's [later]/[never] rows [1 h]; then D2 (ad-hoc autoconnect
+  source read) if the run continues.
+- C2 checklist (Instruction 42 Part A): [x] v0.1 idle inventory (RSS table in report) ·
+  [x] stock trees inventoried (provenance: M2-rehearsal unpacks on the drive) ·
+  [x] table drafted · [x] gaps marked [needed]/[later]/[never] · [x] report committed ·
+  [x] status updated; pushed.
 
 ## Resume block of the 2026-12-12 19:00 PST run (superseded by the block above; kept as record)
 
