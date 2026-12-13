@@ -1,0 +1,49 @@
+From: XWEETX project
+Subject: [PATCH] package/vte: turn off the Vala bindings, keep the gir typelib (B3 attempt 3)
+
+Instruction 43 B3 attempt 3 (2026-12-13), per architect note A-31.
+Attempt 2 (0004 earlier in this series) compiled VTE 0.66.2 clean on
+musl/i586 -- libvte-2.91.so.0.6600.2 built -- but died at ninja
+196/198 in vte's OWN Vala demo: bindings/vala/app.vala:985 rejected by
+host-vala 0.56.18 ("value is less accessible than constant
+Test.Options.entries") during the bindings step. The Terminal activity
+drives VTE through PyGObject; it needs the Vte-2.91 typelib, not the
+Vala bindings or their demo.
+
+A-31's prescription: -Dvapi=false, keep -Dgir=true. Verified against
+the unpacked 0.66.2 source on smarty: bindings/meson.build enters
+subdir('vala') on get_option('vapi') alone, and subdir('gir') -- the
+typelib -- is gated only on 'gir' plus gtk3/gtk4, so the two are
+independent. host-vala was in VTE_DEPENDENCIES solely for the bindings;
+with vapi=false nothing here needs it, so it leaves the dependency list
+(a build-option fix under A-31's standing rule; recorded here).
+
+Scope: nothing changes unless BR2_PACKAGE_VTE is selected; the
+v01/v02 fragments do not select it, so their configs are untouched
+(only sugar-v02term.fragment selects VTE).
+
+Generated against buildroot 2026.02.3 (package/vte/vte.mk); applied
+with git apply like patches/buildroot/0001-0004 (docs/SMARTY.md).
+Rebuild of an existing output dir needs FRESH=1 (meson reconfigure;
+same reason as 0004).
+---
+--- a/package/vte/vte.mk
++++ b/package/vte/vte.mk
+@@ -21,8 +21,15 @@
+ endif
+ 
+ ifeq ($(BR2_PACKAGE_GOBJECT_INTROSPECTION),y)
+-VTE_CONF_OPTS += -Dgir=true -Dvapi=true
+-VTE_DEPENDENCIES += host-vala gobject-introspection
++# B3 attempt 3 (Instruction 43, architect note A-31): the Terminal activity
++# drives VTE through PyGObject, so it needs the Vte-2.91 typelib (the gir
++# subdir, gated only on 'gir'), not the Vala bindings. Attempt 2 compiled
++# libvte clean on musl/i586 but died in vte's own Vala demo
++# (bindings/vala/app.vala) under host-vala 0.56.18. -Dvapi=false skips
++# subdir('vala') entirely (bindings/meson.build gates it on get_option('vapi')
++# alone); host-vala was needed by nothing else here, so it leaves the deps.
++VTE_CONF_OPTS += -Dgir=true -Dvapi=false
++VTE_DEPENDENCIES += gobject-introspection
+ else
+ VTE_CONF_OPTS += -Dgir=false -Dvapi=false
+ endif
