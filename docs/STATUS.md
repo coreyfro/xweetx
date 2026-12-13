@@ -35,6 +35,17 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.2 preview built (2026-12-13 ~04:50 UTC)** on smarty: `output/sdimage-v02/beetx-v02pre-xo1.img`, sha256
+  `3a832c80…feff9a1` (SHA256SUMS beside it), every build check green. Same 2 GB card layout; +1.5 MiB for the four
+  fixes (Sugar's `res_init`, syslog at boot, TLS via Python `ssl` + CA certificates, libXtst pinned). The v0.1
+  image is untouched. Needs the owner to write it to a spare card.
+- **Structural audit done (C2):** stock 11.3 (883) and 13.2.11 against v0.1 at idle. One gap needed for v0.1 (TLS,
+  fixed in the v0.2 preview); about 13 "later" (Journal backup, power policy, keyring, fonts and input methods for
+  other languages, a non-root user model...), about 10 "never". `reports/structural-audit-2026-12-12.md`; the v0.1
+  notes' "What is NOT in v0.1" section is filled from it.
+- **Sugar's ad-hoc network at boot, explained:** a Sugar setting, on by default, joins an ad-hoc network 60 s after
+  start when no known network is around. That's how XOs find each other in a classroom without an access point, so
+  the image keeps it. Only the bench card turns it off.
 - **v0.1 joined the owner's home Wi-Fi (2026-12-13 ~02:00 UTC), then forgot it.** A saved system connection, no Sugar
   UI: signal 100/100, an address from the home router, 30/30 pings to the gateway (0% loss, ~0.6 ms), DNS works. It
   joined at boot by itself in 2 of 4 tries; the other 2 needed a manual activate (v0.2 item). Every cycle ended with the
