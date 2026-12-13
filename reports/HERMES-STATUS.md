@@ -3,8 +3,8 @@
 ## Resume here
 
 **Run — 2026-12-12 20:30 PST (cron 20:30): Instruction 43 acked; C2 structural audit
-DONE and pushed; card left as found; lock released after this line is pushed (A-20 r7).
-Build lane still running. Desk next: D1 (unblocked by C2).**
+DONE and pushed; D1 (V01-NOTES) DONE; card left as found; card lock released (A-20 r7
+satisfied — status pushed before release). Build lane still running. Next desk item: D2.**
 - **Instruction 43 acked** (landed ~20:00 PST, after the 19:00 run's last status commit;
   that run acted on B1 mid-run — 3c99249 cites it — but never acked it in this file).
   Model from here: three lanes every run; STUCK = MOVE ON ([!]/[?] + next item); push at
@@ -26,9 +26,11 @@ Build lane still running. Desk next: D1 (unblocked by C2).**
   ~20:35 PST it was in mtdev extract/configure). Left running per Instruction 43.
   Next run: check DONE; if done record the result (ssl probe, kernel check, size delta
   vs v01) and start B2 (espeak-ng).
-- **DESK lane next:** **D1 unblocked by C2** — refresh `docs/V01-NOTES.md` "What is NOT
-  in v0.1" from the audit's [later]/[never] rows [1 h]; then D2 (ad-hoc autoconnect
-  source read) if the run continues.
+- **DESK lane:** **D1 DONE** — `docs/V01-NOTES.md` "What is NOT in v0.1" filled from
+  the audit (commit below): plain-words section for the OLPC-SF audience; corrects the
+  old placeholder's overclaim (collaboration is HALF here — salut + mission-control
+  run; only gabble/Jabber is missing). Next desk item if the run continues: **D2**
+  (ad-hoc auto-activation source read in jarabe; draft patch, don't apply).
 - C2 checklist (Instruction 42 Part A): [x] v0.1 idle inventory (RSS table in report) ·
   [x] stock trees inventoried (provenance: M2-rehearsal unpacks on the drive) ·
   [x] table drafted · [x] gaps marked [needed]/[later]/[never] · [x] report committed ·
