@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
-# fbcap.sh [name] — capture XO framebuffer, decode (600x900@32bpp -> 1200x900), save PNG.
+# fbcap.sh [name] — capture XO framebuffer, decode (1200x900@16bpp RGB565 -> PNG), save PNG.
 # Usage: fbcap.sh name  -> prints path to ~/Build/Apps/artifacts/cam/<name>.png
+# FIX 2026-12-13 (07:00 run): the original decode assumed 600x900@32bpp BGR and
+# duplicated pixels 2x-wide; the real fb0 on the v0.1 card is 1200x900@16bpp
+# (RGB565 LE, stride 2400 -- /sys/class/graphics/fb0/{bits_per_pixel,virtual_size,stride}).
+# Total bytes coincide (2,160,000), so geometry stayed ~1:1 but every colour was
+# garbage (adjacent RGB565 pixels smeared into fake BGR triples -- the "halftone"
+# look). Decode now reads the true format. Coordinates in the PNG are 1:1 with X.
 set -e
 NAME="${1:-fbcap}"
 SCRATCH=/home/skorpin/.hermes/cache/scratch
@@ -13,11 +19,13 @@ raw = open(sys.argv[1],'rb').read()
 out = bytearray(1200*900*3)
 for y in range(900):
     base = y*2400
-    for x in range(600):
-        b = raw[base+4*x]; g = raw[base+4*x+1]; r = raw[base+4*x+2]
-        o = (y*1200 + 2*x)*3
-        out[o] = r; out[o+1] = g; out[o+2] = b
-        out[o+3] = r; out[o+4] = g; out[o+5] = b
+    row = (y*1200)*3
+    for x in range(1200):
+        v = raw[base+2*x] | (raw[base+2*x+1] << 8)   # RGB565, little-endian
+        o = row + 3*x
+        out[o]   = (v >> 11) << 3                     # R5 -> R8
+        out[o+1] = ((v >> 5) & 0x3F) << 2             # G6 -> G8
+        out[o+2] = (v & 0x1F) << 3                    # B5 -> B8
 open(sys.argv[2],'wb').write(b'P6\n1200 900\n255\n'+bytes(out))
 EOF
 ffmpeg -y -loglevel error -i "$SCRATCH/fb-decoded.ppm" "$OUT"
