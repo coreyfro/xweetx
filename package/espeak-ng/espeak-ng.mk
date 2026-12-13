@@ -52,4 +52,15 @@ define ESPEAK_NG_TOUCH_STANDARD_FILES
 endef
 ESPEAK_NG_POST_PATCH_HOOKS += ESPEAK_NG_TOUCH_STANDARD_FILES
 
+# b2test failure 2026-12-12 (run 2): upstream Makefile.am:265 hardcodes
+# "-static" into src/speak-ng's LDFLAGS (upstream distro ships a fully
+# static speak-ng). Here libespeak-ng is shared-only (.la resolves to
+# .so), so ld refuses: "attempted static link of dynamic object
+# src/.libs/libespeak-ng.so". The main src/espeak-ng binary carries no
+# such flag and linked fine. Fix via command-line override (same
+# mechanism as gst-plugins-espeak's ESPEAK_LIBS; expansion verified at
+# pkg-autotools.mk:269 -- $(PKG)_MAKE_OPTS lands on the make command
+# line, which overrides makefile assignments); -lm kept as upstream.
+ESPEAK_NG_MAKE_OPTS = src_speak_ng_LDFLAGS=-lm
+
 $(eval $(autotools-package))
