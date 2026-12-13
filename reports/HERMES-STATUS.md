@@ -2,7 +2,27 @@
 
 ## Resume here
 
-## Resume here
+**Run — 2026-12-13 ~08:50 PST (cron-0830): B4 GREEN — v02read attempt 2 complete, ALL GATES PASS incl. A-32 (report: reports/v02read-b4-green-2026-12-13.md). Card lock renewed; C3 TurtleBlocks next.**
+
+- Sync: pull up to date (15f88ab); HERMES-NEXT/HERMES-START unchanged since c2e51bc (A-32,
+  acked by the ~08:35 run; D5 errata landed in 15f88ab — its "(c) in progress" item is DONE).
+  check-mailbox 43 -> exit 1 (no newer instruction). Heartbeat stale (Dec 12 12:40) -> no
+  live chat; card lane allowed (A-23).
+- **BUILD**: v02read-r2 FINISHED ~08:05 (tmux session gone, log ends with all probes):
+  check-elf PASS (517 ELF, 0 SSE), import/read-stack/ssl probes OK, kernel config ok.
+  A-32 gate PASS: libhandy-1.so.0 has UND __stack_chk_fail + __stack_chk_guard, no
+  _local; this tree's libc.so defines both (0x42370 / 0xb3d00). Evince meson found
+  libhandy-1 YES 1.8.3; EvinceDocument/View-3.0 typelibs + Read.activity in target;
+  no evince binary BY DESIGN (libevince-only per evince.mk). rootfs.tar 80e70060…,
+  rootfs.ext2 4b937e3b…. Folding B3+B4 into v02 stays the architect's call.
+- **CARD**: lock cron-0700 renewed 08:40 (40 min, expires ~09:20; bootid d4950eea
+  unchanged). Chroot at rest. Next: C3 TurtleBlocks round trip via AT-SPI coords
+  (/tmp/atspi-probe.py + /tmp/c3-launch.sh + tools/xo-xtest.py), then Maze, Chat.
+- **NEXT after card**: B5 needs its recipe first (NO package/abiword exists) — write
+  it (desk, A-31 rule), mirror bundle to smarty, build into its own output dir. Then
+  C4 (launch cost) if the lock still has time; else release lock as the run's last step.
+
+## Resume block of the ~08:35 PST run (superseded by the block above; kept as record)
 
 **Run — 2026-12-13 ~08:35 PST (cron): A-32 ACKED WITH EVIDENCE; B4 ATTEMPT 2 → EVINCE FIX LANDED (ee05194), BUILD RE-LAUNCHED; CARD: JOURNAL FILTER CLEARED + AT-SPI FOUND ON THE XO (EXACT COORDS, OBJECTIVE STATE).**
 
