@@ -28,6 +28,15 @@ v02 FRESH rebuild RUNNING on smarty; C3 next on the card.**
 - **Card lane:** C3 (Journal round trip, five activities) next. 22:00 run's lock expired
   ~00:26; ~/.hermes-live touched 11.9 h ago -> this scheduled run may take the card (A-23):
   xo-lock show first, camera still per the lock recipe, then C3.
+  - PROGRESS 01:15: lock cron-0030 taken (old 'apps' lock from a dead 23:3x session, left
+    holding with no processes; waited out expiry, no force). Card found on the Journal
+    detail page of a stale Calculate entry. **Calculate round trip PASS**: sugar-launch ->
+    typed 6*7, Return -> 42 in All-equations panel (note: trailing '=' typed as text is a
+    Parse error in 0.122; BackSpace it, Return evaluates) -> Stop @(1120,30) -> journal
+    top row selected by click @(400,95) -> Return resumes -> **6*7=42 survived**;
+    Calculate-4.log 0 bytes, no errors. Journal nav that works: click row to select,
+    Return to open. Next: Memorize (first real run since the zlib fix), Maze, Chat,
+    TurtleBlocks. Camera stills: /tmp/c3-*.png (not repo).
 
 ## Resume block of the 2026-12-12 23:00 PST run (superseded by the block above; kept as record)
 
