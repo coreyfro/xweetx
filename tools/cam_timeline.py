@@ -103,8 +103,13 @@ def main():
             sys.exit("cam_timeline: --crop needs X,Y,W,H")
     dw, dh = (int(v) for v in (a.down or "160x90").lower().split("x"))
 
+    # The crop applies to BOTH sides (same region of interest in film and
+    # reference, as cam_match.py does). Cropping only the film compared the
+    # screen region against the uncropped reference (bezel included): a
+    # constant ~43 MAD floor that masked every state change (found 2026-12-13,
+    # cron-1300 run; no-crop invocations are unaffected).
     frames = gray_frames(a.film, crop, (dw, dh))
-    ref = gray_frames(a.reference, None, (dw, dh))
+    ref = gray_frames(a.reference, crop, (dw, dh))
     if len(ref) != 1:
         sys.exit("cam_timeline: reference must be a single frame/image")
     ref = ref[0]
