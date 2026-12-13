@@ -1,0 +1,59 @@
+From: XWEETX project
+Subject: [PATCH] package/vte: musl W_EXITCODE shim via POST_PATCH hook (B3 attempt 2)
+
+Instruction 43 B3 attempt 2 (2026-12-13). Attempt 1 got VTE 0.66.2 past
+Kconfig (0003 earlier in this series) and through 179/198 ninja steps on
+musl/i586, then died at src/widget.cc:726:
+
+    error: 'W_EXITCODE' was not declared in this scope; did you mean 'WEXITED'?
+
+W_EXITCODE is a glibc extension (glibc sys/wait.h -> __W_EXITCODE(ret, sig)
+= ((ret) << 8 | (sig)), bits/waitstatus.h; verified against the host's
+i386-linux-gnu headers on smarty). musl's sys/wait.h defines the WIF*/
+WTERMSIG/WEXITSTATUS family but not W_EXITCODE. VTE uses the macro exactly
+once: Widget::dispose() synthesises the wait status of a child it SIGKILLs.
+
+Fix: a POST_PATCH hook inserts glibc's identical definition under an
+#ifndef guard right after widget.cc's <sys/wait.h> include (line 23, whose
+comment even says "// for W_EXITCODE"), and asserts by grep that it landed.
+Same pattern as this tree's espeak-ng POST_PATCH hooks. Scope: nothing
+changes unless BR2_PACKAGE_VTE is selected; the v01/v02 fragments do not
+select it, so their configs are untouched (only sugar-v02term.fragment).
+
+Rebuild of an existing output dir needs FRESH=1: the hook runs in the patch
+step, which a resumed build skips (.stamp_patched already present).
+
+Generated against buildroot 2026.02.3 (package/vte/vte.mk); applied with
+git apply like patches/buildroot/0001-0003 (docs/SMARTY.md).
+---
+--- a/package/vte/vte.mk
++++ b/package/vte/vte.mk
+@@ -12,6 +12,28 @@
+ VTE_LICENSE = LGPL-3.0+
+ VTE_LICENSE_FILES = COPYING.LGPL3
+ VTE_INSTALL_STAGING = YES
++
++# B3 attempt 2 (Instruction 43, 2026-12-13): attempt 1 (0003 in this series
++# unblocked Kconfig) configured and compiled VTE 0.66.2 on musl/i586 up to
++# ninja step 179/198, then died at src/widget.cc:726: 'W_EXITCODE' was not
++# declared in this scope. W_EXITCODE is a glibc extension: glibc's sys/wait.h
++# maps it to __W_EXITCODE(ret, sig) = ((ret) << 8 | (sig)) (bits/waitstatus.h;
++# verified against the host's i386-linux-gnu headers on smarty). musl's
++# sys/wait.h has WIF*/WTERMSIG/WEXITSTATUS but no W_EXITCODE. VTE uses the
++# macro exactly once -- Widget::dispose() synthesises the wait status of a
++# child it SIGKILLs (widget.cc:23 even carries "// for W_EXITCODE"). This
++# hook inserts glibc's identical definition under an #ifndef guard right
++# after that include and asserts by grep that it landed (fails the build if
++# the anchor ever moves). Same POST_PATCH-hook pattern as this tree's
++# espeak-ng package. An existing output dir needs FRESH=1 to pick this up:
++# the hook runs in the patch step, which a resumed build skips
++# (.stamp_patched is already present). The sed anchor below is written
++# $$@ so make does not eat it as $@; make collapses $$ to a single $.
++define VTE_MUSL_W_EXITCODE_SHIM
++	grep -q 'define W_EXITCODE' $(@D)/src/widget.cc || sed -i 's@^#include <sys/wait\.h>.*$$@&\n#ifndef W_EXITCODE\n# define W_EXITCODE(ret, sig) (((ret) << 8) | (sig))\n#endif /* musl: glibc has it in bits/waitstatus.h */@' $(@D)/src/widget.cc
++	grep -q 'define W_EXITCODE' $(@D)/src/widget.cc
++endef
++VTE_POST_PATCH_HOOKS += VTE_MUSL_W_EXITCODE_SHIM
+ 
+ ifeq ($(BR2_PACKAGE_ICU),y)
+ VTE_CONF_OPTS += -Dicu=true
