@@ -1,0 +1,3 @@
+# Locally computed (git tag 1.52.0 = 4870adfa, smarty, 2026-12-13; git4
+# archive name as fetched by buildroot's git backend -- see dl/espeak-ng/git)
+sha256  15862808cc4d290977d9169b83877d4c1a609caaef8f805750ed33c0d71f7947  espeak-ng-1.52.0-git4.tar.gz
