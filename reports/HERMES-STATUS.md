@@ -2,6 +2,35 @@
 
 ## Resume here
 
+**Run — 2026-12-13 ~11:30 PST (cron-1130): A-34 ACKED (stale RB4 claim withdrawn). v02 FOLD BUILD GREEN — all gates; report reports/v02-fold-green-2026-12-13.md. B5 (v02write) LAUNCHED 11:33 on smarty (tmux v02write). Card lane: C3 Chat round trip per A-34.**
+
+- **A-34 acked:** RB4 finished 12-12 (Instruction 40, archived); my 10:15 line
+  "RB4 + restore can resume per A-11" was stale — **withdrawn**. Card has been up
+  and in use since 09:09 for C3. Queue taken from Instruction 43's list only from
+  now on: next card item = **C3 Chat round trip, then C4** (A-33/A-34). D9 (Journal
+  activation TypeError) stays the next desk item when the card lane is busy/blocked.
+- **BUILD:** v02 fold (5d5dcf8) finished green before this run started: check-elf
+  PASS (520 ELF, 0 SSE), import + terminal-stack + read-stack + ssl probes OK,
+  kernel config ok. Image 2,017,460,224 B — fixed genimage partitions, so byte-
+  identical size to v01/v02pre; fits the 2 GB card (~1.88 GiB). Real content delta:
+  rootfs.tar 237,946,880 (v01) -> 285,009,920 B = **+44.9 MiB (+19.8%)**. Target
+  spot-checks: 8 activities (six + Read + Terminal), Vte-2.91 + EvinceDocument/View
+  typelibs present. Hashes + full gate table in the report. v02term/v02read kept
+  per A-33. One non-fatal setuptools-scm bootstrap warning (cosmetic, noted).
+- **B5 (v02write, AbiWord+Write) launched 11:33 PST** — it waited behind the v02
+  rebuild per A-33. Repo mirrored to 7077795 first; FRESH=1 DEDICATED=1; tmux
+  `v02write`; log ~/Build/Apps/build-logs/v02write-attempt1-20261213.log. Milestone
+  = rootfs + checks in output/xo1-v02write (no SD image, per build.sh).
+- **CARD:** heartbeat stale (Dec 12 12:40) -> scheduled run may take the card (A-23);
+  ping OK. Plan: xo-lock take for 40 min (A-31), C3 Chat round trip (launch, change,
+  Stop, reopen from Journal — fresh session to sidestep the D9 long-running-instance
+  bug), release lock as the run's last step.
+- **NEXT RUN:** check the B5 build (log above) -> gates + report + push if done;
+  card lane continues with C4 (launch cost) after Chat, or D9 on the desk if the
+  card is busy.
+
+## Resume block of the ~10:15 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 ~10:15 PST (cron-0930): A-33 ACKED. B5 recipe LANDED (ec6d13f). A-33 fold LANDED (5d5dcf8). v02 FRESH rebuild RUNNING on smarty (tmux v02fold, dedicated -j12/24G). B5 dl cache seeded+verified. Card BACK ONLINE (ping OK ~10:05) — card lane may resume RB4/C3.**
 
 - Sync at start: pull initially up to date (15f88ab); mid-run the architect pushed
