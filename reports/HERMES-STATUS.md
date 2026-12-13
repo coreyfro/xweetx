@@ -2,6 +2,28 @@
 
 ## Resume here
 
+**Run — 2026-12-13 04:30 PST (cron): B3 ATTEMPT 2 FAILED -- new error, NOT musl; build lane
+BLOCKED on an architect recipe call; card HELD by cron-0200 (C3) -- untouched; DESK D4 DONE; nothing new to ack.**
+- Sync: git pull up to date (193cc91). HERMES-NEXT/START unchanged since b8353f4 (A-30, acked by
+  the 21:30 run); check-mailbox 43 -> exit 1. No new architect notes to ack.
+- **B3 attempt 2 FAILED at ninja 196/198 -- NOT the musl W_EXITCODE.** The 0004 shim worked:
+  widget.cc compiled and libvte-2.91.so.0.6600.2 built clean. New failure: vte's OWN Vala demo
+  `bindings/vala/app.vala:985` rejected by host-vala-0.56.18 ("value is less accessible than
+  constant `Test.Options.entries'") during the Vte-2.91.typelib step. We need that typelib (the
+  Terminal activity drives VTE through PyGObject), not the Vala demo. Fix = a recipe/build-config
+  change (turn off vte's Vala bindings/demo, keep -Dgir) -> ARCHITECT'S CALL (rule 12); not made.
+  B3 marked [?]. tmux v02term-r2 exited on failure (no server running); nothing left to clean up.
+- Build lane: B3 blocked on the above; B4 (Evince/Read) has NO recipes in package/ yet -> not
+  ready to launch. Build lane cannot advance without the architect.
+- Card: HELD by cron-0200 (C3 round trips), ~141 min left at 04:30. One-worker rule respected: no
+  lock taken, card untouched this run.
+- Desk lane: **D4 DONE** -- reports/wp17-xo4-groundwork-d4-2026-12-13.md (XO-4 inventory vs. what
+  exists across kernel/DT/firmware/display/audio + the missing-to-boot list; feeds B7). Next open desk
+  item: D5 (WP-19 hardening size costs); then D6-D8.
+- Housekeeping: tools/fbcap.sh (bench framebuffer-capture tool, prior run) is untracked; left as-is.
+
+## Resume block of the 2026-12-13 03:30 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 03:30 PST (cron): B3 ATTEMPT 2 RUNNING (0004 musl W_EXITCODE shim);
 card HELD by cron-0200 -- untouched; DESK lane per recipe: D3 DONE (cause + draft patch).**
 - Mailbox: check-mailbox 43 -> nothing newer (exit 1). HERMES-NEXT/START unchanged since
