@@ -1,0 +1,50 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Sun, 13 Dec 2026 23:58:00 +0000
+Subject: [PATCH] goffice-bits: G_OBJECT cast for glib's type-preserving g_object_ref
+
+B5 attempt 4 (v02write-r4) died compiling AbiWord's bundled goffice:
+
+  goffice/gtk/go-combo-box.c:176:13: error: assignment to 'GObject *' from
+  incompatible pointer type 'GtkWidget *' [-Wincompatible-pointer-types]
+
+Root cause: glib >= 2.76 defines
+  #define g_object_ref(Obj) ((glib_typeof (Obj)) (g_object_ref) (Obj))
+so g_object_ref() now returns the ARGUMENT's type, not gpointer. Line 176
+assigns the ref of a GtkWidget* (popdown_container) to a GObject* (pdc);
+in C that is an incompatible-pointer assignment with no implicit upcast,
+and GCC 14 (buildroot 2026.02's default) makes -Wincompatible-pointer-types
+a hard error. The macro is present in our glib (verified in the target
+sysroot's gobject.h:533).
+
+Fix: the G_OBJECT() cast the code always meant -- same pointer value, same
+runtime behaviour, assignment types now match. This is the only such site:
+the other `= g_object_ref(...)` in goffice-bits (goffice-gtk.c:188) refs a
+GdkPixbuf* into a GdkPixbuf* (types match, compiled clean), and the
+goffice-bits2 copy of go-combo-box.c does not contain the line at all
+(diffs verified on smarty, 2026-12-13).
+
+Recorded per A-31's standing rule (build-option/compat fixes inside an
+approved item are the agent's): nothing user-visible changes; AbiWord's
+behaviour is identical. Attempt 5 of B5.
+
+Upstream-Status: Pending
+---
+diff --git a/goffice-bits/goffice/gtk/go-combo-box.c b/goffice-bits/goffice/gtk/go-combo-box.c
+index 4273e85..3fcd692 100644
+--- a/goffice-bits/goffice/gtk/go-combo-box.c
++++ b/goffice-bits/goffice/gtk/go-combo-box.c
+@@ -173,7 +173,12 @@ go_combo_box_popup_hide_unconditional (GOComboBox *combo_box)
+ 	gdk_device_ungrab (gtk_get_current_event_device (),
+ 	                   GDK_CURRENT_TIME);
+ 
+-	pdc = g_object_ref (combo_box->priv->popdown_container);
++	/* glib >= 2.76: g_object_ref() is type-preserving (glib_typeof), so
++	   ref'ing a GtkWidget* yields GtkWidget*, not gpointer; the G_OBJECT
++	   cast keeps this assignment to GObject* clean (GCC 14 defaults
++	   -Wincompatible-pointer-types to an error). Runtime behaviour is
++	   unchanged: the cast is the implicit upconvert the code always meant. */
++	pdc = g_object_ref (G_OBJECT (combo_box->priv->popdown_container));
+ 	g_signal_emit (combo_box,
+ 		       go_combo_box_signals [POP_DOWN_DONE], 0,
+ 		       pdc, &popup_info_destroyed);
