@@ -1,0 +1,3 @@
+# Locally computed (git tag v0.6.0 = 5cace12, smarty, 2026-12-13; git4
+# archive name as fetched by buildroot's git backend -- see dl/gst-plugins-espeak/git)
+sha256  cb727726606018b5f2d8c1eabdea7386abfbd9de7533231a9f5af5ab23e38d63  gst-plugins-espeak-v0.6.0-git4.tar.gz
