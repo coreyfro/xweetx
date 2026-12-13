@@ -2,6 +2,50 @@
 
 ## Resume here
 
+**Run — 2026-12-13 ~12:30 PST (cron-1230): A-36 addendum ACKED (b307e46). v0.2 card CONFIRMED BOOTED via serial (fresh boot 20:32:05 UTC; old card showed mmc journal-abort I/O errors 20:28:55 UTC = the swap pull, noted). Glass = first-run intro wizard ("Click to change color" step) — A-36's expected state. Camera: node re-resolved after the owner's reframe, lock recipe re-applied, framing checked on a still (full screen centered, no glare; mild moiré = normal for LCD photography). CARD LANE BLOCKED: SSH publickey refused for every agent key — the v0.2 card needs sshkeys.pub (For the owner). B5 attempt 1 FAILED on a wrong dependency token (glib2 vs libglib2); fixed in 64a5451 (A-31 dependency fix); attempt 2 relaunched FRESH 12:39 PST, healthy.**
+
+- Sync: pull up to date (64a5451); mailbox exit 1 (nothing newer than 43). Architect pushed
+  **b307e46 (A-36 addendum)** mid-run — acked below.
+- **A-36 addendum acked** (card in + booted; camera unplugged/reframed/refocused/replugged):
+  video node re-resolved by USB id (cam_grab.sh does it per grab), lock settings applied with
+  no failure, framing verified on still `c7-v02-firststill-20261213T204056Z.png`
+  (artifacts/cam/, never repo). **Glass: Sugar first-run intro, the color-personalization
+  step with Back/Next — healthy, no errors.** Reference retake: only the wizard-resting state
+  is reachable without card access; the full retake (dark, firmware glyph, console-shutdown,
+  blankfield, static, sugar-home) queues behind SSH. Old refs stay valid only as old-framing
+  history; refs/README.md untouched until the retake lands. No camera timing on old refs.
+- **Card evidence (serial broker log, listen-only):** 20:28:55 UTC the OLD card's rootfs
+  (mmcblk0p2/p3) took journal-abort I/O errors and went read-only — the signature of pulling
+  a card mid-power during the swap; 20:32:05 UTC a fresh boot (kernel 6.18.66-olpcmodern,
+  Xorg up by 11.5 s, XOSUGAR Kingston attached at boot). Nothing typed at the console.
+  Note for the record: if the owner reuses the v0.1 card, fsck it first — but it may simply
+  be the swap pull, not card decay.
+- **Card-lane blocker:** `ssh root@192.168.3.152` -> "Permission denied (publickey,password)"
+  for id_ed25519 (and the other agent keys); the SSH host key changed vs the old card
+  (expected — new OS install, new host key). Diagnosis: the v0.2 card's XOBOOT carries no
+  usable `sshkeys.pub` (top level, not inside boot/ — SDCARD-BY-HAND 5b; S49sshkeys installs
+  it for root at every boot). **For the owner** below. No lock taken; card untouched apart
+  from camera + serial listening. Intro walk and C7 wait on key access.
+- **B5 build:** attempt 1 died at gsf `.stamp_configured` — "No rule to make target
+  'glib2'": the recipes carried a nonexistent token (Buildroot's package is `libglib2`).
+  Fixed in **64a5451**: gsf.mk + wv.mk tokens corrected, gsf Config.in now selects
+  BR2_PACKAGE_LIBGLIB2; every B5 dependency token audited against both trees (clean;
+  fixed gsf line matches the working gtksourceview3.mk pattern). Mirror bundle-synced to
+  smarty (now 64a5451). **Attempt 2 relaunched 12:39:41 PST: FRESH=1** (the resume guard
+  forced it — attempt 1's recorded config carried the Apps-tree path comment; a clean
+  rebuild from the fixed Personal tree is preferred anyway) **DEDICATED=1 -j12/24G**,
+  tmux `v02write-r2`, log `~/Build/Apps/build-logs/v02write-attempt2-20261213.log`;
+  healthy at 12:45 (host binutils phase). Do NOT stop it.
+- **NEXT RUN:** (1) card: if SSH works -> `xo-lock take` (40 min per A-31) ->
+  `gsettings set org.sugarlabs.network adhoc-autoconnect false` as session user (A-30,
+  per card) -> walk the first-run intro (as on 12-12) -> C7 smoke test per A-36 (retake
+  the reference set before any camera timing); if still refused, stay blocked and recheck
+  every run. (2) build: boundary glance at v02write-r2; when green: gates (check-elf,
+  import+ssl probes, write-stack probe, Write.activity in target) -> report + push.
+  (3) mailbox recheck. Push at every milestone.
+
+## Resume block of the ~12:00 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 ~12:00 PST (cron-1200): C4 DONE — launch-cost breakdown from cron-1030's surviving importtime captures (Calculate 14.88/13.84 s; shell jarabe.main 20.18/21.05 s headless lower bound; bootid-verified; report reports/c4-launch-cost-2026-12-13.md). C3 Chat evidence recovered from card /tmp artifacts: reopen PASS via workaround + survived proven; change/stop mechanics lost -> row partial PASS. A-36 ACKED mid-run: owner swapping .152 to the v0.2 card — C4 numbers stand as the v0.1 baseline; next card item = C7 on v0.2, then C3 Chat re-verify + C4 re-measure + C5/C6 per A-36. B5 (v02write) still building on smarty — untouched.**
 
 - **Sync:** pull up to date at start (9475823); mailbox quiet until **A-36 landed mid-run
@@ -635,6 +679,15 @@ satisfied — status pushed before release). Build lane still running. Next desk
 
 ## For the owner
 
+- **ACTION — the v0.2 card needs the agent's SSH key before the card lane can resume:** put
+  the agent's public key (the Pi's `~/.ssh/id_ed25519.pub`) into a file named `sshkeys.pub`
+  at the **top level** of the card's XOBOOT partition — not inside its `boot/` folder
+  (SDCARD-BY-HAND 5b), or simply copy `sshkeys.pub` from the old (v0.1) card's XOBOOT. The
+  card itself is fine: it booted at 20:32 UTC (serial-verified) and is sitting at the
+  first-run intro wizard (camera-verified). Only SSH login fails — every agent key is
+  refused, so no lock can be taken and the intro walk + C7 wait. After copying the key
+  file, give the XO one power-cycle: S49sshkeys installs it for root at every boot, and
+  the card is already up without it.
 - **THE v0.2-pre image to write is the FOLD build (A-33/A-35):** `beetx-v02pre-xo1.img`,
   sha256 `a951e26f7d1bc20ea5e9258a6bbf4f6ca3e1fed119d8243b879bc97d29e4b40b`, on smarty at
   `~/Build/Apps/buildroot/output/sdimage-v02/` (2,017,460,224 B, ~1.88 GiB — fits a 2 GB
