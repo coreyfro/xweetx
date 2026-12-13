@@ -2,6 +2,33 @@
 
 ## Resume here
 
+**Run — 2026-12-13 07:00 PST (cron): C3 RESUMED ON THE CARD (lock cron-0700, 40 min per A-31);
+v02read build HEALTHY on smarty (host-toolchain phase, ETA ~07:40-08:10).**
+- Sync: pull up to date (6b744f0); HERMES-NEXT/HERMES-START unchanged since 21a9c1f (A-31,
+  acked by the 05:00 run) -- nothing new to ack. check-mailbox 43 -> exit 1. Heartbeat
+  ~/.hermes-live stale (Dec 12 12:40, ~18.4 h) -> no live chat; card lane allowed (A-23).
+- **Card**: lock cron-0700 taken ~07:05 (TTL 40 min; renew at milestones per A-31; release as
+  the last step with a status line, A-20 r7). bootid d4950eea... unchanged since Dec 12.
+  Card up: kernel 6.18.66-olpcmodern, native Sugar session UP (jarabe.main pid 240; session
+  bus probe OK -- the 04:00 PST sugar-launch NoReply was transient), xo-sugar-chroot at rest
+  (drive not mounted, 0 procs). Glass at start: Journal list view filtered "memorize" (the 2
+  Memorize entries from cron-0200's FAIL(demo,no-file) run); camera still + fbcap taken per
+  the lock recipe (artifacts/cam/c3-journal-memorize-filter.png + scratch still).
+- **Now**: C3 continues -- TurtleBlocks, Maze, Chat Journal round trips (change, Stop, reopen
+  from Journal, survived). Calculate PASS + Memorize FAIL(demo,no-file) already recorded;
+  Paint done. Method per activity: /tmp/c3-launch.sh <bundle> -> change via tools/xo-xtest.py
+  -> Stop (frame toolbar) -> Journal row dclick (dclick committed 2f88a82 for exactly this)
+  -> verify survived (fbcap + camera still + /home/olpc/Journal check). Verdicts -> a
+  reports/ table; status lines; push at each milestone (A-28).
+- **Build**: v02read-r1 (tmux, smarty) healthy at 07:02 -- host libstdc++ compiling, log
+  growing (8.5 MB), no errors. ETA ~07:40-08:10. Boundary glance only; do NOT stop it.
+  When green: gates (check-elf, import+ssl+read-stack probes, Read.activity + Evince
+  typelibs in target), B4 report, status + push.
+- **Next after the card lane**: D6 (WP-12 conformance, [3 h]) if the build/card lanes are
+  idle; folding B3+B4 back into v02 stays the architect's call.
+
+## Resume block of the 2026-12-13 06:00 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 06:00 PST (cron): B3 GREEN — Terminal stack built clean (report:
 reports/v02term-b3-green-2026-12-13.md). B4 LAUNCHED — v02read build running on smarty
 (tmux v02read-r1, attempt 1).**
