@@ -2,6 +2,40 @@
 
 ## Resume here
 
+**Run — 2026-12-13 03:30 PST (cron): B3 ATTEMPT 2 RUNNING (0004 musl W_EXITCODE shim);
+card HELD by cron-0200 -- untouched; DESK lane per recipe: D3 (Key Dialog stall).**
+- Mailbox: check-mailbox 43 -> nothing newer (exit 1). HERMES-NEXT/START unchanged since
+  b8353f4 (A-30, acked by the 21:30 run) -- nothing new to ack. Pull brought cedeb50
+  (architect STATUS.md: v0.2 preview rebuilt with speech, sha 237c3821 -- matches B2 GREEN
+  below; it replaces the 04:50 build for card-writing).
+- **B3 attempt 1: FAILED in VTE compile** -- widget.cc:726 'W_EXITCODE' not declared: a
+  glibc-only macro (glibc __W_EXITCODE(ret,sig) = ((ret) << 8 | (sig)), verified against
+  host i386 headers; musl lacks it). Attempt 1 reached ninja 179/198, so everything else
+  on musl/i586 is clean so far. Fix = patches/buildroot/0004 (commit 4c360c9, pushed):
+  POST_PATCH hook inserts glibc's identical definition under #ifndef after widget.cc's
+  sys/wait.h include + grep assertion (espeak-ng hook pattern; sed anchor written $$ so
+  make does not eat it as $@). Hook tested end-to-end on smarty against a pristine
+  widget.cc copy BEFORE commit (the test caught the $$ bug). Mirror rsynced (Personal
+  lane), git apply --check + apply OK on the smarty buildroot.
+- **B3 attempt 2 LAUNCHED 03:47 PST**: tmux v02term-r2 on smarty, DEDICATED=1 -j12/24G,
+  FRESH=1 (required: hooks run in the patch step only), log
+  ~/Build/Apps/build-logs/v02term-attempt2-20261213.log. Do NOT stop it. Green = rootfs +
+  checks (no SD image from this flavour); then B4 (Evince/Read) per the queue. Dead
+  sessions cleaned per rule 7: v02term (failed shell), b2test, build18, v02rebuild (done).
+- **Card: HELD by cron-0200** -- taken ~02:52 PST, expires ~05:31; lock note: "Memorize
+  verdict FAIL(demo,no-file); now TurtleBlocks/Maze/Chat round trips". Read-only probes:
+  Sugar native session UP on the XO (jarabe.main), /tmp C3 files through 03:00 PST
+  (c3-tb-launch.log). One-worker rule + A-21 reserves --force for the owner -> card
+  UNTOUCHED this run; no lock taken. Whoever holds it: vte build attempt 2 is running --
+  do not start a competing build or re-diagnose W_EXITCODE (0004 covers it).
+- **Desk lane (recipe: card busy -> desk): D3 STARTED** -- Sugar's Key Dialog stall: most
+  likely cause + draft patch from the C1 sa.log readout and jarabe's source. [result below]
+- Observation (no action): smarty Apps-lane mirror sits on e5d5200, a stale duplicate of
+  b1175bd (same content, different hash); the Personal mirror is the build's BR2_EXTERNAL
+  and is current at 4c360c9.
+
+## Resume block of the 2026-12-13 02:00 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 02:00 PST (cron): v02 rebuild GREEN (B2 complete, hashes below); B3 (v02term)
 LAUNCHED on smarty and left running. Card lane: C3 resumes (Memorize next).**
 - Mailbox: check-mailbox 43 -> nothing newer (exit 1). HERMES-NEXT/START unchanged since
