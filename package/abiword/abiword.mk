@@ -32,6 +32,17 @@
 #   stay). Fix: rewrite the line to ACLOCAL_AMFLAGS = -I m4 -I . -- first -I
 #   matches AC_CONFIG_MACRO_DIRS (libtoolize ok), and aclocal still sees both
 #   m4/ and the top dir. Idempotent; recorded per A-31 (build-option fix).
+# - Attempt 3 died in configure: AX_BOOST_BASE([1.40.0]) is unconditional and
+#   fatal ("`boost' not found"). Boost IS needed -- 50 source files include
+#   boost/{bind,function,shared_ptr}.hpp -- but header-only: no Makefile.am
+#   links a boost library and configure.ac has no BOOST_LIBS. So: BR2_PACKAGE_BOOST
+#   with NO sub-library selected (Buildroot builds headers only; its own
+#   BOOST_REMOVE_TARGET_LIBRARIES hook keeps libboost_* off the target), found
+#   via --with-boost=$(STAGING_DIR)/usr (the macro's --with-boost path checks
+#   <prefix>/include; the lib-dir probe inside stays empty, which is correct --
+#   nothing links). Recorded per A-31 (dependency fix inside an approved item).
+#   Cost on the record: ~90 MB of unused boost headers land in this experimental
+#   flavour's target; trimming before any fold into v02 is the architect's.
 # - Plugins: the item says "minimal plugins". The core impexp filters cover
 #   AbiWord-native/RTF/HTML/text; the plugins covering Write's remaining mime
 #   types and image embedding are enabled explicitly: opendocument (odt),
@@ -54,12 +65,13 @@ ABIWORD_LICENSE_FILES = COPYING
 ABIWORD_INSTALL_STAGING = YES
 ABIWORD_DEPENDENCIES = \
 	host-pkgconf host-autoconf-archive \
-	libgtk3 librsvg-legacy gsf wv libxslt libjpeg libfribidi \
+	libgtk3 librsvg-legacy gsf wv libxslt libjpeg libfribidi boost \
 	gobject-introspection
 ABIWORD_AUTORECONF = YES
 ABIWORD_CONF_OPTS = \
 	--enable-introspection=yes \
 	--enable-plugins=\"opendocument rsvg loadbindings\" \
+	--with-boost=$(STAGING_DIR)/usr \
 	--disable-static \
 	--disable-dependency-tracking
 

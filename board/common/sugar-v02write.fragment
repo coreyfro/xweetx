@@ -179,3 +179,14 @@ BR2_PACKAGE_SUGAR_ACTIVITY_WRITE=y
 BR2_PACKAGE_LIBXSLT=y
 BR2_PACKAGE_JPEG=y
 BR2_PACKAGE_LIBJPEG=y
+# boost: AbiWord's third unconditional configure dep (configure.ac:723,
+# AX_BOOST_BASE >= 1.40, fatal if absent). Header-only use: 50 source files
+# include boost/{bind,function,shared_ptr}.hpp (all header-only); no Makefile.am
+# links a boost library and configure.ac has no BOOST_LIBS. So BR2_PACKAGE_BOOST
+# with NO sub-library selected: b2 builds headers only, and Buildroot's own
+# BOOST_REMOVE_TARGET_LIBRARIES hook keeps libboost_* off the target. abiword.mk
+# points configure at it with --with-boost=$(STAGING_DIR)/usr (the macro's
+# --with-boost path checks <prefix>/include). Cost on the record: ~90 MB of
+# unused boost headers land in this experimental flavour's target; trimming them
+# before any fold into v02 is the architect's call (size delta at fold time).
+BR2_PACKAGE_BOOST=y
