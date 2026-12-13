@@ -88,6 +88,12 @@ SEOF
     if [ -f "$T/etc/init.d/S50crond" ]; then
         mv "$T/etc/init.d/S50crond" "$T/etc/init.d/disabled.S50crond"
     fi
+    # A-30 Q4 (folded into the B2 rebuild): drop S36gconf-schemas in v02. Check-first
+    # evidence (smarty, 2026-12-12, output/xo1-v02/target): a full-tree scan found no
+    # file referencing libgconf-2 and no libgconf* library; the only gconftool caller
+    # was this script itself; /etc/gconf/schemas/ was empty -- it is dead weight here.
+    # The classic trees keep it (shared overlay, untouched).
+    rm -f "$T/etc/init.d/S36gconf-schemas"
 fi
 # The OS is BEETX (SPEC, 2026-12-06): name it in os-release; ID stays buildroot (what tools key on).
 if [ -f "$T/usr/lib/os-release" ]; then
