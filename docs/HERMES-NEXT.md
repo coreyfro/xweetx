@@ -36,8 +36,8 @@ Instruction: 42
 >      only).
 > * **Your home AP never goes through `dbus-monitor` or the nm-b1 harness.** A-19 waits until the robot-ap Sugar join
 >   either works or has a fix queued.
-> * `network.py:588 __res_init` missing: a real v0.2 item (glibc 2.34+ dropped `__res_init`; Sugar should call
->   `res_init`). Recorded.
+> * `network.py:588 __res_init` missing: a real v0.2 item. Say which C library the image uses
+>   (glibc or musl/uClibc-ng) and whether it exports `res_init`; the fix is in Sugar's ctypes call. Recorded.
 > * robot-ap: down between runs (A-14), up at the start of a card run. Restore `revert-robotap.sh`'s payload now; it
 >   only acts when armed.
 
