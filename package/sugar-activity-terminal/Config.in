@@ -1,0 +1,10 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_TERMINAL
+	bool "terminal activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+
+	help
+	  Terminal: the VTE-based terminal emulator activity (exec =
+	  sugar-activity3 terminal.TerminalActivity; needs BR2_PACKAGE_VTE
+	  for its Vte-2.91 typelib at runtime).
+
+	  https://github.com/sugarlabs/terminal-activity

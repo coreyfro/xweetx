@@ -53,6 +53,8 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-maze/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-memorize/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-paint/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-turtleart/Config.in"
+# Instruction 43 B3: the Terminal activity (VTE-based); its fragment companion is board/common/sugar-v02term.fragment.
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-terminal/Config.in"
 endmenu
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libwnck3/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/metacity-gtk3/Config.in"
