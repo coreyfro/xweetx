@@ -1,14 +1,78 @@
-Instruction: 42
+Instruction: 43
 
-# QUEUE ORDER (architect, 2026-12-12 ~17:50 UTC). 40 and 41 are done (v0.1 verified) and archived.
-#   CARD LANE (.152, now running the v0.1 card): 36 (Wi-Fi) on v0.1, with A-14's auto-revert watchdog; then 42 part A.
-#   BUILD/DESK LANE: 42 part B (v0.1 notes for the owner). Anything 36 shows the image needs (e.g. a NetworkManager
-#   setting) is a v0.2 build, queued by the architect, not started on your own.
-#   One worker at a time (A-18). Look at the other lane only at item boundaries.
-# Never wait on the owner for anything you can do or decide from the rules; if something truly needs them, write it
-# under "For the owner" in one line and carry on with the next item.
-# Work every instruction by HERMES-START section 5, "HOW TO WORK AN INSTRUCTION": the "Done when" list becomes your
-# checklist; the next action is the first unticked item; never ask permission to proceed.
+# Hermes: Instruction 43 (2026-12-13 ~04:00 UTC): THE DEEP QUEUE. Three lanes, never idle.
+# The owner (2026-12-13): "We need a deep queue of work for hermes to do. If it is stuck, it should move on to
+# something else. We still have lots of work to do and much can start without v0.1."
+#
+# HOW THIS QUEUE WORKS (replaces 42's queue order; 42 part A is item C2 below):
+# * THREE LANES. CARD = the XO at .152 (one worker, xo-lock). BUILD = smarty via tools/build.sh in tmux, in the
+#   background. DESK = the Pi only: reading, writing, analysis, scripts, reports. Every run: (1) BUILD: if no build is
+#   running and the next build item is ready, start it and leave it running. (2) CARD: work the first open card item,
+#   if the card is free (A-23 heartbeat rule). (3) DESK: if the card is busy or blocked, work the first open desk item.
+#   Glance at a running build only at item boundaries.
+# * STUCK = MOVE ON. Two attempts or twice the budget, or a needed answer missing (owner/architect): write one status
+#   line, mark the item `[!] <why>` or `[?] <question>`, push, and take the NEXT item in the same lane; if that lane is
+#   empty or blocked, another lane. Never wait, never poll for an answer. Come back to a `[?]` item once it's answered
+#   in this file.
+# * PUSH AT EVERY MILESTONE (A-28): lock taken, each result, each cleanup, each build started or finished.
+# * The items below are ARCHITECT-APPROVED, including the image/recipe changes they name (rule 12 is satisfied by this
+#   list). Anything not listed that changes the image: ask under `[?]` and move on. Owner-only actions (writing cards,
+#   the XO-4 serial cable, anything in RULES THAT BITE) go under "For the owner" in one line; move on.
+# * Every item ends with a report under `reports/` (or the commit named) and a status line. Budgets in brackets.
+#
+# CARD LANE (.152, v0.1 card)
+# C1. Wi-Fi close-out per A-29: 17:30-run forensics + sa.log readout, then the home-AP keyfile join (A-27), then the v0.2
+#     bug write-up. Wi-Fi is then closed for v0.1. [2 h]
+# C2. Instruction 42 part A: the structural audit (stock vs v0.1 at idle), below. [3 h]
+# C3. Journal round trip for the other five activities (Paint is done): change, Stop, reopen from the Journal,
+#     change survived (still). Pass/fail table. [2 h]
+# C4. Launch cost broken down: `python3 -X importtime` for Calculate's activity and for the shell (jarabe) on v0.1;
+#     top 20 by cumulative time each. Measurement only. [1 h]
+# C5. WP-19 PROFILE ONLY (no changes): boot to home view by phase (kernel / init / X / Python imports / GTK / Sugar)
+#     from dmesg + shell timestamps + the camera; the 15 largest RSS/PSS processes at idle; zram use after launching
+#     three activities. This is the baseline the performance pass will beat. [3 h]
+# C6. The `geode` X driver's 2D acceleration and Xv on v0.1: are they on (Xorg log), and x11perf's
+#     -rect500/-copywinwin500/-putimage500 on geode vs fbdev, 3 runs each. Measurement only. [2 h]
+# C7. When the v0.2-pre card exists (owner writes it): the v0.1 smoke test on it, plus the Sugar Wi-Fi join with the
+#     syslog running. [2 h]
+#
+# BUILD LANE (smarty; one build at a time; each into its own output dir; the v0.1 image never touched)
+# B1. v0.2-pre (A-29): res_init patch, syslog, ssl + ca-certificates, libXtst. [build]
+# B2. espeak-ng (Memorize and Speak need a voice) into v02; size delta. [2 h]
+# B3. Terminal: VTE on musl + the Terminal activity, into v02. If VTE fights musl for 2 attempts: [!] and on to B4. [4 h]
+# B4. Read: Evince (libevince, PDF only, no Poppler-Qt) + the Read activity, into v02. Same stuck rule. [4 h]
+# B5. Write: AbiWord (minimal plugins) + the Write activity, into v02. Same stuck rule. [6 h]
+# B6. The collaboration stack for Chat: telepathy-glib, telepathy-gabble, telepathy-salut, mission-control with
+#     introspection, into v02. Same stuck rule. [6 h]
+# B7. WP-17: the XO-4 modern build (ARMv7 + NEON, its kernel config, DT, firmware files), build only: `check-elf`
+#     PASS and a report of what's missing to boot. Booting it needs the owner and the serial cable: For the owner. [6 h]
+# B8. WP-19 candidate, build only: the v01 config at `-Os` in its own output dir; size of the rootfs, of libpython
+#     and of libgtk-3 against `-O2`. Measurement on the card comes in the performance pass. [build]
+# B9. WP-16 Rust pilot, build only first: a battery/power-state daemon reporting over D-Bus, in Rust and in C, both
+#     through Buildroot; `check-elf` PASS; stripped sizes. Card measurement later as a card item. [6 h]
+# B10. Etoys: the Squeak VM (i586, no SSE) + the Etoys image, into its own output dir; build only. [6 h]
+#
+# DESK LANE (Pi only; no card, no smarty)
+# D1. Instruction 42 part B leftovers: `docs/V01-NOTES.md` "What is NOT in v0.1" from C2's audit when it lands. [1 h]
+# D2. Sugar's ad-hoc auto-activation: find in jarabe's source (adhoc.py / meshbox / network.py) why it activates an
+#     ad-hoc network at session start despite autoconnect=false, and draft the patch (don't apply; architect
+#     approves). [1 h]
+# D3. Sugar's Key Dialog stall: from C1's sa.log readout and jarabe's source, the most likely cause and a draft patch.
+#     [2 h]
+# D4. WP-17 groundwork, read-only (feeds B7): what the XO-4 needs from our tree (kernel config, DT, firmware,
+#     display, audio), listed against what exists. [2 h]
+# D5. WP-19 prep: the hardening defaults in our config (PIE, RELRO, stack protector, FORTIFY) with what each costs
+#     in size, from the build tree. Numbers only; the security trade-off is the owner's. [1 h]
+# D6. WP-12: conformance tests for `docs/ACTIVITY-INTERFACE.md`, runnable against an activity bundle on the Pi, run
+#     against our six. [3 h]
+# D7. XIOX (github.com/coreyfro/Xiox; "xiox as specified is the milestone"): its SPEC section 7 says "start with the
+#     renderer launcher and installer, testable in a container against a local test host". Do that on the Pi, in a
+#     container, never on smarty. Commit to the xiox repo if the Pi can push there; otherwise a branch bundle plus a
+#     report here. [6 h]
+# D8. Upstream drafts, never sent (the owner sends; no Signed-off-by): the Sugar `res_init` musl patch and the ad-hoc
+#     fix, as files under `patches/upstream-drafts/`. [1 h]
+#
+# Owner-pinned for after v0.1 (not in this queue): PARKED-00 draw benchmark, PARKED-00b Apple IIe emulator.
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
