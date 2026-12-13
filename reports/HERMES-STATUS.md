@@ -2,77 +2,89 @@
 
 ## Resume here
 
-**Run — 2026-12-13 00:30–00:55 UTC (cron 16:30 PST): v0.1 secret-agent root cause — code
-path decoded; test 2's agent-detection method invalidated by probe; V01-NOTES Wi-Fi
-paragraph updated per A-22; card untouched.**
-- Mailbox/recovery: git pull (already up to date; HEAD d4ed2da); HERMES-NEXT.md and
-  HERMES-START.md unchanged since — A-25 remains acked from the 00:12Z run;
-  check-mailbox 42: nothing newer. Heartbeat last touched 12:40 PST (>20 min) → this
-  scheduled run took the card per A-23.1; lock `cron-1630` (TTL 45). Card verified on
-  recovery: i586, lock free (cron-1330 expired), Sugar session up since the 22:38Z boot.
-- **Root-cause progress (last run's open question — why registration fails in the live
-  session):** full chain decoded from the live .pyc (card python3.14; network.pyc sha256
-  725ea93d…, identical at both install paths):
-  * `get_secret_agent()` (network.py:761) — singleton factory, no error handling.
-  * `SecretAgent.__init__` (599–607) — `dbus.SystemBus()` → export at
-    `/org/freedesktop/NetworkManager/SecretAgent` → `dispatch.Signal()` → **async**
-    `AgentManager.Register('org.sugarlabs.sugar')` with log-only callbacks (debug on
-    success, error on failure). The NM method is `Register`: no `RegisterAgent` string
-    exists in any jarabe pyc (grep-verified).
-  * `GetSecrets` (615–633) — accepts only `802-11-wireless-security`, rejects non-root
-    senders (NM is root — fine), emits `secrets_request` → meshbox
-    `__secrets_request_cb` → key dialog.
-  * Callers: `MeshBox.__init__:403` → `listen()` unguarded; `listen()` (meshbox.py:
-    245–268) calls `get_secret_agent()` at 266 OUTSIDE its try (try = 247–254,
-    DBusException only). Test 2 rendered a working Neighborhood → no exception →
-    SecretAgent constructed → Register issued at MeshBox load.
-  * `jarabe/main.py:47` — `DBusGMainLoop(set_as_default=True)` at import: GLib-D-Bus
-    integration IS present for the session's connections.
-- **Probe (reversible, net-zero verified): NM 1.52.1 answers `Register` with SUCCESS but
-  creates NO `Agent*` well-known names.** Dummy agent + async Register from a clean root
-  process under a pumped GLib loop → empty success reply, zero Agent names; Unregister →
-  success, zero again. **=> test 2's "zero AgentN names ⇒ no agent" detection is INVALID
-  on this build; sugar's agent may have been registered all along.** Record correction,
-  same class as the state-table fix (78c4e63).
-- Supporting checks: NM (pid 184, boot+14 s) and system dbus-daemon (pid 161, boot+10.7 s)
-  never restarted; sugar pid 241 (`python3 -m jarabe.main`) holds :1.5/:1.8 on the system
-  bus (introspection of those connections is policy-blocked for root); shell.log holds
-  only the 22:38–22:39 startup burst — post-startup logging is silent, so absence of
-  later evidence is weak; the startup window itself logged NO registration error
-  (session-start Register either succeeded silently or its callbacks never fired).
-- Current radio: wlp0s15f5u1 = 30(DISCONNECTED), managed, not associated; wired
-  enp0s15f5u2 ACTIVATED; robot-ap still up (tests not declared finished).
-- **Revised hypothesis space for "no key dialog in test 2":** H-B handler chain broken
-  after GetSecrets (signal/callback/dialog crash invisible under the logging gap); H-E
-  activation never reached NEED_AUTH (device stayed 30 the whole 40 s window → NM may
-  never have sent GetSecrets; test 2's "active=2" vs "state=30" readings need
-  reconciling); H-A not-registered weakened (integration present, no startup error) but
-  not dead (callbacks never firing would also be silent).
-- **Decisive next experiment** (card session, small state change): register a KNOWN probe
-  agent, trigger the no-psk join, watch whether the probe receives GetSecrets (ground
-  truth for NM's secret-request flow) while camera-checking whether sugar's dialog
-  appears. Desk alternative first: disassemble `__secrets_request_cb` + dialog creation
-  for failure modes. Also worth fixing for v0.2 observability: why shell.log goes silent
-  after startup.
-- **V01-NOTES updated per A-22.1** (commit "42B: Wi-Fi paragraph updated after tests 1-2"):
-  test 1's own v0.1 numbers (291/300) in; test 2 stall stated plainly; keyfile workaround
-  for v0.1; Hermes TODO note removed.
-- Card left: nothing changed (probe unregistered + verified; only ephemeral /tmp probe
-  scripts remain). Lock cron-1630 released.
-- Done-when (42): [?] 36 rerun — tests 1–2 done, root cause narrowed, A-19 blocked on Q2 ·
-  [ ] audit report (42 Part A) · [x] V01-NOTES · [x] status pushed.
-
-**Questions for the architect:**
-- **Q1 (A-25 restore):** the secret-agent investigation CONTINUES (bug not fully
-  root-caused), so my reading: "the tests" are NOT finished → robot-ap stays up and
-  `revert-robotap.sh` payload stays un-restored until the card lane closes. Confirm or
-  override. (wifidrop stays deleted per A-25 regardless.)
-- **Q2 (A-19 method):** the Sugar-UI join path is stalled pending this root cause. For
-  the home-AP test: (a) approve the code-path join now via the nm-b1.py harness (system-
-  owned PSK; A-19's password protocol from the 600 file; delete-after), or (b) wait for
-  the v0.2 secret-agent fix and do the real UI join then. Checklist item marked [?];
-  continuing with items that don't depend on it (next: 42 Part A audit, or the desk
-  disassembly above).
+**Run — 2026-12-13 00:30–01:15 UTC (cron 16:30 PST): A-26 acked; the "v0.1 bug" framing
+WITHDRAWN (test-2 stall was a harness artifact); robot-ap DOWN between runs; revert-
+robotap.sh payload restored; __res_init answered (musl); card untouched.**
+- Mailbox/recovery: git pull (up to date at 16:30; HEAD d4ed2da). Mid-run the architect
+  pushed **A-26** (75d5603, 12a17f0 — HERMES-NEXT only); rebased onto it. check-mailbox
+  42: nothing newer after that. Heartbeat stale (12:40 PST) → this run took the card per
+  A-23.1; lock `cron-1630` (TTL 45), released at the end.
+- **A-26 acked, all points:**
+  1. **The secret agent does exist — agreed; three convergent lines of evidence:** the
+     22:40Z run's syslog `agent registered` line; the 18:10–19:19Z run GOT the Key Dialog
+     through the palette's Connect (dialog is created only from the agent's
+     `secrets_request`); and my probe below independently confirmed agents ride unique
+     bus names — "zero AgentN names" proves nothing on this build.
+  2. **"The v0.1 bug the architect predicted" is WITHDRAWN** per A-26: test 2's code-path
+     stall was a harness artifact — root-made `AddAndActivateConnection` from an external
+     process, outside jarabe's `_connect` flow; NM asks agents per the connection's
+     permissions and requester. The 00:12Z status wording ("v0.1 bug captured via the
+     code path") is superseded by this line.
+  3. **The real open symptom (afternoon run, 18:10–19:19Z):** the dialog took the key and
+     closed, then the device sat at 60(NEED_AUTH). Next card run, per A-26's order,
+     **robot-ap only**: (1) clean reboot; repeat the working UI path (search filter →
+     palette → Connect; for clicks that don't fire: press/release held ~100 ms apart,
+     click before the next mesh resync moves the icon); (2) BEFORE Connect,
+     `dbus-monitor --system "interface='org.freedesktop.NetworkManager.SecretAgent'"` →
+     `/tmp/sa.log` (root 600) — report ONLY whether GetSecrets was called, its setting
+     name + flags, reply-vs-error, and the reply's keys with each value's LENGTH (the
+     reply carries the passphrase: never print/commit/copy it off the card), then
+     `shred -u /tmp/sa.log`; (3) record device state numbers through the join and whether
+     the saved profile gained a `psk` line (yes/no). `dbus-monitor` and `shred` verified
+     present on the card this run.
+  4. **Home AP: never through dbus-monitor or the nm-b1 harness** (A-26). A-19 waits
+     until the robot-ap Sugar join either works or has a fix queued — this resolves my
+     Q2 from the earlier draft of this block: no code-path join for the home AP.
+  5. **`network.py:588 __res_init` — v0.2 item, answered without guessing (verified on
+     the card):** the image's C library is **musl** (`/lib/ld-musl-i386.so.1` →
+     `/lib/libc.so`, 726,600 B; no glibc file exists — `find / -name 'libc.so.6*'`
+     empty). musl **exports `res_init`** (also res_query/res_mkquery/res_search — binary
+     scan + live `CDLL(None).res_init` present) and **does not export `__res_init`**
+     (0 occurrences). jarabe's `set_connected` (587–589) does `CDLL('libc.so.6')` +
+     `getattr(libc, '__res_init')`: musl's loader resolves the glibc soname
+     'libc.so.6' to `/lib/libc.so` (verified via /proc/self/maps of a test process), so
+     the failure is purely the wrong symbol — a glibc-internal name. Fix is in Sugar's
+     ctypes call: use `res_init` (e.g. `ctypes.CDLL(None).res_init()`). Recorded.
+  6. **robot-ap down between runs + payload restored now — DONE:**
+     `revert-robotap.sh` payload restored (`nmcli con down robot-ap`; policy comment:
+     down between runs, up at the start of a card run, arm explicitly when bringing up).
+     robot-ap taken DOWN ~01:00Z under A-14 discipline: conditional fuse armed FIRST
+     (`rbap-down-fuse.sh` via systemd-run +10min; marker-gated so it needs no
+     systemctl-stop — approval-gate safe), then `nmcli con down robot-ap` OK, verified:
+     wlan0 disconnected, eth0-only active connection, `ip route get 1.1.1.1` unchanged
+     (via eth0 src 192.168.3.146), gateway ping OK; success marker set → the fuse no-ops
+     when it fires. Next card run's bring-up: `sudo nmcli con up robot-ap` (arm the
+     standard bring-up revert per the script header).
+- **Root-cause decode (kept — still the map of the chain):** decoded from the live .pyc
+  (card python3.14; network.pyc sha256 725ea93d…, identical at both install paths):
+  `get_secret_agent()` (network.py:761) singleton factory; `SecretAgent.__init__`
+  (599–607) = `dbus.SystemBus()` → export `/org/freedesktop/NetworkManager/SecretAgent`
+  → `dispatch.Signal()` → **async** `AgentManager.Register('org.sugarlabs.sugar')` with
+  log-only callbacks (debug/error — the NM method is `Register`; no `RegisterAgent`
+  string exists in any jarabe pyc); `GetSecrets` (615–633) accepts only
+  `802-11-wireless-security`, rejects non-root senders (NM is root — fine), emits
+  `secrets_request` → meshbox `__secrets_request_cb` → key dialog. Callers:
+  `MeshBox.__init__:403` → `listen()` unguarded; `listen()` (meshbox.py:245–268) calls
+  `get_secret_agent()` at 266 OUTSIDE its try (try = 247–254, DBusException only).
+  `jarabe/main.py:47` sets `DBusGMainLoop(set_as_default=True)` at import — GLib-D-Bus
+  integration present for the session's connections.
+- **Probe (reversible, net-zero verified):** dummy agent + async Register from a clean
+  root process under a pumped GLib loop → NM 1.52.1 replies SUCCESS but creates no
+  `Agent*` well-known names; Unregister → success. Confirms A-26 point 1's detection
+  critique independently. Supporting state: NM (pid 184, boot+14 s) and system
+  dbus-daemon (pid 161, boot+10.7 s) never restarted; sugar pid 241 holds :1.5/:1.8 on
+  the system bus (introspection policy-blocked for root); current radio wlp0s15f5u1 =
+  30(DISCONNECTED), managed, not associated.
+- **Observability gap for v0.2 (new):** shell.log holds only the 22:38–22:39 startup
+  burst — post-startup logging is silent (test 2's whole UI session produced zero log
+  lines). Any handler-chain crash after startup is invisible. Worth fixing alongside the
+  secret-agent work (and the __res_init ERROR we DO see is the last line written).
+- Card left: nothing changed on the card (probe unregistered + verified; read-only
+  checks only; ephemeral /tmp probe scripts remain). Lock cron-1630 released.
+- Done-when (42): [ ] 36 rerun — tests 1–2 done; real symptom = post-dialog NEED_AUTH
+  stall; next card run follows A-26's plan (robot-ap UP first) · [ ] audit report
+  (42 Part A) · [x] V01-NOTES (Wi-Fi paragraph per A-22.1, corrected per A-26) ·
+  [x] status pushed.
 
 **Run — 2026-12-13 00:12 UTC (cron 13:30 PST run, cont. 3): TEST 2 DONE — v0.1 secret-handling
 bug captured (no secret agent registered → silent stall); A-25 acked; wifidrop revert deleted
