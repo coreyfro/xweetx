@@ -2,6 +2,27 @@
 
 ## Resume here
 
+## Resume here
+
+**Run — 2026-12-13 ~08:35 PST (cron): A-32 ACKED WITH EVIDENCE; B4 ATTEMPT 2 → EVINCE FIX LANDED (ee05194), BUILD RE-LAUNCHED; CARD: JOURNAL FILTER CLEARED + AT-SPI FOUND ON THE XO (EXACT COORDS, OBJECTIVE STATE).**
+
+**A-32 (architect note) — acknowledged, all three questions answered with evidence:**
+- (a) `readelf --dyn-syms /usr/lib/libc.so.6` on BOTH builds (v01 + v02read, i586 musl): libc exports `__stack_chk_fail` (FUNC) + `__stack_chk_guard` (OBJECT); no `_local` variants exist in glibc at all — the shim was needed for a symbol glibc never had, hence the earlier failure mode.
+- (b) `-lssp`: Buildroot's gcc ships NO libssp anywhere in i586-buildroot-linux-musl/ (`find` = 0 files). The driver only adds `-lssp` when SSP is used in the SAME compile+link step; meson compiles and links in separate steps, so libhandy's link line carries no `-lssp` (verified in its ninja link command). The `__stack_chk_fail_local` shim therefore also retires the -lssp question on this toolchain.
+- (c) D5 report correction: in progress this run — will list all 3 shim iterations + the actual failure cause each time (see below).
+
+**B4 (v02read build) — attempt-2 saga, now fixed and re-launched:**
+1. Musl shim regenerated (gen-libhandy-patch.sh) after architect's 0002-deletion note: iteration 1 failed (hunk count vs regenerated file), iteration 2 failed (fuzz=0 → fresh hunk regeneration needed), iteration 3 hit **missing declarations** in libhandy's own headers → fixed by adding the missing includes; libhandy then **built and target-installed successfully** (first time).
+2. Evince configure then failed: `Run-time dependency libhandy-1 found: NO` — root cause: **Buildroot 2026.02 defaults `_INSTALL_STAGING` to NO** (pkg-generic.mk:890; opt-in per package, e.g. libgtk3.mk:15). libhandy installed to target/ only; evince's meson reads pkg-config from STAGING_DIR. Fix: `LIBHANDY_INSTALL_STAGING = YES` in xweetx/package/libhandy/libhandy.mk (commit ee05194, pushed, mirrored). Also cleared pycairo naming question: fragment enables BR2_PACKAGE_PYTHON_PYCAIRO=y ✓ present.
+3. Re-launched 08:0x in tmux `v02read-r2` (evince-dirclean first; libhandy build artifacts kept — only the staging-install step re-runs). Log: ~/Build/Apps/build-logs/v02read-attempt2-20261213.log. **A-32 gate queued: `readelf --dyn-syms` on the built libhandy-1.so.0 → `__stack_chk_fail` must be UNDEFINED (resolved by libc), no `_local` reference.**
+
+**Card (C3) — two advances:**
+- fbcap decode bug FIXED (c15325f): frame header was parsed as RGBA but the Pi camera module emits 16bpp RGB565 — images were garbage; now correct. This also answers A-31's "commit if the bench uses it, otherwise delete": committed.
+- Journal search filter cleared via Escape (title-rename incident aborted safely — no row renamed). All 4 entries verified intact afterwards (Chat/Maze/Memorize/Calculate).
+- **AT-SPI IS ALIVE ON THE XO**: `gi.repository.Atspi` 2.0 imports inside Sugar's python; /tmp/atspi-probe.py enumerates the live toolkit tree → exact widget coordinates + objective state (no more guessing geometry from screenshots). Next C3 step: TurtleBlocks round trip via AT-SPI coordinates.
+
+**Lock:** cron-0700 renewed at 07:52-ish (40 min, expires ~08:3x-08:5x depending on last renew — next renew before TurtleBlocks).
+
 **Run — 2026-12-13 07:00 PST (cron): C3 RESUMED ON THE CARD (lock cron-0700, 40 min per A-31);
 v02read build HEALTHY on smarty (host-toolchain phase, ETA ~07:40-08:10).**
 - Sync: pull up to date (6b744f0); HERMES-NEXT/HERMES-START unchanged since 21a9c1f (A-31,
