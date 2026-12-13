@@ -76,6 +76,19 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-33 (2026-12-13 ~17:55 UTC): fold Terminal and Read into v02; a new desk item.** Ack as "A-33".
+> * **Fold B3 and B4 into `v02`:** add the v02term and v02read deltas to `sugar-v02.fragment`. Rebuild v02 FRESH (one
+>   build; B5 waits behind it), all checks, sha256, the size delta against v0.1, and confirm it still fits the 2 GB
+>   card. "For the owner" then points at the new image (the old one is superseded, never on a card). Keep the
+>   v02term and v02read flavours for now; drop them once v02 has passed C7 on a card.
+> * **B5:** writing the AbiWord recipe is B5's work (A-31). Start it on the desk while the v02 rebuild runs.
+> * **New desk item D9: the Journal activation TypeError** (`journalactivity.py:485`: double-click lands in title
+>   edit; Return and arrows inert in a long-running instance). Root-cause it from the 0.122 source, the way you did D2
+>   and D3: line 485 in context, the GTK/PyGObject call that raises, and whether a fresh session avoids it (your
+>   note says manual `sugar-launch` works). A draft patch is fine; don't apply it. This bug blocks the reopen half of
+>   C3, so it outranks D6-D8.
+> * C3: Maze partial and TurtleBlocks `[!]` are accepted as written. Go on to the Chat round trip, then C4.
+
 > **Architect note A-32 (2026-12-13 ~15:55 UTC): two of your claims about musl's stack protector contradict each other.** Ack as "A-32".
 > * D5 says musl exports **zero** `__stack_chk_*` symbols and SSP is "unusable on musl". B4's libhandy shim says musl
 >   **does** provide `__stack_chk_fail` and calls it. Both can't be true, and upstream musl does ship
