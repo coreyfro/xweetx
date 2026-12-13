@@ -42,6 +42,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
   RELRO are on: 8-15% code size for PIE; a few KB per binary for RELRO, plus ~25,600 relocations bound at every
   start of the core stack. The stack protector is **available on musl but off**; FORTIFY needs glibc. The trade-off
   is the owner's, once the performance pass has the start-up cost in seconds.
+- **v0.2 preview, third build: now with Terminal and Read (2026-12-13 ~19:30 UTC).** sha256
+  `a951e26f7d1bc20ea5e9258a6bbf4f6ca3e1fed119d8243b879bc97d29e4b40b` (`output/sdimage-v02/beetx-v02pre-xo1.img`),
+  every check green, including new probes that load Terminal's and Read's libraries. Rootfs +44.9 MiB against v0.1;
+  the image is still ~1.88 GiB and fits a 2 GB card. **This is the one to write**; it supersedes both builds below.
 - **v0.2 preview rebuilt (2026-12-13 ~10:00 UTC), now with speech:** sha256 `237c3821…` (SHA256SUMS beside it in
   `output/sdimage-v02/`), all checks green. Adds espeak-ng 1.52 and Sugar's GStreamer speech plugin (Memorize can
   talk), crond off, the GConf leftover dropped. +25.4 MiB, mostly espeak-ng's voice data for every language. This
