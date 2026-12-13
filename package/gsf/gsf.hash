@@ -1,0 +1,5 @@
+# Locally computed (upstream release tarball, Pi, 2026-12-13): sha256 of
+# libgsf-1.14.61.tar.xz as published at download.gnome.org; also placed in
+# $(DL_DIR)/gsf/ on smarty so the build uses it directly (smarty's GitHub
+# access is limited; GNOME's mirror is reachable from both machines).
+sha256  59698b8fdf3db2dae03bb492826168dd9073ff762ccc11e980306aabe97087aa  libgsf-1.14.61.tar.xz

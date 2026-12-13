@@ -1,0 +1,15 @@
+config BR2_PACKAGE_GSF
+	bool "gsf (libgsf)"
+	depends on BR2_USE_MMU # glib2
+	depends on BR2_TOOLCHAIN_HAS_THREADS # glib2
+	select BR2_PACKAGE_LIBXML2
+	select BR2_PACKAGE_GOBJECT_INTROSPECTION
+	help
+	  GNOME Structured File library (libgsf): OLE2/zip container
+	  access. AbiWord's configure requires it unconditionally
+	  (libgsf-1 >= 1.14.18) and wv needs it too. Built with GObject
+	  introspection so Gsf-1.typelib is installed -- the Abi-3.0
+	  typelib the Write activity loads includes Gsf-1, so the
+	  typelib must be in the image, not just the library.
+
+	  https://gitlab.gnome.org/GNOME/libgsf

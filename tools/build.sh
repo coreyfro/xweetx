@@ -1,5 +1,5 @@
 #!/bin/bash
-# tools/build.sh classic|modern|v01|v02|v02term|v02read [BUILDROOT_DIR]
+# tools/build.sh classic|modern|v01|v02|v02term|v02read|v02write [BUILDROOT_DIR]
 #
 # The only way to build an XO-1 image (2026-12-08): always from configs/xo1_defconfig plus one checked-in
 # fragment (board/common/sugar-<flavour>.fragment), never from a hand-edited .config. A hand-edited .config
@@ -23,6 +23,13 @@
 # Same import + ssl probes and kernel check as v02, plus a B4-specific probe that loads the two
 # Evince typelibs under pentium2 and checks Read.activity is installed; no SD image from this
 # flavour until the stack is folded back into v02.
+# v02write (Instruction 43 B5, 2026-12-13) is the Write stack experiment: the v02 fragment plus
+# BR2_PACKAGE_GSF + BR2_PACKAGE_WV (AbiWord's unconditional configure deps; gsf carries the Gsf-1
+# typelib Abi-3.0 includes), BR2_PACKAGE_ABIWORD (libabiword-3.0 + the Abi-3.0 typelib),
+# BR2_PACKAGE_SUGAR_ACTIVITY_WRITE, BR2_PACKAGE_LIBXSLT and BR2_PACKAGE_LIBJPEG, in its own output
+# dir (output/xo1-v02write). Same import + ssl probes and kernel check as v02, plus a B5-specific
+# probe that loads the Abi-3.0 typelib under pentium2 and checks the abiword binary and
+# Write.activity are installed; no SD image from this flavour until the stack is folded back into v02.
 #
 # Output: output/xo1-<flavour> in the Buildroot tree. Runs on smarty in the memory-capped scope (docs/SMARTY.md)
 # and refuses to start with under 10 GB available. After the build: every fragment line must be in .config,
@@ -34,7 +41,7 @@
 # 12 jobs in a 24 GB scope, and refuses to start under 30 GB available, so it can never meet a running model
 # server. Two dedicated builds fit side by side. Default (shared mode): 4 jobs, 4 GB, 10 GB gate.
 set -eu
-flavour=${1:?usage: tools/build.sh classic|modern|v01|v02|v02term|v02read [BUILDROOT_DIR]}
+flavour=${1:?usage: tools/build.sh classic|modern|v01|v02|v02term|v02read|v02write [BUILDROOT_DIR]}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 BR=$(cd "${2:-$EXT/../buildroot}" && pwd)
 frag=$EXT/board/common/sugar-$flavour.fragment
@@ -79,7 +86,7 @@ XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # Modern: the Python modules and GI libraries jarabe needs must load on a CPU without SSE (QEMU user mode,
 # pentium2). Catches a stdlib module left out by a config option (attempt 12) or a missing typelib (the first
 # real-hardware boot, 2026-12-08) before the tree goes near an XO. v01 runs the same stack, so the same probe.
-if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ]; then
+if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, xml.parsers.expat, dbus, sugar3, jarabe, gi
 # Optional stdlib C modules activities need (attempt 22: Memorize died on zipfile without zlib).
@@ -121,16 +128,29 @@ for ns, v in [("EvinceDocument", "3.0"), ("EvinceView", "3.0")]:
 print("read-stack probe: OK")' || { echo "v02read: read-stack probe FAILED" >&2; exit 6; }
   [ -d "$O/target/usr/share/sugar/activities/Read.activity" ] || { echo "v02read: Read.activity not installed" >&2; exit 6; }
 fi
+# B5 (Instruction 43): the Write stack's own GI libraries -- the Abi-3.0 typelib from BR2_PACKAGE_ABIWORD
+# that write-activity's widgets.py requires (widgets.py: gi.require_version("Abi", "2.9"), falling back to
+# "3.0"). Kept out of the shared probe above because the other flavours have no AbiWord (it would fail
+# there); add it to the shared list only when the stack folds back into v02. Also checks the abiword
+# binary and the installed activity -- the whole point of B5 is that this runs on an XO, not here.
+if [ "$flavour" = v02write ]; then
+  XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
+import importlib, gi
+gi.require_version("Abi", "3.0"); importlib.import_module("gi.repository.Abi")
+print("write-stack probe: OK")' || { echo "v02write: write-stack probe FAILED" >&2; exit 6; }
+  [ -d "$O/target/usr/share/sugar/activities/Write.activity" ] || { echo "v02write: Write.activity not installed" >&2; exit 6; }
+  [ -x "$O/target/usr/bin/abiword" ] || { echo "v02write: abiword binary not installed" >&2; exit 6; }
+fi
 # v02 (A-29 delta 3): the ssl module must really import under pentium2 (no SSE) -- A-28's card
 # check found no TLS client at all in v0.1; this delta adds it, and this probe is where a
 # missing or broken one gets caught before the tree goes near an XO.
-if [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ]; then
+if [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c 'import ssl; print("ssl probe: OK,", ssl.OPENSSL_VERSION)' || { echo "v02 line: ssl probe FAILED" >&2; exit 6; }
 fi
 # v01 (Instruction 41): the image's kernel must be the one 38 measured as 'devmem' -- verify it in
 # the built kernel's config, don't assume. Then build the XO-1-only SD image. v02 keeps the same
 # kernel requirement and builds its own SD image name (beetx-v02pre-xo1.img).
-if [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ]; then
+if [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ]; then
   KCONF=$(ls "$O"/build/linux-*/.config 2>/dev/null | head -1)
   [ -n "$KCONF" ] || { echo "kernel: no built kernel config found under $O/build" >&2; exit 7; }
   for opt in CONFIG_X86_MSR CONFIG_X86_IOPL_IOPERM CONFIG_DEVMEM CONFIG_STRICT_DEVMEM; do
@@ -146,6 +166,8 @@ if [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [
     v02term) echo "v02term: no SD image (rootfs + checks are the milestone; see the fragment header)" ;;
     # B4 milestone = rootfs + checks in output/xo1-v02read; same reasoning as v02term.
     v02read) echo "v02read: no SD image (rootfs + checks are the milestone; see the fragment header)" ;;
+    # B5 milestone = rootfs + checks in output/xo1-v02write; same reasoning as v02read.
+    v02write) echo "v02write: no SD image (rootfs + checks are the milestone; see the fragment header)" ;;
   esac
 fi
 for f in rootfs.tar rootfs.ext2; do [ -f "$O/images/$f" ] && echo "$f: $(sha256sum "$O/images/$f")"; done

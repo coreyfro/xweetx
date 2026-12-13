@@ -1,0 +1,19 @@
+config BR2_PACKAGE_ABIWORD
+	bool "abiword"
+	depends on BR2_USE_MMU
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	depends on BR2_INSTALL_LIBSTDCPP
+	depends on BR2_PACKAGE_LIBGTK3
+	select BR2_PACKAGE_GSF
+	select BR2_PACKAGE_WV
+	help
+	  AbiWord 3.0.8 (the GTK+3 line) word processor. The Write
+	  activity embeds it through the Abi-3.0 GObject-introspection
+	  typelib built here (write-activity widgets.py:
+	  gi.require_version('Abi', ...); DocumentView(Abi.Widget)).
+	  Minimal plugin set (opendocument, rsvg, loadbindings -- see
+	  abiword.mk); spell checking off (no enchant in the tree).
+	  Unconditional configure deps: gsf, wv, libxslt, libjpeg,
+	  librsvg, fribidi (the fragment enables libxslt/libjpeg).
+
+	  https://gitlab.gnome.org/World/AbiWord
