@@ -35,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.2 preview rebuilt (2026-12-13 ~10:00 UTC), now with speech:** sha256 `237c3821…` (SHA256SUMS beside it in
+  `output/sdimage-v02/`), all checks green. Adds espeak-ng 1.52 and Sugar's GStreamer speech plugin (Memorize can
+  talk), crond off, the GConf leftover dropped. +25.4 MiB, mostly espeak-ng's voice data for every language. This
+  is the one to write to a card; it replaces the 04:50 build below.
 - **v0.2 preview built (2026-12-13 ~04:50 UTC)** on smarty: `output/sdimage-v02/beetx-v02pre-xo1.img`, sha256
   `3a832c80…feff9a1` (SHA256SUMS beside it), every build check green. Same 2 GB card layout; +1.5 MiB for the four
   fixes (Sugar's `res_init`, syslog at boot, TLS via Python `ssl` + CA certificates, libXtst pinned). The v0.1
