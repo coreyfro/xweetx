@@ -2,6 +2,51 @@
 
 ## Resume here
 
+**Run — 2026-12-12 23:00 PST (cron 23:00): B2 needed 4 recipe fixes tonight (runs 1-4);
+run 5 RUNNING on smarty and past the first wall (host-espeak-ng building clean). Card lane
+untouched this run; C3 next.**
+- Mailbox: nothing new (check-mailbox 43 -> exit 1). HERMES-NEXT/START unchanged since
+  b8353f4 -- nothing to ack. Repo up to date at start.
+- **smarty address: 192.168.3.142 (`ssh smarty` alias works from the Pi) -- NOT .0.142.**
+  smarty idle at run start (load 0.27, no model serving). Env gotcha: smarty's shell profile
+  ends LD_LIBRARY_PATH with a colon -> buildroot's dependency guard rejects it; workaround
+  for every build command: `LD_LIBRARY_PATH=/opt/rocm/lib:/lib64` (profile untouched --
+  owner's machine).
+- **b2test runs 1-4, each one wall deeper; 4 commits, all pushed + bundle-synced to smarty:**
+  run 1 died in automake ("required file './AUTHORS'/'./NEWS' not found" -- AM_INIT_AUTOMAKE()
+  without foreign => GNU canonical files, git tree ships neither): **47d5dc5** post-patch
+  touch hook (fix verified live: autoreconf rc=0). Run 2 died linking speak-ng ("attempted
+  static link of dynamic object libespeak-ng.so" -- upstream Makefile.am:265 hardcodes
+  -static; shared-only lib): **5e7a399** MAKE_OPTS command-line override
+  src_speak_ng_LDFLAGS=-lm (expansion verified at pkg-autotools.mk:269; speak-ng then
+  linked). Run 3 died running the fresh i386 binary on the x86_64 host ("cannot execute:
+  required file not found" -- /lib/ld-musl-i386.so.1 absent, no qemu/binfmt): the data-table
+  compiler must be native. Run 4 was my own naming bug: this buildroot has NO package/host-*
+  dirs -- host packages live in plain dirs (m4.mk, autoconf.mk: base-name body vars +
+  HOST_* variant prefix); pkgname = dir basename, so package/host-espeak-ng derived
+  "host-host-espeak-ng".
+- **Fix 3, commits dec0f8c + c3fa691:** package/espeak-ng/host-espeak-ng.mk (native 1.52.0
+  companion, same two fixes baked in, HOST_ESPEAK_NG_* prefix) + espeak-ng.mk gains the dep
+  and a POST_PATCH sed redirecting all five --compile-* invocations to
+  $(HOST_DIR)/bin/espeak-ng (dry-run on the real Makefile.am: lines 399/400/443/960/982,
+  zero leftovers; grep assertion inside the hook fails loudly on form change). Precedent:
+  Debian builds espeak-ng-data with a native toolchain. i386/x86_64 both LE => table format
+  identical.
+- **Run 5 running** (tmux b2test, log /tmp/b2-build-run5.log): host-espeak-ng extracted,
+  both hooks visible in log, autoreconf/configuring -- then target espeak-ng (sed redirect
+  fires), then gstreamer1 + gst1-plugins-base + gst-plugins-espeak. "WARNING: no hash file"
+  is expected until the pin step. Left running; after it passes: verify DT_NEEDED
+  libespeak-ng.so.1 on libgstespeak.so + record sha256s -> .hash commit -> FRESH=1 v02
+  rebuild decision per the 22:00 plan.
+- Evidence kept: output/xo1-b2test/build/espeak-ng-1.52.0.broken-run1/.broken-run3 (delete
+  once run 5 passes).
+- **Card lane:** untouched this run (build lane ate the window). C3 (Journal round trip,
+  five activities) is next; the 22:00 run's lock expired ~00:26 PST -- check state + A-23
+  heartbeat before touching. Next run: (1) run 5 result -> hash pin -> v02 rebuild left
+  running; (2) C3; (3) check-mailbox 43; push at every milestone.
+
+## Resume block of the 2026-12-12 22:00 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-12 22:00 PST (cron 22:00): B2 provisioned + targeted test build running
 on smarty; A-30's D2 bench gsetting DONE on .152 (evidence below); C3 next on the card.**
 - Mailbox: nothing new (check-mailbox 43 -> exit 1). HERMES-NEXT/START unchanged since
