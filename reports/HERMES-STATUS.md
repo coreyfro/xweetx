@@ -2,6 +2,32 @@
 
 ## Resume here
 
+**Run — 2026-12-13 ~14:35 PST (cron-1430): C7 Wi-Fi join on robot-ap IN PROGRESS (A-26 order;
+settles D3 per A-31). robot-ap UP: SSID xweetx-test, AP mode, ch6 20 MHz, wlan0 connected on
+the Pi; A-14 revert armed as a tracked background fuse (fires ~14:52 if not refreshed at
+milestones); Pi routes verified eth0 before and after (A-14/A-23). Lock cron-1430 TTL 40
+(A-31), expiry ~15:22, renew at milestones. Card bootid d441da77 pre-reboot. Card checks:
+libXtst PRESENT (B1 confirmed: /usr/lib/libXtst.so.6.1.0), dbus-monitor + shred present;
+card wifi = wlp0s15f5u1 (USB), wired = enp0s15f5u2. **NEW FINDING: `import sugar3.network`
+FAILS on v0.2 — py3.14 removed SimpleHTTPServer (network.py:30, the Read-launch bug) — but
+the join UI path is unaffected: jarabe.desktop.networkviews + jarabe.model.network +
+jarabe.model.neighborhood all import OK. The Read bug stays a separate item for the
+architect (already in the 13:00 report list).** B5 attempt 4 (v02write-r4) boundary glance:
+healthy at ~10 min, compiling host deps, Python 3.14.5 tarball sha verified; do NOT stop.
+Mailbox quiet (check-mailbox 43, exit 1). Docs: no HERMES-NEXT/START changes since the A-36
+ack — nothing new to ack.**
+
+C7 remainder checklist (this run; budget per instruction 43, A-31 lock discipline):
+- [x] robot-ap up + A-14 revert armed (fuse proc proc_c51e79bc4ae0; refresh before expiry)
+- [x] lock taken: cron-1430 TTL 40 (xo-lock show: held, expires in 40 min)
+- [ ] clean reboot; Sugar session up; syslog running; dbus-monitor -> /tmp/sa.log (root 600) BEFORE Connect
+- [ ] UI join: Neighborhood search filter "xweetx-test" -> palette Connect -> Key Dialog -> psk typed via xo-xtest type - (stdin; never argv; source ~/.agent-memory/rbap-psk mode 600, outside git)
+- [ ] record device state numbers through the join + whether the saved profile gained a psk line (yes/no); sa.log metadata ONLY (was GetSecrets called, setting name + flags; reply-vs-error; reply keys + value LENGTHS), then shred -u /tmp/sa.log
+- [ ] cleanup: robot-ap down (down-fuse pattern), lock released as the run's last step, status + report pushed
+- Note: sudo is BLOCKED in cron mode this run — nmcli works passwordless here (polkit), verified; revert fused via tracked background process instead of sudo systemd-run.
+
+## Resume block of the ~14:00 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 ~14:00 PST (cron-1400): B5 attempt 2 root-caused + fixed (libtoolize
 ACLOCAL_AMFLAGS conflict, 602895d); attempt 3 died on boost, fixed header-only (dd29f1d);
 attempt 4 running FRESH+DEDICATED since 14:21 PST (tmux v02write-r4, healthy at the 15:20
