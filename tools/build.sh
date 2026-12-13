@@ -1,5 +1,5 @@
 #!/bin/bash
-# tools/build.sh classic|modern|v01 [BUILDROOT_DIR]
+# tools/build.sh classic|modern|v01|v02 [BUILDROOT_DIR]
 #
 # The only way to build an XO-1 image (2026-12-08): always from configs/xo1_defconfig plus one checked-in
 # fragment (board/common/sugar-<flavour>.fragment), never from a hand-edited .config. A hand-edited .config
@@ -8,6 +8,11 @@
 # v01 (Instruction 41, 2026-12-12) adds the v0.1 SD card image: after the usual checks it verifies the
 # built kernel's config carries MSR/IOPL/DEVMEM (STRICT on, IO_STRICT off) and runs
 # scripts/mk-v01-sdimage.sh for the XO-1-only SD image (output/sdimage-v01/beetx-v01-xo1.img).
+# v02 (A-29 / Instruction 43 B1, 2026-12-13) is the v0.2-pre build: the v01 stack plus the
+# architect-approved deltas (sugar3 0004 res_init, busybox syslog at boot, python ssl +
+# ca-certificates, libXtst pinned). Same checks as v01, plus an ssl import probe under
+# pentium2; SD image via scripts/mk-v02-sdimage.sh (output/sdimage-v02/beetx-v02pre-xo1.img).
+# The v0.1 image and its SHA256SUMS stay untouched.
 #
 # Output: output/xo1-<flavour> in the Buildroot tree. Runs on smarty in the memory-capped scope (docs/SMARTY.md)
 # and refuses to start with under 10 GB available. After the build: every fragment line must be in .config,
@@ -19,7 +24,7 @@
 # 12 jobs in a 24 GB scope, and refuses to start under 30 GB available, so it can never meet a running model
 # server. Two dedicated builds fit side by side. Default (shared mode): 4 jobs, 4 GB, 10 GB gate.
 set -eu
-flavour=${1:?usage: tools/build.sh classic|modern|v01 [BUILDROOT_DIR]}
+flavour=${1:?usage: tools/build.sh classic|modern|v01|v02 [BUILDROOT_DIR]}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 BR=$(cd "${2:-$EXT/../buildroot}" && pwd)
 frag=$EXT/board/common/sugar-$flavour.fragment
@@ -64,7 +69,7 @@ XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # Modern: the Python modules and GI libraries jarabe needs must load on a CPU without SSE (QEMU user mode,
 # pentium2). Catches a stdlib module left out by a config option (attempt 12) or a missing typelib (the first
 # real-hardware boot, 2026-12-08) before the tree goes near an XO. v01 runs the same stack, so the same probe.
-if [ "$flavour" = modern ] || [ "$flavour" = v01 ]; then
+if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v02 ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, xml.parsers.expat, dbus, sugar3, jarabe, gi
 # Optional stdlib C modules activities need (attempt 22: Memorize died on zipfile without zlib).
@@ -94,17 +99,28 @@ missing = [s for s in need if src is None or src.lookup(s, True) is None]
 assert not missing, "GSettings schemas missing: " + " ".join(missing)
 print("import probe: OK")' || { echo "import probe FAILED" >&2; exit 6; }
 fi
+# v02 (A-29 delta 3): the ssl module must really import under pentium2 (no SSE) -- A-28's card
+# check found no TLS client at all in v0.1; this delta adds it, and this probe is where a
+# missing or broken one gets caught before the tree goes near an XO.
+if [ "$flavour" = v02 ]; then
+  XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c 'import ssl; print("ssl probe: OK,", ssl.OPENSSL_VERSION)' || { echo "v02: ssl probe FAILED" >&2; exit 6; }
+fi
 # v01 (Instruction 41): the image's kernel must be the one 38 measured as 'devmem' -- verify it in
-# the built kernel's config, don't assume. Then build the XO-1-only SD image.
-if [ "$flavour" = v01 ]; then
+# the built kernel's config, don't assume. Then build the XO-1-only SD image. v02 keeps the same
+# kernel requirement and builds its own SD image name (beetx-v02pre-xo1.img).
+if [ "$flavour" = v01 ] || [ "$flavour" = v02 ]; then
   KCONF=$(ls "$O"/build/linux-*/.config 2>/dev/null | head -1)
-  [ -n "$KCONF" ] || { echo "v01: no built kernel config found under $O/build" >&2; exit 7; }
+  [ -n "$KCONF" ] || { echo "kernel: no built kernel config found under $O/build" >&2; exit 7; }
   for opt in CONFIG_X86_MSR CONFIG_X86_IOPL_IOPERM CONFIG_DEVMEM CONFIG_STRICT_DEVMEM; do
-    grep -q "^$opt=y$" "$KCONF" || { echo "v01: kernel config missing $opt=y ($KCONF)" >&2; exit 7; }
+    grep -q "^$opt=y$" "$KCONF" || { echo "kernel: config missing $opt=y ($KCONF)" >&2; exit 7; }
   done
-  grep -q '^# CONFIG_IO_STRICT_DEVMEM is not set$' "$KCONF" || { echo "v01: CONFIG_IO_STRICT_DEVMEM must be off ($KCONF)" >&2; exit 7; }
+  grep -q '^# CONFIG_IO_STRICT_DEVMEM is not set$' "$KCONF" || { echo "kernel: CONFIG_IO_STRICT_DEVMEM must be off ($KCONF)" >&2; exit 7; }
   echo "kernel config check ok ($KCONF): MSR, IOPL/IOPERM, DEVMEM, STRICT_DEVMEM on; IO_STRICT off"
-  "$EXT/scripts/mk-v01-sdimage.sh" "$BR" "$O"
+  if [ "$flavour" = v02 ]; then
+    "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O"
+  else
+    "$EXT/scripts/mk-v01-sdimage.sh" "$BR" "$O"
+  fi
 fi
 for f in rootfs.tar rootfs.ext2; do [ -f "$O/images/$f" ] && echo "$f: $(sha256sum "$O/images/$f")"; done
 true
