@@ -11,6 +11,11 @@
 # terminal.TerminalActivity from the bundle root). Runtime dep: the Vte-2.91
 # typelib from BR2_PACKAGE_VTE (the fragment enables both together); the
 # activity tries require_version('Vte','2.91') then '2.90' (terminal.py:33-35).
+# 0001-terminal-guard-the-proc-environ-read-when-saving-tabs.patch: A-37 fix 2
+# (2026-12-13) -- the tab-save /proc/<pid>/environ + cwd reads raise on a
+# non-dumpable VTE child, which killed Terminal's close handler (the v0.2 card
+# sweep: "Terminal opens but won't close"). Guarded; falls back to no saved
+# environment, the same as the killed-terminal branch.
 ################################################################################
 
 SUGAR_ACTIVITY_TERMINAL_VERSION = v47
