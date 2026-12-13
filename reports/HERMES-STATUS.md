@@ -2,35 +2,41 @@
 
 ## Resume here
 
-**Run — 2026-12-12 21:30 PST (cron 21:30): B3 STARTED — Terminal stack provisioned and
-building on smarty (tmux `buildv02term`); VTE's Kconfig walls found and patched (attempt 1
-running). Mailbox rechecked: nothing new since Instruction 43 (acked by the 20:30 run).**
-- **BUILD lane — B3 attempt 1 RUNNING:** `FRESH=1 tools/build.sh v02term` on smarty; tmux
-  `buildv02term`; log `~/Build/Apps/build-logs/v02term-fresh-20261212.log`; output
-  `output/xo1-v02term` (own dir — the verified v0.2-pre image stays untouched; no SD image
-  from this flavour until the stack folds back into v02). Commits: 9aebe93 (recipe
-  sugar-activity-terminal v47 + board/common/sugar-v02term.fragment + build.sh v02term
-  flavour: import+ssl probes, kernel check, no sdimage) + e5d5200 (hash + patch 0003).
-- **B3 finding — the musl fight started at the Kconfig level, not the compiler:**
-  buildroot's vte package carries `depends on !BR2_TOOLCHAIN_USES_MUSL` AND
-  `depends on HAS_LIBEGL||HAS_LIBGL`; our stack is musl + GL_NONE, so `BR2_PACKAGE_VTE=y`
-  was dropped by olddefconfig before any compilation (build.sh's fragment gate caught it).
-  VTE 0.66.2's meson.build has ZERO EGL/GL references (checked at the tag), so
-  `patches/buildroot/0003-package-vte-allow-musl-drop-gl-dependency.patch` drops both deps
-  (verified: applies clean to pristine 2026.02.3; only v02term selects VTE, so v01/v02
-  configs are untouched). Whether 0.66.2 COMPILES on musl/i586 is attempt 1's question.
-  **Next run: read the log** — VTE compile result, then check-elf + import + ssl probes.
-  If VTE fails to compile: attempt 2 = a vte-legacy recipe (0.60/0.62, C-only, autotools,
-  pre-C++20 rewrite) or `[!]` and on to B4, per the item's two-attempt rule.
-- Terminal activity hash computed on smarty and cross-checked (recomputing calculate's
-  git4 archive reproduces its recorded hash exactly). v47 layout verified against the
-  shared installer: exec = `sugar-activity3 terminal.TerminalActivity`, modules at bundle
-  root; needs the Vte-2.91 typelib from VTE's gir (GOBJECT_INTROSPECTION=y in base config).
-- **CARD lane:** card up (ping ok, 6.18.66-olpcmodern, lock free); left as found — no card
-  work this run. First open card item: **C3** (Journal round trip, the other five
-  activities; 2 h; wants a focused session). **DESK lane:** D3 next if the card stays busy.
-- **Next run:** (1) build lane: record the v02term result at a milestone; (2) card: C3 with
-  the lock; (3) recheck the mailbox (tools/check-mailbox.sh 43); push at every milestone.
+**Run — 2026-12-12 21:30 PST (cron 21:30): A-30 ACKED (landed mid-run, b8353f4). B3
+provisioned + build started, then PAUSED per A-30's order ("Build lane: B2, then B3") —
+stopped ~20 min in, host-gcc stage only, VTE never compiled, sources cached in dl/.
+B2's check-first is DONE with a definite answer. D2 closed (draft rejected per A-30).**
+- **A-30 acked.** Decisions absorbed: D2 = keep upstream's default (bench-only gsetting,
+  draft moved to `patches/upstream-drafts/rejected/` + REJECTED.md); B2 approved as (A)
+  with the check first; Q1 no action; Q2 stop starting crond in v02 (one post-build line);
+  Q3/Q5 no action; Q4 gconf check-then-drop; queue: C3-C6 on the v0.1 card meanwhile,
+  build lane B2 then B3.
+- **B2 check-first DONE — what Sugar 0.122 actually calls:** `jarabe/model/speech.py` is a
+  thin wrapper over `sugar3.speech.SpeechManager` (sugar-toolkit-gtk3 0.122,
+  src/sugar3/speech.py:34-37): enabled() runs `Gst.parse_launch('espeak')` — the GStreamer
+  **`espeak` element**, i.e. **gst-plugins-espeak**, NOT espeak-ng directly. Memorize's
+  speak/face.py -> `speech.say_text()/stop()` (our 0001 patch guards the None case).
+  Buildroot tree check: legacy `espeak` 1.48.04 only; **no gst-plugins-espeak package**.
+  **B2 plan (next run, 4 h):** recipe `package/espeak-ng` (autotools, release tarball,
+  hash) + new `package/gst-plugins-espeak` (verify at implementation which espeak API it
+  links — espeak-ng is a source-level drop-in for espeak 1.48; if it hard-needs legacy
+  espeak and ng fights musl twice, fall back to B per A-30); fragment delta into the v02
+  line + rebuild (FRESH=1) -> new v0.2-pre sha256 recorded; fold A-30's Q2 post-build line
+  and Q4's check-then-drop into the same rebuild, each its own commit (A-29 delta style).
+  Audio sink for the pipeline: GST1_PLUGINS_BASE_PLUGIN_ALSA already in v02. ✓
+- **B3 state:** all provisioning committed and valid (1174fe2 recipe+fragment+build.sh
+  v02term flavour; b1175bd hash + patches/buildroot/0003 dropping vte's !MUSL and
+  GL/EGL deps — verified clean-apply on pristine 2026.02.3; v01/v02 configs untouched).
+  Finding stands: buildroot's vte Kconfig walls made `BR2_PACKAGE_VTE=y` unsellectable
+  before compiling (musl + GL_NONE vs the two deps). Restart `FRESH=1 tools/build.sh
+  v02term` AFTER B2's build finishes (one build at a time); log naming as before
+  (`build-logs/v02term-fresh-*.log`). Old tmux session killed; smarty idle again.
+- **CARD lane:** card up (6.18.66-olpcmodern), lock free, left as found. Next: **C3**
+  (Journal round trip, five activities, 2 h). First step of that card session per A-30:
+  `gsettings set org.sugarlabs.network adhoc-autoconnect false` as the session user on
+  .152 (bench-only, reversible, record it), after the rule-8 identity check.
+- **Next run:** (1) build lane: B2 recipes -> v02 rebuild (Q2+Q4 folded in); (2) card:
+  gsetting then C3; (3) mailbox recheck (check-mailbox.sh 43); push at every milestone.
 
 ## Resume block of the 2026-12-12 20:30 PST run (superseded by the block above; kept as record)
 
