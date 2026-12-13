@@ -35,6 +35,13 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Terminal and Read build clean (2026-12-13).** Terminal (VTE 0.66 on musl, three attempts) and Read (Evince
+  plus libhandy, two attempts) each built in their own output directory with every check green; the v0.1 and v0.2
+  images are untouched. They join the image once tested on a card. Next on smarty: Write (AbiWord).
+- **Hardening costs measured (`reports/wp19-hardening-d5-2026-12-13.md`, corrected the same day).** PIE and full
+  RELRO are on: 8-15% code size for PIE; a few KB per binary for RELRO, plus ~25,600 relocations bound at every
+  start of the core stack. The stack protector is **available on musl but off**; FORTIFY needs glibc. The trade-off
+  is the owner's, once the performance pass has the start-up cost in seconds.
 - **v0.2 preview rebuilt (2026-12-13 ~10:00 UTC), now with speech:** sha256 `237c3821…` (SHA256SUMS beside it in
   `output/sdimage-v02/`), all checks green. Adds espeak-ng 1.52 and Sugar's GStreamer speech plugin (Memorize can
   talk), crond off, the GConf leftover dropped. +25.4 MiB, mostly espeak-ng's voice data for every language. This
