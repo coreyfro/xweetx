@@ -39,4 +39,17 @@ define ESPEAK_NG_MKDIR_M4
 endef
 ESPEAK_NG_POST_PATCH_HOOKS += ESPEAK_NG_MKDIR_M4
 
+# b2test failure 2026-12-12 (first run): automake aborted autoreconf with
+# "required file './AUTHORS' not found" and "'./NEWS' not found". Mechanism:
+# configure.ac line 3 is AM_INIT_AUTOMAKE() with no `foreign' -> GNU-conformity
+# canonical files required; the git tree 1.52.0 ships neither (nothing in-tree
+# references them either). Verified fix on smarty 2026-12-12 23:0x UTC: both
+# files existing (empty) beforehand -> autoreconf -ivf rc=0, configure +
+# Makefile.in generated with the same host tools. Post-patch hook: AUTORECONF
+# runs after the patch step, so the files exist in time.
+define ESPEAK_NG_TOUCH_STANDARD_FILES
+	touch $(@D)/AUTHORS $(@D)/NEWS
+endef
+ESPEAK_NG_POST_PATCH_HOOKS += ESPEAK_NG_TOUCH_STANDARD_FILES
+
 $(eval $(autotools-package))
