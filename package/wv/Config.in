@@ -1,0 +1,13 @@
+config BR2_PACKAGE_WV
+	bool "wv (libwv)"
+	depends on BR2_USE_MMU
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	select BR2_PACKAGE_GSF
+	help
+	  libwv: the Word document conversion library AbiWord links
+	  against (wv-1.0 >= 1.2.0, unconditional configure dep).
+	  Upstream 1.2.9 is the last release; abisource.com was
+          unreachable from the bench on 2026-12-13, so the recipe uses the
+          Debian orig tarball of the pristine upstream source.
+
+	  https://www.abisource.com/downloads/wv/

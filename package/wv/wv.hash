@@ -1,0 +1,5 @@
+# Locally computed (Debian orig tarball of upstream wv 1.2.9, Pi,
+# 2026-12-13): sha256 of wv_1.2.9.orig.tar.gz as published in Debian's pool
+# (pristine upstream source; abisource.com was unreachable from the bench).
+# Also placed in $(DL_DIR)/wv/ on smarty so the build uses it directly.
+sha256  4c730d3b325c0785450dd3a043eeb53e1518598c4f41f155558385dd2635c19d  wv_1.2.9.orig.tar.gz
