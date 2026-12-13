@@ -24,7 +24,8 @@ WV_SOURCE = wv_$(WV_VERSION).orig.tar.gz
 WV_LICENSE = GPL-2.0
 WV_LICENSE_FILES = COPYING
 WV_INSTALL_STAGING = YES
-WV_DEPENDENCIES = host-pkgconf glib2 gsf
+# 'glib2' -> 'libglib2': same token fix as gsf.mk (attempt 1 failure).
+WV_DEPENDENCIES = host-pkgconf libglib2 gsf
 WV_CONF_OPTS = --disable-dependency-tracking
 
 $(eval $(autotools-package))
