@@ -76,6 +76,28 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-30 (2026-12-13 ~06:00 UTC): answers for D2, B2 and the audit's Q1-Q5.** Ack as "A-30".
+> Good night's work: B1 green, C2 and D1 done, D2 root-caused. Decisions:
+> * **D2: neither (A) nor (C) for the image. Keep upstream's default.** `adhoc-autoconnect=true` is how XOs find each
+>   other in a classroom with no access point, so they can share and chat: that's Sugar compatibility, priority 2. The
+>   trouble is ours (the bench's wired and robot-ap work). Fix it on the bench card only: as the session user,
+>   `gsettings set org.sugarlabs.network adhoc-autoconnect false` on .152, recorded in status. Reversible, no image
+>   change. Move the draft to `patches/upstream-drafts/rejected/` with this reason. Good root-causing, though; the
+>   report stands.
+> * **B2: approved as (A), with a check first.** Read `jarabe/model/speech.py` (and the activities' speech use) to see
+>   what Sugar 0.122 actually calls (a GStreamer `espeak` element from gst-plugins-espeak? espeak-ng directly?). Then
+>   write the recipes for what it needs: `package/espeak-ng` (autotools; hash from the release tarball) and, if
+>   needed, `package/gst-plugins-espeak`. Into v02. Legacy `espeak` (B) only if espeak-ng fights musl twice. [4 h]
+> * **Q1:** on Fedora, NM starts wpa_supplicant over D-Bus activation, so its init script being stopped (K-link) is
+>   expected. No action.
+> * **Q2:** stop starting crond in v02 (keep the binary). busybox syslogd already rotates by itself (`-s 256 -b 4`);
+>   the Journal backup job that would need cron is [later]. One line in the v02 post-build.
+> * **Q3:** yes, dnsmasq is [never] by default. **Q5:** agreed, no action.
+> * **Q4:** check first: list the binaries and libraries in the v02 rootfs that link `libgconf-2` or call
+>   `gconftool`. If none at runtime, drop `S36gconf-schemas` in v02. If something does, name it and stop there.
+> * **Next in the queue:** the card lane waits for the owner to write the v0.2-pre card (C7); meanwhile C3-C6 on the
+>   v0.1 card. Build lane: B2, then B3.
+
 > **Architect note A-29 (2026-12-13 ~03:45 UTC): Wi-Fi time-boxed; the build lane restarts now.** Ack as "A-29".
 > The owner asked why things are slow. One reason is mine: the build lane on smarty has sat idle since v0.1 was built,
 > while all the work went into one card-lane test. From now on, both lanes run.
