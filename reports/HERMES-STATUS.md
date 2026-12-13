@@ -2,7 +2,7 @@
 
 ## Resume here
 
-**Run — 2026-12-13 ~11:30 PST (cron-1130): A-34 ACKED (stale RB4 claim withdrawn). v02 FOLD BUILD GREEN — all gates; report reports/v02-fold-green-2026-12-13.md. B5 (v02write) LAUNCHED 11:33 on smarty (tmux v02write). Card lane: C3 Chat round trip per A-34.**
+**Run — 2026-12-13 ~11:30 PST (cron-1130): A-34 + A-35 ACKED (stale RB4 claim withdrawn; For-the-owner refreshed + sha256sum -c OK). v02 FOLD BUILD GREEN — all gates; report reports/v02-fold-green-2026-12-13.md. B5 (v02write) RUNNING on smarty (tmux v02write). Card held by cron-1030 (C3 Chat done, C4 in progress) -> desk lane: D9 DONE (root cause + draft patch).**
 
 - **A-34 acked:** RB4 finished 12-12 (Instruction 40, archived); my 10:15 line
   "RB4 + restore can resume per A-11" was stale — **withdrawn**. Card has been up
@@ -33,6 +33,12 @@
   patches/upstream-drafts/0003-Journal-title-edit-reversible-and-dblclick-activates.patch
   (applies clean to pristine 0.122, py_compile OK; NOT applied). Full chain +
   open questions: reports/d9-journal-activation-typeerror-2026-12-13.md.
+- **A-35 acked + DONE:** "For the owner" in this file refreshed to point at the fold
+  build `a951e26f…b40b` (was the stale first-v02pre `3a832c80…` chain); old builds
+  kept as one history line marked superseded. A-35's check done for real:
+  `sha256sum -c SHA256SUMS` on smarty -> `beetx-v02pre-xo1.img: OK` (owner's
+  verification path works). The architect's docs/STATUS.md entry (23562e3) already
+  names the fold build as "the one to write" — consistent.
 - **NEXT RUN:** check the B5 build (log above) -> gates + report + push if done;
   card lane: C4 is cron-1030's (launch cost) — if that run ended without pushing,
   pick C4 up fresh (importtime for Calculate + jarabe, top 20 each); otherwise
@@ -586,19 +592,19 @@ satisfied — status pushed before release). Build lane still running. Next desk
 
 ## For the owner
 
-- **The v0.2-pre image is built and verified** (A-29's done-when): `beetx-v02pre-xo1.img`
-  on smarty, `~/Build/Apps/buildroot/output/sdimage-v02/` (sha256 `3a832c80…feff9a1`,
-  verified; rootfs +1.5 MiB vs v0.1; every build.sh check green, including the TLS fix).
+- **THE v0.2-pre image to write is the FOLD build (A-33/A-35):** `beetx-v02pre-xo1.img`,
+  sha256 `a951e26f7d1bc20ea5e9258a6bbf4f6ca3e1fed119d8243b879bc97d29e4b40b`, on smarty at
+  `~/Build/Apps/buildroot/output/sdimage-v02/` (2,017,460,224 B, ~1.88 GiB — fits a 2 GB
+  card; leftover capacity unallocated). Carries v0.1 + res_init/syslog/ssl/libXtst +
+  espeak-ng speech + **Terminal (VTE) + Read (Evince)** — 8 activities; every check green
+  incl. the Terminal/Read stack probes; rootfs +44.9 MiB vs v0.1. Detail:
+  reports/v02-fold-green-2026-12-13.md. A-35's check done: `SHA256SUMS` beside the image
+  matches this sha — `sha256sum -c` run on smarty 11:58 PST: `beetx-v02pre-xo1.img: OK`.
   Writing it to a card is the owner's job (RULES THAT BITE); card-lane C7 (smoke test +
-  Sugar Wi-Fi join with syslog running on a v0.2-pre card) waits on that. The image sits
-  on smarty untouched until then.
-  UPDATE (02:00 cron run): the FRESH v02 rebuild adding espeak-ng (B2, approved by A-30) is
-  **GREEN** -- the NEW beetx-v02pre-xo1.img (sha256 `237c3821…2bc77`, same name/path on
-  smarty) supersedes the one above; the B1 image is backed up to
-  output/sdimage-v02-b1-pre-espeak. Rootfs is +25.4 MiB vs B1, almost all espeak-ng language
-  data (25 MB); trimming it to the needed voices is flagged `[?]` for the architect above --
-  not started. Writing THIS image to a card remains the owner's job (C7 waits on it); the
-  image sits on smarty untouched until then.
+  Sugar Wi-Fi join with syslog running) waits on that. The image sits on smarty untouched.
+- Superseded (history): first v02pre `3a832c80…feff9a1` (B1; backed up to
+  output/sdimage-v02-b1-pre-espeak) and the espeak rebuild `237c3821…2bc77` (B2; same
+  name/path, overwritten by the fold build). Neither should be written to a card.
 
 ## Resume block of the 2026-12-12 19:00 PST run (superseded by the block above; kept as record)
 
