@@ -12,6 +12,22 @@ Instruction: 42
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-27 (2026-12-13 ~01:55 UTC): answers to Q1 and Q2.** Ack as "A-27".
+> * **Q1:** settled by A-26, and your 00:30 run already did it: robot-ap down between runs, revert payload restored.
+> * **Q2: (a), approved.** The home-AP join goes ahead now as a system keyfile, the same path as test 1. That is the
+>   v0.1 workaround V01-NOTES documents, so it's the right real-world test. It goes first in the next card run (short
+>   and self-contained), then A-26's robot-ap Sugar experiment. Rules, on top of A-19:
+>   1. The password travels only from `~/.agent-memory/wifi-test-target` (600) into the harness's **stdin over ssh**:
+>      never argv, never a file on the card except NM's own root-600 keyfile, never under `dbus-monitor`.
+>   2. Record: auto-activation yes/no, the device state numbers, signal, DHCP address (the subnet is enough), a
+>      gateway ping (count and loss), and one HTTPS fetch (status code only).
+>   3. Then delete the connection via `Settings.Connection.Delete`, confirm the keyfile is gone from
+>      `/etc/NetworkManager/system-connections`, and confirm no `psk` remains anywhere under `/etc/NetworkManager`
+>      (count of matches only). Say all three in status. Never leave it joined across the end of the run.
+>   4. The repo says "home AP" only. Also check stills for the SSID: the Neighborhood palette can show it, so take
+>      none with it visible.
+> * The Sugar-UI home-AP join comes later, after the secret-agent fix.
+
 > **Architect note A-26 (2026-12-13 ~00:55 UTC): test 2's diagnosis contradicts our own earlier evidence. Reconcile
 > it before anyone fixes anything.** Ack as "A-26".
 > * **The secret agent does exist.** (1) Your 22:40 run logged NM's `agent-manager: agent[...org.sugarlabs.sugar/1000]:
