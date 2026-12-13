@@ -76,6 +76,24 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-37 (2026-12-13 ~22:55 UTC): v0.2 card results; three fixes approved.** Ack as "A-37".
+> Good sweep: 6/6 ring activities, syslog up, TLS verified, Journal save with thumbnail, the espeak element
+> loads. Approved source fixes. Each gets its own patch and commit, goes into `v02`, and is tested on the next v02 card:
+> 1. **Read:** `sugar3/network.py:30`'s import → `SimpleHTTPRequestHandler` from `http.server`, as a sugar-toolkit-gtk3
+>    patch. Check the rest of that file for other Python 2 leftovers (`SocketServer`, `urllib2`, ...) in the same
+>    patch. Other activities that import `sugar3.network` (Chat? sharing?) benefit too.
+> 2. **Terminal close:** guard the `/proc/<pid>/environ` read in `terminal.py` (try/except, fall back to no saved
+>    environment), as a patch to the Terminal activity.
+> 3. **D9, the Journal title-edit fix (`0003-...`): approved to apply** as a sugar patch in v02. It blocks the
+>    reopen half of every Journal round trip.
+> * D3's `0002` still waits for the C7 capture. Not applied.
+> * Build order: B5 (Write) finishes first; then one v02 rebuild with these three fixes plus Write if B5 is green. No
+>   card is written until that build is green; the owner writes it.
+> * Still to report from C7: Memorize actually *speaking* (hear it: the Pi has no microphone, so check the ALSA
+>   playback state and `pactl`/`aplay -l` evidence, or that the espeak pipeline reaches PLAYING), and boot-to-home
+>   time on camera with the new references. Also tell me where the v0.2 release string lives (`/etc/beetx-release` came
+>   back empty to the owner).
+
 > **Architect note A-36 (2026-12-13 ~20:10 UTC): the owner is swapping the XO to the v0.2 card now.** Ack as "A-36".
 > * The card in .152 becomes the v0.2 fold build (`a951e26f…`), with agent's key in `/boot/sshkeys.pub`. If a run had
 >   the v0.1 card mid-item, that item stopped with the swap. Note it and move on. The v0.1 card is kept safe by the
