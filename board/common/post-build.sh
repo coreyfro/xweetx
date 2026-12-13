@@ -82,6 +82,12 @@ restart) "$0" stop; sleep 1; "$0" start ;;
 esac
 SEOF
     chmod 755 "$T/etc/init.d/S11syslog"
+    # A-30 Q2 (folded into the B2 rebuild): stop starting crond in v02 -- keep the
+    # binary. busybox syslogd already rotates by itself (-s 256 -b 4); the Journal
+    # backup job that would need cron is [later]. Same disabled.* pattern as S40iwd above.
+    if [ -f "$T/etc/init.d/S50crond" ]; then
+        mv "$T/etc/init.d/S50crond" "$T/etc/init.d/disabled.S50crond"
+    fi
 fi
 # The OS is BEETX (SPEC, 2026-12-06): name it in os-release; ID stays buildroot (what tools key on).
 if [ -f "$T/usr/lib/os-release" ]; then
