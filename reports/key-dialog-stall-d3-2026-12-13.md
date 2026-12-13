@@ -43,13 +43,22 @@ the v0.1 image build dir).
 5. Cancel → `keydialog.CanceledKeyRequestError` (error name
    `org.freedesktop.NetworkManager.Settings.CanceledError`).
 
-**The load-bearing NM fact (verified in 1.52.1):** there is **no timeout anywhere
-in the secrets-request path** — `grep -c timeout` is 0 in
-`src/core/settings/nm-settings-connection.c` and `src/core/settings/nm-agent-manager.c`
-(the whole GetSecrets machinery: `get_secrets_done_cb` at nm-settings-connection.c:919
-handles a reply, an error, or local secrets — but only if one arrives). NM waits for
-the agent **forever**. An unanswered request = device pinned at NEED_AUTH with zero
-log trace. That is exactly the observed signature.
+**The load-bearing NM fact (verified in 1.52.1; CORRECTED 2026-12-13 per A-31 —
+see the Correction section at the end):** NM 1.52.1 caps each agent `GetSecrets`
+call at **120 000 ms** with a cancellable
+(`src/core/settings/nm-secret-agent.c:419-436`, `nm_secret_agent_get_secrets()`).
+On timeout or error the callback fires with the error, the wifi device logs
+`no secrets: <err>` and aborts that activation (`wifi_secrets_cb`,
+`nm-device-wifi.c:~2109`). The original analysis grepped
+`nm-settings-connection.c` and `nm-agent-manager.c` (0 hits each) and concluded
+"no timeout anywhere / NM waits forever" — wrong: those are the server-side and
+registry files; the outbound call is in `nm-secret-agent.c`. Consequences: an
+unanswered request pins the device at NEED_AUTH for **at most ~2 minutes per
+attempt**, each failure leaves a `no secrets` log line (visible once a syslog
+exists — v0.2 has one, v0.1 does not), and a *persistent* stall comes from
+autoconnect retry cycles, not from an unbounded wait. The D-a/D-b defect family
+(Sugar never replies) is unaffected and still the most likely cause; the draft
+patch still converts a 120 s hang-then-abort into an immediate explicit failure.
 
 ## Defects found in jarabe (all verified in the 0.122 source)
 
@@ -89,8 +98,10 @@ log trace. That is exactly the observed signature.
 family.** It is the only defect class that produces "dialog worked once, then
 permanent NEED_AUTH with zero logs", and it has three concrete code paths behind
 it versus one unverifiable NM-side behavior (e2). The stall is a timing-sensitive
-failure of jarabe's AP-matching heuristic, made permanent by NM's lack of a
-timeout. Confidence: medium-high on the family; the exact triggering path (miss vs
+failure of jarabe's AP-matching heuristic, made persistent by autoconnect retry
+cycles — each `GetSecrets` attempt is capped at 120 s (see Correction; the
+original "made permanent by NM's lack of a timeout" was wrong). Confidence:
+medium-high on the family; the exact triggering path (miss vs
 raise vs a NM re-request after a discarded reply) is indistinguishable after the
 fact without the dbus-monitor capture. Sequence ambiguity noted honestly: since a
 dialog *did* appear, at least one request matched; for the device to sit at 60
@@ -121,5 +132,40 @@ approval; D8 will collect it). Against the 0.122 source tree, `meshbox.py` only:
 * On a v0.2 card: apply the patch, repeat the afternoon's UI path with A-26's
   dbus-monitor capture to confirm the fix and to settle e1/e2.
 * `docs/V01-NOTES.md` stub ("under investigation") can now read: root cause
-  identified (orphaned secrets response; no NM timeout), fix drafted, verification
-  queued for v0.2.
+  identified (orphaned secrets response; each NM GetSecrets attempt capped at
+  120 s — see Correction), fix drafted, verification queued for v0.2.
+
+## Correction (2026-12-13 ~05:25 PST, A-31 follow-up)
+
+A-31(1) asked for the timeout check before "NM waits forever" stands. Done, in
+the build tree's own NM 1.52.1 source (`output/xo1-v02/build/network-manager-1.52.1/`):
+
+* **The outbound call:** `nm_secret_agent_get_secrets()` at
+  `src/core/settings/nm-secret-agent.c:419-436` issues
+  `g_dbus_connection_call(..., "GetSecrets", ..., G_DBUS_CALL_FLAGS_NO_AUTO_START,
+  **120000**, call_id->cancellable, _dbus_call_cb, call_id)` — a **120-second
+  timeout**, plus a cancellable. This is the only place NM calls an agent's
+  GetSecrets; the `"GetSecrets"` hits in `nm-settings-connection.c` are the
+  server-side method registration on the connection object, and
+  `nm-agent-manager.c` is the agent registry. The original grep covered those
+  two files and missed this one — A-31's point exactly.
+* **The failure path:** on timeout/error `_dbus_call_cb` (nm-secret-agent.c:362)
+  invokes the callback with the error; `wifi_secrets_cb` (nm-device-wifi.c:~2081)
+  logs `no secrets: <err>` (LOGW, wifi domain) and the code comment at ~2109 says
+  it aborts the activation when the secret request returns. So an unanswered
+  request costs ~2 minutes and one log line, not eternity and silence.
+* **What survives:** D-a/D-b (jarabe's silent orphan / timing race) are unchanged
+  — Sugar still never replies, NM still burns 120 s per attempt and aborts. The
+  draft patch is still the right fix (explicit error reply instead of silence);
+  it now converts a 120 s hang-then-abort into an immediate failure rather than
+  preventing an unbounded wait. What changes is the *permanence* mechanism: a
+  device sitting at 60 indefinitely means autoconnect keeps re-attempting (each
+  cycle: GetSecrets → 120 s → "no secrets" → abort → later retry), which also
+  predicts repeated dialogs or repeated silent gaps in sa.log.
+* **Log visibility caveat:** v0.1 ships no syslog daemon, so even the `no secrets`
+  line had nowhere to go — "zero log trace" was accidentally true on v0.1. v0.2
+  (B1, syslog added) will show it. That makes C7's capture decisive: look for
+  GetSecrets calls followed ~120 s later by `no secrets` aborts (orphan family),
+  versus a timely reply NM then discards (e2).
+* Per A-31(2) the cause stays a **hypothesis** until C7 runs on a v0.2 card;
+  the draft patch stays unapplied.
