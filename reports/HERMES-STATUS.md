@@ -20,9 +20,27 @@ now on smarty.**
   lines survived olddefconfig), host tools compiling as of ~20:01 PST. Expected image
   `output/sdimage-v02/beetx-v02pre-xo1.img` + SHA256SUMS; v0.1 image untouched. Next run
   records the build result (ssl probe, kernel check, size delta vs v01).
-- **CARD LANE this run (lock cron-1900):** shred /root/sa.log (A-28 pending item), then
-  robot-ap NAT join -> plain-HTTP fetch evidence -> connection deleted, Wi-Fi closed per
-  A-29 (item 3 closes). Audit (item 4) queues next; XOSUGAR drive check rides along.
+- **CARD LANE MILESTONE (~20:10 PST): shred + HTTP-fetch evidence DONE; A-29 item 3 CLOSED;
+  lock released; nothing left on the card.**
+  - **sa.log shredded** (A-28 pending item): `/root/sa.log` (537,920 B) → `shred -u`,
+    verified gone; `/tmp/sa.log` never existed (confirmed). Forensics item 1 fully closed.
+  - **robot-ap NAT join + plain-HTTP fetch** (evidence + audit row above): keyfile join
+    (id xweetx-rbap-probe, psk stdin-only, never argv/log), DHCP 10.42.0.209/24 on wifi;
+    external fetch "success" RC=0 (via wired — attributed correctly); robot-ap-path fetch
+    **200** from the Pi server log (source 10.42.0.209, wifi-only subnet). A-29 item 3's
+    "close after the HTTP evidence" condition met.
+  - **Teardown, all verified:** connection `Delete()` + ListConnections back to the 6
+    baseline + wifi device 30(DISCONNECTED); robot-ap down + success marker set (fuse
+    no-ops); wlan0 zero active connections; eth0 route unchanged; GitHub-over-eth0 ls-remote
+    OK (f891e66); card /tmp artifacts (dispose + probe scripts) removed — **nothing left on
+    the card**. Lock cron-1900 released.
+  - **XOSUGAR drive still plugged** (sda, 30,269,440 KB — same Kingston as before): audit
+    (A-29 item 4) prerequisite confirmed; the structural audit itself queues next.
+  - Tooling notes: `~/.agent-memory/xweetx-tools/rbap-probe.py` (join/delete/status over
+    NM D-Bus, psk stdin-only) + `rbap-up-fuse.sh` (marker-gated A-14 fuse for bring-UPs);
+    NM 1.52 `AddAndActivateConnection` returns 2 values here, not 3 (nm-b1.py's unpack was
+    wrong — fixed in the new tool). Observed an unrelated loopback-only listener on
+    127.0.0.1:8080 during the probe (not mine; untouched).
 - Mailbox: pulled to `e30a699` (A-28 `6e91d22` + A-29 `e30a699` landed mid-run; A-27
   `1580b9e` was already in). Heartbeat stale (12:40 PST) → this run holds the card per
   A-23.1; card-side lock `cron-1900` (expires ~20:30; extend if still working).
@@ -102,7 +120,18 @@ along in the v0.2-pre build lane as a separate item.
 - **HTTPS client: ABSENT on v0.1** (python has no `_ssl`; no curl/openssl; busybox wget is
   http/ftp-only) — **[needed for v0.1]** (Sugar's Browse and updates need it). Evidence:
   17:30 run, absorbed record above.
-- **Plain-HTTP fetch:** <fill after the robot-ap NAT fetch: URL, status code, date>.
+- **Plain-HTTP fetch:** WORKS on v0.1 — two fetches, 2026-12-13 ~04:07-04:08 UTC, card
+  joined robot-ap via NM keyfile (psk stdin-only): (1) external
+  `http://detectportal.firefox.com/success.txt` → body "success", RC=0 — NOTE: routed via
+  the WIRED default (metric 100 beats robot-ap's 600; `ip route get` quoted in run log), so
+  this proves the card's plain-HTTP client reaches the internet, not the wifi path;
+  (2) robot-ap path (definitive for wifi): `http://10.42.0.1:8080/probe.txt` → Pi server
+  log `10.42.0.209 - - [12/Dec/2026 20:08:18] "GET /probe.txt HTTP/1.1" 200 -`, card
+  received the full body, RC=0 — 10.42.0.0/24 exists only on the wifi iface, so this
+  crossed robot-ap; plus the step-2 precedent (3× 50 MB wgets over wifi at ~0.8 MB/s).
+  Status code: **200** (server-side log). Combined with the HTTPS row above: v0.1 can do
+  plain HTTP (local + internet), cannot do TLS at all → v0.2 delta 3 (ssl + ca-certs) is
+  the fix, building now.
 
 ## Prior resume content (runs through 2026-12-12 16:30 PST — superseded by the blocks above; kept as record)
 
