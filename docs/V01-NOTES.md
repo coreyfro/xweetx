@@ -100,8 +100,12 @@ off video frames of the boot (the bench camera was locked for the session):
 - **Wi-Fi:** shown at the system level on v0.1: a boot-time WPA2 keyfile join held
   291/300 pings (`ping -c 300 -i 0.2`) to the test hotspot's gateway, 2026-12-12.
   Joining through Sugar's Neighborhood view is mid-testing: the key dialog appears and
-  takes the passphrase, but activation stalls afterwards — under investigation, fix
-  targeted for v0.2. v0.1 workaround: create the connection as a root-owned keyfile
+  takes the passphrase, but activation stalls afterwards. Root cause identified
+  (2026-12-13, `reports/key-dialog-stall-d3-2026-12-13.md`): Sugar's secret agent can
+  leave NetworkManager's key request unanswered, and NetworkManager waits forever —
+  the device sits at NEED_AUTH with no error. Fix drafted (guarantee every request
+  ends in a dialog or an explicit error), verification targeted for v0.2.
+  v0.1 workaround: create the connection as a root-owned keyfile
   (with its `psk`) under `/etc/NetworkManager/system-connections`; NetworkManager then
   joins it automatically at boot.
 
