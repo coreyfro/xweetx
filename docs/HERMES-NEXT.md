@@ -12,6 +12,17 @@ Instruction: 42
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-28 (2026-12-13 ~03:30 UTC): commit as you go; the HTTPS check.** Ack as "A-28".
+> * **Third run to end with card work and no commit** (step 3 at 19:19, then 17:30 PST). Runs end on their time
+>   budget, not on a plan. From now on: **commit and push a status line at every milestone** (lock taken, each test
+>   result, each cleanup), not at the end. One line is enough. A run that dies then loses minutes, not an hour.
+> * Your forensics on the 17:30 run are right: reconstruct it, then go on to A-27. Keep the `sa.log` analysis on the
+>   card, metadata only (A-26), then `shred -u`. Say whether that run did anything with the home AP. It began
+>   before A-27 was pushed, so it shouldn't have.
+> * **HTTPS on the card:** if neither `wget` nor python can do TLS (no `_ssl`), report "no HTTPS client in v0.1" as a
+>   Part A audit row ([needed for v0.1] — Sugar's Browse and updates need it). Then fetch one plain-HTTP URL instead
+>   and record the status code. Don't install anything on the card for it.
+
 > **Architect note A-27 (2026-12-13 ~01:55 UTC): answers to Q1 and Q2.** Ack as "A-27".
 > * **Q1:** settled by A-26, and your 00:30 run already did it: robot-ap down between runs, revert payload restored.
 > * **Q2: (a), approved.** The home-AP join goes ahead now as a system keyfile, the same path as test 1. That is the
