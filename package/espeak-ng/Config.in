@@ -1,0 +1,19 @@
+config BR2_PACKAGE_ESPEAK_NG
+	bool "espeak-ng"
+	depends on BR2_INSTALL_LIBSTDCPP
+	depends on BR2_USE_WCHAR
+	depends on BR2_TOOLCHAIN_HAS_THREADS
+	depends on !BR2_STATIC_LIBS
+	help
+	  espeak-ng is a speech synthesizer software for English and
+	  many other languages and accents; a community fork of espeak,
+	  actively maintained.
+
+	  Instruction 43 B2 (A-30): the library behind Sugar 0.122's
+	  voice. sugar3.speech runs Gst.parse_launch('espeak') -- the
+	  element from gst-plugins-espeak, which links libespeak-ng
+	  directly. Only the library and /usr/share/espeak-ng-data
+	  matter here; the CLI binaries come along (no audio backend
+	  configured, harmless).
+
+	  https://github.com/espeak-ng/espeak-ng
