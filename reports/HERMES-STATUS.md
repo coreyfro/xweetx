@@ -3,7 +3,7 @@
 ## Resume here
 
 **Run — 2026-12-13 03:30 PST (cron): B3 ATTEMPT 2 RUNNING (0004 musl W_EXITCODE shim);
-card HELD by cron-0200 -- untouched; DESK lane per recipe: D3 (Key Dialog stall).**
+card HELD by cron-0200 -- untouched; DESK lane per recipe: D3 DONE (cause + draft patch).**
 - Mailbox: check-mailbox 43 -> nothing newer (exit 1). HERMES-NEXT/START unchanged since
   b8353f4 (A-30, acked by the 21:30 run) -- nothing new to ack. Pull brought cedeb50
   (architect STATUS.md: v0.2 preview rebuilt with speech, sha 237c3821 -- matches B2 GREEN
@@ -28,8 +28,24 @@ card HELD by cron-0200 -- untouched; DESK lane per recipe: D3 (Key Dialog stall)
   (c3-tb-launch.log). One-worker rule + A-21 reserves --force for the owner -> card
   UNTOUCHED this run; no lock taken. Whoever holds it: vte build attempt 2 is running --
   do not start a competing build or re-diagnose W_EXITCODE (0004 covers it).
-- **Desk lane (recipe: card busy -> desk): D3 STARTED** -- Sugar's Key Dialog stall: most
-  likely cause + draft patch from the C1 sa.log readout and jarabe's source. [result below]
+- **Desk lane (recipe: card busy -> desk): D3 DONE** -- Sugar's Key Dialog stall. No
+  sa.log capture exists (A-26's dbus-monitor was never run on a Sugar-UI join; A-29
+  froze that), so the analysis is source-based: sugar3 0.122 + NM 1.52.1 read on
+  smarty. Load-bearing fact verified in the NM tree: NO timeout anywhere in the
+  GetSecrets machinery (0 hits in nm-settings-connection.c / nm-agent-manager.c) --
+  NM waits for the agent forever. Verdict: orphaned/unanswered GetSecrets response
+  (jarabe's meshbox scan can match nothing -> silent return; or raise mid-scan;
+  timing race: AddAndActivateConnection's ActiveConnection not yet visible when NM
+  asks) = device pinned at 60 (NEED_AUTH), zero logs -- exactly the afternoon
+  signature. Draft patch 0002-KeyDialog-never-orphan-a-secrets-request.patch
+  (meshbox.py only: bounded rescan 6x400ms, then explicit error reply; mid-scan
+  raise removed; py_compile OK, patch --dry-run clean on the 0.122 tree). NOT
+  applied anywhere, NOT pushed upstream -- architect approval first (D8). Full
+  evidence: reports/key-dialog-stall-d3-2026-12-13.md; V01-NOTES stub updated.
+  Two [?] left open (cancel-error-name semantics on NM 1.52; possible psk-reply
+  discard) -- both need the A-26 capture on a v0.2 card.
+- B3 glance at this item boundary (~04:35 PST): v02term-r2 ALIVE, compiling libxml2,
+  log advancing. Left running; next boundary decides.
 - Observation (no action): smarty Apps-lane mirror sits on e5d5200, a stale duplicate of
   b1175bd (same content, different hash); the Personal mirror is the build's BR2_EXTERNAL
   and is current at 4c360c9.
