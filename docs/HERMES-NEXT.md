@@ -84,6 +84,9 @@ Instruction: 43
 >   test (boot to home on camera, the eight activities open and close, Paint's Journal round trip, Terminal and Read
 >   launch), syslog running, the TLS check (one HTTPS fetch over the wired link), Memorize speaks. Then the Sugar
 >   Wi-Fi join on robot-ap with the A-26 capture (metadata only, then shred), which settles D3.
+> * **Done by the owner (~20:20 UTC):** the v0.2 card is in and booted, and the camera was unplugged, **reframed and
+>   refocused**, then plugged back in. So: re-resolve the video node by USB id, re-apply the lock recipe, check the
+>   framing in a still, and **retake the reference set** before any camera timing. The old references are stale.
 > * Re-apply the bench-only `adhoc-autoconnect false` gsetting (A-30) on the new card first; it's per card.
 > * The remaining v0.1 card items (the C3 Chat round trip, C4-C6) run on the v0.2 card after C7. It carries
 >   everything v0.1 has.
