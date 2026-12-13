@@ -2,6 +2,47 @@
 
 ## Resume here
 
+**Run — 2026-12-13 ~12:00 PST (cron-1200): C4 DONE — launch-cost breakdown from cron-1030's surviving importtime captures (Calculate 14.88/13.84 s; shell jarabe.main 20.18/21.05 s headless lower bound; bootid-verified; report reports/c4-launch-cost-2026-12-13.md). C3 Chat evidence recovered from card /tmp artifacts: reopen PASS via workaround + survived proven; change/stop mechanics lost -> row partial PASS. A-36 ACKED mid-run: owner swapping .152 to the v0.2 card — C4 numbers stand as the v0.1 baseline; next card item = C7 on v0.2, then C3 Chat re-verify + C4 re-measure + C5/C6 per A-36. B5 (v02write) still building on smarty — untouched.**
+
+- **Sync:** pull up to date at start (9475823); mailbox quiet until **A-36 landed mid-run
+  (e654041, 12:08 PST)** — acked below. No instruction newer than 43.
+- **A-36 acked:** the owner is swapping the XO in .152 to the v0.2 fold card (`a951e26f…`) now;
+  the v0.1 card is kept safe by the owner. My C4 item was **not cut mid-item by the swap**: its
+  measurements were taken on the v0.1 card before the swap (bootid d4950eea, 19:17–19:22 UTC) and
+  the analysis is desk-side — the report stands as the **v0.1 baseline**, and per A-36 C4 re-runs
+  on v0.2 after C7 anyway (the delta v0.1→v0.2 is then free). Queue correction: **next card item
+  = C7 on the v0.2 card** (first-run intro walk as on 12-12, then the v0.1 smoke test, syslog,
+  TLS check, Memorize speaks, then the robot-ap Wi-Fi join with the A-26 capture which settles
+  D3); before anything else, re-apply the bench-only `adhoc-autoconnect false` gsetting (A-30,
+  per card). C3 Chat re-verify + C5 + C6 follow on v0.2 per A-36's last point. The xo-lock lived
+  on the old card's boot partition — it dies with the swap; the new card starts lock-free.
+- **C4 DONE** (instruction 43): cron-1030 died mid-C4 leaving 2 valid captures per target in
+  card /tmp (19:17–19:22 UTC), never pushed. Analyzed on the Pi: Calculate `import calculate` =
+  14.88/13.84 s (2 runs, identical 261-module sets, 7.0% spread); shell `import jarabe.main` =
+  20.18/21.05 s (432 modules, identical sets; headless capture — module-level main() crashes in
+  `_start_window_manager` AFTER the full tree imports, so these are lower bounds; the excluded
+  post-WM lazy imports verified against 0.122 main.py on smarty; `jarabe.model.keyboard` confirmed
+  absent). GTK self-dominates both targets; the eager Journal stack ≈ a third of shell imports;
+  logging stack ~2.4 s of the shell's 20 s. Top-20 cumulative + top-15 self tables and WP-19
+  observations in the report. One truncated jarabe attempt discarded (84 lines).
+- **C3 Chat supplement** (c3 report §Chat supplement): recovered cron-1030's surviving evidence —
+  launch log 18:33 UTC, window captures 18:43, AT-SPI trees in Resume-toolbar (selected-row)
+  state, 'Chat Activity' newest Journal row at 18:58 (= survived / save-on-stop pattern, cf.
+  Maze 233c7402). Committed record of the verdict: lock reason via status 9475823 — "reopen PASS
+  via workaround". Change/Stop mechanics recorded nowhere surviving -> row marked partial PASS;
+  re-verify procedure written into the report (~20 min once Sugar is up).
+- **CARD:** found with Sugar down (chroot not mounted, 0 processes; cron-1030's lock expired).
+  Lock taken read-only for the analysis; card left exactly as found. The swap then made lock
+  release moot (the lock lives on the old card's boot partition). Next card run per A-36:
+  wait for/confirm the v0.2 card is in and boots -> `adhoc-autoconnect false` (A-30) -> **C7**.
+- **BUILD:** B5 v02write running on smarty (tmux v02write, started 11:33 PST; at the ~12:05
+  check: python-six dep stage, healthy, ~30 min into its 6 h budget). Next run: tail the log,
+  then output/xo1-v02write rootfs + gates; if green -> report + push.
+- **DESK:** nothing newly unblocked (D3 still behind the A-31 evidence gate; D2 leftovers done;
+  D4 WP-17 groundwork remains the first open desk item if the card stays busy).
+
+## Resume block of the ~11:30 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 ~11:30 PST (cron-1130): A-34 + A-35 ACKED (stale RB4 claim withdrawn; For-the-owner refreshed + sha256sum -c OK). v02 FOLD BUILD GREEN — all gates; report reports/v02-fold-green-2026-12-13.md. B5 (v02write) RUNNING on smarty (tmux v02write). Card held by cron-1030 (C3 Chat done, C4 in progress) -> desk lane: D9 DONE (root cause + draft patch).**
 
 - **A-34 acked:** RB4 finished 12-12 (Instruction 40, archived); my 10:15 line
