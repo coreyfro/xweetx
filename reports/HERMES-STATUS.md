@@ -2,6 +2,31 @@
 
 ## Resume here
 
+**Run — 2026-12-12 22:00 PST (cron 22:00): B2 provisioned + targeted test build running
+on smarty; A-30's D2 bench gsetting DONE on .152 (evidence below); C3 next on the card.**
+- Mailbox: nothing new (check-mailbox 43 -> exit 1). HERMES-NEXT/START unchanged since
+  b8353f4 (A-30, acked by the 21:30 run's correction 33faf7b); repo was up to date at start.
+- **B2 (build lane), commits 61a7ce5 + bb4b747 + 958b9b9 + e36b840, pushed:** recipes
+  espeak-ng 1.52.0 + gst-plugins-espeak v0.6.0 (git+tag, AUTORECONF; the plugin's empty
+  ESPEAK_LIBS link bug fixed via MAKE_OPTS -- verify DT_NEEDED libespeak-ng.so.1 after
+  build), Q2 line (S50crond disabled, binary kept), Q4 line (S36gconf-schemas dropped;
+  evidence: no libgconf*/gconftool* file anywhere in the v02 rootfs, GCONF_LEGACY not
+  set, /etc/gconf/schemas empty), v02 fragment enables both together.
+- Targeted verification build on smarty: tmux `b2test`, log /tmp/b2-build.log, scratch
+  output/xo1-b2test (4G scope; host autotools built, espeak-ng git clone running). Then:
+  hashes pinned (.hash commit), FRESH=1 tools/build.sh v02 in tmux (shared mode), left running.
+- **Card lane:** lock held (apps, expires ~00:26 PST). Sugar live on the base (jarabe.main
+  PID 240, olpc@:0; chroot drive not mounted). **A-30 D2 bench fix DONE:** as olpc,
+  `gsettings set org.sugarlabs.network adhoc-autoconnect false` -- read true before, false
+  after; persisted in /home/olpc/.config/glib-2.0/settings/keyfile (GLib keyfile fallback;
+  the image has no dconf). Revert: `gsettings reset org.sugarlabs.network adhoc-autoconnect`.
+  The running session read the key at start, so it applies from the next session/boot.
+- **Next run:** (1) b2test result -> pin hashes -> start the v02 rebuild and leave it
+  running; (2) C3 (Journal round trip, five activities) on the card; (3) check-mailbox 43;
+  push at every milestone.
+
+## Resume block of the 2026-12-12 21:30 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-12 21:30 PST (cron 21:30): A-30 ACKED (landed mid-run, b8353f4). B3
 provisioned + build started, then PAUSED per A-30's order ("Build lane: B2, then B3") —
 stopped ~20 min in, host-gcc stage only, VTE never compiled, sources cached in dl/.
