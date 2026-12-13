@@ -3,7 +3,10 @@
 # architect-approved v0.2-pre deltas, each in its own commit: (1) sugar3 0004
 # res_init patch (patches/global/sugar3/), (2) busybox syslogd+klogd started at
 # boot (post-build.sh v02 branch), (3) python ssl + ca-certificates, (4) libXtst
-# pinned. Built with tools/build.sh v02 -> output/xo1-v02 plus the SD image via
+# pinned. Instruction 43 B2 (A-30) folds into the same rebuild: espeak-ng +
+# gst-plugins-espeak below, plus A-30's Q2 (crond not started) and Q4
+# (S36gconf-schemas dropped) as post-build.sh v02 lines. Built with
+# tools/build.sh v02 -> output/xo1-v02 plus the SD image via
 # scripts/mk-v02-sdimage.sh -> output/sdimage-v02/beetx-v02pre-xo1.img. The v0.1
 # image and its SHA256SUMS stay untouched. Everything below the header is the v01
 # fragment verbatim except the post-build argument line.
@@ -136,3 +139,14 @@ BR2_PACKAGE_CA_CERTIFICATES=y
 # so this is a pin, not an addition -- it keeps the bench tooling's XTEST clicks working
 # without the /tmp+LD_LIBRARY_PATH trick if a dependency ever drops it.
 BR2_PACKAGE_XLIB_LIBXTST=y
+
+# --- B2 (Instruction 43, A-30 "approved as (A), with a check first") ---
+# A voice for Memorize and Speak. The check (sugar-toolkit-gtk3 0.122
+# src/sugar3/speech.py:34-37): SpeechManager runs Gst.parse_launch('espeak')
+# -- the 'espeak' element from gst-plugins-espeak, which links libespeak-ng
+# directly (legacy espeak 1.48 cannot serve it). The two ship together; the
+# ALSA sink the pipeline ends in is already above
+# (GST1_PLUGINS_BASE_PLUGIN_ALSA). Size delta vs the B1 v0.2-pre image is
+# recorded in reports/ (B2 report).
+BR2_PACKAGE_ESPEAK_NG=y
+BR2_PACKAGE_GST_PLUGINS_ESPEAK=y
