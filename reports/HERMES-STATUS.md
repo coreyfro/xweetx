@@ -2,6 +2,32 @@
 
 ## Resume here
 
+**Run — 2026-12-13 05:00 PST (cron): A-31 ACKED; B3 ATTEMPT 3 LAUNCHED (0005: -Dvapi=false,
+host-vala dropped); card lock still held by the FINISHED cron-0200 run (expires ~06:51) --
+untouched; D3 "no NM timeout" claim CORRECTED (120 s cap, source-verified); fbcap.sh COMMITTED.**
+- Sync: pull brought 21a9c1f = A-31, acked item-by-item below. HERMES-START unchanged. Mailbox: exit 1.
+- **A-31 ack**: B3 fix done (attempt 3 running); standing rule on build-option fixes understood
+  (each recorded in its commit message); lane-never-blocked understood (B4 recipes are desk work,
+  B7/B8 next in lane); 40-min lock rule adopted from the next card take; D3 patch stays unapplied,
+  hypothesis until C7; fbcap resolved (committed).
+- **Build**: B3 attempt 3 LAUNCHED 05:14 PST -- tmux v02term-r3 on smarty, DEDICATED=1 FRESH=1 -j12/24G;
+  patches/buildroot/0005 (vte -Dvapi=false, keep -Dgir=true; host-vala dep dropped; verified against
+  0.66.2 meson: subdir('vala') gated on vapi alone, subdir('gir') independent). Commit dfa4c88. Log
+  ~/Build/Apps/build-logs/v02term-attempt3-20261213.log; healthy (host-gcc phase) at 05:25. B3 [?] ->
+  running. When it finishes: B4 (write Evince recipes first -- desk), then B7/B8.
+- **Card**: lock held by cron-0200 (taken 02:52, expires ~06:51 PST) but its run ENDED (A-31; /tmp C3
+  files stop 04:00 PST). Not force-released (A-21: owner's call). Untouched. Next run: lock expired ->
+  take it 40 min per A-31, camera still first, continue C3 (TurtleBlocks/Maze/Chat remain).
+- **Desk**: D3 correction committed (f00ff18) -- NM 1.52.1 agent GetSecrets HAS a 120 000 ms timeout +
+  cancellable (nm-secret-agent.c:419-436); failure logs "no secrets" and aborts the activation
+  (wifi_secrets_cb); persistence = autoconnect retry cycles, not an unbounded wait; v0.1 had no syslog
+  so the abort left no trace there. Report amended; patch 0002 still unapplied per A-31(2). Next open
+  desk items: D5, then D6-D8; B4's Evince recipes when the build lane frees up.
+- Housekeeping: tools/fbcap.sh committed (14c1fe9; +x was why it never ran; tested: valid 1200x900 PNG,
+  no secrets on glass; test capture shredded).
+
+## Resume block of the 2026-12-13 04:30 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 04:30 PST (cron): B3 ATTEMPT 2 FAILED -- new error, NOT musl; build lane
 BLOCKED on an architect recipe call; card HELD by cron-0200 (C3) -- untouched; DESK D4 DONE; nothing new to ack.**
 - Sync: git pull up to date (193cc91). HERMES-NEXT/START unchanged since b8353f4 (A-30, acked by
