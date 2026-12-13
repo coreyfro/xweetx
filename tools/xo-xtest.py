@@ -6,6 +6,10 @@
 # usage: xo-xtest.py pos
 #        xo-xtest.py move X Y
 #        xo-xtest.py click [button]        (button default 1)
+#        xo-xtest.py dclick [X Y]          (double-click at pointer or X Y;
+#                                           journal rows open on a real
+#                                           double-click — select+Return is
+#                                           focus-flaky)
 #        xo-xtest.py type TEXT             (lowercase letters; A-Z via shift)
 #        xo-xtest.py type -                (text from stdin; for secrets — never
 #                                           echoed, never in argv)
@@ -110,6 +114,20 @@ def main():
         xtst.XTestFakeButtonEvent(d, b, 0, 0)
         x11.XFlush(d); x11.XSync(d, 0)
         print("clicked button", b, "at", pos(d), "t=%.3f" % time.time())
+    elif cmd == "dclick":
+        # Real double-click: two press/release pairs ~150 ms apart, inside the
+        # double-click window. Needed to OPEN journal entries (single click only
+        # selects; Return activation depends on which widget has focus).
+        if len(sys.argv) > 3:
+            xtst.XTestFakeMotionEvent(d, -1, int(sys.argv[2]), int(sys.argv[3]), 0)
+            x11.XFlush(d); time.sleep(0.12)
+        for i in range(2):
+            xtst.XTestFakeButtonEvent(d, 1, 1, 0)
+            x11.XFlush(d); time.sleep(0.05)
+            xtst.XTestFakeButtonEvent(d, 1, 0, 0)
+            x11.XFlush(d); time.sleep(0.1 if i == 0 else 0.05)
+        x11.XSync(d, 0)
+        print("double-clicked at", pos(d), "t=%.3f" % time.time())
     elif cmd == "drag":
         x1, y1 = int(sys.argv[2]), int(sys.argv[3])
         x2, y2 = int(sys.argv[4]), int(sys.argv[5])
