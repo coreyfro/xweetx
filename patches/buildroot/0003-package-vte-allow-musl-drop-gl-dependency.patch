@@ -1,0 +1,59 @@
+From: XWEETX project
+Subject: [PATCH] package/vte: allow musl and drop the GL/EGL provider dependency (B3 experiment)
+
+Instruction 43 B3 (2026-12-12) puts VTE + the Terminal activity into the
+v02 line. Two of buildroot's vte Kconfig dependencies block that on our
+stack, before any compilation happens:
+
+  * depends on !BR2_TOOLCHAIN_USES_MUSL -- our toolchain IS musl; whether
+    VTE 0.66.2 really builds on musl is precisely what B3 exists to find
+    out (attempt 1 of the item's two-attempt rule).
+  * depends on BR2_PACKAGE_HAS_LIBEGL || BR2_PACKAGE_HAS_LIBGL -- our
+    stack is GL_NONE by design (sugar-v01/v02 fragments). VTE 0.66.2's
+    meson.build has zero EGL/GL/OpenGL references (checked at the tag),
+    so this provider dependency is not something the upstream build asks
+    for; if the link ever needs libGL, the build fails and says so.
+
+The comment blocks stating those requirements are updated/dropped with
+them. Scope: nothing changes unless BR2_PACKAGE_VTE is selected; the
+v01/v02 fragments do not select it, so their configs are untouched. Only
+board/common/sugar-v02term.fragment does (with the Terminal activity).
+
+Generated against buildroot 2026.02.3 (package/vte/Config.in); applied
+with git apply like patches/buildroot/0001-0002 (docs/SMARTY.md).
+---
+diff --git a/package/vte/Config.in b/package/vte/Config.in
+index 8a231a21..985cbbd8 100644
+--- a/package/vte/Config.in
++++ b/package/vte/Config.in
+@@ -7,9 +7,6 @@ config BR2_PACKAGE_VTE
+ 	depends on BR2_INSTALL_LIBSTDCPP
+ 	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_10 # C++20
+ 	depends on BR2_TOOLCHAIN_HAS_SYNC_4
+-	depends on !BR2_TOOLCHAIN_USES_MUSL
+-	depends on BR2_PACKAGE_HAS_LIBEGL || \
+-		BR2_PACKAGE_HAS_LIBGL
+ 	depends on BR2_PACKAGE_XORG7
+ 	select BR2_PACKAGE_LIBGTK3
+ 	select BR2_PACKAGE_PCRE2
+@@ -22,18 +19,10 @@ config BR2_PACKAGE_VTE
+ 
+ 	  http://github.com/GNOME/vte
+ 
+-comment "vte needs a uClibc or glibc toolchain w/ wchar, threads, C++, gcc >= 10"
++comment "vte needs a toolchain w/ wchar, threads, C++, gcc >= 10"
+ 	depends on BR2_PACKAGE_HOST_RUSTC_ARCH_SUPPORTS
+ 	depends on BR2_USE_MMU
+ 	depends on BR2_TOOLCHAIN_HAS_SYNC_4
+ 	depends on !BR2_USE_WCHAR || !BR2_INSTALL_LIBSTDCPP || \
+ 		!BR2_TOOLCHAIN_HAS_THREADS || \
+-		!BR2_TOOLCHAIN_GCC_AT_LEAST_10 || \
+-		BR2_TOOLCHAIN_USES_MUSL
+-
+-comment "vte needs an OpenGL or an OpenGL-EGL backend"
+-	depends on BR2_PACKAGE_HOST_RUSTC_ARCH_SUPPORTS
+-	depends on BR2_USE_MMU
+-	depends on BR2_TOOLCHAIN_HAS_SYNC_4
+-	depends on !BR2_PACKAGE_HAS_LIBEGL && \
+-		!BR2_PACKAGE_HAS_LIBGL
++		!BR2_TOOLCHAIN_GCC_AT_LEAST_10
