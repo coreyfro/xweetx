@@ -19,6 +19,12 @@ LIBHANDY_SITE = https://download.gnome.org/sources/libhandy/1.8
 LIBHANDY_LICENSE = LGPL-2.1+
 LIBHANDY_LICENSE_FILES = COPYING
 LIBHANDY_DEPENDENCIES = host-pkgconf libgtk3 $(TARGET_NLS_DEPENDENCIES)
+# Buildroot 2026.02: the staging install is opt-in per package (pkg-generic.mk
+# defaults _INSTALL_STAGING to NO; same pattern as libgtk3.mk:15). Evince's
+# meson setup looks libhandy-1 up through pkg-config from STAGING_DIR -- B4
+# attempt 2 failed on exactly that ("Run-time dependency libhandy-1 found:
+# NO") while the .pc, headers and libs sat only in target/.
+LIBHANDY_INSTALL_STAGING = YES
 LIBHANDY_CONF_OPTS = \
 	-Dvapi=false \
 	-Dtests=false \
