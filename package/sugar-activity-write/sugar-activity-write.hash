@@ -1,0 +1,9 @@
+# Locally computed (git tag v101, Pi, 2026-12-13): sha256 of the git4 archive
+# the buildroot git backend generates from the clone -- recomputed with
+# support/download/helpers' mk_tar_gz (tag commit date 2019-09-12 17:45:11
+# +1000, prefix sugar-activity-write-v101/, no export-subst files in the
+# tree), the same method that reproduced sugar-activity-calculate-v47's
+# recorded hash exactly (see sugar-activity-terminal.hash). The archive is
+# also placed in $(DL_DIR)/sugar-activity-write/ on smarty so the build can
+# use it directly.
+sha256  a4a50b15fa33c552cade6e50aaf6ab65862860fb475122e7eeceb70bf9ee6912  sugar-activity-write-v101-git4.tar.gz

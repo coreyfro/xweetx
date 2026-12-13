@@ -1,0 +1,13 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_WRITE
+	bool "write activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+	depends on BR2_PACKAGE_ABIWORD
+	depends on BR2_PACKAGE_TELEPATHY_MISSION_CONTROL || !BR2_PACKAGE_ABIWORD
+	help
+	  Write: the word processor activity (exec = sugar-activity3
+	  AbiWordActivity.AbiWordActivity). Embeds AbiWord 3.0
+	  through the Abi-3.0 typelib (BR2_PACKAGE_ABIWORD). The
+	  chat sidebar needs TelepathyGLib, which the v02 base
+          carries with the telepathy stack.
+
+	  https://github.com/sugarlabs/write-activity

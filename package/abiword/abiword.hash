@@ -1,0 +1,5 @@
+# Locally computed (GitLab release-tag archive, Pi, 2026-12-13): sha256 of
+# AbiWord-release-3.0.8.tar.gz as served by gitlab.gnome.org for the
+# release-3.0.8 tag; also placed in $(DL_DIR)/abiword/ on smarty so the build
+# uses it directly.
+sha256  7c490e46f0a6143f84d5c7e3fed246f34486ad70cd55f162c792827607cd7e9a  AbiWord-release-3.0.8.tar.gz

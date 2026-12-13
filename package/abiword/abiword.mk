@@ -1,0 +1,69 @@
+################################################################################
+#
+# abiword
+#
+# Instruction 43 B5 (2026-12-13): AbiWord for the Write stack, into the v02
+# line. The Write activity embeds AbiWord through GObject introspection
+# (write-activity widgets.py: gi.require_version('Abi', '2.9') with a '3.0'
+# fallback; DocumentView(Abi.Widget)), so the deliverable is libabiword-3.0 +
+# the Abi-3.0 typelib, built with introspection on.
+#
+# Version/source: 3.0.8 (2026-02-18) is the current stable; upstream moved to
+# GNOME's GitLab (gitlab.gnome.org/World/AbiWord), and the release tag
+# archive below is what the recipe fetches (seeded into smarty's DL_DIR; the
+# URL is stable per tag). 3.0.8 is the GTK+3 line (configure.ac:
+# gtk+-3.0 >= 3.0.8), so the image keeps GTK 3 only -- no libgtk2 needed.
+#
+# Build-system notes (all recorded per A-31 -- these are build-option/dependency
+# fixes, nothing user-visible beyond the item itself):
+# - The tag archive carries NO generated configure and no m4/ dir: autoreconf
+#   runs (AUTORECONF=YES) after a POST_EXTRACT hook that (a) copies the
+#   autoconf-archive macros into m4/ -- configure.ac uses AX_CXX_COMPILE_STDCXX_11
+#   (mandatory C++11) and friends, which live in host-autoconf-archive -- and
+#   (b) declares AC_CONFIG_MACRO_DIRS([m4]) so aclocal finds them, and (c) runs
+#   upstream's autogen-common.sh, which generates the plugin m4 fragments
+#   configure.ac includes.
+# - Plugins: the item says "minimal plugins". The core impexp filters cover
+#   AbiWord-native/RTF/HTML/text; the plugins covering Write's remaining mime
+#   types and image embedding are enabled explicitly: opendocument (odt),
+#   rsvg (SVG images), loadbindings (AbiWordActivity.py calls
+#   com.abisource.abiword.loadbindings.fromURI at startup). Everything else
+#   (collab, openxml, wordperfect, latex, ...) stays out.
+# - Spell checking: off by absence -- enchant is not in the tree and abiword
+#   auto-detects it (configure.ac PKG_CHECK_EXISTS). Recorded for the report;
+#   adding a spell engine later is an architect decision.
+# - gtk+-unix-print-3.0 and x11 pc files: both ARE in this tree's staging
+#   (verified 2026-12-13 against output/xo1-v02read), so configure.ac's
+#   requirement list stands unpatched.
+################################################################################
+
+ABIWORD_VERSION = 3.0.8
+ABIWORD_SITE = https://gitlab.gnome.org/World/AbiWord/-/archive/release-3.0.8
+ABIWORD_SOURCE = AbiWord-release-$(ABIWORD_VERSION).tar.gz
+ABIWORD_LICENSE = GPL-2.0
+ABIWORD_LICENSE_FILES = COPYING
+ABIWORD_INSTALL_STAGING = YES
+ABIWORD_DEPENDENCIES = \
+	host-pkgconf host-autoconf-archive \
+	libgtk3 librsvg-legacy gsf wv libxslt libjpeg libfribidi \
+	gobject-introspection
+ABIWORD_AUTORECONF = YES
+ABIWORD_CONF_OPTS = \
+	--enable-introspection=yes \
+	--enable-plugins=\"opendocument rsvg loadbindings\" \
+	--disable-static \
+	--disable-dependency-tracking
+
+# Runs in the extract step, before AUTORECONF_HOOK (which runs at configure
+# time): stage the autoconf-archive macros, declare the macro dir, and run
+# upstream's plugin-m4 generator. Idempotent.
+define ABIWORD_PREPARE_AUTORECONF
+	mkdir -p $(@D)/m4
+	cp $(HOST_DIR)/share/autoconf-archive/*.m4 $(@D)/m4/
+	grep -q AC_CONFIG_MACRO_DIRS $(@D)/configure.ac || \
+		echo 'AC_CONFIG_MACRO_DIRS([m4])' >> $(@D)/configure.ac
+	(cd $(@D) && ./autogen-common.sh)
+endef
+ABIWORD_POST_EXTRACT_HOOKS += ABIWORD_PREPARE_AUTORECONF
+
+$(eval $(autotools-package))

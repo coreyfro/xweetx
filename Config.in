@@ -57,6 +57,8 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-turtleart/Config.i
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-terminal/Config.in"
 # Instruction 43 B4: the Read activity (Evince-based PDF viewer); its fragment companion is board/common/sugar-v02read.fragment.
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-read/Config.in"
+# Instruction 43 B5: the Write activity (AbiWord-based word processor); its fragment companion is board/common/sugar-v02write.fragment.
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-write/Config.in"
 endmenu
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libwnck3/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/metacity-gtk3/Config.in"
@@ -73,3 +75,11 @@ endmenu
 # PDF backend only, viewer/previewer/thumbnailer apps off -- see package/evince/evince.mk).
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libhandy/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/evince/Config.in"
+# Instruction 43 B5 (Write stack): gsf + wv (AbiWord's unconditional configure
+# deps; gsf carries the Gsf-1 typelib Abi-3.0 includes), abiword itself (the
+# Write activity embeds it through the Abi-3.0 typelib -- see
+# package/abiword/abiword.mk). libxslt and libjpeg are buildroot's own
+# packages; the v02write fragment enables them.
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/gsf/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/wv/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/abiword/Config.in"
