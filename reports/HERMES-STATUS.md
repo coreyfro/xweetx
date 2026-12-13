@@ -21,13 +21,23 @@
   rebuild per A-33. Repo mirrored to 7077795 first; FRESH=1 DEDICATED=1; tmux
   `v02write`; log ~/Build/Apps/build-logs/v02write-attempt1-20261213.log. Milestone
   = rootfs + checks in output/xo1-v02write (no SD image, per build.sh).
-- **CARD:** heartbeat stale (Dec 12 12:40) -> scheduled run may take the card (A-23);
-  ping OK. Plan: xo-lock take for 40 min (A-31), C3 Chat round trip (launch, change,
-  Stop, reopen from Journal — fresh session to sidestep the D9 long-running-instance
-  bug), release lock as the run's last step.
+- **CARD:** heartbeat stale (Dec 12 12:40), but `xo-lock show` found the lock held
+  by **cron-1030** ("C3 Chat roundtrip: reopen PASS via workaround; writing up",
+  taken ~11:15) — alive and mid-C4 (live xtest + /tmp/c4-* importtime captures on
+  the card). Per A-23/A-31 this run stayed OFF the card; desk lane instead.
+- **DESK — D9 DONE** (Journal activation TypeError root-caused, draft patch):
+  one-way key-handler suspend at journalactivity.py:485 (`disconnect_by_func`
+  never restored; cancelled/no-change edits emit nothing) + listview forces title
+  edit on EVERY title-column release. Both files byte-identical to sugar master
+  (bug live upstream). Draft:
+  patches/upstream-drafts/0003-Journal-title-edit-reversible-and-dblclick-activates.patch
+  (applies clean to pristine 0.122, py_compile OK; NOT applied). Full chain +
+  open questions: reports/d9-journal-activation-typeerror-2026-12-13.md.
 - **NEXT RUN:** check the B5 build (log above) -> gates + report + push if done;
-  card lane continues with C4 (launch cost) after Chat, or D9 on the desk if the
-  card is busy.
+  card lane: C4 is cron-1030's (launch cost) — if that run ended without pushing,
+  pick C4 up fresh (importtime for Calculate + jarabe, top 20 each); otherwise
+  next desk item per Instruction 43 (D2 leftovers done; D3 draft awaiting A-31
+  evidence gate -> D4 WP-17 groundwork).
 
 ## Resume block of the ~10:15 PST run (superseded by the block above; kept as record)
 
