@@ -2,6 +2,28 @@
 
 ## Resume here
 
+**Run — 2026-12-13 ~09:45 PST (cron-0830, wrap-up): B4 GREEN pushed (c704912). C3: Maze PARTIAL (change+save ✓, Journal reopen ✗ — activation bug found), TurtleBlocks [!] (change mechanism unresolved). Full findings: reports/c3-card-roundtrips-2026-12-13.md. Lock cron-0700 RELEASED (last step, A-31).**
+
+- Sync at start: pull up to date (15f88ab); docs unchanged since c2e51bc (A-32 acked by
+  the ~08:35 run; D5 errata done in 15f88ab). check-mailbox 43 -> exit 1. Heartbeat stale
+  -> card lane allowed (A-23). Bootid d4950eea unchanged all run.
+- **BUILD**: v02read attempt 2 finished ~08:05, ALL GATES PASS incl. A-32 (libhandy UND
+  guard pair resolved by this tree's libc); rootfs.tar 80e70060…, ext2 4b937e3b…. Report
+  reports/v02read-b4-green-2026-12-13.md. Folding B3+B4 into v02 = architect's call.
+  Next build item B5 (AbiWord+Write) needs its recipe written first (no package/abiword).
+- **CARD**: proven mechanics now in the report: Stop = (1090,34) verified 3x; click-to-
+  focus before keyboard; Journal row cell geometry; datastore path + save-on-stop entries
+  (Maze fresh 233c7402, TB updated ad25319c). TWO findings for the architect: (1) Journal
+  activation broken in a long-running instance (dclick -> title-edit TypeError at
+  journalactivity.py:485; Return + arrow-button clicks inert; manual sugar-launch fine)
+  — blocks the reopen half of C3; (2) TB toolbar AT-SPI names/positions unreliable (the
+  "Run" node toggles the palette; node names change mid-session) — TB change mechanism
+  open. Chat round trip + C4 (launch cost) next; C4 needs no Journal.
+- **Card left at rest**: no activities running, Journal open, entries intact, chroot at
+  rest, no servers. Lock released.
+
+## Resume block of the ~08:50 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 ~08:50 PST (cron-0830): B4 GREEN — v02read attempt 2 complete, ALL GATES PASS incl. A-32 (report: reports/v02read-b4-green-2026-12-13.md). Card lock renewed; C3 TurtleBlocks next.**
 
 - Sync: pull up to date (15f88ab); HERMES-NEXT/HERMES-START unchanged since c2e51bc (A-32,
