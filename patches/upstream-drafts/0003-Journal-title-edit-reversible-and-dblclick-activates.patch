@@ -1,4 +1,8 @@
-DRAFT - DO NOT SEND - awaiting architect approval (XWEETX D9, 2026-12-13).
+DRAFT for upstream - the owner sends, never the agent (XWEETX D9, 2026-12-13).
+Status: APPROVED for the XWEETX v02 build by architect note A-37 (2026-12-13);
+the build copy lives at
+patches/global/sugar3/0005-Journal-title-edit-reversible-and-dblclick-activates.patch.
+Upstream: still a draft; do not send without the owner.
 Rationale + evidence: reports/d9-journal-activation-typeerror-2026-12-13.md
 Against sugar3 (0.122) source tree; applies to src/jarabe/journal/journalactivity.py
 and src/jarabe/journal/listview.py. Verified: applies clean to pristine 0.122
