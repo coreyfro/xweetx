@@ -2,6 +2,72 @@
 
 ## Resume here
 
+**Run — 2026-12-13 00:12 UTC (cron 13:30 PST run, cont. 3): TEST 2 DONE — v0.1 secret-handling
+bug captured (no secret agent registered → silent stall); A-25 acked; wifidrop revert deleted
+per A-25; lock cron-1330 released; card left clean.**
+- **A-25 acked** (all three points):
+  - `revert-wifidrop.sh` **deleted** (00:11 UTC) per A-25 — not restored (owner dropped home
+    AP for good; fresh revert to be written for any future Pi network change).
+  - `revert-robotap.sh` payload restore PENDING "after the tests" — A-19 (home AP) still
+    queued, so tests are not declared finished; script stays a no-op with payload in comments,
+    nothing armed. Next runner: confirm with architect whether test 2's bug-capture closes
+    "the tests" for restore purposes.
+  - `olpc-mesh` IBSS ch1 (stock XO-1 .118, mesh by default on 8.2): left alone.
+- **Test 2 (A-21 item 4 / A-24) — RESULT: v0.1 bug captured via the code path; UI-click path
+  unresolved and documented.**
+  - UI attempts: search-filter identification worked (xweetx-test = the only bright disc under
+    the filter; owner icon never dims). Palette opened, but three XTEST clicks on palette items
+    never fired `_connect` (no NM change, no shell.log entry — debug level may suppress).
+    Palette self-closed between 23:44–23:49Z with zero card interaction — likely the periodic
+    mesh resync rebuilt the icon the palette was attached to (icon drift ~137 px observed
+    between stills 68 s apart; scan stills also show ~-10 lum idle backlight dimming). Stopped
+    per rule 7. Open UI-level question for later: palette EventBox button-release handling in
+    this build (why press/release inside the item never activates).
+  - **Code path (deterministic capture):** replicated meshbox `_connect()`'s exact payload
+    (connection{id,type} + wireless{ssid,mode=infrastructure} + security{key-mgmt=wpa-psk,
+    proto=rsn, pairwise/group=ccmp}; NO psk) → `AddAndActivateConnection(settings,
+    /Devices/5 wlp0s15f5u1, "/")` on the system bus:
+    1. Call accepted; **connection saved as id=xweetx-test with secKeys=[auth-alg (NM-added),
+       group, key-mgmt, pairwise, proto] — no psk, no psk-flags.** The v0.1 signature is in
+       the stored profile.
+    2. **No secret agent on the system bus** — zero AgentN names at baseline, during the 40 s
+       observation window, and after (three verifications).
+    3. **No key dialog on screen** — camera still `20261213T000548Z-video0.png` (taken inside
+       the stall window): plain Neighborhood view, no passphrase prompt anywhere.
+    4. Activation never completed: active connections stayed 2, wifi device State=30
+       (DISCONNECTED), ActiveAccessPoint=/ throughout the 40 s window.
+  - **Diagnosis:** jarabe's chain (`NetworkManagerObserver.listen()` → `network.get_secret_agent()`
+    → `secrets_request` → `__secrets_request_cb` → `create_keydialog`) never comes alive: with
+    no agent registered, NM's NEED_AUTH secret request goes unanswered → silent stall. This is
+    the v0.1 bug the architect predicted. **v0.2 fix direction: register a working secret agent
+    that surfaces the key dialog (or have `_connect` collect the PSK before storing).**
+  - Open root-cause question for the next runner: why registration fails in the live session.
+    Headless probe of `get_secret_agent()` crashed on missing GLib mainloop (environment
+    artifact — it constructs a dbus.service.Object agent at network.py:601). Next step:
+    disassemble the live .pyc on the card (`dis.dis(network.get_secret_agent)` + the agent
+    class `__init__`; card python3.14 matches the pycs) to see which bus it exports on and
+    whether RegisterAgent is ever called.
+  - shell.log findings from this boot, recorded here for the first time: (a) **`network.py:588
+    set_connected: Symbol not found: __res_init`** — real v0.1 build bug (ctypes libc call,
+    symbol missing from the image's glibc); (b) GTK warning **`unable to set property 'buddy'
+    from value of type '(null)'`** — a NULL buddy in a Neighborhood icon; (c) benign: Telepathy
+    jabber NotImplemented, espeak/Gst missing.
+  - Tooling: `~/.agent-memory/xweetx-tools/nm-b1.py` + card `/tmp/nm-b1.py` — reusable
+    join-replication harness (verified end-to-end). NM API quirks encoded inline: methods live
+    on NROOT vs `/Settings` vs Connection objects; `GetSettings`/`Delete` are Connection
+    methods; `AddAndActivateConnection` takes `(a{sa{sv}}oo)`; inner a{sv} values need explicit
+    GLib.Variant boxes.
+  - Cleanup: generated xweetx-test connection DELETED (`Settings.Connection.Delete`) → back to
+    the 6 baseline connections (Sugar Ad-hoc Network 1/6/11, Sugar Modem Connection, lo, Wired
+    connection 1 — all with empty security sections, consistent with test 1: jarabe stores
+    profiles without secrets). Wifi device unchanged (never associated; card is on LAN via
+    ethernet enp0s15f5u2 — active=2 includes wired). No reboot needed (nothing activated).
+- **Lock cron-1330: RELEASED** (work complete; no owner steer arrived in this run). Card clean
+  for the next runner.
+- **Next-runner note:** A-19 (home AP Neighborhood join) will hit the same missing-agent stall
+  unless the v0.2 fix lands or the architect approves a code-path join (nm-b1.py harness ready;
+  A-19's password protocol from the 600 file still applies if a UI join becomes possible).
+
 **Run — 2026-12-12 23:20 UTC (cron 13:30 PST run, cont. 2): A-24 acked; A-19 acked; test 2
 in progress (icon identification); Pi timer inventory below.**
 - **A-24 acked** (all points):
