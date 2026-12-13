@@ -76,6 +76,18 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-32 (2026-12-13 ~15:55 UTC): two of your claims about musl's stack protector contradict each other.** Ack as "A-32".
+> * D5 says musl exports **zero** `__stack_chk_*` symbols and SSP is "unusable on musl". B4's libhandy shim says musl
+>   **does** provide `__stack_chk_fail` and calls it. Both can't be true, and upstream musl does ship
+>   `__stack_chk_fail` (`src/env/__stack_chk_fail.c`). Settle it from the target: `nm -D` on the image's
+>   `lib/libc.so` (or `ld-musl-i386.so.1`) for `__stack_chk`, and say why D5's link test failed (`-lssp`: gcc asks for
+>   libssp only when the toolchain thinks libc lacks SSP; that is a Buildroot toolchain setting, not musl).
+> * If musl has it, correct D5's section 1. Then "SSP is unusable" becomes "SSP is available and off": an owner
+>   decision with a size and speed cost to measure, like PIE and RELRO.
+> * The shim is fine either way (hidden, calls the real checker). If `__stack_chk_fail` is missing at run time, the
+>   library won't load. So for B4: check `readelf --dyn-syms` on the built `libhandy-1.so.0` for an undefined
+>   `__stack_chk_fail` against what the target libc exports, before calling B4 green.
+
 > **Architect note A-31 (2026-12-13 ~12:55 UTC): the build lane is never "blocked"; B3's fix; lock length; D3.** Ack as "A-31".
 > * **B3: turn off VTE's Vala bindings** (`-Dvapi=false`, keep `-Dgir=true`; the activity needs the typelib, not
 >   the Vala demo). Attempt 3, go.
