@@ -2,6 +2,44 @@
 
 ## Resume here
 
+**Run — 2026-12-13 06:00 PST (cron): B3 GREEN — Terminal stack built clean (report:
+reports/v02term-b3-green-2026-12-13.md). B4 started: feasibility confirmed, recipes
+being written (libhandy + evince + sugar-activity-read).**
+- Sync: pull up to date (00bc87d); HERMES-NEXT/HERMES-START unchanged since 21a9c1f
+  (A-31, acked item-by-item by the 05:00 run) — nothing new to ack. check-mailbox 43 ->
+  exit 1. Heartbeat ~18 h old -> no live chat; full action allowed.
+- **B3 DONE**: attempt 3 finished 05:50 (~36 min, FRESH, dedicated -j12). rootfs.tar
+  `bc362d9a…`, rootfs.ext2 `e29f6819…`; check-elf PASS (509 ELF, 0 SSE); import+ssl
+  probes OK; Vte-2.91 typelib + Terminal.activity in target; extra probe: typelib loads
+  under qemu pentium2, `Pty: True`. v02pre image untouched. Fold-back into v02 =
+  architect's call (changes the image the owner writes).
+- **Card**: lock still held by the FINISHED cron-0200 run, expires ~06:51 (A-21
+  precedent: no force-release). Next run: if expired, take it 40 min per A-31, camera
+  still first, continue C3 (TurtleBlocks/Maze/Chat remain; Memorize FAIL(demo,no-file)
+  already recorded by cron-0200).
+- **B4 (Read: Evince + Read activity, [4 h])** — feasibility CONFIRMED:
+  - Evince **48.5** (latest stable; 49 is alpha-only) ships `EvinceDocument-3.0` /
+    `EvinceView-3.0` typelibs (`ev_api_version='3.0'`) — exactly what read-activity
+    **v124** (latest tag; activity_version=124) requires. Its Evince-version fix
+    (e6f65c4, 2024-03) was tested against contemporary Evince.
+  - buildroot poppler 25.10.0 builds poppler-glib by default (ENABLE_GLIB=ON) — evince
+    needs poppler-glib >= 22.05 ✓. No Poppler-Qt anywhere (QT5/QT6 off) ✓.
+  - **New dep found**: libhandy >= 1.5 is an UNCONDITIONAL configure requirement of
+    evince 48 (used only by shell/previewer); buildroot has no libhandy package ->
+    also writing `package/libhandy` (GNOME stable series up to 1.8.x).
+  - Plan: `package/libhandy` + `package/evince` (PDF only: pdf=enabled;
+    comics/djvu/dvi/tiff/xps/ps/keyring/multimedia/gspell/thumbnail_cache OFF;
+    viewer/previewer/thumbnailer OFF — libevince only; gtk_doc/user_doc OFF; dbus OFF
+    (gated, avoids dbus-1 dep); introspection ON; gschema compile hook for
+    org.gnome.Evince) + `package/sugar-activity-read` (v124, git site) +
+    `board/common/sugar-v02read.fragment` (copy of v02 fragment + B4 additions, same
+    shape as v02term) + build.sh flavor `v02read` (probe/kernel-check/SD-image cases).
+- Next: finish B4 recipes -> rsync mirror to smarty (SMARTY.md rule 3) -> launch v02read
+  build (DEDICATED=1 FRESH=1, tmux; smarty has 59 GB free, no model running) -> verify
+  healthy start -> status + push. Then D6 (WP-12 conformance, [3 h]) if lanes idle.
+
+## Resume block of the 2026-12-13 05:30 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 05:30 PST (cron): repo up to date (21a9c1f; A-31 already acked by the 05:00
 run — nothing new to ack); B3 attempt 3 HEALTHY (gtk ninja [591/934] at 05:38, log growing);
 card still held by the FINISHED cron-0200 lock (~06:51 expiry; A-21: no force) -> desk lane:
