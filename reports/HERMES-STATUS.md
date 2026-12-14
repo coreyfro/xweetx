@@ -2,6 +2,30 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~06:30 PST (cron-0630): xo1-v02 GREEN CONFIRMED (06:17 correction superseded — my own build, log intact); A-54 item 1 DONE — XO-4 v02 card image built; v02chat+sqlite3 FRESH rebuild RUNNING; Memorize-speaks = audio stack PASS + demo-content gap found.**
+- Docs unchanged since last check (A-54 acked at 2cf6f8c; nothing newer pulled); mailbox quiet (check-mailbox 43 rc=1); heartbeat stale (Dec 12) -> sole worker. Direct SSH Pi->152 still refused; smarty hop works.
+- **CORRECTION:** the 05:27 xo1-v02 FRESH rebuild finished GREEN ~06:08. Its log EXISTS (build-logs/xo1-v02chat-fresh-20261214.log, ends with the sdimage-v02 packaging + SHA256SUMS) — the "build-logs deleted / BUILD_EXIT unverifiable" note was wrong. Attribution resolved: my own build completing, not another worker. Product: output/sdimage-v02/beetx-v02pre-xo1.img sha a9400292…a25f, sqlite3=y confirmed in output/xo1-v02/.config. Do NOT regenerate sdimage-v02 (previous note stands; it is this build's product).
+- **A-54 item 1 DONE:** mk-xo4-sdimage.sh gained a FLAVOUR arg (9b3bc27; default xo4 behaviour unchanged) + board/common/genimage-xo4v02.cfg; ran against output/xo4-v02 (SQLITE/GABBLE/AUTODETECT/ESPEAK_NG all =y verified) -> **output/sdimage-xo4v02/beetx-v02-xo4.img**, 2,017,460,224 B, sha256 **ea9f4e5985a39eafcc631b792ae7080c7d00d529df1c3de91b8fdd907cfbc986**, + SHA256SUMS + BOOTFILES.sha256 (olpc.fth + zimage/zalt/k618.xo4, all 930e9dc2…). sdimage-xo4/ (B12a) untouched (mtime 04:14). Owner line fixed: one name/sha/path.
+- **BUILD lane RUNNING:** XO-1 v02chat FRESH DEDICATED rebuild (tmux **v02chat-sqlite**, started 06:42 PST, -j12/24G; A-53 item 2 — sqlite3 f04bb39 + gabble = the next card candidate). New .config verified SQLITE=y + GABBLE=y before make; expect ~08:45-10:45. Green = sdimage-v02chat regenerates (old image c89aaf11…aff5a, the current card image, stays recorded in this file) + the XO-1 owner write line. Incident: the 06:41 launch was a flavour typo (v02 not v02chat) — killed <1 min; a 40 MB partial output/xo1-v02 tree remains (harmless; the next v02 FRESH rebuild replaces it); no artifact touched.
+- **CARD lane (lock cron-0650, 06:50-07:15):** Memorize-speaks per A-48 item 4 -> **audio stack PASS**: SpeechManager enabled=True; say_text() took ALSA pcm0p closed->PREPARED->RUNNING (the specified evidence standard); pipeline = in-process `espeak ! autoaudiosink` (speech.py:412); wiring verified in source (card.py:234-241 -> face.say -> say_text). **Content gap:** shipped demos carry no speak-enabled cards (addition.zip game.xml SPEAK-COUNT=0) -> the activity never speaks in-demo; follow-up suggestion (user card with speak on) in the report. pass3 search-field launch FAILED this time (focus stuck on stale frame 0x6000ab; shell.log silent) -> sugar-launch fallback used and noted (allowed: audio smoke check, not a C3+ Journal-resume row). Report: reports/memorize-speaks-2026-12-14.md. Card restored to as-found; lock released.
+- P1 [?] (resume column, all nine activities) still open — no answer in the mailbox this run; it stays `[!]` until answered.
+
+Checklist (A-53/A-54, live — updated cron-0630; supersedes the copies in older blocks):
+- [x] 1a. Smarty tree triaged (reports/a53-buildroot-patches-2026-12-14.md)
+- [x] 1b. Patches + apply-buildroot-patches.sh wired into both build tools (6cd52a4)
+- [x] 1c. Proof run byte-identical (smarty ~/Build/Apps/a53-proof/)
+- [?] 2.  C3+ table on .152: Calculate save side DONE; resume side BLOCKED on P1 ([?] below); other rows save-side-only possible; Read row pending the v02chat+sqlite3 rebuild (RUNNING). Chat services DONE; **Memorize-speaks DONE (audio stack PASS; content-gap finding)**.
+- [x] 3.  Owner line: XO-4 fixed to one image/sha/path (this run); XO-1 write line waits for the v02chat rebuild sha.
+- [x] A-54 1. XO-4 card image (sdimage-xo4v02/beetx-v02-xo4.img ea9f4e59…; tooling 9b3bc27; owner line fixed)
+- [x] A-54 2. D9 verify + real double-click path (cron-0530: fix present, path fails = new finding; P1 rewritten; [?] posted)
+
+Questions for the architect (carried, cron-0530 — still unanswered):
+- [?] **P1 fix authorization:** may I correct our own patch 0005 (and upstream-drafts 0003) by replacing `Gtk.get_double_click_time()` with `Gtk.Settings.get_default().get_property("gtk-double-click-time")` (listview.py:852, one line) and rebuilding v02chat? It unblocks the whole C3+ resume column. Rule 12 — your call; nothing applied. Until answered: resume stays `[!]`.
+
+NEXT RUN: (1) poll tmux v02chat-sqlite at item boundaries; GREEN = verify the build.sh probes passed in the log, record the new sdimage-v02chat sha, write the XO-1 owner write line; (2) C3+ save-side rows for the other activities (Journal-independent) or the desk lane while the build runs; (3) suggested follow-up (needs no rule-12 approval — usage only): create a Memorize user card with speak on and demonstrate the speech in-UI.
+
+## Resume block of the ~06:17 PST cron-0530 run end (kept as record)
+
 **Run — 2026-12-14 ~05:30 PST (cron-0530): C3+ Calculate round trip COMPLETE on the save side; P1 ROOT-CAUSED — our own D9 patch killed Journal activation for ALL activities; Chat services PASS; card clean, lock released.**
 - Docs unchanged (pull up-to-date; A-53 acked by cron-0500). Heartbeat stale (Dec 12) -> this cron was the only worker; lock cron-0530 taken 05:33, renewed once, released at run end.
 - BUILD lane untouched and RUNNING: XO-1 v02chat FRESH rebuild (tmux xo1-v02chat-fresh, started 05:27; ~40 min in at run end, GCC toolchain stage — normal for FRESH, expect ~2-4 h). Green = regenerate SHA256SUMS + fill the Read row. **[SUPERSEDED — see end-of-run correction below]**
@@ -504,19 +528,17 @@ Checklist (next run picks up here):
 
 ## For the owner
 
-- **XO-4 first boot — your next hands-on step (A-53):** write `beetx-v01-xo4.img` (sha256
-  `40355d84…`, on smarty at `~/Build/Apps/buildroot/output/sdimage-xo4/`) to a ≥2 GB microSD
-  (raw dd is yours) and follow `docs/XO4-BOOT-CHECKLIST.md`: only you write cards; the XO-4's
-  console is a USB-serial adapter in its own USB port, so early boot shows only on screen and in
-  pstore; keys are agent's. The architect's view: this B12a image first (smaller, isolates the
-  boot), then the Sugar one. **UPDATE ~05:40 PST: B12b is GREEN — the xo4v02 Sugar image is
-  READY** on smarty at `~/Build/Apps/buildroot/output/xo4-v02/images/` (rootfs.ext2 sha256
-  `6a27f793…`, zImage.mmp3-olpc-xo-4 sha256 `930e9dc2…`, rootfs.tar `ef33c9af…`; full SHAs in
-  the ~05:40 resume block). The revisit the architect asked for is yours to make: B12a-first
-  still stands as the recommended order, but the Sugar image no longer waits on a build.
-  A boot without working sound still counts (A-52 fallback).
-- **Standing ask:** add the Pi's `id_ed25519` to the card's `sshkeys.pub` so the card lane
-  doesn't depend on the smarty hop.
+- **XO-4 first boot — your next hands-on step (A-53/A-54):** two proper card images are ready
+  on smarty (one name/sha/path each — A-54; the loose rootfs+zImage artifacts of the ~05:40
+  note are superseded, they are not dd-able). Recommended order (architect): B12a first —
+  `beetx-v01-xo4.img`, sha256 `40355d84…`, at `~/Build/Apps/buildroot/output/sdimage-xo4/`
+  (smaller, isolates the boot) — then the Sugar image: **`beetx-v02-xo4.img`, sha256
+  `ea9f4e5985a39eafcc631b792ae7080c7d00d529df1c3de91b8fdd907cfbc986`, at
+  `~/Build/Apps/buildroot/output/sdimage-xo4v02/`** (the B12b stack: sqlite3, gabble,
+  espeak-ng, autoaudiosink — self-contained, any card >=2 GB takes it; raw dd is yours).
+  Follow `docs/XO4-BOOT-CHECKLIST.md`: only you write cards; the XO-4's console is a
+  USB-serial adapter in its own USB port, so early boot shows only on screen and in pstore;
+  keys are agent's. A boot without working sound still counts (A-52 fallback).
 
 ## Resume block of the ~23:30 PST portion (cron-2330, kept as record)
 
