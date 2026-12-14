@@ -35,6 +35,11 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **TurtleBlocks copy/paste is broken upstream; the fix is queued** (2026-12-14 ~19:55 UTC, A-58). Hermes found that
+  pasting into TurtleBlocks silently does nothing. Cause: two GTK2-era clipboard calls in turtleart-activity v220
+  (upstream's own GNOME launcher does it right). The patch is small and goes into the *next* build, not the card
+  you write tomorrow. Chat opens and closes fine, but its message box doesn't appear. One bounded check is queued
+  for the next card run. Chat's real test, sharing between two XOs, needs a second XO on the bench: your call.
 - **XO-4 Sugar image rebuilt with the Journal fix — new sha `06491f01…`** (2026-12-14 ~19:10 UTC, A-57):
   supersedes `ea9f4e59…`. Built incrementally from `sugar3-dirclean`; the double-click fix is verified in
   the build tree AND in the image itself. Tomorrow's first boot stays the smaller `40355d84…` B12a image;
