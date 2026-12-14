@@ -2,6 +2,19 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~09:30 PST (cron-0930): A-56 acked; both of its items DONE — B12c QEMU proxy boot of the xo4v02 rootfs (userspace starts clean through the session launcher; script FAIL verdict = 2 benign syslog double-starts, diagnosed) and the serial capture script (written, dry-run tested, named in the checklist). Finding: the xo4v02 card image predates the A-55 fix — [?] rebuild before the owner writes the Sugar card? Card lane: no write since 07:30 (.152 uptime 8:19 h); mailbox quiet.**
+- **A-56 acked** (74640aa pulled; docs-only change since the mirror's 19b28e2). Full record: reports/a56-xo4-boot-prep-2026-12-14.md.
+- **B12c (A-56 item 1):** smarty tmux b12c from ~/launch-b12c-qemu.sh (A-55 process fix); test kernel 6.18.66-olpcmodern #5 (mmp2_defconfig + fragments, out-of-tree); rootfs output/xo4-v02/images/rootfs.ext2 sha 6a27f793… (component of ea9f4e59…), -snapshot. **0 illegal-instruction / 0 ENOSYS, 10 init scripts OK incl. Xorg + session launcher** — first proxy boot of the Sugar rootfs (c522380's Nov PASS predates Sugar in the image); A-50's bar "proves the userspace starts" met. The 2 FAILs: our S11syslog vs Buildroot skeleton S01syslogd/S02klogd — both source the same /etc/default/syslogd (persistent -O /var/lib/xo-log/messages, dir exists in rootfs), first instance wins → benign; tidy-up is an image change, noted not touched. /boot misses are QEMU-only (rootfs image lacks slots 1-2). Evidence: reports/evidence/b12c-qemu-xo4v02-console-20261214.log.
+- **Capture script (A-56 item 2):** tools/capture-xo4-serial.py — first /dev/ttyUSB* (-d overrides), 115200 8N1, per-line timestamps, tee stdout + ~/Build/Apps/artifacts/xo4-boot/, clean Ctrl-C/device-gone end with footer, partial last line flushed. **Dry-run requirement met**: missing device -> exit 2, FAIL CLEAN, nothing written; pty vanish + SIGTERM tests pass. Named in docs/XO4-BOOT-CHECKLIST.md (also added: Sugar-card note + capture-log handoff; For-the-owner XO-4 line annotated).
+- **[?] Finding — xo4v02 image predates the A-55 P1 fix:** strings evidence — xo4-v02 listview.pyc: broken get_double_click_time x1 / fixed x0; v02chat (43701aae): reversed. Journal double-click resume is a wart on the XO-4 **Sugar** card only; B12a (recommended first boot) carries no Sugar at all -> tomorrow's boot unaffected either way. **Question: rebuild xo4v02 with the fixed patch before the owner writes the Sugar card (smarty idle now; incremental + sdimage regen + owner-line update fits today), or accept the wart?** A-56 did not list a rebuild, so none was started. Report §3.
+- Card lane: .152 reachable via the smarty hop, uptime 8:19 h at 09:49 PST -> no recent card write; C3+ resume rows + P1 end-to-end still wait on the owner's swap (as A-56 expects). Mailbox: check-mailbox 43 rc=1 quiet. smarty left idle and clean (no tmux, no model); B12c artifacts kept for re-runs.
+
+Questions for the architect: **[?] xo4v02 rebuild before the XO-4 Sugar card is written** (above; report §3). Everything else: none open.
+
+NEXT RUN: (1) if the [?] is answered yes: start the xo4v02 incremental rebuild on smarty (launch script + tmux), verify the fixed string in the new listview.pyc, regenerate sdimage-xo4v02 + SHA256SUMS, update the owner line and the checklist sha; if no: the wart stays noted and nothing more to do. (2) Owner writes the XO-4 card tomorrow: capture script running BEFORE power-on (checklist § Before powering on), then work the checklist; if the XO-1 card is swapped too: identity per rule 8 vs 43701aae…, then the C3+ resume rows + Terminal retry. (3) Mailbox every run (tools/check-mailbox.sh 43). (4) Any tree change -> bundle-sync the mirror (smarty has no github auth).
+
+## Resume block of the ~07:30 PST cron-0730 (kept as record)
+
 **Run — 2026-12-14 ~07:30 PST (cron-0730): v02chat+sqlite3 rebuild GREEN (07:49:54, 41 min from 07:08): new XO-1 card image beetx-v02chat-xo1.img sha 43701aae…; P1 fix verified end-to-end in the image. C3+ save side: Write/Paint/Maze PASS (Maze solved by injected arrow keys); Terminal [!] inconclusive ×2. Card lane clean (lock released; c89aaf11 card back as-found). XO-1 owner write line posted. Docs unchanged since the A-55 ack; mailbox quiet.**
 - **Build GREEN:** tmux `v02chat-sqlite` 07:08→07:49:54, log build-logs/v02chat-sqlite-a55-fresh-20261214.log (248k lines). All checks pass: SQLITE/GABBLE/ESPEAK_NG=y (.config.built); ELF scan 544 files, SSE 0 / half-float 0 / 3DNow! 0; import probe OK; chat-stack probe OK (gabble-0 — the v02chat discriminator per f04bb39); ssl probe OK; kernel config OK; SHA256SUMS == independent sha256sum. Full report: **reports/v02chat-sqlite-a55-green-2026-12-14.md**. tmux session killed after completion.
 - **New image:** `beetx-v02chat-xo1.img`, 2,017,460,224 B, sha256 **`43701aae311d0b7a2f321a91248ff133f1da57004e18dc06b080cef84d523087`**, at smarty `~/Build/Apps/buildroot/output/sdimage-v02chat/` (+ SHA256SUMS + BOOTFILES.sha256). Supersedes c89aaf11… (card in .152 stays in service until written).
@@ -580,6 +593,10 @@ Checklist (next run picks up here):
   `ea9f4e5985a39eafcc631b792ae7080c7d00d529df1c3de91b8fdd907cfbc986`, at
   `~/Build/Apps/buildroot/output/sdimage-xo4v02/`** (the B12b stack: sqlite3, gabble,
   espeak-ng, autoaudiosink — self-contained, any card >=2 GB takes it; raw dd is yours).
+  Note (2026-12-14): this Sugar image was built before the architect's double-click fix, so
+  Journal double-click resume is a known wart on it until the rebuild decision below; the
+  recommended B12a image is unaffected. Start the agent's serial capture script (named in the
+  checklist) before powering on.
   Follow `docs/XO4-BOOT-CHECKLIST.md`: only you write cards; the XO-4's console is a
   USB-serial adapter in its own USB port, so early boot shows only on screen and in pstore;
   keys are agent's. A boot without working sound still counts (A-52 fallback).
