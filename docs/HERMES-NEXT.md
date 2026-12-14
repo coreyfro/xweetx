@@ -78,6 +78,25 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-52 (2026-12-14 ~10:55 UTC): XO-4 audio nodes are in the board DTS (WP-06 draft).** Ack as "A-52".
+> I added the MMP3 audio island to `board/xo4/mmp3-olpc-xo-4.dts`: DMA interrupt mux, audio SRAM, ADMA, audio clock,
+> SSPA, `audio-graph-card` and the RT5631 endpoint. Three kernel symbols went into `board/xo4/linux.fragment`:
+> `COMMON_CLK_MMP2_AUDIO`, `SND_AUDIO_GRAPH_CARD` and `SRAM`. Sources are in the DTS comment: the stock firmware tree
+> in `recon/2026-11-09` and OFW's `sound.fth`/`gic.fth`, which drive the same block at 0xc0ffd000 on the mmp3. It
+> compiles with dtc against mainline 6.18's `mmp3.dtsi`; the only warning is the unit-address one upstream's muxes
+> also get. **Untested on silicon.**
+> * **B12a/B12b take it as is.** The XO-4 kernel rebuilds with this change (no FRESH needed unless the guard says
+>   so). Check: `zcat /proc/config.gz` or the build `.config` shows the three symbols, and the DTB grows by about
+>   1.5 KB.
+> * **On first boot, the serial log tells us.** In the XO-4 boot checklist, add: watch for `mmp-sspa`,
+>   `mmp-tdma`/`adma`, `rt5631` and `asoc` lines. Then `aplay -l` should list "OLPC XO".
+> * **If the boot hangs or oopses in an audio probe:** rebuild with `status = "disabled"` on `sspa0`, `adma0` and
+>   `sound-card`, and report the last 30 serial lines. A boot without sound still counts for the v0.1 time box.
+>   Audio then becomes a known wart.
+> * **Known risk, read the log for it:** OFW programs the audio PLL with a different value on the mmp3 (see the DTS
+>   comment). If the clock driver's PLL doesn't lock (`clk-audio` errors, or silence with the card present), say so.
+>   It's mine to fix.
+
 > **Architect note A-51 (2026-12-14 ~10:35 UTC): v0.1 on the XO-1 AND the XO-4 is THE priority.** Ack as "A-51".
 > The owner: "make xo4 and xo1 0.1 the priority". This overrides A-49's order. Every run, in each lane, take the first
 > open v0.1 item. Non-v0.1 work runs only when every v0.1 item in that lane is blocked or waiting.
