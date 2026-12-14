@@ -1,0 +1,40 @@
+From 8353de171e711c3265b9b88ca7240c95c93caf87 Mon Sep 17 00:00:00 2001
+From: XWEETX project <xweetx@local>
+Date: Sun, 13 Dec 2026 16:15:52 -0800
+Subject: [PATCH] xap-Dialog: NUL-init the window-name buffer with 0, not a
+ (char) NULL cast
+
+B5 attempt 6 (v02write-r6) died here:
+
+  xap_Dialog.cpp:270:24: error: cast from std::nullptr_t to char
+  loses precision [-fpermissive]
+    270 |         *pWindowName = (char) NULL;
+
+BuildWindowName initializes the buffer as an empty C string before
+strncpy fills it. Under C++11+ NULL is std::nullptr_t, and casting it
+to char is ill-formed (a hard error under GCC 14); the (char) NULL
+idiom predates that. The intent is plainly a NUL character, so write
+one: *pWindowName = 0. Same byte, same behavior, no cast.
+
+Scope: grep over src/ and plugins/ finds this as the ONLY (scalar) NULL
+cast in the tree, and no scalar "= NULL;" assignments.
+---
+ src/af/xap/xp/xap_Dialog.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/af/xap/xp/xap_Dialog.cpp b/src/af/xap/xp/xap_Dialog.cpp
+index dd210a8..0451783 100644
+--- a/src/af/xap/xp/xap_Dialog.cpp
++++ b/src/af/xap/xp/xap_Dialog.cpp
+@@ -267,7 +267,7 @@ XAP_Dialog_Modeless::BuildWindowName(char * pWindowName, const char * pDialogNam
+ // This function constructs and returns the window name of a modeless dialog by
+ // concatenating the active frame with the dialog name
+ 
+-	*pWindowName = (char) NULL;
++	*pWindowName = '\0'; // NUL-init; (char) NULL is ill-formed since C++11.
+ 	UT_UTF8String wn = UT_UTF8String(pDialogName);
+ 
+ 	XAP_Frame* pFrame = getActiveFrame();
+-- 
+2.53.0.697.g625c4fb2daa
+
