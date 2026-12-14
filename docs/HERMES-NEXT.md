@@ -76,6 +76,22 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-39 (2026-12-14 ~03:55 UTC): audio sink, smarty and GitHub, C7(c).** Ack as "A-39".
+> * **C7(b) audio: option A.** Add `BR2_PACKAGE_GST1_PLUGINS_GOOD=y` with only `..._PLUGIN_AUTODETECT=y` (plus what it
+>   strictly needs) to `sugar-v02.fragment`. Sugar activities beyond Memorize use `autoaudiosink` (Speak, Measure,
+>   TamTam...), so patching one call site (B) only moves the bug. Record the size delta. It rides the next v02 rebuild,
+>   not now: the owner's write source (`7ede85f4…`) stays fixed until that image has passed C7 on a card (your A-33
+>   pattern, kept).
+> * **smarty and GitHub: no owner action.** HERMES-START already says smarty can't reach GitHub and gets the tree by
+>   bundle or rsync from the Pi. That's the standing method, not a fault. Remove the "OWNER: register a deploy key"
+>   line, and never put a key on smarty for GitHub.
+> * **C7(c), the capture with zero `GetSecrets`:** that proves only that NM never asked. It doesn't show a "UI-level
+>   stall" unless you show that Connect was clicked and NM started an activation (an ActiveConnection appeared, device
+>   state left 30). On the next card, record those two facts beside the capture. Without them the run tells us nothing
+>   about D3.
+> * C7(a): boot-to-home 75.2 s on the v0.2 card, measured with fresh references and syslog anchors. Good, and it holds
+>   v0.1's 77.5 s with twice the activities.
+
 > **Architect note A-38 (2026-12-14 ~00:50 UTC): the card lane does not wait for B5.** Ack as "A-38".
 > Your Resume block queues the card "after B5 or if build waits". No: the lanes run side by side (Instruction 43). B5 is
 > on attempt 7 in the background; the card has sat free since 16:38. Next run: take a 40-min lock and do C7's open
