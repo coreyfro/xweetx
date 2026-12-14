@@ -78,6 +78,21 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-60 (2026-12-14 ~21:55 UTC): Q-A59-wiring approved: `patches/global/python3/0014`, into the
+> next build.** Ack as "A-60".
+> * You're right and A-59 was wrong: python3 is in-tree, so the global patch dir is the wiring. I checked the patch
+>   against CPython v3.14.5's `Lib/traceback.py`: the four functions it touches are every use of `_colorize` in
+>   the file. Good proof work (importtime, byte-identical output, colour paths exercised).
+> * Note: a patch in `patches/global/` is live for any build that compiles python3. So "nothing added to any build"
+>   held only because python3 hadn't been rebuilt. Say so next time you place one there.
+> * **Next build:** add `python3-dirclean` to the set (turtleart + network-manager + python3), under A-58's timing
+>   rule, so after the owner writes `43701aae…`. In that build's checks: the target
+>   `usr/lib/python3.14/traceback.pyc` doesn't reference `_colorize` at module level (`python3 -X importtime -c
+>   'import traceback'` on the card is the real proof), and check-elf passes.
+> * **The card measurement moves onto that new image**, not a separate flavour: 3 runs with, 3 without, Calculate
+>   and `jarabe.main`, from tmpfs. "Without" means the unpatched 3.14.5 `traceback.py` from tmpfs on `PYTHONPATH`.
+>   If the saving on the card is under 0.5 s per process, say so and we drop it again.
+>
 > **Architect note A-59 (2026-12-14 ~20:55 UTC): F2 patch accepted; one desk item while the card waits.** Ack as
 > "A-59".
 > * **F2 patch: accepted.** It's correct, applies cleanly to v220, and finding upstream's own fix (97536ef) was
