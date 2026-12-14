@@ -14,7 +14,8 @@
 # pentium2; SD image via scripts/mk-v02-sdimage.sh (output/sdimage-v02/beetx-v02pre-xo1.img).
 # The v0.1 image and its SHA256SUMS stay untouched. A-33 (2026-12-13): B3 (Terminal) and B4
 # (Read) folded into the v02 fragment; the FRESH rebuild carries both stacks and runs their
-# stack probes (terminal-stack, read-stack) below; the SD image it produces supersedes the
+# stack probes (terminal-stack, read-stack, and since the A-37 fold of B5 on
+# 2026-12-13, write-stack) below; the SD image it produces supersedes the
 # previous one (the old image is superseded, never on a card).
 # v02term (Instruction 43 B3, 2026-12-12) is the Terminal stack experiment: the v02 fragment plus
 # BR2_PACKAGE_VTE + the terminal activity, in its own output dir (output/xo1-v02term) so the
@@ -143,16 +144,16 @@ print("read-stack probe: OK")' || { echo "read-stack probe FAILED ($flavour)" >&
 fi
 # B5 (Instruction 43): the Write stack's own GI libraries -- the Abi-3.0 typelib from BR2_PACKAGE_ABIWORD
 # that write-activity's widgets.py requires (widgets.py: gi.require_version("Abi", "2.9"), falling back to
-# "3.0"). Kept out of the shared probe above because the other flavours have no AbiWord (it would fail
-# there); add it to the shared list only when the stack folds back into v02. Also checks the abiword
+# "3.0"). A-37 (2026-12-13) folded B5 into v02 after attempt 8 went green, so the probe runs for v02
+# as well (same pattern as the read-stack fold above). Also checks the abiword
 # binary and the installed activity -- the whole point of B5 is that this runs on an XO, not here.
-if [ "$flavour" = v02write ]; then
+if [ "$flavour" = v02write ] || [ "$flavour" = v02 ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, gi
 gi.require_version("Abi", "3.0"); importlib.import_module("gi.repository.Abi")
-print("write-stack probe: OK")' || { echo "v02write: write-stack probe FAILED" >&2; exit 6; }
-  [ -d "$O/target/usr/share/sugar/activities/Write.activity" ] || { echo "v02write: Write.activity not installed" >&2; exit 6; }
-  [ -x "$O/target/usr/bin/abiword" ] || { echo "v02write: abiword binary not installed" >&2; exit 6; }
+print("write-stack probe: OK")' || { echo "$flavour: write-stack probe FAILED" >&2; exit 6; }
+  [ -d "$O/target/usr/share/sugar/activities/Write.activity" ] || { echo "$flavour: Write.activity not installed" >&2; exit 6; }
+  [ -x "$O/target/usr/bin/abiword" ] || { echo "$flavour: abiword binary not installed" >&2; exit 6; }
 fi
 # v02 (A-29 delta 3): the ssl module must really import under pentium2 (no SSE) -- A-28's card
 # check found no TLS client at all in v0.1; this delta adds it, and this probe is where a

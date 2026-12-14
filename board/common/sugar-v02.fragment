@@ -188,3 +188,23 @@ BR2_PACKAGE_POPPLER=y
 BR2_PACKAGE_SUGAR_ACTIVITY_READ=y
 # pycairo: readactivity.py imports cairo at the top level (readactivity.py:27).
 BR2_PACKAGE_PYTHON_PYCAIRO=y
+
+# --- A-37 fold of B5 (2026-12-13): the Write stack, now part of v02 ---
+# Was sugar-v02write.fragment's delta, verbatim. B5 attempt 8 went GREEN on
+# 2026-12-13 (walls 1-7 cleared; rsvg dropped -- its plugin.m4 cannot build
+# under the gtk toolkit; report below), so per A-37 the v02 rebuild carries
+# Write. A-37's three fixes ride along automatically: sugar-toolkit-gtk3 0006
+# (network.py import) and the sugar3 global 0005 (Journal title edit) are in
+# their package/global dirs, and sugar-activity-terminal 0001 (environ guard)
+# applies when the Terminal activity above builds. Spell checking is off by
+# absence (no enchant in the tree); recorded in reports/. Open cost note from
+# the B5 record, unchanged by the fold: ~90 MB of unused boost headers land in
+# target; trimming them is a post-green size pass (architect's call).
+BR2_PACKAGE_GSF=y
+BR2_PACKAGE_WV=y
+BR2_PACKAGE_ABIWORD=y
+BR2_PACKAGE_SUGAR_ACTIVITY_WRITE=y
+BR2_PACKAGE_LIBXSLT=y
+BR2_PACKAGE_JPEG=y
+BR2_PACKAGE_LIBJPEG=y
+BR2_PACKAGE_BOOST=y
