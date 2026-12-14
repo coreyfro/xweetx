@@ -1,5 +1,5 @@
 #!/bin/bash
-# tools/build.sh classic|modern|v01|v02|v02term|v02read|v02write [BUILDROOT_DIR]
+# tools/build.sh classic|modern|v01|v02|v02term|v02read|v02write|v02chat [BUILDROOT_DIR]
 #
 # The only way to build an XO-1 image (2026-12-08): always from configs/xo1_defconfig plus one checked-in
 # fragment (board/common/sugar-<flavour>.fragment), never from a hand-edited .config. A hand-edited .config
@@ -34,6 +34,12 @@
 # dir (output/xo1-v02write). Same import + ssl probes and kernel check as v02, plus a B5-specific
 # probe that loads the Abi-3.0 typelib under pentium2 and checks the abiword binary and
 # Write.activity are installed; no SD image from this flavour until the stack is folded back into v02.
+# v02chat (Instruction 43 B6, 2026-12-13) is the Chat collaboration stack: the v02 fragment plus
+# BR2_PACKAGE_TELEPATHY_GABBLE (gabble 0.16.7 + its bundled Wocky submodule -- the XMPP connection
+# manager Chat talks through; salut/MC 5/AccountManager are already in the v02 base), in its own
+# output dir (output/xo1-v02chat). Same import + ssl probes and kernel check as v02, plus a B6
+# probe that checks the gabble binary and service registration next to the MC/AccountManager/salut
+# services; no SD image from this flavour until the stack is folded into v02 (A-33 pattern).
 #
 # Output: output/xo1-<flavour> in the Buildroot tree. Runs on smarty in the memory-capped scope (docs/SMARTY.md)
 # and refuses to start with under 10 GB available. After the build: every fragment line must be in .config,
@@ -45,7 +51,7 @@
 # 12 jobs in a 24 GB scope, and refuses to start under 30 GB available, so it can never meet a running model
 # server. Two dedicated builds fit side by side. Default (shared mode): 4 jobs, 4 GB, 10 GB gate.
 set -eu
-flavour=${1:?usage: tools/build.sh classic|modern|v01|v02|v02term|v02read|v02write [BUILDROOT_DIR]}
+flavour=${1:?usage: tools/build.sh classic|modern|v01|v02|v02term|v02read|v02write|v02chat [BUILDROOT_DIR]}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 BR=$(cd "${2:-$EXT/../buildroot}" && pwd)
 frag=$EXT/board/common/sugar-$flavour.fragment
@@ -90,7 +96,7 @@ XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # Modern: the Python modules and GI libraries jarabe needs must load on a CPU without SSE (QEMU user mode,
 # pentium2). Catches a stdlib module left out by a config option (attempt 12) or a missing typelib (the first
 # real-hardware boot, 2026-12-08) before the tree goes near an XO. v01 runs the same stack, so the same probe.
-if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ]; then
+if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, xml.parsers.expat, dbus, sugar3, jarabe, gi
 # Optional stdlib C modules activities need (attempt 22: Memorize died on zipfile without zlib).
@@ -155,16 +161,28 @@ print("write-stack probe: OK")' || { echo "$flavour: write-stack probe FAILED" >
   [ -d "$O/target/usr/share/sugar/activities/Write.activity" ] || { echo "$flavour: Write.activity not installed" >&2; exit 6; }
   [ -x "$O/target/usr/bin/abiword" ] || { echo "$flavour: abiword binary not installed" >&2; exit 6; }
 fi
+# B6 (Instruction 43): the Chat collaboration stack. Gabble registers as MC 5's XMPP connection
+# manager; the probe checks its binary and service registration next to the MC/AccountManager/
+# salut services v02 already ships -- the "with introspection" half of the queue's B6 check.
+if [ "$flavour" = v02chat ]; then
+  GFOUND=$(find "$O/target/usr/lib/telepathy" "$O/target/usr/share/telepathy" "$O/target/usr/share/dbus-1" -name '*gabble*' 2>/dev/null)
+  echo "$GFOUND" | grep -q "lib/telepathy" || { echo "v02chat: gabble binary not installed under target/usr/lib/telepathy" >&2; exit 6; }
+  echo "$GFOUND" | grep -qE '\.(manager|service)$' || { echo "v02chat: gabble service registration (.manager/.service) not installed" >&2; exit 6; }
+  for svc in MissionControl5 AccountManager salut; do
+    find "$O/target/usr/share" \( -name "*${svc}*.service" -o -name "*${svc}*.manager" \) 2>/dev/null | grep -q . || { echo "v02chat: $svc service not installed" >&2; exit 6; }
+  done
+  echo "chat-stack probe: OK ($(echo "$GFOUND" | head -1))"
+fi
 # v02 (A-29 delta 3): the ssl module must really import under pentium2 (no SSE) -- A-28's card
 # check found no TLS client at all in v0.1; this delta adds it, and this probe is where a
 # missing or broken one gets caught before the tree goes near an XO.
-if [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ]; then
+if [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c 'import ssl; print("ssl probe: OK,", ssl.OPENSSL_VERSION)' || { echo "v02 line: ssl probe FAILED" >&2; exit 6; }
 fi
 # v01 (Instruction 41): the image's kernel must be the one 38 measured as 'devmem' -- verify it in
 # the built kernel's config, don't assume. Then build the XO-1-only SD image. v02 keeps the same
 # kernel requirement and builds its own SD image name (beetx-v02pre-xo1.img).
-if [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ]; then
+if [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ]; then
   KCONF=$(ls "$O"/build/linux-*/.config 2>/dev/null | head -1)
   [ -n "$KCONF" ] || { echo "kernel: no built kernel config found under $O/build" >&2; exit 7; }
   for opt in CONFIG_X86_MSR CONFIG_X86_IOPL_IOPERM CONFIG_DEVMEM CONFIG_STRICT_DEVMEM; do
@@ -182,6 +200,7 @@ if [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [
     v02read) echo "v02read: no SD image (rootfs + checks are the milestone; see the fragment header)" ;;
     # B5 milestone = rootfs + checks in output/xo1-v02write; same reasoning as v02read.
     v02write) echo "v02write: no SD image (rootfs + checks are the milestone; see the fragment header)" ;;
+    v02chat) echo "v02chat: no SD image (rootfs + checks are the milestone; fold into v02 later per A-33)" ;;
   esac
 fi
 for f in rootfs.tar rootfs.ext2; do [ -f "$O/images/$f" ] && echo "$f: $(sha256sum "$O/images/$f")"; done
