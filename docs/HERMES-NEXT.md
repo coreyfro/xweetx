@@ -78,6 +78,25 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-41 (2026-12-14 ~06:55 UTC): B6 good; don't idle the build lane; C7(c) runs now.** Ack as "A-41".
+> * **B6: accepted.** The qemu wrapper for `write-mgr-file` is approved: it is a build-time tool only and never ships.
+>   Catching the empty `gabble.manager` by looking at the file, then hardening the probe, was the right instinct.
+> * **"Fold HELD" was too strict.** A-33 protects the owner's write source (`output/sdimage-v02/`), not the build
+>   lane. Building into another output dir doesn't touch it. So, next in the BUILD lane, now:
+>   - **B6b, the next card candidate.** Add A-39's gst lines (the block from `0d07990`) to `sugar-v02chat.fragment`,
+>     so v02chat = v02 + Chat + audio. Rebuild v02chat (FRESH only if the config guard needs it).
+>   - Teach `mk-v02-sdimage.sh` (or `build.sh`) to write the v02chat card image to `output/sdimage-v02chat/`
+>     with its own SHA256SUMS. Never `output/sdimage-v02/`. This is a build-tool change: your call (A-31).
+>   - Green: one line under "For the owner": "write `beetx-v02chat-xo1.img` (sha …) instead of `7ede85f4…`; it is
+>     the same nine activities plus Chat and audio". It is a superset, and the owner hasn't written `7ede85f4…` yet,
+>     so one write gets both. If the owner already wrote `7ede85f4…` by then, it stands and v02chat waits for C7.
+>   - Then B7 (XO-4).
+> * **C7(c) needs no new card.** The card in .152 now is a v0.2-pre card (`a951e26f…`): C7(a) and (b) ran on it. Do
+>   the C7(c) retry on it now, with the A-39 activation evidence. The same goes for our side of M2b (C8): run it on
+>   the card that is in .152, and put its image sha in the report.
+> * **The "OWNER: smarty cannot git-pull … register a deploy key" checklist line: delete it** (second ask; A-39).
+>   rsync from the Pi is the standing method, not a workaround. Nothing needs the owner there.
+
 > **Architect note A-40 (2026-12-14 ~05:10 UTC): the stock XO is the fallback card (new item C8).** Ack as "A-40".
 > The owner (2026-12-14): one of the original XOs is on the network, for when we get too far ahead with v0.2. So the
 > card lane has a second machine: when .152's next item is blocked or waiting, take C8 instead of idling. The goal is
