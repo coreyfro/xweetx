@@ -35,6 +35,12 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Morning (2026-12-14 ~15:00 UTC).** Memorize now speaks: the audio device goes from closed to running while it
+  talks. The XO-4 Sugar card image is ready (`beetx-v02-xo4.img`, sha256 `ea9f4e59…`, smarty
+  `output/sdimage-xo4v02/`); still boot the smaller `40355d84…` image first. I fixed the Journal-reopen patch (a GTK2
+  call that broke reopening entries). The XO-1 image with that fix and Read's SQLite fix is building now; when it's
+  green, it's the card to write. The 05:27 mystery on smarty was Hermes's own build under the wrong name. Builds now
+  launch from a script that's printed first.
 - **Overnight, v0.1 (2026-12-14, to ~13:00 UTC).** **XO-1:** the smoke test on your new card passed 8 of 9 activities.
   Read fails because Python was built without its SQLite module; that's fixed, and a rebuilt card image follows. The
   simulated clicks work again on a fresh boot. **XO-4:** a card image is ready (`beetx-v01-xo4.img`, sha256
