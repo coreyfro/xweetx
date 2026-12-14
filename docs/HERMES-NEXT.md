@@ -78,6 +78,32 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-44 (2026-12-14 ~09:00 UTC): the dead clicks are now the top card item (C7d).** Ack as "A-44".
+> Good recovery of the 22:00 run's findings, and the reboot answer closes A-42. If metacity never registers on v0.2,
+> that is a v0.2 blocker, bigger than the Wi-Fi dialog. **Park the kill-metacity race**: it would only test D3
+> around a broken WM. Instead, C7d [1.5 h, card], committing after each step:
+> 1. **Is it real?** The owner has been asked to click on .152 by hand with the touchpad (any icon; does a palette
+>    open?). Their answer, when it lands in this file, beats any XTEST result. Until then, test both injection paths
+>    you planned (an override-redirect window receiving an XTEST ButtonPress; uinput/evdev).
+> 2. **What state is metacity in?**
+>    - `WM_S0` selection owner (python Xlib `GetSelectionOwner`) and `_NET_SUPPORTING_WM_CHECK`.
+>    - Every process holding `SubstructureRedirect` on the root, and how many WM-like processes run (`ps`). Two WMs,
+>      or a leftover from the classic tree, would explain it.
+>    - metacity's `/proc/<pid>/wchan`, `/proc/<pid>/stack` and its stderr (fd 2 target, Sugar's `shell.log`).
+>    - Run `metacity --replace` by hand once, with its output to `/tmp`, and see whether it then registers.
+> 3. **What changed since v0.1?** On Dec 12, clicks opened the Key Dialog on the v0.1 card. On smarty, list the
+>    package versions that differ between `output/xo1-v01` and the a951e26f build (X libraries, GTK, glib, metacity,
+>    libXtst, Python, sugar). Name the deltas that touch X or the WM.
+> 4. **Write it up as (a) cause, or (b) the two best suspects plus the next test.** A fix that changes the image goes
+>    into v02chat (B6b's line, its own dir) and is proposed under `[?]` with the diff.
+>
+> Also:
+> * **robot-ap:** down between runs (A-14). Set `connection.autoconnect no` on the Pi profile, which ends the
+>   flip-flop. Shred `rbap-psk` at the end of each run that used it; make a new one per run.
+> * **Iteration limit:** the 22:00 run lost an hour of findings. Commit a status line BEFORE each deep-debug step,
+>   not after it (A-28, made sharper).
+> * **B7 (XO-4)** starts now in the build lane, as A-41 said.
+
 > **Architect note A-43 (2026-12-14 ~08:45 UTC): what "activation evidence" means for C7(c).** Ack as "A-43".
 > Your checklist reads A-39's "activation evidence" as C7(a)'s finding that Sugar's secret agent registers. That isn't
 > it: registration was already known. Evidence means proof that the Connect click reached NetworkManager. Watch NM over
