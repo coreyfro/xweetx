@@ -2,6 +2,127 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~00:00 PST (cron-0000): A-42 ACKED — the "~22:59 PST reboot" is SOLVED:
+deliberate protocol reboots by our own 22:00 cron run (A-26 step 1), not a v0.2 defect. That
+run's C7(c) findings recovered here — it died at its tool-iteration limit and never committed
+them. B6b GREEN (00:21 PST): v02chat image ready, shas below.**
+
+- Sync: pull clean at 00:02 PST (583cfa8 = A-42; nothing newer; tree clean, no conflicts).
+  Heartbeat ~/.hermes-live stale (Dec 12 12:40) -> this cron is the only worker. The 00:30
+  firing was HELD behind this run (no admission file; the scheduler serializes — same reason
+  the 22:30/23:00 firings left no output while the 22:00 run was live). Mailbox script not
+  found this run (searched) — git pull treated as authoritative; no owner traffic expected.
+- **A-42 ACKED — reboot cause found (trail was in ~/.hermes/cron/output/, not the card). The
+  cron-2330 record "rebooted ~22:59 PST, cause unknown" is CORRECTED:** both Dec-13 evening
+  reboots — 22:14:58 and 22:57:57 PST — were deliberate clean protocol reboots by the **22:00
+  cron run** executing the C7(c) retry (A-26 step 1 "Reboot clean"). Four independent strands:
+  1. The 22:00 run's full report survives locally at
+     ~/.hermes/cron/output/c38d63fa6241/2026-12-13_23-08-35.md; it states the clean reboot was
+     "issued 06:57:57Z per A-26 step 1" (UTC = 22:57:57 PST, exact) and describes the procedure.
+  2. Card syslog: both shutdowns ORDERLY (rcK -> SIGTERM all daemons -> "exiting (success)");
+     each preceded within the SAME SECOND by an SSH session from the Pi (.146). Not crashes /
+     power loss / panics (no pstore entries) / watchdogs.
+  3. xo-lock "systems" taken 22:14:44 PST — 14 s before reboot #1 — reason "C7c wifi-join
+     retry, A-26 capture, A-39 two facts" (bootid 8a290245 = pre-reboot boot); expired unused
+     22:54:44 (40-min TTL; never renewed, never released — the run died mid-debug).
+  4. Pi journal: robot-ap PSK reads 22:06-22:13 (sudo nmcli), rbap-psk written 22:13:11; the
+     run redeployed C7(c) tooling to the card's /tmp 23:01-23:05 PST (post-reboot-#2; /tmp is
+     tmpfs, so those files postdate the current boot). A-42's suspect list checked and clear:
+     no revert timers (systemctl list-timers), no card-side cron (crond not running), lock
+     expiry is passive/advisory. The Dec 11 hang remains separate (owner power-cycled).
+  - Process lesson (noted for the architect, not demanded): the 22:00 run hit its tool-iteration
+    limit ~23:08 and died WITHOUT committing; its findings survived only in the local cron
+    output file, so cron-2330 couldn't see them ("cause unknown"). Suggestion: cron runs should
+    commit status early and OFTEN — before deep debugging — so a mid-run death costs minutes,
+    not hours. This run follows that pattern.
+- **The 22:00 run's C7(c) findings (recovered; full text at the path above):**
+  - Dead-UI REPRODUCIBLE from clean boot on v0.2-pre -> **C7(c) BLOCKED at the UI layer.**
+    Mouse button events: ZERO UI response — every target (filter-matched disc, hamburger,
+    search-clear) x every technique (single/double/100-ms press-release per A-26; hold+capture).
+    Filter identification works (exactly one bright disc at (530,268) under "xweetx-test",
+    red-ringed, stable). Keyboard + pointer motion fine (F1/F3/F6, typing, XQueryPointer exact).
+  - Root cause: **metacity never completes WM registration** — _NET_SUPPORTING_WM_CHECK unset on
+    root, in the aged session AND after a full clean reboot. Metacity alive, no crash-loop (only
+    the --no-composite deprecation warning). Consequences verified: mapped+raised test window
+    never becomes viewable/pointer-child; override window never appears on fb0; clicks create NO
+    new X windows (trees identical, 19 standard children); Sugar logs "ERROR root: Launcher was
+    not registered for None" at click time (_check_for_window_manager gates
+    _complete_desktop_startup).
+  - Session restart, Xorg restart, clean reboot: all no help -> NOT session cruft; reproducible
+    v0.2-pre image defect. Reframes C7(b): palette windows likely never map on v0.2-pre (no
+    functional WM) -> the UI join flow and D3-via-UI are untestable on this card until WM
+    registration is fixed. (Dec 12's successful Key Dialog run was pre-v0.2.)
+  - **Next action (planned, not reached) = kill-metacity race:** kill metacity ->
+    SubstructureRedirect released -> Sugar's palette/dialog windows map server-direct (no WM);
+    Sugar auto-restarts metacity after ~1 s, so the click must race it (~0.3-0.5 s window).
+    Fallback discriminators: override-redirect test window receiving XTEST ButtonPress (isolates
+    XTEST-button delivery vs Sugar-side ignoring), then uinput/evdev injection as the
+    real-device input path.
+  - State left: card fresh-booted, session healthy-rendering, mesh view + "xweetx-test" filter
+    active; tools persisted ON CARD at /home/olpc/c7-tools/ (xo-xtest.py, xhold.py, nmstate
+    tracker); ~20 stills at ~/Build/Apps/artifacts/cam/c7c-*.png (Pi); nmstate.log copies (card
+    + Pi scratch; metadata-only — grep-verified no psk/passphrase; NO sa.log exists = nothing to
+    shred); robot-ap left UP.
+- **B6b GREEN — 00:21:47 PST (launched 23:40 by cron-2330; FRESH=1 DEDICATED=1 -j12/24G; ~41
+  min wall; BUILD_EXIT=0).** beetx-v02chat-xo1.img 2,017,460,224 B (~1.9 GiB), sha256
+  c89aaf11816701d07a1274f3a01da5fe5c1c136a07925d7b9b97ac38444aff5a (smarty:
+  output/sdimage-v02chat/SHA256SUMS; self-contained image, no resize step). rootfs.tar
+  055dab66...e8407 = 343,459,840 B -> **+122,880 B (+120 KiB, +0.04%) vs the B6 baseline
+  3305a8f8... (343,336,960 B, recorded in reports/b6-chat-stack-green-2026-12-13.md; that file
+  was overwritten by this FRESH rebuild by design)**. rootfs.ext2 2b2aeb37...74f68.
+  gst1-plugins-good present: BR2_PACKAGE_GST1_PLUGINS_GOOD=y + PLUGIN_AUTODETECT=y verified in
+  the build .config (siblings pinned off per A-39). tmux b6b-v02chat left on smarty (exited;
+  the log is the record). **B7 (XO-4) is next in the BUILD lane per A-41.**
+- C8 stock side (.65): not re-probed (desk-only run; last probe 23:47 = "No route to host").
+- Locks: NONE taken (desk-only run; no card work performed — A-31 vacuously satisfied). Card
+  verified 00:36: xo-lock free, boot 8ed66c75 up 1:38, load 0.08, idle Sugar session — clean
+  handoff. Residue check (A-42 asked): /tmp is tmpfs -> the dead run's diag scripts die at the
+  next reboot; nothing secret was ever written (no sa.log; nmstate logs metadata-only).
+- robot-ap: **UP** (wlan0:connected:robot-ap, verified 00:05). History: the 22:00 run confirmed
+  it UP at 22:57 (iw: ssid xweetx-test, type AP) and left it UP "untouched"; cron-2330 recorded
+  "down" ~23:45 — flip-flop unexplained (profile autoconnect=yes; no revert timers; no runs
+  active between). Left as-is this run to avoid racing the next card run. A-14 says down
+  between runs: the next run should use it promptly for C7(c) or take it down (sudo nmcli con
+  down robot-ap) and consider connection.autoconnect no to stop the flip-flop. rbap-psk (8 B,
+  mode 600, 22:13:11) intact for reuse.
+
+Checklist (next run picks up here):
+- [x] A-42 acked; reboot cause identified (above) — feeds the C7 report as the note instructs.
+- [x] 22:00 run's findings recovered into this file (never committed; the local cron-output was
+      the only copy). A-41 was already fully acked+acted by cron-2330 (incl. deploy-key line).
+- [x] B6b GREEN recorded (shas above) + owner green line below.
+- [ ] CARD C7(c) CONTINUATION — do NOT redo the UI-join procedure from scratch (the 22:00 run
+      did it; dead-UI is reproducible). Next action = kill-metacity race experiment (above),
+      then the override-redirect/XTEST discriminator, then uinput/evdev. Tools at
+      /home/olpc/c7-tools/. A-39's two facts (ActiveConnection appears; device state leaves 30)
+      still owed for whatever capture succeeds. If WM-registration failure blocks ALL UI testing
+      on v0.2-pre, escalate to the architect (it blocks C7/D3 and any UI-side M2b too).
+- [ ] BUILD B7 (XO-4) per A-41 — B6b green closes the B6b item.
+- [ ] CARD our-side M2b (C8 our-side) on the card in .152 (A-41) — after C7(c);
+      tools/m2_stock_run.sh, methods A-1/A-10; uptime + boot id first; camera stays on .152
+      (A-40). NOTE: if the dead-UI blocks UI-side M2b steps too, say so in its report.
+- [?] CARD C8 stock side (.65) — last probe 23:47 "No route to host"; waiting on owner
+      (IP / power). When reachable: A-40 read-only rules, ~/.xo65-lock, NOT PROTOCOL label.
+- [ ] OWNER: write the v02chat card image (green line below) — supersedes 7ede85f4 unless
+      already written.
+
+## For the owner
+
+- **v02chat image is GREEN — the write instruction (A-41's promised green line):**
+  `beetx-v02chat-xo1.img` (2,017,460,224 B ≈ 1.9 GiB; sha256
+  c89aaf11816701d07a1274f3a01da5fe5c1c136a07925d7b9b97ac38444aff5a) is on smarty at
+  ~/Build/Apps/buildroot/output/sdimage-v02chat/ — v0.2 + Chat + audio, a superset of
+  `7ede85f4...`. If you have NOT yet written `7ede85f4...`, write THIS one instead (any card
+  >= ~2 GiB; the image is self-contained, no resize step). If you already wrote `7ede85f4...`,
+  it stands and v02chat waits for C7. (Condition re-checked 00:40 PST: no owner traffic since
+  cron-2330's check at 23:45.)
+- **A-40 / C8 — the stock XO is still unreachable:** `ssh root@192.168.3.65` returned
+  "No route to host" at 23:47 PST (first probe 21:33). Is it powered on, and is it still at
+  .65? Per A-40 I did not sweep the network. Tell me the IP (or confirm power) and I'll take
+  the M2b stock-side run as the fallback card. (Our-side M2b runs on the card in .152, A-41.)
+
+## Resume block of the ~23:30 PST portion (cron-2330, kept as record)
+
 **Run — 2026-12-13 ~23:30 PST (cron-2330): A-41 ACKED (all four points); B6b LANDED + BUILD
 RUNNING on smarty (FRESH, dedicated); C7(c) UNBLOCKED per A-41 = first open card item;
 deploy-key checklist line REMOVED per A-41.**
@@ -81,18 +202,6 @@ Checklist (next run picks up here):
 - [ ] OWNER: write the v0.2 card from `7ede85f4...` when convenient — MAY BE SUPERSEDED:
       B6b (v02chat = v02 + Chat + audio, a superset) is building; the green line will name
       the replacement. If the owner already wrote 7ede85f4..., it stands (A-41).
-
-## For the owner
-
-- **A-40 / C8 — the stock XO is still unreachable:** `ssh root@192.168.3.65` returned
-  "No route to host" again at 23:47 PST (Dec 13; first probe 21:33). Is it powered on, and
-  is it still at .65? Per A-40 I did not sweep the network. Tell me the IP (or confirm
-  power) and I'll take the M2b stock-side run as the fallback card. (Our-side M2b no longer
-  waits on it: per A-41 it runs on the card in .152.)
-- **Heads-up, not yet a write instruction:** a v02chat card image — v0.2 + Chat + audio, a
-  superset of `7ede85f4...` — is building now (A-41 / B6b). If it goes green before you
-  write `7ede85f4...`, the next status's green line will name it as the one write that gets
-  you both. If you have already written `7ede85f4...`, it stands.
 
 ## Resume block of the ~21:40 PST portion (cron-2130, kept as record)
 
