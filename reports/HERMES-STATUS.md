@@ -2,25 +2,29 @@
 
 ## Resume here
 
-**Run — 2026-12-13 ~16:10 PST (cron-1530): pulled e96cb5b..512587c (A-37 + v0.2-preview results).
+**Run — 2026-12-13 ~16:12 PST (cron-1530): pulled e96cb5b..512587c (A-37 + v0.2-preview results).
 A-37 acked: all three approved fixes landed as patches+commits — Fix 1 Read/network.py
 (1c0b3ef, runtime-proven on target py3.14.5: unpatched reproduces the ImportError, patched
 imports OK; SocketServer/urllib2 absent; deprecated split*/currentThread present in 3.14, left
 alone), Fix 2 Terminal /proc-environ guard (0c4f201), Fix 3 D9 Journal -> sugar3 0005 (b30bb3c,
 dry-run clean; upstream-draft copy keeps its header). A-37 question answered: /etc/beetx-release
 does NOT exist anywhere in the repo or on the card — version identity = SD image name + SHA256SUMS
-only; adding a release file is the architect's call ([?] asked). B5: attempt 4 root-caused —
-goffice-bits go-combo-box.c:176 vs glib >=2.76's type-preserving g_object_ref macro + GCC 14
-hard error; fixed with the G_OBJECT cast the code always meant (d19ab09, same pointer, zero
-runtime change; only such site; bits2 unaffected). **Attempt 5 RUNNING since 15:59** (tmux
-v02write-r5 on smarty, DEDICATED resume, abiword dircleaned; log
-~/Build/Apps/build-logs/v02write-attempt5-20261213.log).** Full write-up:
+only; adding a release file is the architect's call ([?] asked). B5 chain: attempt 4 died on
+goffice-bits go-combo-box.c:176 vs glib >=2.76 type-preserving g_object_ref + GCC 14 -> fixed with
+the G_OBJECT cast (d19ab09). Attempt 5 cleared goffice (CCLD libgoffice.la OK) but died one layer
+deeper in AbiWord's own C++: ut_jpeg.cpp:105 returns libjpeg's boolean, an ENUM under C++ (jmorecfg.h
+int typedef is the C branch), so "return 1;" is invalid int->enum; "return TRUE;" also fails because
+glib.h (included first) defines TRUE as (!FALSE)=bool. Both modes reproduced on the target toolchain;
+fixed with static_cast<boolean>(1) (83d7717, object compiles clean). **Attempt 6 RUNNING since 16:10**
+(tmux v02write-r6 on smarty, DEDICATED resume, abiword dircleaned so Buildroot applies patches 0001+0002
+fresh; log ~/Build/Apps/build-logs/v02write-attempt6-20261213.log).** Full write-up:
 reports/a37-response-b5-attempt5-2026-12-13.md.**
 
 Checklist (next run picks up here):
-- [ ] BUILD lane: poll attempt 5 (boundary glances). Green -> report B5 green, then ONE v02
-      rebuild with the three A-37 fixes + Write per A-37's order; owner writes the card. Red ->
-      root-cause per A-31, attempt 6 only if a clean fix exists.
+- [ ] BUILD lane: poll attempt 6 (boundary glances). Green (abiword builds -> Write activity ->
+      v02write probe) -> report B5 green, then ONE v02 rebuild with the three A-37 fixes + Write per
+      A-37's order; owner writes the card. Red -> root-cause per A-31, attempt 7 only if a clean fix
+      exists. (Walls cleared so far: 1 fetch/config, 2 libtoolize, 3 boost, 4 goffice, 5 ut_jpeg.)
 - [ ] CARD lane (after B5 or if build waits): owner-aware run under 40-min lock. Owner was ACTIVE
       at ~15:50 (Sugar session, TurtleArt) — re-check before touching anything. Leftovers from
       the interrupted 14:30 run: kill dbus-monitor (pid 446), shred /tmp/sa.log; then C7 Wi-Fi

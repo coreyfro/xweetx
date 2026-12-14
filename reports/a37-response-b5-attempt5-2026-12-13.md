@@ -109,13 +109,40 @@ Recorded per A-31's standing rule (build-compat fix inside an approved item; not
 user-visible). Recipe notes added to `package/abiword/abiword.mk` alongside the attempt-2/3
 notes.
 
-**Attempt 5**: started 15:59 PST, tmux `v02write-r5` on smarty, `DEDICATED=1` (57 GB available,
-model off), RESUME (no FRESH — attempt 4's artifacts up to abiword are intact; `abiword-dirclean`
-first so the new patch applies on re-extract). Log:
-`~/Build/Apps/build-logs/v02write-attempt5-20261213.log`. Expected path: re-extract → patch →
-POST_EXTRACT hooks → autoreconf → configure → goffice-bits (the test) → AbiWord → Write activity
-→ probes. Next run: boundary glance; if green, report B5 green and prep the v02 rebuild per
-A-37's order.
+**Attempt 5** (15:59, tmux v02write-r5) **cleared goffice** — `CCLD libgoffice.la` succeeded, so
+the G_OBJECT fix is confirmed — then died one layer deeper, in AbiWord's own C++ (fifth wall):
+
+```
+ut_jpeg.cpp:105:16: error: invalid conversion from 'int' to 'boolean' [-fpermissive]
+  105 |         return 1; // boolean is a libjpeg type that is an int.
+```
+
+Root cause (reproduced both ways on the target toolchain, not remembered):
+
+- `_jpegFillInputBuffer` returns libjpeg's `boolean`. `jmorecfg.h` types it `typedef int` only in
+  the C branch; under C++ (FALSE/TRUE not already predefined — the case here, since ut_jpeg.cpp
+  includes jpeglib.h before glib.h) it is `typedef enum { FALSE = 0, TRUE = 1 } boolean`. An
+  int -> enum conversion is invalid in C++, so the bare literal `1` fails. The source comment
+  ("boolean is ... an int") was written for the C branch.
+- The obvious `return TRUE;` is **also** wrong: by line 105 glib.h has been included (via
+  ut_bytebuf.h -> libgsf) and defines `TRUE` as the macro `(!FALSE)`, i.e. a C++ `bool` —
+  "cannot convert 'bool' to 'boolean'" (verified by compiling).
+
+Fix: `return static_cast<boolean>(1);` (package patch 0002) — an explicit conversion valid
+whichever branch typed `boolean` (enum or int) and regardless of what `TRUE` expands to in the TU.
+Same cast idiom the file already uses for its `jpeg_read_header` calls (lines 164/192). Single
+return path in the function; no other boolean-function int-literal returns in the file. **Object
+compiles clean under the v02write cross toolchain** (`make ut_jpeg.lo` -> RC 0, `.libs/ut_jpeg.o`
+built; only a pre-existing unused-variable warning remains). Recorded per A-31.
+
+**Attempt 6**: started 16:10 PST, tmux `v02write-r6` on smarty, `DEDICATED=1` (57 GB available,
+model off), RESUME (no FRESH — attempt 4/5's artifacts up to abiword are intact; `abiword-dirclean`
+first so Buildroot re-extracts and applies patches 0001+0002 itself — a clean end-to-end
+verification rather than trusting the manual edit). Log:
+`~/Build/Apps/build-logs/v02write-attempt6-20261213.log`. Expected path: re-extract → apply
+0001+0002 → POST_EXTRACT hooks → autoreconf → configure → goffice-bits → AbiWord C++ (past
+ut_jpeg) → Write activity → probes. Next run: boundary glance; if green, report B5 green and prep
+the v02 rebuild per A-37's order.
 
 ## Card state (read-only this run; no card changes — the owner is using it)
 
@@ -133,8 +160,8 @@ A-37's order.
 
 ## Next actions (instruction 43 lanes, computed)
 
-1. BUILD: poll attempt 5 (boundary glances only); on green → report + prep the single v02 rebuild
-   (three fixes + Write) per A-37; on red → root-cause per A-31, attempt 6 if a clean fix exists.
+1. BUILD: poll attempt 6 (boundary glances only); on green → report + prep the single v02 rebuild
+   (three fixes + Write) per A-37; on red → root-cause per A-31, attempt 7 only if a clean fix exists.
 2. CARD (after B5 or if the build lane waits): owner-aware card run under a 40-min lock —
    leftovers cleanup (dbus-monitor + sa.log), C7 Wi-Fi join redo with A-26 capture (settles D3),
    Memorize-speaks evidence (ALSA/pactl/aplay or espeak PLAYING), boot-to-home on camera with a
