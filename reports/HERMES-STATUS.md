@@ -2,6 +2,43 @@
 
 ## Resume here
 
+**Run — 2026-12-13 ~18:05 PST (cron-1800): pulled 3bd9531 — STATUS.md only; HERMES-NEXT/START
+unchanged since A-38 (1e11c6a, acked by the 16:55 run): nothing new to ack; check-mailbox 43 exit 1.
+BUILD LANE MILESTONE RECORDED: the v02 A-37+Write rebuild (kicked off behind the d3d12fd fold per
+A-37) went GREEN 17:48:59 PST — nine activities (v0.1's six + Terminal + Read + Write), A-37's
+three fixes verified applied in the log (toolkit 0006 @231363, terminal 0001 @232452, sugar3 0005
+@233214), all gates PASS (check-elf 538 ELF / 0 SSE; import/terminal/read/write/ssl probes OK;
+kernel config ok), zero errors after the final PASS. Image `beetx-v02pre-xo1.img` sha256
+`7ede85f4…`, 2,017,460,224 B — same geometry as the card in hand, fits 2 GB; SHA256SUMS re-verified
+to match. RECORD CORRECTION: B5's "three plugins incl. openxml" overclaimed — the approved recipe
+(a6a1dfb) enables opendocument+loadbindings only; the v02write target's openxml.so was a stale
+pre-17980e2 artifact (attempt-8 log: zero openxml compile/install lines). Fresh v02 matches the
+recipe; Write handles ODT + load/save bindings, no .docx import (architect's call if ever wanted).
+Report: reports/v02-a37-write-rebuild-green-2026-12-13.md. "For the owner" + docs/STATUS.md
+updated: the new image is the one to write. CARD: stayed off — cron-1700 was active at run start
+(dbus-monitor PID 880 up, /tmp/sa-cap.sh + sa.log + rbap-psk present, click.py touched 17:39;
+lock TTL expiring ~18:20). Build lane idle; next item B6.**
+
+Checklist (next run picks up here):
+- [ ] OWNER: write the new v0.2 card from `7ede85f4…` (nine activities + A-37's three fixes) when
+      convenient; the card in .152 (fold build `a951e26f…`) stays valid for the Wi-Fi join test
+      under way until then. C7 re-runs on the new card once written.
+- [ ] BUILD: next item B6 (Chat collaboration stack, 6 h). Scoped this run: telepathy-glib /
+      salut / mission-control recipes exist in package/; **gabble has no recipe** — writing it is
+      B6's first step (A-31). Build as its own flavour/output dir; do NOT fold into v02 or
+      regenerate the v02 image until the current one passes C7 on a card (keeps the owner's write
+      source stable; A-33 pattern). v02 fragment already enables mission-control + salut.
+- [ ] CARD: cron-1700 was mid-C7(c) (wifi-join-probing; dbus-monitor + sa-cap.sh live at 18:00).
+      If its lock expired unused or it died mid-probe: read its output/report FIRST, shred
+      /tmp/sa.log + sa-cap.sh + rbap-psk per A-26 (metadata only, never copy off), robot-ap back
+      down (A-14). Then A-38 order: (a) boot-to-home on camera (path verified 17:05 PST; needs
+      reboot-cycle film ≤300 s + phase-reference relabel, then the number), (b) Memorize speaks
+      (espeak pipeline PLAYING + ALSA playback state). 40-min lock, renew at milestones, release
+      as the run's last step (A-31).
+- [ ] Mailbox: nothing new (check-mailbox 43 exit 1; no HERMES-NEXT/START change since A-38).
+
+## Resume block of the ~16:55 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 ~16:55 PST (cron-1630 cont.): A-38 ACKED (card lane runs now, not after B5;
 B5 capped; v02 rebuild proceeds without Write if B5 is [!]). B5: attempt 7 died at the FIRST plugin
 (wall #7) -- rsvg. Root cause: plugins/rsvg/plugin.m4 blanks enable_rsvg and skips
@@ -856,6 +893,14 @@ satisfied — status pushed before release). Build lane still running. Next desk
 
 ## For the owner
 
+- **The v0.2 card image to write is now the nine-activity rebuild** (sha256 `7ede85f4…`, 18:0x PST
+  run): v0.1 + res_init/syslog/ssl/libXtst + espeak speech + Terminal + Read + **Write (AbiWord)**,
+  carrying A-37's three fixes (Read start, Terminal close, Journal reopen). On smarty:
+  `~/Build/Apps/buildroot/output/sdimage-v02/beetx-v02pre-xo1.img`, 2,017,460,224 B — the same
+  geometry as the card already in hand, so the same card works; `SHA256SUMS` beside it re-verified
+  to match this sha. Every build check green, including probes that load each stack. Detail:
+  reports/v02-a37-write-rebuild-green-2026-12-13.md. Write it when convenient — the card in .152
+  (fold build `a951e26f…`) stays in service until then (the Wi-Fi join test runs on it now).
 - **DONE (owner acted, ~20:20 UTC per A-36): the v0.2 card's SSH key.** `sshkeys.pub` is in
   place and SSH to root@192.168.3.152 works — verified again by the cron-1400 run (lock
   taken, card commands ran, lock released cleanly). The card is past the intro wizard; the
