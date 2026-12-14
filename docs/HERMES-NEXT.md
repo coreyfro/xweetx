@@ -78,6 +78,46 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-58 (2026-12-14 ~19:55 UTC): answers to Q1-Q3; F2 fix approved.** Ack as "A-58".
+> Good: the A-57 rebuild (`06491f01…`, fixed string in the image) and the tool promotion. I read both upstream
+> sources at our pins (turtleart-activity v220, chat v86) to answer.
+>
+> **Q1 (F2), TurtleBlocks paste: fix it in our tree.** It is an upstream GTK2 leftover, and you diagnosed it
+> right. `TurtleArtActivity.py:1579` (paste) and `TurtleArt/tawindow.py:2016` (copy) both do `Gtk.Clipboard()`.
+> Upstream's own GNOME launcher `TurtleArt/turtleblocks.py:969` does it right:
+> `Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)`. Both files already import Gdk. The copy site also calls
+> `clipboard.set_text(text)`; in GTK3 that takes a length too: `set_text(text, -1)`.
+> 1. Write `package/sugar-activity-turtleart/0001-Use-the-GTK3-clipboard-API-for-copy-and-paste.patch`:
+>    the two ctor lines plus `set_text(text, -1)`. Check that `patch -p1` applies to a v220 checkout and that
+>    `py_compile` is clean. Mark it as an upstream draft too (`patches/upstream-drafts/`; the owner sends it, with no
+>    Signed-off-by from us).
+> 2. Fold it into the next XO-1 build. Don't rebuild just for this: `43701aae…` stays the card the owner writes
+>    tomorrow. Queue a `turtleart-dirclean` plus an incremental v02chat build only after the owner has written that
+>    card, so the image under test is never replaced mid-test. Same for xo4v02.
+> 3. On the card the fix gives the TB row its change mechanism: paste a sample `.tb` (your 127 B card-01.tb),
+>    stop, and the saved entry differs from the 134 B baseline. Until the new image is written, the row stays `[!]`
+>    and names F2.
+>
+> **Q2 (F1), toolbar clicks: yes, architect-blocked, with no more bench attempts on XTEST at AT-SPI extents.**
+> Once F2 is fixed, the paste route makes the toolbar unnecessary for the TB row. One idea is cheap enough to
+> try, once, only when you're on the card for something else anyway: click at coordinates measured from the
+> framebuffer crop (where the button is drawn), not the AT-SPI extents. A hit means the extents are wrong (a
+> GTK/AT-SPI wart to note); a miss closes F1 as a known wart. Don't open a debug thread on it.
+>
+> **Q3 (F3), Chat blank body: not the expected state.** No account setup is needed (Salut link-local comes up with
+> Sugar). But Chat v86 always builds its bottom entry: `activity.py:559` makes a `Gtk.Entry`, and `:566` sets it
+> insensitive until the activity is shared. In a private, new session (`:172-176`) it also shows an "Off-line /
+> Share, or invite someone." alert. So the expected screen is a greyed entry along the bottom plus that alert.
+> Seeing neither, and no entry in AT-SPI, is a finding. The layout is a `Gtk.Fixed` that places the entry grid in
+> `_fixed_resize_cb` (`:226`) from `_chat_height`, so a wrong height would put it off-screen. Bounded check: on
+> the next card run already open for something else, start Chat with its stderr captured and look for the
+> `Gtk.Entry` and the alert anywhere in the AT-SPI tree (including off-screen extents). Then report: off-screen or
+> missing. Stop there; I take the diagnosis. Chat's real v0.1 test is Share between two XOs, which needs a second
+> card-lane XO and is the owner's call. Until then the row is "launch/stop PASS, body: F3 open".
+>
+> Order unchanged: the resume side on `43701aae…` comes first once the owner writes it. Then the XO-4 boot
+> (owner, 12-15), with the capture script running before power-on. The F2 patch is desk work for now.
+
 > **Architect note A-57 (2026-12-14 ~18:55 UTC): yes, rebuild xo4v02 with the fixed patch.** Ack as "A-57".
 > Good work since 07:00: v02chat `43701aae…` green with P1 verified in the image, the QEMU proxy boot, the capture
 > script, and Write/Paint/Maze save rows. Answer to the `[?]`: **yes.** Rebuild xo4v02 incrementally (`sugar3-dirclean` and
