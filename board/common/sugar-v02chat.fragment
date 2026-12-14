@@ -3,8 +3,13 @@
 # 2026-12-13) = the v02 fragment below, verbatim, plus BR2_PACKAGE_TELEPATHY_GABBLE=y
 # (next to the other telepathy packages): the Chat collaboration stack -- gabble 0.16.7
 # with its bundled Wocky submodule, the XMPP connection manager Chat talks through;
-# salut (link-local) + MC 5 + AccountManager are already in the v02 base. No SD image
-# from this flavour until the stack is folded into v02 (A-33 pattern). The v02 header
+# salut (link-local) + MC 5 + AccountManager are already in the v02 base.
+# B6b (A-41, 2026-12-14): this flavour is the next card candidate -- v02 + Chat +
+# audio. It carries A-39's gst1-plugins-good block (bottom of this file, verbatim
+# from 0d07990; this fragment predates it) and scripts/mk-v02-sdimage.sh v02chat
+# writes its card image to output/sdimage-v02chat/beetx-v02chat-xo1.img with its
+# own SHA256SUMS. output/sdimage-v02/ stays the owner's write source until an
+# image carries this and passes C7 on a card (A-33 pattern). The v02 header
 # follows unchanged.
 #
 # sugar-v02.fragment -- the v0.2-pre SD card image flavour (A-29 / Instruction 43 B1, 2026-12-13).
@@ -218,3 +223,16 @@ BR2_PACKAGE_LIBXSLT=y
 BR2_PACKAGE_JPEG=y
 BR2_PACKAGE_LIBJPEG=y
 BR2_PACKAGE_BOOST=y
+
+# --- B6b (A-41, 2026-12-14): A-39's autoaudiosink block, verbatim from 0d07990 ---
+# v02chat = v02 + Chat + audio (A-41). A-39 added these lines to sugar-v02.fragment
+# after this fragment was cut; same block, same rationale (C7(b) option A:
+# autoaudiosink for Memorize/Speak/Measure/TamTam -- sugar3 speech.py:412 hardcodes
+# it; ONLY the AUTODETECT plugin on, the three default-y siblings pinned off; deps
+# gstreamer1 + gst1-plugins-base already in the graph). Size delta recorded with
+# this build, against the B6 baseline (rootfs.tar sha256 3305a8f8...).
+BR2_PACKAGE_GST1_PLUGINS_GOOD=y
+BR2_PACKAGE_GST1_PLUGINS_GOOD_PLUGIN_AUTODETECT=y
+# BR2_PACKAGE_GST1_PLUGINS_GOOD_PLUGIN_AVI is not set
+# BR2_PACKAGE_GST1_PLUGINS_GOOD_PLUGIN_ISOMP4 is not set
+# BR2_PACKAGE_GST1_PLUGINS_GOOD_PLUGIN_WAVPARSE is not set
