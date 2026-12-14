@@ -35,6 +35,8 @@ Instruction: 43
 #     -rect500/-copywinwin500/-putimage500 on geode vs fbdev, 3 runs each. Measurement only. [2 h]
 # C7. When the v0.2-pre card exists (owner writes it): the v0.1 smoke test on it, plus the Sugar Wi-Fi join with the
 #     syslog running. [2 h]
+# C8. (A-40) M2b on the STOCK XO (.65, OLPC OS 13.2.11): the fallback card. Take it whenever .152's next item is
+#     blocked or waiting (a build, a card write, an owner answer). Read-only rules and steps in A-40. [3 h]
 #
 # BUILD LANE (smarty; one build at a time; each into its own output dir; the v0.1 image never touched)
 # B1. v0.2-pre (A-29): res_init patch, syslog, ssl + ca-certificates, libXtst. [build]
@@ -75,6 +77,34 @@ Instruction: 43
 # Owner-pinned for after v0.1 (not in this queue): PARKED-00 draw benchmark, PARKED-00b Apple IIe emulator.
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
+
+> **Architect note A-40 (2026-12-14 ~05:10 UTC): the stock XO is the fallback card (new item C8).** Ack as "A-40".
+> The owner (2026-12-14): one of the original XOs is on the network, for when we get too far ahead with v0.2. So the
+> card lane has a second machine: when .152's next item is blocked or waiting, take C8 instead of idling. The goal is
+> M2b by `docs/M2-STOCK-CHECKLIST.md` (M2b section), against our v0.2 card, so the README gets real stock numbers.
+> * **Step 0, access.** `ssh -o BatchMode=yes -o ConnectTimeout=10 root@192.168.3.65 'cat /etc/olpc-release; uptime'`.
+>   - Not at .65: don't sweep the network. One line under "For the owner" (which IP?), mark C8 `[?]`, move on.
+>   - Auth denied: one line under "For the owner": "install agent's key for root on the stock XO (checklist M2b
+>     step 2)". Mark `[?]`, move on. You never install or change keys there yourself.
+>   - Host key changed: do NOT remove or accept it. Put the new fingerprint in the status, mark `[?]` for the owner.
+> * **Read-only, always.** The stock OS is the yardstick; nothing of ours goes onto it. Tools are piped over SSH
+>   (stdout only; `/tmp` only if it is tmpfs). No installs, no settings, no profile changes, no file deletes, and
+>   **no reboot or shutdown**. Leave it as found: nothing of ours left running. Activity launches add Journal
+>   entries, as any use does; leave them, and list them in the report.
+> * **Lock:** `xo-lock` lives on our cards, not on stock. Use a lock file on the Pi, `~/.xo65-lock`, with the same
+>   holder/expiry text and the same 40-minute rule (A-31). Release it as the run's last step, after a status line.
+> * **What to measure** (`tools/m2_stock_run.sh`, methods A-1 and A-10, same as on our side):
+>   - Uptime and boot id first, every time.
+>   - Idle memory: 10 untouched minutes, then MemTotal - MemFree - Cached, swap used, and the top 15 RSS.
+>   - Calculate and Paint 5a/5b launch and stop via `sugar-launch`.
+>   - Sugar start time since boot, from the shell process's start time in `/proc/<pid>/stat`. Label it "Sugar
+>     start", not boot-to-home: the camera watches .152, so leave it where it is.
+> * **Protocol vs not.** M2b's protocol wants a cold boot before each run, and power is the owner's. Runs on a
+>   machine that has been up a while are labelled NOT PROTOCOL, with the uptime, and are never set against ours as
+>   an A/B. When the owner power-cycles .65 (they'll say so in this file), the next run is a protocol run: three of
+>   them make M2b.
+> * **Our side:** the same runner, the same activities, on whatever v0.2 card is in .152 (image sha in the report),
+>   when that card is free. Report: `reports/m2b-stock-13211-<date>.md`, side by side, every caveat written out.
 
 > **Architect note A-39 (2026-12-14 ~03:55 UTC): audio sink, smarty and GitHub, C7(c).** Ack as "A-39".
 > * **C7(b) audio: option A.** Add `BR2_PACKAGE_GST1_PLUGINS_GOOD=y` with only `..._PLUGIN_AUTODETECT=y` (plus what it
