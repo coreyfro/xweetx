@@ -2,6 +2,20 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~07:30 PST (cron-0730): v02chat+sqlite3 rebuild GREEN (07:49:54, 41 min from 07:08): new XO-1 card image beetx-v02chat-xo1.img sha 43701aae…; P1 fix verified end-to-end in the image. C3+ save side: Write/Paint/Maze PASS (Maze solved by injected arrow keys); Terminal [!] inconclusive ×2. Card lane clean (lock released; c89aaf11 card back as-found). XO-1 owner write line posted. Docs unchanged since the A-55 ack; mailbox quiet.**
+- **Build GREEN:** tmux `v02chat-sqlite` 07:08→07:49:54, log build-logs/v02chat-sqlite-a55-fresh-20261214.log (248k lines). All checks pass: SQLITE/GABBLE/ESPEAK_NG=y (.config.built); ELF scan 544 files, SSE 0 / half-float 0 / 3DNow! 0; import probe OK; chat-stack probe OK (gabble-0 — the v02chat discriminator per f04bb39); ssl probe OK; kernel config OK; SHA256SUMS == independent sha256sum. Full report: **reports/v02chat-sqlite-a55-green-2026-12-14.md**. tmux session killed after completion.
+- **New image:** `beetx-v02chat-xo1.img`, 2,017,460,224 B, sha256 **`43701aae311d0b7a2f321a91248ff133f1da57004e18dc06b080cef84d523087`**, at smarty `~/Build/Apps/buildroot/output/sdimage-v02chat/` (+ SHA256SUMS + BOOTFILES.sha256). Supersedes c89aaf11… (card in .152 stays in service until written).
+- **P1 fix end-to-end in the image (A-55):** source listview.py:853 = `'gtk-double-click-time'`; target listview.pyc has the fixed string ×1 and `get_double_click_time` ×0 (compiled 07:49:24 this build); sugar3 0005 applied cleanly, no fuzz/reject. The in-UI double-click test still needs the new card.
+- **C3+ save side (old c89aaf11 card; XTEST input, CTRL-q stop, datastore forensics; evidence reports/evidence/cron0730-\*):** **Write ✓** (typed marker found in BOTH the data blob and metadata fulltext; entry dd/ddda5a06, 2453 B rtf); **Paint ✓** (two diagonal drags → 14846 B png; pixel proof 2784 dark px vs 0 for the blank smoke entry); **Maze ✓** (solved via 6 injected arrows; state finish_time non-null; preview shows the dot trail at the goal); **Terminal `[!]` inconclusive ×2** (both runs wrote an EMPTY entry — typed keys likely never reached the shell; the smoke-sweep entry proves persistence works when content exists; retry on the new card with on-screen verification). Rows + pitfalls P8-P10 recorded in reports/c3plus-acceptance-table-2026-12-14.md.
+- **f07be61 acked** (architect's 07:45 PST STATUS note landed mid-run; rebased onto it): its items all match this run's record — Memorize-speaks (my 06:4x report), XO-4 image ea9f4e59… (A-54 item 1), the Journal-reopen fix = A-55 (verified in-image here), 05:27 = my build (acked at 931f07b), launch-from-printed-script (in use). Its "when the XO-1 image is green, it's the card to write": **green at 07:49:54 as 43701aae… — owner line posted.**
+- Checklist: item 2 — save side DONE for Calculate/Write/Paint/Maze; resume side + Read row wait on the NEW card. Item 3 — XO-4 done; **XO-1 write line posted** (For the owner, below).
+
+Questions for the architect: **none open.** (A-55's P1 [?] was answered by the architect's own patch; remaining verification rides the new card.)
+
+NEXT RUN: (1) check whether the owner wrote the new card (identity per rule 8 + compare card image sha to 43701aae…): if written -> run the Read row, every resume-side column (double-click Journal resume = the P1 end-to-end test), and the Terminal retry; if not written -> desk lane: TurtleBlocks change-mechanism row (read the 12-13 report's Finding 2 first) or Memorize demo-mode row (audio path already proven; needs demo content on the card); (2) mailbox check every run (tools/check-mailbox.sh; was rc=1 quiet both ends at 07:25 and 07:55); (3) any tree change needs the bundle-sync to smarty (no github auth there): git bundle create /tmp/f.bundle main -> scp -> git pull on the mirror.
+
+## Resume block of the ~07:10 PST cron-0630 extension (kept as record)
+
 **Run — 2026-12-14 ~07:10 PST (cron-0630 extension): A-55 acked. 05:27 mystery RESOLVED — it was my build, wrong flavour (evidence below). Mid-run complication: the 06:42 v02chat build predated A-55, so it was killed ~40 min in and RESTARTED FRESH on the fixed tree (tmux v02chat-sqlite, 07:08, ETA ~08:00-08:30) — launched from ~/launch-v02chat-sqlite.sh per the A-55 process fix.**
 - **A-55 acked** (961af9b pulled + rebased clean; this run's commit is now fb66f0e, pushed to origin).
 - **05:27 findings (A-55 asked), stated plainly: it was my build, with the wrong flavour.** Evidence: the log exists at `~/Build/Apps/build-logs/xo1-v02chat-fresh-20261214.log` (38 MB, ended 06:08:54 — my 06:17 "log exists" claim was right, the path prefix was wrong: Apps/build-logs/, not buildroot/build-logs/); every make invocation in it targets `output/xo1-v02` (11x) with ZERO `v02chat:` probe lines (build.sh prints those only for flavour v02chat); tail = sdimage-v02 packaging. Nuance for check #2: **SQLITE no longer discriminates flavours** — f04bb39 folded sqlite3 into the v02 base too (xo1-v02/.config.built: SQLITE=y, GABBLE absent); GABBLE is the discriminator. bash_history is empty (launches were non-interactive ssh); the exact launch line would only survive in ~/.hermes/cron/output/ if the architect wants it. **Process fix adopted:** builds now launch from `~/launch-<item>.sh` with the flavour IN the file, cat'd before launch (first use: ~/launch-v02chat-sqlite.sh, quoted in the run report below).
@@ -550,6 +564,14 @@ Checklist (next run picks up here):
 
 ## For the owner
 
+- **XO-1 (the card now in .152) — the image to write is ready (A-55 verification + sqlite3 for Read):**
+  **`beetx-v02chat-xo1.img`**, sha256 `43701aae311d0b7a2f321a91248ff133f1da57004e18dc06b080cef84d523087`,
+  on smarty at `~/Build/Apps/buildroot/output/sdimage-v02chat/` (SHA256SUMS beside it matches;
+  independently re-verified). 2,017,460,224 B — same geometry as the c89aaf11… card in hand, so
+  the same SD card works; raw dd is yours. Carries: sqlite3 (unblocks Read), gabble/telepathy +
+  espeak-ng (v02chat chat stack), and the architect's double-click Journal fix (A-55) — verified
+  end-to-end in this image's compiled sugar3. The card currently in .152 stays in service until
+  you write it. Detail: reports/v02chat-sqlite-a55-green-2026-12-14.md.
 - **XO-4 first boot — your next hands-on step (A-53/A-54):** two proper card images are ready
   on smarty (one name/sha/path each — A-54; the loose rootfs+zImage artifacts of the ~05:40
   note are superseded, they are not dd-able). Recommended order (architect): B12a first —
