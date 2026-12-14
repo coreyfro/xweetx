@@ -1,0 +1,48 @@
+[    0.000000] Linux version 6.18.66-olpcmodern (redacted@smarty) (arm-buildroot-linux-musleabihf-gcc.br_real (Buildroot 2026.02.3-dirty) 14.3.0, GNU ld (GNU Binutils) 2.44) #5 SMP Mon Dec 14 09:41:06 PST 2026
+[    0.000000] random: crng init done
+[    0.000000] Kernel command line: console=ttyAMA0,115200 root=/dev/vda rw rootwait loglevel=6
+[    0.007607] CPU0: Spectre v2: firmware did not set auxiliary control register IBE bit, system vulnerable
+[    0.024389] /cpus/cpu@0 missing clock-frequency property
+[    0.024611] /cpus/cpu@1 missing clock-frequency property
+[    0.038888] CPU1: Spectre v2: firmware did not set auxiliary control register IBE bit, system vulnerable
+[    0.165422] SCSI subsystem initialized
+[    0.235041] Initialise system trusted keyrings
+[    0.241041] NFS: Registering the id_resolver key type
+[    0.241331] Key type id_resolver registered
+[    0.241357] Key type id_legacy registered
+[    0.243137] Key type asymmetric registered
+[    0.243182] Asymmetric key parser 'x509' registered
+[    0.243263] Asymmetric key parser 'pkcs8' registered
+[    0.261742] virtio_blk virtio1: [vda] 3145728 512-byte logical blocks (1.61 GB/1.50 GiB)
+[    0.294657] Key type dns_resolver registered
+[    0.295049] Registering SWP/SWPB emulation handler
+[    0.301986] Loading compiled-in X.509 certificates
+[    0.314992] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    0.328311] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    0.329701] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    0.330681] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    0.334503] check access for rdinit=/init failed: -2, ignoring
+mount: /boot: can't find LABEL=XOBOOT.
+mount: /home: can't find LABEL=xo-home.
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+xo-kernel: /boot (the card's boot partition) is not mounted
+xo-kernel tidy failed
+xo-kernel: /boot (the card's boot partition) is not mounted
+xo-kernel guard failed
+Starting udevd: OK
+Starting modules: [    1.466575] olpc_dcon: loading out-of-tree module taints kernel.
+olpc_dcon OK
+Starting syslogd: FAIL
+Starting klogd: FAIL
+Starting system dbus-daemon: OK
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: no /boot/sshkeys.pub, remote root login is off
+Starting dropbear sshd: OK
+Starting the session launcher: OK
+[   11.505594] platform gpio-keys: deferred probe pending: gpio-keys: failed to get gpio

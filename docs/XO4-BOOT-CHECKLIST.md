@@ -17,6 +17,14 @@ whole serial session** and report it even if it succeeds. Time box: XO-4 v0.1 is
 | Layout | MBR sig 4f4c5043: **slot 1** boot FAT32 "XOBOOT" (olpc.fth + zimage/zalt/k618.xo4), **slot 2** home ext4 "xo-home", **slot 3** xo4-root ext4 (the kernel's `root=PARTUUID=4f4c5043-03` — slot 3 is mandatory), **slot 4** empty |
 | Build record | `reports/b12a-xo4-card-image-2026-12-14.md` |
 
+Second card (the Sugar image — write it only if the first boot goes well; the recommended order
+is B12a first, A-53): **`beetx-v02-xo4.img`**, sha256 `ea9f4e5985a39eafcc631b792ae7080c7d00d529df1c3de91b8fdd907cfbc986`,
+smarty `~/Build/Apps/buildroot/output/sdimage-xo4v02/`. Two standing notes on it (2026-12-14,
+`reports/a56-xo4-boot-prep-2026-12-14.md`): its rootfs passes the B12c QEMU proxy boot (userspace
+starts through the session launcher; the 2 console FAILs are a benign syslog double-start), and it
+predates the A-55 double-click fix, so **Journal double-click resume is a known wart on it** until
+a rebuild decision (architect, [?] in HERMES-STATUS).
+
 ## Before powering on
 
 1. Any microSD ≥ 2 GB (4 GB+ comfortable). Writing destroys everything on it.
@@ -37,6 +45,12 @@ whole serial session** and report it even if it succeeds. Time box: XO-4 v0.1 is
    firmware framebuffer). Photograph or film the screen as well as capturing serial. If the boot
    dies before USB, the crash log survives in RAM (ramoops): read `/sys/fs/pstore` on the next
    boot that gets a shell. Power: adapter or charged battery.
+   **Capture script (A-56 — written, dry-run tested, ready):** `tools/capture-xo4-serial.py`
+   on agent. Run `python3 tools/capture-xo4-serial.py` from `~/Build/Personal/xweetx` BEFORE
+   power-on: it picks the first `/dev/ttyUSB*` (or `-d /dev/ttyUSBn`), sets 115200 8N1, stamps
+   every line, and tees to stdout and `~/Build/Apps/artifacts/xo4-boot/xo4-serial-<stamp>.log`.
+   Ctrl-C ends it cleanly (footer: elapsed, lines, bytes). With no adapter plugged in it fails
+   clean (exit 2, nothing written) — tested 2026-12-14.
 
 ## Booting
 
@@ -74,6 +88,8 @@ Note: the bootargs are diagnostic values — `maxcpus=1 mitigations=off clk_igno
 ## After boot
 
 - Save the full serial capture as `reports/xo4-first-boot-<date>.md` (or .log next to it).
+  The capture script's log lands in `~/Build/Apps/artifacts/xo4-boot/` — copy it into reports/
+  as part of the write-up.
 - Note in `reports/HERMES-STATUS.md`: booted yes/no, audio verdict (working / disabled /
   hung — which lines), Wi-Fi bar met y/n, anything surprising.
 - Pulling the card restores stock behaviour — nothing on internal NAND was touched.
