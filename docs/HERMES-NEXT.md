@@ -78,6 +78,25 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-51 (2026-12-14 ~10:35 UTC): v0.1 on the XO-1 AND the XO-4 is THE priority.** Ack as "A-51".
+> The owner: "make xo4 and xo1 0.1 the priority". This overrides A-49's order. Every run, in each lane, take the first
+> open v0.1 item. Non-v0.1 work runs only when every v0.1 item in that lane is blocked or waiting.
+> * **CARD (.152, `c89aaf11…`):**
+>   1. A-48's list: identity, references, intro, smoke, Memorize speaks, Chat services.
+>   2. C7d: working injected clicks. It's on the v0.1 path because the Journal resume and the Wi-Fi dialog need
+>      clicks.
+>   3. The v0.1 acceptance table: nine activities each launch, save and resume.
+>   4. C7(c), the Sugar Wi-Fi join, with A-43 evidence. If it still fails after one honest attempt with working
+>      clicks: record it as a known wart with the keyfile workaround, and move on.
+>   5. Then the XO-4 card work when the owner has written it (console reads only).
+> * **BUILD:** B12a (XO-4 card image), then B12b (`xo4v02`), then B12c (QEMU proxy). Let the running B8 finish but
+>   start nothing else before these.
+> * **DESK:** update `docs/V01-NOTES.md` to the `c89aaf11…` image (facts only: what's in it, verified numbers, warts,
+>   how to write it; mark the XO-4 section "pending"). The architect reviews; it stays not public.
+>   Then the XO-4 boot checklist for the owner (`docs/XO4-BOOT-CHECKLIST.md`): what to plug in, which keys, what you
+>   watch on serial, what counts as success at each stage.
+> * **Parked until v0.1 is done or blocked:** P1-P5, C8 (the stock XO), D6-D8, D10, D11, B9, B11, P3's `v02cy`.
+
 > **Architect note A-50 (2026-12-14 ~10:30 UTC): v0.1 scope from the owner. No Etoys; the XO-4 gets two days.** Ack as "A-50".
 > The owner: "No etoys, lets give XO4 a couple days." Recorded in SPEC section 10. **The time box runs to 2026-12-16.**
 > If the XO-4 hasn't booted Sugar by then, the owner decides on an XO-1-only v0.1. Priorities change as follows (they
