@@ -1,0 +1,54 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Mon, 14 Dec 2026 20:10:00 +0000
+Subject: [PATCH] Use the GTK3 clipboard API for copy and paste
+
+TurtleBlocks' paste path (TurtleArtActivity.py _paste_cb) and its
+copy-on-save path (TurtleArt/tawindow.py) still construct the
+clipboard with the GTK2 display-less Gtk.Clipboard() ctor. Under GTK3
+every method on that object raises Gtk/Gdk-CRITICAL and the operation
+silently no-ops: paste does nothing and copy never reaches the
+selection (finding F2 in reports/cron1030-turtleblocks-chat-2026-12-14.md;
+the test harness clipboard was proven serving). Upstream's own GNOME
+launcher (TurtleArt/turtleblocks.py:969) uses the correct
+Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD); both files fixed here
+already import Gdk. GTK3 set_text also takes a length: set_text(text, -1).
+
+Upstream fixed the same bug in 97536ef "Fix clipboard issue"
+(2020-01-22); our pin v220 (3ac6cec, 2019-09-28) predates it. This
+patch is equivalent to that fix, minus its redundant 'if text is not
+None' guard in tawindow.py (data_to_string never returns None there).
+
+Approved by architect note A-58 (2026-12-14), answering Q1 (F2).
+Owner-sent upstream draft: patches/upstream-drafts/0004-Use-the-GTK3-
+clipboard-API-for-copy-and-paste.patch. Against turtleart-activity
+v220; verified 2026-12-14: applies clean with patch -p1 to a pristine
+v220 checkout, both files py_compile after apply.
+---
+diff --git a/TurtleArtActivity.py b/TurtleArtActivity.py
+--- a/TurtleArtActivity.py
++++ b/TurtleArtActivity.py
+@@ -1576,7 +1576,7 @@
+         ''' Paste from the clipboard. '''
+         if self.tw.copying_blocks:
+             self.restore_cursor()
+-        clipboard = Gtk.Clipboard()
++        clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+         _logger.debug('Paste to the project.')
+         text = clipboard.wait_for_text()
+         if text is not None:
+diff --git a/TurtleArt b/TurtleArt
+--- a/TurtleArt/tawindow.py
++++ b/TurtleArt/tawindow.py
+@@ -2013,9 +2013,9 @@
+                                 self._save_stack(data, macro_path)
+                             self.drag_group = None
+                     elif self.copying_blocks:
+-                        clipboard = Gtk.Clipboard()
++                        clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+                         text = data_to_string(data)
+-                        clipboard.set_text(text)
++                        clipboard.set_text(text, -1)
+                     elif self.sharing():
+                         text = data_to_string(data)
+                         self.send_event('B', data_to_string([self.nick, text]))

@@ -1,0 +1,58 @@
+DRAFT for upstream - the owner sends, never the agent (A-58, 2026-12-14).
+Status: APPROVED for the XWEETX build by architect note A-58 (2026-12-14),
+answering Q1 (F2) of reports/cron1030-turtleblocks-chat-2026-12-14.md;
+the build copy lives at
+package/sugar-activity-turtleart/0001-Use-the-GTK3-clipboard-API-for-copy-and-paste.patch
+(Buildroot applies it in the package patch phase; it rides the NEXT
+XO-1 v02chat and XO-4 xo4v02 builds, after turtleart-dirclean, queued
+for after the owner writes the 43701aae card - A-58 timing rule).
+NOTE for the owner before sending anything: upstream ALREADY fixed this
+bug in 97536ef "Fix clipboard issue" (2020-01-22); our pin v220
+(3ac6cec, 2019-09-28) simply predates that fix. The draft below is
+equivalent to 97536ef (minus its redundant 'if text is not None' guard
+in tawindow.py). Sending it upstream is likely moot; the owner's call
+whether to send at all. No Signed-off-by from us either way.
+Target: sugarlabs/turtleart-activity at tag v220 (commit 3ac6cec), the
+pin in package/sugar-activity-turtleart/sugar-activity-turtleart.mk.
+Rationale + evidence: reports/cron1030-turtleblocks-chat-2026-12-14.md
+(F2: display-less Gtk.Clipboard() ctor -> Gdk/Gtk-CRITICAL chain ->
+silent no-op on paste; harness clipboard proven serving) and
+reports/f2-turtleart-clipboard-patch-2026-12-14.md (this patch).
+Bug: TurtleArtActivity.py _paste_cb (v220 line 1579) and the
+save-blocks copy path in TurtleArt/tawindow.py (v220 lines 2016/2018)
+call the GTK2 display-less Gtk.Clipboard() ctor. Under GTK3 every
+method on it raises CRITICAL and the operation no-ops. Upstream's own
+GNOME launcher TurtleArt/turtleblocks.py:969 already uses the correct
+Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD); both files fixed here
+import Gdk. GTK3 set_text needs the length argument: set_text(text, -1).
+Verified 2026-12-14: applies clean with patch -p1 to a pristine v220
+checkout (git clone --depth 1 --branch v220); both files py_compile
+after apply; zero Gtk.Clipboard() ctors left in activity code.
+---
+diff --git a/TurtleArtActivity.py b/TurtleArtActivity.py
+--- a/TurtleArtActivity.py
++++ b/TurtleArtActivity.py
+@@ -1576,7 +1576,7 @@
+         ''' Paste from the clipboard. '''
+         if self.tw.copying_blocks:
+             self.restore_cursor()
+-        clipboard = Gtk.Clipboard()
++        clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+         _logger.debug('Paste to the project.')
+         text = clipboard.wait_for_text()
+         if text is not None:
+diff --git a/TurtleArt b/TurtleArt
+--- a/TurtleArt/tawindow.py
++++ b/TurtleArt/tawindow.py
+@@ -2013,9 +2013,9 @@
+                                 self._save_stack(data, macro_path)
+                             self.drag_group = None
+                     elif self.copying_blocks:
+-                        clipboard = Gtk.Clipboard()
++                        clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
+                         text = data_to_string(data)
+-                        clipboard.set_text(text)
++                        clipboard.set_text(text, -1)
+                     elif self.sharing():
+                         text = data_to_string(data)
+                         self.send_event('B', data_to_string([self.nick, text]))
