@@ -2,6 +2,33 @@
 
 ## Resume here
 
+**Run — 2026-12-13 ~19:50 PST (cron-1900, continued after compaction): B6 LANDED + BUILD
+RUNNING. Commit 954a59a (pushed): package/telepathy-gabble {Config.in,.mk,.hash} — ONE recipe,
+not the scoped wocky+gabble pair: the 0.16.7 release tarball SHIPS the wocky submodule
+(lib/ext/wocky, 335 files, configure pre-generated) and upstream defaults to building it
+(--enable-submodules=yes; --disable-submodules is the opt-out) — era-exact pairing, no gitlab
+fetch, no AUTORECONF. Fallback if it fails twice (Rule 7): system wocky @ pinned
+ff317a2783058e8e90fac21bd8ba18359c5401f9 (refs/heads/gabble-0.16; gitlab reachable from smarty,
+verified) + --disable-submodules — recorded in the .mk header. CONF_OPTS: --disable-fatal-
+criticals (default ON would abort gabble against glib 2.86; salut needed patch 0002 for the
+same hazard), channel-type-call/plugins/style/gtk-doc/tests off; OLPC_LEGACY_CFLAGS + host
+python2 (salut precedents). Hashes: tarball sha re-verified vs the scoping record (78bda66e…),
+COPYING f2cba548… extracted locally. Root Config.in sources the new package after salut.
+sugar-v02chat.fragment = v02 verbatim + GABBLE line (60 vs 59 BR2_ lines, diff-checked).
+build.sh: v02chat in all 8 spots + chat-stack probe (gabble binary + service registration
+under target, MC/AccountManager/salut services still installed). Tarball seeded to smarty
+dl/telepathy-gabble/ (sha verified; NOTE: this tree's dl cache uses per-package subdirs).
+BUILD LAUNCHED ~19:45: FRESH=1 DEDICATED=1 (no model on smarty, 57 GB free), pid 2857975,
+log ~/Build/Apps/buildroot/output/v02chat-build.log — gotcha recorded: a first build of a NEW
+flavour dies at the config-guard without FRESH=1 (defconfig creates $O/build before the guard
+runs; the script's comment says the bare dir check cannot tell fresh from previous). Smarty
+sync: git pull on smarty FAILS (its key is not on GitHub — "Permission denied (publickey)";
+agent forwarding found no identities); synced by rsync instead — OWNER: register a deploy key
+or HTTPS creds on smarty. Card state unchanged from the block below (C7(a) 75.2 s done;
+C7(b) FAIL awaiting the architect's A/B pick; robot-ap down, no revert timers pending).**
+
+## Resume block of the ~19:30 PST portion of this run (same cron-1900 tick, pre-compaction; kept as record)
+
 **Run — 2026-12-13 ~19:30 PST (cron-1900): pulled 77fa596 (up to date); HERMES-NEXT/START
 unchanged since A-38 (1e11c6a, acked by the 16:55 run); check-mailbox 43 exit 1 — nothing new
 to ack. Heartbeat stale → card taken (A-23): cleaned cron-1700 leftovers (dbus-monitor killed;
@@ -29,13 +56,16 @@ Checklist (next run picks up here):
       then shred; settles D3.
 - [ ] CARD C7(b): CLOSED FAIL with [?] fix options (report above). No card work pending unless
       the architect picks A or B (image/source change → lands with the next v02 rebuild).
-- [ ] BUILD B6 (Chat collaboration stack): scope matrix in the superseded 18:05 block below
-      (gabble 0.16.7, sha256 78bda66e…; wocky = gitlab.freedesktop.org archive, branch
-      gabble-0.16, AUTORECONF pattern; wocky deps all =y in v02). Gabble tarballs 0.9.18-0.18.4
-      + configure.ac analysis were staged in ~/.hermes/cache/scratch (24 h prune — the scope
-      lives on here + in commit 77fa596's message). Write package/telepathy-{wocky,gabble},
-      sugar-v02chat.fragment, build.sh chat-stack probe; mirror bundle; kick the tmux build.
-      Do NOT fold into v02 or regenerate the SD image until C7 passes on a card (A-33 pattern).
+- [x] BUILD B6 (Chat collaboration stack) LANDED cron-1900: commit 954a59a (pushed) — single
+      telepathy-gabble recipe on the bundled wocky (deviation from the scoped wocky+gabble
+      pair; rationale + fallback in the .mk header and the block above), sugar-v02chat.fragment,
+      build.sh v02chat flavour + chat-stack probe. BUILD RUNNING on smarty since ~19:45
+      (FRESH=1 DEDICATED=1, log output/v02chat-build.log). NEXT RUN: poll to completion; if
+      green, report + HOLD the v02 fold per A-33 (gate: C7 passes on a card); if red, attempt 2
+      per Rule 7 (fallback: system wocky @ ff317a27 + --disable-submodules).
+- [ ] OWNER: smarty cannot git-pull GitHub ("Permission denied (publickey)"; its id_ed25519 is
+      not on the account; ssh-agent forwarding found no identities). B6 synced by rsync instead.
+      Register a deploy key or HTTPS creds on smarty, or keep rsync-ing.
 - [ ] OWNER: write the new v0.2 card from `7ede85f4…` (nine activities + A-37's three fixes)
       when convenient. Note: it carries the same Memorize-audio gap (report above); does not
       block the write.
