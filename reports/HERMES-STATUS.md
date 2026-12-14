@@ -2,6 +2,17 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~04:00 PST (cron-0400): START. Pull clean (3b81776; no origin changes); docs
+unchanged since the A-52 ack — nothing new to ack; mailbox quiet (check-mailbox 43 rc=1). Heartbeat
+stale (Dec 12) -> this cron is the only worker. Lanes per A-51: BUILD = B8 gate verification, then
+B12a (XO-4 kernel rebuild with the A-52 audio DTS + output/sdimage-xo4/); CARD = smoke test on .152
+(boot 4d5dc54e, up 2:33, load 0.07 — same boot as the intro completion; root@ via smarty hop works);
+DESK = V01-NOTES update + XO4-BOOT-CHECKLIST when the lanes wait. Milestones appended below.**
+
+- In progress; each milestone gets its own line + push (A-28).
+
+## Resume block of the ~02:00 PST run (cron-0200, kept as record)
+
 **Run — 2026-12-14 ~02:00-03:00 PST (cron-0200): A-49/A-50/A-51 ACKED. A-48 INTRO COMPLETE on
 .152 — Sugar frame up, driven end-to-end by injected clicks (every step camera-verified). C7d
 functionally closed. CARD-lane next: smoke. B8 artifacts present, gates unverified.**
