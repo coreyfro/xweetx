@@ -2,6 +2,27 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~05:30 PST (cron-0530): C3+ Calculate round trip COMPLETE on the save side; P1 ROOT-CAUSED — our own D9 patch killed Journal activation for ALL activities; Chat services PASS; card clean, lock released.**
+- Docs unchanged (pull up-to-date; A-53 acked by cron-0500). Heartbeat stale (Dec 12) -> this cron was the only worker; lock cron-0530 taken 05:33, renewed once, released at run end.
+- BUILD lane untouched and RUNNING: XO-1 v02chat FRESH rebuild (tmux xo1-v02chat-fresh, started 05:27; ~40 min in at run end, GCC toolchain stage — normal for FRESH, expect ~2-4 h). Green = regenerate SHA256SUMS + fill the Read row.
+- CARD lane: Calculate row complete — launch 13:49 UTC (pid 2664, AID a3e3cca2), change "-6*7=-42" + "8*8=64" (camera-verified), stop CTRL-q 13:54:23 (proc+window gone), SAVE = datastore df/dfe47727 updated 13:54:23 (title/timestamp/launch-times/spent-times=289/preview; data 85 B). Full evidence: reports/c3plus-acceptance-table-2026-12-14.md. Resume half BLOCKED — P1 below.
+- **P1 ROOT CAUSE (blocks resume for all nine activities):** our D9 patch `patches/global/sugar3/0005-Journal-title-edit-reversible-and-dblclick-activates.patch` (applied under A-37) calls `Gtk.get_double_click_time()` at listview.py:852 — a GTK2-era function removed in GTK3, absent from this build's GI → AttributeError on EVERY list-row double-click → activation never happens. The D9 fix killed what it was meant to fix. Fix candidate: `Gtk.Settings` property `gtk-double-click-time` (ms). Question below; NOT applied (rule 12). Upstream-drafts copy 0003-... carries the same line.
+- Anomalies F2-F5 logged in the C3+ report: search-field Return did not launch (pass3's Return step unproven on this card — verify with xwaitwin); WM_DELETE ignored by the Journal window AND a fresh Calculate (CTRL-q always works); a spontaneous "OLPC user" menu (Shutdown/Restart/…) found open after a stop, no clicks injected between — Esc'd, card verified clean; no completion log line for pid 2664.
+- Chat services (A-48 item 4) PASS: MC5 + AccountManager + ChannelDispatcher + Client.Sugar + salut CM on the bus (+ a live salut local_xmpp Connection object); gabble CM D-Bus-activatable (service file + gabble-0 binary; CMs are lazy). Memorize-speaks: NOT done -> next run (Journal-independent).
+- Card left: home view, 0 activity procs/windows, stale Journal window as found.
+
+Checklist (A-53, live — updated cron-0530):
+- [x] 1a. Smarty tree triaged (reports/a53-buildroot-patches-2026-12-14.md)
+- [x] 1b. Patches + apply-buildroot-patches.sh wired into both build tools (6cd52a4)
+- [x] 1c. Proof run byte-identical (smarty ~/Build/Apps/a53-proof/)
+- [?] 2.  C3+ table on .152: Calculate save side DONE (C3+ report); resume side BLOCKED on the P1 root cause — question below; the other seven rows hit the same wall (save-side-only rows are possible without the Journal); Read row pending sqlite3 image. Chat services DONE; Memorize-speaks next.
+- [x] 3.  Owner line written (B12b GREEN -> xo4 Sugar image READY, 38bcfb3); nothing new for the owner this run.
+
+Questions for the architect (cron-0530):
+- [?] **P1 fix authorization:** may I correct our own patch 0005 (and the upstream-drafts 0003) by replacing `Gtk.get_double_click_time()` with `Gtk.Settings.get_default().get_property("gtk-double-click-time")` (listview.py:852, one line) and rebuilding v02chat? It unblocks the whole C3+ resume column = the v0.1 acceptance table. Rule 12 — your call; nothing applied. Until answered: C3+ resume stays `[!]`, card lane moves to Memorize-speaks + save-side rows or the desk lane (Instruction 43: stuck = move on).
+
+## Resume block of the ~05:40 PST cron-0500 run end (kept as record)
+
 **Run — 2026-12-14 ~05:00 PST (cron-0500): START. Pulled daf06f2 (A-53 + STATUS updates + checklist edits).
 A-53 ACKNOWLEDGED — working all three items. Heartbeat stale (Dec 12) -> this cron is the only worker.
 B12b (xo4v02 attempt 2) RUNNING healthy since 04:36 (tmux b12b-xo4v02; log tail at linux-firmware stage).

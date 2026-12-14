@@ -46,7 +46,7 @@ card image/boot) but they say where the bodies are buried:
 
 | Activity | Launch (this card) | Change made | Stop | Save (datastore evidence) | Reopen from Journal | Survived | Verdict |
 |---|---|---|---|---|---|---|---|
-| Calculate | ✓ smoke 12-14 (log only) | | | | | | |
+| Calculate | ✓ **full 12-14 13:49 UTC** (pid 2664, AID a3e3cca2, window 0xc00002; search-field Return did NOT launch — see F2; icon-click/sugar-launch path, trigger ambiguous behind a harness timeout) | ✓ "-6*7=-42" + "8*8=64" in history panel (camera-verified; the minus came from the focus click at 600,450 landing on the − key — noted, not a defect) | ✓ CTRL-q 13:54:23 UTC (PROC-GONE, window gone; shell.log set_active NoReply 13:54:25 = P3 race; NO new "Normal successful completion" line this time — smoke-sweep run had one; minor evidence gap, noted) | ✓ df/dfe47727-36ee-44d2-b872-391e284f3050 updated 13:54:23 (dir mtime + checksum regenerated): title="Calculate Activity", timestamp=1797256462, launch-times=1797256165, spent-times=289, mtime=2026-12-14T13:54:22.915, preview PNG; data blob 85 B | ✗ **BLOCKED — P1 root-caused** (double-click on the "Calculate Activity — 5 minutes ago" row → traceback, §P1-RC below) | unverified via true resume; sugar-launch fallback = fresh instance, empty history (no state handoff — expected for a non-Journal launch) | **save side COMPLETE; resume BLOCKED on P1 (all activities)** |
 | Paint | ✓ smoke 12-14 | | | | | | |
 | Write | ✓ smoke 12-14 | | | | | | |
 | Maze | ✓ smoke 12-14 | | | | | | |
@@ -104,16 +104,99 @@ card image/boot) but they say where the bodies are buried:
   i586 here — the card, not the stock OS); the lock is held by this task; release it as the last
   step of the run that uses it.
 
+## P1 ROOT CAUSE — Journal list-view activation is broken (found cron-0530, ~06:00 PST)
+
+**This blocks the "Reopen from Journal" column for ALL nine activities, not just Calculate.**
+It is a real build bug with a deterministic traceback, so it is reported, not worked around
+(rule 12: Sugar-source changes are the architect's).
+
+Repro (this card, c89aaf11, boot 4d5dc54e): open the Journal (`<alt><shift>o` →
+`handle_open_search` → `journalactivity.get_journal().show_journal()`; note the Journal is a
+**shell view, not a sugar-launch bundle** — `sugar-launch org.laptop.JournalActivity` returns
+"Cannot find … bundle"), then double-click any list row. `shell.log` gains, twice per
+double-click:
+
+```
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/listview.py", line 852, in __button_release_event_cb
+  File "/usr/lib/python3.14/site-packages/gi/overrides/__init__.py", line 36, in __getattr__
+  File "/usr/lib/python3.14/site-packages/gi/module.py", line 120, in __getattr__
+AttributeError: 'gi.repository.Gtk' object has no attribute 'get_double_click_time'
+```
+
+Accompanied by two GI warnings from `gi/overrides/Gtk.py:1867`:
+`g_value_type_compatible: assertion 'src_type' failed` and
+`unable to set property 'buddy' of type 'PyObject' from value of type '(null)'`.
+
+**Reading — and the culprit is OUR patch:** `patches/global/sugar3/0005-Journal-title-edit-
+reversible-and-dblclick-activates.patch` (the D9 fix, applied to v02/v02chat under A-37's
+approval; upstream-drafts copy 0003-... carries the same line) introduced this call. Its part 2
+defers the forced rename by "one double-click interval" via `Gtk.get_double_click_time()` —
+a **GTK2-era function removed in GTK3** and absent from this build's GI introspection — so the
+button-release handler raises before it can activate the row. The D9 fix itself killed Journal
+activation: worse than the bug it fixed (which at least opened rows into title-edit mode).
+GTK3's equivalent is the `gtk-double-click-time` property of `Gtk.Settings` (ms, default 400 —
+exactly what `GLib.timeout_add` wants); the upstream-drafts copy needs the same correction if
+it is ever sent. **The fix is a one-line change to our patch, but Sugar-source changes are the
+architect's (rule 12): posted as a `[?]` question in HERMES-STATUS, not applied.**
+
+This is consistent with the 12-13 P1 observations (single-click+Return and the arrow cell also
+failing) — the whole list-view activation path is dead, which is why every prior "resume from
+Journal" attempt stalled.
+
+**Consequence for the table:** the save side of every activity is verifiable server-side
+(datastore entry on stop). The resume side cannot be proven through the Journal until this is
+fixed. `sugar-launch <bundle>` launches a **fresh** instance (no Journal state hand-off), so it
+is NOT a valid stand-in for "resume from Journal" — it proves launch, not resume.
+
 ## Also queued on the card lane (A-48 list leftovers, after/alongside C3+)
 
 * **Memorize speaks:** espeak pipeline PLAYING + ALSA playback state (espeak IS in v02chat;
   `aplay -l` = CS5535 card 0 confirmed in the smoke run). Fold into the Memorize row or do
-  separately — one line of evidence either way.
-* **Chat services:** mission-control-5 + gabble + salut registered on the session bus
-  (dbus list check — cheap, no UI needed).
+  separately — one line of evidence either way. NOT done this run (next run).
+* **Chat services — DONE (cron-0530): PASS.** Session-bus ListNames shows
+  `org.freedesktop.Telepathy.MissionControl5`, `.AccountManager`, `.ChannelDispatcher`,
+  `.Client.Sugar`, `.ConnectionManager.salut` and a live
+  `.Connection.salut.local_xmpp._397b12892`; procs `mission-control-5` (660) +
+  `telepathy-salut` (662) up. **gabble** is not running but is D-Bus-**activatable**
+  (`ListActivatableNames` has `…ConnectionManager.gabble`;
+  `/usr/share/dbus-1/services/org.freedesktop.Telepathy.ConnectionManager.gabble.service` and
+  `/usr/lib/telepathy/gabble-0` present) — Telepathy CMs start lazily, so "registered/available"
+  is satisfied. A-48 item 4's service check = met.
 * **C7d** (working injected clicks) and **C7(c)** (Wi-Fi join with A-43 evidence) remain per A-51.
 
 ## Progress log
+
+* **cron-0530 (~05:30–06:10 PST):** lock taken 05:33 (cron-0530, 40-min TTL, renewed once),
+  released at run end. **Calculate row filled** (launch/change/stop/save all evidenced above;
+  resume blocked — P1). **P1 ROOT-CAUSED** (§P1-RC above): `listview.py:852` calls
+  `Gtk.get_double_click_time()`, absent from this build's GI → every Journal list-row activation
+  raises AttributeError → the resume column is blocked for ALL activities until the architect
+  fixes jarabe. Question posted in HERMES-STATUS under "Questions for the architect".
+  **Chat services check = PASS** (above). Card left clean: 0 activity procs/windows, home view,
+  the stale Journal window as found (it was open at handoff; `show_journal()` only resized it).
+  Other seven activities NOT attempted this run — they would hit the identical resume wall;
+  their save sides can still be done without the Journal if the architect wants partial rows.
+
+* **cron-0530 anomalies (for the architect, one line each):**
+  * **F2 — search-field launch unreliable:** typed "Calculate" into the home-view search field
+    (camera-confirmed: text in field, filter engaged, icons dimmed) + Return → NO launch, no
+    shell.log entry, no proc. Launch only happened via the icon-click/sugar-launch path
+    (ambiguous behind a harness timeout; shell.log then shows
+    `Launcher was not registered for a3e3cca2…` at 13:49:30). The pass3 recipe's Return step
+    did not fire this run — treat "typed + Return" as unproven on this card; verify with
+    xwaitwin every time.
+  * **F3 — WM_DELETE_WINDOW ignored:** `xclose.py` sent DELETE to the stale Journal window AND
+    to a fresh Calculate instance; both printed STILL-THERE (proc survived). CTRL-q closed
+    Calculate both times. xclose.py's "normal close path" assumption does not hold on this
+    build for these windows.
+  * **F4 — frame/user menu opened by itself:** after the first CTRL-q stop, the home view showed
+    the "OLPC user" menu (Shutdown/Restart/Logout/…) open over the center icon; no click was
+    injected between the stop and the still. Closed with Escape; card verified clean after.
+    Cause unknown — noting it because a spontaneous Shutdown menu is not benign.
+  * **F5 — no completion log line:** the stopped Calculate (pid 2664) left NO new
+    "Normal successful completion" line in org.laptop.Calculate-1.log (the smoke-sweep run's
+    pid 927 line is the only one). Stop was still verifiable via proc+window+datastore.
 
 * **cron-0500 (~05:25 PST):** lock taken and released (card free at handoff); card verified at
   rest (0 activity windows, Sugar healthy, one stale Journal window noted); skeleton + recipes +
