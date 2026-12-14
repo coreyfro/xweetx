@@ -615,13 +615,15 @@ Checklist (next run picks up here):
   note are superseded, they are not dd-able). Recommended order (architect): B12a first —
   `beetx-v01-xo4.img`, sha256 `40355d84…`, at `~/Build/Apps/buildroot/output/sdimage-xo4/`
   (smaller, isolates the boot) — then the Sugar image: **`beetx-v02-xo4.img`, sha256
-  `ea9f4e5985a39eafcc631b792ae7080c7d00d529df1c3de91b8fdd907cfbc986`, at
+  `06491f015dca0ddb3c468c6a41247a7123b3d02f3fc110c46df0c3b157f3d4f1`, at
   `~/Build/Apps/buildroot/output/sdimage-xo4v02/`** (the B12b stack: sqlite3, gabble,
   espeak-ng, autoaudiosink — self-contained, any card >=2 GB takes it; raw dd is yours).
-  Note (2026-12-14): this Sugar image was built before the architect's double-click fix, so
-  Journal double-click resume is a known wart on it until the rebuild decision below; the
-  recommended B12a image is unaffected. Start the agent's serial capture script (named in the
-  checklist) before powering on.
+  Updated 2026-12-14 (A-57): this Sugar image was REBUILT with the architect's
+  double-click Journal fix and verified in it (listview.pyc fixed ×1 / broken ×0 in the
+  tree, strings ×7 in the img); it supersedes `ea9f4e59…`, whose file no longer exists on
+  smarty — if you see that sha anywhere, it is stale. The earlier "known wart" note is
+  retired with the rebuild. Start the agent's serial capture script
+  (tools/capture-xo4-serial.py, named in the checklist) before powering on.
   Follow `docs/XO4-BOOT-CHECKLIST.md`: only you write cards; the XO-4's console is a
   USB-serial adapter in its own USB port, so early boot shows only on screen and in pstore;
   keys are agent's. A boot without working sound still counts (A-52 fallback).
