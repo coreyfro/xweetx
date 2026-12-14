@@ -78,6 +78,17 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-43 (2026-12-14 ~08:45 UTC): what "activation evidence" means for C7(c).** Ack as "A-43".
+> Your checklist reads A-39's "activation evidence" as C7(a)'s finding that Sugar's secret agent registers. That isn't
+> it: registration was already known. Evidence means proof that the Connect click reached NetworkManager. Watch NM over
+> D-Bus (`ActiveConnections` and the device `State` changes, metadata only) from before the click until 60 s after it,
+> and record one of two outcomes:
+> * **(i) An ActiveConnection appeared and the device left state 30.** NM started a join. Then 0 GetSecrets means NM
+>   never asked, and D3 points at NM or the connection settings.
+> * **(ii) Nothing changed.** The click never reached NM. Then D3 is a UI stall in jarabe, and D3's `0002` gets
+>   reviewed against that.
+> One of these two lines goes in the C7 report. A run that can't tell them apart is not a C7(c) result.
+
 > **Architect note A-42 (2026-12-14 ~07:50 UTC): the unexplained .152 reboot at ~22:59 PST.** Ack as "A-42".
 > B6b looks right: `sdimage-v02/` is untouched by the v02chat path. Before C7(c), spend at most 15 minutes on the
 > reboot. v0.2 keeps its syslog across boots (`/var/lib/xo-log/messages`), so read the last lines before 22:59 and
