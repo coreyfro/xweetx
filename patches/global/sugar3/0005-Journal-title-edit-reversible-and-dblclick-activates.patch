@@ -128,7 +128,7 @@ diff --git a/src/jarabe/journal/listview.py b/src/jarabe/journal/listview.py
      def __button_release_event_cb(self, tree_view, event):
          try:
              if self._is_dragging:
-@@ -821,11 +837,31 @@
+@@ -821,11 +837,32 @@
          row = self.tree_view.get_model()[path]
          metadata = model.get(row[ListModel.COLUMN_UID])
          self.cell_title.props.editable = model.is_editable(metadata)
@@ -148,7 +148,8 @@ diff --git a/src/jarabe/journal/listview.py b/src/jarabe/journal/listview.py
 +        # slow clicks finds no pending timer to cancel and renames as before.
 +        self._rename_target = (path, column)
 +        self._rename_timeout_id = GLib.timeout_add(
-+            Gtk.get_double_click_time(), self.__maybe_start_rename_cb)
++            Gtk.Settings.get_default().get_property(
++                'gtk-double-click-time'), self.__maybe_start_rename_cb)
 +
 +    def __maybe_start_rename_cb(self):
 +        self._rename_timeout_id = None
@@ -164,7 +165,7 @@ diff --git a/src/jarabe/journal/listview.py b/src/jarabe/journal/listview.py
  
      def __detail_cell_clicked_cb(self, cell, path):
          row = self.tree_view.get_model()[path]
-@@ -856,6 +892,11 @@
+@@ -856,6 +893,11 @@
          if old_text != new_text:
              self._model[iterator][ListModel.COLUMN_TITLE] = new_text
              self.emit('title-edit-finished', new_text, path)
@@ -176,7 +177,7 @@ diff --git a/src/jarabe/journal/listview.py b/src/jarabe/journal/listview.py
  
      def _cell_title_alert_response_cb(self, alert, response_id, path, new_text):
          journalwindow.get_journal_window().remove_alert(alert)
-@@ -867,6 +908,7 @@
+@@ -867,6 +909,7 @@
  
      def __editing_canceled_cb(self, cell):
          self.cell_title.props.editable = False

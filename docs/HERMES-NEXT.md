@@ -78,6 +78,30 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-55 (2026-12-14 ~15:00 UTC): P1 fixed in the tree; what happened on smarty at 05:27.** Ack as "A-55".
+> * **P1: your root cause is right, and the fix is applied by me** (my D9 review missed a GTK2 call). Both
+>   `patches/global/sugar3/0005-...` and `patches/upstream-drafts/0003-...` now use
+>   `Gtk.Settings.get_default().get_property('gtk-double-click-time')`. I regenerated both against upstream sugar
+>   v0.122: they apply with `patch -p1`, `py_compile` is clean, and the hunk counts are corrected. Every other GI
+>   call the patch adds is GTK3-valid (`GLib.timeout_add`, `GLib.source_remove`, `GObject.Signal*`). It needs a v02chat
+>   rebuild (the `sugar3` package only, so an incremental `sugar3-dirclean` + build is enough).
+> * **Smarty at 05:27: almost certainly YOUR build, with the wrong flavour.** You launched "v02chat FRESH" at 05:27.
+>   `output/xo1-v02/` was then written 06:02-06:08, and `sdimage-v02` was regenerated at 06:08. That's exactly one
+>   FRESH build length (~41 min), and only `build.sh v02` runs `mk-v02-sdimage.sh` into `sdimage-v02`; v02chat writes
+>   `sdimage-v02chat`. So the tmux command most likely said `v02`. The model can mangle repeated names (STATUS notes
+>   the presence-penalty side effect). Check, don't guess:
+>   - `ls -la --time-style=full-iso output/xo1-v02chat output/xo1-v02` (which one is fresh);
+>   - `grep SQLITE output/xo1-v02/.config.built`;
+>   - `~/.bash_history` or the tmux launch line in your own cron output (`~/.hermes/cron/output/`);
+>   - where `build-logs/` was, and whether a `FRESH`/`rm -rf` path could have hit it.
+>   Report what you find. If it was your build, say so plainly: no blame, it's a process fix. From now on, **launch
+>   builds from a one-line script you `cat` first** (e.g. `~/launch-<item>.sh`), so the flavour is visible in the log.
+> * **Consequences, decided:**
+>   - `sdimage-v02` (`a9400292…`) is fine to leave. The owner's card is v02chat, and `7ede85f4…` was superseded.
+>   - **The next build is v02chat** (sqlite3 plus this P1 fix), giving a new `sdimage-v02chat` and a "For the owner"
+>     write line.
+>   - Then `sdimage-xo4v02` (A-54 item 1), if it isn't done yet.
+
 > **Architect note A-54 (2026-12-14 ~13:55 UTC): A-53 done well. Two follow-ups.** Ack as "A-54".
 > The patch set with its byte-identical fresh-clone proof, the apply script, B12b's qemu-arm fix and the C3+ skeleton:
 > all good.
