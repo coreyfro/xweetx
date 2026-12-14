@@ -72,20 +72,29 @@ TELEPATHY_GABBLE_CONF_OPTS = --disable-fatal-criticals --disable-channel-type-ca
 # required file not found" (i586 musl ELF; the host has no /lib/ld-musl-i386.so.1 and no
 # binfmt) -- the same class as B2 run 3's data-table compiler. The tool never ships in
 # the image; only the build step needs it to run. Fix: wrap the invocation in this
-# build's own qemu-i386 ($(HOST_DIR)/bin/qemu-i386 -- host-qemu is already in the v02
-# config graph and was built in attempt 1, 19:54, ahead of gabble) with -L pointing at
-# the built target root for the musl interpreter; the binary's baked-in absolute rpaths
-# resolve its libraries unchanged. Verified BY HAND on the attempt-2 tree before wiring:
-# the wrapped invocation emitted a valid 116-line GKeyFile ([ConnectionManager] +
-# [Protocol jabber] sections), rc=0, empty stderr. Rejected alternative: a native
-# companion build (the B2 host-espeak-ng pattern) -- write-mgr-file links
+# build's own qemu user-mode emulator with -L pointing at the built target root for the musl
+# interpreter; the binary's baked-in absolute rpaths resolve its libraries unchanged. Verified BY
+# HAND on the attempt-2 tree before wiring: the wrapped invocation emitted a valid 116-line
+# GKeyFile ([ConnectionManager] + [Protocol jabber] sections), rc=0, empty stderr. Rejected
+# alternative: a native companion build (the B2 host-espeak-ng pattern) -- write-mgr-file links
 # libgabble-convenience.a + wocky + tp-glib, i.e. nearly all of gabble natively.
+#
+# B12b wall (2026-12-14 ~05:35 PST, xo4v02 attempt 2): the emulator name is NOT universal --
+# host-qemu provides the user-mode emulator for THIS target: qemu-i386 on i586, qemu-arm on
+# armv7 (verified in both output trees' host/bin). The hardcoded qemu-i386 died on the ARM build
+# with "qemu-i386: No such file or directory" (Error 127 at the gabble.manager rule). Fix: pick
+# the emulator from the config in use (BR2_arm); ARM -> qemu-arm, otherwise qemu-i386 (the
+# XO-1 default, unchanged). Resume needs 'make telepathy-gabble-dirclean' first: attempt 2's
+# extracted tree carries the OLD sed and stamp_patched suppresses the hook on resume.
+# (BR2_arm is a config variable like any BR2_PACKAGE_* one in the package-mk context --
+# upstream uses it the same way, e.g. package/bayer2rgb-neon, package/boost.)
+TELEPATHY_GABBLE_QEMU := $(if $(filter y,$(BR2_arm)),qemu-arm,qemu-i386)
 define TELEPATHY_GABBLE_QEMU_MGR_FILE
 	grep -qF '../src/write-mgr-file$$(EXEEXT) > $$@' $(@D)/data/Makefile.in || { \
 		echo "telepathy-gabble: data/Makefile.in form changed -- rewrite the qemu-wrapper hook" >&2; false; }
-	sed -i 's|../src/write-mgr-file$$(EXEEXT) > $$@|../../../host/bin/qemu-i386 -L ../../../target ../src/write-mgr-file$$(EXEEXT) > $$@|' \
+	sed -i 's|../src/write-mgr-file$$(EXEEXT) > $$@|../../../host/bin/$(TELEPATHY_GABBLE_QEMU) -L ../../../target ../src/write-mgr-file$$(EXEEXT) > $$@|' \
 		$(@D)/data/Makefile.in
-	grep -qF 'qemu-i386 -L ../../../target ../src/write-mgr-file' $(@D)/data/Makefile.in || { \
+	grep -qF "$(TELEPATHY_GABBLE_QEMU) -L ../../../target ../src/write-mgr-file" $(@D)/data/Makefile.in || { \
 		echo "telepathy-gabble: qemu wrapper did not land in data/Makefile.in" >&2; false; }
 endef
 TELEPATHY_GABBLE_POST_PATCH_HOOKS += TELEPATHY_GABBLE_QEMU_MGR_FILE
