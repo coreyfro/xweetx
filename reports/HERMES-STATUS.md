@@ -2,6 +2,27 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~05:00 PST (cron-0500): START. Pulled daf06f2 (A-53 + STATUS updates + checklist edits).
+A-53 ACKNOWLEDGED — working all three items. Heartbeat stale (Dec 12) -> this cron is the only worker.
+B12b (xo4v02 attempt 2) RUNNING healthy since 04:36 (tmux b12b-xo4v02; log tail at linux-firmware stage).
+A-53 plan — (1) DESK/BUILD next item = buildroot patch extraction: smarty's Apps tree sits at tag 2026.02.3
+with 6 tracked changes (arch/Config.in.arm pj4; python-gobject+pycairo .mk; vte Config.in+vte.mk; COPYING
+deleted) + 3 untracked dirs to triage (libwnck-43.0/, metacity-3.58.0/, xapian-bindings-1.4.30/). Regenerate
+patches/buildroot/ from the tree state (numbered, one topic each, why-line), wire an apply-buildroot-patches.sh
+into tools/build.sh + build-xo4.sh (git apply --check before building), then prove: fresh 2026.02.3 checkout
+on smarty + patches + olddefconfig + git diff --stat equal to the live tree. (2) CARD = C3+ acceptance table
+on the current card (eight working activities, pass3 recipe); Read's row = "pending sqlite3 image" until the
+post-B12b v02chat rebuild. (3) Owner line added under For the owner (checklist + 40355d84 image; B12a first
+per A-53; the B12b-green variant waits for the build).
+Checklist (A-53):
+- [ ] 1a. Smarty tree triaged: full diff captured; untracked dirs identified (build-used vs scratch)
+- [ ] 1b. Patches regenerated in patches/buildroot/; apply script wired into both build tools
+- [ ] 1c. Proof run: fresh checkout + patches + olddefconfig + diff --stat match (report under reports/)
+- [ ] 2.  C3+ table on .152 (lock taken; eight activities; Read row = pending sqlite3 image)
+- [x] 3.  Owner line written (For the owner below); first-boot image call revisited if B12b goes green first
+
+## Resume block of the ~04:55 PST cron-0400 run end (kept as record)
+
 **Run — 2026-12-14 ~04:00 PST (cron-0400, continued after compaction): SMOKE SWEEP DONE — 8/9
 PASS, Read FAIL (sqlite3 build gap; one-line fix committed f04bb39 while cheap; xo4v02 restarted
 with it). DESK LANE DONE: docs/XO4-BOOT-CHECKLIST.md written (owner's first-XO-4-boot procedure
@@ -403,18 +424,15 @@ Checklist (next run picks up here):
 
 ## For the owner
 
-- **v02chat image is GREEN — the write instruction (A-41's promised green line):**
-  `beetx-v02chat-xo1.img` (2,017,460,224 B ≈ 1.9 GiB; sha256
-  c89aaf11816701d07a1274f3a01da5fe5c1c136a07925d7b9b97ac38444aff5a) is on smarty at
-  ~/Build/Apps/buildroot/output/sdimage-v02chat/ — v0.2 + Chat + audio, a superset of
-  `7ede85f4...`. If you have NOT yet written `7ede85f4...`, write THIS one instead (any card
-  >= ~2 GiB; the image is self-contained, no resize step). If you already wrote `7ede85f4...`,
-  it stands and v02chat waits for C7. (Condition re-checked 00:40 PST: no owner traffic since
-  cron-2330's check at 23:45.)
-- **A-40 / C8 — RESOLVED (A-45/A-46):** the stock XO is at **192.168.3.118** and runs **OLPC OS
-  8.2**; login verified 01:02 UTC. The old ".65 unreachable" question is closed — no action
-  needed on the IP. C8's identity record + non-protocol timings proceed per A-46; the PROTOCOL
-  runs still wait for a power-cycle by you (A-40) — tell us when that happens.
+- **XO-4 first boot — your next hands-on step (A-53):** write `beetx-v01-xo4.img` (sha256
+  `40355d84…`, on smarty at `~/Build/Apps/buildroot/output/sdimage-xo4/`) to a ≥2 GB microSD
+  (raw dd is yours) and follow `docs/XO4-BOOT-CHECKLIST.md`: only you write cards; the XO-4's
+  console is a USB-serial adapter in its own USB port, so early boot shows only on screen and in
+  pstore; keys are agent's. The architect's view: this B12a image first (smaller, isolates the
+  boot), then the Sugar one (xo4v02, building now) — if B12b goes green before you boot, that
+  call gets revisited here. A boot without working sound still counts (A-52 fallback).
+- **Standing ask:** add the Pi's `id_ed25519` to the card's `sshkeys.pub` so the card lane
+  doesn't depend on the smarty hop.
 
 ## Resume block of the ~23:30 PST portion (cron-2330, kept as record)
 
