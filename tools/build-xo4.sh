@@ -31,6 +31,9 @@ esac
 [ -f "$frag" ] || { echo "no fragment $frag" >&2; exit 2; }
 O=output/xo4-$flavour
 cd "$BR"
+# A-53 item 1: the tree must carry the checked-in patch set before the first make (a fresh clone
+# becomes build-complete here; a drifted tree refuses to build).
+"$EXT/tools/apply-buildroot-patches.sh" "$BR"
 
 if [ "${DEDICATED:-0}" = 1 ]; then jobs=12 memmax=24G minfree=30; mode=dedicated; else jobs=4 memmax=4G minfree=10; mode=shared; fi
 avail=$(free -g | awk '/^Mem:/ { print $7 }')

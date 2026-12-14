@@ -39,7 +39,7 @@ Sources:
 ```sh
 cd ~/Build/Personal && git clone https://github.com/coreyfro/xweetx.git
 cd ~/Build/Personal && git clone --depth 1 --branch 2026.02.3 https://gitlab.com/buildroot.org/buildroot.git
-cd ~/Build/Personal/buildroot && git apply ../xweetx/patches/buildroot/*.patch
+cd ~/Build/Personal/buildroot && ../xweetx/tools/apply-buildroot-patches.sh .
 cd ~/Build/Personal && git clone --depth 1 --branch v6.18 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git linux-6.18
 ```
 
