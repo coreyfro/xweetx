@@ -35,6 +35,14 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Overnight, v0.1 (2026-12-14, to ~13:00 UTC).** **XO-1:** the smoke test on your new card passed 8 of 9 activities.
+  Read fails because Python was built without its SQLite module; that's fixed, and a rebuilt card image follows. The
+  simulated clicks work again on a fresh boot. **XO-4:** a card image is ready (`beetx-v01-xo4.img`, sha256
+  `40355d84…`, on smarty in `output/sdimage-xo4/`), with the new sound support in its kernel. The first-boot steps
+  for you are in `docs/XO4-BOOT-CHECKLIST.md`: you write the card, and the screen plus the USB-serial console tell us
+  how far it gets. XO-4 Sugar is building. **Found and queued:** smarty's Buildroot copy carries uncommitted local
+  fixes that the builds depend on. They become patches in our repo so v0.1 rebuilds from a fresh checkout.
+  **Size-optimised build:** -11.7% rootfs, -25% libpython (to be measured for speed later).
 - **v0.2 clicks (2026-12-14, ~09:40 UTC): the touchpad buttons work, tapping doesn't.** You checked by hand. Hermes's
   "dead clicks" are its own injected test clicks failing, not a v0.2 fault, so it is fixing its test tooling (A-47) and
   then resumes the Wi-Fi dialog test. Tap-to-click is a separate small item: Hermes checks whether the stock OS turns it
