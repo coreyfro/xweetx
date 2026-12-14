@@ -2,6 +2,100 @@
 
 ## Resume here
 
+**Run — 2026-12-13 ~23:30 PST (cron-2330): A-41 ACKED (all four points); B6b LANDED + BUILD
+RUNNING on smarty (FRESH, dedicated); C7(c) UNBLOCKED per A-41 = first open card item;
+deploy-key checklist line REMOVED per A-41.**
+
+- Sync: pull up to date at start (b709443). Changed since the last check (cron-2130, 21:52
+  PST): d8d3b9c = **architect note A-41** (acked below) + b709443 (owner-session STATUS:
+  chat-stack summary — consistent with the B6 record, nothing conflicting). HERMES-START
+  unchanged (last touched 3d50343, Dec 12). check-mailbox 43 exit 1 (23:32 PST). Heartbeat
+  ~/.hermes-live stale (Dec 12 12:40) -> this cron is the only worker.
+- **A-41 acked, all four points:**
+  1. *B6 accepted; the qemu wrapper approved as build-time only.* Recorded; no action.
+  2. *B6b (v02chat = v02 + Chat + audio), next in the BUILD lane — DONE and LAUNCHED.*
+     Commit **3574b11** (pushed): sugar-v02chat.fragment += A-39's gst1-plugins-good block,
+     **byte-identical to 0d07990** (diff-checked: the five config lines verbatim, AUTODETECT
+     on, the three default-y siblings pinned off); mk-v02-sdimage.sh gains a FLAVOUR arg
+     (v02 default | v02chat) -> each writes output/sdimage-<flavour>/ with its own
+     SHA256SUMS — a v02chat run never touches output/sdimage-v02/ (A-33 pattern kept); new
+     genimage-v02chat.cfg (copy of the v02 cfg, only the image name differs:
+     beetx-v02chat-xo1.img — diff-checked); build.sh v02chat now runs the sdimage step
+     instead of the "no SD image" echo. Tarball seeded THE PI WAY (which way: Pi fetch):
+     smarty's dl/ had no gst-plugins-good and `make gst1-plugins-good-source` needs a
+     configured tree, so the Pi wget'd gst-plugins-good-1.24.13.tar.xz (sha256
+     574ac6f9... matches the .hash), rsynced into smarty dl/gst1-plugins-good/ and
+     re-verified there. Tree rsynced to smarty (Apps/xweetx @3574b11, clean) — per A-41,
+     rsync from the Pi is the standing method. **BUILD LAUNCHED 23:40 PST: FRESH=1** (the
+     guard needs it — the config diff is exactly the new gst lines; A-41 said FRESH only if
+     the guard needs it, and it does) **DEDICATED=1 -j12/24G** (no model process on smarty,
+     57 GB free at launch), tmux `b6b-v02chat`, log
+     ~/Build/Apps/buildroot/output/b6b-v02chat-fresh.log. Healthy at 23:41: fragment applied
+     (only the usual override warnings), gst1-plugins-good + PLUGIN_AUTODETECT=y in the new
+     .config with the siblings off, host tools compiling. Fresh builds here ran ~85-120 min
+     with a warm dl cache -> expect green ~01:15-02:00 PST. **On green:** report (shas, size
+     delta vs the B6 baseline rootfs.tar 3305a8f8..., autodetect-plugin presence) + push +
+     A-41's one-line green under "For the owner" — condition: the owner has NOT written
+     7ede85f4... yet (true as of b709443, 22:46 PST); if they have by then, 7ede85f4 stands
+     and v02chat waits for C7. **Then B7 (XO-4)** per A-41. Red -> Rule 7 (two attempts
+     max), then [!] and on to B7.
+  3. *C7(c) needs no new card — UNBLOCKED.* The card in .152 is the v0.2-pre card
+     (a951e26f...): C7(c) retries on it with the A-39 activation evidence (C7(a)'s finding:
+     Sugar's NM secret agent DOES register at session start — the dead probe was a UI stall,
+     not a missing agent). Our-side M2b (C8's our-side) runs on the same card, image sha in
+     the report. Card probed 23:37 PST: **up, but rebooted ~22:59 PST** (boot_id
+     8ed66c75-2d54-41a1-97f7-f0f85d1b06dd, up 37 min; cause unknown — the Dec 11 hang was
+     power-cycled by the owner; this one came back clean into an idle Sugar session, load
+     0.08, xo-lock free, classic chroot not mounted, jarabe.main running). Not taken this
+     run (the build lane took the window); next run: take the lock per A-31 (40 min, renew
+     at milestones), confirm the reboot left no residue, then C7(c).
+  4. *The "OWNER: smarty cannot git-pull ... deploy key" checklist line: DELETED* (second
+     ask). rsync from the Pi is the standing method, not a workaround; this run used it.
+     Nothing needs the owner there.
+- C8 stock side (.65): re-probed 23:47 PST -> still **"No route to host"** (first probe
+  21:33). Stays [?] for the owner; no sweep (A-40). No ~/.xo65-lock taken (no run).
+- Locks: none held. robot-ap down, no revert timers pending.
+
+Checklist (next run picks up here):
+- [ ] BUILD B6b RUNNING (launched 23:40 PST; tmux b6b-v02chat on smarty; log
+      ~/Build/Apps/buildroot/output/b6b-v02chat-fresh.log; FRESH=1 DEDICATED=1 -j12/24G;
+      expect green ~01:15-02:00 PST). Next run: boundary glance only, do NOT stop it.
+      Green -> report (shas, delta vs 3305a8f8 baseline) + push + A-41's green line under
+      For the owner (condition: owner has not written 7ede85f4 by then); then B7 (XO-4).
+      Red -> Rule 7 (two attempts max), then [!] and B7.
+- [ ] CARD C7(c) RETRY — UNBLOCKED by A-41 (run on the v0.2-pre card in .152; A-39
+      activation evidence = C7(a)'s NM-secret-agent finding). First open card item.
+      Procedure (19:30 checklist): deliberate xtest sequence (press/release ~100 ms apart,
+      mesh-resync aware); robot-ap up at run start only (A-14, revert armed first);
+      sa.log metadata-only readout, then shred; settles D3. .152 probed free 23:37
+      (rebooted ~22:59 PST, cause unknown; Sugar up, idle, lock free). Lock per A-31.
+- [ ] CARD our-side M2b (C8 our-side) — unblocked by A-41: run on the card in .152, put
+      its image sha in the report. After C7(c) (card-lane order); tools/m2_stock_run.sh,
+      methods A-1/A-10; uptime + boot id first; the camera stays on .152 (A-40).
+- [?] CARD C8 stock side (.65) — no route to host (re-probed 23:47 PST); waiting on the
+      owner (IP / power). When reachable: A-40 read-only rules, ~/.xo65-lock (Pi-side,
+      40-min rule A-31), long-uptime runs labelled NOT PROTOCOL.
+- [x] A-41 acked this run (block above); deploy-key checklist line removed per A-41;
+      3574b11 pushed; B6b build launched and healthy at 23:41.
+- [x] Mailbox: check-mailbox 43 exit 1 at run start (23:32 PST) — nothing new beyond A-41.
+- [ ] OWNER: write the v0.2 card from `7ede85f4...` when convenient — MAY BE SUPERSEDED:
+      B6b (v02chat = v02 + Chat + audio, a superset) is building; the green line will name
+      the replacement. If the owner already wrote 7ede85f4..., it stands (A-41).
+
+## For the owner
+
+- **A-40 / C8 — the stock XO is still unreachable:** `ssh root@192.168.3.65` returned
+  "No route to host" again at 23:47 PST (Dec 13; first probe 21:33). Is it powered on, and
+  is it still at .65? Per A-40 I did not sweep the network. Tell me the IP (or confirm
+  power) and I'll take the M2b stock-side run as the fallback card. (Our-side M2b no longer
+  waits on it: per A-41 it runs on the card in .152.)
+- **Heads-up, not yet a write instruction:** a v02chat card image — v0.2 + Chat + audio, a
+  superset of `7ede85f4...` — is building now (A-41 / B6b). If it goes green before you
+  write `7ede85f4...`, the next status's green line will name it as the one write that gets
+  you both. If you have already written `7ede85f4...`, it stands.
+
+## Resume block of the ~21:40 PST portion (cron-2130, kept as record)
+
 **Run — 2026-12-13 ~21:40 PST (cron-2130): A-39 + A-40 ACKED; C8 [?] (no route to .65);
 B6 GREEN (21:50; attempt table in reports/b6-chat-stack-green-2026-12-13.md). Pulled af2afdc — the only change was architect note A-40 (stock XO
 .65 = fallback card, new item C8, read-only rules). check-mailbox 43 exit 1 (nothing new).
@@ -71,13 +165,6 @@ Checklist (next run picks up here):
       this run. Register a deploy key or HTTPS creds on smarty, or keep rsync-ing.
 - [ ] OWNER: write the new v0.2 card from `7ede85f4…` when convenient (carries the Memorize-
       audio gap; the A-39 gst1-plugins-good fix rides the NEXT rebuild, not this card).
-
-## For the owner
-
-- **A-40 / C8 — the stock XO is unreachable:** `ssh root@192.168.3.65` returned "No route to
-  host" at 21:33 PST (Dec 13). Is it powered on, and is it still at .65? Per A-40 I did not
-  sweep the network. Tell me the IP (or confirm power) and I'll take the M2b stock-side run as
-  the fallback card while the v0.2 work proceeds.
 
 ## Resume block of the ~19:50 PST portion (cron-1900, kept as record)
 
