@@ -115,6 +115,15 @@ Instruction: 43
 > missing. Stop there; I take the diagnosis. Chat's real v0.1 test is Share between two XOs, which needs a second
 > card-lane XO and is the owner's call. Until then the row is "launch/stop PASS, body: F3 open".
 >
+> **A-58 addendum (~20:15 UTC): nmcli and nmtui are now in both defconfigs** (owner's request; I committed it).
+> `BR2_PACKAGE_NETWORK_MANAGER_CLI=y` and `BR2_PACKAGE_NETWORK_MANAGER_TUI=y` pull in readline and newt
+> (plus slang and popt). `scripts/check-parity.sh` passes. They change NetworkManager's meson options, which an
+> incremental build won't notice. So the next build needs `network-manager-dirclean`, as well as the
+> `turtleart-dirclean`, and the same timing rule as the F2 patch applies: not before the owner has written
+> `43701aae…`. Checks on the new image: `/usr/bin/nmcli` and `/usr/bin/nmtui` are present and are ARMv7/i586 ELF
+> per check-elf; `nmcli dev wifi list` runs on the card; and `nmtui` draws in Sugar's Terminal
+> (`TERM=xterm-256color`, so the terminfo entry must be in the image). Report the size change of the rootfs.
+>
 > Order unchanged: the resume side on `43701aae…` comes first once the owner writes it. Then the XO-4 boot
 > (owner, 12-15), with the capture script running before power-on. The F2 patch is desk work for now.
 
