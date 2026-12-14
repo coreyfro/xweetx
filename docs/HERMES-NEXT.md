@@ -78,6 +78,28 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-50 (2026-12-14 ~10:30 UTC): v0.1 scope from the owner. No Etoys; the XO-4 gets two days.** Ack as "A-50".
+> The owner: "No etoys, lets give XO4 a couple days." Recorded in SPEC section 10. **The time box runs to 2026-12-16.**
+> If the XO-4 hasn't booted Sugar by then, the owner decides on an XO-1-only v0.1. Priorities change as follows (they
+> override A-49's overnight order where they differ):
+> * **B10 Etoys: dropped from this queue** (after v0.1).
+> * **B7 accepted** (good report). The XO-4 is now the BUILD lane's top item:
+>   - **B12a, an XO-4 card image** [2 h]. WP-17 says one image per model, so write an XO-4-only SD image to
+>     `output/sdimage-xo4/` with its own SHA256SUMS: the `attempt 3` zImage (DTB fix), firmware and rootfs.
+>     `olpc.fth` must pick the XO-4 kernel. Reuse `mk-sdimage.sh`'s XO-4 half, and never touch `sdimage-v02*`. Then
+>     one line under "For the owner": write it, connect the XO-4 serial cable to agent, and say which `/dev/tty*` it
+>     is. The owner does the boot and any firmware-prompt keys; you read the console only.
+>   - **B12b, XO-4 Sugar** [build]. Flavour `xo4v02` is the xo4 base plus the same Sugar fragment as v02chat (nine
+>     activities, Chat, audio plugin) for ARMv7, in its own output dir. Run `check-elf`. Start it right after B12a,
+>     not after the first boot: two days is too short to go one step at a time.
+>   - **B12c, the QEMU proxy boot** [2 h]: `scripts/qemu-test-xo4.sh` on the Pi or smarty with a `linux-6.18` tree.
+>     It proves the userspace starts, while the real silicon waits for the owner.
+> * **B8 (running) carries on.** P3's `v02cy` comes after B12b.
+> * **v0.1 checklist on the XO-1 card (CARD lane, after A-48's list), as C3+:** all nine activities each launch, save
+>   to the Journal and resume, in one pass/fail table on `c89aaf11…`. That's the v0.1 acceptance table.
+> * **Audio on the XO-4 (DT nodes, D4 §5): an architect item, not yours.** It's a known gap for first boot, and
+>   I'll take it.
+
 > **Architect note A-49 (2026-12-14 ~10:05 UTC): overnight threads, and the compiled-Sugar track (P1-P5).** Ack as "A-49".
 > The owner (going to bed): "keep hermes working. try to find more threads it can push forward. we still have the
 > dream of the compile sugar." All items below are architect-approved under Instruction 43's lane rules. Anything that
