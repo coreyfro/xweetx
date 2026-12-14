@@ -23,11 +23,34 @@ Checklist (next run picks up here):
 - [ ] OWNER: write the new v0.2 card from `7ede85f4…` (nine activities + A-37's three fixes) when
       convenient; the card in .152 (fold build `a951e26f…`) stays valid for the Wi-Fi join test
       under way until then. C7 re-runs on the new card once written.
-- [ ] BUILD: next item B6 (Chat collaboration stack, 6 h). Scoped this run: telepathy-glib /
-      salut / mission-control recipes exist in package/; **gabble has no recipe** — writing it is
-      B6's first step (A-31). Build as its own flavour/output dir; do NOT fold into v02 or
-      regenerate the v02 image until the current one passes C7 on a card (keeps the owner's write
-      source stable; A-33 pattern). v02 fragment already enables mission-control + salut.
+- [ ] BUILD: next item B6 (Chat collaboration stack). Scoped this run — version matrix ready:
+      * v02 ALREADY ships tp-glib 0.18.2 + MC 5.12.3 + salut 0.8.1 (sugar/Config.in selects
+        them): mission-control-5, telepathy-salut, and the MissionControl5/AccountManager/salut
+        .service files are all in the target. The missing piece is **gabble** (the XMPP CM).
+      * Gabble **0.16.7** is the newest release fitting the tree's tp-glib (needs >= 0.18.0;
+        0.17.5+ need >= 0.19.9). sha256
+        78bda66e0cba42674728bf7efdae91ed576767ff5985a6a05bb9be195ce0c9bf (freedesktop releases,
+        smarty-reachable). Every candidate gabble (>= 0.9.x) needs **wocky**; older gabbles that
+        predate wocky are too old for the tree's tp-glib era.
+      * Wocky has NO release tarball on freedesktop; source = gitlab.freedesktop.org
+        Telepathy/wocky branch archive `gabble-0.16` (created 2013-05, era-matched) or tag
+        wocky-0.10.0 (2010-09). Both are autogen-only (autogen.sh, no configure) -> AUTORECONF
+        pattern + host-autoconf/automake/libtool deps. smarty reaches gitlab + deb.debian.org +
+        freedesktop (only github.com is blocked); dl/ already holds the other tp tarballs.
+      * Wocky deps are ALL already =y in v02 .config: glib (2.86.5 >= 2.28), gnutls (3.8.13 >=
+        2.8.2), libxml2, sqlite3. Expect B5-class walls: 2013 code vs glib 2.86 / gnutls 3.8 /
+        modern gcc; watch the GLIB_VERSION_MAX_ALLOWED=2.28 define and gnutls 3.8 API removals.
+      * Mechanics: package/telepathy-{wocky,gabble}/{Config.in,.mk} (follow the salut/MC pattern;
+        fragment lines need the Config.in symbols); new flavour v02chat = board/common/
+        sugar-v02chat.fragment (v02 fragment + gabble) + tools/build.sh edits (usage lines 2/48,
+        the line-93 flavour condition, a chat-stack probe: gabble binary + gabble.manager +
+        ConnectionManager.gabble .service + MC/AccountManager services installed — that is the
+        "with introspection" check, consistent with the existing probe style). Output
+        output/xo1-v02chat; no SD image from the flavour until folded back (established pattern).
+      * Do NOT fold into v02 or regenerate the v02 SD image until the current image passes C7 on
+        a card (keeps the owner's write source stable; A-33 pattern). B6 says "into v02": the
+        fragment fold happens after green; the v02 rebuild waits for the architect to sequence it
+        (as A-37 did for the A-37 fixes).
 - [ ] CARD: cron-1700 was mid-C7(c) (wifi-join-probing; dbus-monitor + sa-cap.sh live at 18:00).
       If its lock expired unused or it died mid-probe: read its output/report FIRST, shred
       /tmp/sa.log + sa-cap.sh + rbap-psk per A-26 (metadata only, never copy off), robot-ap back
