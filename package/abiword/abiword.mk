@@ -54,6 +54,17 @@
 #   GdkPixbuf* into GdkPixbuf* (types match, compiled clean), and the
 #   goffice-bits2 copy of go-combo-box.c does not contain the line at all
 #   (both verified on smarty, 2026-12-13).
+# - Attempt 5 died in AbiWord's own C++ (ut_jpeg.cpp:105): _jpegFillInputBuffer
+#   returns libjpeg's boolean, which jmorecfg.h types as an ENUM under C++
+#   (the int typedef is the C branch), so the bare "return 1;" is an invalid
+#   int->enum conversion under GCC 14. "return TRUE;" is no fix either: glib.h
+#   (included first via ut_bytebuf.h -> libgsf) defines TRUE as the macro
+#   (!FALSE), a C++ bool -- also an invalid conversion to the enum (both
+#   failure modes reproduced and verified on the target toolchain). Fix:
+#   static_cast<boolean>(1) -- explicit, valid whichever branch typed boolean
+#   or what TRUE expands to; the file already uses this cast idiom at lines
+#   164/192 (package patch 0002; object compiles clean under the v02write
+#   cross toolchain). Recorded per A-31 (build-compat fix, no runtime change).
 # - Plugins: the item says "minimal plugins". The core impexp filters cover
 #   AbiWord-native/RTF/HTML/text; the plugins covering Write's remaining mime
 #   types and image embedding are enabled explicitly: opendocument (odt),
