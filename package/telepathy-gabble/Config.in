@@ -1,0 +1,12 @@
+config BR2_PACKAGE_TELEPATHY_GABBLE
+	bool "telepathy-gabble"
+	select BR2_PACKAGE_TELEPATHY_GLIB
+	select BR2_PACKAGE_LIBXML2
+	select BR2_PACKAGE_SQLITE
+	select BR2_PACKAGE_GNUTLS
+	help
+	  Telepathy Gabble 0.16.7 (2013, the Sugar 0.122 era): the XMPP
+	  connection manager for Chat, activated by Mission Control 5.
+	  Built with the Wocky submodule bundled inside the release
+	  tarball (upstream default), which needs gnutls/libxml2/sqlite.
+	  Instruction 43 B6.

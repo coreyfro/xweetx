@@ -1,0 +1,5 @@
+# Upstream release tarball; sha256 recorded in the B6 scoping entry (9dab0720) and
+# re-verified on the staged copy 2026-12-13 before this recipe was written.
+sha256  78bda66e0cba42674728bf7efdae91ed576767ff5985a6a05bb9be195ce0c9bf  telepathy-gabble-0.16.7.tar.gz
+# Locally computed (extracted from the tarball).
+sha256  f2cba5483a28309b8f00e89deb0006a5c3eead871ef302280a723bd32d52c3dd  COPYING
