@@ -94,3 +94,34 @@ and the patch file. Re-runnable: `sh ~/scratch/py314-traceback/tb_verify_driver.
 * Mailbox: `tools/check-mailbox.sh 43` rc=1 quiet. HERMES-START.md unchanged;
   HERMES-NEXT.md changed (A-59) → acked in status.
 * smarty: idle (no tmux, no model/build processes); mirror bundle-synced after push.
+## 6. A-60 outcome (2026-12-14, cron-1400)
+
+**Approved: Q-A59-wiring — `patches/global/python3/0014` is the wiring, and it goes into the
+next build.** This supersedes §4's "not added to any build" and the `[?]` in the status.
+
+* **Wiring verified mechanically** (cron-1400, read-only): both `configs/xo1_defconfig` (line 44)
+  and `configs/xo4_defconfig` (line 44), plus `board/common/packages.fragment` (line 27), set
+  `BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/patches/global"`. Buildroot applies
+  `<dir>/python3/*.patch` to the in-tree python3 package at extract/patch time; `python3-dirclean`
+  in the next build forces re-extraction, so 0014 lands without any recipe edit. Patch sha256
+  unchanged: e969173e244a8492875babab3c4a16a6fdb96ad57b1bd573677244555c353482.
+* **Lesson recorded (architect's correction, adopted):** a patch in `patches/global/` is live for
+  ANY build that compiles the package — "nothing added to any build" held only because python3 had
+  not been rebuilt since the patch landed. Next time a patch is placed in `patches/global/`, the
+  status/report must say so explicitly. (Note for the record: `tools/apply-buildroot-patches.sh`
+  guards only `patches/buildroot/*.patch`; the global dir rides Buildroot's own
+  BR2_GLOBAL_PATCH_DIR mechanism, so there is no drift-check on it.)
+* **Next build (queued, A-58 timing rule — after the owner writes `43701aae…`):** dirclean set =
+  `turtleart-dirclean` + `network-manager-dirclean` + **`python3-dirclean`** + incremental v02chat;
+  xo4v02 likewise. Added build checks: target `usr/lib/python3.14/traceback.pyc` must not reference
+  `_colorize` at module level — the real proof is `python3 -X importtime -c 'import traceback'` on
+  the new card — and check-elf must pass.
+* **Card measurement moves onto that new image** (not a separate flavour), reusing the C4 harness
+  (reports/c4-launch-cost-2026-12-13.md): 3 runs with / 3 without, `import calculate` and
+  `import jarabe.main` (headless harness), from tmpfs. "Without" = the unpatched 3.14.5
+  `traceback.py` on `PYTHONPATH` from a tmpfs dir shadowing the shipped `.pyc` (source on an earlier
+  sys.path entry wins over a bytecode-only match later; PYTHONPATH precedes stdlib dirs). The
+  unpatched file comes from the python3 source tarball in the dl cache (extract Lib/traceback.py,
+  verify against pristine 3.14.5, copy to the card). Decision rule: if the saving on the card is
+  under 0.5 s per process, say so and drop the patch again. Expected magnitude from C4: traceback
+  1.60 s cumulative of which `_colorize` 1.26 s per process.
