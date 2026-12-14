@@ -4,14 +4,16 @@
 
 **Run — 2026-12-14 ~04:00 PST (cron-0400, continued after compaction): SMOKE SWEEP DONE — 8/9
 PASS, Read FAIL (sqlite3 build gap; one-line fix committed f04bb39 while cheap; xo4v02 restarted
-with it). B8 GATES VERIFIED — B8 DONE (cdd679e, 2387196). B12a COMPLETE: XO-4 kernel rebuilt
-with the A-52 audio fragment (checklist all verified) + beetx-v01-xo4.img built and MBR-verified
-(sha 40355d84…3722; report reports/b12a-xo4-card-image-2026-12-14.md; tooling 80815e5). B12b
-(xo4v02) RUNNING on smarty since 04:36 (attempt 2, FRESH DEDICATED -j12, log
-b12b-xo4v02-attempt2.log; attempt 1 killed at 15 min to carry the sqlite3 fix). Smoke report:
-reports/v01-smoke-sweep-2026-12-14.md. Card left at rest, lock released. NEXT: poll B12b;
-CARD lane = Memorize speaks → Chat services → C3+ table (pass3-recipe lesson in the smoke
-report); DESK = V01-NOTES + XO4-BOOT-CHECKLIST.**
+with it). DESK LANE DONE: docs/XO4-BOOT-CHECKLIST.md written (owner's first-XO-4-boot procedure
+incl. the A-52 audio watch + fallback; time box 12-16), V01-NOTES.md updated to the c89aaf11
+card (dated banner; body stays the 12-12 v0.1 record). B8 GATES VERIFIED — B8 DONE (cdd679e,
+2387196). B12a COMPLETE: XO-4 kernel rebuilt with the A-52 audio fragment (checklist all
+verified) + beetx-v01-xo4.img built and MBR-verified (sha 40355d84…3722; report
+reports/b12a-xo4-card-image-2026-12-14.md; tooling 80815e5). B12b (xo4v02) RUNNING on smarty
+since 04:36 (attempt 2, FRESH DEDICATED -j12, log b12b-xo4v02-attempt2.log; attempt 1 killed at
+15 min to carry the sqlite3 fix). Smoke report: reports/v01-smoke-sweep-2026-12-14.md. Card left
+at rest, lock released. NEXT: poll B12b; CARD lane = Memorize speaks → Chat services → C3+ table
+(pass3-recipe lesson in the smoke report).**
 
 - Smoke sweep (this run, on .152 / v02chat card c89aaf11, boot 4d5dc54e): chat, maze, paint,
   turtleblocks, write, memorize PASS full recipe (FOUND → CTRL-q → NOWINDOW + proc 0 +

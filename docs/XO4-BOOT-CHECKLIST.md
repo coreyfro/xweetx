@@ -1,0 +1,77 @@
+# XO-4 first-boot checklist — beetx v0.1 on the XO-4 bench machine
+
+**For whoever writes the card and powers the XO-4 first (owner or agent).** This is a
+first-ever event for this hardware path: the XO-4 has never booted our software from a
+card (M0 used a boot stick + an older image). Treat it as unknown territory: **capture the
+whole serial session** and report it even if it succeeds. Time box: XO-4 v0.1 is due
+**2026-12-16** (A-50/A-51); a boot without working sound still counts.
+
+## The artifact
+
+| | |
+|---|---|
+| Image | `beetx-v01-xo4.img` — 2 017 460 224 B (~1.9 GiB) |
+| Location | smarty: `~/Build/Apps/buildroot/output/sdimage-xo4/beetx-v01-xo4.img` (+ `SHA256SUMS`) |
+| sha256 | `40355d84ceaf6677038ff36bcba13c364651c9ccfe710b8984d5c3e837903722` |
+| Kernel | Linux 6.18.66 mmp3 with the A-52 audio fragment (zImage sha `a9e1e6f6…4b4b0`, appended DTB 16 406 B) |
+| Layout | MBR sig 4f4c5043: **slot 1** boot FAT32 "XOBOOT" (olpc.fth + zimage/zalt/k618.xo4), **slot 2** home ext4 "xo-home", **slot 3** xo4-root ext4 (the kernel's `root=PARTUUID=4f4c5043-03` — slot 3 is mandatory), **slot 4** empty |
+| Build record | `reports/b12a-xo4-card-image-2026-12-14.md` |
+
+## Before powering on
+
+1. Any microSD ≥ 2 GB (4 GB+ comfortable). Writing destroys everything on it.
+2. Verify, then write raw:
+
+       sha256sum beetx-v01-xo4.img   # must match 40355d84… above
+       dd if=beetx-v01-xo4.img of=/dev/sdX bs=4M status=progress && sync
+
+   Full by-hand procedure: `docs/SDCARD-BY-HAND.md`.
+3. **SSH keys (recommended):** mount slot 1 (XOBOOT) and put allowed root public keys in
+   `sshkeys.pub` at its top level (not inside `boot/`). The Pi's key is the standing ask —
+   it makes the card lane independent of the smarty hop.
+4. Serial cable on the XO-4's serial header, 115200 8N1 (`console=ttyUSB0`). Start your
+   capture before power-on. Power: adapter or charged battery.
+
+## Booting
+
+Insert the card **before** power-on. The XO-4's OFW finds the card by itself (its
+`boot-device` list includes `u:\boot\olpc.fth` — M0 recon 2026-11-09); no Esc needed
+(the XO-1 is the one that needs the manual `boot sd:\boot\olpc.fth`). Expect the line
+`BEETX: XO-4 (ARM)` from olpc.fth, then the kernel console on serial.
+
+Note: the bootargs are diagnostic values — `maxcpus=1 mitigations=off clk_ignore_unused`
+(`XO_BOOTARGS` in `board/xo4/mmp3-olpc-xo-4.dts`). Intentional for v0.1; not a bug to chase.
+
+## Checklist (tick each, note anything else you see)
+
+- [ ] **Kernel boots**: OFW banner → `BEETX: XO-4 (ARM)` → kernel lines → no panic, no
+      oops, no hang. If it hangs: last 30 serial lines are the report.
+- [ ] **Root mounts**: from PARTUUID `4f4c5043-03` (slot 3). A "VFS: Unable to mount root
+      fs" means the partition slots were disturbed — re-check the write, don't debug deeper.
+- [ ] **Audio watch (A-52)** — the new part of this kernel. Watch serial for `mmp-sspa`,
+      `mmp-tdma`/`adma`, `rt5631`, `asoc` lines. Once up, `aplay -l` should list
+      **"OLPC XO"**. This audio island is untested on silicon (architect: A-52).
+- [ ] **Audio fallback (A-52)**: if the boot hangs or oopses **in the audio probe**, do
+      not chase it live. The fix is a rebuild with `status = "disabled"` on `sspa0`,
+      `adma0` and `sound-card` in the DTS; report the last 30 serial lines and the build
+      proceeds without sound (known wart; v0.1 time box still met).
+- [ ] **Clock risk watch (A-52)**: OFW programs the audio PLL with a different value on
+      the mmp3. If `clk-audio` errors appear, or the card is present but silent, say so in
+      the report — PLL lock is the architect's to fix.
+- [ ] **Display**: panel comes up (1200x900); Sugar home view appears (or at least a
+      getty on serial if X fails — note which).
+- [ ] **Wi-Fi**: `dmesg | grep -iE "sd8787|mwifiex"` — the SD8787 firmware ships in the
+      rootfs (`/lib/firmware/mrvl/`); module is mwifiex_sdio. Association testing can
+      wait; presence + firmware load is the bar for first boot.
+- [ ] **Login works**: root over serial; over SSH if you added keys.
+
+## After boot
+
+- Save the full serial capture as `reports/xo4-first-boot-<date>.md` (or .log next to it).
+- Note in `reports/HERMES-STATUS.md`: booted yes/no, audio verdict (working / disabled /
+  hung — which lines), Wi-Fi bar met y/n, anything surprising.
+- Pulling the card restores stock behaviour — nothing on internal NAND was touched.
+
+*Sources: A-52 + A-51 in `docs/HERMES-NEXT.md`, `reports/b12a-xo4-card-image-2026-12-14.md`,
+`docs/M0-BOOT-TEST.md` (XO-4 boot-device recon), `board/xo4/mmp3-olpc-xo-4.dts` (bootargs
+and the audio nodes).*

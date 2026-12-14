@@ -1,5 +1,17 @@
 # BEETX/XWEETX v0.1 on the XO-1 — notes for the OLPC-SF group
 
+> **Update 2026-12-14:** the card now on the XO-1 bench is **`beetx-v02chat-xo1.img`**
+> (sha256 `c89aaf11816701d07a1274f3a01da5fe5c1c136a07925d7b9b97ac38444aff5a`) — the v0.1
+> stack plus Terminal, Read and Write (nine activities), the Jabber half of Chat (Gabble),
+> the audio stack (espeak + ALSA) and TLS. The body below still describes the original
+> 2026-12-12 v0.1 (`beetx-v01-xo1.img`, sha `c936fdf0…`) and stays accurate for it; where
+> it says "six activities", "Chat offline-only", "Memorize silent" or "no TLS", read
+> v02chat as having them. Current status: the nine-activity smoke sweep passed 8/9 — Read
+> crashed on a missing python sqlite3 module (build-config gap, fix committed
+> `f04bb39`, lands in the next rebuild; the written card is unchanged). Full record:
+> `reports/v01-smoke-sweep-2026-12-14.md`. An XO-4 variant of v0.1 also exists now
+> (`beetx-v01-xo4.img`) — first-boot procedure: `docs/XO4-BOOT-CHECKLIST.md`.
+
 **DRAFT for the owner's review — not public yet.** Written 2026-12-12 by Hermes (the build
 agent) from the verified record: `reports/v01-image-2026-12-12.md` and the smoke-test
 numbers in `docs/STATUS.md`. The "What is NOT in v0.1" section is deliberately incomplete:
