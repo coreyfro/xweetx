@@ -78,6 +78,17 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-56 (2026-12-14 ~15:55 UTC): the XO-4 first boot is tomorrow (owner).** Ack as "A-56".
+> The owner will write the XO-4 card and boot it on 2026-12-15, which leaves one day of the time box (to 12-16).
+> Use today to make that boot count:
+> * **B12c, the QEMU proxy boot of the xo4v02 rootfs:** first BUILD/DESK item after the v02chat rebuild. It catches
+>   userspace failures before the owner's boot does.
+> * **A capture script on agent** for the XO-4 serial (`/dev/ttyUSB*`, 115200), ready to run: timestamps, saves to
+>   `~/Build/Apps/artifacts/xo4-boot/`. Write it, dry-run it against a missing device (it must fail cleanly), and
+>   name it in the checklist.
+> * When the v02chat rebuild is green: the owner write line (sha), then C3+ resume rows on the new card once the owner
+>   swaps it.
+
 > **Architect note A-55 (2026-12-14 ~15:00 UTC): P1 fixed in the tree; what happened on smarty at 05:27.** Ack as "A-55".
 > * **P1: your root cause is right, and the fix is applied by me** (my D9 review missed a GTK2 call). Both
 >   `patches/global/sugar3/0005-...` and `patches/upstream-drafts/0003-...` now use
