@@ -54,7 +54,7 @@
 # 12 jobs in a 24 GB scope, and refuses to start under 30 GB available, so it can never meet a running model
 # server. Two dedicated builds fit side by side. Default (shared mode): 4 jobs, 4 GB, 10 GB gate.
 set -eu
-flavour=${1:?usage: tools/build.sh classic|modern|v01|v02|v02term|v02read|v02write|v02chat [BUILDROOT_DIR]}
+flavour=${1:?usage: tools/build.sh classic|modern|v01|v01os|v02|v02term|v02read|v02write|v02chat [BUILDROOT_DIR]}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 BR=$(cd "${2:-$EXT/../buildroot}" && pwd)
 frag=$EXT/board/common/sugar-$flavour.fragment
@@ -99,7 +99,7 @@ XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # Modern: the Python modules and GI libraries jarabe needs must load on a CPU without SSE (QEMU user mode,
 # pentium2). Catches a stdlib module left out by a config option (attempt 12) or a missing typelib (the first
 # real-hardware boot, 2026-12-08) before the tree goes near an XO. v01 runs the same stack, so the same probe.
-if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ]; then
+if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, xml.parsers.expat, dbus, sugar3, jarabe, gi
 # Optional stdlib C modules activities need (attempt 22: Memorize died on zipfile without zlib).
@@ -192,7 +192,7 @@ fi
 # v01 (Instruction 41): the image's kernel must be the one 38 measured as 'devmem' -- verify it in
 # the built kernel's config, don't assume. Then build the XO-1-only SD image. v02 keeps the same
 # kernel requirement and builds its own SD image name (beetx-v02pre-xo1.img).
-if [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ]; then
+if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ]; then
   KCONF=$(ls "$O"/build/linux-*/.config 2>/dev/null | head -1)
   [ -n "$KCONF" ] || { echo "kernel: no built kernel config found under $O/build" >&2; exit 7; }
   for opt in CONFIG_X86_MSR CONFIG_X86_IOPL_IOPERM CONFIG_DEVMEM CONFIG_STRICT_DEVMEM; do
@@ -203,6 +203,9 @@ if [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [
   case "$flavour" in
     v02)     "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" ;;
     v01)     "$EXT/scripts/mk-v01-sdimage.sh" "$BR" "$O" ;;
+    # B8 (Instruction 43): v01os is the v0.1 stack at -Os for the WP-19 size measurement.
+    # Build only: no SD image -- the shipped v0.1 image stays untouched by a measurement flavour.
+    v01os)   echo "v01os: no SD image (B8 measurement build; rootfs + checks are the milestone)" ;;
     # B3 milestone = rootfs + checks in output/xo1-v02term; the verified v0.2-pre SD image stays
     # untouched, and no v02term SD image ships until the stack is folded back into v02.
     v02term) echo "v02term: no SD image (rootfs + checks are the milestone; see the fragment header)" ;;
