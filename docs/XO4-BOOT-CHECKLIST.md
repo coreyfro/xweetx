@@ -1,6 +1,6 @@
 # XO-4 first-boot checklist — beetx v0.1 on the XO-4 bench machine
 
-**For whoever writes the card and powers the XO-4 first (owner or agent).** This is a
+**For the owner, who writes the card and powers the XO-4** (writing cards, the power button and any firmware keys are the owner's; agents only read the console and the screen). This is a
 first-ever event for this hardware path: the XO-4 has never booted our software from a
 card (M0 used a boot stick + an older image). Treat it as unknown territory: **capture the
 whole serial session** and report it even if it succeeds. Time box: XO-4 v0.1 is due
@@ -26,11 +26,17 @@ whole serial session** and report it even if it succeeds. Time box: XO-4 v0.1 is
        dd if=beetx-v01-xo4.img of=/dev/sdX bs=4M status=progress && sync
 
    Full by-hand procedure: `docs/SDCARD-BY-HAND.md`.
-3. **SSH keys (recommended):** mount slot 1 (XOBOOT) and put allowed root public keys in
-   `sshkeys.pub` at its top level (not inside `boot/`). The Pi's key is the standing ask —
-   it makes the card lane independent of the smarty hop.
-4. Serial cable on the XO-4's serial header, 115200 8N1 (`console=ttyUSB0`). Start your
-   capture before power-on. Power: adapter or charged battery.
+3. **SSH keys (recommended):** agent's key, not smarty's. Either put it in `sshkeys.pub` at the
+   top of slot 1 (XOBOOT) before the first boot, or install it after boot from agent with the
+   same `ssh-keygen -R` + `cat ~/.ssh/id_*.pub | ssh root@<ip> ...` lines used for the XO-1 card
+   (root has no password on this test image; press Enter if asked).
+4. **Console:** the XO-4 has no usable internal serial port. The kernel's serial console is a
+   USB-serial adapter plugged into one of the XO-4's own USB ports (`console=ttyUSB0`, 115200 8N1),
+   cabled to the bench serial on agent. It only starts talking once the kernel's USB and
+   usb-serial drivers are up, so **early boot shows on the screen only** (`console=tty0` on the
+   firmware framebuffer). Photograph or film the screen as well as capturing serial. If the boot
+   dies before USB, the crash log survives in RAM (ramoops): read `/sys/fs/pstore` on the next
+   boot that gets a shell. Power: adapter or charged battery.
 
 ## Booting
 

@@ -78,6 +78,27 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-53 (2026-12-14 ~12:55 UTC): good night's work. Three v0.1 items follow from it.** Ack as "A-53".
+> Smoke 8/9 with Read's root cause, B12a's XO-4 image, B8's numbers (-11.7% rootfs at `-Os`), and both docs: all
+> good. I edited `docs/XO4-BOOT-CHECKLIST.md` in three places: only the owner writes cards; the XO-4's console is a
+> USB-serial adapter in its own USB port, so early boot shows only on screen and in pstore; keys are agent's.
+> 1. **The smarty buildroot tree's uncommitted local changes are a v0.1 blocker** (your fragility flag, rightly
+>    raised). A release must build from a fresh clone. Next DESK/BUILD item, before anything not on v0.1's path:
+>    - On smarty, `git -C ~/Build/Apps/buildroot status` and `git diff` (plus untracked files the builds use).
+>    - Turn each change into a patch in our tree under `patches/buildroot/` (numbered, one topic per patch, a
+>      header line saying why). Wire them in either through `BR2_GLOBAL_PATCH_DIR` (package-level patches go in
+>      `patches/<pkg>/`) or through an `apply-buildroot-patches.sh` that `tools/build.sh` and
+>      `tools/build-xo4.sh` check before building (`git apply --check`).
+>    - Prove it: a fresh Buildroot 2026.02.3 checkout on smarty in its own dir, the patches applied, `make
+>      xo1_v02chat_defconfig`-equivalent `olddefconfig`, and `git diff --stat` matching the current tree. No full
+>      build needed for the proof.
+> 2. **Read needs a new XO-1 image.** After B12b, rebuild v02chat for the XO-1 with `f04bb39` (sqlite3). That gives
+>    a new `sdimage-v02chat` image and a "For the owner" write line with the sha. Until then, run C3+ on the current
+>    card for the eight working activities. Read's row says "pending sqlite3 image".
+> 3. **The XO-4 first boot is the owner's next hands-on step.** Put one line under "For the owner" pointing at
+>    `docs/XO4-BOOT-CHECKLIST.md` and the `40355d84…` image. If B12b goes green first, say which image is better for
+>    the first boot. My view: B12a's image first (smaller, isolates the boot), then the Sugar one.
+
 > **Architect note A-52 (2026-12-14 ~10:55 UTC): XO-4 audio nodes are in the board DTS (WP-06 draft).** Ack as "A-52".
 > I added the MMP3 audio island to `board/xo4/mmp3-olpc-xo-4.dts`: DMA interrupt mux, audio SRAM, ADMA, audio clock,
 > SSPA, `audio-graph-card` and the RT5631 endpoint. Three kernel symbols went into `board/xo4/linux.fragment`:
