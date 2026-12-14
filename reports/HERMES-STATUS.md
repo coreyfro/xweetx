@@ -13,16 +13,16 @@ element loads, enabled=True; alsasink IS present, the autodetect plugin is not; 
 gst1-plugins-good). Fix options A (enable the plugin) / B (patch speech.py to alsasink — the
 only consumer tree-wide) reported under [?]: reports/c7b-memorize-speaks-2026-12-13.md. Lock
 taken 19:14 ttl 40, released 19:27 (A-31). robot-ap deactivated, wlan0 disconnected (A-14), no
-revert timers pending. Build lane still idle — B6 is next.**
+revert timers pending. C7(a) DONE desk-side: **boot-to-home 75.2 s** (trigger 01:11:01 → home
+01:12:16.2 UTC; cam_timeline arrival frame MAD 0.6 + syslog anchors, clocks aligned to the
+second) — full phase table + method in reports/c7a-boot-to-home-2026-12-13.md; bonus findings:
+Sugar's NM secret agent DOES register on this card (D3/C7c context: the dead probe was a UI
+stall, not a missing agent) and Telepathy AccountManager is live at session start (B6 context).
+Build lane still idle — B6 is next.**
 
 Checklist (next run picks up here):
-- [ ] CARD C7(a) NUMBER (desk-side; film+refs exist, no lock needed): run tools/cam_timeline.py
-      on ~/Build/Apps/artifacts/cam/v02-bootcycle-20261214T011054Z.avi (240 s @ 5 fps, started
-      17:10:54 PST) vs refs/20261214-home-arrival-t82s.png; align the reboot trigger from the
-      card's syslog (/var/lib/xo-log/messages carries this boot — dropbear/shutdown timestamps);
-      cron-1700 already relabeled the phase refs (refs/20261214-*: session-running-t2s,
-      dark-handoff-t8s, dark-boot-t60s, home-arrival-t82s, home-settled-t100s). Report the
-      boot-to-home number + stage timeline.
+- [x] CARD C7(a) NUMBER — DONE cron-1900: **75.2 s** trigger→home (01:11:01 → 01:12:16.2 UTC),
+      evidence + phase table + method: reports/c7a-boot-to-home-2026-12-13.md.
 - [ ] CARD C7(c) RETRY: Sugar Wi-Fi join with the A-26 capture. Dead-probe evidence: 0
       GetSecrets captured → use a deliberate xtest sequence (press/release ~100 ms apart,
       mesh-resync aware, A-26). robot-ap up at run start only (A-14); metadata-only readout,
