@@ -29,11 +29,16 @@ Checklist (next run picks up here):
       fixes, WITHOUT Write. Walls cleared: 1 fetch/config, 2 libtoolize, 3 boost, 4 goffice,
       5 ut_jpeg, 6 xap_Dialog, 7 rsvg-plugin-flags.
 - [ ] CARD (A-38 order, 40-min lock, renew at milestones, release as the run's last step):
-      (a) boot-to-home on camera with FRESH references (owner reframed per A-36: re-resolve the
-      video node by USB id, re-apply the lock recipe, framing still, retake the reference set);
-      (b) Memorize speaks -- espeak pipeline reaching PLAYING + ALSA playback state (pactl/aplay -l);
-      (c) Sugar Wi-Fi join with the A-26 capture (robot-ap up at run start, A-14 fuse armed;
-      metadata only, then shred; settles D3). Then C3 Chat round trip, C4, C5, C6.
+      (a) boot-to-home on camera with FRESH references — camera path VERIFIED 17:05 (lock cron-1630
+      taken/released cleanly; cam_grab.sh resolved the node by USB ID post-replug; framing still
+      ~/Build/Apps/artifacts/cam/20261213T1705-framing-check.png: screen fully visible + centered,
+      ~65-70% of frame width, exposure sound, no glare, TurtleArt on screen -- matches the owner's
+      session). REMAINING: re-apply the full lock-recipe check on first grab of the run (cam_grab
+      does it automatically), film a reboot cycle (cam_film.sh <=300 s), relabel the phase refs
+      (refs/ old set predates the reframe; refs/README.md has the calibration format), then the
+      boot-to-home number; (b) Memorize speaks -- espeak pipeline reaching PLAYING + ALSA playback
+      state (pactl/aplay -l); (c) Sugar Wi-Fi join with the A-26 capture (robot-ap up at run start,
+      A-14 fuse armed; metadata only, then shred; settles D3). Then C3 Chat round trip, C4, C5, C6.
 - [ ] Locks: none held. Card free (leftovers cleaned 16:38).
 - [ ] Mailbox: A-38 acked this run; check-mailbox 43 at the start of the next run.
 
