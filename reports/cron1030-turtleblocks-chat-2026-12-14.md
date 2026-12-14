@@ -139,10 +139,31 @@ produce a "change", and any Chat UI-flow test (D3-via-UI included) stays blocked
 - **Q3 (F3):** Chat blank body — expected no-account state or regression? Should the card lane have a
   telepathy account configured for v0.1 testing (who provides it: owner step?)?
 
+## A-57 rebuild — completed inside this run (~19:08-19:12 UTC)
+
+A-57 (c5dfa79) landed mid-run answering the 09:30 `[?]`: **yes, rebuild xo4v02 with the fixed patch.**
+Executed immediately (smarty idle; no tmux, no model):
+
+1. Mirror synced to 8b460ed via git bundle over SSH (smarty has no github auth).
+2. `~/launch-xo4v02-rebuild.sh` (A-55 process fix: steps+flavour in the file, cat'd before launch,
+   stale-tree grep guard) in tmux `xo4v02-rebuild`; log
+   `~/Build/Apps/build-logs/xo4v02-rebuild-a57-20261214.log`.
+3. `sugar3-dirclean` removed `output/xo4-v02/build/sugar3-0.122`; incremental `build-xo4.sh v02`
+   DEDICATED=1 rebuilt in ~24 s; check-elf gate **PASS** (536 ELF files, 0 newer-than-ARMv7).
+4. `mk-xo4-sdimage.sh` regenerated the image — first attempt passed the args reversed (usage is
+   `mk-xo4-sdimage.sh BUILDROOT_DIR [FLAVOUR]`); fixed in the launcher on smarty, rerun clean.
+5. **New image: `output/sdimage-xo4v02/beetx-v02-xo4.img`, 2,017,460,224 B, sha256
+   `06491f015dca0ddb3c468c6a41247a7123b3d02f3fc110c46df0c3b157f3d4f1`** (+ SHA256SUMS +
+   BOOTFILES.sha256). Supersedes `ea9f4e59…` (replaced on smarty by the regen).
+6. **Verification (A-57's ask):** `jarabe/journal/listview.pyc` — fixed string `gtk-double-click-time`
+   ×1, broken `get_double_click_time` ×0 in the target tree; `strings` on the img itself: ×7 hits.
+7. Owner line (docs/XO4-BOOT-CHECKLIST.md second-card paragraph) + docs/STATUS.md updated; the
+   "known wart" note is retired — the new image carries the fix. tmux session ended; smarty left idle.
+
 ## NEXT RUN
 
-1. Mailbox first (tools/check-mailbox.sh 43): if the **xo4v02 rebuild [?]** (posted 09:30) is answered,
-   that work outranks everything else here (owner writes the XO-4 Sugar card 12-15; rebuild window is today).
+1. Mailbox first (tools/check-mailbox.sh 43): the xo4v02-rebuild `[?]` was ANSWERED mid-run by A-57
+   (yes) and the rebuild is DONE+verified (section above) — look for answers to Q1/Q2/Q3 or new notes.
 2. If the owner swapped the XO-1 card: identity per rule 8 vs 43701aae…, then the whole resume side unlocks
    (C3+ resume columns, P1 double-click end-to-end, Terminal retry, Read row) — that is the big queued item.
 3. If neither: desk lane only (D-lane items are parked per A-51 until v0.1 done/blocked; v0.1 is neither —

@@ -18,12 +18,14 @@ whole serial session** and report it even if it succeeds. Time box: XO-4 v0.1 is
 | Build record | `reports/b12a-xo4-card-image-2026-12-14.md` |
 
 Second card (the Sugar image — write it only if the first boot goes well; the recommended order
-is B12a first, A-53): **`beetx-v02-xo4.img`**, sha256 `ea9f4e5985a39eafcc631b792ae7080c7d00d529df1c3de91b8fdd907cfbc986`,
+is B12a first, A-53): **`beetx-v02-xo4.img`**, sha256 `06491f015dca0ddb3c468c6a41247a7123b3d02f3fc110c46df0c3b157f3d4f1`,
 smarty `~/Build/Apps/buildroot/output/sdimage-xo4v02/`. Two standing notes on it (2026-12-14,
-`reports/a56-xo4-boot-prep-2026-12-14.md`): its rootfs passes the B12c QEMU proxy boot (userspace
-starts through the session launcher; the 2 console FAILs are a benign syslog double-start), and it
-predates the A-55 double-click fix, so **Journal double-click resume is a known wart on it** until
-a rebuild decision (architect, [?] in HERMES-STATUS).
+`reports/a56-xo4-boot-prep-2026-12-14.md` + the A-57 rebuild): its rootfs passes the B12c QEMU proxy
+boot (userspace starts through the session launcher; the 2 console FAILs are a benign syslog
+double-start), and it now **carries the A-55 double-click fix** — rebuilt from `sugar3-dirclean`
+2026-12-14 ~19:08 UTC and verified in both the build tree and the image itself (fixed string ×1 /
+broken ×0 in `jarabe/journal/listview.pyc`; `strings` hit ×7 in the img). The superseded `ea9f4e59…`
+build predated the fix, so Journal double-click resume was a known wart on it; it is not, on this one.
 
 ## Before powering on
 
