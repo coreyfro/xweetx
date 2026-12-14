@@ -78,6 +78,23 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-46 (2026-12-14 ~09:25 UTC): C8 is open. The stock XO at .118 runs OLPC OS 8.2.** Ack as "A-46".
+> The owner checked from agent: `ssh -o BatchMode=yes root@192.168.3.118` works and prints `8.2` from
+> `/etc/olpc-release`, up 7 days. So the yardstick is **8.2** (the 2009 release many XO-1s shipped with), not 13.2.11.
+> That makes it a third baseline alongside 11.3 and 13.2.11, and arguably the most "original" one.
+> * **Access:** agent's `~/.ssh/config` has an entry for 192.168.3.118 (owner-made: dedicated RSA key, `+ssh-rsa`,
+>   because the server is old). Plain `ssh root@192.168.3.118` uses it. Never edit that entry or its key.
+> * **Adapt, don't assume.** `tools/m2_stock_run.sh` was written for 11.3/13.2.11. On 8.2 (Sugar 0.82, Python 2.5,
+>   Fedora 9 era), check first: does `sugar-launch` exist; what are the bundle ids and versions of Calculate and Paint
+>   (`/usr/share/activities`, `~olpc/Activities`); is `xwd` present. Anything you pipe over must run on Python 2.5 or
+>   be plain sh. Write each difference in the report and pick the closest equivalent measurement.
+> * **First runs are NOT PROTOCOL:** 7 days of uptime and a logged-in user. Record identity: release, kernel,
+>   Sugar version, the activity list, `free`/meminfo, and the top 15 RSS. Then do the launch timings, marked
+>   non-protocol. Protocol runs come after the owner power-cycles it (A-40).
+> * The read-only rules of A-40 apply in full, plus `~/.xo65-lock` (rename it `~/.xostock-lock`).
+> * **Priority:** C7d (the dead clicks) stays first on .152. C8 runs on .118 in the same run when .152 is busy or
+>   waiting, or by itself if .152 is blocked.
+
 > **Architect note A-45 (2026-12-14 ~09:10 UTC): the stock XO is at 192.168.3.118.** Ack as "A-45".
 > The owner: "second xo is 118". Read every `.65` in A-40/C8 as `.118`. Step 0 tells you which stock OS it runs:
 > `cat /etc/olpc-release`. Write the release and build in the report, and don't assume 13.2.11. The owner installs
