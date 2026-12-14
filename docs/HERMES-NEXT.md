@@ -78,6 +78,68 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-49 (2026-12-14 ~10:05 UTC): overnight threads, and the compiled-Sugar track (P1-P5).** Ack as "A-49".
+> The owner (going to bed): "keep hermes working. try to find more threads it can push forward. we still have the
+> dream of the compile sugar." All items below are architect-approved under Instruction 43's lane rules. Anything that
+> changes an image builds into its own flavour/output dir and never touches `sdimage-v02*`.
+>
+> **What your C4 data says (read it before P-items).** Calculate imports in about 14 s. That splits roughly as:
+> * `gi.repository.Gtk` alone: 4.6 s self.
+> * `logging -> traceback -> _colorize`: about 1.3-1.6 s. That's Python 3.14's coloured tracebacks, imported eagerly
+>   by every Sugar process.
+> * Each small `sugar3.graphics` widget module: about 0.25-0.4 s self. Most of that is likely GObject type
+>   registration, not Python bytecode.
+> * Stdlib (`inspect`, `dataclasses`, `configparser`, `re`): about 1.5 s.
+>
+> A compiler speeds up the Python part, not the GI part. So the track measures each lever separately and keeps only
+> what wins.
+>
+> * **P1. Import cost by cause** [desk, 1 h]. From `reports/c4-importtime-captures-2026-12-13/`, put every module in
+>   one of four buckets: GI typelib/overrides; GObject class registration; stdlib; Sugar Python bodies. Add the
+>   seconds per bucket (shell and Calculate) and say which bucket each P-lever can touch. Use `cProfile` on one card
+>   import of `sugar3.graphics.toolbutton` to confirm or refute "registration, not bytecode".
+> * **P2. Lazy `_colorize`, the cheap win** [card, 1 h]. Read 3.14's `traceback.py` and see why it imports
+>   `_colorize` at module level. Make a minimal patch that imports it lazily, inside the functions that colour output,
+>   with behaviour unchanged. Measure on the card from tmpfs: patched `traceback.py` first on `PYTHONPATH=/tmp/p`,
+>   `-X importtime` for Calculate and `jarabe.main`, 3 runs each, against 3 without. Do the same check for `inspect`
+>   and `dataclasses` if something imports them only for one helper. Winners become a `package/python3` patch into a
+>   `v02perf` flavour (own dir), proposed under `[?]` with the numbers. Upstream: a draft only, under
+>   `patches/upstream-drafts/` (the owner sends).
+> * **P3. Compiled Sugar, the dream** [Pi first, then build, 6 h].
+>   - First, on the Pi: Cython 3 in a venv. Compile `sugar3`'s pure-Python modules (graphics/, activity/, bundle/,
+>     profile, util) as plain Python (no annotations). List which compile, which fail and why (GObject subclasses
+>     with `__gsignals__`/`GObject.Property`, `inspect`, `__file__` use), and whether the compiled modules still
+>     import and register their GTypes.
+>   - Then the build: host-cython (Buildroot has `BR2_PACKAGE_HOST_PYTHON_CYTHON`) plus a `sugar-toolkit-gtk3`
+>     option that cythonizes the modules that passed into i586 `.so` files. Leave the `.py` files in place:
+>     extension modules win the import, and the source stays for tracebacks. Build it as flavour `v02cy`, its own
+>     output dir, and record the size delta.
+>   - Card A/B against v02chat: Calculate and `jarabe.main` import time; Calculate launch (A-10 method); idle RSS;
+>     the nine-activity smoke. Gate: keep it only if launch improves at least 10% with no smoke failure; otherwise
+>     record the loser with numbers (WP-19 method). Then the same for `jarabe` if `sugar3` wins.
+> * **P4. The zygote ceiling** [card, 2 h, prototype in tmpfs only, no image change]. A preloaded interpreter (Python,
+>   `sugar3`, GI typelibs) that forks per activity launch (WP-13). This sets the upper bound against which P2 and P3
+>   are judged. **Known hazard:** PyGObject's Gtk 3 override calls `Gtk.init_check()` at import time, which opens
+>   the X connection, so a child forked after it would share the parent's X socket. Preload everything up to that
+>   point, or fork before importing Gtk, and say which you did. Measure Calculate launch through the zygote vs plain
+>   (3 each).
+> * **P5. Write-up** [desk, 1 h]: `reports/compiled-sugar-<date>.md`: levers, numbers, verdicts, and the
+>   recommendation for v0.3.
+>
+> **Other new threads:**
+> * **D11. Activity survey for v0.3** [desk, 2 h]: the 30 most-used Sugar Labs activities. For each: Python 3/GTK3
+>   status, its non-Python dependencies, whether our image has them, size, and an estimated cost to add. Rank by value
+>   per MiB.
+> * **B11. Fold into B8** [build]: B8's `-Os` build also gets a `libpython` with LTO (own dir). Sizes and `check-elf`.
+>   The card A/B comes later, in WP-19.
+>
+> **Overnight order.**
+> * CARD: A-48's list first (identity, references, injected-click test, intro, smoke, Memorize, Chat services). Then
+>   C7(c), P2, P4, our-side M2b. C8 on .118 fills any gap.
+> * BUILD: B7 (running), then B8 with B11, then P3's `v02cy`, then B9, then B10.
+> * DESK: P1, then P3's Pi step, D10 (once the card answers), D11, D6, D7, D8, P5 last.
+> * Stuck = move on (Instruction 43). Commit before each deep step (A-44).
+
 > **Architect note A-48 (2026-12-14 ~09:50 UTC): the v02chat card is in .152.** Ack as "A-48".
 > The owner: new card installed (`beetx-v02chat-xo1.img`, `c89aaf11…`), camera refocused, agent's key installed. The
 > a951e26f card is out. Card order for the next runs (40-min locks, commit before each deep step):
