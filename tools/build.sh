@@ -39,7 +39,10 @@
 # manager Chat talks through; salut/MC 5/AccountManager are already in the v02 base), in its own
 # output dir (output/xo1-v02chat). Same import + ssl probes and kernel check as v02, plus a B6
 # probe that checks the gabble binary and service registration next to the MC/AccountManager/salut
-# services; no SD image from this flavour until the stack is folded into v02 (A-33 pattern).
+# services. B6b (A-41, 2026-12-14): the fragment also carries A-39's gst1-plugins-good block
+# (autoaudiosink) and the flavour is the next card candidate: scripts/mk-v02-sdimage.sh v02chat
+# writes output/sdimage-v02chat/beetx-v02chat-xo1.img with its own SHA256SUMS;
+# output/sdimage-v02/ stays the owner's write source until an image passes C7 (A-33).
 #
 # Output: output/xo1-<flavour> in the Buildroot tree. Runs on smarty in the memory-capped scope (docs/SMARTY.md)
 # and refuses to start with under 10 GB available. After the build: every fragment line must be in .config,
@@ -207,7 +210,9 @@ if [ "$flavour" = v01 ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [
     v02read) echo "v02read: no SD image (rootfs + checks are the milestone; see the fragment header)" ;;
     # B5 milestone = rootfs + checks in output/xo1-v02write; same reasoning as v02read.
     v02write) echo "v02write: no SD image (rootfs + checks are the milestone; see the fragment header)" ;;
-    v02chat) echo "v02chat: no SD image (rootfs + checks are the milestone; fold into v02 later per A-33)" ;;
+    # B6b (A-41, 2026-12-14): v02chat is the next card candidate (v02 + Chat + audio):
+    # its own SD image directory with its own SHA256SUMS; sdimage-v02 stays untouched.
+    v02chat) "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" v02chat ;;
   esac
 fi
 for f in rootfs.tar rootfs.ext2; do [ -f "$O/images/$f" ] && echo "$f: $(sha256sum "$O/images/$f")"; done
