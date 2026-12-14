@@ -65,4 +65,6 @@ finish rather than kill it mid-package.
 - Seed the download cache once from the Pi: `ssh smarty mkdir -p Build/dl && rsync -a ~/Build/Personal/dl/ smarty:Build/dl/`
   (read-only on the Pi side).
 - Each lane: `ssh smarty 'mkdir -p ~/Build/<lane>/build-logs && cd ~/Build/<lane> && git clone --depth 1 --branch 2026.02.3 https://gitlab.com/buildroot.org/buildroot.git'`,
-  mirror the repo (rule 3), then `ssh smarty 'cd ~/Build/<lane>/buildroot && git apply ../xweetx/patches/buildroot/*.patch'`.
+  mirror the repo (rule 3), then `ssh smarty '~/Build/<lane>/xweetx/tools/apply-buildroot-patches.sh ~/Build/<lane>/buildroot'`
+  (idempotent: skips what is applied, applies what is missing, refuses a drifted tree; the build
+  tools run it themselves before every build — A-53 item 1).
