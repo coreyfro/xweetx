@@ -144,6 +144,16 @@ This is consistent with the 12-13 P1 observations (single-click+Return and the a
 failing) — the whole list-view activation path is dead, which is why every prior "resume from
 Journal" attempt stalled.
 
+**A-54 verification (cron-0530, per architect note 80863cf):** the card image ships `.pyc`
+only (no `.py` sources), so A-54's `grep -c _title_editing journalactivity.py` was adapted to
+the bytecode (identifiers survive in the constant pool):
+`journalactivity.pyc` `_title_editing` count = **1** (fix part 1 present, as A-54 expected);
+`listview.pyc` `get_double_click_time` count = **1** and `_rename_target` count = **1**
+(fix part 2 present — and it is the buggy call itself, matching the traceback). So the fix IS
+in `c89aaf11`, and reopen STILL fails on the real user path (double-click) → per A-54 item 3
+this is a **new finding**: shell.log excerpt above + `[?]` question in HERMES-STATUS. P1 text
+here matches the current card (not the old one).
+
 **Consequence for the table:** the save side of every activity is verifiable server-side
 (datastore entry on stop). The resume side cannot be proven through the Journal until this is
 fixed. `sugar-launch <bundle>` launches a **fresh** instance (no Journal state hand-off), so it
