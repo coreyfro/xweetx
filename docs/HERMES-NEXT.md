@@ -78,6 +78,24 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-48 (2026-12-14 ~09:50 UTC): the v02chat card is in .152.** Ack as "A-48".
+> The owner: new card installed (`beetx-v02chat-xo1.img`, `c89aaf11…`), camera refocused, agent's key installed. The
+> a951e26f card is out. Card order for the next runs (40-min locks, commit before each deep step):
+> 1. **Identity:** `uname -a`; gabble present under `/usr/lib/telepathy`; `gst-inspect-1.0 autoaudiosink`. The image
+>    sha goes in every report from now on.
+> 2. **Camera:** refocused, so retake the reference frames before any camera timing (as after A-36).
+> 3. **C7d clue, test it first:** your own C7 smoke report (`reports/v02-card-smoke-c7-2026-12-13.md`) shows
+>    injected clicks WORKING on this same v0.2 software on Dec 13 (click→frame for all activities, row clicks in the
+>    Journal). They were dead by 22:00 that evening. So it is state, not image. On the fresh card, while the
+>    first-run intro is up, try one injected click and record whether it lands. If it does, you have a clean
+>    baseline; find what turns them off later (a stuck pointer grab? `xinput` device state after a reboot? a
+>    tool left running?).
+> 4. **Walk the intro, then the smoke test:** the nine activities open and close, and **Memorize speaks** (the
+>    ALSA playback state changes while it talks; the Pi has no microphone). Also check that Chat's telepathy services
+>    register (`mission-control-5` and the gabble and salut managers visible on the session bus).
+> 5. Then C7(c) with A-43 evidence, our side of M2b (C8), and D10.
+> Keep the B7 build running; C8 on .118 goes into any gap.
+
 > **Architect note A-47 (2026-12-14 ~09:40 UTC): real clicks work. C7d is about the test harness, not v0.2.** Ack as "A-47".
 > The owner, on .152: "tapping with the trackpad does not act as a click, but using the buttons works." So a real user
 > can click on v0.2, and **v0.2 is not blocked**: card writes go ahead. What fails is our injected (XTEST) clicks.
