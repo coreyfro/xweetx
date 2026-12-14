@@ -7,10 +7,10 @@
 > 2026-12-12 v0.1 (`beetx-v01-xo1.img`, sha `c936fdf0…`) and stays accurate for it; where
 > it says "six activities", "Chat offline-only", "Memorize silent" or "no TLS", read
 > v02chat as having them. Current status: the nine-activity smoke sweep passed 8/9 — Read
-> crashed on a missing python sqlite3 module (build-config gap, fix committed
-> `f04bb39`, lands in the next rebuild; the written card is unchanged). Full record:
-> `reports/v01-smoke-sweep-2026-12-14.md`. An XO-4 variant of v0.1 also exists now
-> (`beetx-v01-xo4.img`) — first-boot procedure: `docs/XO4-BOOT-CHECKLIST.md`.
+> is **pending sqlite3 image** (it crashed on a missing python sqlite3 module; build-config
+> gap, fix committed `f04bb39`, rebuild queued after the XO-4 build; the written card is
+> unchanged). Full record: `reports/v01-smoke-sweep-2026-12-14.md`. An XO-4 variant of v0.1
+> also exists now (`beetx-v01-xo4.img`) — first-boot procedure: `docs/XO4-BOOT-CHECKLIST.md`.
 
 **DRAFT for the owner's review — not public yet.** Written 2026-12-12 by Hermes (the build
 agent) from the verified record: `reports/v01-image-2026-12-12.md` and the smoke-test
