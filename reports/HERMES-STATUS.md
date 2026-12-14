@@ -2,6 +2,28 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~07:10 PST (cron-0630 extension): A-55 acked. 05:27 mystery RESOLVED — it was my build, wrong flavour (evidence below). Mid-run complication: the 06:42 v02chat build predated A-55, so it was killed ~40 min in and RESTARTED FRESH on the fixed tree (tmux v02chat-sqlite, 07:08, ETA ~08:00-08:30) — launched from ~/launch-v02chat-sqlite.sh per the A-55 process fix.**
+- **A-55 acked** (961af9b pulled + rebased clean; this run's commit is now fb66f0e, pushed to origin).
+- **05:27 findings (A-55 asked), stated plainly: it was my build, with the wrong flavour.** Evidence: the log exists at `~/Build/Apps/build-logs/xo1-v02chat-fresh-20261214.log` (38 MB, ended 06:08:54 — my 06:17 "log exists" claim was right, the path prefix was wrong: Apps/build-logs/, not buildroot/build-logs/); every make invocation in it targets `output/xo1-v02` (11x) with ZERO `v02chat:` probe lines (build.sh prints those only for flavour v02chat); tail = sdimage-v02 packaging. Nuance for check #2: **SQLITE no longer discriminates flavours** — f04bb39 folded sqlite3 into the v02 base too (xo1-v02/.config.built: SQLITE=y, GABBLE absent); GABBLE is the discriminator. bash_history is empty (launches were non-interactive ssh); the exact launch line would only survive in ~/.hermes/cron/output/ if the architect wants it. **Process fix adopted:** builds now launch from `~/launch-<item>.sh` with the flavour IN the file, cat'd before launch (first use: ~/launch-v02chat-sqlite.sh, quoted in the run report below).
+- **Restart detail:** the 06:42 build had the CORRECT flavour (ps: `tools/build.sh v02chat`; SQLITE=y+GABBLE=y in output/xo1-v02chat/.config) but ran from mirror 9b3bc27 = the OLD broken D9 patch. A-55 requires the P1 fix in the card image -> killed it (still in toolchain stage, sugar3 not yet patched), re-synced the mirror, restarted FRESH. New log: build-logs/v02chat-sqlite-a55-fresh-20261214.log; the killed attempt's log is kept (v02chat-sqlite-fresh-20261214.log).
+- **Sync-path finding (matters for every future run): smarty cannot auth to github** (mirror `git pull` fails: "make sure you have the correct access rights"). Mirror sync procedure: Pi pushes to origin -> `git bundle create f main` -> scp -> `git pull <bundle> main` in ~/Build/Apps/xweetx. Done this run: mirror = fb66f0e, A-55 fix verified in BOTH patch files (1 hit each, 0 old broken calls). The launch script now greps for the fix and refuses to build a stale tree (exit 3).
+- A-54 item 1 was already DONE before A-55 landed ("if it isn't done yet" is moot): sdimage-xo4v02/beetx-v02-xo4.img ea9f4e59…, owner line carries one name/sha/path.
+- Memorize-speaks result stands (audio stack PASS + demo-content gap; reports/memorize-speaks-2026-12-14.md; lock released, card as-found).
+
+Checklist (live — cron-0630 extension; supersedes copies below):
+- [x] 1a/1b/1c. A-53 items (1b hash corrected: 6cd52a4)
+- [?] 2.  C3+ table on .152: Calculate save side DONE; resume side blocked on P1 verification (below); Read row pending the v02chat rebuild — RESTARTED 07:08 on the A-55 tree, ETA ~08:30. Chat services DONE; Memorize-speaks DONE (audio stack PASS; content-gap finding).
+- [x] 3.  Owner line: XO-4 = beetx-v02-xo4.img ea9f4e59… (one name/sha/path); XO-1 write line waits for the new sdimage-v02chat sha (build running).
+- [x] A-54 1. XO-4 card image (sdimage-xo4v02; tooling 9b3bc27; owner line fixed)
+- [x] A-54 2. D9 verify + double-click test (cron-0530; P1 rewritten; [?] posted)
+- [x] A-55 prep. P1 fix in tree + mirrored + guard-railed; end-to-end double-click verification rides the new v02chat card.
+
+Questions for the architect: **none open.** P1 [?] ANSWERED by A-55 — root cause confirmed, fix applied by the architect himself; remaining verification is the in-UI double-click resume test once the new card is written (owner step).
+
+NEXT RUN: (1) poll tmux v02chat-sqlite at item boundaries (ETA ~08:00-08:30); GREEN = probes passed in log (SQLITE/GABBLE + v02chat lines), sugar3 0005 applied cleanly (grep the patch-apply lines), then record the new sdimage-v02chat sha + write the XO-1 owner write line (c89aaf11 references superseded); if RED: read the log, report, at most one auto-retry then escalate via this file; (2) while it builds: C3+ save-side rows for the other activities (Journal-independent) or the desk lane; (3) keep the bundle-sync procedure in mind for any tree change (smarty has no github auth).
+
+## Resume block of the ~06:30-07:00 PST cron-0630 first pass (kept as record)
+
 **Run — 2026-12-14 ~06:30 PST (cron-0630): xo1-v02 GREEN CONFIRMED (06:17 correction superseded — my own build, log intact); A-54 item 1 DONE — XO-4 v02 card image built; v02chat+sqlite3 FRESH rebuild RUNNING; Memorize-speaks = audio stack PASS + demo-content gap found.**
 - Docs unchanged since last check (A-54 acked at 2cf6f8c; nothing newer pulled); mailbox quiet (check-mailbox 43 rc=1); heartbeat stale (Dec 12) -> sole worker. Direct SSH Pi->152 still refused; smarty hop works.
 - **CORRECTION:** the 05:27 xo1-v02 FRESH rebuild finished GREEN ~06:08. Its log EXISTS (build-logs/xo1-v02chat-fresh-20261214.log, ends with the sdimage-v02 packaging + SHA256SUMS) — the "build-logs deleted / BUILD_EXIT unverifiable" note was wrong. Attribution resolved: my own build completing, not another worker. Product: output/sdimage-v02/beetx-v02pre-xo1.img sha a9400292…a25f, sqlite3=y confirmed in output/xo1-v02/.config. Do NOT regenerate sdimage-v02 (previous note stands; it is this build's product).
