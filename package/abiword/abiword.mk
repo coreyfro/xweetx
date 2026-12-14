@@ -67,10 +67,15 @@
 #   cross toolchain). Recorded per A-31 (build-compat fix, no runtime change).
 # - Plugins: the item says "minimal plugins". The core impexp filters cover
 #   AbiWord-native/RTF/HTML/text; the plugins covering Write's remaining mime
-#   types and image embedding are enabled explicitly: opendocument (odt),
-#   rsvg (SVG images), loadbindings (AbiWordActivity.py calls
-#   com.abisource.abiword.loadbindings.fromURI at startup). Everything else
-#   (collab, openxml, wordperfect, latex, ...) stays out.
+#   types are enabled explicitly: opendocument (odt) and loadbindings
+#   (AbiWordActivity.py calls com.abisource.abiword.loadbindings.fromURI at
+#   startup). Everything else (collab, openxml, wordperfect, latex, ...) stays
+#   out. rsvg was dropped (attempt 8, 2026-12-13): plugins/rsvg/plugin.m4
+#   blanks enable_rsvg and skips PKG_CHECK_MODULES(RSVG) whenever TOOLKIT=gtk
+#   ("rsvg plugin: not needed with gtk"), so listing it builds AbiRSVG.cpp
+#   with empty RSVG_CFLAGS -- attempt 7 died there (glib.h not found). Under
+#   gtk, SVG rendering goes through gdk-pixbuf's librsvg loader (both in the
+#   image; gdk-pixbuf loader registration to be verified on the card).
 # - Spell checking: off by absence -- enchant is not in the tree and abiword
 #   auto-detects it (configure.ac PKG_CHECK_EXISTS). Recorded for the report;
 #   adding a spell engine later is an architect decision.
@@ -93,7 +98,7 @@ ABIWORD_AUTORECONF = YES
 ABIWORD_CONF_OPTS = \
 	--enable-introspection=yes \
 	--disable-default-plugins \
-	--enable-plugins="opendocument rsvg loadbindings" \
+	--enable-plugins="opendocument loadbindings" \
 	--with-boost=$(STAGING_DIR)/usr \
 	--disable-static \
 	--disable-dependency-tracking
