@@ -2,6 +2,70 @@
 
 ## Resume here
 
+**Run — 2026-12-13 ~21:40 PST (cron-2130): A-39 + A-40 ACKED; C8 [?] (no route to .65);
+B6 ATTEMPT 2 RESUMED 21:38. Pulled af2afdc — the only change was architect note A-40 (stock XO
+.65 = fallback card, new item C8, read-only rules). check-mailbox 43 exit 1 (nothing new).
+Heartbeat ~/.hermes-live stale (Dec 12 12:40) -> this cron is the only worker.
+A-39 ACKED (done): option A was already committed as 0d07990 (sugar-v02.fragment +=
+gst1-plugins-good with ONLY PLUGIN_AUTODETECT, three default-y siblings pinned off); it rides
+the next v02 rebuild (the fold after B6 goes green), per the commit's own note.
+A-40 ACKED: step-0 access probe `ssh -o BatchMode=yes root@192.168.3.65 'cat /etc/olpc-release;
+uptime'` at 21:33 PST -> **"No route to host"**. Per A-40: no network sweep, one line under
+"For the owner" (below), C8 marked [?], moved on. No ~/.xo65-lock taken (no run happened).
+B6 ATTEMPT 2 COMPLETED BY THIS RUN (the 21:10 session had left it half-done): wall 2 was
+write-mgr-file — generated at build time by RUNNING the freshly built i586 musl target binary,
+which the cross host cannot exec (no /lib/ld-musl-i386.so.1, no binfmt). Fix committed + pushed
+as **1ef2f1a**: post-patch hook wraps the data/Makefile.in invocation in this build's own
+qemu-i386 ($(HOST_DIR)/bin, in the config graph since attempt 1, 19:54) with -L at the built
+target root; guard errors out if Makefile.in's form changed. Verified by hand BEFORE wiring
+(previous session) and RE-VERIFIED on the tree this run: rc=0, valid 116-line GKeyFile
+([ConnectionManager] + protocol sections). Synced to smarty by rsync (Apps/xweetx @1ef2f1a;
+its git-pull is still blocked for the owner — see below). Because .stamp_patched exists, the
+hook does not re-run on an incremental resume, so the SAME sed was applied by hand to
+output/xo1-v02chat/build/telepathy-gabble-0.16.7/data/Makefile.in line 516 and grep-verified.
+BUILD RESUMED 21:38:29 PST — DEDICATED=1 (no model process on smarty, 57 GB available at
+launch), -j12, incremental (no FRESH; fragment unchanged since the 21:07 configure, so the
+config guard passed — log head shows only the usual fragment override warnings). tmux session
+v02chat-a2 on smarty, log ~/Build/Apps/buildroot/output/v02chat-attempt2-resume.log.
+NEXT RUN: poll the log to completion. Green -> report + HOLD the v02 fold per A-33 (gate:
+C7 passes on a card); record the size delta with the fold. Red on a NEW wall -> Rule 7
+(wall 1 nice/libnice = fixed 11e7c88 --disable-voip; wall 2 write-mgr-file = fixed 1ef2f1a
+qemu wrapper; each wall had one fix attempt; the recorded fallback is system wocky @
+ff317a27 + --disable-submodules, in the .mk header). Card lane: .152 checked idle at 21:35
+(xo-lock free — the systems lock expired; 0 chroot processes; classic tree not mounted;
+bootid 8a290245-…); C7(c) retry is the first open card item and is ready to run next.
+Rule-7 accounting note for the architect: the qemu wrapper is a build-time tool-execution
+workaround (the generator never ships in the image), taken under "methods/tools/scripts and
+their bugs"; flagged here in case you want it reviewed.**
+
+Checklist (next run picks up here):
+- [ ] BUILD B6 ATTEMPT 2 RUNNING since 21:38 (tmux v02chat-a2 on smarty; log
+      output/v02chat-attempt2-resume.log). Poll to completion; green -> report + HOLD fold
+      per A-33; red on a new wall -> Rule 7 (see block above for the fallback).
+- [ ] CARD C7(c) RETRY (unchanged, ready): Sugar Wi-Fi join with the A-26 capture — deliberate
+      xtest sequence (press/release ~100 ms apart, mesh-resync aware); robot-ap up at run start
+      only (A-14, revert armed first); metadata-only readout, then shred; settles D3.
+- [ ] CARD C8 (A-40) M2b on the STOCK XO (.65) — **[?] no route to host at probe (21:33 PST);
+      waiting on the owner's answer (IP / power)**. When reachable: A-40 read-only rules,
+      ~/.xo65-lock (Pi-side, 40-min rule A-31), tools/m2_stock_run.sh, methods A-1/A-10;
+      long-uptime runs labelled NOT PROTOCOL; cold-boot protocol runs only after the owner
+      power-cycles and says so in HERMES-NEXT. Our-side M2b waits for the v0.2 card write.
+- [x] Mailbox: check-mailbox 43 exit 1 at run start (21:32 PST) — nothing new to ack.
+- [x] A-39 + A-40 acked this run (block above); 1ef2f1a pushed.
+- [ ] OWNER: smarty cannot git-pull GitHub ("Permission denied (publickey)"). rsync used again
+      this run. Register a deploy key or HTTPS creds on smarty, or keep rsync-ing.
+- [ ] OWNER: write the new v0.2 card from `7ede85f4…` when convenient (carries the Memorize-
+      audio gap; the A-39 gst1-plugins-good fix rides the NEXT rebuild, not this card).
+
+## For the owner
+
+- **A-40 / C8 — the stock XO is unreachable:** `ssh root@192.168.3.65` returned "No route to
+  host" at 21:33 PST (Dec 13). Is it powered on, and is it still at .65? Per A-40 I did not
+  sweep the network. Tell me the IP (or confirm power) and I'll take the M2b stock-side run as
+  the fallback card while the v0.2 work proceeds.
+
+## Resume block of the ~19:50 PST portion (cron-1900, kept as record)
+
 **Run — 2026-12-13 ~19:50 PST (cron-1900, continued after compaction): B6 LANDED + BUILD
 RUNNING. Commit 954a59a (pushed): package/telepathy-gabble {Config.in,.mk,.hash} — ONE recipe,
 not the scoped wocky+gabble pair: the 0.16.7 release tarball SHIPS the wocky submodule
