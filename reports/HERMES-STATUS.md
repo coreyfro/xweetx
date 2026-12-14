@@ -3,7 +3,7 @@
 ## Resume here
 
 **Run — 2026-12-13 ~21:40 PST (cron-2130): A-39 + A-40 ACKED; C8 [?] (no route to .65);
-B6 ATTEMPT 2 RESUMED 21:38. Pulled af2afdc — the only change was architect note A-40 (stock XO
+B6 GREEN (21:50; attempt table in reports/b6-chat-stack-green-2026-12-13.md). Pulled af2afdc — the only change was architect note A-40 (stock XO
 .65 = fallback card, new item C8, read-only rules). check-mailbox 43 exit 1 (nothing new).
 Heartbeat ~/.hermes-live stale (Dec 12 12:40) -> this cron is the only worker.
 A-39 ACKED (done): option A was already committed as 0d07990 (sugar-v02.fragment +=
@@ -27,24 +27,39 @@ BUILD RESUMED 21:38:29 PST — DEDICATED=1 (no model process on smarty, 57 GB av
 launch), -j12, incremental (no FRESH; fragment unchanged since the 21:07 configure, so the
 config guard passed — log head shows only the usual fragment override warnings). tmux session
 v02chat-a2 on smarty, log ~/Build/Apps/buildroot/output/v02chat-attempt2-resume.log.
-NEXT RUN: poll the log to completion. Green -> report + HOLD the v02 fold per A-33 (gate:
-C7 passes on a card); record the size delta with the fold. Red on a NEW wall -> Rule 7
-(wall 1 nice/libnice = fixed 11e7c88 --disable-voip; wall 2 write-mgr-file = fixed 1ef2f1a
-qemu wrapper; each wall had one fix attempt; the recorded fallback is system wocky @
-ff317a27 + --disable-submodules, in the .mk header). Card lane: .152 checked idle at 21:35
+BUILT GREEN at 21:50 on the fourth attempt (dirclean + resume, log v02chat-attempt2b.log): the
+21:38 resume had shipped an EMPTY gabble.manager (attempt 2's failed rule left a truncated file;
+make saw it newer than its .c prereqs and skipped regeneration; the existence-only probe passed
+it) — caught by post-build inspection (wc -l = 0), not by the probe. Remedy applied:
+make telepathy-gabble-dirclean + resume; the POST_PATCH hook then ran for real (log lines
+49-50) and the wrapped generator produced the 116-line GKeyFile in-build (log line 1417).
+Probe hardened in f684e26 (non-empty + first line [ConnectionManager], remedy in the error).
+Rule 7: each wall (nice 11e7c88; write-mgr-file 1ef2f1a; empty-manager trap f684e26) took one
+fix; the system-wocky fallback stayed unused. Final: rootfs.tar sha256
+3305a8f8bccbd358e9fa2e8822d51e69a39cf0bd5beb53e98ee2e0d28891a9f0 (343,336,960 B; +1.48 MiB vs
+v02), ext2 b6a47ed16bef5347785f9e1b31c207f77db4b699077f6725c966d5517076a817; check-elf PASS,
+import/ssl/chat-stack probes OK. Fold HELD per A-33 (gate: C7 passes on a card); the fold build
+also carries A-39's gst1-plugins-good (the v02chat fragment predates it) and records its delta
+against this baseline. Card lane: .152 checked idle at 21:35
 (xo-lock free — the systems lock expired; 0 chroot processes; classic tree not mounted;
-bootid 8a290245-…); C7(c) retry is the first open card item and is ready to run next.
+bootid 8a290245-…); C7(c) retry is the first open card item (dependency reading in the
+checklist below).
 Rule-7 accounting note for the architect: the qemu wrapper is a build-time tool-execution
 workaround (the generator never ships in the image), taken under "methods/tools/scripts and
 their bugs"; flagged here in case you want it reviewed.**
 
 Checklist (next run picks up here):
-- [ ] BUILD B6 ATTEMPT 2 RUNNING since 21:38 (tmux v02chat-a2 on smarty; log
-      output/v02chat-attempt2-resume.log). Poll to completion; green -> report + HOLD fold
-      per A-33; red on a new wall -> Rule 7 (see block above for the fallback).
-- [ ] CARD C7(c) RETRY (unchanged, ready): Sugar Wi-Fi join with the A-26 capture — deliberate
+- [x] BUILD B6 GREEN 21:50 (cron-2130, 4th attempt — dirclean after the empty-manager trap):
+      report reports/b6-chat-stack-green-2026-12-13.md (attempt table, shas, probe results);
+      rootfs.tar sha256 3305a8f8bccbd358e9fa2e8822d51e69a39cf0bd5beb53e98ee2e0d28891a9f0;
+      fold HELD per A-33; nothing left running on smarty (tmux closed with the build).
+- [ ] CARD C7(c) RETRY (open): Sugar Wi-Fi join with the A-26 capture — deliberate
       xtest sequence (press/release ~100 ms apart, mesh-resync aware); robot-ap up at run start
       only (A-14, revert armed first); metadata-only readout, then shred; settles D3.
+      Dependency reading for the next run: C7's preamble ties C7 to the v0.2-pre card (owner
+      write still pending), but the 19:30 checklist framed the retry as runnable on the current
+      card (robot-ap + camera) and it is still open with no block mark — decide per that
+      framing (.152 is free); if judged blocked, C8 [.65 unreachable] is next, then desk D2.
 - [ ] CARD C8 (A-40) M2b on the STOCK XO (.65) — **[?] no route to host at probe (21:33 PST);
       waiting on the owner's answer (IP / power)**. When reachable: A-40 read-only rules,
       ~/.xo65-lock (Pi-side, 40-min rule A-31), tools/m2_stock_run.sh, methods A-1/A-10;
