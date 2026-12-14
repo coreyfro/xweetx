@@ -35,6 +35,11 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.2 nine-activity build green (2026-12-14 ~02:30 UTC):** Write, Terminal and Read plus the Read/Terminal/Journal
+  fixes; image `7ede85f4…` (SHA256SUMS beside it), rootfs +99 MiB against v0.1, still fits 2 GB. The next card to
+  write. On the current v0.2 card: **boot to home view 75.2 s** (v0.1: 77.5 s). Memorize is silent: the image lacks
+  GStreamer's `autoaudiosink`, which Sugar's speech asks for; the next v02 build adds the autodetect plugin. The
+  Chat collaboration stack (telepathy-gabble) is building on smarty.
 - **v0.2 preview rebuilt: now with Write and the three bug fixes — nine activities (2026-12-13
   ~17:49 PST).** sha256 `7ede85f424323d42c4322d101846742192c1596e9520bdc`
   (`output/sdimage-v02/beetx-v02pre-xo1.img`; SHA256SUMS beside it re-verified to match).
