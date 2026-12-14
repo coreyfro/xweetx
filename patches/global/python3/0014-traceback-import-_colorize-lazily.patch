@@ -1,0 +1,72 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Mon, 14 Dec 2026 21:10:00 +0000
+Subject: [PATCH] traceback: import _colorize lazily
+
+traceback.py imports _colorize at module level. _colorize pulls in
+dataclasses (and, transitively, inspect): on the XO-1 the C4 importtime
+capture shows traceback at 1.60 s cumulative of which _colorize is
+1.26 s (architect note A-59), and that cost is paid by every Sugar
+process because traceback is imported early.
+
+Move the import into the four functions that actually colour output
+(_print_exception_bltin, _format_final_exc_line,
+StackSummary.format_frame_summary, TracebackException._format_syntax_error).
+No other change: same module API, same behaviour, the import is simply
+paid for only when a traceback is coloured or formatted.
+
+Written against the Buildroot python3 pin (dl/python3/Python-3.14.5.tar.xz,
+Lib/traceback.py extracted read-only), per A-59. Verified on smarty's host
+python3 3.14.7: `python3 -X importtime -c 'import traceback'` no longer
+lists _colorize, and traceback output is byte-identical before/after
+(see reports/ for the record).
+
+Upstream-Status: Pending
+---
+Lib/traceback.py | 5 +++--
+1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/Lib/traceback.py b/Lib/traceback.py
+index 79f67b9..d3e4dc0 100644
+--- a/Lib/traceback.py
++++ b/Lib/traceback.py
+@@ -10,7 +10,6 @@ import codeop
+ import keyword
+ import tokenize
+ import io
+-import _colorize
+ 
+ from contextlib import suppress
+ 
+@@ -138,6 +137,7 @@ BUILTIN_EXCEPTION_LIMIT = object()
+ 
+ 
+ def _print_exception_bltin(exc, /):
++    import _colorize
+     file = sys.stderr if sys.stderr is not None else sys.__stderr__
+     colorize = _colorize.can_colorize(file=file)
+     return print_exception(exc, limit=BUILTIN_EXCEPTION_LIMIT, file=file, colorize=colorize)
+@@ -184,6 +184,7 @@ def format_exception_only(exc, /, value=_sentinel, *, show_group=False, **kwargs
+ # -- not official API but folk probably use these two functions.
+ 
+ def _format_final_exc_line(etype, value, *, insert_final_newline=True, colorize=False):
++    import _colorize
+     valuestr = _safe_string(value, 'exception')
+     end_char = "\n" if insert_final_newline else ""
+     if colorize:
+@@ -531,6 +532,7 @@ class StackSummary(list):
+         Returns a string representing one frame involved in the stack. This
+         gets called for every frame to be printed in the stack summary.
+         """
++        import _colorize
+         colorize = kwargs.get("colorize", False)
+         row = []
+         filename = frame_summary.filename
+@@ -1375,6 +1377,7 @@ class TracebackException:
+ 
+     def _format_syntax_error(self, stype, **kwargs):
+         """Format SyntaxError exceptions (internal helper)."""
++        import _colorize
+         # Show exactly where the problem was found.
+         colorize = kwargs.get("colorize", False)
+         if colorize:
