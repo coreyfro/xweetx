@@ -35,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **XO-4 Sugar image rebuilt with the Journal fix — new sha `06491f01…`** (2026-12-14 ~19:10 UTC, A-57):
+  supersedes `ea9f4e59…`. Built incrementally from `sugar3-dirclean`; the double-click fix is verified in
+  the build tree AND in the image itself. Tomorrow's first boot stays the smaller `40355d84…` B12a image;
+  this is the second-card image. Checklist owner line updated.
 - **The XO-1 card to write is now `43701aae…`** (2026-12-14 ~15:50 UTC): `beetx-v02chat-xo1.img` on smarty in
   `output/sdimage-v02chat/`, with Read's SQLite fix and the Journal-reopen fix (both checked in the image). It
   supersedes `c89aaf11…`. A virtual-machine boot of the XO-4 Sugar system got through to Sugar's session launcher. The
