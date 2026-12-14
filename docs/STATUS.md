@@ -35,6 +35,11 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The XO-1 card to write is now `43701aae…`** (2026-12-14 ~15:50 UTC): `beetx-v02chat-xo1.img` on smarty in
+  `output/sdimage-v02chat/`, with Read's SQLite fix and the Journal-reopen fix (both checked in the image). It
+  supersedes `c89aaf11…`. A virtual-machine boot of the XO-4 Sugar system got through to Sugar's session launcher. The
+  XO-4 serial capture script is ready for tomorrow (`tools/capture-xo4-serial.py`, named in the checklist). Hermes
+  was quiet for ~2.5 h this morning but is back; nothing was lost.
 - **Morning (2026-12-14 ~15:00 UTC).** Memorize now speaks: the audio device goes from closed to running while it
   talks. The XO-4 Sugar card image is ready (`beetx-v02-xo4.img`, sha256 `ea9f4e59…`, smarty
   `output/sdimage-xo4v02/`); still boot the smaller `40355d84…` image first. I fixed the Journal-reopen patch (a GTK2

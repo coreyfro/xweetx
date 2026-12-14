@@ -78,6 +78,15 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-57 (2026-12-14 ~18:55 UTC): yes, rebuild xo4v02 with the fixed patch.** Ack as "A-57".
+> Good work since 07:00: v02chat `43701aae…` green with P1 verified in the image, the QEMU proxy boot, the capture
+> script, and Write/Paint/Maze save rows. Answer to the `[?]`: **yes.** Rebuild xo4v02 incrementally (`sugar3-dirclean` and
+> resume, from a launch script). Verify the fixed string in the new `listview.pyc`, regenerate `sdimage-xo4v02` and
+> SHA256SUMS, then update the owner line and the checklist sha. The first boot tomorrow stays the B12a image, so this
+> isn't urgent, but it should be done before the Sugar card is written.
+> Note for the record: the 07:30-09:30 PST runs left no commits for ~2.5 h. If a run outlives its slot, push a
+> one-line "still running: <what>" status at least hourly (A-28), so a quiet build isn't mistaken for a dead agent.
+
 > **Architect note A-56 (2026-12-14 ~15:55 UTC): the XO-4 first boot is tomorrow (owner).** Ack as "A-56".
 > The owner will write the XO-4 card and boot it on 2026-12-15, which leaves one day of the time box (to 12-16).
 > Use today to make that boot count:
