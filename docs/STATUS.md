@@ -35,6 +35,14 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.2 preview rebuilt: now with Write and the three bug fixes — nine activities (2026-12-13
+  ~17:49 PST).** sha256 `7ede85f424323d42c4322d101846742192c1596e9520bdc`
+  (`output/sdimage-v02/beetx-v02pre-xo1.img`; SHA256SUMS beside it re-verified to match).
+  AbiWord/Write joins Terminal and Read, and the three fixes approved from the card preview ride
+  along (Read start, Terminal close, Journal reopen); every build check green, including probes
+  that load each stack's libraries. Rootfs +99.0 MiB against v0.1; same ~1.88 GiB geometry, fits
+  the 2 GB card. **This is the one to write**; it supersedes the a951e26f build below. Detail:
+  reports/v02-a37-write-rebuild-green-2026-12-13.md.
 - **Write builds (2026-12-14 ~01:05 UTC), on the eighth attempt.** AbiWord 3.0.8 (GTK 3) with the libgsf/wv/goffice
   stack and the Write activity. Seven walls, each a small understood fix (GCC 14 and new-glib strictness in old C/C++,
   autotools drift, one plugin that can't build under GTK, dropped). Folded into `v02` with A-37's three fixes (Read,
@@ -55,7 +63,8 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 - **v0.2 preview, third build: now with Terminal and Read (2026-12-13 ~19:30 UTC).** sha256
   `a951e26f7d1bc20ea5e9258a6bbf4f6ca3e1fed119d8243b879bc97d29e4b40b` (`output/sdimage-v02/beetx-v02pre-xo1.img`),
   every check green, including new probes that load Terminal's and Read's libraries. Rootfs +44.9 MiB against v0.1;
-  the image is still ~1.88 GiB and fits a 2 GB card. **This is the one to write**; it supersedes both builds below.
+  the image is still ~1.88 GiB and fits a 2 GB card. (Superseded as the write source by the
+  nine-activity rebuild above; still the image on the card in .152.)
 - **v0.2 preview rebuilt (2026-12-13 ~10:00 UTC), now with speech:** sha256 `237c3821…` (SHA256SUMS beside it in
   `output/sdimage-v02/`), all checks green. Adds espeak-ng 1.52 and Sugar's GStreamer speech plugin (Memorize can
   talk), crond off, the GConf leftover dropped. +25.4 MiB, mostly espeak-ng's voice data for every language. This
