@@ -317,7 +317,7 @@ Two interfaces, switchable **while in use**, never at build time:
 
 | Release | Scope |
 |---|---|
-| **v0.1, proof of concept** (to share with the greater OLPC community; owner, 2026-12-09; narrowed the same day) | The XO-1 and the XO-4 boot one SD card; base system; **modern Sugar** with **WP-12's reference activities**: each launches, saves to the Journal and resumes (Chat without sharing); Wi-Fi. Performance work only where it blocks a usable POC; the full pass (M2c) follows. **No app sharing / collaboration.** |
+| **v0.1, proof of concept** (to share with the greater OLPC community; owner, 2026-12-09; narrowed the same day) | **Owner, 2026-12-14: no Etoys in v0.1** (the other nine reference activities; Etoys follows later). **The XO-4 gets a couple of days** (time box to 2026-12-16): if it doesn't boot Sugar by then, the owner decides whether v0.1 ships XO-1-only with the XO-4 moved to v0.2. The XO-1 and the XO-4 boot one SD card; base system; **modern Sugar** with **WP-12's reference activities**: each launches, saves to the Journal and resumes (Chat without sharing); Wi-Fi. Performance work only where it blocks a usable POC; the full pass (M2c) follows. **No app sharing / collaboration.** |
 | **v0.2** | Moved from v0.1 (2026-12-09): the desktop session and switching (section 9); DCON outdoor mono mode (the backlight already works); XIOX v1 (one host, CoderBot preset). Collaboration in v0.2 or v0.3. |
 | **v0.2 or v0.3** | Collaboration (activity sharing between XOs) on Sugar's Telepathy stack (section 12, Collaboration). |
 | **v1** | Collaboration included; everything in v0.x hardened; measured performance targets met on both XOs. |
