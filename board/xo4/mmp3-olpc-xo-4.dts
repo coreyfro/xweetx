@@ -20,6 +20,7 @@
 #include <dt-bindings/input/linux-event-codes.h>
 #include <dt-bindings/interrupt-controller/irq.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/clock/marvell,mmp2-audio.h>
 
 /* MBR disk signature written by our genimage config ("OLPC") */
 #define XO_BOOTARGS "console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-03 rootwait mitigations=off fbcon=font:SUN12x22 loglevel=6 maxcpus=1 clk_ignore_unused"
@@ -271,14 +272,111 @@
 	max-frequency = <50000000>;
 };
 
-/* RT5631 codec [OFW].  [LATER] mmp3.dtsi lacks SSPA/ADMA/audio-clock nodes */
+/*
+ * Audio (WP-06, architect draft 2026-12-14, UNTESTED ON SILICON).
+ *
+ * mainline mmp3.dtsi has no audio nodes. The MMP3 audio island is the MMP2 one moved from 0xd42a0000 to
+ * 0xc0ffd000, with the same internal layout: Open Firmware's cpu/arm/olpc/sound.fth uses one driver for
+ * both ("+audio" = c0ffd000 on mmp3, d42a0000 on mmp2) with SSPA at +c00, audio PLL/ctrl at +c34/+c38/+c3c,
+ * ADMA at +800/+900. Stock tree [OFW]: audio@c0ffdc00 irq 2, adma@c0ffd800 on the DMA mux (ICU +0x128
+ * status, +0x11c mask, GIC SPI 48, 24 inputs; cpu/arm/mmp3/gic.fth) irqs 18/19, asram d1030000/0x20000,
+ * clocks = PMUA "AUDIO" (APMU 0x10c, = mainline MMP2_CLK_AUDIO, registered for MMP3 too).
+ * Known risk: OFW programs the audio PLL differently on mmp3 (a00d.a18d vs 200d.a189 at +c38); if
+ * clk-audio.c's MMP2 values don't lock, it needs an mmp3 compatible. Jack-detect GPIOs: not in the
+ * stock tree [LATER].
+ */
+/ {
+	soc {
+		dma_mux: interrupt-controller@d4282128 {
+			compatible = "mrvl,mmp2-mux-intc";
+			interrupts = <GIC_SPI 48 IRQ_TYPE_LEVEL_HIGH>;
+			interrupt-controller;
+			#interrupt-cells = <1>;
+			reg = <0x128 0x4>, <0x11c 0x4>;	/* ICU-relative offsets, as mmp3.dtsi's muxes */
+			reg-names = "mux status", "mux mask";
+			mrvl,intc-nr-irqs = <24>;
+		};
+
+		asram: sram@d1030000 {			/* [OFW] asram */
+			compatible = "mmio-sram";
+			reg = <0xd1030000 0x20000>;
+			ranges = <0 0xd1030000 0x20000>;
+			#address-cells = <1>;
+			#size-cells = <1>;
+		};
+
+		adma0: dma-controller@c0ffd800 {	/* [OFW] */
+			compatible = "marvell,adma-1.0";
+			reg = <0xc0ffd800 0x100>;
+			interrupt-parent = <&dma_mux>;
+			interrupts = <18>, <19>;
+			#dma-cells = <1>;
+			asram = <&asram>;
+			iram = <&asram>;
+		};
+
+		audio_clk: clocks@c0ffdc30 {
+			compatible = "marvell,mmp2-audio-clock";
+			reg = <0xc0ffdc30 0x10>;
+			clock-names = "audio", "vctcxo", "i2s0", "i2s1";
+			clocks = <&soc_clocks MMP2_CLK_AUDIO>,
+				 <&soc_clocks MMP2_CLK_VCTCXO>,
+				 <&soc_clocks MMP2_CLK_I2S0>,
+				 <&soc_clocks MMP2_CLK_I2S1>;
+			power-domains = <&soc_clocks MMP2_POWER_DOMAIN_AUDIO>;
+			#clock-cells = <1>;
+		};
+
+		sspa0: audio-controller@c0ffdc00 {	/* [OFW] "audio", irq 2 */
+			compatible = "marvell,mmp-sspa";
+			reg = <0xc0ffdc00 0x30>,
+			      <0xc0ffdc80 0x30>;
+			interrupts = <GIC_SPI 2 IRQ_TYPE_LEVEL_HIGH>;
+			clock-names = "audio", "bitclk";
+			clocks = <&soc_clocks MMP2_CLK_AUDIO>,
+				 <&audio_clk MMP2_CLK_AUDIO_SSPA0>;
+			power-domains = <&soc_clocks MMP2_POWER_DOMAIN_AUDIO>;
+			#sound-dai-cells = <0>;
+			dmas = <&adma0 0>, <&adma0 1>;	/* [OFW] ADMA ch0 out, ch1 in */
+			dma-names = "tx", "rx";
+
+			sspa0_dai: port {
+				sspa0_0: endpoint {
+					remote-endpoint = <&rt5631_0>;
+					frame-master;
+					bitclock-master;
+					dai-format = "i2s";
+				};
+			};
+		};
+	};
+
+	sound-card {
+		compatible = "audio-graph-card";
+		label = "OLPC XO";			/* [OFW] audio-complex model */
+		dais = <&sspa0_dai>;
+		routing = "Headphones", "HPOL",		/* [OFW] audio-routing */
+			  "Headphones", "HPOR",
+			  "MIC2", "Mic Jack";
+		widgets = "Headphone", "Headphones", "Microphone", "Mic Jack";
+	};
+};
+
+/* RT5631 codec [OFW] i2c@d4011000 @0x1a, dai rt5631-hifi */
 &twsi1 {
 	status = "okay";
 
 	audio-codec@1a {
 		compatible = "realtek,rt5631", "realtek,alc5631";
 		reg = <0x1a>;
-		status = "disabled";
+
+		port {
+			rt5631_0: endpoint {
+				mclk-fs = <256>;
+				clocks = <&audio_clk MMP2_CLK_AUDIO_SYSCLK>;
+				remote-endpoint = <&sspa0_0>;
+			};
+		};
 	};
 };
 
