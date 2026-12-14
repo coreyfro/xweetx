@@ -168,6 +168,13 @@ if [ "$flavour" = v02chat ]; then
   GFOUND=$(find "$O/target/usr/lib/telepathy" "$O/target/usr/share/telepathy" "$O/target/usr/share/dbus-1" -name '*gabble*' 2>/dev/null)
   echo "$GFOUND" | grep -q "lib/telepathy" || { echo "v02chat: gabble binary not installed under target/usr/lib/telepathy" >&2; exit 6; }
   echo "$GFOUND" | grep -qE '\.(manager|service)$' || { echo "v02chat: gabble service registration (.manager/.service) not installed" >&2; exit 6; }
+  # Content check (2026-12-13): a FAILED write-mgr-file run leaves a TRUNCATED-but-empty
+  # gabble.manager in the build tree (the > $@ redirect creates it before the exec fails);
+  # make then treats it as newer than its .c prereqs and installs the empty file. The
+  # existence check above passes on it. Attempt 2 shipped one until this was added.
+  MGR="$O/target/usr/share/telepathy/managers/gabble.manager"
+  [ -s "$MGR" ] || { echo "v02chat: gabble.manager is EMPTY -- failed write-mgr-file run left a truncated file; 'make telepathy-gabble-dirclean' in the output dir, then resume" >&2; exit 6; }
+  head -n1 "$MGR" | grep -q '^\[ConnectionManager\]' || { echo "v02chat: gabble.manager is not a GKeyFile (first line: $(head -n1 "$MGR"))" >&2; exit 6; }
   for svc in MissionControl5 AccountManager salut; do
     find "$O/target/usr/share" \( -name "*${svc}*.service" -o -name "*${svc}*.manager" \) 2>/dev/null | grep -q . || { echo "v02chat: $svc service not installed" >&2; exit 6; }
   done
