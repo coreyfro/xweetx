@@ -2,6 +2,39 @@
 
 ## Resume here
 
+**Run — 2026-12-13 ~16:40 PST (cron-1630): B5 attempt 6 death root-caused + fixed, attempt 7 running;
+card leftovers cleaned.** The 16:12 run left uncommitted work in the tree: attempt 6 died at
+xap_Dialog.cpp:270 (`*pWindowName = (char) NULL;` — under C++11+ NULL is std::nullptr_t, a hard error
+under GCC 14); the fix (`'\0'`) had been applied by hand and abiword fully rebuilt green (stamps
+16:21:43-54; target/usr/bin/abiword i386 PIE + libabiword-3.0.so installed) but never committed.
+Committed + pushed: cf0c5a9 (0003 patch) and 17980e2 (`--disable-default-plugins` — **architect note:**
+this drops AbiWord's default openxml (.docx) plugin, keeping exactly the three the recipe names;
+matches B5's minimal-plugins scope, and all four built green in the 16:21 manual rebuild so it is a
+strict subset; one line to revert if unwanted). Mirrored to smarty (rsync), abiword dircleaned,
+**attempt 7 RUNNING since 16:39** (tmux v02write-r7, DEDICATED -j12/24G, 57 GB free, no model server);
+Buildroot applied 0001+0002+0003 end-to-end itself (log lines 50-57) and config.status carries the new
+flag. Log: ~/Build/Apps/build-logs/v02write-attempt7-20261213.log. Card: the interrupted 14:30 run's
+leftovers cleaned under a cron-1630 lock (dbus-monitor pid 446 killed, /tmp/sa.log shredded), lock
+released, card free; card rebooted ~14:43 (bootid 75e4f3b6) and the owner's Sugar session is up
+(TurtleArt), idle since ~15:17 per its logs — session/UI untouched this run. Docs: no HERMES-NEXT/
+START changes since the A-37 ack (last change 79fc591, 14:46 PST) — nothing new to ack.
+
+Checklist (next run picks up here):
+- [ ] BUILD: boundary-glance attempt 7. Green (abiword -> Write.activity -> build.sh gates incl. the
+      B5 Abi-3.0 typelib/binary/activity probe) -> report B5 green, then ONE v02 rebuild with the
+      three A-37 fixes + Write per A-37's order; owner writes the card. Red -> root-cause per A-31,
+      attempt 8 only if a clean fix exists. Walls cleared: 1 fetch/config, 2 libtoolize, 3 boost,
+      4 goffice, 5 ut_jpeg, 6 xap_Dialog.
+- [ ] CARD (after B5 or if build waits): owner-aware run under a 40-min lock — C7 Wi-Fi join redo
+      w/ A-26 capture (settles D3), Memorize-speaks evidence (ALSA/pactl or espeak reaching PLAYING),
+      boot-to-home on camera w/ fresh reference set. Re-check owner activity first (Sugar session was
+      up at 16:34, idle since ~15:17). Leftover cleanup is DONE (this run).
+- [ ] Locks: none held (cron-1630 released ~16:38). Take a fresh 40-min TTL at the start of any card run.
+- [ ] Mailbox: check-mailbox 43 at the start of the next run (quiet as of 16:12; Instruction 43,
+      latest note A-37 acked 16:12).
+
+## Resume block of the ~16:12 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 ~16:12 PST (cron-1530): pulled e96cb5b..512587c (A-37 + v0.2-preview results).
 A-37 acked: all three approved fixes landed as patches+commits — Fix 1 Read/network.py
 (1c0b3ef, runtime-proven on target py3.14.5: unpatched reproduces the ImportError, patched
