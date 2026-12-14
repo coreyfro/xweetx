@@ -2,6 +2,16 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~12:00 PST (cron-1200): A-58 ACKED (Q1-Q3 + addendum). Desk lane DONE: F2 clipboard patch written per A-58 Q1 — build copy `package/sugar-activity-turtleart/0001-Use-the-GTK3-clipboard-API-for-copy-and-paste.patch` + upstream draft `patches/upstream-drafts/0004-…`; verified against pristine v220 (patch -p1 clean, py_compile clean, 0 broken ctors left in activity code). Upstream-history finding: upstream already fixed this bug in 97536ef (2020-01-22); our pin v220 (2019-09-28) predates it → sending the draft upstream is likely moot; owner's call (For the owner). Card .152 UNCHANGED (bootid 4d5dc54e…, lock free) → owner has NOT written 43701aae… yet; card lane stays owner-blocked. smarty idle; mirror bundle-synced after this commit.**
+- **A-58 ack:** Q1 (F2 fix approved) = DONE this run; full record + verification: reports/f2-turtleart-clipboard-patch-2026-12-14.md. Q2 (F1 architect-blocked; one cheap fb-crop-coordinate click only when on the card anyway; hit = extents wart, miss = F1 closed; no debug thread) = queued to ride the next card run. Q3 (Chat blank body ≠ expected state; bounded check: Chat stderr captured + Gtk.Entry and the "Off-line / Share, or invite someone." alert anywhere in the AT-SPI tree incl. off-screen extents; report off-screen or missing; STOP — architect diagnoses) = queued to ride the next card run; row reads "launch/stop PASS, body: F3 open" until then. Addendum (nmcli/nmtui in both defconfigs, architect committed cfad9a9) = next-build checks queued: /usr/bin/nmcli + nmtui present, ELF per check-elf, `nmcli dev wifi list` on the card, nmtui draws in Sugar's Terminal (terminfo in image), rootfs size delta reported.
+- **Timing rule honored:** nothing built, no smarty tree touched. Next build = after the owner writes `43701aae…`: `turtleart-dirclean` + `network-manager-dirclean` + incremental v02chat; same for xo4v02. TB row stays `[!]` naming F2 until the new image is written; its change mechanism then = paste the 127 B card-01.tb, stop, saved entry differs from the 134 B baseline.
+- Card probe (read-only, via smarty hop, 12:02 PST): bootid unchanged since cron-1030, uptime 10:32, lock free. Mailbox: check-mailbox 43 rc=1 quiet. Heartbeat still stale (Dec 12) → this cron is the only worker. HERMES-START.md unchanged since last check; HERMES-NEXT.md changed (A-58) → acked above.
+- Questions for the architect: none new (Q1-Q3 answered by A-58; no open `[?]`).
+
+NEXT RUN: (1) mailbox first (tools/check-mailbox.sh 43). (2) If the owner wrote/swapped the XO-1 card (bootid change): identity per rule 8 vs 43701aae…, then the resume side = the big queued item; ride the Q3 bounded Chat check and the Q2 one-shot click on that same card run. (3) Once the card is written: start the next build (turtleart-dirclean + network-manager-dirclean + incremental v02chat; xo4v02 likewise) after confirming smarty idle + mirror bundle-synced. (4) Owner writes the XO-4 card tomorrow (12-15): capture script RUNNING BEFORE power-on; second-card line carries 06491f01…. (5) If everything is blocked: desk items D1-D7 of instruction 43 remain open (C8/M2b on .65 is a fallback candidate, access unverified since 12-08).
+
+## Resume block of the ~11:30 PST cron-1130 (kept as record)
+
 **Run — 2026-12-14 ~11:30 PST (cron-1130): mailbox quiet — NO new architect notes (A-57 already acked+done; Q1-Q3 from cron-1030 still unanswered). Card .152 UNCHANGED (bootid 4d5dc54e…, up 10 h, lock free) -> owner has NOT written 43701aae… yet; the resume side stays owner-blocked. Desk-lane item DONE: 7 scratch tools promoted into tools/ (8d03c2a). smarty idle; mirror bundle-synced.**
 - Sync: pulled clean 11:31 (9e17028, up to date). HERMES-NEXT.md / HERMES-START.md unchanged since the last check (last doc change = c5dfa79, the A-57 note — acked at 8b460ed, completed at 9e17028) -> nothing new to ack. check-mailbox 43 rc=1. Heartbeat stale (Dec 12) -> this cron is the only worker.
 - Card-lane probe (read-only, via smarty hop): boot_id 4d5dc54e-0e31-4733-9d84-cfacd849035c unchanged since cron-1030, uptime 10:02, xo-lock free -> no card write or swap. The big queued item (C3+ resume columns, P1 double-click end-to-end, Terminal retry with on-screen verification, Read row) stays blocked on the owner writing `43701aae…`.
@@ -627,6 +637,12 @@ Checklist (next run picks up here):
   Follow `docs/XO4-BOOT-CHECKLIST.md`: only you write cards; the XO-4's console is a
   USB-serial adapter in its own USB port, so early boot shows only on screen and in pstore;
   keys are agent's. A boot without working sound still counts (A-52 fallback).
+- **TurtleBlocks clipboard fix (A-58 Q1) — no action needed from you, one optional call:**
+  the patch is written, verified, and queued for the next builds (after you write the
+  43701aae card); it needs nothing from you. Optional: the upstream-draft copy
+  (patches/upstream-drafts/0004-…) turns out to be moot — upstream fixed this same bug in
+  97536ef (2020-01-22) and our v220 pin simply predates it — so sending anything upstream
+  is your call, and likely skippable. Detail: reports/f2-turtleart-clipboard-patch-2026-12-14.md.
 
 ## Resume block of the ~23:30 PST portion (cron-2330, kept as record)
 
