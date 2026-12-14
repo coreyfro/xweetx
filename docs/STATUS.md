@@ -35,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Write builds (2026-12-14 ~01:05 UTC), on the eighth attempt.** AbiWord 3.0.8 (GTK 3) with the libgsf/wv/goffice
+  stack and the Write activity. Seven walls, each a small understood fix (GCC 14 and new-glib strictness in old C/C++,
+  autotools drift, one plugin that can't build under GTK, dropped). Folded into `v02` with A-37's three fixes (Read,
+  Terminal close, Journal reopen); the next v02 build carries all of it, nine activities.
 - **v0.2 preview on the XO (2026-12-13 ~21:00 UTC).** The owner wrote and booted the card (kernel built today, 10:46
   PST). First results: the six v0.1 activities open and close; syslog runs; an HTTPS fetch with certificate checks
   works (v0.1 couldn't); Journal saves with thumbnails; the speech element loads. Three bugs, all fixes approved for the
