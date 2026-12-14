@@ -37,7 +37,7 @@ diff --git a/TurtleArtActivity.py b/TurtleArtActivity.py
          _logger.debug('Paste to the project.')
          text = clipboard.wait_for_text()
          if text is not None:
-diff --git a/TurtleArt b/TurtleArt
+diff --git a/TurtleArt/tawindow.py b/TurtleArt/tawindow.py
 --- a/TurtleArt/tawindow.py
 +++ b/TurtleArt/tawindow.py
 @@ -2013,9 +2013,9 @@
