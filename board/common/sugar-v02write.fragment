@@ -5,7 +5,8 @@
 # unconditional configure deps; gsf also carries the Gsf-1 typelib the Abi-3.0
 # typelib includes), abiword 3.0.8 (the GTK+3 line; libabiword-3.0 + the
 # Abi-3.0 typelib the Write activity embeds; minimal plugin set:
-# opendocument, rsvg, loadbindings -- see package/abiword/abiword.mk), the
+# opendocument, loadbindings -- see package/abiword/abiword.mk; rsvg is
+# dropped: its plugin.m4 disables it under the gtk toolkit), the
 # write activity (tag v101), and two base packages the v02 line did not carry
 # yet: libxslt (AbiWord's xslt_req) and libjpeg (abiword links -ljpeg; plain
 # IJG libjpeg, no SIMD -- the XO-1 has no SSE/MMX to speak of).

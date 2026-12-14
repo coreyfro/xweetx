@@ -11,8 +11,10 @@ config BR2_PACKAGE_ABIWORD
 	  activity embeds it through the Abi-3.0 GObject-introspection
 	  typelib built here (write-activity widgets.py:
 	  gi.require_version('Abi', ...); DocumentView(Abi.Widget)).
-	  Minimal plugin set (opendocument, rsvg, loadbindings -- see
-	  abiword.mk); spell checking off (no enchant in the tree).
+	  Minimal plugin set (opendocument, loadbindings -- see
+	  abiword.mk; rsvg cannot build under the gtk toolkit and
+	  gdk-pixbuf covers SVG); spell checking off (no enchant in
+	  the tree).
 	  Unconditional configure deps: gsf, wv, libxslt, libjpeg,
 	  librsvg, fribidi (the fragment enables libxslt/libjpeg).
 
