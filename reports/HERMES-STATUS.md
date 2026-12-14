@@ -2,15 +2,27 @@
 
 ## Resume here
 
-**Run — 2026-12-14 ~04:00 PST (cron-0400, continued after compaction): B8 GATES VERIFIED — B8
-DONE (cdd679e, 2387196). B12a COMPLETE: XO-4 kernel rebuilt with the A-52 audio fragment (all
-three checklist items verified: symbols in .config, DTB +1556 B → 16 406 B, audio nodes present;
-check-elf PASS 376 ELF); XO-4-only SD image built + MBR-verified —
-output/sdimage-xo4/beetx-v01-xo4.img, sha 40355d84…3722, 2 017 460 224 B; layout boot(1)/
-home(2)/xo4-root(3) so PARTUUID 4f4c5043-03 matches the DTB bootargs; report
-reports/b12a-xo4-card-image-2026-12-14.md; tooling 80815e5. NEXT: B12b (xo4v02) prep+launch per
-A-50, then CARD smoke on .152, then DESK V01-NOTES + XO4-BOOT-CHECKLIST.**
+**Run — 2026-12-14 ~04:00 PST (cron-0400, continued after compaction): SMOKE SWEEP DONE — 8/9
+PASS, Read FAIL (sqlite3 build gap; one-line fix committed f04bb39 while cheap; xo4v02 restarted
+with it). B8 GATES VERIFIED — B8 DONE (cdd679e, 2387196). B12a COMPLETE: XO-4 kernel rebuilt
+with the A-52 audio fragment (checklist all verified) + beetx-v01-xo4.img built and MBR-verified
+(sha 40355d84…3722; report reports/b12a-xo4-card-image-2026-12-14.md; tooling 80815e5). B12b
+(xo4v02) RUNNING on smarty since 04:36 (attempt 2, FRESH DEDICATED -j12, log
+b12b-xo4v02-attempt2.log; attempt 1 killed at 15 min to carry the sqlite3 fix). Smoke report:
+reports/v01-smoke-sweep-2026-12-14.md. Card left at rest, lock released. NEXT: poll B12b;
+CARD lane = Memorize speaks → Chat services → C3+ table (pass3-recipe lesson in the smoke
+report); DESK = V01-NOTES + XO4-BOOT-CHECKLIST.**
 
+- Smoke sweep (this run, on .152 / v02chat card c89aaf11, boot 4d5dc54e): chat, maze, paint,
+  turtleblocks, write, memorize PASS full recipe (FOUND → CTRL-q → NOWINDOW + proc 0 +
+  "Normal successful completion"); calculate + terminal PASS on activity-log evidence (window
+  close not separately verified — re-verify in C3+ if uniform evidence wanted); Read FAIL
+  (readdb.py:22 import sqlite3 → ModuleNotFoundError; python3 built without
+  BR2_PACKAGE_PYTHON3_SQLITE). The previous run's four loop LAUNCH-FAILs were mostly
+  environmental: stale search-field state after consecutive launches; the pass3 recipe (clean
+  home view + 15× BackSpace) launches fine — recorded as a harness lesson for C3+. Fix for
+  Read committed (f04bb39: fragment lines in v02chat+v02, import probe += sqlite3, dry-run
+  verified); the written card is unchanged until the next rebuild (A-33 sequencing).
 - B8 (verified this run, commits cdd679e + 2387196): v01os -Os build gates all re-run on smarty
   (the tmux pane had died with the output): rootfs.tar −26.5 MiB (−11.7%), libpython −1.4 MiB
   (−25.2%), libgtk-3 −1.9 MiB (−23.8%); import probe green; v01os fragment confirmed as the -Os
@@ -23,9 +35,18 @@ A-50, then CARD smoke on .152, then DESK V01-NOTES + XO4-BOOT-CHECKLIST.**
   slot 3 xo4-root ext4 (PARTUUID-03 ✓), slot 4 empty, sig 4f4c5043. SD8787 firmware ships in
   the rootfs (/lib/firmware/mrvl/) — no boot-media copy needed. Owner's step: write the image
   to a ≥2 GB card (raw dd) + serial cable for first boot.
-- Card lane (.152): v02chat card (c89aaf11…) post-intro, boot 4d5dc54e — smoke test is next
-  per the A-51 v0.1 order. xo-lock tooling location still unresolved (01:00 finding) — recheck
-  before deep card steps.
+- B12b (xo4v02) RUNNING: tools/build-xo4.sh (fa25ef2; build.sh stays XO-1-only; same guards;
+  gate = check-elf xo4; NO import probe — no qemu user-mode on the xo4 host tree, recorded gap).
+  Pi dry-run caught VTE dropped by pristine-upstream Config.in — smarty's tree carries the needed
+  uncommitted local patches (vte musl shim + dep relaxation, python-gobject/pycairo fixes, pj4
+  NEON/THUMB2 selects). **Fragility flagged for the architect: the buildroot tree on smarty has
+  uncommitted local modifications that multiple builds depend on; worth committing somewhere
+  durable.** Attempt 1 killed at ~15 min to carry f04bb39 (sqlite3); attempt 2 healthy at start
+  (PYTHON3_SQLITE=y in .config, dedicated -j12, 59 GB free).
+- Card lane (.152): smoke DONE (above). Next in A-51 order: Memorize speaks → Chat services →
+  C3+ acceptance table. xo-lock tooling located: /usr/sbin/xo-lock ON THE CARD (usage: take NAME
+  [REASON] [--ttl MINUTES]); taken 04:20-ish at 40 min for the sweep, released as the run's last
+  step. aplay -l on the card: CS5535 card 0 (XO-1 geode codec — correct for this machine).
 - For the owner (standing): add the Pi's id_ed25519 to the card's sshkeys.pub so the card lane
   doesn't depend on the smarty hop. New ask: the XO-4 card image is ready to write whenever you
   want the XO-4 bench slot free (path + sha above; report has the details).
