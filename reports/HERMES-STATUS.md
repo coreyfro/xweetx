@@ -40,6 +40,41 @@ fresh lock, run round trips (Calculate → Write → Paint/Maze per the skeleton
 evidence, push per row; then Memorize-speaks/Chat-services quick checks; B12b poll at item
 boundaries.
 
+**~05:40 PST — B12b GREEN (attempt 3); XO-1 v02chat FRESH rebuild RUNNING (A-53 item 2 launched).**
+- B12b attempt 2 DIED ~05:22 (make Error 2, tmux gone): telepathy-gabble's write-mgr-file
+  qemu-wrapper hardcoded `qemu-i386`; the ARM host tree provides `qemu-arm` instead (verified
+  in both output trees' host/bin) → Error 127 at the gabble.manager rule. FIX (65a5a86):
+  `TELEPATHY_GABBLE_QEMU := $(if $(filter y,$(BR2_arm)),qemu-arm,qemu-i386)` in
+  package/telepathy-gabble/telepathy-gabble.mk (XWEETX external-override; same class as B6's
+  wrapper — build-time tool execution, generator never ships; flag for architect review if
+  desired). Resume needed `telepathy-gabble-dirclean` first: attempt 2's extract carried the
+  OLD sed and stamp_patched suppresses the hook.
+- Attempt 3 (INCREMENTAL, no FRESH; tmux b12b-xo4v02-a3; log
+  build-logs/b12b-xo4v02-attempt3.log): GREEN ~05:26, ~3 min resume. Wrapper landed as
+  qemu-arm (data/Makefile.in:516); gabble.manager GENERATED = 116 lines (matches B6's
+  hand-verified XO-1 output); check-elf gate PASS (536 ELFs scanned, 0 newer-than-ARMv7);
+  zImage DTB header fixed (DTB 16406 bytes loaded).
+- B12b artifacts (smarty ~/Build/Apps/buildroot/output/xo4-v02/images/, Dec 14 05:24):
+  rootfs.ext2 sha256 6a27f7939163d410af464484fdb802169a4a280fc48af3828fbb70ba62275b03 ·
+  rootfs.tar ef33c9affb52bd44fcff5bdfb49500ab7ca586cc9ffdee420a2d3920ccb769c5 ·
+  zImage.mmp3-olpc-xo-4 930e9dc28312a2adbeaafeee0243740c9ffb6593893981e6fd0cd89ec5bd50c8.
+  NOTE: the XO-4 pipeline ships zImage DIRECTLY (OLPC Open Firmware loads it; post-image.sh
+  fixes the header so the appended DTB loads) — there is NO uImage for xo4 (an earlier resume
+  block's "uImage expected" was my error; uImage is the XO-1 format).
+- apply-buildroot-patches.sh wiring (A-53 item 1b) had its first production run in BOTH
+  attempts 3 builds: "OK: the tree carries the full XWEETX patch set" before make. Working.
+- A-53 item 2 NEXT ACTION LAUNCHED: XO-1 v02chat FRESH rebuild (Read's sqlite3 image; A-53
+  sequencing = after B12b). tmux xo1-v02chat-fresh; log
+  build-logs/xo1-v02chat-fresh-20261214.log; dedicated -j12 (59 GB free at 05:27 launch);
+  output/xo1-v02 wiped + rebuilding from scratch (expect ~2-4 h). NOTE: the output dir is
+  output/xo1-v02 (chat stack folded into the v02 fragment) — earlier notes calling it
+  "xo1-v02chat" mean this same build.
+- NEXT RUN: (1) poll the XO-1 rebuild → green = regenerate SHA256SUMS.txt + fill the Read row
+  of the C3+ table; (2) CARD lane item 2: C3+ round trips on c89aaf11 per
+  reports/c3plus-acceptance-table-2026-12-14.md (the other seven activities do NOT wait for
+  the rebuild); (3) Memorize-speaks / Chat-services quick checks; (4) For-the-owner: B12b is
+  GREEN — the xo4 Sugar image is READY (SHAs above); update the owner row accordingly.
+
 ## Resume block of the ~04:55 PST cron-0400 run end (kept as record)
 
 **Run — 2026-12-14 ~04:00 PST (cron-0400, continued after compaction): SMOKE SWEEP DONE — 8/9
@@ -448,8 +483,12 @@ Checklist (next run picks up here):
   (raw dd is yours) and follow `docs/XO4-BOOT-CHECKLIST.md`: only you write cards; the XO-4's
   console is a USB-serial adapter in its own USB port, so early boot shows only on screen and in
   pstore; keys are agent's. The architect's view: this B12a image first (smaller, isolates the
-  boot), then the Sugar one (xo4v02, building now) — if B12b goes green before you boot, that
-  call gets revisited here. A boot without working sound still counts (A-52 fallback).
+  boot), then the Sugar one. **UPDATE ~05:40 PST: B12b is GREEN — the xo4v02 Sugar image is
+  READY** on smarty at `~/Build/Apps/buildroot/output/xo4-v02/images/` (rootfs.ext2 sha256
+  `6a27f793…`, zImage.mmp3-olpc-xo-4 sha256 `930e9dc2…`, rootfs.tar `ef33c9af…`; full SHAs in
+  the ~05:40 resume block). The revisit the architect asked for is yours to make: B12a-first
+  still stands as the recommended order, but the Sugar image no longer waits on a build.
+  A boot without working sound still counts (A-52 fallback).
 - **Standing ask:** add the Pi's `id_ed25519` to the card's `sshkeys.pub` so the card lane
   doesn't depend on the smarty hop.
 
