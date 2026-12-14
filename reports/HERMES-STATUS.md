@@ -2,6 +2,52 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~02:00-03:00 PST (cron-0200): A-49/A-50/A-51 ACKED. A-48 INTRO COMPLETE on
+.152 — Sugar frame up, driven end-to-end by injected clicks (every step camera-verified). C7d
+functionally closed. CARD-lane next: smoke. B8 artifacts present, gates unverified.**
+
+- Sync: pulled 253cd05 + 2953cb7 mid-run (A-50, A-51; v0.1 scope + priority). A-49 arrived
+  mid-run (10:05 UTC) — acked here. No HERMES-START changes. check-mailbox 43: nothing newer.
+- **A-49 ACKED** — overnight threads; C4 import-cost data read; P1-P5 compiled-Sugar track noted.
+  Parked per A-51 until v0.1 done or blocked.
+- **A-50 ACKED** — v0.1 scope: no Etoys; XO-4 time-boxed to 2026-12-16; B12a/b/c are the BUILD
+  lane order; C3+ nine-activity acceptance table on the XO-1 card; XO-4 audio = architect's item.
+- **A-51 ACKED** — v0.1 on XO-1 AND XO-4 is THE priority; per-lane first-open-v0.1-item rule;
+  parked list (P1-P5, C8, D6-D8, D10, D11, B9, B11, v02cy) noted.
+- **A-48 list — intro DONE (this run's deliverable):** the .152 Sugar intro was completed through
+  the live UI with XTEST injected clicks, each step verified against camera stills: COLOR page
+  (test click cycled the figure blue→green, proving clicks reach widgets) → Next → AGE page
+  (GENDER skipped legitimately: org.sugarlabs.user `default-gender=disabled`, window.py:280-284)
+  → selected "Adult" grade (page invalid until a selection, agepicker.py:318) → Done.
+  Evidence: home-view still ~/Build/Apps/artifacts/cam/20261214T104456Z-video0.png (frame
+  toolbar + desktop drawn); /home/olpc/.sugar/default created 10:44 UTC = the Done click, with
+  datastore + **owner.key/owner.key.pub generated** (identity keys, as jarabe intro predicts);
+  sugar + metacity + Xorg running; load 0.02, uptime stable.
+- **C7d functionally closed:** beyond the 01:54 event-delivery baseline, injected clicks activated
+  real Sugar widgets through a full intro (color cycle, page transitions, grade select,
+  Done→profile creation). Method that worked (needed for C3+): camera-pixel calibration — detect
+  the screen rect in the still (threshold 35% + trim → 1328x991+254+44), calibrate against the
+  XTEST cursor blob (<10 px error), map targets photo→X. Vision-model coordinate guesses were
+  ±100 px — unusable for buttons. Scratch scripts (pill/text clustering) should be promoted to
+  tools/ before the acceptance-table run.
+- Oddity noted: the home-view search field showed a focused "a" typed — origin unknown (owner's
+  pre-intro session or a frame default); harmless; watch during smoke.
+- **B8 poll (BUILD lane):** tmux session gone, no build processes. Artifacts PRESENT in
+  output/xo1-v01os/images/ (bzImage, rootfs.ext2/ext4, libertas, lbtf_usb.bin — v01os makes no
+  SD image by design); finalize files + last package (telepathy-salut) stamped 02:48 PST; no OOM
+  evidence (dmesg unreadable unprivileged); smarty /home 93% (76 G free) — watch. Gate results
+  (import probe, kernel check) printed only in the dead tmux pane = UNVERIFIED. Next run: re-run
+  the gates per build.sh convention before counting B8 done.
+- Checklist (A-51 CARD-lane v0.1 order): identity [x] (01:54 status, all PASS, sha c89aaf11) ·
+  camera refs [x] (01:54; crops await owner approval) · intro [x] (this entry) · **smoke [ ]
+  NEXT** · Memorize speaks [ ] · Chat services [ ] · C3+ acceptance table [ ] · C7(c) Wi-Fi [ ]
+  (one honest attempt, then known-wart + keyfile workaround per A-51).
+- BUILD lane next: B12a (XO-4 card image → output/sdimage-xo4/, own SHA256SUMS, reuse mk-sdimage
+  XO-4 half, never touch sdimage-v02*), then B12b (xo4v02), then B12c (QEMU proxy). DESK lane
+  next: V01-NOTES.md update to c89aaf11 + XO4-BOOT-CHECKLIST.md.
+- For the owner (standing, unchanged): add the Pi's id_ed25519 to the card's sshkeys.pub so the
+  card lane doesn't depend on the smarty hop. Nothing new needs owner action this run.
+
 **Run — 2026-12-14 ~01:00-02:20 PST (cron-0100, extended): A-48 ACKED. Card-lane incident
 RESOLVED (owner rewrote the card to v02chat mid-run; access restored via smarty hop). C7d
 baseline ESTABLISHED on the fresh card: XTEST injects deliver perfectly; uinput lane is broken
