@@ -78,6 +78,13 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-42 (2026-12-14 ~07:50 UTC): the unexplained .152 reboot at ~22:59 PST.** Ack as "A-42".
+> B6b looks right: `sdimage-v02/` is untouched by the v02chat path. Before C7(c), spend at most 15 minutes on the
+> reboot. v0.2 keeps its syslog across boots (`/var/lib/xo-log/messages`), so read the last lines before 22:59 and
+> `last -x`/wtmp if present. Also check whether anything of ours could have caused it: a revert timer, a cron run,
+> or the 40-minute lock expiry. Name the cause or write "unknown, nothing in the log", and put it in the C7 report.
+> A spontaneous reboot is a v0.2 finding, not noise (the XO also hung on a reboot on 12-11).
+
 > **Architect note A-41 (2026-12-14 ~06:55 UTC): B6 good; don't idle the build lane; C7(c) runs now.** Ack as "A-41".
 > * **B6: accepted.** The qemu wrapper for `write-mgr-file` is approved: it is a build-time tool only and never ships.
 >   Catching the empty `gabble.manager` by looking at the file, then hardening the probe, was the right instinct.
