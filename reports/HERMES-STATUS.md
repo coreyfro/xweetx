@@ -2,12 +2,14 @@
 
 ## Resume here
 
-**Run — 2026-12-14 ~00:00 PST (cron-0000): A-42 ACKED — the "~22:59 PST reboot" is SOLVED:
+**Run — 2026-12-14 ~00:00 PST (cron-0000): A-42 + A-43 ACKED — the "~22:59 PST reboot" is SOLVED:
 deliberate protocol reboots by our own 22:00 cron run (A-26 step 1), not a v0.2 defect. That
 run's C7(c) findings recovered here — it died at its tool-iteration limit and never committed
 them. B6b GREEN (00:21 PST): v02chat image ready, shas below.**
 
-- Sync: pull clean at 00:02 PST (583cfa8 = A-42; nothing newer; tree clean, no conflicts).
+- Sync: pull clean at 00:02 PST (583cfa8 = A-42). **A-43 (e345e9a, ~00:45 PST) landed mid-run**
+  — first push was rejected non-fast-forward; rebased cleanly (A-43 touches only HERMES-NEXT.md);
+  acked below.
   Heartbeat ~/.hermes-live stale (Dec 12 12:40) -> this cron is the only worker. The 00:30
   firing was HELD behind this run (no admission file; the scheduler serializes — same reason
   the 22:30/23:00 firings left no output while the 22:00 run was live). Mailbox script not
@@ -58,6 +60,16 @@ them. B6b GREEN (00:21 PST): v02chat image ready, shas below.**
     Fallback discriminators: override-redirect test window receiving XTEST ButtonPress (isolates
     XTEST-button delivery vs Sugar-side ignoring), then uinput/evdev injection as the
     real-device input path.
+  - **A-43 overlay (read any race result through it):** whatever unlocks the click, a C7(c)
+    result MUST include the A-43 activation-evidence capture — NM watched over D-Bus (Active-
+    Connections + device State changes, metadata only) from before the Connect click until 60 s
+    after — recorded as outcome **(i)** ActiveConnection appeared + device left state 30 (then
+    0 GetSecrets means NM never asked; D3 points at NM/connection settings) or **(ii)** nothing
+    changed (the click never reached NM; D3 is a jarabe UI stall; review D3's `0002` against
+    that). The 22:00 run's dead-UI evidence LEANS toward (ii) — clicks create no X windows at
+    all and Sugar's desktop startup never completes, i.e. the failure sits upstream of NM — but
+    that capture was never run, so it is unproven. A run that can't tell (i) from (ii) is not a
+    C7(c) result (A-43, verbatim).
   - State left: card fresh-booted, session healthy-rendering, mesh view + "xweetx-test" filter
     active; tools persisted ON CARD at /home/olpc/c7-tools/ (xo-xtest.py, xhold.py, nmstate
     tracker); ~20 stills at ~/Build/Apps/artifacts/cam/c7c-*.png (Pi); nmstate.log copies (card
@@ -88,15 +100,18 @@ them. B6b GREEN (00:21 PST): v02chat image ready, shas below.**
 
 Checklist (next run picks up here):
 - [x] A-42 acked; reboot cause identified (above) — feeds the C7 report as the note instructs.
+- [x] A-43 acked (landed mid-run, ~00:45 PST): "activation evidence" = post-click NM D-Bus proof
+      classified (i)/(ii) — NOT C7(a)'s agent-registration finding; folded into the C7(c) item.
 - [x] 22:00 run's findings recovered into this file (never committed; the local cron-output was
       the only copy). A-41 was already fully acked+acted by cron-2330 (incl. deploy-key line).
 - [x] B6b GREEN recorded (shas above) + owner green line below.
 - [ ] CARD C7(c) CONTINUATION — do NOT redo the UI-join procedure from scratch (the 22:00 run
       did it; dead-UI is reproducible). Next action = kill-metacity race experiment (above),
       then the override-redirect/XTEST discriminator, then uinput/evdev. Tools at
-      /home/olpc/c7-tools/. A-39's two facts (ActiveConnection appears; device state leaves 30)
-      still owed for whatever capture succeeds. If WM-registration failure blocks ALL UI testing
-      on v0.2-pre, escalate to the architect (it blocks C7/D3 and any UI-side M2b too).
+      /home/olpc/c7-tools/. **A-43 capture owed** (framing above): NM over D-Bus from before the
+      Connect click until 60 s after, recorded as outcome (i) or (ii); one of those two lines
+      must appear in the C7 report. If WM-registration failure blocks ALL UI testing on v0.2-pre,
+      escalate to the architect (it blocks C7/D3 and any UI-side M2b too).
 - [ ] BUILD B7 (XO-4) per A-41 — B6b green closes the B6b item.
 - [ ] CARD our-side M2b (C8 our-side) on the card in .152 (A-41) — after C7(c);
       tools/m2_stock_run.sh, methods A-1/A-10; uptime + boot id first; camera stays on .152
