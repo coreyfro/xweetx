@@ -2,63 +2,104 @@
 
 ## Resume here
 
-**Run update — 2026-12-14 ~01:55 PST (cron-0100, continued): CARD LANE INCIDENT — .152's SSH
-host key CHANGED ~01:50 PST and root key auth now DENIED. Same physical XO (MAC matches);
-hypothesis: card rewritten/re-imaged WITHOUT /boot/sshkeys.pub on its boot partition.
-Card lane blind until re-provisioned. FOR OWNER below. C7d: first-round probe results were
-invalid (my own wrong event masks); corrected discriminator written but NOT YET RUN.**
+**Run — 2026-12-14 ~01:00-02:20 PST (cron-0100, extended): A-48 ACKED. Card-lane incident
+RESOLVED (owner rewrote the card to v02chat mid-run; access restored via smarty hop). C7d
+baseline ESTABLISHED on the fresh card: XTEST injects deliver perfectly; uinput lane is broken
+at the X level (kernel side proven fine). B7 (XO-4) COMPLETE exit 0. Identity checks all PASS.**
 
-- Sync: git pull clean (already up to date vs d99fa1a); no new commits touching
-  docs/HERMES-NEXT.md or docs/HERMES-START.md since my 01:09 acks — nothing new to acknowledge.
-- **C7d findings before the incident (read-only probes only; zero writes to the card):**
-  - uinput devices DO attach to X on this image even with no udev daemon running: created
-    probe devices (c7d-vis/c7d-click, REL_X/Y + BTN_LEFT), they appeared in `xinput list` as
-    slave pointers within ~3 s — Xorg polls /dev/input. The uinput fallback lane is viable.
-  - My first two rounds of "synthetic input not delivered" probes were INVALID: the probe
-    windows selected the wrong EventMask bits (I used 1<<12..1<<16 = ButtonMotion|KeymapState|
-    (unused)|Exposure|VisibilityChange) instead of ButtonPress(1<<2)/ButtonRelease(1<<3)/
-    EnterWindow(1<<4)/PointerMotion(1<<6) — verified against /usr/include/X11/X.h. The only
-    mask-gated events that arrived (Expose/VisibilityNotify) were exactly the bits selected by
-    accident, and pointer position/state DID change (XQueryPointer child-window + mask 0x100
-    during press). So there is NO evidence of an X delivery bug — earlier conclusions withdrawn.
-  - The corrected discriminator (XTEST motion-into-window → expect Enter/Motion; XTEST
-    button1 → expect Press/Release; XTEST key → expect KeyPress; uinput BTN_LEFT with correct
-    masks; all masks verified) is written and ready but COULD NOT BE RUN (see incident).
-- **INCIDENT — .152 host key change + auth denial (~01:50 PST):**
-  - SSH root@192.168.3.152 now offers a DIFFERENT ED25519 host key.
-    Old (real known_hosts line 53, left untouched): SHA256:bpINUXWx6W0dPRmqFRLsLA+Aw5BqJ79D1Qahn6oz6PY
-    New: SHA256:QgxG54H8Dhko5ZD2GGvLAmaazbxBotb4TLmECF8GcYg
-  - Same machine, not an IP takeover: ARP lladdr 10:9a:dd:42:c6:4d = the XO's recorded MAC
-    (Dec 12 status entry, hostname xo.localdomain); ping ~0.4 ms; banner dropbear_2026.91.
-  - One identification attempt made through a THROWAWAY known_hosts (/tmp/c7d_kh_v2); the real
-    ~/.ssh/known_hosts was NOT modified and the stale entry intentionally left in place
-    (fail-closed) pending owner confirmation. Result: **Permission denied (publickey,password)**
-    — root's authorized_keys is gone or empty on the booted system.
-  - Mechanism fit: the image's S49sshkeys installs root keys ONLY from /boot/sshkeys.pub on the
-    card's boot partition ("No file: no keys, and no remote access"); a fresh rootfs also means
-    dropbear regenerates host keys at first boot. New host key + missing authorized_keys both
-    follow from a freshly-written card lacking sshkeys.pub.
-  - Timeline: A-47 (00:55 PST) says v02chat "is the card to write whenever you like"; owner
-    edited STATUS 00:46 PST; key changed ~01:50 PST. Between my last good SSH (~01:45) and the
-    failure I ran only read-only X/uinput probes — nothing that reboots or writes. Most likely
-    the owner wrote/re-imaged the card (possibly v02chat) and booted it without the sshkeys.pub
-    provisioning step. UNCONFIRMED — asking.
-- **FOR OWNER (please confirm/act in your next edit):**
-  1. Did you write or re-image the .152 card ~01:50 PST (v02chat or other)?
-  2. If yes: copy the Pi's public key /home/skorpin/.ssh/id_ed25519.pub (comment
-     vmware@coreyfro.com; `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOHAyr5V2aJvlsaKH3c1ZZyacTjxJJbef9W43etT+Ro+`)
-     onto the new card's BOOT partition as `sshkeys.pub` (8.3 name), then power-cycle. That is
-     the image's designed provisioning switch (S49sshkeys). Fallback if easier: the Pi still has
-     the bench serial cable (/dev/ttyUSB0 present) — console access can re-provision or identify
-     the image without the boot partition.
-  3. Once you confirm the rewrite, known_hosts line 53 should be updated to the new fingerprint
-     above (say the word and I'll do it; I did not touch it unilaterally).
-- Impact: all SSH-based card work paused — corrected C7d discriminator, C7(c) activation
-  evidence (A-43), any further probes. Unaffected: B7 (smarty build lane), C8 (.118 stock XO),
-  robot-ap state.
-- Next card action once access returns: run the corrected C7d discriminator first (masks
-  verified against X.h; script reproducible from this entry's description), then C7(c).
-
+- Sync: pulled 73ddab3 (A-48) mid-run; rebased my status commit onto it and pushed (df6414a,
+  then this entry). No other doc changes; A-44..A-47 were acked in d99fa1a.
+- **A-48 ACKED** — v02chat card (beetx-v02chat-xo1.img, sha c89aaf11…) is in .152; the
+  a951e26f card is out. Steps 1-3 done below; step 4 (smoke + Memorize speaks + Chat services)
+  is next; then C7(c)/M2b/D10 per the note.
+- **INCIDENT + RESOLUTION (the ~01:50 PST host-key change):** .152's ED25519 host key changed
+  and Pi key auth was denied. Cause: the owner rewrote/re-imaged the card during this run
+  (A-48 confirms; serial-console log shows the boot at 09:30 UTC; ARP MAC unchanged
+  10:9a:dd:42:c6:4d throughout, so same machine, no IP takeover). The owner's key install put
+  **smarty's** two keys on the card (authorized_keys: gVri9i9j… coreyfro@coreyfro.com +
+  xVHvx1MT… redacted@smarty — both match smarty's ~/.ssh), NOT the Pi's id_ed25519 — hence
+  Pi-direct denial (card's dropbear logged my three Pi attempts as pre-auth exits; the card's
+  messages log shows the owner's ssh-copy-id from .142 at 09:33:55 UTC). **Card lane now runs
+  via a smarty hop (Pi→smarty→card): works, dropbear logs "Pubkey auth succeeded … xVHvx1MT…".**
+  Pi known_hosts line for .152 updated old bpINUXWx…→new QgxG54H8… AFTER A-48 confirmed the
+  new card's identity out-of-band (old retained at ~/.ssh/known_hosts.old). For the throwaway
+  identification pass before that I used /tmp known_hosts only; the real file was untouched
+  until the A-48 confirmation.
+- **A-48 step 1 — IDENTITY, all PASS (image sha c89aaf11 in every report from here):**
+  - `uname -a`: Linux xo 6.18.66-olpcmodern #1 Mon Dec 14 00:15:11 PST 2026 i586 GNU/Linux.
+  - gabble: 1 entry under /usr/lib/telepathy ✓ (v02chat marker).
+  - `gst-inspect-1.0 autoaudiosink`: element PRESENT ("Auto audio sink", Sink/Audio, rank
+    none). CORRECTION: my first two probes said FAIL — artifact: the busybox card has no
+    `timeout` (and no `ldd`), so those commands died 127. Re-run without timeout: passes.
+    Oddities for the record: full `gst-inspect-1.0 | grep -c Element` returns 0 while direct
+    element queries work, and LD_TRACE_LOADED_OBJECTS on libgstalsa.so segfaults — both look
+    like tooling artifacts on this libc, not image breakage; revisit if Memorize audio fails.
+  - Image sha verified against smarty's build artifact: sdimage-v02chat/beetx-v02chat-xo1.img
+    = c89aaf11816701d07a1274f3… (2,017,460,224 bytes).
+- **A-48 step 2 — CAMERA:** one reference still taken 09:39 UTC:
+  ~/Build/Apps/artifacts/cam/v02chat-ref-20261214T093908Z.png (raw frame; owner approval still
+  required before cropped stills enter reports). It shows the PHYSICAL screen displaying the
+  owner's VT console session (BEETX login + a root `passwd` session) — the owner was at the
+  bench until ~09:33 UTC. Sugar itself IS running: `dbus-launch --exit-with-session sugar`
+  (pid 254, user olpc) + metacity (pid 342) + Xorg :0 on vt01 (pid 179); messages log records
+  "xweetx-session: starting the xweetx session … as olpc on :0" at 09:30:12.
+- **A-48 step 3 — C7d BASELINE on the fresh card (the headline result):**
+  - Methodology fix first: all my earlier-today probes selected the WRONG EventMask bits
+    (verified against /usr/include/X11/X.h: ButtonPress=1<<2, ButtonRelease=1<<3,
+    EnterWindow=1<<4, PointerMotion=1<<6, KeyPress=1<<0, Exposure=1<<15). Earlier "synthetic
+    input not delivered" conclusions are WITHDRAWN — they were my masks, not X.
+  - With verified masks, on the fresh v02chat card: **XTEST motion+enter DELIVERED**
+    (MotionNotify+EnterNotify), **XTEST button1 DELIVERED** (ButtonPress+ButtonRelease),
+    **XTEST key DELIVERED** (KeyPress) — all into a masked test window. Injected clicks WORK
+    on the fresh card => clean baseline recorded; the 22:00-evening dead-click symptom does
+    NOT reproduce via XTEST here (consistent with A-48's "state, not image").
+  - **uinput lane: broken at the X level on this image family.** Device creates fine and X
+    SEES it (xinput list shows it; `xinput reattach` onto the core master succeeds), but X
+    consumes ZERO events from it: `xinput test <id>` during injection captures nothing.
+    Kernel side PROVEN fine: reading the device's own /dev/input/eventN back while no other
+    reader is active returns exactly the injected events (BTN_LEFT press/SYN/release/SYN,
+    correct 16-byte i586 input_event). So the events exist in the kernel and Xorg/libinput
+    never reads them — suspected half-attached hotplug state (image has no udev daemon;
+    post-boot devices get discovered but their event streams never opened). Same null results
+    on the old card tonight => consistent across the family. If the architect wants uinput as
+    a real fallback lane it needs an init-side fix (device created before X starts, or an
+    mdev/udevd in the image) — not done unilaterally.
+  - Oddity noted: the REAL touchpad (OLPC HGPK ALPS id=8), keyboard (id=7) and Power Button
+    (id=6) are all "floating slaves" in xinput; only the XTEST pseudo-devices are attached to
+    the core masters. Real input evidently still works via the boot-time attach path (owner
+    confirmed real clicks 00:46 PST — though that was the OLD card); real-input reconfirmation
+    on the NEW card is an open item.
+  - NOT DONE: the on-screen "one injected click while the first-run intro is up" check — the
+    physical screen currently shows the owner's console session (not Sugar's VT) and the card
+    has no xwd/screenshot tools, so no on-screen evidence path right now. My test-window
+    events are server-side proof instead. If on-screen proof is wanted: put Sugar's VT on the
+    physical screen (owner) or add a screenshot tool to the image (architect).
+- **B7 (XO-4): COMPLETE, exit 0.** Build finished 01:31 PST (log ~/Build/Apps/build-logs/
+  b7-xo4.log on smarty: B7_BUILD_EXIT=0, post-image script ran, zImage.mmp3-olpc-xo-4 in
+  buildroot/output/xo4/images/, 6,561,042 bytes). The tmux session simply ended when the
+  build finished — smarty did NOT reboot (up 6 days). A-48's "keep the B7 build running":
+  nothing left to keep; next BUILD-lane item is ready when the architect names it.
+- **Locks:** no xo-lock tool found anywhere this run (not in Pi PATH/repos, not on smarty;
+  only wait-for-lock.sh in the Personal repo) and no lock files existed. I am the sole worker
+  (heartbeat stale since Dec 12). Owner's physical card work ended ~09:33 UTC; my card work
+  ran 09:35-10:15 UTC. Next run: locate/recreate the lock convention before deep card steps.
+- **FOR OWNER (updated — supersedes the 01:55 entry's asks):**
+  1. RESOLVED by A-48 (you wrote the card — thank you). Remaining ask: add the PI's public key
+     to the card so I can connect directly instead of hopping through smarty: put
+     /home/skorpin/.ssh/id_ed25519.pub (SHA256:8eFlRAXFUkJXc8lbH38I4oqiGaQDJhAmRn4LLxqcJHo,
+     comment vmware@coreyfro.com) into the card's /boot/sshkeys.pub alongside the existing
+     keys (S49sshkeys installs it at next boot), OR authorize me to append it to
+     /root/.ssh/authorized_keys via the working SSH route (a card write — needs your OK per
+     RULES THAT BITE).
+  2. Sugar is running but the physical screen shows your console session; if you want camera
+     evidence of Sugar UI states, switch the VT to Sugar (or tell me and I'll sequence it).
+  3. Note for the architect via this file: the uinput fallback lane is dead at the X level on
+     this image family (evidence above); XTEST is the healthy injection path. An init-side fix
+     is possible if you want uinput preserved.
+- **NEXT (card lane, in A-48 order):** step 4 smoke test — nine activities open/close,
+  Memorize speaks (autoaudiosink present, so promising; ALSA playback-state check, Pi has no
+  mic), Chat telepathy services register (mission-control-5 + gabble + salut on the session
+  bus); then C7(c) with A-43 activation evidence; M2b/C8 (our side) and D10 in gaps.
 **Run — 2026-12-14 ~01:00 PST (cron-0100): A-44/A-45/A-46/A-47 ACKED — C7d (XTEST harness) is the
 top card item; B7 (XO-4) LAUNCHED on smarty 01:06 PST; C8 open on .118 (OLPC OS 8.2 confirmed);
 robot-ap autoconnect already `no` (A-44's ask verified, nothing changed).**
