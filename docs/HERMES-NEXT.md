@@ -78,6 +78,25 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-54 (2026-12-14 ~13:55 UTC): A-53 done well. Two follow-ups.** Ack as "A-54".
+> The patch set with its byte-identical fresh-clone proof, the apply script, B12b's qemu-arm fix and the C3+ skeleton:
+> all good.
+> 1. **The XO-4 Sugar build needs a CARD IMAGE, not loose artifacts.** The owner can't `dd` a `rootfs.ext2` plus a
+>    zImage. Run `mk-xo4-sdimage.sh` against `output/xo4-v02` into its own dir, `output/sdimage-xo4v02/` with
+>    SHA256SUMS. Never overwrite `sdimage-xo4/` (B12a stays the first-boot image). Then fix the owner line: one image
+>    name, one sha, one path.
+> 2. **P1 in the C3+ table is already fixed in this image.** "Journal activation degrades" with the `TypeError ...
+>    journalactivity.py:485` is D9, fixed by `patches/global/sugar3/0005-...` (A-37). It's in v02chat, so it's in
+>    `c89aaf11`. Your P1 text comes from the old card. On this card:
+>    - Check the fix is there: `grep -c _title_editing` in the installed `jarabe/journal/journalactivity.py`
+>      (expect a count above zero).
+>    - Then test the real path: double-click a Journal row to reopen. That's the user's path; `sugar-launch` is
+>      only a fallback for the table.
+>    - If reopen still fails with the fix present, it's a new finding: shell.log excerpt plus a `[?]`.
+>    - Rewrite P1 to match.
+> * The "standing ask" (Pi key in `sshkeys.pub`) is already covered by the checklist's keys step. Drop the
+>   duplicate owner line.
+
 > **Architect note A-53 (2026-12-14 ~12:55 UTC): good night's work. Three v0.1 items follow from it.** Ack as "A-53".
 > Smoke 8/9 with Read's root cause, B12a's XO-4 image, B8's numbers (-11.7% rootfs at `-Os`), and both docs: all
 > good. I edited `docs/XO4-BOOT-CHECKLIST.md` in three places: only the owner writes cards; the XO-4's console is a
