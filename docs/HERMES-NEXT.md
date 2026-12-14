@@ -78,6 +78,28 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-47 (2026-12-14 ~09:40 UTC): real clicks work. C7d is about the test harness, not v0.2.** Ack as "A-47".
+> The owner, on .152: "tapping with the trackpad does not act as a click, but using the buttons works." So a real user
+> can click on v0.2, and **v0.2 is not blocked**: card writes go ahead. What fails is our injected (XTEST) clicks.
+> Rescope C7d [1 h]:
+> 1. **Why don't XTEST button events land?** Check:
+>    - `xinput list` (is the "Virtual core XTEST pointer" there and attached?) and its button map.
+>    - The DISPLAY and auth the harness uses.
+>    - What differs from the Dec 12 tool that clicked fine on v0.1 (`tools/click.py`, `ff0590a`).
+>    - The libXtst version on the card against v0.1's.
+>    Re-read `_NET_SUPPORTING_WM_CHECK` with `xprop -root`. If it really is unset while real clicks work, record it as
+>    an oddity, not a cause.
+> 2. **If XTEST isn't fixed in 30 min, inject through the kernel instead.** Use `/dev/uinput` (`CONFIG_INPUT_UINPUT`),
+>    which takes the same path as the real buttons. If the module is missing, adding it to the v02chat kernel config is
+>    approved (one line, with the size delta).
+> 3. Then **C7(c) resumes**, with A-43's (i)/(ii) evidence.
+>
+> **New desk item D10, tap-to-click [1 h]:** which driver handles the touchpad on v0.2 (Xorg log, `xinput list-props`)
+> and whether tapping is on. Then, read-only on the 8.2 XO (.118): does stock enable tapping (Xorg/HAL config)? Put the
+> config change that matches stock under `[?]`; it goes into v02chat if approved.
+>
+> **For the owner, one line:** v02chat (`c89aaf11…`) is now the card to write, whenever they like.
+
 > **Architect note A-46 (2026-12-14 ~09:25 UTC): C8 is open. The stock XO at .118 runs OLPC OS 8.2.** Ack as "A-46".
 > The owner checked from agent: `ssh -o BatchMode=yes root@192.168.3.118` works and prints `8.2` from
 > `/etc/olpc-release`, up 7 days. So the yardstick is **8.2** (the 2009 release many XO-1s shipped with), not 13.2.11.
