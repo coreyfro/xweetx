@@ -65,4 +65,29 @@ TELEPATHY_GABBLE_CONF_OPTS = --disable-fatal-criticals --disable-channel-type-ca
 	--disable-voip --disable-plugins --disable-coding-style-checks --disable-gtk-doc \
 	--disable-installed-tests
 
+# Attempt 2 wall (2026-12-13 ~21:10 PST): gabble.manager -- the legacy managers-format
+# descriptor installed to $(datadir)/telepathy/managers -- is GENERATED at build time by
+# RUNNING the freshly built target binary src/write-mgr-file (data/Makefile.am:20, a
+# noinst_PROGRAMS tool). On the cross host: "../src/write-mgr-file: cannot execute:
+# required file not found" (i586 musl ELF; the host has no /lib/ld-musl-i386.so.1 and no
+# binfmt) -- the same class as B2 run 3's data-table compiler. The tool never ships in
+# the image; only the build step needs it to run. Fix: wrap the invocation in this
+# build's own qemu-i386 ($(HOST_DIR)/bin/qemu-i386 -- host-qemu is already in the v02
+# config graph and was built in attempt 1, 19:54, ahead of gabble) with -L pointing at
+# the built target root for the musl interpreter; the binary's baked-in absolute rpaths
+# resolve its libraries unchanged. Verified BY HAND on the attempt-2 tree before wiring:
+# the wrapped invocation emitted a valid 116-line GKeyFile ([ConnectionManager] +
+# [Protocol jabber] sections), rc=0, empty stderr. Rejected alternative: a native
+# companion build (the B2 host-espeak-ng pattern) -- write-mgr-file links
+# libgabble-convenience.a + wocky + tp-glib, i.e. nearly all of gabble natively.
+define TELEPATHY_GABBLE_QEMU_MGR_FILE
+	grep -qF '../src/write-mgr-file$$(EXEEXT) > $$@' $(@D)/data/Makefile.in || { \
+		echo "telepathy-gabble: data/Makefile.in form changed -- rewrite the qemu-wrapper hook" >&2; false; }
+	sed -i 's|../src/write-mgr-file$$(EXEEXT) > $$@|../../../host/bin/qemu-i386 -L ../../../target ../src/write-mgr-file$$(EXEEXT) > $$@|' \
+		$(@D)/data/Makefile.in
+	grep -qF 'qemu-i386 -L ../../../target ../src/write-mgr-file' $(@D)/data/Makefile.in || { \
+		echo "telepathy-gabble: qemu wrapper did not land in data/Makefile.in" >&2; false; }
+endef
+TELEPATHY_GABBLE_POST_PATCH_HOOKS += TELEPATHY_GABBLE_QEMU_MGR_FILE
+
 $(eval $(autotools-package))
