@@ -2,36 +2,40 @@
 
 ## Resume here
 
-**Run — 2026-12-13 ~16:40 PST (cron-1630): B5 attempt 6 death root-caused + fixed, attempt 7 running;
-card leftovers cleaned.** The 16:12 run left uncommitted work in the tree: attempt 6 died at
-xap_Dialog.cpp:270 (`*pWindowName = (char) NULL;` — under C++11+ NULL is std::nullptr_t, a hard error
-under GCC 14); the fix (`'\0'`) had been applied by hand and abiword fully rebuilt green (stamps
-16:21:43-54; target/usr/bin/abiword i386 PIE + libabiword-3.0.so installed) but never committed.
-Committed + pushed: cf0c5a9 (0003 patch) and 17980e2 (`--disable-default-plugins` — **architect note:**
-this drops AbiWord's default openxml (.docx) plugin, keeping exactly the three the recipe names;
-matches B5's minimal-plugins scope, and all four built green in the 16:21 manual rebuild so it is a
-strict subset; one line to revert if unwanted). Mirrored to smarty (rsync), abiword dircleaned,
-**attempt 7 RUNNING since 16:39** (tmux v02write-r7, DEDICATED -j12/24G, 57 GB free, no model server);
-Buildroot applied 0001+0002+0003 end-to-end itself (log lines 50-57) and config.status carries the new
-flag. Log: ~/Build/Apps/build-logs/v02write-attempt7-20261213.log. Card: the interrupted 14:30 run's
-leftovers cleaned under a cron-1630 lock (dbus-monitor pid 446 killed, /tmp/sa.log shredded), lock
-released, card free; card rebooted ~14:43 (bootid 75e4f3b6) and the owner's Sugar session is up
-(TurtleArt), idle since ~15:17 per its logs — session/UI untouched this run. Docs: no HERMES-NEXT/
-START changes since the A-37 ack (last change 79fc591, 14:46 PST) — nothing new to ack.
+**Run — 2026-12-13 ~16:55 PST (cron-1630 cont.): A-38 ACKED (card lane runs now, not after B5;
+B5 capped; v02 rebuild proceeds without Write if B5 is [!]). B5: attempt 7 died at the FIRST plugin
+(wall #7) -- rsvg. Root cause: plugins/rsvg/plugin.m4 blanks enable_rsvg and skips
+PKG_CHECK_MODULES(RSVG) whenever TOOLKIT=gtk ("rsvg plugin: not needed with gtk"), so listing it
+builds AbiRSVG.cpp with empty RSVG_CFLAGS (fatal: glib.h) -- unbuildable in every flavour, not
+caused by 17980e2. Fix: drop rsvg from --enable-plugins (upstream's own warning; SVG goes through
+gdk-pixbuf/librsvg at runtime -- loader registration to verify on the card); loadbindings verified
+safe (LOADBINDINGS_CFLAGS populated). Committed a6a1dfb (+ comment sync in Config.in/fragment).
+RECORD CORRECTION: cf0c5a9's "fully rebuilt green" overclaimed -- the 16:21 stamps installed only
+opendocument.so + openxml.so (target/usr/lib/abiword-3.0/plugins/), i.e. the manual rebuild skipped
+the rsvg/loadbindings phase; the xap_Dialog fix itself is independently proven (attempt 7 built the
+whole core past line 270). **Attempt 8 RUNNING since 16:50** (tmux v02write-r8, DEDICATED -j12/24G,
+57 GB free; Buildroot applied 0001+0002+0003 end-to-end, log lines early in
+~/Build/Apps/build-logs/v02write-attempt8-20261213.log) -- authorized by A-38's "new, small,
+understood fix" clause. Per A-38: if attempt 8 fails, B5 is [!] with the attempt table and the lane
+moves to B6; the v02 rebuild with A-37's three fixes goes ahead WITHOUT Write either way.
+Card: freed of leftovers this run (dbus-monitor killed, sa.log shredded, lock released ~16:38).
+Per A-38 the XO is the bench machine -- the owner's idle Sugar session does not block card work.
+Docs: A-38 (1e11c6a, 16:45 PST) read + acked here; nothing else changed since.
 
 Checklist (next run picks up here):
-- [ ] BUILD: boundary-glance attempt 7. Green (abiword -> Write.activity -> build.sh gates incl. the
-      B5 Abi-3.0 typelib/binary/activity probe) -> report B5 green, then ONE v02 rebuild with the
-      three A-37 fixes + Write per A-37's order; owner writes the card. Red -> root-cause per A-31,
-      attempt 8 only if a clean fix exists. Walls cleared: 1 fetch/config, 2 libtoolize, 3 boost,
-      4 goffice, 5 ut_jpeg, 6 xap_Dialog.
-- [ ] CARD (after B5 or if build waits): owner-aware run under a 40-min lock — C7 Wi-Fi join redo
-      w/ A-26 capture (settles D3), Memorize-speaks evidence (ALSA/pactl or espeak reaching PLAYING),
-      boot-to-home on camera w/ fresh reference set. Re-check owner activity first (Sugar session was
-      up at 16:34, idle since ~15:17). Leftover cleanup is DONE (this run).
-- [ ] Locks: none held (cron-1630 released ~16:38). Take a fresh 40-min TTL at the start of any card run.
-- [ ] Mailbox: check-mailbox 43 at the start of the next run (quiet as of 16:12; Instruction 43,
-      latest note A-37 acked 16:12).
+- [ ] BUILD: boundary-glance attempt 8 (~16:50 start; abiword core ~30-60 min, then loadbindings +
+      Write.activity + build.sh gates incl. the B5 probe). Green -> report B5 green. Fail -> per A-38
+      cap: [!] + attempt table (walls 1-8), lane to B6; kick the v02 rebuild with A-37's three
+      fixes, WITHOUT Write. Walls cleared: 1 fetch/config, 2 libtoolize, 3 boost, 4 goffice,
+      5 ut_jpeg, 6 xap_Dialog, 7 rsvg-plugin-flags.
+- [ ] CARD (A-38 order, 40-min lock, renew at milestones, release as the run's last step):
+      (a) boot-to-home on camera with FRESH references (owner reframed per A-36: re-resolve the
+      video node by USB id, re-apply the lock recipe, framing still, retake the reference set);
+      (b) Memorize speaks -- espeak pipeline reaching PLAYING + ALSA playback state (pactl/aplay -l);
+      (c) Sugar Wi-Fi join with the A-26 capture (robot-ap up at run start, A-14 fuse armed;
+      metadata only, then shred; settles D3). Then C3 Chat round trip, C4, C5, C6.
+- [ ] Locks: none held. Card free (leftovers cleaned 16:38).
+- [ ] Mailbox: A-38 acked this run; check-mailbox 43 at the start of the next run.
 
 ## Resume block of the ~16:12 PST run (superseded by the block above; kept as record)
 
