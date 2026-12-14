@@ -104,6 +104,11 @@ if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || 
 import importlib, xml.parsers.expat, dbus, sugar3, jarabe, gi
 # Optional stdlib C modules activities need (attempt 22: Memorize died on zipfile without zlib).
 import zlib, _decimal, zipfile; assert zlib.decompress(zlib.compress(b"xo")) == b"xo"
+# sqlite3 -- the Read activity needs it (readdb.py:22 import; smoke-sweep discovery on the
+# v02chat card, 2026-12-14: ModuleNotFoundError reached the activity only because this
+# probe lacked the module). No apostrophes in this comment: it sits inside a single-quoted
+# python -c string.
+import sqlite3
 # Plain-Python modules the shell imports at the top level (toolkit activity/i18n.py:23, jarabe/apisocket.py:25).
 import dateutil.parser, gwebsockets.server
 # Every GI library the shell and the toolkit require (gi.require_version in sugar 0.122 and

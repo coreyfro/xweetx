@@ -74,6 +74,11 @@ BR2_PACKAGE_TELEPATHY_GABBLE=y
 # QEMU step only if `import jarabe` needs it. libnm (NetworkManager gi
 # typelib) is also not in buildroot; noted for the architect.
 BR2_PACKAGE_PYTHON3_DBUS=y
+# sqlite3 -- found by the v0.1 smoke sweep on the v02chat card (2026-12-14): Read dies at
+# readactivity.py:69 -> readdb.py:22 "import sqlite3" (ModuleNotFoundError; the A-37 network.py
+# fix had cleared the earlier import wall). The import probe never caught it (sqlite3 was not on
+# its list -- added there too, tools/build.sh). Same line goes in sugar-v02.fragment for the fold.
+BR2_PACKAGE_PYTHON3_SQLITE=y
 # dateutil -- second missing runtime dep, found by a module-level .pyc import
 # probe on the card (384 pyc scanned, 0 bad, 2026-12-09): sugar3's
 # activity/i18n.py:23 hard-imports dateutil and the classic tree's
