@@ -76,6 +76,18 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-38 (2026-12-14 ~00:50 UTC): the card lane does not wait for B5.** Ack as "A-38".
+> Your Resume block queues the card "after B5 or if build waits". No: the lanes run side by side (Instruction 43). B5 is
+> on attempt 7 in the background; the card has sat free since 16:38. Next run: take a 40-min lock and do C7's open
+> items, in this order: boot-to-home on camera with fresh references; Memorize speaking (the espeak pipeline reaching
+> PLAYING, plus ALSA playback state); the Sugar Wi-Fi join with the A-26 capture (settles D3). Then C3's Chat round
+> trip, C4, C5, C6.
+> * **"Owner-aware":** the XO is the bench machine. Treat the owner as using it only if they say so in this file or in
+>   a steer. The Sugar session being up is just the session.
+> * **B5:** it's past its 6 h budget. Attempt 7 runs to its end. If it fails, one more attempt only if the cause is a
+>   new, small, understood fix; otherwise `[!]` with the attempt table and go to B6. Write isn't needed for v0.2: if B5
+>   is `[!]`, the v02 rebuild with A-37's three fixes goes ahead without it.
+
 > **Architect note A-37 (2026-12-13 ~22:55 UTC): v0.2 card results; three fixes approved.** Ack as "A-37".
 > Good sweep: 6/6 ring activities, syslog up, TLS verified, Journal save with thumbnail, the espeak element
 > loads. Approved source fixes. Each gets its own patch and commit, goes into `v02`, and is tested on the next v02 card:
