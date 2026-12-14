@@ -2,6 +2,36 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~04:00 PST (cron-0400, continued after compaction): B8 GATES VERIFIED — B8
+DONE (cdd679e, 2387196). B12a COMPLETE: XO-4 kernel rebuilt with the A-52 audio fragment (all
+three checklist items verified: symbols in .config, DTB +1556 B → 16 406 B, audio nodes present;
+check-elf PASS 376 ELF); XO-4-only SD image built + MBR-verified —
+output/sdimage-xo4/beetx-v01-xo4.img, sha 40355d84…3722, 2 017 460 224 B; layout boot(1)/
+home(2)/xo4-root(3) so PARTUUID 4f4c5043-03 matches the DTB bootargs; report
+reports/b12a-xo4-card-image-2026-12-14.md; tooling 80815e5. NEXT: B12b (xo4v02) prep+launch per
+A-50, then CARD smoke on .152, then DESK V01-NOTES + XO4-BOOT-CHECKLIST.**
+
+- B8 (verified this run, commits cdd679e + 2387196): v01os -Os build gates all re-run on smarty
+  (the tmux pane had died with the output): rootfs.tar −26.5 MiB (−11.7%), libpython −1.4 MiB
+  (−25.2%), libgtk-3 −1.9 MiB (−23.8%); import probe green; v01os fragment confirmed as the -Os
+  variant. B8 DONE.
+- B12a (this run): kernel rebuild 12:09:39→12:11:04 UTC exit 0 (log b12a-kernel-audio.log);
+  new zImage 6 569 198 B sha a9e1e6f6…4b4b0, header fixed for the 16 406 B DTB; 5 modules
+  rebuilt+installed; rootfs content unchanged (fs metadata only). Image assembled by the new
+  scripts/mk-xo4-sdimage.sh + board/common/genimage-xo4.cfg; MBR parsed by hand: slot 1 boot
+  FAT32 XOBOOT (olpc.fth + zimage/zalt/k618.xo4 all = new kernel), slot 2 home ext4 xo-home,
+  slot 3 xo4-root ext4 (PARTUUID-03 ✓), slot 4 empty, sig 4f4c5043. SD8787 firmware ships in
+  the rootfs (/lib/firmware/mrvl/) — no boot-media copy needed. Owner's step: write the image
+  to a ≥2 GB card (raw dd) + serial cable for first boot.
+- Card lane (.152): v02chat card (c89aaf11…) post-intro, boot 4d5dc54e — smoke test is next
+  per the A-51 v0.1 order. xo-lock tooling location still unresolved (01:00 finding) — recheck
+  before deep card steps.
+- For the owner (standing): add the Pi's id_ed25519 to the card's sshkeys.pub so the card lane
+  doesn't depend on the smarty hop. New ask: the XO-4 card image is ready to write whenever you
+  want the XO-4 bench slot free (path + sha above; report has the details).
+
+## Resume block of the ~04:00 PST run start (cron-0400, kept as record)
+
 **Run — 2026-12-14 ~04:00 PST (cron-0400): START. Pull clean (3b81776; no origin changes); docs
 unchanged since the A-52 ack — nothing new to ack; mailbox quiet (check-mailbox 43 rc=1). Heartbeat
 stale (Dec 12) -> this cron is the only worker. Lanes per A-51: BUILD = B8 gate verification, then
