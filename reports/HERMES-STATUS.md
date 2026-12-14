@@ -2,6 +2,63 @@
 
 ## Resume here
 
+**Run update — 2026-12-14 ~01:55 PST (cron-0100, continued): CARD LANE INCIDENT — .152's SSH
+host key CHANGED ~01:50 PST and root key auth now DENIED. Same physical XO (MAC matches);
+hypothesis: card rewritten/re-imaged WITHOUT /boot/sshkeys.pub on its boot partition.
+Card lane blind until re-provisioned. FOR OWNER below. C7d: first-round probe results were
+invalid (my own wrong event masks); corrected discriminator written but NOT YET RUN.**
+
+- Sync: git pull clean (already up to date vs d99fa1a); no new commits touching
+  docs/HERMES-NEXT.md or docs/HERMES-START.md since my 01:09 acks — nothing new to acknowledge.
+- **C7d findings before the incident (read-only probes only; zero writes to the card):**
+  - uinput devices DO attach to X on this image even with no udev daemon running: created
+    probe devices (c7d-vis/c7d-click, REL_X/Y + BTN_LEFT), they appeared in `xinput list` as
+    slave pointers within ~3 s — Xorg polls /dev/input. The uinput fallback lane is viable.
+  - My first two rounds of "synthetic input not delivered" probes were INVALID: the probe
+    windows selected the wrong EventMask bits (I used 1<<12..1<<16 = ButtonMotion|KeymapState|
+    (unused)|Exposure|VisibilityChange) instead of ButtonPress(1<<2)/ButtonRelease(1<<3)/
+    EnterWindow(1<<4)/PointerMotion(1<<6) — verified against /usr/include/X11/X.h. The only
+    mask-gated events that arrived (Expose/VisibilityNotify) were exactly the bits selected by
+    accident, and pointer position/state DID change (XQueryPointer child-window + mask 0x100
+    during press). So there is NO evidence of an X delivery bug — earlier conclusions withdrawn.
+  - The corrected discriminator (XTEST motion-into-window → expect Enter/Motion; XTEST
+    button1 → expect Press/Release; XTEST key → expect KeyPress; uinput BTN_LEFT with correct
+    masks; all masks verified) is written and ready but COULD NOT BE RUN (see incident).
+- **INCIDENT — .152 host key change + auth denial (~01:50 PST):**
+  - SSH root@192.168.3.152 now offers a DIFFERENT ED25519 host key.
+    Old (real known_hosts line 53, left untouched): SHA256:bpINUXWx6W0dPRmqFRLsLA+Aw5BqJ79D1Qahn6oz6PY
+    New: SHA256:QgxG54H8Dhko5ZD2GGvLAmaazbxBotb4TLmECF8GcYg
+  - Same machine, not an IP takeover: ARP lladdr 10:9a:dd:42:c6:4d = the XO's recorded MAC
+    (Dec 12 status entry, hostname xo.localdomain); ping ~0.4 ms; banner dropbear_2026.91.
+  - One identification attempt made through a THROWAWAY known_hosts (/tmp/c7d_kh_v2); the real
+    ~/.ssh/known_hosts was NOT modified and the stale entry intentionally left in place
+    (fail-closed) pending owner confirmation. Result: **Permission denied (publickey,password)**
+    — root's authorized_keys is gone or empty on the booted system.
+  - Mechanism fit: the image's S49sshkeys installs root keys ONLY from /boot/sshkeys.pub on the
+    card's boot partition ("No file: no keys, and no remote access"); a fresh rootfs also means
+    dropbear regenerates host keys at first boot. New host key + missing authorized_keys both
+    follow from a freshly-written card lacking sshkeys.pub.
+  - Timeline: A-47 (00:55 PST) says v02chat "is the card to write whenever you like"; owner
+    edited STATUS 00:46 PST; key changed ~01:50 PST. Between my last good SSH (~01:45) and the
+    failure I ran only read-only X/uinput probes — nothing that reboots or writes. Most likely
+    the owner wrote/re-imaged the card (possibly v02chat) and booted it without the sshkeys.pub
+    provisioning step. UNCONFIRMED — asking.
+- **FOR OWNER (please confirm/act in your next edit):**
+  1. Did you write or re-image the .152 card ~01:50 PST (v02chat or other)?
+  2. If yes: copy the Pi's public key /home/skorpin/.ssh/id_ed25519.pub (comment
+     1592183+coreyfro@users.noreply.github.com; `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOHAyr5V2aJvlsaKH3c1ZZyacTjxJJbef9W43etT+Ro+`)
+     onto the new card's BOOT partition as `sshkeys.pub` (8.3 name), then power-cycle. That is
+     the image's designed provisioning switch (S49sshkeys). Fallback if easier: the Pi still has
+     the bench serial cable (/dev/ttyUSB0 present) — console access can re-provision or identify
+     the image without the boot partition.
+  3. Once you confirm the rewrite, known_hosts line 53 should be updated to the new fingerprint
+     above (say the word and I'll do it; I did not touch it unilaterally).
+- Impact: all SSH-based card work paused — corrected C7d discriminator, C7(c) activation
+  evidence (A-43), any further probes. Unaffected: B7 (smarty build lane), C8 (.118 stock XO),
+  robot-ap state.
+- Next card action once access returns: run the corrected C7d discriminator first (masks
+  verified against X.h; script reproducible from this entry's description), then C7(c).
+
 **Run — 2026-12-14 ~01:00 PST (cron-0100): A-44/A-45/A-46/A-47 ACKED — C7d (XTEST harness) is the
 top card item; B7 (XO-4) LAUNCHED on smarty 01:06 PST; C8 open on .118 (OLPC OS 8.2 confirmed);
 robot-ap autoconnect already `no` (A-44's ask verified, nothing changed).**
