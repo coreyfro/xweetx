@@ -92,7 +92,8 @@ ABIWORD_DEPENDENCIES = \
 ABIWORD_AUTORECONF = YES
 ABIWORD_CONF_OPTS = \
 	--enable-introspection=yes \
-	--enable-plugins=\"opendocument rsvg loadbindings\" \
+	--disable-default-plugins \
+	--enable-plugins="opendocument rsvg loadbindings" \
 	--with-boost=$(STAGING_DIR)/usr \
 	--disable-static \
 	--disable-dependency-tracking
