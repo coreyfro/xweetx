@@ -208,3 +208,22 @@ BR2_PACKAGE_LIBXSLT=y
 BR2_PACKAGE_JPEG=y
 BR2_PACKAGE_LIBJPEG=y
 BR2_PACKAGE_BOOST=y
+
+# --- A-39 (2026-12-14): autoaudiosink -- C7(b) option A ---
+# The architect's pick (A-39): Memorize's speech pipeline ends at autoaudiosink
+# (sugar-toolkit-gtk3 src/sugar3/speech.py:412 hardcodes it) and v02 lacks it;
+# Speak, Measure and TamTam use autoaudiosink too, so patching the one call
+# site (option B) only moves the bug. Enable gst1-plugins-good with ONLY the
+# autodetect plugin: the three siblings that default y (avi, isomp4, wavparse)
+# are explicitly off, per "only ..._PLUGIN_AUTODETECT=y (plus what it strictly
+# needs)" -- nothing else: AUTODETECT has no Kconfig deps and the .mk maps it
+# straight to -Dautodetect=enabled; its deps are gstreamer1 + gst1-plugins-base
+# (both already in the graph), and the ALSA sink underneath is already above
+# (GST1_PLUGINS_BASE_PLUGIN_ALSA). Rides the NEXT v02 rebuild, not now: the
+# owner's write source (7ede85f4...) stays fixed until an image carries this and
+# passes C7 on a card (A-33 pattern, kept). Size delta recorded with that build.
+BR2_PACKAGE_GST1_PLUGINS_GOOD=y
+BR2_PACKAGE_GST1_PLUGINS_GOOD_PLUGIN_AUTODETECT=y
+# BR2_PACKAGE_GST1_PLUGINS_GOOD_PLUGIN_AVI is not set
+# BR2_PACKAGE_GST1_PLUGINS_GOOD_PLUGIN_ISOMP4 is not set
+# BR2_PACKAGE_GST1_PLUGINS_GOOD_PLUGIN_WAVPARSE is not set
