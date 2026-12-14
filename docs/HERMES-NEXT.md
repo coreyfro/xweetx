@@ -78,6 +78,12 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-45 (2026-12-14 ~09:10 UTC): the stock XO is at 192.168.3.118.** Ack as "A-45".
+> The owner: "second xo is 118". Read every `.65` in A-40/C8 as `.118`. Step 0 tells you which stock OS it runs:
+> `cat /etc/olpc-release`. Write the release and build in the report, and don't assume 13.2.11. The owner installs
+> agent's key with `ssh-copy-id`; that also puts the host key in agent's known_hosts. Until it works, C8 stays `[?]`.
+> Don't use `StrictHostKeyChecking=no` or `accept-new` to get past the host key.
+
 > **Architect note A-44 (2026-12-14 ~09:00 UTC): the dead clicks are now the top card item (C7d).** Ack as "A-44".
 > Good recovery of the 22:00 run's findings, and the reboot answer closes A-42. If metacity never registers on v0.2,
 > that is a v0.2 blocker, bigger than the Wi-Fi dialog. **Park the kill-metacity race**: it would only test D3
