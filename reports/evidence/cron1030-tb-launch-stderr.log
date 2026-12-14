@@ -1,0 +1,33 @@
+
+** (sugar-activity3:5226): WARNING **: 18:40:33.028: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+/usr/share/sugar/activities/TurtleBlocks.activity/plugins/rfid/rfid.py:38: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  REGEXP_SERUSB = '\/org\/freedesktop\/Hal\/devices\/usb_device['\
+
+** (sugar-activity3:5226): CRITICAL **: 18:48:42.633: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:5226): CRITICAL **: 18:49:29.792: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArtActivity.py:1581: Warning: g_object_get_data: assertion 'G_IS_OBJECT (object)' failed
+  text = clipboard.wait_for_text()
+
+(sugar-activity3:5226): Gdk-CRITICAL **: 18:55:52.904: gdk_display_get_default_screen: assertion 'GDK_IS_DISPLAY (display)' failed
+
+(sugar-activity3:5226): Gtk-CRITICAL **: 18:55:52.904: gtk_invisible_new_for_screen: assertion 'GDK_IS_SCREEN (screen)' failed
+/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArtActivity.py:1581: Warning: invalid (NULL) pointer instance
+  text = clipboard.wait_for_text()
+/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArtActivity.py:1581: Warning: g_signal_connect_data: assertion 'G_TYPE_CHECK_INSTANCE (instance)' failed
+  text = clipboard.wait_for_text()
+
+(sugar-activity3:5226): Gtk-CRITICAL **: 18:55:52.914: gtk_widget_add_events: assertion 'GTK_IS_WIDGET (widget)' failed
+/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArtActivity.py:1581: Warning: g_object_set_data: assertion 'G_IS_OBJECT (object)' failed
+  text = clipboard.wait_for_text()
+/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArtActivity.py:1581: Warning: g_object_set_qdata: assertion 'G_IS_OBJECT (object)' failed
+  text = clipboard.wait_for_text()
+
+(sugar-activity3:5226): Gdk-CRITICAL **: 18:55:52.915: gdk_display_get_default_screen: assertion 'GDK_IS_DISPLAY (display)' failed
+
+(sugar-activity3:5226): Gtk-CRITICAL **: 18:55:52.916: gtk_invisible_new_for_screen: assertion 'GDK_IS_SCREEN (screen)' failed
+
+(sugar-activity3:5226): Gtk-CRITICAL **: 18:55:52.916: gtk_widget_add_events: assertion 'GTK_IS_WIDGET (widget)' failed
+
+(sugar-activity3:5226): Gtk-CRITICAL **: 18:55:52.917: gtk_selection_convert: assertion 'GTK_IS_WIDGET (widget)' failed
