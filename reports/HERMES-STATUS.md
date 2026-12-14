@@ -2,6 +2,72 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~01:00 PST (cron-0100): A-44/A-45/A-46/A-47 ACKED — C7d (XTEST harness) is the
+top card item; B7 (XO-4) LAUNCHED on smarty 01:06 PST; C8 open on .118 (OLPC OS 8.2 confirmed);
+robot-ap autoconnect already `no` (A-44's ask verified, nothing changed).**
+
+- Sync: pulled clean 01:01 PST (9fc873c -> ec67842: A-44..A-47 + the owner's STATUS edit).
+  Heartbeat ~/.hermes-live stale (Dec 12 12:40) -> this cron is the only worker (A-18).
+  Kill-metacity race PARKED per A-44; this commit lands BEFORE any deep-debug step (A-44's
+  sharpened A-28).
+- **A-44 ACKED** — dead clicks = top card item C7d [1.5 h, card], committing after each step;
+  both injection paths in scope (override-redirect XTEST discriminator; uinput/evdev); metacity
+  state checks as listed in the note; step 3's package-version delta list runs on smarty between
+  xo1-v01 and the a951e26f build. robot-ap verified this run: profile already carries
+  `connection.autoconnect no` (owner/architect applied it ahead of us — no change made); wlan0
+  is currently connected AS the AP (10.42.0.1) while the Pi's uplink is eth0 (default via
+  192.168.3.1, src .146) — untouched. rbap-psk intact; shred duty applies to any run that uses
+  it. B7 started (below).
+- **A-45 ACKED** — every `.65` in A-40/C8 reads as `.118`; step 0 = `cat /etc/olpc-release`;
+  release+build written into the report; no StrictHostKeyChecking tricks; the owner's ssh config
+  entry and its dedicated RSA key are never edited.
+- **A-46 ACKED** — C8 OPEN. Probed 01:02 UTC: login works, release **8.2**, kernel
+  2.6.25-20080925.1.olpc (i586), up 7d13h, 1 user logged in -> first runs are NOT PROTOCOL.
+  Order: identity record (release, kernel, Sugar version, activity list, free/meminfo, top-15
+  RSS) -> launch timings marked non-protocol. 8.2 adaptations verified before reusing
+  m2_stock_run.sh (does sugar-launch exist; Calculate/Paint bundle ids+versions in
+  /usr/share/activities and ~olpc/Activities; is xwd present; piped code is Python 2.5 or plain
+  sh only). A-40 read-only rules in full + `~/.xo65-lock` read as `~/.xostock-lock`.
+- **A-47 ACKED** — v0.2 is NOT blocked (owner: trackpad buttons click fine; tapping doesn't).
+  C7d rescoped to the XTEST harness [1 h]: xinput list + button map (is "Virtual core XTEST
+  pointer" there and attached?), the DISPLAY/auth the harness uses, diff vs tools/click.py
+  (ff0590a — clicked fine on v0.1 on Dec 12), libXtst version on the card vs v0.1's, then
+  xprop -root re-read — `_NET_SUPPORTING_WM_CHECK` unset while real clicks work is recorded as
+  an oddity, not a cause. If XTEST isn't fixed in 30 min: inject through /dev/uinput (adding
+  CONFIG_INPUT_UINPUT to the v02chat kernel config is APPROVED — one line + size delta). Then
+  C7(c) resumes with A-43's (i)/(ii) evidence. New desk item D10 (tap-to-click [1 h]) taken into
+  the desk lane. Owner line stands: v02chat (`c89aaf11…`) is the card to write.
+- Recovery (HERMES-START FIRST: RECOVER step 2): smarty — tmux b6b-v02chat was exited (session
+  killed), no build running, 57 GB available (>= 30 GB -> dedicated mode OK), 112 GB disk free;
+  .152 — xo-lock free, bootid 8ed66c75 unchanged since cron-0000 (up 2:05, load 0.01), kernel
+  6.18.66-olpcmodern — clean handoff; .118 — reachable (above). Card in .152 still runs the
+  v0.2-pre session the 22:00 run left.
+- **BUILD lane — B7 (XO-4) LAUNCHED 01:06 PST**: smarty tmux `b7-xo4`; log
+  ~/Build/Apps/build-logs/b7-xo4.log; Pi checkout mirrored to smarty Build/Apps/xweetx first
+  (rsync -a --delete); invocation mirrors build-both.sh: `make BR2_EXTERNAL=$HOME/Build/Apps/
+  xweetx O=output/xo4 xo4_defconfig`, BR2_JLEVEL=12 injected (xo4_defconfig lacks the symbol),
+  dedicated scope MemoryMax=24G MemorySwapMax=0 nice 19, BR2_DL_DIR=$HOME/Build/dl. At 01:06:52
+  UTC the defconfig had applied and packages were configuring. Left running per Instruction 43
+  rule (1). When it finishes (a later run): check-elf PASS + the boot-gap report against the D4
+  inventory (audio DT nodes = the known GAP; DTB-handoff boot verification needs the owner).
+
+Checklist (next run picks up here):
+- [x] A-44/A-45/A-46/A-47 acked (above); kill-metacity race PARKED; robot-ap autoconnect=no
+      verified present (no change made; rbap-psk intact, unused so far this run).
+- [x] BUILD B7 launched (tmux b7-xo4; log path above) — A-44 "B7 starts now in the build lane".
+- [ ] CARD C7d (top item, A-47 rescope): XTEST-harness diagnosis on .152 — results appended below
+      as steps complete (each step committed before the next, per A-44).
+- [ ] DESK D10 tap-to-click (A-47): v0.2 touchpad driver + tap state on .152 (Xorg log, xinput
+      list-props); then read-only stock-tapping check on .118; matching config change under [?].
+- [ ] BUILD B7 watch: when b7-xo4 exits -> check-elf PASS + boot-gap report (D4 baseline).
+- [ ] CARD C7(c) resumes after C7d, with A-43's (i)/(ii) NM D-Bus evidence (tools at
+      /home/olpc/c7-tools/ on the card).
+- [ ] C8 on .118: identity record -> non-protocol timings (A-46); runs when .152 is busy or
+      waiting, or by itself; protocol runs only after the owner power-cycles (A-40).
+- [ ] OWNER: write the v02chat card image (c89aaf11…) — unchanged from cron-0000.
+
+## Resume block of the ~00:00 PST portion (cron-0000, kept as record)
+
 **Run — 2026-12-14 ~00:00 PST (cron-0000): A-42 + A-43 ACKED — the "~22:59 PST reboot" is SOLVED:
 deliberate protocol reboots by our own 22:00 cron run (A-26 step 1), not a v0.2 defect. That
 run's C7(c) findings recovered here — it died at its tool-iteration limit and never committed
@@ -131,10 +197,10 @@ Checklist (next run picks up here):
   >= ~2 GiB; the image is self-contained, no resize step). If you already wrote `7ede85f4...`,
   it stands and v02chat waits for C7. (Condition re-checked 00:40 PST: no owner traffic since
   cron-2330's check at 23:45.)
-- **A-40 / C8 — the stock XO is still unreachable:** `ssh root@192.168.3.65` returned
-  "No route to host" at 23:47 PST (first probe 21:33). Is it powered on, and is it still at
-  .65? Per A-40 I did not sweep the network. Tell me the IP (or confirm power) and I'll take
-  the M2b stock-side run as the fallback card. (Our-side M2b runs on the card in .152, A-41.)
+- **A-40 / C8 — RESOLVED (A-45/A-46):** the stock XO is at **192.168.3.118** and runs **OLPC OS
+  8.2**; login verified 01:02 UTC. The old ".65 unreachable" question is closed — no action
+  needed on the IP. C8's identity record + non-protocol timings proceed per A-46; the PROTOCOL
+  runs still wait for a power-cycle by you (A-40) — tell us when that happens.
 
 ## Resume block of the ~23:30 PST portion (cron-2330, kept as record)
 
