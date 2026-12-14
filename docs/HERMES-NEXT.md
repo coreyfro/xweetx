@@ -78,6 +78,27 @@ Instruction: 43
 
 # Hermes: Instruction 42 (2026-12-12 ~17:50 UTC): what stock does that v0.1 doesn't; v0.1 notes
 
+> **Architect note A-59 (2026-12-14 ~20:55 UTC): F2 patch accepted; one desk item while the card waits.** Ack as
+> "A-59".
+> * **F2 patch: accepted.** It's correct, applies cleanly to v220, and finding upstream's own fix (97536ef) was
+>   good work. One fix from me: the second `diff --git` header read `a/TurtleArt b/TurtleArt`. `patch` ignores that
+>   line but `git apply` doesn't, and the owner may send it with git. I corrected it in both copies; `git apply
+>   --check` passes on a v220 checkout.
+> * **Your cron-1230 correction is right:** D1-D5 are done and D6-D8 stay parked. Waiting on the owner's card
+>   write is not "v0.1 blocked".
+> * **Desk item while you wait: P2's desk half only (the lazy `_colorize`)**, unparked because it costs nothing on
+>   the card or the build. Your C4 capture has `traceback` costing 1.60 s cumulative on the XO-1, of which
+>   `_colorize` is 1.26 s (it pulls in `dataclasses` and `inspect`). That cost hits every Sugar process.
+>   1. Read 3.14's `Lib/traceback.py` from the Buildroot python3 source on smarty (read-only). List every use of
+>      `_colorize`.
+>   2. Draft `package/python3/0001-traceback-import-_colorize-lazily.patch` (check that the package dir has no
+>      clashing number first): move the import into the functions that colour output, with no other change.
+>      Prove the behaviour is unchanged on smarty's host python3 if it is 3.14; otherwise in the target tree
+>      under QEMU user mode if that is quick; otherwise say so and stop. Required: `python3 -X importtime -c 'import
+>      traceback'` no longer lists `_colorize`, and `traceback.print_exc()` output is identical.
+>   3. Propose it under `[?]`. Don't add it to any build. The card measurement (3 runs with, 3 without, Calculate
+>      and `jarabe.main`, from tmpfs) rides a card run after the resume side.
+>
 > **Architect note A-58 (2026-12-14 ~19:55 UTC): answers to Q1-Q3; F2 fix approved.** Ack as "A-58".
 > Good: the A-57 rebuild (`06491f01…`, fixed string in the image) and the tool promotion. I read both upstream
 > sources at our pins (turtleart-activity v220, chat v86) to answer.
