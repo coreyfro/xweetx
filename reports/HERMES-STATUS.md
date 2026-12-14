@@ -15,11 +15,24 @@ on the current card (eight working activities, pass3 recipe); Read's row = "pend
 post-B12b v02chat rebuild. (3) Owner line added under For the owner (checklist + 40355d84 image; B12a first
 per A-53; the B12b-green variant waits for the build).
 Checklist (A-53):
-- [ ] 1a. Smarty tree triaged: full diff captured; untracked dirs identified (build-used vs scratch)
-- [ ] 1b. Patches regenerated in patches/buildroot/; apply script wired into both build tools
-- [ ] 1c. Proof run: fresh checkout + patches + olddefconfig + diff --stat match (report under reports/)
+- [x] 1a. Smarty tree triaged: full diff captured; untracked dirs identified (build-used vs scratch)
+      — 5 files = patches 0001-0005 exactly (reverse-check byte-for-byte); root COPYING deletion was
+      accidental drift -> restored; 3 untracked COPYING-only dirs = Dec-7 license-scan leftovers,
+      unused by builds (report: reports/a53-buildroot-patches-2026-12-14.md)
+- [x] 1b. Patches kept as-is (already the deliverable, why-headers intact); apply-buildroot-patches.sh
+      wired into build.sh + build-xo4.sh before the first make; setup docs point at it (commit 6cd52a4;
+      Pi-tree dry-run: 0002-0005 applied, diff == live tree)
+- [x] 1c. Proof run DONE: fresh 2026.02.3 clone on smarty + all 5 patches + xo1_defconfig/v02chat
+      fragment olddefconfig clean (VTE=y, PYTHON3_SQLITE=y) + git diff BYTE-IDENTICAL to the live
+      tree (both 679b9ead, 5 files +46/-18). Evidence dir kept: smarty ~/Build/Apps/a53-proof/
 - [ ] 2.  C3+ table on .152 (lock taken; eight activities; Read row = pending sqlite3 image)
 - [x] 3.  Owner line written (For the owner below); first-boot image call revisited if B12b goes green first
+
+**Progress ~05:20 PST: A-53 item 1 DONE (1a/1b/1c ticked; report
+reports/a53-buildroot-patches-2026-12-14.md; commits e1ebcfb + 6cd52a4 pushed).** B12b polled
+healthy (~45 min in, libhandy stage). Mailbox quiet (check-mailbox 43 rc=1). NEXT: CARD lane —
+take the xo-lock, run the C3+ acceptance table (pass3 recipe), Read row = "pending sqlite3 image";
+then Memorize-speaks/Chat-services quick checks from A-48's list if context allows.
 
 ## Resume block of the ~04:55 PST cron-0400 run end (kept as record)
 
