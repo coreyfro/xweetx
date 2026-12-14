@@ -35,6 +35,12 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Chat stack builds (2026-12-14 ~05:50 UTC):** telepathy-gabble 0.16.7 (the Jabber/XMPP side of collaboration) is
+  in the `v02chat` build, all build checks green, +1.5 MiB. Three snags, each fixed once: voice calls turned off (Chat
+  is text), one build step run under smarty's emulator, and a check that now reads the file instead of trusting it
+  exists. Next: the same build plus the Memorize audio fix as its own card image. If it's ready before you write
+  `7ede85f4…`, write that one instead (same nine activities, plus Chat and audio). The stock XO wasn't reachable at
+  .65; it needs your key install (and perhaps its address) when you're home.
 - **v0.2 nine-activity build green (2026-12-14 ~02:30 UTC):** Write, Terminal and Read plus the Read/Terminal/Journal
   fixes; image `7ede85f4…` (SHA256SUMS beside it), rootfs +99 MiB against v0.1, still fits 2 GB. The next card to
   write. On the current v0.2 card: **boot to home view 75.2 s** (v0.1: 77.5 s). Memorize is silent: the image lacks
