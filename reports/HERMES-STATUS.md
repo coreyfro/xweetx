@@ -2,6 +2,47 @@
 
 ## Resume here
 
+**Run — 2026-12-13 ~19:30 PST (cron-1900): pulled 77fa596 (up to date); HERMES-NEXT/START
+unchanged since A-38 (1e11c6a, acked by the 16:55 run); check-mailbox 43 exit 1 — nothing new
+to ack. Heartbeat stale → card taken (A-23): cleaned cron-1700 leftovers (dbus-monitor killed;
+sa.log metadata-only then shredded per A-26: 4 lines, 0 GetSecrets — the Wi-Fi probe stalled at
+the UI level, palette click never fired, D3 stays open; sa-cap.sh/rbap-psk/click.py shredded;
+the click.py copy sha256-matches tools/click.py from ff0590a; psk residue count 0). C7(b)
+TESTED — FAIL: the image has no autoaudiosink (sugar3/speech.py:412 hardcodes it; the espeak
+element loads, enabled=True; alsasink IS present, the autodetect plugin is not; v02 has no
+gst1-plugins-good). Fix options A (enable the plugin) / B (patch speech.py to alsasink — the
+only consumer tree-wide) reported under [?]: reports/c7b-memorize-speaks-2026-12-13.md. Lock
+taken 19:14 ttl 40, released 19:27 (A-31). robot-ap deactivated, wlan0 disconnected (A-14), no
+revert timers pending. Build lane still idle — B6 is next.**
+
+Checklist (next run picks up here):
+- [ ] CARD C7(a) NUMBER (desk-side; film+refs exist, no lock needed): run tools/cam_timeline.py
+      on ~/Build/Apps/artifacts/cam/v02-bootcycle-20261214T011054Z.avi (240 s @ 5 fps, started
+      17:10:54 PST) vs refs/20261214-home-arrival-t82s.png; align the reboot trigger from the
+      card's syslog (/var/lib/xo-log/messages carries this boot — dropbear/shutdown timestamps);
+      cron-1700 already relabeled the phase refs (refs/20261214-*: session-running-t2s,
+      dark-handoff-t8s, dark-boot-t60s, home-arrival-t82s, home-settled-t100s). Report the
+      boot-to-home number + stage timeline.
+- [ ] CARD C7(c) RETRY: Sugar Wi-Fi join with the A-26 capture. Dead-probe evidence: 0
+      GetSecrets captured → use a deliberate xtest sequence (press/release ~100 ms apart,
+      mesh-resync aware, A-26). robot-ap up at run start only (A-14); metadata-only readout,
+      then shred; settles D3.
+- [ ] CARD C7(b): CLOSED FAIL with [?] fix options (report above). No card work pending unless
+      the architect picks A or B (image/source change → lands with the next v02 rebuild).
+- [ ] BUILD B6 (Chat collaboration stack): scope matrix in the superseded 18:05 block below
+      (gabble 0.16.7, sha256 78bda66e…; wocky = gitlab.freedesktop.org archive, branch
+      gabble-0.16, AUTORECONF pattern; wocky deps all =y in v02). Gabble tarballs 0.9.18-0.18.4
+      + configure.ac analysis were staged in ~/.hermes/cache/scratch (24 h prune — the scope
+      lives on here + in commit 77fa596's message). Write package/telepathy-{wocky,gabble},
+      sugar-v02chat.fragment, build.sh chat-stack probe; mirror bundle; kick the tmux build.
+      Do NOT fold into v02 or regenerate the SD image until C7 passes on a card (A-33 pattern).
+- [ ] OWNER: write the new v0.2 card from `7ede85f4…` (nine activities + A-37's three fixes)
+      when convenient. Note: it carries the same Memorize-audio gap (report above); does not
+      block the write.
+- [ ] Mailbox: nothing new this run; check-mailbox 43 at the next run's start.
+
+## Resume block of the ~18:05 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 ~18:05 PST (cron-1800): pulled 3bd9531 — STATUS.md only; HERMES-NEXT/START
 unchanged since A-38 (1e11c6a, acked by the 16:55 run): nothing new to ack; check-mailbox 43 exit 1.
 BUILD LANE MILESTONE RECORDED: the v02 A-37+Write rebuild (kicked off behind the d3d12fd fold per
