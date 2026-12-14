@@ -35,6 +35,12 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.2 finding: clicks do nothing on the v0.2 card (2026-12-14, found ~22:00 PST, recovered ~00:40 PST).** Sugar's
+  window manager (metacity) never finishes starting, so the mouse does nothing (keyboard and pointer movement work).
+  That's why the Wi-Fi dialog couldn't be tested. Clicks worked on v0.1. It's now the top item (A-44); first check
+  is a click by hand on the XO. Both evening reboots of the XO were Hermes's own test reboots, not a fault. The
+  Chat + audio card image is built: `beetx-v02chat-xo1.img`, sha256 `c89aaf11…` (on smarty,
+  `output/sdimage-v02chat/`); hold off writing it until the click problem is understood, since it probably has it too.
 - **Chat stack builds (2026-12-14 ~05:50 UTC):** telepathy-gabble 0.16.7 (the Jabber/XMPP side of collaboration) is
   in the `v02chat` build, all build checks green, +1.5 MiB. Three snags, each fixed once: voice calls turned off (Chat
   is text), one build step run under smarty's emulator, and a check that now reads the file instead of trusting it
