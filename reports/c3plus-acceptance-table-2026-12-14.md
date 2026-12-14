@@ -1,4 +1,13 @@
-# C3+ v0.1 acceptance table — the c89aaf11 card (IN PROGRESS)
+# C3+ v0.1 acceptance table — the c89aaf11 card (save side DONE for 4 activities; resume side awaits the NEW card)
+
+**Update 2026-12-14 ~07:55 PST (cron-0730):** Write, Paint and Maze save-side rows COMPLETE
+(evidence below + `reports/evidence/cron0730-*`); Terminal `[!]` inconclusive after two attempts.
+**The new v02chat card image is READY:** `beetx-v02chat-xo1.img` sha256
+`43701aae311d0b7a2f321a91248ff133f1da57004e18dc06b080cef84d523087`, at smarty
+`~/Build/Apps/buildroot/output/sdimage-v02chat/` (build GREEN 07:49:54 PST; P1 fix verified
+end-to-end in the image: build source listview.py:853 carries `gtk-double-click-time`, compiled
+listview.pyc contains the fixed string ×1 and `get_double_click_time` ×0). Once the owner writes
+it: Read row, every resume column, and the A-55 double-click end-to-end test unlock.
 
 **Instruction 43 item C3+ (A-50) + A-53 item 2.** One pass/fail table: nine activities each
 **launch, save to the Journal and resume**, on card `beetx-v02chat-xo1.img`
@@ -47,14 +56,14 @@ card image/boot) but they say where the bodies are buried:
 | Activity | Launch (this card) | Change made | Stop | Save (datastore evidence) | Reopen from Journal | Survived | Verdict |
 |---|---|---|---|---|---|---|---|
 | Calculate | ✓ **full 12-14 13:49 UTC** (pid 2664, AID a3e3cca2, window 0xc00002; search-field Return did NOT launch — see F2; icon-click/sugar-launch path, trigger ambiguous behind a harness timeout) | ✓ "-6*7=-42" + "8*8=64" in history panel (camera-verified; the minus came from the focus click at 600,450 landing on the − key — noted, not a defect) | ✓ CTRL-q 13:54:23 UTC (PROC-GONE, window gone; shell.log set_active NoReply 13:54:25 = P3 race; NO new "Normal successful completion" line this time — smoke-sweep run had one; minor evidence gap, noted) | ✓ df/dfe47727-36ee-44d2-b872-391e284f3050 updated 13:54:23 (dir mtime + checksum regenerated): title="Calculate Activity", timestamp=1797256462, launch-times=1797256165, spent-times=289, mtime=2026-12-14T13:54:22.915, preview PNG; data blob 85 B | ✗ **BLOCKED — P1 root-caused** (double-click on the "Calculate Activity — 5 minutes ago" row → traceback, §P1-RC below) | unverified via true resume; sugar-launch fallback = fresh instance, empty history (no state handoff — expected for a non-Journal launch) | **save side COMPLETE; resume BLOCKED on P1 (all activities)** |
-| Paint | ✓ smoke 12-14 | | | | | | |
-| Write | ✓ smoke 12-14 | | | | | | |
-| Maze | ✓ smoke 12-14 | | | | | | |
+| Paint | ✓ smoke 12-14; ✓ **full 12-14 15:41 UTC** (pid 3891, AID 28bb24e2, window 0xc00003 focus) | ✓ two diagonal drags (400,300)→(800,600) + (800,300)→(400,600) via xo-xtest drag, 15:42 | ✓ CTRL-q 15:42 (PROC 0, window gone) | ✓ **NEW entry** dd/dd7d7acd: image/png, filesize 14846, mtime 15:42:15 = stop, spent-times 45, checksum ee91f54b…, preview regenerated 3060 B. **Pixel proof:** data blob 1200×831 with **2784 dark px** (black strokes on white) vs the blank smoke-sweep entry f07fcf5d at **0 dark px** (both blobs archived: reports/evidence/cron0730-paint-*.png) | pending NEW card | pending NEW card | **save side COMPLETE (pixel-verified)** |
+| Write | ✓ smoke 12-14; ✓ **full 12-14 15:34 UTC** (pid 3737, AID 8a1e1d80, window 0xc00003 focus; xwaitwin TIMEOUT ×2 despite window up — see P8, ps+FOCUS used as launch evidence) | ✓ focus click (600,450) + typed `cron0730writecheck` via XTEST, 15:38 | ✓ CTRL-q 15:39:32 (PROC 0, window gone; shell.log set_active NoReply 15:39:40 = P3 race) | ✓ **NEW entry** dd/ddda5a06: application/rtf, filesize 2453, mtime 15:39:36 = stop, spent-times 270, title "Write Activity". **Marker `cron0730writecheck` found in BOTH `data` and `metadata/fulltext`** (blob archived: reports/evidence/cron0730-write-ddda5a06-data.rtf) — the change demonstrably persisted | pending NEW card | pending NEW card | **save side COMPLETE** |
+| Maze | ✓ smoke 12-14; ✓ **full 12-14 15:44 UTC** (pid 3956, AID a83f5928, window 0xc00003 focus) | ✓ focus click + 6 arrows (Up Right Down Left Up Right) — **the maze was SOLVED**: preview shows the blue-dot trail ending with the token at the goal (bottom-right), and state JSON carries `finish_time: 1797263077` (non-null; the no-input smoke run has `null`). Previews archived: reports/evidence/cron0730-maze-{solved,unplayed}-preview.png | ✓ CTRL-q 15:44:45 (PROC 0) | ✓ **NEW entry** 87/875316df: metadata written at 15:44:47 (2 s after stop), spent-times 21, state 92 B (`{"seed":…, "width":11, "height":9, "finish_time":…}`), preview 2940 B. No `data` file — Maze persists via metadata/state (same shape as the old card's entry) | pending NEW card | pending NEW card | **save side COMPLETE (maze solved by injected keys)** |
 | TurtleBlocks | ✓ smoke 12-14 | | | | | | |
 | Memorize | ✓ smoke 12-14 | | | | | | |
 | Chat | ✓ smoke 12-14 | | | | | | |
-| Terminal | ✓ smoke 12-14 (log only) | | | | | | |
-| Read | FAIL (sqlite3) | — | — | — | — | — | **pending sqlite3 image** |
+| Terminal | ✓ smoke 12-14 (log only); ✓ launched twice this run (15:47 pid 4084; 15:51 attempt 2 — proc not seen at +18 s, launch flaky) | typed `echo cron0730term-ok` / `term2-ok` + Return after focus click — **no evidence the keys reached the shell** | ✓ CTRL-q both times (PROC 0) | `[!]` **inconclusive, 2 attempts (rule 7)**: both runs created a Journal entry (ba5ac981, 13911dfd) but EMPTY — filesize 0, spent-times 0, no data file, stamped at launch+13 s, nothing written at stop; marker absent. Contrast: smoke-sweep entry 55506cc9 holds 385 B of tab-state JSON **with scrollback** — Terminal does persist when content exists. Either the injected typing missed the widget or save-on-exit skipped an empty session; not separable without on-screen evidence (no camera tools on card). NOT N/A as previously guessed — Journal semantics exist; retry on the NEW card with on-screen verification | pending NEW card (retry) | pending NEW card | **`[!]` inconclusive ×2** |
+| Read | FAIL (sqlite3) on THIS card | — | — | — | — | — | **unblocked by image 43701aae (SQLITE=y built in); needs the owner to write the NEW card, then run the row** |
 
 ## Recipes (proven on this card family — reuse, don't reinvent)
 
@@ -103,6 +112,9 @@ card image/boot) but they say where the bodies are buried:
 * **P6 — identity + lock:** rule 8 identity check before writing commands on .152 (`uname -m` =
   i586 here — the card, not the stock OS); the lock is held by this task; release it as the last
   step of the run that uses it.
+* **P8 — xwaitwin.py TIMEOUTs on this card even when the activity window is up** (cron-0730, Write run: two 45 s waits, process confirmed alive, winlist FOCUS showed the activity window 0xc00003). Launch evidence fallback that works: `ps aux | grep <activity>` + `winlist.py` FOCUS line + the window appearing in the list. The smoke sweep got FOUND values, so this is intermittent, not structural — but don't burn retries on xwaitwin; verify by ps.
+* **P9 — CTRL-q stops do NOT append "Normal successful completion" to the activity log.** Cron-0730 stopped five activities with CTRL-q (Write 3737, Paint 3891, Maze 3956, Terminal 4084 + attempt 2); every activity log's newest completion line belongs to an older pid (2066/1279/1231/1529). The smoke-sweep-era logs DO have such lines, and Calculate (cron-0530) showed the same gap. Interpretation: the line is written on the graceful Stop-slot path, not on CTRL-q — or the log rolls. Not blocking (datastore evidence is the primary standard), but stop citing completion lines as close evidence for CTRL-q runs; use PROC-gone + datastore mtime instead.
+* **P10 — Terminal Journal entries are created EMPTY at launch+13 s and only filled when the session had content** (cron-0730: two empty entries vs smoke-sweep's 385 B tab-state JSON with scrollback). An empty entry is not a save failure by itself; check filesize/spent-times before calling it one. Also: Terminal launch attempt 2 never showed its process at +18 s — re-check ps before typing.
 
 ## P1 ROOT CAUSE — Journal list-view activation is broken (found cron-0530, ~06:00 PST)
 
