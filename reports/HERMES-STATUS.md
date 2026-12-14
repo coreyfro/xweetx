@@ -14,6 +14,12 @@ functionally closed. CARD-lane next: smoke. B8 artifacts present, gates unverifi
   lane order; C3+ nine-activity acceptance table on the XO-1 card; XO-4 audio = architect's item.
 - **A-51 ACKED** — v0.1 on XO-1 AND XO-4 is THE priority; per-lane first-open-v0.1-item rule;
   parked list (P1-P5, C8, D6-D8, D10, D11, B9, B11, v02cy) noted.
+- **A-52 ACKED** (arrived mid-run, b2a3f5a) — XO-4 audio island in the board DTS (architect's
+  WP-06 draft, untested on silicon). B12a/B12b take it as is: verify COMMON_CLK_MMP2_AUDIO +
+  SND_AUDIO_GRAPH_CARD + SRAM in the build .config, DTB grows ~1.5 KB. Boot checklist (DESK lane)
+  gains the audio watch: serial lines mmp-sspa / mmp-tdma+adma / rt5631 / asoc, then `aplay -l`
+  should list "OLPC XO"; hang/oops fallback = `status="disabled"` on sspa0/adma0/sound-card +
+  last 30 serial lines (silent boot still counts for v0.1); clk-audio PLL-lock risk = architect's.
 - **A-48 list — intro DONE (this run's deliverable):** the .152 Sugar intro was completed through
   the live UI with XTEST injected clicks, each step verified against camera stills: COLOR page
   (test click cycled the figure blue→green, proving clicks reach widgets) → Next → AGE page
