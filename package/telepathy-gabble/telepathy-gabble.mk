@@ -21,10 +21,21 @@
 # Deps (configure.ac PKG_CHECK_MODULES): glib (tree 2.86 -- configure.ac pins
 # GLIB_VERSION_MAX_ALLOWED=2.30, keeping the 2013 code on old APIs), gmodule >= 2.30,
 # dbus-1 >= 1.1.0 + dbus-glib >= 0.82 (via telepathy-glib), telepathy-glib >= 0.18
-# (tree: 0.18.2), wocky (bundled, via its generated wocky-uninstalled.pc). libsoup-2.4 and
-# libnice are OPTIONAL configure deps -- not selected here; configure skips those paths
-# without them. AM_PATH_PYTHON(2.5): host python2, exactly like salut (the 271 .py files in
-# the tarball are 2013-era; host-python2 keeps them on the interpreter they were written for).
+# (tree: 0.18.2), wocky (bundled, via its generated wocky-uninstalled.pc). AM_PATH_PYTHON(2.5):
+# host python2, exactly like salut (the 271 .py files in the tarball are 2013-era; host-python2
+# keeps them on the interpreter they were written for).
+#
+# CONDITIONAL deps -- attempt 1 wall (2026-12-13 20:22 PST): google-relay (default yes) demands
+# libsoup-2.4 -- already in the tree (BR2_PACKAGE_LIBSOUP=y in the v02 config; 2.74.3 builds,
+# the SOUP check PASSED). voip AND file-transfer (both default yes) gate a Jingle file transfer
+# that demands libnice >= 0.0.11: NOT selected -> configure fatal, "Package 'nice' not found"
+# (attempt 1 died HERE). The scoping record's "libsoup and libnice are optional; configure
+# skips those paths without them" was WRONG for nice: the gate is the two enables, not the
+# package's absence. Fix: --disable-voip (below), the supported opt-out -- it turns off the
+# jingle-FT path and the NICE check together. Rejected alternative: BR2_PACKAGE_LIBNICE=y
+# (in-tree, 0.1.21, meson, deps satisfied by v02) -- drags ICE/STUN machinery into the image
+# for an out-of-scope feature; if voip/jingle-FT is ever wanted that is an image change
+# (Rule 12) and libnice is the vehicle.
 #
 # CONF_OPTS rationale (attempt 1, 2026-12-13):
 #   --disable-fatal-criticals    default is ON (fatal_criticals=yes in configure.ac): a critical
@@ -32,6 +43,9 @@
 #                                2013-era code that is a guaranteed crash loop; salut needed
 #                                patch 0002 for the same hazard -- here configure covers it.
 #   --disable-channel-type-call  voice/video call channel type; deps outside the tree, Chat is text.
+#   --disable-voip               attempt-1 fix: voip+file-transfer default-on gates the Jingle
+#                                file transfer that hard-requires libnice (see CONDITIONAL deps);
+#                                Chat is text -- no voice/video path to lose.
 #   --disable-plugins            gabble plugin API; nobody uses it (A-31).
 #   --disable-coding-style-checks  style tooling not in the tree (salut precedent).
 #   --disable-gtk-doc               gtk-doc not in the tree (salut precedent).
@@ -48,7 +62,7 @@ TELEPATHY_GABBLE_DEPENDENCIES = host-pkgconf host-python2 telepathy-glib dbus-gl
 	libxml2 sqlite gnutls
 TELEPATHY_GABBLE_CONF_ENV = PYTHON=$(HOST_DIR)/bin/python2 CFLAGS="$(OLPC_LEGACY_CFLAGS)"
 TELEPATHY_GABBLE_CONF_OPTS = --disable-fatal-criticals --disable-channel-type-call \
-	--disable-plugins --disable-coding-style-checks --disable-gtk-doc \
+	--disable-voip --disable-plugins --disable-coding-style-checks --disable-gtk-doc \
 	--disable-installed-tests
 
 $(eval $(autotools-package))
