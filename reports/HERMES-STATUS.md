@@ -30,9 +30,15 @@ Checklist (A-53):
 
 **Progress ~05:20 PST: A-53 item 1 DONE (1a/1b/1c ticked; report
 reports/a53-buildroot-patches-2026-12-14.md; commits e1ebcfb + 6cd52a4 pushed).** B12b polled
-healthy (~45 min in, libhandy stage). Mailbox quiet (check-mailbox 43 rc=1). NEXT: CARD lane —
-take the xo-lock, run the C3+ acceptance table (pass3 recipe), Read row = "pending sqlite3 image";
-then Memorize-speaks/Chat-services quick checks from A-48's list if context allows.
+healthy (~45 min in, libhandy stage). Mailbox quiet (check-mailbox 43 rc=1).
+**~05:30 PST — item 2 STARTED, skeleton ready:** card verified at rest via the smarty hop
+(Sugar healthy, 0 activity windows, one stale [Journal] window = P1 caution); lock taken and
+released cleanly; C3+ working table + recipes + pitfalls written to
+reports/c3plus-acceptance-table-2026-12-14.md (prior round trips were on the OLD card — this
+table must be filled on c89aaf11; Read row = pending sqlite3 image). NEXT: CARD lane — take a
+fresh lock, run round trips (Calculate → Write → Paint/Maze per the skeleton), tick rows with
+evidence, push per row; then Memorize-speaks/Chat-services quick checks; B12b poll at item
+boundaries.
 
 ## Resume block of the ~04:55 PST cron-0400 run end (kept as record)
 
