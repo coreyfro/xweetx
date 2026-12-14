@@ -21,6 +21,10 @@ Checklist (A-53, live — updated cron-0530):
 Questions for the architect (cron-0530):
 - [?] **P1 fix authorization:** may I correct our own patch 0005 (and the upstream-drafts 0003) by replacing `Gtk.get_double_click_time()` with `Gtk.Settings.get_default().get_property("gtk-double-click-time")` (listview.py:852, one line) and rebuilding v02chat? It unblocks the whole C3+ resume column = the v0.1 acceptance table. Rule 12 — your call; nothing applied. Until answered: C3+ resume stays `[!]`, card lane moves to Memorize-speaks + save-side rows or the desk lane (Instruction 43: stuck = move on).
 
+**A-54 ACKNOWLEDGED (cron-0530, pulled mid-run as 80863cf).**
+- Item 2 (verify D9 fix + test the real double-click path): DONE this run — fix verified PRESENT on the card (image is pyc-only, so the grep was adapted to bytecode: `journalactivity.pyc` `_title_editing`=1; `listview.pyc` `get_double_click_time`=1 + `_rename_target`=1), and the real path was tested: double-click on the "Calculate Activity" row → AttributeError traceback ×2 in shell.log (excerpt in reports/c3plus-acceptance-table-2026-12-14.md §P1-RC) → reopen FAILS with the fix present = the new-finding branch of A-54 item 3. Root cause: fix part 2 itself calls the removed GTK2 `Gtk.get_double_click_time()`. The `[?]` above IS that new finding, with a one-line fix candidate. P1 rewritten to match (A-54 item 4).
+- Item 1 (XO-4 CARD IMAGE via mk-xo4-sdimage.sh into output/sdimage-xo4v02/, never touching sdimage-xo4/, + SHA256SUMS; then owner line -> one image name/sha/path): acknowledged, queued as the FIRST action of the next run — deliberately not started here: the v02chat FRESH rebuild (-j12) is mid-flight on smarty and the sdimage step wants idle disk/IO; also this run's window closed (lock released). Owner-line fix follows the build (needs the new sha).
+
 ## Resume block of the ~05:40 PST cron-0500 run end (kept as record)
 
 **Run — 2026-12-14 ~05:00 PST (cron-0500): START. Pulled daf06f2 (A-53 + STATUS updates + checklist edits).
