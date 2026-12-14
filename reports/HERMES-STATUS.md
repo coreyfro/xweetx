@@ -2,6 +2,38 @@
 
 ## Resume here
 
+**Run — 2026-12-13 ~16:10 PST (cron-1530): pulled e96cb5b..512587c (A-37 + v0.2-preview results).
+A-37 acked: all three approved fixes landed as patches+commits — Fix 1 Read/network.py
+(1c0b3ef, runtime-proven on target py3.14.5: unpatched reproduces the ImportError, patched
+imports OK; SocketServer/urllib2 absent; deprecated split*/currentThread present in 3.14, left
+alone), Fix 2 Terminal /proc-environ guard (0c4f201), Fix 3 D9 Journal -> sugar3 0005 (b30bb3c,
+dry-run clean; upstream-draft copy keeps its header). A-37 question answered: /etc/beetx-release
+does NOT exist anywhere in the repo or on the card — version identity = SD image name + SHA256SUMS
+only; adding a release file is the architect's call ([?] asked). B5: attempt 4 root-caused —
+goffice-bits go-combo-box.c:176 vs glib >=2.76's type-preserving g_object_ref macro + GCC 14
+hard error; fixed with the G_OBJECT cast the code always meant (d19ab09, same pointer, zero
+runtime change; only such site; bits2 unaffected). **Attempt 5 RUNNING since 15:59** (tmux
+v02write-r5 on smarty, DEDICATED resume, abiword dircleaned; log
+~/Build/Apps/build-logs/v02write-attempt5-20261213.log).** Full write-up:
+reports/a37-response-b5-attempt5-2026-12-13.md.**
+
+Checklist (next run picks up here):
+- [ ] BUILD lane: poll attempt 5 (boundary glances). Green -> report B5 green, then ONE v02
+      rebuild with the three A-37 fixes + Write per A-37's order; owner writes the card. Red ->
+      root-cause per A-31, attempt 6 only if a clean fix exists.
+- [ ] CARD lane (after B5 or if build waits): owner-aware run under 40-min lock. Owner was ACTIVE
+      at ~15:50 (Sugar session, TurtleArt) — re-check before touching anything. Leftovers from
+      the interrupted 14:30 run: kill dbus-monitor (pid 446), shred /tmp/sa.log; then C7 Wi-Fi
+      join redo w/ A-26 capture (settles D3); Memorize-speaks evidence; boot-to-home on camera
+      w/ fresh reference set (old refs stale per A-36). robot-ap is DOWN (A-14 fuse fired on
+      schedule, wlan0 clean); re-up needs fuse discipline again.
+- [ ] Locks: cron-1430's expired on its own (~15:55); no lock held now. Take a fresh 40-min TTL
+      at the start of any card run.
+- [ ] Mailbox quiet this run (check-mailbox 43, exit 1). No HERMES-NEXT/START changes since the
+      A-36/A-37 acks — nothing further to ack.
+
+## Resume block of the ~14:35 PST run (superseded by the block above; kept as record)
+
 **Run — 2026-12-13 ~14:35 PST (cron-1430): C7 Wi-Fi join on robot-ap IN PROGRESS (A-26 order;
 settles D3 per A-31). robot-ap UP: SSID xweetx-test, AP mode, ch6 20 MHz, wlan0 connected on
 the Pi; A-14 revert armed as a tracked background fuse (fires ~14:52 if not refreshed at
