@@ -1,0 +1,12 @@
+config BR2_PACKAGE_POWSTATD
+	bool "powstatd (C battery/power-state D-Bus daemon, WP-16 pilot)"
+	depends on BR2_PACKAGE_DBUS
+	help
+	  Instruction 43 B9 / Instruction 44 N7 pilot: reads
+	  /sys/class/power_supply and exports org.beetx.Powstat
+	  (method GetState -> a{sv}) on the D-Bus system bus, via
+	  libdbus. Reference twin of powstatd-rs.
+	  Build-only measurement flavour (v01rust): no start script
+	  is installed; card measurement is a later card item.
+
+	  https://www.freedesktop.org/wiki/Software/dbus/
