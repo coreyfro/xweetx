@@ -35,6 +35,13 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Graphics test done (K7, 2026-12-15 ~19:00 UTC):** the XO-1's geode driver does use 2D acceleration (EXA), but
+  offers no Xv video overlay. Over 3 runs each, window copies are ~1.28x faster than the plain framebuffer driver;
+  filled rectangles and image uploads are slower. The two drivers ran at different colour depths as shipped (24 vs
+  16 bit), so those two numbers mostly reflect bytes moved, not acceleration. Report:
+  `reports/k7-c6-geode-2d-x11perf-2026-12-15.md`. The card was restored to its normal state without a reboot.
+- **Tonight's cards, step by step:** given in chat 2026-12-15 ~19:15 UTC. The XO-4 Sugar card may now follow the
+  first boot the same night if that boot reaches a login (board O3).
 - **Your decision on keys (2026-12-15 ~18:10 UTC, A-70):** agents may put their own public key on a test card's
   boot partition to keep testing; images and the repo never carry keys. The .152 key stays. Hermes is adding a
   build check that fails any SD image containing a key, and checking the five preserved images against it.
