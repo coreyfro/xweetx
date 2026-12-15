@@ -35,6 +35,11 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Tap-to-click is found and fixed, pending your finger** (2026-12-15 ~13:55 UTC, K5). The kernel fix works
+  on the real touchpad. Tapping also needs the pad switched to its "GlideSensor" mode plus one X setting, and
+  Hermes proved both live on the XO. Both go into one final candidate image (N4), along with the Wi-Fi
+  password-box fix and everything else since. You write that one card (O5), tap, and tell us whether the pointer
+  feels as good as before; if not, the mode change comes out again.
 - **Sugar's own Wi-Fi join works** (2026-12-15 ~10:00 UTC, K4). Picking a network in the Neighborhood view and
   typing its password connects, as long as the password goes in within 2 minutes. Past that, NetworkManager gives
   up, but Sugar leaves the password box open, so a slow typist's password goes nowhere. Sugar never handles the
