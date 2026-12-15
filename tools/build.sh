@@ -107,16 +107,25 @@ XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # Modern: the Python modules and GI libraries jarabe needs must load on a CPU without SSE (QEMU user mode,
 # pentium2). Catches a stdlib module left out by a config option (attempt 12) or a missing typelib (the first
 # real-hardware boot, 2026-12-08) before the tree goes near an XO. v01 runs the same stack, so the same probe.
+# sqlite3 is the runtime dep of the Read activity (readdb.py:22); the probe gate below reads this
+# flavour's own fragment and only requires sqlite3 where BR2_PACKAGE_SUGAR_ACTIVITY_READ is enabled
+# (self-maintaining: folding Read into a fragment later folds the check in too). The v01 line ships no
+# Read and never set BR2_PACKAGE_PYTHON3_SQLITE, so N5 attempt 2 (v01os-lto, 2026-12-14) died here on
+# "import sqlite3" -- a probe broader than its stack, not an LTO regression (B8s config lacks the
+# symbol too). Rule 3 call (tool fix), recorded in HERMES-STATUS.md.
+if grep -q "^BR2_PACKAGE_SUGAR_ACTIVITY_READ=y$" "$frag"; then SQLITE_PROBE=1; else SQLITE_PROBE=0; fi
 if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ]; then
-  XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
-import importlib, xml.parsers.expat, dbus, sugar3, jarabe, gi
+  SQLITE_PROBE="$SQLITE_PROBE" XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
+import importlib, os, xml.parsers.expat, dbus, sugar3, jarabe, gi
 # Optional stdlib C modules activities need (attempt 22: Memorize died on zipfile without zlib).
 import zlib, _decimal, zipfile; assert zlib.decompress(zlib.compress(b"xo")) == b"xo"
 # sqlite3 -- the Read activity needs it (readdb.py:22 import; smoke-sweep discovery on the
-# v02chat card, 2026-12-14: ModuleNotFoundError reached the activity only because this
-# probe lacked the module). No apostrophes in this comment: it sits inside a single-quoted
-# python -c string.
-import sqlite3
+# v02chat card, 2026-12-14). Gated on SQLITE_PROBE=1, which build.sh sets only when the
+# fragment of this flavour enables BR2_PACKAGE_SUGAR_ACTIVITY_READ: the v01 line ships no
+# Read and never set BR2_PACKAGE_PYTHON3_SQLITE (N5 attempt 2 died here on v01os-lto -- a
+# probe broader than its stack, not an LTO regression). No apostrophes in this comment: it
+# sits inside a single-quoted python -c string.
+if os.environ.get("SQLITE_PROBE") == "1": import sqlite3
 # Plain-Python modules the shell imports at the top level (toolkit activity/i18n.py:23, jarabe/apisocket.py:25).
 import dateutil.parser, gwebsockets.server
 # Every GI library the shell and the toolkit require (gi.require_version in sugar 0.122 and
