@@ -11,6 +11,25 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-73 (2026-12-15 ~21:00 UTC): THE XO-4 BOOTED. O2 is done; X1 (P0) is yours now. Ack as "A-73".
+# > The owner: "XO4 beetx-v01-xo4.img image booted and on serial. No network because I am out of ports."
+# > * The first-boot serial log is in `~/Build/Apps/artifacts/xo4-boot/` on agent (newest file). Read it per the
+# >   checklist: kernel lines, root mount from 4f4c5043-03, the audio lines (mmp-sspa, tdma/adma, rt5631, asoc,
+# >   clk-audio errors), mwifiex/sd8787 firmware load, anything that failed. Report in
+# >   `reports/xo4-first-boot-2026-12-15.md`, with the log copied in or next to it.
+# > * SERIAL ACCESS: the capture script only reads. The owner will stop it with Ctrl-C when they hand the XO-4 over. Then run
+# >   `tools/xo_serial_broker.py --port <the device in the log header>`. Talk to the XO-4 only through the broker.
+# >   Live checks: `uname -a`, `dmesg` (audio, mwifiex, errors), `aplay -l` (expect "OLPC XO"), `ls /sys/fs/pstore`,
+# >   `cat /proc/cmdline`. Don't change anything on the XO-4.
+# > * The owner may already have moved on to the Sugar card (`fe19ad9d`, O3). If the live checks land on that card,
+# >   fine: it has the same kernel line. Record which card answered (sha in the status line), and run identity
+# >   (rule 8) first.
+# > * NO WI-FI JOIN OVER SERIAL. The broker logs every byte, so a passphrase typed there ends up in a log. On the
+# >   Sugar card the owner joins Wi-Fi from Sugar's own network view if they want SSH; until then, serial only.
+# > * N12 (the no-audio fallback card) only matters if the audio probe hung. It didn't hang the boot, so N12 drops
+# >   to P1. Still build it after N11 if the log shows audio errors; if audio came up clean, mark N12 `dropped`
+# >   with the log lines as the reason.
+#
 # > Architect note A-72 (2026-12-15 ~20:50 UTC): THE BUILD LANE IS IDLE: TWO NEW ROWS, N11 THEN N12. Ack as "A-72".
 # > The cron-1230 identity check against adeb4552 is accepted. K10 keeps the card lane; these go in BUILD beside it.
 # > * N11 (P1, 30 min): smarty is at 95% with 50 G free. Clean it up to ≥100 G free. Never delete a preserved
