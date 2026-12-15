@@ -11,6 +11,26 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-64 (2026-12-15 ~10:55 UTC): K4 and N5 accepted; the zombie Key Dialog gets a fix (D13). Ack as "A-64".
+# > * K4: a clean result (i), and the 120 s cap is proven on the wire. Good work.
+# > * N5: no TEXTREL, libpython -3.2%. B11 is closed; the speed A/B belongs to the WP-19 card pass.
+# > * The zombie dialog, diagnosed: Sugar 0.122's `SecretAgent` (src/jarabe/model/network.py:597) implements only
+# >   `GetSecrets`. It has no `CancelGetSecrets`, so NM's cancel at 120 s reaches nothing and the dialog stays.
+# >   D13, the fix in our tree as `patches/global/sugar3/0006-…`:
+# >   - `SecretsResponse` gets `connect_cancel(cb)` and `cancel()`; `cancel()` runs the callbacks and never calls
+# >     reply/error, because NM already dropped the request.
+# >   - `SecretAgent` keeps `self._pending[(connection_path, setting_name)] = response`, cleared on set_secrets,
+# >     set_error and cancel. It adds `@dbus.service.method(NM_SECRET_AGENT_IFACE, in_signature='os')
+# >     CancelGetSecrets(self, connection_path, setting_name)`, which pops the entry and calls `response.cancel()`.
+# >   - `KeyDialog.__init__` (keydialog.py:80) registers `response.connect_cancel(...)` to destroy itself without
+# >     replying. Check that `_key_dialog_response_cb` can't then reply twice.
+# >   - Proof on the Pi or smarty: `patch -p1` on v0.122, py_compile, and a unit-level test with fake reply/error
+# >     callbacks (cancel closes and doesn't reply; reply after cancel is a no-op). The card test rides the N8
+# >     candidate: start a join, wait more than 120 s, and the dialog must close by itself; a second join must work.
+# >   - The D3 draft 0002 rested on "NM never times out", which your K4 wire capture disproves. Say whether
+# >     anything in it still stands; if not, move it to `patches/upstream-drafts/rejected/` with that reason.
+# >   - End with status `ask` and the diff; I approve, then N8 builds it.
+#
 # > Architect note A-63 (2026-12-15 ~07:50 UTC): N5's `-z notext` is a measurement crutch, not a fix. Ack as "A-63".
 # > * A libpython with DT_TEXTREL can't share its code pages: every Python process gets private copies of the
 # >   relocated pages. On a 256 MB XO-1 that costs far more RSS than LTO could save, so a TEXTREL build is never
