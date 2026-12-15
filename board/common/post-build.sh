@@ -36,6 +36,29 @@ Section "Device"
 EndSection
 XEOF
 fi
+# XO-1 touchpad tap-to-click (A-67, 2026-12-15; K5's runtime test proved the chain): the kernel
+# cmdline in boot/olpc.fth now defaults the pad to GlideSensor (psmouse.hgpk_mode=GlideSensor),
+# which libinput classifies as a touchpad exposing "libinput Tapping Enabled" (image default 0);
+# this snippet enables it persistently. MatchProduct "OLPC HGPK" is a substring of the driver-set
+# device name "OLPC HGPK ALPS HGPK" (psmouse-base.c: devname = "<protocol> <vendor> <name>";
+# hgpk_detect sets vendor "ALPS" / name "HGPK" in EVERY mode, and a mode switch re-registers under
+# the same name -- K5 saw this exact name on the card; see reports/k5-hgpk-kernel-card-test-
+# 2026-12-15.md). MatchIsTouchpad scopes the section to the GlideSensor-classified pad only, so
+# mouse-mode boots are untouched. Gated on the geode driver like the fbdev choice above = XO-1
+# only; the XO-4 has no such pad and its image stays unchanged.
+if [ -f "$T/usr/lib/xorg/modules/drivers/geode_drv.so" ]; then
+    mkdir -p "$T/etc/X11/xorg.conf.d"
+    cat > "$T/etc/X11/xorg.conf.d/20-hgpk-tap.conf" <<'XEOF'
+# XO-1: tap-to-click on the OLPC HGPK pad in GlideSensor mode (A-67; K5).
+# Written by board/common/post-build.sh.
+Section "InputClass"
+    Identifier "OLPC HGPK tap-to-click"
+    MatchIsTouchpad "on"
+    MatchProduct "OLPC HGPK"
+    Option "Tapping" "1"
+EndSection
+XEOF
+fi
 # v0.1 (Instruction 41, 2026-12-12): the v01 flavour passes "v01" as a post-build argument
 # (BR2_ROOTFS_POST_BUILD_SCRIPT_ARGS in board/common/sugar-v01.fragment). geode is the v0.1 default
 # -- the RB2/RB3 counted config ran geode + kdevmem on this kernel -- so the fbdev choice above ships
