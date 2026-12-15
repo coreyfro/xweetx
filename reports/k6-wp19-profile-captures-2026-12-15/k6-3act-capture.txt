@@ -1,0 +1,106 @@
+=== k6-idle-capture 2026-12-15T18:00:30Z ===
+boot_id=5ec6c7a2-b42e-4bdf-9504-33319ff40431
+uptime_s=793.75
+--- meminfo ---
+MemTotal:         229472 kB
+MemFree:           13928 kB
+MemAvailable:      94424 kB
+SwapCached:            0 kB
+SwapTotal:        114732 kB
+SwapFree:         110092 kB
+Committed_AS:     139540 kB
+--- swaps ---
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	114732		4640		-2
+--- zram sysfs ---
+mm_stat:  4755456   979757  2801664        0  2805760        0        0       15       16
+--- top15-by-pss ---
+237|python3|66364|38700
+1187|W|63012|35916
+1161|M|54104|27194
+1143|C|48952|24618
+369|python3|25304|13697
+180|Xorg|12388|9384
+335|metacity|16864|5264
+353|telepathy-salut|8660|4426
+189|NetworkManager|6808|3665
+349|mission-control|5772|2222
+256|wpa_supplicant|2236|1314
+374|upowerd|4348|1037
+343|at-spi2-registr|5248|961
+316|at-spi-bus-laun|4648|735
+196|chronyd|972|413
+--- totals ---
+processes=71 sum_rss_kb=346752 sum_pss_kb=174604
+--- ps full ---
+PID   USER     COMMAND
+    1 root     init
+    2 root     [kthreadd]
+    3 root     [pool_workqueue_]
+    4 root     [kworker/R-slub_]
+    5 root     [kworker/R-netns]
+    7 root     [kworker/0:0H-kb]
+    9 root     [kworker/u4:0-fl]
+   10 root     [kworker/R-mm_pe]
+   11 root     [ksoftirqd/0]
+   12 root     [kdevtmpfs]
+   13 root     [kworker/R-inet_]
+   14 root     [oom_reaper]
+   15 root     [kworker/R-write]
+   16 root     [kworker/R-kbloc]
+   17 root     [kworker/R-cfg80]
+   18 root     [kswapd0]
+   19 root     [hwrng]
+   20 root     [kworker/u4:1-fl]
+   21 root     [kworker/u5:0]
+   22 root     [kworker/0:2-eve]
+   24 root     [kworker/R-sdhci]
+   27 root     [irq/11-mmc0]
+   28 root     [kworker/0:5-eve]
+   31 root     [kworker/R-mld]
+   32 root     [kworker/R-ipv6_]
+   36 root     [kworker/R-mmc_c]
+   38 root     [jbd2/mmcblk0p2-]
+   39 root     [kworker/R-ext4-]
+   44 root     [kworker/0:2H-kb]
+   46 root     [jbd2/mmcblk0p3-]
+   47 root     [kworker/R-ext4-]
+   62 root     /sbin/syslogd -n -O /var/lib/xo-log/messages -s 256 -b 4
+   66 root     /sbin/klogd -n
+   93 root     [scsi_eh_0]
+   94 root     [kworker/R-scsi_]
+   95 root     [usb-storage]
+  119 root     /sbin/udevd
+  167 dbus     /usr/bin/dbus-daemon --system --syslog
+  180 root     /usr/bin/Xorg :0.0 vt01 -s 0 -noreset -allowMouseOpenFail
+  189 root     /usr/sbin/NetworkManager --pid-file=/var/run/NetworkManager.pid
+  196 chrony   /usr/sbin/chronyd
+  209 avahi    avahi-daemon: running [xo.local]
+  210 avahi    avahi-daemon: chroot helper
+  217 root     /usr/sbin/dropbear -R
+  221 root     {xweetx-session} /bin/sh /usr/bin/xweetx-session
+  222 root     /sbin/getty -L tty2 0 vt100
+  223 root     /bin/sh -l
+  237 olpc     python3 -m jarabe.main
+  244 olpc     dbus-launch --exit-with-session sugar
+  246 olpc     /usr/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --session
+  256 root     /usr/sbin/wpa_supplicant -u
+  316 olpc     /usr/libexec/at-spi-bus-launcher
+  321 olpc     /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/home/olpc/.cache/at-spi/bus_0
+  329 root     [lbs_main]
+  330 root     [kworker/R-lbs_w]
+  335 olpc     metacity --no-force-fullscreen --no-composite
+  343 olpc     /usr/libexec/at-spi2-registryd --use-gnome-session
+  349 olpc     /usr/libexec/mission-control-5
+  353 olpc     /usr/libexec/telepathy-salut
+  369 olpc     python3 /usr/bin/datastore-service
+  374 root     /usr/libexec/upowerd
+  467 root     [kworker/u4:3]
+ 1128 root     [kworker/0:0-eve]
+ 1143 olpc     {C} python3 /usr/bin/sugar-activity3 calculate.Calculate -s -b org.laptop.Calculate -a 5e64cd1130a8455c95958efe15fb3fd6a20c78ac
+ 1161 olpc     {M} python3 /usr/bin/sugar-activity3 activity.MemorizeActivity -b org.laptop.Memorize -a e8c0c74773bbb0712e778ee30d5922e2a56b1625
+ 1187 olpc     {W} python3 /usr/bin/sugar-activity3 AbiWordActivity.AbiWordActivity -b org.laptop.AbiWordActivity -a ee8accaee9a6015de5be58c9f817245bf50d9071
+ 1213 root     [kworker/0:1H]
+ 1217 root     /usr/sbin/dropbear -R -2 9
+ 1218 root     sh -s
+ 1858 root     ps w

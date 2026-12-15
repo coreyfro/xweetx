@@ -1,0 +1,248 @@
+=== /var/log/Xorg.0.0.log ===
+[    10.668] 
+X.Org X Server 1.21.1.23
+X Protocol Version 11, Revision 0
+[    10.668] Current Operating System: Linux xo 6.18.66-olpcmodern #1 Mon Dec 14 00:15:11 PST 2026 i586
+[    10.668] Kernel command line: console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6
+[    10.668]  
+[    10.668] Current version of pixman: 0.46.4
+[    10.668] 	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+[    10.668] Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[    10.669] (==) Log file: "/var/log/Xorg.0.0.log", Time: Tue Dec 15 17:47:27 2026
+[    10.675] (==) Using system config directory "/usr/share/X11/xorg.conf.d"
+[    10.679] (==) No Layout section.  Using the first Screen section.
+[    10.679] (==) No screen section available. Using defaults.
+[    10.679] (**) |-->Screen "Default Screen Section" (0)
+[    10.679] (**) |   |-->Monitor "<default monitor>"
+[    10.686] (==) No monitor specified for screen "Default Screen Section".
+	Using a default monitor configuration.
+[    10.686] (**) Allowing byte-swapped clients
+[    10.686] (==) Automatically adding devices
+[    10.686] (==) Automatically enabling devices
+[    10.686] (==) Automatically adding GPU devices
+[    10.686] (==) Automatically binding GPU devices
+[    10.687] (==) Max clients allowed: 256, resource mask: 0x1fffff
+[    10.708] (WW) The directory "/usr/share/fonts/X11//TTF/" does not exist.
+[    10.708] 	Entry deleted from font path.
+[    10.708] (WW) The directory "/usr/share/fonts/X11//OTF/" does not exist.
+[    10.708] 	Entry deleted from font path.
+[    10.708] (WW) The directory "/usr/share/fonts/X11//Type1/" does not exist.
+[    10.708] 	Entry deleted from font path.
+[    10.709] (WW) `fonts.dir' not found (or not valid) in "/usr/share/fonts/X11//100dpi/".
+[    10.709] 	Entry deleted from font path.
+[    10.709] 	(Run 'mkfontdir' on "/usr/share/fonts/X11//100dpi/").
+[    10.710] (WW) `fonts.dir' not found (or not valid) in "/usr/share/fonts/X11//75dpi/".
+[    10.710] 	Entry deleted from font path.
+[    10.710] 	(Run 'mkfontdir' on "/usr/share/fonts/X11//75dpi/").
+[    10.710] (==) FontPath set to:
+	/usr/share/fonts/X11//misc/
+[    10.710] (==) ModulePath set to "/usr/lib/xorg/modules"
+[    10.710] (II) The server relies on udev to provide the list of input devices.
+	If no devices become available, reconfigure udev or disable AutoAddDevices.
+[    10.710] (II) Loader magic: 0x6ba020
+[    10.710] (II) Module ABI versions:
+[    10.710] 	X.Org ANSI C Emulation: 0.4
+[    10.710] 	X.Org Video Driver: 25.2
+[    10.710] 	X.Org XInput driver : 24.4
+[    10.710] 	X.Org Server Extension : 10.0
+[    10.727] (--) PCI:*(0@0:1:1) 1022:2081:100b:0030 rev 0, Mem @ 0xfd000000/16777216, 0xfe000000/16384, 0xfe004000/16384, 0xfe008000/16384, 0xfe00c000/16384, BIOS @ 0x????????/131072
+[    10.727] (--) PCI: (0@0:12:2) 11ab:4102:11ab:4100 rev 16, Mem @ 0xfe028000/16384
+[    10.728] (WW) Open ACPI failed (/var/run/acpid.socket) (No such file or directory)
+[    10.728] (==) Matched geode as autoconfigured driver 0
+[    10.728] (==) Matched modesetting as autoconfigured driver 1
+[    10.728] (==) Matched fbdev as autoconfigured driver 2
+[    10.728] (==) Matched vesa as autoconfigured driver 3
+[    10.728] (==) Assigned the driver to the xf86ConfigLayout
+[    10.728] (II) LoadModule: "geode"
+[    10.733] (II) Loading /usr/lib/xorg/modules/drivers/geode_drv.so
+[    10.751] (II) Module geode: vendor="X.Org Foundation"
+[    10.751] 	compiled for 1.21.1.23, module version = 2.18.2
+[    10.751] 	Module class: X.Org Video Driver
+[    10.751] 	ABI class: X.Org Video Driver, version 25.2
+[    10.752] (II) LoadModule: "modesetting"
+[    10.753] (II) Loading /usr/lib/xorg/modules/drivers/modesetting_drv.so
+[    10.761] (II) Module modesetting: vendor="X.Org Foundation"
+[    10.761] 	compiled for 1.21.1.23, module version = 1.21.1
+[    10.761] 	Module class: X.Org Video Driver
+[    10.761] 	ABI class: X.Org Video Driver, version 25.2
+[    10.761] (II) LoadModule: "fbdev"
+[    10.762] (II) Loading /usr/lib/xorg/modules/drivers/fbdev_drv.so
+[    10.766] (II) Module fbdev: vendor="X.Org Foundation"
+[    10.766] 	compiled for 1.21.1.23, module version = 0.5.1
+[    10.766] 	Module class: X.Org Video Driver
+[    10.766] 	ABI class: X.Org Video Driver, version 25.2
+[    10.766] (II) LoadModule: "vesa"
+[    10.769] (WW) Warning, couldn't open module vesa
+[    10.769] (EE) Failed to load module "vesa" (module does not exist, 0)
+[    10.769] (II) GEODE: Driver for AMD Geode Chipsets: Geode LX, Geode GX
+[    10.769] (II) modesetting: Driver for Modesetting Kernel Drivers: kms
+[    10.769] (II) FBDEV: driver for framebuffer: fbdev
+[    10.770] (++) using VT number 1
+
+[    10.770] (WW) xf86OpenConsole: setpgid failed: Operation not permitted
+[    10.771] AmdPciProbe: Probing for supported devices!
+[    10.771] (WW) Falling back to old probe method for modesetting
+[    10.771] (EE) open /dev/dri/card0: No such file or directory
+[    10.771] (WW) Falling back to old probe method for fbdev
+[    10.771] (II) Loading sub module "fbdevhw"
+[    10.771] (II) LoadModule: "fbdevhw"
+[    10.772] (II) Loading /usr/lib/xorg/modules/libfbdevhw.so
+[    10.775] (II) Module fbdevhw: vendor="X.Org Foundation"
+[    10.775] 	compiled for 1.21.1.23, module version = 0.0.2
+[    10.775] 	ABI class: X.Org Video Driver, version 25.2
+[    10.776] (II) Loading sub module "vgahw"
+[    10.776] (II) LoadModule: "vgahw"
+[    10.777] (II) Loading /usr/lib/xorg/modules/libvgahw.so
+[    10.781] (II) Module vgahw: vendor="X.Org Foundation"
+[    10.781] 	compiled for 1.21.1.23, module version = 0.1.0
+[    10.781] 	ABI class: X.Org Video Driver, version 25.2
+[    10.782] (II) GEODE(0): Creating default Display subsection in Screen section
+	"Default Screen Section" for depth/fbbpp 24/32
+[    10.782] (==) GEODE(0): Depth 24, (--) framebuffer bpp 32
+[    10.782] (==) GEODE(0): RGB weight 888
+[    10.782] (==) GEODE(0): Default visual is TrueColor
+[    10.782] (==) GEODE(0): Using gamma correction (1.0, 1.0, 1.0)
+[    10.782] (==) GEODE(0): DCON detected.
+[    10.782] (II) GEODE(0): LX output options:
+[    10.782] (II) GEODE(0):  CRT: NO
+[    10.783] (II) GEODE(0):  PANEL: YES
+[    10.783] (II) GEODE(0):  DCON: YES
+[    10.783] (II) GEODE(0):  VGA: YES
+[    10.783] (II) Loading sub module "int10"
+[    10.783] (II) LoadModule: "int10"
+[    10.783] (II) Loading /usr/lib/xorg/modules/libint10.so
+[    10.794] (II) Module int10: vendor="X.Org Foundation"
+[    10.794] 	compiled for 1.21.1.23, module version = 1.0.0
+[    10.794] 	ABI class: X.Org Video Driver, version 25.2
+[    10.797] (EE) GEODE(0): V_BIOS address 0x3440 out of range
+[    10.798] (EE) GEODE(0): Unable to initialize 1NT10 support
+[    10.798] (II) GEODE(0): 1000000 bytes of video memory is less then optimal
+[    10.798] (II) GEODE(0): when compression is on. Disabling compression.
+[    10.798] (II) GEODE(0): Output default has no monitor section
+[    10.806] (II) GEODE(0): I2C bus "CS5536 DDC" initialized.
+[    10.806] (II) GEODE(0): Printing probed modes for output default
+[    10.807] (II) GEODE(0): Modeline "1200x900"x50.6   57.27  1200 1208 1216 1240  900 905 908 912 -hsync -vsync (46.2 kHz eP)
+[    10.807] (II) GEODE(0): Output default connected
+[    10.807] (II) GEODE(0): Using exact sizes for initial modes
+[    10.807] (II) GEODE(0): Output default using initial mode 1200x900 +0+0
+[    10.807] (II) GEODE(0): Virtual size is 1200x1200 (pitch 0)
+[    10.807] (**) GEODE(0):  Driver mode "1200x900": 57.3 MHz (scaled from 0.0 MHz), 46.2 kHz, 50.6 Hz
+[    10.807] (II) GEODE(0): Modeline "1200x900"x50.6   57.27  1200 1208 1216 1240  900 905 908 912 -hsync -vsync (46.2 kHz eP)
+[    10.807] (**) GEODE(0): Display dimensions: (152, 114) mm
+[    10.807] (**) GEODE(0): DPI set to (200, 267)
+[    10.807] (II) Loading sub module "fb"
+[    10.807] (II) LoadModule: "fb"
+[    10.807] (II) Module "fb" already built-in
+[    10.807] (II) Loading sub module "exa"
+[    10.808] (II) LoadModule: "exa"
+[    10.808] (II) Loading /usr/lib/xorg/modules/libexa.so
+[    10.815] (II) Module exa: vendor="X.Org Foundation"
+[    10.815] 	compiled for 1.21.1.23, module version = 2.6.0
+[    10.815] 	ABI class: X.Org Video Driver, version 25.2
+[    10.815] (II) UnloadModule: "modesetting"
+[    10.815] (II) Unloading modesetting
+[    10.816] (II) UnloadModule: "fbdev"
+[    10.816] (II) Unloading fbdev
+[    10.816] (II) UnloadSubModule: "fbdevhw"
+[    10.816] (II) Unloading fbdevhw
+[    10.835] (II) GEODE(0): Geode LX video memory e00000 bytes at 0xb64f7000
+[    10.835] (II) GEODE(0): LX video memory:
+[    10.836] (II) GEODE(0):  Display: 0x57e400 bytes
+[    10.836] (II) GEODE(0):  Cursor: 0x3000 bytes
+[    10.836] (II) GEODE(0):  ExaBfrSz: 0x40000 bytes
+[    10.836] (II) GEODE(0):  EXA: 0x73ec00 bytes
+[    10.836] (II) GEODE(0):  FREE: 0x0 bytes
+[    10.936] (II) EXA(0): Offscreen pixmap area of 7597056 bytes
+[    10.936] (II) EXA(0): Driver registered support for the following operations:
+[    10.936] (II)         Solid
+[    10.936] (II)         Copy
+[    10.936] (II)         Composite (RENDER acceleration)
+[    10.937] (==) GEODE(0): Backing store enabled
+[    10.945] (==) GEODE(0): DPMS enabled
+[    10.946] (II) Initializing extension Generic Event Extension
+[    10.946] (II) Initializing extension SHAPE
+[    10.946] (II) Initializing extension MIT-SHM
+[    10.946] (II) Initializing extension XInputExtension
+[    10.955] (II) Initializing extension XTEST
+[    10.955] (II) Initializing extension BIG-REQUESTS
+[    10.955] (II) Initializing extension SYNC
+[    10.955] (II) Initializing extension XKEYBOARD
+[    10.955] (II) Initializing extension XC-MISC
+[    10.955] (II) Initializing extension XFIXES
+[    10.955] (II) Initializing extension RENDER
+[    10.955] (II) Initializing extension RANDR
+[    10.955] (II) Initializing extension COMPOSITE
+[    10.956] (II) Initializing extension DAMAGE
+[    10.956] (II) Initializing extension DOUBLE-BUFFER
+[    10.956] (II) Initializing extension RECORD
+[    10.956] (II) Initializing extension DPMS
+[    10.956] (II) Initializing extension Present
+[    10.956] (II) Initializing extension DRI3
+[    10.956] (II) Initializing extension X-Resource
+[    10.956] (II) Initializing extension XVideo
+[    10.956] (II) Initializing extension XVideo-MotionCompensation
+[    10.956] (II) Initializing extension XFree86-VidModeExtension
+[    10.956] (II) Initializing extension XFree86-DGA
+[    10.956] (II) Initializing extension DRI2
+[    10.956] (II) GEODE(0): Setting screen physical size to 317 x 238
+[    11.622] (II) config/udev: Adding input device Power Button (/dev/input/event0)
+[    11.622] (**) Power Button: Applying InputClass "evdev keyboard catchall"
+[    11.622] (**) Power Button: Applying InputClass "libinput keyboard catchall"
+[    11.623] (II) LoadModule: "libinput"
+[    11.624] (II) Loading /usr/lib/xorg/modules/input/libinput_drv.so
+[    11.667] (II) Module libinput: vendor="X.Org Foundation"
+[    11.667] 	compiled for 1.21.1.23, module version = 1.5.0
+[    11.667] 	Module class: X.Org XInput Driver
+[    11.667] 	ABI class: X.Org XInput driver, version 24.4
+[    11.667] (II) Using input driver 'libinput' for 'Power Button'
+[    11.667] (**) Power Button: always reports core events
+[    11.667] (**) Option "Device" "/dev/input/event0"
+[    11.775] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[    11.777] (II) event0  - Power Button: device is a keyboard
+[    11.779] (II) event0  - Power Button: device removed
+[    11.780] (**) Option "config_info" "udev:/sys/devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input0/event0"
+[    11.781] (II) XINPUT: Adding extended input device "Power Button" (type: KEYBOARD, id 6)
+[    11.792] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[    11.794] (II) event0  - Power Button: device is a keyboard
+[    11.799] (II) config/udev: Adding input device EBook Switch (/dev/input/event1)
+[    11.799] (II) No input driver specified, ignoring this device.
+[    11.799] (II) This device may have been added with another device file.
+[    11.801] (II) config/udev: Adding input device Lid Switch (/dev/input/event2)
+[    11.801] (II) No input driver specified, ignoring this device.
+[    11.801] (II) This device may have been added with another device file.
+[    11.805] (II) config/udev: Adding input device AT Translated Set 2 keyboard (/dev/input/event3)
+[    11.805] (**) AT Translated Set 2 keyboard: Applying InputClass "evdev keyboard catchall"
+[    11.805] (**) AT Translated Set 2 keyboard: Applying InputClass "libinput keyboard catchall"
+[    11.805] (II) Using input driver 'libinput' for 'AT Translated Set 2 keyboard'
+[    11.806] (**) AT Translated Set 2 keyboard: always reports core events
+[    11.806] (**) Option "Device" "/dev/input/event3"
+[    11.815] (II) event3  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[    11.817] (II) event3  - AT Translated Set 2 keyboard: device is a keyboard
+[    11.823] (II) event3  - AT Translated Set 2 keyboard: device removed
+[    11.823] (**) Option "config_info" "udev:/sys/devices/platform/i8042/serio0/input/input3/event3"
+[    11.823] (II) XINPUT: Adding extended input device "AT Translated Set 2 keyboard" (type: KEYBOARD, id 7)
+[    11.835] (II) event3  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[    11.837] (II) event3  - AT Translated Set 2 keyboard: device is a keyboard
+[    11.845] (II) config/udev: Adding input device OLPC HGPK ALPS HGPK (/dev/input/event4)
+[    11.846] (**) OLPC HGPK ALPS HGPK: Applying InputClass "evdev pointer catchall"
+[    11.846] (**) OLPC HGPK ALPS HGPK: Applying InputClass "libinput pointer catchall"
+[    11.846] (II) Using input driver 'libinput' for 'OLPC HGPK ALPS HGPK'
+[    11.846] (**) OLPC HGPK ALPS HGPK: always reports core events
+[    11.846] (**) Option "Device" "/dev/input/event4"
+[    11.855] (II) event4  - OLPC HGPK ALPS HGPK: is tagged by udev as: Mouse
+[    11.858] (II) event4  - OLPC HGPK ALPS HGPK: device is a pointer
+[    11.864] (II) event4  - OLPC HGPK ALPS HGPK: device removed
+[    11.864] (II) libinput: OLPC HGPK ALPS HGPK: Step value 0 was provided, libinput Fallback acceleration function is used.
+[    11.864] (II) libinput: OLPC HGPK ALPS HGPK: Step value 0 was provided, libinput Fallback acceleration function is used.
+[    11.864] (II) libinput: OLPC HGPK ALPS HGPK: Step value 0 was provided, libinput Fallback acceleration function is used.
+[    11.865] (**) Option "config_info" "udev:/sys/devices/platform/i8042/serio1/input/input5/event4"
+[    11.865] (II) XINPUT: Adding extended input device "OLPC HGPK ALPS HGPK" (type: MOUSE, id 8)
+[    11.868] (**) Option "AccelerationScheme" "none"
+[    11.868] (**) OLPC HGPK ALPS HGPK: (accel) selected scheme none/0
+[    11.868] (**) OLPC HGPK ALPS HGPK: (accel) acceleration factor: 2.000
+[    11.868] (**) OLPC HGPK ALPS HGPK: (accel) acceleration threshold: 4
+[    11.877] (II) event4  - OLPC HGPK ALPS HGPK: is tagged by udev as: Mouse
+[    11.880] (II) event4  - OLPC HGPK ALPS HGPK: device is a pointer
