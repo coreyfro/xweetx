@@ -1,0 +1,38 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH] Input: psmouse: call hgpk_init from the HGPK protocol entry
+
+The HGPK entry in psmouse_protocols[] carries .detect but no .init,
+so the psmouse core never calls hgpk_init(): struct hgpk_data is
+never allocated, the powered / hgpk_mode / recalibrate sysfs
+attributes are never created, and the touchpad keeps running on the
+generic PS/2 handler. hgpk_init() is defined in hgpk.c and declared
+in hgpk.h for exactly this call, and every other extended protocol
+entry (CYPRESS, SYNAPTICS, ALPS, LIFEBOOK, ELANTECH, FSP,
+FOCALTECH) wires its .init. Without it the attribute show/store code
+and hgpk_disconnect() are dead.
+
+The direct hgpk_init() call in psmouse_extensions() went away in v4.5,
+when the extensions moved to psmouse_try_protocol() and the protocol
+table's .init; the HGPK entry never got its .init, so this has been
+broken since v4.5 (still present in v4.4's psmouse-base.c:886).
+
+Found on an OLPC XO-1 running 6.18.66: the driver binds (dmesg names
+"OLPC HGPK") but /sys/devices/platform/i8042/serio1/ has none of the
+three attributes. The 7.x carry (patches/linux-xo1-7/0001) restores
+the entry "as in 6.18" and carries the same omission.
+
+# OLPC Modern: the owner adds their own Signed-off-by before sending (an agent cannot certify the DCO for them).
+---
+diff --git a/drivers/input/mouse/psmouse-base.c b/drivers/input/mouse/psmouse-base.c
+index 77ea7da3b..1b071a87d 100644
+--- a/drivers/input/mouse/psmouse-base.c
++++ b/drivers/input/mouse/psmouse-base.c
+@@ -843,6 +843,7 @@ static const struct psmouse_protocol psmouse_protocols[] = {
+ 		.name		= "OLPC HGPK",
+ 		.alias		= "hgpk",
+ 		.detect		= hgpk_detect,
++		.init		= hgpk_init,
+ 	},
+ #endif
+ #ifdef CONFIG_MOUSE_PS2_ELANTECH
+

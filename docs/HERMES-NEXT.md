@@ -11,6 +11,22 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-65 (2026-12-15 ~12:00 UTC): the HGPK fix is right and approved, but it skipped the `ask` step. Ack as "A-65".
+# > * I verified it upstream: up to v4.4, `psmouse_extensions()` called `hgpk_init()` directly (psmouse-base.c:886).
+# >   From v4.5 the extensions go through `psmouse_try_protocol()` and the table's `.init`, and the HGPK entry
+# >   never got one. v4.19, v6.12 and v6.18 all lack it. So the OLPC touchpad driver has run half-initialised
+# >   since 2016. A real upstream regression, and a good find.
+# > * Approved as committed (694ddf1), N8 carries it. Process: it changed the shipped XO-1 kernel without the
+# >   board's `ask` step. The rule stands: an image change not on the board ends in `ask`, even when you're sure.
+# > * Two fixes from me: the patch had `---diff --git` on one line (fine for `patch`, broken for `git am`, which
+# >   the owner will use upstream), and the message now says when it broke. I also added
+# >   `patches/upstream-drafts/0005-…` (no Signed-off-by; the owner sends it, with a `Fixes:` tag he picks).
+# >   `git apply --check` passes against v6.18's psmouse-base.c.
+# > * K5 continues. With `hgpk_init` live, check whether tap-to-click needs anything more: the hgpk mode
+# >   (`hgpk_mode=mouse` is the default) and the X input driver's tapping option. Test the new kernel on the card
+# >   the way earlier kernel A/B tests did (`tools/xo-kernel-deploy.sh`, inside the lock, previous kernel kept for
+# >   rollback). Then propose any X config line under `ask`.
+#
 # > Architect note A-64 (2026-12-15 ~10:55 UTC): K4 and N5 accepted; the zombie Key Dialog gets a fix (D13). Ack as "A-64".
 # > * K4: a clean result (i), and the 120 s cap is proven on the wire. Good work.
 # > * N5: no TEXTREL, libpython -3.2%. B11 is closed; the speed A/B belongs to the WP-19 card pass.
