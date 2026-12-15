@@ -82,15 +82,20 @@
 \ serial adapter.  tty0 last, so /dev/console stays on the screen.
 \ An alternate (trial) boot also turns a kernel panic, an oops or a soft lockup into a reboot after
 \ 10 s, which lands back on the active kernel because the firmware has already cleared the flag.
+\ psmouse.hgpk_mode=GlideSensor defaults the XO-1 touchpad to its capacitance-sensor mode
+\ (A-67 / K5): libinput then classifies it as a touchpad and the X InputClass snippet in
+\ board/common/post-build.sh enables tap-to-click. Both cmdlines carry it (normal AND trial):
+\ one source of truth, and a trial boot keeps the same pointer behaviour. Kernels without the
+\ hgpk fix ignore the parameter harmlessly.
 : om-boot-xo1  ( -- )
    om-alt?  if
       cr ." BEETX: XO-1 (x86) -- ALTERNATE (one boot): \boot\bzalt.xo1" cr
       " ${DN}\boot\bzalt.xo1" expand$  to boot-device
-      " console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6 xo.alt=1 panic=10 panic_on_oops=1 softlockup_panic=1"
+      " console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6 psmouse.hgpk_mode=GlideSensor xo.alt=1 panic=10 panic_on_oops=1 softlockup_panic=1"
    else
       cr ." BEETX: XO-1 (x86) -- loading \boot\bzimage.xo1" cr
       " ${DN}\boot\bzimage.xo1" expand$  to boot-device
-      " console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6"
+      " console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6 psmouse.hgpk_mode=GlideSensor"
    then
    to boot-file
    " "  to ramdisk
