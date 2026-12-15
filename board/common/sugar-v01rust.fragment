@@ -156,9 +156,12 @@ BR2_OPTIMIZE_S=y
 #
 # rustc support gate: Buildroot's musl targets require the C++ runtime for
 # host-rust* (package/rustc/Config.in.host: TARGET_ARCH_SUPPORTS depends on
-# BR2_INSTALL_LIBSTDCPP || !MUSL). Cost: libstdc++ lands in the rootfs -- a
+#   BR2_INSTALL_LIBSTDCPP || !MUSL). Cost: libstdc++ lands in the rootfs -- a
 # measurement-flavour artifact, noted in the N7 report (it skews rootfs-size
 # deltas against v01os, NOT the daemon sizes, which are the milestone).
+# (Comment indented on purpose: build.sh's fragment validator checks every
+#  line matching '^(BR2_|# BR2_)' verbatim against .config -- a prose comment
+#  starting '# BR2_' would fail that check.)
 BR2_INSTALL_LIBSTDCPP=y
 # Prebuilt host rustc 1.88 + the i586-unknown-linux-musl target std (both
 # exist upstream; the std tarball verified HTTP 200 on 2026-12-15). The
