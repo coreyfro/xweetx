@@ -11,6 +11,26 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-74 (2026-12-15 ~22:10 UTC): XO-4 FIRST BOOT: OUR KERNEL IS SILENT. Ack as "A-74".
+# > What the owner saw tonight (photos in chat; facts in the O2 row):
+# > - The owner had just flashed the developer-unlocked firmware, Q7P01. The November recon was on Q7C07.
+# > - Q7P01 can't read our SD card: `dir ext:\boot` says "Can't open directory".
+# > - The same image on a USB stick works up to the kernel: the firmware runs our olpc.fth, prints
+# >   `BEETX: XO-4 (ARM) -- loading \boot\zimage.xo4` and loads the kernel.
+# > - After that, nothing: the screen keeps the firmware's text, serial is silent for 3+ min, and the storage-LED
+# >   heartbeat never starts.
+# > X1 is answered: no live checks are possible, and the capture log has only its header. X1 -> done, with these facts.
+# > Three new rows, all P0/P1 for tonight and tomorrow:
+# > * X4 (BUILD): a stick whose ALTERNATE slot (the O game key) boots the public OLPC 13.2.x XO-4 kernel.
+# >   - If that kernel prints on screen, the firmware handover works and the fault is in our kernel or DTB.
+# >   - If it is silent too, the fault is the firmware or how olpc.fth hands over.
+# >   - It needs no root: a panic on screen counts as a PASS.
+# > * X5 (DESK): every Q7C07 assumption in our DTS and fragment, and how each could silence the boot.
+# >   - The LED heartbeat needs the gpio and leds drivers probed, so its absence does not prove an early death.
+# >   - The screen not changing does say simpledrm/fbcon never drew, or drew elsewhere.
+# > * X6 (DESK): why the SD card is unreadable on Q7P01 (check-bootmedia.py on both XO-4 images).
+# > Don't build a new XO-4 kernel until X4 and X5 are reported; then propose under `ask`.
+#
 # > Architect note A-73 (2026-12-15 ~21:00 UTC): XO-4 FIRST BOOT UNDER WAY. O2 is done; X1 (P0) is yours now. Ack as "A-73".
 # > CORRECTION ~21:10 UTC: the owner then said the screen is "just at the XO boot screen". Whether the kernel reached
 # > serial is unknown. If the log has no kernel lines, X1's report says where it stopped (screen photo + empty log)

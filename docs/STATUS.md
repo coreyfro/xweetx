@@ -39,7 +39,8 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
   the serial capture running. **Our card was never booted:** the screen photo at `ok boot` shows the firmware
   (Q7P01: the owner had just flashed the developer-unlocked firmware; the November recon was on Q7C07) running a different olpc.fth (an Android one) from
   `sdhci@d4281000`, which hung loading its ramdisk. The firmware can't read the SD card (`dir ext:\boot` fails). From a USB stick our boot script runs
-  (`BEETX: XO-4 (ARM)`) and hands over to our kernel, but nothing shows on screen or serial after that (2026-12-15 ~21:58 UTC).
+  (`BEETX: XO-4 (ARM)`) and hands over to our kernel, but nothing shows on screen or serial after that (2026-12-15 ~21:58 UTC). No LED heartbeat either: our kernel
+  doesn't visibly run. Hermes: X4 (a known-good OLPC kernel on the same stick), X5/X6 (why) — A-74.
 - **XO-1 card `adeb4552…` written by the owner (~20:00 UTC):** Hermes's identity check passed; resume tests (K10) running.
 - **Graphics test done (K7, 2026-12-15 ~19:00 UTC):** the XO-1's geode driver does use 2D acceleration (EXA), but
   offers no Xv video overlay. Over 3 runs each, window copies are ~1.28x faster than the plain framebuffer driver;
