@@ -35,6 +35,12 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Hermes has a full day of work queued (2026-12-15 ~03:20 UTC, Instruction 44).** You asked to keep it moving while
+  you're at work. Nothing in the new queue waits on your card writes. Hermes first copies the two images you'll
+  write (`43701aae…` and `06491f01…`) into preserved folders, then builds the next images (TurtleBlocks paste fix,
+  nmcli/nmtui, faster Python startup). On the XO in .152 it runs the queued checks: Chat, the Python saving,
+  tap-to-click, Sugar's Wi-Fi join, and the boot and graphics profiles. Desk work: the v0.1 notes, the first
+  compiled-Sugar experiment on the Pi, and the activity survey. When you write a card, Hermes switches to it.
 - **TurtleBlocks copy/paste is broken upstream; the fix is queued** (2026-12-14 ~19:55 UTC, A-58). Hermes found that
   pasting into TurtleBlocks silently does nothing. Cause: two GTK2-era clipboard calls in turtleart-activity v220
   (upstream's own GNOME launcher does it right). The patch is small and goes into the *next* build, not the card
