@@ -24,6 +24,18 @@ PYTHON3_CONF_ENV too. The measurement libpython then carries DT_TEXTREL
 -- recorded as a B11 finding for WP-19, not a shipped property: the
 symbol defaults to n.
 
+N5 attempt 2 (2026-12-14 23:56 PST) linked clean under notext and built
+the whole image, but readelf -d shows the libpython carrying DT_TEXTREL
+(+ FLAGS TEXTREL). Architect note A-63: a TEXTREL libpython cannot share
+its code pages -- every Python process gets private copies of the
+relocated pages, which on a 256 MB XO-1 costs far more RSS than LTO
+could save, so it is never shippable; -z notext is a measurement crutch,
+not a fix. A-63s likely cause: the LTRANS code generation at link time
+is not PIC. This amendment appends -fPIC to the same LDFLAGS -- one
+attempt on top of rule 7's two, per A-63. Success = a green link whose
+readelf -d libpython3.14.so shows no TEXTREL; that is B11's result. If
+not, N5 is marked blocked with both findings and moves on.
+
 diff --git a/package/python3/Config.in b/package/python3/Config.in
 index f9d3d3aa..390810f0 100644
 --- a/package/python3/Config.in
@@ -44,10 +56,10 @@ index f9d3d3aa..390810f0 100644
  
  comment "The following modules are unusual or require extra libraries"
 diff --git a/package/python3/python3.mk b/package/python3/python3.mk
-index 931ad3ba..e9a5ff56 100644
+index 931ad3ba..e4d6d234 100644
 --- a/package/python3/python3.mk
 +++ b/package/python3/python3.mk
-@@ -91,6 +91,21 @@ else
+@@ -91,6 +91,24 @@ else
  PYTHON3_CONF_OPTS += --disable-lib2to3
  endif
  
@@ -59,11 +71,14 @@ index 931ad3ba..e9a5ff56 100644
 +# binutils 2.44's LTO plugin emits relocations into read-only .text and
 +# Buildroot's musl hardening passes -ztext in TARGET_LDFLAGS, so the
 +# libpython link dies with "read-only segment has dynamic relocations"
-+# (N5 attempt 1, 2026-12-14). Appended last, -z notext wins over -z
-+# text and the measurement build links; libpython then carries DT_TEXTREL
-+# -- recorded as a B11 finding for WP-19. Gated on this symbol: no
-+# shipped flavour enables LTO, so nothing else changes.
-+PYTHON3_CONF_ENV += LDFLAGS="$(TARGET_LDFLAGS) -Wl,-z,notext"
++# (N5 attempt 1, 2026-12-14). -z notext (appended last, it wins over -z
++# text) let attempt 2 link, but the libpython then carried DT_TEXTREL,
++# which A-63 rules never shippable on a 256 MB XO-1. A-63's likely
++# cause: the LTRANS code generation at link time is not PIC, so -fPIC
++# joins the same LDFLAGS for attempt 3 (the one extra attempt A-63
++# allows). Success = green link, no TEXTREL in readelf -d. Gated on
++# this symbol: no shipped flavour enables LTO, nothing else changes.
++PYTHON3_CONF_ENV += LDFLAGS="$(TARGET_LDFLAGS) -Wl,-z,notext -fPIC"
 +endif
 +
  ifeq ($(BR2_PACKAGE_PYTHON3_BERKELEYDB),y)
