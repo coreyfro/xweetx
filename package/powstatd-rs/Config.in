@@ -1,0 +1,13 @@
+config BR2_PACKAGE_POWSTATD_RS
+	bool "powstatd-rs (Rust battery/power-state D-Bus daemon, WP-16 pilot)"
+	depends on BR2_PACKAGE_DBUS
+	depends on BR2_PACKAGE_HOST_RUSTC
+	help
+	  Instruction 43 B9 / Instruction 44 N7 pilot: the same
+	  org.beetx.Powstat service as powstatd, written in Rust with
+	  zero crates -- the D-Bus wire protocol is implemented by
+	  hand (std only). Reference twin of powstatd (libdbus).
+	  Build-only measurement flavour (v01rust): no start script
+	  is installed; card measurement is a later card item.
+
+	  https://www.rust-lang.org/
