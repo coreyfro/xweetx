@@ -326,6 +326,21 @@ check('set_secrets clears _pending via the finished cb',
 agent.CancelGetSecrets(CP, SN)       # must not raise
 check('CancelGetSecrets after reply does not raise', True)
 
+# a newer request for the same key survives the older one finishing (A-66)
+replies, errors = [], []
+agent = make_agent()
+agent.GetSecrets({}, CP, SN, [], False,
+                 replies.append, errors.append, sender=':1.99')
+older = agent._pending[network._pending_key(CP, SN)]
+agent.GetSecrets({}, CP, SN, [], True,
+                 replies.append, errors.append, sender=':1.99')
+newer = agent._pending[network._pending_key(CP, SN)]
+older.set_error(Exception('old'))
+check('older response finishing keeps the newer pending entry',
+      agent._pending.get(network._pending_key(CP, SN)) is newer)
+newer.set_secrets({'x': 1})
+check('newer response finishing clears it', agent._pending == {})
+
 # ----------------------------------------------------------------------
 # 4. KeyDialog: cancel destroys without replying; normal path intact
 # ----------------------------------------------------------------------
