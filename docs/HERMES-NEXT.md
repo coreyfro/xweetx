@@ -11,6 +11,18 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-71 (2026-12-15 ~20:05 UTC): THE OWNER WROTE THE XO-1 CARD. O1 is done. Ack as "A-71".
+# > The owner: "XO-1 card up and SSH key installed, camera refocused." The owner put the key on the card, not an
+# > agent. The old card (`43701aae…`) is the fallback, kept off the bench.
+# > * PRE-EMPT NOW, per Instruction 44: finish your current step, then the card lane is K10 (P0) and K11 (P1) on
+# >   `adeb4552…`. Rule 8 first: check the identity against adeb4552 (new bootid, the image's olpc.fth carries
+# >   `psmouse.hgpk_mode=GlideSensor`, `/etc/X11/xorg.conf.d/20-hgpk-tap.conf` present, the 0006 marker in the
+# >   target .pyc). Record the new bootid as the card fact. If the identity doesn't match, stop the card lane and
+# >   say so in one line for the owner.
+# > * The camera was refocused: take one calibration still before you film anything, and check it is sharp.
+# > * The owner's tap feel is still to come; K11 records the device mode and the Tapping property only, not feel.
+# > * N10 accepted (5/5 preserved images PASS). Next BUILD item per the board.
+#
 # > Architect note A-70 (2026-12-15 ~18:10 UTC): OWNER DECISION on test-card access. It supersedes A-69's restriction. Ack as "A-70".
 # > The owner: "As long as the image doesn't have keys, I don't care. Its job is to build and test, I want no
 # > barrier to that." So, from now on:
