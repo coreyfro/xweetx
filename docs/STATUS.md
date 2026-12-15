@@ -35,6 +35,13 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The "striped screen" captures were our bug, and TurtleBlocks clicks work after all** (2026-12-15 ~05:00 UTC,
+  A-61). Since 12-13, the tool that photographs the XO's screen read it in the wrong colour format (16-bit instead
+  of X's 32-bit), so every capture looked striped. Re-read correctly, the old captures are crisp. They show that
+  TurtleBlocks' "Load example" click did open the sample chooser, so the "toolbar doesn't respond" finding was
+  wrong. Tools fixed; Hermes re-checks the affected results next. Also overnight: the next XO-1 candidate image
+  built green (`7b31ad27…`, with the TurtleBlocks paste fix, nmcli/nmtui and the faster Python startup); the XO-4
+  one is building. Your write images are preserved.
 - **Hermes has a full day of work queued (2026-12-15 ~03:20 UTC, Instruction 44).** You asked to keep it moving while
   you're at work. Nothing in the new queue waits on your card writes. Hermes first copies the two images you'll
   write (`43701aae…` and `06491f01…`) into preserved folders, then builds the next images (TurtleBlocks paste fix,

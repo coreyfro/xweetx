@@ -53,11 +53,12 @@ next; run it at the start of every run and after finishing or blocking any task.
 | N7 | P3 | BUILD | - | todo | 6 h | B9: Rust pilot (battery/power daemon, Rust and C), check-elf, stripped sizes | Instruction 43 B9 |
 | K10 | P0 | CARD | O1 | todo | 3 h | Resume side on `43701aae…`: identity (rule 8), C3+ resume columns, P1 double-click end to end, Terminal retry with on-screen check, Read row | A-55, A-57 |
 | K1 | P1 | CARD | - | done | 40 min | Q3: bounded Chat check (Gtk.Entry and the Off-line alert in AT-SPI, incl. off-screen); report, stop | A-58 Q3 — DONE 2026-12-14 cron-2000: entry PRESENT on-screen @(150,819 900x75) insensitive-as-designed; alert MISSING (zero labels in tree); cron-1030 "no entry in AT-SPI" = probe artifact (their walk died at the filler above the row); launch/stop PASS; NEW: whole-fb 1px stripe artifact flagged Q-K1-1; evidence reports/evidence/k1-chat-*; report reports/k1-q3-bounded-chat-check-2026-12-14.md; tool tools/chat-probe.py |
+| K13 | P1 | CARD | - | todo | 30 min | Fixed fb decode, verified: one full 4,320,000-byte capture with the new `tools/fbcap.sh`, crisp to row 899; re-decode every archived raw; re-judge the fb-based verdicts (F3 Chat body + Off-line alert, Dec-13 "mush", Terminal on-screen) | A-61 |
+| K3 | P1 | CARD | K13 | todo | 1 h | TurtleBlocks change via the sample chooser (the toolbar click WORKS, F1 was a misdecode): Load example, pick a sample, Stop; the saved entry must differ from the 134 B baseline. Closes the TB save row | A-61 |
 | K4 | P1 | CARD | - | todo | 2 h | C7(c): Sugar Wi-Fi join with A-43 evidence, one honest try; robot-ap rules | A-43; fail = known wart |
 | K5 | P1 | CARD | - | todo | 1 h | D10 tap-to-click: driver, `xinput set-prop` live test, propose the image line (status `ask`) | A-47 |
 | K11 | P1 | CARD | O5 | todo | 2 h | Smoke test of the N2 candidate card (nine activities + TB paste row + nmcli/nmtui + `_colorize` importtime) | A-58, A-60 |
 | K2 | P2 | CARD | - | todo | 1 h | P2 card measurement on the current card (patched traceback.py from tmpfs; 3 with/3 without; drop if under 0.5 s) | Instruction 44 K2 |
-| K3 | P2 | CARD | - | todo | 20 min | Q2: one TB toolbar click at framebuffer-measured coordinates; F1 closes either way | A-58 Q2 |
 | K6 | P2 | CARD | - | todo | 3 h | C5: WP-19 profile (boot phases, one reboot allowed; top 15 RSS/PSS; zram after 3 activities) | Instruction 43 C5 |
 | K7 | P2 | CARD | - | todo | 2 h | C6: geode 2D accel/Xv and x11perf geode vs fbdev, 3 runs each | Instruction 43 C6 |
 | K8 | P3 | CARD | - | todo | 2 h | P4: the zygote ceiling, tmpfs only, with the X-socket hazard handled | A-49 P4 |
