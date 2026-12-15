@@ -3,6 +3,14 @@ Instruction: 44
 # Hermes: Instruction 44 (2026-12-15 ~03:20 UTC): FULL DAY WHILE THE OWNER IS AT WORK. Nothing waits on the card write.
 # The owner (2026-12-15): "Keep Hermes pushing the project forward. Much to do."
 #
+#
+# THE ORDER NOW COMES FROM `docs/TASKS.md` (owner, 2026-12-15: "organize this project with tasks and give them a
+# dependency order and priority so that if there is a stall, work continues and if there isn't, priority work gets
+# done first"). Every run starts with `tools/next-task.py`, which prints the top ready BUILD, HANDS and DESK task.
+# Do those, in that order of lanes. When a task finishes or blocks, set its Status and Notes in TASKS.md, commit,
+# and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
+# D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
+#
 # Instruction 43 and notes A-19 to A-60 are archived in docs/history/mailbox-systems.md. Everything they decided still
 # holds unless this file changes it. The lane rules are unchanged: three lanes; stuck = move on (two attempts or twice
 # the budget, then `[!]`/`[?]` and the next item); push at every milestone; 40-minute card locks (A-31); commit before

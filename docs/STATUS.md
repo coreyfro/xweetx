@@ -41,6 +41,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
   nmcli/nmtui, faster Python startup). On the XO in .152 it runs the queued checks: Chat, the Python saving,
   tap-to-click, Sugar's Wi-Fi join, and the boot and graphics profiles. Desk work: the v0.1 notes, the first
   compiled-Sugar experiment on the Pi, and the activity survey. When you write a card, Hermes switches to it.
+  **The order lives in `docs/TASKS.md`:** every task has a priority (P0 = v0.1 can't ship without it, down to P3)
+  and the tasks it needs. Your own steps are in the same table (O1-O7). `tools/next-task.py` prints what is ready
+  next in each lane, so a stall on one task moves work to the next ready one.
 - **TurtleBlocks copy/paste is broken upstream; the fix is queued** (2026-12-14 ~19:55 UTC, A-58). Hermes found that
   pasting into TurtleBlocks silently does nothing. Cause: two GTK2-era clipboard calls in turtleart-activity v220
   (upstream's own GNOME launcher does it right). The patch is small and goes into the *next* build, not the card
