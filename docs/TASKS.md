@@ -17,9 +17,10 @@ next; run it at the start of every run and after finishing or blocking any task.
   * OWNER and ARCH tasks are never Hermes's to do.
 * **Every run, in order:**
   1. If no build is running, start the top ready BUILD task.
-  2. Work the top ready HANDS task.
-  3. If HANDS has nothing ready, or is waiting, work the top ready DESK task.
-  "Top" means the lowest P, then the earliest row.
+  2. Work whichever of the top ready HANDS task and the top ready DESK task has the higher priority (P0 beats P1).
+     On a tie, HANDS goes first, because the XO is the scarcer resource.
+  3. While that task waits (a build, a reboot, the owner), work the other one.
+  "Top" means the lowest P, then the earliest row. `tools/next-task.py` prints this choice as "DO NEXT".
 * **Pre-emption:** when a higher-priority task becomes ready (an owner task just turned `done`), finish the current
   step, release the lock and switch. When you see the owner did an `O*` task (bootid change, a status line, a
   message), mark it `done` yourself.

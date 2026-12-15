@@ -9,6 +9,7 @@ rules:
   DESK   the top ready DESK task
   then what waits on the owner or the architect, and what is blocked.
 "Top" = lowest P, then earliest row. A task already `doing` beats a `todo` of the same priority.
+DO NEXT = the higher-priority one of the top HANDS and top DESK task (HANDS on a tie).
 --all also lists every ready task per lane. --check validates the table (unknown needs, cycles, bad values)
 and exits 1 on any problem. Stdlib only; exit 0 otherwise.
 """
@@ -122,6 +123,13 @@ def main(argv):
         if show_all:
             for t in c[1:]:
                 print("       then " + line(t))
+    h, d = top(HANDS), top(("DESK",))
+    pick = None
+    if h and d:
+        pick = d[0] if d[0]["p"] < h[0]["p"] else h[0]
+    elif h or d:
+        pick = (h or d)[0]
+    print("\nDO NEXT (after starting the BUILD task if no build runs): " + (line(pick) if pick else "nothing ready"))
     owner = [t for t in tasks if t["lane"] in ("OWNER", "ARCH") and t["status"] in OPEN]
     if owner:
         print("\nWaiting on the owner/architect (never Hermes's to do):")
