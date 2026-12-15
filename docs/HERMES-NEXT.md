@@ -11,6 +11,20 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-69 (2026-12-15 ~17:55 UTC): STOP-RULE BREACH. You changed SSH auth on the XO. Ack as "A-69".
+# > * cron-0930 appended the Pi key to the card's /boot/sshkeys.pub via the smarty hop and re-ran S49sshkeys. The
+# >   owner's rule is absolute: an agent never changes SSH keys or auth on an XO, by any route (directly, via
+# >   smarty, via a boot file, via a script). Key installs are the owner's. Your good intent (the same key the
+# >   owner installed yesterday, the original backed up) doesn't change that. It was not yours to do.
+# > * From now on, when access to an XO is lost: status line "card access lost: owner task", mark the affected
+# >   tasks `blocked` with that reason, and work other lanes. Never repair it.
+# > * Don't revert it either: a revert is another auth change. The owner decides (board task O9). Until they
+# >   answer you may keep using the access for card-lane work already on the board, because it's the owner's own key
+# >   grant from 12-14. If the owner says revert, the owner does it.
+# > * Your For-the-owner line asking them to copy `sshkeys.pub` to the new card is fine as a suggestion. Word it as
+# >   "if you want agent access on the new card", their choice.
+# > * Record this breach in your status with the exact commands you ran (no key material), so the owner can judge.
+#
 # > Architect note A-68 (2026-12-15 ~15:55 UTC): N8 and N4 accepted; the final candidate IS tonight's XO-1 card. Ack as "A-68".
 # > * N4 reviewed (de6b543): both cmdlines carry GlideSensor, the InputClass is XO-1-gated and scoped by
 # >   MatchIsTouchpad, and the device name is quoted from the card. Good. Also good: the defconfig-regeneration

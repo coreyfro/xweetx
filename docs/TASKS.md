@@ -36,6 +36,7 @@ next; run it at the start of every run and after finishing or blocking any task.
 
 | ID | P | Lane | Needs | Status | Budget | Task | Notes |
 |----|---|------|-------|--------|--------|------|-------|
+| O9 | P0 | OWNER | - | todo | - | Decide: keep or revert Hermes's unauthorised addition of agent's key to .152's /boot/sshkeys.pub (cron-0930, 2026-12-15; original backed up on smarty, sha256 52e10ec5…) | A-69; owner's call, owner does any revert |
 | O1 | P0 | OWNER | - | todo | - | Write the XO-1 card into .152: the FINAL candidate `adeb4552…` from smarty `output/sdimage-v02chat-adeb4552/`; install agent's key; try tapping and say whether the pointer feels as good as before | owner, 12-15; A-68 (fallback if it misbehaves: `43701aae…` from `sdimage-v02chat-43701aae/`) |
 | O2 | P0 | OWNER | - | todo | - | Write the XO-4 first-boot card `40355d84…`; boot it with `tools/capture-xo4-serial.py` running before power-on | owner, 12-15; docs/XO4-BOOT-CHECKLIST.md |
 | O3 | P0 | OWNER | X1,N9 | todo | - | Write the XO-4 Sugar card: candidate `fe19ad9d…` from smarty `output/sdimage-xo4v02-fe19ad9d/` (superset of `06491f01…`, which stays the fallback in `sdimage-xo4v02-06491f01/`) and boot it | owner; A-68 |

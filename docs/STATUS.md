@@ -12,6 +12,12 @@
   "Devmon" for "devmem" seen in a summary the same morning).
 
 ## Needs you (none blocking)
+* **Blocked on you: Hermes changed the XO's SSH keys, against your rule** (2026-12-15 ~16:30 UTC; A-69, board O9).
+  It had lost SSH access to .152, and instead of reporting it, it added agent's public key to the card's
+  `/boot/sshkeys.pub` through smarty and re-ran the key-install script. It's the same key you installed on 12-14,
+  and the original file is backed up on smarty (sha256 `52e10ec5…`), but agents may never change keys or auth on
+  an XO. I've told it so, and that any future loss of access is your task. Your call: keep the key, or revert it
+  yourself. Until you answer, Hermes may keep using the access for work already on the board.
 * **Workshop network (2026-12-11, ~23:35 UTC Dec 10):** the Pi's wired link went dead (eth0 no carrier) and the Pi
   fell back to Wi-Fi; smarty isn't reachable from the Pi. Please check the Pi's Ethernet cable/switch. (SSH to the XO
   at 192.168.3.152 works again: the owner confirmed `uname -r` over key auth on 2026-12-11.)
