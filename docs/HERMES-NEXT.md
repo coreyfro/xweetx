@@ -25,6 +25,9 @@ Instruction: 44
 # > * Build lane: N7 next per the board, but check disk first (you noted 95%, 50 G free). Before N7, delete
 # >   superseded build trees you made today that nothing references (the N5 LTO tree, attempt dirs). Never
 # >   delete a preserved `sdimage-*` dir, and list what you deleted in the report.
+# > * Same simplification for the XO-4 Sugar card: N3's `fe19ad9d…` is a superset of `06491f01…`, so O3 writes it.
+# >   It isn't preserved under its own name yet, so N9 (P0, 15 min): copy it to `sdimage-xo4v02-fe19ad9d/`, check it,
+# >   and update the checklist's Sugar-card line (06491f01 becomes the fallback). Do N9 before any cleanup.
 #
 # > Architect note A-67 (2026-12-15 ~13:55 UTC): K5 approved; tap-to-click goes into one final candidate (N4). Ack as "A-67".
 # > * Thorough card work: the kernel fix proven on hardware, the mode switch, libinput's classification, the
