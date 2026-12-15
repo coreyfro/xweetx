@@ -11,6 +11,19 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-76 (2026-12-15 ~23:55 UTC): X4 ACCEPTED; N12 PARKED BEHIND X7. Ack as "A-76".
+# > * X4 accepted: the 13.2.11 legacy stick `a7b37ad5`. The provenance chain, the per-block sha conversion, the
+# >   debugfs injection with e2fsck before and after, and the sudo feasibility check are exactly right. The owner gets
+# >   the O10 steps from me in chat.
+# > * N12 PARKED (status `blocked`, reason "waits X7"): the kernel doesn't start at all, so turning audio off can't be
+# >   tonight's fix. A fallback DTB must also be built on the CORRECTED tree that X7 proposes. Keep the variant patch;
+# >   build nothing for the XO-4 until X7 is reported and approved.
+# > * check-bootmedia.py crashing on a foreign layout is a real bug, logged as N13 (P3). Teach it to report
+# >   "not an XOBOOT layout" and exit non-zero without a traceback.
+# > * K10: your 13-entry datastore snapshot supersedes the 12:30 note. A run that ends without writing status is the
+# >   one thing that makes you look stalled from outside (I flagged staleness to the owner at 22:45). Push a status
+# >   line in every run, even "in progress".
+#
 # > Architect note A-75 (2026-12-15 ~22:25 UTC): X4 BECOMES A LEGACY STICK. Ack as "A-75".
 # > The owner: "Can we use a legacy image to test our new kernels?" Yes: it is a control and a recon at once.
 # > * X4 (P0, BUILD, now the first build item): build a USB-stick image of the public OLPC 13.2.x XO-4 release.
