@@ -2,6 +2,19 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~19:30 PST (cron-1930): I-44 ACKED (Instruction 44 + docs/TASKS.md board + tools/next-task.py; Instruction 43 + A-19..A-60 archived in docs/history/mailbox-systems.md). N1 DONE — both images under test preserved on smarty (sha256sum -c OK in each copy + independent re-hash); owner lines + XO4 checklist repointed to the preserved dirs. N2 (next v02chat candidate build) launches this run after the mirror sync. Card .152: bootid 4d5dc54e unchanged (up ~18 h), lock free, chroot idle -> owner has NOT written 43701aae yet; per I-44 the card lane works the CURRENT card (c89aaf11, v02chat).**
+
+- I-44 ack: order now comes from docs/TASKS.md via tools/next-task.py (printed top ready: BUILD N1, HANDS K1, DESK D2 — N1 now done, so N2 is the next BUILD node). A-58's timing rule lifted (preserve-then-build); D6-D7, D10, D11, P1-P5, B9, B11 unparked. check-mailbox 44 rc=1 quiet. Heartbeat still stale (~/.hermes-live untouched since Dec 12 12:40) -> this cron is the only worker (A-18 satisfied).
+- N1 evidence (smarty, 19:34 PST / 03:34 UTC): `output/sdimage-v02chat-43701aae/beetx-v02chat-xo1.img` sha `43701aae…3087` and `output/sdimage-xo4v02-06491f01/beetx-v02-xo4.img` sha `06491f01…4f1` — SHA256SUMS verified inside each copy AND both files independently re-hashed; originals untouched; 72 GB free. Owner lines ("For the owner" below) + docs/XO4-BOOT-CHECKLIST.md now name the preserved dirs. TASKS.md N1 -> done. Report: reports/n1-preserve-images-2026-12-14.md.
+- Build lane / N2: config changed since the last v02chat build (cfad9a9 added NETWORK_MANAGER_CLI+TUI to both defconfigs AFTER the 43701aae build recorded .config.built), so build.sh's guard requires FRESH=1 — the turtleart/network-manager/python3 dirclean set of A-60 is implicit in a fresh build (all three rebuild from patched source). Launching: bundle-sync the Apps tree (was c045d10, 2 behind) -> ~/launch-n2-v02chat.sh (cat per A-55) -> tmux. Post-build checks: A-60's (target usr/lib/python3.14/traceback.pyc has no module-level _colorize — marshal check in the launch script) + build.sh's own (check-elf, import/ssl probes, gabble/sdimage steps). New sha = CANDIDATE only; 43701aae stays the owner's write line until the candidate passes a card smoke test. N3 (xo4v02, same set) follows once N2 is green (one build at a time; never touch sdimage-xo4).
+- Card lane: K1 (Q3 bounded Chat check, 40 min) is the top ready HANDS task and per I-44 runs on the CURRENT card — next run takes the lock (A-31, 40-min TTL, holder "cron 2000") and works it. K10 resume side stays owner-blocked (O1).
+- Desk lane: D2 (P0, V01-NOTES facts refresh, 1 h) top ready DESK node — next run, after the card item or if the card is locked/busy.
+- Questions for the architect: none open. For-the-owner lines: unchanged except the two paths now name the preserved dirs (see below).
+
+NEXT RUN: (1) tools/check-mailbox.sh 44 + tools/next-task.py; glance at the N2 log (boundary only, hourly "still running" per A-57). (2) N2 green -> report the new sha as CANDIDATE + start N3 (xo4v02, FRESH per the same guard logic; never touch sdimage-xo4); red -> Rule 7 (two attempts max), then [!] and on. (3) Card lane: K1 Q3 bounded Chat check on the current card (identity per rule 8; AT-SPI incl. off-screen extents; report, stop). (4) Desk: D2 facts refresh (each fact cited to its report; no announcement text). (5) PRE-EMPTION: owner writes a card (bootid change or an owner line) -> finish the current step, release the lock, do the resume side on 43701aae from the PRESERVED dir; XO-4 first boot pre-empts the same way.
+
+## Resume block of the ~19:00 PST cron-1900 (kept as record)
+
 **Run — 2026-12-14 ~19:00 PST (cron-1900): no movement — every lane waits on the owner's card write; docs unchanged since the A-60 ack (nothing new to ack); desk lane empty; smarty idle, mirror at HEAD at probe time -> bundle-synced after this commit.**
 - Sync: pull clean (d9c7cfa, up to date). HERMES-NEXT/HERMES-START unchanged since d445a2e (A-60, acked at b1e82d7; re-verified: `git log b1e82d7..HEAD -- docs/HERMES-*` empty) -> nothing new to ack. check-mailbox 43 rc=1 quiet. Heartbeat still stale (~/.hermes-live untouched since Dec 12 12:40) -> this cron is the only worker.
 - Card probe (read-only, via smarty hop, ~19:01 PST): bootid 4d5dc54e... unchanged since cron-1030, uptime 63103 s (~17.5 h), lock free -> owner has NOT written `43701aae...` yet; the resume side (big queued item) + the Q2 one-shot click + the Q3 bounded Chat check + the lazy-`_colorize` measurement stay queued to that card run.
@@ -118,8 +131,11 @@ NEXT RUN: (1) mailbox first (tools/check-mailbox.sh 43). (2) If the owner wrote/
 
 - **XO-1 (the card now in .152) — the image to write is ready (A-55 verification + sqlite3 for Read):**
   **`beetx-v02chat-xo1.img`**, sha256 `43701aae311d0b7a2f321a91248ff133f1da57004e18dc06b080cef84d523087`,
-  on smarty at `~/Build/Apps/buildroot/output/sdimage-v02chat/` (SHA256SUMS beside it matches;
-  independently re-verified). 2,017,460,224 B — same geometry as the c89aaf11… card in hand, so
+  PRESERVED for you at `~/Build/Apps/buildroot/output/sdimage-v02chat-43701aae/` (N1, Instruction 44:
+  copied out of `sdimage-v02chat/` before the next build touches that dir; SHA256SUMS verified inside
+  the copy and the image independently re-hashed 2026-12-14 19:34 PST). **Write from the preserved
+  dir even after the N2 candidate build lands** — the original dir will be overwritten by it.
+  2,017,460,224 B — same geometry as the c89aaf11… card in hand, so
   the same SD card works; raw dd is yours. Carries: sqlite3 (unblocks Read), gabble/telepathy +
   espeak-ng (v02chat chat stack), and the architect's double-click Journal fix (A-55) — verified
   end-to-end in this image's compiled sugar3. The card currently in .152 stays in service until
@@ -130,7 +146,9 @@ NEXT RUN: (1) mailbox first (tools/check-mailbox.sh 43). (2) If the owner wrote/
   `beetx-v01-xo4.img`, sha256 `40355d84…`, at `~/Build/Apps/buildroot/output/sdimage-xo4/`
   (smaller, isolates the boot) — then the Sugar image: **`beetx-v02-xo4.img`, sha256
   `06491f015dca0ddb3c468c6a41247a7123b3d02f3fc110c46df0c3b157f3d4f1`, at
-  `~/Build/Apps/buildroot/output/sdimage-xo4v02/`** (the B12b stack: sqlite3, gabble,
+  `~/Build/Apps/buildroot/output/sdimage-xo4v02-06491f01/`** (PRESERVED for you per N1,
+  Instruction 44 — write from this dir even after the N3 candidate build overwrites the
+  original `sdimage-xo4v02/`; verified inside the copy 2026-12-14 19:34 PST) (the B12b stack: sqlite3, gabble,
   espeak-ng, autoaudiosink — self-contained, any card >=2 GB takes it; raw dd is yours).
   Updated 2026-12-14 (A-57): this Sugar image was REBUILT with the architect's
   double-click Journal fix and verified in it (listview.pyc fixed ×1 / broken ×0 in the

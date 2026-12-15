@@ -19,7 +19,9 @@ whole serial session** and report it even if it succeeds. Time box: XO-4 v0.1 is
 
 Second card (the Sugar image — write it only if the first boot goes well; the recommended order
 is B12a first, A-53): **`beetx-v02-xo4.img`**, sha256 `06491f015dca0ddb3c468c6a41247a7123b3d02f3fc110c46df0c3b157f3d4f1`,
-smarty `~/Build/Apps/buildroot/output/sdimage-xo4v02/`. Two standing notes on it (2026-12-14,
+smarty `~/Build/Apps/buildroot/output/sdimage-xo4v02-06491f01/` (PRESERVED copy per N1,
+Instruction 44 — write from this dir even after the next xo4v02 build overwrites the original;
+SHA256SUMS verified inside the copy 2026-12-14 19:34 PST). Two standing notes on it (2026-12-14,
 `reports/a56-xo4-boot-prep-2026-12-14.md` + the A-57 rebuild): its rootfs passes the B12c QEMU proxy
 boot (userspace starts through the session launcher; the 2 console FAILs are a benign syslog
 double-start), and it now **carries the A-55 double-click fix** — rebuilt from `sugar3-dirclean`

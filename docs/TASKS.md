@@ -44,7 +44,7 @@ next; run it at the start of every run and after finishing or blocking any task.
 | O6 | P2 | OWNER | - | todo | - | Optional: a second XO-1 on the bench for Chat's share test between two XOs | owner's call |
 | R1 | P0 | ARCH | K10,X3,D2 | todo | - | v0.1 release-candidate decision per XO; hand to the owner for the announcement | architect |
 | A1 | P1 | ARCH | X2 | todo | - | XO-4 audio: fix the PLL/DTS if the boot shows clk-audio errors or silence | architect; A-52 |
-| N1 | P1 | BUILD | - | todo | 1 h | Preserve `sdimage-v02chat` and `sdimage-xo4v02` as `-43701aae`/`-06491f01` copies (`sha256sum -c` pass); point the owner lines and checklist at them | Instruction 44 N1 |
+| N1 | P1 | BUILD | - | done | 1 h | Preserve `sdimage-v02chat` and `sdimage-xo4v02` as `-43701aae`/`-06491f01` copies (`sha256sum -c` pass); point the owner lines and checklist at them | Instruction 44 N1 — DONE 2026-12-14 19:34 PST: both copies on smarty, `sha256sum -c` OK in each + independent re-hash (43701aae…/06491f01…); owner lines + checklist repointed; reports/n1-preserve-images-2026-12-14.md |
 | N2 | P1 | BUILD | N1 | todo | build | Next v02chat build: dirclean turtleart + network-manager + python3; A-58 addendum + A-60 checks; new sha is a CANDIDATE | A-58, A-60 |
 | N3 | P1 | BUILD | N1 | todo | build | Next xo4v02 build, the same set; never touch `sdimage-xo4` | A-58, A-60 |
 | N4 | P1 | BUILD | K5 | todo | build | Tap-to-click in the image (once K5's proposal is approved) | K5 must be `done` = approved |
