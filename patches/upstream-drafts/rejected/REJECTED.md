@@ -30,3 +30,19 @@ cancel — not upstream-worthy as written. The meshbox drop paths it defended
 against remain, but with 0006 their consequence (a request pinned forever)
 no longer exists: the pending response is cancelled and cleared at the 120 s
 mark. Evidence and the unit-level proof for 0006: reports/d13-cancel-getsecrets-2026-12-15.md.
+
+## 0014-traceback-import-_colorize-lazily.patch — DROPPED by the K2 card measurement (A-60 rule, 2026-12-15)
+
+Not an upstream draft — an in-tree Buildroot patch (was `patches/global/python3/0014-…`,
+committed 144a370 2026-12-14 as A-59's [?] proposal). Moved here per Instruction 44 K2's
+pre-committed decision rule: keep only at ≥ 0.5 s saved per process. Card measurement
+(cron-0530, bootid 4e6f3cfb, 3+3 runs per target): Calculate **+0.138 s** (generous
+outlier-excluded reading +0.32 s), jarabe.main **−0.008 s** — both under the bar. Root
+cause of the small number: `inspect`/`dataclasses` are imported by the app tree anyway,
+so only `_colorize`'s own ~0.31 s of self-time is unique to the stock path; C4's 1.26 s
+figure counted the shared subtree. The patch is output-identical and harmless (A-59 T3),
+just not worth shipping unproven. Note: N8 attempt 1 (launched 05:05 from a tree carrying
+0014) did include it via BR2_GLOBAL_PATCH_DIR; attempt 2 (relaunched by cron-0530 for the
+kernel-patch-wiring fix) builds from the tree WITHOUT it — the new candidate carries
+0006 + the hgpk kernel fix only. See reports/k2-traceback-card-measurement-2026-12-15.md
+§N8. Full evidence: report + captures in reports/k2-importtime-captures-2026-12-15/.

@@ -9,7 +9,7 @@ BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/board/xo1/
 BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/board/common/linux-common.fragment $(BR2_EXTERNAL_OLPC_MODERN_PATH)/board/xo1/linux.fragment"
 BR2_LINUX_KERNEL_BZIMAGE=y
 # our kernel patches for the XO-1 (the ADM8513 Pegasus rx fix: needs 6.18.63 or later)
-BR2_LINUX_KERNEL_PATCH="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/patches/linux-xo1"
+BR2_LINUX_KERNEL_PATCH="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/patches/linux-xo1 $(BR2_EXTERNAL_OLPC_MODERN_PATH)/patches/linux-xo1-6"
 BR2_PACKAGE_XDRIVER_XF86_VIDEO_GEODE=y
 BR2_PACKAGE_LINUX_FIRMWARE_LIBERTAS_USB8388_OLPC=y
 # WP-HW2: lbtf_usb.bin, the soft-MAC firmware for libertas_tf_usb (RAM-loaded, never flashed)
@@ -72,6 +72,7 @@ BR2_PACKAGE_AVAHI=y
 BR2_PACKAGE_AVAHI_DAEMON=y
 BR2_PACKAGE_NETWORK_MANAGER=y
 # nmcli and nmtui: the owner asked for both (2026-12-14), for checking Wi-Fi from Terminal without Sugar
+# (moved here from a hand-edit of configs/*_defconfig, cfad9a9 -- the defconfigs are GENERATED; 2026-12-15 cron-0530)
 BR2_PACKAGE_NETWORK_MANAGER_CLI=y
 BR2_PACKAGE_NETWORK_MANAGER_TUI=y
 BR2_PACKAGE_WPA_SUPPLICANT=y
