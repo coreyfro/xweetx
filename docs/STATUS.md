@@ -37,7 +37,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 ## Done while you were away
 - **XO-4 first boot under way (2026-12-15 ~21:00 UTC):** `beetx-v01-xo4.img` (`40355d84…`) written and powered on with
   the serial capture running. **Our card was never booted:** the screen photo at `ok boot` shows the firmware
-  (Q7P01, not the Q7C07 of the November recon) running a different olpc.fth (an Android one) from
+  (Q7P01: the owner had just flashed the developer-unlocked firmware; the November recon was on Q7C07) running a different olpc.fth (an Android one) from
   `sdhci@d4281000`, which hung loading its ramdisk. Next: boot our card by hand with `boot ext:\boot\olpc.fth`.
 - **XO-1 card `adeb4552…` written by the owner (~20:00 UTC):** Hermes's identity check passed; resume tests (K10) running.
 - **Graphics test done (K7, 2026-12-15 ~19:00 UTC):** the XO-1's geode driver does use 2D acceleration (EXA), but
