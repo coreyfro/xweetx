@@ -1,0 +1,52 @@
+From: XWEETX project
+Subject: [PATCH] package/python3: add an LTO option (B11/N5)
+
+Instruction 44 N5 (= Instruction 43 B11, architect note A-49): "B8's
+-Os build also gets a libpython with LTO (own dir). Sizes and
+check-elf." CPython 3.14's own configure carries --with-lto; this adds
+BR2_PACKAGE_PYTHON3_LTO (default n) so only the measurement flavour
+v01os-lto (board/common/sugar-v01os-lto.fragment, output/xo1-v01os-lto)
+turns it on and every shipped flavour keeps its current build.
+
+Verified on smarty 2026-12-14: the i586 musl toolchain (GCC 14.3.0)
+accepts -flto compile+link; CPython's configure rejects --with-lto=thin
+under gcc ("thin lto is not supported under gcc compiler"), so the
+option passes bare --with-lto (configure's default policy).
+
+diff --git a/package/python3/Config.in b/package/python3/Config.in
+index f9d3d3aa..390810f0 100644
+--- a/package/python3/Config.in
++++ b/package/python3/Config.in
+@@ -37,6 +37,14 @@ config BR2_PACKAGE_PYTHON3_PY_PYC
+ 
+ endchoice
+ 
++config BR2_PACKAGE_PYTHON3_LTO
++	bool "build with link-time optimisation"
++	help
++	  Pass --with-lto to Python's configure script, so the interpreter
++	  and libpython are compiled and linked with -flto. Link-time
++	  optimisation can shrink libpython and speed it up, at the cost
++	  of longer build times.
++
+ menu "core python3 modules"
+ 
+ comment "The following modules are unusual or require extra libraries"
+diff --git a/package/python3/python3.mk b/package/python3/python3.mk
+index 931ad3ba..e9a5ff56 100644
+--- a/package/python3/python3.mk
++++ b/package/python3/python3.mk
+@@ -91,6 +91,13 @@ else
+ PYTHON3_CONF_OPTS += --disable-lib2to3
+ endif
+ 
++ifeq ($(BR2_PACKAGE_PYTHON3_LTO),y)
++# B11 (A-49): CPython's own LTO switch. Bare --with-lto (configure's
++# default policy): under gcc, configure rejects --with-lto=thin.
++# Default n: only the v01os-lto measurement flavour enables it.
++PYTHON3_CONF_OPTS += --with-lto
++endif
++
+ ifeq ($(BR2_PACKAGE_PYTHON3_BERKELEYDB),y)
+ PYTHON3_DEPENDENCIES += berkeleydb
+ else
