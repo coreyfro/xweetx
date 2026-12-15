@@ -35,6 +35,11 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Sugar's own Wi-Fi join works** (2026-12-15 ~10:00 UTC, K4). Picking a network in the Neighborhood view and
+  typing its password connects, as long as the password goes in within 2 minutes. Past that, NetworkManager gives
+  up, but Sugar leaves the password box open, so a slow typist's password goes nowhere. Sugar never handles the
+  "cancelled" message; the fix is queued (D13), then the next candidate build (N8). Also: the optimised Python
+  library build worked with the proper fix (3% smaller, nothing shipped).
 - **The "striped screen" captures were our bug, and TurtleBlocks clicks work after all** (2026-12-15 ~05:00 UTC,
   A-61). Since 12-13, the tool that photographs the XO's screen read it in the wrong colour format (16-bit instead
   of X's 32-bit), so every capture looked striped. Re-read correctly, the old captures are crisp. They show that
