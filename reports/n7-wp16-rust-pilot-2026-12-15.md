@@ -1,8 +1,9 @@
 # N7 — WP-16 Rust pilot: powstatd (C/libdbus) vs powstatd-rs (Rust/std-only)
 
 Instruction 43 B9 / Instruction 44 N7 (A-68 build lane). 2026-12-15.
-Status: **code complete + parity-tested on the Pi; buildroot v01rust build RUNNING**
-(launched 09:04 PST, shared mode; attempt 1 died rc=4 at config validation — see §Build).
+Status: **CLOSED GREEN (cron-1030)** — attempt 2 finished 09:51 PST (~47 min, shared -j4);
+`exit 0` + inline postcheck + check-elf PASS. Milestone met: check-elf PASS + the i586
+stripped daemon sizes below (§Build result). Attempt 1 died rc=4 at config validation — see §Build.
 
 ## What was built
 
@@ -114,11 +115,47 @@ from 95% / 50 G free to 93% / 69 G free. No preserved `sdimage-*` dir was touche
 (adeb4552, b2013d03, 43701aae, fe19ad9d all still present). This is the only deletion
 verifiable after the fact; nothing else in the output tree changed name or vanished.
 
+## Build result (attempt 2 — CLOSED GREEN)
+
+Attempt 2 finished **09:51 PST** (~47 min wall, 09:04 launch; shared mode -j4 MemoryMax=4G).
+The launch script's INLINE postcheck wrote `exit 0` + the binary table into the log
+(`~/Build/Apps/build-logs/n7-v01rust-20261215-0904.log`, 202,169 lines; tail line
+`N7-LAUNCH-DONE rc=0`).
+
+**The B9 milestone numbers — i586 target, stripped:**
+
+| | powstatd (C/libdbus) | powstatd-rs (Rust/std-only) |
+|---|---|---|
+| size | **13,600 B** | **489,808 B** |
+| linking | dynamic, musl PIE (`/lib/ld-musl-i386.so.1`) | **static** (GNU/Linux i386) |
+| runtime deps | libdbus + libc on the image | none beyond the kernel (libc carried in-binary) |
+| sha256 | `8be39b7e8304…c2b542e12` | `1df694f14144…860582f5` |
+
+Ratio **~36×** (489,808 / 13,600), vs ~6.8× on the Pi's native x86-64 builds (67,952 vs
+461,152, §Test results): the gap widens on target because the C twin shrinks to 13.6 KB as
+a musl-dynamic PIE while the Rust twin's static binary carries all of std regardless of
+arch. Both are opt-level 2 / `-Os`-class buildroot defaults with no LTO or panic=abort
+tuning on either side — same flags both sides of the comparison as shipped, per the pilot's
+rule. The honest reading for WP-19: **on a 256 MB XO the C twin is ~36× smaller and needs a
+D-Bus stack the image already has; the Rust twin buys zero-crate hand-rolled wire protocol
+(§findings) at a 476 KB static footprint.** Which matters depends on whether the daemon is
+resident or on-demand — a card measurement question, below.
+
+Other checks from the same run: check-elf **PASS** (530 ELF files, 0 SSE / 0 half-float /
+0 3DNow!); import probe OK; kernel config check ok. rootfs.tar `d78dc272…`,
+rootfs.ext2 `ec3f2c42…` (recorded for reference; **no SD image** — the v01rust flavour is
+measurement-only by design, §What was built). libstdc++ present in the rootfs exactly as
+predicted (the `BR2_INSTALL_LIBSTDCPP` gate for host-rust*; it skews rootfs-size deltas vs
+v01os, NOT the daemon sizes — both binaries above are independent of it).
+
+Evidence preserved: smarty `build-logs/evidence-n7-green/` (both binaries + SHA256SUMS,
+shas match the log's postcheck table). tmux `n7-v01rust` killed after the run (rule 7 —
+smarty has no tmux sessions left). smarty `/home` 95% / 50 G free; the `xo1-v01rust` output
+tree is KEPT (a later card item per B9 may want the daemons from it; nothing deleted this
+run).
+
 ## What remains for N7
 
-1. Build completes (ETA hours; shared mode): expect `build.sh exit 0` + check-elf PASS
-   + the INLINE postcheck's binary table in the log.
-2. Record the i586 stripped sizes (powstatd vs powstatd-rs) — the B9 comparison numbers.
-3. TASKS.md N7 → done; report the candidate-free result (no SD image from this flavour).
-4. If red: diagnose per the N5/N3 precedent (evidence dir; rule 7 attempt counting —
-   attempt 1 never compiled, so it does not count as an in-scope build attempt).
+Nothing — closed. The card-side follow-ups B9 defers are **not** N7 rows: a battery-rich
+GetState readout and a resident-vs-on-demand footprint measurement on an XO belong to the
+later card item B9 names (they need real power_supply data; see §Limitations).
