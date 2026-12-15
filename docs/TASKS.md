@@ -1,0 +1,75 @@
+# Task board
+
+The single queue for Hermes, the owner and the architect. `tools/next-task.py` reads this file and says what to do
+next; run it at the start of every run and after finishing or blocking any task.
+
+## How it works
+
+* **Priority:** P0 = v0.1 can't ship without it. P1 = v0.1 quality, or it unblocks a P0. P2 = performance and v0.2.
+  P3 = future work and the dream (compiled Sugar, XIOX, surveys).
+* **Needs:** a task is *ready* when every task it names is `done`. Owner tasks (`O*`) and architect tasks (`A*`) are
+  nodes in the same graph, so a task that waits on the owner simply isn't ready yet, and work flows around it.
+* **Lanes** are resources that run in parallel:
+  * BUILD is smarty, one build at a time, in the background.
+  * HANDS is a physical XO: `CARD` (.152), `XO4` (the XO-4) and `STOCK` (.118, read-only). Only one is worked at a
+    time.
+  * DESK is the Pi.
+  * OWNER and ARCH tasks are never Hermes's to do.
+* **Every run, in order:**
+  1. If no build is running, start the top ready BUILD task.
+  2. Work the top ready HANDS task.
+  3. If HANDS has nothing ready, or is waiting, work the top ready DESK task.
+  "Top" means the lowest P, then the earliest row.
+* **Pre-emption:** when a higher-priority task becomes ready (an owner task just turned `done`), finish the current
+  step, release the lock and switch. When you see the owner did an `O*` task (bootid change, a status line, a
+  message), mark it `done` yourself.
+* **Stuck:** two attempts or twice the budget, or a missing answer, means status `blocked` with the reason in the
+  Notes column. Then run `tools/next-task.py` again. A task that ends in a proposal for the architect gets status
+  `ask`. The architect turns it `done` (approved) or `dropped`, and anything that needs it becomes ready then.
+* **Status values:** `todo`, `doing`, `done`, `blocked`, `ask`, `dropped`. Hermes edits Status and Notes only. New
+  rows, priorities and needs are the architect's. Commit the board with every status change.
+* **Detail:** each task's full instructions are in the note named in Notes (A-xx notes are in
+  `docs/history/mailbox-systems.md`; Instruction 44 is in `docs/HERMES-NEXT.md`).
+
+## Tasks
+
+| ID | P | Lane | Needs | Status | Budget | Task | Notes |
+|----|---|------|-------|--------|--------|------|-------|
+| O1 | P0 | OWNER | - | todo | - | Write the XO-1 card `43701aae…` (from `sdimage-v02chat-43701aae/` once N1 is done) into .152; install agent's key | owner, 12-15 |
+| O2 | P0 | OWNER | - | todo | - | Write the XO-4 first-boot card `40355d84…`; boot it with `tools/capture-xo4-serial.py` running before power-on | owner, 12-15; docs/XO4-BOOT-CHECKLIST.md |
+| O3 | P0 | OWNER | X1 | todo | - | Write the XO-4 Sugar card `06491f01…` (from `sdimage-xo4v02-06491f01/` once N1 is done) and boot it | owner |
+| O4 | P0 | OWNER | - | todo | - | Decide on an XO-1-only v0.1 if the XO-4 hasn't booted Sugar by 2026-12-16 | owner; SPEC section 10 |
+| O5 | P1 | OWNER | N2 | todo | - | Write the candidate XO-1 image from N2 to a card for its smoke test | owner, when convenient |
+| O7 | P3 | OWNER | N6 | todo | - | Write the `v02cy` image to a card for the compiled-Sugar A/B | owner, when convenient |
+| O6 | P2 | OWNER | - | todo | - | Optional: a second XO-1 on the bench for Chat's share test between two XOs | owner's call |
+| R1 | P0 | ARCH | K10,X3,D2 | todo | - | v0.1 release-candidate decision per XO; hand to the owner for the announcement | architect |
+| A1 | P1 | ARCH | X2 | todo | - | XO-4 audio: fix the PLL/DTS if the boot shows clk-audio errors or silence | architect; A-52 |
+| N1 | P1 | BUILD | - | todo | 1 h | Preserve `sdimage-v02chat` and `sdimage-xo4v02` as `-43701aae`/`-06491f01` copies (`sha256sum -c` pass); point the owner lines and checklist at them | Instruction 44 N1 |
+| N2 | P1 | BUILD | N1 | todo | build | Next v02chat build: dirclean turtleart + network-manager + python3; A-58 addendum + A-60 checks; new sha is a CANDIDATE | A-58, A-60 |
+| N3 | P1 | BUILD | N1 | todo | build | Next xo4v02 build, the same set; never touch `sdimage-xo4` | A-58, A-60 |
+| N4 | P1 | BUILD | K5 | todo | build | Tap-to-click in the image (once K5's proposal is approved) | K5 must be `done` = approved |
+| N5 | P3 | BUILD | - | todo | build | B11: `libpython` with LTO on B8's `-Os` config, own dir; sizes, check-elf | A-49 |
+| N6 | P3 | BUILD | D5 | todo | 6 h | P3 build step: flavour `v02cy` (cythonized sugar3), own dir, size delta | A-49 |
+| N7 | P3 | BUILD | - | todo | 6 h | B9: Rust pilot (battery/power daemon, Rust and C), check-elf, stripped sizes | Instruction 43 B9 |
+| K10 | P0 | CARD | O1 | todo | 3 h | Resume side on `43701aae…`: identity (rule 8), C3+ resume columns, P1 double-click end to end, Terminal retry with on-screen check, Read row | A-55, A-57 |
+| K1 | P1 | CARD | - | todo | 40 min | Q3: bounded Chat check (Gtk.Entry and the Off-line alert in AT-SPI, incl. off-screen); report, stop | A-58 Q3 |
+| K4 | P1 | CARD | - | todo | 2 h | C7(c): Sugar Wi-Fi join with A-43 evidence, one honest try; robot-ap rules | A-43; fail = known wart |
+| K5 | P1 | CARD | - | todo | 1 h | D10 tap-to-click: driver, `xinput set-prop` live test, propose the image line (status `ask`) | A-47 |
+| K11 | P1 | CARD | O5 | todo | 2 h | Smoke test of the N2 candidate card (nine activities + TB paste row + nmcli/nmtui + `_colorize` importtime) | A-58, A-60 |
+| K2 | P2 | CARD | - | todo | 1 h | P2 card measurement on the current card (patched traceback.py from tmpfs; 3 with/3 without; drop if under 0.5 s) | Instruction 44 K2 |
+| K3 | P2 | CARD | - | todo | 20 min | Q2: one TB toolbar click at framebuffer-measured coordinates; F1 closes either way | A-58 Q2 |
+| K6 | P2 | CARD | - | todo | 3 h | C5: WP-19 profile (boot phases, one reboot allowed; top 15 RSS/PSS; zram after 3 activities) | Instruction 43 C5 |
+| K7 | P2 | CARD | - | todo | 2 h | C6: geode 2D accel/Xv and x11perf geode vs fbdev, 3 runs each | Instruction 43 C6 |
+| K8 | P3 | CARD | - | todo | 2 h | P4: the zygote ceiling, tmpfs only, with the X-socket hazard handled | A-49 P4 |
+| K12 | P3 | CARD | O7 | todo | 2 h | P3 card A/B: `v02cy` vs v02chat (import, launch, RSS, smoke); keep only at 10%+ | A-49 P3 |
+| X1 | P0 | XO4 | O2 | todo | 2 h | Read the XO-4 first boot: capture log, screen, pstore; what booted, what didn't; audio per the checklist | XO4-BOOT-CHECKLIST |
+| X2 | P1 | XO4 | X1 | todo | 1 h | XO-4 audio check / fallback per A-52 | A-52 |
+| X3 | P0 | XO4 | O3 | todo | 3 h | XO-4 Sugar smoke test (nine activities) on `06491f01…` | A-50 B12 |
+| S1 | P3 | STOCK | - | todo | 3 h | C8: M2b on the stock XO (.118, OLPC OS 8.2), read-only, non-protocol label | A-40, A-45, A-46 |
+| D2 | P0 | DESK | - | todo | 1 h | V01-NOTES facts refresh per XO, each fact with its report; no announcement text (refresh again after K10/X3) | Instruction 44 D-b |
+| D1 | P2 | DESK | - | todo | 1 h | P1: import cost by cause, from the C4 captures | A-49 P1 |
+| D7 | P2 | DESK | - | todo | 6 h | XIOX: renderer launcher and installer in a container on the Pi (never smarty) | Instruction 43 D7; the milestone |
+| D5 | P3 | DESK | - | todo | 3 h | P3 Pi step: Cython on sugar3's pure-Python modules; what compiles, imports, registers GTypes | A-49 P3 |
+| D11 | P3 | DESK | - | todo | 2 h | Activity survey for v0.3 (30 activities, value per MiB) | A-49 D11 |
+| D6 | P3 | DESK | - | todo | 3 h | WP-12 conformance tests against our activities | Instruction 43 D6 |
+| D9 | P3 | DESK | K2,K8,K12 | todo | 1 h | P5: the compiled-Sugar write-up | A-49 P5 |
