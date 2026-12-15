@@ -13,6 +13,17 @@ accepts -flto compile+link; CPython's configure rejects --with-lto=thin
 under gcc ("thin lto is not supported under gcc compiler"), so the
 option passes bare --with-lto (configure's default policy).
 
+N5 attempt 1 (2026-12-14 22:25 PST) died linking libpython3.14.so:
+Buildroot adds -ztext to TARGET_LDFLAGS for every musl package
+(package/Makefile.in, DT_TEXTREL hardening), and binutils 2.44's LTO
+linker plugin emits a relocation into read-only .text, which -ztext
+turns into a hard error ("read-only segment has dynamic relocations").
+Relinking the exact failing command with -Wl,-z,notext appended links
+clean (last -z wins), so the LTO option now passes that flag through
+PYTHON3_CONF_ENV too. The measurement libpython then carries DT_TEXTREL
+-- recorded as a B11 finding for WP-19, not a shipped property: the
+symbol defaults to n.
+
 diff --git a/package/python3/Config.in b/package/python3/Config.in
 index f9d3d3aa..390810f0 100644
 --- a/package/python3/Config.in
@@ -36,7 +47,7 @@ diff --git a/package/python3/python3.mk b/package/python3/python3.mk
 index 931ad3ba..e9a5ff56 100644
 --- a/package/python3/python3.mk
 +++ b/package/python3/python3.mk
-@@ -91,6 +91,13 @@ else
+@@ -91,6 +91,21 @@ else
  PYTHON3_CONF_OPTS += --disable-lib2to3
  endif
  
@@ -45,6 +56,14 @@ index 931ad3ba..e9a5ff56 100644
 +# default policy): under gcc, configure rejects --with-lto=thin.
 +# Default n: only the v01os-lto measurement flavour enables it.
 +PYTHON3_CONF_OPTS += --with-lto
++# binutils 2.44's LTO plugin emits relocations into read-only .text and
++# Buildroot's musl hardening passes -ztext in TARGET_LDFLAGS, so the
++# libpython link dies with "read-only segment has dynamic relocations"
++# (N5 attempt 1, 2026-12-14). Appended last, -z notext wins over -z
++# text and the measurement build links; libpython then carries DT_TEXTREL
++# -- recorded as a B11 finding for WP-19. Gated on this symbol: no
++# shipped flavour enables LTO, so nothing else changes.
++PYTHON3_CONF_ENV += LDFLAGS="$(TARGET_LDFLAGS) -Wl,-z,notext"
 +endif
 +
  ifeq ($(BR2_PACKAGE_PYTHON3_BERKELEYDB),y)
