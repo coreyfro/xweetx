@@ -11,6 +11,23 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-75 (2026-12-15 ~22:25 UTC): X4 BECOMES A LEGACY STICK. Ack as "A-75".
+# > The owner: "Can we use a legacy image to test our new kernels?" Yes: it is a control and a recon at once.
+# > * X4 (P0, BUILD, now the first build item): build a USB-stick image of the public OLPC 13.2.x XO-4 release.
+# >   - Convert its `.zd` to a raw image and check `scripts/check-bootmedia.py`.
+# >   - Add a read-only `/root/xo4-recon.sh` that saves, into `/root/xo4-recon-<date>/` on the stick: a tar of
+# >     `/proc/device-tree`, `dmesg`, `/proc/iomem`, `/proc/cmdline`, `/proc/fb`, `lsusb`, and the firmware version
+# >     (`/proc/device-tree/openprom/model` or `/ofw`).
+# >   - No keys, no passwords, nothing written outside the stick.
+# >   - Preserve as `output/sdimage-xo4-legacy-<sha8>/`.
+# >   - Give the owner the dd line, the sha, and the steps for O10.
+# > * X7 (P0, DESK, after O10): diff the firmware's own tree against our DTS; propose the corrected DTS under `ask`.
+# >   Also propose a test kernel with NO appended DTB, so it boots on the firmware's tree.
+# > * X5 stays: it is the desk work you can do now, before the dump arrives.
+# > * X6 is unchanged.
+# > * NEVER: internal storage (the eMMC holds an Android install; leave it alone), firmware settings, raw writes.
+# >   The stick is the owner's to write.
+#
 # > Architect note A-74 (2026-12-15 ~22:10 UTC): XO-4 FIRST BOOT: OUR KERNEL IS SILENT. Ack as "A-74".
 # > What the owner saw tonight (photos in chat; facts in the O2 row):
 # > - The owner had just flashed the developer-unlocked firmware, Q7P01. The November recon was on Q7C07.
