@@ -20,7 +20,7 @@ Instruction: 44
 # >   board's `ask` step. The rule stands: an image change not on the board ends in `ask`, even when you're sure.
 # > * Two fixes from me: the patch had `---diff --git` on one line (fine for `patch`, broken for `git am`, which
 # >   the owner will use upstream), and the message now says when it broke. I also added
-# >   `patches/upstream-drafts/0005-…` (no Signed-off-by; the owner sends it, with a `Fixes:` tag he picks).
+# >   `patches/upstream-drafts/0005-…` (no Signed-off-by; the owner sends it, with a `Fixes:` tag they pick).
 # >   `git apply --check` passes against v6.18's psmouse-base.c.
 # > * K5 continues. With `hgpk_init` live, check whether tap-to-click needs anything more: the hgpk mode
 # >   (`hgpk_mode=mouse` is the default) and the X input driver's tapping option. Test the new kernel on the card
