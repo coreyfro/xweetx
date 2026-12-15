@@ -35,6 +35,12 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Tonight: ONE XO-1 card, the final candidate `adeb4552…`** (2026-12-15 ~15:55 UTC, A-68). It holds everything:
+  the Journal fix, Read's database, the TurtleBlocks paste fix, `nmcli`/`nmtui`, the Wi-Fi password-box fix, the
+  touchpad kernel fix and tap-to-click. It's on smarty in `output/sdimage-v02chat-adeb4552/`. Write it into .152,
+  install agent's key, try tapping, and tell us whether the pointer feels as good as before. If anything is off,
+  the older `43701aae…` is preserved in `output/sdimage-v02chat-43701aae/`. The XO-4 first boot is unchanged
+  (`40355d84…`, capture script running before power-on).
 - **Tap-to-click is found and fixed, pending your finger** (2026-12-15 ~13:55 UTC, K5). The kernel fix works
   on the real touchpad. Tapping also needs the pad switched to its "GlideSensor" mode plus one X setting, and
   Hermes proved both live on the XO. Both go into one final candidate image (N4), along with the Wi-Fi
