@@ -19,6 +19,8 @@ cp "$X4/rootfs.ext4" "$W/input/xo4-rootfs.ext4"
 GENIMAGE=$BR/output/xo1/host/bin/genimage
 # genimage calls mkdosfs, mcopy, mke2fs: use the host tools Buildroot built
 export PATH="$BR/output/xo1/host/bin:$BR/output/xo1/host/sbin:$PATH"
+# N10/A-70: no SSH key material may ship in the image inputs (boot tree, rootfs, root skeleton)
+"$EXT/tools/check-no-keys.sh" "$W"
 "$GENIMAGE" --config "$EXT/board/common/genimage-sd.cfg" --rootpath "$W/root" \
     --tmppath "$W/tmp" --inputpath "$W/input" --outputpath "$W"
 # Checksums: of the images, and of each boot file (to verify a written stick/card)

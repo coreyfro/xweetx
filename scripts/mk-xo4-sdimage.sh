@@ -50,6 +50,8 @@ if [ ! -x "$GENIMAGE" ]; then
 fi
 [ -x "$GENIMAGE" ] || { echo "no genimage (checked $O/host/bin and the xo1 fallback)" >&2; exit 1; }
 export PATH="$GH:$GS:$PATH"
+# N10/A-70: no SSH key material may ship in the image inputs (boot tree, rootfs, root skeleton)
+"$EXT/tools/check-no-keys.sh" "$W"
 "$GENIMAGE" --config "$EXT/board/common/$CFG" --rootpath "$W/root" \
     --tmppath "$W/tmp" --inputpath "$W/input" --outputpath "$W"
 ( cd "$W" && sha256sum "$IMG" > SHA256SUMS )

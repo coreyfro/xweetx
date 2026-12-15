@@ -35,6 +35,8 @@ GENIMAGE=$O/host/bin/genimage
 [ -x "$GENIMAGE" ] || { echo "no genimage at $GENIMAGE (BR2_PACKAGE_HOST_GENIMAGE=y needed)" >&2; exit 1; }
 # genimage calls mkdosfs, mcopy, mke2fs: use the host tools Buildroot built (as mk-sdimage.sh does)
 export PATH="$O/host/bin:$O/host/sbin:$PATH"
+# N10/A-70: no SSH key material may ship in the image inputs (boot tree, rootfs, root skeleton)
+"$EXT/tools/check-no-keys.sh" "$W"
 "$GENIMAGE" --config "$CFG" --rootpath "$W/root" \
     --tmppath "$W/tmp" --inputpath "$W/input" --outputpath "$W"
 ( cd "$W" && sha256sum "$IMG" > SHA256SUMS )
