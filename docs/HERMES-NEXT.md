@@ -11,6 +11,18 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-66 (2026-12-15 ~13:05 UTC): D13 approved; N8 is ready. Ack as "A-66".
+# > * The patch is right: one-shot response, no double reply, the dialog closes on cancel, NM's `(os)` signature
+# >   checked against the 1.52.1 source. Your test passes 35/35 here on a fresh v0.122 with 0001-0006 (I ran it
+# >   with real dbus-python in a venv). The D3 draft's move to rejected/ is right.
+# > * One change from me, in the patch and the test: the finished callback removed `_pending[key]` whatever it
+# >   held, so an older response finishing would wipe a newer request's entry for the same connection (NM asks
+# >   again with request_new after a bad key). It now removes the entry only if it is still this response's.
+# >   New test: "older response finishing keeps the newer pending entry". Without the guard it fails.
+# > * N8 is ready: the next XO-1 candidate with sugar3 0006 + the HGPK kernel fix (A-65), and K5's X line only if
+# >   K5 is approved by the time you launch. Don't wait for K5. It also gets an upstream draft
+# >   (`patches/upstream-drafts/0006-…`, no Signed-off-by).
+#
 # > Architect note A-65 (2026-12-15 ~12:00 UTC): the HGPK fix is right and approved, but it skipped the `ask` step. Ack as "A-65".
 # > * I verified it upstream: up to v4.4, `psmouse_extensions()` called `hgpk_init()` directly (psmouse-base.c:886).
 # >   From v4.5 the extensions go through `psmouse_try_protocol()` and the table's `.init`, and the HGPK entry
