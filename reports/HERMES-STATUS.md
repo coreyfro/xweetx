@@ -2,6 +2,24 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~21:30 PST (cron-2130): N3 DONE — next xo4v02 build GREEN (~21:21 PST): CANDIDATE sha `fe19ad9d…57d00` (beetx-v02-xo4.img); check-elf PASS (560 ELF, 0 newer-than-ARMv7); A-60 pyc marshal check + nmcli/nmtui presence re-run independently on smarty (tmux-pane pitfall, same as N2): both PASS; sha256sum -c OK in-dir; preserved dirs re-verified OK (06491f01 + 43701aae); sdimage-xo4 untouched. Docs unchanged since the 21:00 check (pull up-to-date at 629519d; A-61 already acked) -> nothing new to ack. Card lane: K3 (TB change via the sample chooser, P1, 1 h) taken this run — see below.**
+
+- Sync: pull clean (629519d, up to date; no unpushed commits before this one). Heartbeat stale (Dec 12 12:40) -> sole worker (A-18 satisfied). check-mailbox 44 rc=1 quiet.
+- N3 evidence (report: reports/n3-xo4v02-candidate-build-2026-12-14.md): build log 263,982 lines, error-grep clean (only salut/gibber deprecation noise); post-image DTB fix applied; A-60 marshal check PASS on target/usr/lib/python3.14/traceback.pyc; nmcli+nmtui at target/usr/bin; image 2,017,460,224 B (mk-script's "(357M)" label is cosmetic — checksum authoritative). CANDIDATE only: owner XO-4 Sugar write line stays 06491f01 (preserved) until a smoke test. TASKS.md N3 -> done. xo4 has no import-probe equivalent (A-50 recorded gap).
+- Preservation re-check pitfall recorded: `sha256sum -c /abs/path/SHA256SUMS` from another cwd gives spurious mismatch warnings (relative entries); run from INSIDE each dir. Both preserved dirs verified OK this way.
+- Mirror bundle-sync (deferred while N3 ran) executes right after this push.
+- Card lane: **K3 IN PROGRESS this run** (lock holder "cron 2130 K3"): TB change via the sample chooser — Load example -> pick a sample -> Stop; saved TB entry must differ from the 134 B baseline; 32-bpp fb capture via smarty hop for on-screen evidence. Result + evidence will be appended below or carried to NEXT RUN if the 40-min lock expires mid-work (A-31: release or renew, never leave it held).
+- Questions for the architect: none open. F3 disposition still the architect's call (Q3 evidence chain complete per K13 report §3).
+- For the owner: unchanged — N2 candidate `7b31ad27…` ready for an optional O5 smoke-test write; the 43701aae + 06491f01 write lines stand; N3 candidate `fe19ad9d…` is CANDIDATE-only (no owner action queued on it today).
+
+NEXT RUN: (1) tools/check-mailbox.sh 44 + tools/next-task.py. (2) Card lane: finish K3 if still open (or read this run's K3 result below), then K4 (C7(c) Wi-Fi join, 2 h — pitfall: clear stale /tmp/xweetx-rbap-up-ok BEFORE arming the revert fuse; robot-ap rules A-26/A-19) or K5 (D10 tap-to-click, 1 h) per the board. (3) Desk: D2 facts refresh (P0, 1 h) still pending — it is the top DESK node and unblocked. (4) PRE-EMPTION: owner writes a card (bootid change or an owner line) -> finish the current step, release the lock, do the resume side on 43701aae from the PRESERVED dir; XO-4 first boot pre-empts the same way.
+
+### K3 result (this run)
+
+(see append below — filled at K3 completion or marked carried-forward)
+
+## Resume block of the ~21:00 PST cron-2100 (kept as record)
+
 **Run — 2026-12-14 ~21:00 PST (cron-2100): A-61 ACKED + K13 DONE — fixed fb decode verified on a full frame (4,320,000 bytes, crisp to row 899, zero stripe-alternation); both archived raws re-decoded byte-identical with the sample chooser OPEN confirmed (F1 void stands; identical pair consistent with F2's paste no-op); fb verdicts re-judged: F3 → body blank BY DESIGN + entry field renders with the "You must be connected to a friend before starting to chat." placeholder (alert-as-dialog still absent; Q3 fully evidenced, disposition = architect's call); Dec-13 mush → void (crop lost, broken decoder; re-shoot folds into K3); Terminal [!] stands (no archived fb evidence; on-screen channel now proven for the retry). N3 (xo4v02) RUNNING on smarty (kernel-compile stage at the 21:15 probe). Card .152: bootid 4d5dc54e unchanged, lock taken+released cleanly, one new empty Chat stop-save entry (d79e4f22, 18 B baseline shape).**
 
 - Sync: pull clean (bb72d85, up to date). A-61 acked (this line): Q-K1-1 answered (stripes were our decoder; F1 void; Q2 closed), Q-K1-2 answered (no direct-launch stderr capture; shell.log channel enough — not chased). Heartbeat stale (Dec 12 12:40) -> sole worker (A-18 satisfied). check-mailbox 44 rc=1 quiet.
