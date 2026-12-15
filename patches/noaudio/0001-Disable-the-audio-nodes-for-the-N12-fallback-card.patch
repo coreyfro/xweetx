@@ -1,0 +1,50 @@
+# N12-NOAUDIO variant patch (A-72, Instruction 44 task board N12) — MANUAL application only.
+#
+# What: adds status = "disabled" to sspa0, adma0 and sound-card in
+#       board/xo4/mmp3-olpc-xo-4.dts (each line carries the N12-NOAUDIO marker;
+#       grep -c 'N12-NOAUDIO' on the patched file must be 3).
+# Why:  the XO-4 no-audio fallback card. If the owner's XO-4 boot hangs or oopses in
+#       the audio probe (A-52 clock-risk watch / clk-audio PLL), this is the rebuild
+#       that proceeds without sound. The shipped DTS stays as it is: this file is NOT
+#       part of any build's patch set — patches/noaudio/ is inert (buildroot only
+#       auto-applies patches/global/ via BR2_GLOBAL_PATCH_DIR and package/<pkg>/ dirs).
+# How:  apply to a PRISTINE checkout of the build tree right before an N12 build:
+#         git apply patches/noaudio/0001-Disable-the-audio-nodes-for-the-N12-fallback-card.patch
+#       pristine precondition: sha256 of board/xo4/mmp3-olpc-xo-4.dts is
+#         2dba4a88c1db0f88b9055f5a929a861dfb32f3c9a83b7c7243f8098cee5cabd8
+#       after the image is built AND preserved, revert the tree:
+#         git checkout -- board/xo4/mmp3-olpc-xo-4.dts
+#       the DTB must be rebuilt FROM the patched DTS — an incremental build can keep a
+#       stale copied DTB (buildroot copies the custom DTS at the kernel build step, which
+#       a stamp cache skips), so force it (linux-dirclean) and prove the result from the
+#       BUILT DTB (decompile; the three nodes show disabled), never from the source.
+# Scope note: audio-codec@1a (rt5631 on twsi1) stays enabled — A-72 names exactly three
+#       nodes. With sound-card disabled the codec has no DAI link and cannot form a
+#       PCM stream; its i2c probe does not touch the audio PLL.diff --git a/board/xo4/mmp3-olpc-xo-4.dts b/board/xo4/mmp3-olpc-xo-4.dts
+index 98a8f4a..b72caa8 100644
+--- a/board/xo4/mmp3-olpc-xo-4.dts
++++ b/board/xo4/mmp3-olpc-xo-4.dts
+@@ -313,6 +313,7 @@
+ 			#dma-cells = <1>;
+ 			asram = <&asram>;
+ 			iram = <&asram>;
++			status = "disabled";	/* N12-NOAUDIO */
+ 		};
+ 
+ 		audio_clk: clocks@c0ffdc30 {
+@@ -348,6 +349,7 @@
+ 					dai-format = "i2s";
+ 				};
+ 			};
++			status = "disabled";	/* N12-NOAUDIO */
+ 		};
+ 	};
+ 
+@@ -359,6 +361,7 @@
+ 			  "Headphones", "HPOR",
+ 			  "MIC2", "Mic Jack";
+ 		widgets = "Headphone", "Headphones", "Microphone", "Mic Jack";
++		status = "disabled";	/* N12-NOAUDIO */
+ 	};
+ };
+ 
