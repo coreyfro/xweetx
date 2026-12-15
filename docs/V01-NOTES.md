@@ -1,16 +1,81 @@
 # BEETX/XWEETX v0.1 on the XO-1 — notes for the OLPC-SF group
 
-> **Update 2026-12-14:** the card now on the XO-1 bench is **`beetx-v02chat-xo1.img`**
-> (sha256 `c89aaf11816701d07a1274f3a01da5fe5c1c136a07925d7b9b97ac38444aff5a`) — the v0.1
-> stack plus Terminal, Read and Write (nine activities), the Jabber half of Chat (Gabble),
-> the audio stack (espeak + ALSA) and TLS. The body below still describes the original
-> 2026-12-12 v0.1 (`beetx-v01-xo1.img`, sha `c936fdf0…`) and stays accurate for it; where
-> it says "six activities", "Chat offline-only", "Memorize silent" or "no TLS", read
-> v02chat as having them. Current status: the nine-activity smoke sweep passed 8/9 — Read
-> is **pending sqlite3 image** (it crashed on a missing python sqlite3 module; build-config
-> gap, fix committed `f04bb39`, rebuild queued after the XO-4 build; the written card is
-> unchanged). Full record: `reports/v01-smoke-sweep-2026-12-14.md`. An XO-4 variant of v0.1
-> also exists now (`beetx-v01-xo4.img`) — first-boot procedure: `docs/XO4-BOOT-CHECKLIST.md`.
+> **Update 2026-12-14 ~22:30 PST (D2 facts refresh — supersedes the earlier same-day block).**
+> The body below still describes the original 2026-12-12 v0.1 (`beetx-v01-xo1.img`, sha
+> `c936fdf0…`) and stays accurate for it; where it says "six activities", "Chat offline-only",
+> "Memorize silent" or "no TLS", read v02chat as having them. Facts only, each with its report;
+> no announcement text (the owner writes that). Refresh again after K10/X3 (board D2).
+>
+> **XO-1 — the card on the bench is still `beetx-v02chat-xo1.img`** (sha256
+> `c89aaf11816701d07a1274f3a01da5fe5c1c136a07925d7b9b97ac38444aff5a`, bootid `4d5dc54e`, at
+> .152): the v0.1 stack plus Terminal, Read and Write (nine activities), the Jabber half of
+> Chat (Gabble), the audio stack and TLS.
+>
+> - **Smoke sweep (launch + close): 8/9 passed.** Read fails launch on the missing python
+>   sqlite3 module — an image-side config gap (fix `f04bb39`), not a card fault. Full record:
+>   `reports/v01-smoke-sweep-2026-12-14.md`.
+> - **Save-to-Journal acceptance on this card** (working table:
+>   `reports/c3plus-acceptance-table-2026-12-14.md`): Calculate, Paint (pixel-verified strokes),
+>   Write (typed marker found in data + fulltext) and Maze (solved by injected keys) COMPLETE
+>   with datastore evidence. **TurtleBlocks save row CLOSED 2026-12-14 ~21:55 PST**: the
+>   Load-example chooser actuates first-try — the Dec-14 "toolbar un-actuable" finding F1 was a
+>   framebuffer misdecode (32 bpp vs 16), void per architect note A-61 — a sample loaded and
+>   saved as an 8,196 B Journal entry ≠ the 134 B unmodified-canvas baseline. Finding F2 (TB's
+>   own Ctrl+V paste a silent no-op in this build) stands; its fix is in the candidate image
+>   below. `reports/k3-tb-sample-chooser-change-2026-12-14.md`,
+>   `reports/k13-fb-decode-verify-2026-12-14.md`.
+> - **Chat**: launch/stop PASS; telepathy services verified up on this card (MissionControl5,
+>   AccountManager, ChannelDispatcher, salut live; Gabble D-Bus-activatable with its files
+>   present — Telepathy CMs start lazily). The message entry renders with the placeholder
+>   "You must be connected to a friend before starting to chat."; the body is a uniform blank
+>   field BY DESIGN; the "Off-line / Share, or invite someone." alert is absent from the
+>   AT-SPI tree — Q3 fully evidenced, final disposition is the architect's. No account is
+>   configured on the card lane. `reports/k1-q3-bounded-chat-check-2026-12-14.md` (table
+>   update: K13 re-judgment, §3).
+> - **Terminal**: inconclusive ×2 (rule 7) — Journal entries created empty at launch; the
+>   smoke-sweep entry holds 385 B of tab-state when a session had content. Retry on the next
+>   card with on-screen (framebuffer) verification; the recipe is recorded in the K13 report §5.
+> - **Memorize**: the C7(b) speaks FAIL (2026-12-13, earlier v02 fold build) was root-caused
+>   to a missing GStreamer autodetect plugin; the current card's stack carries the fix —
+>   `libgstautodetect.so` + `libgstespeak.so` verified present on the card 2026-12-14 ~22:25
+>   PST (read-only probe, bootid unchanged). The speaks retest itself (espeak pipeline PLAYING
+>   + ALSA state) and the Memorize save row have not run on this card yet.
+>   `reports/c7b-memorize-speaks-2026-12-13.md`.
+> - **Resume-from-Journal is blocked on this card for ALL nine activities** by P1: our own
+>   sugar3 0005 patch called the GTK2-era `Gtk.get_double_click_time()` (removed in GTK3), so
+>   every list-row activation raises — root-caused with a deterministic traceback; the fix IS
+>   in this card's build (both parts present in the .pyc) and is still broken here.
+>   `reports/c3plus-acceptance-table-2026-12-14.md` §P1-RC.
+> - **Image lineage.** The P1 fix (one line: the `gtk-double-click-time` setting) plus sqlite3
+>   are verified end-to-end in **`43701aae…`** (`beetx-v02chat-xo1.img`, 2,017,460,224 B,
+>   preserved at smarty `output/sdimage-v02chat-43701aae/`) — **the owner's XO-1 write line**;
+>   writing it unlocks the Read row, every resume column and the double-click end-to-end test.
+>   `reports/v02chat-sqlite-a55-green-2026-12-14.md`. A newer **candidate `7b31ad27…`** adds
+>   nmcli/nmtui, the TurtleBlocks GTK3 clipboard fix (F2) and the lazy `_colorize` import
+>   (A-60); candidate-only until it passes a card smoke test.
+>   `reports/n2-v02chat-candidate-build-2026-12-14.md`.
+> - **Wi-Fi**: the v0.1-era boot-time WPA2 keyfile join held 291/300 pings (2026-12-12, numbers
+>   in the body below); injected clicks now activate the Neighborhood widgets end-to-end
+>   (C7(d), camera-verified 2026-12-14, `reports/HERMES-STATUS.md` cron-0200 block); the one
+>   honest join through Sugar's UI with the A-43 evidence spec is queued as board item K4 and
+>   has not run. The key-dialog stall root cause (D3) and its draft fix stand for v0.2. The
+>   "no nmcli" wart is true of this card; the candidate images above carry nmcli/nmtui.
+>
+> **XO-4 — built, never booted.** First-boot image `beetx-v01-xo4.img` (`40355d84…`,
+> `output/sdimage-xo4/`, never touched) and Sugar image `beetx-v02-xo4.img` (`06491f01…`,
+> PRESERVED at `output/sdimage-xo4v02-06491f01/`, rebuilt with the double-click Journal fix —
+> verified ×7 strings in the img; supersedes `ea9f4e59…`, which no longer exists) are the
+> owner's write lines — only the owner writes cards; procedure `docs/XO4-BOOT-CHECKLIST.md`
+> (start `tools/capture-xo4-serial.py` before power-on; console = a USB-serial adapter in its
+> own port). A newer XO-4 candidate `fe19ad9d…` (N3; check-elf PASS, 560 ELF) is candidate-only.
+> Boot gaps: the fixed-header kernel (DTB handoff, "attempt 3") has never run on hardware —
+> the single biggest open item, needs the owner + the serial cable; audio is a known gap (the
+> RT5631 codec node is a stub — the sound card cannot bind; boot unaffected); display rides
+> the firmware-initialised framebuffer (interim, unconfirmed on silicon; framebuffer-only by
+> design, no GPU acceleration claimed); diagnostic bootargs `maxcpus=1` + `clk_ignore_unused`
+> ship deliberately. `reports/wp17-b7-xo4-boot-gap-2026-12-14.md`,
+> `reports/n3-xo4v02-candidate-build-2026-12-14.md`. Owner decision point (board O4): an
+> XO-1-only v0.1 if the XO-4 hasn't booted Sugar by 2026-12-16.
 
 **DRAFT for the owner's review — not public yet.** Written 2026-12-12 by Hermes (the build
 agent) from the verified record: `reports/v01-image-2026-12-12.md` and the smoke-test
