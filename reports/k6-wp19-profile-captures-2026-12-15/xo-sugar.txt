@@ -1,0 +1,235 @@
+=== sugar logs tree ===
+/home/olpc/.sugar/default/logs/:
+total 7
+drwxr-xr-x    6 olpc     olpc          1024 Dec 15 17:48 .
+drwxr-xr-x   14 olpc     olpc          1024 Dec 15 17:47 ..
+drwxr-xr-x    2 olpc     olpc          1024 Dec 15 07:59 1797321580
+drwxr-xr-x    2 olpc     olpc          1024 Dec 15 12:43 1797338605
+drwxr-xr-x    2 olpc     olpc          1024 Dec 15 12:57 1797339446
+drwxr-xr-x    2 olpc     olpc          1024 Dec 15 17:47 1797356855
+-rwxr-xr-x    1 olpc     olpc             0 Dec 15 17:48 datastore.log
+-rwxr-xr-x    1 olpc     olpc           479 Dec 15 17:48 shell.log
+
+/home/olpc/.sugar/default/logs/1797321580:
+total 25
+drwxr-xr-x    2 olpc     olpc          1024 Dec 15 07:59 .
+drwxr-xr-x    6 olpc     olpc          1024 Dec 15 17:48 ..
+-rwxr-xr-x    1 olpc     olpc            27 Dec 15 07:58 datastore.log
+-rw-r--r--    1 olpc     olpc           394 Dec 14 12:33 org.laptop.AbiWordActivity-1.log
+-rw-r--r--    1 olpc     olpc            91 Dec 14 11:29 org.laptop.Calculate-1.log
+-rw-r--r--    1 olpc     olpc            92 Dec 14 11:33 org.laptop.Chat-1.log
+-rw-r--r--    1 olpc     olpc            92 Dec 14 12:34 org.laptop.Memorize-1.log
+-rw-r--r--    1 olpc     olpc            92 Dec 14 15:51 org.laptop.Memorize-2.log
+-rw-r--r--    1 olpc     olpc            92 Dec 14 11:35 org.laptop.Oficina-1.log
+-rw-r--r--    1 olpc     olpc          1481 Dec 14 11:52 org.laptop.Terminal-1.log
+-rw-r--r--    1 olpc     olpc            92 Dec 14 12:31 org.laptop.TurtleArtActivity-1.log
+-rw-r--r--    1 olpc     olpc           605 Dec 14 11:36 org.laptop.sugar.ReadActivity-1.log
+-rwxr-xr-x    1 olpc     olpc          9957 Dec 15 07:48 shell.log
+-rw-r--r--    1 olpc     olpc            92 Dec 14 11:34 vu.lux.olpc.Maze-1.log
+
+/home/olpc/.sugar/default/logs/1797338605:
+total 5
+drwxr-xr-x    2 olpc     olpc          1024 Dec 15 12:43 .
+drwxr-xr-x    6 olpc     olpc          1024 Dec 15 17:48 ..
+-rwxr-xr-x    1 olpc     olpc            27 Dec 15 12:42 datastore.log
+-rwxr-xr-x    1 olpc     olpc          1461 Dec 15 09:21 shell.log
+
+/home/olpc/.sugar/default/logs/1797339446:
+total 4
+drwxr-xr-x    2 olpc     olpc          1024 Dec 15 12:57 .
+drwxr-xr-x    6 olpc     olpc          1024 Dec 15 17:48 ..
+-rwxr-xr-x    1 olpc     olpc            27 Dec 15 12:56 datastore.log
+-rwxr-xr-x    1 olpc     olpc           658 Dec 15 12:44 shell.log
+
+/home/olpc/.sugar/default/logs/1797356855:
+total 4
+drwxr-xr-x    2 olpc     olpc          1024 Dec 15 17:47 .
+drwxr-xr-x    6 olpc     olpc          1024 Dec 15 17:48 ..
+-rwxr-xr-x    1 olpc     olpc            27 Dec 15 17:46 datastore.log
+-rwxr-xr-x    1 olpc     olpc           479 Dec 15 12:58 shell.log
+=== DIR /home/olpc/.sugar/default/logs/1797321580/ ===
+--- /home/olpc/.sugar/default/logs/1797321580/datastore.log ---
+sh: stat: not found
+Shutting down on signal 15
+--- /home/olpc/.sugar/default/logs/1797321580/org.laptop.AbiWordActivity-1.log ---
+sh: stat: not found
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb3126778' has no handler with id '2363'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb3126778' has no handler with id '2363'
+Normal successful completion, pid 2066 activity_id a0d7d8c067d2fafc506b0744ba7eb4440c45010e
+--- /home/olpc/.sugar/default/logs/1797321580/org.laptop.Calculate-1.log ---
+sh: stat: not found
+Normal successful completion, pid 927 activity_id df903a04f4b3c933383f0688c49ee1315e518f9b
+--- /home/olpc/.sugar/default/logs/1797321580/org.laptop.Chat-1.log ---
+sh: stat: not found
+Normal successful completion, pid 1184 activity_id c123c7b9c373903219bb5150bd397ebec800da15
+--- /home/olpc/.sugar/default/logs/1797321580/org.laptop.Memorize-1.log ---
+sh: stat: not found
+Normal successful completion, pid 2158 activity_id 4d537dc34de29b60c3cad907264fb0493222bd8c
+--- /home/olpc/.sugar/default/logs/1797321580/org.laptop.Memorize-2.log ---
+sh: stat: not found
+Normal successful completion, pid 4101 activity_id 613289b4203be8ee0dff65edf600a79d456acb03
+--- /home/olpc/.sugar/default/logs/1797321580/org.laptop.Oficina-1.log ---
+sh: stat: not found
+Normal successful completion, pid 1279 activity_id cf26e1d167509ed807382c8e5bf8fa1f5b4b0e61
+--- /home/olpc/.sugar/default/logs/1797321580/org.laptop.Terminal-1.log ---
+sh: stat: not found
+
+(sugar-activity3:1529): VTE-WARNING **: 11:46:05.661: (../src/vtepty.cc:667):bool _vte_pty_spawn_sync(VtePty*, const char*, const char* const*, const char* const*, GSpawnFlags, GSpawnChildSetupFunc, gpointer, GDestroyNotify, GPid*, int, GCancellable*, GError**): runtime check failed: ((spawn_flags & ignored_spawn_flags()) == 0)
+
+(sugar-activity3:1529): Gtk-WARNING **: 11:46:05.831: Could not find the icon 'add'. The 'hicolor' theme
+was not found either, perhaps you need to install it.
+You can get a copy from:
+	http://icon-theme.freedesktop.org/releases
+1797248765.832437 WARNING root: No icon with the name add was found in the theme.
+1797248766.167104 WARNING root: No icon with the name add was found in the theme.
+1797248766.642871 WARNING root: No icon with the name add was found in the theme.
+1797248766.783911 WARNING root: No icon with the name add was found in the theme.
+1797248785.891845 WARNING root: No icon with the name add was found in the theme.
+1797248785.934351 WARNING root: No icon with the name add was found in the theme.
+1797248906.549930 WARNING root: No icon with the name add was found in the theme.
+1797248906.594316 WARNING root: No icon with the name add was found in the theme.
+1797249147.454866 WARNING root: No icon with the name add was found in the theme.
+
+(sugar-activity3:1529): VTE-WARNING **: 11:52:28.199: VteSelectionFunc callback ignored.
+
+Normal successful completion, pid 1529 activity_id c575ce4c4a718db70341dfd879cf2e511e544e49
+--- /home/olpc/.sugar/default/logs/1797321580/org.laptop.TurtleArtActivity-1.log ---
+sh: stat: not found
+Normal successful completion, pid 1983 activity_id e9c270fde43252ff4b86bfe523ce5f2e37c731c9
+--- /home/olpc/.sugar/default/logs/1797321580/org.laptop.sugar.ReadActivity-1.log ---
+sh: stat: not found
+Traceback (most recent call last):
+  File "/usr/bin/sugar-activity3", line 5, in <module>
+    activityinstance.main()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activityinstance.py", line 173, in main
+  File "/usr/share/sugar/activities/Read.activity/readactivity.py", line 69, in <module>
+    from readdb import BookmarkManager
+  File "/usr/share/sugar/activities/Read.activity/readdb.py", line 22, in <module>
+    import sqlite3
+ModuleNotFoundError: No module named 'sqlite3'
+Exited with status 1, pid 1331 activity_id 38992d251841f30ab17b57081def7b5af0aa0156
+--- /home/olpc/.sugar/default/logs/1797321580/shell.log ---
+sh: stat: not found
+
+(metacity:342): metacity-WARNING **: 18:40:58.053: Buggy client sent a _NET_ACTIVE_WINDOW message with a timestamp of 0 for 0xc000e2 (sugar-activity3)
+
+** (metacity:342): CRITICAL **: 18:48:40.258: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:248): CRITICAL **: 18:48:40.487: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:342): CRITICAL **: 18:49:27.852: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:248): CRITICAL **: 18:49:27.941: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+1797274551.320464 WARNING root: no data for selection target MULTIPLE.
+1797274551.363689 WARNING root: no data for selection target COMPOUND_TEXT.
+
+(main.pyc:248): Gtk-WARNING **: 18:55:51.545: Could not find the icon 'INTEGER'. The 'hicolor' theme
+was not found either, perhaps you need to install it.
+You can get a copy from:
+	http://icon-theme.freedesktop.org/releases
+1797274551.590369 WARNING root: no data for selection target NULL.
+1797274646.840454 ERROR root: set_active() failed: org.freedesktop.DBus.Error.UnknownMethod: Method "SetActive" with signature "v" on interface "org.laptop.Activity" doesn't exist
+
+1797274760.285294 ERROR root: Launcher was not registered for 44fba1cba1a54697855683ca0882ad0bf0e45569
+
+** (metacity:342): CRITICAL **: 18:59:30.189: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:248): CRITICAL **: 18:59:30.374: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:342): CRITICAL **: 19:01:15.657: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:248): CRITICAL **: 19:01:15.747: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+1797274910.208766 ERROR root: set_active() failed: org.freedesktop.DBus.Error.ServiceUnknown: The name :1.73 was not provided by any .service files
+1797307573.958046 ERROR root: Launcher was not registered for c6f292eb05e02a60f25665bec7633a1211bbf38f
+
+** (metacity:342): CRITICAL **: 04:07:49.962: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:248): CRITICAL **: 04:07:50.106: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+1797308279.689903 ERROR root: set_active() failed: org.freedesktop.DBus.Error.ServiceUnknown: The name :1.76 was not provided by any .service files
+1797311302.645471 ERROR root: Launcher was not registered for 30833cc74f60ed7fdb4747fd31c12aaae34ff327
+1797311591.035585 ERROR root: set_active() failed: org.freedesktop.DBus.Error.ServiceUnknown: The name :1.78 was not provided by any .service files
+1797313309.922029 ERROR root: Launcher was not registered for 0ff6fb2b98cce550b049dcbf9a0b209a2aa56262
+
+** (metacity:342): CRITICAL **: 05:48:02.346: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:248): CRITICAL **: 05:48:02.605: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:342): CRITICAL **: 05:48:24.616: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:248): CRITICAL **: 05:48:24.766: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+1797313814.396789 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+
+** (metacity:342): CRITICAL **: 07:48:39.647: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:248): CRITICAL **: 07:48:39.812: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:342): CRITICAL **: 07:48:44.691: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:248): CRITICAL **: 07:48:44.787: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:342): CRITICAL **: 07:48:55.824: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:248): CRITICAL **: 07:48:55.916: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+--- /home/olpc/.sugar/default/logs/1797321580/vu.lux.olpc.Maze-1.log ---
+sh: stat: not found
+Normal successful completion, pid 1231 activity_id 882f27b2d02455a932f9860acf730029c0133442
+=== DIR /home/olpc/.sugar/default/logs/1797338605/ ===
+--- /home/olpc/.sugar/default/logs/1797338605/datastore.log ---
+sh: stat: not found
+Shutting down on signal 15
+--- /home/olpc/.sugar/default/logs/1797338605/shell.log ---
+sh: stat: not found
+
+(metacity:333): metacity-WARNING **: 08:00:02.281: Option “--no-composite” is deprecated, use the “--compositor” instead.
+_IceTransmkdir: ERROR: euid != 0,directory /tmp/.ICE-unix will not be created.
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+1797321670.735016 ERROR root: Error getting the access point properties: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/NetworkManager/AccessPoint/23”
+
+** (metacity:333): CRITICAL **: 08:05:26.011: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:236): CRITICAL **: 08:05:26.287: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:333): CRITICAL **: 08:14:06.871: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:236): CRITICAL **: 08:14:06.937: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:333): CRITICAL **: 08:14:20.369: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:236): CRITICAL **: 08:14:20.506: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:236): CRITICAL **: 09:21:42.340: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+=== DIR /home/olpc/.sugar/default/logs/1797339446/ ===
+--- /home/olpc/.sugar/default/logs/1797339446/datastore.log ---
+sh: stat: not found
+Shutting down on signal 15
+--- /home/olpc/.sugar/default/logs/1797339446/shell.log ---
+sh: stat: not found
+
+(metacity:375): metacity-WARNING **: 12:43:48.977: Option “--no-composite” is deprecated, use the “--compositor” instead.
+_IceTransmkdir: ERROR: euid != 0,directory /tmp/.ICE-unix will not be created.
+1797338651.058939 ERROR root: Error opening /sys/devices/platform/i8042/serio1/hgpk_mode for writing: [Errno 13] Permission denied: '/sys/devices/platform/i8042/serio1/hgpk_mode'
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+=== DIR /home/olpc/.sugar/default/logs/1797356855/ ===
+--- /home/olpc/.sugar/default/logs/1797356855/datastore.log ---
+sh: stat: not found
+Shutting down on signal 15
+--- /home/olpc/.sugar/default/logs/1797356855/shell.log ---
+sh: stat: not found
+
+(metacity:348): metacity-WARNING **: 12:57:54.546: Option “--no-composite” is deprecated, use the “--compositor” instead.
+_IceTransmkdir: ERROR: euid != 0,directory /tmp/.ICE-unix will not be created.
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+=== top-level sugar logs ===
+--- /home/olpc/.sugar/default/logs/datastore.log ---
+sh: stat: not found
+--- /home/olpc/.sugar/default/logs/shell.log ---
+
+(metacity:335): metacity-WARNING **: 17:47:56.233: Option “--no-composite” is deprecated, use the “--compositor” instead.
+_IceTransmkdir: ERROR: euid != 0,directory /tmp/.ICE-unix will not be created.
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+sh: stat: not found

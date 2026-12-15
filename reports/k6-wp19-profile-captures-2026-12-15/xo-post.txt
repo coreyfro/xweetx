@@ -1,0 +1,10 @@
+XO_DATE=2026-12-15T17:49:47Z
+BOOT_START=2026-12-15 17:47:16
+BOOT_ID=5ec6c7a2-b42e-4bdf-9504-33319ff40431
+UPTIME_S=150.28
+--- procs ---
+   62 root     /sbin/syslogd -n -O /var/lib/xo-log/messages -s 256 -b 4
+  180 root     /usr/bin/Xorg :0.0 vt01 -s 0 -noreset -allowMouseOpenFail
+  217 root     /usr/sbin/dropbear -R
+  244 olpc     dbus-launch --exit-with-session sugar
+  381 root     /usr/sbin/dropbear -R -2 9
