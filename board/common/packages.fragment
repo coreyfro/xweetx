@@ -54,6 +54,10 @@ BR2_PACKAGE_DBUS=y
 BR2_PACKAGE_AVAHI=y
 BR2_PACKAGE_AVAHI_DAEMON=y
 BR2_PACKAGE_NETWORK_MANAGER=y
+# nmcli and nmtui: the owner asked for both (2026-12-14), for checking Wi-Fi from Terminal without Sugar
+# (moved here from a hand-edit of configs/*_defconfig, cfad9a9 -- the defconfigs are GENERATED; 2026-12-15 cron-0530)
+BR2_PACKAGE_NETWORK_MANAGER_CLI=y
+BR2_PACKAGE_NETWORK_MANAGER_TUI=y
 BR2_PACKAGE_WPA_SUPPLICANT=y
 BR2_PACKAGE_WPA_SUPPLICANT_NL80211=y
 BR2_PACKAGE_WPA_SUPPLICANT_DBUS=y
