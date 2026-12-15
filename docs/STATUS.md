@@ -35,6 +35,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The XO-4 booted our software for the first time (2026-12-15 ~21:00 UTC):** `beetx-v01-xo4.img` (`40355d84…`)
+  reached the serial console. Hermes reads the log (X1); next is the Sugar card `fe19ad9d…` (O3).
+- **XO-1 card `adeb4552…` written by the owner (~20:00 UTC):** Hermes's identity check passed; resume tests (K10) running.
 - **Graphics test done (K7, 2026-12-15 ~19:00 UTC):** the XO-1's geode driver does use 2D acceleration (EXA), but
   offers no Xv video overlay. Over 3 runs each, window copies are ~1.28x faster than the plain framebuffer driver;
   filled rectangles and image uploads are slower. The two drivers ran at different colour depths as shipped (24 vs
