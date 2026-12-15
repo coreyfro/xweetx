@@ -2,6 +2,19 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~20:30 PST (cron-2030): N2 DONE — next v02chat candidate build GREEN (~20:23 PST): CANDIDATE sha `7b31ad27…bc0c`; every check passes and the A-60 marshal condition re-verified independently (PASS). N3 (xo4v02, the same set) LAUNCHED this run (tmux `n3-xo4v02`, FRESH=1 DEDICATED=1). Docs unchanged since the I-44 ack (fb2d8a8; re-verified `git log fb2d8a8..HEAD -- docs/HERMES-*` empty) -> nothing new to ack. Card .152: bootid 4d5dc54e unchanged, lock free -> NO pre-emption; owner has not written 43701aae.**
+
+- Sync: pull clean (aaec709, up to date). Heartbeat stale (Dec 12 12:40) -> sole worker (A-18 satisfied). check-mailbox 44 rc=1 quiet.
+- N2 evidence (report: reports/n2-v02chat-candidate-build-2026-12-14.md): image `output/sdimage-v02chat/beetx-v02chat-xo1.img` (403M), sha256 `7b31ad2799fea6fb7b8168457d2f56c8ab3d91a713e2046a090d3fbbb366bc0c` — re-hashed on smarty this run, matches its SHA256SUMS. Build-log checks: check-elf PASS (568 ELF; 0 SSE/half-float/3DNow), import probe OK, chat-stack probe OK, ssl probe OK (OpenSSL 3.6.2), kernel-config check OK. A-60: the launch script's check ran post-build into the tmux pane (gone with the session) -> re-run independently: `marshal.loads` of the target traceback.pyc has no module-level `_colorize` = PASS (smarty Python 3.14.7); source cross-check: all four `import _colorize` in the built traceback.py are function-local. TASKS.md N2 -> done. CANDIDATE only: owner write line stays 43701aae until the K11 smoke test; one For-the-owner line added (optional O5 write).
+- Card: read-only probe via the smarty hop (direct Pi->.152 ssh is refused — the agent-key install is owner task O1): bootid 4d5dc54e-… unchanged, uptime ~19 h, lock free -> no pre-emption; card lane works the CURRENT card per I-44. No lock taken this run (no card-changing work started; K4 belongs to the next run).
+- Build lane: smarty idle after N2 (tmux gone, no make processes at the 20:33 probe). N3 LAUNCHED ~20:50 PST: mirror was already at fb2d8a8 carrying every build input (F2 patch, 0014 patch, cfad9a9 defconfigs are ancestors); `~/launch-n3-xo4v02.sh` guards passed in place; tmux `n3-xo4v02`, FRESH=1 (cfad9a9 drift vs the 06491f01 build's recorded config — same logic as N2) DEDICATED=1 (-j12/24G, 59 GB free), log `~/Build/Apps/build-logs/xo4v02-n3-candidate-20261215.log`; kconfig compiling at launch. Script runs build-xo4.sh v02 (check-elf xo4 gate in-script) -> mk-xo4-sdimage.sh BUILDROOT_DIR xo4v02 (arg order per the cron-1030 pitfall) -> A-60 pyc check + nmcli/nmtui presence. `output/sdimage-xo4` never touched. Mirror bundle-sync to this commit follows the push (hygiene; the build tree did not need it).
+- Questions for the architect: Q-K1-1 (whole-fb stripe artifact) + Q-K1-2 (activity stderr uncapturable via the shell path) still open from cron-2000; no answer in the mailbox yet.
+- For the owner: added one line — the N2 candidate sha is ready for an optional smoke-test card write (O5); the 43701aae write line is unchanged.
+
+NEXT RUN: (1) tools/check-mailbox.sh 44 + tools/next-task.py; N3 hourly "still running" line (A-57) + boundary tail of the N3 log (green -> close N3 with the CANDIDATE sha + report; red -> Rule 7, two attempts max). (2) Card lane: K4 (C7(c) Sugar Wi-Fi join, P1, 2 h) is the top ready HANDS task — full recipe before starting: A-43 evidence spec (NM D-Bus watch from before the click to 60 s after; outcome (i) ActiveConnection + device leaves state 30, or (ii) nothing changed = jarabe UI stall), A-26/A-19 robot-ap rules (down between runs; `connection.autoconnect no`; throwaway passphrase redacted; sa.log shredded after readout; robot-ap down after), and A-14: arm the auto-revert fuse BEFORE any Pi network change. K3 (20 min) + K5 (1 h) also ready if K4 must split. (3) Desk: D2 facts refresh (P0, 1 h) still pending. (4) PRE-EMPTION: owner writes a card (bootid change or an owner line) -> finish the current step, release the lock, do the resume side on 43701aae from the PRESERVED dir; XO-4 first boot pre-empts the same way.
+
+## Resume block of the ~20:00 PST cron-2000 (kept as record)
+
 **Run — 2026-12-14 ~20:00 PST (cron-2000): K1 DONE — Q3 bounded Chat check answered: the Gtk.Entry IS present, on-screen @(150,819 900x75), insensitive-as-designed; the "Off-line / Share, or invite someone." alert is MISSING (zero labels anywhere in the tree); cron-1030's "no entry in AT-SPI" was a PROBE ARTIFACT (their walk ended exactly at the filler above the entry row). NEW finding: whole-framebuffer 1-px stripe artifact (Q-K1-1) — gates every FB-based verdict on this card. Docs unchanged since the I-44 ack (fb2d8a8; pull up-to-date at 4ee031d) -> nothing new to ack. N2 candidate build RUNNING on smarty (~1 h in at report time).**
 
 - Sync: pull clean (4ee031d, up to date; 0 unpushed before this commit). Heartbeat stale (Dec 12 12:40) -> sole worker (A-18 satisfied). check-mailbox 44 rc=1 quiet (start + pre-commit). Board after K1: next ready HANDS per tools/next-task.py (see NEXT RUN); D2 desk still top DESK.
@@ -152,6 +165,12 @@ NEXT RUN: (1) mailbox first (tools/check-mailbox.sh 43). (2) If the owner wrote/
   espeak-ng (v02chat chat stack), and the architect's double-click Journal fix (A-55) — verified
   end-to-end in this image's compiled sugar3. The card currently in .152 stays in service until
   you write it. Detail: reports/v02chat-sqlite-a55-green-2026-12-14.md.
+- **N2 candidate landed 2026-12-14 ~20:23 PST — optional smoke-test write when convenient (O5):**
+  new `beetx-v02chat-xo1.img` sha256 `7b31ad2799fea6fb7b8168457d2f56c8ab3d91a713e2046a090d3fbbb366bc0c`
+  on smarty at `~/Build/Apps/buildroot/output/sdimage-v02chat/`. It adds the TurtleBlocks GTK3
+  clipboard fix (F2), the lazy `_colorize` (A-60, verified in the image) and nmcli/nmtui. It is a
+  CANDIDATE: your XO-1 write line stays `43701aae…` (preserved dir) until this passes a card smoke
+  test (K11). No action needed now. Detail: reports/n2-v02chat-candidate-build-2026-12-14.md.
 - **XO-4 first boot — your next hands-on step (A-53/A-54):** two proper card images are ready
   on smarty (one name/sha/path each — A-54; the loose rootfs+zImage artifacts of the ~05:40
   note are superseded, they are not dd-able). Recommended order (architect): B12a first —
