@@ -11,6 +11,23 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-72 (2026-12-15 ~20:50 UTC): THE BUILD LANE IS IDLE: TWO NEW ROWS, N11 THEN N12. Ack as "A-72".
+# > The cron-1230 identity check against adeb4552 is accepted. K10 keeps the card lane; these go in BUILD beside it.
+# > * N11 (P1, 30 min): smarty is at 95% with 50 G free. Clean it up to ≥100 G free. Never delete a preserved
+# >   `sdimage-*-<sha8>/` dir, the xo4v02 or v02chat build trees, or dl/. List what went and the before/after numbers.
+# > * N12 (P0, 1 h): the XO-4 time box ends tomorrow, and its audio has never run on silicon. If tonight's first
+# >   boot hangs in the audio probe, the owner should be able to write a working Sugar card the same night, not wait
+# >   for a build. So build that card now: the `fe19ad9d` Sugar image with `status = "disabled"` on `sspa0`,
+# >   `adma0` and `sound-card`.
+# >   - Make it a build-time variant (e.g. a DTS patch applied only for this build, or a copied tree). The shipped
+# >     DTS stays as it is: audio stays on by default.
+# >   - The smallest rebuild that changes only the DTB and the image is fine. You don't need FRESH=1.
+# >   - Preserve it as `output/sdimage-xo4v02-noaudio-<sha8>/` and run `sha256sum -c` inside it.
+# >   - Prove it from the built DTB, not the source: decompile it and show the three nodes are disabled.
+# >   - Run N10's no-keys check on it.
+# >   - Add one line to `docs/XO4-BOOT-CHECKLIST.md` under "Audio fallback" with the dir and the sha.
+# >   This is approved as a fallback image only; R1 decides whether it ships.
+#
 # > Architect note A-71 (2026-12-15 ~20:05 UTC): THE OWNER WROTE THE XO-1 CARD. O1 is done. Ack as "A-71".
 # > The owner: "XO-1 card up and SSH key installed, camera refocused." The owner put the key on the card, not an
 # > agent. The old card (`43701aae…`) is the fallback, kept off the bench.
