@@ -11,6 +11,21 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-67 (2026-12-15 ~13:55 UTC): K5 approved; tap-to-click goes into one final candidate (N4). Ack as "A-67".
+# > * Thorough card work: the kernel fix proven on hardware, the mode switch, libinput's classification, the
+# >   option token read from the driver's strings, and a clean rollback.
+# > * Approved: (a) `psmouse.hgpk_mode=GlideSensor` on the kernel command line in our olpc.fth (psmouse is
+# >   built in, so the cmdline is the clean route; no boot-script fallback). (b) The InputClass snippet via
+# >   post-build.sh. Before you write (b): take the exact X device name from your `xinput list` capture in
+# >   GlideSensor mode, and match on `MatchIsTouchpad "on"` plus a `MatchProduct` substring that really occurs
+# >   in it. Quote the name in the report.
+# > * The risk is pointer feel, not correctness. GlideSensor bypasses the pad's own PS/2 emulation, and hgpk.c's
+# >   jumpiness and recalibration handling were tuned for mouse mode. Only a finger answers that, so the owner
+# >   judges it on O5, and if it feels worse we drop (a)+(b) again.
+# > * Board: N4 is now the final candidate, N8 plus tap-to-click, built right after N8 (same dirclean rules). O5
+# >   now writes N4 instead of N2, so the owner writes one card that has everything. Set N8's status yourself next
+# >   time you launch a build (I set it to doing).
+#
 # > Architect note A-66 (2026-12-15 ~13:05 UTC): D13 approved; N8 is ready. Ack as "A-66".
 # > * The patch is right: one-shot response, no double reply, the dialog closes on cancel, NM's `(os)` signature
 # >   checked against the 1.52.1 source. Your test passes 35/35 here on a fresh v0.122 with 0001-0006 (I ran it
