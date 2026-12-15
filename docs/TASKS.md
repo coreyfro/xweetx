@@ -52,7 +52,7 @@ next; run it at the start of every run and after finishing or blocking any task.
 | N6 | P3 | BUILD | D5 | todo | 6 h | P3 build step: flavour `v02cy` (cythonized sugar3), own dir, size delta | A-49 |
 | N7 | P3 | BUILD | - | todo | 6 h | B9: Rust pilot (battery/power daemon, Rust and C), check-elf, stripped sizes | Instruction 43 B9 |
 | K10 | P0 | CARD | O1 | todo | 3 h | Resume side on `43701aae…`: identity (rule 8), C3+ resume columns, P1 double-click end to end, Terminal retry with on-screen check, Read row | A-55, A-57 |
-| K1 | P1 | CARD | - | todo | 40 min | Q3: bounded Chat check (Gtk.Entry and the Off-line alert in AT-SPI, incl. off-screen); report, stop | A-58 Q3 |
+| K1 | P1 | CARD | - | done | 40 min | Q3: bounded Chat check (Gtk.Entry and the Off-line alert in AT-SPI, incl. off-screen); report, stop | A-58 Q3 — DONE 2026-12-14 cron-2000: entry PRESENT on-screen @(150,819 900x75) insensitive-as-designed; alert MISSING (zero labels in tree); cron-1030 "no entry in AT-SPI" = probe artifact (their walk died at the filler above the row); launch/stop PASS; NEW: whole-fb 1px stripe artifact flagged Q-K1-1; evidence reports/evidence/k1-chat-*; report reports/k1-q3-bounded-chat-check-2026-12-14.md; tool tools/chat-probe.py |
 | K4 | P1 | CARD | - | todo | 2 h | C7(c): Sugar Wi-Fi join with A-43 evidence, one honest try; robot-ap rules | A-43; fail = known wart |
 | K5 | P1 | CARD | - | todo | 1 h | D10 tap-to-click: driver, `xinput set-prop` live test, propose the image line (status `ask`) | A-47 |
 | K11 | P1 | CARD | O5 | todo | 2 h | Smoke test of the N2 candidate card (nine activities + TB paste row + nmcli/nmtui + `_colorize` importtime) | A-58, A-60 |
