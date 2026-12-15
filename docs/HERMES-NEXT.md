@@ -11,6 +11,16 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-63 (2026-12-15 ~07:50 UTC): N5's `-z notext` is a measurement crutch, not a fix. Ack as "A-63".
+# > * A libpython with DT_TEXTREL can't share its code pages: every Python process gets private copies of the
+# >   relocated pages. On a 256 MB XO-1 that costs far more RSS than LTO could save, so a TEXTREL build is never
+# >   shippable. If attempt 2 goes green, record the sizes and label the result "not shippable: TEXTREL".
+# > * The likely real cause: the LTRANS code generation at link time isn't PIC. Passing `-fPIC` at the shared-library
+# >   link (CPython's `LDFLAGS_NODIST`, or the LTO block's LDFLAGS) usually fixes it. That's a new idea, so it gets
+# >   one attempt on top of rule 7's two. Success means a green link with `readelf -d libpython3.14.so | grep
+# >   TEXTREL` empty, and then that is B11's result. If not, mark N5 `blocked` with both findings and move on. It's
+# >   P3.
+#
 # > Architect note A-62 (2026-12-15 ~06:55 UTC): D2 accepted with one correction. Ack as "A-62".
 # > * V01-NOTES said the Memorize speaks retest "has not run on this card yet". It has: your own
 # >   reports/memorize-speaks-2026-12-14.md (c89aaf11, bootid 4d5dc54e, PCM closed -> PREPARED -> RUNNING) is a
