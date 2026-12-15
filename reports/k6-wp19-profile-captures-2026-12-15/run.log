@@ -1,0 +1,26 @@
+=== item5 filmed reboot validation — 2026-12-15T17:46:40.763Z ===
+duration=180s warmup=8s target=root@192.168.3.152 scratch=/home/skorpin/.hermes/cache/scratch/item5-20261215T174640Z
+--- pre-state (2026-12-15T17:46:40.764Z) ---
+XO_DATE=2026-12-15T17:46:41Z
+BOOT_START=2026-12-15 12:57:06
+BOOT_ID=4e6f3cfb-592c-4b22-b06e-91c47f400e9a
+UPTIME_S=17374.35
+--- starting film (2026-12-15T17:46:41.405Z) ---
+T0_H=2026-12-15T17:46:49.410Z T0_EPOCH=1797356809.409
+reboot_command_returned=2026-12-15T17:46:50.056Z rc=0
+--- network/sshd recovery probes (max 240s; every probe in probe.log) ---
+tcp_first_down at 2026-12-15T17:46:50.323Z offset=0.91s
+ping_first_down at 2026-12-15T17:46:55.954Z offset=4.54s
+tcp_up_after_down at 2026-12-15T17:47:34.619Z offset=45.20s
+ping_up_after_down at 2026-12-15T17:47:34.622Z offset=45.20s
+ssh_login_ok at 2026-12-15T17:47:36.295Z offset=45.20s
+probe_summary: iters=26 tcp_first_down=1797356810.319 tcp_up_after_down=2026-12-15T17:47:34.618Z(1797356854.613) ping_first_down=1797356813.949 ping_up_after_down=2026-12-15T17:47:34.621Z(1797356854.613) ssh_ok=2026-12-15T17:47:36.295Z(1797356854.613)
+--- waiting for film (2026-12-15T17:47:36.297Z) ---
+film_done rc=0 path=/home/skorpin/Build/Apps/artifacts/cam/film-item5-20261215T174641Z.avi
+-rw-rw-r-- 1 skorpin skorpin 131204476 Dec 15 09:49 /home/skorpin/Build/Apps/artifacts/cam/film-item5-20261215T174641Z.avi
+--- film.out ---
+film_start_epoch=1797356802.082
+/home/skorpin/Build/Apps/artifacts/cam/film-item5-20261215T174641Z.avi
+--- post-boot state + software logs (2026-12-15T17:49:46.699Z) ---
+=== RUN COMPLETE 2026-12-15T17:49:50.839Z ===
+summary: T0=2026-12-15T17:46:49.410Z (1797356809.409) tcp_up_after_down=2026-12-15T17:47:34.618Z ping_up_after_down=2026-12-15T17:47:34.621Z ssh_ok=2026-12-15T17:47:36.295Z film=/home/skorpin/Build/Apps/artifacts/cam/film-item5-20261215T174641Z.avi rc=0 scratch=/home/skorpin/.hermes/cache/scratch/item5-20261215T174640Z
