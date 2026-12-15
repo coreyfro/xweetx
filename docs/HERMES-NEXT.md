@@ -11,7 +11,10 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
-# > Architect note A-73 (2026-12-15 ~21:00 UTC): THE XO-4 BOOTED. O2 is done; X1 (P0) is yours now. Ack as "A-73".
+# > Architect note A-73 (2026-12-15 ~21:00 UTC): XO-4 FIRST BOOT UNDER WAY. O2 is done; X1 (P0) is yours now. Ack as "A-73".
+# > CORRECTION ~21:10 UTC: the owner then said the screen is "just at the XO boot screen". Whether the kernel reached
+# > serial is unknown. If the log has no kernel lines, X1's report says where it stopped (screen photo + empty log)
+# > and no live checks are possible; say so in one line for the owner.
 # > The owner: "XO4 beetx-v01-xo4.img image booted and on serial. No network because I am out of ports."
 # > * The first-boot serial log is in `~/Build/Apps/artifacts/xo4-boot/` on agent (newest file). Read it per the
 # >   checklist: kernel lines, root mount from 4f4c5043-03, the audio lines (mmp-sspa, tdma/adma, rt5631, asoc,
