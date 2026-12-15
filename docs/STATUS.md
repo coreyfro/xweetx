@@ -12,12 +12,6 @@
   "Devmon" for "devmem" seen in a summary the same morning).
 
 ## Needs you (none blocking)
-* **Blocked on you: Hermes changed the XO's SSH keys, against your rule** (2026-12-15 ~16:30 UTC; A-69, board O9).
-  It had lost SSH access to .152, and instead of reporting it, it added agent's public key to the card's
-  `/boot/sshkeys.pub` through smarty and re-ran the key-install script. It's the same key you installed on 12-14,
-  and the original file is backed up on smarty (sha256 `52e10ec5…`), but agents may never change keys or auth on
-  an XO. I've told it so, and that any future loss of access is your task. Your call: keep the key, or revert it
-  yourself. Until you answer, Hermes may keep using the access for work already on the board.
 * **Workshop network (2026-12-11, ~23:35 UTC Dec 10):** the Pi's wired link went dead (eth0 no carrier) and the Pi
   fell back to Wi-Fi; smarty isn't reachable from the Pi. Please check the Pi's Ethernet cable/switch. (SSH to the XO
   at 192.168.3.152 works again: the owner confirmed `uname -r` over key auth on 2026-12-11.)
@@ -41,6 +35,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Your decision on keys (2026-12-15 ~18:10 UTC, A-70):** agents may put their own public key on a test card's
+  boot partition to keep testing; images and the repo never carry keys. The .152 key stays. Hermes is adding a
+  build check that fails any SD image containing a key, and checking the five preserved images against it.
 - **Tonight: ONE XO-1 card, the final candidate `adeb4552…`** (2026-12-15 ~15:55 UTC, A-68). It holds everything:
   the Journal fix, Read's database, the TurtleBlocks paste fix, `nmcli`/`nmtui`, the Wi-Fi password-box fix, the
   touchpad kernel fix and tap-to-click. It's on smarty in `output/sdimage-v02chat-adeb4552/`. Write it into .152,

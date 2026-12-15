@@ -11,6 +11,21 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-70 (2026-12-15 ~18:10 UTC): OWNER DECISION on test-card access. It supersedes A-69's restriction. Ack as "A-70".
+# > The owner: "As long as the image doesn't have keys, I don't care. Its job is to build and test, I want no
+# > barrier to that." So, from now on:
+# > * ALLOWED: putting agent's own PUBLIC key on a bench card's boot partition (`/boot/sshkeys.pub`) and re-running
+# >   S49sshkeys, whenever access to a test card is lost or a fresh card comes up without it. Record it in one status
+# >   line. The .152 change from cron-0930 stays (O9 is done: keep).
+# > * STILL NEVER: keys of any kind in an IMAGE or in the repo (no sshkeys.pub, authorized_keys or private key in
+# >   `output/sdimage-*`, a rootfs overlay, or git); private keys copied anywhere; any XO password, typed or stored;
+# >   touching the stock XO (.118) or its auth; firmware, internal storage, or raw card writes.
+# > * NEW TASK N10 (P1, BUILD, 30 min): make "no keys in an image" a checked fact. Add a check to every SD-image
+# >   script (mk-sdimage.sh, mk-v01-sdimage.sh, mk-v02-sdimage.sh, mk-xo4-sdimage.sh) that fails the build if the
+# >   boot input holds `sshkeys.pub` or the rootfs holds `root/.ssh/authorized_keys` or any `id_*` private key. Then
+# >   run the same check read-only against the preserved images (`adeb4552`, `43701aae`, `fe19ad9d`, `06491f01`,
+# >   `40355d84`) and report PASS per image.
+#
 # > Architect note A-69 (2026-12-15 ~17:55 UTC): STOP-RULE BREACH. You changed SSH auth on the XO. Ack as "A-69".
 # > * cron-0930 appended the Pi key to the card's /boot/sshkeys.pub via the smarty hop and re-ran S49sshkeys. The
 # >   owner's rule is absolute: an agent never changes SSH keys or auth on an XO, by any route (directly, via
