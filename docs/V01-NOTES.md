@@ -48,14 +48,16 @@
 >   every list-row activation raises — root-caused with a deterministic traceback; the fix IS
 >   in this card's build (both parts present in the .pyc) and is still broken here.
 >   `reports/c3plus-acceptance-table-2026-12-14.md` §P1-RC.
-> - **Image lineage.** The P1 fix (one line: the `gtk-double-click-time` setting) plus sqlite3
->   are verified end-to-end in **`43701aae…`** (`beetx-v02chat-xo1.img`, 2,017,460,224 B,
->   preserved at smarty `output/sdimage-v02chat-43701aae/`) — **the owner's XO-1 write line**;
->   writing it unlocks the Read row, every resume column and the double-click end-to-end test.
->   `reports/v02chat-sqlite-a55-green-2026-12-14.md`. A newer **candidate `7b31ad27…`** adds
->   nmcli/nmtui, the TurtleBlocks GTK3 clipboard fix (F2) and the lazy `_colorize` import
->   (A-60); candidate-only until it passes a card smoke test.
->   `reports/n2-v02chat-candidate-build-2026-12-14.md`.
+> - **Image lineage.** **The owner's XO-1 write line is `adeb4552…`** (A-68, 2026-12-15):
+>   `beetx-v02chat-xo1.img`, preserved at smarty `output/sdimage-v02chat-adeb4552/` — ONE card
+>   with everything: the 0006 CancelGetSecrets key-dialog fix, the hgpk touchpad kernel fix +
+>   GlideSensor tap-to-click, nmcli/nmtui, the TurtleBlocks GTK3 clipboard fix (F2), sqlite3/Read
+>   and the Journal fixes. Write it, install agent's key, **try tapping** and say whether the
+>   pointer feels as good as before; if it regresses vs the fallback, one line + fallback rec.
+>   `reports/n4-final-candidate-adeb4552-2026-12-15.md`. **Fallback `43701aae…`** stays preserved
+>   at `output/sdimage-v02chat-43701aae/` (P1 double-click fix + sqlite3 verified end-to-end;
+>   `reports/v02chat-sqlite-a55-green-2026-12-14.md`). Intermediate candidates `7b31ad27…` (N2)
+>   and `b2013d03…` (N8) are superseded by adeb4552.
 > - **Wi-Fi**: the v0.1-era boot-time WPA2 keyfile join held 291/300 pings (2026-12-12, numbers
 >   in the body below); injected clicks now activate the Neighborhood widgets end-to-end
 >   (C7(d), camera-verified 2026-12-14, `reports/HERMES-STATUS.md` cron-0200 block); the one

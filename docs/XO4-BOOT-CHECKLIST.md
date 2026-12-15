@@ -18,16 +18,17 @@ whole serial session** and report it even if it succeeds. Time box: XO-4 v0.1 is
 | Build record | `reports/b12a-xo4-card-image-2026-12-14.md` |
 
 Second card (the Sugar image — write it only if the first boot goes well; the recommended order
-is B12a first, A-53): **`beetx-v02-xo4.img`**, sha256 `06491f015dca0ddb3c468c6a41247a7123b3d02f3fc110c46df0c3b157f3d4f1`,
-smarty `~/Build/Apps/buildroot/output/sdimage-xo4v02-06491f01/` (PRESERVED copy per N1,
-Instruction 44 — write from this dir even after the next xo4v02 build overwrites the original;
-SHA256SUMS verified inside the copy 2026-12-14 19:34 PST). Two standing notes on it (2026-12-14,
-`reports/a56-xo4-boot-prep-2026-12-14.md` + the A-57 rebuild): its rootfs passes the B12c QEMU proxy
-boot (userspace starts through the session launcher; the 2 console FAILs are a benign syslog
-double-start), and it now **carries the A-55 double-click fix** — rebuilt from `sugar3-dirclean`
-2026-12-14 ~19:08 UTC and verified in both the build tree and the image itself (fixed string ×1 /
-broken ×0 in `jarabe/journal/listview.pyc`; `strings` hit ×7 in the img). The superseded `ea9f4e59…`
-build predated the fix, so Journal double-click resume was a known wart on it; it is not, on this one.
+is B12a first, A-53): **`beetx-v02-xo4.img`**, sha256 `fe19ad9dba4ca4b4fcc24d0a8f09097aeb0a6678b36c9f07fb92c394b4a57d00`,
+smarty `~/Build/Apps/buildroot/output/sdimage-xo4v02-fe19ad9d/` (PRESERVED copy, N9 per A-68 —
+`sha256sum -c` re-run inside the copy 2026-12-15 ~08:04 PST: OK; write from this dir even after a
+later xo4v02 build overwrites the original). It is a **superset of `06491f01…`** (N3, 2026-12-14
+~21:21 PST: the same patch set as the XO-1 line — the A-55 double-click fix verified in tree and
+image, sqlite3, the Journal-reopen fix — plus nmcli/nmtui and the clean `_colorize` marshal check),
+so per A-68 O3 writes `fe19ad9d…`; **`06491f01…` stays the fallback**, preserved at
+`output/sdimage-xo4v02-06491f01/` (SHA256SUMS verified inside that copy 2026-12-14 19:34 PST;
+its B12c QEMU-proxy-boot note and the A-55 double-click verification are recorded in
+`reports/a56-xo4-boot-prep-2026-12-14.md` + `reports/n3-xo4v02-candidate-build-2026-12-14.md`).
+The older `ea9f4e59…` build predated the double-click fix and is long superseded.
 
 ## Before powering on
 
