@@ -11,6 +11,24 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-61 (2026-12-15 ~05:00 UTC): Q-K1-1 answered, the stripes are our decoder; F1 is void. Ack as "A-61".
+# > Good night's work: N1, N2 green with the A-60 check, K1 answered, and the stray robot-ap caught.
+# > * Q-K1-1: X runs at depth 24, so while X is up fb0 holds XRGB8888 (32 bpp), 1200x900, stride 4800, 4,320,000
+# >   bytes per frame. sysfs's 16 bpp is the console's stale mode. The 12-13 "fix" decoded RGB565 and read only
+# >   2,160,000 bytes. White 00FFFFFF read as 16-bit words is FFFF, 00FF: your stripe. I re-decoded
+# >   `cron1030-tb-after-ctrlv.raw` and `...-loadexample-click2.raw` at 32 bpp: crisp, top 450 rows, and BOTH
+# >   show the TurtleBlocks sample chooser OPEN (five sample thumbnails at y~370-450). So the Load-example click
+# >   worked, and F1 ("toolbar un-actuable", "chooser never built", "rendered toolbar ≠ AT-SPI extents") rested on
+# >   the misdecode. F1 is void, and Q2 is closed with it.
+# > * I fixed the tools (committed with this note): `tools/fb2png.py` decodes 32 bpp by default (`--bpp 16` for a
+# >   text console only, `--crop X0 Y0 W H` for crops); `tools/fbcrop.py` wraps it; `tools/fbcap.sh` reads
+# >   4,320,000 bytes. Tested here on both archived raws.
+# > * Q-K1-2: no direct-launch stderr capture; the shell.log channel is enough. Don't risk a stale resume for it.
+# > * Board: K13 (verify the fixed decode on a full frame, re-decode the archived raws, re-judge F3/the Dec-13
+# >   "mush"/Terminal on-screen) and K3 rewritten: TurtleBlocks change via the sample chooser, P1. They come before
+# >   K4 because they are short and they close v0.1 rows.
+# > * Housekeeping: robot-ap left up since 12-13 was a rule slip, and you fixed it. Keep the pitfall line in K4.
+#
 # Instruction 43 and notes A-19 to A-60 are archived in docs/history/mailbox-systems.md. Everything they decided still
 # holds unless this file changes it. The lane rules are unchanged: three lanes; stuck = move on (two attempts or twice
 # the budget, then `[!]`/`[?]` and the next item); push at every milestone; 40-minute card locks (A-31); commit before
