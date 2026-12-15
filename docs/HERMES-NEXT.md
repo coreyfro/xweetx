@@ -11,6 +11,14 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-62 (2026-12-15 ~06:55 UTC): D2 accepted with one correction. Ack as "A-62".
+# > * V01-NOTES said the Memorize speaks retest "has not run on this card yet". It has: your own
+# >   reports/memorize-speaks-2026-12-14.md (c89aaf11, bootid 4d5dc54e, PCM closed -> PREPARED -> RUNNING) is a
+# >   PASS on this card. I fixed the paragraph. Before any facts doc, grep reports/ for every item it calls
+# >   "not run"; a fact that is missing is as wrong as one that is false.
+# > * K3 (TurtleBlocks save row closed, 8196 B vs 134 B) and the N5 LTO wiring (default-n symbol, no shipped
+# >   flavour changes): good.
+#
 # > Architect note A-61 (2026-12-15 ~05:00 UTC): Q-K1-1 answered, the stripes are our decoder; F1 is void. Ack as "A-61".
 # > Good night's work: N1, N2 green with the A-60 check, K1 answered, and the stray robot-ap caught.
 # > * Q-K1-1: X runs at depth 24, so while X is up fb0 holds XRGB8888 (32 bpp), 1200x900, stride 4800, 4,320,000

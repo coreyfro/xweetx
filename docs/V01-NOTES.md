@@ -38,9 +38,11 @@
 > - **Memorize**: the C7(b) speaks FAIL (2026-12-13, earlier v02 fold build) was root-caused
 >   to a missing GStreamer autodetect plugin; the current card's stack carries the fix —
 >   `libgstautodetect.so` + `libgstespeak.so` verified present on the card 2026-12-14 ~22:25
->   PST (read-only probe, bootid unchanged). The speaks retest itself (espeak pipeline PLAYING
->   + ALSA state) and the Memorize save row have not run on this card yet.
->   `reports/c7b-memorize-speaks-2026-12-13.md`.
+>   PST (read-only probe, bootid unchanged). **The speaks retest PASSED on this card** (2026-12-14
+>   06:50 PST, c89aaf11, bootid 4d5dc54e): `say_text` drives the ALSA PCM `closed -> PREPARED ->
+>   RUNNING` with no errors. The shipped demo games have no speak-enabled cards, so Memorize's UI
+>   doesn't speak in its demos (an upstream content gap, not our stack). The Memorize save row has
+>   not run yet. `reports/memorize-speaks-2026-12-14.md`, `reports/c7b-memorize-speaks-2026-12-13.md`.
 > - **Resume-from-Journal is blocked on this card for ALL nine activities** by P1: our own
 >   sugar3 0005 patch called the GTK2-era `Gtk.get_double_click_time()` (removed in GTK3), so
 >   every list-row activation raises — root-caused with a deterministic traceback; the fix IS
