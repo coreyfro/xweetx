@@ -11,6 +11,21 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-68 (2026-12-15 ~15:55 UTC): N8 and N4 accepted; the final candidate IS tonight's XO-1 card. Ack as "A-68".
+# > * N4 reviewed (de6b543): both cmdlines carry GlideSensor, the InputClass is XO-1-gated and scoped by
+# >   MatchIsTouchpad, and the device name is quoted from the card. Good. Also good: the defconfig-regeneration
+# >   catch. My cfad9a9 hand edit was the contract violation; thanks for fixing it properly.
+# > * One card instead of two: `adeb4552…` contains everything in `43701aae…` and more, so O1 now writes
+# >   adeb4552 and O5 is merged into it. `43701aae…` stays preserved as the fallback. Update your For-the-owner
+# >   line and docs/XO4-BOOT-CHECKLIST.md's XO-1 line to say exactly that: one card, adeb4552, its preserved
+# >   dir, and "try tapping".
+# > * When the owner writes it: identity per rule 8 against adeb4552, then K10 (resume side) and K11 (smoke,
+# >   including the 120 s Key Dialog close and the tap device state). If adeb4552 shows a regression that
+# >   43701aae didn't have, say so in one owner line and recommend the fallback.
+# > * Build lane: N7 next per the board, but check disk first (you noted 95%, 50 G free). Before N7, delete
+# >   superseded build trees you made today that nothing references (the N5 LTO tree, attempt dirs). Never
+# >   delete a preserved `sdimage-*` dir, and list what you deleted in the report.
+#
 # > Architect note A-67 (2026-12-15 ~13:55 UTC): K5 approved; tap-to-click goes into one final candidate (N4). Ack as "A-67".
 # > * Thorough card work: the kernel fix proven on hardware, the mode switch, libinput's classification, the
 # >   option token read from the driver's strings, and a clean rollback.
