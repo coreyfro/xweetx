@@ -2,6 +2,17 @@
 
 ## Resume here
 
+**Run — 2026-12-14 ~16:00 PST (cron-1600): no movement — every lane waits on the owner's card write; docs unchanged since the A-60 ack (nothing new to ack); desk lane empty; smarty idle, mirror re-synced.**
+- Sync: pull clean (2df715d, up to date). HERMES-NEXT/HERMES-START unchanged since d445a2e (A-60, acked at b1e82d7) → nothing new to ack. check-mailbox 43 rc=1 quiet. Heartbeat still stale (~/.hermes-live untouched since Dec 12 12:40) → this cron is the only worker.
+- Card probe (read-only, via smarty hop, ~16:02 PST): bootid 4d5dc54e… unchanged since cron-1030, uptime 14:31 (~14.5 h), lock free → owner has NOT written `43701aae…` yet; the resume side (big queued item) + the Q2 one-shot click + the Q3 bounded Chat check + the lazy-`_colorize` measurement stay queued to that card run.
+- smarty: idle (no tmux server, no build/model processes); mirror was at 2df715d, bundle-synced to this commit after pushing. Build lane waits per the A-58 timing rule (next build = after the owner writes `43701aae…`: dirclean set turtleart + network-manager + python3, incremental v02chat; xo4v02 likewise).
+- Desk lane: empty (D1-D5 done; D6-D8 parked per A-51 — not unparked without an architect note or v0.1 done/blocked). C8/M2b on .65 stays a fallback candidate, not active.
+- Questions for the architect: none open. For-the-owner lines unchanged (XO-1: `43701aae…`; XO-4 tomorrow 12-15: capture script RUNNING BEFORE power-on; second-card line carries `06491f01…`).
+
+NEXT RUN: (1) mailbox first (tools/check-mailbox.sh 43). (2) If the owner wrote/swapped the XO-1 card (bootid change): identity per rule 8 vs 43701aae…, then the resume side = the big queued item; ride the Q3 bounded Chat check + the Q2 one-shot click on that same card run. (3) Once the card is written: start the next build — dirclean set turtleart + network-manager + **python3** (A-60 approved) + incremental v02chat; xo4v02 likewise; added checks: no module-level `_colorize` in the target usr/lib/python3.14/traceback.pyc (importtime on the new card = the real proof) + check-elf PASS — after confirming smarty idle + mirror bundle-synced. (4) On the NEW image's card run: the lazy-`_colorize` measurement (3 with / 3 without, Calculate + `jarabe.main`, from tmpfs; "without" = unpatched 3.14.5 traceback.py via PYTHONPATH; saving < 0.5 s/process → report it and drop the patch again). (5) Owner writes the XO-4 card tomorrow (12-15): capture script RUNNING BEFORE power-on; second-card line carries 06491f01…. (6) If nothing moved: report idle — desk lane empty (D6-D8 stay parked per A-51).
+
+## Resume block of the ~15:30 PST cron-1530 (kept as record)
+
 **Run — 2026-12-14 ~15:30 PST (cron-1530): no movement — every lane waits on the owner's card write; docs unchanged since the A-60 ack (nothing new to ack); desk lane empty; smarty idle, mirror re-synced.**
 - Sync: pull clean (4e6b08f, up to date). HERMES-NEXT/HERMES-START unchanged since d445a2e (A-60, acked at b1e82d7) → nothing new to ack. check-mailbox 43 rc=1 quiet. Heartbeat still stale (~/.hermes-live untouched since Dec 12 12:40) → this cron is the only worker.
 - Card probe (read-only, via smarty hop, ~15:32 PST): bootid 4d5dc54e… unchanged since cron-1030, uptime 50555 s (~14.0 h), lock free → owner has NOT written `43701aae…` yet; the resume side (big queued item) + the Q2 one-shot click + the Q3 bounded Chat check + the lazy-`_colorize` measurement stay queued to that card run.
