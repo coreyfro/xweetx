@@ -1,0 +1,67 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Sun, 13 Dec 2026 23:58:00 +0000
+Subject: [PATCH] network.py: import SimpleHTTPRequestHandler from http.server (py3)
+
+`from http.server import SimpleHTTPServer` is an ImportError on Python 3
+(the module was renamed in 3.1 and the old name is gone from http.server);
+sugar3/network.py:30 still has it, so `import sugar3.network` dies at
+startup. That is the Read launch failure on the v0.2 card (A-37, 2026-12-13:
+v0.2 sweep -- Read fails at start). Verified on the v0.2 target's own
+python3.14 under qemu: the old import raises ImportError, the new one is OK.
+
+The two use sites (ChunkedGlibHTTPRequestHandler's base class and its
+__init__ call) referenced the module object; they now name the class
+directly.
+
+A-37 also asked for an audit of the rest of the file for Python 2 leftovers
+(SocketServer, urllib2, ...). Found and verified on target python3.14.5:
+- no SocketServer/urllib2/BaseHTTPServer imports; socketserver and
+  urllib.request/urllib.parse are used correctly (py3 names);
+- urllib.parse.splittype/splithost/splitquery/splitattr (DownloadFile.start,
+  filename-suffix guess): deprecated since 3.3 but STILL PRESENT in 3.14
+  (checked empirically), so not a failure; left alone to keep this patch
+  minimal. An upstream cleanup candidate (urllib.parse.urlsplit().path is
+  the equivalent);
+- threading.currentThread() (x3): deprecated alias, still present in 3.14;
+  left alone, same reason.
+Only the sugar-activity-read bundle imports sugar3.network today (grep over
+the v02 build tree); Chat/sharing would benefit if they ever do.
+
+Fix approved by architect note A-37 (2026-12-13): "Read: sugar3/network.py:30's
+import -> SimpleHTTPRequestHandler from http.server, as a sugar-toolkit-gtk3
+patch."
+
+Upstream-Status: Pending
+---
+diff --git a/src/sugar3/network.py b/src/sugar3/network.py
+index 592bd7f..c36353e 100644
+--- a/src/sugar3/network.py
++++ b/src/sugar3/network.py
+@@ -27,7 +27,7 @@ import tempfile
+ 
+ from gi.repository import GObject
+ from gi.repository import GLib
+-from http.server import SimpleHTTPServer
++from http.server import SimpleHTTPRequestHandler
+ import socketserver
+ 
+ 
+@@ -83,7 +83,7 @@ class GlibTCPServer(socketserver.TCPServer):
+         pass
+ 
+ 
+-class ChunkedGlibHTTPRequestHandler(SimpleHTTPServer.SimpleHTTPRequestHandler):
++class ChunkedGlibHTTPRequestHandler(SimpleHTTPRequestHandler):
+     """RequestHandler class that integrates with Glib mainloop.  It writes
+        the specified file to the client in chunks, returning control to the
+        mainloop between chunks.
+@@ -94,7 +94,7 @@ class ChunkedGlibHTTPRequestHandler(SimpleHTTPServer.SimpleHTTPRequestHandler):
+     def __init__(self, request, client_address, server):
+         self._file = None
+         self._srcid = 0
+-        SimpleHTTPServer.SimpleHTTPRequestHandler.__init__(
++        SimpleHTTPRequestHandler.__init__(
+             self, request, client_address, server)
+ 
+     def log_request(self, code='-', size='-'):

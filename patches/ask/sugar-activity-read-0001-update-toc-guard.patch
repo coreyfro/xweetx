@@ -1,0 +1,46 @@
+From ee252a7f777ce796a86a9d612b8dffcc2d92b613 Mon Sep 17 00:00:00 2001
+From: XWEETX project <xweetx@local>
+Date: Wed, 16 Dec 2026 09:01:12 -0800
+Subject: [PATCH] update_toc: guard against a missing _model on the load-error
+ path
+
+When the document fails to load, EvinceViewer.load_document() logs the
+error and returns without setting self._model, but ReadActivity's
+_load_document() continues its setup and calls update_toc(), which
+touched self._model unconditionally:
+
+  readactivity.py:1045 _load_document -> self._update_toc()
+  evinceadapter.py:277 update_toc -> doc = self._model.get_document()
+  AttributeError: 'EvinceViewer' object has no attribute '_model'
+
+so the activity died with "Read failed to start" instead of letting the
+caller report the failed load (K15, bench card, 2026-12-16). Return
+False -- the same "no table of contents" answer the other branches
+already use -- when there is no model to index.
+
+Draft status: under ask (A-83 D16); not into any image yet.
+---
+ evinceadapter.py | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/evinceadapter.py b/evinceadapter.py
+index 2ac9cd0..34f168e 100644
+--- a/evinceadapter.py
++++ b/evinceadapter.py
+@@ -272,6 +272,13 @@ class EvinceViewer():
+         self._model.connect('page-changed', handler)
+ 
+     def update_toc(self, activity):
++        if not hasattr(self, '_model'):
++            # The document failed to load (or was never loaded), so there
++            # is nothing to index. The caller reports a failed load itself;
++            # without this guard the AttributeError here kills the activity
++            # with "Read failed to start" instead (K15, 2026-12-16).
++            _logger.error('No document model: cannot update the table of contents')
++            return False
+         if self._validate_min_version(3, 5):
+             # check version because does not work and crash with older evince
+             doc = self._model.get_document()
+-- 
+2.47.3
+

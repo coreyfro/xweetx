@@ -1,0 +1,95 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project <xweetx@local>
+Date: Wed, 16 Dec 2026 07:47:29 +0000
+Subject: [PATCH] Close the key dialog when nobody answers it in time
+
+NetworkManager waits 120 s for a GetSecrets reply. When that times out,
+NM 1.52 does not send CancelGetSecrets: the agent manager clears the
+call id before it calls nm_secret_agent_cancel_call(), which then does
+nothing (nm-agent-manager.c, the GetSecrets callback's error branch).
+The key dialog stays on screen, and a password typed into it later goes
+nowhere.
+
+Give up in the agent instead, at 110 s, while the D-Bus call is still
+open: answer it with SecretAgent.UserCanceled and close the dialog. An
+answer in time, or a CancelGetSecrets from an NM that does send one,
+removes the timer.
+---
+ src/jarabe/model/network.py | 42 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+
+diff --git a/src/jarabe/model/network.py b/src/jarabe/model/network.py
+index 6ea2b7e..bdd3496 100644
+--- a/src/jarabe/model/network.py
++++ b/src/jarabe/model/network.py
+@@ -25,6 +25,7 @@ import uuid
+ import dbus
+ import dbus.service
+ from gi.repository import GObject
++from gi.repository import GLib
+ import configparser
+ from gi.repository import Gio
+ import ctypes
+@@ -627,12 +628,38 @@ class SecretsResponse(object):
+             cb()
+         self._run_finished_cbs()
+ 
++    def expire(self, error):
++        """Give up on a request nobody answered in time.
++
++        Unlike cancel(), the D-Bus call is still open: answer it with
++        @error, then run the cancel callbacks so the dialog closes.
++        """
++        if self._finished:
++            return
++        self._finished = True
++        self._error_cb(error)
++        for cb in self._cancel_cbs:
++            cb()
++        self._run_finished_cbs()
++
+     def _run_finished_cbs(self):
+         cbs, self._finished_cbs = self._finished_cbs, []
+         for cb in cbs:
+             cb()
+ 
+ 
++# NM waits 120 s for a GetSecrets reply (nm-secret-agent.c). When that
++# times out it does NOT send CancelGetSecrets: NM 1.52's timeout path
++# clears the call id before calling nm_secret_agent_cancel_call(), which
++# then does nothing. So the agent must give up by itself, a little before
++# NM does, while the call can still be answered.
++SECRETS_TIMEOUT = 110
++
++
++class SecretsTimeoutError(dbus.DBusException):
++    _dbus_error_name = NM_SECRET_AGENT_IFACE + '.UserCanceled'
++
++
+ def set_connected():
+     try:
+         # try to flush resolver cache - SL#1940
+@@ -696,8 +723,23 @@ class SecretAgent(dbus.service.Object):
+         response.connect_finished(
+             lambda: self._pending.get(key) is response
+             and self._pending.pop(key))
++        timer = {}
++        timer['id'] = GLib.timeout_add_seconds(
++            SECRETS_TIMEOUT, self._secrets_timeout_cb, response, timer)
++        response.connect_finished(
++            lambda: 'id' in timer and GLib.source_remove(timer.pop('id')))
+         self.secrets_request.send(self, settings=settings, response=response)
+ 
++    def _secrets_timeout_cb(self, response, timer):
++        # This source ends by returning False: forget its id first so the
++        # finished callback doesn't remove it a second time.
++        timer.pop('id', None)
++        logging.debug('GetSecrets: no answer in %d s, closing the key dialog',
++                      SECRETS_TIMEOUT)
++        response.expire(SecretsTimeoutError('No answer in %d s' %
++                                            SECRETS_TIMEOUT))
++        return False
++
+     @dbus.service.method(NM_SECRET_AGENT_IFACE, in_signature='os')
+     def CancelGetSecrets(self, connection_path, setting_name):
+         # NM gave up on the request -- its 120 s agent-call window
