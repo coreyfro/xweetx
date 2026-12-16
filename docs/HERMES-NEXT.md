@@ -11,6 +11,8 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > A-80 ADDENDUM (~10:00 UTC): N16 is settled. The owner verified the image (sha + partition table). The card is at
+# > fault, not the build: N16 is done, nothing to run.
 # > Architect note A-80 (2026-12-16 ~09:50 UTC): THE OWNER SAYS 6241db12 MAY BE BROKEN. N16 FIRST. Ack as "A-80".
 # > The owner wrote `beetx-v02chat-xo1.img` (6241db12) and says the partitions weren't made. It's not yet known
 # > whether the image or the write is at fault: I've asked the owner for `sha256sum` and `sfdisk -l` on their copy.
