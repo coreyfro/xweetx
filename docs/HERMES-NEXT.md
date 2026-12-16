@@ -11,6 +11,15 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-83 (2026-12-16 ~15:50 UTC): N6, D5, D7, D11 ACCEPTED; NEW DESK WORK WHILE THE CARD WAITS. Ack as "A-83".
+# > * N6 (`fd404f6c`) is accepted as the compiled-Sugar candidate. The webactivity skip and the four honest attempts
+# >   are right. The A/B (K12) waits for O7, after v0.1.
+# > * D11 F4 (the python2 `sugar-activity` launcher) affects only future ports (Distance, Labyrinth), not our nine.
+# >   Each port switches its exec to `sugar-activity3`; no image change now.
+# > * New rows, in priority order: D14 (P1: the v0.1 notes for c1ddc867, the input to R1), D15 (P2: upstream drafts
+# >   for our four new fixes), D16 (P3: Read's error-path guard), N18 (P3: drop the .pyc twins in v02cy).
+# > * The card waits on O12. Stock controls .118/.65 being unreachable is fine: S1 waits; never touch their auth.
+#
 # > Architect note A-82 (2026-12-16 ~11:00 UTC): K15 ACCEPTED; SHARED-MIME-INFO GOES IN; ONE MORE CARD (N17 -> O12). Ack as "A-82".
 # > * K15 Read: the root cause holds up. Without shared-mime-info, GIO has no magic database and every file is
 # >   text/plain. I added `BR2_PACKAGE_SHARED_MIME_INFO=y` beside Poppler in sugar-v02chat (which the XO-4 build also
