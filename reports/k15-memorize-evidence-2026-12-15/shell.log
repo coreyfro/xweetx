@@ -1,0 +1,164 @@
+
+(metacity:333): metacity-WARNING **: 20:24:17.125: Option “--no-composite” is deprecated, use the “--compositor” instead.
+_IceTransmkdir: ERROR: euid != 0,directory /tmp/.ICE-unix will not be created.
+1797367939.796950 ERROR root: Exception while loading extension:
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/jarabe/frame/devicestray.py", line 35, in __init__
+  File "/usr/share/sugar/extensions/deviceicon/touchpad.py", line 108, in setup
+    tray.add_device(DeviceView())
+                    ~~~~~~~~~~^^
+  File "/usr/share/sugar/extensions/deviceicon/touchpad.py", line 49, in __init__
+    icon_name = STATUS_ICON[_read_touchpad_mode()]
+                ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: tuple indices must be integers or slices, not NoneType
+1797367988.154139 ERROR root: Error getting the access point properties: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/NetworkManager/AccessPoint/37”
+1797367988.427935 ERROR root: Error getting the access point properties: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/NetworkManager/AccessPoint/37”
+1797368279.000923 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+1797368560.265620 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+1797368693.015022 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+1797368768.278546 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+1797368878.987217 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+
+** (metacity:333): CRITICAL **: 21:10:20.177: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:235): CRITICAL **: 21:10:20.632: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:333): CRITICAL **: 21:11:10.421: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:235): CRITICAL **: 21:11:10.537: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+1797369148.697633 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+
+** (metacity:333): CRITICAL **: 21:13:33.505: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:235): CRITICAL **: 21:13:33.883: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+1797369268.892919 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+
+(metacity:333): metacity-WARNING **: 21:15:42.925: Buggy client sent a _NET_ACTIVE_WINDOW message with a timestamp of 0 for 0xc00015 (sugar-activity3)
+1797369347.427015 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+1797369423.677694 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+1797369488.934614 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+
+** (metacity:333): CRITICAL **: 21:18:57.299: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:235): CRITICAL **: 21:18:57.422: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:333): CRITICAL **: 21:22:04.541: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:235): CRITICAL **: 21:22:04.907: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+1797370008.566385 ERROR root: set_active() failed: org.freedesktop.DBus.Error.UnknownMethod: Method "SetActive" with signature "v" on interface "org.laptop.Activity" doesn't exist
+
+1797370017.376090 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+1797370087.621340 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+1797370686.450390 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+
+** (metacity:333): CRITICAL **: 21:39:36.030: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:235): CRITICAL **: 21:39:36.174: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+1797378832.048843 ERROR root: Launcher was not registered for 5d373ba72459f201d45455c2920deae9aff20cd8
+1797379328.496767 ERROR root: set_active() failed: org.freedesktop.DBus.Error.ServiceUnknown: The name :1.43 was not provided by any .service files
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+1797380516.738131 ERROR root: set_active() failed: org.freedesktop.DBus.Error.UnknownMethod: Method "SetActive" with signature "v" on interface "org.laptop.Activity" doesn't exist
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/jarabe/frame/activitiestray.py", line 382, in __activity_removed_cb
+KeyError: dbus.String('5d373ba72459f201d45455c2920deae9aff20cd8')
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+/usr/lib/python3.14/site-packages/jarabe/journal/journaltoolbox.py:329: Warning: Source ID 7226 was not found when attempting to remove it
+/usr/lib/python3.14/site-packages/jarabe/journal/journaltoolbox.py:329: Warning: Source ID 7308 was not found when attempting to remove it
+/usr/lib/python3.14/site-packages/jarabe/journal/journaltoolbox.py:329: Warning: Source ID 7359 was not found when attempting to remove it
+/usr/lib/python3.14/site-packages/jarabe/journal/journaltoolbox.py:329: Warning: Source ID 7422 was not found when attempting to remove it
+/usr/lib/python3.14/site-packages/jarabe/journal/journaltoolbox.py:329: Warning: Source ID 7486 was not found when attempting to remove it
+/usr/lib/python3.14/site-packages/jarabe/journal/journaltoolbox.py:329: Warning: Source ID 7552 was not found when attempting to remove it
+/usr/lib/python3.14/site-packages/jarabe/journal/journaltoolbox.py:329: Warning: Source ID 7623 was not found when attempting to remove it
+/usr/lib/python3.14/site-packages/jarabe/journal/journaltoolbox.py:329: Warning: Source ID 7708 was not found when attempting to remove it
+/usr/lib/python3.14/site-packages/jarabe/journal/journaltoolbox.py:329: Warning: Source ID 7867 was not found when attempting to remove it
+/usr/lib/python3.14/site-packages/jarabe/journal/journaltoolbox.py:329: Warning: Source ID 7988 was not found when attempting to remove it
+/usr/lib/python3.14/site-packages/jarabe/journal/journaltoolbox.py:329: Warning: Source ID 8127 was not found when attempting to remove it
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+1797387098.238523 ERROR root: Launcher was not registered for d1bb5cdc11e89e505b8ea7472ea74dcb576019ab
+1797387294.155607 ERROR root: set_active() failed: org.freedesktop.DBus.Error.ServiceUnknown: The name :1.59 was not provided by any .service files
+1797387357.050682 ERROR root: Launcher was not registered for 427893792bbaf0a13384d0ee31629ebf431322fd
+1797387405.383685 ERROR root: set_active() failed: org.freedesktop.DBus.Error.ServiceUnknown: The name :1.62 was not provided by any .service files
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/listview.py", line 772, in _key_press_event_cb
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/listview.py", line 877, in __icon_clicked_cb
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 256, in resume
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 217, in launch_activity
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 287, in launch
+AttributeError: 'NoneType' object has no attribute 'activate'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/journaltoolbox.py", line 585, in _resume_clicked_cb
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 256, in resume
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 217, in launch_activity
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 287, in launch
+AttributeError: 'NoneType' object has no attribute 'activate'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/journalactivity.py", line 428, in __key_press_event_cb
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 256, in resume
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 217, in launch_activity
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 287, in launch
+AttributeError: 'NoneType' object has no attribute 'activate'
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+1797389236.392740 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+1797389729.294434 ERROR dbus.proxies: Introspect error on :1.68:/org/laptop/Activity/328dceaa9500a7c8651cb2e79f8cbbc84e5ef910: dbus.exceptions.DBusException: org.freedesktop.DBus.Error.NoReply: Message recipient disconnected from message bus without replying
+1797389729.305029 ERROR root: set_active() failed: org.freedesktop.DBus.Error.ServiceUnknown: The name :1.68 was not provided by any .service files
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/listview.py", line 772, in _key_press_event_cb
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/listview.py", line 877, in __icon_clicked_cb
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 256, in resume
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 217, in launch_activity
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 287, in launch
+AttributeError: 'NoneType' object has no attribute 'activate'
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/listview.py", line 772, in _key_press_event_cb
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/listview.py", line 877, in __icon_clicked_cb
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 256, in resume
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 217, in launch_activity
+  File "/usr/lib/python3.14/site-packages/jarabe/journal/misc.py", line 287, in launch
+AttributeError: 'NoneType' object has no attribute 'activate'
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/jarabe/model/shell.py", line 614, in _window_opened_cb
+AttributeError: 'NoneType' object has no attribute 'add_window'
+/usr/lib/python3.14/site-packages/jarabe/frame/clipboardpanelwindow.py:75: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/jarabe/frame/clipboardpanelwindow.py:75: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+1797396045.952115 WARNING root: no data for selection target MULTIPLE.
+1797396046.007598 WARNING root: no data for selection target COMPOUND_TEXT.
+
+(main.pyc:235): Gtk-WARNING **: 04:40:46.592: Could not find the icon 'INTEGER'. The 'hicolor' theme
+was not found either, perhaps you need to install it.
+You can get a copy from:
+	http://icon-theme.freedesktop.org/releases
+1797396046.639406 WARNING root: no data for selection target NULL.
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+1797396112.623734 ERROR root: set_active() failed: org.freedesktop.DBus.Error.NoReply: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+1797403163.033823 ERROR root: Error getting the access point properties: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/NetworkManager/AccessPoint/104”
+1797403163.073525 ERROR root: Error getting the access point properties: org.freedesktop.DBus.Error.UnknownMethod: Object does not exist at path “/org/freedesktop/NetworkManager/AccessPoint/104”
