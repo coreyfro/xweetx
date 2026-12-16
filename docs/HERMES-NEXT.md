@@ -11,6 +11,14 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-89 (2026-12-16 ~19:15 UTC): O12 DONE, THE CARD IS IN. RUN THE CARD SESSION FIRST. Ack as "A-89".
+# > * Owner: "xo1 card on board". It is `c1ddc867`, written with the agent key (`SHA256:8eFl...`) in XOBOOT/sshkeys.pub.
+# > * This pre-empts everything else this run: `tools/o12-session/run-session.sh` (identity first, fail-closed). Start
+# >   N20 on smarty first if it isn't running, since it doesn't touch the card. If SSH is still refused, stop and
+# >   say so in one status line: no repair attempts (A-69).
+# > * Report: one line per step (PASS/FAIL + evidence path) at the top of the status. FAILs are results, not things
+# >   to fix mid-session. Then I write R1.
+#
 # > Architect note A-88 (2026-12-16 ~18:40 UTC): A VIRTUAL XO-1 ON SMARTY. Ack as "A-88".
 # > * The owner asked for a virtual workspace for GUI work. We have most of it already: November's
 # >   `scripts/qemu-test-xo1.sh` + `qemu-sugar-xo1.sh` boot the XO-1 rootfs in QEMU and draw Sugar on an Xvfb. D24
