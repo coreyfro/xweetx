@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/usr/bin/sugar-activity3", line 5, in <module>
+    activityinstance.main()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activityinstance.py", line 224, in main
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activityinstance.py", line 52, in create_activity_instance
+  File "/usr/share/sugar/activities/Terminal.activity/terminal.py", line 153, in __init__
+    self._create_tab(None)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/share/sugar/activities/Terminal.activity/terminal.py", line 360, in _create_tab
+    self._configure_vt(vt)
+    ~~~~~~~~~~~~~~~~~~^^^^
+  File "/usr/share/sugar/activities/Terminal.activity/terminal.py", line 615, in _configure_vt
+    conf.readfp(f)
+    ^^^^^^^^^^^
+AttributeError: 'ConfigParser' object has no attribute 'readfp'. Did you mean: 'read'?
+
+(sugar-activity3:6728): GLib-GObject-CRITICAL **: 00:20:34.462: invalid (NULL) pointer instance
+
+(sugar-activity3:6728): GLib-GObject-CRITICAL **: 00:20:34.462: g_signal_handlers_disconnect_matched: assertion 'G_TYPE_CHECK_INSTANCE (instance)' failed
