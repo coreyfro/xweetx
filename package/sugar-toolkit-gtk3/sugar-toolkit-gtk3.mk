@@ -41,9 +41,14 @@ SUGAR_TOOLKIT_GTK3_PRE_CONFIGURE_HOOKS += SUGAR_TOOLKIT_GTK3_INTLTOOLIZE
 # D5 measured the whole non-test sugar3 set (58 leaves) as transpilable and
 # cross-compilable (reports/d5-cython-sugar3-2026-12-16.md); this hook re-runs
 # that census against the PATCHED tree ($(@D)/src) on every build, ships the
-# resulting .so, and drops each module's .pyc twin at install time (N18/A-83:
-# importlib's FileFinder checks extension suffixes before bytecode, so the .so
-# wins and the .pyc is dead weight -- N6's FYI measured ~1.8 MB of twins).
+# resulting .so, and drops each module's .pyc AND .py twins at install time
+# (N18/A-83: importlib's FileFinder checks extension suffixes before bytecode,
+# so the .so wins and both are dead weight -- N6's FYI measured ~1.8 MB of
+# .pyc twins). The .py must go too: buildroot's python3 finalize pass runs
+# compileall -b over target/usr/lib/python3.* AFTER this hook, and any .py
+# left in the tree resurrects its .pyc (N18 attempt 1, 2026-12-16: the .pyc-
+# only drop was undone exactly that way). The extension replaces the module
+# entirely; the rest of the tree is PYC_ONLY (no .py on target) anyway.
 # Strict by design: any module failing transpile or cross-compile fails the
 # build (D5 measured 58/58; patches 0001-0007 add no module).
 #
@@ -114,10 +119,12 @@ define SUGAR_TOOLKIT_GTK3_CYTHONIZE_HOOK
 	for so in $$(cd "$$STAGE" && find . -name '*.so' | sort); do \
 	  rel="$${so#./}"; \
 	  install -D "$$STAGE/$$rel" "$$TGT_PY/$$rel"; \
-	  pyc="$$TGT_PY/$${rel%.so}.pyc"; \
-	  if [ -f "$$pyc" ]; then rm -f "$$pyc"; dropped=$$((dropped+1)); fi; \
+	  stem="$$TGT_PY/$${rel%.so}"; \
+	  if [ -f "$$stem.pyc" ] || [ -f "$$stem.py" ]; then \
+	    rm -f "$$stem.pyc" "$$stem.py"; dropped=$$((dropped+1)); \
+	  fi; \
 	done; \
-	echo "cythonize: installed $$n .so under $$TGT_PY; dropped $$dropped .pyc twins (N18)"
+	echo "cythonize: installed $$n .so under $$TGT_PY; dropped $$dropped .pyc+.py twins (N18)"
 endef
 SUGAR_TOOLKIT_GTK3_POST_INSTALL_TARGET_HOOKS += SUGAR_TOOLKIT_GTK3_CYTHONIZE_HOOK
 endif
