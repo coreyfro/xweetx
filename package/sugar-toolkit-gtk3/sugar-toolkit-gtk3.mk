@@ -40,9 +40,10 @@ SUGAR_TOOLKIT_GTK3_PRE_CONFIGURE_HOOKS += SUGAR_TOOLKIT_GTK3_INTLTOOLIZE
 # cythonizes the sugar3 leaf modules into i586 .so extensions at install time.
 # D5 measured the whole non-test sugar3 set (58 leaves) as transpilable and
 # cross-compilable (reports/d5-cython-sugar3-2026-12-16.md); this hook re-runs
-# that census against the PATCHED tree ($(@D)/src) on every build and ships the
-# resulting .so next to the .pyc it shadows -- importlib's FileFinder checks
-# extension suffixes before bytecode, so the .so wins without .pyc surgery.
+# that census against the PATCHED tree ($(@D)/src) on every build, ships the
+# resulting .so, and drops each module's .pyc twin at install time (N18/A-83:
+# importlib's FileFinder checks extension suffixes before bytecode, so the .so
+# wins and the .pyc is dead weight -- N6's FYI measured ~1.8 MB of twins).
 # Strict by design: any module failing transpile or cross-compile fails the
 # build (D5 measured 58/58; patches 0001-0007 add no module).
 #
@@ -87,7 +88,7 @@ define SUGAR_TOOLKIT_GTK3_CYTHONIZE_HOOK
 	STAGE="$(BUILD_DIR)/sugar3-cython-so"; \
 	rm -rf "$$STAGE"; mkdir -p "$$STAGE"; \
 	cd "$$SRC"; \
-	n=0; fail=0; \
+	n=0; fail=0; dropped=0; \
 	for py in $$(find sugar3 -name '*.py' -not -path '*test*' -not -name '__init__.py' | sort); do \
 	  case "$$py" in \
 	    sugar3/activity/webactivity.py) \
@@ -113,8 +114,10 @@ define SUGAR_TOOLKIT_GTK3_CYTHONIZE_HOOK
 	for so in $$(cd "$$STAGE" && find . -name '*.so' | sort); do \
 	  rel="$${so#./}"; \
 	  install -D "$$STAGE/$$rel" "$$TGT_PY/$$rel"; \
+	  pyc="$$TGT_PY/$${rel%.so}.pyc"; \
+	  if [ -f "$$pyc" ]; then rm -f "$$pyc"; dropped=$$((dropped+1)); fi; \
 	done; \
-	echo "cythonize: installed $$n .so under $$TGT_PY"
+	echo "cythonize: installed $$n .so under $$TGT_PY; dropped $$dropped .pyc twins (N18)"
 endef
 SUGAR_TOOLKIT_GTK3_POST_INSTALL_TARGET_HOOKS += SUGAR_TOOLKIT_GTK3_CYTHONIZE_HOOK
 endif
