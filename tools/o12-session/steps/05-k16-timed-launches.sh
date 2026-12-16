@@ -28,14 +28,15 @@ fi
 
 # name -> bundle map from the installed activity.info files (evidence + the
 # window-match cross-check; launches themselves are name-driven)
+# NOTE: this card family ships activities under /usr/share/sugar/activities
 {
-  for d in /usr/share/activities/*.activity; do
+  for d in /usr/share/sugar/activities/*.activity /usr/share/activities/*.activity; do
     [ -d "$d" ] || continue
     echo "== $(basename "$d")"
     grep -E '^(Name|ACTIVITY_ID|Bundle|XO|Website)=' "$d/activity.info" 2>/dev/null | head -6
   done
 } > "$EV/k16-activity-map.txt" 2>&1
-info activity-map "$(ls /usr/share/activities/ 2>/dev/null | tr '\n' ' ')"
+info activity-map "$(ls /usr/share/sugar/activities/ /usr/share/activities/ 2>/dev/null | tr '\n' ' ')"
 
 CSV=$EV/k16-results.csv
 echo "name,click_epoch,window_epoch,elapsed_s,bundle,aid" > "$CSV"

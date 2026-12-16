@@ -14,7 +14,7 @@
 set -u
 SSID=robot-ap
 IF=wlan0
-PSK_FILE=/root/.o12-robotap-psk
+PSK_FILE=${O12_PSK_FILE:-$HOME/.o12-robotap-psk}
 REVERT_UNIT=o12-robotap-revert
 
 # 0. refuse if already up (stale state = operator error, not ours to guess)
