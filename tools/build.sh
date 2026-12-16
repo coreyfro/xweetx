@@ -165,7 +165,8 @@ assert not missing, "GSettings schemas missing: " + " ".join(missing)
 print("import probe: OK")' || { echo "import probe FAILED" >&2; exit 6; }
 fi
 # A-49/N6 (v02cy): import every cythonized sugar3 extension for real. The package hook ships
-# the .so next to the .pyc they shadow; this exercises each one under the same pentium2 qemu
+# the .so and drops its .pyc twin at install time (N18/A-83 -- FileFinder loads the extension
+# first, so the twin is dead weight); this exercises each one under the same pentium2 qemu
 # as everything above -- including the GI-namespace modules the desk census could not import
 # (D5 import-results: 37/58 OK on the desk, 21 blocked only on host typelibs the target tree
 # has). Generic: flavours without extensions find nothing and skip silently.
