@@ -22,7 +22,7 @@ REPO=$(cd "$HERE/../.." && pwd)
 STAMP=$(date +%Y%m%d-%H%M)
 EVLOCAL=$REPO/reports/o12-evidence-$STAMP
 LOCKNAME=cron-o12
-PSK_FILE=/root/.o12-robotap-psk
+PSK_FILE=${O12_PSK_FILE:-$HOME/.o12-robotap-psk}
 mkdir -p "$EVLOCAL"
 
 say() { _s=$1; shift; echo "[o12 $_s] $*"; }
@@ -60,10 +60,14 @@ want() { case " $WANT " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
 
 rc_session=0
 
+# olpc must traverse /root to source session.env and run the tools (found by
+# the first full A-92 run: every as_olpc call failed with Permission denied)
+ssh $SSHOPTS "$XO" 'chmod 711 /root; mkdir -p /root/o12-ev && chmod 755 /root/o12-ev' >/dev/null 2>&1
+
 # --- 2. sync tools to the card (ssh pipe + sha256 both ends; no scp) ---
 sync_tool() { # sync_tool <repo-relative path>
   f=$1; b=$(basename "$f")
-  ssh $SSHOPTS "$XO" "mkdir -p /root/o12-tools" 
+  ssh $SSHOPTS "$XO" "mkdir -p /root/o12-tools && chmod 755 /root/o12-tools" 
   cat "$REPO/$f" | ssh $SSHOPTS "$XO" "cat > /root/o12-tools/$b"
   l=$(sha256sum "$REPO/$f" | cut -d' ' -f1)
   r=$(ssh $SSHOPTS "$XO" "sha256sum /root/o12-tools/$b 2>/dev/null" | cut -d' ' -f1)
@@ -91,7 +95,7 @@ if want 00; then
   rc0=$?
   if [ $rc0 -ne 0 ]; then
     say ABORT "identity/marker FAIL — card lane stops per A-81; one status line for the owner"
-    ssh $SSHOPTS "$XO" "tar cz -C /root o12-ev" > "$EVLOCAL/card-evidence.tar.gz" 2>/dev/null
+    ssh $SSHOPTS "$XO" "tar cf - -C /root o12-ev 2>/dev/null | gzip" > "$EVLOCAL/card-evidence.tar.gz" 2>/dev/null # BusyBox tar has no -z (first A-92 run)
     ssh $SSHOPTS "$XO" "xo-lock release $LOCKNAME" >/dev/null 2>&1
     exit 1
   fi
@@ -134,7 +138,7 @@ if want 06; then run_step 06-d1-cprofile.sh 06-d1-cprofile || rc_session=1; fi
 
 # --- 5. pull evidence back, decode fb raws, release the lock ---
 say pull "card evidence -> $EVLOCAL/card-evidence/"
-ssh $SSHOPTS "$XO" "tar cz -C /root o12-ev" > "$EVLOCAL/card-evidence.tar.gz" 2>/dev/null
+ssh $SSHOPTS "$XO" "tar cf - -C /root o12-ev 2>/dev/null | gzip" > "$EVLOCAL/card-evidence.tar.gz" 2>/dev/null # BusyBox tar has no -z (first A-92 run)
 if [ -s "$EVLOCAL/card-evidence.tar.gz" ]; then
   mkdir -p "$EVLOCAL/card-evidence"
   tar xzf "$EVLOCAL/card-evidence.tar.gz" -C "$EVLOCAL/card-evidence" 2>/dev/null
