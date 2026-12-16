@@ -35,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Compiled Sugar: the first image exists (N6, 2026-12-16 ~13:50 UTC).** `fd404f6c…` (smarty
+  `output/sdimage-v02cy-fd404f6c/`) is the XO-1 candidate with Sugar's toolkit compiled to native code (58 modules,
+  Cython), +10 MB. It is untested on the XO: the speed A/B (K12) needs it on a card (O7, after v0.1). Also done:
+  the XIOX renderer installer runs in a container on the Pi (D7).
 - **Next XO-1 card: `c1ddc867…` (N17, 2026-12-16 ~11:10 UTC):** the `6241db12` fixes plus the file-type database, so
   Read can open PDFs (it couldn't: K15). Write it from smarty `output/sdimage-v02chat-c1ddc867/` and **copy
   `sshkeys.pub` onto it** (the last card had none, so Hermes couldn't reach it). `6241db12` is never tested.
