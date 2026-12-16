@@ -34,6 +34,10 @@ BR2_ROOTFS_DEVICE_CREATION_DYNAMIC_EUDEV=y
 BR2_TARGET_GENERIC_HOSTNAME="xo"
 BR2_TARGET_GENERIC_ISSUE="BEETX"
 BR2_TARGET_GENERIC_GETTY_PORT="tty2"
+# Root password "olpc" (owner, 2026-12-16: "make the password for root 'olpc' so we always have a fall back").
+# Public by design, like the user name: a way in over SSH (dropbear allows root password logins by default)
+# and on the console when a card has no sshkeys.pub. Keys (S49sshkeys) still work as before.
+BR2_TARGET_GENERIC_ROOT_PASSWD="olpc"
 BR2_ROOTFS_OVERLAY="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/board/common/rootfs-overlay"
 BR2_ROOTFS_POST_BUILD_SCRIPT="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/board/common/post-build.sh"
 # the olpc user (uid 1000, shared /home), started by the session launcher

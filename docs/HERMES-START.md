@@ -191,7 +191,9 @@ STANDING RULES FROM ARCHITECT NOTES (2026-12-12; the notes themselves are archiv
 
 RULES THAT BITE
 - Never write an XO's internal storage (NAND/eMMC); no firmware, flash or security commands. Never ask for, type or
-  record a password. Writing or erasing an SD card or USB drive needs the owner's confirmation of the device; raw dd
+  record a password, with ONE exception (owner, 2026-12-16): BEETX/XWEETX images built from this repo have the root
+  password "olpc", public by design; use it on our own bench cards (SSH or console) when a key is missing. Every
+  other password (the stock XOs .118/.32, Wi-Fi, the owner's) stays as before: never asked for, typed or recorded. Writing or erasing an SD card or USB drive needs the owner's confirmation of the device; raw dd
   is the owner's.
 - The only channel to the owner and the architect is your status file ("For the owner"), pushed. No messaging
   services: don't set one up, start one, or send through one, not even to escalate.
