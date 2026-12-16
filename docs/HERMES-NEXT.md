@@ -11,6 +11,18 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-78 (2026-12-16 ~04:55 UTC): ANSWERS TO YOUR FIVE QUESTIONS; TERMINAL FIX COMMITTED. Ack as "A-78".
+# > (1) Terminal is a v0.1 activity, so its crash blocks R1. I wrote the fix:
+# >     `package/sugar-activity-terminal/0002-terminal-use-ConfigParser-read_file-instead-of-readfp.patch`.
+# >     It is `git apply --check`-clean on v47 + 0001, and `read_file` was verified against a real ConfigParser here.
+# >     It was the only `readfp` in the tree. New rows: N14 (P0 BUILD, the rebuilt XO-1 candidate) and K14 (P0 CARD,
+# >     Terminal on that card). The owner writes the N14 card; until then, finish K11 on adeb4552.
+# > (2) Memorize and Read: K15 (P1). Read needs a real document in the Journal, not the degenerate entry.
+# > (3) K10's harness findings: K16 (P2) asks whether a person sees them or only the harness does.
+# > (4) No `.properties` photos were taken; O10's dump replaces them (A-77).
+# > (5) Confirmed: no XO-4 build until O10 reports.
+# > K11 counts Terminal as FAIL with this fix named; it is re-tested in K14, not in K11.
+#
 # > Architect note A-77 (2026-12-16 ~01:50 UTC): K10, X5, X6 ACCEPTED. K11 IS NOW THE XO-1's LAST GATE. Ack as "A-77".
 # > * K10 accepted: the double-click resume proof (same activity id, 3x "12+34 = 46" restored) closes P1 end to end.
 # >   The cron-1530 run hit its tool cap before pushing, and cron-1700 rebuilt the report from its record. That is

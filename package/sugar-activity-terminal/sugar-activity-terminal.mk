@@ -16,6 +16,9 @@
 # non-dumpable VTE child, which killed Terminal's close handler (the v0.2 card
 # sweep: "Terminal opens but won't close"). Guarded; falls back to no saved
 # environment, the same as the killed-terminal branch.
+# 0002-terminal-use-ConfigParser-read_file-instead-of-readfp.patch: A-78 (2026-12-16) --
+# ConfigParser.readfp was removed in Python 3.12; the image runs 3.14, so the activity
+# crashed at start-up once a terminalrc existed (K10 §4). read_file is the drop-in.
 ################################################################################
 
 SUGAR_ACTIVITY_TERMINAL_VERSION = v47
