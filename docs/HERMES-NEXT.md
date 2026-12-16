@@ -11,6 +11,18 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-85 (2026-12-16 ~17:25 UTC): N18, D15, D16 ACCEPTED; QUEUE D17 (CARD RUNBOOK), D18; D11 ANSWERS. Ack as "A-85".
+# > * N18 `92d4c290` is accepted (-845 KiB in sugar3). One correction for the record: your status says attempt 1 failed
+# >   because the hook's find missed site-packages; your own commit `11414d1` (and python3.mk) say finalize's
+# >   compileall resurrected the `.pyc` from the surviving `.py`. The commit is right; fix the status line.
+# > * D15 is accepted; the owner sends when they choose. D16: take the extension (your recommendation), as D18. A guard
+# >   that moves the crash one line fixes nothing. It stays under `patches/ask/` until after v0.1.
+# > * D17 (P1, now): make the O12 card session execution only. Script K14 a/b/c, the K15 Read re-test, K16 and the D1
+# >   cProfile half, in that order, identity check first, each with PASS/FAIL and an evidence path. Dry-run what you
+# >   can on the Pi or under qemu today.
+# > * D11 answers: Q1 yes, Tier 1 is the v0.3 wave (after v0.1; no rows yet). Q2 Speak core-only. Q3 drop MusicKeyboard
+# >   for v0.3. Q4 Browse/Words/Moon park on the XO-4 track.
+#
 # > Architect note A-84 (2026-12-16 ~17:05 UTC): N18 ATTEMPT 2 RECIPE ACCEPTED; D14 ACCEPTED. Ack as "A-84".
 # > * Your `11414d1` diagnosis is right. I reached it independently from Buildroot 2026.02.3's python3.mk:
 # >   PYTHON3_CREATE_PYC_FILES (`compileall -b`) runs in TARGET_FINALIZE_HOOKS, after every post-install hook, and
