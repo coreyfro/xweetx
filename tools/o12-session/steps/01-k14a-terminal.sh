@@ -57,7 +57,18 @@ fi
 sleep 3; fbcap k14a-01-launched
 
 # --- stage C: take a command ---
+# A-93: XTEST keys go to the window holding X input focus. After a List-view
+# launch the focus can still sit on the Frame, so force it onto the Terminal
+# window first (xfocus.py, proven in cron-1030) — without this the typed
+# command vanishes and the marker never appears (run 7 evidence).
 rm -f /tmp/o12-k14a-marker
+wid=$(echo "$ww" | awk '/^FOUND/{print $3; exit}')
+if [ -n "$wid" ]; then
+  as_olpc "python3 $T/xfocus.py 0x$wid" > "$EV/k14a-focus.txt" 2>&1
+  sleep 1
+else
+  info focus "no window id from xwaitwin; typing without forced focus"
+fi
 as_olpc "python3 $T/xo-xtest.py type 'touch /tmp/o12-k14a-marker'" > "$EV/k14a-type.txt" 2>&1
 sleep 1
 as_olpc "python3 $T/xo-xtest.py key Return" >> "$EV/k14a-type.txt" 2>&1
