@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""next-task.py [--all] [--check] [TASKS.md] -- what to do next, from docs/TASKS.md.
+"""next-task.py [--all] [--check] [--depth] [TASKS.md] -- what to do next, from docs/TASKS.md.
 
 Reads the task table, works out which tasks are ready (every task in Needs is `done`), and prints, per the board's
 rules:
@@ -10,6 +10,7 @@ rules:
   then what waits on the owner or the architect, and what is blocked.
 "Top" = lowest P, then earliest row. A task already `doing` beats a `todo` of the same priority.
 DO NEXT = the higher-priority one of the top HANDS and top DESK task (HANDS on a tie).
+--depth exits 3 when the agent-reachable queue is below its floors (BUILD 2, DESK 4).
 --all also lists every ready task per lane. --check validates the table (unknown needs, cycles, bad values)
 and exits 1 on any problem. Stdlib only; exit 0 otherwise.
 """
@@ -20,6 +21,7 @@ STATUSES = {"todo", "doing", "done", "blocked", "ask", "dropped"}
 LANES = {"OWNER", "ARCH", "BUILD", "CARD", "XO4", "STOCK", "DESK"}
 HANDS = ("CARD", "XO4", "STOCK")
 OPEN = {"todo", "doing"}
+BUILD_FLOOR, DESK_FLOOR = 2, 4  # queue-depth floors (owner, 2026-12-16)
 
 
 def load(path):
@@ -146,6 +148,19 @@ def main(argv):
         print("\nNot ready yet (waiting on other tasks):")
         for t in sorted(pending, key=key):
             print(f"  {t['id']} [{t['p']}, {t['lane']}] needs {', '.join(waits(t))}")
+    # Queue depth (owner, 2026-12-16: "make sure that we always have something for Hermes to do").
+    # Work Hermes can reach without the owner or hardware: ready now, or waiting only on other
+    # BUILD/DESK tasks. Below the floor, Hermes says "QUEUE LOW" in its status and the architect refills.
+    def agent_reachable(t, seen=()):
+        if t["status"] not in OPEN or t["lane"] not in ("BUILD", "DESK") or t["id"] in seen:
+            return False
+        return all(agent_reachable(by[n], seen + (t["id"],)) for n in waits(t))
+    depth = {lane: sum(1 for t in tasks if t["lane"] == lane and agent_reachable(t)) for lane in ("BUILD", "DESK")}
+    low = depth["BUILD"] < BUILD_FLOOR or depth["DESK"] < DESK_FLOOR
+    print(f"\nQueue depth (no owner or hardware needed): BUILD {depth['BUILD']} (floor {BUILD_FLOOR}), "
+          f"DESK {depth['DESK']} (floor {DESK_FLOOR})" + ("  -- QUEUE LOW: say so in the status" if low else ""))
+    if "--depth" in argv:
+        return 3 if low else 0
     return 0
 
 

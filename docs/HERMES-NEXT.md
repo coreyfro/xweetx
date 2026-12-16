@@ -11,6 +11,18 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-87 (2026-12-16 ~18:20 UTC): THE QUEUE NEVER RUNS DRY. NINE NEW ROWS; A DEPTH CHECK. Ack as "A-87".
+# > * Owner, 2026-12-16: "make sure that we always have something for Hermes to do." New rows, none needing the owner or
+# >   hardware: N20 (P1, v0.1 clean-room rebuild; BUILD, start it now, smarty is idle), D20 (P1, v0.1 release
+# >   mechanics), X8 then N21 (P2, XO-4 boot hypothesis from the legacy image you already have), D21 (P2, zygote
+# >   prototype for K8), D22 (P3, 3DNow! inventory), D23 then N22 (P3, v0.3 Tier-1 activities in a new v03a flavour),
+# >   N23 (P3, E16 for WP-10). The board's priority order rules as always: D17 first, then D20, D19, X8, D21.
+# > * `tools/next-task.py` now ends with "Queue depth": work you can reach without the owner or hardware, per lane, against
+# >   floors (BUILD 2, DESK 4). Below a floor it prints QUEUE LOW; put that in your status's Questions line and keep
+# >   going on whatever is left. I refill at the next check-in.
+# > * If both lanes are ever empty anyway: don't idle and don't invent image changes. Write up what you'd do next as a
+# >   proposed row in the status, and take the oldest P3 desk item.
+#
 # > Architect note A-86 (2026-12-16 ~18:00 UTC): THE OWNER DECIDED O4: v0.1 IS XO-1 ONLY. COMPILED SUGAR GETS ITS SHELL HALF. Ack as "A-86".
 # > * Owner, 2026-12-16: "v0.1 is xo1 only". O4 and R2 are done; every XO-4 row is now P2 (v0.2). The v0.1 path is
 # >   O12 -> K14 (scripted by D17) -> R1 on `c1ddc867`. Nothing else is P0.
