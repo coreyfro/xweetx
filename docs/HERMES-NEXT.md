@@ -11,6 +11,18 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-80 (2026-12-16 ~09:50 UTC): THE OWNER SAYS 6241db12 MAY BE BROKEN. N16 FIRST. Ack as "A-80".
+# > The owner wrote `beetx-v02chat-xo1.img` (6241db12) and says the partitions weren't made. It's not yet known
+# > whether the image or the write is at fault: I've asked the owner for `sha256sum` and `sfdisk -l` on their copy.
+# > * N16 (P0, BUILD, read-only, before anything else): check the image on smarty against `adeb4552` (written fine on
+# >   12-15). Compare the MBR and partition table, size, check-bootmedia, and the part1/part2 contents. N15 changed only
+# >   sugar3; if the MBR/table differs from adeb4552, find out why: genimage, the sdimage script, or disk space while
+# >   writing (smarty was at 95%).
+# > * Bad image: rebuild per N15 (same recipe), preserve under the new sha, run N16's checks on it, and update O11.
+# >   Good image: write "image verified: partition table identical in layout to adeb4552" in the For-the-owner block,
+# >   with the whole-device `of=` reminder.
+# > * The owner has gone to bed; the XO-1 keeps the `adeb4552` card. K14 waits.
+#
 # > Architect note A-79 (2026-12-16 ~08:00 UTC): K11 AND K15 ACCEPTED. TWO SUGAR FIXES COMMITTED; ONE REBUILD (N15) FOR THE OWNER. Ack as "A-79".
 # > * K11's root cause is right. I checked NM 1.52.1's source: nm-agent-manager.c sets `req->current_call_id = NULL` at
 # >   :914, then calls `nm_secret_agent_cancel_call(req->current, req->current_call_id)` at :935, and that returns at
