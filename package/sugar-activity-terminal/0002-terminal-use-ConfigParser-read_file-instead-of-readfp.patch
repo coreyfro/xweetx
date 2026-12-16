@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Wed, 16 Dec 2026 04:46:14 +0000
+Subject: [PATCH] terminal: use ConfigParser.read_file instead of readfp
+
+ConfigParser.readfp() was deprecated in Python 3.2 and removed in
+Python 3.12. On a newer Python the activity crashes at start-up in
+_configure_vt() as soon as a terminalrc exists in the profile:
+
+  AttributeError: 'ConfigParser' object has no attribute 'readfp'
+
+read_file() is the drop-in replacement (same argument, same behaviour).
+---
+ terminal.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/terminal.py b/terminal.py
+index 2fe5f30..49714c8 100644
+--- a/terminal.py
++++ b/terminal.py
+@@ -612,7 +612,7 @@ class TerminalActivity(activity.Activity):
+ 
+         if os.path.isfile(conf_file):
+             f = open(conf_file, 'r')
+-            conf.readfp(f)
++            conf.read_file(f)
+             f.close()
+         else:
+             conf.add_section('terminal')
