@@ -87,8 +87,10 @@ stophit=$(echo "$stophits" | grep '^HIT' | head -1)
 if [ -n "$stophit" ]; then
   set -- $stophit
   sx=$(( $2 + $4 / 2 )); sy=$(( $3 + $5 / 2 ))
-  info stop-click "$stophit (clicking $sx,$sy)"
-  as_olpc "python3 $T/click_xy.py $sx $sy 1 150" > "$EV/k14a-stop.txt" 2>&1
+  info stop-click "$stophit (clicking $sx,$sy — A-93: DOUBLE-click; a single
+  XTEST click on the toolbar Stop was a proven no-op twice, run 8 + manual
+  repro, while --dclick closed the window)"
+  as_olpc "python3 $T/click_xy.py $sx $sy 1 150 --dclick" > "$EV/k14a-stop.txt" 2>&1
 else
   info stop-click "no 'Stop' node found; falling back to sl_stop.py WM_DELETE"
   as_olpc "python3 $T/sl_stop.py $bundle 20" > "$EV/k14a-stop.txt" 2>&1

@@ -51,11 +51,14 @@ stop_open() {
   n=$(wins | grep -c '^WIN')
   [ -z "$n" ] && return 0
   [ "$n" = "0" ] && return 0
-  # first attempt: the frame's Stop button (user-realistic path)
+  # first attempt: the frame's Stop button (user-realistic path).
+  # A-93: DOUBLE-click — a single XTEST click on Stop was a proven no-op
+  # (run 8 fb + manual repro: single click left the window up, --dclick
+  # closed it, COUNT 2->1).
   st=$(as_olpc "python3 $T/find_node.py Stop" 2>/dev/null | grep '^HIT' | head -1)
   if [ -n "$st" ]; then
     set -- $st
-    as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 150" >/dev/null 2>&1
+    as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 150 --dclick" >/dev/null 2>&1
   fi
   i=0
   while [ $i -lt 8 ]; do
