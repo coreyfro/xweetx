@@ -25,8 +25,14 @@ fi
 
 # 1. A-14: arm the revert BEFORE any network change
 sudo systemctl stop "$REVERT_UNIT.service" 2>/dev/null   # clear any stale arm
+# A-93: a FAILED transient unit stays loaded and 'systemd-run' then refuses
+# the name ("already loaded or has a fragment file") — reset-failed unloads
+# it. (Run 8's K14(b) died exactly here.) The revert itself exits 0 on
+# purpose: it is a best-effort safety net, and nmcli errors on an
+# already-gone connection must not leave a failed unit behind.
+sudo systemctl reset-failed "$REVERT_UNIT.service" 2>/dev/null
 sudo systemd-run --on-active=15min --unit="$REVERT_UNIT" \
-  sh -c "nmcli con down $SSID; nmcli con del $SSID" || {
+  sh -c "nmcli con down $SSID 2>/dev/null; nmcli con del $SSID 2>/dev/null; exit 0" || {
     echo "could not arm the A-14 revert — refusing to touch the network" >&2; exit 3; }
 
 # 2. throwaway psk (never logged)
