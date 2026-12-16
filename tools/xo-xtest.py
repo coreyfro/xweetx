@@ -15,7 +15,7 @@
 #                                           echoed, never in argv)
 #        xo-xtest.py key KEYSYM            (e.g. Return, space, Tab)
 #        xo-xtest.py drag X1 Y1 X2 Y2 [steps]  (press-move-release; Paint lines, block snaps)
-import ctypes, sys, time
+import ctypes, os, sys, time
 
 x11 = ctypes.CDLL("libX11.so.6")
 xtst = ctypes.CDLL("libXtst.so.6")
@@ -95,7 +95,8 @@ def key(d, sym, press):
     return True
 
 def main():
-    d = x11.XOpenDisplay(b":0")
+    _d = os.environ.get("DISPLAY", ":0")   # card default; VM runs point DISPLAY at the Xvfb
+    d = x11.XOpenDisplay(_d if isinstance(_d, bytes) else _d.encode())
     if not d:
         print("FAIL: XOpenDisplay(:0) returned NULL"); sys.exit(1)
     cmd = sys.argv[1] if len(sys.argv) > 1 else "pos"
