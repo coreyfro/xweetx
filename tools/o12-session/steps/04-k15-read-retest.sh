@@ -25,6 +25,9 @@ if ! python3 "$T/session_env.py" "$EV/session.env" > "$EV/k15rt-session.txt" 2>&
   bad session-env "no live Sugar session"; echo "RESULT 04-k15rt pass=$pass fail=$fail"; exit 1
 fi
 python3 "$T/make_pdf.py" /tmp/o12-test.pdf > "$EV/k15rt-mkpdf.txt" 2>&1
+# the Journal datastore service runs as olpc and must READ the file to copy it
+# into the store (A-92 finding: root-600 -> PermissionError in filestore)
+chmod 644 /tmp/o12-test.pdf 2>/dev/null
 info pdf "$(cat "$EV/k15rt-mkpdf.txt")"
 as_olpc "python3 -c \"from gi.repository import Gio; print(Gio.content_type_guess('/tmp/o12-test.pdf', None)[0])\"" \
   > "$EV/k15rt-guess.txt" 2>&1

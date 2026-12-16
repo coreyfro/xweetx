@@ -113,7 +113,11 @@ def find_icon(acc, depth):
     except Exception:
         return None
     if name.strip().lower() == NAME.lower() and role in (
-            "page tab", "push button", "icon", "label", "panel"):
+            "page tab", "push button", "icon", "label", "panel",
+            "table cell", "table row", "list item"):
+            # table cell/row/list item: the Frame's List view rows — on this
+            # image family the Favorites ring's icons are UNNAMED in AT-SPI,
+            # so steps switch to List view first (ensure_list_view.py)
         try:
             e = acc.get_extents(Atspi.CoordType.SCREEN)
             if e.width > 5 and e.height > 5:
