@@ -1,0 +1,92 @@
+#!/bin/sh
+# 05-k16-timed-launches.sh — D17 step 05 = K16: are "launches need 2 attempts"
+# and the 10-25 s slow launches real for a person, or harness artefacts? One
+# clean human-style launch per activity from the View (double-click the icon,
+# NO Journal), timed click -> activity window (py/k16_launch_one.py).
+#
+# The nine v0.1 activities (sugar-v02chat.fragment): Calculate, Chat, Maze,
+# Memorize, Paint, TurtleBlocks (turtleart installs under this name, D11 F6),
+# Terminal, Read, Write. A name the View does not carry is recorded
+# NOTFOUND (data for the architect, not a crash). Between launches the previous
+# activity is stopped (Stop button, sl_stop.py fallback) so each launch starts
+# from the View.
+#
+# Runs ON THE CARD (root). BusyBox-safe. Depends on: step 00 PASS, tools synced.
+EV=${O12_EV:-/root/o12-ev}
+T=/root/o12-tools
+mkdir -p "$EV" 2>/dev/null
+pass=0 fail=0
+ok()   { echo "PASS $1 ${2:-}"; pass=$((pass+1)); }
+bad()  { echo "FAIL $1 ${2:-}"; fail=$((fail+1)); }
+info() { echo "INFO $1 ${2:-}"; }
+fbcap() { dd if=/dev/fb0 bs=4320000 count=1 2>/dev/null > "$EV/$1.raw"; }
+as_olpc() { su olpc -c "set -a; . $EV/session.env; set +a; $1"; }
+
+if ! python3 "$T/session_env.py" "$EV/session.env" > "$EV/k16-session.txt" 2>&1; then
+  bad session-env "no live Sugar session"; echo "RESULT 05-k16 pass=$pass fail=$fail"; exit 1
+fi
+
+# name -> bundle map from the installed activity.info files (evidence + the
+# window-match cross-check; launches themselves are name-driven)
+{
+  for d in /usr/share/activities/*.activity; do
+    [ -d "$d" ] || continue
+    echo "== $(basename "$d")"
+    grep -E '^(Name|ACTIVITY_ID|Bundle|XO|Website)=' "$d/activity.info" 2>/dev/null | head -6
+  done
+} > "$EV/k16-activity-map.txt" 2>&1
+info activity-map "$(ls /usr/share/activities/ 2>/dev/null | tr '\n' ' ')"
+
+CSV=$EV/k16-results.csv
+echo "name,click_epoch,window_epoch,elapsed_s,bundle,aid" > "$CSV"
+
+stop_open() {
+  # stop whatever activity window is open so the next launch starts from the View
+  n=$(as_olpc "python3 $T/win_count.py org.laptop" 2>/dev/null | grep '^COUNT' | awk '{print $2}')
+  [ -z "$n" ] && return 0
+  [ "$n" = "0" ] && return 0
+  st=$(as_olpc "python3 $T/find_node.py Stop" 2>/dev/null | grep '^HIT' | head -1)
+  if [ -n "$st" ]; then
+    set -- $st
+    as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 150" >/dev/null 2>&1
+  fi
+  i=0
+  while [ $i -lt 8 ]; do
+    sleep 3
+    n2=$(as_olpc "python3 $T/win_count.py org.laptop" 2>/dev/null | grep '^COUNT' | awk '{print $2}')
+    [ "$n2" = "0" ] && return 0
+    i=$((i+1))
+  done
+  info stop-fallback "activity window still up after Stop attempts; leaving it (next launch records what happens)"
+}
+
+for NAME in Calculate Chat Maze Memorize Paint TurtleBlocks Terminal Read Write; do
+  stop_open
+  sleep 2
+  line=$(as_olpc "python3 $T/k16_launch_one.py $NAME 150" 2>>"$EV/k16-launch-one.err")
+  echo "$line" >> "$EV/k16-launch-one.log"
+  fbcap "k16-after-$NAME"
+  case "$line" in
+    K16,$NAME,*,*,*,*)
+      elapsed=$(echo "$line" | awk -F, '{print $5}')
+      ok "launch-$NAME" "opened on the first attempt in ${elapsed}s ($line)"
+      echo "$NAME,$(echo "$line" | awk -F, '{print $3}'),$(echo "$line" | awk -F, '{print $4}'),$(echo "$line" | awk -F, '{print $5}'),$(echo "$line" | awk -F, '{print $6}'),$(echo "$line" | awk -F, '{print $7}')" >> "$CSV"
+      ;;
+    K16,$NAME,,,,TIMEOUT)
+      bad "launch-$NAME" "no activity window within 150 s of the click (TIMEOUT — a real 'needs a second attempt' data point)"
+      echo "$NAME,,,,,TIMEOUT" >> "$CSV"
+      ;;
+    *)
+      bad "launch-$NAME" "unexpected driver output: $line"
+      echo "$NAME,,,,,$line" >> "$CSV"
+      ;;
+  esac
+  sleep 3
+done
+
+fbcap k16-01-final
+info csv "$(cat "$CSV" | tr '\n' ';')"
+echo "RESULT 05-k16 pass=$pass fail=$fail"
+echo "NOTE: the CSV's elapsed column IS the K16 answer (human-style click->window, per activity); compare against the harness-era 10-25 s figures in reports/d1-* and K10/K11."
+[ "$fail" -eq 0 ] || exit 1
+exit 0
