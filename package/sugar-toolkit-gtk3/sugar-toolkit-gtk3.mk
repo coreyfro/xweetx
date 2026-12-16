@@ -46,6 +46,17 @@ SUGAR_TOOLKIT_GTK3_PRE_CONFIGURE_HOOKS += SUGAR_TOOLKIT_GTK3_INTLTOOLIZE
 # Strict by design: any module failing transpile or cross-compile fails the
 # build (D5 measured 58/58; patches 0001-0007 add no module).
 #
+# N6 first run (2026-12-16): the build tree carries 59 non-test leaves (D5's 58
+# bare-tarball leaves + the build-generated sugar3/config.py); all 59 transpile
+# and cross-compile, but ONE is not importable on-target BY DESIGN:
+# sugar3/activity/webactivity needs WebKit2, which the image deliberately
+# excludes (no SSE2 on XO-1), and its .pyc fails identically on v02chat
+# (control verified: same ValueError). It is therefore SKIPPED -- shipped as
+# .pyc exactly like v02chat -- so the build.sh cythonized-extension probe's
+# contract holds: every .so this hook ships imports under pentium2 qemu in
+# the target tree. Import census (all 59, one qemu process each): 58 OK,
+# webactivity the sole fail; 58 .so ship.
+#
 # Host Cython: A-49 asked for BR2_PACKAGE_HOST_PYTHON_CYTHON, but this
 # buildroot has no host-python package at all, so that option does not exist;
 # the compiler comes from a smarty-local venv pinned to the version D5
@@ -78,6 +89,11 @@ define SUGAR_TOOLKIT_GTK3_CYTHONIZE_HOOK
 	cd "$$SRC"; \
 	n=0; fail=0; \
 	for py in $$(find sugar3 -name '*.py' -not -path '*test*' -not -name '__init__.py' | sort); do \
+	  case "$$py" in \
+	    sugar3/activity/webactivity.py) \
+	      echo "cythonize SKIP $$py (needs WebKit2 -- not in the image by design, no SSE2 on XO-1; its .pyc fails identically on v02chat: N6 import census 2026-12-16)"; \
+	      continue;; \
+	  esac; \
 	  c="$${py%.py}.c"; so="$${py%.py}.so"; \
 	  if ! "$$CYG" "$$py" || [ ! -f "$$c" ]; then \
 	    echo "cythonize FAIL (transpile) $$py" >&2; fail=$$((fail+1)); continue; \
