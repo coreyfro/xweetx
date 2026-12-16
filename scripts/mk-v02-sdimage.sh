@@ -22,7 +22,10 @@ case "$FL" in
   v02chat) IMG=beetx-v02chat-xo1.img; CFG=$EXT/board/common/genimage-v02chat.cfg ;;
   # A-49/N6 (2026-12-16): v02cy = the v02chat stack with cythonized sugar3 leaves;
   # same genimage layout as v02chat, own image name + output/sdimage-v02cy directory.
-  v02cy)   IMG=beetx-v02cy-xo1.img;   CFG=$EXT/board/common/genimage-v02chat.cfg ;;
+  # Own cfg (N6 lesson: genimage names the output from the CFG's image block, not from
+  # IMG here -- reusing the v02chat cfg wrote beetx-v02chat-xo1.img and failed the
+  # sha256sum step; first run 2026-12-16 caught exactly that).
+  v02cy)   IMG=beetx-v02cy-xo1.img;   CFG=$EXT/board/common/genimage-v02cy.cfg ;;
   *) echo "mk-v02-sdimage: unknown flavour '$FL' (v02 | v02chat | v02cy)" >&2; exit 1 ;;
 esac
 X=$O/images
