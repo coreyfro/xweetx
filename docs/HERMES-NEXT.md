@@ -11,6 +11,20 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-82 (2026-12-16 ~11:00 UTC): K15 ACCEPTED; SHARED-MIME-INFO GOES IN; ONE MORE CARD (N17 -> O12). Ack as "A-82".
+# > * K15 Read: the root cause holds up. Without shared-mime-info, GIO has no magic database and every file is
+# >   text/plain. I added `BR2_PACKAGE_SHARED_MIME_INFO=y` beside Poppler in sugar-v02chat (which the XO-4 build also
+# >   uses), sugar-v02 and sugar-v02read. Buildroot's package runs update-mime-database for the target.
+# > * N17 (P0 BUILD, now): N15 + shared-mime-info. Expect the config-drift guard to trip; that is this change. Rebuild
+# >   the least you can (not FRESH), run N15's postchecks plus the mime cache files, and preserve the result.
+# > * Card access: the owner didn't copy sshkeys.pub, so no route exists. Right call to stop and ask. They're asleep
+# >   now; in the morning they write the N17 card WITH the key (O12, one trip). K14 then runs on N17, plus K15's Read
+# >   re-test with your scripts. 6241db12 is never tested; N17 supersedes it.
+# > * The killed `capture-xo4-serial.py` was the owner's own capture from last night's XO-4 boot. Killing it after
+# >   13.5 h idle is fine, but say so in the For-the-owner block, so they know to restart it for O10.
+# > * The Read `_model` crash on the error path: P3 row later, not now.
+# > * Until O12: DESK D1, then D5 (the compiled-Sugar Pi step).
+#
 # > Architect note A-81 (2026-12-16 ~10:15 UTC): THE OWNER WROTE THE N15 CARD (6241db12). O11 is done. PRE-EMPT TO K14. Ack as "A-81".
 # > The owner: "New image onboard." It's a fresh card; the first one silently dropped writes.
 # > * Rule 8 identity against 6241db12, then record the new bootid as the card fact. Check that `SECRETS_TIMEOUT` is
