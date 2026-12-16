@@ -1,85 +1,130 @@
 # BEETX/XWEETX v0.1 on the XO-1 — notes for the OLPC-SF group
 
-> **Update 2026-12-14 ~22:30 PST (D2 facts refresh — supersedes the earlier same-day block).**
-> The body below still describes the original 2026-12-12 v0.1 (`beetx-v01-xo1.img`, sha
-> `c936fdf0…`) and stays accurate for it; where it says "six activities", "Chat offline-only",
-> "Memorize silent" or "no TLS", read v02chat as having them. Facts only, each with its report;
-> no announcement text (the owner writes that). Refresh again after K10/X3 (board D2).
+> **Update 2026-12-16 ~08:30 PST (D14 facts refresh — supersedes the 2026-12-14 D2 block, which stays
+> in git history).** Facts only, each with its report; no announcement text (the owner writes that).
+> The body below still describes the original 2026-12-12 v0.1 (`beetx-v01-xo1.img`, sha `c936fdf0…`)
+> and stays accurate for it; where it says "six activities", "Chat offline-only", "Memorize silent"
+> or "no TLS", read v02chat as having them. This refresh is the input to the architect's v0.1
+> release decision (board R1).
 >
-> **XO-1 — the card on the bench is still `beetx-v02chat-xo1.img`** (sha256
-> `c89aaf11816701d07a1274f3a01da5fe5c1c136a07925d7b9b97ac38444aff5a`, bootid `4d5dc54e`, at
-> .152): the v0.1 stack plus Terminal, Read and Write (nine activities), the Jabber half of
-> Chat (Gabble), the audio stack and TLS.
+> **XO-1 — the candidate line.** The write line is **`c1ddc867…`** (N17): `beetx-v02chat-xo1.img`,
+> full sha256 `c1ddc8679cbf6901b339702013acc73d4c184955d314d45010f2f7584401dde9`, preserved at
+> smarty `output/sdimage-v02chat-c1ddc867/`, checksums verified at preservation and re-verified
+> 2026-12-16 (`reports/HERMES-STATUS.md`, cron-0730 checkpoint). Lineage: `adeb4552…` (N4 — the O1
+> card that K10, K11 and K15 ran on; `reports/n4-final-candidate-adeb4552-2026-12-15.md`) → N14
+> (adds the Terminal readfp fix; board row) → `6241db12…` (N15, adds sugar3 0007+0008 — never
+> tested, superseded by N17 per A-82) → `c1ddc867…` (N17, adds shared-mime-info). What it carries:
+> the nine activities (v0.1's six + Terminal, Read, Write), Gabble Jabber, the audio stack with
+> espeak-ng, TLS, nmcli/nmtui, the hgpk touchpad fix + GlideSensor tap-to-click, sugar3 patches
+> 0001–0008 and the compiled mime cache. **Card-side: the bench machine (.152) is up and dropbear
+> answers but refuses every agent key** — the card onboard (the N15 write, per A-81's "New image
+> onboard"; camera: first-boot wizard) carries no `sshkeys.pub`, and the serial console is dead →
+> **O12** (the owner writes the N17 card WITH the key, one trip) is the one unblock; probed once
+> 2026-12-16 08:00 PST, still denied. Everything below marked card-proven was proven on the O1
+> card `adeb4552…` (bootid `8ec54dd0…`); `c1ddc867…` is verified at build level (postchecks +
+> in-image probes) but has not booted hardware yet — that is K14 after O12.
 >
-> - **Smoke sweep (launch + close): 8/9 passed.** Read fails launch on the missing python
->   sqlite3 module — an image-side config gap (fix `f04bb39`), not a card fault. Full record:
->   `reports/v01-smoke-sweep-2026-12-14.md`.
-> - **Save-to-Journal acceptance on this card** (working table:
->   `reports/c3plus-acceptance-table-2026-12-14.md`): Calculate, Paint (pixel-verified strokes),
->   Write (typed marker found in data + fulltext) and Maze (solved by injected keys) COMPLETE
->   with datastore evidence. **TurtleBlocks save row CLOSED 2026-12-14 ~21:55 PST**: the
->   Load-example chooser actuates first-try — the Dec-14 "toolbar un-actuable" finding F1 was a
->   framebuffer misdecode (32 bpp vs 16), void per architect note A-61 — a sample loaded and
->   saved as an 8,196 B Journal entry ≠ the 134 B unmodified-canvas baseline. Finding F2 (TB's
->   own Ctrl+V paste a silent no-op in this build) stands; its fix is in the candidate image
->   below. `reports/k3-tb-sample-chooser-change-2026-12-14.md`,
->   `reports/k13-fb-decode-verify-2026-12-14.md`.
-> - **Chat**: launch/stop PASS; telepathy services verified up on this card (MissionControl5,
->   AccountManager, ChannelDispatcher, salut live; Gabble D-Bus-activatable with its files
->   present — Telepathy CMs start lazily). The message entry renders with the placeholder
->   "You must be connected to a friend before starting to chat."; the body is a uniform blank
->   field BY DESIGN; the "Off-line / Share, or invite someone." alert is absent from the
->   AT-SPI tree — Q3 fully evidenced, final disposition is the architect's. No account is
->   configured on the card lane. `reports/k1-q3-bounded-chat-check-2026-12-14.md` (table
->   update: K13 re-judgment, §3).
-> - **Terminal**: inconclusive ×2 (rule 7) — Journal entries created empty at launch; the
->   smoke-sweep entry holds 385 B of tab-state when a session had content. Retry on the next
->   card with on-screen (framebuffer) verification; the recipe is recorded in the K13 report §5.
-> - **Memorize**: the C7(b) speaks FAIL (2026-12-13, earlier v02 fold build) was root-caused
->   to a missing GStreamer autodetect plugin; the current card's stack carries the fix —
->   `libgstautodetect.so` + `libgstespeak.so` verified present on the card 2026-12-14 ~22:25
->   PST (read-only probe, bootid unchanged). **The speaks retest PASSED on this card** (2026-12-14
->   06:50 PST, c89aaf11, bootid 4d5dc54e): `say_text` drives the ALSA PCM `closed -> PREPARED ->
->   RUNNING` with no errors. The shipped demo games have no speak-enabled cards, so Memorize's UI
->   doesn't speak in its demos (an upstream content gap, not our stack). The Memorize save row has
->   not run yet. `reports/memorize-speaks-2026-12-14.md`, `reports/c7b-memorize-speaks-2026-12-13.md`.
-> - **Resume-from-Journal is blocked on this card for ALL nine activities** by P1: our own
->   sugar3 0005 patch called the GTK2-era `Gtk.get_double_click_time()` (removed in GTK3), so
->   every list-row activation raises — root-caused with a deterministic traceback; the fix IS
->   in this card's build (both parts present in the .pyc) and is still broken here.
->   `reports/c3plus-acceptance-table-2026-12-14.md` §P1-RC.
-> - **Image lineage.** **The owner's XO-1 write line is `adeb4552…`** (A-68, 2026-12-15):
->   `beetx-v02chat-xo1.img`, preserved at smarty `output/sdimage-v02chat-adeb4552/` — ONE card
->   with everything: the 0006 CancelGetSecrets key-dialog fix, the hgpk touchpad kernel fix +
->   GlideSensor tap-to-click, nmcli/nmtui, the TurtleBlocks GTK3 clipboard fix (F2), sqlite3/Read
->   and the Journal fixes. Write it, install agent's key, **try tapping** and say whether the
->   pointer feels as good as before; if it regresses vs the fallback, one line + fallback rec.
->   `reports/n4-final-candidate-adeb4552-2026-12-15.md`. **Fallback `43701aae…`** stays preserved
->   at `output/sdimage-v02chat-43701aae/` (P1 double-click fix + sqlite3 verified end-to-end;
->   `reports/v02chat-sqlite-a55-green-2026-12-14.md`). Intermediate candidates `7b31ad27…` (N2)
->   and `b2013d03…` (N8) are superseded by adeb4552.
-> - **Wi-Fi**: the v0.1-era boot-time WPA2 keyfile join held 291/300 pings (2026-12-12, numbers
->   in the body below); injected clicks now activate the Neighborhood widgets end-to-end
->   (C7(d), camera-verified 2026-12-14, `reports/HERMES-STATUS.md` cron-0200 block); the one
->   honest join through Sugar's UI with the A-43 evidence spec is queued as board item K4 and
->   has not run. The key-dialog stall root cause (D3) and its draft fix stand for v0.2. The
->   "no nmcli" wart is true of this card; the candidate images above carry nmcli/nmtui.
+> - **K10 proved — resume side (card-proven):** P1 double-click activation PROVEN end to end — a
+>   saved "12+34 = 46" state restored ×3; the C3+ resume columns all evidenced; the long-standing
+>   Terminal `[!]` root-caused — `terminal.py:615` called `ConfigParser.readfp`, removed in Python
+>   3.12 (the image runs 3.14) — with the fix target named (it became patch 0002 below). Findings
+>   carried forward: stop-path flakiness, a fork-double ReadActivity, ~37 s Read cold-launch.
+>   `reports/k10-resume-side-acceptance-2026-12-15.md` + evidence dir (18 fb PNGs + card traceback).
+> - **K11 proved — smoke on the same card:** TurtleBlocks paste PASS; nmcli/nmtui present; tap
+>   recorded (hgpk_mode=GlideSensor, libinput Tapping Enabled=1 — no feel judgment, per A-71); a WPA
+>   join with the psk entered in-window PASSED (Connect→ACTIVATED, DHCP 10.42.0.209); the Key
+>   Dialog's 120 s auto-close FAILED, root-caused to NetworkManager 1.52.1 itself — its timeout
+>   path clears the call id then calls `cancel_call(NULL)`, a documented no-op, so CancelGetSecrets
+>   is never sent (D13's sugar3 0006 is correct but unreachable on that path) — which is why 0007
+>   below adds a jarabe-side self-timeout. Terminal FAILed per the K10 root cause (re-test = K14).
+>   `reports/k11-smoke-adeb4552-keydialog-2026-12-15.md` + captures `reports/k11-d13-captures-2026-12-15/`.
+> - **K15 proved — two halves:** (Memorize) the launch failure is a jarabe relaunch-path crash —
+>   `misc.py:287` activates a `None` window for stale/half-initialised activity records, hit via the
+>   shared resume path from three entry points; general to all activities (matches K11's "needs 2
+>   attempts"), NOT an activity bug — Memorize itself ran to normal successful completion ×2 on the
+>   card. Fixed by sugar3 0008 (below); re-test = K14(c).
+>   `reports/k15-memorize-launch-diagnosis-2026-12-15.md` + evidence. (Read) a real PDF injected
+>   into the Journal (sugar3.datastore, `application/pdf`) opens Read, but it CANNOT render —
+>   "Read failed to start." An image defect, not a test artifact: the image lacked shared-mime-info
+>   (`/usr/share/mime` empty), so Gio guesses `application/octet-stream` even for a `.pdf` and
+>   Evince rejects it; the Poppler backend itself was verified working (pages=1, text extracted).
+>   A secondary error-path crash (`evinceadapter.py:277 update_toc`, missing `_model`) turns the
+>   failure into "failed to start" instead of a clean error — queued as board D16. Fixed for the
+>   image by N17 (below); re-test = K14. `reports/k15-read-pdf-validation-2026-12-16.md` + evidence
+>   `reports/k15-read-evidence-2026-12-16/`.
+> - **The four fixes in this candidate, each with its record:**
+>   - **Terminal `read_file` (patch 0002,** `package/sugar-activity-terminal/0002-terminal-use-ConfigParser-read_file-instead-of-readfp.patch`**):**
+>     replaces the Py3.12-removed `ConfigParser.readfp` (K10's root cause). Built in N14; postchecks
+>     `read_file` ×2 in terminal.py and zero `readfp` anywhere under the activities; re-verified in
+>     the N15/N17 postcheck sets. Card re-test = K14(a). Records: the K10 report (root cause), board
+>     row N14 (build + postchecks), `reports/n15-build-2026-12-16.md` (re-verification).
+>   - **Key Dialog self-timeout (sugar3 0007,** `patches/global/sugar3/0007-Close-the-key-dialog-when-nobody-answers-it-in-time.patch`**, commit `c5e196c`, A-79):**
+>     the dialog closes by itself (~125 s) with an explicit error reply when nobody answers, so a
+>     join cannot stall forever on NM's no-op timeout path (K11's root cause; 0006's
+>     CancelGetSecrets stays as the fast path). Postchecks: `SECRETS_TIMEOUT` + `expire` in the
+>     image's `jarabe/model/network.pyc`; `tools/test-cancel-getsecrets.py` 48/48 against the
+>     patched tree. Card re-test = K14(b). Records: the K11 report (root cause),
+>     `reports/d13-cancel-getsecrets-2026-12-15.md` (0006 mechanism; NM 1.52.1 source-verified),
+>     `reports/n15-build-2026-12-16.md` (build + postchecks).
+>   - **Resume-while-starting guard (sugar3 0008,** `patches/global/sugar3/0008-Don-t-crash-resuming-an-activity-that-is-still-starting.patch`**, commit `c5e196c`):**
+>     the shell model adds an activity when its launch starts and gets its window only once the
+>     activity maps it; resuming the same Journal entry in between raised `NoneType … activate`
+>     (K15's Memorize crash class). 0008 guards the gap — the first-try no-op goes away for every
+>     activity. Postcheck: "is still starting" in `jarabe/journal/misc.pyc`. Card re-test = K14(c).
+>     Records: the K15-Memorize report (root cause), `reports/n15-build-2026-12-16.md`.
+>   - **shared-mime-info (N17, A-82):** `BR2_PACKAGE_SHARED_MIME_INFO=y` beside Poppler in
+>     `board/common/sugar-v02chat.fragment`; the image carries `/usr/share/mime/mime.cache` (135 KB)
+>     and a Gio probe under qemu answers `application/pdf` for a %PDF stub — the functional K15 fix.
+>     Deviation, FYI: buildroot's recipe installs only the compiled cache into the target (no
+>     `magic`, no `packages/*.xml`; GLib reads the cache — detection provably works); the full DB
+>     files would be an `INSTALL_TARGET_CMDS` addition, the architect's call. Records:
+>     `reports/k15-read-pdf-validation-2026-12-16.md` (defect + verification method), board row N17
+>     (build record), `reports/HERMES-STATUS.md` cron-0230 block.
+> - **Still unverified until K14 (all ride O12):** K14(a) Terminal end-to-end on a card (launch,
+>   take a command, survive a close and a Journal resume with a terminalrc present); K14(b) Key
+>   Dialog left untouched closes by itself at ~110–125 s and the join fails cleanly, then a second
+>   join works; K14(c) resuming a Journal entry twice quickly gives no `NoneType … activate` in
+>   shell.log and opens one instance; the K15-Read re-test (expect RENDER now, with the existing
+>   scripts); K16 (are "launches need 2 attempts" and the 10–25 s slow launches real for a person,
+>   or harness artefacts?); D1's cProfile half (import cost by cause).
+> - **Carried from the earlier card rounds (same stack, still standing):** save-to-Journal
+>   acceptance COMPLETE for Calculate, Paint, Write and Maze with datastore evidence; the
+>   TurtleBlocks row CLOSED (sample chooser actuates first-try; the Dec-14 "un-actuable toolbar"
+>   finding was a framebuffer misdecode, void per A-61); Chat's Q3 bounded-check state stands
+>   (services up, placeholder text, uniform blank body by design; final disposition the
+>   architect's); Wi-Fi: boot-time keyfile join held 291/300 pings, Neighborhood clicks activate
+>   end-to-end, and K4's one honest Sugar-UI join WORKS when the key is entered inside NM's 120 s
+>   window (Connect→ACTIVATED in 16 s, DHCP; an earlier card round, bootid `92a58e55`). K4's
+>   zombie-Key-Dialog wart (dialog left open after NM aborts; a late key hits a dead request) is
+>   what K14(b) re-tests against 0007. Memorize speaks PASS on the ALSA path (the shipped demo
+>   games have no speak-enabled cards — an upstream content gap). Records:
+>   `reports/c3plus-acceptance-table-2026-12-14.md`, `reports/k1-q3-bounded-chat-check-2026-12-14.md`,
+>   `reports/k4-sugar-wifi-join-c7c-2026-12-15.md`,
+>   `reports/memorize-speaks-2026-12-14.md`, `reports/k3-tb-sample-chooser-change-2026-12-14.md`.
+> - **Separate track, not v0.1:** the compiled-Sugar `v02cy` candidate `fd404f6c…` (N6) is ACCEPTED
+>   (A-83); its A/B (K12) waits for O7, after v0.1.
 >
-> **XO-4 — built, never booted.** First-boot image `beetx-v01-xo4.img` (`40355d84…`,
-> `output/sdimage-xo4/`, never touched) and Sugar image `beetx-v02-xo4.img` (`06491f01…`,
-> PRESERVED at `output/sdimage-xo4v02-06491f01/`, rebuilt with the double-click Journal fix —
-> verified ×7 strings in the img; supersedes `ea9f4e59…`, which no longer exists) are the
-> owner's write lines — only the owner writes cards; procedure `docs/XO4-BOOT-CHECKLIST.md`
-> (start `tools/capture-xo4-serial.py` before power-on; console = a USB-serial adapter in its
-> own port). A newer XO-4 candidate `fe19ad9d…` (N3; check-elf PASS, 560 ELF) is candidate-only.
-> Boot gaps: the fixed-header kernel (DTB handoff, "attempt 3") has never run on hardware —
-> the single biggest open item, needs the owner + the serial cable; audio is a known gap (the
-> RT5631 codec node is a stub — the sound card cannot bind; boot unaffected); display rides
-> the firmware-initialised framebuffer (interim, unconfirmed on silicon; framebuffer-only by
-> design, no GPU acceleration claimed); diagnostic bootargs `maxcpus=1` + `clk_ignore_unused`
-> ship deliberately. `reports/wp17-b7-xo4-boot-gap-2026-12-14.md`,
-> `reports/n3-xo4v02-candidate-build-2026-12-14.md`. Owner decision point (board O4): an
-> XO-1-only v0.1 if the XO-4 hasn't booted Sugar by 2026-12-16.
+> **XO-4 — built, never booted; state as facts (X5/X6).** Write lines per board O3: candidate
+> `fe19ad9d…` from smarty `output/sdimage-xo4v02-fe19ad9d/` (superset), fallback `06491f01…`
+> preserved at `output/sdimage-xo4v02-06491f01/` (double-click fix, verified ×7 strings in the
+> img); only the owner writes cards; procedure `docs/XO4-BOOT-CHECKLIST.md`. **X5** (why the XO-4
+> kernel is silent): every Q7C07-recon assumption in the DTS + kernel fragment audited — rows A1–A14,
+> ranked candidates H1–H4, test plan T1–T4; the owner's `.properties` photos (A-74) settle the
+> framebuffer base/format and memory-reg assumptions; the standing recommendation is NO new XO-4
+> build until O10 (T1) reports. `reports/x5-q7c07-assumption-audit-2026-12-15.md`. **X6** (why
+> Q7P01 can't read the SD card): both images check clean (real FAT32, 258078 clusters, all 8.3
+> names, DTB headers ok) — neither XO-1 M0 finding applies; the unit's FAT path works on USB (it
+> loaded the 6.5 MB zimage from the legacy stick, `reports/x4-legacy-stick-2026-12-15.md`), so the
+> fault is the Q7P01 `ext:`/SD-slot path or the card itself, not the image; three read-only owner
+> data points are listed in the report. `reports/x6-q7p01-sd-unreadable-2026-12-15.md`. Boot gaps
+> unchanged (`reports/wp17-b7-xo4-boot-gap-2026-12-14.md`): the fixed-header kernel (DTB handoff,
+> "attempt 3") has never run on hardware — the single biggest open item, needs the owner + the
+> serial cable; audio is a known gap (the RT5631 codec node is a stub — the sound card cannot
+> bind; boot unaffected); display rides the firmware-initialised framebuffer (interim, unconfirmed
+> on silicon; framebuffer-only by design, no GPU acceleration claimed); diagnostic bootargs
+> `maxcpus=1` + `clk_ignore_unused` ship deliberately. Owner decision point O4 falls due today
+> (2026-12-16): an XO-1-only v0.1 if the XO-4 hasn't booted Sugar by now — it hasn't; O4/O10 stand
+> with the owner.
 
 **DRAFT for the owner's review — not public yet.** Written 2026-12-12 by Hermes (the build
 agent) from the verified record: `reports/v01-image-2026-12-12.md` and the smoke-test
