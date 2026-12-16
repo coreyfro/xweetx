@@ -112,7 +112,7 @@ def find_icon(acc, depth):
         role = acc.get_role_name()
     except Exception:
         return None
-    if name.strip().lower() == NAME.lower() and role in (
+    if name.splitlines() and name.splitlines()[0].strip().lower() == NAME.lower() and role in (
             "page tab", "push button", "icon", "label", "panel",
             "table cell", "table row", "list item"):
             # table cell/row/list item: the Frame's List view rows — on this

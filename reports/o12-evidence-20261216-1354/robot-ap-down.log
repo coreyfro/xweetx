@@ -1,0 +1,12 @@
+connection 'robot-ap' deleted
+--- final state ---
+NAME                UUID                                  TYPE      DEVICE          
+Wired connection 1  e20ad79c-aa40-3689-96e0-cad96b8433d6  ethernet  eth0            
+br-e1c7b33cc511     9302c59e-551b-4867-beac-ac9671a30d8a  bridge    br-e1c7b33cc511 
+docker0             1b18fef1-daa6-429e-aab4-71b07be9b900  bridge    docker0         
+lo                  a3d55a3a-d17f-43ba-83ca-13fe48feca99  loopback  lo              
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             192.168.3.146/24 fe80::c8a8:ea4e:7a2:d9d6/64 
+wlan0            DOWN           
+br-a65c3041f199  DOWN           172.18.0.1/16 
+br-e1c7b33cc511  UP             172.19.0.1/16 fe80::4091:13ff:fe66:a9c4/64 

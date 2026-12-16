@@ -7,7 +7,12 @@ MUST run as the session user with the session bus (as root Atspi sees an
 empty registry — chat-probe lesson).
 
 usage: find_node.py NEEDLE [max_depth]
-prints one line per hit:  HIT <role> <x> <y> <w> <h> <name>
+prints one line per hit:  HIT <x> <y> <w> <h> <role> <name>
+  GEOMETRY FIRST, as four bare integers ($2..$5 after the literal HIT): roles
+  like "table_cell" (spaces -> underscores) and names with newlines would
+  shift positional-field parsing if they came first (A-92 finding: a two-word
+  role made every scripted click land on the wrong row). The name is the
+  remainder of the line, sanitised to one line.
 plus a final census line: CENSUS apps=<n> frames=<n> total=<n>
 exit 0 on >=1 hit, 1 on none.
 """
@@ -50,7 +55,9 @@ def walk(acc, depth):
     if NEEDLE.lower() in name.lower():
         e = ext_of(acc)
         if e:
-            hits.append((role, e[0], e[1], e[2], e[3], name))
+            # geometry first; role space->underscore; name to one line
+            nm1 = " ".join(name.split())
+            hits.append((e[0], e[1], e[2], e[3], role.replace(" ", "_"), nm1))
     try:
         n = acc.get_child_count()
     except Exception:
@@ -71,7 +78,7 @@ for i in range(desktop.get_child_count()):
         continue
 
 for h in hits:
-    print("HIT %s %d %d %d %d %s" % h)
+    print("HIT %d %d %d %d %s %s" % h)
 print("CENSUS apps=%d frames=%d total=%d"
       % (census["apps"], census["frames"], census["total"]))
 sys.exit(0 if hits else 1)

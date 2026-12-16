@@ -1,0 +1,3 @@
+INFO pdf wrote /tmp/o12-test.pdf (842 bytes)
+FAIL mime-detect Gio answered 'sh: .: line 0: can't open '/root/o12-ev/session.env': Permission denied' — the K15 defect is NOT fixed on this card; stop and check the image identity
+RESULT 04-k15rt pass=0 fail=1
