@@ -55,7 +55,7 @@ if ! ssh $SSHOPTS "$XO" "xo-lock take $LOCKNAME 'O12 session: K14+K15re+K16+D1 (
 fi
 cat "$EVLOCAL/lock-take.txt"
 
-WANT=${*:-"00 01 02 03 04 05 06"}
+WANT=${*:-"00 00b 01 02 03 04 05 06"}
 want() { case " $WANT " in *" $1 "*) return 0 ;; *) return 1 ;; esac; }
 
 rc_session=0
@@ -101,6 +101,10 @@ if want 00; then
     exit 1
   fi
 fi
+
+# --- 3b. first-boot intro (A-93): a fresh card ALWAYS boots into the Sugar
+# wizard; until it is completed every GUI step fails against wizard chrome.
+if want 00b; then run_step 00b-intro.sh 00b-intro || rc_session=1; fi
 
 # --- 4. the checks, in A-85's order ---
 if want 01; then run_step 01-k14a-terminal.sh 01-k14a || rc_session=1; fi
