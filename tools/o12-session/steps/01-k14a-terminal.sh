@@ -35,7 +35,7 @@ if [ -z "$hit" ]; then
 fi
 set -- $hit
 # fields: HIT role x y w h name  -> $1=HIT $2=role $3=x $4=y $5=w $6=h
-cx=$(( $2 + $4 / 2 )); cy=$(( $3 + $5 / 2 ))
+cx=$(( $3 + $5 / 2 )); cy=$(( $4 + $6 / 2 ))
 info icon-hit "$hit (clicking $cx,$cy)"
 as_olpc "python3 $T/click_xy.py $cx $cy 1 120 --dclick" > "$EV/k14a-click.txt" 2>&1
 ww=$(as_olpc "python3 $T/xwaitwin.py 120" 2>&1); wwrc=$?
@@ -70,7 +70,7 @@ echo "$stophits" > "$EV/k14a-find-stop.txt"
 stophit=$(echo "$stophits" | grep '^HIT' | head -1)
 if [ -n "$stophit" ]; then
   set -- $stophit
-  sx=$(( $2 + $4 / 2 )); sy=$(( $3 + $5 / 2 ))
+  sx=$(( $3 + $5 / 2 )); sy=$(( $4 + $6 / 2 ))
   info stop-click "$stophit (clicking $sx,$sy)"
   as_olpc "python3 $T/click_xy.py $sx $sy 1 150" > "$EV/k14a-stop.txt" 2>&1
 else
@@ -112,7 +112,7 @@ echo "$jh" > "$EV/k14a-find-journal.txt"
 jhit=$(echo "$jh" | grep '^HIT' | head -1)
 if [ -n "$jhit" ]; then
   set -- $jhit
-  jx=$(( $2 + $4 / 2 )); jy=$(( $3 + $5 / 2 ))
+  jx=$(( $3 + $5 / 2 )); jy=$(( $4 + $6 / 2 ))
   as_olpc "python3 $T/click_xy.py $jx $jy 1 150" > "$EV/k14a-journal-open.txt" 2>&1
   sleep 3
 else
@@ -126,7 +126,7 @@ if [ -z "$rhit" ]; then
   fbcap k14a-err-norow
 else
   set -- $rhit
-  rx=$(( $2 + $4 / 2 )); ry=$(( $3 + $5 / 2 ))
+  rx=$(( $3 + $5 / 2 )); ry=$(( $4 + $6 / 2 ))
   as_olpc "python3 $T/click_xy.py $rx $ry 1 120 --dclick" > "$EV/k14a-resume-click.txt" 2>&1
   ww2=$(as_olpc "python3 $T/xwaitwin.py 120" 2>&1); ww2rc=$?
   echo "$ww2" > "$EV/k14a-resume-xwaitwin.txt"

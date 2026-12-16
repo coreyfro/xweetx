@@ -56,7 +56,7 @@ jh=$(as_olpc "python3 $T/find_node.py Journal" 2>/dev/null)
 jhit=$(echo "$jh" | grep '^HIT' | head -1)
 if [ -n "$jhit" ]; then
   set -- $jhit
-  as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 150" >/dev/null 2>&1
+  as_olpc "python3 $T/click_xy.py $(( $3 + $5 / 2 )) $(( $4 + $6 / 2 )) 1 150" >/dev/null 2>&1
   sleep 3
 fi
 rh=$(as_olpc "python3 $T/find_node.py 'O12 Read re-test'" 2>/dev/null)
@@ -68,7 +68,7 @@ if [ -z "$rhit" ]; then
   echo "RESULT 04-k15rt pass=$pass fail=$fail"; exit 1
 fi
 set -- $rhit
-as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 120 --dclick" > "$EV/k15rt-row-click.txt" 2>&1
+as_olpc "python3 $T/click_xy.py $(( $3 + $5 / 2 )) $(( $4 + $6 / 2 )) 1 120 --dclick" > "$EV/k15rt-row-click.txt" 2>&1
 ww=$(as_olpc "python3 $T/xwaitwin.py 150" 2>&1); wwrc=$?
 echo "$ww" > "$EV/k15rt-xwaitwin.txt"
 if [ $wwrc -eq 0 ] && echo "$ww" | grep -qi read; then
