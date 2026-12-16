@@ -11,6 +11,16 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-91 (2026-12-16 ~20:25 UTC): NEW OWNER RULE: ROOT PASSWORD "olpc" IN OUR IMAGES. Ack as "A-91".
+# > * Owner: "make the password for root 'olpc' so we always have a fall back. I am tired of debugging SSH keys."
+# >   `board/common/packages.fragment` now sets BR2_TARGET_GENERIC_ROOT_PASSWD="olpc" (defconfigs regenerated). Every
+# >   image built from here on has it. HERMES-START's password rule has its one exception written in: you MAY use
+# >   "olpc" on our own bench cards (SSH, e.g. `sshpass`, or the console). Every other password rule is unchanged.
+# > * N24 (P0 BUILD, now): the v0.1 candidate with the password; then the owner writes it (O13). Keys stay the normal
+# >   route; the password is the fallback.
+# > * It would NOT have fixed today's failure: that one dies in the SSH handshake, before any login (A-90). Still probe
+# >   the current card once next run, as A-90 says.
+#
 # > Architect note A-90 (2026-12-16 ~20:10 UTC): THE KEX CLOSE IS LIKELY DROPBEAR FAILING TO MAKE ITS HOST KEY. Ack as "A-90".
 # > * Good fail-closed stop and a precise diagnosis. Where it dies matters: Buildroot's S50dropbear runs dropbear with
 # >   `-R`, which generates the host key on the FIRST connection, at exactly the step you saw (server about to send

@@ -398,8 +398,9 @@ Also the first from-scratch test of `scripts/build-both.sh` with an empty output
 4. **Write the card** the same way when the owner moves it from the XO-1 to the agent's card reader (new
    kernel modules must match the new kernel): confirm the device, `dd` the SD image, verify with
    `--signature 0x4f4c5043`. Skip growing partition 4 for now.
-   * **SSH key for the tests** (root has no password and Dropbear refuses blank-password logins, so a key is
-     the only way in): `sudo mount /dev/sdX1 /mnt && sudo cp ~/.ssh/id_ed25519.pub /mnt/sshkeys.pub && sudo umount /mnt`
+   * **SSH key for the tests** (since 2026-12-16 our images also have the root password "olpc" as a fallback,
+     owner's rule; images built before that have none, and Dropbear refuses blank-password logins, so a key is
+     the only way in there): `sudo mount /dev/sdX1 /mnt && sudo cp ~/.ssh/id_ed25519.pub /mnt/sshkeys.pub && sudo umount /mnt`
      (create the key first with `ssh-keygen -t ed25519` if there is none). `S49sshkeys` installs it for root at
      boot. Public key only; never copy a private key or a password onto a card.
 5. **First XO-1 Linux boot** (owner at the XO-1, Hermes on serial): start
