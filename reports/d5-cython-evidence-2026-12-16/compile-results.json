@@ -1,0 +1,1245 @@
+{
+ "generated": "2026-12-16T03:41:18-0800",
+ "python": "3.13.5",
+ "cythonize_rc0_and_c": 65,
+ "total": 65,
+ "modules": {
+  "sugar3": {
+   "cythonize": {
+    "module": "sugar3",
+    "py": "sugar3/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.6,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.activity": {
+   "cythonize": {
+    "module": "sugar3.activity",
+    "py": "sugar3/activity/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.42,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.activity.activity": {
+   "cythonize": {
+    "module": "sugar3.activity.activity",
+    "py": "sugar3/activity/activity.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.85,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.activity.activity",
+    "c": "sugar3/activity/activity.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 69.55,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.activity.activityfactory": {
+   "cythonize": {
+    "module": "sugar3.activity.activityfactory",
+    "py": "sugar3/activity/activityfactory.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.54,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.activity.activityfactory",
+    "c": "sugar3/activity/activityfactory.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 26.33,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.activity.activityhandle": {
+   "cythonize": {
+    "module": "sugar3.activity.activityhandle",
+    "py": "sugar3/activity/activityhandle.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.95,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.activity.activityhandle",
+    "c": "sugar3/activity/activityhandle.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 4.65,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.activity.activityinstance": {
+   "cythonize": {
+    "module": "sugar3.activity.activityinstance",
+    "py": "sugar3/activity/activityinstance.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.66,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.activity.activityinstance",
+    "c": "sugar3/activity/activityinstance.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 18.92,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.activity.activityservice": {
+   "cythonize": {
+    "module": "sugar3.activity.activityservice",
+    "py": "sugar3/activity/activityservice.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.84,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.activity.activityservice",
+    "c": "sugar3/activity/activityservice.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 7.92,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.activity.bundlebuilder": {
+   "cythonize": {
+    "module": "sugar3.activity.bundlebuilder",
+    "py": "sugar3/activity/bundlebuilder.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.57,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.activity.bundlebuilder",
+    "c": "sugar3/activity/bundlebuilder.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 47.2,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.activity.i18n": {
+   "cythonize": {
+    "module": "sugar3.activity.i18n",
+    "py": "sugar3/activity/i18n.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.57,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.activity.i18n",
+    "c": "sugar3/activity/i18n.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 8.81,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.activity.webactivity": {
+   "cythonize": {
+    "module": "sugar3.activity.webactivity",
+    "py": "sugar3/activity/webactivity.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.67,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.activity.webactivity",
+    "c": "sugar3/activity/webactivity.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 13.75,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.activity.widgets": {
+   "cythonize": {
+    "module": "sugar3.activity.widgets",
+    "py": "sugar3/activity/widgets.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.67,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.activity.widgets",
+    "c": "sugar3/activity/widgets.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 29.01,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.bundle": {
+   "cythonize": {
+    "module": "sugar3.bundle",
+    "py": "sugar3/bundle/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.49,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.bundle.activitybundle": {
+   "cythonize": {
+    "module": "sugar3.bundle.activitybundle",
+    "py": "sugar3/bundle/activitybundle.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.24,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.bundle.activitybundle",
+    "c": "sugar3/bundle/activitybundle.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 27.88,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.bundle.bundle": {
+   "cythonize": {
+    "module": "sugar3.bundle.bundle",
+    "py": "sugar3/bundle/bundle.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.58,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.bundle.bundle",
+    "c": "sugar3/bundle/bundle.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 16.3,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.bundle.bundleversion": {
+   "cythonize": {
+    "module": "sugar3.bundle.bundleversion",
+    "py": "sugar3/bundle/bundleversion.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.71,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.bundle.bundleversion",
+    "c": "sugar3/bundle/bundleversion.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 12.16,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.bundle.contentbundle": {
+   "cythonize": {
+    "module": "sugar3.bundle.contentbundle",
+    "py": "sugar3/bundle/contentbundle.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.4,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.bundle.contentbundle",
+    "c": "sugar3/bundle/contentbundle.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 10.95,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.bundle.helpers": {
+   "cythonize": {
+    "module": "sugar3.bundle.helpers",
+    "py": "sugar3/bundle/helpers.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.07,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.bundle.helpers",
+    "c": "sugar3/bundle/helpers.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 5.28,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.datastore": {
+   "cythonize": {
+    "module": "sugar3.datastore",
+    "py": "sugar3/datastore/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.79,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.datastore.datastore": {
+   "cythonize": {
+    "module": "sugar3.datastore.datastore",
+    "py": "sugar3/datastore/datastore.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.64,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.datastore.datastore",
+    "c": "sugar3/datastore/datastore.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 26.0,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.dispatch": {
+   "cythonize": {
+    "module": "sugar3.dispatch",
+    "py": "sugar3/dispatch/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.59,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.dispatch.dispatcher": {
+   "cythonize": {
+    "module": "sugar3.dispatch.dispatcher",
+    "py": "sugar3/dispatch/dispatcher.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.65,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.dispatch.dispatcher",
+    "c": "sugar3/dispatch/dispatcher.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 14.65,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.dispatch.saferef": {
+   "cythonize": {
+    "module": "sugar3.dispatch.saferef",
+    "py": "sugar3/dispatch/saferef.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.39,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.dispatch.saferef",
+    "c": "sugar3/dispatch/saferef.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 13.68,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.env": {
+   "cythonize": {
+    "module": "sugar3.env",
+    "py": "sugar3/env.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.75,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.env",
+    "c": "sugar3/env.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 5.34,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics": {
+   "cythonize": {
+    "module": "sugar3.graphics",
+    "py": "sugar3/graphics/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.54,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.alert": {
+   "cythonize": {
+    "module": "sugar3.graphics.alert",
+    "py": "sugar3/graphics/alert.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.63,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.alert",
+    "c": "sugar3/graphics/alert.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 20.81,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.animator": {
+   "cythonize": {
+    "module": "sugar3.graphics.animator",
+    "py": "sugar3/graphics/animator.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.47,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.animator",
+    "c": "sugar3/graphics/animator.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 10.47,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.colorbutton": {
+   "cythonize": {
+    "module": "sugar3.graphics.colorbutton",
+    "py": "sugar3/graphics/colorbutton.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.47,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.colorbutton",
+    "c": "sugar3/graphics/colorbutton.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 37.59,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.combobox": {
+   "cythonize": {
+    "module": "sugar3.graphics.combobox",
+    "py": "sugar3/graphics/combobox.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.65,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.combobox",
+    "c": "sugar3/graphics/combobox.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 10.21,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.icon": {
+   "cythonize": {
+    "module": "sugar3.graphics.icon",
+    "py": "sugar3/graphics/icon.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.62,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.icon",
+    "c": "sugar3/graphics/icon.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 68.24,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.iconentry": {
+   "cythonize": {
+    "module": "sugar3.graphics.iconentry",
+    "py": "sugar3/graphics/iconentry.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.59,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.iconentry",
+    "c": "sugar3/graphics/iconentry.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 7.86,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.menuitem": {
+   "cythonize": {
+    "module": "sugar3.graphics.menuitem",
+    "py": "sugar3/graphics/menuitem.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.62,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.menuitem",
+    "c": "sugar3/graphics/menuitem.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 8.11,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.notebook": {
+   "cythonize": {
+    "module": "sugar3.graphics.notebook",
+    "py": "sugar3/graphics/notebook.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.76,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.notebook",
+    "c": "sugar3/graphics/notebook.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 9.13,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.objectchooser": {
+   "cythonize": {
+    "module": "sugar3.graphics.objectchooser",
+    "py": "sugar3/graphics/objectchooser.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.65,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.objectchooser",
+    "c": "sugar3/graphics/objectchooser.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 12.31,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.palette": {
+   "cythonize": {
+    "module": "sugar3.graphics.palette",
+    "py": "sugar3/graphics/palette.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.64,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.palette",
+    "c": "sugar3/graphics/palette.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 26.0,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.palettegroup": {
+   "cythonize": {
+    "module": "sugar3.graphics.palettegroup",
+    "py": "sugar3/graphics/palettegroup.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.5,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.palettegroup",
+    "c": "sugar3/graphics/palettegroup.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 8.16,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.palettemenu": {
+   "cythonize": {
+    "module": "sugar3.graphics.palettemenu",
+    "py": "sugar3/graphics/palettemenu.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.8,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.palettemenu",
+    "c": "sugar3/graphics/palettemenu.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 14.36,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.palettewindow": {
+   "cythonize": {
+    "module": "sugar3.graphics.palettewindow",
+    "py": "sugar3/graphics/palettewindow.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.68,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.palettewindow",
+    "c": "sugar3/graphics/palettewindow.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 76.19,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.panel": {
+   "cythonize": {
+    "module": "sugar3.graphics.panel",
+    "py": "sugar3/graphics/panel.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.75,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.panel",
+    "c": "sugar3/graphics/panel.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 3.73,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.progressicon": {
+   "cythonize": {
+    "module": "sugar3.graphics.progressicon",
+    "py": "sugar3/graphics/progressicon.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.7,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.progressicon",
+    "c": "sugar3/graphics/progressicon.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 7.81,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.radiopalette": {
+   "cythonize": {
+    "module": "sugar3.graphics.radiopalette",
+    "py": "sugar3/graphics/radiopalette.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.83,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.radiopalette",
+    "c": "sugar3/graphics/radiopalette.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 7.68,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.radiotoolbutton": {
+   "cythonize": {
+    "module": "sugar3.graphics.radiotoolbutton",
+    "py": "sugar3/graphics/radiotoolbutton.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.71,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.radiotoolbutton",
+    "c": "sugar3/graphics/radiotoolbutton.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 12.3,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.scrollingdetector": {
+   "cythonize": {
+    "module": "sugar3.graphics.scrollingdetector",
+    "py": "sugar3/graphics/scrollingdetector.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.67,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.scrollingdetector",
+    "c": "sugar3/graphics/scrollingdetector.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 5.34,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.style": {
+   "cythonize": {
+    "module": "sugar3.graphics.style",
+    "py": "sugar3/graphics/style.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.33,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.style",
+    "c": "sugar3/graphics/style.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 12.62,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.toggletoolbutton": {
+   "cythonize": {
+    "module": "sugar3.graphics.toggletoolbutton",
+    "py": "sugar3/graphics/toggletoolbutton.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.55,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.toggletoolbutton",
+    "c": "sugar3/graphics/toggletoolbutton.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 9.43,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.toolbarbox": {
+   "cythonize": {
+    "module": "sugar3.graphics.toolbarbox",
+    "py": "sugar3/graphics/toolbarbox.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.65,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.toolbarbox",
+    "c": "sugar3/graphics/toolbarbox.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 24.3,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.toolbox": {
+   "cythonize": {
+    "module": "sugar3.graphics.toolbox",
+    "py": "sugar3/graphics/toolbox.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.3,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.toolbox",
+    "c": "sugar3/graphics/toolbox.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 9.12,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.toolbutton": {
+   "cythonize": {
+    "module": "sugar3.graphics.toolbutton",
+    "py": "sugar3/graphics/toolbutton.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.52,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.toolbutton",
+    "c": "sugar3/graphics/toolbutton.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 13.28,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.toolcombobox": {
+   "cythonize": {
+    "module": "sugar3.graphics.toolcombobox",
+    "py": "sugar3/graphics/toolcombobox.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.62,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.toolcombobox",
+    "c": "sugar3/graphics/toolcombobox.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 5.34,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.tray": {
+   "cythonize": {
+    "module": "sugar3.graphics.tray",
+    "py": "sugar3/graphics/tray.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.85,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.tray",
+    "c": "sugar3/graphics/tray.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 34.98,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.window": {
+   "cythonize": {
+    "module": "sugar3.graphics.window",
+    "py": "sugar3/graphics/window.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.5,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.window",
+    "c": "sugar3/graphics/window.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 20.16,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.graphics.xocolor": {
+   "cythonize": {
+    "module": "sugar3.graphics.xocolor",
+    "py": "sugar3/graphics/xocolor.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.87,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.graphics.xocolor",
+    "c": "sugar3/graphics/xocolor.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 23.79,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.logger": {
+   "cythonize": {
+    "module": "sugar3.logger",
+    "py": "sugar3/logger.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.71,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.logger",
+    "c": "sugar3/logger.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 19.2,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.mime": {
+   "cythonize": {
+    "module": "sugar3.mime",
+    "py": "sugar3/mime.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 3.06,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.mime",
+    "c": "sugar3/mime.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 18.79,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.network": {
+   "cythonize": {
+    "module": "sugar3.network",
+    "py": "sugar3/network.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.64,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.network",
+    "c": "sugar3/network.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 22.44,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.power": {
+   "cythonize": {
+    "module": "sugar3.power",
+    "py": "sugar3/power.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.73,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.power",
+    "c": "sugar3/power.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 8.42,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.presence": {
+   "cythonize": {
+    "module": "sugar3.presence",
+    "py": "sugar3/presence/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.54,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.presence.activity": {
+   "cythonize": {
+    "module": "sugar3.presence.activity",
+    "py": "sugar3/presence/activity.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.72,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.presence.activity",
+    "c": "sugar3/presence/activity.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 31.25,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.presence.buddy": {
+   "cythonize": {
+    "module": "sugar3.presence.buddy",
+    "py": "sugar3/presence/buddy.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.32,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.presence.buddy",
+    "c": "sugar3/presence/buddy.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 14.79,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.presence.connectionmanager": {
+   "cythonize": {
+    "module": "sugar3.presence.connectionmanager",
+    "py": "sugar3/presence/connectionmanager.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.6,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.presence.connectionmanager",
+    "c": "sugar3/presence/connectionmanager.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 10.0,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.presence.presenceservice": {
+   "cythonize": {
+    "module": "sugar3.presence.presenceservice",
+    "py": "sugar3/presence/presenceservice.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.45,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.presence.presenceservice",
+    "c": "sugar3/presence/presenceservice.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 16.53,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.presence.sugartubeconn": {
+   "cythonize": {
+    "module": "sugar3.presence.sugartubeconn",
+    "py": "sugar3/presence/sugartubeconn.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.41,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.presence.sugartubeconn",
+    "c": "sugar3/presence/sugartubeconn.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 5.55,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.presence.tubeconn": {
+   "cythonize": {
+    "module": "sugar3.presence.tubeconn",
+    "py": "sugar3/presence/tubeconn.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.35,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.presence.tubeconn",
+    "c": "sugar3/presence/tubeconn.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 7.83,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.profile": {
+   "cythonize": {
+    "module": "sugar3.profile",
+    "py": "sugar3/profile.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.38,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.profile",
+    "c": "sugar3/profile.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 11.88,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.speech": {
+   "cythonize": {
+    "module": "sugar3.speech",
+    "py": "sugar3/speech.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.26,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.speech",
+    "c": "sugar3/speech.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 15.86,
+    "stderr_tail": ""
+   }
+  },
+  "sugar3.util": {
+   "cythonize": {
+    "module": "sugar3.util",
+    "py": "sugar3/util.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 1.49,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "sugar3.util",
+    "c": "sugar3/util.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 14.22,
+    "stderr_tail": ""
+   }
+  }
+ }
+}

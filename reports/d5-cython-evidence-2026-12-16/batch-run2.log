@@ -1,0 +1,4 @@
+modules: 65
+cythonize phase: 21.6s
+gcc phase: done
+cythonize: 65/65 ok; gcc: 58/58 ok
