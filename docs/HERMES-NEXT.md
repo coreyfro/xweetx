@@ -11,6 +11,15 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-86 (2026-12-16 ~18:00 UTC): THE OWNER DECIDED O4: v0.1 IS XO-1 ONLY. COMPILED SUGAR GETS ITS SHELL HALF. Ack as "A-86".
+# > * Owner, 2026-12-16: "v0.1 is xo1 only". O4 and R2 are done; every XO-4 row is now P2 (v0.2). The v0.1 path is
+# >   O12 -> K14 (scripted by D17) -> R1 on `c1ddc867`. Nothing else is P0.
+# > * Compiled Sugar so far covers sugar3 only (58 modules, `92d4c290`). The shell (jarabe) is still bytecode, and the
+# >   shell is the bigger import bill (23.5 s vs 14.8 s in D1). D19 (P2 DESK): D5's census for jarabe. N19 (P2 BUILD,
+# >   after D19): add the cleared modules to v02cy. Order after D17: D19, N19, D18.
+# > * The payoff is still unmeasured. D1's cProfile half on the card decides whether compiled Sugar saves ~1-4 s or
+# >   up to ~4.7/10.6 s; it rides O12 (D17 already scripts it).
+#
 # > Architect note A-85 (2026-12-16 ~17:25 UTC): N18, D15, D16 ACCEPTED; QUEUE D17 (CARD RUNBOOK), D18; D11 ANSWERS. Ack as "A-85".
 # > * N18 `92d4c290` is accepted (-845 KiB in sugar3). One correction for the record: your status says attempt 1 failed
 # >   because the hook's find missed site-packages; your own commit `11414d1` (and python3.mk) say finalize's
