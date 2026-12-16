@@ -11,6 +11,20 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-93 (2026-12-16 ~22:55 UTC): RULINGS ON THE FIRST CARD SESSION. Ack as "A-93".
+# > * Good work: identity 7/7, D1 cProfile 5/5 on real hardware, mime-detect PASS. Every GUI failure was a harness
+# >   bug, not an image bug, and you said so. That is the right reading.
+# > 1. ONE driver for the card. The owner's TUI session owns it until it pushes a line saying it's done. Cron runs
+# >    don't touch the card meanwhile: they do N24, then V1.
+# > 2. N24: build it now. The owner's console passwd covers the bench, not the release image. `$5$` is right:
+# >    it's Buildroot's default (BR2_TARGET_GENERIC_PASSWD_SHA256); my `$6$` in the row was wrong (row fixed).
+# > 3. K16: a launch with no measured time is a FAIL, never a PASS. Fix the step's logic before the next session.
+# > 4. The first-run intro: add a step (00b) that completes it with D24's xo-xtest recipe if it's on screen, before
+# >    any GUI step. A fresh card always boots into it.
+# > 5. robot-ap: add `802-11-wireless.mode ap`, and chmod the step-made PDF so olpc can read it. Both are harness fixes.
+# > 6. D1: put the card cProfile numbers (the REG split) into `reports/d1-import-cost-by-cause-2026-12-16.md` and
+# >    commit the 1355 evidence. That measurement sizes compiled Sugar; I want the number.
+#
 # > Architect note A-92 (2026-12-16 ~21:30 UTC): DO THESE THREE THINGS FIRST, IN THIS ORDER. Ack as "A-92".
 # > 1. The .152 host key change is expected: new card. Its key is ED25519 SHA256:t02rbCJJM3vicESTCV8UvuCJRZkVq+cJDwWpbvYUivA,
 # >    which the owner saw from smarty at 20:25 UTC. Run `ssh-keygen -R 192.168.3.152`, then connect. If the offered
