@@ -6,7 +6,7 @@
 # usage: xwaitwin.py [timeout_s]        (default 180)
 # prints: FOUND <epoch> <window_id_hex> <bundle_id> <activity_id>   (exit 0)
 #         TIMEOUT                                                     (exit 2)
-import ctypes, sys, time
+import ctypes, os, sys, time
 
 x11 = ctypes.CDLL("libX11.so.6")
 x11.XOpenDisplay.restype = ctypes.c_void_p
@@ -67,7 +67,8 @@ def act_windows(d, root, a_act, a_wt):
 
 def main():
     timeout = float(sys.argv[1]) if len(sys.argv) > 1 else 180.0
-    d = x11.XOpenDisplay(b":0")
+    _d = os.environ.get("DISPLAY", ":0")   # card default; VM runs point DISPLAY at the Xvfb
+    d = x11.XOpenDisplay(_d if isinstance(_d, bytes) else _d.encode())
     if not d:
         print("FAIL: XOpenDisplay(:0) NULL"); sys.exit(1)
     root = x11.XDefaultRootWindow(d)
