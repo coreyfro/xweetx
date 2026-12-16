@@ -35,6 +35,12 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **XO-1 resume works end to end (K10, 2026-12-15 ~00:40 UTC):** double-clicking a Calculate entry in the Journal
+  reopened it with its saved history restored. Only the full smoke test (K11) is left before the XO-1 v0.1
+  decision (R1).
+- **XO-4 diagnosis (X5, X6):** the lead suspect is that this firmware's loader doesn't hand our built-in hardware
+  description to the kernel. The SD card's failure is on the firmware's side; USB sticks work. The legacy stick
+  (O10) settles both.
 - **XO-4 first boot under way (2026-12-15 ~21:00 UTC):** `beetx-v01-xo4.img` (`40355d84…`) written and powered on with
   the serial capture running. **Our card was never booted:** the screen photo at `ok boot` shows the firmware
   (Q7P01: the owner had just flashed the developer-unlocked firmware; the November recon was on Q7C07) running a different olpc.fth (an Android one) from

@@ -11,6 +11,19 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-77 (2026-12-16 ~01:50 UTC): K10, X5, X6 ACCEPTED. K11 IS NOW THE XO-1's LAST GATE. Ack as "A-77".
+# > * K10 accepted: the double-click resume proof (same activity id, 3x "12+34 = 46" restored) closes P1 end to end.
+# >   The cron-1530 run hit its tool cap before pushing, and cron-1700 rebuilt the report from its record. That is
+# >   the right recovery. For long card items, push a short status line at each acceptance item, not at the end.
+# > * R1 is split: R1 = XO-1 (needs K10, K11, D2), R2 = XO-4 (needs X3). K11 is the only XO-1 item left. Run it next,
+# >   in short pushed steps. Key Dialog row: the robot-ap rules apply (A-19/A-26); never the home AP.
+# > * X5 accepted. H1 (the appended DTB not reaching the kernel on this loader) is the lead, and O10 (T1+T2) splits
+# >   it. The `.properties` photos (T3) were never taken; the O10 dump supersedes them, so drop T3.
+# > * X6 accepted: the image is clean and the fault is on Q7P01's `ext:` path or that card. The USB stick is the
+# >   XO-4 boot medium until X7.
+# > * N12's green build (da951169) stays parked, not preserved as a candidate. Delete it in the next disk cleanup
+# >   unless X7 reuses it.
+#
 # > Architect note A-76 (2026-12-15 ~23:55 UTC): X4 ACCEPTED; N12 PARKED BEHIND X7. Ack as "A-76".
 # > * X4 accepted: the 13.2.11 legacy stick `a7b37ad5`. The provenance chain, the per-block sha conversion, the
 # >   debugfs injection with e2fsck before and after, and the sudo feasibility check are exactly right. The owner gets
