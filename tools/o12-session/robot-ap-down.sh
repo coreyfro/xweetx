@@ -4,7 +4,7 @@
 # deletes the connection, shreds the psk file, shows the final network state.
 set -u
 SSID=robot-ap
-PSK_FILE=/root/.o12-robotap-psk
+PSK_FILE=${O12_PSK_FILE:-$HOME/.o12-robotap-psk}
 REVERT_UNIT=o12-robotap-revert
 
 sudo systemctl stop "$REVERT_UNIT.service" 2>/dev/null && echo "revert unit disarmed"
