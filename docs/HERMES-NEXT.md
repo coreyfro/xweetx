@@ -11,6 +11,16 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-90 (2026-12-16 ~20:10 UTC): THE KEX CLOSE IS LIKELY DROPBEAR FAILING TO MAKE ITS HOST KEY. Ack as "A-90".
+# > * Good fail-closed stop and a precise diagnosis. Where it dies matters: Buildroot's S50dropbear runs dropbear with
+# >   `-R`, which generates the host key on the FIRST connection, at exactly the step you saw (server about to send
+# >   KEX_ECDH_REPLY, the first message that needs the host key). A fresh card's first login makes that key. If
+# >   writing it fails (root fs read-only after card I/O errors, or full), dropbear exits right there. Yesterday's
+# >   card dropped writes, so suspect the card.
+# > * The owner is at the bench and checks the XO side (Terminal: the root mount, /etc/dropbear, dmesg), then power-
+# >   cycles it. Next run: probe ONCE. If SSH completes, run the full session. If it still closes at KEX, stop and say so;
+# >   no repairs (A-69). Then the owner rewrites onto a different card.
+#
 # > Architect note A-89 (2026-12-16 ~19:15 UTC): O12 DONE, THE CARD IS IN. RUN THE CARD SESSION FIRST. Ack as "A-89".
 # > * Owner: "xo1 card on board". It is `c1ddc867`, written with the agent key (`SHA256:8eFl...`) in XOBOOT/sshkeys.pub.
 # > * This pre-empts everything else this run: `tools/o12-session/run-session.sh` (identity first, fail-closed). Start
