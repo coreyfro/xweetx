@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit-level proof for sugar3 patch 0006 (D13 / architect note A-64).
+"""Unit-level proof for sugar3 patches 0006 and 0007 (D13; A-64, A-79).
 
 Tests the zombie-Key-Dialog fix at unit level with FAKE reply/error
 callbacks, per A-64's proof requirement:
@@ -370,6 +370,96 @@ for cls_name in ('WEPKeyDialog', 'WPAKeyDialog'):
     src = inspect.getsource(getattr(keydialog, cls_name).__init__)
     check('%s calls KeyDialog.__init__' % cls_name,
           'KeyDialog.__init__(self' in src)
+
+# ----------------------------------------------------------------------
+# 5. Self-timeout (patch 0007, A-79): NM 1.52 never sends CancelGetSecrets
+#    on its 120 s timeout, so the agent gives up first, while the call is
+#    still open -- answer it with an error AND close the dialog.
+#    Only runs on a tree with 0007 (SECRETS_TIMEOUT present).
+# ----------------------------------------------------------------------
+if hasattr(network, 'SECRETS_TIMEOUT'):
+    class _FakeGLib(object):
+        def __init__(self):
+            self.timers = {}
+            self.removed = []
+            self._next = 1
+
+        def timeout_add_seconds(self, secs, cb, *args):
+            tid = self._next
+            self._next += 1
+            self.timers[tid] = (secs, cb, args)
+            return tid
+
+        def source_remove(self, tid):
+            self.removed.append(tid)
+            self.timers.pop(tid, None)
+
+        def fire(self, tid):
+            secs, cb, args = self.timers[tid]
+            return cb(*args)
+
+    check('SECRETS_TIMEOUT is under NM\'s 120 s',
+          0 < network.SECRETS_TIMEOUT < 120)
+
+    fake = _FakeGLib()
+    network.GLib = fake
+    replies, errors = [], []
+    agent = make_agent()
+    agent.GetSecrets({}, CP, SN, [], False,
+                     replies.append, errors.append, sender=':1.99')
+    resp = agent._pending[network._pending_key(CP, SN)]
+    dlg = keydialog.KeyDialog(b'TestNet', 0, 0, 0, [], resp)
+    check('GetSecrets arms one timer of SECRETS_TIMEOUT',
+          len(fake.timers) == 1 and
+          list(fake.timers.values())[0][0] == network.SECRETS_TIMEOUT)
+    tid = list(fake.timers)[0]
+    ret = fake.fire(tid)
+    check('the fired timer is not removed again', tid not in fake.removed)
+    check('timeout answers NM with exactly one error',
+          replies == [] and len(errors) == 1)
+    check('timeout error is SecretAgent.UserCanceled',
+          errors and errors[0].get_dbus_name() ==
+          'org.freedesktop.NetworkManager.SecretAgent.UserCanceled')
+    check('timeout destroys the KeyDialog', dlg.stub_destroyed is True)
+    check('timeout clears _pending', agent._pending == {})
+    check('timeout callback does not repeat', ret is False)
+    resp.set_secrets({'late': 1})
+    keydialog._key_dialog_response_cb(dlg, _ResponseType.CANCEL)
+    check('late answers after timeout answer nothing',
+          replies == [] and len(errors) == 1)
+
+    # answered in time: the timer is removed and never answers again
+    fake = _FakeGLib()
+    network.GLib = fake
+    replies, errors = [], []
+    agent = make_agent()
+    agent.GetSecrets({}, CP, SN, [], False,
+                     replies.append, errors.append, sender=':1.99')
+    tid = list(fake.timers)[0]
+    agent._pending[network._pending_key(CP, SN)].set_secrets({'x': 1})
+    check('answer in time removes the timer',
+          tid in fake.removed and fake.timers == {})
+    check('answer in time replies once, no error',
+          replies == [{'x': 1}] and errors == [])
+
+    # NM cancel (if a future NM does send it) also removes the timer
+    fake = _FakeGLib()
+    network.GLib = fake
+    agent = make_agent()
+    agent.GetSecrets({}, CP, SN, [], False,
+                     lambda s: None, lambda e: None, sender=':1.99')
+    tid = list(fake.timers)[0]
+    agent.CancelGetSecrets(CP, SN)
+    check('CancelGetSecrets removes the timer', tid in fake.removed)
+
+    # expire after an answer is a no-op
+    replies, errors, closed = [], [], []
+    resp = network.SecretsResponse(replies.append, errors.append)
+    resp.connect_cancel(lambda: closed.append(1))
+    resp.set_secrets({'a': 1})
+    resp.expire(ValueError('late'))
+    check('expire after an answer is a no-op',
+          errors == [] and closed == [])
 
 # ----------------------------------------------------------------------
 print()

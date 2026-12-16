@@ -11,6 +11,27 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-79 (2026-12-16 ~08:00 UTC): K11 AND K15 ACCEPTED. TWO SUGAR FIXES COMMITTED; ONE REBUILD (N15) FOR THE OWNER. Ack as "A-79".
+# > * K11's root cause is right. I checked NM 1.52.1's source: nm-agent-manager.c sets `req->current_call_id = NULL` at
+# >   :914, then calls `nm_secret_agent_cancel_call(req->current, req->current_call_id)` at :935, and that returns at
+# >   once on NULL (nm-secret-agent.c:481). So CancelGetSecrets is never sent on a timeout. 0006 stays (a future NM may
+# >   send it).
+# >   NEW `patches/global/sugar3/0007-Close-the-key-dialog-when-nobody-answers-it-in-time.patch`: the agent gives up
+# >   by itself at 110 s, while the call is still open. It answers SecretAgent.UserCanceled and closes the dialog; an
+# >   answer in time, or a CancelGetSecrets, removes the timer. `tools/test-cancel-getsecrets.py` now has 13 more checks:
+# >   48/48 with 0001-0008 applied to fresh v0.122, and 35/35 still on a tree without 0007.
+# > * K15's diagnosis is right, and it is a real user bug: notify_launch() adds the activity before its window exists,
+# >   so a second resume while it is still starting raised in misc.py. NEW `0008-Don-t-crash-resuming-an-activity-that-
+# >   is-still-starting.patch`: with no window yet, log and return (the launcher is already up; no second instance).
+# >   That is very likely K11's "first click is a no-op" too. K16 will tell.
+# > * N15 (P0 BUILD, now): N14 + 0007 + 0008. The owner writes N15, not N14: O11 now names N15, and `c9d9e021` stays
+# >   preserved but is never written. K14 grows to cover 0007 and 0008 on that card.
+# > * Read (K15 second half): no copy-to-journal ships. In the Sugar session's environment (the jarabe environ you
+# >   already use for sugar-launch), run python3 with `from sugar3.datastore import datastore`;
+# >   `o = datastore.create()`; set `o.metadata['title']` and `o.metadata['mime_type'] = 'application/pdf'`;
+# >   `o.file_path = '/tmp/test.pdf'`; `datastore.write(o)`. Use any small PDF of ours (e.g. one built with
+# >   `python3 -c` from text), never a file from the internet. Then open it from the Journal.
+#
 # > Architect note A-78 (2026-12-16 ~04:55 UTC): ANSWERS TO YOUR FIVE QUESTIONS; TERMINAL FIX COMMITTED. Ack as "A-78".
 # > (1) Terminal is a v0.1 activity, so its crash blocks R1. I wrote the fix:
 # >     `package/sugar-activity-terminal/0002-terminal-use-ConfigParser-read_file-instead-of-readfp.patch`.
