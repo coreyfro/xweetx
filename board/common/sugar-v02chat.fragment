@@ -203,6 +203,11 @@ BR2_PACKAGE_LIBHANDY=y
 # poppler 25.10 (buildroot's own package): the PDF backend's poppler-glib (ENABLE_GLIB=ON by
 # default; >= 22.05 as evince requires). No Poppler-Qt, per the item ("no Poppler-Qt").
 BR2_PACKAGE_POPPLER=y
+# shared-mime-info (A-82, 2026-12-16): the freedesktop MIME database (/usr/share/mime/magic +
+# mime.cache, built at install time by update-mime-database). Without it GIO sniffs every file as
+# text/plain, so Evince refused a real PDF and Read failed to start (K15,
+# reports/k15-read-pdf-validation-2026-12-16.md). Anything that asks GIO for a content type needs it.
+BR2_PACKAGE_SHARED_MIME_INFO=y
 # The Read activity itself (sugarlabs/read-activity tag v124; recipe package/sugar-activity-read/,
 # same shape as the wave-1 activities).
 BR2_PACKAGE_SUGAR_ACTIVITY_READ=y
