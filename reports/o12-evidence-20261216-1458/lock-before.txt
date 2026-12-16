@@ -1,0 +1,3 @@
+lock:    held by cron-o12: O12 session: K14+K15re+K16+D1 (run 20261216-1440)
+         taken 17 min ago, expires in 27 min
+bootid:  7361b53c-3f8d-4bb5-83de-3daacb50ee0a
