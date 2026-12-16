@@ -40,17 +40,23 @@ else
 fi
 
 # --- stage B: Journal entry (A-79 recipe) + dedup confirm ---
+# A-93: delta-based dedup — the journal still holds "O12 Read re-test"
+# rows from earlier interrupted runs, so an absolute "want 1" fails on
+# stale bench noise (run 8). What matters is that THIS journal_add call
+# created exactly one new matching entry.
+as_olpc "python3 $T/journal_confirm.py 'O12 Read re-test'" > "$EV/k15rt-confirm-before.txt" 2>&1
+before=$(grep -o 'matching ([^)]*): [0-9]*' "$EV/k15rt-confirm-before.txt" | awk '{print $3}'); before=${before:-0}
 as_olpc "python3 $T/journal_add.py /tmp/o12-test.pdf '$TITLE'" > "$EV/k15rt-add.txt" 2>&1
 cat "$EV/k15rt-add.txt"
 uid=$(grep -o 'object_id=[^ ]*' "$EV/k15rt-add.txt" | head -1 | cut -d= -f2)
 [ -n "$uid" ] && ok journal-entry "entry written uid=$uid" || bad journal-entry "no object_id in journal_add output"
 sleep 3
 as_olpc "python3 $T/journal_confirm.py 'O12 Read re-test'" > "$EV/k15rt-confirm.txt" 2>&1
-matches=$(grep -o 'matching ([^)]*): [0-9]*' "$EV/k15rt-confirm.txt" | awk '{print $3}')
-if [ "$matches" = "1" ]; then
-  ok dedup "exactly one matching Journal entry"
+matches=$(grep -o 'matching ([^)]*): [0-9]*' "$EV/k15rt-confirm.txt" | awk '{print $3}'); matches=${matches:-0}
+if [ $(( matches - before )) -eq 1 ]; then
+  ok dedup "exactly one NEW matching Journal entry (before=$before after=$matches)"
 else
-  bad dedup "$matches matching entries (want 1; k15rt-confirm.txt)"
+  bad dedup "net $(( matches - before )) new matching entries (want 1; before=$before after=$matches; k15rt-confirm*.txt)"
 fi
 
 # --- stage C: open it from the Journal ---

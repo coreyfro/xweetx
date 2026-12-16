@@ -36,6 +36,10 @@ x11.XQueryTree.argtypes = [ctypes.c_void_p, ctypes.c_void_p,
 x11.XInternAtom.restype = ctypes.c_ulong
 x11.XGetWindowProperty.argtypes = [ctypes.c_void_p, ctypes.c_ulong,
     ctypes.c_ulong, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_int,
+    ctypes.c_ulong,  # req_type — A-93: was MISSING (11 args vs 12 params);
+                     # the shifted out-params SEGFAULTED the driver on every
+                     # launch (run 8: k16-launch-one.err = 9x Segmentation
+                     # fault). Mirrors xwaitwin.py's proven 12-arg call.
     ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int),
     ctypes.POINTER(ctypes.c_ulong), ctypes.POINTER(ctypes.c_ulong),
     ctypes.POINTER(ctypes.c_void_p)]
@@ -66,16 +70,20 @@ def prop_str(d, w, atom):
     nrem = ctypes.c_ulong()
     byrem = ctypes.c_ulong()
     data = ctypes.c_void_p()
-    if x11.XGetWindowProperty(d, w, atom, 0, 4096, 0, ctypes.byref(ret_type),
+    if x11.XGetWindowProperty(d, w, atom, 0, 4096, 0, 0, ctypes.byref(ret_type),
                               ctypes.byref(ret_format), ctypes.byref(nrem),
                               ctypes.byref(byrem), ctypes.byref(data)):
-        if data and ret_format.value == 8 and nrem.value:
-            s = ctypes.string_at(data, nrem.value).decode("utf-8", "replace")
-            x11.XFree(data)
-            return s
+        return ""
+    if not data or ret_type.value == 0 or nrem.value == 0:
         if data:
             x11.XFree(data)
-    return ""
+        return ""
+    if ret_format.value != 8:
+        x11.XFree(data)
+        return ""
+    s = ctypes.string_at(data, nrem.value).decode("utf-8", "replace")
+    x11.XFree(data)
+    return s.replace("\0", "").strip()
 
 
 d = x11.XOpenDisplay(None)
