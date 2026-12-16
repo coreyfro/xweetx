@@ -23,6 +23,10 @@ x11.XQueryTree.argtypes = [ctypes.c_void_p, ctypes.c_void_p,
 x11.XInternAtom.restype = ctypes.c_ulong
 x11.XGetWindowProperty.argtypes = [ctypes.c_void_p, ctypes.c_ulong,
     ctypes.c_ulong, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_int,
+    ctypes.c_ulong,  # req_type — A-93: was MISSING; 11 args vs 12 params
+                     # shifted every out-param one slot and SEGFAULTED the
+                     # tool on the first window with any property set.
+                     # Now mirrors xwaitwin.py's proven 12-arg call.
     ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int),
     ctypes.POINTER(ctypes.c_ulong), ctypes.POINTER(ctypes.c_ulong),
     ctypes.POINTER(ctypes.c_void_p)]
@@ -45,17 +49,18 @@ def prop(w, atom):
     rt, rf = ctypes.c_int(), ctypes.c_int()
     nr, br = ctypes.c_ulong(), ctypes.c_ulong()
     data = ctypes.c_void_p()
-    if x11.XGetWindowProperty(d, w, atom, 0, 4096, 0,
+    if x11.XGetWindowProperty(d, w, atom, 0, 4096, 0, 0,
                               ctypes.byref(rt), ctypes.byref(rf),
                               ctypes.byref(nr), ctypes.byref(br),
                               ctypes.byref(data)):
-        if data and rf.value == 8 and nr.value:
-            s = ctypes.string_at(data, nr.value).decode("utf-8", "replace")
-            x11.XFree(data)
-            return s.replace("\0", "")
+        return ""
+    if rt.value == 0 or not data or nr.value == 0:
         if data:
             x11.XFree(data)
-    return ""
+        return ""
+    val = ctypes.string_at(data, nr.value * max(1, rf.value // 8))
+    x11.XFree(data)
+    return val.decode("utf-8", "replace").replace("\0", "").strip()
 
 
 def walk(w, out):

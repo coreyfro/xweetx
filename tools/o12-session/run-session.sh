@@ -79,7 +79,7 @@ sync_tool() { # sync_tool <repo-relative path>
   fi
 }
 if want 01 || want 02 || want 03 || want 04 || want 05; then
-  for f in tools/xo-xtest.py tools/xwaitwin.py tools/sl_stop.py \
+  for f in tools/xo-xtest.py tools/xwaitwin.py tools/sl_stop.py tools/xfocus.py \
            tools/o12-session/py/session_env.py tools/o12-session/py/find_node.py \
            tools/o12-session/py/click_xy.py tools/o12-session/py/win_count.py \
            tools/o12-session/py/journal_add.py tools/o12-session/py/journal_confirm.py \
