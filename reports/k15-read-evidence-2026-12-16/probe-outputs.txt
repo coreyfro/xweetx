@@ -1,0 +1,70 @@
+K15 Read/PDF validation — capability probe outputs
+Run: cron-0100, 2026-12-16 ~01:30 PST, on the XO-1 (.152), as user olpc in the
+Sugar session environment (DISPLAY=:0, session D-Bus). Card = BEETX Buildroot
+2026.02.3, bootid 8ec54dd0-d593-4ca6-95ab-fc332c600170 (pre-6241db12 image).
+
+Source PDF: /tmp/k15-test.pdf (823 bytes, generated locally, %PDF-1.4, 1 page,
+text "BEETX K15 Read test / Generated locally by Hermes for work package K15").
+Journal entry: uid 8fbd4331-602d-4036-8506-179f8d38688e, title "K15 test PDF",
+mime_type application/pdf (created via sugar3.datastore per architect note A-79).
+
+================================================================================
+PROBE 1 — k15-evince-probe.py  (can Evince/GIO identify and load a PDF?)
+================================================================================
+== environment inventory ==
+mime dirs: True | magic file: False | mime.cache: False
+/usr/lib/libpoppler*      -> ['/usr/lib/libpoppler-cpp.so', '/usr/lib/libpoppler-cpp.so.2',
+                              '/usr/lib/libpoppler-cpp.so.2.2.0', '/usr/lib/libpoppler-glib.so',
+                              '/usr/lib/libpoppler-glib.so.8', '/usr/lib/libpoppler-glib.so.8.31.0']
+/usr/lib/libevince*       -> NONE
+/usr/lib/girepository-1.0/Evince* -> ['/usr/lib/girepository-1.0/EvinceDocument-3.0.typelib',
+                                      '/usr/lib/girepository-1.0/EvinceView-3.0.typelib']
+/usr/lib/evince*          -> ['/usr/lib/evince']
+datastore file candidates: ['/home/olpc/.sugar/default/data/8fbd4331-602d-4036-8506-179f8d38688e_2it__kk4',
+                            '/home/olpc/.sugar/default/data/8fbd4331-602d-4036-8506-179f8d38688e_6lkhh_v8',
+                            '/home/olpc/.sugar/default/data/8fbd4331-602d-4036-8506-179f8d38688e_8li7i1sk',
+                            '/home/olpc/.sugar/default/data/8fbd4331-602d-4036-8506-179f8d38688e_ey37envq']
+guess(datastore file, no ext): ('application/octet-stream', result_uncertain=True)
+guess(/tmp/k15-test.pdf):      ('application/octet-stream', result_uncertain=True)
+EvinceDocument import OK
+datastore-noext  -> factory_get_document FAILED: Error: ev-document-error-quark:
+                    File type text/plain type (text/plain) is not supported (0)
+tmp-with-ext     -> factory_get_document FAILED: Error: ev-document-error-quark:
+                    File type text/plain type (text/plain) is not supported (0)
+
+READ: even a proper .pdf file is NOT identified as application/pdf. The shared
+mime database is missing (magic file: False, mime.cache: False), so GIO cannot
+map ".pdf" -> application/pdf nor sniff the %PDF magic. Evince falls back to
+text/plain and rejects it (no text backend). Poppler libs ARE present.
+
+================================================================================
+PROBE 2 — k15-isolate.py  (what is actually in /usr/share/mime? fix path?)
+================================================================================
+== /usr/share/mime inventory ==
+  /usr/share/mime/           (0 files)
+  /usr/share/mime/packages/  (1 file: sugar.xml)
+== tools ==
+  update-mime-database   -> NOT FOUND
+  xdg-mime               -> NOT FOUND
+  file                   -> NOT FOUND
+  shared-mime-info pkg dir: none
+== direct Poppler backend test ==
+  (Document object returned; only the probe's own is_pdf_document() call erred —
+   see PROBE 3 for the clean run. get_n_pages()/get_title() succeeded.)
+== 'file' command ==
+  file cmd failed: [Errno 2] No such file or directory: 'file'
+
+READ: /usr/share/mime is essentially EMPTY (only Sugar's own sugar.xml). No
+magic, no mime.cache, no update-mime-database, no `file`. shared-mime-info is
+NOT installed in the image. This is not a "regenerate the cache" fix — the
+package/data is absent.
+
+================================================================================
+PROBE 3 — k15-poppler-clean.py  (does the PDF backend itself work?)
+================================================================================
+RESULT: Poppler OPENED the PDF -> pages=1 title=None
+  page0 text[:80] = 'BEETX K15 Read test\nGenerated locally by Hermes for work package K15\n(Read on a '
+
+READ: definitive isolation. Called directly (bypassing Evince's mime detection),
+Poppler opens the PDF and extracts its text. The renderer is fine; the ONLY
+broken layer is content-type detection (missing shared-mime-info).
