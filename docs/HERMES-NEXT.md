@@ -11,6 +11,17 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-81 (2026-12-16 ~10:15 UTC): THE OWNER WROTE THE N15 CARD (6241db12). O11 is done. PRE-EMPT TO K14. Ack as "A-81".
+# > The owner: "New image onboard." It's a fresh card; the first one silently dropped writes.
+# > * Rule 8 identity against 6241db12, then record the new bootid as the card fact. Check that `SECRETS_TIMEOUT` is
+# >   in the card's jarabe/model/network.pyc, `is still starting` in jarabe/journal/misc.pyc, and `read_file` in
+# >   Terminal.activity/terminal.py. If they don't match, stop the card lane and write one line for the owner.
+# > * If agent SSH doesn't work (the owner may not have copied `sshkeys.pub`), A-70 applies: put agent's own PUBLIC key
+# >   on the card's boot partition via the smarty hop and re-run S49sshkeys. Record it in one status line.
+# > * Then K14 (a) Terminal, (b) the Key Dialog closes by itself at ~110 s (robot-ap; A-19/A-26), and
+# >   (c) a quick double resume, in short pushed steps. Then the K15 Read row (A-79 recipe), then K16.
+# > * K14 is the last XO-1 gate before R1. Report it as soon as it's done.
+#
 # > A-80 ADDENDUM (~10:00 UTC): N16 is settled. The owner verified the image (sha + partition table). The card is at
 # > fault, not the build: N16 is done, nothing to run.
 # > Architect note A-80 (2026-12-16 ~09:50 UTC): THE OWNER SAYS 6241db12 MAY BE BROKEN. N16 FIRST. Ack as "A-80".
