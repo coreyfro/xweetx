@@ -1,0 +1,156 @@
+# Upstream drafts — the owner sends, never the agent
+
+Every draft here is for **the owner** to review and send. Rules (D15 / A-83, and the
+standing repo rule):
+
+- **Agents never send anything upstream** — nothing public leaves this project from a chat.
+- **No Signed-off-by from us.** The owner adds their own only if they choose to; the DCO
+  is theirs to certify (an agent cannot certify it for them).
+- Placeholder identities in the patch headers (`XWEETX project <xweetx@local>`,
+  `OLPC Modern <olpc-modern@invalid>`) must be replaced by the owner before sending.
+- Each entry below names the **recipient repo** and the **why** in one paragraph, plus
+  provenance (the live build patch it came from) and verification status.
+- "In candidate `c1ddc867`" = built into the XO-1 v0.1 candidate image (N17, preserved at
+  smarty `output/sdimage-v02chat-c1ddc867/`); its card re-test rides K14/K15, which wait
+  on **O12** (the owner's card write with `sshkeys.pub`).
+
+## The D15 set (2026-12-16, A-83) — our four new fixes + the NM bug note
+
+### terminal-0002-configparser-read-file.patch
+
+**Recipient:** sugarlabs/terminal-activity (`terminal.py`, `_configure_vt`).
+**Why:** `ConfigParser.readfp()` was deprecated in Python 3.2 and removed in 3.12;
+`terminal.py:615` still called it, so on a newer Python the activity crashed at start-up
+as soon as a `terminalrc` existed in the profile (`AttributeError: 'ConfigParser' object
+has no attribute 'readfp'`) — the root cause of Terminal's `[!]` on the bench card (K10).
+`read_file()` is the drop-in replacement (same argument, same behaviour).
+**Provenance:** byte copy of `package/sugar-activity-terminal/0002-terminal-use-ConfigParser-read_file-instead-of-readfp.patch`.
+**Status:** in candidate `c1ddc867` (built in N14; postchecks: `read_file` ×2 in
+terminal.py, zero `readfp` anywhere under the activities — V01-NOTES facts block);
+card re-test rides K14(a) (blocked on O12).
+
+### sugar-0007-close-key-dialog-self-timeout.patch
+
+**Recipient:** sugarlabs/sugar (`src/jarabe/model/network.py`).
+**Why:** NM 1.52 does not deliver `CancelGetSecrets` to an agent whose GetSecrets timed
+out — verified in the NM 1.52.1 source: `_con_get_request_done()` clears
+`req->current_call_id` (`nm-agent-manager.c:914`) before the failure branch calls
+`nm_secret_agent_cancel_call(req->current, req->current_call_id)` (`:935`), and that call
+is a documented no-op on a NULL id (`nm-secret-agent.c:481-485`). So after NM's 120 s
+window (`g_dbus_connection_call(..., 120000, ...)`) the agent is never told, and its key
+dialog stays on screen with any later keystrokes going into a dead call (K4's wire
+capture: device 60→30 at +120 s, dialog still up 22 s later). This patch makes the agent
+give up itself at 110 s, while the D-Bus call can still be answered: reply
+`SecretAgent.UserCanceled` and close the dialog; an answer in time, or a real
+`CancelGetSecrets`, removes the timer. The NM-side defect is drafted separately:
+`networkmanager-bug-note-timeout-cancel-call.md`.
+**Provenance:** byte copy of `patches/global/sugar3/0007-Close-the-key-dialog-when-nobody-answers-it-in-time.patch`
+(`c5e196c` lineage per V01-NOTES).
+**Status:** in candidate `c1ddc867`; the N17 regression set passes on the tree carrying
+it (0007/0008 strings check, `test-cancel-getsecrets` 48/48); card re-test rides K14(b)
+(blocked on O12).
+
+### sugar-0008-resume-while-starting.patch
+
+**Recipient:** sugarlabs/sugar (`src/jarabe/journal/misc.py`).
+**Why:** the shell model adds an activity when its launch starts (`notify_launch`) and
+gets its window only once the activity maps it. Resuming the same Journal entry in
+between — a second click, Enter, or the Resume button while the first launch is still
+loading, which is easy on a slow machine — found the activity but no window, and
+`launch()` raised `AttributeError: 'NoneType' object has no attribute 'activate'`.
+Return instead: the launcher for that activity is already on screen, and starting a
+second instance would be wrong.
+**Provenance:** byte copy of `patches/global/sugar3/0008-Don-t-crash-resuming-an-activity-that-is-still-starting.patch`
+(`c5e196c` lineage per V01-NOTES).
+**Status:** in candidate `c1ddc867`; card re-test rides K14(c) (blocked on O12).
+
+### sugar-toolkit-gtk3-0006-simplehttpserver-import.patch
+
+**Recipient:** sugarlabs/sugar-toolkit-gtk3 (`src/sugar3/network.py`).
+**Why:** `from http.server import SimpleHTTPServer` is an ImportError on Python 3 (the
+module was renamed in 3.1 and the old name is gone from `http.server`), and
+`sugar3/network.py:30` still had it — so `import sugar3.network` died at start-up. That
+was the Read launch failure on the v0.2 card (A-37's v0.2 sweep). Import the class
+directly; the two use sites referenced the module object and now name the class. The
+patch body also carries the audit of the rest of the file for py2 leftovers (no
+SocketServer/urllib2 imports; `urllib.parse.splittype/splithost/...` and
+`threading.currentThread()` are deprecated but still present in 3.14 — left alone to keep
+the patch minimal, flagged there as upstream cleanup candidates). Verified on the v0.2
+target's own python3.14 under qemu; fix approved by A-37.
+**Provenance:** byte copy of `package/sugar-toolkit-gtk3/0006-network-import-SimpleHTTPRequestHandler-from-http-server.patch`.
+**Status:** in candidate `c1ddc867` — this fix is why the N17/O12 card exists ("Read
+fixed"); card re-test rides the K15 Read re-test (blocked on O12).
+
+### networkmanager-bug-note-timeout-cancel-call.md
+
+**Recipient:** NetworkManager upstream (`src/core/settings/nm-agent-manager.c`).
+**Why:** a short bug note, not a patch — NM's GetSecrets timeout/error path clears the
+call id before calling `nm_secret_agent_cancel_call()`, which is then handed NULL and
+does nothing, so the failed (or timed-out) agent is never told; its credential dialog is
+stranded. Line citations verified against the 1.52.1 tarball in the build dl cache this
+run. The owner reviews and sends (or not); our agent-side workarounds are the sugar3
+0006/0007 drafts above.
+
+## Earlier drafts (kept; their own headers carry the full status blocks)
+
+### 0003-Journal-title-edit-reversible-and-dblclick-activates.patch
+
+**Recipient:** sugarlabs/sugar (`src/jarabe/journal/journalactivity.py`, `listview.py`).
+**Why:** two halves of one Journal bug — (1) the title-edit key-handler suspend was
+irreversible (`disconnect_by_func` nothing ever undid): repeated
+`TypeError: nothing connected` and Return/arrows/Ctrl-F/Escape permanently dead after any
+aborted rename; (2) a double-click on a listview row landed in title-edit mode instead of
+activating the entry (forced rename over the title column). Verified against pristine
+0.122; identical bug on sugar master as of 2026-12-13. Report:
+`reports/d9-journal-activation-typeerror-2026-12-13.md`. Build copy:
+`patches/global/sugar3/0005-Journal-title-edit-reversible-and-dblclick-activates.patch`
+(approved for our build by A-37).
+
+### 0004-Use-the-GTK3-clipboard-API-for-copy-and-paste.patch
+
+**Recipient:** sugarlabs/turtleart-activity (our pin: tag v220, commit 3ac6cec).
+**Why:** the display-less GTK2 `Gtk.Clipboard()` ctor under GTK3 raises a CRITICAL chain
+and the operation silently no-ops — TurtleArtActivity's paste path and the save-blocks
+copy path. **Note from the draft's own header:** upstream already fixed this in 97536ef
+(2020-01-22); our pin simply predates it, so sending is likely moot — the owner's call
+whether to send at all. Build copy: `package/sugar-activity-turtleart/0001` (approved by
+A-58). Reports: `reports/f2-turtleart-clipboard-patch-2026-12-14.md`,
+`reports/cron1030-turtleblocks-chat-2026-12-14.md` (F2).
+
+### 0005-Input-psmouse-call-hgpk_init-from-the-HGPK-protocol-entry.patch
+
+**Recipient:** the Linux kernel (`drivers/input/mouse/psmouse-base.c`, via the usual
+input-subsystem route).
+**Why:** the HGPK entry in `psmouse_protocols[]` carries `.detect` but no `.init`, so
+`hgpk_init()` is never called: `hgpk_data` is never allocated, the powered/hgpk_mode/
+recalibrate sysfs attributes are never created, and the OLPC touchpad keeps running on
+the generic PS/2 handler. Broken since v4.5 (when extensions moved to the protocol
+table's `.init`); every other extended protocol entry wires its `.init`. Found on an OLPC
+XO-1 running 6.18.66; the 7.x carry (`patches/linux-xo1-7/0001`) restores the entry "as
+in 6.18" and carries the same omission. The owner adds their own Signed-off-by before
+sending (an agent cannot certify the DCO for them).
+
+### 0006-SecretAgent-implement-CancelGetSecrets-so-the-key-dialog-closes-when-NM-gives-up.patch
+
+**Recipient:** sugarlabs/sugar (`src/jarabe/model/network.py`).
+**Why:** NM 1.52.1 waits 120 s for a GetSecrets reply, then sends `CancelGetSecrets` to
+the agent; Sugar 0.122 implements only `GetSecrets`, so NM's cancel reaches nothing and
+the "Wireless Key Required" dialog stays on screen as a zombie, keys typed afterwards
+going into a dead D-Bus call. Implements `CancelGetSecrets` + one-shot `SecretsResponse`
++ pending-request bookkeeping. Mechanism verified against the NM 1.52.1 source
+(`nm-secret-agent.c`: method name, `(os)` signature, 120000 ms cap); py_compile clean;
+fake-callback test suite covers cancel-closes-never-replies, reply-after-cancel no-op,
+the `_pending` lifecycle and the normal reply path. Report:
+`reports/d13-cancel-getsecrets-2026-12-15.md` (D13, A-64/A-66). Build copy:
+`patches/global/sugar3/0006-Close-the-key-dialog-when-NM-cancels-the-secrets-request.patch`
+— the draft above is the earlier message version; the live patch is the shipped one.
+Numbering note: drafted as "0006" on 2026-12-15 when the live patch was numbered 0006;
+it remains live sugar3 patch 0006 (the D15 set's 0007/0008 came after). Card re-test
+rides K14(b) (blocked on O12).
+
+## Rejected / dropped
+
+See `rejected/REJECTED.md`: 0001 adhoc-autoconnect (rejected by A-30 — classroom mesh
+behaviour is a feature), 0002 KeyDialog-never-orphan (premise disproved by K4's capture;
+superseded by live sugar3 0006), 0014 traceback `_colorize` lazy import (dropped by K2's
+card measurement — under the 0.5 s bar).
