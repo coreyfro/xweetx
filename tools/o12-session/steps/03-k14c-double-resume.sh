@@ -97,9 +97,13 @@ fi
 # the NoneType check: no NEW 'NoneType' + 'activate' lines since baseline
 if [ -n "$base" ] && [ -f "$SHELLLOG" ]; then
   tail -n +"$((base+1))" "$SHELLLOG" > "$EV/k14c-shelllog-new.txt" 2>/dev/null
-  hits=$(grep -c 'NoneType' "$EV/k14c-shelllog-new.txt" 2>/dev/null || echo 0)
-  act=$(grep -c 'activate' "$EV/k14c-shelllog-new.txt" 2>/dev/null || echo 0)
-  both=$(grep -c 'NoneType.*activate\|activate.*NoneType' "$EV/k14c-shelllog-new.txt" 2>/dev/null || echo 0)
+  # A-93: grep -c prints "0" AND exits 1 on no match — the old
+  # `|| echo 0` appended a second zero ("0\n0"), so a CLEAN log could
+  # never equal "0" and the check failed falsely (run 8). Plain grep -c
+  # already emits the count; only guard against a missing file.
+  hits=$(grep -c 'NoneType' "$EV/k14c-shelllog-new.txt" 2>/dev/null); hits=${hits:-0}
+  act=$(grep -c 'activate' "$EV/k14c-shelllog-new.txt" 2>/dev/null); act=${act:-0}
+  both=$(grep -c 'NoneType.*activate\|activate.*NoneType' "$EV/k14c-shelllog-new.txt" 2>/dev/null); both=${both:-0}
   info log-check "new shell.log lines: NoneType=$hits activate=$act combined=$both"
   if [ "$both" = "0" ]; then
     ok no-noneytype-activate "no 'NoneType … activate' in the new shell.log lines (0008 holding)"

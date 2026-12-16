@@ -94,13 +94,31 @@ else
   as_olpc "python3 $T/sl_stop.py $bundle 20" > "$EV/k14a-stop.txt" 2>&1
 fi
 closed=0
-i=0
-while [ $i -lt 8 ]; do
-  sleep 3
-  n=$(as_olpc "python3 $T/win_count.py terminal" 2>/dev/null | grep '^COUNT' | awk '{print $2}')
-  [ "$n" = "0" ] && { closed=1; break; }
-  i=$((i+1))
-done
+poll_closed() {
+  local i=0 n
+  while [ $i -lt 8 ]; do
+    sleep 3
+    n=$(as_olpc "python3 $T/win_count.py terminal" 2>/dev/null | grep '^COUNT' | awk '{print $2}')
+    [ "$n" = "0" ] && return 0
+    i=$((i+1))
+  done
+  return 1
+}
+if poll_closed; then
+  closed=1
+  info closed-path "Stop-button click closed it"
+else
+  # A-93 (run 8 evidence: fb shows the cursor ON the Stop button with its
+  # tooltip, yet the activity survived 24 s of polling): the toolbar click
+  # can silently no-op. Fall back to sl_stop.py's WM_DELETE_WINDOW — the
+  # same Journal-saving close path Sugar uses internally — then re-poll.
+  info stop-fallback "Stop click did not close it; trying sl_stop.py WM_DELETE on $bundle"
+  as_olpc "python3 $T/sl_stop.py $bundle 20" >> "$EV/k14a-stop.txt" 2>&1
+  if poll_closed; then
+    closed=1
+    info closed-path "sl_stop.py WM_DELETE closed it"
+  fi
+fi
 if [ $closed = 1 ]; then
   ok closed "Terminal window gone after close action"
 else
@@ -136,7 +154,18 @@ else
 fi
 rh=$(as_olpc "python3 $T/find_node.py '$title'" 2>/dev/null)
 echo "$rh" > "$EV/k14a-find-row.txt"
-rhit=$(echo "$rh" | grep '^HIT' | head -1)
+# A-93: a ~1200x900 'frame' HIT named after the title is the still-open
+# activity window itself, not a Journal row — skip fullscreen-sized hits.
+rhit=""
+while read -r _line; do
+  case "$_line" in HIT*) ;; *) continue ;; esac
+  set -- $_line
+  [ "$4" -ge 1000 ] && [ "$5" -ge 700 ] && continue
+  rhit="$_line"
+  break
+done <<EOF
+$rh
+EOF
 if [ -z "$rhit" ]; then
   bad resume-row "Journal row for '$title' not found (k14a-find-row.txt)"
   fbcap k14a-err-norow

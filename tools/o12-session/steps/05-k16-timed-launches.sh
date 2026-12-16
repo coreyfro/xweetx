@@ -43,9 +43,15 @@ echo "name,click_epoch,window_epoch,elapsed_s,bundle,aid" > "$CSV"
 
 stop_open() {
   # stop whatever activity window is open so the next launch starts from the View
-  n=$(as_olpc "python3 $T/win_count.py org.laptop" 2>/dev/null | grep '^COUNT' | awk '{print $2}')
+  # A-93: the old "org.laptop" needle also matched the ALWAYS-open Journal
+  # window (bundle=org.laptop.JournalActivity), so this never saw "clean"
+  # (run 8: stop-fallback on all nine launches). Count only real activity
+  # windows: WIN lines whose bundle is not the Journal's.
+  wins() { as_olpc "python3 $T/win_count.py org.laptop" 2>/dev/null | grep '^WIN' | grep -v 'bundle=org\.laptop\.JournalActivity'; }
+  n=$(wins() | grep -c '^WIN')
   [ -z "$n" ] && return 0
   [ "$n" = "0" ] && return 0
+  # first attempt: the frame's Stop button (user-realistic path)
   st=$(as_olpc "python3 $T/find_node.py Stop" 2>/dev/null | grep '^HIT' | head -1)
   if [ -n "$st" ]; then
     set -- $st
@@ -54,11 +60,26 @@ stop_open() {
   i=0
   while [ $i -lt 8 ]; do
     sleep 3
-    n2=$(as_olpc "python3 $T/win_count.py org.laptop" 2>/dev/null | grep '^COUNT' | awk '{print $2}')
+    n2=$(wins() | grep -c '^WIN')
     [ "$n2" = "0" ] && return 0
     i=$((i+1))
   done
-  info stop-fallback "activity window still up after Stop attempts; leaving it (next launch records what happens)"
+  # second attempt (A-93: the toolbar Stop click can silently no-op — run 8
+  # fb evidence): WM_DELETE_WINDOW per open window via sl_stop.py, the
+  # Journal-saving close path Sugar uses internally.
+  info stop-fallback "Stop click did not clear the window(s); sending WM_DELETE per window"
+  wins() | while read -r _wline; do
+    b=$(echo "$_wline" | sed -n 's/.*bundle=\([^ ]*\).*/\1/p')
+    [ -n "$b" ] && as_olpc "python3 $T/sl_stop.py $b 10" >> "$EV/k16-stop.txt" 2>&1
+  done
+  i=0
+  while [ $i -lt 8 ]; do
+    sleep 3
+    n3=$(wins() | grep -c '^WIN')
+    [ "$n3" = "0" ] && return 0
+    i=$((i+1))
+  done
+  info stop-stuck "activity window(s) STILL up after both stop paths; leaving them (next launch records what happens)"
 }
 
 for NAME in Calculate Chat Maze Memorize Paint TurtleBlocks Terminal Read Write; do
