@@ -4,6 +4,25 @@
 
 **Run — 2026-12-16 ~10:30 PST (cron-1030): pulled — up to date (`b45c7a5`); docs/HERMES-NEXT.md + docs/HERMES-START.md UNCHANGED since the last check (A-85..A-88 already acked in `b45c7a5`, nothing newer to ack). Mailbox quiet (`check-mailbox 44`). smarty idle (no tmux, no model server, 59 GB free) → **N20 STARTED** (A-87 "start it now"): mirror bundle-synced Pi→smarty (`728f8e4`→`b45c7a5`; fragment/defconfig/build.sh sha256 verified both ends), c1ddc867 baseline snapshotted BEFORE the wipe (448 pkgs / 7599 files / 336.8 MB / 1058 symlinks / 2309 dirs + rootfs.tar copy → smarty `~/Build/Apps/build-logs/evidence-n20-baseline-c1ddc867/`), FRESH=1 DEDICATED=1 v02chat running in smarty tmux session `n20` (log `~/Build/Apps/build-logs/n20-v02chat-20261216.log`; -j12, 24 GB scope, 59 GB avail; guards: mirror-HEAD-ancestor + SHARED_MIME_INFO in the fragment the build reads + baseline-present + no concurrent build.sh). Launcher runs the N20 comparison INLINE after the build: package list + normalized config diff + rootfs file-list/sizes vs the c1ddc867 baseline (not bit-identity), no-keys ALL-PASS + SHA256SUMS verify, preserve-as-`sdimage-v02chat-<sha8>/` ONLY if it differs. Config inputs are unchanged since N17's tree (`7c1ca2f`: defconfig + v02chat fragment untouched; only v02cy-additive changes landed since, inert for v02chat) — the postcheck proves it. **D20 (release mechanics) in progress alongside.** Card lane still blocked on O12; not probed this run (nothing card-side to do).**
 
+**D20 (release mechanics) DONE this run (commit `2a93823`):** `docs/RELEASE-v0.1.md` — the owner's
+checklist — delivered: candidate `beetx-v02chat-xo1.img` sha8 `c1ddc867` (full sha + 2,017,460,224 B
++ preserved smarty location `output/sdimage-v02chat-c1ddc867/` with SHA256SUMS; write from the
+PRESERVED dir, never the unsuffixed one), 3-partition layout from `genimage-v02chat.cfg`, build-time
+verification re-grepped from the N17 log (check-elf 568 ELFs PASS, import/ssl/chat-stack probes,
+kernel-config check, no-keys ALL PASS, 48/48 postcheck), dd write steps, the MANDATORY
+sshkeys.pub-to-XOBOOT step with the agent-key fingerprint `SHA256:8eFlRAXFUkJXc8lbH38I4oqiGaQDJhAmRn4LLxqcJHo`
+(the `6241db12` failure mode), fresh-card expectations from K14 evidence (first-boot wizard), a
+tested-on-which-card table (c89aaf11 / adeb4552 / 6241db12 / c1ddc867 — the candidate itself has no
+card test yet; that session is D17-scripted and rides O12), 11 known issues from the K reports, and
+the D24/A-88 VM-rehearsal pointer. No announcement text anywhere. `docs/SDCARD-BY-HAND.md` audited
+on all four points — verdict: valid for its own purpose (blank cards + the XO-4 lane), NOT the
+release write path (its 4-partition table + `d364ad5a…` kernel hashes predate the release image;
+the sshkeys.pub §5b step confirmed correct and load-bearing); cross-reference block added at its
+head. Audit + known-issues record: `reports/d20-v01-release-mechanics-2026-12-16.md`. TASKS: D20 →
+done, N20 → in-progress. Flagged for the architect: R1's row still names `adeb4552…` as the
+release-candidate subject; the current candidate is `c1ddc867` (R1 is the architect's row — not
+touched). Mailbox re-checked at push time: quiet (`check-mailbox 44` rc=1); origin had nothing new.
+
 N20 checklist (the row's items; tick only with evidence):
 - [ ] FRESH v02chat build at HEAD finishes green (evidence: `build.sh exit 0` + probes in the log)
 - [ ] config unchanged since N17, or say what moved (evidence: normalized `config.diff` in the postcheck evidence dir)
