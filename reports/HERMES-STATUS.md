@@ -15,6 +15,8 @@
 
 NEXT RUN: (1) check N12 attempt-2 completion (log tail → candidate sha + inline proofs; do NOT integrate per A-76 unless the architect answers otherwise) + re-sync the Apps mirror to origin once the build is done (mirror at `3c81fe3`, origin at `0598ef0`-lineage); (2) X5 (P0 DESK — Q7C07 assumption audit, runnable now per A-75); X1 (P0 XO4) when the owner's first-boot artifacts exist; (3) K11 waits on the owner's tap-feel pass (A-71); (4) PRE-EMPTION stands: owner writes a card (bootid change beyond `8ec54dd0…`) → finish current step, release locks, resume per A-68/A-71; XO-4 first boot pre-empts the same way; (5) A-76 K10 rule stands: a status line in EVERY run; A-75 NEVER list stands.
 
+- **ADDENDUM ~17:20 PST (same run)**: N12 attempt 2 FINISHED GREEN at 17:17:54 PST — candidate `da951169…` preserved at smarty `output/sdimage-xo4v02-noaudio-da951169/` (script's inline DTB-decompile + no-keys proofs passed; mirror DTS auto-reverted to pristine; Apps checkout clean; tmux `n12-noaudio` left as an idle pane). Per the park above: **NOT integrated** — the log's own "VERIFY NEXT: … TASKS N12 -> done" line predates A-76 and is NOT authority; N12 stays blocked until X7. Remaining from NEXT RUN item (1): re-sync the Apps mirror to origin (`3c81fe3` → `0598ef0`-lineage) — safe now the build is done.
+
 ## Resume block of the ~14:00 PST cron-1400 (kept as record)
 
 **Run — 2026-12-15 ~14:00 PST (cron-1400): A-75 + I-44 ACKED. X4 LEGACY STICK DONE + preserved; K10 baseline captured; O10 ready for the owner.**
