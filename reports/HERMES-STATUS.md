@@ -3566,3 +3566,21 @@ Instruction 33 (6.18 vs 7.3 boot A/B) should run **under geode** now that geode 
   cam_timeline.py + report camera-column/RB4-blocked sections + refs README calibration.
   (Prior-segment tooling — gen_sl_timed/sl_launch_timed/sl_cost + the xo-sugar-chroot do_stop
   fix — rebased onto acd5a80 as ff6aa99 / 537567e and pushed with the ack.)
+
+## Checkpoint 2026-12-16 ~15:55 UTC (cron-0700): D11 + D6 delivered; XO-1 alive but locked
+- **D11 (activity survey) + D6 (WP-12 conformance) done and pushed.** D11: 15 of 21
+  not-in-image activities are Tier-1 (need nothing beyond v02chat); report + data dir in
+  `reports/`. D6: `tools/test-activity-conformance.py` — grounded rule-for-rule in
+  sugar-toolkit-gtk3 0.122 `ActivityBundle._parse_info`, 17/17 selftest controls,
+  9/9 installed + 9/9 source-trees PASS, 19/20 candidates (tamtam template FAIL
+  expected). New porting notes: distance/labyrinth stale py2 exec labels, jukebox
+  comma-mimes, Terminal empty `mime_types =`. Report `reports/d6-wp12-conformance-2026-12-16.md`;
+  ACTIVITY-INTERFACE §6 split (bundle half done; session-bus half = card lane).
+- **XO-1 (.152) probe: SSH daemon answers — the machine is UP** (yesterday it was hung/down;
+  the owner's power-cycle worked). But key auth is refused (`Permission denied (publickey,
+  password)`) — consistent with the old card having no `sshkeys.pub` (STATUS, N17 note).
+  Consequence: K16 (picker's DO-NEXT) and all card-lane work stay blocked until the owner
+  writes the N17 card `c1ddc867…` WITH `sshkeys.pub` on XOBOOT (O12, already on the board).
+- **Board after this run:** DESK nothing ready (D1 blocked on the architect's REG split,
+  D9 needs K8/K12 numbers); BUILD nothing ready; CARD blocked on O12; everything else
+  OWNER/ARCH. Hermes is idle-with-reasons; next run re-probes the card and re-picks.

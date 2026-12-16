@@ -35,6 +35,14 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Activity survey + conformance suite (D11 + D6, 2026-12-16 ~15:00 UTC).** D11 (`reports/d11-activity-survey-v03-2026-12-16.md`):
+  15 of the 21 not-in-image activities need nothing beyond v02chat → Tier-1 wave (Speak, Record, Log, Measure,
+  ImageViewer, Portfolio, Abacus, Physics, Pippy, Chart, Clock + Jukebox after a card verify); Browse/Words/Moon/Scratch
+  blocked on the XO-1 (WebKit2/SSE2, moved repo, gone). D6: `tools/test-activity-conformance.py` reproduces the toolkit's
+  `ActivityBundle` rules rule-for-rule, proves itself with 17 negative/positive controls, passes 9/9 installed + 9/9
+  source-trees + 19/20 candidates (tamtam's template FAIL expected) and adds porting notes: distance/labyrinth carry stale
+  py2 exec labels (relabel to sugar-activity3), jukebox has comma-mimes, Terminal ships an empty `mime_types =`.
+  Reports: `reports/d6-wp12-conformance-2026-12-16.md`. Session-bus conformance half stays card-lane (WP-12 part 2).
 - **Compiled Sugar: the first image exists (N6, 2026-12-16 ~13:50 UTC).** `fd404f6c…` (smarty
   `output/sdimage-v02cy-fd404f6c/`) is the XO-1 candidate with Sugar's toolkit compiled to native code (58 modules,
   Cython), +10 MB. It is untested on the XO: the speed A/B (K12) needs it on a card (O7, after v0.1). Also done:

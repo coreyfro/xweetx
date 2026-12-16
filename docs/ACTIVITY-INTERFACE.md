@@ -114,7 +114,16 @@ PyGObject 2), `dbus` (dbus-python), `gconf` (gnome-python GConf bindings), `tele
 xapian-core), `simplejson`, plus the standard library. Sizes for planning: toolkit 15k lines,
 shell 32k lines, datastore 1.7k lines of Python.
 
-## 6. Conformance tests: still to do (WP-12 part 2)
+## 6. Conformance tests (WP-12 part 2)
+
+**Bundle-format half: DONE (D6, 2026-12-16).** `tools/test-activity-conformance.py`
+reproduces `ActivityBundle._parse_info` (sugar-toolkit-gtk3 0.122) rule-for-rule,
+proves itself with 17 built-in negative/positive controls (`--selftest`), and
+passes 9/9 installed activities, 9/9 our source trees, 19/20 D11 candidates
+(tamtam's repo-level template FAIL is expected). Results + porting findings:
+`reports/d6-wp12-conformance-2026-12-16.md`.
+
+**Session-bus half: still to do** (needs a live Sugar session → card lane):
 1. Wait for `org.laptop.sugar.DataStore`; `create` → `get_properties` → `find` → `update` →
    `delete` round trip; check the signals fire.
 2. Check `org.laptop.Shell.GetBundlePath` for each installed bundle.
