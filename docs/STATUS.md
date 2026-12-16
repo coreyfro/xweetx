@@ -35,6 +35,14 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **K15 Read half done; found a v0.1 image defect (2026-12-16 ~01:50 PST, cron-0100):** opened a real PDF (built locally,
+  added to the Journal with the A-79 `sugar3.datastore` recipe) in Read from the Journal — **Read fails to render any
+  document.** Root cause: the image is **missing shared-mime-info** (`/usr/share/mime` is empty — no magic/mime.cache),
+  so Evince/GIO can't identify file types (a PDF is guessed as text/plain and rejected); the PDF renderer itself
+  (Poppler) is verified working when called directly. This hits Read (one of the nine v0.1 activities) and anything
+  relying on mime sniffing, and the N15 candidate (`6241db12…`) does **not** fix it. **Flagged for the architect: add
+  shared-mime-info to the image; re-verify on the new card at the K14 re-test.** Report
+  `reports/k15-read-pdf-validation-2026-12-16.md` + evidence dir.
 - **XO-1 smoke test done; three Sugar/activity fixes queued in one rebuild (2026-12-16 ~08:00 UTC):**
   - Terminal crashed at start-up: a function removed in Python 3.12 (patch 0002).
   - The Wi-Fi password box still stayed up after NetworkManager gave up: NM 1.52 never sends its "give up" message on

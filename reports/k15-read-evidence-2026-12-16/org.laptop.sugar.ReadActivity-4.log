@@ -1,0 +1,24 @@
+1797410494.051374 ERROR read-activity: Can not load document: ev-document-error-quark: File type text/plain type (text/plain) is not supported (0)
+Traceback (most recent call last):
+  File "/usr/bin/sugar-activity3", line 5, in <module>
+    activityinstance.main()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activityinstance.py", line 224, in main
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activityinstance.py", line 52, in create_activity_instance
+  File "/usr/share/sugar/activities/Read.activity/readactivity.py", line 369, in __init__
+    self.read_file(self._jobject.file_path)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/share/sugar/activities/Read.activity/readactivity.py", line 738, in read_file
+    self._load_document('file://' + tempfile)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/share/sugar/activities/Read.activity/readactivity.py", line 1045, in _load_document
+    self._update_toc()
+    ~~~~~~~~~~~~~~~~^^
+  File "/usr/share/sugar/activities/Read.activity/readactivity.py", line 622, in _update_toc
+    if self._view.update_toc(self):
+       ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/share/sugar/activities/Read.activity/evinceadapter.py", line 277, in update_toc
+    doc = self._model.get_document()
+          ^^^^^^^^^^^
+AttributeError: 'EvinceViewer' object has no attribute '_model'
+Exited with status 1, pid 16897 activity_id d006e2235ac5e752392ff9f4512af6a9378073c1
