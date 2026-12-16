@@ -68,7 +68,7 @@ ssh $SSHOPTS "$XO" 'chmod 711 /root; mkdir -p /root/o12-ev && chmod 755 /root/o1
 sync_tool() { # sync_tool <repo-relative path>
   f=$1; b=$(basename "$f")
   ssh $SSHOPTS "$XO" "mkdir -p /root/o12-tools && chmod 755 /root/o12-tools" 
-  cat "$REPO/$f" | ssh $SSHOPTS "$XO" "cat > /root/o12-tools/$b"
+  cat "$REPO/$f" | ssh $SSHOPTS "$XO" "cat > /root/o12-tools/$b && chmod 644 /root/o12-tools/$b"
   l=$(sha256sum "$REPO/$f" | cut -d' ' -f1)
   r=$(ssh $SSHOPTS "$XO" "sha256sum /root/o12-tools/$b 2>/dev/null" | cut -d' ' -f1)
   if [ "$l" = "$r" ] && [ -n "$l" ]; then
