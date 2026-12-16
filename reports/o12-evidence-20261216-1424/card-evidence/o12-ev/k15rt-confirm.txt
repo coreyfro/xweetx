@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/root/o12-tools/journal_confirm.py", line 16, in <module>
+    ds = datastore.get_datastore()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'sugar3.datastore.datastore' has no attribute 'get_datastore'

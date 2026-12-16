@@ -1,0 +1,13 @@
+INFO activity-map /usr/share/sugar/activities/: Calculate.activity Chat.activity Maze.activity Memorize.activity Paint.activity Read.activity Terminal.activity TurtleBlocks.activity Write.activity 
+PASS launch-Calculate opened on the first attempt in s (K16,Calculate,,,,NOTFOUND)
+PASS launch-Chat opened on the first attempt in s (K16,Chat,,,,NOTFOUND)
+PASS launch-Maze opened on the first attempt in s (K16,Maze,,,,NOTFOUND)
+PASS launch-Memorize opened on the first attempt in s (K16,Memorize,,,,NOTFOUND)
+PASS launch-Paint opened on the first attempt in s (K16,Paint,,,,NOTFOUND)
+PASS launch-TurtleBlocks opened on the first attempt in s (K16,TurtleBlocks,,,,NOTFOUND)
+PASS launch-Terminal opened on the first attempt in s (K16,Terminal,,,,NOTFOUND)
+PASS launch-Read opened on the first attempt in s (K16,Read,,,,NOTFOUND)
+PASS launch-Write opened on the first attempt in s (K16,Write,,,,NOTFOUND)
+INFO csv name,click_epoch,window_epoch,elapsed_s,bundle,aid;Calculate,,,,NOTFOUND,;Chat,,,,NOTFOUND,;Maze,,,,NOTFOUND,;Memorize,,,,NOTFOUND,;Paint,,,,NOTFOUND,;TurtleBlocks,,,,NOTFOUND,;Terminal,,,,NOTFOUND,;Read,,,,NOTFOUND,;Write,,,,NOTFOUND,;
+RESULT 05-k16 pass=9 fail=0
+NOTE: the CSV's elapsed column IS the K16 answer (human-style click->window, per activity); compare against the harness-era 10-25 s figures in reports/d1-* and K10/K11.

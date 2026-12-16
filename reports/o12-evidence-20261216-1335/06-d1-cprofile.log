@@ -1,0 +1,9 @@
+PASS preimport sugar3.graphics.toolbutton imports headless as root
+PASS cprof-run1 completed (stats in d1-cprof-run1.txt)
+PASS cprof-run2 completed (stats in d1-cprof-run2.txt)
+PASS cprof-run3 completed (stats in d1-cprof-run3.txt)
+PASS importtime cross-check completed
+INFO split-hint d1-cprof-run1.txt: registration-ish rows=0 of 19 timed rows
+INFO split-hint d1-cprof-run2.txt: registration-ish rows=0 of 19 timed rows
+INFO split-hint d1-cprof-run3.txt: registration-ish rows=0 of 19 timed rows
+RESULT 06-d1-cprofile pass=5 fail=0

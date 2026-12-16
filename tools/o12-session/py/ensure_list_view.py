@@ -27,6 +27,12 @@ NAME = sys.argv[1] if len(sys.argv) > 1 else "-"
 TIMEOUT = float(sys.argv[2]) if len(sys.argv) > 2 else 20.0
 
 
+def rowname(nm):
+    """List-view rows carry 'Name\\nCategory tags' — match the first line."""
+    lines = nm.splitlines()
+    return (lines[0] if lines else "").strip().lower()
+
+
 def walk(a, depth=0):
     """Yield (acc, name, role, extents-or-None)."""
     if depth > 30:
@@ -90,7 +96,7 @@ def click(ext):
 
 
 # 1. already in list view? (a named activity row exists)
-if NAME != "-" and find(lambda nm, r, e: nm.lower() == NAME.lower()
+if NAME != "-" and find(lambda nm, r, e: rowname(nm) == NAME.lower()
                         and r in ("table cell", "table row", "list item")):
     print("LISTVIEW already")
     print("WAIT %s HIT" % NAME)
@@ -112,7 +118,7 @@ if NAME == "-":
     sys.exit(0)
 deadline = time.time() + TIMEOUT
 while time.time() < deadline:
-    if find(lambda nm, r, e: nm.lower() == NAME.lower()
+    if find(lambda nm, r, e: rowname(nm) == NAME.lower()
             and r in ("table cell", "table row", "list item")):
         print("WAIT %s HIT" % NAME)
         sys.exit(0)
