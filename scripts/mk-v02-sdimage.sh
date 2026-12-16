@@ -1,9 +1,11 @@
 #!/bin/sh
 # mk-v02-sdimage.sh BUILDROOT_DIR [OUTPUT_DIR] [FLAVOUR] -- the v0.2-pre SD card image
 # (A-29 / Instruction 43 B1), and since A-41/B6b (2026-12-14) the v02chat card image.
-# FLAVOUR is v02 (default) or v02chat; each writes its own directory with its own
-# SHA256SUMS: output/sdimage-v02/beetx-v02pre-xo1.img or
-# output/sdimage-v02chat/beetx-v02chat-xo1.img. The v02 directory stays the owner's
+# FLAVOUR is v02 (default), v02chat, or v02cy (A-49/N6, 2026-12-16: the v02chat stack with
+# cythonized sugar3 leaves); each writes its own directory with its own
+# SHA256SUMS: output/sdimage-v02/beetx-v02pre-xo1.img,
+# output/sdimage-v02chat/beetx-v02chat-xo1.img, or output/sdimage-v02cy/beetx-v02cy-xo1.img.
+# The v02 directory stays the owner's
 # write source until an image carries its changes and passes C7 (A-33 pattern);
 # a v02chat build NEVER touches output/sdimage-v02/.
 # Combines output/xo1-<flavour> into one XO-1-only SD image: boot partition (olpc.fth + the
@@ -18,7 +20,10 @@ EXT=$(cd "$(dirname "$0")/.." && pwd)
 case "$FL" in
   v02)     IMG=beetx-v02pre-xo1.img;  CFG=$EXT/board/common/genimage-v02.cfg ;;
   v02chat) IMG=beetx-v02chat-xo1.img; CFG=$EXT/board/common/genimage-v02chat.cfg ;;
-  *) echo "mk-v02-sdimage: unknown flavour '$FL' (v02 | v02chat)" >&2; exit 1 ;;
+  # A-49/N6 (2026-12-16): v02cy = the v02chat stack with cythonized sugar3 leaves;
+  # same genimage layout as v02chat, own image name + output/sdimage-v02cy directory.
+  v02cy)   IMG=beetx-v02cy-xo1.img;   CFG=$EXT/board/common/genimage-v02chat.cfg ;;
+  *) echo "mk-v02-sdimage: unknown flavour '$FL' (v02 | v02chat | v02cy)" >&2; exit 1 ;;
 esac
 X=$O/images
 [ -d "$O" ] || { echo "no output dir $O: run tools/build.sh $FL first" >&2; exit 1; }
