@@ -82,6 +82,7 @@ define SUGAR_TOOLKIT_GTK3_CYTHONIZE_HOOK
 	  if ! "$$CYG" "$$py" || [ ! -f "$$c" ]; then \
 	    echo "cythonize FAIL (transpile) $$py" >&2; fail=$$((fail+1)); continue; \
 	  fi; \
+	  mkdir -p "$$STAGE/$$(dirname "$$so")"; \
 	  if ! $(TARGET_CROSS)gcc -shared -fPIC $(TARGET_CFLAGS) $(TARGET_LDFLAGS) \
 	       -DNDEBUG -I"$$INC_PY" "$$c" -o "$$STAGE/$$so"; then \
 	    echo "cythonize FAIL (cross-gcc) $$py" >&2; fail=$$((fail+1)); continue; \
