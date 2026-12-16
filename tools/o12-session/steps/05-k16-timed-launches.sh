@@ -48,7 +48,7 @@ stop_open() {
   # (run 8: stop-fallback on all nine launches). Count only real activity
   # windows: WIN lines whose bundle is not the Journal's.
   wins() { as_olpc "python3 $T/win_count.py org.laptop" 2>/dev/null | grep '^WIN' | grep -v 'bundle=org\.laptop\.JournalActivity'; }
-  n=$(wins() | grep -c '^WIN')
+  n=$(wins | grep -c '^WIN')
   [ -z "$n" ] && return 0
   [ "$n" = "0" ] && return 0
   # first attempt: the frame's Stop button (user-realistic path)
@@ -60,7 +60,7 @@ stop_open() {
   i=0
   while [ $i -lt 8 ]; do
     sleep 3
-    n2=$(wins() | grep -c '^WIN')
+    n2=$(wins | grep -c '^WIN')
     [ "$n2" = "0" ] && return 0
     i=$((i+1))
   done
@@ -68,14 +68,14 @@ stop_open() {
   # fb evidence): WM_DELETE_WINDOW per open window via sl_stop.py, the
   # Journal-saving close path Sugar uses internally.
   info stop-fallback "Stop click did not clear the window(s); sending WM_DELETE per window"
-  wins() | while read -r _wline; do
+  wins | while read -r _wline; do
     b=$(echo "$_wline" | sed -n 's/.*bundle=\([^ ]*\).*/\1/p')
     [ -n "$b" ] && as_olpc "python3 $T/sl_stop.py $b 10" >> "$EV/k16-stop.txt" 2>&1
   done
   i=0
   while [ $i -lt 8 ]; do
     sleep 3
-    n3=$(wins() | grep -c '^WIN')
+    n3=$(wins | grep -c '^WIN')
     [ "$n3" = "0" ] && return 0
     i=$((i+1))
   done
