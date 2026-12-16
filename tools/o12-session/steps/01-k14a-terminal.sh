@@ -26,6 +26,11 @@ ds_before=$(grep '^total journal objects' "$EV/k14a-ds-before.txt" | awk '{print
 info ds-baseline "total objects before: ${ds_before:-?}"
 
 # --- stage B: launch Terminal from the View ---
+# This image family's Favorites ring exposes UNNAMED icons in AT-SPI (A-92
+# finding), so switch the Frame to List view (named rows) before searching.
+lv=$(as_olpc "python3 $T/ensure_list_view.py Terminal 20" 2>&1)
+echo "$lv" > "$EV/k14a-listview.txt"
+info list-view "$(echo "$lv" | tr '\n' ';')"
 hits=$(as_olpc "python3 $T/find_node.py Terminal" 2>"$EV/k14a-find.err")
 echo "$hits" > "$EV/k14a-find-icon.txt"
 hit=$(echo "$hits" | grep '^HIT' | head -1)

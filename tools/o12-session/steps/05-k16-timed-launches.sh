@@ -64,6 +64,9 @@ stop_open() {
 for NAME in Calculate Chat Maze Memorize Paint TurtleBlocks Terminal Read Write; do
   stop_open
   sleep 2
+  # Favorites-ring icons are UNNAMED in AT-SPI on this image family (A-92);
+  # List view rows are named. One toggle click, then the row double-click.
+  as_olpc "python3 $T/ensure_list_view.py $NAME 20" >> "$EV/k16-listview.log" 2>&1
   line=$(as_olpc "python3 $T/k16_launch_one.py $NAME 150" 2>>"$EV/k16-launch-one.err")
   echo "$line" >> "$EV/k16-launch-one.log"
   fbcap "k16-after-$NAME"
