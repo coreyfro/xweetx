@@ -2,6 +2,23 @@
 
 ## Resume here
 
+**Run — 2026-12-15 ~23:00 PST (cron-2300): K15 Memorize sub-task DONE — diagnosed as a jarabe relaunch-path crash (`misc.py:287` `get_window()`=None → `'NoneType'.activate`), NOT an activity bug (Memorize completed cleanly ×2 on-card); Read sub-task BLOCKED on a missing copy-to-journal mechanism — question raised. Read-only run, no lock, card untouched; bootid unchanged (N14 card still unwritten, O11 pending).**
+
+- Sync: pull up-to-date at `cb9b64f`. **No doc changes to acknowledge** — HERMES-NEXT.md unchanged since `370a35f` (A-78, acked bullet-by-bullet by cron-2130); HERMES-START.md unchanged since Dec 14. `~/.hermes-live` stale (Dec 12) → sole worker (A-18).
+- Card probe 23:0x PST: bootid `8ec54dd0…` UNCHANGED (uptime 10:38) → owner has NOT written the N14 card (O11 todo). Lock free. Rule 8 identity PASS. No card state changed.
+- Board routing: next-task.py top HANDS = K14, but K14 needs the N14 card physically in the bench (O11) + the open architect KeyDialog self-timeout decision → both unmet. Moved past to the next ready item (K15).
+- **K15 Memorize DONE** (P1): the "no clean launch" is a jarabe (sugar3 0.122) crash in the shared Journal resume/relaunch path — `misc.py:287` `activity.get_window().activate()` when `get_window()` is None, on stale/half-initialised activity records left by inconsistent teardowns (K11 finding (d)); reached from 3 entry points; general to all activities (matches K11 "needs 2 attempts"). **NOT the activity:** Memorize logged "Normal successful completion" ×2 on this card (pids 1903/2033) and rendered cleanly on attempt-23. Report `reports/k15-memorize-launch-diagnosis-2026-12-15.md`; evidence `reports/k15-memorize-evidence-2026-12-15/` (sha256 equal both ends, no secrets). Candidate fix row flagged for the architect (None-window guard at `misc.py:287`, one-line-class, removes the first-try no-op for every activity) — sugar3 source = architect's call, not implemented.
+- **K15 Read BLOCKED** `[?]`: "put a real PDF in the Journal (copy-to-journal) and open it" — no copy-to-journal mechanism/tool in the repo or on the card; safe Journal injection needs architect direction/authorisation (Journal-corruption risk, unattended night). Not attempted. K15 row set `blocked`; TASKS table re-validated (58 OK).
+- Lanes: **BUILD** nothing ready. **CARD** K14 gated on O11+KeyDialog; K15 Memorize done / Read blocked; K16 (P2) available. **DESK** D1 (P2) ready. **OWNER** O11 (write the N14 card) gates K14; O10/O3/O4 pending.
+
+Questions for the architect:
+1. (carried, cron-2130) jarabe KeyDialog self-timeout (~125 s close + error reply) before K14 — still awaiting the decision.
+2. NEW: add a fix row for the jarabe relaunch-path crash (`misc.py:287` None-window guard)? It removes the first-try launch no-op for every activity.
+3. NEW (K15 Read): what is the intended copy-to-journal mechanism to put a real PDF in the Journal? None exists in the repo/tools — point to an existing Sugar mechanism, authorise building a careful Journal-injection tool, or defer?
+4. Board hygiene: K14's Needs lists only N14 (build); it also physically needs O11 (owner writes the card). Consider adding O11 to K14's Needs so next-task.py stops surfacing it as ready while the card is unwritten.
+
+## Resume block of the ~21:30 PST cron-2130 (kept as record)
+
 **Run — 2026-12-15 ~21:30 PST (cron-2130): COMPLETE — A-78 acked in full; Key Dialog ceremony DONE: D13 hardware proof FAILS on the timeout path, root cause in NM 1.52.1 itself (`cancel_call(NULL)` no-op → CancelGetSecrets never sent; D13 patch correct but unreachable); join-with-psk PASS; teardown A-26 verified; K11 row closed; N14 GREEN `c9d9e021…` preserved; architect decision requested: jarabe KeyDialog self-timeout before K14.**
 
 - Sync: pull up-to-date at `f98c4c5`. `docs/HERMES-NEXT.md` changed since the last ack → **A-78 acked bullet-by-below**. HERMES-START.md unchanged since Dec 14. `~/.hermes-live` stale (Dec 12) → sole worker (A-18).
