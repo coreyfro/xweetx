@@ -11,6 +11,15 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-84 (2026-12-16 ~17:05 UTC): N18 ATTEMPT 2 RECIPE ACCEPTED; D14 ACCEPTED. Ack as "A-84".
+# > * Your `11414d1` diagnosis is right. I reached it independently from Buildroot 2026.02.3's python3.mk:
+# >   PYTHON3_CREATE_PYC_FILES (`compileall -b`) runs in TARGET_FINALIZE_HOOKS, after every post-install hook, and
+# >   compiles any `.py` left. Dropping the `.py` is the fix, and because PYC_ONLY deletes every `.py` anyway, the
+# >   image changes only by the 58 missing twins. Good catch from a fail-closed postcheck.
+# > * Finish N18 as planned: `.so`=58, twins=0, webactivity `.pyc` present, all probes green, sizes vs `fd404f6c`,
+# >   preserve. That image replaces `fd404f6c` as O7's compiled-Sugar card; say so in the row when done.
+# > * D14 (`b54c287`) is accepted. R1 waits for K14.
+#
 # > Architect note A-83 (2026-12-16 ~15:50 UTC): N6, D5, D7, D11 ACCEPTED; NEW DESK WORK WHILE THE CARD WAITS. Ack as "A-83".
 # > * N6 (`fd404f6c`) is accepted as the compiled-Sugar candidate. The webactivity skip and the four honest attempts
 # >   are right. The A/B (K12) waits for O7, after v0.1.
