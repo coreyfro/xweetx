@@ -15,6 +15,9 @@ Instruction: 44
 # >   on this card. Its host key is ED25519 SHA256:t02rbCJJM3vicESTCV8UvuCJRZkVq+cJDwWpbvYUivA (new card, new key:
 # >   drop the old .152 entry from known_hosts). Run the full session this run.
 #
+# > A-90 addendum 2 (~20:50 UTC): the owner set root's password to "olpc" on this card at the console, so A-91's
+# >   fallback already works on the current `c1ddc867` card (that card state is the owner's change, not an image change).
+#
 # > Architect note A-91 (2026-12-16 ~20:25 UTC): NEW OWNER RULE: ROOT PASSWORD "olpc" IN OUR IMAGES. Ack as "A-91".
 # > * Owner: "make the password for root 'olpc' so we always have a fall back. I am tired of debugging SSH keys."
 # >   `board/common/packages.fragment` now sets BR2_TARGET_GENERIC_ROOT_PASSWD="olpc" (defconfigs regenerated). Every
