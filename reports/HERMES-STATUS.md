@@ -3584,3 +3584,11 @@ Instruction 33 (6.18 vs 7.3 boot A/B) should run **under geode** now that geode 
 - **Board after this run:** DESK nothing ready (D1 blocked on the architect's REG split,
   D9 needs K8/K12 numbers); BUILD nothing ready; CARD blocked on O12; everything else
   OWNER/ARCH. Hermes is idle-with-reasons; next run re-probes the card and re-picks.
+
+## Checkpoint 2026-12-16 ~15:35 UTC (cron-0730): re-probe — still key-locked; every lane blocked; O12 is the one unblock
+- **Run:** pulled — up to date at `9badd81` (the D6 checkpoint); nothing unpushed. NO doc changes since the last check (HERMES-NEXT/HERMES-START untouched since A-82's commit `2031a59`, already acked by cron-0230) — nothing new to ack. Mailbox quiet (`check-mailbox 44` rc=1). `~/.hermes-live` stale (Dec 12) → sole worker (A-18).
+- **Card probe (once):** .152 UP (ping OK, dropbear answers) but key auth refused → **O12 still pending**; card lane stays blocked (K14 + K15-Read re-test + K16 + D1-cProfile + K8/K12 all ride the owner's card write).
+- **New datapoint:** stock controls .118/.65 UNREACHABLE (no route to host, ping + SSH) → S1 (STOCK/M2b) is physically blocked too, until the owner connects/unlocks them.
+- **Board (next-task.py):** BUILD nothing ready; DESK nothing ready; HANDS = K16 (card-blocked). smarty idle (no tmux server), disk 74 G free.
+- **O12/O7 images re-verified OK** (`sha256sum -c` on smarty): `sdimage-v02chat-c1ddc867/beetx-v02chat-xo1.img` = `c1ddc8679cbf…` (matches the board's O12 sha) and `sdimage-v02cy-fd404f6c/beetx-v02cy-xo1.img` = `fd404f6c54e7…` — the owner's one-trip write is ready.
+- **Verdict:** idle-with-reasons; O12 remains the single unblock. No lock taken, no card state touched, no builds launched.
