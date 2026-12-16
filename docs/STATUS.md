@@ -41,7 +41,8 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
     a timeout (checked in its source), so Sugar now closes the box itself at 110 s (sugar3 0007, 48 unit checks pass).
   - Resuming a Journal entry while it was still starting crashed the Sugar shell; that is why Memorize seemed
     broken (sugar3 0008).
-  Hermes builds the candidate with all three (N15); the owner writes that card (O11), then Hermes re-tests (K14).
+  **Built: `6241db12…`** (N15, smarty `output/sdimage-v02chat-6241db12/`, all postchecks pass). The owner writes
+  that card (O11), then Hermes re-tests (K14).
   Already passing on the current card: 6 of 9 activities, TurtleBlocks copy/paste, tap-to-click, Wi-Fi join, resume.
 - **XO-1 resume works end to end (K10, 2026-12-16 ~00:40 UTC):** double-clicking a Calculate entry in the Journal
   reopened it with its saved history restored. Only the full smoke test (K11) is left before the XO-1 v0.1
