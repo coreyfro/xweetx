@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""k16_launch_one.py — K16's timed human-style launch, one activity.
+
+Finds the activity's icon in the current Frame View by display name (Atspi),
+double-clicks its centre (XTEST), and times click -> activity window appearing
+(X11 poll for a window carrying _SUGAR_ACTIVITY_ID that is not the launcher),
+the same window criterion as tools/xwaitwin.py (proven). Prints one CSV line.
+
+MUST run as the session user with DISPLAY=:0 (Atspi/X as root do not see the
+session's UI). usage: k16_launch_one.py NAME [timeout_s]
+  NAME  the activity's display name as it appears in the View (e.g. Terminal)
+stdout: K16,name,click_epoch,window_epoch,elapsed_s,bundle,aid | K16,NAME,,,,TIMEOUT
+exit 0 when the window appeared, 2 on timeout/find-fail.
+"""
+import ctypes
+import sys
+import time
+
+import gi
+gi.require_version("Atspi", "2.0")
+from gi.repository import Atspi
+
+NAME = sys.argv[1] if len(sys.argv) > 1 else ""
+TIMEOUT = float(sys.argv[2]) if len(sys.argv) > 2 else 150.0
+if not NAME:
+    print("usage: k16_launch_one.py NAME [timeout_s]", file=sys.stderr)
+    sys.exit(2)
+
+# ---------- X side: window polling (xwaitwin.py pattern) ----------
+x11 = ctypes.CDLL("libX11.so.6")
+x11.XOpenDisplay.restype = ctypes.c_void_p
+x11.XDefaultRootWindow.restype = ctypes.c_void_p
+x11.XQueryTree.argtypes = [ctypes.c_void_p, ctypes.c_void_p,
+    ctypes.POINTER(ctypes.c_void_p), ctypes.POINTER(ctypes.c_void_p),
+    ctypes.POINTER(ctypes.POINTER(ctypes.c_ulong)), ctypes.POINTER(ctypes.c_uint)]
+x11.XInternAtom.restype = ctypes.c_ulong
+x11.XGetWindowProperty.argtypes = [ctypes.c_void_p, ctypes.c_ulong,
+    ctypes.c_ulong, ctypes.c_ulong, ctypes.c_ulong, ctypes.c_int,
+    ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int),
+    ctypes.POINTER(ctypes.c_ulong), ctypes.POINTER(ctypes.c_ulong),
+    ctypes.POINTER(ctypes.c_void_p)]
+
+
+def windows(d, root):
+    """Flat list of (win, parent) via recursive QueryTree (metacity reparents)."""
+    out = []
+
+    def rec(w):
+        out.append(w)
+        rr = ctypes.c_void_p()
+        pr = ctypes.c_void_p()
+        children = ctypes.POINTER(ctypes.c_ulong)()
+        n = ctypes.c_uint()
+        if x11.XQueryTree(d, w, ctypes.byref(rr), ctypes.byref(pr),
+                          ctypes.byref(children), ctypes.byref(n)):
+            for i in range(n.value):
+                rec(children[i])
+            x11.XFree(children)
+    rec(root)
+    return out
+
+
+def prop_str(d, w, atom):
+    ret_type = ctypes.c_int()
+    ret_format = ctypes.c_int()
+    nrem = ctypes.c_ulong()
+    byrem = ctypes.c_ulong()
+    data = ctypes.c_void_p()
+    if x11.XGetWindowProperty(d, w, atom, 0, 4096, 0, ctypes.byref(ret_type),
+                              ctypes.byref(ret_format), ctypes.byref(nrem),
+                              ctypes.byref(byrem), ctypes.byref(data)):
+        if data and ret_format.value == 8 and nrem.value:
+            s = ctypes.string_at(data, nrem.value).decode("utf-8", "replace")
+            x11.XFree(data)
+            return s
+        if data:
+            x11.XFree(data)
+    return ""
+
+
+d = x11.XOpenDisplay(None)
+if not d:
+    print("K16,%s,,,,NODISPLAY" % NAME)
+    sys.exit(2)
+root = x11.XDefaultRootWindow(d)
+aid_atom = x11.XInternAtom(d, b"_SUGAR_ACTIVITY_ID", 0)
+wtype_atom = x11.XInternAtom(d, b"_SUGAR_WINDOW_TYPE", 0)
+
+
+def find_activity_window():
+    for w in windows(d, root):
+        aid = prop_str(d, w, aid_atom)
+        if not aid:
+            continue
+        wt = prop_str(d, w, wtype_atom)
+        if wt == "launcher":
+            continue
+        bundle = ""
+        # _SUGAR_ACTIVITY_ID carries the bundle id; some builds split props
+        bid = prop_str(d, w, x11.XInternAtom(d, b"_SUGAR_BUNDLE_ID", 0))
+        bundle = bid or aid
+        return w, aid, bundle
+    return None
+
+
+# ---------- Atspi side: find the icon by name ----------
+def find_icon(acc, depth):
+    if depth > 25:
+        return None
+    try:
+        name = acc.get_name() or ""
+        role = acc.get_role_name()
+    except Exception:
+        return None
+    if name.strip().lower() == NAME.lower() and role in (
+            "page tab", "push button", "icon", "label", "panel"):
+        try:
+            e = acc.get_extents(Atspi.CoordType.SCREEN)
+            if e.width > 5 and e.height > 5:
+                return (e.x + e.width // 2, e.y + e.height // 2)
+        except Exception:
+            pass
+    try:
+        n = acc.get_child_count()
+    except Exception:
+        return None
+    for i in range(n):
+        try:
+            r = find_icon(acc.get_child_at_index(i), depth + 1)
+        except Exception:
+            continue
+        if r:
+            return r
+    return None
+
+
+Atspi.init()
+desk = Atspi.get_desktop(0)
+xy = None
+for i in range(desk.get_child_count()):
+    try:
+        xy = find_icon(desk.get_child_at_index(i), 0)
+    except Exception:
+        continue
+    if xy:
+        break
+if not xy:
+    print("K16,%s,,,,NOTFOUND" % NAME)
+    sys.exit(2)
+
+# ---------- click, then time to window ----------
+xtst = ctypes.CDLL("libXtst.so.6")
+xtst.XTestFakeMotionEvent.argtypes = [ctypes.c_void_p, ctypes.c_int,
+                                      ctypes.c_int, ctypes.c_int, ctypes.c_ulong]
+xtst.XTestFakeButtonEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint,
+                                      ctypes.c_int, ctypes.c_ulong]
+xtst.XTestFakeMotionEvent(d, -1, xy[0], xy[1], 0)
+x11.XSync(d, 0)
+time.sleep(0.15)
+t0 = time.time()
+for _ in range(2):  # human-style double-click (K10: rows/icons open on dclick)
+    xtst.XTestFakeButtonEvent(d, 1, 1, 0)
+    time.sleep(0.12)
+    xtst.XTestFakeButtonEvent(d, 1, 0, 0)
+    time.sleep(0.12)
+x11.XSync(d, 0)
+
+deadline = t0 + TIMEOUT
+while time.time() < deadline:
+    r = find_activity_window()
+    if r:
+        t1 = time.time()
+        print("K16,%s,%.3f,%.3f,%.3f,%s,%s"
+              % (NAME, t0, t1, t1 - t0, r[2], r[1]))
+        sys.exit(0)
+    time.sleep(0.5)
+print("K16,%s,,,,TIMEOUT" % NAME)
+sys.exit(2)
