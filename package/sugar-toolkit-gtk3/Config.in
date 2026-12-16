@@ -28,3 +28,26 @@ config BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
 	  two guard each other against being enabled together.
 
 	  https://github.com/sugarlabs/sugar-toolkit-gtk3
+
+config BR2_PACKAGE_SUGAR_TOOLKIT_GTK3_CYTHON
+	bool "cythonize the sugar3 leaf modules into i586 .so extensions"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+	help
+	  A-49 / N6 (D5 import-cost workpackage, 2026-12-16): at package
+	  install time, cythonize every non-test sugar3 leaf .py -- the
+	  58-module set D5 measured (reports/d5-cython-sugar3-2026-12-16.md)
+	  -- with the pinned host Cython, cross-compile the generated C with
+	  the target toolchain, and ship the resulting .so next to the .pyc
+	  it shadows. importlib's FileFinder checks extension suffixes before
+	  bytecode, so the .so wins without any .pyc surgery. Sources come
+	  from the patched build tree, so every build re-runs the transpile
+	  census on exactly what ships; any module failing transpile or
+	  cross-compile fails the build (strict by design -- D5 measured
+	  58/58, and patches 0001-0007 touch no module boundary).
+
+	  Host Cython: A-49 asked for BR2_PACKAGE_HOST_PYTHON_CYTHON, but
+	  this buildroot carries no host-python package at all, so that
+	  option does not exist here; the compiler comes from a smarty-local
+	  venv pinned to the version D5 measured (Cython 3.3.2), overridable
+	  with SUGAR_TOOLKIT_GTK3_HOST_CYTHONIZE. See the N6 notes in
+	  reports/d5-cython-sugar3-2026-12-16.md.

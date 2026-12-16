@@ -84,7 +84,7 @@ Cython** (see §7).
 | `TelepathyGLib` typelib not on the Pi | 7 | `presence.{activity,buddy,presenceservice,sugartubeconn,connectionmanager}`, `activity.activity`, `graphics.objectchooser` — `activity.py:175–182` requires+imports it unguarded |
 | `WebKit2` typelib not on the Pi | 1 | `activity.webactivity` |
 | build-time-generated `config` module absent from the tarball | 1 | `activity.activityinstance` (`cannot import name config`; same class of thing as D1's `jarabe.config` note) |
-| py2-era import bug in 0.122 itself | 1 | `network.py:30` `from http.server import SimpleHTTPServer` — broken on ANY Python 3 (`SimpleHTTPServer` is py2; py3 renamed it). Upstream 0.122 bug, Cython-independent; FYI for the architect per rule 12, no action taken |
+| py2-era import bug in 0.122 itself | 1 | `network.py:30` `from http.server import SimpleHTTPServer` — broken on ANY Python 3 (`SimpleHTTPServer` is py2; py3 renamed it). **Already fixed in OUR tree**: package patch `0006-network-import-SimpleHTTPRequestHandler-from-http-server.patch` (A-37, 2026-12-13) — the desk test used the bare tarball, so it surfaced here; with 0006 applied the image build is unaffected. Upstream-worthy; noted for the record |
 | pip dep missing on the Pi | 1 | `logger` needed `decorator`; installed into the venv → **re-probed OK via SO** (counted in the 38) |
 
 So the honest import-verified set is **38/58**; the other 20 are blocked by Pi-side namespaces
