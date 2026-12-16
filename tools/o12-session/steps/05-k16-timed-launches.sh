@@ -49,7 +49,7 @@ stop_open() {
   st=$(as_olpc "python3 $T/find_node.py Stop" 2>/dev/null | grep '^HIT' | head -1)
   if [ -n "$st" ]; then
     set -- $st
-    as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 150" >/dev/null 2>&1
+    as_olpc "python3 $T/click_xy.py $(( $3 + $5 / 2 )) $(( $4 + $6 / 2 )) 1 150" >/dev/null 2>&1
   fi
   i=0
   while [ $i -lt 8 ]; do
@@ -68,14 +68,24 @@ for NAME in Calculate Chat Maze Memorize Paint TurtleBlocks Terminal Read Write;
   echo "$line" >> "$EV/k16-launch-one.log"
   fbcap "k16-after-$NAME"
   case "$line" in
-    K16,$NAME,*,*,*,*)
-      elapsed=$(echo "$line" | awk -F, '{print $5}')
-      ok "launch-$NAME" "opened on the first attempt in ${elapsed}s ($line)"
-      echo "$NAME,$(echo "$line" | awk -F, '{print $3}'),$(echo "$line" | awk -F, '{print $4}'),$(echo "$line" | awk -F, '{print $5}'),$(echo "$line" | awk -F, '{print $6}'),$(echo "$line" | awk -F, '{print $7}')" >> "$CSV"
-      ;;
+    # failure shapes FIRST: K16,NAME,,,,CODE is 6 fields; success is 7
+    # (the old 5-comma success pattern swallowed ,,,,NOTFOUND as a PASS)
     K16,$NAME,,,,TIMEOUT)
       bad "launch-$NAME" "no activity window within 150 s of the click (TIMEOUT — a real 'needs a second attempt' data point)"
       echo "$NAME,,,,,TIMEOUT" >> "$CSV"
+      ;;
+    K16,$NAME,,,,NOTFOUND)
+      bad "launch-$NAME" "no View icon named ~'$NAME' to double-click (NOTFOUND — data for the architect, not a crash)"
+      echo "$NAME,,,,,NOTFOUND" >> "$CSV"
+      ;;
+    K16,$NAME,,,,NODISPLAY)
+      bad "launch-$NAME" "no DISPLAY for the driver (NODISPLAY)"
+      echo "$NAME,,,,,NODISPLAY" >> "$CSV"
+      ;;
+    K16,$NAME,*,*,*,*,*)
+      elapsed=$(echo "$line" | awk -F, '{print $5}')
+      ok "launch-$NAME" "opened on the first attempt in ${elapsed}s ($line)"
+      echo "$NAME,$(echo "$line" | awk -F, '{print $3}'),$(echo "$line" | awk -F, '{print $4}'),$(echo "$line" | awk -F, '{print $5}'),$(echo "$line" | awk -F, '{print $6}'),$(echo "$line" | awk -F, '{print $7}')" >> "$CSV"
       ;;
     *)
       bad "launch-$NAME" "unexpected driver output: $line"

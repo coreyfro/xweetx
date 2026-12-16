@@ -53,7 +53,7 @@ echo "$nh" > "$EV/k14b-find-neighborhood.txt"
 nhit=$(echo "$nh" | grep '^HIT' | head -1)
 if [ -n "$nhit" ]; then
   set -- $nhit
-  as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 150" > "$EV/k14b-nh-click.txt" 2>&1
+  as_olpc "python3 $T/click_xy.py $(( $3 + $5 / 2 )) $(( $4 + $6 / 2 )) 1 150" > "$EV/k14b-nh-click.txt" 2>&1
   sleep 3
 else
   bad neighborhood "no 'Neighborhood' node found (census in k14b-find-neighborhood.txt)"
@@ -69,14 +69,14 @@ if [ -z "$shhit" ]; then
   echo "RESULT 02-k14b pass=$pass fail=$fail"; exit 1
 fi
 set -- $shhit
-as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 120 --dclick" > "$EV/k14b-ssid-click.txt" 2>&1
+as_olpc "python3 $T/click_xy.py $(( $3 + $5 / 2 )) $(( $4 + $6 / 2 )) 1 120 --dclick" > "$EV/k14b-ssid-click.txt" 2>&1
 sleep 2
 ch=$(as_olpc "python3 $T/find_node.py Connect" 2>/dev/null)
 echo "$ch" > "$EV/k14b-find-connect.txt"
 chit=$(echo "$ch" | grep '^HIT' | head -1)
 if [ -n "$chit" ]; then
   set -- $chit
-  as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 150" > "$EV/k14b-connect-click.txt" 2>&1
+  as_olpc "python3 $T/click_xy.py $(( $3 + $5 / 2 )) $(( $4 + $6 / 2 )) 1 150" > "$EV/k14b-connect-click.txt" 2>&1
 fi
 info connect-click "${chit:-none-found (SSID click may have started the connect itself)}"
 
@@ -150,7 +150,7 @@ done
 w1=$(as_olpc "python3 $T/win_count.py" 2>/dev/null | grep '^COUNT' | awk '{print $2}')
 nh=$(as_olpc "python3 $T/find_node.py Neighborhood" 2>/dev/null)
 nhit=$(echo "$nh" | grep '^HIT' | head -1)
-[ -n "$nhit" ] && { set -- $nhit; as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 150" >/dev/null 2>&1; sleep 3; }
+[ -n "$nhit" ] && { set -- $nhit; as_olpc "python3 $T/click_xy.py $(( $3 + $5 / 2 )) $(( $4 + $6 / 2 )) 1 150" >/dev/null 2>&1; sleep 3; }
 sh=$(as_olpc "python3 $T/find_node.py $SSID" 2>/dev/null)
 shhit=$(echo "$sh" | grep '^HIT' | head -1)
 if [ -z "$shhit" ]; then
@@ -158,11 +158,11 @@ if [ -z "$shhit" ]; then
   echo "RESULT 02-k14b pass=$pass fail=$fail"; exit 1
 fi
 set -- $shhit
-as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 120 --dclick" >/dev/null 2>&1
+as_olpc "python3 $T/click_xy.py $(( $3 + $5 / 2 )) $(( $4 + $6 / 2 )) 1 120 --dclick" >/dev/null 2>&1
 sleep 2
 ch=$(as_olpc "python3 $T/find_node.py Connect" 2>/dev/null)
 chit=$(echo "$ch" | grep '^HIT' | head -1)
-[ -n "$chit" ] && { set -- $chit; as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 150" >/dev/null 2>&1; }
+[ -n "$chit" ] && { set -- $chit; as_olpc "python3 $T/click_xy.py $(( $3 + $5 / 2 )) $(( $4 + $6 / 2 )) 1 150" >/dev/null 2>&1; }
 i=0; d2=""
 while [ $i -lt 12 ]; do
   sleep 3
