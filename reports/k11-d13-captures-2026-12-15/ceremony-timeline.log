@@ -1,0 +1,82 @@
+K11 Key Dialog ceremony timeline — 2026-12-15 (PST = UTC-8)
+Sources: driver stdout (xo-xtest.py / k11-join2.py), nmwatch.log transitions,
+         sa.log member census, fb frame names, vision_analyze confirmations.
+Epoch values as printed by card-side drivers (UTC).
+
+[pre-ceremony]
+21:30     run start; git pull (f98c4c5); A-78 acked bullet-by-bullet
+21:32     card probe: bootid 8ec54dd0-d593-4ca6-95ab-fc332c600170 unchanged; jarabe up;
+          lock renewed by cron-2130 (ttl 120)
+21:39:37Z nmwatch start: wlp0s15f5u1 state=100 (ad-hoc); lo/enp0s15f5u2 100; sit0 10
+21:52:44  (1797400364.313) moved to (1120, 30); clicked button 1 — opened the Journal
+          display-mode menu (wrong target); Escape; source dig (zoomtoolbar.py ->
+          neighborhood view); F1 -> Neighborhood view + filter pill
+21:56:05  (1797400565.891) filter entry: clicked (176,29); CTRL-a; typed 'xweetx';
+          pressed minus ('-' has no keysym: XStringToKeysym("-")=0, minus=45); typed 'test'
+          red-pixel scan: 0 red — disc never brightened (stale filter / AP-visibility lag)
+~21:57    nmcli dev wifi rescan + list: xweetx-test 100% ch6 WPA2 visible (Pi AP alive);
+          Sugar mesh stale -> re-typed filter -> disc appeared (fb-A/fb-B frames)
+21:59:07  (1797400747.016) hold-clicked at (762, 150) hold=150ms — did NOT start a
+          connect (pre-trigger attempts continue until 22:11)
+
+[attempt 1 — D13 proof: FAIL (zombie)]
+22:11:54.327Z  nmwatch: wlp0s15f5u1 100 -> 110 -> 60 "connecting (need authentication)"
+          dialog "Wireless Key Required" up; field EMPTY; nothing touched afterwards
+22:12:20  (~+25s) fb-att1-dialog.png — vision: dialog present, empty key field
+22:13:55.712Z  nmwatch: 60 -> 30 (NM GetSecrets 120000ms timeout fired; ActiveConnection removed)
+22:14:15  (~+140s) fb-att1-after.png — vision: dialog STILL up (zombie)
+22:18-22:20  ROOT CAUSE in NM 1.52.1 source (smarty /tmp/nmsrc):
+          nm-secret-agent.c:390/432 — GetSecrets issued with timeout 120000 ms
+          nm-agent-manager.c ~:913-940 — on timeout: req->current_call_id = NULL; then
+          /* Tell the failed agent we're no longer interested. */
+          nm_secret_agent_cancel_call(req->current, req->current_call_id /* NULL */)
+          nm-secret-agent.c ~:477-527 — cancel_call: "@call_id ... May be %NULL for
+          convenience, in which case it does nothing" -> if (!call_id) return;
+          => CancelGetSecrets NEVER SENT => D13 handler (keydialog connect_cancel)
+          unreachable. Patch correct per spec; trigger is dead code in NM.
+          maybe_remove_agent_on_error: only CLOSED/DISCONNECTED/NO_OWNER remove the
+          agent — timeout does NOT blacklist jarabe -> later attempts still reach it.
+22:21:03  fb-pre2.png — dialog STILL up (+7 min after timeout); VERDICT: D13 hardware
+          proof FAIL. sa.log: GetSecrets received; CancelGetSecrets never seen.
+          Dialog closed manually via XTEST Escape (xfocus.py segfaults on card python3.14)
+
+[card SSH transients]
+22:23:43  sa.log: NameLost/NameAcquired :1.32 (agent name churn); SSH resets on ~10 KB
+          commands (5.3 KB ok — size-correlated); gzip+b64 3676 B push of k11-join2.py
+          -> PUSHED_OK
+
+[attempt 2 — typing-mechanics failure]
+22:27:17  psk received: 16 chars (piped Pi keyfile -> sudo awk -> ssh -> stdin; count-only)
+22:27:24  (1797402444.750) disc: (801, 761); connect clicked at (888,845)
+22:27:24  nmwatch: 30 -> 60 "connecting (need authentication)"
+          dialog blob: (456, 144, 756, 360) cells: 364
+          checkbox (488, 269) field (609, 239) ok (702, 344)
+22:27:33  (1797402453.938) typed 16 chars; ok clicked (+9.2s)
+~22:28-29 STUCK: "connecting (need authentication)" 70+ s; NO station at AP; no IP
+          sa.log: SaveSecrets + GetSecrets method calls, NO method return
+          profile xweetx-test.nmconnection: psk= count 0 => typed chars never reached field
+          fb-diag1 field-region dark-pixel analysis run for diagnosis
+~22:29:25 attempt 2's own 120 s window expired -> second zombie
+
+[attempt 3 — PASS]
+~22:33-38 fresh dialog (fb-a3-dialog-empty.png: empty field); psk typed via the same
+          stdin pipe — landed this time; OK clicked well inside the window
+          join: 30 -> 60 -> 50 -> 70 -> 100 ACTIVATED; DHCP 10.42.0.209;
+          station 00:17:c4:0d:43:29 at robot-ap
+          fb-a3-15s.png; fb-a3-final.png (vision 22:38): clean Neighborhood view,
+          NO dialog, filter pill reads xweetx-test
+
+[teardown — A-26, all verified]
+~22:39    card: profile xweetx-test deleted; psk/xweetx counts under /etc + /var/lib
+          NetworkManager = 0; system-connections 0 files; sa.log + nmwatch.log + all
+          fb frames shredded; watchers killed by explicit PID (busybox: no pkill);
+          "Sugar Ad-hoc Network 1" restored + connected (AC/7)
+          Pi: robot-ap deactivated; autoconnect=no; wlan0 disconnected + type managed;
+          stand-down marker in place
+22:40     evidence copied to reports/k11-d13-captures-2026-12-15/ (6 PNGs)
+22:45+    remaining K11 rows verified: nmcli + nmtui present; hgpk_mode=GlideSensor;
+          libinput Tapping Enabled=1, Drag Enabled=1; bootid unchanged
+22:55-00  N14 post-build: postcheck terminal.py read_file x2 / zero readfp in code
+          (sole broad-grep hit = .applied_patches_list filename); check-no-keys ALL PASS
+          in-build (build log :249557); probes OK (ELF/import/chat-stack/ssl/kernel);
+          image sha c9d9e021...; sha256sum -c OK; preserved sdimage-v02chat-c9d9e021/
