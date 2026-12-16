@@ -1,0 +1,846 @@
+{
+ "sugar3.activity.activity": {
+  "compiled": {
+   "module": "sugar3.activity.activity",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  },
+  "control": {
+   "module": "sugar3.activity.activity",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  }
+ },
+ "sugar3.activity.activityfactory": {
+  "compiled": {
+   "module": "sugar3.activity.activityfactory",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "ActivityCreationHandler"
+  },
+  "control": {
+   "module": "sugar3.activity.activityfactory",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.activity.activityhandle": {
+  "compiled": {
+   "module": "sugar3.activity.activityhandle",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.activity.activityhandle",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.activity.activityinstance": {
+  "compiled": {
+   "module": "sugar3.activity.activityinstance",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name config"
+  },
+  "control": {
+   "module": "sugar3.activity.activityinstance",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name 'config' from 'sugar3' (/home/skorpin/Build/Personal/d5-cython/src/sugar-toolkit-gtk3-0.122/src/sugar3/__init__.py)"
+  }
+ },
+ "sugar3.activity.activityservice": {
+  "compiled": {
+   "module": "sugar3.activity.activityservice",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.activity.activityservice",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.activity.bundlebuilder": {
+  "compiled": {
+   "module": "sugar3.activity.bundlebuilder",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.activity.bundlebuilder",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.activity.i18n": {
+  "compiled": {
+   "module": "sugar3.activity.i18n",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.activity.i18n",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.activity.webactivity": {
+  "compiled": {
+   "module": "sugar3.activity.webactivity",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace WebKit2 not available"
+  },
+  "control": {
+   "module": "sugar3.activity.webactivity",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace WebKit2 not available"
+  }
+ },
+ "sugar3.activity.widgets": {
+  "compiled": {
+   "module": "sugar3.activity.widgets",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "sugar3.activity.widgets",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "sugar3.bundle.activitybundle": {
+  "compiled": {
+   "module": "sugar3.bundle.activitybundle",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.bundle.activitybundle",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.bundle.bundle": {
+  "compiled": {
+   "module": "sugar3.bundle.bundle",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.bundle.bundle",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.bundle.bundleversion": {
+  "compiled": {
+   "module": "sugar3.bundle.bundleversion",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.bundle.bundleversion",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.bundle.contentbundle": {
+  "compiled": {
+   "module": "sugar3.bundle.contentbundle",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.bundle.contentbundle",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.bundle.helpers": {
+  "compiled": {
+   "module": "sugar3.bundle.helpers",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.bundle.helpers",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.datastore.datastore": {
+  "compiled": {
+   "module": "sugar3.datastore.datastore",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "DSMetadata"
+  },
+  "control": {
+   "module": "sugar3.datastore.datastore",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.dispatch.dispatcher": {
+  "compiled": {
+   "module": "sugar3.dispatch.dispatcher",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.dispatch.dispatcher",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.dispatch.saferef": {
+  "compiled": {
+   "module": "sugar3.dispatch.saferef",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.dispatch.saferef",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.env": {
+  "compiled": {
+   "module": "sugar3.env",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.env",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.alert": {
+  "compiled": {
+   "module": "sugar3.graphics.alert",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 8,
+   "names": "Alert,ConfirmationAlert,ErrorAlert,Icon,NotifyAlert,TimeoutAlert,_TimeoutAlert,_TimeoutIcon"
+  },
+  "control": {
+   "module": "sugar3.graphics.alert",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.animator": {
+  "compiled": {
+   "module": "sugar3.graphics.animator",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "Animator"
+  },
+  "control": {
+   "module": "sugar3.graphics.animator",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.colorbutton": {
+  "compiled": {
+   "module": "sugar3.graphics.colorbutton",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "sugar3.graphics.colorbutton",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "sugar3.graphics.combobox": {
+  "compiled": {
+   "module": "sugar3.graphics.combobox",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "ComboBox"
+  },
+  "control": {
+   "module": "sugar3.graphics.combobox",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.icon": {
+  "compiled": {
+   "module": "sugar3.graphics.icon",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 4,
+   "names": "CanvasIcon,CellRendererIcon,EventIcon,Icon"
+  },
+  "control": {
+   "module": "sugar3.graphics.icon",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.iconentry": {
+  "compiled": {
+   "module": "sugar3.graphics.iconentry",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "IconEntry"
+  },
+  "control": {
+   "module": "sugar3.graphics.iconentry",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.menuitem": {
+  "compiled": {
+   "module": "sugar3.graphics.menuitem",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 2,
+   "names": "Icon,MenuItem"
+  },
+  "control": {
+   "module": "sugar3.graphics.menuitem",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.notebook": {
+  "compiled": {
+   "module": "sugar3.graphics.notebook",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "Notebook"
+  },
+  "control": {
+   "module": "sugar3.graphics.notebook",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.objectchooser": {
+  "compiled": {
+   "module": "sugar3.graphics.objectchooser",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  },
+  "control": {
+   "module": "sugar3.graphics.objectchooser",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  }
+ },
+ "sugar3.graphics.palette": {
+  "compiled": {
+   "module": "sugar3.graphics.palette",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "sugar3.graphics.palette",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "sugar3.graphics.palettegroup": {
+  "compiled": {
+   "module": "sugar3.graphics.palettegroup",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "Group"
+  },
+  "control": {
+   "module": "sugar3.graphics.palettegroup",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.palettemenu": {
+  "compiled": {
+   "module": "sugar3.graphics.palettemenu",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 4,
+   "names": "Icon,PaletteMenuBox,PaletteMenuItem,PaletteMenuItemSeparator"
+  },
+  "control": {
+   "module": "sugar3.graphics.palettemenu",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.palettewindow": {
+  "compiled": {
+   "module": "sugar3.graphics.palettewindow",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "sugar3.graphics.palettewindow",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "sugar3.graphics.panel": {
+  "compiled": {
+   "module": "sugar3.graphics.panel",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "Panel"
+  },
+  "control": {
+   "module": "sugar3.graphics.panel",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.progressicon": {
+  "compiled": {
+   "module": "sugar3.graphics.progressicon",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "ProgressIcon"
+  },
+  "control": {
+   "module": "sugar3.graphics.progressicon",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.radiopalette": {
+  "compiled": {
+   "module": "sugar3.graphics.radiopalette",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "sugar3.graphics.radiopalette",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "sugar3.graphics.radiotoolbutton": {
+  "compiled": {
+   "module": "sugar3.graphics.radiotoolbutton",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "sugar3.graphics.radiotoolbutton",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "sugar3.graphics.scrollingdetector": {
+  "compiled": {
+   "module": "sugar3.graphics.scrollingdetector",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "ScrollingDetector"
+  },
+  "control": {
+   "module": "sugar3.graphics.scrollingdetector",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.style": {
+  "compiled": {
+   "module": "sugar3.graphics.style",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.graphics.style",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.toggletoolbutton": {
+  "compiled": {
+   "module": "sugar3.graphics.toggletoolbutton",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "sugar3.graphics.toggletoolbutton",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "sugar3.graphics.toolbarbox": {
+  "compiled": {
+   "module": "sugar3.graphics.toolbarbox",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "sugar3.graphics.toolbarbox",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "sugar3.graphics.toolbox": {
+  "compiled": {
+   "module": "sugar3.graphics.toolbox",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "Toolbox"
+  },
+  "control": {
+   "module": "sugar3.graphics.toolbox",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.toolbutton": {
+  "compiled": {
+   "module": "sugar3.graphics.toolbutton",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "sugar3.graphics.toolbutton",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "sugar3.graphics.toolcombobox": {
+  "compiled": {
+   "module": "sugar3.graphics.toolcombobox",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 2,
+   "names": "ComboBox,ToolComboBox"
+  },
+  "control": {
+   "module": "sugar3.graphics.toolcombobox",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.tray": {
+  "compiled": {
+   "module": "sugar3.graphics.tray",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "sugar3.graphics.tray",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "sugar3.graphics.window": {
+  "compiled": {
+   "module": "sugar3.graphics.window",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 3,
+   "names": "Icon,UnfullscreenButton,Window"
+  },
+  "control": {
+   "module": "sugar3.graphics.window",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.graphics.xocolor": {
+  "compiled": {
+   "module": "sugar3.graphics.xocolor",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.graphics.xocolor",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.logger": {
+  "compiled": {
+   "module": "sugar3.logger",
+   "status": "FAIL",
+   "detail": "ModuleNotFoundError: No module named 'decorator'"
+  },
+  "control": {
+   "module": "sugar3.logger",
+   "status": "FAIL",
+   "detail": "ModuleNotFoundError: No module named 'decorator'"
+  }
+ },
+ "sugar3.mime": {
+  "compiled": {
+   "module": "sugar3.mime",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.mime",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.network": {
+  "compiled": {
+   "module": "sugar3.network",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SimpleHTTPServer"
+  },
+  "control": {
+   "module": "sugar3.network",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name 'SimpleHTTPServer' from 'http.server' (/usr/lib/python3.13/http/server.py)"
+  }
+ },
+ "sugar3.power": {
+  "compiled": {
+   "module": "sugar3.power",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.power",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.presence.activity": {
+  "compiled": {
+   "module": "sugar3.presence.activity",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  },
+  "control": {
+   "module": "sugar3.presence.activity",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  }
+ },
+ "sugar3.presence.buddy": {
+  "compiled": {
+   "module": "sugar3.presence.buddy",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  },
+  "control": {
+   "module": "sugar3.presence.buddy",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  }
+ },
+ "sugar3.presence.connectionmanager": {
+  "compiled": {
+   "module": "sugar3.presence.connectionmanager",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  },
+  "control": {
+   "module": "sugar3.presence.connectionmanager",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  }
+ },
+ "sugar3.presence.presenceservice": {
+  "compiled": {
+   "module": "sugar3.presence.presenceservice",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  },
+  "control": {
+   "module": "sugar3.presence.presenceservice",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  }
+ },
+ "sugar3.presence.sugartubeconn": {
+  "compiled": {
+   "module": "sugar3.presence.sugartubeconn",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  },
+  "control": {
+   "module": "sugar3.presence.sugartubeconn",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  }
+ },
+ "sugar3.presence.tubeconn": {
+  "compiled": {
+   "module": "sugar3.presence.tubeconn",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.presence.tubeconn",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.profile": {
+  "compiled": {
+   "module": "sugar3.profile",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.profile",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.speech": {
+  "compiled": {
+   "module": "sugar3.speech",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 2,
+   "names": "GstSpeechPlayer,SpeechManager"
+  },
+  "control": {
+   "module": "sugar3.speech",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "sugar3.util": {
+  "compiled": {
+   "module": "sugar3.util",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "sugar3.util",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ }
+}
