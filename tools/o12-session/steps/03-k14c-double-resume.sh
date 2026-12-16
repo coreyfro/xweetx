@@ -45,7 +45,7 @@ if [ -z "$rhit" ]; then
   jhit=$(echo "$jh" | grep '^HIT' | head -1)
   if [ -n "$jhit" ]; then
     set -- $jhit
-    rx=$(( $3 + $5 / 2 )); ry=$(( $4 + $6 / 2 ))
+    rx=$(( $2 + $4 / 2 )); ry=$(( $3 + $5 / 2 ))
     as_olpc "python3 $T/click_xy.py $rx $ry 1 150" >/dev/null 2>&1
     sleep 3
     rh=$(as_olpc "python3 $T/find_node.py '$NEEDLE'" 2>/dev/null)
@@ -59,7 +59,7 @@ if [ -z "$rhit" ]; then
   echo "RESULT 03-k14c pass=$pass fail=$fail"; exit 1
 fi
 set -- $rhit
-rx=$(( $3 + $5 / 2 )); ry=$(( $4 + $6 / 2 ))
+rx=$(( $2 + $4 / 2 )); ry=$(( $3 + $5 / 2 ))
 info row-hit "$rhit (double-clicking $rx,$ry twice, ~1 s apart)"
 
 # --- stage C: the double resume itself ---

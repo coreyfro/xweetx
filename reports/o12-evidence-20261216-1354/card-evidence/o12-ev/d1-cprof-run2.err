@@ -1,0 +1,1 @@
+/usr/lib/python3.14/site-packages/sugar3/graphics/toolbutton.py:46: PyGIWarning: Gtk was imported without specifying a version first. Use gi.require_version('Gtk', '3.0') before import to ensure that the right version gets loaded.

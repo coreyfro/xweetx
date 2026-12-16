@@ -1,0 +1,13 @@
+INFO activity-map 
+FAIL launch-Calculate unexpected driver output: 
+FAIL launch-Chat unexpected driver output: 
+FAIL launch-Maze unexpected driver output: 
+FAIL launch-Memorize unexpected driver output: 
+FAIL launch-Paint unexpected driver output: 
+FAIL launch-TurtleBlocks unexpected driver output: 
+FAIL launch-Terminal unexpected driver output: 
+FAIL launch-Read unexpected driver output: 
+FAIL launch-Write unexpected driver output: 
+INFO csv name,click_epoch,window_epoch,elapsed_s,bundle,aid;Calculate,,,,,;Chat,,,,,;Maze,,,,,;Memorize,,,,,;Paint,,,,,;TurtleBlocks,,,,,;Terminal,,,,,;Read,,,,,;Write,,,,,;
+RESULT 05-k16 pass=0 fail=9
+NOTE: the CSV's elapsed column IS the K16 answer (human-style click->window, per activity); compare against the harness-era 10-25 s figures in reports/d1-* and K10/K11.

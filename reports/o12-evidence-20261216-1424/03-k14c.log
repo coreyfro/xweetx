@@ -1,0 +1,3 @@
+INFO shell-log /home/olpc/.sugar/default/logs/shell.log baseline lines=28
+FAIL find-row no Journal row matching 'terminal' (k14c-find-row.txt); run step 01 first or set O12_RESUME_TITLE
+RESULT 03-k14c pass=0 fail=1

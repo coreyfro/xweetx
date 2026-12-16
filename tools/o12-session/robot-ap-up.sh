@@ -40,7 +40,7 @@ PSK=$(cat "$PSK_FILE")
 # 3. create + bring up (autoconnect off per A-14 history; ipv4 shared = 10.42.0.1/24)
 sudo nmcli con add type wifi ifname "$IF" con-name "$SSID" autoconnect no ssid "$SSID" >/dev/null || {
   echo "con add failed" >&2; sudo systemctl stop "$REVERT_UNIT.service" 2>/dev/null; exit 4; }
-sudo nmcli con modify "$SSID" ipv4.method shared wifi-sec.key-mgmt wpa-psk wifi-sec.psk "$PSK" >/dev/null || {
+sudo nmcli con modify "$SSID" 802-11-wireless.mode ap ipv4.method shared wifi-sec.key-mgmt wpa-psk wifi-sec.psk "$PSK" >/dev/null || {
   echo "con modify failed" >&2; exit 4; }
 sudo nmcli con up "$SSID" >/dev/null 2>&1 || {
   echo "con up failed" >&2; exit 4; }

@@ -1,0 +1,34 @@
+         130082 function calls (126712 primitive calls) in 8.448 seconds
+
+   Ordered by: internal time
+   List reduced from 999 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      410    0.433    0.001    0.889    0.002 /usr/lib/python3.14/site-packages/gi/docstring.py:109(_generate_callable_info_doc)
+       66    0.407    0.006    0.407    0.006 {built-in method marshal.loads}
+      203    0.340    0.002    0.374    0.002 /usr/lib/python3.14/site-packages/gi/types.py:275(mro)
+      196    0.336    0.002    1.165    0.006 /usr/lib/python3.14/site-packages/gi/types.py:48(_setup_methods)
+    10474    0.297    0.000    0.297    0.000 {method 'get_name' of 'gi.BaseInfo' objects}
+  293/291    0.284    0.001    2.443    0.008 {built-in method builtins.__build_class__}
+  335/298    0.238    0.001    2.932    0.010 /usr/lib/python3.14/site-packages/gi/module.py:117(__getattr__)
+     71/3    0.214    0.003    8.417    2.806 {built-in method builtins.exec}
+5846/5386    0.208    0.000    1.242    0.000 {built-in method builtins.getattr}
+   297/19    0.207    0.001    0.478    0.025 /usr/lib/python3.14/site-packages/gi/types.py:187(find_vfunc_conflict_in_bases)
+     6286    0.186    0.000    0.231    0.000 {built-in method builtins.setattr}
+    10897    0.160    0.000    0.160    0.000 {built-in method builtins.isinstance}
+    81/16    0.155    0.002    0.338    0.021 /usr/lib/python3.14/re/_parser.py:512(_parse)
+      415    0.141    0.000    0.141    0.000 {method 'get_g_type' of 'gi.RegisteredTypeInfo' objects}
+      437    0.135    0.000    0.135    0.000 {method 'get_vfuncs' of 'ObjectInfo' objects}
+     1105    0.114    0.000    0.191    0.000 /usr/lib/python3.14/site-packages/gi/docstring.py:91(_get_pytype_hint)
+       88    0.113    0.001    0.901    0.010 /usr/lib/python3.14/site-packages/gi/types.py:79(_setup_vfuncs)
+    11/10    0.113    0.010    0.180    0.018 {built-in method _imp.exec_dynamic}
+        1    0.102    0.102    0.753    0.753 /usr/lib/python3.14/site-packages/gi/overrides/Gdk.py:1(<module>)
+      180    0.089    0.000    0.300    0.002 <frozen importlib._bootstrap_external>:1357(find_spec)
+      165    0.087    0.001    0.149    0.001 /usr/lib/python3.14/site-packages/gi/types.py:68(_setup_fields)
+       11    0.086    0.008    0.086    0.008 {built-in method _imp.create_dynamic}
+     6673    0.083    0.000    0.083    0.000 {method 'append' of 'list' objects}
+      610    0.077    0.000    0.086    0.000 /usr/lib/python3.14/enum.py:811(__setattr__)
+      155    0.073    0.000    0.223    0.001 /usr/lib/python3.14/enum.py:239(__set_name__)
+
+
+

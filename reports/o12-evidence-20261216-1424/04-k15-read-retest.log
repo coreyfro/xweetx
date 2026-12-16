@@ -1,0 +1,24 @@
+INFO pdf wrote /tmp/o12-test.pdf (842 bytes)
+PASS mime-detect Gio answers application/pdf for the test PDF (N17 fix live)
+Traceback (most recent call last):
+  File "/root/o12-tools/journal_add.py", line 38, in <module>
+    datastore.write(o)
+    ~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/site-packages/sugar3/datastore/datastore.py", line 391, in write
+  File "/usr/lib/python3.14/site-packages/sugar3/datastore/datastore.py", line 342, in _create_ds_entry
+  File "/usr/lib/python3.14/site-packages/dbus/proxies.py", line 72, in __call__
+  File "/usr/lib/python3.14/site-packages/dbus/proxies.py", line 141, in __call__
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 696, in call_blocking
+dbus.exceptions.DBusException: org.freedesktop.DBus.Python.PermissionError: Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/service.py", line 712, in _message_cb
+  File "/usr/lib/python3.14/site-packages/carquinyol/datastore.py", line 308, in create
+  File "/usr/lib/python3.14/site-packages/carquinyol/filestore.py", line 71, in store
+  File "/usr/lib/python3.14/site-packages/carquinyol/filestore.py", line 93, in _async_copy
+  File "/usr/lib/python3.14/site-packages/carquinyol/filestore.py", line 225, in start
+PermissionError: [Errno 13] Permission denied: dbus.String('/tmp/o12-test.pdf')
+
+WARNING:root:DSObject was deleted without cleaning up first. Call DSObject.destroy() before disposing it.
+FAIL journal-entry no object_id in journal_add output
+FAIL dedup  matching entries (want 1; k15rt-confirm.txt)
+FAIL launched no Read window within 150 s (rc=2: TIMEOUT)
+RESULT 04-k15rt pass=1 fail=3

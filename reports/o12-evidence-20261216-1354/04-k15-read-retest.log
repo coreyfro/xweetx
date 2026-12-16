@@ -1,0 +1,7 @@
+INFO pdf wrote /tmp/o12-test.pdf (842 bytes)
+PASS mime-detect Gio answers application/pdf for the test PDF (N17 fix live)
+python3: can't open file '/root/o12-tools/journal_add.py': [Errno 13] Permission denied
+FAIL journal-entry no object_id in journal_add output
+FAIL dedup  matching entries (want 1; k15rt-confirm.txt)
+FAIL find-row Journal row not found (k15rt-find-row.txt)
+RESULT 04-k15rt pass=1 fail=3

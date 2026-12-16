@@ -1,0 +1,2 @@
+SESSION pid=250 prio=1 cmd=python3 -m jarabe.main
+WROTE /root/o12-ev/session.env (DISPLAY=:0, bus set)

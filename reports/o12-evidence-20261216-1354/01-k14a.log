@@ -1,0 +1,4 @@
+PASS session-env SESSION pid=250 prio=1 cmd=python3 -m jarabe.main
+INFO ds-baseline total objects before: ?
+FAIL find-icon no Atspi node named ~'Terminal' in the View (evidence: k14a-find-icon.txt)
+RESULT 01-k14a pass=1 fail=1
