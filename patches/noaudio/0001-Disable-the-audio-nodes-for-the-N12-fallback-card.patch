@@ -20,8 +20,10 @@
 #       BUILT DTB (decompile; the three nodes show disabled), never from the source.
 # Scope note: audio-codec@1a (rt5631 on twsi1) stays enabled — A-72 names exactly three
 #       nodes. With sound-card disabled the codec has no DAI link and cannot form a
-#       PCM stream; its i2c probe does not touch the audio PLL.diff --git a/board/xo4/mmp3-olpc-xo-4.dts b/board/xo4/mmp3-olpc-xo-4.dts
-index 98a8f4a..b72caa8 100644
+#       PCM stream; its i2c probe does not touch the audio PLL.
+
+diff --git a/board/xo4/mmp3-olpc-xo-4.dts b/board/xo4/mmp3-olpc-xo-4.dts
+index 98a8f4a..7af4742 100644
 --- a/board/xo4/mmp3-olpc-xo-4.dts
 +++ b/board/xo4/mmp3-olpc-xo-4.dts
 @@ -313,6 +313,7 @@
@@ -32,14 +34,14 @@ index 98a8f4a..b72caa8 100644
  		};
  
  		audio_clk: clocks@c0ffdc30 {
-@@ -348,6 +349,7 @@
- 					dai-format = "i2s";
- 				};
- 			};
+@@ -339,6 +340,7 @@
+ 			#sound-dai-cells = <0>;
+ 			dmas = <&adma0 0>, <&adma0 1>;	/* [OFW] ADMA ch0 out, ch1 in */
+ 			dma-names = "tx", "rx";
 +			status = "disabled";	/* N12-NOAUDIO */
- 		};
- 	};
  
+ 			sspa0_dai: port {
+ 				sspa0_0: endpoint {
 @@ -359,6 +361,7 @@
  			  "Headphones", "HPOR",
  			  "MIC2", "Mic Jack";
