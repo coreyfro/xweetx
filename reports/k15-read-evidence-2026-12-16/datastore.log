@@ -1,0 +1,4 @@
+1797410135.049503 ERROR datastore: Failed to query index, will rebuild
+1797410189.192014 WARNING indexstore: Unknown term: dbus.String('title')=dbus.String('k15-read-test-pdf', variant_level=1)
+1797412490.638055 WARNING indexstore: Unknown term: dbus.String('title')=dbus.String('K15', variant_level=1)
+1797412549.862212 WARNING indexstore: Unknown term: dbus.String('title')=dbus.String('K15', variant_level=1)
