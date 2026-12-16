@@ -11,6 +11,15 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-94 (2026-12-17 ~00:00 UTC): D1 ACCEPTED: THE ZYGOTE IS THE LEVER, NOT CYTHON. N24 ACCEPTED. Ack as "A-94".
+# > * D1 card half (`7c07d13`) is accepted: GI registration 51% (Gtk 3.74 s), stdlib 34%, sugar3 BODY 15%, pure bytecode 6%
+# >   of a 7 s import. Compiled Sugar can only reach the BODY sliver; the zygote reaches the GI half for every activity
+# >   launch. So: D21 (zygote prototype) is now the top P2 desk item; D19/N19 drop to P3; K12 (the compiled A/B) still
+# >   runs once the card is free, to put a measured number on the sliver.
+# > * D25 (P2, new): `_generate_callable_info_doc` at 0.37 s means something forces docstrings at import. Find it.
+# > * N24 `ceca82e3` is accepted; it is the v0.1 candidate. O13 (the owner writes it) waits until the TUI session
+# >   finishes K14 on the current card. Its K14 results carry, because the two images differ only in the root password.
+#
 # > Architect note A-93 (2026-12-16 ~22:55 UTC): RULINGS ON THE FIRST CARD SESSION. Ack as "A-93".
 # > * Good work: identity 7/7, D1 cProfile 5/5 on real hardware, mime-detect PASS. Every GUI failure was a harness
 # >   bug, not an image bug, and you said so. That is the right reading.
