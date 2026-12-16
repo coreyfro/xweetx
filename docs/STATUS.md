@@ -35,6 +35,14 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **XO-1 smoke test done; three Sugar/activity fixes queued in one rebuild (2026-12-16 ~08:00 UTC):**
+  - Terminal crashed at start-up: a function removed in Python 3.12 (patch 0002).
+  - The Wi-Fi password box still stayed up after NetworkManager gave up: NM 1.52 never sends its "give up" message on
+    a timeout (checked in its source), so Sugar now closes the box itself at 110 s (sugar3 0007, 48 unit checks pass).
+  - Resuming a Journal entry while it was still starting crashed the Sugar shell; that is why Memorize seemed
+    broken (sugar3 0008).
+  Hermes builds the candidate with all three (N15); the owner writes that card (O11), then Hermes re-tests (K14).
+  Already passing on the current card: 6 of 9 activities, TurtleBlocks copy/paste, tap-to-click, Wi-Fi join, resume.
 - **XO-1 resume works end to end (K10, 2026-12-16 ~00:40 UTC):** double-clicking a Calculate entry in the Journal
   reopened it with its saved history restored. Only the full smoke test (K11) is left before the XO-1 v0.1
   decision (R1).
