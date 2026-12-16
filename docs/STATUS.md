@@ -35,6 +35,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Next XO-1 card: `c1ddc867…` (N17, 2026-12-16 ~11:10 UTC):** the `6241db12` fixes plus the file-type database, so
+  Read can open PDFs (it couldn't: K15). Write it from smarty `output/sdimage-v02chat-c1ddc867/` and **copy
+  `sshkeys.pub` onto it** (the last card had none, so Hermes couldn't reach it). `6241db12` is never tested.
 - **K15 Read half done; found a v0.1 image defect (2026-12-16 ~01:50 PST, cron-0100):** opened a real PDF (built locally,
   added to the Journal with the A-79 `sugar3.datastore` recipe) in Read from the Journal — **Read fails to render any
   document.** Root cause: the image is **missing shared-mime-info** (`/usr/share/mime` is empty — no magic/mime.cache),
