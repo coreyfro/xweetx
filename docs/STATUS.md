@@ -35,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Import cost measured on the XO-1 (D1, 2026-12-16):** a 7 s sugar3 import is 51% GTK introspection setup, 34%
+  stdlib, 15% Sugar's own code, 6% bytecode loading. Compiled Sugar can win ~1 s at most; the zygote (fork activities
+  from a preloaded Python) reaches the big half, so it now leads the performance work (D21, then K8 on the card).
+- **v0.1 candidate is now `ceca82e3` (N24):** `c1ddc867` + root password "olpc"; all probes and no-keys PASS.
 - **O12 done (2026-12-16 ~19:15 UTC):** the `c1ddc867` card with the agent key is in the XO-1. Hermes runs the
   scripted card session (K14, Read re-test, K16, D1 cProfile) next; R1 follows.
 - **v0.1 is XO-1 only (owner, 2026-12-16).** O4 and R2 are done; the XO-4 moves to v0.2 and its rows drop to P2.
