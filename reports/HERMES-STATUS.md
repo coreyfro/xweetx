@@ -2,6 +2,26 @@
 
 ## Resume here
 
+**Run — 2026-12-16 ~00:00 PST (cron-0000): pulled aa179e9 — A-79 acked bullet-by-below (K11+K15 accepted; sugar3 0007+0008 committed; N15 is the rebuild). N15 (P0 BUILD) LAUNCHED 00:08 PST on smarty: sugar3-dirclean + DEDICATED=1 v02chat, NOT FRESH per A-79; inline postchecks per the N15 row; preserve `sdimage-v02chat-<sha8>/` only if all pass → then O11 owner line.**
+
+- Sync: pull `19b61e9→aa179e9` (c5e196c = A-79 patches+docs; aa179e9 = STATUS smoke results). docs/HERMES-NEXT.md changed → **A-79 acked bullet-by-below**. HERMES-START.md unchanged since Dec 14. `~/.hermes-live` stale (Dec 12) → sole worker (A-18). I-44 standing (routing via `tools/next-task.py`; top ready = N15 BUILD).
+- **A-79 acked, bullet by bullet**: (1) K11 root cause confirmed — NM 1.52.1 `cancel_call(NULL)` no-op → CancelGetSecrets never sent on timeout; 0006 stays for a future NM — matches cron-2130's hardware evidence (sa.log never saw a CancelGetSecrets). (2) K15 diagnosis right; 0008 (window=None → log + return) committed; likely also K11's "first click no-op", K16 will tell; Memorize resume re-test moves to K14c — acknowledged. (3) N15 (P0 BUILD, now): N14 + 0007 + 0008, `sugar3-dirclean`, not FRESH; owner writes N15 not N14; `c9d9e021` preserved but never written; O11 renamed to N15; K14 grows to cover 0007+0008 — acknowledged; launched this run (below). (4) Read (K15 second half): no copy-to-journal ships; create the entry with `sugar3.datastore` in the Sugar session's environment (metadata title + `mime_type=application/pdf`, `file_path=/tmp/test.pdf`, `datastore.write(o)`), any small self-built PDF, never from the internet, then open from the Journal — acknowledged; K15-Read unblocked, recipe recorded for the next card run.
+- **N15 launched 00:08 PST** — smarty tmux `n15-v02chat`, log `~/Build/Apps/build-logs/v02chat-n15-sugar3-20261216.log`. Mirror: rsync Pi `aa179e9` → smarty `Build/Apps/xweetx` (tree was clean at cb9b64f); v0.122 tarball already in dl/ (smarty stays offline). Launcher `~/launch-n15-v02chat.sh` (cat'd + `bash -n` first, A-55): guards = 0007/0008/Terminal-0002 present + marker strings + incremental output dir exists + tmux double-launch guard. Recipe: `sugar3-dirclean` (rc=0) → `DEDICATED=1 tools/build.sh v02chat` — NOT FRESH per A-79; configs/+fragments unchanged since N14's `.config.built` (cb9b64f touched docs/patches/tests only) so the drift guard must not trip; if it does → stop + report, no silent FRESH. smarty idle at launch: no model server, 59 G avail (≥ the 30 G DEDICATED gate), no tmux server. Inline postchecks (n8r pattern, no watcher): 0007+0008 apply lines in log; `SECRETS_TIMEOUT`+`expire` in target `jarabe/model/network.pyc`; `is still starting` in `jarabe/journal/misc.pyc`; Terminal `read_file` + zero `readfp` in activity `.py`; N10 `check-no-keys: ALL PASS`; `tools/test-cancel-getsecrets.py` 48/48 vs `build/sugar3-0.122`; `sha256sum -c` in-dir; preserve `sdimage-v02chat-<sha8>/` + verify — preserve only if all pass.
+- N15 checklist (Done-when, from the TASKS row):
+  - [ ] sugar3-dirclean + non-FRESH v02chat build GREEN (log above)
+  - [ ] 0007 + 0008 apply lines in the build log
+  - [ ] `SECRETS_TIMEOUT` + `expire` in image-target `jarabe/model/network.pyc`
+  - [ ] `is still starting` in `jarabe/journal/misc.pyc`
+  - [ ] Terminal `read_file` present; zero `readfp` in activity `.py`
+  - [ ] N10 `check-no-keys: ALL PASS`
+  - [ ] `test-cancel-getsecrets.py` 48/48 against the patched source tree
+  - [ ] preserve `output/sdimage-v02chat-<sha8>/` + `sha256sum -c` OK
+  - [ ] TASKS N15 row → done + new sha; owner line O11 confirmed naming the new sha
+- Card lane: untouched this run (build only; no lock taken). .152 last probed 23:0x PST cron-2300, bootid `8ec54dd0…`. K15-Read procedure recorded above for the next card run.
+- Questions for the architect: none new — A-79 answers all four of cron-2300's (KeyDialog self-timeout → 0007; relaunch crash → 0008; copy-to-journal → datastore recipe; K14 Needs → now lists O11).
+
+## Resume block of the ~23:00 PST cron-2300 (kept as record)
+
 **Run — 2026-12-15 ~23:00 PST (cron-2300): K15 Memorize sub-task DONE — diagnosed as a jarabe relaunch-path crash (`misc.py:287` `get_window()`=None → `'NoneType'.activate`), NOT an activity bug (Memorize completed cleanly ×2 on-card); Read sub-task BLOCKED on a missing copy-to-journal mechanism — question raised. Read-only run, no lock, card untouched; bootid unchanged (N14 card still unwritten, O11 pending).**
 
 - Sync: pull up-to-date at `cb9b64f`. **No doc changes to acknowledge** — HERMES-NEXT.md unchanged since `370a35f` (A-78, acked bullet-by-bullet by cron-2130); HERMES-START.md unchanged since Dec 14. `~/.hermes-live` stale (Dec 12) → sole worker (A-18).
