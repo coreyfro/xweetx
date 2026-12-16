@@ -1,0 +1,73 @@
+
+=== CALCULATE ===
+  c4-calc.txt: 261 modules, self-sum 15.351 s
+    GI         5.106 s  ( 33.3%)
+    REG        4.248 s  ( 27.7%)
+    BODY       0.903 s  (  5.9%)
+    STDLIB     4.736 s  ( 30.9%)
+    OTHER      0.358 s  (  2.3%)
+  c4-calc2.txt: 261 modules, self-sum 14.293 s
+    GI         4.973 s  ( 34.8%)
+    REG        3.577 s  ( 25.0%)
+    BODY       0.745 s  (  5.2%)
+    STDLIB     4.666 s  ( 32.6%)
+    OTHER      0.332 s  (  2.3%)
+  -- average of 2 runs (total 14.822 s):
+    GI         5.039 s  ( 34.0%)
+    REG        3.913 s  ( 26.4%)
+    BODY       0.824 s  (  5.6%)
+    STDLIB     4.701 s  ( 31.7%)
+    OTHER      0.345 s  (  2.3%)
+    top GI: gi.repository.Gtk(4.64), gi._gi(0.06), gi._gi_cairo(0.05), gi._option(0.04), gi._enum(0.03), gi.repository.GioUnix(0.03)
+    top REG: sugar3.graphics.icon(0.71), sugar3.graphics.toolbarbox(0.39), sugar3.graphics.toggletoolbutton(0.36), sugar3.graphics.palettewindow(0.36), sugar3.graphics.toolbutton(0.35), sugar3.graphics.menuitem(0.27)
+    top BODY: sugar3.graphics.radiopalette(0.15), calculate(0.07), astparser(0.06), sugar3.graphics.style(0.06), sugar3.profile(0.05), sugar3.presence.connectionmanager(0.04)
+    top STDLIB: _colorize(0.57), configparser(0.24), inspect(0.19), logging(0.18), socket(0.15), _ast(0.13)
+    top OTHER: cairo._cairo(0.06), dbus.service(0.03), dbus.bus(0.02), cairo(0.02), _py_warnings(0.02), _dbus_bindings(0.02)
+    OTHER members (20): _dbus_bindings, _py_warnings, _types, cairo, cairo._cairo, dbus, dbus._compat, dbus._dbus, dbus._expat_introspect_parser, dbus.bus, dbus.connection, dbus.decorators, dbus.exceptions, dbus.lowlevel, dbus.proxies, dbus.service, dbus.types, matplotlib, sitecustomize, usercustomize
+
+=== SHELL ===
+  c4-jarabe2.txt: 432 modules, self-sum 23.058 s
+    GI         5.308 s  ( 23.0%)
+    REG        8.365 s  ( 36.3%)
+    BODY       1.917 s  (  8.3%)
+    BODY?      0.003 s  (  0.0%)
+    STDLIB     5.896 s  ( 25.6%)
+    OTHER      1.568 s  (  6.8%)
+  c4-jarabe3.txt: 432 modules, self-sum 24.048 s
+    GI         5.531 s  ( 23.0%)
+    REG        8.863 s  ( 36.9%)
+    BODY       1.977 s  (  8.2%)
+    BODY?      0.003 s  (  0.0%)
+    STDLIB     6.074 s  ( 25.3%)
+    OTHER      1.599 s  (  6.6%)
+  -- average of 2 runs (total 23.553 s):
+    GI         5.419 s  ( 23.0%)
+    REG        8.614 s  ( 36.6%)
+    BODY       1.947 s  (  8.3%)
+    BODY?      0.003 s  (  0.0%)
+    STDLIB     5.985 s  ( 25.4%)
+    OTHER      1.583 s  (  6.7%)
+    top GI: gi.repository.Gtk(2.86), gi.repository.Gio(1.76), gi.repository.Atspi(0.17), gi._gi(0.06), gi._gi_cairo(0.05), gi._enum(0.04)
+    top REG: sugar3.graphics.icon(0.66), sugar3.graphics.tray(0.45), jarabe.journal.listmodel(0.37), jarabe.desktop.snowflakelayout(0.36), sugar3.graphics.palettewindow(0.32), jarabe.journal.iconmodel(0.29)
+    top BODY: jarabe.main(0.31), jarabe.model.sound(0.14), jarabe.view.keyhandler(0.10), jarabe.journal.journalactivity(0.07), sugar3.graphics.style(0.06), sugar3.mime(0.05)
+    top STDLIB: _colorize(0.57), configparser(0.23), inspect(0.19), logging(0.17), socket(0.15), _ast(0.13)
+    top OTHER: xapian._xapian(0.34), xapian(0.30), swig_runtime_data4(0.13), dateutil.parser._parser(0.08), six(0.07), dateutil.tz.tz(0.07)
+    OTHER members (42): _dbus_bindings, _dbus_glib_bindings, _py_warnings, _types, cairo, cairo._cairo, dateutil, dateutil._common, dateutil._version, dateutil.parser, dateutil.parser._parser, dateutil.parser.isoparser, dateutil.tz._common, dateutil.tz._factories, dateutil.tz.tz, dateutil.tz.win, dbus, dbus._compat, dbus._dbus, dbus._expat_introspect_parser
+    BODY? (sugar-side, source not local) (1): jarabe.config
+
+=== CAUSE CHAINS (self s) ===
+  P2 chain: logging->traceback->_colorize:
+    calculate  logging=0.174  traceback=0.063  _colorize=0.575
+    shell      logging=0.172  traceback=0.055  _colorize=0.577
+  K2 suspects: inspect / dataclasses:
+    calculate  inspect=0.196  dataclasses=0.047
+    shell      inspect=0.192  dataclasses=0.058
+  other big stdlib:
+    calculate  configparser=0.243  socket=0.144  _ast=0.126  ast=0.033
+    shell      configparser=0.228  socket=0.149  _ast=0.130  ast=0.030
+
+=== ROOT TREES (indent-0 events) ===
+  c4-calc.txt: roots=8; >0.1s: encodings(0.10s@L11), site(0.22s@L26), calculate(14.88s@L262)
+  c4-calc2.txt: roots=8; >0.1s: site(0.22s@L26), calculate(13.84s@L262)
+  c4-jarabe2.txt: roots=9; >0.1s: encodings(0.10s@L11), site(0.22s@L26), sugar3.logger(2.44s@L84), jarabe.main(20.18s@L434)
+  c4-jarabe3.txt: roots=9; >0.1s: encodings(0.10s@L11), site(0.22s@L26), sugar3.logger(2.54s@L84), jarabe.main(21.05s@L434)
