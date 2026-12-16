@@ -8,6 +8,14 @@ Needs `sfdisk` (util-linux), `mkfs.fat` (dosfstools) and `mkfs.ext4`. The partit
 image: 128 MiB FAT32 at 4 MiB, two 1.5 GiB roots, `/home` to the end, disk signature `0x4f4c5043`, so the kernel
 finds its root as `PARTUUID=4f4c5043-02` (what `boot/olpc.fth` passes).
 
+> **Not the release write path.** For the v0.1 release (`beetx-v02chat-xo1.img`, sha8 `c1ddc867`,
+> XO-1 only, three partitions) use `docs/RELEASE-v0.1.md`: one self-contained image, one raw dd,
+> then `sshkeys.pub` onto XOBOOT top level — the step §5b below also describes, and the one that is
+> easy to forget (see the `6241db12` card record, K14). This doc stays the procedure for blank
+> cards and the XO-4 lane; its four-partition table and the `d364ad5a…` kernel hashes predate the
+> release image. Audited against `c1ddc867` in `reports/d20-v01-release-mechanics-2026-12-16.md`
+> (D20, 2026-12-16).
+
 **0. Files.** `rootfs.ext2` and `bzImage` from smarty, checked by sha256 (steps 1 in the flash block of
 `reports/HERMES-STATUS.md`), in `~/Build/Personal/sdimage/`. `olpc.fth` comes from the repo checkout.
 
