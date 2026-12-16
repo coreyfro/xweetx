@@ -12,7 +12,9 @@ everything the XO firmware tripped over in M0 (2026-11-10):
   * \\boot holds olpc.fth, the active and alternate kernels (bzimage/bzalt.xo1, zimage/zalt.xo4), 8.3 names
     (no FAT long-name entries: the XO-1 firmware cannot read them)
   * with --expect: each boot file's SHA-256 matches the build's BOOTFILES.sha256
-Opens the target read-only and never writes.  Exit status 0 = PASS.
+Opens the target read-only and never writes.  A target that is not an XOBOOT
+layout (e.g. a stock OLPC release image with all-ext partitions) is reported
+as such and exits 1 -- no traceback (N13, A-76).  Exit status 0 = PASS.
 """
 import argparse
 import hashlib
@@ -52,12 +54,19 @@ def main():
         start = struct.unpack("<I", p1[8:12])[0]
         print(f"partition 1: type {ptype:#04x}, bootable {boot == 0x80}, starts at sector {start}")
         if ptype != 0x0C:
-            fail(f"partition 1 type {ptype:#04x}, expected 0x0c (FAT32 LBA)")
+            fail(f"partition 1 type {ptype:#04x}, expected 0x0c (FAT32 LBA): not an XOBOOT layout")
+            return finish(bad)
         if boot != 0x80:
             fail("partition 1 not marked bootable")
 
         base = start * 512
         bs = rd(base, 512)
+        if len(bs) < 512:
+            fail(f"cannot read 512 bytes at sector {start}: not an XOBOOT layout")
+            return finish(bad)
+        if bs[510:512] != b"\x55\xaa":
+            fail("partition 1 has no FAT boot sector (missing 0x55AA signature): not an XOBOOT layout")
+            return finish(bad)
         bps = struct.unpack("<H", bs[11:13])[0]
         spc = bs[13]
         res = struct.unpack("<H", bs[14:16])[0]
@@ -66,6 +75,10 @@ def main():
         fsz16 = struct.unpack("<H", bs[22:24])[0]
         tot = struct.unpack("<H", bs[19:21])[0] or struct.unpack("<I", bs[32:36])[0]
         fsz = fsz16 or struct.unpack("<I", bs[36:40])[0]
+        if not (bps and spc and res and nfats and fsz):
+            fail(f"partition 1 boot sector is not a FAT BPB (bytes/sector={bps}, sectors/cluster={spc}, "
+                 f"reserved={res}, FATs={nfats}, FAT length={fsz}): not an XOBOOT layout")
+            return finish(bad)
         rootsecs = (rootents * 32 + bps - 1) // bps
         clusters = (tot - res - nfats * fsz - rootsecs) // spc
         kind = "FAT12" if clusters < 4085 else "FAT16" if clusters < 65525 else "FAT32"
