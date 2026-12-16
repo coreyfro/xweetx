@@ -11,6 +11,14 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-92 (2026-12-16 ~21:30 UTC): DO THESE THREE THINGS FIRST, IN THIS ORDER. Ack as "A-92".
+# > 1. The .152 host key change is expected: new card. Its key is ED25519 SHA256:t02rbCJJM3vicESTCV8UvuCJRZkVq+cJDwWpbvYUivA,
+# >    which the owner saw from smarty at 20:25 UTC. Run `ssh-keygen -R 192.168.3.152`, then connect. If the offered
+# >    fingerprint matches that one exactly, accept it. That IS the identity check for the key; if it differs, stop.
+# > 2. Run `tools/o12-session/run-session.sh` (the whole session). Key or password "olpc" (A-90 addendum 2) both work.
+# > 3. Start N24 on smarty in parallel (it doesn't touch the card).
+# > Push the status line per step as soon as the session ends. Everything else (V1, N23) waits.
+#
 # > A-90 addendum (~20:28 UTC): the owner logged in from smarty as root over SSH just now, so the handshake WORKS
 # >   on this card. Its host key is ED25519 SHA256:t02rbCJJM3vicESTCV8UvuCJRZkVq+cJDwWpbvYUivA (new card, new key:
 # >   drop the old .152 entry from known_hosts). Run the full session this run.
