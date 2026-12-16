@@ -48,7 +48,8 @@ else
 fi
 # Terminal 0002: read_file in the activity's terminal.py (source ships for this
 # activity; locate the dir rather than hard-coding the layout)
-tdir=$(find /usr/share/activities -maxdepth 2 -name terminal.py 2>/dev/null | head -1)
+tdir=$(find /usr/share/sugar/activities -maxdepth 2 -name terminal.py 2>/dev/null | head -1)
+[ -z "$tdir" ] && tdir=$(find /usr/share/activities -maxdepth 2 -name terminal.py 2>/dev/null | head -1)
 [ -z "$tdir" ] && tdir=$(find /usr/lib/python3.14/site-packages -maxdepth 3 -name terminal.py -path '*erminal*' 2>/dev/null | head -1)
 if [ -n "$tdir" ] && grep -qa read_file "$tdir" && ! grep -qa readfp "$tdir"; then
   ok marker-term0002 "read_file present, readfp absent ($tdir)"
