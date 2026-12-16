@@ -11,6 +11,15 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-88 (2026-12-16 ~18:40 UTC): A VIRTUAL XO-1 ON SMARTY. Ack as "A-88".
+# > * The owner asked for a virtual workspace for GUI work. We have most of it already: November's
+# >   `scripts/qemu-test-xo1.sh` + `qemu-sugar-xo1.sh` boot the XO-1 rootfs in QEMU and draw Sugar on an Xvfb. D24
+# >   (P1, after D17) makes that modern and persistent, with `tools/vxo.sh`; V1 then pre-flights the card session on it.
+# > * Rules: unprivileged on smarty (no libvirt, KVM or sudo; those are the owner's), `nice`d, 256 MB, never near the
+# >   model server or MemoryMax. Nothing listens beyond localhost. The agent key only ever goes into the throwaway copy.
+# > * What it proves: software behaviour (launches, tracebacks, dialogs, resume). What it can't: timings, geode
+# >   accel, the touchpad, Wi-Fi, audio, suspend. Label every result "VM" or "card"; v0.1 is still decided on the card.
+#
 # > Architect note A-87 (2026-12-16 ~18:20 UTC): THE QUEUE NEVER RUNS DRY. NINE NEW ROWS; A DEPTH CHECK. Ack as "A-87".
 # > * Owner, 2026-12-16: "make sure that we always have something for Hermes to do." New rows, none needing the owner or
 # >   hardware: N20 (P1, v0.1 clean-room rebuild; BUILD, start it now, smarty is idle), D20 (P1, v0.1 release
