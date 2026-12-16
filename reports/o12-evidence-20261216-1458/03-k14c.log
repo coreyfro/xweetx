@@ -1,0 +1,12 @@
+INFO shell-log /home/olpc/.sugar/default/logs/shell.log baseline lines=81
+INFO row-hit HIT 0 0 1200 900 frame Terminal Activity (double-clicking 600,450 twice, ~1 s apart)
+INFO clicks both clicks sent; watching for one window + a clean shell.log
+FAIL window-appeared no window for 'terminal' within ~72 s
+FAIL single-instance  windows match 'terminal' after the double resume (want 1; k14c-wins.txt)
+INFO log-check new shell.log lines: NoneType=0
+0 activate=0
+0 combined=0
+0
+FAIL no-noneytype-activate 0
+0 combined NoneType/activate line(s) — 0008 regressed or the crash moved (k14c-shelllog-new.txt)
+RESULT 03-k14c pass=0 fail=3
