@@ -1,0 +1,90 @@
+{
+ "runs": 3,
+ "note": "Pi-only indication; sugar3.* self-time only",
+ "modules": {
+  "sugar3.graphics.icon": {
+   "compiled_s": 0.012,
+   "control_s": 0.013,
+   "compiled_runs": [
+    0.012,
+    0.012,
+    0.013
+   ],
+   "control_runs": [
+    0.013,
+    0.013,
+    0.012
+   ]
+  },
+  "sugar3.graphics.window": {
+   "compiled_s": 0.014,
+   "control_s": 0.02,
+   "compiled_runs": [
+    0.014,
+    0.015,
+    0.014
+   ],
+   "control_runs": [
+    0.02,
+    0.021,
+    0.02
+   ]
+  },
+  "sugar3.graphics.alert": {
+   "compiled_s": 0.016,
+   "control_s": 0.019,
+   "compiled_runs": [
+    0.014,
+    0.016,
+    0.016
+   ],
+   "control_runs": [
+    0.02,
+    0.019,
+    0.019
+   ]
+  },
+  "sugar3.graphics.toolbox": {
+   "compiled_s": 0.003,
+   "control_s": 0.007,
+   "compiled_runs": [
+    0.003,
+    0.003,
+    0.003
+   ],
+   "control_runs": [
+    0.007,
+    0.007,
+    0.006
+   ]
+  },
+  "sugar3.graphics.menuitem": {
+   "compiled_s": 0.014,
+   "control_s": 0.015,
+   "compiled_runs": [
+    0.014,
+    0.014,
+    0.012
+   ],
+   "control_runs": [
+    0.016,
+    0.015,
+    0.015
+   ]
+  },
+  "sugar3.dispatch.dispatcher": {
+   "compiled_s": 0.004,
+   "control_s": 0.006,
+   "compiled_runs": [
+    0.004,
+    0.004,
+    0.004
+   ],
+   "control_runs": [
+    0.007,
+    0.006,
+    0.006
+   ]
+  }
+ }
+}
