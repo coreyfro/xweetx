@@ -49,6 +49,13 @@
 # in its own output dir (output/xo1-v02cy). Same import + ssl + chat probes and kernel check
 # as v02chat -- the import probe now also exercises the cythonized extensions under
 # qemu-i386 -- and scripts/mk-v02-sdimage.sh v02cy writes its own SD image name.
+#
+# v02chate16 (WP-10 / Instruction 44 N23, A-87, 2026-12-16) is the v02chat fragment plus the E16
+# desktop session (package/e16/, DR16 1.0.32) -- the "desktop" half of SPEC section 9's switch.
+# Scratch flavour: same import + ssl + chat probes and kernel check as v02chat (the fragment is
+# v02chat verbatim plus BR2_PACKAGE_E16=y and imlib2), and NO SD image -- the case statement below
+# says so explicitly; output dir output/xo1-v02chate16. See reports/n23-e16-scratch-flavour-
+# 2026-12-16.md.
 # v01os-lto (Instruction 44 N5 = Instruction 43 B11, A-49) is the WP-19 size measurement: the
 # v01os (-Os) stack plus BR2_PACKAGE_PYTHON3_LTO=y (patch 0006 gates CPython's --with-lto behind
 # it), in its own output dir (output/xo1-v01os-lto). Same import probe and kernel check as v01os;
@@ -72,7 +79,7 @@
 # 12 jobs in a 24 GB scope, and refuses to start under 30 GB available, so it can never meet a running model
 # server. Two dedicated builds fit side by side. Default (shared mode): 4 jobs, 4 GB, 10 GB gate.
 set -eu
-flavour=${1:?usage: tools/build.sh classic|modern|v01|v01os|v01os-lto|v01rust|v02|v02term|v02read|v02write|v02chat|v02cy [BUILDROOT_DIR]}
+flavour=${1:?usage: tools/build.sh classic|modern|v01|v01os|v01os-lto|v01rust|v02|v02term|v02read|v02write|v02chat|v02cy|v02chate16 [BUILDROOT_DIR]}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 BR=$(cd "${2:-$EXT/../buildroot}" && pwd)
 frag=$EXT/board/common/sugar-$flavour.fragment
@@ -127,7 +134,7 @@ XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # "import sqlite3" -- a probe broader than its stack, not an LTO regression (B8s config lacks the
 # symbol too). Rule 3 call (tool fix), recorded in HERMES-STATUS.md.
 if grep -q "^BR2_PACKAGE_SUGAR_ACTIVITY_READ=y$" "$frag"; then SQLITE_PROBE=1; else SQLITE_PROBE=0; fi
-if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ]; then
+if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ]; then
   SQLITE_PROBE="$SQLITE_PROBE" XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, os, xml.parsers.expat, dbus, sugar3, jarabe, gi
 # Optional stdlib C modules activities need (attempt 22: Memorize died on zipfile without zlib).
@@ -220,8 +227,9 @@ fi
 # B6 (Instruction 43): the Chat collaboration stack. Gabble registers as MC 5's XMPP connection
 # manager; the probe checks its binary and service registration next to the MC/AccountManager/
 # salut services v02 already ships -- the "with introspection" half of the queue's B6 check.
-# v02cy ships the same stack (A-49/N6: cythonized sugar3 on the v02chat base), so it runs too.
-if [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ]; then
+# v02cy ships the same stack (A-49/N6: cythonized sugar3 on the v02chat base), so it runs too;
+# v02chate16 (N23) likewise (v02chat verbatim + E16).
+if [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ]; then
   GFOUND=$(find "$O/target/usr/lib/telepathy" "$O/target/usr/share/telepathy" "$O/target/usr/share/dbus-1" -name '*gabble*' 2>/dev/null)
   echo "$GFOUND" | grep -q "lib/telepathy" || { echo "v02chat: gabble binary not installed under target/usr/lib/telepathy" >&2; exit 6; }
   echo "$GFOUND" | grep -qE '\.(manager|service)$' || { echo "v02chat: gabble service registration (.manager/.service) not installed" >&2; exit 6; }
@@ -240,13 +248,13 @@ fi
 # v02 (A-29 delta 3): the ssl module must really import under pentium2 (no SSE) -- A-28's card
 # check found no TLS client at all in v0.1; this delta adds it, and this probe is where a
 # missing or broken one gets caught before the tree goes near an XO.
-if [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ]; then
+if [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c 'import ssl; print("ssl probe: OK,", ssl.OPENSSL_VERSION)' || { echo "v02 line: ssl probe FAILED" >&2; exit 6; }
 fi
 # v01 (Instruction 41): the image's kernel must be the one 38 measured as 'devmem' -- verify it in
 # the built kernel's config, don't assume. Then build the XO-1-only SD image. v02 keeps the same
 # kernel requirement and builds its own SD image name (beetx-v02pre-xo1.img).
-if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ]; then
+if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ]; then
   KCONF=$(ls "$O"/build/linux-*/.config 2>/dev/null | head -1)
   [ -n "$KCONF" ] || { echo "kernel: no built kernel config found under $O/build" >&2; exit 7; }
   for opt in CONFIG_X86_MSR CONFIG_X86_IOPL_IOPERM CONFIG_DEVMEM CONFIG_STRICT_DEVMEM; do
@@ -282,6 +290,12 @@ if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] 
     # Its own SD image name + directory (beetx-v02cy-xo1.img under output/sdimage-v02cy);
     # sdimage-v02chat stays the B6b candidate until an image carries this and passes on a card.
     v02cy)   "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" v02cy ;;
+    # WP-10/N23 (A-87, 2026-12-16): v02chate16 is the E16 desktop-session
+    # scratch flavour (v02chat verbatim + package/e16, DR16 1.0.32). Build
+    # only: the milestone is check-elf PASS + the e16 binary in the target
+    # tree; no SD image is cut from it (N23: "no image change to any shipped
+    # flavour" -- and none from this one either until the architect says so).
+    v02chate16) echo "v02chate16: no SD image (scratch flavour; check-elf + the e16 binary are the milestone)" ;;
   esac
 fi
 for f in rootfs.tar rootfs.ext2; do [ -f "$O/images/$f" ] && echo "$f: $(sha256sum "$O/images/$f")"; done
