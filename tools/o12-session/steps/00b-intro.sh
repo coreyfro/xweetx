@@ -24,6 +24,13 @@ if ! python3 "$T/session_env.py" "$EV/session.env" > "$EV/00b-session.txt" 2>&1;
   echo "RESULT 00b-intro pass=$pass fail=$fail"; exit 1
 fi
 ok session-env "$(head -1 "$EV/00b-session.txt")"
+# D28 dry run, bug 8: under the VM guest's dropbear umask (077) the
+# root-created session.env lands 600 and $EV (under /root) is not traversable,
+# so every as_olpc call died sourcing it and the wizard check took the FALSE
+# "intro absent" no-op (the wizard was on screen). k8-mem.sh stages the same
+# env under /tmp 644 for this reason; make 00b's copies readable too.
+chmod 755 "$EV" 2>/dev/null || true
+chmod 644 "$EV/session.env" 2>/dev/null || true
 fbcap 00b-00-before
 
 # find_node HIT format (A-92 fix): HIT <x> <y> <w> <h> <role> <name...>
