@@ -1,0 +1,90 @@
+LISTVIEW switched
+WAIT Calculate TIMEOUT
+LISTVIEW switched
+WAIT Chat TIMEOUT
+LISTVIEW switched
+WAIT Maze TIMEOUT
+LISTVIEW switched
+WAIT Memorize TIMEOUT
+LISTVIEW switched
+WAIT Paint TIMEOUT
+LISTVIEW switched
+WAIT TurtleBlocks TIMEOUT
+LISTVIEW switched
+WAIT Terminal TIMEOUT
+LISTVIEW switched
+WAIT Read TIMEOUT
+LISTVIEW switched
+WAIT Write TIMEOUT
+LISTVIEW already
+WAIT Calculate HIT
+LISTVIEW already
+WAIT Chat HIT
+LISTVIEW already
+WAIT Maze HIT
+LISTVIEW already
+WAIT Memorize HIT
+LISTVIEW already
+WAIT Paint HIT
+LISTVIEW already
+WAIT TurtleBlocks HIT
+LISTVIEW already
+WAIT Terminal HIT
+LISTVIEW already
+WAIT Read HIT
+LISTVIEW already
+WAIT Write HIT
+LISTVIEW already
+WAIT Calculate HIT
+LISTVIEW already
+WAIT Chat HIT
+LISTVIEW already
+WAIT Maze HIT
+LISTVIEW already
+WAIT Memorize HIT
+LISTVIEW already
+WAIT Paint HIT
+LISTVIEW already
+WAIT TurtleBlocks HIT
+LISTVIEW already
+WAIT Terminal HIT
+LISTVIEW already
+WAIT Read HIT
+LISTVIEW already
+WAIT Write HIT
+LISTVIEW switched
+WAIT Calculate TIMEOUT
+LISTVIEW switched
+WAIT Chat TIMEOUT
+LISTVIEW switched
+WAIT Maze TIMEOUT
+LISTVIEW switched
+WAIT Memorize TIMEOUT
+LISTVIEW switched
+WAIT Paint TIMEOUT
+LISTVIEW switched
+WAIT TurtleBlocks TIMEOUT
+LISTVIEW switched
+WAIT Terminal TIMEOUT
+LISTVIEW switched
+WAIT Read TIMEOUT
+LISTVIEW already
+WAIT Write HIT
+LISTVIEW switched-unverified
+WAIT Calculate TIMEOUT
+LISTVIEW switched-unverified
+WAIT Chat TIMEOUT
+LISTVIEW switched-unverified
+WAIT Maze TIMEOUT
+LISTVIEW switched-unverified
+WAIT Memorize TIMEOUT
+LISTVIEW switched-unverified
+WAIT Paint TIMEOUT
+LISTVIEW switched-unverified
+WAIT TurtleBlocks TIMEOUT
+LISTVIEW switched-unverified
+WAIT Terminal TIMEOUT
+LISTVIEW switched-unverified
+WAIT Read TIMEOUT
+LISTVIEW switched-unverified
+WAIT Write TIMEOUT

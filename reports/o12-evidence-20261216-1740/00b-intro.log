@@ -1,0 +1,4 @@
+PASS session-env SESSION pid=250 prio=1 cmd=python3 -m jarabe.main
+INFO intro not on screen — nothing to do (fresh-card assumption from A-93)
+PASS intro-absent 
+RESULT 00b-intro pass=2 fail=0

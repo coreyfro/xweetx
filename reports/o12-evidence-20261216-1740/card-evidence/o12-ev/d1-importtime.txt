@@ -1,0 +1,34 @@
+         130082 function calls (126712 primitive calls) in 13.647 seconds
+
+   Ordered by: internal time
+   List reduced from 999 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      410    0.694    0.002    1.597    0.004 /usr/lib/python3.14/site-packages/gi/docstring.py:109(_generate_callable_info_doc)
+      196    0.618    0.003    2.021    0.010 /usr/lib/python3.14/site-packages/gi/types.py:48(_setup_methods)
+    10474    0.580    0.000    0.580    0.000 {method 'get_name' of 'gi.BaseInfo' objects}
+       66    0.575    0.009    0.575    0.009 {built-in method marshal.loads}
+  293/291    0.509    0.002    3.942    0.014 {built-in method builtins.__build_class__}
+      203    0.444    0.002    0.483    0.002 /usr/lib/python3.14/site-packages/gi/types.py:275(mro)
+  335/298    0.433    0.001    4.826    0.016 /usr/lib/python3.14/site-packages/gi/module.py:117(__getattr__)
+     71/3    0.380    0.005   13.607    4.536 {built-in method builtins.exec}
+   297/19    0.321    0.001    0.839    0.044 /usr/lib/python3.14/site-packages/gi/types.py:187(find_vfunc_conflict_in_bases)
+5846/5386    0.301    0.000    1.912    0.000 {built-in method builtins.getattr}
+     6286    0.266    0.000    0.309    0.000 {built-in method builtins.setattr}
+    10897    0.256    0.000    0.256    0.000 {built-in method builtins.isinstance}
+       88    0.222    0.003    1.578    0.018 /usr/lib/python3.14/site-packages/gi/types.py:79(_setup_vfuncs)
+      415    0.219    0.001    0.219    0.001 {method 'get_g_type' of 'gi.RegisteredTypeInfo' objects}
+     1105    0.218    0.000    0.422    0.000 /usr/lib/python3.14/site-packages/gi/docstring.py:91(_get_pytype_hint)
+      437    0.209    0.000    0.209    0.000 {method 'get_vfuncs' of 'ObjectInfo' objects}
+        1    0.208    0.208    1.461    1.461 /usr/lib/python3.14/site-packages/gi/overrides/Gdk.py:1(<module>)
+    81/16    0.187    0.002    0.491    0.031 /usr/lib/python3.14/re/_parser.py:512(_parse)
+      165    0.178    0.001    0.251    0.002 /usr/lib/python3.14/site-packages/gi/types.py:68(_setup_fields)
+     6673    0.176    0.000    0.176    0.000 {method 'append' of 'list' objects}
+      180    0.158    0.001    0.498    0.003 <frozen importlib._bootstrap_external>:1357(find_spec)
+    11/10    0.151    0.014    0.271    0.027 {built-in method _imp.exec_dynamic}
+        7    0.120    0.017    0.411    0.059 /usr/lib/python3.14/enum.py:880(_convert_)
+      155    0.114    0.001    0.373    0.002 /usr/lib/python3.14/enum.py:239(__set_name__)
+      869    0.108    0.000    0.140    0.000 <frozen importlib._bootstrap_external>:131(_path_join)
+
+
+

@@ -1,0 +1,3 @@
+SHOWOBJECT rc=0 ()
+RESUME-SEARCH none
+FAILED reason=no-window-no-resume-button

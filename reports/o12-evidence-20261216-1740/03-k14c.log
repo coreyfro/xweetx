@@ -1,0 +1,3 @@
+INFO shell-log /home/olpc/.sugar/default/logs/shell.log baseline lines=739
+FAIL find-row no Journal row matching 'terminal' and ShowObject rescue unavailable (k14c-find-row.txt, k14c-showobject.txt)
+RESULT 03-k14c pass=0 fail=1

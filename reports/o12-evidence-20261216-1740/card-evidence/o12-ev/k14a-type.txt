@@ -1,0 +1,4 @@
+typed 'touch /tmp/o12-k14a-marker'
+pressed Return
+typed 'touch /tmp/o12-k14a-marker'
+pressed Return
