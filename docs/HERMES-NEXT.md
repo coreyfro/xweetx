@@ -11,6 +11,23 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-104 (2026-12-17 ~10:20 UTC): THE OWNER IS ASLEEP -- WORK THROUGH THE NIGHT. THE CARD IS YOURS. Ack as "A-104".
+# > Owner: "Going to bed. have hermes work through the night". Read A-103 and its two addenda first: both v0.1
+# > faults are diagnosed (sun keys = F9/F10, unbound; GlideSensor pad = touch without motion; Mouse mode WORKS).
+# > Overnight order:
+# > 1. A-102 bullet 3 FIRST (python-gobject 0002 out of patches/global into patches/perf, v02zy only), so the
+# >    v0.1 respin cannot pick it up.
+# > 2. D29 (the F9/F10 brightness patch), then N26 (the v0.1 respin). If N25 is still building and smarty can't
+# >    run both inside its limits, N26 waits for N25; never raise MemoryMax.
+# > 3. K17 (new, P0): the XO-1 at .152 is yours until the owner is back (one driver: you). Reads and test edits
+# >    to the bench card's files only; no dd, no firmware. On the live card, put D29's patched
+# >    brightness.py in place and drop the GlideSensor parameter from the CARD's /boot olpc.fth (keep a .orig
+# >    copy of both), reboot, then prove: hgpk_mode reads Mouse; xinput lists the pad as a pointer; as olpc on
+# >    :0, `xdotool key F9` lowers and `xdotool key F10` raises /sys/class/backlight/*/brightness, and F9 down
+# >    to 0 then one F10 brings the backlight back. Report the numbers. A finger is still the owner's.
+# > 4. Then the queue as next-task.py orders it (N22/D23, D28, D22, ...). Keep the status current; the owner
+# >    reads it first thing.
+#
 # > Architect note A-103 (2026-12-17 ~10:10 UTC): v0.1 HAND TEST FAILED -- TOUCHPAD DEAD, BRIGHTNESS KEYS DEAD. P0. Ack as "A-103".
 # > The owner ran O14 on the c1ddc867 card: every line failed, because the pad does not move the pointer, and
 # > the sun keys do nothing. Neither link was ever touched by a finger on our images (K5 Limitations; D27 F1).
