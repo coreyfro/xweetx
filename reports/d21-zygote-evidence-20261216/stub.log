@@ -1,0 +1,4 @@
+STUB-READY data_store=org.laptop.sugar.DataStore account_manager=org.freedesktop.Telepathy.AccountManager (zero accounts)
+[stub] create -> d21stub0001 (title=dbus.String('Calculate Activity', variant_level=1))
+[stub] create -> d21stub0002 (title=dbus.String('Calculate Activity', variant_level=1))
+[stub] create -> d21stub0003 (title=dbus.String('Calculate Activity', variant_level=1))

@@ -1,0 +1,4 @@
+[zygote] PRELOAD-COMPLETE modules=171
+[zygote] AUDIT: socket_fds=0 named_sockets=0
+[zygote] AUDIT: no X11 connections, no dbus connections
+[zygote] LISTENING socket=/home/redacted/Build/Apps/scratch/d21-zygote/zygote-3976109.sock version=0.1-proto

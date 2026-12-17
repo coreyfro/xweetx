@@ -1,0 +1,3 @@
+[zygote] PRELOAD-COMPLETE modules=171
+[zygote] AUDIT: socket_fds=0 named_sockets=0
+[zygote] AUDIT: no X11 connections, no dbus connections
