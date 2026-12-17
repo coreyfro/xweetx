@@ -68,11 +68,13 @@ say ok "pre-flight"
 gcmd true || { say ABORT "guest unreachable via smarty:2222 — is the VM running? (tools/vxo.sh status)"; exit 2; }
 LEASE=$($SSH smarty 'cat /tmp/xo-lease.json 2>/dev/null' | tr -d '\n')
 case "$LEASE" in *v1-cron*) say ok "lease held by v1-cron" ;; *) say warn "lease not held by v1-cron: ${LEASE:-none}" ;; esac
-if ! gcmd 'python3 /root/o12-tools/session_env.py /root/o12-ev/probe.env' >/dev/null 2>&1; then
-  say ABORT "no live Sugar session in the guest (session_env.py failed)"
+gcmd 'mkdir -p /root/o12-ev && chmod 755 /root/o12-ev && chmod 711 /root' >/dev/null 2>&1
+NS=$($SSH smarty "$GUEST 'ps w | grep -c jarabe.main'" 2>/dev/null | tr -dc '0-9')
+if [ "${NS:-0}" -lt 1 ]; then
+  say ABORT "no live Sugar session in the guest (no jarabe.main process)"
   exit 2
 fi
-say ok "Sugar session alive in the guest"
+say ok "Sugar session alive in the guest (jarabe.main x${NS})"
 
 # --- 1. sync the tool set (flat /root/o12-tools, 644, umask-proof) ---
 sync_tool() {

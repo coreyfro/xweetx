@@ -1,0 +1,6 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+INFO activity-map /usr/share/sugar/activities/: Calculate.activity Chat.activity Maze.activity Memorize.activity Paint.activity Read.activity Terminal.activity TurtleBlocks.activity Write.activity 
+FAIL launch-Calculate no activity window within 150 s of the click (TIMEOUT — a real 'needs a second attempt' data point)
+FAIL launch-Chat no activity window within 150 s of the click (TIMEOUT — a real 'needs a second attempt' data point)
+FAIL launch-Maze no activity window within 150 s of the click (TIMEOUT — a real 'needs a second attempt' data point)
+FAIL launch-Memorize no activity window within 150 s of the click (TIMEOUT — a real 'needs a second attempt' data point)

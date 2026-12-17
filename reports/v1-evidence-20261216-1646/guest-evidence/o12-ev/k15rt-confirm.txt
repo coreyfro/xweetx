@@ -1,0 +1,8 @@
+total journal objects: 2
+matching (o12 read re-test): 1
+---
+  uid       : faeeb661-5d48-4689-8145-8d0a295a94e2
+  title     : 'O12 Read re-test'
+  mime_type : 'application/pdf'
+  file_path : /home/olpc/.sugar/default/data/faeeb661-5d48-4689-8145-8d0a295a94e2_4_6m_lgd
+  file size : 842 | head: b'%PDF-1.4'
