@@ -88,6 +88,7 @@ if want 01 || want 02 || want 03 || want 04 || want 05; then
     sync_tool "$f"
   done
 fi
+[ -f "$REPO/tools/o12-session/py/journal_open.py" ] && (want 01 || want 03 || want 04) && sync_tool tools/o12-session/py/journal_open.py
 [ -f "$REPO/tools/o12-session/py/cprofile_import.py" ] && want 06 && sync_tool tools/o12-session/py/cprofile_import.py
 
 # --- 3. step 00: identity (fail-closed) ---

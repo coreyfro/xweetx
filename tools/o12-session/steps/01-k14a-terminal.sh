@@ -101,6 +101,12 @@ fi
 fbcap k14a-02-after-command
 
 # --- stage D: close (Journal-saving) ---
+# A-95: capture the pre-close Journal uid set so stage F can identify the
+# entry THIS run creates (post-close set minus this = the new uid) and drive
+# ShowObject on it instead of hunting AT-SPI rows.
+as_olpc "python3 $T/journal_confirm.py terminal" 2>/dev/null \
+  | grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' \
+  | sort > "$EV/k14a-uids-preclose.txt"
 stophits=$(as_olpc "python3 $T/find_node.py Stop --showing" 2>/dev/null)
 echo "$stophits" > "$EV/k14a-find-stop.txt"
 stophit=$(echo "$stophits" | grep '^HIT' | head -1)
@@ -163,13 +169,40 @@ title=$(grep "title" "$EV/k14a-ds-after.txt" | tail -1 | sed "s/.*: '//;s/'.*//"
 info saved-title "$title"
 
 # --- stage F: resume from the Journal ---
-# A-93 (run 9 + live probe): this jarabe frame has NO Journal toolbar
-# button — the Journal lives in a HIDDEN window whose AT-SPI rows only
-# materialise once it is mapped (clicking its phantom 0,0,570,124 geometry
-# does nothing; run 9 found zero rows). Map it with xshow.py (XMapRaised —
-# XSetInputFocus BadMatches on this image and is not needed), find the row,
-# double-click, then restore the hidden state.
-jw=$(as_olpc "python3 $T/win_count.py JournalActivity" 2>/dev/null | grep '^WIN' | head -1 | awk '{print $2}')
+# A-95 (b): primary path = D-Bus ShowObject(uid) on the entry THIS run just
+# created — uid = post-close set minus the pre-close set captured in stage D
+# (ordering-independent). journal_open.py waits for a direct resume or clicks
+# the detail view's Resume button, then re-hides the Journal window. The
+# A-93 xshow row-click path below stays as fallback/resilience.
+so_uid=""
+so_cnt=""
+if [ -f "$EV/k14a-ds-after.txt" ] && [ -f "$EV/k14a-uids-preclose.txt" ]; then
+  grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' "$EV/k14a-ds-after.txt" | sort > /tmp/o12-uids-after.txt
+  comm -23 /tmp/o12-uids-after.txt "$EV/k14a-uids-preclose.txt" > /tmp/o12-uids-new.txt
+  so_cnt=$(wc -l < /tmp/o12-uids-new.txt | tr -d ' ')
+  so_uid=$(head -1 /tmp/o12-uids-new.txt)
+fi
+opened=""
+if [ "$so_cnt" = "1" ] && [ -n "$so_uid" ]; then
+  info show-uid "exactly one new uid: $so_uid"
+  jo=$(as_olpc "python3 $T/journal_open.py '$so_uid' Terminal" 2>&1)
+  echo "$jo" > "$EV/k14a-showobject.txt"
+  case "$jo" in *OPENED*) opened=1 ;; esac
+  [ -n "$opened" ] && printf '%s\n' "$so_uid" > "$EV/k14a-resume-uid.txt"
+else
+  info show-uid "new-uid count=${so_cnt:-?} (want exactly 1) — ShowObject path skipped"
+fi
+if [ -n "$opened" ]; then
+  ok resume "Terminal resumed via ShowObject (k14a-showobject.txt)"
+else
+  info showobject-fallback "using the xshow row-click path"
+  # A-93 (run 9 + live probe): this jarabe frame has NO Journal toolbar
+  # button — the Journal lives in a HIDDEN window whose AT-SPI rows only
+  # materialise once it is mapped (clicking its phantom 0,0,570,124 geometry
+  # does nothing; run 9 found zero rows). Map it with xshow.py (XMapRaised —
+  # XSetInputFocus BadMatches on this image and is not needed), find the row,
+  # double-click, then restore the hidden state.
+  jw=$(as_olpc "python3 $T/win_count.py JournalActivity" 2>/dev/null | grep '^WIN' | head -1 | awk '{print $2}')
 if [ -n "$jw" ]; then
   as_olpc "python3 $T/xshow.py 0x$jw" > "$EV/k14a-journal-open.txt" 2>&1
   info journal-open "mapped Journal window 0x$jw (xshow)"
@@ -214,6 +247,7 @@ fi
 if [ -n "$jw" ]; then
   as_olpc "python3 $T/xshow.py 0x$jw --hide" >> "$EV/k14a-journal-open.txt" 2>&1
   sleep 1
+fi
 fi
 fbcap k14a-04-resumed
 

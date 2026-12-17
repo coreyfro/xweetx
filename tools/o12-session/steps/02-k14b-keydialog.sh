@@ -50,14 +50,15 @@ w0=$(as_olpc "python3 $T/win_count.py" 2>/dev/null | grep '^COUNT' | awk '{print
 info win-baseline "$w0"
 nh=$(as_olpc "python3 $T/find_node.py Neighborhood" 2>/dev/null)
 echo "$nh" > "$EV/k14b-find-neighborhood.txt"
-nhit=$(echo "$nh" | grep '^HIT' | head -1)
-if [ -n "$nhit" ]; then
-  set -- $nhit
-  as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 150" > "$EV/k14b-nh-click.txt" 2>&1
-  sleep 3
-else
-  bad neighborhood "no 'Neighborhood' node found (census in k14b-find-neighborhood.txt)"
-fi
+# A-95: F1 = Neighborhood/zoom_mesh via jarabe's globally-grabbed keyhandler
+# (verified live: the mesh view with device icons opens; there is no toolbar
+# button and no AT-SPI 'Neighborhood' node to click). F3 first normalises
+# from whatever view we're in (F1 may toggle).
+as_olpc "python3 $T/xo-xtest.py key F3" >/dev/null 2>&1
+sleep 1
+as_olpc "python3 $T/xo-xtest.py key F1" > "$EV/k14b-nh-click.txt" 2>&1
+sleep 3
+info neighborhood "F3+F1 sent; mesh view expected (fb k14b-01-neighborhood below)"
 fbcap k14b-01-neighborhood
 sh=$(as_olpc "python3 $T/find_node.py $SSID" 2>/dev/null)
 echo "$sh" > "$EV/k14b-find-ssid.txt"
@@ -148,9 +149,11 @@ nmcli con show 2>/dev/null | grep -i "$SSID" | cut -d: -f1 | while read -r c; do
   [ -n "$c" ] && nmcli con delete "$c" >/dev/null 2>&1
 done
 w1=$(as_olpc "python3 $T/win_count.py" 2>/dev/null | grep '^COUNT' | awk '{print $2}')
-nh=$(as_olpc "python3 $T/find_node.py Neighborhood" 2>/dev/null)
-nhit=$(echo "$nh" | grep '^HIT' | head -1)
-[ -n "$nhit" ] && { set -- $nhit; as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 150" >/dev/null 2>&1; sleep 3; }
+# A-95: same F3+F1 route as stage C
+as_olpc "python3 $T/xo-xtest.py key F3" >/dev/null 2>&1
+sleep 1
+as_olpc "python3 $T/xo-xtest.py key F1" >/dev/null 2>&1
+sleep 3
 sh=$(as_olpc "python3 $T/find_node.py $SSID" 2>/dev/null)
 shhit=$(echo "$sh" | grep '^HIT' | head -1)
 if [ -z "$shhit" ]; then
