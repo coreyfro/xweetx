@@ -45,14 +45,14 @@ fi
 # stale bench noise (run 8). What matters is that THIS journal_add call
 # created exactly one new matching entry.
 as_olpc "python3 $T/journal_confirm.py 'O12 Read re-test'" > "$EV/k15rt-confirm-before.txt" 2>&1
-before=$(grep -o 'matching ([^)]*): [0-9]*' "$EV/k15rt-confirm-before.txt" | awk '{print $3}'); before=${before:-0}
+before=$(grep -o 'matching ([^)]*): [0-9]*' "$EV/k15rt-confirm-before.txt" | awk '{print $NF}'); before=${before:-0}
 as_olpc "python3 $T/journal_add.py /tmp/o12-test.pdf '$TITLE'" > "$EV/k15rt-add.txt" 2>&1
 cat "$EV/k15rt-add.txt"
 uid=$(grep -o 'object_id=[^ ]*' "$EV/k15rt-add.txt" | head -1 | cut -d= -f2)
 [ -n "$uid" ] && ok journal-entry "entry written uid=$uid" || bad journal-entry "no object_id in journal_add output"
 sleep 3
 as_olpc "python3 $T/journal_confirm.py 'O12 Read re-test'" > "$EV/k15rt-confirm.txt" 2>&1
-matches=$(grep -o 'matching ([^)]*): [0-9]*' "$EV/k15rt-confirm.txt" | awk '{print $3}'); matches=${matches:-0}
+matches=$(grep -o 'matching ([^)]*): [0-9]*' "$EV/k15rt-confirm.txt" | awk '{print $NF}'); matches=${matches:-0}
 if [ $(( matches - before )) -eq 1 ]; then
   ok dedup "exactly one NEW matching Journal entry (before=$before after=$matches)"
 else
