@@ -57,22 +57,37 @@ fi
 sleep 3; fbcap k14a-01-launched
 
 # --- stage C: take a command ---
-# A-93: XTEST keys go to the window holding X input focus. After a List-view
-# launch the focus can still sit on the Frame, so force it onto the Terminal
-# window first (xfocus.py, proven in cron-1030) — without this the typed
-# command vanishes and the marker never appears (run 7 evidence).
+# A-93 (run 9 fb proof): Terminal can be the CURRENT activity (toolbar
+# highlighted) while X input focus sits elsewhere — XTEST keys then vanish,
+# and xfocus.py's XSetInputFocus gets BadMatch on this image (runs 8+9).
+# Fix: click inside the window body (WM click-to-focus), type, verify the
+# marker, retry once. No XSetInputFocus anywhere.
 rm -f /tmp/o12-k14a-marker
-wid=$(echo "$ww" | awk '/^FOUND/{print $3; exit}')
-if [ -n "$wid" ]; then
-  as_olpc "python3 $T/xfocus.py 0x$wid" > "$EV/k14a-focus.txt" 2>&1
+whit=$(as_olpc "python3 $T/find_node.py 'Terminal Activity'" 2>/dev/null | grep '^HIT' \
+  | awk '$2 >= 0 && $3 >= 0 && $4 >= 1000 && $5 >= 700' | head -1)
+if [ -n "$whit" ]; then
+  set -- $whit
+  as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 120" \
+    > "$EV/k14a-focus.txt" 2>&1
   sleep 1
 else
-  info focus "no window id from xwaitwin; typing without forced focus"
+  info focus "no fullscreen 'Terminal Activity' node found; typing without click-focus"
 fi
-as_olpc "python3 $T/xo-xtest.py type 'touch /tmp/o12-k14a-marker'" > "$EV/k14a-type.txt" 2>&1
-sleep 1
-as_olpc "python3 $T/xo-xtest.py key Return" >> "$EV/k14a-type.txt" 2>&1
-sleep 3
+type_command() {
+  as_olpc "python3 $T/xo-xtest.py type 'touch /tmp/o12-k14a-marker'" >> "$EV/k14a-type.txt" 2>&1
+  sleep 1
+  as_olpc "python3 $T/xo-xtest.py key Return" >> "$EV/k14a-type.txt" 2>&1
+  sleep 3
+}
+type_command
+if [ ! -f /tmp/o12-k14a-marker ] && [ -n "$whit" ]; then
+  info focus-retry "marker absent after click+type; clicking again and re-typing"
+  set -- $whit
+  as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 120" \
+    >> "$EV/k14a-focus.txt" 2>&1
+  sleep 1
+  type_command
+fi
 if [ -f /tmp/o12-k14a-marker ]; then
   ok command "shell executed 'touch /tmp/o12-k14a-marker' (file exists)"
 else
@@ -143,16 +158,19 @@ title=$(grep "title" "$EV/k14a-ds-after.txt" | tail -1 | sed "s/.*: '//;s/'.*//"
 info saved-title "$title"
 
 # --- stage F: resume from the Journal ---
-jh=$(as_olpc "python3 $T/find_node.py Journal" 2>/dev/null)
-echo "$jh" > "$EV/k14a-find-journal.txt"
-jhit=$(echo "$jh" | grep '^HIT' | head -1)
-if [ -n "$jhit" ]; then
-  set -- $jhit
-  jx=$(( $2 + $4 / 2 )); jy=$(( $3 + $5 / 2 ))
-  as_olpc "python3 $T/click_xy.py $jx $jy 1 150" > "$EV/k14a-journal-open.txt" 2>&1
-  sleep 3
+# A-93 (run 9 + live probe): this jarabe frame has NO Journal toolbar
+# button — the Journal lives in a HIDDEN window whose AT-SPI rows only
+# materialise once it is mapped (clicking its phantom 0,0,570,124 geometry
+# does nothing; run 9 found zero rows). Map it with xshow.py (XMapRaised —
+# XSetInputFocus BadMatches on this image and is not needed), find the row,
+# double-click, then restore the hidden state.
+jw=$(as_olpc "python3 $T/win_count.py JournalActivity" 2>/dev/null | grep '^WIN' | head -1 | awk '{print $2}')
+if [ -n "$jw" ]; then
+  as_olpc "python3 $T/xshow.py 0x$jw" > "$EV/k14a-journal-open.txt" 2>&1
+  info journal-open "mapped Journal window 0x$jw (xshow)"
+  sleep 2
 else
-  info journal-open "no 'Journal' node found; assuming Journal view already visible"
+  info journal-open "no Journal window id found; assuming Journal view already visible"
 fi
 rh=$(as_olpc "python3 $T/find_node.py '$title'" 2>/dev/null)
 echo "$rh" > "$EV/k14a-find-row.txt"
@@ -162,6 +180,10 @@ rhit=""
 while read -r _line; do
   case "$_line" in HIT*) ;; *) continue ;; esac
   set -- $_line
+  # phantom/offscreen rows report INT_MIN-ish coords; the activity window
+  # itself is fullscreen — neither is a Journal row.
+  [ "$2" -lt 0 ] 2>/dev/null && continue
+  [ "$3" -lt 0 ] 2>/dev/null && continue
   [ "$4" -ge 1000 ] && [ "$5" -ge 700 ] && continue
   rhit="$_line"
   break
@@ -182,6 +204,11 @@ else
   else
     bad resume "resume window not seen (rc=$ww2rc: $ww2)"
   fi
+fi
+# restore the Journal's hidden state so later steps see a clean frame
+if [ -n "$jw" ]; then
+  as_olpc "python3 $T/xshow.py 0x$jw --hide" >> "$EV/k14a-journal-open.txt" 2>&1
+  sleep 1
 fi
 fbcap k14a-04-resumed
 

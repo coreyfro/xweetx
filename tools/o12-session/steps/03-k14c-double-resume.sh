@@ -36,21 +36,42 @@ else
 fi
 
 # --- stage B: locate the entry row ---
+# A-93 hardening (run 9): filter phantom INT_MIN rows; open the Journal via
+# xshow (its 'Journal' AT-SPI node is a hidden window with phantom geometry
+# — clicking it does nothing); Escape any notification popup and re-read the
+# row geometry right before clicking (a stale row under a popup stole the
+# run-9 double-click).
+pick_row() {   # stdin: find_node output; sets rhit = first row-sized real hit
+  rhit=""
+  while read -r _line; do
+    case "$_line" in HIT*) ;; *) continue ;; esac
+    set -- $_line
+    [ "$2" -lt 0 ] 2>/dev/null && continue
+    [ "$3" -lt 0 ] 2>/dev/null && continue
+    rhit="$_line"
+    break
+  done
+}
 rh=$(as_olpc "python3 $T/find_node.py '$NEEDLE'" 2>/dev/null)
 echo "$rh" > "$EV/k14c-find-row.txt"
-rhit=$(echo "$rh" | grep '^HIT' | head -1)
+rhit=""
+pick_row <<EOF
+$rh
+EOF
 if [ -z "$rhit" ]; then
-  # maybe the Journal view is not open — open it and retry once
-  jh=$(as_olpc "python3 $T/find_node.py Journal" 2>/dev/null)
-  jhit=$(echo "$jh" | grep '^HIT' | head -1)
-  if [ -n "$jhit" ]; then
-    set -- $jhit
-    rx=$(( $2 + $4 / 2 )); ry=$(( $3 + $5 / 2 ))
-    as_olpc "python3 $T/click_xy.py $rx $ry 1 150" >/dev/null 2>&1
-    sleep 3
+  # Journal view not open — map the hidden Journal window (xshow), retry once
+  jw=$(as_olpc "python3 $T/win_count.py JournalActivity" 2>/dev/null | grep '^WIN' | head -1 | awk '{print $2}')
+  if [ -n "$jw" ]; then
+    as_olpc "python3 $T/xshow.py 0x$jw" >/dev/null 2>&1
+    sleep 2
     rh=$(as_olpc "python3 $T/find_node.py '$NEEDLE'" 2>/dev/null)
     echo "$rh" > "$EV/k14c-find-row.txt"
-    rhit=$(echo "$rh" | grep '^HIT' | head -1)
+    rhit=""
+    pick_row <<EOF
+$rh
+EOF
+    as_olpc "python3 $T/xshow.py 0x$jw --hide" >/dev/null 2>&1
+    sleep 1
   fi
 fi
 if [ -z "$rhit" ]; then
@@ -58,6 +79,17 @@ if [ -z "$rhit" ]; then
   fbcap k14c-err-norow
   echo "RESULT 03-k14c pass=$pass fail=$fail"; exit 1
 fi
+# dismiss any notification popup, then re-read the row so the click is fresh
+first_rhit="$rhit"
+as_olpc "python3 $T/xo-xtest.py key Escape" >/dev/null 2>&1
+sleep 1
+rh=$(as_olpc "python3 $T/find_node.py '$NEEDLE'" 2>/dev/null)
+echo "$rh" > "$EV/k14c-find-row2.txt"
+rhit=""
+pick_row <<EOF
+$rh
+EOF
+[ -z "$rhit" ] && { info row-stale "row vanished after Escape; keeping first geometry"; rhit="$first_rhit"; }
 set -- $rhit
 rx=$(( $2 + $4 / 2 )); ry=$(( $3 + $5 / 2 ))
 info row-hit "$rhit (double-clicking $rx,$ry twice, ~1 s apart)"
