@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Thu, 17 Dec 2026 13:00:00 +0000
+Subject: [PATCH] Bind the XO-1 brightness keys, F9 and F10
+
+The sun keys on the OLPC XO-1 keyboard send F9 (darker) and F10
+(brighter), as its volume keys send F11 and F12, which the shell
+already binds. The brightness extension binds only the
+XF86MonBrightness keys; OLPC OS mapped the XO-1's keys to those with a
+hwdb entry matched on DMI, and the XO-1's firmware provides no DMI, so
+the keys did nothing. Bind F9 and F10 as well.
+---
+ extensions/globalkey/brightness.py | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/extensions/globalkey/brightness.py b/extensions/globalkey/brightness.py
+index 7f0a82d..0dabb0c 100644
+--- a/extensions/globalkey/brightness.py
++++ b/extensions/globalkey/brightness.py
+@@ -15,7 +15,11 @@
+ 
+ from jarabe.model import brightness
+ 
+-BOUND_KEYS = ['XF86MonBrightnessUp', 'XF86MonBrightnessDown']
++# The OLPC XO-1's sun keys send F9 (down) and F10 (up); OLPC OS mapped
++# them to the XF86MonBrightness keys with a hwdb entry matched on DMI,
++# which the XO-1's firmware does not provide.
++_UP_KEYS = ['XF86MonBrightnessUp', 'F10']
++BOUND_KEYS = ['XF86MonBrightnessDown', 'F9'] + _UP_KEYS
+ 
+ 
+ def handle_key_press(key):
+@@ -24,7 +28,7 @@ def handle_key_press(key):
+         return
+ 
+     value = model.get_brightness()
+-    if key == 'XF86MonBrightnessUp':
++    if key in _UP_KEYS:
+         new_value = value + model.get_step_amount()
+         if new_value > model.get_max_brightness():
+             new_value = model.get_max_brightness()
