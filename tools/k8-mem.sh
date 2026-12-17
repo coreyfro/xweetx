@@ -455,6 +455,21 @@ for t in session_env.py win_count.py k16_launch_one.py; do
     [ -f "$TOOLS/$t" ] || die "missing $TOOLS/$t -- sync tools/o12-session/py/ there first (see header)"
 done
 
+# stage: the tools the SESSION USER runs (win_count, k16_launch_one) must
+# live somewhere it can read. /root may be 700 and piped-in files may land
+# mode 600 (D28 dry run, bugs 2+3: su'd shells got EACCES on both). Stage
+# under /tmp with explicit modes; the source location only needs to be
+# root-readable.
+STAGE=/tmp/k8-tools-$STAMP
+mkdir -p "$STAGE" || die "cannot create $STAGE"
+for t in session_env.py win_count.py k16_launch_one.py; do
+    cp "$TOOLS/$t" "$STAGE/$t" || die "cannot stage $TOOLS/$t"
+    chmod 644 "$STAGE/$t"
+done
+chmod 755 "$STAGE"
+TOOLS=$STAGE
+log "tools staged at $STAGE (session-user readable)"
+
 # image checks: the zygote scenarios need a v02zy image
 [ -x /usr/bin/sugar-zygote ] || die "no /usr/bin/sugar-zygote -- this is not a v02zy image; K8 needs output/sdimage-v02zy-d3b9ebb7 written first"
 [ -f /usr/lib/sugar-zygote/zygote.py ] || die "no /usr/lib/sugar-zygote/zygote.py"
