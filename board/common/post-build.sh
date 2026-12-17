@@ -37,7 +37,8 @@ EndSection
 XEOF
 fi
 # XO-1 touchpad tap-to-click (A-67, 2026-12-15; K5's runtime test proved the chain): the kernel
-# cmdline in boot/olpc.fth now defaults the pad to GlideSensor (psmouse.hgpk_mode=GlideSensor),
+# (INERT since 2026-12-17, A-103: boot/olpc.fth no longer sets GlideSensor, which moved no pointer on the
+# real pad; kept for a future hand-tested touchpad mode) cmdline once defaulted the pad to GlideSensor,
 # which libinput classifies as a touchpad exposing "libinput Tapping Enabled" (image default 0);
 # this snippet enables it persistently. MatchProduct "OLPC HGPK" is a substring of the driver-set
 # device name "OLPC HGPK ALPS HGPK" (psmouse-base.c: devname = "<protocol> <vendor> <name>";
