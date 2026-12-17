@@ -16,7 +16,8 @@ Instruction: 44
 # > (the brightness extension binds F9/F10 next to the XF86MonBrightness keys; series 0001-0009 applies clean to
 # > pristine 0.122; headless test PASS). Your next run: A-102 bullet 3 (only after checking whether N25 has
 # > already built python-gobject; don't pull the patch from under a running build), then N26, then K17.
-# > N26 must rebuild the sugar package (0009 is new) and carry the olpc.fth change; check both in the image.
+# > I also dropped GlideSensor from both cmdlines in `boot/olpc.fth` (the X tap snippet stays; MatchIsTouchpad
+# > keeps it inert). N26 = build + postchecks: sugar rebuilt with 0009, the image's olpc.fth has no hgpk_mode.
 #
 # > Architect note A-104 (2026-12-17 ~10:20 UTC): THE OWNER IS ASLEEP -- WORK THROUGH THE NIGHT. THE CARD IS YOURS. Ack as "A-104".
 # > Owner: "Going to bed. have hermes work through the night". Read A-103 and its two addenda first: both v0.1

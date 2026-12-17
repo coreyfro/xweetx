@@ -82,20 +82,18 @@
 \ serial adapter.  tty0 last, so /dev/console stays on the screen.
 \ An alternate (trial) boot also turns a kernel panic, an oops or a soft lockup into a reboot after
 \ 10 s, which lands back on the active kernel because the firmware has already cleared the flag.
-\ psmouse.hgpk_mode=GlideSensor defaults the XO-1 touchpad to its capacitance-sensor mode
-\ (A-67 / K5): libinput then classifies it as a touchpad and the X InputClass snippet in
-\ board/common/post-build.sh enables tap-to-click. Both cmdlines carry it (normal AND trial):
-\ one source of truth, and a trial boot keeps the same pointer behaviour. Kernels without the
-\ hgpk fix ignore the parameter harmlessly.
+\ The XO-1 touchpad stays in its default Mouse mode. GlideSensor (A-67, set here from 2026-12-15) reported
+\ touches but no position on the real pad, so the pointer never moved; the owner's probe and live switch back
+\ to Mouse proved it (O15, A-103, 2026-12-17). Do not add psmouse.hgpk_mode back without a hand test.
 : om-boot-xo1  ( -- )
    om-alt?  if
       cr ." BEETX: XO-1 (x86) -- ALTERNATE (one boot): \boot\bzalt.xo1" cr
       " ${DN}\boot\bzalt.xo1" expand$  to boot-device
-      " console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6 psmouse.hgpk_mode=GlideSensor xo.alt=1 panic=10 panic_on_oops=1 softlockup_panic=1"
+      " console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6 xo.alt=1 panic=10 panic_on_oops=1 softlockup_panic=1"
    else
       cr ." BEETX: XO-1 (x86) -- loading \boot\bzimage.xo1" cr
       " ${DN}\boot\bzimage.xo1" expand$  to boot-device
-      " console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6 psmouse.hgpk_mode=GlideSensor"
+      " console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6"
    then
    to boot-file
    " "  to ramdisk
