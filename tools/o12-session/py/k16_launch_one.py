@@ -13,6 +13,7 @@ stdout: K16,name,click_epoch,window_epoch,elapsed_s,bundle,aid | K16,NAME,,,,TIM
 exit 0 when the window appeared, 2 on timeout/find-fail.
 """
 import ctypes
+import os
 import sys
 import time
 
@@ -189,7 +190,14 @@ xtst.XTestFakeMotionEvent(d, -1, xy[0], xy[1], 0)
 x11.XSync(d, 0)
 time.sleep(0.15)
 t0 = time.time()
-for _ in range(2):  # human-style double-click (K10: rows/icons open on dclick)
+# D28 dry run, bug 11: K10's "rows/icons open on dclick" predates the flush
+# fix; on the v02zy image family a SINGLE click already activates the row
+# (verified live: one click -> exactly one window + exactly one zygote
+# child), so the second press launched a SECOND instance -- every View
+# launch measured two activities. K16_CLICKS keeps the K10-proven default
+# for the O12/V1 session callers; k8-mem.sh passes K16_CLICKS=1.
+NCLICKS = int(os.environ.get("K16_CLICKS", "2"))
+for _ in range(NCLICKS):  # human-style click(s), K10: rows/icons open on click
     xtst.XTestFakeButtonEvent(d, 1, 1, 0)
     time.sleep(0.12)
     xtst.XTestFakeButtonEvent(d, 1, 0, 0)

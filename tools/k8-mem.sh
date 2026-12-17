@@ -185,10 +185,31 @@ cmdline_pids() {  # $1=pattern (grep -q on the NUL-stripped cmdline)
     done
 }
 
-find_zygote() {  # -> "pid ruid" of the zygote.py process, or ""
+find_zygote() {  # -> "pid ruid" of the REAL zygote, or ""
+    # D28 dry run, bug 10: the zygote's children never exec (they repoint
+    # sys.argv and call activityinstance.main()), so a child's /proc/cmdline
+    # is IDENTICAL to the zygote's. A plain cmdline grep therefore matches
+    # children too -- and the /proc glob iterates LEXICALLY, so a child with
+    # a lex-smaller pid than the zygote wins (VM dry run: the Calculate
+    # child 1478 beat the real zygote 182; hit_evidence then compared the
+    # child's children -- always empty -- and the zygote-1/2 samples carried
+    # the activity process as "zygote" while the real zygote went unmeasured).
+    # Fix: collect every candidate, then return the TREE ROOT -- the
+    # candidate whose parent is not itself a candidate.
+    _cands=""
     for _p in /proc/[0-9]*/cmdline; do
         _pid=${_p#/proc/}; _pid=${_pid%/cmdline}
         if (tr '\0' ' ' < "$_p") 2>/dev/null | grep -q "zygote\.py"; then
+            _cands="$_cands $_pid"
+        fi
+    done
+    for _pid in $_cands; do
+        _pp=$(awk '/^PPid:/{print $2}' "/proc/$_pid/status" 2>/dev/null)
+        _is_child=0
+        for _c in $_cands; do
+            [ "$_c" = "$_pp" ] && _is_child=1
+        done
+        if [ "$_is_child" = 0 ]; then
             _uid=$(awk '/^Uid:/{print $2}' "/proc/$_pid/status" 2>/dev/null)
             echo "$_pid ${_uid:-?}"
             return 0
@@ -304,7 +325,10 @@ view_launch() {  # $1=name $2=scenario
     # Idempotent ("LISTVIEW already"); k16 stays the authority on click->window.
     _lv=$(as_user "python3 '$TOOLS/ensure_list_view.py' '$_name' 60" 2>"$EV/listview-$_name.err")
     log "listview $_name: $(printf '%s' "$_lv" | tr '\n' ' ')"
-    _out=$(as_user "python3 '$TOOLS/k16_launch_one.py' '$_name' '$LAUNCH_TIMEOUT'" 2>"$EV/k16-$_name.err")
+    # K16_CLICKS=1 -- dry-run bug 11: on the v02zy image family a single
+    # click activates the row; k16's default double-click launched two
+    # instances per View launch (two zygote children, distorted pss sums).
+    _out=$(as_user "K16_CLICKS=1 python3 '$TOOLS/k16_launch_one.py' '$_name' '$LAUNCH_TIMEOUT'" 2>"$EV/k16-$_name.err")
     printf '%s\n' "$_out" >> "$EV/k16-$_name.out"
     _line=$(printf '%s\n' "$_out" | grep '^K16,' | tail -1)
     VL_S=$(printf '%s' "$_line" | cut -d, -f5)
