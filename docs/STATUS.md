@@ -35,6 +35,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Hermes went quiet overnight (check-in 11:45 UTC):** no push since 09:41 UTC (D18), so A-103/A-104 (the v0.1
+  fixes) were not picked up by 11:45. If it is still quiet when you read this, start a fresh chat with the briefing
+  in `docs/HERMES-START.md` section 5; the work is all written down in A-103/A-104.
 - **v0.1 hand test failed, both causes found (O14/O15, 2026-12-17 ~10:00 UTC):** the pad moved no pointer and the
   sun keys did nothing. Your probe showed the pad (in the "GlideSensor" mode our images set) sends touches but no
   position, and the sun keys send F9/F10, which modern Sugar ignores. Mouse mode moved the pointer live. Overnight
