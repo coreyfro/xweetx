@@ -29,6 +29,10 @@ Instruction: 44
 # >    restart only if O15 says otherwise.
 # > 5. O13 is dropped (ceca82e3 has the same faults); the owner writes N26's image (O16) and re-runs the test.
 # > 6. Lesson for the record: "classified correctly" is not "works under a finger". Any input change gets a
+# > ADDENDUM 1 (~10:30 UTC), O15 probe output from the owner: sun keys = KEY 67 / 68 (F9 down, F10 up), CONFIRMED,
+# >   so D29 as written. Pad in GlideSensor: only KEY 330 (BTN_TOUCH) down/up per touch, NO ABS position events at
+# >   all, so the pad reports contact but no position: the pointer cannot move. GlideSensor is out; N26 drops it.
+# >   Start N26 with both fixes now; the owner's live Mouse-mode check only confirms.
 # >    hand check before it reaches a v0.1 candidate.
 #
 # > Architect note A-102 (2026-12-17 ~09:55 UTC): D27 + D18 ACCEPTED; D27's F2 IS A FALSE ALARM; SCOPE THE PYGOBJECT PATCH. Ack as "A-102".
