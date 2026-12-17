@@ -1,0 +1,1 @@
+CLICKED 600 450 btn=1 dclick=0

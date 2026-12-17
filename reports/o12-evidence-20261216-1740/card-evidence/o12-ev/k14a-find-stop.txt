@@ -1,0 +1,7 @@
+HIT 562 567 76 45 button Stop
+HIT 562 567 76 45 button Stop
+HIT 1093 0 53 53 button Stop
+HIT 1093 0 53 53 button Stop
+HIT 1093 0 53 53 button Stop
+HIT 1093 0 53 53 button Stop
+CENSUS apps=6 frames=12 total=379
