@@ -1,0 +1,24 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# sugar-zygote -- session-side starter for the WP-13 activity zygote (N25).
+# xweetx-session runs this once per boot, as the session user, before the
+# first session; it can also be run by hand. Idempotent: if a zygote is
+# already serving the socket, exit 0 without starting a second one (zygote.py's
+# serve() unlinks the socket path before binding -- a second starter would
+# steal a LIVE socket from the running zygote). The socket formula matches the
+# sugar-activity3 client's default (/tmp/sugar-zygote-<euid>.sock).
+# If the zygote dies later, nothing restarts it: the client falls back to a
+# normal launch per miss (D26 proof) -- that fallback IS the error path.
+# Log: $SUGAR_ZYGOTE_LOG (xweetx-session passes the session user's home
+# explicitly), else ~/.sugar-zygote.log.
+set -u
+SOCK="${SUGAR_ZYGOTE_SOCKET:-/tmp/sugar-zygote-$(id -u).sock}"
+LOG="${SUGAR_ZYGOTE_LOG:-${HOME:-/tmp}/.sugar-zygote.log}"
+if python3 -c 'import socket, sys
+s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+s.settimeout(2)
+s.connect(sys.argv[1])' "$SOCK" 2>/dev/null; then
+	echo "sugar-zygote: already serving $SOCK" >>"$LOG" 2>/dev/null
+	exit 0
+fi
+exec /usr/bin/python3 /usr/lib/sugar-zygote/zygote.py --socket "$SOCK" --log "$LOG"

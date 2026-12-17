@@ -1,0 +1,17 @@
+config BR2_PACKAGE_SUGAR_ZYGOTE
+	bool "sugar-zygote (WP-13 resident activity preloader)"
+	depends on BR2_PACKAGE_SUGAR3
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+	select BR2_PACKAGE_PYTHON3
+	help
+	  The WP-13 zygote (D21 prototype, D26 proof -- A-98): a resident
+	  interpreter that preloads sugar3 + GObject introspection once per
+	  session, so each activity launch forks a warm child instead of
+	  paying the ~14 s import cost. Installs the D26-proven
+	  sugar-activity3 drop-in client (same contract as sugar-toolkit-gtk3's
+	  wrapper: argv/env/cwd relayed, exit status relayed, normal exec on
+	  any miss), the zygote daemon, and the session starter that
+	  xweetx-session runs once per boot, as the session user. Proven
+	  ALL-PASS on nine activities (reports/d26-zygote-proof-2026-12-16.md).
+	  Enabled by the v02zy flavour only (N25); no shipped flavour other
+	  than v02zy carries it.

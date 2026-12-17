@@ -56,6 +56,25 @@ case "$XWEETX_DISPLAY" in
       [ -S "$XSOCK_DIR/X$n" ] || { log "no X server on $XWEETX_DISPLAY after ${X_WAIT}s: not starting a session"; exit 1; } ;;
 esac
 
+# N25/v02zy: the WP-13 activity zygote, if this image ships one
+# (package/sugar-zygote). Started once, as the session user, before the first
+# session: it preloads sugar3 + GI so every activity launch forks a warm child
+# instead of paying the import cost (D26 proof, nine activities ALL-PASS).
+# Not supervised: if it dies, the sugar-activity3 client falls back to a normal
+# launch per miss -- that fallback IS the error path. Flavours without the
+# package skip this block untouched (the starter file simply isn't there).
+# S90 stop kills all user processes, which takes the zygote down with the
+# session (its handler unlinks the socket on the way out).
+if [ -x /usr/bin/sugar-zygote ]; then
+  ZLOG=$HOMEDIR/.sugar-zygote.log
+  if [ -n "$RUNAS" ]; then
+    env HOME="$HOMEDIR" SUGAR_ZYGOTE_LOG="$ZLOG" $RUNAS /usr/bin/sugar-zygote >> "$ZLOG" 2>&1 &
+  else
+    su -s /bin/sh "$XWEETX_USER" -c "export SUGAR_ZYGOTE_LOG='$ZLOG'; exec /usr/bin/sugar-zygote" >> "$ZLOG" 2>&1 &
+  fi
+  log "started the activity zygote (log: $ZLOG)"
+fi
+
 choice() {
   c=$(head -n1 "$CHOICE_FILE" 2>/dev/null | tr -d ' \r')
   case "$c" in xweetx|desktop) echo "$c" ;; *) echo "$XWEETX_DEFAULT" ;; esac
