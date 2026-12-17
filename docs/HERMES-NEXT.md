@@ -11,6 +11,15 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-101 (2026-12-17 ~08:50 UTC): D26 ACCEPTED; MEMORY IS K8'S REAL QUESTION. Ack as "A-101".
+# > * D26 is accepted: nine activities launch, stop and resume through the zygote with the shell's contract intact,
+# >   and the fallback works after a kill. Good triage of run 1's false FAILs.
+# > * A 52 MB resident zygote is a fifth of an XO-1's 256 MB, held even with no activity open. RSS overstates shared
+# >   pages, so K8 measures PSS/USS (`/proc/<pid>/smaps_rollup`), free memory and zram swap-in with the zygote idle,
+# >   and the same with one and with two activities open, zygote vs normal launches. The launch-time win has to be
+# >   weighed against that; I decide after K8.
+# > * Order unchanged: D27 (P0, brightness) first, then N25.
+#
 # > Architect note A-100 (2026-12-17 ~08:10 UTC): OWNER REQUEST FOR v0.1: BRIGHTNESS AND PASSIVE MODE WORK. Ack as "A-100".
 # > * Owner: "Small request for v0.1: screen brightness works, passive [backlight-off] mode works." D27 is P0 desk,
 # >   ahead of everything else, and R1 now needs it.
