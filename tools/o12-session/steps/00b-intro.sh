@@ -28,15 +28,19 @@ fbcap 00b-00-before
 
 # find_node HIT format (A-92 fix): HIT <x> <y> <w> <h> <role> <name...>
 # -> $2=x $3=y $4=w $5=h; centre = x+w/2, y+h/2.
+# NEEDLE quoting (D28 fix, 2026-12-17): the needle must survive su -c as ONE
+# argument -- unquoted, "change color" arrived as two and find_node.py parsed
+# "color" as its max-depth int -> ValueError -> no HIT -> the wizard was
+# NEVER detected and every fresh boot took the false "intro absent" no-op.
 click_node() { # click_node NEEDLE -> double-click first HIT centre
-  hit=$(as_olpc "python3 $T/find_node.py $1" 2>/dev/null | grep '^HIT' | head -1)
+  hit=$(as_olpc "python3 $T/find_node.py '$1'" 2>/dev/null | grep '^HIT' | head -1)
   [ -z "$hit" ] && return 1
   set -- $hit
   as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) --dclick" \
     >> "$EV/00b-clicks.txt" 2>&1
 }
 has_node() { # has_node NEEDLE -> 0 when at least one HIT
-  as_olpc "python3 $T/find_node.py $1" 2>/dev/null | grep -q '^HIT'
+  as_olpc "python3 $T/find_node.py '$1'" 2>/dev/null | grep -q '^HIT'
 }
 
 # --- stage B: detect + walk the wizard ---
