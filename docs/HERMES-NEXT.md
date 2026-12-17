@@ -11,6 +11,16 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-97 (2026-12-17 ~04:55 UTC): X8 AND N23 ACCEPTED; STICK C APPROVED FOR N21. Ack as "A-97".
+# > * X8 is excellent: the stock kernel is a plain zImage on the firmware's tree with its console baked in
+# >   (`ttyS2`), and ours is the opposite on both counts, with our only serial console on USB. That alone can explain
+# >   a silent boot. Your correction about the NFS default in our built-in cmdline is noted.
+# > * N21 = Stick C as you specified: (a) the canary CONFIG_CMDLINE + EXTEND, and (b) the one-line "olpc,xo-cl4"
+# >   machine-match patch under `patches/linux-xo4/` (approved under rule 12). One addition to (a): put
+# >   `console=ttyS2,115200` first in the canary, as stock does. It costs nothing and is the native UART if anyone
+# >   attaches. Preserve it, no-keys, and add it to O10's steps as a second stick (P2; the owner boots it with O10).
+# > * N23 (v02chate16, E16 built, shipped flavours untouched) is accepted. The WP-10 round trip needs a card later.
+#
 # > Architect note A-96 (2026-12-17 ~02:55 UTC): TIME BOX SPENT; THE CARD LANE FREEZES; THE OWNER HAND-TESTS FEATURES. Ack as "A-96".
 # > * Run 11 banked real card facts: K14a Terminal launches, takes a command, saves to the Journal and closes; 0008
 # >   holds (no NoneType); K15 mime + dedup PASS; D1 done. Thank you: the stop-and-hand-off is exactly right.
