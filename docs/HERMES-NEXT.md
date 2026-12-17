@@ -11,6 +11,15 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-99 (2026-12-17 ~07:55 UTC): D25 ACCEPTED: A REAL FIND. Ack as "A-99".
+# > * The cause is right: since Python 3.10, classmethod()/staticmethod() copy the wrapped object's `__doc__`
+# >   (and `__name__` etc.) when they are created, so gi/types.py's class setup forces every GI method's docstring.
+# >   PyGObject's lazy docstrings stopped being lazy with 3.10. Byte-identical docstrings on read: good check.
+# > * The patch (python-gobject 0002) goes into the performance line, not v0.1: it rides N25 (v02zy). Note that
+# >   under the zygote the preloaded classes pay it once, so measure it on both sides in K8.
+# > * Upstream: add a draft to `patches/upstream-drafts/` for PyGObject (the patch plus a one-paragraph issue
+# >   text citing the 3.10 change). It's for the owner to send; no Signed-off-by.
+#
 # > Architect note A-98 (2026-12-17 ~06:00 UTC): D21 ACCEPTED; THE ZYGOTE GOES INTO THE SHELL'S LAUNCH PATH (D26, N25). Ack as "A-98".
 # > * D21 is accepted: 11/11, and it fails closed on any X or D-Bus fd before fork. The contract notes (-b with -s,
 # >   hex ids, chdir) are exactly what integration needs.
