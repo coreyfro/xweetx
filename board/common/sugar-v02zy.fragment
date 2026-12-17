@@ -11,10 +11,11 @@
 # import cost (D26: nine activities ALL-PASS; the preload is paid once, zygote
 # RSS 51940->52076 KB across 10 launches). python-gobject 0002 (A-99: the
 # lazy-docstring fix "rides N25") ships in this build via
-# patches/global/python-gobject/ (moved from patches/ask/ with the
-# architect's approval); note it applies to EVERY build from now on -- the
-# frozen v0.1 image is untouched (never rebuilt), flagged in
-# reports/HERMES-STATUS.md. NB: no prose line here may START with "# BR2_" --
+# patches/perf/python-gobject/, scoped to THIS flavour by the
+# global-patch-dir line in the delta below (A-102, 2026-12-17: moved out
+# of patches/global/ so a v0.1 respin never picks it up untested; the running
+# N25 build d3b9ebb7 predates the move and is unaffected -- same patch, same
+# output). NB: no prose line here may START with "# BR2_" --
 # build.sh's survival check requires every ^(BR2_|# BR2_) line to exist
 # verbatim in .config. This is K8's card image after O14 (A-98):
 # scripts/mk-v02-sdimage.sh v02zy cuts output/sdimage-v02zy/
@@ -25,6 +26,19 @@
 #
 # N25 delta (A-98, 2026-12-17):
 BR2_PACKAGE_SUGAR_ZYGOTE=y
+#
+# A-102 scoping delta (2026-12-17): python-gobject 0002 moves from
+# patches/global/python-gobject/ to patches/perf/python-gobject/, and this
+# flavour adds patches/perf to the global patch search path. The line
+# overrides packages.fragment's global-only value for v02zy only (build.sh
+# appends the flavour fragment after the defconfig, so the last assignment
+# wins; pkg-utils.mk expands each space-separated dir). Every other flavour
+# keeps global-only and never sees 0002 -- a v0.1 respin stays untested by
+# it. Patch collection (pkg-utils.mk pkg-patch-hash-dirs/pkg-patches-list):
+# PKGDIR first, then each BR2_GLOBAL_PATCH_DIR dir in the order given here
+# (global, then perf); 0001 (global) and 0002 (perf) touch disjoint files,
+# so their relative order cannot conflict either way.
+BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/patches/global $(BR2_EXTERNAL_OLPC_MODERN_PATH)/patches/perf"
 #
 # Sugar v02-chat flavour: Instruction 43 B6 (approved by Corey, Instruction 44 item 4,
 # 2026-12-13) = the v02 fragment below, verbatim, plus BR2_PACKAGE_TELEPATHY_GABBLE=y
