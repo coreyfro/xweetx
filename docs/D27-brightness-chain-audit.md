@@ -51,6 +51,26 @@ mkusers at finalize → the v02zy image will contain olpc out of the box**, and
 `S90xweetx-session` → `xweetx-session` will start Sugar as olpc on a fresh card with no
 chroot step. This is a v02zy improvement over every prior flavor; verify post-build (V1).
 
+**F2 CORRECTED (A-102, architect 2026-12-17 ~09:55 UTC; evidence cron-0200):** F2 is
+wrong — mkusers never touches `output/target`. It runs inside each filesystem's fakeroot
+script on that filesystem's own copy (Buildroot `fs/common.mk:179`, where `$(TARGET_DIR)`
+is `fs/<type>/target`), so `output/target/etc/passwd` lacks `olpc` in EVERY build while
+every image carries it. Direct evidence (debugfs on the image's own partition 2, extracted
+to the Pi because dd/smarty lack the tools):
+- `ceca82e3` (N24, the v0.1 candidate): the extracted partition's sha256
+  `f84fe480863f...` equals smarty's genimage input `sdimage-v02chat-ceca82e3/input/xo1-rootfs.ext4`
+  byte-for-byte, and its `/etc/passwd` carries `olpc:x:1000:1000:OLPC user:/home/olpc:/bin/sh`
+  with `audio:x:29:olpc` + `video:x:28:olpc` in `/etc/group`. The "older images lack the
+  olpc user" claim is disproved on the image itself.
+- `d3b9ebb7` (N25 v02zy): same result — olpc present with video+audio; the partition's
+  sha256 `20de9dcf50ab...` equals the build log's `rootfs.ext2` hash (partition = the
+  buildroot fs image, byte-identical).
+This audit's mkusers verification ran against a COPY of the target dir (above), never
+`output/target` itself, so no tree drifted from what the fs step expects. V1 as originally
+written (grep `output/xo1-v02zy/target/etc/passwd`) would have checked the wrong tree; the
+image-level debugfs check above supersedes it and passes. Card sessions' `xo-sugar-chroot`
+adduser path was belt-and-braces, not the only reason Sugar ran as olpc.
+
 **F3 — No sugar-backlight-helper and no pkexec ship (by design).** The model falls back
 to direct sysfs writes (our patch 0002), which the video-group permissions cover. The
 `_setup()` pkexec path is skipped silently. Nothing to fix; noted so nobody "restores"
