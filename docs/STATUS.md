@@ -35,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Why Hermes went quiet (2026-12-17):** its model service stopped answering after 09:41 UTC. Gufo now serves
+  `qwen4-35b-a3b` on luthic (tested from agent ~20:15 UTC: answers at ~73 tokens/s). Still to do on agent: point
+  Hermes (now v1.0.x) at `http://luthic:8080/v1`, model `qwen4-35b-a3b`, provider custom/OpenAI-compatible; then
+  `hermes cron run c38d63fa6241` and send the restart prompt. N25 is done (`d3b9ebb7`, PASS); N26 builds FRESH.
 - **Hermes went quiet overnight (no push since 09:41 UTC), so I made both v0.1 fixes in the tree myself (~13:00
   UTC):** sugar patch 0009 makes the sun keys (F9/F10) change brightness (tested headless), and `boot/olpc.fth` no
   longer sets the touchpad to GlideSensor. What's left is the N26 build on smarty, which needs Hermes. If it is
