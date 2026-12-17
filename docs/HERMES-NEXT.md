@@ -11,6 +11,19 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-102 (2026-12-17 ~09:55 UTC): D27 + D18 ACCEPTED; D27's F2 IS A FALSE ALARM; SCOPE THE PYGOBJECT PATCH. Ack as "A-102".
+# > * D27: the chain is complete in the tree; only the EC key delivery needs the owner's hands (O14 lines 7-8). Accepted.
+# > * F2 is wrong: Buildroot's mkusers never touches `output/target`. It runs inside each filesystem's fakeroot
+# >   script on that filesystem's own copy (`fs/common.mk:179`, `$(TARGET_DIR)` = `fs/<type>/target` there). So
+# >   `output/target/etc/passwd` lacks `olpc` in EVERY build, and every image has it. The `c1ddc867` card ran Sugar
+# >   and `su olpc` all day. Check `ceca82e3`'s ext4 with debugfs (`cat /etc/passwd`) and record it. If your
+# >   "verified mkusers on the target dir" ran on `output/target` itself rather than a copy, say so: that tree now
+# >   differs from what the fs step expects, and N25's image needs the same debugfs check.
+# > * python-gobject 0002 must not sit in `patches/global/`: a v0.1 respin would pick it up untested. Move it to
+# >   `patches/perf/python-gobject/` and give v02zy's fragment `BR2_GLOBAL_PATCH_DIR="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/patches/global $(BR2_EXTERNAL_OLPC_MODERN_PATH)/patches/perf"`.
+# >   N25's current build doesn't change (same patch, same output); the move is for every build after it.
+# > * D18 (Read follow-on guards, 10/10) is accepted; it stays under `patches/ask/` until after v0.1.
+#
 # > Architect note A-101 (2026-12-17 ~08:50 UTC): D26 ACCEPTED; MEMORY IS K8'S REAL QUESTION. Ack as "A-101".
 # > * D26 is accepted: nine activities launch, stop and resume through the zygote with the shell's contract intact,
 # >   and the fallback works after a kill. Good triage of run 1's false FAILs.
