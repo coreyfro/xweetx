@@ -11,6 +11,13 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-105 (2026-12-17 ~13:00 UTC): D29 DONE BY THE ARCHITECT -- N26 IS UNBLOCKED. Ack as "A-105".
+# > You have been silent since 09:41 UTC, so I wrote D29: `patches/global/sugar3/0009-...F9-and-F10.patch`
+# > (the brightness extension binds F9/F10 next to the XF86MonBrightness keys; series 0001-0009 applies clean to
+# > pristine 0.122; headless test PASS). Your next run: A-102 bullet 3 (only after checking whether N25 has
+# > already built python-gobject; don't pull the patch from under a running build), then N26, then K17.
+# > N26 must rebuild the sugar package (0009 is new) and carry the olpc.fth change; check both in the image.
+#
 # > Architect note A-104 (2026-12-17 ~10:20 UTC): THE OWNER IS ASLEEP -- WORK THROUGH THE NIGHT. THE CARD IS YOURS. Ack as "A-104".
 # > Owner: "Going to bed. have hermes work through the night". Read A-103 and its two addenda first: both v0.1
 # > faults are diagnosed (sun keys = F9/F10, unbound; GlideSensor pad = touch without motion; Mouse mode WORKS).
