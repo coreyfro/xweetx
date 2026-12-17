@@ -1,0 +1,26 @@
+total journal objects: 10
+matching (terminal): 4
+---
+  uid       : 5eda7c07-0541-46cd-b4a7-b2b8a3d0e7d7
+  title     : 'Terminal Activity'
+  mime_type : 'text/plain'
+  file_path : /home/olpc/.sugar/default/data/5eda7c07-0541-46cd-b4a7-b2b8a3d0e7d7_hi6uhknx
+  file size : 333 | head: b'{"curren'
+---
+  uid       : 5801c374-9e1e-4a2c-92f7-8efe4debe997
+  title     : 'Terminal Activity'
+  mime_type : ''
+  file_path : (none)
+  file_path does NOT exist on disk
+---
+  uid       : 6f143c64-d6c9-4378-928d-bcfed6c79cb0
+  title     : 'Terminal Activity'
+  mime_type : 'text/plain'
+  file_path : /home/olpc/.sugar/default/data/6f143c64-d6c9-4378-928d-bcfed6c79cb0_kc969rgo
+  file size : 339 | head: b'{"curren'
+---
+  uid       : e7a82df0-af1f-4f6f-b4d0-88f02d7aa8c6
+  title     : 'Terminal Activity'
+  mime_type : ''
+  file_path : (none)
+  file_path does NOT exist on disk

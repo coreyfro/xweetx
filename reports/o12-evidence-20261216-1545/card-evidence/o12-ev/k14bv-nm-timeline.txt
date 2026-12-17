@@ -1,0 +1,5 @@
+enp0s15f5u2:connected
+wlp0s15f5u1:connected
+lo:connected (externally)
+sit0:unmanaged
+--- poll 19

@@ -1,0 +1,12 @@
+PASS session-env SESSION pid=250 prio=1 cmd=python3 -m jarabe.main
+INFO ds-baseline total objects before: 8
+INFO list-view LISTVIEW already;WAIT Terminal HIT;
+INFO icon-hit HIT 113 397 294 54 table_cell Terminal Utilities, System (clicking 260,424)
+PASS launch Terminal window appeared: FOUND 1797463149.515 e00002 org.laptop.Terminal 52b74fb8830cf0e38855f5907caf03ed373c0971
+PASS command shell executed 'touch /tmp/o12-k14a-marker' (file exists)
+INFO stop-click HIT 1093 0 53 53 button Stop (clicking 1119,26)
+FAIL closed Terminal window still present after close attempts (win_count evidence)
+PASS journal-entry 2 new object(s) after close (metadata in k14a-ds-after.txt)
+INFO saved-title Terminal Activity
+FAIL resume resume window not seen (rc=2: TIMEOUT)
+RESULT 01-k14a pass=4 fail=2

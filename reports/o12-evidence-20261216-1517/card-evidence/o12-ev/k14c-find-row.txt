@@ -1,0 +1,4 @@
+HIT 113 397 294 54 table_cell Terminal Utilities, System
+HIT 0 0 1200 900 frame Terminal Activity
+HIT 0 92 1185 808 terminal Terminal
+CENSUS apps=3 frames=3 total=151
