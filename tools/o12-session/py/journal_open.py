@@ -61,7 +61,23 @@ while time.time() - t0 < 15 and not opened:
     else:
         time.sleep(1.5)
 
-# 2) detail view -> Resume button
+# 1b) keyboard activation — A-95 keys-over-AT-SPI: if ShowObject revealed
+# the detail view, Return should trigger its default action (Resume). This
+# path needs NO AT-SPI (run 11: the registry stopped reporting the Resume
+# button even though the call succeeded). Untested on hardware yet — run
+# 12/evidence will say which layer fires.
+if not opened:
+    sh("python3 %s/xo-xtest.py key Return" % T, 30)
+    print("RETURN-SENT")
+    t0 = time.time()
+    while time.time() - t0 < 20 and not opened:
+        n, w = wins()
+        if n > 0:
+            opened = "via=return-key %s" % w
+        else:
+            time.sleep(1.5)
+
+# 2) detail view -> Resume button (last resort; AT-SPI may be blind)
 if not opened:
     _, o = sh("python3 %s/find_node.py Resume --showing" % T, 120)
     hit = ""
