@@ -87,18 +87,30 @@ Full reasoning in README.md next to the files. Summary:
 - Inert as shipped: only flavours enabling E16 carry the files, so **no
   shipped image changes** (N23 acceptance).
 
-## 5. Build outcome (filled in after the build)
+## 5. Build outcome — GREEN (2026-12-16 19:49:53 PST, attempt 3)
 
-PENDING — build launching on smarty, dedicated mode (smarty idle at launch:
-no model server process, 58 GB available, no tmux/builds running; same
-condition N24 ran under today). Log:
-`~/Build/Apps/build-logs/n23-e16-20261216.log`.
+Log: `~/Build/Apps/build-logs/n23-e16-20261216.log` (all three attempts in the
+one file, mapped by the `== N23 launch ==` banners). Flavour v02chate16, output
+`output/xo1-v02chate16`, dedicated mode (-j12 under a MemoryMax=24G scope;
+smarty idle at every launch: no model server process, 53–71 GB available).
 
-## 6. Acceptance check (N23)
+| # | launch | rc | cause | fix |
+|---|--------|----|-------|-----|
+| 1 | 18:59:16 | 4 | fragment survival gate: a header **prose** line starting `# BR2_PACKAGE_E16=y` — the gate requires every `^(BR2_|# BR2_)` fragment line to exist verbatim in `.config` (it also police-checks `# ... is not set` comments), prose can never match. The four real delta symbols survived → Config.in wiring sound. Fail-fast did its job (~1 s). | reworded header (`c262c87`) |
+| 2 | 19:01:41 | 2 | e16 target-install: `E16_INSTALL_TARGET_CMDS += $(E16_INSTALL_XO_KEYMAP)` after the eval. pkg-autotools pre-defines that variable behind an `ifndef`; `+=` appends after its trailing newline **without re-tabbing**, so the untabbed lines inside the `pkg-generic.mk:364` recipe expansion were re-parsed as make goals → `No rule to make target '<keymap dir>'`. e16 itself compiled clean (configure + build passed). | moved to `E16_POST_INSTALL_TARGET_HOOKS +=` — sanctioned hook point, `$(call $(hook))` preserves the tabbed define body as recipe lines (acpid/apache precedent); default `make install` untouched (`096d70e`) |
+| 3 | 19:44:51 | **0** | incremental resume, FRESH=0: build.sh stamps `.config.built` *before* make and the config was unchanged, so the drift guard passed legitimately; e16's compile stamps were intact → only the install steps re-ran, then the remaining packages. Attempt-3 wall time **5 m 02 s** (attempt 2 had already built the fresh tree to e16's install, ~38 m). | — |
 
-- [ ] E16 package recipe exists and builds on smarty
-- [ ] XO keymap ships with the package (inert data + README)
-- [ ] scratch flavour builds; check-elf PASS; probes green
-- [ ] no image change to any shipped flavour (no sdimage step for this
-      flavour; git diff touches only new files + additive build.sh/Config.in
-      lines; no existing fragment/defconfig modified)
+Final evidence (log):
+- `xo1: scanned 600 ELF files; SSE problems: 0; half-float imports: 0; 3DNow! instructions: 0` → `PASS`
+- `import probe: OK` · `chat-stack probe: OK (…/xo1-v02chate16/target/usr/lib/telepathy/gabble-0)` · `ssl probe: OK, OpenSSL 3.6.2` · `kernel config check ok`
+- `v02chate16: no SD image (scratch flavour; check-elf + the e16 binary are the milestone)`
+- `target/usr/bin/e16`: ELF 32-bit LSB pie executable, Intel i386, dynamically linked, interpreter `/lib/ld-musl-i386.so.1`, stripped, 718,600 bytes
+- `target/usr/share/xweetx/e16-xo-keymap/`: `bindings.cfg` (4,546 B) + `README.md` (3,483 B)
+- e16 configure (its own log section): imlib2 ≥ 1.2.0 **yes**; pangoxft gobject-2.0 **yes**; xft **yes**; xrender **yes**; dbus-1 **yes** (auto-detects — all four already in the v02chat stack, as the recipe predicted); all seven explicit disables on the command line (`--disable-sound/-sm/-zoom/-xsync/-composite/-xrandr/-mans`); zero ALSA checks inside e16's section (sound genuinely off)
+
+## 6. Acceptance check (N23) — all met, verified 2026-12-16 19:55 PST
+
+- [x] **E16 package recipe exists and builds on smarty** — `package/e16/` (Config.in sources it from the root Config.in; e16.mk; e16.hash sha256 `031c8b776bde…767add`, tarball verified on smarty after transfer). DR16 1.0.32 compiles clean; `usr/bin/e16` in target (i386/musl, 718,600 B); check-elf PASS.
+- [x] **XO keymap ships with the package (inert data + README)** — `support/xo-keymap/` in-repo (upstream bindings verbatim + one PROPOSED additive `CA-T → xterm`); installed to `/usr/share/xweetx/e16-xo-keymap/` only where E16=y (postcheck listing: bindings.cfg + README.md). Hardware verification deferred per the A-96 card freeze; activation is the architect's call (README lists the options). Nothing in any shipped image depends on it.
+- [x] **Scratch flavour builds; check-elf PASS; probes green** — rc=0 at 19:49:53; 600 ELF files scanned, 0 SSE problems, 0 half-float imports, 0 3DNow!; import/chat-stack/ssl/kernel probes all OK.
+- [x] **No image change to any shipped flavour** — explicit `no SD image` line for v02chate16; `git diff --name-only <pre-N23>..HEAD -- board/common/sugar-v02{,cy,chat}.fragment configs/` = **0 files**; config-level minimal-delta proof: `.config.built` diff v02chat vs v02chate16 = the VERSION stamp plus exactly `BR2_PACKAGE_E16=y` and `BR2_PACKAGE_IMLIB2{,_JPEG,_PNG,_X}=y` (_X auto-selected by imlib2's own Config.in) — nothing else.
