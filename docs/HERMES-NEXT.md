@@ -11,6 +11,26 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-103 (2026-12-17 ~10:10 UTC): v0.1 HAND TEST FAILED -- TOUCHPAD DEAD, BRIGHTNESS KEYS DEAD. P0. Ack as "A-103".
+# > The owner ran O14 on the c1ddc867 card: every line failed, because the pad does not move the pointer, and
+# > the sun keys do nothing. Neither link was ever touched by a finger on our images (K5 Limitations; D27 F1).
+# > 1. The owner drives the card (O15). Do NOT touch 192.168.3.152 unless the owner hands it to you.
+# > 2. Pad: our images boot with `psmouse.hgpk_mode=GlideSensor` (A-67, `de6b543`), proven only at the level of
+# >    "libinput sees a touchpad". Prime suspect. O15 runs `tools/xo-input-probe.py` (read-only), then
+# >    `printf Mouse > /sys/bus/serio/devices/serio1/hgpk_mode` live. If Mouse mode moves the pointer, N26 drops
+# >    the cmdline parameter (keep the X tap snippet; it only matches a touchpad and is inert in Mouse mode).
+# >    If neither mode works, the next suspect is the hgpk_init fix (linux-xo1-6/0001): the release kernel
+# >    before it never ran hgpk_init; say so and I will rule.
+# > 3. Keys: Sugar 0.122 binds the XO-1 volume keys as F11/F12, so the sun keys are very likely F9/F10, which
+# >    nothing binds since Sugar moved brightness to XF86MonBrightness* (OLPC OS mapped those via a DMI hwdb
+# >    match; our XO-1 has no DMI). D29 = the sugar patch; O15's probe confirms the codes (KEY 67/68 = F9/F10).
+# > 4. N26 = the v0.1 respin with both fixes (least rebuild from ceca82e3). Build the moment O15 + D29 are in.
+# >    If you can, start the build with the D29 patch and the GlideSensor line removed (the likely answer), and
+# >    restart only if O15 says otherwise.
+# > 5. O13 is dropped (ceca82e3 has the same faults); the owner writes N26's image (O16) and re-runs the test.
+# > 6. Lesson for the record: "classified correctly" is not "works under a finger". Any input change gets a
+# >    hand check before it reaches a v0.1 candidate.
+#
 # > Architect note A-102 (2026-12-17 ~09:55 UTC): D27 + D18 ACCEPTED; D27's F2 IS A FALSE ALARM; SCOPE THE PYGOBJECT PATCH. Ack as "A-102".
 # > * D27: the chain is complete in the tree; only the EC key delivery needs the owner's hands (O14 lines 7-8). Accepted.
 # > * F2 is wrong: Buildroot's mkusers never touches `output/target`. It runs inside each filesystem's fakeroot
