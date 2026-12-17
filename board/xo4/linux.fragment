@@ -80,3 +80,16 @@ CONFIG_LEDS_TRIGGERS=y
 # CONFIG_MTD is not set
 # storage LED heartbeat while the XO-4 has no visible console (first boots, 2026-11-12)
 CONFIG_LEDS_TRIGGER_HEARTBEAT=y
+
+# ---- Stick C canary (N21 / architect note A-97): built-in cmdline + EXTEND ----
+# The mmp2 defconfig base ships an NFS-root CONFIG_CMDLINE with
+# CONFIG_CMDLINE_FROM_BOOTLOADER=y. When the appended DTB does not arrive (the
+# H1 hypothesis the stick tests), that junk is all the kernel knows -- no
+# console named for the bench, so silence proves nothing. Replace it with a
+# diagnostic canary and EXTEND it with whatever the boot path does pass (the
+# appended DTB's bootargs carry root=PARTUUID=4f4c5043-03). Console order per
+# A-97: ttyS2,115200 first (the native UART, as stock), then tty0 and the USB
+# serial the bench actually has; maxcpus=1 + loglevel=8 so any printk shows.
+# FROM_BOOTLOADER and EXTEND are one Kconfig choice: olddefconfig flips it.
+CONFIG_CMDLINE="console=ttyS2,115200 console=tty0 console=ttyUSB0,115200 root=PARTUUID=4f4c5043-03 rootwait maxcpus=1 loglevel=8"
+CONFIG_CMDLINE_EXTEND=y
