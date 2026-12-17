@@ -14,6 +14,14 @@
 set -u
 SOCK="${SUGAR_ZYGOTE_SOCKET:-/tmp/sugar-zygote-$(id -u).sock}"
 LOG="${SUGAR_ZYGOTE_LOG:-${HOME:-/tmp}/.sugar-zygote.log}"
+# If the chosen log exists but is not writable, fall back to /tmp instead of
+# dying: zygote.py os.open()s --log O_WRONLY and a failure kills the zygote
+# before it ever listens (D28 VM dry run hit exactly this with a root-owned
+# leftover from the pre-fix boot chain; xweetx-session repairs ownership at
+# boot, this is the belt-and-braces for manual runs).
+if [ -e "$LOG" ] && [ ! -w "$LOG" ]; then
+	LOG="/tmp/.sugar-zygote-$(id -u).log"
+fi
 if python3 -c 'import socket, sys
 s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
 s.settimeout(2)
