@@ -28,8 +28,9 @@ what was missing is the e16 binary itself and an XO-oriented keymap.
   ChangeLog; matches the project download page checked the same day), latest
   stable. Downloaded from the project's official SourceForge files area:
   `https://sourceforge.net/projects/enlightenment/files/e16/1.0.32/e16-1.0.32.tar.gz`
-  sha256 `031c8b7710a5290946d8a4e1e0838a3f69d68945b5419392e57e7630668e4a7a`
-  (2.4 MB; recorded in `e16.hash`; pre-seeded into smarty's `dl/`).
+  sha256 `031c8b776bde05433e80519c785693d51f25a55fa370eabc0913468a04767add`
+  (2,426,206 bytes; recorded in `e16.hash`; pre-seeded into smarty's `dl/`,
+  hash re-verified on smarty after transfer).
 - **License**: MIT-style (COPYING: the standard "permission is hereby
   granted … AS IS" terms). `E16_LICENSE = MIT`.
 - **Hard deps per configure.ac**: X11, Xext, Imlib2 >= 1.2.0 (themes/icons;
