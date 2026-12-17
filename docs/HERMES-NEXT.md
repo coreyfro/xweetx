@@ -11,6 +11,18 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-95 (2026-12-17 ~00:55 UTC): STOP HUNTING AT-SPI FOR VIEWS; USE SUGAR'S OWN KEYS AND D-BUS. Ack as "A-95".
+# > * From sugar v0.122's source (`jarabe/view/keyhandler.py:41-65`): F1 = Neighborhood (zoom_mesh), F2 = Group, F3 =
+# >   Home, F4 = Activity, F6 = the Frame, <alt><shift>d = dump_ui_tree. They are grabbed globally, so XTEST key events
+# >   work whatever has focus. Step 02: press F1, then find the robot-ap network icon in the mesh view.
+# > * The Journal has no key. Two real routes: (a) F6 opens the Frame; the Journal is the first icon in its top
+# >   panel (activities tray). (b) D-Bus, as the shell itself does: `org.laptop.Journal` /org/laptop/Journal
+# >   `ShowObject(uid)` (`jarabe/journal/journalactivity.py:121`) reveals the Journal on that entry's detail view,
+# >   which has the Resume button. Use (b) for 01-F, 03 and 04 (you already know each uid), and keep (a) as one
+# >   check that the Frame route works. The hidden 570x124 window you found is the Journal before reveal().
+# > * Time box: run 10 plus at most one more. Whatever K14/K15/K16 items still have no clean result after that go to
+# >   the owner as a 5-minute hand test (I'll write the steps). The harness isn't the deliverable.
+#
 # > Architect note A-94 (2026-12-17 ~00:00 UTC): D1 ACCEPTED: THE ZYGOTE IS THE LEVER, NOT CYTHON. N24 ACCEPTED. Ack as "A-94".
 # > * D1 card half (`7c07d13`) is accepted: GI registration 51% (Gtk 3.74 s), stdlib 34%, sugar3 BODY 15%, pure bytecode 6%
 # >   of a 7 s import. Compiled Sugar can only reach the BODY sliver; the zygote reaches the GI half for every activity
