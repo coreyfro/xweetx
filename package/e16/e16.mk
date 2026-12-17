@@ -49,10 +49,14 @@ define E16_INSTALL_XO_KEYMAP
 	$(INSTALL) -m 0644 $(E16_SUPPORT_DIR)/xo-keymap/README.md $(TARGET_DIR)/usr/share/xweetx/e16-xo-keymap/README.md
 endef
 
-$(eval $(autotools-package))
+# Install via the sanctioned hook point: pkg-generic.mk expands
+# $($(PKG)_POST_INSTALL_TARGET_HOOKS) with $(call ...) inside the target-install
+# recipe, right after the default `make install` (same pattern as acpid/apache).
+# NOT `E16_INSTALL_TARGET_CMDS += ...`: pkg-autotools pre-defines that variable
+# behind an `ifndef`, and `+=` appends after its trailing newline WITHOUT
+# re-tabbing the block -- untabbed lines inside a recipe expansion get re-parsed
+# as make goals and the install dies with "No rule to make target '<dir>'"
+# (N23 attempt 2, 2026-12-16, log n23-e16-20261216.log).
+E16_POST_INSTALL_TARGET_HOOKS += E16_INSTALL_XO_KEYMAP
 
-# Appended after the default `make install` (pkg-autotools defines the default
-# behind an ifndef, so eval above installed it first; pkg-generic.mk expands
-# INSTALL_TARGET_CMDS inside the install recipe, so these lines run as
-# commands right after it).
-E16_INSTALL_TARGET_CMDS += $(E16_INSTALL_XO_KEYMAP)
+$(eval $(autotools-package))
