@@ -95,8 +95,16 @@ aid_atom = x11.XInternAtom(d, b"_SUGAR_ACTIVITY_ID", 0)
 wtype_atom = x11.XInternAtom(d, b"_SUGAR_WINDOW_TYPE", 0)
 
 
-def find_activity_window():
+def find_activity_window(exclude=frozenset()):
+    """A-93: windows already open BEFORE the click must be excluded — the
+    hidden Journal window carries _SUGAR_ACTIVITY_ID (wtype != launcher),
+    so without a baseline diff every launch 'matched' it instantly and
+    reported a bogus ~0.6 s (run 9: all nine rows carried
+    bundle=org.laptop.JournalActivity). xwaitwin.py diffs against a
+    baseline; this driver must too."""
     for w in windows(d, root):
+        if w in exclude:
+            continue
         aid = prop_str(d, w, aid_atom)
         if not aid:
             continue
@@ -109,6 +117,17 @@ def find_activity_window():
         bundle = bid or aid
         return w, aid, bundle
     return None
+
+
+# baseline snapshot BEFORE any click (windows present now are not launches)
+_baseline = set()
+for _w in windows(d, root):
+    _aid = prop_str(d, _w, aid_atom)
+    if not _aid:
+        continue
+    if prop_str(d, _w, wtype_atom) == "launcher":
+        continue
+    _baseline.add(_w)
 
 
 # ---------- Atspi side: find the icon by name ----------
@@ -179,7 +198,7 @@ x11.XSync(d, 0)
 
 deadline = t0 + TIMEOUT
 while time.time() < deadline:
-    r = find_activity_window()
+    r = find_activity_window(_baseline)
     if r:
         t1 = time.time()
         print("K16,%s,%.3f,%.3f,%.3f,%s,%s"
