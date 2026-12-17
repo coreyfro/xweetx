@@ -1,0 +1,19 @@
+config BR2_PACKAGE_E16
+	bool "e16"
+	depends on BR2_PACKAGE_XORG7 # a window manager needs an X server
+	select BR2_PACKAGE_IMLIB2   # themes and icons; configure only warns without it
+	help
+	  E16 (DR16) is a fast, low-footprint window manager for X11 --
+	  the engine of the Sugar -> E16 desktop switch (SPEC section 9,
+	  WP-10): xweetx-session's "desktop" choice runs
+	  "dbus-launch --exit-with-session e16". Built here for the XO's
+	  Geode-class CPUs: plain C with no SSE (check-elf), no OpenGL
+	  (GLX is a configure default-off and stays off). Sound, session
+	  management, zoom, xsync, composite, xrandr and man pages are
+	  disabled explicitly in e16.mk so the feature set cannot drift
+	  with whatever pkg-config finds; the actual configure summary of
+	  the scratch-flavour build goes in
+	  reports/n23-e16-scratch-flavour-2026-12-16.md. Enabled by the
+	  scratch flavour v02chate16 only; no shipped flavour selects it.
+
+	  https://sourceforge.net/projects/enlightenment/files/e16/
