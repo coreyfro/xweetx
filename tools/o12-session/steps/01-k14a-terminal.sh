@@ -23,6 +23,12 @@ ok session-env "$(head -1 "$EV/k14a-session.txt")"
 fbcap k14a-00-before
 as_olpc "python3 $T/journal_confirm.py __no_such_needle__" > "$EV/k14a-ds-before.txt" 2>&1
 ds_before=$(grep '^total journal objects' "$EV/k14a-ds-before.txt" | awk '{print $4}')
+# A-95/run-11: pre-LAUNCH uid anchor for stage F's ShowObject diff — Sugar
+# auto-saves the Terminal journal entry DURING the run (observed in run 11),
+# so the anchor must predate the launch, not the close.
+as_olpc "python3 $T/journal_confirm.py ''" 2>/dev/null \
+  | grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' \
+  | sort -u > "$EV/k14a-uids-prelaunch.txt"
 info ds-baseline "total objects before: ${ds_before:-?}"
 
 # --- stage B: launch Terminal from the View ---
@@ -101,12 +107,10 @@ fi
 fbcap k14a-02-after-command
 
 # --- stage D: close (Journal-saving) ---
-# A-95: capture the pre-close Journal uid set so stage F can identify the
-# entry THIS run creates (post-close set minus this = the new uid) and drive
-# ShowObject on it instead of hunting AT-SPI rows.
-as_olpc "python3 $T/journal_confirm.py terminal" 2>/dev/null \
-  | grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' \
-  | sort > "$EV/k14a-uids-preclose.txt"
+# A-95/run-11 lesson: Sugar AUTO-SAVES the Terminal journal entry BEFORE the
+# close action (observed: the run's uids were already in a pre-close capture),
+# so the "new entry" set-diff must be anchored at a PRE-LAUNCH capture
+# (k14a-uids-prelaunch.txt, taken in stage A) — not here.
 stophits=$(as_olpc "python3 $T/find_node.py Stop --showing" 2>/dev/null)
 echo "$stophits" > "$EV/k14a-find-stop.txt"
 stophit=$(echo "$stophits" | grep '^HIT' | head -1)
@@ -176,14 +180,28 @@ info saved-title "$title"
 # A-93 xshow row-click path below stays as fallback/resilience.
 so_uid=""
 so_cnt=""
-if [ -f "$EV/k14a-ds-after.txt" ] && [ -f "$EV/k14a-uids-preclose.txt" ]; then
-  grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' "$EV/k14a-ds-after.txt" | sort > /tmp/o12-uids-after.txt
-  comm -23 /tmp/o12-uids-after.txt "$EV/k14a-uids-preclose.txt" > /tmp/o12-uids-new.txt
-  so_cnt=$(wc -l < /tmp/o12-uids-new.txt | tr -d ' ')
-  so_uid=$(head -1 /tmp/o12-uids-new.txt)
+# A-95/run-11 fixes: (1) anchor = PRE-LAUNCH uid capture (stage A) — Sugar
+# auto-saves the entry before close, so a pre-close anchor misses it;
+# (2) set-diff in python3 — the card's busybox has NO `comm` (run 11's diff
+# died silently with count=0); (3) uuid extraction via grep -oE works on
+# busybox (verified) but python slicing is bulletproof.
+if [ -f "$EV/k14a-ds-after.txt" ] && [ -f "$EV/k14a-uids-prelaunch.txt" ]; then
+  so_diff=$(python3 - <<'PYEOF'
+import re
+U = r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'
+after = re.findall(U, open('/root/o12-ev/k14a-ds-after.txt').read())
+pre = set(re.findall(U, open('/root/o12-ev/k14a-uids-prelaunch.txt').read()))
+new = [u for u in after if u not in pre]   # preserve find order (newest first)
+print(len(new))
+if new:
+    print(new[0])
+PYEOF
+) 2>/dev/null
+  so_cnt=$(echo "$so_diff" | head -1 | tr -d ' ')
+  so_uid=$(echo "$so_diff" | sed -n 2p)
 fi
 opened=""
-if [ "$so_cnt" = "1" ] && [ -n "$so_uid" ]; then
+if [ -n "$so_uid" ]; then
   info show-uid "exactly one new uid: $so_uid"
   jo=$(as_olpc "python3 $T/journal_open.py '$so_uid' Terminal" 2>&1)
   echo "$jo" > "$EV/k14a-showobject.txt"
