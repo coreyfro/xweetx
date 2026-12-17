@@ -61,25 +61,39 @@ fi
 
 # --- stage C: open it from the Journal ---
 fbcap k15rt-00-before
-jh=$(as_olpc "python3 $T/find_node.py Journal" 2>/dev/null)
-jhit=$(echo "$jh" | grep '^HIT' | head -1)
-if [ -n "$jhit" ]; then
-  set -- $jhit
-  as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 150" >/dev/null 2>&1
-  sleep 3
+# A-93 (same finding as step 01 stage F): the Journal lives in a HIDDEN
+# window whose rows only materialise once mapped; run 9 "found" a row at
+# INT_MIN phantom coords and timed out 150 s clicking nothing. Map with
+# xshow.py, filter phantoms, double-click, restore.
+jw=$(as_olpc "python3 $T/win_count.py JournalActivity" 2>/dev/null | grep '^WIN' | head -1 | awk '{print $2}')
+if [ -n "$jw" ]; then
+  as_olpc "python3 $T/xshow.py 0x$jw" > "$EV/k15rt-journal-open.txt" 2>&1
+  sleep 2
 fi
 rh=$(as_olpc "python3 $T/find_node.py 'O12 Read re-test'" 2>/dev/null)
 echo "$rh" > "$EV/k15rt-find-row.txt"
-rhit=$(echo "$rh" | grep '^HIT' | head -1)
+rhit=""
+while read -r _line; do
+  case "$_line" in HIT*) ;; *) continue ;; esac
+  set -- $_line
+  [ "$2" -lt 0 ] 2>/dev/null && continue
+  [ "$3" -lt 0 ] 2>/dev/null && continue
+  rhit="$_line"
+  break
+done <<EOF
+$rh
+EOF
 if [ -z "$rhit" ]; then
   bad find-row "Journal row not found (k15rt-find-row.txt)"
   fbcap k15rt-err-norow
+  [ -n "$jw" ] && as_olpc "python3 $T/xshow.py 0x$jw --hide" >/dev/null 2>&1
   echo "RESULT 04-k15rt pass=$pass fail=$fail"; exit 1
 fi
 set -- $rhit
 as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 120 --dclick" > "$EV/k15rt-row-click.txt" 2>&1
 ww=$(as_olpc "python3 $T/xwaitwin.py 150" 2>&1); wwrc=$?
 echo "$ww" > "$EV/k15rt-xwaitwin.txt"
+[ -n "$jw" ] && { as_olpc "python3 $T/xshow.py 0x$jw --hide" >> "$EV/k15rt-journal-open.txt" 2>&1; sleep 1; }
 if [ $wwrc -eq 0 ] && echo "$ww" | grep -qi read; then
   ok launched "ReadActivity window appeared: $ww"
 else
