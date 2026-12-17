@@ -40,9 +40,11 @@
 # first CSV column is always it.
 #
 # REQUIREMENTS on the target (sync first, same as an O12 session):
-#   $K8_TOOLS/{session_env.py,win_count.py,k16_launch_one.py,ensure_list_view.py}
-#     (from tools/o12-session/py/ -- win_count.py needs the DISPLAY-env
-#     fallback commit for the VM; the card default stays :0)
+#   $K8_TOOLS/{session_env.py,win_count.py,k16_launch_one.py,ensure_list_view.py,
+#              xshow.py}
+#     (from tools/o12-session/py/ -- win_count.py and xshow.py need the
+#     DISPLAY-env fallback for the VM; the card default stays :0. xshow.py
+#     is clean_frame's tool: it unmaps a window that covers the Frame.)
 #   $K8_TOOLS/xo-xtest.py (from tools/ -- ensure_list_view.py's F4 path shells
 #     out to it at a fixed /root/o12-tools/xo-xtest.py; harmless if absent,
 #     the radio-button path still works)
@@ -213,6 +215,22 @@ win_count() {  # $1=needle -> COUNT number ("" on failure)
     as_user "python3 '$TOOLS/win_count.py' '$1'" 2>/dev/null | awk '/^COUNT/{print $2}'
 }
 
+# D28 dry run, bug 7: a mapped window OTHER than the Frame (the Journal, or
+# a leftover activity window) covers it; a click aimed at the Frame's toolbar
+# coordinates then lands on the covering window instead (VM dry run: three
+# "List view" clicks hit the Journal's toolbar -- the Frame view never
+# switched and k16 NOTFOUNDed). Remedy is journal_open.py's proven one:
+# unmap the covering window (the process keeps running; a hidden Journal IS
+# the normal state). Idempotent; called before every View launch.
+clean_frame() {
+    _cf=$(as_user "python3 '$TOOLS/win_count.py' journal" 2>/dev/null)
+    for _w in $(printf '%s\n' "$_cf" | awk '$1=="WIN"{print $2}'); do
+        log "clean_frame: hiding covering window $_w"
+        as_user "python3 '$TOOLS/xshow.py' $_w --hide" >/dev/null 2>&1 \
+            || log "clean_frame: WARNING could not hide $_w"
+    done
+}
+
 # ------------------------------------------------------------- zygote -----
 zyg_socket() {  # -> socket path for the session user's euid
     _uid=$(id -u "$SESSUSER" 2>/dev/null || echo 0)
@@ -278,6 +296,8 @@ kill_zygote() {  # explicit PID; verifies the socket is gone
 # timed). Sets VL_S (seconds), VL_BUNDLE, VL_AID; returns 0 on window.
 view_launch() {  # $1=name $2=scenario
     _name=$1; _scen=$2
+    # A covering window would swallow the toolbar click (bug 7): clear first.
+    clean_frame
     # The Favorites ring's icons are UNNAMED in AT-SPI on this image family
     # (A-92), so name-driven k16 can never target a ring icon: switch the
     # Frame to List view (named rows) first, exactly like the O12 steps do.
@@ -471,14 +491,14 @@ echo "$CSV_HDR" > "$CSV"
     echo "boot_id: $(cat /proc/sys/kernel/random/boot_id 2>/dev/null)"
     echo "acts: $ACTS1 $ACTS2"
     echo "session_user: $SESSUSER"
-    for t in session_env.py win_count.py k16_launch_one.py; do
+    for t in session_env.py win_count.py k16_launch_one.py ensure_list_view.py xshow.py; do
         [ -f "$TOOLS/$t" ] && echo "tool_sha256 $t: $(sha256sum "$TOOLS/$t" | awk '{print $1}')"
     done
     echo "script_sha256: $(sha256sum "$0" 2>/dev/null | awk '{print $1}')"
 } > "$EV/meta.txt"
 
 # tool checks
-for t in session_env.py win_count.py k16_launch_one.py ensure_list_view.py; do
+for t in session_env.py win_count.py k16_launch_one.py ensure_list_view.py xshow.py; do
     [ -f "$TOOLS/$t" ] || die "missing $TOOLS/$t -- sync tools/o12-session/py/ there first (see header)"
 done
 
@@ -489,7 +509,7 @@ done
 # root-readable.
 STAGE=/tmp/k8-tools-$STAMP
 mkdir -p "$STAGE" || die "cannot create $STAGE"
-for t in session_env.py win_count.py k16_launch_one.py ensure_list_view.py; do
+for t in session_env.py win_count.py k16_launch_one.py ensure_list_view.py xshow.py; do
     cp "$TOOLS/$t" "$STAGE/$t" || die "cannot stage $TOOLS/$t"
     chmod 644 "$STAGE/$t"
 done
@@ -517,6 +537,8 @@ grep -q "zygote hit" /usr/bin/sugar-activity3 2>/dev/null \
     || log "WARNING: /usr/bin/sugar-activity3 lacks the zygote client marker -- unexpected on v02zy"
 
 # ---- pre ------------------------------------------------------------------
+# A clean baseline means a clean Frame: hide any covering window first.
+clean_frame
 log "scenario pre: baseline"
 sample pre
 

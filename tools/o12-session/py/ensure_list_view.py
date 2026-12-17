@@ -84,15 +84,24 @@ def click(ext):
                                           ctypes.c_ulong]
     xtst.XTestFakeButtonEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint,
                                           ctypes.c_int, ctypes.c_ulong]
+    x11.XFlush.argtypes = [ctypes.c_void_p]
+    x11.XSync.argtypes = [ctypes.c_void_p, ctypes.c_int]
     d = x11.XOpenDisplay(None)
     xtst.XTestFakeMotionEvent(d, -1, x + w // 2, y + h // 2, 0)
+    # D28 dry run, bug 6: Xlib BUFFERS output; with no flush the fake events
+    # never reach the server and every click is silently lost (VM dry run:
+    # three "List view" clicks, nothing switched, WAIT always TIMEOUTed).
+    # xo-xtest.py and click_xy.py flush; this did not.
+    x11.XFlush(d)
     time.sleep(0.15)
     # A-93 (run 10): SINGLE click — the old double-click never actually
     # switched the view (WAIT always TIMEOUTed; a single click via
     # click_xy.py switched it instantly, verified live).
     xtst.XTestFakeButtonEvent(d, 1, 1, 0)
+    x11.XFlush(d)
     time.sleep(0.12)
     xtst.XTestFakeButtonEvent(d, 1, 0, 0)
+    x11.XSync(d, 0)
     return True
 
 

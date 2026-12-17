@@ -15,17 +15,21 @@ Run as the session user with DISPLAY set.
 usage: xshow.py <hex-window-id> [--hide]
 """
 import ctypes
+import os
 import sys
 
 x11 = ctypes.CDLL("libX11.so.6")
 x11.XOpenDisplay.restype = ctypes.c_void_p
 
 if len(sys.argv) < 2:
-    print("usage: xshow.py <hex-wid> [--hide]", file=sys.stderr)
+    print("usage: xshow.py <hex-window-id> [--hide]", file=sys.stderr)
     sys.exit(2)
 
 wid = int(sys.argv[1], 16)
-d = x11.XOpenDisplay(b":0")
+# (A-88/D28: the vxo virtual XO-1 runs its session on a remote display, e.g.
+# 10.0.2.2:17, so take DISPLAY from the env like win_count.py; the card path
+# (DISPLAY=:0 or unset) is unchanged.)
+d = x11.XOpenDisplay((os.environ.get("DISPLAY") or ":0").encode())
 if not d:
     print("NODISPLAY", file=sys.stderr)
     sys.exit(1)
