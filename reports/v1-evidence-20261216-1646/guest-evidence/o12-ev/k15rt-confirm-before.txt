@@ -1,0 +1,2 @@
+total journal objects: 1
+matching (o12 read re-test): 0

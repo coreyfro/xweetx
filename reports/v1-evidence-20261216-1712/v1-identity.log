@@ -1,0 +1,14 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+PASS arch i586 (VM, TCG)
+INFO bootid a3e58b37-8884-4d72-9116-05852a678106
+INFO kernel 6.18.0-olpcmodern
+INFO hostname xo
+INFO uptime-s 16615.52
+INFO net lo 127.0.0.1/8;eth0 10.0.2.15/24;
+INFO note V1 pre-flight: rootfs provenance (c1ddc867) verified host-side in ~/vxo/source.txt by the runner; -snapshot overlay, DO NOT reboot (intro state lives only in this boot)
+PASS xo-kernel present
+PASS marker-0007 SECRETS_TIMEOUT in jarabe/model/network.pyc
+PASS marker-0008 'is still starting' in jarabe/journal/misc.pyc
+PASS marker-term0002 read_file present, readfp absent (/usr/share/sugar/activities/Terminal.activity/terminal.py)
+PASS marker-n17-mime /usr/share/mime/mime.cache present and non-empty
+RESULT v1-identity pass=6 fail=0

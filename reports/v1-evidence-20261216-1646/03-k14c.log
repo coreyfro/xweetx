@@ -1,0 +1,4 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+INFO shell-log /home/olpc/.sugar/default/logs/shell.log baseline lines=115
+FAIL find-row no Journal row matching 'terminal' (k14c-find-row.txt); run step 01 first or set O12_RESUME_TITLE
+RESULT 03-k14c pass=0 fail=1

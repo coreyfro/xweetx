@@ -1,0 +1,8 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+INFO pdf wrote /tmp/o12-test.pdf (842 bytes)
+PASS mime-detect Gio answers application/pdf for the test PDF (N17 fix live)
+WRITTEN object_id=f056bb5b-329a-495d-80eb-8c42ac04efe5 title='O12 Read re-test' mime=application/pdf file=/tmp/o12-test.pdf
+PASS journal-entry entry written uid=f056bb5b-329a-495d-80eb-8c42ac04efe5
+PASS dedup exactly one NEW matching Journal entry (before=1 after=2)
+FAIL find-row Journal row not found (k15rt-find-row.txt)
+RESULT 04-k15rt pass=3 fail=1
