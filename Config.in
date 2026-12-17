@@ -95,3 +95,8 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/powstatd-rs/Config.in"
 # only (board/common/sugar-v02chate16.fragment); no shipped flavour enables
 # it and no SD image is cut from it.
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/e16/Config.in"
+# WP-13 (Instruction 44 N25, A-98): the resident activity zygote -- the
+# D26-proven sugar-activity3 drop-in client + zygote daemon + session
+# starter. v02zy flavour only (board/common/sugar-v02zy.fragment); it is
+# K8's card image after O14. No other flavour enables it.
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-zygote/Config.in"
