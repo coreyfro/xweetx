@@ -31,9 +31,14 @@ info ds-baseline "total objects before: ${ds_before:-?}"
 lv=$(as_olpc "python3 $T/ensure_list_view.py Terminal 20" 2>&1)
 echo "$lv" > "$EV/k14a-listview.txt"
 info list-view "$(echo "$lv" | tr '\n' ';')"
-hits=$(as_olpc "python3 $T/find_node.py Terminal" 2>"$EV/k14a-find.err")
+hits=$(as_olpc "python3 $T/find_node.py Terminal --showing" 2>"$EV/k14a-find.err")
 echo "$hits" > "$EV/k14a-find-icon.txt"
-hit=$(echo "$hits" | grep '^HIT' | head -1)
+# A-93 (run 10): the hidden Journal window leaves stale row nodes in the
+# AT-SPI tree (648-wide "X Activity" rows, sometimes with real coords).
+# List-view activity rows are narrow (~294) — prefer those, real coords
+# only; fall back to any real-coord hit.
+hit=$(echo "$hits" | grep '^HIT' | awk '$2 >= 0 && $3 >= 0 && $4 <= 400' | head -1)
+[ -z "$hit" ] && hit=$(echo "$hits" | grep '^HIT' | awk '$2 >= 0 && $3 >= 0' | head -1)
 if [ -z "$hit" ]; then
   bad find-icon "no Atspi node named ~'Terminal' in the View (evidence: k14a-find-icon.txt)"; fbcap k14a-err-nofind
   echo "RESULT 01-k14a pass=$pass fail=$fail"; exit 1
@@ -63,7 +68,7 @@ sleep 3; fbcap k14a-01-launched
 # Fix: click inside the window body (WM click-to-focus), type, verify the
 # marker, retry once. No XSetInputFocus anywhere.
 rm -f /tmp/o12-k14a-marker
-whit=$(as_olpc "python3 $T/find_node.py 'Terminal Activity'" 2>/dev/null | grep '^HIT' \
+whit=$(as_olpc "python3 $T/find_node.py 'Terminal Activity' --showing" 2>/dev/null | grep '^HIT' \
   | awk '$2 >= 0 && $3 >= 0 && $4 >= 1000 && $5 >= 700' | head -1)
 if [ -n "$whit" ]; then
   set -- $whit
@@ -96,7 +101,7 @@ fi
 fbcap k14a-02-after-command
 
 # --- stage D: close (Journal-saving) ---
-stophits=$(as_olpc "python3 $T/find_node.py Stop" 2>/dev/null)
+stophits=$(as_olpc "python3 $T/find_node.py Stop --showing" 2>/dev/null)
 echo "$stophits" > "$EV/k14a-find-stop.txt"
 stophit=$(echo "$stophits" | grep '^HIT' | head -1)
 if [ -n "$stophit" ]; then
@@ -172,7 +177,7 @@ if [ -n "$jw" ]; then
 else
   info journal-open "no Journal window id found; assuming Journal view already visible"
 fi
-rh=$(as_olpc "python3 $T/find_node.py '$title'" 2>/dev/null)
+rh=$(as_olpc "python3 $T/find_node.py '$title' --showing" 2>/dev/null)
 echo "$rh" > "$EV/k14a-find-row.txt"
 # A-93: a ~1200x900 'frame' HIT named after the title is the still-open
 # activity window itself, not a Journal row — skip fullscreen-sized hits.

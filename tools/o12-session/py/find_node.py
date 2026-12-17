@@ -22,8 +22,10 @@ import gi
 gi.require_version("Atspi", "2.0")
 from gi.repository import Atspi
 
-NEEDLE = sys.argv[1] if len(sys.argv) > 1 else ""
-MAXD = int(sys.argv[2]) if len(sys.argv) > 2 else 25
+NEEDLE_ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+SHOWING = "--showing" in sys.argv  # only hits whose AT-SPI state says SHOWING
+NEEDLE = NEEDLE_ARGS[0] if NEEDLE_ARGS else ""
+MAXD = int(NEEDLE_ARGS[1]) if len(NEEDLE_ARGS) > 1 else 25
 hits = []
 census = {"apps": 0, "frames": 0, "total": 0}
 
@@ -37,8 +39,9 @@ def ext_of(acc):
 
 
 def walk(acc, depth):
-    if depth > MAXD or len(hits) > 60:
-        return
+    if depth > MAXD or len(hits) > 60 or census["total"] > 3000:
+        return  # A-93: node cap — the polluted AT-SPI tree (hidden-Journal
+        # widgets re-register on every xshow map) made full walks take 30-60 s
     census["total"] += 1
     try:
         role = acc.get_role_name()
@@ -53,11 +56,22 @@ def walk(acc, depth):
     except Exception:
         name = ""
     if NEEDLE.lower() in name.lower():
-        e = ext_of(acc)
-        if e:
-            # geometry first; role space->underscore; name to one line
-            nm1 = " ".join(name.split())
-            hits.append((e[0], e[1], e[2], e[3], role.replace(" ", "_"), nm1))
+        # A-93: --showing skips nodes inside hidden windows (the jarabe
+        # Journal window's rows stay materialised in the AT-SPI tree with
+        # stale real coords after an xshow map/unmap — run 10 step 01
+        # clicked such a phantom row and timed out). Fail-open on errors.
+        show_ok = True
+        if SHOWING:
+            try:
+                show_ok = acc.get_state_set().contains(Atspi.StateType.SHOWING)
+            except Exception:
+                show_ok = True
+        if show_ok:
+            e = ext_of(acc)
+            if e:
+                # geometry first; role space->underscore; name to one line
+                nm1 = " ".join(name.split())
+                hits.append((e[0], e[1], e[2], e[3], role.replace(" ", "_"), nm1))
     try:
         n = acc.get_child_count()
     except Exception:

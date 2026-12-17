@@ -1,0 +1,8 @@
+HIT 163 61 648 54 table_cell O12 Read re-test
+HIT 163 397 648 54 table_cell O12 Read re-test
+HIT -2147483648 -2147483648 648 54 table_cell O12 Read re-test
+HIT -2147483648 -2147483648 648 54 table_cell O12 Read re-test
+HIT -2147483648 -2147483648 648 54 table_cell O12 Read re-test
+HIT -2147483648 -2147483648 648 54 table_cell O12 Read re-test
+HIT -2147483648 -2147483648 648 54 table_cell O12 Read re-test
+CENSUS apps=2 frames=6 total=434

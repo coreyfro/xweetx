@@ -1,0 +1,5 @@
+shell.log
+vu.lux.olpc.Maze-1.log
+vu.lux.olpc.Maze-2.log
+org.laptop.Calculate-4.log
+org.laptop.Calculate-5.log

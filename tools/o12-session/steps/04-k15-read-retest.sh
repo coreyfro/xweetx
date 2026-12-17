@@ -61,28 +61,25 @@ fi
 
 # --- stage C: open it from the Journal ---
 fbcap k15rt-00-before
-# A-93 (same finding as step 01 stage F): the Journal lives in a HIDDEN
-# window whose rows only materialise once mapped; run 9 "found" a row at
-# INT_MIN phantom coords and timed out 150 s clicking nothing. Map with
-# xshow.py, filter phantoms, double-click, restore.
+# A-93 (run 10): map the Journal first; stale extents flip between real
+# coords and INT_MIN, so retry the search until a real row shows; prefer the
+# topmost row (newest entry = this run's). If no window opens, re-read the
+# geometry and click again (run 10 clicked a stale duplicate and nothing
+# happened).
 jw=$(as_olpc "python3 $T/win_count.py JournalActivity" 2>/dev/null | grep '^WIN' | head -1 | awk '{print $2}')
 if [ -n "$jw" ]; then
   as_olpc "python3 $T/xshow.py 0x$jw" > "$EV/k15rt-journal-open.txt" 2>&1
-  sleep 2
+  sleep 3
 fi
-rh=$(as_olpc "python3 $T/find_node.py 'O12 Read re-test'" 2>/dev/null)
-echo "$rh" > "$EV/k15rt-find-row.txt"
 rhit=""
-while read -r _line; do
-  case "$_line" in HIT*) ;; *) continue ;; esac
-  set -- $_line
-  [ "$2" -lt 0 ] 2>/dev/null && continue
-  [ "$3" -lt 0 ] 2>/dev/null && continue
-  rhit="$_line"
-  break
-done <<EOF
-$rh
-EOF
+i=0
+while [ $i -lt 4 ] && [ -z "$rhit" ]; do
+  rh=$(as_olpc "python3 $T/find_node.py 'O12 Read re-test' --showing" 2>/dev/null)
+  echo "$rh" > "$EV/k15rt-find-row.txt"
+  rhit=$(echo "$rh" | grep '^HIT' | awk '$2 >= 0 && $3 >= 0' | sort -n -k3 | head -1)
+  i=$((i+1))
+  [ -z "$rhit" ] && sleep 4
+done
 if [ -z "$rhit" ]; then
   bad find-row "Journal row not found (k15rt-find-row.txt)"
   fbcap k15rt-err-norow
@@ -91,14 +88,32 @@ if [ -z "$rhit" ]; then
 fi
 set -- $rhit
 as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 120 --dclick" > "$EV/k15rt-row-click.txt" 2>&1
-ww=$(as_olpc "python3 $T/xwaitwin.py 150" 2>&1); wwrc=$?
+ww=$(as_olpc "python3 $T/xwaitwin.py 45" 2>&1); wwrc=$?
+if [ $wwrc -ne 0 ] || ! echo "$ww" | grep -qi read; then
+  info relaunch "no Read window in 45 s; re-reading geometry and clicking topmost row again"
+  rh2=$(as_olpc "python3 $T/find_node.py 'O12 Read re-test' --showing" 2>/dev/null)
+  echo "$rh2" >> "$EV/k15rt-find-row.txt"
+  rhit2=$(echo "$rh2" | grep '^HIT' | awk '$2 >= 0 && $3 >= 0' | sort -n -k3 | head -1)
+  if [ -n "$rhit2" ]; then
+    set -- $rhit2
+    as_olpc "python3 $T/click_xy.py $(( $2 + $4 / 2 )) $(( $3 + $5 / 2 )) 1 120 --dclick" >> "$EV/k15rt-row-click.txt" 2>&1
+    ww=$(as_olpc "python3 $T/xwaitwin.py 105" 2>&1); wwrc=$?
+  fi
+fi
 echo "$ww" > "$EV/k15rt-xwaitwin.txt"
 [ -n "$jw" ] && { as_olpc "python3 $T/xshow.py 0x$jw --hide" >> "$EV/k15rt-journal-open.txt" 2>&1; sleep 1; }
 if [ $wwrc -eq 0 ] && echo "$ww" | grep -qi read; then
   ok launched "ReadActivity window appeared: $ww"
 else
-  bad launched "no Read window within 150 s (rc=$wwrc: $ww)"
+  bad launched "no Read window within ~150 s (rc=$wwrc: $ww)"
   fbcap k15rt-err-launch
+  # capture Read's log even on failure — "Read failed to start" is K15's
+  # signature and must not be lost just because no window appeared
+  rlf=$(ls -t /home/olpc/.sugar/default/logs/org.laptop.sugar.ReadActivity-*.log 2>/dev/null | head -1)
+  if [ -n "$rlf" ]; then
+    cp "$rlf" "$EV/k15rt-read-activity-on-fail.log" 2>/dev/null
+    info read-log-on-fail "$rlf (copied)"
+  fi
   echo "RESULT 04-k15rt pass=$pass fail=$fail"; exit 1
 fi
 

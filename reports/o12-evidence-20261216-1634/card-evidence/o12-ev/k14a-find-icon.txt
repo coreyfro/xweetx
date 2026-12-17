@@ -1,0 +1,9 @@
+HIT 163 397 648 54 table_cell Terminal Activity
+HIT 163 453 648 54 table_cell Terminal Activity
+HIT 163 509 648 54 table_cell Terminal Activity
+HIT 163 565 648 54 table_cell Terminal Activity
+HIT 163 845 648 54 table_cell Terminal Activity
+HIT -2147483648 -2147483648 648 54 table_cell Terminal Activity
+HIT -2147483648 -2147483648 648 54 table_cell Terminal Activity
+HIT -2147483648 -2147483648 648 54 table_cell Terminal Activity
+CENSUS apps=2 frames=6 total=421
