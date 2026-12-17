@@ -1,0 +1,3 @@
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+3: enp0s15f5u2    inet 192.168.3.152/24 brd 192.168.3.255 scope global dynamic noprefixroute enp0s15f5u2\       valid_lft 65759sec preferred_lft 65759sec
+5: wlp0s15f5u1    inet 169.254.246.113/16 brd 169.254.255.255 scope link noprefixroute wlp0s15f5u1\       valid_lft forever preferred_lft forever

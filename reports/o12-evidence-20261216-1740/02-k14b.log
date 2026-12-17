@@ -1,0 +1,6 @@
+INFO nm-before enp0s15f5u2:connected;wlp0s15f5u1:connected;lo:connected (externally);sit0:unmanaged;
+INFO sa-capture dbus-monitor pid=12466 -> /root/o12-ev/sa.log (600; never leaves the card except shredded metadata)
+INFO win-baseline 57
+INFO neighborhood F3+F1 sent; mesh view expected (fb k14b-01-neighborhood below)
+FAIL find-ssid no node named ~'robot-ap' in Neighborhood (is robot-ap up? k14b-find-ssid.txt)
+RESULT 02-k14b pass=0 fail=1

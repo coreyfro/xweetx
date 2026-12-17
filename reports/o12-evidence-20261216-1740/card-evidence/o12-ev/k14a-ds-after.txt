@@ -1,0 +1,62 @@
+total journal objects: 30
+matching (terminal): 10
+---
+  uid       : c44af202-1510-46cd-b494-f832feb7af6c
+  title     : 'Terminal Activity'
+  mime_type : ''
+  file_path : (none)
+  file_path does NOT exist on disk
+---
+  uid       : 88f728a0-a023-49a2-a527-24f6bd2ab8c6
+  title     : 'Terminal Activity'
+  mime_type : ''
+  file_path : (none)
+  file_path does NOT exist on disk
+---
+  uid       : 734f6aaf-d4a1-423d-8c4d-8f4e2fe8ecf2
+  title     : 'Terminal Activity'
+  mime_type : 'text/plain'
+  file_path : /home/olpc/.sugar/default/data/734f6aaf-d4a1-423d-8c4d-8f4e2fe8ecf2_90p7s21p
+  file size : 303 | head: b'{"curren'
+---
+  uid       : c35ccff0-930e-452e-b9d9-126854d2c737
+  title     : 'Terminal Activity'
+  mime_type : 'text/plain'
+  file_path : /home/olpc/.sugar/default/data/c35ccff0-930e-452e-b9d9-126854d2c737_1cwv0o14
+  file size : 334 | head: b'{"curren'
+---
+  uid       : 5cb69ea9-41cc-4076-bf8e-75e8abd403d8
+  title     : 'Terminal Activity'
+  mime_type : 'text/plain'
+  file_path : /home/olpc/.sugar/default/data/5cb69ea9-41cc-4076-bf8e-75e8abd403d8_cvngatgb
+  file size : 303 | head: b'{"curren'
+---
+  uid       : 05366fed-bb57-4424-873a-6cc8a615cddf
+  title     : 'Terminal Activity'
+  mime_type : 'text/plain'
+  file_path : /home/olpc/.sugar/default/data/05366fed-bb57-4424-873a-6cc8a615cddf_0ejq72cg
+  file size : 299 | head: b'{"curren'
+---
+  uid       : 5801c374-9e1e-4a2c-92f7-8efe4debe997
+  title     : 'Terminal Activity'
+  mime_type : 'text/plain'
+  file_path : /home/olpc/.sugar/default/data/5801c374-9e1e-4a2c-92f7-8efe4debe997_hutz9xvt
+  file size : 303 | head: b'{"curren'
+---
+  uid       : 5eda7c07-0541-46cd-b4a7-b2b8a3d0e7d7
+  title     : 'Terminal Activity'
+  mime_type : 'text/plain'
+  file_path : /home/olpc/.sugar/default/data/5eda7c07-0541-46cd-b4a7-b2b8a3d0e7d7_74z45g0v
+  file size : 333 | head: b'{"curren'
+---
+  uid       : 6f143c64-d6c9-4378-928d-bcfed6c79cb0
+  title     : 'Terminal Activity'
+  mime_type : 'text/plain'
+  file_path : /home/olpc/.sugar/default/data/6f143c64-d6c9-4378-928d-bcfed6c79cb0_o_m3k42f
+  file size : 339 | head: b'{"curren'
+---
+  uid       : e7a82df0-af1f-4f6f-b4d0-88f02d7aa8c6
+  title     : 'Terminal Activity'
+  mime_type : ''
+  file_path : (none)
+  file_path does NOT exist on disk
