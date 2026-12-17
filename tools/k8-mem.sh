@@ -72,7 +72,10 @@ STAB=${K8_STAB:-5}
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
 EV=$OUT/ev-$LABEL-$STAMP
 CSV=$OUT/k8-mem-$LABEL-$STAMP.csv
-SESSION_ENV=$EV/session.env
+# The session env must be readable by the SESSION USER: /root is 700 and a
+# root-created file here is unreachable from su'd shells (D28 dry run, bug 1:
+# every as_user call died sourcing it). Keep it in /tmp, mode 644.
+SESSION_ENV=/tmp/.k8-session-$LABEL-$STAMP.env
 ZYGOTE_LOG=/tmp/.k8-zygote-$LABEL.log
 
 mkdir -p "$OUT" "$EV" 2>/dev/null || { echo "k8: cannot create $OUT" >&2; exit 1; }
@@ -171,14 +174,16 @@ sample() {
 cmdline_pids() {  # $1=pattern (grep -q on the NUL-stripped cmdline)
     for _p in /proc/[0-9]*/cmdline; do
         _pid=${_p#/proc/}; _pid=${_pid%/cmdline}
-        tr '\0' ' ' < "$_p" 2>/dev/null | grep -q "$1" && echo "$_pid"
+        # the subshell+2>/dev/null silences the SHELL's redirect error too
+        # (a process can exit between the glob and the open)
+        (tr '\0' ' ' < "$_p") 2>/dev/null | grep -q "$1" && echo "$_pid"
     done
 }
 
 find_zygote() {  # -> "pid ruid" of the zygote.py process, or ""
     for _p in /proc/[0-9]*/cmdline; do
         _pid=${_p#/proc/}; _pid=${_pid%/cmdline}
-        if tr '\0' ' ' < "$_p" 2>/dev/null | grep -q "zygote\.py"; then
+        if (tr '\0' ' ' < "$_p") 2>/dev/null | grep -q "zygote\.py"; then
             _uid=$(awk '/^Uid:/{print $2}' "/proc/$_pid/status" 2>/dev/null)
             echo "$_pid ${_uid:-?}"
             return 0
@@ -279,6 +284,7 @@ view_launch() {  # $1=name $2=scenario
     case "$_line" in
         *TIMEOUT*|*NODISPLAY*|"")
             log "$_name: View launch FAILED ($_line)"
+            [ -s "$EV/k16-$_name.err" ] && log "k16 stderr: $(tail -3 "$EV/k16-$_name.err" | tr '\n' ' ')"
             launch_row "$_scen" TIMEOUT view-click "launch failed"
             return 1 ;;
     esac
@@ -310,7 +316,7 @@ direct_launch() {  # $1=name $2=scenario
     _end=$(( $(epoch) + 10 ))
     while [ "$(epoch)" -lt "$_end" ]; do
         for _p in $(cmdline_pids sugar-activity3); do
-            tr '\0' ' ' < "/proc/$_p/cmdline" 2>/dev/null | grep -q -- "-b $_bid" && { _cpid=$_p; break; }
+            (tr '\0' ' ' < "/proc/$_p/cmdline") 2>/dev/null | grep -q -- "-b $_bid" && { _cpid=$_p; break; }
         done
         [ -n "$_cpid" ] && break
         sleep 1
@@ -460,6 +466,7 @@ if ! python3 "$TOOLS/session_env.py" "$SESSION_ENV" > "$EV/session.txt" 2>&1; th
     die "no live Sugar session (session_env.py rc=$?) -- is xweetx-session up?"
 fi
 SESSPID=$(sed -n 's/SESSION pid=\([0-9]*\).*/\1/p' "$EV/session.txt" | head -1)
+chmod 644 "$SESSION_ENV" 2>/dev/null || true
 log "session: $(cat "$EV/session.txt" | tr '\n' ' ')"
 
 # sanity: the client on this image must be the zygote client (N25 probe
