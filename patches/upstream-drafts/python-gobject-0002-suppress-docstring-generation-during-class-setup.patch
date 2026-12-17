@@ -1,0 +1,133 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project <coreyfro@coreyfro.com>
+Date: Wed, 17 Dec 2026 07:05:00 +0000
+Subject: [PATCH] Suppress docstring generation during class setup
+
+Every class GI creates at import time pays for its methods' docstrings.
+
+CPython 3.14's classmethod()/staticmethod() constructors read the wrapped
+object's __doc__ (they snapshot it into the descriptor). For a GI info
+object that attribute read goes through _base_info_getattro() in
+pygi-info.c, which synchronously calls gi.docstring.generate_doc_string()
+-> _generate_callable_info_doc(): the full signature string ("new(context:
+GLib.MainContext=None, ...) -> GLib.MainLoop"), built once per method and
+never cached. gi/types.py wraps every method in one of those descriptors
+at class-creation time (_setup_methods, _setup_class_methods, and
+StructMeta.__init__ for boxed `new`), so a single
+"from gi.repository import GLib, Gtk" plus sugar3 generates 411 docstrings
+on the XO-1 target tree (D25 desk trace under qemu-i386), and on the card
+the same work is the 0.37 s _generate_callable_info_doc slice D1 profiled
+inside the 7 s import (A-94). None of it is needed until something
+actually reads a method's __doc__.
+
+Suppress generation while the three descriptor factories run: the
+snapshots taken there are empty and import pays nothing. Measured on the
+desk target tree (qemu-i386, Python 3.14, patched .pyc swapped into a copy
+of the image rootfs): 411 -> 0 generations, GLib+Gtk+sugar3.activity+
+sugar3.graphics.toolbarbox import 1.99 s -> ~1.86 s (~6.5%). sugar3 and
+the toolbar imports succeed unchanged; direct info.__doc__ and class
+__doc__ reads still generate on demand after import.
+
+Trade-off, flagged for the architect: the docstring snapshot stored in
+each descriptor built inside a quiet block is now empty, so method __doc__
+reached through GI wrapper descriptors (e.g. Gtk.Button.new.__doc__)
+returns "" on the target instead of the generated signature; help()/pydoc
+on GTK methods shows empty docs there. Nothing in the image reads them. If
+the architect wants the docs preserved, the alternatives are lazy __doc__
+on info objects (C-level change in pygi-info.c, larger) or accepting the
+cost -- the D21 zygote already turns it into a one-per-session cost.
+
+Upstream-Status: Pending
+---
+ gi/types.py | 55 +++++++++++++++++++++++++++++++++++-------------------
+ 1 file changed, 37 insertions(+), 10 deletions(-)
+
+--- a/gi/types.py
++++ b/gi/types.py
+@@ -21,6 +21,7 @@
+ 
+ from ._constants import TYPE_INVALID
+ from .docstring import generate_doc_string
++from . import docstring as _docstring
+ 
+ from ._gi import (
+     InterfaceInfo,
+@@ -44,26 +45,56 @@
+     return re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", s1).lower()
+ 
+ 
++class _quiet_docstrings:
++    """Context manager: suppress GI docstring generation inside the block.
++
++    CPython 3.14's classmethod()/staticmethod() constructors read the
++    wrapped object's __doc__ (they snapshot it into the descriptor).  For a
++    GI info object that attribute read synchronously generates the full
++    signature docstring (generate_doc_string -> _generate_callable_info_doc),
++    and gi builds these descriptors for every method at class-creation time:
++    measured 411 generations during a single GLib+Gtk+sugar3 import on the
++    XO-1 target tree, none of which an embedded image reads until something
++    actually asks for a method's __doc__.
++
++    Inside the block the generator returns "" so the snapshots taken during
++    class setup are empty and import pays nothing.  After the block, __doc__
++    reads generate on demand exactly as before; only method docstrings reached
++    through descriptors built inside a quiet block come back empty.
++    """
++
++    def __enter__(self):
++        self._saved = _docstring._generate_doc_string_func
++        _docstring._generate_doc_string_func = lambda info: ""
++        return self
++
++    def __exit__(self, *exc_info):
++        _docstring._generate_doc_string_func = self._saved
++        return False
++
++
+ class MetaClassHelper:
+     def _setup_methods(cls):
+-        for method_info in cls.__info__.get_methods():
+-            name = method_info.__name__
+-            if method_info.is_constructor():
+-                method_info = classmethod(method_info)
+-            elif not method_info.is_method():
+-                method_info = staticmethod(method_info)
+-            setattr(cls, name, method_info)
++        with _quiet_docstrings():
++            for method_info in cls.__info__.get_methods():
++                name = method_info.__name__
++                if method_info.is_constructor():
++                    method_info = classmethod(method_info)
++                elif not method_info.is_method():
++                    method_info = staticmethod(method_info)
++                setattr(cls, name, method_info)
+ 
+     def _setup_class_methods(cls):
+         info = cls.__info__
+         class_struct = info.get_class_struct()
+         if class_struct is None:
+             return
+-        for method_info in class_struct.get_methods():
+-            name = method_info.__name__
+-            # Don't mask regular methods or base class methods with TypeClass methods.
+-            if not hasattr(cls, name):
+-                setattr(cls, name, classmethod(method_info))
++        with _quiet_docstrings():
++            for method_info in class_struct.get_methods():
++                name = method_info.__name__
++                # Don't mask regular methods or base class methods with TypeClass methods.
++                if not hasattr(cls, name):
++                    setattr(cls, name, classmethod(method_info))
+ 
+     def _setup_fields(cls):
+         for field_info in cls.__info__.get_fields():
+@@ -343,7 +374,8 @@
+                 and method_info.__name__ == "new"
+                 and (not method_info.get_arguments() or cls.__info__.get_size() == 0)
+             ):
+-                cls.__new__ = staticmethod(method_info)
++                with _quiet_docstrings():
++                    cls.__new__ = staticmethod(method_info)
+                 # Boxed will raise an exception
+                 # if arguments are given to __init__
+                 cls.__init__ = nothing

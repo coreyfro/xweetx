@@ -139,7 +139,11 @@ windows_gone() {
             gone=0
         fi
     done < "$EV/win-$label.new"
-    return $gone
+    # gone=1 means ALL ids vanished -> success is exit status 0 (the shell
+    # convention); returning $gone directly inverted the verdict (D26 run 1
+    # recorded nine false WGONE=FAILs while the after-snapshots showed the
+    # windows gone).
+    return $((1 - gone))
 }
 
 mk_aid() { echo "$1-$$-$RANDOM-$RANDOM" | sha1sum | cut -c1-12; }
@@ -281,7 +285,18 @@ for ACT in $ACTS; do
     win_ids > "$EV/win-$ACT-resume-pre.ids"
     launch "$ACT" "$AID_R" "$RLOG"
     RCPID=$LAUNCH_PID
-    if grep -q "zygote hit" "$RLOG" 2>/dev/null; then
+    # Same bounded retry as the first-launch marker check: the client takes a
+    # few seconds to start under qemu-i386, and an immediate grep raced the
+    # marker write (D26 run 1 recorded nine false RESUME-HIT=no-marker FAILs
+    # while the resume logs did carry the hit line).
+    rhit=0
+    for _ in $(seq 1 30); do
+        if grep -q "zygote hit" "$RLOG" 2>/dev/null; then rhit=1; break; fi
+        if grep -q "zygote miss" "$RLOG" 2>/dev/null; then break; fi
+        if ! kill -0 "$RCPID" 2>/dev/null; then break; fi
+        sleep 1
+    done
+    if [ "$rhit" = 1 ]; then
         record "$ACT-RESUME-HIT" PASS
     else
         record "$ACT-RESUME-HIT" "FAIL($(grep -m1 -o 'zygote miss[^)]*' "$RLOG" 2>/dev/null || echo no-marker))"
