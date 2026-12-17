@@ -95,7 +95,7 @@ aid_atom = x11.XInternAtom(d, b"_SUGAR_ACTIVITY_ID", 0)
 wtype_atom = x11.XInternAtom(d, b"_SUGAR_WINDOW_TYPE", 0)
 
 
-def find_activity_window(exclude=frozenset()):
+def find_activity_window(exclude=()):
     """A-93: windows already open BEFORE the click must be excluded — the
     hidden Journal window carries _SUGAR_ACTIVITY_ID (wtype != launcher),
     so without a baseline diff every launch 'matched' it instantly and
