@@ -1,0 +1,6 @@
+PASS session-env SESSION pid=250 prio=1 cmd=python3 -m jarabe.main
+INFO ds-baseline total objects before: 25
+INFO list-view LISTVIEW switched;WAIT Terminal TIMEOUT;
+INFO icon-hit HIT 163 397 648 54 table_cell Terminal Activity (clicking 487,424)
+FAIL launch no Terminal window within 120 s (xwaitwin rc=2: TIMEOUT)
+RESULT 01-k14a pass=1 fail=1

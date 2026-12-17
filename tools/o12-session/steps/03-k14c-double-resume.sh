@@ -52,44 +52,37 @@ pick_row() {   # stdin: find_node output; sets rhit = first row-sized real hit
     break
   done
 }
-rh=$(as_olpc "python3 $T/find_node.py '$NEEDLE'" 2>/dev/null)
-echo "$rh" > "$EV/k14c-find-row.txt"
-rhit=""
-pick_row <<EOF
-$rh
-EOF
-if [ -z "$rhit" ]; then
-  # Journal view not open — map the hidden Journal window (xshow), retry once
-  jw=$(as_olpc "python3 $T/win_count.py JournalActivity" 2>/dev/null | grep '^WIN' | head -1 | awk '{print $2}')
-  if [ -n "$jw" ]; then
-    as_olpc "python3 $T/xshow.py 0x$jw" >/dev/null 2>&1
-    sleep 2
-    rh=$(as_olpc "python3 $T/find_node.py '$NEEDLE'" 2>/dev/null)
-    echo "$rh" > "$EV/k14c-find-row.txt"
-    rhit=""
-    pick_row <<EOF
-$rh
-EOF
-    as_olpc "python3 $T/xshow.py 0x$jw --hide" >/dev/null 2>&1
-    sleep 1
-  fi
+# A-93 (run 10): map the Journal FIRST, unconditionally — clicking a row of
+# an UNMAPPED window hits dead frame space (runs 9/10 failure mode), and
+# stale extents flip between real coords and INT_MIN, so retry the search
+# until a real row shows. The window stays mapped through the click below;
+# it is unmaped again after stage D.
+jw=$(as_olpc "python3 $T/win_count.py JournalActivity" 2>/dev/null | grep '^WIN' | head -1 | awk '{print $2}')
+if [ -n "$jw" ]; then
+  as_olpc "python3 $T/xshow.py 0x$jw" >/dev/null 2>&1
+  sleep 3
 fi
+rhit=""
+i=0
+while [ $i -lt 3 ] && [ -z "$rhit" ]; do
+  rh=$(as_olpc "python3 $T/find_node.py '$NEEDLE' --showing" 2>/dev/null)
+  echo "$rh" > "$EV/k14c-find-row.txt"
+  pick_row <<EOF
+$rh
+EOF
+  i=$((i+1))
+  [ -z "$rhit" ] && sleep 4
+done
+# dismiss any notification popup; keep the first geometry (re-reading costs
+# 30-60 s on the polluted tree and adds nothing once the Journal is mapped)
+as_olpc "python3 $T/xo-xtest.py key Escape" >/dev/null 2>&1
+sleep 1
 if [ -z "$rhit" ]; then
   bad find-row "no Journal row matching '$NEEDLE' (k14c-find-row.txt); run step 01 first or set O12_RESUME_TITLE"
   fbcap k14c-err-norow
+  [ -n "$jw" ] && as_olpc "python3 $T/xshow.py 0x$jw --hide" >/dev/null 2>&1
   echo "RESULT 03-k14c pass=$pass fail=$fail"; exit 1
 fi
-# dismiss any notification popup, then re-read the row so the click is fresh
-first_rhit="$rhit"
-as_olpc "python3 $T/xo-xtest.py key Escape" >/dev/null 2>&1
-sleep 1
-rh=$(as_olpc "python3 $T/find_node.py '$NEEDLE'" 2>/dev/null)
-echo "$rh" > "$EV/k14c-find-row2.txt"
-rhit=""
-pick_row <<EOF
-$rh
-EOF
-[ -z "$rhit" ] && { info row-stale "row vanished after Escape; keeping first geometry"; rhit="$first_rhit"; }
 set -- $rhit
 rx=$(( $2 + $4 / 2 )); ry=$(( $3 + $5 / 2 ))
 info row-hit "$rhit (double-clicking $rx,$ry twice, ~1 s apart)"
@@ -111,6 +104,11 @@ while [ $i -lt 24 ]; do   # up to ~72 s + sleeps
 done
 sleep 10   # let any second instance (if the bug were back) finish starting
 fbcap k14c-01-after
+# restore the Journal's hidden state (kept mapped for the row click above)
+if [ -n "$jw" ]; then
+  as_olpc "python3 $T/xshow.py 0x$jw --hide" >/dev/null 2>&1
+  sleep 1
+fi
 if [ -n "$found" ]; then
   ok window-appeared "an activity window for '$NEEDLE' is up"
 else

@@ -1,0 +1,13 @@
+INFO activity-map /usr/share/sugar/activities/: Calculate.activity Chat.activity Maze.activity Memorize.activity Paint.activity Read.activity Terminal.activity TurtleBlocks.activity Write.activity 
+FAIL launch-Calculate no View icon named ~'Calculate' to double-click (NOTFOUND — data for the architect, not a crash)
+FAIL launch-Chat no View icon named ~'Chat' to double-click (NOTFOUND — data for the architect, not a crash)
+FAIL launch-Maze no View icon named ~'Maze' to double-click (NOTFOUND — data for the architect, not a crash)
+FAIL launch-Memorize no View icon named ~'Memorize' to double-click (NOTFOUND — data for the architect, not a crash)
+FAIL launch-Paint no View icon named ~'Paint' to double-click (NOTFOUND — data for the architect, not a crash)
+FAIL launch-TurtleBlocks no View icon named ~'TurtleBlocks' to double-click (NOTFOUND — data for the architect, not a crash)
+FAIL launch-Terminal no View icon named ~'Terminal' to double-click (NOTFOUND — data for the architect, not a crash)
+FAIL launch-Read no View icon named ~'Read' to double-click (NOTFOUND — data for the architect, not a crash)
+PASS launch-Write opened on the first attempt in 1.386s (K16,Write,1797468956.204,1797468957.589,1.386,f86408722d1498a1ab109a7d053e80ada0675f5c,f86408722d1498a1ab109a7d053e80ada0675f5c)
+INFO csv name,click_epoch,window_epoch,elapsed_s,bundle,aid;Calculate,,,,,NOTFOUND;Chat,,,,,NOTFOUND;Maze,,,,,NOTFOUND;Memorize,,,,,NOTFOUND;Paint,,,,,NOTFOUND;TurtleBlocks,,,,,NOTFOUND;Terminal,,,,,NOTFOUND;Read,,,,,NOTFOUND;Write,1797468956.204,1797468957.589,1.386,f86408722d1498a1ab109a7d053e80ada0675f5c,f86408722d1498a1ab109a7d053e80ada0675f5c;
+RESULT 05-k16 pass=1 fail=8
+NOTE: the CSV's elapsed column IS the K16 answer (human-style click->window, per activity); compare against the harness-era 10-25 s figures in reports/d1-* and K10/K11.
