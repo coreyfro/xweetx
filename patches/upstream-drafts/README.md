@@ -148,6 +148,24 @@ Numbering note: drafted as "0006" on 2026-12-15 when the live patch was numbered
 it remains live sugar3 patch 0006 (the D15 set's 0007/0008 came after). Card re-test
 rides K14(b) (blocked on O12).
 
+## PyGObject docstring fix (2026-12-16, A-99) — rides N25, owner sends
+
+### python-gobject-0002-suppress-docstring-generation-during-class-setup.patch
+
+**Recipient:** GNOME GitLab pygobject (`gi/types.py`).
+**Why:** CPython 3.10+ `classmethod()`/`staticmethod()` constructors snapshot the
+wrapped object's `__doc__`; for GI info objects that read runs
+`generate_doc_string()` synchronously at class setup, so every import pays for
+hundreds of docstrings nobody reads (411 generations on our XO-1 tree; 0.37 s of
+the ~7 s card import). The patch suppresses generation while the descriptor
+factories run; direct `__doc__` reads still generate on demand. Desk-measured
+411→109 gens (−73%), −4.1% import; correctness verified (docstrings
+byte-identical on read). Issue text: `python-gobject-issue-note-docstring-class-setup.md`.
+**Provenance:** byte copy of the live build patch
+`patches/ask/python-gobject-0002-suppress-docstring-generation-during-class-setup.patch`
+(D25); rides **N25** (v02zy), not v0.1, per A-99. Report:
+`reports/d25-docstring-callers-2026-12-16.md` (A-94/A-99). No Signed-off-by.
+
 ## Rejected / dropped
 
 See `rejected/REJECTED.md`: 0001 adhoc-autoconnect (rejected by A-30 — classroom mesh
