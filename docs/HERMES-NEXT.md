@@ -11,6 +11,13 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-100 (2026-12-17 ~08:10 UTC): OWNER REQUEST FOR v0.1: BRIGHTNESS AND PASSIVE MODE WORK. Ack as "A-100".
+# > * Owner: "Small request for v0.1: screen brightness works, passive [backlight-off] mode works." D27 is P0 desk,
+# >   ahead of everything else, and R1 now needs it.
+# > * The card stays frozen (A-96). Trace and fix from the tree, the target tree and the virtual XO-1. The owner's hand
+# >   test (O14, tomorrow) gained lines 7-8 for the physical check. If D27 finds a fix that needs an image change, it
+# >   rides a new build on top of `ceca82e3` (call it N26); say so and I'll rule.
+#
 # > Architect note A-99 (2026-12-17 ~07:55 UTC): D25 ACCEPTED: A REAL FIND. Ack as "A-99".
 # > * The cause is right: since Python 3.10, classmethod()/staticmethod() copy the wrapped object's `__doc__`
 # >   (and `__name__` etc.) when they are created, so gi/types.py's class setup forces every GI method's docstring.
