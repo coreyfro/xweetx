@@ -67,10 +67,19 @@ esac
 # session (its handler unlinks the socket on the way out).
 if [ -x /usr/bin/sugar-zygote ]; then
   ZLOG=$HOMEDIR/.sugar-zygote.log
+  # The log must be writable by the SESSION USER. This block runs as root:
+  # a root-side `>> $ZLOG` would create the file root-owned (D28 VM dry
+  # run, 2026-12-17: zygote.py then died with PermissionError on EVERY
+  # boot), so repair an existing wrong-owner leftover here, and let the
+  # dropped-privilege command below do the appending -- the file is then
+  # created user-owned in the first place.
+  if [ -e "$ZLOG" ]; then
+      chown "$XWEETX_USER:$(id -g "$XWEETX_USER")" "$ZLOG" 2>/dev/null || true
+  fi
   if [ -n "$RUNAS" ]; then
-    env HOME="$HOMEDIR" SUGAR_ZYGOTE_LOG="$ZLOG" $RUNAS /usr/bin/sugar-zygote >> "$ZLOG" 2>&1 &
+    env HOME="$HOMEDIR" SUGAR_ZYGOTE_LOG="$ZLOG" $RUNAS /bin/sh -c "exec /usr/bin/sugar-zygote >> '$ZLOG' 2>&1" >/dev/null 2>&1 &
   else
-    su -s /bin/sh "$XWEETX_USER" -c "export SUGAR_ZYGOTE_LOG='$ZLOG'; exec /usr/bin/sugar-zygote" >> "$ZLOG" 2>&1 &
+    su -s /bin/sh "$XWEETX_USER" -c "export SUGAR_ZYGOTE_LOG='$ZLOG'; exec /usr/bin/sugar-zygote >> '$ZLOG' 2>&1" >/dev/null 2>&1 &
   fi
   log "started the activity zygote (log: $ZLOG)"
 fi
