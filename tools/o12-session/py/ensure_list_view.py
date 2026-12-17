@@ -111,7 +111,30 @@ if NAME != "-" and find(lambda nm, r, e: row_match(nm)
     print("WAIT %s HIT" % NAME)
     sys.exit(0)
 
-# 2. click the "List view" radio button, verifying the rows appear;
+
+def press_key(k):
+    """A-95: Sugar global keys via XTEST (no focus/AT-SPI needed)."""
+    import subprocess
+    try:
+        subprocess.run(["python3", "/root/o12-tools/xo-xtest.py", "key", k],
+                       capture_output=True, text=True, timeout=30)
+    except Exception:
+        pass
+
+
+# 2a. keys first (A-95): F4 = Activity view. Run 11 left the frame on the
+# F1 mesh view and the radio hunt failed from there; a global key does not
+# care what view we're in.
+if NAME != "-":
+    press_key("F4")
+    time.sleep(2.5)
+    if find(lambda nm, r, e: row_match(nm)
+            and r in ("table cell", "table row", "list item")):
+        print("LISTVIEW F4")
+        print("WAIT %s HIT" % NAME)
+        sys.exit(0)
+
+# 2b. click the "List view" radio button, verifying the rows appear;
 #    re-click up to 3 times (run 10: a blind click reported "switched"
 #    while the frame stayed on the Favorites ring — K16 then NOTFOUNDed
 #    eight unnamed ring icons).
