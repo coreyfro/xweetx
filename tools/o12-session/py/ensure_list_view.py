@@ -87,41 +87,59 @@ def click(ext):
     d = x11.XOpenDisplay(None)
     xtst.XTestFakeMotionEvent(d, -1, x + w // 2, y + h // 2, 0)
     time.sleep(0.15)
-    for _ in range(2):  # double-click: harmless on a radio button
-        xtst.XTestFakeButtonEvent(d, 1, 1, 0)
-        time.sleep(0.12)
-        xtst.XTestFakeButtonEvent(d, 1, 0, 0)
-        time.sleep(0.12)
+    # A-93 (run 10): SINGLE click — the old double-click never actually
+    # switched the view (WAIT always TIMEOUTed; a single click via
+    # click_xy.py switched it instantly, verified live).
+    xtst.XTestFakeButtonEvent(d, 1, 1, 0)
+    time.sleep(0.12)
+    xtst.XTestFakeButtonEvent(d, 1, 0, 0)
     return True
 
 
+def row_match(nm):
+    """Row names are 'Name\\nCategory' or 'Name Category' — accept both."""
+    n = nm.strip().lower()
+    first = (n.splitlines()[0].strip() if n.splitlines() else "")
+    return (first == NAME.lower() or n == NAME.lower()
+            or n.startswith(NAME.lower() + " "))
+
+
 # 1. already in list view? (a named activity row exists)
-if NAME != "-" and find(lambda nm, r, e: rowname(nm) == NAME.lower()
+if NAME != "-" and find(lambda nm, r, e: row_match(nm)
                         and r in ("table cell", "table row", "list item")):
     print("LISTVIEW already")
     print("WAIT %s HIT" % NAME)
     sys.exit(0)
 
-# 2. click the "List view" radio button
+# 2. click the "List view" radio button, verifying the rows appear;
+#    re-click up to 3 times (run 10: a blind click reported "switched"
+#    while the frame stayed on the Favorites ring — K16 then NOTFOUNDed
+#    eight unnamed ring icons).
 tog = find(lambda nm, r, e: nm == "List view" and r == "radio button")
 if not tog:
     print("LISTVIEW no-toggle")
     sys.exit(2)
-if not click(tog[3]):
-    print("LISTVIEW no-extents")
-    sys.exit(2)
-print("LISTVIEW switched")
-time.sleep(1.5)
-
-# 3. wait for the named row
+deadline = time.time() + TIMEOUT
+attempt = 0
+while time.time() < deadline and attempt < 3:
+    if not click(tog[3]):
+        print("LISTVIEW no-extents")
+        sys.exit(2)
+    attempt += 1
+    time.sleep(1.5)
+    if NAME == "-":
+        sys.exit(0)
+    check_deadline = time.time() + 8
+    while time.time() < check_deadline:
+        if find(lambda nm, r, e: row_match(nm)
+                and r in ("table cell", "table row", "list item")):
+            print("LISTVIEW switched")
+            print("WAIT %s HIT" % NAME)
+            sys.exit(0)
+        time.sleep(1.0)
+    tog = find(lambda nm, r, e: nm == "List view" and r == "radio button") or tog
+print("LISTVIEW switched-unverified")
 if NAME == "-":
     sys.exit(0)
-deadline = time.time() + TIMEOUT
-while time.time() < deadline:
-    if find(lambda nm, r, e: rowname(nm) == NAME.lower()
-            and r in ("table cell", "table row", "list item")):
-        print("WAIT %s HIT" % NAME)
-        sys.exit(0)
-    time.sleep(1.0)
 print("WAIT %s TIMEOUT" % NAME)
 sys.exit(2)
