@@ -21,6 +21,10 @@ Instruction: 44
 # > ADDENDUM (~19:10 UTC): N25 finished while you were down: VERDICT PASS, `sdimage-v02zy-d3b9ebb7` (owner read the log). Verify
 # >   SHA256SUMS and record it. smarty has no builds running: do A-102 bullet 3 now, then N26. The v02zy image predates
 # >   A-105 (GlideSensor, no 0009): fine for K8's scripted measurements, not for hands.
+# > ADDENDUM 2 (~20:00 UTC): the owner updated smarty's OS and rebooted it, and is updating you and agent. Build N26
+# >   FRESH=1 (DEDICATED if no model server runs on smarty): host tools changed under the ceca82e3 tree, so don't
+# >   trust an incremental rebuild. Same postchecks. Before anything, check that your cron job still exists after
+# >   the Hermes update, and that SSH from agent to smarty and to the XO still works.
 #
 # > Architect note A-104 (2026-12-17 ~10:20 UTC): THE OWNER IS ASLEEP -- WORK THROUGH THE NIGHT. THE CARD IS YOURS. Ack as "A-104".
 # > Owner: "Going to bed. have hermes work through the night". Read A-103 and its two addenda first: both v0.1
