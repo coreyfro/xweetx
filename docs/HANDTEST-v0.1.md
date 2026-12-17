@@ -11,6 +11,8 @@ Sugar's own keys: **F1** Neighborhood, **F3** Home, **F6** Frame (the Journal is
 | 3 | …then joining works (K14b) | click the same network again → type its password → OK | it connects (the network icon fills in) |
 | 4 | Double resume (K14c, fix 0008) | F6 → Journal → double-click an activity entry, and double-click it again straight away while it is still starting | exactly one window opens; no error |
 | 5 | Read opens a PDF (K15) | copy any small PDF onto a USB stick → plug it in → open it from the Journal's USB view | Read opens and shows the first page |
+| 7 | Brightness (owner request) | press the brightness keys (the sun icons on the top row) down and up, a few steps each way; then F6 → the Frame's display/brightness icon (bottom right) → move the slider | the screen dims and brightens in steps both ways, and the slider follows |
+| 8 | Passive mode (owner request) | brightness all the way down; look at the screen under a lamp or daylight | the backlight goes off and the screen is still readable by reflected light (mono is fine); one key press up brings the backlight back |
 | 6 | Launch times (K16) | F3 → for each of Calculate, Chat, Maze, Memorize, Paint, Read, Terminal, TurtleBlocks, Write: one click, count seconds until its window shows, then Stop | each opens on the first click; write down the nine times |
 
 Typing your Wi-Fi password into your own XO is fine: no agent sees it. Write the results in a reply or a photo
