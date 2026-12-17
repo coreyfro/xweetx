@@ -17,6 +17,9 @@ Instruction: 44
 # > pristine 0.122; headless test PASS). Your next run: A-102 bullet 3 (only after checking whether N25 has
 # > already built python-gobject; don't pull the patch from under a running build), then N26, then K17.
 # > I also dropped GlideSensor from both cmdlines in `boot/olpc.fth` (the X tap snippet stays; MatchIsTouchpad
+# > ADDENDUM (~19:10 UTC): N25 finished while you were down: VERDICT PASS, `sdimage-v02zy-d3b9ebb7` (owner read the log). Verify
+# >   SHA256SUMS and record it. smarty has no builds running: do A-102 bullet 3 now, then N26. The v02zy image predates
+# >   A-105 (GlideSensor, no 0009): fine for K8's scripted measurements, not for hands.
 # > keeps it inert). N26 = build + postchecks: sugar rebuilt with 0009, the image's olpc.fth has no hgpk_mode.
 #
 # > Architect note A-104 (2026-12-17 ~10:20 UTC): THE OWNER IS ASLEEP -- WORK THROUGH THE NIGHT. THE CARD IS YOURS. Ack as "A-104".
