@@ -1,8 +1,10 @@
 #!/bin/sh
 # mk-v02-sdimage.sh BUILDROOT_DIR [OUTPUT_DIR] [FLAVOUR] -- the v0.2-pre SD card image
 # (A-29 / Instruction 43 B1), and since A-41/B6b (2026-12-14) the v02chat card image.
-# FLAVOUR is v02 (default), v02chat, or v02cy (A-49/N6, 2026-12-16: the v02chat stack with
-# cythonized sugar3 leaves); each writes its own directory with its own
+# FLAVOUR is v02 (default), v02chat, v02cy (A-49/N6, 2026-12-16: the v02chat
+# stack with cythonized sugar3 leaves), or v02zy (WP-13/N25, A-98, 2026-12-17:
+# the v02chat stack with the D26-proven activity zygote -- K8's card image
+# after O14); each writes its own directory with its own
 # SHA256SUMS: output/sdimage-v02/beetx-v02pre-xo1.img,
 # output/sdimage-v02chat/beetx-v02chat-xo1.img, or output/sdimage-v02cy/beetx-v02cy-xo1.img.
 # The v02 directory stays the owner's
@@ -26,7 +28,11 @@ case "$FL" in
   # IMG here -- reusing the v02chat cfg wrote beetx-v02chat-xo1.img and failed the
   # sha256sum step; first run 2026-12-16 caught exactly that).
   v02cy)   IMG=beetx-v02cy-xo1.img;   CFG=$EXT/board/common/genimage-v02cy.cfg ;;
-  *) echo "mk-v02-sdimage: unknown flavour '$FL' (v02 | v02chat | v02cy)" >&2; exit 1 ;;
+  # WP-13/N25 (A-98, 2026-12-17): v02zy = the v02chat stack plus the D26-proven
+  # activity zygote; same genimage layout as v02chat/v02cy, own image name +
+  # output/sdimage-v02zy directory. This is K8's card image after O14.
+  v02zy)   IMG=beetx-v02zy-xo1.img;   CFG=$EXT/board/common/genimage-v02zy.cfg ;;
+  *) echo "mk-v02-sdimage: unknown flavour '$FL' (v02 | v02chat | v02cy | v02zy)" >&2; exit 1 ;;
 esac
 X=$O/images
 [ -d "$O" ] || { echo "no output dir $O: run tools/build.sh $FL first" >&2; exit 1; }

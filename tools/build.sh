@@ -79,7 +79,7 @@
 # 12 jobs in a 24 GB scope, and refuses to start under 30 GB available, so it can never meet a running model
 # server. Two dedicated builds fit side by side. Default (shared mode): 4 jobs, 4 GB, 10 GB gate.
 set -eu
-flavour=${1:?usage: tools/build.sh classic|modern|v01|v01os|v01os-lto|v01rust|v02|v02term|v02read|v02write|v02chat|v02cy|v02chate16 [BUILDROOT_DIR]}
+flavour=${1:?usage: tools/build.sh classic|modern|v01|v01os|v01os-lto|v01rust|v02|v02term|v02read|v02write|v02chat|v02cy|v02chate16|v02zy [BUILDROOT_DIR]}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 BR=$(cd "${2:-$EXT/../buildroot}" && pwd)
 frag=$EXT/board/common/sugar-$flavour.fragment
@@ -134,7 +134,7 @@ XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # "import sqlite3" -- a probe broader than its stack, not an LTO regression (B8s config lacks the
 # symbol too). Rule 3 call (tool fix), recorded in HERMES-STATUS.md.
 if grep -q "^BR2_PACKAGE_SUGAR_ACTIVITY_READ=y$" "$frag"; then SQLITE_PROBE=1; else SQLITE_PROBE=0; fi
-if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ]; then
+if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ]; then
   SQLITE_PROBE="$SQLITE_PROBE" XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, os, xml.parsers.expat, dbus, sugar3, jarabe, gi
 # Optional stdlib C modules activities need (attempt 22: Memorize died on zipfile without zlib).
@@ -228,8 +228,9 @@ fi
 # manager; the probe checks its binary and service registration next to the MC/AccountManager/
 # salut services v02 already ships -- the "with introspection" half of the queue's B6 check.
 # v02cy ships the same stack (A-49/N6: cythonized sugar3 on the v02chat base), so it runs too;
-# v02chate16 (N23) likewise (v02chat verbatim + E16).
-if [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ]; then
+# v02chate16 (N23) likewise (v02chat verbatim + E16); v02zy (N25) likewise (v02chat verbatim
+# + the WP-13 zygote).
+if [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ]; then
   GFOUND=$(find "$O/target/usr/lib/telepathy" "$O/target/usr/share/telepathy" "$O/target/usr/share/dbus-1" -name '*gabble*' 2>/dev/null)
   echo "$GFOUND" | grep -q "lib/telepathy" || { echo "v02chat: gabble binary not installed under target/usr/lib/telepathy" >&2; exit 6; }
   echo "$GFOUND" | grep -qE '\.(manager|service)$' || { echo "v02chat: gabble service registration (.manager/.service) not installed" >&2; exit 6; }
@@ -245,16 +246,60 @@ if [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate
   done
   echo "chat-stack probe: OK ($(echo "$GFOUND" | head -1))"
 fi
+# N25/A-98 (WP-13): the v02zy zygote flavour. Static checks first: the installed
+# sugar-activity3 must be the D26 client (grep its "zygote hit" marker -- the
+# toolkit's two-line wrapper installs the SAME path; our package depends on the
+# toolkit so ours lands last, and this catches any regression), the zygote +
+# session starter must be installed, and python-gobject 0002 (A-99: the
+# lazy-docstring fix rides N25) must be in the built tree. Then the live proof
+# under pentium2 qemu against the target tree (the D26 harness shape, minus the
+# X-dependent half): the zygote preloads, AUDITS clean (D21's fail-closed
+# contract: no X connections, no dbus connections held) and reaches LISTENING.
+# Bounded wait (the zygote dies early on an audit failure, so also watch for
+# process death), then TERM -- its handler unlinks the socket on the way out.
+if [ "$flavour" = v02zy ]; then
+  CLI="$O/target/usr/bin/sugar-activity3"
+  [ -f "$CLI" ] || { echo "v02zy: $CLI not installed" >&2; exit 6; }
+  grep -q "zygote hit" "$CLI" || { echo "v02zy: $CLI is not the D26 zygote client (no 'zygote hit' marker) -- did sugar-toolkit-gtk3's wrapper overwrite it?" >&2; exit 6; }
+  [ -f "$O/target/usr/lib/sugar-zygote/zygote.py" ] || { echo "v02zy: zygote.py not installed under target/usr/lib/sugar-zygote" >&2; exit 6; }
+  [ -x "$O/target/usr/bin/sugar-zygote" ] || { echo "v02zy: the sugar-zygote session starter not installed" >&2; exit 6; }
+  PYGI=$(ls -d "$O"/build/python-gobject-*/ 2>/dev/null | head -1)
+  { [ -n "$PYGI" ] && grep -q "_quiet_docstrings" "${PYGI}gi/types.py"; } || { echo "v02zy: python-gobject 0002 (A-99 lazy docstrings) not in the built tree (${PYGI:-none})" >&2; exit 6; }
+  ZRUN="$O/../v02zy-zygote-probe"
+  rm -rf "$ZRUN"; mkdir -p "$ZRUN/home"
+  ZLOGF="$ZRUN/zygote.log"
+  env HOME="$ZRUN/home" SUGAR_HOME="$ZRUN/sugar-home" SUGAR_PROFILE=default \
+      XDG_DATA_DIRS="$O/target/usr/share" GI_TYPELIB_PATH="$O/target/usr/lib/girepository-1.0" \
+      GDK_BACKEND=x11 GDK_GL=disable NO_AT_BRIDGE=1 \
+      "$O/host/bin/qemu-i386" -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" \
+      "$O/target/usr/lib/sugar-zygote/zygote.py" --socket "$ZRUN/zygote.sock" --log "$ZLOGF" &
+  ZPID=$!
+  zt=0
+  while [ $zt -lt 240 ] && ! grep -q "LISTENING" "$ZLOGF" 2>/dev/null && kill -0 $ZPID 2>/dev/null; do
+    sleep 2; zt=$((zt + 2))
+  done
+  if grep -q "LISTENING" "$ZLOGF" 2>/dev/null && grep -q "AUDIT: no X11 connections, no dbus connections" "$ZLOGF"; then
+    echo "zygote probe: OK (LISTENING after ${zt}s; AUDIT clean: no X11, no dbus)"
+  else
+    kill $ZPID 2>/dev/null || true
+    echo "v02zy: zygote probe FAILED -- log tail:" >&2
+    tail -5 "$ZLOGF" >&2 2>/dev/null || true
+    exit 6
+  fi
+  kill $ZPID 2>/dev/null || true
+  wait $ZPID 2>/dev/null || true
+  rm -rf "$ZRUN"
+fi
 # v02 (A-29 delta 3): the ssl module must really import under pentium2 (no SSE) -- A-28's card
 # check found no TLS client at all in v0.1; this delta adds it, and this probe is where a
 # missing or broken one gets caught before the tree goes near an XO.
-if [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ]; then
+if [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c 'import ssl; print("ssl probe: OK,", ssl.OPENSSL_VERSION)' || { echo "v02 line: ssl probe FAILED" >&2; exit 6; }
 fi
 # v01 (Instruction 41): the image's kernel must be the one 38 measured as 'devmem' -- verify it in
 # the built kernel's config, don't assume. Then build the XO-1-only SD image. v02 keeps the same
 # kernel requirement and builds its own SD image name (beetx-v02pre-xo1.img).
-if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ]; then
+if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ]; then
   KCONF=$(ls "$O"/build/linux-*/.config 2>/dev/null | head -1)
   [ -n "$KCONF" ] || { echo "kernel: no built kernel config found under $O/build" >&2; exit 7; }
   for opt in CONFIG_X86_MSR CONFIG_X86_IOPL_IOPERM CONFIG_DEVMEM CONFIG_STRICT_DEVMEM; do
@@ -296,6 +341,11 @@ if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] 
     # tree; no SD image is cut from it (N23: "no image change to any shipped
     # flavour" -- and none from this one either until the architect says so).
     v02chate16) echo "v02chate16: no SD image (scratch flavour; check-elf + the e16 binary are the milestone)" ;;
+    # WP-13/N25 (A-98, 2026-12-17): v02zy is the v02chat stack plus the D26-proven
+    # activity zygote (package/sugar-zygote + the session starter). It IS K8's card
+    # image after O14: own image name + directory (beetx-v02zy-xo1.img under
+    # output/sdimage-v02zy); sdimage-v02chat and sdimage-v02cy stay untouched.
+    v02zy)   "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" v02zy ;;
   esac
 fi
 for f in rootfs.tar rootfs.ext2; do [ -f "$O/images/$f" ] && echo "$f: $(sha256sum "$O/images/$f")"; done
