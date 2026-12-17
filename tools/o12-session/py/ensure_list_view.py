@@ -147,7 +147,17 @@ if NAME != "-":
 #    re-click up to 3 times (run 10: a blind click reported "switched"
 #    while the frame stayed on the Favorites ring — K16 then NOTFOUNDed
 #    eight unnamed ring icons).
-tog = find(lambda nm, r, e: nm == "List view" and r == "radio button")
+# D28 dry run, bug 9: right after clean_frame unmaps the covering window the
+# AT-SPI tree is transiently mid-rebuild -- the "List view" radio is absent
+# for a couple of seconds (VM dry run: the first ensure_list_view said
+# "no-toggle"; the identical search seconds later HIT and switched). Retry
+# the toggle hunt before giving up; the wait phase below already polls.
+tog = None
+for _try in range(5):
+    tog = find(lambda nm, r, e: nm == "List view" and r == "radio button")
+    if tog:
+        break
+    time.sleep(2.0)
 if not tog:
     print("LISTVIEW no-toggle")
     sys.exit(2)
