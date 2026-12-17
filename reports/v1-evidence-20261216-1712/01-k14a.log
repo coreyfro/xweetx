@@ -1,0 +1,17 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+PASS session-env SESSION pid=192 prio=1 cmd=python3 -m jarabe.main
+INFO ds-baseline total objects before: 2
+INFO list-view LISTVIEW already;WAIT Terminal HIT;
+INFO icon-hit HIT 113 397 294 54 table_cell Terminal Utilities, System (clicking 260,424)
+PASS launch Terminal window appeared: FOUND 1797469971.228 1000002 org.laptop.Terminal 98a27ea2882b0230dc2de25022b12adde4db0aae
+PASS command shell executed 'touch /tmp/o12-k14a-marker' (file exists)
+INFO stop-click HIT 1093 0 53 53 button Stop (clicking 1119,26 — A-93: DOUBLE-click; a single
+  XTEST click on the toolbar Stop was a proven no-op twice, run 8 + manual
+  repro, while --dclick closed the window)
+INFO stop-fallback Stop click did not close it; trying sl_stop.py WM_DELETE on org.laptop.Terminal
+FAIL closed Terminal window still present after close attempts (win_count evidence)
+PASS journal-entry 2 new object(s) after close (metadata in k14a-ds-after.txt)
+INFO saved-title Terminal Activity
+INFO journal-open no Journal window id found; assuming Journal view already visible
+FAIL resume-row Journal row for 'Terminal Activity' not found (k14a-find-row.txt)
+RESULT 01-k14a pass=4 fail=2

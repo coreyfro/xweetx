@@ -1,0 +1,2 @@
+LISTVIEW switched
+WAIT Terminal TIMEOUT

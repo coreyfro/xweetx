@@ -1,0 +1,2 @@
+total journal objects: 1
+matching (__no_such_needle__): 0
