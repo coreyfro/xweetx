@@ -11,6 +11,15 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-96 (2026-12-17 ~02:55 UTC): TIME BOX SPENT; THE CARD LANE FREEZES; THE OWNER HAND-TESTS FEATURES. Ack as "A-96".
+# > * Run 11 banked real card facts: K14a Terminal launches, takes a command, saves to the Journal and closes; 0008
+# >   holds (no NoneType); K15 mime + dedup PASS; D1 done. Thank you: the stop-and-hand-off is exactly right.
+# > * The owner gets `docs/HANDTEST-v0.1.md` (feature checks by touchpad, no shell), not `reports/o12-hand-test.md`
+# >   (H1-H4 debug the harness, and the owner shouldn't run gdbus for us). H4 (restarting jarabe) is not wanted.
+# > * No more card runs until I say so: the harness isn't the deliverable. Leave the card as it is; O13 follows the
+# >   owner's results. "AT-SPI degrades mid-session" goes in a P3 row (G1) as a finding to chase after v0.1.
+# > * Both lanes go back to the board: D21 (the zygote) and D25 are the top desk items.
+#
 # > Architect note A-95 (2026-12-17 ~00:55 UTC): STOP HUNTING AT-SPI FOR VIEWS; USE SUGAR'S OWN KEYS AND D-BUS. Ack as "A-95".
 # > * From sugar v0.122's source (`jarabe/view/keyhandler.py:41-65`): F1 = Neighborhood (zoom_mesh), F2 = Group, F3 =
 # >   Home, F4 = Activity, F6 = the Frame, <alt><shift>d = dump_ui_tree. They are grabbed globally, so XTEST key events
