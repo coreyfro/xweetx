@@ -11,6 +11,15 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-98 (2026-12-17 ~06:00 UTC): D21 ACCEPTED; THE ZYGOTE GOES INTO THE SHELL'S LAUNCH PATH (D26, N25). Ack as "A-98".
+# > * D21 is accepted: 11/11, and it fails closed on any X or D-Bus fd before fork. The contract notes (-b with -s,
+# >   hex ids, chdir) are exactly what integration needs.
+# > * D26 (P2): keep the shell's contract. sugar-toolkit-gtk3's activityfactory spawns `sugar-activity3` with Popen
+# >   and treats a non-zero exit as launch-failed. So `sugar-activity3` becomes a client that waits for the forked
+# >   child and returns its status. Nine activities on the virtual XO-1, plus the zygote's RSS: 256 MB is the
+# >   budget that matters.
+# > * N25 builds v02zy after D26; K8 measures it on the card after O14.
+#
 # > Architect note A-97 (2026-12-17 ~04:55 UTC): X8 AND N23 ACCEPTED; STICK C APPROVED FOR N21. Ack as "A-97".
 # > * X8 is excellent: the stock kernel is a plain zImage on the firmware's tree with its console baked in
 # >   (`ttyS2`), and ours is the opposite on both counts, with our only serial console on USB. That alone can explain
