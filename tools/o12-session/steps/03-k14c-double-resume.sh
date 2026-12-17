@@ -78,11 +78,34 @@ done
 as_olpc "python3 $T/xo-xtest.py key Escape" >/dev/null 2>&1
 sleep 1
 if [ -z "$rhit" ]; then
-  bad find-row "no Journal row matching '$NEEDLE' (k14c-find-row.txt); run step 01 first or set O12_RESUME_TITLE"
-  fbcap k14c-err-norow
-  [ -n "$jw" ] && as_olpc "python3 $T/xshow.py 0x$jw --hide" >/dev/null 2>&1
-  echo "RESULT 03-k14c pass=$pass fail=$fail"; exit 1
-fi
+  # A-95 rescue: rows unfindable (polluted tree) — reveal the entry via
+  # ShowObject (uid recorded by step 01) and double-click the detail view's
+  # Resume button instead: same double-activation semantics K14c tests.
+  so_uid=$(head -1 "$EV/k14a-resume-uid.txt" 2>/dev/null)
+  rescued=""
+  if [ -n "$so_uid" ]; then
+    info showobject-rescue "revealing $so_uid via ShowObject for the double-Resume"
+    as_olpc "gdbus call --session --dest org.laptop.Journal --object-path /org/laptop/Journal --method org.laptop.Journal.ShowObject '$so_uid'" > "$EV/k14c-showobject.txt" 2>&1
+    sleep 4
+    rbhit=$(as_olpc "python3 $T/find_node.py Resume --showing" 2>/dev/null | grep '^HIT' | awk '$2 >= 0 && $3 >= 0' | head -1)
+    echo "Resume button: ${rbhit:-none}" >> "$EV/k14c-showobject.txt"
+    if [ -n "$rbhit" ]; then
+      set -- $rbhit
+      rx=$(( $2 + $4 / 2 )); ry=$(( $3 + $5 / 2 ))
+      as_olpc "python3 $T/click_xy.py $rx $ry 1 120 --dclick" > "$EV/k14c-click1.txt" 2>&1
+      sleep 1
+      as_olpc "python3 $T/click_xy.py $rx $ry 1 120 --dclick" > "$EV/k14c-click2.txt" 2>&1
+      rescued=1
+      info clicks "double-Resume sent via ShowObject rescue (k14c-click1/2.txt)"
+    fi
+  fi
+  if [ -z "$rescued" ]; then
+    bad find-row "no Journal row matching '$NEEDLE' and ShowObject rescue unavailable (k14c-find-row.txt, k14c-showobject.txt)"
+    fbcap k14c-err-norow
+    [ -n "$jw" ] && as_olpc "python3 $T/xshow.py 0x$jw --hide" >/dev/null 2>&1
+    echo "RESULT 03-k14c pass=$pass fail=$fail"; exit 1
+  fi
+else
 set -- $rhit
 rx=$(( $2 + $4 / 2 )); ry=$(( $3 + $5 / 2 ))
 info row-hit "$rhit (double-clicking $rx,$ry twice, ~1 s apart)"
@@ -93,6 +116,7 @@ as_olpc "python3 $T/click_xy.py $rx $ry 1 120 --dclick" > "$EV/k14c-click1.txt" 
 sleep 1   # the first launch is still starting when the second click lands
 as_olpc "python3 $T/click_xy.py $rx $ry 1 120 --dclick" > "$EV/k14c-click2.txt" 2>&1
 info clicks "both clicks sent; watching for one window + a clean shell.log"
+fi
 
 # --- stage D: wait, then judge ---
 i=0; found=""
