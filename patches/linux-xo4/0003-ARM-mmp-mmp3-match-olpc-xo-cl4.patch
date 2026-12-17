@@ -1,0 +1,22 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH 3/3] ARM: mmp: mmp3: match olpc,xo-cl4 in the machine match table
+
+Stick C (N21, architect note A-97, rule 12 approved): the XO-4 device tree
+carries root compatible "olpc,xo-4", "olpc,xo-cl4", "marvell,mmp3"
+(board/xo4/mmp3-olpc-xo-4.dts), but the MMP3 machine matches only
+"marvell,mmp3". When the appended DTB is not delivered -- the H1 hypothesis
+the Stick C canary tests -- the kernel machine-matches against the firmware
+tree, whose XO-4 root compatible is "olpc,xo-cl4"; without this line our
+kernel dies at machine match before any console exists, so a no-DTB stick
+cannot produce a positive signal. One line, as approved.
+
+---
+--- a/arch/arm/mach-mmp/mmp3.c
++++ b/arch/arm/mach-mmp/mmp3.c
+@@ -12,6 +12,7 @@
+ 
+ static const char *const mmp3_dt_board_compat[] __initconst = {
+ 	"marvell,mmp3",
++	"olpc,xo-cl4",
+ 	NULL,
+ };
