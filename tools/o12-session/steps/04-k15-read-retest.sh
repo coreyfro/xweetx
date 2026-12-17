@@ -61,12 +61,25 @@ fi
 
 # --- stage C: open it from the Journal ---
 fbcap k15rt-00-before
-# A-93 (run 10): map the Journal first; stale extents flip between real
-# coords and INT_MIN, so retry the search until a real row shows; prefer the
-# topmost row (newest entry = this run's). If no window opens, re-read the
-# geometry and click again (run 10 clicked a stale duplicate and nothing
-# happened).
-jw=$(as_olpc "python3 $T/win_count.py JournalActivity" 2>/dev/null | grep '^WIN' | head -1 | awk '{print $2}')
+# A-95 (b): primary path — ShowObject on the uid THIS run's journal_add
+# created. journal_open.py waits for the window or clicks the detail view's
+# Resume, then re-hides the Journal. Row-click below stays as fallback.
+launched_so=""
+if [ -n "$uid" ]; then
+  jo=$(as_olpc "python3 $T/journal_open.py '$uid' Read" 2>&1)
+  echo "$jo" > "$EV/k15rt-showobject.txt"
+  case "$jo" in *OPENED*) launched_so=1 ;; esac
+fi
+if [ -n "$launched_so" ]; then
+  ok launched "Read opened via ShowObject (k15rt-showobject.txt)"
+else
+  info showobject-fallback "ShowObject path unavailable/failed — using row-click"
+  # A-93 (run 10): map the Journal first; stale extents flip between real
+  # coords and INT_MIN, so retry the search until a real row shows; prefer the
+  # topmost row (newest entry = this run's). If no window opens, re-read the
+  # geometry and click again (run 10 clicked a stale duplicate and nothing
+  # happened).
+  jw=$(as_olpc "python3 $T/win_count.py JournalActivity" 2>/dev/null | grep '^WIN' | head -1 | awk '{print $2}')
 if [ -n "$jw" ]; then
   as_olpc "python3 $T/xshow.py 0x$jw" > "$EV/k15rt-journal-open.txt" 2>&1
   sleep 3
@@ -115,6 +128,7 @@ else
     info read-log-on-fail "$rlf (copied)"
   fi
   echo "RESULT 04-k15rt pass=$pass fail=$fail"; exit 1
+fi
 fi
 
 # --- stage D: it must RENDER (K15's failure was 'Read failed to start.') ---
