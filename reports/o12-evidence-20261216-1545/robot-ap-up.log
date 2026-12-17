@@ -1,0 +1,4 @@
+Running timer as unit: o12-robotap-revert.timer
+Will run service as unit: o12-robotap-revert.service
+robot-ap up on wlan0 (ssid robot-ap, 10.42.0.1/24 shared); revert disarmed; eth0 uplink confirmed
+PSK_FILE=/home/skorpin/.o12-robotap-psk

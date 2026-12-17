@@ -5,3 +5,4 @@ __pycache__/
 # WP-16 pilot: in-tree local-site packages build in place
 package/powstatd/src/build/
 package/powstatd-rs/src/build/
+*.raw

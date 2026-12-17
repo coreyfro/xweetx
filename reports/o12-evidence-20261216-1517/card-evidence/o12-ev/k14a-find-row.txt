@@ -1,0 +1,2 @@
+HIT 0 0 1200 900 frame Terminal Activity
+CENSUS apps=3 frames=3 total=151

@@ -1,0 +1,4 @@
+org.laptop.Memorize-1.log
+org.laptop.Memorize-2.log
+shell.log
+datastore.log

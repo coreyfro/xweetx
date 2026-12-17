@@ -1,0 +1,2 @@
+WIN e00002 aid=52b74fb8830cf0e38855f5907caf03ed373c0971 bundle=org.laptop.Terminal wtype= cls=sugar-activity3Sugar-activity3 name=Terminal Activity
+COUNT 1
