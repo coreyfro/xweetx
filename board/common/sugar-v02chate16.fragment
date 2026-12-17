@@ -1,10 +1,13 @@
 # sugar-v02chate16.fragment -- the v02-chat flavour plus the E16 desktop
 # (WP-10 / Instruction 44 N23, A-87, 2026-12-16). LINEAGE:
 # board/common/sugar-v02chat.fragment verbatim, plus the N23 delta below:
-# BR2_PACKAGE_E16=y (package/e16/, new recipe: DR16 1.0.32 -- the SPEC
-# section 9 fallback desktop session that xweetx-session's "desktop" choice
-# runs) and imlib2 with its JPEG/PNG loaders (E16's theme/icon engine;
-# Config.in selects imlib2 itself). SCRATCH FLAVOUR per N23: no SD image is
+# The delta below enables BR2_PACKAGE_E16=y (package/e16/, new recipe:
+# DR16 1.0.32 -- the SPEC section 9 fallback desktop session that
+# xweetx-session's "desktop" choice runs) and imlib2 with its JPEG/PNG
+# loaders (E16's theme/icon engine; Config.in selects imlib2 itself).
+# NB: no prose line here may START with "# BR2_" -- build.sh's survival
+# check requires every ^(BR2_|# BR2_) line to exist verbatim in .config.
+# SCRATCH FLAVOUR per N23: no SD image is
 # cut from it (scripts/mk-v02-sdimage.sh is never run with this name) and no
 # shipped flavour enables E16, so no shipped image changes. The XO keymap
 # ships as inert data inside the package (package/e16/support/xo-keymap/)
