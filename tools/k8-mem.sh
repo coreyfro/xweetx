@@ -281,13 +281,20 @@ view_launch() {  # $1=name $2=scenario
     VL_S=$(printf '%s' "$_line" | cut -d, -f5)
     VL_BUNDLE=$(printf '%s' "$_line" | cut -d, -f6)
     VL_AID=$(printf '%s' "$_line" | cut -d, -f7)
-    case "$_line" in
-        *TIMEOUT*|*NODISPLAY*|"")
-            log "$_name: View launch FAILED ($_line)"
-            [ -s "$EV/k16-$_name.err" ] && log "k16 stderr: $(tail -3 "$EV/k16-$_name.err" | tr '\n' ' ')"
-            launch_row "$_scen" TIMEOUT view-click "launch failed"
-            return 1 ;;
-    esac
+    # Success = numeric elapsed seconds AND a real bundle. k16's icon-miss
+    # line is "K16,<name>,,,,,NOTFOUND" (empty seconds) and a tool crash
+    # produces no K16 line at all -- both must count as FAILED (D28 dry run:
+    # the NOTFOUND line used to slip through the old TIMEOUT-only case as a
+    # success with empty seconds).
+    case "$VL_S" in ''|*[!0-9.]*) _vlfail=1 ;; *) _vlfail=0 ;; esac
+    [ "$VL_BUNDLE" = "NOTFOUND" ] && _vlfail=1
+    if [ "$_vlfail" = 1 ]; then
+        log "$_name: View launch FAILED ($_line)"
+        [ -s "$EV/k16-$_name.err" ] && log "k16 stderr: $(tail -3 "$EV/k16-$_name.err" | tr '\n' ' ')"
+        log "hint: NOTFOUND usually means the first-run intro wizard is on screen -- complete it first (tools/o12-session/steps/00b-intro.sh)"
+        launch_row "$_scen" TIMEOUT view-click "launch failed"
+        return 1
+    fi
     log "$_name: View launch ${VL_S}s (bundle $VL_BUNDLE aid $VL_AID)"
     launch_row "$_scen" "$VL_S" view-click ""
     return 0
