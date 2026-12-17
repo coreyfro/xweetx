@@ -310,8 +310,9 @@ view_launch() {  # $1=name $2=scenario
 }
 
 # Direct launch reproducing activityfactory._create_activity (D26-proven
-# shape): cwd=bundle, SUGAR_* env, exec line + -b -a, stdin /dev/null,
-# stdout/stderr to a per-launch log. Sets DL_PID, DL_BUNDLE, DL_S.
+# shape): cwd=bundle, SUGAR_* env, exec line + -b + -a <generated aid>,
+# stdin /dev/null, stdout/stderr to a per-launch log.
+# Sets DL_PID, DL_BUNDLE, DL_S.
 direct_launch() {  # $1=name $2=scenario
     _name=$1; _scen=$2
     _bundle="/usr/share/sugar/activities/$_name.activity"
@@ -320,12 +321,22 @@ direct_launch() {  # $1=name $2=scenario
     _bid=$(sed -n 's/^bundle_id[[:space:]]*=[[:space:]]*//p' "$_info" | head -1)
     _exec=$(sed -n 's/^exec[[:space:]]*=[[:space:]]*//p' "$_info" | head -1)
     _args=$(printf '%s' "$_exec" | sed 's/^sugar-activity3[[:space:]]*//')
+    # -a: sugar3 builds the activity's D-Bus object path from the ACTIVITY id
+    # (/org/laptop/Activity/<aid>) and dbus-python rejects '.' in path
+    # elements -- a dotted id kills the child with ValueError (D28 dry-run
+    # finding 5: Maze's bundle_id vu.lux.olpc.Maze passed as -a did exactly
+    # that). The real factory passes a generated instance id; use the info's
+    # activity_id when present and dot-free, else generate one like
+    # wp13-zygote/zygote-launch.py's make_activity_id() (sha1 hex).
+    _aid=$(sed -n 's/^activity_id[[:space:]]*=[[:space:]]*//p' "$_info" | head -1)
+    case "$_aid" in ''|*[!0-9A-Za-z]*) _aid=$(printf '%s%s' "$(date +%s)" "$$" | sha1sum | cut -d' ' -f1) ;; esac
+    [ -n "$_aid" ] || _aid="k8$$_$(date +%s)"
     _home=$(as_user 'echo $HOME')
     _aroot="$_home/.sugar/default/$_bid"
     as_user "mkdir -p '$_aroot/instance' '$_aroot/data' '$_aroot/tmp'" >/dev/null 2>&1
     _dllog="$EV/launch-$_name.log"
     _t0=$(up)
-    as_user "cd '$_bundle' && export SUGAR_BUNDLE_PATH='$_bundle' SUGAR_BUNDLE_ID='$_bid' SUGAR_ACTIVITY_ROOT='$_aroot' && export PATH='$_bundle/bin:\$PATH' && exec /usr/bin/python3 /usr/bin/sugar-activity3 $_args -b '$_bid' -a '$_bid'" >> "$_dllog" 2>&1 &
+    as_user "cd '$_bundle' && export SUGAR_BUNDLE_PATH='$_bundle' SUGAR_BUNDLE_ID='$_bid' SUGAR_ACTIVITY_ROOT='$_aroot' && export PATH='$_bundle/bin:\$PATH' && exec /usr/bin/python3 /usr/bin/sugar-activity3 $_args -b '$_bid' -a '$_aid'" >> "$_dllog" 2>&1 &
     # $! is su's pid, not the client's: find the real client (cmdline carries
     # -b <bundle_id>) within a few seconds
     _cpid=""
