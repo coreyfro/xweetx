@@ -40,9 +40,12 @@
 # first CSV column is always it.
 #
 # REQUIREMENTS on the target (sync first, same as an O12 session):
-#   $K8_TOOLS/{session_env.py,win_count.py,k16_launch_one.py}
+#   $K8_TOOLS/{session_env.py,win_count.py,k16_launch_one.py,ensure_list_view.py}
 #     (from tools/o12-session/py/ -- win_count.py needs the DISPLAY-env
 #     fallback commit for the VM; the card default stays :0)
+#   $K8_TOOLS/xo-xtest.py (from tools/ -- ensure_list_view.py's F4 path shells
+#     out to it at a fixed /root/o12-tools/xo-xtest.py; harmless if absent,
+#     the radio-button path still works)
 #   a v02zy image (the zygote scenarios need /usr/bin/sugar-zygote +
 #   /usr/lib/sugar-zygote/zygote.py; the script stops after `pre` on
 #   anything else). The v02zy card image: output/sdimage-v02zy-d3b9ebb7.
@@ -275,6 +278,12 @@ kill_zygote() {  # explicit PID; verifies the socket is gone
 # timed). Sets VL_S (seconds), VL_BUNDLE, VL_AID; returns 0 on window.
 view_launch() {  # $1=name $2=scenario
     _name=$1; _scen=$2
+    # The Favorites ring's icons are UNNAMED in AT-SPI on this image family
+    # (A-92), so name-driven k16 can never target a ring icon: switch the
+    # Frame to List view (named rows) first, exactly like the O12 steps do.
+    # Idempotent ("LISTVIEW already"); k16 stays the authority on click->window.
+    _lv=$(as_user "python3 '$TOOLS/ensure_list_view.py' '$_name' 60" 2>"$EV/listview-$_name.err")
+    log "listview $_name: $(printf '%s' "$_lv" | tr '\n' ' ')"
     _out=$(as_user "python3 '$TOOLS/k16_launch_one.py' '$_name' '$LAUNCH_TIMEOUT'" 2>"$EV/k16-$_name.err")
     printf '%s\n' "$_out" >> "$EV/k16-$_name.out"
     _line=$(printf '%s\n' "$_out" | grep '^K16,' | tail -1)
@@ -458,7 +467,7 @@ echo "$CSV_HDR" > "$CSV"
 } > "$EV/meta.txt"
 
 # tool checks
-for t in session_env.py win_count.py k16_launch_one.py; do
+for t in session_env.py win_count.py k16_launch_one.py ensure_list_view.py; do
     [ -f "$TOOLS/$t" ] || die "missing $TOOLS/$t -- sync tools/o12-session/py/ there first (see header)"
 done
 
@@ -469,7 +478,7 @@ done
 # root-readable.
 STAGE=/tmp/k8-tools-$STAMP
 mkdir -p "$STAGE" || die "cannot create $STAGE"
-for t in session_env.py win_count.py k16_launch_one.py; do
+for t in session_env.py win_count.py k16_launch_one.py ensure_list_view.py; do
     cp "$TOOLS/$t" "$STAGE/$t" || die "cannot stage $TOOLS/$t"
     chmod 644 "$STAGE/$t"
 done
