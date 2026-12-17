@@ -7,11 +7,15 @@ _SUGAR_ACTIVITY_ID / _SUGAR_BUNDLE_ID / WM_CLASS / _NET_WM_NAME. Used for
 "window appeared / disappeared / how many instances" checks that xwaitwin's
 wait-for-new semantics cannot express.
 
-Run as the session user with DISPLAY=:0.
+Run as the session user; the display comes from $DISPLAY (session.env when
+sourced), defaulting to :0. (A-88/D28: the vxo virtual XO-1 runs its session
+on a remote display, e.g. 10.0.2.2:17, so hardcoding :0 broke window census
+there; the card path is unchanged.)
 usage: win_count.py [substring]
 stdout: one WIN line per matching window, then COUNT <n>.
 """
 import ctypes
+import os
 import sys
 
 x11 = ctypes.CDLL("libX11.so.6")
@@ -33,7 +37,7 @@ x11.XGetWindowProperty.argtypes = [ctypes.c_void_p, ctypes.c_ulong,
 
 NEEDLE = (sys.argv[1] if len(sys.argv) > 1 else "").lower()
 
-d = x11.XOpenDisplay(b":0")
+d = x11.XOpenDisplay((os.environ.get("DISPLAY") or ":0").encode())
 if not d:
     print("NODISPLAY", file=sys.stderr)
     sys.exit(1)
