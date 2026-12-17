@@ -1,21 +1,30 @@
 #!/usr/bin/env python3
-"""Unit-level proof for the D16 ask: EvinceViewer.update_toc _model guard.
+"""Unit-level proof for the D16/D18 asks: EvinceViewer load-error guards.
 
 Tests the Read load-error-path fix at unit level (style of
-tools/test-cancel-getsecrets.py), per A-83 D16:
+tools/test-cancel-getsecrets.py), per A-83 D16 + A-85 D18. The failed
+load flows through FOUR _model/_document touch sites in
+evinceadapter.py, each guarded (site 1 by patch 0001, sites 2-4 by
+patch 0002):
+
+  1. update_toc (:274)                  -- patch 0001
+  2. connect_page_changed_handler (:271) -- patch 0002
+  3. load_metadata (:142)                -- patch 0002
+  4. get_current_page (:109) /
+     set_current_page (:112)             -- patch 0002
 
   * WITHOUT a _model (the load failed, so load_document() logged and
-    returned without setting one): update_toc() must return False and
-    NOT raise. Pre-patch this is exactly K15's crash:
+    returned without setting one): each guarded method must return its
+    safe default and NOT raise. Pre-patch these are exactly K15's
+    crash and its three identical follow-ons (D16 scope finding):
       evinceadapter.py:277 update_toc -> self._model.get_document()
       AttributeError: 'EvinceViewer' object has no attribute '_model'
     which killed the activity with "Read failed to start" instead of
     letting the caller report the failed load.
-  * WITH a _model whose document has no links: update_toc() still
-    returns False via the existing "does not have a index" branch
-    (the guard must not change the happy path).
-  * WITH a _model whose document has links: update_toc() returns True
-    and schedules the JobLinks indexing job (again, happy path intact).
+  * WITH a _model (and _document where the method needs one): the
+    happy paths must be unchanged (update_toc False/True + job
+    scheduling, page-changed connect, sizing-mode apply, page
+    get/set/clamp).
 
 gi.repository (EvinceDocument/EvinceView/GObject/Gtk/Gdk) and sugar3 are
 stubbed headless -- no display, no real Evince, no Sugar. The version
@@ -26,8 +35,9 @@ Usage:
     python3 tools/test-update-toc-guard.py <read-activity-source-root>
 
 <read-activity-source-root> must contain evinceadapter.py (pristine v124
--- then this test FAILS on the first case, proving it bites -- or the
-tree with the D16 guard patch applied -- then all cases pass).
+-- then the no-model cases FAIL, proving the test bites -- a tree with
+only patch 0001 -- then site 1 passes and sites 2-4 fail -- or the tree
+with BOTH guard patches applied -- then all cases pass).
 Exit 0 = all tests pass.
 """
 
@@ -136,6 +146,82 @@ def main():
         assert evince_view.Job.scheduler_push_job.called, 'job must be scheduled'
     check('with _model, links present -> True and job scheduled',
           model_with_links)
+
+    # --- D18 site 2: connect_page_changed_handler --------------------------
+    def no_model_connect_page_changed():
+        v = fresh()
+        assert not hasattr(v, '_model'), 'test premise: _model unset'
+        result = v.connect_page_changed_handler(MagicMock())
+        assert result is None, f'expected None, got {result!r}'
+    check('site 2: no _model -> connect_page_changed_handler returns None without raising',
+          no_model_connect_page_changed)
+
+    def with_model_connect_page_changed():
+        v = fresh()
+        v._model = MagicMock()
+        handler = MagicMock(name='handler')
+        v.connect_page_changed_handler(handler)
+        v._model.connect.assert_called_once_with('page-changed', handler)
+    check('site 2 happy: with _model -> page-changed connect intact',
+          with_model_connect_page_changed)
+
+    # --- D18 site 3: load_metadata ------------------------------------------
+    def no_model_load_metadata():
+        v = fresh()
+        assert not hasattr(v, '_model'), 'test premise: _model unset'
+        activity = MagicMock()
+        activity.metadata = {'title_set_by_user': '0'}
+        result = v.load_metadata(activity)
+        assert result is None, f'expected None, got {result!r}'
+        assert v.metadata is activity.metadata, 'metadata must still be set'
+    check('site 3: no _model -> load_metadata sets metadata, returns None without raising',
+          no_model_load_metadata)
+
+    def with_model_load_metadata():
+        v = fresh()
+        v._model = MagicMock()
+        v._document = MagicMock()
+        # __init__ always sets these before any load; fresh() skips it
+        v._view = MagicMock()
+        v._scrolled = MagicMock()
+        activity = MagicMock()
+        activity.metadata = {'title_set_by_user': '1',
+                             'Read_sizing_mode': 'fit-width'}
+        v.load_metadata(activity)
+        v._model.set_sizing_mode.assert_called_once()
+    check('site 3 happy: with _model -> sizing mode still applied',
+          with_model_load_metadata)
+
+    # --- D18 site 4: get_current_page / set_current_page --------------------
+    def no_model_get_current_page():
+        v = fresh()
+        assert not hasattr(v, '_model'), 'test premise: _model unset'
+        result = v.get_current_page()
+        assert result == 0, f'expected 0, got {result!r}'
+    check('site 4: no _model -> get_current_page returns 0 without raising',
+          no_model_get_current_page)
+
+    def no_model_set_current_page():
+        v = fresh()
+        assert not hasattr(v, '_model'), 'test premise: _model unset'
+        result = v.set_current_page(3)
+        assert result is None, f'expected None, got {result!r}'
+    check('site 4: no _model -> set_current_page returns None without raising',
+          no_model_set_current_page)
+
+    def with_model_pages():
+        v = fresh()
+        v._model = MagicMock()
+        v._model.props.page = 7
+        assert v.get_current_page() == 7, 'get_current_page must read the model page'
+        v._document = MagicMock()
+        v._document.get_n_pages.return_value = 10
+        v.set_current_page(3)
+        assert v._model.props.page == 3, 'in-range page must be set'
+        v.set_current_page(99)
+        assert v._model.props.page == 9, 'out-of-range page must clamp to n_pages-1'
+    check('site 4 happy: with _model -> page get/set/clamp intact',
+          with_model_pages)
 
     print()
     if failures:

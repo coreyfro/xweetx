@@ -1,0 +1,69 @@
+From b6ff5ca122e17b9173550366c5e6567848f7c4ed Mon Sep 17 00:00:00 2001
+From: XWEETX project <xweetx@local>
+Date: Thu, 17 Dec 2026 01:39:03 -0800
+Subject: [PATCH] load-error path: guard the follow-on _model/_document touches
+
+Patch 0001 fixes K15's recorded crash (update_toc), but the same
+failed-load flow in ReadActivity._load_document passes through three
+more unconditional _model/_document touches one-to-three lines later,
+so 0001 alone moves the AttributeError rather than the outcome (D16
+scope finding, reports/d16-read-update-toc-guard-2026-12-16.md):
+
+  readactivity.py:1046 -> connect_page_changed_handler
+    evinceadapter.py:272 self._model.connect('page-changed', handler)
+  readactivity.py:1047 -> load_metadata
+    evinceadapter.py:147 self._document.get_title() / :154+ _model.set_sizing_mode
+  readactivity.py:1053 -> set_current_page
+    evinceadapter.py:113 self._document.get_n_pages() / :117 _model.props.page
+  (get_current_page :109 rides the same page pair)
+
+Option (a) of the D16 report: the same one-line hasattr guard as
+0001, evinceadapter-only, no API/contract change. With all four
+guards a failed load leaves Read showing its empty view plus the
+logged error instead of dying with "Read failed to start".
+
+Draft status: under ask (A-85 D18); not into any image yet.
+---
+ evinceadapter.py | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/evinceadapter.py b/evinceadapter.py
+index 34f168e..f5b8eb0 100644
+--- a/evinceadapter.py
++++ b/evinceadapter.py
+@@ -107,9 +107,13 @@ class EvinceViewer():
+         os.unlink(file_path)
+ 
+     def get_current_page(self):
++        if not hasattr(self, '_model'):
++            return 0
+         return self._model.props.page
+ 
+     def set_current_page(self, page):
++        if not hasattr(self, '_model'):
++            return
+         if page >= self._document.get_n_pages():
+             page = self._document.get_n_pages() - 1
+         elif page < 0:
+@@ -143,6 +147,9 @@ class EvinceViewer():
+ 
+         self.metadata = activity.metadata
+ 
++        if not hasattr(self, '_model'):
++            return
++
+         if not self.metadata['title_set_by_user'] == '1':
+             title = self._document.get_title()
+             if title:
+@@ -269,6 +276,8 @@ class EvinceViewer():
+         return self._find_job, self._find_updated_handler
+ 
+     def connect_page_changed_handler(self, handler):
++        if not hasattr(self, '_model'):
++            return
+         self._model.connect('page-changed', handler)
+ 
+     def update_toc(self, activity):
+-- 
+2.47.3
+
