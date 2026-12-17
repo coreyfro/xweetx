@@ -35,6 +35,11 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.1 hand test failed, both causes found (O14/O15, 2026-12-17 ~10:00 UTC):** the pad moved no pointer and the
+  sun keys did nothing. Your probe showed the pad (in the "GlideSensor" mode our images set) sends touches but no
+  position, and the sun keys send F9/F10, which modern Sugar ignores. Mouse mode moved the pointer live. Overnight
+  (A-104): Hermes writes the F9/F10 patch (D29), builds the v0.1 respin N26, and proves both fixes on the card by
+  script (K17). In the morning: write N26's card (O16) and re-run `docs/HANDTEST-v0.1.md`. `ceca82e3` is dropped.
 - **Import cost measured on the XO-1 (D1, 2026-12-16):** a 7 s sugar3 import is 51% GTK introspection setup, 34%
   stdlib, 15% Sugar's own code, 6% bytecode loading. Compiled Sugar can win ~1 s at most; the zygote (fork activities
   from a preloaded Python) reaches the big half, so it now leads the performance work (D21, then K8 on the card).
