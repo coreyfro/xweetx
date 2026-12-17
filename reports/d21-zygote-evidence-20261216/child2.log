@@ -1,0 +1,17 @@
+
+(sugar-activity3:3976212): Gtk-CRITICAL **: 21:14:13.365: gtk_toolbar_remove: assertion 'content_to_remove != NULL' failed
+
+(sugar-activity3:3976212): Gtk-CRITICAL **: 21:14:13.366: gtk_toolbar_remove: assertion 'content_to_remove != NULL' failed
+
+(sugar-activity3:3976212): Gtk-CRITICAL **: 21:14:13.366: gtk_toolbar_remove: assertion 'content_to_remove != NULL' failed
+
+(sugar-activity3:3976212): Gtk-CRITICAL **: 21:14:13.366: gtk_toolbar_remove: assertion 'content_to_remove != NULL' failed
+
+(sugar-activity3:3976212): Gtk-CRITICAL **: 21:14:13.366: gtk_toolbar_remove: assertion 'content_to_remove != NULL' failed
+
+(sugar-activity3:3976212): Gtk-CRITICAL **: 21:14:13.366: gtk_toolbar_remove: assertion 'content_to_remove != NULL' failed
+
+(sugar-activity3:3976212): Gtk-CRITICAL **: 21:14:13.366: gtk_toolbar_remove: assertion 'content_to_remove != NULL' failed
+
+** (sugar-activity3:3976212): WARNING **: 21:14:13.812: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+

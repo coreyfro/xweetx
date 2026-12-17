@@ -1,0 +1,29 @@
+=== D21 inner proof start: 2026-12-17T05:14:04Z display=:97
+dbus: unix:path=/tmp/dbus-8bG8zQ8Ihq,guid=6e45a9f7a361dadee597d02a6b236f9c
+--- step 0: start DataStore stub
+MARKER: STUB-START=PASS
+--- step 1: start zygote (preload GI+sugar3 under qemu-i386)
+MARKER: ZYGOTE-START=PASS
+[zygote] PRELOAD-COMPLETE modules=171
+[zygote] AUDIT: socket_fds=0 named_sockets=0
+[zygote] AUDIT: no X11 connections, no dbus connections
+MARKER: AUDIT=PASS
+--- step 2: launch Calculate #1 via zygote
+ZYGOTE: launched calculate.Calculate activity_id=e48b825512f4 (pid 3976155)
+MARKER: ZYGOTE-LAUNCH-1=PASS
+child1 pid=3976155 (zygote pid=3976123)
+MARKER: WINDOW-1=PASS
+MARKER: LINEAGE-1=PASS
+--- step 3: kill launch-1 child, then launch Calculate #2 from the SAME zygote
+ZYGOTE: launched calculate.Calculate activity_id=1c665f2512bc (pid 3976212)
+MARKER: ZYGOTE-LAUNCH-2=PASS
+MARKER: WINDOW-2=PASS
+MARKER: PER-FORK-FRESH=PASS
+--- step 4: kill -9 the zygote, launch Calculate #3 (must fall back)
+ZYGOTE-MISS: ConnectionRefusedError: [Errno 111] Connection refused — falling back to a normal launch
+FALLBACK: normal launch started pid=3976254 activity_id=338ee672907d log=/home/redacted/Build/Apps/scratch/d21-zygote/evidence-20261216-211404/child3.log
+MARKER: FALLBACK=PASS
+MARKER: WINDOW-3=PASS
+=== D21 inner proof end: 2026-12-17T05:14:18Z
+PROOF: STUB-START=PASS ZYGOTE-START=PASS AUDIT=PASS ZYGOTE-LAUNCH-1=PASS WINDOW-1=PASS LINEAGE-1=PASS ZYGOTE-LAUNCH-2=PASS WINDOW-2=PASS PER-FORK-FRESH=PASS FALLBACK=PASS WINDOW-3=PASS
+VERDICT: ALL-PASS

@@ -1,0 +1,2 @@
+ZYGOTE-MISS: ConnectionRefusedError: [Errno 111] Connection refused — falling back to a normal launch
+FALLBACK: normal launch started pid=3976254 activity_id=338ee672907d log=/home/redacted/Build/Apps/scratch/d21-zygote/evidence-20261216-211404/child3.log
