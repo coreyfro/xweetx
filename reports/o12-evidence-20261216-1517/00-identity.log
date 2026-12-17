@@ -1,0 +1,14 @@
+PASS arch i586
+PASS xo-kernel present
+PASS bench-ip 192.168.3.152 present
+INFO bootid 7361b53c-3f8d-4bb5-83de-3daacb50ee0a
+INFO kernel 6.18.66-olpcmodern
+INFO os-release NAME="BEETX"
+INFO mac 10:9a:dd:42:c6:4d
+INFO dropbear init
+PASS marker-0007 SECRETS_TIMEOUT in jarabe/model/network.pyc
+PASS marker-0008 'is still starting' in jarabe/journal/misc.pyc
+PASS marker-term0002 read_file present, readfp absent (/usr/share/sugar/activities/Terminal.activity/terminal.py)
+PASS marker-n17-mime /usr/share/mime/mime.cache present (135280 bytes)
+INFO session no sugar-session process seen (check before running steps 01+)
+RESULT 00-identity pass=7 fail=0

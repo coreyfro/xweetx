@@ -1,0 +1,7 @@
+FAIL join-connected no association within 60 s of the keyed join
+INFO ip-addr 1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever;3: enp0s15f5u2    inet 192.168.3.152/24 brd 192.168.3.255 scope global dynamic noprefixroute enp0s15f5u2\       v
+FAIL ip-assigned no 10.42.0.x address (k14bv-ip.txt)
+FAIL ping-gateway no reply from 10.42.0.1 (k14bv-ping.txt)
+INFO sa-shredded no sa.log to shred
+PASS no-residue no 'robot-ap' connection left on the card (psk files under NM dirs: 0 — inspect manually if nonzero)
+RESULT 02v-join-verify pass=1 fail=3

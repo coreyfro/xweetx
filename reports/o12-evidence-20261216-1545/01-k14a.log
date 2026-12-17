@@ -1,0 +1,16 @@
+PASS session-env SESSION pid=250 prio=1 cmd=python3 -m jarabe.main
+INFO ds-baseline total objects before: 17
+INFO list-view LISTVIEW already;WAIT Terminal HIT;
+INFO icon-hit HIT 113 397 294 54 table_cell Terminal Utilities, System (clicking 260,424)
+PASS launch Terminal window appeared: FOUND 1797464833.210 e00002 org.laptop.Terminal e2dbf6af0ff54177170a7354d4de2d179021ec3d
+FAIL command marker file absent after typing the command (k14a-type.txt + fb)
+INFO stop-click HIT 1093 0 53 53 button Stop (clicking 1119,26 — A-93: DOUBLE-click; a single
+  XTEST click on the toolbar Stop was a proven no-op twice, run 8 + manual
+  repro, while --dclick closed the window)
+INFO stop-fallback Stop click did not close it; trying sl_stop.py WM_DELETE on org.laptop.Terminal
+INFO closed-path sl_stop.py WM_DELETE closed it
+PASS closed Terminal window gone after close action
+PASS journal-entry 2 new object(s) after close (metadata in k14a-ds-after.txt)
+INFO saved-title Terminal Activity
+FAIL resume-row Journal row for 'Terminal Activity' not found (k14a-find-row.txt)
+RESULT 01-k14a pass=4 fail=2

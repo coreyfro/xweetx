@@ -1,0 +1,8 @@
+INFO shell-log /home/olpc/.sugar/default/logs/shell.log baseline lines=486
+INFO row-hit HIT 113 397 294 54 table_cell Terminal Utilities, System (double-clicking 260,424 twice, ~1 s apart)
+INFO clicks both clicks sent; watching for one window + a clean shell.log
+FAIL window-appeared no window for 'terminal' within ~72 s
+FAIL single-instance 0 windows match 'terminal' after the double resume (want 1; k14c-wins.txt)
+INFO log-check new shell.log lines: NoneType=0 activate=0 combined=0
+PASS no-noneytype-activate no 'NoneType … activate' in the new shell.log lines (0008 holding)
+RESULT 03-k14c pass=1 fail=2

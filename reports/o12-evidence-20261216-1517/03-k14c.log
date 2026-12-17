@@ -1,0 +1,12 @@
+INFO shell-log /home/olpc/.sugar/default/logs/shell.log baseline lines=428
+INFO row-hit HIT 113 397 294 54 table_cell Terminal Utilities, System (double-clicking 260,424 twice, ~1 s apart)
+INFO clicks both clicks sent; watching for one window + a clean shell.log
+PASS window-appeared an activity window for 'terminal' is up
+PASS single-instance exactly one window matches 'terminal' after the double resume
+INFO log-check new shell.log lines: NoneType=0
+0 activate=0
+0 combined=0
+0
+FAIL no-noneytype-activate 0
+0 combined NoneType/activate line(s) — 0008 regressed or the crash moved (k14c-shelllog-new.txt)
+RESULT 03-k14c pass=2 fail=1

@@ -1,0 +1,1 @@
+CLICKED 285 62 btn=1 dclick=0

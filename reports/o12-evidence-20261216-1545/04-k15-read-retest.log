@@ -1,0 +1,7 @@
+INFO pdf wrote /tmp/o12-test.pdf (842 bytes)
+PASS mime-detect Gio answers application/pdf for the test PDF (N17 fix live)
+WRITTEN object_id=ee119d5a-6dc2-4a46-9916-582c63e5dc64 title='O12 Read re-test' mime=application/pdf file=/tmp/o12-test.pdf
+PASS journal-entry entry written uid=ee119d5a-6dc2-4a46-9916-582c63e5dc64
+FAIL dedup net 0 new matching entries (want 1; before=read after=read; k15rt-confirm*.txt)
+FAIL launched no Read window within 150 s (rc=2: TIMEOUT)
+RESULT 04-k15rt pass=2 fail=2

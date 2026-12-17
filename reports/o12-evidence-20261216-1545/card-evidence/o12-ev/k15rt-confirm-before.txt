@@ -1,0 +1,32 @@
+total journal objects: 20
+matching (o12 read re-test): 5
+---
+  uid       : 1b28b6ca-f469-4d74-9423-8cd744d2f4fe
+  title     : 'O12 Read re-test'
+  mime_type : 'application/pdf'
+  file_path : /home/olpc/.sugar/default/data/1b28b6ca-f469-4d74-9423-8cd744d2f4fe_v0qu02ga
+  file size : 842 | head: b'%PDF-1.4'
+---
+  uid       : f4792a55-2ec3-4c09-855e-d052ca5fc3b6
+  title     : 'O12 Read re-test'
+  mime_type : 'application/pdf'
+  file_path : /home/olpc/.sugar/default/data/f4792a55-2ec3-4c09-855e-d052ca5fc3b6_xwprbjjf
+  file size : 842 | head: b'%PDF-1.4'
+---
+  uid       : 40fc8d68-3738-4d91-854e-335b23b74001
+  title     : 'O12 Read re-test'
+  mime_type : 'application/pdf'
+  file_path : /home/olpc/.sugar/default/data/40fc8d68-3738-4d91-854e-335b23b74001_r50celtl
+  file size : 842 | head: b'%PDF-1.4'
+---
+  uid       : a6af6985-6474-495c-92cb-099c1086ae73
+  title     : 'O12 Read re-test'
+  mime_type : 'application/pdf'
+  file_path : (none)
+  file_path does NOT exist on disk
+---
+  uid       : 94918f82-08fe-48f1-8f82-12798bfbd589
+  title     : 'O12 Read re-test'
+  mime_type : 'application/pdf'
+  file_path : (none)
+  file_path does NOT exist on disk
