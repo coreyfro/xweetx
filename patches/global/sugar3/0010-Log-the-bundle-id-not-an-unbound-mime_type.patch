@@ -4,8 +4,9 @@ Date: Thu, 17 Dec 2026 17:06:22 -0800
 Subject: [PATCH] bundlelauncher: log the bundle_id that was not found, not an
  unbound mime_type
 
-PROPOSED UNDER ASK (D19 census finding) - not in any build until the
-architect rules. Kept in patches/ask/ per the D16/D18 precedent.
+ACCEPTED by A-106 (2026-12-18): rides the next build via BR2_GLOBAL_PATCH_DIR
+(patches/global/sugar3/), never a respin by itself. D19 census finding; was
+proposed under patches/ask/ per the D16/D18 precedent until the ruling.
 
 jarabe/journal/bundlelauncher.py get_bundle(): on the bundle_id path,
 when the registry does not know the bundle, the warning references
