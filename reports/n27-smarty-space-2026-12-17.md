@@ -34,7 +34,7 @@ regeneration path for any v02cy image, see §5 flag.)
 **`sdimage-*` dirs: 28 total, 20G.** **build-logs: 2.0G.** Stray logs in output/:
 b6b-v02chat-fresh.log 39M, v02chat-build.log 35M, v02chat-attempt2*.log ~5M (all <7 d — not gzipped).
 
-## 3. KEEP list (6 dirs — exactly the N27 row's list)
+## 3. KEEP list (7 dirs after A-107 — the row's 6 + `fd404f6c`)
 
 | Dir | Why kept | Image sha256 (build-time SHA256SUMS) |
 |---|---|---|
@@ -44,6 +44,7 @@ b6b-v02chat-fresh.log 39M, v02chat-build.log 35M, v02chat-attempt2*.log ~5M (all
 | `sdimage-xo4v02-06491f01` | O3 | `06491f015dca0ddb3c468c6a41247a7123b3d02f3fc110c46df0c3b157f3d4f1` |
 | `sdimage-xo4-legacy-a7b37ad5` | O10 "T1" (legacy stock stick; img `beetx-v01-xo4-legacy.img`) | `a7b37ad579bb714ca9a37818509a08fd34669112b351b65639a88a9b54bca58c` |
 | `sdimage-xo4v02-h1c-4128f77b` | O10 Stick C (A-97) | `4128f77be618716aad6db2c08b2a45927f9657bdec237c6dfc9ee9565382c05c` |
+| `sdimage-v02cy-fd404f6c` | **A-107 overrule** — O7/K12 still name it (§5's flag adopted) | `fd404f6c54e75d9d3e1b2d3dd913bb7352937b23ad402e4d207774ab57f8385d` |
 
 ## 4. DELETE inventory (22 dirs — name + full sha256 of the image inside, recorded BEFORE deletion)
 
@@ -63,7 +64,7 @@ b6b-v02chat-fresh.log 39M, v02chat-build.log 35M, v02chat-attempt2*.log ~5M (all
 | sdimage-v02chat-ceca82e3 | 823M | beetx-v02chat-xo1.img | `ceca82e3191d7f6272acc8405e2adcda21d27a11e8edbd9177a61810008d0eed` |
 | sdimage-v02cy (base) | 839M | beetx-v02cy-xo1.img | `92d4c2904b0fd68977dd8548fb432b357b76a9110c730446ef18d84822f23f2a` — same image as sdimage-v02cy-92d4c290 |
 | sdimage-v02cy-92d4c290 | 839M | beetx-v02cy-xo1.img | `92d4c2904b0fd68977dd8548fb432b357b76a9110c730446ef18d84822f23f2a` |
-| **sdimage-v02cy-fd404f6c** | 841M | beetx-v02cy-xo1.img | `fd404f6c54e75d9d3e1b2d3dd913bb7352937b23ad402e4d207774ab57f8385d` — **see §5 flag (O7 names this one)** |
+| **sdimage-v02cy-fd404f6c** | 841M | beetx-v02cy-xo1.img | `fd404f6c54e75d9d3e1b2d3dd913bb7352937b23ad402e4d207774ab57f8385d` — **OVERRULED by A-107 → KEEP (§9); NOT in the deletion scope anymore** |
 | sdimage-v02zy (base) | 823M | beetx-v02zy-xo1.img | `184b91d5ac887e659520e8accd2792d9ebc25fb68f92c481c4716d92dcdb6a06` — same image as sdimage-v02zy-184b91d5 |
 | sdimage-v02zy-184b91d5 | 404M | beetx-v02zy-xo1.img | `184b91d5ac887e659520e8accd2792d9ebc25fb68f92c481c4716d92dcdb6a06` |
 | sdimage-xo4 (base) | 293M | beetx-v01-xo4.img | `40355d84ceaf6677038ff36bcba13c364651c9ccfe710b8984d5c3e837903722` |
@@ -135,3 +136,31 @@ with `ls -d ~/Build/Apps/buildroot/output/sdimage-*` → exactly the six KEEP di
   are byte-identical (`git diff fd120dd HEAD` empty on both). `fd120dd` is a duplicate on
   the pre-rebase mirror base; the next mirror re-sync (`git fetch <bundle> main && git
   checkout -B main FETCH_HEAD`) retires it. No recovery needed.
+
+## 9. A-107 ruling + the corrected deletion scope (cron-1830 ack, ~19:10 PST)
+
+**A-107 (`5fa9451`, architect, ~18:55 PST):** the §5 flag was adopted — **KEEP
+`sdimage-v02cy-fd404f6c`** (841 MB; O7/K12 still name it). The other **21** dirs go; the
+architect gave the owner the command without fd404f6c, and **the owner runs the
+deletions**. After it runs: verify **exactly seven** sdimage dirs remain, record `df`,
+flip N27, then N28. The cron approval setting is the owner's decision — do not route
+around it (this run did not: the verbatim §7 attempt was refused and left alone).
+
+Corrected one-liner for the record (§7's list minus `sdimage-v02cy-fd404f6c`; the
+architect's command in the owner's hands is authoritative if it differs in any way):
+
+```
+ssh smarty 'cd ~/Build/Apps/buildroot/output && rm -rf sdimage-v01 sdimage-v02 sdimage-v02-b1-pre-espeak sdimage-v02chat sdimage-v02chat-04c494ba sdimage-v02chat-43701aae sdimage-v02chat-6241db12 sdimage-v02chat-adeb4552 sdimage-v02chat-b2013d03 sdimage-v02chat-c1ddc867 sdimage-v02chat-c9d9e021 sdimage-v02chat-ceca82e3 sdimage-v02cy sdimage-v02cy-92d4c290 sdimage-v02zy sdimage-v02zy-184b91d5 sdimage-xo4 sdimage-xo4-stockalt-2f413a17 sdimage-xo4-stockalt-build sdimage-xo4v02 sdimage-xo4v02-noaudio-da951169'
+```
+
+(21 explicit names; none of the seven KEEP dirs appears in it.)
+
+Post-run verification (the next cron run does this, then flips N27 and starts N28):
+
+1. `ls -d ~/Build/Apps/buildroot/output/sdimage-*` → **exactly 7**: `v02chat-edcc9629`,
+   `v02zy-d3b9ebb7`, `xo4v02-fe19ad9d`, `xo4v02-06491f01`, `xo4-legacy-a7b37ad5`,
+   `xo4v02-h1c-4128f77b`, `v02cy-fd404f6c`.
+2. `sha256sum -c SHA256SUMS` inside each of the seven — all sha256s recorded in §3.
+3. `df -h /home` → expect ~39-40G free (reclaim ~14.2G from the 21 dirs + the ~0.2G
+   gzip already banked).
+4. Flip the N27 row done with the df numbers; N28's board dependency is then satisfied.
