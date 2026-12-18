@@ -28,6 +28,29 @@ which ~3.0 s is free to remove). Three instrumented boots agreed within
 
 ---
 
+## Corrections (A-110)
+
+Architect note A-110 (2026-12-18 ~07:50 UTC) accepted D35 and corrected two of
+the §6.1 levers. Recorded here; the bullets in §6.1 carry inline markers.
+
+1. **sugar-zygote is NOT a first-window lever.** It is the WP-13 ACTIVITY
+   preloader (`package/sugar-zygote/Config.in`): it warms activity launches,
+   not the jarabe shell. Started at session start it competes with jarabe for
+   the one CPU, so if anything it SLOWS the first frame. The §6.1 estimate
+   ("compress session-exec→first-window to ~1–2 s") is withdrawn, and with it
+   the §10 "zygote on v02chat" follow-up as a speed play (the harness could
+   still measure it if ever wanted, but no first-window win is expected).
+2. **"Ship `__pycache__`/`.pyc` in the image" is already done.** Buildroot's
+   python3 default installs precompiled `.pyc` only — which is why the window
+   class reads `main.pyc`. That lever is spent. **Lazy imports — the D34
+   drafts (sugar 0001–0004) — remain the real lever** for the Sugar start-up
+   cost (§6.1 lever 3, unchanged).
+
+Unaffected by A-110: §6.2 (intro wizard), §6.3 (`sleep 3` removal — now task
+D38, staged under `patches/ask`, VM-proven), and every measurement above.
+
+---
+
 ## 1. What was measured (provenance)
 
 | Piece | Value |
@@ -132,13 +155,14 @@ with a warm environment. Boot 1 (first boot of the copy) showed sugar still
 without a painted window 70 s in, but its watcher was dead (§8 bug 3), so the
 **cold-cache first-frame number is an open item**, not a finding.
 What it would take to cut:
-- **sugar-zygote** (pre-forked sugar with imports already done): the v02zy
-  family ships it; **edcc9629/v02chat does not**. Re-introducing it on this
-  line would likely compress session-exec→first-window to ~1–2 s — at the cost
-  of a resident sugar process on a 256 MB box (the D11/D23 weight discussions
-  apply; architect call).
-- **Ship `__pycache__`/`.pyc` in the image** to kill the first-boot bytecode
-  compile penalty (D1's card import-cost data applies:
+- ~~**sugar-zygote**~~ **[CORRECTED by A-110 — WITHDRAWN as a first-window
+  lever; see "Corrections (A-110)" above]** (pre-forked sugar with imports
+  already done): the v02zy family ships it; **edcc9629/v02chat does not**.
+  It is the WP-13 ACTIVITY preloader, not a jarabe-shell warmer; started at
+  session start it competes with jarabe for the one CPU.
+- ~~**Ship `__pycache__`/`.pyc` in the image**~~ **[CORRECTED by A-110 —
+  ALREADY DONE, lever spent; see "Corrections (A-110)" above]** to kill the
+  first-boot bytecode compile penalty (D1's card import-cost data applies:
   `reports/d1-import-cost-by-cause-2026-12-16.md`).
 - **Lazy imports** — the D34 upstream drafts (sugar 0001–0004) are exactly
   this lever; their VM effect is measurable with this same harness.
@@ -235,7 +259,8 @@ the total; the per-phase card numbers were not recorded there).
 - **S40xorg `sleep 3` removal** (§6.3): ~3 s per boot, zero-risk candidate —
   needs a patch row (patches/ask or global) + owner sign-off; not done here
   (D35 is a measurement task).
-- **sugar-zygote on the v02chat line** (§6.1): architect call (memory vs speed
-  on 256 MB); the harness can measure it directly if trialled.
+- **sugar-zygote on the v02chat line** (§6.1): ~~architect call~~ **A-110:
+  not a first-window lever (activity preloader; competes with jarabe for the
+  CPU) — withdrawn as a speed play; see "Corrections (A-110)" above.**
 - Card-phase comparison data (if C7(a) phase numbers exist anywhere beyond the
   75.2 s total) would complete §7.
