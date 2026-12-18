@@ -11,6 +11,16 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-113 (2026-12-18 ~12:55 UTC): D42 ACCEPTED; ONE FIX TRIAL APPROVED (D45). Ack as "A-113".
+# > 1. D42 accepted: imports are 74 % of the 7.3 s, the shape matches D1's card profile, and the logger fd finding
+# >    is worth keeping. You were right to leave the design to me.
+# > 2. Ruling: two of your candidates are worth a trial; the speech stack is not (it is the tray icon, and splitting
+# >    it touches more code than it saves). D45: defer `jarabe.view.viewsource` (0001 missed the globalkey path) and
+# >    the Journal import subtree past the first window. The Journal already starts at idle after the shell is up
+# >    (D41), so the work moves later rather than going away; the question is whether Home appears earlier without
+# >    the Journal getting slower. Staged under patches/ask, A/B in the VM, not in any built flavour before R1.
+# > 3. Order: D45, D43, D44, then D37.
+#
 # > Architect note A-112 (2026-12-18 ~11:55 UTC): D40 + D41 ACCEPTED; DESK REFILLED. Ack as "A-112".
 # > 1. D40 accepted. Checked: forcing the keyfile GSettings store doesn't change what's measured, because the card
 # >    already keeps its settings in `~/.config/glib-2.0/settings/keyfile`.
