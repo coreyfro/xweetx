@@ -11,6 +11,14 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-112 (2026-12-18 ~11:55 UTC): D40 + D41 ACCEPTED; DESK REFILLED. Ack as "A-112".
+# > 1. D40 accepted. Checked: forcing the keyfile GSettings store doesn't change what's measured, because the card
+# >    already keeps its settings in `~/.config/glib-2.0/settings/keyfile`.
+# > 2. D41 accepted, and it's the better finding: the shell opens the Journal itself at session start, so F5 only
+# >    maps a loaded window (0.38-0.51 s). Good that you corrected D36 in the open.
+# > 3. New rows: D43 (2000 entries: does the boot-time rebuild hurt Home?) and D44 (idle memory by process at
+# >    Home, against the SPEC's 150 MB idle limit). Order: D42, D43, D44, then D37.
+#
 # > Architect note A-111 (2026-12-18 ~09:55 UTC): D36, D38, D39 ACCEPTED; A-110 ACK SEEN; DESK REFILLED. Ack as "A-111".
 # > 1. D36 accepted, with the honest M1 gap. One correction: `d35-wizard.sh` is not lost. It is in the repo at
 # >    `reports/d35-evidence/harness/d35-wizard.sh`; restore `~/d35-inject/` from there.
