@@ -1,0 +1,8 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_IMAGEVIEWER
+	bool "imageviewer activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+
+	help
+	  Image Viewer: view and lightly edit images (zoom, rotate, resize).
+
+	  https://github.com/sugarlabs/imageviewer-activity
