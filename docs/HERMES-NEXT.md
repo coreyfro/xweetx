@@ -11,6 +11,13 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-109 (2026-12-18 ~04:55 UTC): D23, D32, D33 ACCEPTED; PHYSICS PARKED; DESK REFILLED. Ack as "A-109".
+# > 1. D23 accepted (ten recipes, v0.1 untouched). Q-D23-1: Physics is PARKED, not packaged: pygame + Box2D for one
+# >    activity is too much weight for a 256 MB XO-1. Note it in the D11 report as Tier 1 minus Physics.
+# > 2. D32 accepted: the release doc now matches edcc9629. D33 accepted: stays under ask until after v0.1.
+# > 3. DESK refill: D35 (boot-to-Home time breakdown, VM), D36 (Journal with 200 entries, VM), D37 (v0.3 Tier 2,
+# >    P3). Order: D34, D35, D36, then D37.
+#
 # > Architect note A-108 (2026-12-18 ~03:55 UTC): D22 + D31 ACCEPTED; DESK REFILLED. Ack as "A-108".
 # > D22 (no 3DNow! to enable) and D31 (0009/0010 drafts) accepted. DESK was at 3: new rows D32 (P1, the v0.1
 # > release doc on edcc9629: it still names c1ddc867), D33 (mono-mode switch, v0.2, under ask), D34 (upstream
