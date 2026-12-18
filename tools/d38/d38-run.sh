@@ -46,7 +46,7 @@ case "$MODE" in bridge|localx) ;; *) echo "FAIL: mode must be bridge|localx"; ex
 for f in d35-mark d35-rcS; do
     [ -f "$INJ/$f" ] || { echo "FAIL: missing $INJ/$f"; exit 1; }
 done
-for f in d38-watch.py d38-vxo-session d38-dispprobe.py; do
+for f in d38-watch.py d38-vxo-session d38-dispprobe.py d38-xtest.py; do
     [ -f "$D38/$f" ] || { echo "FAIL: missing $D38/$f"; exit 1; }
 done
 if [ "$MODE" = bridge ]; then
@@ -132,15 +132,34 @@ dw "$TMP/inittab.new" /etc/inittab 0100644
 log "injections done"
 
 # --- 3. host X plumbing (bridge only) --------------------------------------------
+# D38 ledger: the long-running EXEC-form socat relay ("EXEC:socat -
+# UNIX-CONNECT:...") was accepting TCP but failing the X handshake (jarabe/
+# metacity/libwnck: "Unable to open X display"; D38 bridge-1/1b). The
+# fork-direct form below is proven good, and the driver now HEALTH-CHECKS
+# both legs before boot instead of blindly reusing whatever it finds.
 if [ "$MODE" = bridge ]; then
-    if ! pgrep -f "Xvfb :17" >/dev/null 2>&1; then
-        Xvfb :17 -screen 0 1024x600x24 >/dev/null 2>&1 &
+    XT="$D38/d38-xtest.py"
+    xok() { python3 "$XT" "$1" >/dev/null 2>&1; }
+    if xok :17; then
+        log "Xvfb :17 healthy (reused)"
+    else
+        for p in $(pgrep -f "Xvfb :17"); do kill "$p" 2>/dev/null; done
+        sleep 1
+        Xvfb :17 -screen 0 1024x600x24 >"$RUN/xvfb.log" 2>&1 &
         echo $! > "$RUN/xvfb.pid"; sleep 1
+        xok :17 || { log "FAIL: Xvfb :17 unhealthy after fresh start"; cat "$RUN/xvfb.log" 2>/dev/null; exit 1; }
+        log "Xvfb :17 started fresh"
     fi
-    if ! pgrep -f "socat TCP-LISTEN:6017" >/dev/null 2>&1; then
+    if xok 127.0.0.1:17; then
+        log "socat relay 6017 healthy (reused)"
+    else
+        for p in $(pgrep -f "TCP-LISTEN:6017"); do kill "$p" 2>/dev/null; done
+        sleep 1
         socat TCP-LISTEN:6017,bind=127.0.0.1,reuseaddr,fork \
-            EXEC:"socat - UNIX-CONNECT:/tmp/.X11-unix/X17" >/dev/null 2>&1 &
+            UNIX-CONNECT:/tmp/.X11-unix/X17 >"$RUN/socat.log" 2>&1 &
         echo $! > "$RUN/socat.pid"; sleep 1
+        xok 127.0.0.1:17 || { log "FAIL: socat relay unhealthy after fresh start"; cat "$RUN/socat.log" 2>/dev/null; exit 1; }
+        log "socat relay started fresh (fork-direct form)"
     fi
 fi
 
