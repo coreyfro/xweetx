@@ -1,0 +1,84 @@
+[13:18:36] === D45 prep ===
+[13:18:36] backups ok: 8 files
+[13:18:36] session restored to pre-D42 (D35-instrumented, no importtime)
+[13:18:36] seed check: 0 entry dirs in /home/olpc/.sugar/default/datastore (expect 200)
+[13:18:36] WARN: seed count low — re-seed with d41-seed.py before running
+[13:18:36] prep OK — arm state: control
+[13:20:28] === D45 run A1 (arm=control) ===
+[13:20:30] launch (host t0=1797600030.345794386)
+[13:20:41] guest ssh up after 1s (t0+11.3s)
+[13:20:41] jarabe.main present at t0+11.5s
+[13:20:41] settling 20 s (home burst + AT-SPI registry)
+[13:21:03] staged ok
+[13:21:04] seed readback: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts. 'Hermes' 
+[13:21:20] pre-F5 baseline: ROWS 200 1797600080.547 15.9 journal_frames=1 nodes=2271 truncated=0
+[13:21:20] F5 measurement
+[13:21:33] 200 rows first seen by walk starting host t=1797600083.471523072
+[13:21:33] --- collection ---
+[13:22:00] run A1 collected: /home/redacted/d45-results/run-A1-20261218T132028Z (winpoll NEW lines: 146)
+[13:23:08] === D45 arm B on ===
+[13:23:08] viewsource.py injected, image mtime=1797600188 — aligning pyc
+[13:23:08] volume.py injected, image mtime=1797600188 — aligning pyc
+[13:23:09] arm B ON (7 artifacts injected, sha-verified)
+[13:23:14] === D45 run B1 (arm=patched) ===
+[13:23:16] launch (host t0=1797600196.133714626)
+[13:23:27] guest ssh up after 1s (t0+11.3s)
+[13:23:27] jarabe.main present at t0+11.5s
+[13:23:27] settling 20 s (home burst + AT-SPI registry)
+[13:23:49] staged ok
+[13:23:49] WARN: session.env has no DISPLAY
+[13:23:49] seed readback: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts. 'Hermes' 
+[13:23:50] pre-F5 baseline: ROWS NONE
+[13:23:50] F5 measurement
+[13:24:13] no 200 rows after 15 walks — one retry press
+[13:24:27] FAIL: attempt b also without 200 rows
+[13:24:27] --- collection ---
+[13:24:55] run B1 collected: /home/redacted/d45-results/run-B1-20261218T132314Z (winpoll NEW lines: 0)
+[13:37:22] === D45 arm B on ===
+[13:37:22] viewsource.py injected, image mtime=1797601042 — aligning pyc
+[13:37:22] volume.py injected, image mtime=1797601042 — aligning pyc
+[13:37:22] arm B ON (7 artifacts injected, sha-verified)
+[13:37:25] === D45 run B1 (arm=patched) ===
+[13:37:27] launch (host t0=1797601047.784872222)
+[13:37:39] guest ssh up after 1s (t0+11.3s)
+[13:37:39] jarabe.main present at t0+11.6s
+[13:37:39] settling 20 s (home burst + AT-SPI registry)
+[13:38:01] staged ok
+[13:38:01] seed readback: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts. 'Hermes' 
+[13:38:18] pre-F5 baseline: ROWS 200 1797601097.990 15.8 journal_frames=1 nodes=2271 truncated=0
+[13:38:18] F5 measurement
+[13:38:30] 200 rows first seen by walk starting host t=1797601100.876675202
+[13:38:30] --- collection ---
+[13:38:58] run B1 collected: /home/redacted/d45-results/run-B1-20261218T133725Z (winpoll NEW lines: 148)
+[13:39:28] === D45 arm B off (restore originals) ===
+[13:39:28] arm B OFF — originals restored (sha-verified), arm state: control
+[13:39:28] === D45 run A2 (arm=control) ===
+[13:39:30] launch (host t0=1797601170.794990006)
+[13:39:42] guest ssh up after 1s (t0+11.3s)
+[13:39:42] jarabe.main present at t0+11.5s
+[13:39:42] settling 20 s (home burst + AT-SPI registry)
+[13:40:04] staged ok
+[13:40:04] seed readback: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts. 'Hermes' 
+[13:40:21] pre-F5 baseline: ROWS 200 1797601221.088 15.9 journal_frames=1 nodes=2271 truncated=0
+[13:40:21] F5 measurement
+[13:40:33] 200 rows first seen by walk starting host t=1797601224.161533046
+[13:40:33] --- collection ---
+[13:41:01] run A2 collected: /home/redacted/d45-results/run-A2-20261218T133928Z (winpoll NEW lines: 147)
+[13:41:04] === D45 arm B on ===
+[13:41:04] viewsource.py injected, image mtime=1797601264 — aligning pyc
+[13:41:04] volume.py injected, image mtime=1797601264 — aligning pyc
+[13:41:04] arm B ON (7 artifacts injected, sha-verified)
+[13:41:04] === D45 run B2 (arm=patched) ===
+[13:41:06] launch (host t0=1797601266.371789881)
+[13:41:17] guest ssh up after 1s (t0+11.3s)
+[13:41:17] jarabe.main present at t0+11.5s
+[13:41:17] settling 20 s (home burst + AT-SPI registry)
+[13:41:39] staged ok
+[13:41:40] seed readback: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts. 'Hermes' 
+[13:41:56] pre-F5 baseline: ROWS 200 1797601316.919 16.2 journal_frames=1 nodes=2271 truncated=0
+[13:41:56] F5 measurement
+[13:42:09] 200 rows first seen by walk starting host t=1797601319.780655624
+[13:42:09] --- collection ---
+[13:42:37] run B2 collected: /home/redacted/d45-results/run-B2-20261218T134104Z (winpoll NEW lines: 146)
+[13:42:43] === D45 arm B off (restore originals) ===
+[13:42:44] arm B OFF — originals restored (sha-verified), arm state: control
