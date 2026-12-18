@@ -1,0 +1,1 @@
+drv: SUMMARY arm=S entries_seen=S3 span_s=8.07 doccount=2000 index_updated=True ds_clean=True
