@@ -35,6 +35,12 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The `sleep 3` out of boot, proven in the VM (D38, 2026-12-18):** the change is staged but in NO built image —
+  v0.1 stays frozen at `edcc9629`, and the one-line enable happens only after R1. In three VM boots the boot script
+  chain dropped ~3.1 s (5.4 s → 2.3 s), the first Sugar window still paints — now at ~11.5 s instead of ~14.6 s — and
+  the session's wait-for-X-socket loop was shown doing its job. On the real card the gain will be under 3 s (single
+  core: Xorg init now overlaps other start-up work); the card number is a later row. Report
+  `reports/d38-s40xorg-no-sleep-3-2026-12-18.md`.
 - **Boot time measured, in the VM (D35, 2026-12-18):** the first Sugar window appears at about 14.6 s after the kernel
   starts and the Home view at about 28-31 s. The biggest cost is Sugar's Python start-up (about 7 s). The cheapest
   win is a needless `sleep 3` in the Xorg start script; Hermes will remove it after v0.1 (D38), not in your card.
