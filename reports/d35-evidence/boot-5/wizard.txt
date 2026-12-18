@@ -1,0 +1,11 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+D35T 14.15 1797576269. WIZARD-BEGIN
+PASS session-env SESSION pid=452 prio=1 cmd=python3 -m jarabe.main
+INFO intro wizard detected — walking it with XTEST clicks
+D35T 15.33 1797576270. WIZARD-STEP-1-detect
+D35T 20.23 1797576275. WIZARD-STEP-2-detect
+D35T 29.56 1797576284. WIZARD-STEP-3-detect
+D35T 33.93 1797576289. WIZARD-DONE-CLICKS-done
+PASS intro-gone wizard completed (or never present) after 3 iteration(s)
+D35T 44.34 1797576299. WIZARD-DONE
+RESULT d35-wizard pass=2 fail=0

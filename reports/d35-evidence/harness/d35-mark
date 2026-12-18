@@ -1,0 +1,13 @@
+#!/bin/sh
+# d35-mark LABEL — D35 instrumentation marker (throwaway vxo copy ONLY).
+# Appends "D35T <uptime> <epoch> <label>" to the times log (with fallback)
+# and echoes it to stdout (rcS children inherit init's console = serial).
+L="$*"
+U=$(cut -d' ' -f1 /proc/uptime 2>/dev/null)
+E=$(date +%s.%N 2>/dev/null || date +%s)
+M="D35T $U $E $L"
+for F in /run/d35-times.log /tmp/d35-times.log; do
+    D=$(dirname "$F")
+    [ -d "$D" ] && [ -w "$D" ] && { echo "$M" >> "$F"; break; }
+done
+echo "$M"

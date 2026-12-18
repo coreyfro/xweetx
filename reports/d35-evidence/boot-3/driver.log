@@ -1,0 +1,16 @@
+vxo: not running
+vxo: stopped (rootfs copy kept in /home/redacted/vxo; rm -rf /home/redacted/vxo for a clean slate)
+[06:28:19] launching (host t0=1797575299.636971671)
+vxo: started: qemu pid 3726959, display :17 (bridge 127.0.0.1:6017), ssh 127.0.0.1:2222
+vxo: watch: tail -f /home/redacted/vxo/run/console.log
+vxo: drive: tools/xo-xtest.py against :17   capture: vxo.sh shot
+[06:28:31] guest ssh up after 1s (t0+11.3s; anchor: 8.29 3.46)
+[06:28:32] wizard tools staged
+[06:28:38] first mapped window +6s after ssh-up
+[06:29:08] wizard walk finished (see wizard.txt)
+[06:37:56] WARN: no post-wizard window within 480s (Frame may have painted pre-wizard)
+/home/redacted/d35-results/boot-3-20261218T062817Z/home.png
+[06:38:23] guest evidence collected
+vxo: power-down timed out; TERM
+vxo: stopped (rootfs copy kept in /home/redacted/vxo; rm -rf /home/redacted/vxo for a clean slate)
+[06:38:46] DONE boot 3 — evidence in /home/redacted/d35-results/boot-3-20261218T062817Z

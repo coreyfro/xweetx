@@ -1,0 +1,47 @@
+#!/bin/sh
+# D35 instrumented rcS (throwaway vxo copy ONLY) — the image's own
+# /etc/init.d/rcS loop, UNCHANGED in behaviour, plus:
+#   * a D35T marker around every S script (start/end),
+#   * the X window watcher started after the loop (before Sugar can paint).
+# Marker cost: one tiny process spawn per boundary. Original rcS:
+#   for i in /etc/init.d/S??*; do [ ! -f "$i" ] && continue; case ... done
+[ -r /etc/default/xweetx-session ] && . /etc/default/xweetx-session
+D35M=/usr/bin/d35-mark
+$D35M RC-BEGIN
+for i in /etc/init.d/S??*; do
+
+	# Ignore dangling symlinks (if any)
+	[ ! -f "$i" ] && continue
+
+	case "$i" in
+	*.sh)
+		# Source shell script for speed.
+		$D35M "RC-START $(basename "$i")"
+		(
+			trap - INT QUIT TSTP
+			set start
+			# shellcheck source=/dev/null
+			. "$i"
+		)
+		$D35M "RC-END $(basename "$i")"
+		;;
+	*)
+		# No sh extension, so fork subprocess.
+		$D35M "RC-START $(basename "$i")"
+		"$i" start
+		$D35M "RC-END $(basename "$i")"
+		;;
+	esac
+done
+$D35M RC-DONE
+
+# --- D35: X window watcher (logs every window map/unmap with timestamps) ---
+# stdout goes to /dev/null: d35-watch.py appends to D35_WINLOG itself
+# (redirecting stdout to the same file double-wrote every line, boot 1).
+if [ ! -f /run/d35-watch.pid ] && [ ! -f /tmp/d35-watch.pid ]; then
+	DISPLAY="${XWEETX_DISPLAY:-10.0.2.2:17}" D35_WINLOG=/tmp/d35-windows.log \
+	    nohup python3 /usr/bin/d35-watch.py >/dev/null 2>> /tmp/d35-windows.err &
+	echo $! > /tmp/d35-watch.pid
+	$D35M WATCH-START
+fi
+exit 0

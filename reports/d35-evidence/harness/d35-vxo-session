@@ -1,0 +1,12 @@
+#!/bin/sh
+# D35 variant of the vxo session shim (throwaway copy ONLY): identical to
+# tools/vxo.sh's injected /usr/bin/vxo-session (wait for the default route,
+# then hand the process chain to Sugar) plus a D35T marker at the exec
+# handover, so the session-launch moment lands on the same timeline.
+i=0
+while ! awk '$2 == "00000000" { f = 1 } END { exit !f }' /proc/net/route && [ "$i" -lt 90 ]; do
+    sleep 1; i=$((i + 1))
+done
+echo "vxo-session: default route after ${i}s"
+/usr/bin/d35-mark "SESSION-EXEC route-wait=${i}s"
+exec dbus-launch --exit-with-session sugar
