@@ -13,6 +13,29 @@ Run: cron 2026-12-18 (~15:00-16:00 UTC). Harness: smarty `~/d43b-boot.sh`
 (part 2a) and `~/d43c-run.sh` (part 2b) over `tools/vxo.sh` copies
 (`~/vxo-d40/`), qemu `-snapshot` (guest writes never touch `rootfs.img`).
 
+## Corrections (A-115)
+
+Architect note A-115 (2026-12-18 ~16:55 UTC) accepted D43's rebuild span and
+cProfile — including the clear split between idle and loaded VMs — and
+corrected §4's interpretation. Recorded here; the §4 bullets carry inline
+markers.
+
+1. **Sugar's F-keys** (`jarabe/view/keyhandler.py`): **F1 = Neighborhood
+   (zoom_mesh), F2 = Group, F3 = Home, F5 = Journal.** F3 is NOT a close key
+   in Sugar; the bench tools use it to return Home (§4's "F3 is this
+   project's standard close/back key" was wrong as a description of Sugar).
+2. **F1 worked.** The "bare canvas + central icon" after F1 was the
+   **Neighborhood view with no peers** — not an ambiguous empty-list-fallback
+   reading. View switches happen inside the one home window and map **no new
+   window**, so the D35 window watcher cannot time them.
+3. **The +2.83/+2.84 s WNEW pair after F3 was a palette mapping, not a view
+   switch.**
+4. **§4's answer is downgraded**: "is Home responsive during the rebuild?" →
+   **probably yes; the rebuild runs in its own process (that part stands);
+   not measured.** D46 (new row, A-115) builds a view-switch timer (root
+   window pixel polling) and measures it properly: F1 to Neighborhood and F3
+   back to Home, 3 presses each, idle and during a 2000-entry rebuild.
+
 ## 1. Seed state (verified)
 
 - `d41-seed.py ~/vxo-d40/rootfs.img 2000`: carquinyol layout v6, uid/gid 1000,
@@ -88,6 +111,10 @@ at uptime 18.5-18.9; here the burst sits cleanly before the press).
   "returning an empty list" during the rebuild (the latter seen in part 2b),
   and the neighborhood ring is fed from those queries. F1's binding is not
   identified in this build; reported as behaviour, not guessed at a name.
+  **[A-115: resolved — F1 = Neighborhood (zoom_mesh); the bare canvas WAS
+  the Neighborhood view with no peers, so F1 worked; view switches map no
+  window, which is why 0 window events is the expected reading. See
+  "Corrections (A-115)" above.]**
 - **F3 pressed at uptime 30.94: two WNEW events at +2.83/+2.84 s** —
   `wid=800065 cls='main.pycMain.pyc' name='main.pyc'` and one anonymous
   window. Visually: the **"Hermes" palette** (Shutdown / Restart / Logout /
@@ -95,12 +122,21 @@ at uptime 18.5-18.9; here the burst sits cleanly before the press).
   ("Search in Home"). F3 is this project's standard close/back key
   (`tools/fbdev_pair.sh`, `tools/rehearse38.sh` use F3+Escape between
   activities).
+  **[A-115: two corrections — F3 = Home (zoom_home) in Sugar, NOT a close
+  key (the bench tools' usage is a harness convention); and the mapped
+  window was a palette, not a view switch — view switches map no new
+  window, so this pair does not time the switch. See "Corrections (A-115)"
+  above.]**
 - **Answer to the task question: yes — Home stays responsive during the
   rebuild.** A keypress at trigger+5 s produced its window response 2.83 s
   later, ~60 s before the rebuild's end, with the shell otherwise busy. The
   rebuild runs in the DS service process (`python3 /usr/bin/datastore-service`,
   alive throughout, pid stable), not in jarabe — consistent with the shell not
   blocking.
+  **[A-115 corrected: downgraded to "probably yes; the rebuild runs in its
+  own process; not measured" — the 2.83 s window was a palette mapping, not
+  a view-switch response, so this boot does not measure switch latency. D46
+  measures it properly.]**
 
 ## 5. cProfile of the rebuild (part 2b)
 
