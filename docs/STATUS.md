@@ -3,6 +3,10 @@
 *Updated by Claude while you were away (from 2026-11-07). Newest entries at the top of each section.*
 
 ## When you're back
+* **Hermes went quiet at 20:05 UTC on 2026-12-18** (mid-D49, the Journal data-loss fix; last push `52174a5`).
+  Check, in order: Hermes's cron on agent (did runs fire, did they fail?), Gufo on luthic (`curl
+  http://luthic:8080/v1/models`), and whether a run is stuck waiting on an approval. If it is wedged, a fresh chat
+  with the briefing in `docs/HERMES-START.md` section 5 restarts it; the queue has work (D49 first).
 * **Getting Hermes going:** `docs/HERMES-START.md` has setup commands, the build command and a ready-to-paste briefing.
 
 * **The XO-1 (.152) hung on a reboot at 11:08 UTC (2026-12-11);** the owner power-cycled it at ~15:25. If it
