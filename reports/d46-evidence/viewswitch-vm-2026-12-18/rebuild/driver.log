@@ -1,0 +1,23 @@
+[17:31:04] staged /home/redacted/vxo-d46 from /home/redacted/vxo-d40/rootfs.img.2000seed-1797610206 (source.txt pinned to VXO_SRC sha so the harness reuses it)
+[17:31:04] seed verify: entry dirs=2000 (expect 2000), index=no (expect no), flags=no (expect no)
+[17:31:04] vxo.sh start (display :17)
+vxo: started: qemu pid 3818276, display :17 (bridge 127.0.0.1:6017), ssh 127.0.0.1:2222
+vxo: watch: tail -f /home/redacted/vxo-d46/run/console.log
+vxo: drive: tools/xo-xtest.py against :17   capture: vxo.sh shot
+[17:31:15] guest ssh up after 1s
+[17:31:24] rebuild trigger detected: host=1797615084.578623335 uptime=17.25 age=0s line='1797615083.933922 WARNING datastore: Trigger index rebuild'
+[17:31:25] jarabe.main present (waited 0s)
+[17:31:26] timer start (150 s @ 0.1 s)
+[17:31:26] timer REF seen
+[17:31:27] pressed F1 (n=1) post=1797615086.858271916 | uptime=19.65 ds='1797615085.457038 WARNING datastore: Index updating, returning all entries' index_mtime=NA flags=N
+[17:31:30] pressed F3 (n=1) post=1797615090.423852574 | uptime=23.35 ds='1797615089.868629 WARNING datastore: Index updating, returning all entries' index_mtime=NA flags=N
+[17:31:34] pressed F1 (n=2) post=1797615093.992238831 | uptime=27.00 ds='1797615089.868629 WARNING datastore: Index updating, returning all entries' index_mtime=NA flags=Y
+[17:31:38] pressed F3 (n=2) post=1797615098.322312821 | uptime=31.22 ds='1797615089.868629 WARNING datastore: Index updating, returning all entries' index_mtime=NA flags=Y
+[17:31:42] pressed F1 (n=3) post=1797615102.546418060 | uptime=35.50 ds='1797615089.868629 WARNING datastore: Index updating, returning all entries' index_mtime=NA flags=N
+[17:31:47] pressed F3 (n=3) post=1797615106.832804003 | uptime=39.79 ds='1797615089.868629 WARNING datastore: Index updating, returning all entries' index_mtime=NA flags=N
+[17:32:08] end check 0: flags=yes lines 10->10 uptime=60.73
+[17:32:08] rebuild end detected: host=1797615128.019248056 uptime=60.73
+vxo: power-down timed out; TERM
+vxo: stopped (rootfs copy kept in /home/redacted/vxo-d46; rm -rf /home/redacted/vxo-d46 for a clean slate)
+[17:32:31] VM stopped
+[17:32:31] EVIDENCE: /home/redacted/d46-results/rebuild-20261218T173103Z

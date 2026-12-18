@@ -1,0 +1,24 @@
+== IDLE (200-entry, rebuild complete before presses) ==
+REF: epoch=1797614479.574 hash=17c941a364 geom=
+DONE: {'polls': 302, 'chg': 23, 'big': 23, 'quiet': 9, 'gaps': 0, 'maxgap': 0.101}
+press               post      upt fl |  1stBig  stableF   QUIET | events-until-quiet
+F1#1        1797614480.087    37.02 NA |  +0.289   +0.490  +1.493 | BIG+0.29s t24 n~16944 30a3a6c0 ; BIG+0.49s t4 n~4080 745fa086 ; QUIET+1.49s(ss+0.49)
+F3#1        1797614484.526    41.50 NA |  +0.065   +0.566  +1.568 | BIG+0.06s t2 n~1776 608cab9e ; BIG+0.16s t2 n~896 5db19ba9 ; BIG+0.26s t2 n~544 56aa7e5f ; BIG+0.46s t26 n~18448 17c941a3 ; BIG+0.57s t6 n~7184 8b4691a3 ; QUIET+1.57s(ss+0.57) ; BIG+1.97s t20 n~44736 89cfcda6 ; QUIET+2.97s(ss+1.97)
+F1#2        1797614489.048    46.02 NA |  +0.258   +0.458  +1.460 | BIG+0.26s t37 n~63984 30a3a6c0 ; BIG+0.46s t4 n~4080 745fa086 ; QUIET+1.46s(ss+0.46) ; BIG+1.56s t20 n~40432 66398477 ; QUIET+2.56s(ss+1.56)
+F3#2        1797614493.523    50.47 NA |  +0.197   +1.401  +2.404 | BIG+0.20s t21 n~42144 a2cff07b ; BIG+0.30s t2 n~480 56aa7e5f ; BIG+0.50s t26 n~18448 17c941a3 ; BIG+1.40s t20 n~44736 43578eb9 ; QUIET+2.40s(ss+1.40)
+F1#3        1797614497.989    54.91 NA |  +0.246   +0.346  +1.350 | BIG+0.25s t36 n~58816 61b85ad0 ; BIG+0.35s t4 n~3472 1bc0050f ; QUIET+1.35s(ss+0.35) ; BIG+1.65s t20 n~40432 ee964686 ; QUIET+2.65s(ss+1.65)
+F3#3        1797614502.473    59.42 NA |  +0.179   +1.484  +2.489 | BIG+0.18s t21 n~42016 ac08926c ; BIG+0.28s t2 n~560 56aa7e5f ; BIG+0.48s t26 n~18448 17c941a3 ; BIG+1.38s t16 n~36352 3d5a4301 ; BIG+1.48s t4 n~8384 43578eb9 ; QUIET+2.49s(ss+1.48)
+frames equal to REF hash: [('1797614484.991', '17c941a364'), ('1797614494.021', '17c941a364'), ('1797614502.953', '17c941a364')]
+
+== REBUILD (2000-entry, presses during/after trigger) ==
+REF: epoch=1797615086.347 hash=6f78d7eb69 geom=
+DONE: {'polls': 278, 'chg': 26, 'big': 17, 'quiet': 9, 'gaps': 0, 'maxgap': 0.1}
+press               post      upt fl |  1stBig  stableF   QUIET | events-until-quiet
+F1#1        1797615086.858    19.65  N |  +2.391   -0.511  +0.489 | QUIET+0.49s(ss-0.51) ; BIG+2.39s t6 n~3952 25381849 ; BIG+2.99s t2 n~928 5dcd14b8 ; sm +3.39s t1 n~0 e34bc482
+F3#1        1797615090.424    23.35  N |    NONE   -0.574  +0.427 | sm +0.13s t1 n~0 5dcd14b8 ; QUIET+0.43s(ss-0.57) ; sm +0.93s t1 n~0 e34bc482 ; sm +1.33s t1 n~0 5dcd14b8 ; sm +2.13s t1 n~0 e34bc482 ; sm +2.53s t1 n~0 5dcd14b8 ; sm +3.33s t1 n~0 e34bc482
+F1#2        1797615093.992    27.00  Y |  +0.261   +0.462  +1.462 | BIG+0.26s t25 n~16976 30a3a6c0 ; BIG+0.46s t4 n~4080 745fa086 ; sm +0.86s t1 n~0 dd8ef16e ; sm +1.26s t1 n~0 745fa086 ; QUIET+1.46s(ss+0.46)
+F3#2        1797615098.322    31.22  Y |  +0.135   +0.435  +1.436 | BIG+0.13s t4 n~2144 b5bb80bd ; BIG+0.23s t4 n~560 13e2ce9d ; BIG+0.33s t4 n~592 797cc263 ; BIG+0.43s t28 n~24656 8999b365 ; QUIET+1.44s(ss+0.43) ; BIG+2.04s t20 n~44736 a602724d ; QUIET+3.04s(ss+2.04)
+F1#3        1797615102.546    35.50  N |  +0.214   +0.414  +1.415 | BIG+0.21s t37 n~64016 1c0d0d32 ; BIG+0.31s t2 n~416 30a3a6c0 ; BIG+0.41s t4 n~4080 745fa086 ; QUIET+1.41s(ss+0.41) ; BIG+1.71s t20 n~40432 66398477 ; QUIET+2.72s(ss+1.71)
+F3#3        1797615106.833    39.79  N |  +0.231   +0.431  +1.431 | BIG+0.23s t23 n~42544 b1377223 ; BIG+0.33s t4 n~592 797cc263 ; BIG+0.43s t26 n~18144 5dcd14b8 ; QUIET+1.43s(ss+0.43) ; BIG+1.63s t20 n~44736 c56bc4a3 ; QUIET+2.63s(ss+1.63)
+frames equal to REF hash: none
+
