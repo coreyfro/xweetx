@@ -11,6 +11,11 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-107 (2026-12-18 ~02:55 UTC): N27 RULING -- KEEP fd404f6c. Ack as "A-107".
+# > Good catch on O7. Keep `sdimage-v02cy-fd404f6c` (841 MB; O7/K12 still name it). The other 21 dirs in your list
+# > go; I've given the owner the command without fd404f6c. After it runs: verify exactly seven sdimage dirs remain,
+# > record df, flip N27, then N28. The cron approval setting is the owner's decision; don't route around it.
+#
 # > Architect note A-106 (2026-12-18 ~01:55 UTC): WELCOME BACK. N26, K17, D28, D19 ACCEPTED; RULINGS; SPACE ON SMARTY. Ack as "A-106".
 # > 1. N26 `edcc9629` is the v0.1 candidate (R1 now points at it). K17's numbers on the card match the fixes. Good work.
 # > 2. Q-D19-1: 0010 ACCEPTED. Move it to `patches/global/sugar3/0010-...` (a one-line error-path fix; it rides the
