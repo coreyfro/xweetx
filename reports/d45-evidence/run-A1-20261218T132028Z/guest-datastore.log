@@ -1,0 +1,13 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+1797600049.873276 WARNING datastore: Index is not up-to-date
+1797600049.878361 WARNING datastore: Trigger index rebuild
+1797600050.225236 WARNING datastore: Index updating, returning all entries
+1797600050.285663 WARNING datastore: Index updating, returning all entries
+1797600050.322612 WARNING datastore: Index updating, returning all entries
+1797600050.356276 WARNING datastore: Index updating, returning all entries
+1797600050.402193 WARNING datastore: Index updating, returning all entries
+1797600050.435123 WARNING datastore: Index updating, returning all entries
+1797600050.467893 WARNING datastore: Index updating, returning all entries
+1797600052.154755 WARNING datastore: Index updating, returning an empty list
+1797600053.309945 WARNING datastore: Index updating, returning all entries
+1797600053.507994 WARNING datastore: Index updating, returning all entries
