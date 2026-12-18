@@ -35,6 +35,12 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The first-boot intro is now skippable in VM measurement boots (D40, 2026-12-18):** a new `VXO_SEED_INTRO=1`
+  option on `tools/vxo.sh` pre-seeds the intro as done (the intro's own end state — nick/colour/age stored where jarabe
+  stores them + an owner keypair), so measurement boots land straight on Home. Proven over five VM boots: the AT-SPI
+  tree shows zero intro needles, the screenshot is the Home view with no wizard, and the D35 boot-chain numbers are
+  unchanged (first jarabe window ≈14.5 s). The ~12–30 s first-boot wizard detour that blocked the D36 Journal-open
+  measurement is gone; D41 (Journal open time) is unblocked. Harness only — no built image changes.
 - **Overnight, VM performance work (2026-12-18):** the `sleep 3` removal is proven in the VM (the startup scripts drop
   from 5.4 s to 2.3 s; staged for after v0.1, D38). A first boot is no slower than later boots (D39), so Sugar's
   ~7 s start is CPU, not disk. The Journal with 200 entries indexes in about 10 s and search returns in under 3 s
