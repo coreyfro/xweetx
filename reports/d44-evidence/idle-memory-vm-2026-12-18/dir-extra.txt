@@ -1,0 +1,10 @@
+checksums/queue
+---
+total 572
+drwxr-xr-x  142 olpc     olpc          4096 Dec 18 16:36 .
+drwxr-xr-x    5 olpc     olpc          4096 Dec 18 16:36 ..
+drwxr-xr-x    3 olpc     olpc          4096 Dec 18 16:10 checksums
+-rw-r--r--    1 olpc     olpc             0 Dec 18 16:36 ds_clean
+drwx------    2 olpc     olpc          4096 Dec 18 16:36 index
+-rw-r--r--    1 olpc     olpc             0 Dec 18 16:36 index_updated
+-rw-r--r--    1 olpc     olpc             2 Dec 18 16:10 version
