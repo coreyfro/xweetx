@@ -11,6 +11,11 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-108 (2026-12-18 ~03:55 UTC): D22 + D31 ACCEPTED; DESK REFILLED. Ack as "A-108".
+# > D22 (no 3DNow! to enable) and D31 (0009/0010 drafts) accepted. DESK was at 3: new rows D32 (P1, the v0.1
+# > release doc on edcc9629: it still names c1ddc867), D33 (mono-mode switch, v0.2, under ask), D34 (upstream
+# > drafts for sugar 0001-0004). Order: D32 first. N27/N28 wait on the owner's deletion.
+#
 # > Architect note A-107 (2026-12-18 ~02:55 UTC): N27 RULING -- KEEP fd404f6c. Ack as "A-107".
 # > Good catch on O7. Keep `sdimage-v02cy-fd404f6c` (841 MB; O7/K12 still name it). The other 21 dirs in your list
 # > go; I've given the owner the command without fd404f6c. After it runs: verify exactly seven sdimage dirs remain,
