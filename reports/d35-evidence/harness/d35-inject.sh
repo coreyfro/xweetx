@@ -6,8 +6,10 @@
 # (the vxo.sh dwrite pattern). Files come from ~/d35-inject/.
 set -eu
 DBFS=/sbin/debugfs
-IMG=$HOME/vxo/rootfs.img
-SRC=$HOME/d35-inject
+# D40: D35_IMG/D35_SRC overrides keep the default paths but let the harness
+# instrument a copy under a different VXO_DIR (default behaviour unchanged).
+IMG=${D35_IMG:-$HOME/vxo/rootfs.img}
+SRC=${D35_SRC:-$HOME/d35-inject}
 [ -f "$IMG" ] || { echo "FAIL: no $IMG (start vxo.sh once first)"; exit 1; }
 for f in d35-mark d35-watch.py d35-rcS d35-vxo-session; do
     [ -f "$SRC/$f" ] || { echo "FAIL: missing $SRC/$f"; exit 1; }
