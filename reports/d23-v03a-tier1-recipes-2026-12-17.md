@@ -9,7 +9,10 @@ D6's conformance suite on each source tree". Sources: D11 report §4 Tier 1
 **Verdict: ten of the eleven Tier-1 activities are packaged, audited and staged. Physics is
 deliberately NOT packaged — Q-D23-1 (§5): its tree hard-imports pygame and Box2D, neither of
 which is in the image or in buildroot; D11's S-rating missed pure-Python-package imports.
-The architect's ruling decides whether Physics joins the wave or stays out.**
+~~The architect's ruling decides whether Physics joins the wave or stays out.~~
+**RULED by A-109 (2026-12-18): Physics is PARKED, not packaged** — pygame + Box2D for one
+activity is too much weight for a 256 MB XO-1; option (1) below stands as the outcome, and
+the D11 report now reads "Tier 1 minus Physics" (amendment note at its top).**
 
 ---
 
