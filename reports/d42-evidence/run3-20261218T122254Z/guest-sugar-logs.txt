@@ -1,0 +1,456 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+=== FILE: /home/olpc/.sugar/default/logs/datastore.log ===
+1797596596.540232 WARNING datastore: Index is not up-to-date
+1797596596.541755 WARNING datastore: Trigger index rebuild
+1797596597.109198 WARNING datastore: Index updating, returning all entries
+1797596597.195830 WARNING datastore: Index updating, returning all entries
+1797596597.232682 WARNING datastore: Index updating, returning all entries
+1797596597.271798 WARNING datastore: Index updating, returning all entries
+1797596597.303794 WARNING datastore: Index updating, returning all entries
+1797596597.322497 WARNING datastore: Index updating, returning all entries
+1797596597.336806 WARNING datastore: Index updating, returning all entries
+1797596599.177772 WARNING datastore: Index updating, returning an empty list
+1797596600.803342 WARNING datastore: Index updating, returning all entries
+1797596600.998859 WARNING datastore: Index updating, returning all entries
+
+=== FILE: /home/olpc/.sugar/default/logs/shell.log ===
+import time:       840 |        840 |     _locale
+import time:      5971 |       6811 |   locale
+import time:     12479 |      12479 |   signal
+import time:      4427 |       4427 |   fcntl
+import time:       720 |        720 |   msvcrt
+import time:      6693 |       6693 |   _posixsubprocess
+import time:      2194 |       2194 |   select
+import time:      2320 |       2320 |     math
+import time:      7006 |       9326 |   selectors
+import time:      7029 |      49676 | subprocess
+import time:      4161 |       4161 |   fnmatch
+import time:      5032 |       5032 |   zlib
+import time:      6228 |       6228 |       compression
+import time:      4096 |      10323 |     compression._common
+import time:      8106 |       8106 |     compression._common._streams
+import time:       675 |        675 |     _bz2
+import time:      5441 |      24544 |   bz2
+import time:       696 |        696 |     _lzma
+import time:      9459 |      10154 |   lzma
+import time:       709 |        709 |     _zstd
+import time:      3908 |       4617 |   compression.zstd
+import time:     14084 |      62590 | shutil
+import time:      7192 |       7192 | gettext
+import time:      5320 |       5320 | jarabe.config
+import time:      3913 |       3913 |       dbus._compat
+import time:      5129 |       5129 |       dbus.exceptions
+import time:     17975 |      17975 |         _dbus_bindings
+import time:      2735 |      20709 |       dbus.types
+import time:      3200 |       3200 |             dbus.lowlevel
+import time:      6826 |       6826 |                     xml
+import time:      5400 |      12226 |                   xml.parsers
+import time:      7033 |       7033 |                   pyexpat
+import time:      3352 |      22609 |                 xml.parsers.expat
+import time:      4164 |      26773 |               dbus._expat_introspect_parser
+import time:     13574 |      40346 |             dbus.proxies
+import time:      7171 |      50716 |           dbus.connection
+import time:      2563 |      53278 |         dbus.bus
+import time:      6561 |      59839 |       dbus._dbus
+import time:      4307 |      93894 |     dbus
+import time:     10754 |     104648 |   dbus.mainloop
+import time:     11872 |      11872 |   _dbus_glib_bindings
+import time:      4204 |     120722 | dbus.mainloop.glib
+import time:     11296 |      11296 |   pkgutil
+import time:      3056 |       3056 |     gi._error
+import time:      7028 |       7028 |     gi._enum
+import time:     19149 |      29231 |   gi._gi
+import time:      8691 |       8691 |       cairo._cairo
+import time:      2541 |      11231 |     cairo
+import time:      8029 |      19260 |   gi._gi_cairo
+import time:     10944 |      70730 | gi
+import time:      1384 |       1384 |         gi._constants
+import time:      1554 |       1554 |         gi.docstring
+import time:      2206 |       2206 |         gi._propertyhelper
+import time:      5876 |       5876 |         gi._signalhelper
+import time:      2608 |      13625 |       gi.types
+import time:      1711 |      15336 |     gi.module
+import time:      7983 |       7983 |     gi.overrides
+import time:      1737 |      25054 |   gi.importer
+import time:      1669 |      26723 | gi.repository
+import time:     11083 |      11083 |     _socket
+import time:     40569 |      51651 |   socket
+import time:      4652 |       4652 |   gi._ossighelper
+import time:     11350 |      11350 |     optparse
+import time:     13971 |      25320 |   gi._option
+import time:      4030 |       4030 |   gi.repository.GioUnix
+import time:    289597 |     375247 | gi.repository.Gio
+import time:      1753 |       1753 |   gi.repository.GdkX11
+import time:      2541 |       2541 |   gi._gtktemplate
+import time:    683282 |     687575 | gi.repository.Gtk
+import time:      5960 |       5960 | gi.repository.Gst
+import time:      4458 |       4458 | gi.repository.Wnck
+import time:      4215 |       4215 |   jarabe.model
+import time:      6143 |       6143 |   gi.repository.SugarExt
+import time:      4189 |       4189 |         sugar3.dispatch.saferef
+import time:      4206 |       8395 |       sugar3.dispatch.dispatcher
+import time:      5723 |      14117 |     sugar3.dispatch
+import time:     34190 |      34190 |       configparser
+import time:     37526 |      37526 |           _hashlib
+import time:      3501 |       3501 |           _blake2
+import time:      7492 |      48518 |         hashlib
+import time:      2419 |       2419 |             _bisect
+import time:      2550 |       4968 |           bisect
+import time:      2446 |       2446 |           _random
+import time:      6503 |      13916 |         random
+import time:      2754 |       2754 |         binascii
+import time:      9819 |       9819 |         tempfile
+import time:      1299 |       1299 |           _struct
+import time:      2255 |       3554 |         struct
+import time:     29972 |     108530 |       sugar3.util
+import time:      3302 |       3302 |         sugar3.graphics
+import time:      3260 |       6561 |       sugar3.graphics.xocolor
+import time:      8272 |       8272 |         termios
+import time:      3683 |      11954 |       getpass
+import time:      4074 |     165307 |     sugar3.profile
+import time:      4240 |       4240 |             _json
+import time:      5975 |      10214 |           json.scanner
+import time:     10521 |      20735 |         json.decoder
+import time:     10183 |      10183 |         json.encoder
+import time:      4288 |      35205 |       json
+import time:      4158 |       4158 |         sugar3.bundle
+import time:       704 |        704 |                 _bz2
+import time:      7127 |       7831 |               bz2
+import time:       664 |        664 |                 _lzma
+import time:      5533 |       6197 |               lzma
+import time:       643 |        643 |                 _zstd
+import time:      1441 |       2084 |               compression.zstd
+import time:      4746 |       4746 |                     _winapi
+import time:       586 |        586 |                     nt
+import time:       546 |        546 |                     nt
+import time:       582 |        582 |                     nt
+import time:       538 |        538 |                     nt
+import time:       519 |        519 |                     nt
+import time:      4638 |       4638 |                     nt
+import time:       560 |        560 |                     nt
+import time:      2231 |      14942 |                   ntpath
+import time:      5493 |       5493 |                   glob
+import time:       589 |        589 |                   pwd
+import time:      8956 |       8956 |                   grp
+import time:       679 |        679 |                     _winapi
+import time:      5287 |       5966 |                   pathlib._os
+import time:     11673 |      47615 |                 pathlib
+import time:      3825 |       3825 |                 zipfile._path.glob
+import time:      7979 |      59418 |               zipfile._path
+import time:     17427 |      92955 |             zipfile
+import time:      6722 |      99677 |           sugar3.bundle.bundle
+import time:      8109 |       8109 |           sugar3.bundle.bundleversion
+import time:      2775 |     110559 |         sugar3.bundle.activitybundle
+import time:      3782 |       3782 |           urllib
+import time:      5949 |       9730 |         sugar3.bundle.contentbundle
+import time:      3676 |     128122 |       sugar3.bundle.helpers
+import time:      7007 |       7007 |       jarabe.model.desktop
+import time:      4557 |       4557 |       jarabe.model.mimeregistry
+import time:      9446 |     184335 |     jarabe.model.bundleregistry
+import time:     11932 |     375691 |   jarabe.model.shell
+import time:      3486 |     389534 | jarabe.model.session
+import time:      2575 |       2575 | jarabe.model.update
+import time:      3936 |       3936 |     jarabe.util
+import time:     26642 |      26642 |       ipaddress
+import time:     26466 |      53107 |     urllib.parse
+import time:      8925 |       8925 |     gi.repository.Soup
+import time:      7125 |      73091 |   jarabe.util.downloader
+import time:      5471 |      78562 | jarabe.model.update.updater
+import time:      5453 |       5453 | jarabe.model.screen
+import time:      4286 |       4286 | jarabe.view
+import time:      4046 |       4046 |   sugar3.test
+import time:     34419 |      34419 |     gi.repository.Atspi
+import time:      4245 |      38664 |   sugar3.test.uitree
+import time:     43424 |      43424 |   jarabe.model.sound
+import time:     10909 |      10909 |   jarabe.view.tabbinghandler
+import time:      6112 |       6112 |   jarabe.journal
+import time:      4795 |       4795 |       _uuid
+import time:     10337 |      15131 |     uuid
+import time:     26327 |      26327 |       sugar3.graphics.style
+import time:      1892 |       1892 |         gi.repository.Rsvg
+import time:    164341 |     166232 |       sugar3.graphics.icon
+import time:     50318 |     242876 |     sugar3.graphics.alert
+import time:      2214 |       2214 |     sugar3.datastore
+import time:       999 |        999 |         _datetime
+import time:      3230 |       4228 |       datetime
+import time:     22118 |      22118 |       sugar3.mime
+import time:     12124 |      38470 |     sugar3.datastore.datastore
+import time:      1656 |       1656 |     sugar3.activity
+import time:      5715 |       5715 |       sugar3.activity.activityhandle
+import time:      9902 |      15617 |     sugar3.activity.activityfactory
+import time:      3182 |       3182 |           sugar3.graphics.palettegroup
+import time:      6841 |       6841 |           sugar3.graphics.animator
+import time:     54495 |      64517 |         sugar3.graphics.palettewindow
+import time:     12408 |      12408 |         sugar3.graphics.palettemenu
+import time:     30848 |     107772 |       sugar3.graphics.palette
+import time:     36789 |      36789 |         sugar3.graphics.toolbutton
+import time:     40361 |      77149 |       sugar3.graphics.toolbarbox
+import time:     36151 |      36151 |       sugar3.graphics.toggletoolbutton
+import time:     21391 |      21391 |       sugar3.graphics.iconentry
+import time:      4167 |       4167 |           gi.repository.TelepathyGLib
+import time:      2315 |       2315 |             dbus.decorators
+import time:      7266 |       9580 |           dbus.service
+import time:      2346 |       2346 |           sugar3.power
+import time:      3916 |       3916 |           sugar3.presence
+import time:      8567 |       8567 |               sugar3.presence.connectionmanager
+import time:      8036 |      16603 |             sugar3.presence.buddy
+import time:     31778 |      31778 |             sugar3.presence.activity
+import time:      9520 |      57900 |           sugar3.presence.presenceservice
+import time:      4399 |       4399 |           sugar3.activity.activityservice
+import time:     28807 |      28807 |           sugar3.graphics.window
+import time:     36686 |     147797 |         sugar3.activity.activity
+import time:      1967 |     149763 |       sugar3.graphics.objectchooser
+import time:     42133 |      42133 |           jarabe.view.pulsingicon
+import time:     22747 |      64880 |         jarabe.view.launcher
+import time:      5738 |       5738 |         jarabe.view.alerts
+import time:     13515 |      13515 |           jarabe.journal.model
+import time:      5687 |      19202 |         jarabe.journal.journalentrybundle
+import time:      7880 |       7880 |         jarabe.journal.journalwindow
+import time:      4554 |     102251 |       jarabe.journal.misc
+import time:     38081 |      38081 |         sugar3.graphics.menuitem
+import time:      7372 |       7372 |             jarabe.util.telepathy
+import time:      5057 |       5057 |             jarabe.util.telepathy.connection_watcher
+import time:      9406 |      21834 |           jarabe.model.buddy
+import time:     24278 |      24278 |           jarabe.model.neighborhood
+import time:     16997 |      63107 |         jarabe.model.friends
+import time:      8024 |       8024 |           jarabe.model.telepathyclient
+import time:     19216 |      27239 |         jarabe.model.filetransfer
+import time:      7838 |       7838 |         jarabe.webservice
+import time:      8167 |       8167 |           jarabe.webservice.account
+import time:      3674 |      11841 |         jarabe.webservice.accountsmanager
+import time:     14315 |     162419 |       jarabe.journal.palettes
+import time:     58149 |     715041 |     jarabe.journal.journaltoolbox
+import time:     48594 |      48594 |         jarabe.journal.keepicon
+import time:     47820 |      96413 |       jarabe.journal.expandedentry
+import time:     25944 |      25944 |       jarabe.journal.detailview
+import time:      6702 |       6702 |         sugar3.graphics.scrollingdetector
+import time:     85074 |      85074 |         jarabe.journal.listmodel
+import time:     39176 |     130951 |       jarabe.journal.listview
+import time:      8602 |     261909 |     jarabe.journal.projectview
+import time:      3458 |       3458 |         _compat_pickle
+import time:      4414 |       4414 |         _pickle
+import time:     12047 |      19918 |       pickle
+import time:     19979 |      19979 |           swig_runtime_data4
+import time:     59984 |      79962 |         xapian._xapian
+import time:     67514 |     147476 |       xapian
+import time:     45256 |      45256 |       sugar3.graphics.radiotoolbutton
+import time:      3605 |       3605 |               dateutil._version
+import time:      7552 |      11157 |             dateutil
+import time:     12740 |      12740 |               calendar
+import time:     19419 |      19419 |               six
+import time:      8099 |       8099 |                   numbers
+import time:     23598 |      31697 |                 _decimal
+import time:      2671 |      34368 |               decimal
+import time:      5502 |       5502 |               dateutil._common
+import time:      2579 |       2579 |                 six.moves
+import time:      4406 |       4406 |                 dateutil.tz._common
+import time:      2755 |       2755 |                 dateutil.tz._factories
+import time:       350 |        350 |                   six.moves.winreg
+import time:      3006 |       3355 |                 dateutil.tz.win
+import time:     11702 |      24795 |               dateutil.tz.tz
+import time:     15378 |     112199 |             dateutil.parser._parser
+import time:      3773 |       3773 |             dateutil.parser.isoparser
+import time:      3203 |     130330 |           dateutil.parser
+import time:      6474 |     136803 |         sugar3.activity.i18n
+import time:     12460 |      12460 |         jarabe.view.viewhelp
+import time:      7662 |     156925 |       jarabe.view.palettes
+import time:     20604 |     390176 |     jarabe.journal.volumestoolbar
+import time:     43956 |      43956 |         jarabe.journal.iconmodel
+import time:     24581 |      68537 |       jarabe.journal.iconview
+import time:      9548 |      78085 |     jarabe.journal.objectchooser
+import time:      4101 |       4101 |       jarabe.desktop
+import time:      8432 |       8432 |           unicodedata
+import time:      6379 |      14810 |         jarabe.util.normalize
+import time:     14229 |      29038 |       jarabe.desktop.activitieslist
+import time:      8867 |      42006 |     jarabe.desktop.activitychooser
+import time:      3214 |       3214 |     jarabe.journal.modalalert
+import time:      2162 |       2162 |     jarabe.journal.bundlelauncher
+import time:     14059 |    1822610 |   jarabe.journal.journalactivity
+import time:      3263 |       3263 |     jarabe.controlpanel
+import time:      6883 |       6883 |     jarabe.controlpanel.toolbar
+import time:     21951 |      32096 |   jarabe.controlpanel.gui
+import time:     16967 |    1974824 | jarabe.view.keyhandler
+import time:      5122 |       5122 | jarabe.view.gesturehandler
+import time:      2623 |       2623 | jarabe.view.cursortracker
+import time:      6579 |       6579 | jarabe.model.notifications
+import time:      2963 |       2963 |       jarabe.view.buddymenu
+import time:      2938 |       5900 |     jarabe.view.buddyicon
+import time:     44565 |      44565 |     jarabe.desktop.snowflakelayout
+import time:      3271 |       3271 |             sysconfig
+import time:      2430 |       2430 |             _ctypes
+import time:      2539 |       2539 |             ctypes._endian
+import time:     10138 |      18378 |           ctypes
+import time:      7751 |      26128 |         jarabe.model.network
+import time:      6362 |      32490 |       jarabe.desktop.keydialog
+import time:      2846 |       2846 |       jarabe.model.adhoc
+import time:      8535 |      43870 |     jarabe.desktop.networkviews
+import time:     19700 |      19700 |     jarabe.desktop.viewcontainer
+import time:      3323 |       3323 |       jarabe.desktop.grid
+import time:      6182 |       9504 |     jarabe.desktop.favoriteslayout
+import time:      2058 |       2058 |     jarabe.model.olpcmesh
+import time:     13513 |     139108 |   jarabe.desktop.meshbox
+import time:      1542 |       1542 |           xmlrpc
+import time:      2494 |       2494 |           base64
+import time:      7769 |       7769 |             http
+import time:      1551 |       1551 |               email
+import time:      4705 |       4705 |                 email.errors
+import time:      2956 |       2956 |                     email.quoprimime
+import time:      1223 |       1223 |                     email.base64mime
+import time:      1455 |       1455 |                         quopri
+import time:      1270 |       2725 |                       email.encoders
+import time:      1764 |       4489 |                     email.charset
+import time:      5515 |      14181 |                   email.header
+import time:      2161 |       2161 |                     email._parseaddr
+import time:      3806 |       5967 |                   email.utils
+import time:      3286 |      23433 |                 email._policybase
+import time:      6691 |      34828 |               email.feedparser
+import time:      2190 |      38568 |             email.parser
+import time:      2501 |       2501 |               email._encoded_words
+import time:      1220 |       1220 |               email.iterators
+import time:      4198 |       7918 |             email.message
+import time:     13409 |      13409 |               _ssl
+import time:     25510 |      38919 |             ssl
+import time:      9676 |     102847 |           http.client
+import time:      4084 |       4084 |           gzip
+import time:      5983 |     116948 |         xmlrpc.client
+import time:      2124 |     119072 |       jarabe.desktop.schoolserver
+import time:     25542 |     144613 |     jarabe.desktop.favoritesview
+import time:      2556 |     147169 |   jarabe.desktop.homebox
+import time:      2564 |       2564 |   jarabe.desktop.homebackgroundbox
+import time:      3150 |       3150 |     jarabe.desktop.friendview
+import time:      2228 |       5378 |   jarabe.desktop.groupbox
+import time:      2401 |       2401 |   jarabe.desktop.transitionbox
+import time:      5711 |       5711 |   jarabe.desktop.viewtoolbar
+import time:      4918 |     307246 | jarabe.desktop.homewindow
+import time:      5914 |       5914 | jarabe.intro
+import time:      5281 |       5281 |     jarabe.intro.genderpicker
+import time:      8725 |      14005 |   jarabe.intro.agepicker
+import time:      2808 |       2808 |   jarabe.intro.colorpicker
+import time:     13119 |      29931 | jarabe.intro.window
+import time:      3767 |       3767 |     jarabe.frame.eventarea
+import time:     58653 |      58653 |       sugar3.graphics.tray
+import time:      4293 |       4293 |       jarabe.model.invites
+import time:      1901 |       1901 |       jarabe.frame.frameinvoker
+import time:     18543 |      18543 |       jarabe.frame.notification
+import time:      3087 |       3087 |           jarabe.frame.clipboardobject
+import time:      3681 |       6767 |         jarabe.frame.clipboard
+import time:      4285 |      11051 |       jarabe.frame.clipboardmenu
+import time:      4740 |       4740 |         jarabe.frame.clipboardicon
+import time:      3688 |       8428 |       jarabe.frame.clipboardtray
+import time:     15620 |     118486 |     jarabe.frame.activitiestray
+import time:      3775 |       3775 |     jarabe.frame.zoomtoolbar
+import time:      4388 |       4388 |     jarabe.frame.friendstray
+import time:      3042 |       3042 |     jarabe.frame.devicestray
+import time:     18349 |      18349 |     jarabe.frame.framewindow
+import time:      3330 |       3330 |     jarabe.frame.clipboardpanelwindow
+import time:      6463 |     161598 |   jarabe.frame.frame
+import time:      1791 |     163388 | jarabe.frame
+import time:      4644 |       4644 | jarabe.view.service
+import time:      6316 |       6316 |     gwebsockets
+import time:      4037 |       4037 |     gwebsockets.protocol
+import time:      3779 |      14130 |   gwebsockets.server
+import time:      3905 |      18034 | jarabe.apisocket
+import time:      1212 |       1212 | jarabe.testrunner
+import time:      2275 |       2275 | jarabe.model.brightness
+
+(metacity:566): metacity-WARNING **: 12:23:12.872: Option “--no-composite” is deprecated, use the “--compositor” instead.
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+import time:      9391 |       9391 |   gi.repository.Xkl
+import time:      3118 |      12508 | jarabe.model.keyboard
+_IceTransmkdir: ERROR: euid != 0,directory /tmp/.ICE-unix will not be created.
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+import time:      5688 |       5688 |   deviceicon
+import time:     10191 |      10191 |   gi.repository.UPowerGlib
+import time:     10784 |      26662 | deviceicon.battery
+import time:     10430 |      10430 | deviceicon.frame
+import time:      6937 |       6937 | deviceicon.touchpad
+import time:      1850 |       1850 |   jarabe.model.screenshot
+import time:      5034 |       6884 | deviceicon.display
+import time:      7310 |       7310 | deviceicon.volume
+import time:     11567 |      11567 | deviceicon.audio
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+import time:     22330 |      22330 | deviceicon.network
+import time:    246128 |     246128 |     sugar3.speech
+import time:      1554 |     247682 |   jarabe.model.speech
+import time:     10764 |     258445 | deviceicon.speech
+import time:      2478 |       2478 |   globalkey
+import time:      2116 |       4593 | globalkey.screenshot
+import time:      2275 |       2275 |     gi.repository.GtkSource
+import time:     21127 |      21127 |         argparse
+import time:     10896 |      10896 |         tarfile
+import time:      7062 |       7062 |             unittest.util
+import time:      3002 |      10064 |           unittest.result
+import time:     14166 |      14166 |                 _heapq
+import time:      2743 |      16909 |               heapq
+import time:      7604 |      24513 |             difflib
+import time:      4439 |       4439 |             pprint
+import time:     14902 |      43852 |           unittest.case
+import time:      6689 |       6689 |           unittest.suite
+import time:     11161 |      11161 |           unittest.loader
+import time:      1602 |       1602 |               unittest.signals
+import time:      3058 |       4660 |             unittest.runner
+import time:      2535 |       7194 |           unittest.main
+import time:      2421 |      81378 |         unittest
+import time:      3334 |       3334 |           xml.etree
+import time:      6183 |       6183 |           xml.etree.ElementPath
+import time:      9042 |       9042 |           _elementtree
+import time:     16294 |      34852 |         xml.etree.ElementTree
+import time:     18876 |      18876 |             html.entities
+import time:      7897 |      26772 |           html
+import time:      5400 |       5400 |           _markupbase
+import time:     43110 |      75281 |         html.parser
+import time:      4800 |     228332 |       sugar3.activity.bundlebuilder
+import time:      2901 |     231232 |     jarabe.view.customizebundle
+import time:     11554 |     245061 |   jarabe.view.viewsource
+import time:      1500 |     246561 | globalkey.viewsource
+import time:      1899 |       1899 | globalkey.brightness
+import time:      1589 |       1589 | globalkey.speech
+import time:      2195 |       2195 | globalkey.viewhelp
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+
