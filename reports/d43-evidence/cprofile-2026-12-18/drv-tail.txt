@@ -1,0 +1,7 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+drv: +14s poll index=True updating=True index_updated=True ds_clean=True
+drv: +16s poll index=True updating=True index_updated=True ds_clean=True
+drv: +18s poll index=True updating=True index_updated=True ds_clean=True
+drv: +20s poll index=True updating=False index_updated=True ds_clean=True
+drv: COMPLETE at +20s
+drv: loop exited at +20s; exiting normally (cProfile writes the dump)

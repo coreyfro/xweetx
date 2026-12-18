@@ -1,0 +1,16 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+MODULE: carquinyol.datastore
+MODULE_FILE: /usr/lib/python3.14/site-packages/carquinyol/datastore.py
+CTOR: (self, **options)
+INIT_ALL_VARNAMES: ['self', 'options', 'bus_name', 'migrated', 'initiated', 'root_path', 'rebuild', 'stat', 'da']
+METHOD: SUPPORTS_MULTIPLE_OBJECT_PATHS sig-err: False is not a callable object
+METHOD: Updated (self, *args, **keywords)
+METHOD: _DataStore__update_index_cb (self, uids)
+METHOD: __dbus_object_path__ sig-err: <property object at 0xb721c190> is not a callable object
+METHOD: __dir__ (self, /)
+METHOD: _mark_clean (self)
+METHOD: _mark_dirty (self)
+METHOD: _rebuild_index (self)
+METHOD: _update_completion_cb (self, async_cb, async_err_cb, uid, exc=None)
+METHOD: _update_index (self)
+METHOD: update (self, uid, props, file_path, transfer_ownership, async_cb, async_err_cb)
