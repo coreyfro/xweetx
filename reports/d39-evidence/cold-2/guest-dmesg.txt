@@ -1,0 +1,242 @@
+[    0.000000] Linux version 6.18.66-olpcmodern (redacted@smarty) (i586-buildroot-linux-musl-gcc.br_real (Buildroot 2026.02.3-dirty) 14.3.0, GNU ld (GNU Binutils) 2.44) #1 Thu Dec 17 21:49:30 PST 2026
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000000ffdcfff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000ffdd000-0x000000000fffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    0.000000] Notice: NX (Execute Disable) protection missing in CPU!
+[    0.000000] SMBIOS 2.8 present.
+[    0.000000] DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] tsc: Fast TSC calibration using PIT
+[    0.000000] tsc: Detected 2994.365 MHz processor
+[    0.005028] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+[    0.005303] e820: remove [mem 0x000a0000-0x000fffff] usable
+[    0.005532] last_pfn = 0xffdd max_arch_pfn = 0x100000
+[    0.006123] MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+[    0.006178] x86/PAT: PAT not supported by the CPU.
+[    0.006301] x86/PAT: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+[    0.007167] initial memory mapped: [mem 0x00000000-0x01bfffff]
+[    0.010823] 255MB LOWMEM available.
+[    0.010840]   mapped low ram: 0 - 0ffdd000
+[    0.010855]   low ram: 0 - 0ffdd000
+[    0.011118] Zone ranges:
+[    0.011140]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.011207]   Normal   [mem 0x0000000001000000-0x000000000ffdcfff]
+[    0.011225] Movable zone start for each node
+[    0.011248] Early memory node ranges
+[    0.011281]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.011320]   node   0: [mem 0x0000000000100000-0x000000000ffdcfff]
+[    0.011451] Initmem setup node 0 [mem 0x0000000000001000-0x000000000ffdcfff]
+[    0.012452] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.012731] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.015139] On node 0, zone Normal: 35 pages in unavailable ranges
+[    0.015824] [mem 0x10000000-0xfffbffff] available for PCI devices
+[    0.016291] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.016966] pcpu-alloc: s0 r0 d32768 u32768 alloc=1*32768
+[    0.017032] pcpu-alloc: [0] 0 
+[    0.017498] Kernel command line: console=ttyS0,115200 root=/dev/vda rw rootwait loglevel=4
+[    0.018186] printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+[    0.018419] Dentry cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.018507] Inode-cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.019440] Built 1 zonelists, mobility grouping on.  Total pages: 65403
+[    0.019606] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.021037] Checking if this processor honours the WP bit even in supervisor mode...Ok.
+[    0.025024] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.029885] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.034177] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.039757] Console: colour VGA+ 80x25
+[    0.041572] printk: legacy console [ttyS0] enabled
+[    0.043234] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b2979e5ed5, max_idle_ns: 440795249907 ns
+[    0.043580] Calibrating delay loop (skipped), value calculated using timer frequency.. 5988.73 BogoMIPS (lpj=11977460)
+[    0.044585] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.044605] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.044830] CPU: Intel Pentium II (Deschutes) (family: 0x6, model: 0x5, stepping: 0x2)
+[    0.045006] mitigations: Enabled attack vectors: SMT mitigations: off
+[    0.045113] Speculative Store Bypass: Vulnerable
+[    0.045219] Spectre V2 : Vulnerable
+[    0.045258] ITS: Vulnerable
+[    0.045288] MDS: Vulnerable
+[    0.045342] Spectre V1 : Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+[    0.045404] L1TF: Kernel not compiled for PAE. No mitigation for L1TF
+[    0.045705] x86/fpu: x87 FPU will use FXSAVE
+[    0.052290] pid_max: default: 32768 minimum: 301
+[    0.054525] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.054553] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.073055] Performance Events: PMU not available due to virtualization, using software events only.
+[    0.073582] signal: max sigframe size: 1440
+[    0.076653] Memory: 248048K/261612K available (6651K kernel code, 727K rwdata, 1860K rodata, 424K init, 248K bss, 12964K reserved, 0K cma-reserved)
+[    0.081341] devtmpfs: initialized
+[    0.086959] posixtimers hash table entries: 512 (order: 0, 2048 bytes, linear)
+[    0.087095] futex hash table entries: 256 (3072 bytes on 1 NUMA nodes, total 3 KiB, linear).
+[    0.093950] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.097422] clocksource: pit: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1601818034827 ns
+[    0.098708] PCI: PCI BIOS revision 2.10 entry at 0xfd1d9, last bus=0
+[    0.098763] PCI: Using configuration type 1 for base access
+[    0.102790] SCSI subsystem initialized
+[    0.103672] usbcore: registered new interface driver usbfs
+[    0.103906] usbcore: registered new interface driver hub
+[    0.103991] usbcore: registered new device driver usb
+[    0.104202] pps_core: LinuxPPS API ver. 1 registered
+[    0.104214] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.104253] PTP clock support registered
+[    0.105904] Advanced Linux Sound Architecture Driver Initialized.
+[    0.115744] PCI: Probing PCI hardware
+[    0.115825] PCI: root bus 00: using default resources
+[    0.115891] PCI: Probing PCI hardware (bus 00)
+[    0.116429] PCI host bridge to bus 0000:00
+[    0.116654] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.117118] pci_bus 0000:00: root bus resource [mem 0x00000000-0xffffffff]
+[    0.117209] pci_bus 0000:00: No busn resource found for root bus, will use [bus 00-ff]
+[    0.118131] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+[    0.120478] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+[    0.120693] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+[    0.121208] pci 0000:00:01.1: BAR 4 [io  0xc0a0-0xc0af]
+[    0.121274] pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+[    0.121298] pci 0000:00:01.1: BAR 1 [io  0x03f6]: legacy IDE quirk
+[    0.121331] pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+[    0.121350] pci 0000:00:01.1: BAR 3 [io  0x0376]: legacy IDE quirk
+[    0.121561] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+[    0.121823] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    0.121852] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    0.122045] pci 0000:00:02.0: [1234:1111] type 00 class 0x030000 conventional PCI endpoint
+[    0.122503] pci 0000:00:02.0: BAR 0 [mem 0xfd000000-0xfdffffff pref]
+[    0.122560] pci 0000:00:02.0: BAR 2 [mem 0xfebd0000-0xfebd0fff]
+[    0.122589] pci 0000:00:02.0: ROM [mem 0xfebc0000-0xfebcffff pref]
+[    0.122740] pci 0000:00:02.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.122997] pci 0000:00:03.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    0.123497] pci 0000:00:03.0: BAR 0 [io  0xc080-0xc09f]
+[    0.123561] pci 0000:00:03.0: BAR 1 [mem 0xfebd1000-0xfebd1fff]
+[    0.123626] pci 0000:00:03.0: BAR 4 [mem 0xfe000000-0xfe003fff 64bit pref]
+[    0.123670] pci 0000:00:03.0: ROM [mem 0xfeb80000-0xfebbffff pref]
+[    0.123871] pci 0000:00:04.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.124498] pci 0000:00:04.0: BAR 0 [io  0xc000-0xc07f]
+[    0.124516] pci 0000:00:04.0: BAR 1 [mem 0xfebd2000-0xfebd2fff]
+[    0.124528] pci 0000:00:04.0: BAR 4 [mem 0xfe004000-0xfe007fff 64bit pref]
+[    0.124907] pci_bus 0000:00: busn_res: [bus 00-ff] end is updated to 00
+[    0.126012] pci 0000:00:01.0: PIIX/ICH IRQ router [8086:7000]
+[    0.126179] PCI: pci_cache_line_size set to 32 bytes
+[    0.126487] e820: reserve RAM buffer [mem 0x0009fc00-0x0009ffff]
+[    0.126616] e820: reserve RAM buffer [mem 0x0ffdd000-0x0fffffff]
+[    0.127883] pci 0000:00:02.0: vgaarb: setting as boot VGA device
+[    0.127942] pci 0000:00:02.0: vgaarb: bridge control possible
+[    0.127987] pci 0000:00:02.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.128025] vgaarb: loaded
+[    0.128842] clocksource: Switched to clocksource tsc-early
+[    0.141045] NET: Registered PF_INET protocol family
+[    0.141911] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.144161] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.144354] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.144420] TCP established hash table entries: 2048 (order: 1, 8192 bytes, linear)
+[    0.144482] TCP bind hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.144583] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.145527] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.145666] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.146502] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.148987] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.149013] pci_bus 0000:00: resource 5 [mem 0x00000000-0xffffffff]
+[    0.149144] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    0.149237] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    0.149288] pci 0000:00:01.0: Activating ISA DMA hang workarounds
+[    0.149336] PCI: CLS 0 bytes, default 32
+[    0.150430] platform rtc_cmos: registered platform RTC device (no PNP device found)
+[    0.152580] Initialise system trusted keyrings
+[    0.154344] workingset: timestamp_bits=30 max_order=16 bucket_order=0
+[    0.156588] NET: Registered PF_ALG protocol family
+[    0.156727] Key type asymmetric registered
+[    0.156781] Asymmetric key parser 'x509' registered
+[    0.156814] Asymmetric key parser 'pkcs8' registered
+[    0.156934] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 250)
+[    0.158232] PCI: setting IRQ 11 as level-triggered
+[    0.158281] virtio-pci 0000:00:03.0: found PCI INT A -> IRQ 11
+[    0.160242] virtio-pci 0000:00:04.0: found PCI INT A -> IRQ 11
+[    0.160937] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.162923] serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.166095] virtio_blk virtio1: 1/0/0 default/read/poll queues
+[    0.170934] virtio_blk virtio1: [vda] 3145728 512-byte logical blocks (1.61 GB/1.50 GiB)
+[    0.181222] zram: Added device: zram0
+[    0.186546] pegasus: Pegasus/Pegasus II USB Ethernet driver
+[    0.186616] usbcore: registered new interface driver pegasus
+[    0.186672] usbcore: registered new interface driver rtl8150
+[    0.186704] usbcore: registered new device driver r8152-cfgselector
+[    0.186753] usbcore: registered new interface driver r8152
+[    0.186800] usbcore: registered new interface driver asix
+[    0.186843] usbcore: registered new interface driver ax88179_178a
+[    0.186885] usbcore: registered new interface driver cdc_ether
+[    0.186928] usbcore: registered new interface driver dm9601
+[    0.186970] usbcore: registered new interface driver smsc95xx
+[    0.187011] usbcore: registered new interface driver net1080
+[    0.187055] usbcore: registered new interface driver cdc_subset
+[    0.187097] usbcore: registered new interface driver zaurus
+[    0.187142] usbcore: registered new interface driver cdc_ncm
+[    0.187187] usbcore: registered new interface driver r8153_ecm
+[    0.187557] usbcore: registered new interface driver usb-storage
+[    0.187760] usbcore: registered new interface driver ch341
+[    0.187897] usbserial: USB Serial support registered for ch341-uart
+[    0.187973] usbcore: registered new interface driver cp210x
+[    0.188005] usbserial: USB Serial support registered for cp210x
+[    0.188041] usbcore: registered new interface driver ftdi_sio
+[    0.188066] usbserial: USB Serial support registered for FTDI USB Serial Device
+[    0.188101] usbcore: registered new interface driver pl2303
+[    0.188119] usbserial: USB Serial support registered for pl2303
+[    0.189967] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.190135] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    0.193424] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+[    0.199224] rtc_cmos rtc_cmos: registered as rtc0
+[    0.199773] rtc_cmos rtc_cmos: setting system clock to 2026-12-18T09:39:17 UTC (1797586757)
+[    0.200626] rtc_cmos rtc_cmos: alarms up to one day, 114 bytes nvram
+[    0.200948] sdhci: Secure Digital Host Controller Interface driver
+[    0.200961] sdhci: Copyright(c) Pierre Ossman
+[    0.201100] cs5535-clockevt: Could not allocate MFGPT timer
+[    0.202320] usbcore: registered new interface driver usbhid
+[    0.202335] usbhid: USB HID core driver
+[    0.203822] NET: Registered PF_INET6 protocol family
+[    0.208229] Segment Routing with IPv6
+[    0.208371] In-situ OAM (IOAM) with IPv6
+[    0.208637] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.210359] NET: Registered PF_PACKET protocol family
+[    0.215076] sched_clock: Marking stable (204982571, 9488453)->(214952512, -481488)
+[    0.215292] Loading compiled-in X.509 certificates
+[    0.226366] netconsole: network logging started
+[    0.226778] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    0.242116] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    0.244347] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    0.244502] ALSA device list:
+[    0.244554]   No soundcards found.
+[    0.247028] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    0.247178] cfg80211: failed to load regulatory.db
+[    0.249877] check access for rdinit=/init failed: -2, ignoring
+[    0.400434] psmouse serio1: hgpk: ID: 10 00 64
+[    0.605810] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
+[    0.653537] EXT4-fs (vda): mounted filesystem 82e13612-b833-428f-b658-144d64573988 r/w with ordered data mode. Quota mode: disabled.
+[    0.654000] VFS: Mounted root (ext4 filesystem) on device 254:0.
+[    0.655016] devtmpfs: mounted
+[    0.694636] Freeing unused kernel image (initmem) memory: 424K
+[    0.694892] Write protecting kernel text and read-only data: 8512k
+[    0.695052] Run /sbin/init as init process
+[    0.695065]   with arguments:
+[    0.695081]     /sbin/init
+[    0.695096]   with environment:
+[    0.695110]     HOME=/
+[    0.695120]     TERM=linux
+[    0.847604] EXT4-fs (vda): re-mounted 82e13612-b833-428f-b658-144d64573988.
+[    1.083006] zram0: detected capacity change from 0 to 249072
+[    1.091819] Adding 124532k swap on /dev/zram0.  Priority:-2 extents:1 across:124532k SS
+[    1.162647] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b2979e5ed5, max_idle_ns: 440795249907 ns
+[    1.162689] clocksource: Switched to clocksource tsc
+[    1.192939] udevd[179]: starting version 3.2.14
+[    2.185751] random: crng init done
+[    2.207847] udevd[179]: starting eudev-3.2.14
+[    2.475323] olpc_dcon: version magic '6.18.66-olpcmodern mod_unload GEODE ' should be '6.18.66-olpcmodern mod_unload 586MMX '
+[    2.475921] olpc_dcon: version magic '6.18.66-olpcmodern mod_unload GEODE ' should be '6.18.66-olpcmodern mod_unload 586MMX '
+[    3.055185] clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+[    3.055454] clocksource:                       'pit' wd_nsec: 479995507 wd_now: eae080d8 wd_last: ead7c3a6 mask: ffffffff
+[    3.055538] clocksource:                       'tsc' cs_nsec: 481529976 cs_now: 233994528 cs_last: 1dda7fb8c mask: ffffffffffffffff
+[    3.055625] clocksource:                       Clocksource 'tsc' skewed 1534469 ns (1 ms) over watchdog 'pit' interval of 479995507 ns (479 ms)
+[    3.055648] clocksource:                       'tsc' is current clocksource.
+[    3.055848] tsc: Marking TSC unstable due to clocksource watchdog
+[    3.056300] TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+[    3.056318] sched_clock: Marking unstable (3046771841, 9492991)<-(3056751477, -481488)
+[    3.057164] clocksource: Not enough CPUs to check clocksource 'tsc'.

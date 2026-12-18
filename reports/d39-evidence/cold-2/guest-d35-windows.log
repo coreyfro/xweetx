@@ -1,0 +1,7 @@
+CALIB map_state_off=68 display=10.0.2.2:17
+WATCH-BEGIN 7.24 1797586764.554 display=10.0.2.2:17 pid=447
+WNEW 13.67 1797586770.982 wid=a0000a pid= cls='' name='' aid= bundle= wtype=
+WNEW 13.94 1797586771.254 wid=a0000b pid=; cls='metacityMetacity' name='metacity' aid= bundle= wtype=
+WNEW 13.95 1797586771.270 wid=a0000c pid= cls='' name='' aid= bundle= wtype=
+WNEW 14.40 1797586771.713 wid=800002 pid=� cls='main.pycMain.pyc' name='main.pyc' aid= bundle= wtype=
+WNEW 14.40 1797586771.717 wid=800004 pid= cls='' name='' aid= bundle= wtype=
