@@ -1,0 +1,8 @@
+# Locally computed (Pi, 2026-12-17): sha256 of the git4 archive the
+# buildroot git backend (support/download/git, format version -git4)
+# generates from a clone at tag v22.1 (277b237, 2020-02-17 16:09:56 +1100);
+# method proven by re-deriving sugar-activity-calculate-v47's recorded
+# hash exactly (bb6361f9..., see sugar-activity-terminal.hash).
+# The archive is staged in $(DL_DIR)/sugar-activity-clock/ on smarty so the
+# build can use it directly (smarty cannot reach GitHub).
+sha256  d02daada989cfa3282c2e732d114761e94e4149a8c4beed85a0e085d76b4e310  sugar-activity-clock-v22.1-git4.tar.gz

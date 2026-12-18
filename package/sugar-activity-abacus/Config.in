@@ -1,0 +1,8 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_ABACUS
+	bool "abacus activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+
+	help
+	  Abacus: simple arithmetic drills (addition to division).
+
+	  https://github.com/sugarlabs/activity-abacus

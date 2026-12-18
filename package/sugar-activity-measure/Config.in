@@ -1,0 +1,8 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_MEASURE
+	bool "measure activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+
+	help
+	  Measure: oscilloscope-style visualisation of microphone input.
+
+	  https://github.com/sugarlabs/Measure

@@ -1,0 +1,8 @@
+# Locally computed (Pi, 2026-12-17): sha256 of the git4 archive the
+# buildroot git backend (support/download/git, format version -git4)
+# generates from a clone at tag v59 (d804dcb, 2020-02-21 17:39:21 +1100);
+# method proven by re-deriving sugar-activity-calculate-v47's recorded
+# hash exactly (bb6361f9..., see sugar-activity-terminal.hash).
+# The archive is staged in $(DL_DIR)/sugar-activity-speak/ on smarty so the
+# build can use it directly (smarty cannot reach GitHub).
+sha256  5c55654327bd9e48fdfb20e831b7513005e1efae8769a36dc31a3dac2d06621c  sugar-activity-speak-v59-git4.tar.gz

@@ -1,0 +1,9 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_SPEAK
+	bool "speak activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+
+	help
+	  Speak: an animated face that speaks whatever you type
+		(text-to-speech; the image's espeak-ng voice, B2).
+
+	  https://github.com/sugarlabs/speak

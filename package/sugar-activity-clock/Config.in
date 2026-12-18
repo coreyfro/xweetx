@@ -1,0 +1,8 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_CLOCK
+	bool "clock activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+
+	help
+	  Clock: analogue and digital clocks with customisable faces.
+
+	  https://github.com/sugarlabs/clock-activity

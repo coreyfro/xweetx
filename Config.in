@@ -60,6 +60,21 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-terminal/Config.in
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-read/Config.in"
 # Instruction 43 B5: the Write activity (AbiWord-based word processor); its fragment companion is board/common/sugar-v02write.fragment.
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-write/Config.in"
+# D23 (TASKS row D23; D11 report §4 Tier 1; architect A-85 Q1/Q2 + A-87): the v0.3
+# Tier-1 activity wave -- ten recipe-only packages, zero new heavy deps; their
+# fragment companion is board/common/sugar-v03a.fragment (v02chat verbatim + this
+# delta). Physics is deliberately absent: Q-D23-1 (hard pygame+Box2D imports,
+# reports/d23-v03a-tier1-recipes-2026-12-17.md §5). Speak is CORE-ONLY per A-85 Q2.
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-speak/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-record/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-log/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-measure/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-imageviewer/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-portfolio/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-abacus/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-pippy/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-chart/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-clock/Config.in"
 endmenu
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libwnck3/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/metacity-gtk3/Config.in"

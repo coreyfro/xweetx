@@ -1,0 +1,8 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_CHART
+	bool "chart activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+
+	help
+	  Chart: create and organise charts (bar, line, pie).
+
+	  https://github.com/sugarlabs/chart
