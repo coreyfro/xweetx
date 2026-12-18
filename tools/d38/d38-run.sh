@@ -43,8 +43,11 @@ case "$MODE" in bridge|localx) ;; *) echo "FAIL: mode must be bridge|localx"; ex
 [ -f "$VXO_SRC" ]    || { echo "FAIL: no rootfs source $VXO_SRC"; exit 1; }
 [ -f "$VXO_KERNEL" ] || { echo "FAIL: no test kernel $VXO_KERNEL"; exit 1; }
 [ -f "$PUBKEY" ]     || { echo "FAIL: no $PUBKEY"; exit 1; }
-for f in d35-mark d35-watch.py d35-rcS; do
+for f in d35-mark d35-rcS; do
     [ -f "$INJ/$f" ] || { echo "FAIL: missing $INJ/$f"; exit 1; }
+done
+for f in d38-watch.py d38-vxo-session d38-dispprobe.py; do
+    [ -f "$D38/$f" ] || { echo "FAIL: missing $D38/$f"; exit 1; }
 done
 if [ "$MODE" = bridge ]; then
     [ -f "$INJ/d35-vxo-session" ] || { echo "FAIL: missing $INJ/d35-vxo-session"; exit 1; }
@@ -80,8 +83,11 @@ dw() { # dw <hostfile> <target> [mode] -- dwrite pattern: rm+write+stat-verify
 # --- 2. injections ---------------------------------------------------------------
 cp "$PUBKEY" "$TMP/sshkeys.pub"
 dw "$TMP/sshkeys.pub" /boot/sshkeys.pub
-dw "$INJ/d35-mark"     /usr/bin/d35-mark     0100755
-dw "$INJ/d35-watch.py" /usr/bin/d35-watch.py 0100644
+dw "$INJ/d35-mark"  /usr/bin/d35-mark     0100755
+# D38 uses the retry watcher (d35-watch.py exits on the FIRST XOpenDisplay
+# failure; with sleep-3 gone the watcher starts before eth0 has an address --
+# bridge-1 lost that race and logged no windows). Shared D35 files untouched.
+dw "$D38/d38-watch.py" /usr/bin/d35-watch.py 0100644
 dw "$INJ/d35-rcS"      /etc/init.d/rcS       0100755
 
 "$DBFS" -R "cat /etc/default/xweetx-session" "$IMG" > "$TMP/defaults" 2>/dev/null
@@ -90,7 +96,11 @@ if [ "$MODE" = bridge ]; then
       echo 'XWEETX_DISPLAY=10.0.2.2:17'
       echo 'SESSION_xweetx="/usr/bin/vxo-session"'; } > "$TMP/defaults.new"
     dw "$TMP/defaults.new" /etc/default/xweetx-session 0100644
-    dw "$INJ/d35-vxo-session" /usr/bin/vxo-session 0100755
+    # D38 session shim: D35's route wait PLUS a display-reachability probe
+    # (bridge-1: Sugar started on the LINK route before slirp DHCP finished
+    # and died silently; the probe makes the handover deterministic).
+    dw "$D38/d38-vxo-session" /usr/bin/vxo-session 0100755
+    dw "$D38/d38-dispprobe.py" /usr/bin/d38-dispprobe.py 0100644
 else
     { cat "$TMP/defaults"; echo; echo "# --- D38 localx shim (appended) ---"
       echo 'SESSION_xweetx="/usr/bin/d38-stub-session"'; } > "$TMP/defaults.new"
