@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Sun, 13 Dec 2026 03:53:22 +0000
+Subject: [PATCH] network.py: flush the resolver cache with res_init, not
+ __res_init (musl)
+
+set_connected() flushes the resolver cache (SL#1940) through
+ctypes' CDLL('libc.so.6') + getattr(libc, '__res_init'). __res_init is
+a glibc-internal name; musl exports res_init (and
+res_query/res_mkquery/res_search) but not __res_init -- verified on an
+XO-1 card running musl (binary scan plus a live CDLL test; musl's
+loader resolves the 'libc.so.6' soname to /lib/libc.so, so only the
+symbol name is wrong). The AttributeError is swallowed by the bare
+except, so every join silently skips the cache flush. Use the POSIX
+name res_init, which exists in both libc families.
+
+Upstream-Status: Pending
+---
+diff --git a/src/jarabe/model/network.py b/src/jarabe/model/network.py
+--- a/src/jarabe/model/network.py
++++ b/src/jarabe/model/network.py
+@@ -584,12 +584,14 @@
+         # try to flush resolver cache - SL#1940
+         # ctypes' syntactic sugar does not work
+         # so we must get the func ptr explicitly
++        # musl exports res_init; __res_init is a glibc-internal name and
++        # musl does not have it.
+         libc = ctypes.CDLL('libc.so.6')
+-        res_init = getattr(libc, '__res_init')
++        res_init = getattr(libc, 'res_init')
+         res_init(None)
+     except:
+         # pylint: disable=W0702
+-        logging.exception('Error calling libc.__res_init')
++        logging.exception('Error calling libc.res_init')
+ 
+     check_urgent_update()
+ 
