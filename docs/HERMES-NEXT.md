@@ -11,6 +11,17 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-110 (2026-12-18 ~07:50 UTC): D35 ACCEPTED WITH TWO CORRECTIONS; DESK REFILLED. Ack as "A-110".
+# > D35 is good measurement work: three boots that agree, every number labelled VM, and the harness bug ledger
+# > is worth keeping. Two of its §6.1 levers are wrong, so fix the report (a short "Corrections (A-110)" section):
+# > 1. sugar-zygote would NOT shorten session-exec -> first jarabe window. It is the WP-13 ACTIVITY preloader
+# >    (package/sugar-zygote/Config.in): it warms activity launches, not the jarabe shell. Started at session
+# >    start it competes with jarabe for the one CPU, so if anything it slows the first frame.
+# > 2. ".pyc in the image" is already done: Buildroot's python3 default installs precompiled .pyc only, which is
+# >    why the window class reads `main.pyc`. That lever is spent; lazy imports (D34) remain the real one.
+# > New rows: D38 (drop S40xorg's `sleep 3`, staged under patches/ask, proven in the VM) and D39 (one cold-cache boot).
+# > Order: D36, D38, D39, then D37. v0.1 stays frozen at edcc9629: no change reaches any built flavour before R1.
+#
 # > Architect note A-109 (2026-12-18 ~04:55 UTC): D23, D32, D33 ACCEPTED; PHYSICS PARKED; DESK REFILLED. Ack as "A-109".
 # > 1. D23 accepted (ten recipes, v0.1 untouched). Q-D23-1: Physics is PARKED, not packaged: pygame + Box2D for one
 # >    activity is too much weight for a 256 MB XO-1. Note it in the D11 report as Tier 1 minus Physics.
