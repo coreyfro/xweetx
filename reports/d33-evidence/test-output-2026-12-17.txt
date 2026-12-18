@@ -1,0 +1,26 @@
+# D33 headless test output — 2026-12-17 ~20:45 PST (agent, Xvfb + python3-gi, GTK3)
+# harness: reports/d33-evidence/test-d33-mono.py
+
+## Run 1: PATCHED extensions/deviceicon/display.py (patches/ask/sugar3-0011)
+PASS - T1 no node + no backlight: builds, no mono switch 
+PASS - T8 no node + backlight: brightness only, no mono 
+PASS - T2 node present: switch added, starts off, node untouched 
+PASS - T3 toggle on writes 1 
+PASS - T4 toggle off writes 0 
+PASS - T5 node 1: switch starts on, construction writes nothing 
+PASS - T6 popup re-syncs external change, no write-back 
+PASS - T7 unwritable node: warn + revert, no raise 
+PASS - T9 default /sys root, no dcon here: builds, no switch 
+
+9/9 passed
+rc=0
+
+## Run 2: PRISTINE sugar v0.122 extensions/deviceicon/display.py (rig sanity)
+PASS - T0 tree without the patch has no MonoSwitchWidget 
+
+1/1 passed
+rc=0
+
+## Run 3: fresh v0.122 tarball extraction + patch -p1 == tested file
+tarball sha256 f3128a5b55ce047a908eb538064d4076b5f668be094b7a3128f4b44b83e0fc24 (matches package/sugar3/sugar3.hash pin)
+patch applied with patch -p1; cmp vs tested file: byte-identical

@@ -1,0 +1,178 @@
+From d9f5f8f27fb2d56c7c869e932ffce46e1d582fa4 Mon Sep 17 00:00:00 2001
+From: XWEETX project <xweetx@local>
+Date: Thu, 17 Dec 2026 20:38:10 -0800
+Subject: [PATCH] Add a mono-mode switch to the display palette
+
+Sunlight mono mode is a first-release requirement (SPEC section 5),
+but only the driver half ships today: olpc_dcon exposes
+/sys/devices/platform/dcon/monochrome (kstrtobool store, %d show) and
+S12dcon-access makes it group-writable for the session user, yet
+nothing in Sugar exposes it (D27 F4) -- the owner can only exercise it
+over serial/SSH.
+
+Add a "Mono mode" switch to the Frame's display palette (the same
+"My Display" palette that carries the brightness slider), following
+the touchpad device-icon pattern:
+
+- The switch is added only when the node exists, so XO-4 and any
+  board without the DCON mono node never see it.
+- Toggling writes 1/0 to the node; a failed write logs a warning and
+  re-syncs the switch from the node instead of raising (same spirit
+  as the no-pkexec brightness patch 0002).
+- The palette re-syncs the switch every time it opens, so a change
+  made over serial/SSH is reflected the next time the owner looks.
+- XO_SYSFS overrides the sysfs root (the convention S12dcon-access
+  already uses) so headless tests can run against a fake tree.
+
+No persistence across reboots (the driver preserves firmware state at
+probe); that is a v0.2 design call for the architect.
+
+Draft status: under ask (A-108 D33); not into any image before v0.1.
+Upstream-Status: Pending
+---
+ extensions/deviceicon/display.py | 97 ++++++++++++++++++++++++++++++++
+ 1 file changed, 97 insertions(+)
+
+diff --git a/extensions/deviceicon/display.py b/extensions/deviceicon/display.py
+index 6b9f3e7..0719967 100644
+--- a/extensions/deviceicon/display.py
++++ b/extensions/deviceicon/display.py
+@@ -15,7 +15,9 @@
+ # along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ 
+ from gettext import gettext as _
++import logging
+ import math
++import os
+ 
+ from gi.repository import GLib
+ from gi.repository import Gtk
+@@ -36,6 +38,43 @@ from jarabe.model.screenshot import take_screenshot
+ from jarabe import frame
+ 
+ 
++# Sunlight mono mode (D27 F4; SPEC section 5): the olpc_dcon driver exposes
++# /sys/devices/platform/dcon/monochrome (0/1 via kstrtobool); S12dcon-access
++# makes it group-writable for the session user. XO_SYSFS overrides the sysfs
++# root -- the same convention S12dcon-access uses -- so headless tests can run
++# against a fake tree.
++def _mono_node_path():
++    return os.path.join(os.environ.get('XO_SYSFS', '/sys'),
++                        'devices', 'platform', 'dcon', 'monochrome')
++
++
++def _mono_available():
++    return os.path.exists(_mono_node_path())
++
++
++def _read_mono():
++    """True when the DCON is in luminance-mono mode."""
++    path = _mono_node_path()
++    try:
++        with open(path) as f:
++            return f.read().strip() == '1'
++    except OSError as e:
++        logging.warning('Mono mode: cannot read %s: %s', path, e)
++        return False
++
++
++def _write_mono(on):
++    """Write 1/0 to the monochrome node; log instead of raising."""
++    path = _mono_node_path()
++    try:
++        with open(path, 'w') as f:
++            f.write('1' if on else '0')
++        return True
++    except OSError as e:
++        logging.warning('Mono mode: cannot write %s: %s', path, e)
++        return False
++
++
+ class DeviceView(TrayIcon):
+ 
+     FRAME_POSITION_RELATIVE = 160
+@@ -179,6 +218,48 @@ class BrightnessManagerWidget(Gtk.VBox):
+         return False
+ 
+ 
++class MonoSwitchWidget(Gtk.HBox):
++    """Sunlight mono mode switch for the display palette (D33)."""
++
++    def __init__(self):
++        Gtk.HBox.__init__(self)
++        icon = Icon(pixel_size=style.SMALL_ICON_SIZE)
++        icon.props.icon_name = 'brightness-100'
++        icon.props.xo_color = XoColor('%s,%s' % (style.COLOR_WHITE.get_svg(),
++                                       style.COLOR_BUTTON_GREY.get_svg()))
++        icon.show()
++
++        label = Gtk.Label(_('Mono mode'))
++        label.show()
++
++        self._switch = Gtk.Switch()
++        self._switch.set_valign(Gtk.Align.CENTER)
++        self._active_hid = \
++            self._switch.connect('notify::active', self.__active_cb)
++        self._switch.show()
++
++        self.pack_start(icon, False, False, 0)
++        self.pack_start(label, False, False, style.DEFAULT_SPACING)
++        self.pack_end(self._switch, False, False, 0)
++
++        self.update()
++        self.show()
++
++    def update(self):
++        """Re-sync the switch from the node, so an external change (serial
++        or SSH per D27 F4) shows up the next time the palette opens."""
++        on = _read_mono()
++        self._switch.handler_block(self._active_hid)
++        self._switch.set_active(on)
++        self._switch.handler_unblock(self._active_hid)
++
++    def __active_cb(self, switch, param):
++        if not _write_mono(switch.get_active()):
++            # The write failed (e.g. node not group-writable): fall back to
++            # the real hardware state instead of lying about it.
++            self.update()
++
++
+ class DisplayPalette(Palette):
+ 
+     def __init__(self):
+@@ -199,6 +280,11 @@ class DisplayPalette(Palette):
+         if brightness.get_instance().get_path():
+             self._add_brightness_manager()
+ 
++        # D33: the mono switch appears only when the DCON exposes the node
++        self._mono_switch = None
++        if _mono_available():
++            self._add_mono_switch()
++
+         self._box.append_item(self._screenshot, 0, 0)
+         self._box.show()
+ 
+@@ -216,9 +302,20 @@ class DisplayPalette(Palette):
+         self._box.append_item(self._brightness_manager, 0, 0)
+         self._box.append_item(separator, 0, 0)
+ 
++    def _add_mono_switch(self):
++        self._mono_switch = MonoSwitchWidget()
++
++        separator = PaletteMenuItemSeparator()
++        separator.show()
++
++        self._box.append_item(self._mono_switch, 0, 0)
++        self._box.append_item(separator, 0, 0)
++
+     def __popup_cb(self, palette):
+         if self._brightness_manager is not None:
+             self._brightness_manager.update()
++        if self._mono_switch is not None:
++            self._mono_switch.update()
+ 
+     def __screenshot_cb(self, palette):
+         frame_ = frame.get_view()
+-- 
+2.47.3
+
