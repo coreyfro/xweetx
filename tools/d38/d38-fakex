@@ -1,0 +1,40 @@
+#!/bin/sh
+# D38 proof helper -- runs IN THE GUEST (localx mode only; throwaway copy).
+#
+# Why this exists: the VM test kernel ships geode-only framebuffer support
+# (no VESA/simplefb), so the guest's own Xorg cannot come up on QEMU's
+# emulated VGA -- /tmp/.X11-unix/X0 never appears from a real server in the
+# VM. On the card the real Xorg's socket plays this role. This helper stages
+# a REAL UNIX socket at that path, timed to appear ~1 s AFTER rcS starts
+# S90xweetx-session, so xweetx-session's genuine X-socket wait loop
+# (X_WAIT=90) is seen doing the waiting. Everything downstream of the socket
+# (the wait loop itself, the session script, the timeline) is the image's
+# real code. Label all of it "VM / staged X0" in reports.
+#
+# Started backgrounded from an extra inittab sysinit line (returns at once).
+M() { /usr/bin/d35-mark "$@"; }
+M "FAKEX-BEGIN"
+# Wait for rcS to reach S90xweetx-session (markers land in /run or /tmp).
+i=0
+while [ "$i" -lt 300 ]; do
+    grep -q "RC-START S90xweetx-session" /run/d35-times.log /tmp/d35-times.log 2>/dev/null && break
+    sleep 1
+    i=$((i + 1))
+done
+M "FAKEX-S90-SEEN-after-${i}s"
+sleep 1
+mkdir -p /tmp/.X11-unix
+python3 - <<'PY'
+import os, socket, time
+p = "/tmp/.X11-unix/X0"
+try:
+    os.unlink(p)
+except FileNotFoundError:
+    pass
+s = socket.socket(socket.AF_UNIX)
+s.bind(p)
+s.listen(1)
+os.system("/usr/bin/d35-mark SOCKET-APPEARED")
+time.sleep(60)   # keep the listener alive through the collection window
+PY
+M "FAKEX-DONE"
