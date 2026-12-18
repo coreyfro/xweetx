@@ -1,0 +1,69 @@
+From: XWEETX project
+Subject: [PATCH][ASK -- staged, do NOT enable before R1] post-build: drop S40xorg's hard-coded sleep 3 (D38 / A-110)
+
+STATUS: STAGED UNDER ASK -- this patch is applied to NOTHING today. It sits in
+patches/ask/, which no build references. One-line enable (A-110: "v0.1 stays
+frozen at edcc9629: no change reaches any built flavour before R1"):
+
+    git apply patches/ask/post-build-d38-drop-s40xorg-sleep-3.patch
+
+Run that only AFTER R1; every build from then on carries the change.
+
+Why a patch to board/common/post-build.sh and not a BR2_GLOBAL_PATCH_DIR
+patch: the Buildroot global-patch mechanism applies patches to extracted
+PACKAGE SOURCES, but S40xorg is a Buildroot recipe file (mainline
+package/x11r7/xserver_xorg-server/S40xorg) installed verbatim into the image
+by xserver_xorg-server.mk -- there is no source tree to patch. The repo's idiom
+for target-file edits IS the post-build hook ("post-build edit", per the D38
+row); it already does exactly this kind of thing (disables S40iwd/S50crond,
+writes the fbdev conf). Not patches/buildroot/ because that set is mandatory
+for EVERY build (apply-buildroot-patches.sh, A-53) and this must not ride a
+build before R1.
+
+What the block does: removes "sleep 3" from S40xorg's start(). D35 section
+6.3: Xorg is up in ~0.03 s and xweetx-session already waits for the X socket
+(X_WAIT=90), so the sleep buys nothing and costs ~3 s of wall-clock per boot
+(VM measurement). The edit fails the build loudly if mainline drifted (the
+line no longer matches). VM proof in the D38 report (D35 harness, two
+bridge-config boots + one :0-config wait-loop boot). On the card the gain
+will be UNDER 3 s (single core: Xorg init overlaps S45-S50) -- report that,
+not 3 s.
+
+Staging-time verification: git apply --check clean against the tree; the
+edited post-build.sh passes sh -n; the sed/grep pair functionally tested
+against the real S40xorg extracted from
+output/xo1-v02chat/images/rootfs.ext4 (smarty) in four cases: edit applies +
+idempotent; a drifted variant still carrying sleep 3 fires the guard (build
+fails loudly); a sleep-already-gone file passes silently; the edited line
+reads `[ $? = 0 ] && echo "OK" || echo "FAIL"`. An earlier draft used
+`s/&& sleep 3 && echo/&& echo/` -- WRONG (& in the replacement means the
+whole match; it duplicated text). The shipped pattern has an empty
+replacement and cannot hit that trap.
+---
+diff --git a/board/common/post-build.sh b/board/common/post-build.sh
+index 9a41163..256786b 100755
+--- a/board/common/post-build.sh
++++ b/board/common/post-build.sh
+@@ -14,6 +14,22 @@ add_fstab "LABEL=xo-home	/home	ext4	defaults,noatime	0	2"
+ if [ -f "$T/etc/init.d/S40iwd" ]; then
+     mv "$T/etc/init.d/S40iwd" "$T/etc/init.d/disabled.S40iwd"
+ fi
++# D38 (A-110, 2026-12-18): drop the hard-coded `sleep 3` from mainline
++# Buildroot's S40xorg (package/x11r7/xserver_xorg-server/S40xorg, installed
++# verbatim into /etc/init.d/). D35 §6.3 measured it: Xorg is up in ~0.03 s and
++# xweetx-session already waits for the X socket (X_WAIT=90), so the sleep buys
++# nothing and costs ~3 s of wall-clock per boot (VM number; on the card the
++# gain will be under 3 s -- single core: Xorg init overlaps S45-S50 -- say
++# that, not 3 s). Downstream already synchronises on the socket, so removal is
++# zero-risk. v0.1 (edcc9629) stays frozen: this block rides builds only after
++# R1. Fail loudly if mainline drifted (sleep 3 still present after the edit).
++if [ -f "$T/etc/init.d/S40xorg" ]; then
++    sed -i 's/sleep 3 && //' "$T/etc/init.d/S40xorg"
++    if grep -q 'sleep 3' "$T/etc/init.d/S40xorg"; then
++        echo "post-build: D38 edit failed: S40xorg still carries 'sleep 3' (mainline drift?)" >&2
++        exit 1
++    fi
++fi
+ # DNS: Buildroot links /etc/resolv.conf to ../run/resolv.conf, which nothing creates.  NetworkManager
+ # leaves symlinks it doesn't own alone and writes /run/NetworkManager/resolv.conf instead, so the
+ # system had no DNS (chrony never resolved pool.ntp.org; found on the XO-1, 2026-11-11).  Point the

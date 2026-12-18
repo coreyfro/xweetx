@@ -1,0 +1,10 @@
+#!/bin/sh
+# D38 proof stand-in for SESSION_xweetx -- runs IN THE GUEST (localx mode).
+# Records the moment the X-socket wait loop releases the session (and the
+# DISPLAY it was handed), then holds. Not sugar: the two bridge-config boots
+# prove the real sugar paints; this stub exists so the localx boot's session
+# log shows ONE clean wait-then-start event instead of sugar failing against
+# the staged (non-X-speaking) socket.
+/usr/bin/d35-mark "STUB-SESSION-START-display-${DISPLAY:-unset}"
+echo "d38-stub: session started at uptime $(cut -d' ' -f1 /proc/uptime) display=${DISPLAY:-unset}"
+sleep 300
