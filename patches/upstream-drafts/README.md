@@ -166,6 +166,41 @@ byte-identical on read). Issue text: `python-gobject-issue-note-docstring-class-
 (D25); rides **N25** (v02zy), not v0.1, per A-99. Report:
 `reports/d25-docstring-callers-2026-12-16.md` (A-94/A-99). No Signed-off-by.
 
+## Upstream drafts for sugar 0009 + 0010 (2026-12-17, D31, A-106 §5) — owner sends
+
+### sugar-0009-xo1-brightness-keys-F9-F10.patch
+
+**Recipient:** sugarlabs/sugar (`extensions/globalkey/brightness.py`; the monorepo our
+`sugar3` package builds from tag v0.122).
+**Why:** the XO-1's sun keys send plain F9/F10 (its volume keys send F11/F12, which the
+shell already binds); the brightness extension binds only the XF86MonBrightness keys.
+OLPC OS mapped the sun keys with a DMI-matched hwdb entry, and the XO-1's firmware
+provides no DMI — so on stock Sugar 0.122 the brightness keys do nothing. Bind F9/F10
+alongside the XF86 keys. Proven on real hardware (K17: F9 walks the backlight 15→0, one
+F10 restores).
+**Provenance:** byte copy of `patches/global/sugar3/0009-Bind-the-XO-1-brightness-keys-
+F9-and-F10.patch` (architect-authored per A-105/D29; sha256 `af37623f…65398`, identical
+both ends). Its commit message carries no internal references — sendable as-is once the
+`From:` identity is replaced.
+**Status:** ships in the v0.1 candidate line (rides every build since N26 `edcc9629`;
+card-proven via K17). Issue text: `sugar-issue-note-xo1-brightness-keys.md`.
+
+### sugar-0010-bundlelauncher-log-bundle-id-not-mime_type.patch
+
+**Recipient:** sugarlabs/sugar (`src/jarabe/journal/bundlelauncher.py`).
+**Why:** `get_bundle()`'s bundle_id error path references `mime_type`, a local bound only
+on the object_id branch — it raises NameError instead of logging a warning naming the
+bundle_id and returning None, reachable whenever something asks to launch a bundle id the
+registry does not carry (e.g. a Journal object whose activity bundle is gone). One-line
+fix: pass `bundle_id`. Also a hard Cython transpile blocker in our compiled-Sugar track
+(with it: 122/122 modules transpile, 110/110 leaf builds — D19 census).
+**Provenance:** byte copy of `patches/global/sugar3/0010-Log-the-bundle-id-not-an-unbound-
+mime_type.patch` (accepted for our builds by A-106 §2; sha256 `a3bcd5b0…9ff9`, identical
+both ends). The patch header keeps its internal acceptance notes — the issue note says
+what to strip when sending.
+**Status:** rides the next build via BR2_GLOBAL_PATCH_DIR (never a respin by itself); no
+image carries it yet. Issue text: `sugar-issue-note-bundlelauncher-nameerror.md`.
+
 ## Rejected / dropped
 
 See `rejected/REJECTED.md`: 0001 adhoc-autoconnect (rejected by A-30 — classroom mesh
