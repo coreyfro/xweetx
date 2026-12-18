@@ -1,0 +1,11 @@
+[09:36:46] copy done (1.5G apparent, 378M allocated)
+evict: DONTNEED issued for /home/redacted/vxo-d39/rootfs.img (1610612736 bytes)
+evict: DONTNEED issued for /home/redacted/Build/Apps/buildroot/output/qemu-d35-src/arch/x86/boot/bzImage (5644800 bytes)
+[09:36:46] host page cache evicted for the boot image + test kernel (best-effort POSIX)
+[09:36:46] stock S40xorg confirmed (sleep 3 present; no edit applied)
+[09:36:46] injections done
+[09:36:48] Xvfb :17 started fresh
+[09:36:50] socat relay started fresh (fork-direct form)
+[09:36:50] qemu up (pid 3750516)
+[09:37:03] ssh up after 2s (guest uptime 12.45s)
+[09:37:05] first window seen after +2s polling

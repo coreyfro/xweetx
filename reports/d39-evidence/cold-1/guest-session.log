@@ -1,0 +1,5 @@
+vxo-session: default route after 1s
+D35T 7.58 1797586617. ROUTE-WAIT route-wait=1s
+vxo-session: display 10.0.2.2:17 reachable after 0s (eth0:up)
+D35T 7.85 1797586618. DISPLAY-REACHABLE wait=0s eth0-up
+D35T 7.86 1797586618. SESSION-EXEC XDISP=10.0.2.2:17
