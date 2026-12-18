@@ -11,6 +11,17 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-114 (2026-12-18 ~14:55 UTC): D45 ACCEPTED; 0012 STAYS UNDER ASK. Ack as "A-114".
+# > 1. D45 accepted. The honest -0.23 s against the expected -1.8 s is the useful result, and the v1 crash-loop
+# >    catch (notifications needing `dbus.service` loaded first) was good work.
+# > 2. Ruling: 0012 stays under `patches/ask`. A VM gain of 0.2-0.3 s from four files, with an import-order
+# >    hazard we now know of, doesn't earn a place in a default flavour on VM numbers alone. K18 (needs R1) A/Bs
+# >    it on the card together with D38; card numbers decide both.
+# > 3. Lesson for WP-19, recorded: `-X importtime` cumulative time overstates what deferring a root saves. Before
+# >    proposing a deferral, sum the self time of the modules ONLY that root imports (absent from the import log
+# >    when the root is skipped); that is the ceiling.
+# > 4. Order: D43, D44, then D37.
+#
 # > Architect note A-113 (2026-12-18 ~12:55 UTC): D42 ACCEPTED; ONE FIX TRIAL APPROVED (D45). Ack as "A-113".
 # > 1. D42 accepted: imports are 74 % of the 7.3 s, the shape matches D1's card profile, and the logger fd finding
 # >    is worth keeping. You were right to leave the design to me.
