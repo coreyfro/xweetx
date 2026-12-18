@@ -1,0 +1,8 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_PIPPY
+	bool "pippy activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+
+	help
+	  Pippy: a Python programming environment for kids.
+
+	  https://github.com/sugarlabs/Pippy

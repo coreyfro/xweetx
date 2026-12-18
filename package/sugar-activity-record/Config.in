@@ -1,0 +1,8 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_RECORD
+	bool "record activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+
+	help
+	  Record: audio, video and photo capture for Sugar.
+
+	  https://github.com/sugarlabs/record-activity

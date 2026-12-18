@@ -1,0 +1,8 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_LOG
+	bool "log activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+
+	help
+	  Log: science journaling with drawings and measurements.
+
+	  https://github.com/sugarlabs/log-activity

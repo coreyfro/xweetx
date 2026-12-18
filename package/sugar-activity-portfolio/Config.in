@@ -1,0 +1,8 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_PORTFOLIO
+	bool "portfolio activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+
+	help
+	  Portfolio: slide shows from starred Journal entries.
+
+	  https://github.com/sugarlabs/portfolio-activity
