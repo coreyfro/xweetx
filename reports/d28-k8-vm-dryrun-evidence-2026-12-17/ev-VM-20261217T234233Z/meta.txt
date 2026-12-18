@@ -1,0 +1,13 @@
+label: VM
+date_utc: 2026-12-17T23:42:33Z
+hostname: xo
+uname: Linux xo 6.18.0-olpcmodern #8 Sat Dec  5 12:17:56 PST 2026 i686 GNU/Linux
+boot_id: 45b46022-1460-4905-bc03-484c9c7d7025
+acts: Calculate Maze
+session_user: olpc
+tool_sha256 session_env.py: c776d9d2bf1d7687014f04b272aa6f4960d9244dc665ed5d4de5460aa0bddc6f
+tool_sha256 win_count.py: 03e7ea944e6137863535542753a4dc30a1370aedf9a69dc25b7c2a368838e289
+tool_sha256 k16_launch_one.py: 4bd85546903375111a0f2e517d6796649c1021d42f558b37e74cc980f1e09020
+tool_sha256 ensure_list_view.py: 9a0fbe2a7cfbbf14a674290e742af16c93e4144cd5dc645a01ef7901e5eb403b
+tool_sha256 xshow.py: 4876eec2f69737a053b21b471926c79ecce272e9e9580ab5744267fd57643672
+script_sha256: 2afd4df2f3e2fbdb7b813af71f92becd3ffe19e371241c2f22d46852b4a96c5d
