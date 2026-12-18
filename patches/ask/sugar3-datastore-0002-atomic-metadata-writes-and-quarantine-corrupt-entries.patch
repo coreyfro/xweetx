@@ -1,0 +1,193 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project <xweetx@local>
+Date: Fri, 18 Dec 2026 13:30:00 -0800
+Subject: [PATCH] Make metadata writes atomic and durable; quarantine corrupt
+ entries instead of deleting them
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+D49 (architect note A-117), the data-loss fix from D47 §4.3: an unclean
+stop during the index rebuild left metadata records with empty fields,
+and the next rebuild's corrupt-entry handler rmtree'd the whole entry —
+122 of 2000 entries lost in the VM kill test.
+
+THE TRACE (v0.122 sources + the D47 post-kill dump):
+
+- The rebuild is not read-only: for each entry missing props it writes
+  metadata back (datastore.py retrieve -> fill -> metadata_store.store).
+  That is the one code path creating/updating timestamp/creation_time/
+  filesize for many entries in a burst — at boot, exactly when an XO
+  loses power.
+- MetadataStore._set_property wrote .key temp -> close -> rename with NO
+  fsync on the file and none on the directory. Durability was left to
+  ext4's background commit. On an unclean stop (the D47 harness proved
+  the hard-stop case: killing datastore-service + disabling its dbus
+  activation hung the guest's shutdown, so qemu got TERM after the 20 s
+  powerdown timeout — a power-cut equivalent), delayed allocation can
+  lose the data blocks while the directory entry survives: a ZERO-LENGTH
+  file with the right name. Direct evidence: the post-kill offline dump
+  carries 79 empty uid + 78 empty creation_time value files (the empty
+  index_updated/ds_clean/flintlock flags are intentional existence
+  markers, not corruption).
+- Read path: metadatareader.c add_property returns b'' for a 0-byte file
+  (lines 49-59); MetadataStore.retrieve converts filesize/creation_time/
+  timestamp with dbus.Int32(value) (metadatastore.py:83-84) ->
+  "ValueError: invalid literal for int() with base 10: b''" — the exact
+  D47 signature.
+- Fatal handler: the broad except in __update_index_cb logged "corrupt
+  entry" and shutil.rmtree'd the entry directory: recoverable metadata
+  damage became total entry loss.
+
+THE PATCH (two parts):
+
+(a) metadatastore.py _set_property: flush + fsync the temp file BEFORE
+    the rename, then fsync the directory so the rename itself is
+    durable. After this, an unclean stop can at worst leave the OLD
+    value or the .key leftover (store()'s listdir loop removes dotfiles)
+    — never an empty final file.
+
+(b) datastore.py: the corrupt-entry handler now calls the new
+    _quarantine_entry(uid): the whole entry directory moves (same
+    filesystem = rename) to <store root>/quarantine/<uid>, logged with a
+    running count; an existing destination gets an .<epoch> suffix.
+    Nothing is ever deleted. Quarantined entries stay out of the index
+    (the Journal lists every entry that is not quarantined); find_all()
+    only scans two-character shard dirs, so the quarantine dir does not
+    disturb indexing or lookups. _quarantined_count initialised in
+    __init__.
+
+SERIES ORDER: apply AFTER 0001 (the D47 batching patch). This patch's
+handler hunk shares context with 0001's second hunk (the "if not uids:"
+region); applying 0001 first lets both apply clean. Standalone on
+pristine v0.122 it also applies clean (verified both ways).
+
+RELATED FINDINGS, LEFT OUT OF THIS PATCH (architect's call — the row
+scopes (a)+(b) only):
+
+- migration.py:79 (_migrate_metadata) writes properties directly to the
+  final path with open(final, 'w') — truncate-then-write, the same
+  disease without the rename; only reachable during a 0.96 -> modern
+  layout migration, not on the rebuild path traced here.
+- filestore.py _AsyncCopy writes the entry's data file with no fsync
+  either (a crash can leave a truncated activity file — different
+  blast radius, same family).
+- Reader-side tolerance: an empty Int32 field could be treated as
+  "missing" (re-fill) instead of raising, which would make pre-patch
+  corruption self-healing rather than quarantining the entry.
+
+VERIFIED: patch -p1 clean on the pristine v0.122 tarball (sha256
+2c91b8ac...d9cf81, the exact package/sugar3-datastore.mk source) and on
+the 0001-applied tree; py_compile OK on both changed files. The VM kill
+proof (3 kills at different doccounts; entry dirs stay 2000; Journal
+lists every non-quarantined entry; quarantine count logged) and the
+rebuild-time A/B of (a) are the D49 row's next steps.
+--- src/carquinyol/metadatastore.py | 21 +++++++++++++++++++--
+ src/carquinyol/datastore.py      | 49 ++++++++++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 62 insertions(+), 8 deletions(-)
+--- a/src/carquinyol/metadatastore.py
++++ b/src/carquinyol/metadatastore.py
+@@ -59,10 +59,25 @@
+             if stored_val == value:
+                 changed = False
+         if changed:
++            # D49: write durably BEFORE the rename lands. Without the
++            # fsync, an unclean stop can leave the renamed file zero
++            # length (directory entry committed, data blocks lost via
++            # delayed allocation); the next rebuild then reads the empty
++            # field as a corrupt entry (D47 kill test: 122 of 2000).
+             f = open(tpath, 'wb')
+-            f.write(value)
+-            f.close()
++            try:
++                f.write(value)
++                f.flush()
++                os.fsync(f.fileno())
++            finally:
++                f.close()
+             os.rename(tpath, fpath)
++            # D49: make the rename itself durable too.
++            dir_fd = os.open(md_path, os.O_RDONLY)
++            try:
++                os.fsync(dir_fd)
++            finally:
++                os.close(dir_fd)
+ 
+     def retrieve(self, uid, properties=None):
+         """Retrieve metadata for an object from the store.
+--- a/src/carquinyol/datastore.py
++++ b/src/carquinyol/datastore.py
+@@ -67,6 +67,9 @@
+         self._optimizer = Optimizer(self._file_store, self._metadata_store)
+         self._index_store = IndexStore()
+         self._index_updating = False
++        # D49: corrupt entries found during an index update are moved to
++        # <store root>/quarantine instead of being deleted; this counts them.
++        self._quarantined_count = 0
+ 
+         root_path = layoutmanager.get_instance().get_root_path()
+         self._cleanflag = os.path.join(root_path, 'ds_clean')
+@@ -238,17 +241,20 @@
+                     self._index_store.store(uid, props)
+                 except Exception:
+                     logger.exception('Error processing %r', uid)
+-                    logger.warn('Will attempt to delete corrupt entry %r',
+-                                 uid)
++                    logger.warn('Will attempt to quarantine corrupt entry %r',
++                                uid)
+                     try:
++                        # D49: quarantine, never delete. An entry that
++                        # fails to process keeps its data in the
++                        # quarantine directory for recovery; the old
++                        # shutil.rmtree() destroyed it (122 of 2000
++                        # entries lost in the D47 kill test).
+                         # self.delete(uid) only works on well-formed
+                         # entries :-/
+-                        entry_path = \
+-                            layoutmanager.get_instance().get_entry_path(uid)
+-                        shutil.rmtree(entry_path)
++                        self._quarantine_entry(uid)
+                     except Exception:
+-                        logger.exception('Error deleting corrupt entry %r',
+-                                          uid)
++                        logger.exception(
++                            'Error quarantining corrupt entry %r', uid)
+ 
+         if not uids:
+             self._index_store.flush()
+@@ -258,6 +264,35 @@
+         else:
+             return True
+ 
++    def _quarantine_entry(self, uid):
++        """Move a corrupt entry aside instead of deleting it (D49).
++
++        The whole entry directory (file + metadata) moves to
++        <store root>/quarantine/<uid>. Both paths live on the same
++        filesystem, so the move is a rename and cannot lose data
++        mid-way. Every quarantine is logged with a running count;
++        quarantined entries stay out of the index (the Journal lists
++        the rest) until an operator or a future recovery tool moves
++        them back.
++        """
++        entry_path = layoutmanager.get_instance().get_entry_path(uid)
++        if not os.path.exists(entry_path):
++            logger.warn('Corrupt entry %r has no directory to quarantine',
++                        uid)
++            return
++        quarantine_root = os.path.join(
++            layoutmanager.get_instance().get_root_path(), 'quarantine')
++        if not os.path.exists(quarantine_root):
++            os.makedirs(quarantine_root)
++        dest = os.path.join(quarantine_root, uid)
++        if os.path.exists(dest):
++            dest = '%s.%d' % (dest, int(time.time()))
++        shutil.move(entry_path, dest)
++        self._quarantined_count += 1
++        logger.warning('Quarantined corrupt entry %r at %r '
++                       '(%d quarantined so far)',
++                       uid, dest, self._quarantined_count)
++
+     def _create_completion_cb(self, async_cb, async_err_cb, uid, exc=None):
+         logger.debug('_create_completion_cb(%r, %r, %r, %r)', async_cb,
+                      async_err_cb, uid, exc)
