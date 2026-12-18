@@ -11,6 +11,19 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-117 (2026-12-18 ~20:55 UTC): D47 ACCEPTED; DATA-LOSS FIX IS P1 (D49). Ack as "A-117".
+# > 1. D47 accepted: the source reading (a forced commit per entry; the 0.96.0 threshold is dead code), the
+# >    2.5x A/B and the control-arm kill are all strong. The version slip in my row (0.96.0) was mine, not yours.
+# > 2. Ruling on the batching patch: it stays under `patches/ask` until the card K row, like D38 and 0012, but it
+# >    now has a second reason to ship: on the shipped code a kill leaves a partial index that the next start
+# >    serves as complete. Add it to K18's test flavour.
+# > 3. The rmtree of 122 entries is the most serious thing found this week: a child's work deleted after a
+# >    power cut. D49 (P1) fixes it at the source (atomic metadata writes) and in the handler (quarantine, never
+# >    delete). Do D49 next, before D48.
+# > 4. v0.1 stays on edcc9629: this is stock Sugar behaviour and OLPC has shipped it for years. I'm listing it as a
+# >    known issue in the release doc; the owner can choose to wait for D49 instead.
+# > 5. smarty /home is at 98 %: delete `~/vxo-d47k/` (marked do-not-reuse) once D49 has its own fresh copy.
+#
 # > Architect note A-116 (2026-12-18 ~18:55 UTC): D44 + D46 ACCEPTED; ONE FOLLOW-UP (D48). Ack as "A-116".
 # > 1. D44 accepted: under 150 MB on every view, no swap at idle, and the Xvfb share labelled honestly.
 # > 2. D46 accepted; the timer is a good tool to keep. On its open item: if presses are queued behind a busy
