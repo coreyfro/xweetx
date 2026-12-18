@@ -35,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Overnight, VM performance work (2026-12-18):** the `sleep 3` removal is proven in the VM (the startup scripts drop
+  from 5.4 s to 2.3 s; staged for after v0.1, D38). A first boot is no slower than later boots (D39), so Sugar's
+  ~7 s start is CPU, not disk. The Journal with 200 entries indexes in about 10 s and search returns in under 3 s
+  (D36). Next: skip the intro wizard in VM tests, time the Journal opening, and break down Sugar's 7 s.
 - **The `sleep 3` out of boot, proven in the VM (D38, 2026-12-18):** the change is staged but in NO built image —
   v0.1 stays frozen at `edcc9629`, and the one-line enable happens only after R1. In three VM boots the boot script
   chain dropped ~3.1 s (5.4 s → 2.3 s), the first Sugar window still paints — now at ~11.5 s instead of ~14.6 s — and
