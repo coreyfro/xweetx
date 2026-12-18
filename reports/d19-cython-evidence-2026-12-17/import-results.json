@@ -1,0 +1,1422 @@
+{
+ "jarabe.apisocket": {
+  "compiled": {
+   "module": "jarabe.apisocket",
+   "status": "FAIL",
+   "detail": "ModuleNotFoundError: No module named 'gwebsockets'"
+  },
+  "control": {
+   "module": "jarabe.apisocket",
+   "status": "FAIL",
+   "detail": "ModuleNotFoundError: No module named 'gwebsockets'"
+  }
+ },
+ "jarabe.config": {
+  "compiled": {
+   "module": "jarabe.config",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "jarabe.config",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.controlpanel.cmd": {
+  "compiled": {
+   "module": "jarabe.controlpanel.cmd",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "jarabe.controlpanel.cmd",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.controlpanel.gui": {
+  "compiled": {
+   "module": "jarabe.controlpanel.gui",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.controlpanel.gui",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.controlpanel.inlinealert": {
+  "compiled": {
+   "module": "jarabe.controlpanel.inlinealert",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 2,
+   "names": "Icon,InlineAlert"
+  },
+  "control": {
+   "module": "jarabe.controlpanel.inlinealert",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.controlpanel.sectionview": {
+  "compiled": {
+   "module": "jarabe.controlpanel.sectionview",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "SectionView"
+  },
+  "control": {
+   "module": "jarabe.controlpanel.sectionview",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.controlpanel.toolbar": {
+  "compiled": {
+   "module": "jarabe.controlpanel.toolbar",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.controlpanel.toolbar",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.desktop.activitieslist": {
+  "compiled": {
+   "module": "jarabe.desktop.activitieslist",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.desktop.activitieslist",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.desktop.activitychooser": {
+  "compiled": {
+   "module": "jarabe.desktop.activitychooser",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.desktop.activitychooser",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.desktop.favoriteslayout": {
+  "compiled": {
+   "module": "jarabe.desktop.favoriteslayout",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.desktop.favoriteslayout",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.desktop.favoritesview": {
+  "compiled": {
+   "module": "jarabe.desktop.favoritesview",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.desktop.favoritesview",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.desktop.friendview": {
+  "compiled": {
+   "module": "jarabe.desktop.friendview",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.desktop.friendview",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.desktop.grid": {
+  "compiled": {
+   "module": "jarabe.desktop.grid",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.desktop.grid",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.desktop.groupbox": {
+  "compiled": {
+   "module": "jarabe.desktop.groupbox",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.desktop.groupbox",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.desktop.homebackgroundbox": {
+  "compiled": {
+   "module": "jarabe.desktop.homebackgroundbox",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "HomeBackgroundBox"
+  },
+  "control": {
+   "module": "jarabe.desktop.homebackgroundbox",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.desktop.homebox": {
+  "compiled": {
+   "module": "jarabe.desktop.homebox",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.desktop.homebox",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.desktop.homewindow": {
+  "compiled": {
+   "module": "jarabe.desktop.homewindow",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.desktop.homewindow",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.desktop.keydialog": {
+  "compiled": {
+   "module": "jarabe.desktop.keydialog",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  },
+  "control": {
+   "module": "jarabe.desktop.keydialog",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  }
+ },
+ "jarabe.desktop.meshbox": {
+  "compiled": {
+   "module": "jarabe.desktop.meshbox",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.desktop.meshbox",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.desktop.networkviews": {
+  "compiled": {
+   "module": "jarabe.desktop.networkviews",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.desktop.networkviews",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.desktop.schoolserver": {
+  "compiled": {
+   "module": "jarabe.desktop.schoolserver",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "jarabe.desktop.schoolserver",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.desktop.snowflakelayout": {
+  "compiled": {
+   "module": "jarabe.desktop.snowflakelayout",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "SnowflakeLayout"
+  },
+  "control": {
+   "module": "jarabe.desktop.snowflakelayout",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.desktop.transitionbox": {
+  "compiled": {
+   "module": "jarabe.desktop.transitionbox",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.desktop.transitionbox",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  }
+ },
+ "jarabe.desktop.viewcontainer": {
+  "compiled": {
+   "module": "jarabe.desktop.viewcontainer",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "ViewContainer"
+  },
+  "control": {
+   "module": "jarabe.desktop.viewcontainer",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.desktop.viewtoolbar": {
+  "compiled": {
+   "module": "jarabe.desktop.viewtoolbar",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.desktop.viewtoolbar",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.frame.activitiestray": {
+  "compiled": {
+   "module": "jarabe.frame.activitiestray",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.activitiestray",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.frame.clipboard": {
+  "compiled": {
+   "module": "jarabe.frame.clipboard",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.clipboard",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.frame.clipboardicon": {
+  "compiled": {
+   "module": "jarabe.frame.clipboardicon",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.clipboardicon",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.frame.clipboardmenu": {
+  "compiled": {
+   "module": "jarabe.frame.clipboardmenu",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.clipboardmenu",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.frame.clipboardobject": {
+  "compiled": {
+   "module": "jarabe.frame.clipboardobject",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.clipboardobject",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.frame.clipboardpanelwindow": {
+  "compiled": {
+   "module": "jarabe.frame.clipboardpanelwindow",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.clipboardpanelwindow",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.frame.clipboardtray": {
+  "compiled": {
+   "module": "jarabe.frame.clipboardtray",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.clipboardtray",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.frame.devicestray": {
+  "compiled": {
+   "module": "jarabe.frame.devicestray",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.devicestray",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.frame.eventarea": {
+  "compiled": {
+   "module": "jarabe.frame.eventarea",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.eventarea",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.frame.frame": {
+  "compiled": {
+   "module": "jarabe.frame.frame",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.frame",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.frame.frameinvoker": {
+  "compiled": {
+   "module": "jarabe.frame.frameinvoker",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.frameinvoker",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.frame.framewindow": {
+  "compiled": {
+   "module": "jarabe.frame.framewindow",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.framewindow",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.frame.friendstray": {
+  "compiled": {
+   "module": "jarabe.frame.friendstray",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.friendstray",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.frame.notification": {
+  "compiled": {
+   "module": "jarabe.frame.notification",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.notification",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.frame.zoomtoolbar": {
+  "compiled": {
+   "module": "jarabe.frame.zoomtoolbar",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.frame.zoomtoolbar",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.intro.agepicker": {
+  "compiled": {
+   "module": "jarabe.intro.agepicker",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 3,
+   "names": "AgePicker,EventIcon,Picker"
+  },
+  "control": {
+   "module": "jarabe.intro.agepicker",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.intro.colorpicker": {
+  "compiled": {
+   "module": "jarabe.intro.colorpicker",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 2,
+   "names": "ColorPicker,Icon"
+  },
+  "control": {
+   "module": "jarabe.intro.colorpicker",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.intro.genderpicker": {
+  "compiled": {
+   "module": "jarabe.intro.genderpicker",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 2,
+   "names": "EventIcon,GenderPicker"
+  },
+  "control": {
+   "module": "jarabe.intro.genderpicker",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.intro.window": {
+  "compiled": {
+   "module": "jarabe.intro.window",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 8,
+   "names": "Icon,IntroWindow,_AgePage,_ColorPage,_GenderPage,_IntroBox,_NamePage,_Page"
+  },
+  "control": {
+   "module": "jarabe.intro.window",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.journal.detailview": {
+  "compiled": {
+   "module": "jarabe.journal.detailview",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  },
+  "control": {
+   "module": "jarabe.journal.detailview",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  }
+ },
+ "jarabe.journal.expandedentry": {
+  "compiled": {
+   "module": "jarabe.journal.expandedentry",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  },
+  "control": {
+   "module": "jarabe.journal.expandedentry",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  }
+ },
+ "jarabe.journal.iconmodel": {
+  "compiled": {
+   "module": "jarabe.journal.iconmodel",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.journal.iconmodel",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.journal.iconview": {
+  "compiled": {
+   "module": "jarabe.journal.iconview",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.journal.iconview",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.journal.journalactivity": {
+  "compiled": {
+   "module": "jarabe.journal.journalactivity",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.journal.journalactivity",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.journal.journalentrybundle": {
+  "compiled": {
+   "module": "jarabe.journal.journalentrybundle",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.journal.journalentrybundle",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.journal.journaltoolbox": {
+  "compiled": {
+   "module": "jarabe.journal.journaltoolbox",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.journal.journaltoolbox",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.journal.journalwindow": {
+  "compiled": {
+   "module": "jarabe.journal.journalwindow",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 2,
+   "names": "JournalWindow,Window"
+  },
+  "control": {
+   "module": "jarabe.journal.journalwindow",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.journal.keepicon": {
+  "compiled": {
+   "module": "jarabe.journal.keepicon",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 2,
+   "names": "Icon,KeepIcon"
+  },
+  "control": {
+   "module": "jarabe.journal.keepicon",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.journal.listmodel": {
+  "compiled": {
+   "module": "jarabe.journal.listmodel",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.journal.listmodel",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.journal.listview": {
+  "compiled": {
+   "module": "jarabe.journal.listview",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.journal.listview",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.journal.misc": {
+  "compiled": {
+   "module": "jarabe.journal.misc",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.journal.misc",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.journal.modalalert": {
+  "compiled": {
+   "module": "jarabe.journal.modalalert",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 2,
+   "names": "Icon,ModalAlert"
+  },
+  "control": {
+   "module": "jarabe.journal.modalalert",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.journal.model": {
+  "compiled": {
+   "module": "jarabe.journal.model",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.journal.model",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.journal.objectchooser": {
+  "compiled": {
+   "module": "jarabe.journal.objectchooser",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.journal.objectchooser",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.journal.palettes": {
+  "compiled": {
+   "module": "jarabe.journal.palettes",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.journal.palettes",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.journal.projectview": {
+  "compiled": {
+   "module": "jarabe.journal.projectview",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  },
+  "control": {
+   "module": "jarabe.journal.projectview",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace TelepathyGLib not available"
+  }
+ },
+ "jarabe.journal.volumestoolbar": {
+  "compiled": {
+   "module": "jarabe.journal.volumestoolbar",
+   "status": "FAIL",
+   "detail": "ModuleNotFoundError: No module named 'xapian'"
+  },
+  "control": {
+   "module": "jarabe.journal.volumestoolbar",
+   "status": "FAIL",
+   "detail": "ModuleNotFoundError: No module named 'xapian'"
+  }
+ },
+ "jarabe.main": {
+  "compiled": {
+   "module": "jarabe.main",
+   "status": "CRASH",
+   "detail": ""
+  },
+  "control": {
+   "module": "jarabe.main",
+   "status": "FAIL",
+   "detail": "FileExistsError: [Errno 17] File exists: '/home/skorpin/.sugar/default/logs/1797555236'"
+  }
+ },
+ "jarabe.model.adhoc": {
+  "compiled": {
+   "module": "jarabe.model.adhoc",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  },
+  "control": {
+   "module": "jarabe.model.adhoc",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  }
+ },
+ "jarabe.model.brightness": {
+  "compiled": {
+   "module": "jarabe.model.brightness",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "Brightness"
+  },
+  "control": {
+   "module": "jarabe.model.brightness",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.model.buddy": {
+  "compiled": {
+   "module": "jarabe.model.buddy",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.model.buddy",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  }
+ },
+ "jarabe.model.bundleregistry": {
+  "compiled": {
+   "module": "jarabe.model.bundleregistry",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "BundleRegistry"
+  },
+  "control": {
+   "module": "jarabe.model.bundleregistry",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.model.desktop": {
+  "compiled": {
+   "module": "jarabe.model.desktop",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "DesktopViewModel"
+  },
+  "control": {
+   "module": "jarabe.model.desktop",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.model.filetransfer": {
+  "compiled": {
+   "module": "jarabe.model.filetransfer",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.model.filetransfer",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  }
+ },
+ "jarabe.model.friends": {
+  "compiled": {
+   "module": "jarabe.model.friends",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.model.friends",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  }
+ },
+ "jarabe.model.invites": {
+  "compiled": {
+   "module": "jarabe.model.invites",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.model.invites",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  }
+ },
+ "jarabe.model.keyboard": {
+  "compiled": {
+   "module": "jarabe.model.keyboard",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Xkl not available"
+  },
+  "control": {
+   "module": "jarabe.model.keyboard",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Xkl not available"
+  }
+ },
+ "jarabe.model.mimeregistry": {
+  "compiled": {
+   "module": "jarabe.model.mimeregistry",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "jarabe.model.mimeregistry",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.model.neighborhood": {
+  "compiled": {
+   "module": "jarabe.model.neighborhood",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.model.neighborhood",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  }
+ },
+ "jarabe.model.network": {
+  "compiled": {
+   "module": "jarabe.model.network",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  },
+  "control": {
+   "module": "jarabe.model.network",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  }
+ },
+ "jarabe.model.notifications": {
+  "compiled": {
+   "module": "jarabe.model.notifications",
+   "status": "FAIL",
+   "detail": "AttributeError: module 'dbus' has no attribute 'service'"
+  },
+  "control": {
+   "module": "jarabe.model.notifications",
+   "status": "FAIL",
+   "detail": "AttributeError: module 'dbus' has no attribute 'service'"
+  }
+ },
+ "jarabe.model.olpcmesh": {
+  "compiled": {
+   "module": "jarabe.model.olpcmesh",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  },
+  "control": {
+   "module": "jarabe.model.olpcmesh",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  }
+ },
+ "jarabe.model.screen": {
+  "compiled": {
+   "module": "jarabe.model.screen",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "jarabe.model.screen",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.model.screenshot": {
+  "compiled": {
+   "module": "jarabe.model.screenshot",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.model.screenshot",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.model.session": {
+  "compiled": {
+   "module": "jarabe.model.session",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.model.session",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.model.shell": {
+  "compiled": {
+   "module": "jarabe.model.shell",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.model.shell",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.model.sound": {
+  "compiled": {
+   "module": "jarabe.model.sound",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.model.sound",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.model.speech": {
+  "compiled": {
+   "module": "jarabe.model.speech",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 1,
+   "names": "SpeechManager"
+  },
+  "control": {
+   "module": "jarabe.model.speech",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.model.telepathyclient": {
+  "compiled": {
+   "module": "jarabe.model.telepathyclient",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.model.telepathyclient",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  }
+ },
+ "jarabe.model.update.aslo": {
+  "compiled": {
+   "module": "jarabe.model.update.aslo",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  },
+  "control": {
+   "module": "jarabe.model.update.aslo",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  }
+ },
+ "jarabe.model.update.microformat": {
+  "compiled": {
+   "module": "jarabe.model.update.microformat",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  },
+  "control": {
+   "module": "jarabe.model.update.microformat",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  }
+ },
+ "jarabe.model.update.updater": {
+  "compiled": {
+   "module": "jarabe.model.update.updater",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  },
+  "control": {
+   "module": "jarabe.model.update.updater",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  }
+ },
+ "jarabe.testrunner": {
+  "compiled": {
+   "module": "jarabe.testrunner",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "jarabe.testrunner",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.util.downloader": {
+  "compiled": {
+   "module": "jarabe.util.downloader",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  },
+  "control": {
+   "module": "jarabe.util.downloader",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  }
+ },
+ "jarabe.util.httprange": {
+  "compiled": {
+   "module": "jarabe.util.httprange",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  },
+  "control": {
+   "module": "jarabe.util.httprange",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace Soup not available"
+  }
+ },
+ "jarabe.util.normalize": {
+  "compiled": {
+   "module": "jarabe.util.normalize",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "jarabe.util.normalize",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.util.telepathy.connection_watcher": {
+  "compiled": {
+   "module": "jarabe.util.telepathy.connection_watcher",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.util.telepathy.connection_watcher",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name TelepathyGLib, introspection typelib not found"
+  }
+ },
+ "jarabe.view.alerts": {
+  "compiled": {
+   "module": "jarabe.view.alerts",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 4,
+   "names": "BaseErrorAlert,ErrorAlert,MaxOpenActivitiesAlert,MultipleInstanceAlert"
+  },
+  "control": {
+   "module": "jarabe.view.alerts",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.view.buddyicon": {
+  "compiled": {
+   "module": "jarabe.view.buddyicon",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.view.buddyicon",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.view.buddymenu": {
+  "compiled": {
+   "module": "jarabe.view.buddymenu",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.view.buddymenu",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.view.cursortracker": {
+  "compiled": {
+   "module": "jarabe.view.cursortracker",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.view.cursortracker",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.view.customizebundle": {
+  "compiled": {
+   "module": "jarabe.view.customizebundle",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "jarabe.view.customizebundle",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.view.gesturehandler": {
+  "compiled": {
+   "module": "jarabe.view.gesturehandler",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.view.gesturehandler",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.view.keyhandler": {
+  "compiled": {
+   "module": "jarabe.view.keyhandler",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.view.keyhandler",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.view.launcher": {
+  "compiled": {
+   "module": "jarabe.view.launcher",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.view.launcher",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name SugarExt, introspection typelib not found"
+  }
+ },
+ "jarabe.view.palettes": {
+  "compiled": {
+   "module": "jarabe.view.palettes",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.view.palettes",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.view.pulsingicon": {
+  "compiled": {
+   "module": "jarabe.view.pulsingicon",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 4,
+   "names": "CanvasIcon,EventPulsingIcon,Icon,PulsingIcon"
+  },
+  "control": {
+   "module": "jarabe.view.pulsingicon",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.view.service": {
+  "compiled": {
+   "module": "jarabe.view.service",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.view.service",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.view.tabbinghandler": {
+  "compiled": {
+   "module": "jarabe.view.tabbinghandler",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  },
+  "control": {
+   "module": "jarabe.view.tabbinghandler",
+   "status": "FAIL",
+   "detail": "ImportError: cannot import name Wnck, introspection typelib not found"
+  }
+ },
+ "jarabe.view.viewhelp": {
+  "compiled": {
+   "module": "jarabe.view.viewhelp",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  },
+  "control": {
+   "module": "jarabe.view.viewhelp",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace SugarGestures not available"
+  }
+ },
+ "jarabe.view.viewhelp_webkit2": {
+  "compiled": {
+   "module": "jarabe.view.viewhelp_webkit2",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace WebKit2 not available"
+  },
+  "control": {
+   "module": "jarabe.view.viewhelp_webkit2",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace WebKit2 not available"
+  }
+ },
+ "jarabe.view.viewsource": {
+  "compiled": {
+   "module": "jarabe.view.viewsource",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace GtkSource not available"
+  },
+  "control": {
+   "module": "jarabe.view.viewsource",
+   "status": "FAIL",
+   "detail": "ValueError: Namespace GtkSource not available"
+  }
+ },
+ "jarabe.webservice.account": {
+  "compiled": {
+   "module": "jarabe.webservice.account",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "jarabe.webservice.account",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ },
+ "jarabe.webservice.accountsmanager": {
+  "compiled": {
+   "module": "jarabe.webservice.accountsmanager",
+   "status": "OK",
+   "via": "SO",
+   "gtypes": 0,
+   "names": ""
+  },
+  "control": {
+   "module": "jarabe.webservice.accountsmanager",
+   "status": "OK",
+   "via": "PY",
+   "gtypes": null,
+   "names": ""
+  }
+ }
+}

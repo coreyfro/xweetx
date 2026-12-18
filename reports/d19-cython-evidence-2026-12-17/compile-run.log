@@ -1,0 +1,22 @@
+modules: 122
+cythonize phase: 34.8s
+gcc phase: done
+cythonize: 121/122 ok; gcc: 109/109 ok
+TRANSPILE FAIL jarabe.journal.bundlelauncher: rc=1
+  Error compiling Cython file:
+  ------------------------------------------------------------
+  ...
+  
+          return activities[0]
+      bundle = bundleregistry.get_registry().get_bundle(bundle_id)
+      if bundle is None:
+          logging.warning('Activity with the bundle_id %s was not found',
+                          mime_type)
+                          ^
+  ------------------------------------------------------------
+  jarabe/journal/bundlelauncher.py:48:24: local variable 'mime_type' referenced before assignment
+  Traceback (most recent call last):
+    File "/home/skorpin/Build/Personal/d19-cython/venv/bin/cythonize", line 10, in <module>
+      sys.exit(main())
+               ~~~~^^
+    File "/home/skorpin/Build/Personal/d5-cython/venv/lib/python3.13/site-packages/Cython/Build/Cython
