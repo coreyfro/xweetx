@@ -1,0 +1,27 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+total 0
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 0 -> /dev/null
+l-wx------    1 olpc     olpc            64 Dec 18 12:24 1 -> /home/olpc/.sugar/default/logs/shell.log
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 10 -> socket:[673]
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 11 -> anon_inode:[eventfd]
+lr-x------    1 olpc     olpc            64 Dec 18 12:24 12 -> anon_inode:inotify
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 13 -> socket:[952]
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 14 -> socket:[954]
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 15 -> socket:[955]
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 16 -> socket:[956]
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 17 -> socket:[957]
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 18 -> socket:[987]
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 19 -> socket:[991]
+l-wx------    1 olpc     olpc            64 Dec 18 12:24 2 -> /home/olpc/.sugar/default/logs/shell.log
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 20 -> socket:[992]
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 21 -> socket:[1073]
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 22 -> anon_inode:[eventpoll]
+lr-x------    1 olpc     olpc            64 Dec 18 12:24 23 -> /proc/456/mountinfo
+lr-x------    1 olpc     olpc            64 Dec 18 12:24 24 -> anon_inode:inotify
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 3 -> socket:[646]
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 4 -> anon_inode:[eventfd]
+lr-x------    1 olpc     olpc            64 Dec 18 12:24 5 -> pipe:[913]
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 6 -> socket:[648]
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 7 -> socket:[671]
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 8 -> anon_inode:[eventfd]
+lrwx------    1 olpc     olpc            64 Dec 18 12:24 9 -> anon_inode:[eventfd]

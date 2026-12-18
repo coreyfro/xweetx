@@ -1,0 +1,16 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+CALIB map_state_off=68 display=10.0.2.2:17
+WATCH-BEGIN 7.05 1797596587.368 display=10.0.2.2:17 pid=438
+WNEW 13.56 1797596593.876 wid=a0000a pid= cls='' name='' aid= bundle= wtype=
+WNEW 13.80 1797596594.116 wid=a0000b pid=6 cls='metacityMetacity' name='metacity' aid= bundle= wtype=
+WNEW 13.81 1797596594.123 wid=a0000c pid= cls='' name='' aid= bundle= wtype=
+WNEW 14.75 1797596595.065 wid=800002 pid=� cls='main.pycMain.pyc' name='main.pyc' aid= bundle= wtype=
+WNEW 14.75 1797596595.067 wid=800003 pid= cls='' name='' aid= bundle= wtype=
+WNEW 17.42 1797596597.737 wid=80000a pid=� cls='' name='main.pyc' aid= bundle= wtype=
+WNEW 17.43 1797596597.750 wid=80003d pid=� cls='' name='main.pyc' aid= bundle= wtype=
+WNEW 17.44 1797596597.757 wid=800040 pid=� cls='' name='main.pyc' aid= bundle= wtype=
+WNEW 17.45 1797596597.769 wid=800043 pid=� cls='' name='main.pyc' aid= bundle= wtype=
+WNEW 17.46 1797596597.776 wid=800046 pid=� cls='' name='main.pyc' aid= bundle= wtype=
+WNEW 17.46 1797596597.781 wid=800049 pid=� cls='' name='main.pyc' aid= bundle= wtype=
+WNEW 17.47 1797596597.790 wid=80004c pid=� cls='' name='main.pyc' aid= bundle= wtype=
+WNEW 17.48 1797596597.801 wid=80004f pid=� cls='' name='main.pyc' aid= bundle= wtype=

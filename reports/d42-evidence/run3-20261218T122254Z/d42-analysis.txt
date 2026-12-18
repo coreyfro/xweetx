@@ -1,0 +1,98 @@
+=== D42 importtime analysis (VM, run evidence run-20261218T122254Z) ===
+rows: 473 (head 87 + tail 386; repeated names kept as separate attempts: ['_bz2', '_lzma', '_winapi', '_zstd', 'bz2', 'compression.zstd', 'lzma', 'nt'])
+modules: 460 unique
+self-sum: 5.478 s
+
+--- buckets (self-time) ---
+  GI       1.163 s ( 21.2%)   31 modules
+  REG      1.940 s ( 35.4%)   83 modules
+  BODY     0.494 s (  9.0%)   83 modules
+  BODY?    0.005 s (  0.1%)    1 modules
+  STDLIB   1.399 s ( 25.5%)  218 modules
+  OTHER    0.478 s (  8.7%)   57 modules
+
+--- top 20 by CUMULATIVE (the row's table) ---
+     1.975 s cum |   0.017 s self | jarabe.view.keyhandler                        BODY
+     1.823 s cum |   0.014 s self | jarabe.journal.journalactivity                BODY
+     0.715 s cum |   0.058 s self | jarabe.journal.journaltoolbox                 REG
+     0.688 s cum |   0.683 s self | gi.repository.Gtk                             GI
+     0.390 s cum |   0.021 s self | jarabe.journal.volumestoolbar                 REG
+     0.390 s cum |   0.003 s self | jarabe.model.session                          REG
+     0.376 s cum |   0.012 s self | jarabe.model.shell                            REG
+     0.375 s cum |   0.290 s self | gi.repository.Gio                             GI
+     0.344 s cum |   0.002 s self | sugar3.logger                                 BODY
+     0.316 s cum |   0.024 s self | logging                                       STDLIB
+     0.307 s cum |   0.005 s self | jarabe.desktop.homewindow                     REG
+     0.262 s cum |   0.009 s self | jarabe.journal.projectview                    REG
+     0.258 s cum |   0.011 s self | deviceicon.speech                             OTHER
+     0.248 s cum |   0.002 s self | jarabe.model.speech                           BODY
+     0.247 s cum |   0.002 s self | globalkey.viewsource                          OTHER
+     0.246 s cum |   0.246 s self | sugar3.speech                                 REG
+     0.245 s cum |   0.012 s self | jarabe.view.viewsource                        REG
+     0.243 s cum |   0.050 s self | sugar3.graphics.alert                         REG
+     0.233 s cum |   0.009 s self | traceback                                     STDLIB
+     0.231 s cum |   0.003 s self | jarabe.view.customizebundle                   BODY
+
+--- top 20 by SELF ---
+    0.683 s self | gi.repository.Gtk                             GI
+    0.290 s self | gi.repository.Gio                             GI
+    0.246 s self | sugar3.speech                                 REG
+    0.164 s self | sugar3.graphics.icon                          REG
+    0.086 s self | _colorize                                     STDLIB
+    0.085 s self | jarabe.journal.listmodel                      REG
+    0.068 s self | xapian                                        OTHER
+    0.060 s self | xapian._xapian                                OTHER
+    0.059 s self | sugar3.graphics.tray                          REG
+    0.058 s self | jarabe.journal.journaltoolbox                 REG
+    0.054 s self | sugar3.graphics.palettewindow                 REG
+    0.050 s self | sugar3.graphics.alert                         REG
+    0.049 s self | jarabe.journal.keepicon                       REG
+    0.048 s self | jarabe.journal.expandedentry                  REG
+    0.045 s self | sugar3.graphics.radiotoolbutton               REG
+    0.045 s self | jarabe.desktop.snowflakelayout                REG
+    0.044 s self | jarabe.journal.iconmodel                      REG
+    0.043 s self | jarabe.model.sound                            BODY
+    0.043 s self | html.parser                                   STDLIB
+    0.042 s self | jarabe.view.pulsingicon                       REG
+
+--- timeline (guest uptime s) ---
+  RC-BEGIN         0.85
+  RC-DONE          6.25
+  WATCH-START      6.27
+  SESSION-EXEC     7.34
+  D42-WRAP-ARMED   7.35
+  first main.pyc window 14.75
+  T_total (SESSION-EXEC -> first window): 7.41 s
+
+--- phase split ---
+  imports (self-sum):            5.48 s (74% of T_total)
+  post-import to first window:   1.93 s (26%)  [jarabe body init + C-level GTK/GI init + X connect/paint + watcher granularity ~0.2 s]
+
+--- GI bucket detail (top 10 self) ---
+    0.683 s self |   0.688 s cum | gi.repository.Gtk
+    0.290 s self |   0.375 s cum | gi.repository.Gio
+    0.034 s self |   0.034 s cum | gi.repository.Atspi
+    0.019 s self |   0.029 s cum | gi._gi
+    0.014 s self |   0.025 s cum | gi._option
+    0.011 s self |   0.071 s cum | gi
+    0.010 s self |   0.010 s cum | gi.repository.UPowerGlib
+    0.009 s self |   0.009 s cum | gi.repository.Xkl
+    0.009 s self |   0.009 s cum | gi.repository.Soup
+    0.008 s self |   0.019 s cum | gi._gi_cairo
+
+--- SUGAR-side detail (top 12 self, REG/BODY split) ---
+    0.246 s self | sugar3.speech                                 REG
+    0.164 s self | sugar3.graphics.icon                          REG
+    0.085 s self | jarabe.journal.listmodel                      REG
+    0.059 s self | sugar3.graphics.tray                          REG
+    0.058 s self | jarabe.journal.journaltoolbox                 REG
+    0.054 s self | sugar3.graphics.palettewindow                 REG
+    0.050 s self | sugar3.graphics.alert                         REG
+    0.049 s self | jarabe.journal.keepicon                       REG
+    0.048 s self | jarabe.journal.expandedentry                  REG
+    0.045 s self | sugar3.graphics.radiotoolbutton               REG
+    0.045 s self | jarabe.desktop.snowflakelayout                REG
+    0.044 s self | jarabe.journal.iconmodel                      REG
+
+BODY? (source not found locally): jarabe.config
+OTHER members (57): _dbus_bindings, _dbus_glib_bindings, _py_warnings, _types, cairo, cairo._cairo, dateutil, dateutil._common, dateutil._version, dateutil.parser, dateutil.parser._parser, dateutil.parser.isoparser, dateutil.tz._common, dateutil.tz._factories, dateutil.tz.tz, dateutil.tz.win, dbus, dbus._compat, dbus._dbus, dbus._expat_introspect_parser, dbus.bus, dbus.connection, dbus.decorators, dbus.exceptions, dbus.lowlevel, dbus.mainloop, dbus.mainloop.glib, dbus.proxies, dbus.service, dbus.types, decorator, deviceicon, deviceicon.audio, deviceicon.battery, deviceicon.display, deviceicon.frame, deviceicon.network, deviceicon.speech, deviceicon.touchpad, deviceicon.volume
