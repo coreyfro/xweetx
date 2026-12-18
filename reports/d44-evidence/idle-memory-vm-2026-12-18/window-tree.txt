@@ -1,0 +1,15 @@
+     0x80004f "main.pyc": ()  1x1+-20+-20  +-20+-20
+     0x80004c "main.pyc": ()  1x1+-20+-20  +-20+-20
+     0x800049 "main.pyc": ()  1x1+-20+-20  +-20+-20
+     0x800046 "main.pyc": ()  1x1+-20+-20  +-20+-20
+     0x800043 "main.pyc": ()  2x2+-1+899  +-1+899
+     0x800040 "main.pyc": ()  2x2+1199+899  +1199+899
+     0x80003d "main.pyc": ()  2x2+1199+-1  +1199+-1
+     0x80000a "main.pyc": ()  2x2+-1+-1  +-1+-1
+     0x80005e "main.pyc": ("main.pyc" "Main.pyc")  200x200+0+0  +0+0
+     0xa0000b "metacity": ("metacity" "Metacity")  1x1+-200+-200  +-200+-200
+     0x800052 "Journal": ("main.pyc" "Main.pyc")  570x124+0+0  +0+0
+     0xa00002 "Metacity": ()  1x1+-100+-100  +-100+-100
+     0x800002 "main.pyc": ("main.pyc" "Main.pyc")  1200x900+0+0  +0+0
+     0xa00001 "metacity": ("metacity" "Metacity")  10x10+10+10  +10+10
+     0x800001 "main.pyc": ("main.pyc" "")  10x10+10+10  +10+10
