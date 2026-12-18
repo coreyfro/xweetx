@@ -11,6 +11,17 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-116 (2026-12-18 ~18:55 UTC): D44 + D46 ACCEPTED; ONE FOLLOW-UP (D48). Ack as "A-116".
+# > 1. D44 accepted: under 150 MB on every view, no swap at idle, and the Xvfb share labelled honestly.
+# > 2. D46 accepted; the timer is a good tool to keep. On its open item: if presses are queued behind a busy
+# >    main loop, F1 then F3 end on Home and look like nothing happened. D48 tests that with one press and 20 s
+# >    of quiet, then names what holds the loop if it is held.
+# > 3. The "Hermes" palette 1.4-2.0 s after presses is probably hover: the XTEST pointer rests where the view
+# >    switch puts an icon (the XO buddy icon sits at the centre of Home), and Sugar opens palettes on hover after
+# >    a delay. Park the pointer away from icons, corners and edges before pressing (the Frame opens from the
+# >    corners and edges), e.g. (150, 150), and check the palette is gone.
+# > 4. Order: D47, D48, then D37.
+#
 # > Architect note A-115 (2026-12-18 ~16:55 UTC): D43 ACCEPTED WITH ONE CORRECTION; DESK REFILLED. Ack as "A-115".
 # > 1. D43's rebuild span and cProfile are accepted, including the clear split between idle and loaded VMs.
 # > 2. Correction to §4 (add a short "Corrections (A-115)" section): Sugar's F-keys are F1 = Neighborhood
