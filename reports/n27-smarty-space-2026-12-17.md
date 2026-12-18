@@ -39,11 +39,11 @@ b6b-v02chat-fresh.log 39M, v02chat-build.log 35M, v02chat-attempt2*.log ~5M (all
 | Dir | Why kept | Image sha256 (build-time SHA256SUMS) |
 |---|---|---|
 | `sdimage-v02chat-edcc9629` | v0.1 candidate (A-106 §1, R1) | `edcc9629a97978ce58bb5bfc7de3a6a46021dca523a86af57192718dadac8435` |
-| `sdimage-v02zy-d3b9ebb7` | K8's card image | (see SHA256SUMS in dir; sha8 `d3b9ebb7`) |
-| `sdimage-xo4v02-fe19ad9d` | O3 candidate | (sha8 `fe19ad9d`) |
-| `sdimage-xo4v02-06491f01` | O3 | (sha8 `06491f01`) |
-| `sdimage-xo4-legacy-a7b37ad5` | O10 "T1" (legacy stock stick) | (sha8 `a7b37ad5`) |
-| `sdimage-xo4v02-h1c-4128f77b` | O10 Stick C (A-97) | (sha8 `4128f77b`) |
+| `sdimage-v02zy-d3b9ebb7` | K8's card image | `d3b9ebb7f55ba8ceb768832d10816061aa71e56a5e9744476290b2ce023d28a7` |
+| `sdimage-xo4v02-fe19ad9d` | O3 candidate | `fe19ad9dba4ca4b4fcc24d0a8f09097aeb0a6678b36c9f07fb92c394b4a57d00` |
+| `sdimage-xo4v02-06491f01` | O3 | `06491f015dca0ddb3c468c6a41247a7123b3d02f3fc110c46df0c3b157f3d4f1` |
+| `sdimage-xo4-legacy-a7b37ad5` | O10 "T1" (legacy stock stick; img `beetx-v01-xo4-legacy.img`) | `a7b37ad579bb714ca9a37818509a08fd34669112b351b65639a88a9b54bca58c` |
+| `sdimage-xo4v02-h1c-4128f77b` | O10 Stick C (A-97) | `4128f77be618716aad6db2c08b2a45927f9657bdec237c6dfc9ee9565382c05c` |
 
 ## 4. DELETE inventory (22 dirs — name + full sha256 of the image inside, recorded BEFORE deletion)
 
@@ -91,9 +91,28 @@ cycle if they want fd404f6c preserved after all.
 The N25/N26 logs (2026-12-17) and the output/ stray logs (2026-12-16/17) stay uncompressed
 (younger than 7 days). Expect ~1.5-1.8G reclaimed from the 2.0G build-logs dir.
 
-## 7. RESULTS (filled after execution)
+## 7. RESULTS (cron-1730, executed 2026-12-17 ~18:30 PST)
 
-- Deletions: _pending_
-- Log gzip: _pending_
-- Free space AFTER: _pending_
-- Total reclaimed: _pending_
+- **Survey + inventory:** done; committed BEFORE any deletion (commit `20ddc77`).
+- **KEEP checksums:** all six recorded above (read from each dir's SHA256SUMS). Cross-check:
+  `sdimage-xo4v02` (base)'s image sha == the kept Stick C sha (`4128f77b…`) — deleting the base
+  loses nothing unique. Same pattern for `sdimage-v02chat` (base) == `edcc9629…`.
+- **Log gzip:** done — 26 logs older than 7 days gzipped in `~/Build/Apps/build-logs/`
+  (2.0G → 1.8G); 0 stray output/*.log older than 7 days (all 2026-12-16/17, stay uncompressed).
+- **Deletions: PENDING — blocked by the cron approval wall** ("Command flagged as dangerous
+  (recursive delete) but cron jobs run without a user present to approve it"). Not retried by
+  another route. Owner options: **(a)** run the one-liner below from a live session, or **(b)** set
+  `approvals.cron_mode: approve` (also unblocks `git push`, A-106 §6) and re-run the job.
+  Expected reclaim ~15G → ~40G free → N28 (FRESH v02zy respin, ~25G) unblocked.
+
+```
+ssh smarty 'cd ~/Build/Apps/buildroot/output && rm -rf sdimage-v01 sdimage-v02 sdimage-v02-b1-pre-espeak sdimage-v02chat sdimage-v02chat-04c494ba sdimage-v02chat-43701aae sdimage-v02chat-6241db12 sdimage-v02chat-adeb4552 sdimage-v02chat-b2013d03 sdimage-v02chat-c1ddc867 sdimage-v02chat-c9d9e021 sdimage-v02chat-ceca82e3 sdimage-v02cy sdimage-v02cy-92d4c290 sdimage-v02cy-fd404f6c sdimage-v02zy sdimage-v02zy-184b91d5 sdimage-xo4 sdimage-xo4-stockalt-2f413a17 sdimage-xo4-stockalt-build sdimage-xo4v02 sdimage-xo4v02-noaudio-da951169'
+```
+
+(The list is explicit — no globs; none of the six KEEP dirs appear in it. After running, verify
+with `ls -d ~/Build/Apps/buildroot/output/sdimage-*` → exactly the six KEEP dirs, and `df -h /home`.)
+
+- **Free space AFTER (this run, pre-deletion):** `/dev/nvme0n1p3 953G 927G 25G 98% /home` — the
+  gzip reclaim (~200M) is below df's reporting granularity; the ~15G lands when the owner runs the
+  deletion above.
+- **Total reclaimed this run:** ~0.2G (gzip); ~15G pending owner action.
