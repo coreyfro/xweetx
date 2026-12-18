@@ -1,6 +1,6 @@
-From 8469d35f694ef46aa5f7d39dc93170861d0b6c25 Mon Sep 17 00:00:00 2001
+From 58d82b8e4cac92e4a2e32a92a1291fecde285908 Mon Sep 17 00:00:00 2001
 From: XWEETX project <xweetx@local>
-Date: Fri, 18 Dec 2026 05:11:14 -0800
+Date: Fri, 18 Dec 2026 05:36:00 -0800
 Subject: [PATCH] Defer the Journal and View Source imports past the first
  window
 MIME-Version: 1.0
@@ -33,6 +33,19 @@ Each import moves into the one function that uses it:
   contents");
 - globalkey/viewsource.py handle_key_press (view-source key).
 
+v2 (this patch) over v1: the first A/B boot with v1 crash-looped —
+jarabe.model.notifications evaluates `dbus.service.Object` as a class
+base at import time while only doing `import dbus`; upstream got the
+binding incidentally from gi.repository.TelepathyGLib -> dbus.decorators
+-> dbus.service inside the Journal subtree's transitive closure (D42
+importtime evidence). Deferring the subtree removed the binding, so
+notifications (and, one import later, jarabe.view.service UIService)
+would have failed. v2 places `import dbus.service` in the exact slot
+the journalactivity import used to hold, preserving the ordering
+invariant for every import-time user at ~10 ms instead of ~1.8 s. No
+other module is touched; notifications.py / view/service.py keep their
+latent upstream reliance on the binding being present first.
+
 Nothing else changes: BOUND_KEYS registration is untouched, no call
 site changes, and every deferred path imports on demand exactly when
 used. The Journal still starts at the same idle point as before; the
@@ -40,17 +53,21 @@ question the trial asks (A-113) is whether Home appears earlier without
 the Journal getting slower — measured A/B on D40-seeded VM boots, 2
 each: first window, Home burst, 200 rows reachable, F5 maps <= 1 s.
 
+Verified: applies clean standalone on pristine v0.122 and on top of
+the 0001-0010 series (main.py hunk offset -1 from 0001, expected);
+git am clean; py_compile OK on all four files both ways.
+
 Draft status: under ask (D45); not into any built flavour before R1.
 Card gain is a later K row; VM numbers only.
 ---
- extensions/deviceicon/volume.py    | 2 +-
- extensions/globalkey/viewsource.py | 2 +-
- src/jarabe/main.py                 | 2 +-
- src/jarabe/view/keyhandler.py      | 2 +-
- 4 files changed, 4 insertions(+), 4 deletions(-)
+ extensions/deviceicon/volume.py    |  5 ++++-
+ extensions/globalkey/viewsource.py |  4 +++-
+ src/jarabe/main.py                 | 10 +++++++++-
+ src/jarabe/view/keyhandler.py      |  3 ++-
+ 4 files changed, 18 insertions(+), 4 deletions(-)
 
 diff --git a/extensions/deviceicon/volume.py b/extensions/deviceicon/volume.py
-index 15678be..39b8c91 100644
+index 15678be..406f5b8 100644
 --- a/extensions/deviceicon/volume.py
 +++ b/extensions/deviceicon/volume.py
 @@ -26,7 +26,6 @@ from sugar3.graphics.palettemenu import PaletteMenuItem
@@ -61,16 +78,19 @@ index 15678be..39b8c91 100644
  from jarabe.journal.misc import get_mount_icon_name
  from jarabe.journal.misc import get_mount_color
  from jarabe.view.palettes import VolumePalette
-@@ -74,6 +73,7 @@ class DeviceView(TrayIcon):
+@@ -74,6 +73,10 @@ class DeviceView(TrayIcon):
          return palette
  
      def __show_contents_cb(self, menu_item):
++        # D45: was a top-level import. deviceicon modules are all loaded at
++        # startup by frame/devicestray.py, so this kept the Journal subtree
++        # (1.82 s cum, D42) in the boot chain; the move defers it.
 +        from jarabe.journal import journalactivity
          journal = journalactivity.get_journal()
          journal.set_active_volume(self._mount)
          journal.reveal()
 diff --git a/extensions/globalkey/viewsource.py b/extensions/globalkey/viewsource.py
-index 236a51d..13552a6 100644
+index 236a51d..b5ee149 100644
 --- a/extensions/globalkey/viewsource.py
 +++ b/extensions/globalkey/viewsource.py
 @@ -14,7 +14,6 @@
@@ -81,36 +101,46 @@ index 236a51d..13552a6 100644
  from jarabe.model import shell
  
  
-@@ -22,6 +21,7 @@ BOUND_KEYS = ['XF86KbdLightOnOff', '<alt><shift>v']
+@@ -22,6 +21,9 @@ BOUND_KEYS = ['XF86KbdLightOnOff', '<alt><shift>v']
  
  
  def handle_key_press(key):
++    # D45: was a top-level import (jarabe.view.viewsource pulls GtkSource;
++    # 0001 fixed the palettes path but missed this globalkey one).
 +    from jarabe.view.viewsource import setup_view_source
      shell_model = shell.get_model()
      activity = shell_model.get_active_activity()
  
 diff --git a/src/jarabe/main.py b/src/jarabe/main.py
-index adeed46..54707ec 100755
+index adeed46..cc513e1 100755
 --- a/src/jarabe/main.py
 +++ b/src/jarabe/main.py
-@@ -68,7 +68,6 @@ from jarabe.model import screen
+@@ -68,7 +68,12 @@ from jarabe.model import screen
  from jarabe.view import keyhandler
  from jarabe.view import gesturehandler
  from jarabe.view import cursortracker
 -from jarabe.journal import journalactivity
++# D45: the Journal import subtree used to load here at startup (1.82 s cum,
++# D42); it is deferred to setup_journal_cb below. The explicit dbus.service
++# import keeps the binding that jarabe.model.notifications evaluates at
++# import time -- upstream got it incidentally from gi.repository.TelepathyGLib
++# inside the Journal subtree's transitive closure (D42 importtime evidence).
++import dbus.service
  from jarabe.model import notifications
  from jarabe.model import filetransfer
  from jarabe.view import launcher
-@@ -117,6 +116,7 @@ def setup_cursortracker_cb():
+@@ -117,6 +122,9 @@ def setup_cursortracker_cb():
  
  def setup_journal_cb():
      logging.debug('STARTUP: setup_journal_cb')
++    # D45: was a top-level import -- the whole Journal subtree (1.82 s cum,
++    # D42) left the boot chain; this idle callback is where the work moves.
 +    from jarabe.journal import journalactivity
      journalactivity.start()
  
  
 diff --git a/src/jarabe/view/keyhandler.py b/src/jarabe/view/keyhandler.py
-index 1d339bd..8e6ae9a 100644
+index 1d339bd..990ccf5 100644
 --- a/src/jarabe/view/keyhandler.py
 +++ b/src/jarabe/view/keyhandler.py
 @@ -29,7 +29,6 @@ from jarabe.model import session
@@ -121,10 +151,11 @@ index 1d339bd..8e6ae9a 100644
  from jarabe.controlpanel.gui import ControlPanel
  
  
-@@ -167,6 +166,7 @@ class KeyHandler(object):
+@@ -167,6 +166,8 @@ class KeyHandler(object):
              GLib.timeout_add_seconds(3, session_manager.shutdown_completed)
  
      def handle_open_search(self, event_time):
++        # D45: was a top-level import (Journal subtree, 1.82 s cum, D42).
 +        from jarabe.journal import journalactivity
          journalactivity.get_journal().show_journal()
  
