@@ -1,0 +1,10 @@
+#!/bin/sh
+# d42-pywrap -- D42 harness: run the session's python3 under -X importtime.
+# Throwaway vxo COPY only (harness; no image/recipe/source change). The D42
+# session shim puts /tmp/d42-bin (a python3 symlink to THIS file) first on
+# PATH, so `sugar`'s final `exec python3 -m jarabe.main` lands here.
+# Everything passes through unchanged; -X importtime writes its table to
+# stderr, which for jarabe is ~/.xweetx-session.log (xweetx-session's su
+# redirect). The marker line delimits this interpreter's block in the log.
+echo "D42-PYWRAP: uptime=$(cut -d' ' -f1 /proc/uptime 2>/dev/null) pid=$$ args:$*" >&2
+exec /usr/bin/python3 -X importtime "$@"

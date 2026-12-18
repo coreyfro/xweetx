@@ -1,0 +1,18 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+=== FILE: /home/olpc/.sugar/default/logs/datastore.log ===
+1797596289.240338 WARNING datastore: Index is not up-to-date
+1797596289.242219 WARNING datastore: Trigger index rebuild
+1797596289.582668 WARNING datastore: Index updating, returning all entries
+1797596289.636897 WARNING datastore: Index updating, returning all entries
+1797596289.680073 WARNING datastore: Index updating, returning all entries
+1797596289.713653 WARNING datastore: Index updating, returning all entries
+1797596289.747885 WARNING datastore: Index updating, returning all entries
+1797596289.780825 WARNING datastore: Index updating, returning all entries
+1797596289.815184 WARNING datastore: Index updating, returning all entries
+1797596291.601055 WARNING datastore: Index updating, returning an empty list
+1797596292.967199 WARNING datastore: Index updating, returning all entries
+1797596293.165544 WARNING datastore: Index updating, returning all entries
+
+=== FILE: /home/olpc/.sugar/default/logs/shell.log ===
+FD2 -
+

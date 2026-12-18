@@ -1,0 +1,25 @@
+#!/bin/sh
+# D42 variant of the D35 vxo session shim (throwaway copy ONLY): identical
+# route-wait + SESSION-EXEC marker as the D35 shim, then arms the D42
+# importtime wrapper (PATH shim -> /usr/bin/d42-pywrap) before handing the
+# process chain to Sugar. The marker order on the timeline is unchanged:
+# SESSION-EXEC still lands at the exec handover, so D35/D40 anchors compare.
+i=0
+while ! awk '$2 == "00000000" { f = 1 } END { exit !f }' /proc/net/route && [ "$i" -lt 90 ]; do
+    sleep 1; i=$((i + 1))
+done
+echo "vxo-session: default route after ${i}s"
+/usr/bin/d35-mark "SESSION-EXEC route-wait=${i}s"
+# --- D42: jarabe's interpreter under -X importtime (harness only) -----------
+# Runs as the session user (olpc); /tmp is world-writable. chmod because the
+# guest's default umask is 077 (D40 ledger) — the dir must stay traversable.
+mkdir -p /tmp/d42-bin
+chmod 755 /tmp/d42-bin
+ln -sf /usr/bin/d42-pywrap /tmp/d42-bin/python3
+export PATH="/tmp/d42-bin:$PATH"
+# Insurance: force unbuffered std streams (the guest's stderr is line-buffered
+# anyway on 3.14, but the importtime tail travels through sugar3.logger's
+# SafeLogWrapper after its dup2 — unbuffered removes that variable).
+export PYTHONUNBUFFERED=1
+/usr/bin/d35-mark "D42-WRAP-ARMED"
+exec dbus-launch --exit-with-session sugar
