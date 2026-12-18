@@ -1,0 +1,21 @@
+[20:21:30] seed verify (on-disk): entry dirs=2000 (expect 2000), index=no, flags=no
+[20:21:30] vxo.sh start (display :17)
+vxo: started: qemu pid 3840931, display :17 (bridge 127.0.0.1:6017), ssh 127.0.0.1:2222
+vxo: watch: tail -f /home/redacted/vxo-d48/run/console.log
+vxo: drive: tools/xo-xtest.py against :17   capture: vxo.sh shot
+[20:21:41] guest ssh up after 1s
+[20:21:41] jarabe.main present (waited 0s), uptime=8.48
+[20:21:41] timer start (240 s @ 0.1 s) — waiting for the first rendered frame
+moved to (150, 150)
+[20:21:43] pointer park: before='pointer at 600 450' -> after='pointer at 150 150' (target 150,150), uptime=10.36
+[20:21:49] first frame gate: 'VIEWTIMER CHG 1797625308.385 hash=124eed4994 prev=f878c2339d tiles=285/285 ndiff~=1080000 big=1' (waited 10s), uptime=15.60
+[20:21:50] trigger detected: host=1797625310.714009993 age=0s uptime=17.57 line='1797625310.266036 WARNING datastore: Trigger index rebuild'
+[20:21:52] F1 pressed (sole) post=1797625312.171157154 uptime=19.05 entries=261
+[20:22:12] 20 s quiet ended, uptime=39.41 entries=261
+[20:22:13] guest evidence + full DS log captured (12 lines)
+[20:22:27] end check 0: flags=yes lines 10->10 uptime=53.89 entries=261
+[20:22:27] rebuild end detected: host=1797625347.441408829
+vxo: power-down timed out; TERM
+vxo: stopped (rootfs copy kept in /home/redacted/vxo-d48; rm -rf /home/redacted/vxo-d48 for a clean slate)
+[20:22:50] VM stopped
+[20:22:50] EVIDENCE: /home/redacted/d48-results/d48b-20261218T202130Z

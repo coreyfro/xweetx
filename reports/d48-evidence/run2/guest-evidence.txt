@@ -1,0 +1,6 @@
+== uptime: 39.62
+== jarabe procs:
+  452 olpc     python3 -m jarabe.main
+== flags/index:
+index_updated=Y ds_clean=Y index_mtime=NA
+== entries in datastore dir (incl. flags/checksums; authoritative count = rdump): 261
