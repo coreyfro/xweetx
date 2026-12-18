@@ -1,0 +1,2331 @@
+{
+ "generated": "2026-12-17T16:52:52-0800",
+ "python": "3.13.5",
+ "cythonize_rc0_and_c": 121,
+ "total": 122,
+ "modules": {
+  "jarabe": {
+   "cythonize": {
+    "module": "jarabe",
+    "py": "jarabe/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.31,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.apisocket": {
+   "cythonize": {
+    "module": "jarabe.apisocket",
+    "py": "jarabe/apisocket.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 1.6,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.apisocket",
+    "c": "jarabe/apisocket.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 23.45,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.config": {
+   "cythonize": {
+    "module": "jarabe.config",
+    "py": "jarabe/config.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.28,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.config",
+    "c": "jarabe/config.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 0.69,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.controlpanel": {
+   "cythonize": {
+    "module": "jarabe.controlpanel",
+    "py": "jarabe/controlpanel/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.25,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.controlpanel.cmd": {
+   "cythonize": {
+    "module": "jarabe.controlpanel.cmd",
+    "py": "jarabe/controlpanel/cmd.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.22,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.controlpanel.cmd",
+    "c": "jarabe/controlpanel/cmd.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 14.07,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.controlpanel.gui": {
+   "cythonize": {
+    "module": "jarabe.controlpanel.gui",
+    "py": "jarabe/controlpanel/gui.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.09,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.controlpanel.gui",
+    "c": "jarabe/controlpanel/gui.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 36.78,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.controlpanel.inlinealert": {
+   "cythonize": {
+    "module": "jarabe.controlpanel.inlinealert",
+    "py": "jarabe/controlpanel/inlinealert.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.36,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.controlpanel.inlinealert",
+    "c": "jarabe/controlpanel/inlinealert.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 6.49,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.controlpanel.sectionview": {
+   "cythonize": {
+    "module": "jarabe.controlpanel.sectionview",
+    "py": "jarabe/controlpanel/sectionview.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.26,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.controlpanel.sectionview",
+    "c": "jarabe/controlpanel/sectionview.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 5.63,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.controlpanel.toolbar": {
+   "cythonize": {
+    "module": "jarabe.controlpanel.toolbar",
+    "py": "jarabe/controlpanel/toolbar.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.19,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.controlpanel.toolbar",
+    "c": "jarabe/controlpanel/toolbar.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 9.95,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop": {
+   "cythonize": {
+    "module": "jarabe.desktop",
+    "py": "jarabe/desktop/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.08,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.activitieslist": {
+   "cythonize": {
+    "module": "jarabe.desktop.activitieslist",
+    "py": "jarabe/desktop/activitieslist.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.41,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.activitieslist",
+    "c": "jarabe/desktop/activitieslist.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 45.94,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.activitychooser": {
+   "cythonize": {
+    "module": "jarabe.desktop.activitychooser",
+    "py": "jarabe/desktop/activitychooser.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.42,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.activitychooser",
+    "c": "jarabe/desktop/activitychooser.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 20.28,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.favoriteslayout": {
+   "cythonize": {
+    "module": "jarabe.desktop.favoriteslayout",
+    "py": "jarabe/desktop/favoriteslayout.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.26,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.favoriteslayout",
+    "c": "jarabe/desktop/favoriteslayout.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 41.42,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.favoritesview": {
+   "cythonize": {
+    "module": "jarabe.desktop.favoritesview",
+    "py": "jarabe/desktop/favoritesview.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.17,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.favoritesview",
+    "c": "jarabe/desktop/favoritesview.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 46.18,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.friendview": {
+   "cythonize": {
+    "module": "jarabe.desktop.friendview",
+    "py": "jarabe/desktop/friendview.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.28,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.friendview",
+    "c": "jarabe/desktop/friendview.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 6.23,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.grid": {
+   "cythonize": {
+    "module": "jarabe.desktop.grid",
+    "py": "jarabe/desktop/grid.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.35,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.grid",
+    "c": "jarabe/desktop/grid.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 16.69,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.groupbox": {
+   "cythonize": {
+    "module": "jarabe.desktop.groupbox",
+    "py": "jarabe/desktop/groupbox.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.28,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.groupbox",
+    "c": "jarabe/desktop/groupbox.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 7.5,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.homebackgroundbox": {
+   "cythonize": {
+    "module": "jarabe.desktop.homebackgroundbox",
+    "py": "jarabe/desktop/homebackgroundbox.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.11,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.homebackgroundbox",
+    "c": "jarabe/desktop/homebackgroundbox.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 9.6,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.homebox": {
+   "cythonize": {
+    "module": "jarabe.desktop.homebox",
+    "py": "jarabe/desktop/homebox.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.22,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.homebox",
+    "c": "jarabe/desktop/homebox.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 16.66,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.homewindow": {
+   "cythonize": {
+    "module": "jarabe.desktop.homewindow",
+    "py": "jarabe/desktop/homewindow.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.3,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.homewindow",
+    "c": "jarabe/desktop/homewindow.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 21.26,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.keydialog": {
+   "cythonize": {
+    "module": "jarabe.desktop.keydialog",
+    "py": "jarabe/desktop/keydialog.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.2,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.keydialog",
+    "c": "jarabe/desktop/keydialog.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 21.33,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.meshbox": {
+   "cythonize": {
+    "module": "jarabe.desktop.meshbox",
+    "py": "jarabe/desktop/meshbox.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.18,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.meshbox",
+    "c": "jarabe/desktop/meshbox.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 39.05,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.networkviews": {
+   "cythonize": {
+    "module": "jarabe.desktop.networkviews",
+    "py": "jarabe/desktop/networkviews.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.31,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.networkviews",
+    "c": "jarabe/desktop/networkviews.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 43.72,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.schoolserver": {
+   "cythonize": {
+    "module": "jarabe.desktop.schoolserver",
+    "py": "jarabe/desktop/schoolserver.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.28,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.schoolserver",
+    "c": "jarabe/desktop/schoolserver.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 15.09,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.snowflakelayout": {
+   "cythonize": {
+    "module": "jarabe.desktop.snowflakelayout",
+    "py": "jarabe/desktop/snowflakelayout.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.26,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.snowflakelayout",
+    "c": "jarabe/desktop/snowflakelayout.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 13.0,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.transitionbox": {
+   "cythonize": {
+    "module": "jarabe.desktop.transitionbox",
+    "py": "jarabe/desktop/transitionbox.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.2,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.transitionbox",
+    "c": "jarabe/desktop/transitionbox.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 7.0,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.viewcontainer": {
+   "cythonize": {
+    "module": "jarabe.desktop.viewcontainer",
+    "py": "jarabe/desktop/viewcontainer.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.15,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.viewcontainer",
+    "c": "jarabe/desktop/viewcontainer.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 6.46,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.desktop.viewtoolbar": {
+   "cythonize": {
+    "module": "jarabe.desktop.viewtoolbar",
+    "py": "jarabe/desktop/viewtoolbar.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.19,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.desktop.viewtoolbar",
+    "c": "jarabe/desktop/viewtoolbar.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 19.46,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame": {
+   "cythonize": {
+    "module": "jarabe.frame",
+    "py": "jarabe/frame/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.2,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.activitiestray": {
+   "cythonize": {
+    "module": "jarabe.frame.activitiestray",
+    "py": "jarabe/frame/activitiestray.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.26,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.activitiestray",
+    "c": "jarabe/frame/activitiestray.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 55.05,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.clipboard": {
+   "cythonize": {
+    "module": "jarabe.frame.clipboard",
+    "py": "jarabe/frame/clipboard.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.33,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.clipboard",
+    "c": "jarabe/frame/clipboard.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 13.42,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.clipboardicon": {
+   "cythonize": {
+    "module": "jarabe.frame.clipboardicon",
+    "py": "jarabe/frame/clipboardicon.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.24,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.clipboardicon",
+    "c": "jarabe/frame/clipboardicon.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 15.85,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.clipboardmenu": {
+   "cythonize": {
+    "module": "jarabe.frame.clipboardmenu",
+    "py": "jarabe/frame/clipboardmenu.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.26,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.clipboardmenu",
+    "c": "jarabe/frame/clipboardmenu.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 17.46,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.clipboardobject": {
+   "cythonize": {
+    "module": "jarabe.frame.clipboardobject",
+    "py": "jarabe/frame/clipboardobject.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.25,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.clipboardobject",
+    "c": "jarabe/frame/clipboardobject.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 10.52,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.clipboardpanelwindow": {
+   "cythonize": {
+    "module": "jarabe.frame.clipboardpanelwindow",
+    "py": "jarabe/frame/clipboardpanelwindow.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.2,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.clipboardpanelwindow",
+    "c": "jarabe/frame/clipboardpanelwindow.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 10.39,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.clipboardtray": {
+   "cythonize": {
+    "module": "jarabe.frame.clipboardtray",
+    "py": "jarabe/frame/clipboardtray.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.21,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.clipboardtray",
+    "c": "jarabe/frame/clipboardtray.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 13.88,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.devicestray": {
+   "cythonize": {
+    "module": "jarabe.frame.devicestray",
+    "py": "jarabe/frame/devicestray.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.24,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.devicestray",
+    "c": "jarabe/frame/devicestray.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 6.05,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.eventarea": {
+   "cythonize": {
+    "module": "jarabe.frame.eventarea",
+    "py": "jarabe/frame/eventarea.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.28,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.eventarea",
+    "c": "jarabe/frame/eventarea.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 14.39,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.frame": {
+   "cythonize": {
+    "module": "jarabe.frame.frame",
+    "py": "jarabe/frame/frame.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.24,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.frame",
+    "c": "jarabe/frame/frame.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 18.69,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.frameinvoker": {
+   "cythonize": {
+    "module": "jarabe.frame.frameinvoker",
+    "py": "jarabe/frame/frameinvoker.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.27,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.frameinvoker",
+    "c": "jarabe/frame/frameinvoker.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 4.22,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.framewindow": {
+   "cythonize": {
+    "module": "jarabe.frame.framewindow",
+    "py": "jarabe/frame/framewindow.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.2,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.framewindow",
+    "c": "jarabe/frame/framewindow.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 13.44,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.friendstray": {
+   "cythonize": {
+    "module": "jarabe.frame.friendstray",
+    "py": "jarabe/frame/friendstray.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.26,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.friendstray",
+    "c": "jarabe/frame/friendstray.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 9.97,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.notification": {
+   "cythonize": {
+    "module": "jarabe.frame.notification",
+    "py": "jarabe/frame/notification.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.21,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.notification",
+    "c": "jarabe/frame/notification.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 24.16,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.frame.zoomtoolbar": {
+   "cythonize": {
+    "module": "jarabe.frame.zoomtoolbar",
+    "py": "jarabe/frame/zoomtoolbar.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.22,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.frame.zoomtoolbar",
+    "c": "jarabe/frame/zoomtoolbar.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 9.1,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.intro": {
+   "cythonize": {
+    "module": "jarabe.intro",
+    "py": "jarabe/intro/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.24,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.intro.agepicker": {
+   "cythonize": {
+    "module": "jarabe.intro.agepicker",
+    "py": "jarabe/intro/agepicker.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.27,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.intro.agepicker",
+    "c": "jarabe/intro/agepicker.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 24.33,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.intro.colorpicker": {
+   "cythonize": {
+    "module": "jarabe.intro.colorpicker",
+    "py": "jarabe/intro/colorpicker.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.22,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.intro.colorpicker",
+    "c": "jarabe/intro/colorpicker.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 5.44,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.intro.genderpicker": {
+   "cythonize": {
+    "module": "jarabe.intro.genderpicker",
+    "py": "jarabe/intro/genderpicker.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.26,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.intro.genderpicker",
+    "c": "jarabe/intro/genderpicker.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 8.72,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.intro.window": {
+   "cythonize": {
+    "module": "jarabe.intro.window",
+    "py": "jarabe/intro/window.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.29,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.intro.window",
+    "c": "jarabe/intro/window.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 29.86,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal": {
+   "cythonize": {
+    "module": "jarabe.journal",
+    "py": "jarabe/journal/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.23,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.bundlelauncher": {
+   "cythonize": {
+    "module": "jarabe.journal.bundlelauncher",
+    "py": "jarabe/journal/bundlelauncher.py",
+    "phase": "cythonize",
+    "rc": 1,
+    "c_made": false,
+    "seconds": 3.93,
+    "stderr_tail": "Error compiling Cython file:\n------------------------------------------------------------\n...\n\n        return activities[0]\n    bundle = bundleregistry.get_registry().get_bundle(bundle_id)\n    if bundle is None:\n        logging.warning('Activity with the bundle_id %s was not found',\n                        mime_type)\n                        ^\n------------------------------------------------------------\njarabe/journal/bundlelauncher.py:48:24: local variable 'mime_type' referenced before assignment\nTraceback (most recent call last):\n  File \"/home/skorpin/Build/Personal/d19-cython/venv/bin/cythonize\", line 10, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/skorpin/Build/Personal/d5-cython/venv/lib/python3.13/site-packages/Cython/Build/Cythonize.py\", line 327, in main\n    ext_modules_by_basedir = _cython_compile_files(all_paths, options)\n  File \"/home/skorpin/Build/Personal/d5-cython/venv/lib/python3.13/site-packages/Cython/Build/Cythonize.py\", line 51, in _cython_compile_files\n    ext_modules = cythonize(\n        paths,\n    ...<8 lines>...\n        language=options.language,\n        **options.options)\n  File \"/home/skorpin/Build/Personal/d5-cython/venv/lib/python3.13/site-packages/Cython/Build/Dependencies.py\", line 1154, in cythonize\n    cythonize_one(*args)\n    ~~~~~~~~~~~~~^^^^^^^\n  File \"/home/skorpin/Build/Personal/d5-cython/venv/lib/python3.13/site-packages/Cython/Build/Dependencies.py\", line 1265, in cythonize_one\n    raise CompileError(None, pyx_file)\nCython.Compiler.Errors.CompileError: /home/skorpin/Build/Personal/d19-cython/work1/jarabe/journal/bundlelauncher.py"
+   }
+  },
+  "jarabe.journal.detailview": {
+   "cythonize": {
+    "module": "jarabe.journal.detailview",
+    "py": "jarabe/journal/detailview.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.19,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.detailview",
+    "c": "jarabe/journal/detailview.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 9.71,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.expandedentry": {
+   "cythonize": {
+    "module": "jarabe.journal.expandedentry",
+    "py": "jarabe/journal/expandedentry.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.2,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.expandedentry",
+    "c": "jarabe/journal/expandedentry.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 40.48,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.iconmodel": {
+   "cythonize": {
+    "module": "jarabe.journal.iconmodel",
+    "py": "jarabe/journal/iconmodel.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.29,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.iconmodel",
+    "c": "jarabe/journal/iconmodel.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 10.56,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.iconview": {
+   "cythonize": {
+    "module": "jarabe.journal.iconview",
+    "py": "jarabe/journal/iconview.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.25,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.iconview",
+    "c": "jarabe/journal/iconview.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 23.28,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.journalactivity": {
+   "cythonize": {
+    "module": "jarabe.journal.journalactivity",
+    "py": "jarabe/journal/journalactivity.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.4,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.journalactivity",
+    "c": "jarabe/journal/journalactivity.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 41.78,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.journalentrybundle": {
+   "cythonize": {
+    "module": "jarabe.journal.journalentrybundle",
+    "py": "jarabe/journal/journalentrybundle.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.22,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.journalentrybundle",
+    "c": "jarabe/journal/journalentrybundle.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 7.79,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.journaltoolbox": {
+   "cythonize": {
+    "module": "jarabe.journal.journaltoolbox",
+    "py": "jarabe/journal/journaltoolbox.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.29,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.journaltoolbox",
+    "c": "jarabe/journal/journaltoolbox.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 68.46,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.journalwindow": {
+   "cythonize": {
+    "module": "jarabe.journal.journalwindow",
+    "py": "jarabe/journal/journalwindow.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.26,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.journalwindow",
+    "c": "jarabe/journal/journalwindow.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 3.96,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.keepicon": {
+   "cythonize": {
+    "module": "jarabe.journal.keepicon",
+    "py": "jarabe/journal/keepicon.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.3,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.keepicon",
+    "c": "jarabe/journal/keepicon.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 5.81,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.listmodel": {
+   "cythonize": {
+    "module": "jarabe.journal.listmodel",
+    "py": "jarabe/journal/listmodel.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.38,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.listmodel",
+    "c": "jarabe/journal/listmodel.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 22.23,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.listview": {
+   "cythonize": {
+    "module": "jarabe.journal.listview",
+    "py": "jarabe/journal/listview.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.41,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.listview",
+    "c": "jarabe/journal/listview.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 58.5,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.misc": {
+   "cythonize": {
+    "module": "jarabe.journal.misc",
+    "py": "jarabe/journal/misc.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.24,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.misc",
+    "c": "jarabe/journal/misc.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 28.35,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.modalalert": {
+   "cythonize": {
+    "module": "jarabe.journal.modalalert",
+    "py": "jarabe/journal/modalalert.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.31,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.modalalert",
+    "c": "jarabe/journal/modalalert.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 8.5,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.model": {
+   "cythonize": {
+    "module": "jarabe.journal.model",
+    "py": "jarabe/journal/model.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.13,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.model",
+    "c": "jarabe/journal/model.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 57.76,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.objectchooser": {
+   "cythonize": {
+    "module": "jarabe.journal.objectchooser",
+    "py": "jarabe/journal/objectchooser.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.24,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.objectchooser",
+    "c": "jarabe/journal/objectchooser.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 17.46,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.palettes": {
+   "cythonize": {
+    "module": "jarabe.journal.palettes",
+    "py": "jarabe/journal/palettes.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.38,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.palettes",
+    "c": "jarabe/journal/palettes.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 44.0,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.projectview": {
+   "cythonize": {
+    "module": "jarabe.journal.projectview",
+    "py": "jarabe/journal/projectview.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.43,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.projectview",
+    "c": "jarabe/journal/projectview.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 11.2,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.journal.volumestoolbar": {
+   "cythonize": {
+    "module": "jarabe.journal.volumestoolbar",
+    "py": "jarabe/journal/volumestoolbar.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.26,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.journal.volumestoolbar",
+    "c": "jarabe/journal/volumestoolbar.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 29.08,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.main": {
+   "cythonize": {
+    "module": "jarabe.main",
+    "py": "jarabe/main.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.28,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.main",
+    "c": "jarabe/main.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 18.34,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model": {
+   "cythonize": {
+    "module": "jarabe.model",
+    "py": "jarabe/model/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.25,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.adhoc": {
+   "cythonize": {
+    "module": "jarabe.model.adhoc",
+    "py": "jarabe/model/adhoc.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.19,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.adhoc",
+    "c": "jarabe/model/adhoc.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 17.39,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.brightness": {
+   "cythonize": {
+    "module": "jarabe.model.brightness",
+    "py": "jarabe/model/brightness.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.27,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.brightness",
+    "c": "jarabe/model/brightness.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 15.19,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.buddy": {
+   "cythonize": {
+    "module": "jarabe.model.buddy",
+    "py": "jarabe/model/buddy.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.29,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.buddy",
+    "c": "jarabe/model/buddy.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 16.03,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.bundleregistry": {
+   "cythonize": {
+    "module": "jarabe.model.bundleregistry",
+    "py": "jarabe/model/bundleregistry.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.32,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.bundleregistry",
+    "c": "jarabe/model/bundleregistry.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 42.84,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.desktop": {
+   "cythonize": {
+    "module": "jarabe.model.desktop",
+    "py": "jarabe/model/desktop.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.38,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.desktop",
+    "c": "jarabe/model/desktop.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 8.72,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.filetransfer": {
+   "cythonize": {
+    "module": "jarabe.model.filetransfer",
+    "py": "jarabe/model/filetransfer.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.22,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.filetransfer",
+    "c": "jarabe/model/filetransfer.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 23.55,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.friends": {
+   "cythonize": {
+    "module": "jarabe.model.friends",
+    "py": "jarabe/model/friends.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.43,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.friends",
+    "c": "jarabe/model/friends.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 11.23,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.invites": {
+   "cythonize": {
+    "module": "jarabe.model.invites",
+    "py": "jarabe/model/invites.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.25,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.invites",
+    "c": "jarabe/model/invites.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 17.94,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.keyboard": {
+   "cythonize": {
+    "module": "jarabe.model.keyboard",
+    "py": "jarabe/model/keyboard.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.17,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.keyboard",
+    "c": "jarabe/model/keyboard.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 5.35,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.mimeregistry": {
+   "cythonize": {
+    "module": "jarabe.model.mimeregistry",
+    "py": "jarabe/model/mimeregistry.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.26,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.mimeregistry",
+    "c": "jarabe/model/mimeregistry.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 4.64,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.neighborhood": {
+   "cythonize": {
+    "module": "jarabe.model.neighborhood",
+    "py": "jarabe/model/neighborhood.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.21,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.neighborhood",
+    "c": "jarabe/model/neighborhood.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 61.55,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.network": {
+   "cythonize": {
+    "module": "jarabe.model.network",
+    "py": "jarabe/model/network.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.19,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.network",
+    "c": "jarabe/model/network.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 55.31,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.notifications": {
+   "cythonize": {
+    "module": "jarabe.model.notifications",
+    "py": "jarabe/model/notifications.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.24,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.notifications",
+    "c": "jarabe/model/notifications.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 8.84,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.olpcmesh": {
+   "cythonize": {
+    "module": "jarabe.model.olpcmesh",
+    "py": "jarabe/model/olpcmesh.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.36,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.olpcmesh",
+    "c": "jarabe/model/olpcmesh.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 16.62,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.screen": {
+   "cythonize": {
+    "module": "jarabe.model.screen",
+    "py": "jarabe/model/screen.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.28,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.screen",
+    "c": "jarabe/model/screen.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 3.78,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.screenshot": {
+   "cythonize": {
+    "module": "jarabe.model.screenshot",
+    "py": "jarabe/model/screenshot.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.24,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.screenshot",
+    "c": "jarabe/model/screenshot.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 9.87,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.session": {
+   "cythonize": {
+    "module": "jarabe.model.session",
+    "py": "jarabe/model/session.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.13,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.session",
+    "c": "jarabe/model/session.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 10.38,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.shell": {
+   "cythonize": {
+    "module": "jarabe.model.shell",
+    "py": "jarabe/model/shell.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.26,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.shell",
+    "c": "jarabe/model/shell.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 36.5,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.sound": {
+   "cythonize": {
+    "module": "jarabe.model.sound",
+    "py": "jarabe/model/sound.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.2,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.sound",
+    "c": "jarabe/model/sound.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 6.92,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.speech": {
+   "cythonize": {
+    "module": "jarabe.model.speech",
+    "py": "jarabe/model/speech.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.31,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.speech",
+    "c": "jarabe/model/speech.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 2.85,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.telepathyclient": {
+   "cythonize": {
+    "module": "jarabe.model.telepathyclient",
+    "py": "jarabe/model/telepathyclient.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.23,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.telepathyclient",
+    "c": "jarabe/model/telepathyclient.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 13.55,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.update": {
+   "cythonize": {
+    "module": "jarabe.model.update",
+    "py": "jarabe/model/update/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.23,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.update.aslo": {
+   "cythonize": {
+    "module": "jarabe.model.update.aslo",
+    "py": "jarabe/model/update/aslo.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.18,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.update.aslo",
+    "c": "jarabe/model/update/aslo.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 13.07,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.update.microformat": {
+   "cythonize": {
+    "module": "jarabe.model.update.microformat",
+    "py": "jarabe/model/update/microformat.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.21,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.update.microformat",
+    "c": "jarabe/model/update/microformat.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 27.87,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.model.update.updater": {
+   "cythonize": {
+    "module": "jarabe.model.update.updater",
+    "py": "jarabe/model/update/updater.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.33,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.model.update.updater",
+    "c": "jarabe/model/update/updater.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 20.07,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.testrunner": {
+   "cythonize": {
+    "module": "jarabe.testrunner",
+    "py": "jarabe/testrunner.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.12,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.testrunner",
+    "c": "jarabe/testrunner.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 4.47,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.util": {
+   "cythonize": {
+    "module": "jarabe.util",
+    "py": "jarabe/util/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.35,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.util.downloader": {
+   "cythonize": {
+    "module": "jarabe.util.downloader",
+    "py": "jarabe/util/downloader.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.4,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.util.downloader",
+    "c": "jarabe/util/downloader.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 16.89,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.util.httprange": {
+   "cythonize": {
+    "module": "jarabe.util.httprange",
+    "py": "jarabe/util/httprange.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.35,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.util.httprange",
+    "c": "jarabe/util/httprange.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 7.23,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.util.normalize": {
+   "cythonize": {
+    "module": "jarabe.util.normalize",
+    "py": "jarabe/util/normalize.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 1.82,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.util.normalize",
+    "c": "jarabe/util/normalize.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 2.92,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.util.telepathy": {
+   "cythonize": {
+    "module": "jarabe.util.telepathy",
+    "py": "jarabe/util/telepathy/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.29,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.util.telepathy.connection_watcher": {
+   "cythonize": {
+    "module": "jarabe.util.telepathy.connection_watcher",
+    "py": "jarabe/util/telepathy/connection_watcher.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.3,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.util.telepathy.connection_watcher",
+    "c": "jarabe/util/telepathy/connection_watcher.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 12.76,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view": {
+   "cythonize": {
+    "module": "jarabe.view",
+    "py": "jarabe/view/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.32,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.alerts": {
+   "cythonize": {
+    "module": "jarabe.view.alerts",
+    "py": "jarabe/view/alerts.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.2,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.alerts",
+    "c": "jarabe/view/alerts.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 5.66,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.buddyicon": {
+   "cythonize": {
+    "module": "jarabe.view.buddyicon",
+    "py": "jarabe/view/buddyicon.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.4,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.buddyicon",
+    "c": "jarabe/view/buddyicon.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 6.94,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.buddymenu": {
+   "cythonize": {
+    "module": "jarabe.view.buddymenu",
+    "py": "jarabe/view/buddymenu.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.25,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.buddymenu",
+    "c": "jarabe/view/buddymenu.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 17.18,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.cursortracker": {
+   "cythonize": {
+    "module": "jarabe.view.cursortracker",
+    "py": "jarabe/view/cursortracker.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.24,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.cursortracker",
+    "c": "jarabe/view/cursortracker.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 4.37,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.customizebundle": {
+   "cythonize": {
+    "module": "jarabe.view.customizebundle",
+    "py": "jarabe/view/customizebundle.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.35,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.customizebundle",
+    "c": "jarabe/view/customizebundle.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 13.73,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.gesturehandler": {
+   "cythonize": {
+    "module": "jarabe.view.gesturehandler",
+    "py": "jarabe/view/gesturehandler.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.31,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.gesturehandler",
+    "c": "jarabe/view/gesturehandler.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 5.77,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.keyhandler": {
+   "cythonize": {
+    "module": "jarabe.view.keyhandler",
+    "py": "jarabe/view/keyhandler.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 1.94,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.keyhandler",
+    "c": "jarabe/view/keyhandler.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 18.41,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.launcher": {
+   "cythonize": {
+    "module": "jarabe.view.launcher",
+    "py": "jarabe/view/launcher.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.37,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.launcher",
+    "c": "jarabe/view/launcher.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 13.16,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.palettes": {
+   "cythonize": {
+    "module": "jarabe.view.palettes",
+    "py": "jarabe/view/palettes.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.25,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.palettes",
+    "c": "jarabe/view/palettes.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 21.25,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.pulsingicon": {
+   "cythonize": {
+    "module": "jarabe.view.pulsingicon",
+    "py": "jarabe/view/pulsingicon.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.33,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.pulsingicon",
+    "c": "jarabe/view/pulsingicon.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 17.07,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.service": {
+   "cythonize": {
+    "module": "jarabe.view.service",
+    "py": "jarabe/view/service.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.16,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.service",
+    "c": "jarabe/view/service.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 6.55,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.tabbinghandler": {
+   "cythonize": {
+    "module": "jarabe.view.tabbinghandler",
+    "py": "jarabe/view/tabbinghandler.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.06,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.tabbinghandler",
+    "c": "jarabe/view/tabbinghandler.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 9.94,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.viewhelp": {
+   "cythonize": {
+    "module": "jarabe.view.viewhelp",
+    "py": "jarabe/view/viewhelp.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.17,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.viewhelp",
+    "c": "jarabe/view/viewhelp.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 15.21,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.viewhelp_webkit2": {
+   "cythonize": {
+    "module": "jarabe.view.viewhelp_webkit2",
+    "py": "jarabe/view/viewhelp_webkit2.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.21,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.viewhelp_webkit2",
+    "c": "jarabe/view/viewhelp_webkit2.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 7.63,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.view.viewsource": {
+   "cythonize": {
+    "module": "jarabe.view.viewsource",
+    "py": "jarabe/view/viewsource.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 2.13,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.view.viewsource",
+    "c": "jarabe/view/viewsource.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 21.96,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.webservice": {
+   "cythonize": {
+    "module": "jarabe.webservice",
+    "py": "jarabe/webservice/__init__.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 1.64,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.webservice.account": {
+   "cythonize": {
+    "module": "jarabe.webservice.account",
+    "py": "jarabe/webservice/account.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 1.58,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.webservice.account",
+    "c": "jarabe/webservice/account.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 4.14,
+    "stderr_tail": ""
+   }
+  },
+  "jarabe.webservice.accountsmanager": {
+   "cythonize": {
+    "module": "jarabe.webservice.accountsmanager",
+    "py": "jarabe/webservice/accountsmanager.py",
+    "phase": "cythonize",
+    "rc": 0,
+    "c_made": true,
+    "seconds": 1.23,
+    "stderr_tail": ""
+   },
+   "gcc": {
+    "module": "jarabe.webservice.accountsmanager",
+    "c": "jarabe/webservice/accountsmanager.c",
+    "phase": "gcc",
+    "rc": 0,
+    "so_made": true,
+    "seconds": 8.52,
+    "stderr_tail": ""
+   }
+  }
+ }
+}
