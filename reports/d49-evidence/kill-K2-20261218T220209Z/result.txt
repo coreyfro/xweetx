@@ -1,0 +1,9 @@
+RESULT kill K2:
+  killed-at-doccount: 700 (target 700)
+  hard-stop: TERM (hard stop)
+  boot-2 verdict: REBUILD-TRIGGERED
+  final-doccount=2000  live-entry-dirs=2000  quarantined=0 (log lines=0)
+  empty-metadata-files-live=0
+  POST-KILL offline:   uuid-entry-dirs=2000 (shard-scoped; expect 2000)
+  uuid-entry-dirs-raw-depth2=2001 (K1 diagnostic)
+  VERDICT: PASS

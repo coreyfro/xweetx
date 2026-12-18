@@ -1,0 +1,4 @@
+boot-2 rebuild span:
+  host-side (trigger observed -> doccount stable): 47.0s (includes stability slack, up to ~30 s)
+  guest-clock (trigger log -> newest index mtime): n/as
+  settled doccount: 2000

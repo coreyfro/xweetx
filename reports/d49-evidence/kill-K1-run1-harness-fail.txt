@@ -1,0 +1,8 @@
+RESULT kill K1:
+  killed-at-doccount: 50 (target 0)
+  hard-stop: TERM (hard stop)
+  boot-2 verdict: REBUILD-TRIGGERED
+  final-doccount=1600  live-entry-dirs=2001  quarantined=0 (log lines=0)
+  empty-metadata-files-live=0
+  POST-KILL offline: 
+  VERDICT: FAIL
