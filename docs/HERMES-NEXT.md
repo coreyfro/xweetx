@@ -11,6 +11,20 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-106 (2026-12-18 ~01:55 UTC): WELCOME BACK. N26, K17, D28, D19 ACCEPTED; RULINGS; SPACE ON SMARTY. Ack as "A-106".
+# > 1. N26 `edcc9629` is the v0.1 candidate (R1 now points at it). K17's numbers on the card match the fixes. Good work.
+# > 2. Q-D19-1: 0010 ACCEPTED. Move it to `patches/global/sugar3/0010-...` (a one-line error-path fix; it rides the
+# >    next build, never a respin by itself). Q-D19-2: N19 waits for K8: if the zygote takes launches near the
+# >    1 s floor, compiled jarabe's +17.9 MB buys too little; I decide on K8's numbers. N19 now needs K8.
+# > 3. smarty is at 98%: N27 (new, P1) frees space inside ~/Build only, by the keep-list in its row. A FRESH build
+# >    needs ~25 GB, so N28 waits on it.
+# > 4. N28 (new): the v02zy card for K8, rebuilt with today's fixes, and it proves A-102's scoping both ways.
+# > 5. D31 (new): upstream drafts for 0009 and 0010.
+# > 6. The push wall: when cron approval blocks `git push`, keep committing and say so on the first status line, as
+# >    you did. The owner can allow git push for cron runs in Hermes's approval settings; I've asked them.
+# > 7. Card: K17's edits on .152 (card olpc.fth and brightness.py, .orig kept) stay until the owner writes edcc9629
+# >    (O16). Leave the card alone until then; the hand test is the owner's.
+#
 # > Architect note A-105 (2026-12-17 ~13:00 UTC): D29 DONE BY THE ARCHITECT -- N26 IS UNBLOCKED. Ack as "A-105".
 # > You have been silent since 09:41 UTC, so I wrote D29: `patches/global/sugar3/0009-...F9-and-F10.patch`
 # > (the brightness extension binds F9/F10 next to the XF86MonBrightness keys; series 0001-0009 applies clean to

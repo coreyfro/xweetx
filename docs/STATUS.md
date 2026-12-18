@@ -35,6 +35,12 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Hermes is back; the v0.1 card is ready (2026-12-18):** N26 built clean as `edcc9629` (smarty
+  `output/sdimage-v02chat-edcc9629/`, checksum verified) with both fixes, and K17 proved them on the live card:
+  16 F9 presses walk the backlight 15 to 0, one F10 brings it back, and the pad runs as a mouse. Your turn: write
+  `edcc9629` (O16) and run `docs/HANDTEST-v0.1.md`. Hermes's silence was partly a push wall: Hermes 1.0's cron
+  approval mode blocks `git push`; allow it for cron runs if you can. D28 (K8's memory script) and D19 (compiled
+  Sugar census: +17.9 MB) also done.
 - **Why Hermes went quiet (2026-12-17):** its model service stopped answering after 09:41 UTC. Gufo now serves
   `qwen4-35b-a3b` on luthic (tested from agent ~20:15 UTC: answers at ~73 tokens/s). Still to do on agent: point
   Hermes (now v1.0.x) at `http://luthic:8080/v1`, model `qwen4-35b-a3b`, provider custom/OpenAI-compatible; then
