@@ -1,0 +1,134 @@
+From 8469d35f694ef46aa5f7d39dc93170861d0b6c25 Mon Sep 17 00:00:00 2001
+From: XWEETX project <xweetx@local>
+Date: Fri, 18 Dec 2026 05:11:14 -0800
+Subject: [PATCH] Defer the Journal and View Source imports past the first
+ window
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+WP-19 fix trial (D45, architect note A-113), from the D42 profile:
+imports are 74 % of Sugar's ~7.3 s session-exec -> first jarabe window
+(VM), and two subtrees are paid at shell start even though nothing
+needs them until later:
+
+- jarabe.journal.journalactivity (1.82 s cum, VM): imported at module
+  top by jarabe/main.py and jarabe/view/keyhandler.py, and — found by
+  the grep-callers step, not named in the card — by
+  extensions/deviceicon/volume.py, which frame/devicestray.py loads at
+  start (D42's importtime table lists deviceicon.volume among the
+  startup modules). Without that third importer the subtree stays in
+  the boot chain and the deferral would measure as a no-op.
+- jarabe.view.viewsource (0.25 s cum, VM, pulls GtkSource): still
+  imported at module top by extensions/globalkey/viewsource.py, a path
+  patch 0001's palettes.py change missed; keyhandler loads every
+  globalkey module at start to register BOUND_KEYS.
+
+Each import moves into the one function that uses it:
+
+- main.py setup_journal_cb (already an idle callback after the first
+  window — D41 showed the shell opens the Journal there at every boot);
+- keyhandler.py handle_open_search (F5 / search key);
+- deviceicon/volume.py __show_contents_cb (USB tray icon "Show
+  contents");
+- globalkey/viewsource.py handle_key_press (view-source key).
+
+Nothing else changes: BOUND_KEYS registration is untouched, no call
+site changes, and every deferred path imports on demand exactly when
+used. The Journal still starts at the same idle point as before; the
+question the trial asks (A-113) is whether Home appears earlier without
+the Journal getting slower — measured A/B on D40-seeded VM boots, 2
+each: first window, Home burst, 200 rows reachable, F5 maps <= 1 s.
+
+Draft status: under ask (D45); not into any built flavour before R1.
+Card gain is a later K row; VM numbers only.
+---
+ extensions/deviceicon/volume.py    | 2 +-
+ extensions/globalkey/viewsource.py | 2 +-
+ src/jarabe/main.py                 | 2 +-
+ src/jarabe/view/keyhandler.py      | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/extensions/deviceicon/volume.py b/extensions/deviceicon/volume.py
+index 15678be..39b8c91 100644
+--- a/extensions/deviceicon/volume.py
++++ b/extensions/deviceicon/volume.py
+@@ -26,7 +26,6 @@ from sugar3.graphics.palettemenu import PaletteMenuItem
+ from sugar3.graphics.icon import Icon
+ from sugar3.graphics import style
+ 
+-from jarabe.journal import journalactivity
+ from jarabe.journal.misc import get_mount_icon_name
+ from jarabe.journal.misc import get_mount_color
+ from jarabe.view.palettes import VolumePalette
+@@ -74,6 +73,7 @@ class DeviceView(TrayIcon):
+         return palette
+ 
+     def __show_contents_cb(self, menu_item):
++        from jarabe.journal import journalactivity
+         journal = journalactivity.get_journal()
+         journal.set_active_volume(self._mount)
+         journal.reveal()
+diff --git a/extensions/globalkey/viewsource.py b/extensions/globalkey/viewsource.py
+index 236a51d..13552a6 100644
+--- a/extensions/globalkey/viewsource.py
++++ b/extensions/globalkey/viewsource.py
+@@ -14,7 +14,6 @@
+ # You should have received a copy of the GNU General Public License
+ # along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ 
+-from jarabe.view.viewsource import setup_view_source
+ from jarabe.model import shell
+ 
+ 
+@@ -22,6 +21,7 @@ BOUND_KEYS = ['XF86KbdLightOnOff', '<alt><shift>v']
+ 
+ 
+ def handle_key_press(key):
++    from jarabe.view.viewsource import setup_view_source
+     shell_model = shell.get_model()
+     activity = shell_model.get_active_activity()
+ 
+diff --git a/src/jarabe/main.py b/src/jarabe/main.py
+index adeed46..54707ec 100755
+--- a/src/jarabe/main.py
++++ b/src/jarabe/main.py
+@@ -68,7 +68,6 @@ from jarabe.model import screen
+ from jarabe.view import keyhandler
+ from jarabe.view import gesturehandler
+ from jarabe.view import cursortracker
+-from jarabe.journal import journalactivity
+ from jarabe.model import notifications
+ from jarabe.model import filetransfer
+ from jarabe.view import launcher
+@@ -117,6 +116,7 @@ def setup_cursortracker_cb():
+ 
+ def setup_journal_cb():
+     logging.debug('STARTUP: setup_journal_cb')
++    from jarabe.journal import journalactivity
+     journalactivity.start()
+ 
+ 
+diff --git a/src/jarabe/view/keyhandler.py b/src/jarabe/view/keyhandler.py
+index 1d339bd..8e6ae9a 100644
+--- a/src/jarabe/view/keyhandler.py
++++ b/src/jarabe/view/keyhandler.py
+@@ -29,7 +29,6 @@ from jarabe.model import session
+ from jarabe.view.tabbinghandler import TabbingHandler
+ from jarabe.model.shell import ShellModel
+ from jarabe import config
+-from jarabe.journal import journalactivity
+ from jarabe.controlpanel.gui import ControlPanel
+ 
+ 
+@@ -167,6 +166,7 @@ class KeyHandler(object):
+             GLib.timeout_add_seconds(3, session_manager.shutdown_completed)
+ 
+     def handle_open_search(self, event_time):
++        from jarabe.journal import journalactivity
+         journalactivity.get_journal().show_journal()
+ 
+     def handle_open_controlpanel(self, event_time):
+-- 
+2.53.0.697.g625c4fb2daa
+
