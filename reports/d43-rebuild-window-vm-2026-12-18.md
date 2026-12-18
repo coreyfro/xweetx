@@ -207,11 +207,19 @@ way it lands inside the boot chain after the trigger at uptime ~18.5 s, and
 
 ## 7. State left behind
 
-- `~/vxo-d40/rootfs.img`: injection + intro seed + D35 hooks restored and
-  verified; **at report time it holds the 2000-entry cold seed — being
-  restored to a clean 200-entry seed for D44 at the end of this run** (the
-  cron-0700 status promised that handoff state). (Part 2b runs under
-  `-snapshot`; nothing it does in-guest persists.)
+- `~/vxo-d40/rootfs.img`: **restored to the clean D44 starting state and
+  verified** — fresh copy from the pristine xo1-v02chat source (the 2000-entry
+  image kept aside as `rootfs.img.2000seed-1797610206`; `run/` and
+  `source.txt` kept as `.pre-200-1797610206`), intro keyfile (nick=Hermes) +
+  owner.key + sshkeys/shim/vxo-session injected, D35 hooks re-injected
+  (INIT-START verified), 200-entry cold DS seed. Independent rdump verify:
+  **exactly 200 uuid entry dirs, 138 prefixes + checksums/version, NO-INDEX**.
+  Why the fresh-copy route: the debugfs-based wipe failed again (seeder VERIFY
+  caught 2000 ≠ 200 — the old 1800 entries survived, the 200 were overwritten
+  in place; this time the 200⊆2000 prefix property could not mask it). The
+  D41-era lesson stands: **debugfs `rm -r` is not trustworthy for datastore
+  wipes — reseed via a fresh copy.** (Part 2b runs under `-snapshot`; nothing
+  it does in-guest persists.)
 - Evidence: smarty `~/d43-results/{run-R1,run-R2,run-R3,run-C1}-*` (first
   batch), `part2a-20261218T152856Z/` (timed switch), `part2b-20261218T155515Z/`
   (the successful cProfile run; earlier part2b dirs are harness-fault
