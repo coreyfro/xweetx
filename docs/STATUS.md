@@ -35,6 +35,11 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **A data-loss bug found in stock Sugar (D47, 2026-12-18):** if an XO loses power while the Journal is
+  rebuilding its index, the next rebuild deletes the half-written entries (122 of 2000 in the VM test). Hermes
+  also made the rebuild 2.5x faster (staged, not in v0.1). The fix for the deletion is now Hermes's top task
+  (D49). My advice: ship v0.1 on `edcc9629` with this listed as a known issue, since OLPC's own images had it
+  too; say if you'd rather wait for the fix.
 - **Memory and Journal checks, in the VM (2026-12-18):** at Home, idle, Sugar uses well under the SPEC's 150 MB
   limit with no swap (D44). Switching views takes about half a second (D46). A big Journal (2000 entries) rebuilds
   its index in about 20 s on an idle VM, and half of that is saving after every entry; Hermes is testing a safer,

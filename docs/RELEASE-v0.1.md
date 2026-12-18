@@ -146,6 +146,11 @@ set under a finger are what the O14 re-run on a freshly written card decides.
 12. **Chat across two XOs** needs a second XO on the bench (O6, optional). Single-XO chat stack is
     in the image (gabble + espeak-ng; Wi-Fi join proven, K4).
 13. **XO-4 is out of scope for v0.1** (O4, owner 2026-12-16); XO-4 rows are P2 / v0.2.
+14. **Journal entries can be lost after a power cut during an index rebuild** (stock Sugar 0.122, found
+   in the VM by D47): if power goes while the datastore is rebuilding its index, the next rebuild treats
+   half-written records as corrupt and deletes those entries (122 of 2000 in the test). It needs an unclean
+   stop during a rebuild, which on an XO follows an earlier unclean stop. Fix in progress (D49, P1, under
+   `patches/ask`); not in v0.1.
 
 ## 6. After the card is written (O16 → O14 → R1)
 
