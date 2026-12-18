@@ -1,0 +1,20 @@
+== per-scenario aggregates (pss/uss kB summed over zygote+zygote-child+client)
+zygote-idle   procs=1 pss_sum=10615 uss_sum=8144 avail=141252 zram_used=1056
+zygote-1      procs=3 pss_sum=37917 uss_sum=23868 avail=136936 zram_used=1056
+zygote-2      procs=5 pss_sum=57239 uss_sum=38892 avail=118152 zram_used=1056
+normal-1      procs=1 pss_sum=29003 uss_sum=19524 avail=142476 zram_used=1056
+normal-2      procs=2 pss_sum=49215 uss_sum=34864 avail=128316 zram_used=1056
+restored      procs=1 pss_sum=10610 uss_sum=8132 avail=144760 zram_used=1056
+== launches
+zygote-1      view-click     0.825s  
+zygote-2      direct          3.47s  
+normal-1      view-click     0.801s  
+normal-2      direct          5.55s  
+== swap counters (cumulative pages since boot)
+pre           pswpin=0 pswpout=179
+zygote-idle   pswpin=0 pswpout=179
+zygote-1      pswpin=0 pswpout=179
+zygote-2      pswpin=0 pswpout=179
+normal-1      pswpin=0 pswpout=179
+normal-2      pswpin=0 pswpout=179
+restored      pswpin=0 pswpout=179
