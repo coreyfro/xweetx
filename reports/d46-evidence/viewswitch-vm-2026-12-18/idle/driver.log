@@ -1,0 +1,24 @@
+[17:20:40] seed verify: entry dirs=200 (expect 200), index dir present=no (expect no)
+[17:20:40] vxo.sh start (display :17)
+vxo: started: qemu pid 3817083, display :17 (bridge 127.0.0.1:6017), ssh 127.0.0.1:2222
+vxo: watch: tail -f /home/redacted/vxo-d40/run/console.log
+vxo: drive: tools/xo-xtest.py against :17   capture: vxo.sh shot
+[17:20:51] guest ssh up after 1s
+[17:20:51] jarabe.main up after 0s more
+[17:21:05] settle check 0: flags=no IndexUpdating-lines ->10 load1=0.45
+[17:21:19] settle check 1: flags=yes IndexUpdating-lines 10->10 load1=0.35
+[17:21:19] settled
+[17:21:19] pre-press screenshot captured (uptime 36.22)
+[17:21:19] timer start (120 s @ 0.1 s, stable 1.0, noise 300)
+[17:21:20] timer REF seen
+[17:21:20] pressed F1 (n=1) post=1797614480.086733187 uptime=37.02
+[17:21:25] pressed F3 (n=1) post=1797614484.526476154 uptime=41.50
+[17:21:29] pressed F1 (n=2) post=1797614489.047707582 uptime=46.02
+[17:21:33] pressed F3 (n=2) post=1797614493.523309699 uptime=50.47
+[17:21:38] pressed F1 (n=3) post=1797614497.989415993 uptime=54.91
+[17:21:42] pressed F3 (n=3) post=1797614502.473306920 uptime=59.42
+[17:21:49] post-press screenshot captured; timer done
+vxo: power-down timed out; TERM
+vxo: stopped (rootfs copy kept in /home/redacted/vxo-d40; rm -rf /home/redacted/vxo-d40 for a clean slate)
+[17:22:13] VM stopped
+[17:22:13] EVIDENCE: /home/redacted/d46-results/idle-20261218T172039Z
