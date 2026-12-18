@@ -1,0 +1,9 @@
+offline dump rdump-post (post-stop, fsck-repaired copy):
+  uuid-entry-dirs=1997 (shard-scoped; expect 2000)
+  uuid-entry-dirs-raw-depth2=2001 (K1 diagnostic)
+  empty-metadata-files=3
+  empty-uid-files=0
+  empty-creation_time-files=3
+  dot-key-leftovers=0
+  quarantine-dir-present=1
+expect: quarantine holds 3 dirs; live=1997

@@ -1,0 +1,16 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+drv: ENTRIES-ON-DISK 2000
+drv: moved index aside
+drv: moved index_updated aside
+drv: moved ds_clean aside
+drv: constructing DataStore() ...
+Index is not up-to-date
+Trigger index rebuild
+drv: constructed at +0.47s (build 0.06s); _index_updating=True
+drv: +2.47s poll index=True updating=True index_updated=False ds_clean=True
+drv: +4.47s poll index=True updating=True index_updated=False ds_clean=True
+drv: +6.48s poll index=True updating=True index_updated=False ds_clean=True
+drv: +8.49s poll index=True updating=False index_updated=True ds_clean=True
+drv: COMPLETE at +8.49s
+drv: SUMMARY arm=S entries_seen=S1 span_s=8.08 doccount=2000 index_updated=True ds_clean=True
+drv: exiting normally

@@ -119,14 +119,37 @@ rebuild windows) are the architect's call, not this patch's.
 
 ## 5. Next (D49 row, remaining checklist items)
 
-- [ ] VM kill proof: 3 kills at different doccounts on the 2000-entry seed;
+- [x] VM kill proof: 3 kills at different doccounts on the 2000-entry seed;
       entry dirs stay 2000 every time; next rebuild lists every
       non-quarantined entry; quarantine count logged. Harness: reuse the
       D47 killrun machinery (smarty `~/d47/`); fresh image copy per A-117 ⑤
       (`~/vxo-d47k/` deletion then goes to the owner — cron deletion wall).
-- [ ] A/B the rebuild time cost of (a); run together with the D47 batching
+      **DONE 2026-12-18** — series arm (0001+0002, the ship configuration;
+      shipped code can't show the proof: D47's killrun-A-ctrl fast-pathed onto
+      the partial index, no next rebuild): kills at doccount 50/700/1500, all
+      2000 entry dirs standing, 0 empty metadata files (vs unfixed 79+78 empty
+      / 122 rmtree'd), every boot-2 REBUILD-TRIGGERED -> doccount 2000;
+      quarantine-handler leg via corrupt injection (C1): 3 zeroed
+      `creation_time` files quarantined + logged (running count), never
+      deleted, next rebuild listed the remaining 1997. Evidence:
+      `reports/d49-data-loss-fix-vm-2026-12-18.md` §2-3 +
+      `reports/d49-evidence/kill-K*/`, `corrupt-C1/`; harness
+      `tools/d49-killrun.sh`.
+- [x] A/B the rebuild time cost of (a); run together with the D47 batching
       patch (series order verified above).
-- [ ] Draft the upstream issue text (owner sends; nothing public from here).
+      **DONE 2026-12-18** — two metrics: driver (index construction): series
+      8.07-8.12 s == batch-only 8.07-8.09 s, (a) adds nothing there; natural
+      span (where (a)'s fsyncs land): batch-only 19.1-20.3 s vs series
+      23.6-26.0 s = median +4.8 s (+24 %), no arm overlap; VM storage is a
+      lower bound (K18 card A/B measures real storage). Evidence:
+      `reports/d49-data-loss-fix-vm-2026-12-18.md` §4 +
+      `reports/d49-evidence/{summary-ab.tsv,summary-natspan-clean.tsv}`;
+      harnesses `tools/d49-ab.sh`, `tools/d49-natspan.sh` + `spol.py`.
+- [x] Draft the upstream issue text (owner sends; nothing public from here).
+      **DONE 2026-12-18** — `patches/upstream-drafts/sugar-datastore-issue-note-unclean-stop-entry-loss.md`
+      (paste-ready title+body, provenance, owner notes; duplicate check via
+      GitHub search API: no existing issue — #21/#23 near-misses unrelated and
+      documented in the draft).
 
 Evidence pointers: smarty `~/d47-results/killrun-B-20261218T190818Z/`
 (`rdump-killed/`, `driver.log`, `boot2-datastore-log.txt`),

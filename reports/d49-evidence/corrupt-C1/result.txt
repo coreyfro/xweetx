@@ -1,0 +1,6 @@
+RESULT corrupt C1:
+  corrupted: 3 entries (creation_time zeroed offline)
+  quarantined live=3 offline=3 (log lines=3; expect 3 each)
+  live-entry-dirs=1997 (expect 1997)  final-doccount=1997 (expect 1997)
+  empty-metadata-files-live=3 (the zeroed ones moved to quarantine)
+  VERDICT: PASS

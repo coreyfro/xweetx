@@ -1,0 +1,1 @@
+drv: SUMMARY arm=S entries_seen=S1 span_s=8.08 doccount=2000 index_updated=True ds_clean=True
