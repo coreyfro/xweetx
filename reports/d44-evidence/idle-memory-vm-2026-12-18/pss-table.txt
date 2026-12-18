@@ -1,0 +1,55 @@
+PSS_kB	RSS_kB	PrivDirty_kB	VmSwap_kB	PID	COMM	CMDLINE
+49589	65876	26600	0	455	python3	python3 -m jarabe.main
+15148	25432	9204	0	574	python3	python3 /usr/bin/datastore-service
+8146	17380	2208	0	549	metacity	metacity --no-force-fullscreen --no-composite
+5156	9572	812	0	577	telepathy-salut	/usr/libexec/telepathy-salut
+4619	7868	972	0	319	NetworkManager	/usr/sbin/NetworkManager --pid-file=/var/run/NetworkManager.pid
+4189	8480	2924	0	437	python3	python3 /usr/bin/d35-watch.py
+3211	6840	2120	0	690	python3	python3 /tmp/d44-mem.py
+2427	6136	588	0	562	mission-control	/usr/libexec/mission-control-5
+1360	2476	484	0	179	udevd	/sbin/udevd
+1186	5480	368	0	556	at-spi2-registr	/usr/libexec/at-spi2-registryd --use-gnome-session
+1181	4548	348	0	585	upowerd	/usr/libexec/upowerd
+944	4876	340	0	496	at-spi-bus-laun	/usr/libexec/at-spi-bus-launcher
+688	1260	336	0	338	chronyd	/usr/sbin/chronyd
+478	1400	116	0	375	avahi-daemon	avahi-daemon: running [xo.local]
+366	1112	88	0	689	dropbear	/usr/sbin/dropbear -R -2 9
+350	1272	236	0	486	dbus-daemon	/usr/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --session
+330	1252	216	0	263	dbus-daemon	/usr/bin/dbus-daemon --system --syslog
+294	1440	100	0	501	dbus-daemon	/usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=
+290	1224	156	0	485	dbus-launch	dbus-launch --exit-with-session sugar
+225	1232	60	0	418	xweetx-session	/bin/sh /usr/bin/xweetx-session
+216	892	52	0	376	avahi-daemon	avahi-daemon: chroot helper
+201	1140	48	0	456	xo-serial-conso	/bin/sh /usr/sbin/xo-serial-console
+185	780	40	0	401	dropbear	/usr/sbin/dropbear -R
+127	980	40	0	685	sleep	sleep 5
+123	996	40	0	452	getty	/sbin/getty -L tty2 0 vt100
+121	948	44	0	1	init	init
+118	984	40	0	75	syslogd	/sbin/syslogd -n -O /var/lib/xo-log/messages -s 256 -b 4
+113	944	36	0	91	klogd	/sbin/klogd -n
+0	0	0	0	9	kworker/u4:0-flush-254:0	[kworker/u4:0-flush-254:0]
+0	0	0	0	8	kworker/0:1-events_power_efficient	[kworker/0:1-events_power_efficient]
+0	0	0	0	7	kworker/0:0H-kblockd	[kworker/0:0H-kblockd]
+0	0	0	0	6	kworker/0:0-events	[kworker/0:0-events]
+0	0	0	0	5	kworker/R-netns	[kworker/R-netns]
+0	0	0	0	4	kworker/R-slub_flushwq	[kworker/R-slub_flushwq]
+0	0	0	0	3	pool_workqueue_release	[pool_workqueue_release]
+0	0	0	0	28	kworker/0:1H	[kworker/0:1H]
+0	0	0	0	27	kworker/R-ext4-rsv-conversion	[kworker/R-ext4-rsv-conversion]
+0	0	0	0	26	jbd2/vda-8	[jbd2/vda-8]
+0	0	0	0	22	kworker/R-ipv6_addrconf	[kworker/R-ipv6_addrconf]
+0	0	0	0	21	kworker/0:2	[kworker/0:2]
+0	0	0	0	201	kworker/u4:2	[kworker/u4:2]
+0	0	0	0	20	kworker/R-mld	[kworker/R-mld]
+0	0	0	0	2	kthreadd	[kthreadd]
+0	0	0	0	19	kworker/u4:1-ext4-rsv-conversion	[kworker/u4:1-ext4-rsv-conversion]
+0	0	0	0	18	kswapd0	[kswapd0]
+0	0	0	0	17	kworker/R-cfg80211	[kworker/R-cfg80211]
+0	0	0	0	16	kworker/R-kblockd	[kworker/R-kblockd]
+0	0	0	0	15	kworker/R-writeback	[kworker/R-writeback]
+0	0	0	0	14	oom_reaper	[oom_reaper]
+0	0	0	0	13	kworker/R-inet_frag_wq	[kworker/R-inet_frag_wq]
+0	0	0	0	12	kdevtmpfs	[kdevtmpfs]
+0	0	0	0	11	ksoftirqd/0	[ksoftirqd/0]
+0	0	0	0	10	kworker/R-mm_percpu_wq	[kworker/R-mm_percpu_wq]
+#TOTALS	PSS=101381kB	RSS=182820kB	PrivDirty=48616kB	VmSwap=0kB	(n=53 procs)

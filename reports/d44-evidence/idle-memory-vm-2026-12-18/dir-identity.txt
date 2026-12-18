@@ -1,0 +1,10 @@
+/home/olpc/.sugar/default/datastore/2f/2f31f7cf-fa43-5b48-ab23-1daec7feb706
+/home/olpc/.sugar/default/datastore/2f/2f42aa1f-ec4f-5d47-a8a8-c4068e418697
+/home/olpc/.sugar/default/datastore/78/781f3193-5e8b-5725-be02-f0db9fa4c648
+/home/olpc/.sugar/default/datastore/78/78a62054-1bc9-5bf6-aab0-a82a5afc0f46
+/home/olpc/.sugar/default/datastore/5c/5cbd2ddd-9021-57f1-80e5-1463f03b4368
+/home/olpc/.sugar/default/datastore/a2/a2e109d7-acb3-5821-bfe2-c87473a321a9
+/home/olpc/.sugar/default/datastore/a7/a70b294a-553e-5c26-9d98-564b70878194
+/home/olpc/.sugar/default/datastore/00/0037f23b-7560-54f9-b890-ff1e885a5384
+/home/olpc/.sugar/default/datastore/00/00277ce5-c914-547c-9f38-560ee28fddcc
+/home/olpc/.sugar/default/datastore/00/0035b423-99ca-5df1-bd81-bdd1eb37138b
