@@ -5,6 +5,14 @@ status, its non-Python dependencies, whether our image has them, size, and an
 estimated cost to add. Rank by value per MiB." Board row D11, P3 DESK, 2 h budget.
 Run: cron-0700 (2026-12-16). Evidence + raw data: `reports/d11-activity-survey-2026-12-16-data/`.
 
+> **Amendment (A-109, 2026-12-18):** D23's audit found this survey's S-rating for
+> **Physics** wrong — its tree hard-imports `pygame` + `Box2D` at top level (pure-Python
+> package imports, outside this survey's scan method). The architect ruled Physics
+> **PARKED, not packaged** (too much weight for a 256 MB XO-1). Wherever this report says
+> "Tier 1", read **"Tier 1 minus Physics"** for the v0.3 wave; the wave that shipped
+> (`sugar-v03a.fragment`, D23) carries the other ten. Row 17 and the lists below are left
+> as recorded; this note is the ruling. See `reports/d23-v03a-tier1-recipes-2026-12-17.md` §5.
+
 ## 1. Method — how "most used" was chosen, and its limits
 
 There is **no live usage telemetry** for Sugar activities. The old store
@@ -168,6 +176,8 @@ than a 2 MB S-add):
   est. image delta +8–12 MB pyc+assets):** Speak, Record, Log, Measure,
   ImageViewer, Portfolio, Abacus, Physics, Pippy, Chart, Clock. Speak and
   Pippy lead on value; the rest close out the classic classroom set cheaply.
+  *(A-109: Physics excluded — PARKED; the shipped wave is Tier 1 minus Physics.
+  See the amendment at the top of this report.)*
   Each is one `olpc-sugar-activity.mk`-shape recipe + one fragment line; the
   existing nine recipes are the template, and the v02chat build battery
   (import probe, check-elf, no-keys, smoke) extends naturally.

@@ -201,6 +201,81 @@ what to strip when sending.
 **Status:** rides the next build via BR2_GLOBAL_PATCH_DIR (never a respin by itself); no
 image carries it yet. Issue text: `sugar-issue-note-bundlelauncher-nameerror.md`.
 
+## Upstream drafts for sugar 0001-0004 (2026-12-17, D34, A-109) — owner sends
+
+All four live sugar3 patches judged **upstream-worthy** (verdicts + reasons in
+`reports/d34-upstream-drafts-sugar-0001-0004-2026-12-17.md`). Unlike the D31 set these
+are not byte copies: the commit messages carried internal references (A-notes, build-tree
+paths, image names), so each draft keeps the live patch's diff with only the message
+reworded and — in 0001/0002/0004 — one inline comment generalised. Every draft was
+apply-tested with `patch -p1` against pristine tarballs whose sha256 match the repo pins
+(`f3128a5b…` sugar v0.122; `a41cf5f7…` sugar-toolkit-gtk3 v0.122), and each draft's diff
+was line-compared against the live patch (drift = exactly the reworded comment lines,
+listed per patch in the report).
+
+### sugar-0001-load-view-source-view-help-and-keyboard-module-when-used.patch
+
+**Recipient:** sugarlabs/sugar (`src/jarabe/main.py`, `view/palettes.py`, `view/viewhelp.py`).
+**Why:** three optional GI libraries (WebKit2 4.1, GtkSource 3.0, Xkl 1.0) are imported
+at start-up through unguarded `gi.require_version` calls — any one missing and the shell
+cannot start at all. Lazy-load each on use; hide View Help when WebKit2 4.1 is absent;
+log-and-carry-on for Xkl. Generic robustness fix; our motivation (no WebKit2 on the
+XO-1: it needs SSE2) is one instance of the class.
+**Provenance:** live `patches/global/sugar3/0001-…` (2026-12-08); diff drift = 1 comment
+(2 lines). Apply-tested clean.
+**Status:** ships in every build since 2026-12-08 incl. the v0.1 candidate line.
+Issue text: `sugar-issue-note-lazy-load-optional-gi-modules.md`.
+
+### sugar-0002-set-the-brightness-without-pkexec-when-the-user-may.patch
+
+**Recipient:** sugarlabs/sugar (`src/jarabe/model/brightness.py`).
+**Why:** the brightness model hard-requires polkit — `pkexec sugar-backlight-setup` at
+shell start raised `GLib.Error` and stopped the shell on systems without it. Find the
+backlight directly, read/write sysfs in-process, pkexec only as fallback, warn instead of
+raising. Systems with polkit behave as before.
+**Provenance:** live `patches/global/sugar3/0002-…` (2026-12-09); diff drift = 1 comment
+(2 lines); polkit paragraph of the message generalised. Apply-tested clean.
+**Status:** hardware-proven — K17 on the bench XO-1 (no polkit in the image): F9 walks
+the backlight 15→0 clamped, one F10 restores, through this direct path.
+Issue text: `sugar-issue-note-brightness-without-polkit.md`.
+
+### sugar-0003-make-the-profile-with-a-key-type-openssh-still-has.patch (+ toolkit companion)
+
+**Recipients:** sugarlabs/sugar (`src/jarabe/intro/window.py`, `bin/sugar.in`) **and**
+sugarlabs/sugar-toolkit-gtk3 (`src/sugar3/profile.py`).
+**Why:** the intro made the identity key with `ssh-keygen -t dsa`; OpenSSH 10 removed
+DSA, so on a current system the profile never became valid and the intro looped. Try
+ed25519 → rsa → dsa. Plus: without dconf, GSettings lived only in memory and the intro's
+nick/colour were lost each start — select GLib's keyfile backend when the dconf GIO
+module is absent.
+**Dependency (important):** the shell patch alone breaks profile validation on an older
+toolkit (it generates keys the old `profile.py` cannot read). The toolkit companion
+(byte copy of `package/sugar-toolkit-gtk3/0003-…`, which widens `profile.py` to accept
+`ssh-dss`/`ssh-ed25519`/`ssh-rsa`) is safe standalone; **send both, toolkit side first or
+simultaneously**, and cross-link the two issues.
+**Provenance:** shell diff byte-identical to live `patches/global/sugar3/0003-…` (0
+drift lines; message reworded only to name the companion repo); toolkit draft is a byte
+copy. Both apply-tested clean against their pinned pristine tarballs.
+**Status:** ships in every build since 2026-12-09; V01-NOTES facts block: intro runs once
+on hardware, later boots go straight to the home view.
+Issue text: `sugar-issue-note-profile-key-type-and-keyfile-backend.md` (both repos).
+
+### sugar-0004-call-res_init-instead-of-the-glibc-internal-__res_init.patch
+
+**Recipient:** sugarlabs/sugar (`src/jarabe/model/network.py`).
+**Why:** the SL#1940 resolver-cache flush does `CDLL('libc.so.6')` +
+`getattr(libc, '__res_init')`; `__res_init` is glibc-internal and musl does not export
+it, so the `AttributeError` is swallowed by the bare `except` and every join silently
+skips the flush on musl systems. Use the POSIX name `res_init`, which both libc families
+export. Verified on musl hardware (binary scan + live CDLL test; the soname resolves,
+only the symbol was wrong).
+**Provenance:** live `patches/global/sugar3/0004-…` (2026-12-13); diff drift = 1 comment
+(2 lines); message drops the internal build-tree reference, keeps the verification facts.
+Apply-tested clean. Same-file heads-up: the D31 set's 0007 also touches `network.py`
+(different region, no overlap).
+**Status:** ships in every build since 2026-12-13 incl. the v0.1 candidate line.
+Issue text: `sugar-issue-note-musl-res-init.md`.
+
 ## Rejected / dropped
 
 See `rejected/REJECTED.md`: 0001 adhoc-autoconnect (rejected by A-30 — classroom mesh
