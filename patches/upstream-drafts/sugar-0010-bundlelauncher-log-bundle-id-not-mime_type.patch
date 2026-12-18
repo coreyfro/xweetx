@@ -1,0 +1,50 @@
+From 0000000000000000000000000000000000000000
+From: XWEETX project <hermes@agent.local>
+Date: Thu, 17 Dec 2026 17:06:22 -0800
+Subject: [PATCH] bundlelauncher: log the bundle_id that was not found, not an
+ unbound mime_type
+
+ACCEPTED by A-106 (2026-12-18): rides the next build via BR2_GLOBAL_PATCH_DIR
+(patches/global/sugar3/), never a respin by itself. D19 census finding; was
+proposed under patches/ask/ per the D16/D18 precedent until the ruling.
+
+jarabe/journal/bundlelauncher.py get_bundle(): on the bundle_id path,
+when the registry does not know the bundle, the warning references
+mime_type - a local that is only assigned on the object_id branch. The
+error path therefore raises NameError instead of logging and returning
+None, and even the intended message would have shown the wrong value
+(the text says "bundle_id %s"). Reachable whenever something asks to
+launch a bundle id the registry does not carry (e.g. a Journal object
+whose activity bundle is gone).
+
+Fix: pass bundle_id, which is the value the message names and is bound
+on this path. One line, no API change, no behaviour change on the happy
+paths.
+
+D19 evidence (reports/d19-cython-jarabe-2026-12-17.md): this module is
+the ONLY jarabe leaf that fails Cython transpile ("local variable
+'mime_type' referenced before assignment", Cython 3.3.2 treats the
+possibly-unbound local as an error); with the fix it transpiles and
+compiles clean, taking the census to 122/122 transpile and 110/110
+leaf builds. N19's strict hook would otherwise have to skip it (like
+v02cy skips webactivity) or fail the build.
+---
+ src/jarabe/journal/bundlelauncher.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/jarabe/journal/bundlelauncher.py b/src/jarabe/journal/bundlelauncher.py
+index 0fec898..59da6f8 100644
+--- a/src/jarabe/journal/bundlelauncher.py
++++ b/src/jarabe/journal/bundlelauncher.py
+@@ -45,7 +45,7 @@ def get_bundle(bundle_id=None, object_id=None):
+     bundle = bundleregistry.get_registry().get_bundle(bundle_id)
+     if bundle is None:
+         logging.warning('Activity with the bundle_id %s was not found',
+-                        mime_type)
++                        bundle_id)
+         return None
+     return bundle
+ 
+-- 
+2.47.3
+

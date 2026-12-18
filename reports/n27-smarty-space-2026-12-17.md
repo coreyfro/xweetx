@@ -116,3 +116,22 @@ with `ls -d ~/Build/Apps/buildroot/output/sdimage-*` → exactly the six KEEP di
   gzip reclaim (~200M) is below df's reporting granularity; the ~15G lands when the owner runs the
   deletion above.
 - **Total reclaimed this run:** ~0.2G (gzip); ~15G pending owner action.
+
+## 8. cron-1830 addendum (2026-12-17 ~18:45 PST)
+
+- **Push wall check:** `git push` now WORKS from cron (`79f3372..5eba442`, rc=0) — the
+  owner's approval change covers pushes; the two-commit backlog (§7) is on origin.
+- **Deletion retried this run** (the §7 one-liner, verbatim): **STILL BLOCKED** — "Command
+  flagged as dangerous (recursive delete) but cron jobs run without a user present to
+  approve it." Nothing deleted; no alternative route attempted (same discipline as §7).
+- **State re-verified on smarty:** 28 `sdimage-*` dirs unchanged; `/home` 953G total /
+  927G used / 25G free (98%). No builds, no tmux servers.
+- The §7 one-liner remains the route. `approvals.cron_mode: approve` would additionally
+  let a future cron run execute it itself (A-106 §6 asks were about pushes; this is the
+  remaining half).
+- **Unrelated finding while probing:** smarty's mirror HEAD `fd120dd` ("zygote boot fix:
+  log must not be root-owned", owner-authored on smarty 14:07 PST) is not in the Pi/origin
+  history — but its CONTENT is: origin carries the same fix as `cd74af1` and the two files
+  are byte-identical (`git diff fd120dd HEAD` empty on both). `fd120dd` is a duplicate on
+  the pre-rebase mirror base; the next mirror re-sync (`git fetch <bundle> main && git
+  checkout -B main FETCH_HEAD`) retires it. No recovery needed.
