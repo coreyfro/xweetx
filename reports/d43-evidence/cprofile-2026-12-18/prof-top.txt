@@ -1,0 +1,57 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+== STATS HEADER ==
+func count: 1398
+
+== TOP 15 BY CUMULATIVE ==
+Fri Dec 18 15:56:56 2026    /tmp/d43c/d43-prof.out
+
+         333651 function calls (331684 primitive calls) in 21.123 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1398 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     87/1    0.068    0.001   21.122   21.122 {built-in method builtins.exec}
+        1    0.001    0.001   21.121   21.121 /tmp/d43c/drv.py:1(<module>)
+        1    0.439    0.439   20.054   20.054 /usr/lib/python3.14/site-packages/gi/overrides/GLib.py:559(run)
+     2000    0.049    0.000   19.580    0.010 /usr/lib/python3.14/site-packages/carquinyol/datastore.py:202(<lambda>)
+     2000    0.192    0.000   19.530    0.010 /usr/lib/python3.14/site-packages/carquinyol/datastore.py:205(__update_index_cb)
+     2000    0.122    0.000   14.774    0.007 /usr/lib/python3.14/site-packages/carquinyol/indexstore.py:300(store)
+     2002    0.142    0.000   12.123    0.006 /usr/lib/python3.14/site-packages/carquinyol/indexstore.py:398(_flush)
+     2002    9.327    0.005    9.327    0.005 {built-in method xapian._xapian.WritableDatabase_commit}
+     2000    0.366    0.000    3.533    0.002 /usr/lib/python3.14/site-packages/carquinyol/metadatastore.py:67(retrieve)
+     2000    3.067    0.002    3.067    0.002 {built-in method carquinyol.metadatareader.retrieve}
+     4005    0.090    0.000    2.596    0.001 /usr/lib/python3.14/site-packages/carquinyol/indexstore.py:380(_set_index_updated)
+     2000    0.125    0.000    1.255    0.001 /usr/lib/python3.14/site-packages/carquinyol/indexstore.py:74(index_document)
+     2002    1.105    0.001    1.105    0.001 {built-in method posix.fsync}
+     4000    0.080    0.000    0.966    0.000 /usr/lib/python3.14/site-packages/carquinyol/indexstore.py:291(contains)
+    158/4    0.006    0.000    0.949    0.237 <frozen importlib._bootstrap>:1360(_find_and_load)
+
+
+
+== TOP 15 BY TOTTIME ==
+Fri Dec 18 15:56:56 2026    /tmp/d43c/d43-prof.out
+
+         333651 function calls (331684 primitive calls) in 21.123 seconds
+
+   Ordered by: internal time
+   List reduced from 1398 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     2002    9.327    0.005    9.327    0.005 {built-in method xapian._xapian.WritableDatabase_commit}
+     2000    3.067    0.002    3.067    0.002 {built-in method carquinyol.metadatareader.retrieve}
+     2002    1.105    0.001    1.105    0.001 {built-in method posix.fsync}
+     2000    0.722    0.000    0.722    0.000 {built-in method xapian._xapian.WritableDatabase_add_document}
+     2012    0.651    0.000    0.658    0.000 {built-in method _io.open}
+     6807    0.530    0.000    0.530    0.000 {built-in method posix.stat}
+     4000    0.508    0.000    0.508    0.000 {built-in method xapian._xapian.Database__postlist_begin}
+        1    0.439    0.439   20.054   20.054 /usr/lib/python3.14/site-packages/gi/overrides/GLib.py:559(run)
+     2000    0.366    0.000    3.533    0.002 /usr/lib/python3.14/site-packages/carquinyol/metadatastore.py:67(retrieve)
+    18000    0.332    0.000    0.332    0.000 {built-in method xapian._xapian.TermGenerator_index_text}
+    20000    0.285    0.000    0.805    0.000 /usr/lib/python3.14/site-packages/carquinyol/indexstore.py:114(_index_property)
+     2000    0.225    0.000    0.225    0.000 {built-in method posix.remove}
+     2002    0.205    0.000    0.205    0.000 {method 'close' of '_io.TextIOWrapper' objects}
+     2000    0.192    0.000   19.530    0.010 /usr/lib/python3.14/site-packages/carquinyol/datastore.py:205(__update_index_cb)
+     2002    0.142    0.000   12.123    0.006 /usr/lib/python3.14/site-packages/carquinyol/indexstore.py:398(_flush)
+
+
