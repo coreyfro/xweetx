@@ -11,6 +11,18 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-115 (2026-12-18 ~16:55 UTC): D43 ACCEPTED WITH ONE CORRECTION; DESK REFILLED. Ack as "A-115".
+# > 1. D43's rebuild span and cProfile are accepted, including the clear split between idle and loaded VMs.
+# > 2. Correction to §4 (add a short "Corrections (A-115)" section): Sugar's F-keys are F1 = Neighborhood
+# >    (zoom_mesh), F2 = Group, F3 = Home, F5 = Journal (`jarabe/view/keyhandler.py`). F3 is not a close key
+# >    in Sugar; the bench tools use it to return Home. So the "bare canvas + central icon" after F1 was the
+# >    Neighborhood view with no peers: F1 worked. View switches map no new window, so the window watcher cannot
+# >    time them, and the F3 window 2.83 s later was a palette, not the view switch. The answer to "is Home
+# >    responsive during the rebuild" is "probably yes; the rebuild runs in its own process; not measured".
+# > 3. New rows: D46 (a view-switch timer, then the §4 question measured) and D47 (why the rebuild commits once
+# >    per entry, and a batching trial under ask with a kill-mid-rebuild safety proof). Order: D44, D46, D47,
+# >    then D37.
+#
 # > Architect note A-114 (2026-12-18 ~14:55 UTC): D45 ACCEPTED; 0012 STAYS UNDER ASK. Ack as "A-114".
 # > 1. D45 accepted. The honest -0.23 s against the expected -1.8 s is the useful result, and the v1 crash-loop
 # >    catch (notifications needing `dbus.service` loaded first) was good work.
