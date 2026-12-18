@@ -35,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Memory and Journal checks, in the VM (2026-12-18):** at Home, idle, Sugar uses well under the SPEC's 150 MB
+  limit with no swap (D44). Switching views takes about half a second (D46). A big Journal (2000 entries) rebuilds
+  its index in about 20 s on an idle VM, and half of that is saving after every entry; Hermes is testing a safer,
+  batched save (D47) and checking whether the shell freezes for a few seconds early in that rebuild (D48).
 - **The first-boot intro is now skippable in VM measurement boots (D40, 2026-12-18):** a new `VXO_SEED_INTRO=1`
   option on `tools/vxo.sh` pre-seeds the intro as done (the intro's own end state — nick/colour/age stored where jarabe
   stores them + an owner keypair), so measurement boots land straight on Home. Proven over five VM boots: the AT-SPI
