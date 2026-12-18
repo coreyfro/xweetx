@@ -4,6 +4,11 @@
 #
 # usage: vxo.sh start | stop | status | shot [out.png] | ssh [command...]
 #
+# VXO_SEED_INTRO=1 on start: pre-seed the first-boot intro as done for the
+# session user (D40) — writes the intro's own end state (GSettings keyfile +
+# owner keypair) into the throwaway copy, so measurement boots go straight
+# to Home. Harness only; no built image changes. See seed_intro below.
+#
 # Unprivileged by design: no libvirt, no KVM, no sudo. QEMU TCG, -cpu pentium2
 # (closest QEMU model to the Geode LX — it has the CMOV the Geode has), -m 256,
 # -smp 1, under `nice`. Never touches the model server or MemoryMax (warns if
@@ -52,6 +57,7 @@ VXO_SRC=${VXO_SRC:-$HOME/Build/Apps/buildroot/output/sdimage-v02chat-c1ddc867/in
 VXO_KERNEL=${VXO_KERNEL:-$HOME/Build/Apps/xweetx/output/qemu-xo1-kernel/arch/x86/boot/bzImage}
 VXO_DISPLAY=${VXO_DISPLAY:-17}
 VXO_SSH_PORT=${VXO_SSH_PORT:-2222}
+VXO_SEED_INTRO=${VXO_SEED_INTRO:-0}   # D40: pre-seed the first-boot intro as done (see seed_intro)
 VXO_SSH_DIR=${VXO_SSH_DIR:-$HOME/.ssh}
 VXO_PUBKEY=${VXO_PUBKEY:-$VXO_SSH_DIR/id_ed25519.pub}
 VXO_PUBKEY_FILES=${VXO_PUBKEY_FILES:-}
@@ -117,6 +123,88 @@ cleanup_partial() {
 dwrite() {
     "$DBFS" -w -R "rm $2" "$IMG" >/dev/null 2>&1 || true
     "$DBFS" -w -R "write $1 $2" "$IMG" >/dev/null 2>&1 || die "debugfs write failed: $2"
+}
+
+# D40 (VXO_SEED_INTRO=1): pre-seed the first-boot intro as done for the
+# session user, in the COPY only. Writes exactly the state jarabe's own
+# intro writes (source of truth, sugar3/jarabe 0.122 — do not guess):
+#   * jarabe/intro/__init__.py check_profile() -> Profile.is_valid():
+#       non-empty nick + color (GSettings org.sugarlabs.user) AND a
+#       parseable owner.key.pub + owner.key under env.get_profile_path()
+#       (= $SUGAR_HOME/$SUGAR_PROFILE, default ~/.sugar/default).
+#       _load_pubkey/_hash_private_key accept OpenSSH ed25519/RSA keys.
+#   * main.py _check_group_label() -> check_group_label(): non-empty
+#       GSettings group-label (else the age page still shows).
+#   * GSettings storage: this image ships NO dconf; glib's keyfile backend
+#     default file is $XDG_CONFIG_HOME/glib-2.0/settings/keyfile, section =
+#     schema path minus the "/" prefix -> [org/sugarlabs/user]. The export
+#     appended to /etc/default/xweetx-session pins GSETTINGS_BACKEND=keyfile
+#     for the session process tree (su without - preserves the environment),
+#     so the seed is read deterministically whatever the runtime default
+#     would be, and survives the D35-inject vxo-session overwrite.
+# nick/color/gender/birth-timestamp/group-label use the intro's own value
+# shapes (color "#stroke,#fill" per the schema; age 7 <-> '2nd Grade' per
+# jarabe/intro/agepicker.py + data/group-labels.defaults).
+# Harness only: every write lands in the throwaway copy; no built image
+# changes. Idempotent per copy (the injected marker gates re-runs).
+seed_intro() {
+    local T=$1 uid=1000
+    command -v ssh-keygen >/dev/null 2>&1 || die "ssh-keygen not found (needed by seed_intro)"
+    info "seeding the intro as done (D40): keyfile + owner keypair, copy only"
+
+    # the GSettings keyfile (olpc's home; XDG_CONFIG_HOME defaults to ~/.config)
+    local bt=$(python3 -c 'import time; print(int(time.time() - 7 * 365 * 24 * 60 * 60))')
+    cat > "$T/keyfile" <<EOF
+# D40 seed (tools/vxo.sh VXO_SEED_INTRO) — the intro's own end state.
+[org/sugarlabs/user]
+nick='Hermes'
+color='#AC32FF,#9A5200'
+gender=''
+birth-timestamp=$bt
+group-label='2nd Grade'
+EOF
+
+    # the profile keypair is_valid() requires (ed25519: DSA is gone, see profile.py)
+    ssh-keygen -q -t ed25519 -N "" -C "d40-seed@vxo" -f "$T/owner.key" >/dev/null || die "seed_intro: ssh-keygen failed"
+
+    # directories (debugfs mkdir is one level at a time; existing is fine)
+    local d
+    for d in /home/olpc/.config /home/olpc/.config/glib-2.0 /home/olpc/.config/glib-2.0/settings \
+             /home/olpc/.sugar /home/olpc/.sugar/default; do
+        "$DBFS" -w -R "mkdir $d" "$IMG" >/dev/null 2>&1 || true
+        "$DBFS" -w -R "set_inode_field $d uid $uid" "$IMG" >/dev/null 2>&1 || true
+        "$DBFS" -w -R "set_inode_field $d gid $uid" "$IMG" >/dev/null 2>&1 || true
+        "$DBFS" -R "stat $d" "$IMG" 2>/dev/null | grep -q "Type: directory" || die "seed_intro: mkdir $d failed"
+    done
+
+    # the two files, owned by the session user
+    dwrite "$T/keyfile"    /home/olpc/.config/glib-2.0/settings/keyfile
+    "$DBFS" -w -R "sif /home/olpc/.config/glib-2.0/settings/keyfile mode 0100644" "$IMG" >/dev/null
+    dwrite "$T/owner.key"    /home/olpc/.sugar/default/owner.key
+    "$DBFS" -w -R "sif /home/olpc/.sugar/default/owner.key mode 0100600" "$IMG" >/dev/null
+    dwrite "$T/owner.key.pub" /home/olpc/.sugar/default/owner.key.pub
+    "$DBFS" -w -R "sif /home/olpc/.sugar/default/owner.key.pub mode 0100644" "$IMG" >/dev/null
+    for f in /home/olpc/.config/glib-2.0/settings/keyfile \
+             /home/olpc/.sugar/default/owner.key /home/olpc/.sugar/default/owner.key.pub; do
+        "$DBFS" -w -R "set_inode_field $f uid $uid" "$IMG" >/dev/null 2>&1 || true
+        "$DBFS" -w -R "set_inode_field $f gid $uid" "$IMG" >/dev/null 2>&1 || true
+        "$DBFS" -R "stat $f" "$IMG" 2>/dev/null | grep -q "Inode:" || die "seed_intro: verify $f"
+    done
+
+    # pin the keyfile backend for the session process tree (see comment above)
+    "$DBFS" -R "cat /etc/default/xweetx-session" "$IMG" > "$T/xs" 2>/dev/null || : > "$T/xs"
+    grep -q "GSETTINGS_BACKEND" "$T/xs" || {
+        {
+            echo ""
+            echo "# --- D40 intro seed: pin the keyfile backend (tools/vxo.sh) ---"
+            echo "export GSETTINGS_BACKEND=keyfile"
+        } >> "$T/xs"
+        dwrite "$T/xs" /etc/default/xweetx-session
+        "$DBFS" -w -R "sif /etc/default/xweetx-session mode 0100644" "$IMG" >/dev/null
+    }
+    "$DBFS" -R "cat /etc/default/xweetx-session" "$IMG" 2>/dev/null | grep -q "GSETTINGS_BACKEND=keyfile" \
+        || die "seed_intro: backend export not visible"
+    info "seeded: keyfile (nick=Hermes, 2nd Grade) + owner.key pair + GSETTINGS_BACKEND=keyfile"
 }
 
 do_start() {
@@ -209,6 +297,8 @@ EOF
         "$DBFS" -R "stat /usr/bin/vxo-session" "$IMG" 2>/dev/null | grep -q "Mode:.*0755" || die "injection failed (vxo-session)"
         "$DBFS" -R "stat /etc/default/xweetx-session" "$IMG" 2>/dev/null | grep -q "Mode:" || die "injection failed (xweetx-session shim)"
         [ ! -s "$T/sshkeys.pub" ] || "$DBFS" -R "stat /boot/sshkeys.pub" "$IMG" 2>/dev/null | grep -q "Mode:" || die "injection failed (sshkeys.pub)"
+        # D40: optional intro pre-seed (same once-per-copy phase)
+        [ "$VXO_SEED_INTRO" = 1 ] && seed_intro "$T"
         rm -rf "$T"; touch "$RUN/injected"
         info "injected: /boot/sshkeys.pub + xweetx-session shim + vxo-session (copy only)"
     fi
