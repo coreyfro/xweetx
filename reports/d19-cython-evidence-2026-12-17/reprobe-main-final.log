@@ -1,0 +1,13 @@
+cleared stale log dirs: ['shell.log']
+--- arm compiled(work1): rc=1, stdout=''
+    shell.log[1797555731] last lines:
+        File "/usr/lib/python3/dist-packages/gi/__init__.py", line 122, in require_version
+          raise ValueError('Namespace %s not available' % namespace)
+      ValueError: Namespace Wnck not available
+      RESULT IMPORT_FAIL jarabe.main
+--- arm control(pristine): rc=1, stdout=''
+    shell.log[1797555733] last lines:
+        File "/usr/lib/python3/dist-packages/gi/__init__.py", line 122, in require_version
+          raise ValueError('Namespace %s not available' % namespace)
+      ValueError: Namespace Wnck not available
+      RESULT IMPORT_FAIL jarabe.main

@@ -1,0 +1,1078 @@
+{
+ "generated": "2026-12-17T16:53:24-0800",
+ "totals": {
+  "py": {
+   "bytes": 1137812,
+   "files": 122
+  },
+  "pyc": {
+   "bytes": 1640675,
+   "files": 122
+  },
+  "so": {
+   "bytes": 19571048,
+   "files": 109
+  }
+ },
+ "n19_delta_model_bytes": 17937011,
+ "subpackages": {
+  "(top)": {
+   "py": 25261,
+   "pyc": 38120,
+   "so": 600216,
+   "mods": 5,
+   "built": 4,
+   "delta_if_shipped": 562561
+  },
+  "controlpanel": {
+   "py": 38697,
+   "pyc": 57532,
+   "so": 753824,
+   "mods": 6,
+   "built": 5,
+   "delta_if_shipped": 696473
+  },
+  "desktop": {
+   "py": 219314,
+   "pyc": 325355,
+   "so": 3569888,
+   "mods": 19,
+   "built": 18,
+   "delta_if_shipped": 3244709
+  },
+  "frame": {
+   "py": 119330,
+   "pyc": 181196,
+   "so": 2539224,
+   "mods": 16,
+   "built": 15,
+   "delta_if_shipped": 2358449
+  },
+  "intro": {
+   "py": 29253,
+   "pyc": 52252,
+   "so": 673456,
+   "mods": 5,
+   "built": 4,
+   "delta_if_shipped": 622430
+  },
+  "journal": {
+   "py": 275229,
+   "pyc": 406468,
+   "so": 4182520,
+   "mods": 20,
+   "built": 18,
+   "delta_if_shipped": 3778415
+  },
+  "model": {
+   "py": 285125,
+   "pyc": 370734,
+   "so": 4282528,
+   "mods": 26,
+   "built": 24,
+   "delta_if_shipped": 3912780
+  },
+  "util": {
+   "py": 19537,
+   "pyc": 24805,
+   "so": 466520,
+   "mods": 6,
+   "built": 4,
+   "delta_if_shipped": 442183
+  },
+  "view": {
+   "py": 115396,
+   "pyc": 170221,
+   "so": 2268368,
+   "mods": 16,
+   "built": 15,
+   "delta_if_shipped": 2098320
+  },
+  "webservice": {
+   "py": 10670,
+   "pyc": 13992,
+   "so": 234504,
+   "mods": 3,
+   "built": 2,
+   "delta_if_shipped": 220691
+  }
+ },
+ "per_module": {
+  "jarabe": {
+   "py": 962,
+   "pyc": 465,
+   "so": 0,
+   "is_init": true,
+   "built": false,
+   "transpiled": true
+  },
+  "jarabe.apisocket": {
+   "py": 11328,
+   "pyc": 18964,
+   "so": 229200,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.config": {
+   "py": 189,
+   "pyc": 373,
+   "so": 72392,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.controlpanel": {
+   "py": 677,
+   "pyc": 181,
+   "so": 0,
+   "is_init": true,
+   "built": false,
+   "transpiled": true
+  },
+  "jarabe.controlpanel.cmd": {
+   "py": 6031,
+   "pyc": 6187,
+   "so": 148432,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.controlpanel.gui": {
+   "py": 21450,
+   "pyc": 35827,
+   "so": 292096,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.controlpanel.inlinealert": {
+   "py": 2747,
+   "pyc": 3898,
+   "so": 81976,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.controlpanel.sectionview": {
+   "py": 2736,
+   "pyc": 3200,
+   "so": 81856,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.controlpanel.toolbar": {
+   "py": 5056,
+   "pyc": 8239,
+   "so": 149464,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop": {
+   "py": 677,
+   "pyc": 176,
+   "so": 0,
+   "is_init": true,
+   "built": false,
+   "transpiled": true
+  },
+  "jarabe.desktop.activitieslist": {
+   "py": 28610,
+   "pyc": 46341,
+   "so": 360488,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.activitychooser": {
+   "py": 11874,
+   "pyc": 19301,
+   "so": 219136,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.favoriteslayout": {
+   "py": 24486,
+   "pyc": 28740,
+   "so": 298048,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.favoritesview": {
+   "py": 27817,
+   "pyc": 42703,
+   "so": 365424,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.friendview": {
+   "py": 3275,
+   "pyc": 4640,
+   "so": 82320,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.grid": {
+   "py": 7590,
+   "pyc": 10161,
+   "so": 150768,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.groupbox": {
+   "py": 2796,
+   "pyc": 3803,
+   "so": 82368,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.homebackgroundbox": {
+   "py": 3406,
+   "pyc": 4560,
+   "so": 148960,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.homebox": {
+   "py": 7769,
+   "pyc": 10877,
+   "so": 150632,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.homewindow": {
+   "py": 11109,
+   "pyc": 18825,
+   "so": 218384,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.keydialog": {
+   "py": 10611,
+   "pyc": 17269,
+   "so": 219184,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.meshbox": {
+   "py": 23838,
+   "pyc": 35565,
+   "so": 294440,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.networkviews": {
+   "py": 30653,
+   "pyc": 44751,
+   "so": 361056,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.schoolserver": {
+   "py": 5518,
+   "pyc": 9052,
+   "so": 150784,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.snowflakelayout": {
+   "py": 4492,
+   "pyc": 6983,
+   "so": 151160,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.transitionbox": {
+   "py": 2383,
+   "pyc": 3370,
+   "so": 82376,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.viewcontainer": {
+   "py": 2821,
+   "pyc": 3953,
+   "so": 82472,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.desktop.viewtoolbar": {
+   "py": 9589,
+   "pyc": 14285,
+   "so": 151888,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame": {
+   "py": 824,
+   "pyc": 421,
+   "so": 0,
+   "is_init": true,
+   "built": false,
+   "transpiled": true
+  },
+  "jarabe.frame.activitiestray": {
+   "py": 35609,
+   "pyc": 55909,
+   "so": 428720,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame.clipboard": {
+   "py": 6241,
+   "pyc": 8298,
+   "so": 150328,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame.clipboardicon": {
+   "py": 8084,
+   "pyc": 12054,
+   "so": 152576,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame.clipboardmenu": {
+   "py": 9092,
+   "pyc": 13110,
+   "so": 150776,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame.clipboardobject": {
+   "py": 4314,
+   "pyc": 6844,
+   "so": 151320,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame.clipboardpanelwindow": {
+   "py": 5159,
+   "pyc": 5941,
+   "so": 148272,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame.clipboardtray": {
+   "py": 7148,
+   "pyc": 9855,
+   "so": 151416,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame.devicestray": {
+   "py": 1901,
+   "pyc": 2430,
+   "so": 81880,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame.eventarea": {
+   "py": 5225,
+   "pyc": 8564,
+   "so": 151368,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame.frame": {
+   "py": 9230,
+   "pyc": 14814,
+   "so": 222208,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame.frameinvoker": {
+   "py": 1345,
+   "pyc": 1519,
+   "so": 81048,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame.framewindow": {
+   "py": 5684,
+   "pyc": 9480,
+   "so": 150376,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame.friendstray": {
+   "py": 4312,
+   "pyc": 6684,
+   "so": 149616,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame.notification": {
+   "py": 10966,
+   "pyc": 19787,
+   "so": 220984,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.frame.zoomtoolbar": {
+   "py": 4196,
+   "pyc": 5486,
+   "so": 148336,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.intro": {
+   "py": 478,
+   "pyc": 1226,
+   "so": 0,
+   "is_init": true,
+   "built": false,
+   "transpiled": true
+  },
+  "jarabe.intro.agepicker": {
+   "py": 9847,
+   "pyc": 17356,
+   "so": 220312,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.intro.colorpicker": {
+   "py": 1572,
+   "pyc": 2243,
+   "so": 81568,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.intro.genderpicker": {
+   "py": 3256,
+   "pyc": 5008,
+   "so": 148960,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.intro.window": {
+   "py": 14100,
+   "pyc": 26419,
+   "so": 222616,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal": {
+   "py": 679,
+   "pyc": 176,
+   "so": 0,
+   "is_init": true,
+   "built": false,
+   "transpiled": true
+  },
+  "jarabe.journal.bundlelauncher": {
+   "py": 2606,
+   "pyc": 2187,
+   "so": 0,
+   "is_init": false,
+   "built": false,
+   "transpiled": false
+  },
+  "jarabe.journal.detailview": {
+   "py": 3968,
+   "pyc": 6706,
+   "so": 149360,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.expandedentry": {
+   "py": 22356,
+   "pyc": 36724,
+   "so": 291096,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.iconmodel": {
+   "py": 4350,
+   "pyc": 6903,
+   "so": 151224,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.iconview": {
+   "py": 12182,
+   "pyc": 20238,
+   "so": 221064,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.journalactivity": {
+   "py": 26801,
+   "pyc": 40626,
+   "so": 363832,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.journalentrybundle": {
+   "py": 3136,
+   "pyc": 4203,
+   "so": 82336,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.journaltoolbox": {
+   "py": 41721,
+   "pyc": 61632,
+   "so": 498760,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.journalwindow": {
+   "py": 1233,
+   "pyc": 1260,
+   "so": 80944,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.keepicon": {
+   "py": 2443,
+   "pyc": 3612,
+   "so": 81768,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.listmodel": {
+   "py": 10496,
+   "pyc": 15556,
+   "so": 221792,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.listview": {
+   "py": 38923,
+   "pyc": 58393,
+   "so": 428984,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.misc": {
+   "py": 15298,
+   "pyc": 18977,
+   "so": 220064,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.modalalert": {
+   "py": 3640,
+   "pyc": 5975,
+   "so": 147592,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.model": {
+   "py": 32491,
+   "pyc": 42568,
+   "so": 428896,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.objectchooser": {
+   "py": 8487,
+   "pyc": 14058,
+   "so": 153152,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.palettes": {
+   "py": 25776,
+   "pyc": 37099,
+   "so": 290312,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.projectview": {
+   "py": 5493,
+   "pyc": 8447,
+   "so": 150456,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.journal.volumestoolbar": {
+   "py": 13150,
+   "pyc": 21128,
+   "so": 220888,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.main": {
+   "py": 11175,
+   "pyc": 16689,
+   "so": 218144,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model": {
+   "py": 677,
+   "pyc": 174,
+   "so": 0,
+   "is_init": true,
+   "built": false,
+   "transpiled": true
+  },
+  "jarabe.model.adhoc": {
+   "py": 11474,
+   "pyc": 15881,
+   "so": 153576,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.brightness": {
+   "py": 6577,
+   "pyc": 9653,
+   "so": 151760,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.buddy": {
+   "py": 7314,
+   "pyc": 11740,
+   "so": 154872,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.bundleregistry": {
+   "py": 27710,
+   "pyc": 34201,
+   "so": 294320,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.desktop": {
+   "py": 3718,
+   "pyc": 5146,
+   "so": 83680,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.filetransfer": {
+   "py": 14268,
+   "pyc": 19899,
+   "so": 221744,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.friends": {
+   "py": 5248,
+   "pyc": 8337,
+   "so": 150840,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.invites": {
+   "py": 12262,
+   "pyc": 14131,
+   "so": 153952,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.keyboard": {
+   "py": 2226,
+   "pyc": 2336,
+   "so": 80432,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.mimeregistry": {
+   "py": 1569,
+   "pyc": 1914,
+   "so": 81128,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.neighborhood": {
+   "py": 47875,
+   "pyc": 58731,
+   "so": 431808,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.network": {
+   "py": 47051,
+   "pyc": 59693,
+   "so": 439728,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.notifications": {
+   "py": 4476,
+   "pyc": 5188,
+   "so": 149680,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.olpcmesh": {
+   "py": 9339,
+   "pyc": 13001,
+   "so": 154240,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.screen": {
+   "py": 1428,
+   "pyc": 1448,
+   "so": 79920,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.screenshot": {
+   "py": 3980,
+   "pyc": 5100,
+   "so": 147768,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.session": {
+   "py": 4553,
+   "pyc": 6399,
+   "so": 149160,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.shell": {
+   "py": 27830,
+   "pyc": 36940,
+   "so": 297784,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.sound": {
+   "py": 2744,
+   "pyc": 4728,
+   "so": 82968,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.speech": {
+   "py": 978,
+   "pyc": 521,
+   "so": 79432,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.telepathyclient": {
+   "py": 6690,
+   "pyc": 8392,
+   "so": 151424,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.update": {
+   "py": 1074,
+   "pyc": 812,
+   "so": 0,
+   "is_init": true,
+   "built": false,
+   "transpiled": true
+  },
+  "jarabe.model.update.aslo": {
+   "py": 6699,
+   "pyc": 8986,
+   "so": 151064,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.update.microformat": {
+   "py": 16804,
+   "pyc": 22217,
+   "so": 221712,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.model.update.updater": {
+   "py": 10561,
+   "pyc": 15166,
+   "so": 219536,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.testrunner": {
+   "py": 1607,
+   "pyc": 1629,
+   "so": 80480,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.util": {
+   "py": 721,
+   "pyc": 224,
+   "so": 0,
+   "is_init": true,
+   "built": false,
+   "transpiled": true
+  },
+  "jarabe.util.downloader": {
+   "py": 8284,
+   "pyc": 11916,
+   "so": 152400,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.util.httprange": {
+   "py": 2746,
+   "pyc": 3746,
+   "so": 83264,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.util.normalize": {
+   "py": 1007,
+   "pyc": 585,
+   "so": 79736,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.util.telepathy": {
+   "py": 731,
+   "pyc": 244,
+   "so": 0,
+   "is_init": true,
+   "built": false,
+   "transpiled": true
+  },
+  "jarabe.util.telepathy.connection_watcher": {
+   "py": 6048,
+   "pyc": 8090,
+   "so": 151120,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view": {
+   "py": 677,
+   "pyc": 173,
+   "so": 0,
+   "is_init": true,
+   "built": false,
+   "transpiled": true
+  },
+  "jarabe.view.alerts": {
+   "py": 2103,
+   "pyc": 2932,
+   "so": 82056,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view.buddyicon": {
+   "py": 2868,
+   "pyc": 4255,
+   "so": 83424,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view.buddymenu": {
+   "py": 8685,
+   "pyc": 13803,
+   "so": 150680,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view.cursortracker": {
+   "py": 1728,
+   "pyc": 1628,
+   "so": 80328,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view.customizebundle": {
+   "py": 7432,
+   "pyc": 8788,
+   "so": 149424,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view.gesturehandler": {
+   "py": 2473,
+   "pyc": 3430,
+   "so": 82016,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view.keyhandler": {
+   "py": 8725,
+   "pyc": 12428,
+   "so": 152736,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view.launcher": {
+   "py": 6048,
+   "pyc": 10007,
+   "so": 149760,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view.palettes": {
+   "py": 11505,
+   "pyc": 18934,
+   "so": 219144,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view.pulsingicon": {
+   "py": 7284,
+   "pyc": 11329,
+   "so": 223552,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view.service": {
+   "py": 3219,
+   "pyc": 3985,
+   "so": 81584,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view.tabbinghandler": {
+   "py": 6558,
+   "pyc": 8738,
+   "so": 151448,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view.viewhelp": {
+   "py": 12433,
+   "pyc": 19177,
+   "so": 218992,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view.viewhelp_webkit2": {
+   "py": 3617,
+   "pyc": 5625,
+   "so": 83072,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.view.viewsource": {
+   "py": 30041,
+   "pyc": 44989,
+   "so": 360152,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.webservice": {
+   "py": 0,
+   "pyc": 179,
+   "so": 0,
+   "is_init": true,
+   "built": false,
+   "transpiled": true
+  },
+  "jarabe.webservice.account": {
+   "py": 3590,
+   "pyc": 3668,
+   "so": 81992,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  },
+  "jarabe.webservice.accountsmanager": {
+   "py": 7080,
+   "pyc": 10145,
+   "so": 152512,
+   "is_init": false,
+   "built": true,
+   "transpiled": true
+  }
+ }
+}
