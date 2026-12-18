@@ -35,6 +35,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Boot time measured, in the VM (D35, 2026-12-18):** the first Sugar window appears at about 14.6 s after the kernel
+  starts and the Home view at about 28-31 s. The biggest cost is Sugar's Python start-up (about 7 s). The cheapest
+  win is a needless `sleep 3` in the Xorg start script; Hermes will remove it after v0.1 (D38), not in your card.
 - **Hermes is back; the v0.1 card is ready (2026-12-18):** N26 built clean as `edcc9629` (smarty
   `output/sdimage-v02chat-edcc9629/`, checksum verified) with both fixes, and K17 proved them on the live card:
   16 F9 presses walk the backlight 15 to 0, one F10 brings it back, and the pad runs as a mouse. Your turn: write
