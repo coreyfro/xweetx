@@ -1,0 +1,22 @@
+[13:20:28] === D45 run A1 (arm=control) ===
+vxo: not running
+vxo: stopped (rootfs copy kept in /home/redacted/vxo-d40; rm -rf /home/redacted/vxo-d40 for a clean slate)
+[13:20:30] launch (host t0=1797600030.345794386)
+vxo: started: qemu pid 3774128, display :17 (bridge 127.0.0.1:6017), ssh 127.0.0.1:2222
+vxo: watch: tail -f /home/redacted/vxo-d40/run/console.log
+vxo: drive: tools/xo-xtest.py against :17   capture: vxo.sh shot
+[13:20:41] guest ssh up after 1s (t0+11.3s)
+[13:20:41] jarabe.main present at t0+11.5s
+[13:20:41] settling 20 s (home burst + AT-SPI registry)
+[13:21:03] staged ok
+[13:21:04] seed readback: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts. 'Hermes' 
+[13:21:20] pre-F5 baseline: ROWS 200 1797600080.547 15.9 journal_frames=1 nodes=2271 truncated=0
+[13:21:20] F5 measurement
+PRE-PRESS 1797600082.905 uptime=49.61
+POST-PRESS 1797600083.415 uptime=50.14
+[13:21:33] 200 rows first seen by walk starting host t=1797600083.471523072
+[13:21:33] --- collection ---
+/home/redacted/d45-results/run-A1-20261218T132028Z/screen-post.png
+vxo: power-down timed out; TERM
+vxo: stopped (rootfs copy kept in /home/redacted/vxo-d40; rm -rf /home/redacted/vxo-d40 for a clean slate)
+[13:22:00] run A1 collected: /home/redacted/d45-results/run-A1-20261218T132028Z (winpoll NEW lines: 146)

@@ -1,0 +1,1 @@
+ROWS 200 1797601097.990 15.8 journal_frames=1 nodes=2271 truncated=0

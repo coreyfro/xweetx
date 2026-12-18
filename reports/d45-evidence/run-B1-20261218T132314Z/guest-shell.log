@@ -1,0 +1,13 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/redacted/d45/w2/sugar-0.122/src/jarabe/main.py", line 71, in <module>
+  File "/usr/lib/python3.14/site-packages/jarabe/model/notifications.py", line 33, in <module>
+AttributeError: module 'dbus' has no attribute 'service'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/redacted/d45/w2/sugar-0.122/src/jarabe/main.py", line 71, in <module>
+  File "/usr/lib/python3.14/site-packages/jarabe/model/notifications.py", line 33, in <module>
+AttributeError: module 'dbus' has no attribute 'service'
