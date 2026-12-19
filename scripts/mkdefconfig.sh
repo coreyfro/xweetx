@@ -2,7 +2,8 @@
 # Assemble configs/<board>_defconfig = shared packages.fragment + board fragment.
 # Never edit configs/*_defconfig by hand; edit the fragments and re-run this.
 set -eu
-KVER=${KVER:-6.18.66}
+# A-128/A-129 (2026-12-19): the project pin is the newest 6.18.y LTS -- v0.1 ships 6.18.68.
+KVER=${KVER:-6.18.68}
 cd "$(dirname "$0")/.."
 for b in xo1 xo4; do
     {
