@@ -18,7 +18,9 @@ case "$(uname -m)" in i?86) ;; *) [ "${XO_CHECK_ANY:-0}" = 1 ] || { echo "FAIL i
 
 # Kernel and boot
 r=$(uname -r)
-case "$r" in 6.18.66*) ok kernel "$r" ;; *) bad kernel "$r (want 6.18.66)" ;; esac
+# N31 (A-127/A-129): the v0.1 card ships two kernels -- the 6.18 LTS (default) and the 7.x
+# stable (O-key / `xo-kernel use`); both are first-class, so both pass this check.
+case "$r" in 6.18.68*|7.3.9-olpcmodern-k*) ok kernel "$r" ;; *) bad kernel "$r (want 6.18.68 or 7.3.9-olpcmodern-k*)" ;; esac
 chk modules "/lib/modules/$r" test -d "/lib/modules/$r"
 chk root_partuuid "root=PARTUUID=4f4c5043-02" grep -q 'root=PARTUUID=4f4c5043-02' /proc/cmdline
 chk os_release 'NAME="BEETX"' grep -q '^NAME="BEETX"' /usr/lib/os-release
