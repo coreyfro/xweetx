@@ -17,8 +17,8 @@
   a look (power strip, PSU). Hermes stops on a second loss rather than retrying.
 * **When you're back (2026-12-19, owner out):** (1) write `sdimage-v02chat-199f048b` into the .152 XO-1 with
   agent's key in `sshkeys.pub`; K19 starts as soon as it's in. (2) Optional, more XO-1s: `sdimage-v02cy-fd404f6c`
-  into a second one (K12); the zygote (N28) card is READY — smarty
-  `output/sdimage-v02zy/beetx-v02zy-xo1.img`, postchecks green 2026-12-19 (O17) — and the K18 (N32) card
+  into a second one (K12); the zygote (N28) card is built and checked (O17); write it
+  from the `sdimage-v02zy-<sha8>` folder Hermes is making now, not from the plain `sdimage-v02zy` one — and the K18 (N32) card
   follows when its build lands. (3) On agent:
   `grep -n -i -E "redact|mask|secret|sanitiz" ~/.hermes/config.yaml` and paste the output: Hermes's secret masking
   is rewriting ordinary `name=value` text in its commands. (4) The hand test, any time.

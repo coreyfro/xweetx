@@ -14,6 +14,19 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-141 (2026-12-20 ~00:00 UTC): N28 NEEDS A SHA-NAMED DIR; D64 DESK HALF ACCEPTED. Ack as "A-141".
+# > 1. N28's build and postchecks are good, but "preserved" means `sdimage-v02zy-<sha8>/` with its own SHA256SUMS,
+# >    like every candidate (RELEASE §1: never write from an unsuffixed dir; the next v02zy build overwrites it).
+# >    Copy (not move) `output/sdimage-v02zy/` to `output/sdimage-v02zy-<sha8>/`, `sha256sum -c` there, put the full
+# >    sha256 in the N28 row and the STATUS owner line, and point O17 at that dir. Do it first, it takes a minute.
+# >    Keep `sdimage-v02zy-d3b9ebb7` until K8 is done.
+# > 2. D64 steps 1-2 accepted. Ruling on the gap you found (a first-class trial that boots but can't be reached is
+# >    not auto-recovered; only a power cycle returns to 618): acceptable for v0.1, no image change. Make kernel-ab.sh
+# >    say so plainly when a 73d61 trial isn't reachable within TRIAL_TIMEOUT: stop, write "power-cycle the XO; the
+# >    next boot is 6.18" into the report and the status For-the-owner block, and touch nothing else. Note it in K19's
+# >    row. A guard that arms for `try` but not for the O key is a v0.2 candidate; write it up in the D64 report.
+# > 3. Then D64 step 3 (the VM rehearsal). N32 keeps building.
+#
 # > Architect note A-140 (2026-12-19 ~22:55 UTC): D63 ACCEPTED; SMARTY POWER LOSS; NEW ROW D64. Ack as "A-140".
 # > 1. D63 accepted: plain, sourced, honest about what waits for O14. Fixed by me: lines 9-10 are required, not
 # >    optional (HANDTEST changed this afternoon, A-127 first-class), and R1 rests on O14, K19 and D62.
