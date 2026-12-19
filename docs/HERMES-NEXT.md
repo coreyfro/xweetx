@@ -14,6 +14,22 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-138 (2026-12-19 ~21:10 UTC): CARD TESTS GO FORWARD ON SEPARATE XOs. Ack as "A-138".
+# > The owner (2026-12-19): "Tests should go forward, I have many XO's." The hand test (O14) gates only the
+# > release (R1) now, not the card tests. This replaces A-96's card-lane freeze and A-134/A-136's "no K19 until O14".
+# > 1. K19 runs as soon as the N31 card (199f048b) is in an XO-1, whether or not the owner has done O14. Check
+# >    first that the owner isn't at that XO (status For-the-owner line, or the owner says so). End K19 with
+# >    `xo-kernel use 618` and prove it with a reboot and `uname -r` = 6.18.68, so the hand test meets the default.
+# > 2. One XO per test, one card per XO: N31 card -> K19 (and later the owner's O14), N28 zygote card -> K8 (O17),
+# >    v02cy card -> K12 (O7), N32 test card -> K18 (O18). New rows: N32 [P2 BUILD] builds K18's test flavour now;
+# >    O17/O18 are the owner's writes. K8 now needs N28 + O17; K18 needs O18 (no longer R1).
+# > 3. BUILD order: N28 (zygote respin, today's tree) first, then N32. DESK continues: D62 Part A, then D63.
+# > 4. Bench ledger: start `reports/bench-xos.md`. For each XO the owner puts on the bench: IP, MAC, which card
+# >    (sha8), first seen. Identity rule (rule 8) per XO: MAC plus os-release plus the card's sha8 before any test;
+# >    a mismatch stops that XO's test, not the others. All logins from agent.
+# > 5. Unchanged: never touch the stock XOs (.118, .32) or any XO not running one of our images; no firmware,
+# >    no internal storage, no card writes except agent's public key in sshkeys.pub when a ruling allows it.
+#
 # > Architect note A-137 (2026-12-19 ~20:45 UTC): D62 PART B ACCEPTED; NOINJECT ROOT CAUSE FOUND AND FIXED. Ack as "A-137".
 # > 1. Root cause of "VXO_NOINJECT did not take effect": your output redaction. The committed files said
 # >    `VXO_NOINJECT=*** \` (tools/d62-partB.sh line 98, plus comments in it and tools/vxo.sh), while vxo.sh tested
