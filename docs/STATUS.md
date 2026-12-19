@@ -38,6 +38,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Both v0.1 kernels compared in the VM (D62 done, 2026-12-19):** no difference that matters. To Sugar's Home
+  view: 17.7 s on 6.18.68, 17.5 s on 7.3.9 (within noise); same memory; the Journal survives a kill on both.
+  On the exact v0.1 image, 7.3.9 reaches the login prompt 0.4 s later. The card benchmark (K19) decides.
 - **Both v0.1 kernels timed on the exact v0.1 image (D62 part 1, VM, 2026-12-19):** boot to the login prompt is
   11.25 s on 6.18.68 and 11.63 s on 7.3.9 (+0.38 s); the kernels themselves take the same time, and memory at
   login is the same. The Sugar-side comparison (part 2) is next; your card benchmark has the final say.

@@ -6,8 +6,8 @@ kernels built + gated 20:02Z; **Part A harness boots, idle memory and D49 kills:
 separately. This report = **Part B results (§2–§4) + Part A results (§7)**, each on its own
 basis. The release-decision arbiter stays K19 on the card.
 
-Repo commits: `9d4eb93`, `b11a822`, `0003a24` (Part A builder fixes); `3cc4503` (Part A boot
-driver), `993106b` + `cf57246` (idle-memory re-measurement driver).
+Repo commits: `9d4eb93`, `b11a822`, `0003a24` (Part A builder fixes); `a028d55` (Part A boot
+driver), `2f6629a` + `4f20bf7` (idle-memory re-measurement driver).
 
 ## 1. Question
 
@@ -290,7 +290,7 @@ card.**
    "no new window for 20 s" test passed instantly and the `home_epoch` field in every
    `home-verdict.txt` is garbage. **Evidence unaffected**: the raw window logs carry full-precision
    epochs and every Home figure above was recomputed offline from them; screenshots/settling were
-   independent of the bug. Fixed in `3cc4503`; the memory driver carries the fixed logic.
+   independent of the bug. Fixed in `a028d55`; the memory driver carries the fixed logic.
 2. **INIT-START marker has no uptime:** `/proc` is not yet mounted when the inittab sysinit runs,
    so that marker line carries an empty uptime + integer epoch only. Kernel→init therefore comes
    from the dmesg `Run /sbin/init` anchor (the same source Part B used).
@@ -312,7 +312,7 @@ card.**
 7. **Tooling incident (resolved):** two lines of the memory driver arrived transport-masked
    (`tot=***` in place of a shell numeric initialiser), producing guest shell arithmetic errors on
    the first re-measurement attempt. Caught from the evidence, rewritten without shell numeric
-   assignments (pure awk sums, `cf57246`), re-run. Final figures are from the fixed script; the
+   assignments (pure awk sums, `4f20bf7`), re-run. Final figures are from the fixed script; the
    failed first-attempt dirs remain on smarty (`mem-20261219T2106*`/`2108*`) for the record.
 8. n=3 per kernel for phases; 1 settled boot per kernel for memory; 1 kill per kernel.
 9. Home = window-level quiescence (D35 criterion), screenshot-confirmed. The wizard-verified
