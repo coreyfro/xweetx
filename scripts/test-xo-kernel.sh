@@ -92,6 +92,53 @@ check "fc untry restores the other first-class (73), not the release" \
       'fcrun try 74 >/dev/null && fcrun untry >/dev/null && [ "$(cat "$F")" = N ] && cmp -s "$D/bzalt.xo1" "$D/k73.xo1"'
 rm -f "$R/xo-trial-ok" "$R/rebooted-fc"
 
+# D64/A-140: K19 dry run -- the v0.1 card's REAL tags (618 active, 73d61 first-class
+# alternate) under the shipped /etc/xo-kernel.conf values, in kernel-ab.sh's exact call
+# order for "kernel-ab.sh <xo> xo1 618 73d61": try -> the firmware consumes the flag ->
+# tidy -> guard spares the first-class trial -> ok -> the return reboot lands on 618.
+# The end state must be: 618 default, alt slot 73d61, flag N, nothing armed.
+mkdir -p "$T/etc"; printf 'RELEASE_TAG=618\nTRIAL_TIMEOUT=2\nFIRST_CLASS="618 73d61"\n' > "$T/etc/xo-kernel-k19.conf"
+sed "s|/etc/xo-kernel.conf|$T/etc/xo-kernel-k19.conf|g" "$X" > "$T/xo-kernel-k19"
+D=$T/i586; F=$T/flag-i586; R=$T/run-i586
+# mk-v02-sdimage.sh leaves the card's boot tree as bzimage=k618, bzalt=k73d61 plus the
+# tagged copies; the fixture stands DISTINCT contents in for the two real kernels so the
+# hash-based tag_of() cannot confuse them.
+echo seven-d61 > "$D/k73d61.xo1"
+cp "$D/k618.xo1" "$D/bzimage.xo1"; cp "$D/k73d61.xo1" "$D/bzalt.xo1"
+printf N > "$F"; rm -f "$R/xo-trial-ok" "$R/rebooted-k19" "$T/diag-k19.log"
+RTK=618
+k19run() { XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R \
+            XO_KERNEL_TEST_DIAG=$T/diag-k19.log XO_KERNEL_TEST_REBOOT="touch $R/rebooted-k19" \
+            XO_KERNEL_TEST_RUNNING_TAG=$RTK $SH "$T/xo-kernel-k19" "$@" 2>&1; }
+echo "== K19 dry run (D64/A-140: real tags, kernel-ab order)"
+check "k19 try 73d61 arms; the alt slot already holds it (idempotent copy)" \
+      'k19run try 73d61 | grep -q armed && [ "$(cat "$F")" = A ] && cmp -s "$D/bzalt.xo1" "$D/k73d61.xo1" && cmp -s "$D/bzimage.xo1" "$D/k618.xo1"'
+check "k19 status says ARMED while the trial is set" 'k19run status | grep -q ARMED'
+# the firmware (OFW security.fth set-alternate) boots the alternate slot once and writes N back
+printf N > "$F"; RTK=73d61
+check "k19 boot tidy is silent: alt is already the other first-class" \
+      '[ -z "$(k19run tidy)" ] && cmp -s "$D/bzalt.xo1" "$D/k73d61.xo1"'
+check "k19 guard spares the first-class trial: no timer output" '[ -z "$(k19run guard)" ]'
+sleep 3   # TRIAL_TIMEOUT=2 has passed: a spared trial must not reboot or snapshot itself
+check "k19 no auto-reboot and no diagnostics for a spared first-class trial" \
+      '[ ! -e "$R/rebooted-k19" ] && [ ! -e "$T/diag-k19.log" ]'
+check "k19 ok is a harmless no-op here (nothing armed to hold off)" \
+      'k19run ok >/dev/null && [ -e "$R/xo-trial-ok" ]'
+# kernel-ab.sh reboots back to the active kernel when running != active; the flag is already
+# N (the firmware consumed it), so the plain reboot lands on the active slot: 618.
+RTK=618
+check "k19 the return boot (618) runs tidy + guard silently" \
+      '[ -z "$(k19run tidy)" ] && [ -z "$(k19run guard)" ]'
+check "k19 end state: 618 default, alt 73d61, flag N, nothing armed" \
+      'cmp -s "$D/bzimage.xo1" "$D/k618.xo1" && cmp -s "$D/bzalt.xo1" "$D/k73d61.xo1" && [ "$(cat "$F")" = N ] && ! k19run status | grep -q ARMED'
+check "k19 the closing xo-kernel use 618 verifies clean (identical bytes reinstalled)" \
+      'k19run use 618 >/dev/null && cmp -s "$D/bzimage.xo1" "$D/k618.xo1" && [ "$(cat "$F")" = N ]'
+check "k19 untry cancels a 73d61 trial and keeps 73d61 in the alt slot" \
+      'k19run try 73d61 >/dev/null && k19run untry >/dev/null && [ "$(cat "$F")" = N ] && cmp -s "$D/bzalt.xo1" "$D/k73d61.xo1"'
+check "k19 try refuses with the tagged copy missing (kernel-ab SKIPs such a tag); flag untouched" \
+      'mv "$D/k73d61.xo1" "$D/k73d61.xo1.hold" && ! k19run try 73d61 >/dev/null && [ "$(cat "$F")" = N ] && mv "$D/k73d61.xo1.hold" "$D/k73d61.xo1"'
+rm -f "$R/xo-trial-ok" "$R/rebooted-k19"
+
 # a kernel without /dev/port: flag reads as "not armed", nothing is created, try refuses
 D=$T/i586; NP=$T/no-such-port
 check "no /dev/port: status works, nothing created" 'XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_PORT=$NP XO_KERNEL_TEST_RUNNING_TAG=618 $SH "$X" status 2>&1 | grep -q "not armed" && [ ! -e "$NP" ]'
