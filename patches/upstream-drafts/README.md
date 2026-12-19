@@ -276,6 +276,70 @@ Apply-tested clean. Same-file heads-up: the D31 set's 0007 also touches `network
 **Status:** ships in every build since 2026-12-13 incl. the v0.1 candidate line.
 Issue text: `sugar-issue-note-musl-res-init.md`.
 
+## Upstream drafts for sugar-datastore 0001+0002 (2026-12-18, D52, A-118 ⑤) — owner sends
+
+The two datastore patches D52 named — the D47 batching patch and the D49 atomic-writes +
+quarantine patch — rebased onto sugar-datastore master and rewritten for upstream. They
+sit beside the existing issue note
+`sugar-datastore-issue-note-unclean-stop-entry-loss.md` (D49's): send the note and the
+patches together, or the note alone. Report:
+`reports/d52-upstream-drafts-sugar-datastore-2026-12-18.md`.
+
+**Master survey (the D52 ask):** sugar-datastore master's HEAD (`7bcc65e`,
+"Release 0.122", 2026-10-22) IS the `v0.122` tag — **zero commits since our pin**
+(`git log v0.122..master` empty). Last substantive change: `7aa97e7` "Use Xapian
+commit method instead of flush" (2026-06-24, already in our baseline). Non-master
+branches: `journal-reflection-index` (tip 2026-08-17), `ship-2` (2007). Lightly
+maintained, as the issue note expected; both patches apply to master with no content
+conflicts.
+
+### sugar-datastore-0001-batch-the-index-rebuild-commits-every-50-entries.patch
+
+**Recipient:** sugarlabs/sugar-datastore (`src/carquinyol/indexstore.py`, `datastore.py`).
+**Why:** during a full index rebuild every entry forces one xapian commit + fsync
+(2002 commits per 2000-entry rebuild; commit + fsync ≈ 49 % of the rebuild's wall
+time), and every intermediate commit re-creates the `index_updated` flag — so a kill
+mid-rebuild can leave the marker claiming "up to date" over a partial index. Batch the
+commits (every 50th write + the final flush) and suppress the flag until the rebuild's
+final flush; normal writes unchanged.
+**Provenance:** live build patch `patches/ask/sugar3-datastore-0001-…` (D47, under ask
+per A-115). Draft diff = live patch + 8 comment generalisations (drift audited: comment
+lines only); message reworded upstream-style (internal refs removed). Applies clean on
+master (and on v0.122, which is the same commit).
+**Status:** VM-proven (D47: cold 2000-entry rebuild 20.11–20.17 s → 6.06–8.09 s, 3+3
+interleaved; kill-mid-rebuild proof passes with it, control kill exposes the latent
+flag bug). Under ask pending the architect's shipping ruling + the K18 card A/B.
+
+### sugar-datastore-0002-atomic-metadata-writes-and-quarantine-corrupt-entries.patch
+
+**Recipient:** sugarlabs/sugar-datastore (`src/carquinyol/metadatastore.py`, `datastore.py`).
+**Why:** an unclean stop during the rebuild can zero metadata fields (rename committed,
+data blocks lost via delayed allocation — no fsync anywhere on the write path); the
+corrupt-entry handler then `rmtree`'d the whole entry — 122 of 2000 entries lost in a VM
+kill test. Make the write durable before the rename lands (file fsync + directory
+fsync) and quarantine corrupt entries instead of deleting them.
+**Provenance:** live build patch `patches/ask/sugar3-datastore-0002-…` (D49, under ask
+per A-117 ②). Draft diff = live patch + 7 comment generalisations (audited); message
+reworded. Series: applies after 0001 (shares the "if not uids:" context — `patch -p1`
+needs fuzz 1 there; the draft regenerates exact hunks, `git am` clean) and also applies
+clean standalone on pristine v0.122/master (both verified this run).
+**Status:** VM-proven (D49: kills at doccount 50/700/1500 — all 2000 entry dirs survive
+every kill, 0 quarantined, 0 empty files; injection test quarantines instead of
+deletes; cost: median +4.8 s / +24 % rebuild, which D50's 0003 removes). Under ask
+pending ruling + K18. Issue note:
+`sugar-datastore-issue-note-unclean-stop-entry-loss.md`.
+
+**Not drafted yet (flagged, architect's call):** D50's patch 0003 (write back only
+non-recomputable gaps). D50 report §5 asked whether it joins as a third draft or folds
+into the issue text; verified this run: applies clean on top of the rebased 0001+0002
+series (dry-run + real + py_compile). One step away if adopted.
+
+**Before sending (owner):** replace the placeholder identity; no Signed-off-by in the
+drafts (the DCO is yours to certify). One correction to the issue note first: its
+"~47 s vs ~20 s" cost figure is not grounded in the D47/D49/D50 reports — the measured
+numbers are median +4.8 s (+24 %: 19.1–20.3 s batch-only vs 23.6–26.0 s series, D49
+A/B) and 12.3 s vs 24.9 s with 0003 in the picture (D50); see the D52 report §5.1.
+
 ## Rejected / dropped
 
 See `rejected/REJECTED.md`: 0001 adhoc-autoconnect (rejected by A-30 — classroom mesh
