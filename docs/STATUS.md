@@ -35,6 +35,13 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The Journal fixes are proven on the shipped image (N30 done, 2026-12-19):** Hermes verified all three
+  datastore patches are really in the built image's code (markers in the shipped .pyc, with a pre-patch
+  control), then ran the cut-power test: killed the datastore mid-rebuild at 100 entries, hard-stopped,
+  rebooted — all 2000 seeded entries survived, the Journal index rebuilt in full, nothing quarantined or
+  lost, and the third patch's behaviour held (zero wasted metadata write-backs). The image is preserved as
+  `sdimage-v02chat-3866c50c` (checksum verified). Next: the two-kernel build (N31) — that image is the one
+  you'll write. Details: `reports/n30-vm-proof-2026-12-19.md`.
 - **The v0.1 rebuild with the Journal fixes built green (N30, 2026-12-19):** the first try stopped on a patch
   that only applied with fuzz (Buildroot allows none); Hermes rebased it, and I checked it applies exactly.
   Next: the VM proof that the fixes are in and work, then the two-kernel build (N31). N31's image is the one
