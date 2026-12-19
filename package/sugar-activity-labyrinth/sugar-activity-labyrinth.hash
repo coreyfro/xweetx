@@ -1,0 +1,13 @@
+# Locally computed (Pi, 2026-12-18): sha256 of the git4 archive the
+# buildroot git backend (support/download/git, format version -git4)
+# generates from a clone at the pinned master commit d8ce4dd
+# (d8ce4dd4b2b1c57c14cff8583bcd6dc6d58d8133, "Fix RGB in RGBA
+# conditional statement gtk_to_cairo method", 2020-01-06 -- the repo has
+# zero upstream tags, so the tag convention cannot apply here; full SHA
+# re-verified with git rev-parse after an earlier transcription slip was
+# caught by the backend's own rev-parse check).
+# Method identical to the D23 wave (see sugar-activity-portfolio.hash);
+# TAR/GIT supplied from the host so mk_tar_gz runs as the wrapper would.
+# The archive is staged in $(DL_DIR)/sugar-activity-labyrinth/ on smarty
+# so the build can use it directly (smarty cannot reach GitHub).
+sha256  a68e71b428a4dfd6abb9787584a52912496abb5172a9e94ae8d31288c7cdae1c  sugar-activity-labyrinth-d8ce4dd4b2b1c57c14cff8583bcd6dc6d58d8133-git4.tar.gz

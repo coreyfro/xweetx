@@ -64,6 +64,15 @@
 # + ssl + chat probes and kernel check as v02chat, plus a ten-bundle presence check; NO SD image
 # until the architect folds the wave back; N22 builds it (output/xo1-v03a), the milestone is
 # check-elf PASS + the bundles under target/usr/share/sugar/activities.
+# v03b (TASKS row D37, D11 report §4 Tier 2, architect A-109 + the A-116 order, 2026-12-18) is the
+# v0.3 Tier-2 activity wave: the v03a fragment VERBATIM plus ONE packaged Tier-2 candidate --
+# Labyrinth (master d8ce4dd pin: the repo has ZERO upstream tags, so the tag-pin convention of
+# the other activity recipes cannot apply -- the recipe documents the deviation; its genuine py2
+# core rides the recipe's port patch 0001). Distance and TamTam are FLAGGED, not packaged
+# (Q-D37-1 hard numpy + py2-only thread module / Q-D37-2 gtk2 four-component suite --
+# reports/d37-v03b-tier2-recipes-2026-12-18.md §4-§5). Scratch flavour like v03a: same probes
+# plus an eleven-bundle presence check (ten Tier-1 + Labyrinth); NO SD image -- the build is
+# gated on the N27 space recovery (smarty /home 98 %).
 # v01os-lto (Instruction 44 N5 = Instruction 43 B11, A-49) is the WP-19 size measurement: the
 # v01os (-Os) stack plus BR2_PACKAGE_PYTHON3_LTO=y (patch 0006 gates CPython's --with-lto behind
 # it), in its own output dir (output/xo1-v01os-lto). Same import probe and kernel check as v01os;
@@ -87,7 +96,7 @@
 # 12 jobs in a 24 GB scope, and refuses to start under 30 GB available, so it can never meet a running model
 # server. Two dedicated builds fit side by side. Default (shared mode): 4 jobs, 4 GB, 10 GB gate.
 set -eu
-flavour=${1:?usage: tools/build.sh classic|modern|v01|v01os|v01os-lto|v01rust|v02|v02term|v02read|v02write|v02chat|v02cy|v02chate16|v02zy|v03a [BUILDROOT_DIR]}
+flavour=${1:?usage: tools/build.sh classic|modern|v01|v01os|v01os-lto|v01rust|v02|v02term|v02read|v02write|v02chat|v02cy|v02chate16|v02zy|v03a|v03b [BUILDROOT_DIR]}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 BR=$(cd "${2:-$EXT/../buildroot}" && pwd)
 frag=$EXT/board/common/sugar-$flavour.fragment
@@ -142,7 +151,7 @@ XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # "import sqlite3" -- a probe broader than its stack, not an LTO regression (B8s config lacks the
 # symbol too). Rule 3 call (tool fix), recorded in HERMES-STATUS.md.
 if grep -q "^BR2_PACKAGE_SUGAR_ACTIVITY_READ=y$" "$frag"; then SQLITE_PROBE=1; else SQLITE_PROBE=0; fi
-if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ]; then
+if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ]; then
   SQLITE_PROBE="$SQLITE_PROBE" XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, os, xml.parsers.expat, dbus, sugar3, jarabe, gi
 # Optional stdlib C modules activities need (attempt 22: Memorize died on zipfile without zlib).
@@ -200,7 +209,7 @@ fi
 # B3 (Instruction 43; folded into v02 by A-33): the Terminal stack's GI library -- the Vte-2.91
 # typelib from BR2_PACKAGE_VTE that terminal-activity drives. Same QEMU user-mode pentium2 trick
 # as the shared probe; the activity check mirrors the read-stack one below.
-if [ "$flavour" = v02term ] || [ "$flavour" = v02 ] || [ "$flavour" = v03a ]; then
+if [ "$flavour" = v02term ] || [ "$flavour" = v02 ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, gi
 gi.require_version("Vte", "2.91"); importlib.import_module("gi.repository.Vte")
@@ -211,7 +220,7 @@ fi
 # typelibs from BR2_PACKAGE_EVINCE that readactivity's evinceadapter requires (evinceadapter.py:7-8).
 # Kept out of the shared probe above because v01/v02term have no Evince (it would fail there);
 # A-33 (2026-12-13) folded B4 into v02, so the probe now runs for v02 as well.
-if [ "$flavour" = v02read ] || [ "$flavour" = v02 ] || [ "$flavour" = v03a ]; then
+if [ "$flavour" = v02read ] || [ "$flavour" = v02 ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, gi
 for ns, v in [("EvinceDocument", "3.0"), ("EvinceView", "3.0")]:
@@ -224,7 +233,7 @@ fi
 # "3.0"). A-37 (2026-12-13) folded B5 into v02 after attempt 8 went green, so the probe runs for v02
 # as well (same pattern as the read-stack fold above). Also checks the abiword
 # binary and the installed activity -- the whole point of B5 is that this runs on an XO, not here.
-if [ "$flavour" = v02write ] || [ "$flavour" = v02 ] || [ "$flavour" = v03a ]; then
+if [ "$flavour" = v02write ] || [ "$flavour" = v02 ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, gi
 gi.require_version("Abi", "3.0"); importlib.import_module("gi.repository.Abi")
@@ -238,7 +247,7 @@ fi
 # v02cy ships the same stack (A-49/N6: cythonized sugar3 on the v02chat base), so it runs too;
 # v02chate16 (N23) likewise (v02chat verbatim + E16); v02zy (N25) likewise (v02chat verbatim
 # + the WP-13 zygote); v03a (D23) likewise (v02chat verbatim + the ten Tier-1 activities).
-if [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ]; then
+if [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ]; then
   GFOUND=$(find "$O/target/usr/lib/telepathy" "$O/target/usr/share/telepathy" "$O/target/usr/share/dbus-1" -name '*gabble*' 2>/dev/null)
   echo "$GFOUND" | grep -q "lib/telepathy" || { echo "v02chat: gabble binary not installed under target/usr/lib/telepathy" >&2; exit 6; }
   echo "$GFOUND" | grep -qE '\.(manager|service)$' || { echo "v02chat: gabble service registration (.manager/.service) not installed" >&2; exit 6; }
@@ -301,23 +310,26 @@ fi
 # v02 (A-29 delta 3): the ssl module must really import under pentium2 (no SSE) -- A-28's card
 # check found no TLS client at all in v0.1; this delta adds it, and this probe is where a
 # missing or broken one gets caught before the tree goes near an XO.
-if [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ]; then
+if [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c 'import ssl; print("ssl probe: OK,", ssl.OPENSSL_VERSION)' || { echo "v02 line: ssl probe FAILED" >&2; exit 6; }
 fi
-# D23: v03a ships the ten Tier-1 bundles -- verify each landed under the target
-# tree and that Speak's core-only install really dropped bot/ (A-85 Q2). Bundle
-# dir names follow olpc-install-activity.sh: activity.info's name, spaces stripped.
-if [ "$flavour" = v03a ]; then
-  for b in Speak Record Log Measure ImageViewer Portfolio Abacus Pippy Chart Clock; do
-    [ -d "$O/target/usr/share/sugar/activities/$b.activity" ] || { echo "v03a: $b.activity not installed under target/usr/share/sugar/activities" >&2; exit 6; }
+# D23/D37: v03a ships the ten Tier-1 bundles and v03b adds Labyrinth (the one packaged
+# Tier-2 candidate) on top -- verify each landed under the target tree and that Speak's
+# core-only install really dropped bot/ (A-85 Q2). Bundle dir names follow
+# olpc-install-activity.sh: activity.info's name, spaces stripped.
+if [ "$flavour" = v03a ] || [ "$flavour" = v03b ]; then
+  V03_BUNDLES="Speak Record Log Measure ImageViewer Portfolio Abacus Pippy Chart Clock"
+  if [ "$flavour" = v03b ]; then V03_BUNDLES="$V03_BUNDLES Labyrinth"; fi
+  for b in $V03_BUNDLES; do
+    [ -d "$O/target/usr/share/sugar/activities/$b.activity" ] || { echo "$flavour: $b.activity not installed under target/usr/share/sugar/activities" >&2; exit 6; }
   done
-  [ ! -e "$O/target/usr/share/sugar/activities/Speak.activity/bot" ] || { echo "v03a: Speak shipped bot/ -- core-only violation (A-85 Q2)" >&2; exit 6; }
-  echo "v03a bundle check ok: ten Tier-1 activities installed, Speak core-only (no bot/)"
+  [ ! -e "$O/target/usr/share/sugar/activities/Speak.activity/bot" ] || { echo "$flavour: Speak shipped bot/ -- core-only violation (A-85 Q2)" >&2; exit 6; }
+  echo "$flavour bundle check ok: ten Tier-1 activities (+ Labyrinth on v03b) installed, Speak core-only (no bot/)"
 fi
 # v01 (Instruction 41): the image's kernel must be the one 38 measured as 'devmem' -- verify it in
 # the built kernel's config, don't assume. Then build the XO-1-only SD image. v02 keeps the same
 # kernel requirement and builds its own SD image name (beetx-v02pre-xo1.img).
-if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ]; then
+if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ]; then
   KCONF=$(ls "$O"/build/linux-*/.config 2>/dev/null | head -1)
   [ -n "$KCONF" ] || { echo "kernel: no built kernel config found under $O/build" >&2; exit 7; }
   for opt in CONFIG_X86_MSR CONFIG_X86_IOPL_IOPERM CONFIG_DEVMEM CONFIG_STRICT_DEVMEM; do
@@ -371,6 +383,11 @@ if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] 
     # target tree; no SD image is cut from it until the architect folds the wave
     # back. Physics is not in the delta (Q-D23-1, report §5).
     v03a)    echo "v03a: no SD image (scratch flavour; check-elf + the ten Tier-1 bundles are the milestone)" ;;
+    # D37 (TASKS row D37; D11 §4 Tier 2; A-109 + the A-116 order, 2026-12-18): v03b is
+    # the v0.3 Tier-2 wave -- v03a verbatim plus Labyrinth (the one Tier-2 candidate the
+    # audit packaged; Distance/TamTam flagged -- Q-D37-1/Q-D37-2, report §4-§5). Scratch
+    # flavour: build only; no SD image; gated on the N27 space recovery.
+    v03b)    echo "v03b: no SD image (scratch flavour; check-elf + the Tier-1+Labyrinth bundles are the milestone)" ;;
   esac
 fi
 for f in rootfs.tar rootfs.ext2; do [ -f "$O/images/$f" ] && echo "$f: $(sha256sum "$O/images/$f")"; done

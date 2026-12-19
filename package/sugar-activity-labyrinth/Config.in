@@ -1,0 +1,8 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_LABYRINTH
+	bool "labyrinth activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+
+	help
+	  Labyrinth: mind-mapping activity.
+
+	  https://github.com/sugarlabs/labyrinth-activity

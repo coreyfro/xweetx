@@ -1,0 +1,454 @@
+From 7161fd93308babcaa36f12459fdf6bfc1eed6a21 Mon Sep 17 00:00:00 2001
+From: XWEETX <xweetx@localhost>
+Date: Fri, 18 Dec 2026 15:32:12 -0800
+Subject: [PATCH] Port to Python 3; drop dead GConf imports; fix py3 blockers
+
+Mechanical py2->py3 port of the whole tree (base: master d8ce4dd,
+the repo has zero upstream tags):
+
+- 18 print statements -> print() across 13 files
+- except Exception, e -> except Exception as e (ImageThought)
+- dict.has_key -> in (MMapArea)
+- basestring -> str (UndoManager)
+- string.join (TextThought) was never imported -> NameError even on
+  py2; replaced with ' '.join (py2 string.join default separator)
+- import sha / sha.new -> hashlib.sha1 (MainWindow; same SHA-1, so
+  existing .map content-hash filenames stay compatible)
+- reduce (MainWindow) now imported from functools
+- file() builtin -> open(); save_map writes bytes -> 'wb',
+  parse_file feeds minidom -> 'rb'
+- port/tarball.py: cStringIO -> io.BytesIO (pixbuf callback pushes
+  PNG bytes; write() callers pass encoded bytes or str), octal 0644
+  -> 0o644, tarfile member names str not bytes, zip->tar conversion
+  fdopen 'w' -> 'w+b'
+- dead "from gi.repository import GConf" removed from Browser.py and
+  MainWindow.py: the name is never used, and the image ships no
+  GConf-2.0.typelib, so the import would fail at load time
+- activity.info exec: sugar-activity -> sugar-activity3 (the py2
+  launcher in the image is dead)
+
+No behavioural changes beyond what py3 requires; runtime verification
+pending the v03b build row (card lane frozen per A-96).
+---
+ activity/activity.info  |  2 +-
+ port/tarball.py         | 18 ++++++++++--------
+ src/Browser.py          |  9 +++------
+ src/DrawingThought.py   |  2 +-
+ src/ImageThought.py     |  5 ++---
+ src/LabelThought.py     |  2 +-
+ src/Links.py            |  4 ++--
+ src/MMapArea.py         |  6 +++---
+ src/MainWindow.py       | 17 ++++++++---------
+ src/ResourceThought.py  |  2 +-
+ src/TextBufferMarkup.py |  4 ++--
+ src/TextThought.py      |  4 ++--
+ src/UndoManager.py      |  4 ++--
+ src/labyrinth.py        |  2 +-
+ src/utils.py            |  2 +-
+ 15 files changed, 40 insertions(+), 43 deletions(-)
+
+diff --git a/activity/activity.info b/activity/activity.info
+index 8359c5f..1584af5 100644
+--- a/activity/activity.info
++++ b/activity/activity.info
+@@ -4,7 +4,7 @@ activity_version = 16
+ license = GPLv2+
+ bundle_id = org.gnome.Labyrinth
+ icon = activity-labyrinth
+-exec = sugar-activity labyrinthactivity.LabyrinthActivity
++exec = sugar-activity3 labyrinthactivity.LabyrinthActivity
+ url = https://help.sugarlabs.org/en/labyrinth.html
+ repository = https://github.com/sugarlabs/laybrinth-activity
+ tags = Tools
+diff --git a/port/tarball.py b/port/tarball.py
+index fe9d406..60472d3 100644
+--- a/port/tarball.py
++++ b/port/tarball.py
+@@ -17,7 +17,7 @@
+ import os
+ import time
+ import tarfile
+-import cStringIO
++import io
+ import zipfile
+ import tempfile
+ import shutil
+@@ -87,7 +87,7 @@ class Tarball:
+             try:
+                 tmp_dir = tempfile.mkdtemp()
+                 tmp_fd, tmp_name = tempfile.mkstemp()
+-                tmp_fo = os.fdopen(tmp_fd, 'w')
++                tmp_fo = os.fdopen(tmp_fd, 'w+b')
+ 
+                 zip = zipfile.ZipFile(name)
+                 zip.extractall(tmp_dir)
+@@ -119,7 +119,7 @@ class Tarball:
+ 
+     def read(self, arcname):
+         """Returns sring with content of given file from tarball."""
+-        file_o = self.__tar.extractfile(arcname.encode('utf8'))
++        file_o = self.__tar.extractfile(arcname)
+         if not file_o:
+             return None
+ 
+@@ -134,16 +134,16 @@ class Tarball:
+         loader.close()
+         return loader.get_pixbuf()
+ 
+-    def write(self, arcname, data, mode=0644):
++    def write(self, arcname, data, mode=0o644):
+         """
+         Stores given object to file in tarball.
+         Raises BadDataTypeError exception If data type isn't supported.
+         """
+-        info = tarfile.TarInfo(arcname.encode('utf8'))
++        info = tarfile.TarInfo(arcname)
+         info.mode = mode
+         info.mtime = self.mtime
+ 
+-        if isinstance(data, str):
++        if isinstance(data, (str, bytes)):
+             self.__write_str(info, data)
+ 
+         elif isinstance(data, GdkPixbuf.Pixbuf):
+@@ -153,14 +153,16 @@ class Tarball:
+             raise BadDataTypeError()
+ 
+     def __write_str(self, info, data):
++        if isinstance(data, str):
++            data = data.encode('utf8')
+         info.size = len(data)
+-        self.__tar.addfile(info, cStringIO.StringIO(data))
++        self.__tar.addfile(info, io.BytesIO(data))
+         
+     def __write_pixbuf(self, info, data):
+         def push(pixbuf, buffer):
+             buffer.write(pixbuf)
+ 
+-        buffer = cStringIO.StringIO()
++        buffer = io.BytesIO()
+         data.save_to_callback(push, 'png', user_data=buffer)
+ 
+         info.size = buffer.tell()
+diff --git a/src/Browser.py b/src/Browser.py
+index e4d92a1..40f73b4 100644
+--- a/src/Browser.py
++++ b/src/Browser.py
+@@ -26,9 +26,6 @@ import tarfile
+ from os.path import *
+ import os
+ 
+-if os.name != 'nt':
+-    from gi.repository import GConf
+-
+ import MainWindow
+ from MapList import MapList
+ import TrayIcon
+@@ -188,7 +185,7 @@ class Browser (Gtk.Window):
+         if map is None:
+             raise "you clicked the 'open' button bud had no map selected"
+         if map.window:
+-            print "Window for map '%s' is already open" % map.title
++            print("Window for map '%s' is already open" % map.title)
+             # may be the window should be raised?
+         else:
+             self.open_map (map)
+@@ -196,8 +193,8 @@ class Browser (Gtk.Window):
+     def show_help_clicked(self, arg):
+         try:
+             gnome.help_display('labyrinth')
+-        except gobject.GError, e:
+-            print _('Unable to display help: %s') % str(e)
++        except gobject.GError as e:
++            print(_('Unable to display help: %s') % str(e))
+ 
+     def about_clicked (self, arg):
+         about_dialog = Gtk.AboutDialog()
+diff --git a/src/DrawingThought.py b/src/DrawingThought.py
+index 66a4b6f..3fb8ba4 100644
+--- a/src/DrawingThought.py
++++ b/src/DrawingThought.py
+@@ -432,7 +432,7 @@ class DrawingThought(ResizableThought):
+ 					pass
+ 				self.points.append (self.DrawingPoint (c, style, col))
+ 			else:
+-				print "Unknown node type: "+str(n.nodeName)
++				print("Unknown node type: "+str(n.nodeName))
+ 
+ 	def export (self, context, move_x, move_y):
+ 		utils.export_thought_outline (context, self.ul, self.lr, self.background_color, self.am_selected, self.am_primary, utils.STYLE_NORMAL,
+diff --git a/src/ImageThought.py b/src/ImageThought.py
+index b6fe632..083186c 100644
+--- a/src/ImageThought.py
++++ b/src/ImageThought.py
+@@ -27,7 +27,6 @@ import cairo
+ import os
+ import logging
+ import tempfile
+-import cStringIO
+ 
+ from gi.repository import Gtk
+ from gi.repository import GdkPixbuf
+@@ -75,7 +74,7 @@ class ImageThought (ResizableThought):
+                 try:
+                     self.orig_pic = GdkPixbuf.Pixbuf.new_from_file(jobject.file_path)
+                     self.filename = os.path.join('images', os.path.basename(jobject.file_path))
+-                except Exception, e:
++                except Exception as e:
+                     logging.error("journal_open_image: %s" % e)
+                     return False
+             else:
+@@ -223,7 +222,7 @@ class ImageThought (ResizableThought):
+             if n.nodeName == "Extended":
+                 self.extended_buffer.load(n)
+             else:
+-                print "Unknown: "+n.nodeName
++                print("Unknown: "+n.nodeName)
+         margin = utils.margin_required (utils.STYLE_NORMAL)
+         self.pic_location = (self.ul[0]+margin[0], self.ul[1]+margin[1])
+         self.orig_pic = tar.read_pixbuf(self.filename)
+diff --git a/src/LabelThought.py b/src/LabelThought.py
+index d55a0b5..6b757ef 100644
+--- a/src/LabelThought.py
++++ b/src/LabelThought.py
+@@ -201,7 +201,7 @@ class LabelThought (TextThought):
+                 if attr:  ## FIXME: REMOVE THIS
+                     self.attributes.change(attr)
+             else:
+-                print "Unknown: "+n.nodeName
++                print("Unknown: "+n.nodeName)
+         self.rebuild_byte_table ()
+         self.recalc_edges()
+ 
+diff --git a/src/Links.py b/src/Links.py
+index ef696d3..154021f 100644
+--- a/src/Links.py
++++ b/src/Links.py
+@@ -194,12 +194,12 @@ class Link (GObject.GObject):
+         self.parent_number = self.child_number = -1
+         tmp = node.getAttribute ("end")
+         if not tmp:
+-            print "No tmp found"
++            print("No tmp found")
+             return
+         self.end = utils.parse_coords (tmp)
+         tmp = node.getAttribute ("start")
+         if not tmp:
+-            print "No start found"
++            print("No start found")
+             return
+         self.start = utils.parse_coords (tmp)
+         self.strength = int(node.getAttribute ("strength"))
+diff --git a/src/MMapArea.py b/src/MMapArea.py
+index 402ac6f..c1aef56 100644
+--- a/src/MMapArea.py
++++ b/src/MMapArea.py
+@@ -513,7 +513,7 @@ class MMapArea (Gtk.DrawingArea):
+ 
+     def make_primary (self, thought):
+         if self.primary:
+-            print "Warning: Already have a primary root"
++            print("Warning: Already have a primary root")
+             if self.title_change_handler:
+                 self.primary.disconnect (self.title_change_handler)
+         self.title_change_handler = thought.connect ("title_changed", self.title_changed_cb)
+@@ -1116,7 +1116,7 @@ class MMapArea (Gtk.DrawingArea):
+             elif node.nodeName == "link":
+                 self.load_link (node)
+             else:
+-                print "Warning: Unknown element type.  Ignoring: "+node.nodeName
++                print("Warning: Unknown element type.  Ignoring: "+node.nodeName)
+ 
+         self.finish_loading ()
+ 
+@@ -1419,7 +1419,7 @@ class CursorFactory:
+         self.__dict__ = self.__shared_state
+ 
+     def get_cursor(self, cur_type):
+-        if not self.cursors.has_key(cur_type):
++        if cur_type not in self.cursors:
+             cur = Gdk.Cursor(cur_type)
+             self.cursors[cur_type] = cur
+         return self.cursors[cur_type]
+diff --git a/src/MainWindow.py b/src/MainWindow.py
+index 3f9acfc..40c5530 100644
+--- a/src/MainWindow.py
++++ b/src/MainWindow.py
+@@ -20,7 +20,8 @@
+ #
+ 
+ import cairo
+-import sha
++from hashlib import sha1
++from functools import reduce
+ import os
+ import tarfile
+ import gettext
+@@ -34,9 +35,6 @@ import PeriodicSaveThread
+ import ImageThought
+ import BaseThought
+ 
+-if os.name != 'nt':
+-    from gi.repository import GConf
+-
+ from gi.repository import Gtk
+ from gi.repository import Gdk
+ from gi.repository import GObject
+@@ -402,7 +400,7 @@ class LabyrinthWindow (GObject.GObject):
+             translation_x = 5
+             translation_y = 0
+         else:
+-            print "Error"
++            print("Error")
+             return
+         GObject.timeout_add (20, self.translate_timeout, translation_x, translation_y)
+         self.tr_to = True
+@@ -556,20 +554,20 @@ class LabyrinthWindow (GObject.GObject):
+         return string.encode ("utf-8" )
+ 
+     def save_map(self, filename, string):
+-        f = file (filename, 'w')
++        f = open (filename, 'wb')
+         f.write (string)
+         f.close ()
+ 
+     def doc_save_cb (self, widget, doc, top_element):
+         save_string = self.serialize_to_xml(doc, top_element)
+         if not self.save_file:
+-            sham = sha.new (save_string)
++            sham = sha1 (save_string)
+             save_loc = utils.get_save_dir ()
+             self.save_file = save_loc+sham.hexdigest()+".map"
+             counter = 1
+             while os.path.exists(self.save_file):
+             
+-                print "Warning: Duplicate File.  Saving to alternative"
++                print("Warning: Duplicate File.  Saving to alternative")
+                 self.save_file = save_loc + "Dup"+str(counter)+sham.hexdigest()+".map"
+                 counter += 1
+ 
+@@ -595,7 +593,7 @@ class LabyrinthWindow (GObject.GObject):
+         chooser.destroy()
+ 
+     def parse_file (self, filename):
+-        f = file (filename, 'r')
++        f = open (filename, 'rb')
+         doc = dom.parse (f)
+         top_element = doc.documentElement
+         self.title_cp = top_element.getAttribute ("title")
+@@ -746,6 +744,7 @@ class LabyrinthWindow (GObject.GObject):
+         #                                      gtk.gdk.colormap_get_system(), \
+         #                                      0, 0, 0, 0, width, height)
+         #pb.save(filename, mime)
++        pass
+         
+     def save_surface(self, surface, width, height, native):
+         cairo_context = cairo.Context(surface)
+diff --git a/src/ResourceThought.py b/src/ResourceThought.py
+index ffa77d0..ba4f6a7 100644
+--- a/src/ResourceThought.py
++++ b/src/ResourceThought.py
+@@ -88,7 +88,7 @@ class ResourceThought (TextThought.TextThought):
+             self.recalc_edges ()
+         if not self.editing:
+             if not self.ul or not self.lr:
+-                print "Warning: Trying to draw unfinished box "+str(self.identity)+". Aborting."
++                print("Warning: Trying to draw unfinished box "+str(self.identity)+". Aborting.")
+                 return
+             utils.draw_thought_extended (context, self.ul, self.lr, \
+                 self.am_selected, self.am_primary, self.background_color, False, True)
+diff --git a/src/TextBufferMarkup.py b/src/TextBufferMarkup.py
+index 6a65c76..8582569 100644
+--- a/src/TextBufferMarkup.py
++++ b/src/TextBufferMarkup.py
+@@ -94,7 +94,7 @@ class ExtendedBuffer(Gtk.TextBuffer):
+     def apply_attrs_cb (self, buffer, iter, text, length):
+         prev_iter = iter.copy()
+         if not prev_iter.backward_chars(length):
+-            print "Errored"
++            print("Errored")
+         for x in self.current_tags:
+             self.apply_tag_by_name(x, prev_iter, iter)
+         return False
+@@ -202,7 +202,7 @@ class ExtendedBuffer(Gtk.TextBuffer):
+ 
+                 self.apply_tag_by_name(attrType, start_it, end_it)
+             else:
+-                print "Error: Unknown type: %s.  Ignoring." % n.nodeName
++                print("Error: Unknown type: %s.  Ignoring." % n.nodeName)
+         if mark:
+             ins_iter = self.get_iter_at_offset(mark)
+             self.move_mark_by_name("insert", ins_iter)
+diff --git a/src/TextThought.py b/src/TextThought.py
+index 7d34b83..56abba8 100644
+--- a/src/TextThought.py
++++ b/src/TextThought.py
+@@ -583,7 +583,7 @@ class TextThought (ResizableThought):
+                     underline = True
+                 elif x.type == Pango.ATTR_FONT_DESC:
+                     parts = x.desc.to_string ().split()
+-                    font = string.join(parts[0:-2])
++                    font = ' '.join(parts[0:-2])
+                     size = parts[-1]
+ 
+             if not it.next():
+@@ -913,7 +913,7 @@ class TextThought (ResizableThought):
+                 ##elif attrType == "font":
+                 ##    self.attributes["font"] = font
+             else:
+-                print "Unknown: "+n.nodeName
++                print("Unknown: "+n.nodeName)
+         self.rebuild_byte_table ()
+         self.recalc_edges()
+ 
+diff --git a/src/UndoManager.py b/src/UndoManager.py
+index 0e6dfe7..47ee7da 100644
+--- a/src/UndoManager.py
++++ b/src/UndoManager.py
+@@ -42,7 +42,7 @@ class UndoAction:
+         if undo_type == INSERT_LETTER or undo_type == INSERT_WORD or undo_type == DELETE_LETTER or \
+            undo_type == DELETE_WORD:
+             for z in args:
+-                if isinstance(z, basestring):
++                if isinstance(z, str):
+                     self.text = z
+                     break
+         self.args = args
+@@ -243,7 +243,7 @@ class UndoManager:
+             return
+ 
+         if not isinstance(action, UndoAction):
+-            print "Error: Not a valid undo action.  Ignoring."
++            print("Error: Not a valid undo action.  Ignoring.")
+             return
+ 
+         del self.redo_list[:]
+diff --git a/src/labyrinth.py b/src/labyrinth.py
+index 3616975..04446c2 100644
+--- a/src/labyrinth.py
++++ b/src/labyrinth.py
+@@ -96,7 +96,7 @@ def main():
+         Gtk.main()
+ 
+     except:
+-        print "Exception caught while running.  Dying a death."
++        print("Exception caught while running.  Dying a death.")
+         sys.exit(1)
+ 
+ if __name__ == '__main__':
+diff --git a/src/utils.py b/src/utils.py
+index 1338d03..c6bed8f 100644
+--- a/src/utils.py
++++ b/src/utils.py
+@@ -186,7 +186,7 @@ def margin_required (style = STYLE_NORMAL):
+     if style == STYLE_NORMAL:
+         return margin_thought_classic ()
+     else:
+-        print "Error: Unknown thought margine style: "+str(style)
++        print("Error: Unknown thought margine style: "+str(style))
+ 
+ # Classic thought style drawing code
+ def margin_thought_classic ():
+-- 
+2.47.3
+
