@@ -57,6 +57,15 @@ VXO_SRC=${VXO_SRC:-$HOME/Build/Apps/buildroot/output/sdimage-v02chat-c1ddc867/in
 VXO_KERNEL=${VXO_KERNEL:-$HOME/Build/Apps/xweetx/output/qemu-xo1-kernel/arch/x86/boot/bzImage}
 VXO_DISPLAY=${VXO_DISPLAY:-17}
 VXO_SSH_PORT=${VXO_SSH_PORT:-2222}
+# N31 (two-kernel VM proof): the shipped bzimage.xo1/k73d61.xo1 carry NO virtio (they target
+# the card's USB boot), so VXO_IF=usb feeds the same rootfs through QEMU's usb-storage instead
+# (the shipped kernels have USB_STORAGE + EHCI_PCI). VXO_ROOT overrides root= -- use
+# LABEL=xo1-root when a second disk is attached, so enumeration order cannot matter.
+# VXO_BOOTUSB: optional second USB disk (the card's boot.vfat, label XOBOOT: the image's own
+# fstab mounts it at /boot by label). Defaults reproduce the pre-N31 behaviour exactly.
+VXO_IF=${VXO_IF:-virtio}
+VXO_ROOT=${VXO_ROOT:-/dev/vda}
+VXO_BOOTUSB=${VXO_BOOTUSB:-}
 VXO_SEED_INTRO=${VXO_SEED_INTRO:-0}   # D40: pre-seed the first-boot intro as done (see seed_intro)
 VXO_SSH_DIR=${VXO_SSH_DIR:-$HOME/.ssh}
 VXO_PUBKEY=${VXO_PUBKEY:-$VXO_SSH_DIR/id_ed25519.pub}
@@ -314,11 +323,24 @@ EOF
     nc -z 127.0.0.1 "$XPORT" 2>/dev/null || { cleanup_partial; die "socat bridge not listening on $XPORT (run/socat.log)"; }
 
     # --- QEMU ---------------------------------------------------------------
+    # N31: the drive interface is selectable (VXO_IF) because the shipped kernels have no
+    # virtio; the usb branch uses if=none + -device usb-storage (the modern spelling). The
+    # unquoted $VDRV/$VDEV/$VBOOT expansions word-split into arguments -- safe while no path
+    # in them contains spaces (smarty's build paths do not).
+    case "$VXO_IF" in
+      virtio) VDRV="-drive file=$IMG,format=raw,if=virtio"; VDEV="" ;;
+      usb)    VDRV="-drive file=$IMG,format=raw,if=none,id=vxoroot"; VDEV="-device usb-storage,drive=vvxoroot" ;;
+      *) die "VXO_IF must be virtio or usb" ;;
+    esac
+    VBOOT=""
+    if [ -n "$VXO_BOOTUSB" ]; then
+      VBOOT="-drive file=$VXO_BOOTUSB,format=raw,if=none,id=vxoboot -device usb-storage,drive=vxoboot"
+    fi
     [ ! -f "$RUN/console.log" ] || mv "$RUN/console.log" "$RUN/console.prev.log"
     nice -n 10 qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot \
         -kernel "$VXO_KERNEL" \
-        -append "console=ttyS0,115200 root=/dev/vda rw rootwait loglevel=4" \
-        -drive file="$IMG",format=raw,if=virtio -snapshot \
+        -append "console=ttyS0,115200 root=$VXO_ROOT rw rootwait loglevel=4" \
+        $VDRV $VDEV $VBOOT -snapshot \
         -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$VXO_SSH_PORT-:22" \
         -device virtio-net-pci,netdev=n0 \
         -display none -serial file:"$RUN/console.log" -monitor none \
