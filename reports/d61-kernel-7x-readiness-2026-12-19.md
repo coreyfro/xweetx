@@ -185,12 +185,29 @@ instead of per patch. Not changed this run (tool edit outside the row's scope).
 
 ## 6. dcon faithful-build verdict
 
-PENDING at writing — `build-alt-kernel.sh` (tag 73d61) was compiling on the Pi
-(13 cross-processes active at ~09:35 UTC; bzImage + modules on 4 Pi cores).
-Poll: `tail ~/.hermes/cache/scratch/d61/d61-alt-kernel-build.log` (tmux session
-`d61k` on the Pi). Expected ending lines: "== built 7.3.9-olpcmodern-k73d61",
-kernel bytes -> \\boot\\k73d61.xo1, module count + "olpc_dcon: 1". This verdict gets
-appended here before the row flips.
+**GREEN — exit 0.** `scripts/build-alt-kernel.sh xo1 <pristine 7.3.9> 73d61
+~/Build/Personal/buildroot` finished (launched 09:18:35 UTC; log
+`~/.hermes/cache/scratch/d61/d61-alt-kernel-build.log`):
+
+```
+== built 7.3.9-olpcmodern-k73d61
+   kernel  5509632 bytes  ->  \boot\k73d61.xo1
+   modules 13 files, olpc_dcon: 1
+   .../buildroot/output/alt-kernels/kernel-xo1-73d61.tar
+build-alt-kernel exit 0
+```
+
+- The out-of-tree **olpc_dcon module built against 7.3.9** with our fragments and
+  the patch series; modpost clean (the script fails the run on any modpost error;
+  it exited 0). The earlier "46 unresolved symbols" was confirmed an artifact of
+  the modules_prepare-only shortcut (§3d).
+- Artefact `output/alt-kernels/kernel-xo1-73d61.tar` (+ `.sha256`); deployable via
+  `tools/xo-kernel-deploy.sh`, switchable on the XO with `xo-kernel use 73d61`.
+- Side observation for D60/K18: the 7.3.9 bzImage is **5,509,632 B** vs the
+  6.18.66 release kernel's 5,317,120 B (**+192,512 B, +3.6 %**) — small next to
+  the dark gap, but recorded because K18 will measure both kernels on hardware.
+
+**D61 is therefore COMPLETE: every mechanical check plus the dcon verdict is green.**
 
 ## Evidence index
 
