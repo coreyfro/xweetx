@@ -1,0 +1,95 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project <xweetx@local>
+Date: Fri, 18 Dec 2026 17:12:46 -0800
+Subject: [PATCH] Rebuild write-back only for non-recomputable gaps; derived
+ fields stay index-only
+
+The fsync'd metadata writes of the atomic-metadata-writes patch cost a
+measured median +4.8 s (+24 %) on a natural 2000-entry rebuild (19.1-20.3 s
+without the fsync'd writes vs 23.6-26.0 s with them, VM harness, no overlap
+between arms). The tax lands on the rebuild's per-entry metadata write-back:
+the test seeder writes title/timestamp/activity/keep/icon-color/mime_type
+but NOT filesize or creation_time, so the fill's update_metadata flag fires
+for every seeded entry and the fsync'd atomic write runs ~2000 times per
+rebuild.
+
+But every field the fill adds is recomputable:
+
+- filesize: os.stat at read time -- _fill_internal_props already does
+  exactly this for get_properties, and the Journal guards the key with
+  stat fallbacks (journal/model.py, expandedentry.py);
+- creation_time: derived from the immutable timestamp (or ctime) --
+  the same value on every rebuild.
+
+The index still receives the full enriched props (index_store.store
+untouched), and the Journal's list/sort paths query the INDEX
+(journal/model.py PROPERTIES carries creation_time + filesize), so
+skipping the metadata-file write-back changes no observable UI state.
+
+The change: drop `update_metadata = True` from the filesize and
+creation_time branches; keep it for the missing-timestamp branch -- a
+now()-based value the entry can never reproduce, persisted as before so
+it stays stable across rebuilds. Entries already carrying all three
+fields were never written back (unchanged); a corrupt entry still goes
+to the quarantine handler (untouched).
+
+Effect on the 2000-entry seed: zero metadata writes during the rebuild --
+the +24 % tax won back and then some. Interleaved VM A/B (3 each): median
+12.3 s with this patch on the series stack vs 24.9 s for the fsync'd
+series (-51 %) and vs 20.1 s for the batching patch alone (-39 %);
+eliminating the write phase outright beats merely making the writes
+cheaper. Fewer writes also means less flash wear and a smaller corruption
+window -- the kill-test exposure lived on this write path. Kill proof on
+the full stack: killed at doccount 1550 mid-rebuild -> next boot sees the
+index stale -> full rebuild -> 2000/2000 entries, zero empty metadata files
+in the post-kill dump, zero quarantined.
+
+Verified: patch -p1 clean on the series tree and on pristine v0.122;
+py_compile OK; VM A/B and kill proof as above.
+
+Series: applies after the atomic-metadata-writes patch (same
+__update_index_cb region) and also clean standalone on pristine v0.122/
+master (both verified).
+
+Upstream-Status: Pending
+---
+ src/carquinyol/datastore.py | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/src/carquinyol/datastore.py b/src/carquinyol/datastore.py
+index bc74c53..2bec9b1 100644
+--- a/src/carquinyol/datastore.py
++++ b/src/carquinyol/datastore.py
+@@ -216,13 +216,23 @@ class DataStore(dbus.service.Object):
+ 
+             if not self._index_store.contains(uid):
+                 try:
++                    # The rebuild fill adds fields an entry can
++                    # recompute itself — filesize from os.stat, and
++                    # creation_time from the immutable timestamp (or
++                    # ctime) — so writing them back to the metadata
++                    # file buys nothing durable and costs a fsync'd
++                    # atomic write per entry (+24 % on a 2000-entry
++                    # rebuild, measured). Keep the enriched
++                    # props for the INDEX (queries still see both);
++                    # write the metadata file back only when the fill
++                    # supplied a field the entry can never reproduce:
++                    # a missing timestamp (now()-based, non-repeating).
+                     update_metadata = False
+                     props = self._metadata_store.retrieve(uid)
+                     if 'filesize' not in props:
+                         path = self._file_store.get_file_path(uid)
+                         if os.path.exists(path):
+                             props['filesize'] = os.stat(path).st_size
+-                            update_metadata = True
+                     if 'timestamp' not in props:
+                         props['timestamp'] = str(int(time.time()))
+                         update_metadata = True
+@@ -237,7 +247,6 @@ class DataStore(dbus.service.Object):
+                                 pass
+                         if 'creation_time' not in props:
+                             props['creation_time'] = props['timestamp']
+-                        update_metadata = True
+                     if update_metadata:
+                         self._metadata_store.store(uid, props)
+                     self._index_store.store(uid, props)

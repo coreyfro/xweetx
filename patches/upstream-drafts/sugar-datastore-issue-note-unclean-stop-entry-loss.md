@@ -101,9 +101,13 @@ quarantines and logs them instead of deleting.)
 
 **Cost note:** (a) adds one file-fsync + one directory-fsync per changed property.
 In the rebuild write-back that is ~3-5 properties × N entries; on slow storage this
-measurably slows the rebuild (our VM: the fsync'd rebuild took ~47 s vs ~20 s
-without it for 2000 entries — a trade-off the maintainers may want to optimize,
-e.g. by batching directory fsyncs per store directory).
+measurably slows the rebuild. Our VM harness (2000-entry store): the fsync'd writes
+cost a median **+4.8 s / +24 %** — 23.6–26.0 s with them vs 19.1–20.3 s without, no
+overlap between arms — a trade-off the maintainers may want to optimize, e.g. by
+batching directory fsyncs per store directory, or by writing back only the fields an
+entry cannot recompute itself: a companion patch along those lines measures a median
+12.3 s vs 24.9 s for the fsync'd series in the same harness (separate patch;
+available on request).
 
 **Related findings, same family (separate concerns, listed for the maintainers):**
 

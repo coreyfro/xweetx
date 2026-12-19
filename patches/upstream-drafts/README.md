@@ -276,10 +276,11 @@ Apply-tested clean. Same-file heads-up: the D31 set's 0007 also touches `network
 **Status:** ships in every build since 2026-12-13 incl. the v0.1 candidate line.
 Issue text: `sugar-issue-note-musl-res-init.md`.
 
-## Upstream drafts for sugar-datastore 0001+0002 (2026-12-18, D52, A-118 ⑤) — owner sends
+## Upstream drafts for sugar-datastore 0001+0002+0003 (2026-12-18, D52 + D54) — owner sends
 
-The two datastore patches D52 named — the D47 batching patch and the D49 atomic-writes +
-quarantine patch — rebased onto sugar-datastore master and rewritten for upstream. They
+The datastore patch set — the D47 batching patch, the D49 atomic-writes +
+quarantine patch, and the D50 write-back-only-gaps patch (D54, per the A-119
+scope call) — rebased onto sugar-datastore master and rewritten for upstream. They
 sit beside the existing issue note
 `sugar-datastore-issue-note-unclean-stop-entry-loss.md` (D49's): send the note and the
 patches together, or the note alone. Report:
@@ -329,16 +330,35 @@ deletes; cost: median +4.8 s / +24 % rebuild, which D50's 0003 removes). Under a
 pending ruling + K18. Issue note:
 `sugar-datastore-issue-note-unclean-stop-entry-loss.md`.
 
-**Not drafted yet (flagged, architect's call):** D50's patch 0003 (write back only
-non-recomputable gaps). D50 report §5 asked whether it joins as a third draft or folds
-into the issue text; verified this run: applies clean on top of the rebased 0001+0002
-series (dry-run + real + py_compile). One step away if adopted.
+### sugar-datastore-0003-rebuild-write-back-only-non-recomputable-gaps.patch
+
+**Recipient:** sugarlabs/sugar-datastore (`src/carquinyol/datastore.py`).
+**Why:** 0002's fsync'd writes cost a measured median +4.8 s (+24 %) on the natural
+2000-entry rebuild (19.1–20.3 s batch-only vs 23.6–26.0 s series, VM harness, no arm
+overlap), and the tax sits in the per-entry metadata write-back. But the two fields
+the rebuild fill adds for seeded entries — filesize and creation_time — are
+recomputable (os.stat; derived from the immutable timestamp), so the fill writes the
+metadata file back only for a field the entry can never reproduce (a missing,
+now()-based timestamp): zero metadata writes during a full rebuild of a well-seeded
+store, the index still receives the full enriched props, no observable UI change.
+**Provenance:** live build patch `patches/ask/sugar3-datastore-0003-…` (D50). Draft
+diff = live patch + 2 comment generalisations (drift audited: comment lines only);
+message reworded upstream-style (internal refs removed). Series: applies after
+0001+0002 (exact hunks) and also clean standalone on pristine v0.122/master (both
+verified; `git am` round-trip tree-identical).
+**Status:** VM-proven (D50: interleaved A/B 3+3 — median 12.3 s vs 24.9 s for the
+fsync'd series, −51 %, and vs 20.1 s batch-only, −39 %; kill proof at doccount 1550
+PASS on the full stack: 2000/2000 entries, 0 empty files, 0 quarantined). Adopted
+for K18's flavour per A-119 ①; under ask pending the shipping ruling + the K18 card
+A/B. Third upstream draft per the A-119 ② scope call; report:
+`reports/d54-upstream-draft-0003-plus-issue-note-cost-fix-2026-12-18.md`.
 
 **Before sending (owner):** replace the placeholder identity; no Signed-off-by in the
-drafts (the DCO is yours to certify). One correction to the issue note first: its
-"~47 s vs ~20 s" cost figure is not grounded in the D47/D49/D50 reports — the measured
-numbers are median +4.8 s (+24 %: 19.1–20.3 s batch-only vs 23.6–26.0 s series, D49
-A/B) and 12.3 s vs 24.9 s with 0003 in the picture (D50); see the D52 report §5.1.
+drafts (the DCO is yours to certify). ~~One correction to the issue note first~~ —
+DONE at D54 (2026-12-18): the issue note's cost figure now quotes the measured ones
+(median +4.8 s / +24 %: 19.1–20.3 s batch-only vs 23.6–26.0 s series, D49 A/B; and
+12.3 s vs 24.9 s with the 0003 companion, D50; VM-labelled) — see the D52 report
+§5.1 for the original flag and the D54 report for the fix.
 
 ## Rejected / dropped
 
