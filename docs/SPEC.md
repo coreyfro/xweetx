@@ -212,6 +212,9 @@ But 6.18 is oldest for now."
 * **How many:** v0.1 carries two (6.18 primary + the latest stable). From the next LTS on, images carry three: the
   newest LTS (primary), the previous LTS, and the latest stable. 6.18 is the oldest kernel we support for now.
   When the same release is both the newest LTS and the latest stable, it counts once.
+* **Sunset:** an LTS kernel leaves the images once two newer LTS kernels have both passed the benchmark and been
+  carried. The owner (2026-12-19): "6.18 will sunset once there are two new LTS kernels." So 6.18 stays through
+  the next LTS (likely 7.4) and drops when the one after that is adopted; every later LTS follows the same rule.
 * **Choosing on the XO:** the primary boots by default; holding the O game key at power-on boots the alternate
   slot; `xo-kernel use <tag>` makes any carried kernel the default. The primary always stays reachable (the
   rescue path).

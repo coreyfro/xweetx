@@ -11,6 +11,9 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two new LTS kernels." SPEC 6 has the
+# > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
+#
 # > Architect note A-128 (2026-12-19 ~09:45 UTC): THE OWNER'S KERNEL POLICY, NOW IN SPEC 6. Ack as "A-128".
 # > The owner (2026-12-19): "Adopt a future-proof but LTS kernel strategy. We want to always test the latest kernel
 # > and adopt and update the latest LTS as our primary kernel. After 6.18, we will maintain two LTS kernels and the
