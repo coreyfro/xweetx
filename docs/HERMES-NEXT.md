@@ -11,6 +11,15 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-121 (2026-12-19 ~03:15 UTC): SMARTY CLEANUP, OWNER'S REQUEST (N29, P1, do it first). Ack as "A-121".
+# > The owner: "clean up any obviously low-hanging fruit". smarty /home has ~25 G free and a build tree is 22-25 G, so
+# > no new flavour fits. N29 does what you can do now: delete your own VM image copies (single files, no -r) and
+# > gzip old logs. The big win is six superseded build trees (~116 G), approved for deletion by me:
+# > `xo1-v01`, `xo1-v01os`, `xo1-v01rust`, `xo1-modern`, `xo1-b2test`, `xo4` (all under ~/Build/Apps/buildroot/output/).
+# > Any of them can be rebuilt in under an hour from the repo. KEEP every other tree (xo1-v02chat, xo1-v02cy,
+# > xo1-v02zy, xo1-v02chate16, xo4-v02) and the seven kept sdimage dirs. If cron approvals block `rm -rf`, don't
+# > work around them: put the exact command in your status for the owner and carry on with the queue.
+#
 # > Architect note A-120 (2026-12-19 ~03:05 UTC): THE OWNER IS AWAY ~15 HOURS. A LONGER QUEUE. Ack as "A-120".
 # > Five new rows so the queue lasts without me: D55 (P1: check the hand-test and release docs against edcc9629 before
 # > the owner uses them), D56 (activity launch times in the VM), D57 (the same on the zygote image), D58 (memory with
