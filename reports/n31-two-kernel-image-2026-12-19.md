@@ -95,7 +95,7 @@ tarball: image assembled (2,017,460,224 B), slots verify (`bzimage==k618` sha
 15/15 dirs, e2fsck clean, check-no-keys ALL PASS, SHA256SUMS written. This caught
 bugs 3(a)/3(b)/4 above before any smarty time was spent.
 
-## Post-build checklist (when stage 2 lands — next run)
+## Post-build checklist — **ALL SIX DONE 2026-12-19** (results in the next section)
 
 1. Log ends `n31 exit 0`; image `output/sdimage-v02chat/beetx-v02chat-xo1.img` + SHA256SUMS.
 2. Every N26 postcheck (check-elf, import/chat/ssl probes, kernel-config, check-no-keys).
@@ -112,6 +112,74 @@ bugs 3(a)/3(b)/4 above before any smarty time was spent.
    `edcc9629` + `3866c50c` until R1 (A-131).
 6. Docs ride the sha (A-127): release doc "Two kernels" section, HANDTEST 7.x section,
    doc re-pointing; then D62 (both kernels side by side) unblocks.
+
+## Post-build results (2026-12-19, cron run — checklist items 1–6)
+
+**1. Build landed.** `n31 exit 0 at Sat Dec 19 01:16:15 PM UTC 2026` (launched 12:34:52 UTC,
+~41 min, -j12). `sha256sum -c SHA256SUMS` OK: `beetx-v02chat-xo1.img` 2,017,460,224 B,
+sha256 `199f048bc75bd1ec7b31772dd791c2360eaeacdde6751c7292d4c08887a0307f`.
+
+**2. N26 probes all PASS** (build log): import probe OK; chat-stack probe OK
+(output/xo1-v02chat/target/usr/lib/telepathy/gabble-0); ssl probe OK (OpenSSL 3.6.2);
+kernel config check ok (MSR, IOPL/IOPERM, DEVMEM, STRICT_DEVMEM on; IO_STRICT off);
+check-no-keys ALL PASS (1 workdir, 1 checked); check-elf PASS; `kernel-xo1-73d61.tar: OK`.
+
+**3. Two-kernel postchecks (host side + VM).** Boot partition: `bzimage`==`k618` sha
+`5d79831f81bb…` (5,321,216 B) and `bzalt`==`k73d61` sha `2a95487a1474…` (5,509,632 B),
+distinct; final .img's boot partition byte-identical to `boot.vfat`. Rootfs carries both
+`/lib/modules/6.18.68-olpcmodern` and `/lib/modules/7.3.9-olpcmodern-k73d61/` (28 files,
+exactly 13 .ko incl. `updates/olpc_dcon.ko`, `.xo-tag`=`73d61`). **VM:** normal boot's
+`uname -r` = `6.18.68-olpcmodern` (below).
+
+**4. VM proof per kernel — QEMU on smarty, booted from the SHIPPED image bytes** (the
+shipped kernels carry no virtio/ATA but do carry USB_STORAGE + EHCI_PCI + FAT, so the proof
+attaches the real rootfs/boot images over usb-storage; `tools/vxo.sh` gained additive knobs
+`VXO_IF`/`XO_ROOT`/`VXO_BOOTUSB` for this — commits `9fe7fde` + `5d2ca43`, defaults reproduce
+the old virtio path exactly, verified by an arg-construction test). Serial console driven via
+a chardev socket; guest login per the documented bench rule (root/`olpc`, HERMES-START
+"RULES THAT BITE" exception). Evidence logs: smarty `~/n31-proof/{boot-capture,legA-evidence,
+legB-evidence}.log`.
+
+- **Leg A — shipped 6.18 (`bzimage.xo1`), normal boot:** banner `Linux version
+  6.18.68-olpcmodern`; full init to login (session launcher OK; syslogd/klogd FAIL = the
+  known QEMU artifact from N30, not an image defect). With the real `boot.vfat` attached
+  (auto-mounted `/boot`): `xo-kernel status` → running 6.18.68-olpcmodern (tag 618 via
+  RELEASE_TAG fallback), active 618, **alternate 73d61 — first-boot tidy preserved the ship
+  state**; `list` → `* 618` / ` a 73d61`. Slot ops: overwrote bzalt with k618 bytes →
+  `xo-kernel tidy` → "alternate slot restored to k73d61" (restore path proven); guard
+  contrast → RUNNING_TAG 73d61: silent (spared, FIRST_CLASS), 618: silent, zzz9: "trial boot
+  of kzzz9: rebooting in 900s unless 'xo-kernel ok'" (non-first-class still tried);
+  `use 73d61` → bzimage.xo1 sha `2a95487a…` + status active 73d61; `use 618` → sha back to
+  `5d79831f…`, list back to ship state. In-guest shas of all four slot files matched the
+  host-side values exactly.
+- **Leg B — shipped 7.3.9 (`bzalt.xo1`), O-key-equivalent boot with 6.18 active:** boot
+  capture shows `Linux version 7.3.9-olpcmodern-k73d61` and **zero xo-kernel/trial messages**
+  — S03's guard saw running tag 73d61 (via `.xo-tag`) vs active 618, recognised FIRST_CLASS,
+  and stayed out of the way: the live O-key exemption. In-guest: `uname -r` =
+  `7.3.9-olpcmodern-k73d61`; `.xo-tag` = `73d61`; `olpc_dcon` **loaded** (lsmod) — modprobe
+  resolved it from the injected 7.3.9 tree (vermagic match); `xo-kernel status` → running
+  7.3.9-olpcmodern-k73d61 (tag 73d61), active 618, alternate 73d61, trial not armed;
+  bzimage.xo1 still k618 (`-snapshot` left the host's boot.vfat untouched).
+- Not separately exercised: an in-guest `reboot` after `use 73d61` (QEMU runs with
+  `-no-reboot` here). Coverage is equivalent: the exact bytes `use` installs were proven to
+  boot (Leg B boots `bzalt.xo1` directly), and the slot flip was sha-verified (Leg A).
+
+**5. Preserved.** `sdimage-v02chat-199f048b/` on smarty (cp -a + `sha256sum -c` OK, 3.8 G) —
+the O16 write source. `edcc9629` + `3866c50c` kept until R1 (A-131). Card lane untouched (A-96).
+
+**6. Docs ride the sha.** `docs/RELEASE-v0.1.md`: re-pointed to `199f048b` (header note, §1
+table, layout now four kernel copies, §2 verify step, §4 evidence rows, §6 O16 target, known
+issue 14) + new **§1a "Two kernels"**; `docs/HANDTEST-v0.1.md`: new optional lines 9–10 (O-key
+boot into 7.3.9 + return to 6.18); `docs/STATUS.md`: N31-done entry at the top of "Done while
+you were away". D62 (side-by-side) unblocks.
+
+**VM environment notes for reruns:** shipped kernels have no virtio-net, so guest SSH is not
+available on them — drive the serial console instead (the image's dev inittab has no ttyS0
+getty; add one to a throwaway rootfs copy, or use `xo-serial-console`'s ttyUSB0 path with a
+QEMU usb-serial device — note the shipped kernels lack CONFIG_USB_ACM, which QEMU's usb-serial
+needs, so the inittab-getty route is the working one). `root=LABEL=` does not survive the
+no-initramfs USB-enumeration race here ("Disabling rootwait; root= is invalid") — use
+`root=/dev/sda rootdelay=10`.
 
 ## Known gaps / notes for the owner
 
