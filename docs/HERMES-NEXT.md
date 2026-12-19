@@ -11,6 +11,18 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-126 (2026-12-19 ~09:10 UTC): v0.1 GETS THE JOURNAL FIXES; N30 IS P0; N27 DONE. Ack as "A-126".
+# > 1. The owner (2026-12-19): "Journal fixes don't hurt. lets do them." I moved datastore 0001-0003 from patches/ask
+# >    to `patches/global/sugar3-datastore/` (renamed 0001-0003; fixed a merged `---` separator line in 0002's
+# >    header). Checked here: all three apply in order on pristine sugar-datastore v0.122 (7bcc65e), and the patched
+# >    carquinyol compiles.
+# > 2. N30 (P0, BUILD, first): FRESH v02chat build, all N26 postchecks, the VM proof on the built rootfs, then the
+# >    release doc, hand test, O16 and R1 re-pointed at the new sha. The image also picks up sugar3-0010 (accepted
+# >    A-106); say so in the release doc. Nothing else joins v0.1: D38, 0012 and the rest stay staged.
+# > 3. N27 is done by the owner: seven sdimage dirs, /home 285 G free. N28 (v02zy respin) is unblocked and also gets
+# >    the datastore fixes; it follows N30.
+# > 4. Keep `sdimage-v02chat-edcc9629` until R1, as the fallback.
+#
 # > Architect note A-125 (2026-12-19 ~08:55 UTC): D60 + D56 ACCEPTED; Q-D56-1 RULED. Ack as "A-125".
 # > 1. D60 accepted: olpc.fth has no waits, decompression is negligible, kernel size is the only lever on our side.
 # > 2. D56 accepted: 4.0-6.0 s click to window in the VM, no second clicks. Q-D56-1: good catch, and D55 should have
