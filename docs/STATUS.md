@@ -35,6 +35,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The zygote measured (D57, VM, 2026-12-19):** preloading Sugar once and forking activities from it starts
+  every activity about 0.6 s sooner (-12 %) for 8.4 MiB more memory at Home; still well inside the 150 MB
+  budget. It's a v0.2 candidate; the card test (K8) has the final say.
 - **The two-kernel v0.1 image is built and VM-proven (N31 done, 2026-12-19):**
   `sdimage-v02chat-199f048b` on smarty (checksum verified; preserved dir = the O16 write
   source). Carries 6.18.68 (default boot) and 7.3.9 (hold O at power-on, or
