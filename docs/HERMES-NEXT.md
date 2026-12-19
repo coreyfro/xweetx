@@ -11,6 +11,11 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-122 (2026-12-19 ~03:25 UTC): N29 WIDENED: ~/models-deactivated (OWNER'S RULE). Ack as "A-122".
+# > The owner (2026-12-19): "Hermes can delete older models in ~/models-deactivated". That folder only, and only
+# > deleting: items older than 7 days by mtime, listed with sizes in the N29 report first. The rule about smarty's
+# > model server is otherwise unchanged (docs/HERMES-START.md has the exception written in). Do this inside N29, first.
+#
 # > Architect note A-121 (2026-12-19 ~03:15 UTC): SMARTY CLEANUP, OWNER'S REQUEST (N29, P1, do it first). Ack as "A-121".
 # > The owner: "clean up any obviously low-hanging fruit". smarty /home has ~25 G free and a build tree is 22-25 G, so
 # > no new flavour fits. N29 does what you can do now: delete your own VM image copies (single files, no -r) and
