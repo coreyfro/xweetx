@@ -80,6 +80,12 @@ missed the numpy hard dependency — the same blind spot Q-D23-1 (Physics) expos
 
 ## §4 Distance — Q-D37-1 (flagged, NOT packaged)
 
+> **RULED by A-118 (2026-12-19 ~00:55 UTC): PARKED like Physics** (it also
+> needs two XOs and audio). Correction from the architect: Buildroot does
+> have numpy (`BR2_PACKAGE_PYTHON_NUMPY`) — the reason is weight, not
+> availability. Recorded in `reports/d11-activity-survey-v03-2026-12-16.md`
+> §4 Tier-2 as well.
+
 Two launch-path blockers, both verified in the v36 tree:
 
 1. **Hard `import numpy` on the launch path**: `arange.py:17` (`import numpy as num`), and
@@ -98,6 +104,10 @@ consistent, recommended); (2) add numpy to the image for one activity (a cost ca
 (Rule 12: image change).
 
 ## §5 TamTam — Q-D37-2 (flagged, NOT packaged)
+
+> **RULED by A-118 (2026-12-19 ~00:55 UTC): OUT.** A GTK2 suite on a
+> GTK3-only image means porting four programs — not v0.3 work. Recorded in
+> `reports/d11-activity-survey-v03-2026-12-16.md` §4 Tier-2 as well.
 
 The largest and least mechanical of the three:
 
