@@ -18,7 +18,7 @@ Sugar's own keys: **F1** Neighborhood, **F3** Home, **F6** Frame (the Journal is
 Typing your Wi-Fi password into your own XO is fine: no agent sees it. Write the results in a reply or a photo
 of a paper list; the architect records them in `reports/` and the v0.1 decision (R1) uses them.
 
-## The second kernel (7.3.9) — optional lines 9–10, after line 8 passes
+## The second kernel (7.3.9) — lines 9–10, after line 8 passes (required: 7.x is first-class in v0.1, A-127)
 
 The v0.1 card (`199f048b`) carries two first-class kernels: 6.18.68 (what lines 1–8 test) and
 7.3.9 (the O-key kernel). These two lines exercise the second one on real hardware; everything
