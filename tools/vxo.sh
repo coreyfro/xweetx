@@ -329,18 +329,29 @@ EOF
     # in them contains spaces (smarty's build paths do not).
     case "$VXO_IF" in
       virtio) VDRV="-drive file=$IMG,format=raw,if=virtio"; VDEV="" ;;
-      usb)    VDRV="-drive file=$IMG,format=raw,if=none,id=vxoroot"; VDEV="-device usb-storage,drive=vvxoroot" ;;
+      usb)    VDRV="-drive file=$IMG,format=raw,if=none,id=vxoroot"; VDEV="-device usb-storage,drive=vxoroot" ;;
       *) die "VXO_IF must be virtio or usb" ;;
     esac
     VBOOT=""
     if [ -n "$VXO_BOOTUSB" ]; then
       VBOOT="-drive file=$VXO_BOOTUSB,format=raw,if=none,id=vxoboot -device usb-storage,drive=vxoboot"
     fi
+    # A USB bus for the storage devices above: -M pc does not instantiate one by default in
+    # this QEMU ("No 'usb-bus' bus found"), and the shipped kernels carry EHCI_PCI (not UHCI),
+    # so the controller is EHCI.
+    VUSBCTL=""
+    if [ "$VXO_IF" = usb ] || [ -n "$VXO_BOOTUSB" ]; then VUSBCTL="-device usb-ehci"; fi
+    # Guard: every usb-storage drive= reference must match a -drive id= (a mistyped id only
+    # surfaces at QEMU startup as a confusing property error; fail here instead).
+    _ids=" $(printf '%s\n%s' "$VDRV" "$VBOOT" | grep -o 'id=[^,]*' | cut -d= -f2 | tr '\n' ' ') "
+    for _ref in $(printf '%s\n%s' "$VDEV" "$VBOOT" | grep -o 'usb-storage,drive=[^ ]*' | cut -d= -f2); do
+      case "$_ids" in *" $_ref "*) ;; *) die "no -drive id=$_ref for a usb-storage device" ;; esac
+    done
     [ ! -f "$RUN/console.log" ] || mv "$RUN/console.log" "$RUN/console.prev.log"
     nice -n 10 qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot \
         -kernel "$VXO_KERNEL" \
         -append "console=ttyS0,115200 root=$VXO_ROOT rw rootwait loglevel=4" \
-        $VDRV $VDEV $VBOOT -snapshot \
+        $VDRV $VUSBCTL $VDEV $VBOOT -snapshot \
         -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$VXO_SSH_PORT-:22" \
         -device virtio-net-pci,netdev=n0 \
         -display none -serial file:"$RUN/console.log" -monitor none \
