@@ -12,10 +12,6 @@
   "Devmon" for "devmem" seen in a summary the same morning).
 
 ## Needs you (none blocking)
-* **Hermes quiet since 17:38 UTC (2026-12-19, flagged 19:45):** no pushes for 2 hours while it should be on D62.
-  Usual cause is the cron push wall (commits waiting on agent). On agent: `cd ~/Build/Personal/xweetx && git status
-  -sb && git log --oneline -3`, then `git push origin HEAD:main` if it's ahead; `hermes cron list` and
-  `ls -t ~/.hermes/cron/output/ | head -3` show whether runs are happening.
 * **XO-1 lockout, resolved (2026-12-19):** false alarm. Hermes had checked from smarty, whose key was never on
   the card. From agent it logs in fine; the XO-1 has been up since 2026-12-17 and the card is unchanged.
   Nothing needed from you.
@@ -42,6 +38,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Both v0.1 kernels timed on the exact v0.1 image (D62 part 1, VM, 2026-12-19):** boot to the login prompt is
+  11.25 s on 6.18.68 and 11.63 s on 7.3.9 (+0.38 s); the kernels themselves take the same time, and memory at
+  login is the same. The Sugar-side comparison (part 2) is next; your card benchmark has the final say.
 - **The zygote measured (D57, VM, 2026-12-19):** preloading Sugar once and forking activities from it starts
   every activity about 0.6 s sooner (-12 %) for 8.4 MiB more memory at Home; still well inside the 150 MB
   budget. It's a v0.2 candidate; the card test (K8) has the final say.
