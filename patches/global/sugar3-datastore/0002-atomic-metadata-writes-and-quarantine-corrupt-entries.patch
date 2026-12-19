@@ -60,7 +60,7 @@ THE PATCH (two parts):
 SERIES ORDER: apply AFTER 0001 (the D47 batching patch). This patch's
 handler hunk shares context with 0001's second hunk (the "if not uids:"
 region); applying 0001 first lets both apply clean. Standalone on
-pristine v0.122 it also applies clean (verified both ways).
+pristine v0.122 it also applies clean (verified both ways -- SUPERSEDED, see the -F0 RE-BASE note below).
 
 RELATED FINDINGS, LEFT OUT OF THIS PATCH (architect's call — the row
 scopes (a)+(b) only):
@@ -82,10 +82,32 @@ the 0001-applied tree; py_compile OK on both changed files. The VM kill
 proof (3 kills at different doccounts; entry dirs stay 2000; Journal
 lists every non-quarantined entry; quarantine count logged) and the
 rebuild-time A/B of (a) are the D49 row's next steps.
+
+-F0 RE-BASE (cron-0201, N30 attempt 1 post-mortem): buildroot applies
+package patches with `patch -F0 -g0 -p1` (support/scripts/apply-patches.sh)
+-- ZERO fuzz. The original "clean after 0001" verification ran with
+patch's DEFAULT fuzz (2) and hid a real conflict: 0001 inserts three
+lines between "if not uids:" and "self._index_store.flush()", so the
+handler hunk's trailing context (that adjacent pair) no longer exists
+after 0001 -- under -F0 the hunk FAILED in the real build (n30 log
+2026-12-19, datastore.py.rej). First fix attempt (trim the trailing
+context) did NOT work: GNU patch 2.8 under -F0 then refused the hunk
+even on PRISTINE trees where the content matched exactly (reduced-context
+hunks fail while the full-context hunk applies -- a patch-matching quirk,
+reproduced: trimmed variants fail, full-context applies clean). FINAL
+FIX: the datastore.py hunks are REBASED onto the 0001-applied tree
+(regenerated with git diff from the intended final state -- byte-identical
+result to the fuzz-applied originals, py_compile OK), so the series
+0001 -> 0002 -> 0003 applies clean under the exact buildroot flags.
+CONSEQUENCE: this patch is now SERIES-ONLY -- it no longer applies
+standalone on pristine v0.122 (the VERIFIED claim above is superseded).
+That is safe: buildroot applies patches/global/sugar3-datastore/ in
+filename order, so the series is the only application path; the upstream
+drafts (D52) are separate copies and unaffected.
 ---
- src/carquinyol/metadatastore.py | 21 +++++++++++++++++++--
- src/carquinyol/datastore.py      | 49 ++++++++++++++++++++++++++++++++++++++++++-----
- 2 files changed, 62 insertions(+), 8 deletions(-)
+ src/carquinyol/metadatastore.py | 19 +++++++++++++++++--
+ src/carquinyol/datastore.py      | 49 +++++++++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 59 insertions(+), 9 deletions(-)
 --- a/src/carquinyol/metadatastore.py
 +++ b/src/carquinyol/metadatastore.py
 @@ -59,10 +59,25 @@
@@ -118,7 +140,7 @@ rebuild-time A/B of (a) are the D49 row's next steps.
          """Retrieve metadata for an object from the store.
 --- a/src/carquinyol/datastore.py
 +++ b/src/carquinyol/datastore.py
-@@ -67,6 +67,9 @@
+@@ -67,6 +67,9 @@ class DataStore(dbus.service.Object):
          self._optimizer = Optimizer(self._file_store, self._metadata_store)
          self._index_store = IndexStore()
          self._index_updating = False
@@ -128,7 +150,7 @@ rebuild-time A/B of (a) are the D49 row's next steps.
  
          root_path = layoutmanager.get_instance().get_root_path()
          self._cleanflag = os.path.join(root_path, 'ds_clean')
-@@ -238,17 +241,20 @@
+@@ -240,17 +243,20 @@ class DataStore(dbus.service.Object):
                      self._index_store.store(uid, props)
                  except Exception:
                      logger.exception('Error processing %r', uid)
@@ -155,8 +177,8 @@ rebuild-time A/B of (a) are the D49 row's next steps.
 +                            'Error quarantining corrupt entry %r', uid)
  
          if not uids:
-             self._index_store.flush()
-@@ -258,6 +264,35 @@
+             # D47: stop batching, then force-commit the remainder (< 50
+@@ -263,6 +269,35 @@ class DataStore(dbus.service.Object):
          else:
              return True
  
