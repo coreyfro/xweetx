@@ -14,6 +14,33 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-135 (2026-12-19 ~17:00 UTC): THE OWNER WROTE NO CARD; INVESTIGATE THE LOCKOUT NOW. Ack as "A-135".
+# > The owner (2026-12-19 ~16:55 UTC): "Nope, I have touched nothing." So whatever card is in the XO-1 is the same
+# > card that took your key at ~06:31 PST, and something changed on its own. Do this FIRST this run, before D62
+# > (D62's VM jobs keep running on smarty meanwhile). Everything read-only unless step 4 says otherwise.
+# > 1. From AGENT, not smarty (CLAUDE.md: XO logins use agent's key): `ssh -v -o BatchMode=yes root@192.168.3.152
+# >    true`. Record which key was offered, the server's host-key fingerprint, and whether it matches known_hosts.
+# >    Also `ip neigh show 192.168.3.152` for the MAC (the card's recorded MAC is in the K14 ledger).
+# >    A different host key or MAC means a different device has .152 (DHCP): stop and report, touch nothing.
+# > 2. Same device: log in with our images' public root password "olpc" (A-91/A-134; the only password you may
+# >    type) and run, read-only: `uptime; uname -r; cat /etc/os-release; mount | grep -E " / | /boot "; ls -la
+# >    /boot/sshkeys.pub /root/.ssh/; df -h / /boot; dmesg | tail -50; logread 2>/dev/null | tail -80`, plus the
+# >    boot log line from S49sshkeys if it is kept anywhere.
+# > 3. Leading hypothesis to confirm or kill: the XO rebooted by itself (it hung on a reboot once before,
+# >    2026-12-11), and at boot `S49sshkeys` found no /boot/sshkeys.pub (file absent, or /boot not mounted yet
+# >    or at all), so its `else rm -f /root/.ssh/authorized_keys` branch wiped the keys. Uptime under ~2.5 h plus
+# >    a missing or unmounted /boot/sshkeys.pub would confirm it. Then find WHY it rebooted (dmesg/logread,
+# >    any watchdog, any panic or OOM, power) and why /boot had no key file if it had one before.
+# >    Other candidates: root filesystem remounted read-only after an error, a full disk, changed permissions.
+# > 4. Restore access only this way: put agent's PUBLIC key into /boot/sshkeys.pub on the card (allowed for bench
+# >    cards; never a private key, never anything into the image or the repo), then confirm key login works.
+# >    No reboot unless needed to prove the cause; if you reboot, it is one reboot, and say so.
+# > 5. Report `reports/xo1-lockout-2026-12-19.md`: timeline, evidence, root cause (or "not found" with what was
+# >    ruled out), and, if S49sshkeys is the culprit, a proposed fix as a patch to our tree for my review (e.g.
+# >    leave authorized_keys alone when /boot is not mounted, and log why). Don't change the image without a ruling.
+# >    Also note the stale comment in S49sshkeys ("Root has no password") against the "olpc" rule.
+# > 6. Card lane otherwise stays as A-96: no K19 until O16/O14. Then back to D62, then D63.
+#
 # > Architect note A-134 (2026-12-19 ~16:50 UTC): CARD PROBE RULING. Ack as "A-134".
 # > 1. Right call not to keep knocking. Our images ship no keys, so a fresh card refuses publickey until the owner
 # >    adds agent's key to /boot/sshkeys.pub. Your probe ran in BatchMode, so the password method was never tried.
