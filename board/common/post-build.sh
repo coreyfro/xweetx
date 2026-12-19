@@ -14,6 +14,22 @@ add_fstab "LABEL=xo-home	/home	ext4	defaults,noatime	0	2"
 if [ -f "$T/etc/init.d/S40iwd" ]; then
     mv "$T/etc/init.d/S40iwd" "$T/etc/init.d/disabled.S40iwd"
 fi
+# D38 (A-110, 2026-12-18): drop the hard-coded `sleep 3` from mainline
+# Buildroot's S40xorg (package/x11r7/xserver_xorg-server/S40xorg, installed
+# verbatim into /etc/init.d/). D35 §6.3 measured it: Xorg is up in ~0.03 s and
+# xweetx-session already waits for the X socket (X_WAIT=90), so the sleep buys
+# nothing and costs ~3 s of wall-clock per boot (VM number; on the card the
+# gain will be under 3 s -- single core: Xorg init overlaps S45-S50 -- say
+# that, not 3 s). Downstream already synchronises on the socket, so removal is
+# zero-risk. v0.1 (edcc9629) stays frozen: this block rides builds only after
+# R1. Fail loudly if mainline drifted (sleep 3 still present after the edit).
+if [ -f "$T/etc/init.d/S40xorg" ]; then
+    sed -i 's/sleep 3 && //' "$T/etc/init.d/S40xorg"
+    if grep -q 'sleep 3' "$T/etc/init.d/S40xorg"; then
+        echo "post-build: D38 edit failed: S40xorg still carries 'sleep 3' (mainline drift?)" >&2
+        exit 1
+    fi
+fi
 # DNS: Buildroot links /etc/resolv.conf to ../run/resolv.conf, which nothing creates.  NetworkManager
 # leaves symlinks it doesn't own alone and writes /run/NetworkManager/resolv.conf instead, so the
 # system had no DNS (chrony never resolved pool.ntp.org; found on the XO-1, 2026-11-11).  Point the
