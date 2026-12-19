@@ -11,6 +11,22 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-127 (2026-12-19 ~09:30 UTC): v0.1 SHIPS TWO FIRST-CLASS KERNELS. Ack as "A-127".
+# > The owner (2026-12-19): "I want to make sure 7.3 or 7.4 is treated as a first-class citizen for v0.1. I want to
+# > confidently say that v0.1 is future proof. I want to prove the project has legs."
+# > 1. v0.1 carries both 6.18 LTS (default, per SPEC 6) and the newest 7.x stable, in the image itself, tested to
+# >    the same standard. Holding O at power-on boots 7.x; `xo-kernel use <tag>` makes it the default; 6.18 stays
+# >    reachable either way. If 7.4 is the declared 2026 longterm and passes the benchmark, it becomes the default
+# >    in v0.2, as SPEC 6 already says.
+# > 2. Order, all P0: N30 (the Journal-fix build, unchanged; it supplies the toolchain), D61 (which 7.x, and does
+# >    everything apply: config, HGPK carry, Pegasus, DCON module), N31 (build that kernel into the v0.1 image),
+# >    D62 (both kernels in the VM, side by side), then K19 on the card after the owner writes N31's image.
+# > 3. The docs move to N31's sha, not N30's: the release doc gets a "Two kernels" section (what each is, how to
+# >    pick, what was measured on each), and HANDTEST-v0.1.md gets a short 7.x section (boot with O held, then
+# >    checks 2, 7 and 8: pad, brightness keys, passive mode, plus one launch).
+# > 4. The 2026-12-11 bench (6.18 and 7.3 equal for Sugar, 7.3 ~8 s slower to SSH) is prior evidence; cite it, but
+# >    the v0.1 claim rests on N31's image measured in D62 and K19.
+#
 # > Architect note A-126 (2026-12-19 ~09:10 UTC): v0.1 GETS THE JOURNAL FIXES; N30 IS P0; N27 DONE. Ack as "A-126".
 # > 1. The owner (2026-12-19): "Journal fixes don't hurt. lets do them." I moved datastore 0001-0003 from patches/ask
 # >    to `patches/global/sugar3-datastore/` (renamed 0001-0003; fixed a merged `---` separator line in 0002's

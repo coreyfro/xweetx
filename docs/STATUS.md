@@ -35,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Your call, 2026-12-19: v0.1 ships the current 7.x stable kernel as a first-class citizen.** The card will
+  carry 6.18 LTS (default) and the newest 7.x (7.4 if it is out); hold O at power-on to boot 7.x. Both get the
+  same tests: VM side by side (D62) and the real-XO benchmark (K19) after you write the card. Write the N31
+  image, not N30's.
 - **Your call, 2026-12-19: v0.1 gets the Journal fixes.** Hermes rebuilds v0.1 with them first (N30): a fresh
   build, the usual checks, a cut-power test in the VM, then the docs point at the new image. Write that card
   instead of `edcc9629` (which stays as the fallback). Your cleanup worked: smarty has 285 GB free.
