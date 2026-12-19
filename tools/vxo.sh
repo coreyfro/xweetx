@@ -67,6 +67,11 @@ VXO_IF=${VXO_IF:-virtio}
 VXO_ROOT=${VXO_ROOT:-/dev/vda}
 VXO_BOOTUSB=${VXO_BOOTUSB:-}
 VXO_SEED_INTRO=${VXO_SEED_INTRO:-0}   # D40: pre-seed the first-boot intro as done (see seed_intro)
+# D62: optional served serial socket. When set, the guest's serial becomes a UNIX socket QEMU
+# serves (server,nowait) instead of the console.log file, so an external driver can talk to the
+# console interactively. Needed for measurement boots of kernels with no virtio-net (no guest
+# SSH): markers are read back over the same socket. Default empty = file capture, unchanged.
+VXO_SER_SOCK=${VXO_SER_SOCK:-}
 VXO_SSH_DIR=${VXO_SSH_DIR:-$HOME/.ssh}
 VXO_PUBKEY=${VXO_PUBKEY:-$VXO_SSH_DIR/id_ed25519.pub}
 VXO_PUBKEY_FILES=${VXO_PUBKEY_FILES:-}
@@ -348,13 +353,20 @@ EOF
       case "$_ids" in *" $_ref "*) ;; *) die "no -drive id=$_ref for a usb-storage device" ;; esac
     done
     [ ! -f "$RUN/console.log" ] || mv "$RUN/console.log" "$RUN/console.prev.log"
+    # D62: serial backend selection (file by default; served UNIX socket when VXO_SER_SOCK is set)
+    if [ -n "$VXO_SER_SOCK" ]; then
+        rm -f "$VXO_SER_SOCK"
+        VSER="-serial unix:$VXO_SER_SOCK,server,nowait"
+    else
+        VSER="file:$RUN/console.log"
+    fi
     nice -n 10 qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot \
         -kernel "$VXO_KERNEL" \
         -append "console=ttyS0,115200 root=$VXO_ROOT rw rootwait loglevel=4" \
         $VDRV $VUSBCTL $VDEV $VBOOT -snapshot \
         -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$VXO_SSH_PORT-:22" \
         -device virtio-net-pci,netdev=n0 \
-        -display none -serial file:"$RUN/console.log" -monitor none \
+        -display none $VSER -monitor none \
         -qmp unix:"$RUN/qmp.sock",server,nowait \
         -pidfile "$RUN/qemu.pid" -daemonize
     sleep 2
