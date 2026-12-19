@@ -1,0 +1,7 @@
+WNEW 42.22 1797668391.531 wid=e00002 pid=� cls='sugar-activity3Sugar-activity3' name='Calculate Activity' aid=8e4bd6901a53f8620b68402eb7ed8cc96250e40c bundle=org.laptop.Calculate wtype=
+WNEW 65.78 1797668415.099 wid=e00004 pid=� cls='sugar-activity3Sugar-activity3' name='Chat Activity' aid=b28170ad6732f3852edae6b9f79390f8f33a2a6b bundle=org.laptop.Chat wtype=
+WNEW 87.57 1797668436.885 wid=e00002 pid= cls='sugar-activity3Sugar-activity3' name='Maze Activity' aid=9a8ada630484db3a60004d0f8158350eefed8f9d bundle=vu.lux.olpc.Maze wtype=
+WNEW 109.48 1797668458.794 wid=e00002 pid=F cls='sugar-activity3Sugar-activity3' name='Memorize Activity' aid=6d242e86e354a85dfe864a2528c094e69f64c3e3 bundle=org.laptop.Memorize wtype=
+WNEW 132.49 1797668481.800 wid=e00002 pid=� cls='sugar-activity3Sugar-activity3' name='Paint Activity' aid=dd7ec15d9593ef6c14e6da38038a39552063836b bundle=org.laptop.Oficina wtype=
+WNEW 162.23 1797668511.546 wid=e00002 pid=� cls='sugar-activity3Sugar-activity3' name='TurtleBlocks Activity' aid=0bde6d269844ece488145ce030eb1111b2b393b9 bundle=org.laptop.TurtleArtActivity wtype=
+WNEW 188.97 1797668538.286 wid=e00002 pid= cls='sugar-activity3Sugar-activity3' name='Write Activity' aid=a2fc7432ebc4d7b30850e703eeee74f15710017e bundle=org.laptop.AbiWordActivity wtype=

@@ -1,0 +1,10 @@
+r	act	bundle	icon	press_epoch	window_epoch	d1	toolbar_epoch	d2	second	dialog	close_epoch	notes
+1	Calculate	org.laptop.Calculate	605,265	1797668386.166	1797668391.531	5.37	1797668393.439	7.27	0	0	1797668398.389	 stop=stopbtn-name;
+1	Chat	org.laptop.Chat	766,342	1797668410.680	1797668415.099	4.42	1797668416.714	6.03	0	0	1797668420.570	 stop=stopbtn-name;
+1	Maze	vu.lux.olpc.Maze	806,516	1797668432.858	1797668436.885	4.03	1797668437.688	4.83	0	0	1797668441.630	 stop=stopbtn-name;
+1	Memorize	org.laptop.Memorize	694,656	1797668453.956	1797668458.794	4.84	1797668460.038	6.08	0	0	1797668464.326	 stop=stopbtn-name;
+1	Paint	org.laptop.Oficina	516,656	1797668476.778	1797668481.800	5.02	1797668482.901	6.12	0	0	1797668487.186	 stop=stopbtn-name;
+1	Read	org.laptop.sugar.ReadActivity					n/a	n/a	0	0		noicon
+1	Terminal	org.laptop.Terminal					n/a	n/a	0	0		noicon
+1	TurtleBlocks	org.laptop.TurtleArtActivity	404,516	1797668506.626	1797668511.546	4.92	1797668515.544	8.92	0	0	1797668520.185	 stop=stopbtn-name;
+1	Write	org.laptop.AbiWordActivity	444,342	1797668532.593	1797668538.286	5.69	1797668539.767	7.17	0	0	1797668544.299	 stop=stopbtn-name;
