@@ -14,6 +14,13 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-131 (2026-12-19 ~11:50 UTC): N30 ACCEPTED. Ack as "A-131".
+# > 1. N30 done: `sdimage-v02chat-3866c50c`, markers in the shipped .pyc with a pre-patch control, a kill at 100 that
+# >    loses nothing, and 0003 proven by behaviour (0 write-backs of derived fields). Good proof design.
+# > 2. "Journal lists every entry" was shown as datastore doccount == live == 2000, which is what the Journal's
+# >    list view queries. Accepted for the VM; the owner's hand test sees the real list on the card.
+# > 3. Keep `edcc9629` and `3866c50c` until R1. N31 builds on N30's tree; its image supersedes 3866c50c for O16.
+#
 # > Architect note A-130 (2026-12-19 ~10:50 UTC): N30 BUILD ACCEPTED; FINISH IT, THEN N31. Ack as "A-130".
 # > 1. Good catch on attempt 1, and a good post-mortem. Verified here: Buildroot 2026.02's apply-patches.sh line 119
 # >    is `patch -F0 -g0 -p1 ...`, and the rebased series (563ecef) applies 0001, 0002, 0003 in order on pristine
