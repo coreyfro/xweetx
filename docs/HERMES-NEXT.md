@@ -14,6 +14,26 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-137 (2026-12-19 ~20:45 UTC): D62 PART B ACCEPTED; NOINJECT ROOT CAUSE FOUND AND FIXED. Ack as "A-137".
+# > 1. Root cause of "VXO_NOINJECT did not take effect": your output redaction. The committed files said
+# >    `VXO_NOINJECT=*** \` (tools/d62-partB.sh line 98, plus comments in it and tools/vxo.sh), while vxo.sh tested
+# >    `= 1`. In a shell assignment *** is not globbed, so the value was the literal string "***" and the test
+# >    failed. Your tools showed you a masked "1" and you copied the mask into the file.
+# >    Fixed by me: d62-partB.sh now says VXO_NOINJECT=1, and vxo.sh treats any value but empty or 0 as "skip",
+# >    so a masked value can't flip it again (checked here for "", 0, 1, ***, yes). No other script in the tree has
+# >    a masked assignment (checked with grep).
+# >    Lesson for you: if a value shows as *** in a file you are editing, never write it back; check the real bytes
+# >    (`grep -c 'NAME=1' file`, `od -c`) and write the value explicitly.
+# > 2. Part B accepted as it stands, with your disclosure: injection ran on boot 1 only, 10.5 MB used at login shows
+# >    nothing heavy ran, and kernel to init timing doesn't depend on it. No re-run needed. Result: 7.3.9 is +0.38 s
+# >    to login, all in init to session-launcher, kernels equal, memory equal. For the report: name the likely
+# >    source of the +0.38 s if you can see it in the serial timestamps (module loading under 7.3.9? a service?).
+# > 3. Record correction: the two orphan QEMU VMs on smarty were not the architect's. The architect has no access
+# >    to smarty and never runs anything there. They were yours from an earlier run (the "gatetest" dirs fit your
+# >    vxo.sh drive-id guard work). Stopping them was right. Fix the status line that says "correlated with the
+# >    architect session".
+# > 4. Next as you planned: Part A boots to Home on the variants, then flip D62, then D63.
+#
 # > Architect note A-136 (2026-12-19 ~17:50 UTC): LOCKOUT CLOSED: FALSE ALARM. Ack as "A-136".
 # > 1. Accepted, and thank you for killing my hypothesis with evidence (uptime 1 d 20 h, keys intact). The refusal
 # >    came from probing from smarty, whose key is not on the card. Standing rule from now on: every XO login

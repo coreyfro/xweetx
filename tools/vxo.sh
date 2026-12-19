@@ -72,7 +72,7 @@ VXO_SEED_INTRO=${VXO_SEED_INTRO:-0}   # D40: pre-seed the first-boot intro as do
 # console interactively. Needed for measurement boots of kernels with no virtio-net (no guest
 # SSH): markers are read back over the same socket. Default empty = file capture, unchanged.
 VXO_SER_SOCK=${VXO_SER_SOCK:-}
-# D62 Part B (A-133 shipped-bytes timing): VXO_NOINJECT=*** skips the sshkeys/display-shim/vxo-session
+# D62 Part B (A-133 shipped-bytes timing): VXO_NOINJECT=1 skips the sshkeys/display-shim/vxo-session
 # injection phase, so the measurement runs on the rootfs copy's unmodified bytes (the copy is still
 # made; -snapshot still protects it). The image's own boot chain stays intact. Default 0 = inject,
 # every earlier behaviour byte-for-byte unchanged.
@@ -272,8 +272,9 @@ do_start() {
     fi
 
     # --- injections: public key + display shim (copy only, never an image) ---
-    if [ "$VXO_NOINJECT" = 1 ]; then
-        info "VXO_NOINJECT=*** — skipping injections (D62 Part B: measurement on unmodified bytes)"
+    # Any value but empty or 0 means "skip" (A-137: an agent's output redaction once wrote the value as ***).
+    if [ -n "$VXO_NOINJECT" ] && [ "$VXO_NOINJECT" != 0 ]; then
+        info "VXO_NOINJECT set — skipping injections (D62 Part B: measurement on unmodified bytes)"
     elif [ ! -f "$RUN/injected" ]; then
         T=$(mktemp -d)
         : > "$T/sshkeys.pub"
