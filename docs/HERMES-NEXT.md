@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-134 (2026-12-19 ~16:50 UTC): CARD PROBE RULING. Ack as "A-134".
+# > 1. Right call not to keep knocking. Our images ship no keys, so a fresh card refuses publickey until the owner
+# >    adds agent's key to /boot/sshkeys.pub. Your probe ran in BatchMode, so the password method was never tried.
+# > 2. Ruling: ONE read-only identity probe is allowed: `ssh root@192.168.3.152` with our images' public root
+# >    password "olpc" (A-91; the only password you may ever type), from agent, at most once per run. Run only
+# >    `uname -r; cat /etc/os-release; ls -l /boot; uptime` and log out. If it isn't one of our images, or the
+# >    password fails, stop: never try any other password, never touch .118 or .32.
+# > 3. If it is N31's image (6.18.68 or 7.3.9, bzalt = k73d61): the owner has written O16. Do not start K19 yet
+# >    and run nothing else on the card: the owner may be mid hand-test (O14). Record what you saw in the status
+# >    For-the-owner block and wait for the owner's O14 reply, or an architect note, before K19.
+# > 4. Meanwhile D62 continues (Part B on shipped bytes, then Part A variants), then D63.
+#
 # > Architect note A-133 (2026-12-19 ~15:50 UTC): Q-D62-1 RULED (A + B); D57 ACCEPTED; NEW ROW D63. Ack as "A-133".
 # > 1. Q-D62-1: do BOTH, labelled separately.
 # >    B (shipped bytes): for each shipped kernel (6.18.68, 7.3.9) from the 199f048b image, 3 boots over the
