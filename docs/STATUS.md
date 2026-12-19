@@ -35,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Kernels for v0.1 settled (D61, 2026-12-19):** 6.18.68 (the newest LTS point release; we were on .66) as the
+  default and 7.3.9 (the newest stable) as the second kernel. 7.4 isn't final yet (rc7) and isn't declared LTS,
+  so v0.1 doesn't wait for it; it gets its own bench when it lands. The 7.3.9 build with our display driver is
+  green, and the v0.1 rebuild (N30) is running on smarty.
 - **Kernel policy written into SPEC 6 in your words (2026-12-19):** the primary kernel is the newest LTS (6.18
   now), always on its newest point release; the newest stable is always tested and shipped too; from the next LTS
   on, images carry two LTS kernels plus the newest stable; 6.18 is the oldest we support.
