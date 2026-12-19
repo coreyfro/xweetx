@@ -82,7 +82,8 @@ the 0001-applied tree; py_compile OK on both changed files. The VM kill
 proof (3 kills at different doccounts; entry dirs stay 2000; Journal
 lists every non-quarantined entry; quarantine count logged) and the
 rebuild-time A/B of (a) are the D49 row's next steps.
---- src/carquinyol/metadatastore.py | 21 +++++++++++++++++++--
+---
+ src/carquinyol/metadatastore.py | 21 +++++++++++++++++++--
  src/carquinyol/datastore.py      | 49 ++++++++++++++++++++++++++++++++++++++++++-----
  2 files changed, 62 insertions(+), 8 deletions(-)
 --- a/src/carquinyol/metadatastore.py
