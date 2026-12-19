@@ -89,6 +89,32 @@ Part A (variant basis, §7): **no difference over noise in any phase** — boot-
 within ±0.21 s with overlapping ranges, idle memory equal within ~0.25 MB, both D49 kills PASS
 identically. The two parts measure different configs; quote each on its own basis (§7.6-6).
 
+### 3.1 The +0.38 s, one level deeper (A-137 item 2 — added 21:35Z)
+
+From the six Part B serial captures (`reports/d62-evidence/cap-*.cap`; host-epoch + kernel
+timestamps; medians of 3 per kernel):
+
+| anchor | k618 med | k73d61 med | Δ |
+|---|---|---|---|
+| `random: crng init done` (kernel ts) | 3.434 s | 3.653 s | **+0.219 s** |
+| `olpc_dcon: loading out-of-tree module` (kernel ts) | 3.937 s | 4.109 s | **+0.172 s** |
+| rcS chain `Running sysctl`→`xo login:` (host serial time) | — | — | +0.158 s total |
+
+- The rcS userspace sequence is identical between kernels, message for message; every per-step
+  delta ≤ 0.07 s (udevd +0.01, modules +0.02, dbus/network/Xorg +0.06, NetworkManager +0.07,
+  dropbear +0.07, session-launcher +0.05) — inside serial-print jitter.
+- The largest consistent component sits in the **early async window**: crng completion (+0.22 s)
+  and the first out-of-tree module load (+0.17 s). Both are async w.r.t. boot progress (entropy
+  accumulation / modprobe path), and the ranges do not overlap across the 3+3 boots — but crng
+  timing is entropy-driven, so read this as suggestive, not definitive.
+- Real behavioural difference: 6.18 marks the QEMU TSC unstable (`clocksource: TSC found
+  unstable…`, 3/3 captures); 7.3.9 never does (0/3). No measurable timing effect in these runs.
+- **Conclusion: no single named source.** The +0.38 s is distributed: roughly half rides the early
+  async kernel window (crng/module-load paths), the rest spreads over the late rcS steps
+  (dropbear→session-launcher→login, ≈ +0.05 s each); synchronous boot work (t0→init) is identical
+  (1.989 vs 1.986 s, §3). Consistent with reading the "init phase" bucket as dominated by async
+  waits rather than slower synchronous work.
+
 ## 4. Methodology disclosures (read before quoting numbers)
 
 1. **The `VXO_NOINJECT=*** knob did not take effect.** `d62-partB.sh` passes it, yet the
@@ -151,10 +177,12 @@ kill per kernel — results in §7.
 
 - **Two orphan QEMU VMs on smarty** (`~/d62/gatetest{,2}`, PIDs 3433241/3433376, started
   17:46:16/41Z, PPID 1, no serial/QMP consumer, idle 1 h 49 m). **Stopped per rule 7**; console
-  logs preserved (`~/d62/gatetest{,2}/run/console.log` + agent scratch copies). Start times
-  correlate with the architect session's A-136 push (17:46:17Z) and that session's 19:45Z STATUS
-  commit; origin not confirmed from any repo record. Dirs intact — restart with `vxo.sh` if the
-  experiment is wanted again.
+  logs preserved (`~/d62/gatetest{,2}/run/console.log` + agent scratch copies). **Attribution
+  corrected per A-137 item 3:** both were **mine** — leftovers from the vxo-d47 work and the
+  gatetest drive-id-guard run of the same afternoon. The "start times correlate with the
+  architect session's A-136 push" claim recorded here earlier was a false correlation; the
+  architect never accesses smarty. Dirs intact — restart with `vxo.sh` if the experiment is
+  wanted again.
 - **Architect's 19:45Z "Hermes quiet for 2 hours" note (docs/STATUS.md "Needs you"):** answered by
   this run — cron work resumed 19:31Z; the push rejection I hit was a normal divergence (their
   STATUS commit `f96a43e` vs three local builder-fix commits), resolved by rebase; everything
