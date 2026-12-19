@@ -1,0 +1,180 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project <xweetx@local>
+Date: Fri, 18 Dec 2026 10:20:00 -0800
+Subject: [PATCH] Batch the index-rebuild commits (every 50 entries) and
+ keep the index marked stale until the rebuild finishes
+
+During a full index rebuild, IndexStore.store() forces one xapian
+commit + fsync per entry. On a 2000-entry store a rebuild makes 2002
+commits (the forced stores, the forced close_index() commit during
+_rebuild_index setup, and the final flush()); profiling put commit +
+fsync at ~49 % of the rebuild's wall time (44 % + 5 %).
+
+The batching machinery already in the file does not engage on this
+path: store() and delete() call _flush(force=True) unconditionally,
+so every mutation commits at once and _pending_writes never reaches
+_FLUSH_THRESHOLD. (In 0.96.0 store() called _flush() WITHOUT force,
+so the _FLUSH_THRESHOLD = 20 / _FLUSH_TIMEOUT = 5 machinery really
+batched: a commit every 21st write plus a 5 s idle fallback.)
+
+Two parts, one reason:
+
+1. Batching: while a rebuild runs, store() defers the commit; _flush()
+   commits every _REBUILD_COMMIT_EVERY (50)-th pending write; the
+   rebuild's final flush() commits the remainder. _FLUSH_THRESHOLD
+   becomes an instance attribute, set to 49 during the rebuild so the
+   50th write is the one that commits. Normal writes keep forcing a
+   commit per write -- unchanged. The existing 5 s flush timeout still
+   nets any stall (a write 5 s without a companion commits at once).
+
+2. Stale-flag deferral (needed for part 1 to be safe, and it fixes a
+   latent marker bug): every commit currently re-creates the
+   index_updated flag -- including mid-rebuild, so the marker claims
+   "index up to date" while a rebuild is in progress and the flag sits
+   at a ~50 % duty cycle. Kill the service mid-rebuild and the next
+   start can take the fast path onto a partial index. With batching
+   on, intermediate commits suppress the flag; only the rebuild's
+   final flush() sets it. Any kill during the rebuild now leaves the
+   index marked stale and the next start rebuilds in full -- which
+   matters on devices that lose power uncleanly (XO laptops on
+   battery).
+
+Residual risk (reported, not engineered around): if the idle callback
+dies on an unexpected exception before the final flush(), batching
+stays on -- subsequent writes still commit via the 5 s timeout net,
+but index_updated stays unset until some later rebuild ends (extra
+rebuilds on following starts). The same class of hazard already exists
+upstream, for _index_updating.
+
+Measured (VM, 2000-entry store): cold rebuild 20.11-20.17 s before vs
+6.06-8.09 s after, 3+3 interleaved runs, 6/6 complete. Kill-mid-
+rebuild proof: the patched build leaves the index marked stale at kill
+time and the next start rebuilds in full; the unpatched build (control
+kill) leaves the flag present and the next start fast-paths onto a
+partial index -- the latent marker bug part 2 fixes.
+
+Applies clean (patch -p1 and git am) on v0.122; py_compile OK on both
+changed files.
+
+Upstream-Status: Pending
+---
+ src/carquinyol/datastore.py  |  5 ++++
+ src/carquinyol/indexstore.py | 47 +++++++++++++++++++++++++++++++++---
+ 2 files changed, 49 insertions(+), 3 deletions(-)
+
+diff --git a/src/carquinyol/datastore.py b/src/carquinyol/datastore.py
+index e3f76c6..9ab6c05 100644
+--- a/src/carquinyol/datastore.py
++++ b/src/carquinyol/datastore.py
+@@ -159,6 +159,8 @@ class DataStore(dbus.service.Object):
+         temp_index_path = tempfile.mkdtemp(prefix='sugar-datastore-index-')
+         logger.debug('Rebuilding index in %s' % temp_index_path)
+         self._index_store.open_index(temp_path=temp_index_path)
++        # Batch this rebuild's commits (see IndexStore's begin/end).
++        self._index_store.begin_rebuild_batching()
+         self._update_index()
+         self._index_store.close_index()
+ 
+@@ -251,6 +253,9 @@ class DataStore(dbus.service.Object):
+                                           uid)
+ 
+         if not uids:
++            # Stop batching, then force-commit the remainder (< 50
++            # entries) and set index_updated once, for the whole rebuild.
++            self._index_store.end_rebuild_batching()
+             self._index_store.flush()
+             self._index_updating = False
+             logger.debug('Finished updating index.')
+diff --git a/src/carquinyol/indexstore.py b/src/carquinyol/indexstore.py
+index 86fb364..72bea80 100644
+--- a/src/carquinyol/indexstore.py
++++ b/src/carquinyol/indexstore.py
+@@ -47,6 +47,13 @@ _FLUSH_THRESHOLD = 20
+ # Force a flush after _n_ seconds since the last change to the db
+ _FLUSH_TIMEOUT = 5
+ 
++# During a full index rebuild, commit every
++# _REBUILD_COMMIT_EVERY-th pending write instead of forcing one xapian
++# commit per entry (measured: commit+fsync was 49 % of the 2000-entry
++# rebuild). Normal writes are unchanged: they still force a commit per
++# write. The rebuild's final flush() commits the remainder.
++_REBUILD_COMMIT_EVERY = 50
++
+ _PROPERTIES_NOT_TO_INDEX = ['timestamp', 'preview', 'launch-times']
+ 
+ _MAX_RESULTS = int(2 ** 31 - 1)
+@@ -242,6 +249,12 @@ class IndexStore(object):
+         self._database = None
+         self._flush_timeout = None
+         self._pending_writes = 0
++        # Batching is off by default; _rebuild_index() turns it on for
++        # the duration of a full rebuild. The flush threshold is an instance
++        # attribute so the rebuild can batch at a different size without
++        # touching the normal-write behaviour (still _FLUSH_THRESHOLD).
++        self._rebuild_batching = False
++        self._flush_threshold = _FLUSH_THRESHOLD
+         root_path = layoutmanager.get_instance().get_root_path()
+         self._index_updated_path = os.path.join(root_path,
+                                                 'index_updated')
+@@ -309,7 +322,10 @@ class IndexStore(object):
+             self._database.replace_document(_PREFIX_FULL_VALUE +
+                                             _PREFIX_UID + uid, document)
+ 
+-        self._flush(True)
++        # During a rebuild batching is on and the commit is deferred
++        # to the batch boundary / the rebuild's final flush(); every other
++        # write keeps forcing a commit per write (unchanged behaviour).
++        self._flush(force=not self._rebuild_batching)
+ 
+     def find(self, query):
+         offset = query.pop('offset', 0)
+@@ -372,6 +388,25 @@ class IndexStore(object):
+     def flush(self):
+         self._flush(True)
+ 
++    def begin_rebuild_batching(self):
++        """Batch index commits for the rebuild that follows.
++
++        store() stops forcing a per-entry commit; _flush() then commits
++        every _REBUILD_COMMIT_EVERY-th pending write instead (the
++        threshold becomes - 1 so the 50th write is the one that commits).
++        While batching is on, the index_updated flag is NOT re-created by
++        intermediate commits -- it is only set by the final flush(), so a
++        rebuild killed mid-way leaves the index marked stale and the next
++        start rebuilds in full. Only _rebuild_index() turns this on;
++        normal writes are unaffected.
++        """
++        self._rebuild_batching = True
++        self._flush_threshold = _REBUILD_COMMIT_EVERY - 1
++
++    def end_rebuild_batching(self):
++        self._rebuild_batching = False
++        self._flush_threshold = _FLUSH_THRESHOLD
++
+     def get_index_updated(self):
+         return os.path.exists(self._index_updated_path)
+ 
+@@ -407,7 +442,7 @@ class IndexStore(object):
+             self._flush_timeout = None
+ 
+         self._pending_writes += 1
+-        if force or self._pending_writes > _FLUSH_THRESHOLD:
++        if force or self._pending_writes > self._flush_threshold:
+             try:
+                 logger.debug("Start database flush")
+                 self._database.commit()
+@@ -418,7 +453,13 @@ class IndexStore(object):
+                 # bail out to trigger a reindex
+                 sys.exit(1)
+             self._pending_writes = 0
+-            self._set_index_updated(True)
++            # While rebuild batching is on, an intermediate commit must
++            # NOT mark the index up-to-date -- the rebuild's final flush()
++            # sets the flag once at the end, so a rebuild killed mid-way
++            # leaves the index marked stale and the next start rebuilds in
++            # full. Normal writes set it exactly as before.
++            if not self._rebuild_batching:
++                self._set_index_updated(True)
+         else:
+             self._flush_timeout = GLib.timeout_add_seconds(
+                 _FLUSH_TIMEOUT, self._flush_timeout_cb)

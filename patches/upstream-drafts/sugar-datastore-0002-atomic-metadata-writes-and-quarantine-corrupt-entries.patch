@@ -1,0 +1,196 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project <xweetx@local>
+Date: Fri, 18 Dec 2026 13:30:00 -0800
+Subject: [PATCH] Make metadata writes atomic and durable; quarantine
+ corrupt entries instead of deleting them
+
+An unclean stop (power cut) during the index rebuild can zero metadata
+fields, and the corrupt-entry handler then deletes the whole entry: in
+a 2000-entry VM kill test, 122 of 2000 entries were lost this way. On
+a device where power loss is routine, a transient power event becomes
+permanent, silent loss of a Journal entry -- it simply disappears,
+with no recovery path.
+
+The trace (v0.122 sources):
+
+- The rebuild is not read-only: for each entry missing props it writes
+  metadata back (datastore.py retrieve -> fill -> metadata_store.store).
+  That is the one code path creating/updating timestamp/creation_time/
+  filesize for many entries in a burst -- at boot, exactly when the
+  device can lose power.
+- MetadataStore._set_property wrote the .key temp file, close()d it
+  and os.rename()d it with NO fsync on the file and none on the
+  directory; durability was left to ext4's background commit. With
+  delayed allocation an unclean stop can commit the directory entry
+  (the rename) while losing the data blocks: a zero-length file with
+  the right name. (A process-level kill -9 alone cannot do this -- the
+  rename is atomic w.r.t. the name; it takes the stop of the whole
+  machine, which on a handheld is the normal case.) Evidence: a
+  post-kill offline dump carried 79 empty uid + 78 empty creation_time
+  value files (the empty index_updated/ds_clean/flintlock flags are
+  intentional existence markers, not corruption).
+- Read path: metadatareader.c add_property yields b'' for a 0-byte
+  file; MetadataStore.retrieve converts filesize/creation_time/
+  timestamp with dbus.Int32(value) -> ValueError: invalid literal for
+  int() with base 10: b''.
+- Fatal handler: the broad except in __update_index_cb logged "corrupt
+  entry" and shutil.rmtree'd the entry directory: recoverable metadata
+  damage became total entry loss.
+
+The patch (two parts):
+
+(a) metadatastore.py _set_property: flush + fsync the temp file BEFORE
+    the rename, then fsync the containing directory so the rename
+    itself is durable. After this an unclean stop can at worst leave
+    the OLD value or a .key leftover (store()'s listdir loop removes
+    dotfiles) -- never an empty final file.
+
+(b) datastore.py: the corrupt-entry handler moves the entry directory
+    aside instead of deleting it -- <store root>/quarantine/<uid>, a
+    same-filesystem rename, logged with a running count; an existing
+    destination gets an .<epoch> suffix. Nothing is ever deleted.
+    Quarantined entries stay out of the index (the Journal lists every
+    entry that is not quarantined); find_all() only scans
+    two-character shard dirs, so the quarantine dir does not disturb
+    indexing or lookups.
+
+Cost note: (a) adds one file-fsync + one directory-fsync per changed
+property. In the rebuild write-back that is ~3-5 properties x N
+entries; in our VM the fsync'd natural rebuild measured a median +4.8 s
+(+24 %: 19.1-20.3 s batch-only vs 23.6-26.0 s with these writes) for
+2000 entries -- a trade-off the maintainers may want to optimize (e.g.
+by batching directory fsyncs per store directory, or by writing back
+only non-recomputable fields).
+
+Series: this patch applies after the batching patch ("Batch the index-
+rebuild commits ..."); the handler hunk shares context with its
+"if not uids:" region. It also applies clean standalone on pristine
+v0.122 (both verified).
+
+Verified: patch -p1 clean on the pristine v0.122 tag archive (sha256
+2c91b8ac...d9cf81) and on the batching-patch-applied tree; py_compile
+OK on both changed files. VM kill proof (kills at doccount 50 / 700 /
+1500 of 2000, hard stop each time): all 2000 entry directories survive
+every kill, zero zero-length property files in the post-kill dumps,
+the next start rebuilds the full index (doccount 2000), quarantine
+count 0 -- the fsync fix prevents the corruption, so the handler never
+has to fire. A separate injection test with deliberately zeroed
+creation_time files confirms the handler quarantines and logs instead
+of deleting.
+
+Upstream-Status: Pending
+---
+ src/carquinyol/datastore.py     | 49 ++++++++++++++++++++++++++++-----
+ src/carquinyol/metadatastore.py | 19 +++++++++++--
+ 2 files changed, 59 insertions(+), 9 deletions(-)
+
+diff --git a/src/carquinyol/datastore.py b/src/carquinyol/datastore.py
+index 9ab6c05..bc74c53 100644
+--- a/src/carquinyol/datastore.py
++++ b/src/carquinyol/datastore.py
+@@ -67,6 +67,9 @@ class DataStore(dbus.service.Object):
+         self._optimizer = Optimizer(self._file_store, self._metadata_store)
+         self._index_store = IndexStore()
+         self._index_updating = False
++        # Corrupt entries found during an index update are moved to
++        # <store root>/quarantine instead of being deleted; this counts them.
++        self._quarantined_count = 0
+ 
+         root_path = layoutmanager.get_instance().get_root_path()
+         self._cleanflag = os.path.join(root_path, 'ds_clean')
+@@ -240,17 +243,20 @@ class DataStore(dbus.service.Object):
+                     self._index_store.store(uid, props)
+                 except Exception:
+                     logger.exception('Error processing %r', uid)
+-                    logger.warn('Will attempt to delete corrupt entry %r',
+-                                 uid)
++                    logger.warn('Will attempt to quarantine corrupt entry %r',
++                                uid)
+                     try:
++                        # Quarantine, never delete. An entry that
++                        # fails to process keeps its data in the
++                        # quarantine directory for recovery; the old
++                        # shutil.rmtree() destroyed it (122 of 2000
++                        # entries lost in the kill test).
+                         # self.delete(uid) only works on well-formed
+                         # entries :-/
+-                        entry_path = \
+-                            layoutmanager.get_instance().get_entry_path(uid)
+-                        shutil.rmtree(entry_path)
++                        self._quarantine_entry(uid)
+                     except Exception:
+-                        logger.exception('Error deleting corrupt entry %r',
+-                                          uid)
++                        logger.exception(
++                            'Error quarantining corrupt entry %r', uid)
+ 
+         if not uids:
+             # Stop batching, then force-commit the remainder (< 50
+@@ -263,6 +269,35 @@ class DataStore(dbus.service.Object):
+         else:
+             return True
+ 
++    def _quarantine_entry(self, uid):
++        """Move a corrupt entry aside instead of deleting it.
++
++        The whole entry directory (file + metadata) moves to
++        <store root>/quarantine/<uid>. Both paths live on the same
++        filesystem, so the move is a rename and cannot lose data
++        mid-way. Every quarantine is logged with a running count;
++        quarantined entries stay out of the index (the Journal lists
++        the rest) until an operator or a future recovery tool moves
++        them back.
++        """
++        entry_path = layoutmanager.get_instance().get_entry_path(uid)
++        if not os.path.exists(entry_path):
++            logger.warn('Corrupt entry %r has no directory to quarantine',
++                        uid)
++            return
++        quarantine_root = os.path.join(
++            layoutmanager.get_instance().get_root_path(), 'quarantine')
++        if not os.path.exists(quarantine_root):
++            os.makedirs(quarantine_root)
++        dest = os.path.join(quarantine_root, uid)
++        if os.path.exists(dest):
++            dest = '%s.%d' % (dest, int(time.time()))
++        shutil.move(entry_path, dest)
++        self._quarantined_count += 1
++        logger.warning('Quarantined corrupt entry %r at %r '
++                       '(%d quarantined so far)',
++                       uid, dest, self._quarantined_count)
++
+     def _create_completion_cb(self, async_cb, async_err_cb, uid, exc=None):
+         logger.debug('_create_completion_cb(%r, %r, %r, %r)', async_cb,
+                      async_err_cb, uid, exc)
+diff --git a/src/carquinyol/metadatastore.py b/src/carquinyol/metadatastore.py
+index 329fda5..d7fa189 100644
+--- a/src/carquinyol/metadatastore.py
++++ b/src/carquinyol/metadatastore.py
+@@ -59,10 +59,25 @@ class MetadataStore(object):
+             if stored_val == value:
+                 changed = False
+         if changed:
++            # Write durably BEFORE the rename lands. Without the
++            # fsync, an unclean stop can leave the renamed file zero
++            # length (directory entry committed, data blocks lost via
++            # delayed allocation); the next rebuild then reads the empty
++            # field as a corrupt entry (kill test: 122 of 2000).
+             f = open(tpath, 'wb')
+-            f.write(value)
+-            f.close()
++            try:
++                f.write(value)
++                f.flush()
++                os.fsync(f.fileno())
++            finally:
++                f.close()
+             os.rename(tpath, fpath)
++            # Make the rename itself durable too.
++            dir_fd = os.open(md_path, os.O_RDONLY)
++            try:
++                os.fsync(dir_fd)
++            finally:
++                os.close(dir_fd)
+ 
+     def retrieve(self, uid, properties=None):
+         """Retrieve metadata for an object from the store.
