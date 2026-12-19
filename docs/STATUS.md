@@ -18,7 +18,8 @@
 * **When you're back (2026-12-19, owner out):** (1) write `sdimage-v02chat-199f048b` into the .152 XO-1 with
   agent's key in `sshkeys.pub`; K19 starts as soon as it's in. (2) Optional, more XO-1s: `sdimage-v02cy-fd404f6c`
   into a second one (K12); the zygote (N28) card is built and checked (O17); write it
-  from `output/sdimage-v02zy-9c8b228c/beetx-v02zy-xo1.img` (sha256 `df34c341…`, `sha256sum -c` OK —
+  from `output/sdimage-v02zy-9c8b228c/beetx-v02zy-xo1.img` (sha256
+  `df34c3412472270e97eaf778634f081df78ac81b15e03b14901453ac4a314781`, `sha256sum -c` OK —
   the sha-named dir A-141 asked for, made 2026-12-19; never from the plain `sdimage-v02zy` one; keep
   `sdimage-v02zy-d3b9ebb7` until K8 is done) — and the K18 (N32) card is READY too: smarty
   `output/sdimage-k18-c5ef8603/beetx-v02chat-xo1.img`, postchecks + rootfs scoping diff green

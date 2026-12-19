@@ -11,8 +11,10 @@
 # BENCH_SETTLE seconds (default 60) after the smoke test; its bench_* keys become rows of the report table.
 # A trial kernel that panics reboots by itself after 10 s (XO-1); one that boots but can't be
 # reached is rebooted by the trial guard after TRIAL_TIMEOUT (900 s). Either way the XO comes back
-# on the active kernel and the trial is recorded as FAILED. Only a hard hang needs a person
-# (power off and on, nothing else: the next boot is the active kernel).
+# on the active kernel and the trial is recorded as FAILED. If the board stays unreachable past the
+# whole return window (the guard did not bring it back either), the run STOPS and the report plus
+# the status file's "## For the owner" block carry the owner action verbatim: power-cycle the XO,
+# the next boot is the active kernel (A-141, 2026-12-19). Nothing else is touched.
 # Writes reports/kernel-ab-BOARD-<UTC>.md and the raw key=value files in reports/kernel-ab-raw/.
 # Needs: root SSH by key (\sshkeys.pub, rule 9); `reboot` working on the board (XO-1: yes).
 set -u
@@ -22,7 +24,6 @@ BOARD=${2:?board}; shift 2
 case $BOARD in xo1) ARCH=i586 ;; xo4) ARCH=armv7l ;; *) echo "board: xo1 or xo4" >&2; exit 2 ;; esac
 BOOT_WAIT=${BOOT_WAIT:-300}       # a good kernel answers SSH within this
 RETURN_WAIT=${RETURN_WAIT:-1200}  # a failed trial is back on the active kernel within this (guard 900 s + boot)
-HANG_WAIT=${HANG_WAIT:-1800}      # after a hard hang: time for a person to power-cycle
 SETTLE=${SETTLE:-30}; POLL=${POLL:-10}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 STAMP=$(date -u +%Y%m%dT%H%MZ)
@@ -103,18 +104,13 @@ for t in "$@"; do
       xo "cat /boot/trial-k$t.log" > "$RAW/$t.diag" 2>/dev/null &&
         log "   the trial's own diagnostics: $RAW/$t.diag ($(wc -l < "$RAW/$t.diag") lines)"
     else
-      echo
-      echo ">>> The $BOARD seems hung on k$t. Power it off and on (no keys needed: the next boot is k$ACTIVE)."
-      echo ">>> Waiting up to ${HANG_WAIT}s."
-      echo
-      if wait_up "$HANG_WAIT"; then
-        { echo "result=HUNG-POWER-CYCLED"; echo "running_tag=$(running_tag)"; } > "$RAW/$t"
-        log "   HUNG, back on k$(running_tag) after a power cycle"
-        xo "cat /boot/trial-k$t.log" > "$RAW/$t.diag" 2>/dev/null &&
-          log "   the trial's own diagnostics (if it got that far): $RAW/$t.diag"
-      else
-        echo "result=HUNG" > "$RAW/$t"; log "   still unreachable; stopping"; break
-      fi
+      # Unreachable past the whole return window: the trial guard did not bring it back either.
+      # A-141 (2026-12-19): STOP. Record the owner action verbatim in the report and in the
+      # status file's "## For the owner" block; touch nothing else on the board.
+      echo "result=FAILED-UNREACHABLE" > "$RAW/$t"
+      OWNER_MSG="XO $BOARD (host $HOST) became unreachable during the kernel-ab run while trialling k$t: no SSH answer within ${BOOT_WAIT}s, and no automatic return to the active kernel within ${RETURN_WAIT}s. Owner action: power-cycle the XO (power off and on, no keys needed) -- the next boot will be the active kernel k$ACTIVE. Nothing else was touched."
+      log "   UNREACHABLE -- stopping. $OWNER_MSG"
+      break
     fi
   fi
 
@@ -144,3 +140,24 @@ log "end: running $(running_tag 2>/dev/null || echo '?')"
   done
 } > "$REPORT"
 log "report: $REPORT"
+
+# A-141: a trial that stayed unreachable stopped the run; escalate through the report and the
+# status file's "## For the owner" block (rule 13: the top of the file is the only owner channel).
+if [ -n "${OWNER_MSG:-}" ]; then
+  {
+    echo
+    echo "## Needs the owner"
+    echo
+    echo "$OWNER_MSG"
+  } >> "$REPORT"
+  STATUSF=$EXT/reports/HERMES-STATUS.md
+  BULLET="- $OWNER_MSG (\`tools/kernel-ab.sh\`, $STAMP)"
+  if [ -f "$STATUSF" ] && grep -q '^## For the owner' "$STATUSF"; then
+    ln=$(grep -n '^## For the owner' "$STATUSF" | head -1 | cut -d: -f1)
+    { head -n "$ln" "$STATUSF"; echo; echo "$BULLET"; tail -n +"$((ln + 1))" "$STATUSF"; } > "$STATUSF.tmp" && mv "$STATUSF.tmp" "$STATUSF"
+  elif [ -f "$STATUSF" ]; then
+    { head -1 "$STATUSF"; echo; echo "## For the owner"; echo; echo "$BULLET"; tail -n +2 "$STATUSF"; } > "$STATUSF.tmp" && mv "$STATUSF.tmp" "$STATUSF"
+  fi
+  log "owner action written into $REPORT and $STATUSF"
+  exit 1
+fi
