@@ -72,6 +72,15 @@ VXO_SEED_INTRO=${VXO_SEED_INTRO:-0}   # D40: pre-seed the first-boot intro as do
 # console interactively. Needed for measurement boots of kernels with no virtio-net (no guest
 # SSH): markers are read back over the same socket. Default empty = file capture, unchanged.
 VXO_SER_SOCK=${VXO_SER_SOCK:-}
+# D62 Part B (A-133 shipped-bytes timing): VXO_NOINJECT=*** skips the sshkeys/display-shim/vxo-session
+# injection phase, so the measurement runs on the rootfs copy's unmodified bytes (the copy is still
+# made; -snapshot still protects it). The image's own boot chain stays intact. Default 0 = inject,
+# every earlier behaviour byte-for-byte unchanged.
+VXO_NOINJECT=${VXO_NOINJECT:-0}
+# D62 Part B: kernel console loglevel on the serial. 4 (the N31-proven default) shows only
+# err+; 6 (the D35 test-kernel default) also puts "Run /sbin/init" and the rest of the kernel
+# phase on serial, which is what serial-timestamped boot phases need. Default unchanged.
+VXO_LOGLEVEL=${VXO_LOGLEVEL:-4}
 VXO_SSH_DIR=${VXO_SSH_DIR:-$HOME/.ssh}
 VXO_PUBKEY=${VXO_PUBKEY:-$VXO_SSH_DIR/id_ed25519.pub}
 VXO_PUBKEY_FILES=${VXO_PUBKEY_FILES:-}
@@ -263,7 +272,9 @@ do_start() {
     fi
 
     # --- injections: public key + display shim (copy only, never an image) ---
-    if [ ! -f "$RUN/injected" ]; then
+    if [ "$VXO_NOINJECT" = 1 ]; then
+        info "VXO_NOINJECT=*** — skipping injections (D62 Part B: measurement on unmodified bytes)"
+    elif [ ! -f "$RUN/injected" ]; then
         T=$(mktemp -d)
         : > "$T/sshkeys.pub"
         if [ -f "$VXO_PUBKEY" ]; then
@@ -362,7 +373,7 @@ EOF
     fi
     nice -n 10 qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot \
         -kernel "$VXO_KERNEL" \
-        -append "console=ttyS0,115200 root=$VXO_ROOT rw rootwait loglevel=4" \
+        -append "console=ttyS0,115200 root=$VXO_ROOT rw rootwait loglevel=$VXO_LOGLEVEL" \
         $VDRV $VUSBCTL $VDEV $VBOOT -snapshot \
         -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$VXO_SSH_PORT-:22" \
         -device virtio-net-pci,netdev=n0 \
