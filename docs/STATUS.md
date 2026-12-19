@@ -35,6 +35,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Your call, 2026-12-19: v0.1 gets the Journal fixes.** Hermes rebuilds v0.1 with them first (N30): a fresh
+  build, the usual checks, a cut-power test in the VM, then the docs point at the new image. Write that card
+  instead of `edcc9629` (which stays as the fallback). Your cleanup worked: smarty has 285 GB free.
 - **smarty has room again (N29, 2026-12-19):** /home went from 25 GB free (98 %) to 124 GB free (87 %), past the
   100 GB target. Hermes deleted ~104 GB of old models in `~/models-deactivated` and ~4 GB of its own scratch;
   every item is listed in `reports/n29-smarty-cleanup-2026-12-18.md`. Builds can run again. Optional, when you
