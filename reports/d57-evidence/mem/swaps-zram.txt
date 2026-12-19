@@ -1,0 +1,7 @@
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	124532		0		-2
+--- zram sysfs ---
+orig_data_size: n/a
+compr_data_size: n/a
+mem_used_total: n/a
+num_pages: n/a

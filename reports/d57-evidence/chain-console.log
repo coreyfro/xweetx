@@ -1,0 +1,225 @@
+[15:13:02] === d57 chain waiting for calibrate ===
+[15:16:02] === d57 chain waiting for calibrate ===
+[15:16:07] calibrate finished; starting measure 1
+[15:16:07] === D56 measure round 1 (fresh boot)
+[15:16:07] === boot (r1) — vxo.sh start (display :17, seeded copy)
+[15:16:18] guest ssh up after 1s
+[15:16:19] jarabe.main present (waited 0s)
+[15:16:25] staged ok: 5 files
+[15:16:26] session.env captured with DISPLAY
+[15:16:26] seed check: keyfile nick='Hermes' lines=1 (expect >=1)
+[15:16:31] session UI in AT-SPI (30 nodes) after ~0s
+[15:16:32] ring rendered in extents after ~0s
+[15:16:43] D35 watcher running; WINLOG base offset 15
+[15:16:44] table validation: every row has a node within 30px
+[15:16:44] --- cycle r1 Calculate (org.laptop.Calculate) verbose=0
+[15:16:46] palette check (Calculate): count=0 after 0 re-park(s)
+[15:16:46] calibrated coords for Calculate: 605 265
+[15:16:46] icon for Calculate at centre (605,265)
+[15:16:47] press epoch 1797693407.476 (uptime 37.16)
+[15:16:52] window: epoch 1797693412.439 wid=e00002 frame='Calculate Activity' Δ1=4.96s second=0
+[15:16:54] toolbar: TOOLBAR 1797693413.627  15 5 Δ2=6.15s (poll granularity ~5 s + walk time — upper bound)
+[15:16:55] stop: name-matched button at (1119,26)
+[15:16:58] closed: method=stopbtn-name epoch 1797693418.302 dialog=0
+[15:17:07] CYCLE-DONE r1 Calculate Δ1=4.96s Δ2=6.15s second=0 dialog=0  stop=stopbtn-name;
+[15:17:07] --- cycle r1 Chat (org.laptop.Chat) verbose=0
+[15:17:09] palette check (Chat): count=0 after 0 re-park(s)
+[15:17:09] calibrated coords for Chat: 766 342
+[15:17:09] icon for Chat at centre (766,342)
+[15:17:10] press epoch 1797693430.613 (uptime 60.30)
+[15:17:14] window: epoch 1797693434.267 wid=e00004 frame='Chat Activity' Δ1=3.65s second=0
+[15:17:15] toolbar: TOOLBAR 1797693435.478  6 5 Δ2=4.87s (poll granularity ~5 s + walk time — upper bound)
+[15:17:16] stop: name-matched button at (1119,30)
+[15:17:17] closed: method=stopbtn-name epoch 1797693437.603 dialog=0
+[15:17:26] CYCLE-DONE r1 Chat Δ1=3.65s Δ2=4.87s second=0 dialog=0  stop=stopbtn-name;
+[15:17:26] --- cycle r1 Maze (vu.lux.olpc.Maze) verbose=0
+[15:17:29] palette check (Maze): count=0 after 0 re-park(s)
+[15:17:29] calibrated coords for Maze: 806 516
+[15:17:29] icon for Maze at centre (806,516)
+[15:17:30] press epoch 1797693449.977 (uptime 79.67)
+[15:17:33] window: epoch 1797693453.579 wid=e00002 frame='Maze Activity' Δ1=3.60s second=0
+[15:17:34] toolbar: TOOLBAR 1797693454.671  10 5 Δ2=4.69s (poll granularity ~5 s + walk time — upper bound)
+[15:17:35] stop: name-matched button at (1119,26)
+[15:17:38] closed: method=stopbtn-name epoch 1797693458.431 dialog=0
+[15:17:47] CYCLE-DONE r1 Maze Δ1=3.60s Δ2=4.69s second=0 dialog=0  stop=stopbtn-name;
+[15:17:47] --- cycle r1 Memorize (org.laptop.Memorize) verbose=0
+[15:17:49] palette check (Memorize): count=0 after 0 re-park(s)
+[15:17:50] calibrated coords for Memorize: 694 656
+[15:17:50] icon for Memorize at centre (694,656)
+[15:17:50] press epoch 1797693470.795 (uptime 100.48)
+[15:17:55] window: epoch 1797693475.216 wid=e00002 frame='Memorize Activity' Δ1=4.42s second=0
+[15:17:57] toolbar: TOOLBAR 1797693476.835  11 5 Δ2=6.04s (poll granularity ~5 s + walk time — upper bound)
+[15:17:58] stop: name-matched button at (1119,26)
+[15:18:01] closed: method=stopbtn-name epoch 1797693481.020 dialog=0
+[15:18:10] CYCLE-DONE r1 Memorize Δ1=4.42s Δ2=6.04s second=0 dialog=0  stop=stopbtn-name;
+[15:18:10] --- cycle r1 Paint (org.laptop.Oficina) verbose=0
+[15:18:12] palette check (Paint): count=0 after 0 re-park(s)
+[15:18:12] calibrated coords for Paint: 516 656
+[15:18:12] icon for Paint at centre (516,656)
+[15:18:13] press epoch 1797693493.380 (uptime 123.07)
+[15:18:18] window: epoch 1797693497.968 wid=e00002 frame='Paint Activity' Δ1=4.59s second=0
+[15:18:19] toolbar: TOOLBAR 1797693499.391  12 5 Δ2=6.01s (poll granularity ~5 s + walk time — upper bound)
+[15:18:20] stop: name-matched button at (1149,26)
+[15:18:23] closed: method=stopbtn-name epoch 1797693503.566 dialog=0
+[15:18:32] CYCLE-DONE r1 Paint Δ1=4.59s Δ2=6.01s second=0 dialog=0  stop=stopbtn-name;
+[15:18:32] --- cycle r1 Read (org.laptop.sugar.ReadActivity) verbose=0
+[15:18:34] palette check (Read): count=0 after 0 re-park(s)
+[15:18:36] FAIL-NOICON Read: no icon-sized match in the AT-SPI tree
+[15:18:36] cycle Read returned non-zero (row in summary)
+[15:18:36] --- cycle r1 Terminal (org.laptop.Terminal) verbose=0
+[15:18:38] palette check (Terminal): count=0 after 0 re-park(s)
+[15:18:39] FAIL-NOICON Terminal: no icon-sized match in the AT-SPI tree
+[15:18:39] cycle Terminal returned non-zero (row in summary)
+[15:18:39] --- cycle r1 TurtleBlocks (org.laptop.TurtleArtActivity) verbose=0
+[15:18:41] palette check (TurtleBlocks): count=0 after 0 re-park(s)
+[15:18:41] calibrated coords for TurtleBlocks: 404 516
+[15:18:41] icon for TurtleBlocks at centre (404,516)
+[15:18:42] press epoch 1797693522.725 (uptime 152.41)
+[15:18:47] window: epoch 1797693526.966 wid=e00002 frame='TurtleBlocks Activity' Δ1=4.24s second=0
+[15:18:51] toolbar: TOOLBAR 1797693531.033  13 5 Δ2=8.31s (poll granularity ~5 s + walk time — upper bound)
+[15:18:52] stop: name-matched button at (1119,26)
+[15:18:55] closed: method=stopbtn-name epoch 1797693535.496 dialog=0
+[15:19:04] CYCLE-DONE r1 TurtleBlocks Δ1=4.24s Δ2=8.31s second=0 dialog=0  stop=stopbtn-name;
+[15:19:04] --- cycle r1 Write (org.laptop.AbiWordActivity) verbose=0
+[15:19:06] palette check (Write): count=0 after 0 re-park(s)
+[15:19:07] calibrated coords for Write: 444 342
+[15:19:07] icon for Write at centre (444,342)
+[15:19:07] press epoch 1797693547.824 (uptime 177.51)
+[15:19:13] window: epoch 1797693552.739 wid=e00002 frame='Write Activity' Δ1=4.92s second=0
+[15:19:14] toolbar: TOOLBAR 1797693553.850  11 5 Δ2=6.03s (poll granularity ~5 s + walk time — upper bound)
+[15:19:15] stop: name-matched button at (1119,26)
+[15:19:18] closed: method=stopbtn-name epoch 1797693558.194 dialog=0
+[15:19:27] CYCLE-DONE r1 Write Δ1=4.92s Δ2=6.03s second=0 dialog=0  stop=stopbtn-name;
+[15:19:27] round 1 summary:
+r	act	bundle	icon	press_epoch	window_epoch	d1	toolbar_epoch	d2	second	dialog	close_epoch	notes
+1	Calculate	org.laptop.Calculate	605,265	1797693407.476	1797693412.439	4.96	1797693413.627	6.15	0	0	1797693418.302	 stop=stopbtn-name;
+1	Chat	org.laptop.Chat	766,342	1797693430.613	1797693434.267	3.65	1797693435.478	4.87	0	0	1797693437.603	 stop=stopbtn-name;
+1	Maze	vu.lux.olpc.Maze	806,516	1797693449.977	1797693453.579	3.60	1797693454.671	4.69	0	0	1797693458.431	 stop=stopbtn-name;
+1	Memorize	org.laptop.Memorize	694,656	1797693470.795	1797693475.216	4.42	1797693476.835	6.04	0	0	1797693481.020	 stop=stopbtn-name;
+1	Paint	org.laptop.Oficina	516,656	1797693493.380	1797693497.968	4.59	1797693499.391	6.01	0	0	1797693503.566	 stop=stopbtn-name;
+1	Read	org.laptop.sugar.ReadActivity					n/a	n/a	0	0		noicon
+1	Terminal	org.laptop.Terminal					n/a	n/a	0	0		noicon
+1	TurtleBlocks	org.laptop.TurtleArtActivity	404,516	1797693522.725	1797693526.966	4.24	1797693531.033	8.31	0	0	1797693535.496	 stop=stopbtn-name;
+1	Write	org.laptop.AbiWordActivity	444,342	1797693547.824	1797693552.739	4.92	1797693553.850	6.03	0	0	1797693558.194	 stop=stopbtn-name;
+[15:19:52] round 1 complete: /home/redacted/d57-results/d56-20261219T151607Z-r1
+[15:19:52] measure 1 RC=0
+[15:19:52] === D56 measure round 2 (fresh boot)
+[15:19:52] === boot (r2) — vxo.sh start (display :17, seeded copy)
+[15:20:04] guest ssh up after 1s
+[15:20:04] jarabe.main present (waited 0s)
+[15:20:11] staged ok: 5 files
+[15:20:11] session.env captured with DISPLAY
+[15:20:11] seed check: keyfile nick='Hermes' lines=1 (expect >=1)
+[15:20:17] session UI in AT-SPI (30 nodes) after ~0s
+[15:20:18] ring rendered in extents after ~0s
+[15:20:28] D35 watcher running; WINLOG base offset 15
+[15:20:29] table validation: every row has a node within 30px
+[15:20:29] --- cycle r2 Calculate (org.laptop.Calculate) verbose=0
+[15:20:32] palette check (Calculate): count=0 after 0 re-park(s)
+[15:20:32] calibrated coords for Calculate: 605 265
+[15:20:32] icon for Calculate at centre (605,265)
+[15:20:33] press epoch 1797693632.986 (uptime 37.68)
+[15:20:38] window: epoch 1797693637.861 wid=e00002 frame='Calculate Activity' Δ1=4.88s second=0
+[15:20:39] toolbar: TOOLBAR 1797693639.110  15 5 Δ2=6.12s (poll granularity ~5 s + walk time — upper bound)
+[15:20:40] stop: name-matched button at (1119,26)
+[15:20:43] closed: method=stopbtn-name epoch 1797693643.912 dialog=0
+[15:20:53] CYCLE-DONE r2 Calculate Δ1=4.88s Δ2=6.12s second=0 dialog=0  stop=stopbtn-name;
+[15:20:53] --- cycle r2 Chat (org.laptop.Chat) verbose=0
+[15:20:55] palette check (Chat): count=0 after 0 re-park(s)
+[15:20:55] calibrated coords for Chat: 766 342
+[15:20:55] icon for Chat at centre (766,342)
+[15:20:56] press epoch 1797693656.348 (uptime 61.04)
+[15:21:00] window: epoch 1797693660.244 wid=e00004 frame='Chat Activity' Δ1=3.90s second=0
+[15:21:01] toolbar: TOOLBAR 1797693661.252  6 5 Δ2=4.90s (poll granularity ~5 s + walk time — upper bound)
+[15:21:02] stop: name-matched button at (1119,30)
+[15:21:05] closed: method=stopbtn-name epoch 1797693665.041 dialog=0
+[15:21:14] CYCLE-DONE r2 Chat Δ1=3.90s Δ2=4.90s second=0 dialog=0  stop=stopbtn-name;
+[15:21:14] --- cycle r2 Maze (vu.lux.olpc.Maze) verbose=0
+[15:21:16] palette check (Maze): count=0 after 0 re-park(s)
+[15:21:16] calibrated coords for Maze: 806 516
+[15:21:16] icon for Maze at centre (806,516)
+[15:21:17] press epoch 1797693677.665 (uptime 82.36)
+[15:21:21] window: epoch 1797693681.168 wid=e00002 frame='Maze Activity' Δ1=3.50s second=0
+[15:21:22] toolbar: TOOLBAR 1797693682.386  10 5 Δ2=4.72s (poll granularity ~5 s + walk time — upper bound)
+[15:21:23] stop: name-matched button at (1119,26)
+[15:21:26] closed: method=stopbtn-name epoch 1797693686.288 dialog=0
+[15:21:35] CYCLE-DONE r2 Maze Δ1=3.50s Δ2=4.72s second=0 dialog=0  stop=stopbtn-name;
+[15:21:35] --- cycle r2 Memorize (org.laptop.Memorize) verbose=0
+[15:21:37] palette check (Memorize): count=0 after 0 re-park(s)
+[15:21:37] calibrated coords for Memorize: 694 656
+[15:21:37] icon for Memorize at centre (694,656)
+[15:21:38] press epoch 1797693698.614 (uptime 103.31)
+[15:21:43] window: epoch 1797693702.826 wid=e00002 frame='Memorize Activity' Δ1=4.21s second=0
+[15:21:45] toolbar: TOOLBAR 1797693704.628  11 5 Δ2=6.01s (poll granularity ~5 s + walk time — upper bound)
+[15:21:46] stop: name-matched button at (1119,26)
+[15:21:48] closed: method=stopbtn-name epoch 1797693708.884 dialog=0
+[15:21:58] CYCLE-DONE r2 Memorize Δ1=4.21s Δ2=6.01s second=0 dialog=0  stop=stopbtn-name;
+[15:21:58] --- cycle r2 Paint (org.laptop.Oficina) verbose=0
+[15:22:00] palette check (Paint): count=0 after 0 re-park(s)
+[15:22:00] calibrated coords for Paint: 516 656
+[15:22:00] icon for Paint at centre (516,656)
+[15:22:01] press epoch 1797693721.306 (uptime 126.00)
+[15:22:06] window: epoch 1797693725.852 wid=e00002 frame='Paint Activity' Δ1=4.55s second=0
+[15:22:07] toolbar: TOOLBAR 1797693727.277  12 5 Δ2=5.97s (poll granularity ~5 s + walk time — upper bound)
+[15:22:08] stop: name-matched button at (1149,26)
+[15:22:11] closed: method=stopbtn-name epoch 1797693731.437 dialog=0
+[15:22:20] CYCLE-DONE r2 Paint Δ1=4.55s Δ2=5.97s second=0 dialog=0  stop=stopbtn-name;
+[15:22:20] --- cycle r2 Read (org.laptop.sugar.ReadActivity) verbose=0
+[15:22:22] palette check (Read): count=0 after 0 re-park(s)
+[15:22:23] FAIL-NOICON Read: no icon-sized match in the AT-SPI tree
+[15:22:24] cycle Read returned non-zero (row in summary)
+[15:22:24] --- cycle r2 Terminal (org.laptop.Terminal) verbose=0
+[15:22:26] palette check (Terminal): count=0 after 0 re-park(s)
+[15:22:27] FAIL-NOICON Terminal: no icon-sized match in the AT-SPI tree
+[15:22:27] cycle Terminal returned non-zero (row in summary)
+[15:22:27] --- cycle r2 TurtleBlocks (org.laptop.TurtleArtActivity) verbose=0
+[15:22:29] palette check (TurtleBlocks): count=0 after 0 re-park(s)
+[15:22:29] calibrated coords for TurtleBlocks: 404 516
+[15:22:29] icon for TurtleBlocks at centre (404,516)
+[15:22:30] press epoch 1797693750.633 (uptime 155.33)
+[15:22:35] window: epoch 1797693755.126 wid=e00002 frame='TurtleBlocks Activity' Δ1=4.49s second=0
+[15:22:39] toolbar: TOOLBAR 1797693759.155  13 5 Δ2=8.52s (poll granularity ~5 s + walk time — upper bound)
+[15:22:40] stop: name-matched button at (1119,26)
+[15:22:43] closed: method=stopbtn-name epoch 1797693763.616 dialog=0
+[15:22:52] CYCLE-DONE r2 TurtleBlocks Δ1=4.49s Δ2=8.52s second=0 dialog=0  stop=stopbtn-name;
+[15:22:52] --- cycle r2 Write (org.laptop.AbiWordActivity) verbose=0
+[15:22:55] palette check (Write): count=0 after 0 re-park(s)
+[15:22:55] calibrated coords for Write: 444 342
+[15:22:55] icon for Write at centre (444,342)
+[15:22:56] press epoch 1797693775.946 (uptime 180.64)
+[15:23:01] window: epoch 1797693780.938 wid=e00002 frame='Write Activity' Δ1=4.99s second=0
+[15:23:02] toolbar: TOOLBAR 1797693782.068  11 5 Δ2=6.12s (poll granularity ~5 s + walk time — upper bound)
+[15:23:03] stop: name-matched button at (1119,26)
+[15:23:06] closed: method=stopbtn-name epoch 1797693786.626 dialog=0
+[15:23:15] CYCLE-DONE r2 Write Δ1=4.99s Δ2=6.12s second=0 dialog=0  stop=stopbtn-name;
+[15:23:15] round 2 summary:
+r	act	bundle	icon	press_epoch	window_epoch	d1	toolbar_epoch	d2	second	dialog	close_epoch	notes
+2	Calculate	org.laptop.Calculate	605,265	1797693632.986	1797693637.861	4.88	1797693639.110	6.12	0	0	1797693643.912	 stop=stopbtn-name;
+2	Chat	org.laptop.Chat	766,342	1797693656.348	1797693660.244	3.90	1797693661.252	4.90	0	0	1797693665.041	 stop=stopbtn-name;
+2	Maze	vu.lux.olpc.Maze	806,516	1797693677.665	1797693681.168	3.50	1797693682.386	4.72	0	0	1797693686.288	 stop=stopbtn-name;
+2	Memorize	org.laptop.Memorize	694,656	1797693698.614	1797693702.826	4.21	1797693704.628	6.01	0	0	1797693708.884	 stop=stopbtn-name;
+2	Paint	org.laptop.Oficina	516,656	1797693721.306	1797693725.852	4.55	1797693727.277	5.97	0	0	1797693731.437	 stop=stopbtn-name;
+2	Read	org.laptop.sugar.ReadActivity					n/a	n/a	0	0		noicon
+2	Terminal	org.laptop.Terminal					n/a	n/a	0	0		noicon
+2	TurtleBlocks	org.laptop.TurtleArtActivity	404,516	1797693750.633	1797693755.126	4.49	1797693759.155	8.52	0	0	1797693763.616	 stop=stopbtn-name;
+2	Write	org.laptop.AbiWordActivity	444,342	1797693775.946	1797693780.938	4.99	1797693782.068	6.12	0	0	1797693786.626	 stop=stopbtn-name;
+[15:23:41] round 2 complete: /home/redacted/d57-results/d56-20261219T151952Z-r2
+[15:23:41] measure 2 RC=0
+[15:23:41] starting memory leg
+[15:23:41] === D57 mem leg start ===
+[15:23:54] guest ssh up; T0 set (session-start approximation)
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[15:23:55] d44-mem.py staged, sha OK (5d8e47d93dd8ceae...)
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[15:31:11] captures done; stopping VM
+[15:31:36] VM stopped clean
+[15:31:36] === D57 mem leg DONE: /home/redacted/d57-results/d57-mem-20261219T152341Z ===
+[15:31:36] memory leg RC=0
+[15:31:36] === d57 chain DONE ===

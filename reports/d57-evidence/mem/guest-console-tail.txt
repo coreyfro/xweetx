@@ -1,0 +1,40 @@
+D35T 2.40 1797693826. RC-START S11modules
+Starting modules: [    2.434771] olpc_dcon: version magic '6.18.66-olpcmodern mod_unload GEODE ' should be '6.18.66-olpcmodern mod_unload 586MMX '
+[    2.435933] olpc_dcon: version magic '6.18.66-olpcmodern mod_unload GEODE ' should be '6.18.66-olpcmodern mod_unload 586MMX '
+modprobe: can't load module olpc_dcon (updates/olpc_dcon.ko): invalid module format
+OK
+D35T 2.43 1797693826. RC-END S11modules
+D35T 2.43 1797693826. RC-START S11syslog
+Starting syslogd: FAIL
+Starting klogd: FAIL
+D35T 2.45 1797693826. RC-END S11syslog
+D35T 2.45 1797693826. RC-START S12dcon-access
+D35T 2.46 1797693826. RC-END S12dcon-access
+D35T 2.47 1797693826. RC-START S30dbus-daemon
+Starting system dbus-daemon: OK
+D35T 2.53 1797693826. RC-END S30dbus-daemon
+D35T 2.53 1797693826. RC-START S40network
+Starting network: OK
+D35T 2.57 1797693826. RC-END S40network
+D35T 2.58 1797693826. RC-START S40xorg
+Starting Xorg: OK
+D35T 5.61 1797693829. RC-END S40xorg
+D35T 5.62 1797693829. RC-START S45NetworkManager
+Starting NetworkManager: OK
+D35T 5.75 1797693830. RC-END S45NetworkManager
+D35T 5.77 1797693830. RC-START S49chronyd
+Starting chronyd: OK
+D35T 5.87 1797693830. RC-END S49chronyd
+D35T 5.90 1797693830. RC-START S49sshkeys
+sshkeys: 1 key(s) installed from /boot/sshkeys.pub
+D35T 5.96 1797693830. RC-END S49sshkeys
+D35T 5.98 1797693830. RC-START S50avahi-daemon
+D35T 6.13 1797693830. RC-END S50avahi-daemon
+D35T 6.16 1797693830. RC-START S50dropbear
+Starting dropbear sshd: OK
+D35T 6.25 1797693830. RC-END S50dropbear
+D35T 6.28 1797693830. RC-START S90xweetx-session
+Starting the session launcher: OK
+D35T 6.32 1797693830. RC-END S90xweetx-session
+D35T 6.34 1797693830. RC-DONE
+D35T 6.36 1797693830. WATCH-START

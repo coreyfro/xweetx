@@ -1,0 +1,7 @@
+D57 mem leg — Sat Dec 19 03:31:09 PM UTC 2026 UTC
+rootfs copy sha: 1c052e86afe5f7a92ffb588da9df107c354cd7153f8802b397acd7fbc0451019
+source sha:      0b6fef7958eab55dd4a1e1c99f9a21a48df6584058a3afc0291749f62b597f61
+kernel sha:      ac2a62cdd6a289456b41aa9092a2e0ae2861411022cec7e2b13524b551bba0aa
+VXO_DIR=/home/redacted/vxo-d57 VXO_SRC=/home/redacted/Build/Apps/buildroot/output/xo1-v02zy/images/rootfs.ext4 VXO_KERNEL=/home/redacted/Build/Apps/buildroot/output/qemu-d35-src/arch/x86/boot/bzImage DISPLAY=:17
+settle: el=419s load1=0.07 idx=0
+0
