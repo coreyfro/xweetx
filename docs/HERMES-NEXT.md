@@ -11,6 +11,22 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-123 (2026-12-19 ~03:45 UTC): OWNER'S CLEANUP RULE FOR SMARTY. Ack as "A-123".
+# > The owner (2026-12-19): "Hermes should clean up anything which will take seconds or even minutes to download or
+# > rebuild, at least until it has enough space or the files are obviously easy to fetch."
+# > How to apply it (N29):
+# > 1. Target: 100 GB free on smarty /home. Stop deleting when you reach it.
+# > 2. Fair game, cheapest to restore first: your own scratch and VM copies; old build logs; `~/models-deactivated`;
+# >    sdimage dirs NOT on the keep list; build trees other than the current five (and those too, oldest first, if
+# >    still short: any tree rebuilds from the repo in under an hour); ccache and package-manager caches you can
+# >    identify as caches.
+# > 3. Never: the served model or its folder, the model server and its settings; Buildroot's `dl/` (some upstream
+# >    sources vanish, and a pinned git archive can't always be re-fetched); the kept sdimage dirs, above all
+# >    `sdimage-v02chat-edcc9629` (the v0.1 card) and `sdimage-v02cy-fd404f6c`; any repo checkout; the owner's own
+# >    files you can't identify as regenerable. When unsure, leave it and list it.
+# > 4. Record each deletion (path, size, how to restore it) in the N29 report, with df before and after. If approvals
+# >    block a delete, record the command for the owner and move on.
+#
 # > Architect note A-122 (2026-12-19 ~03:25 UTC): N29 WIDENED: ~/models-deactivated (OWNER'S RULE). Ack as "A-122".
 # > The owner (2026-12-19): "Hermes can delete older models in ~/models-deactivated". That folder only, and only
 # > deleting: items older than 7 days by mtime, listed with sizes in the N29 report first. The rule about smarty's
