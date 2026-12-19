@@ -26,12 +26,14 @@
 # summary-rN.tsv, icons-rN.txt, trees, watcher excerpts, findings.
 # Harness repo copy: reports/d56-evidence/harness/ (this file + the two .py).
 set -u
-D56=$HOME/d56
-EVBASE=$HOME/d56-results
+# D57 reuse: every path below is env-overridable; the defaults are the exact
+# D56 values, so an unparameterised run behaves identically to the D56 harness.
+D56=${D56:-$HOME/d56}
+EVBASE=${EVBASE:-$HOME/d56-results}
 VXO=$D56/vxo.sh
-export VXO_DIR=$HOME/vxo-d56
-export VXO_SRC=$HOME/Build/Apps/buildroot/output/xo1-v02chat/images/rootfs.ext4
-export VXO_KERNEL=$HOME/Build/Apps/buildroot/output/qemu-d35-src/arch/x86/boot/bzImage
+export VXO_DIR=${VXO_DIR:-$HOME/vxo-d56}
+export VXO_SRC=${VXO_SRC:-$HOME/Build/Apps/buildroot/output/xo1-v02chat/images/rootfs.ext4}
+export VXO_KERNEL=${VXO_KERNEL:-$HOME/Build/Apps/buildroot/output/qemu-d35-src/arch/x86/boot/bzImage}
 export VXO_DISPLAY=17
 export VXO_SEED_INTRO=1
 WINLOG=/tmp/d35-windows.log          # guest path (D35 watcher)
