@@ -206,3 +206,15 @@ verified at adaptation time).
 - `python3 -m py_compile` under host 3.14 produces guest-loadable sourceless
   pycs (magic-verified); the guest image ships .pyc only, so no .py/.pyc
   mismatch can occur there.
+## Addendum — A-119 (2026-12-19): the real-world tax was smaller than +24 %
+
+Stated plainly per the architect's note A-119 ①: the write-back fired for
+ALL 2000 entries in this A/B because the D41 seeder left out
+filesize/creation_time, and real entries mostly carry those fields. So the
+real-world cost of 0002's fsync'd write-back is smaller than the +24 %
+measured here, and 0003's win over it will be correspondingly smaller too
+(the mechanism still holds: with the fields present, the fill changes
+nothing and 0003 skips the write phase entirely). The VM numbers above are
+the harness's numbers, not a claim about production storage. 0003 joins
+0001+0002 in K18's flavour (A-119 ①), and gets its own third upstream draft
+(A-119 ② scope call → row D54).
