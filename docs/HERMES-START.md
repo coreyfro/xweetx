@@ -127,6 +127,8 @@ MACHINES
   from a hand-edited .config. smarty may serve a model: its rules are strict. When the owner has moved the
   model off it, use DEDICATED=1 tools/build.sh (12 jobs, 24 GB; it refuses to start if the model is back).
   Never stop or start a model server yourself; luthic (the owner's laptop) is never yours to touch.
+  One exception (owner, 2026-12-19): you may delete older model files in smarty's `~/models-deactivated/`.
+  Nothing outside that folder: never the served model, its folder, the server or its settings.
 - xo1-sys = 192.168.3.152: the BEETX XO-1. Card = BEETX; Sugar runs from the USB drive in a chroot via
   xo-sugar-chroot, tree `classic` (default) or `modern` (XO_SUGAR_TREE=modern). Stock OS on its NAND, never written.
 - 192.168.3.118 and 192.168.3.65: stock-OS controls (the owner is unlocking them), read-only. XO-4s: leave alone.
