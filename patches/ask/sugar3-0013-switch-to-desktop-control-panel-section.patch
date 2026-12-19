@@ -1,0 +1,271 @@
+From ea695a3cd1aa38443405a80d4e125571f5cd6059 Mon Sep 17 00:00:00 2001
+From: XWEETX project <xweetx@local>
+Date: Fri, 18 Dec 2026 18:43:56 -0800
+Subject: [PATCH] Add a "Switch to Desktop" control-panel section
+
+SPEC section 9 (WP-10) gives XWEETX a control-panel section "Switch to
+Desktop": writing the session choice and swapping the interface is a
+session restart (seconds), never a hardware reboot. The launcher half
+(/usr/bin/xweetx-session + scripts/test-xweetx-session.sh) has been done
+since 2026-12-06; this is the Sugar-side half (TASKS D51, A-118).
+
+The new cpsection "switchsession" follows the house section pattern
+(__init__.py CLASS/ICON/TITLE/KEYWORDS + view.py + model.py + its own
+Makefile.am, listed in the parent SUBDIRS):
+
+- model.py reads/writes ~/.config/xweetx/session -- the file
+  xweetx-session reads at every session start ("xweetx" or "desktop";
+  missing/unknown -> the launcher default). XWEETX_SESSION_FILE
+  overrides the path for headless tests (the override convention D33's
+  XO_SYSFS established).
+- view.py shows the current choice; apply() writes "desktop". The
+  section sets needs_restart, so accepting runs the control panel's
+  existing restart flow -- "Restart now" ends the session through the
+  session manager (the path the Network and Date & Time sections use),
+  and the launcher starts the desktop session within seconds.
+  "Cancel changes" restores the previous choice via the ModelWrapper
+  undo.
+- The E16 side carries the mirror-image entry ("Back to Sugar"); see
+  package/e16/support/xweetx-session/ (inert draft; activation is the
+  architect's call).
+
+Stays under patches/ask/: no flavour enables it before R1 (D51).
+---
+ extensions/cpsection/Makefile.am              |  2 +-
+ .../cpsection/switchsession/Makefile.am       |  6 ++
+ .../cpsection/switchsession/__init__.py       | 24 +++++
+ extensions/cpsection/switchsession/model.py   | 57 +++++++++++
+ extensions/cpsection/switchsession/view.py    | 98 +++++++++++++++++++
+ 5 files changed, 186 insertions(+), 1 deletion(-)
+ create mode 100644 extensions/cpsection/switchsession/Makefile.am
+ create mode 100644 extensions/cpsection/switchsession/__init__.py
+ create mode 100644 extensions/cpsection/switchsession/model.py
+ create mode 100644 extensions/cpsection/switchsession/view.py
+
+diff --git a/extensions/cpsection/Makefile.am b/extensions/cpsection/Makefile.am
+index 7274f2e..3fb3c2f 100644
+--- a/extensions/cpsection/Makefile.am
++++ b/extensions/cpsection/Makefile.am
+@@ -1,5 +1,5 @@
+ SUBDIRS = aboutme aboutcomputer background backup datetime frame keyboard language \
+-    modemconfiguration network power updater webaccount
++    modemconfiguration network power switchsession updater webaccount
+ 
+ sugardir = $(pkgdatadir)/extensions/cpsection
+ sugar_PYTHON = __init__.py
+diff --git a/extensions/cpsection/switchsession/Makefile.am b/extensions/cpsection/switchsession/Makefile.am
+new file mode 100644
+index 0000000..6ee16c2
+--- /dev/null
++++ b/extensions/cpsection/switchsession/Makefile.am
+@@ -0,0 +1,6 @@
++sugardir = $(pkgdatadir)/extensions/cpsection/switchsession
++
++sugar_PYTHON = 		\
++	__init__.py	\
++	model.py	\
++	view.py
+\ No newline at end of file
+diff --git a/extensions/cpsection/switchsession/__init__.py b/extensions/cpsection/switchsession/__init__.py
+new file mode 100644
+index 0000000..4caaf9d
+--- /dev/null
++++ b/extensions/cpsection/switchsession/__init__.py
+@@ -0,0 +1,24 @@
++# Copyright (C) 2026 XWEETX project
++#
++# This program is free software: you can redistribute it and/or modify
++# it under the terms of the GNU General Public License as published by
++# the Free Software Foundation, either version 3 of the License, or
++# (at your option) any later version.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with this program.  If not, see <http://www.gnu.org/licenses/>.
++
++from gettext import gettext as _
++
++CLASS = 'SwitchSession'
++# Generic freedesktop name that every icon theme in the image carries (the
++# Background section uses it too); swap for a dedicated icon if artwork ever
++# adds one.
++ICON = 'image-x-generic'
++TITLE = _('Switch to Desktop')
++KEYWORDS = ['desktop', 'switch', 'session', 'e16', 'interface']
+\ No newline at end of file
+diff --git a/extensions/cpsection/switchsession/model.py b/extensions/cpsection/switchsession/model.py
+new file mode 100644
+index 0000000..7f2d738
+--- /dev/null
++++ b/extensions/cpsection/switchsession/model.py
+@@ -0,0 +1,57 @@
++# Copyright (C) 2026 XWEETX project
++#
++# This program is free software: you can redistribute it and/or modify
++# it under the terms of the GNU General Public License as published by
++# the Free Software Foundation, either version 3 of the License, or
++# (at your option) any later version.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with this program.  If not, see <http://www.gnu.org/licenses/>.
++
++"""The xweetx-session choice file (SPEC section 9, WP-10, TASKS D51).
++
++~/.config/xweetx/session names the session /usr/bin/xweetx-session starts:
++"xweetx" (the education interface) or "desktop" (E16); missing or unknown
++values fall back to the launcher's default. Writing the file and ending the
++session is the whole switch -- the launcher picks up the new choice within
++seconds, never a reboot. The E16 side carries the mirror-image entry ("Back
++to Sugar", package/e16/support/xweetx-session/).
++
++XWEETX_SESSION_FILE overrides the path so headless tests can run against a
++fake home (the override convention D33's XO_SYSFS established).
++"""
++
++import os
++
++DEFAULT_SESSION = 'xweetx'  # the launcher's XWEETX_DEFAULT
++VALID_SESSIONS = ('xweetx', 'desktop')
++
++SESSION_FILE = os.environ.get(
++    'XWEETX_SESSION_FILE',
++    os.path.join(os.path.expanduser('~'), '.config', 'xweetx', 'session'))
++
++
++def get_session():
++    """The current choice; the launcher's default when missing or unknown."""
++    try:
++        with open(SESSION_FILE) as f:
++            choice = f.readline().strip()
++    except OSError:
++        return DEFAULT_SESSION
++    return choice if choice in VALID_SESSIONS else DEFAULT_SESSION
++
++
++def set_session(choice):
++    """Write the choice (one line; the launcher reads head -n1)."""
++    if choice not in VALID_SESSIONS:
++        raise ValueError('unknown session: %r' % (choice,))
++    directory = os.path.dirname(SESSION_FILE)
++    if directory and not os.path.isdir(directory):
++        os.makedirs(directory, exist_ok=True)
++    with open(SESSION_FILE, 'w') as f:
++        f.write(choice + '\n')
+\ No newline at end of file
+diff --git a/extensions/cpsection/switchsession/view.py b/extensions/cpsection/switchsession/view.py
+new file mode 100644
+index 0000000..ec28ae8
+--- /dev/null
++++ b/extensions/cpsection/switchsession/view.py
+@@ -0,0 +1,98 @@
++# Copyright (C) 2026 XWEETX project
++#
++# This program is free software: you can redistribute it and/or modify
++# it under the terms of the GNU General Public License as published by
++# the Free Software Foundation, either version 3 of the License, or
++# (at your option) any later version.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with this program.  If not, see <http://www.gnu.org/licenses/>.
++
++"""The "Switch to Desktop" control-panel section (SPEC section 9, WP-10).
++
++Apply writes the xweetx-session choice ("desktop"); the section's
++needs_restart flag then puts the control panel's existing restart flow in
++front of the user -- "Restart now" ends the Sugar session through the
++session manager, and /usr/bin/xweetx-session starts the choice the file now
++names within seconds, never a reboot. "Cancel changes" restores the previous
++choice (the ModelWrapper undo). The E16 side carries the mirror-image entry
++("Back to Sugar", package/e16/support/xweetx-session/); the two halves are
++the same switch in opposite directions.
++"""
++
++import logging
++
++from gi.repository import Gtk
++from gettext import gettext as _
++
++from sugar3.graphics import style
++from jarabe.controlpanel.sectionview import SectionView
++
++_logger = logging.getLogger('SwitchSession')
++
++_SESSION_NAMES = {
++    'xweetx': _('XWEETX (Sugar)'),
++    'desktop': _('Desktop (E16)'),
++}
++
++
++class SwitchSession(SectionView):
++
++    def __init__(self, model, alerts=None):
++        SectionView.__init__(self)
++
++        self._model = model
++
++        self.set_border_width(style.DEFAULT_SPACING * 2)
++        self.set_spacing(style.DEFAULT_SPACING)
++
++        label_box = Gtk.Box()
++        label_current = Gtk.Label(label=_('Current session: %s') %
++                                  self._session_name(
++                                      self._model.get_session()))
++        label_current.modify_fg(Gtk.StateType.NORMAL,
++                                style.COLOR_SELECTION_GREY.get_gdk_color())
++        label_current.show()
++        label_box.pack_start(label_current, False, True, 0)
++        label_box.show()
++        self.pack_start(label_box, False, True, 1)
++
++        label_what = Gtk.Label(label=_(
++            'Switching writes the session choice and offers to end this '
++            'session; the machine then starts the desktop session (E16) -- '
++            'in seconds, never a reboot. The desktop carries a "Back to '
++            'Sugar" entry to come back.'))
++        label_what.set_line_wrap(True)
++        label_what.set_max_width_chars(60)
++        label_what.modify_fg(Gtk.StateType.NORMAL,
++                             style.COLOR_SELECTION_GREY.get_gdk_color())
++        label_what.show()
++        self.pack_start(label_what, False, True, 1)
++
++        # Accepting goes through the control panel's restart flow, whose
++        # "Restart now" ends the session via the session manager (the same
++        # path the Network and Date & Time sections use for their restarts).
++        self.needs_restart = True
++        self.restart_msg = _('Switching to the desktop session ends this '
++                             'session.')
++
++    def _session_name(self, choice):
++        return _SESSION_NAMES.get(choice, choice)
++
++    def setup(self):
++        self.show_all()
++
++    def apply(self):
++        try:
++            self._model.set_session('desktop')
++        except Exception:
++            _logger.exception('Could not write the session choice')
++            raise
++
++    def undo(self):
++        self._model.undo()
+\ No newline at end of file
+-- 
+2.53.0.697.g625c4fb2daa
+
