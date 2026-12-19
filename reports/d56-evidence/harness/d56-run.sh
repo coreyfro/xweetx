@@ -773,7 +773,7 @@ cmd_inject() {
     "$VXO" stop >> "$EV/driver.log" 2>&1 || true
     sleep 2
     pgrep -f "qemu-system-i38[6].*vxo-d5" >/dev/null && { log "FAIL: qemu still running"; return 1; }
-    D35_IMG=$HOME/vxo-d56/rootfs.img D35_SRC=$HOME/d35-inject \
+    D35_IMG=${D35_IMG:-$VXO_DIR/rootfs.img} D35_SRC=${D35_SRC:-$HOME/d35-inject} \
         sh "$HOME/d35-inject/d35-inject.sh" 2>&1 | tee "$EV/inject.log"
     grep -q "D35 INJECT DONE" "$EV/inject.log" || { log "FAIL: inject did not complete"; return 1; }
     local n
