@@ -1,0 +1,55 @@
+PSS_kB	RSS_kB	PrivDirty_kB	VmSwap_kB	PID	COMM	CMDLINE
+48276	66068	26376	0	461	python3	python3 -m jarabe.main
+14643	25248	8872	0	599	python3	python3 /usr/bin/datastore-service
+10702	17604	7980	0	441	python3	/usr/bin/python3 /usr/lib/sugar-zygote/zygote.py --socket /tmp/sugar-zygote-1000.sock --log /home/olpc/.sugar-zygote.log
+8028	17324	2212	0	562	metacity	metacity --no-force-fullscreen --no-composite
+5147	9580	812	0	582	telepathy-salut	/usr/libexec/telepathy-salut
+4578	7784	976	0	319	NetworkManager	/usr/sbin/NetworkManager --pid-file=/var/run/NetworkManager.pid
+3983	8524	2924	0	438	python3	python3 /usr/bin/d35-watch.py
+2954	6824	2104	0	1315	python3	python3 /tmp/d44-mem.py
+2442	6136	576	0	580	mission-control	/usr/libexec/mission-control-5
+1261	2468	480	0	179	udevd	/sbin/udevd
+1182	4528	348	0	609	upowerd	/usr/libexec/upowerd
+1147	5468	364	0	575	at-spi2-registr	/usr/libexec/at-spi2-registryd --use-gnome-session
+946	4964	336	0	499	at-spi-bus-laun	/usr/libexec/at-spi-bus-launcher
+691	1276	336	0	337	chronyd	/usr/sbin/chronyd
+474	1420	120	0	375	avahi-daemon	avahi-daemon: running [xo.local]
+361	1120	88	0	1314	dropbear	/usr/sbin/dropbear -R -2 9
+341	1260	212	0	263	dbus-daemon	/usr/bin/dbus-daemon --system --syslog
+340	1272	228	0	490	dbus-daemon	/usr/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --session
+286	1424	100	0	504	dbus-daemon	/usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/home/olpc/.cache/at-spi/bus10.0.2.2_17
+268	1180	160	0	489	dbus-launch	dbus-launch --exit-with-session sugar
+234	1228	64	0	418	xweetx-session	/bin/sh /usr/bin/xweetx-session
+229	928	56	0	376	avahi-daemon	avahi-daemon: chroot helper
+210	1064	48	0	455	xo-serial-conso	/bin/sh /usr/sbin/xo-serial-console
+190	816	40	0	401	dropbear	/usr/sbin/dropbear -R
+131	972	40	0	91	klogd	/sbin/klogd -n
+131	996	44	0	1313	sleep	sleep 5
+124	984	40	0	75	syslogd	/sbin/syslogd -n -O /var/lib/xo-log/messages -s 256 -b 4
+123	992	40	0	452	getty	/sbin/getty -L tty2 0 vt100
+112	940	40	0	1	init	init
+0	0	0	0	2	kthreadd	[kthreadd]
+0	0	0	0	3	pool_workqueue_	[pool_workqueue_]
+0	0	0	0	4	kworker/R-slub_	[kworker/R-slub_]
+0	0	0	0	5	kworker/R-netns	[kworker/R-netns]
+0	0	0	0	6	kworker/0:0-eve	[kworker/0:0-eve]
+0	0	0	0	7	kworker/0:0H-kb	[kworker/0:0H-kb]
+0	0	0	0	8	kworker/0:1-eve	[kworker/0:1-eve]
+0	0	0	0	9	kworker/u4:0-fl	[kworker/u4:0-fl]
+0	0	0	0	10	kworker/R-mm_pe	[kworker/R-mm_pe]
+0	0	0	0	11	ksoftirqd/0	[ksoftirqd/0]
+0	0	0	0	12	kdevtmpfs	[kdevtmpfs]
+0	0	0	0	13	kworker/R-inet_	[kworker/R-inet_]
+0	0	0	0	14	oom_reaper	[oom_reaper]
+0	0	0	0	15	kworker/R-write	[kworker/R-write]
+0	0	0	0	16	kworker/R-kbloc	[kworker/R-kbloc]
+0	0	0	0	17	kworker/R-cfg80	[kworker/R-cfg80]
+0	0	0	0	18	kswapd0	[kswapd0]
+0	0	0	0	19	kworker/u4:1-ev	[kworker/u4:1-ev]
+0	0	0	0	20	kworker/R-mld	[kworker/R-mld]
+0	0	0	0	22	kworker/R-ipv6_	[kworker/R-ipv6_]
+0	0	0	0	26	jbd2/vda-8	[jbd2/vda-8]
+0	0	0	0	27	kworker/R-ext4-	[kworker/R-ext4-]
+0	0	0	0	28	kworker/0:1H-kb	[kworker/0:1H-kb]
+0	0	0	0	201	kworker/u4:2	[kworker/u4:2]
+#TOTALS	PSS=109534kB	RSS=200392kB	PrivDirty=56016kB	VmSwap=0kB	(n=53 procs)

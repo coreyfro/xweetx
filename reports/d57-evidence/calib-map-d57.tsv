@@ -1,0 +1,8 @@
+act	cx	cy	frame_name
+Calculate	605	265	Calculate Activity
+Chat	766	342	Chat Activity
+Maze	806	516	Maze Activity
+Memorize	694	656	Memorize Activity
+Paint	516	656	Paint Activity
+TurtleBlocks	404	516	TurtleBlocks Activity
+Write	444	342	Write Activity

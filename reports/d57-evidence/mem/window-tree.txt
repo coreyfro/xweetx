@@ -1,0 +1,34 @@
+
+xwininfo: Window id: 0x31f (the root window) (has no name)
+
+  Root window id: 0x31f (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     19 children:
+     0x800047 "main.pyc": ()  1x1+-20+-20  +-20+-20
+     0x800044 "main.pyc": ()  1x1+-20+-20  +-20+-20
+     0x800041 "main.pyc": ()  1x1+-20+-20  +-20+-20
+     0x80003e "main.pyc": ()  1x1+-20+-20  +-20+-20
+     0x80003b "main.pyc": ()  2x2+-1+899  +-1+899
+     0x800038 "main.pyc": ()  2x2+1199+899  +1199+899
+     0x800035 "main.pyc": ()  2x2+1199+-1  +1199+-1
+     0x80000a "main.pyc": ()  2x2+-1+-1  +-1+-1
+     0x800056 "main.pyc": ("main.pyc" "Main.pyc")  200x200+0+0  +0+0
+        1 child:
+        0x80005a (has no name): ()  1x1+-1+-1  +-1+-1
+     0xa0000b "metacity": ("metacity" "Metacity")  1x1+-200+-200  +-200+-200
+        1 child:
+        0xa0000c (has no name): ()  1x1+-1+-1  +-201+-201
+     0x80004a "Journal": ("main.pyc" "Main.pyc")  570x124+0+0  +0+0
+        1 child:
+        0x80004b (has no name): ()  1x1+-1+-1  +-1+-1
+     0xa0000a (has no name): ()  1x1+-100+-100  +-100+-100
+     0xa00004 (has no name): ()  1x1+-100+-100  +-100+-100
+     0xa00003 (has no name): ()  1x1+-100+-100  +-100+-100
+     0xa00002 "Metacity": ()  1x1+-100+-100  +-100+-100
+     0x800002 "main.pyc": ("main.pyc" "Main.pyc")  1200x900+0+0  +0+0
+        1 child:
+        0x800003 (has no name): ()  1x1+-1+-1  +-1+-1
+     0xa00001 "metacity": ("metacity" "Metacity")  10x10+10+10  +10+10
+     0x800001 "main.pyc": ("main.pyc" "")  10x10+10+10  +10+10
+     0x400001 (has no name): ()  10x10+-20+-20  +-20+-20
+
