@@ -149,8 +149,8 @@ set under a finger are what the O14 re-run on a freshly written card decides.
 14. **Journal entries can be lost after a power cut during an index rebuild** (stock Sugar 0.122, found
    in the VM by D47): if power goes while the datastore is rebuilding its index, the next rebuild treats
    half-written records as corrupt and deletes those entries (122 of 2000 in the test). It needs an unclean
-   stop during a rebuild, which on an XO follows an earlier unclean stop. Fix in progress (D49, P1, under
-   `patches/ask`); not in v0.1.
+   stop during a rebuild, which on an XO follows an earlier unclean stop. Fixed and proven in the VM (D49:
+   no loss in three cut-power tests), staged under `patches/ask`; not in v0.1.
 
 ## 6. After the card is written (O16 → O14 → R1)
 
