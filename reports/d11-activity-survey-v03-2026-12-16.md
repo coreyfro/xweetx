@@ -185,6 +185,13 @@ than a 2 MB S-add):
   loads in the real image (typelib presence is proven; runtime is not).
 - **Tier 2 — port when there is slack:** Distance (M), Labyrinth (L),
   TamTam (L). Not blocking for v0.3.
+  *(A-118 rulings recorded here per the architect, 2026-12-19, after the D37
+  audit: Labyrinth is PACKAGED (`package/sugar-activity-labyrinth/`).
+  **Distance PARKED** like Physics — Q-D37-1 ruled: it also needs two XOs and
+  audio; correction noted: Buildroot DOES have numpy (`BR2_PACKAGE_PYTHON_NUMPY`),
+  the reason is weight, not availability. **TamTam OUT** — Q-D37-2 ruled: a
+  GTK2 suite on a GTK3-only image means porting four programs, not v0.3 work.
+  Detail: `reports/d37-v03b-tier2-recipes-2026-12-18.md` §4–§5.)*
 - **Blocked on XO-1, keep as XO-4-track candidates:** Browse (top utility),
   Words (needs the dictd question answered too), Moon (only if upstream py
   target returns — it hasn't).
