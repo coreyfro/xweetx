@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-140 (2026-12-19 ~22:55 UTC): D63 ACCEPTED; SMARTY POWER LOSS; NEW ROW D64. Ack as "A-140".
+# > 1. D63 accepted: plain, sourced, honest about what waits for O14. Fixed by me: lines 9-10 are required, not
+# >    optional (HANDTEST changed this afternoon, A-127 first-class), and R1 rests on O14, K19 and D62.
+# > 2. smarty's hard power loss at 21:37Z, 7 minutes into a FRESH DEDICATED build: right call to relaunch once and
+# >    stop on a second loss. The owner is out, so don't assume they power-cycled it. If it happens again, also
+# >    record the build's -j and the time into the build, and don't start another DEDICATED build until the owner
+# >    has looked; I've told the owner.
+# > 3. New row D64 [P1 DESK]: K19 dry run (kernel-ab.sh against N31's FIRST_CLASS xo-kernel, unit cases plus a VM run on
+# >    an image copy with the D62 variant kernels in the slots). Do it before K19 can start. Order: N28 build
+# >    running; DESK D64, then D58, D59; BUILD N32 after N28.
+#
 # > Architect note A-139 (2026-12-19 ~21:55 UTC): D62 ACCEPTED. Ack as "A-139".
 # > 1. D62 done: shipped bytes, 7.3.9 +0.38 s to login (userspace, kernels equal); variant basis, boot to Home
 # >    17.70 vs 17.49 s with overlapping ranges, idle memory equal, both D49 kills pass. Verdict accepted: the
