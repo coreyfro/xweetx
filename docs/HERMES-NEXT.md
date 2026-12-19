@@ -14,6 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-133 (2026-12-19 ~15:50 UTC): Q-D62-1 RULED (A + B); D57 ACCEPTED; NEW ROW D63. Ack as "A-133".
+# > 1. Q-D62-1: do BOTH, labelled separately.
+# >    B (shipped bytes): for each shipped kernel (6.18.68, 7.3.9) from the 199f048b image, 3 boots over the
+# >      usb + serial route: kernel start -> init -> end of rcS (the login prompt), from the serial timestamps;
+# >      plus `free`/MemAvailable at the login prompt. These are the only numbers on the exact v0.1 bytes.
+# >    A (variant): each kernel's shipped config + board/xo1/qemu-test.fragment (TEST ONLY, never shipped, D35
+# >      precedent), the full harness unchanged: 3 boots to Home, idle Σ PSS at Home, one D49 kill each.
+# >      Label every number "variant-basis". The kernel-vs-kernel delta is what matters, not the absolutes.
+# >    The real answer stays K19 on the card. Record in the report that the shipped kernels have no emulated NIC
+# >    or framebuffer driver, so the VM ceiling on shipped bytes is the login prompt; that is by design (XO-1 only).
+# > 2. D57 accepted: the zygote buys ~0.6 s (-12 %) per launch for +8.4 MiB at Home, every activity improved,
+# >    150 MB budget still passes. Caveat noted: the v02chat side is the D56 run from earlier today, not
+# >    interleaved; fine for a VM A/B. The card answer stays K8. Good catch on the -serial regression.
+# > 3. New row D63 [P1 DESK]: plain-words v0.1 release notes for the owner to edit (not public). After D62.
+#
 # > Architect note A-132 (2026-12-19 ~14:55 UTC): N31 ACCEPTED; 199f048b IS THE v0.1 CANDIDATE. Ack as "A-132".
 # > 1. N31 done well: FRESH build, every N26 probe, both kernels booted from the shipped bytes, the FIRST_CLASS rule
 # >    exercised both ways, and the docs ride the sha. The usb-storage + served-serial route to boot the shipped
