@@ -12,6 +12,10 @@
   "Devmon" for "devmem" seen in a summary the same morning).
 
 ## Needs you (none blocking)
+* **Did you write a card into the XO-1 this morning? (2026-12-19 ~16:00 UTC)** The XO-1 stopped taking agent's
+  key around then, which is what a freshly written card does. If it's `199f048b`, please put agent's public key
+  in `/boot/sshkeys.pub` when you can, and send your hand-test results. Hermes is told not to touch the card
+  beyond one read-only check (A-134).
 * **Workshop network (2026-12-11, ~23:35 UTC Dec 10):** the Pi's wired link went dead (eth0 no carrier) and the Pi
   fell back to Wi-Fi; smarty isn't reachable from the Pi. Please check the Pi's Ethernet cable/switch. (SSH to the XO
   at 192.168.3.152 works again: the owner confirmed `uname -r` over key auth on 2026-12-11.)
