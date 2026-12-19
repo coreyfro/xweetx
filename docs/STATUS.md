@@ -42,10 +42,11 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
   lost, and the third patch's behaviour held (zero wasted metadata write-backs). The image is preserved as
   `sdimage-v02chat-3866c50c` (checksum verified). Next: the two-kernel build (N31) — that image is the one
   you'll write. Details: `reports/n30-vm-proof-2026-12-19.md`.
-- **The v0.1 rebuild with the Journal fixes built green (N30, 2026-12-19):** the first try stopped on a patch
-  that only applied with fuzz (Buildroot allows none); Hermes rebased it, and I checked it applies exactly.
-  Next: the VM proof that the fixes are in and work, then the two-kernel build (N31). N31's image is the one
-  you'll write.
+- **The v0.1 rebuild with the Journal fixes is done and proven in the VM (N30, 2026-12-19):** image
+  `sdimage-v02chat-3866c50c` on smarty. A power cut in the middle of a Journal rebuild (simulated with a kill)
+  loses none of 2000 entries. The first build try stopped on a patch that only applied with fuzz (Buildroot
+  allows none); Hermes rebased it, and I checked it applies exactly. Next: the two-kernel build (N31), whose
+  image is the one you'll write. Don't write 3866c50c.
 - **Kernels for v0.1 settled (D61, 2026-12-19):** 6.18.68 (the newest LTS point release; we were on .66) as the
   default and 7.3.9 (the newest stable) as the second kernel. 7.4 isn't final yet (rc7) and isn't declared LTS,
   so v0.1 doesn't wait for it; it gets its own bench when it lands. The 7.3.9 build with our display driver is
