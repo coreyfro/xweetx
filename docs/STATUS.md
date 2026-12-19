@@ -35,6 +35,11 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **smarty has room again (N29, 2026-12-19):** /home went from 25 GB free (98 %) to 124 GB free (87 %), past the
+  100 GB target. Hermes deleted ~104 GB of old models in `~/models-deactivated` and ~4 GB of its own scratch;
+  every item is listed in `reports/n29-smarty-cleanup-2026-12-18.md`. Builds can run again. Optional, when you
+  like: three folder deletes Hermes's approval setting blocked (a 74 GB old model folder, the N27 image dirs,
+  six old build trees) would free ~190 GB more; the commands are in that report.
 - **The Journal data-loss bug is fixed in the VM (D49, 2026-12-19):** power cuts at three points during a
   2000-entry rebuild lost no entries (before the fix, one lost 122). The cause was that Sugar never flushed the
   entry files to disk. The fix is staged, not in v0.1. Hermes's quiet spell last evening was the push wall
