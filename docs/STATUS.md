@@ -35,6 +35,18 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The two-kernel v0.1 image is built and VM-proven (N31 done, 2026-12-19):**
+  `sdimage-v02chat-199f048b` on smarty (checksum verified; preserved dir = the O16 write
+  source). Carries 6.18.68 (default boot) and 7.3.9 (hold O at power-on, or
+  `xo-kernel use 73d61`), plus the Journal fixes (built from main after A-126 landed).
+  Both kernels were booted in QEMU from the shipped image bytes (VM): `uname -r` correct
+  on each; first-boot tidy preserves the ship state (bzalt = k73d61); the guard spares a
+  first-class O-key boot (no trial armed, no rescue reboot) while still trying a
+  non-first-class kernel; `use 73d61` / `use 618` flip the slots with sha verification.
+  **Write this image (199f048b), not 3866c50c or edcc9629** — both stay preserved until
+  R1 (A-131). Docs re-pointed: `docs/RELEASE-v0.1.md` (incl. the new Two-kernels section)
+  and `docs/HANDTEST-v0.1.md` (new 7.x section). Full record:
+  `reports/n31-two-kernel-image-2026-12-19.md`.
 - **The Journal fixes are proven on the shipped image (N30 done, 2026-12-19):** Hermes verified all three
   datastore patches are really in the built image's code (markers in the shipped .pyc, with a pre-patch
   control), then ran the cut-power test: killed the datastore mid-rebuild at 100 entries, hard-stopped,

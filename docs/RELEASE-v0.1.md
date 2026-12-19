@@ -10,25 +10,32 @@ release decision; A-87/D20 owns this checklist). Scope: **XO-1 only** (owner dec
 (the touchpad and the brightness keys). Everything below names `edcc9629`; the older cards stay
 in the evidence table as history.
 
+**Refreshed 2026-12-19 (N31, per A-127/A-131):** the candidate moves from `edcc9629` (N26) via
+`3866c50c` (N30, the Journal fixes) to **`199f048b` (N31)** — the two-kernel image: 6.18.68 LTS
+as the default boot and 7.3.9 stable as the O-key second kernel (§1a). Everything below now names
+`199f048b`. This image supersedes `3866c50c` for O16 (A-131 §3); `edcc9629` stays as the fallback;
+all three preserved dirs stay until R1.
+
 ## 1. The image
 
 | | |
 |---|---|
 | File | `beetx-v02chat-xo1.img` |
-| sha256 | `edcc9629a97978ce58bb5bfc7de3a6a46021dca523a86af57192718dadac8435` (sha8 `edcc9629`) |
+| sha256 | `199f048bc75bd1ec7b31772dd791c2360eaeacdde6751c7292d4c08887a0307f` (sha8 `199f048b`) |
 | Size | 2,017,460,224 bytes (1.88 GiB) |
-| Where it lives | smarty: `~/Build/Apps/buildroot/output/sdimage-v02chat-edcc9629/` (PRESERVED dir — has its own `SHA256SUMS`; `sha256sum -c` re-verified 2026-12-17) |
-| Built | N26, 2026-12-17, smarty `FRESH=1 DEDICATED -j12` (launched 20:40 UTC; FRESH per A-105 addendum 2 — smarty's OS was updated, so no incremental trust). `build.sh exit 0`, `VERDICT: PASS` (log line 250367), log `~/Build/Apps/build-logs/n26-v02chat-2026-12-17.log` |
+| Where it lives | smarty: `~/Build/Apps/buildroot/output/sdimage-v02chat-199f048b/` (PRESERVED dir — has its own `SHA256SUMS`; `sha256sum -c` re-verified 2026-12-19) |
+| Built | N31, 2026-12-19, smarty `FRESH=1 DEDICATED -j12` (launched 12:34 UTC; `n31 exit 0` at 13:16:15 UTC), log `~/Build/Apps/build-logs/n31-v02chat-2026-12-19.log` |
 
-**Write from the preserved `sdimage-v02chat-edcc9629/` dir**, never the unsuffixed
+**Write from the preserved `sdimage-v02chat-199f048b/` dir**, never the unsuffixed
 `sdimage-v02chat/` — future builds overwrite the unsuffixed dir.
 
 Self-contained: one file, whole card. Any card **at least 2,017,460,224 bytes** takes it (a 4 GB
-card has room to spare); leftover capacity stays unallocated — no resize step. Layout (unchanged
-since `c1ddc867`, from `board/common/genimage-v02chat.cfg`): MBR disk signature `4f4c5043`,
-4 MiB-aligned — partition 1 `XOBOOT` (128 MiB FAT32, bootable, holds `olpc.fth` + the three kernel
-copies `bzimage.xo1`/`bzalt.xo1`/`k618.xo1`), partition 2 `xo1-root` (ext4 root; `PARTUUID=4f4c5043-02`
-is what `olpc.fth` boots), partition 3 `xo-home` (256 MiB ext4, `LABEL=xo-home`, mounted at `/home`).
+card has room to spare); leftover capacity stays unallocated — no resize step. Layout (partitions
+unchanged since `c1ddc867`, from `board/common/genimage-v02chat.cfg`): MBR disk signature `4f4c5043`,
+4 MiB-aligned — partition 1 `XOBOOT` (128 MiB FAT32, bootable, holds `olpc.fth` + the four kernel
+copies `bzimage.xo1`/`k618.xo1` = 6.18.68 and `bzalt.xo1`/`k73d61.xo1` = 7.3.9), partition 2
+`xo1-root` (ext4 root; `PARTUUID=4f4c5043-02` is what `olpc.fth` boots), partition 3 `xo-home`
+(256 MiB ext4, `LABEL=xo-home`, mounted at `/home`).
 
 What it carries (build-time verification, N26 log): check-elf PASS (568 ELF, 0 SSE problems);
 import probe OK; ssl probe OK (OpenSSL 3.6.2); chat-stack probe OK (gabble-0 + MC5/AccountManager/
@@ -39,15 +46,38 @@ self-timeout), sugar3-0008 (resume-while-starting), shared-mime-info (the Read P
 **sugar3-0009 / D29 (the sun keys F9/F10 drive the backlight — postcheck 9/9 PASS via
 `tools/test-brightness-f9f10.py`)**, **`boot/olpc.fth` with `psmouse.hgpk_mode=GlideSensor`
 dropped from both cmdlines (postcheck: 0 of 2 cmdline lines carry it)**, and the root password
-`olpc` (N24 onward — §2 step 5).
+`olpc` (N24 onward — §2 step 5). N31 adds the second kernel (§1a): `bzalt.xo1`/`k73d61.xo1` =
+7.3.9-olpcmodern-k73d61 (rebuilt against the v02chat toolchain under Buildroot's exact patch
+flags, A-130) + its 13-module tree at `/lib/modules/7.3.9-olpcmodern-k73d61/` (incl.
+`olpc_dcon`, `.xo-tag` = `73d61`) + the `xo-kernel` FIRST_CLASS rule (`FIRST_CLASS="618 73d61"`).
+Every N26 postcheck re-passed on this build: check-elf PASS, import/ssl/chat-stack probes OK,
+kernel-config check OK, no-keys ALL PASS. The Journal fixes (A-126) ride along — this build came
+from main after they landed.
+
+## 1a. Two kernels (N31 / A-127)
+
+The card carries two first-class kernels:
+
+| Slot | Kernel | How it boots |
+|---|---|---|
+| `bzimage.xo1` (= `k618.xo1`) | **6.18.68-olpcmodern** — the default | every normal power-on; `uname -r` = `6.18.68-olpcmodern` |
+| `bzalt.xo1` (= `k73d61.xo1`) | **7.3.9-olpcmodern-k73d61** — the O-key kernel | hold the O (game) key at power-on (firmware loads `bzalt.xo1`), or from a booted system: `xo-kernel use 73d61` then reboot |
+
+Guarantees, all proven in the VM from the shipped image bytes (2026-12-19 — VM results, never
+"card"): first-boot `tidy` preserves the ship state (`bzalt` = k73d61, it never undoes it); the
+boot guard **spares any first-class boot** — an O-key rescue into the shipped 7.x while 6.18 is
+active arms no trial and never reboots the card out of it — while a non-first-class kernel still
+gets the 900 s trial-reboot guard (`xo-kernel ok` cancels it). `xo-kernel status` / `list` show
+active vs alternate; `xo-kernel use 618` returns the default. Card-side proof of 7.3.9 on real
+hardware is pending (the D62 side-by-side + the HANDTEST 7.x section); today's evidence is VM.
 
 ## 2. How to write it (raw dd is the owner's — RULES THAT BITE)
 
 1. Pick the card; confirm the device yourself. `lsblk -o NAME,SIZE,MODEL,TRAN` before and after
    plugging in — the new device of the card's size. Unmount anything the desktop mounted.
 2. Verify the source on smarty before writing:
-   `cd ~/Build/Apps/buildroot/output/sdimage-v02chat-edcc9629 && sha256sum -c SHA256SUMS`
-   (expect `beetx-v02chat-xo1.img: OK`; full sha must be the `edcc9629…` above).
+   `cd ~/Build/Apps/buildroot/output/sdimage-v02chat-199f048b && sha256sum -c SHA256SUMS`
+   (expect `beetx-v02chat-xo1.img: OK`; full sha must be the `199f048b…` above).
 3. Write (e.g. for `/dev/sdb` — substitute YOUR confirmed device; this erases the card):
    `sudo dd if=beetx-v02chat-xo1.img of=/dev/sdb bs=4M conv=fsync status=progress && sync`
 4. **The sshkeys.pub step — do not skip** (without it no agent can reach the card unless you use
@@ -94,7 +124,9 @@ is the owner's hand test instead (§6): O16 writes this image, then O14 re-runs
 | `c1ddc867` card (bench, test edits) | K17: D29's extension installed live + GlideSensor dropped from the card's olpc.fth, then reboot | `hgpk_mode` reads **Mouse**; pad enumerates as a pointer; F9 walked the backlight **15→0 in 16 presses, clamped at 0, one F10 brought it back** | `reports/k17-brightness-card-2026-12-17.md` |
 | N24 `ceca82e3` (build-time) | root password + dropbear postchecks | `$5$` shadow entry crypt-matches `olpc`; S50dropbear `-R` only; check-elf + import + ssl + no-keys PASS | TASKS N24 row |
 | **N26 `edcc9629` (the candidate)** | FRESH rebuild from `ceca82e3` carrying both O14 fixes + postchecks | `VERDICT: PASS`; 0009 binding 9/9 PASS; assembled-image olpc.fth: **0 of 2** cmdline lines carry hgpk_mode; check-elf / import / ssl / chat-stack / no-keys green | TASKS N26 row; smarty log `build-logs/n26-v02chat-2026-12-17.log` |
-| **`edcc9629`** | O16 write + O14 re-run | **pending the owner's re-run** | O16 / O14 rows |
+| **N31 `199f048b` (the candidate)** | FRESH two-kernel build + postchecks; VM proof of both kernels from the shipped bytes (QEMU) | `n31 exit 0`; all N26 probes re-PASS; slots distinct and correct; **VM (6.18)**: `uname -r` = `6.18.68-olpcmodern`, first-boot tidy preserves bzalt = k73d61, corrupt-then-tidy restores it, guard spares first-class boots and still tries a non-first-class one, `use 73d61`/`use 618` flip with sha verification; **VM (7.3.9)**: `uname -r` = `7.3.9-olpcmodern-k73d61`, `olpc_dcon` loads from the injected tree, guard silent on the O-key-equivalent boot (trial not armed) | `reports/n31-two-kernel-image-2026-12-19.md`; smarty log `build-logs/n31-v02chat-2026-12-19.log` |
+| **`199f048b`** | O16 write + O14 re-run (+ the HANDTEST 7.x section) | **pending the owner** | O16 / O14 rows |
+| `edcc9629` | O16 write + O14 re-run | superseded for O16 by `199f048b`; stays as the fallback (A-131) | O16 / O14 rows |
 
 So: the candidate carries both O14 fixes, each proven in isolation — the keys by K17 on the live
 card (Sugar-side binding: F9/F10 move the real backlight sysfs both ways, clamped), the pad by
@@ -150,16 +182,17 @@ set under a finger are what the O14 re-run on a freshly written card decides.
    in the VM by D47): if power goes while the datastore is rebuilding its index, the next rebuild treats
    half-written records as corrupt and deletes those entries (122 of 2000 in the test). It needs an unclean
    stop during a rebuild, which on an XO follows an earlier unclean stop. Fixed in the VM (D49, D50: no loss
-   in the cut-power tests). The owner chose to ship the fix in v0.1 (2026-12-19): it lands with the N30
-   rebuild, and this doc moves to that image's sha when N30 is done.
+   in the cut-power tests). The owner chose to ship the fix in v0.1 (2026-12-19): it landed with the N30
+   rebuild and rides into this candidate — `199f048b` is built from main after the fix (A-126) landed, and
+   this doc now names that sha.
 
 ## 6. After the card is written (O16 → O14 → R1)
 
-1. The owner writes `edcc9629` (§2) — that is O16.
+1. The owner writes `199f048b` (§2) — that is O16.
 2. The owner re-runs the hand test (`docs/HANDTEST-v0.1.md`, ~15 minutes, 8 lines: Terminal,
    Key Dialog self-close + join, double resume, Read PDF, nine launch times, brightness keys +
-   slider, passive mode). That is the O14 re-run; results go to the architect, who records them
-   in `reports/`.
+   slider, passive mode — plus the optional 7.x section for the second kernel). That is the O14
+   re-run; results go to the architect, who records them in `reports/`.
 3. R1 (architect) makes the release-candidate decision off the O14 re-run evidence; any
    announcement is the owner's + architect's, not this document's.
 

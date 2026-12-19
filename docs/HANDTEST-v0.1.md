@@ -17,3 +17,19 @@ Sugar's own keys: **F1** Neighborhood, **F3** Home, **F6** Frame (the Journal is
 
 Typing your Wi-Fi password into your own XO is fine: no agent sees it. Write the results in a reply or a photo
 of a paper list; the architect records them in `reports/` and the v0.1 decision (R1) uses them.
+
+## The second kernel (7.3.9) — optional lines 9–10, after line 8 passes
+
+The v0.1 card (`199f048b`) carries two first-class kernels: 6.18.68 (what lines 1–8 test) and
+7.3.9 (the O-key kernel). These two lines exercise the second one on real hardware; everything
+above stays on 6.18 — do lines 1–8 first, in a normal boot.
+
+| # | Check | Steps | PASS when |
+|---|---|---|---|
+| 9 | Boot the 7.3.9 kernel (O key) | power the XO off → hold the **O (game) key** while powering on → let it boot → log in → Terminal → `uname -r` | the system boots to Sugar; `uname -r` prints `7.3.9-olpcmodern-k73d61`; nothing reboots it out (a first-class boot is never trial-rebooted); if it does not boot, note what you saw and carry on with 6.18 — the default path is untouched |
+| 10 | Return to the default (6.18) | in that 7.3.9 session's Terminal: `xo-kernel use 618` → reboot (or power-cycle) → log in → Terminal → `uname -r` | `uname -r` prints `6.18.68-olpcmodern` again, and the whole first-boot setup / Journal state is still there |
+
+Notes: `xo-kernel status` (Terminal) shows which kernel is active vs alternate at any time. The
+7.x kernel ships with the same activity set; its extra assurance on hardware is the D62
+side-by-side + K19 benchmark, which come after this hand test. VM-side proof of both kernels
+from these exact image bytes is already recorded in `reports/n31-two-kernel-image-2026-12-19.md`.
