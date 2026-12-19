@@ -70,6 +70,10 @@ active arms no trial and never reboots the card out of it — while a non-first-
 gets the 900 s trial-reboot guard (`xo-kernel ok` cancels it). `xo-kernel status` / `list` show
 active vs alternate; `xo-kernel use 618` returns the default. Card-side proof of 7.3.9 on real
 hardware is pending (the D62 side-by-side + the HANDTEST 7.x section); today's evidence is VM.
+**The O-key hold itself is proven by O14, not by the VM** (A-132): a VM cannot hold the O key, so
+Leg B booted `bzalt.xo1` directly — the firmware path "hold O at power-on → load `bzalt.xo1`" is
+unchanged since N26 and has worked on the card before, and the owner's HANDTEST 7.x section is its
+v0.1 proof.
 
 ## 2. How to write it (raw dd is the owner's — RULES THAT BITE)
 
