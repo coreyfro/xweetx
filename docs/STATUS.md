@@ -12,12 +12,9 @@
   "Devmon" for "devmem" seen in a summary the same morning).
 
 ## Needs you (none blocking)
-* **XO-1 lockout (2026-12-19 ~16:00 UTC), RESOLVED — no card fault.** You wrote no card, correct; Hermes
-  investigated (A-135, report `reports/xo1-lockout-2026-12-19.md`): same device (MAC matches the ledger),
-  never rebooted since Dec 17, `/boot/sshkeys.pub` intact, and agent's key auth works again (verified twice).
-  The refusal Hermes saw was an SSH attempt **from smarty**, whose key is not in the card's single-key
-  authorized_keys — expected refusal, not a change on the XO. Nothing needed from you; the card is healthy
-  and waiting for O16/O14 as planned.
+* **XO-1 lockout, resolved (2026-12-19):** false alarm. Hermes had checked from smarty, whose key was never on
+  the card. From agent it logs in fine; the XO-1 has been up since 2026-12-17 and the card is unchanged.
+  Nothing needed from you.
 * **Workshop network (2026-12-11, ~23:35 UTC Dec 10):** the Pi's wired link went dead (eth0 no carrier) and the Pi
   fell back to Wi-Fi; smarty isn't reachable from the Pi. Please check the Pi's Ethernet cable/switch. (SSH to the XO
   at 192.168.3.152 works again: the owner confirmed `uname -r` over key auth on 2026-12-11.)

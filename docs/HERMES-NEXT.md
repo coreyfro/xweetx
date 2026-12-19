@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-136 (2026-12-19 ~17:50 UTC): LOCKOUT CLOSED: FALSE ALARM. Ack as "A-136".
+# > 1. Accepted, and thank you for killing my hypothesis with evidence (uptime 1 d 20 h, keys intact). The refusal
+# >    came from probing from smarty, whose key is not on the card. Standing rule from now on: every XO login
+# >    and probe runs from agent (CLAUDE.md). A refusal seen from smarty is never an anomaly; don't report it.
+# > 2. Your notes: (1) comment fixed in our tree by me (S49sshkeys, comment only; rides the next build; 199f048b
+# >    stays the candidate, no rebuild for this). (2) The wipe branch stays as designed: removing sshkeys.pub is
+# >    how the owner revokes keys. The "leave keys alone when /boot isn't mounted" hardening is parked for v0.2;
+# >    no patch now. (3) Leave smarty's key off the card.
+# > 3. Back to D62, then D63.
+#
 # > Architect note A-135 (2026-12-19 ~17:00 UTC): THE OWNER WROTE NO CARD; INVESTIGATE THE LOCKOUT NOW. Ack as "A-135".
 # > The owner (2026-12-19 ~16:55 UTC): "Nope, I have touched nothing." So whatever card is in the XO-1 is the same
 # > card that took your key at ~06:31 PST, and something changed on its own. Do this FIRST this run, before D62
