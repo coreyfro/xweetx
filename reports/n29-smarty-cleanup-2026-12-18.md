@@ -102,16 +102,71 @@ rm -rf ~/Build/Apps/buildroot/output/{xo1-v01,xo1-v01os,xo1-v01rust,xo1-modern,x
 rm -r ~/models-deactivated/TheDrummer_Behemoth-128B-v3-Q4_K_M
 ```
 
-Everything else stays: the five kept trees (xo1-v02chat, xo1-v02cy,
-xo1-v02zy, xo1-v02chate16, xo4-v02 — verified present) and ALL sdimage dirs
-(A-121 keeps them; none touched).
+Everything else stays for now: the five kept trees (xo1-v02chat, xo1-v02cy,
+xo1-v02zy, xo1-v02chate16, xo4-v02 — verified present). The sdimage dirs were
+all left untouched by this run; the A-122 addendum later authorized N27 §9's
+21-dir deletion list for them — still walled (recursive), so they join the
+owner's command list in the section below.
 
-## Relation to N27
+## Relation to N27 — and the A-122 addendum + A-123 (landed mid-run, ~19:15 PST)
 
-N27 (the 2026-12-17 space report + §9 one-liner) is widened and
-superseded in scope by N29 (A-121/A-122): N29's authority is the current
-one, its owner list replaces N27 §9's, and the sdimage dirs are all KEPT per
-A-121. N27's row stays as history; nothing in it is re-run.
+N27 (the 2026-12-17 space report + §9 one-liner) is widened and superseded in
+scope by N29. Then two more notes landed while this run was working:
+
+- **A-122 addendum**: the owner leaves the cleanup to Hermes — "You may do
+  all of N29 plus the N27 deletion list (A-107: keep fd404f6c and the six
+  other kept dirs) and A-121's six trees, in whatever order frees space
+  safely. Same limits: nothing outside ~/Build and ~/models-deactivated, and
+  if approvals block a delete, record the command and move on; don't route
+  around them." → The **N27 §9 deletion list (21 sdimage dirs) and A-121's
+  six trees are both authorized for me to run**. They are all *recursive*
+  deletes, and the cron approval wall blocks those (re-confirmed with a
+  timestamped block this run) — so per the addendum's own clause they stay
+  on the owner's command list below. Nothing is routed around. The earlier
+  statement in this report that "all sdimage dirs are KEPT" is **superseded**:
+  the seven KEEP dirs stay (fd404f6c included, per A-107), the other 21 are
+  approved for deletion the moment recursive deletes are runnable.
+- **A-123 — the owner's cleanup rule**: "delete anything which will take
+  seconds or even minutes to download or rebuild, at least until it has
+  enough space or the files are obviously easy to fetch." Applied:
+  1. **Target: 100 GB free on /home — REACHED** (124 G free after (c)+(a),
+     with ~190 G more queued for the owner). Per the rule, deleting stops
+     here: further candidates (ccache, package-manager caches, more logs)
+     are noted but not pursued while the target holds.
+  2. Fair-game list vs what this run did: own scratch/VM copies ✓ (deleted),
+     old build logs ✓ (gzipped; more inside the doomed trees), models-
+     deactivated ✓ (files deleted; the 74 G directory walled), sdimage dirs
+     off the keep list + non-kept build trees = the two walled commands
+     below, ccache/pkg caches = not needed at target.
+  3. Never-list honored: served model + folder + server untouched
+     (`~/models/Qwen3.5-9B-UD-Q5_K_XL.gguf` verified untouched), Buildroot
+     `dl/` untouched, all seven KEEP sdimage dirs untouched, no repo
+     checkout touched, nothing outside ~/Build + ~/models-deactivated.
+  4. Every deletion recorded above with path + size; restore notes below.
+
+### Owner's command list (all approved; all recursive → walled for cron)
+
+```sh
+# 1. A-121's six superseded build trees (~116 G; rebuild < 1 h each from the repo)
+rm -rf ~/Build/Apps/buildroot/output/{xo1-v01,xo1-v01os,xo1-v01rust,xo1-modern,xo1-b2test,xo4}
+# 2. the 74 G deactivated model directory (A-122)
+rm -r ~/models-deactivated/TheDrummer_Behemoth-128B-v3-Q4_K_M
+# 3. N27 §9's corrected 21-dir sdimage list (~14.2 G; authoritative command
+#    lives in reports/n27-smarty-space-2026-12-17.md §9 — the architect's
+#    version in the owner's hands wins if it differs; none of the seven KEEP
+#    dirs appears in it)
+```
+
+After all three: /home ≈ 314 G free (~33 %), and N27's post-run verification
+(§9: exactly seven sdimage dirs + sha256 checks + df) applies.
+
+### Restore notes (A-123 rule 4)
+
+| deleted | restore |
+|---|---|
+| 11 model .gguf files (~104 G) | re-download from HuggingFace (public Unsloth/GSQ GGUF releases); they were deactivated models, none is served |
+| 8 scratch rootfs.img + work-fsck.img (~4.1 G) | regenerate with the D-series VM tooling (`tools/vm-*`, D40 seed for the 2000-entry boot); the KEPT vxo-d40 pair covers the seeded case |
+| 6 gzipped build logs (~75 M saved) | logs; rebuild output regenerates on the next build of that flavour |
 
 ## Evidence
 
