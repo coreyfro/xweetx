@@ -77,10 +77,10 @@ blog "measuring (load1=$L1 after $((k * 5))s settle)"
 
 $G 'echo "--- free"; free; echo "--- swaps"; cat /proc/swaps; echo "--- loadavg"; cat /proc/loadavg; echo "--- uptime"; cat /proc/uptime' > "$B/mem-system.txt" 2>&1 || true
 $G 'cat /proc/meminfo' > "$B/guest-meminfo.txt" 2>&1 || true
-# robust Σ PSS + process count (per-process loop; skips unreadable)
-$G 'tot=*** n=0; for p in /proc/[0-9]*; do s=$(awk '"'"'/^Pss:/{print $2; exit}'"'"' $p/smaps_rollup 2>/dev/null); if [ -n "$s" ]; then tot=$((tot + s)); n=$((n + 1)); fi; done; echo "$tot $n"' > "$B/pss-sum.txt" 2>&1 || true
+# robust Σ PSS + process count (per-process loop feeds an awk sum; skips unreadable)
+$G 'for p in /proc/[0-9]*; do awk '"'"'/^Pss:/{print $2; exit}'"'"' $p/smaps_rollup 2>/dev/null; done | awk '"'"'{s+=$1; n++} END{printf "%d %d\n", s+0, n+0}'"'"'' > "$B/pss-sum.txt" 2>&1 || true
 $G 'P=$(cat /tmp/d35-watch.pid 2>/dev/null); [ -n "$P" ] && awk '"'"'/^Pss:/{print $2; exit}'"'"' /proc/$P/smaps_rollup 2>/dev/null || echo NA' > "$B/pss-watch.txt" 2>&1 || true
-$G 'tot=*** for p in /proc/[0-9]*; do s=$(awk '"'"'/^VmSwap:/{print $2; exit}'"'"' $p/status 2>/dev/null); [ -n "$s" ] && tot=$((tot + s)); done; echo $tot' > "$B/vmswap-sum.txt" 2>&1 || true
+$G 'for p in /proc/[0-9]*; do awk '"'"'/^VmSwap:/{print $2; exit}'"'"' $p/status 2>/dev/null; done | awk '"'"'{s+=$1} END{printf "%d\n", s+0}'"'"'' > "$B/vmswap-sum.txt" 2>&1 || true
 $G 'cat /sys/block/zram0/mm_stat 2>/dev/null || echo no-zram' > "$B/zram-mm-stat.txt" 2>&1 || true
 $G 'for p in /proc/[0-9]*; do c=$(cat $p/comm 2>/dev/null); s=$(awk '"'"'/^Pss:/{print $2; exit}'"'"' $p/smaps_rollup 2>/dev/null); [ -n "$s" ] && echo "$s $c ${p#/proc/}"; done 2>/dev/null | sort -rn | head -12' > "$B/pss-top12.txt" 2>&1 || true
 $G 'dmesg' > "$B/guest-dmesg.txt" 2>&1 || true
