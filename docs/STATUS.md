@@ -12,6 +12,9 @@
   "Devmon" for "devmem" seen in a summary the same morning).
 
 ## Needs you (none blocking)
+* **smarty lost power at 21:37 UTC (2026-12-19)** with no shutdown and no error in its logs, 7 minutes into a full
+  build; it came back about 4 minutes later and Hermes restarted the build. If you didn't power-cycle it, it's worth
+  a look (power strip, PSU). Hermes stops on a second loss rather than retrying.
 * **When you're back (2026-12-19, owner out):** (1) write `sdimage-v02chat-199f048b` into the .152 XO-1 with
   agent's key in `sshkeys.pub`; K19 starts as soon as it's in. (2) Optional, more XO-1s: `sdimage-v02cy-fd404f6c`
   into a second one (K12); the zygote (N28) and K18 (N32) cards follow when Hermes has built them. (3) On agent:

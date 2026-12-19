@@ -61,8 +61,8 @@ unsuffixed one" (§1) -->
   and tidy all behave; idle memory and boot timing are equal between the two kernels (D62).
   <!-- reports/d62-kernel-comparison-2026-12-19.md §3/§7; RELEASE-v0.1.md §1a ("VM results, never card") -->
 - **Pending your hand test (O14):** the whole feature set under a finger on a freshly written card
-  — `docs/HANDTEST-v0.1.md`, ~15 minutes, 8 lines (plus the optional 7.x section for the second
-  kernel). The physical EC→X key delivery is decided there, not in any VM.
+  — `docs/HANDTEST-v0.1.md`, ~15 minutes, 10 lines (lines 9–10 boot the second
+  kernel; required, A-127). The physical EC→X key delivery is decided there, not in any VM.
   <!-- RELEASE-v0.1.md §6 + §4 closing paragraph; HANDTEST-v0.1.md -->
 
 **The 8 hand-test lines, each marked** (all **awaiting O14** on a freshly written `199f048b` card —
@@ -80,7 +80,7 @@ that re-run is what decides them; component-level evidence noted):
    import costs measured in D1; the performance pass is after v0.1 by your order).
 7. Brightness keys + slider — awaiting O14 as a line (component: F9/F10 card-proven in K17).
 8. Passive mode at zero — awaiting O14 (component: the clamp is card-proven in K17).
-+ optional 7.x section: boot the second kernel by holding O — awaiting O14 + K19 (VM-proven from
+9–10. The second kernel: boot 7.3.9 by holding O, then return to 6.18 — awaiting O14 + K19 (VM-proven from
   the shipped bytes; the physical O-key hold can only be proven on the card, A-132).
 
 <!-- HANDTEST-v0.1.md lines 1-8; RELEASE-v0.1.md §4 rows (K10/K11/K15/K16/K17) + §1a (A-132) -->
@@ -122,6 +122,6 @@ that re-run is what decides them; component-level evidence noted):
 **After it's written.** You write the card (that's O16) → the card test lane runs on whatever XO
 it goes into: K19 (the kernel arbiter, ends with a verified `xo-kernel use 618`) can run as soon
 as the card is in an XO — check you're not at that XO first → your O14 hand test → the architect
-makes the release call (R1) off your hand-test evidence. Per today's ruling (A-138), the other
+makes the release call (R1) off your hand test, K19 and D62. Per today's ruling (A-138), the other
 card tests (K8/K18) proceed on their own XOs and are off the release gate; O16/O14 stay the gate.
 <!-- A-138 items 1-2; RELEASE-v0.1.md §6 -->
