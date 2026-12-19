@@ -13,7 +13,7 @@
 #                   (sdimage-v02chat-199f048b/input/boot/{bzimage,bzalt}.xo1).
 #   * rootfs:       a sparse copy of the image's input/xo1-rootfs.ext4 under
 #                   ~/d62/b, made and kept by tools/vxo.sh (VXO_SRC provenance).
-#   * NO injection: VXO_NOINJECT=*** — no sshkeys, no display shim, no
+#   * NO injection: VXO_NOINJECT=1 — no sshkeys, no display shim, no
 #                   vxo-session; the image's own boot chain runs as shipped.
 #   * ONE addition: a serial getty line appended to the COPY's /etc/inittab
 #                   (ttyS0, idempotent, host-side). The image puts its gettys on
@@ -95,7 +95,7 @@ for K in k618 k73d61; do
            VXO_KERNEL="$D62/kernels/$K.xo1" \
            VXO_IF=usb \
            VXO_ROOT=/dev/sda \
-           VXO_NOINJECT=*** \
+           VXO_NOINJECT=1 \
            VXO_LOGLEVEL=6 \
            VXO_DISPLAY=17 \
            VXO_SSH_PORT=2222 \
