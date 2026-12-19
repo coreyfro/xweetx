@@ -75,6 +75,9 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-abacus/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-pippy/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-chart/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-clock/Config.in"
+# D37 (v0.3 Tier-2 wave): Labyrinth -- the one Tier-2 candidate the audit
+# packaged (Distance/TamTam flagged: reports/d37-v03b-tier2-recipes-2026-12-18.md).
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-labyrinth/Config.in"
 endmenu
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libwnck3/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/metacity-gtk3/Config.in"

@@ -1,0 +1,343 @@
+# sugar-v03b.fragment -- the v0.3 Tier-2 activity wave (TASKS row D37;
+# D11 report §4 Tier 2; architect A-109, order reaffirmed A-116: D47→D48→D37;
+# Hermes, 2026-12-18). LINEAGE: board/common/sugar-v03a.fragment VERBATIM
+# (below, unchanged), plus the D37 delta. The D37 audit (reports/
+# d37-v03b-tier2-recipes-2026-12-18.md) packaged ONE of the three Tier-2
+# candidates:
+#
+#   Labyrinth (sugar-activity-labyrinth): pinned to master d8ce4dd -- the
+#   repo has ZERO upstream tags, so the tag-pin convention of the other
+#   activity recipes cannot apply (deviation documented in the recipe).
+#   Full SHA verified with git rev-parse: d8ce4dd4b2b1c57c14cff8583bcd6dc6d58d8133.
+#   Already on the sugar3 + GI3 API; its py2 core rides the recipe's port
+#   patch 0001 (mechanical: print statements, except-comma, has_key,
+#   basestring, the never-imported string.join, sha -> hashlib.sha1,
+#   reduce import, file() -> open(), cStringIO -> io.BytesIO in the
+#   tarball layer, dead GConf imports removed -- the name is unused and
+#   the image ships no GConf-2.0.typelib -- and exec -> sugar-activity3,
+#   the py2 launcher being dead on this image line, D11 F4). Verified:
+#   fresh clone + patch applies (git am and patch -p1), python3
+#   -m compileall clean, D6 conformance PASS (patched tree: 1 bundle,
+#   0 warnings; the archive itself passes with the two C11 warnings the
+#   patch fixes), git4 archive hash-checked on smarty (see the recipe's
+#   .hash). Not runtime-verified yet: card lane frozen (A-96) and the
+#   v03b build gated on the N27 space recovery.
+#
+# FLAGGED, NOT PACKAGED (architect decisions -- report §4-§5):
+#
+#   Distance -- hard top-level "import numpy" on the launch path
+#   (arange.py:17, imported by activity.py:50) plus the py2-only "thread"
+#   module (activity.py:44, 5 call sites). numpy is not in the image and
+#   is the heavy-dep class A-109 flagged for Physics (Q-D23-1); D11's M
+#   rating missed both (its analyzer never scanned pure-Python/C-module
+#   imports). Q-D37-1.
+#
+#   TamTam -- four-component suite (Jam/Mini/Edit/SynthLab with a
+#   templated activity.info), gtk2/pygtk imports across 10+ files on a
+#   GTK3-only image (LIBGTK2 is off in the modern stack), ~25 py2-marker
+#   files, 20 MB tree. A faithful port is a design decision (Rule 12).
+#   Q-D37-2.
+#
+# Runtime deps of the packaged activity are all already in the inherited
+# base: the Gtk/Gdk/Pango/GObject/GdkPixbuf/PangoCairo/Gio typelibs are
+# verified present in the v02chat target tree, cairo <- pycairo (enabled
+# twice in the inherited body), and the tree calls no external binaries
+# (the D11 "convert optional" note does not reproduce on this commit).
+# SCRATCH FLAVOUR, like v03a/v02chate16: no SD image is cut from it until
+# the architect folds the wave back; the milestone is check-elf PASS +
+# Labyrinth.activity under target/usr/share/sugar/activities with the
+# patched exec line. The v0.1 fragments are untouched and no shipped
+# flavour changes.
+# NB: no prose line here may START with "# BR2_" -- build.sh's survival
+# check requires every ^(BR2_|# BR2_) line to exist verbatim in .config.
+#
+# D37 delta (the one new symbol this wave adds):
+BR2_PACKAGE_SUGAR_ACTIVITY_LABYRINTH=y
+#
+#
+# The v03a fragment follows unchanged below.
+#
+#
+# sugar-v03a.fragment -- the v0.3 Tier-1 activity wave (TASKS row D23;
+# D11 report §4 Tier 1; architect A-85 Q1/Q2 + A-87, 2026-12-16/17).
+# LINEAGE: board/common/sugar-v02chat.fragment VERBATIM (below, unchanged),
+# plus the D23 delta: the ten Tier-1 activities D11 rated S (recipe-only,
+# zero new heavy deps -- every typelib/binary they import is already in the
+# v02chat image; the per-recipe audit is in reports/
+# d23-v03a-tier1-recipes-2026-12-17.md §3): Speak (CORE-ONLY per A-85 Q2 --
+# the 17 MB AIML bot brains are not shipped), Record, Log, Measure,
+# ImageViewer, Portfolio, Abacus, Pippy, Chart, Clock.
+# Physics is NOT in this delta: D11 rated it S, but the tree hard-imports
+# pygame and Box2D (pybox2d) at the top level, and neither is in the image
+# or in buildroot -- Q-D23-1 to the architect (report §5). Jukebox (Tier 1b)
+# waits on the one-boot card verification D11 gated it on (card lane frozen
+# per A-96). The v0.1 fragments are untouched and no shipped flavour changes.
+# SCRATCH FLAVOUR, like v02chate16 (N23): no SD image is cut from it until
+# the architect folds the wave back; N22 builds it, and the milestone is
+# check-elf PASS + the ten bundles under target/usr/share/sugar/activities.
+# NB: no prose line here may START with "# BR2_" -- build.sh's survival
+# check requires every ^(BR2_|# BR2_) line to exist verbatim in .config.
+#
+# D23 delta (A-87, 2026-12-16; D11 Tier 1; A-85 Q1/Q2):
+BR2_PACKAGE_SUGAR_ACTIVITY_SPEAK=y
+BR2_PACKAGE_SUGAR_ACTIVITY_RECORD=y
+BR2_PACKAGE_SUGAR_ACTIVITY_LOG=y
+BR2_PACKAGE_SUGAR_ACTIVITY_MEASURE=y
+BR2_PACKAGE_SUGAR_ACTIVITY_IMAGEVIEWER=y
+BR2_PACKAGE_SUGAR_ACTIVITY_PORTFOLIO=y
+BR2_PACKAGE_SUGAR_ACTIVITY_ABACUS=y
+BR2_PACKAGE_SUGAR_ACTIVITY_PIPPY=y
+BR2_PACKAGE_SUGAR_ACTIVITY_CHART=y
+BR2_PACKAGE_SUGAR_ACTIVITY_CLOCK=y
+#
+#
+# The v02chat fragment follows unchanged below.
+#
+#
+# Sugar v02-chat flavour: Instruction 43 B6 (approved by Corey, Instruction 44 item 4,
+# 2026-12-13) = the v02 fragment below, verbatim, plus BR2_PACKAGE_TELEPATHY_GABBLE=y
+# (next to the other telepathy packages): the Chat collaboration stack -- gabble 0.16.7
+# with its bundled Wocky submodule, the XMPP connection manager Chat talks through;
+# salut (link-local) + MC 5 + AccountManager are already in the v02 base.
+# B6b (A-41, 2026-12-14): this flavour is the next card candidate -- v02 + Chat +
+# audio. It carries A-39's gst1-plugins-good block (bottom of this file, verbatim
+# from 0d07990; this fragment predates it) and scripts/mk-v02-sdimage.sh v02chat
+# writes its card image to output/sdimage-v02chat/beetx-v02chat-xo1.img with its
+# own SHA256SUMS. output/sdimage-v02/ stays the owner's write source until an
+# image carries this and passes C7 on a card (A-33 pattern). The v02 header
+# follows unchanged.
+#
+# sugar-v02.fragment -- the v0.2-pre SD card image flavour (A-29 / Instruction 43 B1, 2026-12-13).
+# LINEAGE: a copy of board/common/sugar-v01.fragment (v0.1, frozen) plus the
+# architect-approved v0.2-pre deltas, each in its own commit: (1) sugar3 0004
+# res_init patch (patches/global/sugar3/), (2) busybox syslogd+klogd started at
+# boot (post-build.sh v02 branch), (3) python ssl + ca-certificates, (4) libXtst
+# pinned. Instruction 43 B2 (A-30) folds into the same rebuild: espeak-ng +
+# gst-plugins-espeak below, plus A-30's Q2 (crond not started) and Q4
+# (S36gconf-schemas dropped) as post-build.sh v02 lines. Built with
+# tools/build.sh v02 -> output/xo1-v02 plus the SD image via
+# scripts/mk-v02-sdimage.sh -> output/sdimage-v02/beetx-v02pre-xo1.img. The v0.1
+# image and its SHA256SUMS stay untouched. Everything below the header is the v01
+# fragment verbatim except the post-build argument line.
+# A-33 (2026-12-13): B3 and B4 fold into THIS fragment -- the Terminal stack (VTE + the terminal
+# activity, from sugar-v02term.fragment) and the Read stack (evince + libhandy + poppler + the
+# read activity + pycairo, from sugar-v02read.fragment), each block at the bottom citing its
+# origin. Rebuilt FRESH (one build); the v0.2-pre SD image this flavour produces supersedes the
+# old one ("for the owner" points at the new image; the old one is superseded, never on a card).
+# The v02term/v02read flavours stay until v02 passes C7 on a card; B5 (Write) waits behind this
+# rebuild and ships as its own flavour (sugar-v02write.fragment) until told to fold too.
+# Python 3 and GObject introspection (PyGObject selects it)
+BR2_PACKAGE_PYTHON3=y
+# zlib: zipfile/gzip/tarfile compression. Memorize reads its zipped card sets (model.py:178) and the shell installs .xo
+# bundles with zipfile; without it, "Compression requires the (missing) zlib module" (.152, attempt 22).
+BR2_PACKAGE_PYTHON3_ZLIB=y
+# decimal in C (mpdecimal): Calculate does its arithmetic in Decimal; without _decimal Python falls back to the
+# pure-Python _pydecimal, far slower on the Geode.
+BR2_PACKAGE_PYTHON3_DECIMAL=y
+BR2_PACKAGE_PYTHON_GOBJECT=y
+# cairo drawing from Python (Sugar draws everywhere; needs patches/buildroot/0002)
+BR2_PACKAGE_PYTHON_PYCAIRO=y
+# GTK 3.24, X11 only, without OpenGL (gl-none stands in; run with GDK_GL=disable)
+BR2_PACKAGE_GL_NONE=y
+BR2_PACKAGE_LIBGTK3=y
+BR2_PACKAGE_LIBGTK3_X11=y
+# BR2_PACKAGE_LIBGTK3_BROADWAY is not set
+BR2_TARGET_ROOTFS_TAR=y
+# Fonts: GTK 3 needs at least one outline font, or label sizes degenerate and the window never maps (M1).
+# DejaVu, as on the stock OS (its five faces default on).
+BR2_PACKAGE_DEJAVU=y
+# --- WP-18 step 2 (Instruction 9): Sugar 0.122 modern track ---
+# The four core packages (decision (b)): parallel to the classic recipes,
+# each depends on its classic counterpart being off; the classic side stays
+# untouched.
+BR2_PACKAGE_SUGAR3=y
+BR2_PACKAGE_SUGAR_TOOLKIT_GTK3=y
+BR2_PACKAGE_SUGAR3_DATASTORE=y
+BR2_PACKAGE_SUGAR3_ARTWORK=y
+# Window manager and tasklist library (decision (d)). metacity is named
+# metacity-gtk3: buildroot keeps BR2_PACKAGE_METACITY only as a legacy shim.
+BR2_PACKAGE_LIBWNCK3=y
+BR2_PACKAGE_METACITY_GTK3=y
+# Telepathy stack for jarabe (decision (c)): tp-glib switches to 0.24.2
+# when BR2_PACKAGE_SUGAR3 is on; MC/Salut must still build against it.
+BR2_PACKAGE_TELEPATHY_MISSION_CONTROL=y
+BR2_PACKAGE_TELEPATHY_SALUT=y
+BR2_PACKAGE_TELEPATHY_GABBLE=y
+# jarabe's 0.122 imports (checked): dbus (python3-dbus, recipe added --
+# buildroot no longer ships python-dbus), xapian (via sugar3-datastore),
+# cairo and gi (above). gwebsockets is not in buildroot -- flagged for the
+# QEMU step only if `import jarabe` needs it. libnm (NetworkManager gi
+# typelib) is also not in buildroot; noted for the architect.
+BR2_PACKAGE_PYTHON3_DBUS=y
+# sqlite3 -- found by the v0.1 smoke sweep on the v02chat card (2026-12-14): Read dies at
+# readactivity.py:69 -> readdb.py:22 "import sqlite3" (ModuleNotFoundError; the A-37 network.py
+# fix had cleared the earlier import wall). The import probe never caught it (sqlite3 was not on
+# its list -- added there too, tools/build.sh). Same line goes in sugar-v02.fragment for the fold.
+BR2_PACKAGE_PYTHON3_SQLITE=y
+# dateutil -- second missing runtime dep, found by a module-level .pyc import
+# probe on the card (384 pyc scanned, 0 bad, 2026-12-09): sugar3's
+# activity/i18n.py:23 hard-imports dateutil and the classic tree's
+# python2-dateutil has no python3 counterpart enabled here. python-dateutil
+# selects python-six. Rule 7 (missing runtime dependency). NOTE: the same probe
+# found gwebsockets (jarabe/apisocket.py:25, unguarded; main.py imports
+# apisocket) also missing -- NOT in buildroot and not a standard package; that
+# one is a sourcing decision, reported to the architect (HERMES-STATUS.md).
+BR2_PACKAGE_PYTHON_DATEUTIL=y
+# --- First real-hardware boot (2026-12-08, Instruction 17 item 3b). The QEMU-era
+# `import jarabe` probe never ran the full jarabe.main startup chain; three
+# unguarded gi.require_version calls in it were missing from the tree:
+#   Soup 3.0  jarabe/util/downloader.py <- model/update/updater.py <- main.py:66
+#   Rsvg 2.0  sugar3/graphics/icon.py <- the frame/toolbar chain (palettes.py:32)
+#   GtkSource 3.0  jarabe/view/viewsource.py <- view/palettes.py:38 (NO FIX YET:
+#              buildroot ships gtksourceview 5.18 = GtkSource-5.0 only, and GI
+#              demands the exact version -- tested on the card: Soup-2.4 typelib
+#              answers require_version 2.4 but not 2.5 or 3.0. Reported.)
+# libsoup3 (buildroot 3.6.6) carries the Soup-3.0 typelib because
+# GOBJECT_INTROSPECTION is enabled in the config. The Rsvg typelib comes from our
+# librsvg-legacy recipe (introspection enabled for SUGAR3 builds); gtksourceview
+# and Xkl 1.0 (jarabe/model/keyboard.py, main.py:75, no buildroot package at
+# all) await the architect. (WebKit2 4.1: see the architect's note below; buildroot's
+# webkitgtk 2.52 is the 6.0 API anyway.)
+BR2_PACKAGE_LIBSOUP3=y
+# Architect, 2026-12-08: GtkSource and Xkl, as our own recipes (Buildroot has neither). GtkSource 3.0 is
+# View Source and activities such as Pippy; Xkl 1.0 applies the keyboard layouts at shell start.
+# WebKit2 4.1 is NOT lazy: viewhelp.py imports viewhelp_webkit2 at module level, via palettes.py:39.
+# WebKitGTK needs SSE2 (never on the XO-1), so patches/global/sugar3/0001 loads View Help, View Source
+# and the keyboard module only when used and hides View Help when WebKit2 4.1 is absent.
+BR2_PACKAGE_GTKSOURCEVIEW3=y
+BR2_PACKAGE_LIBXKLAVIER=y
+# GStreamer base only, for the QEMU `import Gst` check (decision (d)).
+BR2_PACKAGE_GSTREAMER1=y
+BR2_PACKAGE_GST1_PLUGINS_BASE=y
+BR2_PACKAGE_GST1_PLUGINS_BASE_PLUGIN_ALSA=y
+BR2_PACKAGE_GST1_PLUGINS_BASE_PLUGIN_OGG=y
+BR2_PACKAGE_GST1_PLUGINS_BASE_PLUGIN_VORBIS=y
+# --- (e) trims: classic-only packages. Each is "not set" unless something
+# still selects it; if one survives olddefconfig, report what selects it. ---
+# BR2_PACKAGE_PYTHON2 is not set
+# BR2_PACKAGE_LIBGTK2 is not set
+# BR2_PACKAGE_GCONF_LEGACY is not set
+# gwebsockets (architect, 2026-12-09). It IS a startup blocker: jarabe/main.py:83 imports jarabe.apisocket at the top
+# level, apisocket.py:25 imports gwebsockets.server, and main.py:158 starts the socket. Recipe:
+# package/python3-gwebsockets (PyPI sdist 0.7, identical to the sugarlabs v0.7 tag).
+BR2_PACKAGE_PYTHON3_GWEBSOCKETS=y
+# ssh-keygen only (architect, 2026-12-09): Sugar's first run makes the user's identity key with ssh-keygen (jarabe
+# intro/window.py), and the card has dropbear, not OpenSSH. Key utilities only: no ssh client, no sshd (dropbear
+# stays the server). Sugar patch 0003 asks for ed25519, since OpenSSH 10 has no DSA.
+BR2_PACKAGE_OPENSSH=y
+# BR2_PACKAGE_OPENSSH_CLIENT is not set
+# BR2_PACKAGE_OPENSSH_SERVER is not set
+BR2_PACKAGE_OPENSSH_KEY_UTILS=y
+# v0.1: the reference activities, wave 1 (Instruction 31)
+BR2_PACKAGE_SUGAR_ACTIVITY_CALCULATE=y
+BR2_PACKAGE_SUGAR_ACTIVITY_CHAT=y
+BR2_PACKAGE_SUGAR_ACTIVITY_MAZE=y
+BR2_PACKAGE_SUGAR_ACTIVITY_MEMORIZE=y
+BR2_PACKAGE_SUGAR_ACTIVITY_PAINT=y
+BR2_PACKAGE_SUGAR_ACTIVITY_TURTLEART=y
+# --- v0.1 SD image specifics (Instruction 41) ---------------------------------------
+# genimage: already enabled by the base (configs/xo1_defconfig + packages.fragment carry
+# HOST_GENIMAGE=y); re-affirmed here so the SD-image step in build.sh can rely on
+# output/xo1-v01/host/bin/genimage even if the base selection ever changes.
+BR2_PACKAGE_HOST_GENIMAGE=y
+# Tell post-build.sh the flavour. "v01" keeps the v0.1 behaviour (fbdev X config shipped as an
+# INACTIVE documented fallback -- geode is the default); "v02" additionally installs
+# /etc/init.d/S11syslog (busybox syslogd+klogd at boot -- A-29 delta 2). Space-separated:
+# Buildroot passes each word as one argument to the post-build scripts.
+BR2_ROOTFS_POST_BUILD_SCRIPT_ARGS="v01 v02"
+# Depth policy (architect, Instruction 41): no DefaultDepth pin ships -- the geode driver's own
+# default came up on RB2/RB3 (depth 24, the counted config). "Try 16 on first boot" is a card-lane
+# experiment: a temporary xorg conf on the written card, one boot; if geode doesn't come up at 16,
+# the card returns to the shipped state (geode auto/24) and the report says why. One boot each.
+
+# --- v0.2-pre deltas (A-29 / Instruction 43 B1, 2026-12-13) ---
+# Delta 3: a real TLS client. A-28's card check found none in v0.1 (python has no _ssl, no
+# curl/openssl; busybox wget is http/ftp-only). python's ssl module + the CA store; openssl
+# comes in as the dependency. build.sh's v02 probe imports ssl under pentium2 before hardware.
+BR2_PACKAGE_PYTHON3_SSL=y
+BR2_PACKAGE_CA_CERTIFICATES=y
+# Delta 4: libXtst, pinned explicitly. It already rides in via the v01 dependency graph
+# (v01's .config.built has BR2_PACKAGE_XLIB_LIBXTST=y; the card has /usr/lib/libXtst.so.6),
+# so this is a pin, not an addition -- it keeps the bench tooling's XTEST clicks working
+# without the /tmp+LD_LIBRARY_PATH trick if a dependency ever drops it.
+BR2_PACKAGE_XLIB_LIBXTST=y
+
+# --- B2 (Instruction 43, A-30 "approved as (A), with a check first") ---
+# A voice for Memorize and Speak. The check (sugar-toolkit-gtk3 0.122
+# src/sugar3/speech.py:34-37): SpeechManager runs Gst.parse_launch('espeak')
+# -- the 'espeak' element from gst-plugins-espeak, which links libespeak-ng
+# directly (legacy espeak 1.48 cannot serve it). The two ship together; the
+# ALSA sink the pipeline ends in is already above
+# (GST1_PLUGINS_BASE_PLUGIN_ALSA). Size delta vs the B1 v0.2-pre image is
+# recorded in reports/ (B2 report).
+BR2_PACKAGE_ESPEAK_NG=y
+BR2_PACKAGE_GST_PLUGINS_ESPEAK=y
+
+# --- A-33 fold of B3 (2026-12-12): the Terminal stack, now part of v02 ---
+# Was sugar-v02term.fragment's delta, verbatim. VTE 0.66.2 (buildroot's own package, meson,
+# C++20): the terminal library the Terminal activity drives through its Vte-2.91 typelib --
+# GOBJECT_INTROSPECTION=y in the base config turns -Dgir=true on in vte.mk, so the typelib ships.
+# B3's question (does VTE build on musl/i586 at all) was answered GREEN on 2026-12-12.
+BR2_PACKAGE_VTE=y
+# The Terminal activity itself (sugarlabs/terminal-activity tag v47; recipe
+# package/sugar-activity-terminal/, same shape as the wave-1 activities).
+BR2_PACKAGE_SUGAR_ACTIVITY_TERMINAL=y
+
+# --- A-33 fold of B4 (2026-12-13): the Read stack, now part of v02 ---
+# Was sugar-v02read.fragment's delta, verbatim. Evince 48.5 (GNOME stable; 49 is alpha-only):
+# libevince + the EvinceDocument-3.0 / EvinceView-3.0 typelibs the Read activity's evinceadapter
+# requires (meson nsversion='3.0'; PDF backend only, viewer/previewer/thumbnailer off -- every
+# option choice is documented in package/evince/evince.mk). B4's question (does the stack build
+# on musl/i586 at all) was answered GREEN on 2026-12-13 (attempt 2; the libhandy staging fix and
+# the A-32 gate are in reports/v02read-b4-green-2026-12-13.md).
+BR2_PACKAGE_EVINCE=y
+# libhandy: Evince's unconditional configure dep (used only by the shell/previewer we disable;
+# packaged because meson requires it at configure time -- see package/libhandy/). Staging-enabled
+# (ee05194) so evince's meson finds libhandy-1.
+BR2_PACKAGE_LIBHANDY=y
+# poppler 25.10 (buildroot's own package): the PDF backend's poppler-glib (ENABLE_GLIB=ON by
+# default; >= 22.05 as evince requires). No Poppler-Qt, per the item ("no Poppler-Qt").
+BR2_PACKAGE_POPPLER=y
+# shared-mime-info (A-82, 2026-12-16): the freedesktop MIME database (/usr/share/mime/magic +
+# mime.cache, built at install time by update-mime-database). Without it GIO sniffs every file as
+# text/plain, so Evince refused a real PDF and Read failed to start (K15,
+# reports/k15-read-pdf-validation-2026-12-16.md). Anything that asks GIO for a content type needs it.
+BR2_PACKAGE_SHARED_MIME_INFO=y
+# The Read activity itself (sugarlabs/read-activity tag v124; recipe package/sugar-activity-read/,
+# same shape as the wave-1 activities).
+BR2_PACKAGE_SUGAR_ACTIVITY_READ=y
+# pycairo: readactivity.py imports cairo at the top level (readactivity.py:27).
+BR2_PACKAGE_PYTHON_PYCAIRO=y
+
+# --- A-37 fold of B5 (2026-12-13): the Write stack, now part of v02 ---
+# Was sugar-v02write.fragment's delta, verbatim. B5 attempt 8 went GREEN on
+# 2026-12-13 (walls 1-7 cleared; rsvg dropped -- its plugin.m4 cannot build
+# under the gtk toolkit; report below), so per A-37 the v02 rebuild carries
+# Write. A-37's three fixes ride along automatically: sugar-toolkit-gtk3 0006
+# (network.py import) and the sugar3 global 0005 (Journal title edit) are in
+# their package/global dirs, and sugar-activity-terminal 0001 (environ guard)
+# applies when the Terminal activity above builds. Spell checking is off by
+# absence (no enchant in the tree); recorded in reports/. Open cost note from
+# the B5 record, unchanged by the fold: ~90 MB of unused boost headers land in
+# target; trimming them is a post-green size pass (architect's call).
+BR2_PACKAGE_GSF=y
+BR2_PACKAGE_WV=y
+BR2_PACKAGE_ABIWORD=y
+BR2_PACKAGE_SUGAR_ACTIVITY_WRITE=y
+BR2_PACKAGE_LIBXSLT=y
+BR2_PACKAGE_JPEG=y
+BR2_PACKAGE_LIBJPEG=y
+BR2_PACKAGE_BOOST=y
+
+# --- B6b (A-41, 2026-12-14): A-39's autoaudiosink block, verbatim from 0d07990 ---
+# v02chat = v02 + Chat + audio (A-41). A-39 added these lines to sugar-v02.fragment
+# after this fragment was cut; same block, same rationale (C7(b) option A:
+# autoaudiosink for Memorize/Speak/Measure/TamTam -- sugar3 speech.py:412 hardcodes
+# it; ONLY the AUTODETECT plugin on, the three default-y siblings pinned off; deps
+# gstreamer1 + gst1-plugins-base already in the graph). Size delta recorded with
+# this build, against the B6 baseline (rootfs.tar sha256 3305a8f8...).
+BR2_PACKAGE_GST1_PLUGINS_GOOD=y
+BR2_PACKAGE_GST1_PLUGINS_GOOD_PLUGIN_AUTODETECT=y
+# BR2_PACKAGE_GST1_PLUGINS_GOOD_PLUGIN_AVI is not set
+# BR2_PACKAGE_GST1_PLUGINS_GOOD_PLUGIN_ISOMP4 is not set
+# BR2_PACKAGE_GST1_PLUGINS_GOOD_PLUGIN_WAVPARSE is not set
