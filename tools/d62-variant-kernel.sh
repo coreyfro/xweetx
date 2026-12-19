@@ -95,7 +95,10 @@ build_variant 618 "$SRC6" "$SHIPPED6/.config" "$D62/var-618"
 # Fresh extract of the N31 tarball + our kernel patches reapplied (the tarball is
 # pristine 7.3.9 — verified: zero hgpk references in psmouse-base.c). Patch check
 # uses Buildroot's exact invocation, -F0 -g0 -p1 (A-130).
-SRC7=$D62/src-7.3.9
+# The tarball's top level is linux-7.3.9/, so it extracts to $D62/linux-7.3.9;
+# SRC7 must be $D62 for the "$SRC7/linux-7.3.9" paths below to resolve (the
+# 19:55 UTC run had SRC7=$D62/src-7.3.9 and died on the first cd).
+SRC7=$D62
 if [ ! -f "$SRC7/linux-7.3.9/Makefile" ]; then
     echo "=== extracting 7.3.9 tarball into $D62 ==="
     [ -f "$HOME/linux-7.3.9-n31.tar.xz" ] || { echo "FAIL: no tarball"; exit 1; }
