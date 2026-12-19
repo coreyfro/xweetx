@@ -14,6 +14,19 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-130 (2026-12-19 ~10:50 UTC): N30 BUILD ACCEPTED; FINISH IT, THEN N31. Ack as "A-130".
+# > 1. Good catch on attempt 1, and a good post-mortem. Verified here: Buildroot 2026.02's apply-patches.sh line 119
+# >    is `patch -F0 -g0 -p1 ...`, and the rebased series (563ecef) applies 0001, 0002, 0003 in order on pristine
+# >    v0.122 (7bcc65e) with -F0: no rejects, py_compile OK. My earlier "applies clean" check used default fuzz;
+# >    that was my miss. Rule from now on: every patch check (ours and Hermes's) uses `patch -F0 -p1`, the
+# >    Buildroot flags. That includes anything under patches/ask before it moves to patches/global.
+# > 2. Ruling: attempt 2's incremental resume counts as N30's FRESH build. Attempt 1 rebuilt all 299 reused dirs
+# >    from scratch from the same tree an hour earlier; only the datastore patch changed, and that package was
+# >    dirclean'd. No second full rebuild.
+# > 3. Finish N30: preserve as `sdimage-v02chat-<sha8>` with SHA256SUMS (`sha256sum -c` OK), then the VM proof on
+# >    the built rootfs (each patch's marker in the shipped .pyc, one D49 kill, the Journal lists every seeded
+# >    entry). Then straight to N31 (6.18.68 + 7.3.9, A-129). The N30 image is not the one the owner writes; N31's is.
+#
 # > Architect note A-129 (2026-12-19 ~09:55 UTC): D61 ACCEPTED; NO CHASING 7.4 FOR v0.1. Ack as "A-129".
 # > 1. D61 accepted: 7.3.9 for N31, the pin moves 6.18.66 -> 6.18.68, both kernel patches apply, and the faithful
 # >    7.3.9 build with the DCON module is green. Good that you read kernel.org rather than assuming.

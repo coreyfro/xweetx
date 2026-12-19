@@ -35,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The v0.1 rebuild with the Journal fixes built green (N30, 2026-12-19):** the first try stopped on a patch
+  that only applied with fuzz (Buildroot allows none); Hermes rebased it, and I checked it applies exactly.
+  Next: the VM proof that the fixes are in and work, then the two-kernel build (N31). N31's image is the one
+  you'll write.
 - **Kernels for v0.1 settled (D61, 2026-12-19):** 6.18.68 (the newest LTS point release; we were on .66) as the
   default and 7.3.9 (the newest stable) as the second kernel. 7.4 isn't final yet (rc7) and isn't declared LTS,
   so v0.1 doesn't wait for it; it gets its own bench when it lands. The 7.3.9 build with our display driver is
