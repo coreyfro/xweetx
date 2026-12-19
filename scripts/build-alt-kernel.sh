@@ -97,6 +97,10 @@ K M="$D" modules
 K M="$D" INSTALL_MOD_PATH="$S" INSTALL_MOD_STRIP=1 DEPMOD="$DEPMOD" modules_install
 rm -f "$S/lib/modules/$REL/build" "$S/lib/modules/$REL/source"   # links into the build host
 echo "$TAG" > "$S/lib/modules/$REL/.xo-tag"
+# N31: normalise the shipped module tree -- modules_install/depmod inherit the builder's umask
+# (the D61 tarball's .ko files came out 0664); a shipped image wants 0644 files / 0755 dirs.
+find "$S/lib/modules/$REL" -type d -exec chmod 755 {} +
+find "$S/lib/modules/$REL" -type f -exec chmod 644 {} +
 
 T=$W/kernel-$BOARD-$TAG.tar
 tar -C "$S" --owner=0 --group=0 -cf "$T" boot lib

@@ -67,6 +67,31 @@ XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_
 sleep 3
 check "guard spares a confirmed trial" '[ ! -e "$R/rebooted" ]'
 
+# A-127/N31: FIRST_CLASS -- the v0.1 image ships two tested kernels (6.18 + the 7.x stable).
+# Outside a trial the alternate slot holds the one that is NOT active (the O-key rescue reaches
+# it whichever kernel is active), and the guard never mistakes a first-class boot for a trial.
+mkdir -p "$T/etc"; printf 'FIRST_CLASS="618 73"\nTRIAL_TIMEOUT=2\n' > "$T/etc/xo-kernel-fc.conf"
+sed "s|/etc/xo-kernel.conf|$T/etc/xo-kernel-fc.conf|g" "$X" > "$T/xo-kernel-fc"
+D=$T/i586; F=$T/flag-i586; R=$T/run-i586
+RTFC=618
+fcrun() { XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R \
+            XO_KERNEL_TEST_DIAG=$T/diag-fc.log XO_KERNEL_TEST_REBOOT="touch $R/rebooted-fc" \
+            XO_KERNEL_TEST_RUNNING_TAG=$RTFC $SH "$T/xo-kernel-fc" "$@" 2>&1; }
+echo "== first-class (A-127)"
+check "fc tidy: alt restored to the other first-class (73)" \
+      'cp "$D/k618.xo1" "$D/bzalt.xo1" && fcrun tidy | grep -q restored && cmp -s "$D/bzalt.xo1" "$D/k73.xo1"'
+check "fc tidy: idempotent once correct" '[ -z "$(fcrun tidy)" ]'
+check "fc use 73 flips the O-key target to 618 (rescue path)" \
+      'fcrun use 73 >/dev/null && cp "$D/k73.xo1" "$D/bzalt.xo1" && fcrun tidy | grep -q restored && cmp -s "$D/bzalt.xo1" "$D/k618.xo1" && fcrun use 618 >/dev/null'
+RTFC=73
+check "fc guard: O-key boot of first-class 73 is spared" '[ -z "$(fcrun guard)" ]'
+RTFC=74
+check "fc guard: a non-first-class trial still arms" 'fcrun guard | grep -q "trial boot of k74"; touch "$R/xo-trial-ok"'
+RTFC=618
+check "fc untry restores the other first-class (73), not the release" \
+      'fcrun try 74 >/dev/null && fcrun untry >/dev/null && [ "$(cat "$F")" = N ] && cmp -s "$D/bzalt.xo1" "$D/k73.xo1"'
+rm -f "$R/xo-trial-ok" "$R/rebooted-fc"
+
 # a kernel without /dev/port: flag reads as "not armed", nothing is created, try refuses
 D=$T/i586; NP=$T/no-such-port
 check "no /dev/port: status works, nothing created" 'XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_PORT=$NP XO_KERNEL_TEST_RUNNING_TAG=618 $SH "$X" status 2>&1 | grep -q "not armed" && [ ! -e "$NP" ]'

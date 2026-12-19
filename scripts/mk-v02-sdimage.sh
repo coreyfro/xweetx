@@ -40,11 +40,74 @@ X=$O/images
 [ -f "$X/rootfs.ext4" ] || { echo "no $X/rootfs.ext4: the rootfs did not build" >&2; exit 1; }
 W=$BR/output/sdimage-$FL; rm -rf "$W"; mkdir -p "$W/input/boot" "$W/root/home" "$W/tmp"
 # The xo-kernel tooling (kept in v0.1) expects the release kernel three times: active,
-# alternate slot, and the k618 tag. v0.1 has ONE kernel (the devmem-capable 6.18 build),
-# so all three copies are the same file. There is no trial kernel in v0.1.
+# alternate slot, and the k618 tag. Below those three copies (the 6.18 LTS build), v02chat
+# -- the v0.1 candidate -- adds the 7.x stable kernel as a second first-class citizen (N31,
+# A-127/A-128/A-129); every other flavour stays one-kernel.
 for f in bzimage.xo1 bzalt.xo1 k618.xo1; do cp "$X/bzImage" "$W/input/boot/$f"; done
 cp "$EXT/boot/olpc.fth" "$W/input/boot/olpc.fth"
 cp "$X/rootfs.ext4" "$W/input/xo1-rootfs.ext4"
+# N31 (A-127, 2026-12-19): the v0.1 image is TWO-kernel. The release kernel (6.18 LTS,
+# $X/bzImage) stays active/default; the current 7.x stable arrives as scripts/build-alt-kernel.sh's
+# tarball and ships twice: as its tagged copy (for `xo-kernel use`/`try`) AND the alternate slot,
+# so holding the O game key at power-on boots 7.x while 6.18 is active. Its module tree is injected
+# into the rootfs copy below (debugfs writes -- no mount, no sudo) so the 7.x kernel finds its
+# modules at boot. ALT_KERNEL_TAR overrides the tarball location; the checksum is verified first.
+AKT=${ALT_KERNEL_TAR:-$BR/output/alt-kernels/kernel-xo1-73d61.tar}
+if [ "$FL" = v02chat ]; then
+  [ -f "$AKT" ] || { echo "mk-v02-sdimage: no alt-kernel tarball $AKT" >&2
+                     echo "  (N31: build it with scripts/build-alt-kernel.sh xo1 <7.x-src> 73d61 <BUILDROOT_DIR>)" >&2; exit 1; }
+  [ -f "$AKT.sha256" ] || { echo "mk-v02-sdimage: missing $AKT.sha256" >&2; exit 1; }
+  ( cd "$(dirname "$AKT")" && sha256sum -c "$(basename "$AKT").sha256" ) \
+      || { echo "mk-v02-sdimage: alt-kernel tarball FAILED its checksum" >&2; exit 1; }
+  AKX=$W/work/altkernel; mkdir -p "$W/work" "$AKX"
+  tar -xf "$AKT" -C "$AKX"
+  AKK=$(find "$AKX/boot/boot" -name 'k*.xo1' | head -n1)
+  [ -n "$AKK" ] || { echo "mk-v02-sdimage: $AKT has no boot/boot/k*.xo1" >&2; exit 1; }
+  AKTAG=${AKK##*/}; AKTAG=${AKTAG#k}; AKTAG=${AKTAG%.xo1}
+  cp "$AKK" "$W/input/boot/k$AKTAG.xo1"
+  cp "$AKK" "$W/input/boot/bzalt.xo1"   # the O-key slot holds 7.x while 6.18 is active (A-127)
+  REL=$(find "$AKX/lib/modules" -mindepth 1 -maxdepth 1 -type d | head -n1)
+  [ -n "$REL" ] || { echo "mk-v02-sdimage: $AKT has no lib/modules/<release>" >&2; exit 1; }
+  REL=${REL##*/}
+  RF=$W/input/xo1-rootfs.ext4
+  DBG=$O/host/sbin/debugfs; [ -x "$DBG" ] || DBG=$(command -v debugfs || true)
+  [ -n "$DBG" ] || { echo "mk-v02-sdimage: no debugfs (host-e2fsprogs needed)" >&2; exit 1; }
+  CMDS=$W/work/inject.cmds
+  # Two passes: every directory first (sorted, so parents precede children), then every file.
+  # debugfs write preserves the source file's mode and mkdir makes 0755 (both tested
+  # 2026-12-19); relying on write-with-a-directory-source recursing is not.
+  { echo "mkdir /lib/modules/$REL"
+    ( cd "$AKX/lib/modules/$REL" && find . -mindepth 1 -type d | sort ) | while IFS= read -r p; do
+      echo "mkdir /lib/modules/$REL/${p#./}"
+    done
+    ( cd "$AKX/lib/modules/$REL" && find . -mindepth 1 -type f | sort ) | while IFS= read -r p; do
+      echo "write $AKX/lib/modules/$REL/${p#./} /lib/modules/$REL/${p#./}"
+    done
+  } > "$CMDS"
+  "$DBG" -w -f "$CMDS" "$RF"
+  # Verify what landed: every entry present, every regular file readable (the D61 tarball's
+  # .ko files came out 0664 under the builder's umask -- what matters is readable-at-boot,
+  # and build-alt-kernel.sh normalises to 0644 from N31 on), every directory at 0755.
+  # (ls -l is not recursive, so verify by stat per entry.)
+  STCMDS=$W/work/stat.cmds
+  ( cd "$AKX/lib/modules/$REL" && find . -mindepth 1 | sort ) | while IFS= read -r p; do
+    echo "stat /lib/modules/$REL/${p#./}"
+  done > "$STCMDS"
+  STOUT=$("$DBG" -f "$STCMDS" "$RF" 2>/dev/null || true)
+  NF_FILE=$(find "$AKX/lib/modules/$REL" -type f | wc -l)
+  NF_DIR=$(find "$AKX/lib/modules/$REL" -mindepth 1 -type d | wc -l)
+  NF_ENTRY=$(wc -l < "$STCMDS")
+  NF_INODE=$(printf '%s\n' "$STOUT" | grep -c '^Inode:')
+  NF_READ=$(printf '%s\n' "$STOUT" | grep 'Type: regular' | grep -cE 'Mode: *0[0-7]*[4567]')
+  NF_DIR755=$(printf '%s\n' "$STOUT" | grep 'Type: directory' | grep -cE 'Mode: *0755')
+  { [ "$NF_INODE" = "$NF_ENTRY" ] && [ "$NF_READ" = "$NF_FILE" ] && [ "$NF_DIR755" = "$NF_DIR" ]; } \
+      || { echo "mk-v02-sdimage: injection mismatch: $NF_INODE/$NF_ENTRY entries present, $NF_READ/$NF_FILE files readable, $NF_DIR755/$NF_DIR dirs at 755" >&2; exit 1; }
+  E2F=$O/host/sbin/e2fsck; [ -x "$E2F" ] || E2F=$(command -v e2fsck || true)
+  if [ -n "$E2F" ]; then "$E2F" -fy "$RF" >/dev/null || { echo "mk-v02-sdimage: e2fsck FAILED on the injected rootfs" >&2; exit 1; }
+  else echo "mk-v02-sdimage: warning: e2fsck unavailable, skipped post-injection check" >&2; fi
+  ( cd "$(dirname "$AKT")" && sha256sum "$(basename "$AKT")" ) > "$W/alt-kernel.sha256"
+  echo "N31: k$AKTAG (7.x) -> bzalt.xo1 + k$AKTAG.xo1; /lib/modules/$REL ($NF_FILE files) injected into the rootfs"
+fi
 GENIMAGE=$O/host/bin/genimage
 [ -x "$GENIMAGE" ] || { echo "no genimage at $GENIMAGE (BR2_PACKAGE_HOST_GENIMAGE=y needed)" >&2; exit 1; }
 # genimage calls mkdosfs, mcopy, mke2fs: use the host tools Buildroot built (as mk-sdimage.sh does)

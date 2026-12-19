@@ -17,14 +17,17 @@
 # Whatever the trial kernel does -- runs, panics (XO-1 trials reboot 10 s after a panic), or
 # boots but nobody confirms it within TRIAL_TIMEOUT (the guard reboots it) -- the boot after it
 # is the active kernel again. Only a hard hang needs a power cycle.
-# Outside a trial the alternate slot holds the release kernel: holding the O game key at
-# power-on boots it (manual rescue).
+# Outside a trial the alternate slot holds the OTHER first-class kernel (FIRST_CLASS in
+# /etc/xo-kernel.conf; the release kernel when that is unset): holding the O game key at
+# power-on boots it (manual rescue). N31/A-127: the v0.1 image ships 6.18 + the 7.x stable as
+# first-class, so the O key reaches the other one whichever is active.
 # The card's boot partition is mounted on /boot, so the firmware's \boot\ is /boot/boot/ here.
 set -eu
 
 [ -r /etc/xo-kernel.conf ] && . /etc/xo-kernel.conf
 RELEASE_TAG=${RELEASE_TAG:-618}
 TRIAL_TIMEOUT=${TRIAL_TIMEOUT:-900}
+FIRST_CLASS=${FIRST_CLASS:-}   # space-separated tags the image ships tested (A-127/N31); empty = release kernel only
 
 # Test hooks only (scripts/test-xo-kernel.sh): fake boot dir, arch, flag byte, running tag, /run.
 B=${XO_KERNEL_TEST_DIR:-/boot/boot}
@@ -60,6 +63,21 @@ check_tag() {
   case "$1" in *[!A-Za-z0-9]*|"") die "tag must be letters and digits" ;; esac
   [ ${#1} -le 7 ] || die "tag must be 7 characters or fewer (8.3 file names)"
   [ -f "$B/k$1.$EXT" ] || die "no $B/k$1.$EXT; 'xo-kernel list' shows what's there"
+}
+in_first_class() {   # in_first_class TAG: is TAG one of the image's first-class kernels? (A-127)
+  [ -n "$1" ] || return 1
+  for t in $FIRST_CLASS $RELEASE_TAG; do [ "$t" = "$1" ] && return 0; done
+  return 1
+}
+alt_target() {   # alt_target -> the tag the alternate slot should hold outside a trial (A-127):
+                 # the first-class kernel that is NOT the active one; the release kernel on a
+                 # single-kernel image, an unknown active slot, or when FIRST_CLASS is unset.
+  a=$(tag_of "$B/$ACTIVE")
+  case "$a" in ""|"(none)"|"(untagged)") echo "$RELEASE_TAG"; return ;; esac
+  for t in $FIRST_CLASS; do
+    if [ "$t" != "$a" ] && [ -f "$B/k$t.$EXT" ]; then echo "$t"; return; fi
+  done
+  echo "$RELEASE_TAG"
 }
 install_as() {   # install_as SRC DESTNAME: copy, flush, rename (a power cut leaves old or new, never half)
   cp "$1" "$B/new.$EXT"; sync
@@ -173,30 +191,38 @@ try)
 untry)
   need_lock
   flag_set N
-  [ -f "$B/k$RELEASE_TAG.$EXT" ] && install_as "$B/k$RELEASE_TAG.$EXT" "$ALT"
-  say "trial cancelled; alternate slot back to the release kernel (k$RELEASE_TAG)"
+  t=$(alt_target)
+  [ -f "$B/k$t.$EXT" ] && install_as "$B/k$t.$EXT" "$ALT"
+  say "trial cancelled; alternate slot back to k$t"
   ;;
 ok)
   touch "$RUN/xo-trial-ok"
   say "trial kernel confirmed: the trial guard will not reboot it"
   ;;
 tidy)
-  # Boot-time: outside an armed trial, the alternate slot holds the release kernel again (O-key rescue).
-  if ! armed && [ -f "$B/k$RELEASE_TAG.$EXT" ] && [ "$(tag_of "$B/$ALT")" != "$RELEASE_TAG" ]; then
-    install_as "$B/k$RELEASE_TAG.$EXT" "$ALT"
-    say "alternate slot restored to the release kernel (k$RELEASE_TAG)"
+  # Boot-time: outside an armed trial, the alternate slot holds the other first-class kernel
+  # again (A-127/N31): the O game key rescues into it -- the shipped 7.x while 6.18 is active,
+  # 6.18 while 7.x is active. A single-kernel image or an unrecognised active slot falls back
+  # to the release kernel.
+  if ! armed; then
+    t=$(alt_target)
+    if [ -f "$B/k$t.$EXT" ] && [ "$(tag_of "$B/$ALT")" != "$t" ]; then
+      install_as "$B/k$t.$EXT" "$ALT"
+      say "alternate slot restored to k$t"
+    fi
   fi
   ;;
 guard)
-  # Boot-time: if this is a trial boot (running neither the active nor the release kernel),
-  # reboot after TRIAL_TIMEOUT seconds unless someone runs `xo-kernel ok`. The next boot is the
-  # active kernel (the firmware cleared the one-shot flag). An O-key rescue boots the release
-  # kernel and is left alone.
+  # Boot-time: if this is a trial boot (running a kernel that is neither the active one nor a
+  # first-class kernel of this image), reboot after TRIAL_TIMEOUT seconds unless someone runs
+  # `xo-kernel ok`. The next boot is the active kernel (the firmware cleared the one-shot flag).
+  # An O-key rescue into either first-class kernel is left alone: with 6.18 active the O key
+  # boots the shipped 7.x (A-127) -- that is a feature, not a trial; likewise the release kernel.
   # A trial boot also leaves diagnostics on the card's boot partition (it survives the reboot; /var/log
   # doesn't): /boot/trial-k<tag>.log, a snapshot at 2 minutes and another just before the guard reboots.
   # tools/kernel-ab.sh collects it. (2026-12-05: k73 failed with no trace of why.)
   r=$(running_tag); a=$(tag_of "$B/$ACTIVE")
-  if [ "$r" != "$a" ] && [ "$r" != "$RELEASE_TAG" ]; then
+  if [ "$r" != "$a" ] && ! in_first_class "$r"; then
     rm -f "$RUN/xo-trial-ok"
     DIAG=${XO_KERNEL_TEST_DIAG:-/boot/trial-k$r.log}
     rm -f "$DIAG"
