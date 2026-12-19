@@ -37,6 +37,16 @@ build_variant() { # NAME KSRC SHIPPED_CONFIG OUTDIR
     mkdir -p "$O"
     cp "$CFG" "$O/.config"
     "$KSRC/scripts/kconfig/merge_config.sh" -m -O "$O" "$O/.config" "$FRAG"
+    # Pin the word size BEFORE olddefconfig: the shipped 6.18.68 config carries
+    # no CONFIG_64BIT line at all, and olddefconfig resolves a missing symbol to
+    # its Kconfig default (y on this tree) — that flipped the variant to 64-bit
+    # (19:50 UTC run; the 32-bit gate caught it). The 7.3.9 config already says
+    # "not set", so the pin is a no-op there. Both variants must be i586.
+    if grep -q "^CONFIG_64BIT=y" "$O/.config"; then
+        echo "FAIL $NAME: config is 64-bit — this builder only makes i586 variants"; exit 1
+    fi
+    sed -i '/^CONFIG_64BIT=/d; /^# CONFIG_64BIT is not set$/d' "$O/.config"
+    printf '%s\n' '# CONFIG_64BIT is not set' >> "$O/.config"
     make -s -C "$KSRC" O="$O" ARCH=x86 CROSS_COMPILE="$CC" olddefconfig
     # gates: 32-bit, fragment survived, modules keep matching the rootfs tree
     grep -q "^CONFIG_X86_32=y" "$O/.config" || { echo "FAIL $NAME: not 32-bit"; exit 1; }
