@@ -194,15 +194,27 @@ Checked against real kernel source with `scripts/check-kconfig.sh`:
   alternate slot, which outside a trial holds the release kernel (manual rescue).
 * i486 removal (7.1) doesn't affect the Geode LX, which is 586-class with TSC and CX8.
 
-### Kernel policy (owner and architect, 2026-12-11)
+### Kernel policy (owner, 2026-12-19; replaces the 2026-12-11 version)
 
-* **The image's default kernel is the newest longterm kernel that passes our three-boot benchmark** (Instruction 38's
-  method: start to home view, Calculate and Paint launch, idle memory and swap, reboot to SSH, the bench; medians of
-  3 boots, under the image's display driver). For v0.1 that is **6.18**.
-* **The trial slot always runs the current stable kernel** (7.3 on 2026-12-11, 7.4 next), measured the same way on
-  every new release we pick up, so the platform is never more than one step behind mainline.
-* **When a new longterm kernel is declared** (usually the last release of the year; 7.4 is the likely one for
-  2026) and passes the benchmark, it becomes the default in the next image.
+The owner: "Adopt a future-proof but LTS kernel strategy. We want to always test the latest kernel and adopt and
+update the latest LTS as our primary kernel. After 6.18, we will maintain two LTS kernels and the latest kernel.
+But 6.18 is oldest for now."
+
+* **Primary kernel = the newest longterm (LTS) kernel**, and the image boots it by default. Today that is **6.18**.
+  A newly declared LTS becomes primary in the first image after it passes our three-boot benchmark on a real XO
+  (Instruction 38's method: start to home view, Calculate and Paint launch, idle memory and swap, reboot to SSH;
+  medians of 3 boots, under the image's display driver). Until it passes, the previous LTS stays primary.
+* **Always the newest point release.** Every release build takes the newest `.y` of each kernel it carries that is
+  out at build time, so the LTS kernels keep getting their fixes; the pin moves in `scripts/mkdefconfig.sh`.
+* **Latest stable, always tested and shipped.** Every image also carries the current mainline stable kernel
+  (from v0.1: 7.x), built from the same config recipe and our carried patches, and measured with the same
+  benchmark, so the platform is never more than one step behind mainline and a regression shows up early.
+* **How many:** v0.1 carries two (6.18 primary + the latest stable). From the next LTS on, images carry three: the
+  newest LTS (primary), the previous LTS, and the latest stable. 6.18 is the oldest kernel we support for now.
+  When the same release is both the newest LTS and the latest stable, it counts once.
+* **Choosing on the XO:** the primary boots by default; holding the O game key at power-on boots the alternate
+  slot; `xo-kernel use <tag>` makes any carried kernel the default. The primary always stays reachable (the
+  rescue path).
 * **Why not ship a non-longterm kernel:** it stops getting fixes a few weeks after the next release, so an image on
   it goes unmaintained within months. The first measurement (2026-12-11) found 6.18 and 7.3 equal for Sugar (start
   to home 31 s, launches ~13 / ~19 s, ~3 MB more free on 7.3) with 7.3 ~8 s slower to reach SSH.

@@ -35,6 +35,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Kernel policy written into SPEC 6 in your words (2026-12-19):** the primary kernel is the newest LTS (6.18
+  now), always on its newest point release; the newest stable is always tested and shipped too; from the next LTS
+  on, images carry two LTS kernels plus the newest stable; 6.18 is the oldest we support.
 - **Your call, 2026-12-19: v0.1 ships the current 7.x stable kernel as a first-class citizen.** The card will
   carry 6.18 LTS (default) and the newest 7.x (7.4 if it is out); hold O at power-on to boot 7.x. Both get the
   same tests: VM side by side (D62) and the real-XO benchmark (K19) after you write the card. Write the N31

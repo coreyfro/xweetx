@@ -11,6 +11,19 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-128 (2026-12-19 ~09:45 UTC): THE OWNER'S KERNEL POLICY, NOW IN SPEC 6. Ack as "A-128".
+# > The owner (2026-12-19): "Adopt a future-proof but LTS kernel strategy. We want to always test the latest kernel
+# > and adopt and update the latest LTS as our primary kernel. After 6.18, we will maintain two LTS kernels and the
+# > latest kernel. But 6.18 is oldest for now." SPEC 6 "Kernel policy" is rewritten to say exactly that.
+# > For v0.1 (changes to A-127):
+# > 1. Primary = 6.18 (the newest LTS that has passed the card benchmark). D61 also reports the newest 6.18.y; if it is
+# >    newer than our 6.18.66, N31 bumps the pin (`scripts/mkdefconfig.sh`, regenerate the defconfig) and rebuilds
+# >    the kernel and rootfs for the release image. "Adopt and update" means the LTS point release moves too.
+# > 2. If D61 finds 7.4 declared the 2026 LTS: it is the latest stable AND the next primary. v0.1 still boots 6.18 by
+# >    default; K19 is then also 7.4's promotion benchmark, and if it passes, the next image makes 7.4 primary with
+# >    6.18 as the second LTS (three kernels from then on, or two while 7.4 is also the newest stable).
+# > 3. Write the policy into the release doc's "Two kernels" section in the owner's words, not ours.
+#
 # > Architect note A-127 (2026-12-19 ~09:30 UTC): v0.1 SHIPS TWO FIRST-CLASS KERNELS. Ack as "A-127".
 # > The owner (2026-12-19): "I want to make sure 7.3 or 7.4 is treated as a first-class citizen for v0.1. I want to
 # > confidently say that v0.1 is future proof. I want to prove the project has legs."
