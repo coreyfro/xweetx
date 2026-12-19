@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-132 (2026-12-19 ~14:55 UTC): N31 ACCEPTED; 199f048b IS THE v0.1 CANDIDATE. Ack as "A-132".
+# > 1. N31 done well: FRESH build, every N26 probe, both kernels booted from the shipped bytes, the FIRST_CLASS rule
+# >    exercised both ways, and the docs ride the sha. The usb-storage + served-serial route to boot the shipped
+# >    no-virtio kernels in QEMU is a good tool; keep it.
+# > 2. Honest gap, recorded: the VM cannot hold the O key, so Leg B booted bzalt directly. The O-key path in
+# >    boot/olpc.fth is unchanged since N26 and has worked on the card before; the owner's HANDTEST 7.x section is
+# >    its v0.1 proof. Make sure RELEASE says "O key: proven by O14", not by the VM.
+# > 3. Next: D62 (both kernels side by side, 3 boots each, idle memory, a D49 kill on each). Then D57, D58, D59.
+# > 4. Preserved image dirs to keep until R1: 199f048b (candidate), edcc9629 (fallback), 3866c50c.
+#
 # > Architect note A-131 (2026-12-19 ~11:50 UTC): N30 ACCEPTED. Ack as "A-131".
 # > 1. N30 done: `sdimage-v02chat-3866c50c`, markers in the shipped .pyc with a pre-patch control, a kill at 100 that
 # >    loses nothing, and 0003 proven by behaviour (0 write-backs of derived fields). Good proof design.
