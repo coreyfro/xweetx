@@ -1,0 +1,10 @@
+# D51 helper functional test — 2026-12-18 ~18:52 PST (agent)
+# fake e16 = /bin/sleep copy named e16 (comm-verified), started via background session proc_a12ad1f69b8a
+$ HOME=.../fakehome XDG_CONFIG_HOME= package/e16/support/xweetx-session/xweetx-back-to-sugar
+helper-rc=0
+choice file: [xweetx]
+fake e16 terminated (good)
+no e16 leftovers
+$ (again, nothing running)
+xweetx-back-to-sugar: no running e16 found; the choice applies at the next session start
+helper-rc=0

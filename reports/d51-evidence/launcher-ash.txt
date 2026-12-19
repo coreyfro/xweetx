@@ -1,0 +1,9 @@
+ok   no choice file: the xweetx session
+ok   choice desktop: the desktop session
+ok   unknown choice: the default
+ok   switch: xweetx writes desktop, desktop follows
+ok   xweetx fails fast: fallback to desktop
+ok   both fail: gives up after 3 rounds
+ok   desktop not installed: xweetx instead
+ok   no X server: no session, a clear message
+PASS

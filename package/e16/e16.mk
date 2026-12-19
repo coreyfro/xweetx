@@ -59,4 +59,22 @@ endef
 # (N23 attempt 2, 2026-12-16, log n23-e16-20261216.log).
 E16_POST_INSTALL_TARGET_HOOKS += E16_INSTALL_XO_KEYMAP
 
+# The WP-10 session-switch data (SPEC section 9, TASKS D51): the E16-side
+# "Back to Sugar" helper + a flat-file menu fragment. INERT until activation
+# is wired (nothing loads the menu fragment -- E16 finds menus through its
+# theme/user paths -- and nothing runs the helper except that menu): same
+# convention as the XO keymap above. Installed only where E16 is enabled
+# (scratch flavour v02chate16), so no shipped image changes. Activation
+# options + the FindFile search order: support/xweetx-session/README.md.
+E16_SUPPORT_XWEETX_SESSION = $(E16_SUPPORT_DIR)/xweetx-session
+
+define E16_INSTALL_XWEETX_SESSION
+	$(INSTALL) -d $(TARGET_DIR)/usr/share/xweetx/e16-session
+	$(INSTALL) -m 0755 $(E16_SUPPORT_XWEETX_SESSION)/xweetx-back-to-sugar $(TARGET_DIR)/usr/bin/xweetx-back-to-sugar
+	$(INSTALL) -m 0644 $(E16_SUPPORT_XWEETX_SESSION)/xweetx.menu $(TARGET_DIR)/usr/share/xweetx/e16-session/xweetx.menu
+	$(INSTALL) -m 0644 $(E16_SUPPORT_XWEETX_SESSION)/README.md $(TARGET_DIR)/usr/share/xweetx/e16-session/README.md
+endef
+
+E16_POST_INSTALL_TARGET_HOOKS += E16_INSTALL_XWEETX_SESSION
+
 $(eval $(autotools-package))
