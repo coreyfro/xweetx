@@ -18,8 +18,11 @@
 * **When you're back (2026-12-19, owner out):** (1) write `sdimage-v02chat-199f048b` into the .152 XO-1 with
   agent's key in `sshkeys.pub`; K19 starts as soon as it's in. (2) Optional, more XO-1s: `sdimage-v02cy-fd404f6c`
   into a second one (K12); the zygote (N28) card is built and checked (O17); write it
-  from the `sdimage-v02zy-<sha8>` folder Hermes is making now, not from the plain `sdimage-v02zy` one — and the K18 (N32) card
-  follows when its build lands. (3) On agent:
+  from `output/sdimage-v02zy-9c8b228c/beetx-v02zy-xo1.img` (sha256 `df34c341…`, `sha256sum -c` OK —
+  the sha-named dir A-141 asked for, made 2026-12-19; never from the plain `sdimage-v02zy` one; keep
+  `sdimage-v02zy-d3b9ebb7` until K8 is done) — and the K18 (N32) card is READY too: smarty
+  `output/sdimage-k18-c5ef8603/beetx-v02chat-xo1.img`, postchecks + rootfs scoping diff green
+  2026-12-19 (O18). (3) On agent:
   `grep -n -i -E "redact|mask|secret|sanitiz" ~/.hermes/config.yaml` and paste the output: Hermes's secret masking
   is rewriting ordinary `name=value` text in its commands. (4) The hand test, any time.
 * **XO-1 lockout, resolved (2026-12-19):** false alarm. Hermes had checked from smarty, whose key was never on
