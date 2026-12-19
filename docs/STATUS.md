@@ -46,7 +46,8 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
   **Write this image (199f048b), not 3866c50c or edcc9629** — both stay preserved until
   R1 (A-131). Docs re-pointed: `docs/RELEASE-v0.1.md` (incl. the new Two-kernels section)
   and `docs/HANDTEST-v0.1.md` (new 7.x section). Full record:
-  `reports/n31-two-kernel-image-2026-12-19.md`.
+  `reports/n31-two-kernel-image-2026-12-19.md`. One thing only you can prove: the VM can't hold the O key,
+  so holding O to boot 7.3.9 gets its proof from your hand test (the 7.x section).
 - **The Journal fixes are proven on the shipped image (N30 done, 2026-12-19):** Hermes verified all three
   datastore patches are really in the built image's code (markers in the shipped .pyc, with a pre-patch
   control), then ran the cut-power test: killed the datastore mid-rebuild at 100 entries, hard-stopped,
@@ -54,11 +55,6 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
   lost, and the third patch's behaviour held (zero wasted metadata write-backs). The image is preserved as
   `sdimage-v02chat-3866c50c` (checksum verified). Next: the two-kernel build (N31) — that image is the one
   you'll write. Details: `reports/n30-vm-proof-2026-12-19.md`.
-- **The v0.1 rebuild with the Journal fixes is done and proven in the VM (N30, 2026-12-19):** image
-  `sdimage-v02chat-3866c50c` on smarty. A power cut in the middle of a Journal rebuild (simulated with a kill)
-  loses none of 2000 entries. The first build try stopped on a patch that only applied with fuzz (Buildroot
-  allows none); Hermes rebased it, and I checked it applies exactly. Next: the two-kernel build (N31), whose
-  image is the one you'll write. Don't write 3866c50c.
 - **Kernels for v0.1 settled (D61, 2026-12-19):** 6.18.68 (the newest LTS point release; we were on .66) as the
   default and 7.3.9 (the newest stable) as the second kernel. 7.4 isn't final yet (rc7) and isn't declared LTS,
   so v0.1 doesn't wait for it; it gets its own bench when it lands. The 7.3.9 build with our display driver is
