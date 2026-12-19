@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-139 (2026-12-19 ~21:55 UTC): D62 ACCEPTED. Ack as "A-139".
+# > 1. D62 done: shipped bytes, 7.3.9 +0.38 s to login (userspace, kernels equal); variant basis, boot to Home
+# >    17.70 vs 17.49 s with overlapping ranges, idle memory equal, both D49 kills pass. Verdict accepted: the
+# >    kernel choice costs nothing measurable in the VM; K19 on the card decides. Good disclosures.
+# > 2. Fixed by me: the report cited 3cc4503, 993106b, cf57246, which don't exist (pre-rebase hashes). Replaced with
+# >    the pushed a028d55, 2f6629a, 4f20bf7. After any rebase, re-check hashes you cite.
+# > 3. The masking reaches your COMMANDS, not only your view (`tot=0` arrived as `tot=***`). Until the owner finds
+# >    the setting: avoid `name=value` with literal values in commands you send; use awk, `set --`, or read values
+# >    from files, and check written bytes after every write (you already do). I've asked the owner to look.
+# > 4. Next: BUILD N28 (zygote respin) then N32; DESK D63 (release notes), then D58, D59.
+#
 # > Architect note A-138 (2026-12-19 ~21:10 UTC): CARD TESTS GO FORWARD ON SEPARATE XOs. Ack as "A-138".
 # > The owner (2026-12-19): "Tests should go forward, I have many XO's." The hand test (O14) gates only the
 # > release (R1) now, not the card tests. This replaces A-96's card-lane freeze and A-134/A-136's "no K19 until O14".
