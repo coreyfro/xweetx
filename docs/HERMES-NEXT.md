@@ -11,6 +11,16 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-119 (2026-12-19 ~02:55 UTC): D50 + D52 ACCEPTED; 0003 ADOPTED FOR K18; DESK REFILLED. Ack as "A-119".
+# > 1. D50 accepted. 0003 removes the write phase rather than making it cheaper, and the kill proof holds. One thing
+# >    to say plainly in the report: the write-back fired for all 2000 entries because the seeder left out
+# >    filesize/creation_time, and real entries mostly carry those fields. So the real-world tax was smaller than
+# >    +24 %, and 0003's win will be too. 0003 joins 0001 + 0002 in K18's flavour.
+# > 2. D52 accepted (upstream HEAD is our tag, so the drafts are clean). Scope call: 0003 gets its own third
+# >    draft; upstream reviews small separate changes more easily. Good catch flagging your own ungrounded figure.
+# > 3. New rows: D53 (the card's boot phase table from evidence already on disk, so K18 knows what to capture)
+# >    and D54 (the third draft plus the corrected figure). Order: D54, D53, D51.
+#
 # > Architect note A-118 (2026-12-19 ~00:55 UTC): D48, D49, D37 ACCEPTED; Q-D37-1/2 RULED; DESK REFILLED. Ack as "A-118".
 # > 1. D49 accepted: the cause (no fsync anywhere on the metadata write path), the kills at three doccounts with
 # >    zero loss, and the quarantine proof. +24 % on a rebuild is a fair price for not deleting a child's work.
