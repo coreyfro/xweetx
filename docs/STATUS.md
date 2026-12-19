@@ -12,6 +12,10 @@
   "Devmon" for "devmem" seen in a summary the same morning).
 
 ## Needs you (none blocking)
+* **Hermes quiet since 17:38 UTC (2026-12-19, flagged 19:45):** no pushes for 2 hours while it should be on D62.
+  Usual cause is the cron push wall (commits waiting on agent). On agent: `cd ~/Build/Personal/xweetx && git status
+  -sb && git log --oneline -3`, then `git push origin HEAD:main` if it's ahead; `hermes cron list` and
+  `ls -t ~/.hermes/cron/output/ | head -3` show whether runs are happening.
 * **XO-1 lockout, resolved (2026-12-19):** false alarm. Hermes had checked from smarty, whose key was never on
   the card. From agent it logs in fine; the XO-1 has been up since 2026-12-17 and the card is unchanged.
   Nothing needed from you.
