@@ -61,12 +61,25 @@ build_variant() { # NAME KSRC SHIPPED_CONFIG OUTDIR
 }
 
 # --- 6.18.68 variant ---------------------------------------------------------
-# Source = buildroot's own tree for the shipped build (patched, in-place); an
-# out-of-tree O= build reads it without touching the shipped tree's state.
-build_variant 618 \
-    "$BR/output/xo1-v02chat/build/linux-6.18.68" \
-    "$BR/output/xo1-v02chat/build/linux-6.18.68/.config" \
-    "$D62/var-618"
+# Source = a PRIVATE COPY of buildroot's shipped tree (its patches are already
+# applied there; re-patching a fresh extract risks drift from the shipped bytes).
+# The first attempt (16:26 UTC run) used the shipped tree in place and the kernel
+# refused the out-of-tree O= build: "The source tree is not clean" — the shipped
+# build leaves artifacts in its source dir. So: copy the tree once, mrproper THE
+# COPY (the shipped tree is never touched), then O= build from the clean copy.
+SRC6=$D62/src-6.18.68
+SHIPPED6=$BR/output/xo1-v02chat/build/linux-6.18.68
+[ -f "$SHIPPED6/.config" ] || { echo "FAIL: no shipped 6.18.68 config at $SHIPPED6/.config"; exit 1; }
+if [ ! -f "$SRC6/Makefile" ]; then
+    echo "=== copying the shipped 6.18.68 tree to $SRC6 (once; ~1.9 G) ==="
+    rm -rf "$D62/src-6.18.68.tmp"
+    cp -a "$SHIPPED6" "$D62/src-6.18.68.tmp"
+    mv "$D62/src-6.18.68.tmp" "$SRC6"
+fi
+echo "=== mrproper the private copy (shipped tree untouched) ==="
+( cd "$SRC6" && make ARCH=x86 mrproper ) \
+    || echo "WARN: mrproper rc=$? on the copy — if the build below reports 'source tree is not clean', the copy is still dirty"
+build_variant 618 "$SRC6" "$SHIPPED6/.config" "$D62/var-618"
 
 # --- 7.3.9 variant ------------------------------------------------------------
 # Fresh extract of the N31 tarball + our kernel patches reapplied (the tarball is
