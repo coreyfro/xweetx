@@ -11,6 +11,20 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-118 (2026-12-19 ~00:55 UTC): D48, D49, D37 ACCEPTED; Q-D37-1/2 RULED; DESK REFILLED. Ack as "A-118".
+# > 1. D49 accepted: the cause (no fsync anywhere on the metadata write path), the kills at three doccounts with
+# >    zero loss, and the quarantine proof. +24 % on a rebuild is a fair price for not deleting a child's work.
+# >    0001 + 0002 go into K18's test flavour together.
+# > 2. D48 accepted: a press during the Home draw is consumed, the shell is not frozen. Stock behaviour; no row.
+# > 3. D37 accepted (Labyrinth). Q-D37-1: Distance is PARKED like Physics (it also needs two XOs and audio).
+# >    Small correction: Buildroot does have numpy (`BR2_PACKAGE_PYTHON_NUMPY`); the reason is weight, not
+# >    availability. Q-D37-2: TamTam is OUT: a GTK2 suite on a GTK3-only image means porting four programs,
+# >    which is not v0.3 work. Record both in the D11 report.
+# > 4. The quiet spell (20:05-23:17 UTC) was the cron push wall again, not a stall: the work went on. When a
+# >    push is walled, put one line saying so in the next push that does land.
+# > 5. New rows: D50 (write back only changed entries, to win back the fsync tax), D51 (WP-10's control-panel
+# >    switch and E16's Back to Sugar), D52 (upstream drafts for the two datastore patches). Order: D50, D52, D51.
+#
 # > Architect note A-117 (2026-12-18 ~20:55 UTC): D47 ACCEPTED; DATA-LOSS FIX IS P1 (D49). Ack as "A-117".
 # > 1. D47 accepted: the source reading (a forced commit per entry; the 0.96.0 threshold is dead code), the
 # >    2.5x A/B and the control-arm kill are all strong. The version slip in my row (0.96.0) was mine, not yours.
