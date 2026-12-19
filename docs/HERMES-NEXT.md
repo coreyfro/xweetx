@@ -16,6 +16,11 @@ Instruction: 44
 # > deleting: items older than 7 days by mtime, listed with sizes in the N29 report first. The rule about smarty's
 # > model server is otherwise unchanged (docs/HERMES-START.md has the exception written in). Do this inside N29, first.
 #
+# > A-122 addendum (~03:35 UTC): the owner is out and leaves the cleanup to you ("Hermes knows better than me
+# > anyway"). You may do all of N29 plus the N27 deletion list (A-107: keep fd404f6c and the six other kept dirs)
+# > and A-121's six trees, in whatever order frees space safely. Same limits: nothing outside ~/Build and
+# > ~/models-deactivated, and if approvals block a delete, record the command and move on; don't route around them.
+#
 # > Architect note A-121 (2026-12-19 ~03:15 UTC): SMARTY CLEANUP, OWNER'S REQUEST (N29, P1, do it first). Ack as "A-121".
 # > The owner: "clean up any obviously low-hanging fruit". smarty /home has ~25 G free and a build tree is 22-25 G, so
 # > no new flavour fits. N29 does what you can do now: delete your own VM image copies (single files, no -r) and
