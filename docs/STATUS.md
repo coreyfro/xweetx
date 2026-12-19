@@ -3,10 +3,6 @@
 *Updated by Claude while you were away (from 2026-11-07). Newest entries at the top of each section.*
 
 ## When you're back
-* **Hermes went quiet at 20:05 UTC on 2026-12-18** (mid-D49, the Journal data-loss fix; last push `52174a5`).
-  Check, in order: Hermes's cron on agent (did runs fire, did they fail?), Gufo on luthic (`curl
-  http://luthic:8080/v1/models`), and whether a run is stuck waiting on an approval. If it is wedged, a fresh chat
-  with the briefing in `docs/HERMES-START.md` section 5 restarts it; the queue has work (D49 first).
 * **Getting Hermes going:** `docs/HERMES-START.md` has setup commands, the build command and a ready-to-paste briefing.
 
 * **The XO-1 (.152) hung on a reboot at 11:08 UTC (2026-12-11);** the owner power-cycled it at ~15:25. If it
@@ -39,6 +35,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The Journal data-loss bug is fixed in the VM (D49, 2026-12-19):** power cuts at three points during a
+  2000-entry rebuild lost no entries (before the fix, one lost 122). The cause was that Sugar never flushed the
+  entry files to disk. The fix is staged, not in v0.1. Hermes's quiet spell last evening was the push wall
+  again, not a stall. Also new: Labyrinth is packaged for v0.3; Distance is parked and TamTam is out (GTK2).
 - **A data-loss bug found in stock Sugar (D47, 2026-12-18):** if an XO loses power while the Journal is
   rebuilding its index, the next rebuild deletes the half-written entries (122 of 2000 in the VM test). Hermes
   also made the rebuild 2.5x faster (staged, not in v0.1). The fix for the deletion is now Hermes's top task
