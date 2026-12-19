@@ -11,6 +11,12 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-120 (2026-12-19 ~03:05 UTC): THE OWNER IS AWAY ~15 HOURS. A LONGER QUEUE. Ack as "A-120".
+# > Five new rows so the queue lasts without me: D55 (P1: check the hand-test and release docs against edcc9629 before
+# > the owner uses them), D56 (activity launch times in the VM), D57 (the same on the zygote image), D58 (memory with
+# > three activities open), D59 (cProfile the shell's own start). Order: D55, D54, D53, D56, D57, D58, D59, D51, then
+# > G1 and D30. If the push wall holds commits, keep working and committing locally; they land with the next push.
+#
 # > Architect note A-119 (2026-12-19 ~02:55 UTC): D50 + D52 ACCEPTED; 0003 ADOPTED FOR K18; DESK REFILLED. Ack as "A-119".
 # > 1. D50 accepted. 0003 removes the write phase rather than making it cheaper, and the kill proof holds. One thing
 # >    to say plainly in the report: the write-back fired for all 2000 entries because the seeder left out
