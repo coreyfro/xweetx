@@ -2,7 +2,8 @@
 """session_env.py — find the live Sugar session's DISPLAY + D-Bus address.
 
 Runs as ROOT on the card. Scans /proc for the session process (sugar-session /
-jarabe), reads its environment, and writes KEY=*** lines to the given env
+jarabe), reads its environment, and writes one KEY-then-VALUE pair per line
+to the given env
 file so every later step can run as the session user (olpc) with exactly the
 session's environment. Lesson basis: AT-SPI and the datastore only work as the
 SESSION USER with the session bus (chat-probe / K15 findings); as root, Atspi
