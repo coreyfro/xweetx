@@ -1,0 +1,40 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# xweetx-back-to-sugar -- WP-10 / SPEC section 9 (TASKS D51): the E16-side
+# half of the interface switch. Writes the xweetx-session choice ("xweetx"),
+# then ends the desktop session, so /usr/bin/xweetx-session starts XWEETX
+# within seconds -- never a reboot. The Sugar-side half is the
+# "Switch to Desktop" control-panel section (patches/ask/, sugar3 0013).
+#
+# Ending E16: e16 1.0.32 ships no command-line client and installs no signal
+# handler (src/main.c), so SIGTERM IS its "exit immediately" -- what its own
+# IPC "exit" command does, minus reaching it (that needs an X
+# client-message sender, src/comms.c, which we do not ship). dbus-launch
+# (--exit-with-session) exits with it, and xweetx-session restarts on the new
+# choice; the session ran longer than FAIL_SECONDS, so this counts as a
+# normal end, not a failure (scripts/test-xweetx-session.sh covers the
+# write-file -> next-session contract).
+#
+# The process lookup is a /proc scan on the kernel's comm field: no
+# procps/pkill dependency (the image's busybox may or may not carry them);
+# "e16" is far below the 15-char comm limit, so the match is exact.
+set -u
+
+CHOICE_FILE="${XDG_CONFIG_HOME:-$HOME/.config}/xweetx/session"
+
+mkdir -p "$(dirname "$CHOICE_FILE")" 2>/dev/null
+if ! printf 'xweetx\n' > "$CHOICE_FILE"; then
+    echo "xweetx-back-to-sugar: cannot write $CHOICE_FILE" >&2
+    exit 1
+fi
+
+found=0
+for d in /proc/[0-9]*; do
+    [ "$(cat "$d/comm" 2>/dev/null)" = "e16" ] || continue
+    kill "${d#/proc/}" 2>/dev/null && found=1
+done
+if [ "$found" != 1 ]; then
+    echo "xweetx-back-to-sugar: no running e16 found;" \
+         "the choice applies at the next session start" >&2
+fi
+exit 0

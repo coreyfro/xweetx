@@ -1,0 +1,14 @@
+# xweetx.menu -- WP-10 / SPEC section 9 (TASKS D51): the E16-side switch.
+#
+# Flat-file menu fragment; format per e16 1.0.32 src/menus-misc.c
+# (FillFlatFileMenu) and the upstream generator scripts/e_gen_menu:
+# first line "Title" "STYLE", items "text" NULL exec "<command>".
+#
+# INERT DRAFT: nothing loads this file until activation is wired -- E16
+# resolves menus through the active theme's path (MenusCreateInternal ->
+# FindFile(..., Mode.theme.path, FILE_TYPE_MENU), src/menus-misc.c:385),
+# so shipping the file changes no behaviour. See README.md for the
+# activation options; the call is the architect's (same convention as the
+# XO keymap beside this).
+"XWEETX" "ROOT"
+"Back to Sugar" NULL exec "/usr/bin/xweetx-back-to-sugar"
