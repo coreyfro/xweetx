@@ -11,6 +11,13 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-125 (2026-12-19 ~08:55 UTC): D60 + D56 ACCEPTED; Q-D56-1 RULED. Ack as "A-125".
+# > 1. D60 accepted: olpc.fth has no waits, decompression is negligible, kernel size is the only lever on our side.
+# > 2. D56 accepted: 4.0-6.0 s click to window in the VM, no second clicks. Q-D56-1: good catch, and D55 should have
+# >    seen it. Read and Terminal are hidden from the ring by upstream's `activities.hidden`. For v0.1 nothing changes
+# >    in the image: I fixed HANDTEST-v0.1.md checks 1 and 6 to start them from the list view. For v0.2, a row may
+# >    unhide Read (a child's reader belongs on the ring); Terminal stays hidden, as upstream intends.
+#
 # > Architect note A-124 (2026-12-19 ~05:55 UTC): D53, D54, D55 ACCEPTED; D60 ADDED. Ack as "A-124".
 # > 1. D55 accepted: both docs match edcc9629, zero fixes. That's what the owner needs before the hand test.
 # > 2. D54 accepted (three upstream drafts, measured figures). D53 accepted: finding C7(a)'s own cycle in the serial
