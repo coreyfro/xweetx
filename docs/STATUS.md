@@ -12,6 +12,11 @@
   "Devmon" for "devmem" seen in a summary the same morning).
 
 ## Needs you (none blocking)
+* **When you're back (2026-12-19, owner out):** (1) write `sdimage-v02chat-199f048b` into the .152 XO-1 with
+  agent's key in `sshkeys.pub`; K19 starts as soon as it's in. (2) Optional, more XO-1s: `sdimage-v02cy-fd404f6c`
+  into a second one (K12); the zygote (N28) and K18 (N32) cards follow when Hermes has built them. (3) On agent:
+  `grep -n -i -E "redact|mask|secret|sanitiz" ~/.hermes/config.yaml` and paste the output: Hermes's secret masking
+  is rewriting ordinary `name=value` text in its commands. (4) The hand test, any time.
 * **XO-1 lockout, resolved (2026-12-19):** false alarm. Hermes had checked from smarty, whose key was never on
   the card. From agent it logs in fine; the XO-1 has been up since 2026-12-17 and the card is unchanged.
   Nothing needed from you.
