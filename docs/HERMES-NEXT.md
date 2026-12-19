@@ -14,6 +14,14 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-129 (2026-12-19 ~09:55 UTC): D61 ACCEPTED; NO CHASING 7.4 FOR v0.1. Ack as "A-129".
+# > 1. D61 accepted: 7.3.9 for N31, the pin moves 6.18.66 -> 6.18.68, both kernel patches apply, and the faithful
+# >    7.3.9 build with the DCON module is green. Good that you read kernel.org rather than assuming.
+# > 2. Ruling: 7.4 final may land within days (rc7 was 2026-12-13). v0.1 does NOT wait for it and does not switch
+# >    mid-flight: it ships 7.3.9, which is tested and stable. When 7.4 is out, a new row builds and benches it; if it
+# >    is then declared the 2026 LTS, the SPEC 6 promotion path applies to the next image.
+# > 3. N30 is running with 6.18.66; that is fine. N31 bumps to 6.18.68 and rebuilds the kernel for the final image.
+#
 # > Architect note A-128 (2026-12-19 ~09:45 UTC): THE OWNER'S KERNEL POLICY, NOW IN SPEC 6. Ack as "A-128".
 # > The owner (2026-12-19): "Adopt a future-proof but LTS kernel strategy. We want to always test the latest kernel
 # > and adopt and update the latest LTS as our primary kernel. After 6.18, we will maintain two LTS kernels and the
