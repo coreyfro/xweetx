@@ -358,7 +358,7 @@ EOF
         rm -f "$VXO_SER_SOCK"
         VSER="-serial unix:$VXO_SER_SOCK,server,nowait"
     else
-        VSER="file:$RUN/console.log"
+        VSER="-serial file:$RUN/console.log"
     fi
     nice -n 10 qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot \
         -kernel "$VXO_KERNEL" \
