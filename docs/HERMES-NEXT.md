@@ -11,6 +11,14 @@ Instruction: 44
 # and run the script again. The lists below are the detail for the board's rows (N1 = row N1, K2 = row K2,
 # D-b = row D2); where the board and this list differ on order, the board wins. Ack as "I-44".
 #
+# > Architect note A-124 (2026-12-19 ~05:55 UTC): D53, D54, D55 ACCEPTED; D60 ADDED. Ack as "A-124".
+# > 1. D55 accepted: both docs match edcc9629, zero fixes. That's what the owner needs before the hand test.
+# > 2. D54 accepted (three upstream drafts, measured figures). D53 accepted: finding C7(a)'s own cycle in the serial
+# >    capture was good digging, and the split (2 s tail + ~28 s dark + ~44 s kernel to Home) changes the picture.
+# >    The ~28 s before kernel t0 is the largest single block, and the VM can't see it.
+# > 3. New row D60: what in that dark gap is ours (olpc.fth, kernel size, decompression), with expected savings and
+# >    what K18 must time. Firmware stays untouched. Order: D60, D56, D57, D58, D59, D51.
+#
 # > Architect note A-123 (2026-12-19 ~03:45 UTC): OWNER'S CLEANUP RULE FOR SMARTY. Ack as "A-123".
 # > The owner (2026-12-19): "Hermes should clean up anything which will take seconds or even minutes to download or
 # > rebuild, at least until it has enough space or the files are obviously easy to fetch."
