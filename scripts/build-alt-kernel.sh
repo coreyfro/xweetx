@@ -15,6 +15,10 @@
 # Output: BUILDROOT_DIR/output/alt-kernels/kernel-BOARD-TAG.tar (+ .sha256), unpacking at / on
 # the XO to boot/boot/kTAG.<board> and lib/modules/<release>/ (with .xo-tag = TAG).
 # Deploy with tools/xo-kernel-deploy.sh, switch with `xo-kernel use TAG` on the XO.
+#
+# ALT_KERNEL_HOST_DIR overrides the toolchain location (N31: point it at a flavour's output
+# dir, e.g. .../output/xo1-v02chat/host, so modules match the rootfs that shipped); the
+# default is $BUILDROOT_DIR/output/$BOARD/host.
 set -eu
 BOARD=${1:?usage: build-alt-kernel.sh xo1|xo4 KSRC TAG [BUILDROOT_DIR]}
 KSRC=$(cd "${2:?KSRC}" && pwd)
@@ -24,7 +28,7 @@ BR=$(cd "${4:-$(dirname "$EXT")/buildroot}" && pwd)
 case "$TAG" in *[!A-Za-z0-9]*|"") echo "TAG: letters and digits only" >&2; exit 2 ;; esac
 [ ${#TAG} -le 7 ] || { echo "TAG: 7 characters or fewer (8.3 file name k<TAG>.<board>)" >&2; exit 2; }
 
-H=$BR/output/$BOARD/host
+H=${ALT_KERNEL_HOST_DIR:-$BR/output/$BOARD/host}
 case $BOARD in
   xo1) ARCH=x86; CROSS=$H/bin/i586-buildroot-linux-musl-;  BASE=allnoconfig
        FRAGS="$EXT/board/xo1/linux-base.fragment $EXT/board/common/linux-common.fragment $EXT/board/xo1/linux.fragment"
@@ -49,14 +53,16 @@ echo "== $BOARD: $KVER from $KSRC, tag $TAG"
 # Our kernel patches: patches/linux-BOARD (every kernel, also used by the release build) and
 # patches/linux-BOARD-MAJOR (carried only on that major, e.g. linux-xo1-7: the HGPK touchpad).
 # Applied to KSRC in place; a patch already in the tree is skipped, one that fits neither way stops us.
+# A-130 (2026-12-19): check AND apply with Buildroot's exact flags (-F0 -g0 -p1, no fuzz), so a
+# patch that only fits with fuzz stops us here instead of shipping a fuzzy kernel.
 for d in "$EXT/patches/linux-$BOARD" "$EXT/patches/linux-$BOARD-${KVER%%.*}"; do
   [ -d "$d" ] || continue
   for p in "$d"/*.patch; do
     [ -f "$p" ] || continue
-    if patch -d "$KSRC" -p1 -R -s -f --dry-run < "$p" >/dev/null 2>&1; then
+    if patch -d "$KSRC" -F0 -g0 -p1 -R -s -f --dry-run < "$p" >/dev/null 2>&1; then
       echo "   patch ${p#"$EXT"/}: already in the tree"
-    elif patch -d "$KSRC" -p1 -s -f --dry-run < "$p" >/dev/null 2>&1; then
-      patch -d "$KSRC" -p1 -s -f < "$p"; echo "   patch ${p#"$EXT"/}: applied"
+    elif patch -d "$KSRC" -F0 -g0 -p1 -s -f --dry-run < "$p" >/dev/null 2>&1; then
+      patch -d "$KSRC" -F0 -g0 -p1 -s -f < "$p"; echo "   patch ${p#"$EXT"/}: applied"
     else
       echo "patch ${p#"$EXT"/} does not apply to $KVER: refresh it (rule 7: don't force it)" >&2; exit 1
     fi
