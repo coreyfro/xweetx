@@ -24,9 +24,9 @@
   rebuilt on today's code: write it from smarty `output/sdimage-v02cy-9962eecd/beetx-v02cy-xo1.img`
   (N34's respin); skip `fd404f6c` — superseded (kept until K12 as the pre-N18 baseline). The intermediate
   `92d4c290` is gone (owner's N27 cleanup, 2026-12-19); the respin supersedes it — same recipe, newer tree.
-  (3) On agent: `grep -n -i -E "redact|mask|secret|sanitiz" ~/.hermes/config.yaml` and paste the output: Hermes's
-  secret masking is rewriting ordinary `name=value` text in its commands.
-  (4) The hand test, any time.
+  (3) The hand test, any time, on the SanDisk Ultra 32 GB A1 (not .152's current no-name card).
+  (4) Optional: run `tools/sdbench.py` (docs/SDBENCH.md) on the SanDisk Extreme PRO before it goes in a Pi, and the
+  same cards on a stock XO.
 * **XO-1 lockout, resolved (2026-12-19):** false alarm. Hermes had checked from smarty, whose key was never on
   the card. From agent it logs in fine; the XO-1 has been up since 2026-12-17 and the card is unchanged.
   Nothing needed from you.
