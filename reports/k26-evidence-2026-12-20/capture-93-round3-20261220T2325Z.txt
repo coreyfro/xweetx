@@ -1,0 +1,26 @@
+== nested shell.log (prev boot, 777B):
+
+(main.pyc:680): Wnck-WARNING **: 21:09:11.604: libwnck is designed to work in X11 only, no valid display found
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/lib/python3.14/site-packages/jarabe/main.py", line 385, in <module>
+  File "/usr/lib/python3.14/site-packages/jarabe/main.py", line 347, in main
+  File "/usr/lib/python3.14/site-packages/jarabe/main.py", line 207, in _start_window_manager
+AttributeError: 'NoneType' object has no attribute 'connect'
+
+(metacity:692): metacity-WARNING **: 21:09:11.975: Option “--no-composite” is deprecated, use the “--compositor” instead.
+
+(metacity:692): metacity-CRITICAL **: 21:09:11.979: Unable to open X display :0
+== top shell.log again (658B):
+
+(metacity:327): metacity-WARNING **: 21:18:52.637: Option “--no-composite” is deprecated, use the “--compositor” instead.
+_IceTransmkdir: ERROR: euid != 0,directory /tmp/.ICE-unix will not be created.
+1797801548.602539 ERROR root: Error opening /sys/devices/platform/i8042/serio1/hgpk_mode for writing: [Errno 13] Permission denied: '/sys/devices/platform/i8042/serio1/hgpk_mode'
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+== session dbus addr:
+== system ListNames:
+== sleep-5 parent:
+(gone)
+== xo-serial-console head:

@@ -1,0 +1,40 @@
+===== 192.168.3.93:
+tty_active=tty1
+fb_blank=4
+dcon.power=
+dcon.resumeline=898
+dcon.sleep=0
+dcon.freeze=0
+dcon.mode=0069
+dcon.monochrome=0
+bl=7/15
+-- dcon dmesg:
+[   15.702383] olpc_dcon: loading out-of-tree module taints kernel.
+[   15.721494] olpc_dcon 0-000d: DCON version 2
+[   15.723916] olpc_dcon 0-000d: display was frozen by firmware; released
+[   15.724771] olpc_dcon 0-000d: ready (XO-1, freeze disabled)
+-- fb dmesg:
+[    0.306321] lxfb 0000:00:01.1: vgaarb: deactivate vga console
+[    0.312388] lxfb 0000:00:01.1: 16384 KB of video memory at 0xfd000000
+[    0.356146] Console: switching to colour frame buffer device 100x40
+[    0.379246] fb0: Geode LX frame buffer device
+===== 192.168.3.152:
+tty_active=tty1
+fb_blank=4
+dcon.power=
+dcon.resumeline=898
+dcon.sleep=0
+dcon.freeze=0
+dcon.mode=0069
+dcon.monochrome=0
+bl=15/15
+-- dcon dmesg:
+[   15.251608] olpc_dcon: loading out-of-tree module taints kernel.
+[   15.273642] olpc_dcon 0-000d: DCON version 2
+[   15.278777] olpc_dcon 0-000d: display was frozen by firmware; released
+[   15.281657] olpc_dcon 0-000d: ready (XO-1, freeze disabled)
+-- fb dmesg:
+[    0.305112] lxfb 0000:00:01.1: vgaarb: deactivate vga console
+[    0.306315] lxfb 0000:00:01.1: 16384 KB of video memory at 0xfd000000
+[    0.349740] Console: switching to colour frame buffer device 100x40
+[    0.372755] fb0: Geode LX frame buffer device
