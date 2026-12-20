@@ -14,6 +14,14 @@ Built N31 2026-12-19, `FRESH=1 DEDICATED -j12`, `n31 exit 0` 13:16:15 UTC.
 bench card, **[build]** = build-time postcheck/gate on the built image. Compiled 2026-12-20
 (cron-0030) from the repo records; sources named per row.
 
+**Panel-visibility caveat (A-161, added 2026-12-20 cron-1300):** wherever this pack cites
+**73d61 / 7.3.9** boot evidence, the evidence is kernel-level (boots, banners, timings, memory,
+DCON sysfs state, framebuffer CONTENT in memory). Nothing here claims 7.3 *shows Sugar on the
+panel* — K19's fb-read and DCON-sysfs checks cannot see the panel, and O14 line 9 (owner's
+second XO-1, 7.3.9 O-key boot, 2026-12-20) **FAILED**: black panel updating only on X-VT
+re-entry (`reports/o14-handtest-2026-12-20.md`; K26 open, diagnosis held pending access).
+A 7.3 panel claim requires a person's eyes (O14-style) on the specific build.
+
 ## 1. The claim table
 
 | # | Claim | Evidence so far (basis) | Still pending | Pass condition |
