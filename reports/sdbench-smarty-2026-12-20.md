@@ -41,3 +41,10 @@ say nothing about the XO-1. What carries over is the card's own latency for smal
   gets auto-mounted afterwards.
 - The summary gains a max-latency column and two notes: seq_read_4k is buffered with readahead, and "busy CPU"
   counts the whole machine, which is noise on smarty.
+
+## Correction (2026-12-20, after the first stock-XO run)
+
+The `rand_read_64k` rows above measured sixteen 4 KiB reads, not one 64 KiB read: with readahead set to 0, the
+kernel issues a buffered 64 KiB read page by page (on smarty, 64k p50 ≈ 16 × the 4k p50; on the XO, 14.5 ms ≈
+16 × 0.91 ms). sdbench version 2 sets readahead to the request size during each random test. The 4 KiB rows are
+unaffected. Re-run a card with version 2 to get a real 64 KiB figure.
