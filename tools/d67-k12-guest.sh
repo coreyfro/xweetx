@@ -210,7 +210,7 @@ for _act in $ACTS; do
             if [ -n "$_cpid" ] && [ -r "/proc/$_cpid/smaps_rollup" ]; then
                 _pss=$(awk '$1=="Pss:"{print $2}' "/proc/$_cpid/smaps_rollup")
                 _rss=$(awk '$1=="Rss:"{print $2}' "/proc/$_cpid/smaps_rollup")
-                _uss=$(awk '$1=="Private_Clean"{c=$2} $1=="Private_Dirty"{d=$2} END{printf "%d", c+d}' "/proc/$_cpid/smaps_rollup")
+                _uss=$(awk '$1=="Private_Clean:"{c=$2} $1=="Private_Dirty:"{d=$2} END{printf "%d", c+d}' "/proc/$_cpid/smaps_rollup")
             fi
             csvline "$LABEL" LAUNCH "$_act" "$_att" "$_s" "${_pss:-}" "${_uss:-}" "${_rss:-}" "$_mf" "$_ma" "$_msf" "$_msc" "$_note" "$(date -u +%FT%TZ)"
             log "$_act: attempt $_att HIT in ${_s}s (client ${_cpid:-unfound}; pss ${_pss:-?} rss ${_rss:-?})"
