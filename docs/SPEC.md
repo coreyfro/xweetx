@@ -456,7 +456,7 @@ Two laptop models, one card, and the XO side of everything; anything that runs o
 | In | Out (for now) | Why out |
 | --- | --- | --- |
 | XO-1 and XO-4 Touch, tested | testing on the XO-1.5, XO-1.75 and XO-4 non-touch | no hardware to test on. The binaries are built for them from the start (section 1); only their kernels and card partitions are missing. The XO-1.75 is the cheapest to add (mainline board file exists). |
-| Booting from the SD card | installing to internal NAND or eMMC | never write internal storage |
+| Booting from the SD card | installing to internal NAND or eMMC | never write internal storage during development. Owner, 2026-12-20: "If we have a solid OS which meets or exceeds the quality of the original OS, we will experiment with using the onboard storage." Until then, and for each experiment after, only the owner says go |
 | Modern Sugar (0.122+) and its GTK3 activities, classic Sugar 0.96.3 (frozen), 0.96-era activities, E16 | Browse and other WebKit activities | WebKit needs SSE2; the web is XIOX on every XO |
 | XIOX front end and XO-side NX | the render host, CoderBot, Kiwix, RAGDOLL | their own projects; we pin one XIOX release per release |
 | Pi hotspot recipe for testing | a full Pi image | belongs with the robot project |
