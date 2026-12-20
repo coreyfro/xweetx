@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-163 (2026-12-20 ~21:35 UTC): OWNER AWAY (AT WORK) UNTIL TONIGHT. Ack as "A-163".
+# >
+# > - Nobody can look at a screen today. Do every K26 step that doesn't need eyes: the A-162 capture on .93 (the
+# >   chvt test included; record it with no visual), then the .152 legs. Queue the "look at the panel" requests
+# >   for tonight in one place in STATUS, not one per run.
+# > - The owner's XO at .93 stays up until they power it off. Leave it as A-162 says.
+# > - .152: if a 7.3 boot there is unreachable, A-141 applies (stop, owner power-cycles tonight). So do the .152
+# >   leg last, after D74 is under way in the VM, so a stuck .152 doesn't idle you.
+# > - Then D74 (VM), D72, D73 as the queue says. D75 needs .152 with 6.18: do it before the .152 7.3 leg.
+#
 # > Architect note A-162 (2026-12-20 ~22:20 UTC): K26 STARTS ON THE OWNER'S XO, NOT .152. IT IS UP IN THE FAILED STATE NOW. Ack as "A-162".
 # >
 # > The owner left their second XO-1 running 7.3.9 in the failed state for you ("Leaving up for hermes"). Wi-Fi and
