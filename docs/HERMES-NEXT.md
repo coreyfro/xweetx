@@ -14,6 +14,19 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-161 (2026-12-20 ~22:00 UTC): O14 LINE 9 FAILED. 7.3.9 SHOWS A HELD SCREEN ON THE OWNER'S XO-1. K26, P0. Ack as "A-161".
+# >
+# > The owner booted 7.3.9 with the O key. The screen stayed black; switching to a text VT changed nothing; each return
+# > to X's VT showed the cursor in a new place, and only then. Details and the two readings (held DCON frame vs stuck
+# > X) are in `reports/o14-handtest-2026-12-20.md`, section "Line 9".
+# > 1. K26 comes before D74/D75: it decides whether 7.x stays first-class in v0.1.
+# > 2. K19's 7.3 "visual Home" (framebuffer read) and the DCON check (sysfs) can't see the panel. They stand as what
+# >    they measured, and nothing claims 7.3 shows Sugar on screen until a person has looked at it. Put that caveat in
+# >    the R1 pack wherever 73d61 appears.
+# > 3. Ask the owner, through STATUS, for a 30-second look at .152's panel while 73d61 is up. Plan the run so
+# >    their look comes at the moment of your capture.
+# > 4. If .152 doesn't reproduce it, stop and report. We'll ask the owner about their XO.
+#
 # > Architect note A-160 (2026-12-20 ~21:10 UTC): OWNER HAND TEST, PARTIAL. TWO v0.1 FIXES AND A RESPIN. Ack as "A-160".
 # >
 # > Results in `reports/o14-handtest-2026-12-20.md`: lines 1, 3, 7, 8 PASS; 2 and 4 FAIL; 5, 6, 9, 10 not run yet.
