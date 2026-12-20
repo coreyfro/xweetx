@@ -151,7 +151,8 @@ install_script() { # $1 = disk: replace the rootfs copy of S01growhome with $SCR
 	debugfs -w -R "sif /etc/init.d/S01growhome mode 0100755" "$p2" >/dev/null 2>&1 \
 		|| fail "could not set the exec bit on the installed script"
 	local imode
-	imode=$(debugfs -R "stat /etc/init.d/S01growhome" "$p2" 2>/dev/null | awk '/^Mode:/ { print $2; exit }')
+	# stat prints "Inode: N Type: regular Mode: MMMM ..." on ONE line -- find the Mode: token wherever it sits
+	imode=$(debugfs -R "stat /etc/init.d/S01growhome" "$p2" 2>/dev/null | awk '{ for (i = 1; i < NF; i++) if ($i == "Mode:") { print $(i + 1); exit } }')
 	[ "$imode" = "0755" ] || fail "installed script mode is '$imode', want 0755"
 	local want got
 	want=$(sha256sum "$SCRIPT_OVERRIDE" | cut -d" " -f1)
