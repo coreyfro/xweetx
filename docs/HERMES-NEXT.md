@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-160 (2026-12-20 ~21:10 UTC): OWNER HAND TEST, PARTIAL. TWO v0.1 FIXES AND A RESPIN. Ack as "A-160".
+# >
+# > Results in `reports/o14-handtest-2026-12-20.md`: lines 1, 3, 7, 8 PASS; 2 and 4 FAIL; 5, 6, 9, 10 not run yet.
+# > 1. D74 (P0): the line 4 failure is the real one. Two quick double-clicks on a not-running Journal entry started 4-5
+# >    TurtleArt instances and froze the XO-1. A guard on pending launches, VM-proven.
+# > 2. D75 (P0, CARD on .152): line 2, the key dialog that didn't close. Trace where 0007's chain stops on real Wi-Fi.
+# >    No password is typed in this test.
+# > 3. N37 (P0): respin 199f048b with exactly those two Sugar fixes. The owner then reruns lines 2 and 4.
+# > Order: finish A-158/A-159 on .152 first (the intro, then the key recheck), then D74 in the VM and D75 on .152, then
+# > N37. Everything else waits behind these.
+#
 # > Architect note A-159 (2026-12-20 ~20:15 UTC): OWNER EVIDENCE, THE KEYS WORK ON A SECOND XO-1. Ack as "A-159".
 # >
 # > The owner wrote a v0.1 card for another XO-1 (not .152), went through first boot by hand, and reports: trackpad
