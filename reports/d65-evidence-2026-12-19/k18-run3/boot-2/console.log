@@ -1,0 +1,95 @@
+[    0.000000] Linux version 6.18.68-olpcmodern (redacted@smarty) (i586-buildroot-linux-musl-gcc.br_real (Buildroot 2026.02.3-dirty) 14.3.0, GNU ld (GNU Binutils) 2.44) #1 Sat Dec 19 11:56:25 PST 2026
+[    0.000000] Notice: NX (Execute Disable) protection missing in CPU!
+[    0.011486] 255MB LOWMEM available.
+[    0.018368] Kernel command line: console=ttyS0,115200 root=/dev/vda rw rootwait loglevel=6
+[    0.047646] L1TF: Kernel not compiled for PAE. No mitigation for L1TF
+[    0.107560] SCSI subsystem initialized
+[    0.159387] Initialise system trusted keyrings
+[    0.163758] Key type asymmetric registered
+[    0.163870] Asymmetric key parser 'x509' registered
+[    0.163968] Asymmetric key parser 'pkcs8' registered
+[    0.178543] virtio_blk virtio1: [vda] 3145728 512-byte logical blocks (1.61 GB/1.50 GiB)
+[    0.210115] cs5535-clockevt: Could not allocate MFGPT timer
+[    0.224077] Loading compiled-in X.509 certificates
+[    0.236023] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    0.251788] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    0.254301] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    0.256923] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    0.260029] check access for rdinit=/init failed: -2, ignoring
+D35T  1797737272. INIT-START
+mount: /boot: can't find LABEL=XOBOOT.
+mount: /home: can't find LABEL=xo-home.
+D35T 0.87 1797737272. RC-BEGIN
+D35T 0.89 1797737272. RC-START S01seedrng
+Saving 256 bits of non-creditable seed for next boot
+D35T 0.90 1797737272. RC-END S01seedrng
+D35T 0.91 1797737272. RC-START S01syslogd
+Starting syslogd: OK
+D35T 0.93 1797737272. RC-END S01syslogd
+D35T 0.94 1797737272. RC-START S02klogd
+Starting klogd: OK
+D35T 0.96 1797737272. RC-END S02klogd
+D35T 0.97 1797737272. RC-START S02sysctl
+Running sysctl: OK
+D35T 0.99 1797737272. RC-END S02sysctl
+D35T 1.00 1797737272. RC-START S02zram
+D35T 1.03 1797737272. RC-END S02zram
+D35T 1.04 1797737272. RC-START S03xo-kernel
+xo-kernel: /boot (the card's boot partition) is not mounted
+xo-kernel tidy failed
+xo-kernel: /boot (the card's boot partition) is not mounted
+xo-kernel guard failed
+D35T 1.06 1797737272. RC-END S03xo-kernel
+D35T 1.07 1797737272. RC-START S05avahi-setup.sh
+D35T 1.08 1797737272. RC-END S05avahi-setup.sh
+D35T 1.09 1797737272. RC-START S10udevd
+Starting udevd: OK
+[    2.118862] random: crng init done
+D35T 2.38 1797737273. RC-END S10udevd
+D35T 2.39 1797737273. RC-START S11modules
+Starting modules: [    2.418169] olpc_dcon: version magic '6.18.68-olpcmodern mod_unload GEODE ' should be '6.18.68-olpcmodern mod_unload 586MMX '
+[    2.418607] olpc_dcon: version magic '6.18.68-olpcmodern mod_unload GEODE ' should be '6.18.68-olpcmodern mod_unload 586MMX '
+modprobe: can't load module olpc_dcon (updates/olpc_dcon.ko): invalid module format
+OK
+D35T 2.41 1797737273. RC-END S11modules
+D35T 2.42 1797737273. RC-START S11syslog
+Starting syslogd: FAIL
+Starting klogd: FAIL
+D35T 2.43 1797737273. RC-END S11syslog
+D35T 2.44 1797737273. RC-START S12dcon-access
+D35T 2.45 1797737273. RC-END S12dcon-access
+D35T 2.45 1797737273. RC-START S30dbus-daemon
+Starting system dbus-daemon: OK
+D35T 2.50 1797737273. RC-END S30dbus-daemon
+D35T 2.51 1797737273. RC-START S40network
+Starting network: OK
+D35T 2.55 1797737273. RC-END S40network
+D35T 2.56 1797737273. RC-START S40xorg
+Starting Xorg: OK
+D35T 2.57 1797737273. RC-END S40xorg
+D35T 2.58 1797737273. RC-START S45NetworkManager
+Starting NetworkManager: OK
+D35T 2.75 1797737274. RC-END S45NetworkManager
+D35T 2.78 1797737274. RC-START S49chronyd
+Starting chronyd: OK
+D35T 2.90 1797737274. RC-END S49chronyd
+D35T 2.93 1797737274. RC-START S49sshkeys
+sshkeys: 1 key(s) installed from /boot/sshkeys.pub
+D35T 2.97 1797737274. RC-END S49sshkeys
+D35T 2.99 1797737274. RC-START S50avahi-daemon
+D35T 3.16 1797737274. RC-END S50avahi-daemon
+D35T 3.20 1797737274. RC-START S50dropbear
+Starting dropbear sshd: OK
+D35T 3.29 1797737274. RC-END S50dropbear
+D35T 3.32 1797737274. RC-START S90xweetx-session
+Starting the session launcher: OK
+D35T 3.36 1797737274. RC-END S90xweetx-session
+D35T 3.38 1797737274. RC-DONE
+D35T 3.40 1797737274. WATCH-START
+[   10.062728] clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+[   10.062987] clocksource:                       'pit' wd_nsec: 513572950 wd_now: eb6021ba wd_last: eb56c808 mask: ffffffff
+[   10.063089] clocksource:                       'tsc' cs_nsec: 511986516 cs_now: 716d0bd90 cs_last: 6bb6fe1ce mask: ffffffffffffffff
+[   10.063200] clocksource:                       Clocksource 'tsc' skewed -1586434 ns (-1 ms) over watchdog 'pit' interval of 513572950 ns (513 ms)
+[   10.063308] clocksource:                       'tsc' is current clocksource.
+[   10.064408] TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+[   10.064868] clocksource: Not enough CPUs to check clocksource 'tsc'.

@@ -1,0 +1,26 @@
+label,scenario,kind,key,pid,comm,role,pss_kb,uss_kb,rss_kb,mem_free_kb,mem_avail_kb,swap_free_kb,swap_cached_kb,zram_orig_kb,zram_compr_kb,zram_used_kb,pswpin,pswpout,launch_s,path,note,ts_utc
+VM,pre,sys,pre,,,,,,,49800,178440,124532,0,4,0,12,0,0,,,,2026-12-20T02:56:02Z
+VM,pre,proc,pre,195,python3,session,48715,37604,65948,49800,178440,124532,0,4,0,12,0,0,,,,2026-12-20T02:56:02Z
+VM,pre,proc,pre,181,python3,zygote,11399,8296,17656,49800,178440,124532,0,4,0,12,0,0,,,,2026-12-20T02:56:02Z
+VM,zygote-idle,sys,zygote-idle,,,,,,,49740,178404,124532,0,4,0,12,0,0,,,,2026-12-20T02:56:08Z
+VM,zygote-idle,proc,zygote-idle,195,python3,session,48715,37604,65948,49740,178404,124532,0,4,0,12,0,0,,,,2026-12-20T02:56:08Z
+VM,zygote-idle,proc,zygote-idle,181,python3,zygote,11399,8296,17656,49740,178404,124532,0,4,0,12,0,0,,,,2026-12-20T02:56:08Z
+VM,zygote-1,launch,zygote-1,,,,,,,,,,,,,,,,TIMEOUT,view-click,launch failed,2026-12-20T02:56:46Z
+VM,zygote-2,launch,zygote-2,,,,,,,,,,,,,,,,3.11,direct,,2026-12-20T02:56:49Z
+VM,zygote-2,sys,zygote-2,,,,,,,34336,163828,124532,0,4,0,12,0,0,,,,2026-12-20T02:56:54Z
+VM,zygote-2,proc,zygote-2,195,python3,session,44350,32960,66912,34336,163828,124532,0,4,0,12,0,0,,,,2026-12-20T02:56:54Z
+VM,zygote-2,proc,zygote-2,181,python3,zygote,8967,4568,17656,34336,163828,124532,0,4,0,12,0,0,,,,2026-12-20T02:56:54Z
+VM,zygote-2,proc,zygote-2,1549,M,zygote-child,22254,12444,42396,34336,163828,124532,0,4,0,12,0,0,,,,2026-12-20T02:56:55Z
+VM,zygote-2,proc,zygote-2,1421,python3,client,4310,3388,8300,34336,163828,124532,0,4,0,12,0,0,,,,2026-12-20T02:56:55Z
+VM,normal-1,launch,normal-1,,,,,,,,,,,,,,,,0.840,view-click,,2026-12-20T02:57:11Z
+VM,normal-1,sys,normal-1,,,,,,,35724,166068,124532,0,4,0,12,0,0,,,,2026-12-20T02:57:16Z
+VM,normal-1,proc,normal-1,195,python3,session,45488,33064,67996,35724,166068,124532,0,4,0,12,0,0,,,,2026-12-20T02:57:17Z
+VM,normal-1,proc,normal-1,2589,C,client,30179,19584,50800,35724,166068,124532,0,4,0,12,0,0,,,,2026-12-20T02:57:17Z
+VM,normal-2,launch,normal-2,,,,,,,,,,,,,,,,3.21,direct,,2026-12-20T02:57:20Z
+VM,normal-2,sys,normal-2,,,,,,,20428,151308,124532,0,4,0,12,0,0,,,,2026-12-20T02:57:25Z
+VM,normal-2,proc,normal-2,195,python3,session,42528,32680,68000,20428,151308,124532,0,4,0,12,0,0,,,,2026-12-20T02:57:25Z
+VM,normal-2,proc,normal-2,2589,C,client,27358,19248,51036,20428,151308,124532,0,4,0,12,0,0,,,,2026-12-20T02:57:25Z
+VM,normal-2,proc,normal-2,2887,M,client,23566,15788,46856,20428,151308,124532,0,4,0,12,0,0,,,,2026-12-20T02:57:25Z
+VM,restored,sys,restored,,,,,,,29876,160816,124532,0,4,0,12,0,0,,,,2026-12-20T02:57:34Z
+VM,restored,proc,restored,195,python3,session,50600,39180,68152,29876,160816,124532,0,4,0,12,0,0,,,,2026-12-20T02:57:34Z
+VM,restored,proc,restored,3769,python3,zygote,11281,8176,17596,29876,160816,124532,0,4,0,12,0,0,,,,2026-12-20T02:57:34Z

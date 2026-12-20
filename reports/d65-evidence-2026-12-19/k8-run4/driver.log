@@ -1,0 +1,56 @@
+[d65 2026-12-20T03:52:39Z] lane=k8 ev=/home/redacted/d65-results/20261220T035239Z-k8
+[d65] k8 lane: N28 image (/home/redacted/Build/Apps/buildroot/output/sdimage-v02zy-df34c341/input/xo1-rootfs.ext4), var-618, matrix on the VM copy
+vxo: started: qemu pid 1337331, display :17 (bridge 127.0.0.1:6017), ssh 127.0.0.1:2222
+vxo: watch: tail -f /home/redacted/d65-k8/run/console.log
+vxo: drive: tools/xo-xtest.py against :17   capture: vxo.sh shot
+[d65] SSH up; waiting for the Sugar session (jarabe) to come up
+[d65] jarabe up; settling 90 s (TCG; Home burst + zygote starter)
+[d65] staging k8-mem tools into the guest (/root/o12-tools)
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[d65] pre-flight: warming the AT-SPI tree (one ensure_list_view pass — D65 finding 1:
+[d65]   the first View launch after boot can time out while the tree settles;
+[d65]   run-2 showed the window can exceed a single 15 s retry, so warm first)
+[d65] preflight: LISTVIEW switched-unverified
+[d65] preflight: WAIT Calculate TIMEOUT
+[d65] running the full k8-mem matrix (K8_LABEL=VM)
+[d65] k8-mem rc=0 (log: /home/redacted/d65-results/20261220T035239Z-k8/k8-run.log)
+k8: zygote serving /tmp/sugar-zygote-1000.sock after preload
+k8: === summary (see /root/k8-mem/k8-mem-VM-20261220T035501Z.csv + /root/k8-mem/ev-VM-20261220T035501Z/meta.txt)
+== per-scenario aggregates (pss/uss kB summed over zygote+zygote-child+client)
+zygote-idle   procs=1 pss_sum=11331 uss_sum=8224 avail=170776 zram_used=12
+zygote-1      procs=3 pss_sum=39271 uss_sum=23980 avail=160420 zram_used=12
+zygote-2      procs=5 pss_sum=58726 uss_sum=39068 avail=143568 zram_used=12
+normal-1      procs=1 pss_sum=29940 uss_sum=19504 avail=169224 zram_used=12
+normal-2      procs=2 pss_sum=50742 uss_sum=35172 avail=151208 zram_used=12
+restored      procs=1 pss_sum=11276 uss_sum=8156 avail=160944 zram_used=12
+== launches
+zygote-1      view-click     0.828s  
+zygote-2      direct          3.20s  
+normal-1      view-click     0.813s  
+normal-2      direct          3.11s  
+== swap counters (cumulative pages since boot)
+pre           pswpin=0 pswpout=0
+zygote-idle   pswpin=0 pswpout=0
+zygote-1      pswpin=0 pswpout=0
+zygote-2      pswpin=0 pswpout=0
+normal-1      pswpin=0 pswpout=0
+normal-2      pswpin=0 pswpout=0
+restored      pswpin=0 pswpout=0
+k8: CSV: /root/k8-mem/k8-mem-VM-20261220T035501Z.csv
+k8: evidence: /root/k8-mem/ev-VM-20261220T035501Z
+k8: === done (label=VM)
+[d65] pulling guest evidence (/root/k8-mem)
+[d65] pull: manifest=11 local=11
+[d65] CSV: /home/redacted/d65-results/20261220T035239Z-k8/guest/k8-mem-VM-20261220T035501Z.csv (33 lines)
+vxo: power-down timed out; TERM
+vxo: stopped (rootfs copy kept in /home/redacted/d65-k8; rm -rf /home/redacted/d65-k8 for a clean slate)
+D65 k8 done: FAIL=0
+D65 k8 done: FAIL=0

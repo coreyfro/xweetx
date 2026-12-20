@@ -1,0 +1,15 @@
+CALIB map_state_off=68 display=10.0.2.2:17
+WATCH-BEGIN 4.07 1797735932.382 display=10.0.2.2:17 pid=442
+WNEW 10.35 1797735938.661 wid=a0000a pid= cls='' name='' aid= bundle= wtype=
+WNEW 10.59 1797735938.896 wid=a0000b pid=( cls='metacityMetacity' name='metacity' aid= bundle= wtype=
+WNEW 10.60 1797735938.912 wid=a0000c pid= cls='' name='' aid= bundle= wtype=
+WNEW 11.57 1797735939.883 wid=800002 pid=� cls='main.pycMain.pyc' name='main.pyc' aid= bundle= wtype=
+WNEW 11.62 1797735939.932 wid=800003 pid= cls='' name='' aid= bundle= wtype=
+WNEW 13.71 1797735942.019 wid=80000a pid=� cls='' name='main.pyc' aid= bundle= wtype=
+WNEW 13.72 1797735942.027 wid=80002c pid=� cls='' name='main.pyc' aid= bundle= wtype=
+WNEW 13.72 1797735942.034 wid=80002f pid=� cls='' name='main.pyc' aid= bundle= wtype=
+WNEW 13.73 1797735942.043 wid=800032 pid=� cls='' name='main.pyc' aid= bundle= wtype=
+WNEW 13.74 1797735942.049 wid=800035 pid=� cls='' name='main.pyc' aid= bundle= wtype=
+WNEW 13.75 1797735942.056 wid=800038 pid=� cls='' name='main.pyc' aid= bundle= wtype=
+WNEW 13.75 1797735942.062 wid=80003b pid=� cls='' name='main.pyc' aid= bundle= wtype=
+WNEW 13.76 1797735942.067 wid=80003e pid=� cls='' name='main.pyc' aid= bundle= wtype=

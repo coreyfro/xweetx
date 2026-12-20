@@ -1,0 +1,96 @@
+[d65 2026-12-20T03:25:53Z] lane=k18 ev=/home/redacted/d65-results/20261220T032553Z-k18
+[d65] k18 lane: N32 image (/home/redacted/Build/Apps/buildroot/output/sdimage-k18-ed871354/input/xo1-rootfs.ext4), var-618, 3 cold boots, D35 method
+[d65] setup boot: create the copy + vxo.sh's own injection, then stop
+vxo: rootfs copy made (sparse) from /home/redacted/Build/Apps/buildroot/output/sdimage-k18-ed871354/input/xo1-rootfs.ext4
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+vxo: seeding the intro as done (D40): keyfile + owner keypair, copy only
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+vxo: seeded: keyfile (nick=Hermes, 2nd Grade) + owner.key pair + GSETTINGS_BACKEND=keyfile
+vxo: injected: /boot/sshkeys.pub + xweetx-session shim + vxo-session (copy only)
+vxo: started: qemu pid 1330290, display :17 (bridge 127.0.0.1:6017), ssh 127.0.0.1:2222
+vxo: watch: tail -f /home/redacted/d65-k18/run/console.log
+vxo: drive: tools/xo-xtest.py against :17   capture: vxo.sh shot
+vxo: power-down timed out; TERM
+vxo: stopped (rootfs copy kept in /home/redacted/d65-k18; rm -rf /home/redacted/d65-k18 for a clean slate)
+[d65] d35-injecting the copy (INIT-START marker, marked rcS, window watcher)
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+inittab INIT-START verified
+D35 INJECT DONE
+[d65] boot 1/3: starting
+vxo: started: qemu pid 1330573, display :17 (bridge 127.0.0.1:6017), ssh 127.0.0.1:2222
+vxo: watch: tail -f /home/redacted/d65-k18/run/console.log
+vxo: drive: tools/xo-xtest.py against :17   capture: vxo.sh shot
+[d65] boot 1: first jarabe window seen; waiting Home quiescence (WNEW count stable 20 s — D35 rule)
+[d65] boot 1: staging F5 tools + session env
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[d65] boot 1: pressing F5 (epoch 1797737230; Journal windows before: 1)
+/home/redacted/d65-results/20261220T032553Z-k18/boot-1/screen.png
+vxo: power-down timed out; TERM
+vxo: stopped (rootfs copy kept in /home/redacted/d65-k18; rm -rf /home/redacted/d65-k18 for a clean slate)
+boot=1
+markers:
+D35T 0.88 1797737194. RC-BEGIN
+D35T 3.19 1797737196. RC-DONE
+D35T 4.31 1797737197. SESSION-EXEC route-wait=1s
+first-jarabe-window=WNEW 11.62 1797737204.934 wid=800002 pid=� cls='main.pycMain.pyc' name='main.pyc' aid= bundle= wtype=
+journal-pre=1 journal-post=1 f5-confirmed=1
+shelllog-tracebacks=0 console-tracebacks=0
+0
+[d65] boot 2/3: starting
+vxo: started: qemu pid 1331108, display :17 (bridge 127.0.0.1:6017), ssh 127.0.0.1:2222
+vxo: watch: tail -f /home/redacted/d65-k18/run/console.log
+vxo: drive: tools/xo-xtest.py against :17   capture: vxo.sh shot
+[d65] boot 2: first jarabe window seen; waiting Home quiescence (WNEW count stable 20 s — D35 rule)
+[d65] boot 2: staging F5 tools + session env
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[d65] boot 2: pressing F5 (epoch 1797737313; Journal windows before: 1)
+/home/redacted/d65-results/20261220T032553Z-k18/boot-2/screen.png
+vxo: power-down timed out; TERM
+vxo: stopped (rootfs copy kept in /home/redacted/d65-k18; rm -rf /home/redacted/d65-k18 for a clean slate)
+boot=2
+markers:
+D35T 0.87 1797737272. RC-BEGIN
+D35T 3.38 1797737274. RC-DONE
+D35T 4.49 1797737275. SESSION-EXEC route-wait=1s
+first-jarabe-window=WNEW 11.76 1797737283.065 wid=800002 pid=� cls='main.pycMain.pyc' name='main.pyc' aid= bundle= wtype=
+journal-pre=1 journal-post=1 f5-confirmed=1
+shelllog-tracebacks=0 console-tracebacks=0
+0
+[d65] boot 3/3: starting
+vxo: started: qemu pid 1331663, display :17 (bridge 127.0.0.1:6017), ssh 127.0.0.1:2222
+vxo: watch: tail -f /home/redacted/d65-k18/run/console.log
+vxo: drive: tools/xo-xtest.py against :17   capture: vxo.sh shot
+[d65] boot 3: first jarabe window seen; waiting Home quiescence (WNEW count stable 20 s — D35 rule)
+[d65] boot 3: staging F5 tools + session env
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+[d65] boot 3: pressing F5 (epoch 1797737390; Journal windows before: 1)
+/home/redacted/d65-results/20261220T032553Z-k18/boot-3/screen.png
+vxo: power-down timed out; TERM
+vxo: stopped (rootfs copy kept in /home/redacted/d65-k18; rm -rf /home/redacted/d65-k18 for a clean slate)
+boot=3
+markers:
+D35T 0.87 1797737354. RC-BEGIN
+D35T 3.27 1797737356. RC-DONE
+D35T 4.38 1797737357. SESSION-EXEC route-wait=1s
+first-jarabe-window=WNEW 11.60 1797737364.903 wid=800002 pid=� cls='main.pycMain.pyc' name='main.pyc' aid= bundle= wtype=
+journal-pre=1 journal-post=1 f5-confirmed=1
+shelllog-tracebacks=0 console-tracebacks=0
+0
+lane=k18 src=/home/redacted/Build/Apps/buildroot/output/sdimage-k18-ed871354/input/xo1-rootfs.ext4 boots=3 passed=3
+kernel=var-618 (3c7a5e807fa0ba622106dd83d9c9b7ac45dd3b3cd34980973c599b5273986c2b)
+D65 k18 done: FAIL=0 (passed 3/3)

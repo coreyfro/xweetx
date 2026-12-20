@@ -1,0 +1,3 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+WIN 800041 aid=3cf04298b7b7ce8bf32b0e7ff5b9549e503acf44 bundle=org.laptop.JournalActivity wtype= cls=main.pycMain.pyc name=Journal
+COUNT 1
