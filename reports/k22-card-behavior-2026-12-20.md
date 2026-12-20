@@ -3,7 +3,7 @@
 **Date:** 2026-12-20, cron-0100 session (~01:05–02:05 PST / 09:05–10:05 UTC)
 **Runner:** Hermes (systems agent), Raspberry Pi 5 (agent) → SSH root@192.168.3.152 (`xo1-sys`)
 **Machine:** XO-1, kernel 6.18.66-olpcmodern i586, BEETX 2026.02.3-dirty, uptime 2d12h at start, load 0.00
-**Card:** the current .152 card — 29.8 GiB (32,026,656,768 B), RCA 0xb368, CID `2842452020202020100000073c003100` (the K20 card; no-name/rebranded per K20 §1 + A-148 §1.c)
+**Card:** the current .152 card — 29.8 GiB (32,026,656,768 B), RCA 0xb368, CID `2842452020202020100000073c003100` (the K20 card; no-name/rebranded per K20 §1 + A-148 §1.c — **now identified as the owner's Patriot 32, MID 0x28 "BE" — A-155 §1; see `reports/sdbench-xo1-stock-2026-12-20.md`**)
 **Rules:** READ-ONLY throughout — O_DIRECT/O_RDONLY reads of `/dev/mmcblk0` plus sysfs/procfs reads only; nothing written on the card or the XO. Identity verified before and after (i586, os-release, MAC `10:9a:dd:42:c6:4d`, partition layout). Lock: `xo-lock take systems "cron 0100 K22 …" --ttl 120` at ~01:16 PST; a second short take for the k22c follow-up; released after each, `xo-lock show` → free. boot_id `80b71024-a2b2-4d0c-b2bf-d4e958a6d5ec` identical at start, between, and end (no reboot). Owner not at the XO (`who` empty). No launch, no card writes, no capacity probe (A-148 §1.c).
 
 ## TL;DR
