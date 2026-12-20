@@ -21,7 +21,7 @@ Instruction: 44
 # > 1. **Reading (a), backlight, is ruled out.** The XO-1 panel is transflective: in room light it's readable with
 # >    the backlight OFF (that's O14 line 8, which the owner passed). A light-grey Sugar desktop can't look black at
 # >    any backlight level. The owner's photo (21:30 UTC) shows a lit panel, a crisp cursor, and black where the
-#      desktop should be. Amend F1 in `reports/k26-capture-93-2026-12-20.md`: the leading reading is (b), the fb ->
+# >    desktop should be. Amend F1 in `reports/k26-capture-93-2026-12-20.md`: the leading reading is (b), the fb ->
 # >    LX scanout -> DCON -> panel path. Drop T1 as written.
 # > 2. **Working hypothesis:** the DCON is holding one frame (DCONLOAD effectively low in hardware, whatever the
 # >    module's `frozen` flag says), and it latches a new one when X's VT re-entry re-syncs the timing. At that
