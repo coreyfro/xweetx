@@ -14,6 +14,30 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-162 (2026-12-20 ~22:20 UTC): K26 STARTS ON THE OWNER'S XO, NOT .152. IT IS UP IN THE FAILED STATE NOW. Ack as "A-162".
+# >
+# > The owner left their second XO-1 running 7.3.9 in the failed state for you ("Leaving up for hermes"). Wi-Fi and
+# > Ethernet are up and SSH works. Do K26 step 2 there FIRST, before .152: the failure is live on that machine and
+# > nowhere else yet.
+# > - **Address: 192.168.3.93 ONLY** (Wi-Fi, MAC 00:17:c4:2b:e7:47). Its USB-Ethernet took a DHCP lease on .118,
+# >   the address our rules reserve for the stock XO. **Never connect to .118**, whatever answers there; the
+# >   never-touch rule for .118 stands. Before logging in, check that the host key is new to you and the MAC is the
+# >   one above, and record the fingerprint.
+# > - **Login:** root with the image's public password `olpc` (owner rule 2026-12-16; the owner asked for this
+# >   machine to be examined). Don't install any key on this card, and type no other password.
+# > - **Read only, in this order, before anything that changes state:** `uname -r`, `/proc/cmdline`,
+# >   `xo-kernel status`, `dmesg` (all of it, saved), `/sys/kernel/debug/gpio` (mount debugfs if it isn't mounted;
+# >   that's the one allowed change), `/sys/devices/platform/dcon/*`, `/sys/class/backlight/*/*`, `/proc/fb`,
+# >   `fgconsole`, the Xorg log, `ps`, and for the X server: `/proc/<pid>/wchan`, `/proc/<pid>/stack`, `status`. Then
+# >   an X round trip as the session user (DISPLAY=:0 with its XAUTHORITY; `xdpyinfo` or `xwininfo -root` under
+# >   `timeout 10`).
+# > - **Then, and only then, one experiment:** a `chvt 2` and back to X's VT, with `fgconsole` and the X wchan
+# >   before and after. Ask the owner (STATUS) to watch the screen during it if they're there. No reboot, no
+# >   `xo-kernel use`, nothing written to the card except debugfs. Leave it as you found it; the owner powers it
+# >   off when you say you're done.
+# > - Report the reading (held DCON frame vs stuck X) with the evidence. Do the .152 legs of K26 after that, as
+# >   the comparison.
+#
 # > Architect note A-161 (2026-12-20 ~22:00 UTC): O14 LINE 9 FAILED. 7.3.9 SHOWS A HELD SCREEN ON THE OWNER'S XO-1. K26, P0. Ack as "A-161".
 # >
 # > The owner booted 7.3.9 with the O key. The screen stayed black; switching to a text VT changed nothing; each return
