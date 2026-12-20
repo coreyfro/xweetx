@@ -144,6 +144,15 @@ install_script() { # $1 = disk: replace the rootfs copy of S01growhome with $SCR
 	debugfs -w -R "rm /etc/init.d/S01growhome" "$p2" >/dev/null 2>&1 || true
 	debugfs -w -R "write $SCRIPT_OVERRIDE /etc/init.d/S01growhome" "$p2" >/dev/null 2>&1 \
 		|| fail "script install into p2 failed"
+	# debugfs write does NOT carry the exec bit (the inode lands 0664/0644
+	# regardless of the source file's mode -- proven 2026-12-20: a 0644
+	# override made the guest's rcS say "Permission denied" and the whole
+	# suite fail with empty logs); force 0755 and verify by inode.
+	debugfs -w -R "sif /etc/init.d/S01growhome mode 0100755" "$p2" >/dev/null 2>&1 \
+		|| fail "could not set the exec bit on the installed script"
+	local imode
+	imode=$(debugfs -R "stat /etc/init.d/S01growhome" "$p2" 2>/dev/null | awk '/^Mode:/ { print $2; exit }')
+	[ "$imode" = "0755" ] || fail "installed script mode is '$imode', want 0755"
 	local want got
 	want=$(sha256sum "$SCRIPT_OVERRIDE" | cut -d" " -f1)
 	got=$(debugfs -R "cat /etc/init.d/S01growhome" "$p2" 2>/dev/null | sha256sum | cut -d" " -f1)
