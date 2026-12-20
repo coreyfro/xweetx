@@ -64,12 +64,26 @@ a /home seeded with 2000 D41-style Journal entries) leaves the seed intact and
 the grow finishing; the hand-grown card left untouched; a card with < 512 MiB
 tail skipped. Results: see the report (PENDING rows filled in as scenarios
 complete).
+
+UPDATE (v5, 2026-12-20, cron-0530 proof run): the VM proof found one more
+image/toolchain quirk, and the script now handles it. On this image family a
+freshly built ext4 (orphan_file + extra_isize + metadata_csum_seed) makes
+resize2fs 1.47.3 demand "e2fsck -f first" even when the filesystem is CLEAN
+after umount (dumpe2fs state: clean; dmesg silent; e2fsck -fp then finds
+NOTHING, rc=0 -- and the very next resize2fs grows fine; all proved inside
+the guest). try_resize() therefore runs resize2fs, and ONLY if it refuses,
+one e2fsck -fp preen pass (safe fixes only; rc >= 2 or a missing e2fsck
+defers the grow to the next boot) and one retry. Healthy filesystems never
+see e2fsck, so A-150's no-unconditional-fsck property is preserved.
+Evidence and numbers: reports/d71-growhome-2026-12-20.md (diagnostic
+section). The script is now 392 lines.
+
 diff --git a/board/common/rootfs-overlay/etc/init.d/S01growhome b/board/common/rootfs-overlay/etc/init.d/S01growhome
 new file mode 100755
-index 0000000..2e685c8
+index 0000000..ac9c880
 --- /dev/null
 +++ b/board/common/rootfs-overlay/etc/init.d/S01growhome
-@@ -0,0 +1,369 @@
+@@ -0,0 +1,392 @@
 +#!/bin/sh
 +# SPDX-License-Identifier: GPL-2.0-or-later
 +# S01growhome - D71 (TASKS.md row, architect A-149 + A-150 ruling): grow the
@@ -77,7 +91,8 @@ index 0000000..2e685c8
 +# v0.2 image. On v0.1 cards /home stays 256 MB (frozen; release-notes known
 +# issue 7 documents the manual grow); this script rides the v0.2 builds.
 +#
-+# The grow happens ONLINE in one boot, the growpart way (A-150):
++# The grow happens in ONE boot, the growpart way (A-150), with the filesystem
++# step offline for its own duration (kernel 6.18 note in step 3):
 +#   1. sfdisk --no-reread writes the grown MBR entry (sector 0 only; p1/p2
 +#      entries and the disk signature round-trip untouched, so
 +#      root=PARTUUID=4f4c5043-02 keeps working), verified by reading the
@@ -103,8 +118,10 @@ index 0000000..2e685c8
 +# Phase 2 is the fallback, the same offline-within-the-boot step: if a boot
 +# was cut short after step 1 (or the tools were missing), the next boot's
 +# fresh probe shows the grown partition and the script finishes step 3
-+# without steps 1-2. There is no e2fsck anywhere: every failure retries next
-+# boot, and a hand-grown card (release-notes known issue 7 procedure,
++# without steps 1-2. e2fsck runs ONLY when resize2fs asks for it (one
++# preen-and-retry inside try_resize below -- a VM-found quirk of freshly
++# built ext4 images, evidence in the report); every other failure retries
++# next boot, and a hand-grown card (release-notes known issue 7 procedure,
 +# filesystem already fills the partition) is left alone and never gets our
 +# marker.
 +#
@@ -138,7 +155,8 @@ index 0000000..2e685c8
 +# the log survives reboots. Phase events are also mirrored to /dev/console
 +# (visible on the serial line and in the QEMU capture), so while the grow
 +# runs on an XO-1 the serial line shows what is happening; nothing else
-+# waits on it (the session starts after rcS, /home stays mounted).
++# waits on it (the session starts after rcS; /home is offline only for the
++# seconds of the resize).
 +
 +PATH=/sbin:/bin:/usr/sbin:/usr/bin
 +LOG=/var/log/growhome.log
@@ -154,6 +172,25 @@ index 0000000..2e685c8
 +	echo "$(date '+%Y-%m-%d %H:%M:%S') S01growhome: $*" >>"$LOG" 2>/dev/null
 +	echo "S01growhome: $*" > /dev/console 2>/dev/null
 +	return 0
++}
++
++# resize2fs + ONE preen-and-retry. VM-found quirk (2026-12-20, this image
++# family): a freshly built ext4 with orphan_file + extra_isize +
++# metadata_csum_seed makes resize2fs 1.47.3 demand "e2fsck -f first" even
++# when the filesystem is clean after umount (dumpe2fs state: clean, dmesg
++# silent, e2fsck -fp then finds NOTHING, rc=0, and the very next resize2fs
++# grows fine -- proved in the guest, see reports/d71-growhome-2026-12-20.md).
++# Preen mode applies only safe fixes; rc >= 2 (intervention needed) or a
++# missing e2fsck means: return 1 and the caller defers the grow to the next
++# boot. No unconditional e2fsck: healthy filesystems never see it.
++try_resize() {
++	resize2fs "$HOMEDEV" >>"$LOG" 2>&1 && return 0
++	command -v e2fsck >/dev/null 2>&1 || return 1
++	note "resize2fs wants a check first; running e2fsck -fp once, then retrying"
++	e2fsck -fp "$HOMEDEV" >>"$LOG" 2>&1
++	rc=$?
++	[ "$rc" -le 1 ] || return 1
++	resize2fs "$HOMEDEV" >>"$LOG" 2>&1
 +}
 +
 +case "$1" in
@@ -325,7 +362,7 @@ index 0000000..2e685c8
 +	fi
 +	note "growing $HOMEDEV (/home unmounted for the resize; remounted below)"
 +	T0=$(date +%s)
-+	if resize2fs "$HOMEDEV" >>"$LOG" 2>&1; then
++	if try_resize; then
 +		T1=$(date +%s)
 +		FSINFO2=$(dumpe2fs -h "$HOMEDEV" 2>/dev/null)
 +		BC2=$(printf '%s\n' "$FSINFO2" | awk '/^Block count:/ { print $3; exit }')
@@ -355,7 +392,7 @@ index 0000000..2e685c8
 +		fi
 +	else
 +		mount /home >>"$LOG" 2>&1
-+		note "FAIL: resize2fs failed after umount; /home remounted unchanged - the grow retries at the next boot"
++		note "FAIL: the grow failed after umount (resize2fs + preen retry); /home remounted unchanged - it retries at the next boot"
 +	fi
 +elif [ "$P_SIZE" -gt "$GENIMAGE_HOME_SECTORS" ]; then
 +	# ------------------------------------------------------------------
@@ -403,7 +440,7 @@ index 0000000..2e685c8
 +		exit 0
 +	fi
 +	T0=$(date +%s)
-+	if resize2fs "$HOMEDEV" >>"$LOG" 2>&1; then
++	if try_resize; then
 +		T1=$(date +%s)
 +		FSINFO2=$(dumpe2fs -h "$HOMEDEV" 2>/dev/null)
 +		BC2=$(printf '%s\n' "$FSINFO2" | awk '/^Block count:/ { print $3; exit }')
@@ -432,7 +469,7 @@ index 0000000..2e685c8
 +		fi
 +	else
 +		mount /home >>"$LOG" 2>&1
-+		note "FAIL: the recovery resize failed; /home remounted unchanged, the grow retries at the next boot"
++		note "FAIL: the recovery resize failed (resize2fs + preen retry); /home remounted unchanged, the grow retries at the next boot"
 +	fi
 +else
 +	note "nothing to do: $PARTNAME is $P_SIZE sectors (the genimage fingerprint is $GENIMAGE_HOME_SECTORS)"
