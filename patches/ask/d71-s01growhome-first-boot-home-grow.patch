@@ -41,24 +41,32 @@ Proof (VM, never card): reports/d71-growhome-2026-12-20.md -- QEMU TCG boots of
 4 GiB and 64 GiB sparse test disks assembled from the D71 test build cover
 grow-once + survives-reboot, a hard power cut after phase 1 (completes at the
 next boot), and the hand-grown card left untouched.
-From a4adb6e6cc0b2ed9387158f78a5e562fc4461bcf Mon Sep 17 00:00:00 2001
+From 36308b03d9e05b06e4095687fc0c4b8fc58e208e Mon Sep 17 00:00:00 2001
 From: Corey McGuire <1592183+coreyfro@users.noreply.github.com>
-Date: Sun, 20 Dec 2026 03:00:03 -0800
+Date: Sun, 20 Dec 2026 03:55:35 -0800
 Subject: [PATCH] D71: S01growhome first-boot /home auto-grow for v0.2 +
  resize2fs/sfdisk packages
 
+Two-phase grow forced by kernel 6.18 BLKRRPART -EBUSY semantics (genhd.c
+disk_scan_partitions, bdev.c blkdev_get_part): phase 1 writes the grown MBR
+entry (sfdisk --no-reread) + readback verify on the first boot; phase 2 (next
+boot) umounts /home, e2fsck -f -p, resize2fs offline, remounts, writes
+/home/.growhome-done. Guards: 32-bit x86 (i?86) only, /home from a real
+partition via sysfs, MBR 0x55AA + disk sig 0x4f4c5043, home = last partition,
+genimage 256 MiB fingerprint + >= 512 MiB tail (phase 1), fs < partition
+(phase 2). Log: /var/log/growhome.log.
 ---
- .../rootfs-overlay/etc/init.d/S01growhome     | 274 ++++++++++++++++++
+ .../rootfs-overlay/etc/init.d/S01growhome     | 281 ++++++++++++++++++
  configs/xo1_defconfig                         |   5 +
- 2 files changed, 279 insertions(+)
+ 2 files changed, 286 insertions(+)
  create mode 100755 board/common/rootfs-overlay/etc/init.d/S01growhome
 
 diff --git a/board/common/rootfs-overlay/etc/init.d/S01growhome b/board/common/rootfs-overlay/etc/init.d/S01growhome
 new file mode 100755
-index 0000000..7f238f8
+index 0000000..5c4e9c0
 --- /dev/null
 +++ b/board/common/rootfs-overlay/etc/init.d/S01growhome
-@@ -0,0 +1,274 @@
+@@ -0,0 +1,281 @@
 +#!/bin/sh
 +# SPDX-License-Identifier: GPL-2.0-or-later
 +# S01growhome - D71 (TASKS.md row, architect A-149): grow the 256 MB /home
@@ -88,8 +96,8 @@ index 0000000..7f238f8
 +#
 +# Guards - any failing means: log why, exit 0, the boot continues, nothing
 +# is touched (a failed grow retries at the next boot):
-+#   * XO-1 only (uname -m = i586). Never run on an XO-4 layout until X-row
-+#     tests cover it. (The XO-4 puts root after home, so the last-partition
++#   * XO-1 only (uname -m matches i?86: 32-bit x86). Never run on an XO-4
++#     layout until X-row tests cover it. (The XO-4 puts root after home, so the last-partition
 +#     check below also refuses that layout - two independent gates.)
 +#   * /home is mounted from a real partition (resolved through sysfs, so any
 +#     naming works: mmcblk0p3 on the card, vda3 under QEMU).
@@ -136,8 +144,15 @@ index 0000000..7f238f8
 +*) exit 0 ;;
 +esac
 +
-+# XO-1 only; never the XO-4 (armv7) layout
-+[ "$(uname -m)" = "i586" ] || exit 0
++# XO-1 only: 32-bit x86 (uname -m matches i?86 -- the tree's default 32-bit
++# UTS_MACHINE is i386; the D62 variant kernel used for VM proofs reports
++# i686, so the gate is class-based, not string-exact). Never the XO-4
++# (armv7l) until X-row tests cover it; the last-partition guard below
++# independently refuses the XO-4 layout as well.
++case "$(uname -m)" in
++i?86) ;;
++*) exit 0 ;;
++esac
 +
 +# Once only: the completion marker lives in /home (survives reboots, visible
 +# to a human with ls -a /home)
