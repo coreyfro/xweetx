@@ -28,3 +28,11 @@ to `sshkeys.pub` when a ruling allows.
 ## Probe log
 
 _(append-only: date, XO, what was verified, result)_
+
+### 2026-12-20 — K24: .152 serial console check after the owner's cable reseat (A-153 §1) — NEGATIVE
+
+- **XO:** .152 (192.168.3.152; ping OK, 0% loss — the XO is powered). Serial-only check per K24: no SSH, no login, no password anywhere. Identity not re-verified (A-138) — not needed for a passive console check.
+- **Setup:** agent `/dev/ttyUSB0` → null-modem (owner reconnected ~16:30 UTC; dead since 12-15) → .152 console connector. `tools/xo_serial_broker.py`, one Enter press per rate, 5–8 s windows.
+- **Results:** @ **115200** (project default): status `unknown`; passive RX = 2 NUL bytes then silence; after one Enter: `\0\0#` within ~50 ms, then silence — no `login:`, no OFW `ok`, no kernel lines, ~22 s total. @ **9600**: absolute zero — 0 bytes received in both windows, no reaction to Enter.
+- **Verdict: RX dead at both rates** (the 115200 bytes are line-noise garbage, not a quiet console); **TX unconfirmed** (a powered XO answers Enter at its console rate — nothing did). The sparse garbage right after our TX could be crosstalk on a bad/floating line; a baud mismatch would more likely give continuous garbage and *some* reaction at the right rate. Most consistent with: cable/connector still faulty or not fully seated.
+- **Action per K24: stopped. The cable stays the owner's.** RELEASE-NOTES-v0.1.md known issue 5 UNCHANGED ("bench serial cable is dead"). **K19 has no console rescue path** until the owner reseats/replaces the cable and this check is re-run (physical side — the agent cannot reach the connector). Brokers stopped after each probe; ttyUSB0 free; captures were scratch-only (ephemeral) — facts recorded here.
