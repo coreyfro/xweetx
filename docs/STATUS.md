@@ -15,17 +15,16 @@
 * **smarty lost power at 21:37 UTC (2026-12-19)** with no shutdown and no error in its logs, 7 minutes into a full
   build; it came back about 4 minutes later and Hermes restarted the build. If you didn't power-cycle it, it's worth
   a look (power strip, PSU). Hermes stops on a second loss rather than retrying.
-* **When you're back (2026-12-19, owner out):** (1) write `sdimage-v02chat-199f048b` into the .152 XO-1 with
-  agent's key in `sshkeys.pub`; K19 starts as soon as it's in. (2) Optional, more XO-1s: `sdimage-v02cy-fd404f6c`
-  into a second one (K12); the zygote (N28) card is built and checked (O17); write it
-  from `output/sdimage-v02zy-9c8b228c/beetx-v02zy-xo1.img` (sha256
-  `df34c3412472270e97eaf778634f081df78ac81b15e03b14901453ac4a314781`, `sha256sum -c` OK —
-  the sha-named dir A-141 asked for, made 2026-12-19; never from the plain `sdimage-v02zy` one; keep
-  `sdimage-v02zy-d3b9ebb7` until K8 is done) — and the K18 (N32) card is READY too: smarty
-  `output/sdimage-k18-c5ef8603/beetx-v02chat-xo1.img`, postchecks + rootfs scoping diff green
-  2026-12-19 (O18). (3) On agent:
-  `grep -n -i -E "redact|mask|secret|sanitiz" ~/.hermes/config.yaml` and paste the output: Hermes's secret masking
-  is rewriting ordinary `name=value` text in its commands. (4) The hand test, any time.
+* **When you're back (owner out since 2026-12-19):**
+  (1) Write `sdimage-v02chat-199f048b` (v0.1) into the .152 XO-1 with agent's key in `sshkeys.pub`. The kernel
+  benchmark (K19) starts as soon as it's in; its dry run passed in the VM.
+  (2) Optional, more XO-1s, each with agent's key: the zygote card (O17, K8) and the K18 test card (O18, K18) are
+  built and checked. Hermes is renaming their folders to `sdimage-v02zy-df34c341` and `sdimage-k18-ed871354`
+  (named by image checksum, like the v0.1 card); write from those. The compiled-Sugar card (O7, K12) is being
+  rebuilt on today's code; skip `fd404f6c`.
+  (3) On agent: `grep -n -i -E "redact|mask|secret|sanitiz" ~/.hermes/config.yaml` and paste the output: Hermes's
+  secret masking is rewriting ordinary `name=value` text in its commands.
+  (4) The hand test, any time.
 * **XO-1 lockout, resolved (2026-12-19):** false alarm. Hermes had checked from smarty, whose key was never on
   the card. From agent it logs in fine; the XO-1 has been up since 2026-12-17 and the card is unchanged.
   Nothing needed from you.
