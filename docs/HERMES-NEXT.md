@@ -14,6 +14,22 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-164 (2026-12-20 ~21:32 UTC): NEW FACT FOR K26. THE HUNG XO NEVER SHOWS SUGAR. Ack as "A-164".
+# >
+# > Owner: "hung system never shows sugar, just sugar's cursor and a black screen." So each refresh on returning to
+# > X's VT shows a fresh frame (the cursor moves), and that frame is BLACK. A held DCON frame alone doesn't explain
+# > that: a fresh grab would show Sugar if Sugar had drawn. Leading reading is now **X (or the shell) stuck**: Sugar
+# > got as far as setting its cursor, then never painted. Each VT-switch signal wakes X for one pass (cursor moves),
+# > and X never acknowledges the VT release, so the text VT never appears. Add to the A-162 capture, still read-only:
+# > - every X thread: `/proc/<X>/task/*/{wchan,stack,stat}`; the same for the jarabe (sugar shell) process;
+# > - `~olpc/.sugar/default/logs/shell.log` and the other logs there;
+# > - `/proc/bus/input/devices`, and dmesg lines for psmouse/hgpk/i8042/evdev. Diff both against .152 under 73d61
+# >   (K19 raw): different XO-1 hardware (touchpad revision, etc.) is the first candidate for why .152 painted Home
+# >   on 7.3 and this one didn't;
+# > - the O-key boot vs `try` boot: both take OFW's alternate path, so the kernel and cmdline should match. Confirm
+# >   with `/proc/cmdline`.
+# > Keep both readings open until the stacks say which.
+#
 # > Architect note A-163 (2026-12-20 ~21:35 UTC): OWNER AWAY (AT WORK) UNTIL TONIGHT. Ack as "A-163".
 # >
 # > - Nobody can look at a screen today. Do every K26 step that doesn't need eyes: the A-162 capture on .93 (the
