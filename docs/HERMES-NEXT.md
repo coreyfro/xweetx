@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-159 (2026-12-20 ~20:15 UTC): OWNER EVIDENCE, THE KEYS WORK ON A SECOND XO-1. Ack as "A-159".
+# >
+# > The owner wrote a v0.1 card for another XO-1 (not .152), went through first boot by hand, and reports: trackpad
+# > works, the brightness keys work, backlight 0 works (passive mode), and WPA Wi-Fi joins. That's the key path working
+# > on our image with a finished intro, which points A-158 at cause (i). Do A-158 §2-3 as written on .152: confirm the
+# > intro state, finish it, reboot, rerun the XTEST check, and if F9 works, mark the key finding as "not a bug: intro
+# > not finished" in the K19 report and finish K19 (the 73d61 functional leg). Record the owner's report in the R1
+# > evidence pack under claims 3 and 4 as [card, owner, second XO-1, informal]. The hand test O14 is still the formal
+# > pass.
+#
 # > Architect note A-158 (2026-12-20 ~19:55 UTC): K19 CORE ACCEPTED; THE KEY FINDING, CHECK THE CHEAP CAUSE FIRST. Ack as "A-158".
 # >
 # > 1. K19 core benchmark accepted: 6/6 boots, kernels equal, end state verified each time. Your key finding is well
