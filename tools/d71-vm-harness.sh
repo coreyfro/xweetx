@@ -1,24 +1,32 @@
 #!/bin/sh
-# d71-vm-harness.sh - D71 (TASKS.md row, A-149): VM proof of the first-boot
-# /home auto-grow (S01growhome) on QEMU test disks. Runs on smarty.
+# d71-vm-harness.sh - D71 (TASKS.md row, A-149 + A-150 ruling): VM proof of
+# the first-boot /home auto-grow (S01growhome) on QEMU test disks.
+# Runs on smarty.
 #
 # usage: d71-vm-harness.sh <scenario> [options]
-#   scenario: a-grow-once | b-powercut | c-handgrown | d-smalltail | all
-#   --size 4|64      disk size in GiB for scenario a (default 4; 64 also run by "all")
+#   scenario: a-grow-once | b-powercut | c-handgrown | d-smalltail |
+#             e-kill-resize | all
+#   --size 4|64      disk size in GiB for scenario a (default 4)
 #   --port N         SSH hostfwd port (default 2223)
 #   --keep           keep the work dir (test disks + artifacts) after the run
 #
-# What this proves (per the D71 task text):
-#   a  a 4 GiB and a 64 GiB test disk grow /home exactly once and survive a
-#      reboot (phase 1 writes the MBR on boot 1; phase 2 resizes on boot 2;
-#      boot 3 is a logged no-op)
-#   b  a hard power cut (kill -9 of QEMU = pull the card) right after phase 1
-#      leaves a bootable system that completes the grow at the next boot
+# What this proves (D71 task text + A-150):
+#   a  a 4 GiB and a 64 GiB test disk grow /home to the full card IN ONE BOOT
+#      (sfdisk table write -> partx --update -> online resize2fs, /home stays
+#      mounted) and the second boot is a logged no-op; the grow duration is
+#      captured from the script's own elapsed-time logging
+#   b  a hard power cut (kill -9 of QEMU = pull the card) right after the
+#      table write leaves a bootable system that finishes the grow ONLINE at
+#      the next boot (phase-2 fallback)
 #   c  a card already grown by hand (the release-notes known issue 7
 #      procedure, executed here with host sfdisk + resize2fs) is left alone:
 #      no marker, no table change, /home untouched, boot succeeds
 #   d  a card with less than 512 MiB of unpartitioned space beyond /home is
 #      skipped by the guard (table untouched, /home stays 256 MB)
+#   e  (A-150) a kill DURING resize2fs on a 64 GiB disk whose /home carries a
+#      2000-entry D41-style Journal seed: the next boot mounts /home cleanly,
+#      the seed is intact (2000/2000 entry dirs) and the grow completes.
+#      Two cuts: +1 s and +5 s after the "growing ... online" console line.
 #
 # Everything is throwaway: the built image is copied first and never touched.
 # Test disks are sparse files truncated past the image end, so the tail is
@@ -28,7 +36,11 @@
 # mechanism the card's olpc.fth uses -- on -M pc -cpu pentium2 -m 256
 # (vxo.sh-proven QEMU settings). Serial goes to a log file; the operator
 # pubkey rides the extracted p1 FAT partition so the image's own
-# S49sshkeys opens dropbear for the guest-side checks.
+# S49sshkeys opens dropbear for the guest-side checks. Scenario e seeds the
+# p3 partition host-side with a generated N=2000 variant of
+# reports/d41-evidence/harness/d41-seed.py (paths rebased for a /home-rooted
+# filesystem) and pre-writes the completion marker via debugfs so boot 1 is a
+# no-op; the marker is then removed host-side before the kill runs.
 # Results from this harness are VM results, never card results.
 
 set -u
@@ -41,6 +53,7 @@ BUILT=$HOME/Build/Apps/buildroot/output/sdimage-v02chat/beetx-v02chat-xo1.img
 VAR618=$HOME/d62/kernels/var-618.xo1
 MCOPY=$HOME/Build/Apps/buildroot/output/xo1-v02chat/host/bin/mcopy
 PUBKEY=$HOME/.ssh/id_ed25519.pub
+SEED_SRC=$HOME/Build/Apps/xweetx/reports/d41-evidence/harness/d41-seed.py
 WORK=$HOME/d71-vm
 PORT=2223
 SIZE_A=4
@@ -71,13 +84,14 @@ log() { echo "[$(date '+%H:%M:%S')] $*"; }
 fail() { log "FAIL: $*"; exit 1; }
 
 need_tools() {
-	for t in qemu-system-i386 truncate sfdisk resize2fs dumpe2fs sha256sum dd ssh ssh-keyscan awk grep sed; do
+	for t in qemu-system-i386 truncate sfdisk resize2fs dumpe2fs debugfs sha256sum dd ssh awk grep sed python3; do
 		command -v "$t" >/dev/null 2>&1 || fail "$t missing on this host"
 	done
 	[ -x "$MCOPY" ] || fail "mcopy missing: $MCOPY (build the v02chat flavour first)"
 	[ -f "$BUILT" ] || fail "built image missing: $BUILT"
 	[ -f "$VAR618" ] || fail "variant kernel missing: $VAR618"
 	[ -f "$PUBKEY" ] || fail "operator pubkey missing: $PUBKEY"
+	[ -f "$SEED_SRC" ] || fail "d41 seeder missing: $SEED_SRC (scenario e)"
 }
 
 # ---------- disk assembly ---------------------------------------------------
@@ -170,6 +184,10 @@ table_of() { # $1 = disk file -> normalized partition lines on stdout
 	sfdisk -d "$1" 2>/dev/null | awk '/start=/ { gsub(/start=[ ]+/, "start="); gsub(/size=[ ]+/, "size="); sub(/^[^ ]+ :/, "PART"); print }'
 }
 
+guest_home_kb() { # -> /home size in 1K blocks (busybox df default)
+	guest "df -k /home | tail -1 | awk '{print \$2}'"
+}
+
 # ---------- scenarios -------------------------------------------------------
 
 scenario_a() { # $1 = size label (4 or 64)
@@ -177,84 +195,91 @@ scenario_a() { # $1 = size label (4 or 64)
 	local disk=$WORK/card-$tag.img
 	local art=$WORK/artifacts/$tag
 	mkdir -p "$art"
-	log "=== scenario $tag: grow once, survive reboots ($size GiB disk) ==="
+	log "=== scenario $tag: ONE boot grows to the full card ($size GiB disk; A-150) ==="
 	assemble "${size}G" "$disk"
 	inject_key "$disk"
 	table_of "$disk" > "$art/table-pre.txt"
 
-	# ---- boot 1: phase 1 (write the MBR entry) -------------------------
+	# ---- boot 1: table write + partx + online resize, all in this boot ---
 	start_vm "$disk"
 	wait_ssh 420 || { cp -f "$CONSOLE" "$art/console-boot1.log" 2>/dev/null; fail "$tag boot1: SSH never came up"; }
-	guest "df -h /home | tail -1" > "$art/df-boot1.txt"
+	guest_home_kb > "$art/home-kb-boot1.txt"
 	guest "cat /var/log/growhome.log 2>/dev/null" > "$art/growhome-boot1.log"
-	grep -q "phase 1 done" "$art/growhome-boot1.log" || { cp -f "$CONSOLE" "$art/console-boot1.log"; fail "$tag: phase 1 did not run on boot 1"; }
+	guest "cat /home/.growhome-done 2>/dev/null" > "$art/marker-boot1.txt"
+	grep -q "grown in one boot" "$art/growhome-boot1.log" || { cp -f "$CONSOLE" "$art/console-boot1.log"; fail "$tag: the one-boot grow did not complete on boot 1"; }
+	grep -q "one boot, no reboot needed" "$art/marker-boot1.txt" || fail "$tag: marker does not record the one-boot grow"
+	grep -o "resize2fs took [0-9]* s" "$art/growhome-boot1.log" > "$art/resize-took.txt" || fail "$tag: no elapsed-time line in the log"
+	log "$tag boot1 grow time: $(cat "$art/resize-took.txt")"
+	# conservative floor: the grown /home must be far bigger than 256 MB
+	# 4 GiB -> ~2.37 GiB home; 64 GiB -> ~62.5 GiB home
+	local min_kb
+	if [ "$size" = "4" ]; then min_kb=2000000; else min_kb=60000000; fi
+	[ "$(cat "$art/home-kb-boot1.txt")" -ge "$min_kb" ] || { fail "$tag: /home did not grow (home-kb=$(cat "$art/home-kb-boot1.txt"), want >= $min_kb)"; }
 	table_of "$disk" > "$art/table-boot1.txt"
 	grep -qE "size=[ ]*$((size * 2097152 - P3_START))," "$art/table-boot1.txt" \
 		|| { fail "$tag: p3 was not grown on disk after boot 1"; }
-	# p1/p2 lines must be untouched
 	head -2 "$art/table-boot1.txt" > "$art/.p12-boot1"
 	head -2 "$art/table-pre.txt" > "$art/.p12-pre"
 	diff "$art/.p12-boot1" "$art/.p12-pre" >/dev/null 2>&1 \
 		|| fail "$tag: a partition other than p3 changed after boot 1"
-	log "$tag boot1 ok: $(cat "$art/df-boot1.txt")"
+	log "$tag boot1 ok: /home = $(cat "$art/home-kb-boot1.txt") KiB"
 	kill_vm_quiet
 
-	# ---- boot 2: phase 2 (resize the filesystem) ------------------------
+	# ---- boot 2: marker -> logged no-op (A-150: "second boot does nothing")
 	start_vm "$disk"
 	wait_ssh 420 || { cp -f "$CONSOLE" "$art/console-boot2.log" 2>/dev/null; fail "$tag boot2: SSH never came up"; }
-	guest "df -h /home | tail -1" > "$art/df-boot2.txt"
-	guest "cat /home/.growhome-done 2>/dev/null" > "$art/marker-boot2.txt"
-	guest "cat /var/log/growhome.log 2>/dev/null" > "$art/growhome-boot2.log"
-	grep -q "phase 2 done" "$art/growhome-boot2.log" || { cp -f "$CONSOLE" "$art/console-boot2.log"; fail "$tag: phase 2 did not complete on boot 2"; }
-	grep -q "phase 1 done" "$art/growhome-boot2.log" || fail "$tag: boot 1's log line did not survive (the /var/log persistence assumption is wrong!)"
-	[ -s "$art/marker-boot2.txt" ] || fail "$tag: completion marker missing after boot 2"
+	guest "tail -1 /var/log/growhome.log" > "$art/growhome-boot2.log"
+	guest_home_kb > "$art/home-kb-boot2.txt"
+	grep -q "already grown (marker" "$art/growhome-boot2.log" || { cp -f "$CONSOLE" "$art/console-boot2.log"; fail "$tag: boot 2 did not take the marker no-op path"; }
+	[ "$(cat "$art/home-kb-boot2.txt")" = "$(cat "$art/home-kb-boot1.txt")" ] || fail "$tag: /home size changed on boot 2"
 	table_of "$disk" > "$art/table-boot2.txt"
-	diff "$art/table-boot1.txt" "$art/table-boot2.txt" >/dev/null || fail "$tag: the table changed during boot 2 (phase 2 must not touch it)"
-	log "$tag boot2 ok: $(cat "$art/df-boot2.txt")"
+	diff "$art/table-boot1.txt" "$art/table-boot2.txt" >/dev/null || fail "$tag: the table changed during boot 2"
 	kill_vm_quiet
-
-	# ---- boot 3: marker -> logged no-op ----------------------------------
-	start_vm "$disk"
-	wait_ssh 420 || { cp -f "$CONSOLE" "$art/console-boot3.log" 2>/dev/null; fail "$tag boot3: SSH never came up"; }
-	guest "df -h /home | tail -1" > "$art/df-boot3.txt"
-	guest "tail -1 /var/log/growhome.log" > "$art/growhome-boot3.log"
-	grep -q "already grown" "$art/growhome-boot3.log" || fail "$tag: boot 3 did not take the marker fast path"
-	diff "$art/df-boot2.txt" "$art/df-boot3.txt" >/dev/null || fail "$tag: /home size changed on boot 3"
-	kill_vm_quiet
-	cp -f "$CONSOLE" "$art/console-boot3.log" 2>/dev/null
-	log "=== scenario $tag PASS ==="
+	cp -f "$CONSOLE" "$art/console-boot2.log" 2>/dev/null
+	log "=== scenario $tag PASS ($(cat "$art/resize-took.txt"); /home = $(cat "$art/home-kb-boot2.txt") KiB) ==="
 }
 
 scenario_b() {
 	local disk=$WORK/card-b.img
 	local art=$WORK/artifacts/b
 	mkdir -p "$art"
-	log "=== scenario b: hard power cut right after phase 1 (4 GiB disk) ==="
+	log "=== scenario b: hard power cut right after the table write (4 GiB disk) ==="
 	assemble 4G "$disk"
 	inject_key "$disk"
 	table_of "$disk" > "$art/table-pre.txt"
 
-	# ---- boot 1: wait until phase 1 is on the card, then cut power -------
+	# ---- boot 1: wait until the table write is verified, then cut power ---
 	start_vm "$disk"
-	wait_serial "phase 1 done" 420 || { cp -f "$CONSOLE" "$art/console-boot1.log" 2>/dev/null; fail "b: phase 1 never ran"; }
+	wait_serial "table written" 420 || { cp -f "$CONSOLE" "$art/console-boot1.log" 2>/dev/null; fail "b: the table write never completed"; }
 	sleep 2
 	kill -9 "$(cat "$QEMU_PIDFILE" 2>/dev/null)" 2>/dev/null
 	rm -f "$QEMU_PIDFILE"
-	log "b: power cut issued right after phase 1 (QEMU killed -9, no shutdown)"
+	log "b: power cut issued right after the table write (QEMU killed -9, no shutdown)"
 	table_of "$disk" > "$art/table-after-cut.txt"
 	grep -qE "size=$((4 * 2097152 - P3_START))," "$art/table-after-cut.txt" || fail "b: the MBR write did not survive the cut"
 
-	# ---- boot 2: the grow completes ---------------------------------------
+	# ---- boot 2: the grow completes ONLINE (phase-2 fallback) -------------
 	start_vm "$disk"
 	wait_ssh 420 || { cp -f "$CONSOLE" "$art/console-boot2.log" 2>/dev/null; fail "b boot2: the cut-left system did not boot"; }
-	guest "df -h /home | tail -1" > "$art/df-boot2.txt"
-	guest "cat /home/.growhome-done 2>/dev/null" > "$art/marker-boot2.txt"
+	guest_home_kb > "$art/home-kb-boot2.txt"
 	guest "cat /var/log/growhome.log 2>/dev/null" > "$art/growhome-boot2.log"
-	grep -q "phase 2 done" "$art/growhome-boot2.log" || { cp -f "$CONSOLE" "$art/console-boot2.log"; fail "b: the grow did not complete after the cut"; }
-	[ -s "$art/marker-boot2.txt" ] || fail "b: marker missing after the cut recovery"
+	guest "cat /home/.growhome-done 2>/dev/null" > "$art/marker-boot2.txt"
+	# normal case: phase 2 finished the online grow. Degenerate case (the
+	# 4 GiB grow finished before the cut, i.e. within the 2 s window): the
+	# filesystem already fills the partition -> "left alone", no marker, but
+	# /home is still grown and the system boots. Both are safe states.
+	if grep -q "recovery complete" "$art/growhome-boot2.log"; then
+		[ -s "$art/marker-boot2.txt" ] || fail "b: recovery ran but the marker is missing"
+	elif grep -q "hand-grown card is left alone" "$art/growhome-boot2.log"; then
+		log "b: NOTE - the grow finished before the cut landed (degenerate but safe: fs fills partition, left alone, no marker)"
+	else
+		cp -f "$CONSOLE" "$art/console-boot2.log"
+		fail "b: boot 2 neither recovered nor recognised a complete filesystem"
+	fi
+	[ "$(cat "$art/home-kb-boot2.txt")" -ge 2000000 ] || fail "b: /home did not end up grown (home-kb=$(cat "$art/home-kb-boot2.txt"))"
 	kill_vm_quiet
 	cp -f "$CONSOLE" "$art/console-boot2.log" 2>/dev/null
-	log "=== scenario b PASS ($(cat "$art/df-boot2.txt")) ==="
+	log "=== scenario b PASS (/home = $(cat "$art/home-kb-boot2.txt") KiB) ==="
 }
 
 scenario_c() {
@@ -280,16 +305,17 @@ scenario_c() {
 
 	start_vm "$disk"
 	wait_ssh 420 || { cp -f "$CONSOLE" "$art/console-boot1.log" 2>/dev/null; fail "c: boot failed on a hand-grown card"; }
-	guest "df -h /home | tail -1" > "$art/df-boot1.txt"
+	guest_home_kb > "$art/home-kb-boot1.txt"
 	guest "cat /var/log/growhome.log 2>/dev/null" > "$art/growhome-boot1.log"
 	guest "ls -la /home/.growhome-done 2>&1" > "$art/marker-check.txt"
 	grep -q "hand-grown card is left alone" "$art/growhome-boot1.log" || { cp -f "$CONSOLE" "$art/console-boot1.log"; fail "c: the script did not recognise the hand-grown card"; }
 	grep -q "No such file" "$art/marker-check.txt" || fail "c: the script wrote a marker on a hand-grown card"
 	table_of "$disk" > "$art/table-post.txt"
 	diff "$art/table-pre.txt" "$art/table-post.txt" >/dev/null || fail "c: the script touched the table of a hand-grown card"
+	[ "$(cat "$art/home-kb-boot1.txt")" -ge 2000000 ] || fail "c: the hand-grow itself did not take (home-kb=$(cat "$art/home-kb-boot1.txt"))"
 	kill_vm_quiet
 	cp -f "$CONSOLE" "$art/console-boot1.log" 2>/dev/null
-	log "=== scenario c PASS ($(cat "$art/df-boot1.txt")) ==="
+	log "=== scenario c PASS (/home = $(cat "$art/home-kb-boot1.txt") KiB, untouched by the script) ==="
 }
 
 scenario_d() {
@@ -306,8 +332,8 @@ scenario_d() {
 
 	start_vm "$disk"
 	wait_ssh 420 || { cp -f "$CONSOLE" "$art/console-boot1.log" 2>/dev/null; fail "d: boot failed"; }
-	guest "df -h /home | tail -1" > "$art/df-boot1.txt"
 	guest "cat /var/log/growhome.log 2>/dev/null" > "$art/growhome-boot1.log"
+	guest "df -h /home | tail -1" > "$art/df-boot1.txt"
 	grep -q "skip: only" "$art/growhome-boot1.log" || { cp -f "$CONSOLE" "$art/console-boot1.log"; fail "d: the small-tail guard did not fire"; }
 	table_of "$disk" > "$art/table-post.txt"
 	diff "$art/table-pre.txt" "$art/table-post.txt" >/dev/null || fail "d: the table changed on a skipped card"
@@ -315,6 +341,135 @@ scenario_d() {
 	kill_vm_quiet
 	cp -f "$CONSOLE" "$art/console-boot1.log" 2>/dev/null
 	log "=== scenario d PASS ($(cat "$art/df-boot1.txt")) ==="
+}
+
+# ---------- scenario e: kill DURING resize2fs with a seeded journal ----------
+
+make_seeder() { # -> $WORK/d71-seed2000.py : d41-seed.py rebased for a
+	# /home-rooted partition image (paths /olpc/...) with N=2000
+	python3 - "$SEED_SRC" "$WORK/d71-seed2000.py" <<'PYEOF'
+import sys
+src, dst = sys.argv[1], sys.argv[2]
+s = open(src).read()
+subs = [
+    ("N = 200\n", "N = 2000\n"),
+    ("DS = '/home/olpc/.sugar/default/datastore'", "DS = '/olpc/.sugar/default/datastore'"),
+    ("HOME_DS_PARENT = '/home/olpc/.sugar/default'", "HOME_DS_PARENT = '/olpc/.sugar/default'"),
+    ("mkdir('/home/olpc')", "mkdir('/olpc')"),
+    ("mkdir('/home/olpc/.sugar')", "mkdir('/olpc/.sugar')"),
+    ("DBFS = '/sbin/debugfs'", "DBFS = '/usr/sbin/debugfs'"),
+    ("if zc != 20:", "if zc != N // 10:"),
+]
+for old, new in subs:
+    assert old in s, "seeder transformation target missing: %r" % old
+    s = s.replace(old, new, 1)
+open(dst, 'w').write(s)
+print("seeder generated:", dst)
+PYEOF
+	[ -f "$WORK/d71-seed2000.py" ] || fail "e: seeder generation failed"
+}
+
+p3_extract() { # $1 = disk, $2 = out file -> extract the (current) p3 contents
+	dd if="$1" of="$2" bs=512 skip=$P3_START count=$P3_SECTORS status=none || fail "e: extract p3 failed"
+}
+
+p3_writeback() { # $1 = p3 file, $2 = disk
+	dd if="$1" of="$2" bs=512 seek=$P3_START conv=notrunc status=none || fail "e: write p3 back failed"
+}
+
+e_verify_boot() { # $1 = tag, $2 = expected completion phrase (recovery complete|grown in one boot)
+	local tag=$1 want=$2
+	local art=$WORK/artifacts/e
+	guest "grep -E ' /home ' /proc/mounts" > "$art/mounts-$tag.txt"
+	grep -q " /home " "$art/mounts-$tag.txt" || { cp -f "$CONSOLE" "$art/console-$tag.log" 2>/dev/null; fail "e/$tag: /home did not mount cleanly after the cut"; }
+	if ! grep -qi "ext4-fs error\|EXT4-fs warning" "$CONSOLE" 2>/dev/null; then :; else
+		cp -f "$CONSOLE" "$art/console-$tag.log"; fail "e/$tag: kernel reported ext4 errors on /home"
+	fi
+	guest "cat /var/log/growhome.log 2>/dev/null" > "$art/growhome-$tag.log"
+	grep -q "$want" "$art/growhome-$tag.log" || { cp -f "$CONSOLE" "$art/console-$tag.log"; fail "e/$tag: the grow did not complete ($want not in the log)"; }
+	guest "cat /home/.growhome-done 2>/dev/null" > "$art/marker-$tag.txt"
+	[ -s "$art/marker-$tag.txt" ] || fail "e/$tag: completion marker missing"
+	guest_home_kb > "$art/home-kb-$tag.txt"
+	[ "$(cat "$art/home-kb-$tag.txt")" -ge 60000000 ] || fail "e/$tag: /home did not end up grown (home-kb=$(cat "$art/home-kb-$tag.txt"))"
+	guest "find /home/olpc/.sugar/default/datastore -mindepth 2 -maxdepth 2 -type d | wc -l" > "$art/seed-count-$tag.txt"
+	[ "$(cat "$art/seed-count-$tag.txt")" = "2000" ] || { cp -f "$CONSOLE" "$art/console-$tag.log"; fail "e/$tag: journal seed NOT intact ($(cat "$art/seed-count-$tag.txt")/2000 entry dirs)"; }
+	log "e/$tag: /home mounted cleanly, grow completed ($want), seed intact 2000/2000, /home = $(cat "$art/home-kb-$tag.txt") KiB"
+}
+
+scenario_e() {
+	local disk=$WORK/card-e.img
+	local p3e=$WORK/e-p3.img
+	local art=$WORK/artifacts/e
+	mkdir -p "$art"
+	log "=== scenario e: kill DURING resize2fs, 2000-entry journal seed (64 GiB; A-150) ==="
+	assemble 64G "$disk"
+
+	# --- seed /home (p3) host-side: 2000 D41-style journal entries ---
+	make_seeder
+	p3_extract "$disk" "$p3e"
+	python3 "$WORK/d71-seed2000.py" "$p3e" || fail "e: seeding failed"
+	# pre-write the completion marker so boot 1 is a logged no-op (the seed
+	# must exist BEFORE the cut, and the cut must land DURING a grow)
+	echo "pre-seeded marker for D71 scenario e (removed before the kill runs)" > "$WORK/e-marker.txt"
+	debugfs -w -R "write $WORK/e-marker.txt /.growhome-done" "$p3e" >/dev/null 2>&1 || fail "e: marker write failed"
+	debugfs -w -R "stat /.growhome-done" "$p3e" 2>/dev/null | grep -q "growhome-done" || fail "e: marker not visible in p3"
+	p3_writeback "$p3e" "$disk"
+	inject_key "$disk"
+	table_of "$disk" > "$art/table-pre.txt"
+
+	# --- boot 1: marker suppresses the grow; verify the seed lives in the guest
+	start_vm "$disk"
+	wait_ssh 420 || { cp -f "$CONSOLE" "$art/console-boot1-seed.log" 2>/dev/null; fail "e: boot 1 (seeded, marked) failed"; }
+	guest "cat /var/log/growhome.log 2>/dev/null" > "$art/growhome-boot1-seed.log"
+	grep -q "already grown (marker" "$art/growhome-boot1-seed.log" || { cp -f "$CONSOLE" "$art/console-boot1-seed.log"; fail "e: boot 1 did not take the marker no-op path (the grow would race the seed check)"; }
+	SC=$(guest "find /home/olpc/.sugar/default/datastore -mindepth 2 -maxdepth 2 -type d | wc -l")
+	[ "$SC" = "2000" ] || fail "e: seed count wrong before the cut ($SC/2000)"
+	log "e: boot 1 ok - grow suppressed by the pre-written marker, seed 2000/2000 visible in the guest"
+	kill_vm_quiet
+	# snapshot the seeded+marked state (run-2 restores from it)
+	cp --sparse=always "$disk" "$WORK/e-disk-seeded-marked.img" || fail "e: snapshot failed"
+
+	# --- unmark host-side (extract p3, rm the marker, write back) ---
+	unmark() {
+		p3_extract "$disk" "$p3e" || fail "e: unmark extract failed"
+		debugfs -w -R "rm /.growhome-done" "$p3e" >/dev/null 2>&1 || fail "e: marker removal failed"
+		debugfs -w -R "stat /.growhome-done" "$p3e" 2>/dev/null | grep -q "growhome-done" && fail "e: marker still present after rm"
+		p3_writeback "$p3e" "$disk"
+	}
+	unmark
+
+	# --- run-1: cut +1 s after the grow starts ---
+	start_vm "$disk"
+	wait_serial "growing.*online" 420 || { cp -f "$CONSOLE" "$art/console-r1-cut.log" 2>/dev/null; fail "e/run-1: the grow never started"; }
+	R1_LINE_TS=$(date +%s)
+	sleep 1
+	kill -9 "$(cat "$QEMU_PIDFILE" 2>/dev/null)" 2>/dev/null
+	rm -f "$QEMU_PIDFILE"
+	log "e/run-1: power cut +1 s after the 'growing ... online' line (wait_serial polls at 2 s, so the real offset is +1..+3 s)"
+	start_vm "$disk"
+	wait_ssh 420 || { cp -f "$CONSOLE" "$art/console-r1-recovery.log" 2>/dev/null; fail "e/run-1: the cut-left system did not boot"; }
+	e_verify_boot r1-recovery "recovery complete"
+	grep -q "phase 2:" "$art/growhome-r1-recovery.log" && log "e/run-1: the cut landed mid-resize (phase 2 recovery ran)" || log "e/run-1: NOTE - the grow finished before the cut (see resize-took in the log)"
+	kill_vm_quiet
+
+	# --- run-2: restore the seeded+marked snapshot, unmark, cut +5 s ---
+	cp --sparse=always "$WORK/e-disk-seeded-marked.img" "$disk" || fail "e/run-2: restore failed"
+	p3_extract "$disk" "$p3e"
+	debugfs -w -R "rm /.growhome-done" "$p3e" >/dev/null 2>&1 || fail "e/run-2: marker removal failed"
+	p3_writeback "$p3e" "$disk"
+	start_vm "$disk"
+	wait_serial "growing.*online" 420 || { cp -f "$CONSOLE" "$art/console-r2-cut.log" 2>/dev/null; fail "e/run-2: the grow never started"; }
+	sleep 5
+	kill -9 "$(cat "$QEMU_PIDFILE" 2>/dev/null)" 2>/dev/null
+	rm -f "$QEMU_PIDFILE"
+	log "e/run-2: power cut +5 s after the 'growing ... online' line"
+	start_vm "$disk"
+	wait_ssh 420 || { cp -f "$CONSOLE" "$art/console-r2-recovery.log" 2>/dev/null; fail "e/run-2: the cut-left system did not boot"; }
+	e_verify_boot r2-recovery "recovery complete"
+	kill_vm_quiet
+	cp -f "$CONSOLE" "$art/console-r2-recovery.log" 2>/dev/null
+	rm -f "$WORK/e-disk-seeded-marked.img" "$p3e" "$WORK/e-marker.txt"
+	log "=== scenario e PASS (both cuts: clean mount, seed 2000/2000, grow completed) ==="
 }
 
 # ---------- main ------------------------------------------------------------
@@ -331,20 +486,22 @@ a-grow-once) scenario_a "$SIZE_A" ;;
 b-powercut) scenario_b ;;
 c-handgrown) scenario_c ;;
 d-smalltail) scenario_d ;;
+e-kill-resize) scenario_e ;;
 all)
 	scenario_a "$SIZE_A"
 	[ "$SIZE_A" = "64" ] || scenario_a 64
 	scenario_b
 	scenario_c
 	scenario_d
+	scenario_e
 	log "=== ALL SCENARIOS PASS ==="
 	;;
-*) echo "usage: $0 <a-grow-once|b-powercut|c-handgrown|d-smalltail|all> [--size 4|64] [--port N] [--keep]" >&2; exit 2 ;;
+*) echo "usage: $0 <a-grow-once|b-powercut|c-handgrown|d-smalltail|e-kill-resize|all> [--size 4|64] [--port N] [--keep]" >&2; exit 2 ;;
 esac
 
 kill_vm_quiet
 if [ "$KEEP" -eq 0 ]; then
-	rm -f "$WORK"/card-*.img "$WORK"/card-*.sha256 2>/dev/null
+	rm -f "$WORK"/card-*.img "$WORK"/card-*.sha256 "$WORK"/e-p3.img 2>/dev/null
 fi
 log "artifacts in $WORK/artifacts/"
 exit 0
