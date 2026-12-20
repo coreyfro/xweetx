@@ -1,0 +1,5 @@
+grown by S01growhome (D71) on 2026-12-20 14:33:57
+partition: /dev/vda3 start=3416064 size=4972544 sectors
+filesystem: fills 2545942528 bytes (2486272 blocks of 1024 bytes)
+online resize took 1 s (EXT4_IOC_RESIZE_FS on the mount point; /home never unmounted)
+one boot, no reboot needed
