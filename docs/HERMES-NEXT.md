@@ -14,6 +14,19 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-146 (2026-12-20 ~07:30 UTC): K20 SD PROFILE, P1, RUN IT NEXT. Ack as "A-146".
+# > The owner wants to know whether the XO-1's SD reader or the card is the bottleneck, and will order cards on the
+# > answer. New row K20 [P1 CARD], read-only on the card at .152, ahead of D67/D68. Notes:
+# > 1. From the kernel source (6.18 drivers/mmc/host/sdhci-pci-core.c): the XO-1's CaFe controller (Marvell
+# >    88ALP01) has quirks NO_SIMULT_VDD_AND_POWER, NO_BUSY_IRQ, BROKEN_CARD_DETECTION, BROKEN_TIMEOUT_VAL; no
+# >    BROKEN_DMA and no NO_HISPD_BIT, so DMA and high speed are allowed in principle. dmesg says what it actually uses.
+# > 2. A 2015 sugar-devel post (found by search, page not reachable) reported 6.3 MB/s reading an SD card on an XO-1
+# >    against 18.5 MB/s on a desktop. Confirm or refute with today's kernel and card.
+# > 3. debugfs is off in our kernel, so there is no mmc ios file; dmesg's "new high speed SDHC card" line is the mode.
+# > 4. Read-only is absolute: O_DIRECT reads of /dev/mmcblk0 only. Nothing written, no fsck, no remount, no reboot.
+# > Owner policy recorded in SPEC (out-of-scope table): internal storage stays off-limits during development; once the
+# > OS meets or exceeds the stock OS, the owner may green-light onboard-storage experiments, one at a time.
+#
 # > Architect note A-145 (2026-12-20 ~06:50 UTC): D58 ACCEPTED; NEW ROW D68. Ack as "A-145".
 # > 1. D58 accepted: in the VM, swap starts only with the third activity (Terminal on Write + Read), and trivially
 # >    (560 kB); peak 125 MiB of ~243; idle 62 MiB used, well under SPEC's 150 MB. Good that you moved to direct
