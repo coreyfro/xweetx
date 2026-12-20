@@ -1,0 +1,166 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# d74-vm-harness.sh — D74: throwaway QEMU VM of the v0.1 card image for the
+# multi-launch Journal repro (O14 line 4) and the 0011 proof. Runs ON SMARTY.
+#
+# usage: d74-vm-harness.sh up [--port N] [--work DIR]
+#        d74-vm-harness.sh status
+#        d74-vm-harness.sh shot NAME          (QEMU-monitor screendump -> $WORK/shots/NAME.ppm)
+#        d74-vm-harness.sh down
+#
+# Method (D64 lineage; every number labelled VM, never card):
+#   * copies sdimage-v02chat-199f048b's xo1-rootfs.ext4, boot.vfat and xo-home.ext4
+#     into a throwaway work dir (sparse; NO -snapshot: guest writes must survive the
+#     mid-test reboot that loads the patched misc.py); the built image is NEVER touched.
+#   * variant 6.18 kernel (~/d62/kernels/var-618.xo1, shipped config + virtio fragment,
+#     LOCALVERSION preserved so uname matches the rootfs module tree — D35 lesson) into
+#     the card's own slot files bzimage.xo1/k618.xo1; bzalt left as shipped (not booted).
+#   * operator pubkey injected as ::sshkeys.pub on the boot partition (the image's own
+#     S49sshkeys installs it for root at every boot, exactly like on the card).
+#   * boots QEMU TCG (-M pc -cpu pentium2 -m 256 -smp 1): root on virtio vda, boot.vfat
+#     vdb, xo-home vdc; SSH hostfwd 127.0.0.1:$PORT; QEMU monitor on a unix socket for
+#     screendumps; serial console to $WORK/console.log. NO -no-reboot: a guest `reboot`
+#     resets and continues in the same QEMU process (the proof phase needs that).
+set -eu
+
+WORK=${D74_WORK:-$HOME/d74-vm}
+PORT=2231
+SRC=$HOME/Build/Apps/buildroot/output/sdimage-v02chat-199f048b
+# D74: the QEMU-video variant kernel (DRM_BOCHS) built by tools/d74-vm-kernel.sh;
+# override with D74_KERNEL=... to point elsewhere. The d62/K19 var-618.xo1 has
+# no video driver -- Xorg dies with "no screens found" under QEMU (observed).
+VAR618=${D74_KERNEL:-$HOME/d74/kernels/var-618-vm.xo1}
+# D74_HOME: a seeded xo-home copy (tools/d74-seed-journal.py); default = the
+# built image's factory home.
+HB=$HOME/Build/Apps/buildroot/output/xo1-v02chat/host
+MT=$HB/bin
+
+CMD=${1:-usage}
+[ $# -ge 1 ] && shift || true
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --port) PORT=$2; shift 2 ;;
+        --work) WORK=$2; shift 2 ;;
+        *) echo "usage: d74-vm-harness.sh up|status|shot NAME|down [--port N] [--work DIR]" >&2; exit 2 ;;
+    esac
+done
+
+qemu_running() { [ -f "$WORK/qemu.pid" ] && kill -0 "$(cat "$WORK/qemu.pid")" 2>/dev/null; }
+vt() { ssh -o BatchMode=yes -o StrictHostKeyChecking=no \
+        -o UserKnownHostsFile="$WORK/known_hosts" -o ConnectTimeout=8 \
+        -p "$PORT" root@127.0.0.1 "$@"; }
+
+case "$CMD" in
+up)
+    for c in qemu-system-i386 ssh ssh-keyscan; do
+        command -v "$c" >/dev/null || { echo "harness: $c not found" >&2; exit 1; }
+    done
+    # Home image: explicit D74_HOME wins; else a seeded copy from
+    # tools/d74-seed-journal.py wins when present; else the factory home.
+    if [ -n "${D74_HOME:-}" ]; then
+        HOME_SRC=$D74_HOME
+    elif [ -f "$HOME/d74/home-seeded.img" ]; then
+        HOME_SRC="$HOME/d74/home-seeded.img"
+    else
+        HOME_SRC="$SRC/xo-home.ext4"
+    fi
+    [ -f "$SRC/input/xo1-rootfs.ext4" ] && [ -f "$SRC/boot.vfat" ] && \
+        [ -f "$HOME_SRC" ] && [ -f "$VAR618" ] || {
+        echo "harness: missing image/kernel source" >&2; exit 1; }
+    qemu_running && { echo "harness: VM already up (pid $(cat "$WORK/qemu.pid"))" >&2; exit 1; }
+    nc -z 127.0.0.1 "$PORT" 2>/dev/null && { echo "harness: port $PORT busy" >&2; exit 1; }
+
+    ssh-keygen -R "[127.0.0.1]:$PORT" >/dev/null 2>&1 || true
+    rm -rf "$WORK"; mkdir -p "$WORK/run" "$WORK/shots"
+    echo "== copying images into $WORK (sparse) =="
+    cp --sparse=always "$SRC/input/xo1-rootfs.ext4" "$WORK/rootfs.img"
+    cp --sparse=always "$SRC/boot.vfat" "$WORK/boot.img"
+    cp --sparse=always "$HOME_SRC" "$WORK/home.img"
+
+    echo "== variant 6.18 into the card's slot files; key injection =="
+    "$MT/mdel" -i "$WORK/boot.img" "::boot/bzimage.xo1" >/dev/null 2>&1 || true
+    "$MT/mdel" -i "$WORK/boot.img" "::boot/k618.xo1" >/dev/null 2>&1 || true
+    "$MT/mcopy" -i "$WORK/boot.img" "$VAR618" "::boot/bzimage.xo1"
+    "$MT/mcopy" -i "$WORK/boot.img" "$VAR618" "::boot/k618.xo1"
+    # S49sshkeys OVERWRITES /root/.ssh/authorized_keys from ::sshkeys.pub at
+    # every boot and installs every line of it -- inject both operator keys
+    # ( smarty's own + any under ~/d74/pubkeys/, e.g. the Pi's ) so access
+    # survives guest reboots from both ends.
+    : > "$WORK/sshkeys-combined.pub"
+    for k in "$HOME"/d74/pubkeys/*.pub "$HOME/.ssh/id_ed25519.pub"; do
+        [ -f "$k" ] && cat "$k" >> "$WORK/sshkeys-combined.pub"
+    done
+    [ -s "$WORK/sshkeys-combined.pub" ] || { echo "harness: no pubkeys found" >&2; exit 1; }
+    "$MT/mcopy" -i "$WORK/boot.img" "$WORK/sshkeys-combined.pub" "::sshkeys.pub"
+
+    echo "== booting QEMU (TCG i386, 256 MB, port $PORT) =="
+    nohup qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 \
+        -kernel "$VAR618" \
+        -append "console=ttyS0,115200 root=/dev/vda rw rootwait loglevel=4" \
+        -drive file="$WORK/rootfs.img",format=raw,if=virtio \
+        -drive file="$WORK/boot.img",format=raw,if=virtio \
+        -drive file="$WORK/home.img",format=raw,if=virtio \
+        -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:22" \
+        -device virtio-net-pci,netdev=n0 \
+        -display none -serial "file:$WORK/console.log" \
+        -monitor "unix:$WORK/run/mon.sock,server,nowait" \
+        -pidfile "$WORK/qemu.pid" \
+        > "$WORK/qemu-out.log" 2>&1 &
+    echo $! > "$WORK/qemu.pid"
+
+    echo "== waiting for the guest's SSH (first boot; <= 300 s) =="
+    end=$(( $(date +%s) + 300 )); up=0
+    while [ "$(date +%s)" -lt "$end" ]; do
+        if vt true >/dev/null 2>&1; then up=1; break; fi
+        sleep 5
+    done
+    [ "$up" = 1 ] || { echo "harness: guest SSH never came up (console: $WORK/console.log)" >&2; exit 1; }
+    ssh-keyscan -p "$PORT" 127.0.0.1 >> "$WORK/known_hosts" 2>/dev/null || true
+    echo "== SSH up. Guest: $(vt uname -r 2>/dev/null) =="
+    echo "== D74 VM ready: work=$WORK port=$PORT pid=$(cat "$WORK/qemu.pid") =="
+    ;;
+
+status)
+    if qemu_running; then
+        echo "VM up: pid $(cat "$WORK/qemu.pid"), port $PORT"
+        vt 'echo "guest: $(uname -r), up $(cat /proc/uptime | cut -d" " -f1)s"' 2>/dev/null || echo "(guest SSH not answering)"
+        tail -3 "$WORK/console.log" 2>/dev/null || true
+    else
+        echo "VM not running (work dir: $WORK)"
+    fi
+    ;;
+
+shot)
+    NAME=${1:?usage: d74-vm-harness.sh shot NAME}
+    qemu_running || { echo "harness: VM not running" >&2; exit 1; }
+    mkdir -p "$WORK/shots"
+    python3 - "$WORK/run/mon.sock" "$WORK/shots/$NAME.ppm" <<'PYEOF'
+import socket, sys, time
+sock_path, out = sys.argv[1], sys.argv[2]
+s = socket.socket(socket.AF_UNIX); s.connect(sock_path)
+time.sleep(0.2)
+try: s.recv(4096)
+except OSError: pass
+s.sendall(("screendump %s\n" % out).encode())
+time.sleep(1.5)
+try: print(s.recv(4096).decode(errors="replace").strip())
+except OSError: pass
+s.close()
+PYEOF
+    ls -l "$WORK/shots/$NAME.ppm" 2>/dev/null || echo "shot failed"
+    ;;
+
+down)
+    if qemu_running; then
+        kill "$(cat "$WORK/qemu.pid")" 2>/dev/null || true
+        sleep 2
+        qemu_running && kill -9 "$(cat "$WORK/qemu.pid")" 2>/dev/null || true
+        echo "VM stopped (work dir kept: $WORK)"
+    else
+        echo "VM not running"
+    fi
+    ;;
+
+*)
+    sed -n '3,6p' "$0"; exit 2 ;;
+esac
