@@ -1,0 +1,157 @@
+From: XWEETX project
+Subject: [PATCH][ASK -- staged, do NOT enable before R1] xo-kernel: arm the trial guard on a `try` marker (D66 / A-142)
+
+STATUS: STAGED UNDER ASK -- this patch is applied to NOTHING today. It sits in
+patches/ask/, which no build references. One-line enable (A-110: "v0.1 stays
+frozen at edcc9629: no change reaches any built flavour before R1"):
+
+    git apply patches/ask/xo-kernel-d66-v02-trial-guard-arm-marker.patch
+
+Run that only AFTER R1; every build from then on carries the change.
+
+The gap it closes (D64 report "v0.2 candidate"; accepted as row D66 by A-142 §3):
+on v0.1 the boot guard only arms for a running kernel that is neither the active
+one nor first-class, so a FIRST-CLASS kernel trialled with `xo-kernel try` is
+spared by design and `ok` is a no-op there. If such a trial boots but becomes
+unreachable (no network, panic after init), nothing reboots the XO back to the
+active kernel: the only recovery is a power cycle -- an owner action precisely
+when remote access is dead. kernel-ab.sh detects the situation and stops with
+instructions (A-141 item 2), but the board stays on the unreachable trial.
+
+What the patch does (all in board/common/rootfs-overlay/usr/sbin/xo-kernel):
+- `try TAG` additionally writes an arm marker /boot/xo-trial-arm ("tag epoch"),
+  AFTER the firmware flag is set -- a power cut in between leaves the
+  conservative v0.1 state (armed trial the guard may not recognise), never a
+  stray marker on a normal boot.
+- `untry` removes the marker together with the flag.
+- `status` names a pending marker.
+- `guard` (boot) consumes the marker when its tag matches the running kernel AND
+  differs from the active one: the trial boot -- even when first-class -- is then
+  guarded exactly like v0.1 guards an unknown kernel (reboot after
+  TRIAL_TIMEOUT unless `xo-kernel ok`; diagnostics as before). The marker belongs
+  to one trial boot. A marker whose tag does NOT match (e.g. the trial panicked
+  before the guard ran and this is the active kernel's reboot) is dropped, never
+  armed; a trial OF the active kernel consumes the marker without arming (there
+  is nothing to revert to). The v0.1 heuristic (unknown running kernel => trial)
+  is kept as a fallback, e.g. for a marker lost to a power cut.
+- An O-key boot carries no marker and is never rescued -- unchanged, by design
+  (A-127: the O key reaching the other first-class kernel is a feature).
+- `ok` keeps its meaning: it holds off the watchdog's reboot. (D64's open
+  question -- clearing on an explicit healthy check-in instead of `ok` -- stays
+  open; it is not part of D66.)
+
+Tests: scripts/test-xo-kernel.sh gained a "d66" section that applies this patch
+to a scratch copy of the overlay and runs the K19 scenario (real tags 618/73d61,
+kernel-ab call order) against it under sh AND busybox ash -- including A-142's
+two required cases: an O-key boot of first-class 73d61 is still never rescued,
+and an unreachable `try 73d61` IS rebooted back to 618 after TRIAL_TIMEOUT. The
+same section runs against the overlay directly once this patch is enabled. NOTE
+for enablement: the v0.1 K19 case "k19 guard spares the first-class trial" then
+no longer describes shipped behaviour -- it is superseded by the d66 section
+(which proves the new arming); flip or drop that case when enabling.
+
+No image, recipe, kernel-config or Sugar-source change: the card tool only, and
+only when enabled. v0.1 ships as-is per A-141.
+diff --git a/board/common/rootfs-overlay/usr/sbin/xo-kernel b/board/common/rootfs-overlay/usr/sbin/xo-kernel
+index 93d08ac..373767e 100755
+--- a/board/common/rootfs-overlay/usr/sbin/xo-kernel
++++ b/board/common/rootfs-overlay/usr/sbin/xo-kernel
+@@ -21,7 +21,12 @@
+ # /etc/xo-kernel.conf; the release kernel when that is unset): holding the O game key at
+ # power-on boots it (manual rescue). N31/A-127: the v0.1 image ships 6.18 + the 7.x stable as
+ # first-class, so the O key reaches the other one whichever is active.
+-# The card's boot partition is mounted on /boot, so the firmware's \boot\ is /boot/boot/ here.
++# D66 (v0.2 candidate, staged in patches/ask/ -- NOT in the v0.1 image): `try` also writes an
++# arm marker (/boot/xo-trial-arm: "tag epoch") that the trial boot's guard CONSUMES, so a
++# FIRST-CLASS kernel trialled via `try` is guarded like any other: unreachable within
++# TRIAL_TIMEOUT -> rebooted back to the active kernel unless `xo-kernel ok`. An O-key boot
++# carries no marker and is never rescued; `untry` removes the marker with the flag.
++# The card's boot partition is mounted on /boot, so the firmware's \boot\ is /boot/boot here.
+ set -eu
+ 
+ [ -r /etc/xo-kernel.conf ] && . /etc/xo-kernel.conf
+@@ -32,6 +37,7 @@ FIRST_CLASS=${FIRST_CLASS:-}   # space-separated tags the image ships tested (A-
+ # Test hooks only (scripts/test-xo-kernel.sh): fake boot dir, arch, flag byte, running tag, /run.
+ B=${XO_KERNEL_TEST_DIR:-/boot/boot}
+ RUN=${XO_KERNEL_TEST_RUN:-/run}
++ARM=${XO_KERNEL_TEST_ARM:-/boot/xo-trial-arm}   # D66: trial arm marker -- written by `try`, consumed by the trial boot's guard
+ case "${XO_KERNEL_TEST_ARCH:-$(uname -m)}" in
+   i?86)   EXT=xo1; ACTIVE=bzimage.xo1; ALT=bzalt.xo1 ;;
+   armv7l) EXT=xo4; ACTIVE=zimage.xo4;  ALT=zalt.xo4 ;;
+@@ -163,6 +169,10 @@ status|current)
+   elsewhere && echo "WARNING:   not this card: kernel changes on /boot won't take effect (see 'xo-kernel use')"
+   if armed; then echo "trial:     ARMED: the next boot runs the alternate kernel once"
+   else echo "trial:     not armed"; fi
++  if [ -f "$ARM" ]; then   # D66: a `try` is pending that no trial boot has consumed yet
++    mt=$(cut -d' ' -f1 "$ARM" 2>/dev/null || true)
++    echo "arm marker: k${mt:-?} pending from 'try' (the trial boot's guard consumes it)"
++  fi
+   ;;
+ list)
+   act=$(tag_of "$B/$ACTIVE"); alt=$(tag_of "$B/$ALT")
+@@ -186,11 +196,16 @@ try)
+   fi
+   install_as "$B/k$t.$EXT" "$ALT"
+   flag_set A
++  # D66: the arm marker, AFTER the flag -- a power cut in between leaves the conservative
++  # v0.1 state (an armed trial the guard may not recognise), never a stray marker on a
++  # normal boot. The trial boot's guard consumes it; `untry` removes it here.
++  printf '%s %s\n' "$t" "$(date +%s)" > "$ARM"
+   say "armed: the next boot runs k$t ONCE, then the active kernel ($(tag_of "$B/$ACTIVE")) again; reboot when ready"
+   ;;
+ untry)
+   need_lock
+   flag_set N
++  rm -f "$ARM"   # D66: the marker goes with the flag
+   t=$(alt_target)
+   [ -f "$B/k$t.$EXT" ] && install_as "$B/k$t.$EXT" "$ALT"
+   say "trial cancelled; alternate slot back to k$t"
+@@ -213,20 +228,43 @@ tidy)
+   fi
+   ;;
+ guard)
+-  # Boot-time: if this is a trial boot (running a kernel that is neither the active one nor a
+-  # first-class kernel of this image), reboot after TRIAL_TIMEOUT seconds unless someone runs
+-  # `xo-kernel ok`. The next boot is the active kernel (the firmware cleared the one-shot flag).
++  # Boot-time: if this boot IS a trial, reboot after TRIAL_TIMEOUT seconds unless someone runs
++  # `xo-kernel ok`. The next boot is the active kernel (the firmware cleared the one-shot
++  # flag). A trial boot is identified two ways:
++  #   1. D66: the `try` arm marker on the boot partition, when its tag matches this boot's
++  #      running kernel AND differs from the active one -- this covers a FIRST-CLASS trial,
++  #      which v0.1 spared (gap: an unreachable first-class trial hung until a power cycle).
++  #      The marker is consumed here; it belongs to one trial boot. A marker whose tag does
++  #      not match is stale (e.g. the trial panicked before the guard ran and this is the
++  #      active kernel's reboot): dropped, never armed. An O-key boot carries no marker.
++  #   2. v0.1 heuristic, kept for robustness (e.g. a marker lost to a power cut): a running
++  #      kernel that is neither the active one nor a first-class kernel of this image.
+   # An O-key rescue into either first-class kernel is left alone: with 6.18 active the O key
+   # boots the shipped 7.x (A-127) -- that is a feature, not a trial; likewise the release kernel.
+   # A trial boot also leaves diagnostics on the card's boot partition (it survives the reboot; /var/log
+   # doesn't): /boot/trial-k<tag>.log, a snapshot at 2 minutes and another just before the guard reboots.
+   # tools/kernel-ab.sh collects it. (2026-12-05: k73 failed with no trace of why.)
+   r=$(running_tag); a=$(tag_of "$B/$ACTIVE")
+-  if [ "$r" != "$a" ] && ! in_first_class "$r"; then
++  src=""
++  if [ -f "$ARM" ]; then
++    mt=$(cut -d' ' -f1 "$ARM" 2>/dev/null || true)
++    rm -f "$ARM"   # consume: one trial boot only, whatever the outcome below
++    if [ "$mt" = "$r" ] && [ "$r" != "$a" ]; then
++      src="try marker"
++    elif [ "$mt" = "$r" ]; then
++      say "trial of the active kernel k$r: nothing to revert to; marker consumed, no guard"
++    else
++      say "dropped a stale trial marker (marked k${mt:-?}, running k$r): not that trial's boot"
++    fi
++  fi
++  if [ -z "$src" ] && [ "$r" != "$a" ] && ! in_first_class "$r"; then
++    src="unknown kernel"
++  fi
++  if [ -n "$src" ]; then
+     rm -f "$RUN/xo-trial-ok"
+     DIAG=${XO_KERNEL_TEST_DIAG:-/boot/trial-k$r.log}
+     rm -f "$DIAG"
+-    say "trial boot of k$r: rebooting in ${TRIAL_TIMEOUT}s unless 'xo-kernel ok'; diagnostics in $DIAG"
++    say "trial boot of k$r ($src): rebooting in ${TRIAL_TIMEOUT}s unless 'xo-kernel ok'; diagnostics in $DIAG"
+     ( sleep "$((TRIAL_TIMEOUT < 120 ? TRIAL_TIMEOUT / 2 : 120))"; diag_snapshot "$DIAG" "trial k$r, early" ) &
+     ( sleep "$TRIAL_TIMEOUT"
+       if [ ! -e "$RUN/xo-trial-ok" ]; then
