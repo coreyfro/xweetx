@@ -84,7 +84,10 @@ csvline() {
 [ -f "$TOOLS/session_env.py" ] || die "no $TOOLS/session_env.py"
 [ -f "$TOOLS/win_count.py" ] || die "no $TOOLS/win_count.py"
 ps w 2>/dev/null | grep -q '[j]arabe' || die "no jarabe process -- session not up"
-as_user "python3 $TOOLS/session_env.py $SESSION_ENV" >> "$OUT/run.log" 2>&1 \
+# RAW su, NOT as_user(): as_user() sources $SESSION_ENV, which does not exist
+# yet -- this is the step that CREATES it (rehearsal run 1's FAIL; D65 ran it
+# raw too).
+su -s /bin/sh "$SESSUSER" -c "python3 $TOOLS/session_env.py $SESSION_ENV" >> "$OUT/run.log" 2>&1 \
     || die "session_env.py failed (see run.log)"
 chmod 644 "$SESSION_ENV" 2>/dev/null
 log "session env ready; jarabe up"
