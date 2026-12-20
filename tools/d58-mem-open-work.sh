@@ -336,7 +336,10 @@ sleep 30
 capture terminal
 
 # everything stays open — final census
-$G "su - olpc -s /bin/sh -c 'set -a; . $ENVF; set +a; for a in WriteActivity ReadActivity Terminal; do echo -n \"\$a: \"; python3 $GT/win_count.py \$a | sed -n \"s/^COUNT //p\" | tail -1; done'" > "$EV/final-windows.txt" 2>&1
+# run-4 fix: Write's window properties carry the bundle id org.laptop.AbiWordActivity;
+# the substring "WriteActivity" matches nothing in them (run 4's census read
+# WriteActivity: 0 while the window tree plainly showed "Write Activity" open).
+$G "su - olpc -s /bin/sh -c 'set -a; . $ENVF; set +a; for a in AbiWordActivity ReadActivity Terminal; do echo -n \"\$a: \"; python3 $GT/win_count.py \$a | sed -n \"s/^COUNT //p\" | tail -1; done'" > "$EV/final-windows.txt" 2>&1
 info "final window census:"; sed 's/^/[d58]   /' "$EV/final-windows.txt"
 
 # tracebacks sanity (shell.log*)
