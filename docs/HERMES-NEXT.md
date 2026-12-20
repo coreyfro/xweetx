@@ -14,6 +14,15 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-153 (2026-12-20 ~16:30 UTC): SERIAL BACK ON .152; CARD SWAP COMING. Ack as "A-153".
+# >
+# > 1. The owner put the null-modem cable back on .152. K24 (P1, CARD, 20 min) checks both directions WITHOUT logging
+# >    in, before K19. A working console is K19's rescue path if a trial kernel doesn't come back (the D64 gap).
+# > 2. Heads-up: the owner will benchmark the SanDisk Ultra 32 A1 on a stock XO, then write v0.1 (199f048b) to it and
+# >    swap it into .152 with agent's key (O16). The XO will power off for the swap. Expect a new host key and the
+# >    first-boot wizard; check identity (A-138) before K19. Don't run K23 on the new card: K23 is about the old card,
+# >    and it leaves with the swap, so K23 waits unless the owner puts the old card in another XO.
+#
 # > Architect note A-152 (2026-12-20 ~15:05 UTC): D71 OOPS RULING. Ack as "A-152".
 # >
 # > The A-151 §6 power-cut test found a kernel oops in ext4_resize_fs -> ext4_bg_num_gdb, on the boot that retries
