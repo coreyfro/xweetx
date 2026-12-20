@@ -12,6 +12,8 @@
   "Devmon" for "devmem" seen in a summary the same morning).
 
 ## Needs you (none blocking)
+**Your full list, one place: [`docs/OWNER-TODO.md`](OWNER-TODO.md).** Only its section 1 (the hand test) blocks v0.1.
+
 * **When you're back (owner out since 2026-12-19):**
   (1) DONE 2026-12-20: v0.1 is in .152; K19 is next.
   (2) Optional, more XO-1s, each with agent's key: the zygote card (O17, K8) and the K18 test card (O18, K18) are
