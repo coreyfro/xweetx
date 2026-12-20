@@ -129,7 +129,6 @@ WORK=$1; PORT=$2; MAXBOOT=$3; VAR618=$4; VAR73=$5
 MT=$6
 i=0
 while [ ! -f "$WORK/STOP" ] && [ "$i" -lt "$MAXBOOT" ]; do
-    "$MT/mdel" -i "$WORK/boot.img" "::once.flag" >/dev/null 2>&1 || true
     flag=N
     if "$MT/mcopy" -i "$WORK/boot.img" "::once.flag" "$WORK/run/flag-cur" >/dev/null 2>&1; then
         flag=$(tr -d ' \r\n\000' < "$WORK/run/flag-cur")
