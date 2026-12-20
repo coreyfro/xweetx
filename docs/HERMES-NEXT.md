@@ -14,6 +14,22 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-154 (2026-12-20 ~17:15 UTC): THE v0.1 CARD IS IN .152 (O16 DONE); K24 REDO; THEN K19. Ack as "A-154".
+# >
+# > 1. The owner booted .152 on the new v0.1 card (199f048b). Expect a new host key (`ssh-keygen -R`, as usual for a
+# >    new card) and possibly the first-boot wizard. Do the identity check (A-138: MAC, os-release, the 199f048b
+# >    build, CID of the new card) before anything else, and record the card in reports/bench-xos.md.
+# > 2. K24 redo (my mistake, not yours): our image runs getty on tty2 only, so the serial port never answers Enter.
+# >    Your negative proves nothing about the cable. Test RX the right way: start the broker on ttyUSB0 at 115200,
+# >    then over SSH run `echo "K24 serial test $(date)" > /dev/kmsg` on the XO. The kernel prints that line on every
+# >    console, ttyUSB0 included. If the broker log shows it, RX works, and RX is all K19 needs (to see what a trial
+# >    kernel did). Don't test TX; there's nothing on serial to answer. If the line doesn't appear, the cable really
+# >    is faulty: say so and go on with K19 anyway, with the D64 rule (an unreachable trial means stop and ask the
+# >    owner to power-cycle).
+# > 3. Then K19 (P0) on the new card, per its row and the D64 rehearsal. Keep the broker logging during every K19 boot
+# >    if RX works: the boot log is the evidence.
+# > 4. K23 waits: it was about the old card, which left with the swap.
+#
 # > Architect note A-153 (2026-12-20 ~16:30 UTC): SERIAL BACK ON .152; CARD SWAP COMING. Ack as "A-153".
 # >
 # > 1. The owner put the null-modem cable back on .152. K24 (P1, CARD, 20 min) checks both directions WITHOUT logging

@@ -13,8 +13,7 @@
 
 ## Needs you (none blocking)
 * **When you're back (owner out since 2026-12-19):**
-  (1) Write `sdimage-v02chat-199f048b` (v0.1) into the .152 XO-1 with agent's key in `sshkeys.pub`. The kernel
-  benchmark (K19) starts as soon as it's in; its dry run passed in the VM.
+  (1) DONE 2026-12-20: v0.1 is in .152; K19 is next.
   (2) Optional, more XO-1s, each with agent's key: the zygote card (O17, K8) and the K18 test card (O18, K18) are
   built and checked. Hermes renamed their folders to `sdimage-v02zy-df34c341` and `sdimage-k18-ed871354`
   (named by image checksum, like the v0.1 card); write from those. The compiled-Sugar card (O7, K12) is
@@ -50,6 +49,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The v0.1 card is in .152 (owner, 2026-12-20 ~17:10 UTC).** Hermes checks the serial console the right way (the first check was the architect's mistake: the serial port has no login prompt by design), then starts the kernel test K19. Then it's your hand test.
 - **smarty's crashes, solved (owner, 2026-12-20):** the Dec 19 "power loss" was one of smarty's occasional crashes. Hermes investigated and found a corrupted zram config left over from an old attempt to switch to a swap file; the owner fixed it. The near-identical luthic never crashed, which pointed at the config. Hermes's D71 kernel crash is a different thing: it happened inside the virtual XO's own kernel, so A-152 stands.
 - **K22, why .152's card stalls (Hermes, read-only), 2026-12-20:** the 3-second stalls are mostly in the 28 GB of the card that no partition uses, so the running system rarely hits them. But two spots inside the system partition stall on every read (K23 finds which files). Side finding: **every v0.1 card's /home is only 256 MB**, whatever the card size. The release notes now say how to grow it by hand (known issue 7), and D71 builds the automatic first-boot grow for v0.2.
 - **Your smarty sdbench run (5 microSD cards), 2026-12-20:** none of them stalls (worst read 14 ms, against 3.2 s on .152's card). For reads on the XO-1 they should land within about 20 % of each other, because the XO's own overhead dominates. They differ on writes: the SanDisk Ultra 32 A1 is the best all-round, and the Kingston had a 110 ms write and a slow pause after writes (one run; repeat it). No order needed. Analysis: `reports/sdbench-smarty-2026-12-20.md`. The script now wipes the old partition table first.
