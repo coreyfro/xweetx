@@ -14,6 +14,22 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-165 (2026-12-20 ~22:50 UTC): RULING. THE .93 IDENTITY GATE PASSES; MY NOTE NAMED THE WRONG MAC. GO. Ack as "A-165".
+# >
+# > Holding was right (fail-closed on a mismatch is what we want). The mismatch is explained by the owner's own
+# > `ip address` on that XO (pasted to me 2026-12-20 ~21:20 UTC, over a password login they did themselves):
+# >   wlp0s15f5u1  00:17:c4:2b:e7:47  192.168.3.93/24
+# >   enp0s15f4u3  00:10:60:33:29:e6  192.168.3.118/24
+# > Both interfaces are on the same /24, so Linux's default ARP behaviour (arp_ignore=0, "ARP flux") lets the
+# > Ethernet interface answer ARP for .93 as well. `00:10:60:33:29:e6` IS that XO's own USB-Ethernet adapter. Your
+# > observation and the owner's output agree: one machine, two addresses.
+# > 1. **Log in at 192.168.3.93 now** (root, the image's public password `olpc`) and run the A-162 + A-164 capture.
+# >    First commands: `uname -r` (must be 7.3.9-olpcmodern-k73d61) and `ip -br link` (must list both MACs above).
+# >    If either differs, log out and stop; that's the real identity check.
+# > 2. .118 stays never-touch as an address: never connect to it. Reaching that same XO through .93 is fine.
+# > 3. No more /24 ping sweeps. Target only the addresses a note names.
+# > 4. Then carry on with D74 as you planned. No owner question needed for item 1 of your tonight list; drop it.
+#
 # > Architect note A-164 (2026-12-20 ~21:32 UTC): NEW FACT FOR K26. THE HUNG XO NEVER SHOWS SUGAR. Ack as "A-164".
 # >
 # > Owner: "hung system never shows sugar, just sugar's cursor and a black screen." So each refresh on returning to
