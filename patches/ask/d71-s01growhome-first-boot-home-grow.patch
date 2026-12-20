@@ -1,9 +1,11 @@
 ASK: D71 -- first-boot /home auto-grow for v0.2 (A-149 task; design per
-A-150 as ruled by A-151: fully online, no offline path, no kernel changes).
+A-150 as ruled by A-151: fully online, no offline path, no kernel changes;
+A-152 mitigation: ONE attempt per card).
 Staged only: NOT applied to the frozen v0.1 tree. Enable after R1 with:
     git apply patches/ask/d71-s01growhome-first-boot-home-grow.patch
-Status: staged; VM proof in progress (reports/d71-growhome-2026-12-20.md);
-never run on a card (read-only rules, K20/K22).
+Status: staged (v7, the A-152 mitigation); VM proof of the mitigation
+in progress (reports/d71-growhome-2026-12-20.md); never run on a card
+(read-only rules, K20/K22).
 
 What: board/common/rootfs-overlay/etc/init.d/S01growhome (new) plus two
 xo1_defconfig package lines -- BR2_PACKAGE_UTIL_LINUX_BINARIES (the only
@@ -22,7 +24,7 @@ online):
   1. sfdisk --no-reread writes the grown MBR entry (sector 0 only; p1/p2 and
      the disk signature 0x4f4c5043 round-trip untouched, so
      root=PARTUUID=4f4c5043-02 keeps working), verified by reading the table
-     back. [VM-proven working]
+     back. [VM-proven working, v6 run 6]
   2. partx --update tells the running kernel the new partition size:
      BLKPG_RESIZE_PARTITION, which does NOT refuse open partitions -- unlike
      BLKRRPART (partprobe / sfdisk reread), kernel 6.18 answers -EBUSY to that
@@ -38,46 +40,76 @@ online):
      even demands e2fsck on a CLEAN filesystem -- the report's diagnostic
      section proves it). /home stays mounted throughout; the kernel journals
      the growth. The python3 one-liner is in the script verbatim.
-Phase 2 (fallback, the SAME online step): if a boot was cut short after step
-1 (or the tools were missing), the next boot's fresh probe shows the grown
-partition and the script finishes step 3 without steps 1-2. No umount, no
-e2fsck, no resize2fs anywhere (A-151 section 4): ext4 growth is journalled, a
-cut mid-grow replays cleanly at the next mount. Every failure retries next
-boot; the grow happens at most once. A hand-grown card (release-notes known
-issue 7 procedure; filesystem fills the partition) is left alone and never
-gets the marker.
+     [VM-proven, v6 run 6: one-boot grow, 4 GiB and full-disk 64 GiB]
+  4. A-152 mitigation -- ONE attempt per card: immediately before EVERY
+     resize ioctl, a marker is written + synced on the ROOTFS
+     (/var/lib/growhome/started, NOT in /home -- a cut mid-grow must never
+     cost the marker). Any boot that finds that marker with the grow
+     incomplete NEVER calls the ioctl again: it logs "grow interrupted;
+     /home stays at its current size; grow it by hand (release notes)" and
+     exits 0. Why: the A-151 §6 power-cut test found a kernel oops on
+     6.18.68 (ext4_resize_fs -> ext4_bg_num_gdb, garbage pointer, triggered
+     from userspace) when a boot RETRIED a grow that a cut had interrupted
+     mid-ioctl (reports/d71-evidence-2026-12-20/). With the mitigation a cut
+     leaves a working /home, part-grown or not, and no boot ever crashes.
+     [Proof per A-152 §1 running: e scenario, cuts at +1 s and +5 s into the
+     ioctl, THREE boots after each cut]
+
+Phase 2 (fallback, the SAME online step): if a boot wrote the table but died
+BEFORE the ioctl was issued (the started marker draws that line), the next
+boot's fresh probe shows the grown partition and the script finishes step 3
+without steps 1-2 -- that is the card's one and only attempt. No umount, no
+e2fsck, no resize2fs anywhere (A-151 section 4): ext4 growth is journalled,
+so a cut mid-grow replays cleanly at the next mount and /home simply stays
+part-grown. Once the ioctl has been attempted, no boot ever retries it
+(A-152); the release notes document the hand grow. A hand-grown card
+(release-notes known issue 7 procedure; filesystem fills the partition) is
+left alone and never gets either marker.
 
 Guards (any failing -> log, exit 0, boot continues): 32-bit x86 only (uname -m
 matches i?86; never XO-4 until X-row covers it); /home from a real partition
 resolved via sysfs (any naming); MBR 0x55AA + disk sig 0x4f4c5043; home = LAST
 partition; phase 1 needs the genimage 256 MiB fingerprint + >= 512 MiB tail;
-phase 2 needs filesystem < partition (dumpe2fs). All four tools (sfdisk,
-partx, python3, dumpe2fs) are checked BEFORE the table is touched. Log:
-/var/log/growhome.log (+ mirrored to /dev/console, with elapsed seconds around
-the resize ioctl).
+phase 2 needs filesystem < partition (dumpe2fs); the A-152 started-marker
+gate (item 4 above). All four tools (sfdisk, partx, python3, dumpe2fs) are
+checked BEFORE the table is touched. Log: /var/log/growhome.log (+ mirrored to
+/dev/console, with elapsed seconds around the resize ioctl).
 
 Proof (VM, never card): reports/d71-growhome-2026-12-20.md -- QEMU TCG boots
 of 4 GiB and 64 GiB sparse test disks assembled from the D71 test build cover:
-one boot grows to the full card and a second boot is a no-op; a hard power cut
-after the table write completes at the next boot; kills 1 s / 5 s INTO THE
-RESIZE IOCTL (A-151 section 6; on a /home seeded with 2000 D41-style Journal
-entries) leave the seed intact and the grow finishing; the hand-grown card
-left untouched; a card with < 512 MiB tail skipped. Per A-151 section 5 the
-report states /home's block size and Reserved GDT blocks and whether the 64
-GiB case reaches the full disk (or by how much it falls short). Results: see
-the report (PENDING rows filled in as scenarios complete).
-diff --git a/board/common/rootfs-overlay/etc/init.d/S01growhome b/board/common/rootfs-overlay/etc/init.d/S01growhome
+one boot grows to the full card and a second boot is a no-op [PROVEN, v6 run
+6]; a hard power cut after the table write leaves a bootable system [PROVEN,
+v6]; kills 1 s / 5 s INTO THE RESIZE IOCTL (A-151 §6, re-specified by A-152
+§1: THREE boots after each cut) must show NO kernel oops, /home mounted, the
+2000-entry D41-style Journal seed intact, and the A-152 "grow interrupted"
+log line on every recovery boot [PROOF RUN IN PROGRESS, v7]; the hand-grown
+card left untouched [PROVEN, v6]; a card with < 512 MiB tail skipped [PROVEN,
+v6]. Per A-151 §5 the report states /home's block size (1 KiB) and Reserved
+GDT blocks (256), and the 64 GiB case reaches the full disk [PROVEN, v6 run
+6: 61283477 KiB in 4 s]. Then A-152 §2: the oops rate of the ORIGINAL retry
+path (the v6 script) measured, time-boxed to 1 h, 10 trials each on 6.18.68
+and 7.3.9 -- queued behind the §1 proof. Results: see the report.diff --git a/board/common/rootfs-overlay/etc/init.d/S01growhome b/board/common/rootfs-overlay/etc/init.d/S01growhome
 new file mode 100755
-index 0000000..ebe7d8c
+index 0000000..767318c
 --- /dev/null
 +++ b/board/common/rootfs-overlay/etc/init.d/S01growhome
-@@ -0,0 +1,369 @@
+@@ -0,0 +1,442 @@
 +#!/bin/sh
 +# SPDX-License-Identifier: GPL-2.0-or-later
 +# S01growhome - D71 (TASKS.md row, architect A-149 + A-150 ruling): grow the
 +# 256 MB /home partition to fill the SD card, once, on the FIRST boot of a
 +# v0.2 image. On v0.1 cards /home stays 256 MB (frozen; release-notes known
 +# issue 7 documents the manual grow); this script rides the v0.2 builds.
++#
++# A-152 (2026-12-20) -- ONE attempt per card. The A-151 §6 power-cut test
++# found a kernel oops on 6.18.68 (ext4_resize_fs -> ext4_bg_num_gdb) when a
++# boot RETRIED a grow that a power cut had interrupted mid-ioctl. The
++# mitigation: before the resize ioctl is ever issued, a marker is written +
++# synced on the ROOTFS (/var/lib/growhome/started); any later boot that
++# finds that marker with the grow incomplete NEVER calls the ioctl again --
++# it logs "grow interrupted; /home stays at its current size; grow it by
++# hand (release notes)" and exits. A cut therefore leaves a working /home,
++# part-grown or not, and no boot ever crashes.
 +#
 +# The grow happens ONLINE in one boot, the growpart way (A-150, as ruled by
 +# A-151):
@@ -106,13 +138,16 @@ index 0000000..ebe7d8c
 +#      card's block device for writing. A cut mid-grow leaves a filesystem
 +#      the kernel replays at the next mount; phase 2 finishes the grow then.
 +#
-+# Phase 2 is the fallback, the SAME online step: if a boot was cut short
-+# after step 1 (or the tools were missing), the next boot's fresh probe shows
-+# the grown partition and the script finishes step 3 without steps 1-2. No
-+# umount, no e2fsck, no resize2fs anywhere (A-151): every failure retries at
-+# the next boot, and a hand-grown card (release-notes known issue 7
-+# procedure, filesystem already fills the partition) is left alone and never
-+# gets our marker.
++# Phase 2 is the fallback, the SAME online step: if a boot wrote the table
++# but died BEFORE the resize ioctl was issued (the A-152 started marker
++# below is what draws that line), the next boot's fresh probe shows the
++# grown partition and the script finishes step 3 without steps 1-2 -- that
++# is the card's one and only attempt. A-152: once the started marker exists
++# and the grow is incomplete, no boot ever calls the ioctl again (the retry
++# is what oopsed 6.18.68); such a card keeps its part-grown /home and is
++# grown by hand per the release notes. A hand-grown card (release-notes
++# known issue 7 procedure, filesystem already fills the partition) is left
++# alone and never gets either marker.
 +#
 +# Guards - any failing means: log why, exit 0, the boot continues, nothing
 +# is touched:
@@ -132,6 +167,9 @@ index 0000000..ebe7d8c
 +#     AND the filesystem inside it is smaller than the partition
 +#     (dumpe2fs block count x block size).
 +#   * Once only: /home/.growhome-done present -> no-op.
++#   * One attempt per card (A-152): /var/lib/growhome/started on the
++#     ROOTFS, written + synced BEFORE the ioctl; marker present + grow
++#     incomplete -> log "grow interrupted" and exit, never the ioctl again.
 +#
 +# Tools: sfdisk (BR2_PACKAGE_UTIL_LINUX_BINARIES), partx
 +# (BR2_PACKAGE_UTIL_LINUX_PARTX), dumpe2fs (e2fsprogs, already shipped),
@@ -151,6 +189,11 @@ index 0000000..ebe7d8c
 +PATH=/sbin:/bin:/usr/sbin:/usr/bin
 +LOG=/var/log/growhome.log
 +MARKER=/home/.growhome-done
++# A-152: the one-attempt marker lives on the ROOTFS, NOT in /home -- a cut
++# mid-grow must never cost the marker (/home may be part-grown or awkward
++# afterwards), and it must be on disk BEFORE the ioctl is issued. Written +
++# synced by mark_started() immediately before every resize ioctl.
++STARTED=/var/lib/growhome/started
 +# 256 MiB in 512-byte sectors: the size genimage gives xo-home
 +# (board/common/genimage-*.cfg, "size = 256M"). Keep in sync.
 +GENIMAGE_HOME_SECTORS=524288
@@ -162,6 +205,18 @@ index 0000000..ebe7d8c
 +	echo "$(date '+%Y-%m-%d %H:%M:%S') S01growhome: $*" >>"$LOG" 2>/dev/null
 +	echo "S01growhome: $*" > /dev/console 2>/dev/null
 +	return 0
++}
++
++# A-152: write + sync the one-attempt marker on the ROOTFS. Must land on
++# disk BEFORE the resize ioctl is issued: a cut mid-grow then leaves the
++# marker behind, and the gate below refuses every later retry (the retry
++# path is what oopsed 6.18.68 inside ext4_resize_fs).
++mark_started() {
++	mkdir -p /var/lib/growhome 2>/dev/null
++	{
++		echo "S01growhome: grow attempt started $(date '+%Y-%m-%d %H:%M:%S') pid=$$"
++	} >"$STARTED" 2>/dev/null
++	sync
 +}
 +
 +case "$1" in
@@ -235,14 +290,41 @@ index 0000000..ebe7d8c
 +	fi
 +done
 +
++# --- A-152: ONE attempt per card -------------------------------------------
++# If the started marker exists, an earlier boot got as far as issuing (or
++# being about to issue) the resize ioctl. The completion marker (checked at
++# the top of this script) wins when present; here it does not, so ask the
++# filesystem itself: if it does not already fill the partition, the grow
++# never completed -- this card's attempt is used up, and the retry that
++# follows a mid-grow cut is exactly what oopsed 6.18.68 (ext4_resize_fs ->
++# ext4_bg_num_gdb; reports/d71-evidence-2026-12-20/). NEVER call the ioctl
++# again: log the ruling's line, leave /home at its current size (the
++# filesystem is consistent -- ext4 growth is journalled -- a part-grown
++# /home keeps working), and let the boot continue. An unreadable filesystem
++# counts as incomplete (fail safe: no ioctl without proof of completion).
++if [ -f "$STARTED" ]; then
++	FSINFO_G=$(dumpe2fs -h "$HOMEDEV" 2>/dev/null)
++	BCG=$(printf '%s\n' "$FSINFO_G" | awk '/^Block count:/ { print $3; exit }')
++	BSG=$(printf '%s\n' "$FSINFO_G" | awk '/^Block size:/ { print $3; exit }')
++	case "$BCG$BSG" in
++	'' | *[!0-9]*) BCG=0; BSG=0 ;;
++	esac
++	if [ $((BCG * BSG)) -lt $((P_SIZE * 512)) ]; then
++		note "grow interrupted; /home stays at its current size; grow it by hand (release notes)"
++		exit 0
++	fi
++	note "started marker $STARTED present, but the filesystem fills the partition - the grow completed; nothing to do"
++fi
++
 +if [ "$P_SIZE" -eq "$GENIMAGE_HOME_SECTORS" ]; then
 +	# ------------------------------------------------------------------
 +	# Phase 1: fresh genimage card. Write the grown MBR entry, update the
-+	# running kernel (partx) and grow ext4 (offline within this boot)
-+# kernel note in the header) - all in this boot
-+	# (A-150). Every step after the table write is best-effort: if one
-+	# fails, the table is already written and verified, and the next
-+	# boot's phase 2 finishes the grow (same offline-within-the-boot step).
++	# running kernel (partx) and grow ext4 ONLINE in this boot (A-150/A-
++	# 151; kernel note in the header) - all in this boot. Every step after
++	# the table write is best-effort: if one fails BEFORE the ioctl, the
++	# table is already written and verified, and the next boot's phase 2
++	# finishes the grow (that attempt is the card's one and only; A-152:
++	# once the ioctl is attempted, no boot ever retries it).
 +	# ------------------------------------------------------------------
 +	if [ "$TAIL" -lt "$MIN_TAIL_SECTORS" ]; then
 +		note "skip: only $TAIL sectors (< $MIN_TAIL_SECTORS = 512 MiB) free beyond /home on $DISKNAME ($DISK_SECTORS sectors total)"
@@ -338,6 +420,11 @@ index 0000000..ebe7d8c
 +		;;
 +	esac
 +	NEWBLOCKS=$((P_SIZE2 * 512 / BS))
++	# A-152: the one-attempt marker goes on the ROOTFS, synced, BEFORE the
++	# ioctl -- the "growing" console line below therefore implies the marker
++	# is already on disk: any cut from here on leaves it behind, and no
++	# later boot retries (the gate above refuses them).
++	mark_started
 +	note "growing $HOMEDEV online: partition $P_SIZE2 -> $NEW_SIZE sectors, filesystem to $NEWBLOCKS blocks of $BS bytes (/home stays mounted; EXT4_IOC_RESIZE_FS via python3)"
 +	T0=$(date +%s)
 +	if python3 -c 'import fcntl,os,struct,sys; fd=os.open("/home",os.O_RDONLY); fcntl.ioctl(fd,0x40086610,struct.pack("Q",int(sys.argv[1])))' "$NEWBLOCKS" >>"$LOG" 2>&1; then
@@ -360,22 +447,26 @@ index 0000000..ebe7d8c
 +			} >"$MARKER" 2>/dev/null
 +			note "grown in one boot: /home now fills $PART_BYTES bytes; online resize took $((T1 - T0)) s; marker $MARKER written"
 +		else
-+			note "FAIL: the ioctl returned 0 but the filesystem is $((BC2 * BS2)) bytes, still short of $PART_BYTES - re-checks at the next boot"
++			note "FAIL: the ioctl returned 0 but the filesystem is $((BC2 * BS2)) bytes, still short of $PART_BYTES - the attempt is used up (A-152): a later boot logs 'grow interrupted'; grow by hand (release notes)"
 +		fi
 +	else
-+		note "FAIL: the online resize ioctl failed; /home is untouched and still mounted - the grow retries at the next boot"
++		note "FAIL: the online resize ioctl failed; /home is untouched and still mounted - the attempt is used up (A-152): a later boot logs 'grow interrupted'; grow by hand (release notes)"
 +	fi
 +elif [ "$P_SIZE" -gt "$GENIMAGE_HOME_SECTORS" ]; then
 +	# ------------------------------------------------------------------
 +	# Phase 2 (fallback): the partition already extends past the genimage
-+	# fingerprint - an earlier boot wrote the table but died before the
-+	# filesystem grew (power cut, or the tools were missing at the time), or a
-+	# human grew it with the release-notes procedure. Finish the grow ONLY when
-+	# the filesystem inside is still smaller than the partition, with the SAME
-+	# online step as phase 1 (A-151: EXT4_IOC_RESIZE_FS on the mount point,
-+	# /home never leaves service); a hand-grown card with a full filesystem is
-+	# left alone and gets no marker. No umount, no e2fsck, no resize2fs: ext4
-+	# growth is journalled, so a cut mid-grow replays cleanly at the next mount.
++	# fingerprint - an earlier boot wrote the table but died BEFORE issuing
++	# the resize ioctl (the A-152 started marker is absent -- the gate
++	# above refuses every marker-present case), or a human grew it with the
++	# release-notes procedure. Finish the grow ONLY when the filesystem
++	# inside is still smaller than the partition, with the SAME online step
++	# as phase 1 (A-151: EXT4_IOC_RESIZE_FS on the mount point, /home never
++	# leaves service); a hand-grown card with a full filesystem is left
++	# alone and gets no marker. This boot's attempt is the card's one and
++	# only: mark_started() lands on the ROOTFS before the ioctl, and any
++	# cut from here on is final for the card (A-152). No umount, no e2fsck,
++	# no resize2fs: ext4 growth is journalled, so a cut mid-grow replays
++	# cleanly at the next mount -- /home just stays part-grown.
 +	# ------------------------------------------------------------------
 +	command -v python3 >/dev/null 2>&1 || {
 +		note "skip: python3 missing from the image (needs BR2_PACKAGE_PYTHON3)"
@@ -410,6 +501,10 @@ index 0000000..ebe7d8c
 +	# A-151: same online ioctl as phase 1; the block size (BS) was read
 +	# above for the fs-vs-partition comparison.
 +	NEWBLOCKS=$((P_SIZE * 512 / BS))
++	# A-152: one-attempt marker on the ROOTFS, synced, before the ioctl
++	# (same guarantee as phase 1: the "growing" line implies the marker is
++	# on disk, so a cut from here is final for the card).
++	mark_started
 +	note "growing $HOMEDEV online (recovery): filesystem to $NEWBLOCKS blocks of $BS bytes (/home stays mounted; EXT4_IOC_RESIZE_FS via python3)"
 +	T0=$(date +%s)
 +	if python3 -c 'import fcntl,os,struct,sys; fd=os.open("/home",os.O_RDONLY); fcntl.ioctl(fd,0x40086610,struct.pack("Q",int(sys.argv[1])))' "$NEWBLOCKS" >>"$LOG" 2>&1; then
@@ -431,10 +526,10 @@ index 0000000..ebe7d8c
 +			} >"$MARKER" 2>/dev/null
 +			note "recovery complete: /home now fills $PART_BYTES bytes; online resize took $((T1 - T0)) s; marker $MARKER written"
 +		else
-+			note "FAIL: the ioctl returned 0 but the filesystem is $((BC2 * BS2)) bytes, still short of $PART_BYTES - retries at the next boot"
++			note "FAIL: the ioctl returned 0 but the filesystem is $((BC2 * BS2)) bytes, still short of $PART_BYTES - the attempt is used up (A-152): a later boot logs 'grow interrupted'; grow by hand (release notes)"
 +		fi
 +	else
-+		note "FAIL: the recovery resize ioctl failed; /home is untouched and still mounted, the grow retries at the next boot"
++		note "FAIL: the recovery resize ioctl failed; /home is untouched and still mounted - the attempt is used up (A-152): a later boot logs 'grow interrupted'; grow by hand (release notes)"
 +	fi
 +else
 +	note "nothing to do: $PARTNAME is $P_SIZE sectors (the genimage fingerprint is $GENIMAGE_HOME_SECTORS)"
@@ -446,11 +541,12 @@ diff --git a/configs/xo1_defconfig b/configs/xo1_defconfig
 index 236f598..4d5560a 100644
 --- a/configs/xo1_defconfig
 +++ b/configs/xo1_defconfig
-@@ -55,11 +55,21 @@ BR2_LINUX_KERNEL_LZ4=y
+@@ -55,11 +55,22 @@ BR2_LINUX_KERNEL_LZ4=y
  
  # ---- base tools
  BR2_PACKAGE_E2FSPROGS=y
-+# D71 (A-149): resize2fs for the first-boot /home auto-grow (S01growhome)
++# D71: e2fsprogs provides dumpe2fs for S01growhome's fs checks; the grow
++# itself needs no resize2fs (A-151 §4) and none is added
  BR2_PACKAGE_UTIL_LINUX=y
  BR2_PACKAGE_UTIL_LINUX_ZRAMCTL=y
  # fstab uses LABEL=; BusyBox mount here cannot resolve labels (found in QEMU test)
