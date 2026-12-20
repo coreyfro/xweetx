@@ -1,0 +1,27 @@
+== /tmp dbus sockets:
+srwxrwxrwx    1 olpc     olpc             0 Dec 20 21:18 /tmp/dbus-Ge9bfT6RF9
+== unix sockets named dbus:
+565b08cb: 00000002 00000000 00010000 0001 01   263 /tmp/dbus-Ge9bfT6RF9
+3205ed13: 00000003 00000000 00000000 0001 03   754 /tmp/dbus-Ge9bfT6RF9
+858ee94b: 00000003 00000000 00000000 0001 03   897 /run/dbus/system_bus_socket
+a00e13b4: 00000003 00000000 00000000 0001 03   678 /tmp/dbus-Ge9bfT6RF9
+f153605e: 00000003 00000000 00000000 0001 03   664 /tmp/dbus-Ge9bfT6RF9
+== ListNames retry (timeout 5):
+Usage: dbus-send [--help] [--system | --session | --bus=ADDRESS | --peer=ADDRESS] [--sender=NAME] [--dest=NAME] [--type=TYPE] [--print-reply[=literal]] [--reply-timeout=MSEC] <destination object path> <message name> [contents ...]
+== syslogd:
+__skb_wait_for_more_packets
+total 332
+drwxr-xr-x    2 root     root          4096 Dec 20 22:24 .
+drwxr-xr-x    9 root     root          4096 Dec 20 20:37 ..
+-rw-r--r--    1 root     root            60 Dec  6 04:57 README
+-rw-r--r--    1 root     root         56331 Dec 20 23:20 messages
+/dev/root                 1.4G    344.4M      1.0G  25% /
+== dbus-daemon fds:
+total 0
+dr-x------    2 olpc     olpc            18 Dec 20 23:20 .
+dr-xr-xr-x    8 olpc     olpc             0 Dec 20 23:13 ..
+lrwx------    1 olpc     olpc            64 Dec 20 23:20 0 -> /dev/null
+lrwx------    1 olpc     olpc            64 Dec 20 23:20 1 -> /dev/null
+lrwx------    1 olpc     olpc            64 Dec 20 23:20 10 -> socket:[664]
+lrwx------    1 olpc     olpc            64 Dec 20 23:20 11 -> socket:[678]
+lrwx------    1 olpc     olpc            64 Dec 20 23:20 12 -> socket:[729]

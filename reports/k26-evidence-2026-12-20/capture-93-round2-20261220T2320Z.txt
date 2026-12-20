@@ -1,0 +1,388 @@
+== Xorg.0.0.log (full):
+[    16.247] 
+X.Org X Server 1.21.1.23
+X Protocol Version 11, Revision 0
+[    16.247] Current Operating System: Linux xo 7.3.9-olpcmodern-k73d61 #1 PREEMPT Sat Dec 19 04:34:19 PST 2026 i586
+[    16.247] Kernel command line: console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6 xo.alt=1 panic=10 panic_on_oops=1 softlockup_panic=1
+[    16.248]  
+[    16.248] Current version of pixman: 0.46.4
+[    16.248] 	Before reporting problems, check http://wiki.x.org
+	to make sure that you have the latest version.
+[    16.248] Markers: (--) probed, (**) from config file, (==) default setting,
+	(++) from command line, (!!) notice, (II) informational,
+	(WW) warning, (EE) error, (NI) not implemented, (??) unknown.
+[    16.248] (==) Log file: "/var/log/Xorg.0.0.log", Time: Sun Dec 20 21:18:25 2026
+[    16.264] (==) Using config directory: "/etc/X11/xorg.conf.d"
+[    16.264] (==) Using system config directory "/usr/share/X11/xorg.conf.d"
+[    16.269] (==) No Layout section.  Using the first Screen section.
+[    16.269] (==) No screen section available. Using defaults.
+[    16.269] (**) |-->Screen "Default Screen Section" (0)
+[    16.269] (**) |   |-->Monitor "<default monitor>"
+[    16.275] (==) No monitor specified for screen "Default Screen Section".
+	Using a default monitor configuration.
+[    16.276] (**) Allowing byte-swapped clients
+[    16.276] (==) Automatically adding devices
+[    16.276] (==) Automatically enabling devices
+[    16.276] (==) Automatically adding GPU devices
+[    16.276] (==) Automatically binding GPU devices
+[    16.277] (==) Max clients allowed: 256, resource mask: 0x1fffff
+[    16.296] (WW) The directory "/usr/share/fonts/X11//TTF/" does not exist.
+[    16.296] 	Entry deleted from font path.
+[    16.296] (WW) The directory "/usr/share/fonts/X11//OTF/" does not exist.
+[    16.296] 	Entry deleted from font path.
+[    16.296] (WW) The directory "/usr/share/fonts/X11//Type1/" does not exist.
+[    16.296] 	Entry deleted from font path.
+[    16.297] (WW) `fonts.dir' not found (or not valid) in "/usr/share/fonts/X11//100dpi/".
+[    16.297] 	Entry deleted from font path.
+[    16.297] 	(Run 'mkfontdir' on "/usr/share/fonts/X11//100dpi/").
+[    16.298] (WW) `fonts.dir' not found (or not valid) in "/usr/share/fonts/X11//75dpi/".
+[    16.298] 	Entry deleted from font path.
+[    16.298] 	(Run 'mkfontdir' on "/usr/share/fonts/X11//75dpi/").
+[    16.298] (==) FontPath set to:
+	/usr/share/fonts/X11//misc/
+[    16.298] (==) ModulePath set to "/usr/lib/xorg/modules"
+[    16.299] (II) The server relies on udev to provide the list of input devices.
+	If no devices become available, reconfigure udev or disable AutoAddDevices.
+[    16.299] (II) Loader magic: 0x683020
+[    16.299] (II) Module ABI versions:
+[    16.299] 	X.Org ANSI C Emulation: 0.4
+[    16.299] 	X.Org Video Driver: 25.2
+[    16.299] 	X.Org XInput driver : 24.4
+[    16.299] 	X.Org Server Extension : 10.0
+[    16.314] (--) PCI:*(0@0:1:1) 1022:2081:100b:0030 rev 0, Mem @ 0xfd000000/16777216, 0xfe000000/16384, 0xfe004000/16384, 0xfe008000/16384, 0xfe00c000/16384, BIOS @ 0x????????/131072
+[    16.315] (--) PCI: (0@0:12:2) 11ab:4102:11ab:4100 rev 16, Mem @ 0xfe028000/16384
+[    16.315] (WW) Open ACPI failed (/var/run/acpid.socket) (No such file or directory)
+[    16.315] (==) Matched geode as autoconfigured driver 0
+[    16.315] (==) Matched modesetting as autoconfigured driver 1
+[    16.315] (==) Matched fbdev as autoconfigured driver 2
+[    16.315] (==) Matched vesa as autoconfigured driver 3
+[    16.315] (==) Assigned the driver to the xf86ConfigLayout
+[    16.315] (II) LoadModule: "geode"
+[    16.322] (II) Loading /usr/lib/xorg/modules/drivers/geode_drv.so
+[    16.339] (II) Module geode: vendor="X.Org Foundation"
+[    16.339] 	compiled for 1.21.1.23, module version = 2.18.2
+[    16.340] 	Module class: X.Org Video Driver
+[    16.340] 	ABI class: X.Org Video Driver, version 25.2
+[    16.340] (II) LoadModule: "modesetting"
+[    16.341] (II) Loading /usr/lib/xorg/modules/drivers/modesetting_drv.so
+[    16.349] (II) Module modesetting: vendor="X.Org Foundation"
+[    16.349] 	compiled for 1.21.1.23, module version = 1.21.1
+[    16.349] 	Module class: X.Org Video Driver
+[    16.349] 	ABI class: X.Org Video Driver, version 25.2
+[    16.349] (II) LoadModule: "fbdev"
+[    16.350] (II) Loading /usr/lib/xorg/modules/drivers/fbdev_drv.so
+[    16.354] (II) Module fbdev: vendor="X.Org Foundation"
+[    16.354] 	compiled for 1.21.1.23, module version = 0.5.1
+[    16.354] 	Module class: X.Org Video Driver
+[    16.354] 	ABI class: X.Org Video Driver, version 25.2
+[    16.354] (II) LoadModule: "vesa"
+[    16.357] (WW) Warning, couldn't open module vesa
+[    16.357] (EE) Failed to load module "vesa" (module does not exist, 0)
+[    16.357] (II) GEODE: Driver for AMD Geode Chipsets: Geode LX, Geode GX
+[    16.357] (II) modesetting: Driver for Modesetting Kernel Drivers: kms
+[    16.357] (II) FBDEV: driver for framebuffer: fbdev
+[    16.357] (++) using VT number 1
+
+[    16.357] (WW) xf86OpenConsole: setpgid failed: Operation not permitted
+[    16.359] AmdPciProbe: Probing for supported devices!
+[    16.359] (WW) Falling back to old probe method for modesetting
+[    16.359] (EE) open /dev/dri/card0: No such file or directory
+[    16.359] (WW) Falling back to old probe method for fbdev
+[    16.359] (II) Loading sub module "fbdevhw"
+[    16.359] (II) LoadModule: "fbdevhw"
+[    16.359] (II) Loading /usr/lib/xorg/modules/libfbdevhw.so
+[    16.363] (II) Module fbdevhw: vendor="X.Org Foundation"
+[    16.363] 	compiled for 1.21.1.23, module version = 0.0.2
+[    16.364] 	ABI class: X.Org Video Driver, version 25.2
+[    16.364] (II) Loading sub module "vgahw"
+[    16.364] (II) LoadModule: "vgahw"
+[    16.365] (II) Loading /usr/lib/xorg/modules/libvgahw.so
+[    16.369] (II) Module vgahw: vendor="X.Org Foundation"
+[    16.369] 	compiled for 1.21.1.23, module version = 0.1.0
+[    16.369] 	ABI class: X.Org Video Driver, version 25.2
+[    16.370] (II) GEODE(0): Creating default Display subsection in Screen section
+	"Default Screen Section" for depth/fbbpp 24/32
+[    16.370] (==) GEODE(0): Depth 24, (--) framebuffer bpp 32
+[    16.370] (==) GEODE(0): RGB weight 888
+[    16.370] (==) GEODE(0): Default visual is TrueColor
+[    16.370] (==) GEODE(0): Using gamma correction (1.0, 1.0, 1.0)
+[    16.370] (==) GEODE(0): DCON detected.
+[    16.370] (II) GEODE(0): LX output options:
+[    16.370] (II) GEODE(0):  CRT: NO
+[    16.370] (II) GEODE(0):  PANEL: YES
+[    16.371] (II) GEODE(0):  DCON: YES
+[    16.371] (II) GEODE(0):  VGA: YES
+[    16.371] (II) Loading sub module "int10"
+[    16.371] (II) LoadModule: "int10"
+[    16.372] (II) Loading /usr/lib/xorg/modules/libint10.so
+[    16.383] (II) Module int10: vendor="X.Org Foundation"
+[    16.383] 	compiled for 1.21.1.23, module version = 1.0.0
+[    16.383] 	ABI class: X.Org Video Driver, version 25.2
+[    16.387] (EE) GEODE(0): V_BIOS address 0x4000 out of range
+[    16.387] (EE) GEODE(0): Unable to initialize 1NT10 support
+[    16.387] (II) GEODE(0): 1000000 bytes of video memory is less then optimal
+[    16.387] (II) GEODE(0): when compression is on. Disabling compression.
+[    16.387] (II) GEODE(0): Output default has no monitor section
+[    16.395] (II) GEODE(0): I2C bus "CS5536 DDC" initialized.
+[    16.395] (II) GEODE(0): Printing probed modes for output default
+[    16.395] (II) GEODE(0): Modeline "1200x900"x50.6   57.27  1200 1208 1216 1240  900 905 908 912 -hsync -vsync (46.2 kHz eP)
+[    16.396] (II) GEODE(0): Output default connected
+[    16.396] (II) GEODE(0): Using exact sizes for initial modes
+[    16.396] (II) GEODE(0): Output default using initial mode 1200x900 +0+0
+[    16.396] (II) GEODE(0): Virtual size is 1200x1200 (pitch 0)
+[    16.396] (**) GEODE(0):  Driver mode "1200x900": 57.3 MHz (scaled from 0.0 MHz), 46.2 kHz, 50.6 Hz
+[    16.396] (II) GEODE(0): Modeline "1200x900"x50.6   57.27  1200 1208 1216 1240  900 905 908 912 -hsync -vsync (46.2 kHz eP)
+[    16.396] (**) GEODE(0): Display dimensions: (152, 114) mm
+[    16.396] (**) GEODE(0): DPI set to (200, 267)
+[    16.396] (II) Loading sub module "fb"
+[    16.396] (II) LoadModule: "fb"
+[    16.396] (II) Module "fb" already built-in
+[    16.396] (II) Loading sub module "exa"
+[    16.396] (II) LoadModule: "exa"
+[    16.397] (II) Loading /usr/lib/xorg/modules/libexa.so
+[    16.405] (II) Module exa: vendor="X.Org Foundation"
+[    16.405] 	compiled for 1.21.1.23, module version = 2.6.0
+[    16.405] 	ABI class: X.Org Video Driver, version 25.2
+[    16.405] (II) UnloadModule: "modesetting"
+[    16.405] (II) Unloading modesetting
+[    16.405] (II) UnloadModule: "fbdev"
+[    16.405] (II) Unloading fbdev
+[    16.405] (II) UnloadSubModule: "fbdevhw"
+[    16.405] (II) Unloading fbdevhw
+[    16.408] (II) GEODE(0): Geode LX video memory e00000 bytes at 0xb65b2000
+[    16.408] (II) GEODE(0): LX video memory:
+[    16.408] (II) GEODE(0):  Display: 0x57e400 bytes
+[    16.408] (II) GEODE(0):  Cursor: 0x3000 bytes
+[    16.408] (II) GEODE(0):  ExaBfrSz: 0x40000 bytes
+[    16.408] (II) GEODE(0):  EXA: 0x73ec00 bytes
+[    16.409] (II) GEODE(0):  FREE: 0x0 bytes
+[    16.515] (II) EXA(0): Offscreen pixmap area of 7597056 bytes
+[    16.515] (II) EXA(0): Driver registered support for the following operations:
+[    16.515] (II)         Solid
+[    16.515] (II)         Copy
+[    16.515] (II)         Composite (RENDER acceleration)
+[    16.515] (==) GEODE(0): Backing store enabled
+[    16.524] (==) GEODE(0): DPMS enabled
+[    16.525] (II) Initializing extension Generic Event Extension
+[    16.525] (II) Initializing extension SHAPE
+[    16.525] (II) Initializing extension MIT-SHM
+[    16.525] (II) Initializing extension XInputExtension
+[    16.533] (II) Initializing extension XTEST
+[    16.533] (II) Initializing extension BIG-REQUESTS
+[    16.533] (II) Initializing extension SYNC
+[    16.533] (II) Initializing extension XKEYBOARD
+[    16.533] (II) Initializing extension XC-MISC
+[    16.533] (II) Initializing extension XFIXES
+[    16.533] (II) Initializing extension RENDER
+[    16.533] (II) Initializing extension RANDR
+[    16.534] (II) Initializing extension COMPOSITE
+[    16.534] (II) Initializing extension DAMAGE
+[    16.534] (II) Initializing extension DOUBLE-BUFFER
+[    16.534] (II) Initializing extension RECORD
+[    16.534] (II) Initializing extension DPMS
+[    16.534] (II) Initializing extension Present
+[    16.534] (II) Initializing extension DRI3
+[    16.534] (II) Initializing extension X-Resource
+[    16.534] (II) Initializing extension XVideo
+[    16.534] (II) Initializing extension XVideo-MotionCompensation
+[    16.534] (II) Initializing extension XFree86-VidModeExtension
+[    16.534] (II) Initializing extension XFree86-DGA
+[    16.534] (II) Initializing extension DRI2
+[    16.534] (II) GEODE(0): Setting screen physical size to 317 x 238
+[    17.215] (II) config/udev: Adding input device Power Button (/dev/input/event0)
+[    17.215] (**) Power Button: Applying InputClass "evdev keyboard catchall"
+[    17.216] (**) Power Button: Applying InputClass "libinput keyboard catchall"
+[    17.216] (II) LoadModule: "libinput"
+[    17.217] (II) Loading /usr/lib/xorg/modules/input/libinput_drv.so
+[    17.263] (II) Module libinput: vendor="X.Org Foundation"
+[    17.263] 	compiled for 1.21.1.23, module version = 1.5.0
+[    17.263] 	Module class: X.Org XInput Driver
+[    17.263] 	ABI class: X.Org XInput driver, version 24.4
+[    17.263] (II) Using input driver 'libinput' for 'Power Button'
+[    17.263] (**) Power Button: always reports core events
+[    17.263] (**) Option "Device" "/dev/input/event0"
+[    17.366] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[    17.368] (II) event0  - Power Button: device is a keyboard
+[    17.370] (II) event0  - Power Button: device removed
+[    17.374] (**) Option "config_info" "udev:/sys/devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input0/event0"
+[    17.374] (II) XINPUT: Adding extended input device "Power Button" (type: KEYBOARD, id 6)
+[    17.385] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[    17.387] (II) event0  - Power Button: device is a keyboard
+[    17.392] (II) config/udev: Adding input device EBook Switch (/dev/input/event1)
+[    17.392] (II) No input driver specified, ignoring this device.
+[    17.392] (II) This device may have been added with another device file.
+[    17.394] (II) config/udev: Adding input device Lid Switch (/dev/input/event2)
+[    17.394] (II) No input driver specified, ignoring this device.
+[    17.394] (II) This device may have been added with another device file.
+[    17.397] (II) config/udev: Adding input device AT Translated Set 2 keyboard (/dev/input/event3)
+[    17.397] (**) AT Translated Set 2 keyboard: Applying InputClass "evdev keyboard catchall"
+[    17.397] (**) AT Translated Set 2 keyboard: Applying InputClass "libinput keyboard catchall"
+[    17.398] (II) Using input driver 'libinput' for 'AT Translated Set 2 keyboard'
+[    17.398] (**) AT Translated Set 2 keyboard: always reports core events
+[    17.398] (**) Option "Device" "/dev/input/event3"
+[    17.407] (II) event3  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[    17.409] (II) event3  - AT Translated Set 2 keyboard: device is a keyboard
+[    17.414] (II) event3  - AT Translated Set 2 keyboard: device removed
+[    17.415] (**) Option "config_info" "udev:/sys/devices/platform/i8042/serio0/input/input3/event3"
+[    17.415] (II) XINPUT: Adding extended input device "AT Translated Set 2 keyboard" (type: KEYBOARD, id 7)
+[    17.427] (II) event3  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[    17.429] (II) event3  - AT Translated Set 2 keyboard: device is a keyboard
+[    17.437] (II) config/udev: Adding input device OLPC HGPK ALPS HGPK (/dev/input/event4)
+[    17.437] (**) OLPC HGPK ALPS HGPK: Applying InputClass "evdev pointer catchall"
+[    17.437] (**) OLPC HGPK ALPS HGPK: Applying InputClass "libinput pointer catchall"
+[    17.438] (II) Using input driver 'libinput' for 'OLPC HGPK ALPS HGPK'
+[    17.438] (**) OLPC HGPK ALPS HGPK: always reports core events
+[    17.438] (**) Option "Device" "/dev/input/event4"
+[    17.446] (II) event4  - OLPC HGPK ALPS HGPK: is tagged by udev as: Mouse
+[    17.450] (II) event4  - OLPC HGPK ALPS HGPK: device is a pointer
+[    17.455] (II) event4  - OLPC HGPK ALPS HGPK: device removed
+[    17.456] (II) libinput: OLPC HGPK ALPS HGPK: Step value 0 was provided, libinput Fallback acceleration function is used.
+[    17.456] (II) libinput: OLPC HGPK ALPS HGPK: Step value 0 was provided, libinput Fallback acceleration function is used.
+[    17.456] (II) libinput: OLPC HGPK ALPS HGPK: Step value 0 was provided, libinput Fallback acceleration function is used.
+[    17.456] (**) Option "config_info" "udev:/sys/devices/platform/i8042/serio1/input/input5/event4"
+[    17.456] (II) XINPUT: Adding extended input device "OLPC HGPK ALPS HGPK" (type: MOUSE, id 8)
+[    17.459] (**) Option "AccelerationScheme" "none"
+[    17.459] (**) OLPC HGPK ALPS HGPK: (accel) selected scheme none/0
+[    17.459] (**) OLPC HGPK ALPS HGPK: (accel) acceleration factor: 2.000
+[    17.459] (**) OLPC HGPK ALPS HGPK: (accel) acceleration threshold: 4
+[    17.468] (II) event4  - OLPC HGPK ALPS HGPK: is tagged by udev as: Mouse
+[    17.471] (II) event4  - OLPC HGPK ALPS HGPK: device is a pointer
+[   101.453] (II) event0  - Power Button: device removed
+[   101.455] (II) event3  - AT Translated Set 2 keyboard: device removed
+[   101.456] (II) event4  - OLPC HGPK ALPS HGPK: device removed
+[   103.243] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[   103.252] (II) event0  - Power Button: device is a keyboard
+[   103.271] (II) event3  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   103.273] (II) event3  - AT Translated Set 2 keyboard: device is a keyboard
+[   103.297] (II) event4  - OLPC HGPK ALPS HGPK: is tagged by udev as: Mouse
+[   103.301] (II) event4  - OLPC HGPK ALPS HGPK: device is a pointer
+[   118.717] (II) event0  - Power Button: device removed
+[   118.720] (II) event3  - AT Translated Set 2 keyboard: device removed
+[   118.721] (II) event4  - OLPC HGPK ALPS HGPK: device removed
+[   120.391] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[   120.400] (II) event0  - Power Button: device is a keyboard
+[   120.419] (II) event3  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   120.421] (II) event3  - AT Translated Set 2 keyboard: device is a keyboard
+[   120.443] (II) event4  - OLPC HGPK ALPS HGPK: is tagged by udev as: Mouse
+[   120.447] (II) event4  - OLPC HGPK ALPS HGPK: device is a pointer
+[   123.036] (II) event0  - Power Button: device removed
+[   123.048] (II) event3  - AT Translated Set 2 keyboard: device removed
+[   123.050] (II) event4  - OLPC HGPK ALPS HGPK: device removed
+[   124.405] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[   124.407] (II) event0  - Power Button: device is a keyboard
+[   124.433] (II) event3  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   124.435] (II) event3  - AT Translated Set 2 keyboard: device is a keyboard
+[   124.452] (II) event4  - OLPC HGPK ALPS HGPK: is tagged by udev as: Mouse
+[   124.456] (II) event4  - OLPC HGPK ALPS HGPK: device is a pointer
+[   126.732] (II) event0  - Power Button: device removed
+[   126.734] (II) event3  - AT Translated Set 2 keyboard: device removed
+[   126.736] (II) event4  - OLPC HGPK ALPS HGPK: device removed
+[   127.921] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[   127.923] (II) event0  - Power Button: device is a keyboard
+[   127.949] (II) event3  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   127.951] (II) event3  - AT Translated Set 2 keyboard: device is a keyboard
+[   127.968] (II) event4  - OLPC HGPK ALPS HGPK: is tagged by udev as: Mouse
+[   127.971] (II) event4  - OLPC HGPK ALPS HGPK: device is a pointer
+[   251.891] (II) event0  - Power Button: device removed
+[   251.893] (II) event3  - AT Translated Set 2 keyboard: device removed
+[   251.893] (II) event4  - OLPC HGPK ALPS HGPK: device removed
+[   261.037] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[   261.039] (II) event0  - Power Button: device is a keyboard
+[   261.065] (II) event3  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   261.067] (II) event3  - AT Translated Set 2 keyboard: device is a keyboard
+[   261.084] (II) event4  - OLPC HGPK ALPS HGPK: is tagged by udev as: Mouse
+[   261.088] (II) event4  - OLPC HGPK ALPS HGPK: device is a pointer
+[   261.095] (EE) event3  - AT Translated Set 2 keyboard: client bug: event processing lagging behind by 50ms, your system is too slow
+[   263.145] (II) event0  - Power Button: device removed
+[   263.147] (II) event3  - AT Translated Set 2 keyboard: device removed
+[   263.151] (II) event4  - OLPC HGPK ALPS HGPK: device removed
+[   263.747] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[   263.748] (II) event0  - Power Button: device is a keyboard
+[   263.777] (II) event3  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   263.784] (II) event3  - AT Translated Set 2 keyboard: device is a keyboard
+[   263.799] (II) event4  - OLPC HGPK ALPS HGPK: is tagged by udev as: Mouse
+[   263.803] (II) event4  - OLPC HGPK ALPS HGPK: device is a pointer
+[   266.087] (II) event0  - Power Button: device removed
+[   266.094] (II) event3  - AT Translated Set 2 keyboard: device removed
+[   266.096] (II) event4  - OLPC HGPK ALPS HGPK: device removed
+[   266.703] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[   266.705] (II) event0  - Power Button: device is a keyboard
+[   266.733] (II) event3  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   266.735] (II) event3  - AT Translated Set 2 keyboard: device is a keyboard
+[   266.750] (II) event4  - OLPC HGPK ALPS HGPK: is tagged by udev as: Mouse
+[   266.753] (II) event4  - OLPC HGPK ALPS HGPK: device is a pointer
+[   270.188] (II) event0  - Power Button: device removed
+[   270.194] (II) event3  - AT Translated Set 2 keyboard: device removed
+[   270.196] (II) event4  - OLPC HGPK ALPS HGPK: device removed
+[   270.825] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[   270.827] (II) event0  - Power Button: device is a keyboard
+[   270.853] (II) event3  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   270.855] (II) event3  - AT Translated Set 2 keyboard: device is a keyboard
+[   270.872] (II) event4  - OLPC HGPK ALPS HGPK: is tagged by udev as: Mouse
+[   270.876] (II) event4  - OLPC HGPK ALPS HGPK: device is a pointer
+[   894.304] (II) event0  - Power Button: device removed
+[   894.307] (II) event3  - AT Translated Set 2 keyboard: device removed
+[   894.308] (II) event4  - OLPC HGPK ALPS HGPK: device removed
+[   895.336] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[   895.338] (II) event0  - Power Button: device is a keyboard
+[   895.364] (II) event3  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   895.366] (II) event3  - AT Translated Set 2 keyboard: device is a keyboard
+[   895.381] (II) event4  - OLPC HGPK ALPS HGPK: is tagged by udev as: Mouse
+[   895.385] (II) event4  - OLPC HGPK ALPS HGPK: device is a pointer
+[   898.924] (II) event0  - Power Button: device removed
+[   898.930] (II) event3  - AT Translated Set 2 keyboard: device removed
+[   898.932] (II) event4  - OLPC HGPK ALPS HGPK: device removed
+[   899.852] (II) event0  - Power Button: is tagged by udev as: Keyboard
+[   899.854] (II) event0  - Power Button: device is a keyboard
+[   899.879] (II) event3  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard
+[   899.881] (II) event3  - AT Translated Set 2 keyboard: device is a keyboard
+[   899.896] (II) event4  - OLPC HGPK ALPS HGPK: is tagged by udev as: Mouse
+[   899.900] (II) event4  - OLPC HGPK ALPS HGPK: device is a pointer
+== process owners:
+pid 220: Uid:	0	0	0	0 Gid:	0	0	0	0  /bin/sh /usr/bin/xweetx-session 
+pid 234: Uid:	1000	1000	1000	1000 Gid:	1000	1000	1000	1000  python3 -m jarabe.main 
+pid 327: Uid:	1000	1000	1000	1000 Gid:	1000	1000	1000	1000  metacity --no-force-fullscreen --no-composite 
+pid 362: Uid:	1000	1000	1000	1000 Gid:	1000	1000	1000	1000  python3 /usr/bin/datastore-service 
+== tmp dirs:
+drwxrwxrwt    2 olpc     olpc            60 Dec 20 21:18 /tmp/.ICE-unix
+drwxrwxrwt    2 root     root            60 Dec 20 21:18 /tmp/.X11-unix
+total 0
+drwxrwxrwt    2 root     root            60 Dec 20 21:18 .
+drwxrwxrwt    7 root     root           200 Dec 20 21:18 ..
+srwxrwxrwx    1 root     root             0 Dec 20 21:18 X0
+== hgpk_mode sysfs:
+-rw-r--r--    1 root     root          4096 Dec 20 23:16 bind_mode
+-rw-r--r--    1 root     root          4096 Dec 20 21:19 hgpk_mode
+Mouse
+== current-boot activity log dir (21:18):
+/home/olpc/.sugar/default/logs/1797801512/:
+total 3
+drwxr-xr-x    2 olpc     olpc          1024 Dec 20 21:18 .
+drwxr-xr-x    6 olpc     olpc          1024 Dec 20 21:19 ..
+-rwxr-xr-x    1 olpc     olpc           777 Dec 20 21:09 shell.log
+== dmesg tail (runtime):
+[   15.306127] usbcore: registered new interface driver usb8xxx
+[   15.702383] olpc_dcon: loading out-of-tree module taints kernel.
+[   15.721494] olpc_dcon 0-000d: DCON version 2
+[   15.723916] olpc_dcon 0-000d: display was frozen by firmware; released
+[   15.724771] olpc_dcon 0-000d: ready (XO-1, freeze disabled)
+[   16.066968] usb8xxx: Firmware ready event received
+[   16.076344] usb8xxx 2-1:1.0 (unnamed net_device) (uninitialized): 00:17:c4:2b:e7:47, fw 5.110.22p23, cap 0x000003a3
+[   16.080703] usb8xxx 2-1:1.0 wlan0: Marvell WLAN 802.11 adapter
+[   16.085157] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0074 failed: 2
+[   16.085217] usb8xxx 2-1:1.0 wlan0: Firmware does not seem to support PS mode
+[   16.087025] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0043 failed: 1
+[   16.087085] usb8xxx 2-1:1.0 wlan0: HOST_SLEEP_CFG failed 1
+[   16.159323] usb8xxx 2-1:1.0 wlp0s15f5u1: renamed from wlan0
+[  253.858495] atkbd serio0: Unknown key pressed (translated set 2, code 0xf9 on isa0060/serio0).
+[  253.859176] atkbd serio0: Use 'setkeycodes e079 <keycode>' to make it known.
+[  254.004757] atkbd serio0: Unknown key released (translated set 2, code 0xf9 on isa0060/serio0).
+[  254.005440] atkbd serio0: Use 'setkeycodes e079 <keycode>' to make it known.
+[  256.527843] atkbd serio0: Unknown key pressed (translated set 2, code 0xee on isa0060/serio0).
+[  256.528534] atkbd serio0: Use 'setkeycodes e06e <keycode>' to make it known.
+[  256.563577] atkbd serio0: Unknown key released (translated set 2, code 0xee on isa0060/serio0).
+[  256.564242] atkbd serio0: Use 'setkeycodes e06e <keycode>' to make it known.
+[  307.752078] usb 1-3: new full-speed USB device number 2 using ohci-pci
+[  307.996995] pegasus 1-3:1.0: setup Pegasus II specific registers
+[  308.140309] pegasus 1-3:1.0: eth0, ADMtek ADM8513 "Pegasus II" USB Ethernet, 00:10:60:33:29:e6
+[  308.215066] pegasus 1-3:1.0 enp0s15f4u3: renamed from eth0

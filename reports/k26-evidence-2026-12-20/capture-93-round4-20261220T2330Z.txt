@@ -1,0 +1,12 @@
+== jarabe env:
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-Ge9bfT6RF9,guid=72955241ce9c17badd51c4386b284625
+DISPLAY=:0
+== dbus-send?
+/usr/bin/dbus-send
+== session ListNames:
+addr=unix:path=/tmp/dbus-Ge9bfT6RF9,guid=72955241ce9c17badd51c4386b284625
+Error org.freedesktop.DBus.Error.NoReply: Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken.
+== fb0 geometry:
+16
+1200,900
+2400
