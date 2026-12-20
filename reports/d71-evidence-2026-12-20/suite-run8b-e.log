@@ -1,0 +1,38 @@
+[08:11:39] === scenario e (A-152 §1): cuts +1 s / +5 s into the resize ioctl, THREE boots each; the started-marker gate must refuse every retry ===
+dfb99fda8780d2b384d8d2d3199f5ec6f22bc3e0ac11d2652e64dfac2c344144  /home/redacted/d71-vm/S01growhome-v7
+[08:12:15] S01growhome installed into /home/redacted/d71-vm/card-e.img from /home/redacted/d71-vm/S01growhome-v7 (host-side override)
+[08:12:15] assembled /home/redacted/d71-vm/card-e.img (64G): 3 partitions, sig ok
+seeder generated: /home/redacted/d71-vm/d71-seed2000.py
+seed script: 81052 commands, 16001 staged files
+VERIFY: entry dirs found = 2000 (expect 2000)
+debugfs 1.47.4 (6-Mar-2025)
+/olpc/.sugar/default/datastore/00/3686c958-e756-57a6-b548-7033d9f762e0: File not found by ext2_lookup 
+
+metadata keys: ['activity', 'activity_id', 'icon-color', 'keep', 'mime_type', 'timestamp', 'title', 'title_set_by_user']
+title: zebraquixotic report 1750
+timestamp: 1790253376
+VERIFY: zebraquixotic titles = 200 (expect 200)
+D41 SEED DONE: 2000 entries, layout v6, no index (rebuild on first open)
+[08:12:18] pubkey injected on p1 of /home/redacted/d71-vm/card-e.img (S49sshkeys installs it at boot)
+[08:12:19] e: seeded disk ready (2000 entries; the first boot IS the grow attempt -- A-152)
+[08:12:19] QEMU started (disk=/home/redacted/d71-vm/card-e.img, port=2223, console=/home/redacted/d71-vm/console-1797783139075019943.log)
+[08:12:22] e/r1: power cut +1 s after the 'growing' line (wait_serial polls at 2 s, so the real offset is +1..+3 s)
+[08:12:22] QEMU started (disk=/home/redacted/d71-vm/card-e.img, port=2223, console=/home/redacted/d71-vm/console-1797783142091141814.log)
+[08:12:38] e/r1-boot2: INTERRUPTED STATE PROVEN - /home mounted at 17800152 KiB, seed 2000/2000, A-152 line logged, no retry, no oops
+[08:12:38] QEMU started (disk=/home/redacted/d71-vm/card-e.img, port=2223, console=/home/redacted/d71-vm/console-1797783158848057042.log)
+[08:12:55] e/r1-boot3: INTERRUPTED STATE PROVEN - /home mounted at 16695251 KiB, seed 2000/2000, A-152 line logged, no retry, no oops
+[08:12:55] QEMU started (disk=/home/redacted/d71-vm/card-e.img, port=2223, console=/home/redacted/d71-vm/console-1797783175595710952.log)
+[08:13:12] e/r1-boot4: INTERRUPTED STATE PROVEN - /home mounted at 16695251 KiB, seed 2000/2000, A-152 line logged, no retry, no oops
+[08:13:12] QEMU started (disk=/home/redacted/d71-vm/card-e.img, port=2223, console=/home/redacted/d71-vm/console-1797783192507027436.log)
+[08:13:19] e/r2: power cut +5 s after the 'growing' line (wait_serial polls at 2 s, so the real offset is +5..+7 s)
+[08:13:19] QEMU started (disk=/home/redacted/d71-vm/card-e.img, port=2223, console=/home/redacted/d71-vm/console-1797783199526301206.log)
+[08:13:35] e/r2-boot2: NOTE - the completion marker was lost to the cut (written after the grow, not synced); the started marker keeps the card off the ioctl; the logged no-op path confirms safety
+[08:13:36] e/r2-boot2: DEGENERATE-BUT-SAFE - the grow finished before the cut landed (/home full); seed 2000/2000, no oops
+[08:13:36] QEMU started (disk=/home/redacted/d71-vm/card-e.img, port=2223, console=/home/redacted/d71-vm/console-1797783216312040555.log)
+[08:13:52] e/r2-boot3: NOTE - the completion marker was lost to the cut (written after the grow, not synced); the started marker keeps the card off the ioctl; the logged no-op path confirms safety
+[08:13:53] e/r2-boot3: DEGENERATE-BUT-SAFE - the grow finished before the cut landed (/home full); seed 2000/2000, no oops
+[08:13:53] QEMU started (disk=/home/redacted/d71-vm/card-e.img, port=2223, console=/home/redacted/d71-vm/console-1797783233060614635.log)
+[08:14:09] e/r2-boot4: NOTE - the completion marker was lost to the cut (written after the grow, not synced); the started marker keeps the card off the ioctl; the logged no-op path confirms safety
+[08:14:09] e/r2-boot4: DEGENERATE-BUT-SAFE - the grow finished before the cut landed (/home full); seed 2000/2000, no oops
+[08:14:09] === scenario e PASS (A-152 §1: both cuts leave the interrupted-or-complete safe state on all 3 boots; no oops anywhere; seed 2000/2000 intact) ===
+[08:14:09] artifacts in /home/redacted/d71-vm/artifacts/

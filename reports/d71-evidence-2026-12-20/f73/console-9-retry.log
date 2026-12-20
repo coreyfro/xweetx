@@ -1,0 +1,216 @@
+[    0.162039] cs5535-clockevt: Could not allocate MFGPT timer
+S01growhome: phase 2: vda3 is 66970451968 bytes but the filesystem is only 33957086208 - growing (recovery; an earlier boot did not finish)
+S01growhome: growing /dev/vda3 online (recovery): filesystem to 65400832 blocks of 1024 bytes (/home stays mounted; EXT4_IOC_RESIZE_FS via python3)
+[    2.066178] BUG: unable to handle page fault for address: 0003001b
+[    2.066576] #PF: supervisor read access in kernel mode
+[    2.066640] #PF: error_code(0x0000) - not-present page
+[    2.066710] *pde = 00000000 
+[    2.066819] Oops: Oops: 0000 [#1]
+[    2.066956] CPU: 0 UID: 0 PID: 31 Comm: ext4lazyinit Not tainted 7.3.9-olpcmodern-k73d61 #1 PREEMPTLAZY 
+[    2.067081] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.067222] EIP: ext4_get_group_desc+0x4d/0xc0
+[    2.067606] Code: 00 00 d3 e8 89 c1 8b 47 1c 48 21 d0 ff 05 10 f0 8b c1 8b 7f 44 8b 3c 8f ff 0d 10 f0 8b c1 74 4d 85 ff 74 51 8b 93 dc 01 00 00 <8b> 5f 18 8b 0a 0f af c1 01 d8 85 f6 74 02 89 3e 8d 65 f4 5b 5e 5f
+[    2.067788] EAX: 00000002 EBX: c1e2c400 ECX: 00000000 EDX: c1cc7000
+[    2.067854] ESI: 00000000 EDI: 00030003 EBP: c1f81f20 ESP: c1f81f14
+[    2.067924] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00010206
+[    2.068001] CR0: 80050033 CR2: 0003001b CR3: 025ac000 CR4: 00000090
+[    2.068117] Call Trace:
+[    2.068438]  ext4_lazyinit_thread+0x21b/0x510
+[    2.068554]  kthread+0xc1/0xf0
+[    2.068595]  ? ext4_journal_destroy+0x60/0x60
+[    2.068642]  ? kthreads_online_cpu+0x10/0x10
+[    2.068686]  ret_from_fork+0x175/0x1c0
+[    2.068728]  ? kthreads_online_cpu+0x10/0x10
+[    2.068772]  ret_from_fork_asm+0x12/0x20
+[    2.068869]  entry_INT80_32+0xef/0xef
+[    2.068952] Modules linked in:
+[    2.069031] CR2: 000000000003001b
+[    2.069187] ---[ end trace 0000000000000000 ]---
+[    2.069294] EIP: ext4_get_group_desc+0x4d/0xc0
+[    2.069302] Code: 00 00 d3 e8 89 c1 8b 47 1c 48 21 d0 ff 05 10 f0 8b c1 8b 7f 44 8b 3c 8f ff 0d 10 f0 8b c1 74 4d 85 ff 74 51 8b 93 dc 01 00 00 <8b> 5f 18 8b 0a 0f af c1 01 d8 85 f6 74 02 89 3e 8d 65 f4 5b 5e 5f
+[    2.069307] EAX: 00000002 EBX: c1e2c400 ECX: 00000000 EDX: c1cc7000
+[    2.069311] ESI: 00000000 EDI: 00030003 EBP: c1f81f20 ESP: c1f81f14
+[    2.069314] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00010206
+[    2.069319] CR0: 80050033 CR2: 0003001b CR3: 025ac000 CR4: 00000090
+[    2.069356] note: ext4lazyinit[31] exited with irqs disabled
+[    2.118735] BUG: unable to handle page fault for address: 03000348
+[    2.118810] #PF: supervisor read access in kernel mode
+[    2.118863] #PF: error_code(0x0000) - not-present page
+[    2.118913] *pde = 00000000 
+[    2.118949] Oops: Oops: 0000 [#2]
+[    2.119041] CPU: 0 UID: 0 PID: 74 Comm: python3 Tainted: G      D             7.3.9-olpcmodern-k73d61 #1 PREEMPTLAZY 
+[    2.119183] Tainted: [D]=DIE
+[    2.119216] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.119303] EIP: ext4_resize_fs+0x853/0x1280
+[    2.119352] Code: c0 85 ff 89 79 0c 0f 84 e0 00 00 00 8b 4d b8 89 75 b4 31 ff 89 ce eb 3d 8d b4 26 00 00 00 00 66 c7 02 03 00 8b 93 dc 01 00 00 <8b> 52 48 85 d2 78 11 8b 4d c0 8b 51 04 01 d0 66 8b 08 83 c9 04 66
+[    2.119522] EAX: 000d95dc EBX: c1f49400 ECX: c1d20370 EDX: 03000300
+[    2.119582] ESI: c36e97b0 EDI: 0006caee EBP: c25a7e68 ESP: c25a7dc4
+[    2.119642] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010206
+[    2.119707] CR0: 80050033 CR2: 03000348 CR3: 025ac000 CR4: 00000090
+[    2.119767] Call Trace:
+[    2.119797]  ? ext4_dir_llseek+0xd0/0xd0
+[    2.119841]  ? file_ra_state_init+0xd/0x30
+[    2.119887]  __ext4_ioctl+0x1265/0x1820
+[    2.119929]  ? __alloc_frozen_pages_noprof+0x108/0xad0
+[    2.119982]  ? do_file_open+0xaa/0x150
+[    2.120026]  ? ext4_fileattr_set+0x3c0/0x3c0
+[    2.120072]  ext4_ioctl+0x8/0x10
+[    2.120109]  ? ext4_ioctl+0x8/0x10
+[    2.120146]  __ia32_sys_ioctl+0x397/0x850
+[    2.120190]  ? __ia32_sys_fcntl64+0xae/0x160
+[    2.120260]  ia32_sys_call+0xb45/0xc30
+[    2.120302]  __do_fast_syscall_32+0x73/0x3e0
+[    2.120350]  do_fast_syscall_32+0x2a/0x60
+[    2.120394]  do_SYSENTER_32+0x17/0x20
+[    2.120435]  entry_SYSENTER_32+0x98/0xf8
+[    2.120515] EIP: 0xb7f181ec
+[    2.120630] Code: 90 85 c9 74 0a 89 c3 81 e3 ff 0f 00 00 89 19 85 d2 74 05 c1 e8 0c 89 02 5b 31 c0 5d c3 90 8d 76 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 2e 8d b4 26 00 00 00 00 8d b4 26 00 00 00 00 58 b8
+[    2.120798] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfeac0d8
+[    2.120859] ESI: bfeac0d8 EDI: b7fcaf9c EBP: b7ee6d00 ESP: bfeabf40
+[    2.120919] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00000286
+[    2.120993] Modules linked in:
+[    2.121029] CR2: 0000000003000348
+[    2.121070] ---[ end trace 0000000000000000 ]---
+[    2.121119] EIP: ext4_get_group_desc+0x4d/0xc0
+[    2.121126] Code: 00 00 d3 e8 89 c1 8b 47 1c 48 21 d0 ff 05 10 f0 8b c1 8b 7f 44 8b 3c 8f ff 0d 10 f0 8b c1 74 4d 85 ff 74 51 8b 93 dc 01 00 00 <8b> 5f 18 8b 0a 0f af c1 01 d8 85 f6 74 02 89 3e 8d 65 f4 5b 5e 5f
+[    2.121130] EAX: 00000002 EBX: c1e2c400 ECX: 00000000 EDX: c1cc7000
+[    2.121134] ESI: 00000000 EDI: 00030003 EBP: c1f81f20 ESP: c1f81f14
+[    2.121138] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010206
+[    2.121142] CR0: 80050033 CR2: 03000348 CR3: 025ac000 CR4: 00000090
+[    2.121250] BUG: Bad page map in process python3  pte:0000d025
+[    2.121309] pgd:025f0067 p4d:025f0067 pud:025f0067 pmd:025f0067
+[    2.121469] page: refcount:1 mapcount:-1 mapping:00000000 index:0x0 pfn:0xd
+[    2.121553] flags: 0x2004(referenced|reserved|zone=0)
+[    2.121908] raw: 00002004 cfddcd64 cfddcd64 00000000 00000000 00000000 fffffffe 00000001
+[    2.121977] page dumped because: bad page map
+[    2.121992] addr:b7748000 vm_flags:00000071 anon_vma:00000000 mapping:c2056628 index:0 (file) b7748 (anon)
+[    2.122041] file:_struct.cpython-314-i386-linux-musl.so fault:filemap_fault mmap:0x0 mmap_prepare: ext4_file_mmap_prepare read_folio:ext4_read_folio
+[    2.122198] CPU: 0 UID: 0 PID: 74 Comm: python3 Tainted: G      D             7.3.9-olpcmodern-k73d61 #1 PREEMPTLAZY 
+[    2.122207] Tainted: [D]=DIE
+[    2.122209] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.122227] Call Trace:
+[    2.122240]  dump_stack_lvl+0x29/0x40
+[    2.122247]  ? ext4_file_read_iter+0x50/0x50
+[    2.122252]  dump_stack+0xd/0x10
+[    2.122257]  print_bad_page_map.constprop.0.cold+0xe8/0x141
+[    2.122265]  ? read_cache_page_gfp+0x40/0x40
+[    2.122271]  ? ext4_file_read_iter+0x50/0x50
+[    2.122276]  ? mpage_end_io+0x210/0x210
+[    2.122282]  __zap_vma_range+0x56d/0xc80
+[    2.122302]  unmap_vmas+0x4b/0x70
+[    2.122307]  exit_mmap+0xdc/0x220
+[    2.122315]  mmput+0x1a/0xb0
+[    2.122322]  do_exit+0x198/0x7f0
+[    2.122329]  ? __do_fast_syscall_32+0x73/0x3e0
+[    2.122335]  make_task_dead+0x78/0x80
+[    2.122342]  rewind_stack_and_make_dead+0x10/0x20
+[    2.122348] EIP: 0xb7f181ec
+[    2.122360] Code: Unable to access opcode bytes at 0xb7f181c2.
+[    2.122364] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfeac0d8
+[    2.122368] ESI: bfeac0d8 EDI: b7fcaf9c EBP: b7ee6d00 ESP: bfeabf40
+[    2.122372] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000286
+[    2.124514] get_swap_device: Bad swap file entry 00000010
+[    2.124651] ------------[ cut here ]------------
+[    2.124684] WARNING: mm/swapfile.c:2194 at swap_put_entries_direct+0x70/0xa0, CPU#0: python3/74
+[    2.124873] Modules linked in:
+[    2.124919] CPU: 0 UID: 0 PID: 74 Comm: python3 Tainted: G    B D             7.3.9-olpcmodern-k73d61 #1 PREEMPTLAZY 
+[    2.125022] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.125062] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.125157] EIP: swap_put_entries_direct+0x70/0xa0
+[    2.125207] Code: 39 fb 58 72 dd 8b 45 f0 ff 05 10 f0 8b c1 8b 10 f6 c2 03 75 2d ff 0a ff 0d 10 f0 8b c1 74 33 8d 65 f4 5b 5e 5f 5d c3 8d 76 00 <0f> 0b 8d 65 f4 5b 5e 5f 5d c3 8d b6 00 00 00 00 0f 0b eb ca 8d 74
+[    2.125379] EAX: 00000000 EBX: 00000001 ECX: 00000000 EDX: c1957da8
+[    2.125439] ESI: 00000010 EDI: 00000011 EBP: c25a7e0c ESP: c25a7dfc
+[    2.125502] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00010246
+[    2.125567] CR0: 80050033 CR2: 03000348 CR3: 025ac000 CR4: 00000090
+[    2.125634] Call Trace:
+[    2.125661]  __zap_vma_range+0x5b5/0xc80
+[    2.125707]  unmap_vmas+0x4b/0x70
+[    2.125744]  exit_mmap+0xdc/0x220
+[    2.125784]  mmput+0x1a/0xb0
+[    2.125817]  do_exit+0x198/0x7f0
+[    2.125854]  ? __do_fast_syscall_32+0x73/0x3e0
+[    2.125902]  make_task_dead+0x78/0x80
+[    2.125949]  rewind_stack_and_make_dead+0x10/0x20
+[    2.126034] EIP: 0xb7f181ec
+[    2.126066] Code: Unable to access opcode bytes at 0xb7f181c2.
+[    2.126121] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfeac0d8
+[    2.126182] ESI: bfeac0d8 EDI: b7fcaf9c EBP: b7ee6d00 ESP: bfeabf40
+[    2.126242] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000286
+[    2.126334] ---[ end trace 0000000000000000 ]---
+[    2.126658] get_swap_device: Bad swap file entry 00000010
+[    2.126684] BUG: Bad page map in process python3  pte:00005025
+[    2.126690] pgd:025f0067 p4d:025f0067 pud:025f0067 pmd:025f0067
+[    2.126695] page: refcount:1 mapcount:-1 mapping:00000000 index:0x0 pfn:0x5
+[    2.126701] flags: 0x2004(referenced|reserved|zone=0)
+[    2.126712] raw: 00002004 cfddcc64 cfddcc64 00000000 00000000 00000000 fffffffe 00000001
+[    2.126716] page dumped because: bad page map
+[    2.126719] addr:b7752000 vm_flags:00000071 anon_vma:00000000 mapping:c2056628 index:a (file) b7752 (anon)
+[    2.126728] file:_struct.cpython-314-i386-linux-musl.so fault:filemap_fault mmap:0x0 mmap_prepare: ext4_file_mmap_prepare read_folio:ext4_read_folio
+[    2.126749] CPU: 0 UID: 0 PID: 74 Comm: python3 Tainted: G    B D W           7.3.9-olpcmodern-k73d61 #1 PREEMPTLAZY 
+[    2.126759] Tainted: [B]=BAD_PAGE, [D]=DIE, [W]=WARN
+[    2.126762] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.126766] Call Trace:
+[    2.126770]  dump_stack_lvl+0x29/0x40
+[    2.126777]  ? ext4_file_read_iter+0x50/0x50
+[    2.126782]  dump_stack+0xd/0x10
+[    2.126788]  print_bad_page_map.constprop.0.cold+0xe8/0x141
+[    2.126795]  ? read_cache_page_gfp+0x40/0x40
+[    2.126801]  ? ext4_file_read_iter+0x50/0x50
+[    2.126806]  ? mpage_end_io+0x210/0x210
+[    2.126813]  __zap_vma_range+0x56d/0xc80
+[    2.126821]  unmap_vmas+0x4b/0x70
+[    2.126827]  exit_mmap+0xdc/0x220
+[    2.126835]  mmput+0x1a/0xb0
+[    2.126841]  do_exit+0x198/0x7f0
+[    2.126848]  ? __do_fast_syscall_32+0x73/0x3e0
+[    2.126855]  make_task_dead+0x78/0x80
+[    2.126862]  rewind_stack_and_make_dead+0x10/0x20
+[    2.126867] EIP: 0xb7f181ec
+[    2.126872] Code: Unable to access opcode bytes at 0xb7f181c2.
+[    2.126875] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfeac0d8
+[    2.126879] ESI: bfeac0d8 EDI: b7fcaf9c EBP: b7ee6d00 ESP: bfeabf40
+[    2.126883] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000286
+[    2.126890] get_swap_device: Bad swap file entry 00000010
+[    2.126909] get_swap_device: Bad swap file entry 44000008
+[    2.126925] get_swap_device: Bad swap file entry 00000010
+[    2.126937] get_swap_device: Bad swap file entry 00000010
+[    2.126958] get_swap_device: Bad swap file entry 00000010
+[    2.126965] get_swap_device: Bad swap file entry 00000010
+[    2.126972] get_swap_device: Bad swap file entry 48000008
+[    2.126981] get_swap_device: Bad swap file entry 00000010
+[    2.127779] BUG: kernel NULL pointer dereference, address: 00000049
+[    2.129844] #PF: supervisor read access in kernel mode
+[    2.129895] #PF: error_code(0x0000) - not-present page
+[    2.129956] *pde = 00000000 
+[    2.129992] Oops: Oops: 0000 [#3]
+[    2.130032] CPU: 0 UID: 0 PID: 74 Comm: python3 Tainted: G    B D W           7.3.9-olpcmodern-k73d61 #1 PREEMPTLAZY 
+[    2.130138] Tainted: [B]=BAD_PAGE, [D]=DIE, [W]=WARN
+[    2.130188] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.130283] EIP: disassociate_ctty.part.0+0x22/0x220
+[    2.130339] Code: 14 5b ff ff 5d c3 66 90 55 89 e5 57 56 89 c6 53 e8 33 fd ff ff 85 c0 0f 84 43 01 00 00 89 c3 85 f6 0f 84 09 01 00 00 8b 40 0c <83> 78 24 03 89 d8 0f 84 92 01 00 00 e8 8d 7d ff ff 89 d8 e8 d6 5a
+[    2.130520] EAX: 00000025 EBX: c1fee2a0 ECX: 004f7001 EDX: c1c752c8
+[    2.130583] ESI: 00000001 EDI: c1c21330 EBP: c25a7f68 ESP: c25a7f5c
+[    2.130645] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00010202
+[    2.130713] CR0: 80050033 CR2: 00000049 CR3: 01a05000 CR4: 00000090
+[    2.130776] Call Trace:
+[    2.130805]  disassociate_ctty+0x20/0x30
+[    2.130850]  do_exit+0x381/0x7f0
+[    2.130888]  ? __do_fast_syscall_32+0x73/0x3e0
+[    2.130938]  make_task_dead+0x78/0x80
+[    2.130980]  rewind_stack_and_make_dead+0x10/0x20
+[    2.131031] EIP: 0xb7f181ec
+[    2.131063] Code: Unable to access opcode bytes at 0xb7f181c2.
+[    2.131121] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfeac0d8
+[    2.131184] ESI: bfeac0d8 EDI: b7fcaf9c EBP: b7ee6d00 ESP: bfeabf40
+[    2.131246] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000286
+[    2.131316] Modules linked in:
+[    2.131352] CR2: 0000000000000049
+[    2.131388] ---[ end trace 0000000000000000 ]---
+[    2.131436] EIP: ext4_get_group_desc+0x4d/0xc0
+[    2.131443] Code: 00 00 d3 e8 89 c1 8b 47 1c 48 21 d0 ff 05 10 f0 8b c1 8b 7f 44 8b 3c 8f ff 0d 10 f0 8b c1 74 4d 85 ff 74 51 8b 93 dc 01 00 00 <8b> 5f 18 8b 0a 0f af c1 01 d8 85 f6 74 02 89 3e 8d 65 f4 5b 5e 5f
+[    2.131447] EAX: 00000002 EBX: c1e2c400 ECX: 00000000 EDX: c1cc7000
+[    2.131451] ESI: 00000000 EDI: 00030003 EBP: c1f81f20 ESP: c1f81f14
+[    2.131455] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00010206
+[    2.131459] CR0: 80050033 CR2: 00000049 CR3: 01a05000 CR4: 00000090
+[    2.131463] note: python3[74] exited with irqs disabled
+[    2.132016] Fixing recursive fault but reboot is needed!

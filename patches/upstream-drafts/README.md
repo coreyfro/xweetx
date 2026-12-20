@@ -360,6 +360,13 @@ DONE at D54 (2026-12-18): the issue note's cost figure now quotes the measured o
 12.3 s vs 24.9 s with the 0003 companion, D50; VM-labelled) — see the D52 report
 §5.1 for the original flag and the D54 report for the fix.
 
+## ext4-online-resize-oops.md (2026-12-20, A-152 §3) — kernel bug note (DRAFT, owner sends)
+
+**Recipient:** linux-ext4 (ext4 maintainers) — only after the owner re-verifies on vanilla kernels.
+**Why:** retrying an online ext4 resize (`EXT4_IOC_RESIZE_FS`) that a power cut interrupted mid-ioctl oopses the kernel — measured 9/10 on 6.18.68-olpcmodern and 10/10 (+1/1 probe) on 7.3.9-olpcmodern-k73d61 (project variant builds, QEMU TCG; fresh grows never oopsed). Single userspace ioctl on a mounted fs triggers it => local-DoS class. Found in D71 (first-boot /home auto-grow); architect ruling A-152 ordered mitigation-first-then-measure; our images mitigate (one attempt per card, v7).
+**Provenance:** XWEETX D71 work; harness `tools/d71-vm-harness.sh` scenario `f-oops-rate`; evidence `reports/d71-evidence-2026-12-20/` (`f618/`, `f73/probe-oops.console`, `f-summary.txt`, `suite-run9-*.log`).
+**Status:** DRAFT — not sent, no Signed-off-by; both tested kernels are project variant builds, so the owner should reproduce on stock 6.18.y/7.3.y before sending. Owner decides.
+
 ## Rejected / dropped
 
 See `rejected/REJECTED.md`: 0001 adhoc-autoconnect (rejected by A-30 — classroom mesh

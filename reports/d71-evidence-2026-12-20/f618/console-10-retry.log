@@ -1,0 +1,560 @@
+[    0.205760] cs5535-clockevt: Could not allocate MFGPT timer
+S01growhome: phase 2: vda3 is 66970451968 bytes but the filesystem is only 18253612032 - growing (recovery; an earlier boot did not finish)
+S01growhome: growing /dev/vda3 online (recovery): filesystem to 65400832 blocks of 1024 bytes (/home stays mounted; EXT4_IOC_RESIZE_FS via python3)
+[    2.230246] BUG: unable to handle page fault for address: 00040063
+[    2.230564] #PF: supervisor read access in kernel mode
+[    2.230620] #PF: error_code(0x0000) - not-present page
+[    2.230685] *pde = 00000000 
+[    2.230788] Oops: Oops: 0000 [#1]
+[    2.230916] CPU: 0 UID: 0 PID: 72 Comm: python3 Not tainted 6.18.68-olpcmodern #1 NONE 
+[    2.231022] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.231153] EIP: ext4_bg_num_gdb+0x1e/0xb0
+[    2.231493] Code: 00 00 00 00 31 c0 e9 52 ff ff ff 90 55 89 e5 57 56 53 89 c3 51 89 d0 8b b3 d0 01 00 00 89 55 f0 31 d2 8b 7e 40 8b 4e 1c f7 f1 <f6> 47 60 10 74 54 8b b7 04 01 00 00 39 f0 72 32 0f af c1 85 d2 8d
+[    2.231656] EAX: 00000001 EBX: c1f76800 ECX: 00030003 EDX: 000295d7
+[    2.231715] ESI: c1e2e000 EDI: 00040003 EBP: c24bfdbc ESP: c24bfdac
+[    2.231779] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010246
+[    2.231850] CR0: 80050033 CR2: 00040063 CR3: 02493000 CR4: 00000090
+[    2.231956] Call Trace:
+[    2.232261]  ext4_resize_fs+0x89d/0x1280
+[    2.232370]  ? file_ra_state_init+0xd/0x30
+[    2.232411]  ? do_dentry_open+0x1d4/0x3e0
+[    2.232450]  ? ext4_dir_llseek+0xd0/0xd0
+[    2.232486]  __ext4_ioctl+0x1255/0x17f0
+[    2.232523]  ? do_filp_open+0x98/0x140
+[    2.232559]  ? ext4_fileattr_set+0x3b0/0x3b0
+[    2.232598]  ext4_ioctl+0x8/0x10
+[    2.232628]  ? do_fcntl+0x284/0x530
+[    2.232662]  ? ext4_ioctl+0x8/0x10
+[    2.232694]  __ia32_sys_ioctl+0x387/0x820
+[    2.232731]  ? __ia32_sys_fcntl64+0xae/0x160
+[    2.232770]  ia32_sys_call+0xac7/0xc20
+[    2.232806]  __do_fast_syscall_32+0x62/0x1e0
+[    2.232848]  do_fast_syscall_32+0x2a/0x60
+[    2.232884]  do_SYSENTER_32+0x17/0x20
+[    2.232918]  entry_SYSENTER_32+0x98/0xf8
+[    2.232988] EIP: 0xb7eaa569
+[    2.233088] Code: 03 74 c0 01 10 05 03 74 b8 01 10 06 03 74 b4 01 10 07 03 74 b0 01 10 08 03 74 d8 01 00 00 00 00 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 90 90 90 2e 8d b4 26 00 00 00 00 8d b4 26 00 00 00
+[    2.233228] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.233279] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.233330] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00000282
+[    2.233418] Modules linked in:
+[    2.233488] CR2: 0000000000040063
+[    2.233623] ---[ end trace 0000000000000000 ]---
+[    2.233721] EIP: ext4_bg_num_gdb+0x1e/0xb0
+[    2.233765] Code: 00 00 00 00 31 c0 e9 52 ff ff ff 90 55 89 e5 57 56 53 89 c3 51 89 d0 8b b3 d0 01 00 00 89 55 f0 31 d2 8b 7e 40 8b 4e 1c f7 f1 <f6> 47 60 10 74 54 8b b7 04 01 00 00 39 f0 72 32 0f af c1 85 d2 8d
+[    2.233907] EAX: 00000001 EBX: c1f76800 ECX: 00030003 EDX: 000295d7
+[    2.233958] ESI: c1e2e000 EDI: 00040003 EBP: c24bfdbc ESP: c24bfdac
+[    2.234009] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010246
+[    2.234064] CR0: 80050033 CR2: 00040063 CR3: 02493000 CR4: 00000090
+[    2.234438] get_swap_device: Bad swap file entry 00000010
+[    2.234544] BUG: Bad page map in process python3  pte:0000c025
+[    2.234565] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.234807] page: refcount:1 mapcount:-1 mapping:00000000 index:0x0 pfn:0xc
+[    2.234940] flags: 0x2004(referenced|reserved|zone=0)
+[    2.235328] raw: 00002004 cfddcfa4 cfddcfa4 00000000 00000000 00000000 fffffffe 00000001
+[    2.235428] page dumped because: bad page map
+[    2.235478] addr:b76e0000 vm_flags:00000075 anon_vma:00000000 mapping:c2056660 index:5
+[    2.235559] file:_struct.cpython-314-i386-linux-musl.so fault:filemap_fault mmap:0x0 mmap_prepare: ext4_file_mmap_prepare read_folio:ext4_read_folio
+[    2.235875] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G      D             6.18.68-olpcmodern #1 NONE 
+[    2.236027] Tainted: [D]=DIE
+[    2.236055] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.236144] Call Trace:
+[    2.236178]  dump_stack_lvl+0x29/0x40
+[    2.236214]  ? ext4_buffered_write_iter+0x150/0x150
+[    2.236258]  dump_stack+0xd/0x10
+[    2.236289]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.236339]  ? read_cache_page_gfp+0x40/0x40
+[    2.236379]  ? ext4_buffered_write_iter+0x150/0x150
+[    2.236422]  ? ext4_dirty_folio+0x40/0x40
+[    2.236460]  unmap_page_range+0x83b/0xa60
+[    2.236510]  unmap_vmas+0x67/0x90
+[    2.236542]  exit_mmap+0x9c/0x200
+[    2.236576]  mmput+0x1a/0x90
+[    2.236606]  do_exit+0x1d9/0x8a0
+[    2.236637]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.236678]  make_task_dead+0x78/0x80
+[    2.236713]  rewind_stack_and_make_dead+0x10/0x20
+[    2.236755] EIP: 0xb7eaa569
+[    2.236789] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.236841] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.236892] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.236944] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.237039] get_swap_device: Bad swap file entry 00000010
+[    2.237096] BUG: Bad page map in process python3  pte:00000a0d
+[    2.237100] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.237194] addr:b76e2000 vm_flags:00000071 anon_vma:00000000 mapping:c2056660 index:7
+[    2.237259] file:_struct.cpython-314-i386-linux-musl.so fault:filemap_fault mmap:0x0 mmap_prepare: ext4_file_mmap_prepare read_folio:ext4_read_folio
+[    2.237373] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.237453] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.237488] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.237562] Call Trace:
+[    2.237585]  dump_stack_lvl+0x29/0x40
+[    2.237620]  ? ext4_buffered_write_iter+0x150/0x150
+[    2.237664]  dump_stack+0xd/0x10
+[    2.237706]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.237758]  ? read_cache_page_gfp+0x40/0x40
+[    2.237800]  ? ext4_buffered_write_iter+0x150/0x150
+[    2.237849]  ? ext4_dirty_folio+0x40/0x40
+[    2.237890]  vm_normal_page+0x54/0x70
+[    2.237926]  unmap_page_range+0x198/0xa60
+[    2.237967]  unmap_vmas+0x67/0x90
+[    2.238000]  exit_mmap+0x9c/0x200
+[    2.238037]  mmput+0x1a/0x90
+[    2.238067]  do_exit+0x1d9/0x8a0
+[    2.238101]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.238144]  make_task_dead+0x78/0x80
+[    2.238181]  rewind_stack_and_make_dead+0x10/0x20
+[    2.238226] EIP: 0xb7eaa569
+[    2.238254] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.238305] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.238360] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.238414] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.238507] get_swap_device: Bad swap file entry 00000010
+[    2.238560] BUG: Bad page map in process python3  pte:00001025
+[    2.238564] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.238659] page: refcount:1 mapcount:-1 mapping:00000000 index:0x0 pfn:0x1
+[    2.238717] flags: 0x2004(referenced|reserved|zone=0)
+[    2.238765] raw: 00002004 cfddce44 cfddce44 00000000 00000000 00000000 fffffffe 00000001
+[    2.238831] page dumped because: bad page map
+[    2.238868] addr:b76ea000 vm_flags:00000075 anon_vma:00000000 mapping:c2056180 index:1
+[    2.238932] file:fcntl.cpython-314-i386-linux-musl.so fault:filemap_fault mmap:0x0 mmap_prepare: ext4_file_mmap_prepare read_folio:ext4_read_folio
+[    2.239045] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.239125] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.239159] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.239234] Call Trace:
+[    2.239257]  dump_stack_lvl+0x29/0x40
+[    2.239292]  ? ext4_buffered_write_iter+0x150/0x150
+[    2.239339]  dump_stack+0xd/0x10
+[    2.239370]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.239419]  ? read_cache_page_gfp+0x40/0x40
+[    2.239459]  ? ext4_buffered_write_iter+0x150/0x150
+[    2.239502]  ? ext4_dirty_folio+0x40/0x40
+[    2.239540]  unmap_page_range+0x83b/0xa60
+[    2.239578]  unmap_vmas+0x67/0x90
+[    2.239610]  exit_mmap+0x9c/0x200
+[    2.239645]  mmput+0x1a/0x90
+[    2.239673]  do_exit+0x1d9/0x8a0
+[    2.239705]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.239745]  make_task_dead+0x78/0x80
+[    2.239780]  rewind_stack_and_make_dead+0x10/0x20
+[    2.239824] EIP: 0xb7eaa569
+[    2.239851] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.239898] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.239949] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.240001] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.240059] get_swap_device: Bad swap file entry 00000010
+[    2.240104] get_swap_device: Bad swap file entry 1c000005
+[    2.240152] get_swap_device: Bad swap file entry 00000010
+[    2.240197] get_swap_device: Bad swap file entry 00000010
+[    2.240256] BUG: Bad page map in process python3  pte:00000a0f
+[    2.240260] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.240353] addr:b76f6000 vm_flags:00100073 anon_vma:c1f418a0 mapping:00000000 index:b76f6
+[    2.240437] file:(null) fault:0x0 mmap:0x0 mmap_prepare: 0x0 read_folio:0x0
+[    2.240542] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.240621] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.240656] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.240730] Call Trace:
+[    2.240753]  dump_stack_lvl+0x29/0x40
+[    2.240788]  dump_stack+0xd/0x10
+[    2.240821]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.240871]  vm_normal_page+0x54/0x70
+[    2.240905]  unmap_page_range+0x198/0xa60
+[    2.240943]  unmap_vmas+0x67/0x90
+[    2.240975]  exit_mmap+0x9c/0x200
+[    2.241010]  mmput+0x1a/0x90
+[    2.241038]  do_exit+0x1d9/0x8a0
+[    2.241070]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.241110]  make_task_dead+0x78/0x80
+[    2.241146]  rewind_stack_and_make_dead+0x10/0x20
+[    2.241188] EIP: 0xb7eaa569
+[    2.241214] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.241262] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.241313] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.241365] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.241424] get_swap_device: Bad swap file entry 00000010
+[    2.241499] get_swap_device: Bad swap file entry 00000010
+[    2.241543] get_swap_device: Bad swap file entry 20000005
+[    2.241602] BUG: Bad page map in process python3  pte:00000a11
+[    2.241606] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.241705] addr:b770a000 vm_flags:00100073 anon_vma:c1f418a0 mapping:00000000 index:b770a
+[    2.241802] file:(null) fault:0x0 mmap:0x0 mmap_prepare: 0x0 read_folio:0x0
+[    2.241878] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.241957] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.241992] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.242066] Call Trace:
+[    2.242089]  dump_stack_lvl+0x29/0x40
+[    2.242124]  dump_stack+0xd/0x10
+[    2.242155]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.242205]  ? get_swap_device+0x77/0xa0
+[    2.242242]  vm_normal_page+0x54/0x70
+[    2.242277]  unmap_page_range+0x198/0xa60
+[    2.242315]  unmap_vmas+0x67/0x90
+[    2.242347]  exit_mmap+0x9c/0x200
+[    2.242381]  mmput+0x1a/0x90
+[    2.242410]  do_exit+0x1d9/0x8a0
+[    2.242442]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.242482]  make_task_dead+0x78/0x80
+[    2.242517]  rewind_stack_and_make_dead+0x10/0x20
+[    2.242560] EIP: 0xb7eaa569
+[    2.242586] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.242636] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.242688] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.242739] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.242798] BUG: Bad page map in process python3  pte:00000a13
+[    2.242801] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.242897] addr:b771e000 vm_flags:00100073 anon_vma:c1f418a0 mapping:00000000 index:b771e
+[    2.242964] file:(null) fault:0x0 mmap:0x0 mmap_prepare: 0x0 read_folio:0x0
+[    2.243026] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.243104] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.243138] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.243213] Call Trace:
+[    2.243235]  dump_stack_lvl+0x29/0x40
+[    2.243270]  dump_stack+0xd/0x10
+[    2.243301]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.243350]  ? get_swap_device+0x77/0xa0
+[    2.243387]  vm_normal_page+0x54/0x70
+[    2.243421]  unmap_page_range+0x198/0xa60
+[    2.243459]  unmap_vmas+0x67/0x90
+[    2.243491]  exit_mmap+0x9c/0x200
+[    2.243525]  mmput+0x1a/0x90
+[    2.243554]  do_exit+0x1d9/0x8a0
+[    2.243585]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.243626]  make_task_dead+0x78/0x80
+[    2.243661]  rewind_stack_and_make_dead+0x10/0x20
+[    2.243703] EIP: 0xb7eaa569
+[    2.243729] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.243776] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.243830] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.243881] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.243939] BUG: Bad page map in process python3  pte:00000a15
+[    2.243942] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.244036] addr:b7732000 vm_flags:00100073 anon_vma:c1f418a0 mapping:00000000 index:b7732
+[    2.244102] file:(null) fault:0x0 mmap:0x0 mmap_prepare: 0x0 read_folio:0x0
+[    2.244164] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.244242] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.244276] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.244351] Call Trace:
+[    2.244373]  dump_stack_lvl+0x29/0x40
+[    2.244408]  dump_stack+0xd/0x10
+[    2.244439]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.244488]  ? get_swap_device+0x77/0xa0
+[    2.244525]  vm_normal_page+0x54/0x70
+[    2.244559]  unmap_page_range+0x198/0xa60
+[    2.244597]  unmap_vmas+0x67/0x90
+[    2.244629]  exit_mmap+0x9c/0x200
+[    2.244664]  mmput+0x1a/0x90
+[    2.244692]  do_exit+0x1d9/0x8a0
+[    2.244724]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.244764]  make_task_dead+0x78/0x80
+[    2.244799]  rewind_stack_and_make_dead+0x10/0x20
+[    2.244843] EIP: 0xb7eaa569
+[    2.244869] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.244916] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.244967] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.245019] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.245077] BUG: Bad page map in process python3  pte:00000a17
+[    2.245081] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.245175] addr:b7746000 vm_flags:00100073 anon_vma:c1f418a0 mapping:00000000 index:b7746
+[    2.245242] file:(null) fault:0x0 mmap:0x0 mmap_prepare: 0x0 read_folio:0x0
+[    2.245304] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.245382] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.245416] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.245490] Call Trace:
+[    2.245513]  dump_stack_lvl+0x29/0x40
+[    2.245547]  dump_stack+0xd/0x10
+[    2.245579]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.245628]  ? get_swap_device+0x77/0xa0
+[    2.245665]  vm_normal_page+0x54/0x70
+[    2.245712]  unmap_page_range+0x198/0xa60
+[    2.245754]  unmap_vmas+0x67/0x90
+[    2.245789]  exit_mmap+0x9c/0x200
+[    2.245828]  mmput+0x1a/0x90
+[    2.245858]  do_exit+0x1d9/0x8a0
+[    2.245892]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.245935]  make_task_dead+0x78/0x80
+[    2.245972]  rewind_stack_and_make_dead+0x10/0x20
+[    2.246016] EIP: 0xb7eaa569
+[    2.246044] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.246095] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.246150] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.246205] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.246275] BUG: Bad page map in process python3  pte:00000a19
+[    2.246279] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.246380] addr:b775a000 vm_flags:00100073 anon_vma:c1f418a0 mapping:00000000 index:b775a
+[    2.246447] file:(null) fault:0x0 mmap:0x0 mmap_prepare: 0x0 read_folio:0x0
+[    2.246509] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.246588] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.246622] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.246696] Call Trace:
+[    2.246719]  dump_stack_lvl+0x29/0x40
+[    2.246753]  dump_stack+0xd/0x10
+[    2.246785]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.246836]  ? get_swap_device+0x77/0xa0
+[    2.246872]  vm_normal_page+0x54/0x70
+[    2.246907]  unmap_page_range+0x198/0xa60
+[    2.246945]  unmap_vmas+0x67/0x90
+[    2.246977]  exit_mmap+0x9c/0x200
+[    2.247011]  mmput+0x1a/0x90
+[    2.247040]  do_exit+0x1d9/0x8a0
+[    2.247072]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.247112]  make_task_dead+0x78/0x80
+[    2.247147]  rewind_stack_and_make_dead+0x10/0x20
+[    2.247189] EIP: 0xb7eaa569
+[    2.247215] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.247262] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.247314] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.247365] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.247423] BUG: Bad page map in process python3  pte:00000a1b
+[    2.247426] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.247519] addr:b776e000 vm_flags:00100073 anon_vma:c1f418a0 mapping:00000000 index:b776e
+[    2.247586] file:(null) fault:0x0 mmap:0x0 mmap_prepare: 0x0 read_folio:0x0
+[    2.247648] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.247726] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.247760] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.247836] Call Trace:
+[    2.247858]  dump_stack_lvl+0x29/0x40
+[    2.247893]  dump_stack+0xd/0x10
+[    2.247925]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.247974]  ? get_swap_device+0x77/0xa0
+[    2.248010]  vm_normal_page+0x54/0x70
+[    2.248044]  unmap_page_range+0x198/0xa60
+[    2.248082]  unmap_vmas+0x67/0x90
+[    2.248114]  exit_mmap+0x9c/0x200
+[    2.248149]  mmput+0x1a/0x90
+[    2.248177]  do_exit+0x1d9/0x8a0
+[    2.248209]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.248249]  make_task_dead+0x78/0x80
+[    2.248284]  rewind_stack_and_make_dead+0x10/0x20
+[    2.248326] EIP: 0xb7eaa569
+[    2.248353] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.248400] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.248451] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.248503] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.248561] BUG: Bad page map in process python3  pte:00000a1d
+[    2.248564] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.248657] addr:b7782000 vm_flags:00100073 anon_vma:c1f418a0 mapping:00000000 index:b7782
+[    2.248724] file:(null) fault:0x0 mmap:0x0 mmap_prepare: 0x0 read_folio:0x0
+[    2.248786] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.248867] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.248901] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.248977] Call Trace:
+[    2.248999]  dump_stack_lvl+0x29/0x40
+[    2.249033]  dump_stack+0xd/0x10
+[    2.249065]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.249114]  ? get_swap_device+0x77/0xa0
+[    2.249151]  vm_normal_page+0x54/0x70
+[    2.249185]  unmap_page_range+0x198/0xa60
+[    2.249223]  unmap_vmas+0x67/0x90
+[    2.249255]  exit_mmap+0x9c/0x200
+[    2.249290]  mmput+0x1a/0x90
+[    2.249318]  do_exit+0x1d9/0x8a0
+[    2.249350]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.249390]  make_task_dead+0x78/0x80
+[    2.249425]  rewind_stack_and_make_dead+0x10/0x20
+[    2.249467] EIP: 0xb7eaa569
+[    2.249493] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.249541] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.249592] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.249644] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.249706] BUG: Bad page map in process python3  pte:00000a1f
+[    2.249709] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.249834] addr:b7796000 vm_flags:00100073 anon_vma:c1f418a0 mapping:00000000 index:b7796
+[    2.249901] file:(null) fault:0x0 mmap:0x0 mmap_prepare: 0x0 read_folio:0x0
+[    2.249963] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.250043] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.250077] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.250151] Call Trace:
+[    2.250174]  dump_stack_lvl+0x29/0x40
+[    2.250208]  dump_stack+0xd/0x10
+[    2.250240]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.250289]  ? get_swap_device+0x77/0xa0
+[    2.250326]  vm_normal_page+0x54/0x70
+[    2.250360]  unmap_page_range+0x198/0xa60
+[    2.250398]  unmap_vmas+0x67/0x90
+[    2.250430]  exit_mmap+0x9c/0x200
+[    2.250464]  mmput+0x1a/0x90
+[    2.250493]  do_exit+0x1d9/0x8a0
+[    2.250525]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.250565]  make_task_dead+0x78/0x80
+[    2.250600]  rewind_stack_and_make_dead+0x10/0x20
+[    2.250642] EIP: 0xb7eaa569
+[    2.250669] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.250716] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.250768] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.250821] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.250882] BUG: Bad page map in process python3  pte:00000a21
+[    2.250886] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.250980] addr:b77aa000 vm_flags:00100073 anon_vma:c1f418a0 mapping:00000000 index:b77aa
+[    2.251046] file:(null) fault:0x0 mmap:0x0 mmap_prepare: 0x0 read_folio:0x0
+[    2.251108] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.251186] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.251220] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.251295] Call Trace:
+[    2.251317]  dump_stack_lvl+0x29/0x40
+[    2.251352]  dump_stack+0xd/0x10
+[    2.251383]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.251432]  ? get_swap_device+0x77/0xa0
+[    2.251469]  vm_normal_page+0x54/0x70
+[    2.251503]  unmap_page_range+0x198/0xa60
+[    2.251541]  unmap_vmas+0x67/0x90
+[    2.251573]  exit_mmap+0x9c/0x200
+[    2.251608]  mmput+0x1a/0x90
+[    2.251637]  do_exit+0x1d9/0x8a0
+[    2.251668]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.251709]  make_task_dead+0x78/0x80
+[    2.251744]  rewind_stack_and_make_dead+0x10/0x20
+[    2.251786] EIP: 0xb7eaa569
+[    2.251815] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.251862] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.251913] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.251966] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.252026] BUG: Bad page map in process python3  pte:00000a23
+[    2.252030] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.252125] addr:b77be000 vm_flags:00100073 anon_vma:c1f418a0 mapping:00000000 index:b77be
+[    2.252191] file:(null) fault:0x0 mmap:0x0 mmap_prepare: 0x0 read_folio:0x0
+[    2.252253] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.252332] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.252366] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.252440] Call Trace:
+[    2.252463]  dump_stack_lvl+0x29/0x40
+[    2.252497]  dump_stack+0xd/0x10
+[    2.252529]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.252578]  ? get_swap_device+0x77/0xa0
+[    2.252614]  vm_normal_page+0x54/0x70
+[    2.252648]  unmap_page_range+0x198/0xa60
+[    2.252687]  unmap_vmas+0x67/0x90
+[    2.252719]  exit_mmap+0x9c/0x200
+[    2.252753]  mmput+0x1a/0x90
+[    2.252782]  do_exit+0x1d9/0x8a0
+[    2.252814]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.252856]  make_task_dead+0x78/0x80
+[    2.252891]  rewind_stack_and_make_dead+0x10/0x20
+[    2.252933] EIP: 0xb7eaa569
+[    2.252959] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.253006] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.253058] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.253109] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.253170] BUG: Bad page map in process python3  pte:00000a25
+[    2.253173] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.253266] addr:b77d2000 vm_flags:00100073 anon_vma:c1f418a0 mapping:00000000 index:b77d2
+[    2.253333] file:(null) fault:0x0 mmap:0x0 mmap_prepare: 0x0 read_folio:0x0
+[    2.253395] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.253474] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.253508] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.253582] Call Trace:
+[    2.253604]  dump_stack_lvl+0x29/0x40
+[    2.253639]  dump_stack+0xd/0x10
+[    2.253670]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.253737]  ? get_swap_device+0x77/0xa0
+[    2.253776]  vm_normal_page+0x54/0x70
+[    2.253814]  unmap_page_range+0x198/0xa60
+[    2.253854]  unmap_vmas+0x67/0x90
+[    2.253888]  exit_mmap+0x9c/0x200
+[    2.253925]  mmput+0x1a/0x90
+[    2.253955]  do_exit+0x1d9/0x8a0
+[    2.253989]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.254032]  make_task_dead+0x78/0x80
+[    2.254069]  rewind_stack_and_make_dead+0x10/0x20
+[    2.254114] EIP: 0xb7eaa569
+[    2.254141] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.254192] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.254247] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.254302] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.254557] BUG: Bad page map in process python3  pte:00000a27
+[    2.254567] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.254666] addr:b77e6000 vm_flags:00100073 anon_vma:c1f418a0 mapping:00000000 index:b77e6
+[    2.254734] file:(null) fault:0x0 mmap:0x0 mmap_prepare: 0x0 read_folio:0x0
+[    2.254799] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.254882] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.254917] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.254992] Call Trace:
+[    2.255016]  dump_stack_lvl+0x29/0x40
+[    2.255053]  dump_stack+0xd/0x10
+[    2.255085]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.255134]  ? get_swap_device+0x77/0xa0
+[    2.255171]  vm_normal_page+0x54/0x70
+[    2.255206]  unmap_page_range+0x198/0xa60
+[    2.255244]  unmap_vmas+0x67/0x90
+[    2.255276]  exit_mmap+0x9c/0x200
+[    2.255311]  mmput+0x1a/0x90
+[    2.255340]  do_exit+0x1d9/0x8a0
+[    2.255372]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.255413]  make_task_dead+0x78/0x80
+[    2.255448]  rewind_stack_and_make_dead+0x10/0x20
+[    2.255491] EIP: 0xb7eaa569
+[    2.255518] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.255568] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.255620] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.255672] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.255747] BUG: Bad page map in process python3  pte:00000a29
+[    2.255751] pgd:02501067 p4d:02501067 pud:02501067 pmd:02501067
+[    2.255847] addr:b77fa000 vm_flags:00100073 anon_vma:c1f418a0 mapping:00000000 index:b77fa
+[    2.255913] file:(null) fault:0x0 mmap:0x0 mmap_prepare: 0x0 read_folio:0x0
+[    2.255976] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.256054] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.256088] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.256163] Call Trace:
+[    2.256186]  dump_stack_lvl+0x29/0x40
+[    2.256220]  dump_stack+0xd/0x10
+[    2.256251]  print_bad_page_map.constprop.0.cold+0xd4/0x112
+[    2.256300]  ? get_swap_device+0x77/0xa0
+[    2.256337]  vm_normal_page+0x54/0x70
+[    2.256371]  unmap_page_range+0x198/0xa60
+[    2.256409]  unmap_vmas+0x67/0x90
+[    2.256441]  exit_mmap+0x9c/0x200
+[    2.256476]  mmput+0x1a/0x90
+[    2.256504]  do_exit+0x1d9/0x8a0
+[    2.256536]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.256576]  make_task_dead+0x78/0x80
+[    2.256611]  rewind_stack_and_make_dead+0x10/0x20
+[    2.256653] EIP: 0xb7eaa569
+[    2.256680] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.256727] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.256779] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.256832] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.257384] BUG: unable to handle page fault for address: 00030007
+[    2.257438] #PF: supervisor read access in kernel mode
+[    2.257482] #PF: error_code(0x0000) - not-present page
+[    2.257524] *pde = 00000000 
+[    2.257556] Oops: Oops: 0000 [#2]
+[    2.257588] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G    B D             6.18.68-olpcmodern #1 NONE 
+[    2.257667] Tainted: [B]=BAD_PAGE, [D]=DIE
+[    2.257713] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.257793] EIP: __fput+0x5f/0x2a0
+[    2.257831] Code: 00 0f 85 3c 01 00 00 89 f2 81 e2 00 00 00 06 81 fa 00 00 00 02 74 4e 8b 4d f0 8b 51 20 8b 4a 14 8b 89 ec 01 00 00 85 c9 74 3b <8b> 49 04 85 c9 74 34 8d 4b 24 89 4d e4 8b 0a 81 e1 00 f0 ff ff 66
+[    2.257984] EAX: 00000010 EBX: c1d62c80 ECX: 00030003 EDX: c20520a8
+[    2.258039] ESI: 0c4a801d EDI: c24d0880 EBP: c24bff5c ESP: c24bff3c
+[    2.258095] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00010206
+[    2.258155] CR0: 80050033 CR2: 00030007 CR3: 01986000 CR4: 00000090
+[    2.258210] Call Trace:
+[    2.258235]  ____fput+0xb/0x10
+[    2.258267]  task_work_run+0x37/0x70
+[    2.258305]  do_exit+0x229/0x8a0
+[    2.258339]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.258382]  make_task_dead+0x78/0x80
+[    2.258420]  rewind_stack_and_make_dead+0x10/0x20
+[    2.258465] EIP: 0xb7eaa569
+[    2.258493] Code: Unable to access opcode bytes at 0xb7eaa53f.
+[    2.258544] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfb88bf8
+[    2.258599] ESI: bfb88bf8 EDI: b7f5df9c EBP: b7e79d00 ESP: bfb88a60
+[    2.258654] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.258716] Modules linked in:
+[    2.258748] CR2: 0000000000030007
+[    2.258784] ---[ end trace 0000000000000000 ]---
+[    2.258828] EIP: ext4_bg_num_gdb+0x1e/0xb0
+[    2.258868] Code: 00 00 00 00 31 c0 e9 52 ff ff ff 90 55 89 e5 57 56 53 89 c3 51 89 d0 8b b3 d0 01 00 00 89 55 f0 31 d2 8b 7e 40 8b 4e 1c f7 f1 <f6> 47 60 10 74 54 8b b7 04 01 00 00 39 f0 72 32 0f af c1 85 d2 8d
+[    2.259021] EAX: 00000001 EBX: c1f76800 ECX: 00030003 EDX: 000295d7
+[    2.259077] ESI: c1e2e000 EDI: 00040003 EBP: c24bfdbc ESP: c24bfdac
+[    2.259132] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00010246
+[    2.259192] CR0: 80050033 CR2: 00030007 CR3: 01986000 CR4: 00000090
+[    2.259257] note: python3[72] exited with irqs disabled
+[    2.259335] Fixing recursive fault but reboot is needed!
+[    3.055045] clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+[    3.055529] clocksource:                       'pit' wd_nsec: 480027355 wd_now: eae080d8 wd_last: ead7c380 mask: ffffffff
+[    3.055650] clocksource:                       'tsc' cs_nsec: 480728294 cs_now: 2349d8aec cs_last: 1ded0d150 mask: ffffffffffffffff
+[    3.055809] clocksource:                       Clocksource 'tsc' skewed 700939 ns (0 ms) over watchdog 'pit' interval of 480027355 ns (480 ms)
+[    3.055932] clocksource:                       'tsc' is current clocksource.
+[    3.056201] tsc: Marking TSC unstable due to clocksource watchdog
+[    3.056566] TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+[    3.056648] sched_clock: Marking unstable (3046853945, 9668309)<-(3058241754, -1716032)
+[    3.057573] clocksource: Not enough CPUs to check clocksource 'tsc'.

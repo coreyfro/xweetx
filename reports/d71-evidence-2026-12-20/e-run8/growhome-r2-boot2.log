@@ -1,0 +1,2 @@
+2026-12-20 16:13:20 S01growhome: started marker /var/lib/growhome/started present, but the filesystem fills the partition - the grow completed; nothing to do
+2026-12-20 16:13:20 S01growhome: nothing to do: the filesystem on vda3 (66970451968 bytes) already fills the partition (66970451968 bytes) - a hand-grown card is left alone
