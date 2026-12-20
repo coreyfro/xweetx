@@ -15,7 +15,8 @@ disks and sizes outside 1–512 GiB, and it asks you to type the device name.
 |---|---|
 | `seq_write` (1 MiB, fsync'd) | sequential write speed; also the "format" |
 | `seq_read_1M`, `_64k`, `_4k` | sequential read speed; the 1 MiB figure against the bus ceiling shows a reader limit |
-| `rand_read_4k`, `_64k` (readahead off) | small random reads, latency p50/p90/p99: what loading Python and Sugar does |
+| `rand_read_4k` (readahead off) | small random reads, latency p50/p90/p99: what loading Python and Sugar does |
+| `rand_read_64k` (readahead off) | a random 64 KiB spot read as 16 separate 4 KiB page reads (readahead off splits it); close to 16 × the 4 KiB latency, not one 64 KiB request |
 | `rand_write_4k_sync` (fsync each) | what a Journal or datastore commit costs |
 | `hot_read_4k` (cached) | the syscall + Python floor per I/O, to subtract on the slow XO CPU |
 | `files_*` (ext2, 2000 `.pyc`-sized files) | cold stat walk and cold reads in random order: import-like traffic through a filesystem |
