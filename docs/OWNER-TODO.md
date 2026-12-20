@@ -1,0 +1,52 @@
+# Owner to-do
+
+The one list of what only you can do. Claude keeps it current; newest changes on top of each section.
+Only section 1 blocks the release. Everything else is optional or comes after v0.1.
+
+## 1. v0.1 (the only thing that blocks the release)
+
+- **Hand test (O14).** `docs/HANDTEST-v0.1.md`, lines 1-10, on .152 once Hermes finishes the kernel test K19
+  (you'll be told). About 10 minutes.
+- **Decide: /home in v0.1.** Every card's /home is 256 MB. Is the manual grow step in the release notes enough,
+  or do you want the automatic grow (D71) in v0.1? That means a rebuild and retesting.
+
+## 2. Speed tests on spare XO-1s (optional; each unlocks performance work)
+
+For each: write the card on smarty, put agent's public key in `sshkeys.pub` at the top of the first partition,
+put it in an unlocked XO-1 on the bench network, and say which XO.
+
+- **Zygote card (O17)**, from `output/sdimage-v02zy-df34c341/`: faster activity launches (K8).
+- **Compiled-Sugar card (O7)**, from `output/sdimage-v02cy-9962eecd/`: does compiling Sugar help on real hardware (K12)?
+- **K18 test card (O18)**, from `output/sdimage-k18-ed871354/`.
+
+## 3. SD cards (optional)
+
+- **7.3 USB-stick benchmark (O19 / K21):** stalled on the stick's boot issue. Skip unless you want it; the card
+  advice is already settled.
+- **SanDisk Extreme PRO:** benchmark it on smarty and a stock XO before it goes in a Pi (`docs/SDBENCH.md`).
+
+## 4. XO-4 (v0.2, not now)
+
+- **Recon stick (O10):** boot the XO-4 from the legacy stick and run `sudo /root/xo4-recon.sh`.
+- **XO-4 Sugar card (O3).**
+- **Optional: a second XO-1 (O6)** for testing Chat between two XOs.
+
+## 5. Upstream (after v0.1; you send, agents never do)
+
+Emails to kernel mailing lists, each needs your Signed-off-by:
+- **Pegasus USB-Ethernet fix**, to netdev and linux-usb. Ready in `upstream/` (steps in its README).
+- **XO-1 touchpad fix (psmouse/HGPK)**, to linux-input. `patches/upstream-drafts/0005-…`.
+- **ext4 crash report**, to linux-ext4. Wait for D72 (Hermes checks it on the newest kernels first).
+
+Not email: about 18 issues or pull requests on Sugar Labs' GitHub, plus one each for PyGObject and NetworkManager
+on GNOME's GitLab. `patches/upstream-drafts/README.md` lists each with its recipient. Batch them whenever.
+
+## 6. Questions and someday
+
+- **Robot program:** which Raspberry Pi OS release and CoderBot version? (Decided: one robot and one XO per kid.)
+- **xiox:** OK to open a pinned "Platform support" issue in the xiox repo?
+- **Bio page (optional; drop it if you like):** an earlier idea, a public page about you and how you like to work,
+  for agents to read and for a hello email to libertas-dev ("real XO-1s run your Wi-Fi driver on 6.18"). Neither
+  is needed.
+- **Workshop network:** the Pi's wired Ethernet went dead on 2026-12-11 and it fell back to Wi-Fi. Check the cable
+  or switch when convenient.
