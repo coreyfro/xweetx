@@ -53,6 +53,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **K20 SD card profile (Hermes, read-only on .152), 2026-12-20:** the XO-1's reader is fine: DMA, high-speed mode, 17.1 MB/s sequential (the bus tops out near 20). .152's current card is the problem: under random reads it stalls for about 3.2 s at a time, back to back, so it was busy 98 % of the test. It's a no-name card (CID date "2003", blank name). Don't order cards yet: your A1 cards are the right kind; K21 and your `tools/sdbench.py` runs (docs/SDBENCH.md) rank them. K22 is finding out why the card stalls; D69 sizes a compressed root filesystem (we don't compress it today). Hermes's R1 evidence pack (D68, `reports/r1-evidence-v0.1.md`) is done.
 - **Memory with work open (D58, VM, 2026-12-20):** with Write, Read (a PDF) and Terminal open at once, the XO-1
   barely starts swapping (half a megabyte, at the third activity); idle use is 62 MiB, well under the 150 MB budget.
 - **Card tests rehearsed in the VM (D65, 2026-12-20):** the zygote (K8) and K18 card tests ran end to end on copies
