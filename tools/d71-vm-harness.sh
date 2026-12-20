@@ -10,6 +10,14 @@
 #   --port N         SSH hostfwd port (default 2223)
 #   --keep           keep the work dir (test disks + artifacts) after the run
 #
+# Environment:
+#   D71_SCRIPT_OVERRIDE  path to an S01growhome script file installed into
+#                        every test disk's rootfs host-side (debugfs) before
+#                        the first boot -- for proving a script version newer
+#                        than the one baked into the built image (D71 v4
+#                        proof, cron-0530). Its sha256 is logged per run.
+#                        Unset = the image's own copy is used as-is.
+#
 # What this proves (D71 task text + A-150):
 #   a  a 4 GiB and a 64 GiB test disk grow /home to the full card IN ONE BOOT
 #      (sfdisk table write -> partx --update -> resize2fs taken offline WITHIN
@@ -55,6 +63,7 @@ VAR618=$HOME/d62/kernels/var-618.xo1
 MCOPY=$HOME/Build/Apps/buildroot/output/xo1-v02chat/host/bin/mcopy
 PUBKEY=$HOME/.ssh/id_ed25519.pub
 SEED_SRC=$HOME/Build/Apps/xweetx/reports/d41-evidence/harness/d41-seed.py
+SCRIPT_OVERRIDE=${D71_SCRIPT_OVERRIDE:-}
 WORK=$HOME/d71-vm
 PORT=2223
 SIZE_A=4
@@ -110,6 +119,7 @@ assemble() { # $1 = size in GiB (or bytes when suffix M), $2 = output file
 	grep -qE "start=[ ]*$P2_START," "$out.sfdisk" || fail "p2 layout changed"
 	grep -qE "start=[ ]*$P3_START, size=[ ]*$P3_SECTORS," "$out.sfdisk" || fail "p3 fingerprint changed"
 	sha256sum "$out" > "$out.sha256"
+	install_script "$out"
 	log "assembled $out ($src): $(grep -c 'start=' "$out.sfdisk") partitions, sig ok"
 }
 
@@ -121,6 +131,25 @@ inject_key() { # $1 = disk file: put the operator pubkey on p1 (FAT) via mcopy
 	dd if="$p1" of="$disk" bs=512 seek=$P1_START conv=notrunc status=none || fail "write p1 back failed"
 	rm -f "$p1"
 	log "pubkey injected on p1 of $disk (S49sshkeys installs it at boot)"
+}
+
+install_script() { # $1 = disk: replace the rootfs copy of S01growhome with $SCRIPT_OVERRIDE (when set)
+	local disk=$1
+	[ -n "$SCRIPT_OVERRIDE" ] || return 0
+	[ -f "$SCRIPT_OVERRIDE" ] || fail "D71_SCRIPT_OVERRIDE not found: $SCRIPT_OVERRIDE"
+	sha256sum "$SCRIPT_OVERRIDE" | tee "$WORK/script-override.sha256"
+	local p2=$WORK/p2-script-extract.img
+	dd if="$disk" of="$p2" bs=512 skip=$P2_START count=$((P3_START - P2_START)) status=none \
+		|| fail "extract p2 for script install failed"
+	debugfs -w -R "rm /etc/init.d/S01growhome" "$p2" >/dev/null 2>&1 || true
+	debugfs -w -R "write $SCRIPT_OVERRIDE /etc/init.d/S01growhome" "$p2" >/dev/null 2>&1 \
+		|| fail "script install into p2 failed"
+	debugfs -w -R "stat /etc/init.d/S01growhome" "$p2" 2>/dev/null | grep -q "S01growhome" \
+		|| fail "installed script not visible in p2"
+	dd if="$p2" of="$disk" bs=512 seek=$P2_START conv=notrunc status=none \
+		|| fail "write p2 back failed"
+	rm -f "$p2"
+	log "S01growhome installed into $disk from $SCRIPT_OVERRIDE (host-side override)"
 }
 
 # ---------- VM control ------------------------------------------------------
@@ -328,6 +357,7 @@ scenario_d() {
 	[ -f "$disk" ] && rm -f "$disk"
 	cp --sparse=always "$BUILT" "$disk" || fail "d: copy failed"
 	truncate -s 2300M "$disk" || fail "d: truncate failed"
+	install_script "$disk"
 	inject_key "$disk"
 	table_of "$disk" > "$art/table-pre.txt"
 
