@@ -253,9 +253,16 @@ direct_launch() {
         # Also: the su/sh wrapper cmdlines carry the whole -b string and briefly
         # match a naive pid search (run 2 "found" pids that were never clients),
         # so require comm=python3 when locating the real client.
+        # run-3 finding: the launch line MUST source the session env first —
+        # without DISPLAY/DBUS_SESSION_BUS_ADDRESS, Gtk.IconTheme.get_default()
+        # returns None and sugar3's Activity.__init__ dies with
+        # "'NoneType' object has no attribute 'append_search_path'"
+        # (activity.py:341; the launch log shows the GDK_IS_SCREEN assertion
+        # first). k8-mem's as_user has always sourced the session env
+        # ("set -a; . SESSION_ENV; set +a"); this line had not.
         $G "touch '/tmp/d58-ev/launch-$DN-a$A.log'; chown olpc '/tmp/d58-ev/launch-$DN-a$A.log'" 2>/dev/null
         T0=$(date +%s)
-        $G "su - olpc -s /bin/sh -c 'cd \"$BUNDLE\" && export SUGAR_BUNDLE_PATH=\"$BUNDLE\" SUGAR_BUNDLE_ID=\"$BID\" SUGAR_ACTIVITY_ROOT=\"$AROOT\" && export PATH=\"$BUNDLE/bin:\$PATH\" && setsid nohup /usr/bin/python3 /usr/bin/sugar-activity3 $ARGS -b \"$BID\" -a \"$AID\" > /tmp/d58-ev/launch-$DN-a$A.log 2>&1 < /dev/null &'" 2>/dev/null
+        $G "su - olpc -s /bin/sh -c 'set -a; . $ENVF; set +a; cd \"$BUNDLE\" && export SUGAR_BUNDLE_PATH=\"$BUNDLE\" SUGAR_BUNDLE_ID=\"$BID\" SUGAR_ACTIVITY_ROOT=\"$AROOT\" && export PATH=\"$BUNDLE/bin:\$PATH\" && setsid nohup /usr/bin/python3 /usr/bin/sugar-activity3 $ARGS -b \"$BID\" -a \"$AID\" > /tmp/d58-ev/launch-$DN-a$A.log 2>&1 < /dev/null &'" 2>/dev/null
         CPID=""
         E=$(( $(date +%s) + 15 ))
         while [ "$(date +%s)" -lt "$E" ]; do
