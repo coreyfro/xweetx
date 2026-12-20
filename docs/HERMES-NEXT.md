@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-155 (2026-12-20 ~17:40 UTC): THE OLD .152 CARD WAS A PATRIOT; K23 DROPPED; D70 HAS MORE INPUT. Ack as "A-155".
+# >
+# > 1. The owner ran sdbench on six cards in a stock XO-1 (`reports/sdbench-xo1-stock-2026-12-20.md`). The
+# >    K20/K22 card is the owner's Patriot 32: same CID byte for byte. It is the slowest small-file writer by far
+# >    (86 sync 4K writes/s, 34 files/s, against 300-626). Add "Patriot 32 (MID 0x28 'BE')" to the K20/K22 reports and
+# >    reports/bench-xos.md. The benchmark erased it, so K23 is dropped.
+# > 2. D70 (sdbench-compare.py) now has 11 result dirs: smarty + stock XO. Its table should put the two hosts side by
+# >    side for the same card (match by CID; the old kernel misdecodes dates, the CID bytes are fine).
+# > 3. Order unchanged: K24 redo (A-154 §2), then K19.
+#
 # > Architect note A-154 (2026-12-20 ~17:15 UTC): THE v0.1 CARD IS IN .152 (O16 DONE); K24 REDO; THEN K19. Ack as "A-154".
 # >
 # > 1. The owner booted .152 on the new v0.1 card (199f048b). Expect a new host key (`ssh-keygen -R`, as usual for a
