@@ -246,12 +246,20 @@ direct_launch() {
     $G "mkdir -p '$AROOT/instance' '$AROOT/data' '$AROOT/tmp'; chown -R olpc '$AROOT' 2>/dev/null; true" 2>/dev/null
     while [ $A -le 2 ]; do
         info "direct launch $DN ($BID): attempt $A"
+        # run-2 finding: /tmp/d58-ev is root:root 755 — olpc cannot create the
+        # launch log there, and the failed redirect kills the command BEFORE
+        # python ever runs (two 240 s TIMEOUTs, empty logs, no activity log in
+        # the guest — dmesg clean). Pre-create the log as root, owned by olpc.
+        # Also: the su/sh wrapper cmdlines carry the whole -b string and briefly
+        # match a naive pid search (run 2 "found" pids that were never clients),
+        # so require comm=python3 when locating the real client.
+        $G "touch '/tmp/d58-ev/launch-$DN-a$A.log'; chown olpc '/tmp/d58-ev/launch-$DN-a$A.log'" 2>/dev/null
         T0=$(date +%s)
         $G "su - olpc -s /bin/sh -c 'cd \"$BUNDLE\" && export SUGAR_BUNDLE_PATH=\"$BUNDLE\" SUGAR_BUNDLE_ID=\"$BID\" SUGAR_ACTIVITY_ROOT=\"$AROOT\" && export PATH=\"$BUNDLE/bin:\$PATH\" && setsid nohup /usr/bin/python3 /usr/bin/sugar-activity3 $ARGS -b \"$BID\" -a \"$AID\" > /tmp/d58-ev/launch-$DN-a$A.log 2>&1 < /dev/null &'" 2>/dev/null
         CPID=""
         E=$(( $(date +%s) + 15 ))
         while [ "$(date +%s)" -lt "$E" ]; do
-            CPID=$($G "for p in /proc/[0-9]*; do tr '\\0' ' ' < \$p/cmdline 2>/dev/null | grep -q -- ' -b $BID' && { echo \${p#/proc/}; break; }; done" 2>/dev/null | tr -d ' \r' | head -1)
+            CPID=$($G "for p in /proc/[0-9]*; do [ \"\$(cat \$p/comm 2>/dev/null)\" = python3 ] && tr '\\0' ' ' < \$p/cmdline 2>/dev/null | grep -q -- ' -b $BID' && { echo \${p#/proc/}; break; }; done" 2>/dev/null | tr -d ' \r' | head -1)
             [ -n "$CPID" ] && break
             sleep 2
         done
