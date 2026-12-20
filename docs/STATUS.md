@@ -53,6 +53,8 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Memory with work open (D58, VM, 2026-12-20):** with Write, Read (a PDF) and Terminal open at once, the XO-1
+  barely starts swapping (half a megabyte, at the third activity); idle use is 62 MiB, well under the 150 MB budget.
 - **Card tests rehearsed in the VM (D65, 2026-12-20):** the zygote (K8) and K18 card tests ran end to end on copies
   of their cards, and Hermes fixed four harness problems on the way. Removing the 3-second wait at X start shows up
   as expected (3.0 s down to 0.02 s in the VM). Hermes came back on its own after your Pi restart.
