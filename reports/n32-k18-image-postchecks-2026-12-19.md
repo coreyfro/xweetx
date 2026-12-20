@@ -26,8 +26,11 @@ diff vs 199f048b = exactly the staged changes.**
 
 - `beetx-v02chat-xo1.img` — 2,017,460,224 B
 - sha256 `ed871354d317e09caf78b349646bde68f5fe53ad03796b06dd75c4cbe90b9523`
-- **Preserved:** smarty `output/sdimage-k18-c5ef8603/` (full copy incl.
-  SHA256SUMS); `sha256sum -c SHA256SUMS` re-verified **OK** this run.
+- **Preserved:** smarty `output/sdimage-k18-ed871354/` (full copy incl.
+  SHA256SUMS; **renamed 2026-12-19 per A-142 §2** — dir named by the image
+  sha8 `ed871354`; the old name `sdimage-k18-c5ef8603` used the tree/branch
+  sha); `sha256sum -c SHA256SUMS` re-verified **OK** this run, and again
+  after the rename.
 - Root password: buildroot re-salted the shadow entry; perl
   `crypt("olpc", "$5$"+shipped_salt)` == shipped hash → **PASS**
   (via script file on smarty — see Corrections).
@@ -107,7 +110,8 @@ packaging quirk, present in 199f048b too, not introduced by N32.
 **The N32 rootfs differs from 199f048b by exactly D38 + 0012 + the A-136
 S49sshkeys comment** (plus fully explained nondeterministic rebuild
 artifacts). N32 = the K18 test flavour as specified. **O18 unblocked**: the
-owner can write the K18 card from `output/sdimage-k18-c5ef8603/` whenever
+owner can write the K18 card from `output/sdimage-k18-ed871354/`
+(renamed per A-142 §2; old name `sdimage-k18-c5ef8603`) whenever
 convenient.
 
 ## Evidence locations (smarty)
