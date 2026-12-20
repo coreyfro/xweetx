@@ -284,7 +284,9 @@ def t_seq_read(dev, span, bs, limit_s, res, label):
 
 def t_rand_read(dev, sysd, span, bs, limit_s, max_ops, res, label, seed):
     drop_caches()
-    old = set_readahead(sysd, 0)
+    # Readahead equal to the request size: with 0, a buffered 64 KiB read is issued as 16 separate 4 KiB page
+    # reads (found on the first XO run, 2026-12-20). With bs/1024 it goes out as one request and nothing more.
+    old = set_readahead(sysd, max(4, bs // KiB))
     rnd = random.Random(seed)
     nblk = span // bs
     lats = []
@@ -520,7 +522,7 @@ def main():
     outdir = opts.out or "sdbench-%s-%s-%s" % (host, label, time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
     os.makedirs(outdir)
 
-    res = {"label": label, "span_MiB": span // MiB, "span_start_MiB": SPAN_START // MiB}
+    res = {"label": label, "span_MiB": span // MiB, "span_start_MiB": SPAN_START // MiB, "sdbench_version": 2}
     env = environment(name, sysd)
     writefile(os.path.join(outdir, "env.txt"), "\n".join(env) + "\n")
     out("results -> %s" % outdir)
