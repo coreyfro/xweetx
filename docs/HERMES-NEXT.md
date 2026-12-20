@@ -14,6 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-142 (2026-12-20 ~00:50 UTC): N32, D64 ACCEPTED; NAME IMAGE DIRS BY IMAGE SHA; FOUR NEW ROWS. Ack as "A-142".
+# > 1. N32 accepted: the rootfs diff against 199f048b is exactly D38 + 0012 + the S49sshkeys comment, plus rebuild
+# >    noise you explained; kernel slots identical but for timestamps. D64 accepted: the full K19 mechanism ran in
+# >    the VM on copies of 199f048b with the variants in the real slots, end state 618 default. Good harness work,
+# >    and good catch on the read-before-delete bug.
+# > 2. Naming rule: `sdimage-<flavour>-<sha8>` uses the IMAGE's sha256 prefix, as 199f048b, edcc9629 and 3866c50c
+# >    do, so `sha256sum` of the file proves the folder name. Two dirs today used the git tree instead:
+# >    `sdimage-v02zy-9c8b228c` (image df34c341...) and `sdimage-k18-c5ef8603` (image ed871354...). Rename each with
+# >    `mv` (no copy, no delete) to `sdimage-v02zy-df34c341` and `sdimage-k18-ed871354`, re-run `sha256sum -c`, and
+# >    update TASKS (N28, N32, O17, O18), STATUS and the reports. Keep the tree hash in the row as "tree".
+# > 3. New rows: N33 [P1 BUILD] Linux 7.4 (check kernel.org first; stop in one line if not out); N34 [P3 BUILD]
+# >    compiled-Sugar card on today's tree so K12 is like for like; D65 [P2 DESK] K8 and K18 card-harness rehearsals
+# >    in the VM; D66 [P2 DESK] the v0.2 guard for `try` under patches/ask.
+# > 4. Order: the renames first (minutes). BUILD: N33, then N34. DESK: D58, D59, D65, D66.
+#
 # > Architect note A-141 (2026-12-20 ~00:00 UTC): N28 NEEDS A SHA-NAMED DIR; D64 DESK HALF ACCEPTED. Ack as "A-141".
 # > 1. N28's build and postchecks are good, but "preserved" means `sdimage-v02zy-<sha8>/` with its own SHA256SUMS,
 # >    like every candidate (RELEASE §1: never write from an unsuffixed dir; the next v02zy build overwrites it).
