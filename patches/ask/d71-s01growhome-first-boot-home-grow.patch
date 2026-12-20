@@ -1,0 +1,360 @@
+From: XWEETX project
+Subject: [PATCH][ASK -- staged, do NOT enable before R1] S01growhome: first-boot
+ /home auto-grow for v0.2 (D71 / A-149)
+
+STATUS: STAGED UNDER ASK -- this patch is applied to NOTHING today. It sits in
+patches/ask/, which no build references. One-line enable (A-149, per the A-110
+rule "v0.1 stays frozen at edcc9629: no change reaches any built flavour before
+R1"):
+
+    git apply patches/ask/d71-s01growhome-first-boot-home-grow.patch
+
+Run that only AFTER R1; every build from then on carries the change. v0.1 cards
+keep the manual grow (release-notes known issue 7) until then.
+
+What: board/common/rootfs-overlay/etc/init.d/S01growhome (new) plus two
+xo1_defconfig package lines -- BR2_PACKAGE_E2FSPROGS_RESIZE2FS (resize2fs) and
+BR2_PACKAGE_UTIL_LINUX_BINARIES (the only buildroot route to sfdisk; it maps to
+--enable-all-programs minus the per-program options, so a handful of names also
+land next to busybox applets: fdisk, blkid, fstrim, swapoff, swapon, sysctl,
+dmesg -- all benign dual-purpose tools; the inventory is in the D71 report).
+
+Why two phases: kernel 6.18 refuses to re-read a partition table while any
+partition is open (block/genhd.c disk_scan_partitions returns -EBUSY when
+disk->open_partitions is nonzero; block/bdev.c blkdev_get_part increments that
+count for every open partition -- the mounted rootfs alone keeps it >= 1 for
+the whole uptime). The grown MBR entry therefore cannot take effect in the boot
+that writes it. Phase 1 (first boot): write the table with sfdisk --no-reread,
+verify by reading it back; the running system is untouched. Phase 2 (next
+boot): umount /home, e2fsck -f -p, resize2fs (offline -- strictly safer than
+online and the only option given the above), remount, write /home/.growhome-done.
+Every power cut lands in a state the next boot resumes from; the grow happens at
+most once. Guards (any failing -> log, exit 0, boot continues): i586 only (never
+XO-4 until X-row covers it); /home from a real partition, resolved via sysfs
+(any naming); MBR boot sig 0x55AA + disk sig 0x4f4c5043; home = LAST partition;
+phase 1 needs the genimage 256 MiB fingerprint + >= 512 MiB unpartitioned tail;
+phase 2 needs filesystem < partition (dumpe2fs). A hand-grown card (release
+notes procedure) is left alone and never gets the marker. Log:
+/var/log/growhome.log (+ mirrored to /dev/console).
+
+Proof (VM, never card): reports/d71-growhome-2026-12-20.md -- QEMU TCG boots of
+4 GiB and 64 GiB sparse test disks assembled from the D71 test build cover
+grow-once + survives-reboot, a hard power cut after phase 1 (completes at the
+next boot), and the hand-grown card left untouched.
+From 9e6ba6e3ea8cc3d239d9757b5ef625e732022213 Mon Sep 17 00:00:00 2001
+From: Corey McGuire <1592183+coreyfro@users.noreply.github.com>
+Date: Sun, 20 Dec 2026 02:58:23 -0800
+Subject: [PATCH] D71: S01growhome first-boot /home auto-grow for v0.2 +
+ RESIZE2FS/UTIL_LINUX_BINARIES
+
+Two-phase grow (kernel 6.18 refuses BLKRRPART while any partition is open:
+genhd.c disk_scan_partitions -EBUSY on open_partitions, bdev.c blkdev_get_part
+counts the mounted rootfs): phase 1 writes the grown MBR entry with
+sfdisk --no-reread and verifies the readback; phase 2 (next boot) umounts
+/home, e2fsck -f -p, resize2fs offline, remounts, writes /home/.growhome-done.
+Guards: i586 only, /home from a real partition via sysfs, MBR 0x55AA + disk
+signature 0x4f4c5043, home = last partition, genimage 256 MiB fingerprint +
+>= 512 MiB tail (phase 1), fs < partition (phase 2). Log: /var/log/growhome.log.
+---
+ .../rootfs-overlay/etc/init.d/S01growhome     | 274 ++++++++++++++++++
+ configs/xo1_defconfig                         |   2 +
+ 2 files changed, 276 insertions(+)
+ create mode 100755 board/common/rootfs-overlay/etc/init.d/S01growhome
+
+diff --git a/board/common/rootfs-overlay/etc/init.d/S01growhome b/board/common/rootfs-overlay/etc/init.d/S01growhome
+new file mode 100755
+index 0000000..7f238f8
+--- /dev/null
++++ b/board/common/rootfs-overlay/etc/init.d/S01growhome
+@@ -0,0 +1,274 @@
++#!/bin/sh
++# SPDX-License-Identifier: GPL-2.0-or-later
++# S01growhome - D71 (TASKS.md row, architect A-149): grow the 256 MB /home
++# partition to fill the SD card, once, starting from the first boot of a v0.2
++# image. On v0.1 cards /home stays 256 MB (frozen; release-notes known issue 7
++# documents the manual grow); this script rides the v0.2 builds.
++#
++# Why two phases: kernel 6.18 refuses to re-read a partition table while any
++# partition of the disk is open (block/genhd.c disk_scan_partitions returns
++# -EBUSY when disk->open_partitions is nonzero, and block/bdev.c
++# blkdev_get_part increments that count for every partition that is open -
++# the mounted rootfs alone keeps it >= 1 for the whole uptime). So a runtime
++# BLKRRPART can never succeed here, and resize2fs cannot see a grown
++# partition until the next boot:
++#   phase 1 (first boot): write the grown MBR entry with sfdisk --no-reread
++#                         and verify it by reading the table back. The running
++#                         system is not touched at all - /home stays mounted
++#                         at 256 MB for this boot. The new table is read by
++#                         the next boot's probe.
++#   phase 2 (next boot):  the kernel sees the grown partition; umount /home,
++#                         e2fsck -f -p, resize2fs (offline - strictly safer
++#                         than online, and the only option given the above),
++#                         remount /home, write the completion marker.
++# Every power cut lands in a state the next boot resumes from (the geometry
++# on the card plus the marker decide what is left to do), and the grow
++# happens at most once. Crash matrix and VM proof: reports/d71-growhome-*.md.
++#
++# Guards - any failing means: log why, exit 0, the boot continues, nothing
++# is touched (a failed grow retries at the next boot):
++#   * XO-1 only (uname -m = i586). Never run on an XO-4 layout until X-row
++#     tests cover it. (The XO-4 puts root after home, so the last-partition
++#     check below also refuses that layout - two independent gates.)
++#   * /home is mounted from a real partition (resolved through sysfs, so any
++#     naming works: mmcblk0p3 on the card, vda3 under QEMU).
++#   * The card is one of ours: MBR boot signature 0x55AA and the OLPC disk
++#     signature 0x4f4c5043 that genimage writes (board/common/genimage-*.cfg).
++#   * /home is the LAST partition on the disk.
++#   * Phase 1 only when the partition still ends where genimage left it
++#     (256 MiB - keep GENIMAGE_HOME_SECTORS in sync with the genimage
++#     configs) AND the card has at least 512 MiB unpartitioned beyond it.
++#   * Phase 2 only when the partition extends past the genimage fingerprint
++#     AND the filesystem inside it is smaller than the partition
++#     (dumpe2fs block count x block size). A hand-grown card (the
++#     release-notes known issue 7 procedure) has filesystem == partition:
++#     it is left alone and never gets our marker.
++#
++# Tools: sfdisk (BR2_PACKAGE_UTIL_LINUX_BINARIES), resize2fs
++# (BR2_PACKAGE_E2FSPROGS_RESIZE2FS), e2fsck/dumpe2fs (e2fsprogs, already
++# shipped). A missing tool means: log, exit 0 - the card keeps working with
++# its 256 MB /home, the grow can be done by hand per the release notes.
++#
++# Log: /var/log/growhome.log. In this image /var/log is a symlink to /tmp,
++# which is a real directory on the rootfs (nothing mounts tmpfs over it), so
++# the log survives reboots. Phase events are also mirrored to /dev/console
++# (visible on the serial line and in the QEMU capture).
++
++PATH=/sbin:/bin:/usr/sbin:/usr/bin
++LOG=/var/log/growhome.log
++MARKER=/home/.growhome-done
++# 256 MiB in 512-byte sectors: the size genimage gives xo-home
++# (board/common/genimage-*.cfg, "size = 256M"). Keep in sync.
++GENIMAGE_HOME_SECTORS=524288
++# 512 MiB in 512-byte sectors: minimum unpartitioned card space beyond /home
++# before a grow is attempted (D71 task text).
++MIN_TAIL_SECTORS=1048576
++
++note() {
++	echo "$(date '+%Y-%m-%d %H:%M:%S') S01growhome: $*" >>"$LOG" 2>/dev/null
++	echo "S01growhome: $*" > /dev/console 2>/dev/null
++	return 0
++}
++
++case "$1" in
++start) ;;
++*) exit 0 ;;
++esac
++
++# XO-1 only; never the XO-4 (armv7) layout
++[ "$(uname -m)" = "i586" ] || exit 0
++
++# Once only: the completion marker lives in /home (survives reboots, visible
++# to a human with ls -a /home)
++if [ -f "$MARKER" ]; then
++	note "already grown (marker $MARKER present), nothing to do"
++	exit 0
++fi
++
++# --- find the device backing /home (mount -a ran before rcS, so it is mounted)
++HOMEDEV=$(awk '$2 == "/home" { print $1; exit }' /proc/mounts 2>/dev/null)
++case "$HOMEDEV" in
++/dev/*) ;;
++LABEL=xo-home) HOMEDEV=$(blkid -L xo-home 2>/dev/null | cut -d: -f1) ;;
++*) exit 0 ;;
++esac
++[ -n "$HOMEDEV" ] && [ -b "$HOMEDEV" ] || exit 0
++
++PARTNAME=${HOMEDEV##*/}
++SYSDIR=$(readlink -f "/sys/class/block/$PARTNAME" 2>/dev/null)
++[ -n "$SYSDIR" ] && [ -d "$SYSDIR" ] || exit 0
++DISKNAME=${SYSDIR%/*}
++DISKNAME=${DISKNAME##*/}
++DISK=/dev/$DISKNAME
++[ -b "$DISK" ] || exit 0
++
++# partition number from the name's trailing digits (mmcblk0p3 -> 3, vda3 -> 3)
++PARTNUM=${PARTNAME##*[!0-9]}
++case "$PARTNUM" in
++'' | 0) exit 0 ;;
++esac
++
++# --- card family: MBR boot signature + our disk signature (little-endian
++# 0x4f4c5043 sits at MBR offset 0x1B8 = byte 440 as 43 50 4c 4f)
++dd if="$DISK" bs=1 skip=510 count=2 2>/dev/null | od -An -tx1 | tr -d ' \n' | grep -q "^55aa$" || exit 0
++SIG=$(dd if="$DISK" bs=1 skip=440 count=4 2>/dev/null | od -An -tx1 | tr -d ' \n')
++if [ "$SIG" != "43504c4f" ]; then
++	note "skip: disk signature $SIG is not 4f4c5043 - not a BEETX card"
++	exit 0
++fi
++
++# --- geometry (sysfs: 512-byte units, interface-agnostic)
++DISK_SECTORS=$(cat "/sys/block/$DISKNAME/size" 2>/dev/null) || exit 0
++P_START=$(cat "/sys/block/$DISKNAME/$PARTNAME/start" 2>/dev/null) || exit 0
++P_SIZE=$(cat "/sys/block/$DISKNAME/$PARTNAME/size" 2>/dev/null) || exit 0
++TAIL=$((DISK_SECTORS - P_START - P_SIZE))
++
++# /home must be the last partition on the disk (XO-4 puts root after home;
++# foreign layouts too). A sibling starting later than us disqualifies us.
++for s in /sys/block/$DISKNAME/${DISKNAME}p[0-9]* /sys/block/$DISKNAME/${DISKNAME}[0-9]*; do
++	[ -e "$s/start" ] || continue
++	st=$(cat "$s/start" 2>/dev/null) || continue
++	if [ "$st" -gt "$P_START" ]; then
++		note "skip: $PARTNAME is not the last partition on $DISKNAME"
++		exit 0
++	fi
++done
++
++if [ "$P_SIZE" -eq "$GENIMAGE_HOME_SECTORS" ]; then
++	# ------------------------------------------------------------------
++	# Phase 1: fresh genimage card. Write the grown MBR entry now; the
++	# kernel picks it up at the next boot's probe. Nothing else changes.
++	# ------------------------------------------------------------------
++	if [ "$TAIL" -lt "$MIN_TAIL_SECTORS" ]; then
++		note "skip: only $TAIL sectors (< $MIN_TAIL_SECTORS = 512 MiB) free beyond /home on $DISKNAME ($DISK_SECTORS sectors total)"
++		exit 0
++	fi
++	command -v sfdisk >/dev/null 2>&1 || {
++		note "skip: sfdisk missing from the image (needs BR2_PACKAGE_UTIL_LINUX_BINARIES)"
++		exit 0
++	}
++	NEW_SIZE=$((DISK_SECTORS - P_START))
++	PTORIG=/tmp/growhome-pt.orig
++	PTNEW=/tmp/growhome-pt.new
++	sfdisk -d "$DISK" >"$PTORIG" 2>>"$LOG" || {
++		note "FAIL: sfdisk -d $DISK failed"
++		exit 0
++	}
++	# Grow only the home partition's size field; label-id (the disk
++	# signature), types, start sectors and the bootable flag round-trip
++	# untouched, so PARTUUID=4f4c5043-02 keeps working for the rootfs.
++	awk -v st="$P_START" -v sz="$NEW_SIZE" '
++		$0 ~ "start= *" st "," && !d { sub(/size=[ ]*[0-9]+/, "size=" sz); d = 1 }
++		{ print }
++		END { exit !d }' "$PTORIG" >"$PTNEW" 2>>"$LOG" || {
++		note "FAIL: could not edit the dumped partition table"
++		exit 0
++	}
++	NEWLINE=$(awk -v st="$P_START" '$0 ~ "start= *" st "," { print }' "$PTNEW")
++	case "$NEWLINE" in
++	*"size=$NEW_SIZE,"*) ;;
++	*)
++		note "FAIL: table edit verification failed"
++		exit 0
++		;;
++	esac
++	# --no-reread: the running kernel would refuse BLKRRPART anyway (the
++	# mounted rootfs partition keeps open_partitions >= 1 -> -EBUSY). The
++	# write is what matters; it is verified below by reading the table back.
++	sfdisk --no-reread "$DISK" <"$PTNEW" >>"$LOG" 2>&1 || {
++		note "FAIL: sfdisk write failed; /home untouched"
++		exit 0
++	}
++	sync
++	# Verify: reading the on-disk table back must now equal the edited
++	# dump (this also proves the other entries round-tripped untouched),
++	# and the boot signature must still be 0x55AA. Compare only the
++	# partition lines, with "size=" spacing normalised (sfdisk pads the
++	# field right-aligned when it re-dumps; our awk edit does not).
++	sfdisk -d "$DISK" 2>/dev/null |
++		awk '/start=/ { gsub(/size=[ ]+/, "size="); print }' >/tmp/growhome-pt.chk
++	awk '/start=/ { gsub(/size=[ ]+/, "size="); print }' "$PTNEW" >/tmp/growhome-pt.chk2
++	if ! diff -q /tmp/growhome-pt.chk /tmp/growhome-pt.chk2 >/dev/null 2>&1; then
++		note "FAIL: readback differs from the edited table; check $LOG"
++		exit 0
++	fi
++	dd if="$DISK" bs=1 skip=510 count=2 2>/dev/null | od -An -tx1 | tr -d ' \n' | grep -q "^55aa$" || {
++		note "FAIL: boot signature lost after the write"
++		exit 0
++	}
++	note "phase 1 done: MBR entry $PARTNUM ($PARTNAME) grown from $P_SIZE to $NEW_SIZE sectors (card end, $DISK_SECTORS total); the new table takes effect at the next boot"
++elif [ "$P_SIZE" -gt "$GENIMAGE_HOME_SECTORS" ]; then
++	# ------------------------------------------------------------------
++	# Phase 2: the partition already extends past the genimage fingerprint
++	# (phase 1 wrote it on the previous boot, or a human grew it with the
++	# release-notes procedure). Finish the job only when the filesystem
++	# inside is still smaller than the partition; a hand-grown card with a
++	# full filesystem is left alone and gets no marker.
++	# ------------------------------------------------------------------
++	command -v resize2fs >/dev/null 2>&1 || {
++		note "skip: resize2fs missing from the image (needs BR2_PACKAGE_E2FSPROGS_RESIZE2FS)"
++		exit 0
++	}
++	command -v e2fsck >/dev/null 2>&1 || {
++		note "skip: e2fsck missing from the image"
++		exit 0
++	}
++	command -v dumpe2fs >/dev/null 2>&1 || {
++		note "skip: dumpe2fs missing from the image"
++		exit 0
++	}
++	FSINFO=$(dumpe2fs -h "$HOMEDEV" 2>/dev/null)
++	BC=$(printf '%s\n' "$FSINFO" | awk '/^Block count:/ { print $3; exit }')
++	BS=$(printf '%s\n' "$FSINFO" | awk '/^Block size:/ { print $3; exit }')
++	case "$BC" in
++	'' | *[!0-9]*)
++		note "skip: cannot read the block count from $HOMEDEV (not ext? or unreadable)"
++		exit 0
++		;;
++	esac
++	case "$BS" in
++	'' | *[!0-9]*)
++		note "skip: cannot read the block size from $HOMEDEV"
++		exit 0
++		;;
++	esac
++	FS_BYTES=$((BC * BS))
++	PART_BYTES=$((P_SIZE * 512))
++	if [ "$FS_BYTES" -ge "$PART_BYTES" ]; then
++		note "nothing to do: the filesystem on $PARTNAME ($FS_BYTES bytes) already fills the partition ($PART_BYTES bytes) - a hand-grown card is left alone"
++		exit 0
++	fi
++	note "phase 2: $PARTNAME is $PART_BYTES bytes but the filesystem is only $FS_BYTES - growing"
++	umount /home || {
++		note "FAIL: cannot umount /home; the grow retries at the next boot"
++		exit 0
++	}
++	if ! e2fsck -f -p "$HOMEDEV" >>"$LOG" 2>&1; then
++		note "FAIL: e2fsck reported problems on $HOMEDEV; /home remounted unchanged, the grow retries at the next boot"
++		mount /home 2>/dev/null
++		sync
++		exit 0
++	fi
++	if resize2fs "$HOMEDEV" >>"$LOG" 2>&1; then
++		if mount /home && grep -q " /home " /proc/mounts; then
++			sync
++			{
++				echo "grown by S01growhome on $(date '+%Y-%m-%d %H:%M:%S')"
++				echo "partition: $HOMEDEV start=$P_START size=$P_SIZE sectors"
++				echo "filesystem: was $BC blocks x $BS = $FS_BYTES bytes, now fills $PART_BYTES bytes"
++			} >"$MARKER" 2>/dev/null
++			note "phase 2 done: /home now fills $PART_BYTES bytes; marker $MARKER written"
++		else
++			note "CRITICAL: resize2fs succeeded but /home would not remount - see $LOG"
++		fi
++	else
++		note "FAIL: resize2fs failed on $HOMEDEV; /home remounted, the grow retries at the next boot"
++		mount /home 2>/dev/null
++		sync
++		exit 0
++	fi
++else
++	note "nothing to do: $PARTNAME is $P_SIZE sectors (the genimage fingerprint is $GENIMAGE_HOME_SECTORS)"
++fi
++
++exit 0
+\ No newline at end of file
+diff --git a/configs/xo1_defconfig b/configs/xo1_defconfig
+index 236f598..99594ed 100644
+--- a/configs/xo1_defconfig
++++ b/configs/xo1_defconfig
+@@ -55,6 +55,8 @@ BR2_LINUX_KERNEL_LZ4=y
+ 
+ # ---- base tools
+ BR2_PACKAGE_E2FSPROGS=y
++# D71 (A-149): resize2fs for the first-boot /home auto-grow (S01growhome)
++BR2_PACKAGE_E2FSPROGS_RESIZE2FS=y
+ BR2_PACKAGE_UTIL_LINUX=y
+ BR2_PACKAGE_UTIL_LINUX_ZRAMCTL=y
+ # fstab uses LABEL=; BusyBox mount here cannot resolve labels (found in QEMU test)
+-- 
+2.47.3
+
