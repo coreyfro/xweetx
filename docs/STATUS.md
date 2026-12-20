@@ -12,6 +12,10 @@
   "Devmon" for "devmem" seen in a summary the same morning).
 
 ## Needs you (none blocking)
+* **Hermes may not have come back after the Pi restart (flagged 2026-12-20 03:45 UTC):** no pushes since 02:14
+  UTC, and the 03:00 and 03:30 runs left nothing. On agent: `hermes cron list | grep -A8 xweetx-mailbox` (is "Last
+  run" after the restart?) and `cd ~/Build/Personal/xweetx && git status -sb | head -1` (if "ahead", `git push origin
+  HEAD:main`). If the scheduler isn't running, start Hermes the way you normally do.
 * **smarty lost power at 21:37 UTC (2026-12-19)** with no shutdown and no error in its logs, 7 minutes into a full
   build; it came back about 4 minutes later and Hermes restarted the build. If you didn't power-cycle it, it's worth
   a look (power strip, PSU). Hermes stops on a second loss rather than retrying.
