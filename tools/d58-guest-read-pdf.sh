@@ -125,9 +125,11 @@ LOGDIR=/home/olpc/.sugar/default/logs
 rl=$(ls -t "$LOGDIR"/org.laptop.sugar.ReadActivity-*.log 2>/dev/null | head -1)
 if [ -n "$rl" ]; then
     cp "$rl" "$EV/d58-read-activity.log" 2>/dev/null
-    errstart=$(grep -c 'failed to start' "$rl" 2>/dev/null || echo 0)
-    cantload=$(grep -c 'Can not load document' "$rl" 2>/dev/null || echo 0)
-    tb=$(grep -c 'Traceback' "$rl" 2>/dev/null || echo 0)
+    # run-1 fix: `grep -c` prints "0" AND exits 1 on no match, so `|| echo 0`
+    # doubled the value ("0\n0") and the string compare failed -> false FAIL.
+    errstart=$(grep -c 'failed to start' "$rl" 2>/dev/null || true); errstart=${errstart:-0}
+    cantload=$(grep -c 'Can not load document' "$rl" 2>/dev/null || true); cantload=${cantload:-0}
+    tb=$(grep -c 'Traceback' "$rl" 2>/dev/null || true); tb=${tb:-0}
     info read-log "$rl: failed-to-start=$errstart can-not-load=$cantload traceback=$tb"
     if [ "$errstart" = "0" ] && [ "$cantload" = "0" ] && [ "$tb" = "0" ]; then
         ok logs-clean "no error path in Read's log"

@@ -4,9 +4,13 @@
 # Runs ON SMARTY. Model: d57-mem.sh (capture set) + d65-vm-harness.sh (staging
 # lessons) + the K15/A-79 Read-with-PDF recipe (o12 step 04).
 #
-# Scenario: ONE D40-seeded boot. Baseline at Home (S0), then open Write (List
-# view, name-driven), then Read with a PDF (Journal ShowObject), then Terminal
-# (List view) — one after another WITHOUT closing. Full memory capture after
+# Scenario: ONE D40-seeded boot. Baseline at Home (S0), then open Write, then
+# Read with a PDF (Journal ShowObject), then Terminal — one after another
+# WITHOUT closing. Write/Terminal open via DIRECT launch (k8-mem.sh's D26-proven
+# shape: the bundle's own exec line + SUGAR_* env, detached in-guest) — run 1
+# proved the name-driven view-click path unsafe on this rootfs (stray F4/radio
+# clicks closed an open activity and double-launched another; see
+# reports/d58-wp19-memory-open-work-2026-12-19.md). Full memory capture after
 # each stage (S0..S3): d44-mem.py PSS table + meminfo/free/swaps/zram/vmstat/
 # loadavg/ps + window tree + screenshot. Headline: at which activity does swap
 # start, against the SPEC's 150 MB idle figure and 256 MB total?
@@ -196,12 +200,14 @@ $G "chmod 644 $ENVF 2>/dev/null" 2>/dev/null
 $G "test -s $ENVF" 2>/dev/null || die "session_env.py produced no env (session-env.log)"
 info "session env captured"
 
-# AT-SPI warm-up (D65 finding 1: the first View interaction after boot can time
-# out while the tree settles). Switches the Frame to List view — S0's screenshot
-# will show the List view, not the ring; memory numbers are view-independent.
-info "pre-flight: AT-SPI warm-up (ensure_list_view Write 45)"
-$G "su - olpc -s /bin/sh -c 'set -a; . $ENVF; set +a; python3 $GT/ensure_list_view.py Write 45'" > "$EV/preflight-listview.log" 2>&1
-tail -2 "$EV/preflight-listview.log" | sed 's/^/[d58] preflight: /'
+# NO AT-SPI/view pre-flight in run 2 (run-1 finding): ensure_list_view's F4 +
+# "List view" radio hunt misbehaved on this rootfs — it landed the Frame on the
+# EMPTY Journal view (screenshot evidence; a stale-extents click left the Sort
+# dropdown open), every name-driven launch NOTFOUNDed, and the stray clicks then
+# CLOSED the ShowObject-opened Read window and DOUBLE-launched Terminal (two
+# TerminalActivity processes, run-1 PSS table). Direct launch (below) is
+# view-independent and cannot disturb the Frame. The run-1 evidence stays under
+# the previous EV dir; both runs are reported.
 
 # ============================== capture function ===============================
 # capture STAGE — the full d57 capture set + epochs, into $EV/<stage>-*.
@@ -209,7 +215,7 @@ capture() {
     st=$1
     info "capture $st"
     $G "python3 /tmp/d44-mem.py" > "$EV/pss-$st.txt" 2> "$EV/pss-$st.err"
-    $G 'echo ==MEMINFO==; cat /proc/meminfo; echo ==FREE==; free; echo ==SWAPS==; cat /proc/swaps; echo ==ZRAM==; for f in orig_data_size compr_data_size mem_used_total num_pages; do echo -n "$f: "; cat /sys/block/zram0/$f 2>/dev/null || echo n/a; done; echo ==VMSTAT==; grep -E "^pswp(in|out) " /proc/vmstat; echo ==LOADAVG==; cat /proc/loadavg' > "$EV/caps-$st.txt" 2>&1
+    $G 'echo ==MEMINFO==; cat /proc/meminfo; echo ==FREE==; free; echo ==SWAPS==; cat /proc/swaps; echo ==ZRAM==; for f in orig_data_size compr_data_size mem_used_total num_pages; do echo -n "$f: "; cat /sys/block/zram0/$f 2>/dev/null || echo n/a; done; echo ==ZRAMSYS==; ls /sys/block/zram0/ 2>/dev/null; cat /sys/block/zram0/mm_stat 2>/dev/null; echo ==VMSTAT==; grep -E "^pswp(in|out) " /proc/vmstat; echo ==LOADAVG==; cat /proc/loadavg' > "$EV/caps-$st.txt" 2>&1
     $G 'ps auxww 2>/dev/null || ps' > "$EV/ps-$st.txt" 2>&1
     DISPLAY=:$DISPLAY_N xwininfo -root -tree > "$EV/windows-$st.txt" 2>&1
     sh "$V" shot "$EV/$st.png" >> "$EV/driver.log" 2>&1 || info "WARN: screenshot $st failed"
@@ -217,21 +223,56 @@ capture() {
     echo "[$(date -u +%H:%M:%S)] captured $st"
 }
 
-# launch_list NAME STAGE — ensure_list_view + k16_launch_one (name-driven, the
-# product's own view toggle — ensure_list_view's rationale), two attempts each.
-launch_list() {
-    NAME=$1; STG=$2; A=1; RC=1
+# direct_launch DN BD — reproduce activityfactory._create_activity (the D26-proven
+# shape k8-mem.sh's direct path uses): cwd=bundle, SUGAR_* env, the bundle's own
+# exec line + -b <bundle_id> + -a <generated dot-free aid>, detached in-guest
+# (setsid+nohup, output to a pulled log), client PID found via /proc cmdline,
+# window confirmed by win_count on the bundle id. View-independent — run 1 proved
+# the view-click path unsafe on this rootfs (see the pre-flight note above).
+# Two attempts; every attempt logged (A-144 §2: per-attempt, first-attempt
+# failures counted as a result). Sets nothing global; returns the window count.
+direct_launch() {
+    DN=$1; BD=$2; A=1
+    BUNDLE="/usr/share/sugar/activities/$BD.activity"
+    $G "test -d '$BUNDLE'" 2>/dev/null || { info "direct $DN: no bundle at $BUNDLE"; return 1; }
+    BID=$($G "sed -n 's/^bundle_id[[:space:]]*=[[:space:]]*//p' '$BUNDLE/activity/activity.info' | head -1" 2>/dev/null | tr -d ' \r')
+    EXEC=$($G "sed -n 's/^exec[[:space:]]*=[[:space:]]*//p' '$BUNDLE/activity/activity.info' | head -1" 2>/dev/null | tr -d ' \r')
+    ARGS=$(printf '%s' "$EXEC" | sed 's/^sugar-activity3[[:space:]]*//')
+    [ -n "$BID" ] && [ -n "$ARGS" ] || { info "direct $DN: cannot parse activity.info (bid='$BID' exec='$EXEC')"; return 1; }
+    # -a: a dotted activity id kills the child (dbus path elements reject '.',
+    # D28 dry-run finding 5) — generate a dot-free one like k8-mem does.
+    AID=$(printf '%s%s' "$(date +%s)" "$RANDOM" | sha1sum | cut -d' ' -f1)
+    AROOT="/home/olpc/.sugar/default/$BID"
+    $G "mkdir -p '$AROOT/instance' '$AROOT/data' '$AROOT/tmp'; chown -R olpc '$AROOT' 2>/dev/null; true" 2>/dev/null
     while [ $A -le 2 ]; do
-        info "launch $STG: attempt $A (ensure_list_view $NAME 60 + k16_launch_one $NAME 180)"
-        $G "su - olpc -s /bin/sh -c 'set -a; . $ENVF; set +a; python3 $GT/ensure_list_view.py $NAME 60'" > "$EV/listview-$STG-a$A.log" 2>&1
-        $G "su - olpc -s /bin/sh -c 'set -a; . $ENVF; set +a; python3 $GT/k16_launch_one.py $NAME 180'" > "$EV/k16-$STG-a$A.csv" 2>&1
-        RC=$?
-        grep -q "^K16,$NAME," "$EV/k16-$STG-a$A.csv" && ! grep -q TIMEOUT "$EV/k16-$STG-a$A.csv" && RC=0
-        [ "$RC" = 0 ] && break
-        info "launch $STG: attempt $A did not produce a window (rc=$RC)"
+        info "direct launch $DN ($BID): attempt $A"
+        T0=$(date +%s)
+        $G "su - olpc -s /bin/sh -c 'cd \"$BUNDLE\" && export SUGAR_BUNDLE_PATH=\"$BUNDLE\" SUGAR_BUNDLE_ID=\"$BID\" SUGAR_ACTIVITY_ROOT=\"$AROOT\" && export PATH=\"$BUNDLE/bin:\$PATH\" && setsid nohup /usr/bin/python3 /usr/bin/sugar-activity3 $ARGS -b \"$BID\" -a \"$AID\" > /tmp/d58-ev/launch-$DN-a$A.log 2>&1 < /dev/null &'" 2>/dev/null
+        CPID=""
+        E=$(( $(date +%s) + 15 ))
+        while [ "$(date +%s)" -lt "$E" ]; do
+            CPID=$($G "for p in /proc/[0-9]*; do tr '\\0' ' ' < \$p/cmdline 2>/dev/null | grep -q -- ' -b $BID' && { echo \${p#/proc/}; break; }; done" 2>/dev/null | tr -d ' \r' | head -1)
+            [ -n "$CPID" ] && break
+            sleep 2
+        done
+        info "direct $DN: client pid ${CPID:-unfound}; waiting for the window (bundle-id needle, <=240 s)"
+        N=""
+        E=$(( $(date +%s) + 240 ))
+        while [ "$(date +%s)" -lt "$E" ]; do
+            N=$($G "su - olpc -s /bin/sh -c 'set -a; . $ENVF; set +a; python3 $GT/win_count.py $BID'" 2>/dev/null | sed -n 's/^COUNT //p' | tail -1)
+            [ "${N:-0}" -ge 1 ] 2>/dev/null && break
+            sleep 3
+        done
+        T1=$(date +%s)
+        echo "direct,$DN,$BID,$(( T1 - T0 ))s,pid=${CPID:-unfound},attempt=$A,windows=${N:-0}" >> "$EV/launch-timings.csv"
+        if [ "${N:-0}" -ge 1 ] 2>/dev/null; then
+            info "direct $DN: window up in $(( T1 - T0 ))s (pid ${CPID:-?}, aid $AID)"
+            return 0
+        fi
+        info "direct $DN: TIMEOUT after $(( T1 - T0 ))s on attempt $A (pid ${CPID:-unfound})"
         A=$((A + 1))
     done
-    return $RC
+    return 1
 }
 
 LAUNCH_FAIL=0
@@ -243,11 +284,12 @@ BASE_MA=$($G "awk '/^MemTotal:/{t=\$2} /^MemAvailable:/{a=\$2} END{print t-a}' /
 info "S0 home idle: total PSS=${BASE_PSS:-?} kB, MemTotal-MemAvailable=${BASE_MA:-?} kB"
 
 # ================================ S1: Write open ===============================
-if launch_list Write write; then
-    WIN=$( $G "su - olpc -s /bin/sh -c 'set -a; . $ENVF; set +a; python3 $GT/win_count.py WriteActivity'" 2>/dev/null | sed -n 's/^COUNT //p' | tail -1 )
-    info "Write window count after launch: ${WIN:-?}"
-    [ "${WIN:-0}" -ge 1 ] 2>/dev/null || { info "WARN: Write window not confirmed by win_count"; LAUNCH_FAIL=1; }
+# Write's bundle dir is Write.activity (bundle_id org.laptop.AbiWordActivity —
+# Write IS AbiWord on this line); direct_launch confirms the window itself.
+if direct_launch Write Write; then
+    info "Write: open (direct launch)"
 else
+    info "WARN: Write did not open (both direct attempts timed out)"
     LAUNCH_FAIL=1
 fi
 sleep 30   # settle (TCG: the activity finishes importing while we wait)
@@ -269,11 +311,10 @@ sleep 30
 capture read
 
 # ============================== S3: Terminal open ==============================
-if launch_list Terminal terminal; then
-    WIN=$( $G "su - olpc -s /bin/sh -c 'set -a; . $ENVF; set +a; python3 $GT/win_count.py Terminal'" 2>/dev/null | sed -n 's/^COUNT //p' | tail -1 )
-    info "Terminal window count after launch: ${WIN:-?}"
-    [ "${WIN:-0}" -ge 1 ] 2>/dev/null || { info "WARN: Terminal window not confirmed by win_count"; LAUNCH_FAIL=1; }
+if direct_launch Terminal Terminal; then
+    info "Terminal: open (direct launch)"
 else
+    info "WARN: Terminal did not open (both direct attempts timed out)"
     LAUNCH_FAIL=1
 fi
 sleep 30
@@ -328,11 +369,10 @@ sum_stage() { # sum_stage STAGE -> "pss_kb mtma_kb swapfree_kb zram_orig_kb pswp
         printf '%-10s %s\n' "$st" "$(sum_stage $st)"
     done
     echo ""
-    echo "per-activity PSS (kB) at each stage:"
-    for st in write read terminal; do
-        for act in WriteActivity ReadActivity Terminal; do
-            line=$(grep -i "$act" "$EV/pss-$st.txt" 2>/dev/null | head -1 | awk -F'\t' '{printf "%s pid=%s", $1, $5}')
-            [ -n "$line" ] && echo "  $st $act: $line"
+    echo "key processes per stage (PSS/RSS kB, pid, cmdline — d44-mem.py table fields):"
+    for st in home write read terminal; do
+        for pat in "jarabe.main" "org.laptop.AbiWordActivity" "org.laptop.sugar.ReadActivity" "org.laptop.Terminal" "datastore-service"; do
+            grep -F "$pat" "$EV/pss-$st.txt" 2>/dev/null | awk -F'\t' -v st="$st" -v pat="$pat" '{printf "  %-8s | %-28s PSS=%-7s RSS=%-7s pid=%-6s %s\n", st, pat, $1, $2, $5, substr($7,1,52)}'
         done
     done
     echo ""
