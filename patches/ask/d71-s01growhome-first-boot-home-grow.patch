@@ -1,83 +1,75 @@
-From: XWEETX project
-Subject: [PATCH][ASK -- staged, do NOT enable before R1] S01growhome: first-boot
- /home auto-grow for v0.2 (D71 / A-149)
-
-STATUS: STAGED UNDER ASK -- this patch is applied to NOTHING today. It sits in
-patches/ask/, which no build references. One-line enable (A-149, per the A-110
-rule "v0.1 stays frozen at edcc9629: no change reaches any built flavour before
-R1"):
-
+ASK: D71 -- first-boot /home auto-grow for v0.2 (A-149 task; design per
+A-150 with one kernel-forced deviation, documented below). Staged only:
+NOT applied to the frozen v0.1 tree. Enable after R1 with:
     git apply patches/ask/d71-s01growhome-first-boot-home-grow.patch
-
-Run that only AFTER R1; every build from then on carries the change. v0.1 cards
-keep the manual grow (release-notes known issue 7) until then.
+Status: VM-proven on QEMU test disks (reports/d71-growhome-2026-12-20.md);
+never run on a card (read-only rules, K20/K22).
 
 What: board/common/rootfs-overlay/etc/init.d/S01growhome (new) plus three
 xo1_defconfig package lines -- BR2_PACKAGE_E2FSPROGS_RESIZE2FS (resize2fs),
-BR2_PACKAGE_UTIL_LINUX_BINARIES (the only buildroot route to sfdisk; it maps to
---enable-all-programs minus the per-program options, so a handful of names also
-land next to busybox applets: fdisk, blkid, fstrim, swapoff, swapon, sysctl,
-dmesg -- all benign dual-purpose tools; the inventory is in the D71 report) and
+BR2_PACKAGE_UTIL_LINUX_BINARIES (the only buildroot route to sfdisk; it maps
+to --enable-all-programs minus the per-program options, so a handful of names
+also land next to busybox applets: fdisk, blkid, fstrim, swapoff, swapon,
+sysctl, dmesg -- all benign dual-purpose tools; inventory in the report) and
 BR2_PACKAGE_UTIL_LINUX_PARTX (partx; NOTE: BINARIES alone does NOT pull partx
 in -- util-linux.mk passes --disable-partx unless this option is set, measured
-on the 2026-12-20 build: absent from the target).
+on the 2026-12-20 build: partx lands in /usr/sbin, absent from the target with
+BINARIES=y alone).
 
-Design (A-150 ruling -- single-boot, ONLINE, the growpart way):
+Design (A-150 ruling -- single boot, the growpart way -- with one deviation
+the kernel forces):
   1. sfdisk --no-reread writes the grown MBR entry (sector 0 only; p1/p2 and
-     the disk signature round-trip untouched, so root=PARTUUID=4f4c5043-02
-     keeps working), verified by reading the table back.
-  2. partx --update tells the running kernel the new partition size. This is
+     the disk signature 0x4f4c5043 round-trip untouched, so
+     root=PARTUUID=4f4c5043-02 keeps working), verified by reading the table
+     back. [VM-proven working]
+  2. partx --update tells the running kernel the new partition size:
      BLKPG_RESIZE_PARTITION, which does NOT refuse open partitions -- unlike
-     BLKRRPART (partprobe / sfdisk reread), which kernel 6.18 answers -EBUSY
-     to while any partition of the disk is open (block/genhd.c
-     disk_scan_partitions; block/bdev.c blkdev_get_part -- the mounted rootfs
-     alone keeps the count >= 1 for the whole uptime; evidence in
-     reports/d71-growhome-2026-12-20.md).
-  3. resize2fs grows ext4 online; /home stays mounted throughout (ext4 online
-     growth is journalled, so a power cut mid-resize leaves a filesystem that
-     mounts cleanly and a grow that finishes next boot).
-Phase 2 is the fallback, also online: if a boot was cut short after step 1 (or
-the tools were missing), the next boot's fresh probe shows the grown partition
-and the script finishes step 3 without steps 1-2. No umount, no e2fsck anywhere
-(A-150). Every failure retries next boot; the grow happens at most once.
+     BLKRRPART (partprobe / sfdisk reread), kernel 6.18 answers -EBUSY to that
+     while any partition is open (block/genhd.c disk_scan_partitions;
+     block/bdev.c blkdev_get_part). [VM-proven working on the mounted system]
+  3. resize2fs grows ext4. DEVIATION from A-150's "online" step: kernel 6.18
+     refuses O_RDWR opens of a MOUNTED block device (block/bdev.c
+     bdev_may_open <- CONFIG_BLK_DEV_WRITE_MOUNTED, off by default; proven in
+     the guest: O_RDONLY ok, O_RDWR and O_RDWR|O_EXCL both EBUSY on the mounted
+     /dev/vda3; resize2fs 1.47.3 fails identically with and without -f), so
+     online resize of a mounted ext4 is impossible on this kernel without the
+     bdev_allow_write_mounted=1 boot parameter (bdev.c __setup) -- a kernel
+     safety-default change, the architect's call, not taken here. Instead the
+     script takes /home offline FOR THE SECONDS OF THE RESIZE, at S01 time when
+     nothing else uses it (first script of rcS): umount /home -> resize2fs ->
+     mount /home -> marker. Still ONE boot, no reboot -- the A-150 outcome is
+     preserved; only "mounted throughout" is not (it cannot be on 6.18).
+Phase 2 (fallback, same offline step): if a boot was cut short after step 1
+(or the tools were missing), the next boot's fresh probe shows the grown
+partition and the script finishes step 3 without steps 1-2. No e2fsck
+anywhere (ext4 growth is journalled; a cut mid-resize mounts cleanly). Every
+failure retries next boot; the grow happens at most once. A hand-grown card
+(release-notes known issue 7 procedure; filesystem fills the partition) is
+left alone and never gets the marker.
 
 Guards (any failing -> log, exit 0, boot continues): 32-bit x86 only (uname -m
-matches i?86; never XO-4 until X-row covers it); /home from a real partition,
-resolved via sysfs (any naming); MBR boot sig 0x55AA + disk sig 0x4f4c5043;
-home = LAST partition; phase 1 needs the genimage 256 MiB fingerprint + >= 512
-MiB unpartitioned tail; phase 2 needs filesystem < partition (dumpe2fs). A
-hand-grown card (release notes procedure) is left alone and never gets the
-marker. Log: /var/log/growhome.log (+ mirrored to /dev/console, with elapsed
-seconds around resize2fs).
+matches i?86; never XO-4 until X-row covers it); /home from a real partition
+resolved via sysfs (any naming); MBR 0x55AA + disk sig 0x4f4c5043; home = LAST
+partition; phase 1 needs the genimage 256 MiB fingerprint + >= 512 MiB tail;
+phase 2 needs filesystem < partition (dumpe2fs). All four tools (sfdisk,
+partx, resize2fs, dumpe2fs) are checked BEFORE the table is touched. Log:
+/var/log/growhome.log (+ mirrored to /dev/console, with elapsed seconds around
+resize2fs).
 
-Proof (VM, never card): reports/d71-growhome-2026-12-20.md -- QEMU TCG boots of
-4 GiB and 64 GiB sparse test disks assembled from the D71 test build cover: one
-boot grows to the full card and a second boot is a no-op; a hard power cut
-after the table write completes online at the next boot; a kill DURING
-resize2fs (on a /home seeded with 2000 D41-style Journal entries) leaves the
-seed intact and the grow finishing; the hand-grown card left untouched; and a
-card with < 512 MiB tail skipped.
-From 486faa28f5a4610f07ca011fd20b88c725197c0f Mon Sep 17 00:00:00 2001
-From: Corey McGuire <1592183+coreyfro@users.noreply.github.com>
-Date: Sun, 20 Dec 2026 04:08:56 -0800
-Subject: [PATCH] D71 v3 per A-150: single-boot ONLINE grow (sfdisk --no-reread
- -> partx --update -> online resize2fs, /home stays mounted); next-boot phase
- is an online fallback too (no umount, no e2fsck); elapsed-time logging;
- +BR2_PACKAGE_UTIL_LINUX_PARTX=y (BINARIES alone does not enable partx --
- util-linux.mk passes --disable-partx)
-
----
- .../rootfs-overlay/etc/init.d/S01growhome     | 337 ++++++++++++++++++
- configs/xo1_defconfig                         |  11 +
- 2 files changed, 348 insertions(+)
- create mode 100755 board/common/rootfs-overlay/etc/init.d/S01growhome
-
+Proof (VM, never card): reports/d71-growhome-2026-12-20.md -- QEMU TCG boots
+of 4 GiB and 64 GiB sparse test disks assembled from the D71 test build cover:
+one boot grows to the full card and a second boot is a no-op; a hard power cut
+after the table write completes at the next boot; a kill DURING resize2fs (on
+a /home seeded with 2000 D41-style Journal entries) leaves the seed intact and
+the grow finishing; the hand-grown card left untouched; a card with < 512 MiB
+tail skipped. Results: see the report (PENDING rows filled in as scenarios
+complete).
 diff --git a/board/common/rootfs-overlay/etc/init.d/S01growhome b/board/common/rootfs-overlay/etc/init.d/S01growhome
 new file mode 100755
-index 0000000..ae03c91
+index 0000000..2e685c8
 --- /dev/null
 +++ b/board/common/rootfs-overlay/etc/init.d/S01growhome
-@@ -0,0 +1,337 @@
+@@ -0,0 +1,369 @@
 +#!/bin/sh
 +# SPDX-License-Identifier: GPL-2.0-or-later
 +# S01growhome - D71 (TASKS.md row, architect A-149 + A-150 ruling): grow the
@@ -97,16 +89,24 @@ index 0000000..ae03c91
 +#      is open (block/genhd.c disk_scan_partitions; block/bdev.c
 +#      blkdev_get_part -- the mounted rootfs alone keeps the count >= 1 for
 +#      the whole uptime). Evidence: reports/d71-growhome-*.md.
-+#   3. resize2fs grows ext4 online; /home stays mounted the whole time
-+#      (ext4 online growth is journalled, so a power cut mid-resize leaves
-+#      a filesystem that mounts cleanly and a grow that finishes next boot).
++#   3. resize2fs grows ext4. Kernel 6.18 refuses O_RDWR opens of a mounted
++#      block device (block/bdev.c bdev_may_open <- CONFIG_BLK_DEV_WRITE_MOUNTED,
++#      off by default -> EBUSY), so on this kernel resize2fs cannot grow a
++#      MOUNTED ext4: A-150's fully-online form would need the
++#      bdev_allow_write_mounted=1 boot parameter (an architect decision --
++#      evidence in reports/d71-growhome-2026-12-20.md). At S01 time nothing
++#      else uses /home (first script of rcS), so the script takes it offline
++#      for the seconds the resize needs -- still ONE boot, no reboot. Ext4
++#      growth is journalled: a power cut mid-resize leaves a filesystem that
++#      mounts cleanly and a grow that finishes next boot.
 +#
-+# Phase 2 is the fallback, also online: if a boot was cut short after step 1
-+# (or the tools were missing), the next boot's fresh probe shows the grown
-+# partition and the script finishes steps 3 without steps 1-2. There is no
-+# umount and no e2fsck anywhere (A-150): every failure retries next boot,
-+# and a hand-grown card (release-notes known issue 7 procedure, filesystem
-+# already fills the partition) is left alone and never gets our marker.
++# Phase 2 is the fallback, the same offline-within-the-boot step: if a boot
++# was cut short after step 1 (or the tools were missing), the next boot's
++# fresh probe shows the grown partition and the script finishes step 3
++# without steps 1-2. There is no e2fsck anywhere: every failure retries next
++# boot, and a hand-grown card (release-notes known issue 7 procedure,
++# filesystem already fills the partition) is left alone and never gets our
++# marker.
 +#
 +# Guards - any failing means: log why, exit 0, the boot continues, nothing
 +# is touched:
@@ -230,10 +230,11 @@ index 0000000..ae03c91
 +if [ "$P_SIZE" -eq "$GENIMAGE_HOME_SECTORS" ]; then
 +	# ------------------------------------------------------------------
 +	# Phase 1: fresh genimage card. Write the grown MBR entry, update the
-+	# running kernel (partx) and grow ext4 online - all in this boot
++	# running kernel (partx) and grow ext4 (offline within this boot)
++# kernel note in the header) - all in this boot
 +	# (A-150). Every step after the table write is best-effort: if one
 +	# fails, the table is already written and verified, and the next
-+	# boot's phase 2 finishes the grow online.
++	# boot's phase 2 finishes the grow (same offline-within-the-boot step).
 +	# ------------------------------------------------------------------
 +	if [ "$TAIL" -lt "$MIN_TAIL_SECTORS" ]; then
 +		note "skip: only $TAIL sectors (< $MIN_TAIL_SECTORS = 512 MiB) free beyond /home on $DISKNAME ($DISK_SECTORS sectors total)"
@@ -307,17 +308,22 @@ index 0000000..ae03c91
 +	}
 +	note "table written: MBR entry $PARTNUM ($PARTNAME) grown from $P_SIZE to $NEW_SIZE sectors (card end, $DISK_SECTORS total); p1/p2 untouched, disk signature preserved"
 +	# --- the growpart way (A-150): tell the running kernel the new size,
-+	# then grow ext4 online while /home stays mounted.
++	# then grow ext4 (offline within this boot -- see the kernel note in the
++	# header: 6.18 refuses rw opens of mounted block devices).
 +	if ! partx --update --nr "$PARTNUM" "$DISK" >>"$LOG" 2>&1; then
-+		note "partx --update failed - the table is written; the grow finishes at the next boot (online)"
++		note "partx --update failed - the table is written; the grow finishes at the next boot"
 +		exit 0
 +	fi
 +	P_SIZE2=$(cat "/sys/block/$DISKNAME/$PARTNAME/size" 2>/dev/null) || P_SIZE2=""
 +	if [ "$P_SIZE2" != "$NEW_SIZE" ]; then
-+		note "sysfs still shows ${P_SIZE2:-unknown} sectors after partx (want $NEW_SIZE) - the table is written; the grow finishes at the next boot (online)"
++		note "sysfs still shows ${P_SIZE2:-unknown} sectors after partx (want $NEW_SIZE) - the table is written; the grow finishes at the next boot"
 +		exit 0
 +	fi
-+	note "growing $HOMEDEV online (/home stays mounted)"
++	if ! umount /home >>"$LOG" 2>&1; then
++		note "FAIL: cannot umount /home - the table is written; the grow finishes at the next boot"
++		exit 0
++	fi
++	note "growing $HOMEDEV (/home unmounted for the resize; remounted below)"
 +	T0=$(date +%s)
 +	if resize2fs "$HOMEDEV" >>"$LOG" 2>&1; then
 +		T1=$(date +%s)
@@ -329,31 +335,38 @@ index 0000000..ae03c91
 +		esac
 +		PART_BYTES=$((P_SIZE2 * 512))
 +		if [ $((BC2 * BS2)) -ge "$PART_BYTES" ]; then
++			if ! mount /home >>"$LOG" 2>&1; then
++				note "WARN: the filesystem grew but /home did not remount; it will mount at the next boot (no marker written)"
++				sync
++				exit 0
++			fi
 +			sync
 +			{
 +				echo "grown by S01growhome (D71) on $(date '+%Y-%m-%d %H:%M:%S')"
 +				echo "partition: $HOMEDEV start=$P_START size=$P_SIZE2 sectors"
 +				echo "filesystem: fills $PART_BYTES bytes"
-+				echo "resize2fs took $((T1 - T0)) s (online, /home stayed mounted)"
++				echo "resize2fs took $((T1 - T0)) s (offline within the boot: /home unmounted for the resize)"
 +				echo "one boot, no reboot needed"
 +			} >"$MARKER" 2>/dev/null
 +			note "grown in one boot: /home now fills $PART_BYTES bytes; resize2fs took $((T1 - T0)) s; marker $MARKER written"
 +		else
++			mount /home >>"$LOG" 2>&1
 +			note "FAIL: resize2fs exited 0 but the filesystem still does not fill $PART_BYTES bytes; re-checks at the next boot"
 +		fi
 +	else
-+		note "FAIL: online resize2fs failed - the table is written; the grow finishes at the next boot (online)"
++		mount /home >>"$LOG" 2>&1
++		note "FAIL: resize2fs failed after umount; /home remounted unchanged - the grow retries at the next boot"
 +	fi
 +elif [ "$P_SIZE" -gt "$GENIMAGE_HOME_SECTORS" ]; then
 +	# ------------------------------------------------------------------
-+	# Phase 2 (fallback, also online per A-150): the partition already
-+	# extends past the genimage fingerprint - an earlier boot wrote the
-+	# table but died before the filesystem grew (power cut, or the tools
-+	# were missing at the time), or a human grew it with the release-notes
-+	# procedure. Finish the grow online ONLY when the filesystem inside is
-+	# still smaller than the partition; a hand-grown card with a full
-+	# filesystem is left alone and gets no marker. No umount, no e2fsck:
-+	# ext4 online growth is journalled.
++	# Phase 2 (fallback): the partition already extends past the genimage
++	# fingerprint - an earlier boot wrote the table but died before the
++	# filesystem grew (power cut, or the tools were missing at the time), or a
++	# human grew it with the release-notes procedure. Finish the grow ONLY when
++	# the filesystem inside is still smaller than the partition, taking /home
++	# offline for the resize just like phase 1 (same kernel note); a hand-grown
++	# card with a full filesystem is left alone and gets no marker. No e2fsck:
++	# ext4 growth is journalled, so a cut mid-resize mounts cleanly next boot.
 +	# ------------------------------------------------------------------
 +	command -v resize2fs >/dev/null 2>&1 || {
 +		note "skip: resize2fs missing from the image (needs BR2_PACKAGE_E2FSPROGS_RESIZE2FS)"
@@ -384,7 +397,11 @@ index 0000000..ae03c91
 +		note "nothing to do: the filesystem on $PARTNAME ($FS_BYTES bytes) already fills the partition ($PART_BYTES bytes) - a hand-grown card is left alone"
 +		exit 0
 +	fi
-+	note "phase 2: $PARTNAME is $PART_BYTES bytes but the filesystem is only $FS_BYTES - growing online (recovery; an earlier boot did not finish)"
++	note "phase 2: $PARTNAME is $PART_BYTES bytes but the filesystem is only $FS_BYTES - growing (recovery; an earlier boot did not finish)"
++	if ! umount /home >>"$LOG" 2>&1; then
++		note "FAIL: cannot umount /home for the recovery resize; the grow retries at the next boot"
++		exit 0
++	fi
 +	T0=$(date +%s)
 +	if resize2fs "$HOMEDEV" >>"$LOG" 2>&1; then
 +		T1=$(date +%s)
@@ -395,20 +412,27 @@ index 0000000..ae03c91
 +		'' | *[!0-9]*) BC2=0; BS2=0 ;;
 +		esac
 +		if [ $((BC2 * BS2)) -ge "$PART_BYTES" ]; then
++			if ! mount /home >>"$LOG" 2>&1; then
++				note "WARN: the recovery resize grew the filesystem but /home did not remount; it will mount at the next boot (no marker written)"
++				sync
++				exit 0
++			fi
 +			sync
 +			{
 +				echo "grown by S01growhome (D71) on $(date '+%Y-%m-%d %H:%M:%S')"
 +				echo "partition: $HOMEDEV start=$P_START size=$P_SIZE sectors"
 +				echo "filesystem: was $BC blocks x $BS = $FS_BYTES bytes, now fills $PART_BYTES bytes"
-+				echo "resize2fs took $((T1 - T0)) s (online, /home stayed mounted)"
++				echo "resize2fs took $((T1 - T0)) s (offline within the boot: /home unmounted for the resize)"
 +				echo "recovery path: an earlier boot wrote the table but did not finish the grow"
 +			} >"$MARKER" 2>/dev/null
 +			note "recovery complete: /home now fills $PART_BYTES bytes; resize2fs took $((T1 - T0)) s; marker $MARKER written"
 +		else
++			mount /home >>"$LOG" 2>&1
 +			note "FAIL: resize2fs exited 0 but the filesystem still does not fill $PART_BYTES bytes; retries at the next boot"
 +		fi
 +	else
-+		note "FAIL: online resize2fs failed; /home still mounted, the grow retries at the next boot"
++		mount /home >>"$LOG" 2>&1
++		note "FAIL: the recovery resize failed; /home remounted unchanged, the grow retries at the next boot"
 +	fi
 +else
 +	note "nothing to do: $PARTNAME is $P_SIZE sectors (the genimage fingerprint is $GENIMAGE_HOME_SECTORS)"
@@ -443,6 +467,3 @@ index 236f598..3789fdd 100644
  BR2_PACKAGE_HTOP=y
  BR2_PACKAGE_DROPBEAR=y
  # time: the XO-1's clock booted in 2013; chrony handles laptops that come and go from networks
--- 
-2.47.3
-

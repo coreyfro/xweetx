@@ -12,8 +12,9 @@
 #
 # What this proves (D71 task text + A-150):
 #   a  a 4 GiB and a 64 GiB test disk grow /home to the full card IN ONE BOOT
-#      (sfdisk table write -> partx --update -> online resize2fs, /home stays
-#      mounted) and the second boot is a logged no-op; the grow duration is
+#      (sfdisk table write -> partx --update -> resize2fs taken offline WITHIN
+#      the boot: kernel 6.18 refuses rw opens of mounted block devices) and
+#      the second boot is a logged no-op; the grow duration is
 #      captured from the script's own elapsed-time logging
 #   b  a hard power cut (kill -9 of QEMU = pull the card) right after the
 #      table write leaves a bootable system that finishes the grow ONLINE at
@@ -26,7 +27,7 @@
 #   e  (A-150) a kill DURING resize2fs on a 64 GiB disk whose /home carries a
 #      2000-entry D41-style Journal seed: the next boot mounts /home cleanly,
 #      the seed is intact (2000/2000 entry dirs) and the grow completes.
-#      Two cuts: +1 s and +5 s after the "growing ... online" console line.
+#      Two cuts: +1 s and +5 s after the "growing" console line.
 #
 # Everything is throwaway: the built image is copied first and never touched.
 # Test disks are sparse files truncated past the image end, so the tail is
@@ -200,7 +201,7 @@ scenario_a() { # $1 = size label (4 or 64)
 	inject_key "$disk"
 	table_of "$disk" > "$art/table-pre.txt"
 
-	# ---- boot 1: table write + partx + online resize, all in this boot ---
+	# ---- boot 1: table write + partx + resize (offline within the boot) ---
 	start_vm "$disk"
 	wait_ssh 420 || { cp -f "$CONSOLE" "$art/console-boot1.log" 2>/dev/null; fail "$tag boot1: SSH never came up"; }
 	guest_home_kb > "$art/home-kb-boot1.txt"
@@ -264,7 +265,7 @@ scenario_b() {
 	guest_home_kb > "$art/home-kb-boot2.txt"
 	guest "cat /var/log/growhome.log 2>/dev/null" > "$art/growhome-boot2.log"
 	guest "cat /home/.growhome-done 2>/dev/null" > "$art/marker-boot2.txt"
-	# normal case: phase 2 finished the online grow. Degenerate case (the
+	# normal case: phase 2 finished the grow. Degenerate case (the
 	# 4 GiB grow finished before the cut, i.e. within the 2 s window): the
 	# filesystem already fills the partition -> "left alone", no marker, but
 	# /home is still grown and the system boots. Both are safe states.
@@ -440,12 +441,12 @@ scenario_e() {
 
 	# --- run-1: cut +1 s after the grow starts ---
 	start_vm "$disk"
-	wait_serial "growing.*online" 420 || { cp -f "$CONSOLE" "$art/console-r1-cut.log" 2>/dev/null; fail "e/run-1: the grow never started"; }
+	wait_serial "growing" 420 || { cp -f "$CONSOLE" "$art/console-r1-cut.log" 2>/dev/null; fail "e/run-1: the grow never started"; }
 	R1_LINE_TS=$(date +%s)
 	sleep 1
 	kill -9 "$(cat "$QEMU_PIDFILE" 2>/dev/null)" 2>/dev/null
 	rm -f "$QEMU_PIDFILE"
-	log "e/run-1: power cut +1 s after the 'growing ... online' line (wait_serial polls at 2 s, so the real offset is +1..+3 s)"
+	log "e/run-1: power cut +1 s after the 'growing' line (wait_serial polls at 2 s, so the real offset is +1..+3 s)"
 	start_vm "$disk"
 	wait_ssh 420 || { cp -f "$CONSOLE" "$art/console-r1-recovery.log" 2>/dev/null; fail "e/run-1: the cut-left system did not boot"; }
 	e_verify_boot r1-recovery "recovery complete"
@@ -458,11 +459,11 @@ scenario_e() {
 	debugfs -w -R "rm /.growhome-done" "$p3e" >/dev/null 2>&1 || fail "e/run-2: marker removal failed"
 	p3_writeback "$p3e" "$disk"
 	start_vm "$disk"
-	wait_serial "growing.*online" 420 || { cp -f "$CONSOLE" "$art/console-r2-cut.log" 2>/dev/null; fail "e/run-2: the grow never started"; }
+	wait_serial "growing" 420 || { cp -f "$CONSOLE" "$art/console-r2-cut.log" 2>/dev/null; fail "e/run-2: the grow never started"; }
 	sleep 5
 	kill -9 "$(cat "$QEMU_PIDFILE" 2>/dev/null)" 2>/dev/null
 	rm -f "$QEMU_PIDFILE"
-	log "e/run-2: power cut +5 s after the 'growing ... online' line"
+	log "e/run-2: power cut +5 s after the 'growing' line"
 	start_vm "$disk"
 	wait_ssh 420 || { cp -f "$CONSOLE" "$art/console-r2-recovery.log" 2>/dev/null; fail "e/run-2: the cut-left system did not boot"; }
 	e_verify_boot r2-recovery "recovery complete"
