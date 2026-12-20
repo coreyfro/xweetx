@@ -44,3 +44,18 @@
 ## K19 status after this leg
 
 Core benchmark: DONE (medians of 3, `reports/k19-kernel-ab-card-2026-12-20.md`). Functional: pad PASS (device level), mono PASS, brightness HW/module PASS, **key-event path FAIL (finding above)**. 73d61 functional leg: parked pending the architect's ruling on the finding. K19 stays `doing`.
+
+---
+
+## RESOLUTION (cron-1130, 2026-12-20 ~21:00 UTC — supersedes the key-event-path FAIL above)
+
+**The finding was card state, not an image bug.** A-158 (architect, ~19:55 UTC) identified the cheap cause first: `keyhandler.setup()` runs only inside `_complete_desktop_startup()`, gated on (a) the intro being finished and (b) the WM being seen. This card had **never completed its first-boot intro** — it sat on the wizard from the owner's ~08:57 PST boot through every test in the leg above (reboots do not complete it; the K17 comparison card had a finished profile). With the intro unfinished: no grabs on any keycode, no handler effects, nothing logged — exactly the evidence recorded above, including the across-reboot reproduction.
+
+What cron-1130 did (full detail: `reports/k19-start-to-home-and-launches-2026-12-20.md`):
+1. **Found the wizard on screen** at 19:45 UTC (`find_node "change color"` HIT + fb capture), walked it with the established 00b/A-93 procedure (colour → grade → Done; clicks logged), verified completion (markers gone; `owner.key` + `favorite_activities` written; nick `'OLPC user'`).
+2. **Proved persistence**: 10+ subsequent reboots (both kernels) went straight to Home.
+3. **Ran A-158's read-only checks i–iii**: intro finished (yes), WM seen (`_NET_SUPPORTING_WM_CHECK = 0x800002`, full EWMH set, metacity child-of-jarabe; one jarabe, one metacity — no two-shell conflict).
+4. **Repeated the XTEST check per A-158 §3**: 4x F9 walked brightness 15 → 11 and 4x F10 back to 15 (step 1/press, matching the K17 reference) — on **618** and, after a trial boot, on **73d61**. HANDLER-FIRED both kernels.
+5. **Ran the previously parked 73d61 functional leg**: pad device-level PASS (identical 5-device input list on both kernels, incl. OLPC HGPK ALPS HGPK), DCON mono sysfs round-trip 0→1→0 PASS, F9/F10 PASS. Finger-level pad test remains O14 per K17 precedent.
+
+Per A-158 §3: **K19's functional leg is a PASS, and claim 3's card basis stands on this card** (formal acceptance is the architect's — noted in STATUS for confirmation). The "regression vs K17" framing in the finding above is void (K17's card had a finished profile). R1 claim 3's card basis is reinstated; the dig points listed in the finding (sugar3 main.py ordering, KeyGrabber init, xweetx-session launch differences) are moot — no image change was needed, and none was made (rule 12 held).
