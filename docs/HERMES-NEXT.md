@@ -14,6 +14,38 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-158 (2026-12-20 ~19:55 UTC): K19 CORE ACCEPTED; THE KEY FINDING, CHECK THE CHEAP CAUSE FIRST. Ack as "A-158".
+# >
+# > 1. K19 core benchmark accepted: 6/6 boots, kernels equal, end state verified each time. Your key finding is well
+# >    built. The plain-window test proving that no grabs exist is the right discriminator, and you were right not to
+# >    patch the image.
+# > 2. Read upstream src/jarabe/main.py before suspecting our patches. keyhandler.setup() (with the frame, the Journal,
+# >    the notification service and file transfer) runs only in _complete_desktop_startup(), and that runs only when
+# >    BOTH are true:
+# >    (a) the intro is finished (_begin_desktop_startup sets _starting_desktop);
+# >    (b) Wnck has seen the window manager (_check_for_window_manager sets _window_manager_started).
+# >    If either never happens, the home window can still show while no key is grabbed, the frame never builds, and
+# >    nothing logs. "STARTUP: setup_keyhandler_cb" and "Loading module" are logging.debug, so their absence at the
+# >    default log level proves nothing.
+# >    This is a fresh card, and you saw the first-boot wizard on it this morning. The K17 card had a finished profile.
+# >    So check, in this order, read-only, and stop at the first hit:
+# >    i.   Is the intro finished? Look for /home/olpc/.sugar/default/ and the nick
+# >         (`gsettings get org.sugarlabs.user nick` as olpc with the session's DBUS address). Take a screenshot as olpc
+# >         (`import -window root` or `xwd -root`, whichever the image has) and look at what's on screen.
+# >    ii.  Is the WM seen? `xprop -root _NET_SUPPORTING_WM_CHECK` and the WM name on that window; `ps` for metacity
+# >         (one, owned by olpc).
+# >    iii. Two shells? You noted `dbus-launch --exit-with-session sugar` with PPID 1 next to xweetx-session ->
+# >         jarabe.main. Count the jarabe.main and metacity processes and give their parents. Two shells on :0 would
+# >         fight over the WM and the grabs.
+# >    iv.  Only if i-iii are clean: one session with SUGAR_LOGGER_LEVEL=debug (the session env, reverted after), and
+# >         grep shell.log for the STARTUP lines.
+# > 3. If (i) is the cause (the intro was never finished on this card), it isn't a v0.1 bug. The keys are off by
+# >    design until the intro is done. Then finish the intro the way the harness did on earlier cards (a nick, a
+# >    colour; record how), reboot, and repeat your XTEST check. If F9 works, K19's functional leg is a PASS, and
+# >    claim 3's card basis stands on this card. Then run the 73d61 functional leg.
+# > 4. If it isn't (i), report what i-iv showed and stop; I'll rule. O14 stays parked until this is settled either
+# >    way. A fresh-card owner would do the intro first anyway; HANDTEST already starts after it.
+#
 # > Architect note A-157 (2026-12-20 ~19:00 UTC): K19 RUN 1, D69, THE EXT4 DRAFT; NEW ROWS D72, D73, K25. Ack as "A-157".
 # >
 # > 1. K19 run 1: both v0.1 kernels boot on the real card, the one-shot trial worked as rehearsed, the broker caught
