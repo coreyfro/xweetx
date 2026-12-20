@@ -65,8 +65,8 @@ Python 2.5, as far as we know; check `env.txt`).
   mode or without DMA, where Linux 6.18 might do better. `env.txt` records the dmesg lines that show it. So the
   stock XO gives a lower bound for the XO-1's reader, not our image's number; the card test on our image (K20)
   gives the real one.
-- **No SDXC (cards over 32 GB).** SDXC support arrived in Linux around 2.6.34, so the 64 GB cards may not be
-  recognised on an 8.2 XO. That's the old kernel, not the reader.
+- **64 GB (SDXC) cards worked on the 2008 kernel** in the 2026-12-20 run (it calls them SDHC). It decodes the CID
+  date wrongly, so take card dates from smarty.
 - **Slower Python.** Python 2.5 adds interpreter time per I/O; `hot_read_4k` measures that floor so it can be
   subtracted.
 - **Auto-mount.** The stock desktop mounts inserted cards; unmount before running.
