@@ -1,0 +1,3 @@
+PART start=8192, size=262144, type=c, bootable
+PART start=270336, size=3145728, type=83
+PART start=3416064, size=524288, type=83

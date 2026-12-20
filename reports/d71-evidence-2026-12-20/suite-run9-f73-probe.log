@@ -1,0 +1,10 @@
+[08:17:32] === scenario f (A-152 §2): oops-rate measurement -- ORIGINAL v6 retry path, 1 trials ===
+[08:17:32] === scenario f: kernel: /home/redacted/d62/kernels/var-73d61.xo1; script override: /home/redacted/d71-vm/S01growhome-v6 ===
+c2dbb7261866ec417d107cc0a3ce5eb407c1b90c08d4835d83df95349e2d56de  /home/redacted/d71-vm/S01growhome-v6
+[08:18:08] S01growhome installed into /home/redacted/d71-vm/card-f.img from /home/redacted/d71-vm/S01growhome-v6 (host-side override)
+[08:18:08] assembled /home/redacted/d71-vm/card-f.img (64G): 3 partitions, sig ok
+[08:18:09] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797783489516714463.log)
+[08:18:12] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797783492531093230.log)
+[08:18:16] f/1: OOPS | kernel banner not captured
+[08:18:16] === scenario f done: oops=1 clean=0 inconclusive=0 of 1 trials (/home/redacted/d62/kernels/var-73d61.xo1) ===
+[08:18:16] artifacts in /home/redacted/d71-vm/artifacts/

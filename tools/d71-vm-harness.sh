@@ -47,6 +47,11 @@
 #      (the 6.18.68 ext4_resize_fs -> ext4_bg_num_gdb crash A-152 rules on).
 #      If a cut lands after the grow already finished, that boot is recorded
 #      as degenerate-but-safe (full /home, marker present) instead.
+#   f  (A-152 §2) oops-rate MEASUREMENT, not a proof: runs the ORIGINAL v6
+#      retry path (no started marker, no gate) for D71_TRIALS trials (default
+#      10) on the kernel named by D71_KERNEL -- cut +1 s into the 64 GiB
+#      grow, one retry boot per trial, verdict from the console (oops /
+#      clean-resume / inconclusive). Results: artifacts/f/summary.txt.
 #
 # Everything is throwaway: the built image is copied first and never touched.
 # Test disks are sparse files truncated past the image end, so the tail is
@@ -514,12 +519,24 @@ e_verify_complete() { # $1 = tag: the grow finished BEFORE the cut landed (degen
 	oops_dmesg "e/$tag"
 	guest "cat /var/log/growhome.log 2>/dev/null" > "$art/growhome-$tag.log"
 	guest "cat /home/.growhome-done 2>/dev/null" > "$art/marker-$tag.txt"
-	[ -s "$art/marker-$tag.txt" ] || { cp -f "$CONSOLE" "$art/console-$tag.log"; fail "e/$tag: the grow completed but the completion marker is missing"; }
+	# The completion marker may legitimately be MISSING when the cut landed
+	# just after the ioctl returned but before the marker write reached disk
+	# (only the A-152 STARTED marker is synced; the completion marker is not).
+	# The started marker then keeps every later boot off the ioctl forever, so
+	# the state is still safe: accept marker-present OR a logged no-op path.
+	if [ ! -s "$art/marker-$tag.txt" ]; then
+		grep -qE "nothing to do|left alone|already grown" "$art/growhome-$tag.log" \
+			|| { cp -f "$CONSOLE" "$art/console-$tag.log"; fail "e/$tag: neither the completion marker nor a logged no-op path"; }
+		log "e/$tag: NOTE - the completion marker was lost to the cut (written after the grow, not synced); the started marker keeps the card off the ioctl; the logged no-op path confirms safety"
+	fi
+	# the A-152 started marker must be present (it was synced before the ioctl)
+	guest "ls -la /var/lib/growhome/started 2>/dev/null" > "$art/started-$tag.txt"
+	grep -q "started" "$art/started-$tag.txt" || { cp -f "$CONSOLE" "$art/console-$tag.log" 2>/dev/null; fail "e/$tag: the A-152 started marker is missing"; }
 	guest_home_kb > "$art/home-kb-$tag.txt"
 	[ "$(cat "$art/home-kb-$tag.txt")" -ge 60000000 ] || fail "e/$tag: /home did not end up grown (home-kb=$(cat "$art/home-kb-$tag.txt"))"
 	guest "find /home/olpc/.sugar/default/datastore -mindepth 2 -maxdepth 2 -type d | awk -F/ 'length(\$NF) == 36' | wc -l" > "$art/seed-count-$tag.txt"
 	[ "$(cat "$art/seed-count-$tag.txt")" = "2000" ] || { cp -f "$CONSOLE" "$art/console-$tag.log"; fail "e/$tag: journal seed NOT intact ($(cat "$art/seed-count-$tag.txt")/2000)"; }
-	log "e/$tag: DEGENERATE-BUT-SAFE - the grow finished before the cut landed (/home full, marker written); seed 2000/2000, no oops"
+	log "e/$tag: DEGENERATE-BUT-SAFE - the grow finished before the cut landed (/home full); seed 2000/2000, no oops"
 }
 
 scenario_e() {
@@ -579,6 +596,65 @@ scenario_e() {
 	rm -f "$snap" "$p3e"
 	log "=== scenario e PASS (A-152 §1: both cuts leave the interrupted-or-complete safe state on all 3 boots; no oops anywhere; seed 2000/2000 intact) ==="
 }
+
+# ---------- scenario f: A-152 §2 oops-rate MEASUREMENT (not a proof) ----------
+# Runs the ORIGINAL v6 retry path (no started marker, no gate -- the path that
+# oopsed in run 7) and measures how often the post-cut RETRY boot crashes the
+# kernel. Console-only verdicts (no SSH): crash patterns => OOPS; the v6
+# resume completing on the console => CLEAN; a missed grow window or a
+# timeout => INCONCLUSIVE. Env: D71_TRIALS (default 10), D71_KERNEL picks the
+# kernel (VAR618), D71_CUT_TIMEOUT / D71_RETRY_TIMEOUT (seconds).
+scenario_f() {
+	local n=${D71_TRIALS:-10}
+	local disk=$WORK/card-f.img
+	local snap=$WORK/f-disk.img
+	local art=$WORK/artifacts/f
+	local i oops=0 clean=0 incon=0 verdict kline t
+	mkdir -p "$art"
+	log "=== scenario f (A-152 §2): oops-rate measurement -- ORIGINAL v6 retry path, $n trials ==="
+	log "=== scenario f: kernel: $VAR618; script override: ${D71_SCRIPT_OVERRIDE:-<none>} ==="
+	assemble 64G "$disk"
+	cp --sparse=always "$disk" "$snap" || fail "f: snapshot failed"
+	for i in $(seq 1 "$n"); do
+		verdict=""; kline=""; t=0
+		cp --sparse=always "$snap" "$disk" || fail "f/$i: restore failed"
+		# --- cut boot: wait for the grow to start, then cut +1 s in ---
+		start_vm "$disk"
+		if ! wait_serial "growing" "${D71_CUT_TIMEOUT:-180}"; then
+			cp -f "$CONSOLE" "$art/console-$i-cut.log" 2>/dev/null
+			kill_vm_quiet
+			log "f/$i: INCONCLUSIVE - the grow never started within the timeout"
+			incon=$((incon+1))
+			continue
+		fi
+		sleep 1
+		kill -9 "$(cat "$QEMU_PIDFILE" 2>/dev/null)" 2>/dev/null
+		rm -f "$QEMU_PIDFILE"
+		cp -f "$CONSOLE" "$art/console-$i-cut.log" 2>/dev/null
+		# --- retry boot: verdict from the console ---
+		start_vm "$disk"
+		while [ "$t" -lt "${D71_RETRY_TIMEOUT:-150}" ]; do
+			if grep -Eq "$OOPS_PAT" "$CONSOLE" 2>/dev/null; then verdict="OOPS"; break; fi
+			if grep -Eq "recovery complete|online resize took" "$CONSOLE" 2>/dev/null; then verdict="CLEAN"; break; fi
+			if grep -Eq "already grown|left alone|nothing to do" "$CONSOLE" 2>/dev/null; then verdict="INCONCLUSIVE(no-grow-window)"; break; fi
+			sleep 2; t=$((t+2))
+		done
+		[ -n "$verdict" ] || verdict="INCONCLUSIVE(timeout)"
+		kill_vm_quiet
+		cp -f "$CONSOLE" "$art/console-$i-retry.log" 2>/dev/null
+		kline=$(grep -m1 -o "Linux version [^ ]*" "$art/console-$i-retry.log" 2>/dev/null)
+		case "$verdict" in
+			OOPS) oops=$((oops+1)) ;;
+			CLEAN) clean=$((clean+1)) ;;
+			*) incon=$((incon+1)) ;;
+		esac
+		log "f/$i: $verdict | ${kline:-kernel banner not captured}"
+	done
+	rm -f "$snap"
+	printf 'kernel=%s script_override=%s trials=%d oops=%d clean=%d inconclusive=%d\n' \
+		"$VAR618" "${D71_SCRIPT_OVERRIDE:-image}" "$n" "$oops" "$clean" "$incon" >> "$art/summary.txt"
+	log "=== scenario f done: oops=$oops clean=$clean inconclusive=$incon of $n trials ($VAR618) ==="
+}
 # ---------- main ------------------------------------------------------------
 
 mkdir -p "$WORK/artifacts"
@@ -594,6 +670,7 @@ b-powercut) scenario_b ;;
 c-handgrown) scenario_c ;;
 d-smalltail) scenario_d ;;
 e-kill-resize) scenario_e ;;
+f-oops-rate) scenario_f ;;
 all)
 	scenario_a "$SIZE_A"
 	[ "$SIZE_A" = "64" ] || scenario_a 64
@@ -603,7 +680,7 @@ all)
 	scenario_e
 	log "=== ALL SCENARIOS PASS ==="
 	;;
-*) echo "usage: $0 <a-grow-once|b-powercut|c-handgrown|d-smalltail|e-kill-resize|all> [--size 4|64] [--port N] [--keep]" >&2; exit 2 ;;
+*) echo "usage: $0 <a-grow-once|b-powercut|c-handgrown|d-smalltail|e-kill-resize|f-oops-rate|all> [--size 4|64] [--port N] [--keep]  (f: D71_TRIALS=N D71_KERNEL=path D71_SCRIPT_OVERRIDE=path)" >&2; exit 2 ;;
 esac
 
 kill_vm_quiet

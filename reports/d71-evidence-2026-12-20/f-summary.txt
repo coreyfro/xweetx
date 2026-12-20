@@ -1,0 +1,3 @@
+kernel=/home/redacted/d62/kernels/var-73d61.xo1 script_override=/home/redacted/d71-vm/S01growhome-v6 trials=1 oops=1 clean=0 inconclusive=0
+kernel=/home/redacted/d62/kernels/var-618.xo1 script_override=/home/redacted/d71-vm/S01growhome-v6 trials=10 oops=9 clean=1 inconclusive=0
+kernel=/home/redacted/d62/kernels/var-73d61.xo1 script_override=/home/redacted/d71-vm/S01growhome-v6 trials=10 oops=10 clean=0 inconclusive=0

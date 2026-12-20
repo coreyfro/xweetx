@@ -1,0 +1,85 @@
+[    0.219064] cs5535-clockevt: Could not allocate MFGPT timer
+S01growhome: phase 2: vda3 is 66970451968 bytes but the filesystem is only 18253612032 - growing (recovery; an earlier boot did not finish)
+S01growhome: growing /dev/vda3 online (recovery): filesystem to 65400832 blocks of 1024 bytes (/home stays mounted; EXT4_IOC_RESIZE_FS via python3)
+[    2.200738] BUG: unable to handle page fault for address: 03000348
+[    2.201138] #PF: supervisor read access in kernel mode
+[    2.201202] #PF: error_code(0x0000) - not-present page
+[    2.201274] *pde = 00000000 
+[    2.201385] Oops: Oops: 0000 [#1]
+[    2.201523] CPU: 0 UID: 0 PID: 75 Comm: python3 Not tainted 7.3.9-olpcmodern-k73d61 #1 PREEMPTLAZY 
+[    2.201651] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.201793] EIP: ext4_resize_fs+0x853/0x1280
+[    2.202174] Code: c0 85 ff 89 79 0c 0f 84 e0 00 00 00 8b 4d b8 89 75 b4 31 ff 89 ce eb 3d 8d b4 26 00 00 00 00 66 c7 02 03 00 8b 93 dc 01 00 00 <8b> 52 48 85 d2 78 11 8b 4d c0 8b 51 04 01 d0 66 8b 08 83 c9 04 66
+[    2.202358] EAX: 000db5dc EBX: c1f4b400 ECX: c1d20370 EDX: 03000300
+[    2.202423] ESI: c371c7b0 EDI: 0006daee EBP: c259de68 ESP: c259ddc4
+[    2.202493] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010206
+[    2.202569] CR0: 80050033 CR2: 03000348 CR3: 025a2000 CR4: 00000090
+[    2.202684] Call Trace:
+[    2.203007]  ? ext4_dir_llseek+0xd0/0xd0
+[    2.203071]  ? file_ra_state_init+0xd/0x30
+[    2.203121]  __ext4_ioctl+0x1265/0x1820
+[    2.203209]  ? do_file_open+0xaa/0x150
+[    2.203252]  ? ext4_fileattr_set+0x3c0/0x3c0
+[    2.203296]  ext4_ioctl+0x8/0x10
+[    2.203332]  ? ext4_ioctl+0x8/0x10
+[    2.203369]  __ia32_sys_ioctl+0x397/0x850
+[    2.203412]  ? __ia32_sys_fcntl64+0xae/0x160
+[    2.203456]  ia32_sys_call+0xb45/0xc30
+[    2.203498]  __do_fast_syscall_32+0x73/0x3e0
+[    2.203544]  do_fast_syscall_32+0x2a/0x60
+[    2.203586]  do_SYSENTER_32+0x17/0x20
+[    2.203630]  entry_SYSENTER_32+0x98/0xf8
+[    2.203705] EIP: 0xb7e501ec
+[    2.203811] Code: 90 85 c9 74 0a 89 c3 81 e3 ff 0f 00 00 89 19 85 d2 74 05 c1 e8 0c 89 02 5b 31 c0 5d c3 90 8d 76 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 2e 8d b4 26 00 00 00 00 8d b4 26 00 00 00 00 58 b8
+[    2.203972] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bf8bf638
+[    2.204030] ESI: bf8bf638 EDI: b7f02f9c EBP: b7e1ed00 ESP: bf8bf4a0
+[    2.204088] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00000282
+[    2.204184] Modules linked in:
+[    2.204262] CR2: 0000000003000348
+[    2.204415] ---[ end trace 0000000000000000 ]---
+[    2.204548] EIP: ext4_resize_fs+0x853/0x1280
+[    2.204557] Code: c0 85 ff 89 79 0c 0f 84 e0 00 00 00 8b 4d b8 89 75 b4 31 ff 89 ce eb 3d 8d b4 26 00 00 00 00 66 c7 02 03 00 8b 93 dc 01 00 00 <8b> 52 48 85 d2 78 11 8b 4d c0 8b 51 04 01 d0 66 8b 08 83 c9 04 66
+[    2.204562] EAX: 000db5dc EBX: c1f4b400 ECX: c1d20370 EDX: 03000300
+[    2.204566] ESI: c371c7b0 EDI: 0006daee EBP: c259de68 ESP: c259ddc4
+[    2.204570] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010206
+[    2.204574] CR0: 80050033 CR2: 03000348 CR3: 025a2000 CR4: 00000090
+[    2.205403] BUG: unable to handle page fault for address: 03000308
+[    2.205889] #PF: supervisor read access in kernel mode
+[    2.205939] #PF: error_code(0x0000) - not-present page
+[    2.205987] *pde = 00000000 
+[    2.206021] Oops: Oops: 0000 [#2]
+[    2.206105] CPU: 0 UID: 0 PID: 75 Comm: python3 Tainted: G      D             7.3.9-olpcmodern-k73d61 #1 PREEMPTLAZY 
+[    2.206241] Tainted: [D]=DIE
+[    2.206273] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.206357] EIP: rb_first_postorder+0xa/0x20
+[    2.206405] Code: 89 d0 8b 52 08 85 d2 75 f7 8b 50 04 85 d2 75 f0 c3 8d b4 26 00 00 00 00 31 c0 c3 2e 8d 74 26 00 8b 00 85 c0 74 15 66 90 89 c2 <8b> 40 08 85 c0 75 f7 8b 42 04 85 c0 75 f0 89 d0 c3 31 d2 eb f9 90
+[    2.206569] EAX: 03000300 EBX: c1ed4b40 ECX: c1201f60 EDX: 03000300
+[    2.206631] ESI: c1ed4b40 EDI: c1c20c10 EBP: c259df24 ESP: c259df14
+[    2.206703] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00010206
+[    2.206768] CR0: 80050033 CR2: 03000308 CR3: 01a05000 CR4: 00000090
+[    2.206828] Call Trace:
+[    2.206856]  ? free_rb_tree_fname+0xd/0x60
+[    2.206902]  ext4_release_dir+0x12/0x20
+[    2.206944]  __fput+0xc7/0x2a0
+[    2.206980]  ____fput+0xb/0x10
+[    2.207014]  task_work_run+0x47/0x80
+[    2.207053]  do_exit+0x1d4/0x7f0
+[    2.207091]  ? __do_fast_syscall_32+0x73/0x3e0
+[    2.207138]  make_task_dead+0x78/0x80
+[    2.207179]  rewind_stack_and_make_dead+0x10/0x20
+[    2.207228] EIP: 0xb7e501ec
+[    2.207268] Code: Unable to access opcode bytes at 0xb7e501c2.
+[    2.207325] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bf8bf638
+[    2.207385] ESI: bf8bf638 EDI: b7f02f9c EBP: b7e1ed00 ESP: bf8bf4a0
+[    2.207444] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.207511] Modules linked in:
+[    2.207545] CR2: 0000000003000308
+[    2.207582] ---[ end trace 0000000000000000 ]---
+[    2.207632] EIP: ext4_resize_fs+0x853/0x1280
+[    2.207639] Code: c0 85 ff 89 79 0c 0f 84 e0 00 00 00 8b 4d b8 89 75 b4 31 ff 89 ce eb 3d 8d b4 26 00 00 00 00 66 c7 02 03 00 8b 93 dc 01 00 00 <8b> 52 48 85 d2 78 11 8b 4d c0 8b 51 04 01 d0 66 8b 08 83 c9 04 66
+[    2.207644] EAX: 000db5dc EBX: c1f4b400 ECX: c1d20370 EDX: 03000300
+[    2.207648] ESI: c371c7b0 EDI: 0006daee EBP: c259de68 ESP: c259ddc4
+[    2.207652] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00010206
+[    2.207656] CR0: 80050033 CR2: 03000308 CR3: 01a05000 CR4: 00000090
+[    2.207665] note: python3[75] exited with irqs disabled
+[    2.207679] Fixing recursive fault but reboot is needed!

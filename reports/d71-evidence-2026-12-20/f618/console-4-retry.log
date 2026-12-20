@@ -1,0 +1,145 @@
+[    0.137987] cs5535-clockevt: Could not allocate MFGPT timer
+S01growhome: phase 2: vda3 is 66970451968 bytes but the filesystem is only 18253612032 - growing (recovery; an earlier boot did not finish)
+S01growhome: growing /dev/vda3 online (recovery): filesystem to 65400832 blocks of 1024 bytes (/home stays mounted; EXT4_IOC_RESIZE_FS via python3)
+[    2.107106] BUG: unable to handle page fault for address: 00040063
+[    2.107407] #PF: supervisor read access in kernel mode
+[    2.107462] #PF: error_code(0x0000) - not-present page
+[    2.107526] *pde = 00000000 
+[    2.107630] Oops: Oops: 0000 [#1]
+[    2.107754] CPU: 0 UID: 0 PID: 72 Comm: python3 Not tainted 6.18.68-olpcmodern #1 NONE 
+[    2.107858] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.107987] EIP: ext4_bg_num_gdb+0x1e/0xb0
+[    2.108322] Code: 00 00 00 00 31 c0 e9 52 ff ff ff 90 55 89 e5 57 56 53 89 c3 51 89 d0 8b b3 d0 01 00 00 89 55 f0 31 d2 8b 7e 40 8b 4e 1c f7 f1 <f6> 47 60 10 74 54 8b b7 04 01 00 00 39 f0 72 32 0f af c1 85 d2 8d
+[    2.108481] EAX: 00000001 EBX: c1f76800 ECX: 00030003 EDX: 000295d7
+[    2.108538] ESI: c1e2e000 EDI: 00040003 EBP: c24c1dbc ESP: c24c1dac
+[    2.108600] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010246
+[    2.108666] CR0: 80050033 CR2: 00040063 CR3: 02491000 CR4: 00000090
+[    2.108769] Call Trace:
+[    2.109076]  ext4_resize_fs+0x89d/0x1280
+[    2.109184]  ? file_ra_state_init+0xd/0x30
+[    2.109224]  ? do_dentry_open+0x1d4/0x3e0
+[    2.109263]  ? ext4_dir_llseek+0xd0/0xd0
+[    2.109299]  __ext4_ioctl+0x1255/0x17f0
+[    2.109334]  ? do_filp_open+0x98/0x140
+[    2.109371]  ? ext4_fileattr_set+0x3b0/0x3b0
+[    2.109409]  ext4_ioctl+0x8/0x10
+[    2.109439]  ? do_fcntl+0x284/0x530
+[    2.109472]  ? ext4_ioctl+0x8/0x10
+[    2.109503]  __ia32_sys_ioctl+0x387/0x820
+[    2.109540]  ? __ia32_sys_fcntl64+0xae/0x160
+[    2.109578]  ia32_sys_call+0xac7/0xc20
+[    2.109614]  __do_fast_syscall_32+0x62/0x1e0
+[    2.109653]  do_fast_syscall_32+0x2a/0x60
+[    2.109689]  do_SYSENTER_32+0x17/0x20
+[    2.109723]  entry_SYSENTER_32+0x98/0xf8
+[    2.109791] EIP: 0xb7e8b569
+[    2.109891] Code: 03 74 c0 01 10 05 03 74 b8 01 10 06 03 74 b4 01 10 07 03 74 b0 01 10 08 03 74 d8 01 00 00 00 00 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 90 90 90 2e 8d b4 26 00 00 00 00 8d b4 26 00 00 00
+[    2.110030] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfddf698
+[    2.110080] ESI: bfddf698 EDI: b7f3ef9c EBP: b7e5ad00 ESP: bfddf500
+[    2.110130] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00000282
+[    2.110218] Modules linked in:
+[    2.110285] CR2: 0000000000040063
+[    2.110414] ---[ end trace 0000000000000000 ]---
+[    2.110488] EIP: ext4_bg_num_gdb+0x1e/0xb0
+[    2.110526] Code: 00 00 00 00 31 c0 e9 52 ff ff ff 90 55 89 e5 57 56 53 89 c3 51 89 d0 8b b3 d0 01 00 00 89 55 f0 31 d2 8b 7e 40 8b 4e 1c f7 f1 <f6> 47 60 10 74 54 8b b7 04 01 00 00 39 f0 72 32 0f af c1 85 d2 8d
+[    2.110670] EAX: 00000001 EBX: c1f76800 ECX: 00030003 EDX: 000295d7
+[    2.110750] ESI: c1e2e000 EDI: 00040003 EBP: c24c1dbc ESP: c24c1dac
+[    2.110800] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 0068 EFLAGS: 00010246
+[    2.110854] CR0: 80050033 CR2: 00040063 CR3: 02491000 CR4: 00000090
+[    2.111710] BUG: unable to handle page fault for address: 00030007
+[    2.111772] #PF: supervisor read access in kernel mode
+[    2.111815] #PF: error_code(0x0000) - not-present page
+[    2.111857] *pde = 00000000 
+[    2.111887] Oops: Oops: 0000 [#2]
+[    2.111987] CPU: 0 UID: 0 PID: 72 Comm: python3 Tainted: G      D             6.18.68-olpcmodern #1 NONE 
+[    2.112115] Tainted: [D]=DIE
+[    2.112143] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    2.112216] EIP: __fput+0x5f/0x2a0
+[    2.112251] Code: 00 0f 85 3c 01 00 00 89 f2 81 e2 00 00 00 06 81 fa 00 00 00 02 74 4e 8b 4d f0 8b 51 20 8b 4a 14 8b 89 ec 01 00 00 85 c9 74 3b <8b> 49 04 85 c9 74 34 8d 4b 24 89 4d e4 8b 0a 81 e1 00 f0 ff ff 66
+[    2.112390] EAX: 00000010 EBX: c1d62700 ECX: 00030003 EDX: c20520a8
+[    2.112458] ESI: 0c4a801d EDI: c24d0000 EBP: c24c1f5c ESP: c24c1f3c
+[    2.112510] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00010206
+[    2.112567] CR0: 80050033 CR2: 00030007 CR3: 01986000 CR4: 00000090
+[    2.112619] Call Trace:
+[    2.112645]  ____fput+0xb/0x10
+[    2.112677]  task_work_run+0x37/0x70
+[    2.112713]  do_exit+0x229/0x8a0
+[    2.112746]  ? __do_fast_syscall_32+0x50/0x1e0
+[    2.112788]  make_task_dead+0x78/0x80
+[    2.112823]  rewind_stack_and_make_dead+0x10/0x20
+[    2.112866] EIP: 0xb7e8b569
+[    2.112901] Code: Unable to access opcode bytes at 0xb7e8b53f.
+[    2.112951] EAX: ffffffda EBX: 00000003 ECX: 40086610 EDX: bfddf698
+[    2.113005] ESI: bfddf698 EDI: b7f3ef9c EBP: b7e5ad00 ESP: bfddf500
+[    2.113058] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 007b EFLAGS: 00000282
+[    2.113116] Modules linked in:
+[    2.113147] CR2: 0000000000030007
+[    2.113179] ---[ end trace 0000000000000000 ]---
+[    2.113219] EIP: ext4_bg_num_gdb+0x1e/0xb0
+[    2.113257] Code: 00 00 00 00 31 c0 e9 52 ff ff ff 90 55 89 e5 57 56 53 89 c3 51 89 d0 8b b3 d0 01 00 00 89 55 f0 31 d2 8b 7e 40 8b 4e 1c f7 f1 <f6> 47 60 10 74 54 8b b7 04 01 00 00 39 f0 72 32 0f af c1 85 d2 8d
+[    2.113401] EAX: 00000001 EBX: c1f76800 ECX: 00030003 EDX: 000295d7
+[    2.113452] ESI: c1e2e000 EDI: 00040003 EBP: c24c1dbc ESP: c24c1dac
+[    2.113504] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00010246
+[    2.113560] CR0: 80050033 CR2: 00030007 CR3: 01986000 CR4: 00000090
+[    2.113618] note: python3[72] exited with irqs disabled
+[    2.113672] Fixing recursive fault but reboot is needed!
+[    2.560230] clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+[    2.560825] clocksource:                       'pit' wd_nsec: 511969674 wd_now: ead7c380 wd_last: eace7147 mask: ffffffff
+[    2.560944] clocksource:                       'tsc' cs_nsec: 513426875 cs_now: 1d9e02042 cs_last: 17e3d5a34 mask: ffffffffffffffff
+[    2.561071] clocksource:                       Clocksource 'tsc' skewed 1457201 ns (1 ms) over watchdog 'pit' interval of 511969674 ns (511 ms)
+[    2.561185] clocksource:                       'tsc' is current clocksource.
+[    2.561421] tsc: Marking TSC unstable due to clocksource watchdog
+[    2.561961] TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+[    2.562277] sched_clock: Marking unstable (2555299067, 6624181)<-(2565282907, -3355766)
+[    2.563547] clocksource: Not enough CPUs to check clocksource 'tsc'.
+[    3.071140] BUG: unable to handle page fault for address: 00030007
+[    3.071524] #PF: supervisor write access in kernel mode
+[    3.071646] #PF: error_code(0x0002) - not-present page
+[    3.071757] *pde = 00000000 
+[    3.071835] Oops: Oops: 0002 [#3]
+[    3.071886] CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Tainted: G      D             6.18.68-olpcmodern #1 NONE 
+[    3.071977] Tainted: [D]=DIE
+[    3.072003] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    3.072081] EIP: __run_timers+0x130/0x170
+[    3.072144] Code: 16 fe ff ff 8d 5c bd cc eb 0b e8 9b fd ff ff c7 06 00 00 00 00 8b 03 85 c0 74 37 8b 03 89 06 8b 48 04 8b 10 85 d2 89 11 74 03 <89> 4a 04 8b 50 0c c7 40 04 00 00 00 00 c7 00 22 01 00 00 85 d2 74
+[    3.072292] EAX: c1e29ef4 EBX: c1c17f7c ECX: c1c17f7c EDX: 00030003
+[    3.072344] ESI: c18e0380 EDI: 00000001 EBP: c1c17fac ESP: c1c17f64
+[    3.072397] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00210006
+[    3.072453] CR0: 80050033 CR2: 00030007 CR3: 01986000 CR4: 00000090
+[    3.072507] Call Trace:
+[    3.072622]  <SOFTIRQ>
+[    3.072654]  run_timer_softirq+0x49/0x80
+[    3.072697]  handle_softirqs+0x94/0x170
+[    3.072735]  ? __sched_text_end+0xa/0xa
+[    3.072772]  __do_softirq+0xa/0xc
+[    3.072804]  do_softirq_own_stack+0x20/0x30
+[    3.072863]  </SOFTIRQ>
+[    3.072890]  irq_exit_rcu+0x66/0xc0
+[    3.072925]  common_interrupt+0x2a/0x40
+[    3.072988]  asm_common_interrupt+0x101/0x110
+[    3.073057] EIP: default_idle+0x12/0x20
+[    3.073093] Code: cc cc cc cc cc cc cc cc a1 d8 28 9b c1 8b 15 dc 28 9b c1 c3 cc cc cc cc a1 40 d9 98 c1 85 c0 7e 07 0f 00 2d 64 45 68 c1 fb f4 <fa> c3 2e 8d b4 26 00 00 00 00 8d 74 26 00 55 89 e5 53 8b 1d 0c c0
+[    3.073235] EAX: 00000000 EBX: c185d4c0 ECX: 00000000 EDX: 00000002
+[    3.073286] ESI: 00000000 EDI: 0194b080 EBP: c1851f58 ESP: c1851f54
+[    3.073337] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00210246
+[    3.073424]  ? default_idle+0x12/0x20
+[    3.073459]  ? arch_cpu_idle+0x8/0x10
+[    3.073493]  default_idle_call+0x16/0x19
+[    3.073530]  do_idle+0x72/0xb0
+[    3.073561]  cpu_startup_entry+0x1d/0x20
+[    3.073597]  rest_init+0x79/0x80
+[    3.073629]  start_kernel+0x3f1/0x400
+[    3.073670]  i386_start_kernel+0x47/0x50
+[    3.073707]  startup_32_smp+0x151/0x160
+[    3.073754] Modules linked in:
+[    3.073789] CR2: 0000000000030007
+[    3.073824] ---[ end trace 0000000000000000 ]---
+[    3.073867] EIP: ext4_bg_num_gdb+0x1e/0xb0
+[    3.073907] Code: 00 00 00 00 31 c0 e9 52 ff ff ff 90 55 89 e5 57 56 53 89 c3 51 89 d0 8b b3 d0 01 00 00 89 55 f0 31 d2 8b 7e 40 8b 4e 1c f7 f1 <f6> 47 60 10 74 54 8b b7 04 01 00 00 39 f0 72 32 0f af c1 85 d2 8d
+[    3.074050] EAX: 00000001 EBX: c1f76800 ECX: 00030003 EDX: 000295d7
+[    3.074102] ESI: c1e2e000 EDI: 00040003 EBP: c24c1dbc ESP: c24c1dac
+[    3.074153] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00010246
+[    3.074209] CR0: 80050033 CR2: 00030007 CR3: 01986000 CR4: 00000090
+[    3.074332] Kernel panic - not syncing: Fatal exception in interrupt
+[    3.074567] Kernel Offset: disabled
+[    3.074671] ---[ end Kernel panic - not syncing: Fatal exception in interrupt ]---

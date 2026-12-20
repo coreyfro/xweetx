@@ -1,0 +1,37 @@
+[08:29:43] === scenario f (A-152 §2): oops-rate measurement -- ORIGINAL v6 retry path, 10 trials ===
+[08:29:43] === scenario f: kernel: /home/redacted/d62/kernels/var-73d61.xo1; script override: /home/redacted/d71-vm/S01growhome-v6 ===
+c2dbb7261866ec417d107cc0a3ce5eb407c1b90c08d4835d83df95349e2d56de  /home/redacted/d71-vm/S01growhome-v6
+[08:30:19] S01growhome installed into /home/redacted/d71-vm/card-f.img from /home/redacted/d71-vm/S01growhome-v6 (host-side override)
+[08:30:19] assembled /home/redacted/d71-vm/card-f.img (64G): 3 partitions, sig ok
+[08:30:20] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784220309311393.log)
+[08:30:23] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784223325376695.log)
+[08:30:27] f/1: OOPS | kernel banner not captured
+[08:30:27] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784227383233460.log)
+[08:30:30] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784230397956527.log)
+[08:30:34] f/2: OOPS | kernel banner not captured
+[08:30:34] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784234455708608.log)
+[08:30:37] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784237473087844.log)
+[08:30:41] f/3: OOPS | kernel banner not captured
+[08:30:41] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784241530355451.log)
+[08:30:44] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784244544847474.log)
+[08:30:48] f/4: OOPS | kernel banner not captured
+[08:30:48] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784248604029404.log)
+[08:30:51] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784251618980040.log)
+[08:30:55] f/5: OOPS | kernel banner not captured
+[08:30:55] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784255680508219.log)
+[08:30:58] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784258696465412.log)
+[08:31:02] f/6: OOPS | kernel banner not captured
+[08:31:02] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784262736150290.log)
+[08:31:05] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784265750321091.log)
+[08:31:09] f/7: OOPS | kernel banner not captured
+[08:31:09] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784269811175440.log)
+[08:31:12] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784272827346263.log)
+[08:31:16] f/8: OOPS | kernel banner not captured
+[08:31:16] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784276888243843.log)
+[08:31:19] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784279904234171.log)
+[08:31:23] f/9: OOPS | kernel banner not captured
+[08:31:23] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784283941641521.log)
+[08:31:26] QEMU started (disk=/home/redacted/d71-vm/card-f.img, port=2223, console=/home/redacted/d71-vm/console-1797784286958241443.log)
+[08:31:31] f/10: OOPS | kernel banner not captured
+[08:31:31] === scenario f done: oops=10 clean=0 inconclusive=0 of 10 trials (/home/redacted/d62/kernels/var-73d61.xo1) ===
+[08:31:31] artifacts in /home/redacted/d71-vm/artifacts/
