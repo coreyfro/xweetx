@@ -1,0 +1,87 @@
+=== SUITE 2026-12-20 06:33:45 START: a-grow-once --size 4 ===
+[06:33:45] === scenario a4g: ONE boot grows to the full card (4 GiB disk; A-150) ===
+c2dbb7261866ec417d107cc0a3ce5eb407c1b90c08d4835d83df95349e2d56de  /home/redacted/d71-vm/S01growhome-v6
+[06:33:53] S01growhome installed into /home/redacted/d71-vm/card-a4g.img from /home/redacted/d71-vm/S01growhome-v6 (host-side override)
+[06:33:53] assembled /home/redacted/d71-vm/card-a4g.img (4G): 3 partitions, sig ok
+[06:33:54] pubkey injected on p1 of /home/redacted/d71-vm/card-a4g.img (S49sshkeys installs it at boot)
+[06:33:54] QEMU started (disk=/home/redacted/d71-vm/card-a4g.img, port=2223, console=/home/redacted/d71-vm/console-1797777234228784225.log)
+[06:34:10] a4g boot1 grow time: online resize took 1 s
+[06:34:10] a4g boot1 ok: /home = 2318715 KiB
+tools/d71-vm-harness.sh: line 175: 880695 Killed                     qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot -kernel "$VAR618" -append "console=ttyS0,115200 root=PARTUUID=4f4c5043-02 rw rootwait loglevel=4" -drive "file=$1,format=raw,if=virtio" -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:22" -device virtio-net-pci,netdev=n0 -display none -serial "file:$CONSOLE" -monitor none -pidfile "$QEMU_PIDFILE" >> "$WORK/qemu-stderr.log" 2>&1
+[06:34:10] QEMU started (disk=/home/redacted/d71-vm/card-a4g.img, port=2223, console=/home/redacted/d71-vm/console-1797777250065106928.log)
+tools/d71-vm-harness.sh: line 282: 880815 Killed                     qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot -kernel "$VAR618" -append "console=ttyS0,115200 root=PARTUUID=4f4c5043-02 rw rootwait loglevel=4" -drive "file=$1,format=raw,if=virtio" -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:22" -device virtio-net-pci,netdev=n0 -display none -serial "file:$CONSOLE" -monitor none -pidfile "$QEMU_PIDFILE" >> "$WORK/qemu-stderr.log" 2>&1
+[06:34:25] === scenario a4g PASS (online resize took 1 s; /home = 2318715 KiB) ===
+[06:34:25] artifacts in /home/redacted/d71-vm/artifacts/
+=== SUITE 2026-12-20 06:34:25 rc=0 : a-grow-once --size 4 ===
+=== SUITE 2026-12-20 06:34:25 START: a-grow-once --size 64 ===
+[06:34:25] === scenario a64g: ONE boot grows to the full card (64 GiB disk; A-150) ===
+c2dbb7261866ec417d107cc0a3ce5eb407c1b90c08d4835d83df95349e2d56de  /home/redacted/d71-vm/S01growhome-v6
+[06:35:01] S01growhome installed into /home/redacted/d71-vm/card-a64g.img from /home/redacted/d71-vm/S01growhome-v6 (host-side override)
+[06:35:01] assembled /home/redacted/d71-vm/card-a64g.img (64G): 3 partitions, sig ok
+[06:35:01] pubkey injected on p1 of /home/redacted/d71-vm/card-a64g.img (S49sshkeys installs it at boot)
+[06:35:01] QEMU started (disk=/home/redacted/d71-vm/card-a64g.img, port=2223, console=/home/redacted/d71-vm/console-1797777301744261042.log)
+[06:35:17] a64g boot1 grow time: online resize took 4 s
+[06:35:17] a64g boot1 ok: /home = 61283477 KiB
+tools/d71-vm-harness.sh: line 175: 880988 Killed                     qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot -kernel "$VAR618" -append "console=ttyS0,115200 root=PARTUUID=4f4c5043-02 rw rootwait loglevel=4" -drive "file=$1,format=raw,if=virtio" -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:22" -device virtio-net-pci,netdev=n0 -display none -serial "file:$CONSOLE" -monitor none -pidfile "$QEMU_PIDFILE" >> "$WORK/qemu-stderr.log" 2>&1
+[06:35:17] QEMU started (disk=/home/redacted/d71-vm/card-a64g.img, port=2223, console=/home/redacted/d71-vm/console-1797777317579517576.log)
+tools/d71-vm-harness.sh: line 282: 881108 Killed                     qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot -kernel "$VAR618" -append "console=ttyS0,115200 root=PARTUUID=4f4c5043-02 rw rootwait loglevel=4" -drive "file=$1,format=raw,if=virtio" -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:22" -device virtio-net-pci,netdev=n0 -display none -serial "file:$CONSOLE" -monitor none -pidfile "$QEMU_PIDFILE" >> "$WORK/qemu-stderr.log" 2>&1
+[06:35:33] === scenario a64g PASS (online resize took 4 s; /home = 61283477 KiB) ===
+[06:35:33] artifacts in /home/redacted/d71-vm/artifacts/
+=== SUITE 2026-12-20 06:35:33 rc=0 : a-grow-once --size 64 ===
+=== SUITE 2026-12-20 06:35:33 START: b-powercut ===
+[06:35:33] === scenario b: hard power cut right after the table write (4 GiB disk) ===
+c2dbb7261866ec417d107cc0a3ce5eb407c1b90c08d4835d83df95349e2d56de  /home/redacted/d71-vm/S01growhome-v6
+[06:35:40] S01growhome installed into /home/redacted/d71-vm/card-b.img from /home/redacted/d71-vm/S01growhome-v6 (host-side override)
+[06:35:40] assembled /home/redacted/d71-vm/card-b.img (4G): 3 partitions, sig ok
+[06:35:40] pubkey injected on p1 of /home/redacted/d71-vm/card-b.img (S49sshkeys installs it at boot)
+[06:35:40] QEMU started (disk=/home/redacted/d71-vm/card-b.img, port=2223, console=/home/redacted/d71-vm/console-1797777340431689555.log)
+[06:35:44] b: power cut issued right after the table write (QEMU killed -9, no shutdown)
+tools/d71-vm-harness.sh: line 175: 881277 Killed                     qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot -kernel "$VAR618" -append "console=ttyS0,115200 root=PARTUUID=4f4c5043-02 rw rootwait loglevel=4" -drive "file=$1,format=raw,if=virtio" -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:22" -device virtio-net-pci,netdev=n0 -display none -serial "file:$CONSOLE" -monitor none -pidfile "$QEMU_PIDFILE" >> "$WORK/qemu-stderr.log" 2>&1
+[06:35:44] QEMU started (disk=/home/redacted/d71-vm/card-b.img, port=2223, console=/home/redacted/d71-vm/console-1797777344452713908.log)
+[06:36:00] b: NOTE - the grow finished before the cut landed (degenerate but safe: fs fills partition, left alone, no marker)
+tools/d71-vm-harness.sh: line 325: 881324 Killed                     qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot -kernel "$VAR618" -append "console=ttyS0,115200 root=PARTUUID=4f4c5043-02 rw rootwait loglevel=4" -drive "file=$1,format=raw,if=virtio" -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:22" -device virtio-net-pci,netdev=n0 -display none -serial "file:$CONSOLE" -monitor none -pidfile "$QEMU_PIDFILE" >> "$WORK/qemu-stderr.log" 2>&1
+[06:36:00] === scenario b PASS (/home = 2318715 KiB) ===
+[06:36:00] artifacts in /home/redacted/d71-vm/artifacts/
+=== SUITE 2026-12-20 06:36:00 rc=0 : b-powercut ===
+=== SUITE 2026-12-20 06:36:00 START: c-handgrown ===
+[06:36:00] === scenario c: hand-grown card is left alone (4 GiB disk) ===
+c2dbb7261866ec417d107cc0a3ce5eb407c1b90c08d4835d83df95349e2d56de  /home/redacted/d71-vm/S01growhome-v6
+[06:36:07] S01growhome installed into /home/redacted/d71-vm/card-c.img from /home/redacted/d71-vm/S01growhome-v6 (host-side override)
+[06:36:07] assembled /home/redacted/d71-vm/card-c.img (4G): 3 partitions, sig ok
+[06:36:15] pubkey injected on p1 of /home/redacted/d71-vm/card-c.img (S49sshkeys installs it at boot)
+[06:36:15] QEMU started (disk=/home/redacted/d71-vm/card-c.img, port=2223, console=/home/redacted/d71-vm/console-1797777375688027686.log)
+tools/d71-vm-harness.sh: line 361: 881485 Killed                     qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot -kernel "$VAR618" -append "console=ttyS0,115200 root=PARTUUID=4f4c5043-02 rw rootwait loglevel=4" -drive "file=$1,format=raw,if=virtio" -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:22" -device virtio-net-pci,netdev=n0 -display none -serial "file:$CONSOLE" -monitor none -pidfile "$QEMU_PIDFILE" >> "$WORK/qemu-stderr.log" 2>&1
+[06:36:31] === scenario c PASS (/home = 2318715 KiB, untouched by the script) ===
+[06:36:31] artifacts in /home/redacted/d71-vm/artifacts/
+=== SUITE 2026-12-20 06:36:31 rc=0 : c-handgrown ===
+=== SUITE 2026-12-20 06:36:31 START: d-smalltail ===
+[06:36:31] === scenario d: card with < 512 MiB tail is skipped (2300 MB total) ===
+c2dbb7261866ec417d107cc0a3ce5eb407c1b90c08d4835d83df95349e2d56de  /home/redacted/d71-vm/S01growhome-v6
+[06:36:36] S01growhome installed into /home/redacted/d71-vm/card-d.img from /home/redacted/d71-vm/S01growhome-v6 (host-side override)
+[06:36:36] pubkey injected on p1 of /home/redacted/d71-vm/card-d.img (S49sshkeys installs it at boot)
+[06:36:36] QEMU started (disk=/home/redacted/d71-vm/card-d.img, port=2223, console=/home/redacted/d71-vm/console-1797777396733778096.log)
+tools/d71-vm-harness.sh: line 387: 881592 Killed                     qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot -kernel "$VAR618" -append "console=ttyS0,115200 root=PARTUUID=4f4c5043-02 rw rootwait loglevel=4" -drive "file=$1,format=raw,if=virtio" -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:22" -device virtio-net-pci,netdev=n0 -display none -serial "file:$CONSOLE" -monitor none -pidfile "$QEMU_PIDFILE" >> "$WORK/qemu-stderr.log" 2>&1
+[06:36:52] === scenario d PASS (/dev/vda3               229.9M     82.0K    213.0M   0% /home) ===
+[06:36:52] artifacts in /home/redacted/d71-vm/artifacts/
+=== SUITE 2026-12-20 06:36:52 rc=0 : d-smalltail ===
+=== SUITE 2026-12-20 06:36:52 START: e-kill-resize ===
+[06:36:52] === scenario e: kill into the resize ioctl, 2000-entry journal seed (64 GiB; A-150/A-151) ===
+c2dbb7261866ec417d107cc0a3ce5eb407c1b90c08d4835d83df95349e2d56de  /home/redacted/d71-vm/S01growhome-v6
+[06:37:27] S01growhome installed into /home/redacted/d71-vm/card-e.img from /home/redacted/d71-vm/S01growhome-v6 (host-side override)
+[06:37:27] assembled /home/redacted/d71-vm/card-e.img (64G): 3 partitions, sig ok
+seeder generated: /home/redacted/d71-vm/d71-seed2000.py
+seed script: 81052 commands, 16001 staged files
+VERIFY: entry dirs found = 2000 (expect 2000)
+debugfs 1.47.4 (6-Mar-2025)
+/olpc/.sugar/default/datastore/00/3686c958-e756-57a6-b548-7033d9f762e0: File not found by ext2_lookup 
+
+metadata keys: ['activity', 'activity_id', 'icon-color', 'keep', 'mime_type', 'timestamp', 'title', 'title_set_by_user']
+title: zebraquixotic report 1750
+timestamp: 1790247688
+VERIFY: zebraquixotic titles = 200 (expect 20)
+D41 SEED DONE: 2000 entries, layout v6, no index (rebuild on first open)
+[06:37:30] pubkey injected on p1 of /home/redacted/d71-vm/card-e.img (S49sshkeys installs it at boot)
+[06:37:30] QEMU started (disk=/home/redacted/d71-vm/card-e.img, port=2223, console=/home/redacted/d71-vm/console-1797777450268228188.log)
+[06:37:45] FAIL: e: seed count wrong before the cut (2001/2000)
+=== SUITE 2026-12-20 06:37:45 rc=1 : e-kill-resize ===
+=== SUITE ALL DONE 2026-12-20 06:37:45 ===

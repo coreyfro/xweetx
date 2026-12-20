@@ -1,0 +1,23 @@
+[    0.204016] cs5535-clockevt: Could not allocate MFGPT timer
+S01growhome: phase 2: vda3 is 66970451968 bytes but the filesystem is only 18253612032 - growing (recovery; an earlier boot did not finish)
+S01growhome: growing /dev/vda3 online (recovery): filesystem to 65400832 blocks of 1024 bytes (/home stays mounted; EXT4_IOC_RESIZE_FS via python3)
+S01growhome: recovery complete: /home now fills 66970451968 bytes; online resize took 3 s; marker /home/.growhome-done written
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting udevd: OK
+Starting modules: [    5.806174] olpc_dcon: version magic '6.18.68-olpcmodern mod_unload GEODE ' should be '6.18.68-olpcmodern mod_unload 586MMX '
+[    5.806683] olpc_dcon: version magic '6.18.68-olpcmodern mod_unload GEODE ' should be '6.18.68-olpcmodern mod_unload 586MMX '
+modprobe: can't load module olpc_dcon (updates/olpc_dcon.ko): invalid module format
+OK
+Starting syslogd: FAIL
+Starting klogd: FAIL
+Starting system dbus-daemon: OK
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 1 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK

@@ -1,0 +1,23 @@
+[06:46:43] === scenario e: kill into the resize ioctl, 2000-entry journal seed (64 GiB; A-150/A-151) ===
+c2dbb7261866ec417d107cc0a3ce5eb407c1b90c08d4835d83df95349e2d56de  /home/redacted/d71-vm/S01growhome-v6
+[06:47:18] S01growhome installed into /home/redacted/d71-vm/card-e.img from /home/redacted/d71-vm/S01growhome-v6 (host-side override)
+[06:47:18] assembled /home/redacted/d71-vm/card-e.img (64G): 3 partitions, sig ok
+seeder generated: /home/redacted/d71-vm/d71-seed2000.py
+seed script: 81052 commands, 16001 staged files
+VERIFY: entry dirs found = 2000 (expect 2000)
+debugfs 1.47.4 (6-Mar-2025)
+/olpc/.sugar/default/datastore/00/3686c958-e756-57a6-b548-7033d9f762e0: File not found by ext2_lookup 
+
+metadata keys: ['activity', 'activity_id', 'icon-color', 'keep', 'mime_type', 'timestamp', 'title', 'title_set_by_user']
+title: zebraquixotic report 1750
+timestamp: 1790248279
+VERIFY: zebraquixotic titles = 200 (expect 200)
+D41 SEED DONE: 2000 entries, layout v6, no index (rebuild on first open)
+[06:47:21] pubkey injected on p1 of /home/redacted/d71-vm/card-e.img (S49sshkeys installs it at boot)
+[06:47:21] QEMU started (disk=/home/redacted/d71-vm/card-e.img, port=2223, console=/home/redacted/d71-vm/console-1797778041458882067.log)
+[06:47:37] e: boot 1 ok - grow suppressed by the pre-written marker, seed 2000/2000 visible in the guest
+tools/d71-vm-harness.sh: line 488: 882752 Killed                     qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot -kernel "$VAR618" -append "console=ttyS0,115200 root=PARTUUID=4f4c5043-02 rw rootwait loglevel=4" -drive "file=$1,format=raw,if=virtio" -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:22" -device virtio-net-pci,netdev=n0 -display none -serial "file:$CONSOLE" -monitor none -pidfile "$QEMU_PIDFILE" >> "$WORK/qemu-stderr.log" 2>&1
+[06:47:38] QEMU started (disk=/home/redacted/d71-vm/card-e.img, port=2223, console=/home/redacted/d71-vm/console-1797778058033827726.log)
+[06:47:41] e/run-1: power cut +1 s after the 'growing' line (wait_serial polls at 2 s, so the real offset is +1..+3 s)
+tools/d71-vm-harness.sh: line 175: 882807 Killed                     qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot -kernel "$VAR618" -append "console=ttyS0,115200 root=PARTUUID=4f4c5043-02 rw rootwait loglevel=4" -drive "file=$1,format=raw,if=virtio" -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$PORT-:22" -device virtio-net-pci,netdev=n0 -display none -serial "file:$CONSOLE" -monitor none -pidfile "$QEMU_PIDFILE" >> "$WORK/qemu-stderr.log" 2>&1
+[06:47:41] QEMU started (disk=/home/redacted/d71-vm/card-e.img, port=2223, console=/home/redacted/d71-vm/console-1797778061054300316.log)

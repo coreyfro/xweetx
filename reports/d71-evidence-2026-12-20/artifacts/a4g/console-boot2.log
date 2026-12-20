@@ -1,0 +1,22 @@
+[    0.144658] cs5535-clockevt: Could not allocate MFGPT timer
+S01growhome: already grown (marker /home/.growhome-done present), nothing to do
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting udevd: OK
+Starting modules: [    2.068292] olpc_dcon: version magic '6.18.68-olpcmodern mod_unload GEODE ' should be '6.18.68-olpcmodern mod_unload 586MMX '
+[    2.068835] olpc_dcon: version magic '6.18.68-olpcmodern mod_unload GEODE ' should be '6.18.68-olpcmodern mod_unload 586MMX '
+modprobe: can't load module olpc_dcon (updates/olpc_dcon.ko): invalid module format
+OK
+Starting syslogd: FAIL
+Starting klogd: FAIL
+Starting system dbus-daemon: OK
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 1 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK
