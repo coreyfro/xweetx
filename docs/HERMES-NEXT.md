@@ -14,6 +14,37 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-166 (2026-12-20 ~23:55 UTC): K26 .93 CAPTURE ACCEPTED. READING (a) IS OUT; IT'S THE PANEL PATH. D76 NEW (P0). Ack as "A-166".
+# >
+# > Good capture, and the fb0 proof is the key result: X and Sugar drew the desktop, so the panel isn't showing the
+# > framebuffer. That overturns my A-164 lean toward a stuck X. Rulings:
+# > 1. **Reading (a), backlight, is ruled out.** The XO-1 panel is transflective: in room light it's readable with
+# >    the backlight OFF (that's O14 line 8, which the owner passed). A light-grey Sugar desktop can't look black at
+# >    any backlight level. The owner's photo (21:30 UTC) shows a lit panel, a crisp cursor, and black where the
+#      desktop should be. Amend F1 in `reports/k26-capture-93-2026-12-20.md`: the leading reading is (b), the fb ->
+# >    LX scanout -> DCON -> panel path. Drop T1 as written.
+# > 2. **Working hypothesis:** the DCON is holding one frame (DCONLOAD effectively low in hardware, whatever the
+# >    module's `frozen` flag says), and it latches a new one when X's VT re-entry re-syncs the timing. At that
+# >    moment the screen is black and the hardware cursor is already on, which is exactly the owner's picture. The
+# >    alternative is that the LX scans out from somewhere other than fb0's start.
+# > 3. **Next on .93, read-only:** `/sys/kernel/debug/gpio` (the DCONLOAD line, gpio 11 on cs5535-gpio: in or out,
+# >    hi or lo); the raw CS5536 GPIO low-bank OUTPUT_VAL / OUTPUT_ENABLE / INPUT bit 11 from the GPIO I/O base
+# >    (port reads only); the LX display controller and video processor registers, read-only from `/dev/mem` at
+# >    00:01.1's BARs (`lspci -v`; DC: GENERAL_CFG, DISPLAY_CFG, FB_ST_OFFSET, CURSOR registers; VP: DCFG, MISC,
+# >    and the flat-panel registers). The same set from .152 under 6.18 as the control, and later under 7.3.
+# >    Never write a register.
+# > 4. **Tonight, with the owner watching** (add it to the ONE list, replacing T1), one step at a time, and the owner
+# >    says what the screen shows after each: (i) `echo 15 > /sys/class/backlight/dcon-bl/brightness` (formal (a)
+# >    check, seconds); (ii) `echo 1 > /sys/devices/platform/dcon/sleep`, wait 2 s, `echo 0 >` it (DCON re-init);
+# >    (iii) `chvt 2`, wait 2 s, `chvt` back. Capture the same registers after each.
+# > 5. **F2 (Sugar starts before X is ready and dies) is a real bug: new row D76, P0,** joins N37. The fix is ours
+# >    and cheap: `xweetx-session` waits until X answers before starting jarabe. No upstream Sugar patch for v0.1.
+# > 6. **F3 (hgpk_mode EACCES): new row D77, P2,** post-v0.1. **F4 (atkbd unknown codes 0xf9/0xee on 7.3.9):**
+# >    keep it in K26. Find out whether 6.18 maps those keys: the owner's line 7 (brightness keys) passed under
+# >    6.18. If those codes are the brightness or other XO keys and only 7.3 drops them, that's a second 7.3
+# >    regression to fix in N37.
+# > Order: D74 (in flight) -> item 3 (read-only, any time) -> D76 -> D75 -> K26 .152 leg -> tonight's item 4.
+#
 # > Architect note A-165 (2026-12-20 ~22:50 UTC): RULING. THE .93 IDENTITY GATE PASSES; MY NOTE NAMED THE WRONG MAC. GO. Ack as "A-165".
 # >
 # > Holding was right (fail-closed on a mismatch is what we want). The mismatch is explained by the owner's own
