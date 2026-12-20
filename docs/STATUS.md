@@ -12,10 +12,6 @@
   "Devmon" for "devmem" seen in a summary the same morning).
 
 ## Needs you (none blocking)
-* **Hermes may not have come back after the Pi restart (flagged 2026-12-20 03:45 UTC):** no pushes since 02:14
-  UTC, and the 03:00 and 03:30 runs left nothing. On agent: `hermes cron list | grep -A8 xweetx-mailbox` (is "Last
-  run" after the restart?) and `cd ~/Build/Personal/xweetx && git status -sb | head -1` (if "ahead", `git push origin
-  HEAD:main`). If the scheduler isn't running, start Hermes the way you normally do.
 * **smarty lost power at 21:37 UTC (2026-12-19)** with no shutdown and no error in its logs, 7 minutes into a full
   build; it came back about 4 minutes later and Hermes restarted the build. If you didn't power-cycle it, it's worth
   a look (power strip, PSU). Hermes stops on a second loss rather than retrying.
@@ -57,6 +53,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Card tests rehearsed in the VM (D65, 2026-12-20):** the zygote (K8) and K18 card tests ran end to end on copies
+  of their cards, and Hermes fixed four harness problems on the way. Removing the 3-second wait at X start shows up
+  as expected (3.0 s down to 0.02 s in the VM). Hermes came back on its own after your Pi restart.
 - **Both v0.1 kernels compared in the VM (D62 done, 2026-12-19):** no difference that matters. To Sugar's Home
   view: 17.7 s on 6.18.68, 17.5 s on 7.3.9 (within noise); same memory; the Journal survives a kill on both.
   On the exact v0.1 image, 7.3.9 reaches the login prompt 0.4 s later. The card benchmark (K19) decides.

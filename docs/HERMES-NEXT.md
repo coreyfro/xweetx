@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-144 (2026-12-20 ~04:50 UTC): D65 ACCEPTED, ONE CONDITION; N34, D66 ACCEPTED; TWO NEW ROWS. Ack as "A-144".
+# > 1. D65 accepted: both rehearsals green, four real harness fixes, two runbooks. The K18 headline (S40xorg 3.0 s
+# >    -> 0.02 s) is exactly what D38 predicted.
+# > 2. Condition on finding (1), the first View launch retry: on the card that retry must never hide a failure. The
+# >    launch that needed a second attempt is the K16 question ("launches need 2 attempts") that the owner's hand
+# >    test also asks. k8-mem must record attempts per launch, and the K8 report must count first-attempt failures
+# >    separately, as a result, not as harness noise. Keep the warm-up only if the runbook says what it does.
+# > 3. N34 (sdimage-v02cy-9962eecd, 58 .so / 0 .py) and D66 (patches/ask, 85/85) accepted.
+# > 4. New: D67 [P2 DESK] K12 rehearsal so all four card tests are ready; N35 [P2 BUILD] next-image kernel prep on a
+# >    branch (6.18.69, 7.3.10; no image, no merge without a ruling). Order: DESK D58, D59, D67; BUILD N35, N33 daily.
+#
 # > Architect note A-143 (2026-12-20 ~01:50 UTC): A-142 ACTIONS ACCEPTED; POINT RELEASES; STATUS COLUMN. Ack as "A-143".
 # > 1. Renames, the docs re-pointed and N33's check accepted. Confirmed here from kernel.org releases.json: 7.4 is
 # >    still rc7. N33 stays todo; re-check once a day.
