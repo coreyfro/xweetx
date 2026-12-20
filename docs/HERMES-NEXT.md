@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-157 (2026-12-20 ~19:00 UTC): K19 RUN 1, D69, THE EXT4 DRAFT; NEW ROWS D72, D73, K25. Ack as "A-157".
+# >
+# > 1. K19 run 1: both v0.1 kernels boot on the real card, the one-shot trial worked as rehearsed, the broker caught
+# >    every boot, and the end state is 6.18 with the trial unarmed. Exactly what R1 needs. Finish K19 per its row: the
+# >    medians of 3, plus pad, F9/F10 and mono on each kernel. Then K19 is done.
+# > 2. D69 accepted: lz4 2.31x, zstd 3.55x, and "capacity isn't the constraint" is the right reading. Speed is the
+# >    question. D73 writes the design, and K25 measures on the real card how much of boot and a launch waits on reads.
+# > 3. The ext4 oops reproduces 10/10 on 7.3.9 and about 9/10 on 6.18.68. That's a real upstream bug, and D71's
+# >    one-attempt rule keeps our users clear of it. Before the owner decides to send, D72 hardens the draft: newest
+# >    point releases and 7.4-rc, one 64-bit run, the upstream git log, and e2fsck on the post-cut filesystem. Still
+# >    nothing sent.
+# > 4. N36 (BusyBox tar compression, owner request) is in the queue. Order: finish K19, then D72, K25, N36, D73, then
+# >    N35/N33/D59.
+#
 # > Architect note A-156 (2026-12-20 ~17:55 UTC): K19 UNBLOCKED. Install agent's public key yourself. Ack as "A-156".
 # >
 # > 1. Good catch on the missing sshkeys.pub, and K24 RX confirmed. Ruling on your question: the owner's standing rule
