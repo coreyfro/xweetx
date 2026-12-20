@@ -402,6 +402,8 @@ subs = [
     ("mkdir('/home/olpc/.sugar')", "mkdir('/olpc/.sugar')"),
     ("DBFS = '/sbin/debugfs'", "DBFS = '/usr/sbin/debugfs'"),
     ("if zc != 20:", "if zc != N // 10:"),
+    # the message still says "expect 20" after the check above became N//10 -- fix the text too
+    ("titles = %d (expect 20)' % zc)", "titles = %d (expect %d)' % (zc, N // 10))"),
 ]
 for old, new in subs:
     assert old in s, "seeder transformation target missing: %r" % old
@@ -434,7 +436,8 @@ e_verify_boot() { # $1 = tag, $2 = expected completion phrase (recovery complete
 	[ -s "$art/marker-$tag.txt" ] || fail "e/$tag: completion marker missing"
 	guest_home_kb > "$art/home-kb-$tag.txt"
 	[ "$(cat "$art/home-kb-$tag.txt")" -ge 60000000 ] || fail "e/$tag: /home did not end up grown (home-kb=$(cat "$art/home-kb-$tag.txt"))"
-	guest "find /home/olpc/.sugar/default/datastore -mindepth 2 -maxdepth 2 -type d | wc -l" > "$art/seed-count-$tag.txt"
+	# 36-char (uuid) entry dirs only -- see the note in scenario_e (checksums/queue is not an entry)
+	guest "find /home/olpc/.sugar/default/datastore -mindepth 2 -maxdepth 2 -type d | awk -F/ 'length(\$NF) == 36' | wc -l" > "$art/seed-count-$tag.txt"
 	[ "$(cat "$art/seed-count-$tag.txt")" = "2000" ] || { cp -f "$CONSOLE" "$art/console-$tag.log"; fail "e/$tag: journal seed NOT intact ($(cat "$art/seed-count-$tag.txt")/2000 entry dirs)"; }
 	log "e/$tag: /home mounted cleanly, grow completed ($want), seed intact 2000/2000, /home = $(cat "$art/home-kb-$tag.txt") KiB"
 }
@@ -466,7 +469,11 @@ scenario_e() {
 	wait_ssh 420 || { cp -f "$CONSOLE" "$art/console-boot1-seed.log" 2>/dev/null; fail "e: boot 1 (seeded, marked) failed"; }
 	guest "cat /var/log/growhome.log 2>/dev/null" > "$art/growhome-boot1-seed.log"
 	grep -q "already grown (marker" "$art/growhome-boot1-seed.log" || { cp -f "$CONSOLE" "$art/console-boot1-seed.log"; fail "e: boot 1 did not take the marker no-op path (the grow would race the seed check)"; }
-	SC=$(guest "find /home/olpc/.sugar/default/datastore -mindepth 2 -maxdepth 2 -type d | wc -l")
+	# count ONLY 36-char (uuid) entry dirs -- the seed also creates
+	# datastore/checksums/queue, which a bare -mindepth 2 -maxdepth 2 count
+	# picks up as a phantom 2001st "entry" (run 6 proved it); the seeder's
+	# own verify uses the same 36-char semantics.
+	SC=$(guest "find /home/olpc/.sugar/default/datastore -mindepth 2 -maxdepth 2 -type d | awk -F/ 'length(\$NF) == 36' | wc -l")
 	[ "$SC" = "2000" ] || fail "e: seed count wrong before the cut ($SC/2000)"
 	log "e: boot 1 ok - grow suppressed by the pre-written marker, seed 2000/2000 visible in the guest"
 	kill_vm_quiet
