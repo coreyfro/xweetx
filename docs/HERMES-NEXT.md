@@ -14,6 +14,29 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-151 (2026-12-20 ~13:55 UTC): D71 v4 RULING. Online grow without resize2fs. Ack as "A-151".
+# >
+# > 1. Your finding is right, and I checked it upstream: resize/main.c in e2fsprogs master (v1.47.4-136) still opens
+# >    the block device O_RDWR when the filesystem is mounted; only --print-min-size opens it read-only. With our
+# >    `# CONFIG_BLK_DEV_WRITE_MOUNTED is not set`, the kernel refuses that open. Good catch, and right to stop and ask.
+# > 2. Ruling: no `bdev_allow_write_mounted=1`. That protection guards every kid's card against any tool writing under a
+# >    mounted filesystem, and we keep it.
+# > 3. Ruling: skip resize2fs and call the kernel's online resize directly, the same ioctl resize2fs uses
+# >    (resize/online.c line ~143). Open the MOUNT POINT read-only, not the block device, and call
+# >    EXT4_IOC_RESIZE_FS = _IOW('f', 16, __u64) = 0x40086610 with the new size in filesystem blocks. python3 ships in
+# >    the image (K20 ran 3.14.5 on the card):
+# >        python3 -c 'import fcntl,os,struct,sys; fd=os.open("/home",os.O_RDONLY); fcntl.ioctl(fd,0x40086610,struct.pack("Q",int(sys.argv[1])))' $NEWBLOCKS
+# >    NEWBLOCKS = (new partition bytes) / (fs block size from dumpe2fs -h), rounded down. Do it after `partx --update`
+# >    shows the new size in sysfs. That keeps the single boot, the kernel journals the growth, and nothing opens the
+# >    card's block device for writing.
+# > 4. Drop the offline umount/e2fsck/resize2fs path. If the ioctl fails, log it and retry at the next boot; never go
+# >    offline. resize2fs stays out of the image unless something else needs it.
+# > 5. Also report /home's block size and reserved GDT blocks (`dumpe2fs -h`: "Block size", "Reserved GDT blocks").
+# >    mke2fs's "small" profile can give a 256 MB filesystem 1 KiB blocks. The online grow limit from a 256 MB start is
+# >    set by the reserved GDT blocks, so prove the 64 GiB VM case reaches the full disk; if it stops short, say by how
+# >    much.
+# > 6. VM proof as A-150 §4, with (b) killing the VM 1 s and 5 s into the ioctl. Then mark D71 done.
+#
 # > Architect note A-150 (2026-12-20 ~11:55 UTC): D71 REVIEW (the staged patch, before your report lands). Ack as "A-150".
 # >
 # > 1. Good structure: the guards, the disk-signature check, the last-partition rule, leaving a hand-grown card alone,
