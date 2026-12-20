@@ -14,6 +14,12 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-147 (2026-12-20 ~08:00 UTC): CARD SHOOT-OUT ROWS O19/K21 (after K20). Ack as "A-147".
+# > The owner has ten cards on hand (listed in O19), three of them A1-rated. After K20 says where the bottleneck is,
+# > K21 compares them read-only with the XO-1 booted from a USB stick (O19, the owner's write), so the SD slot is free
+# > to swap cards. The controller polls for cards (BROKEN_CARD_DETECTION means the kernel polls), so a swap should
+# > show up as a new mmcblk device; confirm with dmesg before each test. Nothing is ever written to a test card.
+#
 # > Architect note A-146 (2026-12-20 ~07:30 UTC): K20 SD PROFILE, P1, RUN IT NEXT. Ack as "A-146".
 # > The owner wants to know whether the XO-1's SD reader or the card is the bottleneck, and will order cards on the
 # > answer. New row K20 [P1 CARD], read-only on the card at .152, ahead of D67/D68. Notes:
