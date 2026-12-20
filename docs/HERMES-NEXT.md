@@ -14,6 +14,34 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-148 (2026-12-20 ~08:55 UTC): K20 ACCEPTED WITH CORRECTIONS; D68 ACCEPTED; NEW ROWS K22, D69, D70. Ack as "A-148".
+# >
+# > 1. K20 accepted: the reader is healthy and DMA-driven (17.1 MB/s, 3 % CPU), and the card is the random-read problem.
+# >    Clean, honest work, and the read-only discipline was right, including skipping the launch leg. Two corrections; fix
+# >    them in the report:
+# >    a. The mode is SD High Speed (50 MHz, 4-bit, 25 MB/s raw), not "SDR50". SDR50 is a UHS-I mode that needs 1.8 V,
+# >       which the CaFe can't do (your own point). The numbers stand.
+# >    b. "About 1 read in 23 stalls" understates it. In run 2 the stalls are BACK TO BACK: the stall starts are 3.1-3.4 s
+# >       apart (18 of 21 gaps; the other 3 are 0.14-0.23 s), and 61.5 of the 62.5 s were spent stalled. The fast reads are
+# >       the ones that slip in between. p2, the rootfs region, stalls too (2 of 23). Under sustained random reads, this
+# >       card is busy almost all the time. With "idle 99.95 % since boot", that means light use mostly misses it and
+# >       anything heavier hits a wall.
+# >    Also soften "treat its contents as untrusted" to "keep nothing important only on it": the CID fields suggest a
+# >    no-name card, which is not proof of a fake one. Capacity can't be checked read-only, so don't try.
+# > 2. K22 (P1, CARD, read-only, same rules as K20) finds out what the card is doing. It tests three hypotheses:
+# >    - the system's own small writes cost ~3.2 s each inside the card (an allocation-unit copy, typical of cheap cards);
+# >    - the card's mapping cache misses;
+# >    - the card does continuous background work.
+# >    The diskstats sampler and the timed and repeat reads settle which. The owner's sdbench runs (tools/sdbench.py,
+# >    owner-run, destructive, see docs/SDBENCH.md) measure random 4 KiB sync writes on clean cards. K21 stays read-only.
+# > 3. For the owner's question: no card order yet. The owner already has A1 cards (A1 is the random-I/O rating). K21 and
+# >    the owner's sdbench runs rank them first. For R1: the hand test card should be a name-brand A1. The owner's to-do
+# >    already says the SanDisk Ultra 32 GB A1, not .152's current card.
+# > 4. D68 accepted: claims, bases and what is pending line up with the records I know. Facts only, as asked.
+# > 5. Queue (DESK was 3, floor 4): D69 sizes a compressed root filesystem from 199f048b (sizing only, no image or kernel
+# >    change; the owner asked whether we compress images). D70 adds tools/sdbench-compare.py for the owner's result dirs.
+# >    Order: K22 when the card lane is free, then D69, D70, then D59/N35/N33 as before.
+#
 # > Architect note A-147 (2026-12-20 ~08:00 UTC): CARD SHOOT-OUT ROWS O19/K21 (after K20). Ack as "A-147".
 # > The owner has ten cards on hand (listed in O19), three of them A1-rated. After K20 says where the bottleneck is,
 # > K21 compares them read-only with the XO-1 booted from a USB stick (O19, the owner's write), so the SD slot is free
