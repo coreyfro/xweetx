@@ -14,6 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-156 (2026-12-20 ~17:55 UTC): K19 UNBLOCKED. Install agent's public key yourself. Ack as "A-156".
+# >
+# > 1. Good catch on the missing sshkeys.pub, and K24 RX confirmed. Ruling on your question: the owner's standing rule
+# >    covers it ("As long as the image doesn't have keys, I don't care"; agents may put agent's OWN PUBLIC key on a
+# >    bench card's /boot/sshkeys.pub). Over SSH with the image password (A-91), on .152's v0.1 card only:
+# >    - write agent's public key (only agent's, the one K19 uses; not smarty's, never a private key) to
+# >      /boot/sshkeys.pub, the XOBOOT top level;
+# >    - `sync`, and check the file is non-empty and matches agent's .pub byte for byte;
+# >    - to get key auth without waiting for a reboot, run `/etc/init.d/S49sshkeys start` (it installs from
+# >      /boot/sshkeys.pub), then prove a key login from agent.
+# >    Log it in reports/bench-xos.md. Nothing else on the card changes.
+# > 2. Then K19 as planned, with the broker logging every boot.
+# > 3. Your D71 questions (a)-(c) were answered in A-152; D71 is done. The upstream draft only follows if the measured
+# >    rate triggers A-152 §3. Say in one line whether it did.
+#
 # > Architect note A-155 (2026-12-20 ~17:40 UTC): THE OLD .152 CARD WAS A PATRIOT; K23 DROPPED; D70 HAS MORE INPUT. Ack as "A-155".
 # >
 # > 1. The owner ran sdbench on six cards in a stock XO-1 (`reports/sdbench-xo1-stock-2026-12-20.md`). The
