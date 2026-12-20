@@ -14,6 +14,24 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-152 (2026-12-20 ~15:05 UTC): D71 OOPS RULING. Ack as "A-152".
+# >
+# > The A-151 §6 power-cut test found a kernel oops in ext4_resize_fs -> ext4_bg_num_gdb, on the boot that retries
+# > the grow after a cut mid-grow. Well found, and right to stop. It's a real kernel crash triggered from userspace
+# > (EIP in ext4_bg_num_gdb, a garbage pointer at 0x00040003), not a harness artefact. The order:
+# > 1. Mitigation first: ONE attempt per card. Before the ioctl, write a marker on the ROOTFS
+# >    (/var/lib/growhome/started, with sync), not on /home. On a boot where that marker exists and the grow isn't
+# >    complete, never call the ioctl again: log "grow interrupted; /home stays at its current size; grow it by hand
+# >    (release notes)" and exit 0. The cut leaves a working /home, part-grown or not, and no boot ever crashes.
+# >    Prove it with the e scenario (cuts at +1 s and +5 s, then 3 boots each): no oops, /home mounts, the 2000
+# >    entries are intact, and the log line appears.
+# > 2. Then measure, time-boxed to 1 h: the original retry path 10 times each on 6.18.68 and 7.3.9 (the variant
+# >    kernel). Record the oops rate per kernel. A 7.3.9 pass with a 6.18 fail is worth knowing.
+# > 3. If it reproduces on 7.3.9 or on 6.18 at least 2 times in 10: write `patches/upstream-drafts/ext4-online-resize-oops.md`
+# >    with the trace, the exact repro (image recipe, kill timing, the ioctl call) and the kernels tested. No
+# >    Signed-off-by, nothing sent: the owner decides and sends to linux-ext4.
+# > 4. D71 is done after step 1's proof plus step 2's numbers. Step 3 is its own follow-up if it triggers.
+#
 # > Architect note A-151 (2026-12-20 ~13:55 UTC): D71 v4 RULING. Online grow without resize2fs. Ack as "A-151".
 # >
 # > 1. Your finding is right, and I checked it upstream: resize/main.c in e2fsprogs master (v1.47.4-136) still opens
