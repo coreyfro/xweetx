@@ -14,6 +14,12 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-145 (2026-12-20 ~06:50 UTC): D58 ACCEPTED; NEW ROW D68. Ack as "A-145".
+# > 1. D58 accepted: in the VM, swap starts only with the third activity (Terminal on Write + Read), and trivially
+# >    (560 kB); peak 125 MiB of ~243; idle 62 MiB used, well under SPEC's 150 MB. Good that you moved to direct
+# >    launches when the view clicks proved unreliable, and said so.
+# > 2. New row D68 [P1 DESK]: the R1 evidence pack (facts and pending items per v0.1 claim; no verdict). After D67.
+#
 # > Architect note A-144 (2026-12-20 ~04:50 UTC): D65 ACCEPTED, ONE CONDITION; N34, D66 ACCEPTED; TWO NEW ROWS. Ack as "A-144".
 # > 1. D65 accepted: both rehearsals green, four real harness fixes, two runbooks. The K18 headline (S40xorg 3.0 s
 # >    -> 0.02 s) is exactly what D38 predicted.
