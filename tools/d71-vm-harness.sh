@@ -144,8 +144,10 @@ install_script() { # $1 = disk: replace the rootfs copy of S01growhome with $SCR
 	debugfs -w -R "rm /etc/init.d/S01growhome" "$p2" >/dev/null 2>&1 || true
 	debugfs -w -R "write $SCRIPT_OVERRIDE /etc/init.d/S01growhome" "$p2" >/dev/null 2>&1 \
 		|| fail "script install into p2 failed"
-	debugfs -w -R "stat /etc/init.d/S01growhome" "$p2" 2>/dev/null | grep -q "S01growhome" \
-		|| fail "installed script not visible in p2"
+	local want got
+	want=$(sha256sum "$SCRIPT_OVERRIDE" | cut -d" " -f1)
+	got=$(debugfs -R "cat /etc/init.d/S01growhome" "$p2" 2>/dev/null | sha256sum | cut -d" " -f1)
+	[ "$got" = "$want" ] || fail "installed script not byte-identical in p2 (want $want, got $got)"
 	dd if="$p2" of="$disk" bs=512 seek=$P2_START conv=notrunc status=none \
 		|| fail "write p2 back failed"
 	rm -f "$p2"
@@ -443,7 +445,8 @@ scenario_e() {
 	# must exist BEFORE the cut, and the cut must land DURING a grow)
 	echo "pre-seeded marker for D71 scenario e (removed before the kill runs)" > "$WORK/e-marker.txt"
 	debugfs -w -R "write $WORK/e-marker.txt /.growhome-done" "$p3e" >/dev/null 2>&1 || fail "e: marker write failed"
-	debugfs -w -R "stat /.growhome-done" "$p3e" 2>/dev/null | grep -q "growhome-done" || fail "e: marker not visible in p3"
+	[ "$(debugfs -R "cat /.growhome-done" "$p3e" 2>/dev/null | sha256sum | cut -d" " -f1)" = "$(sha256sum "$WORK/e-marker.txt" | cut -d" " -f1)" ] \
+		|| fail "e: marker not visible in p3"
 	p3_writeback "$p3e" "$disk"
 	inject_key "$disk"
 	table_of "$disk" > "$art/table-pre.txt"
@@ -464,7 +467,8 @@ scenario_e() {
 	unmark() {
 		p3_extract "$disk" "$p3e" || fail "e: unmark extract failed"
 		debugfs -w -R "rm /.growhome-done" "$p3e" >/dev/null 2>&1 || fail "e: marker removal failed"
-		debugfs -w -R "stat /.growhome-done" "$p3e" 2>/dev/null | grep -q "growhome-done" && fail "e: marker still present after rm"
+		[ "$(debugfs -R "cat /.growhome-done" "$p3e" 2>/dev/null | sha256sum | cut -d" " -f1)" != "$(sha256sum "$WORK/e-marker.txt" | cut -d" " -f1)" ] \
+			|| fail "e: marker still present after rm"
 		p3_writeback "$p3e" "$disk"
 	}
 	unmark
