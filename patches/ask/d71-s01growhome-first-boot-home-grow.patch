@@ -41,24 +41,16 @@ Proof (VM, never card): reports/d71-growhome-2026-12-20.md -- QEMU TCG boots of
 4 GiB and 64 GiB sparse test disks assembled from the D71 test build cover
 grow-once + survives-reboot, a hard power cut after phase 1 (completes at the
 next boot), and the hand-grown card left untouched.
-From 9e6ba6e3ea8cc3d239d9757b5ef625e732022213 Mon Sep 17 00:00:00 2001
+From a4adb6e6cc0b2ed9387158f78a5e562fc4461bcf Mon Sep 17 00:00:00 2001
 From: Corey McGuire <1592183+coreyfro@users.noreply.github.com>
-Date: Sun, 20 Dec 2026 02:58:23 -0800
+Date: Sun, 20 Dec 2026 03:00:03 -0800
 Subject: [PATCH] D71: S01growhome first-boot /home auto-grow for v0.2 +
- RESIZE2FS/UTIL_LINUX_BINARIES
+ resize2fs/sfdisk packages
 
-Two-phase grow (kernel 6.18 refuses BLKRRPART while any partition is open:
-genhd.c disk_scan_partitions -EBUSY on open_partitions, bdev.c blkdev_get_part
-counts the mounted rootfs): phase 1 writes the grown MBR entry with
-sfdisk --no-reread and verifies the readback; phase 2 (next boot) umounts
-/home, e2fsck -f -p, resize2fs offline, remounts, writes /home/.growhome-done.
-Guards: i586 only, /home from a real partition via sysfs, MBR 0x55AA + disk
-signature 0x4f4c5043, home = last partition, genimage 256 MiB fingerprint +
->= 512 MiB tail (phase 1), fs < partition (phase 2). Log: /var/log/growhome.log.
 ---
  .../rootfs-overlay/etc/init.d/S01growhome     | 274 ++++++++++++++++++
- configs/xo1_defconfig                         |   2 +
- 2 files changed, 276 insertions(+)
+ configs/xo1_defconfig                         |   5 +
+ 2 files changed, 279 insertions(+)
  create mode 100755 board/common/rootfs-overlay/etc/init.d/S01growhome
 
 diff --git a/board/common/rootfs-overlay/etc/init.d/S01growhome b/board/common/rootfs-overlay/etc/init.d/S01growhome
@@ -343,10 +335,10 @@ index 0000000..7f238f8
 +exit 0
 \ No newline at end of file
 diff --git a/configs/xo1_defconfig b/configs/xo1_defconfig
-index 236f598..99594ed 100644
+index 236f598..0a059f1 100644
 --- a/configs/xo1_defconfig
 +++ b/configs/xo1_defconfig
-@@ -55,6 +55,8 @@ BR2_LINUX_KERNEL_LZ4=y
+@@ -55,11 +55,16 @@ BR2_LINUX_KERNEL_LZ4=y
  
  # ---- base tools
  BR2_PACKAGE_E2FSPROGS=y
@@ -355,6 +347,14 @@ index 236f598..99594ed 100644
  BR2_PACKAGE_UTIL_LINUX=y
  BR2_PACKAGE_UTIL_LINUX_ZRAMCTL=y
  # fstab uses LABEL=; BusyBox mount here cannot resolve labels (found in QEMU test)
+ BR2_PACKAGE_UTIL_LINUX_LIBBLKID=y
+ BR2_PACKAGE_UTIL_LINUX_MOUNT=y
++# D71 (A-149): sfdisk for the S01growhome MBR edit; the only buildroot route
++# to sfdisk is the BINARIES set (--enable-all-programs minus per-program opts)
++BR2_PACKAGE_UTIL_LINUX_BINARIES=y
+ BR2_PACKAGE_HTOP=y
+ BR2_PACKAGE_DROPBEAR=y
+ # time: the XO-1's clock booted in 2013; chrony handles laptops that come and go from networks
 -- 
 2.47.3
 
