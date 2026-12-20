@@ -1,0 +1,139 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project <xweetx@local>
+Date: Sun, 20 Dec 2026 23:10:00 +0000
+Subject: [PATCH] Don't start a second instance while the first launch is
+ still registering
+
+Hand test O14 line 4 (2026-12-20): double-clicking a Journal entry for an
+activity that wasn't running started four or five TurtleArt instances on
+the XO-1 and froze it. Two gaps in the resume path let every activation
+spawn another instance while the first launch was still in flight:
+
+  * the shell registers an activity only once its launch has started
+    calling notify_launch, and get_activity_by_id() answers only after
+    that, so the still-starting guard from 0008 cannot see an
+    unregistered launch at all;
+  * an entry without an activity_id gets a fresh random activity_id at
+    every activation (create_activity_id()), so even AFTER the first
+    instance registers, no lookup can ever match it and every click
+    launches again.
+
+can_launch_activity_instance() does not help either: it counts only
+activities that already have a window.
+
+Remember every launch under a stable key (the Journal object_id, else the
+activity_id, else bundle+uri) from the spawn until the activity
+registers. Repeat activations in between are routed to the recorded
+launch: ignored while it has not registered (within a 120 s grace --
+registration legitimately takes seconds on the Geode), ignored while its
+window is still mapping, and answered by activating the mapped window
+once it exists (0008's semantics, extended to entries without an
+activity_id). A record that never registered within the grace is dropped
+so a silently dead launch stays retryable; a record whose activity was
+registered and is now gone (stopped or crashed) is dropped immediately so
+the next click launches fresh; a spawn exception clears the record at
+once. After the window maps, a later click resumes as before.
+
+Repro and proof: task D74 (VM harness tools/d74-vm-harness.sh).
+---
+ src/jarabe/journal/misc.py | 75 +++++++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 69 insertion(+), 6 deletion(-)
+
+--- a/src/jarabe/journal/misc.py
++++ b/src/jarabe/journal/misc.py
+@@ -206,6 +206,56 @@
+     return activities[0].get_bundle_id()
+ 
+ 
++# D74 (O14 line 4): a Journal entry activated while its activity is still
++# launching must not start a second instance. The shell registers an
++# activity only once its launch has started calling notify_launch, and
++# get_activity_by_id() answers only after that, so the still-starting guard
++# cannot see an unregistered launch; and an entry without an activity_id
++# gets a fresh random one at every activation, so no lookup can ever match
++# an in-flight launch at all. Remember every launch under a stable key
++# until the activity registers (or plainly fails), and route repeat
++# activations to the recorded one.
++_pending_launches = {}
++_PENDING_GRACE_S = 120.0
++
++
++def _pending_key(bundle_id, activity_id, object_id, uri):
++    if object_id:
++        return ('object', object_id)
++    if activity_id:
++        return ('activity', activity_id)
++    return ('bundle', bundle_id, uri or '')
++
++
++def _resolve_pending(key, pending):
++    """Route a repeat activation of a remembered launch. True when handled."""
++    shell_model = shell.get_model()
++    activity = shell_model.get_activity_by_id(pending['activity_id'])
++    if activity is None:
++        if not pending.get('registered'):
++            if time.monotonic() - pending['started'] < _PENDING_GRACE_S:
++                logging.debug('launch of %s has not registered yet; '
++                              'ignoring repeat activation', key)
++                return True
++            # Never registered within the grace: the launch died silently.
++            # Forget it so the next activation can try again.
++            del _pending_launches[key]
++            return False
++        # Was registered, and is gone now (stopped or crashed): the user
++        # wants a fresh launch, not a wait.
++        del _pending_launches[key]
++        return False
++    pending['registered'] = True
++    window = activity.get_window()
++    if window is None:
++        logging.debug('activity %s is still starting',
++                      pending['activity_id'])
++        return True
++    logging.debug('re-launch %r', window)
++    window.activate(Gtk.get_current_event_time())
++    return True
++
++
+ def resume(metadata, bundle_id=None, alert_window=None,
+            force_bundle_downgrade=False):
+ 
+@@ -262,6 +312,11 @@
+            invited=False, alert_window=None):
+ 
+     bundle_id = bundle.get_bundle_id()
++
++    key = _pending_key(bundle_id, activity_id, object_id, uri)
++    pending = _pending_launches.get(key)
++    if pending is not None and _resolve_pending(key, pending):
++        return
+ 
+     if activity_id is None or not activity_id:
+         activity_id = activityfactory.create_activity_id()
+@@ -315,12 +370,20 @@
+     if color is None:
+         color = profile.get_color()
+ 
+-    launcher.add_launcher(activity_id, bundle.get_icon(), color)
+-    activity_handle = ActivityHandle(activity_id=activity_id,
+-                                     object_id=object_id,
+-                                     uri=uri,
+-                                     invited=invited)
+-    activityfactory.create(bundle, activity_handle)
++    try:
++        launcher.add_launcher(activity_id, bundle.get_icon(), color)
++        activity_handle = ActivityHandle(activity_id=activity_id,
++                                         object_id=object_id,
++                                         uri=uri,
++                                         invited=invited)
++        activityfactory.create(bundle, activity_handle)
++    except Exception:
++        _pending_launches.pop(key, None)
++        raise
++    # Remember the launch until the activity registers or plainly fails, so
++    # a repeat activation in between cannot start a second instance (D74).
++    _pending_launches[key] = {'activity_id': activity_id,
++                              'started': time.monotonic()}
+ 
+ 
+ def _downgrade_option_alert(bundle, metadata):

@@ -1,0 +1,10 @@
+# TEST ONLY: QEMU Bochs-VBE VGA support so the image's Xorg (modesetting /
+# fbdev) has a screen under QEMU (-M pc default VGA, PCI 1234:1111). Applied
+# on top of board/xo1/linux-6.18.config + qemu-test.fragment by
+# tools/d74-vm-kernel.sh. Never used for the real XO-1 kernel (the card's
+# GEODE LFB path is untouched). Without this the variant kernel has no DRM
+# driver, /dev/fb0 never appears, and Xorg dies with "no screens found"
+# (observed 2026-12-20, D74 VM bring-up).
+CONFIG_DRM=y
+CONFIG_DRM_KMS_HELPER=y
+CONFIG_DRM_BOCHS=y
