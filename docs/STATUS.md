@@ -19,9 +19,10 @@
   (1) Write `sdimage-v02chat-199f048b` (v0.1) into the .152 XO-1 with agent's key in `sshkeys.pub`. The kernel
   benchmark (K19) starts as soon as it's in; its dry run passed in the VM.
   (2) Optional, more XO-1s, each with agent's key: the zygote card (O17, K8) and the K18 test card (O18, K18) are
-  built and checked. Hermes is renaming their folders to `sdimage-v02zy-df34c341` and `sdimage-k18-ed871354`
-  (named by image checksum, like the v0.1 card); write from those. The compiled-Sugar card (O7, K12) is being
-  rebuilt on today's code; skip `fd404f6c`.
+  built and checked. Hermes renamed their folders to `sdimage-v02zy-df34c341` and `sdimage-k18-ed871354`
+  (named by image checksum, like the v0.1 card); write from those. The compiled-Sugar card (O7, K12) is
+  rebuilt on today's code: write it from smarty `output/sdimage-v02cy-9962eecd/beetx-v02cy-xo1.img`
+  (N34's respin); skip `fd404f6c` and `92d4c290` — superseded; Hermes keeps them until K12 is done.
   (3) On agent: `grep -n -i -E "redact|mask|secret|sanitiz" ~/.hermes/config.yaml` and paste the output: Hermes's
   secret masking is rewriting ordinary `name=value` text in its commands.
   (4) The hand test, any time.

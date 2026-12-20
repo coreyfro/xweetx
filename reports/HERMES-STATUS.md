@@ -2,6 +2,15 @@
 
 ## Resume here
 
+**UPDATE — 2026-12-19 ~18:20 PST (cron-1801): N34 DONE — build exit 0 02:00:51Z (~43 min, smarty never lost power); all probes green; image preserved `sdimage-v02cy-9962eecd` + SHA256SUMS re-verified; O7 re-pointed.**
+|||||- **Pull/doc check:** already up to date; HERMES-NEXT/START unchanged since A-143 (`caf9499`, acked cron-1731) — nothing new to ack. Mailbox quiet (`check-mailbox.sh 44` rc=1); ~/.hermes-live stale → sole worker; card untouched.
+|||||- **N34 done (evidence in the TASKS row):** exit 0 2026-12-20T02:00:51Z; PRE-BUILD ENV line confirms FRESH [1], DEDICATED [1]; in-log probes green (check-elf 626 ELF/0 SSE, import, cythonized-extension 58 modules, chat-stack gabble-0, ssl OpenSSL 3.6.2, kernel-config ok on 6.18.68 per A-143's ruling, check-no-keys ALL PASS).
+|||||- **Cythonize proof:** summary 58 ok / 0 fail; target tree sugar3 .so 58 / .py 0 / .pyc 82 (N18 twin-drop applied; webactivity.pyc kept by design). Scope note (FYI, rule 12): the flavour's CYTHON option covers the 58 sugar3 leaf modules (build.sh header); jarabe ships pure .pyc per A-94's cap — D19's jarabe census was feasibility, not adopted; flagged in the row in case it meant otherwise.
+|||||- **olpc.fth (N26 postcheck):** BYTE-IDENTICAL to 199f048b's assembled file (cmp); the single hgpk_mode mention is the O15/A-103 comment, no cmdline carries it.
+|||||- **Preserved (A-142 naming):** smarty `output/sdimage-v02cy-9962eecd/beetx-v02cy-xo1.img`, sha256 `9962eecd9fa492a4c319e9b93eecd4acd707019dc88015feb549d86aa51c43f0`, 2,017,460,224 B; `mv` only (no copy/delete), `sha256sum -c` OK after the rename. Build tree = mirror HEAD `b5be8417` (launcher guard); log `~/Build/Apps/build-logs/n34-v02cy-respin-20261220T011801Z.log`.
+|||||- **Board:** N34 → done; O7 re-pointed at `9962eecd` (92d4c290/fd404f6c stay preserved until K12); docs/STATUS.md owner line updated; `next-task.py --check` run before the TASKS commit (A-143 §3).
+|||||- **Next run:** smarty IDLE (no tmux server, no VMs, build done) → the DESK contamination gate is lifted: D65 (K8/K18 card-harness VM rehearsals) is next per next-task.py's DO NEXT; N33 re-check due tomorrow (7.4 was rc7 as of today 17:05 PST). Card lane unchanged (O16/O17/O18/O7 owner-gated).
+
 **UPDATE — 2026-12-19 ~18:05 PST (cron-1731, second half): A-143 ACKED (`caf9499`, arrived mid-run); D66 Status cell fixed per §3; `next-task.py --check` green ("144 tasks, table OK").**
 |||||- **A-143 item 1 acked:** A-142 actions accepted; 7.4 still rc7 (architect confirmed from releases.json ~01:50Z — matches my 17:05 PST check); N33 stays todo, re-check once a day (next: tomorrow, per its own rule).
 |||||- **A-143 item 2 acked (point releases):** v0.1 candidate 199f048b FROZEN for O16/O14/K19 — no respin for point releases; the SPEC 6 "newest point release" bump applies at each new image build (pin first: 6.18 in mkdefconfig.sh, the 7.x tag in build-alt-kernel.sh); R1 lists the point releases v0.1 is behind (6.18.69 / 7.3.10) as a known issue. **N34: let it finish on .68, no relaunch** — the build is running and untouched; the build AFTER N34 bumps.
