@@ -22,7 +22,8 @@
   built and checked. Hermes renamed their folders to `sdimage-v02zy-df34c341` and `sdimage-k18-ed871354`
   (named by image checksum, like the v0.1 card); write from those. The compiled-Sugar card (O7, K12) is
   rebuilt on today's code: write it from smarty `output/sdimage-v02cy-9962eecd/beetx-v02cy-xo1.img`
-  (N34's respin); skip `fd404f6c` and `92d4c290` — superseded; Hermes keeps them until K12 is done.
+  (N34's respin); skip `fd404f6c` — superseded (kept until K12 as the pre-N18 baseline). The intermediate
+  `92d4c290` is gone (owner's N27 cleanup, 2026-12-19); the respin supersedes it — same recipe, newer tree.
   (3) On agent: `grep -n -i -E "redact|mask|secret|sanitiz" ~/.hermes/config.yaml` and paste the output: Hermes's
   secret masking is rewriting ordinary `name=value` text in its commands.
   (4) The hand test, any time.
