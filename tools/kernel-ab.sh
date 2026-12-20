@@ -17,6 +17,11 @@
 # the next boot is the active kernel (A-141, 2026-12-19). Nothing else is touched.
 # Writes reports/kernel-ab-BOARD-<UTC>.md and the raw key=value files in reports/kernel-ab-raw/.
 # Needs: root SSH by key (\sshkeys.pub, rule 9); `reboot` working on the board (XO-1: yes).
+# SSH_PORT (optional): non-default SSH port — used by the D64 VM rehearsal, where QEMU hostfs
+# forwards to a high port; unset = port 22, byte-identical behaviour for card runs.
+# reboot_now syncs before rebooting: on a card that just flushes the journal early; under the
+# D64 QEMU harness (-no-reboot exits when the guest reboots) it is what makes the guest's last
+# writes — the armed one-shot flag included — reach the disk the harness then reads.
 set -u
 HOST=${1:?usage: kernel-ab.sh XO_ADDRESS xo1|xo4 TAG [TAG...]}
 BOARD=${2:?board}; shift 2
@@ -25,11 +30,12 @@ case $BOARD in xo1) ARCH=i586 ;; xo4) ARCH=armv7l ;; *) echo "board: xo1 or xo4"
 BOOT_WAIT=${BOOT_WAIT:-300}       # a good kernel answers SSH within this
 RETURN_WAIT=${RETURN_WAIT:-1200}  # a failed trial is back on the active kernel within this (guard 900 s + boot)
 SETTLE=${SETTLE:-30}; POLL=${POLL:-10}
+SSH_PORT=${SSH_PORT:-}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 STAMP=$(date -u +%Y%m%dT%H%MZ)
 RAW=$EXT/reports/kernel-ab-raw/$BOARD-$STAMP; mkdir -p "$RAW"
 REPORT=$EXT/reports/kernel-ab-$BOARD-$STAMP.md
-SSHO="-o BatchMode=yes -o ConnectTimeout=8 -o ServerAliveInterval=5 -o ServerAliveCountMax=2"
+SSHO="-o BatchMode=yes -o ConnectTimeout=8 -o ServerAliveInterval=5 -o ServerAliveCountMax=2${SSH_PORT:+ -p $SSH_PORT}"
 idcheck='m=$(uname -m); case $m in i?86) m=i586;; esac; [ "$m" = '"$ARCH"' ] || { echo "WRONG MACHINE: $m" >&2; exit 3; }'
 xo() { ssh $SSHO "root@$HOST" "$idcheck; $*"; }
 log() { echo "$(date -u +%H:%M:%S) $*"; }
@@ -44,7 +50,7 @@ wait_up() {   # wait_up SECONDS -> 0 when SSH answers as the right machine
   done
   return 1
 }
-reboot_now() { xo "(sleep 2; reboot) >/dev/null 2>&1 &" ; sleep "$SETTLE"; }
+reboot_now() { xo "(sleep 2; sync; reboot) >/dev/null 2>&1 &" ; sleep "$SETTLE"; }
 
 wait_up 30 || { echo "cannot reach the $BOARD at $HOST as root (key in \\sshkeys.pub?)" >&2; exit 1; }
 FROM=$(xo xo-kernel status | sed -n 's/^firmware: *booted from //p')
