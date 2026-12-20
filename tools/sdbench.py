@@ -236,6 +236,15 @@ def t_seq_write(dev, span, res, opts):
     block = os.urandom(MiB)
     fd = os.open(dev, os.O_RDWR)
     try:
+        # Zero everything before the span first (untimed): wipes the old partition table, so no card keeps
+        # stale partitions and every card starts from the same state.
+        zero = "\0" * MiB
+        if not isinstance(zero, type(block)):
+            zero = zero.encode("ascii")
+        os.lseek(fd, 0, 0)
+        for i in range(SPAN_START // MiB):
+            os.write(fd, zero)
+        os.fsync(fd)
         os.lseek(fd, SPAN_START, 0)
         m = Meter()
         done = 0
@@ -556,18 +565,21 @@ def summary(res, env, ok):
         e.get("uname", "? ? ?").split()[2], e.get("card_name", e.get("usb_reader_model", "?")),
         e.get("card_date", ""), ok and "yes" or "NO"))
     s.append("")
-    s.append("| test | MB/s | IOPS | p50 ms | p99 ms | proc CPU per MB (ms) | proc CPU per I/O (us) | busy CPU per I/O (us) |")
-    s.append("|---|---|---|---|---|---|---|---|")
+    s.append("| test | MB/s | IOPS | p50 ms | p99 ms | max ms | proc CPU per MB (ms) | proc CPU per I/O (us) | busy CPU per I/O (us) |")
+    s.append("|---|---|---|---|---|---|---|---|---|")
     for t in ("seq_write", "seq_read_1M", "seq_read_64k", "seq_read_4k", "rand_read_4k", "rand_read_64k",
               "rand_write_4k_sync", "files_write", "files_stat_cold", "files_read_cold"):
         if t + "_wall_s" not in res:
             continue
-        s.append("| %s | %s | %s | %s | %s | %s | %s | %s |" % (t, g(t + "_MBps"), g(t + "_iops", "%.0f"),
-                 g(t + "_lat_p50_ms"), g(t + "_lat_p99_ms"), g(t + "_proc_cpu_ms_per_MB", "%.1f"),
+        s.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (t, g(t + "_MBps"), g(t + "_iops", "%.0f"),
+                 g(t + "_lat_p50_ms"), g(t + "_lat_p99_ms"), g(t + "_lat_max_ms", "%.1f"),
+                 g(t + "_proc_cpu_ms_per_MB", "%.1f"),
                  g(t + "_proc_cpu_us_per_io", "%.0f"), g(t + "_busy_cpu_us_per_io", "%.0f")))
     s.append("")
     s.append("Cached 4 KiB read (syscall + interpreter floor): %s us." % g("hot_read_4k_us_per_io", "%.1f"))
     s.append("Bus mode: see mmc_ios / dmesg_mmc in env.txt.")
+    s.append("Sequential reads go through the page cache with readahead, so seq_read_4k measures syscall cost, not 4 KiB card commands.")
+    s.append("Busy CPU counts the whole machine: on a busy multi-core host it is noise; use proc CPU there.")
     return "\n".join(s) + "\n"
 
 
