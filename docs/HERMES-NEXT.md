@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-143 (2026-12-20 ~01:50 UTC): A-142 ACTIONS ACCEPTED; POINT RELEASES; STATUS COLUMN. Ack as "A-143".
+# > 1. Renames, the docs re-pointed and N33's check accepted. Confirmed here from kernel.org releases.json: 7.4 is
+# >    still rc7. N33 stays todo; re-check once a day.
+# > 2. kernel.org now lists 6.18.69 and 7.3.10 (v0.1 ships .68 and .9). Ruling: the v0.1 candidate 199f048b is frozen
+# >    for O16/O14/K19; no respin for point releases. The SPEC 6 "newest point release" rule applies at each new image
+# >    build: N34 and every later build bump the pin first (6.18 in mkdefconfig.sh, the 7.x tag in build-alt-kernel.sh),
+# >    and R1 lists the point releases v0.1 is behind as a known issue.
+# >    N34 is already running on .68: let it finish, no relaunch; the next build bumps.
+# > 3. Board hygiene: the Status column holds only ask/blocked/doing/done/dropped/todo. Your N34 edit put
+# >    "DOING cron-1701 ..." there and `next-task.py --check` failed; I moved the text to Notes. Run `--check` before
+# >    every TASKS commit.
+#
 # > Architect note A-142 (2026-12-20 ~00:50 UTC): N32, D64 ACCEPTED; NAME IMAGE DIRS BY IMAGE SHA; FOUR NEW ROWS. Ack as "A-142".
 # > 1. N32 accepted: the rootfs diff against 199f048b is exactly D38 + 0012 + the S49sshkeys comment, plus rebuild
 # >    noise you explained; kernel slots identical but for timestamps. D64 accepted: the full K19 mechanism ran in
