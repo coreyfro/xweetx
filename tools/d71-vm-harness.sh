@@ -20,19 +20,19 @@
 #
 # What this proves (D71 task text + A-150):
 #   a  a 4 GiB and a 64 GiB test disk grow /home to the full card IN ONE BOOT
-#      (sfdisk table write -> partx --update -> resize2fs taken offline WITHIN
-#      the boot: kernel 6.18 refuses rw opens of mounted block devices) and
-#      the second boot is a logged no-op; the grow duration is
+#      (sfdisk table write -> partx --update -> EXT4_IOC_RESIZE_FS issued on
+#      the mount point via python3, A-151: fully online, /home never unmounted)
+#      and the second boot is a logged no-op; the grow duration is
 #      captured from the script's own elapsed-time logging
 #   b  a hard power cut (kill -9 of QEMU = pull the card) right after the
-#      table write leaves a bootable system that finishes the grow ONLINE at
+#      table write leaves a bootable system that finishes the grow at
 #      the next boot (phase-2 fallback)
 #   c  a card already grown by hand (the release-notes known issue 7
 #      procedure, executed here with host sfdisk + resize2fs) is left alone:
 #      no marker, no table change, /home untouched, boot succeeds
 #   d  a card with less than 512 MiB of unpartitioned space beyond /home is
 #      skipped by the guard (table untouched, /home stays 256 MB)
-#   e  (A-150) a kill DURING resize2fs on a 64 GiB disk whose /home carries a
+#   e  (A-150/A-151) a kill INTO THE RESIZE IOCTL on a 64 GiB disk whose /home carries a
 #      2000-entry D41-style Journal seed: the next boot mounts /home cleanly,
 #      the seed is intact (2000/2000 entry dirs) and the grow completes.
 #      Two cuts: +1 s and +5 s after the "growing" console line.
@@ -232,7 +232,7 @@ scenario_a() { # $1 = size label (4 or 64)
 	inject_key "$disk"
 	table_of "$disk" > "$art/table-pre.txt"
 
-	# ---- boot 1: table write + partx + resize (offline within the boot) ---
+	# ---- boot 1: table write + partx + online ioctl resize ---
 	start_vm "$disk"
 	wait_ssh 420 || { cp -f "$CONSOLE" "$art/console-boot1.log" 2>/dev/null; fail "$tag boot1: SSH never came up"; }
 	guest_home_kb > "$art/home-kb-boot1.txt"
@@ -240,7 +240,7 @@ scenario_a() { # $1 = size label (4 or 64)
 	guest "cat /home/.growhome-done 2>/dev/null" > "$art/marker-boot1.txt"
 	grep -q "grown in one boot" "$art/growhome-boot1.log" || { cp -f "$CONSOLE" "$art/console-boot1.log"; fail "$tag: the one-boot grow did not complete on boot 1"; }
 	grep -q "one boot, no reboot needed" "$art/marker-boot1.txt" || fail "$tag: marker does not record the one-boot grow"
-	grep -o "resize2fs took [0-9]* s" "$art/growhome-boot1.log" > "$art/resize-took.txt" || fail "$tag: no elapsed-time line in the log"
+	grep -o "online resize took [0-9]* s" "$art/growhome-boot1.log" > "$art/resize-took.txt" || fail "$tag: no elapsed-time line in the log"
 	log "$tag boot1 grow time: $(cat "$art/resize-took.txt")"
 	# conservative floor: the grown /home must be far bigger than 256 MB
 	# 4 GiB -> ~2.37 GiB home; 64 GiB -> ~62.5 GiB home
@@ -376,7 +376,7 @@ scenario_d() {
 	log "=== scenario d PASS ($(cat "$art/df-boot1.txt")) ==="
 }
 
-# ---------- scenario e: kill DURING resize2fs with a seeded journal ----------
+# ---------- scenario e: kill INTO THE RESIZE IOCTL with a seeded journal ----------
 
 make_seeder() { # -> $WORK/d71-seed2000.py : d41-seed.py rebased for a
 	# /home-rooted partition image (paths /olpc/...) with N=2000
@@ -434,7 +434,7 @@ scenario_e() {
 	local p3e=$WORK/e-p3.img
 	local art=$WORK/artifacts/e
 	mkdir -p "$art"
-	log "=== scenario e: kill DURING resize2fs, 2000-entry journal seed (64 GiB; A-150) ==="
+	log "=== scenario e: kill into the resize ioctl, 2000-entry journal seed (64 GiB; A-150/A-151) ==="
 	assemble 64G "$disk"
 
 	# --- seed /home (p3) host-side: 2000 D41-style journal entries ---
