@@ -3,6 +3,7 @@
 For whatever the scripted card session (`tools/o12-session/`) could not prove by run 11 (A-95). You do these at the
 XO-1 with the touchpad and keyboard; each line is PASS or FAIL, and a FAIL gets one sentence on what you saw.
 Sugar's own keys: **F1** Neighborhood, **F3** Home, **F6** Frame (the Journal is the first icon in its top row).
+**First:** if Sugar's first-boot setup (name and colour) is on screen, finish it. Sugar's keys don't work until it's done.
 
 | # | Check | Steps | PASS when |
 |---|---|---|---|
