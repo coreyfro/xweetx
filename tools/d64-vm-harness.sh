@@ -109,7 +109,13 @@ XO_KERNEL_TEST_FLAG=/boot/once.flag
 export XO_KERNEL_TEST_FLAG
 exec /usr/sbin/xo-kernel.real "$@"
 WEOF
-"$DBG" -w -R "rename /usr/sbin/xo-kernel /usr/sbin/xo-kernel.real" "$WORK/rootfs.img"
+# This buildroot debugfs has no `rename` command — dump the original out, rm it, write it back
+# as xo-kernel.real (dump/rm/write/sif are all vxo.sh-proven commands in this build).
+"$DBG" -R "dump /usr/sbin/xo-kernel $WORK/run/xo-kernel.orig" "$WORK/rootfs.img"
+[ -s "$WORK/run/xo-kernel.orig" ] || { echo "harness: dump of xo-kernel failed" >&2; exit 1; }
+"$DBG" -w -R "rm /usr/sbin/xo-kernel" "$WORK/rootfs.img"
+"$DBG" -w -R "write $WORK/run/xo-kernel.orig /usr/sbin/xo-kernel.real" "$WORK/rootfs.img"
+"$DBG" -w -R "sif /usr/sbin/xo-kernel.real mode 0100755" "$WORK/rootfs.img"
 "$DBG" -w -R "write $WORK/run/wrapper /usr/sbin/xo-kernel" "$WORK/rootfs.img"
 "$DBG" -w -R "sif /usr/sbin/xo-kernel mode 0100755" "$WORK/rootfs.img"
 "$DBG" -R "stat /usr/sbin/xo-kernel" "$WORK/rootfs.img" | grep -q "Mode:.*0755" || { echo "harness: wrapper injection failed" >&2; exit 1; }
