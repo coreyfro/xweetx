@@ -123,13 +123,30 @@ def part_bounds(partname):
 
 
 def find_partition_for(mountpoint):
-    """Device name (e.g. mmcblk0p2) mounted at mountpoint, or None."""
+    """Device name (e.g. mmcblk0p2) of the block device mounted at
+    mountpoint. Resolves via the mounted fs's major:minor, so mount aliases
+    like /dev/root still map to their mmcblk0pN (found on the first K22
+    launch: /proc/mounts carries /dev/root for /)."""
+    dev = None
     with open("/proc/mounts") as fh:
         for line in fh:
             f = line.split()
             if len(f) >= 2 and f[1] == mountpoint:
-                if f[0].startswith("/dev/mmcblk0"):
-                    return os.path.basename(f[0])
+                dev = f[0]
+                break
+    if dev is None:
+        return None
+    if dev.startswith("/dev/mmcblk0"):
+        return os.path.basename(dev)
+    import glob
+    st = os.stat(mountpoint)
+    want = "%d:%d" % (os.major(st.st_dev), os.minor(st.st_dev))
+    for p in sorted(glob.glob("/sys/block/mmcblk0/mmcblk0p*")):
+        try:
+            if open(p + "/dev").read().strip() == want:
+                return os.path.basename(p)
+        except OSError:
+            continue
     return None
 
 
