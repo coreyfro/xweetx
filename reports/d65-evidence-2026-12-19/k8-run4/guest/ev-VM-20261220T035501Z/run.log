@@ -1,0 +1,50 @@
+k8: === k8-mem run: label=VM acts=[Calculate Maze] user=olpc tools=/root/o12-tools out=/root/k8-mem
+k8: tools staged at /tmp/k8-tools-20261220T035501Z (session-user readable)
+k8: session: SESSION pid=196 prio=1 cmd=python3 -m jarabe.main WROTE /tmp/.k8-session-VM-20261220T035501Z.env (DISPLAY=10.0.2.2:17, bus set) 
+k8: clean_frame: hiding covering window 600041
+k8: scenario pre: baseline
+k8: zygote already running: 182 1000
+k8: scenario zygote-idle
+k8: scenario zygote-1: View launch of Calculate
+k8: clean_frame: hiding covering window 600041
+k8: listview Calculate (attempt 1): LISTVIEW switched WAIT Calculate HIT
+k8: Calculate: View launch 0.828s (bundle 28516bac77469ef8727666bc7fc7ac4ba027274f aid 28516bac77469ef8727666bc7fc7ac4ba027274f)
+k8: evidence zygote-1: zygote-hit, child pid(s): 1400
+k8: scenario zygote-2: direct launch of Maze
+k8: Maze: direct launch 3.20s (client 1959, bundle vu.lux.olpc.Maze)
+k8: stop: TERM clients:1399,1959
+k8: stopping zygote pid 182 (TERM)
+k8: zygote down, socket gone
+k8: scenario normal-1: View launch of Calculate (zygote down -> fallback IS the normal launch)
+k8: clean_frame: hiding covering window 600041
+k8: listview Calculate (attempt 1): LISTVIEW already WAIT Calculate HIT
+k8: Calculate: View launch 0.813s (bundle 75de119fb7685ee8caccb9cb0b21a0bbb5ffad82 aid 75de119fb7685ee8caccb9cb0b21a0bbb5ffad82)
+k8: scenario normal-2: direct launch of Maze (fallback)
+k8: Maze: direct launch 3.11s (client 3570, bundle vu.lux.olpc.Maze)
+k8: stop: TERM clients:3272,3570
+k8: restore: restarting the zygote (leave the system as the session expects)
+k8: zygote serving /tmp/sugar-zygote-1000.sock after preload
+k8: === summary (see /root/k8-mem/k8-mem-VM-20261220T035501Z.csv + /root/k8-mem/ev-VM-20261220T035501Z/meta.txt)
+== per-scenario aggregates (pss/uss kB summed over zygote+zygote-child+client)
+zygote-idle   procs=1 pss_sum=11331 uss_sum=8224 avail=170776 zram_used=12
+zygote-1      procs=3 pss_sum=39271 uss_sum=23980 avail=160420 zram_used=12
+zygote-2      procs=5 pss_sum=58726 uss_sum=39068 avail=143568 zram_used=12
+normal-1      procs=1 pss_sum=29940 uss_sum=19504 avail=169224 zram_used=12
+normal-2      procs=2 pss_sum=50742 uss_sum=35172 avail=151208 zram_used=12
+restored      procs=1 pss_sum=11276 uss_sum=8156 avail=160944 zram_used=12
+== launches
+zygote-1      view-click     0.828s  
+zygote-2      direct          3.20s  
+normal-1      view-click     0.813s  
+normal-2      direct          3.11s  
+== swap counters (cumulative pages since boot)
+pre           pswpin=0 pswpout=0
+zygote-idle   pswpin=0 pswpout=0
+zygote-1      pswpin=0 pswpout=0
+zygote-2      pswpin=0 pswpout=0
+normal-1      pswpin=0 pswpout=0
+normal-2      pswpin=0 pswpout=0
+restored      pswpin=0 pswpout=0
+k8: CSV: /root/k8-mem/k8-mem-VM-20261220T035501Z.csv
+k8: evidence: /root/k8-mem/ev-VM-20261220T035501Z
+k8: === done (label=VM)

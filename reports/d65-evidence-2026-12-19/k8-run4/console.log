@@ -1,0 +1,51 @@
+[    0.000000] Linux version 6.18.68-olpcmodern (redacted@smarty) (i586-buildroot-linux-musl-gcc.br_real (Buildroot 2026.02.3-dirty) 14.3.0, GNU ld (GNU Binutils) 2.44) #1 Sat Dec 19 11:56:25 PST 2026
+[    0.000000] Notice: NX (Execute Disable) protection missing in CPU!
+[    0.012105] 255MB LOWMEM available.
+[    0.018955] Kernel command line: console=ttyS0,115200 root=/dev/vda rw rootwait loglevel=6
+[    0.047890] L1TF: Kernel not compiled for PAE. No mitigation for L1TF
+[    0.109467] SCSI subsystem initialized
+[    0.161127] Initialise system trusted keyrings
+[    0.165495] Key type asymmetric registered
+[    0.165607] Asymmetric key parser 'x509' registered
+[    0.165700] Asymmetric key parser 'pkcs8' registered
+[    0.180670] virtio_blk virtio1: [vda] 3145728 512-byte logical blocks (1.61 GB/1.50 GiB)
+[    0.210627] cs5535-clockevt: Could not allocate MFGPT timer
+[    0.225849] Loading compiled-in X.509 certificates
+[    0.238789] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    0.254737] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    0.257259] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    0.259884] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    0.262877] check access for rdinit=/init failed: -2, ignoring
+mount: /boot: can't find LABEL=XOBOOT.
+mount: /home: can't find LABEL=xo-home.
+Saving 256 bits of non-creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+xo-kernel: /boot (the card's boot partition) is not mounted
+xo-kernel tidy failed
+xo-kernel: /boot (the card's boot partition) is not mounted
+xo-kernel guard failed
+Starting udevd: OK
+[    2.015365] random: crng init done
+Starting modules: [    2.302628] olpc_dcon: version magic '6.18.68-olpcmodern mod_unload GEODE ' should be '6.18.68-olpcmodern mod_unload 586MMX '
+[    2.303060] olpc_dcon: version magic '6.18.68-olpcmodern mod_unload GEODE ' should be '6.18.68-olpcmodern mod_unload 586MMX '
+modprobe: can't load module olpc_dcon (updates/olpc_dcon.ko): invalid module format
+OK
+Starting syslogd: FAIL
+Starting klogd: FAIL
+Starting system dbus-daemon: OK
+Starting network: OK
+Starting Xorg: [    2.576376] clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+[    2.576936] clocksource:                       'pit' wd_nsec: 511360379 wd_now: ead7c380 wd_last: eace741e mask: ffffffff
+[    2.577054] clocksource:                       'tsc' cs_nsec: 513111219 cs_now: 1df199c5a cs_last: 183855d3e mask: ffffffffffffffff
+[    2.577173] clocksource:                       Clocksource 'tsc' skewed 1750840 ns (1 ms) over watchdog 'pit' interval of 511360379 ns (511 ms)
+[    2.577284] clocksource:                       'tsc' is current clocksource.
+[    2.578010] TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+[    2.579888] clocksource: Not enough CPUs to check clocksource 'tsc'.
+OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 1 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK

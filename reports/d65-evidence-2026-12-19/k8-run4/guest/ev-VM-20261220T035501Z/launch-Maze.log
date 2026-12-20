@@ -1,0 +1,7 @@
+sugar-activity3: zygote hit, child pid 2092 (client 0.2-d26)
+Terminated
+sugar-activity3: zygote miss (FileNotFoundError: [Errno 2] No such file or directory) — normal launch
+
+** (sugar-activity3:3570): WARNING **: 03:55:51.999: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+Terminated

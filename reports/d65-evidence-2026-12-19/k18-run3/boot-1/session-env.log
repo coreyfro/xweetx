@@ -1,0 +1,3 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+SESSION pid=453 prio=1 cmd=python3 -m jarabe.main
+WROTE /tmp/.d65-session.env (DISPLAY=10.0.2.2:17, bus set)

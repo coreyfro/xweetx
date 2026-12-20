@@ -1,0 +1,50 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+k8: === k8-mem run: label=VM acts=[Calculate Maze] user=olpc tools=/root/o12-tools out=/root/k8-mem
+k8: tools staged at /tmp/k8-tools-20261220T025602Z (session-user readable)
+k8: session: SESSION pid=195 prio=1 cmd=python3 -m jarabe.main WROTE /tmp/.k8-session-VM-20261220T025602Z.env (DISPLAY=10.0.2.2:17, bus set) 
+k8: clean_frame: hiding covering window 60004a
+k8: scenario pre: baseline
+k8: zygote already running: 181 1000
+k8: scenario zygote-idle
+k8: scenario zygote-1: View launch of Calculate
+k8: clean_frame: hiding covering window 60004a
+k8: listview Calculate: LISTVIEW switched-unverified WAIT Calculate TIMEOUT
+k8: Calculate: View launch FAILED (K16,Calculate,,,,NOTFOUND)
+k8: hint: NOTFOUND usually means the first-run intro wizard is on screen -- complete it first (tools/o12-session/steps/00b-intro.sh)
+k8: scenario zygote-2: direct launch of Maze
+k8: Maze: direct launch 3.11s (client 1421, bundle vu.lux.olpc.Maze)
+k8: stop: TERM clients:1421
+k8: stopping zygote pid 181 (TERM)
+k8: zygote down, socket gone
+k8: scenario normal-1: View launch of Calculate (zygote down -> fallback IS the normal launch)
+k8: clean_frame: hiding covering window 60004a
+k8: listview Calculate: LISTVIEW switched WAIT Calculate HIT
+k8: Calculate: View launch 0.840s (bundle 8f4f4632c5761758c82e2dbf714b1449556ac827 aid 8f4f4632c5761758c82e2dbf714b1449556ac827)
+k8: scenario normal-2: direct launch of Maze (fallback)
+k8: Maze: direct launch 3.21s (client 2887, bundle vu.lux.olpc.Maze)
+k8: stop: TERM clients:2589,2887
+k8: restore: restarting the zygote (leave the system as the session expects)
+k8: zygote serving /tmp/sugar-zygote-1000.sock after preload
+k8: === summary (see /root/k8-mem/k8-mem-VM-20261220T025602Z.csv + /root/k8-mem/ev-VM-20261220T025602Z/meta.txt)
+== per-scenario aggregates (pss/uss kB summed over zygote+zygote-child+client)
+zygote-idle   procs=1 pss_sum=11399 uss_sum=8296 avail=178404 zram_used=12
+zygote-1      procs=0 pss_sum=0 uss_sum=0 avail=0 zram_used=0
+zygote-2      procs=3 pss_sum=35531 uss_sum=20400 avail=163828 zram_used=12
+normal-1      procs=1 pss_sum=30179 uss_sum=19584 avail=166068 zram_used=12
+normal-2      procs=2 pss_sum=50924 uss_sum=35036 avail=151308 zram_used=12
+restored      procs=1 pss_sum=11281 uss_sum=8176 avail=160816 zram_used=12
+== launches
+zygote-1      view-click   TIMEOUTs  launch failed
+zygote-2      direct          3.11s  
+normal-1      view-click     0.840s  
+normal-2      direct          3.21s  
+== swap counters (cumulative pages since boot)
+pre           pswpin=0 pswpout=0
+zygote-idle   pswpin=0 pswpout=0
+zygote-2      pswpin=0 pswpout=0
+normal-1      pswpin=0 pswpout=0
+normal-2      pswpin=0 pswpout=0
+restored      pswpin=0 pswpout=0
+k8: CSV: /root/k8-mem/k8-mem-VM-20261220T025602Z.csv
+k8: evidence: /root/k8-mem/ev-VM-20261220T025602Z
+k8: === done (label=VM)

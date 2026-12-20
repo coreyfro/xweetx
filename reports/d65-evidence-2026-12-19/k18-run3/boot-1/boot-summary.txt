@@ -1,0 +1,9 @@
+boot=1
+markers:
+D35T 0.88 1797737194. RC-BEGIN
+D35T 3.19 1797737196. RC-DONE
+D35T 4.31 1797737197. SESSION-EXEC route-wait=1s
+first-jarabe-window=WNEW 11.62 1797737204.934 wid=800002 pid=� cls='main.pycMain.pyc' name='main.pyc' aid= bundle= wtype=
+journal-pre=1 journal-post=1 f5-confirmed=1
+shelllog-tracebacks=0 console-tracebacks=0
+0

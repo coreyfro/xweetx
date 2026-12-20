@@ -323,34 +323,49 @@ view_launch() {  # $1=name $2=scenario
     # (A-92), so name-driven k16 can never target a ring icon: switch the
     # Frame to List view (named rows) first, exactly like the O12 steps do.
     # Idempotent ("LISTVIEW already"); k16 stays the authority on click->window.
-    _lv=$(as_user "python3 '$TOOLS/ensure_list_view.py' '$_name' 60" 2>"$EV/listview-$_name.err")
-    log "listview $_name: $(printf '%s' "$_lv" | tr '\n' ' ')"
-    # K16_CLICKS=1 -- dry-run bug 11: on the v02zy image family a single
-    # click activates the row; k16's default double-click launched two
-    # instances per View launch (two zygote children, distorted pss sums).
-    _out=$(as_user "K16_CLICKS=1 python3 '$TOOLS/k16_launch_one.py' '$_name' '$LAUNCH_TIMEOUT'" 2>"$EV/k16-$_name.err")
-    printf '%s\n' "$_out" >> "$EV/k16-$_name.out"
-    _line=$(printf '%s\n' "$_out" | grep '^K16,' | tail -1)
-    VL_S=$(printf '%s' "$_line" | cut -d, -f5)
-    VL_BUNDLE=$(printf '%s' "$_line" | cut -d, -f6)
-    VL_AID=$(printf '%s' "$_line" | cut -d, -f7)
-    # Success = numeric elapsed seconds AND a real bundle. k16's icon-miss
-    # line is "K16,<name>,,,,,NOTFOUND" (empty seconds) and a tool crash
-    # produces no K16 line at all -- both must count as FAILED (D28 dry run:
-    # the NOTFOUND line used to slip through the old TIMEOUT-only case as a
-    # success with empty seconds).
-    case "$VL_S" in ''|*[!0-9.]*) _vlfail=1 ;; *) _vlfail=0 ;; esac
-    [ "$VL_BUNDLE" = "NOTFOUND" ] && _vlfail=1
-    if [ "$_vlfail" = 1 ]; then
-        log "$_name: View launch FAILED ($_line)"
+    # D65 rehearsal finding (2026-12-19, N28 rootfs in the VM): the FIRST View
+    # launch after boot can fail while the AT-SPI tree is still settling --
+    # ensure_list_view saw no rows for ~30 s (F4 path + 3 radio clicks, all
+    # unverified), k16 then NOTFOUND; the identical launch minutes later HITs
+    # (the D28 bug-9 family, longer-lived under TCG). One bounded retry with a
+    # settle gap absorbs it; both attempts stay in the evidence (appends).
+    _vl_attempt=1
+    while :; do
+        _lv=$(as_user "python3 '$TOOLS/ensure_list_view.py' '$_name' 60" 2>>"$EV/listview-$_name.err")
+        log "listview $_name (attempt $_vl_attempt): $(printf '%s' "$_lv" | tr '\n' ' ')"
+        # K16_CLICKS=1 -- dry-run bug 11: on the v02zy image family a single
+        # click activates the row; k16's default double-click launched two
+        # instances per View launch (two zygote children, distorted pss sums).
+        _out=$(as_user "K16_CLICKS=1 python3 '$TOOLS/k16_launch_one.py' '$_name' '$LAUNCH_TIMEOUT'" 2>>"$EV/k16-$_name.err")
+        printf '%s\n' "$_out" >> "$EV/k16-$_name.out"
+        _line=$(printf '%s\n' "$_out" | grep '^K16,' | tail -1)
+        VL_S=$(printf '%s' "$_line" | cut -d, -f5)
+        VL_BUNDLE=$(printf '%s' "$_line" | cut -d, -f6)
+        VL_AID=$(printf '%s' "$_line" | cut -d, -f7)
+        # Success = numeric elapsed seconds AND a real bundle. k16's icon-miss
+        # line is "K16,<name>,,,,,NOTFOUND" (empty seconds) and a tool crash
+        # produces no K16 line at all -- both must count as FAILED (D28 dry run:
+        # the NOTFOUND line used to slip through the old TIMEOUT-only case as a
+        # success with empty seconds).
+        case "$VL_S" in ''|*[!0-9.]*) _vlfail=1 ;; *) _vlfail=0 ;; esac
+        [ "$VL_BUNDLE" = "NOTFOUND" ] && _vlfail=1
+        if [ "$_vlfail" = 0 ]; then
+            log "$_name: View launch ${VL_S}s (bundle $VL_BUNDLE aid $VL_AID)"
+            launch_row "$_scen" "$VL_S" view-click ""
+            return 0
+        fi
+        if [ "$_vl_attempt" = 1 ]; then
+            log "$_name: View launch attempt 1 FAILED ($_line) -- retrying once after a 15 s settle (D65 finding)"
+            _vl_attempt=2
+            sleep 15
+            continue
+        fi
+        log "$_name: View launch FAILED on both attempts ($_line)"
         [ -s "$EV/k16-$_name.err" ] && log "k16 stderr: $(tail -3 "$EV/k16-$_name.err" | tr '\n' ' ')"
         log "hint: NOTFOUND usually means the first-run intro wizard is on screen -- complete it first (tools/o12-session/steps/00b-intro.sh)"
-        launch_row "$_scen" TIMEOUT view-click "launch failed"
+        launch_row "$_scen" TIMEOUT view-click "launch failed x2"
         return 1
-    fi
-    log "$_name: View launch ${VL_S}s (bundle $VL_BUNDLE aid $VL_AID)"
-    launch_row "$_scen" "$VL_S" view-click ""
-    return 0
+    done
 }
 
 # Direct launch reproducing activityfactory._create_activity (D26-proven
