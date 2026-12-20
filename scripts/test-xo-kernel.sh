@@ -8,7 +8,7 @@ EXT=$(cd "$(dirname "$0")/.." && pwd)
 X=$EXT/board/common/rootfs-overlay/usr/sbin/xo-kernel
 T=$(mktemp -d)
 fail=0
-check() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; fail=1; fi; }
+check() { if eval "$2"; then echo "ok   $1"; return 0; else echo "FAIL $1"; fail=1; return 1; fi; }
 
 for arch in i586 armv7l; do
   case $arch in i586) e=xo1; act=bzimage.xo1; alt=bzalt.xo1 ;; armv7l) e=xo4; act=zimage.xo4; alt=zalt.xo4 ;; esac
@@ -22,7 +22,7 @@ for arch in i586 armv7l; do
   # Pi build host is its firmware partition.
   # TRIAL_TIMEOUT=2: the guard's background timers end within seconds instead of outliving the test by 15 min.
   run() { TRIAL_TIMEOUT=2 XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=$arch XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R XO_KERNEL_TEST_DIAG=$T/diag-$arch.log \
-          XO_KERNEL_TEST_RUNNING_TAG=$RT XO_KERNEL_TEST_REBOOT="touch $R/rebooted" $SH "$X" "$@" 2>&1; }
+          XO_KERNEL_TEST_ARM=$T/arm-$arch XO_KERNEL_TEST_RUNNING_TAG=$RT XO_KERNEL_TEST_REBOOT="touch $R/rebooted" $SH "$X" "$@" 2>&1; }
   echo "== $arch"
   check "list: 618 active and alternate"   '[ "$(run list | grep "^\*a" | awk "{print \$2}")" = 618 ]'
   check "status: trial not armed"          'run status | grep -q "trial: *not armed"'
@@ -56,13 +56,13 @@ D=$T/i586; R=$T/run-i586; F=$T/flag-i586; rm -f "$R/rebooted" "$R/xo-trial-ok"
 mkdir -p "$T/etc"; printf 'TRIAL_TIMEOUT=1\n' > "$T/etc/xo-kernel.conf"
 sed "s|/etc/xo-kernel.conf|$T/etc/xo-kernel.conf|g" "$X" > "$T/xo-kernel-fast"
 XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R \
-  XO_KERNEL_TEST_RUNNING_TAG=73 XO_KERNEL_TEST_DIAG=$T/diag.log XO_KERNEL_TEST_REBOOT="touch $R/rebooted" $SH "$T/xo-kernel-fast" guard >/dev/null 2>&1
+  XO_KERNEL_TEST_ARM=$T/arm-fast XO_KERNEL_TEST_RUNNING_TAG=73 XO_KERNEL_TEST_DIAG=$T/diag.log XO_KERNEL_TEST_REBOOT="touch $R/rebooted" $SH "$T/xo-kernel-fast" guard >/dev/null 2>&1
 sleep 3
 check "guard reboots an unconfirmed trial" '[ -e "$R/rebooted" ]'
 check "unconfirmed trial leaves diagnostics" 'grep -q "not confirmed" "$T/diag.log" && grep -q "^--- dmesg" "$T/diag.log"'
 rm -f "$R/rebooted"; touch "$R/xo-trial-ok"
 XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R \
-  XO_KERNEL_TEST_RUNNING_TAG=73 XO_KERNEL_TEST_DIAG=$T/diag.log XO_KERNEL_TEST_REBOOT="touch $R/rebooted" $SH "$T/xo-kernel-fast" guard >/dev/null 2>&1
+  XO_KERNEL_TEST_ARM=$T/arm-fast XO_KERNEL_TEST_RUNNING_TAG=73 XO_KERNEL_TEST_DIAG=$T/diag.log XO_KERNEL_TEST_REBOOT="touch $R/rebooted" $SH "$T/xo-kernel-fast" guard >/dev/null 2>&1
 ( sleep 0.5; touch "$R/xo-trial-ok" ) &
 sleep 3
 check "guard spares a confirmed trial" '[ ! -e "$R/rebooted" ]'
@@ -75,7 +75,7 @@ sed "s|/etc/xo-kernel.conf|$T/etc/xo-kernel-fc.conf|g" "$X" > "$T/xo-kernel-fc"
 D=$T/i586; F=$T/flag-i586; R=$T/run-i586
 RTFC=618
 fcrun() { XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R \
-            XO_KERNEL_TEST_DIAG=$T/diag-fc.log XO_KERNEL_TEST_REBOOT="touch $R/rebooted-fc" \
+            XO_KERNEL_TEST_ARM=$T/arm-fc XO_KERNEL_TEST_DIAG=$T/diag-fc.log XO_KERNEL_TEST_REBOOT="touch $R/rebooted-fc" \
             XO_KERNEL_TEST_RUNNING_TAG=$RTFC $SH "$T/xo-kernel-fc" "$@" 2>&1; }
 echo "== first-class (A-127)"
 check "fc tidy: alt restored to the other first-class (73)" \
@@ -108,7 +108,7 @@ cp "$D/k618.xo1" "$D/bzimage.xo1"; cp "$D/k73d61.xo1" "$D/bzalt.xo1"
 printf N > "$F"; rm -f "$R/xo-trial-ok" "$R/rebooted-k19" "$T/diag-k19.log"
 RTK=618
 k19run() { XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R \
-            XO_KERNEL_TEST_DIAG=$T/diag-k19.log XO_KERNEL_TEST_REBOOT="touch $R/rebooted-k19" \
+            XO_KERNEL_TEST_ARM=$T/arm-k19 XO_KERNEL_TEST_DIAG=$T/diag-k19.log XO_KERNEL_TEST_REBOOT="touch $R/rebooted-k19" \
             XO_KERNEL_TEST_RUNNING_TAG=$RTK $SH "$T/xo-kernel-k19" "$@" 2>&1; }
 echo "== K19 dry run (D64/A-140: real tags, kernel-ab order)"
 check "k19 try 73d61 arms; the alt slot already holds it (idempotent copy)" \
@@ -139,15 +139,84 @@ check "k19 try refuses with the tagged copy missing (kernel-ab SKIPs such a tag)
       'mv "$D/k73d61.xo1" "$D/k73d61.xo1.hold" && ! k19run try 73d61 >/dev/null && [ "$(cat "$F")" = N ] && mv "$D/k73d61.xo1.hold" "$D/k73d61.xo1"'
 rm -f "$R/xo-trial-ok" "$R/rebooted-k19"
 
+# D66/A-142: the v0.2 candidate -- a trial guard that arms on a marker written by `try`, so a
+# FIRST-CLASS trial that boots but becomes unreachable is still rebooted back to the active
+# kernel, while an O-key boot (no marker) is never rescued. The change is STAGED in
+# patches/ask/ (no build references it; A-110 freeze), so this section applies the patch to a
+# scratch copy of the overlay and exercises THAT script -- the v0.1 cases above keep testing
+# the shipped overlay. Real K19 tags (618 active, 73d61 first-class alternate), kernel-ab
+# call order. If the patch is ever enabled in the overlay (post-R1), the same cases run
+# against the overlay directly.
+PATCH_D66="$EXT/patches/ask/xo-kernel-d66-v02-trial-guard-arm-marker.patch"
+D=$T/i586; F=$T/flag-i586; R=$T/run-i586; A2=$T/arm-k19v2
+rm -f "$R/xo-trial-ok" "$R/rebooted-k19v2" "$T/diag-k19v2.log" "$A2" "$T/out-d66"
+cp "$D/k618.xo1" "$D/bzimage.xo1"; cp "$D/k73d61.xo1" "$D/bzalt.xo1"; printf N > "$F"
+mkdir -p "$T/etc"; printf 'RELEASE_TAG=618\nTRIAL_TIMEOUT=2\nFIRST_CLASS="618 73d61"\n' > "$T/etc/xo-kernel-k19v2.conf"
+check "d66: the ask patch exists" '[ -f "$PATCH_D66" ]'
+X2=""
+if grep -q "XO_KERNEL_TEST_ARM" "$X"; then
+  X2="$X"   # the patch is already enabled in the overlay (post-R1): exercise it directly
+else
+  mkdir -p "$T/v02/board/common/rootfs-overlay/usr/sbin"
+  cp "$X" "$T/v02/board/common/rootfs-overlay/usr/sbin/xo-kernel"
+  check "d66: the ask patch applies cleanly to the v0.1 overlay" \
+        'patch -p1 -d "$T/v02" < "$PATCH_D66" >/dev/null 2>&1' && X2="$T/v02/board/common/rootfs-overlay/usr/sbin/xo-kernel"
+fi
+if [ -n "$X2" ]; then
+sed "s|/etc/xo-kernel.conf|$T/etc/xo-kernel-k19v2.conf|g" "$X2" > "$T/xo-kernel-k19v2"
+RTV=618
+v2run() { XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$R \
+            XO_KERNEL_TEST_ARM=$A2 XO_KERNEL_TEST_DIAG=$T/diag-k19v2.log XO_KERNEL_TEST_REBOOT="touch $R/rebooted-k19v2" \
+            XO_KERNEL_TEST_RUNNING_TAG=$RTV $SH "$T/xo-kernel-k19v2" "$@" 2>&1; }
+echo "== D66 v0.2 (try-marker guard; real K19 tags 618/73d61)"
+check "d66 try 73d61 arms the flag and writes the marker (tag + epoch)" \
+      'v2run try 73d61 | grep -q armed && [ "$(cat "$F")" = A ] && [ -f "$A2" ] && read -r mt epoch < "$A2" && [ "$mt" = 73d61 ] && [ -n "${epoch:-}" ]'
+check "d66 status names the pending marker" 'v2run status | grep -q "arm marker"'
+check "d66 untry removes the marker with the flag" \
+      'v2run untry >/dev/null && [ ! -f "$A2" ] && [ "$(cat "$F")" = N ] && cmp -s "$D/bzalt.xo1" "$D/k73d61.xo1"'
+# the firmware boots the alternate slot once and writes N back; the trial kernel 73d61 IS first-class
+printf N > "$F"; RTV=73d61
+check "d66 try re-arms; the trial boot consumes the marker and ARMS the guard (v0.1 spared it)" \
+      'v2run try 73d61 >/dev/null && printf N > "$F" && v2run guard | grep -q "trial boot of k73d61" && [ ! -f "$A2" ]'
+sleep 3   # TRIAL_TIMEOUT=2 passes with nobody confirming: the watchdog must fire
+check "d66 an unreachable first-class trial IS rebooted back to the active kernel" \
+      '[ -e "$R/rebooted-k19v2" ] && [ "$(cat "$F")" = N ] && cmp -s "$D/bzimage.xo1" "$D/k618.xo1" && grep -q "not confirmed" "$T/diag-k19v2.log"'
+rm -f "$R/rebooted-k19v2" "$R/xo-trial-ok" "$T/diag-k19v2.log"
+RTV=73d61
+check "d66 ok still holds off the marker-armed guard" \
+      'v2run try 73d61 >/dev/null && printf N > "$F" && v2run guard >/dev/null; ( sleep 0.5; touch "$R/xo-trial-ok" ) & sleep 3; [ ! -e "$R/rebooted-k19v2" ]'
+rm -f "$R/rebooted-k19v2" "$R/xo-trial-ok" "$T/diag-k19v2.log"   # the armed guard's early snapshot must not leak into the next case
+check "d66 an O-key boot of first-class 73d61 (no marker) is NEVER rescued" \
+      'rm -f "$A2"; [ -z "$(v2run guard)" ] && sleep 3 && [ ! -e "$R/rebooted-k19v2" ] && [ ! -e "$T/diag-k19v2.log" ]'
+printf '618 1700000000\n' > "$A2"
+check "d66 a stale marker (tag mismatch: the trial panicked pre-guard) is dropped, nothing armed" \
+      'v2run guard > "$T/out-d66" 2>&1; grep -q "stale trial marker" "$T/out-d66" && ! grep -q "trial boot of" "$T/out-d66" && [ ! -f "$A2" ]'
+sleep 2
+check "d66 no reboot from the stale-marker boot" '[ ! -e "$R/rebooted-k19v2" ]'
+rm -f "$R/rebooted-k19v2" "$R/xo-trial-ok" "$T/diag-k19v2.log"
+RTV=618
+check "d66 try of the ACTIVE kernel: marker consumed, no guard (nothing to revert to)" \
+      'v2run try 618 >/dev/null && printf N > "$F" && v2run guard > "$T/out-d66" 2>&1; grep -q "nothing to revert to" "$T/out-d66" && [ ! -f "$A2" ]'
+sleep 2
+check "d66 the active-kernel trial does not reboot" '[ ! -e "$R/rebooted-k19v2" ]'
+check "d66 untry afterwards restores the alt slot to 73d61" \
+      'v2run untry >/dev/null && [ "$(cat "$F")" = N ] && cmp -s "$D/bzalt.xo1" "$D/k73d61.xo1"'
+check "d66 end state: 618 default, alt 73d61, flag N, no marker, status not ARMED" \
+      'cmp -s "$D/bzimage.xo1" "$D/k618.xo1" && cmp -s "$D/bzalt.xo1" "$D/k73d61.xo1" && [ "$(cat "$F")" = N ] && [ ! -f "$A2" ] && ! v2run status | grep -q ARMED'
+rm -f "$R/rebooted-k19v2" "$R/xo-trial-ok" "$A2" "$T/diag-k19v2.log" "$T/out-d66"
+else
+  check "d66: nothing to exercise (the patch did not apply and the overlay lacks the feature)" 'false'
+fi
+
 # a kernel without /dev/port: flag reads as "not armed", nothing is created, try refuses
 D=$T/i586; NP=$T/no-such-port
-check "no /dev/port: status works, nothing created" 'XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_PORT=$NP XO_KERNEL_TEST_RUNNING_TAG=618 $SH "$X" status 2>&1 | grep -q "not armed" && [ ! -e "$NP" ]'
-check "no /dev/port: try refuses"                'XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_PORT=$NP $SH "$X" try 73 2>&1 | grep -q "lacks CONFIG_DEVPORT" && [ ! -e "$NP" ]'
-check "no /dev/port: tidy creates nothing"       'XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_PORT=$NP $SH "$X" tidy >/dev/null 2>&1; [ ! -e "$NP" ]'
+check "no /dev/port: status works, nothing created" 'XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_PORT=$NP XO_KERNEL_TEST_ARM=$T/arm-np XO_KERNEL_TEST_RUNNING_TAG=618 $SH "$X" status 2>&1 | grep -q "not armed" && [ ! -e "$NP" ]'
+check "no /dev/port: try refuses"                'XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_PORT=$NP XO_KERNEL_TEST_ARM=$T/arm-np $SH "$X" try 73 2>&1 | grep -q "lacks CONFIG_DEVPORT" && [ ! -e "$NP" ] && [ ! -e "$T/arm-np" ]'
+check "no /dev/port: tidy creates nothing"       'XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_PORT=$NP XO_KERNEL_TEST_ARM=$T/arm-np $SH "$X" tidy >/dev/null 2>&1; [ ! -e "$NP" ]'
 # the firmware booted a USB stick / NAND, not the card on /boot: report it, refuse use/try
 D=$T/i586; F=$T/flag-i586; BP=$T/bootpath
 x1() { XO_KERNEL_TEST_DIR=$D XO_KERNEL_TEST_ARCH=i586 XO_KERNEL_TEST_FLAG=$F XO_KERNEL_TEST_RUN=$T/run-i586 \
-       XO_KERNEL_TEST_RUNNING_TAG=618 XO_KERNEL_TEST_BOOTPATH=$BP $SH "$X" "$@" 2>&1; }
+       XO_KERNEL_TEST_ARM=$T/arm-bp XO_KERNEL_TEST_RUNNING_TAG=618 XO_KERNEL_TEST_BOOTPATH=$BP $SH "$X" "$@" 2>&1; }
 printf '/pci/usb@f,5/disk@1:\\boot\\olpc.fth\000' > "$BP"; cp "$D/k618.xo1" "$D/bzimage.xo1"
 cp "$D/bzimage.xo1" "$T/act-before"
 check "stick boot: status names the device"  'x1 status | grep -q "booted from /pci/usb@f,5/disk@1:" && x1 status | grep -q WARNING'
