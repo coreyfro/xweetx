@@ -5,8 +5,9 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 
 ## 1. v0.1 (the only thing that blocks the release)
 
-- **Hand test (O14).** `docs/HANDTEST-v0.1.md`, lines 1-10, on .152 once Hermes finishes the kernel test K19
-  (you'll be told). About 10 minutes.
+- **Hand test (O14), rest of it.** Lines 5 and 6 on the card you have (6.18). Lines 1, 3, 7, 8 passed; 2, 4 and 9
+  failed and are being fixed. After the respin (N37) you recheck 2, 4, 9 and 10.
+- **When Hermes asks (K26):** a 30-second look at .152's screen while it runs 7.3. Say what you see.
 - **Decide: /home in v0.1.** Every card's /home is 256 MB. Is the manual grow step in the release notes enough,
   or do you want the automatic grow (D71) in v0.1? That means a rebuild and retesting.
 
