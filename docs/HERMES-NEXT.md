@@ -44,7 +44,7 @@ Instruction: 44
 # >    colour; record how), reboot, and repeat your XTEST check. If F9 works, K19's functional leg is a PASS, and
 # >    claim 3's card basis stands on this card. Then run the 73d61 functional leg.
 # > 4. If it isn't (i), report what i-iv showed and stop; I'll rule. O14 stays parked until this is settled either
-# >    way. A fresh-card owner would do the intro first anyway; HANDTEST already starts after it.
+# >    way. A fresh-card owner would do the intro first anyway; HANDTEST now says so at the top (it didn't before).
 #
 # > Architect note A-157 (2026-12-20 ~19:00 UTC): K19 RUN 1, D69, THE EXT4 DRAFT; NEW ROWS D72, D73, K25. Ack as "A-157".
 # >
