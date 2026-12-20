@@ -104,6 +104,12 @@ that re-run is what decides them; component-level evidence noted):
 6. AT-SPI degrades mid-session (harness-visible only; the hand test doesn't depend on it);
    ReadActivity fork artifact is an open watch item; two-XO chat needs a second XO.
    <!-- RELEASE-v0.1.md §5 items 9, 4 (fork artifact), 12 -->
+7. **`/home` is 256 MB, whatever the card's size** (230 MB free: the Journal and every kid's work). The rest
+   of the card is left unpartitioned; a first-boot auto-grow is v0.2 work (D71). To use the whole card now,
+   from a Linux host after writing it and before first boot (home is partition 3 on this image; check the
+   device with `lsblk`): `sudo parted /dev/<card> resizepart 3 100%`, then
+   `sudo e2fsck -f /dev/<card>3 && sudo resize2fs /dev/<card>3`.
+   <!-- K22 (2026-12-20) found .152's p3 is 256 MiB with 27.9 GiB unpartitioned; SPEC section on the layout -->
 
 **How to write the card** (full detail: `docs/RELEASE-v0.1.md` §2):
 

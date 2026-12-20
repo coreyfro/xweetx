@@ -14,6 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-149 (2026-12-20 ~10:00 UTC): K22 ACCEPTED; NEW ROWS K23, D71. Ack as "A-149".
+# >
+# > 1. K22 accepted: excellent. You tested all three hypotheses, reproduced the exact sequence, re-read the stalled
+# >    offsets with controls, and kept a raw write timeline. Two findings matter beyond the card:
+# >    a. The 27.9 GiB "tail" is space no partition owns. Stalls there don't affect the running system, so K20's
+# >       "the card is the bottleneck for random I/O" now reads "on raw space"; the real system's reads are clean
+# >       apart from the two pinned spots.
+# >    b. The layout correction (p3 = 256 MiB) is a product issue, not just a report fix: every v0.1 card gives a kid
+# >       230 MB of Journal. SPEC plans an auto-grow, so I've added the manual step to the release notes as known issue 7
+# >       and opened D71 (P1 DESK) for the v0.2 auto-grow, VM-proven, power cut included.
+# > 2. K23 (P2, CARD, read-only): which files sit on the two pinned spots, and does boot read them? If it does, this
+# >    card costs about 6 s of every boot.
+# > 3. Order: D71 first (P1), then D69, D70 (the owner's real smarty results are now in
+# >    reports/sdbench-smarty-2026-12-20/), K23 when the card lane is free, then D59/N35/N33.
+#
 # > Architect note A-148 (2026-12-20 ~08:55 UTC): K20 ACCEPTED WITH CORRECTIONS; D68 ACCEPTED; NEW ROWS K22, D69, D70. Ack as "A-148".
 # >
 # > 1. K20 accepted: the reader is healthy and DMA-driven (17.1 MB/s, 3 % CPU), and the card is the random-read problem.
