@@ -42,9 +42,10 @@ say nothing about the XO-1. What carries over is the card's own latency for smal
 - The summary gains a max-latency column and two notes: seq_read_4k is buffered with readahead, and "busy CPU"
   counts the whole machine, which is noise on smarty.
 
-## Correction (2026-12-20, after the first stock-XO run)
+## Label correction (2026-12-20, after the first stock-XO run)
 
-The `rand_read_64k` rows above measured sixteen 4 KiB reads, not one 64 KiB read: with readahead set to 0, the
-kernel issues a buffered 64 KiB read page by page (on smarty, 64k p50 ≈ 16 × the 4k p50; on the XO, 14.5 ms ≈
-16 × 0.91 ms). sdbench version 2 sets readahead to the request size during each random test. The 4 KiB rows are
-unaffected. Re-run a card with version 2 to get a real 64 KiB figure.
+`rand_read_64k` is a random 64 KiB spot read as **16 separate 4 KiB page reads**, because readahead is off during
+the random tests (on smarty its p50 is about 16 × the 4k p50; on the XO, 14.5 ms ≈ 16 × 0.91 ms). It is not one
+64 KiB request. The owner chose to keep the measurement unchanged so every run stays comparable, and to relabel
+it instead: the script and docs/SDBENCH.md now call it "16 x 4K pages, no readahead". The table column above
+headed "rand 64K read MB/s" means that.

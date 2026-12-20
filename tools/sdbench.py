@@ -284,9 +284,9 @@ def t_seq_read(dev, span, bs, limit_s, res, label):
 
 def t_rand_read(dev, sysd, span, bs, limit_s, max_ops, res, label, seed):
     drop_caches()
-    # Readahead equal to the request size: with 0, a buffered 64 KiB read is issued as 16 separate 4 KiB page
-    # reads (found on the first XO run, 2026-12-20). With bs/1024 it goes out as one request and nothing more.
-    old = set_readahead(sysd, max(4, bs // KiB))
+    # Readahead off. Note: with readahead 0 a buffered 64 KiB read goes out as 16 separate 4 KiB page reads, so
+    # rand_read_64k measures a 16-page random cluster, not one 64 KiB request (kept as is so runs stay comparable).
+    old = set_readahead(sysd, 0)
     rnd = random.Random(seed)
     nblk = span // bs
     lats = []
@@ -309,7 +309,7 @@ def t_rand_read(dev, sysd, span, bs, limit_s, max_ops, res, label, seed):
             set_readahead(sysd, old)
     cpu_stats(label, r, res, mb=len(lats) * bs / float(MiB), ops=len(lats))
     lat_stats(label, lats, res)
-    out("%s: %.0f IOPS, p50 %.2f ms, p99 %.2f ms" % (label, res[label + "_iops"],
+    out("%s: %.0f IOPS, p50 %.2f ms, p99 %.2f ms" % (LABELS.get(label, label), res[label + "_iops"],
         res[label + "_lat_p50_ms"], res[label + "_lat_p99_ms"]))
 
 
@@ -522,7 +522,7 @@ def main():
     outdir = opts.out or "sdbench-%s-%s-%s" % (host, label, time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()))
     os.makedirs(outdir)
 
-    res = {"label": label, "span_MiB": span // MiB, "span_start_MiB": SPAN_START // MiB, "sdbench_version": 2}
+    res = {"label": label, "span_MiB": span // MiB, "span_start_MiB": SPAN_START // MiB}
     env = environment(name, sysd)
     writefile(os.path.join(outdir, "env.txt"), "\n".join(env) + "\n")
     out("results -> %s" % outdir)
@@ -553,6 +553,9 @@ def main():
         out("wrote %s/results.txt and summary.md" % outdir)
 
 
+LABELS = {"rand_read_64k": "rand_read_64k (16 x 4K pages, no readahead)"}
+
+
 def summary(res, env, ok):
     def g(k, fmt="%.2f"):
         if k in res:
@@ -573,7 +576,7 @@ def summary(res, env, ok):
               "rand_write_4k_sync", "files_write", "files_stat_cold", "files_read_cold"):
         if t + "_wall_s" not in res:
             continue
-        s.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (t, g(t + "_MBps"), g(t + "_iops", "%.0f"),
+        s.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (LABELS.get(t, t), g(t + "_MBps"), g(t + "_iops", "%.0f"),
                  g(t + "_lat_p50_ms"), g(t + "_lat_p99_ms"), g(t + "_lat_max_ms", "%.1f"),
                  g(t + "_proc_cpu_ms_per_MB", "%.1f"),
                  g(t + "_proc_cpu_us_per_io", "%.0f"), g(t + "_busy_cpu_us_per_io", "%.0f")))
