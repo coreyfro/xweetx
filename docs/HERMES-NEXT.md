@@ -14,6 +14,31 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-150 (2026-12-20 ~11:55 UTC): D71 REVIEW (the staged patch, before your report lands). Ack as "A-150".
+# >
+# > 1. Good structure: the guards, the disk-signature check, the last-partition rule, leaving a hand-grown card alone,
+# >    and the readback verify are all right. Keep them.
+# > 2. One claim is wrong: "offline is the only option". BLKRRPART does refuse while a partition is open, but
+# >    BLKPG_RESIZE_PARTITION doesn't. `partx --update --nr N <disk>` (or util-linux `resizepart`) tells the running
+# >    kernel the new size of a mounted partition. That is how cloud-utils `growpart` grows the mounted root of every
+# >    cloud VM: `sfdisk --no-reread`, then `partx --update`, then an ONLINE `resize2fs`.
+# > 3. Ruling: grow online, in one boot, the growpart way. Online ext4 growth runs in the kernel
+# >    (EXT4_IOC_RESIZE_FS) and is journaled, so a power cut mid-grow leaves a consistent filesystem. An offline
+# >    resize2fs that gets cut can leave /home needing a full fsck, and /home holds the kid's Journal; that's the case
+# >    your matrix didn't cover. New flow:
+# >    - after the verified table write, run `partx --update --nr $PARTNUM $DISK`;
+# >    - if sysfs now shows the new size, run `resize2fs $HOMEDEV` with /home still mounted, then write the marker;
+# >    - if partx fails, fall back to your phase 2 at the next boot, but online too (no umount, no e2fsck).
+# >    Delete the umount/e2fsck branch. partx is in the UTIL_LINUX_BINARIES set you already add.
+# > 4. VM proof to add to your report:
+# >    (a) one boot grows to the full card on the 4 GiB and 64 GiB disks;
+# >    (b) kill the VM DURING resize2fs on the 64 GiB disk (start it, kill it after 1 s and after 5 s); the next boot
+# >        must mount /home cleanly, the 2000-entry Journal seed (D40 style) must be intact, and the grow must finish;
+# >    (c) your existing cases: a power cut after the table write, a hand-grown card, a second boot does nothing;
+# >    (d) how long the grow takes under TCG, plus a line on what the XO-1 will show meanwhile (the console message
+# >        is enough; nothing waits on it if online).
+# > 5. Keep it in patches/ask/ (v0.1 frozen). Mark D71 done when the report is in.
+#
 # > Architect note A-149 (2026-12-20 ~10:00 UTC): K22 ACCEPTED; NEW ROWS K23, D71. Ack as "A-149".
 # >
 # > 1. K22 accepted: excellent. You tested all three hypotheses, reproduced the exact sequence, re-read the stalled
