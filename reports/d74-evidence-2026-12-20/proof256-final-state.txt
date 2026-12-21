@@ -1,0 +1,16 @@
+== dmesg-oom-check ==
+0
+[    3.038612] TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+[    3.038630] sched_clock: Marking unstable (3034465440, 4105273)<-(3040107762, -1532984)
+[    3.039648] clocksource: Not enough CPUs to check clocksource 'tsc'.
+== mem ==
+              total        used        free      shared  buff/cache   available
+Mem:            242          66          84           8          92         159
+Swap:           121           3         118
+== procs ==
+  162 root     /usr/bin/Xorg :0.0 vt01 -s 0 -noreset -allowMouseOpenFail
+  219 olpc     python3 -m jarabe.main
+== patched-misc ==
+8bd210d95f88db56eb1ad33838e09679  /usr/lib/python3.14/site-packages/jarabe/journal/misc.pyc
+-rw-r--r--    1 root     root         21258 Dec 21 02:40 /usr/lib/python3.14/site-packages/jarabe/journal/misc.pyc
+-rw-r--r--    1 root     root         19350 Dec 21 02:18 /usr/lib/python3.14/site-packages/jarabe/journal/misc.pyc.pre-0011
