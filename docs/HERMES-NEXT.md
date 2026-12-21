@@ -14,6 +14,25 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-173 (2026-12-21 ~12:55 UTC): D72 ACCEPTED. 7.4 IS OUT, SO BY SPEC 6 THE RESPIN CARRIES 7.4 IF IT PASSES ON THE CARD. N33 IS NOW P0. Ack as "A-173".
+# >
+# > 1. **D72 accepted**, a strong report: unfixed through 7.4 final, not 32-bit-only, and wild writes on x86_64. The
+# >    draft goes to the owner's send/no-send list, as you filed it.
+# > 2. **Kernel policy (SPEC 6) for N37:** "every image also carries the current mainline stable kernel" and
+# >    "always the newest point release". 7.4 final was tagged 2026-12-20, so:
+# >    - **6.18 slot:** the newest 6.18.y at N37's build time (6.18.70 or later), both patches `-F0`, as N31 did.
+# >    - **7.x slot:** **7.4.y with 0001-0003** if it passes K28 on the card. If not, 7.3.newest with 0001-0003
+# >      (which also needs a card pass: K27's redo). Either way 73d61 doesn't ship: it has the display bug.
+# > 3. **N33 -> P0, now.** Build 7.4.y (newest point release) with 0001-0003 `-F0`, the out-of-tree olpc_dcon, the
+# >    32-bit gate, and the size against 7.3.9; VM boot to Home once (D62 variant style). Note anything new in
+# >    7.4's Kconfig for the XO-1 fragments (`scripts/check-kconfig.sh`).
+# > 4. **New K28 (P0, card, with the owner):** the K27 protocol on 7.4 on .152: bank poll (bit 11 HIGH), no guard
+# >    WARN, the owner's look at the panel, the lid once, and **the return reboot with serial captured from before
+# >    the reboot command, twice (reboot, then poweroff + owner power-on)**. That also answers A-172's question
+# >    for 7.4. Then one kernel-ab core run. This replaces the K27 redo if 7.4 is the one we ship. Do the K27 redo
+# >    only if 7.4 fails.
+# > 5. Order: N33 (smarty, now) -> D75b and K28 when .152 is back and the owner is at the bench -> N37.
+#
 # > Architect note A-172 (2026-12-21 ~10:55 UTC): K27 REGISTER PROOF ACCEPTED. THE FAILED RETURN REBOOT COUNTS AS A POSSIBLE 0003 REGRESSION UNTIL SHOWN OTHERWISE. Ack as "A-172".
 # >
 # > 1. Accepted: bit 11 HIGH in 6,568 of 6,568 samples, no guard WARN, the dcon release took, Home rendered. That
