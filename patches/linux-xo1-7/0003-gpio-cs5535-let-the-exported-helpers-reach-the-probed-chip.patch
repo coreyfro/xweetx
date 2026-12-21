@@ -1,0 +1,142 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH] gpio: cs5535: let the exported helpers reach the probed chip
+
+Since the driver moved its state into a devm-allocated struct (between
+v7.0 and v7.1), the probe fills in that new struct but the exported
+helpers cs5535_gpio_set(), cs5535_gpio_clear(), cs5535_gpio_isset() and
+cs5535_gpio_setup_event() still use the old static cs5535_gpio_chip,
+which nothing initialises any more. Its base is 0, so every helper call
+does inl()/outl() on legacy I/O ports 0x00-0xff (the 8237 DMA
+controllers, the PICs, the PIT, port 0x80) instead of the GPIO block,
+and the GPIO pins never change.
+
+chip_gpio_get() and chip_gpio_set() go through the same helpers, so
+gpiod_get_value()/gpiod_set_value() on any CS5535/CS5536 line are
+broken too: a line can be configured and given its initial value by
+chip_direction_output() (which does use the probed struct) but never
+changed afterwards.
+
+Found on an OLPC XO-1 running 7.3.9: the display controller's DCONLOAD
+line (GPIO 11) stays low after its driver sets it high, so the panel
+keeps showing one frozen frame while X draws normally into the
+framebuffer. Read from the hardware: the low bank's OUTPUT_VAL is
+0x0100 on 7.3.9 and 0xc900 on 6.18.68 on the same machine. The XO-1's
+olpc-xo1-sci (lid switch and EC SCI setup) uses the same helpers.
+
+Keep a pointer to the probed struct for the helpers, set it once the
+chip is registered and clear it on unbind, and warn once if a helper
+runs before the probe.
+
+# OLPC Modern: the owner adds their own Signed-off-by before sending (an agent cannot certify the DCO for them).
+---
+--- a/drivers/gpio/gpio-cs5535.c
++++ b/drivers/gpio/gpio-cs5535.c
+@@ -39,13 +39,20 @@
+ module_param_named(mask, mask, ulong, 0444);
+ MODULE_PARM_DESC(mask, "GPIO channel mask.");
+ 
+-static struct cs5535_gpio_chip {
++struct cs5535_gpio_chip {
+ 	struct gpio_chip chip;
+ 	resource_size_t base;
+ 
+ 	struct platform_device *pdev;
+ 	spinlock_t lock;
+-} cs5535_gpio_chip;
++};
++
++/*
++ * The exported helpers below have no device argument; their callers
++ * (olpc-xo1-sci, olpc_dcon, ...) reach the one CS5535/CS5536 GPIO block
++ * through this pointer, set once the probe has filled in the I/O base.
++ */
++static struct cs5535_gpio_chip *cs5535_gpio_chip;
+ 
+ /*
+  * The CS5535/CS5536 GPIOs support a number of extra features not defined
+@@ -89,9 +96,12 @@
+ 
+ void cs5535_gpio_set(unsigned offset, unsigned int reg)
+ {
+-	struct cs5535_gpio_chip *chip = &cs5535_gpio_chip;
++	struct cs5535_gpio_chip *chip = cs5535_gpio_chip;
+ 	unsigned long flags;
+ 
++	if (WARN_ON_ONCE(!chip))
++		return;
++
+ 	spin_lock_irqsave(&chip->lock, flags);
+ 	__cs5535_gpio_set(chip, offset, reg);
+ 	spin_unlock_irqrestore(&chip->lock, flags);
+@@ -111,9 +121,12 @@
+ 
+ void cs5535_gpio_clear(unsigned offset, unsigned int reg)
+ {
+-	struct cs5535_gpio_chip *chip = &cs5535_gpio_chip;
++	struct cs5535_gpio_chip *chip = cs5535_gpio_chip;
+ 	unsigned long flags;
+ 
++	if (WARN_ON_ONCE(!chip))
++		return;
++
+ 	spin_lock_irqsave(&chip->lock, flags);
+ 	__cs5535_gpio_clear(chip, offset, reg);
+ 	spin_unlock_irqrestore(&chip->lock, flags);
+@@ -122,10 +135,13 @@
+ 
+ int cs5535_gpio_isset(unsigned offset, unsigned int reg)
+ {
+-	struct cs5535_gpio_chip *chip = &cs5535_gpio_chip;
++	struct cs5535_gpio_chip *chip = cs5535_gpio_chip;
+ 	unsigned long flags;
+ 	long val;
+ 
++	if (WARN_ON_ONCE(!chip))
++		return 0;
++
+ 	spin_lock_irqsave(&chip->lock, flags);
+ 	if (offset < 16)
+ 		/* low bank register */
+@@ -160,11 +176,14 @@
+ 
+ void cs5535_gpio_setup_event(unsigned offset, int pair, int pme)
+ {
+-	struct cs5535_gpio_chip *chip = &cs5535_gpio_chip;
++	struct cs5535_gpio_chip *chip = cs5535_gpio_chip;
+ 	uint32_t shift = (offset % 8) * 4;
+ 	unsigned long flags;
+ 	uint32_t val;
+ 
++	if (WARN_ON_ONCE(!chip))
++		return;
++
+ 	if (offset >= 24)
+ 		offset = GPIO_MAP_W;
+ 	else if (offset >= 16)
+@@ -281,6 +300,11 @@
+ 	"GPIO28", NULL, NULL, NULL,
+ };
+ 
++static void cs5535_gpio_forget(void *data)
++{
++	cs5535_gpio_chip = NULL;
++}
++
+ static int cs5535_gpio_probe(struct platform_device *pdev)
+ {
+ 	struct cs5535_gpio_chip *priv;
+@@ -342,7 +366,13 @@
+ 				mask_orig, mask);
+ 
+ 	/* finally, register with the generic GPIO API */
+-	return devm_gpiochip_add_data(&pdev->dev, gc, priv);
++	err = devm_gpiochip_add_data(&pdev->dev, gc, priv);
++	if (err)
++		return err;
++
++	/* the exported helpers can reach the hardware from here on */
++	cs5535_gpio_chip = priv;
++	return devm_add_action_or_reset(&pdev->dev, cs5535_gpio_forget, NULL);
+ }
+ 
+ static struct platform_driver cs5535_gpio_driver = {
