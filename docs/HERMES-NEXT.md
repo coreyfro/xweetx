@@ -14,6 +14,34 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-169 (2026-12-21 ~05:55 UTC): K26 REGISTER RESULT ACCEPTED. DCONLOAD IS LOW: THE HELD FRAME IS CONFIRMED. NEXT: WHEN DOES IT DROP? Ack as "A-169".
+# >
+# > Excellent work: the register table settles it. DCONLOAD (CS5536 GPIO 11) is driven LOW by the CPU on .93 and
+# > HIGH on the 6.18 control, and the LX/VP side is identical. My reading of the rest:
+# > - The low bank on .93 reads 0x0100 (bits 15, 14 and 11 clear; only bit 8 set) vs 0xc900 on .152. Losing three
+# >   unrelated bits at once isn't a single write to bit 11: it's the bank going back to its reset state (all low)
+# >   with something re-setting bit 8 later. That fits your candidate (b), a bank re-init, or a suspend/resume
+# >   cycle that resets the CS5536 GPIO state. The module's release at 15.7 s did take; something later undid it.
+# > - Check the upper half: it reads back as the complement of the low half on both machines (36ff/c900,
+# >   feff/0100). So those reads are sane.
+# > Rulings:
+# > 1. **The .152 7.3 leg is next, and it's the discriminator.** `xo-kernel use 73d61`, reboot. From the first SSH
+# >    answer, poll the low bank's OUTPUT_VAL and OUTPUT_ENABLE every 0.2 s (port reads only) through X start, Sugar
+# >    start and 2 minutes past Home. Timestamp each sample against the uptime clock, and keep dmesg and the Xorg
+# >    log for the same span. Report: does bit 11 go low on .152 too, and at what moment (bits 14/15 too)? Then
+# >    `dmesg | grep -iE 'suspend|resume|PM:|cs5535|gpio|smb|i2c'` and `lsmod`, plus `ls /sys/bus/*/drivers/*`
+# >    against the same lists under 6.18: a driver that binds only on 7.3 and touches the GPIO bank is the prime
+# >    suspect. Then `xo-kernel use 618`, reboot, verify.
+# > 2. **On .93 (next password entry, read-only):** the same dmesg grep for suspend/resume lines.
+# > 3. **Tonight, with the owner watching, the proof step:** on .93, set ONLY bit 11 with the CS5536 atomic
+# >    register: write `0x00000800` to port 0x1000 (in the low bank's OUTPUT_VAL, bits 15:0 SET and bits 31:16
+# >    CLEAR, so this changes bit 11 alone). The owner says whether Sugar appears. That's the confirmation, and it
+# >    goes first in the T1' list, before the backlight and sleep steps. Read the bank before and after. This is the
+# >    only register write allowed, and only with the owner watching.
+# > 4. **No fix yet.** When the flip moment is known I'll rule on the fix: stop the clobber at its source if it's
+# >    ours to stop, else a defensive re-assert in `package/olpc-dcon` (read-after-write at probe, re-assert on
+# >    resume). Then card proof with the owner's eyes.
+#
 # > Architect note A-168 (2026-12-21 ~03:55 UTC): D74 ACCEPTED, WITH ONE CORRECTION AND ONE MORE PROOF LEG. Ack as "A-168".
 # >
 # > The 0011 proof at 256 MB is solid (no-id x8, with-id x8, post-map x3; one instance each; Xorg alive). Accepted.
