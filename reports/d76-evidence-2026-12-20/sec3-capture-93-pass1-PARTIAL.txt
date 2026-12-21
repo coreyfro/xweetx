@@ -1,0 +1,75 @@
+Warning: Permanently added '192.168.3.93' (ED25519) to the list of known hosts.
+=== IDENTITY GATE (A-165) ===
+Linux xo 7.3.9-olpcmodern-k73d61 #1 PREEMPT Sat Dec 19 04:34:19 PST 2026 i586 GNU/Linux
+--- MACs (expect 00:17:c4:2b:e7:47 and 00:10:60:33:29:e6) ---
+/sys/class/net/enp0s15f4u3/address = 00:10:60:33:29:e6
+/sys/class/net/lo/address = 00:00:00:00:00:00
+/sys/class/net/wlp0s15f5u1/address = 00:17:c4:2b:e7:47
+--- uptime ---
+ 04:52:42 up  7:34,  load average: 0.00, 0.00, 0.00
+
+=== DEBUGFS GPIO (DCONLOAD = cs5535-gpio line 11) ===
+UNAVAILABLE: debugfs gpio
+
+=== /proc/ioports (cs5535-gpio region) ===
+1000-10ff : cs5535-gpio
+    1000-10ff : cs5535-gpio
+1400-147f : cs5535-pms
+    1400-147f : cs5535-mfd
+  1480-14ff : CS5535 Audio
+1800-183f : cs5535-mfgpt
+    1800-183f : cs5535-mfgpt
+      1840-187f : cs5535-mfd
+18b0-18b7 : cs5535-smb
+    18b0-18b7 : CS5535 ACB0
+
+=== RAW CS5535 GPIO LOW BANK (bit 11; PORT READS ONLY) ===
+base (from ioports) = 1000
+OUTPUT_VAL (0x00) = ffffffff
+OUTPUT_ENABLE (0x04) = ffffffff
+OUTPUT_OPEN_DRAIN (0x08) = ffffffff
+OUTPUT_INVERT (0x0c) = ffffffff
+bit 11 (DCON_LOAD): see bits above -- OUTPUT_VAL bit11 = CPU driving level, OUTPUT_ENABLE bit11 = CPU drives when 1
+
+=== DCON SYSFS ===
+/sys/devices/platform/dcon/driver_override = (null)
+/sys/devices/platform/dcon/freeze = 0
+/sys/devices/platform/dcon/modalias = platform:dcon
+/sys/devices/platform/dcon/mode = 0069
+/sys/devices/platform/dcon/monochrome = 0
+/sys/devices/platform/dcon/resumeline = 898
+/sys/devices/platform/dcon/sleep = 0
+/sys/devices/platform/dcon/uevent = MODALIAS=platform:dcon
+
+=== LSPCI 00:01.1 (display; BARs) ===
+00:0f.0 Class 0601: 1022:2090
+00:01.1 Class 0300: 1022:2081
+00:0f.5 Class 0c03: 1022:2095
+00:0f.3 Class 0401: 1022:2093
+00:0c.1 Class 0805: 11ab:4101
+00:01.2 Class 1010: 1022:2082
+00:01.0 Class 0600: 1022:0028
+00:0f.4 Class 0c03: 1022:2094
+00:0c.2 Class 0400: 11ab:4102
+00:0c.0 Class 0501: 11ab:4100
+UNAVAILABLE: verbose lspci
+
+=== LX DC + VP REGISTERS (read-only /dev/mem; DC=BAR2+4*idx, VP=BAR3+8*idx per lxfb.h) ===
+BAR2 (DC) =    BAR3 (VP) = 
+UNAVAILABLE: BAR2/BAR3 not parsed
+
+=== FB0 CONTEXT ===
+bits_per_pixel
+blank
+console
+cursor
+dev
+device
+mode
+modes
+name
+pan
+fb0/stride = 2400
+fb0/bits_per_pixel = 16
+
+=== CAPTURE DONE (read-only; no register was written) ===
