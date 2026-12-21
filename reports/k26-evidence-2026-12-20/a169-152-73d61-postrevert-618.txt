@@ -1,0 +1,608 @@
+=== A-169 r1 baseline capture ===
+date: 2026-12-21 07:11:52 UTC
+kernel: Linux xo 6.18.68-olpcmodern #1 Sat Dec 19 05:09:47 PST 2026 i586 GNU/Linux
+uptime_s: 183.70
+
+--- lsmod ---
+Module                  Size  Used by    Tainted: G S
+olpc_dcon              12288  0 
+usb8xxx                12288  0 
+libertas               40960  1 usb8xxx
+
+--- ls -d /sys/bus/*/drivers/* ---
+/sys/bus/faux/drivers/faux_driver
+/sys/bus/gpio/drivers/gpio_stub_drv
+/sys/bus/hid/drivers/a4tech
+/sys/bus/hid/drivers/belkin
+/sys/bus/hid/drivers/cherry
+/sys/bus/hid/drivers/chicony
+/sys/bus/hid/drivers/cypress
+/sys/bus/hid/drivers/ezkey
+/sys/bus/hid/drivers/hid-generic
+/sys/bus/hid/drivers/itetech
+/sys/bus/hid/drivers/kensington
+/sys/bus/hid/drivers/microsoft
+/sys/bus/hid/drivers/monterey
+/sys/bus/hid/drivers/redragon
+/sys/bus/i2c/drivers/dummy
+/sys/bus/i2c/drivers/olpc_dcon
+/sys/bus/mdio_bus/drivers/Asix Electronics AX88772A
+/sys/bus/mdio_bus/drivers/Asix Electronics AX88772C
+/sys/bus/mdio_bus/drivers/Asix Electronics AX88796B
+/sys/bus/mdio_bus/drivers/Generic Clause 45 PHY
+/sys/bus/mdio_bus/drivers/Generic PHY
+/sys/bus/mdio_bus/drivers/Microchip LAN8742
+/sys/bus/mdio_bus/drivers/SMSC LAN8187
+/sys/bus/mdio_bus/drivers/SMSC LAN83C185
+/sys/bus/mdio_bus/drivers/SMSC LAN8700
+/sys/bus/mdio_bus/drivers/SMSC LAN8710!LAN8720
+/sys/bus/mdio_bus/drivers/SMSC LAN8740
+/sys/bus/mdio_bus/drivers/SMSC LAN911x Internal PHY
+/sys/bus/mmc/drivers/mmcblk
+/sys/bus/nvmem-layout/drivers/fixed-layout
+/sys/bus/pci/drivers/8250_lpss
+/sys/bus/pci/drivers/8250_mid
+/sys/bus/pci/drivers/8250_pericom
+/sys/bus/pci/drivers/Geode LX AES
+/sys/bus/pci/drivers/cs5535-mfd
+/sys/bus/pci/drivers/ehci-pci
+/sys/bus/pci/drivers/exar_serial
+/sys/bus/pci/drivers/iosf_mbi_pci
+/sys/bus/pci/drivers/lxfb
+/sys/bus/pci/drivers/ohci-pci
+/sys/bus/pci/drivers/sdhci-pci
+/sys/bus/pci/drivers/serial
+/sys/bus/pci/drivers/snd_cs5535audio
+/sys/bus/platform/drivers/alarmtimer
+/sys/bus/platform/drivers/cs5535-gpio
+/sys/bus/platform/drivers/cs5535-mfgpt
+/sys/bus/platform/drivers/cs5535-pms
+/sys/bus/platform/drivers/cs5535-smb
+/sys/bus/platform/drivers/i8042
+/sys/bus/platform/drivers/olpc-battery
+/sys/bus/platform/drivers/olpc-ec
+/sys/bus/platform/drivers/olpc-xo1-pm-acpi
+/sys/bus/platform/drivers/olpc-xo1-sci-acpi
+/sys/bus/platform/drivers/pwrseq_emmc
+/sys/bus/platform/drivers/pwrseq_simple
+/sys/bus/platform/drivers/ramoops
+/sys/bus/platform/drivers/rtc_cmos
+/sys/bus/platform/drivers/serial8250
+/sys/bus/platform/drivers/simple-pm-bus
+/sys/bus/scsi/drivers/sd
+/sys/bus/serial-base/drivers/ctrl
+/sys/bus/serial-base/drivers/port
+/sys/bus/serio/drivers/atkbd
+/sys/bus/serio/drivers/psmouse
+/sys/bus/usb-serial/drivers/ch341-uart
+/sys/bus/usb-serial/drivers/cp210x
+/sys/bus/usb-serial/drivers/ftdi_sio
+/sys/bus/usb-serial/drivers/pl2303
+/sys/bus/usb/drivers/asix
+/sys/bus/usb/drivers/ax88179_178a
+/sys/bus/usb/drivers/cdc_ether
+/sys/bus/usb/drivers/cdc_ncm
+/sys/bus/usb/drivers/cdc_subset
+/sys/bus/usb/drivers/ch341
+/sys/bus/usb/drivers/cp210x
+/sys/bus/usb/drivers/dm9601
+/sys/bus/usb/drivers/ftdi_sio
+/sys/bus/usb/drivers/hub
+/sys/bus/usb/drivers/net1080
+/sys/bus/usb/drivers/pegasus
+/sys/bus/usb/drivers/pl2303
+/sys/bus/usb/drivers/r8152
+/sys/bus/usb/drivers/r8152-cfgselector
+/sys/bus/usb/drivers/r8153_ecm
+/sys/bus/usb/drivers/rtl8150
+/sys/bus/usb/drivers/smsc95xx
+/sys/bus/usb/drivers/usb
+/sys/bus/usb/drivers/usb-storage
+/sys/bus/usb/drivers/usb8xxx
+/sys/bus/usb/drivers/usbfs
+/sys/bus/usb/drivers/usbhid
+/sys/bus/usb/drivers/zaurus
+
+--- platform devices -> driver ---
+/sys/bus/platform/devices/0.battery -> ../../../bus/platform/drivers/olpc-battery
+/sys/bus/platform/devices/alarmtimer.0.auto -> ../../../../../../bus/platform/drivers/alarmtimer
+/sys/bus/platform/devices/cs5535-gpio -> ../../../../bus/platform/drivers/cs5535-gpio
+/sys/bus/platform/devices/cs5535-mfgpt -> ../../../../bus/platform/drivers/cs5535-mfgpt
+/sys/bus/platform/devices/cs5535-pms -> ../../../../bus/platform/drivers/cs5535-pms
+/sys/bus/platform/devices/cs5535-smb -> ../../../../bus/platform/drivers/cs5535-smb
+/sys/bus/platform/devices/dcon -> NONE
+/sys/bus/platform/devices/i8042 -> ../../../bus/platform/drivers/i8042
+/sys/bus/platform/devices/olpc-ec -> ../../../bus/platform/drivers/olpc-ec
+/sys/bus/platform/devices/olpc-xo1 -> NONE
+/sys/bus/platform/devices/olpc-xo1-pm-acpi -> ../../../../bus/platform/drivers/olpc-xo1-pm-acpi
+/sys/bus/platform/devices/olpc-xo1-sci-acpi -> ../../../../bus/platform/drivers/olpc-xo1-sci-acpi
+/sys/bus/platform/devices/pcspkr -> NONE
+/sys/bus/platform/devices/rtc_cmos -> ../../../bus/platform/drivers/rtc_cmos
+/sys/bus/platform/devices/serial8250 -> ../../../bus/platform/drivers/serial8250
+/sys/bus/platform/devices/xo1-rfkill -> NONE
+
+--- dmesg | grep -iE 'suspend|resume|PM:|cs5535|gpio|smb|i2c' ---
+[    0.379431] cs5535-gpio cs5535-gpio: reserved resource region [io  0x1000-0x10ff]
+[    0.379492] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.389878] cs5535-mfgpt cs5535-mfgpt: reserved resource region [io  0x1800-0x183f]
+[    0.389926] cs5535-mfgpt cs5535-mfgpt: 8 MFGPT timers available
+[    0.404377] cs5535-mfd 0000:00:0f.0: 4 devices registered.
+[    0.516212] cs5535-smb cs5535-smb: SCx200 device 'CS5535 ACB0' registered
+[    0.560924] cs5535-mfgpt cs5535-mfgpt: registered timer 0
+[    0.560984] cs5535-clockevt: Registering MFGPT timer as a clock event, using IRQ 7
+[    0.564628] snd_cs5535audio 0000:00:0f.3: Failure reading codec reg 0x7e, Last value=0x7e805368
+[    0.577709] snd_cs5535audio 0000:00:0f.3: Failure reading codec reg 0x7e, Last value=0x7e805368
+[    0.805184]   #0: CS5535 Audio cs5535audio at 0x1480, irq 5
+
+--- dmesg FULL (timeline reference for the leg) ---
+[    0.000000] unchecked MSR access error: RDMSR from 0x8b at rIP: 0xc1886473 (microcode_loader_disabled+0x3b/0x5c)
+[    0.000000] Call Trace:
+[    0.000000]  <IRQ>
+[    0.000000]  ? sched_balance_rq+0x4e2/0x898
+[    0.000000]  </IRQ>
+[    0.000000] Linux version 6.18.68-olpcmodern (redacted@smarty) (i586-buildroot-linux-musl-gcc.br_real (Buildroot 2026.02.3-dirty) 14.3.0, GNU ld (GNU Binutils) 2.44) #1 Sat Dec 19 05:09:47 PST 2026
+[    0.000000] OFW detected in memory, cif @ 0xff83ae68 (reserving top 8MB)
+[    0.000000] Reserving virtual address space above 0xff800000 (rounded to 0xff800000)
+[    0.000000] x86 CPU feature dependency check failure: CPU0 has 'cmov' enabled but 'fxsr' disabled. Kernel might be fine, but no guarantees.
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e801: [mem 0x0000000000000000-0x000000000009efff] usable
+[    0.000000] BIOS-e801: [mem 0x0000000000100000-0x000000000ebfffff] usable
+[    0.000000] Notice: NX (Execute Disable) protection missing in CPU!
+[    0.000000] Legacy DMI 2.1 present.
+[    0.000000] DMI: OLPC XO/XO, BIOS OLPC Ver 1.00.01 06/11/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] tsc: Fast TSC calibration using PIT
+[    0.000000] tsc: Detected 430.947 MHz processor
+[    0.000046] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+[    0.000084] e820: remove [mem 0x000a0000-0x000fffff] usable
+[    0.000117] last_pfn = 0xec00 max_arch_pfn = 0x100000
+[    0.000134] MTRRs disabled (not available)
+[    0.000145] x86/PAT: PAT not supported by the CPU.
+[    0.000158] x86/PAT: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+[    0.000260] initial memory mapped: [mem 0x00000000-0x01bfffff]
+[    0.000594] 236MB LOWMEM available.
+[    0.000605]   mapped low ram: 0 - 0ec00000
+[    0.000616]   low ram: 0 - 0ec00000
+[    0.108758] PROM DT: Built device tree with 69632 bytes of memory.
+[    0.108774] Zone ranges:
+[    0.108780]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.108804]   Normal   [mem 0x0000000001000000-0x000000000ebfffff]
+[    0.108826] Movable zone start for each node
+[    0.108833] Early memory node ranges
+[    0.108840]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.108859]   node   0: [mem 0x0000000000100000-0x000000000ebfffff]
+[    0.108879] Initmem setup node 0 [mem 0x0000000000001000-0x000000000ebfffff]
+[    0.108948] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.109606] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.118724] [mem 0x0ec00000-0xffffffff] available for PCI devices
+[    0.118905] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.119072] pcpu-alloc: s0 r0 d32768 u32768 alloc=1*32768
+[    0.119100] pcpu-alloc: [0] 0 
+[    0.119176] Kernel command line: console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6
+[    0.119722] printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+[    0.120076] Dentry cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.120264] Inode-cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.120329] Built 1 zonelists, mobility grouping on.  Total pages: 60318
+[    0.120348] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.131749] Checking if this processor honours the WP bit even in supervisor mode...Ok.
+[    0.132186] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.132636] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.133278] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.133661] Console: colour EGA 80x25
+[    0.133686] printk: legacy console [tty0] enabled
+[    0.134471] printk: legacy console [ttyS0] enabled
+[    0.209354] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x6363bb721d, max_idle_ns: 440795218859 ns
+[    0.209392] Calibrating delay loop (skipped), value calculated using timer frequency.. 861.89 BogoMIPS (lpj=1723788)
+[    0.209481] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.209505] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.209536] CPU: Geode(TM) Integrated Processor by AMD PCS (family: 0x5, model: 0xa, stepping: 0x2)
+[    0.209592] mitigations: Enabled attack vectors: SMT mitigations: off
+[    0.209627] Speculative Store Bypass: Vulnerable
+[    0.209648] Spectre V2 : Vulnerable
+[    0.209667] Spectre V1 : Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+[    0.209701] x86/fpu: x87 FPU will use FSAVE
+[    0.214335] pid_max: default: 32768 minimum: 301
+[    0.214664] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.214708] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.216812] Performance Events: no PMU driver, software events only.
+[    0.217021] signal: max sigframe size: 928
+[    0.217529] Memory: 228528K/241272K available (6026K kernel code, 726K rwdata, 1836K rodata, 412K init, 248K bss, 12208K reserved, 0K cma-reserved)
+[    0.218128] devtmpfs: initialized
+[    0.225680] posixtimers hash table entries: 512 (order: 0, 2048 bytes, linear)
+[    0.225738] futex hash table entries: 256 (3072 bytes on 1 NUMA nodes, total 3 KiB, linear).
+[    0.228324] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.228722] OLPC board revision C2
+[    0.230676] clocksource: pit: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1601818034827 ns
+[    0.230924] olpc-xo1-rtc: Initializing OLPC XO-1 RTC
+[    0.232788] PCI: Using configuration type OLPC XO-1
+[    0.235933] SCSI subsystem initialized
+[    0.237814] usbcore: registered new interface driver usbfs
+[    0.237910] usbcore: registered new interface driver hub
+[    0.237993] usbcore: registered new device driver usb
+[    0.238197] pps_core: LinuxPPS API ver. 1 registered
+[    0.238216] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.238268] PTP clock support registered
+[    0.241407] Advanced Linux Sound Architecture Driver Initialized.
+[    0.243536] PCI: Probing PCI hardware
+[    0.243560] PCI: root bus 00: using default resources
+[    0.243582] PCI: Probing PCI hardware (bus 00)
+[    0.244151] PCI host bridge to bus 0000:00
+[    0.244177] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.244215] pci_bus 0000:00: root bus resource [mem 0x00000000-0xffffffff]
+[    0.244250] pci_bus 0000:00: No busn resource found for root bus, will use [bus 00-ff]
+[    0.244340] pci 0000:00:01.0: [1022:0028] type 00 class 0x060000 conventional PCI endpoint
+[    0.244845] pci 0000:00:01.1: [1022:2081] type 00 class 0x030000 conventional PCI endpoint
+[    0.244906] pci 0000:00:01.1: BAR 0 [mem 0xfd000000-0xfdffffff]
+[    0.244943] pci 0000:00:01.1: BAR 1 [mem 0xfe000000-0xfe003fff]
+[    0.244980] pci 0000:00:01.1: BAR 2 [mem 0xfe004000-0xfe007fff]
+[    0.245015] pci 0000:00:01.1: BAR 3 [mem 0xfe008000-0xfe00bfff]
+[    0.245051] pci 0000:00:01.1: BAR 4 [mem 0xfe00c000-0xfe00ffff]
+[    0.245107] pci 0000:00:01.1: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.245514] pci 0000:00:01.2: [1022:2082] type 00 class 0x101000 conventional PCI endpoint
+[    0.245573] pci 0000:00:01.2: BAR 0 [mem 0xfe010000-0xfe013fff]
+[    0.245975] pci 0000:00:0c.0: [11ab:4100] type 00 class 0x050101 conventional PCI endpoint
+[    0.246058] pci 0000:00:0c.0: BAR 0 [mem 0xfe020000-0xfe023fff]
+[    0.246493] pci 0000:00:0c.1: [11ab:4101] type 00 class 0x080501 conventional PCI endpoint
+[    0.246575] pci 0000:00:0c.1: BAR 0 [mem 0xfe024000-0xfe027fff]
+[    0.246669] pci 0000:00:0c.1: supports D1
+[    0.246697] pci 0000:00:0c.1: PME# supported from D0 D3hot
+[    0.247118] pci 0000:00:0c.2: [11ab:4102] type 00 class 0x040001 conventional PCI endpoint
+[    0.247199] pci 0000:00:0c.2: BAR 0 [mem 0xfe028000-0xfe02bfff]
+[    0.247622] pci 0000:00:0f.0: [1022:2090] type 00 class 0x060100 conventional PCI endpoint
+[    0.247680] pci 0000:00:0f.0: BAR 0 [io  0x18b0-0x18b7]
+[    0.247715] pci 0000:00:0f.0: BAR 1 [io  0x1000-0x10ff]
+[    0.247749] pci 0000:00:0f.0: BAR 2 [io  0x1800-0x183f]
+[    0.247783] pci 0000:00:0f.0: BAR 3 [io  0x1880-0x189f]
+[    0.247818] pci 0000:00:0f.0: BAR 4 [io  0x1400-0x147f]
+[    0.247852] pci 0000:00:0f.0: BAR 5 [io  0x1840-0x187f]
+[    0.248273] pci 0000:00:0f.3: [1022:2093] type 00 class 0x040100 conventional PCI endpoint
+[    0.248331] pci 0000:00:0f.3: BAR 0 [io  0x1480-0x14ff]
+[    0.248712] pci 0000:00:0f.4: [1022:2094] type 00 class 0x0c0310 conventional PCI endpoint
+[    0.248771] pci 0000:00:0f.4: BAR 0 [mem 0xfe01a000-0xfe01afff]
+[    0.248835] pci 0000:00:0f.4: PME# supported from D0 D3hot D3cold
+[    0.249249] pci 0000:00:0f.5: [1022:2095] type 00 class 0x0c0320 conventional PCI endpoint
+[    0.249308] pci 0000:00:0f.5: BAR 0 [mem 0xfe01b000-0xfe01bfff]
+[    0.249414] pci 0000:00:0f.5: PME# supported from D0 D3hot D3cold
+[    0.249833] pci_bus 0000:00: busn_res: [bus 00-ff] end is updated to 00
+[    0.251671] PCI: pci_cache_line_size set to 32 bytes
+[    0.251744] e820: reserve RAM buffer [mem 0x0009f000-0x0009ffff]
+[    0.251772] e820: reserve RAM buffer [mem 0x0ec00000-0x0fffffff]
+[    0.252131] pci 0000:00:01.1: vgaarb: setting as boot VGA device
+[    0.252164] pci 0000:00:01.1: vgaarb: bridge control possible
+[    0.252189] pci 0000:00:01.1: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.252231] vgaarb: loaded
+[    0.252664] clocksource: Switched to clocksource tsc-early
+[    0.267559] NET: Registered PF_INET protocol family
+[    0.268051] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.270869] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.270933] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.270982] TCP established hash table entries: 2048 (order: 1, 8192 bytes, linear)
+[    0.271063] TCP bind hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.271151] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.271324] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.271387] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.271674] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.277925] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.277972] pci_bus 0000:00: resource 5 [mem 0x00000000-0xffffffff]
+[    0.278258] PCI: CLS 32 bytes, default 32
+[    0.280460] Initialise system trusted keyrings
+[    0.285379] workingset: timestamp_bits=30 max_order=16 bucket_order=0
+[    0.286288] NET: Registered PF_ALG protocol family
+[    0.286323] Key type asymmetric registered
+[    0.290544] Asymmetric key parser 'x509' registered
+[    0.295523] Asymmetric key parser 'pkcs8' registered
+[    0.300681] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 250)
+[    0.301064] lxfb 0000:00:01.1: vgaarb: deactivate vga console
+[    0.301514] Console: switching to colour dummy device 80x25
+[    0.302265] lxfb 0000:00:01.1: 16384 KB of video memory at 0xfd000000
+[    0.345692] Console: switching to colour frame buffer device 100x40
+[    0.368702] fb0: Geode LX frame buffer device
+[    0.369318] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.369870] serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.373307] AMD Geode RNG detected
+[    0.374545] random: crng init done
+[    0.378997] zram: Added device: zram0
+[    0.379431] cs5535-gpio cs5535-gpio: reserved resource region [io  0x1000-0x10ff]
+[    0.379492] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.389878] cs5535-mfgpt cs5535-mfgpt: reserved resource region [io  0x1800-0x183f]
+[    0.389926] cs5535-mfgpt cs5535-mfgpt: 8 MFGPT timers available
+[    0.390270] OLPC XO-1 support registered
+[    0.390913] input: Power Button as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input0
+[    0.391244] input: EBook Switch as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input1
+[    0.391565] input: Lid Switch as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input2
+[    0.400153] olpc-xo1-sci-acpi olpc-xo1-sci-acpi: SCI is mapped to IRQ 3
+[    0.404377] cs5535-mfd 0000:00:0f.0: 4 devices registered.
+[    0.406002] pegasus: Pegasus/Pegasus II USB Ethernet driver
+[    0.406118] usbcore: registered new interface driver pegasus
+[    0.406237] usbcore: registered new interface driver rtl8150
+[    0.406308] usbcore: registered new device driver r8152-cfgselector
+[    0.406416] usbcore: registered new interface driver r8152
+[    0.406527] usbcore: registered new interface driver asix
+[    0.406637] usbcore: registered new interface driver ax88179_178a
+[    0.406756] usbcore: registered new interface driver cdc_ether
+[    0.406888] usbcore: registered new interface driver dm9601
+[    0.407000] usbcore: registered new interface driver smsc95xx
+[    0.407110] usbcore: registered new interface driver net1080
+[    0.407229] usbcore: registered new interface driver cdc_subset
+[    0.407340] usbcore: registered new interface driver zaurus
+[    0.407457] usbcore: registered new interface driver cdc_ncm
+[    0.407569] usbcore: registered new interface driver r8153_ecm
+[    0.407905] ohci-pci 0000:00:0f.4: OHCI PCI host controller
+[    0.407964] ohci-pci 0000:00:0f.4: new USB bus registered, assigned bus number 1
+[    0.408245] ohci-pci 0000:00:0f.4: irq 10, io mem 0xfe01a000
+[    0.497332] hub 1-0:1.0: USB hub found
+[    0.497424] hub 1-0:1.0: 4 ports detected
+[    0.499114] usbcore: registered new interface driver usb-storage
+[    0.499350] usbcore: registered new interface driver ch341
+[    0.499418] usbserial: USB Serial support registered for ch341-uart
+[    0.499516] usbcore: registered new interface driver cp210x
+[    0.499581] usbserial: USB Serial support registered for cp210x
+[    0.499707] usbcore: registered new interface driver ftdi_sio
+[    0.499772] usbserial: USB Serial support registered for FTDI USB Serial Device
+[    0.499999] usbcore: registered new interface driver pl2303
+[    0.500064] usbserial: USB Serial support registered for pl2303
+[    0.508434] ehci-pci 0000:00:0f.5: EHCI Host Controller
+[    0.508499] ehci-pci 0000:00:0f.5: new USB bus registered, assigned bus number 2
+[    0.508656] ehci-pci 0000:00:0f.5: irq 10, io mem 0xfe01b000
+[    0.512930] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.512982] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    0.515598] rtc_cmos rtc_cmos: registered as rtc0
+[    0.515696] rtc_cmos rtc_cmos: setting system clock to 2026-12-21T07:08:49 UTC (1797836929)
+[    0.515868] rtc_cmos rtc_cmos: alarms up to one year, y3k, 114 bytes nvram
+[    0.516212] cs5535-smb cs5535-smb: SCx200 device 'CS5535 ACB0' registered
+[    0.521327] sdhci: Secure Digital Host Controller Interface driver
+[    0.521355] sdhci: Copyright(c) Pierre Ossman
+[    0.521719] ehci-pci 0000:00:0f.5: USB 2.0 started, EHCI 1.00
+[    0.523258] hub 2-0:1.0: USB hub found
+[    0.523356] hub 2-0:1.0: 4 ports detected
+[    0.524713] sdhci-pci 0000:00:0c.1: SDHCI controller found [11ab:4101] (rev 10)
+[    0.525021] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vmmc)
+[    0.534574] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vqmmc)
+[    0.544165] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vqmmc2)
+[    0.553837] mmc0 bounce up to 128 segments into one, max segment size 65536 bytes
+[    0.554155] Geode LX AES 0000:00:01.2: GEODE AES engine enabled.
+[    0.560924] cs5535-mfgpt cs5535-mfgpt: registered timer 0
+[    0.560984] cs5535-clockevt: Registering MFGPT timer as a clock event, using IRQ 7
+[    0.562732] usbcore: registered new interface driver usbhid
+[    0.562755] usbhid: USB HID core driver
+[    0.564628] snd_cs5535audio 0000:00:0f.3: Failure reading codec reg 0x7e, Last value=0x7e805368
+[    0.577709] snd_cs5535audio 0000:00:0f.3: Failure reading codec reg 0x7e, Last value=0x7e805368
+[    0.595972] mmc0: SDHCI controller on PCI [0000:00:0c.1] using DMA
+[    0.598484] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input3
+[    0.603382] NET: Registered PF_INET6 protocol family
+[    0.605821] Segment Routing with IPv6
+[    0.605821] In-situ OAM (IOAM) with IPv6
+[    0.605821] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.605821] NET: Registered PF_PACKET protocol family
+[    0.605821] microcode: AMD CPU family 0x5 not supported
+[    0.624188] sched_clock: Marking stable (548733430, 72117121)->(624044560, -3194009)
+[    0.624269] Loading compiled-in X.509 certificates
+[    0.657772] hub 1-0:1.0: USB hub found
+[    0.659058] hub 1-0:1.0: 4 ports detected
+[    0.686491] netconsole: network logging started
+[    0.686678] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    0.747029] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    0.791667] usb 2-1: new high-speed USB device number 2 using ehci-pci
+[    0.797233] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    0.805166] ALSA device list:
+[    0.805184]   #0: CS5535 Audio cs5535audio at 0x1480, irq 5
+[    0.817180] check access for rdinit=/init failed: -2, ignoring
+[    0.823760] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    0.833225] cfg80211: failed to load regulatory.db
+[    1.012601] mmc0: new high speed SDHC card at address aaaa
+[    1.014526] mmcblk0: mmc0:aaaa SD32G 29.7 GiB
+[    1.016944]  mmcblk0: p1 p2 p3
+[    1.073937] psmouse serio1: hgpk: ID: 67 00 50
+[    1.073978] psmouse serio1: hgpk: OLPC touchpad revision 0x50
+[    1.202431] usb 2-2: new high-speed USB device number 3 using ehci-pci
+[    1.303088] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x6363bb721d, max_idle_ns: 440795218859 ns
+[    1.303137] clocksource: Switched to clocksource tsc
+[    1.504481] input: OLPC HGPK ALPS HGPK as /devices/platform/i8042/serio1/input/input5
+[    1.972753] asix 2-2:1.0 (unnamed net_device) (uninitialized): PHY [usb-002:003:10] driver [Asix Electronics AX88772A] (irq=POLL)
+[    2.018244] Asix Electronics AX88772A usb-002:003:10: attached PHY driver (mii_bus:phy_addr=usb-002:003:10, irq=POLL)
+[    2.019422] asix 2-2:1.0 eth0: register 'asix' at usb-0000:00:0f.5-2, ASIX AX88772 USB 2.0 Ethernet, 10:9a:dd:42:c6:4d
+[    2.114827] EXT4-fs (mmcblk0p2): mounted filesystem d7dad06f-2115-45c9-9a75-3273830249be r/w with ordered data mode. Quota mode: disabled.
+[    2.114943] VFS: Mounted root (ext4 filesystem) on device 179:2.
+[    2.115973] devtmpfs: mounted
+[    2.117338] Freeing unused kernel image (initmem) memory: 412K
+[    2.118233] Write protecting kernel text and read-only data: 7864k
+[    2.118273] Run /sbin/init as init process
+[    2.118291]   with arguments:
+[    2.118305]     /sbin/init
+[    2.118322]   with environment:
+[    2.118337]     HOME=/
+[    2.118353]     TERM=linux
+[    2.271166] EXT4-fs (mmcblk0p2): re-mounted d7dad06f-2115-45c9-9a75-3273830249be.
+[    2.458197] usb 1-3: new full-speed USB device number 2 using ohci-pci
+[    2.509593] EXT4-fs (mmcblk0p3): mounted filesystem f43529c0-dfbb-4144-8281-6617c22d1528 r/w with ordered data mode. Quota mode: disabled.
+[    2.697170] ftdi_sio 1-3:1.0: FTDI USB Serial Device converter detected
+[    2.697412] usb 1-3: Detected FT232R
+[    2.703341] usb 1-3: FTDI USB Serial Device converter now attached to ttyUSB0
+[    2.712584] printk: legacy console [ttyUSB0] enabled
+[    2.739521] zram0: detected capacity change from 0 to 229480
+[    2.755142] Adding 114736k swap on /dev/zram0.  Priority:-2 extents:1 across:114736k SS
+[    3.317494] usb 2-4: new high-speed USB device number 5 using ehci-pci
+[    3.476990] usb-storage 2-4:1.0: USB Mass Storage device detected
+[    3.478591] scsi host0: usb-storage 2-4:1.0
+[    4.500640] scsi 0:0:0:0: Direct-Access     Kingston DataTraveler 3.0 0000 PQ: 0 ANSI: 4
+[    4.541198] sd 0:0:0:0: [sda] 60538881 512-byte logical blocks: (31.0 GB/28.9 GiB)
+[    4.565078] sd 0:0:0:0: [sda] Write Protect is off
+[    4.579033] sd 0:0:0:0: [sda] Mode Sense: 23 00 00 00
+[    4.580589] sd 0:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[    4.623869] sd 0:0:0:0: [sda] Attached SCSI removable disk
+[   15.973864] udevd[135]: starting version 3.2.14
+[   16.085484] udevd[135]: starting eudev-3.2.14
+[   17.072869] usbcore: registered new interface driver usb8xxx
+[   17.092426] asix 2-2:1.0 enp0s15f5u2: renamed from eth0
+[   17.609715] olpc_dcon: loading out-of-tree module taints kernel.
+[   17.633738] olpc_dcon 0-000d: DCON version 2
+[   17.636829] olpc_dcon 0-000d: display was frozen by firmware; released
+[   17.639229] olpc_dcon 0-000d: ready (XO-1, freeze disabled)
+[   17.870877] usb8xxx: Firmware ready event received
+[   17.871941] usb8xxx 2-1:1.0 (unnamed net_device) (uninitialized): 00:17:c4:0d:43:29, fw 5.110.22p23, cap 0x000003a3
+[   17.876177] usb8xxx 2-1:1.0 wlan0: Marvell WLAN 802.11 adapter
+[   17.884817] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0074 failed: 2
+[   17.884886] usb8xxx 2-1:1.0 wlan0: Firmware does not seem to support PS mode
+[   17.885740] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0043 failed: 1
+[   17.885801] usb8xxx 2-1:1.0 wlan0: HOST_SLEEP_CFG failed 1
+[   17.908759] usb8xxx 2-1:1.0 wlp0s15f5u1: renamed from wlan0
+[   18.380690] msr: Write to unrecognized MSR 0xa0002001 by Xorg (pid: 197).
+[   18.387761] msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+[   22.537674] asix 2-2:1.0 enp0s15f5u2: configuring for phy/internal link mode
+[   24.889709] asix 2-2:1.0 enp0s15f5u2: Link is Up - 100Mbps/Full - flow control rx/tx
+[   32.172466] usb8xxx 2-1:1.0 wlp0s15f5u1: command 0x0006 timed out
+[   32.172577] usb8xxx 2-1:1.0 wlp0s15f5u1: Timeout submitting command 0x0006
+[   32.172628] Resetting OLPC wireless via EC...
+[   32.180159] usb8xxx 2-1:1.0 wlp0s15f5u1: PREP_CMD: command 0x0006 failed: -110
+[   32.180513] usb 2-1: USB disconnect, device number 2
+[   32.187509] usb8xxx 2-1:1.0 wlp0s15f5u1: DNLD_CMD: hw_host_to_card failed: -19
+[   32.187591] usb8xxx 2-1:1.0 wlp0s15f5u1: DNLD_CMD: hw_host_to_card failed: -19
+[   32.187652] usb8xxx 2-1:1.0 wlp0s15f5u1: PREP_CMD: command 0x0006 failed: -19
+[   32.547487] usb 2-1: new high-speed USB device number 6 using ehci-pci
+[   33.425880] usb8xxx: Firmware ready event received
+[   33.427170] usb8xxx 2-1:1.0 (unnamed net_device) (uninitialized): 00:17:c4:0d:43:29, fw 5.110.22p23, cap 0x000003a3
+[   33.432537] usb8xxx 2-1:1.0 wlan0: Marvell WLAN 802.11 adapter
+[   33.481201] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0074 failed: 2
+[   33.481279] usb8xxx 2-1:1.0 wlan0: Firmware does not seem to support PS mode
+[   33.485950] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0043 failed: 1
+[   33.486021] usb8xxx 2-1:1.0 wlan0: HOST_SLEEP_CFG failed 1
+[   33.502993] usb8xxx 2-1:1.0 wlp0s15f5u1: renamed from wlan0
+
+--- /proc/ioports ---
+0000-001f : dma1
+0020-0021 : pic1
+0040-0043 : timer0
+0050-0053 : timer1
+0060-0060 : keyboard
+0064-0064 : keyboard
+0070-0071 : rtc_cmos
+  0070-0071 : rtc0
+0080-008f : dma page reg
+00a0-00a1 : pic2
+00c0-00df : dma2
+00f0-00ff : fpu
+03c0-03df : ega
+03f8-03ff : serial
+0cf8-0cff : PCI conf1
+1000-10ff : cs5535-gpio
+  1000-10ff : 0000:00:0f.0
+    1000-10ff : cs5535-gpio
+1400-147f : cs5535-pms
+  1400-147f : 0000:00:0f.0
+    1400-147f : cs5535-mfd
+1480-14ff : 0000:00:0f.3
+  1480-14ff : CS5535 Audio
+1800-183f : cs5535-mfgpt
+  1800-183f : 0000:00:0f.0
+    1800-183f : cs5535-mfgpt
+1840-187f : olpc-xo1-sci-acpi
+  1840-187f : olpc-xo1-pm-acpi
+    1840-187f : 0000:00:0f.0
+      1840-187f : cs5535-mfd
+1880-189f : 0000:00:0f.0
+18b0-18b7 : cs5535-smb
+  18b0-18b7 : 0000:00:0f.0
+    18b0-18b7 : CS5535 ACB0
+
+--- CS5536 GPIO one-shot dump (base from ioports, HEX; 32 bytes) ---
+base = 0x1000
+0000000 36ffc900 36e5c91a ffff0000 ffff0000
+0000016 3effc100 ffff0000 1d3ae2c5 ffdf0020
+0000032
+(word0=+0x00 low OUTPUT_VAL, word1=+0x04 low OUTPUT_ENABLE, word2=+0x08 OPEN_DRAIN, word3=+0x0c INVERT; words 4-7 = +0x10..0x1c)
+
+--- DCON sysfs ---
+/sys/devices/platform/dcon/driver_override = (null)
+/sys/devices/platform/dcon/freeze = 0
+/sys/devices/platform/dcon/modalias = platform:dcon
+/sys/devices/platform/dcon/mode = 0069
+/sys/devices/platform/dcon/monochrome = 0
+/sys/devices/platform/dcon/resumeline = 898
+/sys/devices/platform/dcon/sleep = 0
+/sys/devices/platform/dcon/uevent = MODALIAS=platform:dcon
+
+--- Xorg log identity lines ---
+[/var/log/Xorg.0.0.log]
+X.Org X Server 1.21.1.23
+[    18.219] (==) Matched geode as autoconfigured driver 0
+[    18.220] (==) Matched modesetting as autoconfigured driver 1
+[    18.220] (==) Matched fbdev as autoconfigured driver 2
+[    18.220] (II) LoadModule: "geode"
+[    18.224] (II) Loading /usr/lib/xorg/modules/drivers/geode_drv.so
+[    18.242] (II) Module geode: vendor="X.Org Foundation"
+[    18.242] (II) LoadModule: "modesetting"
+[    18.243] (II) Loading /usr/lib/xorg/modules/drivers/modesetting_drv.so
+[    18.251] (II) Module modesetting: vendor="X.Org Foundation"
+[    18.251] (II) LoadModule: "fbdev"
+[    18.252] (II) Loading /usr/lib/xorg/modules/drivers/fbdev_drv.so
+[    18.256] (II) Module fbdev: vendor="X.Org Foundation"
+[    18.256] (II) LoadModule: "vesa"
+[    18.259] (II) GEODE: Driver for AMD Geode Chipsets: Geode LX, Geode GX
+[    18.260] (II) modesetting: Driver for Modesetting Kernel Drivers: kms
+[    18.260] (II) FBDEV: driver for framebuffer: fbdev
+[    18.261] (WW) Falling back to old probe method for modesetting
+[    18.261] (WW) Falling back to old probe method for fbdev
+[    18.261] (II) Loading sub module "fbdevhw"
+[    18.261] (II) LoadModule: "fbdevhw"
+[    18.262] (II) Loading /usr/lib/xorg/modules/libfbdevhw.so
+[    18.265] (II) Module fbdevhw: vendor="X.Org Foundation"
+[    18.266] (II) LoadModule: "vgahw"
+[    18.271] (II) GEODE(0): Creating default Display subsection in Screen section
+[/tmp/Xorg.0.0.log]
+X.Org X Server 1.21.1.23
+[    18.219] (==) Matched geode as autoconfigured driver 0
+[    18.220] (==) Matched modesetting as autoconfigured driver 1
+[    18.220] (==) Matched fbdev as autoconfigured driver 2
+[    18.220] (II) LoadModule: "geode"
+[    18.224] (II) Loading /usr/lib/xorg/modules/drivers/geode_drv.so
+[    18.242] (II) Module geode: vendor="X.Org Foundation"
+[    18.242] (II) LoadModule: "modesetting"
+[    18.243] (II) Loading /usr/lib/xorg/modules/drivers/modesetting_drv.so
+[    18.251] (II) Module modesetting: vendor="X.Org Foundation"
+[    18.251] (II) LoadModule: "fbdev"
+[    18.252] (II) Loading /usr/lib/xorg/modules/drivers/fbdev_drv.so
+[    18.256] (II) Module fbdev: vendor="X.Org Foundation"
+[    18.256] (II) LoadModule: "vesa"
+[    18.259] (II) GEODE: Driver for AMD Geode Chipsets: Geode LX, Geode GX
+[    18.260] (II) modesetting: Driver for Modesetting Kernel Drivers: kms
+[    18.260] (II) FBDEV: driver for framebuffer: fbdev
+[    18.261] (WW) Falling back to old probe method for modesetting
+[    18.261] (WW) Falling back to old probe method for fbdev
+[    18.261] (II) Loading sub module "fbdevhw"
+[    18.261] (II) LoadModule: "fbdevhw"
+[    18.262] (II) Loading /usr/lib/xorg/modules/libfbdevhw.so
+[    18.265] (II) Module fbdevhw: vendor="X.Org Foundation"
+[    18.266] (II) LoadModule: "vgahw"
+[    18.271] (II) GEODE(0): Creating default Display subsection in Screen section
+
+--- session log tail ---
+Terminated
+
+--- fb0 ---
+fb0/bits_per_pixel = 16
+fb0/stride = 2400
+
+--- mounts ---
+/dev/mmcblk0p2 on / type ext4 (rw,relatime)
+devtmpfs on /dev type devtmpfs (rw,relatime,size=114532k,nr_inodes=28633,mode=755)
+proc on /proc type proc (rw,relatime)
+devpts on /dev/pts type devpts (rw,relatime,gid=5,mode=620,ptmxmode=666)
+tmpfs on /dev/shm type tmpfs (rw,relatime)
+tmpfs on /tmp type tmpfs (rw,relatime)
+tmpfs on /run type tmpfs (rw,nosuid,nodev,relatime,mode=755)
+sysfs on /sys type sysfs (rw,relatime)
+/dev/mmcblk0p1 on /boot type vfat (rw,noatime,fmask=0022,dmask=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro)
+/dev/mmcblk0p3 on /home type ext4 (rw,noatime)
+
+--- process snapshot (display stack) ---
+  184 dbus     /usr/bin/dbus-daemon --system --syslog
+  197 root     /usr/bin/Xorg :0.0 vt01 -s 0 -noreset -allowMouseOpenFail
+  233 root     /usr/sbin/dropbear -R
+  252 olpc     python3 -m jarabe.main
+  259 olpc     dbus-launch --exit-with-session sugar
+  261 olpc     /usr/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --session
+  342 olpc     /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/home/olpc/.cache/at-spi/bus_0
+  388 olpc     metacity --no-force-fullscreen --no-composite
+ 1106 root     /usr/sbin/dropbear -R -2 9
+
+=== BASELINE DONE (read-only) ===

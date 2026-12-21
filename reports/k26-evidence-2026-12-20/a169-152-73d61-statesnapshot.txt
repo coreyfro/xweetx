@@ -1,0 +1,14 @@
+7.3.9-olpcmodern-k73d61
+962.06
+driver_override = (null)
+freeze = 0
+modalias = platform:dcon
+mode = 0069
+monochrome = 0
+resumeline = 898
+sleep = 0
+uevent = MODALIAS=platform:dcon
+lock:    held by systems: cron-2230 K26 .152 7.3 leg (A-169 r1)
+         taken 20 min ago, expires in 69 min
+         (taken before the last reboot)
+bootid:  402280cd-aaae-434e-897c-ec9f0dfad6d4
