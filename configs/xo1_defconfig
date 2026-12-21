@@ -58,11 +58,22 @@ BR2_LINUX_KERNEL_LZ4=y
 
 # ---- base tools
 BR2_PACKAGE_E2FSPROGS=y
+# D71: e2fsprogs provides dumpe2fs for S01growhome's fs checks; the grow
+# itself needs no resize2fs (A-151 §4) and none is added
 BR2_PACKAGE_UTIL_LINUX=y
 BR2_PACKAGE_UTIL_LINUX_ZRAMCTL=y
 # fstab uses LABEL=; BusyBox mount here cannot resolve labels (found in QEMU test)
 BR2_PACKAGE_UTIL_LINUX_LIBBLKID=y
 BR2_PACKAGE_UTIL_LINUX_MOUNT=y
+# D71 (A-149): sfdisk for the S01growhome MBR edit; the only buildroot route
+# to sfdisk is the BINARIES set (--enable-all-programs minus per-program opts)
+BR2_PACKAGE_UTIL_LINUX_BINARIES=y
+# partx --update: tell the running kernel a partition grew (BLKPG_RESIZE_
+# PARTITION, does not refuse open partitions; the A-150 single-boot online
+# grow). NOTE: BINARIES alone does NOT pull partx in -- util-linux.mk passes
+# --disable-partx unless this option is set (measured: absent from the target
+# with BINARIES=y alone).
+BR2_PACKAGE_UTIL_LINUX_PARTX=y
 BR2_PACKAGE_HTOP=y
 BR2_PACKAGE_DROPBEAR=y
 # time: the XO-1's clock booted in 2013; chrony handles laptops that come and go from networks
