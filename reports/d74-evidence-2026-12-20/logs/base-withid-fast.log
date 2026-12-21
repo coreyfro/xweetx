@@ -1,0 +1,109 @@
+t=   0.0 === D74 repro (resume mode): label=base-withid-fast uid=dd1d9ae4-3e50-5d0e-9859-4e32a7f606ce n=8 interval=0.2s pollmax=240s ===
+t=   0.2 CENSUS baseline: processes=0 [] windows=0
+t=   0.3 SHOWOBJECT rc=0 ()
+t=   3.6 CENSUS after-showobject: processes=0 [] windows=0
+t=   3.8 activation #1 (Return): rc=0 pressed Return
+t=   4.5 activation #2 (Return): rc=0 pressed Return
+t=   5.1 activation #3 (Return): rc=0 pressed Return
+t=   5.7 activation #4 (Return): rc=0 pressed Return
+t=   6.3 activation #5 (Return): rc=0 pressed Return
+t=   6.9 activation #6 (Return): rc=0 pressed Return
+t=   7.5 activation #7 (Return): rc=0 pressed Return
+t=   8.2 activation #8 (Return): rc=0 pressed Return
+t=  13.4 CENSUS poll: processes=1 ['1195'] windows=1
+t=  13.4   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  18.7 CENSUS poll: processes=1 ['1195'] windows=1
+t=  18.7   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  24.0 CENSUS poll: processes=1 ['1195'] windows=1
+t=  24.0   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  29.3 CENSUS poll: processes=1 ['1195'] windows=1
+t=  29.3   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  34.6 CENSUS poll: processes=1 ['1195'] windows=1
+t=  34.6   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  39.9 CENSUS poll: processes=1 ['1195'] windows=1
+t=  39.9   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  45.1 CENSUS poll: processes=1 ['1195'] windows=1
+t=  45.1   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  50.4 CENSUS poll: processes=1 ['1195'] windows=1
+t=  50.4   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  55.7 CENSUS poll: processes=1 ['1195'] windows=1
+t=  55.7   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  61.0 CENSUS poll: processes=1 ['1195'] windows=1
+t=  61.0   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  66.3 CENSUS poll: processes=1 ['1195'] windows=1
+t=  66.3   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  71.6 CENSUS poll: processes=1 ['1195'] windows=1
+t=  71.6   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  76.9 CENSUS poll: processes=1 ['1195'] windows=1
+t=  76.9   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  82.2 CENSUS poll: processes=1 ['1195'] windows=1
+t=  82.2   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  87.5 CENSUS poll: processes=1 ['1195'] windows=1
+t=  87.5   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  92.8 CENSUS poll: processes=1 ['1195'] windows=1
+t=  92.8   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  98.1 CENSUS poll: processes=1 ['1195'] windows=1
+t=  98.1   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 103.4 CENSUS poll: processes=1 ['1195'] windows=1
+t= 103.4   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 108.7 CENSUS poll: processes=1 ['1195'] windows=1
+t= 108.7   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 114.0 CENSUS poll: processes=1 ['1195'] windows=1
+t= 114.0   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 119.3 CENSUS poll: processes=1 ['1195'] windows=1
+t= 119.3   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 124.6 CENSUS poll: processes=1 ['1195'] windows=1
+t= 124.6   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 129.8 CENSUS poll: processes=1 ['1195'] windows=1
+t= 129.8   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 135.1 CENSUS poll: processes=1 ['1195'] windows=1
+t= 135.1   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 140.4 CENSUS poll: processes=1 ['1195'] windows=1
+t= 140.4   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 145.7 CENSUS poll: processes=1 ['1195'] windows=1
+t= 145.7   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 151.0 CENSUS poll: processes=1 ['1195'] windows=1
+t= 151.0   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 156.3 CENSUS poll: processes=1 ['1195'] windows=1
+t= 156.3   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 161.6 CENSUS poll: processes=1 ['1195'] windows=1
+t= 161.6   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 166.9 CENSUS poll: processes=1 ['1195'] windows=1
+t= 166.9   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 172.1 CENSUS poll: processes=1 ['1195'] windows=1
+t= 172.1   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 177.4 CENSUS poll: processes=1 ['1195'] windows=1
+t= 177.4   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 182.7 CENSUS poll: processes=1 ['1195'] windows=1
+t= 182.7   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 188.0 CENSUS poll: processes=1 ['1195'] windows=1
+t= 188.0   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 193.3 CENSUS poll: processes=1 ['1195'] windows=1
+t= 193.3   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 198.6 CENSUS poll: processes=1 ['1195'] windows=1
+t= 198.6   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 203.9 CENSUS poll: processes=1 ['1195'] windows=1
+t= 203.9   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 209.1 CENSUS poll: processes=1 ['1195'] windows=1
+t= 209.1   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 214.4 CENSUS poll: processes=1 ['1195'] windows=1
+t= 214.4   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 219.7 CENSUS poll: processes=1 ['1195'] windows=1
+t= 219.7   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 225.0 CENSUS poll: processes=1 ['1195'] windows=1
+t= 225.0   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 230.3 CENSUS poll: processes=1 ['1195'] windows=1
+t= 230.3   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 235.6 CENSUS poll: processes=1 ['1195'] windows=1
+t= 235.6   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 240.9 CENSUS poll: processes=1 ['1195'] windows=1
+t= 240.9   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 246.2 CENSUS poll: processes=1 ['1195'] windows=1
+t= 246.2   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 251.5 CENSUS poll: processes=1 ['1195'] windows=1
+t= 251.5   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 251.5 post-poll instances: 1 ['1195']
+t= 251.5 instances LEFT RUNNING for evidence capture; cleanup is a separate step
+t= 251.7 CENSUS final: processes=1 ['1195'] windows=1
+t= 251.7   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t= 251.7 === done: label=base-withid-fast ===

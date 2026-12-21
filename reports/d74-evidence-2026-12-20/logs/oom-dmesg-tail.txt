@@ -1,0 +1,45 @@
+[    4.079472] clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+[    4.079751] clocksource:                       'pit' wd_nsec: 511976379 wd_now: eaf325d8 wd_last: eae9d397 mask: ffffffff
+[    4.079828] clocksource:                       'tsc' cs_nsec: 513448549 cs_now: 2eb88e648 cs_last: 28fe4eaf8 mask: ffffffffffffffff
+[    4.079916] clocksource:                       Clocksource 'tsc' skewed 1472170 ns (1 ms) over watchdog 'pit' interval of 511976379 ns (511 ms)
+[    4.079978] clocksource:                       'tsc' is current clocksource.
+[    4.080168] tsc: Marking TSC unstable due to clocksource watchdog
+[    4.080495] TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+[    4.080512] sched_clock: Marking unstable (4070549568, 9866811)<-(4081192500, -772215)
+[    4.081451] clocksource: Not enough CPUs to check clocksource 'tsc'.
+[ 3069.620749] T invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_ZERO|__GFP_COMP), order=0, oom_score_adj=0
+[ 3069.621059] CPU: 0 UID: 1000 PID: 1400 Comm: T Not tainted 6.18.68-olpcmodern #1 NONE 
+[ 3069.621092] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+--
+[ 3069.623115] [    181]     0   181     4541       23       22        1         0    32768      221             0 NetworkManager
+[ 3069.623124] [    187]   101   187     1803        2        1        1         0    20480       83             0 chronyd
+[ 3069.623133] [    200]   100   200      541        2        1        1         0    16384       38             0 avahi-daemon
+[ 3069.623141] [    201]   100   201      511        2        1        1         0    16384       22             0 avahi-daemon
+[ 3069.623150] [    209]     0   209      341        2        1        1         0    16384        9             0 dropbear
+[ 3069.623158] [    213]     0   213      410        2        1        1         0    16384       16             0 xweetx-session
+[ 3069.623167] [    215]     0   215      405        2        1        1         0    16384        9             0 getty
+[ 3069.623175] [    219]     0   219      406       11       10        1         0    16384        1             0 xo-serial-conso
+[ 3069.623184] [    237]  1000   237    23543     2939     2903        1        35   110592     4615             0 python3
+[ 3069.623193] [    242]  1000   242      750        2        1        1         0    16384       33             0 dbus-launch
+[ 3069.623202] [    245]  1000   245      538       81       80        1         0    12288       37             0 dbus-daemon
+[ 3069.623212] [    270]  1000   270     2229       48       47        1         0    24576       34             0 at-spi-bus-laun
+[ 3069.623221] [    275]  1000   275      464       21       20        1         0    16384       26             0 dbus-daemon
+[ 3069.623230] [    329]  1000   329     7471      193      183        1         9    45056      450             0 metacity
+[ 3069.623239] [    337]  1000   337     2454       27       26        1         0    24576       63             0 at-spi2-registr
+[ 3069.623248] [    705]  1000   705     2686        2        1        1         0    20480      153             0 mission-control
+[ 3069.623257] [    707]  1000   707     5357       99       98        1         0    36864      107             0 telepathy-salut
+[ 3069.623266] [    713]  1000   713     9093     1039     1038        1         0    49152     1261             0 python3
+[ 3069.623274] [    717]     0   717     1953        2        1        1         0    16384       86             0 upowerd
+[ 3069.623283] [   1379]     0  1379      348        2        1        1         0    16384       23             0 dropbear
+[ 3069.623291] [   1380]  1000  1380     3169      355      354        1         0    28672      572             0 python3
+[ 3069.623300] [   1393]  1000  1393    22864     5816     5806        1         9   110592     2296             0 T
+[ 3069.623309] [   1394]  1000  1394    20779     5378     5335       34         9    98304     2339             0 T
+[ 3069.623318] [   1395]  1000  1395    22868     6092     6082        1         9   106496     2290             0 T
+[ 3069.623327] [   1396]  1000  1396    24037     8370     8360        1         9   114688     2571             0 T
+[ 3069.623336] [   1398]  1000  1398    20759     5467     5456        2         9   102400     2200             0 T
+[ 3069.623344] [   1399]  1000  1399    22869     6346     6336        1         9   106496     2031             0 T
+[ 3069.623353] [   1400]  1000  1400    22861     6360     6334       17         9   106496     2130             0 T
+[ 3069.623362] [   1401]  1000  1401    20779     5468     5458        1         9    98304     2214             0 T
+[ 3069.623370] [   1474]     0  1474      405       10        9        1         0    16384        0             0 sleep
+[ 3069.623391] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=Xorg,pid=172,uid=0
+[ 3069.623591] Out of memory: Killed process 172 (Xorg) total-vm:189276kB, anon-rss:82892kB, file-rss:4kB, shmem-rss:0kB, UID:0 pgtables:212kB oom_score_adj:0
