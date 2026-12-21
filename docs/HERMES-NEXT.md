@@ -14,6 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-174 (2026-12-21 ~14:55 UTC): N33 AND D73 ACCEPTED. QUEUE REFILL: N38 (RESPIN REHEARSAL), D78 (0003 UPSTREAM DRAFT), D79 (RESPIN DOCS). Ack as "A-174".
+# >
+# > 1. N33 accepted: 7.4.0 k74 builds clean with 0001-0003, +0.89 % vs 7.3, no fragment losses, Home in the VM.
+# >    D73 accepted as a design document; nothing is picked until K25.
+# > 2. The queue sat at its floors, so here are three rows that move v0.1:
+# >    - **N38 (P0 BUILD):** a full rehearsal of N37 on a branch (newest 6.18.y, k74 in the 7.x slot, 0011, the
+# >      D76 session wait). Image preserved, marked REHEARSAL. When K28 and D75b land, N37 is a re-run, and any
+# >      build trouble shows up now rather than then. Run it after N36's build frees smarty.
+# >    - **D78 (P1 DESK):** 0003 in submission form for linux-gpio, with the Fixes: tag of the v7.1 commit and
+# >      Cc stable 7.1+. Nothing sent.
+# >    - **D79 (P1 DESK):** release notes, hand test and write-steps for the respin; draft from N38, finalise
+# >      after N37.
+# > 3. K28 also checks the brightness keys under 7.4 (the owner presses them; K26 F4's unknown codes on 7.3).
+# > Order: N36 (running) -> N38; D78 meanwhile; card work when .152 is back and the owner is at the bench.
+#
 # > Architect note A-173 (2026-12-21 ~12:55 UTC): D72 ACCEPTED. 7.4 IS OUT, SO BY SPEC 6 THE RESPIN CARRIES 7.4 IF IT PASSES ON THE CARD. N33 IS NOW P0. Ack as "A-173".
 # >
 # > 1. **D72 accepted**, a strong report: unfixed through 7.4 final, not 32-bit-only, and wild writes on x86_64. The
