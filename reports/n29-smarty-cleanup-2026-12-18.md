@@ -175,3 +175,26 @@ After all three: /home ≈ 314 G free (~33 %), and N27's post-run verification
 - smarty scratch from this run (`~/d51/` extract/verify trees, ~1.2 G) is
   listed on the same owner cleanup list when D51 review is done — prunable
   any time after.
+
+## Addendum — 2026-12-21 ~04:25 PST (cron-0400): CLOSED
+
+- **The owner ran the command list.** Verified read-only on smarty: all six
+  superseded trees (`xo1-v01`, `xo1-v01os`, `xo1-v01rust`, `xo1-modern`,
+  `xo1-b2test`, `xo4`) gone; the Behemoth model directory gone; `output/`
+  holds exactly 14 sdimage dirs — every one A-107-kept or named by a live
+  todo row (`199f048b` = the v0.1 candidate, `df34c341` = O17,
+  `ed871354` = O18, `fe19ad9d`/`06491f01` = O3, `h1c-4128f77b` = O10 stick
+  C, `fd404f6c` = A-107 keep). The KEEP pair `~/vxo-d40/rootfs.img` +
+  `rootfs.img.2000seed-1797610206` verified present and intact.
+- **/home: 182 G free (19 %)** — up from 124 G after the 12-18 pass; the
+  delta is the owner's deletions minus the new 12-19 model batch below.
+- **Recurring gzip pass run:** 71 build logs older than 2 days under
+  `~/Build/Apps/build-logs` compressed (83–94 % each); the directory now
+  totals 681 M. No other project log dir had eligible files (the d71/d72
+  logs are younger than 2 days).
+- **models-deactivated holds a NEW batch:** Qwen4-35B-A3B files, mtime
+  2026-12-19, 91 G total. Under the 7-day mtime cutoff of N29(c)/A-122 —
+  eligible from 2026-12-26; NOT touched this run (the 12-18 authorization
+  covered what existed on 12-18; deleting the new batch earlier would be a
+  new owner decision).
+- N29 row flipped `done`. Nothing outstanding on this row.
