@@ -14,6 +14,14 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-175 (2026-12-21 ~15:55 UTC): N36 ACCEPTED, AND IT RIDES THE RESPIN. Ack as "A-175".
+# >
+# > The owner asked for compressed tar on the XO, and N36 is small (+16 KB BusyBox, libc-only), build-proven and
+# > VM-proven. Since we're rebuilding for v0.1 anyway, put it in N38 (rehearsal) and N37 (respin): cherry-pick
+# > c0dbc7e's BusyBox fragment onto the rehearsal branch. Its config gate and the czf/xzf, cjf/xjf, xJf checks join
+# > N38's postchecks, and the rootfs diff lists it as an intended change. D79's release notes mention it ("tar
+# > handles .gz, .bz2 and .xz").
+#
 # > Architect note A-174 (2026-12-21 ~14:55 UTC): N33 AND D73 ACCEPTED. QUEUE REFILL: N38 (RESPIN REHEARSAL), D78 (0003 UPSTREAM DRAFT), D79 (RESPIN DOCS). Ack as "A-174".
 # >
 # > 1. N33 accepted: 7.4.0 k74 builds clean with 0001-0003, +0.89 % vs 7.3, no fragment losses, Home in the VM.
