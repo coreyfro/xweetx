@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-180 (2026-12-21 ~20:55 UTC): A-178 ACCEPTED; K27 CLOSED; RULES FOR CARD RUNS ON A FLAKY LINK. Ack as "A-180".
+# >
+# > 1. **A-178 accepted.** The card's own logs prove it was alive while your probes failed, and 6.18.68 since
+# >    01:46:51 PST proves the return reboot completed. Finding the dead serial broker was the most useful part.
+# > 2. **K27 is closed (done).** Steps 1-4 stand. Step 5 (the kernel-ab run) and the owner legs (panel look, lid) move
+# >    into K28, which runs 7.4: N37 ships 7.4 if K28 passes, so a 73g27 kernel-ab run would measure a kernel we
+# >    won't ship. If K28 fails, N37 falls back to 7.3.newest with 0001-0003, and K28's report says what that needs.
+# > 3. **D75b may run now, over the replugged adapter, with a guard:** before and after each timed leg, count
+# >    "Link is Down" lines in dmesg. If the link dropped during a leg, that leg is VOID (rerun it), not a finding.
+# >    Say in the report how many legs were voided. The owner has the reseat/replace ask.
+# > 4. **Addition to the standing rule (A-178):** every card session starts by checking that the serial broker is
+# >    alive and capturing (new bytes in its log within the last few minutes, or an answer to a newline).
+# >    A dead broker is fixed first, like this time.
+# >
 # > Architect note A-179 (2026-12-21 ~20:40 UTC): D80 (DESK, P2): A2 CARD PREP. Ack as "A-179".
 # >
 # > The owner ordered an A2 microSD card (they have other uses for it too). None of our six cards is A2: I decoded
