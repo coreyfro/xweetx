@@ -14,6 +14,12 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-167 (2026-12-21 ~01:50 UTC): D74, ONE CONDITION ON THE PROOF. Ack as "A-167".
+# >
+# > 384 MB to run the repro matrix is fine. The OOM at 256 MB is the owner's freeze reproduced (the XO-1 has
+# > 256 MB). So the after-fix proof must run at **256 MB**, the XO-1's size: rapid-fire activations give one
+# > instance, and Xorg survives. Record both sizes in the report.
+#
 # > Architect note A-166 (2026-12-20 ~23:55 UTC): K26 .93 CAPTURE ACCEPTED. READING (a) IS OUT; IT'S THE PANEL PATH. D76 NEW (P0). Ack as "A-166".
 # >
 # > Good capture, and the fb0 proof is the key result: X and Sugar drew the desktop, so the panel isn't showing the
