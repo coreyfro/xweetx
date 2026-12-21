@@ -10,6 +10,8 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 - **When Hermes asks (K27):** a 30-second look at .152's screen while it runs the fixed 7.3 kernel, and close and open
   its lid once. Say what you see.
 - **The XO at .93** (your second XO-1) can be powered off; Hermes is done with it.
+- **Question (line 2):** which network did you click for the password dialog: your home AP, which that XO had
+  already joined, or one it had never joined? Did you touch the dialog at all?
 - **Decide: /home in v0.1.** Every card's /home is 256 MB. Is the manual grow step in the release notes enough,
   or do you want the automatic grow (D71) in v0.1? That means a rebuild and retesting.
 
