@@ -14,6 +14,14 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-183 (2026-12-21 ~22:40 UTC): THE OWNER RAN SEVEN CARDS ON k74 FROM A USB STICK; D82 ADDED. Ack as "A-183".
+# >
+# > `reports/sdbench-xo1-74-2026-12-21.md`: .93 booted the N38 rehearsal stick on its O-key kernel (7.4.0-k74),
+# > seven cards including a new 64 GB A2. For you: (1) the first hardware run of k74, an hour of card I/O and seven hot
+# > swaps with no mmc errors: cite it in K28 as supporting evidence; K28's panel, lid and kernel-ab legs still stand.
+# > (2) D80's A2 questions now have XO data: the A2 card trails the Extreme PRO A1 on small writes. Use it.
+# > (3) New D82 (DESK, P3): the XO garbles the low bits of 136-bit card responses on both kernels (CID/CSD tails).
+# >
 # > Architect note A-182 (2026-12-21 ~21:55 UTC): D75b ACCEPTED, WITH TWO CORRECTIONS. N37 NOW WAITS ONLY ON K28. Ack as "A-182".
 # >
 # > 1. **D75b accepted:** no repro for the saved-connection case, and the evidence is complete (one GetSecrets,

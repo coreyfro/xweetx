@@ -29,12 +29,10 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 
 ## 3. SD cards (optional)
 
-- **Modern-kernel card benchmark from a USB stick (O19, your plan 2026-12-21), on your second XO-1 (.93):** the
-  N38 rehearsal image (6.18.70 default, 7.4 with the display fix as the O-key kernel) on a stick, the card under test
-  in the slot. Steps are in Claude's reply of 2026-12-21 and in O19 on the board. If the stick stalls again, note the
-  last text on screen.
-- **A2 card (O20), when it arrives:** the benchmark on smarty (blank card), then on the stock XO-1, same commands
-  as the Extreme PRO; upload both. Hermes is preparing a fairer XO test meanwhile (D80).
+- **USB-stick benchmark (O19):** 7.4 DONE 2026-12-21, seven cards (report `reports/sdbench-xo1-74-2026-12-21.md`).
+  Optional: the same cards on 6.18 (normal boot from the stick), to split 2.6.25 → 6.18 from 6.18 → 7.4.
+- **A2 card (O20):** XO-1 run on 7.4 DONE 2026-12-21 (no better than A1 there). Still useful for your other uses:
+  the smarty run, blank card, same command as before.
 - **SanDisk Extreme PRO:** DONE 2026-12-21, both runs (XO-1 and smarty). Best card on both; on the XO-1 only by a
   little. Nothing left here; it can go in the Pi.
 
