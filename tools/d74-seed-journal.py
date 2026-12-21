@@ -117,11 +117,34 @@ def main():
         write(ts, meta + '/timestamp')
         write(BUNDLE, meta + '/activity')
         if with_id:
-            write(str(uuid.uuid5(UID_NS, seed + '-act')), meta + '/activity_id')
+            # 2026-12-20: the id MUST be dash-free 40-hex like the real
+            # create_activity_id() output (verified in-guest: 40 hex chars,
+            # no separators). A dashed uuid4/uuid5 string reaches
+            # ActivityService's dbus object path and the activity dies at
+            # startup: ValueError: Invalid object path '/org/laptop/Activity/<id>':
+            # contains invalid character '-' (seen live 2026-12-20, first repro
+            # attempt on the seeded with-id entry). .hex keeps it deterministic
+            # for idempotent reseeds and gives exactly the real format.
+            write(uuid.uuid5(UID_NS, seed + '-act').hex, meta + '/activity_id')
         write('0', meta + '/keep')
         write('green', meta + '/icon-color')
         write('0', meta + '/title_set_by_user')
         write('text/plain', meta + '/mime_type')
+        # 2026-12-20: field-compare vs a LIVE journal entry on the .93 card
+        # showed real entries carry 17 fields, we wrote 8/7. resume() reads
+        # metadata['uid'] BY INDEX -- a seeded entry without it raises KeyError
+        # inside the activation handler and NOTHING launches, silently (row
+        # selects, no error, no log). These were added after that debug cycle;
+        # keep them or reseeds reproduce the dead-entry trap.
+        import hashlib
+        write(uid, meta + '/uid')
+        write(ts, meta + '/creation_time')
+        write(ts, meta + '/launch-times')
+        write('1998', meta + '/filesize')
+        write(hashlib.md5((title + uid).encode()).hexdigest(), meta + '/checksum')
+        write(time.strftime('%Y-%m-%dT%H:%M:%S.000000', time.gmtime()), meta + '/mtime')
+        write('private', meta + '/share-scope')
+        write('0', meta + '/spent-times')
         print('entry %s: uid=%s activity_id=%s'
               % (seed, uid, 'yes' if with_id else 'NO'))
 
@@ -160,8 +183,15 @@ def main():
         files = sorted(os.listdir(ed)) if os.path.isdir(ed) else []
         has_aid = 'activity_id' in files
         ok = has_aid == with_id
-        print('  %s: %d metadata files, activity_id=%s %s'
-              % (seed, len(files), has_aid, 'OK' if ok else 'MISMATCH'))
+        aid_shape = ''
+        if has_aid:
+            with open(os.path.join(ed, 'activity_id')) as fh:
+                aid = fh.read().strip()
+            # real create_activity_id() shape: 40 hex chars, no separators
+            ok = ok and len(aid) == 40 and all(c in '0123456789abcdef' for c in aid)
+            aid_shape = ' aid=%s%s' % (aid[:8] + '...', ' OK' if ok else ' BAD-SHAPE')
+        print('  %s: %d metadata files, activity_id=%s %s%s'
+              % (seed, len(files), has_aid, 'OK' if ok else 'MISMATCH', aid_shape))
         if not ok:
             sys.exit(1)
     print('seed OK')
