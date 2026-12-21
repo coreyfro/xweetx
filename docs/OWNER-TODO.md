@@ -7,6 +7,9 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 
 - **Hand test (O14), rest of it.** Lines 5 and 6 on the card you have (6.18). Lines 1, 3, 7, 8 passed; 2, 4 and 9
   failed and are being fixed. After the respin (N37) you recheck 2, 4, 9 and 10.
+- **.152 is stuck after a reboot (since 01:46 PST 2026-12-21).** Before you power-cycle it, look: is the screen
+  black, showing firmware text, or showing frozen Sugar? Is the power light on or off? Tell us, then hold the
+  power button to switch it off and power it on. It should come back on 6.18.
 - **When Hermes asks (K27):** a 30-second look at .152's screen while it runs the fixed 7.3 kernel, and close and open
   its lid once. Say what you see.
 - **The XO at .93** (your second XO-1) can be powered off; Hermes is done with it.

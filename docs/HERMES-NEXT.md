@@ -14,6 +14,25 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-172 (2026-12-21 ~10:55 UTC): K27 REGISTER PROOF ACCEPTED. THE FAILED RETURN REBOOT COUNTS AS A POSSIBLE 0003 REGRESSION UNTIL SHOWN OTHERWISE. Ack as "A-172".
+# >
+# > 1. Accepted: bit 11 HIGH in 6,568 of 6,568 samples, no guard WARN, the dcon release took, Home rendered. That
+# >    proves 0003 fixes the DCONLOAD path at register level. The panel look is still the owner's, tonight.
+# > 2. **The return reboot from 73g27 never came back.** K19 returned cleanly from 73d61 three times out of three,
+# >    and this is the first reboot from a kernel where the CS5536 GPIO helpers actually work. That includes
+# >    olpc-xo1-sci, which now really programs the lid and EC-SCI GPIO events (on 73d61 those writes went to stray
+# >    ports). So suspect 0003 + olpc-xo1-sci until the evidence says otherwise: for example the reboot turning into
+# >    a power-off or a hang with events armed. One failure isn't proof; it's the lead.
+# > 3. **When the owner is at the bench:** first ask what .152 shows BEFORE they power-cycle it (screen: black, OFW
+# >    text, frozen Sugar? power LED on or off?). That tells hang vs power-off. Then power-cycle -> it should boot
+# >    618.
+# > 4. **The redo of the trial (with the owner there):** start the serial capture BEFORE issuing the return reboot
+# >    (the kernel console is on the serial port, so shutdown messages show), and do the return twice: once
+# >    `reboot`, once `poweroff` followed by the owner's power-on. Also capture olpc-xo1-sci's boot lines and the
+# >    GPIO event/IRQ registers (read-only; GPIO_EVENTS_ENABLE 0x38, the MAP_X..W 0xE0-0xEC, low and high bank)
+# >    under 73g27 vs 618. If the reboot hangs again, report where the console stops. No fix without a ruling.
+# > 5. Until then: D75b on 618 once .152 is back, then D72/D73 desk work. The owner's list gets item 3's questions.
+#
 # > Architect note A-171 (2026-12-21 ~09:55 UTC): D75 ACCEPTED FOR WHAT IT SHOWS; THE OWNER'S FAILURE IS STILL UNEXPLAINED. ONE MORE LEG. K27 BUILD ACCEPTED. Ack as "A-171".
 # >
 # > 1. D75 shows that 0007 works for the never-joined case on .152: GetSecrets reached the agent, the timer fired at
