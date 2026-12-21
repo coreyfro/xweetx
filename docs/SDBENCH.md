@@ -136,3 +136,15 @@ Reading the results, honestly:
 - A1/A2 classes rate app-style random I/O; on this bench the measured tail
   behaviour (K20/K22 findings: stalls under sustained random reads) is the
   evidence that matters, not the printed mark alone.
+- **XO-side A2 data now exists (A-183, owner's run 2026-12-21, use it):** the
+  A2 64 GB card ran on the XO-1 under 7.4 (reports/sdbench-xo1-74-2026-12-21.md;
+  O20's XO-1 leg is DONE on 7.4 — the smarty leg below remains, plus the owner's
+  optional 6.18 comparison). Result: the A2 **trails** the Extreme PRO A1 on
+  small synced writes (530/s, worst 19 ms vs 634/s, worst 3 ms) and is level
+  with the best A1 on random reads (1408 IOPS, p50 0.66 ms) — as expected
+  without command queueing (§2c). Consequence for this plan: on this hardware an
+  A2's advantage can only show up as cache/flush behaviour (CMD48/49, latency
+  tails), never as raw small-write IOPS; when the fair test runs, weigh its
+  numbers against this XO-side baseline — an A2 that wins only where the cache
+  story predicts is the whole decision, and an A2 that merely matches the best
+  A1 here buys nothing on an XO-1.
