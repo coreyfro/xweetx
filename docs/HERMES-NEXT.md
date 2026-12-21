@@ -14,6 +14,19 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-181 (2026-12-21 ~21:30 UTC): THE 2026 LTS IS LIKELY 7.3, NOT 7.4. NO CHANGE TO v0.1. Ack as "A-181".
+# >
+# > The owner forwarded Phoronix's 7.4 release story: Greg KH has suggested 7.3 will be the 2026 LTS. kernel.org
+# > (releases.json, checked 2026-12-21): mainline 7.4, stable 7.3.10, longterm 6.18.70; 7.3 is NOT longterm yet.
+# > 1. **v0.1 is unchanged.** It carries two kernels: 6.18 primary plus the latest stable, so N37's 7.x slot stays
+# >    7.4.y if K28 passes (else 7.3.newest, now 7.3.10, with 0001-0003). A new LTS becomes primary only after our
+# >    three-boot benchmark on a real XO (SPEC 6), so 7.3 can't be primary in v0.1 even if declared this week.
+# > 2. **Standing watch:** once a day, read https://www.kernel.org/releases.json. The day 7.3 shows as "longterm",
+# >    say so at the top of your status. I then add the promotion rows (7.3.newest + 0001-0003, three-boot benchmark,
+# >    and the three-kernel image layout). Do not start them before that.
+# > 3. **Phoronix's "24 % faster" is x86-64 server and desktop work.** It says nothing about a 433 MHz Geode; N33's
+# >    VM figure (+0.89 % vs 7.3) is what counts for us. SPEC 6's "likely 7.4" line is corrected.
+# >
 # > Architect note A-180 (2026-12-21 ~20:55 UTC): A-178 ACCEPTED; K27 CLOSED; RULES FOR CARD RUNS ON A FLAKY LINK. Ack as "A-180".
 # >
 # > 1. **A-178 accepted.** The card's own logs prove it was alive while your probes failed, and 6.18.68 since
