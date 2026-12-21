@@ -13,7 +13,6 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
   RESEAT OR REPLACE it before the next card test, so a test doesn't lose the network mid-run.
 - **K28, at the bench with Hermes:** a 30-second look at .152's screen while it runs the fixed 7.4 kernel, and close
   and open its lid once. Say what you see. WHEN can you be at the bench? Hermes won't start it without you.
-- **The XO at .93** (your second XO-1) can be powered off; Hermes is done with it.
 - **Question (line 2):** which network did you click for the password dialog: your home AP, which that XO had
   already joined, or one it had never joined? Did you touch the dialog at all?
 - **Decide: /home in v0.1.** Every card's /home is 256 MB. Is the manual grow step in the release notes enough,
@@ -30,8 +29,10 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 
 ## 3. SD cards (optional)
 
-- **7.3 USB-stick benchmark (O19 / K21):** stalled on the stick's boot issue. Skip unless you want it; the card
-  advice is already settled.
+- **Modern-kernel card benchmark from a USB stick (O19, your plan 2026-12-21), on your second XO-1 (.93):** the
+  N38 rehearsal image (6.18.70 default, 7.4 with the display fix as the O-key kernel) on a stick, the card under test
+  in the slot. Steps are in Claude's reply of 2026-12-21 and in O19 on the board. If the stick stalls again, note the
+  last text on screen.
 - **A2 card (O20), when it arrives:** the benchmark on smarty (blank card), then on the stock XO-1, same commands
   as the Extreme PRO; upload both. Hermes is preparing a fairer XO test meanwhile (D80).
 - **SanDisk Extreme PRO:** DONE 2026-12-21, both runs (XO-1 and smarty). Best card on both; on the XO-1 only by a
