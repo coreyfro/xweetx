@@ -367,6 +367,67 @@ DONE at D54 (2026-12-18): the issue note's cost figure now quotes the measured o
 **Provenance:** XWEETX D71 work; harness `tools/d71-vm-harness.sh` scenario `f-oops-rate`; evidence `reports/d71-evidence-2026-12-20/` (`f618/`, `f73/probe-oops.console`, `f-summary.txt`, `suite-run9-*.log`).
 **Status:** DRAFT — not sent, no Signed-off-by; both tested kernels are project variant builds, so the owner should reproduce on stock 6.18.y/7.3.y before sending. Owner decides.
 
+## gpio-cs5535 helper fix (2026-12-21, A-174 / D78) — kernel patch for linux-gpio (DRAFT, owner sends)
+
+### 0007-gpio-cs5535-let-the-exported-helpers-reach-the-probed-chip.patch
+
+**Recipient:** linux-gpio@vger.kernel.org + the GPIO maintainers (Linus Walleij
+<linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org> — from
+`scripts/get_maintainer.pl` on the 7.4 tree). The draft carries
+`Cc: stable@vger.kernel.org # 7.1+` — the bug is present from v7.1 on.
+**Why:** since a6e53d05ab84 ("gpio: cs5535: use dynamically allocated priv
+struct", first released in v7.1) the probe fills a devm-allocated struct but
+the exported helpers (`cs5535_gpio_set/clear/isset/setup_event`) still use the
+old, never-initialised static — base 0 — so every helper call does inl()/outl()
+on legacy I/O ports 0x00-0xff instead of the GPIO block, and
+`gpiod_get_value()`/`gpiod_set_value()` are broken on every CS5535/CS5536 line
+from v7.1 through current master (`olpc-xo1-sci` writes to stray ports at boot
+too). Found on an OLPC XO-1 running 7.3.9: the display controller's DCONLOAD
+(GPIO 11) stays low after its driver "releases" it — panel frozen on one frame
+while X draws normally.
+**Provenance:** the diff is a byte copy of the live build patch
+`patches/linux-xo1-7/0003-gpio-cs5535-let-the-exported-helpers-reach-the-probed-chip.patch`
+(staged per A-170 §2; rides the N38 rehearsal build and the N37 respin). The
+commit message is rewritten for upstream and adds the `Fixes:` tag — verified
+against kernel.org git: `a6e53d05ab849779d55ca985566a1da7f22435b9`, Rosen
+Penev, 2026-03-16, merged via the GPIO tree, in v7.1 — plus the stable Cc.
+**Verification (2026-12-21, D78):** `patch -p1 -F0 --dry-run` clean against
+pristine v7.1 and v7.4 trees fetched from kernel.org tags (A-170 recorded the
+same for v7.2/v7.3/master). Card evidence banked in
+`reports/k27-gpio-fix-2026-12-21.md` (K27 steps 1-4: fixed 7.3.9 trial boot,
+no guard WARN, bit 11 HIGH 6,568/6,568 samples over 25 min = the healthy-6.18
+signature); the commit message quotes register values only, no internal paths.
+K28 (the 7.4 card leg, with the owner) has NOT run — .152 is down pending the
+owner's power-cycle; if K28 adds numbers the owner may append them to the
+message before sending.
+**Status:** DRAFT — not sent, no Signed-off-by; the placeholder identity must
+be replaced by the owner (see "Sending procedure" below).
+
+## Sending procedure (for the owner)
+
+Nothing in this directory is ever sent by the agent (D15 / A-83). When the
+owner decides to send a draft:
+
+1. **Identity:** replace the placeholder `From:` (e.g. `OLPC Modern
+   <olpc-modern@invalid>`) with the owner's real name and email; check every
+   header line for other placeholders.
+2. **Signed-off-by:** add the owner's own `Signed-off-by:` at the end of the
+   message body (after any `Fixes:`/`Cc:` tags). The DCO is theirs to
+   certify; the drafts deliberately carry none.
+3. **Recipients:** the entry above names them; for kernel patches confirm with
+   `scripts/get_maintainer.pl` from a matching kernel tree (it also prints the
+   mailing lists). Keep any `Cc: stable@vger.kernel.org` line in the patch —
+   the stable bots act on it; the `# <version>+` comment names the earliest
+   affected release.
+4. **Send:** `git send-email` is the conventional route — carry the change in
+   a scratch repo (`git format-patch`/`git am` it there so the message
+   survives untouched apart from the edits in steps 1-2), then
+   `git send-email --to <maintainers> --cc <lists> <patch>`. For bug-note
+   markdown files, paste into the owner's mail client instead.
+5. **Record:** after sending, note the message-id (or archive link) in the
+   entry's Status line here and commit — the repo is the record of what went
+   out and when.
+
 ## Rejected / dropped
 
 See `rejected/REJECTED.md`: 0001 adhoc-autoconnect (rejected by A-30 — classroom mesh
