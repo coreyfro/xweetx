@@ -1,0 +1,22 @@
+=== per-card SSR decode (smarty runs captured card_ssr) ===
+Kingston         name=SD32G  cid12=275048534433  class=[U1 C10 A1 PE=00]
+Samsung          name=BC1S5  cid12=1b534d424331  class=[U1 C10 A1 PE=00]
+Sandisk16        name=SL16G  cid12=035344534c31  class=[— — A0 PE=00]
+Sandisk32        name=SD32G  cid12=035344534433  class=[U1 — A1 PE=04]
+SandiskExtreme   name=SP32G  cid12=035344535033  class=[U3 V30 A1 PE=00]
+SandiskIndust    name=SA16G  cid12=035344534131  class=[U1 C10 A0 PE=00]
+
+=== assertions against known card labels ===
+PASS  SandiskExtreme  want=[U3 V30 A1 PE=00] got=[U3 V30 A1 PE=00]  (Extreme PRO label = U3 V30 A1 (D80 row); grade field reads 3)
+PASS  Sandisk16       want=[— — A0 PE=00] got=[— — A0 PE=00]  (Ultra 16: label says A1; SSR declares NO class at all (A-179))
+PASS  Sandisk32       want=[U1 — A1 PE=04] got=[U1 — A1 PE=04]  (SanDisk Ultra 32 A1 (owner's card, A-148 §3))
+ALL PASS
+
+=== stock-XO envs expose no card_ssr (expect empty decode) ===
+Kingston         ssr_recorded=False decode=[]
+Patriot          ssr_recorded=False decode=[]
+Samsung          ssr_recorded=False decode=[]
+Sandisk16        ssr_recorded=False decode=[]
+Sandisk32        ssr_recorded=False decode=[]
+SandiskExtremePro ssr_recorded=False decode=[]
+SandiskIndustrial ssr_recorded=False decode=[]

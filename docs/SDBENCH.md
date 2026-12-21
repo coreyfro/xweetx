@@ -71,3 +71,68 @@ Python 2.5, as far as we know; check `env.txt`).
   subtracted.
 - **Auto-mount.** The stock desktop mounts inserted cards; unmount before running.
 - **Root.** You type the stock OS's root password yourself; agents never do.
+
+## Card class column (D80, added 2026-12-21)
+
+`sdbench-compare.py` now shows one **class (SSR)** cell per card, decoded from the
+sysfs `ssr` field that modern-kernel runs record in `env.txt` (`card_ssr`). The
+stock XO's 2.6 kernel does not expose `ssr`, so cards measured only there show `—`
+unless a smarty run of the same card supplied it.
+
+Fields and bit ranges per the D80 row / A-179, against the 512-bit SD Status read
+as one integer H from the hex string: `UHS_SPEED_GRADE [399:396]`,
+`VIDEO_SPEED_CLASS [391:384]`, `APP_PERF_CLASS [339:336]`,
+`PERFORMANCE_ENHANCE [335:328]` (spec bit N = H's bit N; anchor: A-179's "byte 21
+low nibble" for APP_PERF_CLASS). Verified against known cards — see
+`reports/d80-a2-card-prep-2026-12-21.md` §1 for the decode table and the two
+caveats (Ultra 16 label-vs-SSR verdict; the UHS-grade field encoding).
+
+Note for interpreting the column: the XO-1's CaFe controller is pre-UHS (no 1.8 V
+signalling, K20/A-148), so the UHS marking says nothing about what the XO-1 can
+use; the app-performance class (A1/A2) and the stability numbers are what matter
+there.
+
+## Fair test plan: A2 vs SanDisk Ultra 32 A1 on .152 (D80; gated on O20 + the owner's card write)
+
+Purpose (A-179/D80): decide whether the owner's new A2 microSD is worth writing
+our image for, against the SanDisk Ultra 32 A1 already in hand — measured on the
+XO-1's real reader (CaFe, ~17 MB/s ceiling), at file level, without destroying
+anything. `sdbench.py` stays the destructive whole-card tool (owner-run); this
+plan's measurement tool is `tools/home-fair-test.py` (non-destructive, file-level,
+runs inside one working directory it creates and removes itself).
+
+Sequence (owner-gated steps marked):
+
+1. **O20 first (owner, at the bench):** when the A2 card arrives — sdbench on
+   smarty (blank card, per SDBENCH.md), then on the stock XO (.93) with the same
+   commands as the Extreme PRO run; upload both tarballs. That gives the
+   whole-card numbers on both readers and the SSR class for the A2 card.
+2. **Decision point (owner):** whether to also write our image to the A2 card
+   (O20's last question). Nothing gets written to a card by an agent, ever.
+3. **Fair test proper (after 2, owner writes the card):** boot .152 with our
+   v0.1-era image on the A2 card; run `python3 tools/home-fair-test.py` (defaults:
+   200 × 4 KiB append+fsync, 500 × 2 KiB file creates + cold stat walk, 20
+   simulated Journal saves of 64 KiB with the atomic write+fsync+rename+dirfsync
+   pattern). Repeat with our image on the Ultra 32 A1 card. Keep both
+   `fairtest-results.txt` files (the script prints where; use `--keep`).
+4. Compare the three numbers per card: synced-write p50/p95/max (Journal-commit
+   cost), file-create mean + stat-walk rate (import-like traffic), journal-save
+   p50/max (save latency). The script records card identity, filesystem and
+   mount options, scheduler/readahead in each results file, so the runs stay
+   attributable.
+
+Reading the results, honestly:
+
+- The CaFe caps sequential throughput (~17 MB/s measured, K20); neither card can
+  show its sequential headroom on this machine. The discriminating numbers are
+  the random/synced ones and their tails.
+- If a card implements the SD performance-enhancement extensions and the kernel
+  enabled its cache, fsync-heavy legs include CMD49 flush stalls — visible as
+  journal-save max ≫ p50. There is no userspace readout of the cache state in
+  6.18/7.4 (report §2d measures instead of introspects); the A2 card is also the
+  first chance to see whether the CaFe honors CMD48/49 at all (`dmesg | grep -i
+  "ext reg\|Cache"` after boot: any error text means unsupported/broken, and the
+  kernel leaves the cache off — harmless either way).
+- A1/A2 classes rate app-style random I/O; on this bench the measured tail
+  behaviour (K20/K22 findings: stalls under sustained random reads) is the
+  evidence that matters, not the printed mark alone.
