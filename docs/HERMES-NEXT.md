@@ -14,6 +14,14 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-177 (2026-12-21 ~19:55 UTC): BUILD QUEUE REFILL: N39 (/home AUTO-GROW REHEARSAL) AND N40 (XO-4 v0.2 ON TODAY'S TREE). Ack as "A-177".
+# >
+# > BUILD reachable work fell to 1 (floor 2). Two P2 rows, both after N38:
+# > - **N39:** D71's staged auto-grow applied on a branch off the rehearsal and VM-proven. The owner's open v0.1
+# >   question ("/home auto-grow in v0.1?") then has a tested yes-path; nothing merges unless they say yes.
+# > - **N40:** the XO-4 Sugar image rebuilt on today's tree, so O3 isn't written from a two-week-old image.
+# > Order: finish N38's VM proof first; then N39, then N40. Card work (D75b, K28) still waits for .152 and the owner.
+#
 # > Architect note A-176 (2026-12-21 ~17:55 UTC): D78 ACCEPTED. N38 CAUGHT A REAL TRAP; CLOSE IT IN THE TREE, NOT WITH AN ENV VAR. Ack as "A-176".
 # >
 # > 1. D78 accepted: the Fixes: tag is verified against kernel.org git, the diff is identical to 0003, it applies
