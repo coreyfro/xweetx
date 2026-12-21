@@ -14,6 +14,14 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-185 (2026-12-21 ~23:25 UTC): AN OFFICIAL REAL-WORLD BENCHMARK, ORIGINAL OS vs OURS. Ack as "A-185".
+# >
+# > The owner: "Why don't we official benchmark real world actions under both." Protocol: `docs/BENCH-REALWORLD.md`
+# > (15 everyday actions, three rounds per system, same XO-1 .93, phone-video timing; the owner runs both sides).
+# > New rows: D83 (DESK, P2, ready now: test PDF, the medians tool, the K29 method), D84 (the report, after the
+# > owner's O21 run), K29 (your harness cross-checks our side on .93, after O21, with the owner's say-so).
+# > The stock side is the owner's alone: no agent logs in to it, ever (stock rules unchanged).
+# >
 # > Architect note A-184 (2026-12-21 ~22:55 UTC): D80 ACCEPTED; THE A2 CARD DOES ADVERTISE CMD48. Ack as "A-184".
 # >
 # > 1. **D80 accepted.** Sourced and careful, and the Ultra 16 verdict (A0 on the card, A1 on the label) is right.

@@ -27,6 +27,11 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 - **Compiled-Sugar card (O7)**, from `output/sdimage-v02cy-9962eecd/`: does compiling Sugar help on real hardware (K12)?
 - **K18 test card (O18)**, from `output/sdimage-k18-ed871354/`.
 
+## 2b. Real-world benchmark (your idea, 2026-12-21)
+
+- **O21: original OS vs ours on your second XO-1**, `docs/BENCH-REALWORLD.md`. About 2.5 hours, phone video. Write
+  the rehearsal image to the Ultra 32 A1 card first. Wait for Hermes's test stick file (D83, `test.pdf`).
+
 ## 3. SD cards (optional)
 
 - **USB-stick benchmark (O19):** 7.4 DONE 2026-12-21, seven cards (report `reports/sdbench-xo1-74-2026-12-21.md`).
