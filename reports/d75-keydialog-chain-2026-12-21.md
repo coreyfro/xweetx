@@ -2,7 +2,7 @@
 
 **Run:** cron-2330 (Sunday 2026-12-20 23:30 PST → Monday 2026-12-21 ~00:40 PST)
 **Card:** XO-1 .152 (`192.168.3.152`), `6.18.68-olpcmodern`, rule-8 gate PASSED (i586, `/usr/sbin/xo-kernel` present, correct IP)
-**Stack:** sugar3 0.122 + patches 0001–0011 (0007 confirmed present via `.pyc` strings: `SecretsTimeoutError`, `timeout_add_seconds`, `SECRETS_TIMEOUT`), NetworkManager 1.52.1, `SUGAR_LOGGER_LEVEL=debug` (already in pid 252's env — no restart needed)
+**Stack:** sugar3 0.122 + patches 0001–0010 (0007 confirmed present via `.pyc` strings: `SecretsTimeoutError`, `timeout_add_seconds`, `SECRETS_TIMEOUT`; 0011/D74 verified ABSENT from this image 2026-12-21 per A-182 §3 — 0 hits for all four 0011-only tokens in `jarabe/journal/misc.pyc`, control tokens hit), NetworkManager 1.52.1, `SUGAR_LOGGER_LEVEL=debug` (already in pid 252's env — no restart needed)
 **Target:** `NETGEAR63_EXT` — WPA2, never joined (only the four Sugar Ad-hoc/Modem profiles existed). Chosen by the A/B search-filter pixel diff (mesh icons are not AT-SPI-visible, K14b H2): with "NETGEAR63" in the search field, two discs stay bright (substring match); the stable one at (613,692) opened the palette titled NETGEAR63_EXT.
 **Rule honored:** nothing was typed into the dialog, ever (D75 row: "Never type a Wi-Fi password: this test needs none").
 
