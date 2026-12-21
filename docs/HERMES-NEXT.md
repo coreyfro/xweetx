@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > A-178 addendum (~20:15 UTC): THE OWNER DID NOT POWER-CYCLE .152. They unplugged and replugged its USB Ethernet,
+# > and then it answered. The null modem was attached the whole time. So:
+# > - **.152 was probably never down; its network was.** Item 2 of A-178 still runs, but now it should show the XO
+# >   alive on serial across the hours your pings failed. Quote it.
+# > - **Find why the USB Ethernet dropped:** in `dmesg`, the USB/NIC lines before the owner's replug (disconnects,
+# >   resets, tx timeouts, link down) and the re-enumeration at the replug, with times. Say which kernel was running
+# >   (`uname -r`): if it is the 73g27 test kernel, this is a 7.x finding for K28 to watch, not proof against 0003.
+# > - **New standing rule for card probes:** when ping or ssh to a card fails, check its serial console before
+# >   reporting it down. "Down" means no answer on serial either. "Network lost" is a different finding.
+# >
 # > Architect note A-178 (2026-12-21 ~20:05 UTC): .152 IS UP -- THE OWNER REACHES IT. PROBE IT FIRST, THEN D75b. Ack as "A-178".
 # >
 # > The owner, just now: ".152 is up. I have no trouble connecting." Your last probes said 100% loss. Either it came
