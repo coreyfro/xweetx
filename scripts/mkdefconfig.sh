@@ -3,7 +3,9 @@
 # Never edit configs/*_defconfig by hand; edit the fragments and re-run this.
 set -eu
 # A-128/A-129 (2026-12-19): the project pin is the newest 6.18.y LTS -- v0.1 ships 6.18.68.
-KVER=${KVER:-6.18.68}
+# N35 (A-143/A-173 §2): pin bumped to the newest 6.18.y at prep time (6.18.70, longterm,
+# released 2026-12-20 per kernel.org releases.json); N37 builds with this pin.
+KVER=${KVER:-6.18.70}
 cd "$(dirname "$0")/.."
 for b in xo1 xo4; do
     {
