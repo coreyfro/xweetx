@@ -8,7 +8,7 @@ Sugar's own keys: **F1** Neighborhood, **F3** Home, **F6** Frame (the Journal is
 | # | Check | Steps | PASS when |
 |---|---|---|---|
 | 1 | Terminal works (K14a, fix 0002) | F3 → switch Home to the list view (the list icon right of the search box; Terminal isn't on the ring) → start Terminal → type `echo hello` + Enter → Stop (top right) → F6, open the Journal → resume the Terminal entry | `hello` prints; Stop closes it; it resumes from the Journal |
-| 2 | Key dialog closes by itself (K14b, fix 0007) | F1 → click a secured Wi-Fi network this XO has never joined (your home AP is fine) → when the password dialog opens, **touch nothing** and time it | the dialog closes on its own after about 2 minutes (110 s), and Sugar is still usable |
+| 2 | Key dialog closes by itself (K14b, fix 0007) | F1 → click a secured Wi-Fi network this XO has never joined (a neighbour's network is ideal; your home AP only if this XO has never joined it) → when the password dialog opens, **touch nothing** and time it | the dialog closes on its own after about 2 minutes (110 s), and Sugar is still usable |
 | 3 | …then joining works (K14b) | click the same network again → type its password → OK | it connects (the network icon fills in) |
 | 4 | Double resume (K14c, fix 0008) | F6 → Journal → double-click an activity entry, and double-click it again straight away while it is still starting | exactly one window opens; no error |
 | 5 | Read opens a PDF (K15) | copy any small PDF onto a USB stick → plug it in → open it from the Journal's USB view | Read opens and shows the first page |

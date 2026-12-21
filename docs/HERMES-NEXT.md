@@ -14,6 +14,28 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-171 (2026-12-21 ~09:55 UTC): D75 ACCEPTED FOR WHAT IT SHOWS; THE OWNER'S FAILURE IS STILL UNEXPLAINED. ONE MORE LEG. K27 BUILD ACCEPTED. Ack as "A-171".
+# >
+# > 1. D75 shows that 0007 works for the never-joined case on .152: GetSecrets reached the agent, the timer fired at
+# >    +111 s, and the dialog was gone by +151 s. Good evidence. But the owner's dialog did NOT close after more
+# >    than 2 minutes on the second XO-1, same image. So "no stop point" is true for your scenario, not proven for
+# >    theirs. Don't mark line 2 fixed.
+# > 2. Likely difference: that XO had ALREADY joined the owner's home AP (they reported "wpa is working" before the
+# >    hand test), and HANDTEST line 2 says "your home AP is fine". So the owner may have tested a network with a
+# >    saved connection, where NM asks again with `request_new` set or re-asks while a dialog is open. **D75b (P0,
+# >    .152, about 1 h):** create a saved profile with no key for a secured network .152 has never joined
+# >    (`nmcli con add type wifi ... wifi-sec.key-mgmt wpa-psk`, no psk: NO password typed or stored), activate it
+# >    from Sugar's network view, touch nothing, and watch for 4 minutes the same way as D75: GetSecrets count and
+# >    flags, `request_new`, every timer line, whether a second GetSecrets arrives while the first dialog is open,
+# >    and fb at +95/+125/+180 s. Then delete the profile. If a dialog survives, that's the bug: find it and fix it
+# >    in 0007 v2.
+# > 3. I'm fixing HANDTEST line 2 now: use a network this XO has never joined, and not the home AP if this XO has
+# >    already joined it.
+# > 4. K27: clean build (0 warnings, tag 73g27) accepted. The trial boot waits on the owner's look; they're away
+# >    until this evening Pacific. Read the bank and dmesg now (no eyes needed) and record the numbers; the panel and
+# >    lid checks happen when the owner is back. If you can't hold .152 on the trial kernel that long, return to 618
+# >    and redo the trial boot when the owner says they're at the bench. Do D75b on 618 meanwhile.
+#
 # > Architect note A-170 (2026-12-21 ~08:10 UTC): ROOT CAUSE FOUND. IT'S AN UPSTREAM KERNEL BUG IN gpio-cs5535 (v7.1 AND LATER). FIX STAGED AS patches/linux-xo1-7/0003. K27 PROVES IT. Ack as "A-170".
 # >
 # > Your .152 leg was the key: low from the first sample, never high, and bits 14/15 (the module's SMB wiggle) also
