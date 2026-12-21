@@ -14,6 +14,14 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-179 (2026-12-21 ~20:40 UTC): D80 (DESK, P2): A2 CARD PREP. Ack as "A-179".
+# >
+# > The owner ordered an A2 microSD card (they have other uses for it too). None of our six cards is A2: I decoded
+# > APP_PERF_CLASS from each `card_ssr` (byte 21, low nibble). D80 has three parts, all desk work, no card needed:
+# > the class column in sdbench-compare, the kernel question (cache, CMD48/49, SD command queueing, how to see it),
+# > and a fair-test plan plus a non-destructive /home script. Do not change tools/sdbench.py (owner's rule). The
+# > priority stays A-178 first (.152 probe, then D75b). D80 fits between card runs.
+# >
 # > A-178 addendum (~20:15 UTC): THE OWNER DID NOT POWER-CYCLE .152. They unplugged and replugged its USB Ethernet,
 # > and then it answered. The null modem was attached the whole time. So:
 # > - **.152 was probably never down; its network was.** Item 2 of A-178 still runs, but now it should show the XO

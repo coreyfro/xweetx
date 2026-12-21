@@ -33,6 +33,8 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 
 - **7.3 USB-stick benchmark (O19 / K21):** stalled on the stick's boot issue. Skip unless you want it; the card
   advice is already settled.
+- **A2 card (O20), when it arrives:** the benchmark on smarty (blank card), then on the stock XO-1, same commands
+  as the Extreme PRO; upload both. Hermes is preparing a fairer XO test meanwhile (D80).
 - **SanDisk Extreme PRO:** DONE 2026-12-21, both runs (XO-1 and smarty). Best card on both; on the XO-1 only by a
   little. Nothing left here; it can go in the Pi.
 
