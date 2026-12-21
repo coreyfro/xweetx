@@ -1,0 +1,36 @@
+t=   0.0 === D74 repro (resume mode): label=proof256-pair03 uid=58f5283d-a7b7-59a3-8e08-4dd01a3d233b n=2 interval=0.3s pollmax=60s ===
+t=   0.2 CENSUS baseline: processes=0 [] windows=0
+t=   0.4 SHOWOBJECT rc=0 ()
+t=   3.7 CENSUS after-showobject: processes=0 [] windows=0
+t=   3.7 burst: keycode=36 interval=0.30s n=2
+t=   3.7 activation #1 (Return, in-process): sent at t=3.69
+t=   4.0 activation #2 (Return, in-process): sent at t=3.99
+t=   9.4 CENSUS poll: processes=1 ['1576'] windows=1
+t=   9.4   win: WIN c00002 aid=3c1d95fc7558e60427e1e6f8e35c7426cb684ffc bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA no-id
+t=  14.7 CENSUS poll: processes=1 ['1576'] windows=1
+t=  14.7   win: WIN c00002 aid=3c1d95fc7558e60427e1e6f8e35c7426cb684ffc bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA no-id
+t=  20.0 CENSUS poll: processes=1 ['1576'] windows=1
+t=  20.0   win: WIN c00002 aid=3c1d95fc7558e60427e1e6f8e35c7426cb684ffc bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA no-id
+t=  25.3 CENSUS poll: processes=1 ['1576'] windows=1
+t=  25.3   win: WIN c00002 aid=3c1d95fc7558e60427e1e6f8e35c7426cb684ffc bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA no-id
+t=  30.6 CENSUS poll: processes=1 ['1576'] windows=1
+t=  30.6   win: WIN c00002 aid=3c1d95fc7558e60427e1e6f8e35c7426cb684ffc bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA no-id
+t=  35.9 CENSUS poll: processes=1 ['1576'] windows=1
+t=  35.9   win: WIN c00002 aid=3c1d95fc7558e60427e1e6f8e35c7426cb684ffc bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA no-id
+t=  41.2 CENSUS poll: processes=1 ['1576'] windows=1
+t=  41.2   win: WIN c00002 aid=3c1d95fc7558e60427e1e6f8e35c7426cb684ffc bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA no-id
+t=  46.5 CENSUS poll: processes=1 ['1576'] windows=1
+t=  46.5   win: WIN c00002 aid=3c1d95fc7558e60427e1e6f8e35c7426cb684ffc bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA no-id
+t=  51.8 CENSUS poll: processes=1 ['1576'] windows=1
+t=  51.8   win: WIN c00002 aid=3c1d95fc7558e60427e1e6f8e35c7426cb684ffc bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA no-id
+t=  57.1 CENSUS poll: processes=1 ['1576'] windows=1
+t=  57.1   win: WIN c00002 aid=3c1d95fc7558e60427e1e6f8e35c7426cb684ffc bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA no-id
+t=  62.4 CENSUS poll: processes=1 ['1576'] windows=1
+t=  62.4   win: WIN c00002 aid=3c1d95fc7558e60427e1e6f8e35c7426cb684ffc bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA no-id
+t=  67.7 CENSUS poll: processes=1 ['1576'] windows=1
+t=  67.7   win: WIN c00002 aid=3c1d95fc7558e60427e1e6f8e35c7426cb684ffc bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA no-id
+t=  67.7 post-poll instances: 1 ['1576']
+t=  67.7 instances LEFT RUNNING for evidence capture; cleanup is a separate step
+t=  67.9 CENSUS final: processes=1 ['1576'] windows=1
+t=  67.9   win: WIN c00002 aid=3c1d95fc7558e60427e1e6f8e35c7426cb684ffc bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA no-id
+t=  67.9 === done: label=proof256-pair03 ===
