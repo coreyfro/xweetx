@@ -1,0 +1,64 @@
+# A-169 ruling 2 attempt — .93 dmesg grep — BLOCKED ON CREDENTIALS
+# (2026-12-20 ~23:05 PST, cron-2230)
+
+## Goal (A-169 r2)
+
+Read-only `dmesg | grep -iE 'suspend|resume|PM:|cs5535|gpio|smb|i2c'` on .93 at the
+next password entry (the suspend/resume-line check behind candidate (a)).
+
+## What happened
+
+1. **Identity pre-check PASSED.** `ssh-keyscan` of 192.168.3.93 (rsa+ecdsa+ed25519)
+   produced key lines IDENTICAL to the recorded keys from the A-165 gate run
+   (`/tmp/k26-hostkeys.txt`, Dec 20 13:49; RSA `SHA256:Q9YdOqh…`, ED25519
+   `SHA256:/pZlHlcH…`). Right machine, stable identity; keys appended to the Pi's
+   known_hosts on that basis.
+2. **Login REJECTED.** `root@192.168.3.93` with the image-default public root
+   password (the A-91 exception) was refused by dropbear: "Permission denied,
+   please try again" — twice, including a verbose sshpass run showing the prompt
+   was detected and the password sent cleanly (`-o PreferredAuthentications=password
+   -o PubkeyAuthentication=no`).
+3. **Per rule 7** (two failed attempts at the same problem -> stop and report):
+   no third attempt. **No other credential was tried or sought** (the standing
+   password rule). The kernel/MAC identity gate never ran — it executes only after
+   login.
+4. .93 otherwise untouched; powered as-is.
+
+## Reading
+
+Either the owner changed the root password during their hand session on this card
+(A-159 era), or something else altered the credential since the last successful
+entry (~21:00 PST run, which consumed its one entry on .93 without issue). Hermes
+does not guess. Ruling 2 stays QUEUED; if the owner wants it tonight, they restore
+image-default access (or run the command below themselves) — the command is ready.
+
+## Prepared command (one ssh invocation = one password entry; gate first, fail-closed)
+
+    SSHPASS=<image-default root pw> sshpass -e ssh \
+      -o PreferredAuthentications=password -o PubkeyAuthentication=no \
+      root@192.168.3.93 '
+    K=$(uname -r); UP=$(cut -d" " -f1 /proc/uptime)
+    MACS=$(cat /sys/class/net/*/address 2>/dev/null | tr "A-F" "a-f" | tr "\n" " ")
+    echo "GATE kernel=$K"; echo "GATE uptime_s=$UP"; echo "GATE macs=$MACS"
+    OK=1
+    case "$K" in *7.3.9*k73d61*) ;; *) OK=0;; esac
+    echo "$MACS" | grep -q "00:17:c4:2b:e7:47" || OK=0
+    echo "$MACS" | grep -q "00:10:60:33:29:e6" || OK=0
+    if [ $OK -eq 1 ]; then
+      echo "GATE=PASS -- proceeding (read-only)"
+      dmesg | grep -iE "suspend|resume|PM:|cs5535|gpio|smb|i2c"
+    else
+      echo "GATE=FAIL -- ABORT, no further commands"
+    fi'
+
+--- raw output, attempt 1 (gated script, sshpass -e) ---
+Permission denied, please try again.
+
+--- raw output, attempt 2 (verbose debug) ---
+SSHPASS: searching for password prompt using match "assword"
+SSHPASS: read: \rroot@192.168.3.93's password: \n
+SSHPASS: detected prompt. Sending password.
+SSHPASS: read: \r\n\n
+Permission denied, please try again.\r\n
+SSHPASS: read: \rroot@192.168.3.93's password: \n
+SSHPASS: detected prompt, again. Wrong password. Terminating.
