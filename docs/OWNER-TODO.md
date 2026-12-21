@@ -31,7 +31,8 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 
 - **7.3 USB-stick benchmark (O19 / K21):** stalled on the stick's boot issue. Skip unless you want it; the card
   advice is already settled.
-- **SanDisk Extreme PRO:** benchmark it on smarty and a stock XO before it goes in a Pi (`docs/SDBENCH.md`).
+- **SanDisk Extreme PRO:** XO run done 2026-12-21 (best all-round, by a little; report updated). The smarty run is
+  optional, before it goes in the Pi.
 
 ## 4. XO-4 (v0.2, not now)
 

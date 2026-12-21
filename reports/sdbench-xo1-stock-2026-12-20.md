@@ -1,8 +1,9 @@
-# sdbench on a stock XO-1 (owner, 2026-12-20)
+# sdbench on a stock XO-1 (owner, 2026-12-20; Extreme PRO added 2026-12-21)
 
 Six cards, one at a time, in a stock XO-1 (`xo-2B-E7-47`: OLPC OS with kernel 2.6.25 from 2008, Python 2.5.1, Geode
 at 431 MHz, runlevel 3). Same script and settings as the smarty run (1 GiB span, 20 s limits, 2000 files).
-Raw result dirs: `reports/sdbench-xo1-stock-2026-12-20/`. All six runs completed.
+Raw result dirs: `reports/sdbench-xo1-stock-2026-12-20/`. All six runs completed. A seventh card, the SanDisk
+Extreme PRO 32 the owner bought as a reference, ran on 2026-12-21 on the same XO, same settings, and completed.
 
 Every card came up as "high speed SDHC" with DMA. The old kernel also handled the 64 GB Samsung (SDXC): it ran the
 test fine, so docs/SDBENCH.md's warning about 64 GB cards on old kernels was too cautious (whether it saw the full
@@ -15,6 +16,7 @@ test fine, so docs/SDBENCH.md's warning about 64 GB cards on old kernels was too
 | SanDisk Industrial 16 | 16.6 | 7.9 | 941 (0.91 / 2.0) | 384 (1.64 / 7.8 / 143) | 452 |
 | SanDisk Ultra 16 A1 | 16.6 | 7.7 | 997 (0.92 / 3.7) | 379 (1.64 / 12.4 / 116) | 369 |
 | Samsung EVO 64 | 17.2 | 8.7 | 1000 (1.00 / 2.2) | 307 (3.10 / 6.8 / **14**) | 312 |
+| SanDisk Extreme PRO 32 (2026-12-21) | 17.3 | **12.1** | **1159** (0.86 / 2.5) | 537 (1.45 / **3.6 / 7**) | **555** |
 | **Patriot 32 (.152's old card)** | 16.1 | 8.0 | 980 (0.97 / 30) | **86** (5.91 / **50** / 157) | **34** |
 
 ## What it shows
@@ -37,6 +39,15 @@ test fine, so docs/SDBENCH.md's warning about 64 GB cards on old kernels was too
    plan) will show whether that's the old kernel or the slot.
 4. **CPU:** about 40-60 µs of process CPU per 4K read and 65-67 µs for a cached read in Python 2.5, so the 431 MHz
    Geode spends real time per I/O but is not the main cost of a ~0.9 ms read.
+
+**The SanDisk Extreme PRO 32 (added 2026-12-21):** the best all-round card on the XO-1, but only by a little. It
+has the fastest sequential writes (12.1 MB/s), the most small files written per second (555, vs 529 for the
+Kingston and 453 for the SanDisk Ultra 32 A1), the fastest small reads (1159 a second), and by far the steadiest
+writes (worst 7 ms, vs 14 ms for the Samsung and 45-46 ms for the other good cards). Its small-write rate (537 a
+second) sits between the SanDisk Ultra 32 A1 (551) and the Kingston (626). Reads are the XO's slot limit, as for
+every card. CID: name SP32G, MID 0x03 (SanDisk), OEM "SD"; the old kernel shows its date as 08/2006, wrongly as
+usual. **The advice doesn't change:** a SanDisk Ultra A1 gets you most of the way; the Extreme PRO is the smoothest
+card we've measured if you have one spare, but it isn't worth buying for an XO-1.
 
 **Card advice, settled:** for XO-1s, a name-brand A1 card (SanDisk Ultra A1 or Kingston Canvas Select Plus A1);
 nothing faster helps reads, and small-write speed is what matters. Retire the Patriot.
