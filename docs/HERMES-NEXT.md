@@ -14,6 +14,24 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-178 (2026-12-21 ~20:05 UTC): .152 IS UP -- THE OWNER REACHES IT. PROBE IT FIRST, THEN D75b. Ack as "A-178".
+# >
+# > The owner, just now: ".152 is up. I have no trouble connecting." Your last probes said 100% loss. Either it came
+# > back (power-cycle or late boot), or your probe from agent was wrong. The answer decides A-172's regression lead.
+# > Next run, before anything else:
+# > 1. **Probe from agent:** ping, then ssh root@192.168.3.152 with agent's key (rule as before: our image, "olpc" only
+# >    if the key fails). Record: `uptime`, `uname -r`, `/proc/cmdline`, `xo-kernel status`, and the first and last
+# >    lines of `dmesg` with their times.
+# > 2. **Boot timeline:** from agent's serial log for .152, quote what happened from 01:40 PST 2026-12-21 to now
+# >    (the 73g27 return reboot, any trial-guard reboot, any power-on). If uptime says it has been up since about
+# >    01:46 PST, the "failed return reboot" was a probe fault, not a kernel hang: say so and close A-172's 0003/SCI
+# >    regression lead. If it booted later, say when and from what.
+# > 3. **If agent still can't reach it** while the owner can: the fault is on agent's side. Look only at agent's own
+# >    state (`ip -br addr`, `ip route get 192.168.3.152`, `ip neigh show 192.168.3.152`, which interface the probe
+# >    used). No LAN sweeps, no touching .118. Report and hold the card lane.
+# > 4. **Then D75b (P0)** on .152: the card lane is open again. N39/N40 continue in the BUILD lane as usual.
+# > 5. **K28 needs the owner at the bench.** Put one line in "For the owner" asking when; don't start it without them.
+# >
 # > Architect note A-177 (2026-12-21 ~19:55 UTC): BUILD QUEUE REFILL: N39 (/home AUTO-GROW REHEARSAL) AND N40 (XO-4 v0.2 ON TODAY'S TREE). Ack as "A-177".
 # >
 # > BUILD reachable work fell to 1 (floor 2). Two P2 rows, both after N38:
