@@ -1,0 +1,71 @@
+# N39 evidence: /var/log/growhome.log contents, captured via ssh INSIDE the
+# proof VM before teardown (the file lives on the guest's tmpfs-backed /var/log
+# symlink target and is not recoverable from the stopped VM's disk; these are
+# verbatim captures from this conversation's run, cron-1430, 2026-12-21).
+
+## Boot 1 (the grow boot), captured 2026-12-21 22:54 local (guest clock 22:52-22:53 UTC):
+
+Disk /dev/vda: 4 GiB, 4294967296 bytes, 8388608 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x4f4c5043
+
+Old situation:
+
+Device     Boot   Start     End Sectors  Size Id Type
+/dev/vda1  *       8192  270335  262144  128M  c W95 FAT32 (LBA)
+/dev/vda2        270336 3416063 3145728  1.5G 83 Linux
+/dev/vda3        3416064 3940351  524288  256M 83 Linux
+
+>>> Script header accepted.
+>>> Script header accepted.
+>>> Script header accepted.
+>>> Script header accepted.
+>>> Script header accepted.
+>>> Created a new DOS (MBR) disklabel with disk identifier 0x4f4c5043.
+/dev/vda1: Created a new partition 1 of type 'W95 FAT32 (LBA)' and of size 128 MiB.
+Partition #1 contains a vfat signature.
+/dev/vda2: Created a new partition 2 of type 'Linux' and of size 1.5 GiB.
+Partition #2 contains a ext4 signature.
+/dev/vda3: Created a new partition 3 of type 'Linux' and of size 2.4 GiB.
+Partition #3 contains a ext4 signature.
+/dev/vda4: Done.
+
+New situation:
+Disklabel type: dos
+Disk identifier: 0x4f4c5043
+
+Device     Boot   Start     End Sectors  Size Id Type
+/dev/vda1  *       8192  270335  262144  128M  c W95 FAT32 (LBA)
+/dev/vda2        270336 3416063 3145728  1.5G 83 Linux
+/dev/vda3        3416064 8388607 4972544  2.4G 83 Linux
+
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Re-reading the partition table failed.: Resource busy
+The kernel still uses the old table. The new table will be used at the next reboot or after you run partprobe(8) or partx(8).
+Syncing disks.
+2026-12-21 22:52:32 S01growhome: table written: MBR entry 3 (vda3) grown from 524288 to 4972544 sectors (card end, 8388608 total); p1/p2 untouched, disk signature preserved
+2026-12-21 22:52:32 S01growhome: growing /dev/vda3 online: partition 4972544 -> 4972544 sectors, filesystem to 2486272 blocks of 1024 bytes (/home stays mounted; EXT4_IOC_RESIZE_FS via python3)
+2026-12-21 22:52:33 S01growhome: grown in one boot: /home now fills 2545942528 bytes; online resize took 1 s; marker /home/.growhome-done written
+
+Notes:
+- "Re-reading the partition table failed.: Resource busy" is sfdisk's OWN reread
+  attempt (BLKRRPART), refused on the live disk exactly as the D71 v7 design
+  predicts; the script's partx --update (BLKPG_RESIZE_PARTITION) step is what
+  actually informed the kernel (the following "growing ... online" line read the
+  partition back at 4972544 sectors before the ioctl).
+- Disk identifier 0x4f4c5043 preserved through the table write (the script's
+  own guard requirement); p1/p2 untouched.
+
+## Boot 2 (the reboot test), captured 2026-12-21 23:00 local (guest clock):
+
+2026-12-21 23:00:34 S01growhome: already grown (marker /home/.growhome-done present), nothing to do
+
+(The file is 100 bytes and holds ONLY the boot-2 line: the fstab's
+`tmpfs /tmp` line mounts tmpfs over /tmp at every boot, and /var/log is a
+symlink to /tmp on this image -- so the log does NOT survive reboots, contra
+the S01growhome header comment. Markers live on persistent partitions and were
+unaffected; the console capture (vm-console.log) carries the full audit trail.)

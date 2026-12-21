@@ -1,0 +1,41 @@
+=== N39 VM launch 2026-12-21 22:45:27 UTC ===
+guard 1 OK: preserved image present, SHA256SUMS verify
+GUARD2 FAIL: sig=43504c4f boot=55aa
+=== N39 VM launch 2026-12-21 22:45:41 UTC ===
+guard 1 OK: preserved image present, SHA256SUMS verify
+guard 2 OK: 3940352 sectors, MBR sig 43504c4f, boot sig 55aa
+GUARD3 FAIL: an n39 VM is already running
+=== N39 VM launch 2026-12-21 22:46:07 UTC ===
+guard 1 OK: preserved image present, SHA256SUMS verify
+guard 2 OK: 3940352 sectors, MBR sig 43504c4f, boot sig 55aa
+guard 3 OK: kernel + mtools + 2 pubkey line(s); port 2236 free
+prep OK: disk4g.img = 4 GiB, first 3940352 sectors byte-identical to the preserved image
+PREP FAIL: sshkeys.pub not in FAT
+=== N39 VM launch 2026-12-21 22:46:59 UTC ===
+guard 1 OK: preserved image present, SHA256SUMS verify
+guard 2 OK: 3940352 sectors, MBR sig 43504c4f, boot sig 55aa
+guard 3 OK: kernel + mtools + 2 pubkey line(s); port 2236 free
+prep OK: disk4g.img = 4 GiB, first 3940352 sectors byte-identical to the preserved image
+PREP FAIL: sshkeys.pub not in FAT
+=== N39 VM launch 2026-12-21 22:47:23 UTC ===
+guard 1 OK: preserved image present, SHA256SUMS verify
+guard 2 OK: 3940352 sectors, MBR sig 43504c4f, boot sig 55aa
+guard 3 OK: kernel + mtools + 2 pubkey line(s); port 2236 free
+prep OK: disk4g.img = 4 GiB, first 3940352 sectors byte-identical to the preserved image
+prep OK: sshkeys.pub injected into the FAT partition (combined operator keys)
+QEMU UP: pid 248742, port 2236, work /home/redacted/n39-vm-grow
+=== N39 VM launch done 2026-12-21 22:47:30 UTC ===
+=== N39 VM launch 2026-12-21 22:51:33 UTC ===
+guard 1 OK: preserved image present, SHA256SUMS verify
+guard 2 OK: 3940352 sectors, MBR sig 43504c4f, boot sig 55aa
+guard 3 OK: kernel + mtools + 2 pubkey line(s); port 2236 free
+/home/redacted/n39-vm-grow/disk4g.img /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat-33dc1336-REHEARSAL-GROW/beetx-v02chat-xo1.img differ: byte 28050945, line 111665
+PREP FAIL: copy differs
+=== N39 VM launch 2026-12-21 22:52:28 UTC ===
+guard 1 OK: preserved image present, SHA256SUMS verify
+guard 2 OK: 3940352 sectors, MBR sig 43504c4f, boot sig 55aa
+guard 3 OK: kernel + mtools + 2 pubkey line(s); port 2236 free
+prep OK: disk4g.img = 4 GiB (4294967296 B), first 3940352 sectors byte-identical to the preserved image
+prep OK: sshkeys.pub injected into the FAT partition (combined operator keys)
+QEMU UP: pid 249347, port 2236, work /home/redacted/n39-vm-grow
+=== N39 VM launch done 2026-12-21 22:52:34 UTC ===

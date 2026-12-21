@@ -147,4 +147,9 @@ Reading the results, honestly:
   tails), never as raw small-write IOPS; when the fair test runs, weigh its
   numbers against this XO-side baseline — an A2 that wins only where the cache
   story predicts is the whole decision, and an A2 that merely matches the best
-  A1 here buys nothing on an XO-1.
+  A1 here buys nothing on an XO-1. **A-184 refinement:** the A2's SCR advertises
+  CMD48/49 (bits[35:32]=0x7; the only card of the seven that does), so 7.4 almost
+  certainly ran it cache-on — its 530/s synced writes include the per-fsync
+  cache-flush wait (D80 §2a4). The smarty leg must therefore record the ext-reg/
+  cache state via `dmesg | grep -i -E "ext reg|cache"` at insert so both ends are
+  compared like-for-like (addendum in reports/d80-a2-card-prep-2026-12-21.md).
