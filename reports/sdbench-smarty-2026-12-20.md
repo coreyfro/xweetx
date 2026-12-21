@@ -15,6 +15,7 @@ say nothing about the XO-1. What carries over is the card's own latency for smal
 | SanDisk Ultra 16 A1 (SL16G, 06/2023) | 10.5 | 80.0 | 2687 (0.36/0.65) | 13.3 | 515 (1.24/7.30/66) | 15552 |
 | Kingston Canvas Select Plus 32 A1 (SD32G Phison, 10/2019) | 15.9 | 62.8 | 2631 (0.39/0.58) | 14.7 | **786** (0.80/4.74/**110**) | **1060** |
 | SanDisk Industrial 16 (SA16G, 02/2023) | **34.5** | 81.7 | 2449 (0.31/1.03) | 10.6 | 452 (1.16/7.96/**11.6**) | 14818 |
+| SanDisk Extreme PRO 32 (SP32G, 02/2026; added 2026-12-21) | **62.2** | **84.4** | 3942 (**0.26**/0.42) | 18.3 | **865** (**0.67**/**2.53**/9.6) | **16293** |
 
 ## What it means for the XO-1
 
@@ -33,6 +34,19 @@ say nothing about the XO-1. What carries over is the card's own latency for smal
    reads but is SDXC; whether the XO-1's firmware boots from a 64 GB card is untested, so keep it for later.
 5. **No order needed.** A faster sequential card (Extreme, Pro, A2) can't help the XO-1: its bus caps sequential at
    about 17 MB/s and its own overhead dominates small reads.
+
+## Added 2026-12-21: SanDisk Extreme PRO 32 (owner's run, after the script changes)
+
+Run `sdbench-smarty-SandiskExtreme-20261221T194809Z`, SDR104 like the others, on the current script (so its card
+was zeroed first; the five above were not). Bold in its row means best of all six.
+
+- **It is the best card on smarty in almost every column.** Sequential write 62 MB/s (nearly twice the next),
+  4K reads level with the Samsung EVO (3942 vs 4003 IOPS, same 0.26-0.27 ms median), and the best 4K sync writes:
+  865 IOPS with a 2.5 ms p99 and a 9.6 ms worst, the steadiest write tail measured so far.
+- **It agrees with its XO-1 run** (`reports/sdbench-xo1-stock-2026-12-20.md`): best all-round there too, but only by a
+  little, because the XO-1's bus and CPU hide most of the card. Its real gain on the XO is the steady write tail.
+- **Advice unchanged.** The Ultra 32 A1 stays the hand-test card; the Extreme PRO is a fine choice if you have it,
+  not a reason to buy one. Point 5 above still holds for the XO-1.
 
 ## Script changes after this run (tools/sdbench.py)
 
