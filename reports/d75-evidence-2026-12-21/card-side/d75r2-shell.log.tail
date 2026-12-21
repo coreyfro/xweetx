@@ -1,0 +1,5 @@
+1797840650.216504 DEBUG root: _Account.__buddy_info_updated_cb dbus.UInt32(2)
+1797840650.218419 DEBUG root: __buddy_updated_cb dbus.String('e63193dc@xo-2', variant_level=1)
+1797841549.616524 DEBUG root: Creating new connection for SSID dbus.ByteArray(b'NETGEAR63_EXT', variant_level=1)
+1797841550.088480 DEBUG root: Added and activated connection: /org/freedesktop/NetworkManager/ActiveConnection/4
+1797841661.206382 DEBUG root: GetSecrets: no answer in 110 s, closing the key dialog
