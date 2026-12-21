@@ -1,0 +1,62 @@
+HIT -1 -1 -1 -1 application metacity
+HIT -200 -200 1 1 window 
+HIT -1 -1 -1 -1 application main.pyc
+HIT 0 0 1200 900 frame 
+HIT 0 0 1200 900 filler 
+HIT 0 0 1200 60 tool_bar 
+HIT 0 0 54 60 panel 
+HIT 54 0 242 60 panel 
+HIT 54 0 242 60 text 
+HIT 78 22 16 16 icon 
+HIT 296 0 744 60 panel 
+HIT 1040 0 53 60 panel 
+HIT 1040 0 53 60 filler 
+HIT 1040 0 53 60 panel 
+HIT 1040 0 53 60 radio_button Favorites view
+HIT 1093 0 53 60 panel 
+HIT 1093 0 53 60 radio_button List view
+HIT 1146 0 54 60 panel 
+HIT 0 60 1200 840 filler 
+HIT 0 60 1200 840 filler 
+HIT 0 60 1200 840 panel 
+HIT 570 230 71 71 panel 
+HIT 731 307 71 71 panel 
+HIT 771 481 71 71 panel 
+HIT 659 621 71 71 panel 
+HIT 481 621 71 71 panel 
+HIT 369 481 71 71 panel 
+HIT 409 307 71 71 panel 
+HIT 546 396 108 108 panel 
+HIT 580 504 39 39 panel 
+HIT 0 0 570 124 frame Journal
+HIT 0 0 570 98 filler 
+HIT 0 0 570 60 filler 
+HIT 0 0 570 60 panel 
+HIT 0 0 570 60 panel 
+HIT 54 0 462 60 tool_bar 
+HIT 54 0 192 60 panel 
+HIT 54 0 192 60 text 
+HIT 78 22 16 16 icon 
+HIT 246 0 54 60 panel 
+HIT 246 0 54 60 toggle_button 
+HIT 300 0 54 60 panel 
+HIT 300 0 54 60 toggle_button 
+HIT 354 0 54 60 panel 
+HIT 354 0 54 60 button 
+HIT 408 0 54 60 panel 
+HIT 408 0 54 60 button 
+HIT 462 0 54 60 panel 
+HIT 462 0 54 60 button Sort view
+HIT 0 60 570 38 filler 
+HIT 0 60 570 38 filler 
+HIT -2147483648 -2147483648 1 1 filler 
+HIT -2147483648 -2147483648 1 1 panel 
+HIT -2147483648 -2147483648 1 1 text 
+HIT 0 60 570 38 panel 
+HIT 0 60 570 38 scroll_pane 
+HIT 0 60 570 38 table 
+HIT -2147483648 -2147483648 1 1 table_column_header 
+HIT -2147483648 -2147483648 1 1 table_column_header 
+HIT -2147483648 -2147483648 1 1 table_column_header 
+HIT -2147483648 -2147483648 1 1 table_column_header 
+CENSUS apps=2 frames=2 total=61
