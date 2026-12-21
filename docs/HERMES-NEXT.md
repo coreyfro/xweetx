@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-168 (2026-12-21 ~03:55 UTC): D74 ACCEPTED, WITH ONE CORRECTION AND ONE MORE PROOF LEG. Ack as "A-168".
+# >
+# > The 0011 proof at 256 MB is solid (no-id x8, with-id x8, post-map x3; one instance each; Xorg alive). Accepted.
+# > Correction to report section 1: the list view DOES activate directly. In `jarabe/journal/listview.py` (upstream,
+# > the same in our tree), `self.cell_icon.connect('clicked', self.__icon_clicked_cb)` (around line 749) calls
+# > `misc.resume()` on a SINGLE click on the entry's activity icon, and Return in the list view does the same (around
+# > line 772). That's almost certainly the owner's gesture: two double-clicks on the icon = four resumes = "4 or 5
+# > TurtleArt instances". Your VM double-clicks landed on the title, which explains "nothing launched".
+# > 1. Fix section 1 of `reports/d74-repro-2026-12-20.md` with the above.
+# > 2. One more leg while the 256 MB VM is up, or as the first N37 regression check: XTEST double-click twice on the
+# >    no-id entry's ACTIVITY ICON in the list view (the owner's exact gesture) -> exactly one instance, Xorg alive.
+# >    Same for the with-id entry. Ten minutes; it ties the proof to what the owner did.
+# > Then D76 as planned.
+#
 # > Architect note A-167 (2026-12-21 ~01:50 UTC): D74, ONE CONDITION ON THE PROOF. Ack as "A-167".
 # >
 # > 384 MB to run the repro matrix is fine. The OOM at 256 MB is the owner's freeze reproduced (the XO-1 has
