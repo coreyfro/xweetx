@@ -53,17 +53,41 @@ run_f 61869-i586   "$D72/kernels/var-61869.xo1"
 run_f 7310-i586    "$D72/kernels/var-7310.xo1"
 run_f 74-i586      "$D72/kernels/var-74.xo1"
 
-# --- x86_64 leg (D72 sub-step 2). Self-test gate first: if the i386 rootfs
-# does not boot under IA32 emulation (no 'growing' line within 240 s), abort
-# the leg with the console preserved rather than burning 10 doomed trials.
+# --- x86_64 leg (D72 sub-step 2). NOTE: the field v6 script refuses non-i?86
+# (XO-1 arch guard, line 104), so this leg needs the ONE-LINE variant
+# S01growhome-v6-x86_64 (diff-verified; shas in the report). Self-test gate
+# first: if the i386 rootfs does not boot+reach the grow under IA32 emulation,
+# do NOT burn 10 doomed trials. See tools/d72-run-x86-leg.sh (the standalone
+# runner used when the i586 legs predate this fix).
 XK=$D72/kernels/var-61869-x86_64.xo1
-if [ -f "$XK" ]; then
-    echo "=== 61869-x86_64: self-test boot ==="
-    ( export D71_KERNEL="$XK" D71_SCRIPT_OVERRIDE="$V6" \
-             D71_QEMU=qemu-system-x86_64 D71_CPU=max D71_MEM=512
-      sh "$H" selftest-x86 ) 2>&1 || echo "WARN: selftest leg reported failure (see log)"
-else
+V6X=$HOME/d71-vm/S01growhome-v6-x86_64
+if [ ! -f "$XK" ]; then
     echo "SKIP 61869-x86_64: kernel not built"
+elif [ ! -f "$V6X" ]; then
+    echo "SKIP 61869-x86_64: script variant missing at $V6X"
+else
+    echo "=== 61869-x86_64: self-test boot (override: $(basename "$V6X")) ==="
+    SELFLOG=$LOGDIR/selftest-x86-$STAMP.log
+    ( export D71_KERNEL="$XK" D71_SCRIPT_OVERRIDE="$V6X" \
+             D71_QEMU=qemu-system-x86_64 D71_CPU=max D71_MEM=512
+      sh "$H" selftest-x86 ) > "$SELFLOG" 2>&1
+    if grep -q "SELFTEST: PASS" "$SELFLOG"; then
+        echo "selftest PASS -- running the x86_64 leg (10 trials)"
+        echo "=== 61869-x86_64: START $(date -u +%FT%TZ) kernel=$XK ==="
+        ( export D71_KERNEL="$XK" D71_SCRIPT_OVERRIDE="$V6X" D71_TRIALS=10 \
+                 D71_QEMU=qemu-system-x86_64 D71_CPU=max D71_MEM=512
+          sh "$H" f-oops-rate )
+        rc=$?
+        art=$HOME/d71-vm/artifacts/f
+        if [ -d "$art" ]; then
+            mv "$art" "$HOME/d71-vm/artifacts/f-61869-x86_64-$STAMP"
+            echo "=== 61869-x86_64: artifacts -> f-61869-x86_64-$STAMP ==="
+        fi
+        echo "=== 61869-x86_64: DONE rc=$rc $(date -u +%FT%TZ) ==="
+    else
+        echo "selftest FAIL -- x86_64 leg NOT run (see $SELFLOG)"
+        tail -5 "$SELFLOG"
+    fi
 fi
 
 echo "=== D72 suite end $(date -u +%FT%TZ) ==="
