@@ -119,13 +119,15 @@ def main():
         if with_id:
             # 2026-12-20: the id MUST be dash-free 40-hex like the real
             # create_activity_id() output (verified in-guest: 40 hex chars,
-            # no separators). A dashed uuid4/uuid5 string reaches
-            # ActivityService's dbus object path and the activity dies at
-            # startup: ValueError: Invalid object path '/org/laptop/Activity/<id>':
-            # contains invalid character '-' (seen live 2026-12-20, first repro
-            # attempt on the seeded with-id entry). .hex keeps it deterministic
-            # for idempotent reseeds and gives exactly the real format.
-            write(uuid.uuid5(UID_NS, seed + '-act').hex, meta + '/activity_id')
+            # no separators; NOTE uuid5().hex is only 32 -- wrong length).
+            # A dashed string reaches ActivityService's dbus object path and
+            # the activity dies at startup: ValueError: Invalid object path
+            # '/org/laptop/Activity/<id>': contains invalid character '-'
+            # (seen live 2026-12-20, first repro attempt). sha1 hexdigest =
+            # exactly 40 hex chars, deterministic for idempotent reseeds.
+            import hashlib as _hl
+            write(_hl.sha1((seed + '-act').encode()).hexdigest(),
+                  meta + '/activity_id')
         write('0', meta + '/keep')
         write('green', meta + '/icon-color')
         write('0', meta + '/title_set_by_user')
