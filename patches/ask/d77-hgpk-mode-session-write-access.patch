@@ -1,0 +1,142 @@
+ASK: D77 -- session-user write access to the touchpad's hgpk_mode switch
+(row D77 / A-166 §6; K26 F3 found the EACCES on both cards, K26 F5 showed
+why a one-shot boot fix is not enough: periodic serio rebinds).
+Staged only: NOT applied to the frozen v0.1 tree. Enable after the
+architect's ruling (post-v0.1 per the row) with:
+    git apply patches/ask/d77-hgpk-mode-session-write-access.patch
+
+What: three NEW files under board/common/rootfs-overlay/ (no existing file
+changed; board/common, so XO-1 and XO-4 both carry them -- inert on any
+machine without an hgpk serio device):
+  - etc/init.d/S13hgpk-access        boot-time application, the
+                                     S12dcon-access pattern verbatim
+                                     (chgrp video + chmod g+w; XO_SYSFS
+                                     override for the fake-tree test)
+  - usr/sbin/xo-hgpk-access          the same loop as a standalone helper:
+                                     the udev-side entry point, idempotent
+  - etc/udev/rules.d/99-xo-hgpk-access.rules
+                                     SUBSYSTEM=="serio", ACTION add|change|
+                                     move|bind -> RUN+ the helper. After a
+                                     serio rebind the kernel recreates
+                                     hgpk_mode root:root 0644 (K26 F5 saw
+                                     rebinds), so a boot-time pass alone
+                                     would silently stop working.
+
+Problem (K26 F3, reports/k26-capture-93-2026-12-20.md §6): jarabe runs uid
+olpc; /sys/devices/platform/i8042/serioN/hgpk_mode ships root:root 0644
+(hgpk is built into our kernels: CONFIG_MOUSE_PS2=y + CONFIG_MOUSE_PS2_
+OLPC=y, so the file exists before init), and Sugar's touchpad-mode switch
+logs "Error opening ... Permission denied" every boot and cannot work.
+olpc is in group video (board/common/users.table) -- the same group
+S12dcon-access grants on, so the fix is the same shape, per the row.
+
+Why the udev route is sound on THIS image (verified, not assumed):
+  - eudev 3.2.14 runs on the image: S10udevd is in /etc/init.d (debugfs on
+    the preserved sdimage-v02chat-659b96a3-REHEARSAL rootfs) and the .152/
+    .93 dmesg captures say "starting eudev-3.2.14". Its S10udevd also fires
+    coldplug triggers (udevadm trigger --type=devices --action=add), so the
+    boot path does not depend on kernel event timing.
+  - eudev scans /etc/udev/rules.d: rules_dirs[] in src/udev/udev-rules.c of
+    the 3.2.14 release tarball (UDEV_CONF_DIR "/rules.d" first), and the
+    directory exists (empty) in the preserved rootfs.
+  - /bin/chgrp + /bin/chmod are busybox applets present in the image
+    (debugfs ls -l /bin on the same rootfs).
+  - CONFIG_UEVENT_HELPER is not set in board/xo1/linux-6.18.config: there
+    is no /sbin/hotplug legacy path, only netlink uevents to udevd -- hence
+    a rule, not a hotplug script.
+  - The helper emits no device events (chmod/chgrp on a sysfs attribute
+    does not raise uevents), so the rule cannot loop.
+
+Tested (reports/d77-evidence/: suite 41/41 PASS, log
+test-run-2026-12-21.log, 2026-12-21 ~19:46 UTC on the Pi): synthetic sysfs
+tree through the XO_SYSFS convention -- bug-shape start state (root:root
+644), boot apply, idempotency, helper-direct (the udev path), simulated
+rebind re-apply, empty-tree silent no-op, stop/no-arg no-ops, no touching
+of devices without the knob or of dcon (S12's turf), dash + busybox ash
+v1.37.0 (the image's BusyBox version), S13/helper end-state sync, rule
+content. Patch verified with git apply --check against main f70c5b8.
+
+NOT tested (and why): the rule firing on real hardware -- that needs a
+booted card; .152 has been down since 01:46 PST (owner power-cycle action
+stands, see HERMES-STATUS "For the owner"). First card session should
+confirm hgpk_mode is root:video 664 after boot, and (bench work, with the
+owner) after a manual serio unbind/bind. Residual gap, recorded: a rebind
+shape that emits no serio-subsystem uevent would leave the file root-only
+until the next trigger or reboot -- none is known (K26 F5's churn is input-
+device remove/add, which rides the serio device's own add when it returns).
+
+Rule 12 respected: nothing lands in the image, recipes, kernel configs or
+Sugar sources with this patch until the ruling; staged under patches/ask/
+per the row. No open questions.diff --git a/board/common/rootfs-overlay/etc/init.d/S13hgpk-access b/board/common/rootfs-overlay/etc/init.d/S13hgpk-access
+new file mode 100755
+index 0000000..0a6e190
+--- /dev/null
++++ b/board/common/rootfs-overlay/etc/init.d/S13hgpk-access
+@@ -0,0 +1,23 @@
++#!/bin/sh
++# Apply the touchpad-mode access fix at boot (D77; A-166 §6; K26 F3).
++# Sibling of S12dcon-access: Sugar runs as olpc (group video per
++# board/common/users.table) and the hgpk driver ships
++# /sys/devices/platform/i8042/serioN/hgpk_mode root:root 0644, so Sugar's
++# touchpad-mode switch gets EACCES ("Error opening ... Permission denied" in
++# every boot's shell.log, K26 F3). PS2/HGPK are built into the kernel
++# (CONFIG_MOUSE_PS2=y, CONFIG_MOUSE_PS2_OLPC=y), so the file exists by the
++# time this runs. Runtime re-application after serio rebinds (K26 F5: the
++# file comes back root-only) is the udev rule's job:
++# /etc/udev/rules.d/99-xo-hgpk-access.rules -> /usr/sbin/xo-hgpk-access,
++# which carries the same loop as below (kept in sync by the D77 test suite).
++# XO_SYSFS overrides the sysfs root (S12 convention) for the fake-tree test.
++SYS=${XO_SYSFS:-/sys}
++case "$1" in
++start)
++    for f in "$SYS"/devices/platform/i8042/serio*/hgpk_mode; do
++        [ -e "$f" ] || continue
++        chgrp video "$f" && chmod g+w "$f"
++    done
++    ;;
++esac
++exit 0
+\ No newline at end of file
+diff --git a/board/common/rootfs-overlay/etc/udev/rules.d/99-xo-hgpk-access.rules b/board/common/rootfs-overlay/etc/udev/rules.d/99-xo-hgpk-access.rules
+new file mode 100644
+index 0000000..a00a625
+--- /dev/null
++++ b/board/common/rootfs-overlay/etc/udev/rules.d/99-xo-hgpk-access.rules
+@@ -0,0 +1,7 @@
++# D77 (A-166 §6; K26 F3/F5): keep the session user's write access to the
++# OLPC HGPK touchpad's mode switch. hgpk_mode ships root:root 0644 and comes
++# back that way after every serio rebind (K26 F5 saw periodic rebinds), so
++# re-apply on every serio event that can carry a (re)bound device: the
++# helper chgrps video + chmod g+w whichever serio device has the file
++# (idempotent; no-op when none does). Boot-time application: S13hgpk-access.
++SUBSYSTEM=="serio", ACTION=="add|change|move|bind", RUN+="/usr/sbin/xo-hgpk-access"
+\ No newline at end of file
+diff --git a/board/common/rootfs-overlay/usr/sbin/xo-hgpk-access b/board/common/rootfs-overlay/usr/sbin/xo-hgpk-access
+new file mode 100755
+index 0000000..3faacda
+--- /dev/null
++++ b/board/common/rootfs-overlay/usr/sbin/xo-hgpk-access
+@@ -0,0 +1,22 @@
++#!/bin/sh
++# D77 (A-166 §6; K26 F3/F5): give the session user write access to the OLPC
++# HGPK touchpad's mode switch, the way S12dcon-access does for the display
++# controller. The hgpk driver ships
++# /sys/devices/platform/i8042/serioN/hgpk_mode as root:root 0644, so Sugar
++# (jarabe, uid olpc -- group video per board/common/users.table) gets EACCES
++# when it switches the touchpad mode (K26 F3: "Error opening ... Permission
++# denied" in every boot's shell.log). After a serio rebind the file comes
++# back root-only (K26 F5 saw periodic rebinds), so this is idempotent and is
++# re-run on every serio event by
++# /etc/udev/rules.d/99-xo-hgpk-access.rules; S13hgpk-access runs it at boot.
++# Only the serio device(s) that actually have the file are touched.
++# XO_SYSFS overrides the sysfs root (the S12dcon-access convention) so the
++# fake-tree test (reports/d77-evidence/) can drive it without hardware.
++PATH=/sbin:/bin:/usr/sbin:/usr/bin
++export PATH
++SYS=${XO_SYSFS:-/sys}
++for f in "$SYS"/devices/platform/i8042/serio*/hgpk_mode; do
++    [ -e "$f" ] || continue
++    chgrp video "$f" && chmod g+w "$f"
++done
++exit 0
+\ No newline at end of file

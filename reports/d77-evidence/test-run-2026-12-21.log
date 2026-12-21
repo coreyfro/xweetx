@@ -1,0 +1,45 @@
+== D77 fake-tree suite: 2026-12-21T19:46:35Z on Linux 6.18.65+rpt-rpi-2712
+staging: /home/skorpin/.hermes/cache/scratch/d77-staging
+ok   - all three staged files present
+ok   - T1 start state: hgpk_mode root:root 644 (the K26 F3 shape)
+ok   - T2 S13 start rc=0
+ok   - T2: serio0/hgpk_mode -> root:video 664
+ok   - T2: serio1/hgpk_mode -> root:video 664
+ok   - T2: serio2/powered untouched (no hgpk_mode)
+ok   - T2: dcon/freeze untouched (S12's job)
+ok   - T3 rerun rc=0
+ok   - T3: serio0/hgpk_mode -> root:video 664
+ok   - T3: serio1/hgpk_mode -> root:video 664
+ok   - T3: serio2/powered untouched (no hgpk_mode)
+ok   - T3: dcon/freeze untouched (S12's job)
+ok   - T4 helper direct rc=0
+ok   - T4: serio0/hgpk_mode -> root:video 664
+ok   - T4: serio1/hgpk_mode -> root:video 664
+ok   - T4: serio2/powered untouched (no hgpk_mode)
+ok   - T4: dcon/freeze untouched (S12's job)
+ok   - T5 rebind: file recreated root:root 644
+ok   - T5 helper after rebind rc=0
+ok   - T5 rebind: access re-applied
+ok   - T6 empty tree: rc=0, silent
+ok   - T7 S13 stop rc=0
+ok   - T7 S13 no-arg rc=0
+ok   - T7: serio0/hgpk_mode -> root:video 664
+ok   - T7: serio1/hgpk_mode -> root:video 664
+ok   - T7: serio2/powered untouched (no hgpk_mode)
+ok   - T7: dcon/freeze untouched (S12's job)
+ok   - T8 busybox ash S13 rc=0
+ok   - T8: serio0/hgpk_mode -> root:video 664
+ok   - T8: serio1/hgpk_mode -> root:video 664
+ok   - T8: serio2/powered untouched (no hgpk_mode)
+ok   - T8: dcon/freeze untouched (S12's job)
+ok   - T8 busybox ash helper rc=0
+ok   - T9 dash S13 rc=0
+ok   - T9: serio0/hgpk_mode -> root:video 664
+ok   - T9: serio1/hgpk_mode -> root:video 664
+ok   - T9: serio2/powered untouched (no hgpk_mode)
+ok   - T9: dcon/freeze untouched (S12's job)
+ok   - T10 S13 == helper end state (in sync)
+ok   - T11 rule: serio add|change|move|bind -> RUN+ helper
+
+fake trees left under /home/skorpin/.hermes/cache/scratch (d77-fake-*), pruned with scratch
+RESULT: PASS=*** FAIL=0
