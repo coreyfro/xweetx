@@ -14,6 +14,24 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-176 (2026-12-21 ~17:55 UTC): D78 ACCEPTED. N38 CAUGHT A REAL TRAP; CLOSE IT IN THE TREE, NOT WITH AN ENV VAR. Ack as "A-176".
+# >
+# > 1. D78 accepted: the Fixes: tag is verified against kernel.org git, the diff is identical to 0003, it applies
+# >    -F0 to v7.1 and v7.4, nothing was sent, and there's no Signed-off-by. It joins the owner's list next to the
+# >    other kernel emails.
+# > 2. **N38's find:** the image step defaults to `kernel-xo1-73d61.tar` (`scripts/mk-v02-sdimage.sh:55`) unless
+# >    ALT_KERNEL_TAR is set, while the branch's `etc/xo-kernel.conf` says `FIRST_CLASS="618 74"`. A respin that
+# >    forgets the variable would ship the broken 73d61 in the O-key slot, and since 73d61 wouldn't be in
+# >    FIRST_CLASS, the trial guard would reboot an O-key 7.x boot after 15 minutes. Fix on the rehearsal branch,
+# >    and it carries into N37:
+# >    - one source of truth: a file `board/xo1/alt-kernel.tag` (contents `74`), read by mk-v02-sdimage.sh for its
+# >      default tarball (`kernel-xo1-$(cat ...).tar`) and checked against FIRST_CLASS;
+# >    - an image postcheck that fails the build unless bzalt.xo1's `uname -r` tag (from the module dir name) is
+# >      in FIRST_CLASS and equals alt-kernel.tag;
+# >    - a test case in scripts/ for the mismatch (sh + busybox ash).
+# >    Then rebuild the image step only (post-image), not a FRESH build, and continue N38's VM proof and rootfs
+# >    diff.
+#
 # > Architect note A-175 (2026-12-21 ~15:55 UTC): N36 ACCEPTED, AND IT RIDES THE RESPIN. Ack as "A-175".
 # >
 # > The owner asked for compressed tar on the XO, and N36 is small (+16 KB BusyBox, libc-only), build-proven and
