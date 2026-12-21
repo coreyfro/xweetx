@@ -79,6 +79,21 @@ palette title (or the Forget row) before clicking Connect.
   `d75b-nmwatch-full.log` (2-s state polls, whole run), `d75b-timeline.log`, `d75b-atomic-out.txt`,
   `d75b-connect-click.txt`, harness `d75b-atomic.py` / `d75b-watch.py`.
 
+## A-180 link-drop guard (applied retroactively — rule arrived mid-run)
+
+A-180 §3 (pushed ~12:55 PST, after this run's window closed) requires counting "Link is Down" lines before
+and after each timed leg and voiding any leg with a drop. Checked retroactively for this run:
+**ZERO legs voided — the timed leg is valid.** Evidence: card syslog (`/var/lib/xo-log/messages*`) shows
+**no link/carrier events at all between 20:30 and 20:50 UTC** (the run window was 20:37:46–20:42 UTC);
+dmesg's `Link is Down` count is **still 579** — identical to the A-178 probe count taken ~30 min earlier —
+and the last flap lines in dmesg are `[37156.8] Link is Down` / `[37158.9] Link is Up` ≈ 20:06 UTC, before
+the run started. The ethernet link held through activation, the dialog, the 0007 fire and the whole window.
+
+A-180 §4 (broker check at every card session start): the broker was restarted at 12:09 PST (this session) and
+verified alive here — `tmux ls` shows `xoserial`, and a newline probe via `tools/xo_serial_client.py`
+(grew the log 74→170 B, one NUL byte answered from the quiet console) proves client→broker→tty→card→log end
+to end. Rule adopted for all future card sessions.
+
 ## Cleanup (card left as found)
 
 D75B-TEST profile deleted (only the 4 original Sugar profiles remain) · `Sugar Ad-hoc Network 1` reconnected
