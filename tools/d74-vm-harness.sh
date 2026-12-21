@@ -25,6 +25,11 @@ set -eu
 
 WORK=${D74_WORK:-$HOME/d74-vm}
 PORT=2231
+# 2026-12-20: D74_MEM knob (default 256 = card-class). The first repro boot
+# OOM-killed Xorg at t=136 s with 256 MB once rapid multi-launches piled on
+# (shell + X + N x TurtleBlocks + index rebuild); 384 MB keeps the matrix
+# runnable. Additive -- callers that pass nothing get the old behaviour.
+MEM=${D74_MEM:-256}
 SRC=$HOME/Build/Apps/buildroot/output/sdimage-v02chat-199f048b
 # D74: the QEMU-video variant kernel (DRM_BOCHS) built by tools/d74-vm-kernel.sh;
 # override with D74_KERNEL=... to point elsewhere. The d62/K19 var-618.xo1 has
@@ -93,8 +98,8 @@ up)
     [ -s "$WORK/sshkeys-combined.pub" ] || { echo "harness: no pubkeys found" >&2; exit 1; }
     "$MT/mcopy" -i "$WORK/boot.img" "$WORK/sshkeys-combined.pub" "::sshkeys.pub"
 
-    echo "== booting QEMU (TCG i386, 256 MB, port $PORT) =="
-    nohup qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 \
+    echo "== booting QEMU (TCG i386, $MEM MB, port $PORT) =="
+    nohup qemu-system-i386 -M pc -cpu pentium2 -m "$MEM" -smp 1 \
         -kernel "$VAR618" \
         -append "console=ttyS0,115200 root=/dev/vda rw rootwait loglevel=4" \
         -drive file="$WORK/rootfs.img",format=raw,if=virtio \
