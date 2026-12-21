@@ -46,7 +46,8 @@ Emails to kernel mailing lists, each needs your Signed-off-by:
 - **XO-1 touchpad fix (psmouse/HGPK)**, to linux-input. `patches/upstream-drafts/0005-…`.
 - **XO-1 GPIO fix (gpio-cs5535, broken since Linux 7.1)**, to linux-gpio. `patches/linux-xo1-7/0003-…`, after K27
   proves it on .152.
-- **ext4 crash report**, to linux-ext4. Wait for D72 (Hermes checks it on the newest kernels first).
+- **ext4 crash report**, to linux-ext4. Ready: D72 confirmed it on 6.18.69, 7.3.10 and 7.4 (and on 64-bit PCs).
+  `patches/upstream-drafts/ext4-online-resize-oops.md`. Your call whether to send.
 
 Not email: about 18 issues or pull requests on Sugar Labs' GitHub, plus one each for PyGObject and NetworkManager
 on GNOME's GitLab. `patches/upstream-drafts/README.md` lists each with its recipient. Batch them whenever.
