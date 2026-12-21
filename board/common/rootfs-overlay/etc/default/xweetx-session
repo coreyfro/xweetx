@@ -7,3 +7,8 @@ SESSION_xweetx="dbus-launch --exit-with-session sugar"
 SESSION_desktop="dbus-launch --exit-with-session e16"
 # a session that ends sooner than this after starting counts as failed (the other one is tried)
 FAIL_SECONDS=30
+# how long to wait for X to ANSWER a real client probe before starting the session anyway (D76)
+X_WAIT=60
+# gap between probes (seconds; fractional ok) and the per-probe cap for a half-initialised X
+X_POLL=0.2
+X_PROBE_TIMEOUT=3
