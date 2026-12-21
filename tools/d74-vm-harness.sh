@@ -41,7 +41,7 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --port) PORT=$2; shift 2 ;;
         --work) WORK=$2; shift 2 ;;
-        *) echo "usage: d74-vm-harness.sh up|status|shot NAME|down [--port N] [--work DIR]" >&2; exit 2 ;;
+        *) POS=${POS:-$1}; shift ;;
     esac
 done
 
@@ -131,7 +131,7 @@ status)
     ;;
 
 shot)
-    NAME=${1:?usage: d74-vm-harness.sh shot NAME}
+    NAME=${POS:?usage: d74-vm-harness.sh shot NAME}
     qemu_running || { echo "harness: VM not running" >&2; exit 1; }
     mkdir -p "$WORK/shots"
     python3 - "$WORK/run/mon.sock" "$WORK/shots/$NAME.ppm" <<'PYEOF'
