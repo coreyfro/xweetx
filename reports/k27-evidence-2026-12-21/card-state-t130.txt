@@ -1,0 +1,27 @@
+running:   7.3.9-olpcmodern-k73g27 (tag 73g27)
+active:    618   (normal boots)
+alternate: 73d61   (O key, or one trial)
+firmware:  booted from /pci/sd@c,1/disk@1:\boot\bzalt.xo1//fat-file-system:\boot\bzalt.xo1
+trial:     not armed
+---
+4e54299d-ea54-4b54-903d-2f050043128b
+229.56
+---
+1000-10ff : cs5535-gpio
+    1000-10ff : cs5535-gpio
+---
+Linux xo 7.3.9-olpcmodern-k73g27 #1 PREEMPT Mon Dec 21 01:08:57 PST 2026 i586 GNU/Linux
+---
+1200,900
+event0
+event1
+event2
+event3
+event4
+input0
+input1
+input2
+input3
+input5
+---
+649
