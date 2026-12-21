@@ -1,0 +1,11 @@
+baseline sa.log bytes: 372
+baseline wifi state: wlp0s15f5u1:wifi:disconnected: | 
+--- attempt 1 ---
+  brightest disc: (922,147) meansat=83 n=318; others: [(530, 675, 83), (866, 426, 75), (766, 683, 70)]
+  disc click: holdclick 922 147 hold=0.150s t=1797885140.306 t_disc=1797885138
+  palette bbox: (920, 140, 1100, 260)
+  connect click: holdclick 1010 233 hold=0.150s t=1797885152.455 at (1010,233) t=1797885151
+  wifi state now: wlp0s15f5u1:wifi:connecting (need authentication):NETGEAR63 | 
+  sa.log bytes: 372 -> 7474
+T0_KIND=connect_click
+CONNECT_CLICKED_T0 1797885151

@@ -1,0 +1,500 @@
+signal time=1797884561.059538 sender=org.freedesktop.DBus -> destination=:1.200 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+   string ":1.200"
+signal time=1797884561.059726 sender=org.freedesktop.DBus -> destination=:1.200 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+   string ":1.200"
+method call time=1797885152.727977 sender=:1.0 -> destination=:1.4 serial=53428 path=/org/freedesktop/NetworkManager/SecretAgent; interface=org.freedesktop.NetworkManager.SecretAgent; member=SaveSecrets
+   array [
+      dict entry(
+         string "connection"
+         array [
+            dict entry(
+               string "id"
+               variant                   string "NETGEAR63"
+            )
+            dict entry(
+               string "interface-name"
+               variant                   string "wlp0s15f5u1"
+            )
+            dict entry(
+               string "permissions"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "type"
+               variant                   string "802-11-wireless"
+            )
+            dict entry(
+               string "uuid"
+               variant                   string "5f430011-95db-498e-a3e9-e7cf681362ac"
+            )
+         ]
+      )
+      dict entry(
+         string "802-11-wireless"
+         array [
+            dict entry(
+               string "mode"
+               variant                   string "infrastructure"
+            )
+            dict entry(
+               string "security"
+               variant                   string "802-11-wireless-security"
+            )
+            dict entry(
+               string "ssid"
+               variant                   array of bytes "NETGEAR63"
+            )
+         ]
+      )
+      dict entry(
+         string "802-11-wireless-security"
+         array [
+            dict entry(
+               string "auth-alg"
+               variant                   string "open"
+            )
+            dict entry(
+               string "key-mgmt"
+               variant                   string "wpa-psk"
+            )
+         ]
+      )
+      dict entry(
+         string "ipv4"
+         array [
+            dict entry(
+               string "address-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "addresses"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "method"
+               variant                   string "auto"
+            )
+            dict entry(
+               string "route-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "routes"
+               variant                   array [
+                  ]
+            )
+         ]
+      )
+      dict entry(
+         string "ipv6"
+         array [
+            dict entry(
+               string "address-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "addresses"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "method"
+               variant                   string "auto"
+            )
+            dict entry(
+               string "route-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "routes"
+               variant                   array [
+                  ]
+            )
+         ]
+      )
+      dict entry(
+         string "proxy"
+         array [
+         ]
+      )
+   ]
+   object path "/org/freedesktop/NetworkManager/Settings/9"
+method call time=1797885152.762865 sender=:1.0 -> destination=:1.4 serial=53429 path=/org/freedesktop/NetworkManager/SecretAgent; interface=org.freedesktop.NetworkManager.SecretAgent; member=GetSecrets
+   array [
+      dict entry(
+         string "connection"
+         array [
+            dict entry(
+               string "id"
+               variant                   string "NETGEAR63"
+            )
+            dict entry(
+               string "interface-name"
+               variant                   string "wlp0s15f5u1"
+            )
+            dict entry(
+               string "permissions"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "type"
+               variant                   string "802-11-wireless"
+            )
+            dict entry(
+               string "uuid"
+               variant                   string "5f430011-95db-498e-a3e9-e7cf681362ac"
+            )
+         ]
+      )
+      dict entry(
+         string "802-11-wireless"
+         array [
+            dict entry(
+               string "mode"
+               variant                   string "infrastructure"
+            )
+            dict entry(
+               string "security"
+               variant                   string "802-11-wireless-security"
+            )
+            dict entry(
+               string "ssid"
+               variant                   array of bytes "NETGEAR63"
+            )
+         ]
+      )
+      dict entry(
+         string "802-11-wireless-security"
+         array [
+            dict entry(
+               string "auth-alg"
+               variant                   string "open"
+            )
+            dict entry(
+               string "key-mgmt"
+               variant                   string "wpa-psk"
+            )
+         ]
+      )
+      dict entry(
+         string "ipv4"
+         array [
+            dict entry(
+               string "address-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "addresses"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "method"
+               variant                   string "auto"
+            )
+            dict entry(
+               string "route-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "routes"
+               variant                   array [
+                  ]
+            )
+         ]
+      )
+      dict entry(
+         string "ipv6"
+         array [
+            dict entry(
+               string "address-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "addresses"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "method"
+               variant                   string "auto"
+            )
+            dict entry(
+               string "route-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "routes"
+               variant                   array [
+                  ]
+            )
+         ]
+      )
+      dict entry(
+         string "proxy"
+         array [
+         ]
+      )
+   ]
+   object path "/org/freedesktop/NetworkManager/Settings/9"
+   string "802-11-wireless-security"
+   array [
+   ]
+   uint32 5
+method call time=1797885286.517006 sender=:1.0 -> destination=:1.4 serial=54679 path=/org/freedesktop/NetworkManager/SecretAgent; interface=org.freedesktop.NetworkManager.SecretAgent; member=DeleteSecrets
+   array [
+      dict entry(
+         string "connection"
+         array [
+            dict entry(
+               string "id"
+               variant                   string "NETGEAR63"
+            )
+            dict entry(
+               string "interface-name"
+               variant                   string "wlp0s15f5u1"
+            )
+            dict entry(
+               string "permissions"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "type"
+               variant                   string "802-11-wireless"
+            )
+            dict entry(
+               string "uuid"
+               variant                   string "5f430011-95db-498e-a3e9-e7cf681362ac"
+            )
+         ]
+      )
+      dict entry(
+         string "802-11-wireless"
+         array [
+            dict entry(
+               string "mode"
+               variant                   string "infrastructure"
+            )
+            dict entry(
+               string "security"
+               variant                   string "802-11-wireless-security"
+            )
+            dict entry(
+               string "ssid"
+               variant                   array of bytes "NETGEAR63"
+            )
+         ]
+      )
+      dict entry(
+         string "802-11-wireless-security"
+         array [
+            dict entry(
+               string "auth-alg"
+               variant                   string "open"
+            )
+            dict entry(
+               string "key-mgmt"
+               variant                   string "wpa-psk"
+            )
+         ]
+      )
+      dict entry(
+         string "ipv4"
+         array [
+            dict entry(
+               string "address-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "addresses"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "method"
+               variant                   string "auto"
+            )
+            dict entry(
+               string "route-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "routes"
+               variant                   array [
+                  ]
+            )
+         ]
+      )
+      dict entry(
+         string "ipv6"
+         array [
+            dict entry(
+               string "address-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "addresses"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "method"
+               variant                   string "auto"
+            )
+            dict entry(
+               string "route-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "routes"
+               variant                   array [
+                  ]
+            )
+         ]
+      )
+      dict entry(
+         string "proxy"
+         array [
+         ]
+      )
+   ]
+   object path "/org/freedesktop/NetworkManager/Settings"
+method call time=1797885466.280956 sender=:1.0 -> destination=:1.4 serial=56154 path=/org/freedesktop/NetworkManager/SecretAgent; interface=org.freedesktop.NetworkManager.SecretAgent; member=GetSecrets
+   array [
+      dict entry(
+         string "connection"
+         array [
+            dict entry(
+               string "autoconnect"
+               variant                   boolean false
+            )
+            dict entry(
+               string "id"
+               variant                   string "D75B-TEST"
+            )
+            dict entry(
+               string "permissions"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "type"
+               variant                   string "802-11-wireless"
+            )
+            dict entry(
+               string "uuid"
+               variant                   string "87e3e6c1-a90f-4c3c-aad5-cfb43294b827"
+            )
+         ]
+      )
+      dict entry(
+         string "802-11-wireless"
+         array [
+            dict entry(
+               string "mode"
+               variant                   string "infrastructure"
+            )
+            dict entry(
+               string "security"
+               variant                   string "802-11-wireless-security"
+            )
+            dict entry(
+               string "ssid"
+               variant                   array of bytes "NETGEAR63_EXT"
+            )
+         ]
+      )
+      dict entry(
+         string "802-11-wireless-security"
+         array [
+            dict entry(
+               string "key-mgmt"
+               variant                   string "wpa-psk"
+            )
+         ]
+      )
+      dict entry(
+         string "ipv4"
+         array [
+            dict entry(
+               string "address-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "addresses"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "method"
+               variant                   string "auto"
+            )
+            dict entry(
+               string "route-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "routes"
+               variant                   array [
+                  ]
+            )
+         ]
+      )
+      dict entry(
+         string "ipv6"
+         array [
+            dict entry(
+               string "address-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "addresses"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "method"
+               variant                   string "auto"
+            )
+            dict entry(
+               string "route-data"
+               variant                   array [
+                  ]
+            )
+            dict entry(
+               string "routes"
+               variant                   array [
+                  ]
+            )
+         ]
+      )
+      dict entry(
+         string "proxy"
+         array [
+         ]
+      )
+   ]
+   object path "/org/freedesktop/NetworkManager/Settings/8"
+   string "802-11-wireless-security"
+   array [
+   ]
+   uint32 5

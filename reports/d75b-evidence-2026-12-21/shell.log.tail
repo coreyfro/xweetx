@@ -1,0 +1,3 @@
+1797885466.108507 DEBUG root: Activating existing connection for SSID dbus.ByteArray(b'NETGEAR63_EXT', variant_level=1)
+1797885466.235358 DEBUG root: Activated connection: /org/freedesktop/NetworkManager/ActiveConnection/694
+1797885577.450862 DEBUG root: GetSecrets: no answer in 110 s, closing the key dialog
