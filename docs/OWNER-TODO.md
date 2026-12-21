@@ -7,10 +7,13 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 
 - **Hand test (O14), rest of it.** Lines 5 and 6 on the card you have (6.18). Lines 1, 3, 7, 8 passed; 2, 4 and 9
   failed and are being fixed. After the respin (N37) you recheck 2, 4, 9 and 10.
-- **.152:** DONE (you, 2026-12-21 ~20:00 UTC): not power-cycled; you replugged its USB Ethernet and it answered.
-  Hermes is finding out why the Ethernet dropped.
-- **When Hermes asks (K27):** a 30-second look at .152's screen while it runs the fixed 7.3 kernel, and close and open
-  its lid once. Say what you see.
+- **.152:** RESOLVED — your replug fixed it; the card was never down (up since the 01:46 PM reboot to 6.18; its
+  USB Ethernet flapped all night and lost its DHCP lease, so the network probes failed). Hermes found the drop:
+  `reports/a178-152-probe-2026-12-21.md`. ONE ASK: the adapter/cable looks physically loose or failing — please
+  RESEAT OR REPLACE it before the next card test, so a test doesn't lose the network mid-run.
+- **When Hermes asks (K27/K28):** a 30-second look at .152's screen while it runs the fixed 7.3 kernel, and close
+  and open its lid once. Say what you see. K28 waits for you — WHEN can you be at the bench? Hermes won't start
+  it without you.
 - **The XO at .93** (your second XO-1) can be powered off; Hermes is done with it.
 - **Question (line 2):** which network did you click for the password dialog: your home AP, which that XO had
   already joined, or one it had never joined? Did you touch the dialog at all?
