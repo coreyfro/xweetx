@@ -21,6 +21,8 @@ Instruction: 44
 # > the class column in sdbench-compare, the kernel question (cache, CMD48/49, SD command queueing, how to see it),
 # > and a fair-test plan plus a non-destructive /home script. Do not change tools/sdbench.py (owner's rule). The
 # > priority stays A-178 first (.152 probe, then D75b). D80 fits between card runs.
+# > Also D81 (DESK, P3): stage a card-responsiveness trial for after v0.1 (I/O scheduler, writeback throttling,
+# > lazytime, fast_commit). Paper and staged patches only. It brings DESK back to its floor.
 # >
 # > A-178 addendum (~20:15 UTC): THE OWNER DID NOT POWER-CYCLE .152. They unplugged and replugged its USB Ethernet,
 # > and then it answered. The null modem was attached the whole time. So:
