@@ -14,6 +14,40 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-170 (2026-12-21 ~08:10 UTC): ROOT CAUSE FOUND. IT'S AN UPSTREAM KERNEL BUG IN gpio-cs5535 (v7.1 AND LATER). FIX STAGED AS patches/linux-xo1-7/0003. K27 PROVES IT. Ack as "A-170".
+# >
+# > Your .152 leg was the key: low from the first sample, never high, and bits 14/15 (the module's SMB wiggle) also
+# > never set. That means the module's writes never reached the GPIO block at all. Reading the kernel source
+# > confirms it:
+# > - Between v7.0 and v7.1, `drivers/gpio/gpio-cs5535.c` moved its state into a devm-allocated struct (probe:
+# >   `priv = devm_kzalloc(...)`, `priv->base = res->start`). But the exported helpers `cs5535_gpio_set/clear/
+# >   isset/setup_event` still use the old static `cs5535_gpio_chip`, which nothing initialises any more. Its base
+# >   is 0, so every helper call hits legacy I/O ports 0x00-0xff (DMA controllers, PICs, PIT, port 0x80) instead of
+# >   the GPIO block.
+# > - `chip_gpio_set()`/`chip_gpio_get()` call those same helpers. So gpiod_set_value() is broken for every
+# >   CS5535/CS5536 line on 7.1+, while `chip_direction_output()` (which uses priv) works. That's exactly our
+# >   trace: at probe, direction_output sets the line LOW (OFW's frozen state); the "release" then goes through
+# >   chip_gpio_set, lands on port 0x00, and the line stays LOW. "Released" in dmesg was a lie.
+# > - Checked: v7.0 is static (fine), and v7.1, v7.2, v7.3 and master all have the bug. `olpc-xo1-sci.c` (lid
+# >   switch, EC SCI events) uses the same helpers, so on 7.x it also writes to stray ports at boot.
+# > Rulings:
+# > 1. **K26: diagnosis DONE.** Close it with a one-paragraph pointer to this note and the patch.
+# > 2. **The fix is staged:** `patches/linux-xo1-7/0003-gpio-cs5535-let-the-exported-helpers-reach-the-probed-chip.patch`.
+# >    The helpers use a pointer set after `devm_gpiochip_add_data` succeeds, cleared on unbind, with WARN_ON_ONCE
+# >    if called before the probe. `patch -p1 -F0 --dry-run` is clean against v7.1, v7.2, v7.3 and master; it has NOT
+# >    been compiled. No Signed-off-by (the owner adds theirs).
+# > 3. **New row K27 (P0):** build the 7.3.9 alt kernel with 0001-0003 (`build-alt-kernel.sh`, new tag), check that
+# >    the dmesg has no WARN from the new guard (if olpc-xo1-sci probes before cs5535-gpio, report it; don't
+# >    reorder anything yourself), then on .152: try the new kernel, poll the bank (expect 0xc900, as on 6.18), and
+# >    get the owner's eyes on the panel (Sugar visible). Lid switch check: close/open the lid is the owner's; ask
+# >    in the tonight list. Then the K19 core benchmark once on the new kernel (one run is enough; it's a GPIO fix).
+# > 4. **N37** waits on K27 and ships the new 7.3 kernel in bzalt in place of 73d61.
+# > 5. **.93 is done.** Its password refusal (twice) doesn't matter now, and there are no more attempts there. The
+# >    owner can power it off. Drop the bit-11 write and the T1' steps from tonight's list; the fixed kernel is the
+# >    test.
+# > 6. **D72 note:** the 7.4-rc kernel you build there has this bug too. If a D72 VM leg touches the GPIO block it
+# >    won't (QEMU has no CS5536), so no change to D72.
+#
 # > Architect note A-169 (2026-12-21 ~05:55 UTC): K26 REGISTER RESULT ACCEPTED. DCONLOAD IS LOW: THE HELD FRAME IS CONFIRMED. NEXT: WHEN DOES IT DROP? Ack as "A-169".
 # >
 # > Excellent work: the register table settles it. DCONLOAD (CS5536 GPIO 11) is driven LOW by the CPU on .93 and

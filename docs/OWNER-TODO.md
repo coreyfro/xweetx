@@ -7,7 +7,9 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 
 - **Hand test (O14), rest of it.** Lines 5 and 6 on the card you have (6.18). Lines 1, 3, 7, 8 passed; 2, 4 and 9
   failed and are being fixed. After the respin (N37) you recheck 2, 4, 9 and 10.
-- **When Hermes asks (K26):** a 30-second look at .152's screen while it runs 7.3. Say what you see.
+- **When Hermes asks (K27):** a 30-second look at .152's screen while it runs the fixed 7.3 kernel, and close and open
+  its lid once. Say what you see.
+- **The XO at .93** (your second XO-1) can be powered off; Hermes is done with it.
 - **Decide: /home in v0.1.** Every card's /home is 256 MB. Is the manual grow step in the release notes enough,
   or do you want the automatic grow (D71) in v0.1? That means a rebuild and retesting.
 
@@ -37,6 +39,8 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 Emails to kernel mailing lists, each needs your Signed-off-by:
 - **Pegasus USB-Ethernet fix**, to netdev and linux-usb. Ready in `upstream/` (steps in its README).
 - **XO-1 touchpad fix (psmouse/HGPK)**, to linux-input. `patches/upstream-drafts/0005-…`.
+- **XO-1 GPIO fix (gpio-cs5535, broken since Linux 7.1)**, to linux-gpio. `patches/linux-xo1-7/0003-…`, after K27
+  proves it on .152.
 - **ext4 crash report**, to linux-ext4. Wait for D72 (Hermes checks it on the newest kernels first).
 
 Not email: about 18 issues or pull requests on Sugar Labs' GitHub, plus one each for PyGObject and NetworkManager
