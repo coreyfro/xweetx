@@ -1,0 +1,109 @@
+=== IDENTITY GATE (A-165) ===
+Linux xo 6.18.68-olpcmodern #1 Sat Dec 19 05:09:47 PST 2026 i586 GNU/Linux
+--- MACs (expect 00:17:c4:2b:e7:47 and 00:10:60:33:29:e6) ---
+/sys/class/net/enp0s15f5u2/address = 10:9a:dd:42:c6:4d
+/sys/class/net/lo/address = 00:00:00:00:00:00
+/sys/class/net/sit0/address = 00:00:00:00
+/sys/class/net/wlp0s15f5u1/address = 00:17:c4:0d:43:29
+--- uptime ---
+ 05:11:21 up  8:30,  load average: 0.00, 0.00, 0.00
+
+=== DEBUGFS GPIO (DCONLOAD = cs5535-gpio line 11) ===
+debugfs in /proc/filesystems: 0
+UNAVAILABLE: debugfs gpio (kernel may lack CONFIG_DEBUG_FS)
+
+=== /proc/ioports (cs5535-gpio region) ===
+1000-10ff : cs5535-gpio
+    1000-10ff : cs5535-gpio
+1400-147f : cs5535-pms
+    1400-147f : cs5535-mfd
+  1480-14ff : CS5535 Audio
+1800-183f : cs5535-mfgpt
+    1800-183f : cs5535-mfgpt
+      1840-187f : cs5535-mfd
+18b0-18b7 : cs5535-smb
+    18b0-18b7 : CS5535 ACB0
+
+=== RAW CS5535 GPIO LOW BANK (bit 11; PORT READS ONLY) ===
+base (from ioports, HEX) = 0x1000
+OUTPUT_VAL (0x00) = 36ffc900
+OUTPUT_ENABLE (0x04) = 36e5c91a
+OUTPUT_OPEN_DRAIN (0x08) = ffff0000
+OUTPUT_INVERT (0x0c) = ffff0000
+bit 11 (DCON_LOAD): OUTPUT_VAL bit11 = level the CPU drives; OUTPUT_ENABLE bit11 = CPU drives the pin when 1
+(sanity: a real chip read should NOT be all-ff across every register; all-ff = read failed/wrong port)
+
+=== DCON SYSFS ===
+/sys/devices/platform/dcon/driver_override = (null)
+/sys/devices/platform/dcon/freeze = 0
+/sys/devices/platform/dcon/modalias = platform:dcon
+/sys/devices/platform/dcon/mode = 0069
+/sys/devices/platform/dcon/monochrome = 0
+/sys/devices/platform/dcon/resumeline = 898
+/sys/devices/platform/dcon/sleep = 0
+/sys/devices/platform/dcon/uevent = MODALIAS=platform:dcon
+
+=== LSPCI 00:01.1 (display; BARs) ===
+00:0f.0 Class 0601: 1022:2090
+00:01.1 Class 0300: 1022:2081
+00:0f.5 Class 0c03: 1022:2095
+00:0f.3 Class 0401: 1022:2093
+00:0c.1 Class 0805: 11ab:4101
+00:01.2 Class 1010: 1022:2082
+00:01.0 Class 0600: 1022:0028
+00:0f.4 Class 0c03: 1022:2094
+00:0c.2 Class 0400: 11ab:4102
+00:0c.0 Class 0501: 11ab:4100
+UNAVAILABLE: verbose lspci
+
+=== LX DC + VP REGISTERS (read-only /dev/mem; DC=BAR2+4*idx, VP=BAR3+8*idx per lxfb.h) ===
+     1	0x00000000fd000000 0x00000000fdffffff 0x0000000000040200
+     2	0x00000000fe000000 0x00000000fe003fff 0x0000000000040200
+     3	0x00000000fe004000 0x00000000fe007fff 0x0000000000040200
+     4	0x00000000fe008000 0x00000000fe00bfff 0x0000000000040200
+     5	0x00000000fe00c000 0x00000000fe00ffff 0x0000000000040200
+     6	0x0000000000000000 0x0000000000000000 0x0000000000000000
+     7	0x00000000000c0000 0x00000000000dffff 0x0000000000000212
+BAR2 (DC) = 0x00000000fe004000   BAR3 (VP) = 0x00000000fe008000
+DC_GENERAL_CFG @ 0xfe004004 = 0x00029505
+DC_DISPLAY_CFG @ 0xfe004008 = 0x0A008359
+DC_FB_ST_OFFSET @ 0xfe004010 = 0x00000000
+DC_CURS_ST_OFFSET @ 0xfe004018 = 0x0057E400
+DC_LINE_SIZE @ 0xfe004030 = 0x00000258
+DC_GFX_PITCH @ 0xfe004034 = 0x00000258
+DC_FB_ACTIVE @ 0xfe00405c = 0x04AF0383
+DC_CURSOR_X @ 0xfe004060 = 0x00000249
+DC_CURSOR_Y @ 0xfe004064 = 0x000001B9
+VP_reg0 @ 0xfe008000 = 0x00000000
+VP_reg1 @ 0xfe008008 = 0x0001000F
+VP_reg2 @ 0xfe008010 = 0x00000000
+VP_reg3 @ 0xfe008018 = 0x00000000
+VP_reg4 @ 0xfe008020 = 0x00000000
+VP_reg5 @ 0xfe008028 = 0x00000000
+VP_reg6 @ 0xfe008030 = 0x00000000
+VP_reg7 @ 0xfe008038 = 0x00000000
+VP_reg8 @ 0xfe008040 = 0x00000000
+VP_reg9 @ 0xfe008048 = 0x00000000
+VP_reg10 @ 0xfe008050 = 0x00000400
+VP_reg11 @ 0xfe008058 = 0x00000000
+VP_reg12 @ 0xfe008060 = 0x00000000
+VP_reg13 @ 0xfe008068 = 0x00000000
+VP_reg14 @ 0xfe008070 = 0x00000000
+VP_reg15 @ 0xfe008078 = 0x00000000
+VP key indices: 1=DCFG(+8) 10=MISC(+0x50) 11=CCS(+0x58) 12=VYS(+0x60) 13=VXS(+0x68) 15=VDC(+0x78)
+
+=== FB0 CONTEXT ===
+bits_per_pixel
+blank
+console
+cursor
+dev
+device
+mode
+modes
+name
+pan
+fb0/stride = 2400
+fb0/bits_per_pixel = 16
+
+=== CAPTURE DONE (read-only; no register was written) ===
