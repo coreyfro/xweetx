@@ -1,0 +1,9 @@
+[00:27:27 t+ 98] snapshot t+25: sa=7590B shell_lines=159 state=
+[00:27:37 t+108] snapshot t+60: sa=7590B shell_lines=159 state=
+[00:27:50 t+121] snapshot t+108: sa=7590B shell_lines=160 state=
+[00:27:59 t+130] snapshot t+112: sa=7590B shell_lines=160 state=
+[00:28:09 t+140] snapshot t+118: sa=7590B shell_lines=160 state=
+[00:28:20 t+151] snapshot t+125: sa=7590B shell_lines=160 state=
+[00:28:30 t+161] snapshot t+150: sa=7590B shell_lines=160 state=
+[00:30:03 t+254] snapshot t+245: sa=7590B shell_lines=160 state=
+[00:30:03 t+254] observation window complete
