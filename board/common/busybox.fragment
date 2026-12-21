@@ -1,0 +1,44 @@
+# N36 -- BusyBox tar compression extensions (owner, 2026-12-20: "tar needs to
+# have basic compression extensions on the XO").
+#
+# Root cause (measured 2026-12-21 on the built v02chat tree, busybox 1.37.0):
+# buildroot's default package/busybox/busybox.config ships the decompression
+# applets (gzip/gunzip/zcat, bunzip2/bzcat, xz/unxz/xzcat, lzma/unlzma/lzcat,
+# unzip) but leaves every FEATURE_SEAMLESS_* and FEATURE_TAR_AUTODETECT off,
+# so tar answers "unrecognized option: z" -- no tar czf/xzvf/xjvf/xJvf at all.
+#
+# No target library is needed: the stock binary's only NEEDED entry is libc
+# (readelf), and the gzip round-trip plus unxz on a real .xz both pass under
+# qemu-i386 -L target without libz/liblzma anywhere in the image. BusyBox
+# carries its own code paths (bundled bzlib for bzip2; the same goes for the
+# xz/lzma and gzip support this fragment switches on for tar).
+#
+# Wired via BR2_PACKAGE_BUSYBOX_CONFIG_FRAGMENT_FILES in packages.fragment;
+# board/common, so BOTH boards get it. Measured cost and the VM proof (one
+# archive created + extracted in each format) live in reports/n36-*.md.
+# Nothing here touches the kernel or any recipe (rule 12 respected: this is
+# the busybox config surface the task row names, staged for the architect
+# under patches/ask/ while v0.1 is frozen).
+CONFIG_FEATURE_SEAMLESS_GZ=y
+CONFIG_FEATURE_SEAMLESS_BZ2=y
+CONFIG_FEATURE_SEAMLESS_XZ=y
+CONFIG_FEATURE_SEAMLESS_LZMA=y
+CONFIG_FEATURE_SEAMLESS_Z=y
+CONFIG_FEATURE_TAR_CREATE=y
+CONFIG_FEATURE_TAR_AUTODETECT=y
+# The applet set the task row names. All of these already ship in the base
+# config EXCEPT BZIP2 (the compression side; bunzip2/bzcat are already on) --
+# restated in full so the fragment is self-contained if the base ever moves.
+CONFIG_GZIP=y
+CONFIG_GUNZIP=y
+CONFIG_ZCAT=y
+CONFIG_BZIP2=y
+CONFIG_BUNZIP2=y
+CONFIG_BZCAT=y
+CONFIG_XZ=y
+CONFIG_UNXZ=y
+CONFIG_XZCAT=y
+CONFIG_UNLZMA=y
+CONFIG_LZCAT=y
+CONFIG_LZMA=y
+CONFIG_UNZIP=y
