@@ -13,6 +13,12 @@ Columns per host (per the D70 row):
   CPU us per rand-4k read (proc basis, minus the hot_read_4k proc floor)
 A final flags column lists any latency max over 1 s (any metric).
 
+D80 addition: a "class (SSR)" column per card, decoded from the sysfs `ssr`
+field recorded in env.txt (card_ssr) when a run captured it — the stock XO's
+2.6 kernel does not expose it, so those rows show "—". Fields and bit ranges
+per the D80 row / A-179; the decode is verified against known cards in
+reports/d80-a2-card-prep-2026-12-21.md §1.
+
 Usage:
   sdbench-compare.py                     # default: reports/sdbench-*/* result dirs
   sdbench-compare.py DIR [DIR ...]       # each DIR is a result dir or a parent
@@ -159,6 +165,55 @@ def flags_of(res):
     return bad
 
 
+# --------------------------------------------------------------- D80: class
+# The sysfs `ssr` attribute prints the card's 512-bit SD Status as 16
+# big-endian u32 words (drivers/mmc/core/sd.c MMC_DEV_ATTR(ssr)) = the 64
+# wire bytes of the ACMD13 response. Read the hex string as one integer H:
+# spec bit N (SD Physical Layer numbering, the ranges below) is H's bit N.
+# Anchor: A-179's "APP_PERF_CLASS from byte 21 low nibble" = H's bits
+# 339..336 = the low nibble of top-byte 21; verified against known card
+# labels (Extreme PRO = U3 V30 A1) in reports/d80-a2-card-prep-2026-12-21.md §1.
+SSR_UHS_GRADE = (399, 396)      # 0 = none, 1 = U1, 2 = U3
+SSR_VIDEO_CLASS = (391, 384)    # 0 = none, else the class number (C10 -> 10, V30 -> 30)
+SSR_APP_PERF = (339, 336)       # 0 = A0/unrated, 1 = A1, 2 = A2
+SSR_PERF_ENH = (335, 328)       # raw performance-enhancement flags (see report §1)
+
+
+def ssr_field(hexstr, hi, lo):
+    h = int(hexstr, 16)
+    return (h >> lo) & ((1 << (hi - lo + 1)) - 1)
+
+
+def decode_card_class(env):
+    """'U3 V30 A1 PE=00'-style cell; '' when no card_ssr was recorded."""
+    ssr = env.get("card_ssr", "")
+    if len(ssr) < 128:
+        return ""
+    try:
+        grade = ssr_field(ssr, *SSR_UHS_GRADE)
+        vclass = ssr_field(ssr, *SSR_VIDEO_CLASS)
+        app = ssr_field(ssr, *SSR_APP_PERF)
+        pe = ssr_field(ssr, *SSR_PERF_ENH)
+    except ValueError:
+        return ""
+    # UHS grade field encoding: the SD spec's exact table was not available
+    # offline; on the six measured cards the field read 0 on the two unrated,
+    # 1 on the three U1 cards and 3 on the only U3 card (Extreme PRO), so 2
+    # and 3 are both shown as U3-class. Confirm against the spec when at hand
+    # (report §1).
+    uhs = {0: "—", 1: "U1", 2: "U3", 3: "U3"}.get(grade, "U?%d" % grade)
+    if vclass == 0:
+        vc = "—"
+    elif vclass <= 10:
+        # C-class marking. (A field value of 6 could be C6 or V6; both mean
+        # a 6 MB/s minimum, so the label choice does not change the reading.)
+        vc = "C%d" % vclass
+    else:
+        vc = "V%d" % vclass
+    appc = {0: "A0", 1: "A1", 2: "A2"}.get(app, "A?%d" % app)
+    return "%s %s %s PE=%02x" % (uhs, vc, appc, pe)
+
+
 def main(argv):
     runs = find_result_dirs(argv[1:])
     if not runs:
@@ -174,12 +229,15 @@ def main(argv):
             hosts.append(host)
         key = card_key(env, os.path.basename(d))
         label, cid12 = card_label(env, os.path.basename(d))
-        c = cards.setdefault(key, {"labels": {}, "cid12": cid12, "hosts": {}})
+        c = cards.setdefault(key, {"labels": {}, "cid12": cid12, "cls": "",
+                                   "hosts": {}})
         c["labels"][host] = label
+        if not c["cls"]:
+            c["cls"] = decode_card_class(env)
         c["hosts"][host] = (host_cells(res, env), res, env, d)
     hosts.sort()
 
-    header = ["card", "CID(12B)"]
+    header = ["card", "CID(12B)", "class (SSR)"]
     for h in hosts:
         header += ["%s seqR 1M/64k/4k" % h, "%s seqW" % h,
                    "%s rR4k IOPS (p50/p99/max)" % h, "%s rR64k IOPS" % h,
@@ -193,7 +251,8 @@ def main(argv):
         # prefer a label that carries the card_name (some kernels report none)
         label = next((v for v in sorted(c["labels"].values()) if "(" in v),
                      sorted(c["labels"].values())[0])
-        row = [label, "`%s…`" % c["cid12"][:12] if c["cid12"] != "?" else "—"]
+        row = [label, "`%s…`" % c["cid12"][:12] if c["cid12"] != "?" else "—",
+               c["cls"] or "—"]
         allflags = []
         incomplete = []
         for h in hosts:
@@ -222,7 +281,10 @@ def main(argv):
         print(fmt(r))
     print()
     print("matched by first 12 CID bytes (A-155 §2); hosts side by side; "
-          "%d result dirs, %d cards, %d hosts." % (len(runs), len(cards), len(hosts)))
+          "%d result dirs, %d cards, %d hosts. class (SSR) decoded from "
+          "card_ssr where a run captured it (D80; stock-XO kernels expose no "
+          "ssr, so those-only cards show —)." % (len(runs), len(cards),
+                                                  len(hosts)))
     return 0
 
 
