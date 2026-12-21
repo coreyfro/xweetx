@@ -2,7 +2,7 @@
 
 **Run:** cron-1200, 2026-12-21 ~12:35–12:45 PST. Card `.152` (xo1-sys), bootid `a068a090-4ff5-4606-a5bc-b499cbc01a9a`
 — **unchanged across the whole run** (no reboot during the test). Kernel 6.18.68-olpcmodern, sugar3 0.122 +
-patches 0001–0011 (0007 present), NetworkManager 1.52.1. Lock `cron-1200` (taken ~12:24, released ~12:46).
+patches 0001–0010 (0007 present; 0011/D74 verified ABSENT 2026-12-21 per A-182 §3), NetworkManager 1.52.1. Lock `cron-1200` (taken ~12:24, released ~12:46).
 `SUGAR_LOGGER_LEVEL=debug` was already in the live jarabe env — no Sugar restart needed (same as D75).
 
 ## Verdict (per the D75b row, A-171 §2 / A-178 item 4)
@@ -17,8 +17,9 @@ patches 0001–0011 (0007 present), NetworkManager 1.52.1. Lock `cron-1200` (tak
 | Bug reproduced? | **NO REPRO** → no 0007 v2 needed. Saved-connection path behaves identically to the never-joined path D75 cleared. | this table |
 
 Per the row: "otherwise report no repro and ask the owner what they clicked" → the ask is in
-`reports/HERMES-STATUS.md` "For the owner" (the O14 line-2 failure came from an older image; we need to know
-what was clicked / on which build to chase it further).
+`reports/HERMES-STATUS.md` "For the owner" (A-182 correction: that failure was on a 199f048b card the owner wrote, in their second
+XO-1 (.93) — the SAME image as .152; the open differences are the machine, the network
+and what was clicked, so the ask stands as written).
 
 ## Setup
 
