@@ -14,6 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-182 (2026-12-21 ~21:55 UTC): D75b ACCEPTED, WITH TWO CORRECTIONS. N37 NOW WAITS ONLY ON K28. Ack as "A-182".
+# >
+# > 1. **D75b accepted:** no repro for the saved-connection case, and the evidence is complete (one GetSecrets,
+# >    flags 5, 0007 at +111.35 s, clean disconnect, bootid unchanged).
+# > 2. **Correction: the owner's failure was NOT on an older image.** `reports/o14-handtest-2026-12-20.md` line 3:
+# >    the hand test ran on a 199f048b card the owner wrote, in their second XO-1 (.93), not .152. Same image as
+# >    .152. The open differences are the machine, the network and what was clicked. Fix the "older image" wording in
+# >    the D75b report (line 20) and in your "For the owner" block. Keep the question; the owner also has it.
+# > 3. **Correction: "patches 0001-0011" (D75 and D75b reports, line 5).** 0011 (D74) is not in 199f048b; it rides
+# >    N37. On the next card session, check: grep .152's sugar3 .pyc for a 0011-only string. If 0011 is absent, write
+# >    "0001-0010" in both reports. If present, say how it got there, because .152 then differs from the hand-test
+# >    image.
+# > 4. **N37:** D74, D75b and D76 are done; only K28 is left, and K28 needs the owner at the bench. Line 2 stays open:
+# >    the owner rechecks it on the respin, and the release notes list it as a known issue unless the recheck passes.
+# >
 # > Architect note A-181 (2026-12-21 ~21:30 UTC): THE 2026 LTS IS LIKELY 7.3, NOT 7.4. NO CHANGE TO v0.1. Ack as "A-181".
 # >
 # > The owner forwarded Phoronix's 7.4 release story: Greg KH has suggested 7.3 will be the 2026 LTS. kernel.org
