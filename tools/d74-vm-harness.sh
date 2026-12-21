@@ -37,6 +37,9 @@ SRC=$HOME/Build/Apps/buildroot/output/sdimage-v02chat-199f048b
 VAR618=${D74_KERNEL:-$HOME/d74/kernels/var-618-vm.xo1}
 # D74_HOME: a seeded xo-home copy (tools/d74-seed-journal.py); default = the
 # built image's factory home.
+# D74_ROOTFS: rootfs copy override (N33: a copy seeded with the D40 intro end
+# state -- GSETTINGS_BACKEND export in /etc/default/xweetx-session); default =
+# the built image's rootfs. Same copy-into-work pattern as D74_HOME.
 HB=$HOME/Build/Apps/buildroot/output/xo1-v02chat/host
 MT=$HB/bin
 
@@ -69,7 +72,8 @@ up)
     else
         HOME_SRC="$SRC/xo-home.ext4"
     fi
-    [ -f "$SRC/input/xo1-rootfs.ext4" ] && [ -f "$SRC/boot.vfat" ] && \
+    ROOT_SRC=${D74_ROOTFS:-$SRC/input/xo1-rootfs.ext4}
+    [ -f "$ROOT_SRC" ] && [ -f "$SRC/boot.vfat" ] && \
         [ -f "$HOME_SRC" ] && [ -f "$VAR618" ] || {
         echo "harness: missing image/kernel source" >&2; exit 1; }
     qemu_running && { echo "harness: VM already up (pid $(cat "$WORK/qemu.pid"))" >&2; exit 1; }
@@ -78,7 +82,7 @@ up)
     ssh-keygen -R "[127.0.0.1]:$PORT" >/dev/null 2>&1 || true
     rm -rf "$WORK"; mkdir -p "$WORK/run" "$WORK/shots"
     echo "== copying images into $WORK (sparse) =="
-    cp --sparse=always "$SRC/input/xo1-rootfs.ext4" "$WORK/rootfs.img"
+    cp --sparse=always "$ROOT_SRC" "$WORK/rootfs.img"
     cp --sparse=always "$SRC/boot.vfat" "$WORK/boot.img"
     cp --sparse=always "$HOME_SRC" "$WORK/home.img"
 
