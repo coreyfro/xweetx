@@ -18,7 +18,7 @@ XWEETX_DEFAULT=xweetx
 SESSION_xweetx="dbus-launch --exit-with-session sugar"
 SESSION_desktop="dbus-launch --exit-with-session e16"
 FAIL_SECONDS=30
-X_WAIT=90
+X_WAIT=60               # D76 row: wait up to 60 s for X to answer a real client probe
 [ -r /etc/default/xweetx-session ] && . /etc/default/xweetx-session
 # test hooks (scripts/test-xweetx-session.sh): run sessions without su, fake home and X socket
 RUNAS=${XWEETX_TEST_RUNAS:-}
@@ -49,11 +49,66 @@ fi
 CHOICE_FILE=$HOMEDIR/.config/xweetx/session
 SLOG=$HOMEDIR/.xweetx-session.log
 
-# wait for a local X server (a remote display, host:N, is just used)
+# Wait for a local X server that ANSWERS, not merely for its socket file to
+# exist (D76, A-166 §5). Xorg creates /tmp/.X11-unix/X0 early in its startup,
+# but until it finishes initialising it cannot serve clients; the old check
+# (socket file exists, 1 Hz, up to X_WAIT) passed inside that window: on a
+# 7.3.9 boot Sugar was started against a not-ready X and died -- metacity
+# "Unable to open X display :0", Wnck "no valid display found"
+# (reports/k26-capture-93-2026-12-20.md F2). The probe here is a real X client
+# round trip: `xset q` connects, sends a request and waits for the reply
+# (fails fast when the display is down; a half-initialised X that accepts but
+# never replies is capped per probe by the X_PROBE_TIMEOUT watchdog below --
+# the image has no coreutils timeout(1)). Polled every X_POLL seconds, capped
+# at X_WAIT; the wait time is logged. If X never answers within X_WAIT: log it
+# and CARRY ON -- the session loop fails fast on its own, and exiting here
+# would leave the machine without a desktop until a reboot (D76 row: "carry on
+# after the timeout with a log line rather than hang"). Remote displays
+# (host:N) are used as-is: nothing local to probe.
+X_POLL=${X_POLL:-0.2}          # gap between probes (busybox sleep takes fractions)
+X_PROBE_TIMEOUT=${X_PROBE_TIMEOUT:-3}   # per-probe cap: a hung probe must not hang the loop
+XWAIT_MODE=xset
 case "$XWEETX_DISPLAY" in
-  :*) n=${XWEETX_DISPLAY#:}; n=${n%%.*}; t=0
-      while [ ! -S "$XSOCK_DIR/X$n" ] && [ $t -lt "$X_WAIT" ]; do sleep 1; t=$((t + 1)); done
-      [ -S "$XSOCK_DIR/X$n" ] || { log "no X server on $XWEETX_DISPLAY after ${X_WAIT}s: not starting a session"; exit 1; } ;;
+  :*)
+    n=${XWEETX_DISPLAY#:}; n=${n%%.*}
+    command -v xset >/dev/null 2>&1 || {
+      XWAIT_MODE=sock
+      log "xset not installed: weaker socket-existence probe (a socket can exist before X answers -- D76)"
+    }
+    xwait_once() {   # one probe; 0 = X ready
+      case "$XWAIT_MODE" in
+        sock) [ -S "$XSOCK_DIR/X$n" ] ;;
+        *)    DISPLAY="$XWEETX_DISPLAY" xset q >/dev/null 2>&1 &
+              pp=$!
+              # Watchdog: kill the probe if X accepted the connection but never
+              # answers. Fire-and-forget (the fast path must not wait for it);
+              # a stray sleep of <=X_PROBE_TIMEOUT s is harmless. The kill -0
+              # guard keeps a recycled pid out of range in the normal case.
+              ( sleep "$X_PROBE_TIMEOUT"; kill -0 "$pp" 2>/dev/null && kill "$pp" 2>/dev/null ) &
+              wait "$pp" 2>/dev/null
+              return $?
+              ;;
+      esac
+    }
+    t0=$(now); answered=0
+    while :; do
+      if xwait_once; then
+        dt=$(( $(now) - t0 ))
+        if [ "$dt" -gt 0 ]; then
+          log "X answered on $XWEETX_DISPLAY after ${dt}s (probe: $XWAIT_MODE, polled every ${X_POLL}s)"
+        else
+          log "X answered on $XWEETX_DISPLAY immediately (probe: $XWAIT_MODE)"
+        fi
+        answered=1
+        break
+      fi
+      [ $(( $(now) - t0 )) -ge "$X_WAIT" ] && break
+      sleep "$X_POLL"
+    done
+    if [ "$answered" -ne 1 ]; then
+      log "X did not answer on $XWEETX_DISPLAY within ${X_WAIT}s: starting the session anyway (it fails fast if X is truly down; D76 carry-on)"
+    fi
+    ;;
 esac
 
 # N25/v02zy: the WP-13 activity zygote, if this image ships one

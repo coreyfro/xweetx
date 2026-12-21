@@ -1,0 +1,402 @@
+Dec 21 04:35:00 xo authpriv.info dropbear[197]: Early exit: Terminated by signal
+Dec 21 04:35:00 xo daemon.info avahi-daemon[190]: Got SIGTERM, quitting.
+Dec 21 04:35:00 xo daemon.info avahi-daemon[190]: Leaving mDNS multicast group on interface eth0.IPv6 with address fec0::c5b9:7c1e:fe83:382b.
+Dec 21 04:35:00 xo daemon.info avahi-daemon[190]: Leaving mDNS multicast group on interface eth0.IPv4 with address 10.0.2.15.
+Dec 21 04:35:00 xo daemon.info avahi-daemon[190]: Leaving mDNS multicast group on interface lo.IPv6 with address ::1.
+Dec 21 04:35:00 xo daemon.info avahi-daemon[190]: Leaving mDNS multicast group on interface lo.IPv4 with address 127.0.0.1.
+Dec 21 04:35:00 xo daemon.info avahi-daemon[190]: avahi-daemon 0.8 exiting.
+Dec 21 04:35:00 xo daemon.info chronyd[177]: chronyd exiting
+Dec 21 04:35:00 xo daemon.info NetworkManager[171]: <info>  [1797827700.3290] caught SIGTERM, shutting down normally.
+Dec 21 04:35:00 xo daemon.info NetworkManager[171]: <info>  [1797827700.3403] dhcp4 (eth0): canceled DHCP transaction
+Dec 21 04:35:00 xo daemon.info NetworkManager[171]: <info>  [1797827700.3406] dhcp4 (eth0): activation: beginning transaction (timeout in 45 seconds)
+Dec 21 04:35:00 xo daemon.info NetworkManager[171]: <info>  [1797827700.3408] dhcp4 (eth0): state changed no lease
+Dec 21 04:35:00 xo daemon.info NetworkManager[171]: <info>  [1797827700.3450] manager: NetworkManager state is now CONNECTED_SITE
+Dec 21 04:35:00 xo daemon.info dbus-daemon[149]: [system] Activating service name='org.freedesktop.nm_dispatcher' requested by ':1.0' (uid=0 pid=171 comm="/usr/sbin/NetworkManager --pid-file=/var/run/Netwo") (using servicehelper)
+Dec 21 04:35:00 xo daemon.info NetworkManager[171]: <info>  [1797827700.3786] exiting (success)
+Dec 21 04:35:00 xo daemon.info dbus-daemon[149]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 21 04:35:00 xo daemon.notice nm-dispatcher: Caught signal 15, shutting down...
+Dec 21 04:35:00 xo syslog.info syslogd exiting
+Dec 21 04:35:05 xo syslog.info syslogd started: BusyBox v1.37.0
+Dec 21 04:35:05 xo kern.notice kernel: klogd started: BusyBox v1.37.0 (2026-12-19 04:52:59 PST)
+Dec 21 04:35:05 xo kern.notice kernel: [    0.000000] Linux version 6.18.68-olpcmodern (redacted@smarty) (i586-buildroot-linux-musl-gcc.br_real (Buildroot 2026.02.3-dirty) 14.3.0, GNU ld (GNU Binutils) 2.44) #1 Sun Dec 20 15:06:16 PST 2026
+Dec 21 04:35:05 xo kern.info kernel: [    0.000000] BIOS-provided physical RAM map:
+Dec 21 04:35:05 xo kern.info kernel: [    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+Dec 21 04:35:05 xo kern.info kernel: [    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+Dec 21 04:35:05 xo kern.info kernel: [    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+Dec 21 04:35:05 xo kern.info kernel: [    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000000ffd6fff] usable
+Dec 21 04:35:05 xo kern.info kernel: [    0.000000] BIOS-e820: [mem 0x000000000ffd7000-0x000000000fffffff] reserved
+Dec 21 04:35:05 xo kern.info kernel: [    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+Dec 21 04:35:05 xo kern.notice kernel: [    0.000000] Notice: NX (Execute Disable) protection missing in CPU!
+Dec 21 04:35:05 xo kern.info kernel: [    0.000000] SMBIOS 2.8 present.
+Dec 21 04:35:05 xo kern.info kernel: [    0.000000] DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+Dec 21 04:35:05 xo kern.info kernel: [    0.000000] DMI: Memory slots populated: 1/1
+Dec 21 04:35:05 xo kern.info kernel: [    0.000000] tsc: Fast TSC calibration using PIT
+Dec 21 04:35:05 xo kern.info kernel: [    0.000000] tsc: Detected 2994.382 MHz processor
+Dec 21 04:35:05 xo kern.debug kernel: [    0.003205] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+Dec 21 04:35:05 xo kern.debug kernel: [    0.003410] e820: remove [mem 0x000a0000-0x000fffff] usable
+Dec 21 04:35:05 xo kern.info kernel: [    0.003555] last_pfn = 0xffd7 max_arch_pfn = 0x100000
+Dec 21 04:35:05 xo kern.info kernel: [    0.003973] MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+Dec 21 04:35:05 xo kern.info kernel: [    0.004012] x86/PAT: PAT not supported by the CPU.
+Dec 21 04:35:05 xo kern.info kernel: [    0.004087] x86/PAT: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+Dec 21 04:35:05 xo kern.debug kernel: [    0.004700] initial memory mapped: [mem 0x00000000-0x01ffffff]
+Dec 21 04:35:05 xo kern.notice kernel: [    0.007347] 255MB LOWMEM available.
+Dec 21 04:35:05 xo kern.info kernel: [    0.007358]   mapped low ram: 0 - 0ffd7000
+Dec 21 04:35:05 xo kern.info kernel: [    0.007369]   low ram: 0 - 0ffd7000
+Dec 21 04:35:05 xo kern.info kernel: [    0.007544] Zone ranges:
+Dec 21 04:35:05 xo kern.info kernel: [    0.007560]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.007608]   Normal   [mem 0x0000000001000000-0x000000000ffd6fff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.007618] Movable zone start for each node
+Dec 21 04:35:05 xo kern.info kernel: [    0.007634] Early memory node ranges
+Dec 21 04:35:05 xo kern.info kernel: [    0.007658]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.007686]   node   0: [mem 0x0000000000100000-0x000000000ffd6fff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.007765] Initmem setup node 0 [mem 0x0000000000001000-0x000000000ffd6fff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.008452] On node 0, zone DMA: 1 pages in unavailable ranges
+Dec 21 04:35:05 xo kern.info kernel: [    0.008641] On node 0, zone DMA: 97 pages in unavailable ranges
+Dec 21 04:35:05 xo kern.info kernel: [    0.010234] On node 0, zone Normal: 41 pages in unavailable ranges
+Dec 21 04:35:05 xo kern.info kernel: [    0.010727] [mem 0x10000000-0xfffbffff] available for PCI devices
+Dec 21 04:35:05 xo kern.info kernel: [    0.011064] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+Dec 21 04:35:05 xo kern.debug kernel: [    0.011649] pcpu-alloc: s0 r0 d32768 u32768 alloc=1*32768
+Dec 21 04:35:05 xo kern.debug kernel: [    0.011699] pcpu-alloc: [0] 0 
+Dec 21 04:35:05 xo kern.notice kernel: [    0.012038] Kernel command line: console=ttyS0,115200 root=/dev/vda rw rootwait loglevel=4
+Dec 21 04:35:05 xo kern.info kernel: [    0.012555] printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+Dec 21 04:35:05 xo kern.info kernel: [    0.012720] Dentry cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+Dec 21 04:35:05 xo kern.info kernel: [    0.012783] Inode-cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+Dec 21 04:35:05 xo kern.info kernel: [    0.013447] Built 1 zonelists, mobility grouping on.  Total pages: 65397
+Dec 21 04:35:05 xo kern.info kernel: [    0.013564] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+Dec 21 04:35:05 xo kern.info kernel: [    0.014585] Checking if this processor honours the WP bit even in supervisor mode...Ok.
+Dec 21 04:35:05 xo kern.info kernel: [    0.017387] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+Dec 21 04:35:05 xo kern.info kernel: [    0.020900] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+Dec 21 04:35:05 xo kern.info kernel: [    0.024195] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+Dec 21 04:35:05 xo kern.info kernel: [    0.072022] Console: colour VGA+ 80x25
+Dec 21 04:35:05 xo kern.info kernel: [    0.076054] printk: legacy console [ttyS0] enabled
+Dec 21 04:35:05 xo kern.info kernel: [    0.080077] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b298a459c4, max_idle_ns: 440795326359 ns
+Dec 21 04:35:05 xo kern.info kernel: [    0.080578] Calibrating delay loop (skipped), value calculated using timer frequency.. 5988.76 BogoMIPS (lpj=11977528)
+Dec 21 04:35:05 xo kern.info kernel: [    0.084754] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+Dec 21 04:35:05 xo kern.info kernel: [    0.084769] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+Dec 21 04:35:05 xo kern.info kernel: [    0.084995] CPU: Intel Pentium II (Deschutes) (family: 0x6, model: 0x5, stepping: 0x2)
+Dec 21 04:35:05 xo kern.info kernel: [    0.085129] mitigations: Enabled attack vectors: SMT mitigations: off
+Dec 21 04:35:05 xo kern.info kernel: [    0.085212] Speculative Store Bypass: Vulnerable
+Dec 21 04:35:05 xo kern.info kernel: [    0.085290] Spectre V2 : Vulnerable
+Dec 21 04:35:05 xo kern.info kernel: [    0.085317] ITS: Vulnerable
+Dec 21 04:35:05 xo kern.info kernel: [    0.085339] MDS: Vulnerable
+Dec 21 04:35:05 xo kern.info kernel: [    0.085377] Spectre V1 : Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+Dec 21 04:35:05 xo kern.warn kernel: [    0.085424] L1TF: Kernel not compiled for PAE. No mitigation for L1TF
+Dec 21 04:35:05 xo kern.info kernel: [    0.085682] x86/fpu: x87 FPU will use FXSAVE
+Dec 21 04:35:05 xo kern.info kernel: [    0.088830] pid_max: default: 32768 minimum: 301
+Dec 21 04:35:05 xo kern.info kernel: [    0.093368] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+Dec 21 04:35:05 xo kern.info kernel: [    0.093407] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+Dec 21 04:35:05 xo kern.info kernel: [    0.109016] Performance Events: PMU not available due to virtualization, using software events only.
+Dec 21 04:35:05 xo kern.info kernel: [    0.110029] signal: max sigframe size: 1440
+Dec 21 04:35:05 xo kern.info kernel: [    0.112428] Memory: 247260K/261588K available (7326K kernel code, 721K rwdata, 1960K rodata, 412K init, 248K bss, 13728K reserved, 0K cma-reserved)
+Dec 21 04:35:05 xo kern.info kernel: [    0.115892] devtmpfs: initialized
+Dec 21 04:35:05 xo kern.info kernel: [    0.120610] posixtimers hash table entries: 512 (order: 0, 2048 bytes, linear)
+Dec 21 04:35:05 xo kern.info kernel: [    0.120707] futex hash table entries: 256 (3072 bytes on 1 NUMA nodes, total 3 KiB, linear).
+Dec 21 04:35:05 xo kern.info kernel: [    0.126229] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+Dec 21 04:35:05 xo kern.info kernel: [    0.128750] clocksource: pit: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1601818034827 ns
+Dec 21 04:35:05 xo kern.info kernel: [    0.129669] PCI: PCI BIOS revision 2.10 entry at 0xfd1d9, last bus=0
+Dec 21 04:35:05 xo kern.info kernel: [    0.129704] PCI: Using configuration type 1 for base access
+Dec 21 04:35:05 xo kern.notice kernel: [    0.132779] SCSI subsystem initialized
+Dec 21 04:35:05 xo kern.info kernel: [    0.133370] usbcore: registered new interface driver usbfs
+Dec 21 04:35:05 xo kern.info kernel: [    0.133541] usbcore: registered new interface driver hub
+Dec 21 04:35:05 xo kern.info kernel: [    0.133604] usbcore: registered new device driver usb
+Dec 21 04:35:05 xo kern.info kernel: [    0.133756] pps_core: LinuxPPS API ver. 1 registered
+Dec 21 04:35:05 xo kern.info kernel: [    0.133765] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+Dec 21 04:35:05 xo kern.info kernel: [    0.133798] PTP clock support registered
+Dec 21 04:35:05 xo kern.info kernel: [    0.134952] Advanced Linux Sound Architecture Driver Initialized.
+Dec 21 04:35:05 xo kern.info kernel: [    0.141669] PCI: Probing PCI hardware
+Dec 21 04:35:05 xo kern.debug kernel: [    0.141722] PCI: root bus 00: using default resources
+Dec 21 04:35:05 xo kern.debug kernel: [    0.141777] PCI: Probing PCI hardware (bus 00)
+Dec 21 04:35:05 xo kern.info kernel: [    0.142168] PCI host bridge to bus 0000:00
+Dec 21 04:35:05 xo kern.info kernel: [    0.142342] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.142694] pci_bus 0000:00: root bus resource [mem 0x00000000-0xffffffff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.142755] pci_bus 0000:00: No busn resource found for root bus, will use [bus 00-ff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.143434] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+Dec 21 04:35:05 xo kern.info kernel: [    0.144981] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+Dec 21 04:35:05 xo kern.info kernel: [    0.145107] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+Dec 21 04:35:05 xo kern.info kernel: [    0.145478] pci 0000:00:01.1: BAR 4 [io  0xc1a0-0xc1af]
+Dec 21 04:35:05 xo kern.info kernel: [    0.145521] pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+Dec 21 04:35:05 xo kern.info kernel: [    0.145539] pci 0000:00:01.1: BAR 1 [io  0x03f6]: legacy IDE quirk
+Dec 21 04:35:05 xo kern.info kernel: [    0.145559] pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+Dec 21 04:35:05 xo kern.info kernel: [    0.145574] pci 0000:00:01.1: BAR 3 [io  0x0376]: legacy IDE quirk
+Dec 21 04:35:05 xo kern.info kernel: [    0.145708] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+Dec 21 04:35:05 xo kern.info kernel: [    0.145891] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+Dec 21 04:35:05 xo kern.info kernel: [    0.145912] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+Dec 21 04:35:05 xo kern.info kernel: [    0.146033] pci 0000:00:02.0: [1234:1111] type 00 class 0x030000 conventional PCI endpoint
+Dec 21 04:35:05 xo kern.info kernel: [    0.146402] pci 0000:00:02.0: BAR 0 [mem 0xfd000000-0xfdffffff pref]
+Dec 21 04:35:05 xo kern.info kernel: [    0.146438] pci 0000:00:02.0: BAR 2 [mem 0xfebd0000-0xfebd0fff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.146459] pci 0000:00:02.0: ROM [mem 0xfebc0000-0xfebcffff pref]
+Dec 21 04:35:05 xo kern.info kernel: [    0.146575] pci 0000:00:02.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.146754] pci 0000:00:03.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+Dec 21 04:35:05 xo kern.info kernel: [    0.147261] pci 0000:00:03.0: BAR 0 [io  0xc180-0xc19f]
+Dec 21 04:35:05 xo kern.info kernel: [    0.147275] pci 0000:00:03.0: BAR 1 [mem 0xfebd1000-0xfebd1fff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.147315] pci 0000:00:03.0: BAR 4 [mem 0xfe000000-0xfe003fff 64bit pref]
+Dec 21 04:35:05 xo kern.info kernel: [    0.147343] pci 0000:00:03.0: ROM [mem 0xfeb80000-0xfebbffff pref]
+Dec 21 04:35:05 xo kern.info kernel: [    0.147471] pci 0000:00:04.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+Dec 21 04:35:05 xo kern.info kernel: [    0.148049] pci 0000:00:04.0: BAR 0 [io  0xc000-0xc07f]
+Dec 21 04:35:05 xo kern.info kernel: [    0.148062] pci 0000:00:04.0: BAR 1 [mem 0xfebd2000-0xfebd2fff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.148071] pci 0000:00:04.0: BAR 4 [mem 0xfe004000-0xfe007fff 64bit pref]
+Dec 21 04:35:05 xo kern.info kernel: [    0.148181] pci 0000:00:05.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+Dec 21 04:35:05 xo kern.info kernel: [    0.148515] pci 0000:00:05.0: BAR 0 [io  0xc080-0xc0ff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.148553] pci 0000:00:05.0: BAR 1 [mem 0xfebd3000-0xfebd3fff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.148562] pci 0000:00:05.0: BAR 4 [mem 0xfe008000-0xfe00bfff 64bit pref]
+Dec 21 04:35:05 xo kern.info kernel: [    0.148678] pci 0000:00:06.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+Dec 21 04:35:05 xo kern.info kernel: [    0.149169] pci 0000:00:06.0: BAR 0 [io  0xc100-0xc17f]
+Dec 21 04:35:05 xo kern.info kernel: [    0.149182] pci 0000:00:06.0: BAR 1 [mem 0xfebd4000-0xfebd4fff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.149189] pci 0000:00:06.0: BAR 4 [mem 0xfe00c000-0xfe00ffff 64bit pref]
+Dec 21 04:35:05 xo kern.info kernel: [    0.149440] pci_bus 0000:00: busn_res: [bus 00-ff] end is updated to 00
+Dec 21 04:35:05 xo kern.info kernel: [    0.150231] pci 0000:00:01.0: PIIX/ICH IRQ router [8086:7000]
+Dec 21 04:35:05 xo kern.debug kernel: [    0.150348] PCI: pci_cache_line_size set to 32 bytes
+Dec 21 04:35:05 xo kern.debug kernel: [    0.150599] e820: reserve RAM buffer [mem 0x0009fc00-0x0009ffff]
+Dec 21 04:35:05 xo kern.debug kernel: [    0.150699] e820: reserve RAM buffer [mem 0x0ffd7000-0x0fffffff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.151735] pci 0000:00:02.0: vgaarb: setting as boot VGA device
+Dec 21 04:35:05 xo kern.info kernel: [    0.151780] pci 0000:00:02.0: vgaarb: bridge control possible
+Dec 21 04:35:05 xo kern.info kernel: [    0.151812] pci 0000:00:02.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+Dec 21 04:35:05 xo kern.info kernel: [    0.151840] vgaarb: loaded
+Dec 21 04:35:05 xo kern.info kernel: [    0.151840] clocksource: Switched to clocksource tsc-early
+Dec 21 04:35:05 xo kern.info kernel: [    0.157927] NET: Registered PF_INET protocol family
+Dec 21 04:35:05 xo kern.info kernel: [    0.158594] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+Dec 21 04:35:05 xo kern.info kernel: [    0.160165] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 4096 bytes, linear)
+Dec 21 04:35:05 xo kern.info kernel: [    0.160321] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+Dec 21 04:35:05 xo kern.info kernel: [    0.160370] TCP established hash table entries: 2048 (order: 1, 8192 bytes, linear)
+Dec 21 04:35:05 xo kern.info kernel: [    0.160414] TCP bind hash table entries: 2048 (order: 2, 16384 bytes, linear)
+Dec 21 04:35:05 xo kern.info kernel: [    0.160480] TCP: Hash tables configured (established 2048 bind 2048)
+Dec 21 04:35:05 xo kern.info kernel: [    0.161190] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+Dec 21 04:35:05 xo kern.info kernel: [    0.161291] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+Dec 21 04:35:05 xo kern.info kernel: [    0.161939] NET: Registered PF_UNIX/PF_LOCAL protocol family
+Dec 21 04:35:05 xo kern.info kernel: [    0.164011] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.164029] pci_bus 0000:00: resource 5 [mem 0x00000000-0xffffffff]
+Dec 21 04:35:05 xo kern.info kernel: [    0.164123] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+Dec 21 04:35:05 xo kern.info kernel: [    0.164182] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+Dec 21 04:35:05 xo kern.info kernel: [    0.164218] pci 0000:00:01.0: Activating ISA DMA hang workarounds
+Dec 21 04:35:05 xo kern.info kernel: [    0.164253] PCI: CLS 0 bytes, default 32
+Dec 21 04:35:05 xo kern.info kernel: [    0.165073] platform rtc_cmos: registered platform RTC device (no PNP device found)
+Dec 21 04:35:05 xo kern.notice kernel: [    0.166620] Initialise system trusted keyrings
+Dec 21 04:35:05 xo kern.info kernel: [    0.167917] workingset: timestamp_bits=30 max_order=16 bucket_order=0
+Dec 21 04:35:05 xo kern.info kernel: [    0.169595] NET: Registered PF_ALG protocol family
+Dec 21 04:35:05 xo kern.notice kernel: [    0.169696] Key type asymmetric registered
+Dec 21 04:35:05 xo kern.notice kernel: [    0.169733] Asymmetric key parser 'x509' registered
+Dec 21 04:35:05 xo kern.notice kernel: [    0.169757] Asymmetric key parser 'pkcs8' registered
+Dec 21 04:35:05 xo kern.info kernel: [    0.169841] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 250)
+Dec 21 04:35:05 xo kern.debug kernel: [    0.170617] PCI: setting IRQ 11 as level-triggered
+Dec 21 04:35:05 xo kern.info kernel: [    0.170650] virtio-pci 0000:00:03.0: found PCI INT A -> IRQ 11
+Dec 21 04:35:05 xo kern.info kernel: [    0.172056] virtio-pci 0000:00:04.0: found PCI INT A -> IRQ 11
+Dec 21 04:35:05 xo kern.debug kernel: [    0.172208] PCI: setting IRQ 10 as level-triggered
+Dec 21 04:35:05 xo kern.info kernel: [    0.172216] virtio-pci 0000:00:05.0: found PCI INT A -> IRQ 10
+Dec 21 04:35:05 xo kern.info kernel: [    0.172241] pci 0000:00:01.3: IRQ routing conflict: have IRQ 9, want IRQ 10
+Dec 21 04:35:05 xo kern.info kernel: [    0.172349] virtio-pci 0000:00:06.0: found PCI INT A -> IRQ 10
+Dec 21 04:35:05 xo kern.info kernel: [    0.172875] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+Dec 21 04:35:05 xo kern.info kernel: [    0.174345] serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+Dec 21 04:35:05 xo kern.info kernel: [    0.176088] bochs-drm 0000:00:02.0: vgaarb: deactivate vga console
+Dec 21 04:35:05 xo kern.info kernel: [    0.176983] Console: switching to colour dummy device 80x25
+Dec 21 04:35:05 xo kern.info kernel: [    0.179930] [drm] Found bochs VGA, ID 0xb0c5.
+Dec 21 04:35:05 xo kern.info kernel: [    0.179951] [drm] Framebuffer size 16384 kB @ 0xfd000000, mmio @ 0xfebd0000.
+Dec 21 04:35:05 xo kern.info kernel: [    0.182755] [drm] Initialized bochs-drm 1.0.0 for 0000:00:02.0 on minor 0
+Dec 21 04:35:05 xo kern.info kernel: [    0.194797] fbcon: bochs-drmdrmfb (fb0) is primary device
+Dec 21 04:35:05 xo kern.info kernel: [    0.202295] Console: switching to colour frame buffer device 106x36
+Dec 21 04:35:05 xo kern.info kernel: [    0.210389] bochs-drm 0000:00:02.0: [drm] fb0: bochs-drmdrmfb frame buffer device
+Dec 21 04:35:05 xo kern.info kernel: [    0.211257] virtio_blk virtio1: 1/0/0 default/read/poll queues
+Dec 21 04:35:05 xo kern.notice kernel: [    0.214601] virtio_blk virtio1: [vda] 3145728 512-byte logical blocks (1.61 GB/1.50 GiB)
+Dec 21 04:35:05 xo kern.info kernel: [    0.221238] virtio_blk virtio2: 1/0/0 default/read/poll queues
+Dec 21 04:35:05 xo kern.notice kernel: [    0.221440] virtio_blk virtio2: [vdb] 262144 512-byte logical blocks (134 MB/128 MiB)
+Dec 21 04:35:05 xo kern.info kernel: [    0.222395]  vdb:
+Dec 21 04:35:05 xo kern.info kernel: [    0.222516] virtio_blk virtio3: 1/0/0 default/read/poll queues
+Dec 21 04:35:05 xo kern.notice kernel: [    0.222709] virtio_blk virtio3: [vdc] 524288 512-byte logical blocks (268 MB/256 MiB)
+Dec 21 04:35:05 xo kern.info kernel: [    0.223706] zram: Added device: zram0
+Dec 21 04:35:05 xo kern.info kernel: [    0.227325] pegasus: Pegasus/Pegasus II USB Ethernet driver
+Dec 21 04:35:05 xo kern.info kernel: [    0.227374] usbcore: registered new interface driver pegasus
+Dec 21 04:35:05 xo kern.info kernel: [    0.227410] usbcore: registered new interface driver rtl8150
+Dec 21 04:35:05 xo kern.info kernel: [    0.227433] usbcore: registered new device driver r8152-cfgselector
+Dec 21 04:35:05 xo kern.info kernel: [    0.227462] usbcore: registered new interface driver r8152
+Dec 21 04:35:05 xo kern.info kernel: [    0.227493] usbcore: registered new interface driver asix
+Dec 21 04:35:05 xo kern.info kernel: [    0.227520] usbcore: registered new interface driver ax88179_178a
+Dec 21 04:35:05 xo kern.info kernel: [    0.227549] usbcore: registered new interface driver cdc_ether
+Dec 21 04:35:05 xo kern.info kernel: [    0.227576] usbcore: registered new interface driver dm9601
+Dec 21 04:35:05 xo kern.info kernel: [    0.227604] usbcore: registered new interface driver smsc95xx
+Dec 21 04:35:05 xo kern.info kernel: [    0.227632] usbcore: registered new interface driver net1080
+Dec 21 04:35:05 xo kern.info kernel: [    0.227660] usbcore: registered new interface driver cdc_subset
+Dec 21 04:35:05 xo kern.info kernel: [    0.227687] usbcore: registered new interface driver zaurus
+Dec 21 04:35:05 xo kern.info kernel: [    0.227718] usbcore: registered new interface driver cdc_ncm
+Dec 21 04:35:05 xo kern.info kernel: [    0.227745] usbcore: registered new interface driver r8153_ecm
+Dec 21 04:35:05 xo kern.info kernel: [    0.228024] usbcore: registered new interface driver usb-storage
+Dec 21 04:35:05 xo kern.info kernel: [    0.228169] usbcore: registered new interface driver ch341
+Dec 21 04:35:05 xo kern.info kernel: [    0.228268] usbserial: USB Serial support registered for ch341-uart
+Dec 21 04:35:05 xo kern.info kernel: [    0.228320] usbcore: registered new interface driver cp210x
+Dec 21 04:35:05 xo kern.info kernel: [    0.228344] usbserial: USB Serial support registered for cp210x
+Dec 21 04:35:05 xo kern.info kernel: [    0.228368] usbcore: registered new interface driver ftdi_sio
+Dec 21 04:35:05 xo kern.info kernel: [    0.228385] usbserial: USB Serial support registered for FTDI USB Serial Device
+Dec 21 04:35:05 xo kern.info kernel: [    0.228409] usbcore: registered new interface driver pl2303
+Dec 21 04:35:05 xo kern.info kernel: [    0.228421] usbserial: USB Serial support registered for pl2303
+Dec 21 04:35:05 xo kern.info kernel: [    0.229833] serio: i8042 KBD port at 0x60,0x64 irq 1
+Dec 21 04:35:05 xo kern.info kernel: [    0.229945] serio: i8042 AUX port at 0x60,0x64 irq 12
+Dec 21 04:35:05 xo kern.info kernel: [    0.232104] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+Dec 21 04:35:05 xo kern.info kernel: [    0.236189] rtc_cmos rtc_cmos: registered as rtc0
+Dec 21 04:35:05 xo kern.info kernel: [    0.236663] rtc_cmos rtc_cmos: setting system clock to 2026-12-21T04:35:04 UTC (1797827704)
+Dec 21 04:35:05 xo kern.info kernel: [    0.237279] rtc_cmos rtc_cmos: alarms up to one day, 114 bytes nvram
+Dec 21 04:35:05 xo kern.info kernel: [    0.237448] sdhci: Secure Digital Host Controller Interface driver
+Dec 21 04:35:05 xo kern.info kernel: [    0.237456] sdhci: Copyright(c) Pierre Ossman
+Dec 21 04:35:05 xo kern.info kernel: [    0.237923] usbcore: registered new interface driver usbhid
+Dec 21 04:35:05 xo kern.info kernel: [    0.237933] usbhid: USB HID core driver
+Dec 21 04:35:05 xo kern.info kernel: [    0.238444] NET: Registered PF_INET6 protocol family
+Dec 21 04:35:05 xo kern.info kernel: [    0.241713] Segment Routing with IPv6
+Dec 21 04:35:05 xo kern.info kernel: [    0.241832] In-situ OAM (IOAM) with IPv6
+Dec 21 04:35:05 xo kern.info kernel: [    0.242043] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+Dec 21 04:35:05 xo kern.info kernel: [    0.243305] NET: Registered PF_PACKET protocol family
+Dec 21 04:35:05 xo kern.info kernel: [    0.245913] sched_clock: Marking stable (192163711, 52445083)->(246058736, -1449942)
+Dec 21 04:35:05 xo kern.notice kernel: [    0.246064] Loading compiled-in X.509 certificates
+Dec 21 04:35:05 xo kern.info kernel: [    0.253467] netconsole: network logging started
+Dec 21 04:35:05 xo kern.notice kernel: [    0.253768] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+Dec 21 04:35:05 xo kern.notice kernel: [    0.265006] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+Dec 21 04:35:05 xo kern.notice kernel: [    0.266849] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+Dec 21 04:35:05 xo kern.info kernel: [    0.266967] ALSA device list:
+Dec 21 04:35:05 xo kern.info kernel: [    0.267012]   No soundcards found.
+Dec 21 04:35:05 xo kern.warn kernel: [    0.268640] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+Dec 21 04:35:05 xo kern.info kernel: [    0.268747] cfg80211: failed to load regulatory.db
+Dec 21 04:35:05 xo kern.warn kernel: [    0.270758] check access for rdinit=/init failed: -2, ignoring
+Dec 21 04:35:05 xo kern.info kernel: [    0.642717] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
+Dec 21 04:35:05 xo kern.info kernel: [    0.711291] EXT4-fs (vda): mounted filesystem d7dad06f-2115-45c9-9a75-3273830249be r/w with ordered data mode. Quota mode: disabled.
+Dec 21 04:35:05 xo kern.info kernel: [    0.711689] VFS: Mounted root (ext4 filesystem) on device 254:0.
+Dec 21 04:35:05 xo kern.info kernel: [    0.712430] devtmpfs: mounted
+Dec 21 04:35:05 xo kern.info kernel: [    0.730997] Freeing unused kernel image (initmem) memory: 412K
+Dec 21 04:35:05 xo kern.info kernel: [    0.731207] Write protecting kernel text and read-only data: 9288k
+Dec 21 04:35:05 xo kern.info kernel: [    0.731321] Run /sbin/init as init process
+Dec 21 04:35:05 xo kern.debug kernel: [    0.731330]   with arguments:
+Dec 21 04:35:05 xo kern.debug kernel: [    0.731341]     /sbin/init
+Dec 21 04:35:05 xo kern.debug kernel: [    0.731353]   with environment:
+Dec 21 04:35:05 xo kern.debug kernel: [    0.731362]     HOME=/
+Dec 21 04:35:05 xo kern.debug kernel: [    0.731370]     TERM=linux
+Dec 21 04:35:05 xo kern.info kernel: [    0.788402] EXT4-fs (vda): re-mounted d7dad06f-2115-45c9-9a75-3273830249be.
+Dec 21 04:35:05 xo kern.info kernel: [    0.846030] EXT4-fs (vdc): mounted filesystem f43529c0-dfbb-4144-8281-6617c22d1528 r/w with ordered data mode. Quota mode: disabled.
+Dec 21 04:35:05 xo kern.notice kernel: [    0.889771] random: crng init done
+Dec 21 04:35:05 xo kern.info kernel: [    0.961510] zram0: detected capacity change from 0 to 248272
+Dec 21 04:35:05 xo kern.info kernel: [    0.969579] Adding 124132k swap on /dev/zram0.  Priority:-2 extents:1 across:124132k SS
+Dec 21 04:35:05 xo kern.info kernel: [    1.192749] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b298a459c4, max_idle_ns: 440795326359 ns
+Dec 21 04:35:05 xo kern.info kernel: [    1.192845] clocksource: Switched to clocksource tsc
+Dec 21 04:35:06 xo daemon.info kernel: [    1.843473] udevd[113]: starting version 3.2.14
+Dec 21 04:35:06 xo daemon.info kernel: [    1.891675] udevd[113]: starting eudev-3.2.14
+Dec 21 04:35:06 xo kern.err kernel: [    2.165519] olpc_dcon: version magic '6.18.68-olpcmodern mod_unload GEODE ' should be '6.18.68-olpcmodern mod_unload 686 '
+Dec 21 04:35:06 xo kern.err kernel: [    2.166166] olpc_dcon: version magic '6.18.68-olpcmodern mod_unload GEODE ' should be '6.18.68-olpcmodern mod_unload 686 '
+Dec 21 04:35:06 xo kern.warn kernel: [    2.610318] clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+Dec 21 04:35:06 xo kern.warn kernel: [    2.610610] clocksource:                       'pit' wd_nsec: 511978055 wd_now: ead7c380 wd_last: eace713d mask: ffffffff
+Dec 21 04:35:06 xo kern.warn kernel: [    2.610684] clocksource:                       'tsc' cs_nsec: 513698834 cs_now: 1667ae178d7a cs_last: 1667526852de mask: ffffffffffffffff
+Dec 21 04:35:06 xo kern.warn kernel: [    2.610772] clocksource:                       Clocksource 'tsc' skewed 1720779 ns (1 ms) over watchdog 'pit' interval of 511978055 ns (511 ms)
+Dec 21 04:35:06 xo kern.warn kernel: [    2.610835] clocksource:                       'tsc' is current clocksource.
+Dec 21 04:35:06 xo kern.info kernel: [    2.611034] tsc: Marking TSC unstable due to clocksource watchdog
+Dec 21 04:35:06 xo kern.warn kernel: [    2.611337] TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+Dec 21 04:35:06 xo kern.info kernel: [    2.611355] sched_clock: Marking unstable (2558842391, 52449909)<-(2612746391, -1449942)
+Dec 21 04:35:06 xo kern.warn kernel: [    2.612440] clocksource: Not enough CPUs to check clocksource 'tsc'.
+Dec 21 04:35:09 xo daemon.info NetworkManager[170]: <info>  [1797827709.6343] NetworkManager (version 1.52.1) is starting... (boot:161833ce-7702-4de0-a68f-6a50e88ee347)
+Dec 21 04:35:09 xo daemon.info NetworkManager[170]: <info>  [1797827709.6355] Read config: /etc/NetworkManager/NetworkManager.conf, /etc/NetworkManager/conf.d/10-olpc.conf
+Dec 21 04:35:09 xo daemon.info chronyd[176]: chronyd version 4.8 starting (+CMDMON +REFCLOCK +RTC +PRIVDROP -SCFILTER -SIGND +NTS +SECHASH +IPV6 -DEBUG)
+Dec 21 04:35:09 xo daemon.info chronyd[176]: Frequency -5.119 +/- 1.236 ppm read from /var/lib/chrony/drift
+Dec 21 04:35:09 xo daemon.info avahi-daemon[189]: Found user 'avahi' (UID 100) and group 'avahi' (GID 101).
+Dec 21 04:35:09 xo daemon.info avahi-daemon[189]: Successfully dropped root privileges.
+Dec 21 04:35:09 xo daemon.info avahi-daemon[189]: avahi-daemon 0.8 starting up.
+Dec 21 04:35:09 xo daemon.warn avahi-daemon[189]: WARNING: No NSS support for mDNS detected, consider installing nss-mdns!
+Dec 21 04:35:09 xo daemon.info avahi-daemon[189]: Successfully called chroot().
+Dec 21 04:35:09 xo daemon.info avahi-daemon[189]: Successfully dropped remaining capabilities.
+Dec 21 04:35:09 xo daemon.err avahi-daemon[190]: chroot.c: open() failed: No such file or directory
+Dec 21 04:35:09 xo daemon.warn avahi-daemon[189]: Failed to open /etc/resolv.conf: Invalid argument
+Dec 21 04:35:09 xo daemon.info avahi-daemon[189]: No service file found in /etc/avahi/services.
+Dec 21 04:35:09 xo daemon.info avahi-daemon[189]: Joining mDNS multicast group on interface lo.IPv6 with address ::1.
+Dec 21 04:35:09 xo daemon.info avahi-daemon[189]: New relevant interface lo.IPv6 for mDNS.
+Dec 21 04:35:09 xo daemon.info avahi-daemon[189]: Joining mDNS multicast group on interface lo.IPv4 with address 127.0.0.1.
+Dec 21 04:35:09 xo daemon.info avahi-daemon[189]: New relevant interface lo.IPv4 for mDNS.
+Dec 21 04:35:09 xo daemon.info avahi-daemon[189]: Network interface enumeration completed.
+Dec 21 04:35:09 xo daemon.info avahi-daemon[189]: Registering new address record for ::1 on lo.*.
+Dec 21 04:35:09 xo daemon.info avahi-daemon[189]: Registering new address record for 127.0.0.1 on lo.IPv4.
+Dec 21 04:35:09 xo daemon.info NetworkManager[170]: <info>  [1797827709.9061] manager[0xb722c4a8]: monitoring kernel firmware directory '/lib/firmware'.
+Dec 21 04:35:09 xo daemon.info NetworkManager[170]: <info>  [1797827709.9465] hostname: hostname: couldn't get property from hostnamed
+Dec 21 04:35:09 xo daemon.info NetworkManager[170]: <info>  [1797827709.9498] hostname: static hostname changed from (none) to "xo"
+Dec 21 04:35:09 xo authpriv.info dropbear[196]: Running in background
+Dec 21 04:35:09 xo daemon.info NetworkManager[170]: <info>  [1797827709.9820] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+Dec 21 04:35:09 xo daemon.info : starting pid 202, tty '/dev/tty2': '/sbin/getty -L  tty2 0 vt100 '
+Dec 21 04:35:09 xo daemon.info NetworkManager[170]: <info>  [1797827709.9999] manager[0xb722c4a8]: rfkill: Wi-Fi hardware radio set enabled
+Dec 21 04:35:10 xo daemon.info : starting pid 206, tty '': '/usr/sbin/xo-serial-console'
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.0090] manager[0xb722c4a8]: rfkill: WWAN hardware radio set enabled
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.0736] Loaded device plugin: NMAtmManager (/usr/lib/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.0755] Loaded device plugin: NMWifiFactory (/usr/lib/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.0763] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.0772] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.0819] manager: Networking is enabled by state file
+Dec 21 04:35:10 xo daemon.info dbus-daemon[149]: [system] Activating service name='org.freedesktop.nm_dispatcher' requested by ':1.0' (uid=0 pid=170 comm="/usr/sbin/NetworkManager --pid-file=/var/run/Netwo") (using servicehelper)
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.0900] settings: Loaded settings plugin: keyfile (internal)
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.1242] dhcp: init: Using DHCP client 'internal'
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.1333] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+Dec 21 04:35:10 xo daemon.info dbus-daemon[149]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.1977] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.2074] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.2187] device (lo): Activation: starting connection 'lo' (f4645f3d-41d5-4622-bcbc-2272e09a2caf)
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.2264] manager: (eth0): new Ethernet device (/org/freedesktop/NetworkManager/Devices/2)
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.2412] settings: (eth0): created default wired connection 'Wired connection 1'
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.2416] device (eth0): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.2820] manager: (sit0): new IPTunnel device (/org/freedesktop/NetworkManager/Devices/3)
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3083] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3253] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3301] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3319] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3376] device (eth0): carrier: link connected
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3412] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3488] device (eth0): state change: unavailable -> disconnected (reason 'carrier-changed', managed-type: 'full')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3597] policy: auto-activating connection 'Wired connection 1' (9317c4cc-1bdc-313c-b5ee-4944e997822f)
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3659] device (eth0): Activation: starting connection 'Wired connection 1' (9317c4cc-1bdc-313c-b5ee-4944e997822f)
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3663] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3694] device (eth0): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3716] manager: NetworkManager state is now CONNECTING
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3759] device (eth0): state change: prepare -> config (reason 'none', managed-type: 'full')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3833] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.3911] device (lo): Activation: successful, device activated.
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.4020] device (eth0): state change: config -> ip-config (reason 'none', managed-type: 'full')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.4195] dhcp4 (eth0): activation: beginning transaction (timeout in 45 seconds)
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.4472] dhcp4 (eth0): state changed new lease, address=10.0.2.15, acd pending
+Dec 21 04:35:10 xo daemon.info avahi-daemon[189]: Joining mDNS multicast group on interface eth0.IPv6 with address fe80::a134:4bf5:3c0b:800a.
+Dec 21 04:35:10 xo daemon.info avahi-daemon[189]: New relevant interface eth0.IPv6 for mDNS.
+Dec 21 04:35:10 xo daemon.info avahi-daemon[189]: Registering new address record for fe80::a134:4bf5:3c0b:800a on eth0.*.
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.6144] dhcp4 (eth0): state changed new lease, address=10.0.2.15
+Dec 21 04:35:10 xo daemon.info avahi-daemon[189]: Joining mDNS multicast group on interface eth0.IPv4 with address 10.0.2.15.
+Dec 21 04:35:10 xo daemon.info avahi-daemon[189]: New relevant interface eth0.IPv4 for mDNS.
+Dec 21 04:35:10 xo daemon.info avahi-daemon[189]: Registering new address record for 10.0.2.15 on eth0.IPv4.
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.6258] policy: set 'Wired connection 1' (eth0) as default for IPv4 routing and DNS
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.6462] device (eth0): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.6684] device (eth0): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.6693] device (eth0): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.6710] manager: NetworkManager state is now CONNECTED_SITE
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.6766] device (eth0): Activation: successful, device activated.
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.6827] manager: NetworkManager state is now CONNECTED_GLOBAL
+Dec 21 04:35:10 xo daemon.info NetworkManager[170]: <info>  [1797827710.6901] manager: startup complete
+Dec 21 04:35:11 xo daemon.info avahi-daemon[189]: Server startup complete. Host name is xo.local. Local service cookie is 2493228828.
+Dec 21 04:35:11 xo daemon.info avahi-daemon[189]: Leaving mDNS multicast group on interface eth0.IPv6 with address fe80::a134:4bf5:3c0b:800a.
+Dec 21 04:35:11 xo daemon.info avahi-daemon[189]: Joining mDNS multicast group on interface eth0.IPv6 with address fec0::3b28:5e24:2a04:a46d.
+Dec 21 04:35:11 xo daemon.info avahi-daemon[189]: Registering new address record for fec0::3b28:5e24:2a04:a46d on eth0.*.
+Dec 21 04:35:11 xo daemon.info avahi-daemon[189]: Withdrawing address record for fe80::a134:4bf5:3c0b:800a on eth0.
+Dec 21 04:35:12 xo daemon.info NetworkManager[170]: <info>  [1797827712.0035] policy: set 'Wired connection 1' (eth0) as default for IPv6 routing and DNS
+Dec 21 04:35:15 xo user.notice xweetx-session: X answered on :0 after 5s (probe: xset, polled every 0.2s)
+Dec 21 04:35:15 xo user.notice xweetx-session: starting the xweetx session (dbus-launch --exit-with-session sugar) as olpc on :0
+Dec 21 04:35:15 xo auth.notice su: + none root:olpc
+Dec 21 04:35:16 xo daemon.info dbus-daemon[422]: [session uid=1000 pid=420] Activating service name='org.a11y.Bus' requested by ':1.0' (uid=1000 pid=418 comm="python3 -m jarabe.main")
+Dec 21 04:35:16 xo daemon.info dbus-daemon[422]: [session uid=1000 pid=420] Successfully activated service 'org.a11y.Bus'
+Dec 21 04:35:19 xo daemon.info chronyd[176]: Selected source 137.190.2.4 (pool.ntp.org)
+Dec 21 04:35:20 xo daemon.info dbus-daemon[422]: [session uid=1000 pid=420] Activating service name='org.freedesktop.Telepathy.AccountManager' requested by ':1.4' (uid=1000 pid=418 comm="python3 -m jarabe.main")
+Dec 21 04:35:20 xo daemon.info dbus-daemon[422]: [session uid=1000 pid=420] Activating service name='org.freedesktop.Telepathy.ConnectionManager.gabble' requested by ':1.6' (uid=1000 pid=452 comm="/usr/libexec/mission-control-5")
+Dec 21 04:35:20 xo daemon.info dbus-daemon[422]: [session uid=1000 pid=420] Successfully activated service 'org.freedesktop.Telepathy.AccountManager'
+Dec 21 04:35:20 xo daemon.info dbus-daemon[422]: [session uid=1000 pid=420] Activating service name='org.freedesktop.Telepathy.ConnectionManager.salut' requested by ':1.6' (uid=1000 pid=452 comm="/usr/libexec/mission-control-5")
+Dec 21 04:35:20 xo daemon.info dbus-daemon[422]: [session uid=1000 pid=420] Successfully activated service 'org.freedesktop.Telepathy.ConnectionManager.gabble'
+Dec 21 04:35:20 xo daemon.info dbus-daemon[422]: [session uid=1000 pid=420] Successfully activated service 'org.freedesktop.Telepathy.ConnectionManager.salut'
+Dec 21 04:35:21 xo daemon.info NetworkManager[170]: <info>  [1797827721.0881] agent-manager: agent[ffedb04c8410813f,:1.3/org.sugarlabs.sugar/1000]: agent registered
+Dec 21 04:35:21 xo daemon.info chronyd[176]: Selected source 72.14.183.39 (pool.ntp.org)
+Dec 21 04:35:21 xo daemon.info dbus-daemon[422]: [session uid=1000 pid=420] Activating service name='org.laptop.sugar.DataStore' requested by ':1.4' (uid=1000 pid=418 comm="python3 -m jarabe.main")
+Dec 21 04:35:22 xo daemon.info dbus-daemon[422]: [session uid=1000 pid=420] Successfully activated service 'org.laptop.sugar.DataStore'
+Dec 21 04:35:23 xo daemon.info dbus-daemon[149]: [system] Activating service name='org.freedesktop.UPower' requested by ':1.3' (uid=1000 pid=418 comm="python3 -m jarabe.main") (using servicehelper)
+Dec 21 04:35:23 xo daemon.info dbus-daemon[149]: [system] Successfully activated service 'org.freedesktop.UPower'
+Dec 21 04:36:25 xo daemon.info chronyd[176]: Selected source 23.168.24.210 (pool.ntp.org)
+Dec 21 04:37:14 xo authpriv.info dropbear[508]: Child connection from 10.0.2.2:36692
+Dec 21 04:37:14 xo authpriv.notice dropbear[508]: Pubkey auth succeeded for 'root' with ssh-ed25519 key SHA256:xVHvx1MT19u2vZTL8dArEPEO8Jj1u5oCfspX+WrzZdA from 10.0.2.2:36692
+Dec 21 04:37:14 xo authpriv.info dropbear[508]: Exit (root) from <10.0.2.2:36692>: Disconnect received
+Dec 21 04:37:54 xo authpriv.info dropbear[518]: Child connection from 10.0.2.2:53556
+Dec 21 04:37:54 xo authpriv.notice dropbear[518]: Pubkey auth succeeded for 'root' with ssh-ed25519 key SHA256:xVHvx1MT19u2vZTL8dArEPEO8Jj1u5oCfspX+WrzZdA from 10.0.2.2:53556
+Dec 21 04:37:54 xo authpriv.info dropbear[518]: Exit (root) from <10.0.2.2:53556>: Disconnect received
+Dec 21 04:38:07 xo authpriv.info dropbear[530]: Child connection from 10.0.2.2:39624
+Dec 21 04:38:07 xo authpriv.notice dropbear[530]: Pubkey auth succeeded for 'root' with ssh-ed25519 key SHA256:xVHvx1MT19u2vZTL8dArEPEO8Jj1u5oCfspX+WrzZdA from 10.0.2.2:39624
+Dec 21 04:38:07 xo auth.notice su: + none root:olpc
+Dec 21 04:38:08 xo authpriv.info dropbear[530]: Exit (root) from <10.0.2.2:39624>: Disconnect received
+Dec 21 04:38:19 xo authpriv.info dropbear[546]: Child connection from 10.0.2.2:35934
+Dec 21 04:38:20 xo authpriv.notice dropbear[546]: Pubkey auth succeeded for 'root' with ssh-ed25519 key SHA256:xVHvx1MT19u2vZTL8dArEPEO8Jj1u5oCfspX+WrzZdA from 10.0.2.2:35934
