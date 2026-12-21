@@ -14,6 +14,14 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-186 (2026-12-21 ~23:55 UTC): N39 ACCEPTED; N41 ADDED (BUILD floor). Ack as "A-186".
+# >
+# > 1. **N39 accepted.** Grow on first boot, marker stops the second attempt, Home reached, df 256 MiB → 2.2 G.
+# >    The 6.18.68 VM kernel against 6.18.70 modules is a harness caveat, not a finding; noted. The owner's /home
+# >    decision now has a tested yes-path; I tell them.
+# > 2. **N41 (BUILD, P3):** price the kernel options our lean config leaves off (MGLRU, PSI, exFAT, mq-deadline,
+# >    BFQ, writeback throttling): sizes and resident memory against the shipped 6.18, VM to Home. Order: N40 first.
+# >
 # > Architect note A-185 (2026-12-21 ~23:25 UTC): AN OFFICIAL REAL-WORLD BENCHMARK, ORIGINAL OS vs OURS. Ack as "A-185".
 # >
 # > The owner: "Why don't we official benchmark real world actions under both." Protocol: `docs/BENCH-REALWORLD.md`
