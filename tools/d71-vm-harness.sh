@@ -77,6 +77,11 @@ export PATH="$SBIN:$HOME/.local/bin"
 BUILT=$HOME/Build/Apps/buildroot/output/sdimage-v02chat/beetx-v02chat-xo1.img
 # D71_KERNEL override (A-152 §2: the same trials on the 7.3.9 variant kernel)
 VAR618=${D71_KERNEL:-$HOME/d62/kernels/var-618.xo1}
+# D72 (A-157 sub-step 2) ADDITIVE knobs for the x86_64 leg -- the defaults
+# reproduce the D71 command line byte-for-byte (pentium2 / 256 MB / i386).
+QEMU_BIN=${D71_QEMU:-qemu-system-i386}
+QEMU_CPU=${D71_CPU:-pentium2}
+QEMU_MEM=${D71_MEM:-256}
 MCOPY=$HOME/Build/Apps/buildroot/output/xo1-v02chat/host/bin/mcopy
 PUBKEY=$HOME/.ssh/id_ed25519.pub
 SEED_SRC=$HOME/Build/Apps/xweetx/reports/d41-evidence/harness/d41-seed.py
@@ -111,7 +116,7 @@ log() { echo "[$(date '+%H:%M:%S')] $*"; }
 fail() { log "FAIL: $*"; exit 1; }
 
 need_tools() {
-	for t in qemu-system-i386 truncate sfdisk resize2fs dumpe2fs debugfs sha256sum dd ssh awk grep sed python3; do
+	for t in "$QEMU_BIN" truncate sfdisk resize2fs dumpe2fs debugfs sha256sum dd ssh awk grep sed python3; do
 		command -v "$t" >/dev/null 2>&1 || fail "$t missing on this host"
 	done
 	[ -x "$MCOPY" ] || fail "mcopy missing: $MCOPY (build the v02chat flavour first)"
@@ -190,7 +195,7 @@ start_vm() { # $1 = disk file; fresh console log per invocation
 	kill_vm_quiet
 	CONSOLE=$WORK/console-$(date +%s%N).log
 	rm -f "$WORK/qemu-stderr.log"
-	qemu-system-i386 -M pc -cpu pentium2 -m 256 -smp 1 -no-reboot \
+	"$QEMU_BIN" -M pc -cpu "$QEMU_CPU" -m "$QEMU_MEM" -smp 1 -no-reboot \
 		-kernel "$VAR618" \
 		-append "console=ttyS0,115200 root=PARTUUID=4f4c5043-02 rw rootwait loglevel=4" \
 		-drive "file=$1,format=raw,if=virtio" \
@@ -655,6 +660,22 @@ scenario_f() {
 		"$VAR618" "${D71_SCRIPT_OVERRIDE:-image}" "$n" "$oops" "$clean" "$incon" >> "$art/summary.txt"
 	log "=== scenario f done: oops=$oops clean=$clean inconclusive=$incon of $n trials ($VAR618) ==="
 }
+
+scenario_selftest() { # D72 sub-step 2 gate: can the (x86_64) kernel boot the
+	# i386 test rootfs under IA32 emulation far enough to reach the grow
+	# script? Console-only, nothing appended to summary.txt, disk deleted.
+	disk=$WORK/selftest.img
+	assemble 64G "$disk"
+	start_vm "$disk"
+	log "waiting up to 240 s for the grow marker ($QEMU_BIN/$QEMU_CPU/${QEMU_MEM}MB)..."
+	if wait_serial "growing" 240; then
+		log "SELFTEST: PASS — kernel reached the grow path"
+	else
+		log "SELFTEST: FAIL — no 'growing' within 240 s; console preserved at $CONSOLE"
+	fi
+	kill_vm_quiet
+	rm -f "$disk"
+}
 # ---------- main ------------------------------------------------------------
 
 mkdir -p "$WORK/artifacts"
@@ -671,6 +692,7 @@ c-handgrown) scenario_c ;;
 d-smalltail) scenario_d ;;
 e-kill-resize) scenario_e ;;
 f-oops-rate) scenario_f ;;
+selftest-x86) scenario_selftest ;;
 all)
 	scenario_a "$SIZE_A"
 	[ "$SIZE_A" = "64" ] || scenario_a 64
@@ -680,7 +702,7 @@ all)
 	scenario_e
 	log "=== ALL SCENARIOS PASS ==="
 	;;
-*) echo "usage: $0 <a-grow-once|b-powercut|c-handgrown|d-smalltail|e-kill-resize|f-oops-rate|all> [--size 4|64] [--port N] [--keep]  (f: D71_TRIALS=N D71_KERNEL=path D71_SCRIPT_OVERRIDE=path)" >&2; exit 2 ;;
+*) echo "usage: $0 <a-grow-once|b-powercut|c-handgrown|d-smalltail|e-kill-resize|f-oops-rate|selftest-x86|all> [--size 4|64] [--port N] [--keep]  (f: D71_TRIALS=N D71_KERNEL=path D71_SCRIPT_OVERRIDE=path; x86_64: D71_QEMU/D71_CPU/D71_MEM)" >&2; exit 2 ;;
 esac
 
 kill_vm_quiet
