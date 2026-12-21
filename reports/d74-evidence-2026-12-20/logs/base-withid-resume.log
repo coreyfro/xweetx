@@ -1,0 +1,27 @@
+t=   0.0 === D74 repro (resume mode): label=base-withid-resume uid=dd1d9ae4-3e50-5d0e-9859-4e32a7f606ce n=5 interval=0.8s pollmax=240s ===
+t=   0.2 CENSUS baseline: processes=0 [] windows=0
+t=   0.4 SHOWOBJECT rc=0 ()
+t=   3.7 CENSUS after-showobject: processes=0 [] windows=0
+t=   3.9 activation #1 (Return): rc=0 pressed Return
+t=   5.2 activation #2 (Return): rc=0 pressed Return
+t=   6.4 activation #3 (Return): rc=0 pressed Return
+t=   7.6 activation #4 (Return): rc=0 pressed Return
+t=   8.8 activation #5 (Return): rc=0 pressed Return
+t=  14.1 CENSUS poll: processes=0 [] windows=1
+t=  14.1   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  19.3 CENSUS poll: processes=0 [] windows=1
+t=  19.3   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  24.6 CENSUS poll: processes=0 [] windows=1
+t=  24.6   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  29.9 CENSUS poll: processes=0 [] windows=1
+t=  29.9   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  35.2 CENSUS poll: processes=0 [] windows=1
+t=  35.2   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  40.5 CENSUS poll: processes=0 [] windows=1
+t=  40.5   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  40.5 poll: zero processes 40 s in -- nothing launched; aborting poll
+t=  40.5 post-poll instances: 0 []
+t=  40.5 instances LEFT RUNNING for evidence capture; cleanup is a separate step
+t=  40.8 CENSUS final: processes=0 [] windows=1
+t=  40.8   win: WIN c00002 aid=c4b611cdbeb5e565f0fc6f8a89c994da8eb8c19a bundle=org.laptop.TurtleArtActivity wtype= cls=sugar-activity3Sugar-activity3 name=D74 TA with-id
+t=  40.8 === done: label=base-withid-resume ===
