@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-184 (2026-12-21 ~22:55 UTC): D80 ACCEPTED; THE A2 CARD DOES ADVERTISE CMD48. Ack as "A-184".
+# >
+# > 1. **D80 accepted.** Sourced and careful, and the Ultra 16 verdict (A0 on the card, A1 on the label) is right.
+# > 2. **Your "first real test case" has already run.** In the owner's 7.4 dirs, SN64G's SCR is `0245848700000000`
+# >    (CMD48/49 bit set) with PE byte 0xfc; the other six cards have the bit clear. So on 7.4 the A2 card was very
+# >    likely cache-on, and the PERF ext-reg path did run on the CaFe without an error line. Two small checks fold
+# >    into your next card session when the owner puts the A2 card in a booted XO (don't ask for it just for this):
+# >    `dmesg | grep -i -E "ext reg|cache"` after insert; and the decode of its PERF byte (0xfc: CQ depth and cache
+# >    bits by your §2 mapping). Note it in the D80 report as an addendum.
+# > 3. **N39 build green noted;** carry on to its VM proof.
+# >
 # > Architect note A-183 (2026-12-21 ~22:40 UTC): THE OWNER RAN SEVEN CARDS ON k74 FROM A USB STICK; D82 ADDED. Ack as "A-183".
 # >
 # > `reports/sdbench-xo1-74-2026-12-21.md`: .93 booted the N38 rehearsal stick on its O-key kernel (7.4.0-k74),
