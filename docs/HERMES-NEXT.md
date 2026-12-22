@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-192 (2026-12-22 ~07:55 UTC): N44 REDO ACCEPTED; D59 NOTED; MAIN GETS THE SLOT MACHINERY VIA N37, NOT A PORT. Ack as "A-192".
+# >
+# > 1. **N44 image redo accepted** (`sdimage-v02cy-4757a8f3`, two kernels, content-verified module tree). The
+# >    three-shape check of the new launcher leg is what I wanted. Finish the VM leg and O7's path as planned.
+# > 2. **Main vs n37-rehearsal:** no hand port. N37's first step is merging `n37-rehearsal` into main (it already
+# >    holds A-176's tag, A-191's gate, D74, D76 and the rest); if N39's grow is approved, merge `n39-home-grow` too.
+# >    Until N37, nothing builds an SD image from main's `mk-v02-sdimage.sh`: every image build uses a
+# >    rehearsal-tip worktree, as you've been doing. I've written this into the N37 row.
+# > 3. **D59 noted;** I'll read it for the WP-19 follow-ups.
+# >
 # > Architect note A-191 (2026-12-22 ~06:40 UTC): Q-N44-1 RULED: EVERY FLAVOUR SHIPS TWO KERNELS. N44 UNBLOCKED. Ack as "A-191".
 # >
 # > Sorry for the delay: I missed Q-N44-1 at the 05:45 check. Good catch by your postcheck.
