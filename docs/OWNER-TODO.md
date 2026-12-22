@@ -30,6 +30,12 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 - **Compiled-Sugar card (O7)**, from `output/sdimage-v02cy-9962eecd/`: does compiling Sugar help on real hardware (K12)?
 - **K18 test card (O18)**, from `output/sdimage-k18-ed871354/`.
 
+## 2a. Activity sharing (your v0.2 headline, 2026-12-22)
+
+- **O22, after Hermes's two-VM proof (N46):** boot your second XO-1 on our image (the rehearsal stick or a card) with
+  agent's key as `sshkeys.pub`, join it to the same Wi-Fi as .152 yourself, leave both at Home, and tell me. Hermes
+  then tests sharing between the two (K30).
+
 ## 2b. Real-world benchmark (your idea, 2026-12-21)
 
 - **O21: original OS vs ours on your second XO-1**, `docs/BENCH-REALWORLD.md`. About 2.5 hours, phone video. Write

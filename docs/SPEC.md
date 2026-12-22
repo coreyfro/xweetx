@@ -678,12 +678,12 @@ Everything we carry that upstream doesn't is a recurring cost per patch drop, so
 
 ### Collaboration (v0.2 or v0.3)
 
-Activity sharing between XOs is promised before v1 but has no design yet; this section only fixes the questions the design has to answer.
+**Owner, 2026-12-22: "I would love to get activity sharing built. It's a selling point."** Target: **v0.2's headline**, proven between two real XO-1s first (A-190: D85 design, N46 two-VM proof, K30 two XOs). Before that, this section only fixed the questions the design has to answer.
 
 - **Transport:** Sugar (0.96 and modern alike) shares through Telepathy (Salut for the local network, Gabble with a Jabber server). Revive that as-is, or replace it with something smaller that speaks the same activity interface (WP-12)?
 - **Discovery:** mDNS on the robot or classroom hotspot. Does every XO see every other on a classroom Pi, while each robot hotspot stays private?
 - **Security:** this is the first network-facing code on the XO; on modern Sugar it runs on Python 3 (on classic, Python 2). It needs a threat review and probably a sandboxed helper process before it ships.
-- **Cost:** packaged since 2026-12-06: telepathy-glib 0.18.2, Mission Control 5.12.3, Salut 0.8.1 and Avahi, plus the Python 2 bindings for classic; modern Sugar reaches Telepathy through GObject introspection. Gabble (Jabber) is not packaged.
+- **Cost:** packaged since 2026-12-06: telepathy-glib 0.18.2, Mission Control 5.12.3, Salut 0.8.1 and Avahi, plus the Python 2 bindings for classic; modern Sugar reaches Telepathy through GObject introspection. Gabble (Jabber) was packaged on 2026-12-13 (B6, the v02chat flavour), so the whole stack already ships in the v0.1 image, untested between two XOs.
 
 Decision needed before the release that carries it branches, so the design lands in a release rather than a patch drop.
 
