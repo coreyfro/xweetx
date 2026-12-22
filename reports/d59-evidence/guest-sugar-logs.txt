@@ -1,0 +1,72 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+=== FILE: /home/olpc/.sugar/default/logs/datastore.log ===
+1797922174.579195 WARNING datastore: Index is not up-to-date
+1797922174.587969 WARNING datastore: Trigger index rebuild
+1797922175.399401 WARNING datastore: Index updating, returning all entries
+1797922175.498023 WARNING datastore: Index updating, returning all entries
+1797922175.551993 WARNING datastore: Index updating, returning all entries
+1797922175.589632 WARNING datastore: Index updating, returning all entries
+1797922175.622238 WARNING datastore: Index updating, returning all entries
+1797922175.661698 WARNING datastore: Index updating, returning all entries
+1797922175.694264 WARNING datastore: Index updating, returning all entries
+1797922177.831826 WARNING datastore: Index updating, returning an empty list
+1797922179.302456 WARNING datastore: Index updating, returning all entries
+1797922179.488421 WARNING datastore: Index updating, returning all entries
+
+=== FILE: /home/olpc/.sugar/default/logs/shell.log ===
+
+(metacity:567): metacity-WARNING **: 06:49:30.822: Option “--no-composite” is deprecated, use the “--compositor” instead.
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+_IceTransmkdir: ERROR: euid != 0,directory /tmp/.ICE-unix will not be created.
+D59-FIRSTWINDOW t=6.636 uptime=14.200 class=HomeWindow
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+D59-DUMPED t=7.996 uptime=15.560 path=/tmp/d59-profile.bin size=314696
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+

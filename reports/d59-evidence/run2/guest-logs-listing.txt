@@ -1,0 +1,7 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+/home/olpc/.sugar/default/logs/:
+total 20
+drwxr-xr-x    2 olpc     olpc          4096 Dec 22 06:53 .
+drwxr-xr-x    5 olpc     olpc          4096 Dec 22 06:53 ..
+-rwxr-xr-x    1 olpc     olpc           872 Dec 22 06:53 datastore.log
+-rwxr-xr-x    1 olpc     olpc          5297 Dec 22 06:53 shell.log

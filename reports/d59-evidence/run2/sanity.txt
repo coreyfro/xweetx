@@ -1,0 +1,10 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+== /home/olpc/.xweetx-session.log
+3:D35T 7.43 1797922406. D59-WRAP-ARMED
+4:D59-PROFILE-START t=0.000 uptime=9.020 argv=['jarabe.main']
+tracebacks: 0
+== /home/olpc/.sugar/default/logs/shell.log
+12:D59-FIRSTWINDOW t=6.572 uptime=14.170 class=HomeWindow
+21:D59-DUMPED t=7.793 uptime=15.400 path=/tmp/d59-profile.bin size=314696
+tracebacks: 0
+-rw-r--r--    1 olpc     olpc        314696 Dec 22 06:53 /tmp/d59-profile.bin

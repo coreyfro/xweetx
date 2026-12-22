@@ -1,0 +1,16 @@
+#!/bin/sh
+# d59-pywrap — D59 harness: run the session's jarabe under cProfile.
+# Throwaway vxo COPY only (harness; no image/recipe/source change). The
+# D59 session shim puts /tmp/d59-bin (a python3 symlink to THIS file)
+# first on PATH, so sugar's final `exec python3 -m jarabe.main` lands
+# here. Everything EXCEPT jarabe.main passes through to the real
+# interpreter unchanged — D42 wrapped every python3 blindly; D59 must
+# not: cProfile on the session's other pythons is pure overhead and
+# risks dump-path collisions. The driver freezes the profile AT the
+# first window and writes it ~1 s later; the session keeps running.
+case "$*" in
+    *jarabe.main*)
+        exec /usr/bin/python3 /usr/lib/d59-driver.py "$@"
+        ;;
+esac
+exec /usr/bin/python3 "$@"

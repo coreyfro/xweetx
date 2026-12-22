@@ -1,0 +1,15 @@
+vxo: not running
+vxo: stopped (rootfs copy kept in /home/redacted/d59-vm; rm -rf /home/redacted/d59-vm for a clean slate)
+[06:49:14] launching (host t0=1797922154.415629446)
+vxo: started: qemu pid 3488473, display :17 (bridge 127.0.0.1:6017), ssh 127.0.0.1:2222
+vxo: watch: tail -f /home/redacted/d59-vm/run/console.log
+vxo: drive: tools/xo-xtest.py against :17   capture: vxo.sh shot
+[06:49:25] guest ssh up after 1s (anchor: 8.34 3.43)
+[06:49:34] dump file present after 8s past ssh-up
+[06:49:35] first mapped window seen by the D35 watcher
+/home/redacted/d59-results/run-20261222T064912Z/home.png
+[06:50:20] sanity: Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.;== /home/olpc/.xweetx-session.log;3:D35T 7.37 1797922164. D59-WRAP-ARMED;4:D59-PROFILE-START t=0.000 uptime=8.950 argv=['jarabe.main'];tracebacks: 0;== /home/olpc/.sugar/default/logs/shell.log;12:D59-FIRSTWINDOW t=6.636 uptime=14.200 class=HomeWindow;21:D59-DUMPED t=7.996 uptime=15.560 path=/tmp/d59-profile.bin size=314696;tracebacks: 0;-rw-r--r--    1 olpc     olpc        314696 Dec 22 06:49 /tmp/d59-profile.bin;
+[06:50:22] evidence collected in /home/redacted/d59-results/run-20261222T064912Z (408K)
+vxo: power-down timed out; TERM
+vxo: stopped (rootfs copy kept in /home/redacted/d59-vm; rm -rf /home/redacted/d59-vm for a clean slate)
+[06:50:45] DONE — parse on the Pi; report to reports/
