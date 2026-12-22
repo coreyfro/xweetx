@@ -1,0 +1,480 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R] /Count 12 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 952 >>
+stream
+BT /F2 30 Tf 72 750 Td (Page 1 of 12) Tj ET
+BT /F1 12 Tf 72 720 Td (axes and diagonal: Two axes and a diagonal line.) Tj ET
+2 w 0 G 0 g
+120 330 m 475 330 l S
+120 330 m 120 560 l S
+120 330 m 475 560 l S
+BT /F1 12 Tf 72 250 Td (This file exists only to time page rendering in the Read activity. Each page carries a) Tj ET
+BT /F1 12 Tf 72 232 Td (heading, a short paragraph and one simple vector drawing, so the renderer has real work) Tj ET
+BT /F1 12 Tf 72 214 Td (to do but nothing exotic. The file is deliberately boring: plain PDF 1.4, no) Tj ET
+BT /F1 12 Tf 72 196 Td (transparency, no compressed object streams, no embedded fonts, because a 2008 Evince) Tj ET
+BT /F1 12 Tf 72 178 Td (must render every page identically to a modern one. Page numbers are large and distinct) Tj ET
+BT /F1 12 Tf 72 160 Td (on purpose: the benchmark jumps straight to page ten, and that jump has to be visible) Tj ET
+BT /F1 12 Tf 72 142 Td (from the phone video.) Tj ET
+
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 928 >>
+stream
+BT /F2 30 Tf 72 750 Td (Page 2 of 12) Tj ET
+BT /F1 12 Tf 72 720 Td (nested rectangles: One rectangle inside another.) Tj ET
+2 w 0 G 0 g
+170 350 255 190 re S
+210 390 175 110 re S
+BT /F1 12 Tf 72 250 Td (This file exists only to time page rendering in the Read activity. Each page carries a) Tj ET
+BT /F1 12 Tf 72 232 Td (heading, a short paragraph and one simple vector drawing, so the renderer has real work) Tj ET
+BT /F1 12 Tf 72 214 Td (to do but nothing exotic. The file is deliberately boring: plain PDF 1.4, no) Tj ET
+BT /F1 12 Tf 72 196 Td (transparency, no compressed object streams, no embedded fonts, because a 2008 Evince) Tj ET
+BT /F1 12 Tf 72 178 Td (must render every page identically to a modern one. Page numbers are large and distinct) Tj ET
+BT /F1 12 Tf 72 160 Td (on purpose: the benchmark jumps straight to page ten, and that jump has to be visible) Tj ET
+BT /F1 12 Tf 72 142 Td (from the phone video.) Tj ET
+
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 1058 >>
+stream
+BT /F2 30 Tf 72 750 Td (Page 3 of 12) Tj ET
+BT /F1 12 Tf 72 720 Td (circle: A single circle drawn with four bezier arcs.) Tj ET
+2 w 0 G 0 g
+187.0 430.0 m
+187.0 490.8 236.2 540.0 297.0 540.0 c
+357.8 540.0 407.0 490.8 407.0 430.0 c
+407.0 369.2 357.8 320.0 297.0 320.0 c
+236.2 320.0 187.0 369.2 187.0 430.0 c
+S
+BT /F1 12 Tf 72 250 Td (This file exists only to time page rendering in the Read activity. Each page carries a) Tj ET
+BT /F1 12 Tf 72 232 Td (heading, a short paragraph and one simple vector drawing, so the renderer has real work) Tj ET
+BT /F1 12 Tf 72 214 Td (to do but nothing exotic. The file is deliberately boring: plain PDF 1.4, no) Tj ET
+BT /F1 12 Tf 72 196 Td (transparency, no compressed object streams, no embedded fonts, because a 2008 Evince) Tj ET
+BT /F1 12 Tf 72 178 Td (must render every page identically to a modern one. Page numbers are large and distinct) Tj ET
+BT /F1 12 Tf 72 160 Td (on purpose: the benchmark jumps straight to page ten, and that jump has to be visible) Tj ET
+BT /F1 12 Tf 72 142 Td (from the phone video.) Tj ET
+
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 905 >>
+stream
+BT /F2 30 Tf 72 750 Td (Page 4 of 12) Tj ET
+BT /F1 12 Tf 72 720 Td (triangle: A triangle.) Tj ET
+2 w 0 G 0 g
+297.0 550.0 m
+167.0 340.0 l
+427.0 340.0 l
+h
+S
+BT /F1 12 Tf 72 250 Td (This file exists only to time page rendering in the Read activity. Each page carries a) Tj ET
+BT /F1 12 Tf 72 232 Td (heading, a short paragraph and one simple vector drawing, so the renderer has real work) Tj ET
+BT /F1 12 Tf 72 214 Td (to do but nothing exotic. The file is deliberately boring: plain PDF 1.4, no) Tj ET
+BT /F1 12 Tf 72 196 Td (transparency, no compressed object streams, no embedded fonts, because a 2008 Evince) Tj ET
+BT /F1 12 Tf 72 178 Td (must render every page identically to a modern one. Page numbers are large and distinct) Tj ET
+BT /F1 12 Tf 72 160 Td (on purpose: the benchmark jumps straight to page ten, and that jump has to be visible) Tj ET
+BT /F1 12 Tf 72 142 Td (from the phone video.) Tj ET
+
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 1008 >>
+stream
+BT /F2 30 Tf 72 750 Td (Page 5 of 12) Tj ET
+BT /F1 12 Tf 72 720 Td (star: A five-pointed star.) Tj ET
+2 w 0 G 0 g
+297.0 555.0 m
+266.4 472.1 l
+178.1 468.6 l
+247.5 413.9 l
+223.5 328.9 l
+297.0 378.0 l
+370.5 328.9 l
+346.5 413.9 l
+415.9 468.6 l
+327.6 472.1 l
+h
+S
+BT /F1 12 Tf 72 250 Td (This file exists only to time page rendering in the Read activity. Each page carries a) Tj ET
+BT /F1 12 Tf 72 232 Td (heading, a short paragraph and one simple vector drawing, so the renderer has real work) Tj ET
+BT /F1 12 Tf 72 214 Td (to do but nothing exotic. The file is deliberately boring: plain PDF 1.4, no) Tj ET
+BT /F1 12 Tf 72 196 Td (transparency, no compressed object streams, no embedded fonts, because a 2008 Evince) Tj ET
+BT /F1 12 Tf 72 178 Td (must render every page identically to a modern one. Page numbers are large and distinct) Tj ET
+BT /F1 12 Tf 72 160 Td (on purpose: the benchmark jumps straight to page ten, and that jump has to be visible) Tj ET
+BT /F1 12 Tf 72 142 Td (from the phone video.) Tj ET
+
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 992 >>
+stream
+BT /F2 30 Tf 72 750 Td (Page 6 of 12) Tj ET
+BT /F1 12 Tf 72 720 Td (zigzag: A zigzag polyline.) Tj ET
+2 w 0 G 0 g
+120.0 380.0 m
+164.0 450.0 l
+208.0 380.0 l
+252.0 450.0 l
+296.0 380.0 l
+340.0 450.0 l
+384.0 380.0 l
+428.0 450.0 l
+472.0 380.0 l
+S
+BT /F1 12 Tf 72 250 Td (This file exists only to time page rendering in the Read activity. Each page carries a) Tj ET
+BT /F1 12 Tf 72 232 Td (heading, a short paragraph and one simple vector drawing, so the renderer has real work) Tj ET
+BT /F1 12 Tf 72 214 Td (to do but nothing exotic. The file is deliberately boring: plain PDF 1.4, no) Tj ET
+BT /F1 12 Tf 72 196 Td (transparency, no compressed object streams, no embedded fonts, because a 2008 Evince) Tj ET
+BT /F1 12 Tf 72 178 Td (must render every page identically to a modern one. Page numbers are large and distinct) Tj ET
+BT /F1 12 Tf 72 160 Td (on purpose: the benchmark jumps straight to page ten, and that jump has to be visible) Tj ET
+BT /F1 12 Tf 72 142 Td (from the phone video.) Tj ET
+
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 1093 >>
+stream
+BT /F2 30 Tf 72 750 Td (Page 7 of 12) Tj ET
+BT /F1 12 Tf 72 720 Td (grid: A five-by-five grid of lines.) Tj ET
+2 w 0 G 0 g
+150 330 m 150 560 l S
+150 330 m 446 330 l S
+224 330 m 224 560 l S
+150 387 m 446 387 l S
+298 330 m 298 560 l S
+150 444 m 446 444 l S
+372 330 m 372 560 l S
+150 501 m 446 501 l S
+446 330 m 446 560 l S
+150 558 m 446 558 l S
+BT /F1 12 Tf 72 250 Td (This file exists only to time page rendering in the Read activity. Each page carries a) Tj ET
+BT /F1 12 Tf 72 232 Td (heading, a short paragraph and one simple vector drawing, so the renderer has real work) Tj ET
+BT /F1 12 Tf 72 214 Td (to do but nothing exotic. The file is deliberately boring: plain PDF 1.4, no) Tj ET
+BT /F1 12 Tf 72 196 Td (transparency, no compressed object streams, no embedded fonts, because a 2008 Evince) Tj ET
+BT /F1 12 Tf 72 178 Td (must render every page identically to a modern one. Page numbers are large and distinct) Tj ET
+BT /F1 12 Tf 72 160 Td (on purpose: the benchmark jumps straight to page ten, and that jump has to be visible) Tj ET
+BT /F1 12 Tf 72 142 Td (from the phone video.) Tj ET
+
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 1387 >>
+stream
+BT /F2 30 Tf 72 750 Td (Page 8 of 12) Tj ET
+BT /F1 12 Tf 72 720 Td (concentric circles: Three concentric circles.) Tj ET
+2 w 0 G 0 g
+177.0 430.0 m
+177.0 496.3 230.7 550.0 297.0 550.0 c
+363.3 550.0 417.0 496.3 417.0 430.0 c
+417.0 363.7 363.3 310.0 297.0 310.0 c
+230.7 310.0 177.0 363.7 177.0 430.0 c
+S
+212.0 430.0 m
+212.0 476.9 250.1 515.0 297.0 515.0 c
+343.9 515.0 382.0 476.9 382.0 430.0 c
+382.0 383.1 343.9 345.0 297.0 345.0 c
+250.1 345.0 212.0 383.1 212.0 430.0 c
+S
+247.0 430.0 m
+247.0 457.6 269.4 480.0 297.0 480.0 c
+324.6 480.0 347.0 457.6 347.0 430.0 c
+347.0 402.4 324.6 380.0 297.0 380.0 c
+269.4 380.0 247.0 402.4 247.0 430.0 c
+S
+BT /F1 12 Tf 72 250 Td (This file exists only to time page rendering in the Read activity. Each page carries a) Tj ET
+BT /F1 12 Tf 72 232 Td (heading, a short paragraph and one simple vector drawing, so the renderer has real work) Tj ET
+BT /F1 12 Tf 72 214 Td (to do but nothing exotic. The file is deliberately boring: plain PDF 1.4, no) Tj ET
+BT /F1 12 Tf 72 196 Td (transparency, no compressed object streams, no embedded fonts, because a 2008 Evince) Tj ET
+BT /F1 12 Tf 72 178 Td (must render every page identically to a modern one. Page numbers are large and distinct) Tj ET
+BT /F1 12 Tf 72 160 Td (on purpose: the benchmark jumps straight to page ten, and that jump has to be visible) Tj ET
+BT /F1 12 Tf 72 142 Td (from the phone video.) Tj ET
+
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >>
+endobj
+22 0 obj
+<< /Length 917 >>
+stream
+BT /F2 30 Tf 72 750 Td (Page 9 of 12) Tj ET
+BT /F1 12 Tf 72 720 Td (diamond: A diamond.) Tj ET
+2 w 0 G 0 g
+297.0 560.0 m
+407.0 430.0 l
+297.0 300.0 l
+187.0 430.0 l
+h
+S
+BT /F1 12 Tf 72 250 Td (This file exists only to time page rendering in the Read activity. Each page carries a) Tj ET
+BT /F1 12 Tf 72 232 Td (heading, a short paragraph and one simple vector drawing, so the renderer has real work) Tj ET
+BT /F1 12 Tf 72 214 Td (to do but nothing exotic. The file is deliberately boring: plain PDF 1.4, no) Tj ET
+BT /F1 12 Tf 72 196 Td (transparency, no compressed object streams, no embedded fonts, because a 2008 Evince) Tj ET
+BT /F1 12 Tf 72 178 Td (must render every page identically to a modern one. Page numbers are large and distinct) Tj ET
+BT /F1 12 Tf 72 160 Td (on purpose: the benchmark jumps straight to page ten, and that jump has to be visible) Tj ET
+BT /F1 12 Tf 72 142 Td (from the phone video.) Tj ET
+
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 24 0 R >>
+endobj
+24 0 obj
+<< /Length 1013 >>
+stream
+BT /F2 30 Tf 72 750 Td (Page 10 of 12) Tj ET
+BT /F1 12 Tf 72 720 Td (bar chart: Five bars over a baseline. The jump target.) Tj ET
+2 w 0 G 0 g
+165 330 40 70 re S
+223 330 40 130 re S
+281 330 40 95 re S
+339 330 40 160 re S
+397 330 40 115 re S
+150 330 m 460 330 l S
+BT /F1 12 Tf 72 250 Td (This file exists only to time page rendering in the Read activity. Each page carries a) Tj ET
+BT /F1 12 Tf 72 232 Td (heading, a short paragraph and one simple vector drawing, so the renderer has real work) Tj ET
+BT /F1 12 Tf 72 214 Td (to do but nothing exotic. The file is deliberately boring: plain PDF 1.4, no) Tj ET
+BT /F1 12 Tf 72 196 Td (transparency, no compressed object streams, no embedded fonts, because a 2008 Evince) Tj ET
+BT /F1 12 Tf 72 178 Td (must render every page identically to a modern one. Page numbers are large and distinct) Tj ET
+BT /F1 12 Tf 72 160 Td (on purpose: the benchmark jumps straight to page ten, and that jump has to be visible) Tj ET
+BT /F1 12 Tf 72 142 Td (from the phone video.) Tj ET
+
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 26 0 R >>
+endobj
+26 0 obj
+<< /Length 2558 >>
+stream
+BT /F2 30 Tf 72 750 Td (Page 11 of 12) Tj ET
+BT /F1 12 Tf 72 720 Td (spiral: A spiral drawn as a polyline.) Tj ET
+2 w 0 G 0 g
+309.0 430.0 m
+309.9 431.4 l
+310.6 432.9 l
+311.2 434.6 l
+311.5 436.5 l
+311.5 438.5 l
+311.3 440.5 l
+310.9 442.6 l
+310.1 444.8 l
+309.0 446.8 l
+307.7 448.9 l
+306.0 450.8 l
+304.1 452.5 l
+301.8 454.1 l
+299.4 455.4 l
+296.7 456.5 l
+293.7 457.3 l
+290.7 457.7 l
+287.5 457.8 l
+284.2 457.5 l
+280.9 456.9 l
+277.5 455.8 l
+274.3 454.3 l
+271.1 452.4 l
+268.1 450.1 l
+265.3 447.4 l
+262.7 444.3 l
+260.5 440.9 l
+258.6 437.2 l
+257.1 433.2 l
+256.0 428.9 l
+255.4 424.5 l
+255.3 419.9 l
+255.7 415.2 l
+256.6 410.5 l
+258.0 405.9 l
+260.0 401.3 l
+262.6 396.9 l
+265.6 392.7 l
+269.2 388.8 l
+273.2 385.3 l
+277.7 382.1 l
+282.6 379.4 l
+287.9 377.2 l
+293.4 375.6 l
+299.2 374.6 l
+305.2 374.1 l
+311.3 374.4 l
+317.4 375.3 l
+323.5 376.9 l
+329.4 379.1 l
+335.2 382.1 l
+340.7 385.7 l
+345.9 389.9 l
+350.7 394.8 l
+354.9 400.2 l
+358.7 406.1 l
+361.8 412.5 l
+364.2 419.3 l
+365.9 426.4 l
+366.9 433.7 l
+367.1 441.2 l
+366.4 448.8 l
+365.0 456.3 l
+362.7 463.8 l
+359.5 471.1 l
+355.6 478.0 l
+350.9 484.6 l
+345.5 490.8 l
+339.3 496.3 l
+332.5 501.3 l
+325.1 505.5 l
+317.2 509.0 l
+308.9 511.7 l
+300.3 513.4 l
+291.4 514.3 l
+282.4 514.2 l
+273.4 513.1 l
+264.4 511.1 l
+255.5 508.0 l
+247.0 504.0 l
+238.9 499.1 l
+231.2 493.2 l
+224.2 486.5 l
+217.8 479.1 l
+212.2 470.8 l
+207.4 462.0 l
+203.6 452.6 l
+200.8 442.8 l
+199.0 432.6 l
+198.3 422.2 l
+198.8 411.6 l
+200.3 401.1 l
+203.0 390.7 l
+206.8 380.6 l
+211.7 370.8 l
+217.7 361.5 l
+224.7 352.8 l
+232.7 344.8 l
+241.5 337.7 l
+251.2 331.5 l
+261.5 326.3 l
+272.4 322.2 l
+283.8 319.2 l
+295.5 317.5 l
+307.5 317.0 l
+319.5 317.8 l
+331.5 319.9 l
+343.3 323.2 l
+354.8 327.9 l
+365.8 333.7 l
+376.2 340.8 l
+385.9 349.0 l
+394.7 358.2 l
+402.5 368.5 l
+409.3 379.5 l
+414.9 391.3 l
+419.3 403.8 l
+422.3 416.7 l
+424.0 430.0 l
+S
+BT /F1 12 Tf 72 250 Td (This file exists only to time page rendering in the Read activity. Each page carries a) Tj ET
+BT /F1 12 Tf 72 232 Td (heading, a short paragraph and one simple vector drawing, so the renderer has real work) Tj ET
+BT /F1 12 Tf 72 214 Td (to do but nothing exotic. The file is deliberately boring: plain PDF 1.4, no) Tj ET
+BT /F1 12 Tf 72 196 Td (transparency, no compressed object streams, no embedded fonts, because a 2008 Evince) Tj ET
+BT /F1 12 Tf 72 178 Td (must render every page identically to a modern one. Page numbers are large and distinct) Tj ET
+BT /F1 12 Tf 72 160 Td (on purpose: the benchmark jumps straight to page ten, and that jump has to be visible) Tj ET
+BT /F1 12 Tf 72 142 Td (from the phone video.) Tj ET
+
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 28 0 R >>
+endobj
+28 0 obj
+<< /Length 949 >>
+stream
+BT /F2 30 Tf 72 750 Td (Page 12 of 12) Tj ET
+BT /F1 12 Tf 72 720 Td (house: A house: body, roof and door.) Tj ET
+2 w 0 G 0 g
+200 340 195 130 re S
+185 470 m 297 570 l 410 470 l h S
+270 340 55 85 re S
+BT /F1 12 Tf 72 250 Td (This file exists only to time page rendering in the Read activity. Each page carries a) Tj ET
+BT /F1 12 Tf 72 232 Td (heading, a short paragraph and one simple vector drawing, so the renderer has real work) Tj ET
+BT /F1 12 Tf 72 214 Td (to do but nothing exotic. The file is deliberately boring: plain PDF 1.4, no) Tj ET
+BT /F1 12 Tf 72 196 Td (transparency, no compressed object streams, no embedded fonts, because a 2008 Evince) Tj ET
+BT /F1 12 Tf 72 178 Td (must render every page identically to a modern one. Page numbers are large and distinct) Tj ET
+BT /F1 12 Tf 72 160 Td (on purpose: the benchmark jumps straight to page ten, and that jump has to be visible) Tj ET
+BT /F1 12 Tf 72 142 Td (from the phone video.) Tj ET
+
+endstream
+endobj
+xref
+0 29
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000197 00000 n 
+0000000267 00000 n 
+0000000342 00000 n 
+0000000478 00000 n 
+0000001481 00000 n 
+0000001617 00000 n 
+0000002596 00000 n 
+0000002733 00000 n 
+0000003844 00000 n 
+0000003982 00000 n 
+0000004939 00000 n 
+0000005077 00000 n 
+0000006138 00000 n 
+0000006276 00000 n 
+0000007320 00000 n 
+0000007458 00000 n 
+0000008604 00000 n 
+0000008742 00000 n 
+0000010182 00000 n 
+0000010320 00000 n 
+0000011289 00000 n 
+0000011427 00000 n 
+0000012493 00000 n 
+0000012631 00000 n 
+0000015242 00000 n 
+0000015380 00000 n 
+trailer
+<< /Size 29 /Root 1 0 R >>
+startxref
+16381
+%%EOF
