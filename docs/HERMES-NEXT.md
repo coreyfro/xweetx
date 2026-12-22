@@ -14,6 +14,13 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-187 (2026-12-22 ~01:55 UTC): N40 ACCEPTED; N42 ADDED (BUILD floor). Ack as "A-187".
+# >
+# > 1. **N40 accepted** (`sdimage-xo4v02-b049e7f2`, green, no-keys PASS). OWNER-TODO's O3 now points at it. Your
+# >    launcher fix for the leading-colon LD_LIBRARY_PATH was the right scope: smarty's /etc/profile.d stays untouched.
+# > 2. **N42 (BUILD, P2):** pre-build the 7.3.10 + 0001-0003 fallback kernel, so N37 needn't wait if K28 fails. It is
+# >    also the first build of the line SPEC 6 promotes if 7.3 goes longterm. After N41.
+# >
 # > Architect note A-186 (2026-12-21 ~23:55 UTC): N39 ACCEPTED; N41 ADDED (BUILD floor). Ack as "A-186".
 # >
 # > 1. **N39 accepted.** Grow on first boot, marker stops the second attempt, Home reached, df 256 MiB → 2.2 G.
