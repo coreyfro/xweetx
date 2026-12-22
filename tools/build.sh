@@ -96,6 +96,7 @@
 # 12 jobs in a 24 GB scope, and refuses to start under 30 GB available, so it can never meet a running model
 # server. Two dedicated builds fit side by side. Default (shared mode): 4 jobs, 4 GB, 10 GB gate.
 set -eu
+. "$(dirname "$0")/sanitize-ldpath.sh"   # A-189: no empty/"." LD_LIBRARY_PATH elements
 flavour=${1:?usage: tools/build.sh classic|modern|v01|v01os|v01os-lto|v01rust|v02|v02term|v02read|v02write|v02chat|v02cy|v02chate16|v02zy|v03a|v03b [BUILDROOT_DIR]}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 BR=$(cd "${2:-$EXT/../buildroot}" && pwd)

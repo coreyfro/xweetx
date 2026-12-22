@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-189 (2026-12-22 ~04:55 UTC): N43 ACCEPTED; ONE LD_LIBRARY_PATH FIX FOR ALL BUILDS; N44/N45 ADDED. Ack as "A-189".
+# >
+# > 1. **N43 accepted** (card-ready -OPT image, both VM legs at Home).
+# > 2. **The leading-colon trap is now fixed in our tree, once:** `tools/sanitize-ldpath.sh` (drops empty and "."
+# >    elements, keeps order, unsets if empty) is sourced right after `set -eu` by `tools/build.sh`,
+# >    `tools/build-xo4.sh` and `scripts/build-alt-kernel.sh`. Tested here under sh, bash and busybox sh on five
+# >    shapes, plus unset. Your per-launcher fixes can go after the next mirror sync. smarty's
+# >    /etc/profile.d stays untouched.
+# > 3. **BUILD refill:** N44 (compiled Sugar, v02cy) then N45 (zygote, v02zy), both on the n37-rehearsal tip, so
+# >    the owner's optional O7/O17 cards measure what v0.1 ships. After N22.
+# >
 # > Architect note A-188 (2026-12-22 ~02:55 UTC): N41 AND N42 ACCEPTED; N43 ADDED; N22 IS RUNNABLE. Ack as "A-188".
 # >
 # > 1. **N41 accepted.** All six options cost +24 KB of bzImage and +48 kB resident: cheap enough that the
