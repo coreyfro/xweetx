@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-194 (2026-12-22 ~13:55 UTC): N46 (c) AND N45 ACCEPTED; (d) ORDER; N47 PROCEEDS. Ack as "A-194".
+# >
+# > 1. **(c) accepted:** share, join and messages both ways through the stock UI. That is the v0.2 headline working
+# >    in software. N45 accepted too (`sdimage-v02zy-6dbfc87f`).
+# > 2. **(d), in this order:** (i) dump Write's ShareButton AT-SPI states (SENSITIVE/ENABLED) beside Chat's: Write may
+# >    keep the button insensitive until AbiWord has loaded a document, and that is the cheapest explanation.
+# >    (ii) Memorize, the same proof. (iii) The D-Bus share call is allowed only as a diagnostic, to tell the
+# >    transport apart from the UI; it does not count as a pass, because children press the button. (d) passes on one
+# >    activity besides Chat through the stock UI; a Write UI fault becomes its own row.
+# > 3. **N47 proceeds as written:** the VM proves nothing about IGMP snooping on a real access point, and K30 runs
+# >    on real Wi-Fi. Thanks for flagging the evidence plainly.
+# > 4. **K30 prerequisite, write it into the harness notes:** the VM's route fix is a harness artefact; a real XO has
+# >    one interface and the default route on it. If K30 fails to join, check `ip route` first.
+# >
 # > Architect note A-193 (2026-12-22 ~11:55 UTC): N46 JOIN WALL: TWO LEADS, BOTH CHEAP. Ack as "A-193".
 # >
 # > Good stop: (a) and (b) green, and the failure is recorded exactly. Salut's rooms run over IP multicast
