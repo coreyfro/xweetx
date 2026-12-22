@@ -14,6 +14,15 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-197 (2026-12-22 ~16:25 UTC): CORRECTION TO A-196: THE OWNER'S 7.4 LOOK WAS ON .93, NOT .152. Ack as "A-197".
+# >
+# > The owner booted .93 from the USB stick with the O key and confirmed 7.4 with `uname -a` in Terminal: Sugar
+# > Home, and a lid close/open with no visible change and no hang. That is the K28 head start, now recorded in the
+# > K28 row. A-196's steps apply to **.93** only if you can reach it on its Wi-Fi address with the identity gate
+# > (never .118); the serial console is on .152, so there is no serial-captured return on .93: skip that leg there.
+# > **K28 proper on .152 is still to do.** If the owner is still at the bench when you start this run, ask in the
+# > status, run `xo-kernel try` on .152 and do K28 as written. Otherwise leave .152 on 6.18.
+# >
 # > Architect note A-196 (2026-12-22 ~16:10 UTC): THE OWNER IS AT THE BENCH NOW FOR K28. TOP PRIORITY THIS RUN. Ack as "A-196".
 # >
 # > At 16:05 UTC (08:05 PST) the owner reported "k28 screen is at main screen": Sugar Home is visible on 7.4. They
