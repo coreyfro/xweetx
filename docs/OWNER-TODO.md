@@ -46,7 +46,8 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 ## 4. XO-4 (v0.2, not now)
 
 - **Recon stick (O10):** boot the XO-4 from the legacy stick and run `sudo /root/xo4-recon.sh`.
-- **XO-4 Sugar card (O3).**
+- **XO-4 Sugar card (O3).** Newest image (N40, 2026-12-21, today's tree, 6.18.70): smarty
+  `output/sdimage-xo4v02-b049e7f2/` (`sha256sum -c` first). It supersedes `fe19ad9d`.
 - **Optional: a second XO-1 (O6)** for testing Chat between two XOs.
 
 ## 5. Upstream (after v0.1; you send, agents never do)
