@@ -27,7 +27,7 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 For each: write the card on smarty, put agent's public key in `sshkeys.pub` at the top of the first partition,
 put it in an unlocked XO-1 on the bench network, and say which XO.
 - **Zygote card (O17)**, from `output/sdimage-v02zy-df34c341/`: faster activity launches (K8).
-- **Compiled-Sugar card (O7)**, from `output/sdimage-v02cy-9962eecd/`: does compiling Sugar help on real hardware (K12)?
+- **Compiled-Sugar card (O7)**, from `output/sdimage-v02cy-4757a8f3/` (N44's two-kernel rebuild off today's tree, 2026-12-21; the older `9962eecd` stays for K12 comparison): does compiling Sugar help on real hardware (K12)?
 - **K18 test card (O18)**, from `output/sdimage-k18-ed871354/`.
 
 ## 2a. Activity sharing (your v0.2 headline, 2026-12-22)

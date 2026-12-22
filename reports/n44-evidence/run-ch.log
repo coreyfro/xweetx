@@ -1,0 +1,13 @@
+SESSION pid=232 prio=1 cmd=python3 -m jarabe.main
+WROTE /tmp/.d67-session.env (DISPLAY=:0, bus set)
+[d67 2026-12-22T07:55:17Z] session env ready; jarabe up
+[d67 2026-12-22T07:55:17Z] LAYOUT: sugar3 under /usr/lib/python3.14/site-packages -> .so=0 .py=0 .pyc=140
+[d67 2026-12-22T07:55:18Z] S0 anchor taken (sugar procs=1; zram: 4096 43 12288)
+[d67 2026-12-22T07:55:18Z] IMP: fresh-process 'import sugar3.activity.activity' x3 (session env)
+[d67 2026-12-22T07:55:19Z] IMP import1: 1.46s rc=0
+[d67 2026-12-22T07:55:20Z] IMP import2: 1.38s rc=0
+[d67 2026-12-22T07:55:22Z] IMP import3: 1.40s rc=0
+[d67 2026-12-22T07:55:23Z] IMP: -X importtime evidence kept (importtime-sugar3.log)
+[d67 2026-12-22T07:55:28Z] Calculate: attempt 1 HIT in 4.29s (client 552; pss 29414 rss 50364)
+[d67 2026-12-22T07:55:34Z] S1 smoke: tracebacks=0 identity=i586 jarabe=1 sugar_procs=1
+[d67 2026-12-22T07:55:34Z] done: CSV=/root/d67-k12/k12-VM-N44-ch-20261222T075517Z.csv
