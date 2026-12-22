@@ -6,7 +6,13 @@ BR2_x86_geode=y
 # 10 MB resident instead of 23.6 MB with i386_defconfig.
 BR2_LINUX_KERNEL_USE_CUSTOM_CONFIG=y
 BR2_LINUX_KERNEL_CUSTOM_CONFIG_FILE="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/board/xo1/linux-6.18.config"
-BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/board/common/linux-common.fragment $(BR2_EXTERNAL_OLPC_MODERN_PATH)/board/xo1/linux.fragment"
+# N43 (A-188, 2026-12-21): the six N41 options (MGLRU+ENABLED, PSI, exFAT=m,
+# mq-deadline, BFQ=m, WBT+MQ) ride the PRIMARY slot of the card-ready -OPT
+# image for D81's hardware trial. board/xo1/linux-618opt.fragment is the exact
+# file N41 priced (sha256 467d9383..., byte-identical to n41-618opt); merged
+# LAST so its explicit values win any base-config default. Nothing merges to
+# main; the owner writes this image only if they want the D81 trial (TASKS N43).
+BR2_LINUX_KERNEL_CONFIG_FRAGMENT_FILES="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/board/common/linux-common.fragment $(BR2_EXTERNAL_OLPC_MODERN_PATH)/board/xo1/linux.fragment $(BR2_EXTERNAL_OLPC_MODERN_PATH)/board/xo1/linux-618opt.fragment"
 BR2_LINUX_KERNEL_BZIMAGE=y
 # our kernel patches for the XO-1 (the ADM8513 Pegasus rx fix: needs 6.18.63 or later)
 BR2_LINUX_KERNEL_PATCH="$(BR2_EXTERNAL_OLPC_MODERN_PATH)/patches/linux-xo1 $(BR2_EXTERNAL_OLPC_MODERN_PATH)/patches/linux-xo1-6"
