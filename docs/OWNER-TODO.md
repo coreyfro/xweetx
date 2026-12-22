@@ -32,7 +32,7 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 
 ## 2a. Activity sharing (your v0.2 headline, 2026-12-22)
 
-- **O22, after Hermes's two-VM proof (N46):** boot your second XO-1 on our image (the rehearsal stick or a card) with
+- **O22, ready now (the two-VM proof N46 passed 2026-12-22: Chat and Write shared):** boot your second XO-1 on our image (the rehearsal stick or a card) with
   agent's key as `sshkeys.pub`, join it to the same Wi-Fi as .152 yourself, leave both at Home, and tell me. Hermes
   then tests sharing between the two (K30).
 
@@ -56,7 +56,6 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 - **Recon stick (O10):** boot the XO-4 from the legacy stick and run `sudo /root/xo4-recon.sh`.
 - **XO-4 Sugar card (O3).** Newest image (N40, 2026-12-21, today's tree, 6.18.70): smarty
   `output/sdimage-xo4v02-b049e7f2/` (`sha256sum -c` first). It supersedes `fe19ad9d`.
-- **Optional: a second XO-1 (O6)** for testing Chat between two XOs.
 
 ## 5. Upstream (after v0.1; you send, agents never do)
 
