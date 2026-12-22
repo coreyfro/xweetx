@@ -1,0 +1,38 @@
+# N41 (architect note A-186): price the modern kernel options our lean XO-1
+# config leaves off. Feeds D81 and the post-v0.1 choices.
+#
+# TEST VARIANT ONLY: nothing ships, nothing goes on a card (TASKS row N41).
+# Two carriers, same option set:
+#   - the tagged artifact: scripts/build-alt-kernel.sh with
+#     ALT_KERNEL_EXTRA_FRAGS pointing here (recipe = allnoconfig + the board
+#     fragments, which is what the release kernel is built from);
+#   - the D62-style VM measurement variants: this fragment merged on top of
+#     the shipped config + board/xo1/qemu-test.fragment (LOCALVERSION untouched,
+#     so the rootfs's /lib/modules/6.18.70-olpcmodern loads unmodified).
+#
+# Symbol names verified against 6.18.70 (mm/Kconfig, init/Kconfig,
+# fs/exfat/Kconfig, block/Kconfig + block/Kconfig.iosched). Note: 6.18 has no
+# CONFIG_BLK_MQ prompt any more (blk-mq is implicit), so the MQ schedulers and
+# BLK_WBT_MQ below need no extra enablement. All six groups are unset in the
+# shipped 6.18.70 config (verified 2026-12-21); explicit values survive
+# olddefconfig because allnoconfig+fragments carry them explicitly.
+
+# Multi-Gen LRU, enabled by default at boot
+CONFIG_LRU_GEN=y
+CONFIG_LRU_GEN_ENABLED=y
+
+# Pressure stall information (cpu/memory/io/full), on by default
+# (PSI_DEFAULT_DISABLED=n means no "psi=0" boot parameter needed)
+CONFIG_PSI=y
+# CONFIG_PSI_DEFAULT_DISABLED is not set
+
+# exFAT filesystem, as a module
+CONFIG_EXFAT_FS=m
+
+# MQ deadline scheduler built in; BFQ as a module
+CONFIG_MQ_IOSCHED_DEADLINE=y
+CONFIG_IOSCHED_BFQ=m
+
+# Writeback throttling, and WBT on by default for blk-mq devices
+CONFIG_BLK_WBT=y
+CONFIG_BLK_WBT_MQ=y
