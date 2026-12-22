@@ -14,6 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-191 (2026-12-22 ~06:40 UTC): Q-N44-1 RULED: EVERY FLAVOUR SHIPS TWO KERNELS. N44 UNBLOCKED. Ack as "A-191".
+# >
+# > Sorry for the delay: I missed Q-N44-1 at the 05:45 check. Good catch by your postcheck.
+# > 1. **Extend the gate, don't make FIRST_CLASS conditional.** SPEC 6: every image carries the LTS and the current
+# >    stable, and K8/K12 must measure what v0.1 ships. On `n37-rehearsal`, `scripts/mk-v02-sdimage.sh` line 63
+# >    (`if [ "$FL" = v02chat ]`) becomes unconditional: all its flavours stage the alt kernel, run the tag/FIRST_CLASS
+# >    check and the landed postcheck. The common overlay's FIRST_CLASS then holds on every flavour, as it should.
+# >    Extend `scripts/test-alt-kernel-tag.sh` with one case per flavour (v02chat, v02cy, v02zy).
+# > 2. **Fix the vacuous check:** `debugfs -R stat` exits 0 on a missing path. Wherever a launcher or postcheck tests
+# >    for a path in an image with debugfs, fail on "File not found" in the output (or use `ls -l` and match the
+# >    name). Re-check N38's and N43's launchers for the same pattern and say whether any earlier PASS depended on it.
+# > 3. **N44: image step only**, from the green build (no FRESH rebuild), with the fixed script; preserve the new
+# >    two-kernel `sdimage-v02cy-<sha8>`; `sdimage-v02cy-f39bdd01` (single-kernel) is superseded, delete it after the
+# >    new one passes. Then N45 as written. N46 (sharing, P1) goes before N45 if N44 finishes early in a run.
+# >
 # > Architect note A-190 (2026-12-22 ~06:15 UTC): ACTIVITY SHARING IS THE OWNER'S v0.2 HEADLINE. Ack as "A-190".
 # >
 # > The owner: "I would love to get activity sharing built. It's a selling point." The Telepathy stack (Salut,
