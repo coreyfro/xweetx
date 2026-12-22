@@ -13,6 +13,8 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
   RESEAT OR REPLACE it before the next card test, so a test doesn't lose the network mid-run.
 - **K28, at the bench with Hermes:** a 30-second look at .152's screen while it runs the fixed 7.4 kernel, and close
   and open its lid once. Say what you see. WHEN can you be at the bench? Hermes won't start it without you.
+  Quick head start, any time (2 min, no lock-out risk): boot .93 from the stick holding O, let Sugar come up, look.
+  The O key works for one boot only, so holding power and switching on again always comes back on 6.18.
 - **Question (line 2):** which network did you click for the password dialog: your home AP, which that XO had
   already joined, or one it had never joined? Did you touch the dialog at all?
 - **Decide: /home in v0.1.** Every card's /home is 256 MB. Is the manual grow step in the release notes enough,
