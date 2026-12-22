@@ -58,6 +58,23 @@ check "landed: module dir without a -k suffix FAILS" \
 check "landed: tag ok but modules are k7310 FAILS" \
       '! landed "$D" 74 7310 7.3.10-olpcmodern-k7310 >/dev/null'
 
+echo "== A-191: one case per flavour (the staging gate is gone)"
+# A-191 §1: every mk-v02-sdimage flavour ships two kernels. The regression teeth:
+# the old v02chat-only gate must stay removed, and each flavour's image path runs
+# through the same want/landed checks -- the common overlay ships FIRST_CLASS="618 74"
+# on EVERY flavour, and that constancy is the point (the gate removal is what makes
+# it true for v02cy/v02zy too).
+GATE='if [ "$FL" = v02chat ]'
+check "regression: mk-v02-sdimage.sh carries no flavour gate around the staging block" \
+      '! grep -qF "$GATE" "$EXT/scripts/mk-v02-sdimage.sh"'
+for F in v02chat v02cy v02zy; do
+  fx "f-$F" 74 "618 74"
+  check "$F: want gate passes on the common overlay (tag 74 in FIRST_CLASS '618 74')" \
+        '[ "$(want "$D")" = 74 ]'
+  check "$F: landed postcheck passes (k74 tarball + k74 modules + first-class)" \
+        'landed "$D" 74 74 7.4.0-olpcmodern-k74 | grep -q "landed slot OK"'
+done
+
 echo "== the real tree"
 if [ -f "$EXT/board/xo1/alt-kernel.tag" ]; then
   check "real tree: the tag passes its own FIRST_CLASS gate" \
