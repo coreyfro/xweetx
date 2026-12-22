@@ -1,0 +1,145 @@
+== HEADER ==
+profile: reports/d59-evidence/d59-profile.bin
+unique (func,line) entries: 2224
+primitive calls: 220750
+sum of tottime over all entries: 5.252 s
+
+== TOP 25 BY CUMULATIVE (raw) ==
+   5.253 cum    0.000 self       1 nc  run_module                                    <frozen runpy>:206
+   5.235 cum    0.000 self       1 nc  _run_code                                     <frozen runpy>:65
+   5.235 cum    0.145 self     290 nc  <built-in method builtins.exec>               ~:0
+   5.235 cum    0.001 self       1 nc  <module>                                      /usr/lib/python3.14/site-packages/jarabe/main.py:1
+   4.292 cum    0.017 self     450 nc  _find_and_load                                <frozen importlib._bootstrap>:1360
+   4.270 cum    0.013 self     343 nc  _find_and_load_unlocked                       <frozen importlib._bootstrap>:1308
+   4.223 cum    0.008 self     324 nc  _load_unlocked                                <frozen importlib._bootstrap>:914
+   4.221 cum    0.020 self     818 nc  _call_with_frames_removed                     <frozen importlib._bootstrap>:483
+   4.191 cum    0.008 self     281 nc  exec_module                                   <frozen importlib._bootstrap_external>:753
+   4.112 cum    0.003 self     141 nc  <built-in method builtins.__import__>         ~:0
+   3.986 cum    0.008 self     707 nc  _handle_fromlist                              <frozen importlib._bootstrap>:1409
+   1.928 cum    0.000 self       1 nc  <module>                                      /usr/lib/python3.14/site-packages/jarabe/view/keyhandler.py:1
+   1.771 cum    0.211 self     895 nc  <built-in method builtins.__build_class__>    ~:0
+   1.719 cum    0.002 self       1 nc  <module>                                      /usr/lib/python3.14/site-packages/jarabe/journal/journalactivity.py:1
+   1.192 cum    0.026 self     275 nc  __init__                                      /usr/lib/python3.14/site-packages/gi/types.py:231
+   0.958 cum    0.171 self       1 nc  main                                          /usr/lib/python3.14/site-packages/jarabe/main.py:342
+   0.900 cum    0.139 self     235 nc  _setup_vfuncs                                 /usr/lib/python3.14/site-packages/gi/types.py:79
+   0.707 cum    0.001 self       1 nc  <module>                                      /usr/lib/python3.14/site-packages/jarabe/journal/journaltoolbox.py:1
+   0.691 cum    0.017 self     282 nc  get_code                                      <frozen importlib._bootstrap_external>:1011
+   0.612 cum    0.000 self       1 nc  <module>                                      /usr/lib/python3.14/site-packages/sugar3/logger.py:1
+   0.571 cum    0.001 self       1 nc  <module>                                      /usr/lib/python3.14/logging/__init__.py:1
+   0.535 cum    0.000 self       1 nc  <module>                                      /usr/lib/python3.14/site-packages/jarabe/model/session.py:1
+   0.518 cum    0.001 self       1 nc  <module>                                      /usr/lib/python3.14/site-packages/jarabe/model/shell.py:1
+   0.508 cum    0.000 self       1 nc  <module>                                      /usr/lib/python3.14/site-packages/jarabe/desktop/homewindow.py:1
+   0.503 cum    0.000 self       1 nc  <module>                                      /usr/lib/python3.14/traceback.py:1
+
+== TOP 25 BY TOTTIME (raw) ==
+   0.442 cum    0.433 self       1 nc  setup_fonts                                   /usr/lib/python3.14/site-packages/jarabe/main.py:258
+   0.290 cum    0.290 self     283 nc  <method 'read' of '_io.BufferedReader' objects> ~:0
+   0.233 cum    0.233 self     282 nc  <built-in method marshal.loads>               ~:0
+   0.226 cum    0.226 self   35748 nc  <method 'get_name' of 'gi.BaseInfo' objects>  ~:0
+   1.771 cum    0.211 self     895 nc  <built-in method builtins.__build_class__>    ~:0
+   0.958 cum    0.171 self       1 nc  main                                          /usr/lib/python3.14/site-packages/jarabe/main.py:342
+   0.149 cum    0.149 self    1533 nc  <method 'get_vfuncs' of 'ObjectInfo' objects> ~:0
+   5.235 cum    0.145 self     290 nc  <built-in method builtins.exec>               ~:0
+   0.900 cum    0.139 self     235 nc  _setup_vfuncs                                 /usr/lib/python3.14/site-packages/gi/types.py:79
+   0.126 cum    0.126 self    1225 nc  <built-in method posix.stat>                  ~:0
+   0.124 cum    0.122 self      24 nc  <built-in method _imp.create_dynamic>         ~:0
+   0.358 cum    0.118 self    1127 nc  find_vfunc_conflict_in_bases                  /usr/lib/python3.14/site-packages/gi/types.py:187
+   0.092 cum    0.092 self     234 nc  <built-in method gi._gi.type_register>        ~:0
+   0.093 cum    0.080 self     275 nc  mro                                           /usr/lib/python3.14/site-packages/gi/types.py:275
+   0.076 cum    0.076 self      81 nc  <method 'get_g_type' of 'gi.RegisteredTypeInfo' objects> ~:0
+   0.067 cum    0.067 self   19347 nc  <built-in method builtins.isinstance>         ~:0
+   0.066 cum    0.066 self     282 nc  <built-in method _io.open_code>               ~:0
+   0.133 cum    0.065 self     181 nc  _parse                                        /usr/lib/python3.14/re/_parser.py:512
+   0.072 cum    0.063 self      24 nc  <built-in method _imp.exec_dynamic>           ~:0
+   0.058 cum    0.058 self    1898 nc  <method 'sub' of 're.Pattern' objects>        ~:0
+   0.270 cum    0.053 self     527 nc  find_spec                                     <frozen importlib._bootstrap_external>:1357
+   0.052 cum    0.052 self       5 nc  <method 'set_property' of 'gi._gi.GObject' objects> ~:0
+   0.067 cum    0.049 self      79 nc  <built-in method gi._gi.hook_up_vfunc_implementation> ~:0
+   0.070 cum    0.043 self       1 nc  setup                                         /usr/lib/python3.14/site-packages/jarabe/model/keyboard.py:26
+   0.039 cum    0.039 self   10531 nc  <method 'append' of 'list' objects>           ~:0
+
+== PHASE SPLIT (tottime, heuristic) ==
+import-class tottime: 0.638 s (12.1%)
+runtime-class tottime: 4.615 s (87.9%)
+
+== TOP 25 RUNTIME (non-import-class) BY CUMULATIVE ==
+   5.253 cum    0.000 self       1 nc  run_module                                    <frozen runpy>:206
+   5.235 cum    0.000 self       1 nc  _run_code                                     <frozen runpy>:65
+   5.235 cum    0.145 self     290 nc  <built-in method builtins.exec>               ~:0
+   1.771 cum    0.211 self     895 nc  <built-in method builtins.__build_class__>    ~:0
+   1.192 cum    0.026 self     275 nc  __init__                                      /usr/lib/python3.14/site-packages/gi/types.py:231
+   0.958 cum    0.171 self       1 nc  main                                          /usr/lib/python3.14/site-packages/jarabe/main.py:342
+   0.900 cum    0.139 self     235 nc  _setup_vfuncs                                 /usr/lib/python3.14/site-packages/gi/types.py:79
+   0.442 cum    0.433 self       1 nc  setup_fonts                                   /usr/lib/python3.14/site-packages/jarabe/main.py:258
+   0.358 cum    0.118 self    1127 nc  find_vfunc_conflict_in_bases                  /usr/lib/python3.14/site-packages/gi/types.py:187
+   0.290 cum    0.290 self     283 nc  <method 'read' of '_io.BufferedReader' objects> ~:0
+   0.265 cum    0.021 self    1950 nc  _compile                                      /usr/lib/python3.14/re/__init__.py:330
+   0.241 cum    0.000 self      52 nc  compile                                       /usr/lib/python3.14/re/__init__.py:287
+   0.233 cum    0.233 self     282 nc  <built-in method marshal.loads>               ~:0
+   0.226 cum    0.226 self   35748 nc  <method 'get_name' of 'gi.BaseInfo' objects>  ~:0
+   0.224 cum    0.003 self      51 nc  compile                                       /usr/lib/python3.14/re/_compiler.py:757
+   0.219 cum    0.031 self    6957 nc  <built-in method builtins.getattr>            ~:0
+   0.193 cum    0.000 self       5 nc  wrap                                          /usr/lib/python3.14/dataclasses.py:1439
+   0.193 cum    0.007 self       5 nc  _process_class                                /usr/lib/python3.14/dataclasses.py:986
+   0.174 cum    0.012 self     275 nc  __init__                                      /usr/lib/python3.14/site-packages/gi/types.py:206
+   0.149 cum    0.149 self    1533 nc  <method 'get_vfuncs' of 'ObjectInfo' objects> ~:0
+   0.139 cum    0.002 self      51 nc  parse                                         /usr/lib/python3.14/re/_parser.py:963
+   0.135 cum    0.005 self     139 nc  _parse_sub                                    /usr/lib/python3.14/re/_parser.py:452
+   0.133 cum    0.065 self     181 nc  _parse                                        /usr/lib/python3.14/re/_parser.py:512
+   0.128 cum    0.001 self       5 nc  add_fns_to_class                              /usr/lib/python3.14/dataclasses.py:478
+   0.126 cum    0.126 self    1225 nc  <built-in method posix.stat>                  ~:0
+
+== TOP 25 RUNTIME (non-import-class) BY TOTTIME ==
+   0.442 cum    0.433 self       1 nc  setup_fonts                                   /usr/lib/python3.14/site-packages/jarabe/main.py:258
+   0.290 cum    0.290 self     283 nc  <method 'read' of '_io.BufferedReader' objects> ~:0
+   0.233 cum    0.233 self     282 nc  <built-in method marshal.loads>               ~:0
+   0.226 cum    0.226 self   35748 nc  <method 'get_name' of 'gi.BaseInfo' objects>  ~:0
+   1.771 cum    0.211 self     895 nc  <built-in method builtins.__build_class__>    ~:0
+   0.958 cum    0.171 self       1 nc  main                                          /usr/lib/python3.14/site-packages/jarabe/main.py:342
+   0.149 cum    0.149 self    1533 nc  <method 'get_vfuncs' of 'ObjectInfo' objects> ~:0
+   5.235 cum    0.145 self     290 nc  <built-in method builtins.exec>               ~:0
+   0.900 cum    0.139 self     235 nc  _setup_vfuncs                                 /usr/lib/python3.14/site-packages/gi/types.py:79
+   0.126 cum    0.126 self    1225 nc  <built-in method posix.stat>                  ~:0
+   0.124 cum    0.122 self      24 nc  <built-in method _imp.create_dynamic>         ~:0
+   0.358 cum    0.118 self    1127 nc  find_vfunc_conflict_in_bases                  /usr/lib/python3.14/site-packages/gi/types.py:187
+   0.092 cum    0.092 self     234 nc  <built-in method gi._gi.type_register>        ~:0
+   0.093 cum    0.080 self     275 nc  mro                                           /usr/lib/python3.14/site-packages/gi/types.py:275
+   0.076 cum    0.076 self      81 nc  <method 'get_g_type' of 'gi.RegisteredTypeInfo' objects> ~:0
+   0.067 cum    0.067 self   19347 nc  <built-in method builtins.isinstance>         ~:0
+   0.066 cum    0.066 self     282 nc  <built-in method _io.open_code>               ~:0
+   0.133 cum    0.065 self     181 nc  _parse                                        /usr/lib/python3.14/re/_parser.py:512
+   0.072 cum    0.063 self      24 nc  <built-in method _imp.exec_dynamic>           ~:0
+   0.058 cum    0.058 self    1898 nc  <method 'sub' of 're.Pattern' objects>        ~:0
+   0.052 cum    0.052 self       5 nc  <method 'set_property' of 'gi._gi.GObject' objects> ~:0
+   0.067 cum    0.049 self      79 nc  <built-in method gi._gi.hook_up_vfunc_implementation> ~:0
+   0.070 cum    0.043 self       1 nc  setup                                         /usr/lib/python3.14/site-packages/jarabe/model/keyboard.py:26
+   0.039 cum    0.039 self   10531 nc  <method 'append' of 'list' objects>           ~:0
+   0.065 cum    0.038 self    8212 nc  <built-in method builtins.hasattr>            ~:0
+
+== NAMED STARTUP FUNCTIONS ==
+   0.958 cum    0.171 self       1 nc  main                                          /usr/lib/python3.14/site-packages/jarabe/main.py:342
+   0.064 cum    0.000 self       1 nc  _begin_desktop_startup                        /usr/lib/python3.14/site-packages/jarabe/main.py:217
+   0.061 cum    0.018 self       1 nc  _start_window_manager                         /usr/lib/python3.14/site-packages/jarabe/main.py:197
+   0.020 cum    0.000 self       1 nc  get_instance                                  /usr/lib/python3.14/site-packages/jarabe/desktop/homewindow.py:312
+   0.020 cum    0.000 self       1 nc  get_session_manager                           /usr/lib/python3.14/site-packages/jarabe/model/session.py:136
+   0.019 cum    0.000 self       1 nc  _restart_window_manager                       /usr/lib/python3.14/site-packages/jarabe/main.py:186
+   0.017 cum    0.017 self    6491 nc  <method 'startswith' of 'str' objects>        ~:0
+   0.013 cum    0.000 self       1 nc  get_instance                                  /usr/lib/python3.14/site-packages/jarabe/model/brightness.py:28
+   0.007 cum    0.000 self       1 nc  _start_monitoring                             /usr/lib/python3.14/site-packages/jarabe/model/brightness.py:75
+   0.006 cum    0.000 self       1 nc  start                                         /usr/lib/python3.14/site-packages/sugar3/logger.py:111
+   0.006 cum    0.000 self       1 nc  JournalActivityDBusService                    /usr/lib/python3.14/site-packages/jarabe/journal/journalactivity.py:71
+   0.003 cum    0.000 self       1 nc  UIService                                     /usr/lib/python3.14/site-packages/jarabe/view/service.py:31
+   0.000 cum    0.000 self       1 nc  start                                         /usr/lib/python3.14/site-packages/jarabe/model/session.py:57
+   0.000 cum    0.000 self       1 nc  <built-in method _dbus_glib_bindings.DBusGMainLoop> ~:0
+   0.000 cum    0.000 self       1 nc  MainToolbox                                   /usr/lib/python3.14/site-packages/jarabe/journal/journaltoolbox.py:77
+   0.000 cum    0.000 self       1 nc  HomeWindow                                    /usr/lib/python3.14/site-packages/jarabe/desktop/homewindow.py:46
+   0.000 cum    0.000 self       5 nc  <method 'startswith' of 'bytes' objects>      ~:0
+   0.000 cum    0.000 self       1 nc  MainToolbar                                   /usr/lib/python3.14/site-packages/jarabe/controlpanel/toolbar.py:31
+   0.000 cum    0.000 self       1 nc  JournalActivity                               /usr/lib/python3.14/site-packages/jarabe/journal/journalactivity.py:192
+   0.000 cum    0.000 self       1 nc  KeyHandler                                    /usr/lib/python3.14/site-packages/jarabe/view/keyhandler.py:74
+   0.000 cum    0.000 self       2 nc  bindtextdomain                                /usr/lib/python3.14/gettext.py:580
+   0.000 cum    0.000 self       1 nc  GestureHandler                                /usr/lib/python3.14/site-packages/jarabe/view/gesturehandler.py:26
+   0.000 cum    0.000 self       1 nc  StartWithMenu                                 /usr/lib/python3.14/site-packages/jarabe/journal/palettes.py:516
+   0.000 cum    0.000 self       1 nc  StarterBus                                    /usr/lib/python3.14/site-packages/dbus/_dbus.py:212
+   0.000 cum    0.000 self       1 nc  StartBoundaryNotFoundDefect                   /usr/lib/python3.14/email/errors.py:48
+   0.000 cum    0.000 self       1 nc  textdomain                                    /usr/lib/python3.14/gettext.py:573

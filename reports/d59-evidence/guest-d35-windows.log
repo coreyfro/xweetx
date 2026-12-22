@@ -1,0 +1,16 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+CALIB map_state_off=68 display=10.0.2.2:17
+WATCH-BEGIN 7.16 1797922164.477 display=10.0.2.2:17 pid=438
+WNEW 14.74 1797922172.054 wid=a0000a pid= cls='' name='' aid= bundle= wtype=
+WNEW 14.75 1797922172.067 wid=a0000b pid=7 cls='metacityMetacity' name='metacity' aid= bundle= wtype=
+WNEW 14.76 1797922172.075 wid=a0000c pid= cls='' name='' aid= bundle= wtype=
+WNEW 15.89 1797922173.203 wid=800002 pid=� cls='d59-driver.pyD59-driver.py' name='d59-driver.py' aid= bundle= wtype=
+WNEW 15.90 1797922173.211 wid=800003 pid= cls='' name='' aid= bundle= wtype=
+WNEW 19.00 1797922176.314 wid=80000a pid=� cls='' name='d59-driver.py' aid= bundle= wtype=
+WNEW 19.01 1797922176.325 wid=80003d pid=� cls='' name='d59-driver.py' aid= bundle= wtype=
+WNEW 19.02 1797922176.334 wid=800040 pid=� cls='' name='d59-driver.py' aid= bundle= wtype=
+WNEW 19.03 1797922176.340 wid=800043 pid=� cls='' name='d59-driver.py' aid= bundle= wtype=
+WNEW 19.04 1797922176.356 wid=800046 pid=� cls='' name='d59-driver.py' aid= bundle= wtype=
+WNEW 19.06 1797922176.371 wid=800049 pid=� cls='' name='d59-driver.py' aid= bundle= wtype=
+WNEW 19.07 1797922176.384 wid=80004c pid=� cls='' name='d59-driver.py' aid= bundle= wtype=
+WNEW 19.08 1797922176.396 wid=80004f pid=� cls='' name='d59-driver.py' aid= bundle= wtype=

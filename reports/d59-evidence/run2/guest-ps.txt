@@ -1,0 +1,55 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+PID   USER     COMMAND
+    1 root     init
+    2 root     [kthreadd]
+    3 root     [pool_workqueue_]
+    4 root     [kworker/R-slub_]
+    5 root     [kworker/R-netns]
+    6 root     [kworker/0:0-eve]
+    7 root     [kworker/0:0H-kb]
+    8 root     [kworker/0:1-eve]
+    9 root     [kworker/u4:0-fl]
+   10 root     [kworker/R-mm_pe]
+   11 root     [ksoftirqd/0]
+   12 root     [kdevtmpfs]
+   13 root     [kworker/R-inet_]
+   14 root     [oom_reaper]
+   15 root     [kworker/R-write]
+   16 root     [kworker/R-kbloc]
+   17 root     [kworker/R-cfg80]
+   18 root     [kswapd0]
+   19 root     [kworker/u4:1-ev]
+   20 root     [kworker/R-mld]
+   21 root     [kworker/0:2]
+   22 root     [kworker/R-ipv6_]
+   26 root     [jbd2/vda-8]
+   27 root     [kworker/R-ext4-]
+   28 root     [kworker/0:1H]
+   75 root     /sbin/syslogd -n -O /var/lib/xo-log/messages -s 256 -b 4
+   91 root     /sbin/klogd -n
+  179 root     /sbin/udevd
+  201 root     [kworker/u4:2]
+  263 dbus     /usr/bin/dbus-daemon --system --syslog
+  319 root     /usr/sbin/NetworkManager --pid-file=/var/run/NetworkManager.pid
+  337 chrony   /usr/sbin/chronyd
+  375 avahi    avahi-daemon: running [xo.local]
+  376 avahi    avahi-daemon: chroot helper
+  401 root     /usr/sbin/dropbear -R
+  418 root     {xweetx-session} /bin/sh /usr/bin/xweetx-session
+  441 root     python3 /usr/bin/d35-watch.py
+  452 olpc     /usr/bin/python3 /usr/lib/d59-driver.py -m jarabe.main
+  453 root     /sbin/getty -L tty2 0 vt100
+  457 root     {xo-serial-conso} /bin/sh /usr/sbin/xo-serial-console
+  495 olpc     dbus-launch --exit-with-session sugar
+  496 olpc     /usr/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --session
+  510 olpc     /usr/libexec/at-spi-bus-launcher
+  515 olpc     /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/home/olpc/.cache/at-spi/bus10.0.2.2_17
+  567 olpc     metacity --no-force-fullscreen --no-composite
+  575 olpc     /usr/libexec/at-spi2-registryd --use-gnome-session
+  580 olpc     /usr/libexec/mission-control-5
+  584 olpc     /usr/libexec/telepathy-salut
+  601 olpc     /usr/bin/python3 /usr/bin/datastore-service
+  609 root     /usr/libexec/upowerd
+  629 root     sleep 5
+  655 root     /usr/sbin/dropbear -R -2 9
+  656 root     ps w

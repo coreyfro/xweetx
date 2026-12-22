@@ -1,0 +1,8 @@
+Warning: Permanently added '[127.0.0.1]:2222' (ED25519) to the list of known hosts.
+64.63 41.10
+
+              total        used        free      shared  buff/cache   available
+Mem:         249072       58560       35800         608      154712      180804
+Swap:        124532           0      124532
+
+Linux xo 6.18.66-olpcmodern #1 Thu Dec 17 21:49:30 PST 2026 i686 GNU/Linux
