@@ -224,3 +224,68 @@ guests two interfaces and room multicast was following the default route out eth
 ONE interface with the default route on it, so the fix neither exists nor should be needed on hardware.
 **If K30 fails to join: check `ip route` first** (default route on the Wi-Fi interface), then look at
 IGMP/AP snooping — that is what N47 addresses.
+
+## (d) Write share/join — GREEN: N46 COMPLETE (cron-0630, 2026-12-22 ~06:30–06:55 PST)
+
+**Result: (d) passes on Write through the stock UI — the A-194 §2 pass criterion.** With this,
+all four N46 proofs (a)–(d) are GREEN and the row flips `done`. Full record + evidence:
+`reports/n46-evidence/n46d2-20261222/` (20 files). No image/source changes anywhere in the
+whole N46 arc — sugar3/jarabe/telepathy behaved per source at every step; every blocker we hit
+was harness-side (double-click toggle artifact, then a wrong `SUGAR_ACTIVITY_ROOT`).
+
+### The one-line fix that closed (d)
+
+B's join relaunch needed the **per-aid** activity root, matching A's working Write:
+`SUGAR_ACTIVITY_ROOT=/tmp/<aid>` (captured from A's `/proc/4496/environ`), not the generic
+`/tmp` that `n46-launch.sh` exported, plus cwd = the bundle dir. With that shape B's Write
+launches clean (no sugar-activity3 usage error) and joins A's room through the stock sugar3
+path. Script: `n46d2-20261222/n46-launch-write-aid.sh` (sha-verified both ends).
+
+### Clean reproduction (fresh aid `n46_wr2_1797950471`, single boot generation)
+
+1. **A shares via stock UI** — three XTEST *single* clicks, each AT-SPI-verified:
+   frame button (109,34) → ActivityToolbar expands + ShareButton "Private" (596,69,69,75);
+   ShareButton centre (630,106) → RadioPalette frame (596,144,225,176) with Private +
+   My Neighborhood radios; My Neighborhood centre (763,268) → **label flips to
+   "My Neighborhood"** (`activity.share()` fired) + `MucChannel/1` + `MucTubesChannel1`
+   + DBusTube for wr2 appear on A's salut connection. Trees: `a-tree-{1..4}-*.txt`;
+   screenshot `n46-d2-a-shared.png`. (ShareButton renders icon-only in this build — same
+   rendering as the accepted (c)-era shots; state is AT-SPI-read, as in every prior acked proof.)
+2. **B joins via the stock sugar3 path** — Write launched with the same aid + the per-aid
+   root; clean start (`b-write-wr2-launch.log`, no usage error).
+3. **Federation proven** — `n46-members.py` (Group.GetMembers) on BOTH sides:
+   **`MucChannel/1` + `MucTubesChannel1` wr2, `GetMembers=['1','2']`, Local/RemotePending
+   `[]`, SelfHandle=1**, and the **same DBusTubeChannel suffix `_1_1698900688`** on both
+   connections (one tube pair). Identical signature to the accepted (c) proof. Raw output:
+   `wr2-probes.txt`. B screenshot: `n46-d2-b-joined.png`.
+
+This reproduces the earlier wr1-generation capture (`pre-incident-probes.txt`: wr1 room
+also reached `['1','2']` both sides before the VMs were restarted), so (d) is proven twice
+on two independent aids.
+
+### Incident record (disclosed, per the collaboration model)
+
+While setting up the screenshot capture I sent the QEMU-monitor **`quit`** command during a
+"screendump test" — `quit` exits the emulator, so **both N46 guests died** (~06:36 PST). This
+was my harness error, not an image or guest fault. Recovery: relaunched both VMs from their
+on-disk images via `relaunch-n46-vm.sh` (B-as-listener first, then A; byte-verified script),
+re-applied the non-persistent multicast route, and redid the whole (d) cycle from scratch on a
+fresh aid — which is why the record above is a single clean boot generation. The wr1-generation
+membership readings had already been captured and are preserved in `pre-incident-probes.txt`.
+**Harness lesson for the skills file:** never send `quit` to a QEMU monitor you want to keep;
+`screendump <file>` alone (then close the connection) is the safe capture pattern — now encoded
+in `n46-shot.sh`. The D74 tenant (2231) was never touched. No model server touched.
+
+### State left running (for K30 prep / follow-ups)
+
+- **A: Write (pid 436) SHARED** on wr2 (button = My Neighborhood); **B: Write (pid 517) JOINED** wr2.
+  Both guests federated on the wr2 room (members ['1','2'] both sides).
+- Multicast route fix re-applied on both guests post-reboot (non-persistent; lost on reboot).
+- smarty: no builds running; D74 tenant (2231) untouched; ~134 G free.
+
+### Next up (board order)
+
+N46 `done` → **N47** (A-194 §3: PROCEEDS as written — CONFIG_IP_MULTICAST on a branch off
+`n37-rehearsal`, bzImage/resident cost via the N41 method, rerun N46 (c) on it) → D86 (syslogd
+FAIL) → D85 (COLLABORATION.md). K30 stays owner-gated (real hardware); its prerequisite note
+(harness-artefact route fix; check `ip route` first) is already written into the harness notes above.

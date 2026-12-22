@@ -1,0 +1,82 @@
+N46 (d) PRE-INCIDENT PROBE EVIDENCE — captured 2026-12-22 ~06:35-06:36 PST,
+BEFORE the QEMU-monitor 'quit' incident killed both VMs (see b-join-log.txt /
+status report §incident). These readings are the authoritative record of the
+federated state that existed at capture time. Transcribed verbatim from the
+terminal session; command shapes given per block.
+
+=== 1. A (port 2246) tp-probe wr1 channels — room live before B relaunch ===
+Command: ssh -p 2246 root@127.0.0.1 (as olpc, session env sourced): python3 /root/tp-probe.py
+Relevant lines:
+CHANNEL /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/DBusTubeChannel_4_82218075
+  TargetID = n46_wr1_1797944223
+CHANNEL /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/4
+  TargetID = n46_wr1_1797944223
+  (full channel list also showed the older chat rooms 1/2/3 unchanged)
+
+=== 2. B (port 2247) Write relaunched with per-aid SUGAR_ACTIVITY_ROOT ===
+Script: n46-relaunch-write3.sh (sha256 90f5e7688c8425702fbfad3fe2b01a86f018250772f5d088b9edd08aa7aa6211, verified both ends)
+Output: LAUNCH-ISSUED
+B log /tmp/n46-write-f.log (head): GObject handler warnings only + "Failed to connect to the session manager: SESSION_MANAGER environment variable not defined" — NO sugar-activity3 usage error (the env fix worked).
+B ps after 25 s:
+  3729 olpc     {C} python3 /usr/bin/sugar-activity3 -b org.laptop.Chat -a n46_cca2_1797942166
+  5441 olpc     {W} python3 /usr/bin/sugar-activity3 -b org.laptop.Write -a n46_wr1_1797944223
+
+=== 3. B (port 2247) tp-probe — B's channels 45 s after launch ===
+Relevant lines (grep -B1 -A8 wr1):
+CHANNEL .../Connection/salut/local_xmpp/decca7bf/DBusTubeChannel_4_82218075
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.DBusTube
+  TargetID = n46_wr1_1797944223
+  InitiatorID = bf80553e@xo-2        <-- A's JID initiated the tube toward B
+  Requested = 0
+CHANNEL .../Connection/salut/local_xmpp/decca7bf/MucChannel/4 (inferred numbering)
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.Text
+  TargetID = n46_wr1_1797944223
+  InitiatorID = decca7bf@xo          <-- B's own connection requested the join
+  Requested = 1
+CHANNEL .../Connection/salut/local_xmpp/decca7bf/MucTubesChannel1 (wr1 tubes)
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.Tubes
+  TargetID = n46_wr1_1797944223
+  InitiatorID = decca7bf@xo
+  Requested = 1
+(Members/RemotePendingMembers/LocalPendingMembers: NotImplemented via Properties.Get
+ on this mc5 build — known probe limitation; hence probe #4 via Group methods.)
+
+=== 4. MEMBERSHIP PROBE (n46-members.py, Group interface) — BOTH SIDES ===
+Command: ssh -p <port> root@127.0.0.1 (as olpc, session env sourced): python3 /tmp/n46-members.py
+Probe sha256 989ecd60d442c739cd858329f6eff048040e6c49c057f0fd47697e3c59e416d7 (verified both ends)
+
+--- A (port 2246), 06:36 PST ---
+WR1-CHANNELS-FOUND=3
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.bf80553e/.../DBusTubeChannel_4_82218075
+  GetMembers err: UnknownMethod (tube channels carry no Group interface — expected)
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.bf80553e/.../MucChannel/4
+  GetMembers = ['1', '2']
+  GetLocalPendingMembers = []
+  GetRemotePendingMembers = []
+  GetSelfHandle = 1
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.bf80553e/.../MucTubesChannel4
+  GetMembers = ['1', '2']
+  GetLocalPendingMembers = []
+  GetRemotePendingMembers = []
+  GetSelfHandle = 1
+
+--- B (port 2247), 06:36 PST ---
+WR1-CHANNELS-FOUND=3
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.decca7bf/.../DBusTubeChannel_4_82218075
+  GetMembers err: UnknownMethod (tube channel — expected)
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.decca7bf/.../MucChannel/4
+  GetMembers = ['1', '2']
+  GetLocalPendingMembers = []
+  GetRemotePendingMembers = []
+  GetSelfHandle = 1
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.decca7bf/.../MucTubesChannel4
+  GetMembers = ['1', '2']
+  GetLocalPendingMembers = []
+  GetRemotePendingMembers = []
+  GetSelfHandle = 1
+
+READING: identical federated signature to the accepted (c) proof —
+two members in the wr1 room on BOTH sides, zero pending, same DBusTubeChannel
+object suffix (_4_82218075) on both connections. B joined A's Write room
+through the stock sugar3 join path; no local-room minting (the old blocked
+signature was InitiatorID=self + RemotePending=[self]).

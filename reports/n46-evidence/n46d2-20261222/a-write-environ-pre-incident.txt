@@ -1,0 +1,16 @@
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-97NdXbqRTe,guid=dc66ebdac03d1c386b4369b46b2a3899
+DISPLAY=:0
+HOME=/home/olpc
+LOGNAME=olpc
+OLDPWD=/root
+PATH=/usr/bin:/usr/sbin:/bin:/sbin:/usr/sbin:/usr/bin:/sbin:/bin
+PWD=/usr/share/sugar/activities/Write.activity
+SHELL=/bin/sh
+SHLVL=3
+SSH_CLIENT=10.0.2.2 54242 22
+SSH_CONNECTION=10.0.2.2 54242 10.0.2.15 22
+SSH_PUBKEYINFO=redacted@smarty
+SUGAR_ACTIVITY_ROOT=/tmp/n46_wr1_1797944223
+SUGAR_BUNDLE_ID=org.laptop.Write
+SUGAR_BUNDLE_PATH=/usr/share/sugar/activities/Write.activity
+USER=olpc
