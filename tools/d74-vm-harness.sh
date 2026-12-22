@@ -30,7 +30,10 @@ PORT=2231
 # (shell + X + N x TurtleBlocks + index rebuild); 384 MB keeps the matrix
 # runnable. Additive -- callers that pass nothing get the old behaviour.
 MEM=${D74_MEM:-256}
-SRC=$HOME/Build/Apps/buildroot/output/sdimage-v02chat-199f048b
+# D74_SRC: preserved sdimage dir override (N50 proof, 2026-12-22: point at a
+# fresh build's preserved dir so rootfs/boot/home ALL come from one artifact;
+# default stays the D74-era image). Same copy-into-work pattern as D74_HOME.
+SRC=${D74_SRC:-$HOME/Build/Apps/buildroot/output/sdimage-v02chat-199f048b}
 # D74: the QEMU-video variant kernel (DRM_BOCHS) built by tools/d74-vm-kernel.sh;
 # override with D74_KERNEL=... to point elsewhere. The d62/K19 var-618.xo1 has
 # no video driver -- Xorg dies with "no screens found" under QEMU (observed).
