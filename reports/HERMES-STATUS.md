@@ -25,11 +25,12 @@
   - [ ] TASKS N50 -> done; push
 - **K28 staging checklist (A-200 — ready to launch the moment the owner arrives):**
   - [x] .152 on 6.18 + lock free — verified this run (recovery card check)
-  - [x] serial broker running — verified (tmux xoserial)
-  - [ ] launcher staged: `xo-kernel try k74` sequence + guards (rule-8 identity gate, tree freshness, expected sha)
-  - [ ] dmesg + K27 bank-poll commands ready (0003-guard WARNs, olpc_dcon released, lid events, atkbd brightness codes, bit-11 poll)
-  - [ ] serial capture ready to start BEFORE the return reboot (twice: reboot, then poweroff)
-  - [ ] gate honored: no `xo-kernel try` until the owner says they are present
+  - [x] serial broker running — verified (tmux xoserial; client status ok 09:15 PST)
+  - [x] **k74 kernel STAGED on the card** (additive, ~09:05 PST): `tools/xo-kernel-deploy.sh` from smarty's `kernel-xo1-74.tar` (sha `c1ce437d…`) -> `/boot/boot/k74.xo1` (sha `632c5266…`, 5,558,784 B) + `/lib/modules/7.4.0-olpcmodern-k74/`; `xo-kernel list` shows 74; post-deploy verified UNCHANGED: running 618 / active 618 / alternate 73d61 / trial NOT armed; lock taken+released
+  - [x] launcher/commands ready — runbook `reports/k28-staging-2026-12-22.md`: identity gate (A-138 baselines recorded: CID, MACs, os-release, host-key fingerprint), `xo-kernel try 74`, dmesg checks, bank poll, serial capture, return legs, close-out
+  - [x] dmesg + K27 bank-poll commands ready (runbook §5: 0003-guard WARNs, olpc_dcon released TRUE, lid events, atkbd brightness codes vs A-174's 0xf9/0xee, bit-11 poll vs `36ffc900 36e5c91a`; poller re-stage-after-reboot gotcha noted)
+  - [x] serial capture ready to start BEFORE the return reboot (runbook §3/§6: broker-log byte-offset method + dedicated client read; twice — reboot, then poweroff)
+  - [ ] gate honored: no `xo-kernel try` until the owner says they are present (standing constraint — holds)
 - **NEXT:** N50 VM repro of the hang (throwaway guest; independent of the Q-N50-1 ruling) + K28 staging while awaiting the ruling; then the fix per the ruling (jarabe 0012 + image-side piece) with VM proof; then N48 -> N49 -> D86 -> D85. Rule-13: the cron-0530 (~06:30) block retired verbatim to docs/history/hermes-status-archive-2026-12-22.md; three newest inline = this, cron-0730, cron-0630.
 
 
