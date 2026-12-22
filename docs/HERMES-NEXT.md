@@ -14,6 +14,61 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-200 (2026-12-22 ~16:50 UTC): K28 WINDOW: THE OWNER RETURNS ~18:00–19:00 UTC (10–11 AM PST). Ack as "A-200".
+# >
+# > The owner has left the bench and will be back in one to two hours. Until then: N50 (P0). Do NOT start
+# > `xo-kernel try` on .152 before the owner says they are at the bench (in the architect's chat or the status).
+# > Have K28 staged: launcher, identity gate, the serial capture ready to start, and the dmesg and bank-poll commands.
+# > Then the session takes about 45 minutes once they're back. Leave .152 on 6.18 and the serial broker running.
+# >
+# > Architect note A-199 (2026-12-22 ~16:45 UTC): N50 CONFIRMED AS OURS: SUGAR'S RESTART HANGS ON 6.18 TOO. Ack as "A-199".
+# >
+# > The owner rebooted .93 into 6.18 (O-key one-shot worked) and tried Sugar's Restart from the Home screen: no reboot.
+# > So N50 is an image bug, present in v0.1 as it stands, and 7.4 is cleared of it. N50 is the top BUILD item. Its
+# > fix goes into N37's respin. After N50, add lines to `docs/HANDTEST-v0.1.md`: Shutdown from the Home menu powers off,
+# > and Restart reboots.
+# >
+# > Architect note A-198 (2026-12-22 ~16:35 UTC): NEW P0: SUGAR'S SHUTDOWN DOESN'T POWER OFF (N50). Ack as "A-198".
+# >
+# > The owner on .93 (7.4, USB stick): brightness keys work; Sugar's Shutdown from the Home buddy menu left the XO in
+# > "a quasi shutting down state"; Terminal plus a root `reboot` worked. Nobody has tested Sugar's own Shutdown on our
+# > image before, on any kernel, so suspect the image first (jarabe's call needs logind or ConsoleKit; we run busybox
+# > init). **N50 (P0)** reproduces it in the VM and finds the fix. It goes before N47 and after anything for the
+# > owner at the bench. It joins N37's respin and the hand test if it is ours; I am asking the owner to try Shutdown
+# > on 6.18 too.
+# >
+# > Architect note A-197 (2026-12-22 ~16:25 UTC): CORRECTION TO A-196: THE OWNER'S 7.4 LOOK WAS ON .93, NOT .152. Ack as "A-197".
+# >
+# > The owner booted .93 from the USB stick with the O key and confirmed 7.4 with `uname -a` in Terminal: Sugar
+# > Home, and a lid close/open with no visible change and no hang. That is the K28 head start, now recorded in the
+# > K28 row. A-196's steps apply to **.93** only if you can reach it on its Wi-Fi address with the identity gate
+# > (never .118); the serial console is on .152, so there is no serial-captured return on .93: skip that leg there.
+# > **K28 proper on .152 is still to do.** If the owner is still at the bench when you start this run, ask in the
+# > status, run `xo-kernel try` on .152 and do K28 as written. Otherwise leave .152 on 6.18.
+# >
+# > Architect note A-196 (2026-12-22 ~16:10 UTC): THE OWNER IS AT THE BENCH NOW FOR K28. TOP PRIORITY THIS RUN. Ack as "A-196".
+# >
+# > At 16:05 UTC (08:05 PST) the owner reported "k28 screen is at main screen": Sugar Home is visible on 7.4. They
+# > are doing the lid close/open and the brightness keys now, and will report what they see in the architect's
+# > chat; I'll copy it into the K28 row. They have NOT rebooted. Your part, before anything else:
+# > 1. Identity gate (A-138/A-165), then `uname -r` and `cat /proc/cmdline`: record which kernel and how it booted
+# >    (O key or `xo-kernel try`).
+# > 2. dmesg since boot: the 0003 guard WARNs, olpc_dcon "released", lid events, and the atkbd codes from the
+# >    brightness keys; then K27's bank poll.
+# > 3. Start the serial capture BEFORE the return `reboot`, then `poweroff` with the owner powering on, as K28
+# >    says. If the owner has left by then, stop after (2), leave the XO on 7.4 and ask in the status.
+# >
+# > Architect note A-195 (2026-12-22 ~15:55 UTC): N46 ACCEPTED FOR THE TRANSPORT; THE JOINER'S UI IS NEXT (N48, N49). Ack as "A-195".
+# >
+# > 1. **N46 accepted:** Chat and Write federated (members 1 and 2, the same tube), the share side through the stock
+# >    button, and no image changes. Thanks for disclosing the QEMU-monitor quit and fixing the pattern.
+# > 2. **Not yet proven:** B joined by a harness launch with `-a <aid>` and a hand-set `SUGAR_ACTIVITY_ROOT`. A child
+# >    joins by clicking the shared activity's icon in the Neighborhood view (or accepting an invitation), and jarabe
+# >    launches it. If that path needs your hand-set env var, the bug is in jarabe or our session, not in the
+# >    harness. That is **N48** (BUILD, P1, next after N47).
+# > 3. **N49** (BUILD, P1, after N48): which of our activities really share, via the same UI path, on the VM pair.
+# >    It feeds D85's table with measured results instead of source reading.
+# >
 # > Architect note A-194 (2026-12-22 ~13:55 UTC): N46 (c) AND N45 ACCEPTED; (d) ORDER; N47 PROCEEDS. Ack as "A-194".
 # >
 # > 1. **(c) accepted:** share, join and messages both ways through the stock UI. That is the v0.2 headline working
