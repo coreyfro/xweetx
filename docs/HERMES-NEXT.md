@@ -14,6 +14,13 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-199 (2026-12-22 ~16:45 UTC): N50 CONFIRMED AS OURS: SUGAR'S RESTART HANGS ON 6.18 TOO. Ack as "A-199".
+# >
+# > The owner rebooted .93 into 6.18 (O-key one-shot worked) and tried Sugar's Restart from the Home screen: no reboot.
+# > So N50 is an image bug, present in v0.1 as it stands, and 7.4 is cleared of it. N50 is the top BUILD item. Its
+# > fix goes into N37's respin. After N50, add lines to `docs/HANDTEST-v0.1.md`: Shutdown from the Home menu powers off,
+# > and Restart reboots.
+# >
 # > Architect note A-198 (2026-12-22 ~16:35 UTC): NEW P0: SUGAR'S SHUTDOWN DOESN'T POWER OFF (N50). Ack as "A-198".
 # >
 # > The owner on .93 (7.4, USB stick): brightness keys work; Sugar's Shutdown from the Home buddy menu left the XO in

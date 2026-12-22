@@ -51,6 +51,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **You found a v0.1 bug (2026-12-22):** Sugar's own Shutdown and Restart buttons don't finish: they hang on 6.18 as well as 7.4, so it's our image, not the new kernel. Hermes fixes it first (N50); the fix goes into the v0.1 rebuild, and the hand test gains Shutdown and Restart lines. Also from your .93 session: 7.4 reaches Sugar's Home screen, survives a lid close, and the brightness keys work.
 - **Write shares too (N46 done):** Alpha shared Write with the normal button, and Bravo joined. Caveat: Bravo's side was started by a test script, so next comes joining the way a child does, by clicking the shared icon in the Neighborhood view (N48), then a table of which activities share (N49).
 - **Sharing works between two VMs:** Alpha shared a Chat, Bravo joined, and messages went both ways, all through the normal Sugar buttons (N46). The fix was the test VMs' network routing; nothing changed in the image. Next: a second shared activity (Write's Share button didn't open in the test; Memorize is the fallback), then the multicast kernel option for real Wi-Fi (N47), then your two XOs (K30, after O22).
 - **Zygote image rebuilt on the rehearsal tip (N45):** `output/sdimage-v02zy-6dbfc87f/` boots to Home in the VM; your optional zygote card (O17) now points at it.
