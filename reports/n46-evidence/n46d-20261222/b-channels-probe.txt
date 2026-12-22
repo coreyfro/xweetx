@@ -1,0 +1,65 @@
+CHANNEL /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/ContactList/publish
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.ContactList
+  TargetID = publish
+  InitiatorID = 
+  Requested = 0
+  Members = err:org.freedesktop.Telepathy.Error.NotImple
+  RemotePendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+  LocalPendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+CHANNEL /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/ContactList/subscribe
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.ContactList
+  TargetID = subscribe
+  InitiatorID = 
+  Requested = 0
+  Members = err:org.freedesktop.Telepathy.Error.NotImple
+  RemotePendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+  LocalPendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+CHANNEL /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucChannel/1
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.Text
+  TargetID = n46_chat_a_1797930255
+  InitiatorID = bf80553e@xo-2
+  Requested = 0
+  Members = err:org.freedesktop.Telepathy.Error.NotImple
+  RemotePendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+  LocalPendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+CHANNEL /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucChannel/2
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.Text
+  TargetID = n46_cca1_1797936555
+  InitiatorID = decca7bf@xo
+  Requested = 1
+  Members = err:org.freedesktop.Telepathy.Error.NotImple
+  RemotePendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+  LocalPendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+CHANNEL /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucChannel/3
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.Text
+  TargetID = n46_cca2_1797942166
+  InitiatorID = decca7bf@xo
+  Requested = 1
+  Members = err:org.freedesktop.Telepathy.Error.NotImple
+  RemotePendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+  LocalPendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+CHANNEL /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucTubesChannel1
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.Tubes
+  TargetID = n46_chat_a_1797930255
+  InitiatorID = decca7bf@xo
+  Requested = 1
+  Members = err:org.freedesktop.Telepathy.Error.NotImple
+  RemotePendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+  LocalPendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+CHANNEL /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucTubesChannel2
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.Tubes
+  TargetID = n46_cca1_1797936555
+  InitiatorID = decca7bf@xo
+  Requested = 1
+  Members = err:org.freedesktop.Telepathy.Error.NotImple
+  RemotePendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+  LocalPendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+CHANNEL /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucTubesChannel3
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.Tubes
+  TargetID = n46_cca2_1797942166
+  InitiatorID = decca7bf@xo
+  Requested = 1
+  Members = err:org.freedesktop.Telepathy.Error.NotImple
+  RemotePendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+  LocalPendingMembers = err:org.freedesktop.Telepathy.Error.NotImple
+PROBE-DONE names=6
