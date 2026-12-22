@@ -1,0 +1,84 @@
+connection: /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e
+
+=== channel /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/ContactList/subscribe
+    type=org.freedesktop.Telepathy.Channel.Type.ContactList htype=3 handle=1
+    interfaces: ['org.freedesktop.DBus.Introspectable', 'org.freedesktop.DBus.Properties', 'org.freedesktop.Telepathy.Channel.Interface.Group', 'org.freedesktop.Telepathy.Channel', 'org.freedesktop.DBus.Properties']
+    [Group] GroupFlags = 6144
+    [Group] HandleOwners = dbus.Dictionary({}, signature=dbus.Signature('uu'), variant_level=1)
+    [Group] LocalPendingMembers = dbus.Array([], signature=dbus.Signature('(uuus)'), variant_level=1)
+    [Group] MemberIdentifiers = dbus.Dictionary({dbus.UInt32(1): dbus.String('bf80553e@xo-2'), dbus.UInt32(2): dbus.String('decca7bf@xo')}, signature=dbus.Signature('us'), variant_level=1)
+    [Group] Members = dbus.Array([dbus.UInt32(2)], signature=dbus.Signature('u'), variant_level=1)
+    [Group] RemotePendingMembers = dbus.Array([], signature=dbus.Signature('u'), variant_level=1)
+    [Group] SelfHandle = 1
+    [Channel] ChannelType = org.freedesktop.Telepathy.Channel.Type.ContactList
+    [Channel] InitiatorHandle = 0
+    [Channel] InitiatorID = 
+    [Channel] Interfaces = dbus.Array([dbus.String('org.freedesktop.Telepathy.Channel.Interface.Group')], signature=dbus.Signature('s'), variant_level=1)
+    [Channel] Requested = 0
+    [Channel] TargetHandle = 1
+    [Channel] TargetHandleType = 3
+    [Channel] TargetID = subscribe
+
+=== channel /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/ContactList/publish
+    type=org.freedesktop.Telepathy.Channel.Type.ContactList htype=3 handle=2
+    interfaces: ['org.freedesktop.DBus.Introspectable', 'org.freedesktop.DBus.Properties', 'org.freedesktop.Telepathy.Channel.Interface.Group', 'org.freedesktop.Telepathy.Channel', 'org.freedesktop.DBus.Properties']
+    [Group] GroupFlags = 6144
+    [Group] HandleOwners = dbus.Dictionary({}, signature=dbus.Signature('uu'), variant_level=1)
+    [Group] LocalPendingMembers = dbus.Array([], signature=dbus.Signature('(uuus)'), variant_level=1)
+    [Group] MemberIdentifiers = dbus.Dictionary({dbus.UInt32(1): dbus.String('bf80553e@xo-2'), dbus.UInt32(2): dbus.String('decca7bf@xo')}, signature=dbus.Signature('us'), variant_level=1)
+    [Group] Members = dbus.Array([dbus.UInt32(2)], signature=dbus.Signature('u'), variant_level=1)
+    [Group] RemotePendingMembers = dbus.Array([], signature=dbus.Signature('u'), variant_level=1)
+    [Group] SelfHandle = 1
+    [Channel] ChannelType = org.freedesktop.Telepathy.Channel.Type.ContactList
+    [Channel] InitiatorHandle = 0
+    [Channel] InitiatorID = 
+    [Channel] Interfaces = dbus.Array([dbus.String('org.freedesktop.Telepathy.Channel.Interface.Group')], signature=dbus.Signature('s'), variant_level=1)
+    [Channel] Requested = 0
+    [Channel] TargetHandle = 2
+    [Channel] TargetHandleType = 3
+    [Channel] TargetID = publish
+
+=== channel /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/1
+    type=org.freedesktop.Telepathy.Channel.Type.Text htype=2 handle=1
+    interfaces: ['org.freedesktop.DBus.Introspectable', 'org.freedesktop.DBus.Properties', 'org.freedesktop.Telepathy.Channel.Interface.Messages', 'org.freedesktop.Telepathy.Channel.Type.Text', 'org.freedesktop.Telepathy.Channel.Interface.Group', 'org.freedesktop.Telepathy.Channel', 'org.freedesktop.DBus.Properties']
+    [Messages] DeliveryReportingSupport = 3
+    [Messages] MessagePartSupportFlags = 0
+    [Messages] MessageTypes = dbus.Array([dbus.UInt32(0), dbus.UInt32(1), dbus.UInt32(2)], signature=dbus.Signature('u'), variant_level=1)
+    [Messages] PendingMessages = dbus.Array([], signature=dbus.Signature('aa{sv}'), variant_level=1)
+    [Messages] SupportedContentTypes = dbus.Array([dbus.String('text/plain')], signature=dbus.Signature('s'), variant_level=1)
+    [Group] GroupFlags = 6153
+    [Group] HandleOwners = dbus.Dictionary({}, signature=dbus.Signature('uu'), variant_level=1)
+    [Group] LocalPendingMembers = dbus.Array([], signature=dbus.Signature('(uuus)'), variant_level=1)
+    [Group] MemberIdentifiers = dbus.Dictionary({dbus.UInt32(1): dbus.String('bf80553e@xo-2'), dbus.UInt32(2): dbus.String('decca7bf@xo')}, signature=dbus.Signature('us'), variant_level=1)
+    [Group] Members = dbus.Array([dbus.UInt32(1)], signature=dbus.Signature('u'), variant_level=1)
+    [Group] RemotePendingMembers = dbus.Array([dbus.UInt32(2)], signature=dbus.Signature('u'), variant_level=1)
+    [Group] SelfHandle = 1
+    [Channel] ChannelType = org.freedesktop.Telepathy.Channel.Type.Text
+    [Channel] InitiatorHandle = 1
+    [Channel] InitiatorID = bf80553e@xo-2
+    [Channel] Interfaces = dbus.Array([dbus.String('org.freedesktop.Telepathy.Channel.Interface.Group'), dbus.String('org.freedesktop.Telepathy.Channel.Interface.Messages')], signature=dbus.Signature('s'), variant_level=1)
+    [Channel] Requested = 1
+    [Channel] TargetHandle = 1
+    [Channel] TargetHandleType = 2
+    [Channel] TargetID = n46_chat_a_1797930255
+
+=== channel /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel1
+    type=org.freedesktop.Telepathy.Channel.Type.Tubes htype=2 handle=1
+    interfaces: ['org.freedesktop.DBus.Introspectable', 'org.freedesktop.DBus.Properties', 'org.freedesktop.Telepathy.Channel.Interface.Group', 'org.freedesktop.Telepathy.Channel.Type.Tubes', 'org.freedesktop.Telepathy.Channel', 'org.freedesktop.DBus.Properties']
+    [Group] GroupFlags = 6153
+    [Group] HandleOwners = dbus.Dictionary({}, signature=dbus.Signature('uu'), variant_level=1)
+    [Group] LocalPendingMembers = dbus.Array([], signature=dbus.Signature('(uuus)'), variant_level=1)
+    [Group] MemberIdentifiers = dbus.Dictionary({dbus.UInt32(1): dbus.String('bf80553e@xo-2'), dbus.UInt32(2): dbus.String('decca7bf@xo')}, signature=dbus.Signature('us'), variant_level=1)
+    [Group] Members = dbus.Array([dbus.UInt32(1)], signature=dbus.Signature('u'), variant_level=1)
+    [Group] RemotePendingMembers = dbus.Array([dbus.UInt32(2)], signature=dbus.Signature('u'), variant_level=1)
+    [Group] SelfHandle = 1
+    [Channel] ChannelType = org.freedesktop.Telepathy.Channel.Type.Tubes
+    [Channel] InitiatorHandle = 1
+    [Channel] InitiatorID = bf80553e@xo-2
+    [Channel] Interfaces = dbus.Array([dbus.String('org.freedesktop.Telepathy.Channel.Interface.Group')], signature=dbus.Signature('s'), variant_level=1)
+    [Channel] Requested = 1
+    [Channel] TargetHandle = 1
+    [Channel] TargetHandleType = 2
+    [Channel] TargetID = n46_chat_a_1797930255
+
+PROBE8-DONE
