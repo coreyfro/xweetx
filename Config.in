@@ -108,6 +108,11 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/abiword/Config.in"
 # (board/common/sugar-v01rust.fragment). No SD image from this flavour.
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/powstatd/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/powstatd-rs/Config.in"
+# N50 (A-202, Q-N50-1 ruled Option A): xo-power -- bus-activated
+# poweroff/reboot D-Bus service for busybox-init images; jarabe 0012's
+# last-resort power path after logind and ConsoleKit fail. Shipped on every
+# flavour (packages.fragment), like the rest of the v0.2 base.
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/xo-power/Config.in"
 # WP-10 (Instruction 44 N23, A-87): E16 -- the DR16 window manager that is
 # the "desktop" half of SPEC section 9's switch. Scratch flavour v02chate16
 # only (board/common/sugar-v02chate16.fragment); no shipped flavour enables
