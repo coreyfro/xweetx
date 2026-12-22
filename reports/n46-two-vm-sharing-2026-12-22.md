@@ -216,3 +216,11 @@ VMs A/B UP (2246/2247); D74 tenant (2231) untouched. A's Chat shared+fed on `n46
 - **B: no Write** (killed for relaunch); Chat pid 3729 (cca2).
 - Multicast route fix (`ip route add 224.0.0.0/4 dev eth0`) still in place on BOTH guests (no reboots since the 00:45 seed reboot).
 - N45 guest stopped (N45 row closed this run); D74 tenant (2231) untouched throughout. No image changes; probes/scripts in guests' /root + /tmp and smarty only.
+
+### Harness note for K30 (A-194 §4, acked 2026-12-22)
+
+The VM route fix (`ip route add 224.0.0.0/4 dev eth0`) is a **harness artefact**: QEMU slirp gives the
+guests two interfaces and room multicast was following the default route out eth1/slirp. A real XO has
+ONE interface with the default route on it, so the fix neither exists nor should be needed on hardware.
+**If K30 fails to join: check `ip route` first** (default route on the Wi-Fi interface), then look at
+IGMP/AP snooping — that is what N47 addresses.
