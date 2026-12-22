@@ -74,6 +74,9 @@ BR2_PACKAGE_LINUX_FIRMWARE=y
 
 # ---- power / audio
 BR2_PACKAGE_UPOWER=y
+# N50 / A-202 (Option A): bus-activated poweroff/reboot helper for busybox
+# init -- jarabe 0012's power path when logind and ConsoleKit are absent
+BR2_PACKAGE_XO_POWER=y
 BR2_PACKAGE_ALSA_UTILS=y
 BR2_PACKAGE_ALSA_UTILS_AMIXER=y
 BR2_PACKAGE_ALSA_UTILS_APLAY=y

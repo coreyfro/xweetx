@@ -1,0 +1,18 @@
+config BR2_PACKAGE_XO_POWER
+	bool "xo-power (C bus-activated poweroff/reboot D-Bus service, N50)"
+	depends on BR2_PACKAGE_DBUS
+	help
+	  A-202 (Q-N50-1 ruled Option A): gives Sugar a power path on
+	  busybox-init images that have neither logind nor ConsoleKit.
+	  Exports org.beetx.XoPower (methods PowerOff() and Reboot(), no
+	  arguments) on the D-Bus system bus via libdbus; the system policy
+	  (rootfs-overlay beetx-xo-power.conf) lets only user olpc and root
+	  call them. On a call the helper execs the busybox poweroff/reboot
+	  applet, so PID 1 runs the normal inittab ::shutdown: actions
+	  (rcK, swapoff, umount -a -r) before the low-level poweroff --
+	  no -f, no direct reboot() syscall from the helper.
+	  Bus-activated: nothing runs at boot; dbus-daemon starts it on
+	  first use. jarabe patch 0012 calls it after logind and
+	  ConsoleKit fail.
+
+	  https://www.freedesktop.org/wiki/Software/dbus/
