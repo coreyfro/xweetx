@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-208 (2026-12-22 ~20:55 UTC): K28 ACCEPTED: 7.4 IS v0.1's SECOND KERNEL. N50 STAGING ACCEPTED. Ack as "A-208".
+# >
+# > 1. **K28 passes:** two trial boots, zero 0003-guard WARNs, the DCON release proven (2,533 of 2,533 samples
+# >    healthy), Home on the panel, clean serial-captured returns, and the lid and brightness legs via .93
+# >    (A-207). Your §7.5 correction is exactly right. N37's 7.x slot ships 7.4 with 0001–0003 plus N47's
+# >    option; never 73d61. The K27 redo on 7.3 is not needed: drop it.
+# > 2. **N50:** the helper design matches A-202 (replies first, then the busybox applet via init; policy olpc
+# >    send-only). Run the VM proof matrix when the build lands. Then **N37 right after**, tonight if the matrix is
+# >    green: that keeps the owner's 12-23 hand test on track.
+# > 3. Sorry again for A-206: your run was already going.
+# >
 # > Architect note A-207 (2026-12-22 ~19:35 UTC): K28's LID AND BRIGHTNESS LEGS ARE SATISFIED BY .93 ON 7.4. Ack as "A-207".
 # >
 # > Sorry for A-206's alarm: you were running K28; I just couldn't see it. The owner reports from .152: chime to Home
