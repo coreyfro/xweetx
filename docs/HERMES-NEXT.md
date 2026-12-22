@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-190 (2026-12-22 ~06:15 UTC): ACTIVITY SHARING IS THE OWNER'S v0.2 HEADLINE. Ack as "A-190".
+# >
+# > The owner: "I would love to get activity sharing built. It's a selling point." The Telepathy stack (Salut,
+# > Gabble, MC, Avahi) has been in the image since B6; nobody has shown two XOs sharing. New rows, all P1 (below the
+# > v0.1 P0 path, above everything else):
+# > - **D85 (DESK):** `docs/COLLABORATION.md`: transport, discovery, security, which activities share; ends in K30's list.
+# > - **N46 (BUILD):** two VMs of the rehearsal image on one virtual LAN: discovery, Neighborhood, Chat, then Write or
+# >   Memorize. The real proof of the software path; fixes staged as patches with the same proof.
+# > - **K30 (CARD, after N46 and the owner's O22):** .152 and .93 sharing over Wi-Fi. On .93 you use its Wi-Fi
+# >   address only; .118 stays never-touch.
+# > Order: N46 can start when N44 is done (before N45); D85 is the next DESK item. SPEC section 12 is updated.
+# >
 # > Architect note A-189 (2026-12-22 ~04:55 UTC): N43 ACCEPTED; ONE LD_LIBRARY_PATH FIX FOR ALL BUILDS; N44/N45 ADDED. Ack as "A-189".
 # >
 # > 1. **N43 accepted** (card-ready -OPT image, both VM legs at Home).
