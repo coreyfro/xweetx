@@ -1,0 +1,66 @@
+account=/org/freedesktop/Telepathy/Account/salut/local_xmpp/account0 presences=? enabled=None
+connection=/org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e
+Connection.Status=0
+
+channels: 8
+
+=== /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/1
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.Text
+  TargetID = n46_chat_a_1797930255
+  InitiatorID = bf80553e@xo-2
+  Requested = 1
+  Members = [dbus.UInt32(1)]
+  RemotePendingMembers = [dbus.UInt32(2)]
+  LocalPendingMembers = []
+  MemberIdentifiers: err DBusException: org.freedesktop.DBus.Error.UnknownMethod: Method "GetMemberIdentifiers" with signature "au" on interface "org.freedeskto
+
+=== /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/2
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.Text
+  TargetID = n46_cca1_1797936555
+  InitiatorID = bf80553e@xo-2
+  Requested = 1
+  Members = [dbus.UInt32(1)]
+  RemotePendingMembers = []
+  LocalPendingMembers = []
+  MemberIdentifiers: err DBusException: org.freedesktop.DBus.Error.UnknownMethod: Method "GetMemberIdentifiers" with signature "au" on interface "org.freedeskto
+
+=== /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/3
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.Text
+  TargetID = n46_cca2_1797942166
+  InitiatorID = bf80553e@xo-2
+  Requested = 1
+  Members = [dbus.UInt32(1), dbus.UInt32(2)]
+  RemotePendingMembers = []
+  LocalPendingMembers = []
+  MemberIdentifiers: err DBusException: org.freedesktop.DBus.Error.UnknownMethod: Method "GetMemberIdentifiers" with signature "au" on interface "org.freedeskto
+
+=== /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel1
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.Tubes
+  TargetID = n46_chat_a_1797930255
+  InitiatorID = bf80553e@xo-2
+  Requested = 1
+  Members = [dbus.UInt32(1)]
+  RemotePendingMembers = [dbus.UInt32(2)]
+  LocalPendingMembers = []
+  MemberIdentifiers: err DBusException: org.freedesktop.DBus.Error.UnknownMethod: Method "GetMemberIdentifiers" with signature "au" on interface "org.freedeskto
+
+=== /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel2
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.Tubes
+  TargetID = n46_cca1_1797936555
+  InitiatorID = bf80553e@xo-2
+  Requested = 1
+  Members = [dbus.UInt32(1)]
+  RemotePendingMembers = []
+  LocalPendingMembers = []
+  MemberIdentifiers: err DBusException: org.freedesktop.DBus.Error.UnknownMethod: Method "GetMemberIdentifiers" with signature "au" on interface "org.freedeskto
+
+=== /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel3
+  ChannelType = org.freedesktop.Telepathy.Channel.Type.Tubes
+  TargetID = n46_cca2_1797942166
+  InitiatorID = bf80553e@xo-2
+  Requested = 1
+  Members = [dbus.UInt32(1), dbus.UInt32(2)]
+  RemotePendingMembers = []
+  LocalPendingMembers = []
+  MemberIdentifiers: err DBusException: org.freedesktop.DBus.Error.UnknownMethod: Method "GetMemberIdentifiers" with signature "au" on interface "org.freedeskto
+ROOMS-DONE

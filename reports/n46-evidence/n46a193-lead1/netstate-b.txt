@@ -1,0 +1,22 @@
+--- ip route:
+default via 10.0.2.2 dev eth1  src 10.0.2.15  metric 101 
+10.0.2.0/24 dev eth1 scope link  src 10.0.2.15  metric 101 
+169.254.0.0/16 dev eth0 scope link  src 169.254.46.2  metric 100 
+224.0.0.0/4 dev eth0 scope link 
+--- ip route get 224.0.0.251:
+multicast 224.0.0.251 dev eth0  src 169.254.46.2 
+--- avahi clique/activity records:
++   eth1 IPv4 n46_cca2_1797942166                           _clique._udp         local
++   eth1 IPv4 n46_cca1_1797936555                           _clique._udp         local
++   eth1 IPv4 n46_chat_a_1797930255                         _clique._udp         local
++   eth0 IPv4 n46_cca2_1797942166                           _clique._udp         local
++   eth0 IPv4 n46_cca1_1797936555                           _clique._udp         local
++   eth0 IPv4 n46_chat_a_1797930255                         _clique._udp         local
++     lo IPv4 n46_cca2_1797942166                           _clique._udp         local
++     lo IPv4 n46_cca1_1797936555                           _clique._udp         local
++     lo IPv4 n46_chat_a_1797930255                         _clique._udp         local
++   eth0 IPv6 n46_cca2_1797942166:bf80553e@xo-2             _olpc-activity1._udp local
++   eth0 IPv6 n46_cca1_1797936555:bf80553e@xo-2             _olpc-activity1._udp local
++   eth0 IPv6 n46_chat_a_1797930255:bf80553e@xo-2           _olpc-activity1._udp local
++   eth0 IPv4 n46_cca2_1797942166:bf80553e@xo-2             _olpc-activity1._udp local
++   eth0 IPv4 n46_cca1_1797936555:bf80553e@xo-2             _olpc-activity1._udp local

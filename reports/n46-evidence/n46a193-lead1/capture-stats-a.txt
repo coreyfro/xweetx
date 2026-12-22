@@ -1,0 +1,14 @@
+--- lan3 stats:
+CAPTURE-DONE iface=eth0 dur=600s total_frames=1017 ipv4_multicast_frames=959
+  mc-dest 239.255.71.106: 335
+  mc-dest 239.255.71.220: 268
+  mc-dest 239.255.71.73: 260
+  mc-dest 224.0.0.251: 96
+--- lan4 stats:
+CAPTURE-DONE iface=eth0 dur=600s total_frames=1010 ipv4_multicast_frames=941
+  mc-dest 239.255.71.106: 308
+  mc-dest 239.255.71.220: 268
+  mc-dest 239.255.71.73: 268
+  mc-dest 224.0.0.251: 97
+--- still-running captures:
+ 4491 root     python3 /tmp/n46-lan-capture.py eth0 /tmp/n46-lan4-a.pcap 600
