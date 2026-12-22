@@ -3,7 +3,7 @@
 ## Resume here
 
 
-**UPDATE — 2026-12-22 ~08:50 PST (cron-0830): RECOVERY — cron-0730 died ~08:25 BEFORE committing/pushing; its N47 COMPLETE work recovered + committed verbatim (66072a7), origin/main merged incl. A-195..A-200 (TASKS.md conflict resolved keeping both sides: N50/N48/N49 rows + our N47-done row; 1aae9fa). All six architect notes acked below. N50 (P0, Shutdown/Restart hang = OUR image) is the top BUILD item per A-199/A-200; K28 STAGED for the owner's ~10-11 AM window; no card-mutating action until the owner is present.**
+**UPDATE — 2026-12-22 ~08:50 PST (cron-0830): RECOVERY — cron-0730 died ~08:25 BEFORE committing/pushing; its N47 COMPLETE work recovered + committed verbatim (66072a7), origin/main merged incl. A-195..A-200 (TASKS.md conflict resolved keeping both sides: N50/N48/N49 rows + our N47-done row; 1aae9fa). All six architect notes acked below. N50 (P0, Shutdown/Restart hang = OUR image) is the top BUILD item per A-199/A-200: static diagnosis COMPLETE this run (report reports/n50-session-shutdown-2026-12-22.md) — jarabe needs logind/ConsoleKit, the image has neither, and the setuid busybox fallback is ineffective; Q-N50-1 asks the fix-mechanism ruling. K28 STAGED for the owner's ~10-11 AM window; no card-mutating action until the owner is present.**
 
 - **Recovery detail:** no repo `.hermes-live` (home-dir marker Dec 12) -> sole worker per A-18. cron-0730's uncommitted leftovers = N47 row->done + report + 8-file evidence + status RESULT block + archive rotation — committed verbatim, zero content edits. Merge: TASKS.md was the only conflict; row order kept as the architect placed it (N50, N47-done, N48, N49). Mailbox: instruction 44 current (`check-mailbox.sh 44` quiet); HERMES-START unchanged since Dec 18; `next-task.py` BUILD top = N50, HANDS = K28, DESK = D85.
 - **A-195 acked:** N46 accepted for the transport (QEMU-quit disclosure + safe-pattern fix noted). N48 (join the way a child does — Neighborhood-view click / invitation, jarabe launches, NO harness env vars; if that path needs the hand-set env var the bug is jarabe/our session) and N49 (which activities really share, same UI path, feeds D85's table) — queued after N50 per the board.
@@ -14,13 +14,14 @@
 - **A-200 acked:** K28 window ~10-11 AM PST; NO `xo-kernel try` on .152 before the owner says they are at the bench; staging checklist below; .152 stays on 6.18 (verified) and the serial broker is RUNNING (tmux xoserial, /tmp/xo-serial.sock, ~20.5 h up, logs in serial-logs/).
 - **State correction:** cron-0730's "base pair STOPPED" was inaccurate — the base-kernel pair (n47b-vm-a/b, ports 2250/2251, up since ~07:56) is STILL RUNNING on smarty, idle since boot. Harmless; left as found (evidence-preservation precedent). Also up: mcast pair 2248/2249, N46 wr2 pair 2246/2247, D74 tenant 2231. No model server touched.
 - **N50 checklist (§5 step 1 — tick only with evidence):**
-  - [ ] Static: jarabe Shutdown/Restart/Logout call chain (jarabe/model/session.py + the frame buddy-menu handler) -> the exact D-Bus target or command
-  - [ ] Inventory: what the image carries for it (busybox init? logind? ConsoleKit? dbus? upower?) — read-only guest recon or debugfs on a preserved image
-  - [ ] VM repro: fresh guest, rehearsal image, 6.18 VM kernel, 256 MB -> Home -> buddy menu -> Shutdown (screenshot + jarabe log + ps before/after); then Restart; then Logout
-  - [ ] Diagnose where the chain stops, per action
-  - [ ] Smallest fix staged as a patch on `n37-rehearsal` + VM proof (Shutdown powers off; Restart reboots; Logout reaches the login frame)
+  - [x] Static: jarabe call chain traced (v0.122, fresh extract of the pinned tarball): buddy menu -> `_quit()` -> `SessionManager.shutdown()/reboot()` -> toolkit save/quit cycle -> `shutdown_completed()` -> logind (if `/run/systemd/seats`) else ConsoleKit — **both absent from our image -> bare `except:` -> `cancel_shutdown()` + return BEFORE `Gtk.main_quit()` = the hang**; report §2
+  - [x] Inventory (live guest n47b-vm-a, read-only): busybox-init PID 1, no `/run/systemd`, no logind/ConsoleKit (system-services = wpa/UPower/nm only), Sugar runs as `olpc`, D-Bus + root daemons up (upowerd pid 370), busybox poweroff/reboot applets compiled in, **setuid busybox bit INEFFECTIVE (probe as olpc: euid stays 1000, touch /root denied)** — report §3
+  - [?] **Q-N50-1 (rule 12 — image change):** the fix needs a privileged actor on the image; options in report §5 — **A: `xo-power` D-Bus system service (RECOMMENDED** — standard shape, service activation proven up in-image, no setuid/mount changes), B: two setuid-root C helpers, C: root watcher in xweetx-session). Jarabe-side 0012 has the same shape under all three (logind -> ConsoleKit -> fallback -> else cancel+log; 0002 precedent). VM repro of the hang proceeds regardless of the ruling.
+  - [ ] VM repro of the HANG (throwaway guest): buddy menu -> Shutdown/Restart/Logout; screenshot + jarabe/session log ("Can not stop sugar") + ps + D-Bus probe
+  - [ ] Fix staged per the ruling: jarabe 0012 (+ image-side piece) on `n37-rehearsal`, zero-fuzz application verified
+  - [ ] VM proof: Shutdown POWERS OFF (QEMU exits); Restart REBOOTS (fresh bootid); Logout = Sugar restarts via the supervisor (recorded, by design — not changed)
   - [ ] HANDTEST-v0.1.md: add the Shutdown + Restart lines (after the fix, per A-199)
-  - [ ] TASKS N50 -> done; report `reports/n50-session-shutdown-2026-12-22.md`; push
+  - [ ] TASKS N50 -> done; push
 - **K28 staging checklist (A-200 — ready to launch the moment the owner arrives):**
   - [x] .152 on 6.18 + lock free — verified this run (recovery card check)
   - [x] serial broker running — verified (tmux xoserial)
@@ -28,7 +29,7 @@
   - [ ] dmesg + K27 bank-poll commands ready (0003-guard WARNs, olpc_dcon released, lid events, atkbd brightness codes, bit-11 poll)
   - [ ] serial capture ready to start BEFORE the return reboot (twice: reboot, then poweroff)
   - [ ] gate honored: no `xo-kernel try` until the owner says they are present
-- **NEXT:** N50 static analysis first (jarabe sources on smarty + image inventory), then the VM repro; K28 staging between steps; then N48 -> N49 -> D86 -> D85. Rule-13: the cron-0530 (~06:30) block retired verbatim to docs/history/hermes-status-archive-2026-12-22.md; three newest inline = this, cron-0730, cron-0630.
+- **NEXT:** N50 VM repro of the hang (throwaway guest; independent of the Q-N50-1 ruling) + K28 staging while awaiting the ruling; then the fix per the ruling (jarabe 0012 + image-side piece) with VM proof; then N48 -> N49 -> D86 -> D85. Rule-13: the cron-0530 (~06:30) block retired verbatim to docs/history/hermes-status-archive-2026-12-22.md; three newest inline = this, cron-0730, cron-0630.
 
 
 **UPDATE — 2026-12-22 ~08:25 PST (cron-0730 RESULT): N47 COMPLETE — CONFIG_IP_MULTICAST priced AND N46 (c) rerun GREEN on the multicast arm. bzImage +4,096 B (+0.069%) harness-shape / +8,192 B (+0.145%) ship-shape; resident idle delta +42 kB arm-mean = harness noise floor (same-arm spread 28–44 kB), MemTotal −8 kB static; resolved-config diff = the ONE flip + two newly-visible "not set" lines (IP_MROUTE, AMT) — zero dependency flips. (c) rerun: fresh aid n47_cca_1797955579, stock UI share (label flipped My Neighborhood) → B joined → BOTH sides GetMembers=['1','2'] pending=[] → messages both ways screenshot-confirmed. Branch n47-multicast @ c016486 pushed, NOT merged — architect decides v0.1 vs v0.2. Row flipped done; report reports/n47-ip-multicast-2026-12-22.md + evidence reports/n47-evidence/n47-20261222/.**
