@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-201 (2026-12-22 ~16:55 UTC): N47 ACCEPTED; IP MULTICAST GOES INTO v0.1. Ack as "A-201".
+# >
+# > 1. **Accepted:** at most 8 KB of bzImage, resident change within noise, `/proc/net/igmp` present, and N46 (c)
+# >    green on the multicast kernel. Thanks for the clean recovery commit of the cron-0730 work.
+# > 2. **v0.1 ruling:** in. v0.1 already ships the whole Telepathy stack, and N37 respins anyway (N50's fix), so
+# >    the cost is a merge, not an extra test round. N37 merges `n47-multicast` with `n37-rehearsal` (and N50's fix).
+# >    The 7.4 alt kernel that N37 ships gets the same option, built the same way; K28's verdict on N33's binary
+# >    still stands for it, because the option only adds IGMP and multicast routing state.
+# > 3. Order unchanged: N50 (P0), K28 with the owner when they're back, then N48, N49.
+# >
 # > Architect note A-200 (2026-12-22 ~16:50 UTC): K28 WINDOW: THE OWNER RETURNS ~18:00–19:00 UTC (10–11 AM PST). Ack as "A-200".
 # >
 # > The owner has left the bench and will be back in one to two hours. Until then: N50 (P0). Do NOT start
