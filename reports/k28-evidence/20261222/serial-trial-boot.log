@@ -1,0 +1,29 @@
+2026-12-22T19:13:47.285Z < [120403.327438] filter_write: 4 callbacks suppressed
+2026-12-22T19:13:47.286Z < [120403.327469] msr: Write to unrecognized MSR 0x48002001 by Xorg (pid: 190).
+2026-12-22T19:13:47.286Z < [120403.339423] msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+2026-12-22T19:14:16.824Z < [    0.406977] random: crng init done
+2026-12-22T19:14:16.824Z < [    0.412371] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+2026-12-22T19:14:16.824Z < [    0.557923] Geode LX AES 0000:00:01.2: GEODE AES engine enabled.
+2026-12-22T19:14:16.824Z < [    0.558791] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vmmc)
+2026-12-22T19:14:16.824Z < [    0.559537] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vqmmc)
+2026-12-22T19:14:16.824Z < [    0.585973] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vqmmc2)
+2026-12-22T19:14:16.824Z < [    0.605286] snd_cs5535audio 0000:00:0f.3: Failure reading codec reg 0x7e, Last value=0x7e805368
+2026-12-22T19:14:16.824Z < [    0.605286] snd_cs5535audio 0000:00:0f.3: Failure reading codec reg 0x7e, Last value=0x7e805368
+2026-12-22T19:14:16.824Z < [    0.659643] microcode: AMD CPU family 0x5 not supported
+2026-12-22T19:14:16.824Z < [    0.692895] Loading compiled-in X.509 certificates
+2026-12-22T19:14:16.824Z < [    0.764607] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+2026-12-22T19:14:16.824Z < [    0.808726] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+2026-12-22T19:14:16.824Z < [    0.833807] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+2026-12-22T19:14:16.824Z < [    0.834713] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+2026-12-22T19:14:20.729Z < [    6.761453] scsi 0:0:0:0: Direct-Access     Kingston DataTraveler 3.0 0000 PQ: 0 ANSI: 4
+2026-12-22T19:14:20.829Z < [    6.787939] sd 0:0:0:0: [sda] 60538881 512-byte logical blocks: (31.0 GB/28.9 GiB)
+2026-12-22T19:14:20.829Z < [    6.819871] sd 0:0:0:0: [sda] Write Protect is off
+2026-12-22T19:14:20.829Z < [    6.841890] sd 0:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+2026-12-22T19:14:20.929Z < [    6.898025] sd 0:0:0:0: [sda] Attached SCSI removable disk
+2026-12-22T19:14:36.349Z < [   22.332311] olpc_dcon: loading out-of-tree module taints kernel.
+2026-12-22T19:14:37.151Z < [   23.108980] msr: Write to unrecognized MSR 0xa0002001 by Xorg (pid: 212), tainting CPU_OUT_OF_SPEC.
+2026-12-22T19:14:37.151Z < [   23.109087] msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+2026-12-22T19:14:40.956Z < 
+2026-12-22T19:14:40.956Z < OLPC Modern serial console (7.4.0-olpcmodern-k74); kernel log: dmesg, kept log: /var/lib/xo-log/messages
+2026-12-22T19:14:41.056Z < # 
+2026-12-22T19:14:51.369Z < [   37.331302] Resetting OLPC wireless via EC...
