@@ -60,7 +60,12 @@ cp "$X/rootfs.ext4" "$W/input/xo1-rootfs.ext4"
 # 15 minutes. The tag is validated against FIRST_CLASS before any work, and the
 # LANDED slot is re-checked after extraction (postcheck below), so even an explicit
 # ALT_KERNEL_TAR cannot silently ship the wrong kernel.
-if [ "$FL" = v02chat ]; then
+# A-191 (2026-12-22): EVERY FLAVOUR SHIPS TWO KERNELS (SPEC 6; K8/K12 must measure
+# what v0.1 ships). This staging block was gated `FL = v02chat` since N31/419cb01,
+# so v02cy/v02zy images silently skipped it and exited 0 -- N44's single-kernel
+# image, caught by postcheck 2. The gate is REMOVED (A-191 §1): all flavours stage
+# the alt kernel, run the tag/FIRST_CLASS check and the landed postcheck. The
+# fail-closed shape stays: a missing or untagged tarball still exits 1.
   AKWANT=$(sh "$EXT/scripts/alt-kernel-slot-check.sh" want) || exit 1
   AKT=${ALT_KERNEL_TAR:-$BR/output/alt-kernels/kernel-xo1-$AKWANT.tar}
   [ -f "$AKT" ] || { echo "mk-v02-sdimage: no alt-kernel tarball $AKT" >&2
@@ -121,7 +126,6 @@ if [ "$FL" = v02chat ]; then
   else echo "mk-v02-sdimage: warning: e2fsck unavailable, skipped post-injection check" >&2; fi
   ( cd "$(dirname "$AKT")" && sha256sum "$(basename "$AKT")" ) > "$W/alt-kernel.sha256"
   echo "N31: k$AKTAG (7.x) -> bzalt.xo1 + k$AKTAG.xo1; /lib/modules/$REL ($NF_FILE files) injected into the rootfs"
-fi
 GENIMAGE=$O/host/bin/genimage
 [ -x "$GENIMAGE" ] || { echo "no genimage at $GENIMAGE (BR2_PACKAGE_HOST_GENIMAGE=y needed)" >&2; exit 1; }
 # genimage calls mkdosfs, mcopy, mke2fs: use the host tools Buildroot built (as mk-sdimage.sh does)
