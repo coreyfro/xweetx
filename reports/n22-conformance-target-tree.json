@@ -1,0 +1,458 @@
+[
+ {
+  "name": "Abacus.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Abacus.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Abacus",
+   "bundle_id": "org.sugarlabs.AbacusActivity",
+   "exec": "sugar-activity3 AbacusActivity.AbacusActivity",
+   "activity_version": "62",
+   "icon": "activity-abacus",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 3,
+   "import_files_sugar": 0,
+   "exec_class": "AbacusActivity.AbacusActivity"
+  }
+ },
+ {
+  "name": "Calculate.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Calculate.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Calculate",
+   "bundle_id": "org.laptop.Calculate",
+   "exec": "sugar-activity3 calculate.Calculate -s",
+   "activity_version": "47",
+   "icon": "calculate",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 4,
+   "import_files_sugar": 0,
+   "exec_class": "calculate.Calculate"
+  }
+ },
+ {
+  "name": "Chart.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Chart.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Chart",
+   "bundle_id": "org.sugarlabs.SimpleGraph",
+   "exec": "sugar-activity3 activity.ChartActivity -s",
+   "activity_version": "13",
+   "mime_types": [
+    "application/x-chart-activity"
+   ],
+   "icon": "chart-activity",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 4,
+   "import_files_sugar": 0,
+   "exec_class": "activity.ChartActivity"
+  }
+ },
+ {
+  "name": "Chat.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Chat.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Chat",
+   "bundle_id": "org.laptop.Chat",
+   "exec": "sugar-activity3 activity.Chat",
+   "activity_version": "86",
+   "icon": "activity-icon",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 4,
+   "import_files_sugar": 0,
+   "exec_class": "activity.Chat"
+  }
+ },
+ {
+  "name": "Clock.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Clock.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Clock",
+   "bundle_id": "tv.alterna.Clock",
+   "exec": "sugar-activity3 clock.ClockActivity",
+   "activity_version": "22.1",
+   "icon": "activity-clock",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 3,
+   "import_files_sugar": 0,
+   "exec_class": "clock.ClockActivity"
+  }
+ },
+ {
+  "name": "ImageViewer.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/ImageViewer.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Image Viewer",
+   "bundle_id": "org.laptop.ImageViewerActivity",
+   "exec": "sugar-activity3 ImageViewerActivity.ImageViewerActivity",
+   "activity_version": "65",
+   "mime_types": [
+    "image/bmp",
+    "image/gif",
+    "image/jpeg",
+    "image/png",
+    "image/tiff",
+    "image/svg+xml"
+   ],
+   "icon": "activity-imageviewer",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 2,
+   "import_files_sugar": 0,
+   "exec_class": "ImageViewerActivity.ImageViewerActivity"
+  }
+ },
+ {
+  "name": "Log.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Log.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Log",
+   "bundle_id": "org.laptop.Log",
+   "exec": "sugar-activity3 logviewer.LogActivity -s",
+   "activity_version": "42",
+   "icon": "activity-log",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 1,
+   "import_files_sugar": 0,
+   "exec_class": "logviewer.LogActivity"
+  }
+ },
+ {
+  "name": "Maze.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Maze.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Maze",
+   "bundle_id": "vu.lux.olpc.Maze",
+   "exec": "sugar-activity3 activity.MazeActivity",
+   "activity_version": "32",
+   "icon": "activity-maze",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 4,
+   "import_files_sugar": 0,
+   "exec_class": "activity.MazeActivity"
+  }
+ },
+ {
+  "name": "Measure.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Measure.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Measure",
+   "bundle_id": "org.laptop.MeasureActivity",
+   "exec": "sugar-activity3 measure.MeasureActivity",
+   "activity_version": "103",
+   "icon": "activity-measure",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 6,
+   "import_files_sugar": 0,
+   "exec_class": "measure.MeasureActivity"
+  }
+ },
+ {
+  "name": "Memorize.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Memorize.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Memorize",
+   "bundle_id": "org.laptop.Memorize",
+   "exec": "sugar-activity3 activity.MemorizeActivity",
+   "activity_version": "59",
+   "mime_types": [
+    "application/x-memorize-project"
+   ],
+   "icon": "activity-memorize",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 16,
+   "import_files_sugar": 0,
+   "exec_class": "activity.MemorizeActivity"
+  }
+ },
+ {
+  "name": "Paint.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Paint.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Paint",
+   "bundle_id": "org.laptop.Oficina",
+   "exec": "sugar-activity3 OficinaActivity.OficinaActivity",
+   "activity_version": "72",
+   "mime_types": [
+    "image/svg+xml",
+    "image/svg",
+    "image/svg-xml",
+    "image/vnd.adobe.svg+xml",
+    "text/xml-svg",
+    "image/png",
+    "image/jpeg",
+    "image/gif",
+    "image/x-icon",
+    "image/x-ico",
+    "application/x-navi-animation",
+    "image/x-cmu-raster",
+    "image/x-sun-raster",
+    "image/x-xpixmap",
+    "image/tiff",
+    "image/x-portable-anymap",
+    "image/x-portable-bitmap",
+    "image/x-portable-graymap",
+    "image/x-portable-pixmap",
+    "image/bmp",
+    "image/x-bmp",
+    "image/x-MS-bmp",
+    "image/vnd.wap.wbmp",
+    "image/x-xbitmap",
+    "image/x-tga",
+    "image/x-pcx",
+    "image/x-wmf"
+   ],
+   "icon": "activity-paint",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 6,
+   "import_files_sugar": 0,
+   "exec_class": "OficinaActivity.OficinaActivity"
+  }
+ },
+ {
+  "name": "Pippy.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Pippy.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Pippy",
+   "bundle_id": "org.laptop.Pippy",
+   "exec": "sugar-activity3 pippy_app.PippyActivity",
+   "activity_version": "76",
+   "mime_types": [
+    "text/x-python"
+   ],
+   "icon": "activity-icon",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 12,
+   "import_files_sugar": 0,
+   "exec_class": "pippy_app.PippyActivity"
+  }
+ },
+ {
+  "name": "Portfolio.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Portfolio.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Portfolio",
+   "bundle_id": "org.sugarlabs.PortfolioActivity",
+   "exec": "sugar-activity3 PortfolioActivity.PortfolioActivity",
+   "activity_version": "52",
+   "icon": "activity-portfolio",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 3,
+   "import_files_sugar": 0,
+   "exec_class": "PortfolioActivity.PortfolioActivity"
+  }
+ },
+ {
+  "name": "Read.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Read.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Read",
+   "bundle_id": "org.laptop.sugar.ReadActivity",
+   "exec": "sugar-activity3 readactivity.ReadActivity",
+   "activity_version": "124",
+   "mime_types": [
+    "application/pdf",
+    "image/vnd.djvu",
+    "image/x.djvu",
+    "image/tiff",
+    "application/epub+zip",
+    "text/plain",
+    "application/zip",
+    "application/x-cbz"
+   ],
+   "icon": "activity-read",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 11,
+   "import_files_sugar": 0,
+   "exec_class": "readactivity.ReadActivity"
+  }
+ },
+ {
+  "name": "Record.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Record.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Record",
+   "bundle_id": "org.laptop.RecordActivity",
+   "exec": "sugar-activity3 record.Record",
+   "activity_version": "201",
+   "icon": "activity-record",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 8,
+   "import_files_sugar": 0,
+   "exec_class": "record.Record"
+  }
+ },
+ {
+  "name": "Speak.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Speak.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Speak",
+   "bundle_id": "vu.lux.olpc.Speak",
+   "exec": "sugar-activity3 activity.SpeakActivity",
+   "activity_version": "59",
+   "icon": "activity-speak",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 11,
+   "import_files_sugar": 0,
+   "exec_class": "activity.SpeakActivity"
+  }
+ },
+ {
+  "name": "Terminal.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Terminal.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [
+   "C7: mime_types [''] \u2014 upstream splits on ';' only; comma-lists become one bogus mime"
+  ],
+  "flags": [],
+  "info": {
+   "name": "Terminal",
+   "bundle_id": "org.laptop.Terminal",
+   "exec": "sugar-activity3 terminal.TerminalActivity",
+   "activity_version": "47",
+   "mime_types": [
+    ""
+   ],
+   "icon": "activity-terminal",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 3,
+   "import_files_sugar": 0,
+   "exec_class": "terminal.TerminalActivity"
+  }
+ },
+ {
+  "name": "TurtleBlocks.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/TurtleBlocks.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "TurtleBlocks",
+   "bundle_id": "org.laptop.TurtleArtActivity",
+   "exec": "sugar-activity3 TurtleArtActivity.TurtleArtActivity",
+   "activity_version": "220",
+   "mime_types": [
+    "application/x-turtle-art",
+    "application/vnd.turtleblocks"
+   ],
+   "icon": "activity-turtleart",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 11,
+   "import_files_sugar": 1,
+   "exec_class": "TurtleArtActivity.TurtleArtActivity"
+  }
+ },
+ {
+  "name": "Write.activity",
+  "path": "/home/redacted/Build/Apps/buildroot/output/xo1-v03a/target/usr/share/sugar/activities/Write.activity",
+  "ok": true,
+  "fails": [],
+  "warns": [],
+  "flags": [],
+  "info": {
+   "name": "Write",
+   "bundle_id": "org.laptop.AbiWordActivity",
+   "exec": "sugar-activity3 AbiWordActivity.AbiWordActivity",
+   "activity_version": "101",
+   "mime_types": [
+    "text/rtf",
+    "text/plain",
+    "application/x-abiword",
+    "text/x-xml-abiword",
+    "application/msword",
+    "application/rtf",
+    "application/xhtml+xml",
+    "text/html",
+    "application/vnd.oasis.opendocument.text"
+   ],
+   "icon": "activity-write",
+   "launcher": "sugar-activity3",
+   "runtime": "0.12x/GTK3-py3",
+   "import_files_sugar3": 6,
+   "import_files_sugar": 0,
+   "exec_class": "AbiWordActivity.AbiWordActivity"
+  }
+ }
+]
