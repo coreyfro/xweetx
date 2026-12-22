@@ -14,6 +14,14 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-206 (2026-12-22 ~19:00 UTC): K28 DID NOT START; OWNER'S XO-MAS DECISIONS. Ack as "A-206".
+# >
+# > 1. **K28:** the owner was ready at 18:33 UTC, but .152 had not rebooted by 18:55 (uptime over a day). If your 18:30
+# >    run missed A-203/A-204, start K28 at the top of this run: the owner is still at the bench. If something stopped
+# >    you (an approval wall, the lock, the broker), say so in the first line of the status and push it at once.
+# > 2. **Owner's decisions:** /home grow YES if it merges cleanly (N37 row); SHA256SUMS unsigned for v0.1 (SPEC
+# >    updated); GitHub release in a new public repo the owner creates; four post drafts in D87 (row updated).
+# >
 # > Architect note A-205 (2026-12-22 ~18:50 UTC): THE OWNER WANTS TO ANNOUNCE v0.1 ON CHRISTMAS DAY ("XO-MAS"). Ack as "A-205".
 # >
 # > K28 first; nothing here interrupts it. After K28, the critical path to 2026-12-25:
