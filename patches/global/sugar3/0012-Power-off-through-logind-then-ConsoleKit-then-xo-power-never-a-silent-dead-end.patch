@@ -1,0 +1,166 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project <xweetx@local>
+Date: Tue, 22 Dec 2026 19:02:50 +0000
+Subject: [PATCH] Power off through logind, then ConsoleKit, then xo-power,
+ and never leave a silent dead end
+
+N50 (A-202, Q-N50-1 ruled Option A; client half -- the image half is
+package/xo-power + the rootfs-overlay files on the same branch).
+
+This image runs busybox init: no /run/systemd/seats, no logind, no
+ConsoleKit. jarabe 0.122's shutdown_completed() could therefore only try
+logind (skipped without systemd) or ConsoleKit (ServiceUnknown on this
+bus), and each path's bare except cancelled the shutdown BEFORE
+SugarExt.xsmp_shutdown()/Gtk.main_quit() -- the silent dead end (hang) N50
+reproduced on both kernels via the real Home-menu Shutdown/Restart path.
+
+Per A-202: logind, then ConsoleKit, then xo-power (org.beetx.XoPower,
+/usr/libexec/xo-power, bus-activated; its PowerOff()/Reboot() exec the
+busybox applets so PID 1 runs the inittab ::shutdown: actions). First
+service that accepts the call wins; every failure is logged with its
+traceback; when all three fail the user now gets an error alert instead of
+a hang ("never a silent dead end again"). The logind attempt stays gated
+on have_systemd() as upstream had it (no pointless round-trip where
+systemd cannot exist); xo-power is tried last because logind/ConsoleKit
+are the more complete power daemons where they exist.
+
+Logout restarts Sugar by design (A-202): MODE_LOGOUT still skips the
+power path entirely -- unchanged.
+
+Alert construction note: shutdown has already closed every window by this
+point, so the alert stands alone as a modal Gtk.MessageDialog (its
+message_type/buttons/text/secondary_text/modal/destroy_with_parent
+properties verified against GTK3 introspection data; run() nests the main
+loop until acknowledged).
+
+except Exception replaces upstream's bare except: in the new paths (same
+coverage for D-Bus failures; no longer swallows KeyboardInterrupt).
+---
+ src/jarabe/model/session.py | 104 +++++---
+ 1 file changed, 72 insertions(+), 32 deletions(-)
+
+diff --git a/src/jarabe/model/session.py b/src/jarabe/model/session.py
+--- a/src/jarabe/model/session.py
++++ b/src/jarabe/model/session.py
+@@ -20,6 +20,7 @@
+ import dbus
+ import os
+ import logging
++from gettext import gettext as _
+ 
+ from jarabe.model import shell
+ 
+@@ -96,42 +97,81 @@
+ 
+     def shutdown_completed(self):
+         if self._logout_mode != self.MODE_LOGOUT:
+-            bus = dbus.SystemBus()
+-            if have_systemd():
+-                try:
+-                    proxy = bus.get_object('org.freedesktop.login1',
+-                                           '/org/freedesktop/login1')
+-                    pm = dbus.Interface(proxy,
+-                                        'org.freedesktop.login1.Manager')
+-
+-                    if self._logout_mode == self.MODE_SHUTDOWN:
+-                        pm.PowerOff(False)
+-                    elif self._logout_mode == self.MODE_REBOOT:
+-                        pm.Reboot(True)
+-                except:
+-                    logging.exception('Can not stop sugar')
+-                    self.session.cancel_shutdown()
+-                    return
+-            else:
+-                CONSOLEKIT_DBUS_PATH = '/org/freedesktop/ConsoleKit/Manager'
+-                try:
+-                    proxy = bus.get_object('org.freedesktop.ConsoleKit',
+-                                           CONSOLEKIT_DBUS_PATH)
+-                    pm = dbus.Interface(proxy,
+-                                        'org.freedesktop.ConsoleKit.Manager')
+-
+-                    if self._logout_mode == self.MODE_SHUTDOWN:
+-                        pm.Stop()
+-                    elif self._logout_mode == self.MODE_REBOOT:
+-                        pm.Restart()
+-                except:
+-                    logging.exception('Can not stop sugar')
+-                    self.session.cancel_shutdown()
+-                    return
++            if not self._power_off():
++                logging.error('Can not stop sugar: logind, ConsoleKit '
++                              'and xo-power all failed')
++                self.session.cancel_shutdown()
++                self._show_power_alert()
++                return
+ 
+         SugarExt.xsmp_shutdown()
+         Gtk.main_quit()
+ 
++    def _power_off(self):
++        # N50 / A-202 (Option A): this image runs busybox init, which has
++        # neither logind nor ConsoleKit, so the old two-service code here
++        # always ended in cancel_shutdown() -- the silent dead end (hang)
++        # N50 reproduced. Try logind, then ConsoleKit, then the image's own
++        # xo-power D-Bus service; the first call that succeeds wins. Every
++        # failure is logged; the caller alerts the user when all three fail.
++        bus = dbus.SystemBus()
++        if have_systemd():
++            try:
++                proxy = bus.get_object('org.freedesktop.login1',
++                                       '/org/freedesktop/login1')
++                pm = dbus.Interface(proxy,
++                                    'org.freedesktop.login1.Manager')
++
++                if self._logout_mode == self.MODE_SHUTDOWN:
++                    pm.PowerOff(False)
++                elif self._logout_mode == self.MODE_REBOOT:
++                    pm.Reboot(True)
++                return True
++            except Exception:
++                logging.exception('logind power path failed')
++        try:
++            CONSOLEKIT_DBUS_PATH = '/org/freedesktop/ConsoleKit/Manager'
++            proxy = bus.get_object('org.freedesktop.ConsoleKit',
++                                   CONSOLEKIT_DBUS_PATH)
++            pm = dbus.Interface(proxy,
++                                'org.freedesktop.ConsoleKit.Manager')
++
++            if self._logout_mode == self.MODE_SHUTDOWN:
++                pm.Stop()
++            elif self._logout_mode == self.MODE_REBOOT:
++                pm.Restart()
++            return True
++        except Exception:
++            logging.exception('ConsoleKit power path failed')
++        try:
++            proxy = bus.get_object('org.beetx.XoPower', '/org/beetx/XoPower')
++            pm = dbus.Interface(proxy, 'org.beetx.XoPower')
++
++            if self._logout_mode == self.MODE_SHUTDOWN:
++                pm.PowerOff()
++            elif self._logout_mode == self.MODE_REBOOT:
++                pm.Reboot()
++            return True
++        except Exception:
++            logging.exception('xo-power power path failed')
++        return False
++
++    def _show_power_alert(self):
++        # N50 / A-202: never a silent dead end again -- say so on screen.
++        # By this point shutdown has closed every window, so the alert
++        # stands alone; run() nests the main loop until it is acknowledged.
++        dialog = Gtk.MessageDialog(
++            message_type=Gtk.MessageType.ERROR,
++            buttons=Gtk.ButtonsType.OK,
++            modal=True,
++            destroy_with_parent=True,
++            text=_('Shutdown failed'),
++            secondary_text=_('No power management service responded '
++                             '(logind, ConsoleKit, xo-power). The '
++                             'machine will stay on.'))
++        dialog.run()
++        dialog.destroy()
++
+ 
+ def get_session_manager():
+     global _session_manager
