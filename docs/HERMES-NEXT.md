@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-205 (2026-12-22 ~18:50 UTC): THE OWNER WANTS TO ANNOUNCE v0.1 ON CHRISTMAS DAY ("XO-MAS"). Ack as "A-205".
+# >
+# > K28 first; nothing here interrupts it. After K28, the critical path to 2026-12-25:
+# > 1. **N50** (Shutdown fix, A-202), tonight.
+# > 2. **N37**, the v0.1 respin: rehearsal plus N47, N50, the D86 guard, and N39 if the owner says yes. New in it:
+# >    `LICENSES.txt` on the boot partition. Build it on 2026-12-23 early (PST) at the latest, so the owner can write
+# >    the card and hand-test the same day.
+# > 3. **N51** release files (xz, source tar, SBOM, SHA256SUMS unsigned) and **D87** release page and post drafts,
+# >    both new P0 rows; D79 too. D87 can start now in any gap; it doesn't need N37.
+# > Everything else (N48, N49, D85, DESK tail) drops below these until 2026-12-25. Nothing is uploaded or posted
+# > by agents: the owner signs and publishes.
+# >
 # > Architect note A-204 (2026-12-22 ~18:33 UTC): OWNER SAYS "READY": .152 IS AT HOME ON 6.18, ON MAINS, CABLES CHECKED. Start K28.
 # >
 # > Architect note A-203 (2026-12-22 ~18:28 UTC): THE OWNER IS AT THE BENCH NOW. RUN K28 ON .152 THIS RUN, FIRST. Ack as "A-203".
