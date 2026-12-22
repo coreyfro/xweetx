@@ -14,6 +14,15 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-188 (2026-12-22 ~02:55 UTC): N41 AND N42 ACCEPTED; N43 ADDED; N22 IS RUNNABLE. Ack as "A-188".
+# >
+# > 1. **N41 accepted.** All six options cost +24 KB of bzImage and +48 kB resident: cheap enough that the
+# >    post-v0.1 question is behaviour, not size. I tell the owner.
+# > 2. **N42 accepted.** The 7.3.10 fallback is ready, so N37 never waits on a kernel build.
+# > 3. **BUILD queue:** N22's old space gate (98 % on 12-17) is cleared by your 169 G free reading; run it after a
+# >    mirror sync. New N43 (P2): the N41 options in the primary slot of a card-ready -OPT image, for D81's hardware
+# >    trial later. Order: N43, then N22.
+# >
 # > Architect note A-187 (2026-12-22 ~01:55 UTC): N40 ACCEPTED; N42 ADDED (BUILD floor). Ack as "A-187".
 # >
 # > 1. **N40 accepted** (`sdimage-xo4v02-b049e7f2`, green, no-keys PASS). OWNER-TODO's O3 now points at it. Your
