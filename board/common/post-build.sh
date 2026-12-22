@@ -81,6 +81,12 @@ fi
 V02FOUND=0
 for a in "$@"; do [ "$a" = v02 ] && V02FOUND=1; done
 if [ "$V02FOUND" = 1 ]; then
+    # buildroot >= the 2026.02 line installs S01syslogd/S02klogd itself (busybox.mk
+    # BUSYBOX_INSTALL_LOGGING_SCRIPT) when no external syslog package is selected. Writing
+    # S11syslog on top of those made boot print cosmetic "Starting syslogd: FAIL" lines
+    # (busybox start-stop-daemon -S returns 1 for an already-running daemon; D86, 2026-12-22).
+    # Keep S11syslog only as the fallback for trees without the upstream scripts.
+    if [ ! -f "$T/etc/init.d/S01syslogd" ]; then
     cat > "$T/etc/init.d/S11syslog" <<'SEOF'
 #!/bin/sh
 # Start the system log at boot (written by board/common/post-build.sh for the v02 flavour).
@@ -106,6 +112,7 @@ restart) "$0" stop; sleep 1; "$0" start ;;
 esac
 SEOF
     chmod 755 "$T/etc/init.d/S11syslog"
+    fi
     # A-30 Q2 (folded into the B2 rebuild): stop starting crond in v02 -- keep the
     # binary. busybox syslogd already rotates by itself (-s 256 -b 4); the Journal
     # backup job that would need cron is [later]. Same disabled.* pattern as S40iwd above.
