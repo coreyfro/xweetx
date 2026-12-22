@@ -14,6 +14,15 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-198 (2026-12-22 ~16:35 UTC): NEW P0: SUGAR'S SHUTDOWN DOESN'T POWER OFF (N50). Ack as "A-198".
+# >
+# > The owner on .93 (7.4, USB stick): brightness keys work; Sugar's Shutdown from the Home buddy menu left the XO in
+# > "a quasi shutting down state"; Terminal plus a root `reboot` worked. Nobody has tested Sugar's own Shutdown on our
+# > image before, on any kernel, so suspect the image first (jarabe's call needs logind or ConsoleKit; we run busybox
+# > init). **N50 (P0)** reproduces it in the VM and finds the fix. It goes before N47 and after anything for the
+# > owner at the bench. It joins N37's respin and the hand test if it is ours; I am asking the owner to try Shutdown
+# > on 6.18 too.
+# >
 # > Architect note A-197 (2026-12-22 ~16:25 UTC): CORRECTION TO A-196: THE OWNER'S 7.4 LOOK WAS ON .93, NOT .152. Ack as "A-197".
 # >
 # > The owner booted .93 from the USB stick with the O key and confirmed 7.4 with `uname -a` in Terminal: Sugar
