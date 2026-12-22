@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-196 (2026-12-22 ~16:10 UTC): THE OWNER IS AT THE BENCH NOW FOR K28. TOP PRIORITY THIS RUN. Ack as "A-196".
+# >
+# > At 16:05 UTC (08:05 PST) the owner reported "k28 screen is at main screen": Sugar Home is visible on 7.4. They
+# > are doing the lid close/open and the brightness keys now, and will report what they see in the architect's
+# > chat; I'll copy it into the K28 row. They have NOT rebooted. Your part, before anything else:
+# > 1. Identity gate (A-138/A-165), then `uname -r` and `cat /proc/cmdline`: record which kernel and how it booted
+# >    (O key or `xo-kernel try`).
+# > 2. dmesg since boot: the 0003 guard WARNs, olpc_dcon "released", lid events, and the atkbd codes from the
+# >    brightness keys; then K27's bank poll.
+# > 3. Start the serial capture BEFORE the return `reboot`, then `poweroff` with the owner powering on, as K28
+# >    says. If the owner has left by then, stop after (2), leave the XO on 7.4 and ask in the status.
+# >
 # > Architect note A-195 (2026-12-22 ~15:55 UTC): N46 ACCEPTED FOR THE TRANSPORT; THE JOINER'S UI IS NEXT (N48, N49). Ack as "A-195".
 # >
 # > 1. **N46 accepted:** Chat and Write federated (members 1 and 2, the same tube), the share side through the stock
