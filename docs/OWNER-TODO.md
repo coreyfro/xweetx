@@ -11,7 +11,7 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
   USB Ethernet flapped all night and lost its DHCP lease, so the network probes failed). Hermes found the drop:
   `reports/a178-152-probe-2026-12-21.md`. ONE ASK: the adapter/cable looks physically loose or failing — please
   RESEAT OR REPLACE it before the next card test, so a test doesn't lose the network mid-run.
-- **K28, at the bench with Hermes:** a 30-second look at .152's screen while it runs the fixed 7.4 kernel, and close
+- **K28, at the bench with Hermes** (you said 2026-12-22: back in 1–2 hours, ~10–11 AM PST; tell me when you're there, about 45 min). The .93 head start is DONE: 7.4 reached Home, survived the lid, and the brightness keys worked. a 30-second look at .152's screen while it runs the fixed 7.4 kernel, and close
   and open its lid once. Say what you see. WHEN can you be at the bench? Hermes won't start it without you.
   Quick head start, any time (2 min, no lock-out risk): boot .93 from the stick holding O, let Sugar come up, look.
   The O key works for one boot only, so holding power and switching on again always comes back on 6.18.
@@ -32,7 +32,7 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 
 ## 2a. Activity sharing (your v0.2 headline, 2026-12-22)
 
-- **O22, after Hermes's two-VM proof (N46):** boot your second XO-1 on our image (the rehearsal stick or a card) with
+- **O22, ready now (the two-VM proof N46 passed 2026-12-22: Chat and Write shared):** boot your second XO-1 on our image (the rehearsal stick or a card) with
   agent's key as `sshkeys.pub`, join it to the same Wi-Fi as .152 yourself, leave both at Home, and tell me. Hermes
   then tests sharing between the two (K30).
 
@@ -56,7 +56,6 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 - **Recon stick (O10):** boot the XO-4 from the legacy stick and run `sudo /root/xo4-recon.sh`.
 - **XO-4 Sugar card (O3).** Newest image (N40, 2026-12-21, today's tree, 6.18.70): smarty
   `output/sdimage-xo4v02-b049e7f2/` (`sha256sum -c` first). It supersedes `fe19ad9d`.
-- **Optional: a second XO-1 (O6)** for testing Chat between two XOs.
 
 ## 5. Upstream (after v0.1; you send, agents never do)
 
