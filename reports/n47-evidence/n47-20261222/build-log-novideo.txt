@@ -1,0 +1,7 @@
+=== N47 arms build 2026-12-22T15:52:33Z ===
+guards PASS (worktree c016486, toolchain, tarball)
+-- patch: 0001-net-usb-pegasus-ADM8513-rx-length-field-includes-the-header.patch
+patching file drivers/net/usb/pegasus.c
+Reversed (or previously applied) patch detected!  Skipping patch.
+1 out of 1 hunk ignored -- saving rejects to file drivers/net/usb/pegasus.c.rej
+FAIL: patch 0001-net-usb-pegasus-ADM8513-rx-length-field-includes-the-header.patch under -F0

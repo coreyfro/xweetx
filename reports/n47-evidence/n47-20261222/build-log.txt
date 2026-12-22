@@ -1,0 +1,34 @@
+=== N47 arms build 2026-12-22T15:54:48Z ===
+guards PASS (worktree c016486, toolchain, tarball)
+-- patch: 0001-net-usb-pegasus-ADM8513-rx-length-field-includes-the-header.patch
+   already applied (re-run) — skipping
+-- patch: 0001-Input-psmouse-call-hgpk_init-from-the-HGPK-protocol-entry.patch
+   already applied (re-run) — skipping
+patches applied -F0, carries verified
+WARN: /home/redacted/n47/o-base existed — moved aside to /home/redacted/n47/o-base.stale-20261222T155448Z
+base gates PASS (multicast want=off)
+base built: release=6.18.70-olpcmodern
+WARN: /home/redacted/n47/o-mcast existed — moved aside to /home/redacted/n47/o-mcast.stale-20261222T155448Z
+mcast gates PASS (multicast want=on)
+mcast built: release=6.18.70-olpcmodern
+=== POSTCHECKS ===
+-rw-rw-r-- 1 redacted redacted 5935616 Dec 22 07:55 /home/redacted/n47/kernels/var-618-base.xo1
+e59a7825e5f627e6638a4a4b96937a0a637c02dc1d1e135664a961738099bda5  /home/redacted/n47/kernels/var-618-base.xo1
+base vmlinux:   Class:                             ELF32
+base vmlinux:   Machine:                           Intel 80386
+-rw-rw-r-- 1 redacted redacted 5939712 Dec 22 07:56 /home/redacted/n47/kernels/var-618-mcast.xo1
+1398c7b0cbdc2567730367326c40337731834e3f01b9df6fb9b1baa3bb4961e0  /home/redacted/n47/kernels/var-618-mcast.xo1
+mcast vmlinux:   Class:                             ELF32
+mcast vmlinux:   Machine:                           Intel 80386
+--- resolved .config diff base -> mcast (what IP_MULTICAST pulled in) ---
+772c772
+< # CONFIG_IP_MULTICAST is not set
+---
+> CONFIG_IP_MULTICAST=y
+777a778
+> # CONFIG_IP_MROUTE is not set
+1275a1277
+> # CONFIG_AMT is not set
+--- diff rc=1 (1 = differs, expected) ---
+N47 ARMS ALL PASS
+=== done 2026-12-22T15:56:00Z ===
