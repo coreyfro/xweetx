@@ -1,0 +1,8 @@
+label,phase,name,attempt,seconds,pss_kb,uss_kb,rss_kb,mem_free_kb,mem_avail_kb,swap_free_kb,swap_cached_kb,note,ts_utc
+VM-N44-ch,LAYOUT,sugar3,0,,,,,,,,,so=0 py=0 pyc=140,2026-12-22T07:55:17Z
+VM-N44-ch,S0,idle,0,,,,,26352,172000,124132,0,sugar_procs=1 zram=4096 43 12288,2026-12-22T07:55:18Z
+VM-N44-ch,IMP,import1,1,1.46,,,,,,,,rc=0,2026-12-22T07:55:19Z
+VM-N44-ch,IMP,import2,1,1.38,,,,,,,,rc=0,2026-12-22T07:55:20Z
+VM-N44-ch,IMP,import3,1,1.40,,,,,,,,rc=0,2026-12-22T07:55:22Z
+VM-N44-ch,LAUNCH,Calculate,1,4.29,29414,19348,50364,13528,152872,124132,0,first-after-boot,2026-12-22T07:55:28Z
+VM-N44-ch,S1,smoke,0,,,,,,,,,tracebacks=0 identity=i586 jarabe=1 sugar_procs=1,2026-12-22T07:55:34Z
