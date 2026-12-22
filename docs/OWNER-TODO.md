@@ -31,7 +31,8 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 ## 2b. Real-world benchmark (your idea, 2026-12-21)
 
 - **O21: original OS vs ours on your second XO-1**, `docs/BENCH-REALWORLD.md`. About 2.5 hours, phone video. Write
-  the rehearsal image to the Ultra 32 A1 card first. Wait for Hermes's test stick file (D83, `test.pdf`).
+  the rehearsal image to the Ultra 32 A1 card first. The test file is ready: copy `bench/realworld/test.pdf` from
+  the repo onto any USB stick (12 pages, checked).
 
 ## 3. SD cards (optional)
 
