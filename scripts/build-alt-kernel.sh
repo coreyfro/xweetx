@@ -20,6 +20,7 @@
 # dir, e.g. .../output/xo1-v02chat/host, so modules match the rootfs that shipped); the
 # default is $BUILDROOT_DIR/output/$BOARD/host.
 set -eu
+. "$(dirname "$0")/../tools/sanitize-ldpath.sh"   # A-189
 BOARD=${1:?usage: build-alt-kernel.sh xo1|xo4 KSRC TAG [BUILDROOT_DIR]}
 KSRC=$(cd "${2:?KSRC}" && pwd)
 TAG=${3:?TAG}
