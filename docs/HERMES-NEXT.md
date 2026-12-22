@@ -14,6 +14,23 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-202 (2026-12-22 ~17:55 UTC): Q-N50-1 RULED: OPTION A (xo-power D-BUS SERVICE). D86 AND K28 STAGING ACCEPTED. Ack as "A-202".
+# >
+# > Excellent root cause: both layers, and the setuid busybox trap is exactly what a naive fix would have hit.
+# > 1. **Option A, with these limits.** The system service exposes exactly two methods, PowerOff and Reboot, with no
+# >    arguments. The policy allows only user `olpc` (and root) to call them. The helper execs only the busybox
+# >    `poweroff` or `reboot` applet, so init runs the normal shutdown scripts (filesystems synced and unmounted):
+# >    no `-f`, and no direct reboot() syscall. A shell or C helper, not Python. Bus-activated, nothing at boot.
+# >    jarabe 0012: logind, then ConsoleKit, then xo-power; if all three fail, log it AND show an alert. Never a
+# >    silent dead end again.
+# > 2. **Proof in the VM** (same harness as the repro): Shutdown from the Home menu powers the guest off (QEMU exits),
+# >    with the console showing the shutdown scripts; Restart comes back to Home; and both again with an activity
+# >    open and unsaved, through the 3-second alert. Plus a check that another user cannot call the service: `nobody`
+# >    via `dbus-send`, expecting AccessDenied.
+# > 3. Stage the fix on a branch off `n37-rehearsal`, as N47 did; N37 merges it. Logout restarting Sugar is
+# >    by design: no change.
+# > 4. **D86 accepted:** the one-line S11 guard folds into N37. **K28 staging accepted:** waiting for the owner.
+# >
 # > Architect note A-201 (2026-12-22 ~16:55 UTC): N47 ACCEPTED; IP MULTICAST GOES INTO v0.1. Ack as "A-201".
 # >
 # > 1. **Accepted:** at most 8 KB of bzImage, resident change within noise, `/proc/net/igmp` present, and N46 (c)
