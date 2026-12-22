@@ -1,0 +1,15 @@
+[zygote] PRELOAD-COMPLETE modules=171
+[zygote] AUDIT: socket_fds=0 named_sockets=0
+[zygote] AUDIT: no X11 connections, no dbus connections
+[zygote] LISTENING socket=/tmp/sugar-zygote-1000.sock version=0.2-d26
+[zygote] PRELOAD-COMPLETE modules=171
+[zygote] AUDIT: socket_fds=0 named_sockets=0
+[zygote] AUDIT: no X11 connections, no dbus connections
+[zygote] LISTENING socket=/tmp/sugar-zygote-1000.sock version=0.2-d26
+[zygote-child] cannot open log /root/d67-k12/launch-Calculate-att1.log: [Errno 13] Permission denied: '/root/d67-k12/launch-Calculate-att1.log'
+
+** (sugar-activity3:626): WARNING **: 13:40:47.548: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+===
+  221 olpc     /usr/bin/python3 /usr/lib/sugar-zygote/zygote.py --socket /tmp/sugar-zygote-1000.sock --log /home/olpc/.sugar-zygote.log
+  238 olpc     python3 -m jarabe.main
