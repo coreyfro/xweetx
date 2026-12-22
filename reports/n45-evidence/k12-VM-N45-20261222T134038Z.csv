@@ -1,0 +1,8 @@
+label,phase,name,attempt,seconds,pss_kb,uss_kb,rss_kb,mem_free_kb,mem_avail_kb,swap_free_kb,swap_cached_kb,note,ts_utc
+VM-N45,LAYOUT,sugar3,0,,,,,,,,,so=0 py=0 pyc=140,2026-12-22T13:40:38Z
+VM-N45,S0,idle,0,,,,,13376,158712,124132,0,sugar_procs=2 zram=4096 43 12288,2026-12-22T13:40:38Z
+VM-N45,IMP,import1,1,1.38,,,,,,,,rc=0,2026-12-22T13:40:39Z
+VM-N45,IMP,import2,1,1.38,,,,,,,,rc=0,2026-12-22T13:40:41Z
+VM-N45,IMP,import3,1,1.37,,,,,,,,rc=0,2026-12-22T13:40:42Z
+VM-N45,LAUNCH,Calculate,1,4.05,4290,3384,8300,10600,140404,124132,0,first-after-boot,2026-12-22T13:40:48Z
+VM-N45,S1,smoke,0,,,,,,,,,tracebacks=0 identity=i586 jarabe=1 sugar_procs=2,2026-12-22T13:40:54Z

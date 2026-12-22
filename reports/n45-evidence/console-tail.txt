@@ -1,0 +1,30 @@
+Stopping udevd: OK
+Stopping klogd: no /sbin/klogd found; none killed
+FAIL
+Stopping syslogd: no /sbin/syslogd found; none killed
+FAIL
+Seeding 256 bits without crediting
+Saving 256 bits of creditable seed for next boot
+The system is going down NOW!
+Sent SIGTERM to all processes
+Sent SIGKILL to all processes
+Requesting system reboot
+[   74.091529] reboot: Restarting system
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting udevd: OK
+Starting modules: modprobe: can't change directory to '6.18.68-olpcmodern': No such file or directory
+OK
+Starting syslogd: FAIL
+Starting klogd: FAIL
+Starting system dbus-daemon: OK
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 2 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK
