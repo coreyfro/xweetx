@@ -21,6 +21,7 @@
 # a 24 GB scope, refuses to start under 30 GB available. Default (shared mode): 4 jobs, 4 GB,
 # 10 GB gate -- it can never meet a running model server.
 set -eu
+. "$(dirname "$0")/sanitize-ldpath.sh"   # A-189
 flavour=${1:?usage: tools/build-xo4.sh v02 [BUILDROOT_DIR]}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 BR=$(cd "${2:-$EXT/../buildroot}" && pwd)
