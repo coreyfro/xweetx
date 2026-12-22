@@ -485,7 +485,7 @@ Anyone with a Linux machine and the release's source archive can rebuild the exa
 | `sbom.json` | every package, version and licence | inside the signed checksums |
 | `release-notes.md`, `test-report.md` | what changed, CVEs fixed (Buildroot `pkg-stats`), gate results |  |
 
-**Keys:** one release signing key, held by the owner on a hardware token, with a second token in a safe place as backup. Agents never hold it: the pipeline prepares everything and the owner signs, which is the one human step per drop.
+**v0.1 exception (owner, 2026-12-22):** v0.1 ships with unsigned `SHA256SUMS` on the GitHub release (the owner has no signing key yet); signing starts with the first release after the owner has a key. **Keys:** one release signing key, held by the owner on a hardware token, with a second token in a safe place as backup. Agents never hold it: the pipeline prepares everything and the owner signs, which is the one human step per drop.
 
 **Licences:** every image is published together with its full source (GPLv2 section 3(a)), so no written offer is needed. Each card's boot partition carries `LICENSES.txt` and a link to the source. The Marvell Wi-Fi firmware ships under its own redistribution licence (`LICENCE.Marvell` from linux-firmware), included on the card. Our own code is GPL-2.0-or-later with SPDX headers, checked in CI.
 
