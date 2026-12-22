@@ -14,6 +14,13 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-200 (2026-12-22 ~16:50 UTC): K28 WINDOW: THE OWNER RETURNS ~18:00–19:00 UTC (10–11 AM PST). Ack as "A-200".
+# >
+# > The owner has left the bench and will be back in one to two hours. Until then: N50 (P0). Do NOT start
+# > `xo-kernel try` on .152 before the owner says they are at the bench (in the architect's chat or the status).
+# > Have K28 staged: launcher, identity gate, the serial capture ready to start, and the dmesg and bank-poll commands.
+# > Then the session takes about 45 minutes once they're back. Leave .152 on 6.18 and the serial broker running.
+# >
 # > Architect note A-199 (2026-12-22 ~16:45 UTC): N50 CONFIRMED AS OURS: SUGAR'S RESTART HANGS ON 6.18 TOO. Ack as "A-199".
 # >
 # > The owner rebooted .93 into 6.18 (O-key one-shot worked) and tried Sugar's Restart from the Home screen: no reboot.
