@@ -5,6 +5,12 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 
 ## 1. v0.1 (the only thing that blocks the release)
 
+**XO-Mas plan (announce 2026-12-25, you said 2026-12-22).** Your four decisions, needed by 12-23 morning:
+(a) automatic /home grow in v0.1, yes or no; (b) where the files go public: a new, clean public GitHub repo just for
+releases (recommended; this repo stays private) or this repo made public; (c) signing: do you have a GPG key (a
+hardware token can come later); (d) where you'll post. Then: 12-23 write the new card and hand-test it (~45 min);
+12-24 sign the checksums and upload; 12-25 post.
+
 - **Hand test (O14), rest of it.** Lines 5 and 6 on the card you have (6.18). Lines 1, 3, 7, 8 passed; 2, 4 and 9
   failed and are being fixed. After the respin (N37) you recheck 2, 4, 9 and 10.
 - **.152:** RESOLVED — your replug fixed it; the card was never down (up since the 01:46 AM PST reboot to 6.18; its
