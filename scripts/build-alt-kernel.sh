@@ -19,6 +19,10 @@
 # ALT_KERNEL_HOST_DIR overrides the toolchain location (N31: point it at a flavour's output
 # dir, e.g. .../output/xo1-v02chat/host, so modules match the rootfs that shipped); the
 # default is $BUILDROOT_DIR/output/$BOARD/host.
+#
+# ALT_KERNEL_EXTRA_FRAGS (space-separated fragment files) merges additional config
+# fragments on top of the board recipe's, before LOCALVERSION is set (N41: the
+# 618opt option variant). Empty/unset = unchanged behaviour.
 set -eu
 BOARD=${1:?usage: build-alt-kernel.sh xo1|xo4 KSRC TAG [BUILDROOT_DIR]}
 KSRC=$(cd "${2:?KSRC}" && pwd)
@@ -70,6 +74,13 @@ for d in "$EXT/patches/linux-$BOARD" "$EXT/patches/linux-$BOARD-${KVER%%.*}"; do
 done
 K $BASE >/dev/null
 "$KSRC/scripts/kconfig/merge_config.sh" -m -O "$O" "$O/.config" $FRAGS >/dev/null
+# N41: optional extra fragments on top of the board recipe (ALT_KERNEL_EXTRA_FRAGS).
+if [ -n "${ALT_KERNEL_EXTRA_FRAGS:-}" ]; then
+  for _f in $ALT_KERNEL_EXTRA_FRAGS; do
+    [ -f "$_f" ] || { echo "ALT_KERNEL_EXTRA_FRAGS: no such fragment: $_f" >&2; exit 2; }
+  done
+  "$KSRC/scripts/kconfig/merge_config.sh" -m -O "$O" "$O/.config" $ALT_KERNEL_EXTRA_FRAGS >/dev/null
+fi
 # A distinct release string per tag, so its modules never mix with the release kernel's.
 "$KSRC/scripts/config" --file "$O/.config" --set-str LOCALVERSION "-olpcmodern-k$TAG"
 K olddefconfig
