@@ -163,3 +163,38 @@ Key D-Bus facts (verbatim, from probes run as `olpc` in-guest):
   MemberIdentifiers={1:'bf80553e@xo-2'}.
 - B room2 Group: Members=[], RemotePending=[1], SelfHandle=1,
   InitiatorID='decca7bf@xo', Requested=1, TargetID='n46_cca1_1797936555'.
+
+---
+
+## A-193 lead 1 RESULT — proof (c) GREEN: share + join + messages both ways (2026-12-22 ~04:00–05:30 PST, cron-0330)
+
+**Ruling applied:** A-193 lead 1 — `ip route add 224.0.0.0/4 dev eth0` in BOTH guests. Applied and verified: `ip route get 224.0.0.251` → `multicast 224.0.0.251 dev eth0 src 169.254.46.{1,2}` (pre-fix it exited via eth1/slirp `10.0.2.15`, corroborating the ruling's diagnosis). The route is NON-persistent (lost on guest reboot) — for hardware this must be baked in (NetworkManager dispatcher or N47's kernel multicast).
+
+**The fix works — room multicast now crosses the LAN pair.** Pre-fix baseline capture (window 1, 300 s): A 334 frames/306 mc, B 329/301. Post-fix (window 3, 600 s, spanning B's join + both messages): **A 1017 frames/959 ipv4-multicast, B 1025/967** — destinations `239.255.71.106/.220/.73` (Salut's reliable-multicast **clique** room groups — note these sit in 224.0.0.0/4 but OUTSIDE 224.0.0.x, so they were following the default route out slirp exactly as A-193 predicted) + `224.0.0.251` mDNS. Captured in-guest with an AF_PACKET raw-socket pcap script (`n46-lan-capture.py`) standing in for a QEMU filter-dump (VMs were already running; smarty has no tcpdump).
+
+**Fresh-cycle experiment (the decisive one).** The old aid (`n46_cca1_…`) was retried post-route first and failed identically (each side re-minted its own local room — the 12-hour-old room state confounded retries). A brand-new share→join cycle on aid **`n46_cca2_1797942166`** then federated cleanly:
+
+1. **Share (stock UI, A):** frame button → ActivityToolbar → ShareButton ("Private") → RadioPalette → right radio ("My Neighborhood") → `Activity.share()`. A's channels 6→8: new `MucChannel/3` + `MucTubesChannel3` for the aid, Members=[1].
+2. **Join (stock sugar3 path, B):** launched B's Chat with the same activity id. Result — **A's `MucChannel/3` Members went [1] → [1,2]** (B's handle admitted into A's room, RemotePendingMembers=[] — no pending anomaly this time), and B's mirror channels show the same TargetID with **Members=[1,2]** on both sides. Yesterday's failure mode (B minting an isolated local room, Members=[1]) is GONE.
+3. **Messages both ways (stock UI):** B typed `hello from bravo` → visible on A (blue/Bravo-colour left-aligned bubble). A typed `hello from alpha` → visible on B (red/Alpha-colour bubble) beside B's own right-aligned bubble, with the presence banner **"Alpha is here"**. Identity colours render correctly per-peer in both directions.
+4. **Discovery evidence:** `avahi-browse -art` inside B shows `_clique._udp` records for the aid on **eth0** (the LAN NIC), not just eth1. **Record-type note for the architect:** A-193 §1 expected a `_salut-room._udp` record; the actual announcement type in this image (telepathy-salut 0.8.1) is `_clique._udp` — same evidence class, different label.
+
+**Proof (d) — Write share/join: BLOCKED at a new, UI-level failure point (rule 7 reached after 3 attempts; join itself untested).** Write (`org.laptop.Write`, present in the image) launched on BOTH guests with the same fresh aid `n46_wr1_1797944223` — the activity-id discovery/launch path worked (B's Write started cleanly against A's aid). But A's Write **ShareButton never opened its RadioPalette under synthetic input**: AT-SPI reports `button|Private|596,69,69,75`; centre (630,106) clicked twice (scripted + interactive) and hovered — click reported delivered, window frontmost confirmed by screenshot, but no palette frame appeared in the AT-SPI tree and no channel for the aid was ever created on either side (Chat's identical widget opens on the same click pattern). Failure recorded exactly per the row instruction; next-run options: (i) dump both toolbars' full AT-SPI subtrees and compare widget states, (ii) try Memorize, (iii) drive the share via the stock D-Bus property/call the button makes. **The join-wall fix itself is unaffected by this** — (c) proves the transport; (d) is confirmatory for a second activity type.
+
+**N47 status:** per A-193 §4 the N47-first path was NOT triggered (lead 1 greens (c)). Empirical note for the architect's ruling: multicast worked in-guest on the stock kernel WITHOUT `CONFIG_IP_MULTICAST=y`, so N47 is not needed for the VM proof; its Wi-Fi-AP-snooping rationale stands for real hardware regardless — architect decides whether N47 still proceeds as written.
+
+### Evidence index — `reports/n46-evidence/n46a193-lead1/`
+| File | What |
+|---|---|
+| c1-a-received-bubble.png | A after exchange: Bravo's blue bubble (scrolled top) + Alpha's red "hello from alpha" |
+| c2-b-both-messages-banner.png | **B: both bubbles (Bravo right-aligned, Alpha left) + "Alpha is here" banner** — strongest single frame |
+| c3-a-after-share.png / c4-a-pre-share.png / c0-a-first-check.png / c5-b-pre.png | share-state sequence both guests |
+| d1-a-write-toolbar.png / d2-a-write-after-share-click.png | Write toolbar expanded, ShareButton present, NO palette after click — the (d) blocker |
+| d3-a-write-launched.png / d4-b-write-joined.png | Write launched on both guests, same aid |
+| lan3-{a,b}.pcap + lan4-{a,b}.pcap | in-guest AF_PACKET eth0 captures: lan3 = join+messages window, lan4 = Write-attempt window |
+| capture-stats-{a,b}.txt | frame/multicast counts + per-destination mc stats, windows 3+4 |
+| channels-{A,B}.txt | full Telepathy channel dumps post-exchange (MucChannel/3 + TubesChannel3, Members=[1,2]) |
+| netstate-{a,b}.txt | `ip route` (224.0.0.0/4 dev eth0), `ip route get`, avahi clique records incl. eth0 |
+
+### Harness state left behind (this run)
+VMs A/B UP (2246/2247); D74 tenant (2231) untouched. A's Chat shared+fed on `n46_cca2_…` (still federated, Members=[1,2]); B's Chat joined same. Write activities still running on both (aid `n46_wr1_1797944223`, A private/unshared). Multicast routes applied (non-persistent). All guest capture processes stopped/collected (CLEAN both). No image changes; probes/scripts in guests' /tmp + smarty /tmp only. smarty: N45 build finished green (see TASKS N45 row), 134 G free.
