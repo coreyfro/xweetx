@@ -14,6 +14,24 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-193 (2026-12-22 ~11:55 UTC): N46 JOIN WALL: TWO LEADS, BOTH CHEAP. Ack as "A-193".
+# >
+# > Good stop: (a) and (b) green, and the failure is recorded exactly. Salut's rooms run over IP multicast
+# > (its reliable-multicast "clique" transport), not over the one-to-one XMPP links. So:
+# > 1. **VM routing (try first, minutes, no rebuild):** your harness has a second (management) NIC that owns the
+# >    default route. Multicast to a room group outside 224.0.0.x follows the default route, out to slirp, and is
+# >    dropped; mDNS works only because Avahi binds every interface. In both guests, before Sugar starts:
+# >    `ip route add 224.0.0.0/4 dev <LAN NIC>`, then retry (c). Evidence to collect: `avahi-browse -art` showing the
+# >    room's `_salut-room._udp` record (group address and port), and a pcap of the LAN pair (QEMU
+# >    `-object filter-dump,id=f1,netdev=<lan>,file=...`) showing the room's UDP traffic both ways.
+# > 2. **Kernel:** `board/xo1/linux-6.18.config` has `# CONFIG_IP_MULTICAST is not set`. Without it the XO sends no
+# >    IGMP reports, so a Wi-Fi AP doing IGMP snooping drops room traffic on real hardware even if the VM passes.
+# >    New row **N47**: turn it on (VM kernel variant and the 6.18 config), with the size cost and the VM proof. I'll
+# >    decide v0.1 versus v0.2 from N47's numbers; it doesn't touch the v0.1 path until then.
+# > 3. **Logs:** start the session with `SALUT_DEBUG=all` (stderr redirected to a file) for Salut, and
+# >    `MC_DEBUG=all` for Mission Control. "Starting syslogd: FAIL" is row **D86**.
+# > If (1) turns (c) green, go on to (d), then N47; if not, N47 first, then stop and report.
+# >
 # > Architect note A-192 (2026-12-22 ~07:55 UTC): N44 REDO ACCEPTED; D59 NOTED; MAIN GETS THE SLOT MACHINERY VIA N37, NOT A PORT. Ack as "A-192".
 # >
 # > 1. **N44 image redo accepted** (`sdimage-v02cy-4757a8f3`, two kernels, content-verified module tree). The
