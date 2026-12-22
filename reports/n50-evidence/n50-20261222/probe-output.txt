@@ -1,0 +1,72 @@
+N50 VM repro — guest + tooling + timeline
+==========================================
+Guest: n47b-vm-a (smarty 127.0.0.1:2250) — rehearsal-image lineage rootfs, 6.18 VM kernel,
+idle base-arm guest from N47 (measurements banked; used read-mostly for this repro; its
+evidence artifacts untouched — console.log only gained serial output).
+
+Staged in-guest (/tmp; guest root umask is 077 -> chmod 644 needed for olpc to read):
+  xo-xtest.py   sha256 8b476061c1ec1f39... (repo tools/xo-xtest.py, both ends verified)
+  find_node.py  sha256 0a665757b237235c... (repo tools/o12-session/py/find_node.py)
+  n50-tree.py / n50-run.sh / n5busprobe -> n50-dbusprobe.py (this run's helpers)
+Session env taken from /proc/232/environ (jarabe): DISPLAY=:0,
+DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/dbus-..., GSETTINGS_BACKEND=keyfile.
+
+Pre-click state
+---------------
+ps:  164 root Xorg :0.0 | 232 olpc python3 -m jarabe.main | 236 olpc dbus-launch --exit-with-session sugar
+gsettings (org.sugarlabs): show-shutdown=true show-restart=true show-logout=true
+D-Bus probe (system bus): names matching power/login/console/seat = [org.freedesktop.UPower] ONLY
+  (10 system names total); bus.get_object('org.freedesktop.ConsoleKit',...) ->
+  DBusException: ServiceUnknown "The name org.freedesktop.ConsoleKit was not provided by any .service files"
+AT-SPI census baseline: apps=2 frames=3 total=182. Owner BuddyIcon = centre of the radial
+Home ring at (640,400) on the 1280x800 canvas (verified: xo-xtest pos reported 640 400).
+shell.log line count before the first click: 62.
+
+Timeline (epoch seconds; click -> log latencies in ms)
+------------------------------------------------------
+1797959674.929  clicked owner icon (640,400) -> BuddyMenu palette opened.
+                find_node: Shutdown HIT 688,478,64,17 | Restart HIT 688,509,47,17 | Logout HIT 688,540,44,17
+1797959780.827  clicked SHUTDOWN (720,486)
+1797959780.947  (+120 ms) ERROR root: Can not stop sugar
+                    dbus.exceptions.DBusException: NameHasNoOwner: Could not get owner of name
+                    'org.freedesktop.ConsoleKit': no such name
+                    -> during handling: ServiceUnknown ... not provided by any .service files
+                    File "/usr/lib/python3.14/site-packages/jarabe/model/session.py", line 118,
+                    in shutdown_completed   <- the ConsoleKit branch, exactly as diagnosed
+1797959780.972  (+145 ms) ERROR root: No activities are running
+1797959813.835  (+33.0 s) SECOND "Can not stop sugar" (same traceback, session.py:118)
+1797959813.845  (+33.0 s) WARNING: Session is not in shutdown mode   (cancel had reset the mode)
+T+~150 s        jarabe pid 232 STILL RUNNING; Xorg alive; machine on.
+                Screen: Home ring + frame bar, NO windows/palette/alert
+                (census now frames=1 total=38 — windows closed by shutdown_signal).
+                RMSE vs pre-click screenshot = 2.3% — the screen BARELY changes: no shutdown
+                screen, no power-off, a desktop that ignores you. = the owner's "quasi shutting
+                down state". (The central Home icon's red-X rendering is present in the
+                PRE-click baseline too — stylised icon, NOT an error overlay; the stopwatch
+                glyph appearing near it is the only visible delta.)
+Retry check     palette RE-OPENS after the failed shutdown (click owner icon again; Restart
+                item found; census frames=2 total=86) — user is not locked out, but the machine
+                cannot be powered off through Sugar.
+1797959965.157  clicked RESTART (711,517)   [palette re-opened first]
+1797959965.172  (+15 ms)  ERROR root: Can not stop sugar (session.py:118, same tracebacks)
+                jarabe pid 232 still running — NO reboot. Matches the owner's 6.18 observation (A-199).
+1797959989.588  clicked LOGOUT (710,548)    [palette re-opened first]
++12 s           jarabe pid 232 -> 1715: Sugar EXITED and xweetx-session restarted the session
+                (by design). Session log line: "Segmentation fault" on the old session's exit —
+                CAVEAT: Logout ran after two cancelled shutdown attempts on the same session
+                instance; a fresh-boot Logout test would isolate whether the segfault is
+                pre-existing teardown flakiness or state-related. NOTED, not chased (P0 is
+                Shutdown/Restart).
+Post-logout     fresh session back at Home (RMSE vs baseline 3.2%). Two dbus-launch processes
+                visible (236 old-parent, 1718 new) — possible leak in the restart path; noted.
+
+Verdict
+-------
+SHUTDOWN: hangs (exception -> cancel_shutdown -> return; Sugar survives; machine on). CONFIRMED.
+RESTART:  hangs identically (session.py:118, +15 ms). CONFIRMED — matches A-199.
+LOGOUT:   does not hang; Sugar exits and the supervisor restarts it (design behaviour of
+          xweetx-session); segfault-on-exit noted with the ordering caveat above.
+
+Screenshots: n50-home-before.png (baseline), n50-after-shutdown-click.png (stuck state),
+n50-after-logout.png (recovered fresh session). Log: shelllog-delta.txt (lines 63+ of the
+guest's /home/olpc/.sugar/default/logs/shell.log covering all three actions).

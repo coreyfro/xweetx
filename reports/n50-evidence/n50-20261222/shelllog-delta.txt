@@ -1,0 +1,54 @@
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+
+(main.pyc:1715): Gtk-WARNING **: 17:19:58.746: Could not find the icon ''. The 'hicolor' theme
+was not found either, perhaps you need to install it.
+You can get a copy from:
+	http://icon-theme.freedesktop.org/releases
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 654, in msg_reply_handler
+  File "/usr/lib/python3.14/site-packages/jarabe/model/buddy.py", line 181, in __error_handler_cb
+RuntimeError: org.freedesktop.DBus.Error.UnknownMethod: Method "GetInterfaces" with signature "" on interface "org.freedesktop.Telepathy.Connection" doesn't exist
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 654, in msg_reply_handler
+  File "/usr/lib/python3.14/site-packages/jarabe/model/neighborhood.py", line 225, in __error_handler_cb
+RuntimeError: Error when calling dbus.GetInterfaces: org.freedesktop.DBus.Error.UnknownMethod: Method "GetInterfaces" with signature "" on interface "org.freedesktop.Telepathy.Connection" doesn't exist
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 654, in msg_reply_handler
+  File "/usr/lib/python3.14/site-packages/jarabe/model/buddy.py", line 181, in __error_handler_cb
+RuntimeError: org.freedesktop.DBus.Error.UnknownMethod: Method "GetInterfaces" with signature "" on interface "org.freedesktop.Telepathy.Connection" doesn't exist
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 654, in msg_reply_handler
+  File "/usr/lib/python3.14/site-packages/jarabe/model/neighborhood.py", line 225, in __error_handler_cb
+RuntimeError: Error when calling dbus.GetInterfaces: org.freedesktop.DBus.Error.UnknownMethod: Method "GetInterfaces" with signature "" on interface "org.freedesktop.Telepathy.Connection" doesn't exist
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 654, in msg_reply_handler
+  File "/usr/lib/python3.14/site-packages/jarabe/model/buddy.py", line 181, in __error_handler_cb
+RuntimeError: org.freedesktop.DBus.Error.UnknownMethod: Method "GetInterfaces" with signature "" on interface "org.freedesktop.Telepathy.Connection" doesn't exist
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 654, in msg_reply_handler
+  File "/usr/lib/python3.14/site-packages/jarabe/model/neighborhood.py", line 225, in __error_handler_cb
+RuntimeError: Error when calling dbus.GetInterfaces: org.freedesktop.DBus.Error.UnknownMethod: Method "GetInterfaces" with signature "" on interface "org.freedesktop.Telepathy.Connection" doesn't exist
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 654, in msg_reply_handler
+  File "/usr/lib/python3.14/site-packages/jarabe/model/buddy.py", line 181, in __error_handler_cb
+RuntimeError: org.freedesktop.DBus.Error.UnknownMethod: Method "SetProperties" with signature "a{sv}" on interface "org.laptop.Telepathy.BuddyInfo" doesn't exist
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 654, in msg_reply_handler
+  File "/usr/lib/python3.14/site-packages/jarabe/model/neighborhood.py", line 225, in __error_handler_cb
+RuntimeError: Error when calling dbus.GetInterfaces: org.freedesktop.DBus.Error.UnknownMethod: Method "GetInterfaces" with signature "" on interface "org.freedesktop.Telepathy.Connection" doesn't exist
+
