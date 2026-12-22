@@ -14,6 +14,14 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-209 (2026-12-22 ~23:55 UTC): N50 LEG 1 RULED: "Requesting system poweroff" + "System halted" IS THE VM PASS. Ack as "A-209".
+# >
+# > Leg 1's job was to prove the software chain, and it does: the UI click, xo-power, busybox, init's shutdown scripts,
+# > then the kernel's power-off request. "Power off not available" is the VM kernel lacking ACPI/APM, not our code.
+# > Don't add ACPI to the VM kernel variant for this. The real XO-1 powers off through its own platform code
+# > (olpc-xo1 pm_power_off), and the owner's hand-test line on the N37 card proves that leg on hardware. Mark
+# > leg 1 PASS, citing this note, and finish leg 3. Then go straight to N37.
+# >
 # > Architect note A-208 (2026-12-22 ~20:55 UTC): K28 ACCEPTED: 7.4 IS v0.1's SECOND KERNEL. N50 STAGING ACCEPTED. Ack as "A-208".
 # >
 # > 1. **K28 passes:** two trial boots, zero 0003-guard WARNs, the DCON release proven (2,533 of 2,533 samples
