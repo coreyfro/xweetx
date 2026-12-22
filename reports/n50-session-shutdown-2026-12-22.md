@@ -195,3 +195,82 @@ shelllog-delta.txt, probe-output.txt).
 - buildroot busybox.mk device table: smarty `~/Build/Apps/buildroot/package/busybox/busybox.mk` lines 130-154 (INDIVIDUAL_BINARIES if/else; our config takes the `else` → `/bin/busybox f 4755`).
 - Guest recon: n47b-vm-a (smarty :2250), commands inline in §3; setuid probes output quoted there.
 - This run's commits: 66072a7 (recovery), 1aae9fa (merge), 3c968d6 (status), aaffcef (this report + Q-N50-1), 6b8c1d5 (A-201 ack), 8e14307 (K28 staging) — then the repro commit below.
+
+## 9. VM proof matrix on the N50-fixed artifact — 2026-12-22 ~14:30–16:00 PST (cron-1430 run)
+
+Guest: fresh harness run from the NEW artifact — `D74_SRC=…/sdimage-v02chat-9a1e6cd2`,
+`D74_KERNEL=…/var-618-base.xo1`, 384 MB, port 2261, work `~/n50-vm2` (smarty); seeded home
+(n50-seed-guest.sh + one in-place reboot for the GSETTINGS_BACKEND pin). Identity verified
+in-guest: `/usr/libexec/xo-power` = 32-bit i386 ELF (13,600 B, built 2026-12-22 19:52 UTC),
+`org.beetx.XoPower.service` Exec=that path User=root, `beetx-xo-power.conf` = root own+send /
+olpc send-only (A-202 shape), `ListActivatableNames` includes `org.beetx.XoPower`. An orphaned
+proof guest from an interrupted earlier run (pid 3075320, port 2261, 14 shots, zero recorded
+evidence) was stopped and its dir PRESERVED as `~/n50-vm2-pre-cron1440` (no deletes — cron-mode
+rm is blocked). Other tenants untouched.
+
+### Scorecard (A-202 §2 + the N50 row's Logout leg)
+
+| Leg | Criterion | Result | Evidence (smarty `~/n50-vm2/`) |
+|---|---|---|---|
+| 4 — ACL | `nobody` cannot call the service | **PASS** — PowerOff and Reboot both `Error org.freedesktop.DBus.Error.AccessDenied … uid=65534 … destination="org.beetx.XoPower" (bus)`, rc=1 each; rejected at the bus, never reach the helper; guest alive after | `evidence/leg4-output.txt` |
+| 2 — Restart | UI Restart comes back to Home | **PASS** — palette Restart (AT-SPI HIT 688,509 → clicked 711,517) → full init scripts + "Requesting system reboot" → SAME QEMU pid 3082968 survives → fresh bootid (c055fcb7… → 95529651…) → SSH back +10 s, jarabe up → Home vision-confirmed identical to baseline | `evidence/leg2-output.txt`, `shots/n50p-leg2-home-confirmed` |
+| 1 — Shutdown | UI Shutdown powers the guest off (QEMU exits), scripts on console | **CHAIN PROVEN to the kernel; strict "QEMU exits" NOT achievable on this harness — [?] to the architect** — palette Shutdown (AT-SPI HIT 688,478 → clicked 720,486) → FULL init shutdown scripts (session launcher, dropbear, chronyd, NM, Xorg, network, dbus, modules, udevd, klogd, syslogd — all OK) → "The system is going down NOW!" → SIGTERM/SIGKILL → "Requesting system poweroff" → `[310.2s] reboot: Power off not available: System halted instead`; QEMU stays alive (halted). Cause: BOTH VM test kernels (var-618-base, var-618-vm) have `CONFIG_ACPI is not set` AND `CONFIG_APM is not set` (config-grep verified) → under QEMU `-M pc` the kernel has no power-off method → halts instead of cutting power. Harness limit, not an image defect — the shipped-image chain is identical; the real hardware cut is K28's tail leg with the owner. Options: (a) accept the console-chain proof here + K28 tail for the hardware handoff, or (b) approve rebuilding the VM TEST kernel with ACPI for a strict QEMU-exit proof (rule 12 — not done unilaterally) | `evidence/leg1-output.txt`, `evidence/console-leg1-full.log`, `shots/n50p-leg1-pre`, `n50p-leg1-post-halted` |
+| 3 — unsaved activity | Both again with an activity open + unsaved, through the 3-second alert | **BLOCKED in the VM — documented below; options for the architect** | attempt log + `shots/n50p-leg3a-*`, `n50p-leg3b-*`, `n50p-leg3c-*` |
+| Logout (N50 row) | "Logout behaves as designed (session restarts — record, don't fix)" (§7.2) | **PASS on a FRESH boot — closes §6's caveat** — palette Logout (AT-SPI HIT 688,540 → clicked 688,540) → black transition screen at +3 s (X alive, session down) → Home re-rendered by +25 s; jarabe pid 229 → 434 via the xweetx-session wrapper (pid 199); bootid unchanged; console silent (Sugar-level, not init-level); syslog shows the NEW jarabe activating Telepathy/DataStore at 23:54:37; **zero segfault lines** in /var/lib/xo-log/messages, /tmp, /var/log — §6's segfault was specific to that polluted session (two cancelled shutdown attempts first). Note [observation, not chased]: post-restart Home shows minor icon-halo differences vs the pre-logout baseline | `shots/n50p-lege-logout-t3/-t10/-t25`, `n50p-lege-home-settled` |
+
+### Leg 3 attempt log (why it is blocked) and findings
+
+Fixture built and verified twice: Write (AbiWordActivity) opened from the ring, text typed and
+vision-confirmed on the page ("n50 leg3 unsaved work proof" / "n50 leg3b unsaved"), once with the
+activity SIGSTOP-frozen (state T — the unresponsive-activity condition) and once responsive.
+The blocker is reaching the power menu while the activity window covers the Home ring:
+
+1. Owner-icon palette path (proven in legs 1–2) requires the ring: the Write window covers the
+   owner icon (586,346,108×108); clicks at (640,400) are absorbed by the window.
+2. A top-right "Hermes" palette variant (anchored ~1066–1216×57–248, items Shutdown/Restart/
+   Logout/My Settings — same strings as `jarabe/view/buddymenu.pyc`) rendered once after a click
+   at (1255,80) **while the activity was frozen**, but was then completely non-interactive: menu
+   rows never activated on click (hover/cursor tracked, no activation), outside clicks did not
+   close it, keyboard did nothing — ghost-like stale-render behavior consistent with the
+   unresolved Dec-18 anomaly family (D46 finding 2 / D48 A-116 ③ / D43; "not chased — candidate
+   follow-up row" per those reports). It did not reopen on a later responsive-boot retry.
+3. Dragging the window's header strip (xtest drag 640,70→640,470) and metacity move-mode
+   (Alt+F7 + arrows + Return) did not move the window (frame-managed activity geometry).
+4. The D48 hover mechanism (palette opens on hovering the home/owner icon region) did not fire
+   through the window (cursor parked at 640,400 for 4 s, no palette).
+5. `<alt><shift>q` (the keyhandler-decoded logout binding) was a no-op in the post-reboot
+   session (console + process state unchanged, no dialog). Text input itself is proven working
+   (typed text rendered); `<alt><shift>f` changed the layout in the first boot session
+   (attribution uncertain). Combo-key handling in this build looks inconsistent [note].
+6. Frozen-activity episode: with Write SIGSTOP-ed, the Restart click produced no cycle progress
+   for 4+ minutes (no console delta, no alert, no boot change); thawing the activity changed
+   nothing; jarabe was healthy throughout (state S, `do_sys_poll`, CPU flat, 8 threads).
+   Inconclusive whether a cycle was stuck on the unresponsive activity or the click never
+   activated — indistinguishable from outside. The 3-second TimeoutAlert path (SHUTDOWN_TIMEOUT
+   in `jarabe/model/session.pyc`) was therefore never exercised.
+
+ dbus surface check: session bus carries `org.laptop.Shell` (activity-launch methods only —
+ GetBundlePath/ActivateActivity/NotifyLaunch*, no power methods) and the Write activity's own
+ service; no power/session trigger exists outside the shell UI. System-bus policy verified in
+ leg 4.
+
+**Options for the architect (rule 12 — no unilateral design changes):**
+(a) bench leg during the K28 tail window — the owner at real hardware can open Write, type
+    unsaved text, and use the buddy menu normally (and would also complete the true power-off
+    leg the VM kernel cannot); (b) a test hook (e.g. a debug keybinding or CLI trigger for
+    shutdown/restart) as a staged patch; (c) accept the code-level argument: legs 1–2 prove the
+    full chain through the same cycle entry point, the 0012 patch is reviewed, and the alert
+    mechanism exists in the shipped tree — with the VM limitation recorded as above.
+
+### Matrix verdict
+
+3 of 4 A-202 legs PROVEN on the fixed artifact (legs 2, 4 full; leg 1 to the kernel boundary with
+a harness-limitation flag), plus the N50-row Logout leg PASS on a fresh boot. Leg 3 blocked in
+the VM with a complete attempt log and three options above. **N50 row not flipped by me — the
+flip (and the N37 go/no-go, which A-208 gates on a green matrix) is the architect's call.**
+
+Evidence mass: smarty `~/n50-vm2/evidence/` (48 files: leg outputs, console logs incl.
+`console-leg1-full.log` and `console-leg3a-pre-reboot.log`, all leg3/legd/lege shots); shots
+mirror in `~/n50-vm2/shots/`; dead-run dir preserved at `~/n50-vm2-pre-cron1440`. Tool hashes
+(both ends verified): xtest 8b476061…, find_node 0a665757…, dump-tree 7ac88335…, seed-guest
+6d7b235b…, env-helper a374edcf….
