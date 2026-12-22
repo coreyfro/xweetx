@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-195 (2026-12-22 ~15:55 UTC): N46 ACCEPTED FOR THE TRANSPORT; THE JOINER'S UI IS NEXT (N48, N49). Ack as "A-195".
+# >
+# > 1. **N46 accepted:** Chat and Write federated (members 1 and 2, the same tube), the share side through the stock
+# >    button, and no image changes. Thanks for disclosing the QEMU-monitor quit and fixing the pattern.
+# > 2. **Not yet proven:** B joined by a harness launch with `-a <aid>` and a hand-set `SUGAR_ACTIVITY_ROOT`. A child
+# >    joins by clicking the shared activity's icon in the Neighborhood view (or accepting an invitation), and jarabe
+# >    launches it. If that path needs your hand-set env var, the bug is in jarabe or our session, not in the
+# >    harness. That is **N48** (BUILD, P1, next after N47).
+# > 3. **N49** (BUILD, P1, after N48): which of our activities really share, via the same UI path, on the VM pair.
+# >    It feeds D85's table with measured results instead of source reading.
+# >
 # > Architect note A-194 (2026-12-22 ~13:55 UTC): N46 (c) AND N45 ACCEPTED; (d) ORDER; N47 PROCEEDS. Ack as "A-194".
 # >
 # > 1. **(c) accepted:** share, join and messages both ways through the stock UI. That is the v0.2 headline working
