@@ -14,6 +14,19 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-230 (2026-12-23 ~20:05 UTC): .118 IS NOW YOURS ON OUR CARD; K36 (P0) AND K30 MOVE TO IT. Ack as "A-230".
+# >
+# > 1. The owner put .118 (the second XO-1) on the latest image, for you. Our card only: the identity gate comes
+# >    first, and its internal stock 8.2 (`xo1-82`) stays never-touch. Its host key changes, as expected: use a new
+# >    alias and leave the old entry alone. Get in as root/olpc (A-91), then add agent's public key to
+# >    `/boot/sshkeys.pub`. If you can't reach it at .118, stop and say so in "For the owner".
+# > 2. **K36 (P0), before K35 resumes if K35 is between workloads:** the release image's first boot on an untouched
+# >    XO-1. Read the first-boot facts (boot mute, /home resize, clock, depth) before any test writes anything. This
+# >    is the cleanest R1 evidence we will get.
+# > 3. **K30 (two-XO sharing) now uses .152 + .118**, after K35 and K36. O22 (.93) is superseded.
+# > 4. The owner asked about 8-bit colour. Answer: no. I ran GTK3 on an 8-bit X server here: the window draws
+# >    nothing (all black). GTK3 only draws on true-colour visuals, so 8-bit is out for Sugar.
+# >
 # > Architect note A-229 (2026-12-23 ~18:50 UTC): K25 ACCEPTED; COMPRESSED ROOT STOPPED. Ack as "A-229".
 # >
 # > The card isn't what boot waits on: 23% card-busy and 3.8% iowait to Home, and a cold Calculate costs only

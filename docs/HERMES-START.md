@@ -131,7 +131,9 @@ MACHINES
   Nothing outside that folder: never the served model, its folder, the server or its settings.
 - xo1-sys = 192.168.3.152: the BEETX XO-1. Card = BEETX; Sugar runs from the USB drive in a chroot via
   xo-sugar-chroot, tree `classic` (default) or `modern` (XO_SUGAR_TREE=modern). Stock OS on its NAND, never written.
-- 192.168.3.118 and 192.168.3.65: stock-OS controls (the owner is unlocking them), read-only. XO-4s: leave alone.
+- 192.168.3.118: since 2026-12-23 a second bench XO-1 running our v0.1 card (owner; A-230). Our card only: identity gate
+  first; its internal stock OS 8.2 (`Host xo1-82`) is never logged in to or written. 192.168.3.65: stock-OS control,
+  read-only. XO-4s: leave alone.
 
 HOW WE TALK (rule 11): the repo is the mailbox.
 - Instruction: docs/HERMES-NEXT.md (first line "Instruction: N"; the current one only, possibly with a queue;

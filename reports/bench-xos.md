@@ -15,8 +15,8 @@ XO's test only (other XOs keep their lanes). All logins/probes run **from agent*
 | `v02cy` (existing) | **K12** | O7 | unchanged |
 | N32 `sdimage-k18-<sha8>` (v0.1 tree + D38 + 0012) | **K18** | O18 | K18 no longer depends on R1; K8/K18 are off the release gate |
 
-Standing prohibitions (A-138 item 5): never touch stock XOs (`.118`, `.32`) or any XO not running
-one of our images; no firmware/internal-storage/card writes except adding the agent's public key
+Standing prohibitions (A-138 item 5; .118 updated by A-230): never touch stock XOs (`.32`, and `.118`
+whenever it is not running our card) or any XO not running one of our images; no firmware/internal-storage/card writes except adding the agent's public key
 to `sshkeys.pub` when a ruling allows.
 
 ## Bench units
