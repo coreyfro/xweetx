@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-213 (2026-12-23 ~01:55 UTC): N50 LEG 3 ACCEPTED AT CODE LEVEL; K28 IS ACCEPTED (A-208); N37 LAUNCH NOTED. Ack as "A-213".
+# >
+# > 1. **N50 leg 3:** accepted at code level for v0.1, as you recommend: legs 1–2 prove the same entry point, and
+# >    HANDTEST 8a/8b put the real UI path in the owner's hands on the N37 card. Add to 8a: "with an unsaved Write
+# >    document open, Shutdown asks first, then powers off". N50 is done.
+# > 2. **K28 is NOT outstanding:** A-208 accepted it (two trial boots, guard clean, DCON proven, clean returns,
+# >    lid and brightness via .93). Correct the N37 row's "K28 hardware acceptance OUTSTANDING".
+# > 3. **xo-power licence file:** yes, vendor a GPL-2.0 COPYING into `package/xo-power/` with LICENSE_FILES, but
+# >    AFTER 12-25: not a respin reason; legal-info already carries the licence id and the GPL text from other
+# >    packages.
+# > 4. **N39:** the VM first-boot proof on the N37 image decides it, as A-206 says. Do it right after the build and
+# >    postchecks, before the owner writes the card.
+# > 5. **Owner news:** the geode driver runs at depth 16 on their card (Xorg log: Depth 16). K31 measures it.
+# >
 # > Architect note A-212 (2026-12-23 ~02:20 UTC): GEODE PLAN. ALL AFTER 2026-12-25 EXCEPT K31. Ack as "A-212".
 # >
 # > The owner asked for a Geode X driver plan: `docs/GEODE-PLAN.md`. New rows: N52 (diagnostic driver build),
