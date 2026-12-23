@@ -51,6 +51,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Why Hermes went quiet (2026-12-23, no push after 10:36 PST):** most likely the laptop. Hermes's model has been served from luthic since 12-17, and the owner reports luthic crashed. Fix: restart the model server on luthic (or move it to smarty), then restart Hermes with the prompt in `docs/HERMES-START.md` section 5.
 - **Your call: v0.1 goes 16-bit; kernels stay as tested** (6.18 default + 7.4). I added the 16-bit file to the build, the same one you and K31 ran. Hermes respins as N56; only that file may differ from `60f43006`. Write the N56 image for the final hand-test card.
 - **16-bit vs 24-bit measured (K31).** At 16-bit the XO-1 draws about **2× faster** and reaches Home about 3.5 s sooner; activities launch equally fast. v0.1 ships 24-bit as built; v0.2 will make 16-bit the XO-1 default (N55).
 - **v0.1 final candidate: `60f43006`** (12-23 morning). It has both fixes: sound on at boot and TurtleBlocks programs run. Checked file by file against the last image: only TurtleBlocks' three files changed. The release files on smarty are re-cut in `output/release-v0.1-n54/`. Your hand test on `651d816f` still counts; if you haven't written a card yet, write `60f43006`.
