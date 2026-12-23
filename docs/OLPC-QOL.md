@@ -28,7 +28,7 @@ The release column is the architect's proposal: v0.1 means "check it in tomorrow
 | 10 | **Sleep between keystrokes** with the picture held by the DCON: the XO-1's battery trick | Missing (kernel pieces present, nothing asks for sleep) | v0.2, the biggest power item |
 | 11 | **Dim, then sleep, when idle** | Missing | v0.2, with #10 |
 | 12 | **Battery icon in the Frame** with charge level and charging state | Untested | v0.1 hand test (look) |
-| 13 | **Low-battery warning, then a clean shutdown** before the battery dies | **Partly (found 12-23):** Sugar already shuts down at 5% on battery (after a 90 s boot grace), but with no warning beyond a badge, and before N50 that shutdown hung. Untested on hardware | v0.2 patch staged (`patches/v0.2/sugar3/0013`): "Battery low" at 15%, then "Battery almost empty" and a one-minute countdown the charger cancels; 8/8 native tests |
+| 13 | **Low-battery warning, then a clean shutdown** before the battery dies | **Partly (found 12-23):** Sugar already shuts down at 5% on battery (after a 90 s boot grace), but with no warning beyond a badge, and before N50 that shutdown hung. Untested on hardware | v0.2 patch staged (`patches/v0.2/sugar3/0014`): "Battery low" at 15%, then "Battery almost empty" and a one-minute countdown the charger cancels; 8/8 native tests |
 | 14 | **Shutdown/Restart from Sugar's menu** | Fixed in the v0.1 rebuild (N50) | v0.1 hand test 8a/8b |
 
 ## Keys and input
