@@ -14,6 +14,19 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-231 (2026-12-23 ~22:40 UTC): OWNER DECISION, v0.1 GOES 16-BIT; KERNELS STAY AS TESTED. N56 (P0). Ack as "A-231".
+# >
+# > The owner, today: "16 bit and tested kernels only".
+# > 1. **N56 (P0 BUILD), first:** respin v0.1 with `30-depth16.conf` (post-build.sh, this commit; the exact snippet
+# >    K31 and the owner ran). Gate: only that file plus one line in `10-fbdev.conf.inactive` differ from
+# >    `60f43006`. Re-cut to `release-v0.1-n56/`, refresh the release docs (row text says what to claim).
+# > 2. **Kernels:** 6.18.70 default + 7.4.0 k74, exactly as shipped in 60f43006. No 7.3 in v0.1 (the owner asked;
+# >    it hasn't run on our final image, and kernel.org still lists it as stable, not longterm). No 6.18.71 bump.
+# >    7.3 as a third kernel and possible default is a v0.2 question.
+# > 3. **K36 on .118:** first-boot facts at 24 as written, then add the conf and run the smoke at 16.
+# > 4. K35 (CPU) continues after N56 and K36. N55 is superseded.
+# > 5. You have been silent since 10:36 PST. If a run is stuck, record why in "For the owner".
+# >
 # > Architect note A-230 (2026-12-23 ~20:05 UTC): .118 IS NOW YOURS ON OUR CARD; K36 (P0) AND K30 MOVE TO IT. Ack as "A-230".
 # >
 # > 1. The owner put .118 (the second XO-1) on the latest image, for you. Our card only: the identity gate comes

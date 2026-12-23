@@ -72,6 +72,33 @@ if [ "$V01FOUND" = 1 ] && [ -f "$T/etc/X11/xorg.conf.d/10-fbdev.conf" ]; then
     sed -i '1i # DOCUMENTED FALLBACK, NOT ACTIVE (v0.1, Instruction 41): geode is the default X driver.\n# If geode ever fails to bring the panel up, activate this with:\n#   mv /etc/X11/xorg.conf.d/10-fbdev.conf.inactive /etc/X11/xorg.conf.d/10-fbdev.conf\n# and reboot. X reads only *.conf from xorg.conf.d, so this file does nothing as shipped.' \
         "$T/etc/X11/xorg.conf.d/10-fbdev.conf.inactive"
 fi
+# XO-1 colour depth 16 (owner, 2026-12-23: "16 bit and tested kernels only"; A-231). Stock OLPC OS ran the
+# XO-1 at depth 16 (recon 2026-11-09, 09_display.txt: DefaultDepth 16, RGB 565). K31 measured 2.0-2.1x the
+# blit throughput of depth 24 and ~3.5 s faster to Home, launches unchanged; the owner saw no difference.
+# This is the exact snippet the owner and K31 ran on hardware. Written only where geode is the active
+# driver (geode_drv.so present and no active 10-fbdev.conf), so the XO-4 and the fbdev flavours are
+# unchanged. Back to 24-bit: delete the file and reboot.
+if [ -f "$T/usr/lib/xorg/modules/drivers/geode_drv.so" ] && [ ! -f "$T/etc/X11/xorg.conf.d/10-fbdev.conf" ]; then
+    mkdir -p "$T/etc/X11/xorg.conf.d"
+    cat > "$T/etc/X11/xorg.conf.d/30-depth16.conf" <<'XEOF'
+# XO-1: 16-bit colour, as on OLPC's own images (A-231). Twice the drawing speed of 24-bit (K31).
+# Back to 24-bit: rm /etc/X11/xorg.conf.d/30-depth16.conf and reboot.
+# Written by board/common/post-build.sh.
+Section "Device"
+    Identifier "Geode"
+    Driver "geode"
+EndSection
+Section "Screen"
+    Identifier "Screen0"
+    Device "Geode"
+    DefaultDepth 16
+EndSection
+XEOF
+    if [ -f "$T/etc/X11/xorg.conf.d/10-fbdev.conf.inactive" ]; then
+        sed -i 's|^# and reboot. X reads only|# and also: rm /etc/X11/xorg.conf.d/30-depth16.conf (it names the geode driver);\n# then reboot. X reads only|' \
+            "$T/etc/X11/xorg.conf.d/10-fbdev.conf.inactive"
+    fi
+fi
 # v0.2-pre (A-29 delta 2 / Instruction 43 B1, 2026-12-13): start busybox syslogd + klogd at boot
 # so NetworkManager, wpa_supplicant and the kernel leave logs on the card. The applets are already
 # compiled in (stock package/busybox/busybox.config: CONFIG_SYSLOGD=y, CONFIG_KLOGD=y; busybox
