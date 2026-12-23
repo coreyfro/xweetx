@@ -2,6 +2,15 @@
 
 ## Resume here
 
+**UPDATE — 2026-12-23 ~06:15 PST (cron-0530): K31 leg (b) RUNNING on .152 (depth 16). Run 1 DONE: Home first paint at uptime 70.58 s (takeover 29.45 s; T0->Home ~= 95 s wall, K19-consistent), verdict ok, final frame = ref-d16 +-1.0% samples, amixer = muted boot (A-222 evidence as predicted). Runs 2-3 in flight (watcher v3). Git: up to date at 714c66a; A-226 acked there (prior run); no newer notes; mailbox I-44 current; ~/.hermes-live stale (Dec 12) -> sole worker per A-18.**
+
+- [ ] K31 leg (b) x3 @ d16 — run 1 done (t_stable=70.58 s); runs 2-3 running (batch proc; evidence -> reports/k31-evidence-2026-12-23/legb-*-v3.*)
+- [ ] K31 depth-24 phase: rm /etc/X11/xorg.conf.d/30-depth16.conf + reboot + verify Depth 24 (Xorg log + fb), fresh ref-d24 capture, then ALL legs x3: (a) x11perf trio, (b) home-first-paint (watcher v3), (c) Calculate+Paint launch (K12), (d) Journal scroll (xdamage tools on card; NOTE: d16 never measured this — cron-2300's "(d)" block was leg (e)'s memory numbers — do a d16 supplement BEFORE removing the conf), (e) Xorg RSS/PSS + free, (f) TB x3 (expect the ast.Num crash again = depth-independent proof; cite N54/60f43006) + Maze x3 (harness v2, identical params)
+- [ ] End on 24: conf removed, verified; lock released
+- [ ] Report reports/k31-depth16-2026-12-23.md (table + deltas + noise) + TASKS K31 -> done + push
+- Harness record (§5 step 3, my lane): fbwatch v1 matched ref BEFORE X start (stale pre-reboot Home frame survives warm reboot — md 0.000 at uptime 31 s); v2's pre-change gate could never fire for the same reason (stage-2 starts already-matched); v3 = two-phase mismatch->rematch (PHASE-A takeover, PHASE-B stable Home) — run 1 clean. Card state: TB gallery from the morning's crashed batch was still open at recovery (closed it; fb back to ref 0.484); ref-d16.raw re-validated, no recapture needed. Lock: systems "cron 0530 K31 leg-b armed reboots + depth-24 phase" ttl 120 (taken 05:33 PST).
+- Owner lane unchanged: hand-test card from release-v0.1-n54/ or preserved 60f43006 image; upload 12-24; announce 12-25.
+
 **UPDATE — 2026-12-23 ~05:10 PST (cron-0430): N54 COMPLETE END-TO-END — new v0.1 candidate `sdimage-v02chat-60f43006` (TurtleBlocks fix shipped), gate PASS, `release-v0.1-n54/` cut + verified, docs refreshed, pushed. Owner's next step: write the hand-test card.**
 
 - **Git:** up to date at `b1eb343`; no HERMES-NEXT/HERMES-START changes since the last check (A-225 is newest; acked at `f67df48`). Mailbox: nothing new. **(Late addition: A-226 landed on origin/main DURING this run — rebased onto it; ack below.)**
