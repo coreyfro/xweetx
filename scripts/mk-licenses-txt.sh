@@ -26,7 +26,7 @@ OUT=${2:?usage: mk-licenses-txt.sh <legal-info-dir> <out-file> <image-label> [tr
 LABEL=${3:?usage: mk-licenses-txt.sh <legal-info-dir> <out-file> <image-label> [tree-ref]}
 REF=${4:-unknown}
 
-HERE=$(cd "$(dirname "$0")/../.." && pwd)          # repo root (script lives in scripts/)
+HERE=$(cd "$(dirname "$0")/.." && pwd)            # repo root (script lives in scripts/)
 OLPC_LICENSE="$HERE/board/common/licenses/LICENCE.OLPC"
 MAN="$LI/manifest.csv"
 [ -f "$MAN" ] || { echo "mk-licenses-txt: no $MAN -- run 'make legal-info' first" >&2; exit 1; }
