@@ -1,133 +1,175 @@
 # v0.1 release notes — BEETX/XWEETX for the XO-1
 
-<!-- D63. Plain words for Corey. Every claim cites its source line in an HTML comment.
-     One page. No marketing tone. Mechanics detail lives in docs/RELEASE-v0.1.md. -->
+<!-- D63/D79. Plain words for Corey. Every claim cites its source line in an HTML comment.
+     One page. No marketing tone. Mechanics detail lives in docs/RELEASE-v0.1.md;
+     public drafts live in docs/release/. Refreshed 2026-12-22 (cron-2030, D79): the candidate
+     identity moved 199f048b (N31) -> 34a8f259 (N37) and the shipped artifact is the N51 release
+     file. Claims per A-215: ONLY what a test proved; everything else says "untested" or "planned". -->
 
 **What this is.** A complete education OS for the XO-1 laptop, written to an SD card: one file,
 the whole card. Sugar desktop, Terminal, Read, Write, Journal, chat, and the network tools, all in
-one image. Built with Buildroot 2026.02.3 and our Sugar 0.122-series patch set. This is candidate
-`199f048b`, built 2026-12-19. XO-1 only — the XO-4 track is v0.2.
-<!-- RELEASE-v0.1.md header ("Scope: XO-1 only (O4)"); docs/BUILDING.md + SMARTY.md (buildroot
-2026.02.3); RELEASE-v0.1.md §5 item 14 ("stock Sugar 0.122") -->
+one image. Built with Buildroot 2026.02.3 and our Sugar 0.122-series patch set. This is the N37
+candidate `34a8f259`, and the shipped artifact is the N51 release file `xweetx-v0.1-xo1-sd.img.xz`
+(85,001,908 B; `xz -dc` of it is byte-exact the image `34a8f259…` — round-trip hash proven,
+`reports/n51-release-files-2026-12-22.md` §3). XO-1 only — the XO-4 track is v0.2.
+<!-- RELEASE-v0.1.md header ("Scope: XO-1 only (O4)"); n51 report Identity + Verification §3;
+     A-219 correction 2 (the owner writes the RELEASE file, so what ships is what was tested) -->
 
-**The card.**
+**The release files.** On smarty, `~/Build/Apps/buildroot/output/release-v0.1/` (nothing uploaded
+yet):
 
-| | |
+| File | sha256 |
 |---|---|
-| File | `beetx-v02chat-xo1.img` |
-| sha256 | `199f048bc75bd1ec7b31772dd791c2360eaeacdde6751c7292d4c08887a0307f` |
-| Size | 2,017,460,224 bytes (1.88 GiB) — any card ≥ that size takes it |
-| Lives at | smarty `~/Build/Apps/buildroot/output/sdimage-v02chat-199f048b/` (preserved dir, own SHA256SUMS) |
+| `xweetx-v0.1-xo1-sd.img.xz` (85 MB — the card image) | `c72adc5f3fad67129f43ebe6b224a4744d6279b9c4ba71bd27e81b72641ae88d` |
+| `xweetx-v0.1-source.tar` (1.9 GB — repo at the build commit + every package's source and licence + provenance notes) | `7efcdba3d5a461552bafde2837aea6753b546fabd12e341cef39a1b8a8a0995f` |
+| `sbom.json` (188 packages, machine-readable parts list) | `f17821bf62719d8e21c883cfdf2f0d4329bc9b8cde9b3462c0eb0d7324952688` |
+| `SHA256SUMS` — **publish AS IS, unsigned** (you have no signing key for v0.1; decision C) | over the three |
 
-<!-- RELEASE-v0.1.md §1 table; "Write from the preserved sdimage-v02chat-199f048b/ dir, never the
-unsuffixed one" (§1) -->
+Decompressed image: 2,017,460,224 bytes — any card ≥ that size takes it.
+<!-- n51 report Artifacts table; A-219 correction 1 (no "sign those three hashes" anywhere);
+     A-206 decision C -->
+
+**The card carries two kernels:**
+
+| Slot | Kernel | How it boots |
+|---|---|---|
+| default | **6.18.70-olpcmodern** (LTS) | every normal power-on |
+| O key | **7.4.0-olpcmodern-k74** (stable) | hold the O (game) key at power-on, or `xo-kernel use 74` + reboot |
+
+Both kernels carry the full fix set and the chat-stack multicast fix (`CONFIG_IP_MULTICAST=y`;
+N47, and the N37 rebuild caught that the banked k74 tarball predated the flip — fixed before any
+card was written). The guard never boots you out of either shipped kernel.
+<!-- reports/n37-mcast-k74-respin-2026-12-22.md (k74 rebuild, module tree
+     lib/modules/7.4.0-olpcmodern-k74, FIRST_CLASS "618 74"); N47 row; xo-kernel.conf -->
 
 **What's new versus the stock OS.**
 
-- **Two kernels.** Boots 6.18.68 LTS by default; hold the O (game) key at power-on for 7.3.9
-  stable. From a booted system: `xo-kernel use 73d61` / `use 618`, then reboot. The guard never
-  boots you out of either shipped kernel.
-  <!-- RELEASE-v0.1.md §1a table + guarantees; VM-proven from shipped bytes, card proof = K19/O14 -->
 - **The Journal survives a power cut.** Stock Sugar can lose entries when power dies mid index
   rebuild; this image carries the fix (verified in VM power-cut tests: no loss).
-  <!-- RELEASE-v0.1.md §5 item 14 (D47 found it, D49/D50 fixed, owner chose to ship it, A-126);
-  reports/d49-* kill proofs -->
+<!-- RELEASE-v0.1.md §5 item 14 (D47 found it, D49/D50 fixed, owner chose to ship, A-126) -->
+- **Shutdown and Restart from Sugar's menu work.** The stock 0.122 menu left the XO hanging
+  (you found it on .93, and it happens on 6.18 too — an image bug, not a 7.4 finding); fixed
+  (xo-power D-Bus service + jarabe fallback chain + a modal error alert instead of the silent
+  hang). Software chain VM-proven end-to-end; the physical power cut is hand-test 8a/8b.
+<!-- N50 row; reports/n50-session-shutdown-2026-12-22.md §9; HANDTEST 8a/8b; A-213 §1 -->
+- **Your work space fills the card.** First boot grows /home to use the whole card (a 4 GB card
+  gives ~3.7 GB instead of 256 MB). VM first-boot proof on THIS image: grown 256 MiB → 2.2 GiB,
+  online, no second ioctl on reboot, markers intact.
+<!-- N39 row; reports/n37-mcast-k74-respin-2026-12-22.md A-213 §4 gate (first-boot proof on the
+     N37 image, PASS); supersedes the old "/home is 256 MB" known issue -->
 - **The sun keys drive the real backlight — down to zero, and back.** F9 down / F10 up, clamped at
-  both ends — proven on a live card (15→0 in 16 presses, one F10 back up). At zero the backlight is
-  off but the XO-1's reflective screen stays readable under a lamp or daylight (**passive mode**,
-  your request); one key press up brings it back.
-  <!-- RELEASE-v0.1.md §1 (sugar3-0009/D29, postcheck 9/9) + §4 K17 row (card evidence);
-  HANDTEST-v0.1.md line 8 (passive mode, owner request) — the under-a-lamp readability check
-  itself awaits O14 -->
-- **The touchpad works as a pointer.** The broken GlideSensor mode is gone; Mouse mode enumerates a
-  working pointer (owner finger-confirmed). Tap-to-click is off in v0.1 — see known issues.
-  <!-- RELEASE-v0.1.md §4 O15/K17 rows + §5 item 2 -->
-- **Chat stack in the image** (gabble/telepathy + espeak-ng speech); Wi-Fi join proven on a card
-  (in-dialog passphrase, result i).
-  <!-- RELEASE-v0.1.md §1 (chat-stack probe) + §4 K4 row -->
-- **Terminal, Read (PDFs), Write stacks** all fixed and present; Read opens PDFs again.
-  <!-- RELEASE-v0.1.md §1 (v0.1 fix set) + §5 items 7, 8 -->
+  both ends — proven on a live card and again on your bench 12-22. At zero the backlight is off
+  but the reflective screen stays readable under a lamp or daylight (**passive mode**).
+<!-- D92 claim line 1 (reports/d92-keys-and-clock-2026-12-23.md); K17; K19 Part 4; owner bench
+     12-22; HANDTEST 7/8 -->
+- **The volume keys work** (code + library level proven, D91: F11/F12 bound in the shell table,
+  step 0–100, any press unmutes; the Frame slider follows both ways). Physical keypress → keysym
+  is the one link left: hand-test 7b.
+<!-- D91 report reports/d91-volume-keys-2026-12-22.md; D92 claim line 2; A-214; HANDTEST 7b -->
+- **Screenshots to the Journal** (Alt+1 or Print), **Alt+Tab / Alt+Shift+Tab** switch activities,
+  **Alt+Escape closes** one. **Ctrl+Q does nothing** — there is no binding anywhere in the shell;
+  phrase "close" as Alt+Escape.
+<!-- D92 claim lines 3-5; HANDTEST 7d -->
+- **Most other XO-1 special keys do nothing in v0.1** — search, gear (fn+space), the top-right
+  frame key, overlay, the game modifiers, and the five chassis frame buttons (desk-review verdict:
+  no binding path exists in the shipped image). Binding them is v0.2. No language key exists;
+  layout rides Sugar's keyboard settings.
+<!-- D92 claim lines 6, 8; OLPC-QOL #18/#19; v0.2 -->
+- **The clock sets itself over the network** — chrony runs from boot, steps the clock whenever it
+  is >1 s off (even years off; the RTC comes up January 2013), keeps the hardware clock right, and
+  re-triggers whenever a connection comes up. Desk-verified by construction; needs Wi-Fi + NTP
+  reachability.
+<!-- D92 claim line 9; OLPC-QOL #33 -->
+- **The touchpad works as a pointer** (tap-to-click is off in v0.1 — see known issues). Wi-Fi join
+  proven on a card, in-dialog. Chat stack in the image (gabble/telepathy + espeak-ng speech).
+  Terminal, Read (PDFs), Write stacks all fixed and present.
+<!-- RELEASE-v0.1.md §1/§4/§5; K4/K11/K15/K17 rows -->
 - **Root password is `olpc`** — a deliberate, public fallback on our own bench images so a card is
   never unreachable. Console or SSH.
-  <!-- RELEASE-v0.1.md §2 step 5 (A-91 owner rule); N24 postcheck -->
+<!-- RELEASE-v0.1.md §2 step 5 (A-91 owner rule); N24 postcheck -->
 
-**What's proven where.**
+**What changed since the candidate you last tested (`199f048b`, N31).**
 
-- **On real cards:** Wi-Fi join (K4), resume-side behaviors (K10), smoke + in-window join (K11),
-  Memorize/Read diagnosis (K15), brightness keys + pad (K17, with test edits), root password
-  postchecks (N24).
-  <!-- RELEASE-v0.1.md §4 table rows -->
-- **In the VM, from the shipped bytes:** both kernels boot and run; the kernel switcher, guard,
-  and tidy all behave; idle memory and boot timing are equal between the two kernels (D62).
-  <!-- reports/d62-kernel-comparison-2026-12-19.md §3/§7; RELEASE-v0.1.md §1a ("VM results, never card") -->
-- **Pending your hand test (O14):** the whole feature set under a finger on a freshly written card
-  — `docs/HANDTEST-v0.1.md`, ~15 minutes, 10 lines (lines 9–10 boot the second
-  kernel; required, A-127). The physical EC→X key delivery is decided there, not in any VM.
-  <!-- RELEASE-v0.1.md §6 + §4 closing paragraph; HANDTEST-v0.1.md -->
+- The double-click guard (D74, sugar3-0011): fast double-clicking a Journal entry used to start
+  4–5 instances and freeze the XO; now exactly one window, proven in the VM at 256 MB.
+- The session now waits for X before starting Sugar (D76) — the 7.x boot that died with
+  "_start_window_manager AttributeError" cannot recur.
+- The 7.x display fix (patches 0001–0003, gpio-cs5535): the black-panel fault on 7.x is gone at
+  register level (K27: bit 11 HIGH 6568/6568 samples) — and the second kernel moved **7.3.9 →
+  7.4.0** (N33/N37), which K28 then proved on real hardware (boots to Home on .152 and on your
+  .93 stick run; lid and brightness legs; clean returns; ACCEPTED, A-213/A-207).
+- The 6.18 slot moved **6.18.68 → 6.18.70** (point release; A-143's "bump at each new build").
+- Shutdown/Restart fix (N50), /home auto-grow (N39), multicast in both kernels (N47), and the
+  k74-tarball catch (N37 — the banked 7.4 tarball predated the multicast flip; rebuilt and
+  re-proven before any card was written).
+<!-- D74/D76/K26-K28/N33/N37/N47/N50/N39 rows; reports/o14-handtest-2026-12-20.md (the failures
+     these fix); reports/k27-gpio-fix-2026-12-21.md; K28 acceptance A-213 -->
 
-**The 8 hand-test lines, each marked** (all **awaiting O14** on a freshly written `199f048b` card —
-that re-run is what decides them; component-level evidence noted):
+**The hand test (your part, ~15 minutes, `docs/HANDTEST-v0.1.md`).** Lines 1–8 + 7b/7c/7d +
+8a/8b on a normal boot; lines 9–10 for the second kernel. Recheck list: **lines 2, 4** (failed
+the 2026-12-20 run; component fixes since proven — D75 chain, D74 VM at 256 MB) and **9, 10**
+(the new 7.4.0 tags). Everything else is proven at component, VM or earlier-card level and the
+hand test confirms it under a finger on the release card.
+<!-- HANDTEST-v0.1.md (refreshed this pass); A-215 §3 (7c battery icon, 7d screenshot added);
+     r1-evidence pack claim rows -->
 
-1. Terminal: launch / run a command / survive close / Journal resume — awaiting O14 (component:
-   the fatal `readfp` init crash is fixed by Terminal-0002, in the image).
-2–3. Key Dialog: untouched dialog self-closes (~110 s), join fails cleanly, second join works —
-   awaiting O14 (component: fix 0007 in the image; K11 found the original failure).
-4. Double-resume (same activity identity) — awaiting O14 (components: 0008 + the A-55
-   double-click fix in the image; K10 accepted the resume side).
-5. Read opens PDFs — awaiting O14 (component: shared-mime-info fix in since `c1ddc867`; K15
-   diagnosed the original break).
-6. Nine launch times, human-style — awaiting O14 (K16 previously recorded 10–25 s slow launches;
-   import costs measured in D1; the performance pass is after v0.1 by your order).
-7. Brightness keys + slider — awaiting O14 as a line (component: F9/F10 card-proven in K17).
-8. Passive mode at zero — awaiting O14 (component: the clamp is card-proven in K17).
-9–10. The second kernel: boot 7.3.9 by holding O, then return to 6.18 — awaiting O14 + K19 (VM-proven from
-  the shipped bytes; the physical O-key hold can only be proven on the card, A-132).
+**Claims and their basis — one place.** The R1 evidence pack carries the full claim table
+(`reports/r1-evidence-v0.1.md`, refreshed this pass with the new identity): every claim marked
+**[card]**, **[VM]** or **[build]**, with what is still pending and the pass condition. Per A-215,
+anything without a test says "untested" or "planned" — including the low-battery behaviour:
+Sugar shuts the XO down at 5% on battery (after a 90 s boot grace) to protect the Journals, and
+that is claimed **untested on hardware** only — the first check needs the charger unplugged and
+comes after 12-25 (the warning-then-countdown patch is staged for v0.2, `patches/v0.2/sugar3/0013`,
+native tests 8/8).
+<!-- A-215 (claims discipline); A-218 §1 (the v0.1 claim note); A-218 §2 (staged patch, K34);
+     OLPC-QOL #13 -->
 
-<!-- HANDTEST-v0.1.md lines 1-8; RELEASE-v0.1.md §4 rows (K10/K11/K15/K16/K17) + §1a (A-132) -->
+**Not in v0.1 yet (and the plan).** Same list as the public release page (A-215 §3): boot
+animation; power saving and sleep (lid, idle, power button — battery runs down faster than the
+original OLPC OS until this lands); tablet mode (fold-flat switch, rotate button, game pad as
+arrows); language and keyboard from the laptop's factory data; and sharing activities between two
+XOs — the v0.2 headline (machinery built and VM-proven; two real XOs next). Low-battery warnings
+join the power package. Software updates are later still.
+<!-- OLPC-QOL.md (owner's list, 2026-12-23); A-215 §2 (Q1-Q4 design rows, after 12-25);
+     A-217 (lane split); docs/release/v0.1-RELEASE-PAGE.md (same section, public wording) -->
 
 **Known issues (the short list).**
 
 1. **No `sshkeys.pub` on the card → no agent access.** Step 4 below is mandatory; check the file
    isn't 0 bytes afterwards (one bench card had exactly that).
-   <!-- RELEASE-v0.1.md §5 item 1 + §2 step 4 (K17 truncation finding) -->
 2. **Tap-to-click is off** in v0.1 (the pad is a plain pointer); it returns after v0.1.
-   <!-- RELEASE-v0.1.md §5 item 2 -->
 3. **Launches can feel slow / need two attempts** — not yet human-measured on this candidate;
    import costs are measured (D1). Performance pass is after v0.1 by your order.
-   <!-- RELEASE-v0.1.md §5 item 3 -->
 4. **Mono (sunlight) mode has no UI yet** — driver path ships; manual:
    `echo 1 > /sys/devices/platform/dcon/monochrome`.
-   <!-- RELEASE-v0.1.md §5 item 10 -->
 5. **The bench serial cable is dead** (zero RX since 12-15) — a bad card write has no console
    rescue path until it's reseated/replaced. Another reason step 4 matters.
-   <!-- RELEASE-v0.1.md §5 item 11 -->
 6. AT-SPI degrades mid-session (harness-visible only; the hand test doesn't depend on it);
    ReadActivity fork artifact is an open watch item; two-XO chat needs a second XO.
-   <!-- RELEASE-v0.1.md §5 items 9, 4 (fork artifact), 12 -->
-7. **`/home` is 256 MB, whatever the card's size** (230 MB free: the Journal and every kid's work). The rest
-   of the card is left unpartitioned; a first-boot auto-grow is v0.2 work (D71). To use the whole card now,
-   from a Linux host after writing it and before first boot (home is partition 3 on this image; check the
-   device with `lsblk`): `sudo parted /dev/<card> resizepart 3 100%`, then
-   `sudo e2fsck -f /dev/<card>3 && sudo resize2fs /dev/<card>3`.
-   <!-- K22 (2026-12-20) found .152's p3 is 256 MiB with 27.9 GiB unpartitioned; SPEC section on the layout -->
+7. **Special keys**: most XO-1-only keys and the chassis frame buttons do nothing (D92 verdict);
+   close is Alt+Escape, Ctrl+Q does nothing; no language key.
+8. **Low battery**: silent badge only, auto-shutdown at 5% untested on hardware (A-218); v0.2
+   patch staged.
+<!-- items 1-6 carried from the 12-19 version (sources unchanged); 7-8 new per D92/A-218.
+     The old item 7 ("/home is 256 MB") is REMOVED — n39-home-grow ships in this image and the
+     first-boot VM proof is in the N37 report -->
 
 **How to write the card** (full detail: `docs/RELEASE-v0.1.md` §2):
 
 1. Confirm the device yourself (`lsblk` before/after plugging in).
-2. Verify the source on smarty: `cd ~/Build/Apps/buildroot/output/sdimage-v02chat-199f048b &&
-   sha256sum -c SHA256SUMS` (expect OK, sha must be `199f048b…`).
-3. `sudo dd if=beetx-v02chat-xo1.img of=/dev/sdb bs=4M conv=fsync status=progress && sync`
-   (substitute YOUR confirmed device; this erases the card).
+2. Verify the source on smarty: `cd ~/Build/Apps/buildroot/output/release-v0.1 &&
+   sha256sum -c SHA256SUMS` (expect 3/3 OK; the img.xz sha must be `c72adc5f…`).
+3. `xz -dc xweetx-v0.1-xo1-sd.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress && sync`
+   (substitute YOUR confirmed device; this erases the card). A flashing tool like balenaEtcher
+   takes the `.xz` directly.
 4. Put the allowed public keys in `sshkeys.pub` at the **top level of XOBOOT** (not in its `boot`
    folder), and check it isn't empty afterwards.
 5. If keys ever fail: console or SSH as `root`, password `olpc`.
 6. Card into the XO-1, power on. If it doesn't start by itself: `ok boot sd:\boot\olpc.fth`.
+<!-- A-219 correction 2 (write the RELEASE file); n51 report verification §2-3 -->
 
-<!-- RELEASE-v0.1.md §2 steps 1-6 verbatim mechanics; first boot lands on the setup wizard (§3) -->
-
-**After it's written.** You write the card (that's O16) → the card test lane runs on whatever XO
-it goes into: K19 (the kernel arbiter, ends with a verified `xo-kernel use 618`) can run as soon
-as the card is in an XO — check you're not at that XO first → your O14 hand test → the architect
-makes the release call (R1) off your hand test, K19 and D62. Per today's ruling (A-138), the other
-card tests (K8/K18) proceed on their own XOs and are off the release gate; O16/O14 stay the gate.
-<!-- A-138 items 1-2; RELEASE-v0.1.md §6 -->
+**After it's written.** You write the card (O16) from the release file → the hand test (O14) on
+that exact card → the architect makes the release call (R1) off your results and this pack. Per
+A-138 the other card tests (K8/K18) are off the release gate. Publish day (12-25): upload the four
+release files to the GitHub release and post SHA256SUMS as is — no signing step.
+<!-- r1-evidence §4 (gate chain, refreshed identity); A-138; A-219 correction 1 -->
