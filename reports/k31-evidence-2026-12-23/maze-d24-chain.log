@@ -1,0 +1,51 @@
+[maze7 1461.65] phase1: killing stray Maze
+[maze7 1466.32] no Maze processes
+[maze7 1466.32] phase2: launching Maze
+[maze7 1469.70] Maze process up (poll 0s)
+[maze7 1482.69] maze pid 6074; settling done
+[maze7 1482.69] phase3: fbwatch armed (count mode, 0.5s cadence)
+[maze7 1483.72] phase4: focus click + 40 presses (R,D,L,U x10, 0.25s apart)
+[maze7 1496.73] press driver done t0=1483.73 t1=1496.70 epoch 1798042235..1798042248
+[press] FOCUS_CLICK 1798042236.947 600 30
+[press] PRESS_T0 1798042238.507 1486.450
+[press] PRESS_DONE 1798042248.514 1496.460 n=40
+[maze7 1496.75] phase5: waiting for the fbwatch count window (45s)
+[maze7 1531.94] summary: FBWATCH mode=count t_start=1485.06 t_end=1529.67 t_stable=- n_changed=6 n_iters=54 thresh=0.5 ref=- bpp=16 1200x900 size=2160000
+[maze7 1531.97] RESULT run7 depth=d24 n_changed=6 n_iters=54 press_t0=1483.73 press_t1=1496.70 fb_t_end=1529.67 epochs=1798042235..1798042248
+[maze7 1531.98] phase6: teardown
+/root/k31/k31-maze-run.sh: line 33: can't open /proc/6074/cmdline: no such file
+[maze7 1540.28] DONE run7
+[maze8 1540.30] phase1: killing stray Maze
+[maze8 1545.06] no Maze processes
+[maze8 1545.07] phase2: launching Maze
+[maze8 1552.20] Maze process up (poll 2s)
+[maze8 1565.19] maze pid 8092; settling done
+[maze8 1565.19] phase3: fbwatch armed (count mode, 0.5s cadence)
+[maze8 1566.22] phase4: focus click + 40 presses (R,D,L,U x10, 0.25s apart)
+[maze8 1579.16] press driver done t0=1566.24 t1=1579.13 epoch 1798042318..1798042331
+[press] FOCUS_CLICK 1798042319.425 600 30
+[press] PRESS_T0 1798042320.935 1568.880
+[press] PRESS_DONE 1798042330.938 1578.880 n=40
+[maze8 1579.18] phase5: waiting for the fbwatch count window (45s)
+[maze8 1614.37] summary: FBWATCH mode=count t_start=1567.52 t_end=1612.17 t_stable=- n_changed=6 n_iters=52 thresh=0.5 ref=- bpp=16 1200x900 size=2160000
+[maze8 1614.40] RESULT run8 depth=d24 n_changed=6 n_iters=52 press_t0=1566.24 press_t1=1579.13 fb_t_end=1612.17 epochs=1798042318..1798042331
+[maze8 1614.41] phase6: teardown
+/root/k31/k31-maze-run.sh: line 33: can't open /proc/8092/cmdline: no such file
+[maze8 1622.68] DONE run8
+[maze9 1622.70] phase1: killing stray Maze
+[maze9 1627.43] no Maze processes
+[maze9 1627.43] phase2: launching Maze
+[maze9 1630.78] Maze process up (poll 0s)
+[maze9 1643.76] maze pid 10308; settling done
+[maze9 1643.77] phase3: fbwatch armed (count mode, 0.5s cadence)
+[maze9 1644.79] phase4: focus click + 40 presses (R,D,L,U x10, 0.25s apart)
+[maze9 1657.73] press driver done t0=1644.81 t1=1657.71 epoch 1798042396..1798042409
+[press] FOCUS_CLICK 1798042398.005 600 30
+[press] PRESS_T0 1798042399.512 1647.450
+[press] PRESS_DONE 1798042409.584 1657.530 n=40
+[maze9 1657.76] phase5: waiting for the fbwatch count window (45s)
+[maze9 1692.94] summary: FBWATCH mode=count t_start=1646.11 t_end=1690.93 t_stable=- n_changed=7 n_iters=56 thresh=0.5 ref=- bpp=16 1200x900 size=2160000
+[maze9 1692.97] RESULT run9 depth=d24 n_changed=7 n_iters=56 press_t0=1644.81 press_t1=1657.71 fb_t_end=1690.93 epochs=1798042396..1798042409
+[maze9 1692.98] phase6: teardown
+/root/k31/k31-maze-run.sh: line 33: can't open /proc/10308/cmdline: no such file
+[maze9 1701.21] DONE run9
