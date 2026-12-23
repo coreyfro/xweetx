@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.beetx.XoPower
+Exec=/usr/libexec/xo-power
+User=root

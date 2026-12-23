@@ -5,6 +5,8 @@ __pycache__/
 # WP-16 pilot: in-tree local-site packages build in place
 package/powstatd/src/build/
 package/powstatd-rs/src/build/
+# N50 / A-202: same pattern for xo-power
+package/xo-power/src/build/
 *.raw
 
 # N46 evidence: keep png only (ppm are 3MB intermediates)
