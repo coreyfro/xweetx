@@ -77,7 +77,14 @@ The release column is the architect's proposal: v0.1 means "check it in tomorrow
 | 39 | **No login, no password** for the child | Done | — |
 | 40 | **Theft protection, activation, developer keys** (Bitfrost) | Out (firmware and security, owner rule) | — |
 
-## Proposal in one line
+## Owner decision (2026-12-23)
+
+Ship by Christmas: until 2026-12-25 only claims and bug fixes. The cheap checks went into the hand test (7b volume,
+7c battery icon, 7d screenshot) and desk check D92 (special keys, shortcuts, clock). Everything missing is tracked as
+Q1 boot polish, Q2 power, Q3 tablet mode and Q4 language from factory data (after 12-25), and the release page
+states it as the plan.
+
+## Proposal in one line (the architect's, before the decision)
 
 Tomorrow's hand test also looks at #12, #16 and #20 (about a minute each), and Hermes desk-checks #19, #21 and #33
 tonight. v0.2 gets three packages: **boot polish** (#1–3, #5), **power** (#7, #9–11, #13), and **tablet mode**

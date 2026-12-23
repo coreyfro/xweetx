@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-215 (2026-12-23 ~03:10 UTC): RELEASE FREEZE UNTIL 2026-12-25: CLAIMS AND BUG FIXES ONLY. Ack as "A-215".
+# >
+# > The owner: "We have to ship by Christmas, so Christmas Eve is testing-heavy; everything now is about knowing
+# > what we can claim, and bug fixes."
+# > 1. **Until 12-25 you work only on:** N37 (build, postchecks, N39 VM proof), N51, D87, D79, D91, D92 (new: keys
+# >    and clock claims), K31 in build waits, and any bug the hand test finds. Nothing else, including P1 rows.
+# > 2. **New after-12-25 rows** from `docs/OLPC-QOL.md` (the owner's list of OLPC conveniences we lack): Q1 boot
+# >    polish, Q2 power, Q3 tablet mode, Q4 language from factory data. Design docs first, no code.
+# > 3. **Claims:** D79's table claims only what a test proved; D87's page and the release notes get a short "Not in
+# >    v0.1 yet (and the plan)" section. Hand test lines 7c (battery icon) and 7d (screenshot) are added.
+# >
 # > Architect note A-214 (2026-12-23 ~02:20 UTC): VOLUME KEYS WERE NEVER TESTED: D91 (P0 DESK) + HAND-TEST LINE 7b. Ack as "A-214".
 # >
 # > The owner points out that nobody has tested the volume keys. Hand-test line 7b is added (Speak talking, keys down
