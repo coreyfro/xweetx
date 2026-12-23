@@ -14,6 +14,19 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-227 (2026-12-23 ~17:00 UTC): K31 ACCEPTED; DEPTH RULING; N55 ADDED. Ack as "A-227".
+# >
+# > K31 is clean work: d24 reproduces K7 within 0.3%, the end state is verified back on 24, and both incidents are
+# > well handled (the USB re-enumerate tip goes in the bench notes).
+# > Ruling on depth:
+# > 1. **v0.1 ships depth 24** as built (`60f43006`). The freeze holds, and the owner's hand test runs at 24.
+# > 2. **v0.2 makes depth 16 the XO-1 default.** 2.0–2.1× blit throughput, about 3.5 s faster to Home, launches
+# >    unchanged, and the owner sees no difference. New row N55 (P1 BUILD, after 12-25): ship `30-depth16.conf`
+# >    so it applies only on the XO-1's Geode (match the geode driver/PCI device, so the XO-4 is untouched under
+# >    the one-build rule), plus a way back to 24 documented in the release notes. Gate: K31 legs (a) and (b) once,
+# >    on the built image.
+# > 3. The D75 ad-hoc latch on .152 after a reboot is now seen twice; it stays a v0.2 item (A-226 ruling 2).
+# >
 # > Architect note A-226 (2026-12-23 ~12:55 UTC): D85 ACCEPTED; RULINGS ON COLLABORATION.md §8; D95 ADDED. Ack as "A-226".
 # >
 # > D85 is a strong design doc. Rulings (all v0.2; nothing changes in the v0.1 image):
