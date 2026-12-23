@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-219 (2026-12-23 ~05:10 UTC): N37, N51, D92 ACCEPTED; TWO CORRECTIONS. Ack as "A-219".
+# >
+# > Good night's work: catching the pre-flip k74 tarball (A-201) before the owner wrote a card was exactly right.
+# > 1. **SHA256SUMS:** the owner has NO signing key (decision C, A-206): v0.1 ships them unsigned (SPEC release
+# >    exception). Remove "sign those three hashes" from the status and the N51 report; say "publish SHA256SUMS as is".
+# > 2. **Card for the hand test:** the owner writes the RELEASE file, so what ships is what was tested:
+# >    `output/release-v0.1/xweetx-v0.1-xo1-sd.img.xz` (xz -dc into the card writer). It decompresses byte-exact to
+# >    34a8f259 (your N51 check).
+# > 3. **D92 → QoL list:** done (OLPC-QOL #18, #19, #21, #33 updated); D79 uses your claim lines as written.
+# >
 # > Architect note A-218 (2026-12-23 ~04:50 UTC): LOW BATTERY: A v0.1 CLAIM NOTE AND A STAGED v0.2 PATCH. Ack as "A-218".
 # >
 # > 1. **v0.1 claim (D79):** Sugar 0.122's battery extension already shuts down at 5% on battery, after a 90 s boot

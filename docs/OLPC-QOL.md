@@ -38,10 +38,10 @@ The release column is the architect's proposal: v0.1 means "check it in tomorrow
 | 15 | **Brightness keys** | Done (K17, .93 on 7.4) | — |
 | 16 | **Volume keys** | Untested (D91 checking tonight) | v0.1 hand test 7b |
 | 17 | **View keys:** Neighborhood, Group, Home, Activity | Done (used in every hand test) | — |
-| 18 | **Frame key** | Done (hand test uses it) | — |
-| 19 | **Every other special key** on the XO-1 keyboard (view source, the language key, Journal access, and so on): do what OLPC OS did | Untested as a set | v0.1: a desk check of each key's code and binding; hardware look in v0.2 |
+| 18 | **Frame key** | F6 opens the Frame (hand-tested). D92: the XO-1's dedicated top-right frame key and the five chassis frame buttons do nothing in v0.1 | v0.2: bind them (small shell patch) |
+| 19 | **Every other special key** on the XO-1 keyboard | D92 desk check: search key, gear key (fn+space), overlay key, fn+search and the game-pad modifiers do nothing in v0.1 | v0.2: bind what OLPC OS bound (with #18) |
 | 20 | **Screenshot to the Journal** (Alt+1) | Untested | v0.1 hand test (one press, look in the Journal) |
-| 21 | **Close activity / switch activity** shortcuts (Ctrl+Q, Alt+Tab) | Untested | v0.1 desk check |
+| 21 | **Close activity / switch activity** shortcuts | D92: Alt+Escape closes the window; **Ctrl+Q does nothing** (no binding in Sugar 0.122) | release notes say Alt+Escape; v0.2 decides on Ctrl+Q |
 | 22 | **Speak the selected text** (Sugar's text-to-speech shortcut) | Untested; speech itself works (Memorize, Speak) | v0.2 |
 | 23 | **Touchpad works as a mouse** | Done (tap-to-click dropped on purpose, A-103) | — |
 | 24 | **Keyboard layout and language from the laptop's factory data**, so a Spanish XO starts in Spanish | Missing (SPEC first-boot step 4) | v0.2 |
@@ -63,7 +63,7 @@ The release column is the architect's proposal: v0.1 means "check it in tomorrow
 | 30 | **Camera and microphone lights** (wired in hardware) | Done by hardware | — |
 | 31 | **Mesh networking:** XOs talk without an access point | Out for now (driver option off; sharing over Wi-Fi first, A-190) | revisit after sharing works |
 | 32 | **Activity sharing** | VM-proven (N46); two XOs next | v0.2 headline |
-| 33 | **Clock set over the network** | Untested on our image | v0.1 desk check |
+| 33 | **Clock set over the network** | D92: yes by construction: chrony runs from boot, steps the clock whenever it is >1 s off, keeps the RTC in sync (desk-verified) | claim it |
 
 ## Software and data
 
