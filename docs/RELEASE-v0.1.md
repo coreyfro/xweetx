@@ -16,26 +16,38 @@ as the default boot and 7.3.9 stable as the O-key second kernel (§1a). Everythi
 `199f048b`. This image supersedes `3866c50c` for O16 (A-131 §3); `edcc9629` stays as the fallback;
 all three preserved dirs stay until R1.
 
+**Refreshed 2026-12-22 (D79, per N37/N51/A-219):** the candidate is **`34a8f259` (N37)** — the
+`199f048b` base plus the double-click guard (D74/0011), the session-waits-for-X fix (D76), the
+Shutdown/Restart fix (N50), /home auto-grow (N39), multicast in both kernels (N47), the 6.18 point
+release (**6.18.70**) and the second kernel moved to **7.4.0-k74** (N33; K28 hardware-proven,
+accepted A-213). The shipped artifact is the N51 release file
+`output/release-v0.1/xweetx-v0.1-xo1-sd.img.xz` (sha `c72adc5f…`; `xz -dc` of it is byte-exact
+`34a8f259…`) — **write the card from the release file** (A-219 correction 2, so what ships is what
+was tested); §1/§1a/§2 below carry the new identities. The `199f048b` history stays as history.
+
 ## 1. The image
 
 | | |
 |---|---|
-| File | `beetx-v02chat-xo1.img` |
-| sha256 | `199f048bc75bd1ec7b31772dd791c2360eaeacdde6751c7292d4c08887a0307f` (sha8 `199f048b`) |
-| Size | 2,017,460,224 bytes (1.88 GiB) |
-| Where it lives | smarty: `~/Build/Apps/buildroot/output/sdimage-v02chat-199f048b/` (PRESERVED dir — has its own `SHA256SUMS`; `sha256sum -c` re-verified 2026-12-19) |
-| Built | N31, 2026-12-19, smarty `FRESH=1 DEDICATED -j12` (launched 12:34 UTC; `n31 exit 0` at 13:16:15 UTC), log `~/Build/Apps/build-logs/n31-v02chat-2026-12-19.log` |
+| Release file (what you write) | `xweetx-v0.1-xo1-sd.img.xz` — sha256 `c72adc5f3fad67129f43ebe6b224a4744d6279b9c4ba71bd27e81b72641ae88d`, 85,001,908 bytes |
+| Decompressed image | `beetx-v02chat-xo1.img`, sha256 `34a8f259cbe40d5399cde19cb798c1d8ad34a76a7e9bdaae755d429a3d5756a6` (sha8 `34a8f259`), 2,017,460,224 bytes (1.88 GiB) — round-trip proven exact (N51 §3) |
+| Where it lives | smarty: `~/Build/Apps/buildroot/output/release-v0.1/` (release dir, own unsigned `SHA256SUMS` — publish as is, A-219); source of record `output/sdimage-v02chat-34a8f259/` (PRESERVED dir, own SHA256SUMS) |
+| Built | N37, 2026-12-22, smarty (rebuild of the N31 shape: k74 tarball re-banked from pristine 7.4 after the multicast flip was found missing from the banked tarball; image step re-run N38b path); report `reports/n37-mcast-k74-respin-2026-12-22.md`; release files `reports/n51-release-files-2026-12-22.md` |
 
-**Write from the preserved `sdimage-v02chat-199f048b/` dir**, never the unsuffixed
-`sdimage-v02chat/` — future builds overwrite the unsuffixed dir.
+**Write from the release dir** (`output/release-v0.1/`, the `.img.xz`) — never the unsuffixed
+`sdimage-v02chat/` dir, which future builds overwrite.
 
 Self-contained: one file, whole card. Any card **at least 2,017,460,224 bytes** takes it (a 4 GB
-card has room to spare); leftover capacity stays unallocated — no resize step. Layout (partitions
-unchanged since `c1ddc867`, from `board/common/genimage-v02chat.cfg`): MBR disk signature `4f4c5043`,
-4 MiB-aligned — partition 1 `XOBOOT` (128 MiB FAT32, bootable, holds `olpc.fth` + the four kernel
-copies `bzimage.xo1`/`k618.xo1` = 6.18.68 and `bzalt.xo1`/`k73d61.xo1` = 7.3.9), partition 2
-`xo1-root` (ext4 root; `PARTUUID=4f4c5043-02` is what `olpc.fth` boots), partition 3 `xo-home`
-(256 MiB ext4, `LABEL=xo-home`, mounted at `/home`).
+card has room to spare). Since N39 the leftover capacity is NOT left idle: a first-boot
+auto-grow (`n39-home-grow`, S01growhome) extends the /home partition and filesystem online to fill
+the card — VM first-boot proof on THIS image (256 MiB → 2.2 GiB on a 4 GiB card, online in 2 s, no
+second grow on reboot; `reports/n37-mcast-k74-respin-2026-12-22.md` A-213 §4 gate). Layout
+(partitions unchanged since `c1ddc867`, from `board/common/genimage-v02chat.cfg`): MBR disk
+signature `4f4c5043`, 4 MiB-aligned — partition 1 `XOBOOT` (128 MiB FAT32, bootable, holds
+`olpc.fth` + the four kernel copies `bzimage.xo1`/`k618.xo1` = 6.18.70 and
+`bzalt.xo1`/`k74.xo1` = 7.4.0), partition 2 `xo1-root` (ext4 root; `PARTUUID=4f4c5043-02` is what
+`olpc.fth` boots), partition 3 `xo-home` (256 MiB ext4, `LABEL=xo-home`, mounted at `/home`, grown
+on first boot).
 
 What it carries (build-time verification, N26 log): check-elf PASS (568 ELF, 0 SSE problems);
 import probe OK; ssl probe OK (OpenSSL 3.6.2); chat-stack probe OK (gabble-0 + MC5/AccountManager/
@@ -46,44 +58,55 @@ self-timeout), sugar3-0008 (resume-while-starting), shared-mime-info (the Read P
 **sugar3-0009 / D29 (the sun keys F9/F10 drive the backlight — postcheck 9/9 PASS via
 `tools/test-brightness-f9f10.py`)**, **`boot/olpc.fth` with `psmouse.hgpk_mode=GlideSensor`
 dropped from both cmdlines (postcheck: 0 of 2 cmdline lines carry it)**, and the root password
-`olpc` (N24 onward — §2 step 5). N31 adds the second kernel (§1a): `bzalt.xo1`/`k73d61.xo1` =
-7.3.9-olpcmodern-k73d61 (rebuilt against the v02chat toolchain under Buildroot's exact patch
-flags, A-130) + its 13-module tree at `/lib/modules/7.3.9-olpcmodern-k73d61/` (incl.
-`olpc_dcon`, `.xo-tag` = `73d61`) + the `xo-kernel` FIRST_CLASS rule (`FIRST_CLASS="618 73d61"`).
+`olpc` (N24 onward — §2 step 5). N31 added the second kernel (§1a); **N37 (the shipped candidate)
+rebuilt it**: `bzalt.xo1`/`k74.xo1` = 7.4.0-olpcmodern-k74 (rebuilt from pristine 7.4 against the
+v02chat toolchain under Buildroot's exact patch flags, A-130/N33 — the banked k74 tarball had been
+caught pre-multicast-flip and was re-banked before any card was written) + its module tree at
+`/lib/modules/7.4.0-olpcmodern-k74/` (incl. `olpc_dcon`, `.xo-tag` = `74`) + the `xo-kernel`
+FIRST_CLASS rule (`FIRST_CLASS="618 74"`). N37 also carries: sugar3-0011 (D74 double-click guard),
+the session-waits-for-X fix (D76), the Shutdown/Restart fix (N50: xo-power D-Bus service + jarabe
+fallback chain + modal error alert), /home auto-grow (N39, S01growhome), and CONFIG_IP_MULTICAST=y
+in both kernels (N47 — the chat stack's multicast need).
 Every N26 postcheck re-passed on this build: check-elf PASS, import/ssl/chat-stack probes OK,
 kernel-config check OK, no-keys ALL PASS. The Journal fixes (A-126) ride along — this build came
 from main after they landed.
 
-## 1a. Two kernels (N31 / A-127)
+## 1a. Two kernels (N31 / A-127; N37 identity)
 
 The card carries two first-class kernels:
 
 | Slot | Kernel | How it boots |
 |---|---|---|
-| `bzimage.xo1` (= `k618.xo1`) | **6.18.68-olpcmodern** — the default | every normal power-on; `uname -r` = `6.18.68-olpcmodern` |
-| `bzalt.xo1` (= `k73d61.xo1`) | **7.3.9-olpcmodern-k73d61** — the O-key kernel | hold the O (game) key at power-on (firmware loads `bzalt.xo1`), or from a booted system: `xo-kernel use 73d61` then reboot |
+| `bzimage.xo1` (= `k618.xo1`) | **6.18.70-olpcmodern** — the default | every normal power-on; `uname -r` = `6.18.70-olpcmodern` |
+| `bzalt.xo1` (= `k74.xo1`) | **7.4.0-olpcmodern-k74** — the O-key kernel | hold the O (game) key at power-on (firmware loads `bzalt.xo1`), or from a booted system: `xo-kernel use 74` then reboot |
 
-Guarantees, all proven in the VM from the shipped image bytes (2026-12-19 — VM results, never
-"card"): first-boot `tidy` preserves the ship state (`bzalt` = k73d61, it never undoes it); the
-boot guard **spares any first-class boot** — an O-key rescue into the shipped 7.x while 6.18 is
-active arms no trial and never reboots the card out of it — while a non-first-class kernel still
-gets the 900 s trial-reboot guard (`xo-kernel ok` cancels it). `xo-kernel status` / `list` show
-active vs alternate; `xo-kernel use 618` returns the default. Card-side proof of 7.3.9 on real
-hardware is pending (the D62 side-by-side + the HANDTEST 7.x section); today's evidence is VM.
-**The O-key hold itself is proven by O14, not by the VM** (A-132): a VM cannot hold the O key, so
-Leg B booted `bzalt.xo1` directly — the firmware path "hold O at power-on → load `bzalt.xo1`" is
-unchanged since N26 and has worked on the card before, and the owner's HANDTEST 7.x section is its
-v0.1 proof.
+Guarantees, all proven in the VM from the shipped image bytes (the mechanism was proven on the
+`199f048b` lineage, 2026-12-19 — VM results, never "card"; the N37 image carries the same
+machinery with the new kernel bytes): first-boot `tidy` preserves the ship state (`bzalt` = the
+shipped 7.x, it never undoes it); the boot guard **spares any first-class boot** — an O-key rescue
+into the shipped 7.x while 6.18 is active arms no trial and never reboots the card out of it —
+while a non-first-class kernel still gets the 900 s trial-reboot guard (`xo-kernel ok` cancels it).
+`xo-kernel status` / `list` show active vs alternate; `xo-kernel use 618` returns the default.
+FIRST_CLASS is `"618 74"` on this image. **Card-side proof of the 7.x slot exists for 7.4**: K28
+(owner at the bench on .152 + the .93 USB-stick run — boots to Sugar Home, lid and brightness
+legs, clean returns; ACCEPTED, A-213/A-207) and the owner's .93 head start; HANDTEST lines 9–10
+confirm it on the release card itself. **The O-key hold itself is proven by the hand test, not by
+the VM** (A-132): a VM cannot hold the O key; the firmware path "hold O at power-on → load
+`bzalt.xo1`" is unchanged since N26 and has worked on the card before.
 
 ## 2. How to write it (raw dd is the owner's — RULES THAT BITE)
 
 1. Pick the card; confirm the device yourself. `lsblk -o NAME,SIZE,MODEL,TRAN` before and after
    plugging in — the new device of the card's size. Unmount anything the desktop mounted.
 2. Verify the source on smarty before writing:
-   `cd ~/Build/Apps/buildroot/output/sdimage-v02chat-199f048b && sha256sum -c SHA256SUMS`
-   (expect `beetx-v02chat-xo1.img: OK`; full sha must be the `199f048b…` above).
-3. Write (e.g. for `/dev/sdb` — substitute YOUR confirmed device; this erases the card):
-   `sudo dd if=beetx-v02chat-xo1.img of=/dev/sdb bs=4M conv=fsync status=progress && sync`
+   `cd ~/Build/Apps/buildroot/output/release-v0.1 && sha256sum -c SHA256SUMS`
+   (expect `xweetx-v0.1-xo1-sd.img.xz: OK`, sha256 `c72adc5f…`; the file is UNSIGNED — publish
+   as is, no signing step: A-219/A-206).
+3. Write (e.g. for `/dev/sdb` — substitute YOUR confirmed device; this erases the card;
+   A-219: write the RELEASE file, so what ships is what was tested):
+   `xz -dc xweetx-v0.1-xo1-sd.img.xz | sudo dd of=/dev/sdb bs=4M conv=fsync status=progress && sync`
+   — the `.xz` decompresses byte-exact to the image `34a8f259…` (N51 §3 round-trip proof); a
+   flashing tool like balenaEtcher takes the `.xz` directly.
 4. **The sshkeys.pub step — do not skip** (without it no agent can reach the card unless you use
    the §2 step 5 fallback — exactly what happened with the `6241db12` card): put the allowed
    public keys in `sshkeys.pub` at the **top level of XOBOOT** (not in its `boot` folder);
@@ -128,8 +151,12 @@ is the owner's hand test instead (§6): O16 writes this image, then O14 re-runs
 | `c1ddc867` card (bench, test edits) | K17: D29's extension installed live + GlideSensor dropped from the card's olpc.fth, then reboot | `hgpk_mode` reads **Mouse**; pad enumerates as a pointer; F9 walked the backlight **15→0 in 16 presses, clamped at 0, one F10 brought it back** | `reports/k17-brightness-card-2026-12-17.md` |
 | N24 `ceca82e3` (build-time) | root password + dropbear postchecks | `$5$` shadow entry crypt-matches `olpc`; S50dropbear `-R` only; check-elf + import + ssl + no-keys PASS | TASKS N24 row |
 | **N26 `edcc9629` (the candidate)** | FRESH rebuild from `ceca82e3` carrying both O14 fixes + postchecks | `VERDICT: PASS`; 0009 binding 9/9 PASS; assembled-image olpc.fth: **0 of 2** cmdline lines carry hgpk_mode; check-elf / import / ssl / chat-stack / no-keys green | TASKS N26 row; smarty log `build-logs/n26-v02chat-2026-12-17.log` |
-| **N31 `199f048b` (the candidate)** | FRESH two-kernel build + postchecks; VM proof of both kernels from the shipped bytes (QEMU) | `n31 exit 0`; all N26 probes re-PASS; slots distinct and correct; **VM (6.18)**: `uname -r` = `6.18.68-olpcmodern`, first-boot tidy preserves bzalt = k73d61, corrupt-then-tidy restores it, guard spares first-class boots and still tries a non-first-class one, `use 73d61`/`use 618` flip with sha verification; **VM (7.3.9)**: `uname -r` = `7.3.9-olpcmodern-k73d61`, `olpc_dcon` loads from the injected tree, guard silent on the O-key-equivalent boot (trial not armed) | `reports/n31-two-kernel-image-2026-12-19.md`; smarty log `build-logs/n31-v02chat-2026-12-19.log` |
-| **`199f048b`** | O16 write + O14 re-run (+ the HANDTEST 7.x section) | **pending the owner** | O16 / O14 rows |
+| **N31 `199f048b`** | FRESH two-kernel build + postchecks; VM proof of both kernels from the shipped bytes (QEMU) | `n31 exit 0`; all N26 probes re-PASS; slots distinct and correct; **VM (6.18)**: `uname -r` = `6.18.68-olpcmodern`, first-boot tidy preserves bzalt = k73d61, corrupt-then-tidy restores it, guard spares first-class boots and still tries a non-first-class one, `use 73d61`/`use 618` flip with sha verification; **VM (7.3.9)**: `uname -r` = `7.3.9-olpcmodern-k73d61`, `olpc_dcon` loads from the injected tree, guard silent on the O-key-equivalent boot (trial not armed) | `reports/n31-two-kernel-image-2026-12-19.md`; smarty log `build-logs/n31-v02chat-2026-12-19.log` |
+| **N37 `34a8f259` (the shipped candidate)** | Rebuild of the N31 shape: k74 tarball re-banked from pristine 7.4 after the multicast flip was found missing (N47); image step re-run N38b path | k618 slot untouched (`bzimage`==`k618`, 6.18.70); k74 tree `7.4.0-olpcmodern-k74`, `.xo-tag`=74; multicast price measured ≤8 KB and paid (N47); **VM first-boot proof**: /home grown 256 MiB → 2.2 GiB online, no second grow, markers intact (A-213 §4 gate) | `reports/n37-mcast-k74-respin-2026-12-22.md` |
+| **N51 release files** | Cut from `sdimage-v02chat-34a8f259` (the shipped bytes): img.xz + source.tar + sbom.json + SHA256SUMS | xz round-trip byte-exact to `34a8f259…` (§3); `sha256sum -c` 3/3 OK; GPL 188/188 sources; source.tar = nested rebuild at the release commit `f397c54e` | `reports/n51-release-files-2026-12-22.md` |
+| K28 (7.4 hardware) | Owner at the bench: .152 boot + .93 USB-stick run on the 7.4 tag | boots to Sugar Home (chime→Home 1:22–1:27); lid and brightness legs owner-verified on .93; clean returns to 6.18; **ACCEPTED, not outstanding** (A-213/A-207) | `reports/k28-linux-7.4-card-2026-12-21.md`; A-213 |
+| **`34a8f259` / release file** | O16 write + O14 hand test (incl. lines 7b/7c/7d, 8a/8b, 9–10) | **pending the owner** (hand test 2026-12-23) | O16 / O14 rows |
+| `199f048b` | — | superseded for O16 by `34a8f259`; stays as the fallback lineage (A-131) | O16 / O14 rows |
 | `edcc9629` | O16 write + O14 re-run | superseded for O16 by `199f048b`; stays as the fallback (A-131) | O16 / O14 rows |
 
 So: the candidate carries both O14 fixes, each proven in isolation — the keys by K17 on the live
@@ -192,13 +219,13 @@ set under a finger are what the O14 re-run on a freshly written card decides.
 
 ## 6. After the card is written (O16 → O14 → R1)
 
-1. The owner writes `199f048b` (§2) — that is O16.
-2. The owner re-runs the hand test (`docs/HANDTEST-v0.1.md`, ~15 minutes, 8 lines: Terminal,
-   Key Dialog self-close + join, double resume, Read PDF, nine launch times, brightness keys +
-   slider, passive mode — plus the optional 7.x section for the second kernel). That is the O14
-   re-run; results go to the architect, who records them in `reports/`.
-3. R1 (architect) makes the release-candidate decision off the O14 re-run evidence; any
-   announcement is the owner's + architect's, not this document's.
+1. The owner writes the release file `xweetx-v0.1-xo1-sd.img.xz` (§2) — that is O16.
+2. The owner runs the hand test (`docs/HANDTEST-v0.1.md`, ~15–20 minutes: lines 1–8 + 7b volume,
+   7c battery icon, 7d screenshot, 8a/8b Shutdown+Restart, 9–10 the second kernel 7.4.0; recheck
+   list 2, 4, 9, 10). That is the O14 run; results go to the architect, who records them in
+   `reports/`.
+3. R1 (architect) makes the release-candidate decision off the O14 evidence + `reports/r1-evidence-v0.1.md`;
+   any announcement is the owner's (+ architect's), from `docs/release/` — not this document's.
 
 The scripted card session (§3) can still run on the written card if deeper evidence is wanted, and
 can be rehearsed first on the virtual XO-1 on smarty (D24 `tools/vxo.sh`, A-88 — VM results are

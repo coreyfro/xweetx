@@ -1,8 +1,48 @@
-# R1 evidence pack — v0.1 candidate `199f048b` (D68, facts only)
+# R1 evidence pack — v0.1 candidate (D68, facts only; refreshed D79 for `34a8f259`)
 
 **Purpose (A-145):** so the release call is quick once the card results land. One row per v0.1
 claim: the evidence so far, what is still pending, and the pass condition. **Facts only — no
 verdict here; the verdict is the architect's (R1).**
+
+---
+
+## 0. UPDATE — D79 refresh, 2026-12-22 (cron-2030): the candidate moved to `34a8f259`
+
+**Shipped identity (supersedes the `199f048b` block below, which stays as lineage history):**
+release file `xweetx-v0.1-xo1-sd.img.xz`, sha256 `c72adc5f3fad67129f43ebe6b224a4744d6279b9c4ba71bd27e81b72641ae88d`
+(85,001,908 B) — `xz -dc` round-trip byte-exact to image `beetx-v02chat-xo1.img` sha256
+`34a8f259cbe40d5399cde19cb798c1d8ad34a76a7e9bdaae755d429a3d5756a6` (2,017,460,224 B) — smarty
+`~/Build/Apps/buildroot/output/release-v0.1/` (own unsigned SHA256SUMS; publish AS IS, no signing
+step — A-219/A-206). Built N37 2026-12-22 (`reports/n37-mcast-k74-respin-2026-12-22.md`); release
+files cut N51 (`reports/n51-release-files-2026-12-22.md`). Kernels: **6.18.70-olpcmodern** default,
+**7.4.0-olpcmodern-k74** O-key (FIRST_CLASS `"618 74"`).
+
+**The A-161 panel-visibility caveat is RESOLVED for the shipped 7.x slot.** The 7.3.9 black-panel
+fault (O14 line 9, 2026-12-20) was root-caused (K26: gpio-cs5535; fix patches 0001–0003, register
+level proven by K27 — bit 11 HIGH 6568/6568 samples, `reports/k27-gpio-fix-2026-12-21.md`) and the
+kernel moved 7.3.9 → 7.4.0 (N33). Human-eyes hardware proof now exists for 7.4: **K28** — owner at
+the bench, .152 boot to Sugar Home (chime→Home 1:22–1:27) + the .93 USB-stick run (lid and
+brightness legs owner-verified, uname-checked), clean returns to 6.18; **ACCEPTED, not outstanding**
+(A-213/A-207). The caveat still applies to any 73d61-lineage evidence quoted below.
+
+**Claim-table changes for the shipped candidate (A-215 discipline: only what a test proved):**
+
+| # | Claim | Evidence (basis) | Still pending | Pass condition |
+|---|---|---|---|---|
+| 1′ | Two kernels, shipped pair | Build [build]: slots `bzimage`==`k618` (6.18.70), `bzalt`==`k74.xo1` (7.4.0-k74, `.xo-tag`=74); multicast in both (N47, ≤8 KB price paid, k74 tarball re-banked pre-card). Card [card]: 7.4 boots to Home on .152 + .93 (K28, accepted). Lineage [card]: K19 medians on the PREVIOUS pair (618 avg 96.5 s, 73d61 avg 97.5 s — equal within noise, `reports/k19-start-to-home-and-launches-2026-12-20.md`); the shipped-pair card numbers come from HANDTEST 9–10. | HANDTEST lines 9–10 on the release card (physical O-key hold + return). | Lines 9–10 PASS. |
+| 14′ | Shutdown + Restart from the Sugar menu | N50 fix (xo-power D-Bus service + jarabe fallback chain + modal error alert instead of the silent hang); the owner's .93 hang observation was this image bug (reproduces on 6.18 — NOT a 7.4 finding). Chain VM-proven end-to-end (`reports/n50-session-shutdown-2026-12-22.md` §9; A-213 leg-3 acceptance). | HANDTEST 8a/8b — the physical power-off/reboot leg on the release card (charger-in variant; the unsaved-Write clause per A-213 rides 8a). | 8a/8b PASS. |
+| 15′ | /home fills the card on first boot | N39 auto-grow (S01growhome); VM first-boot proof ON THIS IMAGE: grown 256 MiB → 2.2 GiB online, no second grow on reboot, markers intact (A-213 §4 gate, `reports/n37-mcast-k74-respin-2026-12-22.md`). Supersedes the old "/home is 256 MB" known issue. | None for the claim itself; HANDTEST carries no grow line (first-boot behavior is owner-visible on a big card). | Met at VM scope; state it as VM. |
+| 16′ | Double-click guard | sugar3-0011 (D74): exactly one window from fast double-clicks; VM-proven at 256 MB (`reports/d74-*`; the 2026-12-20 O14 line-4 failure is the defect it fixes). | HANDTEST line 4 recheck on the release card. | Line 4 PASS (one window, no error). |
+| 17′ | Session waits for X | D76: the session script waits for X before starting Sugar — the 7.x "_start_window_manager AttributeError" boot death cannot recur [build, rootfs script]. | Covered by HANDTEST lines 9–10 (7.4 boots to Sugar). | Line 9 PASS. |
+| 18′ | Volume keys F11/F12 | D91 (`reports/d91-volume-keys-2026-12-22.md`): bound in the shell table (code), step 0–100 + any-press-unmutes proven at library/mixer level [VM/component]. The physical keypress→keysym link is the one unproven hop. | HANDTEST 7b. | 7b PASS (volume moves + Frame slider follows). |
+| 19′ | Keys + clock (D92, claim lines AS WRITTEN per A-219 §3) | `reports/d92-keys-and-clock-2026-12-23.md`: brightness F9/F10 real-backlight both ways, clamped [card: K17/K19 Part 4 + owner bench 12-22]; screenshots Alt+1/Print → Journal [code+component; 7d pending]; Alt+Tab/Alt+Shift+Tab [code]; Alt+Escape closes [code]; **Ctrl+Q does NOTHING** (zero bindings shipped — phrase "close" as Alt+Escape) [by construction]; XO-1-only keys (search/gear/frame-top-right/overlay/game modifiers) + the five chassis frame buttons DO NOTHING [desk-review verdict — no binding path in the shipped image]; no language key [by construction]; clock = chrony 4.8 `makestep 1 -1` + `rtcsync` + NM dispatcher → "set over the network" stands by construction [needs Wi-Fi + NTP reachability on the day]. | HANDTEST 7d (screenshot); clock needs a networked boot. | 7d PASS; clock claim scoped "by construction" until a networked boot shows it. |
+| 20′ | Low battery behaviour | **Claim ONLY as "untested on hardware"** (A-218): Sugar 0.122 shuts the XO down at 5% on battery after a 90 s boot grace, through the N50-fixed session path — since N50 it should power off cleanly; before N50 it would have hung. The warning-then-countdown patch (15% notice, 5% one-minute charger-cancellable countdown) is STAGED for v0.2 at `patches/v0.2/sugar3/0013` (native tests 8/8); Buildroot does not read `patches/v0.2/`; moves to global after 12-25; **K34** is the hardware check. | First hardware check after 12-25 (charger unplugged). | K34 PASS (post-12-25). |
+
+**Gate chain now:** O16 = owner writes the RELEASE file (§2 of RELEASE-v0.1.md, `xz -dc | dd`;
+sshkeys.pub step mandatory) → O14 = hand test incl. 7b/7c/7d, 8a/8b, 9–10 (recheck list 2, 4, 9,
+10) → R1. K28 is ACCEPTED and no longer a gate item; K19's card numbers are lineage evidence for
+the previous pair; K31/K32 (depth-16 measurement + model check) are post-release measurement work
+(A-217), not v0.1 gates.
 
 Candidate: `beetx-v02chat-xo1.img`, sha256 `199f048bc75bd1ec7b31772dd791c2360eaeacdde6751c7292d4c08887a0307f`
 (sha8 `199f048b`), 2,017,460,224 bytes; preserved dir smarty

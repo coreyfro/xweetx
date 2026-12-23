@@ -24,18 +24,24 @@ Sugar's own keys: **F1** Neighborhood, **F3** Home, **F6** Frame (the Journal is
 Typing your Wi-Fi password into your own XO is fine: no agent sees it. Write the results in a reply or a photo
 of a paper list; the architect records them in `reports/` and the v0.1 decision (R1) uses them.
 
-## The second kernel (7.3.9) — lines 9–10, after line 8 passes (required: 7.x is first-class in v0.1, A-127)
+## The second kernel (7.4.0) — lines 9–10, after line 8 passes (required: 7.x is first-class in v0.1, A-127)
 
-The v0.1 card (`199f048b`) carries two first-class kernels: 6.18.68 (what lines 1–8 test) and
-7.3.9 (the O-key kernel). These two lines exercise the second one on real hardware; everything
-above stays on 6.18 — do lines 1–8 first, in a normal boot.
+The v0.1 card (release file `xweetx-v0.1-xo1-sd.img.xz`, image `34a8f259…`) carries two
+first-class kernels: **6.18.70** (what lines 1–8 test) and **7.4.0** (the O-key kernel). These two
+lines exercise the second one on real hardware; everything above stays on 6.18 — do lines 1–8
+first, in a normal boot.
 
 | # | Check | Steps | PASS when |
 |---|---|---|---|
-| 9 | Boot the 7.3.9 kernel (O key) | power the XO off → hold the **O (game) key** while powering on → let it boot → log in → Terminal → `uname -r` | the system boots to Sugar; `uname -r` prints `7.3.9-olpcmodern-k73d61`; nothing reboots it out (a first-class boot is never trial-rebooted); if it does not boot, note what you saw and carry on with 6.18 — the default path is untouched |
-| 10 | Return to the default (6.18) | in that 7.3.9 session's Terminal: `xo-kernel use 618` → reboot (or power-cycle) → log in → Terminal → `uname -r` | `uname -r` prints `6.18.68-olpcmodern` again, and the whole first-boot setup / Journal state is still there |
+| 9 | Boot the 7.4.0 kernel (O key) | power the XO off → hold the **O (game) key** while powering on → let it boot → log in → Terminal → `uname -r` | the system boots to Sugar; `uname -r` prints `7.4.0-olpcmodern-k74`; nothing reboots it out (a first-class boot is never trial-rebooted); if it does not boot, note what you saw and carry on with 6.18 — the default path is untouched |
+| 10 | Return to the default (6.18) | in that 7.4.0 session's Terminal: `xo-kernel use 618` → reboot (or power-cycle) → log in → Terminal → `uname -r` | `uname -r` prints `6.18.70-olpcmodern` again, and the whole first-boot setup / Journal state is still there |
 
 Notes: `xo-kernel status` (Terminal) shows which kernel is active vs alternate at any time. The
-7.x kernel ships with the same activity set; its extra assurance on hardware is the D62
-side-by-side + K19 benchmark, which come after this hand test. VM-side proof of both kernels
-from these exact image bytes is already recorded in `reports/n31-two-kernel-image-2026-12-19.md`.
+7.x kernel ships with the same activity set; its hardware proof already exists — K28 (owner at the
+bench, .152 + the .93 USB-stick run: boots to Home, lid and brightness legs, clean returns;
+ACCEPTED by A-213) — and lines 9–10 confirm it on the release card itself.
+
+**Recheck list for this card (A-174/D79):** lines **2, 4** — both failed the 2026-12-20 O14 run
+(`reports/o14-handtest-2026-12-20.md`; the Key Dialog self-close chain was proven at component
+level by D75, the double-click guard by D74 in the VM at 256 MB) — and **9, 10**, which now carry
+the new 7.4.0 tags. The rest of the lines run once, as written.
