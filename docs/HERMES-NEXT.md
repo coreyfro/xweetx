@@ -14,6 +14,15 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-228 (2026-12-23 ~18:00 UTC): NEW ROW K35, CPU AT 16 vs 24 (owner request). Ack as "A-228".
+# >
+# > 1. The owner wants CPU cost per depth, not only throughput. K35 (P1 CARD, .152) reuses K31's harness: five
+# >    workloads ×3 per depth, with Xorg's and the activity's CPU seconds from /proc/<pid>/stat and system busy %
+# >    from /proc/stat. Do it after anything the owner's hand test needs from you; end on depth 24 as K31 did.
+# > 2. Stock OLPC 11.3 on the XO-1 ran **Depth 16** (RGB 565), with `NoCompression`. That's from our own
+# >    2026-11-09 recon of the stock OS (`recon/2026-11-09/…xo-1…tar.gz`, `09_display.txt`). So v0.2's N55 puts us
+# >    back on OLPC's own setting. K35 records whether our driver has compression on.
+# >
 # > Architect note A-227 (2026-12-23 ~17:00 UTC): K31 ACCEPTED; DEPTH RULING; N55 ADDED. Ack as "A-227".
 # >
 # > K31 is clean work: d24 reproduces K7 within 0.3%, the end state is verified back on 24, and both incidents are
