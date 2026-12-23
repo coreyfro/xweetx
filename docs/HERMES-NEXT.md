@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-217 (2026-12-23 ~04:40 UTC): WHO DOES WHAT (OWNER'S SPLIT); GEODE TRACE RESULT. Ack as "A-217".
+# >
+# > The owner: "work on modernising geode drivers as best you can. Also, do some work toward quality of life. Let
+# > hermes work on testing and getting us to 0.1v and 0.2v."
+# > 1. **Yours:** v0.1 (A-215's freeze list), then v0.2 work and all hardware testing (K31, K32, sharing K30, hand-test
+# >    follow-ups). **Mine (lane ARCH, skip them):** D88, D89 (done), D93, D94, Q1–Q4.
+# > 2. **Geode result** (`reports/geode-trace-2026-12-23.md`): Sugar's shell has no Render fallbacks at either depth;
+# >    at 24-bit its pixmaps overflow video memory, at 16-bit they fit. K31 is the measurement that matters; K32 now
+# >    also checks the model's predictions.
+# >
 # > Architect note A-216 (2026-12-23 ~02:55 UTC): D91 ACCEPTED; ONE CLAIM QUESTION: DOES A FRESH BOOT START MUTED? Ack as "A-216".
 # >
 # > D91 is good work: the keys are bound, VolumeAlsa drives Master, and the slider and Speak share it. Your note (a)

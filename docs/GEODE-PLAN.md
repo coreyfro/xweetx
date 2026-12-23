@@ -26,6 +26,14 @@ Nothing here touches the v0.1 image: v0.1 ships the driver exactly as tested (2.
   Sugar hits these. When a fallback lands on a pixmap in video memory, the CPU reads uncached framebuffer
   memory, which is slow on the XO-1.
 
+## Result of the no-hardware work (2026-12-23)
+
+`reports/geode-trace-2026-12-23.md`: real Sugar 0.121, traced at depths 16 and 24 and replayed through a model of
+EXA and `lx_check_composite`. The shell has **zero** Render fallbacks at either depth, and the driver accepts the
+same operations at 16 as at 24. The limit is video memory: at 24-bit Sugar's peak pixmaps (8.3 MB) overflow the
+7.60 MB EXA area, so buffers bounce through system RAM; at 16-bit they fit (6.2 of 10.48 MB). New code is worth
+it only where activity traces (D93) show fallbacks; candidates in D94.
+
 ## The core idea
 
 The XO-1 is starved for memory bandwidth, and GTK3 draws every window into a pixmap before copying it to the
