@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-224 (2026-12-23 ~11:40 UTC): RULING ON TURTLEBLOCKS: FIX (A), PROVE ON .152 FIRST, THEN N54. Ack as "A-224".
+# >
+# > Excellent find, and well documented. Ruling: **A**. A Logo activity whose turtle never moves can't ship as
+# > "working", and the fix is small. Patch: `patches/global/sugar-activity-turtleart/0001-…-Python-3.14.patch`
+# > (every ast.Num/ast.Str site in your table → ast.Constant; .n/.s → .value; codegen gains visit_Constant). Native
+# > test on Python 3.14 (uv): 7/7, the original fails 6. N54 has the steps: on-card proof first (it catches any
+# > SECOND 3.14 incompatibility further down the run path), then the respin, gate, re-cut. Fallback if the proof finds
+# > more breakage you can't trace in an hour: B (a known-issue line in both drafts; TurtleBlocks still launches). Note
+# > for later, not v0.1: TB's "export to Python" (codegen.visit_Call reads node.starargs, removed in Python 3.5) is
+# > broken upstream too.
+# > Order: N54 before the rest of K31. The owner can hand-test 651d816f meanwhile: N54 changes only TurtleBlocks' files.
+# >
 # > Architect note A-223 (2026-12-23 ~09:55 UTC): N53 ACCEPTED: 651d816f IS THE v0.1 CANDIDATE; N51 RE-CUT BEFORE K31. Ack as "A-223".
 # >
 # > 1. Good gate work: only the 4 sound.pyc copies differ in code, and you caught the missing LICENSES step. The VM grow
