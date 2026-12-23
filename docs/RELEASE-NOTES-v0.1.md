@@ -4,25 +4,29 @@
      One page. No marketing tone. Mechanics detail lives in docs/RELEASE-v0.1.md;
      public drafts live in docs/release/. Refreshed 2026-12-22 (cron-2030, D79): the candidate
      identity moved 199f048b (N31) -> 34a8f259 (N37) and the shipped artifact is the N51 release
-     file. Claims per A-215: ONLY what a test proved; everything else says "untested" or "planned". -->
+     file. Refreshed 2026-12-23 (cron-0200, N53 re-cut per A-222/A-223): candidate -> 651d816f
+     (N53 = N37 + the boot-mute fix), release files re-cut into output/release-v0.1-n53/.
+     Claims per A-215: ONLY what a test proved; everything else says "untested" or "planned". -->
 
 **What this is.** A complete education OS for the XO-1 laptop, written to an SD card: one file,
 the whole card. Sugar desktop, Terminal, Read, Write, Journal, chat, and the network tools, all in
-one image. Built with Buildroot 2026.02.3 and our Sugar 0.122-series patch set. This is the N37
-candidate `34a8f259`, and the shipped artifact is the N51 release file `xweetx-v0.1-xo1-sd.img.xz`
-(85,001,908 B; `xz -dc` of it is byte-exact the image `34a8f259…` — round-trip hash proven,
-`reports/n51-release-files-2026-12-22.md` §3). XO-1 only — the XO-4 track is v0.2.
-<!-- RELEASE-v0.1.md header ("Scope: XO-1 only (O4)"); n51 report Identity + Verification §3;
-     A-219 correction 2 (the owner writes the RELEASE file, so what ships is what was tested) -->
+one image. Built with Buildroot 2026.02.3 and our Sugar 0.122-series patch set. This is the N53
+candidate `651d816f` (the N37 shape plus the boot-mute fix — A-222), and the shipped artifact is
+the N51 re-cut release file `xweetx-v0.1-xo1-sd.img.xz` (84,991,524 B; `xz -dc` of it is
+byte-exact the image `651d816f…` — round-trip hash proven, smarty
+`build-logs/n53recut-20261223.log` §6b). XO-1 only — the XO-4 track is v0.2.
+<!-- RELEASE-v0.1.md header ("Scope: XO-1 only (O4)"); n53 recut log Verification §6b;
+     A-219 correction 2 (the owner writes the RELEASE file, so what ships is what was tested);
+     A-223 §3 (the preserved image is a proven-equivalent write source) -->
 
-**The release files.** On smarty, `~/Build/Apps/buildroot/output/release-v0.1/` (nothing uploaded
-yet):
+**The release files.** On smarty, `~/Build/Apps/buildroot/output/release-v0.1-n53/` (nothing
+uploaded yet; the old `release-v0.1/` set is marked SUPERSEDED and kept):
 
 | File | sha256 |
 |---|---|
-| `xweetx-v0.1-xo1-sd.img.xz` (85 MB — the card image) | `c72adc5f3fad67129f43ebe6b224a4744d6279b9c4ba71bd27e81b72641ae88d` |
-| `xweetx-v0.1-source.tar` (1.9 GB — repo at the build commit + every package's source and licence + provenance notes) | `7efcdba3d5a461552bafde2837aea6753b546fabd12e341cef39a1b8a8a0995f` |
-| `sbom.json` (188 packages, machine-readable parts list) | `f17821bf62719d8e21c883cfdf2f0d4329bc9b8cde9b3462c0eb0d7324952688` |
+| `xweetx-v0.1-xo1-sd.img.xz` (85 MB — the card image) | `aaa7ea368bcf29b97ba78a390bb392599362509da664271272fa1b53f42426d3` |
+| `xweetx-v0.1-source.tar` (1.9 GB — repo at the build commit + every package's source and licence + provenance notes) | `3f0856a6ad82f19f93132593111dc3daf730fe68605bb933ed29236bdb3db5cd` |
+| `sbom.json` (188 packages, machine-readable parts list) | `39e3463a7b76fc179bfcb953fa372be69cba076347559b217d7bd19db2130f4c` |
 | `SHA256SUMS` — **publish AS IS, unsigned** (you have no signing key for v0.1; decision C) | over the three |
 
 Decompressed image: 2,017,460,224 bytes — any card ≥ that size takes it.
@@ -47,6 +51,11 @@ card was written). The guard never boots you out of either shipped kernel.
 - **The Journal survives a power cut.** Stock Sugar can lose entries when power dies mid index
   rebuild; this image carries the fix (verified in VM power-cut tests: no loss).
 <!-- RELEASE-v0.1.md §5 item 14 (D47 found it, D49/D50 fixed, owner chose to ship, A-126) -->
+- **It boots with sound.** Every boot used to come up silent — the mute switch was never restored,
+  so nothing played until you pressed a volume key (A-222, found by the Hermes probe); fixed
+  (sugar3-0013, native test 5/5). The file-by-file gate proves the new image differs from the last
+  one only in this fix; a fresh-boot listen is the hand test's job.
+<!-- A-222; patches/global/sugar3/0013; reports/n53-bootmute-respin-2026-12-23.md (gate) -->
 - **Shutdown and Restart from Sugar's menu work.** The stock 0.122 menu left the XO hanging
   (you found it on .93, and it happens on 6.18 too — an image bug, not a 7.4 finding); fixed
   (xo-power D-Bus service + jarabe fallback chain + a modal error alert instead of the silent
@@ -157,8 +166,8 @@ join the power package. Software updates are later still.
 **How to write the card** (full detail: `docs/RELEASE-v0.1.md` §2):
 
 1. Confirm the device yourself (`lsblk` before/after plugging in).
-2. Verify the source on smarty: `cd ~/Build/Apps/buildroot/output/release-v0.1 &&
-   sha256sum -c SHA256SUMS` (expect 3/3 OK; the img.xz sha must be `c72adc5f…`).
+2. Verify the source on smarty: `cd ~/Build/Apps/buildroot/output/release-v0.1-n53 &&
+   sha256sum -c SHA256SUMS` (expect 3/3 OK; the img.xz sha must be `aaa7ea36…`).
 3. `xz -dc xweetx-v0.1-xo1-sd.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress && sync`
    (substitute YOUR confirmed device; this erases the card). A flashing tool like balenaEtcher
    takes the `.xz` directly.

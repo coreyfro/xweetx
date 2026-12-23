@@ -27,7 +27,7 @@ of a paper list; the architect records them in `reports/` and the v0.1 decision 
 
 ## The second kernel (7.4.0) — lines 9–10, after line 8 passes (required: 7.x is first-class in v0.1, A-127)
 
-The v0.1 card (release file `xweetx-v0.1-xo1-sd.img.xz`, image `34a8f259…`) carries two
+The v0.1 card (release file `xweetx-v0.1-xo1-sd.img.xz`, image `651d816f…`) carries two
 first-class kernels: **6.18.70** (what lines 1–8 test) and **7.4.0** (the O-key kernel). These two
 lines exercise the second one on real hardware; everything above stays on 6.18 — do lines 1–8
 first, in a normal boot.

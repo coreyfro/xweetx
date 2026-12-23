@@ -25,17 +25,33 @@ accepted A-213). The shipped artifact is the N51 release file
 `34a8f259…`) — **write the card from the release file** (A-219 correction 2, so what ships is what
 was tested); §1/§1a/§2 below carry the new identities. The `199f048b` history stays as history.
 
+**Refreshed 2026-12-23 (N53 re-cut, per A-222/A-223):** the candidate moves from `34a8f259` (N37)
+to **`651d816f` (N53)** — the same N37 shape plus the boot-mute fix (sugar3-0013: every boot used
+to come up muted until a volume key was pressed — the A-222 bug) and a regenerated `LICENSES.txt`
+on the boot partition. The file-by-file gate against `34a8f259` proves the **only code change is
+the mute fix** (4 copies of `jarabe/model/sound.pyc`; everything else = rebuild headers, symlinks
+and caches — `reports/n53-bootmute-respin-2026-12-23.md`). The release files were re-cut from it
+into **`output/release-v0.1-n53/`** (the old `release-v0.1/` set is marked SUPERSEDED and kept —
+nothing deleted); the new `.xz` round-trips byte-exact to `651d816f…` (re-cut log §6b). The VM
+grow proof is waived for this re-cut: the rootfs is identical apart from `sound.pyc`, so the N37
+first-boot proof stands. **Per A-223 §3 the hand-test card may also be written directly from the
+preserved image** `output/sdimage-v02chat-651d816f/beetx-v02chat-xo1.img` — the round-trip proof
+makes the two byte-identical. §1/§2 below carry the new identities; the `34a8f259` history stays
+as history.
+
 ## 1. The image
 
 | | |
 |---|---|
-| Release file (what you write) | `xweetx-v0.1-xo1-sd.img.xz` — sha256 `c72adc5f3fad67129f43ebe6b224a4744d6279b9c4ba71bd27e81b72641ae88d`, 85,001,908 bytes |
-| Decompressed image | `beetx-v02chat-xo1.img`, sha256 `34a8f259cbe40d5399cde19cb798c1d8ad34a76a7e9bdaae755d429a3d5756a6` (sha8 `34a8f259`), 2,017,460,224 bytes (1.88 GiB) — round-trip proven exact (N51 §3) |
-| Where it lives | smarty: `~/Build/Apps/buildroot/output/release-v0.1/` (release dir, own unsigned `SHA256SUMS` — publish as is, A-219); source of record `output/sdimage-v02chat-34a8f259/` (PRESERVED dir, own SHA256SUMS) |
-| Built | N37, 2026-12-22, smarty (rebuild of the N31 shape: k74 tarball re-banked from pristine 7.4 after the multicast flip was found missing from the banked tarball; image step re-run N38b path); report `reports/n37-mcast-k74-respin-2026-12-22.md`; release files `reports/n51-release-files-2026-12-22.md` |
+| Release file (what you write) | `xweetx-v0.1-xo1-sd.img.xz` — sha256 `aaa7ea368bcf29b97ba78a390bb392599362509da664271272fa1b53f42426d3`, 84,991,524 bytes |
+| Decompressed image | `beetx-v02chat-xo1.img`, sha256 `651d816f7a2f55f7b304f341bffba9f51db1ca95d4fed8180b737add0d4985ce` (sha8 `651d816f`), 2,017,460,224 bytes (1.88 GiB) — round-trip proven exact (N53 re-cut §6b) |
+| Where it lives | smarty: `~/Build/Apps/buildroot/output/release-v0.1-n53/` (release dir, own unsigned `SHA256SUMS` — publish as is, A-219); source of record `output/sdimage-v02chat-651d816f/` (PRESERVED dir, own SHA256SUMS); the old `output/release-v0.1/` set is SUPERSEDED (marker inside, kept) |
+| Built | N53, 2026-12-23, smarty (N37 shape + sugar3-0013 boot-mute fix, A-222; LICENSES.txt regenerated from the N53 tree); report `reports/n53-bootmute-respin-2026-12-23.md`; re-cut log smarty `build-logs/n53recut-20261223.log`; previous cut `reports/n51-release-files-2026-12-22.md` (superseded set) |
 
-**Write from the release dir** (`output/release-v0.1/`, the `.img.xz`) — never the unsuffixed
-`sdimage-v02chat/` dir, which future builds overwrite.
+**Write from the release dir** (`output/release-v0.1-n53/`, the `.img.xz`) — never the unsuffixed
+`sdimage-v02chat/` dir, which future builds overwrite. Per A-223 §3 the preserved image
+`sdimage-v02chat-651d816f/beetx-v02chat-xo1.img` is byte-identical to what the `.xz` decompresses
+to, so it is a proven-equivalent write source for the hand-test card.
 
 Self-contained: one file, whole card. Any card **at least 2,017,460,224 bytes** takes it (a 4 GB
 card has room to spare). Since N39 the leftover capacity is NOT left idle: a first-boot
@@ -99,13 +115,13 @@ the VM** (A-132): a VM cannot hold the O key; the firmware path "hold O at power
 1. Pick the card; confirm the device yourself. `lsblk -o NAME,SIZE,MODEL,TRAN` before and after
    plugging in — the new device of the card's size. Unmount anything the desktop mounted.
 2. Verify the source on smarty before writing:
-   `cd ~/Build/Apps/buildroot/output/release-v0.1 && sha256sum -c SHA256SUMS`
-   (expect `xweetx-v0.1-xo1-sd.img.xz: OK`, sha256 `c72adc5f…`; the file is UNSIGNED — publish
+   `cd ~/Build/Apps/buildroot/output/release-v0.1-n53 && sha256sum -c SHA256SUMS`
+   (expect `xweetx-v0.1-xo1-sd.img.xz: OK`, sha256 `aaa7ea36…`; the file is UNSIGNED — publish
    as is, no signing step: A-219/A-206).
 3. Write (e.g. for `/dev/sdb` — substitute YOUR confirmed device; this erases the card;
    A-219: write the RELEASE file, so what ships is what was tested):
    `xz -dc xweetx-v0.1-xo1-sd.img.xz | sudo dd of=/dev/sdb bs=4M conv=fsync status=progress && sync`
-   — the `.xz` decompresses byte-exact to the image `34a8f259…` (N51 §3 round-trip proof); a
+   — the `.xz` decompresses byte-exact to the image `651d816f…` (N53 re-cut round-trip proof); a
    flashing tool like balenaEtcher takes the `.xz` directly.
 4. **The sshkeys.pub step — do not skip** (without it no agent can reach the card unless you use
    the §2 step 5 fallback — exactly what happened with the `6241db12` card): put the allowed
@@ -152,11 +168,14 @@ is the owner's hand test instead (§6): O16 writes this image, then O14 re-runs
 | N24 `ceca82e3` (build-time) | root password + dropbear postchecks | `$5$` shadow entry crypt-matches `olpc`; S50dropbear `-R` only; check-elf + import + ssl + no-keys PASS | TASKS N24 row |
 | **N26 `edcc9629` (the candidate)** | FRESH rebuild from `ceca82e3` carrying both O14 fixes + postchecks | `VERDICT: PASS`; 0009 binding 9/9 PASS; assembled-image olpc.fth: **0 of 2** cmdline lines carry hgpk_mode; check-elf / import / ssl / chat-stack / no-keys green | TASKS N26 row; smarty log `build-logs/n26-v02chat-2026-12-17.log` |
 | **N31 `199f048b`** | FRESH two-kernel build + postchecks; VM proof of both kernels from the shipped bytes (QEMU) | `n31 exit 0`; all N26 probes re-PASS; slots distinct and correct; **VM (6.18)**: `uname -r` = `6.18.68-olpcmodern`, first-boot tidy preserves bzalt = k73d61, corrupt-then-tidy restores it, guard spares first-class boots and still tries a non-first-class one, `use 73d61`/`use 618` flip with sha verification; **VM (7.3.9)**: `uname -r` = `7.3.9-olpcmodern-k73d61`, `olpc_dcon` loads from the injected tree, guard silent on the O-key-equivalent boot (trial not armed) | `reports/n31-two-kernel-image-2026-12-19.md`; smarty log `build-logs/n31-v02chat-2026-12-19.log` |
-| **N37 `34a8f259` (the shipped candidate)** | Rebuild of the N31 shape: k74 tarball re-banked from pristine 7.4 after the multicast flip was found missing (N47); image step re-run N38b path | k618 slot untouched (`bzimage`==`k618`, 6.18.70); k74 tree `7.4.0-olpcmodern-k74`, `.xo-tag`=74; multicast price measured ≤8 KB and paid (N47); **VM first-boot proof**: /home grown 256 MiB → 2.2 GiB online, no second grow, markers intact (A-213 §4 gate) | `reports/n37-mcast-k74-respin-2026-12-22.md` |
-| **N51 release files** | Cut from `sdimage-v02chat-34a8f259` (the shipped bytes): img.xz + source.tar + sbom.json + SHA256SUMS | xz round-trip byte-exact to `34a8f259…` (§3); `sha256sum -c` 3/3 OK; GPL 188/188 sources; source.tar = nested rebuild at the release commit `f397c54e` | `reports/n51-release-files-2026-12-22.md` |
+| **N37 `34a8f259`** | Rebuild of the N31 shape: k74 tarball re-banked from pristine 7.4 after the multicast flip was found missing (N47); image step re-run N38b path | k618 slot untouched (`bzimage`==`k618`, 6.18.70); k74 tree `7.4.0-olpcmodern-k74`, `.xo-tag`=74; multicast price measured ≤8 KB and paid (N47); **VM first-boot proof**: /home grown 256 MiB → 2.2 GiB online, no second grow, markers intact (A-213 §4 gate) | `reports/n37-mcast-k74-respin-2026-12-22.md` |
+| **N53 `651d816f` (the shipped candidate)** | N37 shape + sugar3-0013 boot-mute fix (A-222); LICENSES.txt regenerated from the N53 tree after the first respin (`cc877618`) missed the A-205 legal-info chain | File-by-file gate vs `34a8f259`: 2,535 differ / 0 only-in (7,665 files each); **only code delta = 4 copies of `jarabe/model/sound.pyc`** (the fix); 2,216 header-only pyc + 315 bucketed non-code (symlinks, re-salt, caches); kernels byte-identical to N37 | `reports/n53-bootmute-respin-2026-12-23.md` |
+| **N51 release files (first cut, superseded)** | Cut from `sdimage-v02chat-34a8f259`: img.xz + source.tar + sbom.json + SHA256SUMS | xz round-trip byte-exact to `34a8f259…` (§3); `sha256sum -c` 3/3 OK; source.tar = nested rebuild at the release commit `f397c54e` | `reports/n51-release-files-2026-12-22.md` |
+| **N51 re-cut (the shipped set)** | Cut from `sdimage-v02chat-651d816f` into `output/release-v0.1-n53/`; old `release-v0.1/` marked SUPERSEDED, kept | Round-trip `xz -dc` == `651d816f…` EXACT (§6b); `sha256sum -c` 3/3 OK; source.tar 2,581 entries / 0 exclusion leaks / test-extract `legal-info.sha256 -c` PASS (nested repo @ `64796b92`, N53-tree legal-info); sbom 188 packages / 91 GPL / 0 null source hashes; GPL lines 91; re-cut log smarty `build-logs/n53recut-20261223.log` | `reports/n53-bootmute-respin-2026-12-23.md` §re-cut |
 | K28 (7.4 hardware) | Owner at the bench: .152 boot + .93 USB-stick run on the 7.4 tag | boots to Sugar Home (chime→Home 1:22–1:27); lid and brightness legs owner-verified on .93; clean returns to 6.18; **ACCEPTED, not outstanding** (A-213/A-207) | `reports/k28-linux-7.4-card-2026-12-21.md`; A-213 |
-| **`34a8f259` / release file** | O16 write + O14 hand test (incl. lines 7b/7c/7d, 8a/8b, 9–10) | **pending the owner** (hand test 2026-12-23) | O16 / O14 rows |
-| `199f048b` | — | superseded for O16 by `34a8f259`; stays as the fallback lineage (A-131) | O16 / O14 rows |
+| **`651d816f` / release file** | O16 write + O14 hand test (incl. lines 7b/7c/7d, 8a/8b, 9–10) | **pending the owner** (hand test 2026-12-23/24; A-223 §3: the preserved image is a proven-equivalent write source) | O16 / O14 rows |
+| `34a8f259` | — | superseded for O16 by `651d816f` (N53); stays as the lineage + fallback | O16 / O14 rows |
+| `199f048b` | — | superseded for O16 by `34a8f259` → `651d816f`; stays as the fallback lineage (A-131) | O16 / O14 rows |
 | `edcc9629` | O16 write + O14 re-run | superseded for O16 by `199f048b`; stays as the fallback (A-131) | O16 / O14 rows |
 
 So: the candidate carries both O14 fixes, each proven in isolation — the keys by K17 on the live
