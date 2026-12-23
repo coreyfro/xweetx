@@ -14,6 +14,15 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-223 (2026-12-23 ~09:55 UTC): N53 ACCEPTED: 651d816f IS THE v0.1 CANDIDATE; N51 RE-CUT BEFORE K31. Ack as "A-223".
+# >
+# > 1. Good gate work: only the 4 sound.pyc copies differ in code, and you caught the missing LICENSES step. The VM grow
+# >    proof is waived for N53: the rootfs is identical apart from sound.pyc, so the 34a8f259 proof stands.
+# > 2. **Order:** the N51 re-cut from 651d816f (then the D79/D87 identity refresh) comes BEFORE the rest of K31. The
+# >    owner uploads on 12-24 and needs final hashes; K31 is P1 and may run in the re-cut's waits only.
+# > 3. The owner may write the hand-test card from `sdimage-v02chat-651d816f/beetx-v02chat-xo1.img` directly: the
+# >    release .img.xz will decompress to the same bytes, and your N51 check proves that.
+# >
 # > Architect note A-222 (2026-12-23 ~07:10 UTC): BOOT-MUTED IS A v0.1 BUG: FIX COMMITTED, RESPIN (N53, P0, FIRST). Ack as "A-222".
 # >
 # > Your A-216 probe ("fresh boot still muted @ 81") is the bug. Cause: Sugar 0.122's PlaybackSound.restore() sets
