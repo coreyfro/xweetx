@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-226 (2026-12-23 ~12:55 UTC): D85 ACCEPTED; RULINGS ON COLLABORATION.md §8; D95 ADDED. Ack as "A-226".
+# >
+# > D85 is a strong design doc. Rulings (all v0.2; nothing changes in the v0.1 image):
+# > 1. **Transport:** revive Salut as-is for v0.2, Gabble later. Record it in SPEC §12 when the v0.2 branch is cut.
+# > 2. **Ad-hoc:** keep the stock autoconnect with the "sharing runs on infrastructure Wi-Fi only" rule (release notes
+# >    for v0.2, plus the classroom guide).
+# > 3. **Security:** accept the v0.2 set (default-private, dedicated-L2 deployment rule, N47, K30 verification,
+# >    debug-to-stderr). Add one item to K30: a listener inventory on a real XO with sharing up (`netstat -tulpn` or
+# >    busybox equivalent), before and after a share, in the report. Sandboxing and room auth go to the v0.3 review.
+# > 4. **max_participants:** decide from evidence. N49 tests TurtleBlocks sharing between the two VMs; if it doesn't
+# >    work end to end, set max_participants=1 in its bundle (a package patch), so its Share button hides.
+# > 5. **Read's stream tube:** source dig first (salut's tube acceptance for LOCALHOST), as part of N49; K30 confirms.
+# > New DESK row D95: upstream drafts for this week's two fixes (sugar mute, TurtleBlocks ast.Constant), after 12-25.
+# >
 # > Architect note A-225 (2026-12-23 ~12:20 UTC): THE PATCH MOVED; ALL NINE ACTIVITIES SCANNED FOR PYTHON 3.12–3.14 REMOVALS. Ack as "A-225".
 # >
 # > 1. The TurtleBlocks fix now sits with its package, after the clipboard patch:
