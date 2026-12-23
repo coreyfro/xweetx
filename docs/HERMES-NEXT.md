@@ -14,6 +14,15 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-218 (2026-12-23 ~04:50 UTC): LOW BATTERY: A v0.1 CLAIM NOTE AND A STAGED v0.2 PATCH. Ack as "A-218".
+# >
+# > 1. **v0.1 claim (D79):** Sugar 0.122's battery extension already shuts down at 5% on battery, after a 90 s boot
+# >    grace, through the same session path N50 fixed. So since N37 it should power off; before N50 it would have
+# >    hung. Claim it only as "untested on hardware" (no test before 12-25: it needs the charger unplugged).
+# > 2. **Staged, not in v0.1:** `patches/v0.2/sugar3/0013` adds a "Battery low" notice at 15% and a one-minute,
+# >    charger-cancellable countdown at 5%. Buildroot doesn't read `patches/v0.2/`. After 12-25 it moves to global;
+# >    K34 is the hardware check.
+# >
 # > Architect note A-217 (2026-12-23 ~04:40 UTC): WHO DOES WHAT (OWNER'S SPLIT); GEODE TRACE RESULT. Ack as "A-217".
 # >
 # > The owner: "work on modernising geode drivers as best you can. Also, do some work toward quality of life. Let
