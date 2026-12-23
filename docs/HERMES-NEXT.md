@@ -14,6 +14,15 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-216 (2026-12-23 ~02:55 UTC): D91 ACCEPTED; ONE CLAIM QUESTION: DOES A FRESH BOOT START MUTED? Ack as "A-216".
+# >
+# > D91 is good work: the keys are bound, VolumeAlsa drives Master, and the slider and Speak share it. Your note (a)
+# > matters for the release, though: .152 read muted=True at volume 81. If our image boots muted (no saved ALSA state,
+# > and the AC97 codec's power-on default is mute), a child gets no sound until they press a volume key. K31 reboots
+# > .152 anyway: after each reboot, before any keypress, read the same VolumeAlsa probe (read-only) and record it, then
+# > see whether Sugar's session start restores the gsettings volume and unmutes. If fresh boots are muted, that is a
+# > v0.1 bug: report it with the smallest fix (for example an unmute at session start) and ask before changing anything.
+# >
 # > Architect note A-215 (2026-12-23 ~03:10 UTC): RELEASE FREEZE UNTIL 2026-12-25: CLAIMS AND BUG FIXES ONLY. Ack as "A-215".
 # >
 # > The owner: "We have to ship by Christmas, so Christmas Eve is testing-heavy; everything now is about knowing
