@@ -11,10 +11,11 @@ checksums UNSIGNED for v0.1 (no key yet); four post drafts coming (OLPC group, L
 message). Then: 12-23 write the new card and hand-test it (~45 min); 12-24 create the repo and upload; 12-25 post.
 
 - **Hand test (O14), rest of it.** Lines 5 and 6 on the card you have (6.18). Lines 1, 3, 7, 8 passed; 2, 4 and 9
-  failed and are being fixed. The respin landed (N53, image `651d816f` — the same N37 shape plus the
-  boot-mute fix; final release-file hashes in `docs/RELEASE-v0.1.md` §1, release dir
-  `output/release-v0.1-n53/`). You recheck 2, 4, 9 and 10 on a card written from it. Per A-223 §3 you may
-  write the hand-test card directly from the preserved image `output/sdimage-v02chat-651d816f/beetx-v02chat-xo1.img`
+  failed and are being fixed. The respin landed — and with it the TurtleBlocks fix (N54, image
+  `60f43006` — the N53 shape plus the ast.Constant patch; before it, TurtleBlocks opened but ran no
+  program; final release-file hashes in `docs/RELEASE-v0.1.md` §1, release dir
+  `output/release-v0.1-n54/`). You recheck 2, 4, 9 and 10 on a card written from it. Per A-223 §3 you may
+  write the hand-test card directly from the preserved image `output/sdimage-v02chat-60f43006/beetx-v02chat-xo1.img`
   — the round-trip proof makes it byte-identical to what the release `.img.xz` decompresses to.
 - **.152:** RESOLVED — your replug fixed it; the card was never down (up since the 01:46 AM PST reboot to 6.18; its
   USB Ethernet flapped all night and lost its DHCP lease, so the network probes failed). Hermes found the drop:

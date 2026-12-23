@@ -6,27 +6,32 @@
      identity moved 199f048b (N31) -> 34a8f259 (N37) and the shipped artifact is the N51 release
      file. Refreshed 2026-12-23 (cron-0200, N53 re-cut per A-222/A-223): candidate -> 651d816f
      (N53 = N37 + the boot-mute fix), release files re-cut into output/release-v0.1-n53/.
+     Refreshed 2026-12-23 (cron-0430, N54 re-cut per A-224/A-225): candidate -> 60f43006
+     (N54 = N53 + the TurtleBlocks Python-3.14 fix), release files re-cut into
+     output/release-v0.1-n54/.
      Claims per A-215: ONLY what a test proved; everything else says "untested" or "planned". -->
 
 **What this is.** A complete education OS for the XO-1 laptop, written to an SD card: one file,
 the whole card. Sugar desktop, Terminal, Read, Write, Journal, chat, and the network tools, all in
-one image. Built with Buildroot 2026.02.3 and our Sugar 0.122-series patch set. This is the N53
-candidate `651d816f` (the N37 shape plus the boot-mute fix — A-222), and the shipped artifact is
-the N51 re-cut release file `xweetx-v0.1-xo1-sd.img.xz` (84,991,524 B; `xz -dc` of it is
-byte-exact the image `651d816f…` — round-trip hash proven, smarty
-`build-logs/n53recut-20261223.log` §6b). XO-1 only — the XO-4 track is v0.2.
-<!-- RELEASE-v0.1.md header ("Scope: XO-1 only (O4)"); n53 recut log Verification §6b;
+one image. Built with Buildroot 2026.02.3 and our Sugar 0.122-series patch set. This is the N54
+candidate `60f43006` (the N53 shape plus the TurtleBlocks Python-3.14 fix — A-224; before it,
+TurtleBlocks opened but ran no program), and the shipped artifact is
+the N51 re-cut release file `xweetx-v0.1-xo1-sd.img.xz` (84,987,952 B; `xz -dc` of it is
+byte-exact the image `60f43006…` — round-trip hash proven, smarty
+`build-logs/n54recut-20261223.log` §6b). XO-1 only — the XO-4 track is v0.2.
+<!-- RELEASE-v0.1.md header ("Scope: XO-1 only (O4)"); n54 recut log Verification §6b;
      A-219 correction 2 (the owner writes the RELEASE file, so what ships is what was tested);
      A-223 §3 (the preserved image is a proven-equivalent write source) -->
 
-**The release files.** On smarty, `~/Build/Apps/buildroot/output/release-v0.1-n53/` (nothing
-uploaded yet; the old `release-v0.1/` set is marked SUPERSEDED and kept):
+**The release files.** On smarty, `~/Build/Apps/buildroot/output/release-v0.1-n54/` (nothing
+uploaded yet; the older `release-v0.1-n53/` and `release-v0.1/` sets are marked SUPERSEDED and
+kept):
 
 | File | sha256 |
 |---|---|
-| `xweetx-v0.1-xo1-sd.img.xz` (85 MB — the card image) | `aaa7ea368bcf29b97ba78a390bb392599362509da664271272fa1b53f42426d3` |
-| `xweetx-v0.1-source.tar` (1.9 GB — repo at the build commit + every package's source and licence + provenance notes) | `3f0856a6ad82f19f93132593111dc3daf730fe68605bb933ed29236bdb3db5cd` |
-| `sbom.json` (188 packages, machine-readable parts list) | `39e3463a7b76fc179bfcb953fa372be69cba076347559b217d7bd19db2130f4c` |
+| `xweetx-v0.1-xo1-sd.img.xz` (85 MB — the card image) | `e36c2ba169ba0aa9af64f2fe538d0d207e0b389cf29ef7423f044aa1d32399d4` |
+| `xweetx-v0.1-source.tar` (1.9 GB — repo at the build commit + every package's source and licence + provenance notes) | `f2a6b125daf9e9febd4b4c413e2a209ea7f8ad2c509f0c1bdd77dea72ac20ec2` |
+| `sbom.json` (188 packages, machine-readable parts list) | `55dc228cf1db8165b186d5c05ab5dc28e6ef67df49a730b9676b5a8e3cd28302` |
 | `SHA256SUMS` — **publish AS IS, unsigned** (you have no signing key for v0.1; decision C) | over the three |
 
 Decompressed image: 2,017,460,224 bytes — any card ≥ that size takes it.
@@ -166,8 +171,8 @@ join the power package. Software updates are later still.
 **How to write the card** (full detail: `docs/RELEASE-v0.1.md` §2):
 
 1. Confirm the device yourself (`lsblk` before/after plugging in).
-2. Verify the source on smarty: `cd ~/Build/Apps/buildroot/output/release-v0.1-n53 &&
-   sha256sum -c SHA256SUMS` (expect 3/3 OK; the img.xz sha must be `aaa7ea36…`).
+2. Verify the source on smarty: `cd ~/Build/Apps/buildroot/output/release-v0.1-n54 &&
+   sha256sum -c SHA256SUMS` (expect 3/3 OK; the img.xz sha must be `e36c2ba1…`).
 3. `xz -dc xweetx-v0.1-xo1-sd.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress && sync`
    (substitute YOUR confirmed device; this erases the card). A flashing tool like balenaEtcher
    takes the `.xz` directly.
