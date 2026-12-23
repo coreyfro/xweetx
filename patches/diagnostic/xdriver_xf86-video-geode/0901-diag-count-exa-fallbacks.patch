@@ -1,0 +1,97 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Wed, 23 Dec 2026 02:00:00 +0000
+Subject: [PATCH] DIAGNOSTIC ONLY: count why EXA Composite falls back to software
+
+Not for any shipped image (it lives in patches/diagnostic/, which no
+BR2_GLOBAL_PATCH_DIR names). Each GEODE_FALLBACK site in
+lx_check_composite() is counted by its source line; L0 counts every
+rejection, reasoned or not. Every 5000 checks one summary line goes to the
+Xorg log:
+
+  GEODE-DIAG checks=N accept=A L0=R L<line>=<count> ...
+
+Map each L<line> back to its reason with the patched lx_exa.c.
+Compile-checked against xorg-server 21.1.11 headers (amd64, no new warnings).
+---
+diff --git a/src/lx_exa.c b/src/lx_exa.c
+index 5e19b9a..3efa736 100644
+--- a/src/lx_exa.c
++++ b/src/lx_exa.c
+@@ -50,7 +50,40 @@
+ 
+ #define GEODE_TRACE_FALL 0
+ 
+-#if GEODE_TRACE_FALL
++/* XWEETX diagnostic build only (never shipped): count why lx_check_composite
++ * hands RENDER Composite to software. Each GEODE_FALLBACK site is keyed by its
++ * source line; a summary line goes to the Xorg log every GEODE_DIAG_EVERY
++ * checks. Read it with: grep GEODE-DIAG /var/log/Xorg.0.log */
++#define GEODE_DIAG 1
++#define GEODE_DIAG_EVERY 5000
++#define GEODE_DIAG_LINES 4096
++
++#if GEODE_DIAG
++static unsigned long geode_diag_reject[GEODE_DIAG_LINES];
++static unsigned long geode_diag_checks, geode_diag_accept;
++
++static void
++geode_diag_report(void)
++{
++    char buf[1024];
++    int i, n;
++
++    n = snprintf(buf, sizeof(buf), "GEODE-DIAG checks=%lu accept=%lu",
++                 geode_diag_checks, geode_diag_accept);
++    for (i = 0; i < GEODE_DIAG_LINES && n < (int) sizeof(buf) - 24; i++)
++        if (geode_diag_reject[i])
++            n += snprintf(buf + n, sizeof(buf) - n, " L%d=%lu", i,
++                          geode_diag_reject[i]);
++    ErrorF("%s\n", buf);
++}
++
++#define GEODE_FALLBACK(x)                                       \
++do {                                                            \
++	if (__LINE__ < GEODE_DIAG_LINES)                        \
++		geode_diag_reject[__LINE__]++;                  \
++	return FALSE;                                           \
++} while (0)
++#elif GEODE_TRACE_FALL
+ #define GEODE_FALLBACK(x)               \
+ do {                                    \
+ 	ErrorF("%s: ", __FUNCTION__);   \
+@@ -580,7 +613,7 @@ lx_process_transform(PicturePtr pSrc)
+ }
+ 
+ static Bool
+-lx_check_composite(int op, PicturePtr pSrc, PicturePtr pMsk, PicturePtr pDst)
++lx_check_composite_real(int op, PicturePtr pSrc, PicturePtr pMsk, PicturePtr pDst)
+ {
+     GeodeRec *pGeode = GEODEPTR_FROM_PICTURE(pDst);
+     const struct exa_format_t *srcFmt, *dstFmt;
+@@ -715,6 +748,25 @@ lx_check_composite(int op, PicturePtr pSrc, PicturePtr pMsk, PicturePtr pDst)
+     return TRUE;
+ }
+ 
++#if GEODE_DIAG
++static Bool
++lx_check_composite(int op, PicturePtr pSrc, PicturePtr pMsk, PicturePtr pDst)
++{
++    Bool ok = lx_check_composite_real(op, pSrc, pMsk, pDst);
++
++    geode_diag_checks++;
++    if (ok)
++        geode_diag_accept++;
++    else if (GEODE_DIAG_LINES > 1)
++        geode_diag_reject[0]++;    /* L0 = every reject, reasoned or not */
++    if (geode_diag_checks % GEODE_DIAG_EVERY == 0)
++        geode_diag_report();
++    return ok;
++}
++#else
++#define lx_check_composite lx_check_composite_real
++#endif
++
+ static Bool
+ lx_prepare_composite(int op, PicturePtr pSrc, PicturePtr pMsk,
+                      PicturePtr pDst, PixmapPtr pxSrc, PixmapPtr pxMsk,

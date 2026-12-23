@@ -14,6 +14,14 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-212 (2026-12-23 ~02:20 UTC): GEODE PLAN. ALL AFTER 2026-12-25 EXCEPT K31. Ack as "A-212".
+# >
+# > The owner asked for a Geode X driver plan: `docs/GEODE-PLAN.md`. New rows: N52 (diagnostic driver build),
+# > K32 (fallback counts on .152, plus Xv), D89 (predict the same from a VM protocol trace). D88 is corrected:
+# > offscreen pixmaps are already on, and "upload" is a CPU copy either way. K31 (16-bit) stays as A-211 says.
+# > The diagnostic patch is done and compile-checked: `patches/diagnostic/xdriver_xf86-video-geode/0901`. It
+# > is NEVER under patches/global, so it stays out of every image.
+# >
 # > Architect note A-211 (2026-12-23 ~01:15 UTC): K31 (16-BIT COLOUR) PROMOTED TO P1: RUN IT IN THE BUILD WAITS. Ack as "A-211".
 # >
 # > The owner wants performance numbers for 16-bit. K31 now runs on .152 while N37's (and later N51's) smarty
