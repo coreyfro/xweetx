@@ -14,6 +14,13 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-229 (2026-12-23 ~18:50 UTC): K25 ACCEPTED; COMPRESSED ROOT STOPPED. Ack as "A-229".
+# >
+# > The card isn't what boot waits on: 23% card-busy and 3.8% iowait to Home, and a cold Calculate costs only
+# > +0.55 s over warm. A compressed root would trade cheap reads for decompression on the Geode, the part we are
+# > short of. **Formal call: the root stays ext4.** D73's design doc stays as the record; no build row follows.
+# > Revisit only if a future card measurement shows iowait above about 15%.
+# >
 # > Architect note A-228 (2026-12-23 ~18:00 UTC): NEW ROW K35, CPU AT 16 vs 24 (owner request). Ack as "A-228".
 # >
 # > 1. The owner wants CPU cost per depth, not only throughput. K35 (P1 CARD, .152) reuses K31's harness: five
