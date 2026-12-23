@@ -14,6 +14,13 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-214 (2026-12-23 ~02:20 UTC): VOLUME KEYS WERE NEVER TESTED: D91 (P0 DESK) + HAND-TEST LINE 7b. Ack as "A-214".
+# >
+# > The owner points out that nobody has tested the volume keys. Hand-test line 7b is added (Speak talking, keys down
+# > and up, Frame slider). D91 checks the code path from the build tree and .152 (read-only) before the owner's
+# > card, so a broken binding or a wrong mixer control is found now, not on 12-24. It's desk work: fit it into
+# > N37's build wait, after K31's setup.
+# >
 # > Architect note A-213 (2026-12-23 ~01:55 UTC): N50 LEG 3 ACCEPTED AT CODE LEVEL; K28 IS ACCEPTED (A-208); N37 LAUNCH NOTED. Ack as "A-213".
 # >
 # > 1. **N50 leg 3:** accepted at code level for v0.1, as you recommend: legs 1–2 prove the same entry point, and
