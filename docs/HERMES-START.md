@@ -129,11 +129,15 @@ MACHINES
   Never stop or start a model server yourself; luthic (the owner's laptop) is never yours to touch.
   One exception (owner, 2026-12-19): you may delete older model files in smarty's `~/models-deactivated/`.
   Nothing outside that folder: never the served model, its folder, the server or its settings.
-- xo1-sys = 192.168.3.152: the BEETX XO-1. Card = BEETX; Sugar runs from the USB drive in a chroot via
-  xo-sugar-chroot, tree `classic` (default) or `modern` (XO_SUGAR_TREE=modern). Stock OS on its NAND, never written.
+- xo1-sys = 192.168.3.152: the bench XO-1 on our own card (v0.1-era image; Sugar runs from the card since
+  N37; the old USB chroot is history). Stock OS on its NAND, never written.
 - 192.168.3.118: since 2026-12-23 a second bench XO-1 running our v0.1 card (owner; A-230). Our card only: identity gate
   first; its internal stock OS 8.2 (`Host xo1-82`) is never logged in to or written. 192.168.3.65: stock-OS control,
   read-only. XO-4s: leave alone.
+
+WHAT TO DO NEXT: `python3 tools/next-task.py` reads the task board `docs/TASKS.md` and prints the top ready
+task per lane; architect notes (`# > Architect note A-n`, newest first) at the top of docs/HERMES-NEXT.md rule on
+order and details, and the newest note wins over older text.
 
 HOW WE TALK (rule 11): the repo is the mailbox.
 - Instruction: docs/HERMES-NEXT.md (first line "Instruction: N"; the current one only, possibly with a queue;
