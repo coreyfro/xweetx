@@ -1,0 +1,83 @@
+S01growhome: table written: MBR entry 3 (vda3) grown from 524288 to 4972544 sectors (card end, 8388608 total); p1/p2 untouched, disk signature preserved
+S01growhome: growing /dev/vda3 online: partition 4972544 -> 4972544 sectors, filesystem to 2486272 blocks of 1024 bytes (/home stays mounted; EXT4_IOC_RESIZE_FS via python3)
+S01growhome: grown in one boot: /home now fills 2545942528 bytes; online resize took 2 s; marker /home/.growhome-done written
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting udevd: OK
+Starting modules: modprobe: can't change directory to '6.18.68-olpcmodern': No such file or directory
+OK
+Starting system dbus-daemon: OK
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 2 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK
+Stopping the session launcher: OK
+Stopping dropbear sshd: OK
+Stopping chronyd: stopped /usr/sbin/chronyd (pid 226)
+OK
+Stopping NetworkManager: stopped /usr/sbin/NetworkManager (pid 220)
+OK
+Stopping Xorg: OK
+Stopping network: OK
+Stopping dbus-daemon: stopped /usr/bin/dbus-daemon (pid 198)
+OK
+Stopping modules: rmmod: can't unload module 'olpc_dcon': No such file or directory
+OK
+Stopping udevd: OK
+Stopping klogd: stopped /sbin/klogd (pid 108)
+OK
+Stopping syslogd: stopped /sbin/syslogd (pid 104)
+OK
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+The system is going down NOW!
+Sent SIGTERM to all processes
+Sent SIGKILL to all processes
+Requesting system reboot
+[  283.754881] reboot: Restarting system
+S01growhome: already grown (marker /home/.growhome-done present), nothing to do
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting udevd: OK
+Starting modules: modprobe: can't change directory to '6.18.68-olpcmodern': No such file or directory
+OK
+Starting system dbus-daemon: OK
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 2 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK
+Stopping the session launcher: OK
+Stopping dropbear sshd: OK
+Stopping chronyd: stopped /usr/sbin/chronyd (pid 176)
+OK
+Stopping NetworkManager: stopped /usr/sbin/NetworkManager (pid 169)
+OK
+Stopping Xorg: OK
+Stopping network: OK
+Stopping dbus-daemon: stopped /usr/bin/dbus-daemon (pid 148)
+OK
+Stopping modules: rmmod: can't unload module 'olpc_dcon': No such file or directory
+OK
+Stopping udevd: OK
+Stopping klogd: stopped /sbin/klogd (pid 56)
+OK
+Stopping syslogd: stopped /sbin/syslogd (pid 52)
+OK
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+The system is going down NOW!
+Sent SIGTERM to all processes
+Sent SIGKILL to all processes
+Requesting system poweroff
+[  190.498561] reboot: Power off not available: System halted instead

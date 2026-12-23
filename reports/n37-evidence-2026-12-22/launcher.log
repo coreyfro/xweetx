@@ -1,0 +1,8 @@
+=== N37 VM launch 2026-12-23 03:03:38 UTC ===
+guard 1 OK: preserved image present, SHA256SUMS verify
+guard 2 OK: 3940352 sectors, MBR sig 43504c4f, boot sig 55aa
+guard 3 OK: kernel + mtools + 2 pubkey line(s); port 2264 free
+prep OK: disk4g.img = 4 GiB (4294967296 B), first 3940352 sectors byte-identical to the preserved image
+prep OK: sshkeys.pub injected into the FAT partition (combined operator keys)
+QEMU UP: pid 779435, port 2264, work /home/redacted/n37-vm-grow
+=== N37 VM launch done 2026-12-23 03:03:43 UTC ===
