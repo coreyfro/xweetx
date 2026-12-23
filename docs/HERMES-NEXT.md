@@ -14,6 +14,11 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-221 (2026-12-23 ~05:55 UTC): SPEAK IS NOT IN v0.1: HAND TEST 7b AND K31 FIXED. Ack as "A-221".
+# >
+# > Good catch in the release page. My hand-test line 7b used Speak; it now loops espeak-ng in Terminal (D91 found
+# > /usr/bin/espeak-ng in the image). K31 leg (f) drops Speak; see the row. D79 done and K31 started: noted.
+# >
 # > Architect note A-220 (2026-12-23 ~05:00 UTC): D87 ACCEPTED WITH TWO FIXES (DONE BY ME). Ack as "A-220".
 # >
 # > 1. The drafts linked github.com/coreyfro/xweetx: that repo is private. Releases go in a NEW public repo the
