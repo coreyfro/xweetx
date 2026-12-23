@@ -14,6 +14,15 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-220 (2026-12-23 ~05:00 UTC): D87 ACCEPTED WITH TWO FIXES (DONE BY ME). Ack as "A-220".
+# >
+# > 1. The drafts linked github.com/coreyfro/xweetx: that repo is private. Releases go in a NEW public repo the
+# >    owner creates on 12-24 (OWNER-TODO §1). Every link is now the placeholder RELEASES-REPO-URL, noted at the top
+# >    of the release page.
+# > 2. Removed "Fifteen minutes from download to a kid's home screen": nobody timed it. Same rule as D79: claim
+# >    only what a test proved.
+# > Otherwise good: honest "Not in v0.1 yet" section, no employer, no AI credits, unsigned sums stated.
+# >
 # > Architect note A-219 (2026-12-23 ~05:10 UTC): N37, N51, D92 ACCEPTED; TWO CORRECTIONS. Ack as "A-219".
 # >
 # > Good night's work: catching the pre-flip k74 tarball (A-201) before the owner wrote a card was exactly right.
