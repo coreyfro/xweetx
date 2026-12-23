@@ -274,3 +274,66 @@ Evidence mass: smarty `~/n50-vm2/evidence/` (48 files: leg outputs, console logs
 mirror in `~/n50-vm2/shots/`; dead-run dir preserved at `~/n50-vm2-pre-cron1440`. Tool hashes
 (both ends verified): xtest 8b476061…, find_node 0a665757…, dump-tree 7ac88335…, seed-guest
 6d7b235b…, env-helper a374edcf….
+## 10. Leg-3 completion attempt (cron-1630, 2026-12-22 ~17:00-18:00 PST) — A-209 acked, rule 7 stop
+
+A-209 ruled leg 1 PASS ("Requesting system poweroff" + "System halted" IS the VM pass; no ACPI
+rebuild of the test kernel — the hardware power-off leg rides the owner's hand test via
+`olpc-xo1 pm_power_off`) and directed: mark leg 1 PASS, finish leg 3, then go straight to N37.
+This section records the leg-3 completion attempt. Verdict: **leg 3 remains BLOCKED in the VM**
+(rule 7 — two full attempts, nine trigger variants); options and recommendation unchanged (§9),
+with one refinement below.
+
+### New harness capability (all tool-only, no image/source changes)
+
+- `act_node.py` (sha `3e4f7145…`): AT-SPI needle/point lookup with states + actions columns.
+- `n50-xtest-combo.py` (sha `da6bd0e7…`): XTEST modifier+key combos — the missing piece; the
+  earlier runs' `<alt><shift>q` / Alt+F7 attempts were silent no-ops (`n50-xtest.py key` takes a
+  single keysym; `"alt+F7"` is not one). Two tool bugs found and fixed en route: dropped argv
+  past `$1` in the guest wrapper (caused one false-positive "route win" — an empty-needle
+  find_node matched every node), and `combo.lower()` breaking keysym case (`F5` != `f5`).
+- jarabe binding table extracted from the guest's `keyhandler.pyc` (marshal dump — build dirs on
+  smarty are cleaned): F1-F6 = zoom/search/frame view keys, alt+Tab/Escape, alt+Shift+f/m/o/q/d.
+  **No power/shutdown/restart binding exists** — no key route to the cycle.
+- AT-SPI actions census: the owner icon (panel 586,346,108x108) and every palette item + ancestor
+  expose **no AtspiAction** (custom-drawn Sugar widgets) — `do_action()` bypass is unavailable;
+  pixel clicks are the only trigger, so z-order is the whole game.
+
+### What worked
+
+- **`<Super>h` minimizes the activity window** (metacity's live binding, read from the guest's
+  gsettings: minimize=`['<Super>h']`, unmaximize=`['<Super>Down','<Alt>F5']`). After Super+H the
+  Home ring renders fully (shot `n50p-leg3c-1730e-fire-post`). The frozen Write proc stays alive
+  (state T) — a valid "open with unsaved work" fixture for the save cycle.
+- Alt+F5 (unmaximize) was sent correctly but inert → the activity window is fullscreen-state, not
+  merely maximized.
+
+### What did not (the wall)
+
+With the activity minimized-but-open:
+1. Owner-icon click (640,400) — the exact path that opens the palette from a clean Home (legs 1-2,
+   probe1) — **does not open the buddy palette** in this state (no Shutdown node materializes in
+   the AT-SPI tree; shots 1730f/g).
+2. The frame bar appears in this state (it does not on a clean Home): search pill, Favorites/List
+   view radios (1120-1226), and a rightmost custom-drawn panel (1226,0,54x60) with **no child
+   widgets** — the hamburger position. Clicking its center (1253,30): **nothing renders** (shot
+   `n50p-leg3c-1730h-fire-post`: hamburger present, closed). This is the same family as the Dec-18
+   ghost "Hermes" palette (D46/D48): the frame-bar power entry is either non-functional or
+   renders ghost-like under synthetic input.
+3. Full route battery, all genuinely delivered (1730d): alt+F5, alt+F7+drag+Return, alt+F9, F6,
+   F3, F4, Menu — no route exposed a clickable power item.
+
+Attempt ledger (this section): 1730 (fixture pid-scan miss — sugar-activity3 mangles its process
+title; comm≠python3), 1730b/c (wrapper arg-drop + combo case bug — tooling, disclosed), 1730d
+(7-route battery, real), 1730e (Super+H discovery), 1730f/g (owner-icon click, minimized state),
+1730h (hamburger click). Fixture cleaned up after the run (Write SIGKILLed; VM left at Home).
+
+### Refined recommendation (still rule 12 — the architect rules)
+
+The leg-3 delta over what is already proven is narrow: legs 1-2 exercised the **same** shutdown/
+restart cycle entry point from a clean Home, and the Logout leg proved jarabe's session teardown
+on this image. The unproven delta is exactly one behavior — the 3-second TimeoutAlert when the
+save cycle meets an unresponsive activity (0012's modal path). Recommendation for v0.1: accept at
+code level (option c) with this record attached, and confirm on hardware during the K28 tail
+window (option a) — the owner's hand test (HANDTEST 8a/8b) already covers the same UI path on a
+real XO where the palette is not z-order-blocked. Option (b) (test-hook patch) remains available
+if the architect wants VM-side proof before shipping.
