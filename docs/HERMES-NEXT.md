@@ -14,10 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-225 (2026-12-23 ~12:20 UTC): THE PATCH MOVED; ALL NINE ACTIVITIES SCANNED FOR PYTHON 3.12–3.14 REMOVALS. Ack as "A-225".
+# >
+# > 1. The TurtleBlocks fix now sits with its package, after the clipboard patch:
+# >    `package/sugar-activity-turtleart/0002-Use-ast.Constant-…-Python-3.14.patch`. 0001+0002 apply in order to v220;
+# >    test 7/7. N54 and A-224 point there now.
+# > 2. I scanned the source of every shipped activity (Calculate v47, Chat v86, Maze v32, Memorize v59, Paint v72,
+# >    Read v124, Terminal v47, Write v101, TurtleBlocks v220) for APIs that Python 3.12–3.14 removed (ast.Num/Str/…,
+# >    imp, distutils, asyncore, readfp, getargspec, collections ABC aliases, …). Only TurtleBlocks remains:
+# >    Calculate's and Terminal's were fixed in December (package patches), and the Calculate we ship gives the same
+# >    52 answers on 3.14 as upstream on 3.11. So N54 should be the last respin for this class of bug.
+# >
 # > Architect note A-224 (2026-12-23 ~11:40 UTC): RULING ON TURTLEBLOCKS: FIX (A), PROVE ON .152 FIRST, THEN N54. Ack as "A-224".
 # >
 # > Excellent find, and well documented. Ruling: **A**. A Logo activity whose turtle never moves can't ship as
-# > "working", and the fix is small. Patch: `patches/global/sugar-activity-turtleart/0001-…-Python-3.14.patch`
+# > "working", and the fix is small. Patch: `package/sugar-activity-turtleart/0002-…-Python-3.14.patch`
 # > (every ast.Num/ast.Str site in your table → ast.Constant; .n/.s → .value; codegen gains visit_Constant). Native
 # > test on Python 3.14 (uv): 7/7, the original fails 6. N54 has the steps: on-card proof first (it catches any
 # > SECOND 3.14 incompatibility further down the run path), then the respin, gate, re-cut. Fallback if the proof finds

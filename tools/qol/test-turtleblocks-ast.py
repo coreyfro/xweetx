@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Native test of patches/global/sugar-activity-turtleart/0001 on Python 3.14 (the image's version).
+# Native test of package/sugar-activity-turtleart/0002 on Python 3.14 (the image's version).
 # Usage: uv run --python 3.14 python tools/qol/test-turtleblocks-ast.py PATH/TO/turtleart-activity-220
 # Native test (Python 3.14) of the TurtleBlocks v220 ast.Constant patch: the functions that crashed or
 # would crash on 3.14 (tatype.get_type on AST nodes, taprimitive.value_to_ast, codegen.to_source).
