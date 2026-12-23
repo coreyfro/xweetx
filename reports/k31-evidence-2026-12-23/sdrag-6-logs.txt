@@ -1,0 +1,4 @@
+FBWATCH mode=count t_start=1015.47 t_end=1030.97 t_stable=- n_changed=3 n_iters=14 thresh=2.0 ref=- bpp=16 1200x900 size=2160000
+DRAG_T0_WALL 1798037267. UPTIME 1014.09
+dragged (1192, 120) -> (1192, 780)
+DRAG_DONE_WALL 1798037273. UPTIME 1020.28

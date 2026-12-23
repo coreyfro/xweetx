@@ -1,0 +1,30 @@
+
+** (sugar-activity3:2009): WARNING **: 16:02:03.939: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+/usr/share/sugar/activities/TurtleBlocks.activity/plugins/rfid/rfid.py:38: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  REGEXP_SERUSB = '\/org\/freedesktop\/Hal\/devices\/usb_device['\
+Traceback (most recent call last):
+  File "/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/talogo.py", line 627, in doevalstep
+    next(self.step)
+    ~~~~^^^^^^^^^^^
+  File "/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/talogo.py", line 587, in _evalsym
+    self.icall(self.cfun.fcn, *self.arglist)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/talogo.py", line 459, in icall
+    self.step = fcn(*(args))
+                ~~~^^^^^^^^^
+  File "/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/taprimitive.py", line 287, in __call__
+    new_prim = self.fill_slots(runtime_args, runtime_kwargs,
+                               convert_to_ast=False)
+  File "/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/taprimitive.py", line 205, in fill_slots
+    const = slot.fill(filler,
+                      convert_to_ast=convert_to_ast,
+                      call_my_args=call_my_args)
+  File "/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/taprimitive.py", line 1013, in fill
+    arg_types = get_type(argument)[0]
+                ~~~~~~~~^^^^^^^^^^
+  File "/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/tatype.py", line 125, in get_type
+    elif isinstance(x, ast.Num):
+                       ^^^^^^^
+AttributeError: module 'ast' has no attribute 'Num'
+Terminated

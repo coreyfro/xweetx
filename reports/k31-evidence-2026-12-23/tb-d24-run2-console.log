@@ -1,0 +1,31 @@
+[tb2 1109.28] phase1: killing stray TB
+[tb2 1111.69] no TB processes
+[tb2 1111.70] phase2: launching TB
+[tb2 1127.51] TB process up (poll 10s)
+[tb2 1132.53] phase3: baseline census + ref_empty
+XWIN 00c00001 x=10 y=10 w=10 h=10 bundle= class=sugar-activity3 name=sugar-activity3
+XWIN 00c00002 x=0 y=0 w=1200 h=900 bundle=org.laptop.TurtleArtActivity class=sugar-activity3 name=TurtleBlocks Activity
+XWIN 00c00006 x=0 y=0 w=200 h=200 bundle= class=sugar-activity3 name=sugar-activity3
+[tb2 1135.21] phase4: Load example -> embedded gallery (fb-poll + Atspi icon-grid)
+[tb2 1157.54] atspi ready: 'Load example' present after 0s of gating
+[tb2 1169.36] load-example hit: HIT 722 0 69 69 button Load example
+[tb2 1181.30] gallery probe 1: empty-vs-now diff=125983
+[tb2 1186.88] stability probe: diff-vs-prev=61309
+[tb2 1194.61] gallery probe 2: empty-vs-now diff=187293
+[tb2 1199.91] stability probe: diff-vs-prev=0
+[tb2 1204.41] atspi icon nodes: 119
+[tb2 1204.51] cell1 icon (312,381) [key 000381000312]
+[tb2 1204.56] gallery viewport: (300,369) 600x450
+[tb2 1204.57] cell1 target (362,418) [icon (312,381) + (50,37)]
+[tb2 1204.57] phase5: load program
+[tb2 1212.87] attempt 1: gallery-vs-post diff=73681
+[tb2 1212.87] program loaded (attempt 1)
+[tb2 1214.89] phase6: fbwatch armed
+[tb2 1215.91] phase7: Run click
+[tb2 1239.29] run hit: HIT 420 0 69 69 button Run
+[tb2 1243.41] clicked Run at t=1239.38 epoch=1798041991
+[tb2 1243.42] phase8: waiting for stability
+[tb2 1253.50] summary: FBWATCH mode=stable t_start=1217.38 t_end=1249.89 t_stable=1247.73 n_changed=3 n_iters=19 thresh=0.5 ref=- bpp=16 1200x900 size=2160000
+[tb2 1253.53] RESULT run2 wall_s=8.35 n_changed=3 t_click=1239.38 t_stable=1247.73 epoch=1798041991
+[tb2 1253.54] phase9: teardown
+[tb2 1260.06] DONE run2
