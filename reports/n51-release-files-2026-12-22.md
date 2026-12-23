@@ -1,6 +1,6 @@
 # N51 — v0.1 release files (cron-1930, 2026-12-22 ~19:45 PST)
 
-**Status: DONE.** All artifacts on smarty at `~/Build/Apps/buildroot/output/release-v0.1/`. Nothing uploaded anywhere. SHA256SUMS unsigned per A-206 (the owner signs and publishes).
+**Status: DONE.** All artifacts on smarty at `~/Build/Apps/buildroot/output/release-v0.1/`. Nothing uploaded anywhere. SHA256SUMS ships unsigned per A-206 decision C — the owner has no signing key for v0.1; **publish SHA256SUMS as is, no signing step** (A-219 correction 1).
 
 ## Identity
 
@@ -48,6 +48,6 @@ Scripts on smarty: `~/n51-compress.sh`, `~/n51-sbom.py`, `~/n51-staging2.sh`, `~
 
 ## Coordination
 
-- The 12-23 hand-test card and every other consumer still uses `sdimage-v02chat-34a8f259` (unchanged by this work).
-- D87/D79 can cite these artifacts directly. Owner signs `SHA256SUMS` and publishes on 12-25 (XO-Mas).
+- **Hand-test card (A-219 correction 2):** the owner writes the RELEASE file, so what ships is what was tested — `output/release-v0.1/xweetx-v0.1-xo1-sd.img.xz` (`xz -dc` into the card writer); it decompresses byte-exact to `34a8f259` (verification §3 above). The preserved `sdimage-v02chat-34a8f259/` dir stays as the source of record.
+- D87/D79 can cite these artifacts directly. Owner publishes `SHA256SUMS` as is on 12-25 (XO-Mas) — no signing step (A-219).
 - GitHub release asset sizes: img.xz 85 MB (fine); source.tar 1.98 GB decimal = 1.85 GiB — inside GitHub's 2 GiB per-asset limit, but close; if the owner wants headroom, the tar can be split or xz-compressed later. Not a blocker.
