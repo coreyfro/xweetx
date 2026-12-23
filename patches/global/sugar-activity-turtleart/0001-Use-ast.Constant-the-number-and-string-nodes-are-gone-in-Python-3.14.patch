@@ -1,0 +1,99 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Wed, 23 Dec 2026 11:30:00 +0000
+Subject: [PATCH] Use ast.Constant: the number and string nodes are gone in
+ Python 3.14
+
+Python 3.8 parses numbers and strings as ast.Constant and deprecated
+ast.Num and ast.Str; Python 3.14 removed them. Every program with a
+numeric block (repeat 360, forward 5, ...) stopped at its first
+primitive with "module 'ast' has no attribute 'Num'" in
+tatype.get_type(), so the turtle never moved.
+
+Check and build ast.Constant nodes instead, read .value instead of .n
+and .s, and teach the code generator to write ast.Constant.
+---
+ TurtleArt/taprimitive.py   | 11 ++++++-----
+ TurtleArt/tatype.py        |  9 +++++----
+ TurtleArt/util/codegen.py  |  7 +++++++
+ 3 files changed
+
+--- a/TurtleArt/tatype.py
++++ b/TurtleArt/tatype.py
+@@ -122,10 +122,11 @@
+         return (x.return_type, False)
+ 
+     # AST types
+-    elif isinstance(x, ast.Num):
+-        return (get_type(x.n)[0], True)
+-    elif isinstance(x, ast.Str):
+-        return (get_type(x.s)[0], True)
++    elif (isinstance(x, ast.Constant) and
++          isinstance(x.value, (int, float, str)) and
++          not isinstance(x.value, bool)):
++        # ast.Num and ast.Str were removed in Python 3.14
++        return (get_type(x.value)[0], True)
+     elif isinstance(x, ast.Name):
+         try:
+             # we need to have imported CONSTANTS for this to work
+--- a/TurtleArt/taprimitive.py
++++ b/TurtleArt/taprimitive.py
+@@ -471,7 +471,7 @@
+             for id_ in ['x', 'y', 'z'][:len(new_arg_asts) - 1]:
+                 param_asts.append(ast.Name(id=id_, ctx=ast.Param))
+             func_ast = ast_extensions.LambdaWithStrBody(
+-                body_str=new_arg_asts[0].s, args=param_asts)
++                body_str=new_arg_asts[0].value, args=param_asts)
+             return get_call_ast(func_ast, new_arg_asts[1:],
+                                 return_type=self.return_type)
+ 
+@@ -483,7 +483,7 @@
+         # random
+         elif self in (Primitive.random_char, Primitive.random_int):
+             uniform_ast = get_call_ast('uniform', new_arg_asts)
+-            round_ast = get_call_ast('round', [uniform_ast, ast.Num(n=0)])
++            round_ast = get_call_ast('round', [uniform_ast, ast.Constant(value=0)])
+             int_ast = get_call_ast('int', [round_ast], return_type=TYPE_INT)
+             if self == Primitive.random_char:
+                 chr_ast = get_call_ast('chr', [int_ast], return_type=TYPE_CHAR)
+@@ -523,8 +523,9 @@
+ 
+         # comment
+         elif self == Primitive.comment:
+-            if isinstance(new_arg_asts[0], ast.Str):
+-                text = ' ' + str(new_arg_asts[0].s)
++            if (isinstance(new_arg_asts[0], ast.Constant) and
++                    isinstance(new_arg_asts[0].value, str)):
++                text = ' ' + new_arg_asts[0].value
+             else:
+                 text = ' ' + str(new_arg_asts[0])
+             return ast_extensions.Comment(text)
+@@ -1209,10 +1210,10 @@
+         return ast.Name(id=str(value), ctx=ast.Load)
+     # number
+     elif isinstance(value, (int, float)):
+-        return ast.Num(n=value)
++        return ast.Constant(value=value)
+     # string
+     elif isinstance(value, str):
+-        return ast.Str(value)
++        return ast.Constant(value=value)
+     # list (recursively transform to an AST)
+     elif isinstance(value, list):
+         ast_list = []
+--- a/TurtleArt/util/codegen.py
++++ b/TurtleArt/util/codegen.py
+@@ -416,6 +416,13 @@
+     def visit_Num(self, node):
+         self.write(repr(node.n))
+ 
++    def visit_Constant(self, node):
++        # Python 3.8+ parses numbers, strings and bytes as ast.Constant
++        if node.value is Ellipsis:
++            self.write('...')
++        else:
++            self.write(repr(node.value))
++
+     def visit_Tuple(self, node):
+         self.write('(')
+         idx = -1

@@ -51,6 +51,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Second v0.1 bug, being fixed: TurtleBlocks opens but no program runs** (Python 3.14 removed something it uses; upstream has the same bug). Hermes found it measuring animation. The fix is written and tested here; Hermes proves it on .152, then rebuilds (N54). Your hand test on `651d816f` is still valid: the fix changes only TurtleBlocks' own files.
 - **The sound fix is built: image `651d816f` is the v0.1 candidate** (12-23, early). It differs from the last one only in the mute fix (checked file by file). You can write your hand-test card from it now; the release files get re-cut from it next.
 - **One v0.1 bug found and fixed: every boot started with the sound muted** (Sugar restores the volume but not the mute switch). The fix is committed; Hermes rebuilds the image (N53) and re-cuts the release files. **Wait for the new image before writing your hand-test card.** New hand-test line 7a checks it.
 - **v0.1 is built and the release files are ready (12-22 night).** The rebuild (N37) caught and fixed one wrong kernel piece before any card was written; /home now grows to fill the card by itself (VM-proven); the release files (image, source, parts list, checksums) sit on smarty in `output/release-v0.1/`, unsigned as you decided. Next: your hand test on that exact image.
