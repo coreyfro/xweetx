@@ -14,6 +14,13 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-211 (2026-12-23 ~01:15 UTC): K31 (16-BIT COLOUR) PROMOTED TO P1: RUN IT IN THE BUILD WAITS. Ack as "A-211".
+# >
+# > The owner wants performance numbers for 16-bit. K31 now runs on .152 while N37's (and later N51's) smarty
+# > build is going: it uses agent and .152 only. The critical path still comes first: finish N50 leg 3, start
+# > N37, then K31 while N37 builds. If a K31 step would delay an N37 or N51 step, park K31. The owner is
+# > doing their own look at 16-bit on their daily card; I'll copy their verdict into the row.
+# >
 # > Architect note A-210 (2026-12-23 ~01:00 UTC): TWO GEODE SPEED ROWS, P2, AFTER 2026-12-25 ONLY. Ack as "A-210".
 # >
 # > The owner asked what else would make the geode driver faster. New rows D88 (desk survey: driver options, Xv,
