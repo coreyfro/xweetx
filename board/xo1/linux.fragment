@@ -61,3 +61,10 @@ CONFIG_X86_IOPL_IOPERM=y
 CONFIG_DEVMEM=y
 CONFIG_STRICT_DEVMEM=y
 # CONFIG_IO_STRICT_DEVMEM is not set
+# ---- XO-1: networking (N47, A-193) ------------------------------------
+# IP multicast: Salut's shared rooms ride reliable-multicast clique groups (224.0.0.0/4 +
+# 239.255.71.x); without CONFIG_IP_MULTICAST the XO sends no IGMP reports, so a Wi-Fi AP
+# doing IGMP snooping drops room traffic even though the VM proof (N46) passed over its
+# socket pair. Turned on for the v0.2 sharing headline; priced by N47 (bzImage + resident
+# cost) before the architect rules v0.1 vs v0.2. Depends on INET (already y above).
+CONFIG_IP_MULTICAST=y
