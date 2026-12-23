@@ -1,0 +1,109 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Wed, 23 Dec 2026 04:30:00 +0000
+Subject: [PATCH] Warn before the low-battery shutdown, and let the charger
+ cancel it
+
+The battery extension already shuts the session down when the battery
+falls to the minimum capacity (5%) while discharging, but the only
+warning before that is a small badge on the Frame's battery icon, and
+the shutdown is immediate: a child sees the laptop turn off mid-task.
+
+Show a "Battery low" notification once when the level first drops to
+the warning capacity (15%). At the minimum, show "Battery almost empty"
+and shut down a minute later, unless the charger has been connected in
+the meantime, which cancels the shutdown and says so. The boot grace
+period is unchanged.
+---
+ extensions/deviceicon/battery.py | 42 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+
+--- a/extensions/deviceicon/battery.py
++++ b/extensions/deviceicon/battery.py
+@@ -53,6 +53,21 @@
+ _settings = None
+ _warning_capacity = 15
+ 
++# Seconds between the "almost empty" notice and the forced shutdown, so a
++# child can plug in the charger (which cancels it) or finish a sentence.
++_SHUTDOWN_DELAY = 60
++
++
++def _notify(summary, body, icon_name):
++    """Show a notification in the Frame (the corner opens by itself)."""
++    try:
++        from jarabe.model import notifications
++        notifications.get_service().Notify(
++            _('Battery'), 0, '', summary, body, [],
++            {'x-sugar-icon-name': icon_name}, 15000)
++    except Exception:
++        logging.exception('battery: could not show a notification')
++
+ 
+ def _settings_get(key):
+     global _settings
+@@ -207,6 +222,8 @@
+         self._minimum_capacity = _settings_get('minimum-capacity')
+         self._grace_time = _settings_get('grace-time')
+         self._grace = time.time()
++        self._warned = False
++        self._shutdown_sid = None
+ 
+     def _connect_battery(self):
+         """Connect to battery signals so we are told of changes."""
+@@ -282,13 +299,25 @@
+ 
+     def __check_capacity(self):
+         if self._state != UPowerGlib.DeviceState.DISCHARGING:
++            self._warned = False
++            if self._shutdown_sid:
++                GLib.source_remove(self._shutdown_sid)
++                self._shutdown_sid = None
++                logging.error('battery: charger connected, shutdown cancelled')
++                _notify(_('Charger connected'), _('The XO will stay on.'),
++                        'battery-charging-020')
+             return
+ 
+         if self._level > self.warning_capacity:
++            self._warned = False
+             return
+ 
+         if self._level > self._minimum_capacity:
+             logging.error('battery under warning, %d%%' % self._level)
++            if not self._warned:
++                self._warned = True
++                _notify(_('Battery low'), _('Plug in the charger soon.'),
++                        'battery-010')
+             return
+ 
+         elapsed = time.time() - self._grace
+@@ -297,12 +326,28 @@
+                           (self._level, elapsed * 100 / self._grace))
+             return
+ 
++        if self._shutdown_sid:
++            return
++        logging.error('battery under minimum, %d%%, shutdown in %d s' %
++                      (self._level, _SHUTDOWN_DELAY))
++        _notify(_('Battery almost empty'),
++                _('Your work will be saved and the XO will turn off in one '
++                  'minute. Plug in the charger to keep it on.'),
++                'battery-000')
++        self._shutdown_sid = GLib.timeout_add_seconds(_SHUTDOWN_DELAY,
++                                                      self.__shutdown_cb)
++
++    def __shutdown_cb(self):
++        self._shutdown_sid = None
++        self._fetch_properties_from_upower()
++        if self._state != UPowerGlib.DeviceState.DISCHARGING:
++            return False
+         logging.error('battery under minimum, %d%%, forced shutdown' %
+                       self._level)
+         sm = get_session_manager()
+         sm.shutdown()
+         GLib.timeout_add_seconds(10, sm.shutdown_completed)
+-
++        return False
+ 
+ def setup(tray):
+     bus = dbus.Bus(dbus.Bus.TYPE_SYSTEM)
