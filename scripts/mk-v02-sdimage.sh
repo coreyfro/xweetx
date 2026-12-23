@@ -45,6 +45,16 @@ W=$BR/output/sdimage-$FL; rm -rf "$W"; mkdir -p "$W/input/boot" "$W/root/home" "
 # A-127/A-128/A-129); every other flavour stays one-kernel.
 for f in bzimage.xo1 bzalt.xo1 k618.xo1; do cp "$X/bzImage" "$W/input/boot/$f"; done
 cp "$EXT/boot/olpc.fth" "$W/input/boot/olpc.fth"
+# A-205: LICENSES.txt rides the boot partition. The launcher generates it at
+# $O/LICENSES.txt (scripts/mk-licenses-txt.sh from the build's legal-info
+# output) BEFORE the image step; genimage's files={"boot"} copies the whole
+# directory. Warning-not-fail so other flavours' rebuilds are not blocked;
+# the N37 launcher enforces its presence as a postcheck.
+if [ -f "$O/LICENSES.txt" ]; then
+    cp "$O/LICENSES.txt" "$W/input/boot/LICENSES.txt"
+else
+    echo "mk-v02-sdimage: WARNING: $O/LICENSES.txt not found -- boot partition ships WITHOUT it (A-205)" >&2
+fi
 cp "$X/rootfs.ext4" "$W/input/xo1-rootfs.ext4"
 # N31 (A-127, 2026-12-19): the v0.1 image is TWO-kernel. The release kernel (6.18 LTS,
 # $X/bzImage) stays active/default; the current 7.x stable arrives as scripts/build-alt-kernel.sh's
