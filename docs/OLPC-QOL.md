@@ -1,0 +1,84 @@
+# OLPC quality-of-life features: what we have, what's missing
+
+Owner, 2026-12-23: "Let's think of all the quality of life things OLPC implemented on the XO … and make a list of
+what needs to get done. We'll review the list." Draft for that review; nothing here is scheduled until the owner
+has marked it. Status words: **Done** (tested on a real XO), **Untested** (should work, nobody has checked),
+**Missing** (not in our image), **Out** (deliberately not doing).
+
+The release column is the architect's proposal: v0.1 means "check it in tomorrow's hand test", not new code.
+
+## Boot and shutdown
+
+| # | Feature (what OLPC OS did) | Ours | Proposal |
+|---|---|---|---|
+| 1 | **Boot animation:** OLPC's XO-figure animation from firmware to Sugar, no text | Missing: the screen shows kernel messages (`loglevel=6`, on purpose for the bench) | v0.2: an animation, with the text hidden unless a key is held |
+| 2 | **Seamless handoff:** the DCON froze the boot picture so the screen didn't flicker or go black when X started | Missing | v0.2, with #1 |
+| 3 | **Quiet boot** with a way back to the text (a key held at power-on) | Missing (text always shows) | v0.2, with #1 |
+| 4 | **Game keys at power-on** pick boot options | Done for O (one boot on the other kernel); the others are firmware's | — |
+| 5 | **Shutdown screen:** a clean frozen picture while powering off | Missing (the console shows through) | v0.2, with #1 |
+| 6 | **Boot without typing:** the card boots by itself | Partly: our card is found automatically on most XOs; the XO-1 sticker fallback is in SPEC | owner's firmware choice (SPEC) |
+
+## Power
+
+| # | Feature | Ours | Proposal |
+|---|---|---|---|
+| 7 | **Power button, short press:** sleep (or a Shutdown/Restart/Sleep choice in Sugar) | Untested; probably nothing happens | v0.2 |
+| 8 | **Power button, long hold:** hard power-off (done by the EC chip) | Done (firmware, always works) | — |
+| 9 | **Lid close: sleep; open: resume** | Missing (owner, 12-22: nothing happens) | v0.2 |
+| 10 | **Sleep between keystrokes** with the picture held by the DCON: the XO-1's battery trick | Missing (kernel pieces present, nothing asks for sleep) | v0.2, the biggest power item |
+| 11 | **Dim, then sleep, when idle** | Missing | v0.2, with #10 |
+| 12 | **Battery icon in the Frame** with charge level and charging state | Untested | v0.1 hand test (look) |
+| 13 | **Low-battery warning, then a clean shutdown** before the battery dies | Missing (probably; the Journal could be cut off mid-write) | v0.2, early: protects children's work |
+| 14 | **Shutdown/Restart from Sugar's menu** | Fixed in the v0.1 rebuild (N50) | v0.1 hand test 8a/8b |
+
+## Keys and input
+
+| # | Feature | Ours | Proposal |
+|---|---|---|---|
+| 15 | **Brightness keys** | Done (K17, .93 on 7.4) | — |
+| 16 | **Volume keys** | Untested (D91 checking tonight) | v0.1 hand test 7b |
+| 17 | **View keys:** Neighborhood, Group, Home, Activity | Done (used in every hand test) | — |
+| 18 | **Frame key** | Done (hand test uses it) | — |
+| 19 | **Every other special key** on the XO-1 keyboard (view source, the language key, Journal access, and so on): do what OLPC OS did | Untested as a set | v0.1: a desk check of each key's code and binding; hardware look in v0.2 |
+| 20 | **Screenshot to the Journal** (Alt+1) | Untested | v0.1 hand test (one press, look in the Journal) |
+| 21 | **Close activity / switch activity** shortcuts (Ctrl+Q, Alt+Tab) | Untested | v0.1 desk check |
+| 22 | **Speak the selected text** (Sugar's text-to-speech shortcut) | Untested; speech itself works (Memorize, Speak) | v0.2 |
+| 23 | **Touchpad works as a mouse** | Done (tap-to-click dropped on purpose, A-103) | — |
+| 24 | **Keyboard layout and language from the laptop's factory data**, so a Spanish XO starts in Spanish | Missing (SPEC first-boot step 4) | v0.2 |
+| 25 | **Language switch key** on non-English keyboards cycles layouts | Untested | v0.2, with #24 |
+
+## Ebook (tablet) mode
+
+| # | Feature | Ours | Proposal |
+|---|---|---|---|
+| 26 | **Screen folded flat:** keyboard and touchpad switch off so they can't be pressed by accident | Untested; probably missing | v0.2 |
+| 27 | **Rotate button** on the bezel turns the screen | Untested; probably missing | v0.2 |
+| 28 | **Game pad as arrows and Enter** when folded (Read page turns, games) | Untested | v0.2 |
+
+## Sound, camera, network
+
+| # | Feature | Ours | Proposal |
+|---|---|---|---|
+| 29 | **Headphones mute the speaker** when plugged in; the mic jack works | Untested | v0.2 |
+| 30 | **Camera and microphone lights** (wired in hardware) | Done by hardware | — |
+| 31 | **Mesh networking:** XOs talk without an access point | Out for now (driver option off; sharing over Wi-Fi first, A-190) | revisit after sharing works |
+| 32 | **Activity sharing** | VM-proven (N46); two XOs next | v0.2 headline |
+| 33 | **Clock set over the network** | Untested on our image | v0.1 desk check |
+
+## Software and data
+
+| # | Feature | Ours | Proposal |
+|---|---|---|---|
+| 34 | **Install an activity from a USB stick** (open the `.xo` file from the Journal) | Untested | v0.2 |
+| 35 | **Copy Journal entries to a USB stick** | Partly (hand test line 5 opens a file from USB) | v0.2: a save-to-USB check |
+| 36 | **Software updates** | Missing (RAUC in SPEC) | v0.3 |
+| 37 | **School server:** Journal backup, registration | Out (no school server in scope) | — |
+| 38 | **First boot: pick a name and colours** | Done (wizard) | — |
+| 39 | **No login, no password** for the child | Done | — |
+| 40 | **Theft protection, activation, developer keys** (Bitfrost) | Out (firmware and security, owner rule) | — |
+
+## Proposal in one line
+
+Tomorrow's hand test also looks at #12, #16 and #20 (about a minute each), and Hermes desk-checks #19, #21 and #33
+tonight. v0.2 gets three packages: **boot polish** (#1–3, #5), **power** (#7, #9–11, #13), and **tablet mode**
+(#26–28), plus language from factory data (#24–25).
