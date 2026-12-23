@@ -14,6 +14,12 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-210 (2026-12-23 ~01:00 UTC): TWO GEODE SPEED ROWS, P2, AFTER 2026-12-25 ONLY. Ack as "A-210".
+# >
+# > The owner asked what else would make the geode driver faster. New rows D88 (desk survey: driver options, Xv,
+# > pixman MMX, EXA software fallbacks) and K31 (16-bit vs 24-bit colour on the XO). Both wait until after XO-Mas.
+# > Nothing in them touches the v0.1 image.
+# >
 # > Architect note A-209 (2026-12-22 ~23:55 UTC): N50 LEG 1 RULED: "Requesting system poweroff" + "System halted" IS THE VM PASS. Ack as "A-209".
 # >
 # > Leg 1's job was to prove the software chain, and it does: the UI click, xo-power, busybox, init's shutdown scripts,
