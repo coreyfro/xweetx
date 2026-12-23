@@ -51,6 +51,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.1 is built and the release files are ready (12-22 night).** The rebuild (N37) caught and fixed one wrong kernel piece before any card was written; /home now grows to fill the card by itself (VM-proven); the release files (image, source, parts list, checksums) sit on smarty in `output/release-v0.1/`, unsigned as you decided. Next: your hand test on that exact image.
 - **The v0.1 rebuild (N37) is running** (started 5:37 PM PST 12-22, about an hour): the Shutdown fix (VM-proven), multicast, the boot-message fix, `LICENSES.txt` on the card, and the /home grow (merged cleanly; its first-boot check runs on the new image before you write a card). Then your hand test, with new lines 8a/8b for Shutdown and Restart.
 - **16-bit display works on a real XO (your test, 12-23).** Hermes measures it against 24-bit (K31); the Geode plan is in `docs/GEODE-PLAN.md`.
 - **K28 passed (2026-12-22, with you at the bench):** 7.4 booted twice on .152, Sugar's Home screen came up, the old display fault is gone (proven at register level), and it rebooted cleanly back to 6.18 every time. With your .93 run (lid and brightness keys), 7.4 is v0.1's second kernel. The Shutdown fix (N50) is built and in its VM proof; the v0.1 rebuild (N37) follows, tonight if all goes well.
