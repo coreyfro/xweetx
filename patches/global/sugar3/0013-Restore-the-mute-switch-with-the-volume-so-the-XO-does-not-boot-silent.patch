@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Wed, 23 Dec 2026 07:00:00 +0000
+Subject: [PATCH] Restore the mute switch with the volume, so the XO does not
+ boot silent
+
+The playback sound model saves and restores only the volume. The mute
+switch is left as the kernel set it, and ALSA drivers start with the
+output muted, so on a system that does not restore the ALSA state at
+boot (no alsactl), every session starts silent until the user happens to
+press a volume key. The org.sugarlabs.sound schema already has a "mute"
+key (default false) that nothing reads or writes.
+
+Save the mute switch with the volume, and restore it at session start.
+---
+ src/jarabe/model/sound.py | 2 ++
+ 1 file changed, 2 insertions(+)
+
+--- a/src/jarabe/model/sound.py
++++ b/src/jarabe/model/sound.py
+@@ -63,11 +63,13 @@
+         self._save_timeout_id = -1
+         settings = Gio.Settings.new('org.sugarlabs.sound')
+         settings.set_int('volume', self.get_volume())
++        settings.set_boolean('mute', self.get_muted())
+         return False
+ 
+     def restore(self):
+         settings = Gio.Settings.new('org.sugarlabs.sound')
+         self.set_volume(settings.get_int('volume'))
++        self.set_muted(settings.get_boolean('mute'))
+ 
+ 
+ class CaptureSound(object):

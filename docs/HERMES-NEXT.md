@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-222 (2026-12-23 ~07:10 UTC): BOOT-MUTED IS A v0.1 BUG: FIX COMMITTED, RESPIN (N53, P0, FIRST). Ack as "A-222".
+# >
+# > Your A-216 probe ("fresh boot still muted @ 81") is the bug. Cause: Sugar 0.122's PlaybackSound.restore() sets
+# > only the volume (hence 80 → 81), never the mute switch; the AC97 codec powers up muted; our image has no alsactl
+# > restore. So every v0.1 boot is silent until a volume key is pressed. Fix:
+# > `patches/global/sugar3/0013-…-does-not-boot-silent.patch` (restore and save the schema's existing "mute" key,
+# > default false). Native test 5/5; the original fails 3/5. N53 is the respin: do it before anything else, the N37 way,
+# > and refresh N51/D79/D87 identities from it. The release candidate is no longer 34a8f259. Hand-test line 7a is added.
+# > The staged battery patch was renumbered to `patches/v0.2/sugar3/0014`.
+# >
 # > Architect note A-221 (2026-12-23 ~05:55 UTC): SPEAK IS NOT IN v0.1: HAND TEST 7b AND K31 FIXED. Ack as "A-221".
 # >
 # > Good catch in the release page. My hand-test line 7b used Speak; it now loops espeak-ng in Terminal (D91 found
@@ -43,7 +53,7 @@ Instruction: 44
 # > 1. **v0.1 claim (D79):** Sugar 0.122's battery extension already shuts down at 5% on battery, after a 90 s boot
 # >    grace, through the same session path N50 fixed. So since N37 it should power off; before N50 it would have
 # >    hung. Claim it only as "untested on hardware" (no test before 12-25: it needs the charger unplugged).
-# > 2. **Staged, not in v0.1:** `patches/v0.2/sugar3/0013` adds a "Battery low" notice at 15% and a one-minute,
+# > 2. **Staged, not in v0.1:** `patches/v0.2/sugar3/0014` adds a "Battery low" notice at 15% and a one-minute,
 # >    charger-cancellable countdown at 5%. Buildroot doesn't read `patches/v0.2/`. After 12-25 it moves to global;
 # >    K34 is the hardware check.
 # >

@@ -119,7 +119,7 @@ hand test confirms it under a finger on the release card.
 anything without a test says "untested" or "planned" — including the low-battery behaviour:
 Sugar shuts the XO down at 5% on battery (after a 90 s boot grace) to protect the Journals, and
 that is claimed **untested on hardware** only — the first check needs the charger unplugged and
-comes after 12-25 (the warning-then-countdown patch is staged for v0.2, `patches/v0.2/sugar3/0013`,
+comes after 12-25 (the warning-then-countdown patch is staged for v0.2, `patches/v0.2/sugar3/0014`,
 native tests 8/8).
 <!-- A-215 (claims discipline); A-218 §1 (the v0.1 claim note); A-218 §2 (staged patch, K34);
      OLPC-QOL #13 -->
