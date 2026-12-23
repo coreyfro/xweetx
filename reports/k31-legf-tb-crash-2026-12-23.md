@@ -1,5 +1,13 @@
 # K31 leg-(f) finding — TurtleBlocks cannot run ANY program on this image (2026-12-23)
 
+> **RESOLVED — A-224 ruled option A (fix), 2026-12-23.** Patch `0002-Use-ast.Constant…` rides the
+> N54 respin. On-card proof on `.152` PASSED: with the three patched files hot-applied, `000-k31.tb`
+> ran end-to-end and drew a full circle on Python 3.14; zero tracebacks across 5 runs; card restored
+> to originals (hash-verified). N54 build launched on smarty (tree `df6ac53`, log
+> `n54-v02chat-20261223T112616Z.log`). Full detail: `reports/HERMES-STATUS.md` cron-0200 part 3.
+> The run-907 anomaly (loaded + Run clicked, nothing drew, no traceback) is open but is NOT a
+> 3.14/patch issue — float literals are covered by the native test.
+
 Run: cron-0200. Card: `.152` (lock `cron-0200`, ttl 180). All evidence paths below are on the
 card unless stated. Harness: `~/k31/k31-tb-gallery-run.sh` v8 (runner sha `faf625f7…`), batch
 `~/k31/k31-tb-batch.sh`; results `~/k31/f/tb-results.csv`, per-run logs `~/k31/f/tb-g-launch-{1,2,3}.log`,
