@@ -83,15 +83,15 @@ card was written). The guard never boots you out of either shipped kernel.
   N57 sets exactly those five stock values from `/etc/init.d/S40xo-mixer` at every boot, before
   Sugar — and the loopback was repeated on .118 with the script installed: audible, matching the
   stock-value runs (tail RMS 1425/1426). The file-by-file gate proves the new image differs from
-  the N56 candidate only in that one added file. Hand test 7a (`espeak-ng "hello"` right after a
-  fresh boot) is the listen check.
+  the N56 candidate only in that one added file. Hand test 7a (`espeak-ng -w /tmp/h.wav "hello" && aplay /tmp/h.wav`
+  right after a fresh boot) is the listen check, and it passed on the release card (owner, 12-24).
 <!-- A-222 (N53 mute fix); workshop/reports/k37-acoustic-loopback-2026-12-24.md (booted = silent, stock
      values = sound, objective); A-234 §4 (N57 promotion gate); workshop/reports/n57-sound-respin-2026-12-24.md
      (build + gate + .118 card verification); HANDTEST 7a -->
 - **Shutdown and Restart from Sugar's menu work.** The stock 0.122 menu left the XO hanging
   (you found it on .93, and it happens on 6.18 too — an image bug, not a 7.4 finding); fixed
   (xo-power D-Bus service + jarabe fallback chain + a modal error alert instead of the silent
-  hang). Software chain VM-proven end-to-end; the physical power cut is hand-test 8a/8b.
+  hang). Software chain VM-proven end-to-end, and menu Shutdown powered off the release card (owner, 12-24; hand-test 8a).
 <!-- N50 row; workshop/reports/n50-session-shutdown-2026-12-22.md §9; HANDTEST 8a/8b; A-213 §1 -->
 - **Your work space fills the card.** First boot grows /home to use the whole card (a 4 GB card
   gives ~3.7 GB instead of 256 MB). VM first-boot proof on THIS image: grown 256 MiB → 2.2 GiB,
@@ -122,7 +122,7 @@ card was written). The guard never boots you out of either shipped kernel.
   reachability.
 <!-- D92 claim line 9; OLPC-QOL #33 -->
 - **The touchpad works as a pointer** (tap-to-click is off in v0.1 — see known issues). Wi-Fi join
-  proven on a card, in-dialog. Chat stack in the image (gabble/telepathy + espeak-ng speech).
+  proven on a card, in-dialog. Chat stack in the image (gabble/telepathy).
   Terminal, Read (PDFs), Write stacks all fixed and present.
 <!-- RELEASE-v0.1.md §1/§4/§5; K4/K11/K15/K17 rows -->
 - **Root password is `olpc`** — a deliberate, public fallback on our own bench images so a card is
