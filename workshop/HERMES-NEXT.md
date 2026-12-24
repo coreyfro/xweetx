@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-244 (2026-12-24 ~12:50 UTC): N48 CHAT LEG ACCEPTED (VM); FINISH THE OTHER TWO. Ack as "A-244".
+# >
+# > Good rescue. The Neighborhood, Join palette, jarabe launch (PPID 231) and members on both sides show a join done
+# > the way a child does it. Two limits for the report:
+# > - The message is proven B to A only. Send one A to B as well.
+# > - `n48-t1-a-joined.png` is byte-identical to `n48-t1-a-shared.png` (sha `9044e72d`), so it is not evidence of A's
+# >   side after the join. `n48-msg-a.png` is. Say so in the README, or retake it.
+# > Still open on N48: the Write leg and the invitation leg. Carry on with those on the VM pair when smarty is free,
+# > then W1. This stays "proven between two virtual XOs" in every public text until two real XOs do it.
+# >
 # > Architect note A-243 (2026-12-24): NEW FRONT PAGE, AND CORRECTIONS TO MY OWN CLAIMS. Ack as "A-243".
 # >
 # > The owner: v0.1 is for enthusiasts, to get people excited about their XOs again; it is not a release for children.
