@@ -15,7 +15,7 @@ with:
 `xz -dc xweetx-v0.1-xo1-sd.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress && sync`
 Upload set (4 files + sizes + verification): `reports/v0.1-upload-list.md` — nothing is
 uploaded or posted by agents. Your morning-fallback ear test is NOT needed (K37 answered
-it objectively); if you want to listen anyway, hand-test line 7a passes by design now.
+it objectively); if you want to listen anyway, hand-test line 7a passes by measurement (K37/N57 on .118), and your ear confirms it on the final card.
 
 **XO-Mas plan (announce 2026-12-25).** Decided 2026-12-22: /home grow YES if it merges cleanly (not critical);
 files on GitHub (a new public repo just for releases, which you create on 12-24; I'll give you the steps);
@@ -30,7 +30,7 @@ message). Then: 12-23 write the new card and hand-test it (~45 min); 12-24 creat
   a card written from it, and expect `Depth 16` in Xorg's log — slightly less-smooth colour is the design, not a
   fault; the way back to 24-bit is deleting `/etc/X11/xorg.conf.d/30-depth16.conf` and rebooting. Line 7a
   (`espeak-ng "hello"` right after boot) is the sound check: it FAILED on n56 (K37 measured the booted state
-  silent) and passes by design on n57. Per A-223 §3 you may write the hand-test card directly from the preserved
+  silent) and passes by measurement on n57 (K37/N57 on .118); your ear confirms it on the final card. Per A-223 §3 you may write the hand-test card directly from the preserved
   image `output/sdimage-v02chat-c3031f8f/beetx-v02chat-xo1.img` — the round-trip proof makes it byte-identical
   to what the release `.img.xz` decompresses to.
 - **.152:** RESOLVED — your replug fixed it; the card was never down (up since the 01:46 AM PST reboot to 6.18; its
