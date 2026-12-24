@@ -51,6 +51,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Release timing (owner, 12-23):** release late 12-24 Pacific; the owner spends 12-24 on the posts. The image freezes at 12-24 noon PST: the sound test (K37) and, only if needed, the one-file sound fix (N57) land before then. After that, anything found becomes a known-issue line. The drafts now mention 16-bit and no longer claim Chat speech or sharing.
 - **v0.1 is now 16-bit: candidate `c53efd97`** (Hermes back, 12-23 evening, N56). Checked file by file against `60f43006`: only the 16-bit file and the fallback note changed, and the kernels are byte-identical. Release files re-cut in `output/release-v0.1-n56/`; the release notes say "16-bit colour, as on OLPC's own images". Next, K36 on .118 proves it boots at 16. Hermes also fixed a small build-script bug, a doubled OS name on repeat runs.
 - **luthic is back and serves Hermes's model again; smarty is free for builds** (owner, 12-23 evening; A-233). The 16-bit respin only reruns the last build steps, so it should take minutes.
 - **Why Hermes went quiet (2026-12-23, no push after 10:36 PST):** most likely the laptop. Hermes's model has been served from luthic since 12-17, and the owner reports luthic crashed. Fix: restart the model server on luthic (or move it to smarty), then restart Hermes with the prompt in `docs/HERMES-START.md` section 5.
