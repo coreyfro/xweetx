@@ -5,20 +5,34 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 
 ## 1. v0.1 (the only thing that blocks the release)
 
+**FOR THE OWNER (2026-12-24 ~01:35 PST): the image is FINAL — `output/release-v0.1-n57/`
+is the shippable set.** K37 measured the n56 candidate silent at boot (PCM off/0) while
+the stock mixer values make sound; N57 adds `/etc/init.d/S40xo-mixer` (gate vs c53efd97 =
+exactly that one file added; verified on .118: clean boot → PCM on 28, loopback audible).
+Write your card from **`xweetx-v0.1-xo1-sd.img.xz`, sha256
+`21f14ad9f317b043ded83249de3daee8add822ee8fd1d4e48e98bc0efd21def4`** (84,990,236 bytes)
+with:
+`xz -dc xweetx-v0.1-xo1-sd.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress && sync`
+Upload set (4 files + sizes + verification): `reports/v0.1-upload-list.md` — nothing is
+uploaded or posted by agents. Your morning-fallback ear test is NOT needed (K37 answered
+it objectively); if you want to listen anyway, hand-test line 7a passes by design now.
+
 **XO-Mas plan (announce 2026-12-25).** Decided 2026-12-22: /home grow YES if it merges cleanly (not critical);
 files on GitHub (a new public repo just for releases, which you create on 12-24; I'll give you the steps);
 checksums UNSIGNED for v0.1 (no key yet); four post drafts coming (OLPC group, LinkedIn, your wall, a chat
 message). Then: 12-23 write the new card and hand-test it (~45 min); 12-24 create the repo and upload; 12-25 post.
 
 - **Hand test (O14), rest of it.** Lines 5 and 6 on the card you have (6.18). Lines 1, 3, 7, 8 passed; 2, 4 and 9
-  failed and are being fixed. The respin landed — and with it the TurtleBlocks fix (N54) and then the **16-bit
-  colour respin (N56, image `c53efd97`** — the N54 shape plus A-231's "16 bit and tested kernels only"; kernels
-  byte-identical to N54's; release-file hashes in `docs/RELEASE-v0.1.md` §1, release dir
-  `output/release-v0.1-n56/`). You recheck 2, 4, 9 and 10 on a card written from it, and expect `Depth 16` in
-  Xorg's log — slightly less-smooth colour is the design, not a fault; the way back to 24-bit is deleting
-  `/etc/X11/xorg.conf.d/30-depth16.conf` and rebooting. Per A-223 §3 you may
-  write the hand-test card directly from the preserved image `output/sdimage-v02chat-c53efd97/beetx-v02chat-xo1.img`
-  — the round-trip proof makes it byte-identical to what the release `.img.xz` decompresses to.
+  failed and are being fixed. The respins landed — TurtleBlocks (N54), 16-bit colour (N56), and now **sound at
+  boot (N57, image `c3031f8f`** — the N56 shape plus `/etc/init.d/S40xo-mixer`, the stock AC'97 playback values
+  at boot; kernels byte-identical all along; release-file hashes in `docs/RELEASE-v0.1.md` §1, release dir
+  `output/release-v0.1-n57/`; the n56/n54 folders are marked SUPERSEDED and kept). You recheck 2, 4, 9 and 10 on
+  a card written from it, and expect `Depth 16` in Xorg's log — slightly less-smooth colour is the design, not a
+  fault; the way back to 24-bit is deleting `/etc/X11/xorg.conf.d/30-depth16.conf` and rebooting. Line 7a
+  (`espeak-ng "hello"` right after boot) is the sound check: it FAILED on n56 (K37 measured the booted state
+  silent) and passes by design on n57. Per A-223 §3 you may write the hand-test card directly from the preserved
+  image `output/sdimage-v02chat-c3031f8f/beetx-v02chat-xo1.img` — the round-trip proof makes it byte-identical
+  to what the release `.img.xz` decompresses to.
 - **.152:** RESOLVED — your replug fixed it; the card was never down (up since the 01:46 AM PST reboot to 6.18; its
   USB Ethernet flapped all night and lost its DHCP lease, so the network probes failed). Hermes found the drop:
   `reports/a178-152-probe-2026-12-21.md`. ONE ASK: the adapter/cable looks physically loose or failing — please

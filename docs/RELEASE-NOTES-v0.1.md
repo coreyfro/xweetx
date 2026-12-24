@@ -12,29 +12,36 @@
      Refreshed 2026-12-23 (N56 re-cut per A-231): candidate -> c53efd97
      (N56 = N54 + 16-bit colour; owner decision "16 bit and tested kernels
      only"), release files re-cut into output/release-v0.1-n56/.
+     Refreshed 2026-12-24 (N57 re-cut per A-234 §4/K37): candidate -> c3031f8f
+     (N57 = N56 + sound at boot: /etc/init.d/S40xo-mixer, the stock AC'97
+     playback values; K37 measured the N56 state silent at boot), release
+     files re-cut into output/release-v0.1-n57/ -- THE FINAL v0.1 SET.
      Claims per A-215: ONLY what a test proved; everything else says "untested" or "planned". -->
 
 **What this is.** A complete education OS for the XO-1 laptop, written to an SD card: one file,
 the whole card. Sugar desktop, Terminal, Read, Write, Journal, chat, and the network tools, all in
-one image. Built with Buildroot 2026.02.3 and our Sugar 0.122-series patch set. This is the N56
-candidate `c53efd97` (the N54 shape plus 16-bit colour — A-231, your "16 bit and tested kernels
-only"; both kernels are byte-identical to N54's), and the shipped artifact is
-the N56 re-cut release file `xweetx-v0.1-xo1-sd.img.xz` (84,991,252 B; `xz -dc` of it is
-byte-exact the image `c53efd97…` — round-trip hash proven, smarty
-`build-logs/n56recut-20261223.log` §6b). XO-1 only — the XO-4 track is v0.2.
-<!-- RELEASE-v0.1.md header ("Scope: XO-1 only (O4)"); n56 recut log Verification §6b;
+one image. Built with Buildroot 2026.02.3 and our Sugar 0.122-series patch set. This is the N57
+candidate `c3031f8f` (the N56 shape plus **sound at boot** — A-234 §4: K37 measured the N56 state
+silent through the card's own microphone while the stock mixer values make sound; N57 sets those
+stock values from `/etc/init.d/S40xo-mixer` at every boot, before Sugar; both kernels are
+byte-identical to N54's), and the shipped artifact is
+the N57 re-cut release file `xweetx-v0.1-xo1-sd.img.xz` (84,990,236 B; `xz -dc` of it is
+byte-exact the image `c3031f8f…` — round-trip hash proven twice, smarty
+`build-logs/n57-recut-20261224T09*.log` §6b + independent re-verify 2026-12-24 01:32 PST). XO-1 only — the XO-4 track is v0.2.
+<!-- RELEASE-v0.1.md header ("Scope: XO-1 only (O4)"); n57 recut log Verification §6b;
      A-219 correction 2 (the owner writes the RELEASE file, so what ships is what was tested);
-     A-223 §3 (the preserved image is a proven-equivalent write source) -->
+     A-223 §3 (the preserved image is a proven-equivalent write source);
+     reports/k37-acoustic-loopback-2026-12-24.md + reports/n57-sound-respin-2026-12-24.md -->
 
-**The release files.** On smarty, `~/Build/Apps/buildroot/output/release-v0.1-n56/` (nothing
-uploaded yet; the older `release-v0.1-n54/`, `release-v0.1-n53/` and `release-v0.1/` sets are
-marked SUPERSEDED and kept):
+**The release files.** On smarty, `~/Build/Apps/buildroot/output/release-v0.1-n57/` (nothing
+uploaded yet; the older `release-v0.1-n56/`, `release-v0.1-n54/`, `release-v0.1-n53/` and
+`release-v0.1/` sets are marked SUPERSEDED and kept):
 
 | File | sha256 |
 |---|---|
-| `xweetx-v0.1-xo1-sd.img.xz` (85 MB — the card image) | `7af66d494cb63969b611d20da0d9a3cd39022cf0dff788967d0132d5c3191247` |
-| `xweetx-v0.1-source.tar` (1.9 GB — repo at the build commit + every package's source and licence + provenance notes) | `802e5034a372d1df4232a7b62fbd0cad38eacbf3068f533adb9f0c51007e3ff2` |
-| `sbom.json` (188 packages, machine-readable parts list) | `ccbec748fee43f9e7e5d0a49c6cf56bfd022adcea9dbdb3db67b376a8a3191ca` |
+| `xweetx-v0.1-xo1-sd.img.xz` (85 MB — the card image) | `21f14ad9f317b043ded83249de3daee8add822ee8fd1d4e48e98bc0efd21def4` |
+| `xweetx-v0.1-source.tar` (1.9 GB — repo at the build commit + every package's source and licence + provenance notes) | `50349fb65a525e6f9ac314eb2632efabd27b7186f60fc142f679462a05154f76` |
+| `sbom.json` (188 packages, machine-readable parts list) | `8825c2a63510f31d75159ddad2c21edfb471d8552a664e522dcb49571b2b28e5` |
 | `SHA256SUMS` — **publish AS IS, unsigned** (you have no signing key for v0.1; decision C) | over the three |
 
 Decompressed image: 2,017,460,224 bytes — any card ≥ that size takes it.
@@ -67,11 +74,20 @@ card was written). The guard never boots you out of either shipped kernel.
      blit throughput, K31); N56 gate (the conf + the fallback-note line are the ONLY rootfs
      delta vs 60f43006). Never phrase this "faster than the original XO" -- we have not
      measured that; the claim is strictly vs our own 24-bit drawing speed. -->
-- **It boots with sound.** Every boot used to come up silent — the mute switch was never restored,
-  so nothing played until you pressed a volume key (A-222, found by the Hermes probe); fixed
-  (sugar3-0013, native test 5/5). The file-by-file gate proves the new image differs from the last
-  one only in this fix; a fresh-boot listen is the hand test's job.
-<!-- A-222; patches/global/sugar3/0013; reports/n53-bootmute-respin-2026-12-23.md (gate) -->
+- **It boots with sound — measured, not inferred.** Two bugs were stacked here. N53 fixed the
+  first: the mute switch was never restored, so nothing played until you pressed a volume key
+  (A-222, found by the Hermes probe; sugar3-0013, native test 5/5). But K37's acoustic loopback
+  on .118 (2026-12-24) then measured the card STILL coming up silent: the AC'97 codec itself
+  boots with PCM off/0, and only Sugar's Master restore ran. The stock OLPC mixer values DO make
+  sound through the card's own speaker+microphone (tail RMS ~1430 vs a ~46 silence floor), so
+  N57 sets exactly those five stock values from `/etc/init.d/S40xo-mixer` at every boot, before
+  Sugar — and the loopback was repeated on .118 with the script installed: audible, matching the
+  stock-value runs (tail RMS 1425/1426). The file-by-file gate proves the new image differs from
+  the N56 candidate only in that one added file. Hand test 7a (`espeak-ng "hello"` right after a
+  fresh boot) is the listen check.
+<!-- A-222 (N53 mute fix); reports/k37-acoustic-loopback-2026-12-24.md (booted = silent, stock
+     values = sound, objective); A-234 §4 (N57 promotion gate); reports/n57-sound-respin-2026-12-24.md
+     (build + gate + .118 card verification); HANDTEST 7a -->
 - **Shutdown and Restart from Sugar's menu work.** The stock 0.122 menu left the XO hanging
   (you found it on .93, and it happens on 6.18 too — an image bug, not a 7.4 finding); fixed
   (xo-power D-Bus service + jarabe fallback chain + a modal error alert instead of the silent
@@ -182,8 +198,8 @@ join the power package. Software updates are later still.
 **How to write the card** (full detail: `docs/RELEASE-v0.1.md` §2):
 
 1. Confirm the device yourself (`lsblk` before/after plugging in).
-2. Verify the source on smarty: `cd ~/Build/Apps/buildroot/output/release-v0.1-n56 &&
-   sha256sum -c SHA256SUMS` (expect 3/3 OK; the img.xz sha must be `7af66d49…`).
+2. Verify the source on smarty: `cd ~/Build/Apps/buildroot/output/release-v0.1-n57 &&
+   sha256sum -c SHA256SUMS` (expect 3/3 OK; the img.xz sha must be `21f14ad9…`).
 3. `xz -dc xweetx-v0.1-xo1-sd.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress && sync`
    (substitute YOUR confirmed device; this erases the card). A flashing tool like balenaEtcher
    takes the `.xz` directly.
