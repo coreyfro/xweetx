@@ -1,0 +1,36 @@
+# B post-join state, 2026-12-24 21:43:58 UTC
+# (original invite click: 2026-12-24 07:34:39 PST = 15:34:39 UTC;
+#  Join clicked by cron-1300: xo-xtest t=1798148357.933 (= 2026-12-24 21:39:17.933 UTC)
+
+## DispatchOperations (fixed struct parse) -- do10 expected consumed after Join:
+operation count: 0
+
+## n48-members.py output (Calculate aid):
+AID=27fd05714b0c391c32506ffd10d643de2494f838 CHANNELS-FOUND=3
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.decca7bf/org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/DBusTubeChannel_5_102183555
+  GetMembers err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetMembers" with signature "" on interface "org.freedesktop.Telepathy.
+  GetLocalPendingMembers err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetLocalPendingMembers" with signature "" on interface "org.freedeskto
+  GetRemotePendingMembers err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetRemotePendingMembers" with signature "" on interface "org.freedeskt
+  GetSelfHandle err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetSelfHandle" with signature "" on interface "org.freedesktop.Telepat
+  Requested = 0
+  InitiatorID = bf80553e@xo-2
+  ObjectType err: org.freedesktop.Telepathy.Error.NotImplemented: Unknown property ObjectType on o
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.decca7bf/org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucChannel/5
+  GetMembers = ['1', '2']
+  GetLocalPendingMembers = []
+  GetRemotePendingMembers = []
+  GetSelfHandle = 1
+  Requested = 0
+  InitiatorID = bf80553e@xo-2
+  ObjectType err: org.freedesktop.Telepathy.Error.NotImplemented: Unknown property ObjectType on o
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.decca7bf/org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucTubesChannel5
+  GetMembers = ['1', '2']
+  GetLocalPendingMembers = []
+  GetRemotePendingMembers = []
+  GetSelfHandle = 1
+  Requested = 1
+  InitiatorID = decca7bf@xo
+  ObjectType err: org.freedesktop.Telepathy.Error.NotImplemented: Unknown property ObjectType on o
+
+## Calculate process on B:
+ 8846 olpc     {C} python3 /usr/bin/sugar-activity3 calculate.Calculate -s -b org.laptop.Calculate -a 27fd05714b0c391c32506ffd10d643de2494f838 -i

@@ -145,3 +145,49 @@ next run must not misread the expected EXIT=1.
   earlier block describes), real XOs (.152/.118/.93) untouched per A-246 §4.
 - This run's commits: 7de30be (N48 close-out), 7b4504d (W2(a) scripts),
   + the report/STATUS/doc-fix commit (below).
+## (c) Post-recovery redo after the power cut (cron-1300, 2026-12-24 ~13:25 PST)
+
+A-249 §3: the owner's power went out after the 09:25 push; the Pi rebooted
+(~13:07) but **smarty did not** (up 4d23h) — so the W2(b) work survived. The
+pre-cut state was better than the note assumed: cron-0900 had already re-run
+step 2 (run 3, after the db2dc10 toolchain-path fix) to a sha-verified tarball
+and completed step 3 (`beetx-v02chat-xo1.img` sha `8fb7613d…`, check-no-keys
+PASS) before the cut; only the reporting died with the Pi. Per A-249 the
+partial build dir was moved aside (prefix `precut-20261224T132553Z`, deletes
+walled) and steps 2–3 were redone clean from a FRESH linux-7.4 extraction
+(the old tree carried run-1 patch residue; pristine check: `hgpk_init` count
+0). Log: smarty `~/Build/Apps/build-logs/w2-redo-postcut-20261224.log`.
+
+Results — all green, scratch tree only:
+
+- Step 2: all four kernel patches applied clean (buildroot -F0 flags),
+  `built 7.4.0-olpcmodern-k74`, kernel 5,566,976 B → `\boot\k74.xo1`,
+  13 modules + olpc_dcon, tar sha256 `92fefd4f…` OK (sidecar).
+- Step 3: `kernel-xo1-74.tar: OK`, alt-kernel-slot-check OK (k74, FIRST_CLASS
+  "618 74"), module tree injected via debugfs, **check-no-keys ALL PASS**,
+  image `beetx-v02chat-xo1.img` sha256 `67dd037e…` + SHA256SUMS verify OK;
+  `input/boot/` carries bzimage/bzalt/k618/k74 .xo1 + olpc.fth.
+- §3 checks: `check-elf.sh xo1` PASS (634 ELF, 0 SSE, 0 half-float imports).
+- Identity vs the preserved `sdimage-v02chat-c3031f8f` (read-only):
+  olpc.fth SAME; rootfs `etc/init.d/S40xo-mixer` (1105 B) SAME;
+  `etc/xo-kernel.conf` SAME; `/usr/lib/os-release` SAME; `etc/shadow`
+  DIFF = the known pure re-salt bucket; kernel `.config` (resolved,
+  104,865 B) **byte-identical both trees** (`642bab5d…`); kernel version
+  banners match (6.18.70-olpcmodern / 7.4.0-olpcmodern-k74). The .xo1 files
+  themselves differ (fresh build ⇒ fresh build-id/timestamps) — expected, the
+  config identity is the functional proof.
+- vxo.sh QEMU boot check: NOT run this pass — it needs the optional linux-6.18
+  test-kernel clone (§1 item 5, still deferred); the image's own boot chain is
+  covered by the slot check + FIRST_CLASS + the identical k618/k74 identities.
+  Recorded as a deliberate deferral, not an oversight.
+
+Provenance note for the record: `~/xo/linux-7.4.tar.xz` and its extraction
+date from **Dec 20** (pre-W2), i.e. cron-0700 reused an existing kernel source
+tree rather than downloading per §1 item 4 — harmless (the tarball is the
+official kernel.org 7.4, Makefile VERSION 7/PATCHLEVEL 4 confirmed, and the
+redo re-extracted fresh from it), but the §1 narrative above overstates what
+happened; noted here so the doc-fidelity claim stays honest.
+
+**W2 status: (a) done+pushed (7b4504d), (b) rehearsal COMPLETE through steps
+1–3 + §3 checks. Remaining W2 tail (not done here): the A-247 §4 build.sh
+exit-0 fix + BUILDING.md paragraph shortening, queued next per A-247's order.**
