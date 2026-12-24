@@ -1,0 +1,3 @@
+CONN NAMES: [dbus.String('org.freedesktop.Telepathy.Connection.salut.local_xmpp.decca7bf')]
+SUBNODES: ['ContactList', 'DBusTubeChannel_1_1698900688', 'MucChannel', 'MucTubesChannel1', 'MucTubesChannel2']
+IFACES: ['org.freedesktop.Telepathy.Connection.Interface.ContactList', 'org.freedesktop.Telepathy.Connection.Interface.Presence', 'org.freedesktop.Telepathy.Connection.Interface.SimplePresence', 'org.laptop.Telepathy.BuddyInfo']

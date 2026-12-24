@@ -1,0 +1,9 @@
+PID=1972
+PPID=230
+CMDLINE=python3 /usr/bin/sugar-activity3 AbiWordActivity.AbiWordActivity -b org.laptop.AbiWordActivity -a e2eaf1518452d55e646f58565152d84cfc141808 
+CWD=/home/olpc
+STDOUT=/home/olpc/.sugar/default/logs/org.laptop.AbiWordActivity-1.log
+SUGAR_ACTIVITY_ROOT=/home/olpc/.sugar/default/org.laptop.AbiWordActivity
+SUGAR_BUNDLE_ID=org.laptop.AbiWordActivity
+SUGAR_BUNDLE_PATH=/usr/share/sugar/activities/Write.activity
+START=16436892 ticks-after-boot (164401.57s uptime)
