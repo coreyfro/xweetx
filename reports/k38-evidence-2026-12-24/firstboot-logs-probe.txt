@@ -1,0 +1,77 @@
+=== MSG HEAD (first boot) ===
+Dec 24 10:34:49 xo syslog.info syslogd started: BusyBox v1.37.0
+Dec 24 10:34:50 xo kern.notice kernel: klogd started: BusyBox v1.37.0 (2026-12-23 03:44:37 PST)
+Dec 24 10:34:50 xo kern.warn kernel: [    0.000000] unchecked MSR access error: RDMSR from 0x8b at rIP: 0xc188a473 (microcode_loader_disabled+0x3b/0x5c)
+Dec 24 10:34:50 xo kern.warn kernel: [    0.000000] Call Trace:
+Dec 24 10:34:50 xo kern.warn kernel: [    0.000000]  <IRQ>
+Dec 24 10:34:50 xo kern.warn kernel: [    0.000000]  ? parse_set_clear_cpuid+0x8/0x1be
+Dec 24 10:34:50 xo kern.warn kernel: [    0.000000]  ? asm_exc_nmi+0x25c/0x2a8
+Dec 24 10:34:50 xo kern.warn kernel: [    0.000000]  ? play_idle_precise+0xf6/0x11c
+Dec 24 10:34:50 xo kern.warn kernel: [    0.000000]  </IRQ>
+Dec 24 10:34:50 xo kern.notice kernel: [    0.000000] Linux version 6.18.70-olpcmodern (redacted@smarty) (i586-buildroot-linux-musl-gcc.br_real (Buildroot 2026.02.3-dirty) 14.3.0, GNU ld (GNU Binutils) 2.44) #1 Wed Dec 23 04:01:21 PST 2026
+Dec 24 10:34:50 xo kern.info kernel: [    0.000000] OFW detected in memory, cif @ 0xff83ae68 (reserving top 8MB)
+Dec 24 10:34:50 xo kern.info kernel: [    0.000000] Reserving virtual address space above 0xff800000 (rounded to 0xff800000)
+Dec 24 10:34:50 xo kern.warn kernel: [    0.000000] x86 CPU feature dependency check failure: CPU0 has 'cmov' enabled but 'fxsr' disabled. Kernel might be fine, but no guarantees.
+Dec 24 10:34:50 xo kern.info kernel: [    0.000000] BIOS-provided physical RAM map:
+Dec 24 10:34:50 xo kern.info kernel: [    0.000000] BIOS-e801: [mem 0x0000000000000000-0x000000000009efff] usable
+Dec 24 10:34:50 xo kern.info kernel: [    0.000000] BIOS-e801: [mem 0x0000000000100000-0x000000000ebfffff] usable
+Dec 24 10:34:50 xo kern.notice kernel: [    0.000000] Notice: NX (Execute Disable) protection missing in CPU!
+Dec 24 10:34:50 xo kern.info kernel: [    0.000000] Legacy DMI 2.1 present.
+Dec 24 10:34:50 xo kern.info kernel: [    0.000000] DMI: OLPC XO/XO, BIOS OLPC Ver 1.00.01 06/11/2014
+Dec 24 10:34:50 xo kern.info kernel: [    0.000000] DMI: Memory slots populated: 1/1
+Dec 24 10:34:50 xo kern.info kernel: [    0.000000] tsc: Fast TSC calibration using PIT
+Dec 24 10:34:50 xo kern.info kernel: [    0.000000] tsc: Detected 430.923 MHz processor
+Dec 24 10:34:50 xo kern.debug kernel: [    0.000047] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+Dec 24 10:34:50 xo kern.debug kernel: [    0.000084] e820: remove [mem 0x000a0000-0x000fffff] usable
+Dec 24 10:34:50 xo kern.info kernel: [    0.000118] last_pfn = 0xec00 max_arch_pfn = 0x100000
+=== REBOOT/POWER LINES ===
+83:Dec 24 10:34:50 xo kern.info kernel: [    0.245199] olpc-xo1-rtc: Initializing OLPC XO-1 RTC
+176:Dec 24 10:34:50 xo kern.info kernel: [    0.405008] input: Power Button as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input0
+177:Dec 24 10:34:50 xo kern.info kernel: [    0.405338] input: EBook Switch as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input1
+178:Dec 24 10:34:50 xo kern.info kernel: [    0.405654] input: Lid Switch as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input2
+179:Dec 24 10:34:50 xo kern.info kernel: [    0.418289] olpc-xo1-sci-acpi olpc-xo1-sci-acpi: SCI is mapped to IRQ 3
+469:Dec 24 10:37:03 xo daemon.info dbus-daemon[225]: [system] Activating service name='org.freedesktop.UPower' requested by ':1.4' (uid=1000 pid=326 comm="python3 -m jarabe.main") (using servicehelper)
+470:Dec 24 10:37:04 xo daemon.info dbus-daemon[225]: [system] Successfully activated service 'org.freedesktop.UPower'
+474:Dec 24 10:37:25 xo daemon.info dbus-daemon[225]: [system] Activating service name='org.beetx.XoPower' requested by ':1.4' (uid=1000 pid=326 comm="python3 -m jarabe.main") (using servicehelper)
+475:Dec 24 10:37:25 xo daemon.info dbus-daemon[225]: [system] Successfully activated service 'org.beetx.XoPower'
+476:Dec 24 10:37:25 xo daemon.info xo-power[475]: owning org.beetx.XoPower at /org/beetx/XoPower (PowerOff/Reboot); pid 475
+477:Dec 24 10:37:25 xo daemon.info xo-power[475]: xo-power: PowerOff requested; execing the busybox applet
+587:Dec 24 10:38:11 xo kern.info kernel: [    0.250318] olpc-xo1-rtc: Initializing OLPC XO-1 RTC
+680:Dec 24 10:38:11 xo kern.info kernel: [    0.410086] input: Power Button as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input0
+681:Dec 24 10:38:11 xo kern.info kernel: [    0.410418] input: EBook Switch as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input1
+682:Dec 24 10:38:11 xo kern.info kernel: [    0.410735] input: Lid Switch as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input2
+683:Dec 24 10:38:11 xo kern.info kernel: [    0.415263] olpc-xo1-sci-acpi olpc-xo1-sci-acpi: SCI is mapped to IRQ 3
+954:Dec 24 10:39:12 xo daemon.info dbus-daemon[199]: [system] Activating service name='org.freedesktop.UPower' requested by ':1.4' (uid=1000 pid=285 comm="python3 -m jarabe.main") (using servicehelper)
+955:Dec 24 10:39:12 xo daemon.info dbus-daemon[199]: [system] Successfully activated service 'org.freedesktop.UPower'
+=== MSG TAIL ===
+Dec 24 10:40:21 xo authpriv.info dropbear[456]: Child connection from 192.168.3.133:47466
+Dec 24 10:40:23 xo authpriv.notice dropbear[456]: Password auth succeeded for 'root' from 192.168.3.133:47466
+Dec 24 10:40:35 xo authpriv.info dropbear[460]: Child connection from 192.168.3.146:37998
+Dec 24 10:40:35 xo authpriv.notice dropbear[460]: Password auth succeeded for 'root' from 192.168.3.146:37998
+Dec 24 10:40:35 xo authpriv.info dropbear[460]: Exit (root) from <192.168.3.146:37998>: Disconnect received
+Dec 24 10:40:50 xo daemon.warn chronyd[235]: Can't synchronise: no selectable sources (3 unreachable sources)
+Dec 24 10:41:06 xo daemon.warn avahi-daemon[244]: Record [xo.local	IN	AAAA fe80::4779:ed3a:ef84:f2a6 ; ttl=120] not fitting in legacy unicast packet, dropping.
+Dec 24 10:41:06 xo daemon.warn avahi-daemon[244]: Record [xo.local	IN	A 192.168.3.152 ; ttl=120] not fitting in legacy unicast packet, dropping.
+Dec 24 10:41:25 xo authpriv.info dropbear[475]: Child connection from 192.168.3.146:35174
+Dec 24 10:41:26 xo authpriv.notice dropbear[475]: Password auth succeeded for 'root' from 192.168.3.146:35174
+Dec 24 10:41:26 xo authpriv.info dropbear[475]: Exit (root) from <192.168.3.146:35174>: Disconnect received
+Dec 24 10:42:06 xo daemon.warn avahi-daemon[244]: Record [xo.local	IN	AAAA fe80::4779:ed3a:ef84:f2a6 ; ttl=120] not fitting in legacy unicast packet, dropping.
+Dec 24 10:42:06 xo daemon.warn avahi-daemon[244]: Record [xo.local	IN	A 192.168.3.152 ; ttl=120] not fitting in legacy unicast packet, dropping.
+Dec 24 10:42:21 xo authpriv.info dropbear[493]: Child connection from 192.168.3.146:51804
+Dec 24 10:42:21 xo authpriv.notice dropbear[493]: Password auth succeeded for 'root' from 192.168.3.146:51804
+=== XORG LOG SEARCH ===
+/tmp/Xorg.0.0.log
+=== HOME/OLPC ===
+total 9
+drwx------    8 olpc     olpc          1024 Dec 24 10:38 .
+drwxr-xr-x    4 root     root          1024 Dec 24 10:35 ..
+-rw-------    1 olpc     olpc           596 Dec 24 10:38 .ICEauthority
+drwx------    4 olpc     olpc          1024 Dec 24 10:36 .cache
+drwxr-xr-x    4 olpc     olpc          1024 Dec 24 10:35 .config
+drwx------    3 olpc     olpc          1024 Dec 24 10:35 .dbus
+drwxr-xr-x    2 olpc     olpc          1024 Dec 24 10:35 .gconfd
+drwx------    3 olpc     olpc          1024 Dec 24 10:36 .mission-control
+drwxr-xr-x    3 olpc     olpc          1024 Dec 24 10:35 .sugar
+-rw-r--r--    1 root     root             0 Dec 24 10:35 .xweetx-session.log
+=== BASH HISTORY ===
+=== AUDIO PROCS ===

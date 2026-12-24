@@ -1,0 +1,51 @@
+=== S40xo-mixer CONTENTS ===
+#!/bin/sh
+# XO-1 sound: open the AC'97 playback path at boot (A-234; prepared 2026-12-24, ships only if K37 proves it).
+#
+# The AC'97 codec comes up with PCM at 0% and switched off (K36 on .118, clean boot). The image has no
+# alsactl/asound.state, and Sugar restores only Master (sugar3 0013), so PCM stays shut and nothing plays.
+# These are the playback values stock OLPC OS 11.3 ran on the XO-1 (recon 2026-11-09, 11_audio.txt):
+# PCM on 28/31, Master Mono on 17/31, External Amplifier on. Master itself is left to Sugar's restore.
+# Only on the XO-1's cs5535audio; a control the codec lacks is skipped.
+case "$1" in
+start)
+    grep -q cs5535audio /proc/asound/cards 2>/dev/null || exit 0
+    command -v amixer >/dev/null 2>&1 || exit 0
+    for c in "PCM Playback Volume=28,28" "PCM Playback Switch=on,on" \
+             "Master Mono Playback Volume=17" "Master Mono Playback Switch=on" \
+             "External Amplifier=on"; do
+        amixer -q -c 0 cset name="${c%%=*}" "${c#*=}" >/dev/null 2>&1 || true
+    done
+    ;;
+stop|restart|reload) ;;
+*) echo "Usage: $0 start" >&2; exit 1 ;;
+esac
+exit 0
+=== XORG ===
+ls: /var/log/Xorg.0.log: No such file or directory
+=== HOME ===
+Filesystem                Size      Used Available Use% Mounted on
+/dev/mmcblk0p3           26.3G    186.0K     25.2G   0% /home
+=== CLOCK ===
+Thu Dec 24 10:41:26 UTC 2026
+Reference ID    : 42F4107B (ntp.shastacoe.net)
+Stratum         : 3
+Ref time (UTC)  : Thu Dec 24 10:39:46 2026
+System time     : 0.000002081 seconds fast of NTP time
+Last offset     : -0.010167143 seconds
+RMS offset      : 0.010167143 seconds
+=== SUGAR ===
+  219 root     /usr/bin/Xorg :0.0 vt01 -s 0 -noreset -allowMouseOpenFail
+  289 olpc     dbus-launch --exit-with-session sugar
+=== LOG FILES ===
+total 132
+drwxr-xr-x    2 root     root          4096 Dec 24 10:34 .
+drwxr-xr-x   10 root     root          4096 Dec 24 10:34 ..
+-rw-r--r--    1 root     root            60 Dec 24 09:17 README
+-rw-r--r--    1 root     root        118944 Dec 24 10:41 messages
+=== HOME CONTENTS ===
+total 18
+drwxr-xr-x    4 root     root          1024 Dec 24 10:35 .
+drwxr-xr-x   20 root     root          4096 Dec 24 09:20 ..
+drwx------    2 root     root         12288 Dec 24 09:21 lost+found
+drwx------    8 olpc     olpc          1024 Dec 24 10:38 olpc
