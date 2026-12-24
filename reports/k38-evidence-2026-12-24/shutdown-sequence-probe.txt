@@ -1,0 +1,76 @@
+=== SHUTDOWN SEQUENCE (first boot end) ===
+Dec 24 10:37:25 xo daemon.info xo-power[475]: xo-power: PowerOff requested; execing the busybox applet
+Dec 24 10:37:25 xo daemon.info : starting pid 476, tty '': '/etc/init.d/rcK'
+Dec 24 10:37:25 xo auth.notice su: + none root:olpc
+Dec 24 10:37:26 xo authpriv.info dropbear[281]: Early exit: Terminated by signal
+Dec 24 10:37:26 xo daemon.info avahi-daemon[270]: Got SIGTERM, quitting.
+Dec 24 10:37:26 xo daemon.info avahi-daemon[270]: Leaving mDNS multicast group on interface enp0s15f5u2.IPv6 with address fe80::82f:de50:b5d5:3029.
+Dec 24 10:37:26 xo daemon.info avahi-daemon[270]: Leaving mDNS multicast group on interface enp0s15f5u2.IPv4 with address 192.168.3.152.
+Dec 24 10:37:26 xo daemon.info avahi-daemon[270]: Leaving mDNS multicast group on interface lo.IPv6 with address ::1.
+Dec 24 10:37:26 xo daemon.info avahi-daemon[270]: Leaving mDNS multicast group on interface lo.IPv4 with address 127.0.0.1.
+Dec 24 10:37:26 xo daemon.info avahi-daemon[270]: avahi-daemon 0.8 exiting.
+Dec 24 10:37:26 xo daemon.info chronyd[261]: chronyd exiting
+Dec 24 10:37:26 xo daemon.info NetworkManager[254]: <info>  [1798108646.3039] caught SIGTERM, shutting down normally.
+Dec 24 10:37:26 xo daemon.info NetworkManager[254]: <info>  [1798108646.3266] dhcp4 (enp0s15f5u2): canceled DHCP transaction
+Dec 24 10:37:26 xo daemon.info NetworkManager[254]: <info>  [1798108646.3268] dhcp4 (enp0s15f5u2): activation: beginning transaction (timeout in 45 seconds)
+Dec 24 10:37:26 xo daemon.info NetworkManager[254]: <info>  [1798108646.3269] dhcp4 (enp0s15f5u2): state changed no lease
+Dec 24 10:37:26 xo daemon.info NetworkManager[254]: <info>  [1798108646.3378] manager: NetworkManager state is now CONNECTED_SITE
+Dec 24 10:37:26 xo daemon.info NetworkManager[254]: <info>  [1798108646.3568] device (wlp0s15f5u1): state change: disconnected -> unmanaged (reason 'unmanaged-quitting', managed-type: 'full')
+Dec 24 10:37:26 xo daemon.info dbus-daemon[225]: [system] Activating service name='org.freedesktop.nm_dispatcher' requested by ':1.0' (uid=0 pid=254 comm="/usr/sbin/NetworkManager --pid-file=/var/run/Netwo") (using servicehelper)
+Dec 24 10:37:26 xo daemon.info NetworkManager[254]: <info>  [1798108646.5844] exiting (success)
+Dec 24 10:37:26 xo daemon.info dbus-daemon[225]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+Dec 24 10:37:26 xo kern.warn kernel: [  177.284482] filter_write: 4 callbacks suppressed
+Dec 24 10:37:26 xo kern.warn kernel: [  177.284516] msr: Write to unrecognized MSR 0x48002001 by Xorg (pid: 245).
+Dec 24 10:37:26 xo kern.warn kernel: [  177.296314] msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+Dec 24 10:37:27 xo daemon.notice nm-dispatcher: Caught signal 15, shutting down...
+Dec 24 10:37:27 xo kern.info kernel: [  177.817932] zram0: detected capacity change from 229456 to 0
+Dec 24 10:37:27 xo kern.notice kernel: klogd: exiting
+Dec 24 10:37:27 xo syslog.info syslogd exiting
+Dec 24 10:38:11 xo syslog.info syslogd started: BusyBox v1.37.0
+Dec 24 10:38:11 xo kern.notice kernel: klogd started: BusyBox v1.37.0 (2026-12-23 03:44:37 PST)
+Dec 24 10:38:11 xo kern.warn kernel: [    0.000000] unchecked MSR access error: RDMSR from 0x8b at rIP: 0xc188a473 (microcode_loader_disabled+0x3b/0x5c)
+Dec 24 10:38:11 xo kern.warn kernel: [    0.000000] Call Trace:
+Dec 24 10:38:11 xo kern.warn kernel: [    0.000000]  <IRQ>
+Dec 24 10:38:11 xo kern.warn kernel: [    0.000000]  ? usb_hub_port_status+0x4/0x14
+Dec 24 10:38:11 xo kern.warn kernel: [    0.000000]  ? parse_set_clear_cpuid+0x8/0x1be
+Dec 24 10:38:11 xo kern.warn kernel: [    0.000000]  ? of_scan_flat_dt+0x16/0x74
+Dec 24 10:38:11 xo kern.warn kernel: [    0.000000]  ? push_rt_task.constprop.0+0x14c/0x180
+Dec 24 10:38:11 xo kern.warn kernel: [    0.000000]  </IRQ>
+Dec 24 10:38:11 xo kern.notice kernel: [    0.000000] Linux version 6.18.70-olpcmodern (redacted@smarty) (i586-buildroot-linux-musl-gcc.br_real (Buildroot 2026.02.3-dirty) 14.3.0, GNU ld (GNU Binutils) 2.44) #1 Wed Dec 23 04:01:21 PST 2026
+Dec 24 10:38:11 xo kern.info kernel: [    0.000000] OFW detected in memory, cif @ 0xff83ae68 (reserving top 8MB)
+Dec 24 10:38:11 xo kern.info kernel: [    0.000000] Reserving virtual address space above 0xff800000 (rounded to 0xff800000)
+Dec 24 10:38:11 xo kern.warn kernel: [    0.000000] x86 CPU feature dependency check failure: CPU0 has 'cmov' enabled but 'fxsr' disabled. Kernel might be fine, but no guarantees.
+Dec 24 10:38:11 xo kern.info kernel: [    0.000000] BIOS-provided physical RAM map:
+Dec 24 10:38:11 xo kern.info kernel: [    0.000000] BIOS-e801: [mem 0x0000000000000000-0x000000000009efff] usable
+Dec 24 10:38:11 xo kern.info kernel: [    0.000000] BIOS-e801: [mem 0x0000000000100000-0x000000000ebfffff] usable
+Dec 24 10:38:11 xo kern.notice kernel: [    0.000000] Notice: NX (Execute Disable) protection missing in CPU!
+Dec 24 10:38:11 xo kern.info kernel: [    0.000000] Legacy DMI 2.1 present.
+Dec 24 10:38:11 xo kern.info kernel: [    0.000000] DMI: OLPC XO/XO, BIOS OLPC Ver 1.00.01 06/11/2014
+Dec 24 10:38:11 xo kern.info kernel: [    0.000000] DMI: Memory slots populated: 1/1
+Dec 24 10:38:11 xo kern.info kernel: [    0.000000] tsc: Fast TSC calibration using PIT
+Dec 24 10:38:11 xo kern.info kernel: [    0.000000] tsc: Detected 430.933 MHz processor
+Dec 24 10:38:11 xo kern.debug kernel: [    0.000047] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+Dec 24 10:38:11 xo kern.debug kernel: [    0.000085] e820: remove [mem 0x000a0000-0x000fffff] usable
+Dec 24 10:38:11 xo kern.info kernel: [    0.000118] last_pfn = 0xec00 max_arch_pfn = 0x100000
+Dec 24 10:38:11 xo kern.info kernel: [    0.000136] MTRRs disabled (not available)
+=== BOOT2 BOUNDARY ===
+Dec 24 10:38:11 xo kern.info kernel: [    0.236920] Memory: 228460K/241272K available (6043K kernel code, 726K rwdata, 1836K rodata, 412K init, 248K bss, 12228K reserved, 0K cma-reserved)
+Dec 24 10:38:11 xo kern.info kernel: [    0.237547] devtmpfs: initialized
+Dec 24 10:38:11 xo kern.info kernel: [    0.245100] posixtimers hash table entries: 512 (order: 0, 2048 bytes, linear)
+Dec 24 10:38:11 xo kern.info kernel: [    0.245160] futex hash table entries: 256 (3072 bytes on 1 NUMA nodes, total 3 KiB, linear).
+Dec 24 10:38:11 xo kern.info kernel: [    0.247734] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+Dec 24 10:38:11 xo kern.info kernel: [    0.248131] OLPC board revision C2
+Dec 24 10:38:11 xo kern.info kernel: [    0.250074] clocksource: pit: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1601818034827 ns
+Dec 24 10:38:11 xo kern.info kernel: [    0.250318] olpc-xo1-rtc: Initializing OLPC XO-1 RTC
+Dec 24 10:38:11 xo kern.info kernel: [    0.252192] PCI: Using configuration type OLPC XO-1
+Dec 24 10:38:11 xo kern.notice kernel: [    0.254947] SCSI subsystem initialized
+Dec 24 10:38:11 xo kern.info kernel: [    0.256850] usbcore: registered new interface driver usbfs
+=== XORG DEPTH ===
+[    17.807] (**) GEODE(0): Depth 16, (--) framebuffer bpp 16
+[    17.807] (==) GEODE(0): RGB weight 565
+=== LIVE SESSIONS ===
+tcp        0      0 192.168.3.152:22        192.168.3.133:47466     ESTABLISHED 
+tcp        0      0 192.168.3.152:22        192.168.3.146:45172     ESTABLISHED 
+  252 root     /usr/sbin/dropbear -R
+  456 root     /usr/sbin/dropbear -R -2 9
+  509 root     /usr/sbin/dropbear -R -2 9
