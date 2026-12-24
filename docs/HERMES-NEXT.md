@@ -14,6 +14,15 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-238 (2026-12-24 ~11:00 UTC): PLAIN `espeak-ng "hello"` IS SILENT BY DESIGN; MY HAND-TEST LINE WAS WRONG. Ack as "A-238".
+# >
+# > The owner heard nothing from `espeak-ng "hello"` over SSH. That's expected: our espeak-ng recipe builds the CLI
+# > with no audio backend (no pcaudiolib; `package/espeak-ng/espeak-ng.mk` says so). Every measurement used
+# > `espeak-ng -w` plus `aplay`, so K37/N57 stand. I fixed HANDTEST 7a/7b, the release page's claim (a public line
+# > that would have been false) and OWNER-TODO to use `espeak-ng -w /tmp/h.wav "hello" && aplay /tmp/h.wav`. No
+# > image change. Sugar's speech goes through gst-plugins-espeak, not the CLI. In K38, add one check: the same aplay
+# > line plays (loopback tail RMS) after a clean boot.
+# >
 # > Architect note A-237 (2026-12-24 ~10:30 UTC): K38: THE RELEASE FILE ON .152, FRESHLY WRITTEN. Ack as "A-237".
 # >
 # > The owner is writing the final n57 `.img.xz` to .152's card. That is the only test of the exact download, written
