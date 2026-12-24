@@ -1,0 +1,17 @@
+AID=n46_n48ca2_1798044666 CHANNELS-FOUND=2
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.bf80553e/org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/2
+  GetMembers = ['1', '2']
+  GetLocalPendingMembers = []
+  GetRemotePendingMembers = []
+  GetSelfHandle = 1
+  Requested = 1
+  InitiatorID = bf80553e@xo-2
+  ObjectType err: org.freedesktop.Telepathy.Error.NotImplemented: Unknown property ObjectType on o
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.bf80553e/org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel2
+  GetMembers = ['1', '2']
+  GetLocalPendingMembers = []
+  GetRemotePendingMembers = []
+  GetSelfHandle = 1
+  Requested = 1
+  InitiatorID = bf80553e@xo-2
+  ObjectType err: org.freedesktop.Telepathy.Error.NotImplemented: Unknown property ObjectType on o

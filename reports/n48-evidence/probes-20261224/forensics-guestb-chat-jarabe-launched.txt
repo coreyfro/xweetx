@@ -1,0 +1,10 @@
+PID=19759
+PPID=231
+CMDLINE=python3 /usr/bin/sugar-activity3 activity.Chat -b org.laptop.Chat -a n46_n48ca2_1798044666 
+CWD=/usr/share/sugar/activities/Chat.activity
+STDOUT=/home/olpc/.sugar/default/logs/org.laptop.Chat-1.log
+SUGAR_ACTIVITY_ROOT=/home/olpc/.sugar/default/org.laptop.Chat
+SUGAR_BUNDLE_ID=org.laptop.Chat
+SUGAR_BUNDLE_PATH=/usr/share/sugar/activities/Chat.activity
+START=9559387 ticks-after-boot (162433.37s uptime)
+
