@@ -97,7 +97,7 @@
 # server. Two dedicated builds fit side by side. Default (shared mode): 4 jobs, 4 GB, 10 GB gate.
 set -eu
 . "$(dirname "$0")/sanitize-ldpath.sh"   # A-189: no empty/"." LD_LIBRARY_PATH elements
-flavour=${1:?usage: tools/build.sh classic|modern|v01|v01os|v01os-lto|v01rust|v02|v02term|v02read|v02write|v02chat|v02cy|v02chate16|v02zy|v03a|v03b [BUILDROOT_DIR]}
+flavour=${1:?usage: tools/build.sh classic|modern|v01|v01os|v01os-lto|v01rust|v02|v02term|v02read|v02write|v02chat|v02cy|v02chate16|v02zy|v03a|v03b|v02share [BUILDROOT_DIR]}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 BR=$(cd "${2:-$EXT/../buildroot}" && pwd)
 frag=$EXT/board/common/sugar-$flavour.fragment
@@ -160,7 +160,7 @@ XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # "import sqlite3" -- a probe broader than its stack, not an LTO regression (B8s config lacks the
 # symbol too). Rule 3 call (tool fix), recorded in HERMES-STATUS.md.
 if grep -q "^BR2_PACKAGE_SUGAR_ACTIVITY_READ=y$" "$frag"; then SQLITE_PROBE=1; else SQLITE_PROBE=0; fi
-if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ]; then
+if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ] || [ "$flavour" = v02share ]; then
   SQLITE_PROBE="$SQLITE_PROBE" XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, os, xml.parsers.expat, dbus, sugar3, jarabe, gi
 # Optional stdlib C modules activities need (attempt 22: Memorize died on zipfile without zlib).
@@ -256,7 +256,7 @@ fi
 # v02cy ships the same stack (A-49/N6: cythonized sugar3 on the v02chat base), so it runs too;
 # v02chate16 (N23) likewise (v02chat verbatim + E16); v02zy (N25) likewise (v02chat verbatim
 # + the WP-13 zygote); v03a (D23) likewise (v02chat verbatim + the ten Tier-1 activities).
-if [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ]; then
+if [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ] || [ "$flavour" = v02share ]; then
   GFOUND=$(find "$O/target/usr/lib/telepathy" "$O/target/usr/share/telepathy" "$O/target/usr/share/dbus-1" -name '*gabble*' 2>/dev/null)
   echo "$GFOUND" | grep -q "lib/telepathy" || { echo "v02chat: gabble binary not installed under target/usr/lib/telepathy" >&2; exit 6; }
   echo "$GFOUND" | grep -qE '\.(manager|service)$' || { echo "v02chat: gabble service registration (.manager/.service) not installed" >&2; exit 6; }
@@ -271,6 +271,17 @@ if [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate
     find "$O/target/usr/share" \( -name "*${svc}*.service" -o -name "*${svc}*.manager" \) 2>/dev/null | grep -q . || { echo "v02chat: $svc service not installed" >&2; exit 6; }
   done
   echo "chat-stack probe: OK ($(echo "$GFOUND" | head -1))"
+fi
+# N58 (A-246; A-250): v02share = the v02chat stack plus AbiWord's collab plugin with
+# ONLY the Sugar/OLPC backend (BR2_PACKAGE_ABIWORD_COLLAB=y in its fragment). The
+# plugin is this flavour's whole reason to exist -- Write's abicollab.olpc share
+# commands live in it -- so fail closed when it did not land, and check the interface
+# string inside it (a collab.so without the sugar handler would pass an existence test).
+if [ "$flavour" = v02share ]; then
+  COLL="$O/target/usr/lib/abiword-3.0/plugins/collab.so"
+  [ -f "$COLL" ] || { echo "v02share: collab plugin not installed ($COLL)" >&2; exit 6; }
+  strings "$COLL" | grep -q "abicollab.olpc" || { echo "v02share: collab.so lacks the abicollab.olpc interface -- wrong backend set?" >&2; exit 6; }
+  echo "collab probe: OK ($COLL; plugins: $(ls "$O/target/usr/lib/abiword-3.0/plugins" | tr '\n' ' '))"
 fi
 # N25/A-98 (WP-13): the v02zy zygote flavour. Static checks first: the installed
 # sugar-activity3 must be the D26 client (grep its "zygote hit" marker -- the
@@ -319,7 +330,7 @@ fi
 # v02 (A-29 delta 3): the ssl module must really import under pentium2 (no SSE) -- A-28's card
 # check found no TLS client at all in v0.1; this delta adds it, and this probe is where a
 # missing or broken one gets caught before the tree goes near an XO.
-if [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ]; then
+if [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ] || [ "$flavour" = v02share ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c 'import ssl; print("ssl probe: OK,", ssl.OPENSSL_VERSION)' || { echo "v02 line: ssl probe FAILED" >&2; exit 6; }
 fi
 # D23/D37: v03a ships the ten Tier-1 bundles and v03b adds Labyrinth (the one packaged
@@ -356,7 +367,7 @@ alt_kernel_guard() {
 # v01 (Instruction 41): the image's kernel must be the one 38 measured as 'devmem' -- verify it in
 # the built kernel's config, don't assume. Then build the XO-1-only SD image. v02 keeps the same
 # kernel requirement and builds its own SD image name (beetx-v02pre-xo1.img).
-if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ]; then
+if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ] || [ "$flavour" = v02share ]; then
   KCONF=$(ls "$O"/build/linux-*/.config 2>/dev/null | head -1)
   [ -n "$KCONF" ] || { echo "kernel: no built kernel config found under $O/build" >&2; exit 7; }
   for opt in CONFIG_X86_MSR CONFIG_X86_IOPL_IOPERM CONFIG_DEVMEM CONFIG_STRICT_DEVMEM; do
@@ -403,6 +414,12 @@ if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] 
     # image after O14: own image name + directory (beetx-v02zy-xo1.img under
     # output/sdimage-v02zy); sdimage-v02chat and sdimage-v02cy stay untouched.
     v02zy)   if ! alt_kernel_guard; then "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" v02zy; fi ;;
+    # N58 (A-246; redirected by A-250, 2026-12-24): v02share is the v02chat stack plus
+    # AbiWord's collab plugin (Sugar/OLPC backend only) -- Write's text sharing. Made the
+    # way v02cy was: own fragment, own image name + directory (beetx-v02share-xo1.img
+    # under output/sdimage-v02share); sdimage-v02chat stays the frozen v0.1 recipe's
+    # output (A-250: nothing for v0.2 goes into v02chat or a default it uses).
+    v02share) if ! alt_kernel_guard; then "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" v02share; fi ;;
     # D23 (TASKS row D23; D11 §4 Tier 1; A-85 Q1/Q2 + A-87, 2026-12-17): v03a is
     # the v0.3 Tier-1 activity wave -- v02chat verbatim plus the ten recipe-only
     # packages (Speak core-only per A-85 Q2). Scratch flavour like v02chate16:

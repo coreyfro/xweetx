@@ -2,9 +2,11 @@
 # mk-v02-sdimage.sh BUILDROOT_DIR [OUTPUT_DIR] [FLAVOUR] -- the v0.2-pre SD card image
 # (A-29 / Instruction 43 B1), and since A-41/B6b (2026-12-14) the v02chat card image.
 # FLAVOUR is v02 (default), v02chat, v02cy (A-49/N6, 2026-12-16: the v02chat
-# stack with cythonized sugar3 leaves), or v02zy (WP-13/N25, A-98, 2026-12-17:
+# stack with cythonized sugar3 leaves), v02zy (WP-13/N25, A-98, 2026-12-17:
 # the v02chat stack with the D26-proven activity zygote -- K8's card image
-# after O14); each writes its own directory with its own
+# after O14), or v02share (N58/A-246, redirected by A-250, 2026-12-24: the
+# v02chat stack with AbiWord's collab plugin, Sugar/OLPC backend -- Write's
+# text sharing); each writes its own directory with its own
 # SHA256SUMS: output/sdimage-v02/beetx-v02pre-xo1.img,
 # output/sdimage-v02chat/beetx-v02chat-xo1.img, or output/sdimage-v02cy/beetx-v02cy-xo1.img.
 # The v02 directory stays the owner's
@@ -32,7 +34,12 @@ case "$FL" in
   # activity zygote; same genimage layout as v02chat/v02cy, own image name +
   # output/sdimage-v02zy directory. This is K8's card image after O14.
   v02zy)   IMG=beetx-v02zy-xo1.img;   CFG=$EXT/board/common/genimage-v02zy.cfg ;;
-  *) echo "mk-v02-sdimage: unknown flavour '$FL' (v02 | v02chat | v02cy | v02zy)" >&2; exit 1 ;;
+  # N58 (A-246; A-250, 2026-12-24): v02share = the v02chat stack plus AbiWord's collab
+  # plugin (Sugar/OLPC backend); same genimage layout as v02chat, own image name +
+  # output/sdimage-v02share directory (N6 lesson: genimage names the output from the
+  # CFG's image block, so v02share gets its own cfg).
+  v02share) IMG=beetx-v02share-xo1.img; CFG=$EXT/board/common/genimage-v02share.cfg ;;
+  *) echo "mk-v02-sdimage: unknown flavour '$FL' (v02 | v02chat | v02cy | v02zy | v02share)" >&2; exit 1 ;;
 esac
 X=$O/images
 [ -d "$O" ] || { echo "no output dir $O: run tools/build.sh $FL first" >&2; exit 1; }
