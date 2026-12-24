@@ -1,0 +1,42 @@
+=== B all-channels walk (n48-allchannels3.py) 2026-12-24T13:52:50Z ===
+DIAG telepathy-conn-names=1
+CH / TargetID=? Type=? Obj=?
+CH /org TargetID=? Type=? Obj=?
+CH /org/freedesktop TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/ContactList TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/ContactList/publish TargetID=publish Type=org.freedesktop.Telepathy.Channel.Type.ContactList Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/ContactList/subscribe TargetID=subscribe Type=org.freedesktop.Telepathy.Channel.Type.ContactList Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/DBusTubeChannel_1_1698900688 TargetID=n46_wr2_1797950471 Type=org.freedesktop.Telepathy.Channel.Type.DBusTube Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/DBusTubeChannel_4_1545594091 TargetID=e2eaf1518452d55e646f58565152d84cfc141808 Type=org.freedesktop.Telepathy.Channel.Type.DBusTube Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucChannel TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucChannel/1 TargetID=n46_wr2_1797950471 Type=org.freedesktop.Telepathy.Channel.Type.Text Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucChannel/2 TargetID=n46_n48ca2_1798044666 Type=org.freedesktop.Telepathy.Channel.Type.Text Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucChannel/4 TargetID=e2eaf1518452d55e646f58565152d84cfc141808 Type=org.freedesktop.Telepathy.Channel.Type.Text Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucTubesChannel1 TargetID=n46_wr2_1797950471 Type=org.freedesktop.Telepathy.Channel.Type.Tubes Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucTubesChannel2 TargetID=n46_n48ca2_1798044666 Type=org.freedesktop.Telepathy.Channel.Type.Tubes Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucTubesChannel4 TargetID=e2eaf1518452d55e646f58565152d84cfc141808 Type=org.freedesktop.Telepathy.Channel.Type.Tubes Obj=?
+CH /org/freedesktop/Telepathy/ConnectionManager TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/ConnectionManager/salut TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/ConnectionManager/salut/local_xmpp TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/debug TargetID=? Type=? Obj=?
+
+=== A all-channels walk ===
+=== A all-channels walk (retry, staged) 2026-12-24T13:53:13Z ===
+DIAG telepathy-conn-names=1
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/DBusTubeChannel_1_1698900688 TargetID=n46_wr2_1797950471 Type=org.freedesktop.Telepathy.Channel.Type.DBusTube Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/DBusTubeChannel_3_380308562 TargetID=n46_n48w_1798046303 Type=org.freedesktop.Telepathy.Channel.Type.DBusTube Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/DBusTubeChannel_4_1545594091 TargetID=e2eaf1518452d55e646f58565152d84cfc141808 Type=org.freedesktop.Telepathy.Channel.Type.DBusTube Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/1 TargetID=n46_wr2_1797950471 Type=org.freedesktop.Telepathy.Channel.Type.Text Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/2 TargetID=n46_n48ca2_1798044666 Type=org.freedesktop.Telepathy.Channel.Type.Text Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/3 TargetID=n46_n48w_1798046303 Type=org.freedesktop.Telepathy.Channel.Type.Text Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/4 TargetID=e2eaf1518452d55e646f58565152d84cfc141808 Type=org.freedesktop.Telepathy.Channel.Type.Text Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel1 TargetID=n46_wr2_1797950471 Type=org.freedesktop.Telepathy.Channel.Type.Tubes Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel2 TargetID=n46_n48ca2_1798044666 Type=org.freedesktop.Telepathy.Channel.Type.Tubes Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel3 TargetID=n46_n48w_1798046303 Type=org.freedesktop.Telepathy.Channel.Type.Tubes Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel4 TargetID=e2eaf1518452d55e646f58565152d84cfc141808 Type=org.freedesktop.Telepathy.Channel.Type.Tubes Obj=?

@@ -25,7 +25,9 @@ A-244 note (2026-12-24, verified by cron-0500 by sha256): n48-t1-a-joined.png is
 BYTE-IDENTICAL to n48-t1-a-shared.png (sha 9044e72d2681b648...), so it is NOT
 evidence of A's side after the join; n48-msg-a.png IS (it shows Bravo's bubble
 crossing to Alpha). The message is proven B->A only; an A->B message was owed
-(A-244) — see the status file for the outcome.
+(A-244) — **owed item CLOSED 2026-12-24 by cron-0500: see cron0500-20261224/**
+(A's message "cron-0500" sent, delivered, and rendered in B's window alongside
+Bravo's old "n48" bubble — one frame, both directions).
 
 ## probes-20261224/
 Captured by cron-0330 on 2026-12-24 (recovery run), 39 h AFTER the join — the room is
@@ -81,3 +83,23 @@ sha256 in cron-0500):
 Valid evidence chain: w-a-2-shared (share happened on A) -> w-b-4/5 (B reacts) ->
 w-b-6/7 (palette on B) -> w-b-8 (Write joined on B) -> forensics (jarabe launch,
 PPID=231, standard root) -> members ['1','2'] + tubes BOTH sides.
+
+## cron0500-20261224/
+The 05:00 cron run of 2026-12-24 (same VM pair, both rooms still federated ~46 h
+after the joins). Two results, full narrative + timestamps in that dir's
+ATTEMPT-LOG.txt:
+1. **A->B message CLOSED (A-244 constraint 1).** A's Chat was resumed on the live
+   room aid (D58 shape), "cron-0500" sent from the entry; msg-a.png shows A-side
+   send; b-alttab2.png shows it RENDERED IN B'S WINDOW next to Bravo's old "n48"
+   bubble — one frame, both directions. Post-send probes: members ['1','2'] +
+   tubes both sides, both rooms.
+2. **Invitation leg: documented negative.** The item exists — Bravo's buddy menu
+   on A offers "Invite to Chat Activity" (a-bclick2.png, clicked 05:40 PST) —
+   but nothing arrived at ANY layer on B: no prompt, no AT-SPI node, no log line,
+   and no new/pending channel in a full unfiltered Telepathy walk (decisive:
+   logs-channels.txt). Compiled-jarabe strings point at a deprecated
+   Activity.Invite D-Bus path (BaseInvite model exists but buddymenu doesn't
+   import it). Unresolved: silent failure vs by-design no-op (Bravo is already a
+   room member; a clean test needs an activity neither XO is in).
+Also honest-record: five failed attempts to raise B's buried Chat window are kept
+as screenshots (*_b*.png) with outcomes in the log.
