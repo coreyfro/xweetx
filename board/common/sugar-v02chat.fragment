@@ -233,6 +233,12 @@ BR2_PACKAGE_LIBXSLT=y
 BR2_PACKAGE_JPEG=y
 BR2_PACKAGE_LIBJPEG=y
 BR2_PACKAGE_BOOST=y
+# N58 (A-246; v0.2): AbiWord's collab plugin with ONLY the Sugar/OLPC backend
+# -- Write's abicollab.olpc share commands live there (package/abiword.mk;
+# without it a shared Write document opens its tube and nobody uses it).
+# v0.2 sharing track only: the option defaults to n, so the frozen v0.1
+# recipe builds unchanged; dbus-glib enters as the recipe dependency.
+BR2_PACKAGE_ABIWORD_COLLAB=y
 
 # --- B6b (A-41, 2026-12-14): A-39's autoaudiosink block, verbatim from 0d07990 ---
 # v02chat = v02 + Chat + audio (A-41). A-39 added these lines to sugar-v02.fragment
