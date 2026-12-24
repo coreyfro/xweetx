@@ -5,7 +5,7 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 
 ## 1. v0.1 (the only thing that blocks the release)
 
-**New layout (12-24, A-241):** the AI team's files moved to `workshop/` (this file too). When Hermes asks, approve its change to its cron prompt for the new paths (W1).
+**New layout (12-24, A-241):** the AI team's files moved to `workshop/` (this file too). You've said you'll approve Hermes's change to its cron prompt for the new paths (W1) when it asks.
 
 **FOR THE OWNER (2026-12-24 ~01:35 PST): the image is FINAL — `output/release-v0.1-n57/`
 is the shippable set.** K37 measured the n56 candidate silent at boot (PCM off/0) while

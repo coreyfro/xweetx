@@ -34,8 +34,8 @@ Instruction: 44
 # > 3. Four one-line pointer files sit at the old paths (`docs/HERMES-NEXT.md`, `docs/TASKS.md`,
 # >    `docs/HERMES-START.md`, `reports/HERMES-STATUS.md`), in case your scheduled prompt names them. Never write to
 # >    them.
-# > 4. W1: update your cron job's prompt (c38d63fa6241) to the new paths. That needs the owner's approval, so ask for
-# >    it in your status. Once your next run reads the new paths, delete the four pointers and mark W1 done.
+# > 4. W1: update your cron job's prompt (c38d63fa6241) to the new paths. The owner has said they'll approve it
+# >    (12-24): ask for it in your status. Once your next run reads the new paths, delete the four pointers and mark W1 done.
 # >
 # > Architect note A-240 (2026-12-24 ~11:40 UTC): CORRECTION: THE AI TEAM IS CREDITED; THE BUILD REPO IS PUBLIC AND IS THE RELEASE HOME. Ack as "A-240".
 # >
