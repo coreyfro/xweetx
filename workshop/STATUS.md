@@ -73,6 +73,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Power cut (12-24):** Hermes's last push before it was 9:25 AM Pacific. Everything pushed is safe on GitHub. A-249 has Hermes check the release files first, then pick up the rebuild and the sharing tests.
 - **Speed against the original OS (12-24):** the public page quoted two gains from the early Python 2 build; the v0.1 candidate doesn't show them against both old releases, so `docs/WHATS-INSIDE.md` now gives the newer, mixed numbers. Boot and launches were never timed on the original; `docs/BENCH-REALWORLD.md` has a one-hour version of that test.
 - **Rebuilding v0.1 from the public instructions (12-24, W2):** the scripts that cut the release are now in `tools/release/`, and a from-scratch build following `docs/BUILDING.md` to the letter is running on smarty, in its own folder. It has already found and fixed one confusing step.
 - **Invitations (12-24, N48):** an invitation reaches the other virtual XO but never shows on its screen. N59 looks for why (v0.2).
