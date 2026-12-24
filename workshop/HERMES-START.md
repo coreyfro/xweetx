@@ -114,9 +114,11 @@ YOUR WORK (both lanes; there used to be two agents): the OS (base, kernels, boot
 measurements (M2a and every A/B against the stock OS), the classic Sugar 0.96 yardstick (frozen), and the modern
 Sugar track (WP-18: Sugar 0.122 on Python 3.14 / GTK 3 without OpenGL; milestone M2b). Priorities (SPEC section 1):
 one build for every XO with the XO-1 as design target; Sugar compatibility, modern first; performance. The XO-1 is
-primary, the XO-4 secondary, other models stretch goals. Order of work (owner, 2026-12-09): modern Sugar's home view,
-then the reference activities working (launch, save to the Journal, resume), released as v0.1, a proof of concept for
-the OLPC community; the XO-1 performance pass (WP-19) comes after v0.1.
+primary, the XO-4 secondary, other models stretch goals.
+v0.1 IS CLOSED (owner, 2026-12-24): only the owner's publish is left (O23). Don't check, rebuild or reword it, and leave
+its recipe alone: `sugar-v02chat.fragment`, `patches/global/`, the rootfs overlay, README, docs/release, BUILDING.md.
+Until O23 is done, don't touch the release folder on smarty, .152 or .118. Work on v0.2: sharing first, then the
+`v02next` image (N60). New work goes in new files or behind an option that is off by default (note A-251).
 
 MACHINES
 - You run on the Raspberry Pi 5. Checkout: ~/Build/Personal/xweetx (commit and push from here). The old apps
