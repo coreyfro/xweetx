@@ -1,0 +1,67 @@
+=== B shell.log (last 40) ===
+
+** (main.pyc:231): CRITICAL **: 12:20:15.910: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 12:20:21.983: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 12:20:22.012: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 12:20:45.474: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 12:20:45.500: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 12:20:57.962: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 12:20:57.991: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 13:18:48.200: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 13:18:48.260: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: g_value_type_compatible: assertion 'src_type' failed
+/usr/lib/python3.14/site-packages/gi/overrides/Gtk.py:1867: Warning: unable to set property 'buddy' of type 'PyObject' from value of type '(null)'
+
+** (metacity:332): CRITICAL **: 13:26:55.847: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 13:26:55.872: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 13:41:54.047: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 13:41:54.072: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 13:48:32.942: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 13:48:32.966: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 15:18:15.375: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 15:18:15.399: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 15:35:04.149: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 15:35:04.173: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+=== B Chat log (last 25) ===
+** (sugar-activity3:19759): CRITICAL **: 12:04:21.455: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 12:05:35.647: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 12:19:52.421: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 12:20:16.853: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 12:20:22.920: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 12:20:46.289: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 12:20:58.922: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 13:18:49.038: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 13:26:57.202: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 13:41:54.613: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 13:48:33.422: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 15:18:15.888: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 15:35:04.659: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed

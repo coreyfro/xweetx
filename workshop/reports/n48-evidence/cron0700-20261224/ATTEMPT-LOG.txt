@@ -1,0 +1,117 @@
+ATTEMPT LOG — cron-0700 run, 2026-12-24, N48 invitation leg (A-246 clean test)
+================================================================================
+All times PST (guest clocks are UTC; conversions noted). Hosts: Pi (agent),
+smarty (qemu host), A=:2246 (JID bf80553e@xo-2), B=:2247 (JID decca7bf).
+Access: ssh smarty 'ssh -p PORT root@127.0.0.1'; UI driving via
+su -s /bin/sh olpc + /tmp/.d67-session.env + /root/xo-xtest.py + /root/d36-tree.py.
+
+PRE-RUN
+07:00  cron run starts. git pull: 40bb438 -> 095382c (A-246 note only new content).
+       docs/HERMES-*.md are pointer stubs (A-241); read workshop/HERMES-NEXT.md A-246.
+       ~/.hermes-live last touched 05:56 (~65 min stale at check) -> sole worker per A-18.
+       tools/check-mailbox.sh 44 -> rc=1 (quiet).
+       tools/next-task.py -> BUILD: W2 | HANDS: K30 (blocked, owner publish) | DESK: W1 (owner approval).
+07:1x  VM pair located ALIVE on smarty (initial "down" reading was a Pi-side check — wrong host).
+       A: jarabe pid 230; B: jarabe pid 231; uptime 2d 31m. Root key auth OK both.
+       Guests as-found: Write Activity windows from cron-0630 (A's canvas carries
+       "cronA245cron0630A", B's "cron0630B" — prior run's evidence, untouched).
+
+BASELINES (07:18)
+07:18:02/03  shots base-a.png / base-b.png (n46-vmharness.sh).
+07:18-07:20  full unfiltered Telepathy walks (/tmp/n48-allchannels3.py):
+             A: MucChannel/1..4 + tubes (aids n46_wr2_1797950471, n46_n48ca2_1798044666,
+                n46_n48w_1798046303, e2eaf151...), DBusTube x3. NO 1-1 channels.
+             B: MucChannel/1,2,4 + tubes, DBusTube x2. NO Calculate-room channel
+                anywhere (Calculate not running on either side) -> baseline-channels-{A,B}.txt.
+             AT-SPI trees: tree-a.txt / tree-b.txt (scripts/orient.sh output paths).
+
+STEP 1 — CALCULATE FROM A'S HOME, NEVER SHARED (07:26-07:31)
+07:26-07:28  A: F3 (zoom_home) -> Home view, List mode. AT-SPI: "Calculate / Maths"
+             row top; icon cell (57,61,54,54) -> glyph click point (84,88).
+~07:30:2x   FIRST CLICK ATTEMPT: `xo-xtest.py click 84 88` -> XTEST BadValue
+             ("integer parameter out of range", Major opcode 132) — `click` takes a
+             button NUMBER, not coordinates. Corrected pattern: `move 84 88` then bare
+             `click` (clicks at current pointer position).
+07:30:34    corrected click lands. Calculate launches via the NORMAL path:
+             pid 5059, aid 27fd05714b0c391c32506ffd10d643de2494f838,
+             frame "Calculate Activity" in AT-SPI. Share control NEVER touched.
+07:30:48    shot a-calc-clicked.png.
+
+STEP 2 — NEIGHBORHOOD + BUDDY MENU (07:31-07:34)
+07:31:21    A: F1 -> Neighborhood view.
+07:31:27    shot a-nbhd.png; tree tree-nbhd.txt. Layout (vision + AT-SPI agree):
+             red/orange person (621,381,38,38) = Alpha (self); teal/green person
+             cluster panel (888,436,118,118) with person glyph (927,435,39,39)
+             -> center (946,454) = BRAVO, edit badge (927,475,39,39) below it;
+             yellow chat bubble panel (668,168,114,114) child (705,205,39,39).
+~07:32:50   FIRST CLICK on (946,454): NO menu (tree unchanged; shot
+             a-bravo-click1-nomenu.png at 07:32:54 — cursor on glyph, no palette).
+             Honest record kept.
+07:34:12    RETRY with hover-settle: move (946,454), sleep 1.5, click
+             (t=1798126454.418 = 07:34:14 PST). Menu OPENS. tree-menu2.txt (377 lines):
+               line 176: accelerator label "Bravo"                    (1009,477,164,21)
+               line 188: label "Remove friend"                        (994,532,96,17)
+               line 196: label "Invite to Calculate Activity"  <===  (994,563,173,17)
+             Label tracks the ACTIVE activity (Calculate) — not Chat.
+             Row panel for the invite item: (955,556,228,31) -> click point (1069,571).
+             No pixel shot of the open menu (see README §2 for why + cross-ref).
+
+STEP 3 — THE ONE TRY (07:34:39)
+07:34:39.794  clicked (1069,571) — xtest epoch t=1798126479.794 ("Invite to
+             Calculate Activity"). THIS IS THE ONLY INVITE SENT THIS RUN.
+07:34:4x    A aftermath (+4 s): tree-postinv.txt (347 lines) — no dialog/alert/
+             invite/accept nodes; menu closed. A shell.log: metacity/ATK CRITICAL
+             noise only (a-logs.txt). No errors, no confirmation — expected: the
+             stock path shows no sender-side UI.
+07:34:59/07:35:01  shots a-postinv.png / b-postinv.png.
+
+STEP 4 — B OBSERVATION WINDOW (07:35-07:46; stable, nothing arrives)
+07:35:03 (+24 s)  b-watch-after-invite.txt:
+                  - AT-SPI tree UNCHANGED (165 lines; grep dialog|alert|invite|accept = 0).
+                  - full channel walk: NEW `MucChannel/5 TargetID=27fd0571...`
+                    Type=Text — absent from baseline. No MucTubes/DBusTube for the
+                    aid on B. No Calculate process on B.
+                  - B shell.log tail: ATK noise; the Gtk "buddy"-property warning
+                    timestamps 13:18 UTC = pre-test (b-logs.txt).
+07:35-07:36  probes: ChannelDispatcher introspect (session bus) nodes=[] ;
+             MC5 property probe inconclusive (wrong interface signature — recorded,
+             not retried beyond one fix attempt; b-channel5-interfaces.txt has the
+             useful part: Channel iface props of MucChannel/5 on B:
+             InitiatorID=bf80553e@xo-2, InitiatorHandle=2, Requested=0,
+             TargetID=27fd0571..., ChannelType=Text).
+             A member probe (~07:36:40): A MucChannel/5 GetMembers=['1'],
+             Requested=1; DBusTubeChannel_5_102183555 present, Requested=1.
+07:39:56 (+5m17s)  re-probe B: identical state (members=[], local_pending=['1'],
+             dispatcher [], no Calculate proc).
+07:45:44 (+11 min) FINAL probes, both sides (final-channels-members-{A,B}.txt):
+             B MucChannel/5: GetMembers=[], GetLocalPendingMembers=['1'] (B's own
+               handle), GetRemotePendingMembers=[], GetSelfHandle=1, Requested=0,
+               InitiatorID=bf80553e@xo-2. Dispatcher nodes=[]. No Calculate proc.
+               AT-SPI dialog/alert/invite/accept node count = 0. Screen byte-identical
+               to baseline: sha256(base-b.png) == sha256(b-postinv.png) == 26a2a29a15b52286...
+             A MucChannel/5: GetMembers=['1'], GetLocalPendingMembers=[],
+               GetRemotePendingMembers=['2'] (B PENDING), Requested=1,
+               InitiatorID=bf80553e@xo-2. CHANNELS-FOUND=3 for the aid on A
+               (DBusTubeChannel_5, MucChannel/5, + third channel per probe).
+             Conclusion: transport delivered + both sides agree B is pending;
+             receiving-side presentation never happened -> accept impossible.
+
+STEP 5 — DOC RE-CLICK ATTEMPT (07:51-07:52; no test effect)
+07:51:53    re-clicked Bravo's glyph (946,454; t=1798127515.979) purely for a
+             screenshot of the open menu. Menu did NOT reopen (tree grep for
+             Bravo/friend/Invite empty; a-reclick-nomenu.png at 07:52 = plain
+             Neighborhood). SECOND failure of this cosmetic action -> STOPPED per
+             rule 7. The 07:34 AT-SPI text stands as the menu evidence. No invite
+             sent (menu never opened; nothing clicked inside it).
+
+STATE LEFT
+A: Neighborhood view, Calculate running (pid 5059, unshared), search caret focused.
+B: screen untouched (Write window as-found); connection holds pending MucChannel/5.
+Pair stays up on smarty for the architect (inspect/reset instructions: README §VM state).
+Real XOs (.152/.118/.93): untouched per A-246 §4.
+
+TOOLING NOTE
+xo-xtest.py subcommands used: pos | move X Y | click [button] | key SYM | type.
+`click` with coordinate args = BadValue error (button-number argument). Menus on
+the Neighborhood view open unreliably on first synthetic click; hover-settle
+(move, ~1.5 s, click) worked 1 of 3 attempts this run.

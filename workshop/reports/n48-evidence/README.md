@@ -97,13 +97,53 @@ ATTEMPT-LOG.txt:
    send; b-alttab2.png shows it RENDERED IN B'S WINDOW next to Bravo's old "n48"
    bubble — one frame, both directions. Post-send probes: members ['1','2'] +
    tubes both sides, both rooms.
-2. **Invitation leg: documented negative.** The item exists — Bravo's buddy menu
-   on A offers "Invite to Chat Activity" (a-bclick2.png, clicked 05:40 PST) —
-   but nothing arrived at ANY layer on B: no prompt, no AT-SPI node, no log line,
-   and no new/pending channel in a full unfiltered Telepathy walk (decisive:
-   logs-channels.txt). Compiled-jarabe strings point at a deprecated
-   Activity.Invite D-Bus path (BaseInvite model exists but buddymenu doesn't
-   import it). Unresolved: silent failure vs by-design no-op (Bravo is already a
-   room member; a clean test needs an activity neither XO is in).
+2. **Invitation leg: INCONCLUSIVE — reclassified per A-246 §2, NOT a finding.**
+   The item exists — Bravo's buddy menu on A offers "Invite to Chat Activity"
+   (a-bclick2.png, clicked 05:40 PST) — but nothing arrived at ANY layer on B:
+   no prompt, no AT-SPI node, no log line, and no new/pending channel in a full
+   unfiltered Telepathy walk (decisive: logs-channels.txt). Compiled-jarabe
+   strings point at a deprecated Activity.Invite D-Bus path (BaseInvite model
+   exists but buddymenu doesn't import it). **The correction (architect,
+   A-246; clean test run by cron-0700 the same day): `buddymenu.py` calls
+   `InviteContact` first and sugar3 0.121 implements it, ending in Telepathy's
+   `AddMembers`; `Invite` is only a fallback. Bravo was already a member of the
+   Chat room, so there was nobody to add and the transport correctly did
+   nothing — the negative was untestable on that pair, not a product finding.**
+   The authorized clean test (Calculate from A's Home, never shared; invite
+   Bravo) is in **cron0700-20261224/**: the invite produced a REAL transport
+   effect on B for the first time (MucChannel for the fresh aid, B's own handle
+   pending; A shows B remote-pending) — but B's Sugar shell never presented it
+   (no dispatch operation ever created; screen byte-identical to baseline), so
+   accept-and-join remains unproven and the gap is localized to receiving-side
+   dispatch/presentation. N48 closed per A-246 ("done whichever way it goes").
 Also honest-record: five failed attempts to raise B's buried Chat window are kept
 as screenshots (*_b*.png) with outcomes in the log.
+
+## cron0630-20261224/
+The 06:30 cron run's controlled shared-editing demo (A-245 item 1): typed on A,
+B stayed blank; typed on B, A unchanged; transport healthy throughout → the
+Write/AbiWord content relay is what doesn't move. Recorded as the v0.2 finding
+(A-245 itself prescribed it); no image change; freeze holds (v0.1 = c3031f8f).
+Full narrative + numbers in that dir's README/ATTEMPT-LOG.
+
+## cron0700-20261224/
+The 07:00 cron run executed **the clean invitation test A-246 authorized** (one
+try, 45 min): Calculate launched from A's Home view via the normal path (aid
+`27fd0571…`, never shared); Bravo's buddy menu offered **"Invite to
+Calculate Activity"** (label tracks the active activity — AT-SPI evidence);
+clicked 07:34:39 PST. **Result: transport-level SUCCESS, presentation-level
+MISS.** B's connection materialized the Calculate room channel for the first
+time ever recorded here (`MucChannel/5`, `Requested=0`, `InitiatorID=`A's JID,
+**B's own handle in `GetLocalPendingMembers`**), and A's room simultaneously
+shows **B as `GetRemotePendingMembers=['2']`** — `AddMembers` works when there
+is somebody to add, confirming A-246's explanation (b) for the old negative.
+But B's Sugar shell never presented the invite: ChannelDispatcher nodes `[]` at
+every probe (no dispatch operation ever existed), zero dialog/alert/accept
+AT-SPI nodes, **screen byte-identical to baseline** (sha256 `26a2a29a…` both —
+the identity is the evidence), no Calculate process on B, logs quiet. "B
+accepts in the frame" was impossible — nothing to accept. End-to-end join via
+invitation stays unproven; the gap is now localized to one layer (receiving-side
+dispatch/presentation — candidates in that dir's README, unverified). N48 CLOSED
+per A-246 ("done whichever way it goes"); the presentation gap is a finding for
+the architect's call, not acted on. VM pair left up with the pending channel
+intact for inspection; reset instructions in the evidence README.
