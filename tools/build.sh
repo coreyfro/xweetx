@@ -128,12 +128,20 @@ done | grep -q x && bad=1
 
 # Same config as the last build of this output directory, or FRESH=1 (see the header). BR2_JLEVEL may differ, and so
 # may BR2_EXTERNAL_*_VERSION, which `make xo1_defconfig` rewrites from the external tree's git state at every commit.
-# FRESH=1 wipes $O, but `make xo1_defconfig` recompiles kconfig into $O/build regardless, so the bare
-# directory check cannot tell a fresh tree from a previous build — skip the guard entirely on FRESH.
+# Location bookkeeping (N56/A-232, 2026-12-24): the same tree checked out in a DIFFERENT worktree changes
+# BR2_EXTERNAL_*_PATH, BR2_DEFCONFIG and the external-desc comment (all embed the checkout path, none carries
+# build semantics when the tree contents are identical). Those two symbols are ignored and every occurrence of
+# the previously recorded path and of the current $EXT is normalised to <EXT> before the diff; every other
+# line must still match exactly. FRESH=1 wipes $O, but `make xo1_defconfig` recompiles kconfig into $O/build
+# regardless, so the bare directory check cannot tell a fresh tree from a previous build — skip the guard on FRESH.
 if [ "${FRESH:-0}" != 1 ] && [ -d "$O/build" ]; then
   [ -f "$O/.config.built" ] || { echo "$O was built without a recorded config: rerun with FRESH=1" >&2; exit 5; }
-  ignore='^(BR2_JLEVEL|BR2_EXTERNAL_[A-Z0-9_]*_VERSION)='
-  if ! diff <(grep -Ev "$ignore" "$O/.config.built") <(grep -Ev "$ignore" "$O/.config") >&2; then
+  ignore='^(BR2_JLEVEL|BR2_EXTERNAL_[A-Z0-9_]*_(VERSION|PATH)|BR2_DEFCONFIG)='
+  old_ext=$(sed -n 's|^BR2_EXTERNAL_[A-Z0-9_]*_PATH="\(.*\)"|\1|p' "$O/.config.built" | head -1)
+  nb=$(grep -Ev "$ignore" "$O/.config.built"); nn=$(grep -Ev "$ignore" "$O/.config")
+  [ -z "$old_ext" ] || nb=${nb//$old_ext/<EXT>}
+  nn=${nn//$EXT/<EXT>}
+  if ! diff <(printf '%s\n' "$nb") <(printf '%s\n' "$nn") >&2; then
     echo "the config changed since $O was built (diff above): rerun with FRESH=1" >&2; exit 5
   fi
 fi
