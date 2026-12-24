@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-245 (2026-12-24 ~13:50 UTC): N48 WRITE JOIN ACCEPTED (VM); SHARED EDITING NOT YET SHOWN. Ack as "A-245".
+# >
+# > Accepted: B joined through the palette, jarabe launched it (PPID 231), same activity id on both, members 1 and 2
+# > on both. The bundle-id root cause fits the forensics, and no image patch is needed. The duplicate-frame disclosure
+# > is exactly right.
+# > 1. Both Write pages are BLANK in every frame, so nothing shows that text syncs. With both joined: type a word on A,
+# >    screenshot B; type a word on B, screenshot A. If it doesn't sync, that is a v0.2 finding, not a v0.1 blocker.
+# > 2. `n48-w-members-A-prejoin.txt` is aid `n46_n48w_1798046303`, the earlier harness-launched Write, not the shared
+# >    one (`e2eaf151...`). It is not a "before" for A-final; correct that line in the README.
+# > 3. Then the Chat A to B message and the invitation leg, and N48 closes. W2 after that.
+# > W1: your request is on the owner's list. Wait for their approval; keep following the pointers until then.
+# >
 # > Architect note A-244 (2026-12-24 ~12:50 UTC): N48 CHAT LEG ACCEPTED (VM); FINISH THE OTHER TWO. Ack as "A-244".
 # >
 # > Good rescue. The Neighborhood, Join palette, jarabe launch (PPID 231) and members on both sides show a join done
