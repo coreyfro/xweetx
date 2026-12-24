@@ -2,7 +2,8 @@
 
 Owner, 2026-12-23: "Can I task you with pushing this as far forward as you can without hardware? Can you borrow
 from related drivers? Can you make a geode plan?" This is that plan. Architect-owned; rows on `workshop/TASKS.md`.
-Nothing here touches the v0.1 image: v0.1 ships the driver exactly as tested (2.18.2 plus our DCON patch).
+Nothing here touches the v0.1 image: v0.1 ships the driver exactly as tested (2.18.2 plus our DCON patch), at 16-bit
+colour since G1. The rest of the plan (G2 onward) is after v0.1.
 
 ## Where we stand (facts, with sources)
 
@@ -46,7 +47,7 @@ should help twice over**, and it is the first thing to measure.
 
 | # | What | Needs hardware? | Row | When |
 |---|---|---|---|---|
-| G1 | **16-bit vs 24-bit**, measured: K7's x11perf trio, Home paint, launches, Journal scroll, memory; the owner's look for banding | yes (.152) | K31 | now, in build waits |
+| G1 | **16-bit vs 24-bit**, measured: K7's x11perf trio, Home paint, launches, Journal scroll, memory; the owner's look for banding | yes (.152) | K31 | **done:** 16-bit draws about 2x faster, same launch times, same memory; v0.1 ships 16-bit (owner, 2026-12-23) |
 | G2 | **Count the fallbacks:** the diagnostic driver (`patches/diagnostic/xdriver_xf86-video-geode/0901`, done: compile-checked, applies to 2.18.2) logs why each Composite falls back; a scripted Sugar session at 16 and 24 | build: no; run: yes | N52, K32 | after 12-25 |
 | G3 | **Predict without hardware:** capture the RENDER requests a Sugar session sends (in the VM, X protocol trace), and run each through `lx_check_composite` compiled natively against the X server headers: the share Geode would accelerate, per action | no | D89 | after 12-25 |
 | G4 | **Free knobs:** `ExaScratch` size, EXA's `MigrationHeuristic` (greedy, always, smart), compression on or off; each one measured at the better depth from G1 | yes | K33 | after G1 |

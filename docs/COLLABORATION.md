@@ -1,6 +1,6 @@
 # COLLABORATION — activity sharing between XOs (design, D85 / A-190)
 
-**Status:** design proposal for the architect's decision (rule 12). Written 2026-12-23 by Hermes (cron-0330 run), from what the tree and the machines actually carry — every claim below cites its evidence (report path, source file, or measurement). Open decisions are marked `[?]` and collected in §8.
+**Status:** design proposal for v0.2 (v0.1 shipped the sharing stack with sharing untested between two real XOs). Written 2026-12-23 by Hermes (cron-0330 run), from what the tree and the machines actually carry — every claim below cites its evidence (report path, source file, or measurement). Open decisions are marked `[?]` and collected in §8.
 
 **Scope:** the v0.2 headline ("I would love to get activity sharing built. It's a selling point." — owner, via A-190). v0.1 ships the stack but no sharing story (SPEC §10: "Chat without sharing", "No app sharing / collaboration"); this document is the design that lands sharing in a release, answering SPEC §12 (Collaboration)'s four questions, and it ends with the K30 test list as the row requires.
 
@@ -23,7 +23,7 @@
 
 ### 1.1 The stack, packaged since B6
 
-In the v0.1/v02chat image (fragments verified in-tree 2026-12-23):
+In the v0.1 image (the `v02chat` flavour; fragments verified in-tree 2026-12-23):
 
 | Component | Version | Where wired |
 |---|---|---|
@@ -77,7 +77,7 @@ The evidence now answers the empirical part of this question, which did not exis
 
 - **N46 proved the full stock path between two guests of the rehearsal image, with zero image or source changes.** Chat: share via the stock RadioPalette → join via the stock sugar3 path → messages both ways, membership `['1','2']` on both sides, identity colours and the "Alpha is here" banner rendering correctly (aid `n46_cca2_…`, report §A-193 lead 1). Write: same mechanism, proven **twice** on two independent aids (`wr1` generation + clean `wr2` reproduction; members `['1','2']` both sides, one DBusTube pair, suffix `_1_1698900688` identical on both connections).
 - **Every blocker hit in the N46 arc was harness-side** (room-multicast routing in the QEMU slirp topology, a double-click on a toggle widget, a wrong `SUGAR_ACTIVITY_ROOT`) — sugar3/jarabe/telepathy behaved per source at every step. The software path needs no fixes to work; it needs the hardware environment right (N47's kernel multicast, merged; §3's discovery rules).
-- **Cost of running it: already paid.** +1.48 MiB rootfs (B6) and +8 KB kernel (N47) are in the v0.1 candidate already. An active shared Chat session costs **+430 kB resident** over idle (0.17% of MemTotal; N47 §3 bonus datapoint) — fine on a 256 MB machine for a classroom session.
+- **Cost of running it: already paid.** +1.48 MiB rootfs (B6) and +8 KB kernel (N47) are in v0.1 already. An active shared Chat session costs **+430 kB resident** over idle (0.17% of MemTotal; N47 §3 bonus datapoint) — fine on a 256 MB machine for a classroom session.
 - **No server, no accounts, no configuration** (§1.3): the classroom deployment is "both XOs on one Wi-Fi", which is also the owner's O22 plan.
 
 ### 2.3 Why not "something smaller"

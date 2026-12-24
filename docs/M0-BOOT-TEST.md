@@ -1,5 +1,8 @@
 # M0: prove the shared `olpc.fth` on both XOs
 
+*Status at v0.1 (2026-12-24): M0 is done on the XO-1, and v0.1's card boots the XO-1 this way. The XO-4 half (its
+kernel doesn't come up yet) is v0.2 work; the v0.1 card has no XO-4 partition.*
+
 Goal: one SD card. The XO-1 and the XO-4 each pick their own kernel from it.
 Nothing on the internal storage is touched, and pulling the card restores
 stock behaviour.

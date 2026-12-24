@@ -10,9 +10,9 @@ standing repo rule):
   `OLPC Modern <olpc-modern@invalid>`) must be replaced by the owner before sending.
 - Each entry below names the **recipient repo** and the **why** in one paragraph, plus
   provenance (the live build patch it came from) and verification status.
-- "In candidate `c1ddc867`" = built into the XO-1 v0.1 candidate image (N17, preserved at
-  smarty `output/sdimage-v02chat-c1ddc867/`); its card re-test rides K14/K15, which wait
-  on **O12** (the owner's card write with `sshkeys.pub`).
+- "In candidate `c1ddc867`" = built into an early v0.1 candidate image (N17). Candidate names are from when each
+  draft was written; the shipped v0.1 is `c3031f8f`, and `patches/global/` shows what it carries. Upstream sends are
+  after v0.1 (task D95).
 
 ## The D15 set (2026-12-16, A-83) — our four new fixes + the NM bug note
 

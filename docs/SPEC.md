@@ -8,12 +8,28 @@ under it and is not promoted on its own. The OS is **BEETX**, "Base Environment 
 (`BR2_EXTERNAL_OLPC_MODERN_PATH`, the `olpc-modern` patch authors): renaming them would touch every recipe for no
 visible gain.
 
-Architect: Claude. Agents: two Hermes sessions on the owner's Raspberry Pi 5, each with its own local model:
-*systems* (BEETX: base, kernels, drivers, hardware) and *apps* (XWEETX: modern Sugar, activities). Big builds run
-on smarty, the owner's inference machine, in a memory-capped scope (`workshop/SMARTY.md`). The owner decides.
+Architect: Claude. Agent: one Hermes agent (two until 2026-12-08) on the owner's Raspberry Pi 5, running a local
+model, for the base OS, kernels, hardware, modern Sugar and activities. Big builds run on smarty, the owner's
+workstation, in a memory-capped scope (`workshop/SMARTY.md`). The owner decides.
 This document records decisions. Anything marked **OPEN** still needs a decision or data.
 **This is the project's one spec** (owner, 2026-11-11): sections 1 to 11 are build and design decisions, section 12 the
 lifecycle plan. The Claude Docs page "OLPC Modern: As-Built Specification" is a readable copy, not a source.
+
+**As shipped in v0.1 (frozen 2026-12-24).** The decisions below are the record of how we got here; this is where
+they landed in the first release:
+
+- **XO-1 only**; the XO-4 is v0.2 (owner, 2026-12-16). Image `c3031f8f`, built from commit `1b5cb11`, Buildroot
+  2026.02.3, 188 target packages.
+- **Two kernels:** 6.18.70 LTS by default, 7.4.0 on the O key; both hardware-tested (section 6).
+- **Modern Sugar 0.122** (shell, toolkit, datastore, artwork) on Python 3.14 and GTK 3.24, no OpenGL; nine
+  activities: Calculate, Chat, Maze, Memorize, Paint, Read, Terminal, TurtleBlocks, Write. Classic Sugar 0.96 stays
+  in the tree, frozen, as the yardstick; it isn't in the release.
+- **Display:** the accelerated `geode` driver at 16-bit colour, OLPC's own setting, about twice as fast to draw as
+  24-bit (K31).
+- **Sound** set to the original's mixer levels at every boot (`S40xo-mixer`, N57).
+- **Root** ext4 (a compressed root was studied and turned down, A-229); `/home` grows to fill the card on first boot.
+- **Not in v0.1:** the E16 desktop session (section 9), XIOX (section 11), updates on the device, sleep and power
+  saving, activity sharing between XOs (v0.2's headline).
 
 ## 1. Goals, in priority order
 
@@ -102,7 +118,7 @@ optional second desktop.
 | Build system | **Buildroot 2026.02.3** (a regular release, **not** LTS; out of support) + this BR2_EXTERNAL tree; the first release rebases onto **2027.02 LTS** (supported 3 years) | No binary distro supports a no-SSE Geode (Alpine needs SSE2). Builds are deterministic and the logs are easy for an agent to read. |
 | libc | **musl** | RAM. Re-check the Python/GTK speed impact at M6 using the benchmarks. |
 | Init / devices | **BusyBox init + eudev** | Not mdev: NetworkManager and UPower need udev. |
-| Kernel | **6.18 LTS (6.18.66 since 2026-12-06**, with our carried patches in `patches/linux-xo1` and `patches/linux-xo4`**)**; XO-1 built from allnoconfig + fragments (10 MB resident vs 23.6 MB from i386_defconfig); in production, **7.x tracked** in CI (WP-11) | See section 6. |
+| Kernel | **6.18 LTS** (6.18.70 in v0.1), with our carried patches in `patches/linux-xo1` (and `patches/linux-xo1-6`, `-7` per major) and `patches/linux-xo4`; **7.4.0 ships as the second kernel** on the O key (section 6). XO-1 built from allnoconfig + fragments (10 MB resident vs 23.6 MB from i386_defconfig) | Section 6. |
 | XO-4 boot | zImage **with appended DTB**, bootargs in the DTB, no initrd | The firmware's own device tree uses vendor bindings that mainline won't bind. |
 | XO-1 boot | bzImage, bootargs from `olpc.fth`, no initrd; started by hand with `ok boot sd:\boot\olpc.fth` (fallback: a USB boot stick, `ok boot u:\boot\olpc.fth`, root still from the SD card) | Mainline supports the XO-1 directly. Open Firmware opens only 8.3 file names and miscounts FAT clusters near the FAT16/32 boundary (M0, 2026-11-10; confirmed in its source). Whether the corrected card boots from the slot is tested in WP-HW3. |
 | Root lookup | `root=PARTUUID=4f4c5043-0N` | Device numbering changes between kernels. |
@@ -114,9 +130,9 @@ optional second desktop.
 | SSH | dropbear | Small. |
 | Python | **Python 3 is BEETX's system Python and modern Sugar's** (owner, 2026-12-06); **Python 2.7 is quarantined** to the classic layer (the Sugar 0.96 shell and 0.96-era activities): never system tools, never network services | 2.7 is out of security support. Python 3 needs no SSE on i586 (PyPy's JIT and CPython's experimental JIT don't help: SSE2 / 64-bit only). Measured on the XO-1 before any speed claim (startup, loop, idle RSS, import cost). |
 | Languages | **Python 3** for Sugar and activities (as Sugar is written); **C** for libraries, drivers and the classic stack; **Rust** for new non-UI components (decided 2026-12-06, section 8); shell for boot-path tools | Rust: memory safety where code faces the network or outside files, at C's speed. Its cost on the XO-1 is per-process memory, so few Rust processes. |
-| Graphics | Xorg; `geode` driver on the XO-1, `fbdev` on simpledrm on the XO-4; Cairo through XRender, **no OpenGL** (section 1) | Sugar and E16 are X11-only. The Geode's 2D engine accelerates XRender. |
+| Graphics | Xorg; `geode` driver on the XO-1 at **16-bit** (v0.1, as OLPC's own images; K31), `fbdev` on simpledrm on the XO-4; Cairo through XRender, **no OpenGL** (section 1) | Sugar and E16 are X11-only. The Geode's 2D engine accelerates XRender. |
 | Interfaces | Two sessions: **XWEETX** (education, the default: Sugar) and **Desktop** (E16). See section 9. | Decided 2026-11-07. |
-| XWEETX v1 | **Modern Sugar (0.122+, Python 3 / GTK3)** is the target (owner's priorities, 2026-12-06; section 1); **Sugar 0.96.3** runs today and is the baseline and fallback until M2b | 0.96 was chosen 2026-11-07 for its footprint; compatibility with today's Sugar now outranks performance. |
+| XWEETX v1 | **Modern Sugar (0.122, Python 3 / GTK3)**: shipped in v0.1 (owner's priorities, 2026-12-06; section 1). **Sugar 0.96.3** was the baseline and fallback until modern Sugar proved itself, and stays in the tree, frozen | 0.96 was chosen 2026-11-07 for its footprint; modern Sugar won on compatibility with today's activities. |
 | Desktop | **E16** | XO-1 budget. Modern Enlightenment is parked with WP-14 (section 8). |
 | Robot client | **nx-libs `nxproxy`** + pyhoca-cli or a shell launcher, Pi 5 runs x2goserver + Chromium kiosk | The browser runs on the Pi; the XO only displays it. |
 | Debug channels | USB null-modem (`console=ttyUSB0`), USB-Ethernet + SSH, netconsole, pstore | Nothing requires opening a laptop. |
@@ -158,6 +174,12 @@ MBR with disk signature `0x4f4c5043`.
 The image ships partition 4 at 256 MB. After writing it to the card, grow it from a Linux host:
 `parted /dev/sdX resizepart 4 100%` then `e2fsck -f /dev/sdX4 && resize2fs /dev/sdX4`.
 (A first-boot auto-grow is deferred; it edits partition tables, so it comes later and tested.)
+
+**The v0.1 card (XO-1 only, `board/common/genimage-v02chat.cfg`)** has three partitions, not four: 1 XOBOOT (FAT32,
+128 MB: `olpc.fth`, both kernels, `sshkeys.pub` when you add one), 2 xo1-root (ext4, 1.5 GB), 3 xo-home (ext4,
+256 MB in the image). The 2 GB image fits any 2 GB card. `/home` now grows by itself on first boot to fill the card
+(`S01growhome`, proven in a virtual XO), so the manual grow above is only for older cards. The XO-4 partition
+returns with v0.2.
 
 ## 5. Robot client over Wi-Fi
 
@@ -216,6 +238,9 @@ But 6.18 is oldest for now."
   carried. The owner (2026-12-19): "6.18 will sunset once there are two newer LTS kernels." So 6.18 stays through
   the next LTS (likely 7.3: Greg KH suggested it, per Phoronix 2026-12-20; kernel.org had not marked it longterm on
   2026-12-21) and drops when the one after that is adopted; every later LTS follows the same rule.
+* **v0.1 (owner, 2026-12-23: "16 bit and tested kernels only"):** 6.18.70 primary and 7.4.0 as the latest stable,
+  both hardware-tested. Adding 7.3 as the second LTS is a v0.2 question, once kernel.org lists it as longterm and it
+  passes the benchmark.
 * **Choosing on the XO:** the primary boots by default; holding the O game key at power-on boots the alternate
   slot; `xo-kernel use <tag>` makes any carried kernel the default. The primary always stays reachable (the
   rescue path).
@@ -231,7 +256,7 @@ But 6.18 is oldest for now."
 
 | Gap | Impact | Plan |
 |---|---|---|
-| DCON driver missing | backlight, mono mode, power | WP-05 port |
+| DCON driver missing upstream | backlight, mono mode, power | WP-05: we carry `olpc_dcon` ourselves; in v0.1 the backlight and brightness keys work, mono mode has no menu switch yet, DCON power saving isn't used |
 | XO-4 audio: `mmp3.dtsi` has no SSPA/ADMA/audio-clock nodes | no sound on the XO-4 | WP-06 |
 | XO-4 display driver | simplefb only at first: no mode changes, no DCON power saving | armada DRM later |
 | XO-4 framebuffer address | **resolved 2026-11-09:** 0x7fc00000, RGB565, stride 2400 (OFW source: top of DRAM minus 4 MiB) | done |
@@ -333,7 +358,7 @@ Two interfaces, switchable **while in use**, never at build time:
 
 | Release | Scope |
 |---|---|
-| **v0.1, proof of concept** (to share with the greater OLPC community; owner, 2026-12-09; narrowed the same day) | **Owner, 2026-12-14: no Etoys in v0.1** (the other nine reference activities; Etoys follows later). **The XO-4 gets a couple of days** (time box to 2026-12-16): if it doesn't boot Sugar by then, the owner decides whether v0.1 ships XO-1-only with the XO-4 moved to v0.2. The XO-1 and the XO-4 boot one SD card; base system; **modern Sugar** with **WP-12's reference activities**: each launches, saves to the Journal and resumes (Chat without sharing); Wi-Fi. Performance work only where it blocks a usable POC; the full pass (M2c) follows. **No app sharing / collaboration.** |
+| **v0.1, proof of concept** (to share with the greater OLPC community; owner, 2026-12-09; narrowed the same day) | **Owner, 2026-12-14: no Etoys in v0.1** (the other nine reference activities; Etoys follows later). **The XO-4 gets a couple of days** (time box to 2026-12-16): if it doesn't boot Sugar by then, the owner decides whether v0.1 ships XO-1-only with the XO-4 moved to v0.2. The XO-1 and the XO-4 boot one SD card; base system; **modern Sugar** with **WP-12's reference activities**: each launches, saves to the Journal and resumes (Chat without sharing); Wi-Fi. Performance work only where it blocks a usable POC; the full pass (M2c) follows. **No app sharing / collaboration.** **Shipped 2026-12-24/25 (image `c3031f8f`): XO-1 only (owner, 2026-12-16), modern Sugar with the nine reference activities, Wi-Fi, two kernels; see "As shipped in v0.1" at the top.** |
 | **v0.2** | Moved from v0.1 (2026-12-09): the desktop session and switching (section 9); DCON outdoor mono mode (the backlight already works); XIOX v1 (one host, CoderBot preset). Collaboration in v0.2 or v0.3. |
 | **v0.2 or v0.3** | Collaboration (activity sharing between XOs) on Sugar's Telepathy stack (section 12, Collaboration). |
 | **v1** | Collaboration included; everything in v0.x hardened; measured performance targets met on both XOs. |
@@ -428,9 +453,13 @@ Open: is there a classroom-wide Pi (Kiwix, RAGDOLL, updates) in addition to each
 
 Seven milestones, each with a hardware exit test, move as fast as the hardware allows; the first release branch they make becomes the first train release.
 
+**Where they stand at v0.1 (2026-12-24):** M0, M1, M2 and M2b are done; M2a has its first numbers (December 6) and
+waits on the everyday-tasks benchmark (`docs/BENCH-REALWORLD.md`); M2c, M3, M5 and M6 come after v0.1; M4 runs
+NetworkManager with wpa_supplicant today (Wi-Fi joins from Sugar, K4).
+
 1. **M0 Boot script:** `olpc.fth` picks the right kernel on both XOs. *Done on the XO-1, 2026-11-10.*
-2. **M1 XO-1 boots:** our card to a shell, network and SSH (WP-HW3).
-3. **M2 Sugar on the XO-1:** home view and Journal; the WP-07 stack built.
+2. **M1 XO-1 boots:** our card to a shell, network and SSH (WP-HW3). *Done.*
+3. **M2 Sugar on the XO-1:** home view and Journal; the WP-07 stack built. *Done.*
    **M2b Modern Sugar on the XO-1:** Sugar 0.122+ (Python 3 / GTK3, no OpenGL, the lean theme) reaches its home view
    on the XO-1 and is measured with the M2a protocol, on `fbdev` and on `geode`, beside 0.96.
    **Failure criteria** (fixed before results; thresholds set by the architect under the owner's delegation of 2026-12-07 (WORKPACKAGES rule 12), fixed now that the first modern numbers are coming):
@@ -438,6 +467,9 @@ Seven milestones, each with a hardware exit test, move as fast as the hardware a
    GTK3 without OpenGL); *poor performance*, any of: idle used memory (with Telepathy) above **150 MB**, any swap
    used at idle, an activity like Write launching in more than **1.5x** stock's time. Failing means trimming
    first, then falling back to classic (section 1).
+   *Result: passed; modern Sugar ships in v0.1.* It reaches Home on the XO-1 with about 62 MB used and no swap at
+   idle (D62, virtual XO at 256 MB; about 150 MB stays available on the real XO-1, K31). Launch times against stock
+   wait for the everyday-tasks benchmark.
    **M2a Recon parity:** our home view measured against the stock OS on the same XO-1, same protocol, medians of 3
    (`docs/BASELINE.md`). Memory and speed claims wait for it.
    **M2c XO-1 performance pass** (owner, 2026-12-09; WP-19): after v0.1 (both XOs, modern Sugar and its

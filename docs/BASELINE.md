@@ -1,5 +1,10 @@
 # Baseline: where we stand against stock, honestly, and milestone M2a
 
+*Status at v0.1 (2026-12-24): this is the record of the first comparisons, made on the early classic-Sugar build.
+v0.1 ships modern Sugar instead, and hasn't been timed against the original OS yet; that comes from the everyday-tasks
+benchmark (`BENCH-REALWORLD.md`). What v0.1 already matches: the original's 16-bit display and its sound levels.
+The bench XOs have changed since (several XO-1s now; see `../workshop/reports/bench-xos.md`).*
+
 *Written 2026-12-06 by the architect at the owner's request. Every number here was measured on the real XO-1 (our
 main unit, serial redacted in the recon), none in a VM: QEMU is only used to check that things start.*
 

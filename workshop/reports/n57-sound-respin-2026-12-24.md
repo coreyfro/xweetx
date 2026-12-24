@@ -99,7 +99,7 @@ uploads per A-220.
 ## Docs refreshed (identity lines + the sound story)
 
 - `workshop/RELEASE-v0.1.md` (D79): Refreshed-N57 paragraph + §1 identity table → n57/c3031f8f.
-- `docs/RELEASE-NOTES-v0.1.md` (D87): Refreshed line + candidate identities + verify path.
+- `workshop/RELEASE-NOTES-v0.1.md` (D87): Refreshed line + candidate identities + verify path.
 - `docs/HANDTEST-v0.1.md`: card identity → n57; line 7a re-aimed (K37: n56 measured silent
   at boot; on n57 the boot script sets the stock values, so 7a passes by design).
 - `workshop/OWNER-TODO.md` §1 + `workshop/STATUS.md`: the A-235 §2 **"For the owner"** block —

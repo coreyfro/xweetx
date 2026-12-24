@@ -4,12 +4,14 @@ Thank you for looking. These are the most useful ways to help, roughly in order 
 
 ## 1. Boot a card on your XO and tell us what happened
 
-We have one XO-1 and one XO-4. Every other machine, firmware version and USB adapter teaches us something.
-Build a card ([`docs/BUILDING.md`](docs/BUILDING.md)), boot it, and open an issue with:
+We test on a handful of XO-1s and one XO-4. Every other machine, firmware version and USB adapter teaches us
+something. Write the v0.1 image to a card ([Releases](https://github.com/coreyfro/xweetx/releases); or build your
+own with [`docs/BUILDING.md`](docs/BUILDING.md)), boot it, and open an issue with:
 
 - the model (XO-1, XO-1.5, XO-1.75, XO-4, touch or not) and the firmware version shown at power-on (e.g. `Q2F20`);
 - what the screen showed, ideally a photo; anything on the serial console if you have one;
-- once it's up: `uname -a`, `dmesg`, `lsusb`, and which USB network adapter you used.
+- once it's up (Terminal, or SSH as root): `uname -a`, `dmesg`, `lsusb`, and which USB network adapter you used, if any;
+- for an XO-1 on v0.1, the [hand test](docs/HANDTEST-v0.1.md) is a ready-made checklist: PASS or FAIL per line is gold.
 
 Failures are as valuable as successes. Please don't write the XO's internal storage or flash firmware for this
 project: the card never needs it. The one exception is an XO that is locked (no developer key): booting any
@@ -17,7 +19,8 @@ unsigned system needs OLPC's own persistent developer key firmware, which is you
 
 ## 2. Bring knowledge we don't have
 
-- **Sugar 0.96-era activities:** which versions ran on 0.96, where their bundles live, what they depend on.
+- **Sugar activities on Python 3:** which activities still break on a current Python (v0.1 fixed Terminal, Read and
+  TurtleBlocks), and which ones matter most to teachers.
 - **Geode LX, the DCON and OLPC Open Firmware** on the XO-1; **Marvell MMP3** and the EC on the XO-4.
 - **Modern Sugar (Python 3 / GTK3)** on small machines: what makes it slow or heavy, and what can be trimmed
   without losing compatibility (`docs/SPEC.md` sections 1 and 8).

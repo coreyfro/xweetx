@@ -5,7 +5,7 @@ by the owner from `output/release-v0.1-n57/xweetx-v0.1-xo1-sd.img.xz` (A-237).
 
 Two phases: the first-boot facts were read **before anything wrote** (§3). The interactive legs then ran
 after A-239 ("K38 still runs") — the owner's own check had passed and been reported to the architect, while
-his SSH session from luthic was still open; everything disruptive was sequenced around that and the session
+their SSH session from luthic was still open; everything disruptive was sequenced around that and the session
 state is recorded at each step (§5). The image was never touched; only runtime state, the sanctioned agent
 key, and temporary harness files (all removed, §5.5).
 
@@ -98,8 +98,8 @@ S40xo-mixer boot intent at runtime (K37 s-set precedent) because Master Mono was
 - A-238's added check also done: the exact corrected hand-test line `espeak-ng -w /tmp/h.wav "hello" &&
   aplay /tmp/h.wav` → **rc=***, WAV 31,640 B. The owner already confirmed audibility by ear on this very
   card (A-239); this is the instrumental corroboration.
-- Owner-session state at run time recorded in the evidence (his luthic session still open; audio played —
-  he had already run the same aplay line himself during his check, so nothing surprising).
+- Owner-session state at run time recorded in the evidence (their luthic session still open; audio played —
+  they had already run the same aplay line themselves during their check, so nothing surprising).
 
 ### 5.3 K12 nine-activity launch — 9/9 first-attempt HIT, tracebacks 0
 Instrument: `tools/d67-k12-guest.sh` sha `e6af1010…` — byte-identical to the one K36 ran. First attempt

@@ -145,7 +145,7 @@ card-lane runbooks (K8/K18/K12) are rehearsed (D65/D67). Everything currently wa
 
 ## 5. Source index
 
-- `workshop/RELEASE-v0.1.md` (mechanics, §4 card-history table, §5 known issues), `docs/RELEASE-NOTES-v0.1.md` (D63, owner-facing), `docs/HANDTEST-v0.1.md` (O14 lines 1–10).
+- `workshop/RELEASE-v0.1.md` (mechanics, §4 card-history table, §5 known issues), `workshop/RELEASE-NOTES-v0.1.md` (D63, owner-facing), `docs/HANDTEST-v0.1.md` (O14 lines 1–10).
 - Builds/postchecks: `workshop/reports/n31-two-kernel-image-2026-12-19.md`, TASKS rows N24/N26/N31.
 - Kernels/perf: `workshop/reports/d62-kernel-comparison-2026-12-19.md` (§3 Part B, §7 Part A, §7.4 kills), A-137 breakdown in the same report §3.1.
 - Journal durability: `workshop/reports/d47-rebuild-batching-ab-vm-2026-12-18.md`, `workshop/reports/d49-data-loss-fix-vm-2026-12-18.md`, `workshop/reports/d50-writeback-nonrecomputable-gaps-vm-2026-12-18.md`.

@@ -82,7 +82,7 @@ minus workshop/reports/ + workshop/history/, plus the N53-tree legal-info.
 
 - `workshop/RELEASE-v0.1.md` — refresh header paragraph, §1 identity table, write-source note
   (A-223 §3), §2 verify/write steps, §4 evidence table (N53 + re-cut rows; lineage rows updated).
-- `docs/RELEASE-NOTES-v0.1.md` — header comment, intro identity, release-file table, new
+- `workshop/RELEASE-NOTES-v0.1.md` — header comment, intro identity, release-file table, new
   "boots with sound" bullet (claims-discipline wording: native test + gate; fresh-boot listen is
   the hand test's job), write-step verify command.
 - `docs/release/v0.1-RELEASE-PAGE.md` — draft-comment artifact hashes + dir.
