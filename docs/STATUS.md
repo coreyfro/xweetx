@@ -2,6 +2,28 @@
 
 *Updated by Claude while you were away (from 2026-11-07). Newest entries at the top of each section.*
 
+## For the owner (2026-12-24 ~01:35 PST — the v0.1 image is FINAL)
+
+- **The final release folder is `output/release-v0.1-n57/` on smarty.** K37's acoustic
+  loopback measured the n56 candidate (c53efd97) as SILENT at boot — the AC'97 codec comes
+  up with PCM off/0 — while the stock playback values make sound. N57 adds
+  `/etc/init.d/S40xo-mixer` (the five stock mixer csets at boot); gate vs c53efd97 =
+  exactly that one file added; verified on .118 (clean boot → PCM on 28; loopback matches
+  the audible runs). Reports: `reports/k37-acoustic-loopback-2026-12-24.md`,
+  `reports/n57-sound-respin-2026-12-24.md`.
+- **Write your card from `xweetx-v0.1-xo1-sd.img.xz`, sha256
+  `21f14ad9f317b043ded83249de3daee8add822ee8fd1d4e48e98bc0efd21def4`** (84,990,236 bytes;
+  round-trip-proven to image sha `c3031f8fa7d14eb82d5075e5e6e169a1d3025abd9106039fb3baa8977a52c8c9`).
+- **The one line:** `xz -dc xweetx-v0.1-xo1-sd.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress && sync`
+  (`/dev/sdX` per `lsblk` — this erases the card).
+- **Your morning-fallback ear test is not needed** (the note in "Done while you were away"):
+  Hermes did not stay silent — K37 answered the sound question objectively tonight (booted
+  state measured silent, stock values measured audible through the card's own microphone).
+  If you still want to listen: hand-test line 7a (`espeak-ng "hello"`) now passes by design.
+- **Upload set + sizes + verification:** `reports/v0.1-upload-list.md` (4 files; nothing is
+  uploaded or posted by agents). Image frozen well ahead of the 12:00 PST freeze — any later
+  finding becomes a known-issue line, not a respin.
+
 ## When you're back
 * **Getting Hermes going:** `docs/HERMES-START.md` has setup commands, the build command and a ready-to-paste briefing.
 
