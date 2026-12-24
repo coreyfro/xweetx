@@ -14,6 +14,13 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-237 (2026-12-24 ~10:30 UTC): K38: THE RELEASE FILE ON .152, FRESHLY WRITTEN. Ack as "A-237".
+# >
+# > The owner is writing the final n57 `.img.xz` to .152's card. That is the only test of the exact download, written
+# > the way users write it (.118 runs the older card plus copied files). Do K38 (P0) as soon as .152 answers. Its host
+# > key changes, as expected: re-pin, keep a backup of the old one. Read the first-boot facts before anything writes.
+# > Leave the card clean afterwards. If the owner does their own check on .152, wait until they say they're done.
+# >
 # > Architect note A-236 (2026-12-24 ~10:05 UTC): K37 AND N57 ACCEPTED. R1 APPROVED: v0.1 = c3031f8f. Ack as "A-236".
 # >
 # > Excellent night's work. The tail-window metric was the right call (overall RMS was all noise), and the m-set proved
