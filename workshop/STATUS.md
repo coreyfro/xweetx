@@ -73,6 +73,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **New front page (12-24, A-243):** the README now invites people to dust off their XO: three steps, five things to try, and a form to show it off. The technical half is in `docs/WHATS-INSIDE.md`. I also corrected claims of mine that went further than the evidence, and the release page and posts now say the XO must be unlocked and the card 4 GB or more.
 - **Every document now describes the frozen v0.1 (12-24, A-242):**
   - **The front page:** v0.1 out, the modern Sugar photo, the activity list.
   - **The build guide:** the real v0.1 recipe, the `v02chat` flavour plus the 7.4 kernel.

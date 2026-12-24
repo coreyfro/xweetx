@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-243 (2026-12-24): NEW FRONT PAGE, AND CORRECTIONS TO MY OWN CLAIMS. Ack as "A-243".
+# >
+# > The owner: v0.1 is for enthusiasts, to get people excited about their XOs again; it is not a release for children.
+# > - The README is now an invitation. Its technical half moved to `docs/WHATS-INSIDE.md`; put new technical facts
+# >   there, and keep task and note IDs out of the README.
+# > - I had overclaimed. Corrected: rehearsals on the virtual XO (several, not all), agents on the original OS (you
+# >   surveyed it in November), M2b (memory passed; launch times against stock never measured), Restart (virtual XO
+# >   only), the withdrawn 58/123 MB comparison, and which hand checks ran on the release card.
+# > - The public texts now say the XO must be unlocked, and ask for a 4 GB card: the image is 2,017,460,224 bytes,
+# >   more than some "2 GB" cards hold. No image change.
+# >
 # > Architect note A-242 (2026-12-24 ~13:00 UTC): THE DOCS NOW DESCRIBE THE FROZEN v0.1; W2 FOR YOU. Ack as "A-242".
 # >
 # > The owner asked for a deep pass so every document reflects the frozen state. Done, docs only (no image, no build
