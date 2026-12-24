@@ -12,8 +12,13 @@ both alive 2 d+ on smarty; guest clocks are UTC (PST = UTC−8 below).
 The invitation **worked at the Telepathy layer for the first time** — B's
 connection materialized the Calculate room channel with B itself pending, and
 A's room shows B as remote-pending — confirming A-246's explanation (b) for the
-old negative. But **B's Sugar shell never presented it**: no dispatch operation
-ever existed (ChannelDispatcher nodes = []), no dialog/banner/accept node ever
+old negative. But **B's Sugar shell never presented it** (corrected per
+A-247 §2 + N59, 2026-12-24: the original claim "no dispatch operation ever
+existed" is WITHDRAWN — the child-node listing proved nothing either way;
+N59(a) found dispatch operation `do10` in the `DispatchOperations` property
+with `PossibleHandlers=[org.freedesktop.Telepathy.Client.Sugar]`, and N59(b)
+confirmed Sugar's approver filter matches the channel — see
+`../../n59-evidence-20261224/`): no dialog/banner/accept node ever
 appeared (AT-SPI tree byte-stable, screen **byte-identical to baseline**,
 sha256 `26a2a29a…` both), no Calculate process on B, nothing in B's logs.
 "B accepts in the frame" was therefore impossible — there was nothing to
@@ -60,13 +65,16 @@ a finding for the architect's call, not acted on (rule 12).
      (`b-channel5-interfaces.txt`), `GetMembers=[]`,
      **`GetLocalPendingMembers=['1']` = B's own handle, pending**,
      `GetSelfHandle=1`. State stable across probes at 07:35, 07:40, 07:45.
-   - **No presentation**: ChannelDispatcher nodes `[]` at every probe; zero
-     dialog/alert/invite/accept AT-SPI nodes; screen byte-identical to
-     baseline (`base-b.png` ≡ `b-postinv.png`, sha256 `26a2a29a15b52286…`
-     both — disclosed per A-244's duplicate-frame lesson: this identity IS the
-     evidence here); no Calculate process; no tube channel of any kind for the
-     aid on B; shell.log/journal quiet (the Gtk 'buddy'-property warning in
-     `b-logs.txt` timestamps 13:18 UTC = pre-test, unrelated).
+   - **No presentation**: zero dialog/alert/invite/accept AT-SPI nodes; screen
+     byte-identical to baseline (`base-b.png` ≡ `b-postinv.png`, sha256
+     `26a2a29a15b52286…` both — disclosed per A-244's duplicate-frame lesson:
+     this identity IS the evidence here); no Calculate process; no tube channel
+     of any kind for the aid on B; shell.log/journal quiet (the Gtk
+     'buddy'-property warning in `b-logs.txt` timestamps 13:18 UTC = pre-test,
+     unrelated). (The "ChannelDispatcher nodes [] at every probe" observation
+     from this run stands as recorded but proves nothing either way —
+     corrected per A-247 §2; dispatch operation `do10` was there all along,
+     see the verdict paragraph and `../../n59-evidence-20261224/`.)
 5. **Members on both sides** (`final-channels-members-A.txt`): A's
    `MucChannel/5`: `GetMembers=['1']` (A only), `GetLocalPendingMembers=[]`,
    **`GetRemotePendingMembers=['2']` = B pending**, `Requested=1`,
@@ -90,6 +98,21 @@ when there is somebody to add. What is missing is purely the receiving half's
 last mile: pending channel → dispatch operation → visible invitation.
 Whether that becomes a v0.2 task, a sugar3/jarabe investigation, or an accepted
 limitation is the architect's call.
+
+**UPDATE (N59(a)+(b), cron-0900, read-only, same live pair — see
+`../../n59-evidence-20261224/`):** candidate (a) is OUT — MC did route the
+channel: `DispatchOperations` (read from the OperationList interface, not child
+nodes — A-247 §2) holds `do10` for exactly this MucChannel/5, with
+`PossibleHandlers=[org.freedesktop.Telepathy.Client.Sugar]`. Candidate (c) is
+OUT — Sugar's client object (`/org/freedesktop/Telepathy/Client/Sugar`, owned
+by jarabe pid 231) exports `Client.Approver.AddDispatchOperation`, and its
+`ApproverChannelFilter` first entry (Text + TargetHandleType=2/ROOM) matches
+the pending channel exactly. Candidate (b) narrows to the handoff: do10 sat
+open ~95 min with no AddDispatchOperation effect, no UI, no log line — either
+MC never called the approver or jarabe's handler failed silently (its
+`AddDispatchOperation` acks success before emitting the signal and only
+`logging.exception`s a failure). N59(c) (MC_DEBUG=all restart + one fresh
+invite) is the distinguishing test, queued per A-247's order after W2(b)/N58.
 
 ## A-246 §2 reclassification (applied to the parent README this run)
 

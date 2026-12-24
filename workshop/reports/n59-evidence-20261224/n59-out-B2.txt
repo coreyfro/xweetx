@@ -1,0 +1,61 @@
+host=xo t_now=2026-12-24 17:07:02 UTC
+=== Client.Sugar: full object walk ===
+owner pid: 231
+  PATH /: tp-ifaces=[] nodes=['org']
+  PATH /org: tp-ifaces=[] nodes=['freedesktop', 'laptop']
+  PATH /org/freedesktop: tp-ifaces=[] nodes=['Notifications', 'Telepathy']
+  PATH /org/freedesktop/Notifications: tp-ifaces=[] nodes=['/org/freedesktop/Notifications']
+  [/org/freedesktop/Notifications//org/freedesktop/Notifications] ERR Invalid object path '/org/freedesktop/Notifications//org/freedesktop/Notifications': conta
+  PATH /org/freedesktop/Telepathy: tp-ifaces=[] nodes=['Client']
+  PATH /org/freedesktop/Telepathy/Client: tp-ifaces=[] nodes=['Sugar']
+  PATH /org/laptop: tp-ifaces=[] nodes=['Journal', 'Shell']
+  PATH /org/laptop/Journal: tp-ifaces=[] nodes=['/org/laptop/Journal']
+  [/org/laptop/Journal//org/laptop/Journal] ERR Invalid object path '/org/laptop/Journal//org/laptop/Journal': contains substring '//'
+  PATH /org/laptop/Shell: tp-ifaces=[] nodes=['/org/laptop/Shell']
+  [/org/laptop/Shell//org/laptop/Shell] ERR Invalid object path '/org/laptop/Shell//org/laptop/Shell': contains substring '//'
+
+=== DispatchOperation do10 ===
+do10 interfaces: ['org.freedesktop.DBus.Introspectable', 'org.freedesktop.DBus.Properties', 'org.freedesktop.DBus.Properties', 'org.freedesktop.Telepathy.ChannelDispatchOperation']
+do10 methods: ['Introspect', 'Get', 'Set', 'GetAll', 'GetAll', 'Set', 'Get', 'HandleWithTime', 'Claim', 'HandleWith']
+  PROP Channels = dbus.Array([dbus.Struct((dbus.ObjectPath('/org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucChannel/5'), dbus.Dictionary({dbus.String('org.freedesktop.Telepathy.Channel.ChannelType'): dbus.String('org.freedesktop.Telepathy.Channel.Type.Text', variant_level=1), dbus.String('org.freedesktop.Telepathy.Channel.Interface.Messages.DeliveryReportingSupport'): dbus.UInt32(3, variant_level
+  PROP Interfaces = dbus.Array([dbus.String('org.freedesktop.Telepathy.ChannelDispatchOperation')], signature=dbus.Signature('s'), variant_level=1)
+  PROP Connection = /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf
+  PROP Account = /org/freedesktop/Telepathy/Account/salut/local_xmpp/account0
+  PROP PossibleHandlers = dbus.Array([dbus.String('org.freedesktop.Telepathy.Client.Sugar')], signature=dbus.Signature('s'), variant_level=1)
+
+=== MissionControl5 walk ===
+owner pid: 345
+  PATH /org/freedesktop/Telepathy/MissionControl: tp-ifaces=[] nodes=[]
+
+=== precondition: MucChannel/5 still pending? ===
+CH5 interfaces: ['org.freedesktop.DBus.Introspectable', 'org.freedesktop.DBus.Properties', 'org.freedesktop.Telepathy.Channel.Interface.Messages', 'org.freedesktop.Telepathy.Channel.Type.Text', 'org.freedesktop.Telepathy.Channel.Interface.Group', 'org.freedesktop.Telepathy.Channel', 'org.freedesktop.DBus.Properties']
+  CH5 Messages.PendingMessages = dbus.Array([], signature=dbus.Signature('aa{sv}'), variant_level=1)
+  CH5 Messages.SupportedContentTypes = dbus.Array([dbus.String('text/plain')], signature=dbus.Signature('s'), variant_level=1)
+  CH5 Messages.MessagePartSupportFlags = 0
+  CH5 Messages.DeliveryReportingSupport = 3
+  CH5 Messages.MessageTypes = dbus.Array([dbus.UInt32(0), dbus.UInt32(1), dbus.UInt32(2)], signature=dbus.Signature('u'), variant_level=1)
+  CH5 Group.MemberIdentifiers = dbus.Dictionary({dbus.UInt32(1): dbus.String('decca7bf@xo'), dbus.UInt32(2): dbus.String('bf80553e@xo-2')}, signature=dbus.Signature('us'), variant_level=1)
+  CH5 Group.LocalPendingMembers = dbus.Array([dbus.Struct((dbus.UInt32(1), dbus.UInt32(2), dbus.UInt32(4), dbus.String('')), signature=None)], signature=dbus.Signature('(uuus)'), variant_level=1)
+  CH5 Group.Members = dbus.Array([], signature=dbus.Signature('u'), variant_level=1)
+  CH5 Group.SelfHandle = 1
+  CH5 Group.RemotePendingMembers = dbus.Array([], signature=dbus.Signature('u'), variant_level=1)
+  CH5 Group.GroupFlags = 6153
+  CH5 Group.HandleOwners = dbus.Dictionary({}, signature=dbus.Signature('uu'), variant_level=1)
+  CH5 Channel.TargetHandle = 5
+  CH5 Channel.InitiatorHandle = 2
+  CH5 Channel.TargetHandleType = 2
+  CH5 Channel.Interfaces = dbus.Array([dbus.String('org.freedesktop.Telepathy.Channel.Interface.Group'), dbus.String('org.freedesktop.Telepathy.Channel.Interface.Messages')], signature=dbus.Signature('s'), variant_level=1)
+  CH5 Channel.InitiatorID = bf80553e@xo-2
+  CH5 Channel.Requested = 0
+  CH5 Channel.TargetID = 27fd05714b0c391c32506ffd10d643de2494f838
+  CH5 Channel.ChannelType = org.freedesktop.Telepathy.Channel.Type.Text
+
+=== process census (telepathy-ish) ===
+  PS 149 dbus     /usr/bin/dbus-daemon --system --syslog
+  PS 231 olpc     python3 -m jarabe.main
+  PS 234 olpc     dbus-launch --exit-with-session sugar
+  PS 235 olpc     /usr/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --session
+  PS 269 olpc     /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/home/o
+  PS 345 olpc     /usr/libexec/mission-control-5
+  PS 349 olpc     /usr/libexec/telepathy-salut
+  PS 5444 olpc     sh -c set -a; . /tmp/.d67-session.env; set +a; python3 - <<'PYEOF' import dbus, re bus = dbus.SessionBus() db = dbus.Interface(bus.get_o

@@ -1,0 +1,67 @@
+host=xo t_now=2026-12-24 17:09:49 UTC
+=== MC5 service walk ===
+  PATH /
+    ifaces: []
+    nodes: ['org']
+  PATH /org
+    ifaces: []
+    nodes: ['freedesktop']
+  PATH /org/freedesktop
+    ifaces: []
+    nodes: ['Telepathy']
+
+=== account0 ===
+  PATH /org/freedesktop/Telepathy/Account/salut/local_xmpp/account0
+    ifaces: []
+
+=== Client.Sugar full introspect (raw XML, first 4000 chars) ===
+<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+"http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+<node name="/org/freedesktop/Telepathy/Client/Sugar">
+  <interface name="org.freedesktop.DBus.Introspectable">
+    <method name="Introspect">
+      <arg direction="out" type="s" />
+    </method>
+  </interface>
+  <interface name="org.freedesktop.Telepathy.Client.Handler">
+    <method name="HandleChannels">
+      <arg direction="in"  type="o" name="account" />
+      <arg direction="in"  type="o" name="connection" />
+      <arg direction="in"  type="a(oa{sv})" name="channels" />
+      <arg direction="in"  type="ao" name="requests_satisfied" />
+      <arg direction="in"  type="t" name="user_action_time" />
+      <arg direction="in"  type="a{sv}" name="handler_info" />
+    </method>
+  </interface>
+  <interface name="org.freedesktop.Telepathy.Client.Interface.Requests">
+    <method name="AddRequest">
+      <arg direction="in"  type="o" name="request" />
+      <arg direction="in"  type="a{sv}" name="properties" />
+    </method>
+  </interface>
+  <interface name="org.freedesktop.Telepathy.Client.Approver">
+    <method name="AddDispatchOperation">
+      <arg direction="in"  type="a(oa{sv})" name="channels" />
+      <arg direction="in"  type="o" name="dispatch_operation_path" />
+      <arg direction="in"  type="a{sv}" name="properties" />
+    </method>
+  </interface>
+  <interface name="org.freedesktop.DBus.Properties">
+    <method name="Get">
+      <arg direction="in"  type="s" name="interface_name" />
+      <arg direction="in"  type="s" name="property_name" />
+      <arg direction="out" type="v" />
+    </method>
+    <method name="Set">
+      <arg direction="in"  type="s" name="interface_name" />
+      <arg direction="in"  type="s" name="property_name" />
+      <arg direction="in"  type="v" name="value" />
+    </method>
+    <method name="GetAll">
+      <arg direction="in"  type="s" name="interface_name" />
+      <arg direction="out" type="a{sv}" />
+    </method>
+  </interface>
+</node>
+
+=== END ===

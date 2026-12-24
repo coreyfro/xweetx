@@ -1,0 +1,32 @@
+host=xo t_now=2026-12-24 17:04:06 UTC
+=== N59(a): ChannelDispatcher ===
+child nodes: []
+interfaces on object: ['org.freedesktop.DBus.Introspectable', 'org.freedesktop.DBus.Properties', 'org.freedesktop.DBus.Properties', 'org.freedesktop.Telepathy.ChannelDispatcher.Interface.OperationList', 'org.freedesktop.Telepathy.ChannelDispatcher.Interface.Messages.DRAFT', 'org.freedesktop.Telepathy.ChannelDispatcher']
+org.freedesktop.Telepathy.ChannelDispatcher.Interface.OperationList.DispatchOperations = dbus.Array([dbus.Struct((dbus.ObjectPath('/org/freedesktop/Telepathy/DispatchOperation/do10'), dbus.Dictionary({dbus.String('org.freedesktop.Telepathy.ChannelDispatchOperation.Interfaces'): dbus.Array([dbus.String('org.freedesktop.Telepathy.ChannelDispatchOperation')], signature=dbus.Signature('s'), variant_level=1), dbus.String('org.freedesktop.Telepathy.ChannelDispatchOperation.Connection'): dbus.ObjectPath('/org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf', variant_level=1), dbus.String('org.freedesktop.Telepathy.ChannelDispatchOperation.Account'): dbus.ObjectPath('/org/freedesktop/Telepathy/Account/salut/local_xmpp/account0', variant_level=1), dbus.String('org.freedesktop.Telepathy.ChannelDispatchOperation.PossibleHandlers'): dbus.Array([dbus.String('org.freedesktop.Telepathy.Client.Sugar')], signature=dbus.Signature('s'), variant_level=1)}, signature=dbus.Signature('sv'))), signature=None)], signature=dbus.Signature('(oa{sv})'), variant_level=1)
+  ALLPROP org.freedesktop.Telepathy.ChannelDispatcher.Interface.OperationList.DispatchOperations = dbus.Array([dbus.Struct((dbus.ObjectPath('/org/freedesktop/Telepathy/DispatchOperation/do10'), dbus.Dictionary({dbus.String('org.freedesktop.Telepathy.ChannelDispatchOperation.Interfaces'): dbus.Array([dbus.String('org.freedesktop.Telepathy.ChannelDispatchOperation')], signature=dbus.Signature('s'), variant_level=1), dbus.String('org.freedesktop.Telepathy.ChannelDispatchOperation.Connection'): dbus.ObjectPath('/org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf', variant_level=1), dbus.String('org.freedesktop.Telepathy.ChannelDispatchOperation.Account'): dbus.ObjectPath('/org/freed
+org.freedesktop.Telepathy.ChannelDispatcher.DispatchOperations ERR: org.freedesktop.Telepathy.Error.NotImplemented: Unknown property DispatchOperations on org.freedesktop.Telepathy.ChannelDispatcher
+  ALLPROP org.freedesktop.Telepathy.ChannelDispatcher.Interfaces = dbus.Array([dbus.String('org.freedesktop.Telepathy.ChannelDispatcher.Interface.OperationList')], signature=dbus.Signature('s'), variant_level=1)
+  ALLPROP org.freedesktop.Telepathy.ChannelDispatcher.SupportsRequestHints = 1
+
+=== N59(b): Client.Sugar ===
+service on bus: True
+telepathy-ish names:
+  NAME org.freedesktop.Telepathy.AccountManager
+  NAME org.freedesktop.Telepathy.ChannelDispatcher
+  NAME org.freedesktop.Telepathy.Client.Sugar
+  NAME org.freedesktop.Telepathy.Connection.salut.local_xmpp.decca7bf
+  NAME org.freedesktop.Telepathy.ConnectionManager.salut
+  NAME org.freedesktop.Telepathy.MissionControl5
+  NAME org.laptop.sugar.DataStore
+client interfaces: []
+org.freedesktop.Telepathy.Client.Interfaces ERR: org.freedesktop.DBus.Error.UnknownMethod: Method "Get" with signature "ss" on interface "org.freedesktop.DBus.Properties" doesn't exist
+
+org.freedesktop.Telepathy.Client.ApproverChannelFilter ERR: org.freedesktop.DBus.Error.UnknownMethod: Method "Get" with signature "ss" on interface "org.freedesktop.DBus.Properties" doesn't exist
+
+org.freedesktop.Telepathy.Client.InitiatorChannels ERR: org.freedesktop.DBus.Error.UnknownMethod: Method "Get" with signature "ss" on interface "org.freedesktop.DBus.Properties" doesn't exist
+
+org.freedesktop.Telepathy.Client.RequestedChannelFilters ERR: org.freedesktop.DBus.Error.UnknownMethod: Method "Get" with signature "ss" on interface "org.freedesktop.DBus.Properties" doesn't exist
+
+
+=== precondition: pending MucChannel for aid 27fd0571... ===
+CONN decca7bf /org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf -> ['DBusTubeChannel_1_1698900688', 'DBusTubeChannel_4_1545594091', 'MucChannel', 'MucTubesChannel1', 'MucTubesChannel2', 'MucTubesChannel4']
