@@ -21,6 +21,12 @@ Sequence (file = smarty mtime, PST):
 9. n48-msg-b.png            09:17  B's view: same bubble + "Alpha is here" banner
 10. n48-a-tree1.txt         08:51  A's AT-SPI desktop tree (pre-share reference)
 
+A-244 note (2026-12-24, verified by cron-0500 by sha256): n48-t1-a-joined.png is
+BYTE-IDENTICAL to n48-t1-a-shared.png (sha 9044e72d2681b648...), so it is NOT
+evidence of A's side after the join; n48-msg-a.png IS (it shows Bravo's bubble
+crossing to Alpha). The message is proven B->A only; an A->B message was owed
+(A-244) — see the status file for the outcome.
+
 ## probes-20261224/
 Captured by cron-0330 on 2026-12-24 (recovery run), 39 h AFTER the join — the room is
 still federated:
@@ -34,3 +40,44 @@ still federated:
   START tick = 9559387 = 09:11:06 PST 12-23 — inside the joinpalette(09:11)->chat-joined(09:12) window.
 - forensics-guestA-activities-harness-launched.txt — A's Chat (19560) + Write (20166):
   PPID=1 (setsid harness launch via n46-launch.sh shape), per-aid /tmp roots, harness logs.
+
+## write-leg-20261224/
+The Write leg, completed 2026-12-24 ~03:30-04:25 PST by a lane that committed the
+evidence (5e6a3fd) but never pushed it; cron-0500 rebased it onto the owner's
+A-240..A-244 commits and pushed it as **a3b1cd4**. The commit PRE-DATES architect
+note A-244, which asked for the Write leg without having seen this evidence.
+
+Pure child path throughout (A-195/N48: no harness launches on either side):
+1. A launches Write from the Journal -> jarabe child (PPID=230), aid
+   e2eaf1518452d55e646f58565152d84cfc141808, correct bundle id
+   org.laptop.AbiWordActivity (n48-w-a-tree0/1, n48-w-a-forensics-jarabe-write.txt).
+2. A shares via the stock ShareButton -> My Neighborhood (n48-w-a-2-shared.png).
+3. B: Neighborhood view, hover/click on A's icon -> palette "Write / Write
+   Activity" + Join (n48-w-b-6/7-write-palette.png) -> Join -> jarabe launches
+   Write on B (PPID=231, SAME aid; n48-w-b-8-write-joined.png;
+   n48-w-b-forensics-jarabe-write-joined.txt shows the standard per-bundle
+   SUGAR_ACTIVITY_ROOT=/home/olpc/.sugar/default/org.laptop.AbiWordActivity).
+4. members ['1','2'] + tubes on BOTH sides (n48-w-members-A-prejoin / -A-final /
+   -B-final.txt).
+Root cause of the earlier "Ignoring shared activity we dont have" (N46-era): the
+harness exported SUGAR_BUNDLE_ID=org.laptop.Write while the image bundle's real id
+is org.laptop.AbiWordActivity; the announcement type comes from
+activity.get_bundle_id() (presenceservice.py:197) and the joiner rejects unknown
+types (neighborhood.py:1037). The pure child path announces the correct id — no
+image patch needed.
+
+Duplicate-frame disclosure (same class A-244 flagged on the chat leg; verified by
+sha256 in cron-0500):
+- n48-w-a-0.png == n48-w-a-1-preshare.png (sha 5ab4addc23f12b0d...) — ONE pre-share
+  reference frame, not two states.
+- n48-w-a-6-shared-childpath.png == n48-w-a-7-two-participants.png (sha
+  4c2717a53a93b8c1...) — w-a-7 does NOT show a distinct A-side two-participant
+  state; A-side proof of the join is the members/tubes files, not this frame.
+- n48-w-b-1/2/3-neighborhood*.png are all ONE frame (sha f59176c1cf4814f9...) —
+  B's Neighborhood before any palette interaction; the progression starts at
+  n48-w-b-4-afterclick.png.
+- n48-w-b-tree1/2/3.txt identical (6382 B); tree5/6 identical (6453 B) — repeated
+  captures of the same AT-SPI state.
+Valid evidence chain: w-a-2-shared (share happened on A) -> w-b-4/5 (B reacts) ->
+w-b-6/7 (palette on B) -> w-b-8 (Write joined on B) -> forensics (jarabe launch,
+PPID=231, standard root) -> members ['1','2'] + tubes BOTH sides.
