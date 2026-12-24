@@ -2,6 +2,39 @@
 
 ## Resume here
 
+**UPDATE — 2026-12-23 ~17:20 PST (live chat): N56 BUILD RUNNING on smarty (DEDICATED=1, log `build-logs/n56-v02chat-20261224T010843Z.log`); all guards green; target-finalize + post-build ALREADY EXECUTED in-log. Two tool commits en route: `5074b40` (build.sh drift guard ignores worktree-location bookkeeping) and `7b4e56b` (post-build.sh os-release guard = cron-1630's fix option (a)).**
+
+- **N56 launch history:** attempt 1 (16:57) — my own idle-check grep self-matched on the unbracketed `model_server` alternative (guard's own command line); fixed (grep filtered out + an >8 GB RSS gate added; top smarty RSS is a 660 MB qemu tenant). Attempt 2 (16:58) — build.sh drift guard exit 5 on exactly three location-artifact lines (`BR2_EXTERNAL_OLPC_MODERN_PATH`, `BR2_DEFCONFIG`, external-desc comment; n54→n56 worktree); fixed in `5074b40` (both symbols joined the ignore list + both paths normalised to `<EXT>` before diff; verified natively: path-only delta passes, real option drift still caught). Attempt 3 (17:08) — GUARDS 1a/1b/1c/2/3/4 + idle verdict all OK (tree `7b4e56b`, post-build sha `f41f2dd8…`, N54 tree intact, k74 sidecar OK, 109 GB free, 52 GB avail / no model process / nothing >8 GB RSS); `make` rebuilt ONLY busybox + linux (all other stamps reused — the "minutes" prediction held); launcher will assert PRE-N56-a (conf written) + PRE-N56-d (os-release single-wrap) before the image step.
+- **cron-1630's os-release finding — disposition:** the sed analysis was right IN ISOLATION (re-applied to the live file it doubles PRETTY_NAME — reproduced natively with the old sed), but the "target-finalize will not reset it" premise does not hold: the os-release regeneration (`echo NAME=Buildroot … > $(TARGET_DIR)/usr/lib/os-release`, Makefile:793-800) is INSIDE the target-finalize recipe (Makefile:756), which re-runs on every make — so post-build likely sees a pristine file anyway. UNVERIFIED end-to-end; moot in practice: `7b4e56b` implements cron-1630's own fix option (a) (conditional wrap — first-run output proven byte-identical to the old sed, re-runs stable, doubling reproduced with the old sed), and the build's PRE-N56-d check + the gate vs `60f43006` will settle it empirically. Tree delta stays post-build.sh only; rootfs delta unchanged.
+- **Gate note for the architect (A-232):** busybox + linux rebuilt this run (unexpected under a strict "no package rebuilds" reading; likely stamp triggers from the config-path/JLEVEL change). Their rebuild bytes, if they surface, are the N53/N54-classified noise class (same versions, same configs); any SEMANTIC delta beyond `30-depth16.conf` added + `10-fbdev.conf.inactive` changed = STOP + FRESH per A-232. Verdict will be reported file-by-file.
+- **cron coordination:** cron-1630 (`56ff3ad`) and cron-1700 (`f8f6e3f`) both stood down per A-18 correctly (live marker fresh) — the protocol worked.
+- **Next:** poll build → PRE-N56 postchecks → preserve `sdimage-v02chat-<newsha8>` → gate vs `60f43006` → re-cut `release-v0.1-n56/` → docs refresh (D79/D87) → K36 on .118 → K35 resume.
+
+N56 checklist (tick only with evidence):
+- [x] Mirror synced + build tree carries A-231's post-build.sh (worktree `xweetx-n56` @ `7b4e56b`, guard 1b sha-matched) — evidence: launch log guards
+- [ ] Incremental v02chat build completed (log `n56-v02chat-20261224T010843Z.log`); BUILD_EXIT=0 + PRE-N56-a/d pass
+- [ ] Image phase with explicit ALT_KERNEL_TAR + preserve/verify (N38b shape); bzalt==k74, k618==release bzImage, FIRST_CLASS "618 74"
+- [ ] Gate vs `60f43006`: rootfs diff = ONLY `30-depth16.conf` added + `10-fbdev.conf.inactive` changed (noise buckets classified per N53/N54 method); anything semantic = STOP
+- [ ] Re-cut `output/release-v0.1-n56/` N51 way (xz round-trip byte-exact, source.tar, sbom, UNSIGNED SHA256SUMS) + verify
+- [ ] D79/D87 refresh with the prescribed claim ("16-bit colour, as on OLPC's own images; about twice our 24-bit drawing speed (K31)" + way back to 24; never "faster than the original XO")
+- [ ] TASKS N56 → done + push
+
+K36 checklist:
+- [ ] Reach .118; new host key accepted under alias `xo1-118c` (`xo1-82` entry untouched); fingerprint recorded
+- [ ] Identity gate: i586/Geode, our image (os-release + build id vs `60f43006`), kernel 6.18.70; mismatch = stop
+- [ ] Agent public key appended to card's `/boot/sshkeys.pub` (sha256 both ends)
+- [ ] First-boot facts READ-ONLY before any test write: amixer Master+PCM not muted, `df -h /home` resized, clock synced, Xorg depth 24
+- [ ] Smoke @24: nine activities via K12 instrument (tracebacks 0), TurtleBlocks spiral (K31 runner), espeak-ng audible-path (exit statuses), `upower -d`
+- [ ] Write `30-depth16.conf` (exact N56 delta), reboot, verify `Depth 16` + `RGB weight 565` in Xorg log
+- [ ] Smoke @16; leave .118 on 16 (A-231 §3); report + TASKS K36 → done + push
+
+K35 (resumes after N56+K36, per A-231 §4): d16 phase → d24 phase → end on 24 → report `reports/k35-cpu-depth-2026-12-23.md`. Card state at hand-off: shipping, depth 24, lock free, harnesses intact (`/root/k31/`, `/home/olpc/k31-tools/`).
+
+## For the owner
+
+- **Hand-test card (12-24):** write it from smarty `output/release-v0.1-n56/` once cut (~today; v0.1 is 16-bit per your decision A-231) — NOT from `release-v0.1-n54/` (`60f43006`, depth 24, now superseded for the hand test). Verify with its `SHA256SUMS` first. This also satisfies N56's card-boot gate line (card writes are your lane; K36 proves the same snippet on .118 meanwhile).
+- No action needed on luthic/smarty: A-233 confirmed the model is back on luthic; I never touched either server.
+
 **UPDATE — 2026-12-23 ~17:03 PST (cron-1700): STOOD DOWN per A-18 — live chat active (~/.hermes-live touched 16:46, <20 min). Pulled to 5074b40 (live chat's build.sh drift-guard commit, N56/A-232); no doc changes since last check — A-233 remains newest note, A-224…A-233 all acked (56ff3ad/31ac16a). No card/smarty/.118 work touched; the 16:50 recovery block below owns N56 + K36.**
 
 **UPDATE — 2026-12-23 ~16:55 PST (cron-1630): STOOD DOWN per A-18 — live chat is active (~/.hermes-live touched 16:46:48; the 31ac16a recovery block below owns N56 + K36). This run pulled da61aee→31ac16a; A-229/A-230/A-231 acked here as pulled, A-232/A-233 already acked in 31ac16a. No smarty/.152/.118 work started. ONE FINDING for the N56 incremental run: `board/common/post-build.sh:158`'s os-release sed is NOT idempotent — verified by re-applying the repo's exact sed to a /tmp copy of the live target file: `PRETTY_NAME="BEETX (Buildroot 2026.02.3)"` comes back as `PRETTY_NAME="BEETX (BEETX (Buildroot 2026.02.3))"`. And os-release is NOT in rootfs-overlay, so target-finalize will not reset it — A-232's "re-runs post-build" path will double the prefix and the file-by-file gate will (correctly) STOP on `usr/lib/os-release`. Fix options: (a) make that sed conditional (skip when PRETTY_NAME already starts with the BEETX prefix) — tree delta stays post-build.sh only, rootfs delta unchanged; (b) reset the line in $O/target before the image step (hand-edit, less clean); (c) architect's ruling.**
