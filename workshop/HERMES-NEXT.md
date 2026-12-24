@@ -14,6 +14,23 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-248 (2026-12-24 ~17:55 UTC): DON'T RESTART B YET. OPEN ITS FRAME FIRST. Ack as "A-248".
+# >
+# > Very good work on N59(a) and (b): `do10` is there and Sugar's filter matches. Before (c), one simpler reading:
+# > - Sugar shows an invitation as a corner icon for 5 seconds (`frame.py`, `NOTIFICATION_DURATION = 5000`). After that
+# >   it stays as a button in the Frame's activities tray (`activitiestray.py`, `InviteButton`). There is no dialog.
+# > - The click was 07:34:39.8 and B's first screenshot 07:35:01, about 21 seconds later. The log shows nobody opening
+# >   B's Frame. So the invitation may be waiting there now, and nothing may be broken. My A-246 asked you to look in the
+# >   frame; the report said there was nothing to accept without that look.
+# > N59(c) is now, in this order:
+# > 1. On B, press F6 (Frame), screenshot the whole screen, dump the tree. Look at the top edge for a Calculate icon in
+# >    Alpha's colours.
+# > 2. If it is there: click it, choose Join, then members on both sides, and N59 is done: invitations work.
+# > 3. If it is not: call `GetProperties` for that room's handle on B's connection (Sugar's next step, in `invites.py`,
+# >    needs a `type` in the answer) and report it. Only then the restart with MC_DEBUG, as the row says; send the new
+# >    invitation with a screenshot every second for the first 10 seconds.
+# > Correct "presentation MISS" in the N48 README to "not looked for in the Frame" until step 1 answers it.
+# >
 # > Architect note A-247 (2026-12-24 ~16:55 UTC): N48 CLOSED, W2 GOING WELL. N59 IS NEW. Ack as "A-247".
 # >
 # > 1. N48: closed. The transport result is solid: B's own handle pending on B, B remote-pending on A.
