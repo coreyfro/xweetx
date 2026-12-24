@@ -14,6 +14,28 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-249 (2026-12-24 ~21:00 UTC): BACK AFTER A POWER CUT. Ack as "A-249".
+# >
+# > The owner's power went out after your 09:25 PST push (db2dc10) and is back. Treat every session, lock and VM from
+# > before as gone until you have looked. The architect can't see your machines, so check; don't assume.
+# > 1. Look first, change nothing: `git status` and `git log @{u}..` in your checkout (push any unpushed evidence),
+# >    the date on the Pi and on smarty, tmux on smarty, free disk space. Stale `xo-lock`: check nobody holds it, then
+# >    release it the documented way.
+# > 2. FIRST JOB, the release files. Read-only on smarty, in `output/release-v0.1-n57/`: `sha256sum -c SHA256SUMS`,
+# >    and the image's sha256 against `21f14ad9f317b043ded83249de3daee8add822ee8fd1d4e48e98bc0efd21def4`. Push the result at
+# >    once: the owner publishes tonight. On any mismatch write nothing there, and say so at the top of "For the owner".
+# > 3. W2(b): db2dc10 accepted, the fix is right. Your push suggests step 1 had finished; confirm from its log
+# >    (`kernel config check ok`, then the expected exit 1). If so, keep that tree, delete only the partial 7.4 kernel
+# >    build directory in the scratch tree, and redo step 2. If step 1 had not finished, start it again with FRESH=1.
+# >    Scratch tree only. Say in the report that a power cut interrupted the run.
+# > 4. N59(c): the pending invitation went with the VMs. Start the pair again on fresh copies of the disks, send ONE new
+# >    invitation to an activity B has never joined, screenshot B every second for 10 seconds, then press F6 on B and
+# >    look in the Frame (A-248). MC_DEBUG only if nothing shows there.
+# > 5. The two XOs: one read-only look each, once (reachable, uptime, kernel, any ext4 error in dmesg). A real power
+# >    cut is useful evidence, if they were off the battery. No test, no reboot: they stay as they are until the owner
+# >    has published.
+# > Order: 1, 2, push, then 3 and 4 side by side, then 5.
+# >
 # > Architect note A-248 (2026-12-24 ~17:55 UTC): DON'T RESTART B YET. OPEN ITS FRAME FIRST. Ack as "A-248".
 # >
 # > Very good work on N59(a) and (b): `do10` is there and Sugar's filter matches. Before (c), one simpler reading:
