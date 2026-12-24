@@ -1,0 +1,102 @@
+N48 cron-0500 attempt log — chat message A->B + invitation leg
+All times PST, 2026-12-24. Guests: A=:2246 (Alpha, jarabe 230), B=:2247 (Bravo,
+jarabe 231) on smarty; root key auth; UI driven as olpc via su + XTEST
+(/root/xo-xtest.py staged this run, sha 8b476061... verified both ends);
+screenshots via ~/n46-vmharness.sh <A|B> shot NAME (QEMU monitor screendump).
+
+ROOM STATE AT START (probe, ~05:14):
+  chat room n46_n48ca2_1798044666: members ['1','2'] BOTH sides, tubes both sides
+  write room e2eaf1518452af151... (full: e2eaf1518452d55e646f58565152d84cfc141808):
+    members ['1','2'] BOTH sides, tubes both sides (A initiator bf80553e@xo-2)
+  A processes: Write 1972 (child-path, PPID=230). NO Chat window (old harness
+    Chat 19560 gone). B processes: Write 1468 (joined, PPID=231), Chat 19759
+    (joined 12-23, window existed but was buried under Write).
+
+CHAT MESSAGE A->B (A-244 constraint 1):
+ 05:20  staged xo-xtest.py on both guests (sha256 match YES/YES)
+ 05:22  resumed A's Chat on the LIVE room aid (D58 shape: bundle cwd, session
+        env, standard per-bundle SUGAR_ACTIVITY_ROOT): pid 3084 {C}
+        -> shot chat-a1.png: window up, presence banner "Bravo is here",
+        entry focused, empty canvas (no scrollback restore — expected)
+ 05:23:31  clicked entry (640,755), typed "cron-0500", Return
+        (xtest t=1798118611.629; NOTE: first send attempt only carried the first
+        word — shell argument splitting through nested ssh; the SENT text was
+        exactly "cron-0500")
+        -> shot msg-a.png: red bubble "Alpha cron-0500" in A's window, entry empty
+ 05:25-05:31  FIVE failed attempts to raise B's Chat window (it sat under the
+        Write window, then a Journal window got stacked over everything):
+        1) ALT-Tab on B -> landed on Journal view        (alttab-b.png)
+        2) single-click "Chat Activity" journal row -> inline rename mode (chatrow-b.png)
+        3) double-click row -> selection only            (dclick-b.png)
+        4) row chevron -> journal DETAIL view            (chevron-b.png)
+        5) D-Bus aid-resume of running Chat (sugar-activity3 -a <live aid>)
+           -> accepted, no duplicate process, no visible raise (resume-b.png)
+        Non-UI checks in between: A chat log (only SESSION_MANAGER warning +
+        GetExtents noise), B chat log (nothing new), B AT-SPI tree (no dialog/
+        alert/invite nodes) -> receipt not yet observable.
+ 05:49  ALT-Tab #2 on B (state had changed: B now on clean home view)
+        -> shot b-alttab2.png: CHAT WINDOW IN FRONT showing the full thread:
+           gray "Alpha is here" + BLUE "Bravo n48" (the 12-23 B->A message,
+           still in history) + RED "Alpha cron-0500" (today's A->B message).
+        ONE FRAME NOW SHOWS BOTH DIRECTIONS. A-244 constraint 1: SATISFIED.
+ 05:53  post-send probes: both rooms members ['1','2'] both sides; channel
+        walks show MucChannel + MucTubesChannel for both aids on both guests
+        (logs-members-postmsg.txt, logs-channels.txt).
+
+INVITATION LEG (N48: "A invites B from B's buddy palette, B accepts in the frame"):
+ 05:35  A: F1 -> Neighborhood view (a-f1.png). Two person glyphs: orange
+        (621,381,38,38) and teal (656,492,39,39) in AT-SPI.
+ 05:38  clicked orange icon -> menu "Alpha" (Shutdown/Restart/Logout/My
+        Settings) = _add_my_items menu (a-ownclick.png). Proves: person icons
+        respond to clicks; orange = Alpha = A.
+ 05:39  clicked teal icon -> menu header "Bravo" + items "Remove friend" and
+        "Invite to Chat Activity" (a-bclick2.png). Teal = Bravo = B; B IS a
+        friend of A; the invite item exists and targets A's active activity
+        (Chat). Menu item geometry from AT-SPI: "Invite to Chat Activity"
+        label 723,620,142,17 -> clicked (794,628) at t=1798119645.262.
+ 05:40  AFTERMATH — nothing observable at ANY layer:
+        A: menu closed, no dialog/alert/confirmation (a-invited.png);
+           A's Chat log: no invite-related line, no error.
+        B: no prompt on screen (b-invite.png; later b-home.png after Escape+F3);
+           B AT-SPI tree: 0 matches dialog/alert/invite/accept;
+           B chat log: nothing new;
+           B FULL Telepathy channel walk (n48-allchannels3.py, every object):
+           NO new/pending/dispatch/1-1 channel — only the pre-existing rooms
+           (chat MucChannel/2 + MucTubesChannel2, write MucChannel/4 +
+           DBusTubeChannel_4 + MucTubesChannel4, plus stale N46-era
+           n46_wr2 remnants). The invite left NO trace on B's connection.
+ CODE-LEVEL POINTERS (strings on the guest's compiled jarabe):
+        jarabe/view/buddymenu.pyc: "_invite_friend_cbr", "Invite to %s",
+        "Trying deprecated Activity.Invite", DBus Error.UnknownMethod /
+        Python.NotImplementedError handling, "get_dbus_name", "InviteContact"
+        — the buddy-menu invite rides a DEPRECATED Activity.Invite D-Bus path.
+        jarabe/model/invites.pyc: BaseInvite ("Invitation to shared activity
+        or private 1-1 Telepathy channel", CHANNEL_DISPATCH_OPERATION) EXISTS
+        but buddymenu does NOT import it (import list checked).
+ FINDING: on this image the buddy-menu "Invite to Chat Activity" is a silent
+ no-op end-to-end (sender side: no error UI, no log; receiver side: nothing at
+ UI/log/channel layers). Two candidate explanations, UNRESOLVED:
+   (a) the deprecated Activity.Invite path fails silently (target activity does
+       not implement it; the fallback shown in strings never produces a visible
+       effect here);
+   (b) by-design no-op because Bravo is ALREADY a member of the target room —
+       untestable on the current VM pair since both XOs are members of both
+       live rooms; a clean test needs a third activity neither side is in
+       (e.g. launch TurtleBlocks on A, make it active, invite B to it).
+ NOT ATTEMPTED (deliberately, time-box): the third-activity variant; a resend
+ while watching B frame-by-frame for a transient toast (the channel walk is
+ non-transient evidence and showed nothing).
+
+HARNESS NOTES FOR NEXT LANE:
+  - port map: A=:2246 B=:2247 (harness header says B-first/2246-2247; the
+    forensics PIDs pin :2246=A(jarabe 230) :2247=B(jarabe 231))
+  - room aids: chat n46_n48ca2_1798044666, write e2eaf1518452d55e646f58565152d84cfc141808
+  - stale aids also on the wire: n46_wr2_1797950471 (N46-era), n46_n48w_1798046303
+  - A's Chat was RESUMED this run on the live aid (pid 3084) — it is now A's
+    active activity, which is why the buddy menu offered "Invite to Chat Activity"
+  - scripts used (kept in this dir): n48-roomprobe.sh (members probe wrapper),
+    n48-treedump.sh (AT-SPI snapshot), n48-chat-resume.sh, n48-chat-type.sh,
+    n48-allchannels3.py (unfiltered channel walk; v1/v2 bug: multi-property
+    reads in one try-block swallow output — v3 guards each property)
+  - screenshots: *_attempt files document the failed B-window-raise sequence;
+    b-alttab2.png is the winning frame; msg-a.png is A-side send proof.

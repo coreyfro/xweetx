@@ -1,0 +1,27 @@
+=== A chat log tail (/tmp/cron0500-chat-a1.log) captured 2026-12-24T13:52:49Z ===
+GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:3084): CRITICAL **: 13:35:28.050: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:3084): CRITICAL **: 13:36:42.086: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:3084): CRITICAL **: 13:37:59.134: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:3084): CRITICAL **: 13:38:01.168: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:3084): CRITICAL **: 13:39:22.848: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:3084): CRITICAL **: 13:40:34.032: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:3084): CRITICAL **: 13:51:45.516: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+=== B chat log tail (~/.sugar/default/logs/org.laptop.Chat-1.log) ===
+r_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 13:18:49.038: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 13:26:57.202: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 13:41:54.613: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:19759): CRITICAL **: 13:48:33.422: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed

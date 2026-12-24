@@ -1,0 +1,25 @@
+=== members probe (post-message) 2026-12-24T13:53:14Z ===
+--- A chat room ---
+AID=n46_n48ca2_1798044666 CHANNELS-FOUND=2
+  GetMembers = ['1', '2']
+  Requested = 1
+  InitiatorID = bf80553e@xo-2
+  GetMembers = ['1', '2']
+--- B chat room ---
+AID=n46_n48ca2_1798044666 CHANNELS-FOUND=2
+  GetMembers = ['1', '2']
+  Requested = 1
+  InitiatorID = decca7bf@xo
+  GetMembers = ['1', '2']
+--- A write room ---
+AID=e2eaf1518452d55e646f58565152d84cfc141808 CHANNELS-FOUND=3
+  GetMembers err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetMembers" with signature "" on interface "org.freedesktop.Telepathy.
+  Requested = 1
+  InitiatorID = bf80553e@xo-2
+  GetMembers = ['1', '2']
+--- B write room ---
+AID=e2eaf1518452d55e646f58565152d84cfc141808 CHANNELS-FOUND=3
+  GetMembers err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetMembers" with signature "" on interface "org.freedesktop.Telepathy.
+  Requested = 0
+  InitiatorID = bf80553e@xo-2
+  GetMembers = ['1', '2']
