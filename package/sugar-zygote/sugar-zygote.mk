@@ -5,7 +5,7 @@
 # tarball: the gl-none pattern (empty SOURCE, generic-package, no .hash).
 #
 # The two shipped program files are the EXACT bytes D26 proved ALL-PASS on
-# nine activities (reports/d26-zygote-proof-2026-12-16.md): tools/wp13-
+# nine activities (workshop/reports/d26-zygote-proof-2026-12-16.md): tools/wp13-
 # zygote/{sugar-activity3,zygote.py} is the single source of truth. Do not
 # edit them here and do not copy them elsewhere -- a change invalidates the
 # proof and must re-run D26 first. The session starter (sugar-zygote) is

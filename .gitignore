@@ -10,4 +10,4 @@ package/xo-power/src/build/
 *.raw
 
 # N46 evidence: keep png only (ppm are 3MB intermediates)
-reports/n46-evidence/*.ppm
+workshop/reports/n46-evidence/*.ppm

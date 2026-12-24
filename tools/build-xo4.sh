@@ -17,7 +17,7 @@
 # FRESH=1 wipes the output dir first. REQUIRED on a flavour's first build: `make ..._defconfig`
 # recreates $O/build before the config guard runs, and the guard cannot tell a fresh tree from a
 # previous one (the attempt-12 lesson recorded in build.sh; same trap, same answer).
-# DEDICATED=1: only while the owner has stopped inference on smarty (docs/SMARTY.md): 12 jobs in
+# DEDICATED=1: only while the owner has stopped inference on smarty (workshop/SMARTY.md): 12 jobs in
 # a 24 GB scope, refuses to start under 30 GB available. Default (shared mode): 4 jobs, 4 GB,
 # 10 GB gate -- it can never meet a running model server.
 set -eu
@@ -38,7 +38,7 @@ cd "$BR"
 
 if [ "${DEDICATED:-0}" = 1 ]; then jobs=12 memmax=24G minfree=30; mode=dedicated; else jobs=4 memmax=4G minfree=10; mode=shared; fi
 avail=$(free -g | awk '/^Mem:/ { print $7 }')
-[ "${avail:-0}" -ge "$minfree" ] || { echo "only ${avail} GB available (< $minfree): not starting (docs/SMARTY.md)" >&2; exit 3; }
+[ "${avail:-0}" -ge "$minfree" ] || { echo "only ${avail} GB available (< $minfree): not starting (workshop/SMARTY.md)" >&2; exit 3; }
 echo "mode: $mode, -j$jobs, MemoryMax=$memmax, ${avail} GB available"
 
 if [ "${FRESH:-0}" = 1 ]; then echo "FRESH=1: removing $O"; rm -rf -- "$O"; fi

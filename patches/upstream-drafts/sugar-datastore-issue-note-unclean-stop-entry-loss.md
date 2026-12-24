@@ -132,7 +132,7 @@ submitter stands behind them.*
 
 ## Provenance
 
-- Trace: `reports/d49-data-loss-trace-2026-12-18.md` (v0.122 sources, sha256
+- Trace: `workshop/reports/d49-data-loss-trace-2026-12-18.md` (v0.122 sources, sha256
   `2c91b8ac…d9cf81` — the exact package pin — plus the D47 post-kill dump).
 - Patch: `patches/ask/sugar3-datastore-0002-…` — `patch -p1` clean on the pristine
   v0.122 tarball and after the batching patch (series order documented in its

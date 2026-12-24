@@ -12,7 +12,7 @@
 #   registration probe first), programmatic stop (tools/sl_stop.py), F3 home
 #   between -> bench last (end of cycle, home-idle).
 #
-# All logs/artifacts land in /mnt/xosugar-drive/i38/LABEL/ (USB drive, never /tmp).
+# All workshop/logs/artifacts land in /mnt/xosugar-drive/i38/LABEL/ (USB drive, never /tmp).
 # Usage: nohup sh /root/i38_boot.sh LABEL </dev/null >>/root/i38_boot-LABEL.nohup.log 2>&1 &
 set -u
 L=${1:?usage: i38_boot.sh LABEL}

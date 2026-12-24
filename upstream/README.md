@@ -4,7 +4,7 @@
 
 `0001-net-usb-pegasus-fix-rx-frame-length-on-ADM8513.patch`, against the `net` tree (`netdev/net.git`), where it
 applies unchanged (checked 2026-12-06). It is the same one-line fix we carry as
-`patches/linux-xo1/0001-...`, verified on the XO-1 (`reports/kernel-ab-xo1-20261206T0112Z.md`).
+`patches/linux-xo1/0001-...`, verified on the XO-1 (`workshop/reports/kernel-ab-xo1-20261206T0112Z.md`).
 
 **Before sending, you:**
 

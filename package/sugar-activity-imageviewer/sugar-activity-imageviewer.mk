@@ -10,7 +10,7 @@
 # installed by olpc-install-activity.sh. Pinned ref = the latest tag at
 # writing: v65 = fcd919b (2019-09-18 14:22:16 +1000). D11 measured master
 # (2026-06); the tag tree was re-audited here (0 py2-marker files, exec =
-# sugar-activity3, D6 conformance PASS -- reports/
+# sugar-activity3, D6 conformance PASS -- workshop/reports/
 # d23-v03a-tier1-recipes-2026-12-17.md §3).
 # Baseline deps only. Notes: activity.info name is 'Image Viewer' (a
 # space) -- olpc-install-activity.sh strips spaces, so the bundle lands

@@ -63,7 +63,7 @@
 # pubkey rides the extracted p1 FAT partition so the image's own
 # S49sshkeys opens dropbear for the guest-side checks. Scenario e seeds the
 # p3 partition host-side with a generated N=2000 variant of
-# reports/d41-evidence/harness/d41-seed.py (paths rebased for a /home-rooted
+# workshop/reports/d41-evidence/harness/d41-seed.py (paths rebased for a /home-rooted
 # filesystem); the first boot is the grow attempt itself (A-152: no marker
 # pre-write -- the cut must land during a REAL grow).
 # Results from this harness are VM results, never card results.
@@ -254,7 +254,7 @@ guest_home_kb() { # -> /home size in 1K blocks (busybox df default)
 
 # ---------- A-152 oops detection ---------------------------------------------
 # The crash A-152 rules on: "Fatal exception in interrupt" with EIP in
-# ext4_bg_num_gdb (reports/d71-evidence-2026-12-20/). Any of these patterns
+# ext4_bg_num_gdb (workshop/reports/d71-evidence-2026-12-20/). Any of these patterns
 # on a console or in a guest dmesg fails the scenario.
 OOPS_PAT="Oops|panic|Call Trace|RIP: |general protection fault|Fatal exception|kernel BUG"
 

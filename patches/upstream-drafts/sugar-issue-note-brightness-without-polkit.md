@@ -37,7 +37,7 @@ Systems with polkit and the setup link behave exactly as before.
 
 **Tested:** real XO-1 hardware running our Sugar 0.122 image (no polkit in the image):
 the F9/F10 brightness keys walk the backlight from maximum to zero (clamped) and one F10
-restores it, through this direct sysfs path — `reports/k17-brightness-card-2026-12-17.md`
+restores it, through this direct sysfs path — `workshop/reports/k17-brightness-card-2026-12-17.md`
 in our project archive.
 
 *Disclosure: the issue text and patch were drafted with AI assistance (the XWEETX/BEETX

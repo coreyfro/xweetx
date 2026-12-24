@@ -44,7 +44,7 @@ Byte copy of `patches/global/sugar3/0009-Bind-the-XO-1-brightness-keys-F9-and-F1
 (architect-authored per A-105/D29; sha256 `af37623f…65398`, identical both ends). The
 patch's own commit message carries no internal references — it is sendable as-is once the
 `From:` identity is replaced. Hardware evidence: K17 on the bench XO-1 (16 F9 presses
-walk the backlight 15→0, one F10 restores; `reports/k17-brightness-card-2026-12-17.md`).
+walk the backlight 15→0, one F10 restores; `workshop/reports/k17-brightness-card-2026-12-17.md`).
 
 ## Notes for the owner (before sending)
 

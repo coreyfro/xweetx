@@ -1,0 +1,37 @@
+# D51 headless test output — 2026-12-18 ~18:52 PST (agent, Xvfb + python3-gi 3.50, GTK3)
+# harness: workshop/reports/d51-evidence/test-d51-switch-session.py
+# run: xvfb-run -a python3 test-d51-switch-session.py <ext-parent> <controlpanel-dir>
+# The two ERROR:root tracebacks are gui.py's OWN per-section exception isolation working:
+# aboutme (sugar3.profile) and backup (sugar3.graphics.xocolor) fail under the minimal stubs,
+# get logged and skipped; switchsession and the rest load. Expected under stubs.
+
+ERROR:root:Exception while loading extension:
+Traceback (most recent call last):
+  File "/home/skorpin/.hermes/cache/scratch/d51/tree/gui.py", line 351, in _get_options
+    mod = __import__('.'.join(('cpsection', item)),
+                     globals(), locals(), [item])
+  File "/home/skorpin/.hermes/cache/scratch/d51/tree/cpsection/aboutme/__init__.py", line 19, in <module>
+    from sugar3 import profile
+ImportError: cannot import name 'profile' from 'sugar3' (unknown location)
+ERROR:root:Exception while loading extension:
+Traceback (most recent call last):
+  File "/home/skorpin/.hermes/cache/scratch/d51/tree/gui.py", line 351, in _get_options
+    mod = __import__('.'.join(('cpsection', item)),
+                     globals(), locals(), [item])
+  File "/home/skorpin/.hermes/cache/scratch/d51/tree/cpsection/backup/__init__.py", line 17, in <module>
+    from sugar3.graphics.xocolor import XoColor
+ModuleNotFoundError: No module named 'sugar3.graphics.xocolor'; 'sugar3.graphics' is not a package
+PASS - T1 __init__: CLASS/ICON/TITLE/KEYWORDS 
+PASS - T2 ControlPanel._get_options discovers switchsession 
+PASS - T3a missing file -> launcher default 
+PASS - T3b set_session writes "desktop\n" 
+PASS - T3c get_session reads it back 
+PASS - T3d unknown value -> launcher default 
+PASS - T3e set_session rejects unknown values 
+PASS - T4 ModelWrapper set_session/undo round-trip 
+PASS - T5 view shows the current session 
+PASS - T5b needs_restart + restart_msg set (logout path offered) 
+PASS - T6a apply() writes desktop 
+PASS - T6b undo() restores the previous choice 
+
+ALL PASS (12 checks)

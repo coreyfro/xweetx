@@ -58,4 +58,4 @@ WP-10 and TASKS D51 call it **"Back to Sugar"**. The label follows D51/WP-10
 - The full round trip (Sugar → E16 → Sugar, no reboot) is WP-10's acceptance
   and needs the card lane or a `v02chate16` VM; the Sugar half's
   "section loads + writes the file" is covered headless
-  (`reports/d51-evidence/`, D33 precedent).
+  (`workshop/reports/d51-evidence/`, D33 precedent).

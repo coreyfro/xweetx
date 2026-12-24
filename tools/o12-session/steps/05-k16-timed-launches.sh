@@ -125,6 +125,6 @@ done
 fbcap k16-01-final
 info csv "$(cat "$CSV" | tr '\n' ';')"
 echo "RESULT 05-k16 pass=$pass fail=$fail"
-echo "NOTE: the CSV's elapsed column IS the K16 answer (human-style click->window, per activity); compare against the harness-era 10-25 s figures in reports/d1-* and K10/K11."
+echo "NOTE: the CSV's elapsed column IS the K16 answer (human-style click->window, per activity); compare against the harness-era 10-25 s figures in workshop/reports/d1-* and K10/K11."
 [ "$fail" -eq 0 ] || exit 1
 exit 0

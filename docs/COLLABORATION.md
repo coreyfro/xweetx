@@ -4,7 +4,7 @@
 
 **Scope:** the v0.2 headline ("I would love to get activity sharing built. It's a selling point." — owner, via A-190). v0.1 ships the stack but no sharing story (SPEC §10: "Chat without sharing", "No app sharing / collaboration"); this document is the design that lands sharing in a release, answering SPEC §12 (Collaboration)'s four questions, and it ends with the K30 test list as the row requires.
 
-**Evidence base:** N46 two-VM proof (`reports/n46-two-vm-sharing-2026-12-22.md`, all four proofs GREEN, zero image/source changes in the whole arc), N47 multicast pricing + rerun (`reports/n47-ip-multicast-2026-12-22.md`), D75 ad-hoc lesson (`reports/d75-keydialog-chain-2026-12-21.md` harness lesson 4), B6 stack build (`reports/b6-chat-stack-green-2026-12-13.md`), D86 syslog (`reports/d86-syslogd-fail-2026-12-22.md`), and a source survey of every shipped activity bundle at its exact version (smarty `output/xo1-v02chate16/build/`, run 2026-12-23; versions match A-225's scan).
+**Evidence base:** N46 two-VM proof (`workshop/reports/n46-two-vm-sharing-2026-12-22.md`, all four proofs GREEN, zero image/source changes in the whole arc), N47 multicast pricing + rerun (`workshop/reports/n47-ip-multicast-2026-12-22.md`), D75 ad-hoc lesson (`workshop/reports/d75-keydialog-chain-2026-12-21.md` harness lesson 4), B6 stack build (`workshop/reports/b6-chat-stack-green-2026-12-13.md`), D86 syslog (`workshop/reports/d86-syslogd-fail-2026-12-22.md`), and a source survey of every shipped activity bundle at its exact version (smarty `output/xo1-v02chate16/build/`, run 2026-12-23; versions match A-225's scan).
 
 ---
 
@@ -240,7 +240,7 @@ K30 (TASKS): two real XO-1s — .152 and .93, our image on both, same Wi-Fi — 
 
 **Harness rules carried from N46/N47:** single clicks on toggles; per-aid activity roots; send via button; no destructive commands against live state (the QEMU-`quit` incident lesson generalizes: never kill what a leg still needs); stage tools **after** any reboot (card `/tmp` is tmpfs); screenshots from both XOs for every proof.
 
-**Report:** `reports/k30-two-xo-sharing-<date>.md` — table of legs × pass/fail × evidence paths, the timing numbers, every failure with its logs, and the §4.5 deployment-rule confirmation (dedicated L2, trusted devices). Then TASKS K30 flip + R1/O14-adjacent release notes get the sharing claim only if K30 passes.
+**Report:** `workshop/reports/k30-two-xo-sharing-<date>.md` — table of legs × pass/fail × evidence paths, the timing numbers, every failure with its logs, and the §4.5 deployment-rule confirmation (dedicated L2, trusted devices). Then TASKS K30 flip + R1/O14-adjacent release notes get the sharing claim only if K30 passes.
 
 ---
 
@@ -258,15 +258,15 @@ K30 (TASKS): two real XO-1s — .152 and .93, our image on both, same Wi-Fi — 
 
 | Source | What it establishes here |
 |---|---|
-| `reports/n46-two-vm-sharing-2026-12-22.md` | All four proofs; the join-wall fix (multicast route); `_clique._udp` label; channel signatures; harness lessons (single-click, per-aid root, no-quit); invite-path gap |
-| `reports/n47-ip-multicast-2026-12-22.md` | `CONFIG_IP_MULTICAST` price (+8 KB bz, noise-floor resident); N46(c) rerun green on the mcast kernel; +430 kB shared-session resident; `/proc/net/igmp` discriminator; send-button lesson |
-| `reports/d75-keydialog-chain-2026-12-21.md` | IBSS starves infra scans (15→1 AP cache in ~2 min); one-shot ad-hoc autoconnect verified in the field |
-| `reports/b6-chat-stack-green-2026-12-13.md` | Stack versions, gabble build shape, +1.48 MiB rootfs cost |
-| `reports/d86-syslogd-fail-2026-12-22.md` | syslogd FAIL cosmetic; logging works; SALUT/MC debug → stderr only |
+| `workshop/reports/n46-two-vm-sharing-2026-12-22.md` | All four proofs; the join-wall fix (multicast route); `_clique._udp` label; channel signatures; harness lessons (single-click, per-aid root, no-quit); invite-path gap |
+| `workshop/reports/n47-ip-multicast-2026-12-22.md` | `CONFIG_IP_MULTICAST` price (+8 KB bz, noise-floor resident); N46(c) rerun green on the mcast kernel; +430 kB shared-session resident; `/proc/net/igmp` discriminator; send-button lesson |
+| `workshop/reports/d75-keydialog-chain-2026-12-21.md` | IBSS starves infra scans (15→1 AP cache in ~2 min); one-shot ad-hoc autoconnect verified in the field |
+| `workshop/reports/b6-chat-stack-green-2026-12-13.md` | Stack versions, gabble build shape, +1.48 MiB rootfs cost |
+| `workshop/reports/d86-syslogd-fail-2026-12-22.md` | syslogd FAIL cosmetic; logging works; SALUT/MC debug → stderr only |
 | `sugar3-0.122/src/jarabe/model/neighborhood.py` (build tree) | MC account bootstrap (§1.3), Gabble params (§4.4) |
 | `sugar3-0.122/src/jarabe/model/adhoc.py`, `desktop/meshbox.py` | Ad-hoc profile creation + one-shot autoconnect (§3.2) |
 | `sugar3-0.122/data/org.sugarlabs.gschema.xml:179` | `jabber-server` default `''` (§1.3) |
 | `sugar3-0.122/src/sugar3/activity/widgets.py:151`, `bundle/activitybundle.py:116` | ShareButton gating; max_participants default 0 (§5) |
 | Activity build trees (`output/xo1-v02chate16/build/`, `xo1-v03a/build/`) | §5 table, per-activity mechanism lines |
 | `board/common/rootfs-overlay/` (S90xweetx-session, xweetx-session, xo-sugar-chroot) + target init.d | Boot chain (§1.2); the chroot path's own avahi handling (dev-card only) |
-| A-190, A-193, A-194, A-201 (`docs/HERMES-NEXT.md`) | The row order, the multicast ruling, the K30 prerequisites |
+| A-190, A-193, A-194, A-201 (`workshop/HERMES-NEXT.md`) | The row order, the multicast ruling, the K30 prerequisites |

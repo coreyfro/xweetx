@@ -10,7 +10,7 @@ visible gain.
 
 Architect: Claude. Agents: two Hermes sessions on the owner's Raspberry Pi 5, each with its own local model:
 *systems* (BEETX: base, kernels, drivers, hardware) and *apps* (XWEETX: modern Sugar, activities). Big builds run
-on smarty, the owner's inference machine, in a memory-capped scope (`docs/SMARTY.md`). The owner decides.
+on smarty, the owner's inference machine, in a memory-capped scope (`workshop/SMARTY.md`). The owner decides.
 This document records decisions. Anything marked **OPEN** still needs a decision or data.
 **This is the project's one spec** (owner, 2026-11-11): sections 1 to 11 are build and design decisions, section 12 the
 lifecycle plan. The Claude Docs page "OLPC Modern: As-Built Specification" is a readable copy, not a source.
@@ -141,7 +141,7 @@ optional second desktop.
 | GnuTLS on x86 | `--disable-hardware-acceleration` | GnuTLS's own x86 code uses SSE; `check-elf.sh` found it. |
 | Mission Control | 5.12.3 with `--disable-conn-setting` | Its connectivity code needs a GSettings schema from Empathy that we don't ship; without the flag it crashes at start. |
 | Package lists | `board/common/sugar-modern.fragment` (modern) beside the classic packages | Switching tracks is a config change (section 1). |
-| Build host | smarty for big builds, memory-capped (`docs/SMARTY.md`); `BR2_JLEVEL` set in `.config`, not the environment | The Pi 5 is too slow for two agents' full builds. Buildroot ignores `BR2_JLEVEL` from the environment. |
+| Build host | smarty for big builds, memory-capped (`workshop/SMARTY.md`); `BR2_JLEVEL` set in `.config`, not the environment | The Pi 5 is too slow for two agents' full builds. Buildroot ignores `BR2_JLEVEL` from the environment. |
 
 ## 4. SD card layout (`board/common/genimage-sd.cfg`)
 

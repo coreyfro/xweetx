@@ -13,7 +13,7 @@ config BR2_PACKAGE_E16
 	  disabled explicitly in e16.mk so the feature set cannot drift
 	  with whatever pkg-config finds; the actual configure summary of
 	  the scratch-flavour build goes in
-	  reports/n23-e16-scratch-flavour-2026-12-16.md. Enabled by the
+	  workshop/reports/n23-e16-scratch-flavour-2026-12-16.md. Enabled by the
 	  scratch flavour v02chate16 only; no shipped flavour selects it.
 
 	  https://sourceforge.net/projects/enlightenment/files/e16/

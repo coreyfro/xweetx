@@ -16,7 +16,7 @@
 # full SHA verified with git rev-parse on 2026-12-18:
 # d8ce4dd4b2b1c57c14cff8583bcd6dc6d58d8133 -- which is what D11 measured.
 # Deviation from the tag convention documented
-# here and in reports/d37-v03b-tier2-recipes-2026-12-18.md.
+# here and in workshop/reports/d37-v03b-tier2-recipes-2026-12-18.md.
 #
 # Unlike the Tier-1 wave (D23: recipe-only, clean tag trees), the pinned tree
 # is a genuine py2 core (D11 F5: 13 py2-marker files) -- but already on the

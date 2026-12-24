@@ -253,13 +253,13 @@ images; the kernel bug remains for anyone else performing online resizes.
   (`tools/d72-suite.sh`, `tools/d72-run-x86-leg.sh`), upstream log check
   (torvalds mirror), e2fsck probes (`tools/d72-fsprobe.sh`). Full internal
   record incl. shas, artifact paths and the x86_64 script-variant disclosure:
-  XWEETX repo `reports/d72-ext4-hardening-2026-12-21.md`. Per-trial consoles
+  XWEETX repo `workshop/reports/d72-ext4-hardening-2026-12-21.md`. Per-trial consoles
   and summaries on the build host under `~/d71-vm/artifacts/f-*-20261221T*/`
   and `~/d72/results/fsprobe-*/` (retained; see the report for exact paths).
 - Full per-trial console logs, the v7 mitigation proof (scenario e), and the
-  measurement summary: XWEETX repo `reports/d71-evidence-2026-12-20/`
+  measurement summary: XWEETX repo `workshop/reports/d71-evidence-2026-12-20/`
   (`f618/`, `f73/` incl. `probe-oops.console`, `e-run8/`, `f-summary.txt`,
   `suite-run9-*.log`).
 - Architect ruling that ordered mitigation-first-then-measure: A-152
-  (docs/HERMES-NEXT.md); implementation: staged patch
+  (workshop/HERMES-NEXT.md); implementation: staged patch
   `patches/ask/d71-s01growhome-first-boot-home-grow.patch` (v7).

@@ -2,9 +2,9 @@
 
 **Status: DESIGN ONLY.** No image change (the row's constraint), no compressor picked (rule 12 —
 the choice is the architect's, informed by the K25 numbers and one micro-benchmark, §8). Written
-by Hermes (cron-0530, 2026-12-21) from: D69 sizing (`reports/d69-compressed-rootfs-sizing-2026-12-20.md`),
-K20/K22 card behavior (`reports/k22-card-behavior-2026-12-20.md`), sdbench
-(`reports/sdbench-compare-2026-12-20.md`, A-155), A-157 §2, and the board files cited inline.
+by Hermes (cron-0530, 2026-12-21) from: D69 sizing (`workshop/reports/d69-compressed-rootfs-sizing-2026-12-20.md`),
+K20/K22 card behavior (`workshop/reports/k22-card-behavior-2026-12-20.md`), sdbench
+(`workshop/reports/sdbench-compare-2026-12-20.md`, A-155), A-157 §2, and the board files cited inline.
 
 ## 1. What is on the table
 

@@ -197,4 +197,4 @@ cp "$WORK/run/console.log" "$EV/console.log" 2>/dev/null || true
 
 log "evidence collected in $EV ($(du -sh "$EV" 2>/dev/null | cut -f1))"
 "$VXO" stop 2>&1 | tee -a "$EV/driver.log" || true
-log "DONE — parse on the Pi; report to reports/"
+log "DONE — parse on the Pi; report to workshop/reports/"

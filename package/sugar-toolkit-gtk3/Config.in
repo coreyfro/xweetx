@@ -35,7 +35,7 @@ config BR2_PACKAGE_SUGAR_TOOLKIT_GTK3_CYTHON
 	help
 	  A-49 / N6 (D5 import-cost workpackage, 2026-12-16): at package
 	  install time, cythonize every non-test sugar3 leaf .py -- the
-	  58-module set D5 measured (reports/d5-cython-sugar3-2026-12-16.md)
+	  58-module set D5 measured (workshop/reports/d5-cython-sugar3-2026-12-16.md)
 	  -- with the pinned host Cython, cross-compile the generated C with
 	  the target toolchain, and ship the resulting .so next to the .pyc
 	  it shadows. importlib's FileFinder checks extension suffixes before
@@ -50,4 +50,4 @@ config BR2_PACKAGE_SUGAR_TOOLKIT_GTK3_CYTHON
 	  option does not exist here; the compiler comes from a smarty-local
 	  venv pinned to the version D5 measured (Cython 3.3.2), overridable
 	  with SUGAR_TOOLKIT_GTK3_HOST_CYTHONIZE. See the N6 notes in
-	  reports/d5-cython-sugar3-2026-12-16.md.
+	  workshop/reports/d5-cython-sugar3-2026-12-16.md.

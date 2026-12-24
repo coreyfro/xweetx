@@ -157,7 +157,7 @@ BR2_PACKAGE_XLIB_LIBXTST=y
 # directly (legacy espeak 1.48 cannot serve it). The two ship together; the
 # ALSA sink the pipeline ends in is already above
 # (GST1_PLUGINS_BASE_PLUGIN_ALSA). Size delta vs the B1 v0.2-pre image is
-# recorded in reports/ (B2 report).
+# recorded in workshop/reports/ (B2 report).
 BR2_PACKAGE_ESPEAK_NG=y
 BR2_PACKAGE_GST_PLUGINS_ESPEAK=y
 
@@ -177,7 +177,7 @@ BR2_PACKAGE_POPPLER=y
 # shared-mime-info (A-82, 2026-12-16): the freedesktop MIME database (/usr/share/mime/magic +
 # mime.cache, built at install time by update-mime-database). Without it GIO sniffs every file as
 # text/plain, so Evince refused a real PDF and Read failed to start (K15,
-# reports/k15-read-pdf-validation-2026-12-16.md). Anything that asks GIO for a content type needs it.
+# workshop/reports/k15-read-pdf-validation-2026-12-16.md). Anything that asks GIO for a content type needs it.
 BR2_PACKAGE_SHARED_MIME_INFO=y
 # The Read activity itself (sugarlabs/read-activity tag v124; recipe package/sugar-activity-read/,
 # same shape as the wave-1 activities).

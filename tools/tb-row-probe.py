@@ -6,7 +6,7 @@ description, printing errors INLINE instead of skipping (a silent skip is how
 the cron-1030 F1 hunt lost its first two probes: the chooser widget never
 appears in a tree that drops error nodes).
 
-Context: cron-1030 run, 2026-12-14 (reports/cron1030-turtleblocks-chat-
+Context: cron-1030 run, 2026-12-14 (workshop/reports/cron1030-turtleblocks-chat-
 2026-12-14.md) — TurtleBlocks toolbar buttons un-actuable by XTEST at the
 reported AT-SPI extents (Finding F1); the rendered toolbar did not match the
 AT-SPI extents, so the tree dump with per-node extents is the evidence path.

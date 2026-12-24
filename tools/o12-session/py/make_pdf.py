@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """make_pdf.py — build a small, valid one-page PDF locally (never from the
-internet; A-79). Copy of reports/k15-read-evidence-2026-12-16/mk-k15-pdf.py
+internet; A-79). Copy of workshop/reports/k15-read-evidence-2026-12-16/mk-k15-pdf.py
 (proven: Evince/Poppler accept the structure), retitled for the O12 re-test.
 Pure stdlib; xref offsets computed.
 

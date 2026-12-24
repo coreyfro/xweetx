@@ -2,10 +2,10 @@
 # cam_grab.sh — single still from the bench camera (Instruction 40, item 3).
 # PRIVACY: ONE frame per invocation; no loop, no stream, no recording, no audio.
 # Frames land in ~/Build/Apps/artifacts/cam/ — NEVER in the repo. Cropped stills
-# enter reports only after owner approval via reports/HERMES-STATUS.md.
+# enter reports only after owner approval via workshop/reports/HERMES-STATUS.md.
 # The camera node is re-resolved by USB id every run (a replug changes /dev/videoN);
 # locked settings are re-applied after resolution (cameras reset them on replug).
-# Locked settings (recorded 2026-12-12, report reports/bench-camera-2026-12-12.md
+# Locked settings (recorded 2026-12-12, report workshop/reports/bench-camera-2026-12-12.md
 # section "Camera lock recipe"; A-6 step 2 + A-7):
 #   H264 USB Camera 05a3:9422, MJPG 1920x1080 @ 15 fps (overrides: CAM_SIZE/CAM_FMT/CAM_FPS)
 #   AE/AWB/gain LOCK: auto_exposure=1 (manual), exposure_time_absolute=232

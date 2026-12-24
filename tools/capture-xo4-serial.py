@@ -2,7 +2,7 @@
 """capture-xo4-serial.py — XO-4 first-boot serial capture (A-56, 2026-12-14).
 
 Reads the XO-4's USB-serial console (115200 8N1 — the spec in
-docs/XO4-BOOT-CHECKLIST.md), timestamps every line, and tees it to stdout and
+workshop/XO4-BOOT-CHECKLIST.md), timestamps every line, and tees it to stdout and
 to a log file under ~/Build/Apps/artifacts/xo4-boot/. Run it BEFORE powering
 the XO-4 on; the kernel console starts talking once USB + usb-serial are up,
 so early boot (OFW / firmware framebuffer stage) shows on screen only — film

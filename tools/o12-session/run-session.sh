@@ -5,7 +5,7 @@
 #
 # Order (A-85): identity first, then K14 a/b/c, the K15 Read re-test, K16,
 # the D1 cProfile half. Each step prints PASS/FAIL lines with evidence paths;
-# everything is teed to reports/o12-evidence-<stamp>/ on the Pi and the
+# everything is teed to workshop/reports/o12-evidence-<stamp>/ on the Pi and the
 # card-side /root/o12-ev/ is pulled back at the end (tar over an SSH pipe —
 # dropbear has no scp).
 #
@@ -20,7 +20,7 @@ SSHOPTS="-o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=accept-ne
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HERE/../.." && pwd)
 STAMP=$(date +%Y%m%d-%H%M)
-EVLOCAL=$REPO/reports/o12-evidence-$STAMP
+EVLOCAL=$REPO/workshop/reports/o12-evidence-$STAMP
 LOCKNAME=cron-o12
 PSK_FILE=${O12_PSK_FILE:-$HOME/.o12-robotap-psk}
 mkdir -p "$EVLOCAL"

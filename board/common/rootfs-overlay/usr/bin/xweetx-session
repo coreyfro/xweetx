@@ -55,7 +55,7 @@ SLOG=$HOMEDIR/.xweetx-session.log
 # (socket file exists, 1 Hz, up to X_WAIT) passed inside that window: on a
 # 7.3.9 boot Sugar was started against a not-ready X and died -- metacity
 # "Unable to open X display :0", Wnck "no valid display found"
-# (reports/k26-capture-93-2026-12-20.md F2). The probe here is a real X client
+# (workshop/reports/k26-capture-93-2026-12-20.md F2). The probe here is a real X client
 # round trip: `xset q` connects, sends a request and waits for the reply
 # (fails fast when the display is down; a half-initialised X that accepts but
 # never replies is capped per probe by the X_PROBE_TIMEOUT watchdog below --

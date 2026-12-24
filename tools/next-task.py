@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""next-task.py [--all] [--check] [--depth] [TASKS.md] -- what to do next, from docs/TASKS.md.
+"""next-task.py [--all] [--check] [--depth] [TASKS.md] -- what to do next, from workshop/TASKS.md.
 
 Reads the task table, works out which tasks are ready (every task in Needs is `done`), and prints, per the board's
 rules:
@@ -91,7 +91,7 @@ def main(argv):
     show_all = "--all" in argv
     only_check = "--check" in argv
     args = [a for a in argv if not a.startswith("--")]
-    path = args[0] if args else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "TASKS.md")
+    path = args[0] if args else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "workshop", "TASKS.md")
     tasks = load(path)
     if not tasks:
         print(f"next-task: no tasks found in {path}", file=sys.stderr)

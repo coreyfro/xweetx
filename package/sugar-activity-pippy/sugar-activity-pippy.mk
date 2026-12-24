@@ -10,7 +10,7 @@
 # installed by olpc-install-activity.sh. Pinned ref = the latest tag at
 # writing: v76 = d172c91 (2023-07-05 17:55:15 +0100). D11 measured master
 # (2026-06); the tag tree was re-audited here (0 py2-marker files, exec =
-# sugar-activity3, D6 conformance PASS -- reports/
+# sugar-activity3, D6 conformance PASS -- workshop/reports/
 # d23-v03a-tier1-recipes-2026-12-17.md §3).
 # activity.py:33 imports Vte at top level (the embedded terminal is
 # the activity's core) <- vte (BR2_PACKAGE_VTE, v02term B3, already in

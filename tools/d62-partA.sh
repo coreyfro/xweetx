@@ -9,7 +9,7 @@
 #     input/xo1-rootfs.ext4, sha-guarded; intro seeded D40 -> NO wizard walk;
 #     d35-inject applied: INIT-START marker, marked rcS, window watcher).
 #   * kernel: ~/d62/kernels/<variant>.xo1 (sha-guarded against the gated
-#     build in reports/d62-kernel-comparison-2026-12-19.md §5).
+#     build in workshop/reports/d62-kernel-comparison-2026-12-19.md §5).
 #   * route: virtio (the variants carry VIRTIO_BLK/NET built-in), loglevel 6
 #     (kernel phase on serial; D35 precedent; disclosed in the report).
 #   * phases from the GUEST clock: INIT-START / RC-BEGIN / RC-DONE /

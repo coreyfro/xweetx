@@ -19,11 +19,11 @@ Sugar's own keys: **F1** Neighborhood, **F3** Home, **F6** Frame (the Journal is
 | 7c | Battery icon (OLPC-QOL #12) | F6 → the Frame's battery icon (bottom right); hover it; plug and unplug the charger once | it shows a charge level, and switches between charging and not charging within a few seconds |
 | 7d | Screenshot (OLPC-QOL #20) | on the Home screen press Alt+1 → F6 … open the Journal (F6 → Journal icon, or the Journal key) | a new "Screenshot" entry is at the top of the Journal and opens to show the picture |
 | 8 | Passive mode (owner request) | brightness all the way down; look at the screen under a lamp or daylight | the backlight goes off and the screen is still readable by reflected light (mono is fine); one key press up brings the backlight back |
-| 8a | Shutdown from the Home menu (N50 fix) | click the owner icon in the middle of the ring → click **Shutdown** in the palette that opens; then repeat once more with an unsaved Write document open (A-213) | every window closes, the screen goes dark, and the XO powers off completely (power LED off); with an unsaved Write document open: Shutdown asks first, then powers off. VM proof of the software chain: `reports/n50-session-shutdown-2026-12-22.md` §9 (shutdown scripts run to completion; the VM kernel halts because the test kernel has no ACPI — the physical power cut is what this card line verifies) |
+| 8a | Shutdown from the Home menu (N50 fix) | click the owner icon in the middle of the ring → click **Shutdown** in the palette that opens; then repeat once more with an unsaved Write document open (A-213) | every window closes, the screen goes dark, and the XO powers off completely (power LED off); with an unsaved Write document open: Shutdown asks first, then powers off. VM proof of the software chain: `workshop/reports/n50-session-shutdown-2026-12-22.md` §9 (shutdown scripts run to completion; the VM kernel halts because the test kernel has no ACPI — the physical power cut is what this card line verifies) |
 | 8b | Restart from the Home menu (N50 fix) | owner icon → **Restart** | the XO reboots by itself and comes back to Home (no login step). VM-proven end-to-end (§9: same guest process, fresh boot, Home returns) |
 
 Typing your Wi-Fi password into your own XO is fine: no agent sees it. Write the results in a reply or a photo
-of a paper list; the architect records them in `reports/` and the v0.1 decision (R1) uses them.
+of a paper list; the architect records them in `workshop/reports/` and the v0.1 decision (R1) uses them.
 
 ## The second kernel (7.4.0) — lines 9–10, after line 8 passes (required: 7.x is first-class in v0.1, A-127)
 
@@ -46,6 +46,6 @@ bench, .152 + the .93 USB-stick run: boots to Home, lid and brightness legs, cle
 ACCEPTED by A-213) — and lines 9–10 confirm it on the release card itself.
 
 **Recheck list for this card (A-174/D79):** lines **2, 4** — both failed the 2026-12-20 O14 run
-(`reports/o14-handtest-2026-12-20.md`; the Key Dialog self-close chain was proven at component
+(`workshop/reports/o14-handtest-2026-12-20.md`; the Key Dialog self-close chain was proven at component
 level by D75, the double-click guard by D74 in the VM at 256 MB) — and **9, 10**, which now carry
 the new 7.4.0 tags. The rest of the lines run once, as written.

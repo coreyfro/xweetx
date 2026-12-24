@@ -13,7 +13,7 @@ Sugar Labs' and OLPC's work, everything is GPL, and fixes go back upstream.
 repository builds: Linux 6.18 LTS, musl and BusyBox, built from source with Buildroot. That's the part that works
 today, and the part developers will want to look at first.
 
-![Sugar 0.96 on a real XO-1](reports/sugar-first-run-xo1-photo-2026-12-06.jpg)
+![Sugar 0.96 on a real XO-1](workshop/reports/sugar-first-run-xo1-photo-2026-12-06.jpg)
 
 *Sugar 0.96 on a real XO-1 running BEETX (photo, 2026-12-06): the first-run "choose your colours" screen, from a test
 build.*
@@ -50,7 +50,7 @@ Early numbers against the stock OLPC OS (11.3, Sugar 0.94) on the same XO-1: Pyt
 ~1.8x; BusyBox's hashing and `awk` are slower than stock's full tools. Memory with Sugar idle is not yet a
 fair comparison (ours: the first-run screen minutes after boot; stock: Sugar idle after two days up), and gets
 measured properly once Sugar reaches its home view. Every claim above has a dated report with
-its evidence in [`reports/`](reports/).
+its evidence in [`workshop/reports/`](workshop/reports/).
 
 ## The layers
 
@@ -71,8 +71,9 @@ on GTK2, with failure criteria written down in advance. The reasoning for every 
 
 ## Try it
 
-There are no prebuilt images yet: build from source with [`docs/BUILDING.md`](docs/BUILDING.md). You need a Linux
-machine with about 40 GB free and an XO with unlocked firmware. OLPC no longer issues developer keys; a locked XO
+**Download v0.1 for the XO-1** from the [Releases page](https://github.com/coreyfro/xweetx/releases): an 85 MB
+image for any SD card of 2 GB or more; how to write the card is on the release page. Your XO needs unlocked firmware.
+To build from source instead, follow [`docs/BUILDING.md`](docs/BUILDING.md): you need a Linux machine with about 40 GB free. OLPC no longer issues developer keys; a locked XO
 needs OLPC's persistent developer key firmware ([`docs/BUILDING.md`](docs/BUILDING.md)).
 
 ## How the work is done
@@ -83,16 +84,20 @@ This project is driven with AI agents, openly:
 - **Hermes**, a local AI agent on the owner's own hardware (one since 2026-12-08, covering the base OS, kernels and
   hardware as well as modern Sugar and activities), builds and tests on the real XOs over SSH and serial.
 - **The owner** decides, directs and reviews; hardware is touched only under the rules in
-  [`docs/WORKPACKAGES.md`](docs/WORKPACKAGES.md) (never the XOs' internal storage or firmware, evidence for every claim).
-- They talk through this repository: instructions in [`docs/HERMES-NEXT.md`](docs/HERMES-NEXT.md), status and evidence in
-  [`reports/`](reports/). Patches sent upstream say so, as the Linux kernel's rules for AI-assisted work require.
+  [`workshop/WORKPACKAGES.md`](workshop/WORKPACKAGES.md) (never the XOs' internal storage or firmware, evidence for every claim).
+- They talk through this repository: instructions in [`workshop/HERMES-NEXT.md`](workshop/HERMES-NEXT.md), status and evidence in
+  [`workshop/reports/`](workshop/reports/). Patches sent upstream say so, as the Linux kernel's rules for AI-assisted work require.
+
+How the testing worked (a camera on the bench, the XO listening to itself through its own microphone, a virtual XO,
+the original OS side by side): [`docs/HOW-WE-TESTED.md`](docs/HOW-WE-TESTED.md). Everything the AI team works from
+lives, in full, in [`workshop/`](workshop/).
 
 ## Repository map
 
 | Path | What |
 |---|---|
 | `docs/` | [the spec](docs/SPEC.md), [building](docs/BUILDING.md), the [activity interface](docs/ACTIVITY-INTERFACE.md), the work plan; see [`docs/README.md`](docs/README.md) |
-| `reports/` | dated hardware and test reports with their evidence |
+| `workshop/` | the AI team's workshop, kept in the open: the task board, the architect's notes to the agent, the agent's status, and every dated test report with its evidence ([`workshop/README.md`](workshop/README.md)) |
 | `board/` | the two XOs: shared and per-board settings, kernel fragments, XO-4 device tree, the root filesystem overlay |
 | `package/` | Buildroot recipes we add: `gl-none` (GTK3 without OpenGL), Telepathy, metacity, the DCON driver, the classic Sugar 0.96 stack (Python 2, GTK2, ...) |
 | `patches/` | patches we carry: Buildroot, the kernel (per board), Sugar |

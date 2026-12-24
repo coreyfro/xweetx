@@ -1,7 +1,7 @@
 # v0.1 release notes — BEETX/XWEETX for the XO-1
 
 <!-- D63/D79. Plain words for Corey. Every claim cites its source line in an HTML comment.
-     One page. No marketing tone. Mechanics detail lives in docs/RELEASE-v0.1.md;
+     One page. No marketing tone. Mechanics detail lives in workshop/RELEASE-v0.1.md;
      public drafts live in docs/release/. Refreshed 2026-12-22 (cron-2030, D79): the candidate
      identity moved 199f048b (N31) -> 34a8f259 (N37) and the shipped artifact is the N51 release
      file. Refreshed 2026-12-23 (cron-0200, N53 re-cut per A-222/A-223): candidate -> 651d816f
@@ -31,7 +31,7 @@ byte-exact the image `c3031f8f…` — round-trip hash proven twice, smarty
 <!-- RELEASE-v0.1.md header ("Scope: XO-1 only (O4)"); n57 recut log Verification §6b;
      A-219 correction 2 (the owner writes the RELEASE file, so what ships is what was tested);
      A-223 §3 (the preserved image is a proven-equivalent write source);
-     reports/k37-acoustic-loopback-2026-12-24.md + reports/n57-sound-respin-2026-12-24.md -->
+     workshop/reports/k37-acoustic-loopback-2026-12-24.md + workshop/reports/n57-sound-respin-2026-12-24.md -->
 
 **The release files.** On smarty, `~/Build/Apps/buildroot/output/release-v0.1-n57/` (nothing
 uploaded yet; the older `release-v0.1-n56/`, `release-v0.1-n54/`, `release-v0.1-n53/` and
@@ -58,7 +58,7 @@ Decompressed image: 2,017,460,224 bytes — any card ≥ that size takes it.
 Both kernels carry the full fix set and the chat-stack multicast fix (`CONFIG_IP_MULTICAST=y`;
 N47, and the N37 rebuild caught that the banked k74 tarball predated the flip — fixed before any
 card was written). The guard never boots you out of either shipped kernel.
-<!-- reports/n37-mcast-k74-respin-2026-12-22.md (k74 rebuild, module tree
+<!-- workshop/reports/n37-mcast-k74-respin-2026-12-22.md (k74 rebuild, module tree
      lib/modules/7.4.0-olpcmodern-k74, FIRST_CLASS "618 74"); N47 row; xo-kernel.conf -->
 
 **What's new versus the stock OS.**
@@ -70,7 +70,7 @@ card was written). The guard never boots you out of either shipped kernel.
   drawing speed on this hardware (K31 measured it), and the mode OLPC's own software used.
   Colours are very slightly less smooth than 24-bit; that is the design, not a fault. Way back
   to 24-bit: delete `/etc/X11/xorg.conf.d/30-depth16.conf` on the card and reboot.
-<!-- A-231 (owner: "16 bit and tested kernels only"); reports/k31-depth16-2026-12-23.md (2.0-2.1x
+<!-- A-231 (owner: "16 bit and tested kernels only"); workshop/reports/k31-depth16-2026-12-23.md (2.0-2.1x
      blit throughput, K31); N56 gate (the conf + the fallback-note line are the ONLY rootfs
      delta vs 60f43006). Never phrase this "faster than the original XO" -- we have not
      measured that; the claim is strictly vs our own 24-bit drawing speed. -->
@@ -85,28 +85,28 @@ card was written). The guard never boots you out of either shipped kernel.
   stock-value runs (tail RMS 1425/1426). The file-by-file gate proves the new image differs from
   the N56 candidate only in that one added file. Hand test 7a (`espeak-ng "hello"` right after a
   fresh boot) is the listen check.
-<!-- A-222 (N53 mute fix); reports/k37-acoustic-loopback-2026-12-24.md (booted = silent, stock
-     values = sound, objective); A-234 §4 (N57 promotion gate); reports/n57-sound-respin-2026-12-24.md
+<!-- A-222 (N53 mute fix); workshop/reports/k37-acoustic-loopback-2026-12-24.md (booted = silent, stock
+     values = sound, objective); A-234 §4 (N57 promotion gate); workshop/reports/n57-sound-respin-2026-12-24.md
      (build + gate + .118 card verification); HANDTEST 7a -->
 - **Shutdown and Restart from Sugar's menu work.** The stock 0.122 menu left the XO hanging
   (you found it on .93, and it happens on 6.18 too — an image bug, not a 7.4 finding); fixed
   (xo-power D-Bus service + jarabe fallback chain + a modal error alert instead of the silent
   hang). Software chain VM-proven end-to-end; the physical power cut is hand-test 8a/8b.
-<!-- N50 row; reports/n50-session-shutdown-2026-12-22.md §9; HANDTEST 8a/8b; A-213 §1 -->
+<!-- N50 row; workshop/reports/n50-session-shutdown-2026-12-22.md §9; HANDTEST 8a/8b; A-213 §1 -->
 - **Your work space fills the card.** First boot grows /home to use the whole card (a 4 GB card
   gives ~3.7 GB instead of 256 MB). VM first-boot proof on THIS image: grown 256 MiB → 2.2 GiB,
   online, no second ioctl on reboot, markers intact.
-<!-- N39 row; reports/n37-mcast-k74-respin-2026-12-22.md A-213 §4 gate (first-boot proof on the
+<!-- N39 row; workshop/reports/n37-mcast-k74-respin-2026-12-22.md A-213 §4 gate (first-boot proof on the
      N37 image, PASS); supersedes the old "/home is 256 MB" known issue -->
 - **The sun keys drive the real backlight — down to zero, and back.** F9 down / F10 up, clamped at
   both ends — proven on a live card and again on your bench 12-22. At zero the backlight is off
   but the reflective screen stays readable under a lamp or daylight (**passive mode**).
-<!-- D92 claim line 1 (reports/d92-keys-and-clock-2026-12-23.md); K17; K19 Part 4; owner bench
+<!-- D92 claim line 1 (workshop/reports/d92-keys-and-clock-2026-12-23.md); K17; K19 Part 4; owner bench
      12-22; HANDTEST 7/8 -->
 - **The volume keys work** (code + library level proven, D91: F11/F12 bound in the shell table,
   step 0–100, any press unmutes; the Frame slider follows both ways). Physical keypress → keysym
   is the one link left: hand-test 7b.
-<!-- D91 report reports/d91-volume-keys-2026-12-22.md; D92 claim line 2; A-214; HANDTEST 7b -->
+<!-- D91 report workshop/reports/d91-volume-keys-2026-12-22.md; D92 claim line 2; A-214; HANDTEST 7b -->
 - **Screenshots to the Journal** (Alt+1 or Print), **Alt+Tab / Alt+Shift+Tab** switch activities,
   **Alt+Escape closes** one. **Ctrl+Q does nothing** — there is no binding anywhere in the shell;
   phrase "close" as Alt+Escape.
@@ -143,8 +143,8 @@ card was written). The guard never boots you out of either shipped kernel.
 - Shutdown/Restart fix (N50), /home auto-grow (N39), multicast in both kernels (N47), and the
   k74-tarball catch (N37 — the banked 7.4 tarball predated the multicast flip; rebuilt and
   re-proven before any card was written).
-<!-- D74/D76/K26-K28/N33/N37/N47/N50/N39 rows; reports/o14-handtest-2026-12-20.md (the failures
-     these fix); reports/k27-gpio-fix-2026-12-21.md; K28 acceptance A-213 -->
+<!-- D74/D76/K26-K28/N33/N37/N47/N50/N39 rows; workshop/reports/o14-handtest-2026-12-20.md (the failures
+     these fix); workshop/reports/k27-gpio-fix-2026-12-21.md; K28 acceptance A-213 -->
 
 **The hand test (your part, ~15 minutes, `docs/HANDTEST-v0.1.md`).** Lines 1–8 + 7b/7c/7d +
 8a/8b on a normal boot; lines 9–10 for the second kernel. Recheck list: **lines 2, 4** (failed
@@ -155,7 +155,7 @@ hand test confirms it under a finger on the release card.
      r1-evidence pack claim rows -->
 
 **Claims and their basis — one place.** The R1 evidence pack carries the full claim table
-(`reports/r1-evidence-v0.1.md`, refreshed this pass with the new identity): every claim marked
+(`workshop/reports/r1-evidence-v0.1.md`, refreshed this pass with the new identity): every claim marked
 **[card]**, **[VM]** or **[build]**, with what is still pending and the pass condition. Per A-215,
 anything without a test says "untested" or "planned" — including the low-battery behaviour:
 Sugar shuts the XO down at 5% on battery (after a 90 s boot grace) to protect the Journals, and
@@ -195,7 +195,7 @@ join the power package. Software updates are later still.
      The old item 7 ("/home is 256 MB") is REMOVED — n39-home-grow ships in this image and the
      first-boot VM proof is in the N37 report -->
 
-**How to write the card** (full detail: `docs/RELEASE-v0.1.md` §2):
+**How to write the card** (full detail: `workshop/RELEASE-v0.1.md` §2):
 
 1. Confirm the device yourself (`lsblk` before/after plugging in).
 2. Verify the source on smarty: `cd ~/Build/Apps/buildroot/output/release-v0.1-n57 &&

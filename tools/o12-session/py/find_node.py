@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """find_node.py — locate Atspi nodes whose name contains a needle; print
 role + screen extents so the caller can click them. Generalised from
-reports/k15-read-evidence-2026-12-16/atspi-find-k15.py (proven on the card).
+workshop/reports/k15-read-evidence-2026-12-16/atspi-find-k15.py (proven on the card).
 
 MUST run as the session user with the session bus (as root Atspi sees an
 empty registry — chat-probe lesson).

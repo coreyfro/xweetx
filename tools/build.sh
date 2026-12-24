@@ -54,13 +54,13 @@
 # desktop session (package/e16/, DR16 1.0.32) -- the "desktop" half of SPEC section 9's switch.
 # Scratch flavour: same import + ssl + chat probes and kernel check as v02chat (the fragment is
 # v02chat verbatim plus BR2_PACKAGE_E16=y and imlib2), and NO SD image -- the case statement below
-# says so explicitly; output dir output/xo1-v02chate16. See reports/n23-e16-scratch-flavour-
+# says so explicitly; output dir output/xo1-v02chate16. See workshop/reports/n23-e16-scratch-flavour-
 # 2026-12-16.md.
 # v03a (TASKS row D23, D11 report §4 Tier 1, architect A-85 Q1/Q2 + A-87, 2026-12-17) is the
 # v0.3 Tier-1 activity wave: the v02chat fragment VERBATIM plus the ten recipe-only Tier-1
 # packages (Speak core-only per A-85 Q2, Record, Log, Measure, ImageViewer, Portfolio, Abacus,
 # Pippy, Chart, Clock). Physics is NOT in the delta -- Q-D23-1 (hard pygame+Box2D imports,
-# reports/d23-v03a-tier1-recipes-2026-12-17.md §5). Scratch flavour like v02chate16: same import
+# workshop/reports/d23-v03a-tier1-recipes-2026-12-17.md §5). Scratch flavour like v02chate16: same import
 # + ssl + chat probes and kernel check as v02chat, plus a ten-bundle presence check; NO SD image
 # until the architect folds the wave back; N22 builds it (output/xo1-v03a), the milestone is
 # check-elf PASS + the bundles under target/usr/share/sugar/activities.
@@ -70,7 +70,7 @@
 # the other activity recipes cannot apply -- the recipe documents the deviation; its genuine py2
 # core rides the recipe's port patch 0001). Distance and TamTam are FLAGGED, not packaged
 # (Q-D37-1 hard numpy + py2-only thread module / Q-D37-2 gtk2 four-component suite --
-# reports/d37-v03b-tier2-recipes-2026-12-18.md §4-§5). Scratch flavour like v03a: same probes
+# workshop/reports/d37-v03b-tier2-recipes-2026-12-18.md §4-§5). Scratch flavour like v03a: same probes
 # plus an eleven-bundle presence check (ten Tier-1 + Labyrinth); NO SD image -- the build is
 # gated on the N27 space recovery (smarty /home 98 %).
 # v01os-lto (Instruction 44 N5 = Instruction 43 B11, A-49) is the WP-19 size measurement: the
@@ -86,13 +86,13 @@
 # later card item. Needs BR2_INSTALL_LIBSTDCPP=y (Buildroot's musl gate for host-rust*, see the
 # fragment) and host-rust-bin (prebuilt rustc + i586-unknown-linux-musl std).
 #
-# Output: output/xo1-<flavour> in the Buildroot tree. Runs on smarty in the memory-capped scope (docs/SMARTY.md)
+# Output: output/xo1-<flavour> in the Buildroot tree. Runs on smarty in the memory-capped scope (workshop/SMARTY.md)
 # and refuses to start with under 10 GB available. After the build: every fragment line must be in .config,
 # check-elf must pass, and the rootfs.tar sha256 is printed.
 # FRESH=1 deletes the output directory first (a clean build). Without it, the script refuses to build when the
 # config differs from the one the output directory was last built with: Buildroot does not rebuild a package
 # whose options changed (attempt 12: python3 kept --with-expat=none after PYEXPAT was turned on; no xml module).
-# DEDICATED=1: only while the owner has stopped inference on smarty (docs/SMARTY.md, "Dedicated mode"):
+# DEDICATED=1: only while the owner has stopped inference on smarty (workshop/SMARTY.md, "Dedicated mode"):
 # 12 jobs in a 24 GB scope, and refuses to start under 30 GB available, so it can never meet a running model
 # server. Two dedicated builds fit side by side. Default (shared mode): 4 jobs, 4 GB, 10 GB gate.
 set -eu
@@ -110,7 +110,7 @@ cd "$BR"
 
 if [ "${DEDICATED:-0}" = 1 ]; then jobs=12 memmax=24G minfree=30; else jobs=4 memmax=4G minfree=10; fi
 avail=$(free -g | awk '/^Mem:/ { print $7 }')
-[ "${avail:-0}" -ge "$minfree" ] || { echo "only ${avail} GB available (< $minfree): not starting (docs/SMARTY.md)" >&2; exit 3; }
+[ "${avail:-0}" -ge "$minfree" ] || { echo "only ${avail} GB available (< $minfree): not starting (workshop/SMARTY.md)" >&2; exit 3; }
 echo "mode: $([ "${DEDICATED:-0}" = 1 ] && echo dedicated || echo shared), -j$jobs, MemoryMax=$memmax, ${avail} GB available"
 
 if [ "${FRESH:-0}" = 1 ]; then echo "FRESH=1: removing $O"; rm -rf -- "$O"; fi

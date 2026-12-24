@@ -23,12 +23,12 @@ ln -sf ../run/NetworkManager/resolv.conf "$T/etc/resolv.conf"
 # field: the adapter appears late, and the wrapper waits for it.
 grep -q xo-serial-console "$T/etc/inittab" || echo "::respawn:/usr/sbin/xo-serial-console" >> "$T/etc/inittab"
 # XO-1 X server: the geode driver segfaults at startup ("Cannot read int vect", then a NULL dereference;
-# reports/geode-and-home-view-2026-12-06.md), so X never comes up and Sugar can't draw. fbdev works (unaccelerated).
+# workshop/reports/geode-and-home-view-2026-12-06.md), so X never comes up and Sugar can't draw. fbdev works (unaccelerated).
 # Ship that choice with the image whenever the geode driver is in it, i.e. on the XO-1 only. Remove when geode is fixed.
 if [ -f "$T/usr/lib/xorg/modules/drivers/geode_drv.so" ]; then
     mkdir -p "$T/etc/X11/xorg.conf.d"
     cat > "$T/etc/X11/xorg.conf.d/10-fbdev.conf" <<'XEOF'
-# XO-1: geode_drv segfaults at startup (reports/geode-and-home-view-2026-12-06.md); fbdev until it is fixed.
+# XO-1: geode_drv segfaults at startup (workshop/reports/geode-and-home-view-2026-12-06.md); fbdev until it is fixed.
 # Written by board/common/post-build.sh.
 Section "Device"
     Identifier "fb"
@@ -43,7 +43,7 @@ fi
 # this snippet enables it persistently. MatchProduct "OLPC HGPK" is a substring of the driver-set
 # device name "OLPC HGPK ALPS HGPK" (psmouse-base.c: devname = "<protocol> <vendor> <name>";
 # hgpk_detect sets vendor "ALPS" / name "HGPK" in EVERY mode, and a mode switch re-registers under
-# the same name -- K5 saw this exact name on the card; see reports/k5-hgpk-kernel-card-test-
+# the same name -- K5 saw this exact name on the card; see workshop/reports/k5-hgpk-kernel-card-test-
 # 2026-12-15.md). MatchIsTouchpad scopes the section to the GlideSensor-classified pad only, so
 # mouse-mode boots are untouched. Gated on the geode driver like the fbdev choice above = XO-1
 # only; the XO-4 has no such pad and its image stays unchanged.

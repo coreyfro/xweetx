@@ -10,7 +10,7 @@
 # installed by olpc-install-activity.sh. Pinned ref = the latest tag at
 # writing: v13 = ad24e24 (2019-10-24 19:06:51 +1100). D11 measured master
 # (2026-06); the tag tree was re-audited here (0 py2-marker files, exec =
-# sugar-activity3, D6 conformance PASS -- reports/
+# sugar-activity3, D6 conformance PASS -- workshop/reports/
 # d23-v03a-tier1-recipes-2026-12-17.md §3).
 # Baseline deps only (Gdk/Gio/GObject/Gtk + the bundled sugarpycha
 # package); no external binaries, no new typelibs (D11 §3 row 19).

@@ -21,7 +21,7 @@ SECS=${2:-240}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 O=${QEMU_KDIR:-$EXT/output/qemu-xo1-kernel}
 KERNEL=$O/arch/x86/boot/bzImage
-OUT=${3:-$EXT/reports/sugar-qemu-xo1.png}
+OUT=${3:-$EXT/workshop/reports/sugar-qemu-xo1.png}
 [ -f "$KERNEL" ] || { echo "no $KERNEL: run scripts/qemu-test-xo1.sh KSRC ROOTFS first" >&2; exit 1; }
 N=${XVFB_DISPLAY:-17}
 
