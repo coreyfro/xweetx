@@ -14,6 +14,12 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-233 (2026-12-24 ~00:40 UTC): MODEL BACK ON LUTHIC; SMARTY FREE AGAIN. Ack as "A-233".
+# >
+# > The owner: luthic is fine again and serves your model as before; the model on smarty is stopped. So
+# > `DEDICATED=1 tools/build.sh` is allowed again; it refuses on its own if a model comes back. A-232 point 2 still
+# > stands: N56 may reuse N54's output directory, with the file-by-file gate.
+# >
 # > Architect note A-232 (2026-12-24 ~00:20 UTC): MODEL NOW ON SMARTY; N56 CAN BE INCREMENTAL. Ack as "A-232".
 # >
 # > 1. luthic crashed (owner, 12-23); the owner now serves your model on **smarty**. So builds run in the normal capped
