@@ -5,6 +5,19 @@ v0.1 ships modern Sugar instead, and hasn't been timed against the original OS y
 benchmark (`BENCH-REALWORLD.md`). What v0.1 already matches: the original's 16-bit display and its sound levels.
 The bench XOs have changed since (several XO-1s now; see `../workshop/reports/bench-xos.md`).*
 
+*Update 2026-12-24: the same `tools/xo-bench.sh` ran on a v0.1 candidate (`199f048b`, Python 3.14) on the main XO-1,
+2026-12-20, three runs (`../workshop/reports/k19-kernel-ab-card-2026-12-20.md`). It replaces section 2's "ours" for v0.1:*
+
+| | v0.1 candidate, 6.18 (median of 3) | OLPC 11.3 (one run, same XO) | OLPC 8.2 (one run, another XO) |
+|---|---|---|---|
+| Python loop | 8.01 s | 10.80 s | 10.25 s |
+| Python start, 5 times | 2.12 s | 1.87 s | 0.55 s |
+| awk loop | 52.69 s | 8.84 s | 8.68 s |
+| md5 / sha1 / sha256, 64 MB | 5.58 / 12.39 / 17.77 s | 2.77 / 6.95 / 12.80 s | 3.10 / 7.75 / 12.91 s |
+| dd from /dev/zero | 1003 MB/s | 576 MB/s | 1044 MB/s |
+
+*So "Python starts faster" was true of the early Python 2 build only, and the `dd` gain disappears against 8.2.*
+
 *Written 2026-12-06 by the architect at the owner's request. Every number here was measured on the real XO-1 (our
 main unit, serial redacted in the recon), none in a VM: QEMU is only used to check that things start.*
 

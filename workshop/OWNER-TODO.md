@@ -66,7 +66,7 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 
 ## 2b. Real-world benchmark (your idea, 2026-12-21)
 
-- **O21: original OS vs ours on your second XO-1**, `docs/BENCH-REALWORLD.md`. About 2.5 hours, phone video. Write
+- **O21: original OS vs ours on your second XO-1**, `docs/BENCH-REALWORLD.md`. About 2.5 hours, phone video. **There is now a short version, about an hour (boot, launches, shutdown); start with that.** Use the v0.1 release card, not the rehearsal image. Write
   the rehearsal image to the Ultra 32 A1 card first. The test file is ready: copy `bench/realworld/test.pdf` from
   the repo onto any USB stick (12 pages, checked).
 

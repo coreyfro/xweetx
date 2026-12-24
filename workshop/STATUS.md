@@ -73,6 +73,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Speed against the original OS (12-24):** the public page quoted two gains from the early Python 2 build; the v0.1 candidate doesn't show them against both old releases, so `docs/WHATS-INSIDE.md` now gives the newer, mixed numbers. Boot and launches were never timed on the original; `docs/BENCH-REALWORLD.md` has a one-hour version of that test.
 - **Rebuilding v0.1 from the public instructions (12-24, W2):** the scripts that cut the release are now in `tools/release/`, and a from-scratch build following `docs/BUILDING.md` to the letter is running on smarty, in its own folder. It has already found and fixed one confusing step.
 - **Invitations (12-24, N48):** an invitation reaches the other virtual XO but never shows on its screen. N59 looks for why (v0.2).
 - **Sharing, the honest picture (12-24, N48):** on two virtual XOs, Chat works both ways. Write joins, but typed text doesn't cross, most likely because our AbiWord is built without its sharing plugin. Adding it is N58, for v0.2. v0.1 never promised sharing, so nothing changes for the release.

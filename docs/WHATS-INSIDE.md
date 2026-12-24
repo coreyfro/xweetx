@@ -22,10 +22,11 @@ OpenGL.
 | Sugar | Home, the Journal (keeps its entries through a power cut, tested on a virtual XO), Terminal, Read, Write, Chat, TurtleBlocks; Shutdown from the menu (Restart too, tested on a virtual XO only) | - |
 
 **Against the original OLPC OS:** v0.1 uses the same display mode and sound levels as OLPC's own images. With Sugar
-idle at Home, about 150 MB of the XO's 256 MB stays available. We don't claim "faster" for v0.1 until a fair
-head-to-head on everyday tasks is done ([`docs/BENCH-REALWORLD.md`](BENCH-REALWORLD.md)). The first numbers, from
-2026-12-06 on an early classic-Sugar build (not v0.1): Python started about 40% faster and memory throughput was about
-1.8 times stock's, while BusyBox's hashing and `awk` were slower than the original's full GNU tools. How all of it was
+idle at Home, about 150 MB of the XO's 256 MB stays available. We don't claim "faster" for v0.1: boot and
+activity launches have never been timed on the original for comparison ([`docs/BENCH-REALWORLD.md`](BENCH-REALWORLD.md)).
+Small benchmarks are mixed. On a v0.1 candidate (2026-12-20, medians of three, against single runs on OLPC's 11.3 and
+8.2), a plain Python loop took about a quarter less time, but starting Python was slower, hashing files took 1.4 to 2
+times as long, and `awk` about 6 times. How all of it was
 tested: [`docs/HOW-WE-TESTED.md`](HOW-WE-TESTED.md); every claim has a dated report in
 [`workshop/reports/`](../workshop/reports/).
 

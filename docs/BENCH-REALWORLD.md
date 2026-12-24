@@ -32,6 +32,12 @@ your finger presses (or the button goes down). End = the frame where the thing i
 Do **three rounds** on each system. A round starts with a power-on. Medians are what get reported, so one odd
 run doesn't matter. About 25 minutes per round, so plan on 2.5 hours for both systems.
 
+## The short version (about an hour)
+
+Three rounds on each system of rows **1, 2, 4, 5, 6, 7 and 15** only: boot, Write twice, Calculate, Paint, TurtleArt,
+shut down. Film it all; the times can be read off later. That covers what people notice first, and it is enough to say
+"faster", "slower" or "the same" for boot and launches. Between Write's two launches, just close it.
+
 ## One round (do the rows in this order)
 
 | # | Action | End point |
