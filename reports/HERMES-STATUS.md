@@ -2,6 +2,37 @@
 
 ## Resume here
 
+**UPDATE — 2026-12-23 ~17:45 PST (live chat): N56 BUILD + GATE COMPLETE. New v0.1 candidate: `output/sdimage-v02chat-c53efd97/`, image sha256 `c53efd975a70bdc0410e6756c82767bb7555f8af9b10c933dcd87fb478541a29` (source `7b4e56b`). GATE vs `60f43006`: PASS — rootfs delta EXACTLY `30-depth16.conf` added + `10-fbdev.conf.inactive` changed (one line); zero pyc code-diffs; boot identities k618/bzalt/k74/olpc.fth BYTE-IDENTICAL (A-231 "kernels as shipped in 60f43006" satisfied at the byte level); etc/shadow = pure re-salt (mechanically proven: usernames + non-hash fields identical; re-salt is a buildroot target-finalize hook, skeleton-init-common.mk:73,78-81 — impossible to be byte-stable across ANY two builds, FRESH included; N54 gate recorded the same bucket). Release re-cut to `output/release-v0.1-n56/` RUNNING now (xz -9 on 2 GB; log `build-logs/n56recut-20261223.log`).**
+
+- **Evidence:** launcher log `build-logs/n56-v02chat-20261224T010843Z.log` (BUILD_EXIT=0, all postchecks PASS incl. PRE-N56-a conf-written, PRE-N56-d os-release single-wrap, N56-a/b/c image-rootfs proofs, SHA256SUMS verify); gate run 2 (`~/n56-gate.sh sdimage-v02chat-c53efd97`) stdout + `/tmp/n56gate/rootfs-diff.txt`; busybox+linux rebuilt but byte-reproducible (neither surfaced in the rootfs diff).
+- **Gate-harness notes (for the record):** first gate run FAILed on my own artifacts (`rootfs-filecount.txt`/`.dumped-from` written INSIDE the rdump dirs) + unclassified `etc/shadow`; both fixed (bookkeeping moved to `$D/*.txt` siblings; shadow accepted ONLY with the mechanical re-salt proof asserted in-script). Run 2 verdict: PASS, clean.
+- **Next:** recut finishes → verify suite (6a-6g) → D79/D87 doc refresh + TASKS N56→done + push → **K36 on .118** (identity gate → facts@24 → smoke@24 → conf → reboot → Depth 16 + RGB 565 → smoke@16 → leave on 16) → K35 resume.
+
+N56 checklist (tick only with evidence):
+- [x] Mirror synced + build tree carries A-231's post-build.sh (worktree `xweetx-n56` @ `7b4e56b`, guard 1b sha-matched) — evidence: launch log guards
+- [x] Incremental v02chat build completed — BUILD_EXIT=0, PRE-N56-a/d pass (log `n56-v02chat-20261224T010843Z.log`)
+- [x] Image phase with explicit ALT_KERNEL_TAR + preserve/verify — preserved `sdimage-v02chat-c53efd97`; bzalt==k74, k618==release bzImage, FIRST_CLASS "618 74" (launcher postchecks)
+- [x] Gate vs `60f43006`: PASS — only the two expected files; noise buckets classified (see above)
+- [ ] Re-cut `output/release-v0.1-n56/` N51 way + verify suite 6a-6g (running)
+- [ ] D79/D87 refresh with the prescribed claim ("16-bit colour, as on OLPC's own images; about twice our 24-bit drawing speed (K31)" + way back to 24; never "faster than the original XO")
+- [ ] TASKS N56 → done + push
+
+K36 checklist:
+- [ ] Reach .118; new host key accepted under alias `xo1-118c` (`xo1-82` entry untouched); fingerprint recorded
+- [ ] Identity gate: i586/Geode, our image (os-release + build id vs `60f43006`), kernel 6.18.70; mismatch = stop
+- [ ] Agent public key appended to card's `/boot/sshkeys.pub` (sha256 both ends)
+- [ ] First-boot facts READ-ONLY before any test write: amixer Master+PCM not muted, `df -h /home` resized, clock synced, Xorg depth 24
+- [ ] Smoke @24: nine activities via K12 instrument (tracebacks 0), TurtleBlocks spiral (K31 runner), espeak-ng audible-path (exit statuses), `upower -d`
+- [ ] Write `30-depth16.conf` (exact N56 delta), reboot, verify `Depth 16` + `RGB weight 565` in Xorg log
+- [ ] Smoke @16; leave .118 on 16 (A-231 §3); report + TASKS K36 → done + push
+
+K35 (resumes after N56+K36, per A-231 §4): d16 phase → d24 phase → end on 24 → report `reports/k35-cpu-depth-2026-12-23.md`. Card state at hand-off: shipping, depth 24, lock free, harnesses intact (`/root/k31/`, `/home/olpc/k31-tools/`).
+
+## For the owner
+
+- **Hand-test card (12-24):** write it from smarty `output/release-v0.1-n56/` — the set is being finalized NOW (image `c53efd97…`, gated PASS, 16-bit per your decision A-231). Verify with its `SHA256SUMS` first. NOT `release-v0.1-n54/` (`60f43006`, depth 24 — now marked SUPERSEDED). This also satisfies N56's card-boot gate line (card writes are your lane; K36 proves the same snippet on .118 meanwhile).
+- No action needed on luthic/smarty: A-233 confirmed the model is back on luthic; I never touched either server.
+
 **UPDATE — 2026-12-23 ~17:20 PST (live chat): N56 BUILD RUNNING on smarty (DEDICATED=1, log `build-logs/n56-v02chat-20261224T010843Z.log`); all guards green; target-finalize + post-build ALREADY EXECUTED in-log. Two tool commits en route: `5074b40` (build.sh drift guard ignores worktree-location bookkeeping) and `7b4e56b` (post-build.sh os-release guard = cron-1630's fix option (a)).**
 
 - **N56 launch history:** attempt 1 (16:57) — my own idle-check grep self-matched on the unbracketed `model_server` alternative (guard's own command line); fixed (grep filtered out + an >8 GB RSS gate added; top smarty RSS is a 660 MB qemu tenant). Attempt 2 (16:58) — build.sh drift guard exit 5 on exactly three location-artifact lines (`BR2_EXTERNAL_OLPC_MODERN_PATH`, `BR2_DEFCONFIG`, external-desc comment; n54→n56 worktree); fixed in `5074b40` (both symbols joined the ignore list + both paths normalised to `<EXT>` before diff; verified natively: path-only delta passes, real option drift still caught). Attempt 3 (17:08) — GUARDS 1a/1b/1c/2/3/4 + idle verdict all OK (tree `7b4e56b`, post-build sha `f41f2dd8…`, N54 tree intact, k74 sidecar OK, 109 GB free, 52 GB avail / no model process / nothing >8 GB RSS); `make` rebuilt ONLY busybox + linux (all other stamps reused — the "minutes" prediction held); launcher will assert PRE-N56-a (conf written) + PRE-N56-d (os-release single-wrap) before the image step.
