@@ -1,10 +1,13 @@
-# K38 — the release file on a freshly written card: first-boot facts (PARTIAL — read-only legs only)
+# K38 — the release file on a freshly written card: COMPLETE
 
-**Date:** 2026-12-24 ~02:35–02:50 PST · **Run:** cron-0230 · **Card:** .152 (xo1-sys), freshly written
-by the owner from `output/release-v0.1-n57/xweetx-v0.1-xo1-sd.img.xz` (A-237). This run made **no writes to
-the card**: the owner was actively connected during the probe window, and A-237 says wait until they say
-they're done. The interactive legs (key install, K37 loopback, K12 nine-activity) are deferred and listed
-at the end.
+**Date:** 2026-12-24 ~02:35–03:10 PST · **Run:** cron-0230 · **Card:** .152 (xo1-sys), freshly written
+by the owner from `output/release-v0.1-n57/xweetx-v0.1-xo1-sd.img.xz` (A-237).
+
+Two phases: the first-boot facts were read **before anything wrote** (§3). The interactive legs then ran
+after A-239 ("K38 still runs") — the owner's own check had passed and been reported to the architect, while
+his SSH session from luthic was still open; everything disruptive was sequenced around that and the session
+state is recorded at each step (§5). The image was never touched; only runtime state, the sanctioned agent
+key, and temporary harness files (all removed, §5.5).
 
 ## 1. Host-key re-pin (A-237 §2) — done
 
@@ -60,25 +63,81 @@ at the end.
   is demonstrated on hardware, owner-triggered** (HANDTEST 8a family) — worth citing when the owner reports.
 - No espeak/arecord/aplay processes and factory-state /home at probe time: the owner had not started the
   activity-level part of their check when this run finished probing.
-- A-237: "If the owner does their own check on .152, wait until they say they're done." → this run stopped at
-  read-only facts. Zero card writes; no audio played; no activities launched; nothing left running.
+- A-237: "If the owner does their own check on .152, wait until they say they're done." → the FIRST PHASE
+  stopped at read-only facts: zero card writes, no audio, no launches. Then A-238 + A-239 landed (~02:50
+  PST): the owner's check PASSED and was reported to the architect, and "K38 still runs" → the second phase
+  (§5) ran under that standing, with the owner's still-open session recorded at every step.
 
-## 5. Remaining K38 legs (next run, gated on the owner saying they're done)
+## 5. Interactive legs — DONE (after A-239 "K38 still runs"; ~02:55–03:10 PST)
 
-- [ ] Take `xo-lock` (ships with the release image — /usr/sbin/xo-lock verified present on the card)
-- [ ] Append agent's public key to /boot/sshkeys.pub (the K38-sanctioned write)
-- [ ] Re-verify Master Mono against S40xo-mixer's 17 with no owner session (§3 deviation)
-- [ ] K37 loopback once — tail RMS near 1400 expected (stock band 1428–1431)
-- [ ] K12 nine-activity launch — tracebacks 0
-- [ ] Clean up: no harness files left on the card except agent's key; release the lock
-- [ ] Report completion + TASKS K38 → done + STATUS + push
+### 5.1 Lock + agent key (the K38-sanctioned writes)
+- `xo-lock take systems "cron-0230 K38 release-card record" --ttl 60` — acquired; released at the end (§5.5).
+- Agent ed25519 public key appended to **/boot/sshkeys.pub** (new file on the fresh card; 1 line,
+  sha256 `d41e0cc9…` verified identical local↔card) and installed to /root/.ssh/authorized_keys exactly the
+  way S49sshkeys does (`tr -d '\r'`, 600) so key auth works immediately: **BatchMode SSH end-to-end OK**.
+  (S49sshkeys re-reads /boot/sshkeys.pub at every boot, so the key survives reboots; if the file were ever
+  removed, S49sshkeys deletes authorized_keys — the documented behavior.)
+
+### 5.2 K37 loopback — ONE run, audible, unit-level caveat
+Method byte-identical to K37: same stimulus text regenerated with the card's own espeak-ng →
+**`k38-test.wav` is BYTE-IDENTICAL to K37's `k37-test.wav`** (sha `ff63e576…`, 5.60 s; note K37's report
+says "7.7 s" — the preserved K37 WAV is actually 5.60 s, a documentation slip there, not here). Capture set
+as stock first (Switch on,on; Volume 15,15; Mic Select 0; Mic Boost off). Playback values restored to the
+S40xo-mixer boot intent at runtime (K37 s-set precedent) because Master Mono was found at 25 instead of 17
+(§3 deviation) — all five csets verified by cget before the run. arecord 6 s stereo S16_LE 16 kHz, aplay
+1 s in; both rcs 0; WAV sha `fb481d29…` identical card↔Pi.
+
+| | tail RMS (t≥2 s) ch0/ch1 | verdict |
+|---|---|---|
+| K37 stock band on **.118** | 1428–1431 (n57 leg: 1426/1425) | reference |
+| **K38 on .152 (this run)** | **930.4 / 932.9** | AUDIBLE — 20× the 45.5 no-playback floor, above the 329 master-off ceiling |
+
+- The stimulus is provably identical, capture settings identical, playback values identical → the ~35 %
+  lower level is **unit-to-unit hardware variation** (mic/speaker coupling between the two XO-1s), not a
+  file defect. rms_all (6636) sits mid-K37-range (6568–6750), so the capture chain behaves the same.
+- A-238's added check also done: the exact corrected hand-test line `espeak-ng -w /tmp/h.wav "hello" &&
+  aplay /tmp/h.wav` → **rc=***, WAV 31,640 B. The owner already confirmed audibility by ear on this very
+  card (A-239); this is the instrumental corroboration.
+- Owner-session state at run time recorded in the evidence (his luthic session still open; audio played —
+  he had already run the same aplay line himself during his check, so nothing surprising).
+
+### 5.3 K12 nine-activity launch — 9/9 first-attempt HIT, tracebacks 0
+Instrument: `tools/d67-k12-guest.sh` sha `e6af1010…` — byte-identical to the one K36 ran. First attempt
+FAILed on staging (tools under /root/d67-tools are unreadable by the session user, which the script's
+session_env step requires) — restaged to /tmp/d67-tools per the K31/K36 precedent and re-run; the failed
+run's line is preserved in the pulled run.log. Results (label `k38-n57`, CSV sha in meta):
+
+- **All nine HIT on attempt 1**: Calculate 15.21 s, Chat 14.22, Maze 14.41, Memorize 14.49, Paint 14.62,
+  Read 14.71, Terminal 14.47, TurtleBlocks 18.73 (biggest bundle, pss 30.4 MB), Write 15.00.
+- S1 smoke: **tracebacks=0**, identity i586, jarabe=1, sugar_procs=1.
+- Imports 6.55–6.76 s rc=*** — matches K36's d16 band (6.51–6.65); LAYOUT .pyc=140 .so=0 .py=0
+  (bytecode flavor, as shipped); S0 anchor: zram 4096/63/20480, mem_avail ~157 MB idle.
+- Evidence pulled: `k12-k38-n57.csv`, `k12-run.log`, `k12-meta.txt`, `k12-console.log`,
+  `k12-importtime-sugar3.log`, `k12-S0-anchor.txt`, `k12-S1-smoke.txt`.
+
+### 5.4 No reboot (deliberate)
+The owner's luthic session was still ESTABLISHED throughout (~35 min), so the card was NOT power-cycled:
+a reboot would have cut a possibly-live session. Consequence, recorded: capture controls remain at the
+stock test values (15,15/on) instead of boot defaults; **playback values are exactly the S40xo-mixer boot
+intent (verified by cget)**, and no mixer state is persistent (the image has no alsactl/asound.state), so
+the next boot resets everything anyway. The written card content was never touched.
+
+### 5.5 Clean-up — verified (K38: no harness files left except the agent's key)
+Removed and verified gone: /root/d67-tools, /root/d67-k12, /tmp/d67-tools, /tmp/.d67-session.env, all
+/tmp/k38-* and /tmp/h.wav. /tmp now holds only system files (Xorg log, avahi-autoipd, dbus, fontconfig,
+growhome.log — all pre-existing). Present and intended: /boot/sshkeys.pub + /root/.ssh/authorized_keys
+(1 line each). xo-lock released ("was systems"). Post-clean health: same boot_id (no reboot), jarabe up.
 
 ## 6. Evidence
 
-`reports/k38-evidence-2026-12-24/` (raw SSH captures, Pi side):
+`reports/k38-evidence-2026-12-24/` (raw captures, Pi side):
 - `identity-firstboot-probe.txt` — identity gate + boot id + mixer
 - `deeper-facts-probe.txt` — S40xo-mixer contents, Xorg log search, df, chrony, ps, home listing
 - `firstboot-logs-probe.txt` — xo-log head/tail, reboot/power grep, Xorg search, bash histories
 - `shutdown-sequence-probe.txt` — the N50 shutdown sequence, boot-2 boundary, Xorg depth, live sessions
+- `loopback-run.txt` — the full loopback transcript (pre-run mixer, cset verifies, rcs, shas)
+- `k38-run1.wav`, `k38-test.wav` — recording + stimulus (stimulus byte-identical to K37's)
+- `k12-k38-n57.csv`, `k12-run.log`, `k12-meta.txt`, `k12-console.log`, `k12-importtime-sugar3.log`,
+  `k12-S0-anchor.txt`, `k12-S1-smoke.txt` — K12 run evidence
 
 Old host key backup: `~/.ssh/known_hosts.152-pre-k38-backup-20261224.txt` (Pi side, not in repo).

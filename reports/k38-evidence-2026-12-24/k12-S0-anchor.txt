@@ -1,0 +1,118 @@
+--- S0 2026-12-24T10:59:17Z
+MemTotal:         229456 kB
+MemFree:           25124 kB
+MemAvailable:     157264 kB
+Buffers:           13184 kB
+Cached:           123872 kB
+SwapCached:            0 kB
+Active:            59672 kB
+Inactive:         129500 kB
+Active(anon):       1004 kB
+Inactive(anon):    52256 kB
+Active(file):      58668 kB
+Inactive(file):    77244 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:        114724 kB
+SwapFree:         114724 kB
+Dirty:                36 kB
+Writeback:             0 kB
+AnonPages:         52172 kB
+Mapped:            56068 kB
+Shmem:              1140 kB
+KReclaimable:       4868 kB
+Slab:               9784 kB
+SReclaimable:       4868 kB
+SUnreclaim:         4916 kB
+KernelStack:         792 kB
+PageTables:          976 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:      229452 kB
+Committed_AS:      63956 kB
+VmallocTotal:     782328 kB
+VmallocUsed:         456 kB
+VmallocChunk:          0 kB
+Percpu:               32 kB
+Balloon:               0 kB
+DirectMap4k:       28672 kB
+DirectMap4M:      212992 kB
+zram0 mm_stat (orig compr used): 4096 63 20480
+PID   USER     COMMAND
+    1 root     init
+    2 root     [kthreadd]
+    3 root     [pool_workqueue_]
+    4 root     [kworker/R-slub_]
+    5 root     [kworker/R-netns]
+    7 root     [kworker/0:0H-mm]
+    8 root     [kworker/0:1-eve]
+   10 root     [kworker/R-mm_pe]
+   11 root     [ksoftirqd/0]
+   12 root     [kworker/R-vmap_]
+   13 root     [kworker/R-vmap_]
+   14 root     [kdevtmpfs]
+   15 root     [kworker/R-inet_]
+   16 root     [oom_reaper]
+   17 root     [kworker/R-write]
+   18 root     [kworker/R-kbloc]
+   19 root     [kworker/R-cfg80]
+   20 root     [kswapd0]
+   21 root     [hwrng]
+   22 root     [kworker/u4:1-fl]
+   23 root     [kworker/u5:0]
+   25 root     [kworker/R-sdhci]
+   28 root     [irq/11-mmc0]
+   31 root     [kworker/R-mld]
+   32 root     [kworker/R-ipv6_]
+   36 root     [kworker/R-mmc_c]
+   39 root     [jbd2/mmcblk0p2-]
+   40 root     [kworker/R-ext4-]
+   41 root     [ext4lazyinit]
+   46 root     [jbd2/mmcblk0p3-]
+   47 root     [kworker/R-ext4-]
+   87 root     /sbin/syslogd -n -O /var/lib/xo-log/messages -s 256 -b 4
+   91 root     /sbin/klogd -n
+  121 root     [scsi_eh_0]
+  122 root     [kworker/R-scsi_]
+  123 root     [usb-storage]
+  124 root     [kworker/u4:2-wr]
+  155 root     /sbin/udevd
+  199 dbus     /usr/bin/dbus-daemon --system --syslog
+  219 root     /usr/bin/Xorg :0.0 vt01 -s 0 -noreset -allowMouseOpenFail
+  228 root     /usr/sbin/NetworkManager --pid-file=/var/run/NetworkManager.pid
+  235 chrony   /usr/sbin/chronyd
+  244 avahi    avahi-daemon: running [xo.local]
+  245 avahi    avahi-daemon: chroot helper
+  252 root     /usr/sbin/dropbear -R
+  256 root     {xweetx-session} /bin/sh /usr/bin/xweetx-session
+  257 root     /sbin/getty -L tty2 0 vt100
+  259 root     /bin/sh -l
+  285 olpc     python3 -m jarabe.main
+  289 olpc     dbus-launch --exit-with-session sugar
+  291 olpc     /usr/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --session
+  299 root     /usr/sbin/wpa_supplicant -u
+  357 olpc     /usr/libexec/at-spi-bus-launcher
+  362 olpc     /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/home/olpc/.cache/at-spi/bus_0
+  370 root     [lbs_main]
+  371 root     [kworker/R-lbs_w]
+  379 olpc     metacity --no-force-fullscreen --no-composite
+  387 olpc     /usr/libexec/at-spi2-registryd --use-gnome-session
+  394 olpc     /usr/libexec/mission-control-5
+  398 olpc     /usr/libexec/telepathy-salut
+  417 olpc     python3 /usr/bin/datastore-service
+  423 root     /usr/libexec/upowerd
+  456 root     /usr/sbin/dropbear -R -2 9
+  457 root     -sh
+  507 root     [kworker/u4:3]
+  526 root     [kworker/0:0-eve]
+  528 root     [kworker/0:1H-kb]
+  605 root     [kworker/0:2H-kb]
+  654 root     [kworker/0:2-eve]
+  675 root     [kworker/0:3]
+  682 root     /usr/sbin/dropbear -R -2 9
+  683 root     sh -c cd /root && nohup env K12_LABEL=k38-n57 K12_TOOLS=/tmp/d67-tools sh /root/d67-tools/d67-k12-guest.sh > /tmp/k38-k12-console.log 2>&1 & echo "restarted pid $!"; sleep 20; tail -6 /tmp/k38-k12-console.log
+  684 root     sh /root/d67-tools/d67-k12-guest.sh
+  685 root     sleep 20
+  738 root     ps w
