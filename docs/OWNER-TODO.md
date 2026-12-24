@@ -29,7 +29,7 @@ message). Then: 12-23 write the new card and hand-test it (~45 min); 12-24 creat
   `output/release-v0.1-n57/`; the n56/n54 folders are marked SUPERSEDED and kept). You recheck 2, 4, 9 and 10 on
   a card written from it, and expect `Depth 16` in Xorg's log — slightly less-smooth colour is the design, not a
   fault; the way back to 24-bit is deleting `/etc/X11/xorg.conf.d/30-depth16.conf` and rebooting. Line 7a
-  (`espeak-ng "hello"` right after boot) is the sound check: it FAILED on n56 (K37 measured the booted state
+  (`espeak-ng -w /tmp/h.wav "hello" && aplay /tmp/h.wav` right after boot; plain `espeak-ng "hello"` is silent by design, the CLI has no audio backend, A-238) is the sound check: it FAILED on n56 (K37 measured the booted state
   silent) and passes by measurement on n57 (K37/N57 on .118); your ear confirms it on the final card. Per A-223 §3 you may write the hand-test card directly from the preserved
   image `output/sdimage-v02chat-c3031f8f/beetx-v02chat-xo1.img` — the round-trip proof makes it byte-identical
   to what the release `.img.xz` decompresses to.
