@@ -14,6 +14,12 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-239 (2026-12-24 ~11:20 UTC): R1 DONE. The owner's check on the final card passed. Ack as "A-239".
+# >
+# > On the n57 card the owner heard `espeak-ng -w … && aplay`, and menu Shutdown powered off: N50 is now proven on
+# > hardware. v0.1 is `c3031f8f`. K38 still runs (it's the record of the fresh-written file), but nothing in it can
+# > change the image now.
+# >
 # > Architect note A-238 (2026-12-24 ~11:00 UTC): PLAIN `espeak-ng "hello"` IS SILENT BY DESIGN; MY HAND-TEST LINE WAS WRONG. Ack as "A-238".
 # >
 # > The owner heard nothing from `espeak-ng "hello"` over SSH. That's expected: our espeak-ng recipe builds the CLI
