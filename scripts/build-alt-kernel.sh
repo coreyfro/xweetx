@@ -29,7 +29,10 @@ BR=$(cd "${4:-$(dirname "$EXT")/buildroot}" && pwd)
 case "$TAG" in *[!A-Za-z0-9]*|"") echo "TAG: letters and digits only" >&2; exit 2 ;; esac
 [ ${#TAG} -le 7 ] || { echo "TAG: 7 characters or fewer (8.3 file name k<TAG>.<board>)" >&2; exit 2; }
 
-H=${ALT_KERNEL_HOST_DIR:-$BR/output/$BOARD/host}
+# W2 rehearsal finding (2026-12-24): a RELATIVE ALT_KERNEL_HOST_DIR broke the kernel's
+# configure ("C compiler ... not found") because make runs the check from the build dir;
+# normalise to absolute like KSRC/BR above. The documented relative-path invocation stays valid.
+H=$(cd "${ALT_KERNEL_HOST_DIR:-$BR/output/$BOARD/host}" && pwd)
 case $BOARD in
   xo1) ARCH=x86; CROSS=$H/bin/i586-buildroot-linux-musl-;  BASE=allnoconfig
        FRAGS="$EXT/board/xo1/linux-base.fragment $EXT/board/common/linux-common.fragment $EXT/board/xo1/linux.fragment"
