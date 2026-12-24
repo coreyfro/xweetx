@@ -154,8 +154,14 @@ SEOF
     rm -f "$T/etc/init.d/S36gconf-schemas"
 fi
 # The OS is BEETX (SPEC, 2026-12-06): name it in os-release; ID stays buildroot (what tools key on).
+# The PRETTY_NAME wrap is guarded: buildroot's target-finalize regenerates a pristine os-release before
+# every post-build run, but an incremental re-run over an already-processed tree (N56/A-232) must never
+# double-wrap ("BEETX (BEETX (...))" -- cron-1630's finding, 2026-12-23 16:54 PST). First-run output
+# is byte-identical to the unguarded sed (the guard only skips an already-wrapped value).
 if [ -f "$T/usr/lib/os-release" ]; then
-    sed -i -e 's/^NAME=.*/NAME="BEETX"/' -e 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/PRETTY_NAME="BEETX (\1)"/' "$T/usr/lib/os-release"
+    sed -i -e 's/^NAME=.*/NAME="BEETX"/' "$T/usr/lib/os-release"
+    grep -q '^PRETTY_NAME="BEETX (' "$T/usr/lib/os-release" || \
+        sed -i -e 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/PRETTY_NAME="BEETX (\1)"/' "$T/usr/lib/os-release"
 fi
 # GSettings schemas are compiled by Buildroot's libglib2 hook, from staging; external.mk (OLPC_STAGE_TARGET_SCHEMAS)
 # copies the target-only schema XMLs there first. (A compile step here never ran: by the time post-build scripts run,
