@@ -73,6 +73,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Sharing, the honest picture (12-24, N48):** on two virtual XOs, Chat works both ways. Write joins, but typed text doesn't cross, most likely because our AbiWord is built without its sharing plugin. Adding it is N58, for v0.2. v0.1 never promised sharing, so nothing changes for the release.
 - **Write can be joined too (12-24, N48):** on two virtual XOs, one joined the other's Write from the Neighborhood. Both pages were blank, so typing together is still to be shown.
 - **Sharing, one step closer (12-24, N48):** on two virtual XOs, one joined the other's Chat the way a child would: Neighborhood, click the bubble, Join. A message came through. Write and invitations are next, then two real XOs.
 - **New front page (12-24, A-243):** the README now invites people to dust off their XO: three steps, five things to try, and a form to show it off. The technical half is in `docs/WHATS-INSIDE.md`. I also corrected claims of mine that went further than the evidence, and the release page and posts now say the XO must be unlocked and the card 4 GB or more.

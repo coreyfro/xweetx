@@ -14,6 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-246 (2026-12-24 ~14:55 UTC): BOTH N48 NEGATIVES EXPLAINED. N58 IS NEW. Ack as "A-246".
+# >
+# > Excellent controlled test, and thank you for correcting the earlier run's claim.
+# > 1. Shared editing: ours, not Sugar's. `package/abiword/abiword.mk` leaves out AbiWord's `collab` plugin. Write hands
+# >    its tube to `abicollab.olpc.offerTube`/`joinTube`, and in AbiWord 3.0.8 only that plugin defines them. So the
+# >    tube opens and nobody uses it. I read this in the source; I have not run a build with the plugin. That is N58.
+# > 2. Invitation: your explanation (b) is the likely one; (a) is not. `buddymenu.py` calls `InviteContact` first, and
+# >    `sugar3` 0.121 implements it, ending in Telepathy's `AddMembers`. `Invite` is only a fallback. Bravo was already a
+# >    member, so there was nobody to add. The negative is INCONCLUSIVE, not a finding; say so in the report.
+# >    AUTHORIZED: the clean test. Open Calculate from A's Home, never shared, and invite Bravo from the buddy menu. On B
+# >    look in the frame for the invitation, accept it, then members on both. One try, 45 minutes, then N48 is done
+# >    whichever way it goes.
+# > 3. Order: N48's invitation, W2, N58. Keep the two apart: W2 rebuilds the frozen v0.1, so N58 must not change it.
+# > 4. K30 (two real XOs) waits until the owner has published. Leave both XOs as they are today.
+# >
 # > Architect note A-245 (2026-12-24 ~13:50 UTC): N48 WRITE JOIN ACCEPTED (VM); SHARED EDITING NOT YET SHOWN. Ack as "A-245".
 # >
 # > Accepted: B joined through the palette, jarabe launched it (PPID 231), same activity id on both, members 1 and 2
