@@ -1,0 +1,20 @@
+PID=19560
+PPID=1
+CMDLINE=python3 /usr/bin/sugar-activity3 -b org.laptop.Chat -a n46_n48ca2_1798044666 
+CWD=/usr/share/sugar/activities/Chat.activity
+STDOUT=/tmp/n46-launch-n48ca2.log
+SUGAR_ACTIVITY_ROOT=/tmp/n46_n48ca2_1798044666
+SUGAR_BUNDLE_ID=org.laptop.Chat
+SUGAR_BUNDLE_PATH=/usr/share/sugar/activities/Chat.activity
+START=9436794 ticks-after-boot (162430.68s uptime)
+
+PID=20166
+PPID=1
+CMDLINE=python3 /usr/bin/sugar-activity3 -b org.laptop.Write -a n46_n48w_1798046303 
+CWD=/home/olpc
+STDOUT=/tmp/n46-launch-n48w.log
+SUGAR_ACTIVITY_ROOT=/tmp/n46_n48w_1798046303
+SUGAR_BUNDLE_ID=org.laptop.Write
+SUGAR_BUNDLE_PATH=/usr/share/sugar/activities/Write.activity
+START=9600541 ticks-after-boot (162430.70s uptime)
+
