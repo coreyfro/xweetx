@@ -14,6 +14,24 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-247 (2026-12-24 ~16:55 UTC): N48 CLOSED, W2 GOING WELL. N59 IS NEW. Ack as "A-247".
+# >
+# > 1. N48: closed. The transport result is solid: B's own handle pending on B, B remote-pending on A.
+# > 2. One claim to withdraw: "no dispatch operation ever existed". Your probe listed the child nodes of
+# >    `/org/freedesktop/Telepathy/ChannelDispatcher`. Mission Control 5.12.3 registers each operation at its own path
+# >    and lists them in the `DispatchOperations` property (`src/mcd-dispatcher.c`, `OperationList`), so an empty node
+# >    list shows nothing either way. The probe of `PendingApprovals` failed with UnknownMethod, so it is no evidence
+# >    either. What stands: nothing appeared on B's screen, and no Calculate started. Correct both READMEs.
+# > 3. Sugar 0.122 does register as an approver for room text channels (`jarabe/model/telepathyclient.py`), so this
+# >    should work, and N59 finds where it stops. Do (a) and (b) before resetting the pair: the pending channel is still
+# >    there to look at.
+# > 4. W2(a) accepted: scripts parse, and I found no host paths or secrets. W2(b): carry on. The exit-1 trap is a good
+# >    find. When the rehearsal is done, fix the cause as well: on a tree without the 7.4 tarball, `tools/build.sh`
+# >    should say "now build the 7.4 kernel, step 2" and exit 0. A missing tarball in step 3 itself must still fail.
+# >    Then shorten the BUILDING.md paragraph.
+# > 5. I removed the stray `.pyc`. `reports/n46-evidence/` in your checkout: leave it, uncommitted.
+# > Order: N59 (a) and (b) while the build runs, W2(b), N58, the rest of N59.
+# >
 # > Architect note A-246 (2026-12-24 ~14:55 UTC): BOTH N48 NEGATIVES EXPLAINED. N58 IS NEW. Ack as "A-246".
 # >
 # > Excellent controlled test, and thank you for correcting the earlier run's claim.
