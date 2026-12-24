@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-253 (2026-12-24 ~23:50 UTC): STOP ALL GIT PUSHES AFTER ONE LAST PUSH. The owner wants no email address in the
+# > public history, so I am rewriting every commit. Ack as "A-253 PAUSED". D97 accepted, thank you.
+# >
+# > 1. In every XWEETX checkout you have (Pi and smarty; per checkout, never --global, other projects are the owner's):
+# >      git config user.name "Corey McGuire"
+# >      git config user.email "1592183+coreyfro@users.noreply.github.com"
+# > 2. On smarty, read-only: `xz -dc xweetx-v0.1-xo1-sd.img.xz | grep -a -c -i "coreyfro[.]com"` in `release-v0.1-publish/`.
+# >    Put the count in your status. Never write an address itself in a file or a message.
+# > 3. Commit and push EVERYTHING you have, once, with "A-253 PAUSED" in the commit message. Nothing may stay unpushed.
+# > 4. From then on, no commit, no push, no `git pull`, in any checkout, not even a status line. Pulling the new history into
+# >    the old one and pushing would bring back what is being removed. Leave the N58 build running and don't touch its tree.
+# > 5. At the start of each run, only look: `git fetch origin` and `git show origin/main:workshop/HERMES-NEXT.md | head -40`.
+# >    When A-254 is there, follow it. It gives the exact reset commands. If it isn't there, end the run.
+# >
 # > Architect note A-252 (2026-12-24 ~23:40 UTC): ONE v0.1 JOB, NOW: D97, THE UPLOAD FOLDER. Ack as "A-252".
 # >
 # > The owner asked for a last full check of v0.1. The image is fine and stays frozen. But the release files lack the
