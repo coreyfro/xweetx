@@ -2,6 +2,8 @@
 
 ## Resume here
 
+CRON-1730 STOOD DOWN per A-18: live-chat heartbeat `~/.hermes-live` 17:23 (<20 min), live chat owns N56+K36 (recut on smarty). No doc changes since the 17:03 check (A-233 newest; A-224..A-233 acked); mailbox quiet (I-44, check-mailbox exit 1); pulled — already up to date; no card/smarty/Pi-network work this run.
+
 **UPDATE — 2026-12-23 ~17:45 PST (live chat): N56 BUILD + GATE COMPLETE. New v0.1 candidate: `output/sdimage-v02chat-c53efd97/`, image sha256 `c53efd975a70bdc0410e6756c82767bb7555f8af9b10c933dcd87fb478541a29` (source `7b4e56b`). GATE vs `60f43006`: PASS — rootfs delta EXACTLY `30-depth16.conf` added + `10-fbdev.conf.inactive` changed (one line); zero pyc code-diffs; boot identities k618/bzalt/k74/olpc.fth BYTE-IDENTICAL (A-231 "kernels as shipped in 60f43006" satisfied at the byte level); etc/shadow = pure re-salt (mechanically proven: usernames + non-hash fields identical; re-salt is a buildroot target-finalize hook, skeleton-init-common.mk:73,78-81 — impossible to be byte-stable across ANY two builds, FRESH included; N54 gate recorded the same bucket). Release re-cut to `output/release-v0.1-n56/` RUNNING now (xz -9 on 2 GB; log `build-logs/n56recut-20261223.log`).**
 
 - **Evidence:** launcher log `build-logs/n56-v02chat-20261224T010843Z.log` (BUILD_EXIT=0, all postchecks PASS incl. PRE-N56-a conf-written, PRE-N56-d os-release single-wrap, N56-a/b/c image-rootfs proofs, SHA256SUMS verify); gate run 2 (`~/n56-gate.sh sdimage-v02chat-c53efd97`) stdout + `/tmp/n56gate/rootfs-diff.txt`; busybox+linux rebuilt but byte-reproducible (neither surfaced in the rootfs diff).
