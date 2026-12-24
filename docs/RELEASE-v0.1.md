@@ -56,18 +56,20 @@ may also be written directly from the preserved image**
 `output/sdimage-v02chat-60f43006/beetx-v02chat-xo1.img` — the round-trip proof makes the two
 byte-identical. §1/§2 below carry the new identities; the `651d816f` history stays as history.
 
+**Refreshed 2026-12-23 (N56 re-cut, per A-231):** the candidate moves from `60f43006` (N54) to **`c53efd97` (N56)** — the same N54 shape plus **16-bit colour** (owner decision: "16 bit and tested kernels only"). The change is one post-build step: `/etc/X11/xorg.conf.d/30-depth16.conf` (geode driver, DefaultDepth 16) plus one line in the fbdev fallback note naming the revert. The file-by-file gate against `60f43006` proves the rootfs delta is EXACTLY those two files: zero pyc code-diffs, and the boot partition (k618.xo1, bzalt.xo1, k74.xo1, olpc.fth) is **byte-identical**, so the kernels are "exactly as shipped in 60f43006" at the byte level (smarty `/tmp/n56gate/` + `rootfs-diff.txt`; launcher log `build-logs/n56-v02chat-20261224T010843Z.log` — busybox and the kernel were rebuilt but produced byte-identical output). The release files were re-cut into **`output/release-v0.1-n56/`** (the `release-v0.1-n54/` set is marked SUPERSEDED and kept — nothing deleted); the new `.xz` round-trips byte-exact to `c53efd97…` (`build-logs/n56recut-20261223.log` §6b). **The 12-24 hand-test card is written from `output/release-v0.1-n56/`** (or the preserved image `output/sdimage-v02chat-c53efd97/beetx-v02chat-xo1.img` — the round-trip proof makes the two byte-identical). Expect `Depth 16` in Xorg's log on first boot — that is the change, not a regression; the way back to 24-bit is deleting the conf and rebooting. §1/§2 below carry the new identities; the `60f43006` history stays as history.
+
 ## 1. The image
 
 | | |
 |---|---|
-| Release file (what you write) | `xweetx-v0.1-xo1-sd.img.xz` — sha256 `e36c2ba169ba0aa9af64f2fe538d0d207e0b389cf29ef7423f044aa1d32399d4`, 84,987,952 bytes |
-| Decompressed image | `beetx-v02chat-xo1.img`, sha256 `60f43006dc0ec7d69d62d5d921dd455df2d9fc6012834e32ce026f0b27ceb726` (sha8 `60f43006`), 2,017,460,224 bytes (1.88 GiB) — round-trip proven exact (N54 re-cut §6b) |
-| Where it lives | smarty: `~/Build/Apps/buildroot/output/release-v0.1-n54/` (release dir, own unsigned `SHA256SUMS` — publish as is, A-219); source of record `output/sdimage-v02chat-60f43006/` (PRESERVED dir, own SHA256SUMS); the older `output/release-v0.1-n53/` and `output/release-v0.1/` sets are SUPERSEDED (markers inside, kept) |
-| Built | N54, 2026-12-23, smarty (N53 shape + sugar-activity-turtleart 0002 ast.Constant fix, A-224; `LICENSES.txt` restored by the N54R image-step re-run after the first build's launcher omitted the A-205 chain); report `reports/n54-tb-astconstant-respin-2026-12-23.md`; re-cut log smarty `build-logs/n54recut-20261223.log`; previous cut `reports/n53-bootmute-respin-2026-12-23.md` (superseded set) |
+| Release file (what you write) | `xweetx-v0.1-xo1-sd.img.xz` — sha256 `7af66d494cb63969b611d20da0d9a3cd39022cf0dff788967d0132d5c3191247`, 84,991,252 bytes |
+| Decompressed image | `beetx-v02chat-xo1.img`, sha256 `c53efd975a70bdc0410e6756c82767bb7555f8af9b10c933dcd87fb478541a29` (sha8 `c53efd97`), 2,017,460,224 bytes (1.88 GiB) — round-trip proven exact (N56 re-cut §6b) |
+| Where it lives | smarty: `~/Build/Apps/buildroot/output/release-v0.1-n56/` (release dir, own unsigned `SHA256SUMS` — publish as is, A-219); source of record `output/sdimage-v02chat-c53efd97/` (PRESERVED dir, own SHA256SUMS); the older `output/release-v0.1-n54/`, `output/release-v0.1-n53/` and `output/release-v0.1/` sets are SUPERSEDED (markers inside, kept) |
+| Built | N56, 2026-12-23, smarty tree `xo1-v02chat` (incremental from the N54R tree per A-232; worktree `xweetx-n56` @ `7b4e56b`; N54 shape + 16-bit colour per A-231, post-build sha `f41f2dd8…`); report `reports/n56-depth16-respin-2026-12-23.md`; launcher log smarty `build-logs/n56-v02chat-20261224T010843Z.log`; re-cut log `build-logs/n56recut-20261223.log`; previous cut `reports/n54-tb-astconstant-respin-2026-12-23.md` (superseded set) |
 
-**Write from the release dir** (`output/release-v0.1-n54/`, the `.img.xz`) — never the unsuffixed
+**Write from the release dir** (`output/release-v0.1-n56/`, the `.img.xz`) — never the unsuffixed
 `sdimage-v02chat/` dir, which future builds overwrite. Per A-223 §3 the preserved image
-`sdimage-v02chat-60f43006/beetx-v02chat-xo1.img` is byte-identical to what the `.xz` decompresses
+`sdimage-v02chat-c53efd97/beetx-v02chat-xo1.img` is byte-identical to what the `.xz` decompresses
 to, so it is a proven-equivalent write source for the hand-test card.
 
 Self-contained: one file, whole card. Any card **at least 2,017,460,224 bytes** takes it (a 4 GB
