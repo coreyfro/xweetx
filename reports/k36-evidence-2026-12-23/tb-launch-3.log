@@ -1,0 +1,16 @@
+1798080340.852166 ERROR turtleart-activity: org.freedesktop.DBus.Error.FileNotFound: Failed to connect to socket /tmp/dbus-kSTBJWSPr1: No such file or directory
+Traceback (most recent call last):
+  File "/usr/bin/sugar-activity3", line 5, in <module>
+    activityinstance.main()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activityinstance.py", line 224, in main
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activityinstance.py", line 52, in create_activity_instance
+  File "/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArtActivity.py", line 122, in __init__
+    self._setup_extra_controls()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArtActivity.py", line 891, in _setup_extra_controls
+    self.stop_button = StopButton(self)
+                       ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/widgets.py", line 92, in __init__
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 485, in add_stop_button
+AttributeError: 'TurtleArtActivity' object has no attribute '_stop_buttons'

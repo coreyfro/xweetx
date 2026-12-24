@@ -1,0 +1,7 @@
+label=k36-d16
+date_utc=2026-12-24T02:41:48Z
+uname=Linux xo 6.18.70-olpcmodern #1 Wed Dec 23 04:01:21 PST 2026 i586 GNU/Linux
+boot_id=a1879679-081e-427c-ba2a-da176d8254f8
+knobs: K12_TOOLS=/home/olpc/k31-tools K12_LAUNCH_TIMEOUT=240 K12_SETTLE=5
+acts=Calculate Chat Maze Memorize Paint Read Terminal TurtleBlocks Write
+sugar3_layout: so=0 py=0 pyc=140 (under /usr/lib/python3.14/site-packages)

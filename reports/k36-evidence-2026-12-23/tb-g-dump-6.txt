@@ -1,0 +1,190 @@
+N frame 0 0 1200 900 TurtleBlocks Activity
+N filler 0 0 1200 900 
+N filler 0 0 1200 144 
+N panel 0 0 1200 69 
+N panel 0 0 1200 69 
+N tool bar 75 0 1050 69 
+N panel 75 0 69 69 
+N button 75 0 69 69 
+N panel 144 0 69 69 
+N button 144 0 69 69 Edit
+N panel 213 0 69 69 
+N button 213 0 69 69 View
+N panel 282 0 69 69 
+N button 282 0 69 69 
+N panel 351 0 69 69 
+N button 351 0 69 69 Clean
+N panel 420 0 69 69 
+N button 420 0 69 69 Run
+N panel 489 0 69 69 
+N button 489 0 69 69 Step
+N panel 558 0 69 69 
+N button 558 0 69 69 Hide blocks
+N panel 627 0 69 69 
+N panel 627 0 69 69 
+N button 627 0 69 69 Help
+N panel 696 0 26 69 
+N panel 722 0 69 69 
+N button 722 0 69 69 Load example
+N panel 791 0 265 69 
+N panel 1056 0 69 69 
+N button 1056 0 69 69 Stop
+N panel 0 69 1200 75 
+N panel 0 69 1200 75 
+N tool bar 75 69 1050 75 
+N panel 75 69 69 75 
+N radio button 75 69 69 75 Palette of turtle commands
+N panel 144 69 69 75 
+N radio button 144 69 69 75 Palette of pen commands
+N panel 213 69 69 75 
+N radio button 213 69 69 75 Palette of pen colors
+N panel 282 69 69 75 
+N radio button 282 69 69 75 Palette of numeric operators
+N panel 351 69 69 75 
+N radio button 351 69 69 75 Palette of flow operators
+N panel 420 69 69 75 
+N radio button 420 69 69 75 Palette of variable blocks
+N panel 489 69 69 75 
+N radio button 489 69 69 75 Palette of sensor blocks
+N panel 558 69 69 75 
+N radio button 558 69 69 75 Palette of media objects
+N panel 627 69 69 75 
+N radio button 627 69 69 75 Palette of extra options
+N panel 696 69 69 75 
+N radio button 696 69 69 75 Palette of presentation templates
+N panel 765 69 69 75 
+N radio button 765 69 69 75 trash
+N filler 0 144 1200 756 
+N panel 0 144 1200 756 
+N filler 0 144 1200 756 
+N scroll pane 0 144 1200 756 
+N viewport 0 144 1200 756 
+N drawing area 0 144 2400 1800 
+N scroll bar 0 885 1200 15 
+N scroll bar 1185 144 15 756 
+N panel 300 369 600 450 
+N scroll pane 300 369 600 450 
+N viewport 300 369 600 450 
+N layered pane 300 369 3546 2238 
+N icon 312 381 100 75 
+N icon 430 381 100 75 
+N icon 548 381 100 75 
+N icon 666 381 100 75 
+N icon 784 381 100 75 
+N icon 902 381 100 75 
+N icon 1020 381 100 75 
+N icon 1138 381 100 75 
+N icon 1256 381 100 75 
+N icon 1374 381 100 75 
+N icon 1492 381 100 75 
+N icon 1610 381 100 75 
+N icon 1728 381 100 75 
+N icon 1846 381 100 75 
+N icon 1964 381 100 75 
+N icon 2082 381 100 75 
+N icon 2200 381 100 75 
+N icon 2318 381 100 75 
+N icon 2436 381 100 75 
+N icon 2554 381 100 75 
+N icon 2672 381 100 75 
+N icon 2790 381 100 75 
+N icon 2908 381 100 75 
+N icon 3026 381 100 75 
+N icon 3144 381 100 75 
+N icon 3262 381 100 75 
+N icon 3380 381 100 75 
+N icon 3498 381 100 75 
+N icon 3616 381 100 75 
+N icon 3734 381 100 75 
+N icon 312 474 100 75 
+N icon 430 474 100 75 
+N icon 548 474 100 75 
+N icon 666 474 100 75 
+N icon 784 474 100 75 
+N icon 902 474 100 75 
+N icon 1020 474 100 75 
+N icon 1138 474 100 75 
+N icon 1256 474 100 75 
+N icon 1374 474 100 75 
+N icon 1492 474 100 75 
+N icon 1610 474 100 75 
+N icon 1728 474 100 75 
+N icon 1846 474 100 75 
+N icon 1964 474 100 75 
+N icon 2082 474 100 75 
+N icon 2200 474 100 75 
+N icon 2318 474 100 75 
+N icon 2436 474 100 75 
+N icon 2554 474 100 75 
+N icon 2672 474 100 75 
+N icon 2790 474 100 75 
+N icon 2908 474 100 75 
+N icon 3026 474 100 75 
+N icon 3144 474 100 75 
+N icon 3262 474 100 75 
+N icon 3380 474 100 75 
+N icon 3498 474 100 75 
+N icon 3616 474 100 75 
+N icon 3734 474 100 75 
+N icon 312 567 100 75 
+N icon 430 567 100 75 
+N icon 548 567 100 75 
+N icon 666 567 100 75 
+N icon 784 567 100 75 
+N icon 902 567 100 75 
+N icon 1020 567 100 75 
+N icon 1138 567 100 75 
+N icon 1256 567 100 75 
+N icon 1374 567 100 75 
+N icon 1492 567 100 75 
+N icon 1610 567 100 75 
+N icon 1728 567 100 75 
+N icon 1846 567 100 75 
+N icon 1964 567 100 75 
+N icon 2082 567 100 75 
+N icon 2200 567 100 75 
+N icon 2318 567 100 75 
+N icon 2436 567 100 75 
+N icon 2554 567 100 75 
+N icon 2672 567 100 75 
+N icon 2790 567 100 75 
+N icon 2908 567 100 75 
+N icon 3026 567 100 75 
+N icon 3144 567 100 75 
+N icon 3262 567 100 75 
+N icon 3380 567 100 75 
+N icon 3498 567 100 75 
+N icon 3616 567 100 75 
+N icon 3734 567 100 75 
+N icon 312 660 100 75 
+N icon 430 660 100 75 
+N icon 548 660 100 75 
+N icon 666 660 100 75 
+N icon 784 660 100 75 
+N icon 902 660 100 75 
+N icon 1020 660 100 75 
+N icon 1138 660 100 75 
+N icon 1256 660 100 75 
+N icon 1374 660 100 75 
+N icon 1492 660 100 75 
+N icon 1610 660 100 75 
+N icon 1728 660 100 75 
+N icon 1846 660 100 75 
+N icon 1964 660 100 75 
+N icon 2082 660 100 75 
+N icon 2200 660 100 75 
+N icon 2318 660 100 75 
+N icon 2436 660 100 75 
+N icon 2554 660 100 75 
+N icon 2672 660 100 75 
+N icon 2790 660 100 75 
+N icon 2908 660 100 75 
+N icon 3026 660 100 75 
+N icon 3144 660 100 75 
+N icon 3262 660 100 75 
+N icon 3380 660 100 75 
+N icon 3498 660 100 75 
+N icon 3616 660 100 75 
+N scroll bar 300 804 600 15 
+N scroll bar 885 369 15 450 
+DUMPED 189 nodes under 'TurtleBlocks'

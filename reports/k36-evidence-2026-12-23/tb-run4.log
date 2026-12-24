@@ -1,0 +1,8 @@
+[tb4 831.04] start act=TurtleBlocks bundle=org.laptop.TurtleArtActivity cpid-wait on bid=org.laptop.TurtleArtActivity
+[tb4 831.62] launched t=831.09 cpid=2605
+[tb4 846.94] window-up t=846.93 attempts=4
+typed 'repeat 360 [forward 5 right 1]'
+pressed Return
+[tb4 852.28] typed+Return t=850.68 -- watching for stability
+FBWATCH mode=stable t_start=855.92 t_end=873.97 t_stable=871.97 n_changed=1 n_iters=14 thresh=2.0 ref=- bpp=16 1200x900 size=2160000
+[tb4 881.04] DONE run4

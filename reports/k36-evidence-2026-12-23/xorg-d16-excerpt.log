@@ -1,0 +1,20 @@
+17:[    15.948] (**) |-->Screen "Screen0" (0)
+20:[    15.954] (==) No monitor specified for screen "Screen0".
+54:[    15.994] (II) LoadModule: "geode"
+55:[    16.001] (II) Loading /usr/lib/xorg/modules/drivers/geode_drv.so
+56:[    16.018] (II) Module geode: vendor="X.Org Foundation"
+60:[    16.019] (II) GEODE: Driver for AMD Geode Chipsets: Geode LX, Geode GX
+71:[    16.027] (II) GEODE(0): Creating default Display subsection in Screen section
+72:	"Screen0" for depth/fbbpp 16/16
+73:[    16.027] (**) GEODE(0): Depth 16, (--) framebuffer bpp 16
+74:[    16.027] (==) GEODE(0): RGB weight 565
+75:[    16.027] (==) GEODE(0): Default visual is TrueColor
+76:[    16.027] (==) GEODE(0): Using gamma correction (1.0, 1.0, 1.0)
+77:[    16.027] (==) GEODE(0): DCON detected.
+78:[    16.027] (II) GEODE(0): LX output options:
+79:[    16.027] (II) GEODE(0):  CRT: NO
+80:[    16.028] (II) GEODE(0):  PANEL: YES
+81:[    16.028] (II) GEODE(0):  DCON: YES
+82:[    16.028] (II) GEODE(0):  VGA: YES
+89:[    16.042] (EE) GEODE(0): V_BIOS address 0x4000 out of range
+90:[    16.043] (EE) GEODE(0): Unable to initialize 1NT10 support
