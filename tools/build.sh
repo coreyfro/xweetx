@@ -335,6 +335,24 @@ if [ "$flavour" = v03a ] || [ "$flavour" = v03b ]; then
   [ ! -e "$O/target/usr/share/sugar/activities/Speak.activity/bot" ] || { echo "$flavour: Speak shipped bot/ -- core-only violation (A-85 Q2)" >&2; exit 6; }
   echo "$flavour bundle check ok: ten Tier-1 activities (+ Labyrinth on v03b) installed, Speak core-only (no bot/)"
 fi
+# A-247 section 4 (2026-12-24): on a tree where step 2 (scripts/build-alt-kernel.sh)
+# has not run yet, the alt-kernel tarball does not exist and the SD-image substep
+# cannot cut an image. That is not a build failure -- the system and kernel builds
+# are complete at that point -- so say what to do next and let build.sh exit 0.
+# mk-v02-sdimage.sh itself stays fail-closed: step 3 run directly on a tarball-less
+# tree must still fail (A-247). The guard never masks a present tarball nor a
+# slot-check config error; both fall through to the real substep, which polices them.
+alt_kernel_guard() {
+  [ -n "${ALT_KERNEL_TAR:-}" ] && return 1   # explicit tarball: mk-v02-sdimage polices it
+  local want akt
+  want=$(sh "$EXT/scripts/alt-kernel-slot-check.sh" want 2>/dev/null) || return 1
+  akt=$BR/output/alt-kernels/kernel-xo1-$want.tar
+  [ -f "$akt" ] && return 1                  # tarball present: run the real substep
+  echo "build.sh [$flavour]: no alt-kernel tarball at $akt -- now build the 7.4 kernel, step 2"
+  echo "  (docs/BUILDING.md step 2: ALT_KERNEL_HOST_DIR=$BR/$O/host scripts/build-alt-kernel.sh xo1 <linux-7.4-src> $want $BR),"
+  echo "  then re-run this flavour's SD-image step. System and kernel builds are complete; exiting 0. (A-247 section 4.)"
+  return 0
+}
 # v01 (Instruction 41): the image's kernel must be the one 38 measured as 'devmem' -- verify it in
 # the built kernel's config, don't assume. Then build the XO-1-only SD image. v02 keeps the same
 # kernel requirement and builds its own SD image name (beetx-v02pre-xo1.img).
@@ -347,7 +365,7 @@ if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] 
   grep -q '^# CONFIG_IO_STRICT_DEVMEM is not set$' "$KCONF" || { echo "kernel: CONFIG_IO_STRICT_DEVMEM must be off ($KCONF)" >&2; exit 7; }
   echo "kernel config check ok ($KCONF): MSR, IOPL/IOPERM, DEVMEM, STRICT_DEVMEM on; IO_STRICT off"
   case "$flavour" in
-    v02)     "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" ;;
+    v02)     if ! alt_kernel_guard; then "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O"; fi ;;
     v01)     "$EXT/scripts/mk-v01-sdimage.sh" "$BR" "$O" ;;
     # B8 (Instruction 43): v01os is the v0.1 stack at -Os for the WP-19 size measurement.
     # Build only: no SD image -- the shipped v0.1 image stays untouched by a measurement flavour.
@@ -368,12 +386,12 @@ if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] 
     v02write) echo "v02write: no SD image (rootfs + checks are the milestone; see the fragment header)" ;;
     # B6b (A-41, 2026-12-14): v02chat is the next card candidate (v02 + Chat + audio):
     # its own SD image directory with its own SHA256SUMS; sdimage-v02 stays untouched.
-    v02chat) "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" v02chat ;;
+    v02chat) if ! alt_kernel_guard; then "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" v02chat; fi ;;
     # A-49/N6 (D5 import-cost workpackage, 2026-12-16): v02cy is the v02chat stack with the
     # sugar3 leaves cythonized into i586 .so extensions (BR2_PACKAGE_SUGAR_TOOLKIT_GTK3_CYTHON).
     # Its own SD image name + directory (beetx-v02cy-xo1.img under output/sdimage-v02cy);
     # sdimage-v02chat stays the B6b candidate until an image carries this and passes on a card.
-    v02cy)   "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" v02cy ;;
+    v02cy)   if ! alt_kernel_guard; then "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" v02cy; fi ;;
     # WP-10/N23 (A-87, 2026-12-16): v02chate16 is the E16 desktop-session
     # scratch flavour (v02chat verbatim + package/e16, DR16 1.0.32). Build
     # only: the milestone is check-elf PASS + the e16 binary in the target
@@ -384,7 +402,7 @@ if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] 
     # activity zygote (package/sugar-zygote + the session starter). It IS K8's card
     # image after O14: own image name + directory (beetx-v02zy-xo1.img under
     # output/sdimage-v02zy); sdimage-v02chat and sdimage-v02cy stay untouched.
-    v02zy)   "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" v02zy ;;
+    v02zy)   if ! alt_kernel_guard; then "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" v02zy; fi ;;
     # D23 (TASKS row D23; D11 §4 Tier 1; A-85 Q1/Q2 + A-87, 2026-12-17): v03a is
     # the v0.3 Tier-1 activity wave -- v02chat verbatim plus the ten recipe-only
     # packages (Speak core-only per A-85 Q2). Scratch flavour like v02chate16:
