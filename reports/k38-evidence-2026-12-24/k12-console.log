@@ -1,0 +1,20 @@
+[d67] session env ready; jarabe up
+[d67] LAYOUT: sugar3 under /usr/lib/python3.14/site-packages -> .so=0 .py=0 .pyc=140
+[d67] S0 anchor taken (sugar procs=1; zram: 4096 63 20480)
+[d67] IMP: fresh-process 'import sugar3.activity.activity' x3 (session env)
+[d67] IMP import1: 6.65s rc=0
+[d67] IMP import2: 6.55s rc=0
+[d67] IMP import3: 6.76s rc=0
+[d67] IMP: -X importtime evidence kept (importtime-sugar3.log)
+[d67] Calculate: attempt 1 HIT in 15.21s (client 808; pss 25989 rss 45868)
+[d67] Chat: attempt 1 HIT in 14.22s (client 1038; pss 27347 rss 48000)
+[d67] Maze: attempt 1 HIT in 14.41s (client 1198; pss 25239 rss 45476)
+[d67] Memorize: attempt 1 HIT in 14.49s (client 1359; pss 28211 rss 50684)
+[d67] Paint: attempt 1 HIT in 14.62s (client 1527; pss 27215 rss 48356)
+[d67] Read: attempt 1 HIT in 14.71s (client 1696; pss 28193 rss 48996)
+[d67] Terminal: attempt 1 HIT in 14.47s (client 1868; pss 24895 rss 45128)
+[d67] TurtleBlocks: attempt 1 HIT in 18.73s (client 2041; pss 30430 rss 51316)
+[d67] Write: attempt 1 HIT in 15.00s (client 2227; pss 33799 rss 54652)
+[d67] S1 smoke: tracebacks=0 identity=i586 jarabe=1 sugar_procs=1
+[d67] done: CSV=/root/d67-k12/k12-k38-n57-20261224T105916Z.csv
+K12 k38-n57 done: FAIL=0

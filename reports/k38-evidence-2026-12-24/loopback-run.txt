@@ -1,0 +1,32 @@
+=== OWNER-SESSION STATE AT RUN TIME ===
+tcp        0      0 192.168.3.152:22        192.168.3.146:41180     ESTABLISHED 
+tcp        0      0 192.168.3.152:22        192.168.3.133:47466     ESTABLISHED 
+=== PRE-RUN MIXER (as found; Master Mono deviation recorded) ===
+  : values=25
+  : values=25,25
+  : values=28,28
+=== CAPTURE AS STOCK (K37 step 3) ===
+  : values=off
+  ; Item #0 'Mic1'
+  : values=on,on
+  : values=15,15
+=== PLAYBACK: RESTORE S40xo-mixer BOOT VALUES (runtime only) ===
+--- cget verify ---
+PCM Playback Volume => : values=28,28
+PCM Playback Switch => : values=on,on
+Master Mono Playback Volume => : values=17
+Master Mono Playback Switch => : values=on
+External Amplifier => : values=on
+=== STIMULUS (K37-identical text) ===
+espeak rc=0
+-rw-------    1 root     root        247216 Dec 24 10:54 /tmp/k38-test.wav
+=== A-238 HAND-TEST LINE CHECK: espeak-ng -w + aplay ===
+handtest-line rc=0
+-rw-r--r--    1 root     root         31640 Dec 24 10:54 /tmp/h.wav
+=== LOOPBACK RUN (k37-loop.sh shape) ===
+Recording WAVE 'k38-run1.wav' : Signed 16 bit Little Endian, Rate 16000 Hz, Stereo
+aplay rc=0
+arecord rc=0
+-rw-------    1 root     root        384044 Dec 24 10:54 /tmp/k38-run1.wav
+fb481d2926d9ac5fccc1422b8a4dd59268c9f99067a6c1bdabcf5ab621557e30  /tmp/k38-run1.wav
+ff63e57650893da9f8f0024713256979ab40aad7b8467ecc29e8d64f8b481bfe  /tmp/k38-test.wav
