@@ -95,13 +95,41 @@ ABIWORD_DEPENDENCIES = \
 	libgtk3 librsvg-legacy gsf wv libxslt libjpeg libfribidi boost \
 	gobject-introspection
 ABIWORD_AUTORECONF = YES
+# N58: the plugin list is a variable so BR2_PACKAGE_ABIWORD_COLLAB can append
+# "collab" without touching the line below (default off keeps the frozen
+# v0.1 configure line byte-identical).
+ABIWORD_PLUGINS = opendocument loadbindings
 ABIWORD_CONF_OPTS = \
 	--enable-introspection=yes \
 	--disable-default-plugins \
-	--enable-plugins="opendocument loadbindings" \
+	--enable-plugins="$(ABIWORD_PLUGINS)" \
 	--with-boost=$(STAGING_DIR)/usr \
 	--disable-static \
 	--disable-dependency-tracking
+
+# N58 (A-246; v0.2): the collab plugin carries Write's share commands
+# (com.abisource.abiword.abicollab.olpc offerTube/joinTube/buddyJoined ->
+# plugins/collab/backends/sugar/unix/SugarUnixAccountHandler.cpp); without it
+# a shared Write document opens its tube and nobody uses it (A-246 finding 1).
+# Default off: the frozen v0.1 recipe builds byte-identically (ABIWORD_PLUGINS
+# keeps its literal value). When on, ONLY the sugar backend is enabled --
+# telepathy/xmpp auto-enable wherever their libs are present, tcp/service
+# hard-require asio (not in the tree; plugin.m4 errors out when probed), and
+# sip/fake are debug-only, so all six get an explicit --disable. Verified
+# against 3.0.8's plugins/collab/plugin.m4 + configure.ac's plugin-list loop
+# (--enable-plugins sets enable_collab=yes; backends gate on their own flags).
+ifeq ($(BR2_PACKAGE_ABIWORD_COLLAB),y)
+ABIWORD_PLUGINS += collab
+ABIWORD_DEPENDENCIES += dbus-glib
+ABIWORD_CONF_OPTS += \
+	--enable-collab-backend-sugar=yes \
+	--disable-collab-backend-telepathy \
+	--disable-collab-backend-xmpp \
+	--disable-collab-backend-tcp \
+	--disable-collab-backend-service \
+	--disable-collab-backend-sip \
+	--disable-collab-backend-fake
+endif
 
 # Runs in the extract step, before AUTORECONF_HOOK (which runs at configure
 # time): stage the autoconf-archive macros, declare the macro dir, align

@@ -19,3 +19,21 @@ config BR2_PACKAGE_ABIWORD
 	  librsvg, fribidi (the fragment enables libxslt/libjpeg).
 
 	  https://gitlab.gnome.org/World/AbiWord
+
+config BR2_PACKAGE_ABIWORD_COLLAB
+	bool "enable AbiWord's collab plugin (Sugar/OLPC backend)"
+	depends on BR2_PACKAGE_ABIWORD
+	default n
+	help
+	  Builds AbiWord's collab plugin with ONLY the Sugar/OLPC
+	  backend (N58, A-246). Write's share commands
+	  (com.abisource.abiword.abicollab.olpc offerTube/joinTube/
+	  buddyJoined) live in that plugin only, so without it a
+	  shared Write document opens its tube and nobody uses it
+	  (A-246 finding 1). The other backends are disabled
+	  explicitly: telepathy/xmpp auto-enable wherever their libs
+	  are present, tcp/service hard-require asio (not in the
+	  tree), sip/fake are debug-only. dbus-glib enters as the
+	  recipe dependency. Default n: the frozen v0.1 recipe builds
+	  unchanged; enabled only in the v02chat fragment (v0.2
+	  sharing track).
