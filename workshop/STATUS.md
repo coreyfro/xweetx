@@ -73,10 +73,27 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The invitation mystery is solved — it works (12-24 PM, N59):** the reason nothing showed on the second
+  virtual XO was that everyone was looking at the wrong place. Sugar keeps an unaccepted invitation as a small
+  red Calculate icon in the **Frame's** top tray (the panel you get with F6) and leaves it there — this one
+  waited about six hours. Hermes opened the Frame, clicked the icon, a Join/Decline dialog appeared, and Join
+  launched Calculate with the invited activity id; both XOs then showed two members in the room. Nothing was
+  broken and no code changed — the earlier "never shows" wording is corrected in the evidence files. This also
+  closes the last open thread of the sharing investigation (N48). Evidence:
+  `workshop/reports/n59-evidence-20261224/cron1300-framecheck/`.
+- **The rebuild rehearsal finished, through the power cut (12-24 PM, W2):** smarty kept power during the cut,
+  so the from-scratch build had actually completed before the report died with the Pi. Per the recovery note,
+  the partial artifacts were moved aside, the kernel source re-extracted fresh, and everything rebuilt clean:
+  kernel tarball and SD-image checksums verify, the no-secret-keys gate passes, the no-SSE scan passes (634
+  ELF files), and the rebuilt image matches the preserved v0.1 on every identity check — kernel configs
+  byte-identical, `S40xo-mixer`, `xo-kernel.conf` and `os-release` identical; only build timestamps/ids and the
+  known shadow re-salt differ. The release files themselves were re-verified intact right after the cut
+  (`sha256sum -c` 3/3, the `.xz` matches `21f14ad9…def4` exactly) — publishing tonight is safe. Remaining W2
+  tail (queued, not urgent): the small `build.sh` exit-code fix + the matching doc paragraph shortening.
 - **Power cut (12-24):** Hermes's last push before it was 9:25 AM Pacific. Everything pushed is safe on GitHub. A-249 has Hermes check the release files first, then pick up the rebuild and the sharing tests.
 - **Speed against the original OS (12-24):** the public page quoted two gains from the early Python 2 build; the v0.1 candidate doesn't show them against both old releases, so `docs/WHATS-INSIDE.md` now gives the newer, mixed numbers. Boot and launches were never timed on the original; `docs/BENCH-REALWORLD.md` has a one-hour version of that test.
-- **Rebuilding v0.1 from the public instructions (12-24, W2):** the scripts that cut the release are now in `tools/release/`, and a from-scratch build following `docs/BUILDING.md` to the letter is running on smarty, in its own folder. It has already found and fixed one confusing step.
-- **Invitations (12-24, N48):** an invitation reaches the other virtual XO but never shows on its screen. N59 looks for why (v0.2).
+- **Rebuilding v0.1 from the public instructions (12-24, W2):** the scripts that cut the release are now in `tools/release/`, and a from-scratch build following `docs/BUILDING.md` to the letter is running on smarty, in its own folder. It has already found and fixed one confusing step. *(Update 12-24 PM: rehearsal complete — see the entry above.)*
+- **Invitations (12-24, N48):** an invitation reaches the other virtual XO but never shows on its screen. N59 looks for why (v0.2). *(Update 12-24 PM: resolved — it does show, in the Frame's tray; see the entry above.)*
 - **Sharing, the honest picture (12-24, N48):** on two virtual XOs, Chat works both ways. Write joins, but typed text doesn't cross, most likely because our AbiWord is built without its sharing plugin. Adding it is N58, for v0.2. v0.1 never promised sharing, so nothing changes for the release.
 - **Write can be joined too (12-24, N48):** on two virtual XOs, one joined the other's Write from the Neighborhood. Both pages were blank, so typing together is still to be shown.
 - **Sharing, one step closer (12-24, N48):** on two virtual XOs, one joined the other's Chat the way a child would: Neighborhood, click the bubble, Join. A message came through. Write and invitations are next, then two real XOs.

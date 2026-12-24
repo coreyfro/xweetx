@@ -1,0 +1,25 @@
+AID=27fd05714b0c391c32506ffd10d643de2494f838 CHANNELS-FOUND=3
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.bf80553e/org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/DBusTubeChannel_5_102183555
+  GetMembers err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetMembers" with signature "" on interface "org.freedesktop.Telepathy.
+  GetLocalPendingMembers err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetLocalPendingMembers" with signature "" on interface "org.freedeskto
+  GetRemotePendingMembers err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetRemotePendingMembers" with signature "" on interface "org.freedeskt
+  GetSelfHandle err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetSelfHandle" with signature "" on interface "org.freedesktop.Telepat
+  Requested = 1
+  InitiatorID = bf80553e@xo-2
+  ObjectType err: org.freedesktop.Telepathy.Error.NotImplemented: Unknown property ObjectType on o
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.bf80553e/org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/5
+  GetMembers = ['1', '2']
+  GetLocalPendingMembers = []
+  GetRemotePendingMembers = []
+  GetSelfHandle = 1
+  Requested = 1
+  InitiatorID = bf80553e@xo-2
+  ObjectType err: org.freedesktop.Telepathy.Error.NotImplemented: Unknown property ObjectType on o
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.bf80553e/org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel5
+  GetMembers = ['1', '2']
+  GetLocalPendingMembers = []
+  GetRemotePendingMembers = []
+  GetSelfHandle = 1
+  Requested = 1
+  InitiatorID = bf80553e@xo-2
+  ObjectType err: org.freedesktop.Telepathy.Error.NotImplemented: Unknown property ObjectType on o

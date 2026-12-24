@@ -139,23 +139,36 @@ The 07:00 cron run executed **the clean invitation test A-246 authorized** (one
 try, 45 min): Calculate launched from A's Home view via the normal path (aid
 `27fd0571…`, never shared); Bravo's buddy menu offered **"Invite to
 Calculate Activity"** (label tracks the active activity — AT-SPI evidence);
-clicked 07:34:39 PST. **Result: transport-level SUCCESS, presentation-level
-MISS.** B's connection materialized the Calculate room channel for the first
+clicked 07:34:39 PST. **Result: transport-level SUCCESS; the presentation was
+never looked for in the Frame** (correction per A-248, completed by cron-1300:
+B's Frame was never opened that morning — the invite sat in the Frame's
+activity tray the whole time; see the cron1300 completion note below). B's
+connection materialized the Calculate room channel for the first
 time ever recorded here (`MucChannel/5`, `Requested=0`, `InitiatorID=`A's JID,
 **B's own handle in `GetLocalPendingMembers`**), and A's room simultaneously
 shows **B as `GetRemotePendingMembers=['2']`** — `AddMembers` works when there
 is somebody to add, confirming A-246's explanation (b) for the old negative.
-But B's Sugar shell never presented the invite: zero dialog/alert/accept
-AT-SPI nodes, **screen byte-identical to baseline** (sha256 `26a2a29a…` both —
-the identity is the evidence), no Calculate process on B, logs quiet. (The
+Those UI checks looked at the HOME view only, where nothing appeared: zero
+dialog/alert/accept AT-SPI nodes, **screen byte-identical to baseline** (sha256
+`26a2a29a…` both — the identity is the evidence), no Calculate process on B,
+logs quiet. All of that stands — of the HOME view. The Frame was never opened,
+so the invite's actual presentation (an InviteButton in the Frame's activities
+tray) was never examined. (The
 `ChannelDispatcher nodes []` observation stands as recorded but proves nothing
 either way — corrected per A-247 §2: MC 5.12.3 lists operations in the
 `DispatchOperations` property, not as child nodes; N59(a) later found dispatch
 operation `do10` there with `PossibleHandlers=[Client.Sugar]` — see
-`../n59-evidence-20261224/`.) "B
-accepts in the frame" was impossible — nothing to accept. End-to-end join via
-invitation stays unproven; the gap is now localized to one layer (receiving-side
-dispatch/presentation — candidates in that dir's README, unverified). N48 CLOSED
-per A-246 ("done whichever way it goes"); the presentation gap is a finding for
-the architect's call, not acted on. VM pair left up with the pending channel
-intact for inspection; reset instructions in the evidence README.
+`../n59-evidence-20261224/`.) ~~"B accepts in the frame" was impossible —
+nothing to accept.~~ **(cron-1300 correction, 2026-12-24 ~13:39 PST: it was
+possible — and it happened.)** End-to-end join via invitation **PROVEN
+WORKING**: B's Frame opened (F6), the pending invite was there as a red
+(Alpha-coloured) Calculate icon in the top activities tray (AT-SPI button node
+`429,0,53,54`, ~6 h after the click — the InviteButton persists); click →
+"Calculate Activity" dialog with Join/Decline → Join → `sugar-activity3
+calculate.Calculate` launched on B with the invited aid `27fd0571…`;
+`MucChannel/5 GetMembers=['1','2']` with empty pending lists on **both**
+guests, tubes channels up both ways. N59 CLOSED: nothing was broken on the
+receiving side — the earlier "MISS" was a lookup-location error (HOME view
+checked; Frame never opened). N48 stays CLOSED per A-246; this completes its
+story. VM pair left up — the pending channel is now joined/consumed; reset
+instructions in the evidence README.
