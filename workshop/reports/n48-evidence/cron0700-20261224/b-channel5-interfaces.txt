@@ -1,0 +1,11 @@
+MC PendingApprovals err: org.freedesktop.DBus.Error.UnknownMethod: Method "Get" with signature "ss" on in
+MC AutoAllowGroups err: org.freedesktop.DBus.Error.UnknownMethod: Method "Get" with signature "ss" on in
+MC DefaultApprover err: org.freedesktop.DBus.Error.UnknownMethod: Method "Get" with signature "ss" on in
+CH5 interfaces: ['org.freedesktop.DBus.Introspectable', 'org.freedesktop.DBus.Properties', 'org.freedesktop.Telepathy.Channel.Interface.Messages', 'org.freedesktop.Telepathy.Channel.Type.Text', 'org.freedesktop.Telepathy.Channel.Interface.Group', 'org.freedesktop.Telepathy.Channel', 'org.freedesktop.DBus.Properties']
+   Channel TargetHandle = 5
+   Channel InitiatorHandle = 2
+   Channel TargetHandleType = 2
+   Channel InitiatorID = bf80553e@xo-2
+   Channel Requested = 0
+   Channel TargetID = 27fd05714b0c391c32506ffd10d643de2494f838
+   Channel ChannelType = org.freedesktop.Telepathy.Channel.Type.Text

@@ -1,0 +1,18 @@
+=== A shell.log tail ===
+** (metacity:321): CRITICAL **: 15:51:18.848: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:230): CRITICAL **: 15:51:18.875: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:321): CRITICAL **: 15:51:21.394: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:230): CRITICAL **: 15:51:21.423: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:321): CRITICAL **: 15:51:58.583: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:230): CRITICAL **: 15:51:58.610: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:321): CRITICAL **: 15:52:08.640: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:230): CRITICAL **: 15:52:08.668: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+=== A journal 15:34:00-15:36:00 (invite-ish) ===
+=== A: any jarabe stderr capture? ===

@@ -1,0 +1,61 @@
+t_now=2026-12-24 15:47:03 UTC
+=== A: full channel walk ===
+DIAG telepathy-conn-names=1
+CH / TargetID=? Type=? Obj=?
+CH /org TargetID=? Type=? Obj=?
+CH /org/freedesktop TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/ContactList TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/ContactList/publish TargetID=publish Type=org.freedesktop.Telepathy.Channel.Type.ContactList Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/ContactList/subscribe TargetID=subscribe Type=org.freedesktop.Telepathy.Channel.Type.ContactList Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/DBusTubeChannel_1_1698900688 TargetID=n46_wr2_1797950471 Type=org.freedesktop.Telepathy.Channel.Type.DBusTube Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/DBusTubeChannel_3_380308562 TargetID=n46_n48w_1798046303 Type=org.freedesktop.Telepathy.Channel.Type.DBusTube Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/DBusTubeChannel_4_1545594091 TargetID=e2eaf1518452d55e646f58565152d84cfc141808 Type=org.freedesktop.Telepathy.Channel.Type.DBusTube Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/DBusTubeChannel_5_102183555 TargetID=27fd05714b0c391c32506ffd10d643de2494f838 Type=org.freedesktop.Telepathy.Channel.Type.DBusTube Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/1 TargetID=n46_wr2_1797950471 Type=org.freedesktop.Telepathy.Channel.Type.Text Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/2 TargetID=n46_n48ca2_1798044666 Type=org.freedesktop.Telepathy.Channel.Type.Text Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/3 TargetID=n46_n48w_1798046303 Type=org.freedesktop.Telepathy.Channel.Type.Text Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/4 TargetID=e2eaf1518452d55e646f58565152d84cfc141808 Type=org.freedesktop.Telepathy.Channel.Type.Text Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/5 TargetID=27fd05714b0c391c32506ffd10d643de2494f838 Type=org.freedesktop.Telepathy.Channel.Type.Text Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel1 TargetID=n46_wr2_1797950471 Type=org.freedesktop.Telepathy.Channel.Type.Tubes Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel2 TargetID=n46_n48ca2_1798044666 Type=org.freedesktop.Telepathy.Channel.Type.Tubes Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel3 TargetID=n46_n48w_1798046303 Type=org.freedesktop.Telepathy.Channel.Type.Tubes Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel4 TargetID=e2eaf1518452d55e646f58565152d84cfc141808 Type=org.freedesktop.Telepathy.Channel.Type.Tubes Obj=?
+CH /org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel5 TargetID=27fd05714b0c391c32506ffd10d643de2494f838 Type=org.freedesktop.Telepathy.Channel.Type.Tubes Obj=?
+CH /org/freedesktop/Telepathy/ConnectionManager TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/ConnectionManager/salut TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/ConnectionManager/salut/local_xmpp TargetID=? Type=? Obj=?
+CH /org/freedesktop/Telepathy/debug TargetID=? Type=? Obj=?
+=== A: Calculate room detail (27fd0571) ===
+AID=27fd05714b0c391c32506ffd10d643de2494f838 CHANNELS-FOUND=3
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.bf80553e/org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/DBusTubeChannel_5_102183555
+  GetMembers err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetMembers" with signature "" on interface "org.freedesktop.Telepathy.
+  GetLocalPendingMembers err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetLocalPendingMembers" with signature "" on interface "org.freedeskto
+  GetRemotePendingMembers err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetRemotePendingMembers" with signature "" on interface "org.freedeskt
+  GetSelfHandle err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetSelfHandle" with signature "" on interface "org.freedesktop.Telepat
+  Requested = 1
+  InitiatorID = bf80553e@xo-2
+  ObjectType err: org.freedesktop.Telepathy.Error.NotImplemented: Unknown property ObjectType on o
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.bf80553e/org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucChannel/5
+  GetMembers = ['1']
+  GetLocalPendingMembers = []
+  GetRemotePendingMembers = ['2']
+  GetSelfHandle = 1
+  Requested = 1
+  InitiatorID = bf80553e@xo-2
+  ObjectType err: org.freedesktop.Telepathy.Error.NotImplemented: Unknown property ObjectType on o
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.bf80553e/org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel5
+  GetMembers = ['1']
+  GetLocalPendingMembers = []
+  GetRemotePendingMembers = ['2']
+  GetSelfHandle = 1
+  Requested = 1
+  InitiatorID = bf80553e@xo-2
+  ObjectType err: org.freedesktop.Telepathy.Error.NotImplemented: Unknown property ObjectType on o
+=== A: Calculate process ===
+ 5059 olpc     {C} python3 /usr/bin/sugar-activity3 calculate.Calculate -s -b org.laptop.Calculate -a 27fd05714b0c391c32506ffd10d643de2494f838
