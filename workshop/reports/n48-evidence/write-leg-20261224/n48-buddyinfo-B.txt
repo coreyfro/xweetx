@@ -1,0 +1,55 @@
+=== BuddyInfo iface ===
+<interface name="org.laptop.Telepathy.BuddyInfo">
+    <method name="GetCurrentActivity">
+      <arg name="contact" type="u" direction="in"/>
+      <arg name="activity" type="s" direction="out"/>
+      <arg name="channel" type="u" direction="out"/>
+    </method>
+    <method name="SetCurrentActivity">
+      <arg name="activity" type="s" direction="in"/>
+      <arg name="channel" type="u" direction="in"/>
+    </method>
+    <method name="GetActivities">
+      <arg name="contact" type="u" direction="in"/>
+      <arg name="activities" type="a(su)" direction="out"/>
+    </method>
+    <method name="AddActivity">
+      <arg name="id" type="s" direction="in"/>
+      <arg name="handle" type="u" direction="in"/>
+    </method>
+    <method name="SetActivities">
+      <arg name="activities" type="a(su)" direction="in"/>
+    </method>
+    <method name="GetProperties">
+      <arg name="contact" type="u" direction="in"/>
+      <arg name="properties" type="a{sv}" direction="out"/>
+    </method>
+    <method name="SetProperties">
+      <arg name="properties" type="a{sv}" direction="in"/>
+    </method>
+    <signal name="CurrentActivityChanged">
+      <arg type="u"/>
+      <arg type="s"/>
+      <arg type="u"/>
+    </signal>
+    <signal name="ActivitiesChanged">
+      <arg type="u"/>
+      <arg type="a(su)"/>
+    </signal>
+    <signal name="PropertiesChanged">
+      <arg type="u"/>
+      <arg type="a{sv}"/>
+    </signal>
+  </interface>
+=== org.laptop.Telepathy.BuddyInfo props ===
+=== org.freedesktop.Telepathy.Connection.Interface.SimplePresence props ===
+  MaximumStatusMessageLength = 0
+  Statuses = dbus.Dictionary({dbus.String('dnd'): dbus.Struct((dbus.UInt32(6), dbus.Boolean(True), dbus.Boolean(True)), signature=None), dbus.String('available'): dbus.Struct((dbus.UInt32(2), dbus.Boolean(True), dbus.Boolean(True)), signature=None), dbus.String('away'): dbus.Struct((dbus.UInt32(3), dbus.Boolean(
+=== org.freedesktop.Telepathy.Connection.Interface.ContactList props ===
+  ContactListState = 3
+  CanChangeContactList = 0
+  RequestUsesMessage = 0
+  ContactListPersists = 0
+  DownloadAtConnection = 1
+BuddyInfo call err: More items found in D-Bus signature than in Python arguments
+ERROR:dbus.connection:Unable to set arguments () according to signature 'u': <class 'TypeError'>: More items found in D-Bus signature than in Python arguments

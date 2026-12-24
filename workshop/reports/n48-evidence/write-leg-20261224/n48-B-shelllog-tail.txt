@@ -1,0 +1,60 @@
+** (metacity:332): CRITICAL **: 16:38:20.040: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 16:38:20.216: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+1798044317.711794 ERROR root: set_active() failed: org.freedesktop.DBus.Error.ServiceUnknown: The name :1.14 was not provided by any .service files
+
+(metacity:332): metacity-WARNING **: 16:45:18.897: Buggy client sent a _NET_ACTIVE_WINDOW message with a timestamp of 0 for 0x60005f (main.pyc)
+
+** (metacity:332): CRITICAL **: 17:02:06.376: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 17:02:06.402: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 17:03:30.274: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 17:03:30.302: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 17:07:09.742: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 17:07:09.767: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 17:08:36.347: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 17:08:36.372: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 17:10:13.119: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 17:10:13.149: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 17:10:17.531: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 17:10:17.562: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 17:11:13.687: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 17:11:13.715: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 17:16:32.628: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 17:16:32.684: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+1798113182.879992 WARNING root: Ignoring shared activity we dont have
+1798113182.882302 WARNING root: Ignoring shared activity we dont have
+
+** (metacity:332): CRITICAL **: 11:53:51.736: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 11:53:51.761: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 11:58:21.300: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 11:58:21.326: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 12:01:26.183: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 12:01:26.209: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 12:04:20.560: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 12:04:20.588: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:332): CRITICAL **: 12:05:34.873: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (main.pyc:231): CRITICAL **: 12:05:34.898: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
