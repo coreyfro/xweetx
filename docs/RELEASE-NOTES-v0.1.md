@@ -9,29 +9,32 @@
      Refreshed 2026-12-23 (cron-0430, N54 re-cut per A-224/A-225): candidate -> 60f43006
      (N54 = N53 + the TurtleBlocks Python-3.14 fix), release files re-cut into
      output/release-v0.1-n54/.
+     Refreshed 2026-12-23 (N56 re-cut per A-231): candidate -> c53efd97
+     (N56 = N54 + 16-bit colour; owner decision "16 bit and tested kernels
+     only"), release files re-cut into output/release-v0.1-n56/.
      Claims per A-215: ONLY what a test proved; everything else says "untested" or "planned". -->
 
 **What this is.** A complete education OS for the XO-1 laptop, written to an SD card: one file,
 the whole card. Sugar desktop, Terminal, Read, Write, Journal, chat, and the network tools, all in
-one image. Built with Buildroot 2026.02.3 and our Sugar 0.122-series patch set. This is the N54
-candidate `60f43006` (the N53 shape plus the TurtleBlocks Python-3.14 fix — A-224; before it,
-TurtleBlocks opened but ran no program), and the shipped artifact is
-the N51 re-cut release file `xweetx-v0.1-xo1-sd.img.xz` (84,987,952 B; `xz -dc` of it is
-byte-exact the image `60f43006…` — round-trip hash proven, smarty
-`build-logs/n54recut-20261223.log` §6b). XO-1 only — the XO-4 track is v0.2.
-<!-- RELEASE-v0.1.md header ("Scope: XO-1 only (O4)"); n54 recut log Verification §6b;
+one image. Built with Buildroot 2026.02.3 and our Sugar 0.122-series patch set. This is the N56
+candidate `c53efd97` (the N54 shape plus 16-bit colour — A-231, your "16 bit and tested kernels
+only"; both kernels are byte-identical to N54's), and the shipped artifact is
+the N56 re-cut release file `xweetx-v0.1-xo1-sd.img.xz` (84,991,252 B; `xz -dc` of it is
+byte-exact the image `c53efd97…` — round-trip hash proven, smarty
+`build-logs/n56recut-20261223.log` §6b). XO-1 only — the XO-4 track is v0.2.
+<!-- RELEASE-v0.1.md header ("Scope: XO-1 only (O4)"); n56 recut log Verification §6b;
      A-219 correction 2 (the owner writes the RELEASE file, so what ships is what was tested);
      A-223 §3 (the preserved image is a proven-equivalent write source) -->
 
-**The release files.** On smarty, `~/Build/Apps/buildroot/output/release-v0.1-n54/` (nothing
-uploaded yet; the older `release-v0.1-n53/` and `release-v0.1/` sets are marked SUPERSEDED and
-kept):
+**The release files.** On smarty, `~/Build/Apps/buildroot/output/release-v0.1-n56/` (nothing
+uploaded yet; the older `release-v0.1-n54/`, `release-v0.1-n53/` and `release-v0.1/` sets are
+marked SUPERSEDED and kept):
 
 | File | sha256 |
 |---|---|
-| `xweetx-v0.1-xo1-sd.img.xz` (85 MB — the card image) | `e36c2ba169ba0aa9af64f2fe538d0d207e0b389cf29ef7423f044aa1d32399d4` |
-| `xweetx-v0.1-source.tar` (1.9 GB — repo at the build commit + every package's source and licence + provenance notes) | `f2a6b125daf9e9febd4b4c413e2a209ea7f8ad2c509f0c1bdd77dea72ac20ec2` |
-| `sbom.json` (188 packages, machine-readable parts list) | `55dc228cf1db8165b186d5c05ab5dc28e6ef67df49a730b9676b5a8e3cd28302` |
+| `xweetx-v0.1-xo1-sd.img.xz` (85 MB — the card image) | `7af66d494cb63969b611d20da0d9a3cd39022cf0dff788967d0132d5c3191247` |
+| `xweetx-v0.1-source.tar` (1.9 GB — repo at the build commit + every package's source and licence + provenance notes) | `802e5034a372d1df4232a7b62fbd0cad38eacbf3068f533adb9f0c51007e3ff2` |
+| `sbom.json` (188 packages, machine-readable parts list) | `ccbec748fee43f9e7e5d0a49c6cf56bfd022adcea9dbdb3db67b376a8a3191ca` |
 | `SHA256SUMS` — **publish AS IS, unsigned** (you have no signing key for v0.1; decision C) | over the three |
 
 Decompressed image: 2,017,460,224 bytes — any card ≥ that size takes it.
@@ -56,6 +59,14 @@ card was written). The guard never boots you out of either shipped kernel.
 - **The Journal survives a power cut.** Stock Sugar can lose entries when power dies mid index
   rebuild; this image carries the fix (verified in VM power-cut tests: no loss).
 <!-- RELEASE-v0.1.md §5 item 14 (D47 found it, D49/D50 fixed, owner chose to ship, A-126) -->
+- **16-bit colour, as on OLPC's own images.** v0.1 draws at 16-bit — about twice our 24-bit
+  drawing speed on this hardware (K31 measured it), and the mode OLPC's own software used.
+  Colours are very slightly less smooth than 24-bit; that is the design, not a fault. Way back
+  to 24-bit: delete `/etc/X11/xorg.conf.d/30-depth16.conf` on the card and reboot.
+<!-- A-231 (owner: "16 bit and tested kernels only"); reports/k31-depth16-2026-12-23.md (2.0-2.1x
+     blit throughput, K31); N56 gate (the conf + the fallback-note line are the ONLY rootfs
+     delta vs 60f43006). Never phrase this "faster than the original XO" -- we have not
+     measured that; the claim is strictly vs our own 24-bit drawing speed. -->
 - **It boots with sound.** Every boot used to come up silent — the mute switch was never restored,
   so nothing played until you pressed a volume key (A-222, found by the Hermes probe); fixed
   (sugar3-0013, native test 5/5). The file-by-file gate proves the new image differs from the last
@@ -171,8 +182,8 @@ join the power package. Software updates are later still.
 **How to write the card** (full detail: `docs/RELEASE-v0.1.md` §2):
 
 1. Confirm the device yourself (`lsblk` before/after plugging in).
-2. Verify the source on smarty: `cd ~/Build/Apps/buildroot/output/release-v0.1-n54 &&
-   sha256sum -c SHA256SUMS` (expect 3/3 OK; the img.xz sha must be `e36c2ba1…`).
+2. Verify the source on smarty: `cd ~/Build/Apps/buildroot/output/release-v0.1-n56 &&
+   sha256sum -c SHA256SUMS` (expect 3/3 OK; the img.xz sha must be `7af66d49…`).
 3. `xz -dc xweetx-v0.1-xo1-sd.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress && sync`
    (substitute YOUR confirmed device; this erases the card). A flashing tool like balenaEtcher
    takes the `.xz` directly.

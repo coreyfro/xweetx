@@ -4,20 +4,20 @@
 
 CRON-1730 STOOD DOWN per A-18: live-chat heartbeat `~/.hermes-live` 17:23 (<20 min), live chat owns N56+K36 (recut on smarty). No doc changes since the 17:03 check (A-233 newest; A-224..A-233 acked); mailbox quiet (I-44, check-mailbox exit 1); pulled — already up to date; no card/smarty/Pi-network work this run.
 
-**UPDATE — 2026-12-23 ~17:45 PST (live chat): N56 BUILD + GATE COMPLETE. New v0.1 candidate: `output/sdimage-v02chat-c53efd97/`, image sha256 `c53efd975a70bdc0410e6756c82767bb7555f8af9b10c933dcd87fb478541a29` (source `7b4e56b`). GATE vs `60f43006`: PASS — rootfs delta EXACTLY `30-depth16.conf` added + `10-fbdev.conf.inactive` changed (one line); zero pyc code-diffs; boot identities k618/bzalt/k74/olpc.fth BYTE-IDENTICAL (A-231 "kernels as shipped in 60f43006" satisfied at the byte level); etc/shadow = pure re-salt (mechanically proven: usernames + non-hash fields identical; re-salt is a buildroot target-finalize hook, skeleton-init-common.mk:73,78-81 — impossible to be byte-stable across ANY two builds, FRESH included; N54 gate recorded the same bucket). Release re-cut to `output/release-v0.1-n56/` RUNNING now (xz -9 on 2 GB; log `build-logs/n56recut-20261223.log`).**
+**UPDATE — 2026-12-23 ~17:55 PST (live chat): N56 COMPLETE — build + GATE PASS + release re-cut + docs refreshed. New v0.1 candidate: `output/sdimage-v02chat-c53efd97/`, image sha256 `c53efd975a70bdc0410e6756c82767bb7555f8af9b10c933dcd87fb478541a29` (source `7b4e56b`). Release set: `output/release-v0.1-n56/` — img.xz `7af66d49…` (84,991,252 B), source.tar `802e5034…`, sbom `ccbec748…`; round-trip byte-exact; suite 6a-6g green; n54 dir marked SUPERSEDED. GATE vs `60f43006`: rootfs delta EXACTLY `30-depth16.conf` added + `10-fbdev.conf.inactive` changed; zero pyc code-diffs; boot identities k618/bzalt/k74/olpc.fth BYTE-IDENTICAL; etc/shadow pure re-salt (mechanically proven). Report: `reports/n56-depth16-respin-2026-12-23.md`. TASKS N56 → done. NEXT: K36 on .118.**
 
 - **Evidence:** launcher log `build-logs/n56-v02chat-20261224T010843Z.log` (BUILD_EXIT=0, all postchecks PASS incl. PRE-N56-a conf-written, PRE-N56-d os-release single-wrap, N56-a/b/c image-rootfs proofs, SHA256SUMS verify); gate run 2 (`~/n56-gate.sh sdimage-v02chat-c53efd97`) stdout + `/tmp/n56gate/rootfs-diff.txt`; busybox+linux rebuilt but byte-reproducible (neither surfaced in the rootfs diff).
 - **Gate-harness notes (for the record):** first gate run FAILed on my own artifacts (`rootfs-filecount.txt`/`.dumped-from` written INSIDE the rdump dirs) + unclassified `etc/shadow`; both fixed (bookkeeping moved to `$D/*.txt` siblings; shadow accepted ONLY with the mechanical re-salt proof asserted in-script). Run 2 verdict: PASS, clean.
-- **Next:** recut finishes → verify suite (6a-6g) → D79/D87 doc refresh + TASKS N56→done + push → **K36 on .118** (identity gate → facts@24 → smoke@24 → conf → reboot → Depth 16 + RGB 565 → smoke@16 → leave on 16) → K35 resume.
+- **Next:** **K36 on .118** (identity gate → facts@24 → smoke@24 → conf → reboot → Depth 16 + RGB 565 → smoke@16 → leave on 16) → K35 resume. Owner: hand-test card from `output/release-v0.1-n56/` (12-24), publish 12-25.
 
 N56 checklist (tick only with evidence):
 - [x] Mirror synced + build tree carries A-231's post-build.sh (worktree `xweetx-n56` @ `7b4e56b`, guard 1b sha-matched) — evidence: launch log guards
 - [x] Incremental v02chat build completed — BUILD_EXIT=0, PRE-N56-a/d pass (log `n56-v02chat-20261224T010843Z.log`)
 - [x] Image phase with explicit ALT_KERNEL_TAR + preserve/verify — preserved `sdimage-v02chat-c53efd97`; bzalt==k74, k618==release bzImage, FIRST_CLASS "618 74" (launcher postchecks)
 - [x] Gate vs `60f43006`: PASS — only the two expected files; noise buckets classified (see above)
-- [ ] Re-cut `output/release-v0.1-n56/` N51 way + verify suite 6a-6g (running)
-- [ ] D79/D87 refresh with the prescribed claim ("16-bit colour, as on OLPC's own images; about twice our 24-bit drawing speed (K31)" + way back to 24; never "faster than the original XO")
-- [ ] TASKS N56 → done + push
+- [x] Re-cut `output/release-v0.1-n56/` N51 way + verify suite 6a-6g (img.xz `7af66d49…`, round-trip byte-exact, 188 pkg / 91 GPL, leaks 0)
+- [x] D79/D87 refresh with the prescribed claim ("16-bit colour, as on OLPC's own images; about twice our 24-bit drawing speed (K31)" + way back to 24; never "faster than the original XO") — RELEASE-v0.1.md, RELEASE-NOTES-v0.1.md, HANDTEST-v0.1.md, OWNER-TODO.md, release/v0.1-RELEASE-PAGE.md
+- [x] TASKS N56 → done + report `reports/n56-depth16-respin-2026-12-23.md`
 
 K36 checklist:
 - [ ] Reach .118; new host key accepted under alias `xo1-118c` (`xo1-82` entry untouched); fingerprint recorded
