@@ -67,7 +67,7 @@ echo "== A-191: one case per flavour (the staging gate is gone)"
 GATE='if [ "$FL" = v02chat ]'
 check "regression: mk-v02-sdimage.sh carries no flavour gate around the staging block" \
       '! grep -qF "$GATE" "$EXT/scripts/mk-v02-sdimage.sh"'
-for F in v02chat v02cy v02zy; do
+for F in v02chat v02cy v02zy v02share; do
   fx "f-$F" 74 "618 74"
   check "$F: want gate passes on the common overlay (tag 74 in FIRST_CLASS '618 74')" \
         '[ "$(want "$D")" = 74 ]'
