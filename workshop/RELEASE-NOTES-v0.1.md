@@ -1,6 +1,7 @@
 # v0.1 release notes — BEETX/XWEETX for the XO-1
 
-<!-- D63/D79. Plain words for Corey. Every claim cites its source line in an HTML comment.
+<!-- The owner's release notes (moved from docs/ on 2026-12-24: the public text is docs/release/v0.1-RELEASE-PAGE.md).
+     D63/D79. Plain words for the owner. Every claim cites its source line in an HTML comment.
      One page. No marketing tone. Mechanics detail lives in workshop/RELEASE-v0.1.md;
      public drafts live in docs/release/. Refreshed 2026-12-22 (cron-2030, D79): the candidate
      identity moved 199f048b (N31) -> 34a8f259 (N37) and the shipped artifact is the N51 release
@@ -146,7 +147,8 @@ card was written). The guard never boots you out of either shipped kernel.
 <!-- D74/D76/K26-K28/N33/N37/N47/N50/N39 rows; workshop/reports/o14-handtest-2026-12-20.md (the failures
      these fix); workshop/reports/k27-gpio-fix-2026-12-21.md; K28 acceptance A-213 -->
 
-**The hand test (your part, ~15 minutes, `docs/HANDTEST-v0.1.md`).** Lines 1–8 + 7b/7c/7d +
+**The hand test (DONE for the release, 2026-12-24: your check on the release card passed: 7a sound heard, 8a
+Shutdown powered off; results table in `docs/HANDTEST-v0.1.md`).** The original plan, for the record: Lines 1–8 + 7b/7c/7d +
 8a/8b on a normal boot; lines 9–10 for the second kernel. Recheck list: **lines 2, 4** (failed
 the 2026-12-20 run; component fixes since proven — D75 chain, D74 VM at 256 MB) and **9, 10**
 (the new 7.4.0 tags). Everything else is proven at component, VM or earlier-card level and the
@@ -209,8 +211,9 @@ join the power package. Software updates are later still.
 6. Card into the XO-1, power on. If it doesn't start by itself: `ok boot sd:\boot\olpc.fth`.
 <!-- A-219 correction 2 (write the RELEASE file); n51 report verification §2-3 -->
 
-**After it's written.** You write the card (O16) from the release file → the hand test (O14) on
+**After it's written (DONE 2026-12-24).** You wrote the card from the release file, your check passed, K38 recorded
+the fresh card, and R1 is done: v0.1 is `c3031f8f`. The plan, for the record: you write the card (O16) from the release file → the hand test (O14) on
 that exact card → the architect makes the release call (R1) off your results and this pack. Per
-A-138 the other card tests (K8/K18) are off the release gate. Publish day (12-25): upload the four
+A-138 the other card tests (K8/K18) are off the release gate. Publish (owner: late 12-24 Pacific): upload the four
 release files to the GitHub release and post SHA256SUMS as is — no signing step.
 <!-- r1-evidence §4 (gate chain, refreshed identity); A-138; A-219 correction 1 -->

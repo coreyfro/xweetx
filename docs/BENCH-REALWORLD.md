@@ -6,7 +6,8 @@ systems, on the same machine.
 
 **Machine:** the owner's second XO-1 (.93). It boots the original OS from its internal flash (kernel 2.6.25,
 the 2008 OLPC release) and ours from an SD card in the slot.
-**Ours:** the N38 rehearsal image (`sdimage-v02chat-659b96a3-REHEARSAL`, what v0.1 will be, nearly) on a
+**Ours:** the v0.1 release image (`xweetx-v0.1-xo1-sd.img.xz`, image `c3031f8f`; until 2026-12-24 this said the N38
+rehearsal image `659b96a3`) on a
 **SanDisk Ultra 32 A1**, the card we recommend. Use another card only if that one is busy, and write down which.
 Not the USB stick: v0.1 ships on SD, so that's what we time.
 

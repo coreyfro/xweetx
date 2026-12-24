@@ -1111,8 +1111,8 @@ Status after each item (Resume here ≤ 15 lines). Done or blocked: push, `/comp
 
 ---
 
-Older instructions: [`workshop/history/mailbox-systems.md`](history/mailbox-systems.md) (Instruction 16 and earlier) and
-[`workshop/history/mailbox-apps.md`](history/mailbox-apps.md).
+Older instructions: [`workshop/history/mailbox-systems.md`](mailbox-systems.md) (Instruction 16 and earlier) and
+[`workshop/history/mailbox-apps.md`](mailbox-apps.md).
 
 ---
 

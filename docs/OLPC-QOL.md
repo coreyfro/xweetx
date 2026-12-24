@@ -7,6 +7,10 @@ has marked it. Status words: **Done** (tested on a real XO), **Untested** (shoul
 
 The release column is the architect's proposal: v0.1 means "check it in tomorrow's hand test", not new code.
 
+**Status at the v0.1 freeze (2026-12-24):** v0.1 shipped with what the table marks Done. The release check confirmed
+#14 (Shutdown). #12, #16 and #20 are built in but were not hand-checked on the release card, so they stay "not yet
+checked by hand". The v0.2 packages below are unchanged.
+
 ## Boot and shutdown
 
 | # | Feature (what OLPC OS did) | Ours | Proposal |
@@ -27,22 +31,22 @@ The release column is the architect's proposal: v0.1 means "check it in tomorrow
 | 9 | **Lid close: sleep; open: resume** | Missing (owner, 12-22: nothing happens) | v0.2 |
 | 10 | **Sleep between keystrokes** with the picture held by the DCON: the XO-1's battery trick | Missing (kernel pieces present, nothing asks for sleep) | v0.2, the biggest power item |
 | 11 | **Dim, then sleep, when idle** | Missing | v0.2, with #10 |
-| 12 | **Battery icon in the Frame** with charge level and charging state | Untested | v0.1 hand test (look) |
+| 12 | **Battery icon in the Frame** with charge level and charging state | In the image; not yet checked by hand | hand test 7c |
 | 13 | **Low-battery warning, then a clean shutdown** before the battery dies | **Partly (found 12-23):** Sugar already shuts down at 5% on battery (after a 90 s boot grace), but with no warning beyond a badge, and before N50 that shutdown hung. Untested on hardware | v0.2 patch staged (`patches/v0.2/sugar3/0014`): "Battery low" at 15%, then "Battery almost empty" and a one-minute countdown the charger cancels; 8/8 native tests |
-| 14 | **Shutdown/Restart from Sugar's menu** | Fixed in the v0.1 rebuild (N50) | v0.1 hand test 8a/8b |
+| 14 | **Shutdown/Restart from Sugar's menu** | Done: fixed in v0.1 (N50); Shutdown powered off the release card (owner, 12-24); Restart proven in a virtual XO | — |
 
 ## Keys and input
 
 | # | Feature | Ours | Proposal |
 |---|---|---|---|
 | 15 | **Brightness keys** | Done (K17, .93 on 7.4) | — |
-| 16 | **Volume keys** | Untested (D91 checking tonight) | v0.1 hand test 7b |
+| 16 | **Volume keys** | Bound and proven below the keyboard (D91); the key press itself not yet checked by hand | hand test 7b |
 | 17 | **View keys:** Neighborhood, Group, Home, Activity | Done (used in every hand test) | — |
 | 18 | **Frame key** | F6 opens the Frame (hand-tested). D92: the XO-1's dedicated top-right frame key and the five chassis frame buttons do nothing in v0.1 | v0.2: bind them (small shell patch) |
 | 19 | **Every other special key** on the XO-1 keyboard | D92 desk check: search key, gear key (fn+space), overlay key, fn+search and the game-pad modifiers do nothing in v0.1 | v0.2: bind what OLPC OS bound (with #18) |
-| 20 | **Screenshot to the Journal** (Alt+1) | Untested | v0.1 hand test (one press, look in the Journal) |
+| 20 | **Screenshot to the Journal** (Alt+1) | Bound (D92); not yet checked by hand | hand test 7d |
 | 21 | **Close activity / switch activity** shortcuts | D92: Alt+Escape closes the window; **Ctrl+Q does nothing** (no binding in Sugar 0.122) | release notes say Alt+Escape; v0.2 decides on Ctrl+Q |
-| 22 | **Speak the selected text** (Sugar's text-to-speech shortcut) | Untested; speech itself works (Memorize, Speak) | v0.2 |
+| 22 | **Speak the selected text** (Sugar's text-to-speech shortcut) | Untested; speech itself works (Memorize speaks) | v0.2 |
 | 23 | **Touchpad works as a mouse** | Done (tap-to-click dropped on purpose, A-103) | — |
 | 24 | **Keyboard layout and language from the laptop's factory data**, so a Spanish XO starts in Spanish | Missing (SPEC first-boot step 4) | v0.2 |
 | 25 | **Language switch key** on non-English keyboards cycles layouts | Untested | v0.2, with #24 |

@@ -1,6 +1,6 @@
 # A blank SD card by hand (XO-1 only)
 
-For a new card when there's no combined `olpc-modern-sd.img` (that needs an XO-4 build plus `scripts/mk-sdimage.sh`).
+For a blank card built by hand, piece by piece. Most people want the v0.1 release image instead (see the note below).
 This makes the same layout as `board/common/genimage-sd.cfg` (SPEC section 4), with the XO-1 system and kernel on it.
 The XO-4 root partition is made but left empty. Run everything on the Pi. **The owner runs these; agents never do.**
 
@@ -8,8 +8,8 @@ Needs `sfdisk` (util-linux), `mkfs.fat` (dosfstools) and `mkfs.ext4`. The partit
 image: 128 MiB FAT32 at 4 MiB, two 1.5 GiB roots, `/home` to the end, disk signature `0x4f4c5043`, so the kernel
 finds its root as `PARTUUID=4f4c5043-02` (what `boot/olpc.fth` passes).
 
-> **Not the release write path.** For the v0.1 release (`beetx-v02chat-xo1.img`, sha8 `c1ddc867`,
-> XO-1 only, three partitions) use `workshop/RELEASE-v0.1.md`: one self-contained image, one raw dd,
+> **Not the release write path.** For v0.1 write the release file `xweetx-v0.1-xo1-sd.img.xz` (image `c3031f8f`,
+> XO-1 only, three partitions; how: the release page, `docs/release/v0.1-RELEASE-PAGE.md`): one self-contained image, one raw dd,
 > then `sshkeys.pub` onto XOBOOT top level — the step §5b below also describes, and the one that is
 > easy to forget (see the `6241db12` card record, K14). This doc stays the procedure for blank
 > cards and the XO-4 lane; its four-partition table and the `d364ad5a…` kernel hashes predate the

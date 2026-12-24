@@ -73,6 +73,13 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Every document now describes the frozen v0.1 (12-24, A-242):**
+  - **The front page:** v0.1 out, the modern Sugar photo, the activity list.
+  - **The build guide:** the real v0.1 recipe, the `v02chat` flavour plus the 7.4 kernel.
+  - **The hand test:** a results table, your check included.
+  - **The spec:** an "As shipped in v0.1" section and milestone results; the QoL, graphics, compressed-root and boot docs carry their v0.1 status.
+  - **Your release notes** moved to `workshop/`; the public text is the release page.
+  - **Hermes's W2:** commit the release-cutting scripts and re-run the build guide from scratch, after the release.
 - **The repo has a tidy front (12-24, A-241):** the top level and `docs/` are the product; everything the AI team works from (the task board, the mailbox, status, 229 reports, history) is now in `workshop/`, in the open, with its own README. The front page now offers the v0.1 download instead of saying there are no images, and links to how-we-tested. Hermes updates its schedule's paths (W1, with your approval).
 - **Correction (12-24):** "no AI credits" was my mistake, not your rule; you've wanted it transparent since 12-06. The release page now has a "How it was built" section, and every post credits the AI team: Claude as architect, Hermes on a local Qwen model doing builds and bench tests. Since you made `coreyfro/xweetx` public, the drafts link there, and the release goes there too.
 - **Your check on the final card passed (12-24):** Shutdown from the menu powers off, and you heard "hello". **R1 is done: v0.1 is `c3031f8f`.** Left: the releases repo address (for the links), the upload, the posts.

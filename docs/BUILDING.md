@@ -1,25 +1,25 @@
 # Building and booting
 
-This builds **BEETX** (the base OS) for both XOs, with or without the **XWEETX** session (Sugar), and writes
-one SD card that boots either laptop. Everything is built from source with Buildroot: no Linux distribution
-supports the XO-1's Geode CPU any more.
+This builds **BEETX** (the base OS) with the **XWEETX** session (modern Sugar) for the XO-1, the way the v0.1 release
+image was built. Everything is built from source with Buildroot: no Linux distribution supports the XO-1's Geode CPU
+any more. **Most people don't need this:** the ready-made v0.1 image is on the
+[Releases page](https://github.com/coreyfro/xweetx/releases). The XO-4 build is v0.2 work and not covered here.
 
 ## What you need
 
-- **A Linux build machine**, x86_64 or arm64, with about **40 GB** free on a fast disk. A Raspberry Pi 5 with an SSD
-  works (about 1.5 hours per board); a desktop PC is much faster.
-- **An XO-1 and/or XO-4 with a developer key** (unlocked firmware), so it will boot an unsigned kernel. OLPC's
+- **A Linux build machine**, x86_64 or arm64, with about **40 GB** free on a fast disk and a few hours (v0.1 was
+  built on a 16-core x86_64 workstation; a Raspberry Pi 5 with an SSD also works, slowly).
+- **An XO-1 with a developer key** (unlocked firmware), so it will boot an unsigned kernel. OLPC's
   activation server, which issued developer keys, was shut down in September 2023. Instead, since October 2021 OLPC
   offers signed "persistent developer key" firmware that unlocks a laptop for good: see the OLPC wiki page
   *Persistent developer key firmware* (XO-1: `q2p01`, `bootfw0.zip`, installed from a USB drive with a charged
-  battery and mains power). It rewrites the laptop's firmware; follow OLPC's page exactly. The XO-4
-  finds the card by itself; the XO-1 needs one command at its firmware prompt (below).
-- An SD card (4 GB or more). Its contents will be erased.
+  battery and mains power). It rewrites the laptop's firmware; follow OLPC's page exactly.
+- An SD card of 2 GB or more (4 GB or more recommended). Its contents will be erased.
 
 Packages (Debian/Ubuntu names):
 
 ```sh
-sudo apt-get install -y build-essential git rsync cpio unzip bc file wget python3 flex bison libssl-dev libelf-dev lz4 device-tree-compiler qemu-system-x86 qemu-system-arm xvfb x11-apps e2fsprogs imagemagick tmux
+sudo apt-get install -y build-essential git rsync cpio unzip bc file wget python3 flex bison libssl-dev libelf-dev lz4 xz-utils device-tree-compiler qemu-system-x86 xvfb x11-apps e2fsprogs imagemagick tmux
 ```
 
 ## 1. Get the sources
@@ -34,85 +34,96 @@ mkdir -p ~/xo && cd ~/xo && git clone https://github.com/coreyfro/xweetx.git
 cd ~/xo && git clone --depth 1 --branch 2026.02.3 https://gitlab.com/buildroot.org/buildroot.git && cd buildroot && git apply ../xweetx/patches/buildroot/*.patch
 ```
 
+The second kernel (7.4, the one the O key boots) is built from kernel.org's source:
+
+```sh
+cd ~/xo && wget https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.4.tar.xz && tar xf linux-7.4.tar.xz
+```
+
 Optional, for the QEMU tests (a test kernel is built from it):
 
 ```sh
 cd ~/xo && git clone --depth 1 --branch v6.18 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git linux-6.18
 ```
 
-## 2. Build both images and the SD card image
+## 2. Build the v0.1 image
 
-```sh
-cd ~/xo && tmux new -s build xweetx/scripts/build-both.sh
-```
+The v0.1 image is the build flavour called **`v02chat`** (the names are history: it began as the v0.2 preview with
+Chat and became v0.1). Its parts: `configs/xo1_defconfig` (Linux **6.18.70**, the default kernel) plus
+`board/common/sugar-v02chat.fragment` (modern Sugar 0.122, nine activities, 16-bit colour, sound at boot).
 
-It builds the XO-1, then the XO-4, then the combined card image, and resumes where it stopped if interrupted.
-Progress: `tail -f ~/xo/build-logs/progress.txt` (ends with `DONE`). The card image is
-`buildroot/output/sdimage/olpc-modern-sd.img` (the file name predates the name BEETX), with its checksums next to it.
+1. **Build the system** with `tools/build.sh`, never by editing `.config` by hand (a hand-edited `.config` once
+   shipped an image without our kernel patches). It checks that every fragment line survived, checks every binary
+   for SSE (the Geode has none), and runs import probes. `FRESH=1` starts from an empty output directory;
+   `DEDICATED=1` uses the whole machine instead of a 4 GB memory cap.
 
-**With Sugar (the XWEETX session):** the default images are the base OS only while Sugar matures. There are two
-Sugar layers on the same base (`docs/SPEC.md` section 1):
+   ```sh
+   cd ~/xo/xweetx && FRESH=1 tools/build.sh v02chat ../buildroot
+   ```
 
-- **Modern** (the focus; Python 3, GTK 3 without OpenGL, Sugar 0.122): `board/common/sugar-modern.fragment`.
-- **Classic** (frozen; Sugar 0.96.3, Python 2, GTK 2): `board/common/sugar-classic.fragment`.
+2. **Build the 7.4 kernel** with the same toolchain, so its modules match the system:
 
-  Build either with **`tools/build.sh modern|classic [BUILDROOT_DIR]`** (2026-12-08), never by editing `.config` by
-  hand: a hand-edited `.config` drifted and shipped an image without our kernel patches and the `olpc` user. The
-  script starts from `configs/xo1_defconfig` plus the fragment in `output/xo1-<flavour>`, checks that every fragment
-  line survived `olddefconfig`, builds at `BR2_JLEVEL=4` in a 4 GB memory-capped scope (it refuses to start with
-  under 10 GB available), runs `check-elf.sh` in strict mode and prints the `rootfs.tar` sha256. `FRESH=1` deletes
-  the output directory first.
+   ```sh
+   cd ~/xo/xweetx && ALT_KERNEL_HOST_DIR=../buildroot/output/xo1-v02chat/host scripts/build-alt-kernel.sh xo1 ../linux-7.4 74 ../buildroot
+   ```
 
-  ```sh
-  cd ~/xo/xweetx && FRESH=1 tools/build.sh modern ../buildroot
-  ```
+3. **Make the card image** (both kernels, the system, and an empty `/home` that grows to fill the card on first
+   boot). `tools/build.sh` runs this step itself at the end of step 1 when the 7.4 kernel is already built; it
+   refuses to make a one-kernel card.
+
+   ```sh
+   cd ~/xo/xweetx && scripts/mk-v02-sdimage.sh ../buildroot ../buildroot/output/xo1-v02chat v02chat
+   ```
+
+   The image is `buildroot/output/sdimage-v02chat/beetx-v02chat-xo1.img`, with its `SHA256SUMS`. The release file is
+   that image compressed: `xz -9 -k beetx-v02chat-xo1.img`.
+
+The v0.1 release was built from commit `1b5cb11` of this repository; the release's `xweetx-v0.1-source.tar` holds
+that exact tree plus every package's source. (These steps are being re-run from scratch to confirm them, and the
+scripts that cut the release files are moving into the repository: task W2.)
+
+Other flavours exist for experiments (`tools/build.sh` lists them); `classic` builds the frozen Sugar 0.96 yardstick.
 
 ## 3. Check what you built
 
-Every binary for the XO-1 must avoid SSE (the Geode has none), every XO-4 binary must be ARMv7:
+`tools/build.sh` already runs these; to run them yourself:
 
-```sh
-cd ~/xo/xweetx && scripts/check-elf.sh ../buildroot both
-```
+- **No SSE anywhere** (the Geode has none; 3DNow! is allowed and only listed):
 
-Boot the XO-1 image in QEMU (on a CPU model close to the Geode):
+  ```sh
+  cd ~/xo/xweetx && XO1_OUT=output/xo1-v02chat scripts/check-elf.sh ../buildroot xo1
+  ```
 
-```sh
-cd ~/xo/xweetx && scripts/qemu-test-xo1.sh ../linux-6.18 ../buildroot/output/xo1/images/rootfs.ext2
-```
-
-With Sugar in the image, check that it starts (it draws on an Xvfb on your machine and saves a screenshot):
-
-```sh
-cd ~/xo/xweetx && scripts/qemu-sugar-xo1.sh ../buildroot/output/xo1/images/rootfs.ext2
-```
+- **No keys in the image:** `scripts/mk-v02-sdimage.sh` runs `tools/check-no-keys.sh` before it writes the image,
+  and stops if any key file is found.
+- **Boot it on a virtual XO-1** (QEMU with a Pentium-class CPU and 256 MB, like the real machine; it boots a
+  throwaway copy of the system and never changes the image): `tools/vxo.sh start`, then `tools/vxo.sh shot` for a
+  screenshot and `tools/vxo.sh ssh` to log in. Its header lists the settings.
 
 ## 4. Write the card
 
-**Double-check the device name** (`lsblk`): writing to the wrong disk destroys it.
+**Double-check the device name** (`lsblk` before and after plugging the card in): writing to the wrong disk
+destroys it.
 
 ```sh
-sudo dd if=~/xo/buildroot/output/sdimage/olpc-modern-sd.img of=/dev/sdX bs=4M conv=fsync status=progress
+sudo dd if=~/xo/buildroot/output/sdimage-v02chat/beetx-v02chat-xo1.img of=/dev/sdX bs=4M conv=fsync status=progress
 ```
 
-Then verify the card against the build (read-only):
-
-```sh
-cd ~/xo/xweetx && sudo python3 scripts/check-bootmedia.py /dev/sdX --expect ../buildroot/output/sdimage/BOOTFILES.sha256
-```
+From the release file instead: `xz -dc xweetx-v0.1-xo1-sd.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress`.
 
 ## 5. Boot
 
-- **XO-4:** insert the card and power on. The screen shows `BEETX: XO-4 (ARM)`. (Bring-up is in progress: the XO-4
-  doesn't reach Linux yet.)
-- **XO-1:** insert the card *before* powering on. Power on, press **Esc** during the countdown, and at the `ok`
-  prompt type `boot sd:\boot\olpc.fth`. The screen shows `BEETX: XO-1 (x86)`, then Linux.
+- **XO-1:** insert the card *before* powering on. If it doesn't start from the card by itself, power on, press
+  **Esc** during the countdown, and at the `ok` prompt type `boot sd:\boot\olpc.fth`. The screen shows
+  `BEETX: XO-1 (x86)`, then Linux, then Sugar's first-boot screen (a name and a colour).
   This changes nothing on the laptop: without the card, or without that command, it boots its own OS as always.
-  Holding the **O** game key at power-on boots the safe release kernel if a test kernel misbehaves.
+- **The second kernel:** hold the **O** game key at power-on to boot Linux 7.4 instead of 6.18. `xo-kernel status`
+  in Terminal shows which is active; `xo-kernel use 618` or `use 74`, then reboot, switches the default.
 
-Log in over SSH: put your public key in the card's boot partition as `\sshkeys.pub` (it's installed for root at every
-boot). Networking is through a USB Ethernet adapter for now: the Wi-Fi interface comes up, but connecting with it is
-still being tested (WP-08).
+Logging in over SSH: put your public key in the card's boot partition as `sshkeys.pub`, at its top level (it's
+installed for root at every boot). The image itself never carries a key. The root password is `olpc`, published on
+purpose so a card is never unreachable; change it on any XO a child uses. Networking: Wi-Fi joins from Sugar's
+Neighborhood view (F1); USB Ethernet adapters work too.
 
-More detail: `M0-BOOT-TEST.md` (how the boot script picks the right kernel), `SPEC.md` (why things are the way they
-are), `WORKPACKAGES.md` (the work plan, written for the build agent).
+More detail: `M0-BOOT-TEST.md` (how the boot script picks the right kernel) and `SPEC.md` (why things are the way
+they are).

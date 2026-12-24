@@ -1,8 +1,9 @@
 # XWEETX
 
 **XWEETX** (X11 Window Environment for Education on Traditional XOs, say "Zweetz") is a modern, open,
-Sugar-compatible environment for the **OLPC XO-1** and **XO-4 Touch**. One SD card boots both laptops; their own
-storage is never touched, so pulling the card gives you your XO back exactly as it was.
+Sugar-compatible environment for the **OLPC XO-1**, with the **XO-4 Touch** next. It runs from an SD card; the laptop's
+own storage is never touched, so pulling the card gives you your XO back exactly as it was. **v0.1, for the XO-1, is
+out** ([Releases](https://github.com/coreyfro/xweetx/releases)).
 
 **Revival over replacement.** Nothing else matches these machines for kids: a screen you can read in full sunlight,
 a keyboard and case built to survive children, tiny power draw. XWEETX keeps them useful: today's Sugar and its activities on
@@ -10,13 +11,11 @@ a current, maintained base, made lean enough for a 2007 laptop with 256 MB. This
 Sugar Labs' and OLPC's work, everything is GPL, and fixes go back upstream.
 
 *XWEETX come from BEETX:* underneath runs **BEETX** (Base Environment for Education on Traditional XOs), the OS this
-repository builds: Linux 6.18 LTS, musl and BusyBox, built from source with Buildroot. That's the part that works
-today, and the part developers will want to look at first.
+repository builds: Linux 6.18 LTS, musl and BusyBox, built from source with Buildroot.
 
-![Sugar 0.96 on a real XO-1](workshop/reports/sugar-first-run-xo1-photo-2026-12-06.jpg)
+![Modern Sugar's Home view on a real XO-1](docs/photos/2026-12-10/xo1-modern-sugar-home-1.jpg)
 
-*Sugar 0.96 on a real XO-1 running BEETX (photo, 2026-12-06): the first-run "choose your colours" screen, from a test
-build.*
+*Modern Sugar's Home view on a real XO-1 running from our SD card (photo, 2026-12-10, from a test build before v0.1).*
 
 ## Design direction
 
@@ -103,12 +102,12 @@ lives, in full, in [`workshop/`](workshop/).
 | `docs/` | [the spec](docs/SPEC.md), [building](docs/BUILDING.md), the [activity interface](docs/ACTIVITY-INTERFACE.md), the work plan; see [`docs/README.md`](docs/README.md) |
 | `workshop/` | the AI team's workshop, kept in the open: the task board, the architect's notes to the agent, the agent's status, and every dated test report with its evidence ([`workshop/README.md`](workshop/README.md)) |
 | `board/` | the two XOs: shared and per-board settings, kernel fragments, XO-4 device tree, the root filesystem overlay |
-| `package/` | Buildroot recipes we add: `gl-none` (GTK3 without OpenGL), Telepathy, metacity, the DCON driver, the classic Sugar 0.96 stack (Python 2, GTK2, ...) |
+| `package/` | Buildroot recipes we add: modern Sugar 0.122 (`sugar3`, `sugar-toolkit-gtk3`, `sugar3-datastore`, `sugar3-artwork`) and its activities, `gl-none` (GTK3 without OpenGL), Telepathy, metacity, the DCON driver, and the frozen classic Sugar 0.96 stack (Python 2, GTK2) |
 | `patches/` | patches we carry: Buildroot, the kernel (per board), Sugar |
 | `boot/olpc.fth` | the Open Firmware script that makes one card boot both XOs |
 | `scripts/` | build, image, check and QEMU-test scripts |
 | `tools/` | tools for the XOs and the agents: recon, kernel A/B testing, benchmarks, serial broker |
-| `upstream/` | patches prepared for upstream projects |
+| `upstream/`, `patches/upstream-drafts/` | patches prepared for upstream projects (the owner sends them) |
 | `configs/` | generated Buildroot defconfigs (`scripts/mkdefconfig.sh`; edit the fragments in `board/` instead) |
 
 ## Contributing

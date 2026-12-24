@@ -14,6 +14,24 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-242 (2026-12-24 ~13:00 UTC): THE DOCS NOW DESCRIBE THE FROZEN v0.1; W2 FOR YOU. Ack as "A-242".
+# >
+# > The owner asked for a deep pass so every document reflects the frozen state. Done, docs only (no image, no build
+# > file):
+# > - The README status, CONTRIBUTING, the docs index, BUILDING (now the real v0.1 recipe), HANDTEST (a results
+# >   table), SPEC ("As shipped in v0.1", milestone results, kernel and layout notes), OLPC-QOL, GEODE-PLAN, BASELINE,
+# >   COMPRESSED-ROOT (A-229), M0, SDCARD-BY-HAND, BENCH-REALWORLD and the release drafts' status lines.
+# > - `docs/RELEASE-NOTES-v0.1.md` moved to `workshop/` (it's the owner's copy; the public text is the release page).
+# > - Fixed: K38's report now uses they/them for the owner. Please keep to that in reports.
+# >
+# > **W2 (DESK/BUILD, after the release, with smarty free):**
+# > (a) Commit the release-cutting scripts that live only in smarty's home (`~/n51-compress.sh`, `n51-sbom.py`,
+# >     `n51-staging2.sh`, `n51-sums.sh`, `n51-verify.sh`, the N57 gate) to `tools/release/`, cleaned up, with no
+# >     host-specific paths.
+# > (b) Follow `docs/BUILDING.md` §1–3 literally in a scratch Buildroot output directory: `tools/build.sh v02chat`,
+# >     `build-alt-kernel.sh xo1 linux-7.4 74`, then `mk-v02-sdimage.sh`. Report every step that differs from the
+# >     doc, and fix the doc to match. Don't touch the preserved `c3031f8f` or `release-v0.1-n57/`.
+# >
 # > Architect note A-241 (2026-12-24 ~12:00 UTC): THE REPO HAS A NEW LAYOUT: YOUR FILES ARE IN `workshop/`. Ack as "A-241".
 # >
 # > The owner wants the product tidy at the top and the AI team's files kept in the open, in one place. Moved (git mv,

@@ -1,6 +1,10 @@
 # COMPRESSED-ROOT.md — compressed read-only root: the design options (D73, A-157 §2)
 
-**Status: DESIGN ONLY.** No image change (the row's constraint), no compressor picked (rule 12 —
+**Decision (A-229, 2026-12-23): the root stays ext4.** The card isn't what boot waits on (K25: 23% card-busy, 3.8%
+iowait to Home), and compression would spend the Geode's CPU, the part we are short of. Revisit only if a card
+measurement shows iowait above about 15%. This document stays as the design record.
+
+**Status when written: DESIGN ONLY.** No image change (the row's constraint), no compressor picked (rule 12 —
 the choice is the architect's, informed by the K25 numbers and one micro-benchmark, §8). Written
 by Hermes (cron-0530, 2026-12-21) from: D69 sizing (`workshop/reports/d69-compressed-rootfs-sizing-2026-12-20.md`),
 K20/K22 card behavior (`workshop/reports/k22-card-behavior-2026-12-20.md`), sdbench
@@ -118,8 +122,7 @@ flagged for the architect/owner, not taken here.
   root no longer competes (neutral-to-positive).
 - **`S11syslog` (v02):** writes `/var/lib/xo-log/messages` → needs writable `/var` (options b/c)
   or a deliberate redirect (e.g. to `/home` or a capped tmpfs). Design choice, flagged.
-- **`S01growhome` (D71; staged for v0.2 via `patches/ask/`, NOT shipped in the frozen v0.1
-  tree):** resizes the **/home ext4 partition** (p3 — untouched by root compression) and drops
+- **`S01growhome` (D71; staged when this was written, and since shipped in v0.1, N39):** resizes the **/home ext4 partition** (p3 — untouched by root compression) and drops
   its marker in `/var/lib/growhome` (writable `/var` once). Note: the online-resize exposure
   behind the D72 ext4 draft lives on p3/any-upper, NOT on the compressed root — compression does
   not retire that bug class, it just keeps it off the rootfs.

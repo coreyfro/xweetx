@@ -1,5 +1,9 @@
 # v0.1 release — the owner's checklist (XO-1)
 
+**FROZEN 2026-12-24: R1 is done.** v0.1 is image `c3031f8f`, release files `output/release-v0.1-n57/` on smarty
+(`xweetx-v0.1-xo1-sd.img.xz`, sha256 `21f14ad9…`). The owner's check on the release card passed (sound heard, menu
+Shutdown powered off). What's left is publishing: the GitHub release and the posts.
+
 Status: **candidate ready, NOT yet announced.** This is the mechanics document — image, checksums,
 how to write a card, what was tested where, known issues. No announcement text here (R1 owns the
 release decision; A-87/D20 owns this checklist). Scope: **XO-1 only** (owner decision O4,

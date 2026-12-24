@@ -5,6 +5,24 @@ XO-1 with the touchpad and keyboard; each line is PASS or FAIL, and a FAIL gets 
 Sugar's own keys: **F1** Neighborhood, **F3** Home, **F6** Frame (the Journal is the first icon in its top row).
 **First:** if Sugar's first-boot setup (name and colour) is on screen, finish it. Sugar's keys don't work until it's done.
 
+## Results for the v0.1 release (frozen 2026-12-24, image `c3031f8f`)
+
+The release decision rested on the agent's hardware runs plus the owner's check on a card freshly written from the
+release file:
+
+| Check | Result | Where |
+|---|---|---|
+| 7a Sound at boot | **PASS**, by ear on the release card (owner, 2026-12-24), and by microphone: an XO-1 records its own speaker at the original OLPC levels | owner; `workshop/reports/k37-acoustic-loopback-2026-12-24.md`, `n57-sound-respin-2026-12-24.md` |
+| 8a Shutdown from the Home menu | **PASS**, powered off on the release card (owner, 2026-12-24) | owner |
+| The release file itself | **PASS**: a freshly written card boots as the release image (kernel, sound script, first-boot state) | `workshop/reports/k38-firstboot-facts-2026-12-24.md` |
+| 6 Launches incl. TurtleBlocks, 16-bit display | **PASS** on the image before the sound fix, which changes one file | `workshop/reports/k36-release-image-xo1-118-2026-12-23.md` |
+| 9–10 The 7.4 kernel | **PASS** on two XO-1s (boots to Home, lid, brightness, clean return) | `workshop/reports/k28-linux-7.4-card-2026-12-21.md` |
+
+The other lines were not re-run in full on the release card. The last full run (2026-12-20, an earlier image) failed
+lines 2 and 4; both fixes are proven at component level since (the key dialog chain, D75; the double-click guard, D74
+in a virtual XO at 256 MB). Every claim and its evidence: `workshop/reports/r1-evidence-v0.1.md`. If you run this
+list on your own XO, PASS or FAIL per line is welcome in an issue.
+
 | # | Check | Steps | PASS when |
 |---|---|---|---|
 | 1 | Terminal works (K14a, fix 0002) | F3 → switch Home to the list view (the list icon right of the search box; Terminal isn't on the ring) → start Terminal → type `echo hello` + Enter → Stop (top right) → F6, open the Journal → resume the Terminal entry | `hello` prints; Stop closes it; it resumes from the Journal |
@@ -27,10 +45,7 @@ of a paper list; the architect records them in `workshop/reports/` and the v0.1 
 
 ## The second kernel (7.4.0) — lines 9–10, after line 8 passes (required: 7.x is first-class in v0.1, A-127)
 
-The v0.1 card (release file `xweetx-v0.1-xo1-sd.img.xz`, image `c3031f8f…` — the N57
-sound-at-boot respin, A-234 §4 / K37; it supersedes the `c53efd97…` N56 16-bit card set, which
-stays valid for lines 1–8 except that it boots SILENT — K37 measured it — and the `60f43006…`
-N54 set, which also draws at 24-bit) carries two
+The v0.1 card (release file `xweetx-v0.1-xo1-sd.img.xz`, image `c3031f8f…`) carries two
 first-class kernels: **6.18.70** (what lines 1–8 test) and **7.4.0** (the O-key kernel). These two
 lines exercise the second one on real hardware; everything above stays on 6.18 — do lines 1–8
 first, in a normal boot.

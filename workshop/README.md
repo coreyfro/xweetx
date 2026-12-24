@@ -16,6 +16,7 @@ the [front page](../README.md) and [`../docs/`](../docs/README.md); for the stor
 | [`HERMES-START.md`](HERMES-START.md) | the agent's manual, and the briefing that starts a fresh agent chat |
 | [`WORKPACKAGES.md`](WORKPACKAGES.md) | the work plan and the rules every agent follows: hardware safety, evidence, the XO lock |
 | [`SMARTY.md`](SMARTY.md) | the build workstation and its rules |
+| [`RELEASE-v0.1.md`](RELEASE-v0.1.md), [`RELEASE-NOTES-v0.1.md`](RELEASE-NOTES-v0.1.md) | the owner's release checklist and release notes for v0.1 (the public text is [`../docs/release/`](../docs/release/)) |
 | [`reports/`](reports/) | every dated test and build report, with commands, raw output and conclusions |
 | [`history/`](history/) | older reports and archived mailbox notes (November 2026 onward) |
 | [`recon/`](recon/), [`logs/`](logs/) | the first survey of the original XO software, and raw serial captures |
