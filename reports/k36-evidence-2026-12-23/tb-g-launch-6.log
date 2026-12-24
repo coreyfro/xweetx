@@ -1,0 +1,6 @@
+
+** (sugar-activity3:4058): WARNING **: 03:03:17.218: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+/usr/share/sugar/activities/TurtleBlocks.activity/plugins/rfid/rfid.py:38: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  REGEXP_SERUSB = '\/org\/freedesktop\/Hal\/devices\/usb_device['\
+Terminated

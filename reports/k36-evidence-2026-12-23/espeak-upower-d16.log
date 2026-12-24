@@ -1,0 +1,25 @@
+--- espeak/upower audio-path check 2026-12-24T02:41:03Z (after d16 reboot, boot_id a1879679)
+== VolumeAlsa probe (SugarExt, Master element — D91 s2):
+                                  ^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+== espeak-ng version:
+eSpeak NG text-to-speech: 1.52.0  Data at: /usr/share/espeak-ng-data
+rc=0
+== espeak-ng speak (as olpc, session env):
+espeak_speak_rc=0
+== espeak-ng to wav + aplay:
+wav_aplay_rc=0
+-rw-------    1 olpc     olpc         46208 Dec 24 02:41 /tmp/k36-audio.wav
+== amixer summary at check time:
+Simple mixer control 'Master',0
+Simple mixer control 'PCM',0
+== retry: VolumeAlsa probe + mixer detail 2026-12-24T02:41:20Z
+python3: can't open file '/tmp/vprobe.py': [Errno 13] Permission denied
+-- amixer sget Master:
+  Front Left: Playback 25 [81%] [-9.00dB] [on]
+  Front Right: Playback 25 [81%] [-9.00dB] [on]
+-- amixer sget PCM:
+  Front Left: Playback 0 [0%] [-46.50dB] [off]
+  Front Right: Playback 0 [0%] [-46.50dB] [off]
+== VolumeAlsa probe as root (same ALSA view) 2026-12-24T02:41:28Z
+volume= 81 muted= False

@@ -1,0 +1,48 @@
+Traceback (most recent call last):
+  File "/home/olpc/k31-tools/session_env.py", line 57, in <module>
+    with open(OUT, "w") as fh:
+         ~~~~^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/tmp/.d67-session.env'
+[d67 2026-12-24T01:46:28Z] FAIL: session_env.py failed (see run.log)
+SESSION pid=251 prio=1 cmd=python3 -m jarabe.main
+WROTE /tmp/.d67-session.env (DISPLAY=:0, bus set)
+[d67 2026-12-24T01:46:40Z] session env ready; jarabe up
+[d67 2026-12-24T01:46:40Z] LAYOUT: sugar3 under /usr/lib/python3.14/site-packages -> .so=0 .py=0 .pyc=140
+[d67 2026-12-24T01:46:40Z] S0 anchor taken (sugar procs=2; zram: 4096 63 20480)
+[d67 2026-12-24T01:46:40Z] IMP: fresh-process 'import sugar3.activity.activity' x3 (session env)
+[d67 2026-12-24T01:46:54Z] IMP import1: 13.69s rc=0
+[d67 2026-12-24T01:47:07Z] IMP import2: 13.34s rc=0
+[d67 2026-12-24T01:47:20Z] IMP import3: 12.89s rc=0
+[d67 2026-12-24T01:47:27Z] IMP: -X importtime evidence kept (importtime-sugar3.log)
+[d67 2026-12-24T01:47:40Z] Calculate: attempt 1 HIT in 12.80s (client 5235; pss 22955 rss 39816)
+[d67 2026-12-24T01:48:01Z] Chat: attempt 1 HIT in 14.60s (client 5378; pss 28197 rss 48660)
+[d67 2026-12-24T01:48:20Z] Maze: attempt 1 HIT in 12.80s (client 5591; pss 24761 rss 44556)
+[d67 2026-12-24T01:48:42Z] Memorize: attempt 1 HIT in 15.06s (client 5737; pss 29631 rss 50884)
+[d67 2026-12-24T01:49:03Z] Paint: attempt 1 HIT in 14.63s (client 5958; pss 28256 rss 48652)
+[d67 2026-12-24T01:49:24Z] Read: attempt 1 HIT in 14.70s (client 6173; pss 30713 rss 51520)
+[d67 2026-12-24T01:49:43Z] Terminal: attempt 1 HIT in 12.85s (client 6390; pss 24403 rss 43712)
+[d67 2026-12-24T01:50:08Z] TurtleBlocks: attempt 1 HIT in 18.30s (client 6540; pss 31197 rss 51728)
+[d67 2026-12-24T01:50:29Z] Write: attempt 1 HIT in 14.64s (client 6767; pss 36121 rss 56860)
+[d67 2026-12-24T01:50:35Z] S1 smoke: tracebacks=0 identity=i586 jarabe=1 sugar_procs=1
+[d67 2026-12-24T01:50:35Z] done: CSV=/root/k36/k12-k36-d24-20261224T014638Z.csv
+SESSION pid=253 prio=1 cmd=python3 -m jarabe.main
+WROTE /tmp/.d67-session.env (DISPLAY=:0, bus set)
+[d67 2026-12-24T02:41:48Z] session env ready; jarabe up
+[d67 2026-12-24T02:41:48Z] LAYOUT: sugar3 under /usr/lib/python3.14/site-packages -> .so=0 .py=0 .pyc=140
+[d67 2026-12-24T02:41:49Z] S0 anchor taken (sugar procs=1; zram: 4096 63 20480)
+[d67 2026-12-24T02:41:49Z] IMP: fresh-process 'import sugar3.activity.activity' x3 (session env)
+[d67 2026-12-24T02:41:55Z] IMP import1: 6.51s rc=0
+[d67 2026-12-24T02:42:02Z] IMP import2: 6.51s rc=0
+[d67 2026-12-24T02:42:08Z] IMP import3: 6.65s rc=0
+[d67 2026-12-24T02:42:15Z] IMP: -X importtime evidence kept (importtime-sugar3.log)
+[d67 2026-12-24T02:42:30Z] Calculate: attempt 1 HIT in 14.59s (client 651; pss 22511 rss 39792)
+[d67 2026-12-24T02:42:51Z] Chat: attempt 1 HIT in 14.58s (client 875; pss 28141 rss 48492)
+[d67 2026-12-24T02:43:11Z] Maze: attempt 1 HIT in 13.76s (client 1109; pss 25732 rss 45476)
+[d67 2026-12-24T02:43:31Z] Memorize: attempt 1 HIT in 13.84s (client 1275; pss 29814 rss 51156)
+[d67 2026-12-24T02:43:51Z] Paint: attempt 1 HIT in 13.84s (client 1444; pss 28172 rss 48424)
+[d67 2026-12-24T02:44:11Z] Read: attempt 1 HIT in 13.87s (client 1615; pss 30398 rss 51468)
+[d67 2026-12-24T02:44:31Z] Terminal: attempt 1 HIT in 13.82s (client 1792; pss 28860 rss 49708)
+[d67 2026-12-24T02:44:52Z] TurtleBlocks: attempt 1 HIT in 13.94s (client 1964; pss 27485 rss 46128)
+[d67 2026-12-24T02:45:12Z] Write: attempt 1 HIT in 13.89s (client 2140; pss 34749 rss 54556)
+[d67 2026-12-24T02:45:18Z] S1 smoke: tracebacks=0 identity=i586 jarabe=1 sugar_procs=1
+[d67 2026-12-24T02:45:18Z] done: CSV=/root/k36/k12-k36-d16-20261224T024148Z.csv

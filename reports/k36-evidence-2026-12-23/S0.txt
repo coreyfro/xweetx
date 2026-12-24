@@ -1,0 +1,110 @@
+--- S0 2026-12-24T01:46:40Z
+MemTotal:         229464 kB
+MemFree:           40012 kB
+MemAvailable:     178104 kB
+Buffers:           15592 kB
+Cached:           126860 kB
+SwapCached:            0 kB
+Active:            58148 kB
+Inactive:         115284 kB
+Active(anon):        328 kB
+Inactive(anon):    31052 kB
+Active(file):      57820 kB
+Inactive(file):    84232 kB
+Unevictable:           0 kB
+Mlocked:               0 kB
+SwapTotal:        114728 kB
+SwapFree:         114728 kB
+Dirty:                68 kB
+Writeback:             0 kB
+AnonPages:         30980 kB
+Mapped:            47100 kB
+Shmem:               400 kB
+KReclaimable:       4492 kB
+Slab:               9060 kB
+SReclaimable:       4492 kB
+SUnreclaim:         4568 kB
+KernelStack:         680 kB
+PageTables:          892 kB
+SecPageTables:         0 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:      229460 kB
+Committed_AS:      40068 kB
+VmallocTotal:     782328 kB
+VmallocUsed:         412 kB
+VmallocChunk:          0 kB
+Percpu:               32 kB
+Balloon:               0 kB
+DirectMap4k:       28672 kB
+DirectMap4M:      212992 kB
+zram0 mm_stat (orig compr used): 4096 63 20480
+PID   USER     COMMAND
+    1 root     init
+    2 root     [kthreadd]
+    3 root     [pool_workqueue_]
+    4 root     [kworker/R-slub_]
+    5 root     [kworker/R-netns]
+    9 root     [kworker/u4:0-fl]
+   10 root     [kworker/R-mm_pe]
+   11 root     [ksoftirqd/0]
+   12 root     [kworker/R-vmap_]
+   13 root     [kworker/R-vmap_]
+   14 root     [kdevtmpfs]
+   15 root     [kworker/R-inet_]
+   16 root     [oom_reaper]
+   17 root     [kworker/R-write]
+   18 root     [kworker/R-kbloc]
+   19 root     [kworker/R-cfg80]
+   20 root     [kswapd0]
+   21 root     [hwrng]
+   23 root     [kworker/u5:0]
+   25 root     [kworker/u4:2-ex]
+   26 root     [kworker/R-sdhci]
+   30 root     [irq/11-mmc0]
+   32 root     [kworker/R-mld]
+   33 root     [kworker/R-ipv6_]
+   38 root     [kworker/R-mmc_c]
+   39 root     [kworker/0:1H-mm]
+   40 root     [jbd2/mmcblk0p2-]
+   41 root     [kworker/R-ext4-]
+   47 root     [jbd2/mmcblk0p3-]
+   48 root     [kworker/R-ext4-]
+   65 root     /sbin/syslogd -n -O /var/lib/xo-log/messages -s 256 -b 4
+   69 root     /sbin/klogd -n
+  129 root     /sbin/udevd
+  148 root     [lbs_main]
+  149 root     [kworker/R-lbs_w]
+  173 dbus     /usr/bin/dbus-daemon --system --syslog
+  186 root     /usr/bin/Xorg :0.0 vt01 -s 0 -noreset -allowMouseOpenFail
+  194 root     /usr/sbin/NetworkManager --pid-file=/var/run/NetworkManager.pid
+  201 chrony   /usr/sbin/chronyd
+  211 avahi    avahi-daemon: running [xo-2.local]
+  212 avahi    avahi-daemon: chroot helper
+  219 root     /usr/sbin/dropbear -R
+  223 root     {xweetx-session} /bin/sh /usr/bin/xweetx-session
+  224 root     /sbin/getty -L tty2 0 vt100
+  227 root     {xo-serial-conso} /bin/sh /usr/sbin/xo-serial-console
+  251 olpc     python3 -m jarabe.main
+  255 olpc     dbus-launch --exit-with-session sugar
+  256 olpc     /usr/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --session
+  266 root     /usr/sbin/wpa_supplicant -u
+  324 olpc     /usr/libexec/at-spi-bus-launcher
+  329 olpc     /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/home/olpc/.cache/at-spi/bus_0
+  341 olpc     metacity --no-force-fullscreen --no-composite
+  350 olpc     /usr/libexec/at-spi2-registryd --use-gnome-session
+  421 root     [kworker/u4:3-ip]
+  613 root     [kworker/0:0H-kb]
+ 4722 root     [kworker/0:2-eve]
+ 4868 root     [kworker/0:0-eve]
+ 4963 root     sh -c echo "== depth/geode from Xorg log:"; grep -E "Depth|GEODE|geode|RGB weight|framebuffer bpp" /tmp/Xorg.0.0.log 2>/dev/null | head -6; echo "== sugar3-0013 boot action:"; grep -rl "amixer\|unescape\|mute" /etc/init.d/S* 2>/dev/null | head -3; grep -rn "sugar3-0013\|uneset\|Master" /etc/init.d/ 2>/dev/null | head -5; echo "== sshkeys consumption:"; grep -rn "sshkeys" /etc/init.d/ /usr/bin/ /root/ 2>/dev/null | grep -v Binary | head -5; echo "== dropbear authorized:"; ls -la /root/.ssh/ 2>/dev/null; echo "== journal boot audio lines:"; grep -ri "amixer\|mute" /home/olpc/.sugar/default/logs/ 2>/dev/null | head -3; journalctl 2>/dev/null | grep -i mute | head -3
+ 4970 root     grep -rn sshkeys /etc/init.d/ /usr/bin/ /root/
+ 4971 root     grep -v Binary
+ 4972 root     head -5
+ 5097 root     sleep 5
+ 5098 root     /usr/sbin/dropbear -R -2 9
+ 5099 root     sh -c rm -f /tmp/.d67-session.env; setsid nohup env K12_LABEL=k36-d24 K12_TOOLS=/home/olpc/k31-tools K12_OUT=/root/k36 sh /root/k31/d67-k12-guest.sh > /root/k36/k12-console.log 2>&1 < /dev/null & sleep 5; echo RELAUNCHED; tail -4 /root/k36/run.log 2>/dev/null; ls /root/k36/
+ 5101 root     sh /root/k31/d67-k12-guest.sh
+ 5102 root     sleep 5
+ 5155 root     ps w

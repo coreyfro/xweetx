@@ -1,0 +1,13 @@
+sh: glib-compile-schemas: not found
+Traceback (most recent call last):
+  File "/usr/bin/sugar-activity3", line 5, in <module>
+    activityinstance.main()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activityinstance.py", line 224, in main
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activityinstance.py", line 52, in create_activity_instance
+  File "/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArtActivity.py", line 154, in __init__
+    self._settings = self._get_local_settings(activity.get_activity_root())
+                     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArtActivity.py", line 187, in _get_local_settings
+    source = Gio.SettingsSchemaSource.new_from_directory(path, None, True)
+gi.repository.GLib.GError: g-file-error-quark: Failed to open file “/home/olpc/.sugar/default/org.laptop.TurtleArtActivity/data/schemas/gschemas.compiled”: open() failed: No such file or directory (4)

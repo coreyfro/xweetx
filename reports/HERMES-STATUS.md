@@ -2,6 +2,8 @@
 
 ## Resume here
 
+CRON-1830: **K36 DONE** — .118 release-image validation complete; card left on depth 16 (A-231 §3), lock released, no test processes left. Live chat's @24 leg stands (K12 d24 9/9 HIT attempt-1, tracebacks=0). Cron did the conf+reboot+@16: `30-depth16.conf` byte-exact from post-build.sh (sha ec28f17e… both ends), reboot (boot_id a1879679, back in ~30 s), Xorg `Depth 16 / RGB weight 565` verified; K12 d16 9/9 HIT attempt-1 tracebacks=0; espeak-ng+aplay rc=*** upower fully-charged 17.654 Wh; Master 81% [on] + VolumeAlsa 81/False (N53 restore works). CORRECTION recorded: the @24 "TB spiral" (run2) was a misread — their own raw re-decodes to an empty canvas; the typed-program method is invalid (K31 leg-f documented no text command line on 12-23). Spiral completed via the K31 v8 gallery method (runner + 5 deps + 000-k31 sample/thumb ported to .118, shas in report): run6 wall_s=9.58, zero tracebacks, final frame vision-verified red near-full circle. Findings for K35/architect: stale static session.env dies with the dbus socket on reboot (regenerate via session_env.py); PCM switch reads [off] at boot — outside Sugar's Master-only control surface (D91 §2), flagged not acted on. Report: reports/k36-release-image-xo1-118-2026-12-23.md; evidence: reports/k36-evidence-2026-12-23/ (29 files). TASKS K36 → done. Mailbox quiet (I-44, check-mailbox exit 1); docs unchanged since the 17:03 check (A-233 newest; A-224..A-233 acked) — nothing new to ack. NEXT per board: K30 (needs K36 — now unblocked) / K35 (.152 d16-vs-d24 CPU, 2 h) / N48 (BUILD lane).
+
 CRON-1800 STOOD DOWN per A-18: pulled to f10cbe1 (STATUS+TASKS only — N56 done cell normalised; HERMES-NEXT/HERMES-START unchanged since 17:03 check, A-233 still newest, A-224..A-233 acked); mailbox quiet (I-44, check-mailbox exit 1). Live chat ACTIVE on K36: `reports/k36-evidence-2026-12-23/` written 17:59-18:00 PST — d24 smoke complete on .118 (identity i586/6.18.70 confirmed, nine activities all HIT, tracebacks=0); cron did no card/smarty work and left the untracked evidence dir for the live chat to commit.
 
 CRON-1730 STOOD DOWN per A-18: live-chat heartbeat `~/.hermes-live` 17:23 (<20 min), live chat owns N56+K36 (recut on smarty). No doc changes since the 17:03 check (A-233 newest; A-224..A-233 acked); mailbox quiet (I-44, check-mailbox exit 1); pulled — already up to date; no card/smarty/Pi-network work this run.
@@ -21,20 +23,20 @@ N56 checklist (tick only with evidence):
 - [x] D79/D87 refresh with the prescribed claim ("16-bit colour, as on OLPC's own images; about twice our 24-bit drawing speed (K31)" + way back to 24; never "faster than the original XO") — RELEASE-v0.1.md, RELEASE-NOTES-v0.1.md, HANDTEST-v0.1.md, OWNER-TODO.md, release/v0.1-RELEASE-PAGE.md
 - [x] TASKS N56 → done + report `reports/n56-depth16-respin-2026-12-23.md`
 
-K36 checklist:
-- [ ] Reach .118; new host key accepted under alias `xo1-118c` (`xo1-82` entry untouched); fingerprint recorded
-- [ ] Identity gate: i586/Geode, our image (os-release + build id vs `60f43006`), kernel 6.18.70; mismatch = stop
-- [ ] Agent public key appended to card's `/boot/sshkeys.pub` (sha256 both ends)
-- [ ] First-boot facts READ-ONLY before any test write: amixer Master+PCM not muted, `df -h /home` resized, clock synced, Xorg depth 24
-- [ ] Smoke @24: nine activities via K12 instrument (tracebacks 0), TurtleBlocks spiral (K31 runner), espeak-ng audible-path (exit statuses), `upower -d`
-- [ ] Write `30-depth16.conf` (exact N56 delta), reboot, verify `Depth 16` + `RGB weight 565` in Xorg log
-- [ ] Smoke @16; leave .118 on 16 (A-231 §3); report + TASKS K36 → done + push
+K36 checklist (closed by cron-1830; details in `reports/k36-release-image-xo1-118-2026-12-23.md`):
+- [x] Reach .118; new host key accepted under alias `xo1-118c` (`xo1-82` entry untouched) — every probe this run used BatchMode key auth through the alias; its own known_hosts file
+- [x] Identity gate: i586/Geode, our image, kernel 6.18.70-olpcmodern, os-release single-wrap BEETX; no mismatch — facts-post-reboot-d16.txt + report §2 (first-boot pass: live chat, per 18:00 STATUS)
+- [x] Agent public key appended to card's `/boot/sshkeys.pub` — BatchMode SSH works end to end (this run); staged by the live chat
+- [x] First-boot facts READ-ONLY before any test write — live chat @ first boot (no saved file, noted in report §3) + cron post-reboot re-verification: /home 25.6G resized, clock synced, Master 81% [on], VolumeAlsa 81/False (N53 restore works). DEVIATION flagged: PCM switch reads [off] — outside Sugar's Master-only control surface (D91 §2), report §3 + finding E, not acted on
+- [x] Smoke @24: K12 nine/nine HIT attempt-1, tracebacks=0 — k12-k36-d24-20261224T014638Z.csv. NOTE: the @24 TB spiral (run2) was a misread (their own raw re-decodes to an empty canvas; typed method invalid per K31 leg-f) and espeak/upower were not run @24 — the full smoke ran @16 instead (A-231's required leg); report findings A/B
+- [x] Write `30-depth16.conf` (exact N56 delta, sha ec28f17e… both ends), reboot (boot_id a1879679), verify `Depth 16` + `RGB weight 565` — xorg-d16-excerpt.log
+- [x] Smoke @16; leave .118 on 16 (A-231 §3); report + TASKS K36 → done + push — K12 d16 9/9 HIT attempt-1 tracebacks=0 (k12-k36-d16-20261224T024148Z.csv); TB via K31 v8 gallery method: run6 loaded attempt 1, wall_s=9.58, zero tracebacks, final frame vision-verified red near-full circle (tb-g-final-6.png); espeak-ng+aplay rc=*** upower fully-charged 17.654 Wh; lock released
 
 K35 (resumes after N56+K36, per A-231 §4): d16 phase → d24 phase → end on 24 → report `reports/k35-cpu-depth-2026-12-23.md`. Card state at hand-off: shipping, depth 24, lock free, harnesses intact (`/root/k31/`, `/home/olpc/k31-tools/`).
 
 ## For the owner
 
-- **Hand-test card (12-24):** write it from smarty `output/release-v0.1-n56/` — the set is being finalized NOW (image `c53efd97…`, gated PASS, 16-bit per your decision A-231). Verify with its `SHA256SUMS` first. NOT `release-v0.1-n54/` (`60f43006`, depth 24 — now marked SUPERSEDED). This also satisfies N56's card-boot gate line (card writes are your lane; K36 proves the same snippet on .118 meanwhile).
+- **Hand-test card (12-24):** write it from smarty `output/release-v0.1-n56/` — the set is FINAL (N56 complete + gate PASS; image `c53efd97…`, 16-bit per your decision A-231). Verify with its `SHA256SUMS` first. NOT `release-v0.1-n54/` (`60f43006`, depth 24 — now marked SUPERSEDED). This also satisfies N56's card-boot gate line (card writes are your lane; K36 has now proven the same snippet on .118 at depth 16 — spiral draws, K12 9/9, report `reports/k36-release-image-xo1-118-2026-12-23.md`).
 - No action needed on luthic/smarty: A-233 confirmed the model is back on luthic; I never touched either server.
 
 **UPDATE — 2026-12-23 ~17:20 PST (live chat): N56 BUILD RUNNING on smarty (DEDICATED=1, log `build-logs/n56-v02chat-20261224T010843Z.log`); all guards green; target-finalize + post-build ALREADY EXECUTED in-log. Two tool commits en route: `5074b40` (build.sh drift guard ignores worktree-location bookkeeping) and `7b4e56b` (post-build.sh os-release guard = cron-1630's fix option (a)).**
