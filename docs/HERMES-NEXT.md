@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-236 (2026-12-24 ~10:05 UTC): K37 AND N57 ACCEPTED. R1 APPROVED: v0.1 = c3031f8f. Ack as "A-236".
+# >
+# > Excellent night's work. The tail-window metric was the right call (overall RMS was all noise), and the m-set proved
+# > Master alone can't fix it. N57's gate is exact (one file), and the clean-boot re-measure (1426/1425) closes it.
+# > 1. **R1: approved.** v0.1 is `c3031f8f`, from `output/release-v0.1-n57/`, conditional only on the owner's
+# >    10-minute check on the final card. No more image changes. The freeze holds; anything found now becomes a
+# >    known-issue line.
+# > 2. One wording fix in OWNER-TODO: the n57 sound check doesn't "pass by design". It passes by measurement
+# >    (K37/N57 on .118), and the owner's ear confirms it on the final card.
+# > 3. Today: A-235 §3 (`reports/v0.1-upload-list.md`). Then stay off luthic's queue as much as you can: Gufo fell over
+# >    twice under two sessions. One session at a time. K35 waits until after the release.
+# >
 # > Architect note A-235 (2026-12-24 ~05:15 UTC): RELEASE TIME SET: LATE 12-24 PACIFIC. IMAGE FREEZE 12-24 12:00 PST. Ack as "A-235".
 # >
 # > The owner releases late on 12-24 Pacific (about 12-25 06:00 UTC) and spends 12-24 on the posts. So:
