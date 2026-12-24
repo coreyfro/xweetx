@@ -34,39 +34,43 @@ What that means in practice: **no OpenGL anywhere** (GTK3 draws with Cairo throu
 Geode accelerates), one lean Sugar theme on every XO, a non-compositing window manager, and the web through XIOX,
 since WebKit needs SSE2.
 
-## Status (December 2026)
+## Status (v0.1, December 2026)
+
+**v0.1 for the XO-1 is out** ([Releases](https://github.com/coreyfro/xweetx/releases)): one SD card image that boots
+an XO-1 into modern Sugar, the 0.122 series on Python 3.14 and GTK 3.24, drawn without OpenGL.
 
 | | XO-1 (Geode LX, 256 MB) | XO-4 Touch (MMP3) |
 |---|---|---|
-| Boots from the SD card | yes (`ok boot sd:\boot\olpc.fth`) | firmware finds the card; Linux not up yet |
-| Kernel | 6.18.66 LTS (7.3 also runs) | builds; bring-up in progress |
-| Network | USB Ethernet; Wi-Fi interface comes up | - |
-| SSH, display controller (DCON), time sync, reboot | yes | - |
-| X | yes, unaccelerated (`fbdev`); the accelerated `geode` driver is next | - |
-| Modern Sugar (the focus) | GTK3 runs without OpenGL (tested on a PC, not yet on an XO); the Python 3 / GTK3 stack is cross-building for the XO-1 | - |
-| Classic Sugar 0.96 (frozen) | starts and draws on the XO-1's screen; first-run screen (not yet the home view) | - |
+| Boots from the SD card | yes; the XO's own storage is never touched | firmware hands over to our kernel; nothing on screen yet (v0.2) |
+| Kernel | 6.18.70 LTS by default, 7.4.0 when you hold the O key; both tested on hardware | builds |
+| Display | the accelerated `geode` driver at 16-bit colour, as on OLPC's own images (about twice as fast to draw as 24-bit) | - |
+| Sound | on at boot, at the original's levels, checked through the XO's own microphone | - |
+| Network | Wi-Fi joins from Sugar; USB Ethernet | - |
+| Sugar | Home, the Journal (safe against power cuts), Terminal, Read, Write, Chat, TurtleBlocks; Shutdown and Restart from the menu | - |
 
-Early numbers against the stock OLPC OS (11.3, Sugar 0.94) on the same XO-1: Python starts ~40% faster, memory throughput is
-~1.8x; BusyBox's hashing and `awk` are slower than stock's full tools. Memory with Sugar idle is not yet a
-fair comparison (ours: the first-run screen minutes after boot; stock: Sugar idle after two days up), and gets
-measured properly once Sugar reaches its home view. Every claim above has a dated report with
-its evidence in [`workshop/reports/`](workshop/reports/).
+**Against the original OLPC OS:** v0.1 uses the same display mode and sound levels as OLPC's own images. With Sugar
+idle at Home, about 150 MB of the XO's 256 MB stays available. We don't claim "faster" for v0.1 until a fair
+head-to-head on everyday tasks is done ([`docs/BENCH-REALWORLD.md`](docs/BENCH-REALWORLD.md)). The first numbers, from
+2026-12-06 on an early classic-Sugar build (not v0.1): Python started about 40% faster and memory throughput was about
+1.8 times stock's, while BusyBox's hashing and `awk` were slower than the original's full GNU tools. How all of it was
+tested: [`docs/HOW-WE-TESTED.md`](docs/HOW-WE-TESTED.md); every claim has a dated report in
+[`workshop/reports/`](workshop/reports/).
 
 ## The layers
 
 ```
  XWEETX   the session kids and teachers see
-          modern (the focus): Sugar 0.122+ on Python 3 and GTK3 without OpenGL. Not built yet.
-          classic (runs today, frozen): Sugar 0.96.3 on Python 2 / GTK2, the yardstick and the fallback
-          also: an E16 desktop session, switchable without a reboot; XIOX, an NX "thick terminal" for appliances
- BEETX    the base OS: Linux 6.18 LTS + our carried patches, musl, BusyBox, Xorg, NetworkManager
+          modern (v0.1 ships it): Sugar 0.122 series on Python 3.14 and GTK 3.24 without OpenGL
+          classic (frozen, in the tree): Sugar 0.96.3 on Python 2 / GTK2, the yardstick modern Sugar was measured against
+          planned: an E16 desktop session, switchable without a reboot; XIOX, an NX "thick terminal" for appliances
+ BEETX    the base OS: Linux 6.18 LTS (7.4 as the alternative) + our carried patches, musl, BusyBox, Xorg, NetworkManager
           one SD card, two architectures (i586 and ARMv7), an Open Firmware boot script that picks the right kernel
 ```
 
 Why both: the XO-1's Geode is an i586 CPU without SSE2, which nearly all modern software now assumes, and
-Buildroot's GTK3 is built to need OpenGL and Rust, which the XO-1 lacks. GTK 3.24 can draw without OpenGL, so
-modern Sugar is the goal; whether it is fast enough on 256 MB is measured against classic Sugar 0.96, the last Sugar
-on GTK2, with failure criteria written down in advance. The reasoning for every such choice is in
+Buildroot's GTK3 is built to need OpenGL, which the XOs don't have, and Rust. GTK 3.24 can draw without OpenGL, so
+modern Sugar was the goal, with classic Sugar 0.96, the last Sugar on GTK2, kept as the fallback and the yardstick.
+Modern Sugar made it: v0.1 ships it, and classic stays in the tree, frozen. The reasoning for every such choice is in
 [`docs/SPEC.md`](docs/SPEC.md).
 
 ## Try it
