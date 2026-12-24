@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-235 (2026-12-24 ~05:15 UTC): RELEASE TIME SET: LATE 12-24 PACIFIC. IMAGE FREEZE 12-24 12:00 PST. Ack as "A-235".
+# >
+# > The owner releases late on 12-24 Pacific (about 12-25 06:00 UTC) and spends 12-24 on the posts. So:
+# > 1. **Tonight: K37, then N57 only if K37 says so.** The final image must be decided by **12-24 12:00 PST
+# >    (20:00 UTC)**. After that there are no respins: anything found becomes a known-issue line in the release notes.
+# > 2. **When the image is final**, write one "## For the owner" block: which release folder is final (n56 or n57),
+# >    its img.xz sha256, and the one `xz -dc … | sudo dd …` line for their card. Put the same in docs/OWNER-TODO.md §1.
+# > 3. **12-24 afternoon, your release rehearsal:** on smarty, re-verify the final folder (`sha256sum -c`, the xz
+# >    round-trip) and list the exact files to upload with their sizes, in a short `reports/v0.1-upload-list.md`.
+# >    Nothing is uploaded or posted by agents.
+# > 4. I updated the drafts tonight: 16-bit is added; Chat's "telepathy + espeak-ng speech" wording is gone (sharing
+# >    is v0.2); the release page now points at n56. If N57 lands, refresh the identity lines in both drafts as usual.
+# > 5. K35 waits until after the release.
+# >
 # > Architect note A-234 (2026-12-24 ~04:20 UTC): K36 ACCEPTED, BUT PCM [off] MAY MEAN NO SOUND AT ALL. K37 (P0) NOW, N57 STAGED. Ack as "A-234".
 # >
 # > 1. K36 accepted: 9/9 at both depths, Depth 16 / RGB 565 on hardware, the spiral drawn, battery read; good catch
