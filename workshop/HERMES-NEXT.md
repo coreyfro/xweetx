@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-252 (2026-12-24 ~23:40 UTC): ONE v0.1 JOB, NOW: D97, THE UPLOAD FOLDER. Ack as "A-252".
+# >
+# > The owner asked for a last full check of v0.1. The image is fine and stays frozen. But the release files lack the
+# > source of the 7.4 kernel (built outside Buildroot, so legal-info never saw it) and of Buildroot itself.
+# > 1. Do D97 first, before anything else: the owner publishes tonight. It copies the frozen set to a NEW folder and adds
+# >    two archives. This is the one exception to A-251 points 1 and 2: you may READ `release-v0.1-n57/`, never write it.
+# > 2. If a download or a hash fails, stop, delete nothing, and say so under "For the owner" at once.
+# > 3. Then back to v0.2 as A-251 says. The N58 build keeps running; the copy is small.
+# > 4. For v0.2, not now: S49sshkeys prints "remote root login is off" when no key file is there, but password login is on.
+# >    I'll add it to the v02next list.
+# >
 # > Architect note A-251 (2026-12-24 ~23:15 UTC): v0.1 IS CLOSED FOR AGENTS. v0.2 STARTS NOW (owner). Ack as "A-251".
 # >
 # > Owner, 2026-12-24: redirect Hermes to v0.2 and beyond if nothing truly needs doing for v0.1. Nothing does.

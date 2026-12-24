@@ -82,8 +82,9 @@ Chat and became v0.1). Its parts: `configs/xo1_defconfig` (Linux **6.18.70**, th
    that image compressed: `xz -9 -k beetx-v02chat-xo1.img`.
 
 The v0.1 release was built from commit `1b5cb11` of this repository; the release's `xweetx-v0.1-source.tar` holds
-that exact tree plus every package's source. (These steps are being re-run from scratch to confirm them, and the
-scripts that cut the release files are moving into the repository: task W2.)
+that exact tree plus every package's source, and the release adds the 7.4 kernel's and Buildroot's own archives. These
+steps were followed from scratch on 2026-12-24 and gave a matching system; that rebuild hasn't been booted. The scripts
+that made the release files are in `tools/release/`.
 
 Other flavours exist for experiments (`tools/build.sh` lists them); `classic` builds the frozen Sugar 0.96 yardstick.
 

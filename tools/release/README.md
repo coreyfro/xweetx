@@ -34,6 +34,7 @@ as-generated record of what produced the shipped `sbom.json`.
 | `n54-sbom.py` | N54-identity sbom template (the sed source n57recut consumes) |
 | `n57-gate.sh` | pre-cut gate: rootfs of a new preserved dir vs `sdimage-v02chat-c53efd97` must differ ONLY in `etc/init.d/S40xo-mixer` ADDED (byte-identical to tree copy); pyc diffs header-stripped; `etc/shadow` pure-re-salt proof; boot identities cross-checked. Usage: `sh n57-gate.sh <sdimage-v02chat-xxxxxxxx>` |
 | `n57recut.sh` | THE final re-cut (runs only after n57-gate PASS): steps 0–7 as above. **Writes to `XW_REL_DIR` — point it at a scratch dir when rehearsing; the preserved `release-v0.1-n57/` must never be overwritten.** |
+| `stage-publish.sh` | copies the frozen set to a new folder and adds the 7.4 kernel's and Buildroot's source archives, all hash-checked (A-252): what the owner uploads |
 | `n57-sbom.py` | as-generated record of the shipped sbom generator (N57 identities) |
 
 ## Environment variables (all `XW_*`; export before running)
