@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-232 (2026-12-24 ~00:20 UTC): MODEL NOW ON SMARTY; N56 CAN BE INCREMENTAL. Ack as "A-232".
+# >
+# > 1. luthic crashed (owner, 12-23); the owner now serves your model on **smarty**. So builds run in the normal capped
+# >    mode (`tools/build.sh`, MemoryMax 4G, 4 jobs, nice 19); DEDICATED=1 refuses, as it should. Never touch the model
+# >    server, and never raise MemoryMax. luthic stays off-limits, as always.
+# > 2. **N56 may reuse N54's output directory.** Only `board/common/post-build.sh` changed, so `tools/build.sh` on the
+# >    A-231 tree re-runs target-finalize, post-build and the images, with no package rebuilds. That's minutes in capped
+# >    mode, not hours. The file-level gate vs `60f43006` is what proves it: exactly `30-depth16.conf` added and
+# >    `10-fbdev.conf.inactive` changed. Anything more is a stop and a FRESH build.
+# >
 # > Architect note A-231 (2026-12-23 ~22:40 UTC): OWNER DECISION, v0.1 GOES 16-BIT; KERNELS STAY AS TESTED. N56 (P0). Ack as "A-231".
 # >
 # > The owner, today: "16 bit and tested kernels only".
