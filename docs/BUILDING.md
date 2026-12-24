@@ -12,9 +12,9 @@ any more. **Most people don't need this:** the ready-made v0.1 image is on the
 - **An XO-1 with a developer key** (unlocked firmware), so it will boot an unsigned kernel. OLPC's
   activation server, which issued developer keys, was shut down in September 2023. Instead, since October 2021 OLPC
   offers signed "persistent developer key" firmware that unlocks a laptop for good: see the OLPC wiki page
-  *Persistent developer key firmware* (XO-1: `q2p01`, `bootfw0.zip`, installed from a USB drive with a charged
+  [*Persistent developer key firmware*](https://wiki.laptop.org/go/Persistent_developer_key_firmware) (XO-1: `q2p01`, `bootfw0.zip`, installed from a USB drive with a charged
   battery and mains power). It rewrites the laptop's firmware; follow OLPC's page exactly.
-- An SD card of 2 GB or more (4 GB or more recommended). Its contents will be erased.
+- An SD card of 4 GB or more (some "2 GB" cards are slightly too small). Its contents will be erased.
 
 Packages (Debian/Ubuntu names):
 

@@ -177,7 +177,8 @@ The image ships partition 4 at 256 MB. After writing it to the card, grow it fro
 
 **The v0.1 card (XO-1 only, `board/common/genimage-v02chat.cfg`)** has three partitions, not four: 1 XOBOOT (FAT32,
 128 MB: `olpc.fth`, both kernels, `sshkeys.pub` when you add one), 2 xo1-root (ext4, 1.5 GB), 3 xo-home (ext4,
-256 MB in the image). The 2 GB image fits any 2 GB card. `/home` now grows by itself on first boot to fill the card
+256 MB in the image). The image is 2,017,460,224 bytes, which is slightly more than some "2 GB" cards hold, so use
+4 GB or more. `/home` now grows by itself on first boot to fill the card
 (`S01growhome`, proven in a virtual XO), so the manual grow above is only for older cards. The XO-4 partition
 returns with v0.2.
 
@@ -358,7 +359,7 @@ Two interfaces, switchable **while in use**, never at build time:
 
 | Release | Scope |
 |---|---|
-| **v0.1, proof of concept** (to share with the greater OLPC community; owner, 2026-12-09; narrowed the same day) | **Owner, 2026-12-14: no Etoys in v0.1** (the other nine reference activities; Etoys follows later). **The XO-4 gets a couple of days** (time box to 2026-12-16): if it doesn't boot Sugar by then, the owner decides whether v0.1 ships XO-1-only with the XO-4 moved to v0.2. The XO-1 and the XO-4 boot one SD card; base system; **modern Sugar** with **WP-12's reference activities**: each launches, saves to the Journal and resumes (Chat without sharing); Wi-Fi. Performance work only where it blocks a usable POC; the full pass (M2c) follows. **No app sharing / collaboration.** **Shipped 2026-12-24/25 (image `c3031f8f`): XO-1 only (owner, 2026-12-16), modern Sugar with the nine reference activities, Wi-Fi, two kernels; see "As shipped in v0.1" at the top.** |
+| **v0.1, proof of concept** (to share with the greater OLPC community; owner, 2026-12-09; narrowed the same day) | **Owner, 2026-12-14: no Etoys in v0.1** (the other nine reference activities; Etoys follows later). **The XO-4 gets a couple of days** (time box to 2026-12-16): if it doesn't boot Sugar by then, the owner decides whether v0.1 ships XO-1-only with the XO-4 moved to v0.2. The XO-1 and the XO-4 boot one SD card; base system; **modern Sugar** with **WP-12's reference activities**: each launches, saves to the Journal and resumes (Chat without sharing); Wi-Fi. Performance work only where it blocks a usable POC; the full pass (M2c) follows. **No app sharing / collaboration.** **Frozen 2026-12-24 (image `c3031f8f`): XO-1 only (owner, 2026-12-16), modern Sugar with the nine reference activities, Wi-Fi, two kernels; see "As shipped in v0.1" at the top.** |
 | **v0.2** | Moved from v0.1 (2026-12-09): the desktop session and switching (section 9); DCON outdoor mono mode (the backlight already works); XIOX v1 (one host, CoderBot preset). Collaboration in v0.2 or v0.3. |
 | **v0.2 or v0.3** | Collaboration (activity sharing between XOs) on Sugar's Telepathy stack (section 12, Collaboration). |
 | **v1** | Collaboration included; everything in v0.x hardened; measured performance targets met on both XOs. |
@@ -453,7 +454,8 @@ Open: is there a classroom-wide Pi (Kiwix, RAGDOLL, updates) in addition to each
 
 Seven milestones, each with a hardware exit test, move as fast as the hardware allows; the first release branch they make becomes the first train release.
 
-**Where they stand at v0.1 (2026-12-24):** M0, M1, M2 and M2b are done; M2a has its first numbers (December 6) and
+**Where they stand at v0.1 (2026-12-24):** M0, M1 and M2 are done; M2b passed on memory, with
+launch times against stock still to measure; M2a has its first numbers (December 6) and
 waits on the everyday-tasks benchmark (`docs/BENCH-REALWORLD.md`); M2c, M3, M5 and M6 come after v0.1; M4 runs
 NetworkManager with wpa_supplicant today (Wi-Fi joins from Sugar, K4).
 
@@ -467,9 +469,9 @@ NetworkManager with wpa_supplicant today (Wi-Fi joins from Sugar, K4).
    GTK3 without OpenGL); *poor performance*, any of: idle used memory (with Telepathy) above **150 MB**, any swap
    used at idle, an activity like Write launching in more than **1.5x** stock's time. Failing means trimming
    first, then falling back to classic (section 1).
-   *Result: passed; modern Sugar ships in v0.1.* It reaches Home on the XO-1 with about 62 MB used and no swap at
-   idle (D62, virtual XO at 256 MB; about 150 MB stays available on the real XO-1, K31). Launch times against stock
-   wait for the everyday-tasks benchmark.
+   *Result: memory passed, launch times not yet judged.* Modern Sugar reaches Home on the XO-1 with about 64 MB used
+   at idle and no swap (2026-12-10, two clean boots of an early build). Launch times were never compared with
+   stock's, so that criterion is open until the everyday-tasks benchmark. Modern Sugar ships in v0.1 on that basis.
    **M2a Recon parity:** our home view measured against the stock OS on the same XO-1, same protocol, medians of 3
    (`docs/BASELINE.md`). Memory and speed claims wait for it.
    **M2c XO-1 performance pass** (owner, 2026-12-09; WP-19): after v0.1 (both XOs, modern Sugar and its

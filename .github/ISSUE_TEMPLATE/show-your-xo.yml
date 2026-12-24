@@ -1,0 +1,32 @@
+name: Show us your XO
+description: It works, it nearly works, or it doesn't. All three are welcome.
+title: "My XO: "
+body:
+  - type: dropdown
+    id: result
+    attributes:
+      label: How did it go?
+      options:
+        - It's running!
+        - It starts, but something is off
+        - It doesn't start
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: Tell us about it
+      description: What you tried and what you saw. Drag a photo in here if you have one.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Which XO?
+      description: v0.1 is for the XO-1. The firmware version, if you spot it at power-on, looks like Q2F20.
+      placeholder: XO-1, Q2F20
+  - type: input
+    id: card
+    attributes:
+      label: Which SD card?
+      placeholder: SanDisk Ultra 32 GB

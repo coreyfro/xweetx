@@ -55,18 +55,19 @@ Real XOs are slow and few, so most experiments ran first on a **virtual XO-1** o
   the real machine, and a 1200×900, 16-bit screen like the XO's panel.
 - **It boots the real image,** the same files that go on the card. Only a test kernel, never shipped, swaps the
   XO's own graphics, disk and network drivers for virtual ones.
-- **Every number from it is labelled VM,** and nothing counts as proven until it has also passed on a real XO.
+- **Every number from it is labelled VM,** and a virtual pass is not a hardware pass. A few things in v0.1 have so far
+  only been proven here: the Journal's power-cut tests, Restart from the menu, and `/home` growing on first boot.
 
 What the virtual XO made possible:
-- **Power-cut tests on the Journal:** pull the plug mid-write, again and again. The original Journal code lost 122
+- **Power-cut tests on the Journal:** stop the virtual machine dead in mid-write, again and again. The original Journal code lost 122
   of 2,000 entries when power was cut during an index rebuild. Our fix survived three kills at different points with
   nothing lost. (`workshop/reports/d49-data-loss-fix-vm-2026-12-18.md`, `workshop/reports/d49-data-loss-trace-2026-12-18.md`)
 - **Two XOs on one virtual network,** to prove activity sharing before trying it on hardware.
   (`workshop/reports/n46-two-vm-sharing-2026-12-22.md`)
 - **Profiling of startup and activity launches,** so the speed work went where the time actually goes.
   (`workshop/reports/d35-boot-to-home-vm-2026-12-17.md`, `workshop/reports/d56-vm-launch-times-2026-12-19.md`, `workshop/reports/d59-jarabe-cprofile-vm-2026-12-21.md`)
-- **Rehearsals:** every hardware test was run end to end on the virtual XO first, so the run on the real XO worked
-  first time. (`workshop/reports/d65-card-harness-rehearsals-2026-12-19.md`, `workshop/reports/kernel-ab-vm-xo1-20261220T0024Z.md`)
+- **Rehearsals:** several of the bigger hardware tests were rehearsed here first, which caught bugs in our own test
+  tools before they cost time on a real XO. (`workshop/reports/d65-card-harness-rehearsals-2026-12-19.md`, `workshop/reports/kernel-ab-vm-xo1-20261220T0024Z.md`)
 
 ## 3. The original, side by side
 
@@ -75,31 +76,30 @@ The aim was "as good as the original, or better", so the original OLPC OS was th
   archive, ran inside a sealed-off folder on our card on a real XO. That compares the same programs on the same
   machine. (`workshop/reports/m2-stock-rehearsal-2026-12-11.md`)
 - **Untouched original XOs** were the reference for speed, memory, SD cards, display settings and sound levels.
-  The first numbers: Sugar idling in about 58 MB of memory, against about 123 MB on the original.
+  We withdrew our own first memory comparison (58 MB against 123 MB) because the two machines weren't in the same
+  state; `BASELINE.md` explains why.
   (`workshop/reports/bench-xo1-2026-12-06.md`, `workshop/reports/geode-and-home-view-2026-12-06.md`)
 - **The original's own settings** were read rather than guessed: its 16-bit screen and its mixer levels are where
   XWEETX's defaults come from.
-- **A real-world benchmark:** the same everyday tasks, timed on the original and on XWEETX
-  (`docs/BENCH-REALWORLD.md`).
+- **Still to do, a real-world benchmark:** the same everyday tasks, timed on the original and on XWEETX
+  (`docs/BENCH-REALWORLD.md`). Until then we don't claim to be faster.
 
 ## 4. A person at the end
 
-Measurements don't replace a person. Before release, Corey went through a hand test on a freshly written card
-(`docs/HANDTEST-v0.1.md`):
-- the keys, touchpad and lid;
-- brightness and volume;
-- hearing the XO speak;
-- Shutdown from the menu.
+Measurements don't replace a person. On a card freshly written from the release file, Corey heard the XO speak and shut
+it down from the menu. Brightness and closing the lid were tried by hand on earlier cards. The full checklist
+(`docs/HANDTEST-v0.1.md`) says what was and wasn't checked on the release card.
 
 Hand testing found things the machines didn't, such as a menu Shutdown that hung (fixed in N50, and confirmed on the release card).
 
 ## 5. The rules we worked under
 
-These were set by Corey, and the agents kept them:
+These were set by Corey:
 - **No opening the XOs.**
 - **No writes to their built-in storage or firmware:** everything runs from an SD card, so an XO goes back to its
   original state by pulling the card.
-- **No agent logs in to an original OS.** Corey runs that side.
+- **Agents stay out of the original systems.** At the start Hermes surveyed them, reading only, to learn the original's
+  settings. The rule was tightened later, and Corey now runs that side.
 - **No passwords are recorded** except our own image's published root password. No keys ever go in an image:
   each tester adds their own key to their card.
 - **Writing a card is Corey's job.** So are anything public: posts, upstream patches, this release.
@@ -110,6 +110,8 @@ Transparency includes the misses.
 - **A silent build was nearly released.** The microphone test caught it, a day before the release.
 - **Our own test instructions were wrong once:** the hand test said to run `espeak-ng "hello"`, which is silent in
   this image by design. Corey heard nothing; the measurement was right and the instructions were fixed.
+- **The architect overclaimed:** on release day Claude wrote several things here and on the front page that were stronger
+  than the evidence. Corey asked for a self-critical look, and they were corrected.
 - **Hermes caught its own mistake:** a test run it had decoded wrongly. It said so and ran it again properly.
 - **A suspected lockout of an XO** turned out to be a login attempt from the wrong machine. It was investigated and
   written up rather than worked around. (`workshop/reports/xo1-lockout-2026-12-19.md`)

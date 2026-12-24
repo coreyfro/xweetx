@@ -12,6 +12,7 @@
 
 | Document | For |
 |---|---|
+| [`WHATS-INSIDE.md`](WHATS-INSIDE.md) | the technical tour: what v0.1 does, the layers, the design priorities, and a map of the repository |
 | [`BUILDING.md`](BUILDING.md) | building the v0.1 image from source, checking it, writing a card, booting |
 | [`SPEC.md`](SPEC.md) | the design: the priorities (one build for every XO, Sugar compatibility, performance), the decisions and why, the lifecycle plan |
 | [`ACTIVITY-INTERFACE.md`](ACTIVITY-INTERFACE.md) | the Sugar activity interface XWEETX keeps working (D-Bus services, bundles, the Journal) |
