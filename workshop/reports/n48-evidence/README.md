@@ -113,9 +113,17 @@ ATTEMPT-LOG.txt:
    Bravo) is in **cron0700-20261224/**: the invite produced a REAL transport
    effect on B for the first time (MucChannel for the fresh aid, B's own handle
    pending; A shows B remote-pending) — but B's Sugar shell never presented it
-   (no dispatch operation ever created; screen byte-identical to baseline), so
-   accept-and-join remains unproven and the gap is localized to receiving-side
-   dispatch/presentation. N48 closed per A-246 ("done whichever way it goes").
+   (screen byte-identical to baseline; nothing appeared on B's screen and no
+   Calculate started). **Correction per A-247 §2 + N59 (2026-12-24): the
+   earlier claim "no dispatch operation ever existed" is WITHDRAWN — the
+   child-node probe showed nothing either way (MC 5.12.3 lists operations in
+   the `DispatchOperations` property, not as child nodes). N59(a) read the
+   property: dispatch operation `do10` DID exist, `PossibleHandlers=
+   [org.freedesktop.Telepathy.Client.Sugar]`; N59(b): Sugar's approver filter
+   matches the channel exactly. The gap is therefore the dispatch-operation →
+   approver handoff/presentation — see `../n59-evidence-20261224/`.**
+   Accept-and-join remains unproven. N48 closed per A-246 ("done whichever way
+   it goes").
 Also honest-record: five failed attempts to raise B's buried Chat window are kept
 as screenshots (*_b*.png) with outcomes in the log.
 
@@ -137,10 +145,14 @@ time ever recorded here (`MucChannel/5`, `Requested=0`, `InitiatorID=`A's JID,
 **B's own handle in `GetLocalPendingMembers`**), and A's room simultaneously
 shows **B as `GetRemotePendingMembers=['2']`** — `AddMembers` works when there
 is somebody to add, confirming A-246's explanation (b) for the old negative.
-But B's Sugar shell never presented the invite: ChannelDispatcher nodes `[]` at
-every probe (no dispatch operation ever existed), zero dialog/alert/accept
+But B's Sugar shell never presented the invite: zero dialog/alert/accept
 AT-SPI nodes, **screen byte-identical to baseline** (sha256 `26a2a29a…` both —
-the identity is the evidence), no Calculate process on B, logs quiet. "B
+the identity is the evidence), no Calculate process on B, logs quiet. (The
+`ChannelDispatcher nodes []` observation stands as recorded but proves nothing
+either way — corrected per A-247 §2: MC 5.12.3 lists operations in the
+`DispatchOperations` property, not as child nodes; N59(a) later found dispatch
+operation `do10` there with `PossibleHandlers=[Client.Sugar]` — see
+`../n59-evidence-20261224/`.) "B
 accepts in the frame" was impossible — nothing to accept. End-to-end join via
 invitation stays unproven; the gap is now localized to one layer (receiving-side
 dispatch/presentation — candidates in that dir's README, unverified). N48 CLOSED

@@ -1,0 +1,14 @@
+host=xo t_now=2026-12-24 17:12:43 UTC
+=== ApproverChannelFilter (interface org.freedesktop.Telepathy.Client.Approver) ===
+OK:
+  FILTER: {dbus.String('org.freedesktop.Telepathy.Channel.ChannelType'): dbus.String('org.freedesktop.Telepathy.Channel.Type.Text', variant_level=1), dbus.String('org.freedesktop.Telepathy.Channel.TargetHandleType'): dbus.Int32(2, variant_level=1)}
+  FILTER: {dbus.String('org.freedesktop.Telepathy.Channel.ChannelType'): dbus.String('org.freedesktop.Telepathy.Channel.Type.Text', variant_level=1), dbus.String('org.freedesktop.Telepathy.Channel.TargetHandleType'): dbus.Int32(1, variant_level=1)}
+  FILTER: {dbus.String('org.freedesktop.Telepathy.Channel.ChannelType'): dbus.String('org.freedesktop.Telepathy.Channel.Type.FileTransfer', variant_level=1), dbus.String('org.freedesktop.Telepathy.Channel.TargetHandleType'): dbus.Int32(1, variant_level=1)}
+
+=== HandlerChannelFilter (interface org.freedesktop.Telepathy.Client.Handler) ===
+OK:
+  FILTER: {}
+
+=== GetAll on Client.Approver ===
+  ApproverChannelFilter = dbus.Array([dbus.Dictionary({dbus.String('org.freedesktop.Telepathy.Channel.ChannelType'): dbus.String('org.freedesktop.Telepathy.Channel.Type.Text', variant_level=1), dbus.String('org.freedesktop.Telepathy.Channel.TargetHandleType'): dbus.Int32(2, variant_level=1)}, signature=dbus.Signature('sv')), dbus.Dictionary({dbus.String('org.freedesktop.Telepathy.Channel.ChannelType'): dbus.String('org.fre
+=== END ===

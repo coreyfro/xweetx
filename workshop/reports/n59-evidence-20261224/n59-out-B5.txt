@@ -1,0 +1,26 @@
+host=xo t_now=2026-12-24 17:11:26 UTC
+=== ApproverChannelFilter ===
+EXC type: DBusException
+org.freedesktop.DBus.Python.TypeError: Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/service.py", line 756, in _message_cb
+  File "/usr/lib/python3.14/site-packages/dbus/service.py", line 257, in _method_reply_return
+TypeError: Don't know which D-Bus type to use to encode type "NoneType"
+
+
+=== InitiatorChannels ===
+EXC type: DBusException
+org.freedesktop.DBus.Python.TypeError: Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/service.py", line 756, in _message_cb
+  File "/usr/lib/python3.14/site-packages/dbus/service.py", line 257, in _method_reply_return
+TypeError: Don't know which D-Bus type to use to encode type "NoneType"
+
+
+=== RequestedChannelFilters ===
+EXC type: DBusException
+org.freedesktop.DBus.Python.TypeError: Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/service.py", line 756, in _message_cb
+  File "/usr/lib/python3.14/site-packages/dbus/service.py", line 257, in _method_reply_return
+TypeError: Don't know which D-Bus type to use to encode type "NoneType"
+
+
+=== END ===
