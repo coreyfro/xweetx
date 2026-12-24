@@ -2,6 +2,8 @@
 
 ## Resume here
 
+CRON-1800 STOOD DOWN per A-18: pulled to f10cbe1 (STATUS+TASKS only — N56 done cell normalised; HERMES-NEXT/HERMES-START unchanged since 17:03 check, A-233 still newest, A-224..A-233 acked); mailbox quiet (I-44, check-mailbox exit 1). Live chat ACTIVE on K36: `reports/k36-evidence-2026-12-23/` written 17:59-18:00 PST — d24 smoke complete on .118 (identity i586/6.18.70 confirmed, nine activities all HIT, tracebacks=0); cron did no card/smarty work and left the untracked evidence dir for the live chat to commit.
+
 CRON-1730 STOOD DOWN per A-18: live-chat heartbeat `~/.hermes-live` 17:23 (<20 min), live chat owns N56+K36 (recut on smarty). No doc changes since the 17:03 check (A-233 newest; A-224..A-233 acked); mailbox quiet (I-44, check-mailbox exit 1); pulled — already up to date; no card/smarty/Pi-network work this run.
 
 **UPDATE — 2026-12-23 ~17:55 PST (live chat): N56 COMPLETE — build + GATE PASS + release re-cut + docs refreshed. New v0.1 candidate: `output/sdimage-v02chat-c53efd97/`, image sha256 `c53efd975a70bdc0410e6756c82767bb7555f8af9b10c933dcd87fb478541a29` (source `7b4e56b`). Release set: `output/release-v0.1-n56/` — img.xz `7af66d49…` (84,991,252 B), source.tar `802e5034…`, sbom `ccbec748…`; round-trip byte-exact; suite 6a-6g green; n54 dir marked SUPERSEDED. GATE vs `60f43006`: rootfs delta EXACTLY `30-depth16.conf` added + `10-fbdev.conf.inactive` changed; zero pyc code-diffs; boot identities k618/bzalt/k74/olpc.fth BYTE-IDENTICAL; etc/shadow pure re-salt (mechanically proven). Report: `reports/n56-depth16-respin-2026-12-23.md`. TASKS N56 → done. NEXT: K36 on .118.**
