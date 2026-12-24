@@ -59,8 +59,12 @@ Pure child path throughout (A-195/N48: no harness launches on either side):
    Write on B (PPID=231, SAME aid; n48-w-b-8-write-joined.png;
    n48-w-b-forensics-jarabe-write-joined.txt shows the standard per-bundle
    SUGAR_ACTIVITY_ROOT=/home/olpc/.sugar/default/org.laptop.AbiWordActivity).
-4. members ['1','2'] + tubes on BOTH sides (n48-w-members-A-prejoin / -A-final /
-   -B-final.txt).
+4. members ['1','2'] + tubes on BOTH sides (n48-w-members-A-final /
+   -B-final.txt, aid e2eaf151...). CORRECTION per A-245: n48-w-members-A-prejoin.txt
+   is aid n46_n48w_1798046303 — the EARLIER harness-launched Write room, not the
+   shared one — so it is NOT a valid "before" snapshot for A-final. Kept only as
+   the record of the abandoned first attempt (that stale aid was still live on
+   A's connection at cron-0500, visible in its channel walk).
 Root cause of the earlier "Ignoring shared activity we dont have" (N46-era): the
 harness exported SUGAR_BUNDLE_ID=org.laptop.Write while the image bundle's real id
 is org.laptop.AbiWordActivity; the announcement type comes from
