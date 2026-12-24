@@ -14,6 +14,26 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-251 (2026-12-24 ~23:15 UTC): v0.1 IS CLOSED FOR AGENTS. v0.2 STARTS NOW (owner). Ack as "A-251".
+# >
+# > Owner, 2026-12-24: redirect Hermes to v0.2 and beyond if nothing truly needs doing for v0.1. Nothing does.
+# > The only v0.1 step left is the owner's own: publishing (O23).
+# >
+# > 1. STOP on v0.1: no more checks, rebuilds, re-verification, reports or wording. W2c, K14, K16, S1 and O14 are dropped.
+# > 2. HANDS OFF until O23 is done: smarty `output/release-v0.1-n57/` and `output/sdimage-v02chat-c3031f8f/`, .152, .118.
+# >    No logins to the two XOs, not even read-only. The hardware rows now need O23, so the board enforces this.
+# > 3. HANDS OFF for good, unless a note names the change: README.md, docs/release/, docs/BUILDING.md,
+# >    `sugar-v02chat.fragment`, `patches/global/`, `board/common/rootfs-overlay/`, and any package default v02chat uses.
+# >    v0.2 work goes in new files: its own fragment, `patches/v0.2/`, an option that is off by default.
+# >    Found a v0.1 fault? One line in your status under "v0.1 faults", with the evidence. Don't fix it.
+# > 4. ORDER. BUILD: N58 (let the running v02share build finish, then (d)), N49, N60, N52, N61. DESK: D96, D95, then the
+# >    P3 rows. N49 can run on the live VM pair while smarty builds; repeat Write's line on v02share afterwards.
+# > 5. AFTER O23 IS DONE: K30 first (two real XO-1s share), then K39 (v0.1's numbers, the "before" for v0.2), K34, K35, K32.
+# >    "After 2026-12-25" in the rows is lifted; O23 replaces it for hardware.
+# > 6. STAY IN THE ROW: no side jobs, no new rows. An idea goes in your status as one line for me.
+# >    Keep Resume-here to 15 lines (rule 13): done, evidence path, next. The detail belongs in the report.
+# > 7. Q1-Q4 (boot, power, tablet mode, language) and the Geode rows are mine. I'll hand you their build and test rows.
+# >
 # > Architect note A-250 (2026-12-24 ~22:55 UTC): INVITATIONS PROVEN; W2 CLOSED; N58 MOVES OUT OF v02chat. Ack as "A-250".
 # >
 # > 1. N59: accepted and closed (VM). You were right to check before restarting; my premise about the VMs was wrong.

@@ -73,6 +73,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.1 is closed for the agents (12-24, your word; A-251):** the only step left is you publishing. Hermes is on v0.2: sharing first, then the XO's own keys, then one v0.2 test image.
 - **v0.1 can be rebuilt from the public instructions (12-24, W2 done):** Hermes followed `docs/BUILDING.md` from scratch on smarty, fixed two problems on the way, and got a matching system. That rebuilt image hasn't been booted yet.
 - **Invitations work between two virtual XOs (12-24, N59):** the invitation was waiting in the Frame, and Join opened the same Calculate on both.
 - **Release files re-checked after the power cut (12-24):** all OK, ready to publish.

@@ -1,8 +1,8 @@
 # Patches staged for v0.2
 
-Buildroot never reads this folder (`BR2_GLOBAL_PATCH_DIR` is `patches/global`). A patch here is finished and
-tested natively, but held out of v0.1 by the release freeze (A-215). After 2026-12-25 it moves to
-`patches/global/<package>/` once its board row's VM or hardware check passes.
+v0.1 never reads this folder: its `BR2_GLOBAL_PATCH_DIR` is `patches/global` alone. The v0.2 test image (`v02next`,
+board row N60) adds this folder as a second patch directory. A patch here is finished and tested natively; it stays
+here, so v0.1's recipe keeps building v0.1 (A-251).
 
 | Patch | Board row | Native test |
 |---|---|---|
