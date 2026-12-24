@@ -46,7 +46,7 @@ submitter stands behind them.*
 
 Byte copy of `patches/global/sugar3/0010-Log-the-bundle-id-not-an-unbound-mime_type.patch`
 (sha256 `a3bcd5b0…9ff9`, identical both ends). Evidence: D19 census
-(`reports/d19-cython-jarabe-2026-12-17.md`) — this module is the only jarabe leaf that
+(`workshop/reports/d19-cython-jarabe-2026-12-17.md`) — this module is the only jarabe leaf that
 fails Cython transpile on the unbound local; with the fix, 122/122 modules transpile and
 110/110 leaf builds succeed, verified end-to-end on a scratch patched tree.
 

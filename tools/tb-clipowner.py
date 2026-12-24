@@ -5,7 +5,7 @@ Runs a GTK main loop that answers SelectionRequests for the text selection,
 so any focused activity can paste the file's contents with Ctrl+V; quits
 after SECONDS (default 90).
 
-Context: cron-1030 run, 2026-12-14 (reports/cron1030-turtleblocks-chat-
+Context: cron-1030 run, 2026-12-14 (workshop/reports/cron1030-turtleblocks-chat-
 2026-12-14.md) — TurtleBlocks paste test. TB's `_paste_cb` ->
 `clipboard.wait_for_text()` path was source-verified, so the harness served
 a plain-text .tb sample (JSON block stack) as the clipboard to prove the

@@ -10,7 +10,7 @@
 # shape: the bundle's own exec line + SUGAR_* env, detached in-guest) — run 1
 # proved the name-driven view-click path unsafe on this rootfs (stray F4/radio
 # clicks closed an open activity and double-launched another; see
-# reports/d58-wp19-memory-open-work-2026-12-19.md). Full memory capture after
+# workshop/reports/d58-wp19-memory-open-work-2026-12-19.md). Full memory capture after
 # each stage (S0..S3): d44-mem.py PSS table + meminfo/free/swaps/zram/vmstat/
 # loadavg/ps + window tree + screenshot. Headline: at which activity does swap
 # start, against the SPEC's 150 MB idle figure and 256 MB total?

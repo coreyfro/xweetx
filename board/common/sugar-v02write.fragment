@@ -14,7 +14,7 @@
 # dir so the verified v0.2-pre image (output/sdimage-v02/beetx-v02pre-xo1.img)
 # stays untouched; no SD image from this flavour until the stack is folded back
 # into v02. Spell checking is off by absence (no enchant in the tree); recorded
-# in reports/. Everything below the header is the v02 fragment verbatim except
+# in workshop/reports/. Everything below the header is the v02 fragment verbatim except
 # the post-build argument line.
 # Python 3 and GObject introspection (PyGObject selects it)
 BR2_PACKAGE_PYTHON3=y
@@ -153,7 +153,7 @@ BR2_PACKAGE_XLIB_LIBXTST=y
 # directly (legacy espeak 1.48 cannot serve it). The two ship together; the
 # ALSA sink the pipeline ends in is already above
 # (GST1_PLUGINS_BASE_PLUGIN_ALSA). Size delta vs the B1 v0.2-pre image is
-# recorded in reports/ (B2 report).
+# recorded in workshop/reports/ (B2 report).
 BR2_PACKAGE_ESPEAK_NG=y
 BR2_PACKAGE_GST_PLUGINS_ESPEAK=y
 

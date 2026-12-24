@@ -27,7 +27,7 @@
 #      kernel 6.18 answers -EBUSY to that while any partition of the disk
 #      is open (block/genhd.c disk_scan_partitions; block/bdev.c
 #      blkdev_get_part -- the mounted rootfs alone keeps the count >= 1 for
-#      the whole uptime). Evidence: reports/d71-growhome-*.md.
+#      the whole uptime). Evidence: workshop/reports/d71-growhome-*.md.
 #   3. The kernel's own online resize grows ext4 -- A-151's ruling: open the
 #      MOUNT POINT read-only (never the block device for writing; the kernel
 #      keeps CONFIG_BLK_DEV_WRITE_MOUNTED off, and 6.18 refuses O_RDWR opens
@@ -201,7 +201,7 @@ done
 # filesystem itself: if it does not already fill the partition, the grow
 # never completed -- this card's attempt is used up, and the retry that
 # follows a mid-grow cut is exactly what oopsed 6.18.68 (ext4_resize_fs ->
-# ext4_bg_num_gdb; reports/d71-evidence-2026-12-20/). NEVER call the ioctl
+# ext4_bg_num_gdb; workshop/reports/d71-evidence-2026-12-20/). NEVER call the ioctl
 # again: log the ruling's line, leave /home at its current size (the
 # filesystem is consistent -- ext4 growth is journalled -- a part-grown
 # /home keeps working), and let the boot continue. An unreadable filesystem

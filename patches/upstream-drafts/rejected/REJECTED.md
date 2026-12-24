@@ -8,13 +8,13 @@ classroom with no access point, so they can share and chat — that is Sugar com
 not the image's. Fix it on the bench card only: as the session user on .152,
 `gsettings set org.sugarlabs.network adhoc-autoconnect false`, recorded in status.
 Reversible, no image change. The root-cause report stands:
-`reports/adhoc-autoactivation-2026-12-12.md`.
+`workshop/reports/adhoc-autoactivation-2026-12-12.md`.
 
 ## 0002-KeyDialog-never-orphan-a-secrets-request.patch — REJECTED (premise disproved; superseded by patches/global/sugar3/0006, D13 per A-64, 2026-12-15)
 
 Reason: the draft's load-bearing premise — "NM waits for an agent's GetSecrets
 reply with no timeout" (its header: verified against NM 1.52.1 on 2026-12-13) —
-is false. K4's wire capture (reports/k4-sugar-wifi-join-c7c-2026-12-15.md,
+is false. K4's wire capture (workshop/reports/k4-sugar-wifi-join-c7c-2026-12-15.md,
 attempt 1) shows NM aborting at exactly +120 s, and the NM 1.52.1 source in
 dl/ carries the cap explicitly (`g_dbus_connection_call(..., 120000, ...)` in
 src/core/settings/nm-secret-agent.c); on giving up NM sends `CancelGetSecrets`
@@ -29,7 +29,7 @@ request fail fast (UX polish, ~120 s sooner) instead of ending cleanly at the
 cancel — not upstream-worthy as written. The meshbox drop paths it defended
 against remain, but with 0006 their consequence (a request pinned forever)
 no longer exists: the pending response is cancelled and cleared at the 120 s
-mark. Evidence and the unit-level proof for 0006: reports/d13-cancel-getsecrets-2026-12-15.md.
+mark. Evidence and the unit-level proof for 0006: workshop/reports/d13-cancel-getsecrets-2026-12-15.md.
 
 ## 0014-traceback-import-_colorize-lazily.patch — DROPPED by the K2 card measurement (A-60 rule, 2026-12-15)
 
@@ -44,5 +44,5 @@ figure counted the shared subtree. The patch is output-identical and harmless (A
 just not worth shipping unproven. Note: N8 attempt 1 (launched 05:05 from a tree carrying
 0014) did include it via BR2_GLOBAL_PATCH_DIR; attempt 2 (relaunched by cron-0530 for the
 kernel-patch-wiring fix) builds from the tree WITHOUT it — the new candidate carries
-0006 + the hgpk kernel fix only. See reports/k2-traceback-card-measurement-2026-12-15.md
-§N8. Full evidence: report + captures in reports/k2-importtime-captures-2026-12-15/.
+0006 + the hgpk kernel fix only. See workshop/reports/k2-traceback-card-measurement-2026-12-15.md
+§N8. Full evidence: report + captures in workshop/reports/k2-importtime-captures-2026-12-15/.

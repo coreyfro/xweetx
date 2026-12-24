@@ -84,7 +84,7 @@ as one integer H from the hex string: `UHS_SPEED_GRADE [399:396]`,
 `VIDEO_SPEED_CLASS [391:384]`, `APP_PERF_CLASS [339:336]`,
 `PERFORMANCE_ENHANCE [335:328]` (spec bit N = H's bit N; anchor: A-179's "byte 21
 low nibble" for APP_PERF_CLASS). Verified against known cards — see
-`reports/d80-a2-card-prep-2026-12-21.md` §1 for the decode table and the two
+`workshop/reports/d80-a2-card-prep-2026-12-21.md` §1 for the decode table and the two
 caveats (Ultra 16 label-vs-SSR verdict; the UHS-grade field encoding).
 
 Note for interpreting the column: the XO-1's CaFe controller is pre-UHS (no 1.8 V
@@ -137,7 +137,7 @@ Reading the results, honestly:
   behaviour (K20/K22 findings: stalls under sustained random reads) is the
   evidence that matters, not the printed mark alone.
 - **XO-side A2 data now exists (A-183, owner's run 2026-12-21, use it):** the
-  A2 64 GB card ran on the XO-1 under 7.4 (reports/sdbench-xo1-74-2026-12-21.md;
+  A2 64 GB card ran on the XO-1 under 7.4 (workshop/reports/sdbench-xo1-74-2026-12-21.md;
   O20's XO-1 leg is DONE on 7.4 — the smarty leg below remains, plus the owner's
   optional 6.18 comparison). Result: the A2 **trails** the Extreme PRO A1 on
   small synced writes (530/s, worst 19 ms vs 634/s, worst 3 ms) and is level
@@ -152,4 +152,4 @@ Reading the results, honestly:
   certainly ran it cache-on — its 530/s synced writes include the per-fsync
   cache-flush wait (D80 §2a4). The smarty leg must therefore record the ext-reg/
   cache state via `dmesg | grep -i -E "ext reg|cache"` at insert so both ends are
-  compared like-for-like (addendum in reports/d80-a2-card-prep-2026-12-21.md).
+  compared like-for-like (addendum in workshop/reports/d80-a2-card-prep-2026-12-21.md).

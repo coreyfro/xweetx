@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """m2a-compare.py -- M2a A/B: parse our run measurements, compare to the stock 11.3 recon.
 
-Reads every reports/baseline-raw/ours-*/run*-measurement.txt (the `bench_*` key=value rows
+Reads every workshop/reports/baseline-raw/ours-*/run*-measurement.txt (the `bench_*` key=value rows
 written by tools/xo-bench.sh), computes the per-row MEDIAN across our runs, and prints a
 markdown comparison against the stock OLPC OS 11.3.0 baseline from recon 2026-11-09.
 
 Stock numbers are hardcoded from the recon archive (read-only, already in the repo):
-  recon/2026-11-09/xo-recon2-xo-1-*/16_bench.txt  (awk/py/md5/sha1/sha256/dd)
-  recon/2026-11-09/xo-recon2-xo-1-*/03_memory.txt (mem_used via the SPEC formula)
+  workshop/recon/2026-11-09/xo-recon2-xo-1-*/16_bench.txt  (awk/py/md5/sha1/sha256/dd)
+  workshop/recon/2026-11-09/xo-recon2-xo-1-*/03_memory.txt (mem_used via the SPEC formula)
 
 Usage: python3 m2a-compare.py [repo_root]
 Re-run after each new run lands; it picks up whatever ours-* files exist.
@@ -69,9 +69,9 @@ def fmt(v):
 
 
 def main():
-    run_files = sorted(glob.glob(os.path.join(REPO, "reports/baseline-raw/ours-*/run*-measurement.txt")))
+    run_files = sorted(glob.glob(os.path.join(REPO, "workshop/reports/baseline-raw/ours-*/run*-measurement.txt")))
     if not run_files:
-        print("No run measurement files found under reports/baseline-raw/ours-*/", file=sys.stderr)
+        print("No run measurement files found under workshop/reports/baseline-raw/ours-*/", file=sys.stderr)
         return 1
 
     runs = {os.path.relpath(p, REPO): parse_run(p) for p in run_files}

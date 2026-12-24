@@ -39,7 +39,7 @@ SUGAR_TOOLKIT_GTK3_PRE_CONFIGURE_HOOKS += SUGAR_TOOLKIT_GTK3_INTLTOOLIZE
 # A-49 / N6 (D5 import-cost workpackage, 2026-12-16): BR2_PACKAGE_SUGAR_TOOLKIT_GTK3_CYTHON
 # cythonizes the sugar3 leaf modules into i586 .so extensions at install time.
 # D5 measured the whole non-test sugar3 set (58 leaves) as transpilable and
-# cross-compilable (reports/d5-cython-sugar3-2026-12-16.md); this hook re-runs
+# cross-compilable (workshop/reports/d5-cython-sugar3-2026-12-16.md); this hook re-runs
 # that census against the PATCHED tree ($(@D)/src) on every build, ships the
 # resulting .so, and drops each module's .pyc AND .py twins at install time
 # (N18/A-83: importlib's FileFinder checks extension suffixes before bytecode,
@@ -79,7 +79,7 @@ define SUGAR_TOOLKIT_GTK3_CYTHONIZE_HOOK
 	CYG="$(SUGAR_TOOLKIT_GTK3_HOST_CYTHONIZE)"; \
 	if [ ! -x "$$CYG" ]; then \
 	  echo "cythonize not executable: $$CYG" >&2; \
-	  echo "install the pinned host Cython venv first (N6 notes in reports/)" >&2; \
+	  echo "install the pinned host Cython venv first (N6 notes in workshop/reports/)" >&2; \
 	  exit 1; \
 	fi; \
 	SRC="$(@D)/src"; \

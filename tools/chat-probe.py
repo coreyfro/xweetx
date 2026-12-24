@@ -9,7 +9,7 @@
 #            (-2147483648), i.e. placed off-screen by a wrong _chat_height
 # Usage (on the card, Chat window open):
 #   su olpc -c "DISPLAY=:0 DBUS_SESSION_BUS_ADDRESS=<jarabe.main's addr> python3 /tmp/chat-probe.py"
-# PITFALLS (learned 2026-12-14 K1 run, reports/k1-q3-bounded-chat-check-2026-12-14.md):
+# PITFALLS (learned 2026-12-14 K1 run, workshop/reports/k1-q3-bounded-chat-check-2026-12-14.md):
 #   - Run it as the SESSION USER (olpc) with the session bus. As root, with DISPLAY=:0,
 #     Atspi.get_desktop(0) sees an EMPTY registry (3 unnamed [invalid] apps) — worthless.
 #   - A probe file pushed as root needs chmod 644 or olpc gets Permission denied.

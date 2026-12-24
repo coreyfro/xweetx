@@ -10,7 +10,7 @@
 # installed by olpc-install-activity.sh. Pinned ref = the latest tag at
 # writing: v103 = 2788130 (2020-02-13 16:06:54 +1100). D11 measured master
 # (2026-06); the tag tree was re-audited here (0 py2-marker files, exec =
-# sugar-activity3, D6 conformance PASS -- reports/
+# sugar-activity3, D6 conformance PASS -- workshop/reports/
 # d23-v03a-tier1-recipes-2026-12-17.md §3).
 # Microphone capture via Gst (audiograb.py) <- gstreamer1 +
 # plugins-base; the ALSA sink/source plugins ride the v02chat

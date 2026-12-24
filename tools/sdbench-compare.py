@@ -17,10 +17,10 @@ D80 addition: a "class (SSR)" column per card, decoded from the sysfs `ssr`
 field recorded in env.txt (card_ssr) when a run captured it — the stock XO's
 2.6 kernel does not expose it, so those rows show "—". Fields and bit ranges
 per the D80 row / A-179; the decode is verified against known cards in
-reports/d80-a2-card-prep-2026-12-21.md §1.
+workshop/reports/d80-a2-card-prep-2026-12-21.md §1.
 
 Usage:
-  sdbench-compare.py                     # default: reports/sdbench-*/* result dirs
+  sdbench-compare.py                     # default: workshop/reports/sdbench-*/* result dirs
   sdbench-compare.py DIR [DIR ...]       # each DIR is a result dir or a parent
                                          #   whose subdirs are result dirs
 No cards, no sudo, no writes: reads only, prints to stdout.
@@ -63,10 +63,10 @@ def find_result_dirs(paths):
     if not paths:
         paths = []
         for parent in sorted(
-            d for d in os.listdir("reports") if d.startswith("sdbench-")
-            and os.path.isdir(os.path.join("reports", d))
+            d for d in os.listdir("workshop/reports") if d.startswith("sdbench-")
+            and os.path.isdir(os.path.join("workshop/reports", d))
         ):
-            parent = os.path.join("reports", parent)
+            parent = os.path.join("workshop/reports", parent)
             for sub in sorted(os.listdir(parent)):
                 add(os.path.join(parent, sub))
         return out
@@ -172,7 +172,7 @@ def flags_of(res):
 # spec bit N (SD Physical Layer numbering, the ranges below) is H's bit N.
 # Anchor: A-179's "APP_PERF_CLASS from byte 21 low nibble" = H's bits
 # 339..336 = the low nibble of top-byte 21; verified against known card
-# labels (Extreme PRO = U3 V30 A1) in reports/d80-a2-card-prep-2026-12-21.md §1.
+# labels (Extreme PRO = U3 V30 A1) in workshop/reports/d80-a2-card-prep-2026-12-21.md §1.
 SSR_UHS_GRADE = (399, 396)      # 0 = none, 1 = U1, 2 = U3
 SSR_VIDEO_CLASS = (391, 384)    # 0 = none, else the class number (C10 -> 10, V30 -> 30)
 SSR_APP_PERF = (339, 336)       # 0 = A0/unrated, 1 = A1, 2 = A2

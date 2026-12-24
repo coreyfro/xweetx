@@ -34,7 +34,7 @@ and the failed agent is never notified. An agent's credential dialog (Sugar's "W
 Key Required") stays on screen indefinitely, and a key typed into it afterwards goes into
 a dead D-Bus call. Observed on our bench (Sugar 0.122 + NM 1.52.1): K4's wire capture —
 GetSecrets → exactly +120 s → device state 60→30, dialog still up 22 s later, late PSK →
-nothing happens (`reports/k4-sugar-wifi-join-c7c-2026-12-15.md`, attempt 1). An agent
+nothing happens (`workshop/reports/k4-sugar-wifi-join-c7c-2026-12-15.md`, attempt 1). An agent
 that implements `CancelGetSecrets` correctly (we do: sugar3 patch 0006) still gets nothing
 on this path, because the cancel is never sent.
 

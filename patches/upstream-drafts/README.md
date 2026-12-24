@@ -102,7 +102,7 @@ irreversible (`disconnect_by_func` nothing ever undid): repeated
 aborted rename; (2) a double-click on a listview row landed in title-edit mode instead of
 activating the entry (forced rename over the title column). Verified against pristine
 0.122; identical bug on sugar master as of 2026-12-13. Report:
-`reports/d9-journal-activation-typeerror-2026-12-13.md`. Build copy:
+`workshop/reports/d9-journal-activation-typeerror-2026-12-13.md`. Build copy:
 `patches/global/sugar3/0005-Journal-title-edit-reversible-and-dblclick-activates.patch`
 (approved for our build by A-37).
 
@@ -114,8 +114,8 @@ and the operation silently no-ops — TurtleArtActivity's paste path and the sav
 copy path. **Note from the draft's own header:** upstream already fixed this in 97536ef
 (2020-01-22); our pin simply predates it, so sending is likely moot — the owner's call
 whether to send at all. Build copy: `package/sugar-activity-turtleart/0001` (approved by
-A-58). Reports: `reports/f2-turtleart-clipboard-patch-2026-12-14.md`,
-`reports/cron1030-turtleblocks-chat-2026-12-14.md` (F2).
+A-58). Reports: `workshop/reports/f2-turtleart-clipboard-patch-2026-12-14.md`,
+`workshop/reports/cron1030-turtleblocks-chat-2026-12-14.md` (F2).
 
 ### 0005-Input-psmouse-call-hgpk_init-from-the-HGPK-protocol-entry.patch
 
@@ -141,7 +141,7 @@ going into a dead D-Bus call. Implements `CancelGetSecrets` + one-shot `SecretsR
 (`nm-secret-agent.c`: method name, `(os)` signature, 120000 ms cap); py_compile clean;
 fake-callback test suite covers cancel-closes-never-replies, reply-after-cancel no-op,
 the `_pending` lifecycle and the normal reply path. Report:
-`reports/d13-cancel-getsecrets-2026-12-15.md` (D13, A-64/A-66). Build copy:
+`workshop/reports/d13-cancel-getsecrets-2026-12-15.md` (D13, A-64/A-66). Build copy:
 `patches/global/sugar3/0006-Close-the-key-dialog-when-NM-cancels-the-secrets-request.patch`
 — the draft above is the earlier message version; the live patch is the shipped one.
 Numbering note: drafted as "0006" on 2026-12-15 when the live patch was numbered 0006;
@@ -164,7 +164,7 @@ byte-identical on read). Issue text: `python-gobject-issue-note-docstring-class-
 **Provenance:** byte copy of the live build patch
 `patches/ask/python-gobject-0002-suppress-docstring-generation-during-class-setup.patch`
 (D25); rides **N25** (v02zy), not v0.1, per A-99. Report:
-`reports/d25-docstring-callers-2026-12-16.md` (A-94/A-99). No Signed-off-by.
+`workshop/reports/d25-docstring-callers-2026-12-16.md` (A-94/A-99). No Signed-off-by.
 
 ## Upstream drafts for sugar 0009 + 0010 (2026-12-17, D31, A-106 §5) — owner sends
 
@@ -204,7 +204,7 @@ image carries it yet. Issue text: `sugar-issue-note-bundlelauncher-nameerror.md`
 ## Upstream drafts for sugar 0001-0004 (2026-12-17, D34, A-109) — owner sends
 
 All four live sugar3 patches judged **upstream-worthy** (verdicts + reasons in
-`reports/d34-upstream-drafts-sugar-0001-0004-2026-12-17.md`). Unlike the D31 set these
+`workshop/reports/d34-upstream-drafts-sugar-0001-0004-2026-12-17.md`). Unlike the D31 set these
 are not byte copies: the commit messages carried internal references (A-notes, build-tree
 paths, image names), so each draft keeps the live patch's diff with only the message
 reworded and — in 0001/0002/0004 — one inline comment generalised. Every draft was
@@ -284,7 +284,7 @@ scope call) — rebased onto sugar-datastore master and rewritten for upstream. 
 sit beside the existing issue note
 `sugar-datastore-issue-note-unclean-stop-entry-loss.md` (D49's): send the note and the
 patches together, or the note alone. Report:
-`reports/d52-upstream-drafts-sugar-datastore-2026-12-18.md`.
+`workshop/reports/d52-upstream-drafts-sugar-datastore-2026-12-18.md`.
 
 **Master survey (the D52 ask):** sugar-datastore master's HEAD (`7bcc65e`,
 "Release 0.122", 2026-10-22) IS the `v0.122` tag — **zero commits since our pin**
@@ -351,7 +351,7 @@ fsync'd series, −51 %, and vs 20.1 s batch-only, −39 %; kill proof at doccou
 PASS on the full stack: 2000/2000 entries, 0 empty files, 0 quarantined). Adopted
 for K18's flavour per A-119 ①; under ask pending the shipping ruling + the K18 card
 A/B. Third upstream draft per the A-119 ② scope call; report:
-`reports/d54-upstream-draft-0003-plus-issue-note-cost-fix-2026-12-18.md`.
+`workshop/reports/d54-upstream-draft-0003-plus-issue-note-cost-fix-2026-12-18.md`.
 
 **Before sending (owner):** replace the placeholder identity; no Signed-off-by in the
 drafts (the DCO is yours to certify). ~~One correction to the issue note first~~ —
@@ -364,7 +364,7 @@ DONE at D54 (2026-12-18): the issue note's cost figure now quotes the measured o
 
 **Recipient:** linux-ext4 (ext4 maintainers) — only after the owner re-verifies on vanilla kernels.
 **Why:** retrying an online ext4 resize (`EXT4_IOC_RESIZE_FS`) that a power cut interrupted mid-ioctl oopses the kernel — measured 9/10 on 6.18.68-olpcmodern and 10/10 (+1/1 probe) on 7.3.9-olpcmodern-k73d61 (project variant builds, QEMU TCG; fresh grows never oopsed). Single userspace ioctl on a mounted fs triggers it => local-DoS class. Found in D71 (first-boot /home auto-grow); architect ruling A-152 ordered mitigation-first-then-measure; our images mitigate (one attempt per card, v7).
-**Provenance:** XWEETX D71 work; harness `tools/d71-vm-harness.sh` scenario `f-oops-rate`; evidence `reports/d71-evidence-2026-12-20/` (`f618/`, `f73/probe-oops.console`, `f-summary.txt`, `suite-run9-*.log`).
+**Provenance:** XWEETX D71 work; harness `tools/d71-vm-harness.sh` scenario `f-oops-rate`; evidence `workshop/reports/d71-evidence-2026-12-20/` (`f618/`, `f73/probe-oops.console`, `f-summary.txt`, `suite-run9-*.log`).
 **Status:** DRAFT — not sent, no Signed-off-by; both tested kernels are project variant builds, so the owner should reproduce on stock 6.18.y/7.3.y before sending. Owner decides.
 
 ## gpio-cs5535 helper fix (2026-12-21, A-174 / D78) — kernel patch for linux-gpio (DRAFT, owner sends)
@@ -394,7 +394,7 @@ Penev, 2026-03-16, merged via the GPIO tree, in v7.1 — plus the stable Cc.
 **Verification (2026-12-21, D78):** `patch -p1 -F0 --dry-run` clean against
 pristine v7.1 and v7.4 trees fetched from kernel.org tags (A-170 recorded the
 same for v7.2/v7.3/master). Card evidence banked in
-`reports/k27-gpio-fix-2026-12-21.md` (K27 steps 1-4: fixed 7.3.9 trial boot,
+`workshop/reports/k27-gpio-fix-2026-12-21.md` (K27 steps 1-4: fixed 7.3.9 trial boot,
 no guard WARN, bit 11 HIGH 6,568/6,568 samples over 25 min = the healthy-6.18
 signature); the commit message quotes register values only, no internal paths.
 K28 (the 7.4 card leg, with the owner) has NOT run — .152 is down pending the

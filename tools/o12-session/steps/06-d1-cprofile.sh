@@ -1,6 +1,6 @@
 #!/bin/sh
 # 06-d1-cprofile.sh — D17 step 06: D1's pending confirm/refute half (A-49),
-# verbatim recipe from reports/d1-import-cost-by-cause-2026-12-16.md §Pending
+# verbatim recipe from workshop/reports/d1-import-cost-by-cause-2026-12-16.md §Pending
 # card half. tmpfs-only (/tmp), headless, 3 cProfile runs + 1 -X importtime
 # cross-check. The REG registration-vs-bytecode split is the gating measurement
 # for sizing P3 (compiled Sugar).

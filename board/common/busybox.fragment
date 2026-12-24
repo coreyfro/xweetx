@@ -15,7 +15,7 @@
 #
 # Wired via BR2_PACKAGE_BUSYBOX_CONFIG_FRAGMENT_FILES in packages.fragment;
 # board/common, so BOTH boards get it. Measured cost and the VM proof (one
-# archive created + extracted in each format) live in reports/n36-*.md.
+# archive created + extracted in each format) live in workshop/reports/n36-*.md.
 # Nothing here touches the kernel or any recipe (rule 12 respected: this is
 # the busybox config surface the task row names, staged for the architect
 # under patches/ask/ while v0.1 is frozen).

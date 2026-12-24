@@ -2,17 +2,17 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # wait-for-instructions.sh LAST_DONE [MAX_HOURS] -- the agent's side of the repo mailbox (WORKPACKAGES rule 11).
 #
-# MAILBOX=apps selects the apps agent's mailbox (docs/HERMES-NEXT-apps.md); unset is the systems agent's.
-# Blocks until docs/HERMES-NEXT.md (or HERMES-NEXT-$MAILBOX.md) on origin/main carries an "Instruction: N" with N greater than LAST_DONE,
+# MAILBOX=apps selects the apps agent's mailbox (workshop/HERMES-NEXT-apps.md); unset is the systems agent's.
+# Blocks until workshop/HERMES-NEXT.md (or HERMES-NEXT-$MAILBOX.md) on origin/main carries an "Instruction: N" with N greater than LAST_DONE,
 # then prints that number and exits 0. Polls every POLL seconds (default 120) with `git fetch` and reads the file
 # from origin/main, so it never touches the working tree or unpushed commits. Exits 3 after MAX_HOURS
-# (default 12) with nothing new: report "idle" in reports/HERMES-STATUS.md and run it again.
+# (default 12) with nothing new: report "idle" in workshop/reports/HERMES-STATUS.md and run it again.
 # Run it from the repository, in tmux or as a long-running tool call: it prints a heartbeat line every 30 min.
 set -u
 LAST=${1:?usage: wait-for-instructions.sh LAST_DONE [MAX_HOURS]}
 MAX_H=${2:-12}
 POLL=${POLL:-120}
-NEXT=docs/HERMES-NEXT${MAILBOX:+-$MAILBOX}.md
+NEXT=workshop/HERMES-NEXT${MAILBOX:+-$MAILBOX}.md
 cd "$(dirname "$0")/.." || exit 2
 start=$(date +%s); beat=$start
 while :; do

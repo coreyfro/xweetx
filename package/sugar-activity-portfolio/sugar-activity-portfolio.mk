@@ -10,7 +10,7 @@
 # installed by olpc-install-activity.sh. Pinned ref = the latest tag at
 # writing: v52 = 97fb543 (2020-02-11 01:05:24 +0100). D11 measured master
 # (2026-06); the tag tree was re-audited here (0 py2-marker files, exec =
-# sugar-activity3, D6 conformance PASS -- reports/
+# sugar-activity3, D6 conformance PASS -- workshop/reports/
 # d23-v03a-tier1-recipes-2026-12-17.md §3).
 # Gst media playback <- gstreamer1 + plugins-base; PangoCairo via
 # pycairo (v02 base). aplay/arecord/convert are optional helpers

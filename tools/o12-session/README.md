@@ -21,7 +21,7 @@ tools/o12-session/run-session.sh 00 01      # or a subset
 The runner takes the `xo-lock` (`cron-o12`, ttl 45), syncs the tools to the
 card over SSH pipes with sha256 on both ends (dropbear has no scp), runs each
 step with `ssh root@192.168.3.152 'sh -s' < step`, tees every output to
-`reports/o12-evidence-<stamp>/`, pulls `/root/o12-ev/` back as a tar, decodes
+`workshop/reports/o12-evidence-<stamp>/`, pulls `/root/o12-ev/` back as a tar, decodes
 the framebuffer `.raw` captures with `tools/fb2png.py`, and releases the lock.
 
 **Fail-closed:** step 00 (identity) failing stops the session and the card lane
@@ -75,11 +75,11 @@ If step 02 fails before WAIT-FOR-KEY, the runner still runs 02v for hygiene
 ## Evidence conventions
 
 - Card side: `/root/o12-ev/` (pulled back automatically).
-- Pi side: `reports/o12-evidence-<stamp>/` — per-step `.log` (the PASS/FAIL
+- Pi side: `workshop/reports/o12-evidence-<stamp>/` — per-step `.log` (the PASS/FAIL
   stream), `card-evidence/` (the pull), decoded `.png` per `.raw` fb capture.
 - Framebuffer format (A-61): X runs depth 24 → XRGB8888, stride 4800,
   4,320,000 bytes/frame; `tools/fb2png.py` decodes (do NOT decode as RGB565).
-- Commit the evidence dir with the session report (`reports/o12-session-*.md`);
+- Commit the evidence dir with the session report (`workshop/reports/o12-session-*.md`);
   psk material never enters the repo (there is none by design).
 
 ## What was dry-run on the Pi (A-85: "dry-run what you can … today")
@@ -88,7 +88,7 @@ If step 02 fails before WAIT-FOR-KEY, the runner still runs 02v for hygiene
 - Every `py/`: `python3 -m py_compile` (the `gi`/`sugar3` imports are
   card-only by design, like every existing card tool).
 - Step 00's marker greps against the REAL build target tree on smarty (see
-  `reports/d17-o12-card-runbook-2026-12-16.md`).
+  `workshop/reports/d17-o12-card-runbook-2026-12-16.md`).
 - NOT dry-runnable off-card, by nature: the X/Atspi UI paths (view icon
   positions, dialog widget names), NM dialog timing, and the framebuffer —
   these need the booted card. The scripts are written so a wrong guess fails

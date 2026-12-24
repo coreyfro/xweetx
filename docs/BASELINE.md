@@ -5,7 +5,7 @@ main unit, serial redacted in the recon), none in a VM: QEMU is only used to che
 
 ## 1. What the 9 November recon actually measured
 
-`recon/2026-11-09/xo-recon2-xo-1-*.tar.gz`, run by Hermes on the XO-1's own OS from internal storage:
+`workshop/recon/2026-11-09/xo-recon2-xo-1-*.tar.gz`, run by Hermes on the XO-1's own OS from internal storage:
 
 - **OS:** OLPC OS **11.3.0** (build 883, Fedora 14), kernel 2.6.35, **Sugar 0.94.1**, firmware Q2F20. (Earlier docs
   called it 13.2: wrong, that's the XO-4's OS. Corrected 2026-12-06.)
@@ -36,7 +36,7 @@ same XO-1, close together in time**:
 
 1. Our Sugar reaches its **home view** on the XO-1 (Instruction 3; the owner's photo of the screen is the proof).
 2. The protocol below is run **3 times on ours and 3 times on stock**, each from a cold boot.
-3. A report `reports/baseline-ab-xo1-<date>.md` gives the median per row, both sides, with every caveat that
+3. A report `workshop/reports/baseline-ab-xo1-<date>.md` gives the median per row, both sides, with every caveat that
    still applies. Only then do the README and the post get memory or speed claims again.
 
 ### The protocol (both systems, identical)
@@ -84,8 +84,8 @@ the spare card can wait in the Pi's drawer. The plan below stands for when an un
 Q2F20, developer key): Hermes (systems)'s unit, and the one every headline A/B and M2a/M2b measurement runs on.
 **xo1-apps** (192.168.3.118, the BEETX card moved here by the owner 2026-12-07): Hermes (apps)'s unit. Inside it
 runs stock **OLPC OS 8.2** (Sugar 0.82, kernel 2.6.25, firmware Q2E45; the 2008 release most kids actually had),
-whose stock numbers are already in `reports/baseline-raw/stock82-1/`. It is **locked**, like xo1-132: its recon
-(`recon/2026-12-06/xo-recon2-*`) shows mfg-data `wp` and no `/security/develop.sig`. Until it is unlocked (OLPC's
+whose stock numbers are already in `workshop/reports/baseline-raw/stock82-1/`. It is **locked**, like xo1-132: its recon
+(`workshop/recon/2026-12-06/xo-recon2-*`) shows mfg-data `wp` and no `/security/develop.sig`. Until it is unlocked (OLPC's
 persistent developer key firmware, the owner's decision and the owner's hands; `docs/BUILDING.md`) it can't boot the
 card. Its firmware's `boot-device` already lists `sd:\boot\olpc.fth` before `nand:`, so once unlocked it should
 boot the card with no keys pressed. **xo1-132** (192.168.3.65 per the owner; to be confirmed read-only from `/etc/olpc-release` once SSH is set up): the control, testing only. It runs **OLPC OS

@@ -1,5 +1,5 @@
 # The modern Sugar track (SPEC section 1, WP-18), owned by Hermes (apps). Appended to a local .config for now
-# (docs/HERMES-NEXT-apps.md), not merged into the defconfigs until M2b passes.
+# (workshop/HERMES-NEXT-apps.md), not merged into the defconfigs until M2b passes.
 # Python 3 and GObject introspection (PyGObject selects it)
 BR2_PACKAGE_PYTHON3=y
 # zlib: zipfile/gzip/tarfile compression. Memorize reads its zipped card sets (model.py:178) and the shell installs .xo

@@ -64,7 +64,7 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-write/Config.in"
 # Tier-1 activity wave -- ten recipe-only packages, zero new heavy deps; their
 # fragment companion is board/common/sugar-v03a.fragment (v02chat verbatim + this
 # delta). Physics is deliberately absent: Q-D23-1 (hard pygame+Box2D imports,
-# reports/d23-v03a-tier1-recipes-2026-12-17.md §5). Speak is CORE-ONLY per A-85 Q2.
+# workshop/reports/d23-v03a-tier1-recipes-2026-12-17.md §5). Speak is CORE-ONLY per A-85 Q2.
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-speak/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-record/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-log/Config.in"
@@ -76,7 +76,7 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-pippy/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-chart/Config.in"
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-clock/Config.in"
 # D37 (v0.3 Tier-2 wave): Labyrinth -- the one Tier-2 candidate the audit
-# packaged (Distance/TamTam flagged: reports/d37-v03b-tier2-recipes-2026-12-18.md).
+# packaged (Distance/TamTam flagged: workshop/reports/d37-v03b-tier2-recipes-2026-12-18.md).
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-activity-labyrinth/Config.in"
 endmenu
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/libwnck3/Config.in"

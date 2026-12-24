@@ -8,7 +8,7 @@ XWEETX was built by one person and an AI team:
   on a schedule, around the clock.
 
 This page is about the testing: how we checked that a 2007 laptop still does its job, by measuring it rather than by
-assuming. Every claim below points at a report in [`../reports/`](../reports/), and each report holds the commands,
+assuming. Every claim below points at a report in [`../workshop/reports/`](../workshop/reports/), and each report holds the commands,
 the raw output, and what we concluded.
 
 > "I think we are an example of how to handle UX on real hardware. I feel like even I only saw the tip of the
@@ -30,22 +30,22 @@ checked from outside, the way a person would.
   balance are locked so frames compare fairly. `tools/cam_match.py` compares each frame against labelled reference
   frames, so "the Home view is up" is a measured event, not a guess. That's how boot-to-Home got timed from the
   moment of reboot (75.2 s on the first v0.2 card), and how hangs and black screens got caught on boots where no
-  tool could run. (`reports/bench-camera-2026-12-12.md`, `reports/cam-refs-2026-12-12.md`,
-  `reports/c7a-boot-to-home-2026-12-13.md`)
+  tool could run. (`workshop/reports/bench-camera-2026-12-12.md`, `workshop/reports/cam-refs-2026-12-12.md`,
+  `workshop/reports/c7a-boot-to-home-2026-12-13.md`)
 - **The XO's own microphone.** To check sound, the XO speaks a test sentence through its speaker and records it
   with its own microphone. The loudness of the recording is the score. That test found that an earlier build booted
   **silent** (score about 45, the same as no sound at all). We fixed it, and the release now scores about 1,430,
-  matching the original OLPC settings. (`reports/k37-acoustic-loopback-2026-12-24.md`,
-  `reports/n57-sound-respin-2026-12-24.md`)
+  matching the original OLPC settings. (`workshop/reports/k37-acoustic-loopback-2026-12-24.md`,
+  `workshop/reports/n57-sound-respin-2026-12-24.md`)
 - **The screen's own memory.** Screenshots are taken straight from the XO's framebuffer and decoded
   (`tools/fbcap.sh`, `tools/fb2png.py`). After a decoding bug was found, earlier verdicts were re-checked against
-  the fixed decoder rather than trusted. (`reports/k13-fb-decode-verify-2026-12-14.md`)
+  the fixed decoder rather than trusted. (`workshop/reports/k13-fb-decode-verify-2026-12-14.md`)
 - **Drawing speed.** x11perf measures the XO's graphics chip with each setting. That showed 16-bit colour, which is
   what OLPC's own images used, draws about twice as fast as 24-bit, so v0.1 ships 16-bit.
-  (`reports/k7-c6-geode-2d-x11perf-2026-12-15.md`, `reports/k31-depth16-2026-12-23.md`)
+  (`workshop/reports/k7-c6-geode-2d-x11perf-2026-12-15.md`, `workshop/reports/k31-depth16-2026-12-23.md`)
 - **SD cards.** Seven SD cards were benchmarked on the old 2008 XO, on our kernel, and on a workstation, then
   matched by each card's serial number so every card compares with itself.
-  (`reports/sdbench-compare-2026-12-20.md`, `reports/sdbench-xo1-stock-2026-12-20.md`, `reports/k25-card-io-2026-12-23.md`)
+  (`workshop/reports/sdbench-compare-2026-12-20.md`, `workshop/reports/sdbench-xo1-stock-2026-12-20.md`, `workshop/reports/k25-card-io-2026-12-23.md`)
 
 ## 2. A virtual XO, modelled on the real one
 
@@ -60,23 +60,23 @@ Real XOs are slow and few, so most experiments ran first on a **virtual XO-1** o
 What the virtual XO made possible:
 - **Power-cut tests on the Journal:** pull the plug mid-write, again and again. The original Journal code lost 122
   of 2,000 entries when power was cut during an index rebuild. Our fix survived three kills at different points with
-  nothing lost. (`reports/d49-data-loss-fix-vm-2026-12-18.md`, `reports/d49-data-loss-trace-2026-12-18.md`)
+  nothing lost. (`workshop/reports/d49-data-loss-fix-vm-2026-12-18.md`, `workshop/reports/d49-data-loss-trace-2026-12-18.md`)
 - **Two XOs on one virtual network,** to prove activity sharing before trying it on hardware.
-  (`reports/n46-two-vm-sharing-2026-12-22.md`)
+  (`workshop/reports/n46-two-vm-sharing-2026-12-22.md`)
 - **Profiling of startup and activity launches,** so the speed work went where the time actually goes.
-  (`reports/d35-boot-to-home-vm-2026-12-17.md`, `reports/d56-vm-launch-times-2026-12-19.md`, `reports/d59-jarabe-cprofile-vm-2026-12-21.md`)
+  (`workshop/reports/d35-boot-to-home-vm-2026-12-17.md`, `workshop/reports/d56-vm-launch-times-2026-12-19.md`, `workshop/reports/d59-jarabe-cprofile-vm-2026-12-21.md`)
 - **Rehearsals:** every hardware test was run end to end on the virtual XO first, so the run on the real XO worked
-  first time. (`reports/d65-card-harness-rehearsals-2026-12-19.md`, `reports/kernel-ab-vm-xo1-20261220T0024Z.md`)
+  first time. (`workshop/reports/d65-card-harness-rehearsals-2026-12-19.md`, `workshop/reports/kernel-ab-vm-xo1-20261220T0024Z.md`)
 
 ## 3. The original, side by side
 
 The aim was "as good as the original, or better", so the original OLPC OS was the yardstick.
 - **The original software in a chroot:** OLPC's own 11.3 and 13.2.11 systems, fetched from OLPC's official
   archive, ran inside a sealed-off folder on our card on a real XO. That compares the same programs on the same
-  machine. (`reports/m2-stock-rehearsal-2026-12-11.md`)
+  machine. (`workshop/reports/m2-stock-rehearsal-2026-12-11.md`)
 - **Untouched original XOs** were the reference for speed, memory, SD cards, display settings and sound levels.
   The first numbers: Sugar idling in about 58 MB of memory, against about 123 MB on the original.
-  (`reports/bench-xo1-2026-12-06.md`, `reports/geode-and-home-view-2026-12-06.md`)
+  (`workshop/reports/bench-xo1-2026-12-06.md`, `workshop/reports/geode-and-home-view-2026-12-06.md`)
 - **The original's own settings** were read rather than guessed: its 16-bit screen and its mixer levels are where
   XWEETX's defaults come from.
 - **A real-world benchmark:** the same everyday tasks, timed on the original and on XWEETX
@@ -112,14 +112,14 @@ Transparency includes the misses.
   this image by design. Corey heard nothing; the measurement was right and the instructions were fixed.
 - **Hermes caught its own mistake:** a test run it had decoded wrongly. It said so and ran it again properly.
 - **A suspected lockout of an XO** turned out to be a login attempt from the wrong machine. It was investigated and
-  written up rather than worked around. (`reports/xo1-lockout-2026-12-19.md`)
+  written up rather than worked around. (`workshop/reports/xo1-lockout-2026-12-19.md`)
 - **Hardware had bad days too:** the model server's laptop crashed, and an agent went quiet for hours. The work
   picked up where it stopped, because every step lives in the repository, not in anyone's head.
 
 ## Where to look
 
-- [`../reports/`](../reports/): every test and build report, dated.
-- [`TASKS.md`](TASKS.md): the task board, every job with its result.
-- [`HERMES-NEXT.md`](HERMES-NEXT.md) and [`../reports/HERMES-STATUS.md`](../reports/HERMES-STATUS.md): the
+- [`../workshop/reports/`](../workshop/reports/): every test and build report, dated.
+- [`TASKS.md`](../workshop/TASKS.md): the task board, every job with its result.
+- [`HERMES-NEXT.md`](../workshop/HERMES-NEXT.md) and [`../reports/HERMES-STATUS.md`](../workshop/reports/HERMES-STATUS.md): the
   conversation between the architect and the build agent, in full.
 - The commit history: every change, with the AI's commits marked "Co-Authored-By".

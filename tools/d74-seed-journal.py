@@ -3,7 +3,7 @@
 of the v0.1 card's xo-home.ext4, for the D74 multi-launch repro (O14 line 4).
 
 Runs on smarty with the VM STOPPED (debugfs -w on the image copy). Layout is
-the exact D41/D36 carquinyol v6 seeder format (reports/d41-evidence/harness/
+the exact D41/D36 carquinyol v6 seeder format (workshop/reports/d41-evidence/harness/
 d41-seed.py), reduced to N=2:
 
   entry A  'd74-ta-entry-with-id'  -- has an activity_id file (the realistic

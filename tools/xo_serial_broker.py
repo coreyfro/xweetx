@@ -12,7 +12,7 @@ console.  The build agent (Hermes) talks to the broker, never to the tty.
     firmware updates
   * refusals are logged and returned to the caller
 
-Run:     xo_serial_broker.py --port /dev/ttyUSB0 --sock /tmp/xo-serial.sock --log-dir logs/
+Run:     xo_serial_broker.py --port /dev/ttyUSB0 --sock /tmp/xo-serial.sock --log-dir workshop/logs/
 Client:  xo_serial_client.py send 'printenv'      (see that file)
 
 Protocol (UNIX socket, one JSON object per line, one reply per request):

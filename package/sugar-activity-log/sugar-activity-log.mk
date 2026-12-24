@@ -10,7 +10,7 @@
 # installed by olpc-install-activity.sh. Pinned ref = the latest tag at
 # writing: v42 = 0c45118 (2020-03-19 13:33:40 +1100). D11 measured master
 # (2026-06); the tag tree was re-audited here (0 py2-marker files, exec =
-# sugar-activity3, D6 conformance PASS -- reports/
+# sugar-activity3, D6 conformance PASS -- workshop/reports/
 # d23-v03a-tier1-recipes-2026-12-17.md §3).
 # Baseline deps only (D11 §3 row 12): Gtk/Gdk/Gio/GLib/Pango, all
 # in the v02chat image; no external binaries.

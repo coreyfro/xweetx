@@ -229,7 +229,7 @@ echo "== collecting kernel-ab artifacts =="
 LATEST=$(ls -t "$MIRROR"/reports/kernel-ab-xo1-*.md 2>/dev/null | head -1)
 if [ -n "$LATEST" ]; then
     cp "$LATEST" "$WORK/artifacts/"
-    RAWDIR="$MIRROR/reports/kernel-ab-raw/xo1-$(basename "$LATEST" .md | sed 's/^kernel-ab-xo1-//')"
+    RAWDIR="$MIRROR/workshop/reports/kernel-ab-raw/xo1-$(basename "$LATEST" .md | sed 's/^kernel-ab-xo1-//')"
     [ -d "$RAWDIR" ] && cp -r "$RAWDIR" "$WORK/artifacts/"
     echo "report: $LATEST -> $WORK/artifacts/"
 fi

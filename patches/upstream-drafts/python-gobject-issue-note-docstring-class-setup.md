@@ -40,7 +40,7 @@ patched sites (a separate repeated-GdkDevice pattern, not addressed here).
 Byte copy of `patches/ask/python-gobject-0002-suppress-docstring-generation-
 during-class-setup.patch` (the live build patch; D25). Clean apply on pristine
 PyGObject 3.54.5; correctness verified in D25 — docstrings byte-identical on
-read after the patch (report: `reports/d25-docstring-callers-2026-12-16.md`,
+read after the patch (report: `workshop/reports/d25-docstring-callers-2026-12-16.md`,
 A-94/A-99). Rides N25 (v02zy flavor), NOT v0.1, per A-99.
 
 ## Notes for the owner (before sending)

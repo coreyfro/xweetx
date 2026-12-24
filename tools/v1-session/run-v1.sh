@@ -31,7 +31,7 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HERE/../.." && pwd)
 STEPS=$REPO/tools/o12-session/steps
 STAMP=$(date +%Y%m%d-%H%M)
-EVLOCAL=$REPO/reports/v1-evidence-$STAMP
+EVLOCAL=$REPO/workshop/reports/v1-evidence-$STAMP
 mkdir -p "$EVLOCAL/shots"
 
 SSH="ssh -o ConnectTimeout=8"

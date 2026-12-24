@@ -15,7 +15,7 @@ Part B: re-read the stall offsets seen in the tail region:
 
 READ-ONLY: O_DIRECT reads of /dev/mmcblk0 only. Nothing written anywhere.
 The offset lists below were generated from the committed evidence files
-(reports/k20-evidence-2026-12-19/k20-run2.jsonl + the K22 run 1 output)
+(workshop/reports/k20-evidence-2026-12-19/k20-run2.jsonl + the K22 run 1 output)
 and verified programmatically against them before the push — not typed.
 
 Usage on the XO:  python3 /tmp/k22b-card-repro.py

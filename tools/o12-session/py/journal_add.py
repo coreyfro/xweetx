@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """journal_add.py — create a Journal entry pointing at a local file.
 
-Copy of reports/k15-read-evidence-2026-12-16/k15-journal-add.py (proven on
+Copy of workshop/reports/k15-read-evidence-2026-12-16/k15-journal-add.py (proven on
 the card), needle/title retitled for the O12 session. Per A-79: no
 copy-to-journal tool ships; the entry is created with sugar3.datastore in the
 Sugar session's D-Bus environment. Run as the SESSION USER (olpc):

@@ -10,7 +10,7 @@
 # installed by olpc-install-activity.sh. Pinned ref = the latest tag at
 # writing: v59 = d804dcb (2020-02-21 17:39:21 +1100). D11 measured master
 # (2026-06); the tag tree was re-audited here (0 py2-marker files, exec =
-# sugar-activity3, D6 conformance PASS -- reports/
+# sugar-activity3, D6 conformance PASS -- workshop/reports/
 # d23-v03a-tier1-recipes-2026-12-17.md §3).
 # A-85 Q2 (D11 answers): Speak CORE-ONLY. The upstream tree carries the
 # optional AIML chatterbot brains in bot/ (17 MB: alice.brn 6.6 M, alice/

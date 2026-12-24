@@ -10,7 +10,7 @@
 #   (one 8-byte port read at the cs5535-gpio base covers both registers:
 #    +0x00 OUTPUT_VAL, +0x04 OUTPUT_ENABLE; od -t x4 prints each word as the
 #    accepted captures did, so values are directly comparable with
-#    reports/d76-evidence-2026-12-20/sec3-capture-152-control-618.txt)
+#    workshop/reports/d76-evidence-2026-12-20/sec3-capture-152-control-618.txt)
 # Bits that matter: 11 = DCON_LOAD (low = held frame), 14/15 = SMB idle bits
 # that diverged between .93 and .152 under 7.3 (A-169).
 DUR=${1:-1500}

@@ -12,7 +12,7 @@ A file moves into the overlay only when an architect note says so, after its har
 - **`S40xo-mixer` → `board/common/rootfs-overlay/etc/init.d/S40xo-mixer` (mode 755),
   2026-12-24**, per A-234 §4's gate, which K37 met on both legs (booted silent: tail RMS
   40–47 ≈ floor 46; stock values sound: 1428–1431 — report
-  `reports/k37-acoustic-loopback-2026-12-24.md`). The overlay copy is canonical
+  `workshop/reports/k37-acoustic-loopback-2026-12-24.md`). The overlay copy is canonical
   (sha256 `0e5a851899ca17188d783a79b5863c7ef31013a2ff62718f51397e6cc8f1b7f1`, verified
   identical at promotion); the staged copy stays here only because cron-mode deletes are
   walled — do not edit it; the overlay copy is what builds and ships. N57 is the respin.

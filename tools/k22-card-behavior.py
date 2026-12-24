@@ -25,7 +25,7 @@ Phases (row K22, in this order — sub-step order is mine per rule 3):
 
 Output: JSON lines on stdout (one per read record + phase markers + one
 final summary). Capture to a file on the XO; the copy in
-reports/k20-evidence-2026-12-19/ is the evidence.
+workshop/reports/k20-evidence-2026-12-19/ is the evidence.
 
 Usage on the XO:  python3 /tmp/k22-card-behavior.py
 """
