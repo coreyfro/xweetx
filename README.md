@@ -24,7 +24,10 @@ You need an **unlocked XO-1** and an **SD card of 4 GB or more** (it will be era
    boot sd:\boot\olpc.fth
    ```
 
-The first start takes a minute or two and shows a lot of text. Then Sugar asks your name and favourite colours, and
+   Some XOs need that every time. The card slot is under the right-hand edge of the screen.
+
+The first start takes a minute or two and shows a lot of text. Let it finish, because it's also making room on the
+card. Then Sugar asks your name and favourite colours, and
 you're home.
 
 **Is my XO unlocked?** Press **Esc** right after power-on. If you get an `ok` prompt, it is. If not, OLPC offers
@@ -60,5 +63,5 @@ XWEETX was made by one person and an AI team, in the open: Claude as the archite
 the owner's own hardware, building and testing on real XOs. Their notes, wrong turns included, are in the
 [workshop](workshop/).
 
-It stands on the work of [Sugar Labs](https://www.sugarlabs.org/) and OLPC, and it's free software under the GPL
-([`COPYING`](COPYING)).
+It stands on the work of [Sugar Labs](https://www.sugarlabs.org/) and OLPC, but it's an independent community project,
+not an official release of either. It's free software under the GPL ([`COPYING`](COPYING)).

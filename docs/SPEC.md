@@ -596,6 +596,9 @@ Every card leaves the writer identical; everything personal is created on the la
 
 The XO is built to be boring to attack: nothing listens on the network by default, untrusted web code never runs on it (Chromium runs on the Pi), and it collects no personal data at all.
 
+**v0.1 is different on purpose:** it's for enthusiasts, so SSH is on and root's password is the public `olpc`. What
+follows is the design for cards that children use.
+
 **Stance:** no accounts, no cloud, no telemetry, no analytics. Nothing leaves the XO unless a kid shares it on purpose. There's no default password anywhere: root is locked, and maintainer access is by key only.
 
 | Threat | Exposure | Mitigation |

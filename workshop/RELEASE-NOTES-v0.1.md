@@ -95,7 +95,7 @@ card was written). The guard never boots you out of either shipped kernel.
   hang). Software chain VM-proven end-to-end, and menu Shutdown powered off the release card (owner, 12-24; hand-test 8a).
 <!-- N50 row; workshop/reports/n50-session-shutdown-2026-12-22.md §9; HANDTEST 8a/8b; A-213 §1 -->
 - **Your work space fills the card.** First boot grows /home to use the whole card (a 4 GB card
-  gives ~3.7 GB instead of 256 MB). VM first-boot proof on THIS image: grown 256 MiB → 2.2 GiB,
+  gives about 2 GB instead of 256 MB; corrected 12-24, A-252). VM first-boot proof on THIS image: grown 256 MiB → 2.2 GiB,
   online, no second ioctl on reboot, markers intact.
 <!-- N39 row; workshop/reports/n37-mcast-k74-respin-2026-12-22.md A-213 §4 gate (first-boot proof on the
      N37 image, PASS); supersedes the old "/home is 256 MB" known issue -->
