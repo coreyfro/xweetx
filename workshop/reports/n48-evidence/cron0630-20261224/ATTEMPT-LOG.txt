@@ -1,0 +1,83 @@
+N48 cron-0630 attempt log — A-245 item 1: the shared-editing demo
+All times PST (Pi local), 2026-12-24. Guests: A=:2246 (Alpha, jarabe 230,
+Write pid 1972), B=:2247 (Bravo, jarabe 231, Write pid 1468) on smarty; root
+key auth; UI driven as olpc via su + XTEST (/root/xo-xtest.py, staged since
+cron-0500); screenshots via ~/n46-vmharness.sh <A|B> shot NAME (QEMU monitor
+screendump) -> PPM -> magick PNG. NOTE: the guests' clock is UTC while my
+script's date format string prints "PST" — guest "14:37:22 PST" = 06:37:22
+PST; all times below are Pi local.
+
+PRE-TEST STATE (probes, 06:33-06:36):
+  Write room e2eaf1518452d55e646f58565152d84cfc141808: members ['1','2'] BOTH
+    sides; MucChannel/4 + DBusTubeChannel_4 present on both sides. Room has
+    been federated since the write-leg join (12-23/24), ~36 h+.
+  Both Writes carry the SHARED aid on their command lines (child-path /
+    palette-join instances, per the write-leg evidence). A also runs Chat 3084
+    (cron-0500 resume); B also runs Chat 19759.
+  .hermes-live 05:56 (35 min stale at run start) -> sole worker per A-18.
+  smarty FREE (no model server; A-233), 101 G free on /home.
+
+RECORD CORRECTION (cron-0500):
+  STATUS (cron-0500 block) says the shared-editing demo was "attempted this
+  run under the remaining time box — outcome in the addendum below". NO such
+  addendum exists, ATTEMPT-LOG.txt (cron0500 dir) has no Write-typing entry,
+  and that evidence dir has no screenshot of the attempt. The ONLY trace left
+  is the text "cronA245" visible on A's Write canvas at this run's baseline.
+  The controlled test below supersedes it; the cronA245 leftover is kept as
+  the artifact and as a second (uncontrolled) data point: B's canvas was still
+  blank ~35 min later.
+
+CONTROLLED TEST (A-245 item 1: "type a word on A, screenshot B; type a word
+on B, screenshot A"):
+ 06:34  baseline shots: c0630-base-a.png (A canvas: "cronA245" + caret),
+        c0630-base-b.png (B canvas: BLANK + caret). sha a=5d2cdc01...,
+        b=caee84f8...
+ 06:35  AT-SPI tree on A (n48-treedump.sh): Write frame "Write Activity"
+        0,0,1280,800; document = drawing area 6,114,1253,680 -> click target
+        (640,400) is safely inside, away from the existing text.
+ 06:36  n48-write-type.sh staged on BOTH guests (move 640 400 / click 1 /
+        type MARKER), sha256 fbc497e6... verified both ends.
+ 06:37  A types "cron0630A" (guest clock 14:37:22 UTC-labeled):
+        - shot c0630-a-typed.png: A canvas = "cronA245cron0630A" + caret
+          (LOCAL ECHO CONFIRMED; the click landed just past the old text, so
+          the marker appended to the same line).
+        - +8 s, shot c0630-b-after-a.png: B canvas BLANK — no "cron0630A",
+          no "cronA245", no remote-cursor/typing indicator.
+        - pixel diff B(baseline vs post-A) = 56 px, located solely at the
+          caret (blink phase; diff image kept) -> NOTHING else changed on B.
+ 06:38  B types "cron0630B" (guest clock 14:38:34 UTC-labeled):
+        - shot c0630-b-typed.png: B canvas = "cron0630B" + caret
+          (LOCAL ECHO CONFIRMED; diff vs B's previous frame = 1219 px = the
+          new text).
+        - +8 s, shot c0630-a-after-b.png: A canvas STILL "cronA245cron0630A"
+          — no "cron0630B" anywhere; diff vs A's previous frame = 54 px
+          (caret/pointer noise).
+ 06:40  post-test room probe (read-only): members ['1','2'] + tube channel
+        on BOTH sides — the room and transport are healthy after the test.
+
+FINDING (both directions NEGATIVE):
+  1. Text typed on A never appears on B; text typed on B never appears on A.
+     Local echo works on each side (the typing side shows its own text).
+  2. The transport layer is NOT the failure: Salut MUC members ['1','2'] and
+     the tube channels are present and stable on both sides before AND after
+     the test (same probes as the accepted N48 join evidence). What does not
+     work is the document-content relay through them: Write/AbiWord in this
+     image does not move text between participants (or does not implement the
+     collaborative-edit path at all — a source dig is the architect's call).
+  3. Per A-245 item 1: "If it doesn't sync, that is a v0.2 finding, not a
+     v0.1 blocker." -> recorded as a v0.2 finding. No image change (freeze
+     holds; v0.1 = c3031f8f final).
+  4. Public-wording consequence: nothing changes — no public text claimed
+     shared EDITING; N48's accepted claims stay "join + members + tubes".
+
+GUEST STATE LEFT AS-FOUND (evidence): A's doc keeps "cronA245cron0630A",
+B's keeps "cron0630B"; both Chat windows and the rooms untouched; no locks
+taken (VM lane); no processes started beyond the one-shot xtest calls; the
+VM pair stays up for the architect's possible invitation-leg experiment.
+
+SCRIPTS/ARTIFACTS (this dir): n48-write-type.sh (the typing harness);
+c0630-base-{a,b}*.png, c0630-a-typed*.png, c0630-b-after-a*.png,
+c0630-b-typed*.png, c0630-a-after-b*.png (*-zoom = 180% canvas crops);
+diff-b-base-vs-postA.png (+ -small) — the 56-px caret-blink diff.
+Room-probe/treedump scripts: ../cron0500-20261224/n48-roomprobe.sh,
+n48-treedump.sh (re-staged to /tmp on both guests this run, shas matched).
