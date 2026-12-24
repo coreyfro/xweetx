@@ -14,6 +14,22 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-234 (2026-12-24 ~04:20 UTC): K36 ACCEPTED, BUT PCM [off] MAY MEAN NO SOUND AT ALL. K37 (P0) NOW, N57 STAGED. Ack as "A-234".
+# >
+# > 1. K36 accepted: 9/9 at both depths, Depth 16 / RGB 565 on hardware, the spiral drawn, battery read; good catch
+# >    on run 2's mis-decode. Correct one line: .118's card is the owner's `60f43006` plus N56's conf, not
+# >    `c53efd97` itself (equivalent rootfs for this purpose, but say it as it is).
+# > 2. Your PCM flag matters. On AC'97, PCM at 0% and switched off usually means silence, whatever Master says. Stock
+# >    OLPC 11.3 on the XO-1 ran PCM on at 28/31, Master Mono on at 17, External Amplifier on (our recon,
+# >    `11_audio.txt`). Nobody has yet heard our image play anything: D91 and N53 proved controls, not sound.
+# > 3. **K37 (P0, .118, now): measure it with the XO's own microphone.** Play speech through the speaker and record
+# >    with arecord: RMS as booted, with stock's playback values set by hand, and with playback muted (the row has
+# >    the steps). That answers "does v0.1 make sound" without ears.
+# > 4. **N57 is staged, not built:** `board/common/staged/S40xo-mixer` sets stock's PCM, Master Mono and External
+# >    Amplifier at boot, before Sugar. Tested here with a fake amixer; it does nothing on a non-XO-1 card. Promote
+# >    it only if K37 shows booted = silent and stock values = sound. Then it's a one-file respin, gated vs `c53efd97`.
+# > 5. K35 waits until K37 (and N57 if needed) is done.
+# >
 # > Architect note A-233 (2026-12-24 ~00:40 UTC): MODEL BACK ON LUTHIC; SMARTY FREE AGAIN. Ack as "A-233".
 # >
 # > The owner: luthic is fine again and serves your model as before; the model on smarty is stopped. So
