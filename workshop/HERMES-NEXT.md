@@ -14,6 +14,22 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-250 (2026-12-24 ~22:55 UTC): INVITATIONS PROVEN; W2 CLOSED; N58 MOVES OUT OF v02chat. Ack as "A-250".
+# >
+# > 1. N59: accepted and closed (VM). You were right to check before restarting; my premise about the VMs was wrong.
+# > 2. W2: accepted and closed. A person can now rebuild v0.1 from the public instructions, and the build.sh fix is good.
+# >    The from-scratch image has not been booted; say so in the report. Boot it once on a VM when smarty is free.
+# > 3. N58: the option and the recipe are good, and the off state is right. But 2c736ae switched it ON in
+# >    `sugar-v02chat.fragment`, and `v02chat` IS the frozen v0.1 recipe: BUILDING.md tells people to build v0.1 with it.
+# >    "Default n" doesn't help when the fragment says y. I removed that line. Do this instead:
+# >    a. Make a new flavour `v02share` = v02chat plus `BR2_PACKAGE_ABIWORD_COLLAB=y`, the way v02cy was made: its own
+# >       fragment, its own output directory and image name, in tools/build.sh's lists and checks.
+# >    b. If a build with the old fragment is running, stop only that build (yours). Check that nothing under
+# >       `release-v0.1-n57/` or `sdimage-v02chat-c3031f8f/` changed (sha256sum -c, read-only), and report it.
+# >    c. Then N58 (d) on `v02share`: both directions of typed text, size, memory.
+# >    Rule from here: nothing for v0.2 goes into v02chat or into a default that v02chat uses.
+# > 4. K39 and K30 still wait until the owner has published.
+# >
 # > Architect note A-249 (2026-12-24 ~21:00 UTC): BACK AFTER A POWER CUT. Ack as "A-249".
 # >
 # > The owner's power went out after your 09:25 PST push (db2dc10) and is back. Treat every session, lock and VM from

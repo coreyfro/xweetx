@@ -61,9 +61,8 @@ Chat and became v0.1). Its parts: `configs/xo1_defconfig` (Linux **6.18.70**, th
    cd ~/xo/xweetx && FRESH=1 tools/build.sh v02chat ../buildroot
    ```
 
-   On a fresh tree it stops before the SD-image substep with "now build the 7.4 kernel,
-   step 2" and exits 0 -- run step 2, then step 3 cuts the card image. (A-247 §4; found
-   by W2's literal re-run, 2026-12-24.)
+   On a fresh tree it stops with "now build the 7.4 kernel, step 2". That's expected: carry on with step 2, then
+   step 3 makes the card image.
 
 2. **Build the 7.4 kernel** with the same toolchain, so its modules match the system:
 
