@@ -191,3 +191,15 @@ happened; noted here so the doc-fidelity claim stays honest.
 **W2 status: (a) done+pushed (7b4504d), (b) rehearsal COMPLETE through steps
 1–3 + §3 checks. Remaining W2 tail (not done here): the A-247 §4 build.sh
 exit-0 fix + BUILDING.md paragraph shortening, queued next per A-247's order.**
+
+**Closing block (cron-1430, 2026-12-24): W2 CLOSED.** The tail named above
+landed as 32f811d (cron-1300): `tools/build.sh` gains `alt_kernel_guard` — on
+a tarball-less tree the SD-image substeps (v02/v02chat/v02cy/v02zy) print
+"now build the 7.4 kernel, step 2" and build.sh exits 0; `mk-v02-sdimage.sh`
+untouched (step 3 run directly still fails closed); the guard never masks a
+present tarball / explicit `ALT_KERNEL_TAR` / slot-check error (4/4 logic
+cases + `bash -n` pass); BUILDING.md paragraph shortened 6→3 lines. The
+post-cut redo of steps 2–3 (A-249 §3) is documented in the section above and
+in smarty's `~/Build/Apps/build-logs/w2-redo-postcut-20261224.log`. TASKS.md
+W2 row set to `done` by cron-1430 (the row was stale). Nothing else remains
+on W2.
