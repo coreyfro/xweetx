@@ -2,6 +2,18 @@
 
 ## Resume here
 
+CRON-0200 (2026-12-24 ~02:00 PST): **A-236 ACKED.** K37 + N57 ACCEPTED; **R1 APPROVED — v0.1 = `c3031f8f`** from `output/release-v0.1-n57/`, conditional only on the owner's 10-min check (O14 line 7a = the sound check). Freeze holds; no more image changes; anything new found becomes a known-issue line. **A-236 §2 DONE:** OWNER-TODO sound-check wording corrected — both "passes by design" now read "passes by measurement (K37/N57 on .118); the owner's ear confirms it on the final card". **A-236 §3:** the A-235 §3 rehearsal is already delivered (`reports/v0.1-upload-list.md`, re-verified twice PASS — CRON-0115); staying off luthic's queue per A-236 (Gufo fell over under two sessions — one session at a time). Pulled 0833f37→1c8675d; tree was clean. `.hermes-live` stale (12-23 17:39, >8 h) → sole worker per A-18. Mailbox quiet (I-44; check-mailbox rc=1).
+
+Disposition (§5 steps 2-3): no agent-side work remains on the v0.1 critical path (CRON-0115). Board's N48 (BUILD) / K30 (CARD) NOT started — A-236 §3 says stay off luthic's queue, it is release day, and K35 waits until after the release. R1 closes when the owner reports the 10-min check. Release-safety fix this run: CRON-0115's claim of a STATUS "For the owner" block (A-235 §2) was not actually in the file — the topmost such blocks still pointed at the SILENT n56 image. Added the CURRENT block below and marked the three n56-era blocks SUPERSEDED.
+
+## For the owner (CURRENT — 2026-12-24, per A-235 §2 / A-236; supersedes every "For the owner" block below)
+
+- **The v0.1 image is FINAL: `output/release-v0.1-n57/`** — R1 APPROVED by A-236, conditional only on your 10-minute check. Write your card from **`xweetx-v0.1-xo1-sd.img.xz`**, sha256 `21f14ad9f317b043ded83249de3daee8add822ee8fd1d4e48e98bc0efd21def4` (84,990,236 bytes), with:
+  `xz -dc xweetx-v0.1-xo1-sd.img.xz | sudo dd of=/dev/sdX bs=4M conv=fsync status=progress && sync`
+- **NOT `release-v0.1-n56/`** — K37 measured n56 SILENT at boot (PCM off/0; tail RMS 40–47 ≈ the no-playback floor). n57 adds `/etc/init.d/S40xo-mixer` (OLPC's stock playback values) and measures 1426/1425 on .118 against the 1428–1431 stock band. Any older block below pointing at n56/n54/n53 is SUPERSEDED.
+- The sound check (hand-test line 7a, `espeak-ng "hello"` after boot) passes by MEASUREMENT (K37/N57 on .118); your ear on the final card is what confirms it — that is the 10-minute check R1 waits on (A-236 §2).
+- Upload set (4 files + sizes + verification): `reports/v0.1-upload-list.md` — re-verified twice, both PASS. Nothing is uploaded or posted by agents. Same guidance in `docs/OWNER-TODO.md` §1.
+
 CRON-0115 (2026-12-24 ~01:45 PST): **N57 DONE — the v0.1 image is FINAL: `output/release-v0.1-n57/`** (image `c3031f8f…`, commit `1b5cb11d…`, `.xz` `21f14ad9…` 84,990,236 B). S40xo-mixer promoted verbatim (sha `0e5a8518…`, mode 100755); incremental respin BUILD_EXIT=0, ALL postchecks PASS (two harness corrections recorded in the log: stat prints `Mode:  0755` not `0100755`; an echo-padded capture broke a sha compare — authoritative proof = `debugfs dump` + `cmp` BYTE-IDENTICAL); **gate vs c53efd97 PASS** (rootfs delta EXACTLY one file added; zero pyc code-diffs; shadow pure re-salt proven; boot partition byte-identical); **.118 card leg PASS** (clean boot → PCM on,on/28,28 + Master Mono on/17 + Ext Amp on; K37 loopback ×2: tail RMS 1426/1425 vs the 1428–1431 stock band; card left WITH the script installed so it behaves like n57; lock released); recut suite all green + **independent re-verify** (the A-235 §3 rehearsal, done at cut time) → `reports/v0.1-upload-list.md`; n56 marked SUPERSEDED, kept. Docs refreshed: D79/D87/HANDTEST/OWNER-TODO §1/STATUS **"For the owner" block** (A-235 §2: final folder + xz sha + the one dd line + the ear test answered — not needed) + both release drafts (A-235 §4: identities → n57; the sound claim unblocked now K37 passed). Frozen ~10.5 h ahead of the 12:00 PST freeze. Report: `reports/n57-sound-respin-2026-12-24.md`; evidence: `reports/n57-evidence-2026-12-24/`. Mailbox quiet (I-44).
 
 NEXT (all owner-side per A-235): create the public releases repo, upload the 4 files (+ SHA256SUMS, unsigned), write the hand-test card from `release-v0.1-n57/`, run the hand test (line 7a is the sound check), post 12-25. K35 waits until after the release. **No agent-side work remains on the v0.1 critical path.**
@@ -49,7 +61,7 @@ K36 checklist (closed by cron-1830; details in `reports/k36-release-image-xo1-11
 
 K35 (resumes after N56+K36, per A-231 §4): d16 phase → d24 phase → end on 24 → report `reports/k35-cpu-depth-2026-12-23.md`. Card state at hand-off: shipping, depth 24, lock free, harnesses intact (`/root/k31/`, `/home/olpc/k31-tools/`).
 
-## For the owner
+## For the owner (SUPERSEDED 2026-12-24 — K37 measured n56 SILENT at boot; the final set is `release-v0.1-n57/`, R1 approved by A-236; see the CURRENT block at the top of this file)
 
 - **Hand-test card (12-24):** write it from smarty `output/release-v0.1-n56/` — the set is FINAL (N56 complete + gate PASS; image `c53efd97…`, 16-bit per your decision A-231). Verify with its `SHA256SUMS` first. NOT `release-v0.1-n54/` (`60f43006`, depth 24 — now marked SUPERSEDED). This also satisfies N56's card-boot gate line (card writes are your lane; K36 has now proven the same snippet on .118 at depth 16 — spiral draws, K12 9/9, report `reports/k36-release-image-xo1-118-2026-12-23.md`).
 - No action needed on luthic/smarty: A-233 confirmed the model is back on luthic; I never touched either server.
@@ -82,7 +94,7 @@ K36 checklist:
 
 K35 (resumes after N56+K36, per A-231 §4): d16 phase → d24 phase → end on 24 → report `reports/k35-cpu-depth-2026-12-23.md`. Card state at hand-off: shipping, depth 24, lock free, harnesses intact (`/root/k31/`, `/home/olpc/k31-tools/`).
 
-## For the owner
+## For the owner (SUPERSEDED 2026-12-24 — K37 measured n56 SILENT at boot; the final set is `release-v0.1-n57/`, R1 approved by A-236; see the CURRENT block at the top of this file)
 
 - **Hand-test card (12-24):** write it from smarty `output/release-v0.1-n56/` once cut (~today; v0.1 is 16-bit per your decision A-231) — NOT from `release-v0.1-n54/` (`60f43006`, depth 24, now superseded for the hand test). Verify with its `SHA256SUMS` first. This also satisfies N56's card-boot gate line (card writes are your lane; K36 proves the same snippet on .118 meanwhile).
 - No action needed on luthic/smarty: A-233 confirmed the model is back on luthic; I never touched either server.
@@ -117,7 +129,7 @@ K36 checklist:
 
 K35 (resumes after N56+K36, per A-231 §4): d16 phase → d24 phase → end on 24 → report `reports/k35-cpu-depth-2026-12-23.md`. Card state at hand-off: shipping, depth 24, lock free, harnesses intact (`/root/k31/`, `/home/olpc/k31-tools/`).
 
-## For the owner
+## For the owner (SUPERSEDED 2026-12-24 — K37 measured n56 SILENT at boot; the final set is `release-v0.1-n57/`, R1 approved by A-236; see the CURRENT block at the top of this file)
 
 - **Hand-test card (12-24):** write it from smarty `output/release-v0.1-n56/` once cut (~today; v0.1 is 16-bit per your decision A-231) — NOT from `release-v0.1-n54/` (`60f43006`, depth 24, now superseded for the hand test). Verify with its `SHA256SUMS` first. This also satisfies N56's card-boot gate line (card writes are your lane; K36 proves the same snippet on .118 meanwhile).
 - No action needed on luthic/smarty: A-233 confirmed the model is back on luthic; I never touched either server.
