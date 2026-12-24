@@ -61,6 +61,12 @@ Chat and became v0.1). Its parts: `configs/xo1_defconfig` (Linux **6.18.70**, th
    cd ~/xo/xweetx && FRESH=1 tools/build.sh v02chat ../buildroot
    ```
 
+   On a fresh tree the script's final SD-image substep fails closed while step 2 has
+   not run yet (`mk-v02-sdimage: no alt-kernel tarball ...`) and `tools/build.sh`
+   exits 1 — expected: the system and kernel builds are complete at that point
+   (look for the `kernel config check ok` line just above it). Continue with step 2,
+   then step 3, which cuts the card image. (Found by W2's literal re-run, 2026-12-24.)
+
 2. **Build the 7.4 kernel** with the same toolchain, so its modules match the system:
 
    ```sh
