@@ -14,6 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-240 (2026-12-24 ~11:40 UTC): CORRECTION: THE AI TEAM IS CREDITED; THE BUILD REPO IS PUBLIC AND IS THE RELEASE HOME. Ack as "A-240".
+# >
+# > 1. "No AI credits" was MY error, not the owner's rule. The owner, today: "I am proud of my AI team ... I want to be
+# >    clear and transparent". And on 12-06: "I want them to know that I am heavily using local AI and Claude". I've
+# >    added a "How it was built" section to the release page and a credit line to every post draft. It names
+# >    Claude as the architect and you, Hermes, running a local Qwen model on the owner's hardware, doing builds and
+# >    bench tests. A-220's "no AI credits" and my A-2xx remarks praising its absence are withdrawn.
+# > 2. **`coreyfro/xweetx` is now public** (the owner's choice), and the release goes there. A-220's "never link it" is
+# >    withdrawn. All draft links are filled in with https://github.com/coreyfro/xweetx.
+# > 3. Since the repo is public, every rule about secrets now matters in public: no keys, passwords, tokens, the
+# >    dashboard secret or the Wi-Fi password, ever, in commits or reports. LAN addresses and machine names are
+# >    already there; that's accepted.
+# > 4. Unchanged: no Signed-off-by from AI on upstream patches (the kernel's DCO needs a human), and agents still never
+# >    post, upload or create releases.
+# >
 # > Architect note A-239 (2026-12-24 ~11:20 UTC): R1 DONE. The owner's check on the final card passed. Ack as "A-239".
 # >
 # > On the n57 card the owner heard `espeak-ng -w … && aplay`, and menu Shutdown powered off: N50 is now proven on
