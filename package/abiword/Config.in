@@ -35,5 +35,4 @@ config BR2_PACKAGE_ABIWORD_COLLAB
 	  are present, tcp/service hard-require asio (not in the
 	  tree), sip/fake are debug-only. dbus-glib enters as the
 	  recipe dependency. Default n: the frozen v0.1 recipe builds
-	  unchanged; enabled only in the v02chat fragment (v0.2
-	  sharing track).
+	  unchanged; only a v0.2 flavour turns it on.
