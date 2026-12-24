@@ -1,0 +1,22 @@
+#!/bin/sh
+# XO-1 sound: open the AC'97 playback path at boot (A-234; prepared 2026-12-24, ships only if K37 proves it).
+#
+# The AC'97 codec comes up with PCM at 0% and switched off (K36 on .118, clean boot). The image has no
+# alsactl/asound.state, and Sugar restores only Master (sugar3 0013), so PCM stays shut and nothing plays.
+# These are the playback values stock OLPC OS 11.3 ran on the XO-1 (recon 2026-11-09, 11_audio.txt):
+# PCM on 28/31, Master Mono on 17/31, External Amplifier on. Master itself is left to Sugar's restore.
+# Only on the XO-1's cs5535audio; a control the codec lacks is skipped.
+case "$1" in
+start)
+    grep -q cs5535audio /proc/asound/cards 2>/dev/null || exit 0
+    command -v amixer >/dev/null 2>&1 || exit 0
+    for c in "PCM Playback Volume=28,28" "PCM Playback Switch=on,on" \
+             "Master Mono Playback Volume=17" "Master Mono Playback Switch=on" \
+             "External Amplifier=on"; do
+        amixer -q -c 0 cset name="${c%%=*}" "${c#*=}" >/dev/null 2>&1 || true
+    done
+    ;;
+stop|restart|reload) ;;
+*) echo "Usage: $0 start" >&2; exit 1 ;;
+esac
+exit 0
