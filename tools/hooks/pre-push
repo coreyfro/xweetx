@@ -1,0 +1,17 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Refuse a push that would publish a personal email address (A-253).
+# Install once per checkout:  git config core.hooksPath tools/hooks
+# Allowed in author and committer: GitHub no-reply addresses, the assistant's no-reply address, and *local names.
+z=0000000000000000000000000000000000000000
+while read -r lref lsha rref rsha; do
+    [ "$lsha" = "$z" ] && continue            # deleting a branch publishes nothing
+    bad=$(git log --format='%ae%n%ce' "$lsha" | sort -u |
+          grep -v -E '@users\.noreply\.github\.com$|^noreply@anthropic\.com$|^noreply@github\.com$|[@.]local$')
+    if [ -n "$bad" ]; then
+        echo "pre-push: $lref holds commits with a personal address (or the old history). Nothing was pushed." >&2
+        echo "pre-push: read the newest architect note before trying again." >&2
+        exit 1
+    fi
+done
+exit 0

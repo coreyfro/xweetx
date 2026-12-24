@@ -5,6 +5,9 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 
 ## 1. v0.1 (the only thing that blocks the release)
 
+**WAIT (12-24, A-253): don't publish yet.** The history is being cleaned of email addresses, and the source file is being
+remade to match. This line goes away when it's ready.
+
 **PUBLISH FROM HERE (12-24, A-252; replaces the four-file set below):** smarty `output/release-v0.1-publish/`, six files,
 listed in `workshop/reports/v0.1-upload-list.md`. The image is the same; two source archives were missing. Hermes prepares
 the folder (D97). The text to paste is all of `docs/release/v0.1-RELEASE-PAGE.md`; nothing to delete any more.
