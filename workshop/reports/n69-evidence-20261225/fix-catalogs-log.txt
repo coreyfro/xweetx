@@ -1,0 +1,16 @@
+fix-catalogs: usr/share/locale/ach/LC_MESSAGES/sugar.mo: 5 back to English
+fix-catalogs: usr/share/locale/ar/LC_MESSAGES/sugar.mo: 2 plural forms
+fix-catalogs: usr/share/locale/he/LC_MESSAGES/sugar.mo: 4 plural forms
+fix-catalogs: usr/share/locale/ig/LC_MESSAGES/sugar.mo: 6 back to English
+fix-catalogs: usr/share/locale/kn/LC_MESSAGES/sugar.mo: 4 back to English
+fix-catalogs: usr/share/locale/ne/LC_MESSAGES/sugar.mo: 8 back to English
+fix-catalogs: usr/share/locale/sk/LC_MESSAGES/sugar.mo: 1 back to English
+fix-catalogs: usr/share/locale/sm/LC_MESSAGES/sugar-toolkit-gtk3.mo: plural rule replaced
+fix-catalogs: usr/share/locale/tzm/LC_MESSAGES/sugar-toolkit-gtk3.mo: plural rule replaced
+fix-catalogs: usr/share/locale/ur/LC_MESSAGES/sugar.mo: 3 back to English
+fix-catalogs: usr/share/sugar/activities/Maze.activity/locale/km/LC_MESSAGES/vu.lux.olpc.Maze.mo: removed, it cannot be loaded
+fix-catalogs: usr/share/sugar/activities/Maze.activity/locale/sr/LC_MESSAGES/vu.lux.olpc.Maze.mo: removed, it cannot be loaded
+fix-catalogs: usr/share/sugar/activities/Paint.activity/locale/pseudo/LC_MESSAGES/org.laptop.Oficina.mo: removed, it cannot be loaded
+fix-catalogs: usr/share/sugar/activities/Read.activity/locale/sk/LC_MESSAGES/org.laptop.sugar.ReadActivity.mo: 2 back to English
+fix-catalogs: usr/share/sugar/activities/TurtleBlocks.activity/locale/tr/LC_MESSAGES/org.laptop.TurtleArtActivity.mo: removed, it cannot be loaded
+fix-catalogs: 1039 translations checked, 15 repaired

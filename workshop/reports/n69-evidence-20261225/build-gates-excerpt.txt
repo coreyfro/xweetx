@@ -1,0 +1,51 @@
+printf '   \n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+printf '   	(cd /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target; find -print0 | LC_ALL=C sort -z | tar  --pax-option=exthdr.name=%%d/PaxHeaders/%%f,atime:=0,ctime:=0 -cf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images/rootfs.tar --null --xattrs-include='\''*'\'' --no-recursion -T - --numeric-owner)\n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+chmod a+x /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+PATH="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin:/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin:/usr/local/bin:/usr/bin:/bin:/usr/games" FAKEROOTDONTTRYCHOWN=1 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/fakeroot -- /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+rootdir=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target
+table='/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_devices_table.txt'
+[7m>>>   Executing post-image script /home/redacted/Build/Apps/xweetx/board/common/post-image.sh[27m
+test-languages: 155 choices, 730 translations, 0 faults
+xo1: scanned 634 ELF files; SSE problems: 0; half-float imports: 0; 3DNow! instructions: 0
+PASS
+import probe: OK
+chat-stack probe: OK (output/xo1-v02chat/target/usr/lib/telepathy/gabble-0)
+ssl probe: OK, OpenSSL 3.6.2 7 Apr 2026
+kernel config check ok (output/xo1-v02chat/build/linux-6.18.70/.config): MSR, IOPL/IOPERM, DEVMEM, STRICT_DEVMEM on; IO_STRICT off
+kernel-xo1-74.tar: OK
+alt-kernel-slot-check: landed slot OK: k74 (FIRST_CLASS "618 74", modules 7.4.0-olpcmodern-k74)
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/updates/olpc_dcon.ko /lib/modules/7.4.0-olpcmodern-k74/updates/olpc_dcon.ko
+Allocated inode: 11658
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/.xo-tag /lib/modules/7.4.0-olpcmodern-k74/.xo-tag
+Allocated inode: 11659
+e2fsck 1.47.3 (8-Jul-2025)
+N31: k74 (7.x) -> bzalt.xo1 + k74.xo1; /lib/modules/7.4.0-olpcmodern-k74 (28 files) injected into the rootfs
+note: /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/boot.vfat absent (pre-genimage?) - vfat check skipped
+PASS: check-no-keys: ALL PASS (1 workdir(s), 1 checked)
+INFO: cmd: "rm -rf "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp"/*" (stderr):
+INFO: cmd: "mkdir -p "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp"" (stderr):
+INFO: cmd: "cp -a "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/root" "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root"" (stderr):
+INFO: cmd: "mv "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/home" "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/mp-home"" (stderr):
+INFO: cmd: "mkdir "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/home"" (stderr):
+INFO: cmd: "chmod --reference="/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/mp-home" "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/home"" (stderr):
+INFO: cmd: "chown --reference="/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/mp-home" "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/home"" (stderr):
+INFO: cmd: "find '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root' -depth -type d -printf '%P\0' | xargs -0 -I {} touch -r '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/root/{}' '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/{}'" (stderr):
+INFO: cmd: "mkdir -p "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat"" (stderr):
+INFO: vfat(boot.vfat): cmd: "mkdosfs -F 32 -s 1 -n 'XOBOOT' '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/boot.vfat'" (stderr):
+INFO: vfat(boot.vfat): adding file 'boot' as 'boot' ...
+INFO: vfat(boot.vfat): cmd: "MTOOLS_SKIP_CHECK=1 mcopy -sp -i '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/boot.vfat' '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/input/boot' '::'" (stderr):
+INFO: ext4(xo-home.ext4): cmd: "mke2fs -t ext4 -I 256 -E 'root_owner=0:0,lazy_itable_init=0,lazy_journal_init=0' -O '^large_file' -O '^huge_file' -d '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/mp-home'  -L 'xo-home'  '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/xo-home.ext4' 262144k" (stderr):
+mke2fs 1.47.3 (8-Jul-2025)
+INFO: ext4(xo-home.ext4): cmd: "e2fsck -pvfD '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/xo-home.ext4'" (stderr):
+INFO: hdimage(beetx-v02chat-xo1.img): adding primary partition 'boot' (in MBR) from 'boot.vfat' ...
+INFO: hdimage(beetx-v02chat-xo1.img): adding primary partition 'xo1-root' (in MBR) from 'xo1-rootfs.ext4' ...
+INFO: hdimage(beetx-v02chat-xo1.img): adding primary partition 'home' (in MBR) from 'xo-home.ext4' ...
+INFO: hdimage(beetx-v02chat-xo1.img): adding primary partition '[MBR]' ...
+INFO: hdimage(beetx-v02chat-xo1.img): writing MBR
+INFO: cmd: "rm -rf "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp"/*" (stderr):
+SD image (v02chat): /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/beetx-v02chat-xo1.img (434M)
+Checksums:     /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/SHA256SUMS
+The image is self-contained: any card at least as large as the image takes it;
+leftover capacity stays unallocated (no resize step needed).
+rootfs.tar: 4ad55034b7039ad2b736509ac44f5c80278f0cb732c59a348ca1c8e547ee5e8b  output/xo1-v02chat/images/rootfs.tar
+rootfs.ext2: e25ed8eb6dc7f0295baf0ad8e55a12eb656f4fc662310d2bec1ac227559f1f4b  output/xo1-v02chat/images/rootfs.ext2
