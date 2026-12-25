@@ -141,9 +141,13 @@ launch_one() {  # $1=activity name
         ACT_DIR="/home/$SESSUSER/Activities/$A.activity"
         vt "test -d $ACT_DIR" || { log "$A: no activity dir found"; return 1; }
     fi
-    BID=$(vt "sed -n 's/.*bundle-id=\"\([^\"]*\)\".*/\1/p' $ACT_DIR/activity/activity.info | head -1" | tr -d '\r')
-    EXEC=$(vt "sed -n 's/.*exec=\"\([^\"]*\)\".*/\1/p' $ACT_DIR/activity/activity.info | head -1" | tr -d '\r')
-    [ -n "$BID" ] && [ -n "$EXEC" ] || { log "$A: bad activity.info (BID=$BID EXEC=$EXEC)"; return 1; }
+    BID=$(vt "sed -n 's/^bundle_id[[:space:]]*=[[:space:]]*//p' $ACT_DIR/activity/activity.info 2>/dev/null | head -1" | tr -d '\r')
+    EXEC=$(vt "sed -n 's/^exec[[:space:]]*=[[:space:]]*//p' $ACT_DIR/activity/activity.info 2>/dev/null | head -1" | tr -d '\r')
+    if [ -z "$BID" ] || [ -z "$EXEC" ]; then
+        log "$A: bad activity.info (BID='$BID' EXEC='$EXEC'); first lines:"
+        vt "head -6 $ACT_DIR/activity/activity.info 2>/dev/null" | tee -a "$LOG"
+        return 1
+    fi
     XARGS=$(printf '%s' "$EXEC" | sed 's/^sugar-activity3[[:space:]]*//')
     AID=$(head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n')
     AROOT="$D/aroot/$A"
