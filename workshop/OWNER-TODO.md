@@ -3,6 +3,20 @@
 The one list of what only you can do. Claude keeps it current; newest changes on top of each section.
 Only section 1 blocks the release. Everything else is optional or comes after v0.1.
 
+## smarty disk — N64 cleanup list (2026-12-25, needs your approval)
+
+smarty `/home` is **96 % full (953 G, 45 G free)**. The next build needs ≥ 30 G free (A-264 §2), so **there is room right now — nothing is blocked** — but for headroom, here is where the space is, largest first. **I deleted nothing in these whole directories (that needs your approval); the only cleanup I did was gzip 11 old build logs (~200 MB).** Before removing anything, check the row's status in `workshop/TASKS.md`.
+
+1. **`~/Build/Apps/buildroot/output` — 194 G** (~80 % of everything my folders use). The buildroot build tree. ⚠️ Removing it forces a full rebuild (hours), and N49 / the next build would rebuild anyway. **Look inside first** — an old build config or a large ccache may be most of it and can go without a full wipe:
+   `du -sh ~/Build/Apps/buildroot/output/* | sort -rh | head`
+   Only wipe it all if you accept the rebuild: `rm -rf ~/Build/Apps/buildroot/output`
+2. **`~/Build/Apps/artifacts` — 12 G.** Build artifacts/images; check no open row references these before removing: `rm -rf ~/Build/Apps/artifacts`
+3. **Closed-row VM scratch + diagnostic dirs (~20 G), largest first.** Confirm each row is closed first; example (do NOT run blind):
+   `rm -rf ~/n38 ~/n47 ~/n37-rootfs-diff ~/n37-vm-grow ~/n46-vm-a ~/n46-vm-b` (plus the ~450 M `n38-vm-*` / `n47-vm-*` / `n47b-vm-*` and the diagnostic dirs `~/d62 ~/d71-vm ~/n30-proof ~/d65-k8 ~/d65-k18 ~/d58-vm ~/d67-base ~/d67-cy ~/d69-scratch ~/d49 ~/vxo-d40 ~/vxo-d49 ~/vxo-d56 ~/vxo-d57`)
+4. **Keepers — do NOT remove:** `~/n58-vm-a` + `~/n58-vm-b` (N49 restarts the VM pair from these); `~/d74`, `~/vxo`, and the n47-base work dir (kept per A-264 §4). **Protected set, never remove:** `release-v0.1-*`, `sdimage-v02chat-c3031f8f`, `~/Build/dl/`, the model files.
+
+Free space **before 45 G / after 45 G** (the gzip is too small to move the 96 %; items 1–3 are the real room).
+
 ## 1. v0.1 (the only thing that blocks the release)
 
 **v0.1 IS PUBLISHED (12-24, 18:06 PST):** https://github.com/coreyfro/xweetx/releases/tag/v0.1. All six public downloads checked. Next: post, from
