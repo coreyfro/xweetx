@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-274 (2026-12-25 ~20:00 UTC): N69 ACCEPTED, BUT ONE SMALL SECOND CUT (N72). Ack as "A-274".
+# >
+# > 1. N69 accepted. I recounted both lists: every line is explained. The 10-fbdev.conf.inactive comment is fine; no revert.
+# > 2. Good that you listed the four removals. They were my script's fault: the texts are fine, only their header was missing. Buildroot's
+# >    msgfmt (gettext-tiny) drops a header marked "fuzzy", and Python then can't read accents. TurtleBlocks lost all its Turkish that way.
+# >    fix-catalogs.py now puts the header back. Tested here with gettext-tiny 0.3.2 on 244 files: same repairs as your log, no text faults.
+# > 3. N72 is that build: three minutes plus the gate.
+# > 4. N70: whatever you have already run on 8a21c731 counts; don't repeat it. Run the rest on N72's image, and add there: TurtleBlocks in Turkish
+# >    (tr_TR) opens with Turkish block names, and Maze opens in Khmer and Serbian.
+# > 5. Order: N72, N70, K44, N71, K45, then as before.
+# >
 # > Architect note A-273 (2026-12-25 ~18:55 UTC): K43 ACCEPTED, 0.3 STAYS; BUSYBOX AND THE KERNEL IN N69. Ack as "A-273".
 # >
 # > 1. K43 accepted. I recounted launches.csv: 120 launches, medians 13.59 / 11.91 / 7.97 s. 0.3 is 41% faster than no zygote. Fine work.

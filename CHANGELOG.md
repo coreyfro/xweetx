@@ -4,7 +4,7 @@
 
 Sugar in its own languages. v0.1 said you could change the language by hand; you couldn't. This release fixes that and changes nothing else.
 
-Written and tested on the desk; not yet built into an image or tried on an XO. [A sample of every language](docs/photos/v0.1.1-languages.png),
+Built, and it passes every check so far; not yet tried on an XO. [A sample of every language](docs/photos/v0.1.1-languages.png),
 drawn on a desk computer with the fonts this release adds.
 
 - **The Language setting works.** In v0.1 it could not open: Sugar asks a program called `locale` for the list, and our C library (musl)
@@ -14,7 +14,7 @@ drawn on a desk computer with the fonts this release adds.
 - **74 languages, 155 country variants**, among them Spanish, Quechua, Aymara, Nepali, Hindi, Amharic, Kinyarwanda and Arabic. Some are
   complete, some only partly translated; the rest shows in English.
 - **Fonts for the scripts v0.1 couldn't draw:** Noto Sans for eleven scripts, Droid Sans Fallback for Chinese and Japanese.
-- **Translations that could crash Sugar are repaired in the build:** 31 texts and 2 files so far, in nine languages.
+- **Translations that could crash Sugar are repaired in the build:** 35 texts and 5 files, in 13 languages.
 - **A new test** checks all of this on every image we build (`tools/test-languages.py`).
 
 Not yet: starting in the laptop's own language, and keyboard layouts to match (planned for v0.2); Korean (no font).
