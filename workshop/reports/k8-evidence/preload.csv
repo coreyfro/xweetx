@@ -1,0 +1,4 @@
+mode,wall_s,cpu_s,note
+warm,2.93,2.70,page-cache warm (post-matrix)
+warm,2.93,2.67,page-cache warm (2nd)
+cold,3.36,2.79,after sync+drop_caches (cold cache)

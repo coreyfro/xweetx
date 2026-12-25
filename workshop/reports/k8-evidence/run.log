@@ -1,0 +1,166 @@
+07:22:16 === pre: session env + zygote ===
+SESSION pid=288 prio=1 cmd=python3 -m jarabe.main
+WROTE /tmp/.k8-session.env (DISPLAY=:0, bus set)
+07:22:17 session env written to /tmp/.k8-session.env
+07:23:24 === pre: session env + zygote ===
+SESSION pid=288 prio=1 cmd=python3 -m jarabe.main
+WROTE /tmp/.k8-session.env (DISPLAY=:0, bus set)
+07:23:25 session env written to /tmp/.k8-session.env
+07:23:29 zygote serving /tmp/sugar-zygote-1000.sock (pid 590)
+07:23:29 zygote log gate PASS (PRELOAD-COMPLETE + clean audit)
+07:23:29 PRE DONE
+07:23:29 zygote serving /tmp/sugar-zygote-1000.sock (pid 590)
+07:25:04 === matrix: 4 activities x ([without,with,with,without] x 5) + first-after-boot ===
+07:25:04 bad activity.info for Calculate
+07:25:04 bad activity.info for Calculate
+07:25:04 STOP: 2 consecutive failures (A-261 rule)
+07:28:50 === matrix: 4 activities x ([without,with,with,without] x 5) + first-after-boot ===
+07:30:50 FAIL Calculate without note=first-after-boot: no window in 120s (hit=, log: /root/k8-out-20261224/launch-Calculate-694_072850.log)
+07:37:41 === pre: stage /tmp + session env + zygote ===
+07:37:41 /tmp staging done (zygote 644, client 755, tools 644)
+SESSION pid=290 prio=1 cmd=python3 -m jarabe.main
+WROTE /tmp/.k8-session.env (DISPLAY=:0, bus set)
+07:37:42 session env written to /tmp/.k8-session.env
+07:37:42 ABORT: win_count as olpc failed: python3: can't open file '/tmp/k8-tools/win_count.py': [Errno 13] Permission denied
+07:39:33 === pre: stage /tmp + session env + zygote ===
+07:39:33 /tmp staging done (zygote 644, client 755, tools 644)
+SESSION pid=290 prio=1 cmd=python3 -m jarabe.main
+WROTE /tmp/.k8-session.env (DISPLAY=:0, bus set)
+07:39:34 session env written to /tmp/.k8-session.env
+07:39:34 win_count gate PASS as olpc: COUNT 23
+07:39:38 zygote serving /tmp/sugar-zygote-1000.sock (pid 546)
+07:39:38 zygote log gate PASS (PRELOAD-COMPLETE + clean audit)
+07:39:38 PRE DONE
+07:40:18 === matrix: 4 activities x ([without,with,with,without] x 5) + first-after-boot ===
+07:40:34 launch Calculate without note=first-after-boot s=15.58 hit=n/a
+07:40:57 launch Calculate without note=w1 s=15.57 hit=n/a
+07:41:17 launch Calculate with note=wi1 s=13.05 hit=hit
+07:41:36 launch Calculate with note=wi2_1 s=12.39 hit=hit
+07:41:58 launch Calculate without note=w2_1 s=15.08 hit=n/a
+07:42:20 launch Calculate without note=w2 s=14.98 hit=n/a
+07:42:39 launch Calculate with note=wi2 s=12.46 hit=hit
+07:42:59 launch Calculate with note=wi2_2 s=12.61 hit=hit
+07:43:21 launch Calculate without note=w2_2 s=15.04 hit=n/a
+07:43:43 launch Calculate without note=w3 s=15.05 hit=n/a
+07:44:02 launch Calculate with note=wi3 s=12.58 hit=hit
+07:44:22 launch Calculate with note=wi2_3 s=12.57 hit=hit
+07:44:44 launch Calculate without note=w2_3 s=15.08 hit=n/a
+07:45:06 launch Calculate without note=w4 s=15.28 hit=n/a
+07:45:26 launch Calculate with note=wi4 s=12.63 hit=hit
+07:45:46 launch Calculate with note=wi2_4 s=12.67 hit=hit
+07:46:08 launch Calculate without note=w2_4 s=15.34 hit=n/a
+07:46:30 launch Calculate without note=w5 s=15.33 hit=n/a
+07:46:50 launch Calculate with note=wi5 s=12.84 hit=hit
+07:47:10 launch Calculate with note=wi2_5 s=12.91 hit=hit
+07:47:32 launch Calculate without note=w2_5 s=15.39 hit=n/a
+07:47:39 activity Calculate done
+07:47:57 launch Write without note=w1 s=17.69 hit=n/a
+07:48:19 launch Write with note=wi1 s=15.03 hit=hit
+07:48:41 launch Write with note=wi2_1 s=15.08 hit=hit
+07:49:06 launch Write without note=w2_1 s=17.73 hit=n/a
+07:49:30 launch Write without note=w2 s=17.72 hit=n/a
+07:49:52 launch Write with note=wi2 s=15.22 hit=hit
+07:50:15 launch Write with note=wi2_2 s=15.22 hit=hit
+07:50:40 launch Write without note=w2_2 s=18.49 hit=n/a
+07:51:05 launch Write without note=w3 s=17.92 hit=n/a
+07:51:27 launch Write with note=wi3 s=15.27 hit=hit
+07:51:50 launch Write with note=wi2_3 s=15.31 hit=hit
+07:52:14 launch Write without note=w2_3 s=17.91 hit=n/a
+07:52:39 launch Write without note=w4 s=17.93 hit=n/a
+07:53:02 launch Write with note=wi4 s=15.38 hit=hit
+07:53:21 launch Write with note=wi2_4 s=12.75 hit=hit
+07:53:44 launch Write without note=w2_4 s=15.33 hit=n/a
+07:54:09 launch Write without note=w5 s=17.96 hit=n/a
+07:54:31 launch Write with note=wi5 s=15.41 hit=hit
+07:54:54 launch Write with note=wi2_5 s=15.81 hit=hit
+07:55:16 launch Write without note=w2_5 s=15.26 hit=n/a
+07:55:23 activity Write done
+07:55:39 launch Paint without note=w1 s=15.66 hit=n/a
+07:55:59 launch Paint with note=wi1 s=13.05 hit=hit
+07:56:19 launch Paint with note=wi2_1 s=13.08 hit=hit
+07:56:41 launch Paint without note=w2_1 s=15.62 hit=n/a
+07:57:04 launch Paint without note=w2 s=15.73 hit=n/a
+07:57:24 launch Paint with note=wi2 s=13.03 hit=hit
+07:57:44 launch Paint with note=wi2_2 s=13.10 hit=hit
+07:58:07 launch Paint without note=w2_2 s=15.67 hit=n/a
+07:58:29 launch Paint without note=w3 s=15.70 hit=n/a
+07:58:49 launch Paint with note=wi3 s=13.04 hit=hit
+07:59:10 launch Paint with note=wi2_3 s=13.63 hit=hit
+07:59:33 launch Paint without note=w2_3 s=15.68 hit=n/a
+07:59:56 launch Paint without note=w4 s=15.72 hit=n/a
+08:00:16 launch Paint with note=wi4 s=13.12 hit=hit
+08:00:36 launch Paint with note=wi2_4 s=13.05 hit=hit
+08:00:59 launch Paint without note=w2_4 s=15.68 hit=n/a
+08:01:22 launch Paint without note=w5 s=15.72 hit=n/a
+08:01:41 launch Paint with note=wi5 s=12.30 hit=hit
+08:02:00 launch Paint with note=wi2_5 s=12.26 hit=hit
+08:02:22 launch Paint without note=w2_5 s=14.87 hit=n/a
+08:02:29 activity Paint done
+08:02:47 launch TurtleBlocks without note=w1 s=17.55 hit=n/a
+08:03:09 launch TurtleBlocks with note=wi1 s=15.04 hit=hit
+08:03:31 launch TurtleBlocks with note=wi2_1 s=15.10 hit=hit
+08:03:55 launch TurtleBlocks without note=w2_1 s=17.39 hit=n/a
+08:04:19 launch TurtleBlocks without note=w2 s=17.55 hit=n/a
+08:04:41 launch TurtleBlocks with note=wi2 s=14.93 hit=hit
+08:05:03 launch TurtleBlocks with note=wi2_2 s=15.02 hit=hit
+08:05:28 launch TurtleBlocks without note=w2_2 s=17.45 hit=n/a
+08:05:52 launch TurtleBlocks without note=w3 s=17.51 hit=n/a
+08:06:14 launch TurtleBlocks with note=wi3 s=15.04 hit=hit
+08:06:36 launch TurtleBlocks with note=wi2_3 s=15.01 hit=hit
+08:07:01 launch TurtleBlocks without note=w2_3 s=17.52 hit=n/a
+08:07:25 launch TurtleBlocks without note=w4 s=17.47 hit=n/a
+08:07:47 launch TurtleBlocks with note=wi4 s=15.33 hit=hit
+08:08:09 launch TurtleBlocks with note=wi2_4 s=15.05 hit=hit
+08:08:34 launch TurtleBlocks without note=w2_4 s=17.50 hit=n/a
+08:08:58 launch TurtleBlocks without note=w5 s=17.53 hit=n/a
+08:09:20 launch TurtleBlocks with note=wi5 s=14.94 hit=hit
+08:09:42 launch TurtleBlocks with note=wi2_5 s=15.04 hit=hit
+08:10:07 launch TurtleBlocks without note=w2_5 s=17.54 hit=n/a
+08:10:14 activity TurtleBlocks done
+08:10:14 MATRIX DONE: 82 rows
+08:10:44 === memory: idle Home + 1/2 activities, both ways ===
+08:10:44 stopping zygote pid 546 (TERM)
+08:10:45 zygote down, socket gone
+08:10:48 mem pre-idle-zygdown: MemAvailable=152180kB SwapFree=114060kB zram(orig,compr,max)=688128,182436,1335296 zygPSS=NAkB load=0.97
+08:10:52 zygote serving /tmp/sugar-zygote-1000.sock (pid 12799)
+08:10:52 zygote log gate PASS (PRELOAD-COMPLETE + clean audit)
+08:10:57 mem idle-zygup: MemAvailable=147268kB SwapFree=114060kB zram(orig,compr,max)=688128,182436,1335296 zygPSS=11074kB load=0.89
+08:11:10 launch Calculate with note=mem-act1 s=12.50 hit=hit
+08:11:17 mem zyg-1: MemAvailable=129608kB SwapFree=114060kB zram(orig,compr,max)=688128,182436,1335296 zygPSS=11074kB load=0.92
+08:11:32 launch Write with note=mem-act2 s=14.81 hit=hit
+08:11:39 mem zyg-2: MemAvailable=144332kB SwapFree=114060kB zram(orig,compr,max)=688128,182436,1335296 zygPSS=11074kB load=1.07
+08:11:55 launch Calculate without note=norm-act1 s=15.12 hit=n/a
+08:12:02 mem norm-1: MemAvailable=129640kB SwapFree=114060kB zram(orig,compr,max)=688128,182436,1335296 zygPSS=11074kB load=1.22
+08:12:19 launch Write without note=norm-act2 s=17.42 hit=n/a
+08:12:26 mem norm-2: MemAvailable=144364kB SwapFree=114060kB zram(orig,compr,max)=688128,182436,1335296 zygPSS=11074kB load=1.11
+08:12:26 MEMORY DONE
+08:17:07 === memopen: 1/2 activities KEPT OPEN, both arms (appends memory.csv) ===
+08:17:19 memopen: Calculate with HIT
+08:17:19 memopen: Calculate with open (client 13454)
+08:17:19 mem open1-hit: MemAvailable=129296kB SwapFree=114060kB zram(orig,compr,max)=688128,182436,1335296 zygPSS=8675kB load=0.43
+08:17:41 memopen: Write with HIT
+08:17:41 memopen: Write with open (client 13569)
+08:17:41 mem open2-hit: MemAvailable=112716kB SwapFree=110248kB zram(orig,compr,max)=4587520,885064,2650112 zygPSS=7420kB load=1.29
+08:18:09 memopen: Calculate without open (client 13718)
+08:18:09 mem open1-plain: MemAvailable=132824kB SwapFree=110252kB zram(orig,compr,max)=4583424,883045,2646016 zygPSS=10018kB load=1.50
+08:18:33 memopen: Write without open (client 13834)
+08:18:33 mem open2-plain: MemAvailable=111728kB SwapFree=109416kB zram(orig,compr,max)=5439488,1266404,2940928 zygPSS=9632kB load=1.78
+08:18:45 MEMOPEN DONE
+08:33:06 === preload: zygote one-time preload x3 (A-263) ===
+08:33:06 stopping zygote pid 12799 (TERM)
+08:33:07 zygote down, socket gone
+08:33:10 preload warm: wall=2.93s cpu=2.70s (page-cache warm (post-matrix))
+08:33:10 stopping zygote pid 14829 (TERM)
+08:33:11 zygote down, socket gone
+08:33:14 preload warm: wall=2.93s cpu=2.67s (page-cache warm (2nd))
+08:33:14 stopping zygote pid 14879 (TERM)
+08:33:15 zygote down, socket gone
+08:33:15 drop_caches done (cold)
+08:33:21 preload cold: wall=3.36s cpu=2.79s (after sync+drop_caches (cold cache))
+08:33:21 PRELOAD DONE
+08:35:51 === teardown ===
+08:35:51 stopping zygote pid 14933 (TERM)
+08:35:52 zygote down, socket gone
+08:35:52 bind mount gone
+08:35:52 socket gone
+08:35:52 card left as found: stock /usr/bin/sugar-activity3, no zygote
