@@ -8,23 +8,6 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 The release page stays as it is; v0.1.1 makes it true. Your part comes at the end: write one card, try a language, publish (O24), then the
 Sugar Labs email and the Facebook "whoops". Claude gives you step-by-step instructions and all the copy.
 
-## smarty disk: 48 GB you can free (12-25, N66, reviewed by Claude)
-
-Optional, but the next big builds need the room. All 14 folders are old test copies directly in your home folder; nothing uses them, and
-the released files are not among them. On smarty, look first (it should say about 48G in total):
-
-```bash
-cd ~ && du -shc d72 d71-vm n33 n42 n35 n41 n51-staging-20261222 n51-staging-20261222b n51-testextract-20261222 n51-testextract-20261222b n53-staging-20261223 n53-testextract-20261223 n54-staging-20261223 n54-testextract-20261223
-```
-
-Then delete them. This can't be undone:
-
-```bash
-cd ~ && rm -rf d72 d71-vm n33 n42 n35 n41 n51-staging-20261222 n51-staging-20261222b n51-testextract-20261222 n51-testextract-20261222b n53-staging-20261223 n53-testextract-20261223 n54-staging-20261223 n54-testextract-20261223
-```
-
-No sudo. If it says "permission denied" anywhere, stop and tell Claude.
-
 ## 1. v0.1 (the only thing that blocks the release)
 
 **v0.1 IS PUBLISHED (12-24, 18:06 PST):** https://github.com/coreyfro/xweetx/releases/tag/v0.1. All six public downloads checked. Next: post, from
