@@ -143,32 +143,29 @@ zygote_write() {
            export SUGAR_ZYGOTE_SOCKET=$D/zygote.sock
            nohup python3 $D/sugar-activity3 $XARGS -b $BID -a $AID > $D/launch-Write.log 2>&1 </dev/null &" || return 1
 
-    end=$(( $(date +%s) + 180 ))
+    end=$(( $(date +%s) + 120 ))
     local M=""
     while [ "$(date +%s)" -lt "$end" ]; do
         M=$(vt "grep -E '^(MAPPED|TIMEOUT)' $D/xlt-Write.out 2>/dev/null" | head -1)
         [ -n "$M" ] && break
         sleep 3
     done
-    log "ZYGOTE: Write -> ${M:-<no line within 180s>}"
+    log "ZYGOTE: Write -> ${M:-<no line within 120s>}"
 
     if [ -z "$M" ] || [ "$M" = "TIMEOUT" ]; then
-        log "ZYGOTE: stalled — dumping the child's kernel state"
+        log "ZYGOTE: stalled — SIGUSR1 the child (faulthandler: all-thread stacks)"
         local cpid
         cpid=$(vt "grep -o 'child pid [0-9]*' $D/launch-Write.log 2>/dev/null | awk '{print \$3}' | head -1")
         [ -n "$cpid" ] || { log "ZYGOTE: no child pid in log"; return 1; }
-        vt "echo ===SYSCALL===; cat /proc/$cpid/syscall 2>/dev/null;
-            echo ===WCHAN===; cat /proc/$cpid/wchan 2>/dev/null; echo;
-            echo ===STACK===; cat /proc/$cpid/stack 2>/dev/null | head -10;
-            echo ===STATUS===; grep -E '^(State|Threads)' /proc/$cpid/status 2>/dev/null;
-            echo ===FDS===; ls -la /proc/$cpid/fd 2>/dev/null;
-            echo ===UNIXSOCKS===;
-            for f in /proc/$cpid/fd/*; do
-                t=\$(readlink \$f 2>/dev/null)
-                case \$t in socket:*) i=\${t#socket:[}; i=\${i%]}
-                    grep \" \$i \" /proc/net/unix 2>/dev/null | awk '{print \$NF}';;
-                esac
-            done | sort | uniq -c" | tee -a "$LOG"
+        vt "kill -USR1 $cpid 2>/dev/null" || true
+        sleep 4
+        log "ZYGOTE: === PYTHON STACKS (from the launch log) ==="
+        vt "tail -60 $D/launch-Write.log 2>/dev/null" | tee -a "$LOG"
+        log "ZYGOTE: === KERNEL STATE ==="
+        vt "echo SYSCALL:; cat /proc/$cpid/syscall 2>/dev/null;
+            echo WCHAN:; cat /proc/$cpid/wchan 2>/dev/null; echo;
+            echo STATUS:; grep -E '^(State|Threads)' /proc/$cpid/status 2>/dev/null;
+            echo THREADS-DIRS:; ls /proc/$cpid/task 2>/dev/null" | tee -a "$LOG"
         vt "kill -TERM $cpid 2>/dev/null" || true
     fi
     # last [D100] lines
@@ -189,9 +186,10 @@ case "${1:-all}" in
     session) session ;;
     control) control_chat ;;
     zygote) zygote_write ;;
+    zy) boot && session && zygote_write ;;   # control already proven
     down) down ;;
     all)
         boot && session && control_chat && zygote_write
         down ;;
-    *) echo "usage: $0 [all|boot|session|control|zygote|down]"; exit 2 ;;
+    *) echo "usage: $0 [all|boot|session|control|zygote|zy|down]"; exit 2 ;;
 esac
