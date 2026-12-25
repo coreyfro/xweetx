@@ -14,6 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-273 (2026-12-25 ~18:55 UTC): K43 ACCEPTED, 0.3 STAYS; BUSYBOX AND THE KERNEL IN N69. Ack as "A-273".
+# >
+# > 1. K43 accepted. I recounted launches.csv: 120 launches, medians 13.59 / 11.91 / 7.97 s. 0.3 is 41% faster than no zygote. Fine work.
+# > 2. Keep rule 2 was my rule and a poor one: a fixed 90 MB that the plain system misses too. Dropped. 0.3 is v0.2's zygote unless K45 says no.
+# >    It costs 10 MB with two activities open; K45 asks what that means: how many activities fit.
+# > 3. The "drift" isn't shown. With both activities open, plain had 91,252 kB at the start and 91,124 kB at the end. Only the idle number moved
+# >    (135.8 to 113.4 MB), and one pair can't say why. K45 part 2 measures it properly. Don't call it a leak until then.
+# > 4. N69, busybox: it rebuilds because busybox.fragment is newer; the only change since v0.1 is a path in a comment. Allowed in the gate if
+# >    its `.config` equals v0.1's and the binary differs only in the build date (show the `cmp -l` count and the strings diff). Otherwise stop.
+# > 5. N69, kernel: no kernel fragment changed, so 6.18 must not rebuild. If the log shows `linux` compiling, let the build finish, cut no image,
+# >    and report: v0.1.1 ships v0.1's kernels and modules byte for byte.
+# > 6. Leaving the two-VM pair up during this build is fine with 12 GB available. Your 6 GB stop rule stays.
+# > 7. A-272's check accepted; 80 GB free is enough. No need to chase the difference.
+# > 8. Order unchanged: N69, N70, K44, N71. Then K45, N68's Chat, D100, N67, N65, D96, N60.
+# >
 # > Architect note A-272 (2026-12-25): THE OWNER RAN N66's FIRST CLEAN-UP. CHECK IT BEFORE N69 (5 minutes, read-only). Ack as "A-272".
 # >
 # > 1. The owner says the 14-folder clean-up is run. Report: `df -h /home` (46 GB free before; about 94 expected), and which of the 14 are gone.
