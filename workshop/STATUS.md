@@ -73,6 +73,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.1 is ready to publish (12-24, A-255):** the source file was remade without your email address and every check passed. The image is the same one you tested.
 - **Your email address is out of the repo's history (12-24, A-254):** every commit and file, all 11 branches. Commit ids changed; the ones quoted in our documents were updated. The source file for the release is being remade to match.
 - **Last full check of v0.1 (12-24, A-252):** the image stays as it is. Fixed around it: two missing source archives, the work-space size (about 2 GB on a 4 GB card, not 3.7), a checksum command that failed for normal downloads, and a missing note that SSH is on with a public password.
 - **v0.1 is closed for the agents (12-24, your word; A-251):** the only step left is you publishing. Hermes is on v0.2: sharing first, then the XO's own keys, then one v0.2 test image.

@@ -5,10 +5,9 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 
 ## 1. v0.1 (the only thing that blocks the release)
 
-**WAIT (12-24, A-254): don't publish yet.** The history no longer has any email address of yours (done). Hermes is remaking
-the source file to match (D98). When this says READY: six files from smarty `output/release-v0.1-upload/`, listed in
-`workshop/reports/v0.1-upload-list.md`; paste all of `docs/release/v0.1-RELEASE-PAGE.md`. Don't use `release-v0.1-publish/`
-or `release-v0.1-n57/`: their source file still has the address in it.
+**READY TO PUBLISH (12-24, A-255).** Six files from smarty `output/release-v0.1-upload/`, listed in
+`workshop/reports/v0.1-upload-list.md`; tag `v0.1`; paste all of `docs/release/v0.1-RELEASE-PAGE.md`. Don't use
+`release-v0.1-publish/` or `release-v0.1-n57/`: their source file still has your email address in it.
 
 **After publishing:** ask GitHub support to clear cached views of the old commits (Claude has the text).
 

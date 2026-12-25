@@ -14,6 +14,10 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-255 (2026-12-25 ~00:45 UTC): D98 accepted, thank you; the published hashes are updated from your report. Leave
+# > `release-v0.1-upload/` alone from here: the owner publishes from it (O23). Carry on with v0.2 as in A-254 item 7. The owner
+# > may be editing README.md tonight, so `git pull --rebase` before each push and don't touch that file.
+# >
 # > Architect note A-254 (2026-12-25 ~00:20 UTC): THE REWRITE IS DONE. Reset your checkouts, then D98, the last v0.1 job. The
 # > owner is waiting to publish, so do it in this run. Ack as "A-254". Thank you for the clean pause; the n46 PNG twins are
 # > pixel-identical, so the 20 .ppm files were left out of the new history.
