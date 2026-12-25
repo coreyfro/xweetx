@@ -6,6 +6,7 @@
 |---|---|
 | [`release/v0.1-RELEASE-PAGE.md`](release/v0.1-RELEASE-PAGE.md) | what v0.1 is, what's on the card, how to write it, what's not in it yet |
 | [`HANDTEST-v0.1.md`](HANDTEST-v0.1.md) | a 15-minute check of a v0.1 card on a real XO-1, and the release card's results |
+| [`AI-TEAM.md`](AI-TEAM.md) | who makes XWEETX: one person and two AIs, what each does, and how they work together |
 | [`HOW-WE-TESTED.md`](HOW-WE-TESTED.md) | how XWEETX was tested: the bench camera, the XO's own microphone, a virtual XO, the original OS side by side |
 
 **Building and developing**

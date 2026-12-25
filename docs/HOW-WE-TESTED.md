@@ -7,6 +7,8 @@ XWEETX was built by one person and an AI team:
 - **Hermes**, an agent running a local Qwen model on Corey's own hardware, did the builds and most of the testing,
   on a schedule, around the clock.
 
+More about the three of them: [the team behind XWEETX](AI-TEAM.md).
+
 This page is about the testing: how we checked that a 2007 laptop still does its job, by measuring it rather than by
 assuming. Every claim below points at a report in [`../workshop/reports/`](../workshop/reports/), and each report holds the commands,
 the raw output, and what we concluded.
