@@ -156,7 +156,7 @@ launch_one() {  # $1=activity name
 
     # 1. timer first (row/K42 rule: READY before t0, nothing polls in-window)
     vt "rm -f $D/xlt-$A.out" || return 1
-    guser "cd /home/$SESSUSER; set -a; . $D/session.env; set +a; nohup python3 $D/xlaunchtime.py $BID $XLT_TIMEOUT > $D/xlt-$A.out 2>&1 </dev/null >/dev/null 2>&1 &" || return 1
+    guser "cd /home/$SESSUSER; set -a; . $D/session.env; set +a; nohup python3 $D/xlaunchtime.py $BID $XLT_TIMEOUT > $D/xlt-$A.out 2>&1 </dev/null &" || return 1
     local end=$(( $(date +%s) + 30 ))
     while [ "$(date +%s)" -lt "$end" ]; do
         LINE=$(vt "grep READY $D/xlt-$A.out 2>/dev/null" | head -1)
@@ -170,7 +170,7 @@ launch_one() {  # $1=activity name
     guser "cd $ACT_DIR; set -a; . $D/session.env; set +a;
            export SUGAR_BUNDLE_PATH=$ACT_DIR SUGAR_BUNDLE_ID=$BID SUGAR_ACTIVITY_ROOT=$AROOT
            export SUGAR_ZYGOTE_SOCKET=$D/zygote.sock
-           nohup python3 $D/sugar-activity3 $XARGS -b $BID -a $AID > $D/launch-$A.log 2>&1 </dev/null >/dev/null 2>&1 &" || return 1
+           nohup python3 $D/sugar-activity3 $XARGS -b $BID -a $AID > $D/launch-$A.log 2>&1 </dev/null &" || return 1
 
     # 3. wait for MAPPED
     end=$(( $(date +%s) + XLT_TIMEOUT ))
