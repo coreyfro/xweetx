@@ -73,7 +73,8 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
-- **Possible v0.1 fault: English only (12-25, D101):** the build tool probably removed Sugar's translations, and the Language panel may not work. The release page says you can change the language by hand. Being checked on the released image; the fix for v0.2 is queued (N69).
+- **v0.1 fault confirmed: the Language setting doesn't work (12-25, D101):** the program it needs isn't in the image, and Sugar's own translations were left out. The activities still carry theirs. The release page needs one sentence changed (see the owner list); the v0.2 fix is queued (N69).
+- **smarty clean-up list approved (12-25, N66):** 14 old test folders, 48 GB, checked one by one. The command is in the owner list.
 - **The new zygote passed its virtual tests (12-25, N68):** nine activities, 20 launches in a row, save and resume. The real XO-1 is next (K43).
 - **A bigger zygote win is in testing (12-25, N68/K43):** the zygote turned out not to preload GTK, the toolkit that draws every window. A new version does. On the architect's test machine it saves about twice as much as before. Not yet tried on an XO.
 - **The zygote is in for v0.2 (12-25, K42):** with a precise timer, activities open 1.6 seconds (12%) faster on a real XO-1, and the slowest launch with it beat the fastest without (80 launches). Saving and reopening a document works with it. It uses about 6.5 MB while nothing is open. A smaller helper program (N67) could save up to about 0.8 seconds more.
