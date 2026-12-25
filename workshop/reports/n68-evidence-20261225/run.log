@@ -1,0 +1,30 @@
+04:43:51 prep: copying rootfs.img
+04:43:51 prep: copying boot.img
+04:43:51 prep: copying home.img
+04:43:51 prep: ok (disks copied, /home/redacted/n68-vm)
+04:43:51 boot: qemu up on :2271 (-snapshot; disks unmodified)
+04:44:15 boot: SSH up. Guest: 6.18.68-olpcmodern
+04:44:18 stage: tools in guest /tmp/n68 (ZYGOTE_VERSION = "0.3-a268")
+04:44:18 session: waiting for jarabe (<= 240s)
+04:44:19 session: jarabe pid 230 — capturing env
+04:44:20 session: env captured (DISPLAY present)
+04:44:37 zygote: [zygote] PRELOAD-COMPLETE modules=264 [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1 [zygote] AUDIT: no X11 connections, no dbus connections [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268 
+04:44:37 verify: ---- zygote 0.3 preload audit (N68 step 1) ----
+04:44:39 verify: version   : [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268
+04:44:39 verify: preload   : [zygote] PRELOAD-COMPLETE modules=264
+04:44:39 verify: audit     : [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1
+[zygote] AUDIT: no X11 connections, no dbus connections
+04:44:39 verify: restarts  : 0
+04:44:39 verify: VERDICT: PASS — GTK preloaded, one thread, no socket, no restart.
+04:44:41 Calculate: BID=org.laptop.Calculate exec-args='calculate.Calculate -s' AID=8664d93a6ecca22f7c5342eedefc965b
+04:44:54 Calculate: READY->MAPPED = 10.35 s (uptime at exec 53.08)
+04:44:54 Calculate: RESULT: MAPPED — the zygote child reached its window (no fork-with-threads hang).
+04:44:58 Calculate: zygote hit lines: 1
+04:44:58 Calculate: stopped (child pid 494)
+04:45:04 Write: BID=org.laptop.AbiWordActivity exec-args='AbiWordActivity.AbiWordActivity' AID=524fe6ac2e438cbe242456a5dee4b911
+04:45:14 Write: READY->MAPPED = 7.08 s (uptime at exec 75.53)
+04:45:14 Write: RESULT: MAPPED — the zygote child reached its window (no fork-with-threads hang).
+04:45:17 Write: zygote hit lines: 1
+04:45:18 Write: stopped (child pid 552)
+04:45:24 collect: logs in /home/redacted/n68-vm/out/ (6 files)
+04:45:26 down: VM stopped (work dir kept: /home/redacted/n68-vm; -snapshot => disks unmodified)

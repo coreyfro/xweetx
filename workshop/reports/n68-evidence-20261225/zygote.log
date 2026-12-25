@@ -1,0 +1,10 @@
+/tmp/n68/zygote.py:189: DeprecationWarning: Gio.Settings.list_schemas is deprecated
+  if "org.sugarlabs.font" in Gio.Settings.list_schemas():
+/tmp/n68/zygote.py:190: PyGIDeprecationWarning: Using positional arguments with the GObject constructor has been deprecated. Please specify keyword(s) for "schema" or use a class specific constructor. See: https://wiki.gnome.org/Projects/PyGObject/InitializerDeprecations
+  settings = Gio.Settings("org.sugarlabs.font")
+/tmp/n68/zygote.py:191: DeprecationWarning: Gio.Settings.list_keys is deprecated
+  for key in settings.list_keys():
+[zygote] PRELOAD-COMPLETE modules=264
+[zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1
+[zygote] AUDIT: no X11 connections, no dbus connections
+[zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268
