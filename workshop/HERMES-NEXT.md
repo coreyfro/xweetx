@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-272 (2026-12-25): THE OWNER RAN N66's FIRST CLEAN-UP. CHECK IT BEFORE N69 (5 minutes, read-only). Ack as "A-272".
+# >
+# > 1. The owner says the 14-folder clean-up is run. Report: `df -h /home` (46 GB free before; about 94 expected), and which of the 14 are gone.
+# >    If any is left, name it and its size. Delete nothing yourself.
+# > 2. The protected set is whole: `release-v0.1-upload/` against its own SHA256SUMS; `release-v0.1-n57/`, `sdimage-v02chat-c3031f8f/`,
+# >    both XO-4 stick folders and `output/xo1-v02chat/` are there with their files.
+# > 3. The seven `alt-kernels/build-xo1-*/source` links now point nowhere. That is expected. N69 uses the finished kernel tarballs as they are:
+# >    don't rebuild a kernel for v0.1.1, and if anything asks for one of those source trees, stop and say so.
+# > 4. Then A-271 as written: N69 first.
+# >
 # > Architect note A-271 (2026-12-25 ~17:40 UTC): THE OWNER WANTS v0.1.1 WITH THE LANGUAGES. IT COMES FIRST. Ack as "A-271".
 # >
 # > 1. Owner: "let's build a v1.1 with the locales. That way we meet our goal instead of documenting not reaching it." It is called v0.1.1:
