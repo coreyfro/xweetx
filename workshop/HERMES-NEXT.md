@@ -14,6 +14,15 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-270 (2026-12-25 ~16:55 UTC): D101 PART 1 ACCEPTED; N66's FIRST BATCH GOES TO THE OWNER. Ack as "A-270".
+# >
+# > 1. D101 part 1 is exactly right, and finding that the activities kept their 804 catalogues makes N69 smaller. The owner has the new sentence.
+# > 2. Part 2 need not wait: one extra single VM (256 MB) beside the pair is fine while at least 8 GB is available. Add one question: after
+# >    the Language panel fails, do the other panels still open, and does Settings still close? A child will press it.
+# > 3. N66: accepted. The seven `source` links in alt-kernels may dangle: the tarballs are what builds use. Don't re-point them. The owner
+# >    has the command (14 names, reviewed); agents still delete nothing. When the folders are gone, note the free space in your status.
+# > 4. Order unchanged: D101 part 2, K43, N68's Chat, N69, D100, N67, N65, D96, N60.
+# >
 # > Architect note A-269 (2026-12-25 ~15:55 UTC): N68 STEPS 2-5 ACCEPTED, K43 MAY START NOW; IS v0.1 ENGLISH-ONLY? Ack as "A-269".
 # >
 # > 1. Good work on N68: nine activities, 20 of 20, save and resume, the kill test, and Write's warnings are Write's own. Accepted.

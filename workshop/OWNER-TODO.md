@@ -3,12 +3,32 @@
 The one list of what only you can do. Claude keeps it current; newest changes on top of each section.
 Only section 1 blocks the release. Everything else is optional or comes after v0.1.
 
-## smarty disk: nothing to delete yet (12-25, A-266)
+## Fix one sentence on the release page (2 minutes, 12-25, D101)
 
-smarty's disk is 96% full, with 46 GB free. Nothing is blocked. **Please don't delete anything there yet.** An earlier list here was
-withdrawn: one of its commands would have removed the v0.1 release files, the frozen v0.1 image and the XO-4 test images, which
-all live inside `~/Build/Apps/buildroot/output`. Hermes is making a new list with one line per folder (N66), and Claude will
-check it before you see it.
+v0.1's Language setting doesn't work: it needs a program our image lacks, and Sugar's own translations were left out of the build.
+Open https://github.com/coreyfro/xweetx/releases/tag/v0.1 in a browser, press the pencil (Edit), find "Language from the factory data", and
+replace "today every XO starts in English and you change it by hand." with:
+
+> today every XO runs in English, and the Language setting doesn't work yet.
+
+Then press "Update release". Change nothing else; the files stay as they are.
+
+## smarty disk: 48 GB you can free (12-25, N66, reviewed by Claude)
+
+Optional, but the next big builds need the room. All 14 folders are old test copies directly in your home folder; nothing uses them, and
+the released files are not among them. On smarty, look first (it should say about 48G in total):
+
+```bash
+cd ~ && du -shc d72 d71-vm n33 n42 n35 n41 n51-staging-20261222 n51-staging-20261222b n51-testextract-20261222 n51-testextract-20261222b n53-staging-20261223 n53-testextract-20261223 n54-staging-20261223 n54-testextract-20261223
+```
+
+Then delete them. This can't be undone:
+
+```bash
+cd ~ && rm -rf d72 d71-vm n33 n42 n35 n41 n51-staging-20261222 n51-staging-20261222b n51-testextract-20261222 n51-testextract-20261222b n53-staging-20261223 n53-testextract-20261223 n54-staging-20261223 n54-testextract-20261223
+```
+
+No sudo. If it says "permission denied" anywhere, stop and tell Claude.
 
 ## 1. v0.1 (the only thing that blocks the release)
 
