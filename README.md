@@ -1,14 +1,32 @@
 # XWEETX
 
-**Dust off your XO. It still has some fun in it.**
+**Dust off your XO. It still has some fun left in it!**
 
 ![An OLPC XO-1 running modern Sugar](docs/photos/xo1-sugar-home.jpg)
 
-XWEETX (say "Zweetz") puts today's Sugar and a current Linux on the **OLPC XO-1**, the little green laptop from 2007.
+For over a decade, the XO has been mostly left behind. For as long, I have been trying to modernize it! After several aborted attempts, and after a personal deep dive into agentic development, one of my first missions was to apply my new skills and my growing fleet of robotic partners to the **OLPC XO-1**, the lovable green laptop from 2007.
+
+Sure, from a performance standpoint, it is an anemic little thing; but in terms of promise and potential, it is a well which has been left untapped.
+
+**There's still nothing quite like an XO.** It has a screen you can read in full sunlight, a sealed rubber keyboard, and no fan or hard drive to wear out. It folds flat into an e-reader, has a handle for small hands, and was designed from the start to be opened up and repaired. It was built to go places most laptops can't.
+
+What it needed was modern software!
+
+XWEETX (say "Zweetz") brings today's Sugar and a maintained Linux to a 2007 laptop with 256 MB of memory. It's an independent project that builds on the heroic work of OLPC and Sugar Labs. Our own work is GPL, and we want our fixes to go back upstream.
+
+## Merry XO-Mas!
+
+**12/24/2026:** Our humble beginning, v0.1, brings modern Sugar and two current Linux kernels (6.18 LTS and 7.4) to the XO-1.
+
 It runs from an SD card and leaves the laptop's own software alone. Pull the card, and your XO is just as it was.
 
-**v0.1 is for people who love these machines.** It's an early release: useful, a bit slow, and a lot of fun. Classrooms
-are where we hope it goes next.
+**v0.1 is for people who love these machines.** It's an early release, but still a lot of fun.
+
+## Where we're going
+
+**v0.2** is an optimization pass for the XO-1, a big step toward parity with the last OLPC OS, and, if all goes well, the XO-4 **on the same SD card!**
+
+**Then we're going to try the impossible:** modern web browsing on a machine without the RAM to run a single modern page! XIOX (say "Ziox"), our program and protocol, will do the heavy lifting on another computer and draw the controls on the XO, so it feels local. It will open up the modern web, but its main purpose is educational web apps running on hardware you own: robots, Internet-in-a-Box, and more.
 
 ## Get it running
 
@@ -16,7 +34,9 @@ You need an **unlocked XO-1** and an **SD card of 4 GB or more** (it will be era
 
 1. **Download** `xweetx-v0.1-xo1-sd.img.xz` (85 MB) from the
    [Releases page](https://github.com/coreyfro/xweetx/releases).
+
 2. **Write it to the card** with [balenaEtcher](https://etcher.balena.io/), which takes the file as it is.
+
 3. **Put the card in the XO and power on.** If your old system starts instead, power on again, press **Esc** during
    the countdown, and type this at the `ok` prompt:
 
@@ -27,8 +47,7 @@ You need an **unlocked XO-1** and an **SD card of 4 GB or more** (it will be era
    Some XOs need that every time. The card slot is under the right-hand edge of the screen.
 
 The first start takes a minute or two and shows a lot of text. Let it finish, because it's also making room on the
-card. Then Sugar asks your name and favourite colours, and
-you're home.
+card. Then Sugar asks your name and favorite colors, and you're home.
 
 **Is my XO unlocked?** Press **Esc** right after power-on. If you get an `ok` prompt, it is. If not, OLPC offers
 [firmware that unlocks an XO for good](https://wiki.laptop.org/go/Persistent_developer_key_firmware) (the wiki asks
