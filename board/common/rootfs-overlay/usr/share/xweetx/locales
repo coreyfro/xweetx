@@ -1,0 +1,155 @@
+af_ZA	Afrikaans locale for South Africa	Afrikaans	South Africa
+am_ET	Amharic language locale for Ethiopia.	Amharic	Ethiopia
+an_ES	Aragonese locale for Spain	Aragonese	Spain
+ar_AE	Arabic language locale for United Arab Emirates	Arabic	United Arab Emirates
+ar_BH	Arabic language locale for Bahrain	Arabic	Bahrain
+ar_DZ	Arabic language locale for Algeria	Arabic	Algeria
+ar_EG	Arabic language locale for Egypt	Arabic	Egypt
+ar_IN	Arabic language locale for India	Arabic	India
+ar_IQ	Arabic language locale for Iraq	Arabic	Iraq
+ar_JO	Arabic language locale for Jordan	Arabic	Jordan
+ar_KW	Arabic language locale for Kuwait	Arabic	Kuwait
+ar_LB	Arabic language locale for Lebanon	Arabic	Lebanon
+ar_LY	Arabic language locale for Libyan Arab Jamahiriya	Arabic	Libya
+ar_MA	Arabic language locale for Morocco	Arabic	Morocco
+ar_OM	Arabic language locale for Oman	Arabic	Oman
+ar_QA	Arabic language locale for Qatar	Arabic	Qatar
+ar_SA	Arabic locale for Saudi Arabia	Arabic	Saudi Arabia
+ar_SD	Arabic language locale for Sudan	Arabic	Sudan
+ar_SS	Arabic language locale for South Sudan	Arabic	South Sudan
+ar_SY	Arabic language locale for Syrian Arab Republic	Arabic	Syria
+ar_TN	Arabic language locale for Tunisia	Arabic	Tunisia
+ar_YE	Arabic language locale for Yemen	Arabic	Yemen
+ayc_PE	Aymara (ayc) locale for Peru	Aymara	Peru
+bg_BG	Bulgarian locale for Bulgaria	Bulgarian	Bulgaria
+bi_VU	Bislama language locale for Vanuatu	Bislama	Vanuatu
+bn_BD	Bangla language locale for Bangladesh	Bangla	Bangladesh
+bn_IN	Bangla language locale for India	Bangla	India
+bs_BA	Bosnian language locale for Bosnia and Herzegowina	Bosnian	Bosnia & Herzegovina
+ca_AD	Catalan locale for Andorra 	Catalan	Andorra
+ca_ES	Catalan locale for Spain	Catalan	Spain
+ca_FR	Catalan locale for France 	Catalan	France
+ca_IT	Catalan locale for Italy (L'Alguer) 	Catalan	Italy
+cs_CZ	Czech locale for the Czech Republic	Czech	Czech Republic
+da_DK	Danish locale for Denmark	Danish	Denmark
+de_AT	German locale for Austria	Austrian German	Austria
+de_BE	German locale for Belgium	German	Belgium
+de_CH	German locale for Switzerland	Swiss High German	Switzerland
+de_DE	German locale for Germany	German	Germany
+de_IT	German language locale for Italy	German	Italy
+de_LI	German locale for Liechtenstein	German	Liechtenstein
+de_LU	German locale for Luxemburg	German	Luxembourg
+el_CY	Greek locale for Cyprus	Greek	Cyprus
+el_GR	Greek locale for Greece	Greek	Greece
+en_AG	English language locale for Antigua and Barbuda	English	Antigua & Barbuda
+en_AU	English locale for Australia	Australian English	Australia
+en_BW	English locale for Botswana	English	Botswana
+en_CA	English locale for Canada	Canadian English	Canada
+en_DK	English locale for Denmark	English	Denmark
+en_GB	English locale for Britain	British English	United Kingdom
+en_HK	English locale for Hong Kong	English	Hong Kong SAR China
+en_IE	English locale for Ireland	English	Ireland
+en_IL	English locale for Israel	English	Israel
+en_IN	English language locale for India	English	India
+en_NG	English locale for Nigeria	English	Nigeria
+en_NZ	English locale for New Zealand	English	New Zealand
+en_PH	English language locale for Philippines	English	Philippines
+en_SC	English locale for the Seychelles	English	Seychelles
+en_SG	English language locale for Singapore	English	Singapore
+en_US	English locale for the USA	American English	United States
+en_ZA	English locale for South Africa	English	South Africa
+en_ZM	English locale for Zambia	English	Zambia
+en_ZW	English locale for Zimbabwe	English	Zimbabwe
+es_AR	Spanish locale for Argentina	Spanish	Argentina
+es_BO	Spanish locale for Bolivia	Spanish	Bolivia
+es_CL	Spanish locale for Chile	Spanish	Chile
+es_CO	Spanish locale for Colombia	Spanish	Colombia
+es_CR	Spanish locale for Costa Rica	Spanish	Costa Rica
+es_CU	Spanish locale for Cuba	Spanish	Cuba
+es_DO	Spanish locale for Dominican Republic	Spanish	Dominican Republic
+es_EC	Spanish locale for Ecuador	Spanish	Ecuador
+es_ES	Spanish locale for Spain	European Spanish	Spain
+es_GT	Spanish locale for Guatemala	Spanish	Guatemala
+es_HN	Spanish locale for Honduras	Spanish	Honduras
+es_MX	Spanish locale for Mexico	Mexican Spanish	Mexico
+es_NI	Spanish locale for Nicaragua	Spanish	Nicaragua
+es_PA	Spanish locale for Panama	Spanish	Panama
+es_PE	Spanish locale for Peru	Spanish	Peru
+es_PR	Spanish locale for Puerto Rico	Spanish	Puerto Rico
+es_PY	Spanish locale for Paraguay	Spanish	Paraguay
+es_SV	Spanish locale for El Salvador	Spanish	El Salvador
+es_US	Spanish locale for the USA	Spanish	United States
+es_UY	Spanish locale for Uruguay	Spanish	Uruguay
+es_VE	Spanish locale for Venezuela	Spanish	Venezuela
+fa_IR	Persian locale for Iran	Persian	Iran
+ff_SN	Fulah locale for Senegal	Fulah	Senegal
+fr_BE	French locale for Belgium	French	Belgium
+fr_CA	French locale for Canada	Canadian French	Canada
+fr_CH	French locale for Switzerland	Swiss French	Switzerland
+fr_FR	French locale for France	French	France
+fr_LU	French locale for Luxemburg	French	Luxembourg
+fy_DE	Western Frisian locale for Germany	Western Frisian	Germany
+fy_NL	Frisian locale for the Netherlands	Western Frisian	Netherlands
+he_IL	Hebrew locale for Israel	Hebrew	Israel
+hi_IN	Hindi language locale for India	Hindi	India
+hr_HR	Croatian locale for Croatia	Croatian	Croatia
+ht_HT	Kreyol locale for Haiti	Haitian Creole	Haiti
+hu_HU	Hungarian locale for Hungary	Hungarian	Hungary
+hy_AM	Armenian language locale for Armenia	Armenian	Armenia
+id_ID	Indonesian locale for Indonesia	Indonesian	Indonesia
+ig_NG	Igbo locale for Nigeria	Igbo	Nigeria
+is_IS	Icelandic locale for Iceland	Icelandic	Iceland
+it_CH	Italian locale for Switzerland	Italian	Switzerland
+it_IT	Italian locale for Italy	Italian	Italy
+ja_JP	Japanese language locale for Japan	Japanese	Japan
+km_KH	Khmer locale for Cambodia	Khmer	Cambodia
+kn_IN	Kannada language locale for India	Kannada	India
+lt_LT	Lithuanian locale for Lithuania	Lithuanian	Lithuania
+mg_MG	Malagasy locale for Madagascar	Malagasy	Madagascar
+mi_NZ	Maori language locale for New Zealand	Maori	New Zealand
+mk_MK	Macedonian locale for Macedonia	Macedonian	Macedonia
+mn_MN	Mongolian locale for Mongolia	Mongolian	Mongolia
+mr_IN	Marathi language locale for India	Marathi	India
+ms_MY	Malay language locale for Malaysia	Malay	Malaysia
+nb_NO	Norwegian (Bokmål) locale for Norway	Norwegian Bokmål	Norway
+ne_NP	Nepali language locale for Nepal	Nepali	Nepal
+nl_AW	Dutch language locale for Aruba	Dutch	Aruba
+nl_BE	Dutch locale for Belgium	Flemish	Belgium
+nl_NL	Dutch locale for the Netherlands	Dutch	Netherlands
+pap_AW	Papiamento Language for Aruba	Papiamento	Aruba
+pap_CW	Papiamento language for Curaçao	Papiamento	Curaçao
+pl_PL	Polish locale for Poland	Polish	Poland
+ps_AF	Pashto locale for Afghanistan	Pashto	Afghanistan
+pt_BR	Portuguese locale for Brasil	Brazilian Portuguese	Brazil
+pt_PT	Portuguese locale for Portugal	European Portuguese	Portugal
+quz_PE	Cusco Quechua locale for Peru	Cusco Quechua	Peru
+ro_RO	Romanian locale for Romania	Romanian	Romania
+ru_RU	Russian locale for Russia	Russian	Russia
+ru_UA	Russian locale for Ukraine	Russian	Ukraine
+rw_RW	Kinyarwanda language locale for Rwanda	Kinyarwanda	Rwanda
+si_LK	Sinhala language locale for Sri Lanka	Sinhala	Sri Lanka
+sk_SK	Slovak locale for Slovak	Slovak	Slovakia
+sl_SI	Slovenian locale for Slovenia	Slovenian	Slovenia
+sm_WS	Samoan language locale for Samoa	Samoan	Samoa
+sq_AL	Albanian language locale for Albania	Albanian	Albania
+sq_MK	Albanian language locale for Macedonia	Albanian	Macedonia
+sr_ME	Serbian locale for Montenegro	Serbian	Montenegro
+sr_RS	Serbian locale for Serbia	Serbian	Serbia
+sv_FI	Swedish locale for Finland	Swedish	Finland
+sv_SE	Swedish locale for Sweden	Swedish	Sweden
+sw_KE	Swahili locale for Kenya	Swahili	Kenya
+sw_TZ	Swahili locale for Tanzania	Swahili	Tanzania
+ta_IN	Tamil language locale for India	Tamil	India
+ta_LK	Tamil language locale for Sri Lanka	Tamil	Sri Lanka
+te_IN	Telugu language locale for India	Telugu	India
+th_TH	Thai locale for Thailand	Thai	Thailand
+to_TO	Tongan language locale for Tonga	Tongan	Tonga
+tr_CY	Turkish language locale for Cyprus	Turkish	Cyprus
+tr_TR	Turkish locale for Türkiye	Turkish	Türkiye
+uk_UA	Ukrainian Language Locale for Ukraine	Ukrainian	Ukraine
+ur_IN	Urdu language locale for India	Urdu	India
+ur_PK	Urdu Language Locale for Pakistan	Urdu	Pakistan
+vi_VN	Vietnamese language locale for Vietnam	Vietnamese	Vietnam
+yo_NG	Yoruba locale for Nigeria	Yoruba	Nigeria
+zh_CN	Chinese locale for Peoples Republic of China	Chinese	China
+zh_TW	Chinese locale for Taiwan R.O.C.	Chinese	Taiwan

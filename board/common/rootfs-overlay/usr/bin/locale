@@ -1,0 +1,44 @@
+#!/bin/sh
+# locale -- the part of glibc's program that Sugar's Language panel needs.
+# musl has no `locale`; without one the panel can't open (D101). The names come
+# from /usr/share/xweetx/locales (tools/mk-locale-table.py). Only languages
+# whose Sugar translation is really in this image are listed.
+TABLE=/usr/share/xweetx/locales
+DIR=${LOCALE_DIR:-/usr/share/locale}
+[ -r "$TABLE" ] || TABLE=${LOCALE_TABLE:-$TABLE}
+
+list() {
+	have=" $(cd "$DIR" 2>/dev/null && for f in */LC_MESSAGES/sugar.mo; do
+		printf '%s ' "${f%%/*}"; done)"
+	awk -F '\t' -v have="$have" -v verbose="$1" '
+	{
+		lang = $1; sub(/_.*/, "", lang)
+		if ($1 != "en_US" && !index(have, " " $1 " ") &&
+		    !index(have, " " lang " ")) next
+		if (!verbose) { print $1 ".utf8"; next }
+		print "locale: " $1 ".utf8     archive: " FILENAME
+		print "-------------------------------------------------------------------------------"
+		print "    title | " $2
+		print " language | " $3
+		print "territory | " $4
+		print "  codeset | UTF-8\n"
+	}' "$TABLE"
+}
+
+case "${1:-}" in
+-av|-va) list 1 ;;
+-a|--all-locales) list "" ;;
+-m|--charmaps) echo UTF-8 ;;
+charmap) echo UTF-8 ;;
+"")
+	echo "LANG=${LANG:-}"
+	echo "LANGUAGE=${LANGUAGE:-}"
+	for v in CTYPE NUMERIC TIME COLLATE MONETARY MESSAGES; do
+		eval "x=\${LC_ALL:-\${LC_$v:-\${LANG:-C}}}"
+		echo "LC_$v=\"$x\""
+	done
+	echo "LC_ALL=${LC_ALL:-}" ;;
+*)
+	echo "usage: locale [-a | -av | -m | charmap]" >&2
+	exit 1 ;;
+esac

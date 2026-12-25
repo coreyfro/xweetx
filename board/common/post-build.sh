@@ -163,6 +163,10 @@ if [ -f "$T/usr/lib/os-release" ]; then
     grep -q '^PRETTY_NAME="BEETX (' "$T/usr/lib/os-release" || \
         sed -i -e 's/^PRETTY_NAME="\{0,1\}\([^"]*\)"\{0,1\}$/PRETTY_NAME="BEETX (\1)"/' "$T/usr/lib/os-release"
 fi
+# Languages (v0.1.1, A-271): some published translations stop Sugar or an activity from running; repair them here.
+# GTK's property names (shown only by GUI builders) are bigger than all of Sugar's texts together.
+find "$T/usr/share/locale" -name gtk30-properties.mo -delete 2>/dev/null || true
+python3 "$(dirname "$0")/../../scripts/fix-catalogs.py" "$T"
 # GSettings schemas are compiled by Buildroot's libglib2 hook, from staging; external.mk (OLPC_STAGE_TARGET_SCHEMAS)
 # copies the target-only schema XMLs there first. (A compile step here never ran: by the time post-build scripts run,
 # that hook has already deleted the target's XMLs. attempt 19, 2026-12-09.)

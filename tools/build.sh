@@ -141,13 +141,34 @@ if [ "${FRESH:-0}" != 1 ] && [ -d "$O/build" ]; then
   nb=$(grep -Ev "$ignore" "$O/.config.built"); nn=$(grep -Ev "$ignore" "$O/.config")
   [ -z "$old_ext" ] || nb=${nb//$old_ext/<EXT>}
   nn=${nn//$EXT/<EXT>}
+  # An option added after v0.1 and left off builds what v0.1 built (N58: its recipe is unchanged unless it is on).
+  off='# BR2_PACKAGE_ABIWORD_COLLAB is not set'
+  nb=$(printf '%s\n' "$nb" | grep -vxF -- "$off"); nn=$(printf '%s\n' "$nn" | grep -vxF -- "$off")
+  # v0.1.1 (A-271): INSTALL_DELTA="SYMBOL ..." names symbols that only decide which files are installed (the languages to
+  # keep, a font package), so the old tree is still good; REINSTALL="package ..." installs those packages again.
+  # Any symbol not named still stops the build.
+  for sym in ${INSTALL_DELTA:-}; do
+    case "$sym" in
+      BR2_ENABLE_LOCALE_WHITELIST|BR2_PACKAGE_XWEETX_FONTS) ;;
+      *) echo "INSTALL_DELTA: $sym is not on the list of install-only symbols" >&2; exit 5 ;;
+    esac
+    nb=$(printf '%s\n' "$nb" | grep -vE "^(# )?$sym[= ]"); nn=$(printf '%s\n' "$nn" | grep -vE "^(# )?$sym[= ]")
+  done
   if ! diff <(printf '%s\n' "$nb") <(printf '%s\n' "$nn") >&2; then
     echo "the config changed since $O was built (diff above): rerun with FRESH=1" >&2; exit 5
   fi
 fi
 cp "$O/.config" "$O/.config.built"
 
+for pkg in ${REINSTALL:-}; do
+  systemd-run --user --scope -p MemoryMax=$memmax -p MemorySwapMax=0 nice -n 19 make O="$O" "$pkg-reinstall"
+done
 systemd-run --user --scope -p MemoryMax=$memmax -p MemorySwapMax=0 nice -n 19 make O="$O"
+
+# Every language the image offers must load, format and have its letters in the fonts (v0.1.1, A-271).
+if [ -d "$O/target/usr/share/sugar/activities" ] && [ -x "$O/target/usr/bin/locale" ]; then
+  python3 "$EXT/tools/test-languages.py" "$O/target" || exit 6
+fi
 
 XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # Modern: the Python modules and GI libraries jarabe needs must load on a CPU without SSE (QEMU user mode,

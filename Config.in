@@ -123,3 +123,4 @@ source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/e16/Config.in"
 # starter. v02zy flavour only (board/common/sugar-v02zy.fragment); it is
 # K8's card image after O14. No other flavour enables it.
 source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/sugar-zygote/Config.in"
+source "$BR2_EXTERNAL_OLPC_MODERN_PATH/package/xweetx-fonts/Config.in"

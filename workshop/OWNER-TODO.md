@@ -3,15 +3,10 @@
 The one list of what only you can do. Claude keeps it current; newest changes on top of each section.
 Only section 1 blocks the release. Everything else is optional or comes after v0.1.
 
-## Fix one sentence on the release page (2 minutes, 12-25, D101)
+## v0.1.1: Sugar in its own languages (your decision, 12-25)
 
-v0.1's Language setting doesn't work: it needs a program our image lacks, and Sugar's own translations were left out of the build.
-Open https://github.com/coreyfro/xweetx/releases/tag/v0.1 in a browser, press the pencil (Edit), find "Language from the factory data", and
-replace "today every XO starts in English and you change it by hand." with:
-
-> today every XO runs in English, and the Language setting doesn't work yet.
-
-Then press "Update release". Change nothing else; the files stay as they are.
+The release page stays as it is; v0.1.1 makes it true. Your part comes at the end: write one card, try a language, publish (O24), then the
+Sugar Labs email and the Facebook "whoops". Claude gives you step-by-step instructions and all the copy.
 
 ## smarty disk: 48 GB you can free (12-25, N66, reviewed by Claude)
 

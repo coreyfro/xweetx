@@ -1,0 +1,10 @@
+config BR2_PACKAGE_XWEETX_FONTS
+	bool "xweetx-fonts (the scripts DejaVu lacks)"
+	help
+	  One regular face for each script that Sugar is translated into
+	  and DejaVu Sans can't draw: Noto Sans for Devanagari (Hindi,
+	  Nepali, Marathi), Bengali, Ethiopic, Kannada, Khmer, Sinhala,
+	  Tamil, Telugu, Thai, and the few letters DejaVu misses in
+	  Arabic (Urdu, Pashto) and Georgian; Droid Sans Fallback for
+	  Chinese and Japanese. About 5.7 MB. Fontconfig finds them by
+	  what they cover; Latin text stays in DejaVu.
