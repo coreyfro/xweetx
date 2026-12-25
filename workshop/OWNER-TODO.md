@@ -6,7 +6,7 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 ## 1. v0.1 (the only thing that blocks the release)
 
 **v0.1 IS PUBLISHED (12-24, 18:06 PST):** https://github.com/coreyfro/xweetx/releases/tag/v0.1. All six public downloads checked. Next: post, from
-`docs/release/v0.1-ANNOUNCEMENT.md`.
+your launch kit, once it has the architect's corrections. The old drafts are in `workshop/history/`.
 
 **After publishing:** ask GitHub support to clear cached views of the old commits (Claude has the text).
 
