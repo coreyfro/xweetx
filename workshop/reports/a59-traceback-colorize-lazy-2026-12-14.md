@@ -1,6 +1,6 @@
 # A-59 desk item: traceback lazy `_colorize` — draft patch + verification
 
-Run: cron-1300, 2026-12-14 ~13:00-13:20 PST. Architect note A-59 (commit ba05b17),
+Run: cron-1300, 2026-12-14 ~13:00-13:20 PST. Architect note A-59 (commit c89e933),
 desk item "P2's desk half only (the lazy `_colorize`)". Status: **drafted, verified,
 proposed under `[?]` — not added to any build** (per A-59).
 

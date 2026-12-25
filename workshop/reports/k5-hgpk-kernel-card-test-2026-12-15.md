@@ -5,10 +5,10 @@ tap-to-click needs anything more ... Test the new kernel on the card the way ear
 tests did ... Then propose any X config line under `ask`"). The sibling cron-0340 session had
 started this (tmux `k5-hgpk-init` on smarty, 03:30 PST) but its build died at config-gen
 (`build-logs/k5-hgpk-init-20261215.log`, 336 B) and it pushed no kernel or report; its commit
-694ddf1 also cites `workshop/reports/k5-hgpk-init-wiring-2026-12-15.md`, which was never committed
+654033c also cites `workshop/reports/k5-hgpk-init-wiring-2026-12-15.md`, which was never committed
 (wiring details live in the commit message + HERMES-NEXT A-65). This run completed the lane.
 
-**Result: the hgpk_init fix (694ddf1) works on real hardware, and the full tap-to-click chain is
+**Result: the hgpk_init fix (654033c) works on real hardware, and the full tap-to-click chain is
 mapped: kernel attribute fix VERIFIED on the card; GlideSensor mode switch VERIFIED at runtime;
 libinput classifies the switched pad as a touchpad (Tapping property appears) and `xinput set-prop`
 enables it (readback 1). The persistent image change is a two-part proposal, below, ending `ask`.**
@@ -25,7 +25,7 @@ Physical finger-on-pad confirmation is the one step this run could not do remote
   revision 0x50", input device "OLPC HGPK ALPS HGPK" event4, xinput id 8) but serio1 has **zero**
   of powered/hgpk_mode/recalibrate; X shows libinput props with **no Tapping property**.
 - 04:38 alt kernel built (45 s): `scripts/build-alt-kernel.sh xo1 ~/Build/Apps/linux-6.18.66 hgpk
-  ~/Build/Personal/buildroot` from the mirror (9493809, carries 694ddf1). Patches: linux-xo1
+  ~/Build/Personal/buildroot` from the mirror (9493809, carries 654033c). Patches: linux-xo1
   pegasus "already in the tree" (idempotent), **linux-xo1-6/0001 "applied"**. Output
   `output/alt-kernels/kernel-xo1-hgpk.tar` (+ .sha256), release 6.18.66-olpcmodern-khgpk,
   bzImage 5,317,120 B, 12 modules + olpc_dcon. Log `~/Build/Apps/build-logs/k5-hgpk-kernel-20261215.log`.
@@ -63,7 +63,7 @@ Physical finger-on-pad confirmation is the one step this run could not do remote
 
 ## The tap-to-click chain, as mapped
 
-1. **Kernel init (the fix).** Without 694ddf1 the HGPK protocol entry has `.detect` but no
+1. **Kernel init (the fix).** Without 654033c the HGPK protocol entry has `.detect` but no
    `.init`: hgpk_init() never runs, no hgpk_data, no sysfs attributes (verified pre-fix above).
    With it: attributes present (verified on the card). This is upstream's regression since v4.5
    (A-65); upstream draft 0005 stands for the owner to send.
@@ -92,7 +92,7 @@ Physical finger-on-pad confirmation is the one step this run could not do remote
      Option "Tapping" "1" / EndSection`. (X reads only *.conf from xorg.conf.d on this image.)
    - Either part alone is insufficient: (b) without (a) has no touchpad device to act on; (a)
      without (b) leaves Tapping at its default 0.
-   - The kernel fix itself already rides the next build: 694ddf1 added linux-xo1-6 to
+   - The kernel fix itself already rides the next build: 654033c added linux-xo1-6 to
      BR2_LINUX_KERNEL_PATCH (board/xo1/board.fragment), so N8's candidate carries it.
 
 ## Limitations (honest scope)
@@ -149,7 +149,7 @@ under ~/Build/Personal/buildroot/output/alt-kernels/, binaries under /tmp.
    (which already carries the kernel fix via board.fragment) or N4's line per the N8 row.
 2. FYI: the tap mechanism is otherwise fully mapped and the kernel fix is hardware-verified; the
    only open physical check is the finger tap (§Limitations).
-3. FYI: 694ddf1's cited wiring report was never committed (commit touched 3 files, none in
+3. FYI: 654033c's cited wiring report was never committed (commit touched 3 files, none in
    workshop/reports/). The commit message carries the analysis; nothing lost, noted for the record.
 
 For the owner: unchanged — N2 candidate `7b31ad27…` ready for an optional O5 smoke-test write;

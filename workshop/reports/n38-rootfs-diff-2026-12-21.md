@@ -1,6 +1,6 @@
 # N38 rootfs diff — rehearsal image vs the v0.1 candidate (199f048b)
 
-**Date:** 2026-12-21 (cron-1000) · **Branch:** `n37-rehearsal` @ `a0d2888` · **Host:** smarty
+**Date:** 2026-12-21 (cron-1000) · **Branch:** `n37-rehearsal` @ `0b226c4` · **Host:** smarty
 **Companion to:** `workshop/reports/n38-rehearsal-2026-12-21.md` (VM-proof leg still open — see §5).
 
 ## 0. What this is
@@ -36,12 +36,12 @@ files, 5 `etc/` config/secret files, 1 `linuxrc`. Below, each bucket with its ca
 
 | path(s) | change | source |
 |---|---|---|
-| `etc/xo-kernel.conf` | `FIRST_CLASS="618 73d61"` → `"618 74"` (+ 4-line N38 rehearsal comment) | N38 prep `add0d56` (A-174) |
+| `etc/xo-kernel.conf` | `FIRST_CLASS="618 73d61"` → `"618 74"` (+ 4-line N38 rehearsal comment) | N38 prep `355d4d3` (A-174) |
 | `etc/default/xweetx-session`, `usr/bin/xweetx-session` | `X_WAIT` 90→60, added `X_POLL`/`X_PROBE_TIMEOUT`, real X-client probe loop (wait for X to ANSWER, not just for the socket) | D76 / A-166 §5 |
 | `etc/init.d/S49sshkeys` | comment-only rewrite (root-password + sshkeys.pub wording) | architect A-136 §2(1) |
 | `bin/busybox` + **all applet hardlinks** (`bin/*`, `sbin/*`, `usr/bin/*`, `usr/sbin/*`, ~273 paths) and `linuxrc`→`bin/busybox` | BusyBox binary grew (tar-compression fragment); every applet is a hardlink to it, so each "differs" | N36 / A-175 fragment |
 | `usr/lib{,32}/.../jarabe/journal/misc.pyc` (+ `__pycache__`, ×2 arch = 4 files) | real bytecode change in `journal/misc` — sugar3 source that landed on main between the 199f048b build (N31, 2026-12-19) and this rehearsal | sugar3 commits on main |
-| `Only in` module trees | `/lib{,32}/modules/6.18.68-olpcmodern` → `6.18.70-olpcmodern` (pin bump) and `7.3.9-olpcmodern-k73d61` → `7.4.0-olpcmodern-k74` (alt-kernel swap) | N38 prep `add0d56` + N33 k74 |
+| `Only in` module trees | `/lib{,32}/modules/6.18.68-olpcmodern` → `6.18.70-olpcmodern` (pin bump) and `7.3.9-olpcmodern-k73d61` → `7.4.0-olpcmodern-k74` (alt-kernel swap) | N38 prep `355d4d3` + N33 k74 |
 | `Only in usr/bin` | `bzip2` (new applet from the fragment) | A-175 fragment |
 
 The 4 real `.pyc` were isolated by comparing each differing `.pyc`'s tail from byte 17

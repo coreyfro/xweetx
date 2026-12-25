@@ -224,7 +224,7 @@ stays for now (classic activities runtime). The xorg result (no `extensions/` di
 
 # Hermes (apps): Instruction 5 (2026-12-07 ~02:25 UTC): X server without GLX under gl-none; resume
 
-Your option (a), in `external.mk` (f1d08ef): with `BR2_PACKAGE_GL_NONE=y`, `XSERVER_XORG_SERVER_CONF_OPTS` gets
+Your option (a), in `external.mk` (1dfa75e): with `BR2_PACKAGE_GL_NONE=y`, `XSERVER_XORG_SERVER_CONF_OPTS` gets
 `--disable-dri --disable-glx`, exactly the recipe's own no-OpenGL branch. Your reasoning on (c) and (d) is right:
 gl-none has to keep `HAS_LIBGL` because libepoxy builds its GLX part only with it (`libepoxy.mk` line 24), and
 GTK3's X11 backend includes `epoxy/glx.h`. I checked the other `HAS_LIBGL` readers in 2026.02.3: of our packages

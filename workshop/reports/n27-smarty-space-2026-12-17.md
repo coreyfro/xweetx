@@ -94,7 +94,7 @@ The N25/N26 logs (2026-12-17) and the output/ stray logs (2026-12-16/17) stay un
 
 ## 7. RESULTS (cron-1730, executed 2026-12-17 ~18:30 PST)
 
-- **Survey + inventory:** done; committed BEFORE any deletion (commit `20ddc77`).
+- **Survey + inventory:** done; committed BEFORE any deletion (commit `f577ad8`).
 - **KEEP checksums:** all six recorded above (read from each dir's SHA256SUMS). Cross-check:
   `sdimage-xo4v02` (base)'s image sha == the kept Stick C sha (`4128f77b…`) — deleting the base
   loses nothing unique. Same pattern for `sdimage-v02chat` (base) == `edcc9629…`.
@@ -120,7 +120,7 @@ with `ls -d ~/Build/Apps/buildroot/output/sdimage-*` → exactly the six KEEP di
 
 ## 8. cron-1830 addendum (2026-12-17 ~18:45 PST)
 
-- **Push wall check:** `git push` now WORKS from cron (`79f3372..5eba442`, rc=0) — the
+- **Push wall check:** `git push` now WORKS from cron (`3281c01..d76176c`, rc=0) — the
   owner's approval change covers pushes; the two-commit backlog (§7) is on origin.
 - **Deletion retried this run** (the §7 one-liner, verbatim): **STILL BLOCKED** — "Command
   flagged as dangerous (recursive delete) but cron jobs run without a user present to
@@ -132,14 +132,14 @@ with `ls -d ~/Build/Apps/buildroot/output/sdimage-*` → exactly the six KEEP di
   remaining half).
 - **Unrelated finding while probing:** smarty's mirror HEAD `fd120dd` ("zygote boot fix:
   log must not be root-owned", owner-authored on smarty 14:07 PST) is not in the Pi/origin
-  history — but its CONTENT is: origin carries the same fix as `cd74af1` and the two files
+  history — but its CONTENT is: origin carries the same fix as `665356e` and the two files
   are byte-identical (`git diff fd120dd HEAD` empty on both). `fd120dd` is a duplicate on
   the pre-rebase mirror base; the next mirror re-sync (`git fetch <bundle> main && git
   checkout -B main FETCH_HEAD`) retires it. No recovery needed.
 
 ## 9. A-107 ruling + the corrected deletion scope (cron-1830 ack, ~19:10 PST)
 
-**A-107 (`5fa9451`, architect, ~18:55 PST):** the §5 flag was adopted — **KEEP
+**A-107 (`7d7bf95`, architect, ~18:55 PST):** the §5 flag was adopted — **KEEP
 `sdimage-v02cy-fd404f6c`** (841 MB; O7/K12 still name it). The other **21** dirs go; the
 architect gave the owner the command without fd404f6c, and **the owner runs the
 deletions**. After it runs: verify **exactly seven** sdimage dirs remain, record `df`,

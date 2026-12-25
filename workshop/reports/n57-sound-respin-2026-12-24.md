@@ -2,7 +2,7 @@
 
 **N57 DONE — `output/release-v0.1-n57/` is the final v0.1 set.** Image
 `c3031f8fa7d14eb82d5075e5e6e169a1d3025abd9106039fb3baa8977a52c8c9`, source commit
-`1b5cb11db406b891b55a05a8bbee3340b2e152f6`. Finished 2026-12-24 01:32 PST — nearly
+`46b310791fbf9a39ff0b2f613c5a2b9bb7fb3603`. Finished 2026-12-24 01:32 PST — nearly
 eleven hours ahead of the 12:00 PST image freeze (A-235).
 
 Authorization: A-234 §4 (promote `S40xo-mixer` iff K37 proves booted-silent +
@@ -24,8 +24,8 @@ else in the tree changed: no package, patch, config, or existing-script delta
 ## Build (smarty, incremental per A-232)
 
 - Mirror synced first: git bundle `634699541d43f537…` → mirror fast-forwarded to
-  `1b5cb11d`; S40xo-mixer sha verified identical both ends before the worktree.
-- Worktree `~/Build/Apps/xweetx-n57` @ `1b5cb11d`, clean.
+  `46b31079`; S40xo-mixer sha verified identical both ends before the worktree.
+- Worktree `~/Build/Apps/xweetx-n57` @ `46b31079`, clean.
 - Launcher `~/launch-n57.sh` (sha `50e1c4cf…`): guards 1a–4 + idle verdict all green
   (52 GB RAM available, no model-server process — A-233: model back on luthic; smarty
   free). `DEDICATED=1 tools/build.sh v02chat`, FRESH unset, tree `output/xo1-v02chat`
@@ -114,7 +114,7 @@ uploads per A-220.
 - Release folder (smarty): `~/Build/Apps/buildroot/output/release-v0.1-n57/`
 - Image: `beetx-v02chat-xo1.img` sha256 `c3031f8fa7d14eb82d5075e5e6e169a1d3025abd9106039fb3baa8977a52c8c9`
   (preserved `output/sdimage-v02chat-c3031f8f/`)
-- Source commit: `1b5cb11db406b891b55a05a8bbee3340b2e152f6` (main; pushed to origin)
+- Source commit: `46b310791fbf9a39ff0b2f613c5a2b9bb7fb3603` (main; pushed to origin)
 - Kernels: UNCHANGED — 6.18.70-olpcmodern first-class + 7.4.0-olpcmodern-k74 alt, boot
   partition byte-identical to c53efd97's; FIRST_CLASS "618 74".
 - Superseded, kept: `release-v0.1-n56/` (c53efd97), `release-v0.1-n54/` (60f43006), n53, v0.1/.

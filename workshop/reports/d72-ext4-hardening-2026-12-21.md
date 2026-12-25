@@ -222,13 +222,13 @@ tools/d72-fsprobe.sh`.
 
 ## 9. Run incidents (for the record)
 
-- `git push` rejected mid-run (A-172 landed as `a899c3c`); resolved with
+- `git push` rejected mid-run (A-172 landed as `673de4f`); resolved with
   `pull --rebase`; A-172 acked in the status block same run.
 - fsprobe launch failed twice on shell `cd`-precedence (backgrounded list
   swallowed the `cd`; second launch ran from `~`); fixed with absolute paths —
   both probe runs completed.
 - The suite's original x86 section had two bugs (selftest used the unpatched
-  v6 override; no trial run after the selftest). Fixed in `9300d51` (one-line
+  v6 override; no trial run after the selftest). Fixed in `bc7fde0` (one-line
   variant + standalone `tools/d72-run-x86-leg.sh`); the leg's results above
   come from the fixed runner.
 - x86 f/2–f/3 transient 0-byte consoles (§3) — no action needed beyond

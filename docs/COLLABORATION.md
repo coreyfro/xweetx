@@ -33,7 +33,7 @@ In the v0.1 image (the `v02chat` flavour; fragments verified in-tree 2026-12-23)
 | telepathy-gabble | 0.16.7 (+ bundled wocky, in-tree) | `BR2_PACKAGE_TELEPATHY_GABBLE=y` in `sugar-v02chat.fragment:70` (B6) |
 | Avahi | 0.8 | `BR2_PACKAGE_AVAHI=y` + `BR2_PACKAGE_AVAHI_DAEMON=y` in `board/common/packages.fragment:61-62` |
 
-Rootfs cost of the chat stack over v02: **+1,556,480 B (+1.48 MiB)** (B6 report, measured). Kernel cost of the multicast fix (N47, merged at `2ac6ac7`, A-201): **+8,192 B bzImage (+0.145% ship-shape)**, resident delta at the harness noise floor (arm-mean +42 kB, MemTotal −8 kB static), `CONFIG_IP_MULTICAST=y` in `board/xo1/linux-6.18.config:760` — so the v0.1-line kernels already carry it. In-guest discriminator: `/proc/net/igmp` present iff the multicast kernel (N47 §4).
+Rootfs cost of the chat stack over v02: **+1,556,480 B (+1.48 MiB)** (B6 report, measured). Kernel cost of the multicast fix (N47, merged at `a21c4c9`, A-201): **+8,192 B bzImage (+0.145% ship-shape)**, resident delta at the harness noise floor (arm-mean +42 kB, MemTotal −8 kB static), `CONFIG_IP_MULTICAST=y` in `board/xo1/linux-6.18.config:760` — so the v0.1-line kernels already carry it. In-guest discriminator: `/proc/net/igmp` present iff the multicast kernel (N47 §4).
 
 Modern Sugar reaches Telepathy through GObject introspection (`gi.repository.TelepathyGLib 0.12` — every sharing activity imports exactly this, §5). The classic 0.96 yardstick track (`package/sugar`, python2-telepathy) is frozen and is **not** a sharing target for v0.2.
 
@@ -209,7 +209,7 @@ Notes that matter for the design:
 | Item | Cost | Status |
 |---|---|---|
 | Telepathy stack in rootfs | +1.48 MiB (B6) | In v0.1 already |
-| Multicast kernel option | +8 KB bzImage (+0.145%); resident at noise floor (N47) | Merged (`2ac6ac7`, A-201), in v0.1 |
+| Multicast kernel option | +8 KB bzImage (+0.145%); resident at noise floor (N47) | Merged (`a21c4c9`, A-201), in v0.1 |
 | One active shared session (Chat measured) | +430 kB resident over idle (0.17% of MemTotal; N47) | Runtime only |
 | New code for v0.2 sharing | **zero** (N46 arc changed no image/source) | — |
 | Remaining work | K30 on hardware (owner-gated via O22); §4.5 deployment rule; optional §8 decisions | — |

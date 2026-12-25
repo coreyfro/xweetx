@@ -21,8 +21,8 @@ this run verified completion, re-ran the A-60 check independently, and closes th
 
 - F2: TurtleBlocks GTK3 clipboard fix (A-58/A-59) — `package/sugar-activity-turtleart/0001-…patch`.
 - A-60: python3 `0014-traceback-import-_colorize-lazily.patch` (lazy `_colorize`).
-- A-58 addendum (cfad9a9): `nmcli` + `nmtui` (BR2_PACKAGE_NETWORK_MANAGER_CLI+TUI).
-- FRESH=1 was required, not optional: cfad9a9 postdates the 43701aae build's recorded
+- A-58 addendum (c9f8d0d): `nmcli` + `nmtui` (BR2_PACKAGE_NETWORK_MANAGER_CLI+TUI).
+- FRESH=1 was required, not optional: c9f8d0d postdates the 43701aae build's recorded
   `.config.built`, so build.sh's config-drift guard exits 5 on incremental; FRESH makes the
   A-60 dirclean set (turtleart + network-manager + python3) implicit — all three rebuilt from
   patched source (launch script header records this).
@@ -70,7 +70,7 @@ level. The patch is in the compiled image.
 ## 5. Next
 
 N3 (board, P1 BUILD): the same set for xo4v02 — `FRESH=1 DEDICATED=1 tools/build-xo4.sh v02`
-(config drift: cfad9a9 also postdates the 06491f01 build's recorded config), then
+(config drift: c9f8d0d also postdates the 06491f01 build's recorded config), then
 `scripts/mk-xo4-sdimage.sh ~/Build/Apps/buildroot xo4v02` (BUILDROOT_DIR first — the cron-1030
 reversed-args pitfall), check-elf xo4 is in-script, A-60 check on the xo4 tree's traceback.pyc.
 `output/sdimage-xo4` (40355d84…, the first-boot image) is NEVER touched. New sha = CANDIDATE too.

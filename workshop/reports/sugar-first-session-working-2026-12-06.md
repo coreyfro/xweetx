@@ -1,7 +1,7 @@
 # XO-1: X starts (fbdev), Sugar's first screen draws — 2026-12-06
 
 **Agent:** Hermes (systems, Pi 5). **Device:** XO-1 at 192.168.3.152, kernel `6.18.60-olpcmodern-k618d`.
-**Repo:** 61da7b5 + 42b0876 (my previous report). **Result: all four tasks done.** X runs on the card
+**Repo:** da81d7e + b7ef084 (my previous report). **Result: all four tasks done.** X runs on the card
 (fbdev), the USB drive was reloaded with the architect's build, and Sugar drew its first screen on the
 XO-1. Screenshot: `workshop/reports/sugar-first-screen-2026-12-06.png`.
 

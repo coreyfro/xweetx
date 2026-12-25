@@ -16,7 +16,7 @@ rebuild is kicked off behind it.
   installed to target (log lines 16019-16025).
 - Target activities: Calculate, Chat, Maze, Memorize, Paint, TurtleBlocks, **Write** (7).
 - Target abiword plugins: `loadbindings.so`, `opendocument.so`, `openxml.so` — exactly the
-  requested minimal set; rsvg dropped (wall #7 fix, a6a1dfb).
+  requested minimal set; rsvg dropped (wall #7 fix, 98791c8).
 - Gates, all PASS (log tail):
   - check-elf: 529 ELF files scanned; SSE problems 0; half-float imports 0; 3DNow! 0
   - import probe: OK
@@ -32,16 +32,16 @@ rebuild is kicked off behind it.
 
 | # | Died on | Fix | Commit |
 |---|---------|-----|--------|
-| 1 | glib2 dependency token in gsf.mk/wv.mk | libglib2 token + explicit select | 64a5451 |
-| 2 | abiword autoreconf (ACLOCAL_AMFLAGS) | align with AC_CONFIG_MACRO_DIRS | 602895d |
-| 3 | boost missing (3rd unconditional dep) | BR2_PACKAGE_BOOST header-only | dd29f1d |
-| 4 | goffice go-combo-box.c:176 (GCC 14 G_OBJECT cast) | 0001 patch, implicit upconvert | d19ab09 |
-| 5 | ut_jpeg.cpp:105 boolean/enum (GCC 14) | 0002 patch, static_cast<boolean>(1) | 83d7717 |
-| 6 | xap_Dialog.cpp window-name buffer | 0003 patch, NUL-init + --disable-default-plugins | cf0c5a9, 17980e2 |
-| 7 | rsvg plugin (plugin.m4 blanks RSVG under gtk) | drop rsvg from --enable-plugins | a6a1dfb |
+| 1 | glib2 dependency token in gsf.mk/wv.mk | libglib2 token + explicit select | e1438d0 |
+| 2 | abiword autoreconf (ACLOCAL_AMFLAGS) | align with AC_CONFIG_MACRO_DIRS | 80d3ca2 |
+| 3 | boost missing (3rd unconditional dep) | BR2_PACKAGE_BOOST header-only | 507f11b |
+| 4 | goffice go-combo-box.c:176 (GCC 14 G_OBJECT cast) | 0001 patch, implicit upconvert | c3b6414 |
+| 5 | ut_jpeg.cpp:105 boolean/enum (GCC 14) | 0002 patch, static_cast<boolean>(1) | 6ebe6f4 |
+| 6 | xap_Dialog.cpp window-name buffer | 0003 patch, NUL-init + --disable-default-plugins | 8fa7b74, 97f78b2 |
+| 7 | rsvg plugin (plugin.m4 blanks RSVG under gtk) | drop rsvg from --enable-plugins | 98791c8 |
 | 8 | — GREEN 16:56 — | — | — |
 
-Record correction carried from the 16:52 status: cf0c5a9's earlier "fully rebuilt green" overclaimed
+Record correction carried from the 16:52 status: 8fa7b74's earlier "fully rebuilt green" overclaimed
 (the 16:21 stamps installed only opendocument.so + openxml.so); attempt 8 is the first run that built
 the whole stack past every wall, so the table above rests on attempt 8's log alone.
 

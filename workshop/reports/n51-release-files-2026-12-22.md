@@ -4,7 +4,7 @@
 
 ## Identity
 
-- Release commit (source tar): `f397c54ebbfafbe8785699daa7bec5d35e2609e6` — the exact tree the N37 image was built from (worktree `~/Build/Apps/xweetx-n37`, build inputs sha-verified both ends). It is an ancestor of current main; the docs-only diff since (14 files, reports + mailbox) touches zero build inputs.
+- Release commit (source tar): `66d3da3acf0717305da53f89286695ec801624be` — the exact tree the N37 image was built from (worktree `~/Build/Apps/xweetx-n37`, build inputs sha-verified both ends). It is an ancestor of current main; the docs-only diff since (14 files, reports + mailbox) touches zero build inputs.
 - Image: `beetx-v02chat-xo1.img`, sha256 `34a8f259cbe40d5399cde19cb798c1d8ad34a76a7e9bdaae755d429a3d5756a6` (preserved dir `sdimage-v02chat-34a8f259`, named by image sha8 per A-142 §2; `sha256sum -c` re-verified before compressing).
 
 ## Artifacts
@@ -22,7 +22,7 @@ Decompressed image size: 2,017,460,224 bytes (round-trip proven below).
 
 1. **img.xz** — byte copy of the preserved image, then `xz -9 -T0`. The row says xz -9; `-T0` (16 threads) is a cron-1930 wall-clock choice — fidelity is proven by the exact round-trip hash, not by the ratio. The 23.7x ratio is legitimate: the image carries large zero-padded regions, and the decompressed sha equals the original exactly.
 2. **source.tar** (2,564 entries):
-   - `xweetx-v0.1-source/xweetx-f397c54e/` — `git archive` of the release commit minus `workshop/reports/` and `workshop/history/` (git 2.47+ exclude pathspec; leak check printed 0), 883 entries. Carries the whole patch set (`patches/global`, `patches/buildroot`, `patches/linux-xo1-7/0001-0003`), our out-of-tree packages (`package/`), board fragments, defconfigs, scripts, tools.
+   - `xweetx-v0.1-source/xweetx-66d3da3a/` — `git archive` of the release commit minus `workshop/reports/` and `workshop/history/` (git 2.47+ exclude pathspec; leak check printed 0), 883 entries. Carries the whole patch set (`patches/global`, `patches/buildroot`, `patches/linux-xo1-7/0001-0003`), our out-of-tree packages (`package/`), board fragments, defconfigs, scripts, tools.
    - `xweetx-v0.1-source/legal-info/` — the N37 build's full `make legal-info` output (`output/xo1-v02chat/legal-info`): `sources/` (188 target-package archives + applied patches + `series`), `licenses/`, `host-sources/`, `host-licenses/`, `manifest.csv`, `host-manifest.csv`, `buildroot.config`, `legal-info.sha256`. 1,679 entries.
    - `RELEASE-SOURCE-NOTES.md` — provenance: identities, kernel-slot source mapping (6.18.70 tarball in `legal-info/sources/linux-6.18.70/`; the k74 slot is upstream 7.4 + `patches/linux-xo1-7/0001-0003` from the repo, built via `scripts/build-alt-kernel.sh` — not a Buildroot package, so no legal-info entry), and the Buildroot 2026.02.3 upstream URL + our patch-application path (`tools/apply-buildroot-patches.sh`).
    - Rebuild note: the first attempt (tar sha `ad0c9314…`, 19:42) extracted the repo FLAT (git archive has no prefix), mismatching the notes; rebuilt nested (staging dir `~/n51-staging-20261222b`). Nothing shipped between; the superseded sha is recorded here for the record only.

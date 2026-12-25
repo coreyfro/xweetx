@@ -32,7 +32,7 @@ BR2_PACKAGE_IMLIB2_PNG=y
 # salut (link-local) + MC 5 + AccountManager are already in the v02 base.
 # B6b (A-41, 2026-12-14): this flavour is the next card candidate -- v02 + Chat +
 # audio. It carries A-39's gst1-plugins-good block (bottom of this file, verbatim
-# from 0d07990; this fragment predates it) and scripts/mk-v02-sdimage.sh v02chat
+# from c748dd0; this fragment predates it) and scripts/mk-v02-sdimage.sh v02chat
 # writes its card image to output/sdimage-v02chat/beetx-v02chat-xo1.img with its
 # own SHA256SUMS. output/sdimage-v02/ stays the owner's write source until an
 # image carries this and passes C7 on a card (A-33 pattern). The v02 header
@@ -224,7 +224,7 @@ BR2_PACKAGE_SUGAR_ACTIVITY_TERMINAL=y
 BR2_PACKAGE_EVINCE=y
 # libhandy: Evince's unconditional configure dep (used only by the shell/previewer we disable;
 # packaged because meson requires it at configure time -- see package/libhandy/). Staging-enabled
-# (ee05194) so evince's meson finds libhandy-1.
+# (9bf1f4f) so evince's meson finds libhandy-1.
 BR2_PACKAGE_LIBHANDY=y
 # poppler 25.10 (buildroot's own package): the PDF backend's poppler-glib (ENABLE_GLIB=ON by
 # default; >= 22.05 as evince requires). No Poppler-Qt, per the item ("no Poppler-Qt").
@@ -260,7 +260,7 @@ BR2_PACKAGE_JPEG=y
 BR2_PACKAGE_LIBJPEG=y
 BR2_PACKAGE_BOOST=y
 
-# --- B6b (A-41, 2026-12-14): A-39's autoaudiosink block, verbatim from 0d07990 ---
+# --- B6b (A-41, 2026-12-14): A-39's autoaudiosink block, verbatim from c748dd0 ---
 # v02chat = v02 + Chat + audio (A-41). A-39 added these lines to sugar-v02.fragment
 # after this fragment was cut; same block, same rationale (C7(b) option A:
 # autoaudiosink for Memorize/Speak/Measure/TamTam -- sugar3 speech.py:412 hardcodes

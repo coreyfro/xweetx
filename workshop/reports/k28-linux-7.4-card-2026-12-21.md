@@ -104,7 +104,7 @@ again** (card healthy at session end).
   corroboration the owner can do any time (§7).
 
 ## 7. Owner legs — WHAT RAN, WHAT REMAINS (updated post-session with the owner's
-## bench report relayed by the architect, commits 35ae8d0 + 741175a)
+## bench report relayed by the architect, commits ac75639 + 40536d4)
 
 The owner stayed at the bench through the session and performed the lid and brightness
 legs live. Their report (architect's chat, ~11:00–11:20 PST window per the TASKS row) plus
@@ -144,7 +144,7 @@ less well. Under either kernel the machine stayed responsive with no suspend sto
 ### 7.3 Brightness keys — DONE, "worked" per the owner; independently corroborated on 7.4
 
 Owner: down 3×4 (12 presses, slowly), then up 3×5 (15), and **the brightness keys worked**
-(741175a). Attribution carries the same caveat as §7.2 (most likely the 7.4 window).
+(40536d4). Attribution carries the same caveat as §7.2 (most likely the 7.4 window).
 Independently: the .93 head start already established **brightness keys WORK on 7.4** on a
 second XO-1 (A-196, owner ~08:30 PST, `uname`-confirmed 7.4) — so the A-174 finding
 (7.3's unknown atkbd codes 0xf9/0xee) is answered for 7.4 regardless of the .152

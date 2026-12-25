@@ -9,9 +9,9 @@ kernels: 6.18.68 LTS (default boot) and 7.3.9 stable (O game key at power-on, or
 
 | Commit | Content |
 |---|---|
-| `2c64d03` | Pin bump 6.18.66 → 6.18.68: `scripts/mkdefconfig.sh` KVER default, regenerated `configs/xo1_defconfig` + `configs/xo4_defconfig` (version line only), regenerated `board/xo1/linux-6.18.config`, `tools/xo-image-check.sh` accepts both v0.1 kernels (`6.18.68*|7.3.9-olpcmodern-k*`) |
-| `9d9a78e` | `scripts/build-alt-kernel.sh`: Buildroot-exact patch flags `-F0 -g0 -p1` (A-130) + `ALT_KERNEL_HOST_DIR` override (smarty's flavour toolchain lives at `output/xo1-v02chat/host`, not `output/xo1/host`) |
-| `419cb01` | Two-kernel image wiring: `scripts/mk-v02-sdimage.sh` (v02chat), `xo-kernel` FIRST_CLASS rule + `etc/xo-kernel.conf`, `scripts/test-xo-kernel.sh` +6 checks, module-mode normalisation in build-alt-kernel.sh |
+| `53e13e1` | Pin bump 6.18.66 → 6.18.68: `scripts/mkdefconfig.sh` KVER default, regenerated `configs/xo1_defconfig` + `configs/xo4_defconfig` (version line only), regenerated `board/xo1/linux-6.18.config`, `tools/xo-image-check.sh` accepts both v0.1 kernels (`6.18.68*|7.3.9-olpcmodern-k*`) |
+| `28e1edf` | `scripts/build-alt-kernel.sh`: Buildroot-exact patch flags `-F0 -g0 -p1` (A-130) + `ALT_KERNEL_HOST_DIR` override (smarty's flavour toolchain lives at `output/xo1-v02chat/host`, not `output/xo1/host`) |
+| `de3a3fd` | Two-kernel image wiring: `scripts/mk-v02-sdimage.sh` (v02chat), `xo-kernel` FIRST_CLASS rule + `etc/xo-kernel.conf`, `scripts/test-xo-kernel.sh` +6 checks, module-mode normalisation in build-alt-kernel.sh |
 
 ## Design decisions (and why)
 
@@ -61,8 +61,8 @@ kernels: 6.18.68 LTS (default boot) and 7.3.9 stable (O game key at power-on, or
 ## Build execution (smarty)
 
 - **Mirror sync**: smarty's GitHub auth is broken (fetch fails) and smarty cannot
-  resolve/reach agent.local — synced via **git bundle over scp** (`563ecef..main`,
-  49 KB) + `git merge --ff-only FETCH_HEAD`; mirror now at `419cb01`. (Owner-level
+  resolve/reach agent.local — synced via **git bundle over scp** (`3098975..main`,
+  49 KB) + `git merge --ff-only FETCH_HEAD`; mirror now at `de3a3fd`. (Owner-level
   fix for smarty's GitHub key when convenient; not blocking.)
 - **dl seed**: `linux-6.18.68.tar.xz` (155,608,740 B) downloaded directly from
   kernel.org v6.x into smarty's `buildroot/dl/`, sha256 verified against
@@ -80,7 +80,7 @@ kernels: 6.18.68 LTS (default boot) and 7.3.9 stable (O game key at power-on, or
   `~/Build/Apps/build-logs/n31-alt-2026-12-19.log`.
 - **Stage 2 — FRESH v02chat build**: chained via `~/n31-watcher.sh` (waits for stage 1
   green, then launches; never launches on a failed stage 1; 5 h deadline). Launcher
-  `~/launch-n31.sh` (A-55 pattern: flavour constant; guards — mirror contains `419cb01`,
+  `~/launch-n31.sh` (A-55 pattern: flavour constant; guards — mirror contains `de3a3fd`,
   alt-kernel tar+sha valid, dl seeded, no inference server, ≥30 GB RAM, ≥100 GB disk;
   `FRESH=1 DEDICATED=1` → -j12, MemoryMax 24G). Launched 04:34:52 PST; guards all
   green; `FRESH=1` wiped `output/xo1-v02chat` (the preserved `sdimage-v02chat-3866c50c`
@@ -134,7 +134,7 @@ exactly 13 .ko incl. `updates/olpc_dcon.ko`, `.xo-tag`=`73d61`). **VM:** normal 
 **4. VM proof per kernel — QEMU on smarty, booted from the SHIPPED image bytes** (the
 shipped kernels carry no virtio/ATA but do carry USB_STORAGE + EHCI_PCI + FAT, so the proof
 attaches the real rootfs/boot images over usb-storage; `tools/vxo.sh` gained additive knobs
-`VXO_IF`/`XO_ROOT`/`VXO_BOOTUSB` for this — commits `9fe7fde` + `5d2ca43`, defaults reproduce
+`VXO_IF`/`XO_ROOT`/`VXO_BOOTUSB` for this — commits `2465e62` + `4684a94`, defaults reproduce
 the old virtio path exactly, verified by an arg-construction test). Serial console driven via
 a chardev socket; guest login per the documented bench rule (root/`olpc`, HERMES-START
 "RULES THAT BITE" exception). Evidence logs: smarty `~/n31-proof/{boot-capture,legA-evidence,

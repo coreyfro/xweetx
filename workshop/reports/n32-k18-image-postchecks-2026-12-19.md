@@ -7,8 +7,8 @@ diff vs 199f048b = exactly the staged changes.**
 
 ## Build
 
-- Branch `n32-k18-test-flavour` @ `c5ef8603cfc28c1278496834101a1918695e700a`
-  (sha8 `c5ef8603`), worktree smarty `~/Build/Apps/xweetx-n32`, inputs
+- Branch `n32-k18-test-flavour` @ `49f68fab9769b032ba732e50a54ca959829356df`
+  (sha8 `49f68fab`), worktree smarty `~/Build/Apps/xweetx-n32`, inputs
   sha-verified both ends at launch (post-build.sh `26dc3f33…`, 0012 `fdf1fce2…`).
 - Launched 22:52:21Z, FRESH DEDICATED `-j12`, launcher `~/launch-n32.sh`
   (guards: HEAD / D38 marker / 0012 / alt-kernel tarball all green).
@@ -28,7 +28,7 @@ diff vs 199f048b = exactly the staged changes.**
 - sha256 `ed871354d317e09caf78b349646bde68f5fe53ad03796b06dd75c4cbe90b9523`
 - **Preserved:** smarty `output/sdimage-k18-ed871354/` (full copy incl.
   SHA256SUMS; **renamed 2026-12-19 per A-142 §2** — dir named by the image
-  sha8 `ed871354`; the old name `sdimage-k18-c5ef8603` used the tree/branch
+  sha8 `ed871354`; the old name `sdimage-k18-49f68fab` used the tree/branch
   sha); `sha256sum -c SHA256SUMS` re-verified **OK** this run, and again
   after the rename.
 - Root password: buildroot re-salted the shadow entry; perl
@@ -111,7 +111,7 @@ packaging quirk, present in 199f048b too, not introduced by N32.
 S49sshkeys comment** (plus fully explained nondeterministic rebuild
 artifacts). N32 = the K18 test flavour as specified. **O18 unblocked**: the
 owner can write the K18 card from `output/sdimage-k18-ed871354/`
-(renamed per A-142 §2; old name `sdimage-k18-c5ef8603`) whenever
+(renamed per A-142 §2; old name `sdimage-k18-49f68fab`) whenever
 convenient.
 
 ## Evidence locations (smarty)

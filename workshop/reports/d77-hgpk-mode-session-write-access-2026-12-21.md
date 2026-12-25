@@ -83,7 +83,7 @@ start state (root:root 644, sudo-created). **11 test groups, 41 checks,
 - T11 rule-file content check
 
 Patch mechanics: generated from a scratch git repo (modes recorded
-755/755/644); `git apply --check` clean against main `f70c5b8`.
+755/755/644); `git apply --check` clean against main `4f93ccb`.
 
 ## 5. NOT tested — and the residual gap (recorded, not decided)
 

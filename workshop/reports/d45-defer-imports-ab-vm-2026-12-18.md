@@ -25,8 +25,8 @@ on this path); the card gain is a later K row and needs hardware.
 ## 1. What was deferred (the patch)
 
 `patches/ask/sugar3-0012-defer-the-journal-and-view-source-imports-past-the-first-window.patch`
-(commit `fa02078`, sha256 `fdf1fce2df5b9b140362469afd12bf0bd447670ca790fb09d6c18b1cdb24e74f`,
-identical on both ends; v1 was `e171094`, superseded — see §3).
+(commit `006d8b5`, sha256 `fdf1fce2df5b9b140362469afd12bf0bd447670ca790fb09d6c18b1cdb24e74f`,
+identical on both ends; v1 was `22bc286`, superseded — see §3).
 
 Four top-level imports move into the single function that uses each:
 
@@ -176,9 +176,9 @@ the K-row gain must come from a hardware A/B if the architect wants card numbers
 
 ## 6. State left behind
 
-* Repo: patch v2 committed + pushed (`fa02078`), under `patches/ask/` per A-113 —
+* Repo: patch v2 committed + pushed (`006d8b5`), under `patches/ask/` per A-113 —
   **not** wired into any recipe/flavour (none before R1). v1 remains in history
-  (`e171094`) as the pre-finding draft.
+  (`22bc286`) as the pre-finding draft.
 * smarty: `~/vxo-d40/` copy left in **control state** (all 8 originals restored,
   sha-verified against `~/d45/orig/SHA256SUMS`; arm-state file = `control`), ready
   for D43. Harness + artifacts: `~/d45/` (driver, orig/inject trees, w4/w5/t-v2a/b/c

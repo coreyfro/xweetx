@@ -48,7 +48,7 @@ Sugar (0.122 / Python 3.14 / GTK 3, no OpenGL), Sugar shell jarabe.main pid 3977
   requires the (missing) zlib module` (the BEETX Python build had no zlib); exited status 1
   (pid 8256). Sugar showed "Memorize failed to start." The earlier face.py speech fix (espeak/
   Gst) DID work (now a non-fatal log line), but zlib is a separate fatal crash. **Fixed in
-  attempt 23** (Instruction 34, commit a352f8f: `BR2_PACKAGE_PYTHON3_ZLIB` +
+  attempt 23** (Instruction 34, commit ff7e77a: `BR2_PACKAGE_PYTHON3_ZLIB` +
   `BR2_PACKAGE_PYTHON3_DECIMAL` in the fragment; the probe imports zlib and _decimal and does a
   zlib compress round-trip). Re-test queued for attempt 23.
 - **TurtleBlocks:** longest draw lag (~18.7 s). First drag opened the block palette; second drag

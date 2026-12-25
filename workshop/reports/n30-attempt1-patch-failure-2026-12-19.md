@@ -2,7 +2,7 @@
 
 Run: cron-0201. Build: `xo1-v02chat` (v0.1 respin) on smarty, tmux `n30`, launched cron-0101
 09:07:09 UTC, died 01:46:17 PST (~39 min in) at `sugar3-datastore 0.122 Patching`.
-Fix commit: `563ecef`. Attempt 2: tmux `n30b`, log `~/Build/Apps/build-logs/n30-attempt2-2026-12-19.log`.
+Fix commit: `3098975`. Attempt 2: tmux `n30b`, log `~/Build/Apps/build-logs/n30-attempt2-2026-12-19.log`.
 
 ## 1. What failed
 
@@ -30,7 +30,7 @@ Buildroot applies package patches with **zero fuzz**:
 trailing context. **0001 inserts three lines (D47 batching comments + `end_rebuild_batching()`)
 between exactly those two lines**, destroying the adjacency. Under `-F0` that is fatal.
 
-The historical "applies clean after 0001" claims (D49 `5264b78`, D52 `3c858a7`, the patch's own
+The historical "applies clean after 0001" claims (D49 `6ef23ee`, D52 `8550c18`, the patch's own
 VERIFIED note) were all produced with patch's **default fuzz (2)** — plain `patch -p1` prints
 "Hunk #2 succeeded at 243 with fuzz 1 (offset 2 lines)" and exits 0, which reads as "clean"
 unless you check for the fuzz message. Reproduced locally on the exact tarball the build used

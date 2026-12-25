@@ -10,7 +10,7 @@ Evidence dir: `workshop/reports/k11-d13-captures-2026-12-15/` (6 fb PNGs + `cere
 | Row | Verdict | Evidence |
 |---|---|---|
 | Nine activities launch/save | PASS (carried) | K10 9/9 on this same card **and same boot** (boot_id identical); no regressions observed during ceremony work |
-| TB paste | PASS | cron-2030, commit `f98c4c5`: clipboard-served `card-01.tb` pasted into TurtleBlocks, entry `81ae9dd5` updated in place 8196→8389 B |
+| TB paste | PASS | cron-2030, commit `25c346f`: clipboard-served `card-01.tb` pasted into TurtleBlocks, entry `81ae9dd5` updated in place 8196→8389 B |
 | nmcli/nmtui present | PASS | `/usr/bin/nmcli` + `/usr/bin/nmtui` on card (verified this run) |
 | **Key Dialog closes after 120 s** (D13 hardware proof) | **FAIL — root cause below** | attempts 1–2: zombie dialogs, `fb-att1-dialog.png` / `fb-att1-after.png` / `fb-pre2.png`; sa.log shows GetSecrets with **no CancelGetSecrets ever sent** |
 | Join succeeds with psk supplied in-window | PASS | attempt 3: 30→60→50→70→100 ACTIVATED, DHCP `10.42.0.209`, station `00:17:c4:0d:43:29` at robot-ap; `fb-a3-final.png` = clean Neighborhood, no dialog |

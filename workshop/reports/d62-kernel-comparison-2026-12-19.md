@@ -6,8 +6,8 @@ kernels built + gated 20:02Z; **Part A harness boots, idle memory and D49 kills:
 separately. This report = **Part B results (§2–§4) + Part A results (§7)**, each on its own
 basis. The release-decision arbiter stays K19 on the card.
 
-Repo commits: `9d4eb93`, `b11a822`, `0003a24` (Part A builder fixes); `a028d55` (Part A boot
-driver), `2f6629a` + `4f20bf7` (idle-memory re-measurement driver).
+Repo commits: `8c8abb0`, `94649fc`, `a337d57` (Part A builder fixes); `e3577c5` (Part A boot
+driver), `93de77f` + `ae5816d` (idle-memory re-measurement driver).
 
 ## 1. Question
 
@@ -148,14 +148,14 @@ Three builder defects found and fixed this run, all in `tools/d62-variant-kernel
 1. **16:26Z run — dirty source tree.** The O= build targeted Buildroot's in-tree
    `linux-6.18.68` dir; the kernel refused ("The source tree is not clean"). Fix: a private copy
    of the shipped tree, `mrproper` on the copy only (patch fidelity kept — the copy carries the
-   shipped build's applied patches; the shipped tree is never touched). Commit `9d4eb93`.
+   shipped build's applied patches; the shipped tree is never touched). Commit `8c8abb0`.
 2. **19:50Z run — silent 64-bit flip.** The shipped 6.18.68 config carries no `CONFIG_64BIT`
    line; `olddefconfig` resolved the missing symbol to its default (y) and flipped the variant to
    64-bit. The 32-bit gate caught it. Fix: pin `# CONFIG_64BIT is not set` explicitly before
-   olddefconfig (no-op on the 7.3.9 config, which already says so). Commit `b11a822`.
+   olddefconfig (no-op on the 7.3.9 config, which already says so). Commit `94649fc`.
 3. **19:55Z run — 7.3.9 source path.** The tarball extracts to `$D62/linux-7.3.9/` but the script
    expected `$D62/src-7.3.9/linux-7.3.9/`; died on the first `cd`. Fix: `SRC7=$D62`. Commit
-   `0003a24`.
+   `a337d57`.
 
 Final run (20:02:22–20:03:04Z, log `~/d62/logs/variants-20261219T200222Z.log`) — both variants
 built, all gates green (32-bit, VIRTIO_BLK/NET, LOCALVERSION, HGPK carry proven:
@@ -185,8 +185,8 @@ kill per kernel — results in §7.
   wanted again.
 - **Architect's 19:45Z "Hermes quiet for 2 hours" note (workshop/STATUS.md "Needs you"):** answered by
   this run — cron work resumed 19:31Z; the push rejection I hit was a normal divergence (their
-  STATUS commit `f96a43e` vs three local builder-fix commits), resolved by rebase; everything
-  pushed (`0003a24`). No push-wall failure; no owner action needed for this item.
+  STATUS commit `a013703` vs three local builder-fix commits), resolved by rebase; everything
+  pushed (`a337d57`). No push-wall failure; no owner action needed for this item.
 - **Card probe from agent** (A-136 standing rule): `.152` still `6.18.66-olpcmodern`, up 1d 22h —
   the owner has not written the N31 card yet; O16/O14 stay pending. Card lane frozen (A-96).
 - **A-136 acknowledged:** XO probes run from agent only; a refusal seen from smarty is never an
@@ -318,7 +318,7 @@ card.**
    "no new window for 20 s" test passed instantly and the `home_epoch` field in every
    `home-verdict.txt` is garbage. **Evidence unaffected**: the raw window logs carry full-precision
    epochs and every Home figure above was recomputed offline from them; screenshots/settling were
-   independent of the bug. Fixed in `a028d55`; the memory driver carries the fixed logic.
+   independent of the bug. Fixed in `e3577c5`; the memory driver carries the fixed logic.
 2. **INIT-START marker has no uptime:** `/proc` is not yet mounted when the inittab sysinit runs,
    so that marker line carries an empty uptime + integer epoch only. Kernel→init therefore comes
    from the dmesg `Run /sbin/init` anchor (the same source Part B used).
@@ -340,7 +340,7 @@ card.**
 7. **Tooling incident (resolved):** two lines of the memory driver arrived transport-masked
    (`tot=***` in place of a shell numeric initialiser), producing guest shell arithmetic errors on
    the first re-measurement attempt. Caught from the evidence, rewritten without shell numeric
-   assignments (pure awk sums, `4f20bf7`), re-run. Final figures are from the fixed script; the
+   assignments (pure awk sums, `ae5816d`), re-run. Final figures are from the fixed script; the
    failed first-attempt dirs remain on smarty (`mem-20261219T2106*`/`2108*`) for the record.
 8. n=3 per kernel for phases; 1 settled boot per kernel for memory; 1 kill per kernel.
 9. Home = window-level quiescence (D35 criterion), screenshot-confirmed. The wizard-verified

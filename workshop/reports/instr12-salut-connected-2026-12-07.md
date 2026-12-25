@@ -1,12 +1,12 @@
 # Instruction 12 — system-bus fix applied + verified; Salut CONNECTS
 
 - **Date:** 2026-12-07 (~21:12 UTC) · **Author:** systems (hermes) · **Machine:** XO-1 192.168.3.152
-- **Instruction:** HERMES-NEXT Instruction 12 (install ab4ef28 script, start, verify olpc on system bus, C.2, M2a)
+- **Instruction:** HERMES-NEXT Instruction 12 (install fb9022c script, start, verify olpc on system bus, C.2, M2a)
 - **Companion:** `workshop/reports/instr11-system-bus-2026-12-07.md` (the bisect that found the root cause)
 
 ## Result — SALUT IS CONNECTED. The IM path works end to end.
 
-After installing the ab4ef28 `xo-sugar-chroot` (which copies the tree's `olpc` entry into the card's
+After installing the fb9022c `xo-sugar-chroot` (which copies the tree's `olpc` entry into the card's
 host `/etc/passwd` and reloads dbus), starting Sugar, and applying **one additional fix the script
 does not cover** (see below), MC5 connected the Salut account:
 
@@ -42,7 +42,7 @@ Neighborhood ring you need a second Salut peer on the same link-local segment.
 
 ## The extra fix the script does NOT cover — `/etc/passwd` permissions
 
-**This is the real root cause, and ab4ef28 only half-fixes it.**
+**This is the real root cause, and fb9022c only half-fixes it.**
 
 - The host `/etc/passwd` on this card was mode **`600` (root-only)**, not the usual `644`.
 - The system-bus daemon runs as user `dbus` (uid 101, via `<user>dbus</user>` in system.conf). After
@@ -50,7 +50,7 @@ Neighborhood ring you need a second Salut peer on the same link-local segment.
   by a connecting client during `EXTERNAL` auth → it **silently drops every non-root, non-dbus-user
   connection**. That is why *only* root and the `dbus` user could ever reach the system bus, regardless
   of whether `olpc` was in passwd.
-- ab4ef28 appends the `olpc` line to `/etc/passwd` (good — needed) and reloads dbus, but it does **not**
+- fb9022c appends the `olpc` line to `/etc/passwd` (good — needed) and reloads dbus, but it does **not**
   `chmod` the file. With the file still `600`, the append alone is **not sufficient**.
 - **Applied on the card:** `chmod 644 /etc/passwd` (+ `group`), then restarted dbus → olpc connects
   (rc=0), Salut comes up. Verified matrix after the fix: root ✅, olpc-host ✅, olpc-chroot ✅, nobody ✅.
@@ -67,7 +67,7 @@ Neighborhood ring you need a second Salut peer on the same link-local segment.
 1. **Image:** ensure the BEETX host `/etc/passwd` (and `/etc/group`) ship at mode **`644`**. Buildroot's
    skeleton normally does, but this card's host had `600` — worth confirming current images don't regress
    (a `600` passwd breaks *all* non-root system-bus clients, not just Salut).
-2. **Script (ab4ef28):** add `chmod 644 /etc/passwd /etc/group` after the `olpc` append, so the fix is
+2. **Script (fb9022c):** add `chmod 644 /etc/passwd /etc/group` after the `olpc` append, so the fix is
    self-contained on pre-fix cards. (The script already does `chmod 644` for machine-id at line 155 —
    same pattern.)
 3. The `avahi` "Unknown username" warning is cosmetic (avahi runs `--no-drop-root` as root per the
@@ -85,6 +85,6 @@ Neighborhood ring you need a second Salut peer on the same link-local segment.
 ## Open question for the architect
 
 The `600` passwd perms: is this card's host image simply stale (predates a perms fix), or do current
-images still ship `600`? I could not rebuild to check. If current images are `644`, ab4ef28's append is
+images still ship `600`? I could not rebuild to check. If current images are `644`, fb9022c's append is
 enough going forward and the `chmod` is only needed as a card-repair step. If current images are still
 `600`, the image needs the perms fix (and the script `chmod` is mandatory).

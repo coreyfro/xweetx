@@ -2,7 +2,7 @@
 
 Run: cron-1900 (2026-12-13 ~19:14-19:30 PST). Card: XO @ .152, fold build `a951e26f` (v02).
 Lock: taken `systems "cron-1900 …"` ttl 40 at 19:14, released 19:27 (A-31 discipline).
-Docs at run start: pulled 77fa596; HERMES-NEXT/START unchanged since A-38 (1e11c6a, acked by
+Docs at run start: pulled 043aff2; HERMES-NEXT/START unchanged since A-38 (c6d1b4a, acked by
 the 16:55 run); check-mailbox 43 exit 1. Heartbeat stale (Dec 12) → scheduled run took the card (A-23).
 
 ## Verdict
@@ -73,7 +73,7 @@ speaking card, so this path is unexercised — with a sink fixed it becomes reac
   click never fired (click.py touched once, 17:39) — so D3 stays open and the retry needs a
   deliberate xtest sequence (A-26: press/release ~100 ms apart, mesh-resync aware).
 - `/tmp/sa-cap.sh`, `/tmp/rbap-psk`, `/tmp/click.py` shredded; the click.py copy matches the
-  repo's `tools/click.py` (committed in ff0590a) exactly — sha256
+  repo's `tools/click.py` (committed in f1d6487) exactly — sha256
   `52b4e08f…47a369` both ends.
 - No psk residue under `/etc/NetworkManager` (grep count: 0). No robot-ap keyfile was ever
   created on the card (join never completed).

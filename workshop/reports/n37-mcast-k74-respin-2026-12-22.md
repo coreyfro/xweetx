@@ -1,12 +1,12 @@
 # N37 respin — the multicast gap, the k74 rebuild, the image re-run, and the N39 first-boot proof (2026-12-22)
 
-Run: cron-1830 (Hermes). Tree: `f397c54e` (N37 branch tip; includes `2ac6ac7` multicast merge,
-`62582fd` n39-home-grow, `6990dcd` n50-power). Owner hand-tests the same-day candidate for the
+Run: cron-1830 (Hermes). Tree: `66d3da3a` (N37 branch tip; includes `a21c4c9` multicast merge,
+`bb979d3` n39-home-grow, `5f9b2a4` n50-power). Owner hand-tests the same-day candidate for the
 XO-Mas announcement on **2026-12-25**.
 
 ## 0. Headline — the v0.1 candidate identity CHANGED
 
-The shipped N37 image (`sdimage-v02chat-f397c54e`, img sha `ea2b8b57…`) had a **spec violation**:
+The shipped N37 image (`sdimage-v02chat-66d3da3a`, img sha `ea2b8b57…`) had a **spec violation**:
 its 7.x slot kernel predates the `CONFIG_IP_MULTICAST=y` flip, so the card would have booted the
 7.4 kernel WITHOUT multicast — violating A-201 ("IP multicast goes into v0.1 via N37, BOTH
 KERNELS") and breaking Salut shared rooms on the 7.x boot. The 6.18 slot was correct.
@@ -17,7 +17,7 @@ candidate is `sdimage-v02chat-34a8f259`:**
 
 | artifact | old (superseded) | NEW (candidate) |
 |---|---|---|
-| preserved dir | `sdimage-v02chat-f397c54e-pre-mcast-ea2b8b57` | **`sdimage-v02chat-34a8f259`** |
+| preserved dir | `sdimage-v02chat-66d3da3a-pre-mcast-ea2b8b57` | **`sdimage-v02chat-34a8f259`** |
 | img sha256 | `ea2b8b57e68a3e81c13552240a7be6a2b8e3d69ec7179d3dafb4b6eed7143410` | **`34a8f259cbe40d5399cde19cb798c1d8ad34a76a7e9bdaae755d429a3d5756a6`** |
 | `bzalt` == `k74` | `632c5266e7a2582d3d1ca1cdc339af9d83fa992b917dffeb742e1c58e62c8751` (no multicast) | **`37e6244b69f9f2ec06396967cb104570ce7f4e4a645606efe41fd1bd49e55093`** |
 | `bzimage` == `k618` | `9673e7ca0aa3df4693462e80c664d1fbca36680aab030dd894fc2d0a5c247720` | **unchanged** `9673e7ca…` |
@@ -30,7 +30,7 @@ same 12 postchecks' subjects, same LICENSES.txt/olpc.fth/N31 injection, N10 gate
 
 ## 1. The discovery (why the 7.x slot was wrong)
 
-- The multicast flip `c016486` (branch `n47-multicast`; merged via `2ac6ac7` 2026-12-22) adds
+- The multicast flip `e868c3d` (branch `n47-multicast`; merged via `a21c4c9` 2026-12-22) adds
   `CONFIG_IP_MULTICAST=y` to `board/xo1/linux-6.18.config` (line 760) AND
   `board/xo1/linux.fragment` (line 70). Rationale (N47 report): Salut shared rooms ride
   reliable-multicast clique groups (224.0.0.0/4 + 239.255.71.x); without the bool the XO sends
@@ -64,7 +64,7 @@ Inputs and guards, all verified before the build:
    `~/n33/linux-7.4-rebuild-20261223T024957Z`; a pristine-proof guard confirmed 0/4 patches
    reverse-apply before building.
 2. **Recipe**: `scripts/build-alt-kernel.sh xo1 <src> 74 $BR` from the N37 worktree
-   (`~/Build/Apps/xweetx-n37` @ `f397c54e`, so `linux.fragment` carries the flip), with
+   (`~/Build/Apps/xweetx-n37` @ `66d3da3a`, so `linux.fragment` carries the flip), with
    `ALT_KERNEL_HOST_DIR=$BR/output/xo1-v02chat/host` (N33's override). All four patches applied
    `-F0` (zero fuzz): pegasus, HGPK-carry, hgpk_init-call, gpio-cs5535.
 3. **Config gates**: `CONFIG_IP_MULTICAST=y` + `CONFIG_INET=y` in the built `.config`;
@@ -95,10 +95,10 @@ Launcher: `~/launch-n37-image-rerun.sh`. Log:
 own work dir, derives the tarball from `alt-kernel.tag`, verifies the tar's sha256 sidecar, and
 re-does the debugfs injections).
 
-- Guards: worktree HEAD == `f397c54e…` ✓; build tree `.config.built` + LICENSES.txt present ✓;
+- Guards: worktree HEAD == `66d3da3a…` ✓; build tree `.config.built` + LICENSES.txt present ✓;
   tarball sha == the rebuild record `e9b995ac…` ✓; no concurrent build ✓.
-- Old preserved dir moved aside (never deleted): `sdimage-v02chat-f397c54e` →
-  `sdimage-v02chat-f397c54e-pre-mcast-ea2b8b57`.
+- Old preserved dir moved aside (never deleted): `sdimage-v02chat-66d3da3a` →
+  `sdimage-v02chat-66d3da3a-pre-mcast-ea2b8b57`.
 - `IMAGE_EXIT=0`; N10 check-no-keys gate: **ALL PASS**; all **16 postchecks PASS** (the
   launcher's 12 + 4 re-run-specific: `bzalt`==`k74` sha match; `bzalt` differs from the pre-mcast
   `632c5266…`; the 7.4.0-k74 module tree is in the rootfs; the injected k74 equals the tarball's).
@@ -111,7 +111,7 @@ Method (N38 template): `debugfs rdump` both rootfs ext4 + `diff -rq`. Reference 
 `sdimage-v02chat-199f048b/input/xo1-rootfs.ext4` (N31, 2026-12-19; note `199f048b` is that
 IMAGE's sha prefix, not a git sha). Candidate side = the SHIPPED `34a8f259` rootfs
 (`~/n37-rootfs-diff/differ2.txt`; scripts `~/n37-rootfs-diff2.sh`, `~/n37-bucket3.sh`).
-The intermediate f397c54e-era run gave the SAME relative path sets (`rel-differ.txt` IDENTICAL)
+The intermediate 66d3da3a-era run gave the SAME relative path sets (`rel-differ.txt` IDENTICAL)
 — the image re-run changed no rootfs content, only ext4 metadata from re-injection.
 
 **2550 `Files … differ`** — every one bucketed:
@@ -119,7 +119,7 @@ The intermediate f397c54e-era run gave the SAME relative path sets (`rel-differ.
 | bucket | count | cause |
 |---|---|---|
 | `.pyc` header-only | 2212 | header embeds source mtime/size; tails (from byte 17) byte-identical (N38 method, re-run here) |
-| `.pyc` REAL bodies | 8 | `jarabe/journal/misc.pyc` ×4 (sugar3 source landed between the ref build and now — N38-recorded) + `jarabe/model/session.pyc` ×4 (**D51 `8be7a13`**, 12-18 19:00, "Switch to Desktop" cpsection — landed after the ref tree's cutoff; same category as N38's four) |
+| `.pyc` REAL bodies | 8 | `jarabe/journal/misc.pyc` ×4 (sugar3 source landed between the ref build and now — N38-recorded) + `jarabe/model/session.pyc` ×4 (**D51 `0622602`**, 12-18 19:00, "Switch to Desktop" cpsection — landed after the ref tree's cutoff; same category as N38's four) |
 | BusyBox area | 276 | `bin/busybox` grew (A-175 tar fragment era) → every applet hardlink differs; includes the two diff-quoted `[` / `[[` paths |
 | activity packaging metadata | 40 | `.files-list-*` / `.files-list.*` / `.applied_patches_list`: inodes, mtimes, build-path, module-tree rename |
 | rebuilt `.so` | 10 | `libcrypto` / `libpython3.14` / `libabiword` ×2 arch — embedded build-date strings only |
@@ -231,5 +231,5 @@ So the re-run's blast radius is exactly the A-201 mandate: the 7.x slot kernel b
 - The first launch attempt chained `cmd && … & echo` over ssh and starved `cat` of stdin
   (0-byte staged file) — stage and launch must be separate ssh calls.
 - `mk-v02-sdimage.sh` names its preserved dir via the launcher's choice: N37's launcher used
-  the TREE sha (`f397c54e`), this re-run uses the IMAGE sha8 (`34a8f259`, A-142 §2
+  the TREE sha (`66d3da3a`), this re-run uses the IMAGE sha8 (`34a8f259`, A-142 §2
   convention). Both names are documented above so the record stays unambiguous.

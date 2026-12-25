@@ -46,7 +46,7 @@ still federated:
 ## write-leg-20261224/
 The Write leg, completed 2026-12-24 ~03:30-04:25 PST by a lane that committed the
 evidence (5e6a3fd) but never pushed it; cron-0500 rebased it onto the owner's
-A-240..A-244 commits and pushed it as **a3b1cd4**. The commit PRE-DATES architect
+A-240..A-244 commits and pushed it as **e003125**. The commit PRE-DATES architect
 note A-244, which asked for the Write leg without having seen this evidence.
 
 Pure child path throughout (A-195/N48: no harness launches on either side):

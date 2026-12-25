@@ -18,7 +18,7 @@ hash-verified afterwards.
 
 ## 2. First build (`eeae5550`) — two postcheck FAILs, diagnosed
 
-Build launched 11:26 UTC from tree `df6ac530` (worktree `xweetx-n54`), finished 12:07 UTC with
+Build launched 11:26 UTC from tree `8ab867b4` (worktree `xweetx-n54`), finished 12:07 UTC with
 `IMAGE_EXIT=0` but "N54 POSTCHECK FAILURES PRESENT":
 
 - **N37-b `LICENSES.txt missing` — REAL.** `launch-n54.sh` was copied from `launch-n53.sh` and
@@ -71,7 +71,7 @@ nonpyc-differs.txt) + `~/n54gate-stdout.log`.
   caches, header-only pyc, and activity-bundle dotfile metadata — `.applied_patches_list` now
   records 0002 (and shows the n53->n54 worktree path) + 4 `.files-list*.before` bookkeeping files
   per patched activity. Not code; the 0001 clipboard patch already shipped in `651d816f` (verified
-  via `git show 64796b9:package/sugar-activity-turtleart/`), so it is not part of this delta.
+  via `git show f2bc20a:package/sugar-activity-turtleart/`), so it is not part of this delta.
 - Gate-script housekeeping (guards fixed, never removed): run 1 miscounted bundle dotfile
   metadata as code diffs; run 2 had a case-sensitive exclusion (`grep -v turtleblocks.activity`
   vs the real `TurtleBlocks.activity`); final verdict logic counts only non-dotfile code paths
@@ -81,7 +81,7 @@ nonpyc-differs.txt) + `~/n54gate-stdout.log`.
 
 `~/n54recut.sh` (n53recut.sh shape), ran 12:51:29-12:52:50 UTC; log smarty
 `build-logs/n54recut-20261223.log`. Identities: image `60f43006…`, source commit
-`df6ac53043ac75d7209436e622d1747f1dc666b6`.
+`8ab867b446d73373c6fb2730fc603582627b26d6`.
 
 | File | sha256 | size |
 |---|---|---|
@@ -93,7 +93,7 @@ Verification suite, all green: `sha256sum -c` 3/3 OK; **`xz -dc` round-trip == `
 byte-exact (§6b)**; source.tar 2,584 entries / 0 exclusion leaks (`workshop/reports/`, `workshop/history/`);
 test extract: repo scripts + **the 0002 patch file** + `manifest.csv` + notes PRESENT, extracts
 clean; extracted-copy `legal-info.sha256 -c` PASS; sbom parses: 188 packages / 0 null source
-hashes / identities `60f43006…` + `df6ac530…`; GPL rows 91 (package set unchanged vs N53 — the
+hashes / identities `60f43006…` + `8ab867b4…`; GPL rows 91 (package set unchanged vs N53 — the
 only tree delta is one patch FILE, not a package). `SHA256SUMS` UNSIGNED per A-206/A-219.
 `release-v0.1-n53/` received its SUPERSEDED marker (kept; nothing deleted anywhere).
 

@@ -9,11 +9,11 @@
 
 1. **D29 extension installed:** `/usr/share/sugar/extensions/globalkey/brightness.py`
    - pre-install sha256 `5ccb14a0…` = the **pristine** v0.122 file (matches the dl-cache tarball copy — the card carried the unpatched extension);
-   - installed the patched file (sugar3 0009, landed as `9d0515e`), piped Pi←smarty from `/tmp/d29-verify/brightness-patched.py`, sha256 `79d6fd11…` verified equal at both ends;
+   - installed the patched file (sugar3 0009, landed as `e77010f`), piped Pi←smarty from `/tmp/d29-verify/brightness-patched.py`, sha256 `79d6fd11…` verified equal at both ends;
    - `brightness.py.orig` kept beside it (1376 B, Dec 16); stale `__pycache__/brightness.cpython-314*.pyc` removed and regenerated from the patched source (`py_compile`, Python 3.14.5 on the card).
 2. **GlideSensor dropped from the card's bootloader config:** `/boot/boot/olpc.fth`
    - `olpc.fth.orig` kept (5326 B, Dec 16);
-   - `psmouse.hgpk_mode=GlideSensor` removed from **both** cmdline lines (trial line `xo.alt=1` and normal line) via `sed '/console=/ s/ psmouse.hgpk_mode=GlideSensor//'`; the explanatory comment line (85) untouched, as upstream `ca17724` does;
+   - `psmouse.hgpk_mode=GlideSensor` removed from **both** cmdline lines (trial line `xo.alt=1` and normal line) via `sed '/console=/ s/ psmouse.hgpk_mode=GlideSensor//'`; the explanatory comment line (85) untouched, as upstream `49e4a8e` does;
    - verified: `grep hgpk_mode` now matches only the comment; both cmdline lines otherwise intact.
 3. **Reboot** (`reboot` over SSH; card back up ~75 s later).
 

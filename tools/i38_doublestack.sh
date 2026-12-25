@@ -1,5 +1,5 @@
 #!/bin/sh
-# i38_doublestack.sh - architect control experiment (mailbox d6e18c0, ~09:50 UTC).
+# i38_doublestack.sh - architect control experiment (mailbox ee88704, ~09:50 UTC).
 #
 # Question: every Calculate 5a measured before 2026-12-11 was 25-30 s; today's
 # single-stack runs measure ~13 s. Suspect: the card-OS keeper's second Sugar

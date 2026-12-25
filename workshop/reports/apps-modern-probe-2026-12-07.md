@@ -14,13 +14,13 @@ rootfs.tar: 146,872,320 B, sha256 `667293dddc8470c9598fa35d9092829ea675f78d2c42c
 ## Attempt history — causes and fixes ("what modern software assumes")
 | # | Window (UTC) | Outcome | Cause | Fix |
 |---|--------------|---------|-------|-----|
-| 1 | →~23:41 Dec 6 | died | host-gcc-initial `s-attrtab` OOM under default JLEVEL=34 (buildroot passes JLEVEL to make, not ninja; aggregate cc1plus blew the 4G scope) | `BR2_JLEVEL=4` + capped-scope discipline (architect, eb72e0f / SMARTY.md rules 1,4) |
+| 1 | →~23:41 Dec 6 | died | host-gcc-initial `s-attrtab` OOM under default JLEVEL=34 (buildroot passes JLEVEL to make, not ninja; aggregate cc1plus blew the 4G scope) | `BR2_JLEVEL=4` + capped-scope discipline (architect, 222e3eb / SMARTY.md rules 1,4) |
 | 2 | →~23:52 Dec 6 | died | same host-gcc-initial `s-attrtab` (`make: *** Killed`) | same fix landed between attempts |
 | 3 | 00:02:17→00:33:17 (31m, 44 installs) | died | python-gobject/pycairo: patch 0002 lacked its `PYTHON_PYCAIRO_INSTALL_STAGING` half → cairo integration absent (native test: "Couldn't find foreign struct converter for cairo.Context") | architect completed 0002 (Instruction 3, option a — apps diagnosis) |
 | 4 | 01:29:39→01:32:30 (3m) | died | harfbuzz: meson/ninja ran nproc+2=34 jobs → cc1plus over the 4G cap | external.mk appends `-j$(PARALLEL_JOBS)` to `NINJA_OPTS`/`NINJA_ARGS` (Instruction 4, option a) |
-| 5 | 01:47:00→~01:58 (11m) | died | xserver_xorg-server configure: `PKG_CHECK_MODULES([glproto, gl])` — no libgl/glproto under GL_NONE; recipe force-enables GLX/DRI | external.mk appends `--disable-dri --disable-glx` under GL_NONE (Instruction 5, f1d08ef — apps option a) |
-| 6 | 02:49:39→~02:59 (10m) | died | host-python2 2.7.18: host GCC 16.2 defaults to C23; `asdl.h` `typedef enum {false,true} bool;` | `HOST_PYTHON2_CONF_ENV += CFLAGS="$(HOST_CFLAGS) -std=gnu17"` (Instruction 6, 735f1d2 — apps option A2) |
-| 7 | 03:50:50→03:52:54 (2m04s) | build COMPLETE; check 1 FAIL (2 files) | CPython 3.14 HACL\*: `AX_CHECK_COMPILE_FLAG([-msse..-msse4.2])` tests compiler *acceptance*, not target *ISA* → SIMD128 objects with SSE linked into `_blake2`/`_hmac` (1899 xmm refs each) | external.mk pre-sets `ax_cv_check_cflags__Werror__{msse…,mavx2}=no` for i386 (Instruction 7, a1e5b09 — apps option a) |
+| 5 | 01:47:00→~01:58 (11m) | died | xserver_xorg-server configure: `PKG_CHECK_MODULES([glproto, gl])` — no libgl/glproto under GL_NONE; recipe force-enables GLX/DRI | external.mk appends `--disable-dri --disable-glx` under GL_NONE (Instruction 5, 1dfa75e — apps option a) |
+| 6 | 02:49:39→~02:59 (10m) | died | host-python2 2.7.18: host GCC 16.2 defaults to C23; `asdl.h` `typedef enum {false,true} bool;` | `HOST_PYTHON2_CONF_ENV += CFLAGS="$(HOST_CFLAGS) -std=gnu17"` (Instruction 6, e48ced7 — apps option A2) |
+| 7 | 03:50:50→03:52:54 (2m04s) | build COMPLETE; check 1 FAIL (2 files) | CPython 3.14 HACL\*: `AX_CHECK_COMPILE_FLAG([-msse..-msse4.2])` tests compiler *acceptance*, not target *ISA* → SIMD128 objects with SSE linked into `_blake2`/`_hmac` (1899 xmm refs each) | external.mk pre-sets `ax_cv_check_cflags__Werror__{msse…,mavx2}=no` for i386 (Instruction 7, df86cf2 — apps option a) |
 | 8 | 04:56:54→~04:58:30 (1m30s wall, 3m33s CPU, 1.7G peak) | **SUCCESS — all checks PASS** | — | — |
 
 ## Active build time

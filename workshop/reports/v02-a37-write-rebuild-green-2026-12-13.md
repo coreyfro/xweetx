@@ -2,7 +2,7 @@
 
 **Result: the FRESH v02 rebuild is GREEN, completed 17:48:59 PST** (log mtime; the tmux session
 has exited — `tmux ls` on smarty shows no server). This is the build A-37 sequenced ("then one
-v02 rebuild with these three fixes plus Write if B5 is green"), kicked off behind the d3d12fd
+v02 rebuild with these three fixes plus Write if B5 is green"), kicked off behind the 6c75cc0
 fold commit (17:06:27 PST) per workshop/reports/b5-write-green-2026-12-13.md. **This is the one to write
 to a card; the owner writes it** (A-37). Recorded by the cron-1800 run.
 
@@ -47,10 +47,10 @@ FRESH=1 (removed output/xo1-v02), dedicated -j12, MemoryMax=24G, 57 GB free at s
 
 ## Record correction — the plugin count (openxml)
 
-The B5 report and d3d12fd's message list the Write stack's plugins as
+The B5 report and 6c75cc0's message list the Write stack's plugins as
 "loadbindings/opendocument/openxml". That overclaimed. The approved recipe is
-`--enable-plugins="opendocument loadbindings"` (a6a1dfb, the last change to the plugin list;
-17980e2's "three requested plugins" were opendocument/rsvg/loadbindings, rsvg dropped). Evidence:
+`--enable-plugins="opendocument loadbindings"` (98791c8, the last change to the plugin list;
+97f78b2's "three requested plugins" were opendocument/rsvg/loadbindings, rsvg dropped). Evidence:
 
 - The attempt-8 log contains **no** openxml compile or install lines — all 8 of its openxml
   mentions are `config.status` Makefile creation, which configure performs for every plugin

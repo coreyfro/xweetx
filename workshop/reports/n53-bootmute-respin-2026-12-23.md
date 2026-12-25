@@ -12,7 +12,7 @@ A-222 (owner daily card): every boot came up **muted** — Sugar restores volume
 switch, and nothing in-image restores ALSA state. Fix:
 `patches/global/sugar3/0013-Restore-the-mute-switch-with-the-volume-so-the-XO-does-not-boot-silent.patch`
 (native test `tools/qol/test-mute-restore.py`: 5/5 PASS, the original fails 3). N53 = fresh
-dedicated build, the N37 way, from main at/after `3cc2cb1`.
+dedicated build, the N37 way, from main at/after `dbfa0a8`.
 
 ## 2. Build (cron-0000)
 
@@ -42,7 +42,7 @@ Fully bucketed:
 | pyc header-only | 2,216 | embedded source mtime from the FRESH rebuild; code bodies verified identical by offset-17 sha |
 | non-pyc | 315 | ~300 busybox applet symlinks (targets identical `-> busybox`; BusyBox v1.37.0 byte-different but functionally identical, same 750,792 B) + `etc/shadow` re-salt + regenerated glib/gtk/mime/icon caches + linuxrc |
 
-Tree-diff `f397c54e..64796b92`: ZERO changes under `package/configs/board/external` — only the
+Tree-diff `66d3da3a..f2bc20af`: ZERO changes under `package/configs/board/external` — only the
 sugar3 patches (0013 global; 0014 battery is v0.2-only and NOT in this image, consistent with
 A-222). Kernels byte-identical to N37 (k618 `9673e7ca…`, bzalt==k74 `37e6244b…`).
 
@@ -63,7 +63,7 @@ inside; kept — cron-mode deletes are walled). Nothing uploaded.
 | `sbom.json` | `39e3463a7b76fc179bfcb953fa372be69cba076347559b217d7bd19db2130f4c` | 37,127 B |
 | `SHA256SUMS` | unsigned over the three (A-206/A-219: publish as is) | — |
 
-Source bundle: repo nested at **`xweetx-64796b92/`** (release commit `64796b9299b58644899e0f43bddaaaf3fe4ae682`)
+Source bundle: repo nested at **`xweetx-f2bc20af/`** (release commit `f2bc20af27f57db9461c08f94c745731735e0375`)
 minus workshop/reports/ + workshop/history/, plus the N53-tree legal-info.
 
 ### Verification suite (all in the re-cut log; cron-0200 re-confirmed the inputs)

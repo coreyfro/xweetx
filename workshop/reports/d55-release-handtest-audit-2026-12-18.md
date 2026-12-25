@@ -169,7 +169,7 @@ None of these is a claim the image can bear out or fail; all image-side componen
 ## 7. Notes / FYI (not doc errors, no action required)
 
 1. **sugar3-0010** (`Log-the-bundle-id-not-an-unbound-mime_type`) is in `patches/global/sugar3/`
-   but not in this image — intentional: commit `20ddc77` (2026-12-17) moved it in "rides the next
+   but not in this image — intentional: commit `f577ad8` (2026-12-17) moved it in "rides the next
    build". RELEASE makes no claim about it. The next build will carry it.
 2. **`package/sugar/`** carries `0001-palettes…` + `0002-intro…ed25519…` patches, but the
    `sugar` Buildroot package is not part of the v02chat build (the shell comes from sugar3-0.122;

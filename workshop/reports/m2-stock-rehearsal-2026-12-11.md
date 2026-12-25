@@ -154,7 +154,7 @@ just observe :0).
 
 **Tool dependencies found by full read (for items 3-4):**
 - xwdump.py: libX11.so.6 only; pure observation; i386 struct layout fixed per
-  architect note e7b25d4 (sizeof=92) — matches an i586 chroot.
+  architect note 80e8031 (sizeof=92) — matches an i586 chroot.
 - i38_waitgone.py: imports i38_measure (both files must sit together in the chroot);
   exit 0 GONE / 1 STILL-PRESENT / 2 X-error.
 - i38_measure.py: needs libX11.so.6 + **libXtst.so.6** (XTEST clicks) + **xwd**
@@ -185,7 +185,7 @@ stock sugar will likely present its OWN first-run wizard before any frame — sa
 family as the resting stack's wizard (see the Instruction-38 report correction).
 Handling: attempt wizard completion via XTEST clicks with a screenshot per step;
 if blocked (e.g. nickname keyboard input) after two attempts, write it up per rule 7
-(the tools check still counts). The frame-vs-wizard pre-check (b59c55f) applies to
+(the tools check still counts). The frame-vs-wizard pre-check (63f71ba) applies to
 the stock attempt itself: capture first, verify what's on screen before recording
 positions.
 
@@ -353,7 +353,7 @@ from the tree instead (read-only): `Calculate.activity/activity/activity.info`
 launch on this tree NOT verified — no ring icon, no search result).
 Conclusion:
 **positions/ring content are boot-and-profile specific — runner must discover
-at runtime (architect note a90175f); never hardcode.** To exercise Calculate
+at runtime (architect note c999a91); never hardcode.** To exercise Calculate
 on a real stock boot: add it to favorites first, or locate its icon on the
 actual boot's ring.
 
@@ -480,17 +480,17 @@ with ours in a table.
   (tmpfs — gone on reboot). All durable artifacts already pulled to the Pi
   (runs/ dirs + report).
 
-**Instruction 39 COMPLETE** (items 1-5 done, all pushed: 0ca0068 → 7b7566e;
-card as 38 left it). Queue next: Instruction 40 (bench camera, ca0f0a7) → 36.
+**Instruction 39 COMPLETE** (items 1-5 done, all pushed: 412eefe → 44763c9;
+card as 38 left it). Queue next: Instruction 40 (bench camera, f7a6cb2) → 36.
 
-## 5. tools/m2_stock_run.sh [DONE — §4e, commit ff0590a]
+## 5. tools/m2_stock_run.sh [DONE — §4e, commit f1d6487]
 
 Pi-side runner for the stock XOs over SSH, reusing the i38 scripts with the stock
 parameters found in item 4. Read-only per the hard rule. Dry-run every part against
 the chroot first. — Completed per A-1 (sugar-launch default mode); dry-run rc=0 vs
 live stock1311 chroot (§4e); native M2b path coded, unexercised.
 
-## 6. workshop/M2-STOCK-CHECKLIST.md (owner checklist) [DONE — filled from rehearsal, commit 7b7566e]
+## 6. workshop/M2-STOCK-CHECKLIST.md (owner checklist) [DONE — filled from rehearsal, commit 44763c9]
 
 One page, plain steps: M2b on .65 (enable SSH on stock 13.2.11 — note enabling SSH on
 a stock XO writes host keys to internal storage exactly once; owner decision, owner
@@ -504,17 +504,17 @@ same SSH procedure, run, put the card back).
 - [x] both root trees unpacked + on the card's USB drive (stock113, stock1311) [60m] — DONE ~20:05 UTC: stock113 = 983.2M (inner versions/pristine/883; Fedora-14 era, no os-release), stock1311 = 1.3G (inner versions/run/23; PRETTY_NAME "Fedora 18 (Spherical Cow)"); both loaded via xo-sugar-chroot + mounted with binds (proc/sys/dev/dev-pts/run-dbus/tmp-X11); lock free; drive 15.0G free; Pi staging kept in artifacts/m2-stock/{x883,x1311} (sudo rm when no longer needed)
 - [x] tools run with each stock tree's Python/libX11 in the chroot on .152, output quoted [45m] — DONE ~20:55 UTC (§4a): stock113 Python 2.7 / stock1311 Python 2.7.3; xwdump.py full 14-line dump rc=0 on both; i38_waitgone.py "GONE after 0.0 s" rc=0 on both; i38_measure.py module-level libX11+libXtst CDLLs proven loaded under stock libs; xwd missing in stock113 / present in stock1311 (capture fallback noted for item 4)
 - [x] each stock Sugar started in the chroot to home view — DONE ~22:25 UTC (§4b/§4c): BOTH trees reached home view (first-run wizard walked via XTEST); bundle ids verified vs tree (Calculate org.laptop.Calculate v45.1, Paint org.laptop.Oficina v69 on 13.2.11; Calculate v37 on 883); Memorize (686,760) + Paint (445,722) click-verified on 1311; stop = immediate close ((1120,28) with activity focused; hamburger trap in home view); Calculate NOT on the 1311 default ring (empty favorites) + search finds nothing — sugar-launch (A-1) covers it (§4d)
-- [x] tools/m2_stock_run.sh committed + dry-run against the chroot — DONE ~01:00 UTC (§4e, commit ff0590a): A-1 sugar-launch mode + optional click mode; dry-run rc=0 vs live stock1311 (Calc 5a=39.7/5b=39.7, Paint 5a=37.6/5b=37.6, stops GONE 0.1s/1.3s via reused i38_waitgone.py)
-- [x] workshop/M2-STOCK-CHECKLIST.md committed — DONE ~01:10 UTC (commit 7b7566e): all [FILL]s resolved from rehearsal; real-hardware-only unknowns honestly marked [?] (M2a SSH/net; xo-enable-ssh.sh unexercised on hardware)
-- [x] this report committed; card left as 38 left it — DONE ~01:30 UTC (§4f: resting wizard on screen verified, 0 chroot procs, 618 normal boot no trial, X fbdev 1200x900; xo-sugar-chroot stop remnants needed SIGKILL — noted); pushed. Queue: Instruction 40 (bench camera, ca0f0a7) inserted BEFORE 36
+- [x] tools/m2_stock_run.sh committed + dry-run against the chroot — DONE ~01:00 UTC (§4e, commit f1d6487): A-1 sugar-launch mode + optional click mode; dry-run rc=0 vs live stock1311 (Calc 5a=39.7/5b=39.7, Paint 5a=37.6/5b=37.6, stops GONE 0.1s/1.3s via reused i38_waitgone.py)
+- [x] workshop/M2-STOCK-CHECKLIST.md committed — DONE ~01:10 UTC (commit 44763c9): all [FILL]s resolved from rehearsal; real-hardware-only unknowns honestly marked [?] (M2a SSH/net; xo-enable-ssh.sh unexercised on hardware)
+- [x] this report committed; card left as 38 left it — DONE ~01:30 UTC (§4f: resting wizard on screen verified, 0 chroot procs, 618 normal boot no trial, X fbdev 1200x900; xo-sugar-chroot stop remnants needed SIGKILL — noted); pushed. Queue: Instruction 40 (bench camera, f7a6cb2) inserted BEFORE 36
 
 ## Log
 
 - 01:30 UTC — Instruction 39 COMPLETE: report+STATUS final commit; card restored
-  as 38 left it and verified (§4f). Next per queue: Instruction 40 (ca0f0a7).
+  as 38 left it and verified (§4f). Next per queue: Instruction 40 (f7a6cb2).
 
 - 18:0x UTC — push of Instruction 38 report/status (pre-approved, §5); pull brought
-  Instruction 39 (fdf4ff8) + architect STATUS update (837a244); rebased clean, pushed.
+  Instruction 39 (697d0a3) + architect STATUS update (5dfc402); rebased clean, pushed.
 - 19:0x UTC — instruction read; BASELINE.md M2 definitions read; .65 probe (port open,
   auth denied); image dirs located; fetch started (background proc_173cc70cb048).
 - 19:15 UTC — item 1 DONE: both tree tarballs MD5-verified against official server
@@ -538,7 +538,7 @@ same SSH procedure, run, put the card back).
 - 20:05 UTC — item 2 DONE (=LOAD-DONE=): stock113 983.2M + stock1311 1.3G ("Fedora
   18 (Spherical Cow)") loaded + mounted; three failures root-caused en route (dropbear
   no-SFTP; inert BusyBox xz stubs; mknod EPERM unprivileged) → sudo root-extract on
-  the Pi (architect-approved, b59c55f). Display "anomaly" CORRECTED same window:
+  the Pi (architect-approved, 63f71ba). Display "anomaly" CORRECTED same window:
   resting screen = old-stack Sugar first-run wizard (empty gconf profile — normal),
   1200x900 native, DCON log line benign on 6.13+, pair failure re-root-caused
   (wizard overlay, not coords); power-cycle request withdrawn; full corrections in

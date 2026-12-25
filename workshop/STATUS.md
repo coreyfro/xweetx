@@ -73,6 +73,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Your email address is out of the repo's history (12-24, A-254):** every commit and file, all 11 branches. Commit ids changed; the ones quoted in our documents were updated. The source file for the release is being remade to match.
 - **Last full check of v0.1 (12-24, A-252):** the image stays as it is. Fixed around it: two missing source archives, the work-space size (about 2 GB on a 4 GB card, not 3.7), a checksum command that failed for normal downloads, and a missing note that SSH is on with a public password.
 - **v0.1 is closed for the agents (12-24, your word; A-251):** the only step left is you publishing. Hermes is on v0.2: sharing first, then the XO's own keys, then one v0.2 test image.
 - **v0.1 can be rebuilt from the public instructions (12-24, W2 done):** Hermes followed `docs/BUILDING.md` from scratch on smarty, fixed two problems on the way, and got a matching system. That rebuilt image hasn't been booted yet.
@@ -596,7 +597,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
   (`workshop/reports/apps-asyncio-patch-2026-12-08.md`). The "before" side reproduces the unpatched build's 5.94 s of
   2026-12-07 exactly. What's left: importing Gtk itself, 2.4 s. Attempt 15 (with the Sugar startup fixes) is building.
 - **What modern Sugar needs to start (2026-12-08):** on real hardware the 0.122 shell needs libraries our QEMU test
-  never loaded. The agent found Soup 3.0 and Rsvg 2.0 (fixed in 0dfa92e). The architect added the other two as new
+  never loaded. The agent found Soup 3.0 and Rsvg 2.0 (fixed in 8714d05). The architect added the other two as new
   recipes, GtkSource 3.0 (View Source, Pippy) and Xkl 1.0 (keyboard layouts). A Sugar patch makes View Help (WebKit,
   impossible without SSE2), View Source and the keyboard module load only when used. The build's import test now
   loads all 13 GI libraries the shell needs. Next: attempt 15.
@@ -648,7 +649,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 - **Sugar on the XO-1's own screen (2026-12-06, owner's photo):** the physical panel shows Sugar's first-run colour
   page (`workshop/reports/sugar-first-run-xo1-photo-2026-12-06.jpg`). This settles Hermes's open question about panel
   scan-out: X on fbdev reaches the panel through the DCON. The photo is now the README picture.
-- **Pegasus fix verified on the XO-1 (2026-12-06, Hermes `fa1efb1`):** 6.18.60, 6.18.66+fix and 7.3.4+fix all boot with the
+- **Pegasus fix verified on the XO-1 (2026-12-06, Hermes `4769fd7`):** 6.18.60, 6.18.66+fix and 7.3.4+fix all boot with the
   Pegasus dongle working, 0 receive errors. **Linux 7.3.4 now fully works on the XO-1** (network and touchpad). Ready for
   you: send the fix upstream (I'll prepare the mail), and approve moving the release kernel to 6.18.66.
 - **Two agents (2026-12-06):** a second Hermes for applications (both run on the Pi 5, each with its own model on a Strix Halo;
@@ -718,13 +719,13 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
   switcher (23 checks, also under the XO's BusyBox), the harness against a simulated XO including a kernel that
   never boots, and a real Linux 7.3.4 build for the XO-1.
 - **2026-11-13: the whole Sugar stack builds for the XO-1** (Hermes, `SUGAR-XO1-EXIT=0`; about 20 fixes, commits
-  `0d9f1a7`..`17ca9e9`, reviewed). The XO-4 kernel for attempt 2 is on the card (sha256-verified).
+  `f6ca468`..`a040cb6`, reviewed). The XO-4 kernel for attempt 2 is on the card (sha256-verified).
   Corrected in review: the XO-1 console goes to **both** `ttyS0` (internal UART) and `ttyUSB0` (our null-modem cable;
   Hermes had replaced it with ttyS0 only); WP-HW4's kernel path is `/boot/boot/zimage.xo4` on the XO-1, sent with an
   SSH pipe (Dropbear has no scp). New rules 8 (identity check in every remote write: the ".118 ghost" was the Pi
   itself) and 9 (SSH keys go in `\sshkeys.pub`; `authorized_keys` is rebuilt at boot). Still to confirm: PyGTK built
   with its GIO types (`grep 'PyImport_ImportModule("gio")'` in the built `gdk.c`).
-- **M1 on the XO-1 CLOSED (2026-11-12):** the d11c5c7 card boots from the slot, syncs network time on its own,
+- **M1 on the XO-1 CLOSED (2026-11-12):** the d3e953f card boots from the slot, syncs network time on its own,
   and survives `reboot`. Next: XO-4 first boot (WP-HW4, the same card; needs the null-modem cable), and Hermes's
   Sugar build (WP-07 step 4) on the kept XO-1 build directory.
 - **XO-4 prepared for its first boot (WP-HW4, 2026-11-12):** device tree now reserves a crash-log RAM area

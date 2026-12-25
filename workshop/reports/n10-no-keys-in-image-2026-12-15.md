@@ -15,7 +15,7 @@ forbidden).
 
 ## What was built
 
-`tools/check-no-keys.sh` (commit `3b676bf`, mode 100755) — POSIX sh, fail-closed by
+`tools/check-no-keys.sh` (commit `fe54c7c`, mode 100755) — POSIX sh, fail-closed by
 design (any check that cannot run is itself a violation):
 
 - **tree sweep** — every file under a sdimage work dir: violation if named
@@ -48,7 +48,7 @@ FIRST:RECOVER step 2 ("commit unpushed edits of yours"), then verified and fixed
 committing — see bugs below. Nothing was taken on faith: every claim in this report is
 from a command run in this session.
 
-## Bugs found in the inherited tool (fixed in `3b676bf`)
+## Bugs found in the inherited tool (fixed in `fe54c7c`)
 
 1. **Partition matcher IFS leak (false FAIL on every `-img` check).** `check_img` sets
    `IFS='\n'` for the partition loop; the `while read -r _ch _cn` candidate matcher
@@ -88,7 +88,7 @@ negative-test rc=1 (expect 1)  → NEGATIVE-TEST-OK
 All three detection paths fired (tree sweep + both ext4 names). The vfat path is
 exercised on the preserved images (boot.vfat present there).
 
-### Official five-image run (read-only; from the synced mirror at `3b676bf`)
+### Official five-image run (read-only; from the synced mirror at `fe54c7c`)
 
 Command per image: `tools/check-no-keys.sh -img output/<dir>/<img> output/<dir>` on
 smarty. Full log: smarty `/tmp/n10-official-1219.log` (embedded below; tmp, vanishes on
@@ -144,9 +144,9 @@ rc=0
 
 ## Mirror sync
 
-Per the bundle SOP (smarty cannot auth to github): bundle `x-3b676bf.bundle` created on
+Per the bundle SOP (smarty cannot auth to github): bundle `x-fe54c7c.bundle` created on
 the Pi (sha256 `1c0646de25365d3b…`), piped over ssh (scp is blocked), sha equal on both
-ends, mirror `~/Build/Apps/xweetx` pulled 8f9d228 → `3b676bf` (clean fast-forward,
+ends, mirror `~/Build/Apps/xweetx` pulled ca7e691 → `fe54c7c` (clean fast-forward,
 mirror was clean by design). `tools/check-no-keys.sh` sha256 verified equal on both ends
 after sync. Bundle left in `~/.hermes/cache/scratch/` (rm blocked in cron mode; harmless).
 

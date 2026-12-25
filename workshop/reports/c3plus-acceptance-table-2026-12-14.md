@@ -12,7 +12,7 @@ it: Read row, every resume column, and the A-55 double-click end-to-end test unl
 **Instruction 43 item C3+ (A-50) + A-53 item 2.** One pass/fail table: nine activities each
 **launch, save to the Journal and resume**, on card `beetx-v02chat-xo1.img`
 (sha `c89aaf11…`, bootid `4d5dc54e`, at .152). Read's row = **"pending sqlite3 image"** until the
-post-B12b v02chat rebuild carries `f04bb39`. This file is the working table; verdicts get ticked
+post-B12b v02chat rebuild carries `ad271d9`. This file is the working table; verdicts get ticked
 with evidence beside them (command output excerpt, datastore path, log line).
 
 ## State when this skeleton was written (cron-0500, ~05:25 PST)
@@ -156,7 +156,7 @@ This is consistent with the 12-13 P1 observations (single-click+Return and the a
 failing) — the whole list-view activation path is dead, which is why every prior "resume from
 Journal" attempt stalled.
 
-**A-54 verification (cron-0530, per architect note 80863cf):** the card image ships `.pyc`
+**A-54 verification (cron-0530, per architect note 5c5cb9e):** the card image ships `.pyc`
 only (no `.py` sources), so A-54's `grep -c _title_editing journalactivity.py` was adapted to
 the bytecode (identifiers survive in the constant pool):
 `journalactivity.pyc` `_title_editing` count = **1** (fix part 1 present, as A-54 expected);

@@ -12,7 +12,7 @@
 # Runtime ~18-22 min. The card-side script survives SSH drops (nohup, logs to the
 # USB drive). The operator polls this job directly every few minutes.
 set -u
-set -o pipefail   # architect 2c4f732: pipelines whose result is checked must fail loudly
+set -o pipefail   # architect 1291a9d: pipelines whose result is checked must fail loudly
 L=${1:?usage: i38_orchestrate.sh LABEL [PRE_REBOOT_CARD_CMD]}
 PRE=${2:-}
 CARD=root@192.168.3.152

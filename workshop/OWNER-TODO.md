@@ -5,12 +5,12 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 
 ## 1. v0.1 (the only thing that blocks the release)
 
-**WAIT (12-24, A-253): don't publish yet.** The history is being cleaned of email addresses, and the source file is being
-remade to match. This line goes away when it's ready.
+**WAIT (12-24, A-254): don't publish yet.** The history no longer has any email address of yours (done). Hermes is remaking
+the source file to match (D98). When this says READY: six files from smarty `output/release-v0.1-upload/`, listed in
+`workshop/reports/v0.1-upload-list.md`; paste all of `docs/release/v0.1-RELEASE-PAGE.md`. Don't use `release-v0.1-publish/`
+or `release-v0.1-n57/`: their source file still has the address in it.
 
-**PUBLISH FROM HERE (12-24, A-252; replaces the four-file set below):** smarty `output/release-v0.1-publish/`, six files,
-listed in `workshop/reports/v0.1-upload-list.md`. The image is the same; two source archives were missing. Hermes prepares
-the folder (D97). The text to paste is all of `docs/release/v0.1-RELEASE-PAGE.md`; nothing to delete any more.
+**After publishing:** ask GitHub support to clear cached views of the old commits (Claude has the text).
 
 **New layout (12-24, A-241):** the AI team's files moved to `workshop/` (this file too). **Hermes has now asked (12-24): in its chat, approve changing the prompt of its scheduled job `c38d63fa6241` to the new `workshop/` paths (W1).** Not urgent; nothing waits on it.
 

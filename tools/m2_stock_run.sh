@@ -12,7 +12,7 @@
 #   stop = toolbar click at RUNTIME-supplied coords, verified by window-gone poll
 #   (i38_waitgone.py when staged, pipe-only xwdump scan otherwise).
 #   Icon positions are NEVER hardcoded: click mode (--click bundle=x,y) is the
-#   optional check; positions come from a runtime xwd frame (architect a90175f).
+#   optional check; positions come from a runtime xwd frame (architect c999a91).
 #
 # Hard rule (stock devices): NOTHING written to internal storage. Tools are piped
 # over SSH (stdin) whenever possible; staging happens ONLY in /tmp-if-tmpfs on real
@@ -145,7 +145,7 @@ fi
 log "shell_pid=$SHELL_PID display=$SDISPLAY dbus=${DBUS:+present}${DBUS:-MISSING}"
 [ -z "$DBUS" ] && log "=WARN no session D-Bus found — sugar-launch mode will fail; click mode may still work"
 
-# [3] pre-capture + frame-vs-wizard check (campaign SOP, architect b59c55f)
+# [3] pre-capture + frame-vs-wizard check (campaign SOP, architect 63f71ba)
 log "== [3] pre-capture (verify FRAME, not first-run wizard, before on-screen runs)"
 SHOT="$OUT/pre.xwd"
 if [ "$DRY" != 1 ]; then

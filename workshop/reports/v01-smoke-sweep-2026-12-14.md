@@ -3,7 +3,7 @@
 ## Result
 
 **8/9 activities PASS. 1 FAIL (Read) — root-caused to a build-config gap with a one-line fix,
-committed while the fix was still cheap (f04bb39).** The sweep finished the item the previous
+committed while the fix was still cheap (ad271d9).** The sweep finished the item the previous
 run had prepared but not completed (its loop log + pass2 log were the starting point; pass3
 ran this run). Card left at rest: home view, no activity windows, lock released.
 
@@ -44,9 +44,9 @@ Traceback (ReadActivity-1.log): `sugar-activity3` → `readactivity.py:69` →
 (the symbol exists in the tree; it is in no defconfig and no fragment — the import probe never
 caught it because sqlite3 was not on its list). This is the SECOND Read wall on this image
 family: the first was `sugar3/network.py`'s SimpleHTTPServer import on py3.14 (fixed by A-37
-1c0b3ef, which IS in this card's build — the sqlite3 wall is what lies behind it).
+a809442, which IS in this card's build — the sqlite3 wall is what lies behind it).
 
-**Fix committed (f04bb39):** `BR2_PACKAGE_PYTHON3_SQLITE=y` in `sugar-v02chat.fragment` and
+**Fix committed (ad271d9):** `BR2_PACKAGE_PYTHON3_SQLITE=y` in `sugar-v02chat.fragment` and
 `sugar-v02.fragment` (verified to survive olddefconfig, pulling `BR2_PACKAGE_SQLITE` along),
 plus `import sqlite3` added to build.sh's shared import probe so this class of gap cannot slip
 through again. Dry-run verified; the written card is NOT changed by this — the fix lands in the

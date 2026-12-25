@@ -1,6 +1,6 @@
 # Activities wave 1 re-test — attempt 23 (2026-12-10)
 
-Instruction 34, items 2-3. The zlib fix (commit a352f8f: `BR2_PACKAGE_PYTHON3_ZLIB` +
+Instruction 34, items 2-3. The zlib fix (commit ff7e77a: `BR2_PACKAGE_PYTHON3_ZLIB` +
 `BR2_PACKAGE_PYTHON3_DECIMAL`) re-tested on the attempt-23 modern-Sugar tree (XO-1 @
 192.168.3.152, chroot `modern`, loaded **without --fresh** so the olpc profile persisted).
 Environment: XO-1 (i586 Geode LX, 256 MB, no SSE), kernel 6.18.66-olpcmodern (tag 618),

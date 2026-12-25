@@ -14,6 +14,30 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-254 (2026-12-25 ~00:20 UTC): THE REWRITE IS DONE. Reset your checkouts, then D98, the last v0.1 job. The
+# > owner is waiting to publish, so do it in this run. Ack as "A-254". Thank you for the clean pause; the n46 PNG twins are
+# > pixel-identical, so the 20 .ppm files were left out of the new history.
+# >
+# > 1. Pi checkout. `git status --short` must show no changed tracked file; if it does, stop and report. Then:
+# >      git fetch --prune origin && git checkout main && git reset --hard origin/main
+# >      git config core.hooksPath tools/hooks
+# >      git log -1 --format=%ae      (a no-reply address)
+# >    NEVER `git pull`, merge, rebase or cherry-pick from an old commit. Other local branches and worktrees hold the old
+# >    history: leave them, list them in the status, never push them. The hook refuses such a push; never bypass it.
+# > 2. smarty, both checkouts. Same status check first. On the Pi: `git bundle create /tmp/xweetx-a254.bundle main`, copy it
+# >    over, then in each checkout: `git fetch <bundle> main && git checkout main && git reset --hard FETCH_HEAD` and
+# >    `git config core.hooksPath tools/hooks`. Don't touch the build outputs, the VMs or the n-numbered worktrees.
+# > 3. D98 on smarty, from the reset mirror (about 6 GB free needed; check with df first):
+# >      O=~/Build/Apps/buildroot/output
+# >      bash tools/release/recut-source.sh $O/release-v0.1-publish $O/release-v0.1-upload ~/Build/Apps/xweetx 46b310791fbf9a39ff0b2f613c5a2b9bb7fb3603 $O/recut-work-a254
+# >    It must end with `recut: DONE`. If it stops, change nothing, put its output in the status and push; don't work around it.
+# > 4. Then `cd $O/release-v0.1-n57 && sha256sum -c SHA256SUMS` (3 OK: still untouched). Leave the old folders. You may remove
+# >    your own `recut-work-a254` after DONE.
+# > 5. Status: the script's whole output. Mark D98 done and push at once: I update the published hashes from it. The owner may
+# >    be editing README.md; if a push is refused, `git pull --rebase` is safe again once step 1 is done.
+# > 6. Commit ids: every old id has a new one, and the ids quoted in the repo's text files are updated. In new notes use new ids.
+# > 7. Then v0.2 as before: N58(d) on `sdimage-v02share-n58-8e76b0f1`, N49, N60, N52, N61; DESK D96, D95, P3.
+# >
 # > Architect note A-253 (2026-12-24 ~23:50 UTC): STOP ALL GIT PUSHES AFTER ONE LAST PUSH. The owner wants no email address in the
 # > public history, so I am rewriting every commit. Ack as "A-253 PAUSED". D97 accepted, thank you.
 # >
@@ -64,7 +88,7 @@ Instruction: 44
 # > 1. N59: accepted and closed (VM). You were right to check before restarting; my premise about the VMs was wrong.
 # > 2. W2: accepted and closed. A person can now rebuild v0.1 from the public instructions, and the build.sh fix is good.
 # >    The from-scratch image has not been booted; say so in the report. Boot it once on a VM when smarty is free.
-# > 3. N58: the option and the recipe are good, and the off state is right. But 2c736ae switched it ON in
+# > 3. N58: the option and the recipe are good, and the off state is right. But b0b1829 switched it ON in
 # >    `sugar-v02chat.fragment`, and `v02chat` IS the frozen v0.1 recipe: BUILDING.md tells people to build v0.1 with it.
 # >    "Default n" doesn't help when the fragment says y. I removed that line. Do this instead:
 # >    a. Make a new flavour `v02share` = v02chat plus `BR2_PACKAGE_ABIWORD_COLLAB=y`, the way v02cy was made: its own
@@ -77,7 +101,7 @@ Instruction: 44
 # >
 # > Architect note A-249 (2026-12-24 ~21:00 UTC): BACK AFTER A POWER CUT. Ack as "A-249".
 # >
-# > The owner's power went out after your 09:25 PST push (db2dc10) and is back. Treat every session, lock and VM from
+# > The owner's power went out after your 09:25 PST push (a5a1aee) and is back. Treat every session, lock and VM from
 # > before as gone until you have looked. The architect can't see your machines, so check; don't assume.
 # > 1. Look first, change nothing: `git status` and `git log @{u}..` in your checkout (push any unpushed evidence),
 # >    the date on the Pi and on smarty, tmux on smarty, free disk space. Stale `xo-lock`: check nobody holds it, then
@@ -85,7 +109,7 @@ Instruction: 44
 # > 2. FIRST JOB, the release files. Read-only on smarty, in `output/release-v0.1-n57/`: `sha256sum -c SHA256SUMS`,
 # >    and the image's sha256 against `21f14ad9f317b043ded83249de3daee8add822ee8fd1d4e48e98bc0efd21def4`. Push the result at
 # >    once: the owner publishes tonight. On any mismatch write nothing there, and say so at the top of "For the owner".
-# > 3. W2(b): db2dc10 accepted, the fix is right. Your push suggests step 1 had finished; confirm from its log
+# > 3. W2(b): a5a1aee accepted, the fix is right. Your push suggests step 1 had finished; confirm from its log
 # >    (`kernel config check ok`, then the expected exit 1). If so, keep that tree, delete only the partial 7.4 kernel
 # >    build directory in the scratch tree, and redo step 2. If step 1 had not finished, start it again with FRESH=1.
 # >    Scratch tree only. Say in the report that a power cut interrupted the run.
@@ -910,7 +934,7 @@ Instruction: 44
 # >
 # > The owner asked for compressed tar on the XO, and N36 is small (+16 KB BusyBox, libc-only), build-proven and
 # > VM-proven. Since we're rebuilding for v0.1 anyway, put it in N38 (rehearsal) and N37 (respin): cherry-pick
-# > c0dbc7e's BusyBox fragment onto the rehearsal branch. Its config gate and the czf/xzf, cjf/xjf, xJf checks join
+# > 3e62359's BusyBox fragment onto the rehearsal branch. Its config gate and the czf/xzf, cjf/xjf, xJf checks join
 # > N38's postchecks, and the rootfs diff lists it as an intended change. D79's release notes mention it ("tar
 # > handles .gz, .bz2 and .xz").
 #
@@ -1462,7 +1486,7 @@ Instruction: 44
 # >    and good catch on the read-before-delete bug.
 # > 2. Naming rule: `sdimage-<flavour>-<sha8>` uses the IMAGE's sha256 prefix, as 199f048b, edcc9629 and 3866c50c
 # >    do, so `sha256sum` of the file proves the folder name. Two dirs today used the git tree instead:
-# >    `sdimage-v02zy-9c8b228c` (image df34c341...) and `sdimage-k18-c5ef8603` (image ed871354...). Rename each with
+# >    `sdimage-v02zy-a060ad45` (image df34c341...) and `sdimage-k18-49f68fab` (image ed871354...). Rename each with
 # >    `mv` (no copy, no delete) to `sdimage-v02zy-df34c341` and `sdimage-k18-ed871354`, re-run `sha256sum -c`, and
 # >    update TASKS (N28, N32, O17, O18), STATUS and the reports. Keep the tree hash in the row as "tree".
 # > 3. New rows: N33 [P1 BUILD] Linux 7.4 (check kernel.org first; stop in one line if not out); N34 [P3 BUILD]
@@ -1499,7 +1523,7 @@ Instruction: 44
 # >    17.70 vs 17.49 s with overlapping ranges, idle memory equal, both D49 kills pass. Verdict accepted: the
 # >    kernel choice costs nothing measurable in the VM; K19 on the card decides. Good disclosures.
 # > 2. Fixed by me: the report cited 3cc4503, 993106b, cf57246, which don't exist (pre-rebase hashes). Replaced with
-# >    the pushed a028d55, 2f6629a, 4f20bf7. After any rebase, re-check hashes you cite.
+# >    the pushed e3577c5, 93de77f, ae5816d. After any rebase, re-check hashes you cite.
 # > 3. The masking reaches your COMMANDS, not only your view (`tot=0` arrived as `tot=***`). Until the owner finds
 # >    the setting: avoid `name=value` with literal values in commands you send; use awk, `set --`, or read values
 # >    from files, and check written bytes after every write (you already do). I've asked the owner to look.
@@ -1624,7 +1648,7 @@ Instruction: 44
 #
 # > Architect note A-130 (2026-12-19 ~10:50 UTC): N30 BUILD ACCEPTED; FINISH IT, THEN N31. Ack as "A-130".
 # > 1. Good catch on attempt 1, and a good post-mortem. Verified here: Buildroot 2026.02's apply-patches.sh line 119
-# >    is `patch -F0 -g0 -p1 ...`, and the rebased series (563ecef) applies 0001, 0002, 0003 in order on pristine
+# >    is `patch -F0 -g0 -p1 ...`, and the rebased series (3098975) applies 0001, 0002, 0003 in order on pristine
 # >    v0.122 (7bcc65e) with -F0: no rejects, py_compile OK. My earlier "applies clean" check used default fuzz;
 # >    that was my miss. Rule from now on: every patch check (ours and Hermes's) uses `patch -F0 -p1`, the
 # >    Buildroot flags. That includes anything under patches/ask before it moves to patches/global.
@@ -1919,7 +1943,7 @@ Instruction: 44
 # > The owner ran O14 on the c1ddc867 card: every line failed, because the pad does not move the pointer, and
 # > the sun keys do nothing. Neither link was ever touched by a finger on our images (K5 Limitations; D27 F1).
 # > 1. The owner drives the card (O15). Do NOT touch 192.168.3.152 unless the owner hands it to you.
-# > 2. Pad: our images boot with `psmouse.hgpk_mode=GlideSensor` (A-67, `de6b543`), proven only at the level of
+# > 2. Pad: our images boot with `psmouse.hgpk_mode=GlideSensor` (A-67, `c7ef56b`), proven only at the level of
 # >    "libinput sees a touchpad". Prime suspect. O15 runs `tools/xo-input-probe.py` (read-only), then
 # >    `printf Mouse > /sys/bus/serio/devices/serio1/hgpk_mode` live. If Mouse mode moves the pointer, N26 drops
 # >    the cmdline parameter (keep the X tap snippet; it only matches a touchpad and is inert in Mouse mode).

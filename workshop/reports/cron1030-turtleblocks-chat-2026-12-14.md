@@ -141,10 +141,10 @@ produce a "change", and any Chat UI-flow test (D3-via-UI included) stays blocked
 
 ## A-57 rebuild — completed inside this run (~19:08-19:12 UTC)
 
-A-57 (c5dfa79) landed mid-run answering the 09:30 `[?]`: **yes, rebuild xo4v02 with the fixed patch.**
+A-57 (723611e) landed mid-run answering the 09:30 `[?]`: **yes, rebuild xo4v02 with the fixed patch.**
 Executed immediately (smarty idle; no tmux, no model):
 
-1. Mirror synced to 8b460ed via git bundle over SSH (smarty has no github auth).
+1. Mirror synced to a935742 via git bundle over SSH (smarty has no github auth).
 2. `~/launch-xo4v02-rebuild.sh` (A-55 process fix: steps+flavour in the file, cat'd before launch,
    stale-tree grep guard) in tmux `xo4v02-rebuild`; log
    `~/Build/Apps/build-logs/xo4v02-rebuild-a57-20261214.log`.

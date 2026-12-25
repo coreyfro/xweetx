@@ -67,7 +67,7 @@ from `d26-inner.sh`, proven by the evidence itself:
    do carry `sugar-activity3: zygote hit, child pid …`. Fixed: same bounded
    retry loop as the first launch.
 
-Both fixes are in `tools/wp13-zygote/d26-inner.sh` only (commit 19740ab lineage);
+Both fixes are in `tools/wp13-zygote/d26-inner.sh` only (commit 6cd121c lineage);
 `zygote.py` and the `sugar-activity3` client were **not touched** between runs,
 so run 1's product evidence stands on its own and run 2 simply scores it right.
 
@@ -110,7 +110,7 @@ PASS; scripts kept out of the repo, described here for reproducibility):
 ## Repro
 
 ```sh
-# smarty, mirror at the D26 commits (19740ab or later):
+# smarty, mirror at the D26 commits (6cd121c or later):
 cd ~/Build/Apps/xweetx
 setsid nohup bash tools/wp13-zygote/d26-proof.sh \
     >> ~/Build/Apps/build-logs/d26-zygote-<tag>.log 2>&1 < /dev/null &

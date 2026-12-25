@@ -78,7 +78,7 @@ Extension modules: gi._gi, cairo._cairo, gi._gi_cairo (total: 3)
 
 ## M1/M2 resolved? — YES, both (2026-12-07 07:12 UTC, Instruction 8)
 
-The architect's fixes landed in `2bbd853`: `BR2_PACKAGE_DEJAVU` in sugar-modern.fragment (M1) and
+The architect's fixes landed in `b09c453`: `BR2_PACKAGE_DEJAVU` in sugar-modern.fragment (M1) and
 `patches/global/libffi/0002-x86-emit-endbr32-in-closure-trampolines-only-with-CET.patch` (M2).
 The M2 diagnosis matches every piece of evidence above: libffi 3.4.8 writes `endbr32`
 (`f3 0f 1e fb`) at the start of every dynamic i386 closure trampoline even without CET; the Geode

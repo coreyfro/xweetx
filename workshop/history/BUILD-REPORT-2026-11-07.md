@@ -80,7 +80,7 @@ init scripts OK=9 FAIL=0  illegal-instruction=0  ENOSYS=0
 PASS
 ```
 
-### Script fix (commit 07a00bd, pushed)
+### Script fix (commit 688ad62, pushed)
 
 First run failed before boot:
 

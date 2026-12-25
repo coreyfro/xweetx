@@ -85,7 +85,7 @@ jarabe pid, then start it as olpc with the DISPLAY/XAUTHORITY/DBUS values from
 | 02 K14b | 0/1 | F1 mesh opened ✓ (fb evidence), robot-ap icon not AT-SPI-visible → H2 |
 | 02v join | 1/3 | cascade of 02 |
 | 03 K14c | 0/1 | find-row ✗ (AT-SPI blind) + rescue unavailable (01's uid never written) → H3 |
-| 04 K15 retest | 3/1 | mime ✓ entry ✓ **dedup ✓** (192039d fix live-verified); launched ✗ (ShowObject rc=0, Resume not AT-SPI-visible) → H1 |
+| 04 K15 retest | 3/1 | mime ✓ entry ✓ **dedup ✓** (d1d9e51 fix live-verified); launched ✗ (ShowObject rc=0, Resume not AT-SPI-visible) → H1 |
 | 05 K16 | 0/9 | all NOTFOUND — frame left on mesh by step 02; rows invisible → fixed via F4-first ensure_list_view |
 | 06 cleanup | 5/0 ✓ | |
 

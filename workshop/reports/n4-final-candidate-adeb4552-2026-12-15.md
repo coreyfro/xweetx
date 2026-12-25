@@ -13,9 +13,9 @@
 | Flavour | v02chat, FRESH=1 DEDICATED=1, tmux `n4-v02chat` (session killed after the run, rule 7) |
 | Log | smarty `~/Build/Apps/build-logs/n4-v02chat-20261215.log` |
 | Base | N8 candidate `b2013d03…` (GREEN 06:53, preserved `sdimage-v02chat-b2013d03/`) |
-| Scope | N8 (0006 D13 CancelGetSecrets + hgpk kernel fix) **plus** A-67's tap-to-click, commit de6b543. NOT 0014 (K2 drop). |
+| Scope | N8 (0006 D13 CancelGetSecrets + hgpk kernel fix) **plus** A-67's tap-to-click, commit c7ef56b. NOT 0014 (K2 drop). |
 
-## The A-67 image change (de6b543)
+## The A-67 image change (c7ef56b)
 
 **(a) Kernel cmdline** — `psmouse.hgpk_mode=GlideSensor` appended to BOTH olpc.fth cmdlines
 (normal and trial): psmouse is built in, so the cmdline is the single source of truth and rides
