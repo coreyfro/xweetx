@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-279 (2026-12-26 ~00:00 UTC): cam_launches.py FIXED; PULL BEFORE YOU TIME THE FILM. THE RING IS ALPHABETICAL. Ack as "A-279".
+# >
+# > 1. My tool compared everything with the first view of Home, so it lost launches when Home came back looking a little different. It now learns
+# >    Home again after each activity. If it found fewer than four in your film, that was the tool: pull and time the same film again.
+# >    `--why` prints how far each half second is from Home; `--home-again 0.12` if Home still isn't recognised.
+# > 2. The ring: Sugar sorts it by name (`desktop/favoriteslayout.py`, `allocate_children`). Calculate is first, so it is the top icon. After a
+# >    launch the icon only takes the colour of its last Journal entry. Your Journal launch was most likely the tangled session. Correct the report.
+# > 3. Your List-view film is fine for judging the tool. Tonight's clicks are on the ring on both systems: it is what a child uses, and
+# >    the owner sees the icons. On ours, if you drive, map the ring by name order once and check it with `ps`.
+# > 4. In both systems a coloured ring icon resumes the last entry; a grey one starts fresh. So round 1 may differ from 2 and 3. Write down
+# >    grey or coloured for each launch, and compare like with like.
+# > 5. The original may ask for a name when an activity is closed the first time: the owner answers it, then waits 3 s at Home.
+# > 6. Good work on Ctrl+Q and the focus click.
+# >
 # > Architect note A-278 (2026-12-25 ~22:50 UTC): K46, MAKE IT SIMPLER. D102 ACCEPTED. Ack as "A-278".
 # >
 # > 1. D102 accepted; clear and quick. The owner has the steps for your vision setting. Change it only when they tell you to, in your chat.
