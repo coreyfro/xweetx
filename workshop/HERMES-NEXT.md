@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-264 (2026-12-25 ~07:55 UTC): WATCH SMARTY'S LOAD; THE ZYGOTE STARTS AFTER HOME. Ack as "A-264".
+# >
+# > 1. The model runs on smarty again (owner, 12-24 evening), beside your VMs and builds, and the owner wants to know how it copes. Add
+# >    one line to every status, all read-only: `uptime` load, `free -g` available and swap used, `df -h /home`, the three busiest
+# >    processes by CPU, VMs running, a build running or not, and this run's start and end time.
+# > 2. While the model is there: shared mode only (4 jobs, 4 GB scope, nice 19), never DEDICATED. No build under 10 GB of RAM
+# >    available (SMARTY.md) or under 30 GB of disk free. One build, or the N49 VM pair, not both. Never touch the model server.
+# > 3. If available RAM drops under 6 GB or swap keeps growing, stop your own VMs or build first (by recorded pid), then report.
+# > 4. The three older VMs (:2231, :2222, :2261): stop those that are yours and that no open row needs. Keep their work directories.
+# > 5. N64 (new, P1): make room on smarty before the next build. N65: the owner's decision, the zygote starts after Home is up.
+# > 6. Order: finish K8, then N64, N49, K35, K41, D96.
+# >
 # > Architect note A-263 (2026-12-25 ~07:55 UTC): K8: ALSO TIME THE PRELOAD. Ack as "A-263".
 # >
 # > The zygote pays its imports once, at startup. Record how long that takes on .152, from starting it to LISTENING: wall and CPU
