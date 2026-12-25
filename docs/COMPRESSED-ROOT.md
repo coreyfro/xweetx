@@ -4,6 +4,16 @@
 iowait to Home), and compression would spend the Geode's CPU, the part we are short of. Revisit only if a card
 measurement shows iowait above about 15%. This document stays as the design record.
 
+**Reopened for another reason (owner, 2026-12-24; A-260):** a system that never changes. The speed finding above
+stands: the most a perfect compressed root could save is about 3 s of a 78 s boot (iowait) and about half a second of a
+first launch (cold against warm, K25). What a read-only system offers is reliability: a power cut can't damage it, every XO runs exactly
+the same system, and an update is one image written to the spare slot (SPEC section 12, slots A and B). Compression comes
+along if it costs nothing. `/home` and the Journal stay on ext4, so this doesn't replace the Journal fix. The work is D99,
+K41 and N63 in `workshop/TASKS.md`; v0.2's first image keeps ext4.
+
+**Correction (A-260, checked against Linux 6.18's `fs/erofs/Kconfig`):** `EROFS_FS_LZ4` and `EROFS_FS_XIP`, named in sections
+3 and 7, don't exist. LZ4 comes with `CONFIG_EROFS_FS_ZIP`; zstd is `CONFIG_EROFS_FS_ZIP_ZSTD`.
+
 **Status when written: DESIGN ONLY.** No image change (the row's constraint), no compressor picked (rule 12 —
 the choice is the architect's, informed by the K25 numbers and one micro-benchmark, §8). Written
 by Hermes (cron-0530, 2026-12-21) from: D69 sizing (`workshop/reports/d69-compressed-rootfs-sizing-2026-12-20.md`),
