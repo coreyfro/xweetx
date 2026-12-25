@@ -1,0 +1,13 @@
+
+(main.pyc:2066): Wnck-WARNING **: 19:08:12.156: libwnck is designed to work in X11 only, no valid display found
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/usr/lib/python3.14/site-packages/jarabe/main.py", line 385, in <module>
+  File "/usr/lib/python3.14/site-packages/jarabe/main.py", line 347, in main
+  File "/usr/lib/python3.14/site-packages/jarabe/main.py", line 207, in _start_window_manager
+AttributeError: 'NoneType' object has no attribute 'connect'
+
+(metacity:2076): metacity-WARNING **: 19:08:12.194: Option “--no-composite” is deprecated, use the “--compositor” instead.
+
+(metacity:2076): metacity-CRITICAL **: 19:08:12.199: Unable to open X display :0
