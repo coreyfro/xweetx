@@ -30,6 +30,7 @@ import sys
 W, H = 80, 45
 CELL = 14          # grey levels a cell must move by to count as changed
 HOME_TOL = 0.035   # share of cells: a pointer or a hint is still Home
+HOME_AGAIN = 0.09  # share of cells: Home with its icons in other places
 STILL_TOL = 0.006  # share of cells: a pointer or a blinking cursor is still
 
 
@@ -77,23 +78,28 @@ def still_stretch(frames, first, last):
 
 def launches(frames, fps):
     home = mean(frames[:max(1, int(fps))])
-    away = [apart(f, home) > HOME_TOL for f in frames]
-    if any(away[:int(fps)]):
+    if any(apart(f, home) > HOME_TOL for f in frames[:int(fps)]):
         sys.exit('cam_launches: the film must start with a still Home view')
     found, at = [], 0
     while at < len(frames):
-        if not away[at]:
+        if apart(frames[at], home) <= HOME_TOL:
             at += 1
             continue
-        end = at
-        back = 0
+        # Home again = a still view nearer to the old Home than to anything
+        # an activity shows. Sugar may have moved its icons meanwhile (they
+        # follow the Journal), so that view becomes the new Home.
+        end, back = at, 0
         while end < len(frames) and back < fps * 0.7:
-            back = 0 if away[end] else back + 1
+            like = apart(frames[end], home) <= HOME_AGAIN and \
+                apart(frames[end], frames[end - 1]) <= STILL_TOL
+            back = back + 1 if like else 0
             end += 1
+        if back >= fps * 0.7:
+            home = mean(frames[end - back:end])
         end -= back
         if end - at > fps * 2:
             found.append((at, end))
-        at = end + 1
+        at = end + max(1, back)
     result = []
     for start, end in found:
         a, b = still_stretch(frames, start, end)
@@ -148,8 +154,19 @@ def main():
     ap.add_argument('--names', default='')
     ap.add_argument('--sheet', help='folder for the check pictures')
     ap.add_argument('--json', action='store_true')
+    ap.add_argument('--home-again', type=float, default=HOME_AGAIN,
+                    help='how different Home may look when it comes back '
+                    '(share of the picture, default %(default)s)')
+    ap.add_argument('--why', action='store_true',
+                    help='print how far every half second is from Home')
     a = ap.parse_args()
+    globals()['HOME_AGAIN'] = a.home_again
     fps, frames = film(a.film, a.crop.split(',') if a.crop else None)
+    if a.why:
+        home = mean(frames[:max(1, int(fps))])
+        for n in range(0, len(frames), max(1, int(fps / 2))):
+            print('%7.1f s  %5.1f %%' % (n / fps,
+                                         100 * apart(frames[n], home)))
     items = (boot if a.boot else launches)(frames, fps)
     names = [n for n in a.names.split(',') if n]
     if names and len(names) != len(items):
