@@ -5,9 +5,8 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 
 ## 1. v0.1 (the only thing that blocks the release)
 
-**READY TO PUBLISH (12-24, A-255).** Six files from smarty `output/release-v0.1-upload/`, listed in
-`workshop/reports/v0.1-upload-list.md`; tag `v0.1`; paste all of `docs/release/v0.1-RELEASE-PAGE.md`. Don't use
-`release-v0.1-publish/` or `release-v0.1-n57/`: their source file still has your email address in it.
+**v0.1 IS PUBLISHED (12-24, 18:06 PST):** https://github.com/coreyfro/xweetx/releases/tag/v0.1. All six public downloads checked. Next: post, from
+`docs/release/v0.1-ANNOUNCEMENT.md`.
 
 **After publishing:** ask GitHub support to clear cached views of the old commits (Claude has the text).
 

@@ -73,6 +73,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.1 is out (12-24, 18:06 PST):** https://github.com/coreyfro/xweetx/releases/tag/v0.1. Every public file was downloaded again and matches its checksum.
 - **v0.1 is ready to publish (12-24, A-255):** the source file was remade without your email address and every check passed. The image is the same one you tested.
 - **Your email address is out of the repo's history (12-24, A-254):** every commit and file, all 11 branches. Commit ids changed; the ones quoted in our documents were updated. The source file for the release is being remade to match.
 - **Last full check of v0.1 (12-24, A-252):** the image stays as it is. Fixed around it: two missing source archives, the work-space size (about 2 GB on a 4 GB card, not 3.7), a checksum command that failed for normal downloads, and a missing note that SSH is on with a public password.
