@@ -13,3 +13,17 @@ BR2_PACKAGE_XDRIVER_XF86_VIDEO_GEODE=y
 BR2_PACKAGE_LINUX_FIRMWARE_LIBERTAS_USB8388_OLPC=y
 # WP-HW2: lbtf_usb.bin, the soft-MAC firmware for libertas_tf_usb (RAM-loaded, never flashed)
 BR2_PACKAGE_LINUX_FIRMWARE_LIBERTAS_USB_THINFIRM=y
+
+# ---- first-boot growth of /home (moved here 2026-12-25, A-271, from a hand edit of configs/xo1_defconfig, which is GENERATED:
+# the next run of mkdefconfig.sh would have dropped it and /home would no longer grow)
+# D71: e2fsprogs provides dumpe2fs for S01growhome's fs checks; the grow
+# itself needs no resize2fs (A-151 §4) and none is added
+# D71 (A-149): sfdisk for the S01growhome MBR edit; the only buildroot route
+# to sfdisk is the BINARIES set (--enable-all-programs minus per-program opts)
+BR2_PACKAGE_UTIL_LINUX_BINARIES=y
+# partx --update: tell the running kernel a partition grew (BLKPG_RESIZE_
+# PARTITION, does not refuse open partitions; the A-150 single-boot online
+# grow). NOTE: BINARIES alone does NOT pull partx in -- util-linux.mk passes
+# --disable-partx unless this option is set (measured: absent from the target
+# with BINARIES=y alone).
+BR2_PACKAGE_UTIL_LINUX_PARTX=y

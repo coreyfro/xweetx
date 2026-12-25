@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-271 (2026-12-25 ~17:40 UTC): THE OWNER WANTS v0.1.1 WITH THE LANGUAGES. IT COMES FIRST. Ack as "A-271".
+# >
+# > 1. Owner: "let's build a v1.1 with the locales. That way we meet our goal instead of documenting not reaching it." It is called v0.1.1:
+# >    v0.1 plus languages, nothing else. No zygote, no speed work, no kernel change. The release page stays as it is until then.
+# > 2. The code is written and tested here: 155 choices in 74 languages, through Sugar's own panel code; every letter has a font.
+# >    On the way: 31 published texts (eight in Nepali) and two files would have crashed Sugar or its Journal in those languages. The build repairs them.
+# > 3. `tools/test-languages.py ROOT` is a permanent test; build.sh runs it. Run it on v0.1's root file system first: it must fail there.
+# > 4. build.sh takes INSTALL_DELTA and REINSTALL for this one kind of change (N69 has the command). It refuses any other symbol.
+# >    Also fixed: configs/xo1_defconfig had been edited by hand (sfdisk and partx, for growing /home). mkdefconfig.sh would have dropped both.
+# >    They now live in board/xo1/board.fragment. Never edit configs/*_defconfig. The full config now differs from v0.1's only by N69's two symbols.
+# > 5. Order: N69, N70, K44, N71. Then back to K43, N68's Chat, D100, N67, N65, D96, N60. If K43 is mid-run, finish it first.
+# > 6. The owner on your work and ours, today: "the tests are our crowning achievement. ... I recognize it AS the deliverable and AS the
+# >    forge which wrought xweetx." You built most of that battery. Well done.
+# >
 # > Architect note A-270 (2026-12-25 ~16:55 UTC): D101 PART 1 ACCEPTED; N66's FIRST BATCH GOES TO THE OWNER. Ack as "A-270".
 # >
 # > 1. D101 part 1 is exactly right, and finding that the activities kept their 804 catalogues makes N69 smaller. The owner has the new sentence.

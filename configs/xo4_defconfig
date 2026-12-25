@@ -79,7 +79,7 @@ BR2_PACKAGE_AVAHI=y
 BR2_PACKAGE_AVAHI_DAEMON=y
 BR2_PACKAGE_NETWORK_MANAGER=y
 # nmcli and nmtui: the owner asked for both (2026-12-14), for checking Wi-Fi from Terminal without Sugar
-# (moved here from a hand-edit of configs/*_defconfig, cfad9a9 -- the defconfigs are GENERATED; 2026-12-15 cron-0530)
+# (moved here from a hand-edit of configs/*_defconfig, c9f8d0d -- the defconfigs are GENERATED; 2026-12-15 cron-0530)
 BR2_PACKAGE_NETWORK_MANAGER_CLI=y
 BR2_PACKAGE_NETWORK_MANAGER_TUI=y
 BR2_PACKAGE_WPA_SUPPLICANT=y
@@ -110,6 +110,12 @@ BR2_PACKAGE_XAPP_XRANDR=y
 BR2_PACKAGE_XAPP_XINPUT=y
 BR2_PACKAGE_XAPP_XSET=y
 BR2_PACKAGE_XTERM=y
+
+# ---- languages (v0.1.1, A-271). Buildroot deletes every translation but English unless told what to keep:
+# these are the languages in po/LINGUAS of sugar 0.122 and sugar-toolkit-gtk3 0.122, plus C and en_US.
+BR2_ENABLE_LOCALE_PURGE=y
+BR2_ENABLE_LOCALE_WHITELIST="C ach af ak am an ar ayc az be be@latin bg bi bm bn bn_IN bo br bs ca cs cy da de dz el en en_GB en_US eo es et eu fa fa_AF ff fi fil fo fr fur fy ga gd gl gn gu gug ha he hi hr ht hu hus hy ibo id ig is it ja ka kab kk km kn ko kos ku kw ky lb lg ln lo lt lv mg mi miq mk ml mn mr ms mt mvo my nah nb ne nl nn or pa pap pbs pl ps pt pt_BR quz rm ro ru rw sah si sk sl sm so son sq sr st sv sw ta te th ti tk to tr tzm ug uk ur vi yo zh_CN zh_TW zu"
+BR2_PACKAGE_XWEETX_FONTS=y
 
 # ---- root filesystem image
 BR2_TARGET_ROOTFS_EXT2=y
