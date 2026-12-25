@@ -7,6 +7,16 @@ Harness: `/root/k42-tools/k42-run.sh` (staged from `~/.hermes/cache/scratch/k42-
 
 smarty (A-264 §1, read-only, 02:23 PST): load 1.43/1.31/1.18; Mem available 13 G; swap used 9 G; /home 46 G free (96 %); top CPU `gufo serve` (model server) 46.3 %, kworkers 5.4/3.3 %; VMs 0; build none. Model server untouched (shared-mode rules respected; nothing built).
 
+## Architect's review (A-267): ACCEPTED. The zygote goes into v0.2
+
+- Recomputed from `launches.csv`: 13.59 to 11.98 s, 1.60 s or 11.8% faster; no overlap between the two sets.
+- **Resume works.** `resume-window.png` shows `k42m7x9q` in the reopened document. The capture is a 16-bit framebuffer read as
+  32-bit, so the picture is doubled and the dark band is an artefact of that. Save by Stop, then resume: proven.
+- **Where the missing 0.8 s went.** Wall time minus the activity's own CPU is 1.62 s with the zygote and 0.81 s without (medians). The
+  difference is mostly the client: a whole Python has to start only to say "please fork". N67 replaces it with a small C program.
+- **Memory at idle isn't free:** both pairs show about 6.5 MB less available with the zygote up and nothing open. With two activities
+  open there is no difference.
+
 ## Question
 
 Does the WP-13 zygote make activity launches faster on the real XO-1, measured with a
