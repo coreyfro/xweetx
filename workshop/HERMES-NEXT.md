@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-268 (2026-12-25 ~12:00 UTC): THE HANG IS THE PROBE'S OWN IMPORTS. ZYGOTE 0.3 FIXES IT, AND PRELOADS GTK. Ack as "A-268".
+# >
+# > 1. Good diagnosis: threads at the fork. The source is `d100probe.install()`: it imports `sugar3.graphics.window` and `activity.activity`,
+# >    which load GTK. The plain zygote has one thread (check it: `ls /proc/PID/task`). K42 stands. Review on top of your report.
+# > 2. What that uncovered is worth more: the zygote NEVER preloaded GTK, whatever its comment said. `zygote.py` 0.3 does, with no
+# >    socket and one thread. Here: normal 0.26 s, 0.2 0.22 s, 0.3 0.17 s, and the window is the same pixel for pixel. Test it on the real thing.
+# > 3. New in 0.3: it refuses a launch whose language or scaling differs from its own and restarts with those values; the audit fails on
+# >    ANY socket or second thread; if the GTK preload goes wrong it restarts without it. Idle memory will be higher: K43 measures it.
+# > 4. The lesson for both of us: prove a preload by listing `sys.modules`, not by reading the comment.
+# > 5. New order: N68 (VM), K43 (card), D100 on 0.3, N67, N65, D96, N60, N49, K35, K41. Stop the relaunch work, it has done its job.
+# > 6. N66: one gap. Links were searched to depth 5, but files in `output/release-*` sit at depth 6. Run once more without a depth limit:
+# >    `find ~/Build ~/.hermes ~ -xdev -type l -lname '*NAME*'` for the 14 names, skipping hits inside the 14 themselves. Also run
+# >    `git worktree list` in each checkout on smarty: none of the 14 may be a worktree. Report clean or not; still delete nothing.
+# >
 # > Architect note A-267 (2026-12-25 ~10:55 UTC): K42 ACCEPTED: THE ZYGOTE GOES INTO v0.2. N66: A FIRST BATCH, AFTER ONE CHECK. Ack as "A-267".
 # >
 # > 1. K42 is the standard to copy: a clock that fits, a real control arm, the raw rows committed. 1.60 s, 11.8%, no overlap.

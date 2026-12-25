@@ -96,7 +96,15 @@ import signal
 import socket
 import sys
 
-ZYGOTE_VERSION = "0.2-d26"
+ZYGOTE_VERSION = "0.3-a268"
+
+# Read once while sugar3 loads (style.py: the scaling; util.py: translated
+# words; the font settings), so a child is only right for a launch that has
+# the same values. serve() refuses any other launch and restarts with its
+# values, see _env_matches().
+LOAD_TIME_ENV = ("SUGAR_SCALING", "LANG", "LANGUAGE", "LC_ALL", "LC_MESSAGES",
+                 "GSETTINGS_BACKEND", "XDG_DATA_DIRS", "XDG_CONFIG_HOME")
+NO_GTK_ENV = "SUGAR_ZYGOTE_NO_GTK"  # set by our own re-exec, or by hand
 
 
 def log(msg):
@@ -121,15 +129,150 @@ def preload():
     import time  # noqa: F401
     from functools import partial  # noqa: F401
 
-    # THE heavy slice: this single import pulls in activity.py, which pulls
-    # in gi.repository.{GLib,GObject,Gdk,Gtk,TelepathyGLib}, cairo, the dbus
-    # bindings, SugarExt and the whole sugar3 BODY (util, power, profile,
-    # presence, activityservice, graphics.*, datastore, bundle.*, env) —
-    # the GI ~51% + STDLIB ~32% + BODY ~15% of the D1 profile. It also runs
-    # activityinstance's module level (DBusGMainLoop integration, no connect).
+    # dbus, Gio, sugar3.bundle and activityinstance's module level
+    # (DBusGMainLoop integration, no connect). NOT activity.py or GTK: up to
+    # 0.2 this comment said so, but the activity imports those itself, so
+    # every launch still paid for them (A-268). preload_gtk() loads them.
     import sugar3.activity.activityinstance  # noqa: F401
 
+    if os.environ.get(NO_GTK_ENV) != "1":
+        try:
+            preload_gtk()
+        except Exception as e:
+            log("GTK-PRELOAD failed (%s: %s)" % (type(e).__name__, e))
+            _restart({NO_GTK_ENV: "1"})
+        sockets, threads = process_state()
+        if sockets or threads != 1:
+            log("GTK-PRELOAD left sockets=%d threads=%d" % (sockets, threads))
+            _restart({NO_GTK_ENV: "1"})
+
     log("PRELOAD-COMPLETE modules=%d" % len(sys.modules))
+
+
+def process_state():
+    """(open sockets, threads) of this process. A child inherits the sockets
+    but not the threads, so both must be nil (0, 1) before the first fork."""
+    sockets = 0
+    for name in os.listdir("/proc/self/fd"):
+        try:
+            if os.readlink("/proc/self/fd/" + name).startswith("socket:"):
+                sockets += 1
+        except OSError:
+            pass
+    return sockets, len(os.listdir("/proc/self/task"))
+
+
+def _restart(extra_env):
+    """Become a fresh zygote with these variables (None removes one)."""
+    env = dict(os.environ)
+    for key, value in extra_env.items():
+        if value is None:
+            env.pop(key, None)
+        else:
+            env[key] = value
+    log("restarting with %s" % ", ".join(
+        "%s=%s" % kv for kv in sorted(extra_env.items())))
+    # A pending or blocked signal must not follow us through the exec.
+    signal.pthread_sigmask(signal.SIG_SETMASK, set())
+    os.execve(sys.executable, [sys.executable] + sys.argv, env)
+
+
+def _font_settings():
+    """The settings style.py reads, read in a throwaway process: GSettings
+    starts threads and may connect to the bus, which must not happen here."""
+    r, w = os.pipe()
+    pid = os.fork()
+    if pid == 0:
+        values = {}
+        try:
+            from gi.repository import Gio
+            if "org.sugarlabs.font" in Gio.Settings.list_schemas():
+                settings = Gio.Settings("org.sugarlabs.font")
+                for key in settings.list_keys():
+                    values[key] = settings.get_value(key).unpack()
+            os.write(w, json.dumps(values).encode("utf-8"))
+        finally:
+            os._exit(0)
+    os.close(w)
+    data = b""
+    while True:
+        chunk = os.read(r, 4096)
+        if not chunk:
+            break
+        data += chunk
+    os.close(r)
+    os.waitpid(pid, 0)
+    return json.loads(data.decode("utf-8"))  # empty = failed: ValueError
+
+
+def preload_gtk():
+    """Import GTK and sugar3's activity modules without opening anything.
+
+    Three things would connect or start threads as they load: PyGObject's
+    Gdk and Gtk overrides (each calls init_check) and sugar3.graphics.style
+    (the font settings). Hold those back; the child does the real GTK start.
+    """
+    fonts = _font_settings()
+    import gi
+    gi.require_version("Gdk", "3.0")
+    gi.require_version("Gtk", "3.0")
+    from gi.module import get_introspection_module
+    gdk = get_introspection_module("Gdk")
+    gtk = get_introspection_module("Gtk")
+    real_gdk, real_gtk = gdk.init_check, gtk.init_check
+    gdk.init_check = gtk.init_check = lambda argv=None: (True, argv or [])
+    try:
+        from gi.repository import Gio, Gdk, Gtk  # noqa: F401
+    finally:
+        gdk.init_check, gtk.init_check = real_gdk, real_gtk
+
+    class FontSettings:
+        """Stands in for Gio.Settings while style.py loads, no longer."""
+        def __init__(self, schema):
+            if schema != "org.sugarlabs.font":
+                raise RuntimeError("unexpected settings read: %s" % schema)
+
+        def __getattr__(self, name):
+            if name.startswith("get_"):
+                return fonts.__getitem__
+            raise AttributeError(name)
+
+        @staticmethod
+        def list_schemas():
+            return ["org.sugarlabs.font"] if fonts else []
+
+    real_settings = Gio.Settings
+    Gio.Settings = FontSettings
+    try:
+        import sugar3.graphics.style  # noqa: F401
+    finally:
+        Gio.Settings = real_settings
+
+    import sugar3.activity.activity  # noqa: F401
+    import sugar3.activity.widgets  # noqa: F401
+    import sugar3.graphics.toolbarbox  # noqa: F401
+
+    global _child_gtk_init
+
+    def _child_gtk_init():
+        # What the override does at import time in a normal launch.
+        ok, argv = Gtk.init_check(sys.argv)
+        sys.argv = list(argv)
+        for name in ("gi.overrides.Gdk", "gi.overrides.Gtk"):
+            sys.modules[name].initialized = ok
+
+
+def _child_gtk_init():
+    """Replaced by preload_gtk(); without it the activity's import does it."""
+
+
+def _env_matches(req):
+    """{} if this launch can use our preload, else the values it needs."""
+    env = req.get("env")
+    if env is None or os.environ.get(NO_GTK_ENV) == "1":
+        return {}
+    return {key: env.get(key) for key in LOAD_TIME_ENV
+            if env.get(key) != os.environ.get(key)}
 
 
 def _unix_table():
@@ -177,8 +320,15 @@ def audit_fds():
             x_hits.append(path)
         elif "dbus" in path:
             bus_hits.append(path)
-    log("AUDIT: socket_fds=%d named_sockets=%d" %
-        (len(sockets), sum(1 for i in sockets if table.get(i))))
+    log("AUDIT: socket_fds=%d named_sockets=%d threads=%d" %
+        (len(sockets), sum(1 for i in sockets if table.get(i)),
+         process_state()[1]))
+    # A client's end of a unix socket has no path in /proc/net/unix, so the
+    # name checks below cannot see a connection to X (A-268). Any socket or
+    # second thread at this point is a fault.
+    if sockets or process_state()[1] != 1:
+        log("AUDIT-FAIL: the preload must leave no socket and one thread")
+        return False
     if x_hits:
         log("AUDIT-FAIL: preload opened X connection(s): %s" % ", ".join(x_hits))
         return False
@@ -294,6 +444,7 @@ def _child(conn, listen_fd, req):
     from sugar3.activity import activityinstance
     code = 0
     try:
+        _child_gtk_init()
         activityinstance.main()
     except SystemExit as e:
         c = e.code
@@ -403,6 +554,16 @@ def serve(socket_path):
                 conn.close()
                 continue
             req = json.loads(data.decode("utf-8").split("\n", 1)[0])
+            differs = _env_matches(req)
+            if differs:
+                # A miss for this launch; ready again for the next one.
+                conn.sendall((json.dumps(
+                    {"status": "error", "error": "loaded with other values "
+                     "of " + ", ".join(sorted(differs))}) + "\n").encode())
+                conn.close()
+                if not WAITERS:  # else activities still need our exit relay
+                    _restart(differs)
+                continue
             # Block SIGCHLD across fork->register->sweep: a child that dies
             # instantly must not slip its exit past the waiter registration.
             old_mask = signal.pthread_sigmask(
