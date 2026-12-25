@@ -1,0 +1,177 @@
+Saving 256 bits of non-creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting udevd: OK
+Starting modules: modprobe: can't change directory to '6.18.68-olpcmodern': No such file or directory
+OK
+Starting system dbus-daemon: OK
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 2 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK
+Stopping the session launcher: start-stop-daemon: warning: killing process 202: No such process
+FAIL
+Stopping dropbear sshd: OK
+Stopping chronyd: stopped /usr/sbin/chronyd (pid 176)
+OK
+Stopping NetworkManager: stopped /usr/sbin/NetworkManager (pid 170)
+OK
+Stopping Xorg: start-stop-daemon: warning: killing process 164: No such process
+FAIL
+Stopping network: OK
+Stopping dbus-daemon: stopped /usr/bin/dbus-daemon (pid 149)
+OK
+Stopping modules: rmmod: can't unload module 'olpc_dcon': No such file or directory
+OK
+Stopping udevd: OK
+Stopping klogd: stopped /sbin/klogd (pid 57)
+OK
+Stopping syslogd: stopped /sbin/syslogd (pid 53)
+OK
+Seeding 256 bits without crediting
+Saving 256 bits of creditable seed for next boot
+The system is going down NOW!
+Sent SIGTERM to all processes
+Sent SIGKILL to all processes
+Requesting system reboot
+[  263.549851] reboot: Restarting system
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting udevd: OK
+Starting modules: modprobe: can't change directory to '6.18.68-olpcmodern': No such file or directory
+OK
+Starting system dbus-daemon: OK
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 2 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK
+Stopping the session launcher: OK
+Stopping dropbear sshd: OK
+Stopping chronyd: stopped /usr/sbin/chronyd (pid 178)
+OK
+Stopping NetworkManager: stopped /usr/sbin/NetworkManager (pid 172)
+OK
+Stopping Xorg: OK
+Stopping network: OK
+Stopping dbus-daemon: stopped /usr/bin/dbus-daemon (pid 148)
+OK
+Stopping modules: rmmod: can't unload module 'olpc_dcon': No such file or directory
+OK
+Stopping udevd: OK
+Stopping klogd: stopped /sbin/klogd (pid 57)
+OK
+Stopping syslogd: stopped /sbin/syslogd (pid 53)
+OK
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+The system is going down NOW!
+Sent SIGTERM to all processes
+Sent SIGKILL to all processes
+Requesting system reboot
+[  330.502218] reboot: Restarting system
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting udevd: OK
+Starting modules: modprobe: can't change directory to '6.18.68-olpcmodern': No such file or directory
+OK
+Starting system dbus-daemon: OK
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 2 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK
+Stopping the session launcher: OK
+Stopping dropbear sshd: OK
+Stopping chronyd: stopped /usr/sbin/chronyd (pid 178)
+OK
+Stopping NetworkManager: stopped /usr/sbin/NetworkManager (pid 172)
+OK
+Stopping Xorg: OK
+Stopping network: OK
+Stopping dbus-daemon: stopped /usr/bin/dbus-daemon (pid 148)
+OK
+Stopping modules: rmmod: can't unload module 'olpc_dcon': No such file or directory
+OK
+Stopping udevd: OK
+Stopping klogd: stopped /sbin/klogd (pid 57)
+OK
+Stopping syslogd: stopped /sbin/syslogd (pid 53)
+OK
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+The system is going down NOW!
+Sent SIGTERM to all processes
+Sent SIGKILL to all processes
+Requesting system reboot
+[  582.960113] reboot: Restarting system
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting udevd: OK
+Starting modules: modprobe: can't change directory to '6.18.68-olpcmodern': No such file or directory
+OK
+Starting system dbus-daemon: OK
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 2 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK
+Stopping the session launcher: OK
+Stopping dropbear sshd: OK
+Stopping chronyd: stopped /usr/sbin/chronyd (pid 178)
+OK
+Stopping NetworkManager: stopped /usr/sbin/NetworkManager (pid 172)
+OK
+Stopping Xorg: OK
+Stopping network: OK
+Stopping dbus-daemon: stopped /usr/bin/dbus-daemon (pid 148)
+OK
+Stopping modules: rmmod: can't unload module 'olpc_dcon': No such file or directory
+OK
+Stopping udevd: OK
+Stopping klogd: stopped /sbin/klogd (pid 57)
+OK
+Stopping syslogd: stopped /sbin/syslogd (pid 53)
+OK
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+The system is going down NOW!
+Sent SIGTERM to all processes
+Sent SIGKILL to all processes
+Requesting system reboot
+[  503.030896] reboot: Restarting system
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting udevd: OK
+Starting modules: modprobe: can't change directory to '6.18.68-olpcmodern': No such file or directory
+OK
+Starting system dbus-daemon: OK
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 2 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK
