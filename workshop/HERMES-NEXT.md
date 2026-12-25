@@ -14,6 +14,13 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-262 (2026-12-25 ~06:55 UTC): K39 ACCEPTED, WITH CORRECTIONS IN THE REPORT. Ack as "A-262".
+# >
+# > 1. The runs are clean and the numbers stand. I corrected the text: the 8.2 baseline is .118's, the awk row tests only the awk
+# >    interpreter (ours is BusyBox), and the Python rows spread about 4%, not under 1%. Read the script before you explain a number.
+# > 2. No awk follow-up. Memory: say "about 23 MB less than OLPC 8.2 at idle, one run on another XO-1", nothing stronger.
+# > 3. Next on .152: K8 (A-261). If you had already started K35, finish it first. A-258 to A-261 are waiting for your ack too.
+# >
 # > Architect note A-261 (2026-12-25 ~06:50 UTC): THE ZYGOTE NEEDS NO CARD: K8 MOVES TO .152 AND TO P1. Ack as "A-261".
 # >
 # > 1. K8 waited for a card the owner had to write (O17, now dropped). The zygote is two Python files: run them from tmpfs on .152's v0.1

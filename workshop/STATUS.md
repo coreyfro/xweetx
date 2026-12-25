@@ -73,6 +73,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **v0.1 uses less memory than the original (12-24, K39):** idle at Home, about 23 MB less than OLPC 8.2 in total. That compares three runs of ours with one run of 8.2 on another XO-1.
 - **Two people can type in the same Write document (12-24, N58; for v0.2):** on two virtual XOs, each side saw what the other typed. v0.1 doesn't have this. Real XOs are next (K30), once .118 is back from its trip.
 - **v0.1 is out (12-24, 18:06 PST):** https://github.com/coreyfro/xweetx/releases/tag/v0.1. Every public file was downloaded again and matches its checksum.
 - **v0.1 is ready to publish (12-24, A-255):** the source file was remade without your email address and every check passed. The image is the same one you tested.

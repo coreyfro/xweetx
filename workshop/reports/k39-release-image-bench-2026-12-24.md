@@ -5,6 +5,14 @@ PASS: i586 / 6.18.70-olpcmodern / os-release BEETX). Stock side untouched. Lock 
 reason (`xo-lock take systems "cron-2100 K39 release-image bench, 3 cold boots + idle" --ttl 90`)
 and released at the end (`xo-lock: released (was systems)`).
 
+**Corrections (architect, A-262). The measured numbers stand; three statements around them don't:**
+- The 8.2 baseline ran on **.118**, not on .152: another XO-1 of the same model, one run, captured 2026-12-06.
+- The awk loop doesn't read `/proc/self/status`. It is one awk process adding numbers two million times
+  (`tools/xo-bench.sh`), so it measures the awk interpreter alone. Ours is BusyBox awk. On one PC, BusyBox awk took about
+  10 times as long as mawk for the same line. Cause known; no follow-up needed.
+- "Spread < 1% on every metric" holds for awk, the hashes and memory (within 1%). The Python rows spread about 4% and dd 2%.
+- Our kernel also keeps 3.6 MB more for itself (`mem_total`), so the whole saving against 8.2 is about 23 MB, not 26.
+
 **Method** (per K39 + K31 lineage): for each of three cold boots — reboot, wait for SSH,
 wait for the Sugar session, then **600 s completely untouched at Home**, then
 `SUGAR_IDLE=1 sh -s < tools/xo-bench.sh` (the baseline's own script, same workloads).
@@ -16,7 +24,7 @@ Load1 at bench time: 0.02 / 0.00 / 0.00. All three runs rc=0.
 ## Results — medians (3 runs) vs the stock 8.2 baseline
 
 Baseline: `workshop/reports/baseline-raw/stock82-1/bench.txt` (stock 8.2, 2026-11-09,
-same .152 hardware, same script, SUGAR_IDLE=1). Ratio = ours ÷ stock.
+same script (see the corrections above), SUGAR_IDLE=1). Ratio = ours ÷ stock.
 
 | metric | run1 | run2 | run3 | **median** | stock 8.2 | ratio |
 |---|---|---|---|---|---|---|
