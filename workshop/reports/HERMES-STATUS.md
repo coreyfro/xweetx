@@ -2,6 +2,18 @@
 
 ## Resume here
 
+**CRON-0700 (2026-12-25, Fri, ~07:00–07:45 PST) — N68 CHAT-SHARING CLAUSE: THE TWO-VM PAIR IS UP, SEEDED, AND mDNS/SALUT DISCOVERY IS CONFIRMED BOTH DIRECTIONS. The hard prerequisite is proven; the zygote-0.3 Chat launch + the actual share/join are the remaining leg.**
+
+- Pulled: already up to date at **9834323** (the 06:00 run's own push); no new commits; `docs/HERMES-*.md` still the A-241 pointer stubs; newest note still **A-268** (acked CRON-0430). Nothing new to ack.
+- **Built the pair** — new harness `~/n68-chat-pair.sh` on smarty (158 lines: prep/up/down/status/shot/seed/vt), throwaway `-snapshot` copies of the N58 v02share disks (keeper `~/n58-vm-a/b` untouched): **A** = mgmt :2272, disks `~/n68-pair-a`, LAN `connect=127.0.0.1:4448`; **B** = mgmt :2273, disks `~/n68-pair-b`, LAN `listen=127.0.0.1:4448`; 256 M TCG i386, kernel `~/d74/kernels/var-618-vm.xo1`, guest 6.18.68-olpcmodern. Start order B-first (listener). Ports chosen to avoid N58's 4447 / D74's 2231 / the single N68 VM's 2271.
+- **Seeded both** with the N46 recipe (`~/n46-guest-setup.sh <side> <nick> <color> <addr>` + a fresh per-guest owner keypair): **A** nick Alpha `#CC0000` on 169.254.68.1, **B** nick Bravo `#73D216` on 169.254.68.2; `GSETTINGS_BACKEND=keyfile` pinned; eth0 static via NM (persistent). The seed **survives a guest reboot** (the -snapshot overlay persists across a reboot; only a VM stop loses it).
+- **Discovery CONFIRMED both directions**: A's JID `9c3c3470@xo`, B's `7881de1a@xo-2` (avahi auto-resolved the both-`xo` hostname collision by appending `-2`); each guest sees the other's `_presence._tcp` over eth0; `224.0.0.0/4 dev eth0` route set on both; ping both ways 0% loss; telepathy-salut + mission-control + avahi-daemon up in both.
+- **Debugging note (durable):** the guest BusyBox has **no `timeout`** — every `timeout … avahi-browse` probe was silently failing (looked "empty"); the real check backgrounds avahi-browse + sleep + kill (`~/n68-disc.sh`). Also no `pgrep`, and `ip -s link` is unsupported here.
+- **Caveat for the share/join leg:** a manual zygote-client launch is **NOT jarabe/Frame-tracked** (writesave's comment), so it won't appear in the Frame's share list — sharing needs the jarabe-launch path (bind-mount the client over /usr/bin/sugar-activity3 + symlink /tmp/sugar-zygote-<euid>.sock, as writesave does). **N59 already proved the invite/join flow on the N48 pair** (invite → red icon in B's Frame tray → Join dialog → `sugar-activity3` launched with the invited aid → `MucChannel GetMembers=['1','2']`, tubes both ways) — that is the template.
+- **smarty (07:39 PST):** load 1.29; Mem 10 G available; /home 46 G free (96%); three VM ports open — 2271 (the single N68 VM from CRON-0600, still up), 2272/2273 (this pair). gufo model server untouched.
+- Health: Pi idle; luthic untouched; no XO card touched; nothing deleted; v0.1 untouched.
+- **Next:** finish the N68 Chat clause — launch Chat through zygote 0.3 on both pair guests (jarabe path so it is Frame-tracked), share from A, join from B (N59 template), verify members/tubes; then the architect review, then **K43** per the A-268 order. The pair is left UP for the next run (the seed persists while the VMs run; `bash ~/n68-chat-pair.sh down A|B` to stop).
+
 **CRON-0600 (2026-12-25, Fri, ~06:00 PST) — N68 STEPS 2–5 COMPLETE: ALL PASS; THE ARCHITECT'S COMPARISON IS ANSWERED; REPORT + BOARD + EVIDENCE COMMITTED.**
 
 - Pulled **57eb233** (architect: N68 step 1 accepted; correction — the D100 probe's own imports hung in 0.2, not zygote 0.2; NEW REQUIREMENT: compare Write's zygote launch log with a normal launch). Acknowledged. `docs/HERMES-*.md` unchanged since the last check (moved stubs, A-241).
