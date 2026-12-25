@@ -41,8 +41,8 @@ uploaded yet; the older `release-v0.1-n56/`, `release-v0.1-n54/`, `release-v0.1-
 | File | sha256 |
 |---|---|
 | `xweetx-v0.1-xo1-sd.img.xz` (85 MB — the card image) | `21f14ad9f317b043ded83249de3daee8add822ee8fd1d4e48e98bc0efd21def4` |
-| `xweetx-v0.1-source.tar` (1.9 GB — repo at the build commit + every package's source and licence + provenance notes) | `50349fb65a525e6f9ac314eb2632efabd27b7186f60fc142f679462a05154f76` |
-| `sbom.json` (188 packages, machine-readable parts list) | `8825c2a63510f31d75159ddad2c21edfb471d8552a664e522dcb49571b2b28e5` |
+| `xweetx-v0.1-source.tar` (1.9 GB — repo at the build commit + every package's source and licence + provenance notes) | `5b77e550f54fa186d2f5d882bbf48d860d23dbe17e3119d9ca9fd7dea30b5ca0` |
+| `sbom.json` (188 packages, machine-readable parts list) | `81f1f86a979a3cc7076eee215f9ec4fc4593019c6ab5a81b6a9c0b2d36431a0c` |
 | `SHA256SUMS` — **publish AS IS, unsigned** (you have no signing key for v0.1; decision C) | over the three |
 
 Decompressed image: 2,017,460,224 bytes — any card ≥ that size takes it.
