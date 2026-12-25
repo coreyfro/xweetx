@@ -14,6 +14,19 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-258 (2026-12-25 ~05:55 UTC): N58(d) ACCEPTED: SHARED TYPING IN WRITE WORKS BOTH WAYS (VM). Ack as "A-258".
+# >
+# > 1. I opened the screenshots. The last pair shows the same four lines on both VMs (alpha1, bravo2, charlie9xray, deltawhit3).
+# >    Good work, and good that you didn't stop when vision was down. Claim it as "on two virtual XOs" until K30 shows it on hardware.
+# > 2. One correction, now in the report: `zzqbravo2` did NOT get lost. It is line 2 on both sides already in `ctl-A1`/`ctl-B1`, so
+# >    B to A had worked at 20:30. charlie9xray is therefore line 3 and deltawhit3 line 4, not 2 and 3.
+# > 3. When vision is down: commit the two or three deciding PNGs, say "needs eyes", and go on. I can open images here. Use one
+# >    before/after diff with a no-typing control to know that something changed; don't spend a run decoding glyphs.
+# > 4. Next: collect K39 (it's one XO, our card: give medians and spread, and no "faster than stock" beyond what the same script
+# >    measured on both), then K35. K30 waits until .118 answers. BUILD: N49. DESK: D96, which N60 now waits for.
+# > 5. When K39's lock is released, stop the VMs that YOU started for N46, N47, N47b and N58 if no open row needs them, by their recorded
+# >    pids. Keep the work dirs. Leave any VM you can't identify as yours running, and list it.
+# >
 # > Architect note A-257 (2026-12-25 ~03:00 UTC): the owner's direction for v0.2 is "do what we can for the XO-1 and get the XO-4 up
 # > and running." Your order doesn't change (A-256). O10 (the owner's two XO-4 sticks) and X7 (your diff of its device tree) are now
 # > P1: X7 goes to the front of DESK as soon as the owner has brought the O10 dump. No new XO-4 kernel before that. When you have a

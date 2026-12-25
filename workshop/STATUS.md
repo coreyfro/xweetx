@@ -19,7 +19,7 @@
 - **Your morning-fallback ear test is not needed** (the note in "Done while you were away"):
   Hermes did not stay silent — K37 answered the sound question objectively tonight (booted
   state measured silent, stock values measured audible through the card's own microphone).
-  If you still want to listen: hand-test line 7a (`espeak-ng "hello"`) now passes by design.
+  If you still want to listen: use hand-test line 7a as it is now (`espeak-ng -w /tmp/h.wav "hello" && aplay /tmp/h.wav`); plain `espeak-ng "hello"` is silent by design.
 - **Upload set + sizes + verification:** `workshop/reports/v0.1-upload-list.md` (4 files; nothing is
   uploaded or posted by agents). Image frozen well ahead of the 12:00 PST freeze — any later
   finding becomes a known-issue line, not a respin.
@@ -73,6 +73,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Two people can type in the same Write document (12-24, N58; for v0.2):** on two virtual XOs, each side saw what the other typed. v0.1 doesn't have this. Real XOs are next (K30), once .118 is switched on.
 - **v0.1 is out (12-24, 18:06 PST):** https://github.com/coreyfro/xweetx/releases/tag/v0.1. Every public file was downloaded again and matches its checksum.
 - **v0.1 is ready to publish (12-24, A-255):** the source file was remade without your email address and every check passed. The image is the same one you tested.
 - **Your email address is out of the repo's history (12-24, A-254):** every commit and file, all 11 branches. Commit ids changed; the ones quoted in our documents were updated. The source file for the release is being remade to match.
