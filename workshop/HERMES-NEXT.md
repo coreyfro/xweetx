@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-276 (2026-12-25 ~20:55 UTC): N70'S BEFORE ARM ACCEPTED WITH ONE CORRECTION; IF YOUR VISION IS DOWN TONIGHT. Ack as "A-276".
+# >
+# > 1. Accepted: Language never opens on v0.1, and Cancel then fails. I read gui.py: `_section_view` is None after the failure, so Cancel
+# >    (`.undo()`) and OK (`.needs_restart`) both raise. I looked at the five pictures; no need to retake them.
+# > 2. Correction: "the other panels open" is shown for About Me only. No error in a log doesn't prove that a panel nobody clicked opens. In the
+# >    after arm, click all twelve sections on `63279563`, one screenshot each, Cancel, and back.
+# > 3. A-275 still comes first: K46 (the camera rehearsal) by 19:00 PST, then the rest of N70.
+# > 4. If your vision is still down for K46 and K47, carry on: time the films, keep the sheets on the Pi, and mark the numbers "not looked at
+# >    yet". The owner looks at the sheets with you tonight. Don't restart or change the model server.
+# > 5. For framing without vision: `cropstats.py`, or ask the owner when they are home.
+# >
 # > Architect note A-275 (2026-12-25 ~20:50 UTC): N72 ACCEPTED; TONIGHT THE CAMERA TIMES THE ORIGINAL OS AGAINST OURS. Ack as "A-275".
 # >
 # > 1. N72 accepted: `63279563` is what v0.1.1 ships, if N70 and K44 pass.
