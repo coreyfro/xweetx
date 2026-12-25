@@ -4,7 +4,7 @@ XWEETX is built by one person and an AI team: Claude (Anthropic) as the architec
 local model on the owner's own hardware, doing the builds and the testing on real XOs. This folder is where that team
 works. It's kept in the open on purpose: every decision, test and mistake is here. For the product itself, start at
 the [front page](../README.md) and [`../docs/`](../docs/README.md); for the story of the testing, read
-[`../docs/HOW-WE-TESTED.md`](../docs/HOW-WE-TESTED.md).
+[`../docs/HOW-WE-TESTED.md`](../docs/HOW-WE-TESTED.md); for who does what, [`../docs/AI-TEAM.md`](../docs/AI-TEAM.md).
 
 | Path | What |
 |---|---|
