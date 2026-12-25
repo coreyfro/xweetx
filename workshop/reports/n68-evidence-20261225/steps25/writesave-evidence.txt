@@ -1,0 +1,42 @@
+== STEP 2B DATASTORE EVIDENCE (verified 2026-12-25 ~06:50 smarty / 14:50 UTC) ==
+
+This run's writesave (CRON-0600, 06:28 smarty / 14:28 UTC) created Journal entry:
+  /home/olpc/.sugar/default/datastore/2f/2fbc1398-0a2b-471a-b6d7-ff2434171fdf/
+    data       2443 bytes, -r--r--r--, mtime Dec 25 13:45 (hardlink-deduped, note below)
+    metadata/  activity, activity_id, checksum, creation_time, filesize, fulltext,
+               icon-color, keep, launch-times, mime_type, mtime, preview, title
+  marker grep (n68w7k2q) in data:     1
+  metadata/title:                     Write Activity
+  metadata/activity:                  org.laptop.AbiWordActivity
+  head of data:  {\rtf1\ansi\ansicpg1252\deff0\uc1 {\fonttbl {\f0\fnil\fcharset0\fprq0\fttruetype Sans;}...
+
+Hardlink-dedup note: the data file carries link count 3 and mtime 13:45 UTC — the
+Journal file store dedupes byte-identical content. The 05:00 run's writesave2
+(13:44-13:45 UTC, SIGINT) and this run's writesave (14:28 UTC, SIGINT) both typed
+the same marker into a fresh Write document -> byte-identical RTF -> the new entry
+(2f/2fbc1398, metadata 14:28) hardlinks the original data file (13:45). The ENTRY
+is new; the content is shared. (Saved files are read-only -r--r--r--, Journal
+file-store behaviour.)
+
+The 05:00 run's earlier entry (first successful save):
+  /home/olpc/.sugar/default/datastore/f3/f34dc40e-5b43-471a-b6d7-ff2434171fdf/
+    directory 13:44 UTC, data mtime 13:45 UTC
+  marker grep (n68w7k2q) in data:     1
+
+So ALL THREE save attempts reached the Journal (05:00 run: TERM-based attempt
+~13:40 + SIGINT attempt 13:44; this run: SIGINT 14:28). The 05:00 run's "no new
+file in data/" conclusion was the harness checking ~/.sugar/default/data/ (empty
+on this image) instead of the datastore/<xx>/<uid>/data layout — fixed in the
+harness (ds_snapshot() checks both data/ and datastore/).
+
+Resume lineage (this run, run.log 06:28:39):
+  "writesave: RESUMED — window 0xe00002 mapped via LaunchBundle"
+  "writesave: resumed child pid 11793 has PPID 11617 — the resume went through
+   the zygote hit path"
+  (the bind-mounted zygote client over /usr/bin/sugar-activity3 + a
+   /tmp/sugar-zygote-1000.sock -> /tmp/n68/zygote.sock symlink made the
+   jarabe-launched client find the test zygote; jarabe's env carries no
+   SUGAR_ZYGOTE_SOCKET, verified)
+
+fb captures live on smarty (not committed, 4 MB each):
+  ~/n68-vm/out/fb-ws-pre.raw, fb-ws-typed.raw, fb-ws-resumed.raw

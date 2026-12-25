@@ -1,0 +1,2 @@
+sugar-activity3: zygote miss (ConnectionRefusedError: [Errno 111] Connection refused) — normal launch
+Created org.laptop.Calculate in a single process.
