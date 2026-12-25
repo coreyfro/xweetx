@@ -142,12 +142,9 @@ open (shared preloaded pages). zram constant (compr 63 kB, max 20480 kB).
 
 ## Verdict
 
-**K42 keep-rule PASS.** With properly instrumented timing (no polling during the
-launch window, ~0.01 s clock), the zygote saves **1.60 s pooled (−11.8 %)** on launch,
-with complete arm separation and every activity ≥ 10 %; CPU at MAPPED drops 2.40 s.
-Memory cost: none measurable, no swap in any scenario. Save-by-Stop proven end-to-end
-at file level; resume reaches a window through the zygote hit path (marker visibility
-pending eyes — vision backend down, captures committed).
+**K42 keep-rule PASS.** With properly instrumented timing (no polling during the launch window, ~0.01 s clock), the zygote saves **1.60 s pooled (−11.8 %)** on launch, with complete arm separation and every activity ≥ 10 %; CPU at MAPPED drops 2.40 s. Memory cost: none measurable, no swap in any scenario. Save-by-Stop proven end-to-end at file level; resume reaches a window through the zygote hit path (marker visibility pending eyes — vision backend down, captures committed).
+
+**Correction (A-267 §2):** the marker visibility is RESOLVED — `resume-window.png` plainly shows `k42m7x9q` in the reopened document; save-by-Stop + resume is proven, not pending. The "blank document" was a capture artefact: the fb was a **16-bit read as 32-bit** (doubled picture, false dark band). v0.1 runs at 16 bits: **decode fb captures as RGB565, 1200 pixels, 2400 bytes a line** — the rule for every future capture on this image.
 
 K8's direction-only result (−2.35 s / −14.9 %) is superseded: the properly timed figure
 is −1.60 s / −11.8 %.

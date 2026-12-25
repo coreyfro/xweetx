@@ -6,6 +6,16 @@ For the architect's review first (A-266 §3). Rules applied: A-266 always-KEEP s
 
 **Surveyed total: 322.9G. DELETE candidates (architect reviews; owner pastes nothing until then): 75.9G.**
 
+## Corrections (A-267, 2026-12-25 ~10:55 UTC)
+
+The architect's review arrived: **first batch approved** — `~/d72 ~/d71-vm ~/n33 ~/n42 ~/n35 ~/n41` + the eight
+n51/n53/n54 staging and testextract directories (≈48 GB). **Two KEEP overrides of the table below:**
+`qemu-d35-src` (tools/d36, d38, d49 boot its kernel) and `~/d62` (its `kernels/var-618*` feed the VM harnesses)
+— their DELETE rows are superseded. Liveness proof ran at CRON-0300 before the batch goes to the owner:
+**nothing live uses any batch dir** (no open files, no cwd, no symlinks in, no qemu, no crontab/dotfile hits;
+every script reference is a closed row's own, a comment, or test-data false positives) — report
+`workshop/reports/n66-batch1-liveness-2026-12-25.md`. Delete nothing yet; the architect gives the go-ahead.
+
 Top DELETE candidates by size: d72 13G (kernel build tests, D72 done), d62 6.9G (gatetest/inject, D62 done), d71-vm 5.1G (D71 done), n33 4.3G, n42 4.0G, n38 3.9G, n35 3.7G, n41 3.0G (all done rows), ~10x 1.9G n51/n53/n54/n56/n57 staging+testextract dirs (release-image test scratch, all done rows), qemu-d35-src 1.9G + qemu-n43-src 1.7G (done rows). The five 25G flavour build trees (xo4-v02, xo1-v03a, xo1-v02zy, xo1-v02cy, xo1-v02chate16) are all KEEP — four are named by open rows (N60/N65 v02zy; O7/K12/N19 v02cy) or docs/ (v03a, chate16), xo4-v02 falls to unsure-KEEP. xo1-v02chat (27G) and xo1-v02share are on the A-266 always-KEEP list.
 
 smarty disk at survey time: /home 953 G, 46 G free (96 %). Nothing is blocked (A-266 §2).
