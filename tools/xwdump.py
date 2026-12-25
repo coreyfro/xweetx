@@ -6,7 +6,7 @@
 #   <depth> <stack_idx> <wid_hex> abs=(x,y) <w>x<h> map=<state> pid=<p> bun=<b> name=<n>
 #
 # XWindowAttributes layout per Xlib (i386), fixed 2026-12-11 per architect note
-# (e7b25d4): the previous struct was too short, so XGetWindowAttributes wrote
+# (80e8031): the previous struct was too short, so XGetWindowAttributes wrote
 # past the buffer (segfault) and map_state was read from the wrong place.
 # Window ids are passed as c_ulong (XID = unsigned long).
 import ctypes, sys, struct

@@ -2,7 +2,7 @@
 
 Run: cron-0730, 2026-12-14. Build window 07:08 → 07:49:54 PST (41 min), tmux `v02chat-sqlite`
 (session ended/cleaned after completion). Log: smarty `~/Build/Apps/build-logs/v02chat-sqlite-a55-fresh-20261214.log`
-(248,077 lines). Tree: 961af9b (A-55, P1 double-click fix) — the mirror was bundle-synced to it
+(248,077 lines). Tree: 1a88fda (A-55, P1 double-click fix) — the mirror was bundle-synced to it
 before launch; `~/launch-v02chat-sqlite.sh` carries the flavour + a stale-tree guard.
 
 ## Product
@@ -18,7 +18,7 @@ before launch; `~/launch-v02chat-sqlite.sh` carries the flavour + a stale-tree g
 ## GREEN criteria — all met
 
 1. **Flavour + stack probes in the log:** `output/xo1-v02chat/.config.built` has SQLITE=y,
-   GABBLE=y, ESPEAK_NG=y (GABBLE is the v02chat discriminator per f04bb39 — SQLITE no longer
+   GABBLE=y, ESPEAK_NG=y (GABBLE is the v02chat discriminator per ad271d9 — SQLITE no longer
    discriminates flavours). Post-image probe block (log ~248074+): ELF scan 544 files, SSE
    problems 0, half-float imports 0, 3DNow! 0 → PASS; import probe OK (cairo/gtk/journal);
    chat-stack probe OK (gabble-0 + salut-0 in target/usr/lib/telepathy, telepathy-glib

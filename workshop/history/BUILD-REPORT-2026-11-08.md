@@ -1,7 +1,7 @@
 # Build report — WP-07 step 2 (Sugar runtime base), Pi 5 (2026-11-08)
 
 Build agent: Hermes. Host: Raspberry Pi 5 (4x A76, 8 GB, aarch64). Repo at
-`~/Build/Personal/xweetx` at `44aba57` (WP-07 step 2: Python 2.7 + GTK2 + GConf added to
+`~/Build/Personal/xweetx` at `c18be01` (WP-07 step 2: Python 2.7 + GTK2 + GConf added to
 the shared package set; defconfigs regenerated and validated).
 
 **Result: FAIL — `libgtk2 2.24.33` configure fails on both boards with the identical error:
@@ -11,7 +11,7 @@ shared-package-set matter; no package-set or recipe change was made by the build
 ## Commands run
 
 ```sh
-cd ~/Build/Personal/xweetx && git pull --rebase origin main        # -> 44aba57, clean
+cd ~/Build/Personal/xweetx && git pull --rebase origin main        # -> c18be01, clean
 mv ~/Build/Personal/build-logs/progress.txt ~/Build/Personal/build-logs/progress-2026-11-08a.txt
 tmux new -s xobuild ~/Build/Personal/xweetx/scripts/build-both.sh
 ```
@@ -143,7 +143,7 @@ Then run checks 2-4 from WP-07 step 2 as planned.
 Commands (per architect instructions):
 
 ```sh
-cd ~/Build/Personal/xweetx && git pull --rebase origin main      # -> 9ef43b3
+cd ~/Build/Personal/xweetx && git pull --rebase origin main      # -> 382278c
 cd ~/Build/Personal/buildroot
 make O=output/xo1 cairo-dirclean libgtk2-dirclean
 make O=output/xo4 cairo-dirclean libgtk2-dirclean
@@ -213,7 +213,7 @@ python2 already built fine, so it doesn't need a dirclean.
 Commands:
 
 ```sh
-git pull --rebase origin main            # -> da4a6a4 (legacy CFLAGS for libgtk2/gconf-legacy/python2)
+git pull --rebase origin main            # -> 62726fd (legacy CFLAGS for libgtk2/gconf-legacy/python2)
 make O=output/xo1 libgtk2-dirclean gconf-legacy-dirclean   # gconf-legacy had .stamp_built on both boards
 make O=output/xo4 libgtk2-dirclean gconf-legacy-dirclean   # python2: never built, nothing to clean
 scripts/build-both.sh                    # tmux

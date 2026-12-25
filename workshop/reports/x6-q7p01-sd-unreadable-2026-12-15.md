@@ -1,7 +1,7 @@
 # X6 — Why Q7P01 can't read the SD card
 
 X6 (P1 DESK, A-74), 2026-12-15 ~18:00 PST, cron-1730. Read-only: `scripts/check-bootmedia.py`
-(N13-fixed version, `3c9df9b`) run on both preserved XO-4 images on smarty; comparison against the
+(N13-fixed version, `fcdf23f`) run on both preserved XO-4 images on smarty; comparison against the
 XO-1 FAT findings (M0 step 2). No card written, nothing touched.
 
 ## The observation

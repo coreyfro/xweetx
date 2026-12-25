@@ -18,7 +18,7 @@ lifecycle plan. The Claude Docs page "OLPC Modern: As-Built Specification" is a 
 **As shipped in v0.1 (frozen 2026-12-24).** The decisions below are the record of how we got here; this is where
 they landed in the first release:
 
-- **XO-1 only**; the XO-4 is v0.2 (owner, 2026-12-16). Image `c3031f8f`, built from commit `1b5cb11`, Buildroot
+- **XO-1 only**; the XO-4 is v0.2 (owner, 2026-12-16). Image `c3031f8f`, built from commit `46b3107`, Buildroot
   2026.02.3, 188 target packages.
 - **Two kernels:** 6.18.70 LTS by default, 7.4.0 on the O key; both hardware-tested (section 6).
 - **Modern Sugar 0.122** (shell, toolkit, datastore, artwork) on Python 3.14 and GTK 3.24, no OpenGL; nine

@@ -1,6 +1,6 @@
 # N36 — BusyBox tar compression extensions on the XO image
 
-**Date:** 2026-12-21 (cron-0600 run) · **Branch:** `n36-busybox-tar` @ `c0dbc7e` (pushed; NOT merged — v0.1 frozen, A-144 pattern) · **Ask patch:** `patches/ask/n36-busybox-tar-compression.patch` (main @ `f210d95`) · **Status: COMPLETE pending the architect's merge ruling.**
+**Date:** 2026-12-21 (cron-0600 run) · **Branch:** `n36-busybox-tar` @ `3e62359` (pushed; NOT merged — v0.1 frozen, A-144 pattern) · **Ask patch:** `patches/ask/n36-busybox-tar-compression.patch` (main @ `e1de952`) · **Status: COMPLETE pending the architect's merge ruling.**
 
 Owner task row 2026-12-20: *"tar needs to have basic compression extensions on the XO."*
 
@@ -24,7 +24,7 @@ Owner task row 2026-12-20: *"tar needs to have basic compression extensions on t
 - Pre-build evidence preserved: `~/Build/Apps/build-logs/evidence-n36-pre/`
   (`busybox.pre` 734,408 B, `busybox.config.pre`, `applets.pre.txt`).
 
-## 2. The change (branch `n36-busybox-tar`, `c0dbc7e`)
+## 2. The change (branch `n36-busybox-tar`, `3e62359`)
 
 - `board/common/busybox.fragment` (new): `FEATURE_SEAMLESS_GZ/_BZ2/_XZ/_LZMA/_Z`,
   `FEATURE_TAR_CREATE`, `FEATURE_TAR_AUTODETECT`, plus the full applet set the row names
@@ -41,7 +41,7 @@ Owner task row 2026-12-20: *"tar needs to have basic compression extensions on t
 ## 3. Build (smarty, FRESH=1 DEDICATED=1 v02chat)
 
 - Launcher `~/launch-n36.sh` (A-55 shape: flavour arg, guards, inline postcheck).
-  Guards green: worktree HEAD `c0dbc7e4…`, fragment + defconfig wiring present, buildroot
+  Guards green: worktree HEAD `3e623598…`, fragment + defconfig wiring present, buildroot
   tree present. Idle verdict recorded in the log header: model-server procs 0, avail 56 G
   (need ≥30), D74 tenant VM (pid 976727, port 2231) untouched throughout.
 - Log: `~/Build/Apps/build-logs/n36-v02chat-20261221T141915Z.log` — launched 14:19:15 UTC,

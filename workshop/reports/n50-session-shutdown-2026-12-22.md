@@ -194,7 +194,7 @@ shelllog-delta.txt, probe-output.txt).
 - jarabe sources: smarty `~/n50-src/sugar-0.122/src/jarabe/{model/session.py,view/buddymenu.py,view/keyhandler.py,controlpanel/gui.py}` (fresh extract of the pinned tarball).
 - buildroot busybox.mk device table: smarty `~/Build/Apps/buildroot/package/busybox/busybox.mk` lines 130-154 (INDIVIDUAL_BINARIES if/else; our config takes the `else` → `/bin/busybox f 4755`).
 - Guest recon: n47b-vm-a (smarty :2250), commands inline in §3; setuid probes output quoted there.
-- This run's commits: 66072a7 (recovery), 1aae9fa (merge), 3c968d6 (status), aaffcef (this report + Q-N50-1), 6b8c1d5 (A-201 ack), 8e14307 (K28 staging) — then the repro commit below.
+- This run's commits: 4265336 (recovery), 28cac5f (merge), a1283cc (status), 3b1d4c7 (this report + Q-N50-1), f6eaf83 (A-201 ack), 0970bbb (K28 staging) — then the repro commit below.
 
 ## 9. VM proof matrix on the N50-fixed artifact — 2026-12-22 ~14:30–16:00 PST (cron-1430 run)
 

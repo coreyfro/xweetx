@@ -99,7 +99,7 @@ Lock cron-0700 released as this run's last step (A-31).
   and diffs reproducible from these.
 - Card logs: /tmp/tb-atspi*.txt, /tmp/maze-tree.txt, /tmp/journal-now.txt,
   /tmp/tb-tree-now.txt (on .152); shell.log traceback above; Maze/TB datastore entries.
-- Commits this run: c704912 (B4 green report + status), this report + status update.
+- Commits this run: b5ab961 (B4 green report + status), this report + status update.
 
 ## Chat round trip — supplement (cron-1200, 2026-12-13 ~12:15 PST: artifact recovery)
 

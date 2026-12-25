@@ -2,7 +2,7 @@
 
 **Run:** cron-1800, 2026-12-22 ~18:15–18:35 PST. Desk-only per A-214 (fit into the N37 build wait).
 **Sources:** build tree `output/xo1-v02zy/build/` on smarty (sugar3-0.122 + sugar-toolkit-gtk3-0.122, the
-d44c266 lineage = same Sugar sources the N37 build carries) + **read-only probes on .152** (kernel
+55150ac lineage = same Sugar sources the N37 build carries) + **read-only probes on .152** (kernel
 6.18.68-olpcmodern). No card writes, no reboots, no state changes anywhere.
 
 ## Verdict

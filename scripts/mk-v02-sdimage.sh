@@ -78,7 +78,7 @@ cp "$X/rootfs.ext4" "$W/input/xo1-rootfs.ext4"
 # LANDED slot is re-checked after extraction (postcheck below), so even an explicit
 # ALT_KERNEL_TAR cannot silently ship the wrong kernel.
 # A-191 (2026-12-22): EVERY FLAVOUR SHIPS TWO KERNELS (SPEC 6; K8/K12 must measure
-# what v0.1 ships). This staging block was gated `FL = v02chat` since N31/419cb01,
+# what v0.1 ships). This staging block was gated `FL = v02chat` since N31/de3a3fd,
 # so v02cy/v02zy images silently skipped it and exited 0 -- N44's single-kernel
 # image, caught by postcheck 2. The gate is REMOVED (A-191 §1): all flavours stage
 # the alt kernel, run the tag/FIRST_CLASS check and the landed postcheck. The

@@ -26,17 +26,17 @@ tar -tf ./xweetx-v0.1-source.tar | awk -F/ '{print $2}' | sort | uniq -c | sort 
 echo "== 6. test extract into a fresh dir =="
 mkdir -p "$XW_XTR"
 tar -xf ./xweetx-v0.1-source.tar -C "$XW_XTR"
-if [ ! -f "$XW_XTR/xweetx-v0.1-source/xweetx-f397c54e/scripts/mk-v02-sdimage.sh" ]; then echo "FAIL: extracted repo script mk-v02-sdimage.sh missing"; false; fi
+if [ ! -f "$XW_XTR/xweetx-v0.1-source/xweetx-66d3da3a/scripts/mk-v02-sdimage.sh" ]; then echo "FAIL: extracted repo script mk-v02-sdimage.sh missing"; false; fi
 echo "repo script mk-v02-sdimage.sh: PRESENT"
-if [ ! -f "$XW_XTR/xweetx-v0.1-source/xweetx-f397c54e/scripts/mk-licenses-txt.sh" ]; then echo "FAIL: extracted repo script mk-licenses-txt.sh missing"; false; fi
+if [ ! -f "$XW_XTR/xweetx-v0.1-source/xweetx-66d3da3a/scripts/mk-licenses-txt.sh" ]; then echo "FAIL: extracted repo script mk-licenses-txt.sh missing"; false; fi
 echo "repo script mk-licenses-txt.sh: PRESENT"
 if [ ! -f "$XW_XTR/xweetx-v0.1-source/legal-info/manifest.csv" ]; then echo "FAIL: legal-info manifest.csv missing"; false; fi
 echo "legal-info manifest.csv: PRESENT"
 if [ ! -f "$XW_XTR/xweetx-v0.1-source/RELEASE-SOURCE-NOTES.md" ]; then echo "FAIL: RELEASE-SOURCE-NOTES.md missing"; false; fi
 echo "RELEASE-SOURCE-NOTES.md: PRESENT"
-if [ -e "$XW_XTR/xweetx-v0.1-source/xweetx-f397c54e/reports" ]; then echo "FAIL: reports/ leaked"; false; fi
+if [ -e "$XW_XTR/xweetx-v0.1-source/xweetx-66d3da3a/reports" ]; then echo "FAIL: reports/ leaked"; false; fi
 echo "reports/ excluded: OK"
-if [ -e "$XW_XTR/xweetx-v0.1-source/xweetx-f397c54e/docs/history" ]; then echo "FAIL: docs/history/ leaked"; false; fi
+if [ -e "$XW_XTR/xweetx-v0.1-source/xweetx-66d3da3a/docs/history" ]; then echo "FAIL: docs/history/ leaked"; false; fi
 echo "docs/history/ excluded: OK"
 echo "== 7. legal-info tree verify (checksums inside the EXTRACTED copy) =="
 cd "$XW_XTR/xweetx-v0.1-source/legal-info"

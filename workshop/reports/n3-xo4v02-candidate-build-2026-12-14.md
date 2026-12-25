@@ -2,7 +2,7 @@
 
 **Run — 2026-12-14 ~21:30-21:45 PST (cron-2130).** N3 per workshop/TASKS.md = the next xo4v02 build
 (same delta set as N2: F2 turtleart GTK3 clipboard fix, python3 0014 lazy `_colorize`,
-nmcli/nmtui cfad9a9); `output/sdimage-xo4` (40355d84…, the first-boot image) never touched.
+nmcli/nmtui c9f8d0d); `output/sdimage-xo4` (40355d84…, the first-boot image) never touched.
 Launched by cron-2030 at ~20:50 PST (tmux `n3-xo4v02` on smarty, `~/launch-n3-xo4v02.sh`,
 FRESH=1 DEDICATED=1); this run verified completion, re-ran the post-build checks independently,
 and closes the row.
@@ -26,8 +26,8 @@ and closes the row.
 
 - F2: TurtleBlocks GTK3 clipboard fix (A-58/A-59).
 - A-60: python3 `0014-traceback-import-_colorize-lazily.patch`.
-- A-58 addendum (cfad9a9): `nmcli` + `nmtui` (BR2_PACKAGE_NETWORK_MANAGER_CLI+TUI in xo4_defconfig).
-- FRESH=1 was guard-required: cfad9a9 postdates the 06491f01 build's recorded `.config.built`
+- A-58 addendum (c9f8d0d): `nmcli` + `nmtui` (BR2_PACKAGE_NETWORK_MANAGER_CLI+TUI in xo4_defconfig).
+- FRESH=1 was guard-required: c9f8d0d postdates the 06491f01 build's recorded `.config.built`
   (config-drift guard exits 5 on incremental); a fresh build makes the A-60 dirclean set
   (turtleart + network-manager + python3) implicit (launch script header records this).
 

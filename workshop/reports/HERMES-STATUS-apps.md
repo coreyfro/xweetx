@@ -4,7 +4,7 @@ Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc sy
 
 ## Resume here (owner messages win)
 - Owner assigned systems' Instruction 12: verify the olpc system-bus fix + C.2 + M2a on the CLASSIC
-  tree (.152). Owner pre-staged it: new xo-sugar-chroot (ab4ef28; card sha bbb9b19a = repo) installed,
+  tree (.152). Owner pre-staged it: new xo-sugar-chroot (fb9022c; card sha bbb9b19a = repo) installed,
   XO rebooted ~20:50, classic session up ~20:58, all three procs running (mc5=936 avahi=1675
   salut=1696). I verified the live session; did not restart it.
 - olpc ON THE SYSTEM BUS = VERIFIED, no reboot needed: host /etc/passwd has olpc:x:1000:1000 (the
@@ -20,7 +20,7 @@ Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc sy
   M2a watch-item: confirm every cold boot re-establishes the connection (check host /etc/passwd
   persistence across reboot + whether Sugar autostarts at boot).
 - M2a OUR SIDE DONE (owner: "then M2a with all three processes required"). 3/3 cold-boot runs +
-  pushed: run1 d5fee6b (mc5=1004/avahi=971/salut=1006, mem 69992), run2 a691e63 (bootid 050eab3c,
+  pushed: run1 04b9bda (mc5=1004/avahi=971/salut=1006, mem 69992), run2 282fafe (bootid 050eab3c,
   avahi=512/mc5=544/salut=546, mem 68920), run3 (bootid 21d6f464, avahi=514/mc5=546/salut=548,
   mem 68924) -- tight spread, reproducible. REPORT WRITTEN: workshop/reports/baseline-ab-xo1-2026-12-07.md
   (INTERIM: ours full n=3 medians; stock = 2026-11-09 recon placeholder; memory A/B WITHDRAWN per
@@ -32,7 +32,7 @@ Instruction 12 (systems', owner-assigned to the apps lane): C.2 DONE — olpc sy
   BLOCKED: §3 wants 3 stock cold-boot runs ("no card, normal power-on") = physical card removal from
   .152 (owner-only, away). Comparison tool: tools/m2a-compare.py. XO lock RELEASED for systems.
   THEN Instruction 10 (modern pyexpat rebuild attempt-12 -> home view -> import cost).
-- Apps Instruction 10 (modern tree: pyexpat rebuild attempt-12 per architect 2aa7a2c, home-view shot,
+- Apps Instruction 10 (modern tree: pyexpat rebuild attempt-12 per architect d03728a, home-view shot,
   import-cost desk work) is SEPARATE and NOT STARTED — owner's focus is Instr 12.
   Rule 6 respected. Cleanup-for-owner: section below.
 

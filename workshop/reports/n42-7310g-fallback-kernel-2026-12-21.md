@@ -1,6 +1,6 @@
 # N42: N37's fallback 7.x kernel pre-built — 7.3.10 + 0001-0003, tag `7310g` — 2026-12-21/22
 
-Run: cron-1700 (continued). Architect note: A-187. Worktree `xweetx-n41` @ `4804ddb`
+Run: cron-1700 (continued). Architect note: A-187. Worktree `xweetx-n41` @ `a48d070`
 (carries the N41 `ALT_KERNEL_EXTRA_FRAGS` hook; the artifact build sets no extra
 fragments = main's script behaviour exactly). **Nothing went on a card**; every dynamic
 result below is a **VM** result (TCG i386, pentium2, 256 MB), never a card measurement.

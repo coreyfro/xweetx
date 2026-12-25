@@ -12,7 +12,7 @@
 #   (largest value with zero clipped px over the screen region), gain=0,
 #   white_balance_automatic=0 @ 4600 K, power_line_frequency=2 (60 Hz).
 #   ALL controls reset on replug -> re-applied on EVERY grab, as the parm.
-#   A-7 update (8b1ba52, ~04:00 UTC) ACKNOWLEDGED + VERIFIED ~04:05 UTC: after
+#   A-7 update (4991cbb, ~04:00 UTC) ACKNOWLEDGED + VERIFIED ~04:05 UTC: after
 #   the owner's replug (03:29:25 UTC, usb 1-1) these are the values the camera
 #   reports; kept as-is per the update (owner wants slight underexposure for
 #   contrast). Rule check: 3 grabs — screen mean 140.0 exactly, 0 px at 255 in

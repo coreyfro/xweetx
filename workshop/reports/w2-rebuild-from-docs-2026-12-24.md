@@ -6,7 +6,7 @@ A-18; `.hermes-live` stale at check). Order per A-246 §3: N48 invitation
 from N58: nothing here touches the preserved `c3031f8f` set or
 `release-v0.1-n57/` (both verified untouched at the end of the run).
 
-## (a) Release-cutting scripts → `tools/release/` — DONE, commit 7b4504d
+## (a) Release-cutting scripts → `tools/release/` — DONE, commit e6b136b
 
 The scripts that cut the v0.1 release lived only in smarty's home. Committed,
 cleaned (host paths → required `XW_*` env vars, full contract + as-run values
@@ -14,14 +14,14 @@ in `tools/release/README.md`):
 
 | file | role | era identity |
 |---|---|---|
-| `n51-compress.sh` | preserved image → copy → `xz -9 -T0` → sha logs | N51: `34a8f259…` / `f397c54e…` |
+| `n51-compress.sh` | preserved image → copy → `xz -9 -T0` → sha logs | N51: `34a8f259…` / `66d3da3a…` |
 | `n51-sbom.py` | sbom.json from legal-info manifest (template of the sed lineage) | N51 |
 | `n51-staging2.sh` | git archive (excl. `reports/`, `docs/history/`) + leak check + legal-info + notes → source tar | N51 |
 | `n51-sums.sh` | unsigned SHA256SUMS over the three release files (A-206/A-219) | N51 |
 | `n51-verify.sh` | 9-step verification suite | N51 |
-| `n54-sbom.py` | N54-identity template — the sed source n57recut consumes | N54: `60f43006…` / `df6ac530…` |
+| `n54-sbom.py` | N54-identity template — the sed source n57recut consumes | N54: `60f43006…` / `8ab867b4…` |
 | `n57-gate.sh` | pre-cut gate: rootfs delta vs `sdimage-v02chat-c53efd97` must be exactly `S40xo-mixer` ADDED | N57 |
-| `n57recut.sh` | **THE final v0.1 re-cut** (steps 0–7) | N57-final: `c3031f8f…` / `1b5cb11…` |
+| `n57recut.sh` | **THE final v0.1 re-cut** (steps 0–7) | N57-final: `c3031f8f…` / `46b3107…` |
 | `n57-sbom.py` | as-generated record of the shipped sbom generator | N57-final |
 | `README.md` | lineage table, env contract, rehearsal instructions, warnings | — |
 
@@ -48,7 +48,7 @@ What the doc says vs what happened:
 1. `git clone https://github.com/coreyfro/xweetx.git` — **deviation forced by
    reality**: smarty cannot reach GitHub (established; workshop/SMARTY.md).
    Mirrored via `git bundle` (96 MB, full history) + scp + clone →
-   `~/xo/xweetx` @ `7b4504d` (main HEAD). The doc's URL stays correct for
+   `~/xo/xweetx` @ `e6b136b` (main HEAD). The doc's URL stays correct for
    general readers; no doc change warranted.
 2. `git clone --depth 1 --branch 2026.02.3 https://gitlab.com/buildroot.org/buildroot.git`
    — works as documented (gitlab.com reachable). Landed detached HEAD at tag
@@ -66,10 +66,10 @@ What the doc says vs what happened:
    doc marks it optional. Whether §3's `tools/vxo.sh` boot check needs it is a
    next-run decision (recorded there).
 
-### Equivalence: release commit `1b5cb11` vs the HEAD being built (`7b4504d`)
+### Equivalence: release commit `46b3107` vs the HEAD being built (`e6b136b`)
 
-`git diff --name-only 1b5cb11..HEAD` shows build-affecting files changed only
-by **9c8b8d3 (the A-241 move)** — and every hunk is a comment-only
+`git diff --name-only 46b3107..HEAD` shows build-affecting files changed only
+by **a214a0a (the A-241 move)** — and every hunk is a comment-only
 `reports/` → `workshop/reports/` path rewrite (Config.in, the fragments,
 post-build.sh, package `.mk`s, tools/build.sh, and the two shipped overlay
 scripts S01growhome / xweetx-session — comments only). ⇒ a build from main
@@ -130,7 +130,7 @@ next run must not misread the expected EXIT=1.
    files (k618/bzalt/k74/olpc.fth) expected IDENTICAL (N57 gate cross-check
    said they were stable across candidates); rootfs expected to differ only in
    the known noise buckets (shadow re-salt, timestamps, the comment-only
-   overlay drift from 9c8b8d3) — classify per the N56/N57 gate method. READ
+   overlay drift from a214a0a) — classify per the N56/N57 gate method. READ
    the preserved dirs only; write nothing into them.
 6. Finish this report (results + any further doc fixes), STATUS block, push.
 
@@ -138,19 +138,19 @@ next run must not misread the expected EXIT=1.
 
 - tmux `w2b` on smarty running the rehearsal build (log above). Old tmux
   sessions n37/n38b/n40 (Dec 21–22) untouched.
-- `~/xo/` on smarty: xweetx @ 7b4504d (bundle mirror), buildroot @ 2026.02.3
+- `~/xo/` on smarty: xweetx @ e6b136b (bundle mirror), buildroot @ 2026.02.3
   (patched), linux-7.4 extracted. Scratch output dir inside buildroot/output.
 - Preserved artifacts untouched: `release-v0.1-n57/`, `sdimage-v02chat-c3031f8f`,
   the 27 GB `~/Build/Apps/buildroot` tree, both N48 VM guests (left as the
   earlier block describes), real XOs (.152/.118/.93) untouched per A-246 §4.
-- This run's commits: 7de30be (N48 close-out), 7b4504d (W2(a) scripts),
+- This run's commits: 8e45bfd (N48 close-out), e6b136b (W2(a) scripts),
   + the report/STATUS/doc-fix commit (below).
 ## (c) Post-recovery redo after the power cut (cron-1300, 2026-12-24 ~13:25 PST)
 
 A-249 §3: the owner's power went out after the 09:25 push; the Pi rebooted
 (~13:07) but **smarty did not** (up 4d23h) — so the W2(b) work survived. The
 pre-cut state was better than the note assumed: cron-0900 had already re-run
-step 2 (run 3, after the db2dc10 toolchain-path fix) to a sha-verified tarball
+step 2 (run 3, after the a5a1aee toolchain-path fix) to a sha-verified tarball
 and completed step 3 (`beetx-v02chat-xo1.img` sha `8fb7613d…`, check-no-keys
 PASS) before the cut; only the reporting died with the Pi. Per A-249 the
 partial build dir was moved aside (prefix `precut-20261224T132553Z`, deletes
@@ -188,12 +188,12 @@ official kernel.org 7.4, Makefile VERSION 7/PATCHLEVEL 4 confirmed, and the
 redo re-extracted fresh from it), but the §1 narrative above overstates what
 happened; noted here so the doc-fidelity claim stays honest.
 
-**W2 status: (a) done+pushed (7b4504d), (b) rehearsal COMPLETE through steps
+**W2 status: (a) done+pushed (e6b136b), (b) rehearsal COMPLETE through steps
 1–3 + §3 checks. Remaining W2 tail (not done here): the A-247 §4 build.sh
 exit-0 fix + BUILDING.md paragraph shortening, queued next per A-247's order.**
 
 **Closing block (cron-1430, 2026-12-24): W2 CLOSED.** The tail named above
-landed as 32f811d (cron-1300): `tools/build.sh` gains `alt_kernel_guard` — on
+landed as 96ea0eb (cron-1300): `tools/build.sh` gains `alt_kernel_guard` — on
 a tarball-less tree the SD-image substeps (v02/v02chat/v02cy/v02zy) print
 "now build the 7.4 kernel, step 2" and build.sh exits 0; `mk-v02-sdimage.sh`
 untouched (step 3 run directly still fails closed); the guard never masks a

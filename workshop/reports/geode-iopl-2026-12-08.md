@@ -43,7 +43,7 @@ Notes:
 - 4b (awaiting the owner's iopl kernel + owner step 1): start X with the geode
   driver, confirm no segfault and a `GEODE(0)` line in
   /var/log/Xorg.0.0.log (copy it off first — tmpfs).
-- 4c: the fbdev conf (ad52fc4) with geode active in the kernel, then S90xweetx
+- 4c: the fbdev conf (5116f96) with geode active in the kernel, then S90xweetx
   session, screenshot of the home view.
 - 4d: `xo-kernel active` before and after; restore fbdev + the active kernel;
   this report gets the outcome appended.

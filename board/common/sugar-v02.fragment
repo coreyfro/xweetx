@@ -182,7 +182,7 @@ BR2_PACKAGE_SUGAR_ACTIVITY_TERMINAL=y
 BR2_PACKAGE_EVINCE=y
 # libhandy: Evince's unconditional configure dep (used only by the shell/previewer we disable;
 # packaged because meson requires it at configure time -- see package/libhandy/). Staging-enabled
-# (ee05194) so evince's meson finds libhandy-1.
+# (9bf1f4f) so evince's meson finds libhandy-1.
 BR2_PACKAGE_LIBHANDY=y
 # poppler 25.10 (buildroot's own package): the PDF backend's poppler-glib (ENABLE_GLIB=ON by
 # default; >= 22.05 as evince requires). No Poppler-Qt, per the item ("no Poppler-Qt").

@@ -1,4 +1,4 @@
-# Bench camera report — Instruction 40 (ca0f0a7)
+# Bench camera report — Instruction 40 (f7a6cb2)
 
 Started 2026-12-12 ~01:35 UTC-labeled (Pi local PST evening). Owner: bench camera
 (USB webcam on the Pi = agent.local) measures every OS identically from outside —
@@ -59,7 +59,7 @@ state. M2a needs exactly this: no tools run on that boot at all.
   are the signal, not fine detail).
 - Asked owner (status file): accept current framing vs adjust so the panel fills the
   frame; + permission for a cropped still in this report once approved.
-- **Architect note A-2 (426aa2f): framing ACCEPTED — the bezel margin is what we
+- **Architect note A-2 (ce49b1e): framing ACCEPTED — the bezel margin is what we
   want (keeps LEDs + panel edges in shot). Item 2 ticked on that basis.** Crop-for-
   report stays the owner's call; until they answer, no camera image goes in the repo.
 - **Post-mount-trip re-check (cron run, ~02:06 UTC):** one still
@@ -147,7 +147,7 @@ headroom; do not read a 5 MAD same-scene difference as a state change.
 frames with AE-era frames** (locked vs the 02:06 ref gives MAD ~27 BY DESIGN —
 different exposure/WB era); all NEW references come from this lock (A-6 step 3).
 
-**A-7 update (8b1ba52, "~04:00 UTC") ACKNOWLEDGED + VERIFIED ~04:05 UTC.** The
+**A-7 update (4991cbb, "~04:00 UTC") ACKNOWLEDGED + VERIFIED ~04:05 UTC.** The
 update: camera back on the agent with the exposure lowered by the owner; slight
 underexposure wanted (contrast); lock at/near what it delivers now; the rule is
 only "no channel clipped at 255 over the screen"; keep the reported values.
@@ -198,18 +198,18 @@ FINAL" stands — the mount has not moved since the re-bolt.
       Full detail: §"Item 5 — filmed warm-reboot validation (run 2)" below +
       the refs addendum (workshop/reports/cam-refs-2026-12-12.md / artifacts README).
 - [ ] Item 6: ~~M2-STOCK-CHECKLIST.md camera-first amendment~~ DONE — commit
-      600a839 ("Camera-first flow" section + per-step pointers).
+      d2df591 ("Camera-first flow" section + per-step pointers).
 - [ ] (A-2, queued after item 5): re-measure ours via sugar-launch (3 boots, 618
       + the driver 38 used); film those boots too so camera validation gets three
       samples. Unblocked by A-3 (never depended on the camera); still runs after
       item 5 per A-3's order.
 - [x] A-2 tool item: xo-sugar-chroot stop fix (TERM → 5 s → KILL leftovers →
-      report survivors) — commit f69919e, stub-harness tested (3 paths, rc=0);
+      report survivors) — commit b42dd78, stub-harness tested (3 paths, rc=0);
       deployed to the card /usr/sbin (sha256-verified) — see status.
 
 ## Reference-frame run — A-3 step 1 (cron run ~02:42-03:00 UTC)
 
-A-3 (0e8e04e) removed the re-bolt gate: references first, then the filmed
+A-3 (377e06f) removed the re-bolt gate: references first, then the filmed
 validation, then the sugar-launch re-measure. Pre-run framing check passed
 (MAD 0.466 vs the 02:06 frame — camera rock-stable), then a warm restart of
 .152 was filmed (still-per-call captures) for the boot-stage references.
@@ -344,7 +344,7 @@ mid-run; A-5's measurement-run practice (`xset s off -dpms` at run start, ours
 and stock alike) stays as standing method — harmless and already effectively
 the card's state. Next per A-3's order: item 5 (filmed validation).
 - [x] Item 7: card as found; camera idle; final push; then Instruction 36 — DONE
-      (cron ~02:30-02:50 UTC, commit 8ff48fd): card verified as found 02:34 UTC
+      (cron ~02:30-02:50 UTC, commit 0322240): card verified as found 02:34 UTC
       (lock free, 0 chroot procs, bootid unchanged at the time); camera idle
       (no capture processes); report + status pushed. Instruction 36 then ran its
       step 0 -> STOP condition (Pi uplink = wlan0, eth0 no link) -> one line to
@@ -358,7 +358,7 @@ the card's state. Next per A-3's order: item 5 (filmed validation).
 
 ### Method
 
-- Runner: `tools/cam_reboot_validation.sh` (new; commits 2f183db + 530f713 after
+- Runner: `tools/cam_reboot_validation.sh` (new; commits d097aed + 674053b after
 run-1 fixes): bounded 5-fps film via cam_film.sh (camera lock re-applied and
 enforced, artifacts-only, no audio) + fine-grained network recovery probes
 (TCP/22, ICMP, SSH per second, transition-logged) + software-side evidence
@@ -472,11 +472,11 @@ of record.
 ### Tooling fixed/added this run
 
 - tools/cam_film.sh: exec bit restored (run-1 rc=126); start-epoch printed as
-the frame-time anchor (fa859cc, 2f183db).
+the frame-time anchor (e1eec9a, d097aed).
 - tools/cam_reboot_validation.sh: new runner — film + transition-logged
 probes + software-evidence collection; run-1 fixes folded in (per-probe
 logging, first-down/first-up tracking, 4 s SSH-confirmation cap, correct
-Xorg log path) (2f183db, 530f713).
+Xorg log path) (d097aed, 674053b).
 - Analysis scripts live in scratch (~/.hermes/cache/scratch/item5_*.py:
 phase classifier, glyph checks, onset bisect, contact sheets); the durable
 record is the film + this report + the refs addendum.
@@ -541,7 +541,7 @@ full 5 fps around the home-view frame (0.2 s resolution, as item 5 had) — appl
 count is complete at 3/3 (details in §"RB4 — executed" below).** The previous run's
 "card unreachable" escalation was an addressing error, retracted by A-12 (the card is
 192.168.3.152; the run had probed 192.168.0.194, which appears nowhere before commit
-71c6d5a's notes).
+4d4835b's notes).
 
 ### Camera column — full 5 fps re-read (A-11), 0.2 s resolution
 
@@ -582,7 +582,7 @@ estimates — the correction above is method bias, not a T0 change.
 
 **The previous run's "card unreachable" escalation is RETRACTED.** It probed
 192.168.0.194 — an address that appears nowhere in the repo, tools or earlier
-history before that run's own notes (first seen in commit 71c6d5a's status
+history before that run's own notes (first seen in commit 4d4835b's status
 block); the card never lived on that subnet, which is why the 192.168.0.x
 sweep found zero hosts. Architect note A-12 (~09:55 UTC) gave the real address,
 **192.168.3.152** (the default in every harness tool all along), plus the Pi's

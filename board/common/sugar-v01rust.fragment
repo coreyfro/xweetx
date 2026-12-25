@@ -15,7 +15,7 @@
 # Built with tools/build.sh v01os -> output/xo1-v01os. Build only: no SD image (the v0.1
 # image and its SHA256SUMS stay untouched; measurement is rootfs/libpython/libgtk-3 sizes).
 # sugar-v01.fragment -- the v0.1 SD card image flavour (Instruction 41, 2026-12-12).
-# LINEAGE: a copy of board/common/sugar-modern.fragment at commit c0450d8 (the modern track as
+# LINEAGE: a copy of board/common/sugar-modern.fragment at commit ecbe1f6 (the modern track as
 # measured; M2b passed, RB2/RB3 counted). Re-sync from the modern fragment if it changes before
 # v0.1 ships; after the release this flavour is frozen. Built with tools/build.sh v01, which also
 # runs the kernel-config check and scripts/mk-v01-sdimage.sh for the SD image.

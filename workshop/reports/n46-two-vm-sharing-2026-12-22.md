@@ -1,7 +1,7 @@
 # N46 — Two-VM sharing proof (A-190), run of 2026-12-22 (cron-0031)
 
 Work package: N46 (prove activity sharing between two XweetX guests on one virtual
-LAN; v0.2 headline feature). Continues cron-0030 (commit `68e95d0`, proof (a) GREEN).
+LAN; v0.2 headline feature). Continues cron-0030 (commit `f929516`, proof (a) GREEN).
 Runner: Hermes cron-0031, 2026-12-22 02:30–03:05 PST. Environment unchanged from
 cron-0030: smarty QEMU pair, image `sdimage-v02chat-659b96a3-REHEARSAL`, A SSH 2246 /
 B SSH 2247, LAN socket pair 127.0.0.1:4444, D74 tenant (2231) untouched.
@@ -143,7 +143,7 @@ separately this run.
 | File | Content |
 |---|---|
 | n46-a-hover-bravo.png / n46-b-hover-alpha.png | proof (b): named palettes (01:00 wave) |
-| n46-a-home-seeded.png / n46-b-home-seeded.png | both guests at Home post-seed (committed 68e95d0) |
+| n46-a-home-seeded.png / n46-b-home-seeded.png | both guests at Home post-seed (committed f929516) |
 | n46r2-a-now.png / n46r2-b-now.png | 02:33 state: A neighborhood canvas, B waiting Chat |
 | n46r3-a-chat.png | A new Chat, private state ("You must be connected to a friend…") |
 | n46r3-a-share-click.png | ActivityToolbar expanded, ShareButton="Private" |

@@ -150,7 +150,7 @@ done this cycle). With D51 done, the DESK queue empties again → QUEUE LOW
 persists (next-task.py: DESK 1 vs floor 4). BUILD top N27 owner-blocked
 (deletion one-liner unchanged, report §9); HANDS top S1 hardware-blocked
 (.118 re-probed 18:35 PST: still offline, 3/3 lost). Push wall LIFTED at
-cron-1830 run start — the 7-commit backlog landed (fcc1694..1b6a206); the
+cron-1830 run start — the 7-commit backlog landed (d0feb24..f124d68); the
 A-118 ④ line moves forward again.
 
 ## 4. Follow-ups (not D51 blockers)

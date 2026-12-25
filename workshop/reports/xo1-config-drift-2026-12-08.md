@@ -38,8 +38,8 @@ Set in the defconfig but **empty (`""`) in the built `.config`** — i.e. not in
 
 | Option | defconfig (want) | .config (have) | Note |
 |---|---|---|---|
-| `BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE` | `"6.18.66"` | `"6.18.60"` | Defconfig was cut to 6.18.66 (commit `5005df2`, "Release kernel 6.18.66 with the XO-1 Pegasus fix", owner-approved 2026-12-06). The build still uses 6.18.60 — older than the 6.18.63 the Pegasus rx fix needs. |
-| `BR2_TARGET_GENERIC_ISSUE` | `"BEETX"` | `"OLPC Modern"` | Defconfig was renamed to BEETX (commit `ed49036`); the build still carries the old name. |
+| `BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE` | `"6.18.66"` | `"6.18.60"` | Defconfig was cut to 6.18.66 (commit `d945c57`, "Release kernel 6.18.66 with the XO-1 Pegasus fix", owner-approved 2026-12-06). The build still uses 6.18.60 — older than the 6.18.63 the Pegasus rx fix needs. |
+| `BR2_TARGET_GENERIC_ISSUE` | `"BEETX"` | `"OLPC Modern"` | Defconfig was renamed to BEETX (commit `be8e0dc`); the build still carries the old name. |
 
 ## (b) Added locally (in `.config`, not in the defconfig)
 

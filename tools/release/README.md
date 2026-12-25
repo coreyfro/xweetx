@@ -13,9 +13,13 @@ originals (only path/identity-parameterisation lines differ).
 
 | era | image sha256 (16) | source commit | release dir | scripts |
 |---|---|---|---|---|
-| N51 first cut (2026-12-22, cron-1930) | `34a8f259cbe4…` | `f397c54e…` | `output/release-v0.1/` | n51-compress, n51-sbom, n51-staging2, n51-sums, n51-verify |
-| N54 (superseded candidate) | `60f43006dc0e…` | `df6ac530…` | `output/release-v0.1-n54/` | n54-sbom.py (n51-sbom.py with ssed identities) |
-| **N57 final — THE v0.1 (2026-12-24, A-234 §4 sound-at-boot respin)** | **`c3031f8fa7d1…`** | **`1b5cb11db406…`** | `output/release-v0.1-n57/` (PRESERVED — never overwrite) | n57-gate (pre-cut gate) → n57recut (compress + sbom + notes + source tar + SHA256SUMS + verification suite 6a–6g + SUPERSEDED marker) |
+| N51 first cut (2026-12-22, cron-1930) | `34a8f259cbe4…` | `66d3da3a…` | `output/release-v0.1/` | n51-compress, n51-sbom, n51-staging2, n51-sums, n51-verify |
+| N54 (superseded candidate) | `60f43006dc0e…` | `8ab867b4…` | `output/release-v0.1-n54/` | n54-sbom.py (n51-sbom.py with ssed identities) |
+| **N57 final — THE v0.1 (2026-12-24, A-234 §4 sound-at-boot respin)** | **`c3031f8fa7d1…`** | **`46b310791fbf…`** | `output/release-v0.1-n57/` (PRESERVED — never overwrite) | n57-gate (pre-cut gate) → n57recut (compress + sbom + notes + source tar + SHA256SUMS + verification suite 6a–6g + SUPERSEDED marker) |
+
+On 2026-12-24 the history was rewritten to remove a personal email address, so every commit has a new id, and the ids in
+these scripts were updated to match. The v0.1 image was built when `46b3107` was still called `1b5cb11`; the files are the
+same except for that address.
 
 The sbom generator is a sed lineage: `n51-sbom.py` →(identities ssed)→
 `n54-sbom.py` →(identities ssed by n57recut step 2)→ `n57-sbom.py`. All three
@@ -35,6 +39,7 @@ as-generated record of what produced the shipped `sbom.json`.
 | `n57-gate.sh` | pre-cut gate: rootfs of a new preserved dir vs `sdimage-v02chat-c53efd97` must differ ONLY in `etc/init.d/S40xo-mixer` ADDED (byte-identical to tree copy); pyc diffs header-stripped; `etc/shadow` pure-re-salt proof; boot identities cross-checked. Usage: `sh n57-gate.sh <sdimage-v02chat-xxxxxxxx>` |
 | `n57recut.sh` | THE final re-cut (runs only after n57-gate PASS): steps 0–7 as above. **Writes to `XW_REL_DIR` — point it at a scratch dir when rehearsing; the preserved `release-v0.1-n57/` must never be overwritten.** |
 | `stage-publish.sh` | copies the frozen set to a new folder and adds the 7.4 kernel's and Buildroot's source archives, all hash-checked (A-252): what the owner uploads |
+| `recut-source.sh` | remakes the source archive and `sbom.json` after the history rewrite of 2026-12-24 (A-254); every other file is copied unchanged |
 | `n57-sbom.py` | as-generated record of the shipped sbom generator (N57 identities) |
 
 ## Environment variables (all `XW_*`; export before running)

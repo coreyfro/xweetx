@@ -7,7 +7,7 @@ fallback: hash the archive file directly. Virtual packages with no archive get n
 
 PROVENANCE: as-run on smarty from ~/n51-sbom.py; cleaned per A-242/W2(a)
 2026-12-24 -- host paths -> env XW_LEGAL_INFO / XW_REL_DIR; identities (N51:
-image 34a8f259..., commit f397c54e...) and logic unchanged. This file is the
+image 34a8f259..., commit 66d3da3a...) and logic unchanged. This file is the
 template of the sed lineage n51 -> n54 -> n57 (see tools/release/README.md).
 """
 import csv, hashlib, json, os, sys
@@ -77,7 +77,7 @@ sbom = {
         "image_sha256": "34a8f259cbe40d5399cde19cb798c1d8ad34a76a7e9bdaae755d429a3d5756a6",
         "preserved_dir": "output/sdimage-v02chat-34a8f259",
         "buildroot_output": "xo1-v02chat",
-        "source_commit": "f397c54ebbfafbe8785699daa7bec5d35e2609e6",
+        "source_commit": "66d3da3acf0717305da53f89286695ec801624be",
         "legal_info": "output/xo1-v02chat/legal-info (manifest.csv = target packages; host-manifest.csv = host tools, not shipped)",
     },
     "package_count": len(packages),

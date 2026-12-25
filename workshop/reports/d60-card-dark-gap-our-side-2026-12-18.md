@@ -44,7 +44,7 @@ The full 106-line script read end to end. Complete word inventory:
   at `[10.214]` ("olpc_dcon"), *after* kernel t0, i.e. outside the gap entirely
   (D53 §3). OFW's own display init is firmware-side and milliseconds-scale.
 - **Exactly one kernel per boot**: `bzimage.xo1`, or `bzalt.xo1` only when the
-  firmware's alternate flag is set (the `xo-kernel try` trial path, b957025).
+  firmware's alternate flag is set (the `xo-kernel try` trial path, 677f76a).
   XOBOOT holds three kernels (15.2 MiB total) but the FAT directory scan over a
   handful of 8.3-name entries is negligible; only the chosen one is read.
 - The script's entire cost: three OFW property reads + string manipulation

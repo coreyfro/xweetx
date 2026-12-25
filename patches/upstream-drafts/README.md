@@ -45,7 +45,7 @@ give up itself at 110 s, while the D-Bus call can still be answered: reply
 `CancelGetSecrets`, removes the timer. The NM-side defect is drafted separately:
 `networkmanager-bug-note-timeout-cancel-call.md`.
 **Provenance:** byte copy of `patches/global/sugar3/0007-Close-the-key-dialog-when-nobody-answers-it-in-time.patch`
-(`c5e196c` lineage per V01-NOTES).
+(`f51a13b` lineage per V01-NOTES).
 **Status:** in candidate `c1ddc867`; the N17 regression set passes on the tree carrying
 it (0007/0008 strings check, `test-cancel-getsecrets` 48/48); card re-test rides K14(b)
 (blocked on O12).
@@ -61,7 +61,7 @@ loading, which is easy on a slow machine — found the activity but no window, a
 Return instead: the launcher for that activity is already on screen, and starting a
 second instance would be wrong.
 **Provenance:** byte copy of `patches/global/sugar3/0008-Don-t-crash-resuming-an-activity-that-is-still-starting.patch`
-(`c5e196c` lineage per V01-NOTES).
+(`f51a13b` lineage per V01-NOTES).
 **Status:** in candidate `c1ddc867`; card re-test rides K14(c) (blocked on O12).
 
 ### sugar-toolkit-gtk3-0006-simplehttpserver-import.patch

@@ -1,6 +1,6 @@
 # Instruction 17 item 3b — modern Sugar first real-hardware boot: GI namespace gaps
 
-Date: 2026-12-08 (card local). Card: .152, new BEETX card (kernel 6.18.66-olpcmodern, image check 33/33 PASS f14c9d5).
+Date: 2026-12-08 (card local). Card: .152, new BEETX card (kernel 6.18.66-olpcmodern, image check 33/33 PASS 38fd73d).
 Tree: modern (Sugar 0.122, Python 3.14, GTK 3, fbdev X).
 
 ## Result
@@ -73,8 +73,8 @@ removed from the tree's /tmp afterwards.
 ## Build in flight
 
 smarty, tmux `mod-deps`: `DEDICATED=1 FRESH=1 tools/build.sh modern` (12 jobs, 24 GB scope, 59 GB free, no
-model on smarty). Log: ~/Build/Apps/build-logs/modern-deps.log. Commits: 0dfa92e (libsoup3 + librsvg
-introspection), d27c9d5 (fragment comment reword — a comment line starting with "# BR2_" was mistaken for a
+model on smarty). Log: ~/Build/Apps/build-logs/modern-deps.log. Commits: 8714d05 (libsoup3 + librsvg
+introspection), 1e06e77 (fragment comment reword — a comment line starting with "# BR2_" was mistaken for a
 config line by build.sh's fragment check). After the build: check-elf strict + the QEMU import probe must
 pass, then owner-approved load onto .152, then boot test (expect: Soup/Rsvg fixed; next stop is Xkl or
 GtkSource unless the architect decides otherwise first).

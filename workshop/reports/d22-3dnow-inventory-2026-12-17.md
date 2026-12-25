@@ -83,7 +83,7 @@ workload ever needs it — per WP-17, any enabling needs a gain measured on .152
   full (25 G free) — cleanup remains the architect's call.
 - Stash `pre-pull-20261217-2020` (D29 WIP + GlideSensor-inert edits) reviewed: both touched files
   (`board/common/post-build.sh`, `boot/olpc.fth`) are comment-only deltas whose functional content
-  is already committed (ca17724, 9d0515e); HEAD carries the final committed wording. Superseded —
+  is already committed (49e4a8e, e77010f); HEAD carries the final committed wording. Superseded —
   safe to drop at leisure (stash-drop is blocked from cron runs; left in place, harmless).
 
 ## 6. Evidence index (commands → key outputs)

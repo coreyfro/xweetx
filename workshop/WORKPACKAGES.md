@@ -145,7 +145,7 @@ null-modem cable (`console=ttyUSB0`). Root is `PARTUUID=4f4c5043-03`, the same c
 (`workshop/history/HW-REPORT-2026-11-12-xo4.md`). Any XO-4 kernel must pass `python3 -I scripts/zimage-dtb-fix.py --check FILE`
 before it goes on a card; builds from this commit on fix it automatically (post-image hook). For an existing kernel file,
 run `scripts/zimage-dtb-fix.py FILE` once on the agent before copying it.
-**Since c1642a1 the XO-4 kernel also carries `patches/linux-xo4/` (restart and power-off through the EC, watchdog
+**Since 829dde4 the XO-4 kernel also carries `patches/linux-xo4/` (restart and power-off through the EC, watchdog
 fallback).** Buildroot applies kernel patches only when it extracts the source, so rebuild with
 `make O=output/xo4 linux-dirclean && make O=output/xo4` (not `linux-reconfigure`); the build log shows both patches
 being applied. Once the XO-4 reaches userspace: run `reboot` once (expect a power cycle back to the firmware banner,
@@ -246,7 +246,7 @@ not "Reboot failed -- System halted"), then `poweroff` once (expect the machine 
     user `olpc` on an Xvfb on the build host, saves a screenshot and the Sugar logs. Hermes can run it on the Pi
     (`qemu-system-i386`, `xvfb`, `x11-apps` for xwd, `e2fsprogs`). Needs the test kernel from `scripts/qemu-test-xo1.sh`.
 * **Step 6 (architect, 2026-11-15): Sugar starts (QEMU, XO-1 image)**, `workshop/reports/sugar-qemu-xo1-2026-11-15.png`.
-  Fixed on the way (commits `5a4080e`, `2241795`): `sugar-base` 0.96.0 (the `sugar` package root, `logger`,
+  Fixed on the way (commits `64018a3`, `2241795`): `sugar-base` 0.96.0 (the `sugar` package root, `logger`,
   `mime`, `dispatch`); `python2-decorator`, `-cjson`, `-dateutil`, `-six`; metacity `toggle-shaded` binding dropped
   (gone from gsettings-desktop-schemas 45) and its schema compiled (staging install); librsvg's SVG pixbuf loader
   built and registered; DejaVu Sans/Mono (bitmap-only fonts made Pango report ~2-million-pixel labels → X BadAlloc);
@@ -254,7 +254,7 @@ not "Reboot failed -- System halted"), then `poweroff` once (expect the machine 
   gnome-python's python-libs check (build-host dependent). Known, not blocking: no `gst` (text-to-speech off),
   no `xklavier` (keyboard control panel), Wnck "enum vs GFlags" warnings, metacity has no theme (`Adwaita` missing).
   The datastore (Journal) died with "Illegal instruction": xapian-core builds with SSE2 on x86 by default and the
-  Geode has no SSE. `external.mk` now passes `--disable-sse` on the XO-1 (`5fae9ae`); `check-elf.sh xo1` PASS
+  Geode has no SSE. `external.mk` now passes `--disable-sse` on the XO-1 (`4c6a7c0`); `check-elf.sh xo1` PASS
   (426 files). After that, the only shell errors left are the expected QEMU ones (no DCON, no `ohm`).
   **Run `scripts/check-elf.sh` after every Sugar-stack change**: this one passed the build and would only have
   shown up on the XO.

@@ -4,7 +4,7 @@ Run: cron-1130 (2026-12-20, 11:30→~14:00 PST / 19:30→22:00 UTC). Worker: Her
 Card: XO-1 @ 192.168.3.152 (enp0s15f5u2), image v0.1 candidate `199f048b`, BEETX 2026.02.3-dirty, i586.
 Kernels: 6.18.68-olpcmodern (tag 618, active/default) and 7.3.9-olpcmodern-k73d61 (tag 73d61, alternate slot `bzalt.xo1`).
 Session: Xorg :0.0 + `xweetx-session` → `jarabe.main` (olpc) → `metacity` (child of jarabe). fb0: 1200x900 XRGB8888, stride 4800, 4,320,000 B/frame (A-61).
-Docs state at run start: HEAD `3e31853`; mailbox quiet; A-155/A-156/A-157 already acked by the 10:00 run. Mid-run the architect posted **A-158** (`1e61b96` + `0e60cf9`, pulled during this run) — acked in STATUS below; §3 of A-158 was executed and is Part 4 here.
+Docs state at run start: HEAD `9befcb7`; mailbox quiet; A-155/A-156/A-157 already acked by the 10:00 run. Mid-run the architect posted **A-158** (`9ca860d` + `44a049a`, pulled during this run) — acked in STATUS below; §3 of A-158 was executed and is Part 4 here.
 Owner presence: `who` empty before every card action batch (checked each time).
 
 ## Part 1 — First-boot intro: FOUND, completed, persistence PROVEN

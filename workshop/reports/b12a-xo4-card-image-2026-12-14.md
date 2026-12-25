@@ -5,7 +5,7 @@
 `output/sdimage-xo4/beetx-v01-xo4.img` is built on smarty, checksummed, and ready for the
 owner to write to a card. The kernel was rebuilt first with the audio fragment (A-52's
 checklist below), then the card image assembled from the fresh artifacts by the new
-`scripts/mk-xo4-sdimage.sh` (commit `80815e5`). `output/sdimage-v02*` and the combined
+`scripts/mk-xo4-sdimage.sh` (commit `aef2ec9`). `output/sdimage-v02*` and the combined
 `output/sdimage/` were not touched (A-33 pattern).
 
 ## Kernel rebuild (B12a prerequisite, A-52 checklist)
@@ -59,7 +59,7 @@ No boot-media copy needed: the SD8787 firmware ships in the rootfs at
 `/lib/firmware/mrvl/sd8787_uapsta.bin` (`BR2_PACKAGE_LINUX_FIRMWARE_MWIFIEX_SD8787=y`).
 The `images/mrvl/` staging copy in the build tree is a spare, not a requirement.
 
-## Tooling added (commit `80815e5`)
+## Tooling added (commit `aef2ec9`)
 
 - `scripts/mk-xo4-sdimage.sh` — assembles the image from `output/xo4` artifacts (modelled on
   `mk-v02-sdimage.sh`; own output dir + SHA256SUMS; never touches sdimage-v02*).

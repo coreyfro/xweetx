@@ -19,7 +19,7 @@ change that is **Rule 6 territory (architect)** — reported, not applied.
    (jarabe/main.py:17 → sugar3/logger.py:29). Session processes gone; log kept the traceback.
 3. **Fix (my lane, shipped)**: `package/sugar-toolkit-gtk3/Config.in` +=
    `select BR2_PACKAGE_PYTHON_DECORATOR` (buildroot package, 5.2.1, pure python).
-   Commit `af955b8`, pushed. Explicit `make olddefconfig` was required (buildroot did NOT
+   Commit `0c47cbe`, pushed. Explicit `make olddefconfig` was required (buildroot did NOT
    re-configure from the BR2_EXTERNAL Config.in change on its own — .config mtime proved it).
 4. **16:18** attempt-11 rebuilt (incremental; tar 200,335,360 B, sha256 `50dbfb4d…cdc5c15`,
    verified both ends; +40,960 B = decorator). **17:33** classic session (systems'/owner's,
@@ -95,7 +95,7 @@ patches/ or overlays (Rule 6) — **awaiting the architect's decision**.
   **modern = attempt-11 tree left loaded** (decorator fix in; xml/pyexpat still missing).
 - Both tars remain on the drive (26.1 G free): rootfs-modern-attempt10.tar,
   rootfs-modern-attempt11.tar.
-- systems' BLOCKED note (220e1f8) is stale: my three orphans were killed 15:31-15:37 and
+- systems' BLOCKED note (b7faa3c) is stale: my three orphans were killed 15:31-15:37 and
   the card verified clean; it is free now — take it whenever (nothing of mine is pending
   on the card; my Part-4 completion waits on the Rule-6 fix above).
 

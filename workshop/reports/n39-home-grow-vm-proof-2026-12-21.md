@@ -1,7 +1,7 @@
 # N39: /home auto-grow — VM proof (D71 v7 on the N39 branch), 2026-12-21
 
-Run: cron-1430 (Hermes). Branch `n39-home-grow` @ `33dc1336` (n37-rehearsal + staged D71 v7).
-Image under test: the preserved `sdimage-v02chat-33dc1336-REHEARSAL-GROW` (built green this
+Run: cron-1430 (Hermes). Branch `n39-home-grow` @ `986a5ca4` (n37-rehearsal + staged D71 v7).
+Image under test: the preserved `sdimage-v02chat-986a5ca4-REHEARSAL-GROW` (built green this
 morning's run; BUILD_EXIT=0, IMAGE_EXIT=0, SHA256SUMS reverified at launch by guard 1).
 The preserved artifact was NEVER touched: every leg ran on a throwaway 4 GiB copy
 (`~/n39-vm-grow/disk4g.img` on smarty, first 3940352 sectors cmp-identical to the preserved image).
@@ -138,6 +138,6 @@ session path — /home was mounted rw through the whole resize and the session c
 
 ## 8. Status of the N39 row
 
-VM proof COMPLETE. Branch `n39-home-grow` @ `33dc1336` remains unmerged pending the owner's
+VM proof COMPLETE. Branch `n39-home-grow` @ `986a5ca4` remains unmerged pending the owner's
 v0.1 decision (A-177: "a ready option"; if yes, N37 takes this branch's commit). Next per
 Instruction 44 / next-task.py: DESK lane (D81 staging; D82 queued per the board).

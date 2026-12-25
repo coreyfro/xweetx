@@ -2,7 +2,7 @@
 
 ## Architect notes acknowledged
 
-- **A-94** (86c84d8, latest note as of this run — no A-95+ exists; be559d1 touched tools/ only, not docs): D1 ACCEPTED — the zygote is the lever, not Cython (GI 51%, bytecode 6%); N24 ACCEPTED — `ceca82e3` is the v0.1 candidate, O13 writes it AFTER the TUI session finishes K14 on the current card; D19/N19 → P3; D25 docstring hunt opened (`gi/docstring.py::_generate_callable_info_doc` at 0.37s inside a 7s import). All noted; none require cron-lane action this cycle beyond V1, which is now done (below).
+- **A-94** (022f706, latest note as of this run — no A-95+ exists; a90a15f touched tools/ only, not docs): D1 ACCEPTED — the zygote is the lever, not Cython (GI 51%, bytecode 6%); N24 ACCEPTED — `ceca82e3` is the v0.1 candidate, O13 writes it AFTER the TUI session finishes K14 on the current card; D19/N19 → P3; D25 docstring hunt opened (`gi/docstring.py::_generate_callable_info_doc` at 0.37s inside a 7s import). All noted; none require cron-lane action this cycle beyond V1, which is now done (below).
 
 ## V1 — VM pre-flight of the card session: DONE (two runs + diagnosis)
 
@@ -44,7 +44,7 @@ unchanged either way).
    no X clients — D24 pitfall confirmed).
 2. Identity/markers: c1ddc867 markers 0007/0008/term0002/n17-mime all present (6/0).
 3. Intro step 00b: absent → no-op (2/0); profile persistence holds (D24 keyfile-backend fix).
-4. Datastore/D-Bus: journal_add/confirm/dedup all pass — **192039d dedup fix
+4. Datastore/D-Bus: journal_add/confirm/dedup all pass — **d1d9e51 dedup fix
    verified live** (exactly one NEW matching entry, before=1 after=2).
 5. N17: Gio answers application/pdf for the test PDF.
 6. Atspi registry present and walkable; **hidden Journal window at (0,0,570,124)
@@ -95,14 +95,14 @@ exercised on VM), Xvfb rendering specifics. Hardware K14 still decides v0.1.
 ### Lane note
 
 The TUI session's run-10 WIP (find_node.py `--showing`, steps 01/03/04,
-`workshop/reports/o12-evidence-20261216-1634/`) landed mid-run as **6dd4953** ("run-11
+`workshop/reports/o12-evidence-20261216-1634/`) landed mid-run as **5b85b69** ("run-11
 batch — view-toggle fix, pollution-hardening") — not committed by this cron
 run, and their `ensure_list_view.py` view-toggle fix is consistent with the
 click matrix above. This run commits only: workshop/reports/o12-status-block.md,
 workshop/reports/v1-evidence-20261216-{1646,1712}/, workshop/TASKS.md (V1 row),
 tools/v1-session/run-v1.sh (ps-based session liveness check).
 
-## A-95 acknowledged (landed during this run, b2945af) + F-key validation attempt
+## A-95 acknowledged (landed during this run, 9c9cb1a) + F-key validation attempt
 
 - **A-95 ack**: STOP HUNTING AT-SPI FOR VIEWS — use Sugar's own global keys
   (jarabe/view/keyhandler.py:41-65: F1 Neighborhood/zoom_mesh, F2 Group,

@@ -34,7 +34,7 @@ mark. Evidence and the unit-level proof for 0006: workshop/reports/d13-cancel-ge
 ## 0014-traceback-import-_colorize-lazily.patch — DROPPED by the K2 card measurement (A-60 rule, 2026-12-15)
 
 Not an upstream draft — an in-tree Buildroot patch (was `patches/global/python3/0014-…`,
-committed 144a370 2026-12-14 as A-59's [?] proposal). Moved here per Instruction 44 K2's
+committed 87e4402 2026-12-14 as A-59's [?] proposal). Moved here per Instruction 44 K2's
 pre-committed decision rule: keep only at ≥ 0.5 s saved per process. Card measurement
 (cron-0530, bootid 4e6f3cfb, 3+3 runs per target): Calculate **+0.138 s** (generous
 outlier-excluded reading +0.32 s), jarabe.main **−0.008 s** — both under the bar. Root

@@ -12,7 +12,7 @@
   NOT represented. Nothing here predicts card timings; this is the software-side
   zygote A/B K18/D58 build on.
 - Harness: the D56 harness (`workshop/reports/d56-evidence/harness/d56-run.sh`), parameterised
-  for reuse (`21b78f2`, `95a4b0b` — env-overridable paths, D35_IMG follows VXO_DIR;
+  for reuse (`3783ed7`, `b9c2e8f` — env-overridable paths, D35_IMG follows VXO_DIR;
   defaults unchanged). Working dir smarty `~/d57/`, results `~/d57-results/`.
 
 ## Headline numbers (VM; 7 activities × 2 rounds = 14 clean cycles per side)
@@ -139,8 +139,8 @@ nothing here was mid-anything.
 3. **Shipped-kernel VM ceiling (Q-D62-1)**: this run re-confirms why the D35/D56
    harness kernel is mandatory for any Sugar-rendering VM work — the shipped v0.1
    kernels have neither an emulatable NIC nor a framebuffer for QEMU displays.
-4. Harness fixes landed for reuse: `21b78f2` + `95a4b0b` (d56-run.sh parameterisation),
-   `f513761` (vxo.sh file-mode serial regression from `791b63f`, caught by this run's
+4. Harness fixes landed for reuse: `3783ed7` + `b9c2e8f` (d56-run.sh parameterisation),
+   `0010257` (vxo.sh file-mode serial regression from `0c87a91`, caught by this run's
    first boot — socket mode had been tested, file mode had not; both branches now).
 5. tmux gotcha recorded in the chain script: `has-session -t <prefix>` prefix-matches
    longer session names — the first chain deadlocked waiting on its own session;

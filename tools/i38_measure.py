@@ -39,7 +39,7 @@ xtst.XTestFakeButtonEvent.argtypes = [ctypes.c_void_p, ctypes.c_uint,
 
 class XWindowAttributes(ctypes.Structure):
     # Xlib order (i386), sizeof = 92.  Same layout as xwdump.py (fixed per
-    # architect note e7b25d4); map_state is the field we read for viewable.
+    # architect note 80e8031); map_state is the field we read for viewable.
     _fields_ = [
         ("x", ctypes.c_int), ("y", ctypes.c_int),
         ("width", ctypes.c_int), ("height", ctypes.c_int),

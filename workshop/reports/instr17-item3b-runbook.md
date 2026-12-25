@@ -12,7 +12,7 @@ Everything below is read from the machines/repo, not remembered. Run only after 
   smarty `~/Build/Personal/usb-backup/trees-classic-2026-12-08.tar` sha256 `f4a4495d…652`.
 - Tree to load: **attempt 13** (the "before") — needs the rebuild decision; its tar was wiped by
   the FRESH attempt-14 build. Rebuild recipe (owner option A): worktree `~/Build/Personal/xweetx-a13`
-  on smarty already prepared (ba51a73 + current build.sh, sha256 `2684e268…526`; verified: no
+  on smarty already prepared (a633b5b + current build.sh, sha256 `2684e268…526`; verified: no
   asyncio patch dir, no IOPL in linux.fragment, sugar-modern.fragment identical to HEAD,
   PYEXPAT=y arrives via the select chain — present in the current .config). Build command, after
   attempt 14's tar is saved aside (FRESH wipes output/xo1-modern):

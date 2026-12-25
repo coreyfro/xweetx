@@ -1,14 +1,14 @@
 # Build report 2026-11-09: kernel audit fixes rebuild (XO-1, XO-4, SD image)
 
 Trigger: architect's kernel audit against the real XOs landed as
-`36ca40f`/`855af87` (pulled to `855af87`). Changes: XO-4 fixed regulators
+`348922b`/`cd40616` (pulled to `cd40616`). Changes: XO-4 fixed regulators
 (the boot-breaker from WP-HW1), atkbd/psmouse-Sentelic, GPIO keys/LEDs, real
 DTS values from the recon; pegasus + 3 common cheap USB-Ethernet adapter
 drivers for both XOs (the XO-1's adapter is a SMC2208).
 
 ## Procedure
 
-1. `git pull --rebase origin main` → `855af87`
+1. `git pull --rebase origin main` → `cd40616`
 2. `make BR2_EXTERNAL=... O=output/xo1 linux-reconfigure` and the same for xo4
    (logs: `build-logs/xo1-reconfigure.log`, `build-logs/xo4-reconfigure.log`,
    host `~/Build/Personal/build-logs/`) — reconfigure rebuilt and installed

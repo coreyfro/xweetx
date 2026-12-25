@@ -51,4 +51,4 @@ MAC would lock the address down.
 - Boot the XO-1 selecting the XO-4 kernel (`zimage.xo4`) from OFW/`olpc.fth`
   as per WP-HW4 acceptance, and report boot behavior.
 - Sugar stack for xo1 is fully built (`SUGAR-XO1-EXIT=0`); see `workshop/reports/B3.md`
-  lineage and the commit range `0d9f1a7`→`17ca9e9` for the package fixes.
+  lineage and the commit range `f6ca468`→`a040cb6` for the package fixes.

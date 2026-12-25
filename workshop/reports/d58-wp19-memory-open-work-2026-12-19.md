@@ -69,7 +69,7 @@ ends at staging) and every o12 tool. Tools transferred Pi→smarty as a tar; all
 17 files sha-verified identical both ends before launch.
 
 **Runs.** Four boots were needed; runs 1–3 each exposed one harness defect
-(§5 F2–F4), all fixed in-repo (37cdc01 → 58a4ff4 → bcb06bc → d1024b7):
+(§5 F2–F4), all fixed in-repo (3e1e1b6 → 65a3a01 → 9a4c2b1 → 09670fb):
 
 | run | EV dir (smarty `~/d58-results/`) | launch path | outcome |
 |---|---|---|---|
@@ -216,7 +216,7 @@ confirm saw exactly one new matching entry, and `journal_open.py`'s ShowObject
 path **opened Read** (single window, confirmed). The run's `FAIL logs-clean`
 was a harness bug, not a product failure: `grep -c` prints "0" *and* exits 1 on
 no match, so `|| echo 0` doubled the value and the string compare failed. Fixed
-in 58a4ff4 (`|| true` + default); the underlying log was clean
+in 65a3a01 (`|| true` + default); the underlying log was clean
 (failed-to-start=0, can-not-load=0, traceback=0).
 
 ### F4 — three direct-launch bugs, fixed across runs 2–3 (all in-harness, no product defect)
@@ -275,7 +275,7 @@ smarty (all under `~/`):
 Pi: `~/.hermes/cache/scratch/d58-ev-r4/` (run-4 pull, complete) and
 `~/.hermes/cache/scratch/d58-ev/` (run-1 pull).
 
-Repo commits carrying the method: `37cdc01` (harness v1), `58a4ff4` (direct
-launch + guest count fix), `bcb06bc` (log pre-create + comm-checked pid
-search), `d1024b7` (session env in the launch line), plus the census-needle
+Repo commits carrying the method: `3e1e1b6` (harness v1), `65a3a01` (direct
+launch + guest count fix), `9a4c2b1` (log pre-create + comm-checked pid
+search), `09670fb` (session env in the launch line), plus the census-needle
 fix and this report in the closing commit.

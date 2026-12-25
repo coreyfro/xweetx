@@ -97,14 +97,14 @@ daemons themselves are unchanged: production = system bus.
 * **Attempt 1 died rc=4 before any compile**: build.sh's fragment validator requires
   every `^(BR2_|# BR2_)` line to survive olddefconfig verbatim; one prose comment of
   mine started `# BR2_INSTALL_LIBSTDCPP ...` and was dropped. Fixed by indenting the
-  comment (8f9d228); the fragment now carries the lesson inline.
+  comment (ca7e691); the fragment now carries the lesson inline.
 * **Attempt 2 LAUNCHED 09:04:xx PST** (tmux `n7-v01rust`, shared mode -j4 MemoryMax=4G,
   FRESH=1, log `~/Build/Apps/build-logs/n7-v01rust-20261215-0904.log`; launch script
   `~/launch-n7-v01rust.sh` with freshness guards + INLINE postcheck: both binaries'
   ls/file/sha256sum + libstdc++ presence + the check-elf/probe lines). Validator passed
   (0 NOT-IN-.config lines), toolchain configure running at first check. Shared mode:
   the owner is at work and inference may resume; no DEDICATED signal.
-* Mirror synced via bundle both times (sha equal both ends; mirror HEAD 8f9d228;
+* Mirror synced via bundle both times (sha equal both ends; mirror HEAD ca7e691;
   main.rs + fragment sha256 verified on both ends).
 
 ## Disk cleanup (A-68, before N7)

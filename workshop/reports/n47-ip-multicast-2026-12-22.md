@@ -1,12 +1,12 @@
 # N47 — IPv4 multicast in the kernel (CONFIG_IP_MULTICAST): price + N46(c) rerun
 
-**Date:** 2026-12-22 (cron-0730 run) · **Branch:** `n47-multicast` @ `c016486` (off `n37-rehearsal` @ `d44c266`) · **Status:** DONE — architect decides v0.1 vs v0.2
+**Date:** 2026-12-22 (cron-0730 run) · **Branch:** `n47-multicast` @ `e868c3d` (off `n37-rehearsal` @ `55150ac`) · **Status:** DONE — architect decides v0.1 vs v0.2
 
 Instruction source: A-193 (§ CONFIG_IP_MULTICAST off in the 6.18 config → N47), A-194 §3 (N47 proceeds as written).
 
 ## 1. What changed
 
-`CONFIG_IP_MULTICAST=y` in two places on branch `n47-multicast` (commit `c016486`, nothing merged):
+`CONFIG_IP_MULTICAST=y` in two places on branch `n47-multicast` (commit `e868c3d`, nothing merged):
 
 - `board/xo1/linux.fragment` — appended with rationale comment (fragment chain = durable source for `scripts/gen-xo1-kconfig.sh`).
 - `board/xo1/linux-6.18.config` — line 772 flipped from `# CONFIG_IP_MULTICAST is not set` to `CONFIG_IP_MULTICAST=y` (this generated config is what image builds consume).
@@ -29,7 +29,7 @@ One flip; the other two lines are symbols that merely become *visible* once mult
 ## 2. Build method (N41/D62 precedent)
 
 - Fresh `linux-6.18.70.tar.xz` extract on smarty (`~/n47/linux-6.18.70`), project patches with buildroot's exact invocation (`patch -F0 -g0 -p1 --no-backup-if-mismatch -t -N`; carries verified: hgpk_init in psmouse-base.c, pegasus patch applied).
-- Base config materialized from git (`d44c266` for the base arm, `c016486` for mcast), then `merge_config.sh -m` with `board/xo1/qemu-test.fragment` **+ `board/xo1/qemu-video.fragment`** (see §5 incident), newline-safe 64BIT pin before `olddefconfig`.
+- Base config materialized from git (`55150ac` for the base arm, `e868c3d` for mcast), then `merge_config.sh -m` with `board/xo1/qemu-test.fragment` **+ `board/xo1/qemu-video.fragment`** (see §5 incident), newline-safe 64BIT pin before `olddefconfig`.
 - Gates per arm: `CONFIG_X86_32=y`, no 64-bit, `VIRTIO_BLK`/`VIRTIO_NET`/`DRM_BOCHS=y`, `CONFIG_LOCALVERSION="-olpcmodern"`, `kernel.release == 6.18.70-olpcmodern`, arm-specific multicast state, vmlinux ELF32/i386.
 - Toolchain: existing Buildroot `xo1-v02chat` i586-musl cross (same for both arms). Build log: `workshop/reports/n47-evidence/n47-20261222/build-log.txt` (both arms green, `N47 ARMS ALL PASS`).
 
@@ -85,7 +85,7 @@ First build round merged only `qemu-test.fragment`; the resulting VMs booted to 
 
 ## 6. State left behind
 
-- `n47-multicast` @ `c016486` pushed; **not merged** — architect's call.
+- `n47-multicast` @ `e868c3d` pushed; **not merged** — architect's call.
 - smarty: `~/n47/kernels/var-618-{base,mcast}.xo1` (+ configs), build trees `~/n47/o-{base,mcast}` (+ `.stale-*` from round one), launcher `~/launch-n47.sh`, VM launcher `~/n47-launch-vm.sh`.
 - VMs: **base pair stopped** (measurement purpose served); **mcast pair (2248/2249) LEFT RUNNING** with the live room as evidence (N46 precedent). D74 tenant and N46 wr2 pair untouched.
 - No model server touched anywhere.

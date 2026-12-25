@@ -28,7 +28,7 @@ in that state. The v0.1 blocker A-53 names is removed.
   They were therefore **kept as-is** — they are the "each change turned into a numbered patch with a
   why-line" deliverable already; what was missing was the wiring and the proof.
 
-## What changed in the repo (commit 6cd52a4)
+## What changed in the repo (commit 0538c15)
 
 * **`tools/apply-buildroot-patches.sh`** (new, executable): for each patch in order — already
   applied → skip; applies cleanly → apply; neither → `DRIFT` and exit 1 (reconcile by hand).
@@ -52,7 +52,7 @@ in that state. The v0.1 blocker A-53 names is removed.
    `board/common/sugar-v02chat.fragment` append + `make O=output/proof olddefconfig` — all clean.
    Key symbols in the proof `.config`: `BR2_TOOLCHAIN_USES_MUSL=y`, `BR2_PACKAGE_VTE=y` (0003's
    dependency drop works — VTE is selectable at all on musl), `BR2_PACKAGE_PYTHON3_SQLITE=y` +
-   `BR2_PACKAGE_SQLITE=y` (f04bb39's fragment lines survive olddefconfig),
+   `BR2_PACKAGE_SQLITE=y` (ad271d9's fragment lines survive olddefconfig),
    `BR2_PACKAGE_TELEPATHY_GABBLE=y`.
 4. **`diff <(git -C a53-proof/buildroot diff) <(git -C buildroot diff)` → IDENTICAL.** Both trees:
    5 files changed, 46 insertions(+), 18 deletions(-). No full build needed, per A-53.

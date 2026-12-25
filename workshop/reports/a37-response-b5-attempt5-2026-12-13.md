@@ -2,13 +2,13 @@
 
 ## What this run did
 
-Pulled `e96cb5b..512587c` (architect: A-37 note + STATUS v0.2-preview results). Acked A-37,
+Pulled `1f2e9dd..5325c15` (architect: A-37 note + STATUS v0.2-preview results). Acked A-37,
 landed its three approved fixes as patches, root-caused B5's attempt-4 failure, fixed it, and
 restarted the build (attempt 5). Mailbox quiet throughout (check-mailbox 43, exit 1).
 
 ## A-37 — three approved fixes (each its own patch + commit, per the note)
 
-### Fix 1 — Read: `sugar3/network.py` (commit 1c0b3ef)
+### Fix 1 — Read: `sugar3/network.py` (commit a809442)
 
 `package/sugar-toolkit-gtk3/0006-network-import-SimpleHTTPRequestHandler-from-http-server.patch`
 
@@ -32,7 +32,7 @@ restarted the build (attempt 5). Mailbox quiet throughout (check-mailbox 43, exi
     same reason.
   - Only `sugar-activity-read` imports `sugar3.network` today (grep over the v0.2 build tree).
 
-### Fix 2 — Terminal close: `/proc/<pid>/environ` guard (commit 0c4f201)
+### Fix 2 — Terminal close: `/proc/<pid>/environ` guard (commit f9a1113)
 
 `package/sugar-activity-terminal/0001-terminal-guard-the-proc-environ-read-when-saving-tabs.patch`
 
@@ -44,7 +44,7 @@ restarted the build (attempt 5). Mailbox quiet throughout (check-mailbox 43, exi
   `cwd = '~'`) — the same fallback the killed-terminal branch already uses. py_compiles on the
   target python3.14.
 
-### Fix 3 — D9 Journal title-edit (commit b30bb3c)
+### Fix 3 — D9 Journal title-edit (commit a726cc2)
 
 `patches/global/sugar3/0005-Journal-title-edit-reversible-and-dblclick-activates.patch`
 
@@ -74,11 +74,11 @@ a missing file). Version identity today = SD image filename (`beetx-v02pre-xo1.i
 rule 12): `[?]` — if wanted, say the word and it rides the next v02 rebuild (one overlay file +
 a version string source; the image sha itself is already the strongest identifier).
 
-## B5 — attempt 4 failure, root cause, fix (commits d19ab09 + recipe notes)
+## B5 — attempt 4 failure, root cause, fix (commits c3b6414 + recipe notes)
 
 **Attempt 4 died 14:57** (log `~/Build/Apps/build-logs/v02write-attempt4-20261213.log` on
 smarty), fourth distinct wall of the B5 chain (1: recipe fetch/config, 2: libtoolize/
-ACLOCAL_AMFLAGS — 602895d, 3: boost header-only — dd29f1d, 4: this):
+ACLOCAL_AMFLAGS — 80d3ca2, 3: boost header-only — 507f11b, 4: this):
 
 ```
 goffice/gtk/go-combo-box.c:176:13: error: assignment to 'GObject *' from incompatible

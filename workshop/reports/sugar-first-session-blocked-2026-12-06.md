@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-06 (UTC times derived from device clocks + `uptime`)
 **Agent:** Hermes (systems role, Pi 5). **Device:** XO-1 at 192.168.3.152, kernel `6.18.60-olpcmodern-k618d`.
-**Repo:** 73fdb19. **Status:** tasks 1-3 done with evidence; task 4 partially done — USB drive
+**Repo:** 66ea5ff. **Status:** tasks 1-3 done with evidence; task 4 partially done — USB drive
 prepared and loaded, but the Sugar session cannot start: **the card's X server cannot start**
 (package-set problem, rule 6 → architect), and a second, smaller chroot bug (machine-id/D-Bus)
 would block the session even with X fixed. Nothing on the card was broken to find this; the

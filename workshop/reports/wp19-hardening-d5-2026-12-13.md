@@ -146,13 +146,13 @@ Patch: `package/libhandy/0001-musl-stack-chk-fail-local-shim.patch` (xweetx repo
 
 | Step | Commit | Change | Actual failure cause |
 |---|---|---|---|
-| 0 | 8051bcd | first hand-written shim patch | — |
-| 1 | 646bc32 | fix hunk line counts | apply failed: header claimed 6 context lines, body had 7; new-file count 16 vs 18 (hand-count error) |
-| 2 | 3a5fe54 | add trailing newline | apply failed: "unexpectedly ends in middle of line" (no final newline) |
-| 3 | 923914c | regenerate with real `diff` | apply needed fuzz 1 — hand-written context did not match byte-exact and Buildroot applies with -F0; regenerated from a fresh 1.8.3 extract, verified with Buildroot's exact flags |
-| 4 | f0eec24 | declare before define | build failed: `-Werror=missing-declarations` — `__stack_chk_fail_local` used before declaration; `hidden` attribute moved onto the declaration |
+| 0 | 8bd4dc7 | first hand-written shim patch | — |
+| 1 | 30b85ec | fix hunk line counts | apply failed: header claimed 6 context lines, body had 7; new-file count 16 vs 18 (hand-count error) |
+| 2 | 67349da | add trailing newline | apply failed: "unexpectedly ends in middle of line" (no final newline) |
+| 3 | c62b8ae | regenerate with real `diff` | apply needed fuzz 1 — hand-written context did not match byte-exact and Buildroot applies with -F0; regenerated from a fresh 1.8.3 extract, verified with Buildroot's exact flags |
+| 4 | 180ba01 | declare before define | build failed: `-Werror=missing-declarations` — `__stack_chk_fail_local` used before declaration; `hidden` attribute moved onto the declaration |
 | 5 | — | (no code change) | libhandy 1.8.3 **built + target-installed cleanly** |
-| 6 | ee05194 | `LIBHANDY_INSTALL_STAGING = YES` | not a shim issue: evince configure failed "Run-time dependency libhandy-1 found: NO" — Buildroot 2026.02 defaults `_INSTALL_STAGING` to NO (opt-in per package; pattern libgtk3.mk:15). .pc/headers/libs landed only in target/; evince's meson reads pkg-config from STAGING_DIR. |
+| 6 | 9bf1f4f | `LIBHANDY_INSTALL_STAGING = YES` | not a shim issue: evince configure failed "Run-time dependency libhandy-1 found: NO" — Buildroot 2026.02 defaults `_INSTALL_STAGING` to NO (opt-in per package; pattern libgtk3.mk:15). .pc/headers/libs landed only in target/; evince's meson reads pkg-config from STAGING_DIR. |
 
 ### E4 — A-32 gate: PASS (measured)
 

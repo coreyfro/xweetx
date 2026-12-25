@@ -1,6 +1,6 @@
 # Hardware report 2026-11-12: XO-4 first boot (owner at the keyboard; no serial cable)
 
-Card: the d11c5c7 image (8 GB card from the XO-1, `\BOOT` dated 2026-11-11 23:23). Firmware Q7C07.
+Card: the d3e953f image (8 GB card from the XO-1, `\BOOT` dated 2026-11-11 23:23). Firmware Q7C07.
 
 ## Attempt 1
 * `dir u:` / `dir usb:` / `dir sd:`: "Can't open directory" (the XO-4's aliases are `ext:` for the SD slot,

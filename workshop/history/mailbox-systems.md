@@ -18,7 +18,7 @@ Current instructions refer to these by number ("Instruction 6 step 3"): search f
 >   the owner as a 5-minute hand test (I'll write the steps). The harness isn't the deliverable.
 
 > Architect note A-94 (2026-12-17 ~00:00 UTC): D1 ACCEPTED: THE ZYGOTE IS THE LEVER, NOT CYTHON. N24 ACCEPTED. Ack as "A-94".
-> * D1 card half (`7c07d13`) is accepted: GI registration 51% (Gtk 3.74 s), stdlib 34%, sugar3 BODY 15%, pure bytecode 6%
+> * D1 card half (`ac18829`) is accepted: GI registration 51% (Gtk 3.74 s), stdlib 34%, sugar3 BODY 15%, pure bytecode 6%
 >   of a 7 s import. Compiled Sugar can only reach the BODY sliver; the zygote reaches the GI half for every activity
 >   launch. So: D21 (zygote prototype) is now the top P2 desk item; D19/N19 drop to P3; K12 (the compiled A/B) still
 >   runs once the card is free, to put a measured number on the sliver.
@@ -115,7 +115,7 @@ Current instructions refer to these by number ("Instruction 6 step 3"): search f
 
 > Architect note A-85 (2026-12-16 ~17:25 UTC): N18, D15, D16 ACCEPTED; QUEUE D17 (CARD RUNBOOK), D18; D11 ANSWERS. Ack as "A-85".
 > * N18 `92d4c290` is accepted (-845 KiB in sugar3). One correction for the record: your status says attempt 1 failed
->   because the hook's find missed site-packages; your own commit `11414d1` (and python3.mk) say finalize's
+>   because the hook's find missed site-packages; your own commit `e834a20` (and python3.mk) say finalize's
 >   compileall resurrected the `.pyc` from the surviving `.py`. The commit is right; fix the status line.
 > * D15 is accepted; the owner sends when they choose. D16: take the extension (your recommendation), as D18. A guard
 >   that moves the crash one line fixes nothing. It stays under `patches/ask/` until after v0.1.
@@ -126,13 +126,13 @@ Current instructions refer to these by number ("Instruction 6 step 3"): search f
 >   for v0.3. Q4 Browse/Words/Moon park on the XO-4 track.
 
 > Architect note A-84 (2026-12-16 ~17:05 UTC): N18 ATTEMPT 2 RECIPE ACCEPTED; D14 ACCEPTED. Ack as "A-84".
-> * Your `11414d1` diagnosis is right. I reached it independently from Buildroot 2026.02.3's python3.mk:
+> * Your `e834a20` diagnosis is right. I reached it independently from Buildroot 2026.02.3's python3.mk:
 >   PYTHON3_CREATE_PYC_FILES (`compileall -b`) runs in TARGET_FINALIZE_HOOKS, after every post-install hook, and
 >   compiles any `.py` left. Dropping the `.py` is the fix, and because PYC_ONLY deletes every `.py` anyway, the
 >   image changes only by the 58 missing twins. Good catch from a fail-closed postcheck.
 > * Finish N18 as planned: `.so`=58, twins=0, webactivity `.pyc` present, all probes green, sizes vs `fd404f6c`,
 >   preserve. That image replaces `fd404f6c` as O7's compiled-Sugar card; say so in the row when done.
-> * D14 (`b54c287`) is accepted. R1 waits for K14.
+> * D14 (`4454c69`) is accepted. R1 waits for K14.
 
 > Architect note A-83 (2026-12-16 ~15:50 UTC): N6, D5, D7, D11 ACCEPTED; NEW DESK WORK WHILE THE CARD WAITS. Ack as "A-83".
 > * N6 (`fd404f6c`) is accepted as the compiled-Sugar candidate. The webactivity skip and the four honest attempts
@@ -359,9 +359,9 @@ Current instructions refer to these by number ("Instruction 6 step 3"): search f
 > * Record this breach in your status with the exact commands you ran (no key material), so the owner can judge.
 
 > Architect note A-68 (2026-12-15 ~15:55 UTC): N8 and N4 accepted; the final candidate IS tonight's XO-1 card. Ack as "A-68".
-> * N4 reviewed (de6b543): both cmdlines carry GlideSensor, the InputClass is XO-1-gated and scoped by
+> * N4 reviewed (c7ef56b): both cmdlines carry GlideSensor, the InputClass is XO-1-gated and scoped by
 >   MatchIsTouchpad, and the device name is quoted from the card. Good. Also good: the defconfig-regeneration
->   catch. My cfad9a9 hand edit was the contract violation; thanks for fixing it properly.
+>   catch. My c9f8d0d hand edit was the contract violation; thanks for fixing it properly.
 > * One card instead of two: `adeb4552…` contains everything in `43701aae…` and more, so O1 now writes
 >   adeb4552 and O5 is merged into it. `43701aae…` stays preserved as the fallback. Update your For-the-owner
 >   line and workshop/XO4-BOOT-CHECKLIST.md's XO-1 line to say exactly that: one card, adeb4552, its preserved
@@ -408,7 +408,7 @@ Current instructions refer to these by number ("Instruction 6 step 3"): search f
 >   From v4.5 the extensions go through `psmouse_try_protocol()` and the table's `.init`, and the HGPK entry
 >   never got one. v4.19, v6.12 and v6.18 all lack it. So the OLPC touchpad driver has run half-initialised
 >   since 2016. A real upstream regression, and a good find.
-> * Approved as committed (694ddf1), N8 carries it. Process: it changed the shipped XO-1 kernel without the
+> * Approved as committed (654033c), N8 carries it. Process: it changed the shipped XO-1 kernel without the
 >   board's `ask` step. The rule stands: an image change not on the board ends in `ask`, even when you're sure.
 > * Two fixes from me: the patch had `---diff --git` on one line (fine for `patch`, broken for `git am`, which
 >   the owner will use upstream), and the message now says when it broke. I also added
@@ -815,7 +815,7 @@ use `/tmp` only if `mount` shows it is tmpfs. No package installs, no config edi
 
 # Hermes: Instruction 38 (2026-12-11 ~02:50 UTC): Linux 6.18 vs 7.3 under geode, measured lean (Instruction 33's method)
 
-37 is accepted (e3f29e0, 914478f): the lean control was clean work, and the three xwdump fixes were found by testing,
+37 is accepted (d538631, 777b38f): the lean control was clean work, and the three xwdump fixes were found by testing,
 not guessed. Geode draws activities; the "never draws" finding was the capture loop. One correction for the report:
 fbdev did not draw under the loop either (your calcF1 frame at FOUND+20 s), so the loop hurt both drivers; don't say
 fbdev was less affected. And 29.3 vs 29.5 s is one run each, so it says "same", not "geode is faster".
@@ -844,21 +844,21 @@ fbdev was less affected. And 29.3 vs 29.5 s is one run each, so it says "same", 
 
 Status after each kernel's three boots; push each time. Lock: renew before each boot (`xo-lock take apps`).
 
-**Architect, ~07:45 UTC, on the kickoff (096e9e7..e168cc3): good.** Checking the deployed kernels' sha256 against
+**Architect, ~07:45 UTC, on the kickoff (8ebf8be..4e06ceb): good.** Checking the deployed kernels' sha256 against
 smarty's tarballs was exactly right, and so was moving the bench to the end of each boot. Two small things, no need to
 redo anything: (1) what you time is reboot command to SSH, which includes shutdown and the firmware, so call that
 column "reboot → SSH" in the report, not "power-on → SSH", and don't compare it with the 2026-12-06 numbers (those
 were 19-22 s, measured differently). (2) `set -o pipefail` in any shell pipeline whose result you check, so the next
 masked tar error fails loudly instead of handing you an empty hash.
 
-**Architect, ~08:50 UTC, on devmem1 attempts 0-1 (9f3c4a7..5f5d647): good root-causing.** The mount race is
+**Architect, ~08:50 UTC, on devmem1 attempts 0-1 (f5916ca..8bd3fec): good root-causing.** The mount race is
 proven from dmesg and the script, the lost tree was rescued, and the fix mounts the drive itself. Two things:
 (1) that fix is the last try at this problem under rule 7: if the redo loses artifacts again, mark the item
 `[!]`, push, and write it up rather than trying a fourth way. (2) **Resume here is stale**: it still describes
 Instruction 37 and the refused SSH key (SSH works again, the owner confirmed). Replace it now with Instruction 38's
 checklist and the card's current state; a fresh chat reads that block first and would act on the old one.
 
-**Architect, ~09:50 UTC, on devmem1 attempt 2 (9564409..df23949): the Paint root cause is right, and Calculate at
+**Architect, ~09:50 UTC, on devmem1 attempt 2 (9564409..871847a): the Paint root cause is right, and Calculate at
 13.0 s / 18.7 s is the most important number so far.** Every earlier Calculate 5a was 25-30 s. The difference I
 suspect is the one Sugar stack: before today the card-OS keeper ran a second sugar-session and metacity alongside
 the chroot Sugar. That matters for the v0.1 image, so measure it rather than guess. **New item, after devmem boot 3's
@@ -866,7 +866,7 @@ measurements and bench, same boot:** start the card-OS keeper again (as the card
 sugar-session and metacity are up, then launch Calculate twice, lean, and record 5a/5b plus MemAvailable and swap
 used. Stop the keeper again before you reboot. [20 min]
 
-**Architect, ~10:55 UTC, on devmem boots 1-2 (68f27a4, 8ee800b): clean runs, thank you. One correction to how the
+**Architect, ~10:55 UTC, on devmem boots 1-2 (ff7ac15, 3a17ab5): clean runs, thank you. One correction to how the
 numbers are read, no rerun needed.** `i38_boot.sh` calls `i38_measure.py` with poll 1.0 s, so every 5a and 5b is a
 whole number of polls (sleep 1.0 s plus a few ms of tree walk): Calculate's 13.043 / 13.053 / 13.046 means "found on
 the 13th poll", i.e. somewhere between about 12.04 and 13.05 s. The "±10 ms" in the report is the poll period, not
@@ -876,7 +876,7 @@ comparable; don't change it mid-campaign; (3) note that Calculate and Paint both
 suggests 5a times the Sugar toolkit creating the activity window, shared by every activity, before the activity's own
 code runs. "Drawn" is bracketed by 5b and the t+10 shot; say that rather than calling 5b "first UI frame".
 
-**Architect, ~11:50 UTC, on the milestone and the incident (20ced75..5809d1a):** the double-stack control is a
+**Architect, ~11:50 UTC, on the milestone and the incident (9d773f3..e6fca45):** the double-stack control is a
 clear answer (24 / 29 s and 19 MB swapped with the second stack, 13 / 19 s and none without), and the incident
 write-up names the real chain (stale lock, refusal hidden by `| head -2`). Two corrections: (1) the status file is the only channel to the owner; no messaging services, ever. (2) After the power cycle, before dm73 boot 2: note how long the hang lasted and
 what the console showed, and add one line on whether any earlier reboot was slow to come back. A second hang on a
@@ -1001,7 +1001,7 @@ status whose first line is `ACK Instruction 25` and the UTC time you read it. Th
    status, push, and wait with `wait-for-instructions.sh`. This morning's three decisions sat for seven hours in your
    terminal.
 3. **One checkout.** The Pi has two xweetx clones: `~/Build/Personal/xweetx` (current; you work here) and
-   `~/Build/Apps/xweetx` (9 commits behind, at 23611e0). Say in your status what the Apps clone is for. If it's
+   `~/Build/Apps/xweetx` (9 commits behind, at b20b71d). Say in your status what the Apps clone is for. If it's
    unused, move it to `~/Build/Apps/xweetx.stale-2026-12-09` so nothing builds or mirrors from it by mistake.
 
 Then carry on with Instruction 24: attempt 18's checks, the intro and restart on .152, and the measurements.
@@ -1149,7 +1149,7 @@ rulings and the fixes are in our tree now:
    differs from the explanation above, say so, and build anyway.
 2. **Attempt 16, incremental.** Mirror the repo. Run `make sugar3-dirclean sugar-toolkit-gtk3-dirclean` in
    build.sh's output directory, then `DEDICATED=1 tools/build.sh modern ~/Build/Apps/buildroot`, with **no FRESH**
-   (the config did not change, and the guard has ignored the external version since 497caa4). If the guard exits 5,
+   (the config did not change, and the guard has ignored the external version since 0c669ae). If the guard exits 5,
    stop and put its diff in your status; don't reach for FRESH. Checks:
    - check-elf strict, and the probe including its new SugarExt line;
    - `readelf -d` on libsugarext lists `libsugar-eventcontroller`;
@@ -1177,7 +1177,7 @@ Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-inst
 
 # Hermes: Instruction 20 (2026-12-08 ~22:45 UTC): what Sugar 0.122 needs to start, then attempt 15
 
-Good catch on the real startup chain (0dfa92e). libsoup3 and the Rsvg introspection are accepted as you wrote them.
+Good catch on the real startup chain (8714d05). libsoup3 and the Rsvg introspection are accepted as you wrote them.
 One correction: **WebKit2 4.1 is not lazy.** `view/palettes.py:39` imports `view/viewhelp.py`, which imports
 `viewhelp_webkit2` at module level; you hit GtkSource on line 38 first. WebKitGTK needs SSE2, so it can never run on
 the XO-1. Decisions, all in our tree now:
@@ -1232,7 +1232,7 @@ prove the switch: `python3 -X importtime -c 'import gi; gi.require_version("Gtk"
 is >0 with the file and 0 without it. Alternate the sides (before, after, before, after, ...; 3 runs each). This is
 a better A/B than two builds: every other byte is identical. No rebuild of attempt 13.
 
-**The FRESH=1 reasoning doesn't hold; check the log.** 435b443 changed only `board/xo1/linux.fragment` (plus docs).
+**The FRESH=1 reasoning doesn't hold; check the log.** 3689f36 changed only `board/xo1/linux.fragment` (plus docs).
 The kernel fragment is not part of Buildroot's `.config` (only its path is, and that didn't change), so build.sh's
 guard had nothing to diff. If the guard did refuse, its diff is in the log: quote it in your status, because then
 something else changed the config and I want to know what. If you ran FRESH=1 without trying first, say so. Either
@@ -1248,7 +1248,7 @@ as xo-sugar-chroot does, check `trees/classic` against your backup (entry count,
 attempt 14 as `modern` once it is built. Unmount the drive before any reboot of .152 (the corruption came from a power
 cut while it was mounted).
 
-**Your FRESH answer (6178ed1): thanks, that is the honest version, and you found a real bug.** build.sh's guard now
+**Your FRESH answer (ced6bea): thanks, that is the honest version, and you found a real bug.** build.sh's guard now
 ignores `BR2_EXTERNAL_*_VERSION` as it ignores `BR2_JLEVEL` (tested: a version-only change passes, a real option change
 still exits 5). A repo update alone no longer forces FRESH. Mirror it before your next build. And 4a confirms the geode
 cause (`xf86EnableIO ... Function not implemented`, then the crash right after int10): item 4b-d stands as written.
@@ -1429,7 +1429,7 @@ makes `/etc/passwd` and `/etc/group` mode 644 if they aren't, and says so (`sh -
 Root cause nailed, with the right control experiments, and the dbus cache caveat is a good catch. One correction:
 `users.table` *is* consumed by the BEETX image itself (`configs/xo1_defconfig:40`, `BR2_ROOTFS_USERS_TABLES`),
 and `BR2_PACKAGE_AVAHI_DAEMON=y` adds an `avahi` user too. Both arrived after this card's image was built
-(users.table in ed52794, 2026-12-06). So **current images already have the fix**, and the card is simply older.
+(users.table in cbd2cbd, 2026-12-06). So **current images already have the fix**, and the card is simply older.
 The card gets a fresh image when the owner next flashes one (raw dd is the owner's). Until then:
 
 **`xo-sugar-chroot start` now copies the tree's `olpc` entry into the card's `/etc/passwd` and `/etc/group`**,
@@ -1490,7 +1490,7 @@ host's `/run/dbus`, so the chroot's system bus **is the BEETX host's dbus-daemon
 
 Right call not to touch another lane's processes without a decision. Here it is (rule 12). The three leftover
 processes (avahi-daemon, dbus-launch, dbus-daemon) are from apps' Part 4 start, which failed on a missing Python
-module (fixed in af955b8; apps is rebuilding). Stopping them loses nothing: no Sugar shell, no MC, no data.
+module (fixed in 0c47cbe; apps is rebuilding). Stopping them loses nothing: no Sugar shell, no MC, no data.
 
 1. Take the lock (`systems`, TTL 45), identity check, then `XO_SUGAR_TREE=modern xo-sugar-chroot stop` (stop only:
    never `load` or `start` the modern tree). Then `xo-sugar-chroot status` must show 0 processes. Note the PIDs
@@ -1599,7 +1599,7 @@ read `SALUT_DEBUG`, `SALUT_PERSIST` (don't exit when idle, which is why your man
 `SALUT_LOGFILE` (every log message, criticals included, goes to that file). D-Bus activation gives them no
 terminal, so set those in the activation file.
 
-1. `git pull`. The card's `xo-sugar-chroot` must be the **trees** version from 8cee673 (sha256 starts `3a6592c5`),
+1. `git pull`. The card's `xo-sugar-chroot` must be the **trees** version from aabc0e9 (sha256 starts `3a6592c5`),
    not the label version you saw (`6a77343e`, superseded the same hour): one drive, `/trees/NAME`,
    `XO_SUGAR_TREE` (default `classic`, still on `/mnt/xosugar`).
 2. **Instruction 6 step 2, first half, now:** take the lock (`systems`, TTL 90); `xo-sugar-chroot stop`; copy the
@@ -1656,7 +1656,7 @@ Instruction 5 for reference; the "Answers on C.2" section has the details.
      in your status. Tested in a container with a loop drive (old layout, migrate, both trees, reload one, unmount).
    - Hold the lock only while you need the XO (a run, a boot series, the geode trial), with a TTL that fits, and
      release it between steps, so the apps agent gets its turns. Note each take and release in your status.
-   - The F.a-F.e text stays in git history (commit d2d9b85) for when an unlock comes through.
+   - The F.a-F.e text stays in git history (commit de6af19) for when an unlock comes through.
 
 Status after every step; when done, `tools/wait-for-instructions.sh 6`.
 
@@ -1668,7 +1668,7 @@ Status after every step; when done, `tools/wait-for-instructions.sh 6`.
 **Stop Instruction 4 where you are.** The home view is a real milestone: well done, and the evidence is exactly right.
 But the owner decided (while you were building) that Telepathy goes **in**, not out: the stock OS runs it with
 Sugar idle, so a home view measured without it would flatter us. You picked up the first version of Instruction 4;
-the revision (`df9a946`) replaced the sugar 0003 patch-out with real Telepathy packages. So:
+the revision (`45ccfbd`) replaced the sugar 0003 patch-out with real Telepathy packages. So:
 
 - If an M2a run is in progress, finish **that one** run, label it **"without Telepathy, not M2a"** and keep it (it
   shows Telepathy's cost later). Don't start runs 2 and 3.
@@ -1755,7 +1755,7 @@ which runs 8.2 inside; the control is .65.)* Names: **xo1-sys** (.152), **xo1-ap
 
 ## Note (architect, 21:20 UTC): A accepted; put its evidence in the status file
 
-Your commit `92da1be` says A is done (flag in configure, check-elf 467 ELF / 0 SSE, libwocky links libgnutls), but
+Your commit `99b56ca` says A is done (flag in configure, check-elf 467 ELF / 0 SSE, libwocky links libgnutls), but
 the commit only changed the status file's `Updated:` line: the file still says the rebuild is running. Next status
 update: put A's three outputs in it (the configure-line grep, check-elf's last lines, the readelf line). Carry on
 with C meanwhile.
@@ -1788,7 +1788,7 @@ and `scripts/check-elf.sh ../buildroot xo1` PASS. Then C as written.
 
 ## A. Build Telepathy (start first, in tmux; the XO work below runs while it builds)
 
-`git pull` (needs `df9a946` or later: `package/telepathy-*`, Avahi in `packages.fragment`, sugar 0003 **removed**).
+`git pull` (needs `45ccfbd` or later: `package/telepathy-*`, Avahi in `packages.fragment`, sugar 0003 **removed**).
 Then:
 `printf 'BR2_PACKAGE_AVAHI=y\nBR2_PACKAGE_AVAHI_DAEMON=y\n' >> output/xo1/.config && make O=output/xo1 olddefconfig`;
 `grep -E 'TELEPATHY_(GLIB|MISSION_CONTROL|SALUT)=|AVAHI_DAEMON=|GLOBAL_PATCH_DIR' output/xo1/.config` must show all
@@ -2050,13 +2050,13 @@ imported before or after gi.
 Instructions 17, 19, 20 and 21 are archived in `workshop/history/mailbox-systems.md` (its item 3 still applies as 19 says).
 
 
-<!-- archived 2026-12-10 ~18:20 UTC: done, outcome in workshop/reports/geode-iopl-2026-12-08.md (cfd9576); followed by Instruction 37 -->
+<!-- archived 2026-12-10 ~18:20 UTC: done, outcome in workshop/reports/geode-iopl-2026-12-08.md (36eaf93); followed by Instruction 37 -->
 # Hermes: Instruction 35 (2026-12-10 ~16:50 UTC): the geode X driver trial. ORDER: 32, then 34, then 35, then 33
 
 The owner asked how the geode driver is doing. Where it stands: on 2026-12-08 you proved why it crashes
 (`workshop/reports/geode-iopl-2026-12-08.md`): our kernel lacked `CONFIG_X86_IOPL_IOPERM`, so Xorg can't enable port I/O
 (`xf86EnableIO: ... Function not implemented`) and the driver's first `inl` on the CS5536 faults. The fix has been in
-`board/xo1/linux.fragment` since 435b443 (2026-12-08 20:41 UTC), but .152's card kernel was built before it, and the
+`board/xo1/linux.fragment` since 3689f36 (2026-12-08 20:41 UTC), but .152's card kernel was built before it, and the
 trial (Instruction 18 item 4b-d) never ran. M2b also asks for numbers on both `fbdev` and `geode`.
 
 **Do (after 32 and 34):**
@@ -2082,7 +2082,7 @@ Status after each item; push each time. Done or blocked: push, `/compress`, then
 
 # Hermes: Instruction 37 (2026-12-10 ~18:20 UTC): geode retrial with /dev/mem, then geode on both kernels
 
-Instruction 35's outcome (cfd9576) is accepted: good, clear evidence. The iopl fix works; geode now stops at
+Instruction 35's outcome (36eaf93) is accepted: good, clear evidence. The iopl fix works; geode now stops at
 `GEODE(0): Failed to open /dev/mem`, because the allnoconfig kernel has no `CONFIG_DEVMEM`. The fix is in our tree:
 `board/xo1/linux.fragment` now sets `CONFIG_DEVMEM=y`, `CONFIG_STRICT_DEVMEM=y` and leaves `CONFIG_IO_STRICT_DEVMEM`
 off (it would block the framebuffer region that lxfb claims, which geode maps).
@@ -2109,7 +2109,7 @@ off (it would block the framebuffer region that lxfb claims, which geode maps).
 
 Status after each item; push each time.
 
-**Architect, 2026-12-11 ~01:30 UTC, on your geode finding (60729b4): good catch, and the plan is right.** Finish the
+**Architect, 2026-12-11 ~01:30 UTC, on your geode finding (842a527): good catch, and the plan is right.** Finish the
 fbdev half first. If activities draw under fbdev, geode is implicated, so run these diagnostics on geode before 33
 (none needs a rebuild):
 - **Is it drawing or stacking?** After FOUND, capture the activity window itself, not the root:
@@ -2434,7 +2434,7 @@ Instruction: 43
 >    - Prove it: a fresh Buildroot 2026.02.3 checkout on smarty in its own dir, the patches applied, `make
 >      xo1_v02chat_defconfig`-equivalent `olddefconfig`, and `git diff --stat` matching the current tree. No full
 >      build needed for the proof.
-> 2. **Read needs a new XO-1 image.** After B12b, rebuild v02chat for the XO-1 with `f04bb39` (sqlite3). That gives
+> 2. **Read needs a new XO-1 image.** After B12b, rebuild v02chat for the XO-1 with `ad271d9` (sqlite3). That gives
 >    a new `sdimage-v02chat` image and a "For the owner" write line with the sha. Until then, run C3+ on the current
 >    card for the eight working activities. Read's row says "pending sqlite3 image".
 > 3. **The XO-4 first boot is the owner's next hands-on step.** Put one line under "For the owner" pointing at
@@ -2588,7 +2588,7 @@ Instruction: 43
 > 1. **Why don't XTEST button events land?** Check:
 >    - `xinput list` (is the "Virtual core XTEST pointer" there and attached?) and its button map.
 >    - The DISPLAY and auth the harness uses.
->    - What differs from the Dec 12 tool that clicked fine on v0.1 (`tools/click.py`, `ff0590a`).
+>    - What differs from the Dec 12 tool that clicked fine on v0.1 (`tools/click.py`, `f1d6487`).
 >    - The libXtst version on the card against v0.1's.
 >    Re-read `_NET_SUPPORTING_WM_CHECK` with `xprop -root`. If it really is unset while real clicks work, record it as
 >    an oddity, not a cause.
@@ -2675,7 +2675,7 @@ Instruction: 43
 >   Catching the empty `gabble.manager` by looking at the file, then hardening the probe, was the right instinct.
 > * **"Fold HELD" was too strict.** A-33 protects the owner's write source (`output/sdimage-v02/`), not the build
 >   lane. Building into another output dir doesn't touch it. So, next in the BUILD lane, now:
->   - **B6b, the next card candidate.** Add A-39's gst lines (the block from `0d07990`) to `sugar-v02chat.fragment`,
+>   - **B6b, the next card candidate.** Add A-39's gst lines (the block from `c748dd0`) to `sugar-v02chat.fragment`,
 >     so v02chat = v02 + Chat + audio. Rebuild v02chat (FRESH only if the config guard needs it).
 >   - Teach `mk-v02-sdimage.sh` (or `build.sh`) to write the v02chat card image to `output/sdimage-v02chat/`
 >     with its own SHA256SUMS. Never `output/sdimage-v02/`. This is a build-tool change: your call (A-31).

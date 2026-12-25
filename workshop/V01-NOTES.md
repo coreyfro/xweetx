@@ -58,7 +58,7 @@
 >     `read_file` ×2 in terminal.py and zero `readfp` anywhere under the activities; re-verified in
 >     the N15/N17 postcheck sets. Card re-test = K14(a). Records: the K10 report (root cause), board
 >     row N14 (build + postchecks), `workshop/reports/n15-build-2026-12-16.md` (re-verification).
->   - **Key Dialog self-timeout (sugar3 0007,** `patches/global/sugar3/0007-Close-the-key-dialog-when-nobody-answers-it-in-time.patch`**, commit `c5e196c`, A-79):**
+>   - **Key Dialog self-timeout (sugar3 0007,** `patches/global/sugar3/0007-Close-the-key-dialog-when-nobody-answers-it-in-time.patch`**, commit `f51a13b`, A-79):**
 >     the dialog closes by itself (~125 s) with an explicit error reply when nobody answers, so a
 >     join cannot stall forever on NM's no-op timeout path (K11's root cause; 0006's
 >     CancelGetSecrets stays as the fast path). Postchecks: `SECRETS_TIMEOUT` + `expire` in the
@@ -66,7 +66,7 @@
 >     patched tree. Card re-test = K14(b). Records: the K11 report (root cause),
 >     `workshop/reports/d13-cancel-getsecrets-2026-12-15.md` (0006 mechanism; NM 1.52.1 source-verified),
 >     `workshop/reports/n15-build-2026-12-16.md` (build + postchecks).
->   - **Resume-while-starting guard (sugar3 0008,** `patches/global/sugar3/0008-Don-t-crash-resuming-an-activity-that-is-still-starting.patch`**, commit `c5e196c`):**
+>   - **Resume-while-starting guard (sugar3 0008,** `patches/global/sugar3/0008-Don-t-crash-resuming-an-activity-that-is-still-starting.patch`**, commit `f51a13b`):**
 >     the shell model adds an activity when its launch starts and gets its window only once the
 >     activity maps it; resuming the same Journal entry in between raised `NoneType … activate`
 >     (K15's Memorize crash class). 0008 guards the gap — the first-try no-op goes away for every

@@ -11,7 +11,7 @@ process finished" notice was that earlier load's ssh closing, not a new load).
 Target: OLPC XO-1 (i586 AMD Geode LX, 229 MB RAM). Stack: Sugar 0.122, Python 3.14, GTK3.
 Method: each activity launched from the home view (XTEST click on its ring icon), exercised, then
 stopped via the frame toolbar's **Stop octagon**. Timing = injector click timestamp → window-poller
-FOUND timestamp (`tools/xo-xtest.py` + `tools/xwaitwin.py`, both committed in **c0e535c**). Journal
+FOUND timestamp (`tools/xo-xtest.py` + `tools/xwaitwin.py`, both committed in **8161a99**). Journal
 state read from the datastore after each stop.
 
 > Note on Calculate: it was exercised in a **prior** session, not re-run in this sweep. Its finding is
@@ -201,7 +201,7 @@ schemas at build), and (for Chat) a Jabber/Gabble account path if chat is meant 
 
 ## Tooling & timing notes
 
-- **Injector + poller are committed** (`tools/xo-xtest.py`, `tools/xwaitwin.py`, c0e535c) — neither lives
+- **Injector + poller are committed** (`tools/xo-xtest.py`, `tools/xwaitwin.py`, 8161a99) — neither lives
   only in scratch. `xo-xtest.py` verbs: `pos` / `move` / `click` / `type` / `key` / `drag` (XTEST via
   ctypes on libXtst/libX11, plain Python 3). `xwaitwin.py` polls for a window by regex and prints the
   FOUND timestamp; together they give launch timing.

@@ -1,7 +1,7 @@
 # N20 — v0.1 clean-room rebuild: result GREEN, release reproducible from the repo alone
 
 **Run:** 2026-12-16 ~11:30 PST (cron-1130) · **Verdict: N20 done.** The repo at mirror HEAD
-`b45c7a5` rebuilds the v0.1 candidate with a functionally identical payload to `c1ddc867`.
+`50d1d0b` rebuilds the v0.1 candidate with a functionally identical payload to `c1ddc867`.
 Every difference found is explained below; none touches the functional payload.
 
 ## What N20 was for (A-87)
@@ -16,7 +16,7 @@ explain every difference, run the no-keys check, and preserve only if it differs
 | | |
 |---|---|
 | Launched | 2026-12-16 10:53:39 PST, smarty tmux `n20`, `FRESH=1 DEDICATED=1` (`-j12`, MemoryMax 24 G scope, 59 GB avail at launch) |
-| Source | Pi checkout mirrored to smarty, mirror HEAD `b45c7a5` (guard: ancestor-of-HEAD checked at launch; the three commits after it — `7d22d71`, `2a93823`, `72c1282` — are status/docs only; `git diff b45c7a5..HEAD -- configs/ board/ scripts/ tools/ patches/` is empty, so the build inputs equal current HEAD's) |
+| Source | Pi checkout mirrored to smarty, mirror HEAD `50d1d0b` (guard: ancestor-of-HEAD checked at launch; the three commits after it — `31fb7fb`, `c63c98a`, `737d4ec` — are status/docs only; `git diff 50d1d0b..HEAD -- configs/ board/ scripts/ tools/ patches/` is empty, so the build inputs equal current HEAD's) |
 | Finished | `build.sh exit 0` 11:36:17 PST (42 min 38 s); inline postcheck rc=0 11:36:21 |
 | Log | smarty `~/Build/Apps/build-logs/n20-v02chat-20261216.log` (~35.8 MB) |
 | Baseline | `c1ddc867` snapshotted PRE-wipe → smarty `~/Build/Apps/build-logs/evidence-n20-baseline-c1ddc867/` (target-files 7599 entries, packages 448, config.built, symlinks, rootfs tar, image shas) |

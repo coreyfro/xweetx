@@ -1,11 +1,11 @@
 # Lean control + geode redo — the capture loop was the problem (2026-12-11)
 
-Instruction 37 follow-up to architect note **e7b25d4** (~01:40 UTC). The note
+Instruction 37 follow-up to architect note **80e8031** (~01:40 UTC). The note
 asked: fix `tools/xwdump.py`, run a **lean** fbdev control (no capture loop, no
 HTTP server, only xolaunch), then branch. This session did exactly that, and the
 branch resolved the open "geode never draws activities" question.
 
-## 1. tools/xwdump.py fix (committed 914478f)
+## 1. tools/xwdump.py fix (committed 777b38f)
 
 Three real bugs, all found by testing on the XO:
 

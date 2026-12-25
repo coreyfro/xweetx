@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """N54 (2026-12-23): sbom.json from legal-info's manifest.csv -- N54 identities
-(image 60f43006..., commit df6ac530..., release dir release-v0.1-n54).
+(image 60f43006..., commit 8ab867b4..., release dir release-v0.1-n54).
 
 PROVENANCE: as-run on smarty from ~/n54-sbom.py, which was generated from
 ~/n51-sbom.py by sed identity substitution; this cleaned copy is likewise
@@ -75,7 +75,7 @@ sbom = {
         "image_sha256": "60f43006dc0ec7d69d62d5d921dd455df2d9fc6012834e32ce026f0b27ceb726",
         "preserved_dir": "output/sdimage-v02chat-60f43006",
         "buildroot_output": "xo1-v02chat",
-        "source_commit": "df6ac53043ac75d7209436e622d1747f1dc666b6",
+        "source_commit": "8ab867b446d73373c6fb2730fc603582627b26d6",
         "legal_info": "output/xo1-v02chat/legal-info (manifest.csv = target packages; host-manifest.csv = host tools, not shipped)",
     },
     "package_count": len(packages),

@@ -3,7 +3,7 @@
 # the sound-at-boot respin). Supersedes the c53efd97-based bundle in release-v0.1-n56/
 # (marker added, nothing deleted). Identities: image
 # c3031f8fa7d14eb82d5075e5e6e169a1d3025abd9106039fb3baa8977a52c8c9, source commit
-# 1b5cb11db406b891b55a05a8bbee3340b2e152f6, legal-info from the N57 run.
+# 46b310791fbf9a39ff0b2f613c5a2b9bb7fb3603, legal-info from the N57 run.
 # RUN ONLY AFTER the n57-gate verdict is PASS (rootfs delta vs c53efd97 confined to
 # etc/init.d/S40xo-mixer ADDED; boot identities identical; zero pyc code-diffs).
 #
@@ -35,7 +35,7 @@ SRC="$XW_SRC_DIR"
 REL="$XW_REL_DIR"
 OLDREL="${XW_OLDREL_DIR:-}"
 IMG_SHA=c3031f8fa7d14eb82d5075e5e6e169a1d3025abd9106039fb3baa8977a52c8c9
-COMMIT=1b5cb11db406b891b55a05a8bbee3340b2e152f6
+COMMIT=46b310791fbf9a39ff0b2f613c5a2b9bb7fb3603
 STAGE="$XW_STAGE"
 XTR="$XW_XTR"
 export XW_REL_DIR XW_LEGAL_INFO
@@ -67,11 +67,11 @@ echo "== 2. sbom.json (from the bundled n54-sbom.py template with N57 identities
 mkdir -p "$STAGE"
 sed -e 's|60f43006dc0ec7d69d62d5d921dd455df2d9fc6012834e32ce026f0b27ceb726|'"$IMG_SHA"'|' \
     -e 's|output/sdimage-v02chat-60f43006|output/sdimage-v02chat-c3031f8f|' \
-    -e 's|df6ac53043ac75d7209436e622d1747f1dc666b6|'"$COMMIT"'|' \
+    -e 's|8ab867b446d73373c6fb2730fc603582627b26d6|'"$COMMIT"'|' \
     "$SCRIPT_DIR/n54-sbom.py" > "$STAGE/n57-sbom.py"
 echo "-- leftover old identities (must be empty):"
-grep -n "60f43006\|df6ac530\|c53efd97\|7b4e56b5" "$STAGE/n57-sbom.py" || echo "(none)"
-grep -n "c3031f8f\|1b5cb11" "$STAGE/n57-sbom.py" | head -6
+grep -n "60f43006\|8ab867b4\|c53efd97\|3c282dd1" "$STAGE/n57-sbom.py" || echo "(none)"
+grep -n "c3031f8f\|46b3107" "$STAGE/n57-sbom.py" | head -6
 python3 "$STAGE/n57-sbom.py"
 
 echo "== 3. RELEASE-SOURCE-NOTES.md"
@@ -98,7 +98,7 @@ state without the script measures at the floor). Way back to 24-bit: delete
 header and the fbdev fallback note both say so).
 
 ## Identities
-- Release commit: 1b5cb11db406b891b55a05a8bbee3340b2e152f6 (main)
+- Release commit: 46b310791fbf9a39ff0b2f613c5a2b9bb7fb3603 (main)
 - Image: beetx-v02chat-xo1.img
   sha256 c3031f8fa7d14eb82d5075e5e6e169a1d3025abd9106039fb3baa8977a52c8c9
   (preserved as output/sdimage-v02chat-c3031f8f)
@@ -129,13 +129,13 @@ N57-a/a2/a3: the script in the image rootfs, byte-identical to the tree
 copy, mode 100755); K37 report reports/k37-acoustic-loopback-2026-12-24.md
 and N57 report reports/n57-sound-respin-2026-12-24.md (in the repo).
 
-Tree deltas since 7b4e56b (the c53efd97 source commit), all in this bundle's
+Tree deltas since 3c282dd (the c53efd97 source commit), all in this bundle's
 source: board/common/rootfs-overlay/etc/init.d/S40xo-mixer added, plus
 status/doc/report commits. No package, patch, config, or existing-script
 change.
 
 ## Contents
-- xweetx-1b5cb11/ -- the repo at the release commit, MINUS reports/ and
+- xweetx-46b3107/ -- the repo at the release commit, MINUS reports/ and
   docs/history/ (leak-checked: 0 entries)
 - legal-info/ -- full `make legal-info` output from the N57 build tree
   (manifest.csv, sources/, legal-info.sha256): the authoritative licence
@@ -158,17 +158,17 @@ publish as-is) covers the three release files. Verify with
 NOTESEOF
 echo "notes written: $STAGE/RELEASE-SOURCE-NOTES.md"
 
-echo "== 4. source tar (repo nested under xweetx-1b5cb11/)"
-mkdir -p "$STAGE/xweetx-v0.1-source/xweetx-1b5cb11"
-git -C "$XW_REPO" archive "$COMMIT" -- . ':(exclude)reports' ':(exclude)docs/history' | tar -x -C "$STAGE/xweetx-v0.1-source/xweetx-1b5cb11"
-LEAKS=$(find "$STAGE/xweetx-v0.1-source/xweetx-1b5cb11" -maxdepth 2 \( -name reports -o -path '*/docs/history' \) -print | wc -l)
+echo "== 4. source tar (repo nested under xweetx-46b3107/)"
+mkdir -p "$STAGE/xweetx-v0.1-source/xweetx-46b3107"
+git -C "$XW_REPO" archive "$COMMIT" -- . ':(exclude)reports' ':(exclude)docs/history' | tar -x -C "$STAGE/xweetx-v0.1-source/xweetx-46b3107"
+LEAKS=$(find "$STAGE/xweetx-v0.1-source/xweetx-46b3107" -maxdepth 2 \( -name reports -o -path '*/docs/history' \) -print | wc -l)
 echo "leak check (must be 0): $LEAKS"
 [ "$LEAKS" = "0" ] || { echo "FATAL: leak"; false; }
-test -f "$STAGE/xweetx-v0.1-source/xweetx-1b5cb11/scripts/mk-v02-sdimage.sh" && echo "staged repo script: PRESENT"
-test -f "$STAGE/xweetx-v0.1-source/xweetx-1b5cb11/scripts/mk-licenses-txt.sh" && echo "staged licenses script: PRESENT"
-test -f "$STAGE/xweetx-v0.1-source/xweetx-1b5cb11/package/sugar-activity-turtleart/0002-Use-ast.Constant-the-number-and-string-nodes-are-gone-in-Python-3.14.patch" && echo "staged 0002 patch: PRESENT"
-grep -q "30-depth16.conf" "$STAGE/xweetx-v0.1-source/xweetx-1b5cb11/board/common/post-build.sh" && echo "staged depth16 post-build: PRESENT"
-grep -q "PCM Playback Volume=28,28" "$STAGE/xweetx-v0.1-source/xweetx-1b5cb11/board/common/rootfs-overlay/etc/init.d/S40xo-mixer" && echo "staged S40xo-mixer with stock values: PRESENT"
+test -f "$STAGE/xweetx-v0.1-source/xweetx-46b3107/scripts/mk-v02-sdimage.sh" && echo "staged repo script: PRESENT"
+test -f "$STAGE/xweetx-v0.1-source/xweetx-46b3107/scripts/mk-licenses-txt.sh" && echo "staged licenses script: PRESENT"
+test -f "$STAGE/xweetx-v0.1-source/xweetx-46b3107/package/sugar-activity-turtleart/0002-Use-ast.Constant-the-number-and-string-nodes-are-gone-in-Python-3.14.patch" && echo "staged 0002 patch: PRESENT"
+grep -q "30-depth16.conf" "$STAGE/xweetx-v0.1-source/xweetx-46b3107/board/common/post-build.sh" && echo "staged depth16 post-build: PRESENT"
+grep -q "PCM Playback Volume=28,28" "$STAGE/xweetx-v0.1-source/xweetx-46b3107/board/common/rootfs-overlay/etc/init.d/S40xo-mixer" && echo "staged S40xo-mixer with stock values: PRESENT"
 cp -a "$XW_LEGAL_INFO" "$STAGE/xweetx-v0.1-source/legal-info"
 cp "$STAGE/RELEASE-SOURCE-NOTES.md" "$STAGE/xweetx-v0.1-source/RELEASE-SOURCE-NOTES.md"
 tar -cf "$REL/xweetx-v0.1-source.tar" -C "$STAGE" xweetx-v0.1-source
@@ -187,18 +187,18 @@ echo "-- 6b. xz round-trip == image sha"
 xz -dc ./xweetx-v0.1-xo1-sd.img.xz | sha256sum
 echo "-- 6c. tar entries + leaks"
 tar -tf ./xweetx-v0.1-source.tar | wc -l
-tar -tf ./xweetx-v0.1-source.tar | awk '/^xweetx-v0\.1-source\/xweetx-1b5cb11\/(reports|docs\/history)\//{c++} END{print "leaks:", c+0}'
+tar -tf ./xweetx-v0.1-source.tar | awk '/^xweetx-v0\.1-source\/xweetx-46b3107\/(reports|docs\/history)\//{c++} END{print "leaks:", c+0}'
 echo "-- 6d. test extract"
 mkdir -p "$XTR"
 tar -xf ./xweetx-v0.1-source.tar -C "$XTR"
-test -f "$XTR/xweetx-v0.1-source/xweetx-1b5cb11/scripts/mk-v02-sdimage.sh" && echo "extracted repo script: PRESENT"
-test -f "$XTR/xweetx-v0.1-source/xweetx-1b5cb11/package/sugar-activity-turtleart/0002-Use-ast.Constant-the-number-and-string-nodes-are-gone-in-Python-3.14.patch" && echo "extracted 0002 patch: PRESENT"
-grep -q "30-depth16.conf" "$XTR/xweetx-v0.1-source/xweetx-1b5cb11/board/common/post-build.sh" && echo "extracted depth16 post-build: PRESENT"
-grep -q "PCM Playback Volume=28,28" "$XTR/xweetx-v0.1-source/xweetx-1b5cb11/board/common/rootfs-overlay/etc/init.d/S40xo-mixer" && echo "extracted S40xo-mixer with stock values: PRESENT"
+test -f "$XTR/xweetx-v0.1-source/xweetx-46b3107/scripts/mk-v02-sdimage.sh" && echo "extracted repo script: PRESENT"
+test -f "$XTR/xweetx-v0.1-source/xweetx-46b3107/package/sugar-activity-turtleart/0002-Use-ast.Constant-the-number-and-string-nodes-are-gone-in-Python-3.14.patch" && echo "extracted 0002 patch: PRESENT"
+grep -q "30-depth16.conf" "$XTR/xweetx-v0.1-source/xweetx-46b3107/board/common/post-build.sh" && echo "extracted depth16 post-build: PRESENT"
+grep -q "PCM Playback Volume=28,28" "$XTR/xweetx-v0.1-source/xweetx-46b3107/board/common/rootfs-overlay/etc/init.d/S40xo-mixer" && echo "extracted S40xo-mixer with stock values: PRESENT"
 test -f "$XTR/xweetx-v0.1-source/legal-info/manifest.csv" && echo "extracted manifest.csv: PRESENT"
 test -f "$XTR/xweetx-v0.1-source/RELEASE-SOURCE-NOTES.md" && echo "extracted notes: PRESENT"
-[ ! -e "$XTR/xweetx-v0.1-source/xweetx-1b5cb11/reports" ] && echo "reports/ excluded: OK"
-[ ! -e "$XTR/xweetx-v0.1-source/xweetx-1b5cb11/docs/history" ] && echo "docs/history/ excluded: OK"
+[ ! -e "$XTR/xweetx-v0.1-source/xweetx-46b3107/reports" ] && echo "reports/ excluded: OK"
+[ ! -e "$XTR/xweetx-v0.1-source/xweetx-46b3107/docs/history" ] && echo "docs/history/ excluded: OK"
 echo "-- 6e. legal-info checksums inside the EXTRACTED copy"
 cd "$XTR/xweetx-v0.1-source/legal-info"
 sha256sum -c --quiet legal-info.sha256 && echo "legal-info.sha256 -c: PASS"
@@ -235,7 +235,7 @@ no-playback floor) while the stock playback values make sound (tail RMS
 values at boot) -- rootfs gate vs c53efd97: exactly that one file added.
 The shippable set is now output/release-v0.1-n57/ (image sha
 c3031f8fa7d14eb82d5075e5e6e169a1d3025abd9106039fb3baa8977a52c8c9, commit
-1b5cb11db406b891b55a05a8bbee3340b2e152f6). These files remain for
+46b310791fbf9a39ff0b2f613c5a2b9bb7fb3603). These files remain for
 reference; nothing here is deleted (A-107). See
 reports/n57-sound-respin-2026-12-24.md and
 reports/k37-acoustic-loopback-2026-12-24.md in the repo.
