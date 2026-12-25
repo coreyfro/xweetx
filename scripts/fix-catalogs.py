@@ -3,12 +3,14 @@
 
   fix-catalogs.py TARGET_DIR
 
-Two faults in published translations stop a Python program, not just look wrong:
+Three faults in published translations stop a Python program, not just look wrong:
 - a header still saying "plural=EXPRESSION": gettext raises ValueError on the
   first lookup, so Sugar or the activity can't start in that language;
+- no header at all: Buildroot's msgfmt (gettext-tiny) drops one marked "fuzzy",
+  and Python then reads the file as ASCII and fails on the first accent;
 - a translated string whose %s or %(name)s markers differ from the English
   one: the "%" that follows raises.
-The header is given the common plural rule; a bad string goes back to English
+The header is restored or given the common plural rule; a bad string goes back to English
 (or, for one bad plural form, to a good form of the same string). Files without
 a fault are not touched. English, the count per file, is printed.
 """
@@ -109,7 +111,15 @@ def fix(path):
     """Repair one file; return what was done, '' for nothing."""
     data = open(path, 'rb').read()
     domain = os.path.basename(path)[:-3]
-    notes, pairs = [], read(data)
+    try:
+        notes, pairs = [], read(data)
+    except struct.error:
+        os.remove(path)
+        return 'removed, not a translation file'
+    if not loads(data) and b'' not in dict(pairs):
+        pairs.append((b'', b'Content-Type: text/plain; charset=UTF-8\n'))
+        data = write(pairs)
+        notes.append('header restored')
     if not loads(data):
         pairs = [(k, re.sub(rb'(?m)^Plural-Forms:.*$',
                             b'Plural-Forms: ' + SAFE_PLURAL.encode(), v)
