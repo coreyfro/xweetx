@@ -1,0 +1,75 @@
+sugar-activity3: zygote miss (zygote error: loaded with other values of LANG) — normal launch
+
+** (sugar-activity3:11939): WARNING **: 14:28:51.970: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/gi/_propertyhelper.py", line 463, in obj_set_property
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 612, in set_active
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 975, in save
+  File "/usr/share/sugar/activities/Calculate.activity/calculate.py", line 631, in write_file
+    f = open(file_path, 'w')
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/n68/aroot/Lang1/instance/1798208935'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/gi/_propertyhelper.py", line 463, in obj_set_property
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 612, in set_active
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 975, in save
+  File "/usr/share/sugar/activities/Calculate.activity/calculate.py", line 631, in write_file
+    f = open(file_path, 'w')
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/n68/aroot/Lang1/instance/1798208952'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/gi/_propertyhelper.py", line 463, in obj_set_property
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 612, in set_active
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 975, in save
+  File "/usr/share/sugar/activities/Calculate.activity/calculate.py", line 631, in write_file
+    f = open(file_path, 'w')
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/n68/aroot/Lang1/instance/1798208958'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/gi/_propertyhelper.py", line 463, in obj_set_property
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 612, in set_active
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 975, in save
+  File "/usr/share/sugar/activities/Calculate.activity/calculate.py", line 631, in write_file
+    f = open(file_path, 'w')
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/n68/aroot/Lang1/instance/1798209247'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/gi/_propertyhelper.py", line 463, in obj_set_property
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 612, in set_active
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 975, in save
+  File "/usr/share/sugar/activities/Calculate.activity/calculate.py", line 631, in write_file
+    f = open(file_path, 'w')
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/n68/aroot/Lang1/instance/1798209261'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/gi/_propertyhelper.py", line 463, in obj_set_property
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 612, in set_active
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 975, in save
+  File "/usr/share/sugar/activities/Calculate.activity/calculate.py", line 631, in write_file
+    f = open(file_path, 'w')
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/n68/aroot/Lang1/instance/1798209362'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/gi/_propertyhelper.py", line 463, in obj_set_property
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 612, in set_active
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 975, in save
+  File "/usr/share/sugar/activities/Calculate.activity/calculate.py", line 631, in write_file
+    f = open(file_path, 'w')
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/n68/aroot/Lang1/instance/1798209369'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/gi/_propertyhelper.py", line 463, in obj_set_property
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 612, in set_active
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 975, in save
+  File "/usr/share/sugar/activities/Calculate.activity/calculate.py", line 631, in write_file
+    f = open(file_path, 'w')
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/n68/aroot/Lang1/instance/1798209592'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/gi/_propertyhelper.py", line 463, in obj_set_property
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 612, in set_active
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 975, in save
+  File "/usr/share/sugar/activities/Calculate.activity/calculate.py", line 631, in write_file
+    f = open(file_path, 'w')
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/n68/aroot/Lang1/instance/1798209599'
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/gi/_propertyhelper.py", line 463, in obj_set_property
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 612, in set_active
+  File "/usr/lib/python3.14/site-packages/sugar3/activity/activity.py", line 975, in save
+  File "/usr/share/sugar/activities/Calculate.activity/calculate.py", line 631, in write_file
+    f = open(file_path, 'w')
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/n68/aroot/Lang1/instance/1798209712'
+Terminated

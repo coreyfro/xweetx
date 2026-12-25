@@ -1,0 +1,478 @@
+04:43:51 prep: copying rootfs.img
+04:43:51 prep: copying boot.img
+04:43:51 prep: copying home.img
+04:43:51 prep: ok (disks copied, /home/redacted/n68-vm)
+04:43:51 boot: qemu up on :2271 (-snapshot; disks unmodified)
+04:44:15 boot: SSH up. Guest: 6.18.68-olpcmodern
+04:44:18 stage: tools in guest /tmp/n68 (ZYGOTE_VERSION = "0.3-a268")
+04:44:18 session: waiting for jarabe (<= 240s)
+04:44:19 session: jarabe pid 230 — capturing env
+04:44:20 session: env captured (DISPLAY present)
+04:44:37 zygote: [zygote] PRELOAD-COMPLETE modules=264 [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1 [zygote] AUDIT: no X11 connections, no dbus connections [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268 
+04:44:37 verify: ---- zygote 0.3 preload audit (N68 step 1) ----
+04:44:39 verify: version   : [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268
+04:44:39 verify: preload   : [zygote] PRELOAD-COMPLETE modules=264
+04:44:39 verify: audit     : [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1
+[zygote] AUDIT: no X11 connections, no dbus connections
+04:44:39 verify: restarts  : 0
+04:44:39 verify: VERDICT: PASS — GTK preloaded, one thread, no socket, no restart.
+04:44:41 Calculate: BID=org.laptop.Calculate exec-args='calculate.Calculate -s' AID=8664d93a6ecca22f7c5342eedefc965b
+04:44:54 Calculate: READY->MAPPED = 10.35 s (uptime at exec 53.08)
+04:44:54 Calculate: RESULT: MAPPED — the zygote child reached its window (no fork-with-threads hang).
+04:44:58 Calculate: zygote hit lines: 1
+04:44:58 Calculate: stopped (child pid 494)
+04:45:04 Write: BID=org.laptop.AbiWordActivity exec-args='AbiWordActivity.AbiWordActivity' AID=524fe6ac2e438cbe242456a5dee4b911
+04:45:14 Write: READY->MAPPED = 7.08 s (uptime at exec 75.53)
+04:45:14 Write: RESULT: MAPPED — the zygote child reached its window (no fork-with-threads hang).
+04:45:17 Write: zygote hit lines: 1
+04:45:18 Write: stopped (child pid 552)
+04:45:24 collect: logs in /home/redacted/n68-vm/out/ (6 files)
+04:45:26 down: VM stopped (work dir kept: /home/redacted/n68-vm; -snapshot => disks unmodified)
+05:03:15 prep: ok (disks copied, /home/redacted/n68-vm)
+05:03:15 boot: qemu up on :2271 (-snapshot; disks unmodified)
+05:03:38 boot: SSH up. Guest: 6.18.68-olpcmodern
+05:10:43 stage: tools in guest /tmp/n68 (ZYGOTE_VERSION = "0.3-a268")
+05:10:43 session: waiting for jarabe (<= 240s)
+05:10:43 session: jarabe pid 229 — capturing env
+05:10:44 session: env captured (DISPLAY present)
+05:17:01 stage: tools in guest /tmp/n68 (ZYGOTE_VERSION = "0.3-a268")
+05:17:15 stage: tools in guest /tmp/n68 (ZYGOTE_VERSION = "0.3-a268")
+05:17:22 session: waiting for jarabe (<= 240s)
+05:17:22 session: jarabe pid 229 — capturing env
+05:17:23 session: env captured (DISPLAY present)
+05:17:27 zygote: [zygote] PRELOAD-COMPLETE modules=264 [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1 [zygote] AUDIT: no X11 connections, no dbus connections [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268 
+05:17:27 ==== N68 step 2a: the nine activities (hit / window / clean stop) ====
+05:17:31 Calculate: HIT (child pid 1004, client pid 1001)
+05:17:34 Calculate: MAPPED in 3.02s (window 0xe00002)
+05:17:36 Calculate: client stopped rc=143
+05:26:07 Calculate: window 0xe00002 still  after stop
+05:26:18 Chat: no activity dir
+05:26:49 step 2a: 0/9 clean cycles; failures: Calculate Chat Maze Memorize Paint Read Terminal TurtleBlocks Write
+05:27:09 stage: tools in guest /tmp/n68 (ZYGOTE_VERSION = "0.3-a268")
+05:27:09 session: waiting for jarabe (<= 240s)
+05:27:09 session: jarabe pid 231 — capturing env
+05:27:10 session: env captured (DISPLAY present)
+05:32:55 session: waiting for jarabe (<= 240s)
+05:32:55 session: jarabe pid 231 — capturing env
+05:32:56 session: env captured (DISPLAY present)
+05:33:00 zygote: [zygote] PRELOAD-COMPLETE modules=264 [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1 [zygote] AUDIT: no X11 connections, no dbus connections [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268 
+05:33:00 ==== N68 step 2a: the nine activities (hit / window / clean stop) ====
+05:33:04 Calculate: HIT (child pid 1066, client pid 1063)
+05:33:07 Calculate: MAPPED in 2.99s (window 0xe00002)
+05:33:09 Calculate: client stopped rc=143
+05:33:09 Calculate: child 1066 gone
+05:33:17 Chat: HIT (child pid 1144, client pid 1140)
+05:33:17 Chat: MAPPED in 1.93s (window 0xe00004)
+05:33:20 Chat: client stopped rc=143
+05:33:20 Chat: child 1144 gone
+05:33:27 Maze: HIT (child pid 1219, client pid 1216)
+05:33:28 Maze: MAPPED in 1.83s (window 0xe00002)
+05:33:30 Maze: client stopped rc=143
+05:33:30 Maze: child 1219 gone
+05:33:38 Memorize: HIT (child pid 1300, client pid 1297)
+05:35:06 Memorize: xlaunchtime TIMEOUT — window never mapped
+05:35:14 Paint: HIT (child pid 1476, client pid 1473)
+05:35:16 Paint: MAPPED in 2.89s (window 0xe00002)
+05:35:18 Paint: client stopped rc=143
+05:35:18 Paint: child 1476 gone
+05:35:26 Read: HIT (child pid 1571, client pid 1568)
+05:35:29 Read: MAPPED in 2.70s (window 0xe00002)
+05:35:31 Read: client stopped rc=143
+05:35:31 Read: child 1571 gone
+05:35:39 Terminal: HIT (child pid 1671, client pid 1668)
+05:35:39 Terminal: MAPPED in 2.19s (window 0xe00002)
+05:35:41 Terminal: client stopped rc=143
+05:35:42 Terminal: child 1671 gone
+05:35:49 TurtleBlocks: HIT (child pid 1777, client pid 1774)
+05:35:52 TurtleBlocks: MAPPED in 2.95s (window 0xe00002)
+05:35:54 TurtleBlocks: client stopped rc=143
+05:35:55 TurtleBlocks: child 1777 gone
+05:36:02 Write: HIT (child pid 1893, client pid 1889)
+05:36:05 Write: MAPPED in 3.31s (window 0xe00002)
+05:36:07 Write: client stopped rc=143
+05:36:07 Write: child 1893 gone
+05:36:10 step 2a: 8 clean cycles this run; failures: Memorize
+05:37:13 session: waiting for jarabe (<= 240s)
+05:37:13 session: jarabe pid 231 — capturing env
+05:37:13 session: env captured (DISPLAY present)
+05:37:17 zygote: [zygote] PRELOAD-COMPLETE modules=264 [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1 [zygote] AUDIT: no X11 connections, no dbus connections [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268 
+05:37:17 ==== N68 step 2a: the nine activities (hit / window / clean stop) ====
+05:37:22 Calculate: HIT (child pid 2224, client pid 2221)
+05:37:24 Calculate: MAPPED in 3.07s (window 0xe00002)
+05:37:27 Calculate: client stopped rc=143
+05:37:27 Calculate: child 2224 gone
+05:37:35 Chat: HIT (child pid 2374, client pid 2371)
+05:37:35 Chat: MAPPED in 1.87s (window 0xe00004)
+05:37:37 Chat: client stopped rc=143
+05:37:38 Chat: child 2374 gone
+05:37:45 Maze: HIT (child pid 2530, client pid 2527)
+05:37:46 Maze: MAPPED in 1.88s (window 0xe00002)
+05:37:48 Maze: client stopped rc=143
+05:37:48 Maze: child 2530 gone
+05:37:56 Memorize: HIT (child pid 2686, client pid 2683)
+05:37:58 Memorize: MAPPED in 2.74s (window 0xe00002)
+05:38:01 Memorize: client stopped rc=143
+05:38:01 Memorize: child 2686 gone
+05:38:08 Paint: HIT (child pid 2849, client pid 2846)
+05:38:11 Paint: MAPPED in 2.89s (window 0xe00002)
+05:38:13 Paint: client stopped rc=143
+05:38:13 Paint: child 2849 gone
+05:38:21 Read: HIT (child pid 3025, client pid 3022)
+05:38:23 Read: MAPPED in 2.88s (window 0xe00002)
+05:38:26 Read: client stopped rc=143
+05:38:26 Read: child 3025 gone
+05:38:34 Terminal: HIT (child pid 3203, client pid 3200)
+05:38:34 Terminal: MAPPED in 2.34s (window 0xe00002)
+05:38:37 Terminal: client stopped rc=143
+05:38:37 Terminal: child 3203 gone
+05:38:45 TurtleBlocks: HIT (child pid 3381, client pid 3378)
+05:38:47 TurtleBlocks: MAPPED in 2.87s (window 0xe00002)
+05:38:49 TurtleBlocks: client stopped rc=143
+05:38:49 TurtleBlocks: child 3381 gone
+05:38:57 Write: HIT (child pid 3562, client pid 3559)
+05:39:00 Write: MAPPED in 3.26s (window 0xe00002)
+05:39:02 Write: client stopped rc=143
+05:39:02 Write: child 3562 gone
+05:39:05 step 2a: 9 clean cycles this run; failures: none
+05:39:59 session: waiting for jarabe (<= 240s)
+05:40:00 session: jarabe pid 231 — capturing env
+05:40:00 session: env captured (DISPLAY present)
+05:40:04 zygote: [zygote] PRELOAD-COMPLETE modules=264 [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1 [zygote] AUDIT: no X11 connections, no dbus connections [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268 
+05:40:04 ==== N68 step 2b: Write saves and reopens (marker n68w7k2q) ====
+05:40:09 Write: HIT (child pid 3844, client pid 3841)
+05:40:11 Write: MAPPED in 3.08s (window 0xe00002)
+05:40:14 writesave: zygote pid 1021; fb baseline
+moved to (640, 400)
+clicked button 1 at (640, 400) t=1798206016.112
+typed 'n68w7k2q'
+05:40:23 Write: client stopped rc=0
+05:40:23 writesave: stop rc not 143 — noted
+05:40:29 writesave: NO new file in data/ after stop — the TERM did not trigger a Journal save (deviation noted)
+total 2
+drwxr-xr-x    2 olpc     olpc          1024 Dec 25 13:26 .
+drwxr-xr-x    6 olpc     olpc          1024 Dec 25 13:35 ..
+05:44:31 stage: tools in guest /tmp/n68 (ZYGOTE_VERSION = "0.3-a268")
+05:44:42 session: waiting for jarabe (<= 240s)
+05:44:42 session: jarabe pid 231 — capturing env
+05:44:42 session: env captured (DISPLAY present)
+05:44:51 zygote: [zygote] PRELOAD-COMPLETE modules=264 [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1 [zygote] AUDIT: no X11 connections, no dbus connections [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268 
+05:44:51 ==== N68 step 2b: Write saves and reopens (marker n68w7k2q) ====
+05:44:57 Write: HIT (child pid 4341, client pid 4338)
+05:45:02 Write: MAPPED in 7.84s (window 0xe00002)
+05:45:04 writesave: zygote pid 1021, window 0xe00002; fb baseline
+FOCUS-SET
+moved to (640, 400)
+clicked button 1 at (640, 400) t=1798206308.966
+typed 'n68w7k2q'
+05:45:15 writesave: SIGINT to child 4341 (close -> save -> journal)
+05:45:18 writesave: child exited after SIGINT (save path ran)
+05:45:22 writesave: NO new file in data/ after SIGINT — the save did not reach the Journal (deviation noted)
+total 2
+drwxr-xr-x    2 olpc     olpc          1024 Dec 25 13:26 .
+drwxr-xr-x    6 olpc     olpc          1024 Dec 25 13:35 ..
+05:49:08 session: waiting for jarabe (<= 240s)
+05:49:09 session: jarabe pid 231 — capturing env
+05:49:09 session: env captured (DISPLAY present)
+05:49:13 zygote: [zygote] PRELOAD-COMPLETE modules=264 [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1 [zygote] AUDIT: no X11 connections, no dbus connections [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268 
+05:49:13 ==== N68 step 3: 20 launches in a row, no stall ====
+05:49:18 Chat: HIT (child pid 4730, client pid 4727)
+05:49:18 Chat: MAPPED in 1.91s (window 0xe00004)
+05:49:21 Chat: client stopped rc=143
+05:49:21 Chat: child 4730 gone
+05:49:21 launch 1/20: Chat ok (1.91s)
+05:49:28 Maze: HIT (child pid 4937, client pid 4934)
+05:49:28 Maze: MAPPED in 1.80s (window 0xe00002)
+05:49:30 Maze: client stopped rc=143
+05:49:30 Maze: child 4937 gone
+05:49:30 launch 2/20: Maze ok (1.80s)
+05:49:37 Memorize: HIT (child pid 5144, client pid 5141)
+05:49:40 Memorize: MAPPED in 2.82s (window 0xe00002)
+05:49:42 Memorize: client stopped rc=143
+05:49:42 Memorize: child 5144 gone
+05:49:42 launch 3/20: Memorize ok (2.82s)
+05:49:49 Paint: HIT (child pid 5361, client pid 5358)
+05:49:51 Paint: MAPPED in 2.94s (window 0xe00002)
+05:49:54 Paint: client stopped rc=143
+05:49:54 Paint: child 5361 gone
+05:49:54 launch 4/20: Paint ok (2.94s)
+05:50:01 Read: HIT (child pid 5582, client pid 5579)
+05:50:03 Read: MAPPED in 2.97s (window 0xe00002)
+05:50:06 Read: client stopped rc=143
+05:50:06 Read: child 5582 gone
+05:50:06 launch 5/20: Read ok (2.97s)
+05:50:13 Terminal: HIT (child pid 5804, client pid 5801)
+05:50:13 Terminal: MAPPED in 2.30s (window 0xe00002)
+05:50:16 Terminal: client stopped rc=143
+05:50:16 Terminal: child 5804 gone
+05:50:16 launch 6/20: Terminal ok (2.30s)
+05:50:23 TurtleBlocks: HIT (child pid 6024, client pid 6021)
+05:50:25 TurtleBlocks: MAPPED in 2.77s (window 0xe00002)
+05:50:28 TurtleBlocks: client stopped rc=143
+05:50:28 TurtleBlocks: child 6024 gone
+05:50:28 launch 7/20: TurtleBlocks ok (2.77s)
+05:50:35 Write: HIT (child pid 6251, client pid 6248)
+05:50:37 Write: MAPPED in 3.38s (window 0xe00002)
+05:50:39 Write: client stopped rc=143
+05:50:40 Write: child 6251 gone
+05:50:40 launch 8/20: Write ok (3.38s)
+05:50:46 Calculate: HIT (child pid 6497, client pid 6494)
+05:50:49 Calculate: MAPPED in 3.12s (window 0xe00002)
+05:50:51 Calculate: client stopped rc=143
+05:50:52 Calculate: child 6497 gone
+05:50:52 launch 9/20: Calculate ok (3.12s)
+05:50:58 Chat: HIT (child pid 6724, client pid 6721)
+05:50:59 Chat: MAPPED in 1.84s (window 0xe00004)
+05:51:01 Chat: client stopped rc=143
+05:51:01 Chat: child 6724 gone
+05:51:01 launch 10/20: Chat ok (1.84s)
+05:51:08 Maze: HIT (child pid 6943, client pid 6940)
+05:51:08 Maze: MAPPED in 1.68s (window 0xe00002)
+05:51:10 Maze: client stopped rc=143
+05:51:11 Maze: child 6943 gone
+05:51:11 launch 11/20: Maze ok (1.68s)
+05:51:17 Memorize: HIT (child pid 7162, client pid 7159)
+05:51:20 Memorize: MAPPED in 2.73s (window 0xe00002)
+05:51:22 Memorize: client stopped rc=143
+05:51:22 Memorize: child 7162 gone
+05:51:22 launch 12/20: Memorize ok (2.73s)
+05:51:29 Paint: HIT (child pid 7391, client pid 7388)
+05:51:32 Paint: MAPPED in 2.94s (window 0xe00002)
+05:51:34 Paint: client stopped rc=143
+05:51:34 Paint: child 7391 gone
+05:51:34 launch 13/20: Paint ok (2.94s)
+05:51:41 Read: HIT (child pid 7621, client pid 7618)
+05:51:43 Read: MAPPED in 2.89s (window 0xe00002)
+05:51:46 Read: client stopped rc=143
+05:51:46 Read: child 7621 gone
+05:51:46 launch 14/20: Read ok (2.89s)
+05:51:55 Terminal: HIT (child pid 7853, client pid 7849)
+05:51:59 Terminal: MAPPED in 6.72s (window 0xe00002)
+05:52:01 Terminal: client stopped rc=143
+05:52:02 Terminal: child 7853 gone
+05:52:02 launch 15/20: Terminal ok (6.72s)
+05:52:11 TurtleBlocks: HIT (child pid 8082, client pid 8080)
+05:52:16 TurtleBlocks: MAPPED in 8.47s (window 0xe00002)
+05:52:19 TurtleBlocks: client stopped rc=0
+05:52:20 TurtleBlocks: child 8082 gone
+05:52:20 launch 16/20: TurtleBlocks FAILED
+05:52:27 Write: HIT (child pid 8320, client pid 8317)
+05:52:29 Write: MAPPED in 3.33s (window 0xe00002)
+05:52:32 Write: client stopped rc=143
+05:52:32 Write: child 8320 gone
+05:52:32 launch 17/20: Write ok (3.33s)
+05:52:39 Calculate: HIT (child pid 8576, client pid 8572)
+05:52:41 Calculate: MAPPED in 3.19s (window 0xe00002)
+05:52:43 Calculate: client stopped rc=143
+05:52:44 Calculate: child 8576 gone
+05:52:44 launch 18/20: Calculate ok (3.19s)
+05:52:51 Chat: HIT (child pid 8809, client pid 8806)
+05:52:51 Chat: MAPPED in 1.86s (window 0xe00004)
+05:52:53 Chat: client stopped rc=143
+05:52:53 Chat: child 8809 gone
+05:52:53 launch 19/20: Chat ok (1.86s)
+05:53:00 Maze: HIT (child pid 9040, client pid 9037)
+05:53:00 Maze: MAPPED in 1.85s (window 0xe00002)
+05:53:03 Maze: client stopped rc=143
+05:53:03 Maze: child 9040 gone
+05:53:03 launch 20/20: Maze ok (1.85s)
+05:53:05 step 3: 19 launches clean this run; failures: 16:TurtleBlocks
+06:23:44 session: waiting for jarabe (<= 240s)
+06:23:44 session: jarabe pid 231 — capturing env
+06:23:45 session: env captured (DISPLAY present)
+06:23:53 zygote: [zygote] PRELOAD-COMPLETE modules=264 [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1 [zygote] AUDIT: no X11 connections, no dbus connections [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268 
+06:23:53 ==== N68 step 3: 20 launches in a row, no stall ====
+06:23:59 Chat: HIT (child pid 9939, client pid 9937)
+06:24:02 Chat: MAPPED in 5.21s (window 0xe00004)
+06:24:04 Chat: client stopped rc=143
+06:24:05 Chat: child 9939 gone
+06:24:05 launch 1/20: Chat ok (5.21s)
+06:24:12 Maze: HIT (child pid 10164, client pid 10161)
+06:24:15 Maze: MAPPED in 4.49s (window 0xe00002)
+06:24:18 Maze: client stopped rc=143
+06:24:18 Maze: child 10164 gone
+06:24:18 launch 2/20: Maze ok (4.49s)
+06:24:25 Memorize: HIT (child pid 10238, client pid 10235)
+06:24:30 Memorize: MAPPED in 6.05s (window 0xe00002)
+06:24:33 Memorize: client stopped rc=143
+06:24:33 Memorize: child 10238 gone
+06:24:33 launch 3/20: Memorize ok (6.05s)
+06:24:41 Paint: HIT (child pid 10313, client pid 10311)
+06:24:46 Paint: MAPPED in 6.65s (window 0xe00002)
+06:24:48 Paint: client stopped rc=143
+06:24:49 Paint: child 10313 gone
+06:24:49 launch 4/20: Paint ok (6.65s)
+06:24:56 Read: HIT (child pid 10387, client pid 10385)
+06:25:01 Read: MAPPED in 6.14s (window 0xe00002)
+06:25:03 Read: client stopped rc=143
+06:25:04 Read: child 10387 gone
+06:25:04 launch 5/20: Read ok (6.14s)
+06:25:12 Terminal: HIT (child pid 10463, client pid 10459)
+06:25:14 Terminal: MAPPED in 5.05s (window 0xe00002)
+06:25:17 Terminal: client stopped rc=143
+06:25:17 Terminal: child 10463 gone
+06:25:17 launch 6/20: Terminal ok (5.05s)
+06:25:25 TurtleBlocks: HIT (child pid 10535, client pid 10532)
+06:25:30 TurtleBlocks: MAPPED in 6.19s (window 0xe00002)
+06:25:32 TurtleBlocks: client stopped rc=143
+06:25:33 TurtleBlocks: child 10535 gone
+06:25:33 launch 7/20: TurtleBlocks ok (6.19s)
+06:25:40 Write: HIT (child pid 10611, client pid 10609)
+06:25:45 Write: MAPPED in 7.11s (window 0xe00002)
+06:25:48 Write: client stopped rc=143
+06:25:48 Write: child 10611 gone
+06:25:48 launch 8/20: Write ok (7.11s)
+06:25:56 Calculate: HIT (child pid 10704, client pid 10701)
+06:26:01 Calculate: MAPPED in 7.01s (window 0xe00002)
+06:26:03 Calculate: client stopped rc=143
+06:26:04 Calculate: child 10704 gone
+06:26:04 launch 9/20: Calculate ok (7.01s)
+06:26:10 Chat: HIT (child pid 10778, client pid 10775)
+06:26:11 Chat: MAPPED in 1.91s (window 0xe00004)
+06:26:13 Chat: client stopped rc=143
+06:26:13 Chat: child 10778 gone
+06:26:13 launch 10/20: Chat ok (1.91s)
+06:26:20 Maze: HIT (child pid 10844, client pid 10841)
+06:26:20 Maze: MAPPED in 1.71s (window 0xe00002)
+06:26:22 Maze: client stopped rc=143
+06:26:23 Maze: child 10844 gone
+06:26:23 launch 11/20: Maze ok (1.71s)
+06:26:29 Memorize: HIT (child pid 10910, client pid 10907)
+06:26:32 Memorize: MAPPED in 2.53s (window 0xe00002)
+06:26:34 Memorize: client stopped rc=143
+06:26:34 Memorize: child 10910 gone
+06:26:34 launch 12/20: Memorize ok (2.53s)
+06:26:41 Paint: HIT (child pid 10985, client pid 10982)
+06:26:43 Paint: MAPPED in 2.75s (window 0xe00002)
+06:26:45 Paint: client stopped rc=143
+06:26:46 Paint: child 10985 gone
+06:26:46 launch 13/20: Paint ok (2.75s)
+06:26:52 Read: HIT (child pid 11057, client pid 11054)
+06:26:55 Read: MAPPED in 2.57s (window 0xe00002)
+06:26:57 Read: client stopped rc=143
+06:26:57 Read: child 11057 gone
+06:26:57 launch 14/20: Read ok (2.57s)
+06:27:04 Terminal: HIT (child pid 11135, client pid 11132)
+06:27:04 Terminal: MAPPED in 2.09s (window 0xe00002)
+06:27:06 Terminal: client stopped rc=143
+06:27:07 Terminal: child 11135 gone
+06:27:07 launch 15/20: Terminal ok (2.09s)
+06:27:13 TurtleBlocks: HIT (child pid 11211, client pid 11208)
+06:27:15 TurtleBlocks: MAPPED in 2.58s (window 0xe00002)
+06:27:18 TurtleBlocks: client stopped rc=143
+06:27:18 TurtleBlocks: child 11211 gone
+06:27:18 launch 16/20: TurtleBlocks ok (2.58s)
+06:27:24 Write: HIT (child pid 11290, client pid 11287)
+06:27:27 Write: MAPPED in 3.01s (window 0xe00002)
+06:27:29 Write: client stopped rc=143
+06:27:29 Write: child 11290 gone
+06:27:29 launch 17/20: Write ok (3.01s)
+06:27:36 Calculate: HIT (child pid 11386, client pid 11383)
+06:27:38 Calculate: MAPPED in 2.85s (window 0xe00002)
+06:27:41 Calculate: client stopped rc=143
+06:27:41 Calculate: child 11386 gone
+06:27:41 launch 18/20: Calculate ok (2.85s)
+06:27:48 Chat: HIT (child pid 11461, client pid 11458)
+06:27:48 Chat: MAPPED in 1.85s (window 0xe00004)
+06:27:50 Chat: client stopped rc=143
+06:27:50 Chat: child 11461 gone
+06:27:50 launch 19/20: Chat ok (1.85s)
+06:27:57 Maze: HIT (child pid 11533, client pid 11530)
+06:27:57 Maze: MAPPED in 1.76s (window 0xe00002)
+06:28:00 Maze: client stopped rc=143
+06:28:00 Maze: child 11533 gone
+06:28:00 launch 20/20: Maze ok (1.76s)
+06:28:02 step 3: 20 launches clean this run; failures: none
+06:28:02 session: waiting for jarabe (<= 240s)
+06:28:02 session: jarabe pid 231 — capturing env
+06:28:02 session: env captured (DISPLAY present)
+06:28:07 zygote: [zygote] PRELOAD-COMPLETE modules=264 [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1 [zygote] AUDIT: no X11 connections, no dbus connections [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268 
+06:28:07 ==== N68 step 2b: Write saves and reopens (marker n68w7k2q) ====
+06:28:11 Write: HIT (child pid 11665, client pid 11662)
+06:28:14 Write: MAPPED in 2.92s (window 0xe00002)
+06:28:16 writesave: zygote pid 11617, window 0xe00002; fb baseline
+FOCUS-SET
+moved to (640, 400)
+clicked button 1 at (640, 400) t=1798208899.433
+typed 'n68w7k2q'
+06:28:25 writesave: SIGINT to child 11665 (close -> save -> journal)
+06:28:26 writesave: child exited after SIGINT (save path ran)
+06:28:31 writesave: SAVED — new Journal entry '/home/olpc/.sugar/default/datastore/2f/2fbc1398-0a2b-47a6-bcaf-df130e885989' (uid 2fbc1398-0a2b-47a6-bcaf-df130e885989)
+/home/olpc/.sugar/default/datastore/2f/2fbc1398-0a2b-47a6-bcaf-df130e885989/data
+MARKER-IN-FILE
+06:28:31 writesave: bind-mounting the zygote client over /usr/bin/sugar-activity3
+"""sugar-activity3 — zygote client (task D26, A-98).
+lrwxrwxrwx    1 root     root            20 Dec 25 14:28 /tmp/sugar-zygote-1000.sock -> /tmp/n68/zygote.sock
+06:28:31 writesave: LaunchBundle resume (uid 2fbc1398-0a2b-47a6-bcaf-df130e885989)
+method return time=1798208914.388383 sender=:1.4 -> destination=:1.144 serial=759 reply_serial=2
+   boolean true
+06:28:39 writesave: RESUMED — window 0xe00002 mapped via LaunchBundle
+06:28:39 writesave: resumed child pid 11793 has PPID 11617 — the resume went through the zygote hit path
+
+06:28:39 session: waiting for jarabe (<= 240s)
+06:28:40 session: jarabe pid 231 — capturing env
+06:28:40 session: env captured (DISPLAY present)
+06:28:44 zygote: [zygote] PRELOAD-COMPLETE modules=264 [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1 [zygote] AUDIT: no X11 connections, no dbus connections [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268 
+06:28:44 ==== N68 step 4: language switch (LANG=es_ES.UTF-8) ====
+06:28:45 lang: zygote LISTENING lines before: 1; session LANG: LANG=en_US.utf8
+06:28:47 lang: launch 1 (es_ES): sugar-activity3: zygote miss (zygote error: loaded with other values of LANG) — normal launch
+06:28:48 lang: restart line: [zygote] restarting with LANG=es_ES.UTF-8
+06:28:50 lang: zygote LISTENING again (lines: 2)
+06:28:55 lang: launch 2 (es_ES): sugar-activity3: zygote hit, child pid 11977 (client 0.2-d26)
+06:28:56 lang: child 11977 env: LANG not readable
+06:28:59 lang: restarting the zygote fresh with the session env for the next phase
+06:29:06 zygote: [zygote] PRELOAD-COMPLETE modules=264 [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1 [zygote] AUDIT: no X11 connections, no dbus connections [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268 
+06:29:06 session: waiting for jarabe (<= 240s)
+06:29:06 session: jarabe pid 231 — capturing env
+06:29:06 session: env captured (DISPLAY present)
+06:29:06 ==== N68 step 5: kill the zygote mid-launch ====
+06:29:07 killmid: zygote pid 11904 — launching Calculate, killing the zygote mid-handshake
+06:29:10 killmid: zygote 11904 killed (client was 12301)
+06:29:13 killmid: launch DURING the kill completed normally: MAPPED 3781.243 0xc000c1
+sugar-activity3: zygote hit, child pid 12338 (client 0.2-d26)
+06:29:18 killmid: NEXT launch normal: MAPPED 3786.605 0xc001d4 — VERDICT PASS
+sugar-activity3: zygote hit, child pid 12366 (client 0.2-d26)
+06:33:50 session: waiting for jarabe (<= 240s)
+06:33:51 session: jarabe pid 231 — capturing env
+06:33:51 session: env captured (DISPLAY present)
+06:33:51 ==== N68 step 5: kill the zygote mid-launch ====
+06:33:52 killmid: zygote pid 12712 — launching Calculate, killing the zygote mid-handshake
+06:33:55 killmid: zygote 12712 killed (client was 12745)
+06:34:05 killmid: launch DURING the kill completed normally: MAPPED 4072.981 0xc002f4
+sugar-activity3: zygote miss (ConnectionRefusedError: [Errno 111] Connection refused) — normal launch
+06:34:19 killmid: NEXT launch normal: MAPPED 4086.922 0xc0046b — VERDICT PASS
+sugar-activity3: zygote miss (ConnectionRefusedError: [Errno 111] Connection refused) — normal launch
+06:35:51 session: waiting for jarabe (<= 240s)
+06:35:52 session: jarabe pid 231 — capturing env
+06:35:52 session: env captured (DISPLAY present)
+06:35:52 ==== N68 step 5: kill the zygote mid-launch ====
+06:35:53 killmid: zygote pid 13116 — launching Calculate, killing the zygote mid-handshake
+06:35:56 killmid: zygote 13116 killed (client was 13152)
+06:36:01 killmid: launch DURING the kill completed normally: MAPPED 4189.614 0xc005ff
+sugar-activity3: zygote miss (ConnectionRefusedError: [Errno 111] Connection refused) — normal launch
+06:36:08 killmid: NEXT launch normal: MAPPED 4196.649 0xc007e0 — VERDICT PASS
+sugar-activity3: zygote miss (ConnectionRefusedError: [Errno 111] Connection refused) — normal launch
+06:39:39 session: waiting for jarabe (<= 240s)
+06:39:39 session: jarabe pid 231 — capturing env
+06:39:40 session: env captured (DISPLAY present)
+06:39:40 ==== N68 step 5: kill the zygote mid-launch ====
+06:39:45 zygote: [zygote] PRELOAD-COMPLETE modules=264 [zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1 [zygote] AUDIT: no X11 connections, no dbus connections [zygote] LISTENING socket=/tmp/n68/zygote.sock version=0.3-a268 
+06:39:45 killmid: zygote pid 13757 — launching Calculate, killing the zygote mid-handshake
+06:39:48 killmid: zygote 13757 killed (client was 13799)
+06:39:50 killmid: launch DURING the kill completed normally: MAPPED 4419.158 0xc009cf
+sugar-activity3: zygote hit, child pid 13824 (client 0.2-d26)
+06:39:58 killmid: NEXT launch normal: MAPPED 4426.131 0xc00c14 — VERDICT PASS
+sugar-activity3: zygote miss (ConnectionRefusedError: [Errno 111] Connection refused) — normal launch
+06:41:46 ==== normwrite: normal (non-zygote) Write launch, aid 6d9cee0963ec713ef7c185daab09a6fe ====
+06:41:52 normwrite: xlaunchtime: MAPPED 4541.138 0x1000002
+06:41:55 normwrite: --- launch-NormW.log ---
+sugar-activity3: zygote miss (FileNotFoundError: [Errno 2] No such file or directory) — normal launch
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb3055798' has no handler with id '2363'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb3055798' has no handler with id '2363'
+
+** (sugar-activity3:13963): WARNING **: 14:41:52.687: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+06:41:55 normwrite: 'has no handler' lines: 2
+06:41:56 normwrite: 'zygote' lines: 1
+06:41:59 normwrite: child gone check: 2 procs remain
+06:41:59 normwrite: done
+06:43:59 collect2: logs in /home/redacted/n68-vm/out/ (53 files)
