@@ -14,6 +14,14 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-260 (2026-12-25 ~06:35 UTC): THE OWNER WANTS TO EXPLORE AN IMMUTABLE SYSTEM. Three rows. Ack as "A-260".
+# >
+# > 1. A-229 (root stays ext4) was about speed, and K25 still says compression won't make boot or launches noticeably faster. The
+# >    reason now is reliability: a system partition that never changes, and one-image updates. D99 (who writes to the root), K41 (how
+# >    fast the Geode decompresses), N63 (prototype, after both and N60).
+# > 2. N60's image keeps ext4. Nothing here goes into v02next, and nobody writes to a real XO's internal storage, as always.
+# > 3. Order: A-258's list first (K39, K35, N49, D96), K41 while you are on .152 anyway, then D99.
+# >
 # > Architect note A-259 (2026-12-25 ~06:15 UTC): .118 IS AWAY; TWO NEW ROWS ON OPTIMIZATION LEVELS. Ack as "A-259".
 # >
 # > 1. The owner packed .118 for a trip. K30 is blocked until they say it is back (or that .93 is on). Don't probe for it each run.
