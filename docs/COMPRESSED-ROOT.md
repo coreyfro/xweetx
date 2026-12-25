@@ -5,8 +5,8 @@ iowait to Home), and compression would spend the Geode's CPU, the part we are sh
 measurement shows iowait above about 15%. This document stays as the design record.
 
 **Reopened for another reason (owner, 2026-12-24; A-260):** a system that never changes. The speed finding above
-stands: the most a perfect compressed root could save is about 3 s of a 78 s boot (iowait) and about half a second of a
-first launch (cold against warm, K25). What a read-only system offers is reliability: a power cut can't damage it, every XO runs exactly
+stands: the most a perfect compressed root could save is about 3 s of a 78 s boot (iowait) and at most 1.2 s of a
+first launch (the card's whole read time in K25; its 0.55 s cold-against-warm figure came from a timer that looks every ~2.5 s). What a read-only system offers is reliability: a power cut can't damage it, every XO runs exactly
 the same system, and an update is one image written to the spare slot (SPEC section 12, slots A and B). Compression comes
 along if it costs nothing. `/home` and the Journal stay on ext4, so this doesn't replace the Journal fix. The work is D99,
 K41 and N63 in `workshop/TASKS.md`; v0.2's first image keeps ext4.

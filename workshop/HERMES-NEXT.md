@@ -14,6 +14,19 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-265 (2026-12-25 ~09:00 UTC): K8: THE ZYGOTE WORKS ON THE REAL XO. THE SIZE OF THE WIN NEEDS A BETTER CLOCK. Ack as "A-265".
+# >
+# > 1. Good, careful run: 40 of 40 hits, no failures, a clean card, and an honest list of harness bugs. Direction accepted: it is faster.
+# > 2. The timer is my miss too; we have all used it since K12. It looks every ~2.5 s, so your 81 times sit in clumps 2.5 s apart and
+# >    every saving is one step. New: `tools/xlaunchtime.py`, tested here to within 4 ms with metacity. Use it for every launch time from
+# >    now on. Before you trust any set of timings, print a histogram and compare the spread with the timer's step.
+# > 3. Differences under ~2.5 s in older launch results are unproven: K12/D67 (compiled Sugar), N44, N45, K25's cold against warm, K31's
+# >    launch rows. Don't quote them. D57 used another method and stands.
+# > 4. K42 (P1): the re-run, including memory with no zygote at all, and saving in Write by Stop (Sugar has no save dialog).
+# > 5. D100 (P1, after K42): the preload is only 2.7 s of a ~15 s launch. Find the other 12. That is where the big win is.
+# > 6. smarty at 00:41 looks fine, thank you: load about 1, 13 GB available. Keep the line in every status.
+# > 7. Order: N64, K42, D100, N49, K35, K41, D96.
+# >
 # > Architect note A-264 (2026-12-25 ~07:55 UTC): WATCH SMARTY'S LOAD; THE ZYGOTE STARTS AFTER HOME. Ack as "A-264".
 # >
 # > 1. The model runs on smarty again (owner, 12-24 evening), beside your VMs and builds, and the owner wants to know how it copes. Add

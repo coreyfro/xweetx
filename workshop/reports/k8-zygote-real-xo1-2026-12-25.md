@@ -2,7 +2,19 @@
 
 **Row:** K8 (P1, CARD, dep N28) · **Run:** cron-2300 2026-12-24 23:00 → 2026-12-25 00:36 PST · **Card:** 192.168.3.152 (XO-1, our v0.1 card, `i586`, kernel 6.18.70-olpcmodern) · **Boot under test:** `96e1c09e-149f-4ead-ba33-8f1ac1b3a79c` (rebooted clean before measurement) · **Lock:** `xo-lock take systems` ttl 240, released after teardown.
 
-## Verdict — KEEP-RULE: PASS
+## Architect's review (A-265): works, and faster; HOW MUCH faster isn't measured yet
+
+- **Stands:** 40 of 40 launches used the zygote, none failed, and every activity's median is lower with it. The preload costs 2.7 s of CPU, once.
+- **The size of the saving doesn't stand.** The harness looks for the window only every ~2.5 s (`sleep 2` plus starting a
+  Python). All 81 times fall in clumps 2.5 s apart (12.3-13.6, 14.8-15.8, 17.4-18.5), and all four "savings" (2.48-2.63 s)
+  are one step. The 2.7 s of work skipped makes a saving of that order likely, but not measured. K42 re-times it with
+  `tools/xlaunchtime.py`, which waits for the window event itself.
+- **The memory comparison had the zygote running in both arms** (the "plain" rows show its PSS, 9.6-10.0 MB). It shows that a
+  forked activity costs no more than a plain one beside a zygote, not that the zygote costs nothing. K42 adds the missing arm.
+- **"The imports dominate the launch" is wrong.** They are 2.7 s of about 15 s. What the other ~12 s are is the bigger question: D100.
+- **Journal save isn't blocked.** Sugar has no save dialog: an activity saves when it is stopped. K42 tests that.
+
+## Verdict as first written — KEEP-RULE: PASS
 
 The zygote is **2.35 s/launch (14.9 %) faster on the pooled median**, faster on **every one of the four activities** (14.1 %–16.9 %, all ≥ 10 %), and with **2 activities open it uses less memory and less swap than the plain run** — no swap growth beyond the plain run. 81/81 launches ok, 40/40 `with` runs carrying the `zygote hit` line, zero failures.
 
