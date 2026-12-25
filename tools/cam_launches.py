@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Time activity launches (or a boot) from a film of the XO's screen.
+
+  cam_launches.py FILM [--crop X,Y,W,H] [--names Write,Calculate,...]
+                       [--sheet DIR] [--json]
+  cam_launches.py --boot FILM ...
+
+Nothing runs on the XO, so the original OLPC system and ours are timed alike.
+Film with CAM_FPS=15 tools/cam_film.sh. How to act in front of the camera:
+start at Home and touch nothing for 2 s; click an activity; when it is drawn,
+touch nothing for 5 s; close it; wait 3 s at Home; next one.
+
+start = the first frame that is no longer Home (the launch screen appears; the
+        click itself can't be seen, so its delay is NOT in the number)
+ready = the first frame that already looks like the finished activity and
+        stays so. Finished = the longest still stretch before Home returns.
+--boot: start = the dark panel lights up, ready = Home as it is at the end.
+
+It proposes; eyes decide. --sheet writes one picture per launch (just before
+start, start, middle, just before ready, ready, finished): look at every one
+before using its number. Only ffmpeg and Python's own library are needed.
+Films and sheets stay out of the repo (workshop/reports/bench-camera-*.md).
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+
+W, H = 80, 45
+CELL = 14          # grey levels a cell must move by to count as changed
+HOME_TOL = 0.035   # share of cells: a pointer or a hint is still Home
+STILL_TOL = 0.006  # share of cells: a pointer or a blinking cursor is still
+
+
+def run(args):
+    return subprocess.run(args, check=True, stdout=subprocess.PIPE).stdout
+
+
+def film(path, crop):
+    rate = run(['ffprobe', '-v', 'error', '-select_streams', 'v:0',
+                '-show_entries', 'stream=r_frame_rate', '-of',
+                'default=nw=1:nk=1', path]).decode().split('/')
+    vf = 'scale=%d:%d:flags=area,format=gray' % (W, H)
+    if crop:
+        vf = 'crop=%s:%s:%s:%s,' % (crop[2], crop[3], crop[0], crop[1]) + vf
+    data = run(['ffmpeg', '-v', 'error', '-i', path, '-vf', vf,
+                '-f', 'rawvideo', '-'])
+    size = W * H
+    return (float(rate[0]) / float(rate[1]),
+            [data[i:i + size] for i in range(0, len(data) - size + 1, size)])
+
+
+def mean(frames):
+    return bytes(sum(c) // len(frames) for c in zip(*frames))
+
+
+def apart(a, b):
+    """The share of cells that differ between two frames."""
+    return sum(1 for x, y in zip(a, b) if x - y > CELL or y - x > CELL) \
+        / (W * H)
+
+
+def still_stretch(frames, first, last):
+    """The longest run of frames that all look like its first one."""
+    best = (first, first)
+    at = first
+    while at < last:
+        end = at + 1
+        while end < last and apart(frames[end], frames[at]) <= STILL_TOL:
+            end += 1
+        if end - at > best[1] - best[0]:
+            best = (at, end)
+        at = max(at + 1, end if end - at > 5 else at + 1)
+    return best
+
+
+def launches(frames, fps):
+    home = mean(frames[:max(1, int(fps))])
+    away = [apart(f, home) > HOME_TOL for f in frames]
+    if any(away[:int(fps)]):
+        sys.exit('cam_launches: the film must start with a still Home view')
+    found, at = [], 0
+    while at < len(frames):
+        if not away[at]:
+            at += 1
+            continue
+        end = at
+        back = 0
+        while end < len(frames) and back < fps * 0.7:
+            back = 0 if away[end] else back + 1
+            end += 1
+        end -= back
+        if end - at > fps * 2:
+            found.append((at, end))
+        at = end + 1
+    result = []
+    for start, end in found:
+        a, b = still_stretch(frames, start, end)
+        done = mean(frames[a:min(b, a + int(fps * 3))])
+        ready = a
+        while ready > start and apart(frames[ready - 1], done) <= STILL_TOL:
+            ready -= 1
+        notes = []
+        if (b - a) / fps < 3:
+            notes.append('finished view held under 3 s')
+        if end >= len(frames):
+            notes.append('film ends before Home returns')
+        result.append({'start': start, 'ready': ready, 'still': [a, b],
+                       'notes': notes})
+    return result
+
+
+def boot(frames, fps):
+    dark = [sum(f) / len(f) < 25 for f in frames]
+    if True not in dark:
+        sys.exit('cam_launches: --boot needs a film that starts dark')
+    start = dark.index(True)
+    while start < len(frames) and dark[start]:
+        start += 1
+    home = mean(frames[-int(fps):])
+    ready = len(frames) - 1
+    while ready > start and apart(frames[ready - 1], home) <= HOME_TOL:
+        ready -= 1
+    notes = [] if len(frames) - ready > 5 * fps else ['Home held under 5 s']
+    return [{'start': start, 'ready': ready, 'still': [ready, len(frames)],
+             'notes': notes}]
+
+
+def sheet(path, item, out):
+    s, r = item['start'], item['ready']
+    a, b = item['still']
+    picks = sorted({max(0, s - 1), s, (s + r) // 2, max(s, r - 1), r,
+                    max(r, (a + b) // 2)})
+    # Pick by frame number: seeking by time lands a frame early in an AVI.
+    want = '+'.join('eq(n\\,%d)' % n for n in picks)
+    subprocess.run(
+        ['ffmpeg', '-v', 'error', '-y', '-i', path, '-vf',
+         'select=%s,scale=640:-1,tile=3x2' % want, '-vsync', '0',
+         '-frames:v', '1', out], check=True)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('film')
+    ap.add_argument('--boot', action='store_true')
+    ap.add_argument('--crop', help='X,Y,W,H of the panel, in film pixels')
+    ap.add_argument('--names', default='')
+    ap.add_argument('--sheet', help='folder for the check pictures')
+    ap.add_argument('--json', action='store_true')
+    a = ap.parse_args()
+    fps, frames = film(a.film, a.crop.split(',') if a.crop else None)
+    items = (boot if a.boot else launches)(frames, fps)
+    names = [n for n in a.names.split(',') if n]
+    if names and len(names) != len(items):
+        print('cam_launches: WARNING: %d names, %d launches found'
+              % (len(names), len(items)), file=sys.stderr)
+    for i, item in enumerate(items):
+        item['name'] = names[i] if i < len(names) else \
+            'boot' if a.boot else 'launch%d' % (i + 1)
+        item['start_s'] = round(item['start'] / fps, 2)
+        item['ready_s'] = round(item['ready'] / fps, 2)
+        item['seconds'] = round((item['ready'] - item['start']) / fps, 2)
+        if a.sheet:
+            os.makedirs(a.sheet, exist_ok=True)
+            item['sheet'] = os.path.join(a.sheet, '%s-%d-%s.png' % (
+                os.path.splitext(os.path.basename(a.film))[0], i + 1,
+                item['name']))
+            sheet(a.film, item, item['sheet'])
+    if a.json:
+        print(json.dumps({'film': a.film, 'fps': fps, 'items': items},
+                         indent=1))
+    else:
+        for item in items:
+            print('%-12s %6.2f s  (%.2f to %.2f)  %s' % (
+                item['name'], item['seconds'], item['start_s'],
+                item['ready_s'], '; '.join(item['notes'])))
+    sys.exit(0 if items else 1)
+
+
+if __name__ == '__main__':
+    main()
