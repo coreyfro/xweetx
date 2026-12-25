@@ -1,0 +1,216 @@
+=== rdump completeness:
+ref files: 11047  new files: 11649
+ref du: 345M  new du: 361M
+spot: new usr/bin/locale: -rwxr-xr-x 1 redacted redacted 1429 Dec 25 10:32 /home/redacted/n69/rootfs-n69/usr/bin/locale
+spot: ref usr/bin/locale: ls: cannot access '/home/redacted/n69/rootfs-ref-v01/usr/bin/locale': No such file or directory
+spot: new usr/share/locale langs: 134
+spot: new usr/share/fonts/xweetx: 12 files
+spot: new usr/share/xweetx/locales: /home/redacted/n69/rootfs-n69/usr/share/xweetx/locales
+
+=== ALL 140 Only-in lines:
+Only in rootfs-n69/usr/bin: locale
+Only in rootfs-n69/usr/share/fonts: xweetx
+Only in rootfs-n69/usr/share/locale: ach
+Only in rootfs-n69/usr/share/locale: af
+Only in rootfs-n69/usr/share/locale: ak
+Only in rootfs-n69/usr/share/locale: am
+Only in rootfs-n69/usr/share/locale: an
+Only in rootfs-n69/usr/share/locale: ar
+Only in rootfs-n69/usr/share/locale: ayc
+Only in rootfs-n69/usr/share/locale: az
+Only in rootfs-n69/usr/share/locale: be
+Only in rootfs-n69/usr/share/locale: be@latin
+Only in rootfs-n69/usr/share/locale: bg
+Only in rootfs-n69/usr/share/locale: bi
+Only in rootfs-n69/usr/share/locale: bm
+Only in rootfs-n69/usr/share/locale: bn
+Only in rootfs-n69/usr/share/locale: bn_IN
+Only in rootfs-n69/usr/share/locale: bo
+Only in rootfs-n69/usr/share/locale: br
+Only in rootfs-n69/usr/share/locale: bs
+Only in rootfs-n69/usr/share/locale: ca
+Only in rootfs-n69/usr/share/locale: cs
+Only in rootfs-n69/usr/share/locale: cy
+Only in rootfs-n69/usr/share/locale: da
+Only in rootfs-n69/usr/share/locale: de
+Only in rootfs-n69/usr/share/locale: dz
+Only in rootfs-n69/usr/share/locale: el
+Only in rootfs-n69/usr/share/locale: en
+Only in rootfs-n69/usr/share/locale: en_GB
+Only in rootfs-n69/usr/share/locale: eo
+Only in rootfs-n69/usr/share/locale: es
+Only in rootfs-n69/usr/share/locale: et
+Only in rootfs-n69/usr/share/locale: eu
+Only in rootfs-n69/usr/share/locale: fa
+Only in rootfs-n69/usr/share/locale: fa_AF
+Only in rootfs-n69/usr/share/locale: ff
+Only in rootfs-n69/usr/share/locale: fi
+Only in rootfs-n69/usr/share/locale: fil
+Only in rootfs-n69/usr/share/locale: fo
+Only in rootfs-n69/usr/share/locale: fr
+Only in rootfs-n69/usr/share/locale: fur
+Only in rootfs-n69/usr/share/locale: fy
+Only in rootfs-n69/usr/share/locale: ga
+Only in rootfs-n69/usr/share/locale: gd
+Only in rootfs-n69/usr/share/locale: gl
+Only in rootfs-n69/usr/share/locale: gn
+Only in rootfs-n69/usr/share/locale: gu
+Only in rootfs-n69/usr/share/locale: gug
+Only in rootfs-n69/usr/share/locale: ha
+Only in rootfs-n69/usr/share/locale: he
+Only in rootfs-n69/usr/share/locale: hi
+Only in rootfs-n69/usr/share/locale: hr
+Only in rootfs-n69/usr/share/locale: ht
+Only in rootfs-n69/usr/share/locale: hu
+Only in rootfs-n69/usr/share/locale: hus
+Only in rootfs-n69/usr/share/locale: hy
+Only in rootfs-n69/usr/share/locale: ibo
+Only in rootfs-n69/usr/share/locale: id
+Only in rootfs-n69/usr/share/locale: ig
+Only in rootfs-n69/usr/share/locale: is
+Only in rootfs-n69/usr/share/locale: it
+Only in rootfs-n69/usr/share/locale: ja
+Only in rootfs-n69/usr/share/locale: ka
+Only in rootfs-n69/usr/share/locale: kab
+Only in rootfs-n69/usr/share/locale: kk
+Only in rootfs-n69/usr/share/locale: km
+Only in rootfs-n69/usr/share/locale: kn
+Only in rootfs-n69/usr/share/locale: ko
+Only in rootfs-n69/usr/share/locale: kos
+Only in rootfs-n69/usr/share/locale: ku
+Only in rootfs-n69/usr/share/locale: kw
+Only in rootfs-n69/usr/share/locale: ky
+Only in rootfs-n69/usr/share/locale: lb
+Only in rootfs-n69/usr/share/locale: lg
+Only in rootfs-n69/usr/share/locale: ln
+Only in rootfs-n69/usr/share/locale: lo
+Only in rootfs-n69/usr/share/locale: lt
+Only in rootfs-n69/usr/share/locale: lv
+Only in rootfs-n69/usr/share/locale: mg
+Only in rootfs-n69/usr/share/locale: mi
+Only in rootfs-n69/usr/share/locale: miq
+Only in rootfs-n69/usr/share/locale: mk
+Only in rootfs-n69/usr/share/locale: ml
+Only in rootfs-n69/usr/share/locale: mn
+Only in rootfs-n69/usr/share/locale: mr
+Only in rootfs-n69/usr/share/locale: ms
+Only in rootfs-n69/usr/share/locale: mt
+Only in rootfs-n69/usr/share/locale: mvo
+Only in rootfs-n69/usr/share/locale: my
+Only in rootfs-n69/usr/share/locale: nah
+Only in rootfs-n69/usr/share/locale: nb
+Only in rootfs-n69/usr/share/locale: ne
+Only in rootfs-n69/usr/share/locale: nl
+Only in rootfs-n69/usr/share/locale: nn
+Only in rootfs-n69/usr/share/locale: or
+Only in rootfs-n69/usr/share/locale: pa
+Only in rootfs-n69/usr/share/locale: pap
+Only in rootfs-n69/usr/share/locale: pbs
+Only in rootfs-n69/usr/share/locale: pl
+Only in rootfs-n69/usr/share/locale: ps
+Only in rootfs-n69/usr/share/locale: pt
+Only in rootfs-n69/usr/share/locale: pt_BR
+Only in rootfs-n69/usr/share/locale: quz
+Only in rootfs-n69/usr/share/locale: rm
+Only in rootfs-n69/usr/share/locale: ro
+Only in rootfs-n69/usr/share/locale: ru
+Only in rootfs-n69/usr/share/locale: rw
+Only in rootfs-n69/usr/share/locale: sah
+Only in rootfs-n69/usr/share/locale: si
+Only in rootfs-n69/usr/share/locale: sk
+Only in rootfs-n69/usr/share/locale: sl
+Only in rootfs-n69/usr/share/locale: sm
+Only in rootfs-n69/usr/share/locale: so
+Only in rootfs-n69/usr/share/locale: son
+Only in rootfs-n69/usr/share/locale: sq
+Only in rootfs-n69/usr/share/locale: sr
+Only in rootfs-n69/usr/share/locale: st
+Only in rootfs-n69/usr/share/locale: sv
+Only in rootfs-n69/usr/share/locale: sw
+Only in rootfs-n69/usr/share/locale: ta
+Only in rootfs-n69/usr/share/locale: te
+Only in rootfs-n69/usr/share/locale: th
+Only in rootfs-n69/usr/share/locale: ti
+Only in rootfs-n69/usr/share/locale: tk
+Only in rootfs-n69/usr/share/locale: to
+Only in rootfs-n69/usr/share/locale: tr
+Only in rootfs-n69/usr/share/locale: tzm
+Only in rootfs-n69/usr/share/locale: ug
+Only in rootfs-n69/usr/share/locale: uk
+Only in rootfs-n69/usr/share/locale: ur
+Only in rootfs-n69/usr/share/locale: vi
+Only in rootfs-n69/usr/share/locale: yo
+Only in rootfs-n69/usr/share/locale: zh_CN
+Only in rootfs-n69/usr/share/locale: zh_TW
+Only in rootfs-n69/usr/share/locale: zu
+Only in rootfs-n69/usr/share: xweetx
+Only in rootfs-ref-v01/usr/share/sugar/activities/Maze.activity/locale/km/LC_MESSAGES: vu.lux.olpc.Maze.mo
+Only in rootfs-ref-v01/usr/share/sugar/activities/Maze.activity/locale/sr/LC_MESSAGES: vu.lux.olpc.Maze.mo
+Only in rootfs-ref-v01/usr/share/sugar/activities/Paint.activity/locale/pseudo/LC_MESSAGES: org.laptop.Oficina.mo
+Only in rootfs-ref-v01/usr/share/sugar/activities/TurtleBlocks.activity/locale/tr/LC_MESSAGES: org.laptop.TurtleArtActivity.mo
+
+=== the 1 differing .mo:
+usr/share/sugar/activities/Read.activity/locale/sk/LC_MESSAGES/org.laptop.sugar.ReadActivity.mo
+
+=== non-.pyc differs, content diffs:
+--- etc/init.d/S01growhome:
+30c30
+< #      the whole uptime). Evidence: reports/d71-growhome-*.md.
+---
+> #      the whole uptime). Evidence: workshop/reports/d71-growhome-*.md.
+204c204
+< # ext4_bg_num_gdb; reports/d71-evidence-2026-12-20/). NEVER call the ioctl
+---
+> # ext4_bg_num_gdb; workshop/reports/d71-evidence-2026-12-20/). NEVER call the ioctl
+--- usr/bin/xweetx-session:
+58c58
+< # (reports/k26-capture-93-2026-12-20.md F2). The probe here is a real X client
+---
+> # (workshop/reports/k26-capture-93-2026-12-20.md F2). The probe here is a real X client
+--- etc/X11/xorg.conf.d/10-fbdev.conf.inactive:
+6c6
+< # XO-1: geode_drv segfaults at startup (reports/geode-and-home-view-2026-12-06.md); fbdev until it is fixed.
+---
+> # XO-1: geode_drv segfaults at startup (workshop/reports/geode-and-home-view-2026-12-06.md); fbdev until it is fixed.
+--- etc/shadow (salt only?):
+1c1
+< root:$5<SALT>$MFx.eyIHyTzWpDghilO3vH2GpCQFNruEPyf.Z2KvzWB:::::::
+---
+> root:$5<SALT>$xUGnZLKkClVSZOteIeGbk2QwxiL0aIesxnEpz2Poz31:::::::
+
+=== .pyc tail check (body from byte 17; real changes only):
+pyc header-only: 892  body-real: 0  missing: 0
+
+=== fix-catalogs in the build log (correct path):
+5347:fix-catalogs: usr/share/locale/ach/LC_MESSAGES/sugar.mo: 5 back to English
+5348:fix-catalogs: usr/share/locale/ar/LC_MESSAGES/sugar.mo: 2 plural forms
+5349:fix-catalogs: usr/share/locale/he/LC_MESSAGES/sugar.mo: 4 plural forms
+5350:fix-catalogs: usr/share/locale/ig/LC_MESSAGES/sugar.mo: 6 back to English
+5351:fix-catalogs: usr/share/locale/kn/LC_MESSAGES/sugar.mo: 4 back to English
+5352:fix-catalogs: usr/share/locale/ne/LC_MESSAGES/sugar.mo: 8 back to English
+5353:fix-catalogs: usr/share/locale/sk/LC_MESSAGES/sugar.mo: 1 back to English
+5354:fix-catalogs: usr/share/locale/sm/LC_MESSAGES/sugar-toolkit-gtk3.mo: plural rule replaced
+5355:fix-catalogs: usr/share/locale/tzm/LC_MESSAGES/sugar-toolkit-gtk3.mo: plural rule replaced
+5356:fix-catalogs: usr/share/locale/ur/LC_MESSAGES/sugar.mo: 3 back to English
+5357:fix-catalogs: usr/share/sugar/activities/Maze.activity/locale/km/LC_MESSAGES/vu.lux.olpc.Maze.mo: removed, it cannot be loaded
+5358:fix-catalogs: usr/share/sugar/activities/Maze.activity/locale/sr/LC_MESSAGES/vu.lux.olpc.Maze.mo: removed, it cannot be loaded
+5359:fix-catalogs: usr/share/sugar/activities/Paint.activity/locale/pseudo/LC_MESSAGES/org.laptop.Oficina.mo: removed, it cannot be loaded
+5360:fix-catalogs: usr/share/sugar/activities/Read.activity/locale/sk/LC_MESSAGES/org.laptop.sugar.ReadActivity.mo: 2 back to English
+5361:fix-catalogs: usr/share/sugar/activities/TurtleBlocks.activity/locale/tr/LC_MESSAGES/org.laptop.TurtleArtActivity.mo: removed, it cannot be loaded
+5362:fix-catalogs: 1039 translations checked, 15 repaired
+
+=== boot partition checksums, both sides:
+bzalt.xo1: DIFFERS (37e6244b69f9f2ec vs )
+bzimage.xo1: DIFFERS (3ef2abdda134a540 vs )
+k618.xo1: DIFFERS (3ef2abdda134a540 vs )
+k74.xo1: DIFFERS (37e6244b69f9f2ec vs )
+LICENSES.txt: DIFFERS (19410e11a65e2744 vs )
+olpc.fth: DIFFERS (10383a0223064906 vs )
+
+=== module trees in rootfs (must be identical):
+--- lib/modules:
+rc=0
+--- usr/lib/modules:
+diff: /home/redacted/n69/rootfs-ref-v01/usr/lib/modules: No such file or directory
+diff: /home/redacted/n69/rootfs-n69/usr/lib/modules: No such file or directory
+rc=0
