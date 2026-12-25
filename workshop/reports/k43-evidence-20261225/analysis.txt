@@ -1,0 +1,51 @@
+rows=123 ok=120 MISS=0 fails=0
+
+== per-activity medians (seconds, READY->MAPPED) ==
+  Calculate    | plain: n=10 med=13.61 [13.45,13.94] | z02: n=10 med=12.03 [11.87,12.12] | z03: n=10 med=8.02 [7.97,8.10]
+  Write        | plain: n=10 med=14.62 [14.53,15.16] | z02: n=10 med=13.02 [12.87,13.11] | z03: n=10 med=9.00 [8.93,9.12]
+  Paint        | plain: n=10 med=13.56 [13.41,13.66] | z02: n=10 med=11.86 [11.72,11.98] | z03: n=10 med=7.87 [7.84,7.95]
+  TurtleBlocks | plain: n=10 med=13.29 [13.18,13.52] | z02: n=10 med=11.57 [11.51,11.75] | z03: n=10 med=7.61 [7.53,8.10]
+
+== keep rule 1: 0.3 at least 5% faster than 0.2 on every activity's median ==
+  Calculate    z02=12.03s z03=8.02s gain=33.3%  PASS
+  Write        z02=13.02s z03=9.00s gain=30.8%  PASS
+  Paint        z02=11.86s z03=7.87s gain=33.6%  PASS
+  TurtleBlocks z02=11.57s z03=7.61s gain=34.3%  PASS
+  RULE 1: PASS
+
+== separation (min/max overlap per activity, z02 vs z03) ==
+  Calculate    z03 max=8.10 vs z02 min=11.87 -> separated
+  Write        z03 max=9.12 vs z02 min=12.87 -> separated
+  Paint        z03 max=7.95 vs z02 min=11.72 -> separated
+  TurtleBlocks z03 max=8.10 vs z02 min=11.51 -> separated
+
+== pooled medians ==
+  plain  n=40 med=13.59 [13.18,15.16]
+  z02    n=40 med=11.91 [11.51,13.11]
+  z03    n=40 med=7.97 [7.53,9.12]
+
+== cpu@mapped and wall-minus-cpu (ok rows) ==
+  plain  cpu med=12.79s  dlt med=0.52s  n=40
+  z02    cpu med=10.29s  dlt med=0.56s  n=40
+  z03    cpu med=6.33s  dlt med=0.56s  n=40
+
+== memory scenarios ==
+  label    arm     MemAvail(pre) MemAvail(main) zygPSS(pre) zygPSS(main) swapFree(main) pswpout(main)
+  B1-pre   plain         132.6MB         89.1MB         NA          NA        112.0MB          2505
+  Z2a-pre  z02           103.3MB         82.1MB      11495        8070        112.0MB          2505
+  Z3a-pre  z03            99.5MB         79.2MB      20780       14057        112.0MB          2505
+  Z3b-pre  z03            96.5MB         79.2MB      20784       14052        112.0MB          2505
+  Z2b-pre  z02           101.8MB         80.9MB      11497        8091        112.0MB          2505
+  B2-pre   plain         110.7MB         89.0MB         NA          NA        112.0MB          2505
+
+== keep rule 2: >= 90 MB available with Calculate+Write open ==
+  B1       (plain): 89.1 MB  FAIL
+  Z2a      (z02): 82.1 MB  FAIL
+  Z3a      (z03): 79.2 MB  FAIL
+  Z3b      (z03): 79.2 MB  FAIL
+  Z2b      (z02): 80.9 MB  FAIL
+  B2       (plain): 89.0 MB  FAIL
+
+== zygote start times ==
+  0.2: med=3.17s [3.17,3.18] n=3 modules={'171'} class={'preload'}
+  0.3: med=8.42s [8.38,8.94] n=3 modules={'264'} class={'preload'}
