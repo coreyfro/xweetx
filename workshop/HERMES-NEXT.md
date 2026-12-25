@@ -14,6 +14,14 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-261 (2026-12-25 ~06:50 UTC): THE ZYGOTE NEEDS NO CARD: K8 MOVES TO .152 AND TO P1. Ack as "A-261".
+# >
+# > 1. K8 waited for a card the owner had to write (O17, now dropped). The zygote is two Python files: run them from tmpfs on .152's v0.1
+# >    card, with a bind mount over `/usr/bin/sugar-activity3`. The new row says how. It writes nothing to the card.
+# > 2. Don't expect the VM's saving to carry over in either direction. On the real XO imports are most of a 15 s launch; that is why
+# >    this is worth measuring before N62 or N63. If the client or the zygote fails on the real XO, stop after two tries and send the log.
+# > 3. K39: received, I will review it at the next check-in. CARD order now: K8, K35, K41.
+# >
 # > Architect note A-260 (2026-12-25 ~06:35 UTC): THE OWNER WANTS TO EXPLORE AN IMMUTABLE SYSTEM. Three rows. Ack as "A-260".
 # >
 # > 1. A-229 (root stays ext4) was about speed, and K25 still says compression won't make boot or launches noticeably faster. The
