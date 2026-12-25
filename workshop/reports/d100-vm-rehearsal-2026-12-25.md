@@ -1,5 +1,15 @@
 # D100 — VM rehearsal: the instrumented zygote child deadlocks (fork-with-threads)
 
+## Architect's review (A-268): mechanism right, culprit wrong
+
+- Fork with threads is the hang. But the threads come from **the probe**, not from `zygote.py`: `d100probe.install()` imports
+  `sugar3.graphics.window` and `sugar3.activity.activity`, and those load GTK. Traced import by import (Ubuntu's sugar3 0.121, Xvfb):
+  after `activityinstance` 1 thread and no socket; after `sugar3.graphics.window` 5 threads and 3 sockets. Same hang reproduced.
+- So K42's 80 of 80 were sound, and the accepted zygote has no such race. It also means **the zygote never preloaded GTK**
+  (171 modules on the image; `zygote.py`'s comment claimed it did). Every launch still loads it. That is part of D100's answer.
+- `zygote.py` 0.3 now preloads GTK and sugar3's activity modules with no socket and one thread. The probe runs on it unchanged.
+- The `x11=` column can't work: a client's end of a unix socket has no path in `/proc/net/unix`. Ignore it; `zygote.py`'s audit had the same hole.
+
 Row: **D100** (P1, DESK, dep K42, ref A-265/A-267). Date: 2026-12-25, cron CRON-0300.
 Status: **VM rehearsal done — a real blocker found. The phase table needs .152 (or a zygote fix first).**
 
