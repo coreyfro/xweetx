@@ -1,0 +1,98 @@
+debugfs: /sbin/debugfs
+=== rdump new rootfs 2026-12-25 20:15:54 UTC
+rdump rc=0 files=8005 size=338M
+
+=== GATE 1: new vs 8a21c731 (N69)
+differ lines: 1
+only-in lines: 28
+--- Only-in (expect exactly the 4 restored .mo, all on the new side):
+Only in /home/redacted/n69/rootfs-n69/usr/share/sugar/activities/Maze.activity: .files-list.before
+Only in /home/redacted/n69/rootfs-n69/usr/share/sugar/activities/Maze.activity: .files-list-host.before
+Only in /home/redacted/n69/rootfs-n69/usr/share/sugar/activities/Maze.activity: .files-list-images.before
+Only in /home/redacted/n69/rootfs-n69/usr/share/sugar/activities/Maze.activity: .files-list-staging.before
+Only in /home/redacted/n69/rootfs-n69/usr/share/sugar/activities/Paint.activity: .files-list.before
+Only in /home/redacted/n69/rootfs-n69/usr/share/sugar/activities/Paint.activity: .files-list-host.before
+Only in /home/redacted/n69/rootfs-n69/usr/share/sugar/activities/Paint.activity: .files-list-images.before
+Only in /home/redacted/n69/rootfs-n69/usr/share/sugar/activities/Paint.activity: .files-list-staging.before
+Only in /home/redacted/n69/rootfs-n69/usr/share/sugar/activities/TurtleBlocks.activity: .files-list.before
+Only in /home/redacted/n69/rootfs-n69/usr/share/sugar/activities/TurtleBlocks.activity: .files-list-host.before
+Only in /home/redacted/n69/rootfs-n69/usr/share/sugar/activities/TurtleBlocks.activity: .files-list-images.before
+Only in /home/redacted/n69/rootfs-n69/usr/share/sugar/activities/TurtleBlocks.activity: .files-list-staging.before
+Only in rootfs-n72/usr/share/sugar/activities/Maze.activity: .files-list-host.txt
+Only in rootfs-n72/usr/share/sugar/activities/Maze.activity: .files-list-images.txt
+Only in rootfs-n72/usr/share/sugar/activities/Maze.activity: .files-list-staging.txt
+Only in rootfs-n72/usr/share/sugar/activities/Maze.activity: .files-list.txt
+Only in rootfs-n72/usr/share/sugar/activities/Maze.activity/locale/km/LC_MESSAGES: vu.lux.olpc.Maze.mo
+Only in rootfs-n72/usr/share/sugar/activities/Maze.activity/locale/sr/LC_MESSAGES: vu.lux.olpc.Maze.mo
+Only in rootfs-n72/usr/share/sugar/activities/Paint.activity: .files-list-host.txt
+Only in rootfs-n72/usr/share/sugar/activities/Paint.activity: .files-list-images.txt
+Only in rootfs-n72/usr/share/sugar/activities/Paint.activity: .files-list-staging.txt
+Only in rootfs-n72/usr/share/sugar/activities/Paint.activity: .files-list.txt
+Only in rootfs-n72/usr/share/sugar/activities/Paint.activity/locale/pseudo/LC_MESSAGES: org.laptop.Oficina.mo
+Only in rootfs-n72/usr/share/sugar/activities/TurtleBlocks.activity: .files-list-host.txt
+Only in rootfs-n72/usr/share/sugar/activities/TurtleBlocks.activity: .files-list-images.txt
+Only in rootfs-n72/usr/share/sugar/activities/TurtleBlocks.activity: .files-list-staging.txt
+Only in rootfs-n72/usr/share/sugar/activities/TurtleBlocks.activity: .files-list.txt
+Only in rootfs-n72/usr/share/sugar/activities/TurtleBlocks.activity/locale/tr/LC_MESSAGES: org.laptop.TurtleArtActivity.mo
+only-in lines on the 8a21c731 side (expect 0): 12
+--- differ paths NOT .pyc (real-change candidates; expect only etc/shadow):
+etc/shadow
+--- .pyc triage: header-only (bytes 17+ identical) vs body-real:
+pyc header-only: 0, pyc body-real: 0
+
+=== GATE 2: new vs c3031f8f (v0.1) — compare with N69's committed lists
+differ lines: 901 (N69 had 897; expect 897 + the 4 restored, plus any activity .pyc header class)
+only-in lines: 160 (N69 had 140 = 136 additions + 4 removals; expect 136, all NEW side)
+--- only-in on the REF side (expect ZERO — the four removals are gone):
+(none — PASS)
+--- only-in set vs N69's (expect identical):
+DIFFERS:
+135a136,147
+> NEW/usr/share/sugar/activities/Maze.activity: .files-list-host.txt
+> NEW/usr/share/sugar/activities/Maze.activity: .files-list-images.txt
+> NEW/usr/share/sugar/activities/Maze.activity: .files-list-staging.txt
+> NEW/usr/share/sugar/activities/Maze.activity: .files-list.txt
+> NEW/usr/share/sugar/activities/Paint.activity: .files-list-host.txt
+> NEW/usr/share/sugar/activities/Paint.activity: .files-list-images.txt
+> NEW/usr/share/sugar/activities/Paint.activity: .files-list-staging.txt
+> NEW/usr/share/sugar/activities/Paint.activity: .files-list.txt
+> NEW/usr/share/sugar/activities/TurtleBlocks.activity: .files-list-host.txt
+> NEW/usr/share/sugar/activities/TurtleBlocks.activity: .files-list-images.txt
+> NEW/usr/share/sugar/activities/TurtleBlocks.activity: .files-list-staging.txt
+> NEW/usr/share/sugar/activities/TurtleBlocks.activity: .files-list.txt
+137,140c149,160
+< REF/usr/share/sugar/activities/Maze.activity/locale/km/LC_MESSAGES: vu.lux.olpc.Maze.mo
+< REF/usr/share/sugar/activities/Maze.activity/locale/sr/LC_MESSAGES: vu.lux.olpc.Maze.mo
+< REF/usr/share/sugar/activities/Paint.activity/locale/pseudo/LC_MESSAGES: org.laptop.Oficina.mo
+< REF/usr/share/sugar/activities/TurtleBlocks.activity/locale/tr/LC_MESSAGES: org.laptop.TurtleArtActivity.mo
+---
+> REF/usr/share/sugar/activities/Maze.activity: .files-list.before
+--- differ paths in NEW but not in N69's 897 (expect the 4 .mo + activity .pyc headers only):
+usr/share/sugar/activities/Maze.activity/locale/km/LC_MESSAGES/vu.lux.olpc.Maze.mo
+usr/share/sugar/activities/Maze.activity/locale/sr/LC_MESSAGES/vu.lux.olpc.Maze.mo
+usr/share/sugar/activities/Paint.activity/locale/pseudo/LC_MESSAGES/org.laptop.Oficina.mo
+usr/share/sugar/activities/TurtleBlocks.activity/locale/tr/LC_MESSAGES/org.laptop.TurtleArtActivity.mo
+--- N69 differ paths missing from NEW (expect ZERO):
+--- of the new-only differ paths, non-.pyc (expect only the 4 .mo):
+usr/share/sugar/activities/Maze.activity/locale/km/LC_MESSAGES/vu.lux.olpc.Maze.mo
+usr/share/sugar/activities/Maze.activity/locale/sr/LC_MESSAGES/vu.lux.olpc.Maze.mo
+usr/share/sugar/activities/Paint.activity/locale/pseudo/LC_MESSAGES/org.laptop.Oficina.mo
+usr/share/sugar/activities/TurtleBlocks.activity/locale/tr/LC_MESSAGES/org.laptop.TurtleArtActivity.mo
+
+=== The four restored catalogs: load in Python, carry their letters
+Maze.activity/locale/km/LC_MESSAGES/vu.lux.olpc.Maze.mo: 1 strings, header=b'', non-ascii sample='ខ្វាត់ខ្វែង'
+Maze.activity/locale/sr/LC_MESSAGES/vu.lux.olpc.Maze.mo: 1 strings, header=b'', non-ascii sample='Лавиринт'
+Paint.activity/locale/pseudo/LC_MESSAGES/org.laptop.Oficina.mo: 57 strings, header=b'', non-ascii sample='[ﻼӀшՑ]ﻠՕ'
+TurtleBlocks.activity/locale/tr/LC_MESSAGES/org.laptop.TurtleArtActivity.mo: 40 strings, header=b'', non-ascii sample='açı'
+
+=== rootfs stats (4K blocks)
+--- v0.1 (c3031f8f):
+Block count:              393216
+Free blocks:              288815
+--- v0.1.1 N69 (8a21c731):
+Block count:              393216
+Free blocks:              284454
+--- v0.1.1 N72 (new):
+Block count:              393216
+Free blocks:              290143
+=== done 2026-12-25 20:15:57 UTC
