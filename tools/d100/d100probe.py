@@ -182,12 +182,15 @@ def _wrap(obj, attr, phase, detail_fn=None, first_only=False):
                   % (_wall() - t0w, type(e).__name__, e))
             raise
         else:
-            _first[phase] = _wall() - _child['t0_wall']
-            _emit(phase + '-done',
-                  ('%s ' % det if det else '')
-                  + 'after %.3fs wall %.3fs cpu (call %d)'
-                  % (_wall() - t0w, _wall() - _child['t0_wall'],
-                     _cpu() - t0c, n))
+            try:
+                _first[phase] = _wall() - _child['t0_wall']
+                _emit(phase + '-done',
+                      ('%s ' % det if det else '')
+                      + 'after %.3fs wall %.3fs cpu %.3fs (call %d)'
+                      % (_wall() - t0w, _wall() - _child['t0_wall'],
+                         _cpu() - t0c, n))
+            except Exception:
+                pass  # a probe formatting bug must NEVER kill the launch
             return r
 
     wrapper._d100_wrapped = True
@@ -275,8 +278,11 @@ def install():
             return _orig_main(*a, **kw)
         finally:
             if _child is not None and os.getpid() != _INSTALL_PID:
-                _emit('main-exit')
-                _import_summary()
+                try:
+                    _emit('main-exit')
+                    _import_summary()
+                except Exception:
+                    pass  # probe bug must NEVER mask the launch's own result
 
     main_traced._d100_wrapped = True
     ai.main = main_traced
@@ -309,10 +315,14 @@ def install():
                     try:
                         return f(*a, **kw)
                     finally:
-                        _emit('datastore-' + name,
-                              'after %.3fs wall %.3fs cpu %.3f'
-                              % (_wall() - t0w, _wall() - _child['t0_wall'],
-                                 _cpu() - t0c))
+                        try:
+                            _emit('datastore-' + name,
+                                  'after %.3fs wall %.3fs cpu %.3f'
+                                  % (_wall() - t0w,
+                                     _wall() - _child['t0_wall'],
+                                     _cpu() - t0c))
+                        except Exception:
+                            pass  # probe bug must NEVER kill the launch
                 return dwrap
             ds.__dict__[fname] = mk(fname, fn)
             ok += 1
@@ -329,12 +339,16 @@ def install():
             try:
                 return _orig_nff(filename, *a, **kw)
             finally:
-                n = _count('icon-render')
-                if n <= 3:
-                    _emit('icon-render', '%s after %.3fs cpu %.3f'
-                          % (filename, _wall() - t0w, _cpu() - t0c))
-                else:
-                    _icons.append((str(filename), _wall() - _child['t0_wall']))
+                try:
+                    n = _count('icon-render')
+                    if n <= 3:
+                        _emit('icon-render', '%s after %.3fs cpu %.3f'
+                              % (filename, _wall() - t0w, _cpu() - t0c))
+                    else:
+                        _icons.append((str(filename),
+                                       _wall() - _child['t0_wall']))
+                except Exception:
+                    pass  # probe bug must NEVER kill the launch
 
         nff_traced._d100_wrapped = True
         GdkPixbuf.Pixbuf.new_from_file = nff_traced
