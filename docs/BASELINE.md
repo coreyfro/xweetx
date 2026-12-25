@@ -16,6 +16,11 @@ The bench XOs have changed since (several XO-1s now; see `../workshop/reports/be
 | md5 / sha1 / sha256, 64 MB | 5.58 / 12.39 / 17.77 s | 2.77 / 6.95 / 12.80 s | 3.10 / 7.75 / 12.91 s |
 | dd from /dev/zero | 1003 MB/s | 576 MB/s | 1044 MB/s |
 
+*The v0.1 release image itself, 2026-12-24 (K39, the same XO-1, three cold boots, 10 minutes idle at Home before each; medians):
+Python loop 8.05 s, Python start 2.04 s, awk loop 54.06 s, hashes 5.56 / 12.33 / 17.79 s, dd 1066 MB/s. Memory in use with
+Sugar idle: **66.9 MB, against 93.4 MB on OLPC 8.2** (one run, another XO-1, the same formula). Our kernel keeps 3.6 MB more for
+itself, so the whole saving is about 23 MB. The awk loop is slow because ours is BusyBox awk.*
+
 *So "Python starts faster" was true of the early Python 2 build only, and the `dd` gain disappears against 8.2.*
 
 *Written 2026-12-06 by the architect at the owner's request. Every number here was measured on the real XO-1 (our
