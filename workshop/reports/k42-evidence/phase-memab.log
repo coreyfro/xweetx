@@ -1,0 +1,46 @@
+09:54:31 === memab: A B B A, Calculate+Write open (A=zygote+hits, B=no zygote at all) ===
+09:54:31 stopping zygote pid 15262 (TERM)
+09:54:32 zygote down, socket gone
+09:54:35 --- memory scenario A1 (arm A) ---
+09:54:39 zygote serving /tmp/sugar-zygote-1000.sock (pid 22267)
+09:54:39 zygote log gate PASS (PRELOAD-COMPLETE + clean audit)
+09:54:42 mem_reset: drop_caches done
+09:54:43 mem_reset: zram swapped off+on (counters reset)
+09:54:46 mem A1-pre: MemAvailable=142108kB SwapFree=114728kB zram(orig,compr,max)=4096,63,20480 pswpout=1388 zygPSS=10655kB load=0.68
+09:55:00 launch Calculate with s=12.77 hit=hit actpid=22355 cpu@mapped=10.54s dlt=0.56s
+09:55:17 launch Write with s=14.66 hit=hit actpid=22425 cpu@mapped=11.55s dlt=0.73s
+09:55:27 mem A1: MemAvailable=97780kB SwapFree=114728kB zram(orig,compr,max)=4096,63,20480 pswpout=1388 zygPSS=7382kB load=0.73
+09:55:42 mem A1: done
+09:55:42 --- memory scenario B1 (arm B) ---
+09:55:42 stopping zygote pid 22267 (TERM)
+09:55:43 zygote down, socket gone
+09:55:44 B-arm gate: NO zygote process, no socket -- PASS
+09:55:44 mem_reset: drop_caches done
+09:55:44 mem_reset: zram swapped off+on (counters reset)
+09:55:47 mem B1-pre: MemAvailable=148528kB SwapFree=114728kB zram(orig,compr,max)=4096,63,20480 pswpout=1388 zygPSS=NAkB load=0.67
+09:56:03 launch Calculate without s=14.69 hit=n/a actpid=22726 cpu@mapped=13.03s dlt=0.55s
+09:56:21 launch Write without s=15.84 hit=n/a actpid=22787 cpu@mapped=13.97s dlt=0.71s
+09:56:32 mem B1: MemAvailable=97676kB SwapFree=114728kB zram(orig,compr,max)=4096,63,20480 pswpout=1388 zygPSS=NAkB load=0.79
+09:56:46 mem B1: done
+09:56:46 --- memory scenario B2 (arm B) ---
+09:56:46 zygote not running
+09:56:47 B-arm gate: NO zygote process, no socket -- PASS
+09:56:47 mem_reset: drop_caches done
+09:56:47 mem_reset: zram swapped off+on (counters reset)
+09:56:50 mem B2-pre: MemAvailable=129764kB SwapFree=114728kB zram(orig,compr,max)=4096,63,20480 pswpout=1388 zygPSS=NAkB load=0.57
+09:57:06 launch Calculate without s=14.78 hit=n/a actpid=23070 cpu@mapped=13.12s dlt=0.53s
+09:57:25 launch Write without s=15.80 hit=n/a actpid=23131 cpu@mapped=13.97s dlt=0.70s
+09:57:35 mem B2: MemAvailable=97212kB SwapFree=114728kB zram(orig,compr,max)=4096,63,20480 pswpout=1388 zygPSS=NAkB load=1.06
+09:57:49 mem B2: done
+09:57:49 --- memory scenario A2 (arm A) ---
+09:57:53 zygote serving /tmp/sugar-zygote-1000.sock (pid 23214)
+09:57:53 zygote log gate PASS (PRELOAD-COMPLETE + clean audit)
+09:57:56 mem_reset: drop_caches done
+09:57:57 mem_reset: zram swapped off+on (counters reset)
+09:58:00 mem A2-pre: MemAvailable=122988kB SwapFree=114728kB zram(orig,compr,max)=4096,63,20480 pswpout=1388 zygPSS=10650kB load=0.84
+09:58:14 launch Calculate with s=12.73 hit=hit actpid=23299 cpu@mapped=10.56s dlt=0.56s
+09:58:31 launch Write with s=14.31 hit=hit actpid=23369 cpu@mapped=11.62s dlt=0.73s
+09:58:41 mem A2: MemAvailable=96684kB SwapFree=114728kB zram(orig,compr,max)=4096,63,20480 pswpout=1388 zygPSS=7371kB load=1.00
+09:58:56 mem A2: done
+09:58:56 MEMAB DONE
+MEMAB_EXIT=0
