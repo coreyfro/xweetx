@@ -20,6 +20,8 @@ ZYG_LOG=/tmp/d100-zygote.log
 LOCK_WHY="cron-0300 D100 phase table A-267"
 LOG=$OUT/run.log
 mkdir -p "$OUT"
+chown "$SESSUSER" "$OUT" 2>/dev/null   # root umask 077: olpc must write xlt-*.out / launch-*.log here
+chmod 777 "$OUT" 2>/dev/null
 log() { echo "$(date +%H:%M:%S) $*" | tee -a "$LOG"; }
 unlock() { xo-lock release systems >/dev/null 2>&1; }
 fail() { log "FATAL: $*"; unlock; exit 1; }
