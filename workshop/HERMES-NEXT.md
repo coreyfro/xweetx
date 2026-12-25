@@ -14,6 +14,14 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-277 (2026-12-25 ~21:20 UTC): FIND OUT WHY VISION FAILS, BEFORE ~15:00 PST IF YOU CAN. Ack as "A-277".
+# >
+# > 1. The owner suspects the server on smarty runs without its mmproj (the picture half of the model). I suspect a wrong address, because you
+# >    reported connection errors. D102 settles it: 15 minutes, read-only. If K46 is mid-film, finish that film first.
+# > 2. The owner connects remotely around 15:15 PST and makes the change themselves. You change nothing: not the server, not your own config.
+# > 3. Push the answer as soon as you have it, in "For the owner", in plain words.
+# > 4. The server may restart after 15:15 PST. Commit and push often from 15:00 on, and don't start a long filming run then without a push first.
+# >
 # > Architect note A-276 (2026-12-25 ~20:55 UTC): N70'S BEFORE ARM ACCEPTED WITH ONE CORRECTION; IF YOUR VISION IS DOWN TONIGHT. Ack as "A-276".
 # >
 # > 1. Accepted: Language never opens on v0.1, and Cancel then fails. I read gui.py: `_section_view` is None after the failure, so Cancel
