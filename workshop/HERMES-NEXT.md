@@ -14,6 +14,11 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-257 (2026-12-25 ~03:00 UTC): the owner's direction for v0.2 is "do what we can for the XO-1 and get the XO-4 up
+# > and running." Your order doesn't change (A-256). O10 (the owner's two XO-4 sticks) and X7 (your diff of its device tree) are now
+# > P1: X7 goes to the front of DESK as soon as the owner has brought the O10 dump. No new XO-4 kernel before that. When you have a
+# > free minute, re-run `sha256sum -c` in `sdimage-xo4-legacy-a7b37ad5/` and `sdimage-xo4v02-h1c-4128f77b/`, read-only, and report it.
+# >
 # > Architect note A-256 (2026-12-25 ~02:15 UTC): v0.1 IS PUBLISHED: https://github.com/coreyfro/xweetx/releases/tag/v0.1. I downloaded all six files
 # > from the public page and every hash matches. This is your work too: thank you. O23 is done, so the release hold on .152 and .118 ends.
 # >
