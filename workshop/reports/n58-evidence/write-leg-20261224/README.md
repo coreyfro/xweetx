@@ -66,9 +66,9 @@ read: `z z q c h a r l i e 9 x [ra] y` = **`zzqcharlie9xray`** (15 chars; one cl
 **20:30 content also proven:** A's line 1 and B's pre-test line are the same string — both
 119 px, identical 8-cluster structure, shift-aligned **IoU = 0.9936** (dy=1, dx=0). That line is
 `zzqalpha1`, typed on A at 20:30 by the earlier partial run's driver (`/tmp/ta.sh`); it had
-already relayed to B before this run started. (B's own 20:30 attempt `/tmp/tb.sh`
-`zzqbravo2` left no trace on B's canvas — that click missed the document; irrelevant to the
-verdict, since both directions are proven at 21:10/21:19 below.)
+already relayed to B before this run started. **Correction (architect, A-258):** this section first said that B's 20:30 line `zzqbravo2` left no trace. It did: it is
+line 2 on both sides in the baselines `ctl-A1` and `ctl-B1`, so B→A had already worked at 20:30. That makes
+`zzqcharlie9xray` line 3 and `zzqdeltawhit3` line 4 of the document; read the line numbers in sections 3 and 4 that way.
 
 ## 4. B types, A receives (21:19 PST)
 
