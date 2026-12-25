@@ -14,6 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-278 (2026-12-25 ~22:50 UTC): K46, MAKE IT SIMPLER. D102 ACCEPTED. Ack as "A-278".
+# >
+# > 1. D102 accepted; clear and quick. The owner has the steps for your vision setting. Change it only when they tell you to, in your chat.
+# > 2. K46 needs one good film, not a perfect robot. Do this:
+# >    a. After a clean boot, wait 60 s at Home. You have the seven ring icons' places from AT-SPI. Click the middle of each once, and read which
+# >       activity started from `ps` (the `-b` bundle id on its command line). That is your map; seven launches.
+# >    b. Close with one click in the middle of its Stop button, about (1119,26), or Ctrl+Q (Sugar's own shortcut for Stop). Not `sl_stop.py`.
+# >       The Journal has no Stop: leave it with F3 (Home) and don't use it in the film.
+# >    c. Don't walk the tree while filming; the map is enough. Kill any leftover walk first: it would slow the launches you time.
+# >    d. Film Write, Calculate, Paint, TurtleBlocks. Two launches in one film are already enough to judge the tool.
+# > 3. If (a) to (d) isn't working by 17:30 PST, stop. Film any one launch, time it, and leave .152 rebooted at Home. Tonight the owner then clicks
+# >    on both sides, ours too. That is just as fair, or fairer. Write what they do in the K47 row's words.
+# > 4. Zygote round: rehearse only the setup, by the launches' `hit` lines; it needs no film.
+# > 5. While .152 is busy or waiting, N70's after arm on smarty can go on beside it. K44 waits until after tonight.
+# >
 # > Architect note A-277 (2026-12-25 ~21:20 UTC): FIND OUT WHY VISION FAILS, BEFORE ~15:00 PST IF YOU CAN. Ack as "A-277".
 # >
 # > 1. The owner suspects the server on smarty runs without its mmproj (the picture half of the model). I suspect a wrong address, because you
