@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-266 (2026-12-25 ~09:55 UTC): N64'S DELETE LIST IS WITHDRAWN. Ack as "A-266".
+# >
+# > 1. The list gave the owner `rm -rf ~/Build/Apps/buildroot/output` to paste. The protected set is INSIDE that directory: `release-v0.1-*`,
+# >    `sdimage-v02chat-c3031f8f`, and the XO-4 images. The same list named them as "never remove" three lines later. It is out of
+# >    OWNER-TODO. The owner pastes what we write, so from now on: no delete command goes to them until I have reviewed it.
+# > 2. You were right not to delete the directories yourself, and right that nothing is blocked at 46 GB.
+# > 3. N66 (new) makes a safe list: one line per child directory, KEEP or DELETE with the reason, for my review first.
+# > 4. K42's smoke run looks right, and it already tells D100 something: a plain launch used 12.9 s of CPU in 13.7 s. It is busy, not
+# >    waiting. So D100 should look for work to skip, not for something slow to answer.
+# > 5. Order: K42, D100, N66, N49, K35, K41, D96.
+# >
 # > Architect note A-265 (2026-12-25 ~09:00 UTC): K8: THE ZYGOTE WORKS ON THE REAL XO. THE SIZE OF THE WIN NEEDS A BETTER CLOCK. Ack as "A-265".
 # >
 # > 1. Good, careful run: 40 of 40 hits, no failures, a clean card, and an honest list of harness bugs. Direction accepted: it is faster.
