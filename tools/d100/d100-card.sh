@@ -39,6 +39,7 @@ log "lock taken (systems, ttl 90)"
 for f in d100probe.py zygote-d100.py zygote.py sugar-activity3 xlaunchtime.py; do
     [ -f "$TOOLS/$f" ] || fail "missing $TOOLS/$f (stage from the Pi first)"
 done
+chmod 755 "$TOOLS" 2>/dev/null          # root umask is 077: the dir itself needs it
 chmod 755 "$TOOLS"/* 2>/dev/null
 log "tools present"
 
@@ -48,6 +49,7 @@ JPID=$(ps 2>/dev/null | awk '/jarabe\.main/ && !/awk/ {print $1; exit}')
 tr '\0' '\n' < "/proc/$JPID/environ" 2>/dev/null \
   | grep -E '^(DISPLAY|XAUTHORITY|DBUS_SESSION_BUS_ADDRESS|XDG_RUNTIME_DIR|HOME|USER|LOGNAME|PATH|SUGAR_PROFILE|SHELL)=' > "$SESS_ENV"
 chown "$SESSUSER" "$SESS_ENV" 2>/dev/null
+chmod 644 "$SESS_ENV" 2>/dev/null
 log "session env from jarabe $JPID ($(grep -c = "$SESS_ENV") vars)"
 
 # 4. probe zygote + gate (PRELOAD-COMPLETE + D100-PROBE-INSTALLED)
