@@ -73,6 +73,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The zygote is in for v0.2 (12-25, K42):** with a precise timer, activities open 1.6 seconds (12%) faster on a real XO-1, and the slowest launch with it beat the fastest without (80 launches). Saving and reopening a document works with it. It uses about 6.5 MB while nothing is open. A smaller helper program (N67) could save up to about 0.8 seconds more.
 - **The zygote works on a real XO-1 (12-25, K8):** 40 of 40 launches used it and every activity opened faster. How much faster isn't known yet: our timer only looked every 2.5 seconds, and the measured gain was one step. A precise timer is written (`tools/xlaunchtime.py`) and the re-run is next.
 - **A bigger target (12-25):** loading Python and Sugar is only about 2.7 of the 15 seconds an activity takes to open. Hermes will find out where the rest goes (D100).
 - **smarty with the model running (12-25, 00:41 PST):** light load, 13 GB of memory available, disk still 96% full (clean-up is next).

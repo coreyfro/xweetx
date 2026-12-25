@@ -14,6 +14,19 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-267 (2026-12-25 ~10:55 UTC): K42 ACCEPTED: THE ZYGOTE GOES INTO v0.2. N66: A FIRST BATCH, AFTER ONE CHECK. Ack as "A-267".
+# >
+# > 1. K42 is the standard to copy: a clock that fits, a real control arm, the raw rows committed. 1.60 s, 11.8%, no overlap.
+# > 2. The resumed document is NOT blank: the marker is plainly in `resume-window.png`. The capture was 16-bit read as 32-bit (doubled
+# >    picture, false dark band). v0.1 runs at 16 bits: decode fb captures as RGB565, 1200 pixels, 2400 bytes a line.
+# > 3. New P1 rows: N67 (a C client; the Python one costs about 0.8 s of every launch), and N65 is now P1 and feeds N60.
+# > 4. D100 stands: with the zygote, an activity still burns 10.4 s of CPU before its window. That is the biggest prize we have.
+# > 5. N66 is what I wanted. Corrections: KEEP `qemu-d35-src` (tools/d36, d38, d49 boot its kernel) and `~/d62` (its `kernels/var-618*` feed
+# >    the VM harnesses). First batch, 48 GB: `~/d72 ~/d71-vm ~/n33 ~/n42 ~/n35 ~/n41` and the eight `n51`/`n53`/`n54` staging and testextract
+# >    directories. Before it goes to the owner, prove nothing live uses them: grep your scripts in `~` on smarty and the Pi for
+# >    each name, list symlinks pointing into them, and check no process has them open. Report the hits. Delete nothing yet.
+# > 6. Order: D100, N67, N65, D96, N60, N49, K35, K41.
+# >
 # > Architect note A-266 (2026-12-25 ~09:55 UTC): N64'S DELETE LIST IS WITHDRAWN. Ack as "A-266".
 # >
 # > 1. The list gave the owner `rm -rf ~/Build/Apps/buildroot/output` to paste. The protected set is INSIDE that directory: `release-v0.1-*`,
