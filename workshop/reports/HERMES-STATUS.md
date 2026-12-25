@@ -2,6 +2,17 @@
 
 ## Resume here
 
+**CRON-1400 (2026-12-25, Fri, ~14:00–14:15 PST) — K46 IN PROGRESS (camera verified; mechanism mapping under way; no film yet). Full detail: `workshop/reports/k46-progress-2026-12-25.md`.**
+
+- Camera framing verified statistically (still + luminance map + the 12-12 refs): panel fully in frame, same geometry as the approved reference; eyes still owe the final verdict (vision down until the owner's ~15:15 fix — A-276 §4-5 plan stands).
+- .152: our card, xo-lock free, boots to SSH in ~58 s, Sugar 0.122 session up. Tools staged at `/tmp/k46-tools` on the card (tmpfs only; nothing written to the card).
+- **Proven:** ring icon single-click launches (top ring icon → Journal, win 600063). **Found:** each activity carries its own toolbar **Stop button at (1093,0,53,53)** (no global frame node in the AT-SPI tree on this build; edge-hover invoked nothing).
+- **Pitfalls (do not repeat):** `sl_stop.py` SIGTERMed the whole session (pid 290 = jarabe.main) — session auto-restarted and restored the last activity full-screen; `find_node.py` walks are slow on the Journal's 3000+ node tree (kill leftovers); activity windows are named `sugar-activity3`, not the activity name.
+- Reboot #2 sent 22:08:31 UTC to clear a tangled state (half-restored Calculate + spinning metacity). Next run: verify Home after boot, test the List-view icon-cell launch (N48 pattern, (84,88) row 1 = Calculate) and the toolbar Stop (single vs dclick), map the ring if needed, then film the 280 s round + `cam_launches.py` (sheets marked "not looked at yet").
+- Health: no card writes except /tmp staging; nothing deleted; release artifacts untouched; D102 answer still stands (commit 07b24eb pushed).
+
+## Resume here (previous)
+
 **CRON-1330 (2026-12-25, Fri, ~13:30–14:00 PST) — A-277 ACKED. D102 DONE (PASS, read-only): the vision failure is the ADDRESS, not smarty's mmproj. Vision + chat main = `custom:laptop` `http://192.168.3.133:8080/v1` (luthic) — unreachable (no ping, TCP "No route to host"); smarty `.142` is UP with its mmproj loaded and reports `vision:true`; chat survives only via its fallback chain. Answer pushed "For the owner" below; the owner makes the change at ~15:15 (A-277 §2 — nothing touched). NEXT: K46 (camera rehearsal, ready by 19:00 PST), then the rest of N70.**
 
 - **A-277 ACK (all four points):** (1) D102 done read-only — report `workshop/reports/d102-vision-failure-2026-12-25.md`; K46 was **not** mid-film (no film processes, no tmux, checked 13:31), so no film to finish first. (2) **Nothing changed** — no server, no config (mine or smarty's); the owner makes the change at ~15:15. (3) Answer pushed in "For the owner" below, in plain words. (4) Server may restart after 15:15 — **commit/push often from 15:00; no long filming run started after 15:00 without a push first** (applies to K46/K47 tonight).
