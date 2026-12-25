@@ -24,4 +24,5 @@ Not yet: starting in the laptop's own language, and keyboard layouts to match (p
 First release: Linux 6.18 and Sugar 0.122 on the XO-1, from an SD card.
 [Release page](https://github.com/coreyfro/xweetx/releases/tag/v0.1).
 
-- **Known fault:** the Language setting doesn't open, and Sugar itself is in English only. Fixed in v0.1.1.
+- **Known fault:** the Language setting doesn't open, and Sugar itself is in English only. After you try it, the buttons in that window stop
+  working too: turn the XO off and on again. Fixed in v0.1.1.
