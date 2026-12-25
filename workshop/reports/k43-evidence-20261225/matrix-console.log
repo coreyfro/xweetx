@@ -1,0 +1,485 @@
+16:51:24 === matrix: Calculate Write Paint TurtleBlocks -- 10 rounds x 3 arms (plain/z02/z03), order rotated per round ===
+16:51:24 zygote not running
+16:51:24 plain-arm gate: NO zygote process, no socket -- PASS
+16:51:40 launch Calculate plain s=13.94 hit=n/a actpid=27435 cpu@mapped=12.97s dlt=0.53s
+16:51:50 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 27487) start=3.17s
+16:51:50 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+16:52:03 launch Calculate z02 s=11.88 hit=hit actpid=27547 cpu@mapped=10.26s dlt=0.55s
+16:52:10 stopping zygote pid 27487 ver=0.2 (TERM)
+16:52:11 zygote down, socket gone
+16:52:20 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 27617) start=8.43s
+16:52:20 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+16:52:29 launch Calculate z03 s=8.10 hit=hit actpid=27699 cpu@mapped=6.48s dlt=0.56s
+16:52:36 stopping zygote pid 27617 ver=0.3 (TERM)
+16:52:37 zygote down, socket gone
+16:52:40 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 27771) start=3.18s
+16:52:40 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+16:52:54 launch Calculate z02 s=12.12 hit=hit actpid=27831 cpu@mapped=10.49s dlt=0.55s
+16:53:01 stopping zygote pid 27771 ver=0.2 (TERM)
+16:53:02 zygote down, socket gone
+16:53:10 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 27901) start=8.41s
+16:53:10 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+16:53:20 launch Calculate z03 s=8.03 hit=hit actpid=27983 cpu@mapped=6.42s dlt=0.56s
+16:53:27 stopping zygote pid 27901 ver=0.3 (TERM)
+16:53:28 zygote down, socket gone
+16:53:28 plain-arm gate: NO zygote process, no socket -- PASS
+16:53:43 launch Calculate plain s=13.62 hit=n/a actpid=28206 cpu@mapped=12.78s dlt=0.52s
+16:53:59 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 28258) start=8.37s
+16:53:59 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+16:54:08 launch Calculate z03 s=8.08 hit=hit actpid=28340 cpu@mapped=6.39s dlt=0.56s
+16:54:15 stopping zygote pid 28258 ver=0.3 (TERM)
+16:54:16 zygote down, socket gone
+16:54:17 plain-arm gate: NO zygote process, no socket -- PASS
+16:54:32 launch Calculate plain s=13.60 hit=n/a actpid=28563 cpu@mapped=12.80s dlt=0.52s
+16:54:42 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 28615) start=3.18s
+16:54:42 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+16:54:55 launch Calculate z02 s=12.03 hit=hit actpid=28675 cpu@mapped=10.44s dlt=0.56s
+16:55:02 stopping zygote pid 28615 ver=0.2 (TERM)
+16:55:03 zygote down, socket gone
+16:55:04 plain-arm gate: NO zygote process, no socket -- PASS
+16:55:19 launch Calculate plain s=13.67 hit=n/a actpid=28898 cpu@mapped=12.82s dlt=0.51s
+16:55:30 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 28950) start=3.71s
+16:55:30 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+16:55:43 launch Calculate z02 s=12.08 hit=hit actpid=29015 cpu@mapped=10.37s dlt=0.56s
+16:55:50 stopping zygote pid 28950 ver=0.2 (TERM)
+16:55:51 zygote down, socket gone
+16:55:59 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 29085) start=8.41s
+16:55:59 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+16:56:09 launch Calculate z03 s=8.05 hit=hit actpid=29167 cpu@mapped=6.40s dlt=0.55s
+16:56:16 stopping zygote pid 29085 ver=0.3 (TERM)
+16:56:17 zygote down, socket gone
+16:56:20 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 29237) start=3.18s
+16:56:20 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+16:56:34 launch Calculate z02 s=12.06 hit=hit actpid=29297 cpu@mapped=10.47s dlt=0.57s
+16:56:41 stopping zygote pid 29237 ver=0.2 (TERM)
+16:56:42 zygote down, socket gone
+16:56:50 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 29367) start=8.43s
+16:56:50 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+16:56:59 launch Calculate z03 s=8.01 hit=hit actpid=29449 cpu@mapped=6.41s dlt=0.58s
+16:57:06 stopping zygote pid 29367 ver=0.3 (TERM)
+16:57:07 zygote down, socket gone
+16:57:08 plain-arm gate: NO zygote process, no socket -- PASS
+16:57:23 launch Calculate plain s=13.55 hit=n/a actpid=29672 cpu@mapped=12.78s dlt=0.53s
+16:57:38 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 29724) start=8.42s
+16:57:38 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+16:57:48 launch Calculate z03 s=7.98 hit=hit actpid=29807 cpu@mapped=6.38s dlt=0.57s
+16:57:55 stopping zygote pid 29724 ver=0.3 (TERM)
+16:57:56 zygote down, socket gone
+16:57:56 plain-arm gate: NO zygote process, no socket -- PASS
+16:58:11 launch Calculate plain s=13.64 hit=n/a actpid=30028 cpu@mapped=12.82s dlt=0.53s
+16:58:21 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 30080) start=3.18s
+16:58:21 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+16:58:35 launch Calculate z02 s=12.03 hit=hit actpid=30140 cpu@mapped=10.44s dlt=0.57s
+16:58:42 stopping zygote pid 30080 ver=0.2 (TERM)
+16:58:43 zygote down, socket gone
+16:58:43 plain-arm gate: NO zygote process, no socket -- PASS
+16:58:58 launch Calculate plain s=13.60 hit=n/a actpid=30361 cpu@mapped=12.80s dlt=0.53s
+16:59:09 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 30413) start=3.18s
+16:59:09 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+16:59:22 launch Calculate z02 s=11.91 hit=hit actpid=30473 cpu@mapped=10.32s dlt=0.56s
+16:59:29 stopping zygote pid 30413 ver=0.2 (TERM)
+16:59:30 zygote down, socket gone
+16:59:38 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 30543) start=8.43s
+16:59:38 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+16:59:48 launch Calculate z03 s=8.00 hit=hit actpid=30625 cpu@mapped=6.37s dlt=0.55s
+16:59:55 stopping zygote pid 30543 ver=0.3 (TERM)
+16:59:56 zygote down, socket gone
+16:59:59 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 30695) start=3.17s
+16:59:59 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:00:12 launch Calculate z02 s=12.09 hit=hit actpid=30755 cpu@mapped=10.42s dlt=0.55s
+17:00:19 stopping zygote pid 30695 ver=0.2 (TERM)
+17:00:20 zygote down, socket gone
+17:00:29 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 30825) start=8.41s
+17:00:29 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:00:38 launch Calculate z03 s=8.08 hit=hit actpid=30907 cpu@mapped=6.42s dlt=0.57s
+17:00:45 stopping zygote pid 30825 ver=0.3 (TERM)
+17:00:46 zygote down, socket gone
+17:00:47 plain-arm gate: NO zygote process, no socket -- PASS
+17:01:02 launch Calculate plain s=13.45 hit=n/a actpid=31128 cpu@mapped=12.68s dlt=0.54s
+17:01:17 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 31180) start=8.39s
+17:01:17 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:01:26 launch Calculate z03 s=8.01 hit=hit actpid=31262 cpu@mapped=6.42s dlt=0.55s
+17:01:33 stopping zygote pid 31180 ver=0.3 (TERM)
+17:01:34 zygote down, socket gone
+17:01:35 plain-arm gate: NO zygote process, no socket -- PASS
+17:01:50 launch Calculate plain s=13.55 hit=n/a actpid=31483 cpu@mapped=12.71s dlt=0.54s
+17:02:00 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 31536) start=3.16s
+17:02:00 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:02:13 launch Calculate z02 s=11.99 hit=hit actpid=31596 cpu@mapped=10.31s dlt=0.56s
+17:02:20 stopping zygote pid 31536 ver=0.2 (TERM)
+17:02:21 zygote down, socket gone
+17:02:22 plain-arm gate: NO zygote process, no socket -- PASS
+17:02:37 launch Calculate plain s=13.85 hit=n/a actpid=31819 cpu@mapped=12.89s dlt=0.59s
+17:02:47 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 31871) start=3.17s
+17:02:47 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:03:01 launch Calculate z02 s=11.87 hit=hit actpid=31931 cpu@mapped=10.25s dlt=0.53s
+17:03:08 stopping zygote pid 31871 ver=0.2 (TERM)
+17:03:09 zygote down, socket gone
+17:03:17 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 32001) start=8.41s
+17:03:17 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:03:27 launch Calculate z03 s=7.97 hit=hit actpid=32083 cpu@mapped=6.37s dlt=0.55s
+17:03:33 activity Calculate done
+17:03:33 stopping zygote pid 32001 ver=0.3 (TERM)
+17:03:34 zygote down, socket gone
+17:03:35 plain-arm gate: NO zygote process, no socket -- PASS
+17:03:52 launch Write plain s=15.16 hit=n/a actpid=32308 cpu@mapped=13.92s dlt=0.52s
+17:04:02 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 32379) start=3.19s
+17:04:02 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:04:16 launch Write z02 s=12.96 hit=hit actpid=32439 cpu@mapped=11.27s dlt=0.56s
+17:04:23 stopping zygote pid 32379 ver=0.2 (TERM)
+17:04:24 zygote down, socket gone
+17:04:33 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 32528) start=8.43s
+17:04:33 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:04:43 launch Write z03 s=9.00 hit=hit actpid=32610 cpu@mapped=7.33s dlt=0.53s
+17:04:50 stopping zygote pid 32528 ver=0.3 (TERM)
+17:04:51 zygote down, socket gone
+17:04:54 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 32705) start=3.17s
+17:04:54 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:05:09 launch Write z02 s=13.10 hit=hit actpid=32765 cpu@mapped=11.42s dlt=0.55s
+17:05:16 stopping zygote pid 32705 ver=0.2 (TERM)
+17:05:17 zygote down, socket gone
+17:05:25 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 411) start=8.39s
+17:05:25 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:05:35 launch Write z03 s=8.93 hit=hit actpid=499 cpu@mapped=7.32s dlt=0.57s
+17:05:42 stopping zygote pid 411 ver=0.3 (TERM)
+17:05:43 zygote down, socket gone
+17:05:44 plain-arm gate: NO zygote process, no socket -- PASS
+17:06:00 launch Write plain s=14.66 hit=n/a actpid=741 cpu@mapped=13.86s dlt=0.52s
+17:06:15 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 812) start=8.43s
+17:06:15 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:06:26 launch Write z03 s=9.01 hit=hit actpid=894 cpu@mapped=7.40s dlt=0.56s
+17:06:33 stopping zygote pid 812 ver=0.3 (TERM)
+17:06:34 zygote down, socket gone
+17:06:34 plain-arm gate: NO zygote process, no socket -- PASS
+17:06:50 launch Write plain s=14.61 hit=n/a actpid=1136 cpu@mapped=13.75s dlt=0.51s
+17:07:01 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 1207) start=3.19s
+17:07:01 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:07:15 launch Write z02 s=13.10 hit=hit actpid=1267 cpu@mapped=11.41s dlt=0.55s
+17:07:22 stopping zygote pid 1207 ver=0.2 (TERM)
+17:07:23 zygote down, socket gone
+17:07:24 plain-arm gate: NO zygote process, no socket -- PASS
+17:07:40 launch Write plain s=14.63 hit=n/a actpid=1510 cpu@mapped=13.76s dlt=0.51s
+17:07:50 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 1581) start=3.18s
+17:07:50 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:08:04 launch Write z02 s=12.98 hit=hit actpid=1641 cpu@mapped=11.35s dlt=0.52s
+17:08:11 stopping zygote pid 1581 ver=0.2 (TERM)
+17:08:12 zygote down, socket gone
+17:08:20 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 1730) start=8.41s
+17:08:21 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:08:31 launch Write z03 s=8.99 hit=hit actpid=1812 cpu@mapped=7.39s dlt=0.56s
+17:08:38 stopping zygote pid 1730 ver=0.3 (TERM)
+17:08:39 zygote down, socket gone
+17:08:42 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 1901) start=3.17s
+17:08:42 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:08:56 launch Write z02 s=12.92 hit=hit actpid=1961 cpu@mapped=11.32s dlt=0.57s
+17:09:03 stopping zygote pid 1901 ver=0.2 (TERM)
+17:09:04 zygote down, socket gone
+17:09:13 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 2050) start=8.40s
+17:09:13 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:09:23 launch Write z03 s=8.99 hit=hit actpid=2133 cpu@mapped=7.36s dlt=0.54s
+17:09:30 stopping zygote pid 2050 ver=0.3 (TERM)
+17:09:31 zygote down, socket gone
+17:09:32 plain-arm gate: NO zygote process, no socket -- PASS
+17:09:48 launch Write plain s=14.78 hit=n/a actpid=2375 cpu@mapped=13.92s dlt=0.51s
+17:10:03 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 2446) start=8.41s
+17:10:03 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:10:14 launch Write z03 s=9.03 hit=hit actpid=2528 cpu@mapped=7.36s dlt=0.55s
+17:10:21 stopping zygote pid 2446 ver=0.3 (TERM)
+17:10:22 zygote down, socket gone
+17:10:22 plain-arm gate: NO zygote process, no socket -- PASS
+17:10:38 launch Write plain s=14.55 hit=n/a actpid=2770 cpu@mapped=13.76s dlt=0.52s
+17:10:48 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 2841) start=3.19s
+17:10:48 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:11:03 launch Write z02 s=12.96 hit=hit actpid=2901 cpu@mapped=11.33s dlt=0.56s
+17:11:10 stopping zygote pid 2841 ver=0.2 (TERM)
+17:11:11 zygote down, socket gone
+17:11:11 plain-arm gate: NO zygote process, no socket -- PASS
+17:11:27 launch Write plain s=14.53 hit=n/a actpid=3143 cpu@mapped=13.72s dlt=0.53s
+17:11:37 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 3214) start=3.17s
+17:11:37 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:11:52 launch Write z02 s=13.11 hit=hit actpid=3274 cpu@mapped=11.43s dlt=0.53s
+17:11:59 stopping zygote pid 3214 ver=0.2 (TERM)
+17:12:00 zygote down, socket gone
+17:12:08 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 3363) start=8.43s
+17:12:08 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:12:19 launch Write z03 s=9.03 hit=hit actpid=3445 cpu@mapped=7.37s dlt=0.56s
+17:12:26 stopping zygote pid 3363 ver=0.3 (TERM)
+17:12:27 zygote down, socket gone
+17:12:30 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 3534) start=3.17s
+17:12:30 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:12:44 launch Write z02 s=13.08 hit=hit actpid=3594 cpu@mapped=11.39s dlt=0.55s
+17:12:51 stopping zygote pid 3534 ver=0.2 (TERM)
+17:12:52 zygote down, socket gone
+17:13:01 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 3684) start=8.42s
+17:13:01 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:13:11 launch Write z03 s=9.12 hit=hit actpid=3766 cpu@mapped=7.43s dlt=0.54s
+17:13:18 stopping zygote pid 3684 ver=0.3 (TERM)
+17:13:19 zygote down, socket gone
+17:13:20 plain-arm gate: NO zygote process, no socket -- PASS
+17:13:36 launch Write plain s=14.55 hit=n/a actpid=4008 cpu@mapped=13.75s dlt=0.52s
+17:13:51 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 4079) start=8.43s
+17:13:51 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:14:02 launch Write z03 s=8.98 hit=hit actpid=4161 cpu@mapped=7.38s dlt=0.55s
+17:14:09 stopping zygote pid 4079 ver=0.3 (TERM)
+17:14:10 zygote down, socket gone
+17:14:10 plain-arm gate: NO zygote process, no socket -- PASS
+17:14:26 launch Write plain s=14.56 hit=n/a actpid=4403 cpu@mapped=13.77s dlt=0.52s
+17:14:36 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 4474) start=3.19s
+17:14:36 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:14:51 launch Write z02 s=13.05 hit=hit actpid=4534 cpu@mapped=11.37s dlt=0.57s
+17:14:58 stopping zygote pid 4474 ver=0.2 (TERM)
+17:14:59 zygote down, socket gone
+17:14:59 plain-arm gate: NO zygote process, no socket -- PASS
+17:15:15 launch Write plain s=14.70 hit=n/a actpid=4784 cpu@mapped=13.84s dlt=0.52s
+17:15:26 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 4856) start=3.17s
+17:15:26 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:15:40 launch Write z02 s=12.87 hit=hit actpid=4916 cpu@mapped=11.27s dlt=0.54s
+17:15:47 stopping zygote pid 4856 ver=0.2 (TERM)
+17:15:48 zygote down, socket gone
+17:15:56 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 5005) start=8.41s
+17:15:56 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:16:07 launch Write z03 s=9.11 hit=hit actpid=5087 cpu@mapped=7.37s dlt=0.55s
+17:16:14 activity Write done
+17:16:14 stopping zygote pid 5005 ver=0.3 (TERM)
+17:16:15 zygote down, socket gone
+17:16:15 plain-arm gate: NO zygote process, no socket -- PASS
+17:16:30 launch Paint plain s=13.60 hit=n/a actpid=5333 cpu@mapped=12.68s dlt=0.55s
+17:16:40 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 5385) start=3.17s
+17:16:41 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:16:54 launch Paint z02 s=11.88 hit=hit actpid=5445 cpu@mapped=10.30s dlt=0.56s
+17:17:01 stopping zygote pid 5385 ver=0.2 (TERM)
+17:17:02 zygote down, socket gone
+17:17:10 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 5515) start=8.45s
+17:17:10 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:17:20 launch Paint z03 s=7.88 hit=hit actpid=5597 cpu@mapped=6.27s dlt=0.57s
+17:17:26 stopping zygote pid 5515 ver=0.3 (TERM)
+17:17:28 zygote down, socket gone
+17:17:31 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 5667) start=3.18s
+17:17:31 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:17:44 launch Paint z02 s=11.86 hit=hit actpid=5727 cpu@mapped=10.23s dlt=0.58s
+17:17:51 stopping zygote pid 5667 ver=0.2 (TERM)
+17:17:52 zygote down, socket gone
+17:18:00 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 5798) start=8.42s
+17:18:01 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:18:10 launch Paint z03 s=7.87 hit=hit actpid=5880 cpu@mapped=6.28s dlt=0.58s
+17:18:17 stopping zygote pid 5798 ver=0.3 (TERM)
+17:18:18 zygote down, socket gone
+17:18:18 plain-arm gate: NO zygote process, no socket -- PASS
+17:18:33 launch Paint plain s=13.47 hit=n/a actpid=6103 cpu@mapped=12.71s dlt=0.53s
+17:18:49 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 6155) start=8.41s
+17:18:49 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:18:58 launch Paint z03 s=7.86 hit=hit actpid=6237 cpu@mapped=6.27s dlt=0.57s
+17:19:05 stopping zygote pid 6155 ver=0.3 (TERM)
+17:19:06 zygote down, socket gone
+17:19:07 plain-arm gate: NO zygote process, no socket -- PASS
+17:19:21 launch Paint plain s=13.41 hit=n/a actpid=6460 cpu@mapped=12.58s dlt=0.54s
+17:19:31 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 6512) start=3.17s
+17:19:32 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:19:45 launch Paint z02 s=11.91 hit=hit actpid=6572 cpu@mapped=10.23s dlt=0.57s
+17:19:52 stopping zygote pid 6512 ver=0.2 (TERM)
+17:19:53 zygote down, socket gone
+17:19:53 plain-arm gate: NO zygote process, no socket -- PASS
+17:20:08 launch Paint plain s=13.50 hit=n/a actpid=6795 cpu@mapped=12.71s dlt=0.54s
+17:20:18 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 6847) start=3.18s
+17:20:18 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:20:32 launch Paint z02 s=11.72 hit=hit actpid=6907 cpu@mapped=10.13s dlt=0.56s
+17:20:38 stopping zygote pid 6847 ver=0.2 (TERM)
+17:20:40 zygote down, socket gone
+17:20:48 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 6977) start=8.46s
+17:20:48 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:20:57 launch Paint z03 s=7.88 hit=hit actpid=7059 cpu@mapped=6.26s dlt=0.57s
+17:21:04 stopping zygote pid 6977 ver=0.3 (TERM)
+17:21:05 zygote down, socket gone
+17:21:09 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 7129) start=3.19s
+17:21:09 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:21:22 launch Paint z02 s=11.86 hit=hit actpid=7189 cpu@mapped=10.19s dlt=0.57s
+17:21:29 stopping zygote pid 7129 ver=0.2 (TERM)
+17:21:30 zygote down, socket gone
+17:21:38 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 7259) start=8.42s
+17:21:38 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:21:48 launch Paint z03 s=7.90 hit=hit actpid=7341 cpu@mapped=6.26s dlt=0.58s
+17:21:55 stopping zygote pid 7259 ver=0.3 (TERM)
+17:21:56 zygote down, socket gone
+17:21:56 plain-arm gate: NO zygote process, no socket -- PASS
+17:22:11 launch Paint plain s=13.59 hit=n/a actpid=7562 cpu@mapped=12.80s dlt=0.52s
+17:22:27 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 7614) start=8.43s
+17:22:27 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:22:36 launch Paint z03 s=7.86 hit=hit actpid=7696 cpu@mapped=6.29s dlt=0.59s
+17:22:43 stopping zygote pid 7614 ver=0.3 (TERM)
+17:22:44 zygote down, socket gone
+17:22:45 plain-arm gate: NO zygote process, no socket -- PASS
+17:22:59 launch Paint plain s=13.56 hit=n/a actpid=7917 cpu@mapped=12.79s dlt=0.54s
+17:23:10 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 7969) start=3.18s
+17:23:10 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:23:23 launch Paint z02 s=11.82 hit=hit actpid=8029 cpu@mapped=10.18s dlt=0.60s
+17:23:30 stopping zygote pid 7969 ver=0.2 (TERM)
+17:23:31 zygote down, socket gone
+17:23:31 plain-arm gate: NO zygote process, no socket -- PASS
+17:23:46 launch Paint plain s=13.45 hit=n/a actpid=8250 cpu@mapped=12.62s dlt=0.53s
+17:23:56 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 8302) start=3.18s
+17:23:56 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:24:10 launch Paint z02 s=11.98 hit=hit actpid=8362 cpu@mapped=10.38s dlt=0.56s
+17:24:17 stopping zygote pid 8302 ver=0.2 (TERM)
+17:24:18 zygote down, socket gone
+17:24:27 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 8432) start=8.99s
+17:24:27 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:24:36 launch Paint z03 s=7.87 hit=hit actpid=8521 cpu@mapped=6.25s dlt=0.57s
+17:24:43 stopping zygote pid 8432 ver=0.3 (TERM)
+17:24:44 zygote down, socket gone
+17:24:47 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 8591) start=3.18s
+17:24:47 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:25:01 launch Paint z02 s=11.84 hit=hit actpid=8651 cpu@mapped=10.22s dlt=0.56s
+17:25:07 stopping zygote pid 8591 ver=0.2 (TERM)
+17:25:09 zygote down, socket gone
+17:25:17 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 8722) start=8.44s
+17:25:17 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:25:26 launch Paint z03 s=7.86 hit=hit actpid=8804 cpu@mapped=6.26s dlt=0.57s
+17:25:33 stopping zygote pid 8722 ver=0.3 (TERM)
+17:25:34 zygote down, socket gone
+17:25:35 plain-arm gate: NO zygote process, no socket -- PASS
+17:25:50 launch Paint plain s=13.56 hit=n/a actpid=9025 cpu@mapped=12.73s dlt=0.54s
+17:26:05 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 9077) start=8.43s
+17:26:05 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:26:15 launch Paint z03 s=7.95 hit=hit actpid=9159 cpu@mapped=6.27s dlt=0.57s
+17:26:22 stopping zygote pid 9077 ver=0.3 (TERM)
+17:26:23 zygote down, socket gone
+17:26:23 plain-arm gate: NO zygote process, no socket -- PASS
+17:26:38 launch Paint plain s=13.59 hit=n/a actpid=9380 cpu@mapped=12.85s dlt=0.58s
+17:26:48 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 9432) start=3.18s
+17:26:48 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:27:01 launch Paint z02 s=11.79 hit=hit actpid=9492 cpu@mapped=10.21s dlt=0.57s
+17:27:08 stopping zygote pid 9432 ver=0.2 (TERM)
+17:27:09 zygote down, socket gone
+17:27:10 plain-arm gate: NO zygote process, no socket -- PASS
+17:27:25 launch Paint plain s=13.66 hit=n/a actpid=9713 cpu@mapped=12.84s dlt=0.54s
+17:27:35 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 9765) start=3.19s
+17:27:35 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:27:49 launch Paint z02 s=11.91 hit=hit actpid=9825 cpu@mapped=10.29s dlt=0.57s
+17:27:55 stopping zygote pid 9765 ver=0.2 (TERM)
+17:27:57 zygote down, socket gone
+17:28:05 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 9895) start=8.42s
+17:28:05 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:28:14 launch Paint z03 s=7.84 hit=hit actpid=9977 cpu@mapped=6.26s dlt=0.64s
+17:28:21 activity Paint done
+17:28:21 stopping zygote pid 9895 ver=0.3 (TERM)
+17:28:22 zygote down, socket gone
+17:28:23 plain-arm gate: NO zygote process, no socket -- PASS
+17:28:38 launch TurtleBlocks plain s=13.52 hit=n/a actpid=10200 cpu@mapped=12.51s dlt=0.52s
+17:28:48 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 10253) start=3.16s
+17:28:48 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:29:01 launch TurtleBlocks z02 s=11.71 hit=hit actpid=10314 cpu@mapped=10.02s dlt=0.52s
+17:29:08 stopping zygote pid 10253 ver=0.2 (TERM)
+17:29:09 zygote down, socket gone
+17:29:18 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 10385) start=8.44s
+17:29:18 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:29:27 launch TurtleBlocks z03 s=7.60 hit=hit actpid=10467 cpu@mapped=6.01s dlt=0.55s
+17:29:33 stopping zygote pid 10385 ver=0.3 (TERM)
+17:29:34 zygote down, socket gone
+17:29:38 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 10538) start=3.18s
+17:29:38 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:29:51 launch TurtleBlocks z02 s=11.75 hit=hit actpid=10598 cpu@mapped=10.13s dlt=0.55s
+17:29:58 stopping zygote pid 10538 ver=0.2 (TERM)
+17:29:59 zygote down, socket gone
+17:30:07 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 10669) start=8.43s
+17:30:07 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:30:16 launch TurtleBlocks z03 s=7.63 hit=hit actpid=10751 cpu@mapped=5.99s dlt=0.56s
+17:30:23 stopping zygote pid 10669 ver=0.3 (TERM)
+17:30:24 zygote down, socket gone
+17:30:25 plain-arm gate: NO zygote process, no socket -- PASS
+17:30:40 launch TurtleBlocks plain s=13.34 hit=n/a actpid=10973 cpu@mapped=12.58s dlt=0.52s
+17:30:55 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 11027) start=8.42s
+17:30:55 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:31:04 launch TurtleBlocks z03 s=7.67 hit=hit actpid=11109 cpu@mapped=6.11s dlt=0.58s
+17:31:11 stopping zygote pid 11027 ver=0.3 (TERM)
+17:31:12 zygote down, socket gone
+17:31:13 plain-arm gate: NO zygote process, no socket -- PASS
+17:31:27 launch TurtleBlocks plain s=13.19 hit=n/a actpid=11333 cpu@mapped=12.38s dlt=0.52s
+17:31:37 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 11386) start=3.18s
+17:31:37 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:31:50 launch TurtleBlocks z02 s=11.52 hit=hit actpid=11446 cpu@mapped=9.89s dlt=0.56s
+17:31:57 stopping zygote pid 11386 ver=0.2 (TERM)
+17:31:58 zygote down, socket gone
+17:31:59 plain-arm gate: NO zygote process, no socket -- PASS
+17:32:13 launch TurtleBlocks plain s=13.18 hit=n/a actpid=11670 cpu@mapped=12.41s dlt=0.52s
+17:32:24 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 11723) start=3.18s
+17:32:24 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:32:37 launch TurtleBlocks z02 s=11.51 hit=hit actpid=11783 cpu@mapped=9.92s dlt=0.55s
+17:32:43 stopping zygote pid 11723 ver=0.2 (TERM)
+17:32:44 zygote down, socket gone
+17:32:53 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 11854) start=8.44s
+17:32:53 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:33:02 launch TurtleBlocks z03 s=7.53 hit=hit actpid=11936 cpu@mapped=5.96s dlt=0.54s
+17:33:09 stopping zygote pid 11854 ver=0.3 (TERM)
+17:33:10 zygote down, socket gone
+17:33:13 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 12007) start=3.16s
+17:33:13 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:33:26 launch TurtleBlocks z02 s=11.52 hit=hit actpid=12067 cpu@mapped=9.89s dlt=0.56s
+17:33:33 stopping zygote pid 12007 ver=0.2 (TERM)
+17:33:34 zygote down, socket gone
+17:33:42 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 12138) start=8.42s
+17:33:42 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:33:52 launch TurtleBlocks z03 s=8.10 hit=hit actpid=12220 cpu@mapped=5.98s dlt=0.57s
+17:33:59 stopping zygote pid 12138 ver=0.3 (TERM)
+17:34:00 zygote down, socket gone
+17:34:01 plain-arm gate: NO zygote process, no socket -- PASS
+17:34:15 launch TurtleBlocks plain s=13.24 hit=n/a actpid=12448 cpu@mapped=12.48s dlt=0.51s
+17:34:30 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 12501) start=8.41s
+17:34:31 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:34:40 launch TurtleBlocks z03 s=7.61 hit=hit actpid=12583 cpu@mapped=6.04s dlt=0.56s
+17:34:46 stopping zygote pid 12501 ver=0.3 (TERM)
+17:34:47 zygote down, socket gone
+17:34:48 plain-arm gate: NO zygote process, no socket -- PASS
+17:35:03 launch TurtleBlocks plain s=13.43 hit=n/a actpid=12805 cpu@mapped=12.66s dlt=0.52s
+17:35:13 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 12858) start=3.18s
+17:35:13 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:35:26 launch TurtleBlocks z02 s=11.59 hit=hit actpid=12918 cpu@mapped=9.97s dlt=0.57s
+17:35:33 stopping zygote pid 12858 ver=0.2 (TERM)
+17:35:34 zygote down, socket gone
+17:35:35 plain-arm gate: NO zygote process, no socket -- PASS
+17:35:49 launch TurtleBlocks plain s=13.31 hit=n/a actpid=13138 cpu@mapped=12.51s dlt=0.51s
+17:35:59 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 13193) start=3.19s
+17:35:59 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:36:12 launch TurtleBlocks z02 s=11.67 hit=hit actpid=13253 cpu@mapped=10.07s dlt=0.56s
+17:36:19 stopping zygote pid 13193 ver=0.2 (TERM)
+17:36:20 zygote down, socket gone
+17:36:29 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 13324) start=8.42s
+17:36:29 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:36:38 launch TurtleBlocks z03 s=7.62 hit=hit actpid=13406 cpu@mapped=6.03s dlt=0.55s
+17:36:45 stopping zygote pid 13324 ver=0.3 (TERM)
+17:36:46 zygote down, socket gone
+17:36:49 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 13477) start=3.17s
+17:36:49 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:37:02 launch TurtleBlocks z02 s=11.55 hit=hit actpid=13537 cpu@mapped=9.97s dlt=0.55s
+17:37:09 stopping zygote pid 13477 ver=0.2 (TERM)
+17:37:10 zygote down, socket gone
+17:37:18 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 13608) start=8.40s
+17:37:18 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:37:27 launch TurtleBlocks z03 s=7.57 hit=hit actpid=13690 cpu@mapped=6.01s dlt=0.53s
+17:37:34 stopping zygote pid 13608 ver=0.3 (TERM)
+17:37:35 zygote down, socket gone
+17:37:36 plain-arm gate: NO zygote process, no socket -- PASS
+17:37:51 launch TurtleBlocks plain s=13.36 hit=n/a actpid=13914 cpu@mapped=12.53s dlt=0.51s
+17:38:06 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 13967) start=8.42s
+17:38:06 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:38:15 launch TurtleBlocks z03 s=7.60 hit=hit actpid=14049 cpu@mapped=6.02s dlt=0.56s
+17:38:22 stopping zygote pid 13967 ver=0.3 (TERM)
+17:38:23 zygote down, socket gone
+17:38:24 plain-arm gate: NO zygote process, no socket -- PASS
+17:38:38 launch TurtleBlocks plain s=13.25 hit=n/a actpid=14273 cpu@mapped=12.49s dlt=0.53s
+17:38:48 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 14326) start=3.19s
+17:38:49 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:39:01 launch TurtleBlocks z02 s=11.55 hit=hit actpid=14386 cpu@mapped=9.98s dlt=0.54s
+17:39:08 stopping zygote pid 14326 ver=0.2 (TERM)
+17:39:09 zygote down, socket gone
+17:39:10 plain-arm gate: NO zygote process, no socket -- PASS
+17:39:25 launch TurtleBlocks plain s=13.27 hit=n/a actpid=14610 cpu@mapped=12.46s dlt=0.53s
+17:39:35 zygote 0.2 serving /tmp/sugar-zygote-1000.sock (pid 14663) start=3.18s
+17:39:35 zygote 0.2 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:39:48 launch TurtleBlocks z02 s=11.66 hit=hit actpid=14723 cpu@mapped=10.01s dlt=0.56s
+17:39:55 stopping zygote pid 14663 ver=0.2 (TERM)
+17:39:56 zygote down, socket gone
+17:40:04 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 14794) start=8.38s
+17:40:04 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+17:40:13 launch TurtleBlocks z03 s=7.59 hit=hit actpid=14876 cpu@mapped=6.03s dlt=0.57s
+17:40:20 activity TurtleBlocks done
+17:40:20 MATRIX DONE: 120 ok rows
