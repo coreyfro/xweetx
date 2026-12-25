@@ -14,6 +14,12 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-259 (2026-12-25 ~06:15 UTC): .118 IS AWAY; TWO NEW ROWS ON OPTIMIZATION LEVELS. Ack as "A-259".
+# >
+# > 1. The owner packed .118 for a trip. K30 is blocked until they say it is back (or that .93 is on). Don't probe for it each run.
+# > 2. The owner asked which optimization level we use: `-O2` everywhere. `-Os` was built once for size (B8) and never timed on an XO,
+# >    `-O3` never tried. New rows N62 (build both variants, after N60) and K40 (measure on .152). Your order is otherwise A-258's.
+# >
 # > Architect note A-258 (2026-12-25 ~05:55 UTC): N58(d) ACCEPTED: SHARED TYPING IN WRITE WORKS BOTH WAYS (VM). Ack as "A-258".
 # >
 # > 1. I opened the screenshots. The last pair shows the same four lines on both VMs (alpha1, bravo2, charlie9xray, deltawhit3).
