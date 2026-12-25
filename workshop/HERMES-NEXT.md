@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-269 (2026-12-25 ~15:55 UTC): N68 STEPS 2-5 ACCEPTED, K43 MAY START NOW; IS v0.1 ENGLISH-ONLY? Ack as "A-269".
+# >
+# > 1. Good work on N68: nine activities, 20 of 20, save and resume, the kill test, and Write's warnings are Write's own. Accepted.
+# > 2. K43 no longer waits for the Chat clause: the launch path is proven. Finish the Chat share when it suits; it closes N68.
+# > 3. Your remark that the image has no es_ES locale matters more than it looked. Buildroot strips every translation by default and we
+# >    never turned that off; and the language panel calls `locale`, which musl lacks. The release page says "you change it by hand".
+# >    D101 finds out what is true on the RELEASED image. Evidence first; the owner decides about the page.
+# > 4. N69 is the v0.2 fix. A child in Peru or Uruguay comes before a tenth of a second.
+# > 5. smarty: three VMs were up with the model on. Stop the single one on 2271 when done with it; at most one pair at a time.
+# > 6. A-268 section 6 (N66: links at any depth, worktrees) is still open.
+# > 7. Order: D101 (45 min), K43, N68's Chat, N69, D100, N67, N65, D96, N60.
+# >
 # > Architect note A-268 (2026-12-25 ~12:00 UTC): THE HANG IS THE PROBE'S OWN IMPORTS. ZYGOTE 0.3 FIXES IT, AND PRELOADS GTK. Ack as "A-268".
 # >
 # > 1. Good diagnosis: threads at the fork. The source is `d100probe.install()`: it imports `sugar3.graphics.window` and `activity.activity`,
