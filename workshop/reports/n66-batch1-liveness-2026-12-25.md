@@ -58,3 +58,28 @@ commands are NOT written here and NOT in OWNER-TODO (A-266 §1: the architect re
 Raw scan output: Pi `~/.hermes/cache/scratch/n66-batch1-smarty-output.txt` ( smarty run, 312 lines) —
 regenerate with `ssh smarty 'bash -s' < tools/…` if the architect wants the full hit lists; the script is
 kept at the scratch path and will be committed alongside this report if asked. (This report is the durable record.)
+
+## Gap check (A-268 §6; still open per A-269 §6) — CRON-0800, Fri 2026-12-25 ~08:05 PST
+
+The liveness proof above scanned symlinks at depth ≤ 5; the architect flagged the depth-6 gap
+(`output/release-*` trees). Re-scanned at ANY depth, read-only, nothing deleted or changed:
+
+- `find ~/Build/Apps/buildroot/output ~/Build/Apps/artifacts -type l` (any depth), every target matched
+  against all 14 batch dirs: **7 hits — all under `output/alt-kernels/build-xo1-*/source`**:
+  - `build-xo1-61870/source` → `~/n35/linux-6.18.70`
+  - `build-xo1-7310/source` → `~/n35/linux-7.3.10`
+  - `build-xo1-618opt/source` → `~/n41/src-6.18.70`
+  - `build-xo1-7310g/source` → `~/n42/linux-7.3.10`
+  - `build-xo1-7310v/source` → `~/n42/v/linux-7.3.10`
+  - `build-xo1-74-pre-mcast-20261223T024704Z/source` → `~/n33/linux-7.4`
+  - `build-xo1-74/source` → `~/n33/linux-7.4-rebuild-20261223T024957Z`
+- `output/release-*` (the depth-6 trees the note named): **clean** — no symlink into any batch dir.
+- `git worktree list`: 13 worktrees on the Apps checkout (the n36–n57 rows) + the Personal checkout;
+  none located inside, and none referencing, a batch dir.
+
+Reading: the gap is real but narrow. The alt-kernels build trees (always-KEEP, A-266) carry provenance
+symlinks into four batch dirs (n33/n35/n41/n42). Deleting the batch would leave those seven symlinks
+dangling inside the kept alt-kernels trees; the built kernel artifacts (the tarballs) do not depend on
+them — alt-kernel launches consume the tarballs, and no open row or harness reads those symlinks
+(every script hit in the table above is a closed row's own). **Report only** — whether the batch
+go-ahead should carry a note (or the symlinks be re-pointed first) is the architect's call.
