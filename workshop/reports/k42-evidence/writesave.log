@@ -1,0 +1,8 @@
+10:02:48 journal baseline: total journal objects: 194
+10:03:03 Write launched via zygote: HIT (act pid 23531, s=13.11s)
+10:03:13 typed marker 'k42m7x9q' into Write
+10:03:17 Stop node box 1056,0 69x69 -> centre 1090,34 -- double-click
+10:03:21 Write window closed via the Frame Stop
+10:03:40 journal after: total journal objects: 195
+10:03:40 NO NEW JOURNAL ENTRY -- save-by-Stop did NOT produce one
+RESULT save-by-stop: NO-NEW-ENTRY

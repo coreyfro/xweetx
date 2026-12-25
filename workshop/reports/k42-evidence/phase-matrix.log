@@ -1,0 +1,87 @@
+09:24:54 === matrix: 4 activities x ([without,with,with,without] x 5), xlaunchtime-timed ===
+09:25:12 launch Calculate without s=16.05 hit=n/a actpid=15495 cpu@mapped=12.75s dlt=0.53s
+09:25:33 launch Calculate with s=12.01 hit=hit actpid=15583 cpu@mapped=10.42s dlt=0.57s
+09:25:54 launch Calculate with s=12.07 hit=hit actpid=15666 cpu@mapped=10.38s dlt=0.57s
+09:26:17 launch Calculate without s=13.68 hit=n/a actpid=15746 cpu@mapped=12.91s dlt=0.53s
+09:26:39 launch Calculate without s=13.61 hit=n/a actpid=15820 cpu@mapped=12.85s dlt=0.52s
+09:27:00 launch Calculate with s=11.97 hit=hit actpid=15901 cpu@mapped=10.32s dlt=0.59s
+09:27:21 launch Calculate with s=12.23 hit=hit actpid=15984 cpu@mapped=10.57s dlt=0.56s
+09:27:44 launch Calculate without s=13.57 hit=n/a actpid=16066 cpu@mapped=12.79s dlt=0.54s
+09:28:07 launch Calculate without s=13.54 hit=n/a actpid=16140 cpu@mapped=12.77s dlt=0.54s
+09:28:28 launch Calculate with s=12.11 hit=hit actpid=16220 cpu@mapped=10.42s dlt=0.54s
+09:28:49 launch Calculate with s=12.05 hit=hit actpid=16303 cpu@mapped=10.44s dlt=0.55s
+09:29:11 launch Calculate without s=13.49 hit=n/a actpid=16383 cpu@mapped=12.73s dlt=0.54s
+09:29:34 launch Calculate without s=13.59 hit=n/a actpid=16457 cpu@mapped=12.82s dlt=0.54s
+09:29:55 launch Calculate with s=12.07 hit=hit actpid=16537 cpu@mapped=10.47s dlt=0.58s
+09:30:16 launch Calculate with s=11.96 hit=hit actpid=16624 cpu@mapped=10.36s dlt=0.58s
+09:30:38 launch Calculate without s=13.60 hit=n/a actpid=16704 cpu@mapped=12.84s dlt=0.55s
+09:31:01 launch Calculate without s=13.81 hit=n/a actpid=16778 cpu@mapped=12.88s dlt=0.53s
+09:31:22 launch Calculate with s=12.12 hit=hit actpid=16858 cpu@mapped=10.48s dlt=0.55s
+09:31:43 launch Calculate with s=12.13 hit=hit actpid=16941 cpu@mapped=10.52s dlt=0.56s
+09:32:05 launch Calculate without s=13.54 hit=n/a actpid=17021 cpu@mapped=12.76s dlt=0.51s
+09:32:13 activity Calculate done
+09:32:30 launch Write without s=15.60 hit=n/a actpid=17097 cpu@mapped=13.96s dlt=0.54s
+09:32:52 launch Write with s=13.05 hit=hit actpid=17196 cpu@mapped=11.38s dlt=0.57s
+09:33:14 launch Write with s=13.08 hit=hit actpid=17298 cpu@mapped=11.45s dlt=0.56s
+09:33:37 launch Write without s=14.59 hit=n/a actpid=17398 cpu@mapped=13.79s dlt=0.54s
+09:34:01 launch Write without s=14.68 hit=n/a actpid=17491 cpu@mapped=13.83s dlt=0.53s
+09:34:23 launch Write with s=13.06 hit=hit actpid=17590 cpu@mapped=11.38s dlt=0.55s
+09:34:45 launch Write with s=13.01 hit=hit actpid=17692 cpu@mapped=11.39s dlt=0.55s
+09:35:09 launch Write without s=15.36 hit=n/a actpid=17791 cpu@mapped=13.96s dlt=0.52s
+09:35:32 launch Write without s=14.68 hit=n/a actpid=17888 cpu@mapped=13.81s dlt=0.51s
+09:35:55 launch Write with s=13.07 hit=hit actpid=17987 cpu@mapped=11.39s dlt=0.57s
+09:36:16 launch Write with s=13.06 hit=hit actpid=18089 cpu@mapped=11.41s dlt=0.57s
+09:36:40 launch Write without s=14.68 hit=n/a actpid=18188 cpu@mapped=13.88s dlt=0.52s
+09:37:04 launch Write without s=14.77 hit=n/a actpid=18281 cpu@mapped=13.92s dlt=0.52s
+09:37:26 launch Write with s=13.06 hit=hit actpid=18380 cpu@mapped=11.39s dlt=0.57s
+09:37:48 launch Write with s=12.99 hit=hit actpid=18482 cpu@mapped=11.37s dlt=0.56s
+09:38:11 launch Write without s=14.61 hit=n/a actpid=18581 cpu@mapped=13.83s dlt=0.53s
+09:38:35 launch Write without s=14.72 hit=n/a actpid=18674 cpu@mapped=13.85s dlt=0.53s
+09:38:57 launch Write with s=13.14 hit=hit actpid=18773 cpu@mapped=11.48s dlt=0.56s
+09:39:19 launch Write with s=13.02 hit=hit actpid=18875 cpu@mapped=11.43s dlt=0.58s
+09:39:42 launch Write without s=14.67 hit=n/a actpid=18974 cpu@mapped=13.85s dlt=0.51s
+09:39:50 activity Write done
+09:40:06 launch Paint without s=14.38 hit=n/a actpid=19069 cpu@mapped=12.77s dlt=0.55s
+09:40:27 launch Paint with s=11.86 hit=hit actpid=19155 cpu@mapped=10.25s dlt=0.60s
+09:40:47 launch Paint with s=11.89 hit=hit actpid=19238 cpu@mapped=10.33s dlt=0.57s
+09:41:10 launch Paint without s=13.50 hit=n/a actpid=19318 cpu@mapped=12.74s dlt=0.54s
+09:41:32 launch Paint without s=13.60 hit=n/a actpid=19392 cpu@mapped=12.78s dlt=0.56s
+09:41:53 launch Paint with s=12.05 hit=hit actpid=19472 cpu@mapped=10.40s dlt=0.57s
+09:42:14 launch Paint with s=11.93 hit=hit actpid=19555 cpu@mapped=10.33s dlt=0.54s
+09:42:36 launch Paint without s=13.48 hit=n/a actpid=19635 cpu@mapped=12.66s dlt=0.54s
+09:42:59 launch Paint without s=13.46 hit=n/a actpid=19709 cpu@mapped=12.63s dlt=0.54s
+09:43:20 launch Paint with s=11.91 hit=hit actpid=19789 cpu@mapped=10.30s dlt=0.56s
+09:43:41 launch Paint with s=12.00 hit=hit actpid=19872 cpu@mapped=10.34s dlt=0.58s
+09:44:03 launch Paint without s=13.56 hit=n/a actpid=19952 cpu@mapped=12.73s dlt=0.55s
+09:44:26 launch Paint without s=13.58 hit=n/a actpid=20026 cpu@mapped=12.76s dlt=0.55s
+09:44:47 launch Paint with s=11.95 hit=hit actpid=20106 cpu@mapped=10.36s dlt=0.58s
+09:45:07 launch Paint with s=11.97 hit=hit actpid=20189 cpu@mapped=10.39s dlt=0.57s
+09:45:30 launch Paint without s=13.82 hit=n/a actpid=20269 cpu@mapped=12.99s dlt=0.54s
+09:45:53 launch Paint without s=13.51 hit=n/a actpid=20344 cpu@mapped=12.74s dlt=0.54s
+09:46:14 launch Paint with s=11.97 hit=hit actpid=20424 cpu@mapped=10.36s dlt=0.56s
+09:46:34 launch Paint with s=11.90 hit=hit actpid=20507 cpu@mapped=10.24s dlt=0.56s
+09:46:57 launch Paint without s=13.52 hit=n/a actpid=20587 cpu@mapped=12.69s dlt=0.56s
+09:47:04 activity Paint done
+09:47:20 launch TurtleBlocks without s=14.04 hit=n/a actpid=20663 cpu@mapped=12.42s dlt=0.51s
+09:47:40 launch TurtleBlocks with s=11.58 hit=hit actpid=20750 cpu@mapped=10.02s dlt=0.56s
+09:48:01 launch TurtleBlocks with s=11.55 hit=hit actpid=20834 cpu@mapped=9.92s dlt=0.55s
+09:48:23 launch TurtleBlocks without s=13.31 hit=n/a actpid=20915 cpu@mapped=12.56s dlt=0.52s
+09:48:46 launch TurtleBlocks without s=13.58 hit=n/a actpid=20990 cpu@mapped=12.84s dlt=0.55s
+09:49:06 launch TurtleBlocks with s=11.53 hit=hit actpid=21071 cpu@mapped=9.96s dlt=0.53s
+09:49:27 launch TurtleBlocks with s=11.77 hit=hit actpid=21155 cpu@mapped=10.15s dlt=0.54s
+09:49:49 launch TurtleBlocks without s=13.30 hit=n/a actpid=21236 cpu@mapped=12.58s dlt=0.54s
+09:50:11 launch TurtleBlocks without s=13.28 hit=n/a actpid=21311 cpu@mapped=12.55s dlt=0.53s
+09:50:32 launch TurtleBlocks with s=11.65 hit=hit actpid=21392 cpu@mapped=10.03s dlt=0.58s
+09:50:53 launch TurtleBlocks with s=11.74 hit=hit actpid=21477 cpu@mapped=10.12s dlt=0.58s
+09:51:15 launch TurtleBlocks without s=13.26 hit=n/a actpid=21558 cpu@mapped=12.51s dlt=0.53s
+09:51:37 launch TurtleBlocks without s=13.24 hit=n/a actpid=21633 cpu@mapped=12.44s dlt=0.55s
+09:51:58 launch TurtleBlocks with s=11.60 hit=hit actpid=21714 cpu@mapped=9.97s dlt=0.57s
+09:52:19 launch TurtleBlocks with s=11.72 hit=hit actpid=21798 cpu@mapped=10.15s dlt=0.56s
+09:52:41 launch TurtleBlocks without s=13.23 hit=n/a actpid=21879 cpu@mapped=12.49s dlt=0.53s
+09:53:03 launch TurtleBlocks without s=13.31 hit=n/a actpid=21954 cpu@mapped=12.50s dlt=0.55s
+09:53:24 launch TurtleBlocks with s=11.56 hit=hit actpid=22035 cpu@mapped=9.99s dlt=0.57s
+09:53:44 launch TurtleBlocks with s=11.44 hit=hit actpid=22119 cpu@mapped=9.89s dlt=0.56s
+09:54:06 launch TurtleBlocks without s=13.26 hit=n/a actpid=22200 cpu@mapped=12.45s dlt=0.54s
+09:54:14 activity TurtleBlocks done
+09:54:14 MATRIX DONE: 80 ok rows
+MATRIX_EXIT=0
