@@ -1,0 +1,4 @@
+usr/share/sugar/activities/Maze.activity/locale/km/LC_MESSAGES/vu.lux.olpc.Maze.mo
+usr/share/sugar/activities/Maze.activity/locale/sr/LC_MESSAGES/vu.lux.olpc.Maze.mo
+usr/share/sugar/activities/Paint.activity/locale/pseudo/LC_MESSAGES/org.laptop.Oficina.mo
+usr/share/sugar/activities/TurtleBlocks.activity/locale/tr/LC_MESSAGES/org.laptop.TurtleArtActivity.mo

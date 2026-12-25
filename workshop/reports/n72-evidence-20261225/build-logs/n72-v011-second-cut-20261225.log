@@ -1,0 +1,395 @@
+=== N72 launch 2026-12-25T20:08:15Z head=c132111fa73cbead542c38b9e91120afd7794ba3 flavour=v02chat REINSTALL=maze,paint,turtleart ===
+tree: 2026.02.3 at /home/redacted/Build/Apps/buildroot
+ok:      0001-arch-arm-pj4-mmp3-has-thumb2-and-neon.patch (already applied)
+ok:      0002-package-python-gobject-enable-pycairo-when-selected.patch (already applied)
+ok:      0003-package-vte-allow-musl-drop-gl-dependency.patch (already applied)
+ok:      0004-package-vte-musl-W_EXITCODE-shim.patch (already applied)
+ok:      0005-package-vte-turn-off-vala-bindings.patch (already applied)
+ok:      0006-package-python3-add-an-lto-option.patch (already applied)
+OK: the tree carries the full XWEETX patch set
+mode: shared, -j4, MemoryMax=4G, 10 GB available
+  GEN     /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/Makefile
+#
+# configuration written to /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config
+#
+  GEN     /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/Makefile
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4914:warning: override: reassigning to symbol BR2_PACKAGE_PYTHON3
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4925:warning: override: reassigning to symbol BR2_PACKAGE_GL_NONE
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4929:warning: override: reassigning to symbol BR2_TARGET_ROOTFS_TAR
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4932:warning: override: reassigning to symbol BR2_PACKAGE_DEJAVU
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4937:warning: override: reassigning to symbol BR2_PACKAGE_SUGAR3
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4938:warning: override: reassigning to symbol BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4939:warning: override: reassigning to symbol BR2_PACKAGE_SUGAR3_DATASTORE
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4940:warning: override: reassigning to symbol BR2_PACKAGE_SUGAR3_ARTWORK
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4947:warning: override: reassigning to symbol BR2_PACKAGE_TELEPATHY_MISSION_CONTROL
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4948:warning: override: reassigning to symbol BR2_PACKAGE_TELEPATHY_SALUT
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4949:warning: override: reassigning to symbol BR2_PACKAGE_TELEPATHY_GABBLE
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4985:warning: override: reassigning to symbol BR2_PACKAGE_LIBSOUP3
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4992:warning: override: reassigning to symbol BR2_PACKAGE_LIBXKLAVIER
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4994:warning: override: reassigning to symbol BR2_PACKAGE_GSTREAMER1
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5001:warning: override: reassigning to symbol BR2_PACKAGE_PYTHON2
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5002:warning: override: reassigning to symbol BR2_PACKAGE_LIBGTK2
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5003:warning: override: reassigning to symbol BR2_PACKAGE_GCONF_LEGACY
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5011:warning: override: reassigning to symbol BR2_PACKAGE_OPENSSH
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5026:warning: override: reassigning to symbol BR2_PACKAGE_HOST_GENIMAGE
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5031:warning: override: reassigning to symbol BR2_ROOTFS_POST_BUILD_SCRIPT_ARGS
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5042:warning: override: reassigning to symbol BR2_PACKAGE_CA_CERTIFICATES
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5047:warning: override: reassigning to symbol BR2_PACKAGE_XLIB_LIBXTST
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5057:warning: override: reassigning to symbol BR2_PACKAGE_ESPEAK_NG
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5065:warning: override: reassigning to symbol BR2_PACKAGE_VTE
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5084:warning: override: reassigning to symbol BR2_PACKAGE_POPPLER
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5089:warning: override: reassigning to symbol BR2_PACKAGE_SHARED_MIME_INFO
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5094:warning: override: reassigning to symbol BR2_PACKAGE_PYTHON_PYCAIRO
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5107:warning: override: reassigning to symbol BR2_PACKAGE_GSF
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5108:warning: override: reassigning to symbol BR2_PACKAGE_WV
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5111:warning: override: reassigning to symbol BR2_PACKAGE_LIBXSLT
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5112:warning: override: reassigning to symbol BR2_PACKAGE_JPEG
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5114:warning: override: reassigning to symbol BR2_PACKAGE_BOOST
+#
+# configuration written to /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config
+#
+Running as unit: run-p722454-i38527241.scope; invocation ID: df48f4c1c8484642b23c7a283e26b280
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-maze-v32/.stamp_installed
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-maze-v32/.stamp_staging_installed
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-maze-v32/.stamp_target_installed
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-maze-v32/.stamp_images_installed
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-maze-v32/.stamp_host_installed
+/usr/bin/make -j1  O=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat HOSTCC="/usr/bin/gcc" HOSTCXX="/usr/bin/g++" syncconfig
+  GEN     /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/Makefile
+[7m>>> sugar-activity-maze v32 Installing to target[27m
+/home/redacted/Build/Apps/xweetx/package/olpc-install-activity.sh /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-maze-v32 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host
+olpc-install-activity: Maze (vu.lux.olpc.Maze) -> /usr/share/sugar/activities/Maze.activity
+comm: /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-maze-v32/.files-list.before: No such file or directory
+comm: /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-maze-v32/.files-list-staging.before: No such file or directory
+comm: /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-maze-v32/.files-list-images.before: No such file or directory
+comm: /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-maze-v32/.files-list-host.before: No such file or directory
+Running as unit: run-p723456-i38531317.scope; invocation ID: 6cf1e5df024f47cd805217c0ee5e25e3
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-paint-v72/.stamp_installed
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-paint-v72/.stamp_staging_installed
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-paint-v72/.stamp_target_installed
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-paint-v72/.stamp_images_installed
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-paint-v72/.stamp_host_installed
+[7m>>> sugar-activity-paint v72 Installing to target[27m
+/home/redacted/Build/Apps/xweetx/package/olpc-install-activity.sh /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-paint-v72 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host
+olpc-install-activity: Paint (org.laptop.Oficina) -> /usr/share/sugar/activities/Paint.activity
+/usr/bin/install -D -m 0755 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-paint-v72/fill/xo_py3/_fill.so /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/activities/Paint.activity/fill/xo_py3/_fill.so
+touch /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/activities/Paint.activity/fill/xo_py3/__init__.py
+comm: /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-paint-v72/.files-list.before: No such file or directory
+comm: /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-paint-v72/.files-list-staging.before: No such file or directory
+comm: /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-paint-v72/.files-list-images.before: No such file or directory
+comm: /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-paint-v72/.files-list-host.before: No such file or directory
+Running as unit: run-p724819-i38531361.scope; invocation ID: f6a8c25aff324a348e7a6fde26a59b48
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-turtleart-v220/.stamp_installed
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-turtleart-v220/.stamp_staging_installed
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-turtleart-v220/.stamp_target_installed
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-turtleart-v220/.stamp_images_installed
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-turtleart-v220/.stamp_host_installed
+[7m>>> sugar-activity-turtleart v220 Installing to target[27m
+/home/redacted/Build/Apps/xweetx/package/olpc-install-activity.sh /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-turtleart-v220 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/tablock.py:378: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+  if self.spr is not None and self.status is not 'collapsed':
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/tablock.py:383: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+  if self.spr is not None and self.status is not 'collapsed':
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/tautils.py:756: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+  if blk == top and blk.name[0:3] is not 'def':
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/tawindow.py:3958: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+  if self.nick is not None and self.nick is not '':
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/tawindow.py:5010: SyntaxWarning: "is" with 'str' literal. Did you mean "=="?
+  if d2type is 'flow' and dock2n is 0:
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/tawindow.py:5010: SyntaxWarning: "is" with 'int' literal. Did you mean "=="?
+  if d2type is 'flow' and dock2n is 0:
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/tawindow.py:5020: SyntaxWarning: "is not" with 'str' literal. Did you mean "!="?
+  elif d2type is not 'number' or dock2n is not 0:
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/activities/TurtleBlocks.activity/TurtleArt/tawindow.py:5020: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+  elif d2type is not 'number' or dock2n is not 0:
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/activities/TurtleBlocks.activity/plugins/rfid/rfid.py:38: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  REGEXP_SERUSB = '\/org\/freedesktop\/Hal\/devices\/usb_device['\
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/activities/TurtleBlocks.activity/plugins/rfid/rfidrweusb.py:13: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  REGEXP_SERUSB = '\/org\/freedesktop\/Hal\/devices\/usb_device['\
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/activities/TurtleBlocks.activity/plugins/rfid/rfidrweusb.py:173: SyntaxWarning: "is not" with 'int' literal. Did you mean "!="?
+  if resp.__len__() is not 6 or resp in self.tags:
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/activities/TurtleBlocks.activity/plugins/rfid/tis2000.py:13: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  REGEXP_SERUSB = '\/org\/freedesktop\/Hal\/devices\/usb_device['\
+olpc-install-activity: TurtleBlocks: some files did not byte-compile (left as source)
+olpc-install-activity: TurtleBlocks (org.laptop.TurtleArtActivity) -> /usr/share/sugar/activities/TurtleBlocks.activity
+comm: /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-turtleart-v220/.files-list.before: No such file or directory
+comm: /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-turtleart-v220/.files-list-staging.before: No such file or directory
+comm: /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-turtleart-v220/.files-list-images.before: No such file or directory
+comm: /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar-activity-turtleart-v220/.files-list-host.before: No such file or directory
+Running as unit: run-p727454-i38531365.scope; invocation ID: 2fc187176919455a9b5d6a2ed129a08a
+[7m>>>   Finalizing host directory[27m
+[7m>>>   Finalizing target directory[27m
+if [ -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/glib-2.0/schemas ]; then mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot/usr/share/glib-2.0/schemas && find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/glib-2.0/schemas -maxdepth 1 -type f \( -name '*.xml' -o -name '*.override' \) -exec install -m 0644 -t /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot/usr/share/glib-2.0/schemas {} + ; fi
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/etc/meson
+sed -e "s%@TARGET_CFLAGS@%'-D_LARGEFILE_SOURCE', '-D_LARGEFILE64_SOURCE', '-D_FILE_OFFSET_BITS=64', '-O2', '-g0'@PKG_TARGET_CFLAGS@%g" -e "s%@TARGET_LDFLAGS@%'-ztext'@PKG_TARGET_LDFLAGS@%g" -e "s%@TARGET_CXXFLAGS@%'-D_LARGEFILE_SOURCE', '-D_LARGEFILE64_SOURCE', '-D_FILE_OFFSET_BITS=64', '-O2', '-g0'@PKG_TARGET_CXXFLAGS@%g" -e "s%@TARGET_FCFLAGS@%'-O2', '-g0'@PKG_TARGET_FCFLAGS@%g"         -e "s%@TARGET_CC@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc%g" -e "s%@TARGET_CXX@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-g++%g" -e "s%@TARGET_AR@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc-ar%g" -e "s%@TARGET_FC@%/bin/false%g" -e "s%@TARGET_STRIP@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-strip%g" -e "s%@TARGET_ARCH@%x86%g" -e "s%@TARGET_CPU@%%g" -e "s%@TARGET_ENDIAN@%little%g" -e "s%@TARGET_FCFLAGS@%%g" -e "s%@TARGET_CFLAGS@%%g" -e "s%@TARGET_LDFLAGS@%%g" -e "s%@TARGET_CXXFLAGS@%%g" -e "s%@BR2_CMAKE@%/usr/bin/cmake%g" -e "s%@PKGCONF_HOST_BINARY@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/pkgconf%g" -e "s%@HOST_DIR@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host%g" -e "s%@STAGING_DIR@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot%g" -e "s%@STATIC@%false%g" /home/redacted/Build/Apps/buildroot/support/misc/cross-compilation.conf.in > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/etc/meson/cross-compilation.conf.in
+sed         -e "s%@TARGET_CC@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc%g" -e "s%@TARGET_CXX@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-g++%g" -e "s%@TARGET_AR@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc-ar%g" -e "s%@TARGET_FC@%/bin/false%g" -e "s%@TARGET_STRIP@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-strip%g" -e "s%@TARGET_ARCH@%x86%g" -e "s%@TARGET_CPU@%%g" -e "s%@TARGET_ENDIAN@%little%g" -e "s%@TARGET_FCFLAGS@%'-O2', '-g0'%g" -e "s%@TARGET_CFLAGS@%'-D_LARGEFILE_SOURCE', '-D_LARGEFILE64_SOURCE', '-D_FILE_OFFSET_BITS=64', '-O2', '-g0'%g" -e "s%@TARGET_LDFLAGS@%'-ztext'%g" -e "s%@TARGET_CXXFLAGS@%'-D_LARGEFILE_SOURCE', '-D_LARGEFILE64_SOURCE', '-D_FILE_OFFSET_BITS=64', '-O2', '-g0'%g" -e "s%@BR2_CMAKE@%/usr/bin/cmake%g" -e "s%@PKGCONF_HOST_BINARY@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/pkgconf%g" -e "s%@HOST_DIR@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host%g" -e "s%@STAGING_DIR@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot%g" -e "s%@STATIC@%false%g" /home/redacted/Build/Apps/buildroot/support/misc/cross-compilation.conf.in > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/etc/meson/cross-compilation.conf
+/usr/bin/sed -i -e '/# GENERIC_SERIAL$/s~^.*#~tty2::respawn:/sbin/getty -L  tty2 0 vt100 #~' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/inittab
+/usr/bin/sed -i -e '/^#.*-o remount,rw \/$/s~^#\+~~' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/inittab
+if grep -q CONFIG_ASH=y /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/busybox-1.37.0/.config; then grep -qsE '^/bin/ash$' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/shells || echo "/bin/ash" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/shells; fi
+if grep -q CONFIG_HUSH=y /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/busybox-1.37.0/.config; then grep -qsE '^/bin/hush$' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/shells || echo "/bin/hush" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/shells; fi
+# Remove any existing certificates under /etc/ssl/certs
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/ssl/certs/*
+# Create symlinks to certificates under /etc/ssl/certs
+# and generate the bundle
+cd /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target ; for i in `find usr/share/ca-certificates -name "*.crt" | LC_COLLATE=C sort` ; do ln -sf ../../../$i etc/ssl/certs/`basename ${i} .crt`.pem ; cat $i ; done >/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/ca-certificates.crt
+# Create symlinks to the certificates by their hash values
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/c_rehash /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/ssl/certs
+Doing /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/ssl/certs
+# Install the certificates bundle
+/usr/bin/install -D -m 644 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/ca-certificates.crt /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/ssl/certs/ca-certificates.crt
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/udevadm hwdb --update --usr --root /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target
+find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share \( -iname "*.gir" -o -iname \*.rnc \) -delete
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/glib-2.0/schemas/*.xml /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/glib-2.0/schemas/*.dtd
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/glib-compile-schemas /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot/usr/share/glib-2.0/schemas --targetdir=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/glib-2.0/schemas
+Warning: Schema “org.gnome.system.locale” has path “/system/locale/”.  Paths starting with “/apps/”, “/desktop/” or “/system/” are deprecated.
+Warning: Schema “org.gnome.system.proxy” has path “/system/proxy/”.  Paths starting with “/apps/”, “/desktop/” or “/system/” are deprecated.
+Warning: Schema “org.gnome.system.proxy.http” has path “/system/proxy/http/”.  Paths starting with “/apps/”, “/desktop/” or “/system/” are deprecated.
+Warning: Schema “org.gnome.system.proxy.https” has path “/system/proxy/https/”.  Paths starting with “/apps/”, “/desktop/” or “/system/” are deprecated.
+Warning: Schema “org.gnome.system.proxy.ftp” has path “/system/proxy/ftp/”.  Paths starting with “/apps/”, “/desktop/” or “/system/” are deprecated.
+Warning: Schema “org.gnome.system.proxy.socks” has path “/system/proxy/socks/”.  Paths starting with “/apps/”, “/desktop/” or “/system/” are deprecated.
+[ ! -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/icons ] || find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/icons -maxdepth 1 -mindepth 1 -type d -exec /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/gtk-update-icon-cache {} \;
+gtk-update-icon-cache: No theme index file.
+gtk-update-icon-cache: No theme index file.
+PYTHONPATH="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot/usr/lib/python3.14/" /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/python3.14 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/python3-3.14.5/Lib/compileall.py -q -b -s /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target -p / /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14
+find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14 -name '*.py'  -print0 | xargs -0 --no-run-if-empty rm -f
+find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14 -name '*.opt-1.pyc' -print0 -o -name '*.opt-2.pyc' -print0 | xargs -0 --no-run-if-empty rm -f
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc
+echo "xo" > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/hostname
+/usr/bin/sed -i -e '$a \127.0.1.1\txo' -e '/^127.0.1.1/d' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/hosts
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc
+echo "BEETX" > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/issue
+/usr/bin/sed -i -e s,^root:[^:]*:,root:"`/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/mkpasswd -m "sha-256" "olpc"`":, /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/shadow
+grep -qsE '^/bin/sh$' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/shells || echo "/bin/sh" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/shells
+if [ -x /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/sbin/swapon -a -x /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/sbin/swapoff ]; then /usr/bin/sed -i -e '/^#.*\/sbin\/swap/s/^#\+[[:blank:]]*//' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/inittab; else /usr/bin/sed -i -e '/^[^#].*\/sbin\/swap/s/^/#/' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/inittab; fi
+if test -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/lib/modules/`MAKEFLAGS='--no-print-directory' /usr/bin/make -j4 HOSTCC="/usr/bin/gcc -O2 -isystem /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/include -L/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/lib -Wl,-rpath,/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/lib" ARCH=i386 KCFLAGS="-Wno-attribute-alias" INSTALL_MOD_PATH=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target CROSS_COMPILE="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-" WERROR=0 REGENERATE_PARSERS=1 DEPMOD=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin/depmod INSTALL_MOD_STRIP=1 -C /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/linux-6.18.70 --no-print-directory -s kernelrelease 2>/dev/null` && grep -q "CONFIG_MODULES=y" /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/linux-6.18.70/.config; then /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin/depmod -a -b /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target `MAKEFLAGS='--no-print-directory' /usr/bin/make -j4 HOSTCC="/usr/bin/gcc -O2 -isystem /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/include -L/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/lib -Wl,-rpath,/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/lib" ARCH=i386 KCFLAGS="-Wno-attribute-alias" INSTALL_MOD_PATH=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target CROSS_COMPILE="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-" WERROR=0 REGENERATE_PARSERS=1 DEPMOD=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin/depmod INSTALL_MOD_STRIP=1 -C /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/linux-6.18.70 --no-print-directory -s kernelrelease 2>/dev/null`; fi
+grep -q 'libpixbufloader-svg.so' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache || printf '%s\n' '"/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-svg.so"' '"svg" 6 "gdk-pixbuf" "Scalable Vector Graphics" "LGPL"' '"image/svg+xml" "image/svg" "image/svg-xml" "image/vnd.adobe.svg+xml" "text/xml-svg" "image/svg+xml-compressed" ""' '"svg" "svgz" "svg.gz" ""' '" <svg" "*    " 100' '" <!DOCTYPE svg" "*             " 100' '' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache
+printf '%s\n' C ach af ak am an ar ayc az be be@latin bg bi bm bn bn_IN bo br bs ca cs cy da de dz el en en_GB en_US eo es et eu fa fa_AF ff fi fil fo fr fur fy ga gd gl gn gu gug ha he hi hr ht hu hus hy ibo id ig is it ja ka kab kk km kn ko kos ku kw ky lb lg ln lo lt lv mg mi miq mk ml mn mr ms mt mvo my nah nb ne nl nn or pa pap pbs pl ps pt pt_BR quz rm ro ru rw sah si sk sl sm so son sq sr st sv sw ta te th ti tk to tr tzm ug uk ur vi yo zh_CN zh_TW zu locale-archive > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/locales.nopurge
+for dir in /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/X11/locale /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/locale; do if [ ! -d $dir ]; then continue; fi; for langdir in $dir/*; do if [ -e "${langdir}" ]; then grep -qx "${langdir##*/}" /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/locales.nopurge || rm -rf $langdir; fi done; done
+if [ -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/X11/locale ]; then for lang in C ach af ak am an ar ayc az be be@latin bg bi bm bn bn_IN bo br bs ca cs cy da de dz el en en_GB en_US eo es et eu fa fa_AF ff fi fil fo fr fur fy ga gd gl gn gu gug ha he hi hr ht hu hus hy ibo id ig is it ja ka kab kk km kn ko kos ku kw ky lb lg ln lo lt lv mg mi miq mk ml mn mr ms mt mvo my nah nb ne nl nn or pa pap pbs pl ps pt pt_BR quz rm ro ru rw sah si sk sl sm so son sq sr st sv sw ta te th ti tk to tr tzm ug uk ur vi yo zh_CN zh_TW zu; do if [ -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/X11/locale/$lang/XLC_LOCALE ]; then echo "$lang/XLC_LOCALE: $lang"; fi done > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/X11/locale/locale.dir; fi
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/include /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/aclocal \
+	/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/pkgconfig /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/pkgconfig \
+	/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/cmake /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/cmake \
+	/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/rpm /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/doc
+find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/{lib,share}/ -name '*.cmake' -print0 | xargs -0 rm -f
+find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/lib/ /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/ /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/libexec/ \
+	\( -name '*.a' -o -name '*.la' -o -name '*.prl' \) -print0 | xargs -0 rm -f
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/gdb
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/bash-completion
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/bash_completion.d
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/zsh
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/man /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/man
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/info /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/info
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/doc /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/doc
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/gtk-doc
+rmdir /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share 2>/dev/null || true
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/lib/debug /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/debug
+find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target   -type f \( -perm /111 -o -name '*.so*' \) -not \( -name 'libpthread*.so*' -o -name 'ld-*.so*' -o -name '*.ko' \) -print0 | xargs -0 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-strip --remove-section=.comment --remove-section=.note 2>/dev/null || true
+find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target   \( -name 'ld-*.so*' -o -name 'libpthread*.so*' \) -print0 | xargs -0 -r /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-strip --remove-section=.comment --remove-section=.note --strip-debug 2>/dev/null || true
+test -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/ld.so.conf && \
+	{ echo "ERROR: we shouldn't have a /etc/ld.so.conf file"; exit 1; } || true
+test -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/ld.so.conf.d && \
+	{ echo "ERROR: we shouldn't have a /etc/ld.so.conf.d directory"; exit 1; } || true
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc
+( \
+	echo "NAME=Buildroot"; \
+	echo "VERSION=2026.02.3-dirty"; \
+	echo "ID=buildroot"; \
+	echo "VERSION_ID=2026.02.3"; \
+	echo "PRETTY_NAME=\"Buildroot 2026.02.3\"" \
+) >  /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/os-release
+ln -sf ../usr/lib/os-release /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc
+[7m>>>   Sanitizing RPATH in target tree[27m
+PARALLEL_JOBS=4 \
+	PER_PACKAGE_DIR=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/per-package \
+	/home/redacted/Build/Apps/buildroot/support/scripts/fix-rpath target
+[7m>>>   Sanity check in overlays /home/redacted/Build/Apps/xweetx/board/common/rootfs-overlay[27m
+support/scripts/check-merged \
+	-t overlay \
+	 \
+	 \
+	/home/redacted/Build/Apps/xweetx/board/common/rootfs-overlay
+[7m>>>   Copying overlay /home/redacted/Build/Apps/xweetx/board/common/rootfs-overlay[27m
+[7m>>>   Executing post-build script /home/redacted/Build/Apps/xweetx/board/common/post-build.sh[27m
+fix-catalogs: usr/share/sugar/activities/Maze.activity/locale/km/LC_MESSAGES/vu.lux.olpc.Maze.mo: header restored
+fix-catalogs: usr/share/sugar/activities/Maze.activity/locale/sr/LC_MESSAGES/vu.lux.olpc.Maze.mo: header restored
+fix-catalogs: usr/share/sugar/activities/Paint.activity/locale/pseudo/LC_MESSAGES/org.laptop.Oficina.mo: header restored
+fix-catalogs: usr/share/sugar/activities/TurtleBlocks.activity/locale/tr/LC_MESSAGES/org.laptop.TurtleArtActivity.mo: header restored
+fix-catalogs: 1039 translations checked, 4 repaired
+touch /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr
+[7m>>>   Generating root filesystems common tables[27m
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs
+printf '   	avahi -1 avahi -1 * - - -\n 	chrony -1 chrony -1 * /run/chrony - - Time daemon\n 	dbus -1 dbus -1 * /run/dbus - dbus DBus messagebus user\n 	sshd -1 sshd -1 * /var/empty - - SSH drop priv user\n 	- - input -1 * - - - Input device group\n	- - kvm -1 * - - - kvm nodes\n	- - sgx -1 * - - - SGX device nodes\n\n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_users_table.txt
+cat /home/redacted/Build/Apps/xweetx/board/common/users.table >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_users_table.txt
+printf '   	/bin/busybox                     f 4755 0  0 - - - - -\n 	/var/lib/chrony d 755 chrony chrony - - - - -\n 	/usr/libexec/dbus-daemon-launch-helper f 4750 0 dbus - - - - -\n 	/var/empty d 755 root root - - - - -\n\n' > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_devices_table.txt
+cat system/device_table.txt >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_devices_table.txt
+[7m>>>   Generating filesystem image rootfs.ext2[27m
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2
+rsync -auH --exclude=/THIS_IS_NOT_YOUR_ROOT_FILESYSTEM /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/ /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target
+echo '#!/bin/sh' > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+echo "set -e" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+echo "chown -h -R 0:0 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+PATH="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin:/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin:/usr/local/bin:/usr/bin:/bin:/usr/games" /home/redacted/Build/Apps/buildroot/support/scripts/mkusers /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_users_table.txt /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+echo "/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/makedevs -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_devices_table.txt /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+printf '   	rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target/usr/lib/udev/hwdb.d/ /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target/etc/udev/hwdb.d/\n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+echo "find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target/run/ -mindepth 1 -prune -print0 | xargs -0r rm -rf --" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+echo "find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target/tmp/ -mindepth 1 -prune -print0 | xargs -0r rm -rf --" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+printf '   \n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+printf '   \n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+printf '   	rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images/rootfs.ext2\n	/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin/mkfs.ext4 -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target -N 0 -m 5 -L "xo1-root" -I 256 -O ^64bit /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images/rootfs.ext2 "1536M" || { ret=$?; echo "*** Maybe you need to increase the filesystem size (BR2_TARGET_ROOTFS_EXT2_SIZE)" 1>&2; exit $ret; }\n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+chmod a+x /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+PATH="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin:/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin:/usr/local/bin:/usr/bin:/bin:/usr/games" FAKEROOTDONTTRYCHOWN=1 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/fakeroot -- /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+rootdir=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target
+table='/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_devices_table.txt'
+mke2fs 1.47.3 (8-Jul-2025)
+Creating regular file /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images/rootfs.ext2
+64-bit filesystem support is not enabled.  The larger fields afforded by this feature enable full-strength checksumming.  Pass -O 64bit to rectify.
+Creating filesystem with 393216 4k blocks and 98304 inodes
+Filesystem UUID: fbb86098-9c76-4cc4-89af-4646ac50b767
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912
+
+Allocating group tables:  0/12     done                            
+Writing inode tables:  0/12     done                            
+Creating journal (8192 blocks): done
+Copying files into the device: done
+Writing superblocks and filesystem accounting information:  0/12     done
+
+ln -sf rootfs.ext2 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images/rootfs.ext4
+[7m>>>   Generating filesystem image rootfs.tar[27m
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar
+rsync -auH --exclude=/THIS_IS_NOT_YOUR_ROOT_FILESYSTEM /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/ /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target
+echo '#!/bin/sh' > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+echo "set -e" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+echo "chown -h -R 0:0 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+PATH="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin:/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin:/usr/local/bin:/usr/bin:/bin:/usr/games" /home/redacted/Build/Apps/buildroot/support/scripts/mkusers /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_users_table.txt /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+echo "/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/makedevs -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_devices_table.txt /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+printf '   	rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target/usr/lib/udev/hwdb.d/ /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target/etc/udev/hwdb.d/\n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+echo "find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target/run/ -mindepth 1 -prune -print0 | xargs -0r rm -rf --" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+echo "find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target/tmp/ -mindepth 1 -prune -print0 | xargs -0r rm -rf --" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+printf '   \n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+printf '   \n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+printf '   	(cd /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target; find -print0 | LC_ALL=C sort -z | tar  --pax-option=exthdr.name=%%d/PaxHeaders/%%f,atime:=0,ctime:=0 -cf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images/rootfs.tar --null --xattrs-include='\''*'\'' --no-recursion -T - --numeric-owner)\n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+chmod a+x /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+PATH="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin:/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin:/usr/local/bin:/usr/bin:/bin:/usr/games" FAKEROOTDONTTRYCHOWN=1 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/fakeroot -- /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+rootdir=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target
+table='/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_devices_table.txt'
+[7m>>>   Executing post-image script /home/redacted/Build/Apps/xweetx/board/common/post-image.sh[27m
+test-languages: 155 choices, 733 translations, 0 faults
+xo1: scanned 634 ELF files; SSE problems: 0; half-float imports: 0; 3DNow! instructions: 0
+PASS
+import probe: OK
+chat-stack probe: OK (output/xo1-v02chat/target/usr/lib/telepathy/gabble-0)
+ssl probe: OK, OpenSSL 3.6.2 7 Apr 2026
+kernel config check ok (output/xo1-v02chat/build/linux-6.18.70/.config): MSR, IOPL/IOPERM, DEVMEM, STRICT_DEVMEM on; IO_STRICT off
+kernel-xo1-74.tar: OK
+alt-kernel-slot-check: landed slot OK: k74 (FIRST_CLASS "618 74", modules 7.4.0-olpcmodern-k74)
+debugfs 1.47.3 (8-Jul-2025)
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/crypto
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas_tf
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/lib
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/lib/crypto
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/net
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv4
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv6
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/net/mac80211
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/updates
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/crypto/ccm.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/crypto/ccm.ko
+Allocated inode: 11636
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/crypto/ctr.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/crypto/ctr.ko
+Allocated inode: 11637
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/crypto/gcm.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/crypto/gcm.ko
+Allocated inode: 11638
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas/libertas.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas/libertas.ko
+Allocated inode: 11639
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas_tf/libertas_tf.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas_tf/libertas_tf.ko
+Allocated inode: 11640
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas_tf/libertas_tf_usb.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas_tf/libertas_tf_usb.ko
+Allocated inode: 11641
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas/usb8xxx.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas/usb8xxx.ko
+Allocated inode: 11642
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/lib/crypto/libarc4.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/lib/crypto/libarc4.ko
+Allocated inode: 11643
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv4/ip_tunnel.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv4/ip_tunnel.ko
+Allocated inode: 11644
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv4/tunnel4.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv4/tunnel4.ko
+Allocated inode: 11645
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv6/sit.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv6/sit.ko
+Allocated inode: 11646
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/net/mac80211/mac80211.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/net/mac80211/mac80211.ko
+Allocated inode: 11647
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.alias /lib/modules/7.4.0-olpcmodern-k74/modules.alias
+Allocated inode: 11648
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.alias.bin /lib/modules/7.4.0-olpcmodern-k74/modules.alias.bin
+Allocated inode: 11649
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.builtin /lib/modules/7.4.0-olpcmodern-k74/modules.builtin
+Allocated inode: 11650
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.builtin.alias.bin /lib/modules/7.4.0-olpcmodern-k74/modules.builtin.alias.bin
+Allocated inode: 11651
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.builtin.bin /lib/modules/7.4.0-olpcmodern-k74/modules.builtin.bin
+Allocated inode: 11652
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.builtin.modinfo /lib/modules/7.4.0-olpcmodern-k74/modules.builtin.modinfo
+Allocated inode: 11653
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.dep /lib/modules/7.4.0-olpcmodern-k74/modules.dep
+Allocated inode: 11654
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.dep.bin /lib/modules/7.4.0-olpcmodern-k74/modules.dep.bin
+Allocated inode: 11655
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.devname /lib/modules/7.4.0-olpcmodern-k74/modules.devname
+Allocated inode: 11656
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.order /lib/modules/7.4.0-olpcmodern-k74/modules.order
+Allocated inode: 11657
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.softdep /lib/modules/7.4.0-olpcmodern-k74/modules.softdep
+Allocated inode: 11658
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.symbols /lib/modules/7.4.0-olpcmodern-k74/modules.symbols
+Allocated inode: 11659
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.symbols.bin /lib/modules/7.4.0-olpcmodern-k74/modules.symbols.bin
+Allocated inode: 11660
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.weakdep /lib/modules/7.4.0-olpcmodern-k74/modules.weakdep
+Allocated inode: 11661
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/updates/olpc_dcon.ko /lib/modules/7.4.0-olpcmodern-k74/updates/olpc_dcon.ko
+Allocated inode: 11662
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/.xo-tag /lib/modules/7.4.0-olpcmodern-k74/.xo-tag
+Allocated inode: 11663
+e2fsck 1.47.3 (8-Jul-2025)
+N31: k74 (7.x) -> bzalt.xo1 + k74.xo1; /lib/modules/7.4.0-olpcmodern-k74 (28 files) injected into the rootfs
+note: /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/boot.vfat absent (pre-genimage?) - vfat check skipped
+PASS: check-no-keys: ALL PASS (1 workdir(s), 1 checked)
+INFO: cmd: "rm -rf "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp"/*" (stderr):
+INFO: cmd: "mkdir -p "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp"" (stderr):
+INFO: cmd: "cp -a "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/root" "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root"" (stderr):
+INFO: cmd: "mv "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/home" "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/mp-home"" (stderr):
+INFO: cmd: "mkdir "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/home"" (stderr):
+INFO: cmd: "chmod --reference="/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/mp-home" "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/home"" (stderr):
+INFO: cmd: "chown --reference="/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/mp-home" "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/home"" (stderr):
+INFO: cmd: "find '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root' -depth -type d -printf '%P\0' | xargs -0 -I {} touch -r '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/root/{}' '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/{}'" (stderr):
+INFO: cmd: "mkdir -p "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat"" (stderr):
+INFO: vfat(boot.vfat): cmd: "mkdosfs -F 32 -s 1 -n 'XOBOOT' '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/boot.vfat'" (stderr):
+INFO: vfat(boot.vfat): adding file 'boot' as 'boot' ...
+INFO: vfat(boot.vfat): cmd: "MTOOLS_SKIP_CHECK=1 mcopy -sp -i '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/boot.vfat' '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/input/boot' '::'" (stderr):
+INFO: ext4(xo-home.ext4): cmd: "mke2fs -t ext4 -I 256 -E 'root_owner=0:0,lazy_itable_init=0,lazy_journal_init=0' -O '^large_file' -O '^huge_file' -d '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/mp-home'  -L 'xo-home'  '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/xo-home.ext4' 262144k" (stderr):
+mke2fs 1.47.3 (8-Jul-2025)
+INFO: ext4(xo-home.ext4): cmd: "e2fsck -pvfD '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/xo-home.ext4'" (stderr):
+INFO: hdimage(beetx-v02chat-xo1.img): adding primary partition 'boot' (in MBR) from 'boot.vfat' ...
+INFO: hdimage(beetx-v02chat-xo1.img): adding primary partition 'xo1-root' (in MBR) from 'xo1-rootfs.ext4' ...
+INFO: hdimage(beetx-v02chat-xo1.img): adding primary partition 'home' (in MBR) from 'xo-home.ext4' ...
+INFO: hdimage(beetx-v02chat-xo1.img): adding primary partition '[MBR]' ...
+INFO: hdimage(beetx-v02chat-xo1.img): writing MBR
+INFO: cmd: "rm -rf "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp"/*" (stderr):
+SD image (v02chat): /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/beetx-v02chat-xo1.img (411M)
+Checksums:     /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/SHA256SUMS
+The image is self-contained: any card at least as large as the image takes it;
+leftover capacity stays unallocated (no resize step needed).
+rootfs.tar: d1a13d757032a2f8d5ef86952ef1d3b21f41d3bc9c1de5c586094b38d0ee2c70  output/xo1-v02chat/images/rootfs.tar
+rootfs.ext2: c6532fade71743943dee1272e14c5f4f49b007395e8fb465184080a6a7d100cf  output/xo1-v02chat/images/rootfs.ext2
+=== N72 build.sh exit 0 2026-12-25T20:10:08Z ===
