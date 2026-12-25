@@ -84,7 +84,12 @@ put it in an unlocked XO-1 on the bench network, and say which XO.
 - **SanDisk Extreme PRO:** DONE 2026-12-21, both runs (XO-1 and smarty). Best card on both; on the XO-1 only by a
   little. Nothing left here; it can go in the Pi.
 
-## 4. XO-4 (v0.2, not now)
+## 4. XO-4 (v0.2; this is the next step, whenever you have an hour)
+
+**Two USB sticks, one sitting (A-257).** Both images have been ready on smarty since 12-16. Stick 1 (OLPC's own system) says
+whether the XO-4 can start a known-good kernel from USB, and records its hardware description. Stick 2 (ours) says how far our
+kernel gets. Until both are tried, nobody builds another XO-4 kernel. Folders: `output/sdimage-xo4-legacy-a7b37ad5/` and
+`output/sdimage-xo4v02-h1c-4128f77b/`. The Sugar card below (O3) waits for the result.
 
 - **Recon stick (O10):** boot the XO-4 from the legacy stick and run `sudo /root/xo4-recon.sh`.
 - **XO-4 Sugar card (O3).** Newest image (N40, 2026-12-21, today's tree, 6.18.70): smarty
