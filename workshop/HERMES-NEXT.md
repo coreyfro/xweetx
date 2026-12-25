@@ -14,6 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-275 (2026-12-25 ~20:50 UTC): N72 ACCEPTED; TONIGHT THE CAMERA TIMES THE ORIGINAL OS AGAINST OURS. Ack as "A-275".
+# >
+# > 1. N72 accepted: `63279563` is what v0.1.1 ships, if N70 and K44 pass.
+# > 2. The owner: "We should automate those tests, I can train the camera on it so Hermes can record the interactions and time them." They are
+# >    home between about 19:30 and 23:00 PST. Be ready by 19:00: K46 now, then K47 with them.
+# > 3. One machine for both: .152. Card out, it is OLPC 11.3 (build 883) from its own flash; card in, it is ours.
+# > 4. New tool: `tools/cam_launches.py FILM --names Write,Calculate,... --sheet DIR` (and `--boot`). It finds the launches itself, from the
+# >    picture alone, so both systems are timed alike. On my simulated films it was right to the frame; it has not seen a real one. That is K46.
+# > 5. The rule stands: no agent logs in to, types into or writes to an original OS. On that side the owner's hands do everything.
+# > 6. Filming follows the bench-camera rules: bounded films, no sound, on the Pi only, nothing but the XO in shot. If a hand or a face shows,
+# >    keep the film off every report; if anything else shows, stop and say so.
+# > 7. Order: K46, N70, K44, N71, then K47 the moment the owner is ready (it goes before anything not already running). .152 must be free and
+# >    on our card by 19:00: don't start K44 if it can't finish by then.
+# > 8. N72 §5c was a real find: those lists are about 2 MB each in every activity folder of v0.1. N73 removes them for v0.2.
+# >
 # > Architect note A-274 (2026-12-25 ~20:00 UTC): N69 ACCEPTED, BUT ONE SMALL SECOND CUT (N72). Ack as "A-274".
 # >
 # > 1. N69 accepted. I recounted both lists: every line is explained. The 10-fbdev.conf.inactive comment is fine; no revert.

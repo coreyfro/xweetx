@@ -3,6 +3,14 @@
 The one list of what only you can do. Claude keeps it current; newest changes on top of each section.
 Only section 1 blocks the release. Everything else is optional or comes after v0.1.
 
+## Tonight (12-25): the camera times the original OS against ours, about an hour
+
+1. Point the camera at **.152** (the XO-1 on the bench): whole screen in view, straight on, nothing else in the picture, no lamp reflecting.
+2. Plug in its charger. Tell Hermes "camera ready".
+3. **Original:** shut it down, take our SD card out, wait for Hermes's "go", press power. At Home, for each of Write, Calculate, Paint and
+   TurtleArt: click it, hands off until it's drawn, hands off 5 more seconds, close it, wait 3 seconds. Three rounds, restarting between.
+4. **Ours:** shut it down, put the card back, start it. Hermes does the rest.
+
 ## v0.1.1: Sugar in its own languages (your decision, 12-25)
 
 The release page stays as it is; v0.1.1 makes it true. Your part comes at the end: write one card, try a language, publish (O24), then the
