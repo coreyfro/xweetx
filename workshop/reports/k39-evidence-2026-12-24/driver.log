@@ -1,0 +1,44 @@
+=== K39 driver start 05:26:08UTC ===
+identity gate: i586
+6.18.70-olpcmodern
+2
+GATE FAIL — aborting
+=== K39 driver start 05:27:32UTC ===
+identity gate: i586
+6.18.70-olpcmodern
+2
+GATE PASS
+xo-lock: taken by systems for 90 min
+LOCK TAKEN
+=== RUN 1 start 05:27:34UTC ===
+RUN 1: SSH up after ~45s; bootid df13b834 -> 4ff661ae
+RUN 1: sugar-session never appeared — skipping
+=== RUN 2 start 05:34:20UTC ===
+RUN 2: SSH up after ~45s; bootid 4ff661ae -> 51a9d5b4
+RUN 2: sugar-session never appeared — skipping
+=== RUN 3 start 05:41:06UTC ===
+RUN 3: SSH up after ~45s; bootid 51a9d5b4 -> cfbc933d
+=== K39 driver start 05:44:51UTC ===
+identity gate: i586
+6.18.70-olpcmodern
+2
+GATE PASS
+xo-lock: taken by systems for 90 min
+LOCK TAKEN
+=== RUN 1 start 05:44:52UTC ===
+RUN 1: SSH up after ~45s; bootid cfbc933d -> 1cac3720
+RUN 1: jarabe.main up (Home paints seconds later); 600 s untouched idle window starts 05:45:57UTC (no SSH until it ends)
+RUN 1: idle window done 05:55:57UTC; bench start
+RUN 1: bench done rc=0 -> k39-run1.txt
+=== RUN 2 start 05:57:38UTC ===
+RUN 2: SSH up after ~45s; bootid 1cac3720 -> 1d5c561c
+RUN 2: jarabe.main up (Home paints seconds later); 600 s untouched idle window starts 05:58:39UTC (no SSH until it ends)
+RUN 2: idle window done 06:08:39UTC; bench start
+RUN 2: bench done rc=0 -> k39-run2.txt
+=== RUN 3 start 06:10:20UTC ===
+RUN 3: SSH up after ~45s; bootid 1d5c561c -> b4c6c52e
+RUN 3: jarabe.main up (Home paints seconds later); 600 s untouched idle window starts 06:11:21UTC (no SSH until it ends)
+RUN 3: idle window done 06:21:21UTC; bench start
+RUN 3: bench done rc=0 -> k39-run3.txt
+LOCK RELEASED
+=== K39 driver done 06:23:03UTC ===
