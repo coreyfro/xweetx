@@ -211,6 +211,18 @@ def _import_traced(name, globals=None, locals=None, fromlist=(), level=0):
                          _wall() - _child['t0_wall'], _cpu() - t0c))
 
 
+def _threads():
+    """Thread count of this process (0 if unreadable)."""
+    try:
+        with open('/proc/self/status') as f:
+            for line in f:
+                if line.startswith('Threads:'):
+                    return int(line.split()[1])
+    except Exception:
+        pass
+    return -1
+
+
 def _child_begin():
     global _child, _orig_import
     _child = {
@@ -224,7 +236,16 @@ def _child_begin():
             break
     _orig_import = builtins.__import__
     builtins.__import__ = _import_traced
-    _emit('child-entry', 'pid=%d argv=%r' % (os.getpid(), sys.argv[1:]))
+    # D100 diag: SIGUSR1 dumps every thread's Python stack to stderr (the
+    # per-launch log) — the way to see WHERE a forked child is stuck.
+    try:
+        import faulthandler
+        import signal as _signal
+        faulthandler.register(_signal.SIGUSR1, all_threads=True)
+    except Exception:
+        pass
+    _emit('child-entry', 'pid=%d threads=%d argv=%r'
+          % (os.getpid(), _threads(), sys.argv[1:]))
 
 
 def _import_summary():
@@ -374,7 +395,8 @@ def install():
                 first_only=True)
     ok += _wrap(ai, 'create_activity_instance', 'ctor+show')
 
-    sys.stderr.write('[D100] probe installed: %d wraps (pid %d)\n' % (ok, os.getpid()))
+    sys.stderr.write('[D100] probe installed: %d wraps (pid %d threads=%d)\n'
+                     % (ok, os.getpid(), _threads()))
     return ok
 
 
