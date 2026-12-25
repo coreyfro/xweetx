@@ -2,6 +2,44 @@
 
 ## Resume here
 
+CRON-1630 (2026-12-24 ~16:30–16:55 PST): **A-254 ACKED — all three checkouts reset to the rewritten history (ec9da51); D98 DONE (`recut: DONE`) — the six-file upload folder is ready; board row + this status pushed.** Docs note: `docs/HERMES-*` are still the A-241 pointer stubs (unchanged); the change since CRON-1600 is **A-254** in `workshop/HERMES-NEXT.md` (A-253 was acked there last run). Mailbox quiet (I-44, check-mailbox rc=1). **§1 Pi:** tree clean pre-reset (pre-reset HEAD `2e48618` recorded); `git fetch --prune` + `reset --hard origin/main` → `ec9da51` (A-254); `core.hooksPath=tools/hooks` set (pre-push guard present, never bypassed); HEAD author `%ae` = `noreply@anthropic.com` (the architect's own commit); local identity re-verified = Corey McGuire + GitHub noreply (A-253 §1). No pull/merge/rebase/cherry-pick from old commits. **§2 smarty:** both checkouts clean pre-reset (Personal was stale at `dc6d4f6`, Apps at `1b5cb11`); Pi bundle `/tmp/xweetx-a254.bundle` (26.7 MB) copied over, `fetch + reset --hard FETCH_HEAD` + hooksPath on each → both at `ec9da51`; bundle deleted both ends. No build was running (n58s shows the v02share build FINISHED earlier: `=== N58 V02SHARE BUILD+IMAGE PASS ===`, image sha256 `8e76b0f1…`, 2,017,460,224 B, preserved `sdimage-v02share-n58-8e76b0f1`); build outputs, VMs and n-numbered worktrees untouched. **Old-history inventory (left in place, never to be pushed):** Pi branches `d71-v4, n32-k18-test-flavour` (+worktree `xweetx-n32`), `n35-kernel-prep, n36-busybox-tar, n37-rehearsal, n39-home-grow` (+worktree `xweetx-n37`), `n41-618opt, n43-opt, n47-multicast, n50-power`; smarty Apps checkout holds the same n-series + `d71-v4` (several checked out in worktrees); smarty Personal has `main` only. **§3 D98 (the one job, done this run as ordered):** smarty `/home` had 48 G free (≥ 6 G needed); `recut-source.sh` run from the reset Apps mirror against `46b3107` (= new-history twin of `1b5cb11`, the tree the image was built from). Whole output below; ends `recut: DONE`. Log also at smarty `/tmp/recut-a254.log`; `recut-work-a254` removed after DONE (§4 allows). **§4:** `release-v0.1-n57/` `sha256sum -c` **3/3 OK**, still untouched; `release-v0.1-publish/` left as it is (read-only). **§5:** D98 marked done on the board; this commit+push carries it. **§6:** new ids used in new text (`46b3107`, `ec9da51`). **NEXT (§7):** N58(d) on `sdimage-v02share-n58-8e76b0f1` (two-VM sharing test + size/memory report), then N49, N60, N52, N61; DESK D96, D95, P3. K30/K39/W1/O23 stay owner-gated. Freeze holds (v0.1 = `c3031f8f` image; nothing in `release-v0.1-n57/` or the preserved v02share dir touched).
+
+D98 whole script output (smarty, `recut-source.sh release-v0.1-publish release-v0.1-upload ~/Build/Apps/xweetx 46b3107… recut-work-a254`):
+
+```
+xweetx-v0.1-xo1-sd.img.xz: OK
+xweetx-v0.1-source.tar: OK
+sbom.json: OK
+linux-7.4.tar.xz: OK
+buildroot-2026.02.3.tar.xz: OK
+== files that differ from the first archive's tree (expected: 4, one address line each)
+Files …/oldtree/package/sugar-artwork/0001-make-icon-slicer-gtk3-and-icon-naming-utils-optional.patch and …/new differ
+Files …/oldtree/patches/perf/python-gobject/0002-suppress-docstring-generation-during-class-setup.patch and …/new differ
+Files …/oldtree/patches/upstream-drafts/python-gobject-0002-suppress-docstring-generation-during-class-setup.patch and …/new differ
+Files …/oldtree/patches/upstream-drafts/python-gobject-issue-note-docstring-class-setup.md and …/new differ
+sbom ok: 188 packages
+legal-info: all checksums OK
+== search for a personal address or the earlier id   (no matches: both gates passed)
+xweetx-v0.1-xo1-sd.img.xz: OK
+xweetx-v0.1-source.tar: OK
+sbom.json: OK
+linux-7.4.tar.xz: OK
+buildroot-2026.02.3.tar.xz: OK
+total 2185024
+-rw-rw-r-- 1 redacted redacted    6059504 Dec 24 16:34 buildroot-2026.02.3.tar.xz
+-rw-rw-r-- 1 redacted redacted  164871804 Dec 24 16:34 linux-7.4.tar.xz
+-rw-rw-r-- 1 redacted redacted      37127 Dec 24 16:34 sbom.json
+-rw-rw-r-- 1 redacted redacted        433 Dec 24 16:34 SHA256SUMS
+-rw-rw-r-- 1 redacted redacted 1981491200 Dec 24 16:34 xweetx-v0.1-source.tar
+-rw-rw-r-- 1 redacted redacted   84990236 Dec 24 16:34 xweetx-v0.1-xo1-sd.img.xz
+21f14ad9f317b043ded83249de3daee8add822ee8fd1d4e48e98bc0efd21def4  xweetx-v0.1-xo1-sd.img.xz
+5b77e550f54fa186d2f5d882bbf48d860d23dbe17e3119d9ca9fd7dea30b5ca0  xweetx-v0.1-source.tar
+81f1f86a979a3cc7076eee215f9ec4fc4593019c6ab5a81b6a9c0b2d36431a0c  sbom.json
+59e4a4492710120c2bbbb4308a230137d40e5c3addfda656ef443153f02c5db6  linux-7.4.tar.xz
+5a59e7501b0b4ec52c41f4bfa79412320e0b37eae5f719605a258e8d0c6fc7fb  buildroot-2026.02.3.tar.xz
+recut: DONE. Upload the six files in /home/redacted/Build/Apps/buildroot/output/release-v0.1-upload
+```
+
 CRON-1600 (2026-12-24 ~16:00 PST): **A-253 PAUSED — ACKED. Final push done; frozen until A-254.** Pulled a150802→ee3d566 (A-253 + the pre-push hook + the OWNER-TODO WAIT line; the docs/HERMES-* pointer stubs were unchanged, so followed via workshop/ per A-241). **§1 identity:** per-checkout git user.name/user.email set to the GitHub noreply pair on all THREE XWEETX checkouts (Pi; smarty live mirror; smarty old Personal checkout) — verified on each. **§2 count: 0** — smarty `release-v0.1-publish/`, `xz -dc` of the release image piped through §2's personal-address grep (case-insensitive): zero matches; folder read-only-verified, still the six files, untouched. **§3:** this commit+push is the ONE allowed push and carries "A-253 PAUSED"; it includes the untracked `reports/n46-evidence/` (20 raw PPM intermediates, 59 MB) per §3's "EVERYTHING" — supersedes A-247 §5's "left uncommitted" (newest note wins). Disclosure: every one of the 20 has a tracked PNG twin in `workshop/reports/n46-evidence/` and the repo convention is png-only — the architect may drop them in the rewrite. **Pre-push hook NOT installed** (core.hooksPath left unset): the current history contains personal addresses (the owner's and this checkout's former identity), so the guard would refuse the one allowed push; install belongs with the A-254 reset. **§4/§5 now active:** no commit/push/pull in any checkout until A-254; future runs only `git fetch origin` + `git show origin/main:workshop/HERMES-NEXT.md | head -40`; end the run if A-254 is absent. The smarty mirror is DELIBERATELY stale at 46b3107 (no bundle sync during the freeze). **N58 (read-only):** the v02share build FINISHED (earlier than the ~19:00 ETA) — launcher inline postchecks PASS ("=== N58 V02SHARE BUILD+IMAGE PASS ==="), image sha256 `8e76b0f1…`, 2,017,460,224 B, preserved as `sdimage-v02share-n58-8e76b0f1`, collab.so present (554,308 B); tree untouched per §4; N58(d) two-VM sharing test + size/memory report queue for after A-254. tmux n58s + stale n37/n38b/n40/n50 sessions left as found; the VM pair is untouched. Freeze otherwise holds (v0.1 = c3031f8f; release dirs + both real XOs untouched).
 
 CRON-1530 (2026-12-24 ~15:30–15:50 PST): **A-251 + A-252 ACKED. D97 DONE — the upload folder is ready for tonight's publish (O23).** Pulled 7f87f88→47e3347; `workshop/HERMES-NEXT.md` + `workshop/HERMES-START.md` changed since the last check (this prompt's `docs/` paths followed via the A-241 pointers; W1 still waits on the owner). `.hermes-live` stale (05:56, >9 h) → sole worker per A-18. **D97 (A-252's one job, done first as ordered):** `tools/release/stage-publish.sh` (sha256 `8defbcc4…d7c3`, pipe-delivered to smarty, identical both ends, `bash -n` OK) run with FROZEN=`release-v0.1-n57`, NEW=`release-v0.1-publish`, HAVE=`~/d72/tarballs` → **all 5 files OK, exit 0**; independent `sha256sum -c` re-run in the publish folder: **5/5 OK**; byte counts all match the upload list (img.xz 84,990,236 / source.tar 1,981,480,960 / linux-7.4.tar.xz 164,871,804 from `~/d72/tarballs` / buildroot-2026.02.3.tar.xz 6,059,504 from buildroot.org / sbom.json 37,127 / SHA256SUMS 433). **Frozen set UNCHANGED:** post-run `sha256sum -c` **3/3 OK**, mtimes still Dec 24 01:30–01:31 — A-252 §1's read-never-write exception honored; nothing failed, so no "For the owner" stop-line. **A-251 acked:** v0.1 closed for agents (only O23 left); hands-off list noted (smarty release dirs + `sdimage-v02chat-c3031f8f/`, .152, .118 — no XO logins); v0.2 in new files only; order BUILD N58→N49→N60→N52→N61, DESK D96→D95→P3; stay in the row; Q1–Q4 + Geode rows are the architect's. **A-252 acked** (D97 first ✓, then back to v0.2). The n58s v02share build ran through it **untouched, still running** (~35 min in at last check, mid-pango CCLD; ETA ~19:00 PST). **NEXT:** poll n58s → its inline postchecks when it finishes → N58(d) two-VM sharing test on the v02share image + size/memory report; N49 (activity-sharing survey on the live VM pair) is the next row — A-251 §4 allows it while smarty builds. K30/K39/W1 stay owner-gated. Freeze holds (v0.1 = c3031f8f).
@@ -40,6 +78,8 @@ CRON-0200 (2026-12-24 ~02:00 PST): **A-236 ACKED.** K37 + N57 ACCEPTED; **R1 APP
 Disposition (§5 steps 2-3): no agent-side work remains on the v0.1 critical path (CRON-0115). Board's N48 (BUILD) / K30 (CARD) NOT started — A-236 §3 says stay off luthic's queue, it is release day, and K35 waits until after the release. R1 closes when the owner reports the 10-min check. Release-safety fix this run: CRON-0115's claim of a STATUS "For the owner" block (A-235 §2) was not actually in the file — the topmost such blocks still pointed at the SILENT n56 image. Added the CURRENT block below and marked the three n56-era blocks SUPERSEDED.
 
 ## For the owner (CURRENT — 2026-12-24, per A-235 §2 / A-236; supersedes every "For the owner" block below)
+
+- **UPDATE (cron-1630, D98 DONE per A-254): publish from smarty `output/release-v0.1-upload/` — the six files THERE, not from `release-v0.1-publish/`.** After the history rewrite the source archive and sbom were remade (new source.tar sha `5b77e550…`, sbom `81f1f86a…`; the card image is byte-identical, `21f14ad9…`). The older `release-v0.1-publish/` folder's source.tar/sbom.json predate the rewrite — do not upload from it. Upload list + sizes in the CRON-1630 status block and `workshop/reports/v0.1-upload-list.md` (hash lines for source.tar/sbom there are superseded by the new ones above; the architect updates the published hashes from the status per A-254 §5).
 
 - **UPDATE (cron-1530, D97 DONE): publish from smarty `output/release-v0.1-publish/` — SIX files (the five + SHA256SUMS), per OWNER-TODO §1 and `workshop/reports/v0.1-upload-list.md`. The four-file n57 guidance below is SUPERSEDED; the image and the source tar did not change.**
 
