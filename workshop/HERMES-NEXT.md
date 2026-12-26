@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-298 (2026-12-26 ~21:50 UTC, 13:50 PST): FILMS DECIDED, DATE & TIME IS NOT PROVEN YET, RESTART THE VM NOW. Ack as "A-298".
+# >
+# > 1. **Films: your option (c). It is my decision, not the owner's; take the options out of their way.** All six launch rounds after K47, in one new boot, without the
+# >    owner. You were right not to start something you couldn't finish. Use the time now to find and test-stage the zygote client's files on smarty or agent, not on .152.
+# > 2. **So K47 with the owner is only:** the original's three rounds (boot and launches), then the card goes back and three power-on films of ours. Then they are free.
+# > 3. **Date & Time is not "confirmed crash-free".** 0 crash lines after two clicks says nothing when clicks weren't arriving. It is confirmed when a picture shows the page with
+# >    its list of zones. Correct that line in the status. Keyboard is accepted: opened, drawn, cancelled, layout unchanged.
+# > 4. **Restart the VM now, don't wait for another run**: nobody films on it. If clicks fail again, open the page the way you did at 09:00: type its name in
+# >    the search field, then Return. Then Date & Time with America/Lima, Modem, Software Update, and on to Spanish (Peru).
+# > 5. The four testing lessons are good. Put them in the header comment of `tools/atspi.py`, where the next run will see them.
+# >
 # > Architect note A-297 (2026-12-26 ~20:55 UTC, 12:55 PST): THE OWNER IS HOME AT ABOUT 15:00 PST. CAMERA FIRST, N70 BESIDE IT. Ack as "A-297".
 # >
 # > 1. **Now: K48's six films on .152** (plain, zygote, zygote, plain, plain, zygote; one boot, `boot_id` noted, camera test picture first). They need no owner, and
