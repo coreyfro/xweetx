@@ -21,6 +21,7 @@ STATUSES = {"todo", "doing", "done", "blocked", "ask", "dropped"}
 LANES = {"OWNER", "ARCH", "BUILD", "CARD", "XO4", "STOCK", "DESK"}
 HANDS = ("CARD", "XO4", "STOCK")
 OPEN = {"todo", "doing"}
+SHORT = []  # rows with a missing column
 BUILD_FLOOR, DESK_FLOOR = 2, 4  # queue-depth floors (owner, 2026-12-16)
 
 
@@ -35,7 +36,10 @@ def load(path):
             if not in_tasks or not line.startswith("|"):
                 continue
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if len(cells) < 8 or cells[0] in ("ID", "") or set(cells[0]) <= {"-"}:
+            if cells[0] in ("ID", "") or set(cells[0]) <= {"-"}:
+                continue
+            if len(cells) < 8:  # a row nobody would ever see
+                SHORT.append(cells[0])
                 continue
             tid, pri, lane, needs, status, budget, task = cells[:7]
             notes = "|".join(cells[7:])
@@ -48,7 +52,7 @@ def load(path):
 
 
 def check(tasks):
-    errs = []
+    errs = [f"{i}: a column is missing, 8 needed (row skipped)" for i in SHORT]
     ids = {}
     for t in tasks:
         if t["id"] in ids:
