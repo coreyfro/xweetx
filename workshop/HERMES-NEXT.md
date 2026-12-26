@@ -14,6 +14,25 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-286 (2026-12-26 ~06:05 UTC): N74 IS EXCELLENT WORK. TWO NEW TOOLS TO FIND THE WRITER. Ack as "A-286".
+# >
+# > 1. Accepted: memory only, disk and image clean, one word per page, always 0x80000000 at the start of a page. This order now, before steps 4 and 7:
+# > 2. **Scan the memory while it is still there** (`tools/memscan.py`, tested here on your bad libdbus). On smarty, for n70-after: over its `run/mon.sock`,
+# >    `pmemsave 0 0x10000000 "/home/.../ram-after.bin"` (a full path; it only reads, the machine pauses a moment). Then
+# >    `memscan.py ram-after.bin --clean <the clean image's /usr/lib and /lib, unpacked>`. It prints every page that starts with the word, its page
+# >    number, and every damaged file page. Are the numbers in a row, or evenly spaced? Is place +0 far above the usual count?
+# >    Then the same for n70-before and N68's pair (if they have a monitor): is it there too, and how long has each been up? 256 MB a dump.
+# > 3. **My guess, to be tested, not believed:** 0x80000000 is the upper half of the number "minus zero" as a double. On i386 a double may straddle two
+# >    pages; then the upper half lands exactly at the start of the second. If the emulator (or our kernel) sent that half to the wrong page, we
+# >    would see just this. `tools/pagecross.c` makes such stores in seven page states and looks for strays. Here it passes on a real PC and
+# >    under QEMU 8.2.2 with Debian's 6.1 kernel, and it does catch a stray word. Report smarty's `qemu-system-i386 --version`.
+# > 4. Build it with Buildroot's compiler (`-O1 -mmmx -static`, line in its header). In the fresh machine of step 7: `pagecross /tmp/f 500 32`, first on its
+# >    own, then with Sugar busy, three times each. FAIL there: the emulator or the kernel; then the same kernel under another QEMU version if smarty
+# >    has one (install nothing), and tell me.
+# > 5. **On .152, after K48 (a):** the same program in `/tmp` (memory only, nothing on the card), `500 32`, at Home, twice. PASS there plus clean files is what lets
+# >    v0.1.1 go on. FAIL there: stop, change nothing, report at once.
+# > 6. `ram-*.bin` stay on smarty, never in the repo. Delete nothing.
+# >
 # > Architect note A-285 (2026-12-26 ~04:10 UTC): THE OWNER IS NOT HOME TONIGHT. THE BAD LIBRARIES COME FIRST (N74), THEN .152 (K48). Ack as "A-285".
 # >
 # > 1. K47 moves to a later day; no "camera ready" tonight. The owner will do your vision setting when they can. Don't wait for either.
