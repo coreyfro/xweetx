@@ -1,0 +1,244 @@
+=== ROUND 2/10 start 2026-12-26 14:07:57 UTC ===
+[14:07:57] K46 round v3 start (order per K46: Write, Calculate, Paint, TurtleBlocks)
+[14:08:04] Write: click icon cell (84,536)
+[14:08:09] Write: launched -b org.laptop.AbiWordActivity (~3s after click)
+[14:08:09] Write: holding 27s more (drawn + >=5s untouched)
+[14:08:36] Write: toolbar Stop (1119,26)
+[14:08:45] Write: gone after ~3s
+[14:08:45] Write: closed via toolbar Stop
+[14:08:48] Calculate: click icon cell (84,88)
+[14:08:52] Calculate: launched -b org.laptop.Calculate (~2s after click)
+[14:08:52] Calculate: holding 28s more (drawn + >=5s untouched)
+[14:09:20] Calculate: toolbar Stop (1119,26)
+[14:09:27] Calculate: gone after ~2s
+[14:09:27] Calculate: closed via toolbar Stop
+[14:09:30] Paint: click icon cell (84,312)
+[14:09:34] Paint: launched -b org.laptop.Oficina (~2s after click)
+[14:09:34] Paint: holding 28s more (drawn + >=5s untouched)
+[14:10:02] Paint: focus click (600,450) + Ctrl+Q  [Stop off-screen — 1230px window]
+[14:10:14] Paint: gone after ~3s
+[14:10:17] TurtleBlocks: click icon cell (84,480)
+[14:10:21] TurtleBlocks: launched -b org.laptop.TurtleArtActivity (~3s after click)
+[14:10:21] TurtleBlocks: holding 27s more (drawn + >=5s untouched)
+[14:10:48] TurtleBlocks: toolbar Stop (1119,26)
+[14:10:58] TurtleBlocks: gone after ~3s
+[14:10:58] TurtleBlocks: closed via toolbar Stop
+[14:11:01] K46 round v3 done
+=== ROUND 2/10 end rc=0 2026-12-26 14:11:01 UTC ===
+=== ROUND 3/10 start 2026-12-26 14:11:06 UTC ===
+[14:11:06] K46 round v3 start (order per K46: Write, Calculate, Paint, TurtleBlocks)
+[14:11:14] Write: click icon cell (84,536)
+[14:11:19] Write: launched -b org.laptop.AbiWordActivity (~3s after click)
+[14:11:19] Write: holding 27s more (drawn + >=5s untouched)
+[14:11:46] Write: toolbar Stop (1119,26)
+[14:11:55] Write: gone after ~3s
+[14:11:55] Write: closed via toolbar Stop
+[14:11:58] Calculate: click icon cell (84,88)
+[14:12:02] Calculate: launched -b org.laptop.Calculate (~2s after click)
+[14:12:02] Calculate: holding 28s more (drawn + >=5s untouched)
+[14:12:30] Calculate: toolbar Stop (1119,26)
+[14:12:37] Calculate: gone after ~2s
+[14:12:37] Calculate: closed via toolbar Stop
+[14:12:40] Paint: click icon cell (84,312)
+[14:12:45] Paint: launched -b org.laptop.Oficina (~2s after click)
+[14:12:45] Paint: holding 28s more (drawn + >=5s untouched)
+[14:13:12] Paint: focus click (600,450) + Ctrl+Q  [Stop off-screen — 1230px window]
+[14:13:23] Paint: gone after ~3s
+[14:13:26] TurtleBlocks: click icon cell (84,480)
+[14:13:30] TurtleBlocks: launched -b org.laptop.TurtleArtActivity (~2s after click)
+[14:13:30] TurtleBlocks: holding 28s more (drawn + >=5s untouched)
+[14:13:58] TurtleBlocks: toolbar Stop (1119,26)
+[14:14:08] TurtleBlocks: gone after ~3s
+[14:14:08] TurtleBlocks: closed via toolbar Stop
+[14:14:11] K46 round v3 done
+=== ROUND 3/10 end rc=0 2026-12-26 14:14:11 UTC ===
+=== ROUND 4/10 start 2026-12-26 14:14:16 UTC ===
+[14:14:16] K46 round v3 start (order per K46: Write, Calculate, Paint, TurtleBlocks)
+[14:14:24] Write: click icon cell (84,536)
+[14:14:28] Write: launched -b org.laptop.AbiWordActivity (~3s after click)
+[14:14:28] Write: holding 27s more (drawn + >=5s untouched)
+[14:14:55] Write: toolbar Stop (1119,26)
+[14:15:04] Write: gone after ~3s
+[14:15:04] Write: closed via toolbar Stop
+[14:15:07] Calculate: click icon cell (84,88)
+[14:15:12] Calculate: launched -b org.laptop.Calculate (~3s after click)
+[14:15:12] Calculate: holding 27s more (drawn + >=5s untouched)
+[14:15:39] Calculate: toolbar Stop (1119,26)
+[14:15:46] Calculate: gone after ~2s
+[14:15:46] Calculate: closed via toolbar Stop
+[14:15:49] Paint: click icon cell (84,312)
+[14:15:53] Paint: launched -b org.laptop.Oficina (~3s after click)
+[14:15:53] Paint: holding 27s more (drawn + >=5s untouched)
+[14:16:20] Paint: focus click (600,450) + Ctrl+Q  [Stop off-screen — 1230px window]
+[14:16:32] Paint: gone after ~3s
+[14:16:35] TurtleBlocks: click icon cell (84,480)
+[14:16:39] TurtleBlocks: launched -b org.laptop.TurtleArtActivity (~3s after click)
+[14:16:39] TurtleBlocks: holding 27s more (drawn + >=5s untouched)
+[14:17:07] TurtleBlocks: toolbar Stop (1119,26)
+[14:17:17] TurtleBlocks: gone after ~3s
+[14:17:17] TurtleBlocks: closed via toolbar Stop
+[14:17:20] K46 round v3 done
+=== ROUND 4/10 end rc=0 2026-12-26 14:17:20 UTC ===
+=== ROUND 5/10 start 2026-12-26 14:17:25 UTC ===
+[14:17:25] K46 round v3 start (order per K46: Write, Calculate, Paint, TurtleBlocks)
+[14:17:32] Write: click icon cell (84,536)
+[14:17:36] Write: launched -b org.laptop.AbiWordActivity (~2s after click)
+[14:17:36] Write: holding 28s more (drawn + >=5s untouched)
+[14:18:04] Write: toolbar Stop (1119,26)
+[14:18:14] Write: gone after ~3s
+[14:18:14] Write: closed via toolbar Stop
+[14:18:17] Calculate: click icon cell (84,88)
+[14:18:21] Calculate: launched -b org.laptop.Calculate (~3s after click)
+[14:18:21] Calculate: holding 27s more (drawn + >=5s untouched)
+[14:18:48] Calculate: toolbar Stop (1119,26)
+[14:18:55] Calculate: gone after ~2s
+[14:18:55] Calculate: closed via toolbar Stop
+[14:18:58] Paint: click icon cell (84,312)
+[14:19:03] Paint: launched -b org.laptop.Oficina (~3s after click)
+[14:19:03] Paint: holding 27s more (drawn + >=5s untouched)
+[14:19:30] Paint: focus click (600,450) + Ctrl+Q  [Stop off-screen — 1230px window]
+[14:19:41] Paint: gone after ~3s
+[14:19:44] TurtleBlocks: click icon cell (84,480)
+[14:19:48] TurtleBlocks: launched -b org.laptop.TurtleArtActivity (~2s after click)
+[14:19:48] TurtleBlocks: holding 28s more (drawn + >=5s untouched)
+[14:20:16] TurtleBlocks: toolbar Stop (1119,26)
+[14:20:26] TurtleBlocks: gone after ~3s
+[14:20:26] TurtleBlocks: closed via toolbar Stop
+[14:20:29] K46 round v3 done
+=== ROUND 5/10 end rc=0 2026-12-26 14:20:29 UTC ===
+=== ROUND 6/10 start 2026-12-26 14:20:34 UTC ===
+[14:20:34] K46 round v3 start (order per K46: Write, Calculate, Paint, TurtleBlocks)
+[14:20:41] Write: click icon cell (84,536)
+[14:20:46] Write: launched -b org.laptop.AbiWordActivity (~3s after click)
+[14:20:46] Write: holding 27s more (drawn + >=5s untouched)
+[14:21:13] Write: toolbar Stop (1119,26)
+[14:21:22] Write: gone after ~3s
+[14:21:22] Write: closed via toolbar Stop
+[14:21:25] Calculate: click icon cell (84,88)
+[14:21:30] Calculate: launched -b org.laptop.Calculate (~3s after click)
+[14:21:30] Calculate: holding 28s more (drawn + >=5s untouched)
+[14:21:57] Calculate: toolbar Stop (1119,26)
+[14:22:04] Calculate: gone after ~2s
+[14:22:04] Calculate: closed via toolbar Stop
+[14:22:07] Paint: click icon cell (84,312)
+[14:22:11] Paint: launched -b org.laptop.Oficina (~2s after click)
+[14:22:11] Paint: holding 28s more (drawn + >=5s untouched)
+[14:22:39] Paint: focus click (600,450) + Ctrl+Q  [Stop off-screen — 1230px window]
+[14:22:51] Paint: gone after ~3s
+[14:22:54] TurtleBlocks: click icon cell (84,480)
+[14:22:58] TurtleBlocks: launched -b org.laptop.TurtleArtActivity (~3s after click)
+[14:22:58] TurtleBlocks: holding 27s more (drawn + >=5s untouched)
+[14:23:26] TurtleBlocks: toolbar Stop (1119,26)
+[14:23:37] TurtleBlocks: gone after ~3s
+[14:23:37] TurtleBlocks: closed via toolbar Stop
+[14:23:40] K46 round v3 done
+=== ROUND 6/10 end rc=0 2026-12-26 14:23:40 UTC ===
+=== ROUND 7/10 start 2026-12-26 14:23:45 UTC ===
+[14:23:45] K46 round v3 start (order per K46: Write, Calculate, Paint, TurtleBlocks)
+[14:23:52] Write: click icon cell (84,536)
+[14:23:57] Write: launched -b org.laptop.AbiWordActivity (~3s after click)
+[14:23:57] Write: holding 27s more (drawn + >=5s untouched)
+[14:24:24] Write: toolbar Stop (1119,26)
+[14:24:33] Write: gone after ~3s
+[14:24:33] Write: closed via toolbar Stop
+[14:24:36] Calculate: click icon cell (84,88)
+[14:24:41] Calculate: launched -b org.laptop.Calculate (~3s after click)
+[14:24:41] Calculate: holding 27s more (drawn + >=5s untouched)
+[14:25:08] Calculate: toolbar Stop (1119,26)
+[14:25:15] Calculate: gone after ~2s
+[14:25:15] Calculate: closed via toolbar Stop
+[14:25:18] Paint: click icon cell (84,312)
+[14:25:23] Paint: launched -b org.laptop.Oficina (~3s after click)
+[14:25:23] Paint: holding 27s more (drawn + >=5s untouched)
+[14:25:50] Paint: focus click (600,450) + Ctrl+Q  [Stop off-screen — 1230px window]
+[14:26:02] Paint: gone after ~3s
+[14:26:05] TurtleBlocks: click icon cell (84,480)
+[14:26:09] TurtleBlocks: launched -b org.laptop.TurtleArtActivity (~3s after click)
+[14:26:09] TurtleBlocks: holding 27s more (drawn + >=5s untouched)
+[14:26:36] TurtleBlocks: toolbar Stop (1119,26)
+[14:26:47] TurtleBlocks: gone after ~3s
+[14:26:47] TurtleBlocks: closed via toolbar Stop
+[14:26:50] K46 round v3 done
+=== ROUND 7/10 end rc=0 2026-12-26 14:26:50 UTC ===
+=== ROUND 8/10 start 2026-12-26 14:26:55 UTC ===
+[14:26:55] K46 round v3 start (order per K46: Write, Calculate, Paint, TurtleBlocks)
+[14:27:02] Write: click icon cell (84,536)
+[14:27:07] Write: launched -b org.laptop.AbiWordActivity (~3s after click)
+[14:27:07] Write: holding 27s more (drawn + >=5s untouched)
+[14:27:34] Write: toolbar Stop (1119,26)
+[14:27:43] Write: gone after ~3s
+[14:27:43] Write: closed via toolbar Stop
+[14:27:46] Calculate: click icon cell (84,88)
+[14:27:51] Calculate: launched -b org.laptop.Calculate (~3s after click)
+[14:27:51] Calculate: holding 27s more (drawn + >=5s untouched)
+[14:28:18] Calculate: toolbar Stop (1119,26)
+[14:28:25] Calculate: gone after ~2s
+[14:28:25] Calculate: closed via toolbar Stop
+[14:28:28] Paint: click icon cell (84,312)
+[14:28:33] Paint: launched -b org.laptop.Oficina (~3s after click)
+[14:28:33] Paint: holding 27s more (drawn + >=5s untouched)
+[14:29:00] Paint: focus click (600,450) + Ctrl+Q  [Stop off-screen — 1230px window]
+[14:29:12] Paint: gone after ~3s
+[14:29:15] TurtleBlocks: click icon cell (84,480)
+[14:29:19] TurtleBlocks: launched -b org.laptop.TurtleArtActivity (~2s after click)
+[14:29:19] TurtleBlocks: holding 28s more (drawn + >=5s untouched)
+[14:29:47] TurtleBlocks: toolbar Stop (1119,26)
+[14:29:58] TurtleBlocks: gone after ~3s
+[14:29:58] TurtleBlocks: closed via toolbar Stop
+[14:30:01] K46 round v3 done
+=== ROUND 8/10 end rc=0 2026-12-26 14:30:01 UTC ===
+=== ROUND 9/10 start 2026-12-26 14:30:06 UTC ===
+[14:30:06] K46 round v3 start (order per K46: Write, Calculate, Paint, TurtleBlocks)
+[14:30:13] Write: click icon cell (84,536)
+[14:30:18] Write: launched -b org.laptop.AbiWordActivity (~3s after click)
+[14:30:18] Write: holding 27s more (drawn + >=5s untouched)
+[14:30:45] Write: toolbar Stop (1119,26)
+[14:30:54] Write: gone after ~3s
+[14:30:54] Write: closed via toolbar Stop
+[14:30:57] Calculate: click icon cell (84,88)
+[14:31:02] Calculate: launched -b org.laptop.Calculate (~3s after click)
+[14:31:02] Calculate: holding 27s more (drawn + >=5s untouched)
+[14:31:29] Calculate: toolbar Stop (1119,26)
+[14:31:36] Calculate: gone after ~2s
+[14:31:36] Calculate: closed via toolbar Stop
+[14:31:39] Paint: click icon cell (84,312)
+[14:31:44] Paint: launched -b org.laptop.Oficina (~3s after click)
+[14:31:44] Paint: holding 27s more (drawn + >=5s untouched)
+[14:32:11] Paint: focus click (600,450) + Ctrl+Q  [Stop off-screen — 1230px window]
+[14:32:23] Paint: gone after ~3s
+[14:32:26] TurtleBlocks: click icon cell (84,480)
+[14:32:31] TurtleBlocks: launched -b org.laptop.TurtleArtActivity (~3s after click)
+[14:32:31] TurtleBlocks: holding 27s more (drawn + >=5s untouched)
+[14:32:58] TurtleBlocks: toolbar Stop (1119,26)
+[14:33:09] TurtleBlocks: gone after ~3s
+[14:33:09] TurtleBlocks: closed via toolbar Stop
+[14:33:12] K46 round v3 done
+=== ROUND 9/10 end rc=0 2026-12-26 14:33:12 UTC ===
+=== ROUND 10/10 start 2026-12-26 14:33:17 UTC ===
+[14:33:17] K46 round v3 start (order per K46: Write, Calculate, Paint, TurtleBlocks)
+[14:33:24] Write: click icon cell (84,536)
+[14:33:29] Write: launched -b org.laptop.AbiWordActivity (~3s after click)
+[14:33:29] Write: holding 27s more (drawn + >=5s untouched)
+[14:33:56] Write: toolbar Stop (1119,26)
+[14:34:06] Write: gone after ~3s
+[14:34:06] Write: closed via toolbar Stop
+[14:34:09] Calculate: click icon cell (84,88)
+[14:34:13] Calculate: launched -b org.laptop.Calculate (~2s after click)
+[14:34:13] Calculate: holding 28s more (drawn + >=5s untouched)
+[14:34:41] Calculate: toolbar Stop (1119,26)
+[14:34:49] Calculate: gone after ~2s
+[14:34:49] Calculate: closed via toolbar Stop
+[14:34:52] Paint: click icon cell (84,312)
+[14:34:56] Paint: launched -b org.laptop.Oficina (~3s after click)
+[14:34:56] Paint: holding 27s more (drawn + >=5s untouched)
+[14:35:23] Paint: focus click (600,450) + Ctrl+Q  [Stop off-screen — 1230px window]
+[14:35:36] Paint: gone after ~3s
+[14:35:39] TurtleBlocks: click icon cell (84,480)
+[14:35:43] TurtleBlocks: launched -b org.laptop.TurtleArtActivity (~2s after click)
+[14:35:43] TurtleBlocks: holding 28s more (drawn + >=5s untouched)
+[14:36:11] TurtleBlocks: toolbar Stop (1119,26)
+[14:36:22] TurtleBlocks: gone after ~3s
+[14:36:22] TurtleBlocks: closed via toolbar Stop
+[14:36:25] K46 round v3 done
+=== ROUND 10/10 end rc=0 2026-12-26 14:36:25 UTC ===
+=== ALL ROUNDS DONE 2026-12-26 14:36:30 UTC ===
