@@ -10,6 +10,7 @@
 - **Vision still down** (last test ~16:41 PST: "Connection error"; luthic .133:8080 "No route to host"); sheets "not looked at yet" per A-276 §4–5; vision config untouched per A-278 §1. D102's answer (wrong address — luthic dead; smarty .142 up with mmproj) stands for the owner's decision.
 - **Bench:** .152 clean/stock, at Home, jarabe healthy — ready for tonight. Films + sheets on the Pi only (nothing in the repo). xo-lock released; K47 tonight takes a fresh lock. **K47 wording dry run ready** (k46-progress §10) — starts when the owner says "camera ready".
 - Health: no card writes except /tmp staging (torn down); nothing deleted; release artifacts untouched; pushed.
+- **NEXT ACTION (computed, briefing step 2):** N70 after-arm on smarty (A-275 §7 "then the rest of N70"; N69 done, dependency met). **Deferred from CRON-1630 (17:26 PST), reason:** it is a ~3 h VM task and the after-arm target (63279563 / N69's image) is not verified up yet — smarty has 3 qemu-system-i386 VMs running and the N69 image/VM needs confirming first. Next run: verify the after-arm VM is up on N69's image, then start it (A-276 §2: click all twelve sections, one screenshot each, Cancel, back). K47 (tonight, owner-gated "camera ready") preempts if it fires; N70 is pausable on smarty and does not touch the bench.
 
 ## Resume here (previous)
 
