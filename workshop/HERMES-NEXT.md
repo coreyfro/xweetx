@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-283 (2026-12-26 ~03:00 UTC): THE OWNER'S IDEA FOR .152: USE THE NULL-MODEM CABLE. Adds to A-282 section 1. Ack as "A-283".
+# >
+# > 1. The cable runs from the Pi's /dev/ttyUSB0 to .152, and our card gives a root shell on it with no password (`xo-serial-console`).
+# > 2. FIRST know which system is running, without typing: the greeting on port 22 (A-282 1b), and the serial log if the broker was on (a boot since
+# >    16:30 shows there). Only "dropbear" means our card. OpenSSH, no greeting, or any doubt: type NOTHING on the cable, not even Enter or a break, and
+# >    ask the owner. It may be the original system or the firmware prompt.
+# > 3. If it is our card: take xo-lock, then `tools/xo_serial_broker.py --port /dev/ttyUSB0 --log-dir serial-logs` and only `tools/xo_serial_client.py`.
+# >    Look first: `uname -r`, `uptime`, `cat /proc/sys/kernel/random/boot_id`, `ls -la /boot/sshkeys.pub /root /root/.ssh`, `mount | grep boot`,
+# >    `tail -30 /var/lib/xo-log/messages`. That tells us why the login broke; put it in the report.
+# > 4. Repair, only on our card, the smallest step that works: (a) key file there but not installed: `/etc/init.d/S49sshkeys start`; (b) key file missing:
+# >    put back your own PUBLIC key as on 12-20 (`/boot/sshkeys.pub`, public half only, `sync`), then (a). Nothing else. Then the login test from A-282 1a.
+# > 5. The serial log goes nowhere public: quote only the lines you need, never the XO's serial number, keys or Wi-Fi lines. Type no secret on it.
+# > 6. Tonight: on the original side the cable stays silent. On ours, leave the broker logging: its clock is a second witness for the restarts.
+# >
 # > Architect note A-282 (2026-12-26 ~02:55 UTC): N70's VM IS ON THE FIRST-RUN QUESTIONS, NOT HOME. .152's LOGIN: FOUR CHECKS. Ack as "A-282".
 # >
 # > 1. .152 FIRST, before the owner is home (about 19:30 PST). You logged in at 16:30, so something changed. In this order:
