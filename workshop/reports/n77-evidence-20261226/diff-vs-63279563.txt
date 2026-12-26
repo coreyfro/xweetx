@@ -1,0 +1,15 @@
+diff: rootfs-63279563/dev/fd: No such file or directory
+diff: rootfs-63279563/dev/log: No such file or directory
+diff: rootfs-63279563/dev/stderr: No such file or directory
+diff: rootfs-63279563/dev/stdin: No such file or directory
+diff: rootfs-63279563/dev/stdout: No such file or directory
+diff: rootfs-63279563/etc/dropbear: No such file or directory
+diff: rootfs-63279563/etc/mtab: No such file or directory
+diff: rootfs-63279563/etc/resolv.conf: No such file or directory
+Files rootfs-63279563/etc/shadow and rootfs-n77/etc/shadow differ
+Only in rootfs-n77/usr/share/xml: iso-codes
+Only in rootfs-n77/usr/share: zoneinfo
+diff: rootfs-63279563/var/lib/avahi-autoipd: No such file or directory
+diff: rootfs-63279563/var/lib/dbus: No such file or directory
+diff: rootfs-63279563/var/lib/iwd/hotspot: No such file or directory
+diff: rootfs-63279563/var/lock: No such file or directory

@@ -1,0 +1,2 @@
+Only in rootfs-n77/usr/share/xml: iso-codes
+Only in rootfs-n77/usr/share: zoneinfo

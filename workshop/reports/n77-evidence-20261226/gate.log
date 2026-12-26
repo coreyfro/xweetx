@@ -1,0 +1,28 @@
+debugfs: /sbin/debugfs
+=== rdump new (5a4c9510) 2026-12-26 19:17:37 UTC
+rdump rc=0 files=8609 size=341M
+=== rdump ref (63279563) 2026-12-26 19:17:38 UTC
+rdump rc=0 files=8005 size=338M
+
+=== GATE: new (5a4c9510) vs 63279563
+differ lines: 1
+only-in lines: 2
+--- Only-in on the REF (63279563) side (expect 0 = no removals):
+count: 0
+--- Only-in on the NEW side (raw, sorted):
+Only in rootfs-n77/usr/share/xml: iso-codes
+Only in rootfs-n77/usr/share: zoneinfo
+--- NEW-side entries OUTSIDE the expected trees (expect none):
+--- Differing files (all, expect none or known harmless classes):
+etc/shadow
+--- Kernels + modules:
+input/boot: IDENTICAL
+lib/modules: IDENTICAL
+
+=== presence checks (the data the settings pages read)
+zone.tab: present (448 lines)
+zoneinfo file count: 603
+zoneinfo/right: absent (correct)
+iso_639.xml: present (18267 bytes)
+ref has no zoneinfo (correct)
+=== gate script done 2026-12-26 19:17:40 UTC

@@ -1,0 +1,7 @@
+=== xz start 2026-12-26 19:17:37 UTC
+xz rc=0
+-rw-rw-r-- 1 redacted redacted 88883368 Dec 26 11:18 /home/redacted/n77/beetx-v02chat-xo1.img.xz
+--- round-trip check (unxz | sha256sum must equal the img sha)
+5a4c95102468c92b060be047f26dbe8000df697becf5a48041e00b3a69f46013  /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat-5a4c9510/beetx-v02chat-xo1.img
+5a4c95102468c92b060be047f26dbe8000df697becf5a48041e00b3a69f46013  -
+=== xz done 2026-12-26 19:18:56 UTC
