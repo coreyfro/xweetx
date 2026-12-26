@@ -1,0 +1,104 @@
+
+(metacity:312): metacity-WARNING **: 01:55:42.239: Option “--no-composite” is deprecated, use the “--compositor” instead.
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+
+** (metacity:312): CRITICAL **: 03:23:59.954: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:24:41.067: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:24:41.070: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:25:09.009: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:25:09.012: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:26:29.098: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:26:29.100: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:26:39.676: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:26:39.677: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:26:54.486: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:26:54.488: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:29:08.947: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:29:08.948: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:29:29.852: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:29:29.854: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:32:41.224: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:32:41.226: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:32:48.513: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:32:48.515: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:32:55.273: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:32:55.274: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:33:11.365: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:33:11.366: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:33:40.085: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:33:40.086: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:33:54.900: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:33:54.901: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:34:10.442: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:34:10.443: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:34:43.406: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:34:43.408: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:35:09.507: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:35:09.509: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:35:19.550: impl_GetPosition: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (metacity:312): CRITICAL **: 03:35:19.552: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
