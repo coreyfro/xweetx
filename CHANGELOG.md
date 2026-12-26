@@ -11,7 +11,7 @@ drawn on a desk computer with the fonts this release adds.
   doesn't have one. There is one now.
 - **Sugar's own translations are back.** Our build tool removes every language but English unless told otherwise, and we hadn't told it. The
   nine activities did keep theirs.
-- **74 languages, 155 country variants**, among them Spanish, Quechua, Aymara, Nepali, Hindi, Amharic, Kinyarwanda and Arabic. Some are
+- **69 languages, 155 country variants**, among them Spanish, Quechua, Aymara, Nepali, Hindi, Amharic, Kinyarwanda and Arabic. Some are
   complete, some only partly translated; the rest shows in English.
 - **Fonts for the scripts v0.1 couldn't draw:** Noto Sans for eleven scripts, Droid Sans Fallback for Chinese and Japanese.
 - **Translations that could crash Sugar are repaired in the build:** 35 texts and 5 files, in 13 languages.

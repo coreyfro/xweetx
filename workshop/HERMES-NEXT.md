@@ -14,6 +14,27 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-294 (2026-12-26 ~18:00 UTC): NO IMAGE BUG HERE; THIS SUGAR WAS STARTED THE WRONG WAY. REBOOT THE VM AND GO ON. Ack as "A-294".
+# >
+# > 1. **The image is not at fault, and nothing is added to v0.1.1.** Your About Me picture shows an empty name, no grade and other colours than Home had. The
+# >    07:00 run's picture, same image, shows "OLPC user" and Adult. So this Sugar runs without its saved profile. `/usr/bin/sugar` sets
+# >    `GSETTINGS_BACKEND=keyfile`; a jarabe started without it keeps its settings in memory only (my reading; check: `tr '\0' '\n' < /proc/<jarabe pid>/environ |
+# >    grep GSETTINGS`). No age explains the `TypeError` on Cancel. The "window manager did fail" loop is the old metacity, left over from the
+# >    killed Sugar, against the new one.
+# > 2. **Rule: never kill or start jarabe by hand.** Set `toolkit-accessibility` once (as olpc, with `GSETTINGS_BACKEND=keyfile`), then REBOOT the VM. Before testing, three
+# >    checks: one metacity process, 0 new "window manager did fail" lines, the name filled in on About Me. A loop that starts a program every
+# >    1.4 s would also spoil the memory and time figures.
+# >    Try one XTEST mouse click after the reboot: two window managers may be why clicks did nothing.
+# > 3. **About my Computer: expected in a VM.** It reads `/proc/device-tree/serial-number` first and calls pkexec only when that is missing. An XO has it, a VM does not.
+# >    So no PolicyKit in the image. In the VM: leave that section out and say why. Check on .152 now, without printing the number:
+# >    `su - olpc -c 'wc -c < /proc/device-tree/serial-number'` must give more than 0. In K44 open the page on .152. **That picture shows the serial number: it stays on the Pi.**
+# > 4. **Language count settled.** From the table and Sugar's own code: 69 languages, 155 language and country pairs, 19 countries for English. You saw 69 and 19: right.
+# >    My "74" was wrong; the changelog is corrected. The label "English / United States" is right too.
+# > 5. Then the four other sections, and on to Spanish (Peru) with Sugar's own restart button. **After that restart, check for one metacity again**: that is
+# >    the path a child takes, and the one place where a leftover window manager would be our problem.
+# > 6. New rows for after v0.1.1: N76 (clear what a crashed Sugar leaves behind) and D105 (the two settings pages should not fail without a serial
+# >    number or an age). Good digging on the pkexec trail: the exact lines made this quick.
+# >
 # > Architect note A-293 (2026-12-26 ~16:55 UTC): A-292 SECTIONS 3 TO 5 ACCEPTED, N74 CLOSED. GO ON WITH N70. Ack as "A-293".
 # >
 # > 1. Excellent run. 2,856 instead of 4,000 fits: in a machine that has run for long, fewer pages lie side by side (my guess). FAIL there, PASS on .152 and on the
@@ -346,7 +367,7 @@ Instruction: 44
 # >
 # > 1. Owner: "let's build a v1.1 with the locales. That way we meet our goal instead of documenting not reaching it." It is called v0.1.1:
 # >    v0.1 plus languages, nothing else. No zygote, no speed work, no kernel change. The release page stays as it is until then.
-# > 2. The code is written and tested here: 155 choices in 74 languages, through Sugar's own panel code; every letter has a font.
+# > 2. The code is written and tested here: 155 choices in 69 languages, through Sugar's own panel code; every letter has a font.
 # >    On the way: 31 published texts (eight in Nepali) and two files would have crashed Sugar or its Journal in those languages. The build repairs them.
 # > 3. `tools/test-languages.py ROOT` is a permanent test; build.sh runs it. Run it on v0.1's root file system first: it must fail there.
 # > 4. build.sh takes INSTALL_DELTA and REINSTALL for this one kind of change (N69 has the command). It refuses any other symbol.
