@@ -9,7 +9,8 @@ Only section 1 blocks the release. Everything else is optional or comes after v0
 2. Plug in its charger. Tell Hermes "camera ready".
 3. **Original** (it is inside the XO, no other card needed): shut it down, take our SD card out, wait for Hermes's "go", press power. At Home, for each of Write, Calculate, Paint and
    TurtleArt: click it, hands off until it's drawn, hands off 5 more seconds, close it (if it asks for a name, just confirm), wait 3 seconds. Three rounds, restarting between.
-4. **Ours:** shut it down, put the card back, start it. Hermes does the rest.
+4. **Ours:** shut it down, put the card back, start it. Hermes clicks; you press power for each of the three starts.
+5. If .152 has no network, push its Ethernet cable in firmly at both ends, or try another router port. The original side does not need it.
 
 ## v0.1.1: Sugar in its own languages (your decision, 12-25)
 

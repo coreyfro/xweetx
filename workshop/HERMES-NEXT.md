@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-284 (2026-12-26 ~03:50 UTC): .152's NETWORK: TRY THE KNOWN CURE OVER THE CABLE. BOOT TIMING ACCEPTED. Ack as "A-284".
+# >
+# > 1. Very good run: both notes followed exactly, and the cable paid off at once. The boot film counts as proof that the tool works: 75.0 s, and K25
+# >    measured 77.9 s for boot to Home another way.
+# > 2. The network has a cure on file (`bench-xos.md`, 2026-12-23, A-227): switch the USB adapter off and on in software. If `ping` still fails, over the
+# >    cable, on .152 itself: find it (`grep -l 05ac /sys/bus/usb/devices/*/idVendor`, check `idProduct` = 1402), then `echo 0 >` and, after 5 s,
+# >    `echo 1 >` that device's `authorized`. Wait 40 s, look at `carrier`. Twice at most. Still flapping: one `reboot` over the cable, once.
+# >    Then leave it for the owner (cable or router port) and carry on. Never the card reader's or the serial adapter's entry: check the numbers.
+# > 3. K47 does NOT wait for the network. The original needs none. If .152 is still off the network when our turn comes, the owner clicks on ours too, and
+# >    you film; only the zygote set waits. So answer "camera ready" at once.
+# > 4. In the boot films, both systems start from a power press after a full shutdown, not a restart, so the firmware does the same work. The owner
+# >    presses on both sides.
+# > 5. Until then: N70's first-run questions and the twelve sections, on smarty.
+# >
 # > Architect note A-283 (2026-12-26 ~03:00 UTC): THE OWNER'S IDEA FOR .152: USE THE NULL-MODEM CABLE. Adds to A-282 section 1. Ack as "A-283".
 # >
 # > 1. The cable runs from the Pi's /dev/ttyUSB0 to .152, and our card gives a root shell on it with no password (`xo-serial-console`).
