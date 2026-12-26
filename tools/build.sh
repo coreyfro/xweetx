@@ -150,6 +150,7 @@ if [ "${FRESH:-0}" != 1 ] && [ -d "$O/build" ]; then
   for sym in ${INSTALL_DELTA:-}; do
     case "$sym" in
       BR2_ENABLE_LOCALE_WHITELIST|BR2_PACKAGE_XWEETX_FONTS) ;;
+      BR2_TARGET_TZ_INFO|BR2_TARGET_TZ_ZONELIST|BR2_TARGET_LOCALTIME|BR2_PACKAGE_TZDATA) ;;
       *) echo "INSTALL_DELTA: $sym is not on the list of install-only symbols" >&2; exit 5 ;;
     esac
     nb=$(printf '%s\n' "$nb" | grep -vE "^(# )?$sym[= ]"); nn=$(printf '%s\n' "$nn" | grep -vE "^(# )?$sym[= ]")
@@ -168,6 +169,8 @@ systemd-run --user --scope -p MemoryMax=$memmax -p MemorySwapMax=0 nice -n 19 ma
 # Every language the image offers must load, format and have its letters in the fonts (v0.1.1, A-271).
 if [ -d "$O/target/usr/share/sugar/activities" ] && [ -x "$O/target/usr/bin/locale" ]; then
   python3 "$EXT/tools/test-languages.py" "$O/target" || exit 6
+  # What the settings pages read must be there: a page that fails jams the whole panel (A-295).
+  python3 "$EXT/tools/test-settings.py" "$O/target" || exit 6
 fi
 
 XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1

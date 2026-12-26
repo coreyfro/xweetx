@@ -120,3 +120,8 @@ BR2_PACKAGE_PYTHON2_PYEXPAT=y
 BR2_PACKAGE_PYTHON2_READLINE=y
 BR2_PACKAGE_LIBGTK2=y
 BR2_PACKAGE_GCONF_LEGACY=y
+
+# ---- time zones (v0.1.1, A-295): Sugar's Date & Time and Modem settings can't open without /usr/share/zoneinfo.
+# No default zone: the clock stays on UTC until someone picks one, as before.
+BR2_TARGET_TZ_INFO=y
+BR2_TARGET_LOCALTIME=""

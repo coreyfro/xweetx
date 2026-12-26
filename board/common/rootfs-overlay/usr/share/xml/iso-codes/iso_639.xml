@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Language names from iso-codes (LGPL-2.1-or-later),
+     written by tools/mk-language-names.py -->
+<iso_639_entries>
+	<iso_639_entry iso_639_2T_code="abk" name="Abkhazian" />
+	<iso_639_entry iso_639_2T_code="ace" name="Achinese" />
+	<iso_639_entry iso_639_2T_code="ajg" name="Aja (Benin)" />
+	<iso_639_entry iso_639_2T_code="aka" name="Akan" />
+	<iso_639_entry iso_639_2T_code="ale" name="Aleut" />
+	<iso_639_entry iso_639_2T_code="amh" name="Amharic" />
+	<iso_639_entry iso_639_2T_code="ami" name="Amis" />
+	<iso_639_entry iso_639_2T_code="anp" name="Angika" />
+	<iso_639_entry iso_639_2T_code="anv" name="Denya" />
+	<iso_639_entry iso_639_2T_code="ara" name="Arabic" />
+	<iso_639_entry iso_639_2T_code="ary" name="Moroccan Arabic" />
+	<iso_639_entry iso_639_2T_code="ass" name="Ipulo" />
+	<iso_639_entry iso_639_2T_code="ast" name="Asturian; Bable; Leonese; Asturleonese" />
+	<iso_639_entry iso_639_2T_code="ave" name="Avestan" />
+	<iso_639_entry iso_639_2T_code="avn" name="Avatime" />
+	<iso_639_entry iso_639_2T_code="awa" name="Awadhi" />
+	<iso_639_entry iso_639_2T_code="azb" name="South Azerbaijani" />
+	<iso_639_entry iso_639_2T_code="aze" name="Azerbaijani" />
+	<iso_639_entry iso_639_2T_code="azo" name="Awing" />
+	<iso_639_entry iso_639_2T_code="bak" name="Bashkir" />
+	<iso_639_entry iso_639_2T_code="bam" name="Bambara" />
+	<iso_639_entry iso_639_2T_code="ban" name="Balinese" />
+	<iso_639_entry iso_639_2T_code="bap" name="Bantawa" />
+	<iso_639_entry iso_639_2T_code="bas" name="Basa" />
+	<iso_639_entry iso_639_2T_code="bbc" name="Batak Toba" />
+	<iso_639_entry iso_639_2T_code="bel" name="Belarusian" />
+	<iso_639_entry iso_639_2T_code="ben" name="Bangla" />
+	<iso_639_entry iso_639_2T_code="ber" name="Berber languages" />
+	<iso_639_entry iso_639_2T_code="bew" name="Betawi" />
+	<iso_639_entry iso_639_2T_code="bfd" name="Bafut" />
+	<iso_639_entry iso_639_2T_code="bfy" name="Bagheli" />
+	<iso_639_entry iso_639_2T_code="bgc" name="Haryanvi" />
+	<iso_639_entry iso_639_2T_code="bhb" name="Bhili" />
+	<iso_639_entry iso_639_2T_code="bhi" name="Bhilali" />
+	<iso_639_entry iso_639_2T_code="bho" name="Bhojpuri" />
+	<iso_639_entry iso_639_2T_code="bik" name="Bikol" />
+	<iso_639_entry iso_639_2T_code="bjj" name="Kanauji" />
+	<iso_639_entry iso_639_2T_code="bjn" name="Banjar" />
+	<iso_639_entry iso_639_2T_code="bkm" name="Kom (Cameroon)" />
+	<iso_639_entry iso_639_2T_code="blo" name="Anii" />
+	<iso_639_entry iso_639_2T_code="bnn" name="Bunun" />
+	<iso_639_entry iso_639_2T_code="bod" name="Tibetan" />
+	<iso_639_entry iso_639_2T_code="bos" name="Bosnian" />
+	<iso_639_entry iso_639_2T_code="bra" name="Braj" />
+	<iso_639_entry iso_639_2T_code="bre" name="Breton" />
+	<iso_639_entry iso_639_2T_code="brx" name="Bodo (India)" />
+	<iso_639_entry iso_639_2T_code="btm" name="Batak Mandailing" />
+	<iso_639_entry iso_639_2T_code="bts" name="Batak Simalungun" />
+	<iso_639_entry iso_639_2T_code="btv" name="Bateri" />
+	<iso_639_entry iso_639_2T_code="bud" name="Ntcham" />
+	<iso_639_entry iso_639_2T_code="bug" name="Buginese" />
+	<iso_639_entry iso_639_2T_code="bul" name="Bulgarian" />
+	<iso_639_entry iso_639_2T_code="bum" name="Bulu (Cameroon)" />
+	<iso_639_entry iso_639_2T_code="cat" name="Catalan; Valencian" />
+	<iso_639_entry iso_639_2T_code="ceb" name="Cebuano" />
+	<iso_639_entry iso_639_2T_code="ces" name="Czech" />
+	<iso_639_entry iso_639_2T_code="chm" name="Mari" />
+	<iso_639_entry iso_639_2T_code="chr" name="Cherokee" />
+	<iso_639_entry iso_639_2T_code="chu" name="Church Slavic; Old Slavonic; Church Slavonic; Old Bulgarian; Old Church Slavonic" />
+	<iso_639_entry iso_639_2T_code="chv" name="Chuvash" />
+	<iso_639_entry iso_639_2T_code="ckv" name="Kavalan" />
+	<iso_639_entry iso_639_2T_code="cop" name="Coptic" />
+	<iso_639_entry iso_639_2T_code="crd" name="Coeur d'Alene" />
+	<iso_639_entry iso_639_2T_code="crh" name="Crimean Tatar; Crimean Turkish" />
+	<iso_639_entry iso_639_2T_code="csb" name="Kashubian" />
+	<iso_639_entry iso_639_2T_code="dan" name="Danish" />
+	<iso_639_entry iso_639_2T_code="deu" name="German" />
+	<iso_639_entry iso_639_2T_code="div" name="Divehi; Dhivehi; Maldivian" />
+	<iso_639_entry iso_639_2T_code="dng" name="Dungan" />
+	<iso_639_entry iso_639_2T_code="doi" name="Dogri" />
+	<iso_639_entry iso_639_2T_code="dop" name="Lukpa" />
+	<iso_639_entry iso_639_2T_code="drs" name="Gedeo" />
+	<iso_639_entry iso_639_2T_code="dru" name="Rukai" />
+	<iso_639_entry iso_639_2T_code="dsb" name="Lower Sorbian" />
+	<iso_639_entry iso_639_2T_code="dty" name="Dotyali" />
+	<iso_639_entry iso_639_2T_code="dua" name="Duala" />
+	<iso_639_entry iso_639_2T_code="dzo" name="Dzongkha" />
+	<iso_639_entry iso_639_2T_code="egy" name="Egyptian (Ancient)" />
+	<iso_639_entry iso_639_2T_code="ell" name="Greek, Modern (1453-)" />
+	<iso_639_entry iso_639_2T_code="eng" name="English" />
+	<iso_639_entry iso_639_2T_code="epo" name="Esperanto" />
+	<iso_639_entry iso_639_2T_code="est" name="Estonian" />
+	<iso_639_entry iso_639_2T_code="eve" name="Even" />
+	<iso_639_entry iso_639_2T_code="evn" name="Evenki" />
+	<iso_639_entry iso_639_2T_code="ewe" name="Ewe" />
+	<iso_639_entry iso_639_2T_code="ewo" name="Ewondo" />
+	<iso_639_entry iso_639_2T_code="fao" name="Faroese" />
+	<iso_639_entry iso_639_2T_code="fas" name="Persian" />
+	<iso_639_entry iso_639_2T_code="fil" name="Filipino; Pilipino" />
+	<iso_639_entry iso_639_2T_code="fin" name="Finnish" />
+	<iso_639_entry iso_639_2T_code="fon" name="Fon" />
+	<iso_639_entry iso_639_2T_code="fos" name="Siraya" />
+	<iso_639_entry iso_639_2T_code="fra" name="French" />
+	<iso_639_entry iso_639_2T_code="fub" name="Adamawa Fulfulde" />
+	<iso_639_entry iso_639_2T_code="fue" name="Borgu Fulfulde" />
+	<iso_639_entry iso_639_2T_code="ful" name="Fulah" />
+	<iso_639_entry iso_639_2T_code="fur" name="Friulian" />
+	<iso_639_entry iso_639_2T_code="gaa" name="Ga" />
+	<iso_639_entry iso_639_2T_code="gag" name="Gagauz" />
+	<iso_639_entry iso_639_2T_code="gbm" name="Garhwali" />
+	<iso_639_entry iso_639_2T_code="gej" name="Gen" />
+	<iso_639_entry iso_639_2T_code="gla" name="Gaelic; Scottish Gaelic" />
+	<iso_639_entry iso_639_2T_code="gld" name="Nanai" />
+	<iso_639_entry iso_639_2T_code="gle" name="Irish" />
+	<iso_639_entry iso_639_2T_code="gng" name="Ngangam" />
+	<iso_639_entry iso_639_2T_code="gom" name="Goan Konkani" />
+	<iso_639_entry iso_639_2T_code="gor" name="Gorontalo" />
+	<iso_639_entry iso_639_2T_code="gsw" name="Swiss German; Alemannic; Alsatian" />
+	<iso_639_entry iso_639_2T_code="guj" name="Gujarati" />
+	<iso_639_entry iso_639_2T_code="gvr" name="Gurung" />
+	<iso_639_entry iso_639_2T_code="hau" name="Hausa" />
+	<iso_639_entry iso_639_2T_code="haw" name="Hawaiian" />
+	<iso_639_entry iso_639_2T_code="hbs" name="Serbo-Croatian" />
+	<iso_639_entry iso_639_2T_code="heb" name="Hebrew" />
+	<iso_639_entry iso_639_2T_code="hil" name="Hiligaynon" />
+	<iso_639_entry iso_639_2T_code="hin" name="Hindi" />
+	<iso_639_entry iso_639_2T_code="hne" name="Chhattisgarhi" />
+	<iso_639_entry iso_639_2T_code="hoc" name="Ho" />
+	<iso_639_entry iso_639_2T_code="hoj" name="Hadothi" />
+	<iso_639_entry iso_639_2T_code="hrv" name="Croatian" />
+	<iso_639_entry iso_639_2T_code="hun" name="Hungarian" />
+	<iso_639_entry iso_639_2T_code="hye" name="Armenian" />
+	<iso_639_entry iso_639_2T_code="ibo" name="Igbo" />
+	<iso_639_entry iso_639_2T_code="ife" name="Ifè" />
+	<iso_639_entry iso_639_2T_code="iku" name="Inuktitut" />
+	<iso_639_entry iso_639_2T_code="ilo" name="Iloko" />
+	<iso_639_entry iso_639_2T_code="ind" name="Indonesian" />
+	<iso_639_entry iso_639_2T_code="isl" name="Icelandic" />
+	<iso_639_entry iso_639_2T_code="ita" name="Italian" />
+	<iso_639_entry iso_639_2T_code="itl" name="Itelmen" />
+	<iso_639_entry iso_639_2T_code="jav" name="Javanese" />
+	<iso_639_entry iso_639_2T_code="jax" name="Jambi Malay" />
+	<iso_639_entry iso_639_2T_code="jml" name="Jumli" />
+	<iso_639_entry iso_639_2T_code="jpn" name="Japanese" />
+	<iso_639_entry iso_639_2T_code="kab" name="Kabyle" />
+	<iso_639_entry iso_639_2T_code="kal" name="Kalaallisut; Greenlandic" />
+	<iso_639_entry iso_639_2T_code="kan" name="Kannada" />
+	<iso_639_entry iso_639_2T_code="kat" name="Georgian" />
+	<iso_639_entry iso_639_2T_code="kaz" name="Kazakh" />
+	<iso_639_entry iso_639_2T_code="kbp" name="Kabiyè" />
+	<iso_639_entry iso_639_2T_code="kca" name="Khanty" />
+	<iso_639_entry iso_639_2T_code="kdh" name="Tem" />
+	<iso_639_entry iso_639_2T_code="kdr" name="Karaim" />
+	<iso_639_entry iso_639_2T_code="ken" name="Kenyang" />
+	<iso_639_entry iso_639_2T_code="kfr" name="Kachhi" />
+	<iso_639_entry iso_639_2T_code="kfy" name="Kumaoni" />
+	<iso_639_entry iso_639_2T_code="khm" name="Central Khmer" />
+	<iso_639_entry iso_639_2T_code="khn" name="Khandesi" />
+	<iso_639_entry iso_639_2T_code="kik" name="Kikuyu; Gikuyu" />
+	<iso_639_entry iso_639_2T_code="kir" name="Kirghiz; Kyrgyz" />
+	<iso_639_entry iso_639_2T_code="kjh" name="Khakas" />
+	<iso_639_entry iso_639_2T_code="kok" name="Konkani" />
+	<iso_639_entry iso_639_2T_code="kom" name="Komi" />
+	<iso_639_entry iso_639_2T_code="kor" name="Korean" />
+	<iso_639_entry iso_639_2T_code="kpo" name="Ikposo" />
+	<iso_639_entry iso_639_2T_code="krl" name="Karelian" />
+	<iso_639_entry iso_639_2T_code="kru" name="Kurukh" />
+	<iso_639_entry iso_639_2T_code="kur" name="Kurdish" />
+	<iso_639_entry iso_639_2T_code="lao" name="Lao" />
+	<iso_639_entry iso_639_2T_code="las" name="Lama (Togo)" />
+	<iso_639_entry iso_639_2T_code="lav" name="Latvian" />
+	<iso_639_entry iso_639_2T_code="lem" name="Nomaande" />
+	<iso_639_entry iso_639_2T_code="lit" name="Lithuanian" />
+	<iso_639_entry iso_639_2T_code="lld" name="Ladin" />
+	<iso_639_entry iso_639_2T_code="lns" name="Lamnso'" />
+	<iso_639_entry iso_639_2T_code="mad" name="Madurese" />
+	<iso_639_entry iso_639_2T_code="mag" name="Magahi" />
+	<iso_639_entry iso_639_2T_code="mai" name="Maithili" />
+	<iso_639_entry iso_639_2T_code="mak" name="Makasar" />
+	<iso_639_entry iso_639_2T_code="mal" name="Malayalam" />
+	<iso_639_entry iso_639_2T_code="mar" name="Marathi" />
+	<iso_639_entry iso_639_2T_code="mcp" name="Makaa" />
+	<iso_639_entry iso_639_2T_code="mfa" name="Pattani Malay" />
+	<iso_639_entry iso_639_2T_code="mfg" name="Mogofin" />
+	<iso_639_entry iso_639_2T_code="mfh" name="Matal" />
+	<iso_639_entry iso_639_2T_code="mfk" name="North Mofu" />
+	<iso_639_entry iso_639_2T_code="mgp" name="Eastern Magar" />
+	<iso_639_entry iso_639_2T_code="min" name="Minangkabau" />
+	<iso_639_entry iso_639_2T_code="mkd" name="Macedonian" />
+	<iso_639_entry iso_639_2T_code="mlt" name="Maltese" />
+	<iso_639_entry iso_639_2T_code="mnc" name="Manchu" />
+	<iso_639_entry iso_639_2T_code="mni" name="Manipuri" />
+	<iso_639_entry iso_639_2T_code="mnw" name="Mon" />
+	<iso_639_entry iso_639_2T_code="mon" name="Mongolian" />
+	<iso_639_entry iso_639_2T_code="mrd" name="Western Magar" />
+	<iso_639_entry iso_639_2T_code="mri" name="Maori" />
+	<iso_639_entry iso_639_2T_code="msa" name="Malay" />
+	<iso_639_entry iso_639_2T_code="mtr" name="Mewari" />
+	<iso_639_entry iso_639_2T_code="mui" name="Musi" />
+	<iso_639_entry iso_639_2T_code="mvf" name="Peripheral Mongolian" />
+	<iso_639_entry iso_639_2T_code="mwr" name="Marwari" />
+	<iso_639_entry iso_639_2T_code="mya" name="Burmese" />
+	<iso_639_entry iso_639_2T_code="nap" name="Neapolitan" />
+	<iso_639_entry iso_639_2T_code="neg" name="Negidal" />
+	<iso_639_entry iso_639_2T_code="nep" name="Nepali" />
+	<iso_639_entry iso_639_2T_code="new" name="Nepal Bhasa; Newari" />
+	<iso_639_entry iso_639_2T_code="niv" name="Gilyak" />
+	<iso_639_entry iso_639_2T_code="nld" name="Dutch; Flemish" />
+	<iso_639_entry iso_639_2T_code="nmg" name="Kwasio" />
+	<iso_639_entry iso_639_2T_code="nmz" name="Nawdm" />
+	<iso_639_entry iso_639_2T_code="nno" name="Norwegian Nynorsk; Nynorsk, Norwegian" />
+	<iso_639_entry iso_639_2T_code="nob" name="Bokmål, Norwegian; Norwegian Bokmål" />
+	<iso_639_entry iso_639_2T_code="noe" name="Nimadi" />
+	<iso_639_entry iso_639_2T_code="nor" name="Norwegian" />
+	<iso_639_entry iso_639_2T_code="nqo" name="N'Ko" />
+	<iso_639_entry iso_639_2T_code="nyj" name="Nyanga" />
+	<iso_639_entry iso_639_2T_code="oaa" name="Orok" />
+	<iso_639_entry iso_639_2T_code="oac" name="Oroch" />
+	<iso_639_entry iso_639_2T_code="oci" name="Occitan (post 1500); Provençal" />
+	<iso_639_entry iso_639_2T_code="ori" name="Oriya" />
+	<iso_639_entry iso_639_2T_code="oss" name="Ossetian; Ossetic" />
+	<iso_639_entry iso_639_2T_code="ovd" name="Elfdalian" />
+	<iso_639_entry iso_639_2T_code="ozm" name="Koonzime" />
+	<iso_639_entry iso_639_2T_code="pag" name="Pangasinan" />
+	<iso_639_entry iso_639_2T_code="pam" name="Pampanga; Kapampangan" />
+	<iso_639_entry iso_639_2T_code="pan" name="Panjabi; Punjabi" />
+	<iso_639_entry iso_639_2T_code="phi" name="Philippine languages" />
+	<iso_639_entry iso_639_2T_code="pny" name="Pinyin" />
+	<iso_639_entry iso_639_2T_code="pol" name="Polish" />
+	<iso_639_entry iso_639_2T_code="por" name="Portuguese" />
+	<iso_639_entry iso_639_2T_code="pus" name="Pushto; Pashto" />
+	<iso_639_entry iso_639_2T_code="pwn" name="Paiwan" />
+	<iso_639_entry iso_639_2T_code="pyu" name="Puyuma" />
+	<iso_639_entry iso_639_2T_code="raj" name="Rajasthani" />
+	<iso_639_entry iso_639_2T_code="rif" name="Tarifit" />
+	<iso_639_entry iso_639_2T_code="rjs" name="Rajbanshi" />
+	<iso_639_entry iso_639_2T_code="ron" name="Romanian; Moldavian; Moldovan" />
+	<iso_639_entry iso_639_2T_code="rue" name="Rusyn" />
+	<iso_639_entry iso_639_2T_code="rus" name="Russian" />
+	<iso_639_entry iso_639_2T_code="sah" name="Yakut" />
+	<iso_639_entry iso_639_2T_code="san" name="Sanskrit" />
+	<iso_639_entry iso_639_2T_code="sas" name="Sasak" />
+	<iso_639_entry iso_639_2T_code="sat" name="Santali" />
+	<iso_639_entry iso_639_2T_code="sck" name="Sadri" />
+	<iso_639_entry iso_639_2T_code="scn" name="Sicilian" />
+	<iso_639_entry iso_639_2T_code="sel" name="Selkup" />
+	<iso_639_entry iso_639_2T_code="sga" name="Irish, Old (to 900)" />
+	<iso_639_entry iso_639_2T_code="sgs" name="Samogitian" />
+	<iso_639_entry iso_639_2T_code="shn" name="Shan" />
+	<iso_639_entry iso_639_2T_code="sin" name="Sinhala; Sinhalese" />
+	<iso_639_entry iso_639_2T_code="sjd" name="Kildin Sami" />
+	<iso_639_entry iso_639_2T_code="sjo" name="Xibe" />
+	<iso_639_entry iso_639_2T_code="slk" name="Slovak" />
+	<iso_639_entry iso_639_2T_code="slv" name="Slovenian" />
+	<iso_639_entry iso_639_2T_code="sme" name="Northern Sami" />
+	<iso_639_entry iso_639_2T_code="snd" name="Sindhi" />
+	<iso_639_entry iso_639_2T_code="sox" name="Swo" />
+	<iso_639_entry iso_639_2T_code="soy" name="Miyobe" />
+	<iso_639_entry iso_639_2T_code="spa" name="Spanish; Castilian" />
+	<iso_639_entry iso_639_2T_code="sqi" name="Albanian" />
+	<iso_639_entry iso_639_2T_code="srd" name="Sardinian" />
+	<iso_639_entry iso_639_2T_code="srp" name="Serbian" />
+	<iso_639_entry iso_639_2T_code="srx" name="Sirmauri" />
+	<iso_639_entry iso_639_2T_code="ssf" name="Thao" />
+	<iso_639_entry iso_639_2T_code="sun" name="Sundanese" />
+	<iso_639_entry iso_639_2T_code="swa" name="Swahili" />
+	<iso_639_entry iso_639_2T_code="swe" name="Swedish" />
+	<iso_639_entry iso_639_2T_code="swl" name="Swedish Sign Language" />
+	<iso_639_entry iso_639_2T_code="swv" name="Shekhawati" />
+	<iso_639_entry iso_639_2T_code="sxr" name="Saaroa" />
+	<iso_639_entry iso_639_2T_code="syr" name="Syriac" />
+	<iso_639_entry iso_639_2T_code="szl" name="Silesian" />
+	<iso_639_entry iso_639_2T_code="taj" name="Eastern Tamang" />
+	<iso_639_entry iso_639_2T_code="tam" name="Tamil" />
+	<iso_639_entry iso_639_2T_code="tao" name="Yami" />
+	<iso_639_entry iso_639_2T_code="tat" name="Tatar" />
+	<iso_639_entry iso_639_2T_code="tay" name="Atayal" />
+	<iso_639_entry iso_639_2T_code="tdg" name="Western Tamang" />
+	<iso_639_entry iso_639_2T_code="tdh" name="Thulung" />
+	<iso_639_entry iso_639_2T_code="tel" name="Telugu" />
+	<iso_639_entry iso_639_2T_code="tgk" name="Tajik" />
+	<iso_639_entry iso_639_2T_code="tgl" name="Tagalog" />
+	<iso_639_entry iso_639_2T_code="tha" name="Thai" />
+	<iso_639_entry iso_639_2T_code="thl" name="Dangaura Tharu" />
+	<iso_639_entry iso_639_2T_code="thq" name="Kochila Tharu" />
+	<iso_639_entry iso_639_2T_code="thr" name="Rana Tharu" />
+	<iso_639_entry iso_639_2T_code="tkt" name="Kathoriya Tharu" />
+	<iso_639_entry iso_639_2T_code="trv" name="Sediq" />
+	<iso_639_entry iso_639_2T_code="tsg" name="Tausug" />
+	<iso_639_entry iso_639_2T_code="tsn" name="Tswana" />
+	<iso_639_entry iso_639_2T_code="tsu" name="Tsou" />
+	<iso_639_entry iso_639_2T_code="tuk" name="Turkmen" />
+	<iso_639_entry iso_639_2T_code="tur" name="Turkish" />
+	<iso_639_entry iso_639_2T_code="tyv" name="Tuvinian" />
+	<iso_639_entry iso_639_2T_code="tzm" name="Central Atlas Tamazight" />
+	<iso_639_entry iso_639_2T_code="ude" name="Udihe" />
+	<iso_639_entry iso_639_2T_code="udm" name="Udmurt" />
+	<iso_639_entry iso_639_2T_code="uig" name="Uighur; Uyghur" />
+	<iso_639_entry iso_639_2T_code="ukr" name="Ukrainian" />
+	<iso_639_entry iso_639_2T_code="ulc" name="Ulch" />
+	<iso_639_entry iso_639_2T_code="urd" name="Urdu" />
+	<iso_639_entry iso_639_2T_code="uzb" name="Uzbek" />
+	<iso_639_entry iso_639_2T_code="vie" name="Vietnamese" />
+	<iso_639_entry iso_639_2T_code="war" name="Waray" />
+	<iso_639_entry iso_639_2T_code="wbl" name="Wakhi" />
+	<iso_639_entry iso_639_2T_code="wbr" name="Wagdi" />
+	<iso_639_entry iso_639_2T_code="wes" name="Cameroon Pidgin" />
+	<iso_639_entry iso_639_2T_code="wol" name="Wolof" />
+	<iso_639_entry iso_639_2T_code="wtm" name="Mewati" />
+	<iso_639_entry iso_639_2T_code="xal" name="Kalmyk; Oirat" />
+	<iso_639_entry iso_639_2T_code="xed" name="Hdi" />
+	<iso_639_entry iso_639_2T_code="xmd" name="Mbudum" />
+	<iso_639_entry iso_639_2T_code="xnb" name="Kanakanabu" />
+	<iso_639_entry iso_639_2T_code="xnr" name="Kangri" />
+	<iso_639_entry iso_639_2T_code="xsr" name="Sherpa" />
+	<iso_639_entry iso_639_2T_code="xsy" name="Saisiyat" />
+	<iso_639_entry iso_639_2T_code="yam" name="Yamba" />
+	<iso_639_entry iso_639_2T_code="yas" name="Nugunu (Cameroon)" />
+	<iso_639_entry iso_639_2T_code="yat" name="Yambeta" />
+	<iso_639_entry iso_639_2T_code="yor" name="Yoruba" />
+	<iso_639_entry iso_639_2T_code="yrk" name="Nenets" />
+	<iso_639_entry iso_639_2T_code="zho" name="Chinese" />
+</iso_639_entries>

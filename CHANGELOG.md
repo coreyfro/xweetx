@@ -17,6 +17,8 @@ drawn on a desk computer with the fonts this release adds.
 - **Translations that could crash Sugar are repaired in the build:** 35 texts and 5 files, in 13 languages.
 - **A new test** checks all of this on every image we build (`tools/test-languages.py`).
 
+Being tested, may go in as well: Date & Time, Keyboard and Modem in My Settings, which can't open in v0.1 (see below).
+
 Not yet: starting in the laptop's own language, and keyboard layouts to match (planned for v0.2); Korean (no font).
 
 ## v0.1 (2026-12-24)
@@ -26,3 +28,5 @@ First release: Linux 6.18 and Sugar 0.122 on the XO-1, from an SD card.
 
 - **Known fault:** the Language setting doesn't open, and Sugar itself is in English only. After you try it, the buttons in that window stop
   working too: turn the XO off and on again. Fixed in v0.1.1.
+- **Known fault, found 2026-12-26:** Date & Time, Keyboard and Modem in My Settings don't open either, with the same effect. The clock stays on
+  UTC. Data those pages need (time zones, language names) was missing from the image.

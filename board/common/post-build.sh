@@ -167,6 +167,8 @@ fi
 # GTK's property names (shown only by GUI builders) are bigger than all of Sugar's texts together.
 find "$T/usr/share/locale" -name gtk30-properties.mo -delete 2>/dev/null || true
 python3 "$(dirname "$0")/../../scripts/fix-catalogs.py" "$T"
+# Time zones (A-295): zoneinfo/right counts leap seconds, which nothing here uses; it is half of the data.
+rm -rf "$T/usr/share/zoneinfo/right"
 # GSettings schemas are compiled by Buildroot's libglib2 hook, from staging; external.mk (OLPC_STAGE_TARGET_SCHEMAS)
 # copies the target-only schema XMLs there first. (A compile step here never ran: by the time post-build scripts run,
 # that hook has already deleted the target's XMLs. attempt 19, 2026-12-09.)

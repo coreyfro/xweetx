@@ -73,6 +73,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Three more settings pages can't open in v0.1 (12-26, N70, A-295):** Date & Time, Keyboard and Modem. Same kind of fault as Language: data
+  missing from the image, and the window then jams until a restart. Found by Hermes. Fixed in the tree and tested on the desk with Sugar's own page code;
+  Hermes builds a second v0.1.1 candidate with it. Every image build now checks for this data. **Owner: does it go into v0.1.1?** Recommended: yes.
 - **The memory fault is solved (12-26, N74): it is a bug in QEMU, the emulator our test machines run in, not in XWEETX.** Certain numbers stored across a memory page land half in someone else's memory. Reproduced here 4000 times out of 4000, gone with a one-line fix. Real XOs can't have it. Confirmed on smarty and on .152 the same morning; smarty has a repaired QEMU, and the language test (N70) started again on it. It is in QEMU's newest code too, so there is a bug report for the owner to send (O26).
 - **Butiá is on the roadmap (12-26, owner):** target v0.3, starting as an option in the v0.2 test image (D103, N75, O25). The current Butiá board should need no kernel change; the older Arduino one does. Not tested yet.
 - **v0.1.1 is off hold (12-26, K48):** on the real XO-1, 40 activity launches without a failure or restart, and afterwards all 7,581 system files still matched the published v0.1. Why we looked: on 12-25 a test machine on smarty had single wrong values in memory in a few program files (N74); its disk and our images are intact. Next: the language test (N70), the release files (N71), the test on .152 (K44), then the owner publishes (O24).

@@ -29,18 +29,13 @@ endif
 # iso-codes package, and no available release carries the flat XML this
 # library's runtime reader expects (ISO_CODES_PREFIX/share/xml/iso-codes/
 # iso_3166.xml + iso_639.xml): 3.79, the last 3.x, and 4.x ship JSON only
-# (verified from the tarballs, 2026-12-08). Sugar 0.122 never calls the
-# reader's functions anyway - xkl_get_country_name/xkl_get_language_name have
-# zero callers in the sugar source, and jarabe/model/keyboard.py uses only
-# Xkl.Engine and Xkl.ConfigRec - and the reader degrades gracefully without
-# the files (g_warning, NULL names). So the data is not needed on the XO:
-# provide the minimal .pc the configure check wants instead of a data package.
-# (Instruction 20 item 2: recipe dependency fix. If country/language names
-# are ever wanted, the reader needs patching to the JSON format, or old 3.x
-# XML vendored - an architect decision, not a recipe tweak.)
+# (verified from the tarballs, 2026-12-08). So this only satisfies configure;
+# the language names come from our own small iso_639.xml in the rootfs overlay
+# (tools/mk-language-names.py). Without it the library offers no languages at
+# all, and Sugar's Keyboard settings can't open (A-295; v0.1 has that fault).
 define LIBXKLAVIER_STUB_ISO_CODES_PC
 	mkdir -p $(STAGING_DIR)/usr/lib/pkgconfig
-	printf 'Name: iso-codes\nDescription: stub: prefix for the libxklavier configure check; no iso-codes data installed\nVersion: 0\nprefix=/usr\n' > $(STAGING_DIR)/usr/lib/pkgconfig/iso-codes.pc
+	printf 'Name: iso-codes\nDescription: stub: prefix for the libxklavier configure check; the data is in the rootfs overlay\nVersion: 0\nprefix=/usr\n' > $(STAGING_DIR)/usr/lib/pkgconfig/iso-codes.pc
 endef
 LIBXKLAVIER_PRE_CONFIGURE_HOOKS += LIBXKLAVIER_STUB_ISO_CODES_PC
 

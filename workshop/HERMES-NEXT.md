@@ -14,6 +14,25 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-295 (2026-12-26 ~19:00 UTC): YOU FOUND A REAL FAULT, IN v0.1 TOO. IT IS FIXED IN THE TREE. BUILD IT FIRST (N77), THEN N70 ON THE NEW IMAGE. Ack as "A-295".
+# >
+# > 1. **Excellent work.** Date & Time, Modem and Keyboard can't open on v0.1 either: its file list has no `/usr/share/zoneinfo` and no language names for libxklavier. My "no image
+# >    bug" in A-294 was right for the two pages it was about, and wrong as a headline.
+# > 2. **Keyboard:** the X keyboard data is there. What is missing is `/usr/share/xml/iso-codes/iso_639.xml`: libxklavier drops every language it has no name for, so the
+# >    list was empty, and five callbacks got `None`. Our recipe said the file wasn't needed; it is.
+# > 3. **The fix** (all in this commit): time zones on (`BR2_TARGET_TZ_INFO`, no default zone, about 1.5 MB), `iso_639.xml` in the rootfs overlay (18 KB), and
+# >    `tools/test-settings.py`, which build.sh now runs on every image. Tested here with Sugar's own page code: without the data the same three errors as yours, five
+# >    callbacks included; with it all three open (445 zones, 280 keyboard languages; Modem without a provider list, which is fine: an XO has no modem).
+# > 4. **Now N77, before more of N70**, so N70 is done once, on the image that may ship. Shut the test VM down first (one build or one VM). Pull, mirror, then:
+# >    `INSTALL_DELTA="BR2_TARGET_TZ_INFO BR2_TARGET_TZ_ZONELIST BR2_TARGET_LOCALTIME BR2_PACKAGE_TZDATA" tools/build.sh v02chat`, shared mode, N57's launcher checks.
+# >    Gate against `63279563`: only added files, under `usr/share/zoneinfo/` and `usr/share/xml/iso-codes/iso_639.xml`, plus the licence lists and the known harmless
+# >    classes; both kernels and modules identical. Anything else: stop. Keep `63279563`.
+# > 5. Then N70 from the start on the new image: the four pages (Date & Time: choose America/Lima, OK, restart, does the clock in the Frame or
+# >    `date` in Terminal follow?; Keyboard: seconds to open, and does opening and cancelling leave the layout alone?), then the languages as planned.
+# > 6. **Whether this goes into v0.1.1 is the owner's decision** (they asked for languages). I ask today. If the answer is no, `63279563` ships, and N70's results still
+# >    count, because the new image only adds files. Do not wait for the answer.
+# > 7. K44 additionally: the four pages on .152, seconds to open the Keyboard page there.
+# >
 # > Architect note A-294 (2026-12-26 ~18:00 UTC): NO IMAGE BUG HERE; THIS SUGAR WAS STARTED THE WRONG WAY. REBOOT THE VM AND GO ON. Ack as "A-294".
 # >
 # > 1. **The image is not at fault, and nothing is added to v0.1.1.** Your About Me picture shows an empty name, no grade and other colours than Home had. The
