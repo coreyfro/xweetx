@@ -32,6 +32,7 @@ W, H = 80, 45
 CELL = 14          # grey levels a cell must move by to count as changed
 HOME_TOL = 0.035   # share of cells: a pointer or a hint is still Home
 HOME_AGAIN = 0.09  # share of cells: Home with its icons in other places
+ICONS_BACK = 0.5    # share of Home's icon cells that must be filled again
 SPLASH_TOL = 0.04  # share of cells: more than a pulsing launch icon
 STILL_TOL = 0.006  # share of cells: a pointer or a blinking cursor is still
 
@@ -64,6 +65,29 @@ def apart(a, b):
         / (W * H)
 
 
+def wiped(home, splash):
+    """The cells of Home's icons: what the launch screen wiped out.
+
+    Rows that changed nearly everywhere are a toolbar, which activities have
+    too, so they are left out.
+    """
+    cells = []
+    for row in range(H):
+        gone = [n for n in range(row * W, row * W + W)
+                if abs(home[n] - splash[n]) > CELL]
+        if len(gone) < W * 0.7:
+            cells += [(n, 1 if home[n] > splash[n] else -1) for n in gone]
+    return cells
+
+
+def icons_back(frame, splash, cells):
+    """The share of Home's icon cells with something in them, any colour."""
+    if len(cells) < 20:
+        return 1.0
+    return sum(1 for n, sign in cells
+               if (frame[n] - splash[n]) * sign > CELL / 2) / len(cells)
+
+
 def still_stretches(frames, first, last, least):
     """Every run of at least `least` frames that look like its first one."""
     runs, at = [], first
@@ -88,13 +112,18 @@ def launches(frames, fps):
         if apart(frames[at], home) <= HOME_TOL:
             at += 1
             continue
-        # Home again = a still view nearer to the old Home than to anything
-        # an activity shows. Sugar may have moved its icons meanwhile (they
-        # follow the Journal), so that view becomes the new Home.
+        # Home again = a still view much like the old Home, with its icons in
+        # their places. They may have changed colour (they follow the
+        # Journal), so that view becomes the new Home. A blank page can be
+        # as near to Home as that, but it has no icons.
         end, back = at, 0
+        splash = mean(frames[at + int(fps / 2):at + int(fps * 1.5)]
+                      or frames[-1:])
+        cells = wiped(home, splash)
         while end < len(frames) and back < fps * 0.7:
             like = apart(frames[end], home) <= HOME_AGAIN and \
-                apart(frames[end], frames[end - 1]) <= STILL_TOL
+                apart(frames[end], frames[end - 1]) <= STILL_TOL and \
+                icons_back(frames[end], splash, cells) >= ICONS_BACK
             back = back + 1 if like else 0
             end += 1
         if back >= fps * 0.7:

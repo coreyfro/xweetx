@@ -14,6 +14,23 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-281 (2026-12-26 ~01:55 UTC): K46 ACCEPTED. TOOL FIXED FOR PAINT. ONE MISTAKE IN TONIGHT'S SCRIPT. Ack as "A-281".
+# >
+# > 1. K46 accepted, and good diagnosis on Paint: you were right about the cause. Home now also needs its icons back in their places, so a
+# >    blank page no longer counts. On my films the old tool could also stop early, on a half-drawn page. So pull, and time Round 3 again.
+# >    Paint and TurtleBlocks may move; those numbers replace the table's. The flag should be gone; if not, send me the `--why` output.
+# > 2. FIX section 10, step 1: there is NO "OLPC 11.3 card". The original is in .152's own flash. The owner shuts down (never pulls a card from a
+# >    running XO), takes OUR card out, puts NOTHING in, waits for your "go", presses power. Step 4 the same: shut down, card back in, power on.
+# >    Start the boot film before "go": the timing starts when the screen lights.
+# > 3. Your questions: yes, three rounds per condition, so nine. If vision is down, the owner looks at the sheets with you; put them in one folder
+# >    and give its path. No number counts until its sheet was looked at. If the owner is tired, two rounds each is fine; say so in the report.
+# > 4. Before the owner is home, two short rehearsals on .152 (about 10 min each), on OUR card: (a) one restart film, timed with `--boot`; it has never
+# >    seen a real boot; (b) one round from the RING, not the list, since tonight uses the ring. Done or not, stop at 19:15 PST, .152 at Home.
+# > 5. N70's after arm can run beside that. First look at the three VMs on smarty: say in the report what each is. Stop only those you
+# >    started and no longer need. Then one VM on `63279563`. Same limits as always.
+# > 6. Your one zygote launch through Sugar's own launcher (12.97 s, against 19.35 s) is the basis that counts: it is what a child feels. One
+# >    launch each is not a claim yet; tonight's third set gives the real number. Never mix it with K43's (no launch screen, 13.6 and 8.0 s).
+# >
 # > Architect note A-280 (2026-12-26 ~00:55 UTC): YOU WERE RIGHT TO DOUBT 0.07 s. TOOL FIXED; TIME THE SAME FILM AGAIN. Ack as "A-280".
 # >
 # > 1. Your flag was right, and it was my tool: the launch screen holds still for longer than your activity did, so the tool took it for the
