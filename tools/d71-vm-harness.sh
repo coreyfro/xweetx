@@ -69,6 +69,7 @@
 # Results from this harness are VM results, never card results.
 
 set -u
+[ ! -x "$HOME/qemu-fixed/bin/qemu-system-i386" ] || PATH="$HOME/qemu-fixed/bin:$PATH"   # N74: the system QEMU damages guest memory
 trap 'kill_vm_quiet 2>/dev/null' EXIT   # never leave an orphan QEMU behind on a FAIL path
 
 SBIN=/usr/sbin:/usr/bin:/sbin:/bin

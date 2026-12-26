@@ -194,6 +194,9 @@ STANDING RULES FROM ARCHITECT NOTES (2026-12-12; the notes themselves are archiv
 - One worker at a time (A-18): the live chat touches ~/.hermes-live each turn; a scheduled run that finds it younger
   than 20 min only pulls, acks, writes one status line and pushes. Card-changing commands need the lock held by this
   session (holder names it: "chat" or "cron HH:MM" + task); check `xo-lock show` right before.
+- VMs (A-292): only on the repaired QEMU, `~/qemu-fixed/bin` on smarty (`tools/build-qemu-fixed.sh`). The system's QEMU damages guest
+  memory. Our VM scripts find the repaired one themselves; check `/proc/<pid>/exe`, and say it in the report.
+- A crash goes in the first line of your status, whatever else went well (A-292).
 - Pi network changes (A-14): every change to the Pi's network gets an automatic revert armed first (e.g.
   `sudo systemd-run --on-active=10min <cleanup>`), cancelled only after the Pi is confirmed reachable over eth0.
 - Within a scheduled run, finish an item and start the next if the card is free (A-8).

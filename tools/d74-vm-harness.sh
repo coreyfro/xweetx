@@ -22,6 +22,7 @@
 #     screendumps; serial console to $WORK/console.log. NO -no-reboot: a guest `reboot`
 #     resets and continues in the same QEMU process (the proof phase needs that).
 set -eu
+[ ! -x "$HOME/qemu-fixed/bin/qemu-system-i386" ] || PATH="$HOME/qemu-fixed/bin:$PATH"   # N74: the system QEMU damages guest memory
 
 WORK=${D74_WORK:-$HOME/d74-vm}
 PORT=2231

@@ -43,6 +43,7 @@
 # Evidence: ~/d65-results/<ts>-<lane>/ (driver.log, per-boot dirs, guest
 # pulls). The harness stops its own VM at the end; exits non-zero on FAIL.
 set -u
+[ ! -x "$HOME/qemu-fixed/bin/qemu-system-i386" ] || PATH="$HOME/qemu-fixed/bin:$PATH"   # N74: the system QEMU damages guest memory
 
 MIRROR=$HOME/Build/Apps/xweetx
 VXO=$MIRROR/tools/vxo.sh

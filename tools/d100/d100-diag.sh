@@ -10,6 +10,7 @@
 #            The syscall number says exactly what it waits for.
 # Read-only w.r.t. committed artifacts; -snapshot disks; N58 dir untouched.
 set -u
+[ ! -x "$HOME/qemu-fixed/bin/qemu-system-i386" ] || PATH="$HOME/qemu-fixed/bin:$PATH"   # N74: the system QEMU damages guest memory
 
 WORK=$HOME/d100-vm
 PORT=2270

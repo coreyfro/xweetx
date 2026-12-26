@@ -23,6 +23,7 @@
 #     reported separately, Σ VmSwap, zram mm_stat, top residents, loadavg.
 # Evidence: ~/d62/partA/<variant>/boot-N-<UTC ts>/. VM stopped at the end.
 set -u
+[ ! -x "$HOME/qemu-fixed/bin/qemu-system-i386" ] || PATH="$HOME/qemu-fixed/bin:$PATH"   # N74: the system QEMU damages guest memory
 VARIANT=${1:?usage: d62-partA.sh var-618|var-73d61}
 case "$VARIANT" in
     var-618)   KSHA=3c7a5e807fa0ba622106dd83d9c9b7ac45dd3b3cd34980973c599b5273986c2b ;;

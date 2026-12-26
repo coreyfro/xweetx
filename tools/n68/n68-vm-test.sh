@@ -18,6 +18,7 @@
 # Phases run in order when you say "all"; individual phases for debugging.
 # State lives in $WORK (smarty ~/n68-vm); logs in $WORK/out/.
 set -u
+[ ! -x "$HOME/qemu-fixed/bin/qemu-system-i386" ] || PATH="$HOME/qemu-fixed/bin:$PATH"   # N74: the system QEMU damages guest memory
 
 WORK=$HOME/n68-vm
 SRC=$HOME/n58-vm-a                      # read-only source (N58 pair A)

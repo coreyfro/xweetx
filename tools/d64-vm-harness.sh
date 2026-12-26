@@ -34,6 +34,7 @@
 #      raw files into the work dir's artifacts/, and prints a summary. Exits non-zero if
 #      kernel-ab failed or the end state is wrong.
 set -eu
+[ ! -x "$HOME/qemu-fixed/bin/qemu-system-i386" ] || PATH="$HOME/qemu-fixed/bin:$PATH"   # N74: the system QEMU damages guest memory
 
 WORK=${D64_WORK:-$HOME/d64-vm}
 SRC=$HOME/Build/Apps/buildroot/output/sdimage-v02chat-199f048b

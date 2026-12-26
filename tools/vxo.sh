@@ -48,6 +48,7 @@
 # home view and a screenshot shows it. Label every result "VM", never "card":
 # timings, geode accel, touchpad, Wi-Fi, audio and suspend are NOT represented.
 set -eu
+[ ! -x "$HOME/qemu-fixed/bin/qemu-system-i386" ] || PATH="$HOME/qemu-fixed/bin:$PATH"   # N74: the system QEMU damages guest memory
 
 VXO_DIR=${VXO_DIR:-$HOME/vxo}
 RUN=$VXO_DIR/run

@@ -24,6 +24,7 @@
 # Evidence: ~/d67-results/<ts>-<arm>/ (driver.log, guest pulls, console).
 # The harness stops its own VM at the end; exits non-zero on FAIL.
 set -u
+[ ! -x "$HOME/qemu-fixed/bin/qemu-system-i386" ] || PATH="$HOME/qemu-fixed/bin:$PATH"   # N74: the system QEMU damages guest memory
 
 MIRROR=$HOME/Build/Apps/xweetx
 STAGE=${D67_STAGE:-$HOME/d67/stage}     # Pi pushes the d67 tools here first

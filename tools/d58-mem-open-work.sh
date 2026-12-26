@@ -32,6 +32,7 @@
 # Exit:   0 = all four stages captured AND all three launches opened;
 #         1 = a stage or a launch failed (summary.txt says which).
 set -u
+[ ! -x "$HOME/qemu-fixed/bin/qemu-system-i386" ] || PATH="$HOME/qemu-fixed/bin:$PATH"   # N74: the system QEMU damages guest memory
 
 HERE=$(cd "$(dirname "$0")" && pwd)          # ~/d58/tools
 SRC=${D58_SRC:-$HOME/Build/Apps/buildroot/output/sdimage-v02chat-199f048b/input/xo1-rootfs.ext4}

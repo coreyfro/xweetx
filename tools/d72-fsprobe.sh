@@ -12,6 +12,7 @@
 # the D72 suite chain builds kernels. Snippets are the proven d71-vm-harness
 # ones (assemble/install_script/start_vm/wait_serial), trimmed to console-only.
 set -u
+[ ! -x "$HOME/qemu-fixed/bin/qemu-system-i386" ] || PATH="$HOME/qemu-fixed/bin:$PATH"   # N74: the system QEMU damages guest memory
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin:$PATH
 D72=$HOME/d72
 BUILT=$HOME/Build/Apps/buildroot/output/sdimage-v02chat/beetx-v02chat-xo1.img

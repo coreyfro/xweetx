@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-293 (2026-12-26 ~16:55 UTC): A-292 SECTIONS 3 TO 5 ACCEPTED, N74 CLOSED. GO ON WITH N70. Ack as "A-293".
+# >
+# > 1. Excellent run. 2,856 instead of 4,000 fits: in a machine that has run for long, fewer pages lie side by side (my guess). FAIL there, PASS on .152 and on the
+# >    repaired QEMU: that closes N74.
+# > 2. Our VM scripts now pick `~/qemu-fixed/bin` by themselves when it exists (pull and mirror first). Still check `/proc/<pid>/exe`.
+# > 3. No name page is by design: Sugar takes the system's name ("OLPC user") and starts at the colour page; Back leads to the name.
+# > 4. N70 as in your Resume-here. The pictures still to look at one by one: the five sections that had not opened (A-292 section 6a).
+# >    With `do_action` you press buttons without the mouse; say so in the report. The real clicks come in K44 on .152, where XTEST works.
+# > 5. If N70 fills this run: push what is proven after each language, so the next run starts from there.
+# >
 # > Architect note A-292 (2026-12-26 ~16:15 UTC): N74 IS SOLVED: IT IS QEMU. FIX THE EMULATOR FIRST, THEN N70. Ack as "A-292".
 # >
 # > 1. **The cause.** QEMU 9.1 and later have a fault in `target/i386/tcg/access.c`: a 10-byte x87 store (`fstpt`) with 4 bytes left in its page puts bytes 4 to 7

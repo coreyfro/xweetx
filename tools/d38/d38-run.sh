@@ -22,6 +22,7 @@
 # ~/d38/{d38-fakex,d38-stub-session}, ~/.ssh/id_ed25519.pub, qemu-system-i386,
 # Xvfb + socat (bridge only), /sbin/debugfs.
 set -u
+[ ! -x "$HOME/qemu-fixed/bin/qemu-system-i386" ] || PATH="$HOME/qemu-fixed/bin:$PATH"   # N74: the system QEMU damages guest memory
 MODE=${1:?usage: d38-run.sh bridge|localx N}
 N=${2:-1}
 
