@@ -1,0 +1,29 @@
+sizes clean/guest/disk: 394576 394576 394576
+ALL diff offsets (0-based): [28672, 28673, 28674, 28675]
+clean bytes: ['0x64', '0x65', '0x72', '0x5f']
+guest bytes: ['0x0', '0x0', '0x0', '0x80']
+corrupted word as LE u32 at 28672: 0x80000000
+
+=== window 28640..28768 ===
+clean hex: 5f 74 79 70 65 5f 77 72 69 74 65 72 5f 75 6e 72 65 63 75 72 73 65 00 5f 64 62 75 73 5f 68 65 61 64 65 72 5f 67 65 74 5f 62 79 74 65 5f 6f 72 64 65 72 00 5f 64 62 75 73 5f 74 79 70 65 5f 72 65 61 64 65 72 5f 69 6e 69 74 00 5f 64 62 75 73 5f 74 79 70 65 5f 72 65 61 64 65 72 5f 72 65 63 75 72 73 65 00 5f 64 62 75 73 5f 74 79 70 65 5f 72 65 61 64 65 72 5f 72 65 61 64 5f 62 61 73 69 63
+guest hex: 5f 74 79 70 65 5f 77 72 69 74 65 72 5f 75 6e 72 65 63 75 72 73 65 00 5f 64 62 75 73 5f 68 65 61 00 00 00 80 67 65 74 5f 62 79 74 65 5f 6f 72 64 65 72 00 5f 64 62 75 73 5f 74 79 70 65 5f 72 65 61 64 65 72 5f 69 6e 69 74 00 5f 64 62 75 73 5f 74 79 70 65 5f 72 65 61 64 65 72 5f 72 65 63 75 72 73 65 00 5f 64 62 75 73 5f 74 79 70 65 5f 72 65 61 64 65 72 5f 72 65 61 64 5f 62 61 73 69 63
+clean ascii: b'_type_writer_unrecurse\x00_dbus_header_get_byte_order\x00_dbus_type_reader_init\x00_dbus_type_reader_recurse\x00_dbus_type_reader_read_basic'
+guest ascii: b'_type_writer_unrecurse\x00_dbus_hea\x00\x00\x00\x80get_byte_order\x00_dbus_type_reader_init\x00_dbus_type_reader_recurse\x00_dbus_type_reader_read_basic'
+
+=== sections containing/around the offset ===
+  .dynsym          addr=0x2 off=0x2774 size=0x2ae0
+  .dynstr          addr=0x2 off=0x5254 size=0x3ea0  <<<< OFFSET 28672 IS HERE (in-section offset 7596)
+  .text            addr=0x6 off=0xcd90 size=0x2eed3
+  .rodata          addr=0x2 off=0x3c000 size=0x6e3f
+
+=== strings matching _dbus_hea* (clean file) ===
+  at 28663: _dbus_header_get_byte_order
+  at 29019: _dbus_header_set_field_basic
+  at 29076: _dbus_header_get_field_raw
+  at 29287: _dbus_header_delete_field
+
+=== .dynsym symbols whose NAME STRING overlaps [28672,28676) ===
+
+=== relocations referencing those symbols ===
+
+=== done ELF analysis ===

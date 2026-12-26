@@ -1,0 +1,16 @@
+=== stability re-read (2nd guest-side sha256, ~25 min after first):
+715a3c00379322c4f32db0446357a82a149cb413f63c8fdc865e533b8c4e40cd  /usr/lib/libdbus-1.so.3.32.4
+=== window bytes 28640..28736 (guest page-cache view, od hex):
+0000000 5f 74 79 70 65 5f 77 72 69 74 65 72 5f 75 6e 72
+0000016 65 63 75 72 73 65 00 5f 64 62 75 73 5f 68 65 61
+0000032 00 00 00 80 67 65 74 5f 62 79 74 65 5f 6f 72 64
+0000048 65 72 00 5f 64 62 75 73 5f 74 79 70 65 5f 72 65
+0000064 61 64 65 72 5f 69 6e 69 74 00 5f 64 62 75 73 5f
+0000080 74 79 70 65 5f 72 65 61 64 65 72 5f 72 65 63 75
+0000096
+=== dlopen test: which libraries load in the guest NOW:
+/usr/lib/libdbus-1.so.3 LOAD FAIL: Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+/usr/lib/libgtk-3.so.0 LOAD FAIL: Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+/usr/lib/libatspi.so.0 LOAD FAIL: Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+/usr/lib/libdbus-glib-1.so.2 LOAD FAIL: Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+=== done guest probe ===

@@ -1,0 +1,15 @@
+=== 1. guest .so hashes ===
+339
+=== 2. rdump /usr/lib from VM disk ===
+0	/home/redacted/n74-evidence-20261225/disk-usr-lib
+=== 3. disk .so hashes ===
+/home/redacted/n74-spread-check.sh: 17: cd: can't cd to /home/redacted/n74-evidence-20261225/disk-usr-lib/lib
+0
+=== 4. compare (guest vs disk) ===
+--- mismatch count: 0
+0
+=== 5. the three suspects, both sides ===
+GUEST 9c127332c5093acc54ceff7aadc90b2d46e1cc3c223ec475348f5af19cfd7c59  /usr/lib/libatspi.so.0.0.1
+GUEST 715a3c00379322c4f32db0446357a82a149cb413f63c8fdc865e533b8c4e40cd  /usr/lib/libdbus-1.so.3.32.4
+GUEST 812d31c7b210910364809200733d1272d24acf4f10043195045a4f8b6829c01b  /usr/lib/libgtk-3.so.0.2419.32
+=== done ===

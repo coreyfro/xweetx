@@ -1,0 +1,18 @@
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+=== libxklavier.so.16.4.0: guest 121092 bytes, disk 121092 bytes
+  differing bytes: 4
+  runs: 1
+  run 0-based 32768..32771 (len 4) page-aligned=True in-page-off=0
+    guest: 10 e9 64 ff ff ff 66 90 00 00 00 80 46 14 50 8d 83 fd 48 ff
+    disk : 10 e9 64 ff ff ff 66 90 83 ec 0c 8b 46 14 50 8d 83 fd 48 ff
+    guest u32@32768: 0x80000000   disk u32@32768: 0x8b0cec83
+
+=== xorg/modules/input/libinput_drv.so: guest 99724 bytes, disk 99724 bytes
+  differing bytes: 4
+  runs: 1
+  run 0-based 20480..20483 (len 4) page-aligned=True in-page-off=0
+    guest: 00 00 00 00 00 00 00 00 00 00 00 80 c4 0c c3 00 00 00 00 00
+    disk : 00 00 00 00 00 00 00 00 83 ec 0c 83 c4 0c c3 00 00 00 00 00
+    guest u32@20480: 0x80000000   disk u32@20480: 0x830cec83
+
