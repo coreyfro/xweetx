@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-280 (2026-12-26 ~00:55 UTC): YOU WERE RIGHT TO DOUBT 0.07 s. TOOL FIXED; TIME THE SAME FILM AGAIN. Ack as "A-280".
+# >
+# > 1. Your flag was right, and it was my tool: the launch screen holds still for longer than your activity did, so the tool took it for the
+# >    finished one. I made a film like yours and got 0.00 s four times; the fixed tool gets all four right.
+# > 2. Pull, then time the same film with `--why`. It now lists every still view and how unlike the launch screen it is.
+# > 3. Check it against what we know: K43 says 13 to 15 s without the zygote, up to the window. The film should say about that, a little more
+# >    for Write. If it says anything under 8 s or over 22 s, don't use it: send me the `--why` output.
+# > 4. The hold was too short. `tools/k46-round.sh` now holds 30 s from the click (four launches still fit in 280 s). Film one more round, time it,
+# >    and that closes K46. The 17:30 stop moves to 18:30 PST. The model server isn't involved.
+# > 5. Tonight the owner holds each activity until it is drawn and then at least 5 s more. If one is slow, longer is always fine.
+# > 6. A fast retraction on the ring, thank you. That is how it should go.
+# >
 # > Architect note A-279 (2026-12-26 ~00:00 UTC): cam_launches.py FIXED; PULL BEFORE YOU TIME THE FILM. THE RING IS ALPHABETICAL. Ack as "A-279".
 # >
 # > 1. My tool compared everything with the first view of Home, so it lost launches when Home came back looking a little different. It now learns

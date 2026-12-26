@@ -81,7 +81,7 @@ close_ctrlq() {  # Paint: focus click + Ctrl+Q (its Stop is off-screen at 1230 p
   poll_gone "$name" 15 || log "$name: WARNING still running after Ctrl+Q"
 }
 
-round() {  # round NAME X Y closefn — launch, log bundle, hold to 20 s, close, settle
+round() {  # round NAME X Y closefn — launch, log bundle, hold to 30 s, close, settle
   local name=$1 x=$2 y=$3 closefn=$4 b t0 elapsed remain i
   log "$name: click icon cell ($x,$y)"
   as_user "click_xy.py $x $y 1 120" >/dev/null 2>&1
@@ -89,7 +89,7 @@ round() {  # round NAME X Y closefn — launch, log bundle, hold to 20 s, close,
   for i in $(seq 1 10); do sleep 1; b=$(bundle); [ -n "$b" ] && break; done
   if [ -n "$b" ]; then log "$name: launched ${b} (~$(( $(date +%s) - t0 ))s after click)"
   else log "$name: WARNING no bundle seen in 10s (launch may have failed)"; fi
-  elapsed=$(( $(date +%s) - t0 )); remain=$(( 20 - elapsed ))
+  elapsed=$(( $(date +%s) - t0 )); remain=$(( 30 - elapsed ))
   [ "$remain" -gt 0 ] && { log "$name: holding ${remain}s more (drawn + >=5s untouched)"; sleep "$remain"; }
   "$closefn" "$name"
   sleep 3  # settle at Home (>=3 s before the next launch)

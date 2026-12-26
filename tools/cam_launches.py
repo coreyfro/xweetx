@@ -8,12 +8,13 @@
 Nothing runs on the XO, so the original OLPC system and ours are timed alike.
 Film with CAM_FPS=15 tools/cam_film.sh. How to act in front of the camera:
 start at Home and touch nothing for 2 s; click an activity; when it is drawn,
-touch nothing for 5 s; close it; wait 3 s at Home; next one.
+touch nothing for at least 5 s; close it; wait 3 s at Home; next one.
 
 start = the first frame that is no longer Home (the launch screen appears; the
         click itself can't be seen, so its delay is NOT in the number)
 ready = the first frame that already looks like the finished activity and
-        stays so. Finished = the longest still stretch before Home returns.
+        stays so. Finished = the longest still view between the launch
+        screen and Home.
 --boot: start = the dark panel lights up, ready = Home as it is at the end.
 
 It proposes; eyes decide. --sheet writes one picture per launch (just before
@@ -31,6 +32,7 @@ W, H = 80, 45
 CELL = 14          # grey levels a cell must move by to count as changed
 HOME_TOL = 0.035   # share of cells: a pointer or a hint is still Home
 HOME_AGAIN = 0.09  # share of cells: Home with its icons in other places
+SPLASH_TOL = 0.04  # share of cells: more than a pulsing launch icon
 STILL_TOL = 0.006  # share of cells: a pointer or a blinking cursor is still
 
 
@@ -62,18 +64,19 @@ def apart(a, b):
         / (W * H)
 
 
-def still_stretch(frames, first, last):
-    """The longest run of frames that all look like its first one."""
-    best = (first, first)
-    at = first
+def still_stretches(frames, first, last, least):
+    """Every run of at least `least` frames that look like its first one."""
+    runs, at = [], first
     while at < last:
         end = at + 1
         while end < last and apart(frames[end], frames[at]) <= STILL_TOL:
             end += 1
-        if end - at > best[1] - best[0]:
-            best = (at, end)
-        at = max(at + 1, end if end - at > 5 else at + 1)
-    return best
+        if end - at >= least:
+            runs.append((at, end))
+            at = end
+        else:
+            at += 1
+    return runs
 
 
 def launches(frames, fps):
@@ -102,7 +105,18 @@ def launches(frames, fps):
         at = end + max(1, back)
     result = []
     for start, end in found:
-        a, b = still_stretch(frames, start, end)
+        # The launch screen can hold still for longer than the activity does,
+        # so a view that still looks like it is never the finished one.
+        splash = mean(frames[start + int(fps / 2):start + int(fps * 1.5)])
+        runs = [(a, b, apart(mean(frames[a:min(b, a + int(fps))]), splash))
+                for a, b in still_stretches(frames, start, end, int(fps))]
+        shown = [run for run in runs if run[2] > SPLASH_TOL]
+        if not shown:
+            result.append({'start': start, 'ready': end, 'still': [end, end],
+                           'views': [], 'notes': [
+                               'NO FINISHED VIEW: hold it longer']})
+            continue
+        a, b, _ = max(shown, key=lambda run: run[1] - run[0])
         done = mean(frames[a:min(b, a + int(fps * 3))])
         ready = a
         while ready > start and apart(frames[ready - 1], done) <= STILL_TOL:
@@ -113,6 +127,8 @@ def launches(frames, fps):
         if end >= len(frames):
             notes.append('film ends before Home returns')
         result.append({'start': start, 'ready': ready, 'still': [a, b],
+                       'views': [[round(x / fps, 1), round(y / fps, 1),
+                                  round(100 * d, 1)] for x, y, d in runs],
                        'notes': notes})
     return result
 
@@ -192,6 +208,10 @@ def main():
             print('%-12s %6.2f s  (%.2f to %.2f)  %s' % (
                 item['name'], item['seconds'], item['start_s'],
                 item['ready_s'], '; '.join(item['notes'])))
+            if a.why:
+                for first, last, off in item.get('views', []):
+                    print('    still %.1f to %.1f s, %.0f %% unlike the '
+                          'launch screen' % (first, last, off))
     sys.exit(0 if items else 1)
 
 
