@@ -3,9 +3,9 @@
 The one list of what only you can do. Claude keeps it current; newest changes on top of each section.
 Only section 1 blocks the release. Everything else is optional or comes after v0.1.
 
-## Any time, from anywhere: Hermes's eyes (5 minutes)
+## Hermes's eyes: nothing to do unless Hermes asks
 
-Hermes's **own vision setting** points at luthic. In a chat with Hermes, paste the text Claude gave you. gufo on smarty is fine as it is: no change, no relaunch.
+You approved a fallback for its vision (luthic, then smarty). Hermes adds it itself (A-288). It may ask you for one restart of its gateway.
 
 ## Next time you're home (was 12-25): the camera times the original OS against ours, about an hour
 
