@@ -1,0 +1,92 @@
+
+(metacity:5047): metacity-WARNING **: 03:34:53.833: Option “--no-composite” is deprecated, use the “--compositor” instead.
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+_IceTransmkdir: Owner of /tmp/.ICE-unix should be set to root
+
+(metacity:5047): metacity-WARNING **: 03:34:55.388: Screen 0 on display ":0" already has a window manager; try using the --replace option to replace the current window manager.
+1798256096.912677 ERROR root: window manager did fail, restarting
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+
+(metacity:5075): metacity-WARNING **: 03:35:01.112: Option “--no-composite” is deprecated, use the “--compositor” instead.
+
+(metacity:5075): metacity-WARNING **: 03:35:02.793: Screen 0 on display ":0" already has a window manager; try using the --replace option to replace the current window manager.
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5207:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5730:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib control.c:1575:(snd_ctl_open_noupdate) [error.control] Invalid CTL default
+
+=== [TRIMMED: metacity restart loop, 1839 lines total at capture — early loop = "Screen 0 already has a window manager" (old metacity 312 squatting); later loop interleaves "Error relocating /usr/lib/libdbus-1.so.3" (corrupted libs kill each new metacity) + ALSA-no-card noise ===
+
+22:1798256096.912677 ERROR root: window manager did fail, restarting
+75:1798256104.384951 ERROR root: window manager did fail, restarting
+82:1798256105.813368 ERROR root: window manager did fail, restarting
+87:1798256107.230344 ERROR root: window manager did fail, restarting
+92:1798256108.667213 ERROR root: window manager did fail, restarting
+103:1798256110.483047 ERROR root: window manager did fail, restarting
+108:1798256111.882216 ERROR root: window manager did fail, restarting
+113:1798256113.319302 ERROR root: window manager did fail, restarting
+
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798256989.245974 ERROR root: window manager did fail, restarting
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798256990.323359 ERROR root: window manager did fail, restarting
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798256991.404740 ERROR root: window manager did fail, restarting
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798256992.486909 ERROR root: window manager did fail, restarting
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798256993.566723 ERROR root: window manager did fail, restarting
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798256994.650535 ERROR root: window manager did fail, restarting
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798256995.732777 ERROR root: window manager did fail, restarting
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798256996.787034 ERROR root: window manager did fail, restarting
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798256997.870374 ERROR root: window manager did fail, restarting
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798256998.952685 ERROR root: window manager did fail, restarting
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798257000.031573 ERROR root: window manager did fail, restarting
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798257001.113878 ERROR root: window manager did fail, restarting
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798257002.194867 ERROR root: window manager did fail, restarting
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798257003.274961 ERROR root: window manager did fail, restarting
+Error relocating /usr/lib/libdbus-1.so.3: _dbus_hea: symbol not found
+1798257004.329413 ERROR root: window manager did fail, restarting
