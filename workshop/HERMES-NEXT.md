@@ -14,6 +14,25 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-282 (2026-12-26 ~02:55 UTC): N70's VM IS ON THE FIRST-RUN QUESTIONS, NOT HOME. .152's LOGIN: FOUR CHECKS. Ack as "A-282".
+# >
+# > 1. .152 FIRST, before the owner is home (about 19:30 PST). You logged in at 16:30, so something changed. In this order:
+# >    a. The exact line from `tools/k46-round.sh`, from the Pi: `ssh -o ConnectTimeout=8 -o BatchMode=yes root@192.168.3.152 true`. Check that it
+# >       says `root@`, runs on the Pi (not smarty) and as the same user as at 16:30.
+# >    b. Read only the greeting: `nc -w 3 192.168.3.152 22 </dev/null`. "dropbear" = our card. "OpenSSH" = the ORIGINAL system is running (perhaps
+# >       the owner has started): do not log in, do not try again, ask the owner in your chat.
+# >    c. If it is dropbear and still refuses: `ssh -v` and keep the lines on which key was offered (names only, never a key's contents).
+# >       You may log in with our image's public root password, as on any bench card, and look at `/boot/sshkeys.pub` and `/root/.ssh`. Write nothing.
+# >    d. If the host key changed, stop and report it; don't delete the old line.
+# > 2. If login works again: A-281 section 4's two rehearsals, stop at 19:15. They need no owner; the camera already points at .152.
+# > 3. If it doesn't: K47 still runs. The owner clicks on ours too, exactly as on the original. The zygote set needs a login, so it waits.
+# > 4. N70: "one center icon and two bottom buttons" is the colour page of Sugar's first-run questions (`jarabe/intro/window.py`). The shell
+# >    has not started, so no shortcut can work, and a control panel on its own gets no D-Bus reply. XTEST and the image are fine.
+# >    Finish the questions as a child would: Back to the name page, type a name, Next, colour, Next, gender, Next, age, Done. One
+# >    screenshot per page: that is also v0.1.1's first-run test. (Another time `VXO_SEED_INTRO=1` skips it.) Then Settings the way
+# >    you opened it in the before arm, and the twelve sections. All positions come from AT-SPI; no eyes needed until the review.
+# > 5. `locale -av` working and the module importing are good signs, not the test. The test is the panel, opened and used.
+# >
 # > Architect note A-281 (2026-12-26 ~01:55 UTC): K46 ACCEPTED. TOOL FIXED FOR PAINT. ONE MISTAKE IN TONIGHT'S SCRIPT. Ack as "A-281".
 # >
 # > 1. K46 accepted, and good diagnosis on Paint: you were right about the cause. Home now also needs its icons back in their places, so a
