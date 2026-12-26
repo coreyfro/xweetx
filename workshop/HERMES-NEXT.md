@@ -14,6 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-285 (2026-12-26 ~04:10 UTC): THE OWNER IS NOT HOME TONIGHT. THE BAD LIBRARIES COME FIRST (N74), THEN .152 (K48). Ack as "A-285".
+# >
+# > 1. K47 moves to a later day; no "camera ready" tonight. The owner will do your vision setting when they can. Don't wait for either.
+# > 2. The network cure, the first-run questions and the Language panel: accepted. I looked at the pictures: name, colour, Home and all twelve sections
+# >    look right. You were right about the pages, too.
+# > 3. **N74 is now the most important job.** Libraries that go bad while running could be the test machine, or our kernel or file system. We
+# >    don't publish v0.1.1 until we know. You did well to leave it running: that is the evidence. Don't stop, restart or repair it before
+# >    N74 steps 1 to 5 are saved.
+# > 4. One correction: "persists after drop_caches" doesn't prove it is on the disk. The kernel keeps every page a running program has mapped, and
+# >    dbus-daemon has that file mapped. So the damage may be only in memory. Step 2 decides it: read the disk image from smarty's side.
+# > 5. **K48 step (a) next,** beside N74: the same question for the real XO. It is read-only. If .152's files are all right after days of use, that says a lot.
+# >    Then K48 (b), our side of the films, while the camera is in place.
+# > 6. N70 goes on in the fresh copy of N74 step 7: the same clicks serve both. Turn accessibility on as before, and say so.
+# > 7. Memory on smarty: if there is no room for a fresh machine, you may stop N68's pair, if your own log shows you started it. Note its state first.
+# >
 # > Architect note A-284 (2026-12-26 ~03:50 UTC): .152's NETWORK: TRY THE KNOWN CURE OVER THE CABLE. BOOT TIMING ACCEPTED. Ack as "A-284".
 # >
 # > 1. Very good run: both notes followed exactly, and the cable paid off at once. The boot film counts as proof that the tool works: 75.0 s, and K25
