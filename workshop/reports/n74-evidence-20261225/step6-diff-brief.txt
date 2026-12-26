@@ -1,0 +1,32 @@
+diff: /home/redacted/n74-step6/vm-root/dev/fd: No such file or directory
+diff: /home/redacted/n74-step6/vm-root/dev/log: No such file or directory
+diff: /home/redacted/n74-step6/vm-root/dev/stderr: No such file or directory
+diff: /home/redacted/n74-step6/vm-root/dev/stdin: No such file or directory
+diff: /home/redacted/n74-step6/vm-root/dev/stdout: No such file or directory
+diff: /home/redacted/n74-step6/clean-root/etc/dropbear: No such file or directory
+diff: /home/redacted/n74-step6/vm-root/etc/mtab: No such file or directory
+Only in /home/redacted/n74-step6/vm-root/etc/NetworkManager/system-connections: 'Sugar Modem Connection.nmconnection'
+diff: /home/redacted/n74-step6/vm-root/etc/resolv.conf: No such file or directory
+Only in /home/redacted/n74-step6/clean-root/etc/X11/xorg.conf.d: 30-depth16.conf
+Only in /home/redacted/n74-step6/vm-root/root: n70
+Only in /home/redacted/n74-step6/vm-root/root: .ssh
+Only in /home/redacted/n74-step6/vm-root/run: mount
+diff: /home/redacted/n74-step6/vm-root/var/lib/avahi-autoipd: No such file or directory
+Only in /home/redacted/n74-step6/vm-root/var/lib/chrony: drift
+diff: /home/redacted/n74-step6/vm-root/var/lib/dbus: No such file or directory
+diff: /home/redacted/n74-step6/vm-root/var/lib/iwd/hotspot: No such file or directory
+Only in /home/redacted/n74-step6/vm-root/var/lib/NetworkManager: internal-408b6321-42fb-322e-ac14-ac1743abe755-eth0.lease
+Only in /home/redacted/n74-step6/vm-root/var/lib/NetworkManager: internal-4ca28ed4-b046-384e-aa12-112583d0362b-eth0.lease
+Only in /home/redacted/n74-step6/vm-root/var/lib/NetworkManager: internal-ea52d612-d958-3c27-a851-fbd337a2cb2e-eth0.lease
+Only in /home/redacted/n74-step6/vm-root/var/lib/NetworkManager: internal-f000e86f-1e9d-38e6-becb-05777c3fcd2b-eth0.lease
+Only in /home/redacted/n74-step6/vm-root/var/lib/NetworkManager: internal-f3fa1e86-9a44-348a-b3bc-4c8343f835bc-eth0.lease
+Only in /home/redacted/n74-step6/vm-root/var/lib/NetworkManager: NetworkManager-intern.conf
+Only in /home/redacted/n74-step6/vm-root/var/lib/NetworkManager: NetworkManager.state
+Only in /home/redacted/n74-step6/vm-root/var/lib/NetworkManager: secret_key
+Only in /home/redacted/n74-step6/vm-root/var/lib/NetworkManager: seen-bssids
+Only in /home/redacted/n74-step6/vm-root/var/lib/NetworkManager: timestamps
+Only in /home/redacted/n74-step6/vm-root/var/lib: seedrng
+Only in /home/redacted/n74-step6/vm-root/var/lib/xo-log: messages
+Only in /home/redacted/n74-step6/vm-root/var/lib/xo-log: messages.0
+diff: /home/redacted/n74-step6/vm-root/var/lock: No such file or directory
+Only in /home/redacted/n74-step6/vm-root/var/run: mount

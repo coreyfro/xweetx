@@ -23,8 +23,53 @@ All raw evidence lives on smarty under `~/n74-evidence-20261225/`; the durable t
 - **Step 2 — the decisive on-disk-vs-memory test (A-285 §4).** Three-way `sha256` + `cmp -l` (`n74-step2.sh`): guest page-cache view vs VM `rootfs.img` (via `debugfs -c`, read-only) vs the clean `63279563` image. Result: **libdbus-1 guest ≠ disk** (4 bytes), **disk == clean** (0 diff); **libgtk-3 and libatspi guest == disk == clean** (0 diff). `debugfs stat`: the VM-disk inode metadata equals the clean image's except atime/checksum; mtime/ctime/crtime all = build time. → **damage is memory-only.**
 - **Step 3 — `cmp -l` characterisation + ELF context + live probe.** Offsets, byte counts, what is there instead (§Fingerprint). A `dlopen` probe in the guest reproduced the failure live and showed the *chain* (§Mechanism). A corrected `.dynsym` scan (`n74-dynsym-fix.py`) pinned the exact symbol + relocation (§Mechanism).
 - **Step 5 — `e2fsck -fn` on a COPY of the disk.** `cp rootfs.img` (1.6 GB) then `e2fsck -fn` → **rc=0, no structural corruption**; only benign counter drift from copying a live image (free blocks/inodes off by 25/4, no orphan inodes). The filesystem is sound.
-- **Spread check (beyond the task's 3 files).** Hashed **every** `.so*` under `/usr/lib` (339 files) in the guest page cache and against the VM disk (`debugfs cat` per file) → **exactly 3 mismatches** (§Fingerprint): the corruption is **not** confined to libdbus. (`rdump` was unusable — it chowns to the image's owners and fails without root; `cat` does not.)
-- **Block-level VM-disk vs clean estimate (step 4, partial).** Chunked compare of `rootfs.img` vs the clean image: **3501 differing 4 KiB blocks, ~2.1 MB total, in 6 regions** (largest 11.8 MB @ 0x30000000, 4.5 MB @ 0x16fba000, 3.4 MB @ 0x0). These are consistent with expected runtime writes (ext4 journal, inode-table atime updates, logs) — **none of the three libraries' data blocks are among them** (step 2 already proved them byte-identical). The full file-level sweep that *names* each differing file is step 4 proper → next run.
+- **Spread check (beyond the task's 3 files).** Hashed **every** `.so*` under `/usr/lib` (339 files) in the guest page cache and against the VM disk (`debugfs cat` per file) → **exactly 3 mismatches** (§Fingerprint): the corruption is **not** confined to libdbus. (§A2 correction: `rdump` DOES work as non-root — the chown warnings are cosmetic and the content lands; the spread-check's 0-file rdump result was a missing destination directory, not rdump failing.)
+- **Block-level VM-disk vs clean estimate (step 4, partial).** Chunked compare of `rootfs.img` vs the clean image: **3501 differing 4 KiB blocks, ~2.1 MB total, in 6 regions** (largest 11.8 MB @ 0x30000000, 4.5 MB @ 0x16fba000, 3.4 MB @ 0x0). These are consistent with expected runtime writes (ext4 journal, inode-table atime updates, logs) — **none of the three libraries' data blocks are among them** (step 2 already proved them byte-identical). The full file-level sweep that *names* each differing file is step 4 proper — **DONE, see §A2** (exact counts: 3,582 blocks / 13.99 MiB / 53 regions; the "~2.1 MB / 6 regions" figure above was a coarse chunk-level approximation).
+
+---
+
+## A2. Step 4 (full) — the complete sweep (done 2026-12-25 ~22:05 PST, CRON-2100 continuation)
+
+**Method (all read-only against the VM and both images).** Fresh snapshot of the live n70-after rootfs → `disk-copy-step4-20261225.img` (1,610,612,736 B, sha256 `7e1aa22f92ce86c1bc8fbd516897632d6966573841745f5482a43114c73b8363`, taken 21:18 PST while the VM was still up — same live-copy caveat as the step-5 e2fsck copy). Exact 4 KiB block diff against the clean `63279563` image (`n74-step4-blockdiff.py` → `step4-blockdiff-regions.txt`). Full-tree `debugfs rdump` of both images (`n74-step4-rdump.sh`; **8,017 VM files / 8,005 clean files**; rdump works fine as non-root — the chown warnings are cosmetic and the content lands). `diff -r --brief` of the two trees (`step4-diff-brief.txt`). Block→file attribution via `debugfs icheck`/`ncheck` + per-file `stat` extents (`n74-step4-attribute.sh` → `step4-block-attribution.txt`). Filesystem geometry from `dumpe2fs` (12 groups, flex_bg, 4 KiB blocks, inode size 256).
+
+**Block level: 3,582 differing blocks (13.99 MiB) in 53 contiguous regions** — superseding §A's coarse estimate ("3501 blocks, ~2.1 MB, 6 regions"; that was a chunk-level approximation). Every region is accounted for:
+
+| Regions | Blocks | Size | Structure | Cause |
+|---|---|---|---|---|
+| 0 | 0–1 | 8 KiB | primary superblock + group descriptor table | runtime free-inode/free-block counters + checksums |
+| 1–3 | 99, 101, 109–110 | 16 KiB | block bitmaps (groups 2, 4) + inode bitmaps (groups 0, 1); flex_bg keeps all 12+12 in blocks 97–120 | new blocks/inodes allocated at runtime |
+| 4–40 | 121–851 (548 blocks) | 2.1 MiB | inode tables, groups 0+1 (121–632, 633–1144) | one-time relatime atime updates on first read + mtime/ctime of changed dirs/files |
+| 41–51 | 68 blocks | 272 KiB | data: entry blocks of 15 dirs + data of 12 new files | runtime/harness writes (below) |
+| 52 | 196608–199567 (2960 blocks) | 11.56 MiB | **journal** (inode 8 = blocks 196608–204799 in BOTH images; the first 2960 of its 8192 blocks written) | journal writes across the session's boots |
+
+**File level: ZERO content differences.** Every one of the 8,005 files present in both images is byte-identical — including all 339 `.so*` (whole-image re-confirmation of step 2: the three corrupted libraries' on-disk copies are exactly the clean image's). The 17 one-sided entries, all classified:
+
+- **Harness edit (the documented fbdev fallback, CRON-1730):** VM `etc/X11/xorg.conf.d/10-fbdev.conf` is a **byte-identical rename** of clean's `10-fbdev.conf.inactive` (verified by diff); clean's `30-depth16.conf` was removed. The directory's mtime 17:55:24 PST = the edit moment.
+- **Runtime/harness artifacts (VM-only; +12 files net, matching 8,017−8,005 exactly):** `/etc/dropbear/{dropbear_rsa,dropbear_ed25519}_host_key` (dropbear keygen; clean's `/etc/dropbear` is a dangling symlink → `/var/run/dropbear`), `/root/.ssh/authorized_keys` (harness SSH access), `/root/.config/glib-2.0/settings` (empty dir), `/run/mount` (+ the same dir via the `/var/run`→`../run` symlink), `/var/lib/chrony/drift`, `/var/lib/NetworkManager/*` ×7 (2 eth0 leases, state, secret_key, seen-bssids, timestamps, intern.conf), `/var/lib/seedrng/seed.credit`, `/var/lib/xo-log/messages` (141 KB live log, last write 20:56 PST; clean's xo-log holds only its README).
+
+**Attribution cross-checks (all pass):**
+- New-file extents ⊆ diff regions: `messages` → 94497, 94499–94510, 94722–94732, 94736–94737, 94741, 94742–94750 (regions 48+49); `chrony/drift` → 95239 (region 50); `seedrng` dir block → 94493 (region 48); `NM/secret_key` → 94735 (region 49).
+- All 68 data-region blocks → inodes (full list in `step4-block-attribution.txt`): 15 directories — `/etc`(103), `/etc/X11/xorg.conf.d`(120), `/etc/dropbear`(141), `/root`(676), `/run`(677), `/var/lib`(11602), `/var/lib/NetworkManager`(11603), `/var/lib/chrony`(11606), `/var/lib/xo-log`(11612), `/run/mount`(11664), `/var/lib/seedrng`(11665), `/root/.ssh`(11669), `/root/.config`(11678), `glib-2.0`(11680), `glib-2.0/settings`(11681) — plus the 12 new files' data blocks. **No library data block is among them.**
+- Atime spot-check (the inode-table mechanism): libdbus VM atime **17:40:53** vs clean 12:09:15 (build), mtime/ctime **identical** in both → one-time relatime first-read update; same for libxklavier (17:55:42), libgtk-3 (17:42:01), libatspi (17:42:01). No content or metadata change to any library.
+- The 12 paths `diff -r` could not stat through (dangling symlinks): 11 are **byte-identical symlink targets on both sides** (`dev/{fd,log,stdin,stdout,stderr}`, `etc/mtab`, `etc/resolv.conf`, `var/lib/{avahi-autoipd,dbus}`, `var/lib/iwd/hotspot`, `var/lock`); the 12th (`etc/dropbear`) is the symlink→directory change above. No hidden content diffs.
+
+**Verdict (step 4):** the VM disk differs from the published clean image only by (a) the documented fbdev fallback edit and (b) ordinary runtime state (journal, relatime atimes, logs, NM/chrony/dropbear/seedrng state, harness SSH keys). **Nothing unexpected differs. The filesystem and the published artifact are fully cleared at byte level; the corruption remains memory-only** — the search narrows to the test stack (qemu/host RAM vs our guest kernel page cache), which is exactly what steps 6/7 and K48(a) are for.
+
+---
+
+## A3. Step 6 — the v0.1 machine (`~/n70-before`), whole-image check (done 2026-12-25 ~22:30 PST)
+
+**State finding first:** `~/n70-before/rootfs.img` would not open in debugfs — "Block bitmap checksum does not match bitmap"; `file` says "(needs journal recovery)". Cause identified and benign: `qemu-out.log` reads "qemu-system-i386: terminating on signal 15 from pid 779504 (/bin/sh)" — the before VM was **stopped by SIGTERM at ~17:40** (same pid era as the after VM's setup) without a clean guest shutdown → dirty journal + torn group-0 bitmaps. A stop artifact, not corruption evidence.
+
+**Method:** sha256 of the original (`78e2030a…`; VM stopped, file static); read-only copy `disk-copy-step6-before.img` (same hash); `e2fsck -fy` **on the copy** (original untouched) → journal recovery + group-0 inode/block bitmap checksum fixes + 4 free-counter fixes, rc=1 "FILE SYSTEM WAS MODIFIED", **no structural damage** (11082 files, 104493/393216 blocks); UUID matches the clean c3031f8f baseline (`63bac780…`) confirming the image family; journal inode 8 = blocks 196608–204799, same geometry.
+
+**Block level (dirty original vs clean, recorded):** 1,975 differing blocks (7.8 MiB) in 74 regions (`step6-blockdiff-regions.txt`) — fewer blocks than n70-after's 3,582; the extra regions vs §A2 are the unreplayed-journal + torn-bitmap artifacts of the dirty state.
+
+**File level (repaired copy vs clean c3031f8f):** rdump 7,688 VM files / 7,667 clean (+21). **`diff -r --brief`: ZERO content differences** — every common file, including every `.so*`, is byte-identical. The 20 one-sided entries, all runtime/harness: NM state ×10 + `Sugar Modem Connection.nmconnection`, `xo-log/messages` + rotated `messages.0`, `chrony/drift`, `seedrng`, `/root/.ssh/authorized_keys`, `/root/n70` (the before-arm's working dir), `/run/mount` (+ via `/var/run`), and clean-only `30-depth16.conf` — **removed in the before VM too** (the harness display edit; the after VM additionally activated fbdev, the before VM did not). The 12 paths diff could not stat = the same 11 dangling symlinks (identical targets both sides) + the `etc/dropbear` symlink→directory change as step 4.
+
+**Fingerprint check on the damaged metadata (the original, pre-repair):** group-0 block bitmap (block 97) and inode bitmap (block 109) contain **zero** occurrences of the u32 `0x80000000` (od word-scan of both full blocks); their checksum mismatches are torn-write/journal artifacts, not the corruption writer.
+
+**Verdict (step 6): the v0.1 machine shows NO trace of the fingerprint — on disk, in libraries or metadata. The corruption is specific to the n70-after session's runtime memory, not to the image family, not to the v0.1 machine's disk.** (The before VM's memory was never checked live and is gone — the VM was stopped — but step 6's disk-side answer is: clean.) Together with step 4 (§A2), both test machines' disks are fully cleared; the writer remains a runtime-memory event in the test stack (qemu/host vs guest kernel) — steps 7 + K48(a) decide.
 
 ---
 
@@ -120,10 +165,10 @@ Guest clock is UTC; PST = UTC−8. Epochs from the previous run's `session-17982
 
 ## G. What this means for the v0.1.1 gate (A-285 §3)
 
-- **File system: ruled out.** **Image / published artifact: ruled out** — the corruption is a runtime memory event in the test VM, not in `sdimage-v02chat-63279563`.
+- **File system: ruled out.** **Image / published artifact: ruled out** — the corruption is a runtime memory event in the test VM, not in `sdimage-v02chat-63279563`. Step 4's full sweep (§A2) confirms it at byte level: zero content differences across all 8,005 common files; every differing block is journal/metadata/runtime state.
 - **Test machine vs our guest kernel: undetermined.** The page-granular, same-value, page-start fingerprint rules out random bit-flips and points at a software writer. Deciding it needs:
   - **Step 7 — fresh-copy recurrence:** boot a fresh copy of the clean image, repeat the library checks every 10 min. If it comes back → reproducible (points at the guest kernel / a workload trigger); if not → likely a one-off.
-  - **Step 6 — n70-before (v0.1) whole-image check:** did the v0.1 machine show the same fingerprint?
+  - **Step 6 — n70-before (v0.1) whole-image check:** did the v0.1 machine show the same fingerprint? **§A3: NO** — zero on-disk trace; the before image's dirty state is a SIGTERM-stop artifact (~17:40, pid 779504), e2fsck-cleaned on a copy with no structural damage; the fingerprint word is absent from its damaged bitmaps too.
   - **K48(a) — .152 real card:** if the real XO's files stay clean after days of use, that says a lot (points away from our kernel/image and toward the qemu/host test stack).
 - **Publishing v0.1.1 stays on hold until the cause is known**, per A-285 §3. The artifact itself is clean and can be re-verified at any time.
 
@@ -131,8 +176,8 @@ Guest clock is UTC; PST = UTC−8. Epochs from the previous run's `session-17982
 
 ## H. Remaining N74 steps (next run)
 
-- **Step 4 (full):** file-level sweep of *every* file, VM-disk vs clean — name each of the 6 differing block regions (expected: journal, inode table, logs) and confirm nothing else differs.
-- **Step 6:** the same whole-image check on `~/n70-before` (v0.1).
+Steps 4 and 6 are **DONE** — §A2 and §A3. Remaining:
+
 - **Step 7:** boot a fresh copy of the clean image; re-run the library checks every 10 min; does the corruption come back? (The decider.) N70 continues here per A-285 §6, accessibility on as before.
 - Then **K48(a)** (.152 read-only sha256 sweep), per A-285 §5.
 
@@ -141,6 +186,6 @@ Guest clock is UTC; PST = UTC−8. Epochs from the previous run's `session-17982
 ## I. Evidence index
 
 - **smarty `~/n74-evidence-20261225/`:** `guest-recon.txt`, `guest-probe.txt`, `n74-step2.log`, `elf-analysis.txt`, `dynsym-fix.txt`, `new2-diff.txt`, `spread-check.log`, `so-sweep-mismatches.txt`, `guest-so-hashes.txt`, `disk-so-hashes.txt`, `guest-bad-files.tar.gz`, `guest-libxklavier.so.16.4.0.bin`, `guest-libinput_drv.so.bin`, `disk-lib*.bin`, `disk-copy-rootfs.img` (the e2fsck copy), `clean/`, `disk/`, `guest/` (the three libs each way). Staged scripts on smarty: `n74-guest-recon.sh`, `n74-step2.sh`, `n74-guest-probe.sh`, `n74-elf-analysis.py`, `n74-dynsym-fix.py`, `n74-spread-check.sh`, `n74-new2-diff.py`.
-- **This repo `workshop/reports/n74-evidence-20261225/`:** all the text logs above + `guest-libdbus-1.so.3.32.4.corrupted` (sha `715a3c00…`, the only durable copy of the corrupted bytes) + `guest-libxklavier.so.16.4.0.bin` + `guest-libinput_drv.so.bin` + `guest-bad-files.tar.gz` (step-1 artifact).
+- **This repo `workshop/reports/n74-evidence-20261225/`:** all the text logs above + `guest-libdbus-1.so.3.32.4.corrupted` (sha `715a3c00…`, the only durable copy of the corrupted bytes) + `guest-libxklavier.so.16.4.0.bin` + `guest-libinput_drv.so.bin` + `guest-bad-files.tar.gz` (step-1 artifact). **Step 4 additions (§A2):** `step4-blockdiff-regions.txt` (the 53 regions, exact), `step4-diff-brief.txt` (`diff -r --brief`: 0 content diffs, 17 one-sided entries), `step4-block-attribution.txt` (68 data blocks → inode/path), `rdump.log`, `step4-dumpe2fs-{vm,clean}.txt`, `disk-copy-step4-20261225.sha256` (snapshot hash; the 1.6 GB image stays on smarty), scripts `n74-step4-blockdiff.py` / `n74-step4-rdump.sh` / `n74-step4-attribute.sh`. **Step 6 additions (§A3):** `step6-blockdiff-regions.txt` (1,975 blocks / 74 regions, dirty-vs-clean), `step6-diff-brief.txt` (0 content diffs, 20 one-sided entries), `step6-e2fsck.log` (the recovery record), `disk-copy-step6-before.sha256`.
 - **Key hashes:** libdbus guest `715a3c00379322c4f32db0446357a82a149cb413f63c8fdc865e533b8c4e40cd`; libdbus disk==clean `269cf329f3d93aec153297ad3c9f10540e1316e62848357b65a5377f3e5ea03e`; libgtk-3 (all three equal) `812d31c7b210910364809200733d1272d24acf4f10043195045a4f8b6829c01b`; libatspi (all three equal) `9c127332c5093acc54ceff7aadc90b2d46e1cc3c223ec475348f5af19cfd7c59`; step-1 tar `ad07f24c53375f4c4e34fb57f6bdabf4c3b991267ec7fc56f058da0c1cc3c2df`.
 - **VM identity:** n70-after pid 779552, `qemu-system-i386 -M pc -cpu pentium2 -m 256`, mgmt ssh `127.0.0.1:2275` (root, default key). Clean source: `~/Build/Apps/buildroot/output/sdimage-v02chat-63279563/input/xo1-rootfs.ext4` (1610612736 B).

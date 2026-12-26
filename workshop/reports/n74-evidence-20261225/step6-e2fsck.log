@@ -1,0 +1,26 @@
+e2fsck 1.47.4 (6-Mar-2025)
+xo1-root: recovering journal
+Pass 1: Checking inodes, blocks, and sizes
+Pass 2: Checking directory structure
+Pass 3: Checking directory connectivity
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+Free blocks count wrong for group #0 (0, counted=1).
+Fix? yes
+
+Free blocks count wrong (288737, counted=288723).
+Fix? yes
+
+Free inodes count wrong for group #0 (0, counted=1).
+Fix? yes
+
+Free inodes count wrong (87224, counted=87222).
+Fix? yes
+
+Inode bitmap differences: Group 0 inode bitmap does not match checksum.
+FIXED.
+Block bitmap differences: Group 0 block bitmap does not match checksum.
+FIXED.
+
+xo1-root: ***** FILE SYSTEM WAS MODIFIED *****
+xo1-root: 11082/98304 files (0.1% non-contiguous), 104493/393216 blocks

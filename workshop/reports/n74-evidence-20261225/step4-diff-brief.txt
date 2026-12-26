@@ -1,0 +1,29 @@
+diff: /home/redacted/n74-step4/vm-root/dev/fd: No such file or directory
+diff: /home/redacted/n74-step4/vm-root/dev/log: No such file or directory
+diff: /home/redacted/n74-step4/vm-root/dev/stderr: No such file or directory
+diff: /home/redacted/n74-step4/vm-root/dev/stdin: No such file or directory
+diff: /home/redacted/n74-step4/vm-root/dev/stdout: No such file or directory
+diff: /home/redacted/n74-step4/clean-root/etc/dropbear: No such file or directory
+diff: /home/redacted/n74-step4/vm-root/etc/mtab: No such file or directory
+diff: /home/redacted/n74-step4/vm-root/etc/resolv.conf: No such file or directory
+Only in /home/redacted/n74-step4/vm-root/etc/X11/xorg.conf.d: 10-fbdev.conf
+Only in /home/redacted/n74-step4/clean-root/etc/X11/xorg.conf.d: 10-fbdev.conf.inactive
+Only in /home/redacted/n74-step4/clean-root/etc/X11/xorg.conf.d: 30-depth16.conf
+Only in /home/redacted/n74-step4/vm-root/root: .config
+Only in /home/redacted/n74-step4/vm-root/root: .ssh
+Only in /home/redacted/n74-step4/vm-root/run: mount
+diff: /home/redacted/n74-step4/vm-root/var/lib/avahi-autoipd: No such file or directory
+Only in /home/redacted/n74-step4/vm-root/var/lib/chrony: drift
+diff: /home/redacted/n74-step4/vm-root/var/lib/dbus: No such file or directory
+diff: /home/redacted/n74-step4/vm-root/var/lib/iwd/hotspot: No such file or directory
+Only in /home/redacted/n74-step4/vm-root/var/lib/NetworkManager: internal-961e1348-dacc-3b54-82ad-31a8916c87ab-eth0.lease
+Only in /home/redacted/n74-step4/vm-root/var/lib/NetworkManager: internal-ccbc3f40-0c18-3f70-8f36-e5855b10d04e-eth0.lease
+Only in /home/redacted/n74-step4/vm-root/var/lib/NetworkManager: NetworkManager-intern.conf
+Only in /home/redacted/n74-step4/vm-root/var/lib/NetworkManager: NetworkManager.state
+Only in /home/redacted/n74-step4/vm-root/var/lib/NetworkManager: secret_key
+Only in /home/redacted/n74-step4/vm-root/var/lib/NetworkManager: seen-bssids
+Only in /home/redacted/n74-step4/vm-root/var/lib/NetworkManager: timestamps
+Only in /home/redacted/n74-step4/vm-root/var/lib: seedrng
+Only in /home/redacted/n74-step4/vm-root/var/lib/xo-log: messages
+diff: /home/redacted/n74-step4/vm-root/var/lock: No such file or directory
+Only in /home/redacted/n74-step4/vm-root/var/run: mount

@@ -1,0 +1,101 @@
+sanity: icheck 6719 raw (stdout+stderr):
+debugfs 1.47.4 (6-Mar-2025)
+Block	Inode number
+6719	103
+
+block 6719 -> inode 103
+block 6736 -> inode 120
+block 6739 -> inode 11678
+block 10998 -> inode 676
+block 10999 -> inode 677
+block 94138 -> inode 11602
+block 94139 -> inode 11603
+block 94141 -> inode 11606
+block 94144 -> inode 11612
+block 94493 -> inode 11665
+block 94494 -> inode 11668
+block 94495 -> inode 11669
+block 94496 -> inode 141
+block 94497 -> inode 11667
+block 94498 -> inode 11673
+block 94499 -> inode 11667
+block 94500 -> inode 11667
+block 94501 -> inode 11667
+block 94502 -> inode 11667
+block 94503 -> inode 11667
+block 94504 -> inode 11667
+block 94505 -> inode 11667
+block 94506 -> inode 11667
+block 94507 -> inode 11667
+block 94508 -> inode 11667
+block 94509 -> inode 11667
+block 94510 -> inode 11667
+block 94511 -> inode 11680
+block 94720 -> inode 11672
+block 94721 -> inode 11681
+block 94722 -> inode 11667
+block 94723 -> inode 11667
+block 94724 -> inode 11667
+block 94725 -> inode 11667
+block 94726 -> inode 11667
+block 94727 -> inode 11667
+block 94728 -> inode 11667
+block 94729 -> inode 11667
+block 94730 -> inode 11667
+block 94731 -> inode 11667
+block 94732 -> inode 11667
+block 94733 -> inode 11675
+block 94734 -> inode UNALLOCATED
+block 94735 -> inode 11671
+block 94736 -> inode 11667
+block 94737 -> inode 11667
+block 94738 -> inode 11676
+block 94739 -> inode UNALLOCATED
+block 94740 -> inode UNALLOCATED
+block 94741 -> inode 11667
+block 94742 -> inode 11667
+block 94743 -> inode 11667
+block 94744 -> inode 11667
+block 94745 -> inode 11667
+block 94746 -> inode 11667
+block 94747 -> inode 11667
+block 94748 -> inode 11667
+block 94749 -> inode 11667
+block 94750 -> inode 11667
+block 95232 -> inode 11666
+block 95233 -> inode 11670
+block 95234 -> inode UNALLOCATED
+block 95235 -> inode 11677
+block 95236 -> inode 11679
+block 95237 -> inode UNALLOCATED
+block 95238 -> inode UNALLOCATED
+block 95239 -> inode 11682
+block 131072 -> inode 11664
+=== ncheck of unique inodes ===
+103 //etc
+120 /etc/X11/xorg.conf.d
+141 /etc/dropbear
+676 //root
+677 //run
+11602 /var/lib
+11603 /var/lib/NetworkManager
+11606 /var/lib/chrony
+11612 /var/lib/xo-log
+11664 /run/mount
+11665 /var/lib/seedrng
+11666 /var/lib/seedrng/seed.credit
+11667 /var/lib/xo-log/messages
+11668 /var/lib/NetworkManager/NetworkManager-intern.conf
+11669 /root/.ssh
+11670 /root/.ssh/authorized_keys
+11671 /var/lib/NetworkManager/secret_key
+11672 /etc/dropbear/dropbear_ed25519_host_key
+11673 /var/lib/NetworkManager/internal-ccbc3f40-0c18-3f70-8f36-e5855b10d04e-eth0.lease
+11675 /etc/dropbear/dropbear_rsa_host_key
+11676 /var/lib/NetworkManager/NetworkManager.state
+11677 /var/lib/NetworkManager/internal-961e1348-dacc-3b54-82ad-31a8916c87ab-eth0.lease
+11678 /root/.config
+11679 /var/lib/NetworkManager/timestamps
+11680 /root/.config/glib-2.0
+11681 /root/.config/glib-2.0/settings
+11682 /var/lib/chrony/drift
