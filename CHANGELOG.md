@@ -2,8 +2,8 @@
 
 ## v0.1.1 (in progress)
 
-Sugar in its own languages. v0.1 said you could change the language by hand; you couldn't. This release fixes that, and three
-more pages in My Settings that didn't open. Nothing else changes.
+Sugar in its own languages. v0.1 said you could change the language by hand; you couldn't. This release fixes that, and the
+other pages in My Settings that didn't open. Nothing else changes.
 
 Built, and it passes every check so far; not yet tried on an XO. [A sample of every language](docs/photos/v0.1.1-languages.png),
 drawn on a desk computer with the fonts this release adds.
@@ -18,7 +18,9 @@ drawn on a desk computer with the fonts this release adds.
 - **Translations that could crash Sugar are repaired in the build:** 35 texts and 5 files, in 13 languages.
 - **A new test** checks all of this on every image we build (`tools/test-languages.py`).
 
-- **Date & Time, Keyboard and Modem open too.** They couldn't in v0.1 (see below). You can now set your time zone. Being tested.
+- **Date & Time, Keyboard and Modem open too.** They couldn't in v0.1 (see below). You can now set your time zone.
+- **A settings page that fails no longer jams the window.** You get the list of pages back.
+- **Software Update is hidden.** It couldn't open either, and the server it asks had nothing to offer when we looked. Planned for v0.2.
 
 Not yet: starting in the laptop's own language, and keyboard layouts to match (planned for v0.2); Korean (no font).
 
@@ -29,5 +31,5 @@ First release: Linux 6.18 and Sugar 0.122 on the XO-1, from an SD card.
 
 - **Known fault:** the Language setting doesn't open, and Sugar itself is in English only. After you try it, the buttons in that window stop
   working too: turn the XO off and on again. Fixed in v0.1.1.
-- **Known fault, found 2026-12-26:** Date & Time, Keyboard and Modem in My Settings don't open either, with the same effect. The clock stays on
-  UTC. Data those pages need (time zones, language names) was missing from the image.
+- **Known fault, found 2026-12-26:** Date & Time, Keyboard, Modem and Software Update in My Settings don't open either, with the same effect. The clock stays on
+  UTC. Time zones and language names were missing from the image; Software Update has a fault in Sugar itself.

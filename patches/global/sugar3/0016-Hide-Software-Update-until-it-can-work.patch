@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Sat, 26 Dec 2026 23:00:00 +0000
+Subject: [PATCH] Hide Software Update until it can work
+
+The section fails to open: jarabe.util.downloader was moved to libsoup 3
+in name only. Soup.Message.new() has no uri argument, send_async() hands
+its callback a Gio.AsyncResult and not the message, and the got-body-data
+signal carries a size and not the data. Sugar 0.122 and its master branch
+are the same here.
+
+Repairing it gains nothing yet: for the activities asked about, the update
+server answers with an empty list. Leave the section out of the panel.
+---
+--- a/extensions/cpsection/updater/__init__.py
++++ b/extensions/cpsection/updater/__init__.py
+@@ -16,7 +16,8 @@
+ 
+ from gettext import gettext as _
+ 
+-CLASS = 'ActivityUpdater'
++# Hidden: a section without CLASS is not listed (see the patch's description).
++# CLASS = 'ActivityUpdater'
+ ICON = 'module-updater'
+ TITLE = _('Software Update')
+ KEYWORDS = ['software', 'activity', 'update']

@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Sat, 26 Dec 2026 23:00:00 +0000
+Subject: [PATCH] Go back to the list when a settings page fails to open
+
+When a section of the control panel raises while it opens, the section
+toolbar is already up but there is no section behind it. Cancel and Ok
+then raise too, so the panel stays on screen, unusable, until Sugar is
+restarted.
+
+Log the exception and show the list of sections again.
+---
+--- a/src/jarabe/controlpanel/gui.py
++++ b/src/jarabe/controlpanel/gui.py
+@@ -300,21 +300,27 @@
+ 
+         self._current_option = option
+ 
+-        mod = __import__('.'.join(('cpsection', option, 'view')),
+-                         globals(), locals(), ['view'])
+-        view_class = getattr(mod, self._options[option]['view'], None)
+-
+-        mod = __import__('.'.join(('cpsection', option, 'model')),
+-                         globals(), locals(), ['model'])
+-        model = ModelWrapper(mod)
+-
++        self.busy()
+         try:
+-            self.busy()
++            mod = __import__('.'.join(('cpsection', option, 'view')),
++                             globals(), locals(), ['view'])
++            view_class = getattr(mod, self._options[option]['view'], None)
++
++            mod = __import__('.'.join(('cpsection', option, 'model')),
++                             globals(), locals(), ['model'])
++            model = ModelWrapper(mod)
++
+             self._section_view = view_class(model,
+                                             self._options[option]['alerts'])
+ 
+             self._set_canvas(self._section_view)
+             self._section_view.show()
++        except Exception:
++            # Without this the section toolbar stays up with no section behind
++            # it, and neither Cancel nor Ok works any more.
++            _logger.exception('Could not open the section %r', option)
++            self._show_main_view()
++            return
+         finally:
+             self.unbusy()
+ 

@@ -14,6 +14,23 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-299 (2026-12-26 ~23:00 UTC, 15:00 PST): DATE & TIME AND MODEM ACCEPTED. TWO SMALL SUGAR PATCHES, ONE SHORT BUILD (N78). K47 GOES FIRST. Ack as "A-299".
+# >
+# > 1. **Very good run.** I looked at the Date & Time picture: accepted, Modem too. The owner is due now: when they say "camera ready", drop everything for K47.
+# > 2. **Software Update: hidden, not repaired** (patch 0016). Sugar's downloader is wrong for libsoup 3 in at least three places, its master branch too, and the update
+# >    server answered with an empty list for Calculate and Write. A real repair is D106, v0.2.
+# > 3. **A failing page no longer jams the panel** (patch 0015): it logs the error and shows the list again. Tested here in Sugar's real panel: before, five kinds
+# >    of failure all ended with Cancel raising too; after, the list came back every time, and good pages open as before.
+# > 4. **Time zone: no applier needed.** You were right that nothing calls `tzset`, but musl reads TZ again at every `localtime` (`do_tzset` in `__tz.c`; tried here with musl: 15:46
+# >    became 10:46 right after setting TZ). So Sugar and every activity follow. Root's shell stays on UTC, as in v0.1. Check once: Terminal activity, `date`, after choosing Lima.
+# > 5. **N78, when the bench is waiting:** VM down, pull, mirror, then in the output tree `make sugar3-dirclean` (patches are applied only to a fresh tree), then
+# >    `tools/build.sh v02chat`, shared mode. The log must show 0015 and 0016 being applied. Gate against `5a4c9510`: only `jarabe/controlpanel/gui.pyc` and
+# >    `cpsection/updater/__init__.py*` differ, plus the known harmless classes; kernels identical. Keep `5a4c9510`.
+# > 6. N70's four pages count as done. On N78's image: eleven pages listed, no Software Update; open About Me and Date & Time once; then the languages, Spanish by
+# >    **changing row 1**, as a child would. Your row-2 finding is how Sugar means it ("in the order you prefer").
+# > 7. **The segfault at 13:26 (`python3[1432]`, address 0, libX11) belongs in the first line of the status, not in the middle.** My guess: `click.py` without a DISPLAY, so
+# >    `XOpenDisplay` gave NULL. Check that it wasn't jarabe (its pid then was 232), try to repeat it, and make the tool say "no display" instead.
+# >
 # > Architect note A-298 (2026-12-26 ~21:50 UTC, 13:50 PST): FILMS DECIDED, DATE & TIME IS NOT PROVEN YET, RESTART THE VM NOW. Ack as "A-298".
 # >
 # > 1. **Films: your option (c). It is my decision, not the owner's; take the options out of their way.** All six launch rounds after K47, in one new boot, without the
