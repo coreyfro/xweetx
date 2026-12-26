@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 654, in msg_reply_handler
+  File "/usr/lib/python3.14/site-packages/jarabe/model/neighborhood.py", line 225, in __error_handler_cb
+RuntimeError: Error when calling dbus.GetInterfaces: org.freedesktop.DBus.Error.UnknownMethod: Method "GetInterfaces" with signature "" on interface "org.freedesktop.Telepathy.Connection" doesn't exist
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 654, in msg_reply_handler
+  File "/usr/lib/python3.14/site-packages/jarabe/model/buddy.py", line 181, in __error_handler_cb
+RuntimeError: org.freedesktop.DBus.Error.UnknownMethod: Method "GetInterfaces" with signature "" on interface "org.freedesktop.Telepathy.Connection" doesn't exist
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 654, in msg_reply_handler
+  File "/usr/lib/python3.14/site-packages/jarabe/model/neighborhood.py", line 225, in __error_handler_cb
+RuntimeError: Error when calling dbus.GetInterfaces: org.freedesktop.DBus.Error.UnknownMethod: Method "GetInterfaces" with signature "" on interface "org.freedesktop.Telepathy.Connection" doesn't exist
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 654, in msg_reply_handler
+  File "/usr/lib/python3.14/site-packages/jarabe/model/buddy.py", line 181, in __error_handler_cb
+RuntimeError: org.freedesktop.DBus.Error.UnknownMethod: Method "GetInterfaces" with signature "" on interface "org.freedesktop.Telepathy.Connection" doesn't exist
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 654, in msg_reply_handler
+  File "/usr/lib/python3.14/site-packages/jarabe/model/neighborhood.py", line 225, in __error_handler_cb
+RuntimeError: Error when calling dbus.GetInterfaces: org.freedesktop.DBus.Error.UnknownMethod: Method "GetInterfaces" with signature "" on interface "org.freedesktop.Telepathy.Connection" doesn't exist
+
+1798321644.970374 WARNING root: Mobile broadband provider database: Could not read provider information /usr/share/mobile-broadband-provider-info/serviceproviders.xml error=[Errno 2] No such file or directory: '/usr/share/mobile-broadband-provider-info/serviceproviders.xml'
+1798321645.166981 ERROR root: No GSM secrets present
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/site-packages/jarabe/controlpanel/gui.py", line 459, in __select_option_cb
+  File "/usr/lib/python3.14/site-packages/jarabe/controlpanel/gui.py", line 313, in show_section_view
+  File "/usr/share/sugar/extensions/cpsection/updater/view.py", line 80, in __init__
+    self._refresh()
+    ~~~~~~~~~~~~~^^
+  File "/usr/share/sugar/extensions/cpsection/updater/view.py", line 194, in _refresh
+    self._model.check_updates()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/site-packages/jarabe/model/update/updater.py", line 108, in check_updates
+  File "/usr/lib/python3.14/site-packages/jarabe/model/update/aslo.py", line 192, in fetch_update_info
+  File "/usr/lib/python3.14/site-packages/jarabe/model/update/aslo.py", line 181, in _check_next_update
+  File "/usr/lib/python3.14/site-packages/jarabe/model/update/aslo.py", line 97, in check
+  File "/usr/lib/python3.14/site-packages/jarabe/util/downloader.py", line 120, in download
+  File "/usr/lib/python3.14/site-packages/jarabe/util/downloader.py", line 79, in _setup_message
+TypeError: Soup.Message.new() got an unexpected keyword argument 'uri'
