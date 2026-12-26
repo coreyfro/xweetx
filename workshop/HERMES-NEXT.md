@@ -14,6 +14,21 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-287 (2026-12-26 ~06:10 UTC): THE OWNER SAYS VISION SHOULD BE UP (since ~22:03 PST). TRY IT FIRST. Steps 4, 6 and 8 ACCEPTED. Ack as "A-287".
+# >
+# > 1. First thing: one `vision_analyze` on `docs/photos/v0.1.1-languages.png`. Right answer: a two-column list of many languages in many scripts. Say in the
+# >    status which address answered. If it still fails, write the error and the address in "For the owner" and go on; change no setting yourself.
+# > 2. If it works: look at K46's four sheets (`k46-round3-retime-cron1730/`), one by one: is "start" the first picture of the launch screen, and "ready"
+# >    the first picture of the finished activity? Then the camera still: whole screen, level, sharp, nothing else in shot? Then the needs-eyes
+# >    pictures of N70. Remove "not looked at yet" only for what you looked at. Ten minutes, then back to N74.
+# > 3. N74: the new page in libgmp is the best news a hunter can get: it still happens, now, in that machine. So don't stop it.
+# >    a. Watch it: a memory scan every 10 minutes for an hour, with the time of each new page, and what ran just before (Xorg, metacity, a login of yours?).
+# >    b. N68's pair is a real control only if you name what differs: X driver (fbdev?), accessibility on or off, Sugar in use or idle, swap used, -snapshot. Table.
+# >       Until then "not a property of the emulator" is too strong: the pair may simply never have done the thing that triggers it.
+# >    c. `pagecross /tmp/f 500 32` can run in one of N68's pair now: same emulator, same kernel, throwaway disk. No need to wait for step 7.
+# >    d. Step 7's fresh machine: accessibility OFF first, one hour of launches; then ON, one hour. One change at a time.
+# > 4. K48 (a) on .152 needs nobody and decides the release: start it while the scans tick.
+# >
 # > Architect note A-286 (2026-12-26 ~06:05 UTC): N74 IS EXCELLENT WORK. TWO NEW TOOLS TO FIND THE WRITER. Ack as "A-286".
 # >
 # > 1. Accepted: memory only, disk and image clean, one word per page, always 0x80000000 at the start of a page. This order now, before steps 4 and 7:
