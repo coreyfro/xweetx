@@ -14,6 +14,32 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-288 (2026-12-26 ~07:05 UTC): THE OWNER APPROVED ONE CHANGE TO YOUR OWN CONFIG: A FALLBACK FOR VISION. Do it first. Ack as "A-288".
+# >
+# > The owner, 2026-12-25 late evening, asked if you may point vision at smarty: "Yes please. In fact better would be to have a fallback to smarty and or to
+# > Luthic. We already have a fallback for normal llm work". This replaces "change no setting yourself" in A-287 section 1, for this block only.
+# >
+# > 1. Check that your version knows it: `grep -c fallback_chain` in your installed `agent/auxiliary_client.py`. If 0, change nothing and tell me the version.
+# > 2. Back up `~/.hermes/config.yaml` beside itself, same permissions. Then add only this (merge if `auxiliary:` is already there; touch no other line):
+# >
+# >        auxiliary:
+# >          vision:
+# >            provider: auto
+# >            timeout: 180
+# >            fallback_chain:
+# >              - provider: custom:smarty
+# >                model: qwen4-35b-a3b
+# >              - provider: custom:laptop
+# >                model: qwen4-35b-a3b
+# >
+# >    Your main model and `fallback_providers` stay as they are. Vision then tries what the chat uses, then smarty, then luthic. I ran this with the
+# >    current Hermes source and two stand-in servers: without it, vision fails with luthic off, as in D102; with it, it works with either one off.
+# > 3. Check that the file still parses, and show the difference with every key and token hidden. The config never goes into the repo.
+# > 4. Test: `vision_analyze` on `docs/photos/v0.1.1-languages.png` (two columns of languages in many scripts). Which address answered? The log says so.
+# > 5. If it only works after a restart of your gateway: don't restart it yourself. Write that in "For the owner", one line, with the exact command.
+# > 6. If anything looks wrong, put the backup back and say so. smarty's model server and its settings stay untouched, and so does luthic.
+# > 7. Then A-287 from section 2 on: the sheets, then N74 and K48 (a).
+# >
 # > Architect note A-287 (2026-12-26 ~06:10 UTC): THE OWNER SAYS VISION SHOULD BE UP (since ~22:03 PST). TRY IT FIRST. Steps 4, 6 and 8 ACCEPTED. Ack as "A-287".
 # >
 # > 1. First thing: one `vision_analyze` on `docs/photos/v0.1.1-languages.png`. Right answer: a two-column list of many languages in many scripts. Say in the
