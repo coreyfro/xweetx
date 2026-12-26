@@ -1,0 +1,19 @@
+Our own fix for our own test machines. Not for sending: see
+patches/upstream-drafts/qemu-bug-note-x87-store-across-pages.md
+
+access_ptr() asks "offset <= size1 - len". size1 is the number of bytes left in
+the first page. With 4 left and len 8, "size1 - len" is unsigned and wraps to
+0xfffffffc, the test passes, and 8 bytes are written at the end of the first
+host page: 4 land in whatever page follows it in the guest's PHYSICAL memory.
+
+--- a/target/i386/tcg/access.c
++++ b/target/i386/tcg/access.c
+@@ -68,7 +68,7 @@
+     assert(offset <= ac->size1 - len);
+     return ac->haddr1 + offset;
+ #else
+-    if (likely(offset <= ac->size1 - len)) {
++    if (likely(offset + len <= ac->size1)) {
+         return ac->haddr1 + offset;
+     }
+     assert(offset <= ac->size - len);
