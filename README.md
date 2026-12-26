@@ -28,6 +28,8 @@ It runs from an SD card and leaves the laptop's own software alone. Pull the car
 
 **Then we're going to try the impossible:** modern web browsing on a machine without the RAM to run a single modern page! XIOX (say "Ziox"), our program and protocol, will do the heavy lifting on another computer and draw the controls on the XO, so it feels local. It will open up the modern web, but its main purpose is educational web apps running on hardware you own: robots, Internet-in-a-Box, and more.
 
+**And we want robots:** TurtleBlocks driving [Butiá](https://www.fing.edu.uy/inco/proyectos/butia/), the classroom robot from Uruguay that uses an XO as its brain.
+
 ## Get it running
 
 You need an **unlocked XO-1** and an **SD card of 4 GB or more** (it will be erased).

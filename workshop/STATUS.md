@@ -73,6 +73,7 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Butiá is on the roadmap (12-26, owner):** target v0.3, starting as an option in the v0.2 test image (D103, N75, O25). The current Butiá board should need no kernel change; the older Arduino one does. Not tested yet.
 - **The real XO-1 is clean (12-26, K48 a):** all 7,581 system files on .152 match the published v0.1, before and after a restart. Why we looked: on 12-25 a test machine on smarty had single wrong values in memory in a few program files (N74); its disk and our images are intact, the cause is still open, and v0.1.1 waits for one more check on .152 after a busy session.
 - **Hermes sees again, with a fallback (12-26, A-288):** pictures go to the chat's model first, then smarty, then luthic. The run that hung from 22:00 to 03:15 was stopped.
 - **Activities open 41% faster on the real XO-1 (12-25, K43):** 8.0 seconds instead of 13.6, over 120 launches without a failure. That is the new zygote (0.3), for v0.2. It costs about 10 MB of memory with two activities open; the next card test counts how many activities still fit (K45).
