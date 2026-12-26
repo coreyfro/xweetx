@@ -3,7 +3,7 @@
 The one list of what only you can do. Claude keeps it current; newest changes on top of each section.
 Only section 1 blocks the release. Everything else is optional or comes after v0.1.
 
-## Next time you're home (was 12-25): the camera times the original OS against ours, about an hour
+## Today (12-26, home at about 3 PM): the camera times the original OS against ours, about an hour
 
 1. Point the camera at **.152** (the XO-1 on the bench): whole screen in view, straight on, nothing else in the picture, no lamp reflecting.
 2. Plug in its charger. Tell Hermes "camera ready".

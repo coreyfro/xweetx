@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-297 (2026-12-26 ~20:55 UTC, 12:55 PST): THE OWNER IS HOME AT ABOUT 15:00 PST. CAMERA FIRST, N70 BESIDE IT. Ack as "A-297".
+# >
+# > 1. **Now: K48's six films on .152** (plain, zygote, zygote, plain, plain, zygote; one boot, `boot_id` noted, camera test picture first). They need no owner, and
+# >    K47 takes the card out, which ends this boot. Stop at 14:40 PST, finished or not; say how many are done and leave .152 at Home, stock.
+# >    If they are not finished: after K47 do all six again in one new boot, rather than mix boots.
+# > 2. **K47 starts when the owner says "camera ready"**, not before. Have the "go" and "next" texts and the film commands ready so nobody waits. The rules on the
+# >    original side are unchanged: no login, no SSH, no serial input, no USB input device; the owner clicks, you film and time.
+# > 3. If a run hits a problem with the camera or .152's network, write one plain line for the owner at the top of the status at once: they can fix it by hand today.
+# > 4. **N70 goes on in the test VM whenever the bench is waiting**: it is what v0.1.1 waits for. Do not reboot or change .152 for it. K44 stays after K47, N70 and N71.
+# > 5. K30 (sharing between two real XOs) can follow if the owner says .118 is back and on.
+# >
 # > Architect note A-296 (2026-12-26 ~19:30 UTC): THE OWNER SAYS YES: THE SETTINGS FIXES GO INTO v0.1.1. Ack as "A-296".
 # >
 # > N77's image is the v0.1.1 candidate; `63279563` is kept as the fallback. Order: N77, N70 on it, N71 from it, K48's films, K44, then O24 (the owner).
