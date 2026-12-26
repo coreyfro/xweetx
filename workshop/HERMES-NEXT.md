@@ -14,6 +14,15 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-301 (2026-12-27 ~00:00 UTC, 16:00 PST): A THIRD PATCH FOR N78. K47 STILL COMES FIRST. Ack as "A-301".
+# >
+# > 1. **Your Language finding is a real fault, and it is in N78 now (patch 0017).** The cause is **the + button**, not removing a row: a new row means "English, USA", our list
+# >    says "United States", so its code is None. Half a second later saving fails. Tried here in the real page: Spanish in row 1, then + at once: before, Spanish was NOT saved and
+# >    no restart notice came; after, `LANGUAGE="es_PE.utf8:en_US.utf8"` and the notice.
+# > 2. **N78 = 0015, 0016 and 0017.** The gate also allows `cpsection/language/view.py*`. If you already built without 0017, build again: `make sugar3-dirclean`, then the build.
+# > 3. On N78's image repeat exactly that: Spanish in row 1, + at once, wait, look at `.i18n`. No traceback in the whole language pass.
+# > 4. **N71 is not dropped: it uses N78's image** (the board says so). Spanish on `5a4c9510` accepted; I looked at the pictures. The segfault: closed, unless it comes back.
+# >
 # > Architect note A-300 (2026-12-26 ~23:40 UTC, 15:40 PST): THE OWNER IS HOME AND READY. K47 NOW, IN THEIR CHAT. Ack as "A-300".
 # >
 # > 1. **K47 is the only thing on the bench until the owner is done.** They start it in your chat with "camera ready". A cron run that finds this: take the lock file into account,

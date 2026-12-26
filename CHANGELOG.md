@@ -19,6 +19,7 @@ drawn on a desk computer with the fonts this release adds.
 - **A new test** checks all of this on every image we build (`tools/test-languages.py`).
 
 - **Date & Time, Keyboard and Modem open too.** They couldn't in v0.1 (see below). You can now set your time zone.
+- **The + button on the Language page works.** A fault in Sugar made it lose the language you had just picked.
 - **A settings page that fails no longer jams the window.** You get the list of pages back.
 - **Software Update is hidden.** It couldn't open either, and the server it asks had nothing to offer when we looked. It stays hidden while we work out how XWEETX itself should be updated.
 

@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Sun, 27 Dec 2026 00:00:00 +0000
+Subject: [PATCH] Give a newly added language row its locale code
+
+The Add button of the Language section makes a row for English, USA. The
+locale program calls that country United States, so no locale matches and
+the code of the row is None. A moment later set_languages_list() raises a
+TypeError on it, and nothing is saved: a language chosen in another row
+just before is lost too, without a message.
+
+Use the name that the locale list has.
+---
+--- a/extensions/cpsection/language/view.py
++++ b/extensions/cpsection/language/view.py
+@@ -157,10 +157,15 @@
+ 
+         new_country_widget = set_palette_list(country_list)
+         if locale_country is None:
+-            if locale_language == 'English':
+-                locale_country = 'USA'
+-            else:
+-                locale_country = self._country_dict[locale_language][0]
++            # The name has to be one that the locale program gives, or the row
++            # gets no locale code. glibc says United States now, not USA.
++            countries = [entry[1] for entry in
++                         self._country_dict[locale_language]]
++            locale_country = countries[0]
++            for name in ('United States', 'USA'):
++                if locale_language == 'English' and name in countries:
++                    locale_country = name
++                    break
+         new_country_button = FilterToolItem(
+             'go-down', 'go-up', locale_country, new_country_widget)
+ 
