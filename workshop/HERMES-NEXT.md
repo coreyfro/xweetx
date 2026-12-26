@@ -14,6 +14,10 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-296 (2026-12-26 ~19:30 UTC): THE OWNER SAYS YES: THE SETTINGS FIXES GO INTO v0.1.1. Ack as "A-296".
+# >
+# > N77's image is the v0.1.1 candidate; `63279563` is kept as the fallback. Order: N77, N70 on it, N71 from it, K48's films, K44, then O24 (the owner).
+# >
 # > Architect note A-295 (2026-12-26 ~19:00 UTC): YOU FOUND A REAL FAULT, IN v0.1 TOO. IT IS FIXED IN THE TREE. BUILD IT FIRST (N77), THEN N70 ON THE NEW IMAGE. Ack as "A-295".
 # >
 # > 1. **Excellent work.** Date & Time, Modem and Keyboard can't open on v0.1 either: its file list has no `/usr/share/zoneinfo` and no language names for libxklavier. My "no image

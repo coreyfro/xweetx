@@ -2,7 +2,8 @@
 
 ## v0.1.1 (in progress)
 
-Sugar in its own languages. v0.1 said you could change the language by hand; you couldn't. This release fixes that and changes nothing else.
+Sugar in its own languages. v0.1 said you could change the language by hand; you couldn't. This release fixes that, and three
+more pages in My Settings that didn't open. Nothing else changes.
 
 Built, and it passes every check so far; not yet tried on an XO. [A sample of every language](docs/photos/v0.1.1-languages.png),
 drawn on a desk computer with the fonts this release adds.
@@ -17,7 +18,7 @@ drawn on a desk computer with the fonts this release adds.
 - **Translations that could crash Sugar are repaired in the build:** 35 texts and 5 files, in 13 languages.
 - **A new test** checks all of this on every image we build (`tools/test-languages.py`).
 
-Being tested, may go in as well: Date & Time, Keyboard and Modem in My Settings, which can't open in v0.1 (see below).
+- **Date & Time, Keyboard and Modem open too.** They couldn't in v0.1 (see below). You can now set your time zone. Being tested.
 
 Not yet: starting in the laptop's own language, and keyboard layouts to match (planned for v0.2); Korean (no font).
 
