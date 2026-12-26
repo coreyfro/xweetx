@@ -1,0 +1,10 @@
+rdump start Sat Dec 26 05:26:54 AM UTC 2026
+vm rdump rc=0 Sat Dec 26 05:26:55 AM UTC 2026
+clean rdump rc=0 Sat Dec 26 05:26:55 AM UTC 2026
+vm files: 8017
+clean files: 8005
+vm bytes: 329397939
+clean bytes: 329254618
+vm non-chown errors: 0
+clean non-chown errors: 0
+rdump done Sat Dec 26 05:26:55 AM UTC 2026
