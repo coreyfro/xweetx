@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-291 (2026-12-26 ~14:55 UTC): THE HOLD ON v0.1.1 IS LIFTED. NOW N70. Ack as "A-291".
+# >
+# > 1. Accepted, and well done: I compared your lists again (0 differences), counted 40 launches (ten each), same boot. Committing `ctrlq.py` was right.
+# > 2. **One thing your report missed.** `k48b-dmesg.txt` line 339, at 11137 s: `sha256sum: page allocation failure: order:0, GFP_ATOMIC`, from `rx_submit`, the USB
+# >    network driver. The hash sweep had filled memory with files and the driver could not get a buffer that instant. It tries again by design, and
+# >    nothing is damaged, so it does not change the verdict. But "0 other errors" in the report is wrong: correct it. From now on search dmesg for
+# >    `allocation failure|Oops|BUG|WARNING|segfault|protection|I/O error|EXT4-fs error`, and read everything after the boot lines.
+# >    It may have to do with .152's network dropouts (a guess): K49.
+# > 3. **Order now: N70 first, it is all that stands before v0.1.1.** Then N71 (the release files), then K44 on .152. Not K41; that was a slip, it is v0.2 work.
+# >    N74 no longer blocks N71 or K44. For N70 a fresh copy of the clean `63279563` image, never n70-after. Accessibility on, and say so.
+# >    N70 runs on smarty and the films run on .152: when one waits, do the other. The films (A-290 section 2) must be done before K44 changes the card.
+# > 4. N70's fresh machine is also N74 step 7: a memory scan before, every 30 minutes, and after. One new bad page: note what ran, carry on with N70.
+# > 5. You write "no model server on smarty" at 06:50: say in your status which address answers your chat now. Change nothing.
+# >
 # > Architect note A-290 (2026-12-26 ~13:55 UTC): K48 (b) MADE SMALLER, SO IT CAN START NOW. Ack as "A-290". Replaces A-289 section 2 b and c.
 # >
 # > You were right to stop: my plan had six restarts, a new driver and the owner asleep. None of that is needed. **No restarts, no ring, no new driver.**
