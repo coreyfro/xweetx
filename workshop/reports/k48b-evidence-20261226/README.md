@@ -22,9 +22,15 @@ lock `cron-0600`.
 - `k48b-bootid-before.txt` / `k48b-bootid-after.txt` — boot_id identical
   (`ab3978a1-011d-4ffd-b215-e75a3b02e99e`): no restart happened.
 - `k48b-dmesg.txt` — full dmesg after the session (430 lines): **0 segfaults,
-  0 general-protection faults, 0 OOM, 0 ext4/I-O errors**. The only error-ish
-  lines are boot-time known quirks (timestamps 0.0–0.6 s: MSR access, cs5535
-  codec reg read — present since the K48(a) boots too).
+  0 general-protection faults**. **Corrected per A-291 §2:** the first
+  write-up's search also claimed "0 OOM, 0 ext4/I-O errors" and called the
+  boot-time quirks the only error-ish lines — that missed line 339, at 11137 s
+  during the hash sweep: `sha256sum: page allocation failure: order:0,
+  GFP_ATOMIC` from `rx_submit` (USB network driver; retries by design, nothing
+  damaged; verdict unchanged). The file always contained the line; the search
+  was too narrow. Broad-pattern re-run (A-291 §2: `allocation failure|Oops|BUG|
+  WARNING|segfault|protection|I/O error|EXT4-fs error`): 3 hits = that line +
+  two boot-time (0.0 s) quirks. See the report's Correction section.
 
 Method notes: the sweep command and comparison are exactly K48(a)'s (report
 `../k48a-card-sha-sweep-2026-12-26.md`); the image side was NOT re-dumped —

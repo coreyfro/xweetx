@@ -3,6 +3,10 @@
 **Verdict: CLEAN. 0 differences, no segfaults, boot_id unchanged, 40/40
 launches worked. Per A-290 §1: the hold on v0.1.1 is LIFTED.**
 
+(Correction per A-291 §2, 2026-12-26: the first write-up's dmesg search
+missed one page allocation failure during the hash sweep — "0 other errors"
+was wrong. See the Correction section below. The verdict is unchanged.)
+
 Run: cron-0600, a scheduled run — A-290 explicitly authorizes this ("The owner
 doesn't have to be there; a scheduled run may do each part"). Lock `cron-0600`
 (150-min TTL) held throughout; identity gate passed (i586 + /usr/sbin/xo-kernel +
@@ -33,9 +37,15 @@ re-checked after — **no restart happened** (that was the point of A-290).
      (`k48b-files.diff`, `k48b-links.diff` — both empty). Extra fact: the new
      lists are **byte-identical (cmp) to K48(a)'s pre-session sweep-1 lists**
      — after 40 busy launches not one swept byte moved.
-   - b. **dmesg for segfaults**: 0 segfaults, 0 general-protection faults;
-     also 0 OOM / ext4 / I-O errors. Only boot-time known quirks (MSR access,
-     cs5535 codec reg — timestamps 0.0–0.6 s).
+   - b. **dmesg for segfaults**: 0 segfaults, 0 general-protection faults.
+     **Corrected per A-291 §2:** the first write-up's search for OOM/ext4/I-O
+     errors was too narrow and missed one line — `k48b-dmesg.txt` line 339,
+     at 11137 s during the post-session hash sweep: `sha256sum: page
+     allocation failure: order:0, mode:0x820(GFP_ATOMIC)`, call trace through
+     `rx_submit` (the USB network driver). The sweep had filled memory and the
+     driver could not get an rx buffer that instant; it retries by design and
+     nothing is damaged, so the verdict does not change — but "0 other
+     errors" was wrong. See the Correction section below.
    - c. **boot_id unchanged**: `ab3978a1…` before and after.
    - d. **Launches that worked: 40 of 40.**
 
@@ -52,6 +62,37 @@ re-checked after — **no restart happened** (that was the point of A-290).
 **The hold on v0.1.1 is lifted** (A-290 §1: "0 differences and no segfault =
 the hold on v0.1.1 is lifted: say so in your status, tick K48 (a), go on with
 N70, then K44 and K41"). Next per the note: **N70, then K44 and K41**.
+
+## Correction — A-291 §2 (2026-12-26, cron-0700)
+
+The first report said "0 OOM / ext4 / I-O errors". That was wrong; the
+architect found what the search missed. `k48b-dmesg.txt` line 339, at 11137 s
+(during the post-session hash sweep):
+
+    [11137.336729] sha256sum: page allocation failure: order:0, mode:0x820(GFP_ATOMIC), nodemask=(null)
+    ... __netdev_alloc_skb+0x127/0x158
+    ... rx_submit+0x33/0x230   (<SOFTIRQ>)
+
+The hash sweep had filled memory with file data and the USB network driver
+could not get an rx buffer that instant. It tries again by design; nothing is
+damaged; the verdict (CLEAN, hold lifted) stands. The evidence file always
+contained the line — the report's dmesg search was too narrow, and the
+evidence README repeated the mistake (corrected there too).
+
+Architect's note: it may have to do with .152's network dropouts (a guess) —
+that is now **K49** (TASKS.md, P2, after K44). Context noted for it:
+`min_free_kbytes` on .152 is **1914** (~2 MB reserve), read 2026-12-26 07:02
+PST, same boot `ab3978a1…`.
+
+**Standing rule from A-291 §2** for every future dmesg check: search for
+`allocation failure|Oops|BUG|WARNING|segfault|protection|I/O error|EXT4-fs
+error` and read everything after the boot lines. Re-run on this session's
+dmesg with that pattern: **3 hits** — the allocation failure above, plus two
+boot-time (0.0 s) known quirks (`WARNING: stack recursion on stack type 2`;
+`Notice: NX (Execute Disable) protection missing in CPU!`). No segfaults, no
+Oops/BUG, no I/O or ext4 errors. The same pattern was run on .152's live
+dmesg at 07:05 PST 2026-12-26 (same boot, ~3.5 h up): the same 3 hits,
+nothing new since the session.
 
 ## A-290 §5 correction — acknowledged
 
