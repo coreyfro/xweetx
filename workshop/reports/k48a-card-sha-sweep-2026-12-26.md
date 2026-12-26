@@ -49,6 +49,30 @@ bit-identical to the published image and stable across a reboot.
 .152 at Home (Sugar/jarabe running), lock free, bootid `ab3978a1…`, nothing written to the card
 (both sweeps read-only). Nothing deleted anywhere.
 
+## pagecross on .152 (A-286 §5) — same session, same lock — BOTH PASS
+
+After the sweeps, the A-286 §5 leg ran under the same lock hold:
+`tools/pagecross.c` built with the **Buildroot compiler** (`i586-buildroot-linux-musl-gcc`
+14.3.0 from `output/xo1-v02chat/host/bin/`, `-O1 -mmmx -static`, 52,768 B, sha256
+`5da45263…4235c`, identical on smarty and the card), deployed to the card's **/tmp —
+which is tmpfs (RAM)**, so nothing was written to the card. At Home (Sugar session up,
+bootid `ab3978a1…` unchanged across both runs):
+
+| Run | command | result |
+|---|---|---|
+| 1 | `./pagecross /tmp/pc-scratch 500 32` | **PASS, EXIT=0** — 672,000 stores, 0 bad |
+| 2 | `./pagecross /tmp/pc-scratch 500 32` | **PASS, EXIT=0** — 672,000 stores, 0 bad |
+
+Logs: `pc-run1.log` / `pc-run2.log` in this evidence dir. The program's own scratch file
+cleaned itself up; the binary and logs were removed from the card's /tmp afterwards
+(committed copies are the evidence), lock released, card left at Home, bootid unchanged.
+
+**v0.1.1 gate note (A-286 §5):** "PASS there plus clean files is what lets v0.1.1 go on" —
+both conditions are now met on .152: K48(a) clean files (0 diffs, pre- and post-reboot) and
+pagecross PASS twice. The remaining deciders are the kernel-vs-machine ones: the N74 watch
+on n70-after (running, A-287 §3a), pagecross on the N68 pair (A-287 §3c), and step 7's
+fresh-machine a11y OFF→ON experiment (A-287 §3d).
+
 ## Evidence
 
 `workshop/reports/k48-evidence-20261226/` — both card file lists, both card symlink lists, the
