@@ -1,0 +1,27 @@
+round 20: 26880 stores, 0 bad
+round 40: 53760 stores, 0 bad
+round 60: 80640 stores, 0 bad
+round 80: 107520 stores, 0 bad
+round 100: 134400 stores, 0 bad
+round 120: 161280 stores, 0 bad
+round 140: 188160 stores, 0 bad
+round 160: 215040 stores, 0 bad
+round 180: 241920 stores, 0 bad
+round 200: 268800 stores, 0 bad
+round 220: 295680 stores, 0 bad
+round 240: 322560 stores, 0 bad
+round 260: 349440 stores, 0 bad
+round 280: 376320 stores, 0 bad
+round 300: 403200 stores, 0 bad
+round 320: 430080 stores, 0 bad
+round 340: 456960 stores, 0 bad
+round 360: 483840 stores, 0 bad
+round 380: 510720 stores, 0 bad
+round 400: 537600 stores, 0 bad
+round 420: 564480 stores, 0 bad
+round 440: 591360 stores, 0 bad
+round 460: 618240 stores, 0 bad
+round 480: 645120 stores, 0 bad
+round 500: 672000 stores, 0 bad
+PASS
+EXIT=0
