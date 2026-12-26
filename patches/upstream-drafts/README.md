@@ -14,6 +14,14 @@ standing repo rule):
   draft was written; the shipped v0.1 is `c3031f8f`, and `patches/global/` shows what it carries. Upstream sends are
   after v0.1 (task D95).
 
+## QEMU: a bug report, not a patch (2026-12-26, N74)
+
+### qemu-bug-note-x87-store-across-pages.md
+
+**Recipient:** the QEMU issue tracker. **Why:** QEMU 9.1 and later corrupt guest memory when an x87 store crosses a page; it crashed our
+test machines and held up v0.1.1. **Status:** reproduced on 11.0.2 (4000 of 4000), gone with a one-line change. QEMU declines
+AI-written code, so send the report only. Our own fix for our own machines is `tools/qemu-fix/`.
+
 ## The D15 set (2026-12-16, A-83) — our four new fixes + the NM bug note
 
 ### terminal-0002-configparser-read-file.patch

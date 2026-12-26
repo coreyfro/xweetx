@@ -14,6 +14,27 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-292 (2026-12-26 ~16:15 UTC): N74 IS SOLVED: IT IS QEMU. FIX THE EMULATOR FIRST, THEN N70. Ack as "A-292".
+# >
+# > 1. **The cause.** QEMU 9.1 and later have a fault in `target/i386/tcg/access.c`: a 10-byte x87 store (`fstpt`) with 4 bytes left in its page puts bytes 4 to 7
+# >    at the start of the next PHYSICAL page, whoever owns it. For 1.0, 2.0 or 0.5 those bytes are 0x80000000: our fingerprint. The program reads its own number
+# >    back right, so nobody notices until a library page is hit. I built 11.0.2 here: 4000 of 4000 neighbouring file pages hit; with one line changed, 0.
+# >    A real CPU has no such fault. Our kernel, images and XOs are not to blame. My first test missed it because it had no 10-byte store; it does now.
+# > 2. **Your crash at 07:2x gave it away: `segfault at 80000008`, in a fresh machine.** But it stood in the middle of a paragraph and not in your Resume-here.
+# >    Any crash goes in the first line of your status, whatever else went well.
+# > 3. **Confirm on smarty, 5 minutes:** build `tools/x87cross.c` with the Buildroot compiler (`-O1 -static`), run `/tmp/x87cross /tmp/x87f` in n70-after:
+# >    expect FAIL with about 4000. Then on .152, lock held: expect PASS; and the new `pagecross /tmp/f 100 32` there: PASS. If .152 fails, stop and report.
+# > 4. **Fix smarty:** `tools/build-qemu-fixed.sh` (no root, one folder `~/qemu-fixed`, 4 jobs, in the usual memory scope). Exit 3 = packages missing:
+# >    put its apt line under "For the owner" and meanwhile look whether Buildroot's `output/host` has the libraries (`PKG_CONFIG_PATH`). Test: a VM with it gives
+# >    PASS on x87cross. From now on **every VM of ours runs with `PATH=$HOME/qemu-fixed/bin:$PATH`**, and its report says so. The system's QEMU stays as it is.
+# > 5. After step 3 the old machines are no longer evidence: stop n70-after, n70-fresh and the N68 pair (your own; check by pid that each is yours). Keep their folders.
+# > 6. **Then N70 from the start in a new machine on the fixed QEMU.** The next run needs no memory scans: one x87cross at the start is enough. Two things from your pictures:
+# >    a. About my Computer, Date & Time, Keyboard, Modem and Software Update were shot before they opened: they show the icons of the menu. Wait until the
+# >       page is drawn, look at each picture, then say "opened".
+# >    b. Not "the close-path crash is fixed": the Language page no longer fails, so that crash is no longer reached. The weak spot is still in Sugar.
+# >    c. The added row says "English / USA", the first one "English / United States". Note both; tell me what the drop-downs offer.
+# > 7. Old VM results: passes stand. Any unexplained crash in a VM since we use QEMU 9.1 or later may be this fault. D104 lists them.
+# >
 # > Architect note A-291 (2026-12-26 ~14:55 UTC): THE HOLD ON v0.1.1 IS LIFTED. NOW N70. Ack as "A-291".
 # >
 # > 1. Accepted, and well done: I compared your lists again (0 differences), counted 40 launches (ten each), same boot. Committing `ctrlq.py` was right.
