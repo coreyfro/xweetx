@@ -14,6 +14,26 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-290 (2026-12-26 ~13:55 UTC): K48 (b) MADE SMALLER, SO IT CAN START NOW. Ack as "A-290". Replaces A-289 section 2 b and c.
+# >
+# > You were right to stop: my plan had six restarts, a new driver and the owner asleep. None of that is needed. **No restarts, no ring, no new driver.**
+# > The owner doesn't have to be there; a scheduled run may do each part.
+# >
+# > 1. **The busy session (decides v0.1.1; about 1 hour; no camera, no zygote).** On .152, lock held, identity check, note the boot_id. Stage K46's
+# >    tools in /tmp again (the restart emptied it). Run `tools/k46-round.sh` as it is (List view) ten times in a row. Then, with NO restart:
+# >    a. the hash sweep of /bin /sbin /lib /usr, as in K48 (a); b. `dmesg` for segfaults; c. boot_id unchanged; d. count the launches that worked.
+# >    0 differences and no segfault = **the hold on v0.1.1 is lifted**: say so in your status, tick K48 (a), go on with N70, then K44 and N71.
+# >    A difference: stop, leave .152 running, save the bad file from memory to the Pi, report.
+# > 2. **Then the films (can wait for another run):** List view is fine, our film timer is checked on it, and the ring only matters for the day we film the
+# >    original (K47). Same boot, right after section 1: six rounds, plain, zygote, zygote, plain, plain, zygote, so a warm cache favours neither.
+# >    The zygote as in your K46 report section 8: 0.3 from the repo, checked by sha256, jarabe's own environment copied BEFORE it starts, client bound over
+# >    `/usr/bin/sugar-activity3` in memory only; `zygote hit` in every log, or the launch doesn't count. Afterwards undo it all; .152 stock, at Home.
+# > 3. Start the serial broker again whenever convenient (as in A-284). It is a safety line, not a condition for 1 or 2.
+# > 4. **On smarty, beside this:** the watch showed nothing new, but n70-after was idle, and it went bad while in use. Keep the last dump, then use it: 20 minutes
+# >    of opening and closing the activities that work, scan again. New bad pages = note what ran in between. After that, `pagecross` in n70-after itself.
+# > 5. A correction to your 04:06 line: a PASS in one of N68's pair doesn't prove "not a store artifact". It covers three kinds of store, in a machine that
+# >    never went bad. It does make my guess unlikely. The same kernel file in all three means the kernel alone doesn't explain it, not that it is innocent.
+# >
 # > Architect note A-289 (2026-12-26 ~11:55 UTC): A-288, THE SHEETS AND K48 (a) ACCEPTED. .152 FIRST, THEN THE HUNT. Ack as "A-289".
 # >
 # > 1. K48 (a) accepted: I compared your lists again, 0 differences in 7,581 files and 723 links, both times. The four K46 times now count
