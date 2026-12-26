@@ -73,6 +73,30 @@ All raw evidence lives on smarty under `~/n74-evidence-20261225/`; the durable t
 
 ---
 
+## A4. Step 8 (A-286) — live memory scan of all running machines (done 2026-12-25 ~23:15 PST)
+
+**Method.** `pmemsave 0 0x10000000` over each VM's monitor socket (read-only; the VM pauses a moment), 256 MB per machine; dumps kept on smarty only (`ram-after.bin`, `ram-n68a.bin`, `ram-n68b.bin` — never in the repo, nothing deleted, A-286 §6). `tools/memscan.py` (A-286) scans each dump for the word `0x80000000` and, against the matching clean tree, reports every RAM page that is a clean file page differing in ≤16 words. smarty runs **QEMU 11.0.2** (Debian 1:11.0.2+ds-2) — newer than the 8.2.2 the architect tested pagecross under. Uptimes: n70-after **4 h 13 m** (up since 17:40:44); n68-pair-a/b **14 h 35 m** (up since 07:17/07:18). n70-before: **VM stopped (~17:40, SIGTERM) — its memory is gone, nothing to scan** (§A3).
+
+**n70-after (v0.1.1, Sugar + dbus active) — 3 fingerprint pages, one of them NEW:**
+
+| pfn | file @ offset | clean word → RAM word | state |
+|---|---|---|---|
+| 18604 | libdbus-1.so.3.32.4 @ 28672 | `6465725f` ("der_") → `00000080` | known (since ~19:44–19:49) |
+| 54374 | libxklavier.so.16.4.0 @ 32768 | `83ec0c8b` → `00000080` | known (matches step 3's offset and word exactly) |
+| 26020 | **libgmp.so.10.5.0 @ 36864** | `83ec0c83` → `00000080` | **NEW — libgmp was clean in the ~20:45 spread check (all 339 `.so*`); the corruption recurred in a new file while we watched** |
+
+**libinput_drv.so @ 20480 (the third original) is no longer in memory** — no DAMAGED page for it in any pattern: its page-cache page was evicted or the driver unloaded between the spread check and this scan (it is an Xorg input driver). The corrupted set is therefore time-varying: {libdbus, libxklavier, libinput_drv} @ ~20:45 → {libdbus, libxklavier, **libgmp**} @ 21:51. libdbus and libxklavier persist because their pages stay mapped (4 dbus-daemon processes; the X stack); libinput_drv's did not.
+
+**The other 24 DAMAGED lines are benign** — private COW copies of file pages with runtime relocations applied (multi-word diffs in the +3700..+4092 range, targets are resolved pointers like `a03ce9b7`, never `00000080`, never at +0; libgcc_s appears 3× = 3 processes' copies). memscan cannot separate them from damage by itself; the fingerprint class (`+0 → 00000080`) is unambiguous and is exactly the 3 pages above. 27,317 of 65,536 pages hold a clean file page unchanged.
+
+**n68-pair-a and n68-pair-b (v0.1 baseline, `-snapshot`, 14.5 h up) — ZERO fingerprint pages.** Their 684/693 DAMAGED lines are the same benign COW/relocation class. The corruption is **not** a property of the qemu/host/test stack in general: two machines on the same qemu, same host RAM, running 3.5× longer than n70-after, show nothing. (Baseline identified: their rootfs has no `/usr/bin/locale` → v0.1/c3031f8f family; libdbus is byte-identical across the two image families, so the locale binary is the discriminator. Scanned against the §A3 c3031f8f clean tree.)
+
+**Answering A-286 §2's questions.** Page-start PFNs on n70-after: scattered, plus **one run of 32 consecutive pages (pfn 23873–23904)** whose "next words" are `00000080 01000000 02000000`, 92% zeros — **the same PFN run appears in all three dumps** (n70-after, n68a, n68b), so it is a deterministic kernel structure at a fixed guest-physical location, not file damage and not random. Place +0 is elevated (n70-after: 41 starts vs 16.10 usual-per-place; N68: 60/58 vs ~9.1) but the elevation is dominated by that kernel run and other non-file pages; the clean-file-page match is what isolates real damage (3 on after, 0 on the pair). The two file-corruption PFNs (18604, 26020) are isolated — not in a row, not evenly spaced.
+
+**What this decides / not.** Decides: the writer is active in n70-after's session (libgmp is new), it is not a one-off historical event, and it is not a property of the shared test stack (the 14.5-h pair is clean). It correlates with n70-after's workload (Sugar + dbus + X on the v0.1.1 kernel) — but v0.1-kernel/idle vs v0.1.1-kernel/busy differs in three ways at once, so this is **not yet** the kernel-vs-machine verdict. Step 7 (fresh copy + periodic checks — now with a live recurrence to chase) and step 9 (pagecross, A-286 §4–5) remain the deciders; K48(a) and A-286 §5 (.152 pagecross) gate the v0.1.1 hold.
+
+---
+
 ## B. The corruption fingerprint (the facts)
 
 Three files, each with **exactly one differing 4-byte run**, each a single u32 = **`0x80000000`**, each at a **page-aligned offset with in-page offset 0**:
@@ -169,6 +193,7 @@ Guest clock is UTC; PST = UTC−8. Epochs from the previous run's `session-17982
 - **Test machine vs our guest kernel: undetermined.** The page-granular, same-value, page-start fingerprint rules out random bit-flips and points at a software writer. Deciding it needs:
   - **Step 7 — fresh-copy recurrence:** boot a fresh copy of the clean image, repeat the library checks every 10 min. If it comes back → reproducible (points at the guest kernel / a workload trigger); if not → likely a one-off.
   - **Step 6 — n70-before (v0.1) whole-image check:** did the v0.1 machine show the same fingerprint? **§A3: NO** — zero on-disk trace; the before image's dirty state is a SIGTERM-stop artifact (~17:40, pid 779504), e2fsck-cleaned on a copy with no structural damage; the fingerprint word is absent from its damaged bitmaps too.
+  - **Step 8 (A-286) — live memory scan (§A4):** the writer is active in n70-after (libgmp damaged NEW since the spread check; libinput_drv's page gone), and the 14.5-h N68 pair on the same qemu/host is clean → correlates with n70-after's workload, not yet the kernel-vs-machine verdict.
   - **K48(a) — .152 real card:** if the real XO's files stay clean after days of use, that says a lot (points away from our kernel/image and toward the qemu/host test stack).
 - **Publishing v0.1.1 stays on hold until the cause is known**, per A-285 §3. The artifact itself is clean and can be re-verified at any time.
 
@@ -176,10 +201,11 @@ Guest clock is UTC; PST = UTC−8. Epochs from the previous run's `session-17982
 
 ## H. Remaining N74 steps (next run)
 
-Steps 4 and 6 are **DONE** — §A2 and §A3. Remaining:
+Steps 4, 6 and 8 (A-286 memory scan) are **DONE** — §A2, §A3, §A4. Remaining:
 
-- **Step 7:** boot a fresh copy of the clean image; re-run the library checks every 10 min; does the corruption come back? (The decider.) N70 continues here per A-285 §6, accessibility on as before.
-- Then **K48(a)** (.152 read-only sha256 sweep), per A-285 §5.
+- **Step 7:** boot a fresh copy of the clean image; re-run the library checks every 10 min; does the corruption come back? (The decider — and §A4 gives it a live recurrence to chase: libgmp.) N70 continues here per A-285 §6, accessibility on as before.
+- **Step 9 (A-286 §4–5):** build `tools/pagecross.c` with the Buildroot compiler (`-O1 -mmmx -static`); run in the step-7 fresh machine (`pagecross /tmp/f 500 32`, alone then with Sugar busy, 3× each) and on .152 (`/tmp`, memory only, `500 32`, at Home, 2×) after K48(a). FAIL on .152 → stop, change nothing, report at once.
+- Then **K48(a)** (.152 read-only sha256 sweep), per A-285 §5. **v0.1.1's hold ends when .152 passes K48(a) twice and step 9, whatever the machine's cause turns out to be (A-286).**
 
 ---
 
