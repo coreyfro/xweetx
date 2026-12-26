@@ -20,7 +20,7 @@ drawn on a desk computer with the fonts this release adds.
 
 - **Date & Time, Keyboard and Modem open too.** They couldn't in v0.1 (see below). You can now set your time zone.
 - **A settings page that fails no longer jams the window.** You get the list of pages back.
-- **Software Update is hidden.** It couldn't open either, and the server it asks had nothing to offer when we looked. Planned for v0.2.
+- **Software Update is hidden.** It couldn't open either, and the server it asks had nothing to offer when we looked. It stays hidden while we work out how XWEETX itself should be updated.
 
 Not yet: starting in the laptop's own language, and keyboard layouts to match (planned for v0.2); Korean (no font).
 
