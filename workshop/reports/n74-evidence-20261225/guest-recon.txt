@@ -1,0 +1,350 @@
+=== guest recon ===
+=== uptime:
+9593.00 8804.35
+=== ls -lai libs:
+   1481 lrwxrwxrwx    1 root     root            13 Dec 23 11:42 /usr/lib/libatspi.so -> libatspi.so.0
+   1482 lrwxrwxrwx    1 root     root            17 Dec 23 11:42 /usr/lib/libatspi.so.0 -> libatspi.so.0.0.1
+   1483 -rwxr-xr-x    1 root     root        259476 Dec 25 20:09 /usr/lib/libatspi.so.0.0.1
+   1524 lrwxrwxrwx    1 root     root            19 Dec 23 11:36 /usr/lib/libdbus-1.so -> libdbus-1.so.3.32.4
+   1525 lrwxrwxrwx    1 root     root            19 Dec 23 11:36 /usr/lib/libdbus-1.so.3 -> libdbus-1.so.3.32.4
+   1526 -rwxr-xr-x    1 root     root        394576 Dec 25 20:09 /usr/lib/libdbus-1.so.3.32.4
+   1527 lrwxrwxrwx    1 root     root            23 Dec 23 11:47 /usr/lib/libdbus-glib-1.so -> libdbus-glib-1.so.2.3.6
+   1528 lrwxrwxrwx    1 root     root            23 Dec 23 11:47 /usr/lib/libdbus-glib-1.so.2 -> libdbus-glib-1.so.2.3.6
+   1529 -rwxr-xr-x    1 root     root        201980 Dec 25 20:09 /usr/lib/libdbus-glib-1.so.2.3.6
+   1672 lrwxrwxrwx    1 root     root            13 Dec 25 18:34 /usr/lib/libgtk-3.so -> libgtk-3.so.0
+   1673 lrwxrwxrwx    1 root     root            21 Dec 25 18:34 /usr/lib/libgtk-3.so.0 -> libgtk-3.so.0.2419.32
+   1674 -rwxr-xr-x    1 root     root       8486192 Dec 25 20:09 /usr/lib/libgtk-3.so.0.2419.32
+=== ls -la libs:
+lrwxrwxrwx    1 root     root            13 Dec 23 11:42 /usr/lib/libatspi.so -> libatspi.so.0
+lrwxrwxrwx    1 root     root            17 Dec 23 11:42 /usr/lib/libatspi.so.0 -> libatspi.so.0.0.1
+-rwxr-xr-x    1 root     root        259476 Dec 25 20:09 /usr/lib/libatspi.so.0.0.1
+lrwxrwxrwx    1 root     root            19 Dec 23 11:36 /usr/lib/libdbus-1.so -> libdbus-1.so.3.32.4
+lrwxrwxrwx    1 root     root            19 Dec 23 11:36 /usr/lib/libdbus-1.so.3 -> libdbus-1.so.3.32.4
+-rwxr-xr-x    1 root     root        394576 Dec 25 20:09 /usr/lib/libdbus-1.so.3.32.4
+lrwxrwxrwx    1 root     root            23 Dec 23 11:47 /usr/lib/libdbus-glib-1.so -> libdbus-glib-1.so.2.3.6
+lrwxrwxrwx    1 root     root            23 Dec 23 11:47 /usr/lib/libdbus-glib-1.so.2 -> libdbus-glib-1.so.2.3.6
+-rwxr-xr-x    1 root     root        201980 Dec 25 20:09 /usr/lib/libdbus-glib-1.so.2.3.6
+lrwxrwxrwx    1 root     root            13 Dec 25 18:34 /usr/lib/libgtk-3.so -> libgtk-3.so.0
+lrwxrwxrwx    1 root     root            21 Dec 25 18:34 /usr/lib/libgtk-3.so.0 -> libgtk-3.so.0.2419.32
+-rwxr-xr-x    1 root     root       8486192 Dec 25 20:09 /usr/lib/libgtk-3.so.0.2419.32
+=== sha256 guest view (page-cache reads):
+715a3c00379322c4f32db0446357a82a149cb413f63c8fdc865e533b8c4e40cd  /usr/lib/libdbus-1.so.3.32.4
+812d31c7b210910364809200733d1272d24acf4f10043195045a4f8b6829c01b  /usr/lib/libgtk-3.so.0
+812d31c7b210910364809200733d1272d24acf4f10043195045a4f8b6829c01b  /usr/lib/libgtk-3.so.0.2419.32
+9c127332c5093acc54ceff7aadc90b2d46e1cc3c223ec475348f5af19cfd7c59  /usr/lib/libatspi.so.0
+9c127332c5093acc54ceff7aadc90b2d46e1cc3c223ec475348f5af19cfd7c59  /usr/lib/libatspi.so.0.0.1
+=== root mount:
+/dev/root / ext4 rw,relatime 0 0
+=== memory:
+              total        used        free      shared  buff/cache   available
+Mem:         248272       66004      104460        4356       77808      170252
+Swap:        124132         568      123564
+MemTotal:         248272 kB
+MemFree:          104460 kB
+MemAvailable:     170252 kB
+Buffers:            4004 kB
+Cached:            71444 kB
+SwapCached:            0 kB
+=== dbus pids + libdbus maps:
+pid=148 cmd=dbus     /usr/bin/dbus-daemon --system --syslog
+b7e61000-b7e6c000 r--p 00000000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7e6c000-b7e9d000 r-xp 0000b000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7e9d000-b7ec0000 r--p 0003c000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7ec0000-b7ec1000 r--p 0005f000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7ec1000-b7ec2000 rw-p 00060000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+pid=238 cmd=olpc     /usr/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --session
+b7edf000-b7eea000 r--p 00000000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7eea000-b7f1b000 r-xp 0000b000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7f1b000-b7f3e000 r--p 0003c000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7f3e000-b7f3f000 r--p 0005f000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7f3f000-b7f40000 rw-p 00060000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+pid=265 cmd=olpc     /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 11 --address=unix:path=/home/olpc/.cache/at-spi/bus_0
+b7e2b000-b7e36000 r--p 00000000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7e36000-b7e67000 r-xp 0000b000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7e67000-b7e8a000 r--p 0003c000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7e8a000-b7e8b000 r--p 0005f000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7e8b000-b7e8c000 rw-p 00060000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+pid=5038 cmd=olpc     /usr/bin/dbus-daemon --syslog --fork --print-pid 5 --print-address 7 --session
+b7ed4000-b7edf000 r--p 00000000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7edf000-b7f10000 r-xp 0000b000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7f10000-b7f33000 r--p 0003c000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7f33000-b7f34000 r--p 0005f000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+b7f34000-b7f35000 rw-p 00060000 fe:00 1526       /usr/lib/libdbus-1.so.3.32.4
+=== session processes:
+  163 root     /usr/bin/Xorg :0.0 vt01 -s 0 -noreset -allowMouseOpenFail
+  312 olpc     metacity --no-force-fullscreen --no-composite
+ 5034 olpc     python3 -m jarabe.main
+ 9663 olpc     metacity --no-force-fullscreen --no-composite
+=== dmesg FULL:
+[    0.000000] Linux version 6.18.68-olpcmodern (redacted@smarty) (i586-buildroot-linux-musl-gcc.br_real (Buildroot 2026.02.3-dirty) 14.3.0, GNU ld (GNU Binutils) 2.44) #1 Sun Dec 20 15:06:16 PST 2026
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff] reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x000000000ffd6fff] usable
+[    0.000000] BIOS-e820: [mem 0x000000000ffd7000-0x000000000fffffff] reserved
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff] reserved
+[    0.000000] Notice: NX (Execute Disable) protection missing in CPU!
+[    0.000000] SMBIOS 2.8 present.
+[    0.000000] DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] tsc: Fast TSC calibration using PIT
+[    0.000000] tsc: Detected 2994.389 MHz processor
+[    0.003390] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+[    0.003607] e820: remove [mem 0x000a0000-0x000fffff] usable
+[    0.003785] last_pfn = 0xffd7 max_arch_pfn = 0x100000
+[    0.004257] MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+[    0.004300] x86/PAT: PAT not supported by the CPU.
+[    0.004380] x86/PAT: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+[    0.005052] initial memory mapped: [mem 0x00000000-0x01ffffff]
+[    0.007949] 255MB LOWMEM available.
+[    0.007962]   mapped low ram: 0 - 0ffd7000
+[    0.007973]   low ram: 0 - 0ffd7000
+[    0.008164] Zone ranges:
+[    0.008181]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.008234]   Normal   [mem 0x0000000001000000-0x000000000ffd6fff]
+[    0.008245] Movable zone start for each node
+[    0.008262] Early memory node ranges
+[    0.008288]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.008317]   node   0: [mem 0x0000000000100000-0x000000000ffd6fff]
+[    0.008402] Initmem setup node 0 [mem 0x0000000000001000-0x000000000ffd6fff]
+[    0.009134] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.009331] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.011023] On node 0, zone Normal: 41 pages in unavailable ranges
+[    0.011559] [mem 0x10000000-0xfffbffff] available for PCI devices
+[    0.011909] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.012432] pcpu-alloc: s0 r0 d32768 u32768 alloc=1*32768
+[    0.012483] pcpu-alloc: [0] 0 
+[    0.012842] Kernel command line: console=ttyS0,115200 root=/dev/vda rw rootwait loglevel=4
+[    0.013393] printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+[    0.013567] Dentry cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.013635] Inode-cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.014356] Built 1 zonelists, mobility grouping on.  Total pages: 65397
+[    0.014482] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.015581] Checking if this processor honours the WP bit even in supervisor mode...Ok.
+[    0.019208] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.022858] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.026244] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.030714] Console: colour VGA+ 80x25
+[    0.032079] printk: legacy console [ttyS0] enabled
+[    0.033360] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2b2990a3b90, max_idle_ns: 440795257871 ns
+[    0.033625] Calibrating delay loop (skipped), value calculated using timer frequency.. 5988.77 BogoMIPS (lpj=11977556)
+[    0.034421] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.034435] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.034618] CPU: Intel Pentium II (Deschutes) (family: 0x6, model: 0x5, stepping: 0x2)
+[    0.034746] mitigations: Enabled attack vectors: SMT mitigations: off
+[    0.034831] Speculative Store Bypass: Vulnerable
+[    0.034915] Spectre V2 : Vulnerable
+[    0.034943] ITS: Vulnerable
+[    0.034967] MDS: Vulnerable
+[    0.035009] Spectre V1 : Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+[    0.035057] L1TF: Kernel not compiled for PAE. No mitigation for L1TF
+[    0.035290] x86/fpu: x87 FPU will use FXSAVE
+[    0.040224] pid_max: default: 32768 minimum: 301
+[    0.042761] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.042785] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.059886] Performance Events: PMU not available due to virtualization, using software events only.
+[    0.060293] signal: max sigframe size: 1440
+[    0.064396] Memory: 247260K/261588K available (7326K kernel code, 721K rwdata, 1960K rodata, 412K init, 248K bss, 13728K reserved, 0K cma-reserved)
+[    0.068042] devtmpfs: initialized
+[    0.072465] posixtimers hash table entries: 512 (order: 0, 2048 bytes, linear)
+[    0.072571] futex hash table entries: 256 (3072 bytes on 1 NUMA nodes, total 3 KiB, linear).
+[    0.079167] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.081710] clocksource: pit: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1601818034827 ns
+[    0.082624] PCI: PCI BIOS revision 2.10 entry at 0xfd1d9, last bus=0
+[    0.082662] PCI: Using configuration type 1 for base access
+[    0.085823] SCSI subsystem initialized
+[    0.086443] usbcore: registered new interface driver usbfs
+[    0.086627] usbcore: registered new interface driver hub
+[    0.086695] usbcore: registered new device driver usb
+[    0.086859] pps_core: LinuxPPS API ver. 1 registered
+[    0.086868] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.086897] PTP clock support registered
+[    0.088117] Advanced Linux Sound Architecture Driver Initialized.
+[    0.095837] PCI: Probing PCI hardware
+[    0.095894] PCI: root bus 00: using default resources
+[    0.095946] PCI: Probing PCI hardware (bus 00)
+[    0.096359] PCI host bridge to bus 0000:00
+[    0.096543] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.096894] pci_bus 0000:00: root bus resource [mem 0x00000000-0xffffffff]
+[    0.096957] pci_bus 0000:00: No busn resource found for root bus, will use [bus 00-ff]
+[    0.097717] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+[    0.099338] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+[    0.099470] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+[    0.099972] pci 0000:00:01.1: BAR 4 [io  0xc1a0-0xc1af]
+[    0.100021] pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+[    0.100039] pci 0000:00:01.1: BAR 1 [io  0x03f6]: legacy IDE quirk
+[    0.100060] pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+[    0.100074] pci 0000:00:01.1: BAR 3 [io  0x0376]: legacy IDE quirk
+[    0.100224] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+[    0.100415] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    0.100435] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    0.100569] pci 0000:00:02.0: [1234:1111] type 00 class 0x030000 conventional PCI endpoint
+[    0.101113] pci 0000:00:02.0: BAR 0 [mem 0xfd000000-0xfdffffff pref]
+[    0.101153] pci 0000:00:02.0: BAR 2 [mem 0xfebd0000-0xfebd0fff]
+[    0.101176] pci 0000:00:02.0: ROM [mem 0xfebc0000-0xfebcffff pref]
+[    0.101298] pci 0000:00:02.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.101487] pci 0000:00:03.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    0.101560] pci 0000:00:03.0: BAR 0 [io  0xc180-0xc19f]
+[    0.101616] pci 0000:00:03.0: BAR 1 [mem 0xfebd1000-0xfebd1fff]
+[    0.101661] pci 0000:00:03.0: BAR 4 [mem 0xfe000000-0xfe003fff 64bit pref]
+[    0.101693] pci 0000:00:03.0: ROM [mem 0xfeb80000-0xfebbffff pref]
+[    0.101866] pci 0000:00:04.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.102609] pci 0000:00:04.0: BAR 0 [io  0xc000-0xc07f]
+[    0.102624] pci 0000:00:04.0: BAR 1 [mem 0xfebd2000-0xfebd2fff]
+[    0.102634] pci 0000:00:04.0: BAR 4 [mem 0xfe004000-0xfe007fff 64bit pref]
+[    0.102757] pci 0000:00:05.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.103462] pci 0000:00:05.0: BAR 0 [io  0xc080-0xc0ff]
+[    0.103476] pci 0000:00:05.0: BAR 1 [mem 0xfebd3000-0xfebd3fff]
+[    0.103484] pci 0000:00:05.0: BAR 4 [mem 0xfe008000-0xfe00bfff 64bit pref]
+[    0.103599] pci 0000:00:06.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.104426] pci 0000:00:06.0: BAR 0 [io  0xc100-0xc17f]
+[    0.104439] pci 0000:00:06.0: BAR 1 [mem 0xfebd4000-0xfebd4fff]
+[    0.104447] pci 0000:00:06.0: BAR 4 [mem 0xfe00c000-0xfe00ffff 64bit pref]
+[    0.104730] pci_bus 0000:00: busn_res: [bus 00-ff] end is updated to 00
+[    0.106406] pci 0000:00:01.0: PIIX/ICH IRQ router [8086:7000]
+[    0.106539] PCI: pci_cache_line_size set to 32 bytes
+[    0.106783] e820: reserve RAM buffer [mem 0x0009fc00-0x0009ffff]
+[    0.106886] e820: reserve RAM buffer [mem 0x0ffd7000-0x0fffffff]
+[    0.107902] pci 0000:00:02.0: vgaarb: setting as boot VGA device
+[    0.107949] pci 0000:00:02.0: vgaarb: bridge control possible
+[    0.107982] pci 0000:00:02.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.108010] vgaarb: loaded
+[    0.108769] clocksource: Switched to clocksource tsc-early
+[    0.120826] NET: Registered PF_INET protocol family
+[    0.121624] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.124417] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.124596] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.124650] TCP established hash table entries: 2048 (order: 1, 8192 bytes, linear)
+[    0.124696] TCP bind hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.124767] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.125532] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.125644] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.126326] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.129555] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.129596] pci_bus 0000:00: resource 5 [mem 0x00000000-0xffffffff]
+[    0.129718] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    0.129791] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    0.129829] pci 0000:00:01.0: Activating ISA DMA hang workarounds
+[    0.129871] PCI: CLS 0 bytes, default 32
+[    0.130789] platform rtc_cmos: registered platform RTC device (no PNP device found)
+[    0.132507] Initialise system trusted keyrings
+[    0.133924] workingset: timestamp_bits=30 max_order=16 bucket_order=0
+[    0.135777] NET: Registered PF_ALG protocol family
+[    0.135886] Key type asymmetric registered
+[    0.135927] Asymmetric key parser 'x509' registered
+[    0.135952] Asymmetric key parser 'pkcs8' registered
+[    0.136063] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 250)
+[    0.136931] PCI: setting IRQ 11 as level-triggered
+[    0.136969] virtio-pci 0000:00:03.0: found PCI INT A -> IRQ 11
+[    0.138652] virtio-pci 0000:00:04.0: found PCI INT A -> IRQ 11
+[    0.138826] PCI: setting IRQ 10 as level-triggered
+[    0.138842] virtio-pci 0000:00:05.0: found PCI INT A -> IRQ 10
+[    0.138865] pci 0000:00:01.3: IRQ routing conflict: have IRQ 9, want IRQ 10
+[    0.139005] virtio-pci 0000:00:06.0: found PCI INT A -> IRQ 10
+[    0.139527] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.141058] serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.142958] bochs-drm 0000:00:02.0: vgaarb: deactivate vga console
+[    0.143756] Console: switching to colour dummy device 80x25
+[    0.146695] [drm] Found bochs VGA, ID 0xb0c5.
+[    0.146718] [drm] Framebuffer size 16384 kB @ 0xfd000000, mmio @ 0xfebd0000.
+[    0.150563] [drm] Initialized bochs-drm 1.0.0 for 0000:00:02.0 on minor 0
+[    0.163666] fbcon: bochs-drmdrmfb (fb0) is primary device
+[    0.172892] Console: switching to colour frame buffer device 106x36
+[    0.181756] bochs-drm 0000:00:02.0: [drm] fb0: bochs-drmdrmfb frame buffer device
+[    0.182807] virtio_blk virtio1: 1/0/0 default/read/poll queues
+[    0.186639] virtio_blk virtio1: [vda] 3145728 512-byte logical blocks (1.61 GB/1.50 GiB)
+[    0.194426] virtio_blk virtio2: 1/0/0 default/read/poll queues
+[    0.195405] virtio_blk virtio2: [vdb] 262144 512-byte logical blocks (134 MB/128 MiB)
+[    0.196345]  vdb:
+[    0.196486] virtio_blk virtio3: 1/0/0 default/read/poll queues
+[    0.196706] virtio_blk virtio3: [vdc] 524288 512-byte logical blocks (268 MB/256 MiB)
+[    0.197783] zram: Added device: zram0
+[    0.201705] pegasus: Pegasus/Pegasus II USB Ethernet driver
+[    0.201760] usbcore: registered new interface driver pegasus
+[    0.201798] usbcore: registered new interface driver rtl8150
+[    0.201823] usbcore: registered new device driver r8152-cfgselector
+[    0.201853] usbcore: registered new interface driver r8152
+[    0.201885] usbcore: registered new interface driver asix
+[    0.201915] usbcore: registered new interface driver ax88179_178a
+[    0.201944] usbcore: registered new interface driver cdc_ether
+[    0.201973] usbcore: registered new interface driver dm9601
+[    0.202002] usbcore: registered new interface driver smsc95xx
+[    0.202032] usbcore: registered new interface driver net1080
+[    0.202062] usbcore: registered new interface driver cdc_subset
+[    0.202090] usbcore: registered new interface driver zaurus
+[    0.202124] usbcore: registered new interface driver cdc_ncm
+[    0.202153] usbcore: registered new interface driver r8153_ecm
+[    0.202441] usbcore: registered new interface driver usb-storage
+[    0.202645] usbcore: registered new interface driver ch341
+[    0.202750] usbserial: USB Serial support registered for ch341-uart
+[    0.202805] usbcore: registered new interface driver cp210x
+[    0.202831] usbserial: USB Serial support registered for cp210x
+[    0.202856] usbcore: registered new interface driver ftdi_sio
+[    0.202874] usbserial: USB Serial support registered for FTDI USB Serial Device
+[    0.202899] usbcore: registered new interface driver pl2303
+[    0.202911] usbserial: USB Serial support registered for pl2303
+[    0.204399] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.204517] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    0.206942] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input0
+[    0.211286] rtc_cmos rtc_cmos: registered as rtc0
+[    0.211698] rtc_cmos rtc_cmos: setting system clock to 2026-12-26T01:55:29 UTC (1798250129)
+[    0.212356] rtc_cmos rtc_cmos: alarms up to one day, 114 bytes nvram
+[    0.212538] sdhci: Secure Digital Host Controller Interface driver
+[    0.212547] sdhci: Copyright(c) Pierre Ossman
+[    0.213034] usbcore: registered new interface driver usbhid
+[    0.213045] usbhid: USB HID core driver
+[    0.213621] NET: Registered PF_INET6 protocol family
+[    0.217170] Segment Routing with IPv6
+[    0.217303] In-situ OAM (IOAM) with IPv6
+[    0.218137] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.219653] NET: Registered PF_PACKET protocol family
+[    0.222302] sched_clock: Marking stable (211198434, 7444905)->(221212631, -2569292)
+[    0.222467] Loading compiled-in X.509 certificates
+[    0.230634] netconsole: network logging started
+[    0.230944] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    0.243200] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    0.245157] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    0.245283] ALSA device list:
+[    0.245332]   No soundcards found.
+[    0.247900] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    0.248023] cfg80211: failed to load regulatory.db
+[    0.250230] check access for rdinit=/init failed: -2, ignoring
+[    0.616740] input: ImExPS/2 Generic Explorer Mouse as /devices/platform/i8042/serio1/input/input2
+[    0.655316] EXT4-fs (vda): mounted filesystem fbb86098-9c76-4cc4-89af-4646ac50b767 r/w with ordered data mode. Quota mode: disabled.
+[    0.655628] VFS: Mounted root (ext4 filesystem) on device 254:0.
+[    0.656310] devtmpfs: mounted
+[    0.685196] Freeing unused kernel image (initmem) memory: 412K
+[    0.685380] Write protecting kernel text and read-only data: 9288k
+[    0.685496] Run /sbin/init as init process
+[    0.685505]   with arguments:
+[    0.685517]     /sbin/init
+[    0.685529]   with environment:
+[    0.685539]     HOME=/
+[    0.685547]     TERM=linux
+[    0.793145] EXT4-fs (vda): re-mounted fbb86098-9c76-4cc4-89af-4646ac50b767.
+[    0.890689] EXT4-fs (vdc): mounted filesystem f43529c0-dfbb-4144-8281-6617c22d1528 r/w with ordered data mode. Quota mode: disabled.
+[    0.961657] random: crng init done
+[    1.039591] zram0: detected capacity change from 0 to 248272
+[    1.075949] Adding 124132k swap on /dev/zram0.  Priority:100 extents:1 across:124132k SS
+[    1.154738] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2b2990a3b90, max_idle_ns: 440795257871 ns
+[    1.154836] clocksource: Switched to clocksource tsc
+[    2.157262] udevd[116]: starting version 3.2.14
+[    2.209936] udevd[116]: starting eudev-3.2.14
+[    3.557374] clocksource: timekeeping watchdog on CPU0: Marking clocksource 'tsc' as unstable because the skew is too large:
+[    3.557703] clocksource:                       'pit' wd_nsec: 511786131 wd_now: eae9d358 wd_last: eae081fa mask: ffffffff
+[    3.557782] clocksource:                       'tsc' cs_nsec: 513568431 cs_now: 26af1d7b0be cs_last: 26a962e5d80 mask: ffffffffffffffff
+[    3.557830] clocksource:                       Clocksource 'tsc' skewed 1782300 ns (1 ms) over watchdog 'pit' interval of 511786131 ns (511 ms)
+[    3.557859] clocksource:                       'tsc' is current clocksource.
+[    3.558058] tsc: Marking TSC unstable due to clocksource watchdog
+[    3.558349] TSC found unstable after boot, most likely due to broken BIOS. Use 'tsc=unstable'.
+[    3.558367] sched_clock: Marking unstable (3550852020, 7451273)<-(3560877747, -2569292)
+[    3.559247] clocksource: Not enough CPUs to check clocksource 'tsc'.
+[ 5957.242746] dbus-daemon[1662]: segfault at 80000008 ip b7f7a84a sp bfdb38f0 error 4 in libc.so[4884a,b7f43000+6c000] likely on CPU 0 (core 0, socket 0)
+[ 5957.243144] Code: 83 e3 1f 80 78 fc 00 74 14 85 f6 74 01 f4 8b 70 f8 81 fe ff ff 00 00 0f 8e c3 00 00 00 89 f7 c1 e7 04 29 f8 8d 78 f0 8b 40 f0 <39> 78 08 74 01 f4 0f b6 78 14 83 e7 1f 39 d7 7d 01 f4 8b 78 0c 0f
+[ 5996.254665] metacity[5192]: segfault at 80000014 ip b774f171 sp bff15e60 error 4 in libgtk-3.so.0.2419.32[121171,b7693000+383000] likely on CPU 0 (core 0, socket 0)
+[ 5996.254927] Code: 14 83 c4 10 8b 06 85 c0 75 e7 85 db 74 28 8d 6c 24 2c 8d 7c 24 28 8d 74 24 24 8d b4 26 00 00 00 00 8b 03 55 57 56 53 83 c3 0c <ff> 50 14 83 c4 10 8b 0b 85 c9 75 eb 8b 44 24 18 2b 44 24 24 75 14
+[ 6016.006041] metacity[5266]: segfault at 80000008 ip b7f647e6 sp bfb87250 error 4 in libc.so[497e6,b7f2c000+6c000] likely on CPU 0 (core 0, socket 0)
+[ 6016.006313] Code: 1f 80 7e fc 00 89 45 dc 74 11 85 d2 74 01 f4 8b 56 f8 81 fa ff ff 00 00 7f 01 f4 89 d3 89 f1 c1 e3 04 29 d9 8b 59 f0 83 e9 10 <3b> 4b 08 74 01 f4 0f b6 4b 14 83 e1 1f 39 4d dc 7e 01 f4 8b 4b 0c
+[ 6315.107314] sh (5828): drop_caches: 3
+=== end recon ===

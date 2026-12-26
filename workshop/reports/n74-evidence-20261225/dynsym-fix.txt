@@ -1,0 +1,18 @@
+dynstr file base: 21076 nsym: 686
+=== sanity: first 4 syms ===
+  sym#0 st_name=0 name=b''
+  sym#1 st_name=15879 name=b'unsetenv'
+  sym#2 st_name=15094 name=b'waitpid'
+  sym#3 st_name=15504 name=b'pthread_cond_signal'
+=== syms whose NAME STRING (file coords) overlaps [28672,28676) ===
+  sym#545: name='_dbus_header_get_byte_order' st_shndx=18 st_value=0x1a5e0 st_size=9 name_file_range=28663..28690
+=== relocations referencing those syms ===
+  .rel.dyn: 109 entries total, 0 reference the hit syms
+  .rel.plt[156]: r_offset=0x5fad4 sym#545 (_dbus_header_get_byte_order)
+  .rel.plt: 465 entries total, 1 reference the hit syms
+=== all dynstr strings containing 'header' (file offsets) ===
+  file_off 28663: _dbus_header_get_byte_order
+  file_off 29019: _dbus_header_set_field_basic
+  file_off 29076: _dbus_header_get_field_raw
+  file_off 29287: _dbus_header_delete_field
+=== done ===

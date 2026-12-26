@@ -1,0 +1,136 @@
+=== guest date/timezone check ===
+Sat Dec 26 04:36:48 UTC 2026
+TZ=
+=== 1. copy guest view out (tar over ssh; guest bytes via its page cache) ===
+tar_rc=0
+ad07f24c53375f4c4e34fb57f6bdabf4c3b991267ec7fc56f058da0c1cc3c2df  /home/redacted/n74-evidence-20261225/guest-bad-files.tar.gz
+=== 2. debugfs dumps: VM disk + clean image ===
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+debugfs 1.47.4 (6-Mar-2025)
+/home/redacted/n74-evidence-20261225/clean:
+total 8932
+drwxrwxr-x 1 redacted redacted     114 Dec 25 20:36 .
+drwxrwxr-x 1 redacted redacted     128 Dec 25 20:36 ..
+-rw-rw-r-- 1 redacted redacted  259476 Dec 25 20:36 libatspi.so.0.0.1
+-rw-rw-r-- 1 redacted redacted  394576 Dec 25 20:36 libdbus-1.so.3.32.4
+-rw-rw-r-- 1 redacted redacted 8486192 Dec 25 20:36 libgtk-3.so.0.2419.32
+
+/home/redacted/n74-evidence-20261225/disk:
+total 8932
+drwxrwxr-x 1 redacted redacted     114 Dec 25 20:36 .
+drwxrwxr-x 1 redacted redacted     128 Dec 25 20:36 ..
+-rw-rw-r-- 1 redacted redacted  259476 Dec 25 20:36 libatspi.so.0.0.1
+-rw-rw-r-- 1 redacted redacted  394576 Dec 25 20:36 libdbus-1.so.3.32.4
+-rw-rw-r-- 1 redacted redacted 8486192 Dec 25 20:36 libgtk-3.so.0.2419.32
+
+/home/redacted/n74-evidence-20261225/guest/usr/lib:
+total 8940
+drwxrwxr-x 1 redacted redacted     166 Dec 25 20:36 .
+drwxrwxr-x 1 redacted redacted       6 Dec 25 20:36 ..
+lrwxrwxrwx 1 redacted redacted      17 Dec 23 03:42 libatspi.so.0 -> libatspi.so.0.0.1
+-rwxr-xr-x 1 redacted redacted  259476 Dec 25 12:09 libatspi.so.0.0.1
+-rwxr-xr-x 1 redacted redacted  394576 Dec 25 12:09 libdbus-1.so.3.32.4
+lrwxrwxrwx 1 redacted redacted      21 Dec 25 10:34 libgtk-3.so.0 -> libgtk-3.so.0.2419.32
+-rwxr-xr-x 1 redacted redacted 8486192 Dec 25 12:09 libgtk-3.so.0.2419.32
+=== 3. inode/metadata: VM disk vs clean (debugfs stat) ===
+--- /usr/lib/libdbus-1.so.3.32.4 VM-disk:
+Inode: 1526   Type: regular    Mode:  0755   Flags: 0x80000
+User:     0   Group:     0   Project:     0   Size: 394576
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2ecd6b:00000000 -- Fri Dec 25 12:09:15 2026
+ atime: 0x6b2f1b25:d50e4c40 -- Fri Dec 25 17:40:53 2026
+ mtime: 0x6b2ecd67:00000000 -- Fri Dec 25 12:09:11 2026
+crtime: 0x6b2ecd6d:00000000 -- Fri Dec 25 12:09:17 2026
+Size of extra inode fields: 32
+Inode checksum: 0x2a0bd1b8
+--- /usr/lib/libdbus-1.so.3.32.4 clean:
+Inode: 1526   Type: regular    Mode:  0755   Flags: 0x80000
+User:     0   Group:     0   Project:     0   Size: 394576
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2ecd6b:00000000 -- Fri Dec 25 12:09:15 2026
+ atime: 0x6b2ecd6b:00000000 -- Fri Dec 25 12:09:15 2026
+ mtime: 0x6b2ecd67:00000000 -- Fri Dec 25 12:09:11 2026
+crtime: 0x6b2ecd6d:00000000 -- Fri Dec 25 12:09:17 2026
+Size of extra inode fields: 32
+Inode checksum: 0x86baa8cd
+--- /usr/lib/libgtk-3.so.0.2419.32 VM-disk:
+Inode: 1674   Type: regular    Mode:  0755   Flags: 0x80000
+User:     0   Group:     0   Project:     0   Size: 8486192
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2ecd6b:00000000 -- Fri Dec 25 12:09:15 2026
+ atime: 0x6b2f1b69:4151a3cc -- Fri Dec 25 17:42:01 2026
+ mtime: 0x6b2ecd68:00000000 -- Fri Dec 25 12:09:12 2026
+crtime: 0x6b2ecd6d:00000000 -- Fri Dec 25 12:09:17 2026
+Size of extra inode fields: 32
+Inode checksum: 0x09185450
+--- /usr/lib/libgtk-3.so.0.2419.32 clean:
+Inode: 1674   Type: regular    Mode:  0755   Flags: 0x80000
+User:     0   Group:     0   Project:     0   Size: 8486192
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2ecd6b:00000000 -- Fri Dec 25 12:09:15 2026
+ atime: 0x6b2ecd6b:00000000 -- Fri Dec 25 12:09:15 2026
+ mtime: 0x6b2ecd68:00000000 -- Fri Dec 25 12:09:12 2026
+crtime: 0x6b2ecd6d:00000000 -- Fri Dec 25 12:09:17 2026
+Size of extra inode fields: 32
+Inode checksum: 0xfc3fce2e
+--- /usr/lib/libatspi.so.0.0.1 VM-disk:
+Inode: 1483   Type: regular    Mode:  0755   Flags: 0x80000
+User:     0   Group:     0   Project:     0   Size: 259476
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2ecd6b:00000000 -- Fri Dec 25 12:09:15 2026
+ atime: 0x6b2f1b69:470a7bcc -- Fri Dec 25 17:42:01 2026
+ mtime: 0x6b2ecd67:00000000 -- Fri Dec 25 12:09:11 2026
+crtime: 0x6b2ecd6d:00000000 -- Fri Dec 25 12:09:17 2026
+Size of extra inode fields: 32
+Inode checksum: 0x76332ad3
+--- /usr/lib/libatspi.so.0.0.1 clean:
+Inode: 1483   Type: regular    Mode:  0755   Flags: 0x80000
+User:     0   Group:     0   Project:     0   Size: 259476
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b2ecd6b:00000000 -- Fri Dec 25 12:09:15 2026
+ atime: 0x6b2ecd6b:00000000 -- Fri Dec 25 12:09:15 2026
+ mtime: 0x6b2ecd67:00000000 -- Fri Dec 25 12:09:11 2026
+crtime: 0x6b2ecd6d:00000000 -- Fri Dec 25 12:09:17 2026
+Size of extra inode fields: 32
+Inode checksum: 0x4155d0b6
+=== 4. sha256 three-way ===
+--- libdbus-1.so.3.32.4:
+715a3c00379322c4f32db0446357a82a149cb413f63c8fdc865e533b8c4e40cd  /home/redacted/n74-evidence-20261225/guest/usr/lib/libdbus-1.so.3.32.4
+269cf329f3d93aec153297ad3c9f10540e1316e62848357b65a5377f3e5ea03e  /home/redacted/n74-evidence-20261225/disk/libdbus-1.so.3.32.4
+269cf329f3d93aec153297ad3c9f10540e1316e62848357b65a5377f3e5ea03e  /home/redacted/n74-evidence-20261225/clean/libdbus-1.so.3.32.4
+--- libgtk-3.so.0.2419.32:
+812d31c7b210910364809200733d1272d24acf4f10043195045a4f8b6829c01b  /home/redacted/n74-evidence-20261225/guest/usr/lib/libgtk-3.so.0.2419.32
+812d31c7b210910364809200733d1272d24acf4f10043195045a4f8b6829c01b  /home/redacted/n74-evidence-20261225/disk/libgtk-3.so.0.2419.32
+812d31c7b210910364809200733d1272d24acf4f10043195045a4f8b6829c01b  /home/redacted/n74-evidence-20261225/clean/libgtk-3.so.0.2419.32
+--- libatspi.so.0.0.1:
+9c127332c5093acc54ceff7aadc90b2d46e1cc3c223ec475348f5af19cfd7c59  /home/redacted/n74-evidence-20261225/guest/usr/lib/libatspi.so.0.0.1
+9c127332c5093acc54ceff7aadc90b2d46e1cc3c223ec475348f5af19cfd7c59  /home/redacted/n74-evidence-20261225/disk/libatspi.so.0.0.1
+9c127332c5093acc54ceff7aadc90b2d46e1cc3c223ec475348f5af19cfd7c59  /home/redacted/n74-evidence-20261225/clean/libatspi.so.0.0.1
+=== 5. cmp -l: counts + first offsets ===
+--- libdbus-1.so.3.32.4:
+disk-vs-clean diff bytes: 0
+guest-vs-clean diff bytes: 4
+guest-vs-disk diff bytes: 4
+first diffs disk-vs-clean:
+first diffs guest-vs-clean:
+ 28673   0 144
+ 28674   0 145
+ 28675   0 162
+ 28676 200 137
+--- libgtk-3.so.0.2419.32:
+disk-vs-clean diff bytes: 0
+guest-vs-clean diff bytes: 0
+guest-vs-disk diff bytes: 0
+first diffs disk-vs-clean:
+first diffs guest-vs-clean:
+--- libatspi.so.0.0.1:
+disk-vs-clean diff bytes: 0
+guest-vs-clean diff bytes: 0
+guest-vs-disk diff bytes: 0
+first diffs disk-vs-clean:
+first diffs guest-vs-clean:
+=== step2/3 done ===
