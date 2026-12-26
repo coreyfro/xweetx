@@ -1,0 +1,6 @@
+CRON-1430 evidence snapshot (2026-12-26 ~14:48 PST)
+guest .i18n (/home/olpc/.i18n):
+LANG="es_PE.utf8"
+LANGUAGE="es_PE.utf8"
+jarabe pid 1246, metacity pid 1259 (one each), WM-fail 0, dmesg 0
+locale: /usr/share/locale/es/LC_MESSAGES/ has sugar.mo(41651B) sugar-toolkit-gtk3.mo(5563B) gtk30.mo(102292B); no es_PE dir (gettext es_PE->es fallback)

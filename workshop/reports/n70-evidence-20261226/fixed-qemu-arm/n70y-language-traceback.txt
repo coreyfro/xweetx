@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/usr/share/sugar/extensions/cpsection/language/view.py", line 392, in __lang_timeout_cb
+    self._model.set_languages_list(codes)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/share/sugar/extensions/cpsection/language/model.py", line 392, in set_languages_list
+    language_env = colon.join(languages)
+TypeError: sequence item 1: expected str instance, NoneType found
