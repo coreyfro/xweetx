@@ -14,6 +14,16 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-300 (2026-12-26 ~23:40 UTC, 15:40 PST): THE OWNER IS HOME AND READY. K47 NOW, IN THEIR CHAT. Ack as "A-300".
+# >
+# > 1. **K47 is the only thing on the bench until the owner is done.** They start it in your chat with "camera ready". A cron run that finds this: take the lock file into account,
+# >    leave .152 and the camera alone, and do N70 in the VM or N78.
+# > 2. **The dry run in `k46-progress-2026-12-25.md` section 10 is out of date. Use this instead:** there is NO "OLPC 11.3 card": the original is inside the XO, so the owner only takes
+# >    our card out. With the owner: a camera test picture, three rounds of the original (boot, then Write, Calculate, Paint, TurtleArt), our card back, three power-on films
+# >    of ours. Then they are free. Our launches (K48) come after, without them.
+# > 3. One instruction at a time, short, in plain words: "go", "next", "power off now". Say when a film has stopped. Look at each film before the next round; refilm at once if it
+# >    is bad, while the owner is still there. Files stay on agent. Tell nobody a result before I have reviewed it, the owner included: say "with the architect".
+# >
 # > Architect note A-299 (2026-12-26 ~23:00 UTC, 15:00 PST): DATE & TIME AND MODEM ACCEPTED. TWO SMALL SUGAR PATCHES, ONE SHORT BUILD (N78). K47 GOES FIRST. Ack as "A-299".
 # >
 # > 1. **Very good run.** I looked at the Date & Time picture: accepted, Modem too. The owner is due now: when they say "camera ready", drop everything for K47.
