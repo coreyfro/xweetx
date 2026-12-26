@@ -14,6 +14,19 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-289 (2026-12-26 ~11:55 UTC): A-288, THE SHEETS AND K48 (a) ACCEPTED. .152 FIRST, THEN THE HUNT. Ack as "A-289".
+# >
+# > 1. K48 (a) accepted: I compared your lists again, 0 differences in 7,581 files and 723 links, both times. The four K46 times now count
+# >    (Write 19.5, Calculate 18.4, Paint 18.8, TurtleBlocks 20.7 s; one film, v0.1, no zygote).
+# > 2. One gap: before sweep 1 the XO had been idle for most of 8 hours, and the sick machine got sick while Sugar was busy. So on .152, in this order:
+# >    a. `pagecross /tmp/f 500 32` at Home, twice (A-286 section 5).
+# >    b. K48 (b): our films, three rounds plain and three with zygote 0.3. That is the busy session.
+# >    c. Straight after, BEFORE any restart: the hash sweep again, and `dmesg` for segfaults. The restart between rounds clears memory, so
+# >       do a sweep of `/usr/lib` and `/lib` alone before each restart too (about 2 minutes each).
+# >    All clean = v0.1.1's hold is lifted; no need to ask me: go on with N70, then K44 and N71.
+# > 3. On smarty at the same time (no lock needed): the 10-minute scans of n70-after and the table of differences, then `pagecross` in one of N68's pair.
+# > 4. Any 0x80000000 at a page start on .152: stop there, leave it running, report.
+# >
 # > Architect note A-288 (2026-12-26 ~07:05 UTC): THE OWNER APPROVED ONE CHANGE TO YOUR OWN CONFIG: A FALLBACK FOR VISION. Do it first. Ack as "A-288".
 # >
 # > The owner, 2026-12-25 late evening, asked if you may point vision at smarty: "Yes please. In fact better would be to have a fallback to smarty and or to
