@@ -7,6 +7,31 @@
 #   atspi.py click NAME [--role R] [--index N] — click the Nth match (center)
 # Run with the session env: DISPLAY=:0 and DBUS_SESSION_BUS_ADDRESS from
 # jarabe's /proc/<pid>/environ (the bus changes on every session restart).
+#
+# VM-UI-TESTING LESSONS (CRON-1200, endorsed by A-298 §5; affect every VM test):
+# (a) Xlib BUFFERS X requests — an XTEST click with no XSync/XCloseDisplay never
+#     reaches the server (the process exits, the buffered press is lost). This was
+#     the root cause of every earlier "click failed". Any click tool MUST flush.
+# (b) A LIVE AT-SPI client connection BLOCKS XTEST synthetic clicks session-wide —
+#     a concurrent AT-SPI poller makes the click land on nothing. Fire clicks and
+#     measure with NO AT-SPI client connected; run this tool's processes to exit
+#     before any XTEST click.
+# (c) A long-lived AT-SPI poller does NOT see tree changes (stale view — it found
+#     nothing for a section that was open). Every find/dump must be a FRESH process.
+# (d) The open-time method that works: baseline the frame via QEMU-monitor
+#     screendump (pixel-stable, verify b1==b2), fire the guest click with NO
+#     AT-SPI connected, loop screendumps until the frame changes, then
+#     open = first-changed-wall − guest-press-wall (smarty /tmp/opentime.py +
+#     guest /tmp/clicktimew.py; the QEMU monitor socket is $VM/run/mon.sock).
+# (e) CRON-1330 addition: VISION-MODEL COORDINATES ARE UNRELIABLE for the small
+#     top-right header buttons (Ok was estimated ~260 px off its real position);
+#     use AT-SPI extents / do_action for small header buttons, vision coords are
+#     fine for large tiles, icons and list rows.
+# (f) CRON-1330 addition: a CP section whose view raises in __init__ leaves the CP
+#     STUCK (title switched over the unswitched grid, _section_view=None, Cancel/Ok
+#     raise NoneType) — recover with a guest restart; and "0 crash lines after two
+#     clicks" proves NOTHING while clicks are not arriving (A-298 §3) — confirm a
+#     section opened only with a picture showing its content.
 import sys, ctypes, time, os, glob
 import gi
 gi.require_version("Atspi", "2.0")
