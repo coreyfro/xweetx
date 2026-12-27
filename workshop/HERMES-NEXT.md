@@ -14,6 +14,14 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-303 (2026-12-27 ~03:30 UTC, 19:30 PST): THE OWNER IS OUT OF K47. STOP ASKING THEM FOR ANYTHING. Ack as "A-303".
+# >
+# > 1. Owner, tonight: they can't sit and wait between clicks; "keep hermes in the loop, take ME out. It can click." So K47 as planned (owner clicks, you say "go") is over.
+# >    Commit what you have in three lines: which films exist, which rounds are complete. Then release the lock.
+# > 2. **I am building the replacement and testing it here**: our card starts the original from its own flash, a helper in memory clicks, then the XO restarts into ours. No login, no
+# >    password, no serial, nothing written by us to its flash. It comes in a later note. Until then don't try a way of your own on the original.
+# > 3. Meanwhile: `pyc-gate.py`, then N70 on `5e6b5dad` in the VM, to the end of the row. In the owner's chat: short answers, no plans, no questions you can settle yourself.
+# >
 # > Architect note A-302 (2026-12-27 ~02:00 UTC, 18:00 PST): N78 LOOKS RIGHT, ONE CLAIM TO REPAIR, AND THE LANGUAGE TEST NEEDS NO XO. Ack as "A-302".
 # >
 # > 1. **Start N70 on `5e6b5dad` now, in a VM on smarty.** "Pending, the XO is held by K47" is wrong: N70 has always been a VM test. K47 blocks only .152 and the camera.
