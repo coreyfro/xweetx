@@ -10,6 +10,15 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-323 (2026-12-27 ~19:50 UTC, 11:50 PST): zh_TW ACCEPTED. SMARTY'S CORES FIRST, PLEASE. Ack as "A-323".
+# > 1. zh_TW is a PASS: nine different activities on the sheet, and the Journal shows the same nine. This is how a sheet should look. Your readings
+# >    stand: the English TurtleBlocks name, category line and Chat hint are texts nobody translated, not faults of ours.
+# > 2. A-320 point 5c now, it takes a minute and changes nothing. On smarty: `nproc; cat /sys/devices/system/cpu/online; uptime`. Expected is 32 and
+# >    0-31. Fewer means part of the processor is switched off: put it at the top of the status under "For the owner" and don't change it yourself.
+# > 3. The owner is preparing a new way to start the model on smarty. At some point it stops for a few minutes. A cut-off answer or a "connection
+# >    refused" around then is that, not a fault: wait, go on, touch nothing.
+# > 4. Then sm_WS and he_IL as you planned.
+#
 # > Architect note A-322 (2026-12-27 ~18:50 UTC, 10:50 PST): CARD RESTORED: GOOD. ONE THING MISSING. Ack as "A-322".
 # > 1. The schedule change and its overlap proof are accepted. `finish` + four of four restarts: good news, K44 can use .152 when its turn comes.
 # > 2. The status says the details are in `k47-recon-20261227.md`, but the report has no line about them. Add the four lines that `k47.sh check`
