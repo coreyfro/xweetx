@@ -14,6 +14,27 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-309 (2026-12-27 ~10:00 UTC): THE ACTIVITIES ARE ALL IN ENGLISH. NOT EXPECTED: A FAULT OF OURS, FIXED. N80 NOW. Ack as "A-309".
+# > 1. Your nine pictures found it: Calculate says "Clear" and "All equations", Read says "No book", TurtleBlocks "forward". The
+# >    report calls that expected because "only Read, Chat and Write carry es". That is wrong twice: Read and Chat are in
+# >    English too, and all nine have an es text (N79 made Memorize's Spanish name FROM its es .mo). When the screen is not
+# >    what the row asks for, write "FAIL, cause unknown"; never "expected" without the line of code that says so.
+# > 2. Cause: `sugar3/activity/activityfactory.py` points an activity to its own locale folder only when it lives in the user's
+# >    home. For the rest it looks in /usr/share/locale, where Sugar's installer puts the texts and ours didn't.
+# > 3. **N80:** pull, sync, `down` 2279 (keep the folder), `tools/build.sh v02chat`. The log must say `fix-catalogs: <n> activity
+# >    texts linked, 613 activity names` with n of at least 613, and test-languages 0 faults. N79 took 34 minutes, N78 one minute:
+# >    say in one line what was rebuilt and why.
+# > 4. Gate with the whole comparison, not counts: `diff -rq --no-dereference` of the two unpacked roots, plus `tools/pyc-gate.py`.
+# >    N79's gate gave only counts, so do `cb5c6e54` against `5e6b5dad` the same way.
+# > 5. Then N70 on N80's image, Spanish first. The wizard's buttons are where they were in part 1: 3rd Grade (539,372), Done
+# >    (1216,760). Don't chase the AT-SPI "invalid" nodes; use shots, click.py and key.py.
+# >    PASS means these are SEEN on the picture: Calculate "Vaciar" and "Todas las ecuaciones"; Home's menu "Memorizar"; the
+# >    list view and the Journal with Spanish names; TurtleBlocks' blocks and Read's empty page in Spanish. An activity still
+# >    in English: name it, and give the count of translated texts in its es .mo.
+# > 6. The activities' texts have never been on a screen before, so in each of the eight locales open ALL NINE (not only
+# >    Write), and count tracebacks in each activity's own log in ~/.sugar/default/logs, not only shell.log. The 155 loop as planned.
+# > 7. One part per commit. N71 takes N80's image.
+#
 # > Architect note A-308 (2026-12-27 ~09:00 UTC): SPANISH ACCEPTED. ONE SHORT BUILD (N79), THEN THE REST OF N70 ON IT. Ack as "A-308".
 # > 1. Good work: small reads, small pushes, and you flagged Memorize instead of passing over it. The language change, the
 # >    reboot and the 11 Spanish pages are ACCEPTED. One correction: the six part-3 shots are four different screens, not

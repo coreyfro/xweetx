@@ -14,10 +14,14 @@ The header is restored or given the common plural rule; a bad string goes back t
 (or, for one bad plural form, to a good form of the same string). Files without
 a fault are not touched. English, the count per file, is printed.
 
-It also writes each activity's locale/<lang>/activity.linfo: its name and
-summary in that language. Home, the Journal and the menus take the name from
-there and not from the .mo. Sugar's own installer makes these files; ours
-(package/olpc-install-activity.sh) doesn't, so v0.1 had only English names.
+It also does two things Sugar's own installer does for an activity and ours
+(package/olpc-install-activity.sh) doesn't. Without them every activity is in
+English, whatever the language:
+- its texts can be found in /usr/share/locale, where Sugar looks for those of
+  an activity outside the user's home (sugar3/activity/activityfactory.py).
+  Here they are links to the files in the activity's own folder;
+- locale/<lang>/activity.linfo has its name and summary in that language, which
+  Home, the Journal and the menus show.
 """
 import collections
 import configparser
@@ -161,9 +165,13 @@ def fix(path):
     return ', '.join(notes)
 
 
-def names(target):
-    """Write the activity.linfo files. Returns how many."""
-    count = 0
+def activities(target):
+    """Link the texts, write the activity.linfo files. Returns how many."""
+    count = linked = 0
+    share = os.path.join(target, 'usr/share')
+    for link in glob.glob(share + '/locale/*/LC_MESSAGES/*.mo'):
+        if os.path.islink(link) and 'sugar/activities' in os.readlink(link):
+            os.remove(link)     # made by an earlier build: made anew below
     for info in sorted(glob.glob(
             target + '/usr/share/sugar/activities/*/activity/activity.info')):
         bundle = os.path.dirname(os.path.dirname(info))
@@ -175,11 +183,17 @@ def names(target):
             out = folder + 'activity.linfo'
             if os.path.exists(out):
                 os.remove(out)
-            try:
-                with open(folder + 'LC_MESSAGES/%s.mo' % domain, 'rb') as f:
-                    texts = gettext.GNUTranslations(f)._catalog
-            except OSError:
+            text = folder + 'LC_MESSAGES/%s.mo' % domain
+            if not os.path.exists(text):
                 continue
+            link = os.path.join(share, 'locale', folder.split('/')[-2],
+                                'LC_MESSAGES', domain + '.mo')
+            os.makedirs(os.path.dirname(link), exist_ok=True)
+            if not os.path.exists(link):
+                os.symlink(os.path.relpath(text, os.path.dirname(link)), link)
+            linked += 1
+            with open(text, 'rb') as f:
+                texts = gettext.GNUTranslations(f)._catalog
             # Not translated: no file, so that Sugar tries the next language.
             name = ' '.join(texts.get(fields['name'], '').split())
             if not name:
@@ -193,7 +207,7 @@ def names(target):
                     f.write('summary = %s\n' % summary.replace('%', '%%'))
             os.chmod(out, 0o644)
             count += 1
-    return count
+    return linked, count
 
 
 def main():
@@ -215,7 +229,8 @@ def main():
         print('fix-catalogs: %s: %s' % (path, note))
     print('fix-catalogs: %d translations checked, %d repaired'
           % (seen, len(done)))
-    print('fix-catalogs: %d activity names' % names(target))
+    print('fix-catalogs: %d activity texts linked, %d activity names'
+          % activities(target))
 
 
 if __name__ == '__main__':

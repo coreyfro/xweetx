@@ -8,7 +8,8 @@ For each language `locale -av` offers (what the Language panel shows):
 2. every translation of Sugar and of the activities loads in Python, and each
    string takes the values its English original takes (a wrong marker raises);
 3. the image's fonts have every letter those translations use;
-4. an activity whose name is translated shows that name (activity.linfo).
+4. Sugar finds each activity's texts (/usr/share/locale), and shows its name
+   in that language (activity.linfo).
 Exit 1 on any fault. Needs fontconfig's fc-query on the machine it runs on.
 """
 import configparser
@@ -82,8 +83,8 @@ def check(path, have):
     return faults
 
 
-def activity_name(path):
-    """The fault, if any, in the name file beside one activity translation."""
+def activity(path, root):
+    """What stops Sugar from using one activity translation, as text."""
     folder = os.path.dirname(os.path.dirname(path))
     english = configparser.ConfigParser(interpolation=None, strict=False)
     english.read(folder + '/../../activity/activity.info', encoding='utf-8')
@@ -91,6 +92,11 @@ def activity_name(path):
     if os.path.basename(path)[:-3] != (info.get('bundle_id') or
                                        info.get('service_name')):
         return []               # some other text the activity carries
+    # as sugar3.activity.activityinstance looks for it
+    used = '%s/usr/share/locale/%s/LC_MESSAGES/%s' % (
+        root, os.path.basename(folder), os.path.basename(path))
+    if not (os.path.exists(used) and os.path.samefile(used, path)):
+        return ['Sugar does not find it in /usr/share/locale']
     with open(path, 'rb') as f:
         want = gettext.GNUTranslations(f)._catalog.get(info['name'])
     if not want:
@@ -130,7 +136,7 @@ def main():
     for path in sorted(seen):
         faults += ['%s: %s' % (os.path.relpath(path, root), f)
                    for f in check(path, have) +
-                   (activity_name(path) if '/activities/' in path else [])]
+                   (activity(path, root) if '/activities/' in path else [])]
     for fault in faults:
         print('test-languages: FAIL: ' + fault)
     print('test-languages: %d choices, %d translations, %d faults'

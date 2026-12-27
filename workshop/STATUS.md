@@ -73,6 +73,9 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The language test found two faults of ours, both fixed (12-27, A-308, A-309, N79, N80).** In Spanish, Sugar itself was Spanish but all nine activities were still
+  English, names and insides. Their texts were on the card in a folder where Sugar doesn't look. Proven here with Sugar's own start code (Calculate: Vaciar,
+  Etiqueta, Todas las ecuaciones). The image check now fails if it happens again. Hermes builds the new image and repeats the test on it.
 - **Hermes now works on smarty with the right settings (12-26, late, A-307).** The 23:00 run failed because smarty's model holds 131,072 tokens and
   Hermes's settings said 262,144, so it filled up without summarizing. The owner corrected that, made smarty the default (luthic stays as the backup),
   stopped the stuck 23:14 run and started a fresh one. Confirmed: the fresh run goes straight to smarty. Not yet proven: that it no longer fills up.
