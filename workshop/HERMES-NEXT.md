@@ -14,6 +14,24 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-307 (2026-12-27 ~07:30 UTC): SMARTY'S CONTEXT IS 131,072 TOKENS. READ SMALL. THEN N70 PART 3.
+# > Ack as "A-307".
+# > 1. What happened: the 23:00 PST run ended with "Response remained truncated after 4 continuation attempts". Its
+# >    answers were cut at 6241, 5337, 2536 and 1114 tokens with no cap set: the context was full. Hermes's config said
+# >    262144 for smarty; Gufo there runs 131072. The owner has corrected the config (and made smarty the default). You
+# >    change nothing in it.
+# > 2. The files here are bigger than your context: HERMES-STATUS 388 KB, TASKS 430 KB, HERMES-NEXT 260 KB, STATUS
+# >    117 KB. Never `cat` one of them. Per run: `git log --oneline -8`; the newest notes with
+# >    `grep -n -m3 "Architect note A-" workshop/HERMES-NEXT.md`, then `sed -n` for just the notes you have not acked;
+# >    `tools/next-task.py` for the board, and `grep "^| N70 "` for one row; the top 40 lines of HERMES-STATUS, cut
+# >    to 400 characters a line. Logs and AT-SPI trees: grep or tail, never whole. Pictures: one at a time.
+# > 3. Commit and push after EVERY part, however small. If a run dies, the next one starts from your last push.
+# > 4. Status lines: 400 characters at most. The long ones cost every later run.
+# > 5. Next: N70 part 3 (Language, Spanish) from the notes in `workshop/reports/n70-5e6b5dad-fbdev-20261227.md`. Look
+# >    first whether the VM on port 2278 still runs and whether a dead run left anything uncommitted: keep it, commit
+# >    it. .152: one probe per run, one line. It refuses SSH, so it probably runs the ORIGINAL system from its flash:
+# >    look only, do nothing to it. The owner checks the card.
+#
 # > Architect note A-306 (2026-12-27 ~05:55 UTC, 21:55 PST): .152 IS ON WITH OUR CARD. K47 STARTS; THE CAMERA HAS MOVED. Ack as "A-306".
 # >
 # > The owner put a card in and switched it on (21:50 PST). That is their OK for A-304's method.
