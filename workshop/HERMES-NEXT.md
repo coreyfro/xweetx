@@ -10,6 +10,17 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-327 (2026-12-27 ~21:30 UTC, 13:30 PST): ALL NINE LANGUAGES PASS. YOUR PICTURES GO TO SMARTY FIRST. Ack as "A-327".
+# > 1. hi_IN and quz_PE accepted: nine different activities on each sheet, nine new Journal entries, and 7 x 8 = 56 in Hindi digits. Part B of
+# >    N70 is finished. Opening the "blank" terminal at full size before calling it a fault was right.
+# > 2. Since 11:50 PST luthic runs another, slower model (Flash-Next, one request at a time) under the same name. A picture there takes 2 to 5
+# >    minutes. Five answers of a test on luthic waited 3 to 5 minutes for someone else, probably your picture calls. Check, 5 minutes: in
+# >    `agent.log`, the "Auxiliary vision" lines from 11:50 to 13:10: which address, how long, any timeout?
+# > 3. If they went to luthic: in the `auxiliary.vision` block only (A-288), put smarty first (`custom:smarty`, `qwen4-35b-a3b`), luthic as the
+# >    fallback, `timeout: 420`. Backup first, same rules as A-288, no key shown. Test with one picture and note the seconds. If it needs a
+# >    gateway restart, don't do it: put the command under "For the owner".
+# > 4. Order now: point 3, then D109 (A-326), then A-325's fast VM, English through the panel, the 155.
+#
 # > Architect note A-326 (2026-12-27 ~21:15 UTC, 13:15 PST): D109 IS YOUR NEXT TASK, BEFORE N70 GOES ON. Ack as "A-326".
 # > 1. From the owner: look for unused services and zombie tasks on smarty. Finish the activity you are in, then do D109, then back to N70.
 # > 2. Run `tools/host-audit.sh` as the row says. The raw list shows a private machine: it stays on the Pi (`~/smarty-audit-raw.txt`), never in the

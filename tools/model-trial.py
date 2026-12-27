@@ -103,12 +103,17 @@ def picture(name):
 
 
 def last_json(text):
-    for m in reversed(re.findall(r"\{[^{}]*\}", text)):
-        try:
-            return json.loads(m)
-        except ValueError:
-            continue
-    return None
+    """The last JSON object in the answer, and whether it was well formed. A missing last bracket is
+    a slip in the form, not a wrong answer (it happened on 2026-12-27), so close it and say so."""
+    for tail, clean in (("", True), ("}", False), ("]}", False)):
+        for m in reversed(list(re.finditer(r"\{", text))):
+            try:
+                v, _ = json.JSONDecoder().raw_decode(text[m.start():].rstrip().rstrip("`").rstrip() + tail)
+                if isinstance(v, dict):
+                    return v, clean
+            except ValueError:
+                continue
+    return None, False
 
 
 def ask(url, question, png, limit):
@@ -167,14 +172,20 @@ def main():
                 row = {"server": name, "model": models[name], "job": job, "run": run}
                 try:
                     text, think, tm, secs = ask(url, question, pics.get(pic), a.limit)
-                    ans = last_json(text)
-                    row.update(ok=bool(isinstance(ans, dict) and check(ans)), answer=ans, text=text, thinking=think,
+                    ans, clean = last_json(text)
+                    gen = tm["predicted_n"] / tm["predicted_per_second"] if tm.get("predicted_per_second") else None
+                    row.update(ok=bool(ans and check(ans)), answer=ans, form_ok=clean,
+                               waited=round(secs - gen) if gen else None, text=text, thinking=think,
                                seconds=round(secs, 1), tokens=tm.get("predicted_n"), tok_s=tm.get("predicted_per_second"))
                 except Exception as e:
                     row.update(ok=None, error="%s: %s" % (type(e).__name__, str(e)[:200]))
                 with lock:
                     results.append(row)
                     note = row.get("error") or "%5.0f s  %s" % (row["seconds"], json.dumps(row["answer"], ensure_ascii=False)[:110])
+                    if not row.get("error") and not row["form_ok"]:
+                        note += "  (form: broken JSON)"
+                    if (row.get("waited") or 0) > 30:
+                        note += "  (%d s of it reading or waiting: is someone else using this server?)" % row["waited"]
                     print("%-8s run %d  %-14s %-5s %s" % (name, run, job, {True: "right", False: "WRONG", None: "ERROR"}[row["ok"]], note), flush=True)
 
     threads = [threading.Thread(target=work, args=s, daemon=True) for s in servers]
