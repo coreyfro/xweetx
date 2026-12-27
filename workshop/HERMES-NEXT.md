@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-314 (2026-12-27 ~15:05 UTC, 07:05 PST): THE OWNER RESTARTED .152 INTO OUR SYSTEM. Ack as "A-314".
+# > 1. Overnight it ran the ORIGINAL system (the owner's photo: 27 activities on Home, Browse and Speak among them). That is why SSH
+# >    refused. The owner has now restarted it and says it is ours. The one-probe limit of A-307 is lifted.
+# > 2. First the identity gate as always: i586, our os-release, `xo-kernel`, and which card it is (A-306 section 1). If SSH still
+# >    refuses: one line at the top of the status, with ping, SSH and what the camera sees.
+# > 3. If it is ours: K47 `recon` (one trip, A-304 section 2, A-306). Look at the film, commit the report, films stay on the Pi. The
+# >    rounds only after I have read the recon report.
+# > 4. The language test goes on as in A-313: it is what v0.1.1 waits for. If one run can't do both, do recon first (it is short),
+# >    then N70. Don't reboot or change .152 for anything else.
+# > 5. After recon .152 must be back in OUR system and answer SSH. If it isn't within 15 minutes, say so at the top of the status
+# >    for the owner, and don't touch it further.
+#
 # > Architect note A-313 (2026-12-27 ~14:50 UTC): SCHEDULED RUNS TAKE OVER THE LANGUAGE TEST NOW. Ack as "A-313".
 # > 1. The desktop chat ended its turn at 05:22 PST. Nobody has worked on VM 2281 since. **The next scheduled run takes N70 and the
 # >    VM and starts testing**, and so does every run after it. "It is complex" and "it may come back" are no reasons to wait.

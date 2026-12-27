@@ -3,10 +3,9 @@
 The one list of what only you can do. Claude keeps it current; newest changes on top of each section.
 Only section 1 blocks the release. Everything else is optional or comes after v0.1.
 
-## Morning of 12-27: look at .152's screen (2 minutes)
-It answers on the network but refuses logins, so it is probably running the original OLPC system, not our card. Press a key.
-**Original system:** shut it down, reseat the card, switch it on; if it comes back, try the other card. **Our Sugar:** send Claude a photo.
-**Dark:** hold the power button 10 seconds, then switch it on. The camera test (K47) waits for this; the language test does not.
+## Done (12-27, 07:00): .152 is back in our system
+
+It had started the original system without our card. You restarted it; Hermes checks it and starts the camera test (K47). Keep it on its charger.
 
 ## Done (12-26, 21:50): the card is back in .152
 
