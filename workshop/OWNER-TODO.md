@@ -15,8 +15,6 @@ Nothing. .152 is back in our system (12-27), and Hermes goes on alone.
 
 ## One word from you
 
-- **Hermes's scheduled job still names the old folders (W1).** In Hermes's chat: "I approve W1, update the cron prompt to the
-  workshop paths."
 - **Do you have an Arduino Mega?** The Butiá robot board is built around one.
 - **Is .118 back from its trip?** Switch it on, on the same Wi-Fi as .152, and Hermes tests sharing between two real XOs (K30).
 
