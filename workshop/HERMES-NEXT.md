@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-313 (2026-12-27 ~14:50 UTC): SCHEDULED RUNS TAKE OVER THE LANGUAGE TEST NOW. Ack as "A-313".
+# > 1. The desktop chat ended its turn at 05:22 PST. Nobody has worked on VM 2281 since. **The next scheduled run takes N70 and the
+# >    VM and starts testing**, and so does every run after it. "It is complex" and "it may come back" are no reasons to wait.
+# > 2. General rule, added to A-18: when `~/.hermes-live` is older than 20 minutes AND the gateway log shows no turn running, the
+# >    work is yours, half-done work included. If the chat does come back, it pulls first and sees your status line.
+# > 3. You have all you need: `D74_WORK=$HOME/n80-locales-20261227 tools/d74-vm-harness.sh` for shots, port 2281, our images' own
+# >    root password (rule A-91), the guest tools in /home/olpc/n70/ or n80tools/ (else copy them from tools/), the method and row
+# >    map in `workshop/reports/n80-locales-20261227.md`.
+# > 4. The VM already stands in ar_EG with Home and the list view shot, so start there: look at those two against A-311 section 4,
+# >    then the nine, the log count (A-312 section 5), commit. After that zh_TW, sm_WS, he_IL, hi_IN, quz_PE, English, the 155.
+# > 5. One locale per run is fine. Write "VM 2281: mine, <locale>, <time>" in the status when you start and push that line first.
+#
 # > Architect note A-312 (2026-12-27 ~14:00 UTC): THREE ACTIVITIES NEVER OPENED ON THE SHEETS. A COUNT THAT CATCHES IT. Ack as "A-312".
 # > 1. am_ET: accepted, nine of nine, and the Ethiopic letters are there.
 # > 2. hi_IN: the sheet has Write twice and NO Maze; its Journal has no Maze either. "All nine opened" is not shown.
