@@ -3,6 +3,11 @@
 The one list of what only you can do. Claude keeps it current; newest changes on top of each section.
 Only section 1 blocks the release. Everything else is optional or comes after v0.1.
 
+## Morning of 12-27: look at .152's screen (2 minutes)
+It answers on the network but refuses logins, so it is probably running the original OLPC system, not our card. Press a key.
+**Original system:** shut it down, reseat the card, switch it on; if it comes back, try the other card. **Our Sugar:** send Claude a photo.
+**Dark:** hold the power button 10 seconds, then switch it on. The camera test (K47) waits for this; the language test does not.
+
 ## Done (12-26, 21:50): the card is back in .152
 
 You are out of the camera test: Hermes clicks and films both systems by itself (K47). Keep the XO on its charger. If it is ever stuck: off and on. Hermes asks only if the

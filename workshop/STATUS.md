@@ -73,6 +73,10 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **Hermes now works on smarty with the right settings (12-26, late, A-307).** The 23:00 run failed because smarty's model holds 131,072 tokens and
+  Hermes's settings said 262,144, so it filled up without summarizing. The owner corrected that, made smarty the default (luthic stays as the backup),
+  stopped the stuck 23:14 run and started a fresh one. Confirmed: the fresh run goes straight to smarty. Not yet proven: that it no longer fills up.
+- **The language test has begun (N70).** The test machine shows a picture; My Settings lists 11 sections; About Me and Date & Time open cleanly. Spanish is next.
 - **The v0.1.1 image passed the stricter Python check (12-26, N78, A-305).** Only the three files we meant to change have changed. The language test (N70) is next; its test machine
   had no picture, which is fixed in `tools/d74-vm-harness.sh`. Hermes's model runs on smarty again.
 - **The camera test needs nobody at the keyboard any more (12-26, K47, A-304).** `tools/k47/` starts the original OLPC system from our card, clicks in it with a small helper in
