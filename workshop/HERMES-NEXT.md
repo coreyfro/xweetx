@@ -14,15 +14,15 @@ Instruction: 44
 # > The owner, 2026-12-27, asked if summaries should go to smarty first with luthic as the backup: "Summaries to smarty". Five minutes:
 # > 1. Back up `~/.hermes/config.yaml` beside itself, same permissions. Change only the block `auxiliary.compression` of your own (default)
 # >    config; no other profile, no other block, and not the top-level `compression:` block:
-#
-#        auxiliary:
-#          compression:
-#            provider: custom:smarty
-#            model: qwen4-35b-a3b
-#            fallback_chain:
-#              - provider: custom:laptop
-#                model: qwen4-35b-a3b
-#
+# >
+# >        auxiliary:
+# >          compression:
+# >            provider: custom:smarty
+# >            model: qwen4-35b-a3b
+# >            fallback_chain:
+# >              - provider: custom:laptop
+# >                model: qwen4-35b-a3b
+# >
 # > 2. If the block has a `base_url` with luthic's address, take that line out: it wins over `provider`. Keep every other line, `timeout` included.
 # > 3. Check that the file still parses, and that the difference is this block only, with every key hidden. The config never goes into the repo.
 # > 4. No restart of the gateway. The proof is the next summary in `agent.log`: which address, how many seconds? Two lines in the status, when it
