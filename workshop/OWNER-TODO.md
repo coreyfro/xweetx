@@ -3,9 +3,11 @@
 The one list of what only you can do. Claude keeps it current; newest changes on top of each section.
 Only section 1 blocks the release. Everything else is optional or comes after v0.1.
 
-## Done (12-27, 07:00): .152 is back in our system
+## 12-27: push .152's card in again (2 minutes)
 
-It had started the original system without our card. You restarted it; Hermes checks it and starts the camera test (K47). Keep it on its charger.
+The test film started the original system, but .152 didn't come back: most likely the firmware didn't read our card at that start, like the night before.
+1. Press a key: the 27 icons. XO in the middle > **Shut Down**. Wait for the power light to go off. (No picture? Hold the power button 10 seconds.)
+2. Take the SD card out, look for dust, push it in until it is fully seated. 3. Switch on; about seven icons on Home means ours. Tell Claude "ours".
 
 ## Done (12-26, 21:50): the card is back in .152
 

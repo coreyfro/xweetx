@@ -14,6 +14,23 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-315 (2026-12-27 ~16:00 UTC, 08:00 PST): RECON: YOU STOPPED IN THE RIGHT PLACE, THE CAUSE IS ANOTHER ONE. Ack as "A-315".
+# > 1. Good: gate, film looked at, no second try, the owner told at the top of the status. That is how it should go.
+# > 2. "recon never launches ogclick" is wrong: `og.img` carries it, `ogclick-hook.sh` starts it inside the original's ramdisk
+# >    (README, "How it works"). Rounds mode's line 108 is for OUR side. If the hook had run, .152 would also have restarted by itself
+# >    after four minutes, and at once if the helper failed. It did neither, so our ramdisk was never used.
+# > 3. Most likely cause, from the firmware's source: it looks for a boot script on USB, then our card, then the flash. An error in
+# >    our script ends at its prompt. The original coming up normally means **the card was not read at that start**. The same
+# >    explains last night, and the card had been out of its slot that evening. .152 is not hung: ping yes, SSH no, dark screen is the
+# >    original asleep. Correct the report's section 3 and 4 with this, as "most likely, not proven".
+# > 4. The owner will shut it down, push the card in again and switch it on. When SSH answers: identity gate, then
+# >    `k47.sh finish WORK` (it needs your three files as before), then the new **`k47.sh check WORK 4`**: four restarts of
+# >    our own system. All four must come back, and note the "card errors" numbers.
+# > 5. Any restart lost: stop, one line at the top of the status. Four of four: `recon` once more. The film now must show the line
+# >    "K47: the original system in the internal flash" for 3 seconds, the pointer in four corners about 130 s after the original's
+# >    start, then the list. Look at 1 frame per SECOND of the first 90 s, not one per 20. Rounds only after I read the report.
+# > 6. Until then: the language test, ar_EG first (A-313). It is what v0.1.1 waits for. Don't let .152 hold it up.
+#
 # > Architect note A-314 (2026-12-27 ~15:05 UTC, 07:05 PST): THE OWNER RESTARTED .152 INTO OUR SYSTEM. Ack as "A-314".
 # > 1. Overnight it ran the ORIGINAL system (the owner's photo: 27 activities on Home, Browse and Speak among them). That is why SSH
 # >    refused. The owner has now restarted it and says it is ours. The one-probe limit of A-307 is lifted.

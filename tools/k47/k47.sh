@@ -1,6 +1,7 @@
 #!/bin/bash
 # k47.sh - film the original system and ours on one XO-1, with nobody clicking (K47).
 #
+#   k47.sh check  WORK [N]      N restarts of our own system (4): does the firmware read our card every time? First of all.
 #   k47.sh recon  WORK          one trip into the original: shows where its icons are (about 8 min)
 #   k47.sh rounds WORK N        N rounds: original boots and opens four activities, then ours does (about 20 min each)
 #   k47.sh finish WORK          put our card's boot script back; also done by itself after recon and rounds
@@ -19,7 +20,7 @@ XO=${XO:-root@192.168.3.152}
 FILM=${K47_FILM:-$REPO/tools/cam_film.sh}
 OG="python3 $HERE/og.py"
 T=${K47_TICK:-1}                                    # only the test makes a second shorter
-case $MODE in recon|rounds|finish) ;; *) sed -n '2,8p' "$0"; exit 2 ;; esac
+case $MODE in check|recon|rounds|finish) ;; *) sed -n '2,9p' "$0"; exit 2 ;; esac
 [ -d "$W" ] || { echo "k47: no folder $W" >&2; exit 2; }
 W=$(cd "$W" && pwd); mkdir -p "$W/films"
 xo()  { ssh -o ConnectTimeout=8 -o BatchMode=yes -o ServerAliveInterval=5 -o ServerAliveCountMax=3 "$XO" "$@"; }
@@ -60,6 +61,8 @@ prepare() {  # prepare PLAN
   put "$W/og.img" og.img || die "og.img did not arrive whole"
   put "$SPECIAL" olpc.fth || die "the boot script did not arrive whole"
 }
+GONE="ours did not come back. If .152 answers ping but not SSH, it runs the original: the firmware did not read our card.
+  The owner shuts it down, pushes the card in again and switches it on"
 ours_back() {  # wait up to 8 min for our system
   local i
   for i in $(seq 1 48); do xo true 2>/dev/null && { log "ours is back"; return 0; }; nap 10; done
@@ -77,6 +80,22 @@ to_original() {  # one start of the original: the firmware clears the flag itsel
 
 [ "$MODE" = finish ] && { finish; exit; }
 
+if [ "$MODE" = check ]; then
+  [ "$N" -gt 1 ] || N=4
+  id() { xo "cat /proc/sys/kernel/random/boot_id" 2>/dev/null; }
+  was=$(id); [ -n "$was" ] || die ".152 does not answer: is our card in and the XO on?"
+  xo '[ -x /usr/sbin/xo-kernel ]' || die "this is not our system"
+  for r in $(seq 1 "$N"); do
+    xo "sync; (sleep 2; reboot) >/dev/null 2>&1 </dev/null &"
+    now=
+    for i in $(seq 1 36); do nap 10; now=$(id); [ -n "$now" ] && [ "$now" != "$was" ] && break; now=; done
+    [ -n "$now" ] || die "restart $r of $N: $GONE"
+    log "restart $r of $N: ours, after about $((i * 10)) s; card errors in dmesg: $(xo 'dmesg | grep -ci "mmc.*error"')"
+    was=$now
+  done
+  log "the card was read at all $N restarts"; exit
+fi
+
 FREE=$(df -k "$W" | tail -1 | awk '{print $4}')
 [ "$FREE" -gt $((3000000 * N)) ] || die "not enough room for the films in $W"
 
@@ -84,8 +103,8 @@ if [ "$MODE" = recon ]; then
   $OG plan recon > "$W/recon.plan" || die "no recon plan"
   prepare "$W/recon.plan"
   to_original
-  film 300 "recon-$(date -u +%H%M).avi"
-  ours_back || die "ours did not come back: the owner must switch the XO off and on"
+  film 360 "recon-$(date -u +%H%M).avi"
+  ours_back || die "$GONE"
   finish; exit
 fi
 
@@ -100,7 +119,7 @@ for r in $(seq 1 "$N"); do
   film 170 "$S-r$r-original-boot.avi"
   film 290 "$S-r$r-original-open.avi"
   film 300 "$S-r$r-ours-boot.avi"
-  ours_back || die "ours did not come back: the owner must switch the XO off and on"
+  ours_back || die "$GONE"
   xo "cat > /tmp/ogclick && chmod 755 /tmp/ogclick" < "$W/ogclick"
   xo "cat > /tmp/ours.plan" < "$W/ours.plan"
   film 240 "$S-r$r-ours-open.avi" &

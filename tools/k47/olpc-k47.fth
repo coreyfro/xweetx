@@ -91,11 +91,14 @@
       \ K47 ONLY (tools/k47): the ORIGINAL system in the internal flash, for one boot. Its own kernel and root;
       \ the ramdisk is its own initrd plus our pointer (tools/k47/ogclick.c). Its olpc.fth is NOT run: that one
       \ can update the firmware. Nothing here writes to the flash. panic=15: if it can't start, we come back.
-      cr ." K47: the original system in the internal flash, one boot" cr
+      \ The message is held 3 s for the film: a start of the original without it means the firmware did not read our card.
+      visible  cr ." K47: the original system in the internal flash, one boot" cr  d# 3000 ms
       " nand:\boot\vmlinuz"  to boot-device
       " ${DN}\boot\og.img" expand$  to ramdisk
       " ro root=mtd0 rootfstype=jffs2 console=ttyS0,115200 console=tty0 fbcon=font:SUN12x22 panic=15"  to boot-file
-      boot exit
+      ['] boot catch                      \ only comes back if it could not start: say so, then restart into ours
+      visible  cr ." K47: the original did not start: "  ?dup  if  .error  then  cr  d# 15000 ms
+      reset-all  exit
    else
       cr ." BEETX: XO-1 (x86) -- loading \boot\bzimage.xo1" cr
       " ${DN}\boot\bzimage.xo1" expand$  to boot-device

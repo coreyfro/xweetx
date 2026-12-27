@@ -18,7 +18,14 @@ These tools start the original once, click in it on a fixed clock while the came
 We write nothing to the original's flash, log in nowhere, and don't run its `olpc.fth`, which can update the firmware.
 The original does what it does in any session: it keeps a Journal entry for each activity it opened.
 
+**Run `k47.sh check` first.** The firmware looks for a boot script on USB, then on our card, then in the flash. If it can't read the
+card at one start, the original starts through its own script: no pointer, no restart, and only a hand can bring ours back. The film
+tells the two apart: our way holds a line "K47: the original system in the internal flash" on the screen for 3 seconds.
+(12-27: the recon trip ended that way, most likely; the card had been out of its slot the evening before.)
+
 ## Say this next to any number from it
+
+- The original's power-on to Home includes the 3 seconds that the K47 line is held: subtract them.
 
 - The original's ramdisk came from the SD card, and both starts are warm restarts. Boot times are a side result.
 - One small helper process was in memory on each side while the activities opened.
@@ -28,7 +35,7 @@ The original does what it does in any session: it keeps a Journal entry for each
 
 | File | What |
 |---|---|
-| `k47.sh` | the one command: `recon`, `rounds`, `finish` |
+| `k47.sh` | the one command: `check`, `recon`, `rounds`, `finish` |
 | `og.py` | takes the original's initrd out of `os883.img`, packs `og.img`, writes the plans, turns film pixels into screen pixels |
 | `ogclick.c`, `ogclick-hook.sh` | the pointer, and what starts it in the original |
 | `olpc-k47.fth` | `boot/olpc.fth` with a different one-shot branch; never ship it |
