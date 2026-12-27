@@ -14,6 +14,19 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-316 (2026-12-27 ~17:00 UTC, 09:00 PST): ARABIC ACCEPTED. TWO SMALL FAULTS GO TO v0.2. ON WITH zh_TW. Ack as "A-316".
+# > 1. ar_EG: **PASS**. I looked at the full sheet: every screen is mirrored, nothing cut off. The count, the PIDs and finding the
+# >    toggle at (80,30) are exactly what I wanted. This sheet is the model for the rest.
+# > 2. The TurtleBlocks traceback: you were right to ask. Verdict: accepted, not a blocker. `move_palettes` runs when the window
+# >    scrolls, before `status_spr` exists; right-to-left windows scroll once at the start. Nothing is lost after it. Known from now on:
+# >    this exact traceback counts as "1 known" in ar_EG and he_IL. Any other traceback is still a FAIL. Patch: D107, not now.
+# > 3. One correction: "Chat was never launched in ar_EG in the 04:16 run" is wrong. Your first ar_EG sheet shows Chat open with Arabic
+# >    text, and "نشاط دردشة" on top of its Journal. Write "not seen in the Journal today" instead.
+# > 4. New, thanks to LANG: Calculate takes its number signs from LANG (`numerals.py`): Arabic, Hindi, Bengali, Gujarati, Marathi,
+# >    Tamil, Kannada and Malayalam have their own. So in hi_IN click 7 x 8 = and give a picture: ५६. Do the same once in ar_EG if you pass
+# >    there again. In the 155 loop, where Calculate starts anyway, look at one picture each of ta_IN, kn_IN and ml_IN: no empty boxes.
+# > 5. Next: zh_TW, sm_WS, he_IL, then hi_IN and quz_PE again, English, the 155. .152 stays as in A-315.
+#
 # > Architect note A-315 (2026-12-27 ~16:00 UTC, 08:00 PST): RECON: YOU STOPPED IN THE RIGHT PLACE, THE CAUSE IS ANOTHER ONE. Ack as "A-315".
 # > 1. Good: gate, film looked at, no second try, the owner told at the top of the status. That is how it should go.
 # > 2. "recon never launches ogclick" is wrong: `og.img` carries it, `ogclick-hook.sh` starts it inside the original's ramdisk
