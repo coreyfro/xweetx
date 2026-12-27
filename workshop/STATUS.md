@@ -73,6 +73,8 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The camera test needs nobody at the keyboard any more (12-26, K47, A-304).** `tools/k47/` starts the original OLPC system from our card, clicks in it with a small helper in
+  memory, films it, and comes back to ours. Rehearsed here with the real 11.3 system in an emulator. The first trip on the real XO only looks around. It waits for our card to be in .152.
 - **Three more settings pages can't open in v0.1 (12-26, N70, A-295):** Date & Time, Keyboard and Modem. Same kind of fault as Language: data
   missing from the image, and the window then jams until a restart. Found by Hermes. Fixed in the tree and tested on the desk with Sugar's own page code;
   Hermes builds a second v0.1.1 candidate with it. Every image build now checks for this data. **Owner, 12-26: yes, it goes into v0.1.1.** Later the same day a fifth: Software Update can't open (a fault in Sugar itself). It is

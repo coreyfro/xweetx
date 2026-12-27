@@ -41,17 +41,21 @@ def run(args):
     return subprocess.run(args, check=True, stdout=subprocess.PIPE).stdout
 
 
-def film(path, crop):
+def film(path, crop, start=0.0, stop=None):
     rate = run(['ffprobe', '-v', 'error', '-select_streams', 'v:0',
                 '-show_entries', 'stream=r_frame_rate', '-of',
                 'default=nw=1:nk=1', path]).decode().split('/')
     vf = 'scale=%d:%d:flags=area,format=gray' % (W, H)
     if crop:
         vf = 'crop=%s:%s:%s:%s,' % (crop[2], crop[3], crop[0], crop[1]) + vf
+    fps = float(rate[0]) / float(rate[1])
+    first = int(round(start * fps))
+    vf = 'trim=start_frame=%d%s,' % (first, '' if stop is None else
+                                     ':end_frame=%d' % round(stop * fps)) + vf
     data = run(['ffmpeg', '-v', 'error', '-i', path, '-vf', vf,
                 '-f', 'rawvideo', '-'])
     size = W * H
-    return (float(rate[0]) / float(rate[1]),
+    return (fps, first,
             [data[i:i + size] for i in range(0, len(data) - size + 1, size)])
 
 
@@ -197,6 +201,10 @@ def main():
     ap.add_argument('--boot', action='store_true')
     ap.add_argument('--crop', help='X,Y,W,H of the panel, in film pixels')
     ap.add_argument('--names', default='')
+    ap.add_argument('--from', dest='start', type=float, default=0.0,
+                    help='look only at the film from this second')
+    ap.add_argument('--to', dest='stop', type=float,
+                    help='look only at the film up to this second')
     ap.add_argument('--sheet', help='folder for the check pictures')
     ap.add_argument('--json', action='store_true')
     ap.add_argument('--home-again', type=float, default=HOME_AGAIN,
@@ -206,13 +214,21 @@ def main():
                     help='print how far every half second is from Home')
     a = ap.parse_args()
     globals()['HOME_AGAIN'] = a.home_again
-    fps, frames = film(a.film, a.crop.split(',') if a.crop else None)
+    fps, first, frames = film(a.film, a.crop.split(',') if a.crop else None,
+                              a.start, a.stop)
     if a.why:
         home = mean(frames[:max(1, int(fps))])
         for n in range(0, len(frames), max(1, int(fps / 2))):
-            print('%7.1f s  %5.1f %%' % (n / fps,
+            print('%7.1f s  %5.1f %%' % ((n + first) / fps,
                                          100 * apart(frames[n], home)))
     items = (boot if a.boot else launches)(frames, fps)
+    for item in items:      # frame numbers and seconds of the whole film
+        item['start'] += first
+        item['ready'] += first
+        item['still'] = [n + first for n in item['still']]
+        for view in item.get('views', []):
+            view[0] = round(view[0] + first / fps, 1)
+            view[1] = round(view[1] + first / fps, 1)
     names = [n for n in a.names.split(',') if n]
     if names and len(names) != len(items):
         print('cam_launches: WARNING: %d names, %d launches found'

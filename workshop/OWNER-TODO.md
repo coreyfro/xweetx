@@ -3,14 +3,11 @@
 The one list of what only you can do. Claude keeps it current; newest changes on top of each section.
 Only section 1 blocks the release. Everything else is optional or comes after v0.1.
 
-## Today (12-26, home at about 3 PM): the camera times the original OS against ours, about an hour
+## One small thing (12-26): put our card back into .152
 
-1. Point the camera at **.152** (the XO-1 on the bench): whole screen in view, straight on, nothing else in the picture, no lamp reflecting.
-2. Plug in its charger. Tell Hermes "camera ready".
-3. **Original** (it is inside the XO, no other card needed): shut it down, take our SD card out, wait for Hermes's "go", press power. At Home, for each of Write, Calculate, Paint and
-   TurtleArt: click it, hands off until it's drawn, hands off 5 more seconds, close it (if it asks for a name, just confirm), wait 3 seconds. Three rounds, restarting between.
-4. **Ours:** shut it down, put the card back, then press power for three starts, when Hermes says so. Then you are done; Hermes films our launches alone.
-5. If .152 has no network, push its Ethernet cable in firmly at both ends, or try another router port. The original side does not need it.
+You are out of the camera test: Hermes clicks and films both systems by itself (K47). It needs our SD card in **.152**, the XO switched on and on its charger, and the
+camera left where it is, whole screen in view. Putting the card in is your OK for how it works: our card starts the original system from the XO's own memory, a small helper
+in memory moves the pointer and clicks, then the XO restarts into ours. No login, and we write nothing to the original's memory. If the XO is ever stuck: off and on.
 
 ## v0.1.1: Sugar in its own languages (your decision, 12-25)
 

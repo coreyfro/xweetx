@@ -14,6 +14,26 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-304 (2026-12-27 ~04:00 UTC, 20:00 PST): K47 WITHOUT THE OWNER. ONE COMMAND FILMS BOTH SYSTEMS. Ack as "A-304".
+# >
+# > Read `tools/k47/README.md` first. **It starts when .152 answers SSH with our system**: the owner was told what this does and puts our card back in when they are ready. Until then
+# > check once per run, one line, and carry on with N70. Don't ask the owner for anything else.
+# >
+# > 1. **Prepare on smarty, now (no XO needed), in `~/k47/`:** `os883.img` and `os883.img.md5` from `http://download.laptop.org/xo-1/os/official/883/`, check the md5; `python3 tools/k47/og.py
+# >    initrd os883.img initrd.img` (it checks itself); build `ogclick` with the line at the top of `tools/k47/ogclick.c`. Copy `initrd.img` and `ogclick` to a work folder on agent, outside the repo.
+# > 2. **Trip 1, looking only (8 min):** camera still first, whole screen in view. Then `setsid nohup tools/k47/k47.sh recon WORK >/dev/null 2>&1 &` and leave it alone; read `WORK/log` after.
+# >    The film must show: the original's Home, the pointer at four places, the list at its end, then 1 to 5 steps up. **If ours came back and the film is wrong, stop and send me the
+# >    log and what you saw.** If it shows a "type your name" page instead of Home: stop, tell me.
+# > 3. **Positions:** the pointer's tip in the four pictures and the middle of the icons Calculate, TurtleArt, Write, Paint (the list is NOT alphabetical), through `og.py map`. Add the
+# >    steps up. Check: hold each result against the picture; a row is about 77 screen pixels high, so 20 off is still a hit.
+# > 4. **`k47.sh rounds WORK 1`, then look at every sheet yourself** (`cam_launches.py --names Calculate,TurtleArt,Write,Paint --sheet`; `--from` and `--to` are new, to look at part of a film).
+# >    Right activity each time? Closed each time? Then `rounds WORK 3` in one go, about an hour. The first round doesn't count if anything changed after it.
+# > 5. **Report** `workshop/reports/k47-original-against-ours.md`: every value, medians, both boot films as a side result, the three "say this next to any number" lines from the README, a
+# >    table and nothing else. No conclusion. Films and stills stay on agent. "Not looked at by the architect" on top. No number to the owner or anywhere else before I have checked it.
+# > 6. **Stop rules.** If the XO doesn't come back in 8 minutes the script stops: the owner must switch it off and on (the flag is already cleared, so ours starts); one line in the owner's
+# >    chat, once; then `k47.sh finish WORK`. Never a second try after that without me. Never change `olpc-k47.fth` or the hook. The zygote films (K48) come after K47.
+# > 7. Order: N70 in the VM goes on beside it: K47 needs no thinking while it runs.
+# >
 # > Architect note A-303 (2026-12-27 ~03:30 UTC, 19:30 PST): THE OWNER IS OUT OF K47. STOP ASKING THEM FOR ANYTHING. Ack as "A-303".
 # >
 # > 1. Owner, tonight: they can't sit and wait between clicks; "keep hermes in the loop, take ME out. It can click." So K47 as planned (owner clicks, you say "go") is over.
