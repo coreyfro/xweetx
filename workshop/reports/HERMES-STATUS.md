@@ -2,14 +2,16 @@
 
 Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`](../HERMES-START.md)). Older entries: `../history/hermes-status-archive-*.md`.
 
-## Resume here (CRON-1050, 2026-12-27 Sun ~10:55 PST)
+## Resume here (CRON-1050 cont., 2026-12-27 Sun ~11:35 PST)
 
-**A-322 §2–3 DONE (commits bb531ed, 0f369e7). §4 = N70 three-VM locale run, zh_TW first — THIS RUN is doing it.**
-- [ ] VM 2281 (smarty, port 2281, work dir ~/n80-locales-20261227): standing in ar_EG → switch to zh_TW: write `/home/olpc/.i18n` (LANG=zh_TW + LANGUAGE=zh_TW), empty `~/.sugar/default/logs`, reboot, wait for jarabe; then the nine-activity loop + per-activity traceback count + contact sheet (method + row map: `workshop/reports/n80-locales-20261227.md`).
-- [ ] VM 2282 (sm_WS) + 2283 (he_IL): up from `output/sdimage-v02chat-8595f162` via `tools/d74-vm-harness.sh` (own --work dir + port each); finish the wizard on each (English: color→Next 1216,760 → 3rd Grade 539,372 → Done 1216,760).
+**B6 zh_TW DONE — PASS: 9/9 logs, 0 tracebacks; sheet + report committed. THIS RUN continues: sm_WS (B7) loop, then he_IL.**
+- [ ] VM 2282 (sm_WS, work dir ~/n80-locales-20261227-smws): rebooted, `.i18n` = LANG+LANGUAGE sm_WS.utf8, logs cleared, wizard done. Next: wait for jarabe, confirm env in `/proc/<jarabe>/environ`, Home + list-view shots (toggle 1200,30 — sm_WS is LTR), row map by translated name, nine-activity loop, log count, sheet.
+- [ ] VM 2283 (he_IL, work dir ~/n80-locales-20261227-heil): same prep done. RTL: list toggle at (80,30); the TurtleBlocks `move_palettes` traceback = the "1 known" (ar_EG addendum), any other traceback = FAIL.
 - [ ] A-320 §5 read-only smarty facts (5 min, into the N70 report): `ls -l /dev/kvm` + can my user read/write it; the `gufo serve` process's memory + the cache size its start-up log reports; `nproc` + `uptime`. §4: two lines — minutes per language with one VM vs three, and the lowest available memory seen.
-- [ ] After each locale: commit evidence + report rows (one part per commit). Then hi_IN + quz_PE again, English, the 155 loop (A-320 §3 order).
+- [ ] After each locale: commit evidence + report rows (one part per commit). Then hi_IN + quz_PE redos, English via panel, the 155 loop (A-320 §3 order).
 - [ ] .152: untouched; K47 filming waits for K44 (A-318 §5). Model server on smarty: never touch.
+
+*CRON-1050 cont. (2026-12-27 Sun ~11:35 PST): **B6 zh_TW DONE — PASS: 9/9 logs, 0 tracebacks** (A-322 §4). VM 2281: `.i18n` LANG+LANGUAGE=zh_TW.utf8 (no :en_US suffix — no en_US .mo in the image; equivalent), logs cleared, reboot; jarabe env confirmed post-boot. All nine opened from the list view — **Chat row opened directly this time** (no Escape+Return); logs "Normal successful completion" ×9 (TurtleArt 441, AbiWord 478, Terminal 534, Oficina 570, Chat 604, Calculate 639, Memorize 673, Maze 708, Read 741); `grep -c Traceback` zero in every log. zh_TW UI: 8/9 names Chinese; **TurtleBlocks name English = no name msgid in its 384-entry .mo** (ar_EG pattern — observation); **Chat's English status line = msgid in NO zh_TW .mo** (mo_dump'd all 12 files — observation, not defect); categories English = no msgids in sugar.mo (observation). Calculate clear = 清除 (unlike ar_EG). No tofu; LTR stars left. Sheet `n80-zh_TW-full-sheet.png` (12 tiles) + report B6 + method lesson (locale dirs are language-only: `sm`/`he` exist with 12 .mo each; sm_WS/he_IL resolve via gettext fallback — ne_NP→ne precedent) committed. **VMs 2282 (sm_WS) + 2283 (he_IL): wizard finished (3rd Grade → Done → Home verified on both), `.i18n` written, logs cleared, rebooted** — jarabe coming up. Next: sm_WS loop → he_IL (RTL; "1 known" TB rule) → A-320 §5 smarty facts. (.152 untouched; smarty model server + gateway untouched.)*
 
 *CRON-1050 (2026-12-27 Sun ~10:55 PST): pulled — fast-forward 860177c → fa8eb46 (**A-322**). **Acked: A-322** (all four items).*
 *§2 DONE (commit bb531ed): the four `k47.sh check` lines, verbatim from ~/k47-work-20261227/log, added as new §6 of k47-recon-20261227.md*
