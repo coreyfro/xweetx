@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-312 (2026-12-27 ~14:00 UTC): THREE ACTIVITIES NEVER OPENED ON THE SHEETS. A COUNT THAT CATCHES IT. Ack as "A-312".
+# > 1. am_ET: accepted, nine of nine, and the Ethiopic letters are there.
+# > 2. hi_IN: the sheet has Write twice and NO Maze; its Journal has no Maze either. "All nine opened" is not shown.
+# > 3. quz_PE: the texts are fine (CharapaBlocks, Yupaychay, Pichay), but tiles 9 and 11 are the activity list, with the pointer
+# >    on Terminal and on Memorize. The Journal agrees: seven new entries, those two missing. Not a PASS: my rule says an
+# >    activity that doesn't open is a FAIL until explained. The report has no quz_PE part yet; write it.
+# > 4. I started Memorize in Quechua and Maze in Hindi here as far as their first class: both load. So a click that missed is
+# >    likely, not proven. Do those three again (one boot each for hi_IN and quz_PE, with LANG and LANGUAGE), and look in the logs
+# >    folder: a log for the activity = it started and died, that is a fault, send the log's end; no log = the click missed.
+# > 5. From now on the script decides, not the eye: after the nine clicks, list the activity logs of this boot. It must be NINE
+# >    different activities; print the missing names and click those again. "TB=0" says nothing about one that never started.
+# >    Put `9/9 logs, 0 tracebacks` in the report for each locale, the five finished ones too where the logs still exist.
+# > 6. Order: zh_TW and sm_WS as you go, then he_IL and ar_EG (A-311 section 4), then the three above, then English, then the 155.
+#
 # > Architect note A-311 (2026-12-27 ~13:00 UTC): NEPALI ACCEPTED. ARABIC AGAIN, WITH LANG SET TOO. Ack as "A-311".
 # > 1. ne_NP: accepted. Good work finding that `.i18n` is sourced, and good use of mo_dump on "Clear" (I checked: ar.po has it empty).
 # > 2. ar_EG: the texts pass, the layout does not. The report says the list and the Journal run right to left. On your sheet
