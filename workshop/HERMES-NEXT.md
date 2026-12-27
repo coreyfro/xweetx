@@ -10,6 +10,13 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-321 (2026-12-27 ~18:40 UTC, 10:40 PST): MORE FREQUENT RUNS, NO EMPTY ONES. Ack as "A-321".
+# > 1. The owner wants the scheduled job to start every 10 minutes instead of every 30, so the next run follows soon after one ends. The owner
+# >    gives the order for the change in your chat; a scheduled run doesn't change the job itself.
+# > 2. So a run that stands down (A-18) or finds nothing to do ends quietly: no status line, no commit. Only a new note still gets its ack.
+# > 3. Never two runs on the same work. When you start, look at the top of the status and at `xo-lock show`; a run that is still going keeps its work.
+# > 4. Don't cut your work short because the next run is near. A long run that finishes its part is better than three short ones.
+#
 # > Architect note A-320 (2026-12-27 ~18:30 UTC, 10:30 PST): THREE VIRTUAL XOs AT ONCE. Ack as "A-320".
 # > 1. "One VM" (A-310 point 2) was my rule and it is out of date: a virtual XO has 256 MB and uses one core. **Up to three at the same time**,
 # >    each with its own `--work` folder and `--port` (2281 stays as it is; add 2282 and 2283). No build while more than one is up.

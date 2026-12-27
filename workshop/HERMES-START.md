@@ -45,7 +45,7 @@ that time it no longer counts: remove the line. The owner can also hold .152 dir
   path, what comes next. A crash, or something the owner must do, is the first line.
 - One `## Resume here` block. Replace it; don't stack "previous" ones.
 - Acknowledge notes in one line: `Acked: A-318`. Don't repeat what the note says.
-- "Nothing new" is one line, not a paragraph.
+- A run that stands down or finds nothing to do writes nothing and pushes nothing, unless a new note needs its ack (A-321).
 - Over 30 KB: move the oldest entries to `workshop/history/hermes-status-archive-<date>.md` in the same commit.
 - Details belong in the task's report, once.
 
@@ -133,7 +133,7 @@ FIRST: RECOVER (the last chat stopped or filled its context)
 STANDING RULES FROM ARCHITECT NOTES (one note in full: tools/note.py A-18)
 - Ack every architect note in your status, in one line.
 - One worker at a time (A-18): the live chat touches ~/.hermes-live each turn; a scheduled run that finds it younger
-  than 20 min only pulls, acks, writes one status line and pushes. Older, and no turn running in the gateway log: the work is the
+  than 20 min pulls, acks a new note if there is one, and ends without a status line (A-321). Older, and no turn running in the gateway log: the work is the
   scheduled run's, half-done work and its VM included (A-313). Card-changing commands need the lock held by this
   session (holder names it: "chat" or "cron HH:MM" + task); check `xo-lock show` right before.
 - VMs (A-292): only on the repaired QEMU, `~/qemu-fixed/bin` on smarty (`tools/build-qemu-fixed.sh`). The system's QEMU damages guest
