@@ -1,5 +1,7 @@
 # Hermes status
 
+*CRON-0030 (2026-12-27 Sun ~00:30–01:30 PST): pulled →265a2a2; **A-308 ACKED**. N70 pt 3b on `5e6b5dad`: Neighborhood (F1), Journal (F5, renders Spanish — NOT a fault), nine activities launched+shot+closed; shell.log TB=2 (known Registro), 0 new. Report corrected per A-308 §1/§4. NEXT: build N79 (activity.linfo), gate vs 5e6b5dad, up new --work folder, rest of N70 on it (Memorizar, list view, 8 locales, English, 155).*
+
 *CRON-2338 (2026-12-26 Sat ~23:38 PST): pulled →6052fcf; **A-307 ACKED (all 5 pts)**: read-small + commit-per-part adopted. N70 pt 3: language change DONE by dead 23:00 run — .i18n es_PE:en_US, rows Español/Peru + English/US, restart notice, TB=0; verified, 6 shots preserved, 0017 field-proven. .152: refused, one probe; owner checks. NEXT: reboot → Spanish UI.*
 
 *CRON-2338 addendum (2026-12-27 Sun ~00:20 PST): reboot → STILL Spanish ✓ — .i18n intact, jarabe fresh (pid 234), census clean. Home/CP(11 sections)/BuddyMenu/search all es ✓ (3 shots + 4 dumps). Journal = tree-only (Diario anomaly persists, es content). 'Registro' = schoolserver register_laptop, fails offline (2 TB, expected). NEXT: Neighborhood + 9 activities, 8 locales.*
@@ -54,17 +56,18 @@
 
 *CRON-0330 (2026-12-26 Sat 03:30 PST): pulled (already up to date); docs/ pointers unchanged, workshop/HERMES-NEXT.md last changed by A-288 which the 03:20 desktop session already ACKed + DONE — no new notes; `.hermes-live` 8 min old → live chat is the active worker, so this run deferred per A-18 (no task started); repo was clean with nothing unpushed before this line.*
 
-## Resume here (CRON-2338 addendum, 2026-12-27 Sun ~00:25 PST)
+## Resume here (CRON-0030, 2026-12-27 Sun ~01:30 PST)
 
-**A-307 ACKED. N70 part 3: language change DONE + verified; guest REBOOTED → UI is Spanish (Home, ControlPanel ×11, BuddyMenu, search box). Journal verified in the tree only (render anomaly persists). "Registro" = school-server registration, fails offline (expected). NEXT: Neighborhood + the nine activities (entry points not yet found), then the eight locales.**
+**A-308 ACKED. N70 part 3b DONE on `5e6b5dad`: Neighborhood (F1, "Buscar en Vecindario"), Journal (F5 — presents full-screen, renders Spanish; NOT a fault), all nine activities launched+shot+closed ("Actividad &lt;Name&gt;", list-view launcher); shell.log TB=2 (known offline Registro), 0 new. Report corrected per A-308 §1/§4. NEXT: build N79 (activity.linfo), gate vs `5e6b5dad`, `up` a NEW --work folder, then the rest of N70 on it.**
 - [x] Language change (dead 23:00 run's clicks; CRON-2338 checks): panel rows Español (Peru) + English (United States), notice "Changes require restart", `.i18n` = `es_PE.utf8:en_US.utf8` (23:34:44); census TB=0; 0017 field-proven
 - [x] Reboot: clean — ssh survives (S50dropbear), jarabe fresh pid 234, `.i18n` intact across boot, console "session launcher: OK" TB=0; host qemu 1110805 survived (guest reboot, port 2278 still answers)
 - [x] Spanish UI: Home (`Vista de favoritos/en lista`, `Buscar en Hogar`) · ControlPanel all 11 sections · BuddyMenu (Apagar/Reiniciar/Salir/Mis ajustes/Registro) — 3 shots + 4 dumps in `n70-5e6b5dad-evidence-20261227/`
 - [x] Journal: tree-only evidence — frame `Diario` + `Ordenar vista` + `6 días, 6 horas atrás` (locale in content too) but NOT rendered (part-1 anomaly persists in Spanish; locale-independent)
 - [x] "Registro" = `schoolserver.py:140 register_laptop` → xmlrpc fails offline → bar `Error al registrar / No se puede conectar al servidor` + 2 TB in shell.log (one per click; expected, not a regression). Oddity: popup `Memorize / Empezar nuevo` (732,617) at the grid icon (699,571) — untranslated activity name? flagged
 - [x] /tmp is tmpfs — reboot wiped guest tools; re-staged atspi.py + click.py from repo tools/, n70run.sh re-created (**busybox has no pgrep** — use `ps -eo pid,args`); type.py still un-staged
-- [ ] Neighborhood view + the nine activities (screenshots). Entry points NOT found: toolbar leftmost panel (0,0,54,60) has no button child; (27,30) opens nothing; BuddyMenu has no Journal/Neighborhood items; list view has no text. Check: frame button elsewhere? hidden like Software Update?
-- [ ] Then: the eight other locales (ne_NP, ar_EG RTL, hi_IN, am_ET, quz_PE, zh_TW, sm_WS, he_IL) · back to English through the panel · the 155 loop · accented typing in Write
+- [x] Neighborhood (F1) + Journal (F5) + nine activities — DONE in part 3b (method: `tools/key.py` F1/F5/Alt_L+Escape, list-view icon cell x≈84 launches, `click.py`); shots `n70-es-neighborhood/journal/list-view/act-*.png`; shell.log TB=2 (Registro), 0 new
+- [ ] **N79 build** (activity.linfo — the untranslated-name fault): mirror Pi→smarty `Apps/xweetx`, `down` VM 2278, `tools/build.sh v02chat`, gate (build log `fix-catalogs: <n> activity names` n>200 + test-languages 0 faults; image vs `5e6b5dad`: only new `activity.linfo` + `etc/shadow`, no `.pyc`, kernel/modules identical), `up` NEW --work folder
+- [ ] Then (on N79's image): Spanish via `~/.i18n` + reboot · Home w/ pointer on Memorize (expect "Memorizar") · LIST view screenshot · Neighborhood · Journal · nine activities one shot each · the eight locales (ne_NP, ar_EG RTL, hi_IN, am_ET, quz_PE, zh_TW, sm_WS, he_IL) · back to English · the 155 loop. N71 takes N79's image
 - VM: smarty `~/n70-fbdev-5e6b5dad-20261227`, port **2278**, qemu pid 1110805; guest ssh from smarty: `-o BatchMode=yes -o UserKnownHostsFile=<workdir>/known_hosts -p 2278 root@127.0.0.1`; guest tools in `/tmp/` (`atspi.py` dump/find only, `click.py` for ALL clicks, `n70run.sh "<cmd>"`)
 - .152: SSH refused (one probe 23:39 per A-307 — look only; owner checks the card in the morning). K47 stays blocked on .152.
 
