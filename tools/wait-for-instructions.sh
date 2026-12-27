@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # wait-for-instructions.sh LAST_DONE [MAX_HOURS] -- the agent's side of the repo mailbox (WORKPACKAGES rule 11).
 #
-# MAILBOX=apps selects the apps agent's mailbox (workshop/HERMES-NEXT-apps.md); unset is the systems agent's.
 # Blocks until workshop/HERMES-NEXT.md (or HERMES-NEXT-$MAILBOX.md) on origin/main carries an "Instruction: N" with N greater than LAST_DONE,
 # then prints that number and exits 0. Polls every POLL seconds (default 120) with `git fetch` and reads the file
 # from origin/main, so it never touches the working tree or unpushed commits. Exits 3 after MAX_HOURS

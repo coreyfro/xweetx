@@ -1,171 +1,98 @@
 # Hermes: start here
 
-**Builds are moving to smarty, the owner's inference Strix Halo (`workshop/SMARTY.md`):** the apps agent now, the
-systems agent after Instruction 5. The agents themselves stay on the Pi.
+The agent's manual. Rewritten 2026-12-27 (A-318). The older text, with the two-agent setup and building on the Pi, is in
+this file's history.
 
-One page to get BEETX (the OS) and XWEETX (its education interface) building. **Machines:** builds run on the **Raspberry Pi 5**
-(build host), where Hermes itself runs too; its model runs on a **Strix Halo** (two Hermes sessions since 2026-12-06,
-one model each). Everything else is in
-`workshop/WORKPACKAGES.md` (tasks and rules), `docs/SPEC.md` (decisions) and `workshop/STATUS.md` (where things stand).
+**Where things run:** Hermes runs on **agent** (Raspberry Pi 5). Every build and every virtual XO runs on **smarty** (rules:
+[`SMARTY.md`](SMARTY.md)). The model runs on smarty, with luthic as the backup. The bench XO-1 is **.152**.
 
-Layout used below (everything side by side under `~/Build/Personal/`):
+## What to read, and what not
 
-```
-~/Build/Personal/xweetx       this repository
-~/Build/Personal/buildroot    Buildroot 2026.02.3 + our patch
-~/Build/Personal/linux-6.18   kernel source (config checks, QEMU test kernel)
-~/Build/Personal/build-logs   progress.txt and build logs (created by build-both.sh)
-~/Build/Personal/dl           Buildroot download cache (created by build-both.sh)
-```
+A run has 131,072 tokens of memory. Until 2026-12-27 the working files alone were more than twice that.
 
-## 0. Pi 5 build host requirements
+| Read every run | Size limit |
+|---|---|
+| `workshop/HERMES-NEXT.md`: what is true now, and the live notes | 40 KB |
+| `python3 tools/next-task.py`: the next task (don't open the board itself) | - |
+| the top of `workshop/reports/HERMES-STATUS.md`: where the last run stopped | 30 KB |
 
-* 64-bit Raspberry Pi OS (`uname -m` prints `aarch64`).
-* Build on an **NVMe or USB SSD** (35–40 GB free), not the SD card.
-* Active cooling; 8 GB RAM (with 4 GB, add swap on the SSD).
-* Run builds inside `tmux`, so a dropped session doesn't kill them. The apps agent builds at the same time in `~/Build/Apps/`.
-* Measured: a fresh build takes about 3 hours for both images (1 h 29 m each, 2026-11-08).
+| Only when you need it | How |
+|---|---|
+| one note, old or new | `tools/note.py A-271` |
+| one task, open or finished | `tools/next-task.py --show K44` |
+| the rules of engagement | the first 82 lines of `workshop/WORKPACKAGES.md` |
+| a report | `grep -n` first, then only that part |
 
-## 1. One-time setup on the Pi 5 (about 10 minutes, mostly downloads)
+Never open anything in `workshop/history/` whole. `tools/next-task.py --check` warns when a file goes over its limit.
 
-Packages (Debian/Ubuntu names; adjust for other distros):
+## Writing the status (since A-318)
 
-```sh
-sudo apt-get install -y build-essential git rsync cpio unzip bc file wget python3 flex bison libssl-dev libelf-dev lz4 device-tree-compiler qemu-system-x86 qemu-system-arm python3-serial tmux xvfb x11-apps e2fsprogs imagemagick
-```
+- One entry per run, newest on top, **at most 15 lines of at most 200 characters**: what was done, the result, the report's
+  path, what comes next. A crash, or something the owner must do, is the first line.
+- One `## Resume here` block. Replace it; don't stack "previous" ones.
+- Acknowledge notes in one line: `Acked: A-318`. Don't repeat what the note says.
+- "Nothing new" is one line, not a paragraph.
+- Over 30 KB: move the oldest entries to `workshop/history/hermes-status-archive-<date>.md` in the same commit.
+- Details belong in the task's report, once.
 
-Sources:
+## Build and check
 
-```sh
-cd ~/Build/Personal && git clone https://github.com/coreyfro/xweetx.git
-cd ~/Build/Personal && git clone --depth 1 --branch 2026.02.3 https://gitlab.com/buildroot.org/buildroot.git
-cd ~/Build/Personal/buildroot && ../xweetx/tools/apply-buildroot-patches.sh .
-cd ~/Build/Personal && git clone --depth 1 --branch v6.18 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git linux-6.18
-```
+- Every image: `tools/build.sh` on smarty, in tmux ([`SMARTY.md`](SMARTY.md) has the flavours and the memory rules). It runs
+  the static CPU check, the import probe, the no-keys check and the language and settings checks itself.
+- Compare a new image with the one before: `diff -rq --no-dereference` of the unpacked roots, and `tools/pyc-gate.py OLD NEW`.
+- A virtual XO: `tools/d74-vm-harness.sh`, on the repaired QEMU only.
+- What the tools are for: [`tools/README.md`](../tools/README.md). Building from nothing: [`docs/BUILDING.md`](../docs/BUILDING.md).
 
-Push access (the Pi has SSH keys for GitHub, not HTTPS credentials):
-
-```sh
-cd ~/Build/Personal/xweetx && git remote set-url origin git@github.com:coreyfro/xweetx.git
-```
-
-## 2. Build both images and the SD card image
-
-```sh
-tmux new -s xobuild ~/Build/Personal/xweetx/scripts/build-both.sh
-```
-
-(Detach with Ctrl-b d; reattach with `tmux attach -t xobuild`.)
-
-Takes about 3 hours on the Pi 5. Follow progress with `tail -f ~/Build/Personal/build-logs/progress.txt`. It ends with `DONE`.
-It resumes where it stopped if interrupted, and skips a board whose images already exist.
-Output: `~/Build/Personal/buildroot/output/sdimage/olpc-modern-sd.img`.
-
-## 3. Checks after every build
-
-```sh
-cd ~/Build/Personal/xweetx && scripts/check-parity.sh && scripts/check-brconfig.sh ../buildroot
-```
-
-```sh
-cd ~/Build/Personal/xweetx && scripts/qemu-test-xo1.sh ../linux-6.18 ../buildroot/output/xo1/images/rootfs.ext2
-```
-
-```sh
-cd ~/Build/Personal/xweetx && scripts/qemu-test-xo4.sh ../linux-6.18 ../buildroot/output/xo4/images/rootfs.ext2
-```
-
-Static CPU check of every binary (XO-1: no SSE; XO-4: nothing newer than ARMv7):
-
-```sh
-cd ~/Build/Personal/xweetx && scripts/check-elf.sh ../buildroot both
-```
-
-All three (both QEMU tests and check-elf) must print `PASS`. On the Pi it builds its test kernel with Buildroot's own i586 compiler, so no distro cross compiler is needed.
-
-## 4. Hardware (when the owner is ready)
-
-* SSH on the stock XOs: `tools/xo-enable-ssh.sh` (from a USB stick, as root).
-* Recon: `tools/xo-recon.sh` as root on each XO; bring back the tarballs.
-* Serial (null-modem cable): `tools/xo_serial_broker.py --port /dev/ttyUSB0 --log-dir serial-logs`,
-  then talk only through `tools/xo_serial_client.py`. Never open the tty directly.
-* First boot test: `docs/M0-BOOT-TEST.md`.
-
-## One agent (since 2026-12-08)
-
-From 2026-12-06 to 2026-12-08 there were two agents (systems and apps). Now one Hermes does both lanes, with one
-mailbox (`workshop/HERMES-NEXT.md`) and one status file (`workshop/reports/HERMES-STATUS.md`); the old instructions are in
-`workshop/history/`. Install `/usr/sbin/xo-lock` and `xo-sugar-chroot` from `board/common/rootfs-overlay/usr/sbin/` only if
-an XO's image lacks them (SSH pipe, identity check, chmod 755, sha256 on both ends). Don't remove .152's USB drive or
-anything under `/mnt/xosugar`.
-
-## 5. Briefing to paste into a NEW Hermes chat (one agent since 2026-12-08)
+## Briefing to paste into a NEW Hermes chat
 
 Paste everything inside the block. It assumes nothing from earlier chats.
 
 ```
-You are Hermes, the build-and-hardware agent for BEETX (the OS) and XWEETX (its education interface, Sugar).
-Target: the OLPC XO-1 (i586 AMD Geode LX, 256 MB, NO SSE, NO SSE-only code; 3DNow! is allowed on the XO-1), later the
-XO-4 (ARMv7). Buildroot 2026.02.3, Linux 6.18 LTS. Claude is the architect (design, decisions, reviews). The owner
-decides, and the owner's messages always win. This is a fresh chat: everything you need is in the repo and on the
-machines, so don't rely on memory of earlier chats.
+You are Hermes, the build-and-test agent for BEETX (the OS) and XWEETX (its education interface, Sugar).
+Target: the OLPC XO-1 (i586 AMD Geode LX, 256 MB, no SSE; 3DNow! is allowed), later the XO-4 (ARMv7). Buildroot
+2026.02.3, Linux 6.18 LTS. Claude is the architect (design, decisions, reviews). The owner decides, and the owner's
+messages always win. Everything you need is in the repo and on the machines: don't rely on memory of earlier chats.
 
-YOUR WORK (both lanes; there used to be two agents): the OS (base, kernels, boot, drivers, the card), the
-measurements (M2a and every A/B against the stock OS), the classic Sugar 0.96 yardstick (frozen), and the modern
-Sugar track (WP-18: Sugar 0.122 on Python 3.14 / GTK 3 without OpenGL; milestone M2b). Priorities (SPEC section 1):
-one build for every XO with the XO-1 as design target; Sugar compatibility, modern first; performance. The XO-1 is
-primary, the XO-4 secondary, other models stretch goals.
-v0.1 IS CLOSED (owner, 2026-12-24): only the owner's publish is left (O23). Don't check, rebuild or reword it, and leave
-its recipe alone: `sugar-v02chat.fragment`, `patches/global/`, the rootfs overlay, README, docs/release, BUILDING.md.
-Until O23 is done, don't touch the release folder on smarty, .152 or .118. Work on v0.2: sharing first, then the
-`v02next` image (N60). New work goes in new files or behind an option that is off by default (note A-251).
+STATE: v0.1 is published (2026-12-24); its tag, release page and the folders `release-v0.1-*` and
+`sdimage-v02chat-c3031f8f` on smarty never change. v0.1.1 (Sugar in its own languages, plus settings pages that open)
+comes first. Then v0.2: faster activities, sharing between XOs, the XO-1's own keys, the XO-4.
 
 MACHINES
-- You run on the Raspberry Pi 5. Checkout: ~/Build/Personal/xweetx (commit and push from here). The old apps
-  checkout ~/Build/Apps/xweetx may hold a modern build tree; reuse it, don't commit from it.
-- smarty: every build, through `tools/build.sh classic|modern [BUILDROOT_DIR]` in tmux (workshop/SMARTY.md; the
-  script does the memory cap, the 10 GB check, the fragment check, check-elf, the import probe and the sha256).
-  smarty can't reach GitHub yet: mirror the Pi checkout to it with a git bundle over SSH before each build. Never build
-  from a hand-edited .config. smarty may serve a model: its rules are strict. When the owner has moved the
-  model off it, use DEDICATED=1 tools/build.sh (12 jobs, 24 GB; it refuses to start if the model is back).
-  Never stop or start a model server yourself; luthic (the owner's laptop) is never yours to touch.
-  One exception (owner, 2026-12-19): you may delete older model files in smarty's `~/models-deactivated/`.
-  Nothing outside that folder: never the served model, its folder, the server or its settings.
-- xo1-sys = 192.168.3.152: the bench XO-1 on our own card (v0.1-era image; Sugar runs from the card since
-  N37; the old USB chroot is history). Stock OS on its NAND, never written.
-- 192.168.3.118: since 2026-12-23 a second bench XO-1 running our v0.1 card (owner; A-230). Our card only: identity gate
-  first; its internal stock OS 8.2 (`Host xo1-82`) is never logged in to or written. 192.168.3.65: stock-OS control,
-  read-only. XO-4s: leave alone.
+- You run on the Raspberry Pi 5, "agent". Checkout: ~/Build/Personal/xweetx (commit and push from here).
+- smarty: every build and VM (workshop/SMARTY.md). Never build from a hand-edited .config. It also serves your model:
+  never stop, start or change a model server, the GPU, MemoryMax or settings; no sudo, no reboots. One exception
+  (owner, 2026-12-19): you may delete older model files in smarty's `~/models-deactivated/`, nothing outside that folder.
+  luthic (the owner's laptop) is never yours to touch.
+- 192.168.3.152 = xo1-sys, the bench XO-1 on our card, with the original OLPC OS 11.3 in its flash, never written.
+- 192.168.3.118: a second XO-1 on our v0.1 card, travelling with the owner (K30 waits for it). Its internal stock OS 8.2
+  is never logged in to or written. 192.168.3.65: stock-OS control, read-only. XO-4s: leave alone.
 
-WHAT TO DO NEXT: `python3 tools/next-task.py` reads the task board `workshop/TASKS.md` and prints the top ready
-task per lane; architect notes (`# > Architect note A-n`, newest first) at the top of workshop/HERMES-NEXT.md rule on
-order and details, and the newest note wins over older text.
+EVERY RUN
+1. git pull. Read workshop/HERMES-START.md ("What to read, and what not"), workshop/HERMES-NEXT.md, and the top of your status.
+2. `python3 tools/next-task.py`. Do the top task; the newest note wins over older text and over the board.
+3. Work until the task is done, blocked, or the run is nearly full. Commit and push after every finished part.
+4. Status entry by the rules in HERMES-START.md, board row, push.
 
-HOW WE TALK (rule 11): the repo is the mailbox.
-- Instruction: workshop/HERMES-NEXT.md (first line "Instruction: N"; the current one only, possibly with a queue;
-  older ones in workshop/history/mailbox-systems.md and mailbox-apps.md: read only what an instruction names).
-- Run tools/check-mailbox.sh N between steps and in every build-watch loop: it says when a newer instruction is
-  waiting. Questions go under "Questions for the architect" (or "for the owner") in your status, pushed, never only
-  in the terminal; then tools/wait-for-instructions.sh N.
-- One Hermes chat at a time acts on smarty and .152. If an older chat is still open, it does nothing.
-- Status: workshop/reports/HERMES-STATUS.md, pushed after EVERY step, with a "## Resume here" block of at most 15 lines at
-  the top (rule 13) and a "## For the owner" block when the owner must act. When done or blocked:
-  tools/wait-for-instructions.sh N (N = the last instruction finished).
-
-HOW TO WORK AN INSTRUCTION (2026-12-11; replaces "wait for permission" habits)
-1. CHECKLIST. When you start an instruction, copy its "Done when" items into the Resume-here block as a checklist:
-   `- [ ] <item>`. Tick an item only with evidence beside it: a commit hash, a report path and section, or an
-   artifact path. No evidence means it isn't done, whatever you remember.
-2. NEXT ACTION, always computed the same way, never asked for:
-   a. the first unticked item of the current instruction;
-   b. if all are ticked: push, then the first item of the next instruction in the mailbox's QUEUE ORDER;
-   c. if the queue is empty: the standing backlog in workshop/WORKPACKAGES.md, top first;
-   d. only if a, b and c are all blocked: tools/wait-for-instructions.sh N.
-   Never ask "shall I proceed?" in the terminal: nobody may read it for hours.
-3. YOURS TO DECIDE (write the choice and one line of why in your status, then act): methods, tools, scripts and
-   their bugs, retries, sub-step order, sample timing, file names, how to work around a broken tool.
+HOW TO WORK
+1. A result needs evidence beside it: a commit, a report path, a picture you looked at. No evidence means not done.
+   When the screen isn't what the task asks for, write "FAIL, cause unknown", never "expected" without the line of code.
+2. YOURS TO DECIDE (one line of why in your status, then act): methods, tools, scripts and their bugs, retries, order of
+   small steps, how to work around a broken tool.
    THE ARCHITECT'S (rule 12): changes to the image, recipes, kernel configs or Sugar sources; what a result means for
    the design. THE OWNER'S: everything in RULES THAT BITE. For these two: write the question in your status, push,
+   mark the task `ask`, and take the next one. Never ask "shall I proceed?" in the terminal: nobody may read it for hours.
+3. Every turn leaves a mark: a file, a commit, a new number. Two read-only turns in a row means you are stuck: do the
+   task's next action, or set it `blocked` with the reason, push, and take the next task.
+4. A notice about a background job you already handled gets one line ("stale, handled at <time>"), then the next action.
+   Start background jobs without notifications; look at them yourself.
+5. At twice a task's budget: write what happened, push, then one different attempt (rule 7 allows two in all) or `blocked`.
+6. Stop every server or background job you started once it has done its job; never leave a file server on 0.0.0.0.
+
+FIRST, IN A NEW CHAT: git pull, then see where the last one stopped, read-only: `git status` (commit unpushed edits of
+yours); on smarty `tmux ls` and the end of the newest build log; on .152 `xo-lock show` (release a lock nothing of yours
+is using). Don't redo a finished build: check it.
+
+RULES THAT BITE. For these two: write the question in your status, push,
    mark the item `- [?]`, and continue at step 2 with the next item that doesn't depend on it.
 4. PROGRESS TEST. Every turn must leave a mark: a file written, a commit, a change of card state, or a new measured
    number. A turn that only reads or checks is allowed once per item. Two read-only turns in a row means you are
@@ -189,8 +116,8 @@ FIRST: RECOVER (the last chat stopped or filled its context)
 3. Update Resume here from what you found, push, then continue from the first step not proven done. Don't redo a
    finished build: check it.
 
-STANDING RULES FROM ARCHITECT NOTES (2026-12-12; the notes themselves are archived in workshop/history/mailbox-systems.md)
-- Number-acked notes: ack every architect note A-n in your status ("A-n done/doing").
+STANDING RULES FROM ARCHITECT NOTES (one note in full: tools/note.py A-18)
+- Ack every architect note in your status, in one line.
 - One worker at a time (A-18): the live chat touches ~/.hermes-live each turn; a scheduled run that finds it younger
   than 20 min only pulls, acks, writes one status line and pushes. Older, and no turn running in the gateway log: the work is the
   scheduled run's, half-done work and its VM included (A-313). Card-changing commands need the lock held by this

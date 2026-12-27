@@ -1,0 +1,20 @@
+# Tools
+
+What the team uses every day, by job. Each script explains itself in its first lines. Scripts named after a task (`d62-…`,
+`k22-…`) belong to that task's report in [`../workshop/reports/`](../workshop/reports/); `tools/next-task.py --show D62`
+says what the task was. One-off scripts nobody needs any more are in [`old/`](old/).
+
+| Job | Tools |
+|---|---|
+| **Know what to do** | `next-task.py` (the next task; `--show ID`, `--check`, `--archive`), `note.py A-271` (one architect note), `check-mailbox.sh`, `wait-for-instructions.sh` |
+| **Build an image** | `build.sh` (every image, on smarty), `build-xo4.sh`, `apply-buildroot-patches.sh`, `build-qemu-fixed.sh` |
+| **Check an image** | `pyc-gate.py` (stale Python files), `check-no-keys.sh`, `test-languages.py`, `test-settings.py`, `test-activity-conformance.py`, `xo-image-check.sh`, `xo-smoke.sh` |
+| **Run a virtual XO** | `d74-vm-harness.sh` (start, screenshot, stop), `vxo.sh`; inside it: `click.py`, `key.py`, `type.py`, `atspi.py` |
+| **Drive Sugar on a real XO** | `xo-xtest.py` (clicks and keys), `xwaitwin.py` (wait for a window), `xlaunchtime.py` (time a launch) |
+| **Film the XO** | `cam_film.sh`, `cam_grab.sh`, `cam_launches.py` (time launches from a film), `cam_match.py` |
+| **Original OS against ours** | `k47/` |
+| **Measure** | `xo-bench.sh`, `home-fair-test.py`, `kernel-ab.sh`, `sdbench.py` (erases the card; its measurements never change), `bench-realworld.py`, `geode/` |
+| **Faster launches (v0.2)** | `wp13-zygote/`, `n68/`, `k43/`, `d100/` |
+| **Serial and first contact** | `xo_serial_broker.py`, `xo_serial_client.py`, `capture-xo4-serial.py`, `xo-recon.sh`, `xo-enable-ssh.sh` |
+| **Find a memory fault** | `pagecross.c`, `x87cross.c`, `memscan.py`, `qemu-fix/` |
+| **Make the release files** | `release/` |

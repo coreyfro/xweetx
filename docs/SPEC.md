@@ -360,9 +360,11 @@ Two interfaces, switchable **while in use**, never at build time:
 | Release | Scope |
 |---|---|
 | **v0.1, proof of concept** (to share with the greater OLPC community; owner, 2026-12-09; narrowed the same day) | **Owner, 2026-12-14: no Etoys in v0.1** (the other nine reference activities; Etoys follows later). **The XO-4 gets a couple of days** (time box to 2026-12-16): if it doesn't boot Sugar by then, the owner decides whether v0.1 ships XO-1-only with the XO-4 moved to v0.2. The XO-1 and the XO-4 boot one SD card; base system; **modern Sugar** with **WP-12's reference activities**: each launches, saves to the Journal and resumes (Chat without sharing); Wi-Fi. Performance work only where it blocks a usable POC; the full pass (M2c) follows. **No app sharing / collaboration.** **Frozen 2026-12-24 (image `c3031f8f`): XO-1 only (owner, 2026-12-16), modern Sugar with the nine reference activities, Wi-Fi, two kernels; see "As shipped in v0.1" at the top.** |
-| **v0.2** | Moved from v0.1 (2026-12-09): the desktop session and switching (section 9); DCON outdoor mono mode (the backlight already works); XIOX v1 (one host, CoderBot preset). Collaboration in v0.2 or v0.3. |
-| **v0.2 or v0.3** | Collaboration (activity sharing between XOs) on Sugar's Telepathy stack (section 12, Collaboration). |
-| **v0.3 (target)** | **Butiá** (owner, 2026-12-26): the Uruguayan classroom robot that carries an XO as its brain, programmed from TurtleBlocks. Starts as an option in the v0.2 test image; promised only once it has driven a real robot. More activities (D11). |
+| **v0.1.1** | Sugar in its own languages and settings pages that open (owner, 2026-12-25 and 12-26). Nothing else changes. |
+| **v0.2** | An optimization pass for the XO-1, a big step toward parity with the last OLPC OS, and, if all goes well, the XO-4 on the same card (owner, 2026-12-24). In it: the zygote (activities open about 40% faster on the real XO-1, K43), activity sharing between XOs (section 12), the XO-1's own keys, low-battery warning, 7.3 as the second LTS kernel once kernel.org lists it (section 6). |
+| **After v0.2** | XIOX v1 (one host, CoderBot preset). |
+| **v0.3 (target)** | **Butiá** (owner, 2026-12-26): the Uruguayan classroom robot that carries an XO as its brain, programmed from TurtleBlocks. Starts as an option in the v0.2 test image; promised only once it has driven a real robot. More activities (D11). An **Apple II emulator** for the old school software, if one fits and may be shipped (owner, 2026-12-11; D108). |
+| **Not placed yet** | The desktop session and switching (section 9), DCON outdoor mono mode, a read-only system updated as a whole image (owner, 2026-12-25 and 12-26; D99, D106). |
 | **v1** | Collaboration included; everything in v0.x hardened; measured performance targets met on both XOs. |
 
 ## 11. Remote-display transport and the XIOX browser (moved 2026-11-08)
@@ -714,7 +716,7 @@ Everything we carry that upstream doesn't is a recurring cost per patch drop, so
 
 **Red flags the weekly watch looks for:** a MAINTAINERS change to Orphan or removal for any driver we use; Buildroot removing a package we depend on; a deprecation of i586 or of ARMv7 high memory in the kernel. Any of these opens an issue at once.
 
-### Collaboration (v0.2 or v0.3)
+### Collaboration (v0.2)
 
 **Owner, 2026-12-22: "I would love to get activity sharing built. It's a selling point."** Target: **v0.2's headline**, proven between two real XO-1s first (A-190: D85 design, N46 two-VM proof, K30 two XOs). Before that, this section only fixed the questions the design has to answer.
 

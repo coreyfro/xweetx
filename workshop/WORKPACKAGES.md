@@ -77,7 +77,7 @@
    - **Checkpoint at the end of every instruction:** update `## Resume here`, commit, push, then compress your
      context (Hermes: `/compress`) before `wait-for-instructions.sh`. If the chat is still heavy, say so under
      "Questions for the owner"; the owner opens a fresh chat with your briefing (`HERMES-START.md` section 5,
-     `HERMES-APPS-START.md` section 4), and the `## Resume here` block is all it needs.
+     `history/HERMES-APPS-START.md` section 4), and the `## Resume here` block is all it needs.
    - **Logs stay out of the chat:** `grep`, `tail -n 30` and counts, never whole logs or `find` listings.
 
 ## Setup (once)

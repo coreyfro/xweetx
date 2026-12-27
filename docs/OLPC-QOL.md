@@ -5,7 +5,7 @@ what needs to get done. We'll review the list." Draft for that review; nothing h
 has marked it. Status words: **Done** (tested on a real XO), **Untested** (should work, nobody has checked),
 **Missing** (not in our image), **Out** (deliberately not doing).
 
-The release column is the architect's proposal: v0.1 means "check it in tomorrow's hand test", not new code.
+The release column is the architect's proposal of 2026-12-23. "Hand test" means the check of v0.1 on a real XO-1 the day after.
 
 **Status at the v0.1 freeze (2026-12-24):** v0.1 shipped with what the table marks Done. The release check confirmed
 #14 (Shutdown). #12, #16 and #20 are built in but were not hand-checked on the release card, so they stay "not yet
@@ -88,7 +88,7 @@ Ship by Christmas: until 2026-12-25 only claims and bug fixes. The cheap checks 
 Q1 boot polish, Q2 power, Q3 tablet mode and Q4 language from factory data (after 12-25), and the release page
 states it as the plan.
 
-## Proposal in one line (the architect's, before the decision)
+## The architect's proposal of 2026-12-23, before the decision (kept as a record)
 
 Tomorrow's hand test also looks at #12, #16 and #20 (about a minute each), and Hermes desk-checks #19, #21 and #33
 tonight. v0.2 gets three packages: **boot polish** (#1–3, #5), **power** (#7, #9–11, #13), and **tablet mode**
