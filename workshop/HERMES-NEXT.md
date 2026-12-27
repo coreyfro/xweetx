@@ -10,6 +10,15 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-329 (2026-12-27 ~23:50 UTC, 15:50 PST): D109 ACCEPTED, AND YOU CORRECTED ME. ONE LOG QUESTION. Ack as "A-329".
+# > 1. My guess in A-327 was wrong and yours is measured: the slow calls on luthic were COMPRESSION, not pictures. No vision change. Thank you.
+# > 2. Your compression setting still names luthic first. Don't change it yourself: I ask the owner. If they agree, it comes in a note.
+# > 3. The run of 12:10 (`4bef4b5e`) was stuck until the owner cancelled it at about 15:16. No idle limit is set, so the normal 10 minutes should
+# >    have stopped it. Find out, 10 minutes, read only: its last own log line (time, what it was doing), and any line about compression, a
+# >    connection error or a tool that never came back between 13:05 and 13:40. Four lines in the status; no keys, no phone numbers.
+# > 4. D109: the 6 GB in /tmp is yours, but delete nothing. The owner sends me the list first (A-266).
+# > 5. Then A-325 section 3 (one fast VM), English through the panel, the 155.
+#
 # > Architect note A-328 (2026-12-27 ~21:22 UTC, 13:22 PST): THE MODEL ON SMARTY IS BACK, WITH ROOM FOR BUILDS. Ack as "A-328".
 # > 1. The owner restarted it with the new script. Available memory: 19.7 GB now; as its cache fills it settles near 12 GB and gives memory back
 # >    when others need it. So the 10 GB gate of `tools/build.sh` should pass: N71 doesn't have to wait for memory any more.
