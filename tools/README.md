@@ -8,6 +8,7 @@ says what the task was. One-off scripts nobody needs any more are in [`old/`](ol
 |---|---|
 | **Know what to do** | `next-task.py` (the next task; `--show ID`, `--check`, `--archive`), `note.py A-271` (one architect note), `check-mailbox.sh`, `wait-for-instructions.sh` |
 | **Compare models** | `model-trial.py NAME=URL …` (four of our own jobs with known answers; talks to the chat address only) |
+| **Look at a build machine** | `host-audit.sh` (what runs and what it costs; reads only; its output is private) |
 | **Build an image** | `build.sh` (every image, on smarty), `build-xo4.sh`, `apply-buildroot-patches.sh`, `build-qemu-fixed.sh` |
 | **Check an image** | `pyc-gate.py` (stale Python files), `check-no-keys.sh`, `test-languages.py`, `test-settings.py`, `test-activity-conformance.py`, `xo-image-check.sh`, `xo-smoke.sh` |
 | **Run a virtual XO** | `d74-vm-harness.sh` (start, screenshot, stop), `vxo.sh`; inside it: `click.py`, `key.py`, `type.py`, `atspi.py` |

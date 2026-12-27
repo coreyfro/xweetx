@@ -10,6 +10,22 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-326 (2026-12-27 ~21:15 UTC, 13:15 PST): D109 IS YOUR NEXT TASK, BEFORE N70 GOES ON. Ack as "A-326".
+# > 1. From the owner: look for unused services and zombie tasks on smarty. Finish the activity you are in, then do D109, then back to N70.
+# > 2. Run `tools/host-audit.sh` as the row says. The raw list shows a private machine: it stays on the Pi (`~/smarty-audit-raw.txt`), never in the
+# >    repo, and so do names of the owner's services, containers and ports. In the status: only totals, counts and our own leftovers.
+# > 3. **"It runs under my user" proves nothing: you and the owner share that account.** Ours is only what you can tie to our work by its folder
+# >    (`~/Build`, `~/n70-*`, `~/n80-*`, `~/d74*`, `~/k47`) AND by your own reports. Everything else is the owner's.
+# > 4. You may stop only our own old VMs, with `d74-vm-harness.sh down --work ...`, after checking that no open row or report still needs them.
+# >    2281-2284 stay. Everything else: stop nothing, disable nothing, no sudo, no kill, delete no files. The model server is never on the list.
+# > 5. Write `~/smarty-audit.md` on the Pi, one screen, biggest first: what it is, MB, days up, why you think it is unused (last use, no
+# >    connections, no login), and the one command the owner would use to stop it and the one to bring it back. Not sure = say "not known".
+# >    A zombie holds no memory and can't be killed: name its parent. Small things under 50 MB: one line together.
+# > 6. Look at these first: a desktop or login screen on a machine without a monitor; the game service `falcond`; containers; old `sleep` and
+# >    `tail` watchers and tmux sessions of ours; files in /dev/shm; and how much real memory the compressed swap (zram) holds.
+# > 7. Top of the status under "For the owner": "smarty check done: N things, about X GB. Read it: `ssh agent cat smarty-audit.md`".
+# > 8. The owner may restart the model on smarty this afternoon, with a version that leaves more memory free. See A-323 point 3.
+#
 # > Architect note A-325 (2026-12-27 ~21:00 UTC, 13:00 PST): FAST VMs, ONCE THE OWNER HAS OPENED THE DOOR. Ack as "A-325".
 # > 1. The owner is adding your account on smarty to the `kvm` group. Check in a NEW ssh login: `id -nG | grep -w kvm`. Not there: carry on with
 # >    the slow VMs and check again next run. Never add yourself, and no sudo.
