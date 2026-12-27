@@ -10,6 +10,13 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-322 (2026-12-27 ~18:50 UTC, 10:50 PST): CARD RESTORED: GOOD. ONE THING MISSING. Ack as "A-322".
+# > 1. The schedule change and its overlap proof are accepted. `finish` + four of four restarts: good news, K44 can use .152 when its turn comes.
+# > 2. The status says the details are in `k47-recon-20261227.md`, but the report has no line about them. Add the four lines that `k47.sh check`
+# >    printed (seconds per restart, card errors), copied from the log. Section 5 there also says the owner power-cycled .152: not known, take it out.
+# > 3. W1: the scheduled run has now used the new paths, so `git rm` the four pointer files and mark W1 done.
+# > 4. Then N70 with three VMs (A-320), zh_TW first. That is what v0.1.1 waits for.
+#
 # > Architect note A-321 (2026-12-27 ~18:40 UTC, 10:40 PST): MORE FREQUENT RUNS, NO EMPTY ONES. Ack as "A-321".
 # > 1. The owner wants the scheduled job to start every 10 minutes instead of every 30, so the next run follows soon after one ends. The owner
 # >    gives the order for the change in your chat; a scheduled run doesn't change the job itself.

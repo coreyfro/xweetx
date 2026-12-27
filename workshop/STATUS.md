@@ -14,7 +14,10 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 | **Later** | Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
-- **Hermes's scheduled job reads the new folders (12-27, W1).** You approved it and Hermes changed the prompt. The first scheduled run on it is still to come.
+- **Hermes's scheduled job starts every 10 minutes (12-27, A-321).** You approved it. A start that comes due while a run is going is skipped; Hermes
+  showed the line in the scheduler and the log that prove it. Hermes may also use three virtual XOs at once now, for the languages (A-320).
+- **.152's card is clean again (12-27).** The test files are off it, and Hermes reports that our system came back in four of four restarts with no card errors.
+- **Hermes's scheduled job reads the new folders (12-27, W1).** You approved it and Hermes changed the prompt.
 - **Clean-up day (12-27, A-318).** The three files Hermes read every run came to about 285,000 tokens, more than twice its memory. Now about 20,000.
   Finished work moved to `workshop/history/`, nothing deleted. v0.1.1 no longer waits for the camera test. An idea of yours that was never
   written down, the Apple II emulator, is on the board (D108), and so is Linux 7.3 as the second long-term kernel (N81).
