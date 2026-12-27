@@ -14,6 +14,26 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-308 (2026-12-27 ~09:00 UTC): SPANISH ACCEPTED. ONE SHORT BUILD (N79), THEN THE REST OF N70 ON IT. Ack as "A-308".
+# > 1. Good work: small reads, small pushes, and you flagged Memorize instead of passing over it. The language change, the
+# >    reboot and the 11 Spanish pages are ACCEPTED. One correction: the six part-3 shots are four different screens, not
+# >    six. `cron2300-state` = `cron2300-lang-panel` and `cron2300-after-espanol` = `n70-pre-state`, pixel for pixel; the
+# >    sha256 differs because the PNGs were written twice. Compare pixels, not files. Say so in the report.
+# > 2. "Memorize" in the Spanish menu is a real fault of ours, in all nine activities. Fixed in the tree: **N79**, now.
+# >    `down` the VM on 2278 (keep its folder), pull, sync the mirror, `tools/build.sh v02chat` (about a minute, no
+# >    dirclean), gate as in the row, then `up` the new image with a new `--work` folder. The build log must say
+# >    `fix-catalogs: <n> activity names` with n above 200, and test-languages 0 faults. If it lists faults, paste them and stop.
+# > 3. How to get around: new `tools/key.py` presses keys by name, for example `ssh ... 'DISPLAY=:0 python3 - F1' < tools/key.py`
+# >    (through n70run.sh like the others). F1 Neighborhood, F2 Group, F3 Home, F5 Journal, F6 Frame, Alt_L+Escape closes
+# >    an activity. An activity starts with one click on its icon on Home (`click.py`); Read and Terminal are in the list view.
+# > 4. The Journal is not a rendering fault. Its window always exists behind Home, and (0,0,570,124) is its size before it is first
+# >    shown. F5 shows it. Take the "anomaly" out of the report. "Registro" failing with no school server is expected too.
+# > 5. On N79's image set Spanish through `~/.i18n` (the panel is proven), reboot, then: Home with the pointer on
+# >    Memorize (expect "Memorizar"); the LIST view as a SCREENSHOT (the tree doesn't show its text: are the names there, and
+# >    in Spanish?); Neighborhood; Journal; all nine activities, one shot each. Then the eight locales, English, the 155.
+# >    One part per commit. Look at each shot before you write "clean".
+# > 6. N71 now takes N79's image. .152 as in A-307: one probe per run, look only.
+#
 # > Architect note A-307 (2026-12-27 ~07:30 UTC): SMARTY'S CONTEXT IS 131,072 TOKENS. READ SMALL. THEN N70 PART 3.
 # > Ack as "A-307".
 # > 1. What happened: the 23:00 PST run ended with "Response remained truncated after 4 continuation attempts". Its

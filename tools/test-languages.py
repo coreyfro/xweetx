@@ -7,9 +7,11 @@ For each language `locale -av` offers (what the Language panel shows):
 1. Sugar's own translation is there;
 2. every translation of Sugar and of the activities loads in Python, and each
    string takes the values its English original takes (a wrong marker raises);
-3. the image's fonts have every letter those translations use.
+3. the image's fonts have every letter those translations use;
+4. an activity whose name is translated shows that name (activity.linfo).
 Exit 1 on any fault. Needs fontconfig's fc-query on the machine it runs on.
 """
+import configparser
 import gettext
 import glob
 import importlib.util
@@ -80,6 +82,32 @@ def check(path, have):
     return faults
 
 
+def activity_name(path):
+    """The fault, if any, in the name file beside one activity translation."""
+    folder = os.path.dirname(os.path.dirname(path))
+    english = configparser.ConfigParser(interpolation=None, strict=False)
+    english.read(folder + '/../../activity/activity.info', encoding='utf-8')
+    info = english['Activity']
+    if os.path.basename(path)[:-3] != (info.get('bundle_id') or
+                                       info.get('service_name')):
+        return []               # some other text the activity carries
+    with open(path, 'rb') as f:
+        want = gettext.GNUTranslations(f)._catalog.get(info['name'])
+    if not want:
+        return []
+    try:
+        # as sugar3.bundle.activitybundle reads it
+        found = configparser.ConfigParser()
+        with open(folder + '/activity.linfo', 'rb') as f:
+            found.read_string(f.read().decode())
+        name = found.get('Activity', 'name')
+        found.get('Activity', 'summary', fallback='')
+    except (OSError, ValueError, configparser.Error) as e:
+        return ['the name %r is not used: %s' % (want, e)]
+    return [] if name == ' '.join(want.split()) else [
+        'the name is %r, not %r' % (name, want)]
+
+
 def main():
     root = sys.argv[1].rstrip('/')
     names, have = offered(root), letters(root)
@@ -101,7 +129,8 @@ def main():
                           'LC_MESSAGES/*.mo' % (root, lang)))
     for path in sorted(seen):
         faults += ['%s: %s' % (os.path.relpath(path, root), f)
-                   for f in check(path, have)]
+                   for f in check(path, have) +
+                   (activity_name(path) if '/activities/' in path else [])]
     for fault in faults:
         print('test-languages: FAIL: ' + fault)
     print('test-languages: %d choices, %d translations, %d faults'

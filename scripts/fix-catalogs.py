@@ -13,9 +13,16 @@ Three faults in published translations stop a Python program, not just look wron
 The header is restored or given the common plural rule; a bad string goes back to English
 (or, for one bad plural form, to a good form of the same string). Files without
 a fault are not touched. English, the count per file, is printed.
+
+It also writes each activity's locale/<lang>/activity.linfo: its name and
+summary in that language. Home, the Journal and the menus take the name from
+there and not from the .mo. Sugar's own installer makes these files; ours
+(package/olpc-install-activity.sh) doesn't, so v0.1 had only English names.
 """
 import collections
+import configparser
 import gettext
+import glob
 import io
 import os
 import re
@@ -154,6 +161,41 @@ def fix(path):
     return ', '.join(notes)
 
 
+def names(target):
+    """Write the activity.linfo files. Returns how many."""
+    count = 0
+    for info in sorted(glob.glob(
+            target + '/usr/share/sugar/activities/*/activity/activity.info')):
+        bundle = os.path.dirname(os.path.dirname(info))
+        parser = configparser.ConfigParser(interpolation=None, strict=False)
+        parser.read(info, encoding='utf-8')
+        fields = parser['Activity']
+        domain = fields.get('bundle_id') or fields.get('service_name')
+        for folder in sorted(glob.glob(bundle + '/locale/*/')):
+            out = folder + 'activity.linfo'
+            if os.path.exists(out):
+                os.remove(out)
+            try:
+                with open(folder + 'LC_MESSAGES/%s.mo' % domain, 'rb') as f:
+                    texts = gettext.GNUTranslations(f)._catalog
+            except OSError:
+                continue
+            # Not translated: no file, so that Sugar tries the next language.
+            name = ' '.join(texts.get(fields['name'], '').split())
+            if not name:
+                continue
+            summary = ' '.join(texts.get(fields.get('summary', ''), '').split()
+                               if fields.get('summary') else [])
+            with open(out, 'w', encoding='utf-8') as f:
+                # Sugar's parser reads "%" as a reference, "%%" as a percent sign.
+                f.write('[Activity]\nname = %s\n' % name.replace('%', '%%'))
+                if summary:
+                    f.write('summary = %s\n' % summary.replace('%', '%%'))
+            os.chmod(out, 0o644)
+            count += 1
+    return count
+
+
 def main():
     target = sys.argv[1]
     seen, done = 0, collections.OrderedDict()
@@ -173,6 +215,7 @@ def main():
         print('fix-catalogs: %s: %s' % (path, note))
     print('fix-catalogs: %d translations checked, %d repaired'
           % (seen, len(done)))
+    print('fix-catalogs: %d activity names' % names(target))
 
 
 if __name__ == '__main__':
