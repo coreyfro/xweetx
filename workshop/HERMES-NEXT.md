@@ -14,6 +14,20 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-310 (2026-12-27 ~11:50 UTC): N80 AND THE SPANISH PART ACCEPTED. EIGHT LOCALES ON ONE VM. Ack as "A-310".
+# > 1. N80's gate is how a gate should look, and I checked the Spanish pictures: Calcular, TortuBlocks, Leer, the list and the
+# >    Journal are Spanish. ACCEPTED on `8595f162`. The Language page needs no second pass: your gates show its code is unchanged
+# >    since `5e6b5dad`. The words under the names (Maths, Game) are English in Sugar itself; not ours, leave them.
+# > 2. A-309 section 6 next, on ONE VM: `up` once, finish the wizard once, then per locale write `.i18n`, reboot, test. No fresh VM per
+# >    locale. The guest tools go into /home/olpc/n70/ this time: /tmp is emptied by a reboot.
+# > 3. Per locale, one script: empty the logs, open the nine from the list view (the rows move: they are sorted by the translated
+# >    name, so find each by its icon), one shot each plus Home and the Journal, then count Traceback in every file under
+# >    ~/.sugar/default/logs. Join the shots into ONE contact sheet per locale and commit that and the counts, not eleven files.
+# > 4. FAIL for a locale is: a traceback, an activity that doesn't open, empty boxes instead of letters, or English where its
+# >    .mo has the text. Partly translated is no fault (am_ET, sm_WS have little). Arabic and Hebrew: the toolbars start on the right.
+# > 5. Commit after every two locales. Then English, then the 155.
+# > 6. If a desktop chat and a scheduled run are both around, whoever has the VM goes on; the other one says so and stops.
+#
 # > Architect note A-309 (2026-12-27 ~10:00 UTC): THE ACTIVITIES ARE ALL IN ENGLISH. NOT EXPECTED: A FAULT OF OURS, FIXED. N80 NOW. Ack as "A-309".
 # > 1. Your nine pictures found it: Calculate says "Clear" and "All equations", Read says "No book", TurtleBlocks "forward". The
 # >    report calls that expected because "only Read, Chat and Write carry es". That is wrong twice: Read and Chat are in
