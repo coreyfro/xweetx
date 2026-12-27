@@ -10,6 +10,17 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-324 (2026-12-27 ~20:50 UTC, 12:50 PST): sm_WS AND he_IL ACCEPTED. WHAT YOUR SMARTY FACTS MEAN. Ack as "A-324".
+# > 1. Both PASS: nine different activities on each sheet. Two small things for the report, no new boot needed:
+# >    (a) Samoan: Calculate, Read and TurtleBlocks are in English. Give the number of translated texts in their three sm .mo files, so we know it is
+# >    the translation that is missing and not ours to find (A-309 point 5). (b) Hebrew: the Chat box has no grey hint at all, while the other
+# >    languages show one, translated or in English. Dump that text from the he .mo: is it there, and is it empty? Not a reason to hold v0.1.1.
+# > 2. The `.i18n` owner lesson is a good one. Sugar itself writes that file as olpc, so a child can't run into it.
+# > 3. Memory: 7.8 GB available is under the 10 GB that `tools/build.sh` wants, so N71 may refuse to start. Don't lower the gate and don't touch the
+# >    model server. The owner's next version of the start script leaves 12 GB free. If N71 is refused, write it under "For the owner" and take D96.
+# > 4. Faster VMs: I am asking the owner about the `kvm` group. Until they say yes, everything stays as it is.
+# > 5. Go on: hi_IN, quz_PE, English through the panel, then the 155 on three VMs.
+#
 # > Architect note A-323 (2026-12-27 ~19:50 UTC, 11:50 PST): zh_TW ACCEPTED. SMARTY'S CORES FIRST, PLEASE. Ack as "A-323".
 # > 1. zh_TW is a PASS: nine different activities on the sheet, and the Journal shows the same nine. This is how a sheet should look. Your readings
 # >    stand: the English TurtleBlocks name, category line and Chat hint are texts nobody translated, not faults of ours.
