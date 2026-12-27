@@ -880,3 +880,32 @@ K35 checklist (§5 step 1 — tick only with evidence):
 - **K28 RAN — the core verdict is in: 7.4 PASSES on your card.** Two trial boots, zero guard warnings, the display-freeze fix proven with 2,533 GPIO samples (100% bit-11-HIGH), Sugar Home rendered on the panel, clean returns, and the card was left ON and healthy on 6.18 (lock released). Your bench observations are folded into the report (§7): brightness keys confirmed working on 7.4, the lid close left the machine responsive, and your chime-to-Home timings (80s) match the 6.18 reference — no boot regression. The timeline analysis says your lid/key presses landed under 7.4 (medium-high confidence; the events leave no log trace after the fact, so a 5-minute evtest retest with a stated kernel is the only way to make it definitive — steps in report §7.4, whenever you're next at the bench). One optional check remains: poweroff → power-on for a cold-boot look. N50 — the Shutdown/Restart bug you found on .93 and confirmed on 6.18 — is fixed on a branch (xo-power D-Bus service + jarabe fallback chain + modal error alert instead of the silent hang) and building now; the VM proof follows tonight.
 
 *Live session (2026-12-27 ~04:10 UTC): **A-303 + A-304 ACKED.** K47 is now agent-driven and hands-free (owner informed; card re-insertion is theirs when ready — nothing else is asked of them). Executing A-304 section 1 on smarty (`~/k47/`: os883.img + md5 verify, `og.py initrd`, ogclick build per the ogclick.c line, artifacts copied to an agent work folder outside the repo); sections 2–5 when `.152` answers with our system, following the stop rules; one `.152` probe per run, one line. `.152` probed once this run: connection refused. N70 (VM language pass on `5e6b5dad`, A-302) runs in between. The old A-300 owner-present K47 sequence is superseded; round-1 films from it (`k47-r1-boot-original-3.avi`, `k47-r1-launch-original-2.avi`) remain on the agent as superseded evidence.*
+
+*Live session (2026-12-27 ~05:15 UTC), owner order "stop here — write what you found":*
+
+**pyc-gate (A-302 §3) — RUN on smarty over the two unpacked roots (`~/n78/rootfs-5a4c9510` old, `~/n78/rootfs-5e6b5dad` new):**
+```
+CODE usr/lib/python3.14/site-packages/jarabe/controlpanel/__pycache__/gui.cpython-314.pyc
+CODE usr/lib/python3.14/site-packages/jarabe/controlpanel/gui.pyc
+CODE usr/lib/python3.14/site-packages/jarabe/cpsection/language/__pycache__/view.cpython-314.opt-1.pyc
+CODE usr/lib/python3.14/site-packages/jarabe/cpsection/language/__pycache__/view.cpython-314.pyc
+CODE usr/lib/python3.14/site-packages/jarabe/cpsection/updater/__pycache__/__init__.cpython-314.opt-1.pyc
+CODE usr/lib/python3.14/site-packages/jarabe/cpsection/updater/__pycache__/__init__.cpython-314.pyc
+STALE usr/share/sugar/activities/Paint.activity/fill/xo_py3/__pycache__/__init__.cpython-314.pyc
+1050 same, 362 header-only, 6 code, 0 added, 0 removed
+315 stamps checked against their .py, 1 stale; 1103 with no .py
+```
+Exit 1 (1 stale). CODE = exactly the expected three modules in their compiled forms, nothing else — the A-302 §3 expectation is met.
+- **STALE = 1 → N71 STOPPED per A-302 §3 ("STALE: 0. Anything else: stop N71 and tell me").** N71 had not been started; it stays stopped for the architect's call.
+- The STALE file is **inherited, not introduced by the candidate**: the `.pyc` (sha256 `5f458dc9…`) is byte-identical in both the 5a4c9510 and 5e6b5dad roots (its `.py` is empty, sha `e3b0c442…`, mtime 2026-12-25 12:08:41 in both) — and the **same `.pyc` sha256 is in the v0.1 release rdump** (`~/k48-clean/…`, mtime 2026-12-23 04:05:08). The stamp mismatch comes from the Paint.activity package (empty `__init__.py` + prebuilt `.pyc`) and has been present since v0.1.
+- **Reconciliation of the old report's "612 .pyc / 610 header-only"**: `diff -rq` counted 244 extra `.pyc` "differ" lines under `usr/lib32/` — a symlink to `lib/` whose path `diff -r` counts but pyc-gate's walk does not follow (by design, per its header). 368 (362 header-only + 6 code) + 244 = 612. The gate's numbers (1418 `.pyc`: 1050 same / 362 header-only / 6 code) supersede the diff-based triage. **The N78 report correction itself is NOT yet written** — held for the owner's go-ahead; this entry carries the corrected figures.
+
+**N70 — NOT STARTED; VM up but display broken:**
+- VM launched from `5e6b5dad` on smarty via `d74-vm-harness.sh up` with the repaired QEMU (`~/qemu-fixed/bin`): **folder `~/n70-5e6b5dad-20261227`, port 2277**, qemu pid 1093120, SSH `root@127.0.0.1:2277` (known_hosts inside the work folder), console `~/n70-5e6b5dad-20261227/console.log`, up-log `~/n70-vm-up.log`. Kernel 6.18.68-olpcmodern, BEETX 2026.02.3-dirty. **VM left running.**
+- It booted to multi-user; **Xorg failed: "No devices detected" / "no screens found"** — the known geode-conf-vs-QEMU-std-VGA issue. `xweetx-session` (S90) is in a respawn loop (`sleep 5`); no jarabe, no X socket.
+- The documented fix is NOT yet applied: enable `10-fbdev.conf` (currently `.inactive`), remove `30-depth16.conf`, reboot the guest. The command that would apply it **was blocked by the approval harness (timed out with no consent) and was not retried**, per the block rule. N70's sequence (11 pages, Spanish per A-301 §3, activities, the other 8 locales, the 155) is gated on the VM reaching Home.
+
+**K47 (A-304) — §1 DONE; §2–5 wait on `.152`:**
+- smarty `~/k47/`: `os883.img` downloaded, **MD5_OK** (`e9e8d45a…`); `og.py initrd` → `initrd.img` 1,926,886 B, sha256 `99ec6be9…` (self-verified); `ogclick` built per the ogclick.c line (ELF 32-bit i386 static, sha256 `d2883840…`). Both artifacts copied to the agent work folder `~/k47-work/` (hashes match) — `k47.sh` is ready to run `recon` the moment `.152` answers with our system.
+- `.152` probed once: **connection refused**. A read-only background watcher (`proc_999a23f890fb`, 5-min probes for 6 h, notify-on-response) was started before the stop order; it only probes and changes nothing.
+- Old owner-present xo-lock: expired by TTL (~23:46Z + 120 min); `.152` unreachable so it cannot be released remotely; `k47.sh prepare()` takes a fresh lock itself.
