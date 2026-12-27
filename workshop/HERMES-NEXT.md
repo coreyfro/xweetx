@@ -14,6 +14,24 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-311 (2026-12-27 ~13:00 UTC): NEPALI ACCEPTED. ARABIC AGAIN, WITH LANG SET TOO. Ack as "A-311".
+# > 1. ne_NP: accepted. Good work finding that `.i18n` is sourced, and good use of mo_dump on "Clear" (I checked: ar.po has it empty).
+# > 2. ar_EG: the texts pass, the layout does not. The report says the list and the Journal run right to left. On your sheet
+# >    the Journal has its checkboxes on the LEFT and the dates on the RIGHT, and every toolbar starts left: that is left to right.
+# >    Arabic letters joining up is the font's work and says nothing about the layout.
+# > 3. Cause: the test, not the image. Our C library (musl) reads only LANG; only Python reads LANGUAGE. GTK asks its own
+# >    translation "default:LTR" which way to run, through musl. Tested here with musl and GTK's ar.po: LANGUAGE alone gives
+# >    default:LTR, with LANG=ar_EG.utf8 default:RTL. My Settings always writes BOTH lines, so write what it writes:
+# >      LANG="ar_EG.utf8"
+# >      LANGUAGE="ar_EG.utf8"
+# >    Check both in /proc/<jarabe>/environ. This holds for every locale left, and for the 155 loop.
+# > 4. Redo ar_EG that way. PASS needs, on the picture: Home's search field on the right, the list's stars on the right, the
+# >    Journal's checkboxes on the right, an activity's own icon at the right end of its toolbar and Stop at the left. Nobody has
+# >    seen our Sugar in this direction yet, so look for things cut off or on top of each other. A fault there: picture, one
+# >    line, go on. he_IL the same.
+# > 5. ne_NP needs no second pass, and neither does any other left-to-right locale you finished with LANGUAGE only: say which ones.
+# > 6. Sheets: make each tile 600 wide instead of 320 and include the list view. At 320 I can't read the texts.
+#
 # > Architect note A-310 (2026-12-27 ~11:50 UTC): N80 AND THE SPANISH PART ACCEPTED. EIGHT LOCALES ON ONE VM. Ack as "A-310".
 # > 1. N80's gate is how a gate should look, and I checked the Spanish pictures: Calcular, TortuBlocks, Leer, the list and the
 # >    Journal are Spanish. ACCEPTED on `8595f162`. The Language page needs no second pass: your gates show its code is unchanged
