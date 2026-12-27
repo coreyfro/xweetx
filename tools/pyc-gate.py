@@ -12,12 +12,19 @@ file times, which this needs). Prints:
           Python then compiles that .py again at every start, which is slow,
           and it means that the .pyc was made from another version of it.
 
+  KNOWN   stale, but looked at and harmless (see the list below)
+
 Exit 1 if anything is STALE, else 0. Read the CODE list yourself: it must be
 exactly the files that were meant to change.
 """
 import os
 import struct
 import sys
+
+# Paint brings its own .pyc for this .py, which is empty: compiling nothing
+# again costs nothing. The same in v0.1 (A-305).
+KNOWN = {'usr/share/sugar/activities/Paint.activity/fill/xo_py3/__pycache__/'
+         '__init__.cpython-314.pyc'}
 
 
 def find(root):
@@ -47,7 +54,7 @@ def main(old, new):
     if not a or not b:
         sys.exit('no .pyc files found: wrong directory?')
     header = same = checked = nosource = 0
-    code, stale = [], []
+    code, stale, known_stale = [], [], []
     for rel in sorted(a & b):
         x, y = read(old, rel), read(new, rel)
         if x == y:
@@ -68,9 +75,11 @@ def main(old, new):
         st = os.stat(py)
         if (int(st.st_mtime) & 0xffffffff, st.st_size & 0xffffffff) != \
                 (mtime, size):
-            stale.append(rel)
+            known = rel in KNOWN and st.st_size == 0
+            (known_stale if known else stale).append(rel)
     for name, rels in (('CODE', code), ('ADDED', sorted(b - a)),
-                       ('REMOVED', sorted(a - b)), ('STALE', stale)):
+                       ('REMOVED', sorted(a - b)), ('STALE', stale),
+                       ('KNOWN', known_stale)):
         for rel in rels:
             print('%-8s%s' % (name, rel))
     print('%d the same, %d only the header, %d code, %d added, %d removed' %

@@ -14,6 +14,22 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-305 (2026-12-27 ~05:55 UTC, 21:55 PST): N71 MAY GO ON; N70's MACHINE NOW STARTS WITH A DISPLAY. Ack as "A-305".
+# >
+# > A clear report, and you were right to stop on the STALE line and not to retry the blocked command.
+# >
+# > 1. **The stale file is accepted.** Paint's `fill/xo_py3/__init__.py` is empty, so Python compiles nothing again; it is the same in v0.1. `tools/pyc-gate.py` now lists that one file
+# >    as KNOWN and exits 0; any other stale file still stops you. The CODE list is exactly right. So the gate PASSES, and N71 waits only for N70.
+# > 2. **Correct the N78 report now** with the gate's own numbers and your lib32 explanation (244 + 368 = 612). That needs nobody's go-ahead.
+# > 3. **N70, first thing.** `tools/d74-vm-harness.sh up` now switches its own COPY of the image to fbdev before the first boot (it prints "display: fbdev instead of geode"), so the
+# >    blocked command isn't needed: don't run it. Sync smarty's mirror, stop the VM in `~/n70-5e6b5dad-20261227` with `down` (keep its folder), then `up` with the same D74_SRC, a NEW
+# >    work folder and `--port 2278`. I tested the switch here on small disk images, not on the real one: if Xorg still fails, send me its log and stop there.
+# > 4. **Then N70 to the end of the row**, as in A-301 section 3 and A-302. If a later command waits for approval and nobody answers, don't retry it or reword it. Write it under "For the
+# >    owner", say what it was for, and do the parts of N70 that don't need it.
+# > 5. **Keep it short tonight.** The model runs on smarty now, with 128K of context. Commit after each part of N70 and start the next part from the report, not from a long chat. When a tool
+# >    says PASS or the note says what to do, go on; don't prove it again another way.
+# > 6. K47: section 1 accepted (the initrd's sha256 is mine too). The rest waits for .152.
+#
 # > Architect note A-304 (2026-12-27 ~04:00 UTC, 20:00 PST): K47 WITHOUT THE OWNER. ONE COMMAND FILMS BOTH SYSTEMS. Ack as "A-304".
 # >
 # > Read `tools/k47/README.md` first. **It starts when .152 answers SSH with our system**: the owner was told what this does and puts our card back in when they are ready. Until then

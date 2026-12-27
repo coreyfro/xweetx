@@ -90,6 +90,24 @@ up)
     cp --sparse=always "$SRC/boot.vfat" "$WORK/boot.img"
     cp --sparse=always "$HOME_SRC" "$WORK/home.img"
 
+    # The image draws with the XO-1's geode driver, which QEMU has no chip for: Xorg says "no screens
+    # found" and Sugar never starts. Do the image's own documented fallback on our copy, before the
+    # first boot (A-305). The VM then draws at the fbdev driver's depth, not the XO's 16 bits.
+    X=/etc/X11/xorg.conf.d
+    DBG=$(PATH="$HB/sbin:$MT:$PATH:/usr/sbin:/sbin" command -v debugfs) || {
+        echo "harness: debugfs not found" >&2; exit 1; }
+    has() { "$DBG" -R "stat $1" "$WORK/rootfs.img" 2>/dev/null | grep -q '^Inode:'; }
+    if has "$X/10-fbdev.conf.inactive" && ! has "$X/10-fbdev.conf"; then
+        echo "== display: fbdev instead of geode, in the copy only =="
+        "$DBG" -R "dump $X/10-fbdev.conf.inactive $WORK/run/10-fbdev.conf" "$WORK/rootfs.img" 2>/dev/null
+        chmod 644 "$WORK/run/10-fbdev.conf"
+        "$DBG" -w -R "write $WORK/run/10-fbdev.conf $X/10-fbdev.conf" "$WORK/rootfs.img" >/dev/null 2>&1
+        ! has "$X/30-depth16.conf" || "$DBG" -w -R "rm $X/30-depth16.conf" "$WORK/rootfs.img" >/dev/null 2>&1
+        if ! has "$X/10-fbdev.conf" || has "$X/30-depth16.conf"; then
+            echo "harness: could not switch the display driver" >&2; exit 1
+        fi
+    fi
+
     echo "== variant 6.18 into the card's slot files; key injection =="
     "$MT/mdel" -i "$WORK/boot.img" "::boot/bzimage.xo1" >/dev/null 2>&1 || true
     "$MT/mdel" -i "$WORK/boot.img" "::boot/k618.xo1" >/dev/null 2>&1 || true

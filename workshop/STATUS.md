@@ -73,6 +73,8 @@ required for v1); XIOX (WP-15), ordinary downloads only; NX transport in **secur
 3. Optional: OK to open a pinned "Platform support" issue in https://github.com/coreyfro/xiox? RISC-V/POWER: parked unless asked.
 
 ## Done while you were away
+- **The v0.1.1 image passed the stricter Python check (12-26, N78, A-305).** Only the three files we meant to change have changed. The language test (N70) is next; its test machine
+  had no picture, which is fixed in `tools/d74-vm-harness.sh`. Hermes's model runs on smarty again.
 - **The camera test needs nobody at the keyboard any more (12-26, K47, A-304).** `tools/k47/` starts the original OLPC system from our card, clicks in it with a small helper in
   memory, films it, and comes back to ours. Rehearsed here with the real 11.3 system in an emulator. The first trip on the real XO only looks around. It waits for our card to be in .152.
 - **Three more settings pages can't open in v0.1 (12-26, N70, A-295):** Date & Time, Keyboard and Modem. Same kind of fault as Language: data
