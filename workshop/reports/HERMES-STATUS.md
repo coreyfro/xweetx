@@ -4,9 +4,9 @@ Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`
 
 ## Resume here (CRON-1050 cont. 2, 2026-12-27 Sun ~11:55 PST)
 
-**B7 sm_WS DONE — PASS: 9/9 logs, 0 tracebacks. B8 he_IL DONE — PASS: 9/9 logs, 1 traceback (the known TB `move_palettes`). A-320 §5 facts + §4 two lines in the N70 report. A-323 ACKED (all 4 points; cores check: 32 / 0-31, nothing off). Sheets + report committed. THIS RUN continues: hi_IN + quz_PE redos next (A-312 §2–4).**
-- [ ] hi_IN redo (any of VMs 2281/2282/2283, all idle): hi_IN's sheet has Write twice and no Maze — the log count decides (A-312 §2–4).
-- [ ] quz_PE redo: not a PASS — Terminal + Memorize never opened (A-312 §3).
+**B7 sm_WS DONE — PASS: 9/9 logs, 0 tracebacks. B8 he_IL DONE — PASS: 9/9 logs, 1 traceback (the known TB `move_palettes`). A-320 §5 facts + §4 two lines in the N70 report. A-323 ACKED (all 4 points; cores check: 32 / 0-31, nothing off). Sheets + report committed. THIS RUN continues: hi_IN + quz_PE redos (A-312 §2–4) — VM CLAIM: 2281 = hi_IN, 2282 = quz_PE, ~12:00 PST, one boot each, LANG+LANGUAGE, log count decides (A-312 §5).**
+- [ ] hi_IN redo — VM 2281 (claimed ~12:00 PST): the old sheet has Write twice and no Maze; the log count decides (A-312 §2, §4–5).
+- [ ] quz_PE redo — VM 2282 (claimed ~12:00 PST): not a PASS — Terminal + Memorize never opened; report section must be written (A-312 §3).
 - [ ] **`.i18n` ownership lesson (B7/B8):** root-owned `.i18n` crash-loops the olpc session (jarabe exit 1, Xlib keymap errors, zero activity logs) — create/modify as olpc:olpc or chown after root writes. Row maps come from `atspi.py dump` (exact extents), not vision.
 - [ ] Then: English via panel (Part C), the 155 loop (Part D, A-320 §3 order). A-320 §5 done — the KVM-group gap is the big speedup, owner decision.
 - [ ] .152: untouched; K47 filming waits for K44 (A-318 §5). Model server on smarty: never touch (note: `gufo serve` HAS been running there since Dec 26 20:47 — observed, not touched).
