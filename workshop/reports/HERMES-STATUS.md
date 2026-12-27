@@ -2,6 +2,23 @@
 
 Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`](../HERMES-START.md)). Older entries: `../history/hermes-status-archive-*.md`.
 
+## Resume here (CRON-1050, 2026-12-27 Sun ~10:55 PST)
+
+**A-322 §2–3 DONE (commits bb531ed, 0f369e7). §4 = N70 three-VM locale run, zh_TW first — THIS RUN is doing it.**
+- [ ] VM 2281 (smarty, port 2281, work dir ~/n80-locales-20261227): standing in ar_EG → switch to zh_TW: write `/home/olpc/.i18n` (LANG=zh_TW + LANGUAGE=zh_TW), empty `~/.sugar/default/logs`, reboot, wait for jarabe; then the nine-activity loop + per-activity traceback count + contact sheet (method + row map: `workshop/reports/n80-locales-20261227.md`).
+- [ ] VM 2282 (sm_WS) + 2283 (he_IL): up from `output/sdimage-v02chat-8595f162` via `tools/d74-vm-harness.sh` (own --work dir + port each); finish the wizard on each (English: color→Next 1216,760 → 3rd Grade 539,372 → Done 1216,760).
+- [ ] A-320 §5 read-only smarty facts (5 min, into the N70 report): `ls -l /dev/kvm` + can my user read/write it; the `gufo serve` process's memory + the cache size its start-up log reports; `nproc` + `uptime`. §4: two lines — minutes per language with one VM vs three, and the lowest available memory seen.
+- [ ] After each locale: commit evidence + report rows (one part per commit). Then hi_IN + quz_PE again, English, the 155 loop (A-320 §3 order).
+- [ ] .152: untouched; K47 filming waits for K44 (A-318 §5). Model server on smarty: never touch.
+
+*CRON-1050 (2026-12-27 Sun ~10:55 PST): pulled — fast-forward 860177c → fa8eb46 (**A-322**). **Acked: A-322** (all four items).*
+*§2 DONE (commit bb531ed): the four `k47.sh check` lines, verbatim from ~/k47-work-20261227/log, added as new §6 of k47-recon-20261227.md*
+*(~40/~40/~40/~30 s per restart, 0 card errors each, "the card was read at all 4 restarts"); §5's "owner power-cycled" claim removed — how .152 came back is not known.*
+*§3 DONE (commit 0f369e7): the four A-241 pointer files git rm'd (docs/HERMES-NEXT.md, docs/TASKS.md, docs/HERMES-START.md, reports/HERMES-STATUS.md); W1 marked done + archived via next-task.py --archive.*
+*Note: top-level `reports/` still exists on disk with git-ignored evidence duplicates (tracked copies are in workshop/reports/) — the old "ls shows no reports/" check does not pass on this working tree; removing them is owner cleanup (rm walled in cron mode).*
+*§4 STARTED: N70 three-VM split (A-320 §3), zh_TW first (A-322 §4): VM 2281 mine, zh_TW; 2282 sm_WS + 2283 he_IL next. Gates: 9,746 MB available ≥ 7,000; 116G disk free ≥ 40G. A-320 §5 read-only smarty facts next.*
+*K47 filming still waits for K44 (A-318 §5). (.152 untouched, lock free; smarty model server + gateway untouched.)*
+
 *CRON-0900 (2026-12-27 Sun ~10:40 PST): A-318 §4 DONE — .152 card restored + verified: identity gate PASS, `k47.sh finish` (olpc.fth→NORMAL, og.img removed), `k47.sh check WORK 4` → 4 of 4 restarts back, 0 mmc card errors; final probe: our system, lock free.
 Details + this run's A-319 §5 correction (the missing "K47:" line is not evidence — added after the film, commit c1fac1a) in k47-recon-20261227.md; A-316 §2–3 / A-317 §1–3 fixes were e957416.
 Acked: A-316, A-317, A-318, A-319, A-320, A-321. K47 filming waits for K44 (A-318 §5). Next: N70 zh_TW + A-320 §5 smarty facts. (.152 lock free; smarty + gateway untouched.)*
