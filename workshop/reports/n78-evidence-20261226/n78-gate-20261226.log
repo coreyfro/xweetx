@@ -1,0 +1,126 @@
+debugfs: /sbin/debugfs
+=== rdump new (234e5187) 2026-12-27 00:28:39 UTC
+rdump rc=0 files=8609 size=341M
+=== rdump ref (5a4c9510) 2026-12-27 00:28:40 UTC
+rdump rc=0 files=8609 size=341M
+
+=== GATE: new (234e5187) vs 5a4c9510
+differ lines: 614
+only-in lines: 0
+--- Only-in on the REF (5a4c9510) side (expect 0 = no removals):
+count: 0
+--- Only-in on the NEW side (expect 0 = no additions):
+count: 0
+--- Differing files (all; expect ONLY gui + updater + known harmless classes):
+etc/shadow
+usr/lib32/python3.14/site-packages/jarabe/apisocket.pyc
+usr/lib32/python3.14/site-packages/jarabe/config.pyc
+usr/lib32/python3.14/site-packages/jarabe/controlpanel/cmd.pyc
+usr/lib32/python3.14/site-packages/jarabe/controlpanel/gui.pyc
+usr/lib32/python3.14/site-packages/jarabe/controlpanel/__init__.pyc
+usr/lib32/python3.14/site-packages/jarabe/controlpanel/inlinealert.pyc
+usr/lib32/python3.14/site-packages/jarabe/controlpanel/__pycache__/cmd.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/controlpanel/__pycache__/gui.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/controlpanel/__pycache__/__init__.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/controlpanel/__pycache__/inlinealert.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/controlpanel/__pycache__/sectionview.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/controlpanel/__pycache__/toolbar.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/controlpanel/sectionview.pyc
+usr/lib32/python3.14/site-packages/jarabe/controlpanel/toolbar.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/activitieslist.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/activitychooser.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/favoriteslayout.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/favoritesview.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/friendview.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/grid.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/groupbox.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/homebackgroundbox.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/homebox.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/homewindow.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__init__.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/keydialog.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/meshbox.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/networkviews.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/activitieslist.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/activitychooser.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/favoriteslayout.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/favoritesview.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/friendview.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/grid.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/groupbox.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/homebackgroundbox.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/homebox.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/homewindow.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/__init__.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/keydialog.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/meshbox.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/networkviews.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/schoolserver.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/snowflakelayout.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/transitionbox.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/viewcontainer.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/__pycache__/viewtoolbar.cpython-314.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/schoolserver.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/snowflakelayout.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/transitionbox.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/viewcontainer.pyc
+usr/lib32/python3.14/site-packages/jarabe/desktop/viewtoolbar.pyc
+usr/lib32/python3.14/site-packages/jarabe/frame/activitiestray.pyc
+usr/lib32/python3.14/site-packages/jarabe/frame/clipboardicon.pyc
+usr/lib32/python3.14/site-packages/jarabe/frame/clipboardmenu.pyc
+usr/lib32/python3.14/site-packages/jarabe/frame/clipboardobject.pyc
+usr/lib32/python3.14/site-packages/jarabe/frame/clipboardpanelwindow.pyc
+usr/lib32/python3.14/site-packages/jarabe/frame/clipboard.pyc
+usr/lib32/python3.14/site-packages/jarabe/frame/clipboardtray.pyc
+--- Differing files OUTSIDE {gui, updater, etc/shadow} (expect none):
+usr/lib/python3.14/site-packages/jarabe/apisocket.pyc
+usr/lib/python3.14/site-packages/jarabe/config.pyc
+usr/lib/python3.14/site-packages/jarabe/controlpanel/cmd.pyc
+usr/lib/python3.14/site-packages/jarabe/controlpanel/__init__.pyc
+usr/lib/python3.14/site-packages/jarabe/controlpanel/inlinealert.pyc
+usr/lib/python3.14/site-packages/jarabe/controlpanel/__pycache__/cmd.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/controlpanel/__pycache__/gui.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/controlpanel/__pycache__/__init__.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/controlpanel/__pycache__/inlinealert.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/controlpanel/__pycache__/sectionview.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/controlpanel/__pycache__/toolbar.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/controlpanel/sectionview.pyc
+usr/lib/python3.14/site-packages/jarabe/controlpanel/toolbar.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/activitieslist.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/activitychooser.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/favoriteslayout.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/favoritesview.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/friendview.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/grid.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/groupbox.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/homebackgroundbox.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/homebox.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/homewindow.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/__init__.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/keydialog.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/meshbox.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/networkviews.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/__pycache__/activitieslist.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/__pycache__/activitychooser.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/__pycache__/favoriteslayout.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/__pycache__/favoritesview.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/__pycache__/friendview.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/__pycache__/grid.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/__pycache__/groupbox.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/__pycache__/homebackgroundbox.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/__pycache__/homebox.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/__pycache__/homewindow.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/__pycache__/__init__.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/__pycache__/keydialog.cpython-314.pyc
+usr/lib/python3.14/site-packages/jarabe/desktop/__pycache__/meshbox.cpython-314.pyc
+--- Kernels + modules:
+input/boot: IDENTICAL
+lib/modules: IDENTICAL
+
+=== 0016 direct check: is Software Update hidden in the NEW image?
+19:# Hidden: a section without CLASS is not listed (see the patch's description).
+20:# CLASS = 'ActivityUpdater'
+22:TITLE = _('Software Update')
+=== 0015 direct check: gui.py carries the go-back handler?
+gui.py not at /home/redacted/n78/rootfs-234e5187/usr/share/sugar/jarabe/controlpanel/gui.py; searching:
+=== gate script done 2026-12-27 00:28:41 UTC

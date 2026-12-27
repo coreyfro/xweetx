@@ -1,0 +1,15 @@
+1:=== N78-0017 rebuild launch 2026-12-27 00:51:44 UTC  flavour=v02chat ===
+2:guards OK: HEAD=aeb8386d8f3ac47f5c4f1be52f1901255d9fb518 (A-301); 0015+0016+0017 present; MemAvailable=12767912kB; /home free 66G
+7:sugar3-dirclean rc=0
+110:Applying 0015-Go-back-to-the-list-when-a-settings-page-fails.patch using patch: 
+113:Applying 0016-Hide-Software-Update-until-it-can-work.patch using patch: 
+116:Applying 0017-Give-a-newly-added-language-row-its-locale-code.patch using patch: 
+1300:build.sh exit 0 00:52:47 UTC
+1301:POSTCHECK: 0015 applied   OK
+1302:POSTCHECK: 0016 applied   OK
+1303:POSTCHECK: 0017 applied   OK
+1304:POSTCHECK: image present   OK (413M)
+1305:POSTCHECK: input/boot alt tag = k74 (no stale k73d61)   OK
+1306:--- preserve as sdimage-v02chat-5e6b5dad ---
+1307:POSTCHECK: preserved sdimage-v02chat-5e6b5dad + SHA256SUMS -c   OK
+1308:=== N78-0017 done 2026-12-27 00:52:49 UTC  build rc=0  postcheck FAIL=0 ===

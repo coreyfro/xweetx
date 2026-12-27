@@ -1,0 +1,1308 @@
+=== N78-0017 rebuild launch 2026-12-27 00:51:44 UTC  flavour=v02chat ===
+guards OK: HEAD=aeb8386d8f3ac47f5c4f1be52f1901255d9fb518 (A-301); 0015+0016+0017 present; MemAvailable=12767912kB; /home free 66G
+--- sugar3-dirclean 00:51:44 UTC ---
+make: Entering directory '/home/redacted/Build/Apps/buildroot'
+rm -Rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar3-0.122
+make: Leaving directory '/home/redacted/Build/Apps/buildroot'
+sugar3-dirclean rc=0
+--- build.sh v02chat (shared) start 00:51:49 UTC ---
+tree: 2026.02.3 at /home/redacted/Build/Apps/buildroot
+ok:      0001-arch-arm-pj4-mmp3-has-thumb2-and-neon.patch (already applied)
+ok:      0002-package-python-gobject-enable-pycairo-when-selected.patch (already applied)
+ok:      0003-package-vte-allow-musl-drop-gl-dependency.patch (already applied)
+ok:      0004-package-vte-musl-W_EXITCODE-shim.patch (already applied)
+ok:      0005-package-vte-turn-off-vala-bindings.patch (already applied)
+ok:      0006-package-python3-add-an-lto-option.patch (already applied)
+OK: the tree carries the full XWEETX patch set
+mode: shared, -j4, MemoryMax=4G, 12 GB available
+  GEN     /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/Makefile
+#
+# configuration written to /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config
+#
+  GEN     /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/Makefile
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4917:warning: override: reassigning to symbol BR2_PACKAGE_PYTHON3
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4928:warning: override: reassigning to symbol BR2_PACKAGE_GL_NONE
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4932:warning: override: reassigning to symbol BR2_TARGET_ROOTFS_TAR
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4935:warning: override: reassigning to symbol BR2_PACKAGE_DEJAVU
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4940:warning: override: reassigning to symbol BR2_PACKAGE_SUGAR3
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4941:warning: override: reassigning to symbol BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4942:warning: override: reassigning to symbol BR2_PACKAGE_SUGAR3_DATASTORE
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4943:warning: override: reassigning to symbol BR2_PACKAGE_SUGAR3_ARTWORK
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4950:warning: override: reassigning to symbol BR2_PACKAGE_TELEPATHY_MISSION_CONTROL
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4951:warning: override: reassigning to symbol BR2_PACKAGE_TELEPATHY_SALUT
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4952:warning: override: reassigning to symbol BR2_PACKAGE_TELEPATHY_GABBLE
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4988:warning: override: reassigning to symbol BR2_PACKAGE_LIBSOUP3
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4995:warning: override: reassigning to symbol BR2_PACKAGE_LIBXKLAVIER
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:4997:warning: override: reassigning to symbol BR2_PACKAGE_GSTREAMER1
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5004:warning: override: reassigning to symbol BR2_PACKAGE_PYTHON2
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5005:warning: override: reassigning to symbol BR2_PACKAGE_LIBGTK2
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5006:warning: override: reassigning to symbol BR2_PACKAGE_GCONF_LEGACY
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5014:warning: override: reassigning to symbol BR2_PACKAGE_OPENSSH
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5029:warning: override: reassigning to symbol BR2_PACKAGE_HOST_GENIMAGE
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5034:warning: override: reassigning to symbol BR2_ROOTFS_POST_BUILD_SCRIPT_ARGS
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5045:warning: override: reassigning to symbol BR2_PACKAGE_CA_CERTIFICATES
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5050:warning: override: reassigning to symbol BR2_PACKAGE_XLIB_LIBXTST
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5060:warning: override: reassigning to symbol BR2_PACKAGE_ESPEAK_NG
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5068:warning: override: reassigning to symbol BR2_PACKAGE_VTE
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5087:warning: override: reassigning to symbol BR2_PACKAGE_POPPLER
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5092:warning: override: reassigning to symbol BR2_PACKAGE_SHARED_MIME_INFO
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5097:warning: override: reassigning to symbol BR2_PACKAGE_PYTHON_PYCAIRO
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5110:warning: override: reassigning to symbol BR2_PACKAGE_GSF
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5111:warning: override: reassigning to symbol BR2_PACKAGE_WV
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5114:warning: override: reassigning to symbol BR2_PACKAGE_LIBXSLT
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5115:warning: override: reassigning to symbol BR2_PACKAGE_JPEG
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config:5117:warning: override: reassigning to symbol BR2_PACKAGE_BOOST
+#
+# configuration written to /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/.config
+#
+Running as unit: run-p986973-i38746940.scope; invocation ID: f0096c1af48442e78498c5997b6cd311
+/usr/bin/make -j1  O=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat HOSTCC="/usr/bin/gcc" HOSTCXX="/usr/bin/g++" syncconfig
+  GEN     /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/Makefile
+v0.122.tar.gz: OK (sha256: f3128a5b55ce047a908eb538064d4076b5f668be094b7a3128f4b44b83e0fc24)
+[7m>>> sugar3 0.122 Extracting[27m
+gzip -d -c /home/redacted/Build/Apps/buildroot/dl/sugar3/v0.122.tar.gz | tar --strip-components=1 -C /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar3-0.122   -xf -
+[7m>>> sugar3 0.122 Patching[27m
+
+Applying 0001-Load-View-Source-View-Help-and-the-keyboard-module-when-used.patch using patch: 
+patching file src/jarabe/main.py
+patching file src/jarabe/view/palettes.py
+patching file src/jarabe/view/viewhelp.py
+
+Applying 0002-Set-the-brightness-without-pkexec-when-the-user-may.patch using patch: 
+patching file src/jarabe/model/brightness.py
+
+Applying 0003-Make-the-profile-with-a-key-type-OpenSSH-still-has.patch using patch: 
+patching file bin/sugar.in
+patching file src/jarabe/intro/window.py
+
+Applying 0004-Call-res_init-instead-of-the-glibc-internal-__res_init.patch using patch: 
+patching file src/jarabe/model/network.py
+
+Applying 0005-Journal-title-edit-reversible-and-dblclick-activates.patch using patch: 
+patching file src/jarabe/journal/journalactivity.py
+patching file src/jarabe/journal/listview.py
+
+Applying 0006-Close-the-key-dialog-when-NM-cancels-the-secrets-request.patch using patch: 
+patching file src/jarabe/desktop/keydialog.py
+patching file src/jarabe/model/network.py
+
+Applying 0007-Close-the-key-dialog-when-nobody-answers-it-in-time.patch using patch: 
+patching file src/jarabe/model/network.py
+
+Applying 0008-Don-t-crash-resuming-an-activity-that-is-still-starting.patch using patch: 
+patching file src/jarabe/journal/misc.py
+
+Applying 0009-Bind-the-XO-1-brightness-keys-F9-and-F10.patch using patch: 
+patching file extensions/globalkey/brightness.py
+
+Applying 0010-Log-the-bundle-id-not-an-unbound-mime_type.patch using patch: 
+patching file src/jarabe/journal/bundlelauncher.py
+
+Applying 0011-Don-t-start-a-second-instance-while-the-first-launch-is-still-registering.patch using patch: 
+patching file src/jarabe/journal/misc.py
+
+Applying 0012-Power-off-through-logind-then-ConsoleKit-then-xo-power-never-a-silent-dead-end.patch using patch: 
+patching file src/jarabe/model/session.py
+
+Applying 0013-Restore-the-mute-switch-with-the-volume-so-the-XO-does-not-boot-silent.patch using patch: 
+patching file src/jarabe/model/sound.py
+
+Applying 0015-Go-back-to-the-list-when-a-settings-page-fails.patch using patch: 
+patching file src/jarabe/controlpanel/gui.py
+
+Applying 0016-Hide-Software-Update-until-it-can-work.patch using patch: 
+patching file extensions/cpsection/updater/__init__.py
+
+Applying 0017-Give-a-newly-added-language-row-its-locale-code.patch using patch: 
+patching file extensions/cpsection/language/view.py
+[7m>>> sugar3 0.122 Updating config.sub and config.guess[27m
+for file in config.guess config.sub; do for i in $(find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar3-0.122 -name $file); do cp support/gnuconfig/$file $i; done; done
+[7m>>> sugar3 0.122 Configuring[27m
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar3-0.122//m4
+cd /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar3-0.122/ && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/intltoolize --force
+You should add the contents of '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/share/aclocal/intltool.m4' to 'aclocal.m4'.
+[7m>>> sugar3 0.122 Autoreconfiguring[27m
+You should update your 'aclocal.m4' by running aclocal.
+configure.ac:25: warning: The macro 'GLIB_GNU_GETTEXT' is obsolete.
+configure.ac:25: You should run autoupdate.
+aclocal.m4:774: GLIB_GNU_GETTEXT is expanded from...
+aclocal.m4:874: AM_GLIB_GNU_GETTEXT is expanded from...
+configure.ac:25: the top level
+configure.ac:25: warning: The macro 'AC_TRY_LINK' is obsolete.
+configure.ac:25: You should run autoupdate.
+./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
+lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+aclocal.m4:459: GLIB_LC_MESSAGES is expanded from...
+aclocal.m4:774: GLIB_GNU_GETTEXT is expanded from...
+aclocal.m4:874: AM_GLIB_GNU_GETTEXT is expanded from...
+configure.ac:25: the top level
+configure.ac:25: warning: The macro 'AC_TRY_LINK' is obsolete.
+configure.ac:25: You should run autoupdate.
+./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
+lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+./lib/autoconf/general.m4:2270: AC_CACHE_CHECK is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+./lib/autoconf/headers.m4:89: _AC_CHECK_HEADER_COMPILE is expanded from...
+./lib/autoconf/headers.m4:56: AC_CHECK_HEADER is expanded from...
+aclocal.m4:558: GLIB_WITH_NLS is expanded from...
+aclocal.m4:774: GLIB_GNU_GETTEXT is expanded from...
+aclocal.m4:874: AM_GLIB_GNU_GETTEXT is expanded from...
+configure.ac:25: the top level
+configure.ac:25: warning: The macro 'AC_TRY_LINK' is obsolete.
+configure.ac:25: You should run autoupdate.
+./lib/autoconf/general.m4:2918: AC_TRY_LINK is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+./lib/autoconf/headers.m4:89: _AC_CHECK_HEADER_COMPILE is expanded from...
+./lib/autoconf/headers.m4:56: AC_CHECK_HEADER is expanded from...
+aclocal.m4:558: GLIB_WITH_NLS is expanded from...
+aclocal.m4:774: GLIB_GNU_GETTEXT is expanded from...
+aclocal.m4:874: AM_GLIB_GNU_GETTEXT is expanded from...
+configure.ac:25: the top level
+configure.ac:25: warning: The macro 'AC_OUTPUT_COMMANDS' is obsolete.
+configure.ac:25: You should run autoupdate.
+./lib/autoconf/status.m4:1025: AC_OUTPUT_COMMANDS is expanded from...
+aclocal.m4:558: GLIB_WITH_NLS is expanded from...
+aclocal.m4:774: GLIB_GNU_GETTEXT is expanded from...
+aclocal.m4:874: AM_GLIB_GNU_GETTEXT is expanded from...
+configure.ac:25: the top level
+configure.ac:25: installing './compile'
+configure.ac:11: installing './install-sh'
+configure.ac:11: installing './missing'
+extensions/cpsection/Makefile.am:5: installing './py-compile'
+[7m>>> sugar3 0.122 Patching libtool[27m
+(cd /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar3-0.122/ && rm -rf config.cache && GIT_DIR=. PATH="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin:/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin:/usr/local/bin:/usr/bin:/bin:/usr/games" AR="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc-ar" AS="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-as" LD="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-ld" NM="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc-nm" CC="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc" GCC="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc" CPP="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-cpp" CXX="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-g++" FC="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gfortran" F77="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gfortran" RANLIB="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc-ranlib" READELF="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-readelf" STRIP="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-strip" OBJCOPY="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-objcopy" OBJDUMP="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-objdump" AR_FOR_BUILD="/usr/bin/ar" AS_FOR_BUILD="/usr/bin/as" CC_FOR_BUILD="/usr/bin/gcc" GCC_FOR_BUILD="/usr/bin/gcc" CXX_FOR_BUILD="/usr/bin/g++" LD_FOR_BUILD="/usr/bin/ld" CPPFLAGS_FOR_BUILD="-I/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/include" CFLAGS_FOR_BUILD="-O2 -I/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/include" CXXFLAGS_FOR_BUILD="-O2 -I/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/include" LDFLAGS_FOR_BUILD="-L/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/lib -Wl,-rpath,/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/lib" FCFLAGS_FOR_BUILD="" DEFAULT_ASSEMBLER="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-as" DEFAULT_LINKER="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-ld" CPPFLAGS="-D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64" CFLAGS="-D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64  -O2 -g0 " CXXFLAGS="-D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64  -O2 -g0 " LDFLAGS=" -ztext" FCFLAGS=" -O2 -g0" FFLAGS=" -O2 -g0" PKG_CONFIG="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/pkg-config" STAGING_DIR="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot" INTLTOOL_PERL=/usr/bin/perl ac_cv_lbl_unaligned_fail=no ac_cv_func_mmap_fixed_mapped=yes ac_cv_func_memcmp_working=yes ac_cv_have_decl_malloc=yes gl_cv_func_malloc_0_nonnull=yes ac_cv_func_malloc_0_nonnull=yes ac_cv_func_calloc_0_nonnull=yes ac_cv_func_realloc_0_nonnull=yes lt_cv_sys_lib_search_path_spec="" ac_cv_c_bigendian=no gt_cv_func_gnugettext1_libc=yes gt_cv_func_gnugettext2_libc=yes PYTHON=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/python3 PYTHON_INCLUDES="-I/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot/usr/include/python3.14" PYTHON_LIBS="-L/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot/usr/lib -lpython3.14" am_cv_python_platform=linux am_cv_python_pythondir=/usr/lib/python3.14/site-packages am_cv_python_pyexecdir=/usr/lib/python3.14/site-packages CPPFLAGS="-D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot/usr/include/python3.14" CONFIG_SITE=/dev/null ./configure --target=i586-buildroot-linux-musl --host=i586-buildroot-linux-musl --build=x86_64-pc-linux-gnu --prefix=/usr --exec-prefix=/usr --sysconfdir=/etc --localstatedir=/var --program-prefix="" --disable-gtk-doc --disable-gtk-doc-html --disable-doc --disable-docs --disable-documentation --with-xmlto=no --with-fop=no --disable-dependency-tracking --enable-ipv6 --disable-nls --disable-static --enable-shared   )
+configure: WARNING: unrecognized options: --disable-gtk-doc, --disable-gtk-doc-html, --disable-doc, --disable-docs, --disable-documentation, --with-xmlto, --with-fop, --enable-ipv6, --disable-static, --enable-shared
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for i586-buildroot-linux-musl-strip... /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-strip
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether to enable maintainer-specific portions of Makefiles... no
+checking for python version... 3.14
+checking for python platform... (cached) linux
+checking for GNU default python prefix... ${prefix}
+checking for GNU default python exec_prefix... ${exec_prefix}
+checking for python script directory (pythondir)... (cached) /usr/lib/python3.14/site-packages
+checking for python extension module directory (pyexecdir)... (cached) /usr/lib/python3.14/site-packages
+empy found
+checking pkg-config is at least version 0.9.0... yes
+checking for gtk+-3.0... yes
+checking whether NLS is requested... no
+checking for intltool >= 0.35.0... 0.51.0 found
+checking for intltool-update... /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/intltool-update
+checking for intltool-merge... /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/intltool-merge
+checking for intltool-extract... /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/intltool-extract
+checking for xgettext... /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/xgettext
+checking for msgmerge... /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgmerge
+checking for msgfmt... /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt
+checking for gmsgfmt... /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt
+checking for perl... /usr/bin/perl
+checking for perl >= 5.8.1... 5.42.3
+checking for XML::Parser... ok
+checking whether make supports the include directive... yes (GNU style)
+checking for i586-buildroot-linux-musl-gcc... /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc accepts -g... yes
+checking for /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc option to enable C11 features... none needed
+checking whether /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc understands -c and -o together... yes
+checking dependency style of /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc... none
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for locale.h... yes
+checking for LC_MESSAGES... yes
+checking for CFPreferencesCopyAppValue... no
+checking for CFLocaleCopyCurrent... no
+checking for libintl.h... yes
+checking for ngettext in libc... yes
+checking for dgettext in libc... yes
+checking for bind_textdomain_codeset... yes
+checking for msgfmt... (cached) /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt
+checking for dcgettext... yes
+checking if msgfmt accepts -c... yes
+checking for gmsgfmt... (cached) /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt
+checking for xgettext... (cached) /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/xgettext
+checking pkg-config is at least version 0.16... yes
+checking for glib-compile-schemas... /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/glib-compile-schemas
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating bin/Makefile
+config.status: creating bin/sugar
+config.status: creating data/icons/Makefile
+config.status: creating data/Makefile
+config.status: creating extensions/cpsection/aboutcomputer/Makefile
+config.status: creating extensions/cpsection/aboutme/Makefile
+config.status: creating extensions/cpsection/background/Makefile
+config.status: creating extensions/cpsection/backup/Makefile
+config.status: creating extensions/cpsection/backup/backends/Makefile
+config.status: creating extensions/cpsection/datetime/Makefile
+config.status: creating extensions/cpsection/frame/Makefile
+config.status: creating extensions/cpsection/keyboard/Makefile
+config.status: creating extensions/cpsection/language/Makefile
+config.status: creating extensions/cpsection/modemconfiguration/Makefile
+config.status: creating extensions/cpsection/Makefile
+config.status: creating extensions/cpsection/network/Makefile
+config.status: creating extensions/cpsection/power/Makefile
+config.status: creating extensions/cpsection/updater/Makefile
+config.status: creating extensions/cpsection/webaccount/services/Makefile
+config.status: creating extensions/cpsection/webaccount/Makefile
+config.status: creating extensions/deviceicon/Makefile
+config.status: creating extensions/globalkey/Makefile
+config.status: creating extensions/webservice/Makefile
+config.status: creating extensions/Makefile
+config.status: creating Makefile
+config.status: creating po/Makefile.in
+config.status: creating src/jarabe/config.py
+config.status: creating src/jarabe/controlpanel/Makefile
+config.status: creating src/jarabe/desktop/Makefile
+config.status: creating src/jarabe/frame/Makefile
+config.status: creating src/jarabe/intro/Makefile
+config.status: creating src/jarabe/journal/Makefile
+config.status: creating src/jarabe/Makefile
+config.status: creating src/jarabe/model/Makefile
+config.status: creating src/jarabe/model/update/Makefile
+config.status: creating src/jarabe/util/Makefile
+config.status: creating src/jarabe/util/telepathy/Makefile
+config.status: creating src/jarabe/view/Makefile
+config.status: creating src/jarabe/webservice/Makefile
+config.status: creating src/Makefile
+config.status: executing depfiles commands
+config.status: executing default-1 commands
+config.status: executing po/stamp-it commands
+configure: WARNING: unrecognized options: --disable-gtk-doc, --disable-gtk-doc-html, --disable-doc, --disable-docs, --disable-documentation, --with-xmlto, --with-fop, --enable-ipv6, --disable-static, --enable-shared
+[7m>>> sugar3 0.122 Building[27m
+GIT_DIR=. PATH="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin:/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin:/usr/local/bin:/usr/bin:/bin:/usr/games"  /usr/bin/make -j4  -C /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar3-0.122/
+Making all in bin
+make[3]: Nothing to be done for 'all'.
+Making all in data
+Making all in icons
+make[4]: Nothing to be done for 'all'.
+LC_ALL=C /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/intltool-merge  -x -u -c ../po/.intltool-merge-cache ../po sugar.xml.in sugar.xml
+sed -e "s|\@bindir\@|/usr/bin|g" org.sugar.brightness.policy.in > org.sugar.brightness.policy
+sed -e "s|\@bindir\@|/usr/bin|g" org.sugar.serial-number.policy.in > org.sugar.serial-number.policy
+python3 -m em -D scaling=\'72\' ./gtkrc.em > \
+	../data/sugar-72.gtkrc
+python3 -m em -D scaling=\'100\' ./gtkrc.em > \
+	../data/sugar-100.gtkrc
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/glib-compile-schemas --strict --dry-run  --schema-file=org.sugarlabs.gschema.xml && mkdir -p . && touch org.sugarlabs.gschema.valid
+Generating and caching the translation database
+Merging translations into sugar.xml.
+CREATED sugar.xml
+Making all in po
+file=`echo ach | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ach.po
+file=`echo af | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file af.po
+file=`echo am | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file am.po
+file=`echo an | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file an.po
+file=`echo ar | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ar.po
+file=`echo ayc | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ayc.po
+file=`echo be | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file be.po
+file=`echo be@latin | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file be@latin.po
+file=`echo bg | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file bg.po
+file=`echo bi | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file bi.po
+file=`echo bn | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file bn.po
+file=`echo bn_IN | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file bn_IN.po
+file=`echo br | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file br.po
+file=`echo bs | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file bs.po
+file=`echo ca | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ca.po
+file=`echo cs | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file cs.po
+file=`echo cy | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file cy.po
+file=`echo da | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file da.po
+file=`echo de | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file de.po
+file=`echo dz | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file dz.po
+file=`echo el | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file el.po
+file=`echo en | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file en.po
+file=`echo en_GB | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file en_GB.po
+file=`echo eo | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file eo.po
+file=`echo es | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file es.po
+file=`echo eu | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file eu.po
+file=`echo fa | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file fa.po
+file=`echo ff | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ff.po
+file=`echo fi | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file fi.po
+file=`echo fil | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file fil.po
+file=`echo fr | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file fr.po
+file=`echo fy | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file fy.po
+file=`echo gl | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file gl.po
+file=`echo gn | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file gn.po
+file=`echo gu | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file gu.po
+file=`echo gug | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file gug.po
+file=`echo ha | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ha.po
+file=`echo he | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file he.po
+file=`echo hi | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file hi.po
+file=`echo hr | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file hr.po
+file=`echo ht | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ht.po
+file=`echo hu | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file hu.po
+file=`echo hus | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file hus.po
+file=`echo hy | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file hy.po
+file=`echo ibo | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ibo.po
+file=`echo id | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file id.po
+file=`echo ig | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ig.po
+file=`echo is | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file is.po
+file=`echo it | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file it.po
+file=`echo ja | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ja.po
+file=`echo km | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file km.po
+file=`echo kn | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file kn.po
+file=`echo ko | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ko.po
+file=`echo kos | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file kos.po
+file=`echo ku | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ku.po
+file=`echo lg | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file lg.po
+file=`echo lt | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file lt.po
+file=`echo lv | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file lv.po
+file=`echo mg | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file mg.po
+file=`echo mi | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file mi.po
+file=`echo miq | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file miq.po
+file=`echo mk | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file mk.po
+file=`echo ml | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ml.po
+file=`echo mn | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file mn.po
+file=`echo mr | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file mr.po
+file=`echo ms | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ms.po
+file=`echo mvo | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file mvo.po
+file=`echo nah | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file nah.po
+file=`echo nb | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file nb.po
+file=`echo ne | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ne.po
+file=`echo nl | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file nl.po
+file=`echo nn | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file nn.po
+file=`echo pa | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file pa.po
+file=`echo pap | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file pap.po
+file=`echo pbs | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file pbs.po
+file=`echo pl | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file pl.po
+file=`echo ps | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ps.po
+file=`echo pt | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file pt.po
+file=`echo pt_BR | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file pt_BR.po
+file=`echo quz | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file quz.po
+file=`echo ro | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ro.po
+file=`echo ru | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ru.po
+file=`echo rw | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file rw.po
+file=`echo si | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file si.po
+file=`echo sk | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file sk.po
+file=`echo sl | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file sl.po
+file=`echo sm | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file sm.po
+file=`echo son | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file son.po
+file=`echo sq | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file sq.po
+file=`echo sr | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file sr.po
+file=`echo st | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file st.po
+file=`echo sv | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file sv.po
+file=`echo sw | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file sw.po
+file=`echo ta | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ta.po
+file=`echo te | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file te.po
+file=`echo th | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file th.po
+file=`echo to | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file to.po
+file=`echo tr | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file tr.po
+file=`echo tzm | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file tzm.po
+file=`echo ug | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ug.po
+file=`echo uk | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file uk.po
+file=`echo ur | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file ur.po
+file=`echo vi | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file vi.po
+file=`echo yo | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file yo.po
+file=`echo zh_CN | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file zh_CN.po
+file=`echo zh_TW | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file zh_TW.po
+file=`echo zu | sed 's,.*/,,'`.gmo \
+  && rm -f $file && /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/msgfmt -o $file zu.po
+Making all in src
+Making all in jarabe
+Making all in controlpanel
+make[5]: Nothing to be done for 'all'.
+Making all in desktop
+make[5]: Nothing to be done for 'all'.
+Making all in frame
+make[5]: Nothing to be done for 'all'.
+Making all in journal
+make[5]: Nothing to be done for 'all'.
+Making all in model
+Making all in update
+make[6]: Nothing to be done for 'all'.
+make[6]: Nothing to be done for 'all-am'.
+Making all in view
+make[5]: Nothing to be done for 'all'.
+Making all in intro
+make[5]: Nothing to be done for 'all'.
+Making all in util
+Making all in telepathy
+make[6]: Nothing to be done for 'all'.
+make[6]: Nothing to be done for 'all-am'.
+Making all in webservice
+make[5]: Nothing to be done for 'all'.
+make[5]: Nothing to be done for 'all-am'.
+make[4]: Nothing to be done for 'all-am'.
+Making all in extensions
+Making all in cpsection
+Making all in aboutme
+make[5]: Nothing to be done for 'all'.
+Making all in aboutcomputer
+make[5]: Nothing to be done for 'all'.
+Making all in background
+make[5]: Nothing to be done for 'all'.
+Making all in backup
+Making all in backends
+make[6]: Nothing to be done for 'all'.
+make[6]: Nothing to be done for 'all-am'.
+Making all in datetime
+make[5]: Nothing to be done for 'all'.
+Making all in frame
+make[5]: Nothing to be done for 'all'.
+Making all in keyboard
+make[5]: Nothing to be done for 'all'.
+Making all in language
+make[5]: Nothing to be done for 'all'.
+Making all in modemconfiguration
+make[5]: Nothing to be done for 'all'.
+Making all in network
+make[5]: Nothing to be done for 'all'.
+Making all in power
+make[5]: Nothing to be done for 'all'.
+Making all in updater
+make[5]: Nothing to be done for 'all'.
+Making all in webaccount
+Making all in services
+make[7]: Nothing to be done for 'all-am'.
+make[6]: Nothing to be done for 'all-am'.
+make[5]: Nothing to be done for 'all-am'.
+Making all in deviceicon
+make[4]: Nothing to be done for 'all'.
+Making all in globalkey
+make[4]: Nothing to be done for 'all'.
+Making all in webservice
+make[5]: Nothing to be done for 'all-am'.
+make[4]: Nothing to be done for 'all-am'.
+make[3]: Nothing to be done for 'all-am'.
+[7m>>> sugar3 0.122 Installing to target[27m
+GIT_DIR=. PATH="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin:/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin:/usr/local/bin:/usr/bin:/bin:/usr/games"  /usr/bin/make -j4 DESTDIR=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target install -C /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar3-0.122/
+Making install in bin
+make[4]: Nothing to be done for 'install-data-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/bin'
+ /usr/bin/install -c sugar sugar-serial-number-helper sugar-backlight-helper sugar-backlight-setup sugar-control-panel sugar-install-bundle sugar-erase-bundle sugar-launch '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/bin'
+Making install in data
+Making install in icons
+make[5]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/data/icons'
+ /usr/bin/install -c -m 644 module-about_me.svg module-about_my_computer.svg module-date_and_time.svg module-frame.svg module-keyboard.svg module-language.svg module-modemconfiguration.svg module-network.svg module-power.svg module-updater.svg module-webaccount.svg '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/data/icons'
+make[5]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/mime/packages'
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/dbus-1/system.d/'
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/data'
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/polkit-1/actions'
+ /usr/bin/install -c -m 644 sugar.xml '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/mime/packages'
+ /usr/bin/install -c -m 644 activities.hidden group-labels.defaults ISO-639-2_utf-8.txt kbdconfig mime.defaults GPLv3 sugar-72.gtkrc sugar-100.gtkrc '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/data'
+ /usr/bin/install -c -m 644 org.sugar.brightness.policy org.sugar.serial-number.policy '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/polkit-1/actions'
+ /usr/bin/install -c -m 644 nm-user-settings.conf '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/dbus-1/system.d/'
+if test -n "org.sugarlabs.gschema.xml"; then \
+	test -z "/usr/share/glib-2.0/schemas" || /usr/bin/mkdir -p "/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/glib-2.0/schemas"; \
+	/usr/bin/install -c -m 644 org.sugarlabs.gschema.xml "/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/glib-2.0/schemas"; \
+	test -n "/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target" || /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/glib-compile-schemas /usr/share/glib-2.0/schemas; \
+fi
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/xsessions'
+ /usr/bin/install -c -m 644 sugar.desktop '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/xsessions'
+/usr/bin/make  install-data-hook
+if [ -z "$DESTDIR" ]; then \
+	update-mime-database "/usr/share/mime"; \
+fi
+Making install in po
+linguas="ach af am an ar ayc be be@latin bg bi bn bn_IN br bs ca cs cy da de dz el en en_GB eo es eu fa ff fi fil fr fy gl gn gu gug ha he hi hr ht hu hus hy ibo id ig is it ja km kn ko kos ku lg lt lv mg mi miq mk ml mn mr ms mvo nah nb ne nl nn pa pap pbs pl ps pt pt_BR quz ro ru rw si sk sl sm son sq sr st sv sw ta te th to tr tzm ug uk ur vi yo zh_CN zh_TW zu "; \
+for lang in $linguas; do \
+  dir=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/$lang/LC_MESSAGES; \
+  /bin/bash /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/sugar3-0.122/install-sh -d $dir; \
+  if test -r $lang.gmo; then \
+    /usr/bin/install -c -m 644 $lang.gmo $dir/sugar.mo; \
+    echo "installing $lang.gmo as $dir/sugar.mo"; \
+  else \
+    /usr/bin/install -c -m 644 ./$lang.gmo $dir/sugar.mo; \
+    echo "installing ./$lang.gmo as" \
+	 "$dir/sugar.mo"; \
+  fi; \
+  if test -r $lang.gmo.m; then \
+    /usr/bin/install -c -m 644 $lang.gmo.m $dir/sugar.mo.m; \
+    echo "installing $lang.gmo.m as $dir/sugar.mo.m"; \
+  else \
+    if test -r ./$lang.gmo.m ; then \
+      /usr/bin/install -c -m 644 ./$lang.gmo.m \
+	$dir/sugar.mo.m; \
+      echo "installing ./$lang.gmo.m as" \
+	   "$dir/sugar.mo.m"; \
+    else \
+      true; \
+    fi; \
+  fi; \
+done
+installing ach.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ach/LC_MESSAGES/sugar.mo
+installing af.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/af/LC_MESSAGES/sugar.mo
+installing am.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/am/LC_MESSAGES/sugar.mo
+installing an.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/an/LC_MESSAGES/sugar.mo
+installing ar.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ar/LC_MESSAGES/sugar.mo
+installing ayc.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ayc/LC_MESSAGES/sugar.mo
+installing be.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/be/LC_MESSAGES/sugar.mo
+installing be@latin.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/be@latin/LC_MESSAGES/sugar.mo
+installing bg.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/bg/LC_MESSAGES/sugar.mo
+installing bi.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/bi/LC_MESSAGES/sugar.mo
+installing bn.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/bn/LC_MESSAGES/sugar.mo
+installing bn_IN.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/bn_IN/LC_MESSAGES/sugar.mo
+installing br.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/br/LC_MESSAGES/sugar.mo
+installing bs.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/bs/LC_MESSAGES/sugar.mo
+installing ca.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ca/LC_MESSAGES/sugar.mo
+installing cs.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/cs/LC_MESSAGES/sugar.mo
+installing cy.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/cy/LC_MESSAGES/sugar.mo
+installing da.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/da/LC_MESSAGES/sugar.mo
+installing de.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/de/LC_MESSAGES/sugar.mo
+installing dz.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/dz/LC_MESSAGES/sugar.mo
+installing el.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/el/LC_MESSAGES/sugar.mo
+installing en.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/en/LC_MESSAGES/sugar.mo
+installing en_GB.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/en_GB/LC_MESSAGES/sugar.mo
+installing eo.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/eo/LC_MESSAGES/sugar.mo
+installing es.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/es/LC_MESSAGES/sugar.mo
+installing eu.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/eu/LC_MESSAGES/sugar.mo
+installing fa.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/fa/LC_MESSAGES/sugar.mo
+installing ff.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ff/LC_MESSAGES/sugar.mo
+installing fi.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/fi/LC_MESSAGES/sugar.mo
+installing fil.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/fil/LC_MESSAGES/sugar.mo
+installing fr.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/fr/LC_MESSAGES/sugar.mo
+installing fy.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/fy/LC_MESSAGES/sugar.mo
+installing gl.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/gl/LC_MESSAGES/sugar.mo
+installing gn.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/gn/LC_MESSAGES/sugar.mo
+installing gu.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/gu/LC_MESSAGES/sugar.mo
+installing gug.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/gug/LC_MESSAGES/sugar.mo
+installing ha.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ha/LC_MESSAGES/sugar.mo
+installing he.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/he/LC_MESSAGES/sugar.mo
+installing hi.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/hi/LC_MESSAGES/sugar.mo
+installing hr.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/hr/LC_MESSAGES/sugar.mo
+installing ht.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ht/LC_MESSAGES/sugar.mo
+installing hu.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/hu/LC_MESSAGES/sugar.mo
+installing hus.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/hus/LC_MESSAGES/sugar.mo
+installing hy.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/hy/LC_MESSAGES/sugar.mo
+installing ibo.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ibo/LC_MESSAGES/sugar.mo
+installing id.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/id/LC_MESSAGES/sugar.mo
+installing ig.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ig/LC_MESSAGES/sugar.mo
+installing is.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/is/LC_MESSAGES/sugar.mo
+installing it.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/it/LC_MESSAGES/sugar.mo
+installing ja.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ja/LC_MESSAGES/sugar.mo
+installing km.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/km/LC_MESSAGES/sugar.mo
+installing kn.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/kn/LC_MESSAGES/sugar.mo
+installing ko.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ko/LC_MESSAGES/sugar.mo
+installing kos.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/kos/LC_MESSAGES/sugar.mo
+installing ku.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ku/LC_MESSAGES/sugar.mo
+installing lg.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/lg/LC_MESSAGES/sugar.mo
+installing lt.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/lt/LC_MESSAGES/sugar.mo
+installing lv.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/lv/LC_MESSAGES/sugar.mo
+installing mg.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/mg/LC_MESSAGES/sugar.mo
+installing mi.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/mi/LC_MESSAGES/sugar.mo
+installing miq.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/miq/LC_MESSAGES/sugar.mo
+installing mk.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/mk/LC_MESSAGES/sugar.mo
+installing ml.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ml/LC_MESSAGES/sugar.mo
+installing mn.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/mn/LC_MESSAGES/sugar.mo
+installing mr.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/mr/LC_MESSAGES/sugar.mo
+installing ms.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ms/LC_MESSAGES/sugar.mo
+installing mvo.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/mvo/LC_MESSAGES/sugar.mo
+installing nah.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/nah/LC_MESSAGES/sugar.mo
+installing nb.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/nb/LC_MESSAGES/sugar.mo
+installing ne.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ne/LC_MESSAGES/sugar.mo
+installing nl.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/nl/LC_MESSAGES/sugar.mo
+installing nn.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/nn/LC_MESSAGES/sugar.mo
+installing pa.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/pa/LC_MESSAGES/sugar.mo
+installing pap.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/pap/LC_MESSAGES/sugar.mo
+installing pbs.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/pbs/LC_MESSAGES/sugar.mo
+installing pl.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/pl/LC_MESSAGES/sugar.mo
+installing ps.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ps/LC_MESSAGES/sugar.mo
+installing pt.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/pt/LC_MESSAGES/sugar.mo
+installing pt_BR.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/pt_BR/LC_MESSAGES/sugar.mo
+installing quz.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/quz/LC_MESSAGES/sugar.mo
+installing ro.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ro/LC_MESSAGES/sugar.mo
+installing ru.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ru/LC_MESSAGES/sugar.mo
+installing rw.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/rw/LC_MESSAGES/sugar.mo
+installing si.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/si/LC_MESSAGES/sugar.mo
+installing sk.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/sk/LC_MESSAGES/sugar.mo
+installing sl.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/sl/LC_MESSAGES/sugar.mo
+installing sm.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/sm/LC_MESSAGES/sugar.mo
+installing son.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/son/LC_MESSAGES/sugar.mo
+installing sq.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/sq/LC_MESSAGES/sugar.mo
+installing sr.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/sr/LC_MESSAGES/sugar.mo
+installing st.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/st/LC_MESSAGES/sugar.mo
+installing sv.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/sv/LC_MESSAGES/sugar.mo
+installing sw.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/sw/LC_MESSAGES/sugar.mo
+installing ta.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ta/LC_MESSAGES/sugar.mo
+installing te.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/te/LC_MESSAGES/sugar.mo
+installing th.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/th/LC_MESSAGES/sugar.mo
+installing to.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/to/LC_MESSAGES/sugar.mo
+installing tr.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/tr/LC_MESSAGES/sugar.mo
+installing tzm.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/tzm/LC_MESSAGES/sugar.mo
+installing ug.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ug/LC_MESSAGES/sugar.mo
+installing uk.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/uk/LC_MESSAGES/sugar.mo
+installing ur.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/ur/LC_MESSAGES/sugar.mo
+installing vi.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/vi/LC_MESSAGES/sugar.mo
+installing yo.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/yo/LC_MESSAGES/sugar.mo
+installing zh_CN.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/zh_CN/LC_MESSAGES/sugar.mo
+installing zh_TW.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/zh_TW/LC_MESSAGES/sugar.mo
+installing zu.gmo as /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale/zu/LC_MESSAGES/sugar.mo
+Making install in src
+Making install in jarabe
+Making install in controlpanel
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/controlpanel'
+ /usr/bin/install -c -m 644 __init__.py cmd.py gui.py inlinealert.py sectionview.py toolbar.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/controlpanel'
+Byte-compiling python modules...
+__init__.pycmd.pygui.pyinlinealert.pysectionview.pytoolbar.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pycmd.pygui.pyinlinealert.pysectionview.pytoolbar.py
+Making install in desktop
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/desktop'
+ /usr/bin/install -c -m 644 __init__.py activitieslist.py activitychooser.py favoritesview.py favoriteslayout.py friendview.py grid.py groupbox.py homebox.py homebackgroundbox.py homewindow.py keydialog.py meshbox.py networkviews.py schoolserver.py snowflakelayout.py transitionbox.py viewcontainer.py viewtoolbar.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/desktop'
+Byte-compiling python modules...
+__init__.pyactivitieslist.pyactivitychooser.pyfavoritesview.pyfavoriteslayout.pyfriendview.pygrid.pygroupbox.pyhomebox.pyhomebackgroundbox.pyhomewindow.pykeydialog.pymeshbox.pynetworkviews.pyschoolserver.pysnowflakelayout.pytransitionbox.pyviewcontainer.pyviewtoolbar.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pyactivitieslist.pyactivitychooser.pyfavoritesview.pyfavoriteslayout.pyfriendview.pygrid.pygroupbox.pyhomebox.pyhomebackgroundbox.pyhomewindow.pykeydialog.pymeshbox.pynetworkviews.pyschoolserver.pysnowflakelayout.pytransitionbox.pyviewcontainer.pyviewtoolbar.py
+Making install in frame
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/frame'
+ /usr/bin/install -c -m 644 __init__.py activitiestray.py clipboard.py clipboardicon.py clipboardmenu.py clipboardobject.py clipboardpanelwindow.py clipboardtray.py devicestray.py frameinvoker.py friendstray.py eventarea.py frame.py notification.py framewindow.py zoomtoolbar.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/frame'
+Byte-compiling python modules...
+__init__.pyactivitiestray.pyclipboard.pyclipboardicon.pyclipboardmenu.pyclipboardobject.pyclipboardpanelwindow.pyclipboardtray.pydevicestray.pyframeinvoker.pyfriendstray.pyeventarea.pyframe.pynotification.pyframewindow.pyzoomtoolbar.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pyactivitiestray.pyclipboard.pyclipboardicon.pyclipboardmenu.pyclipboardobject.pyclipboardpanelwindow.pyclipboardtray.pydevicestray.pyframeinvoker.pyfriendstray.pyeventarea.pyframe.pynotification.pyframewindow.pyzoomtoolbar.py
+Making install in journal
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/journal'
+ /usr/bin/install -c -m 644 __init__.py bundlelauncher.py detailview.py expandedentry.py iconview.py iconmodel.py journalactivity.py journalentrybundle.py journaltoolbox.py journalwindow.py keepicon.py listmodel.py listview.py misc.py modalalert.py model.py objectchooser.py projectview.py palettes.py volumestoolbar.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/journal'
+Byte-compiling python modules...
+__init__.pybundlelauncher.pydetailview.pyexpandedentry.pyiconview.pyiconmodel.pyjournalactivity.pyjournalentrybundle.pyjournaltoolbox.pyjournalwindow.pykeepicon.pylistmodel.pylistview.pymisc.pymodalalert.pymodel.pyobjectchooser.pyprojectview.pypalettes.pyvolumestoolbar.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pybundlelauncher.pydetailview.pyexpandedentry.pyiconview.pyiconmodel.pyjournalactivity.pyjournalentrybundle.pyjournaltoolbox.pyjournalwindow.pykeepicon.pylistmodel.pylistview.pymisc.pymodalalert.pymodel.pyobjectchooser.pyprojectview.pypalettes.pyvolumestoolbar.py
+Making install in model
+Making install in update
+make[7]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/model/update'
+ /usr/bin/install -c -m 644 aslo.py __init__.py microformat.py updater.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/model/update'
+Byte-compiling python modules...
+aslo.py__init__.pymicroformat.pyupdater.py
+Byte-compiling python modules (optimized versions) ...
+aslo.py__init__.pymicroformat.pyupdater.py
+make[7]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/model'
+ /usr/bin/install -c -m 644 adhoc.py __init__.py buddy.py bundleregistry.py brightness.py desktop.py filetransfer.py friends.py invites.py keyboard.py olpcmesh.py mimeregistry.py neighborhood.py network.py notifications.py shell.py screen.py screenshot.py session.py sound.py speech.py telepathyclient.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/model'
+Byte-compiling python modules...
+adhoc.py__init__.pybuddy.pybundleregistry.pybrightness.pydesktop.pyfiletransfer.pyfriends.pyinvites.pykeyboard.pyolpcmesh.pymimeregistry.pyneighborhood.pynetwork.pynotifications.pyshell.pyscreen.pyscreenshot.pysession.pysound.pyspeech.pytelepathyclient.py
+Byte-compiling python modules (optimized versions) ...
+adhoc.py__init__.pybuddy.pybundleregistry.pybrightness.pydesktop.pyfiletransfer.pyfriends.pyinvites.pykeyboard.pyolpcmesh.pymimeregistry.pyneighborhood.pynetwork.pynotifications.pyshell.pyscreen.pyscreenshot.pysession.pysound.pyspeech.pytelepathyclient.py
+Making install in view
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/view'
+ /usr/bin/install -c -m 644 __init__.py alerts.py buddyicon.py buddymenu.py cursortracker.py customizebundle.py gesturehandler.py keyhandler.py launcher.py palettes.py pulsingicon.py service.py tabbinghandler.py viewsource.py viewhelp.py viewhelp_webkit2.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/view'
+Byte-compiling python modules...
+__init__.pyalerts.pybuddyicon.pybuddymenu.pycursortracker.pycustomizebundle.pygesturehandler.pykeyhandler.pylauncher.pypalettes.py/usr/lib/python3.14/site-packages/jarabe/view/palettes.py:169: SyntaxWarning: 'return' in a 'finally' block
+pulsingicon.pyservice.pytabbinghandler.pyviewsource.pyviewhelp.pyviewhelp_webkit2.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pyalerts.pybuddyicon.pybuddymenu.pycursortracker.pycustomizebundle.pygesturehandler.pykeyhandler.pylauncher.pypalettes.pypulsingicon.pyservice.pytabbinghandler.pyviewsource.pyviewhelp.pyviewhelp_webkit2.py
+Making install in intro
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/intro'
+ /usr/bin/install -c -m 644 __init__.py agepicker.py colorpicker.py genderpicker.py window.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/intro'
+Byte-compiling python modules...
+__init__.pyagepicker.pycolorpicker.pygenderpicker.pywindow.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pyagepicker.pycolorpicker.pygenderpicker.pywindow.py
+Making install in util
+Making install in telepathy
+make[7]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/util/telepathy'
+ /usr/bin/install -c -m 644 __init__.py connection_watcher.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/util/telepathy'
+Byte-compiling python modules...
+__init__.pyconnection_watcher.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pyconnection_watcher.py
+make[7]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/util'
+ /usr/bin/install -c -m 644 __init__.py downloader.py httprange.py normalize.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/util'
+Byte-compiling python modules...
+__init__.pydownloader.pyhttprange.pynormalize.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pydownloader.pyhttprange.pynormalize.py
+Making install in webservice
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/webservice'
+ /usr/bin/install -c -m 644 __init__.py account.py accountsmanager.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe/webservice'
+Byte-compiling python modules...
+__init__.pyaccount.pyaccountsmanager.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pyaccount.pyaccountsmanager.py
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe'
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe'
+ /usr/bin/install -c -m 644 config.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe'
+ /usr/bin/install -c -m 644 __init__.py main.py apisocket.py testrunner.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14/site-packages/jarabe'
+Byte-compiling python modules...
+config.py
+Byte-compiling python modules...
+__init__.pymain.pyapisocket.pytestrunner.py
+Byte-compiling python modules (optimized versions) ...
+config.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pymain.pyapisocket.pytestrunner.py
+make[5]: Nothing to be done for 'install-exec-am'.
+make[5]: Nothing to be done for 'install-data-am'.
+Making install in extensions
+Making install in cpsection
+Making install in aboutme
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/aboutme'
+ /usr/bin/install -c -m 644 __init__.py model.py view.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/aboutme'
+Byte-compiling python modules...
+__init__.pymodel.pyview.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pymodel.pyview.py
+Making install in aboutcomputer
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/aboutcomputer'
+ /usr/bin/install -c -m 644 __init__.py model.py view.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/aboutcomputer'
+Byte-compiling python modules...
+__init__.pymodel.pyview.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pymodel.pyview.py
+Making install in background
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/background'
+ /usr/bin/install -c -m 644 __init__.py model.py view.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/background'
+Byte-compiling python modules...
+__init__.pymodel.pyview.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pymodel.pyview.py
+Making install in backup
+Making install in backends
+make[7]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/backup/backends'
+ /usr/bin/install -c -m 644 __init__.py volume.py backend_tools.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/backup/backends'
+Byte-compiling python modules...
+__init__.pyvolume.pybackend_tools.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pyvolume.pybackend_tools.py
+make[7]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/backup'
+ /usr/bin/install -c -m 644 __init__.py view.py model.py backupmanager.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/backup'
+Byte-compiling python modules...
+__init__.pyview.pymodel.pybackupmanager.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pyview.pymodel.pybackupmanager.py
+Making install in datetime
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/datetime'
+ /usr/bin/install -c -m 644 __init__.py model.py view.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/datetime'
+Byte-compiling python modules...
+__init__.pymodel.pyview.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pymodel.pyview.py
+Making install in frame
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/frame'
+ /usr/bin/install -c -m 644 __init__.py model.py view.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/frame'
+Byte-compiling python modules...
+__init__.pymodel.pyview.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pymodel.pyview.py
+Making install in keyboard
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/keyboard'
+ /usr/bin/install -c -m 644 __init__.py model.py view.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/keyboard'
+Byte-compiling python modules...
+__init__.pymodel.pyview.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pymodel.pyview.py
+Making install in language
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/language'
+ /usr/bin/install -c -m 644 __init__.py model.py view.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/language'
+Byte-compiling python modules...
+__init__.pymodel.pyview.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pymodel.pyview.py
+Making install in modemconfiguration
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/modemconfiguration'
+ /usr/bin/install -c -m 644 __init__.py model.py view.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/modemconfiguration'
+Byte-compiling python modules...
+__init__.pymodel.pyview.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pymodel.pyview.py
+Making install in network
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/network'
+ /usr/bin/install -c -m 644 __init__.py model.py view.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/network'
+Byte-compiling python modules...
+__init__.pymodel.pyview.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pymodel.pyview.py
+Making install in power
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/power'
+ /usr/bin/install -c -m 644 __init__.py model.py view.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/power'
+Byte-compiling python modules...
+__init__.pymodel.pyview.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pymodel.pyview.py
+Making install in updater
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/updater'
+ /usr/bin/install -c -m 644 __init__.py model.py view.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/updater'
+Byte-compiling python modules...
+__init__.pymodel.pyview.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pymodel.pyview.py
+Making install in webaccount
+Making install in services
+make[8]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/webaccount/services'
+ /usr/bin/install -c -m 644 __init__.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/webaccount/services'
+Byte-compiling python modules...
+__init__.py
+Byte-compiling python modules (optimized versions) ...
+__init__.py
+make[7]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/webaccount'
+ /usr/bin/install -c -m 644 __init__.py model.py view.py web_service.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection/webaccount'
+Byte-compiling python modules...
+__init__.pymodel.pyview.pyweb_service.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pymodel.pyview.pyweb_service.py
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection'
+ /usr/bin/install -c -m 644 __init__.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/cpsection'
+Byte-compiling python modules...
+__init__.py
+Byte-compiling python modules (optimized versions) ...
+__init__.py
+Making install in deviceicon
+make[5]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/deviceicon'
+ /usr/bin/install -c -m 644 __init__.py audio.py battery.py display.py frame.py network.py speech.py touchpad.py volume.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/deviceicon'
+Byte-compiling python modules...
+__init__.pyaudio.pybattery.pydisplay.pyframe.pynetwork.pyspeech.pytouchpad.pyvolume.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pyaudio.pybattery.pydisplay.pyframe.pynetwork.pyspeech.pytouchpad.pyvolume.py
+Making install in globalkey
+make[5]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/globalkey'
+ /usr/bin/install -c -m 644 __init__.py brightness.py screenshot.py speech.py viewsource.py viewhelp.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/globalkey'
+Byte-compiling python modules...
+__init__.pybrightness.pyscreenshot.pyspeech.pyviewsource.pyviewhelp.py
+Byte-compiling python modules (optimized versions) ...
+__init__.pybrightness.pyscreenshot.pyspeech.pyviewsource.pyviewhelp.py
+Making install in webservice
+make[6]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/webservice'
+ /usr/bin/install -c -m 644 __init__.py '/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/sugar/extensions/webservice'
+Byte-compiling python modules...
+__init__.py
+Byte-compiling python modules (optimized versions) ...
+__init__.py
+make[5]: Nothing to be done for 'install-exec-am'.
+make[5]: Nothing to be done for 'install-data-am'.
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+[7m>>>   Finalizing host directory[27m
+[7m>>>   Finalizing target directory[27m
+if [ -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/glib-2.0/schemas ]; then mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot/usr/share/glib-2.0/schemas && find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/glib-2.0/schemas -maxdepth 1 -type f \( -name '*.xml' -o -name '*.override' \) -exec install -m 0644 -t /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot/usr/share/glib-2.0/schemas {} + ; fi
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/etc/meson
+sed -e "s%@TARGET_CFLAGS@%'-D_LARGEFILE_SOURCE', '-D_LARGEFILE64_SOURCE', '-D_FILE_OFFSET_BITS=64', '-O2', '-g0'@PKG_TARGET_CFLAGS@%g" -e "s%@TARGET_LDFLAGS@%'-ztext'@PKG_TARGET_LDFLAGS@%g" -e "s%@TARGET_CXXFLAGS@%'-D_LARGEFILE_SOURCE', '-D_LARGEFILE64_SOURCE', '-D_FILE_OFFSET_BITS=64', '-O2', '-g0'@PKG_TARGET_CXXFLAGS@%g" -e "s%@TARGET_FCFLAGS@%'-O2', '-g0'@PKG_TARGET_FCFLAGS@%g"         -e "s%@TARGET_CC@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc%g" -e "s%@TARGET_CXX@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-g++%g" -e "s%@TARGET_AR@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc-ar%g" -e "s%@TARGET_FC@%/bin/false%g" -e "s%@TARGET_STRIP@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-strip%g" -e "s%@TARGET_ARCH@%x86%g" -e "s%@TARGET_CPU@%%g" -e "s%@TARGET_ENDIAN@%little%g" -e "s%@TARGET_FCFLAGS@%%g" -e "s%@TARGET_CFLAGS@%%g" -e "s%@TARGET_LDFLAGS@%%g" -e "s%@TARGET_CXXFLAGS@%%g" -e "s%@BR2_CMAKE@%/usr/bin/cmake%g" -e "s%@PKGCONF_HOST_BINARY@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/pkgconf%g" -e "s%@HOST_DIR@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host%g" -e "s%@STAGING_DIR@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot%g" -e "s%@STATIC@%false%g" /home/redacted/Build/Apps/buildroot/support/misc/cross-compilation.conf.in > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/etc/meson/cross-compilation.conf.in
+sed         -e "s%@TARGET_CC@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc%g" -e "s%@TARGET_CXX@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-g++%g" -e "s%@TARGET_AR@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-gcc-ar%g" -e "s%@TARGET_FC@%/bin/false%g" -e "s%@TARGET_STRIP@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-strip%g" -e "s%@TARGET_ARCH@%x86%g" -e "s%@TARGET_CPU@%%g" -e "s%@TARGET_ENDIAN@%little%g" -e "s%@TARGET_FCFLAGS@%'-O2', '-g0'%g" -e "s%@TARGET_CFLAGS@%'-D_LARGEFILE_SOURCE', '-D_LARGEFILE64_SOURCE', '-D_FILE_OFFSET_BITS=64', '-O2', '-g0'%g" -e "s%@TARGET_LDFLAGS@%'-ztext'%g" -e "s%@TARGET_CXXFLAGS@%'-D_LARGEFILE_SOURCE', '-D_LARGEFILE64_SOURCE', '-D_FILE_OFFSET_BITS=64', '-O2', '-g0'%g" -e "s%@BR2_CMAKE@%/usr/bin/cmake%g" -e "s%@PKGCONF_HOST_BINARY@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/pkgconf%g" -e "s%@HOST_DIR@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host%g" -e "s%@STAGING_DIR@%/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot%g" -e "s%@STATIC@%false%g" /home/redacted/Build/Apps/buildroot/support/misc/cross-compilation.conf.in > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/etc/meson/cross-compilation.conf
+/usr/bin/sed -i -e '/# GENERIC_SERIAL$/s~^.*#~tty2::respawn:/sbin/getty -L  tty2 0 vt100 #~' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/inittab
+/usr/bin/sed -i -e '/^#.*-o remount,rw \/$/s~^#\+~~' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/inittab
+if grep -q CONFIG_ASH=y /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/busybox-1.37.0/.config; then grep -qsE '^/bin/ash$' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/shells || echo "/bin/ash" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/shells; fi
+if grep -q CONFIG_HUSH=y /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/busybox-1.37.0/.config; then grep -qsE '^/bin/hush$' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/shells || echo "/bin/hush" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/shells; fi
+# Remove any existing certificates under /etc/ssl/certs
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/ssl/certs/*
+# Create symlinks to certificates under /etc/ssl/certs
+# and generate the bundle
+cd /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target ; for i in `find usr/share/ca-certificates -name "*.crt" | LC_COLLATE=C sort` ; do ln -sf ../../../$i etc/ssl/certs/`basename ${i} .crt`.pem ; cat $i ; done >/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/ca-certificates.crt
+# Create symlinks to the certificates by their hash values
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/c_rehash /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/ssl/certs
+Doing /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/ssl/certs
+# Install the certificates bundle
+/usr/bin/install -D -m 644 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/ca-certificates.crt /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/ssl/certs/ca-certificates.crt
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/udevadm hwdb --update --usr --root /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target
+find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share \( -iname "*.gir" -o -iname \*.rnc \) -delete
+rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/glib-2.0/schemas/*.xml /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/glib-2.0/schemas/*.dtd
+/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/glib-compile-schemas /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot/usr/share/glib-2.0/schemas --targetdir=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/glib-2.0/schemas
+Warning: Schema “org.gnome.system.locale” has path “/system/locale/”.  Paths starting with “/apps/”, “/desktop/” or “/system/” are deprecated.
+Warning: Schema “org.gnome.system.proxy” has path “/system/proxy/”.  Paths starting with “/apps/”, “/desktop/” or “/system/” are deprecated.
+Warning: Schema “org.gnome.system.proxy.http” has path “/system/proxy/http/”.  Paths starting with “/apps/”, “/desktop/” or “/system/” are deprecated.
+Warning: Schema “org.gnome.system.proxy.https” has path “/system/proxy/https/”.  Paths starting with “/apps/”, “/desktop/” or “/system/” are deprecated.
+Warning: Schema “org.gnome.system.proxy.ftp” has path “/system/proxy/ftp/”.  Paths starting with “/apps/”, “/desktop/” or “/system/” are deprecated.
+Warning: Schema “org.gnome.system.proxy.socks” has path “/system/proxy/socks/”.  Paths starting with “/apps/”, “/desktop/” or “/system/” are deprecated.
+[ ! -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/icons ] || find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/icons -maxdepth 1 -mindepth 1 -type d -exec /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/gtk-update-icon-cache {} \;
+gtk-update-icon-cache: No theme index file.
+gtk-update-icon-cache: No theme index file.
+PYTHONPATH="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/i586-buildroot-linux-musl/sysroot/usr/lib/python3.14/" /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/python3.14 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/python3-3.14.5/Lib/compileall.py -q -b -s /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target -p / /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14
+/usr/lib/python3.14/site-packages/jarabe/view/palettes.py:169: SyntaxWarning: 'return' in a 'finally' block
+find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14 -name '*.py'  -print0 | xargs -0 --no-run-if-empty rm -f
+find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/python3.14 -name '*.opt-1.pyc' -print0 -o -name '*.opt-2.pyc' -print0 | xargs -0 --no-run-if-empty rm -f
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc
+echo "xo" > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/hostname
+/usr/bin/sed -i -e '$a \127.0.1.1\txo' -e '/^127.0.1.1/d' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/hosts
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc
+echo "BEETX" > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/issue
+/usr/bin/sed -i -e s,^root:[^:]*:,root:"`/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/mkpasswd -m "sha-256" "olpc"`":, /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/shadow
+grep -qsE '^/bin/sh$' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/shells || echo "/bin/sh" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/shells
+if [ -x /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/sbin/swapon -a -x /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/sbin/swapoff ]; then /usr/bin/sed -i -e '/^#.*\/sbin\/swap/s/^#\+[[:blank:]]*//' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/inittab; else /usr/bin/sed -i -e '/^[^#].*\/sbin\/swap/s/^/#/' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/inittab; fi
+if test -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/lib/modules/`MAKEFLAGS='--no-print-directory' /usr/bin/make -j4 HOSTCC="/usr/bin/gcc -O2 -isystem /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/include -L/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/lib -Wl,-rpath,/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/lib" ARCH=i386 KCFLAGS="-Wno-attribute-alias" INSTALL_MOD_PATH=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target CROSS_COMPILE="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-" WERROR=0 REGENERATE_PARSERS=1 DEPMOD=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin/depmod INSTALL_MOD_STRIP=1 -C /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/linux-6.18.70 --no-print-directory -s kernelrelease 2>/dev/null` && grep -q "CONFIG_MODULES=y" /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/linux-6.18.70/.config; then /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin/depmod -a -b /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target `MAKEFLAGS='--no-print-directory' /usr/bin/make -j4 HOSTCC="/usr/bin/gcc -O2 -isystem /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/include -L/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/lib -Wl,-rpath,/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/lib" ARCH=i386 KCFLAGS="-Wno-attribute-alias" INSTALL_MOD_PATH=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target CROSS_COMPILE="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-" WERROR=0 REGENERATE_PARSERS=1 DEPMOD=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin/depmod INSTALL_MOD_STRIP=1 -C /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/linux-6.18.70 --no-print-directory -s kernelrelease 2>/dev/null`; fi
+grep -q 'libpixbufloader-svg.so' /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache || printf '%s\n' '"/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders/libpixbufloader-svg.so"' '"svg" 6 "gdk-pixbuf" "Scalable Vector Graphics" "LGPL"' '"image/svg+xml" "image/svg" "image/svg-xml" "image/vnd.adobe.svg+xml" "text/xml-svg" "image/svg+xml-compressed" ""' '"svg" "svgz" "svg.gz" ""' '" <svg" "*    " 100' '" <!DOCTYPE svg" "*             " 100' '' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache
+printf '%s\n' C ach af ak am an ar ayc az be be@latin bg bi bm bn bn_IN bo br bs ca cs cy da de dz el en en_GB en_US eo es et eu fa fa_AF ff fi fil fo fr fur fy ga gd gl gn gu gug ha he hi hr ht hu hus hy ibo id ig is it ja ka kab kk km kn ko kos ku kw ky lb lg ln lo lt lv mg mi miq mk ml mn mr ms mt mvo my nah nb ne nl nn or pa pap pbs pl ps pt pt_BR quz rm ro ru rw sah si sk sl sm so son sq sr st sv sw ta te th ti tk to tr tzm ug uk ur vi yo zh_CN zh_TW zu locale-archive > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/locales.nopurge
+for dir in /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/locale /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/X11/locale /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/locale; do if [ ! -d $dir ]; then continue; fi; for langdir in $dir/*; do if [ -e "${langdir}" ]; then grep -qx "${langdir##*/}" /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/locales.nopurge || rm -rf $langdir; fi done; done
+if [ -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/X11/locale ]; then for lang in C ach af ak am an ar ayc az be be@latin bg bi bm bn bn_IN bo br bs ca cs cy da de dz el en en_GB en_US eo es et eu fa fa_AF ff fi fil fo fr fur fy ga gd gl gn gu gug ha he hi hr ht hu hus hy ibo id ig is it ja ka kab kk km kn ko kos ku kw ky lb lg ln lo lt lv mg mi miq mk ml mn mr ms mt mvo my nah nb ne nl nn or pa pap pbs pl ps pt pt_BR quz rm ro ru rw sah si sk sl sm so son sq sr st sv sw ta te th ti tk to tr tzm ug uk ur vi yo zh_CN zh_TW zu; do if [ -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/X11/locale/$lang/XLC_LOCALE ]; then echo "$lang/XLC_LOCALE: $lang"; fi done > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/X11/locale/locale.dir; fi
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/include /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/aclocal \
+	/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/pkgconfig /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/pkgconfig \
+	/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/cmake /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/cmake \
+	/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/rpm /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/doc
+find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/{lib,share}/ -name '*.cmake' -print0 | xargs -0 rm -f
+find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/lib/ /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/ /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/libexec/ \
+	\( -name '*.a' -o -name '*.la' -o -name '*.prl' \) -print0 | xargs -0 rm -f
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/gdb
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/bash-completion
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/bash_completion.d
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/zsh
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/man /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/man
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/info /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/info
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/doc /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/doc
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share/gtk-doc
+rmdir /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/share 2>/dev/null || true
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/lib/debug /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/debug
+find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target   -type f \( -perm /111 -o -name '*.so*' \) -not \( -name 'libpthread*.so*' -o -name 'ld-*.so*' -o -name '*.ko' \) -print0 | xargs -0 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-strip --remove-section=.comment --remove-section=.note 2>/dev/null || true
+find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target   \( -name 'ld-*.so*' -o -name 'libpthread*.so*' \) -print0 | xargs -0 -r /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/i586-buildroot-linux-musl-strip --remove-section=.comment --remove-section=.note --strip-debug 2>/dev/null || true
+test -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/ld.so.conf && \
+	{ echo "ERROR: we shouldn't have a /etc/ld.so.conf file"; exit 1; } || true
+test -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc/ld.so.conf.d && \
+	{ echo "ERROR: we shouldn't have a /etc/ld.so.conf.d directory"; exit 1; } || true
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc
+( \
+	echo "NAME=Buildroot"; \
+	echo "VERSION=2026.02.3-dirty"; \
+	echo "ID=buildroot"; \
+	echo "VERSION_ID=2026.02.3"; \
+	echo "PRETTY_NAME=\"Buildroot 2026.02.3\"" \
+) >  /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr/lib/os-release
+ln -sf ../usr/lib/os-release /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/etc
+[7m>>>   Sanitizing RPATH in target tree[27m
+PARALLEL_JOBS=4 \
+	PER_PACKAGE_DIR=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/per-package \
+	/home/redacted/Build/Apps/buildroot/support/scripts/fix-rpath target
+[7m>>>   Sanity check in overlays /home/redacted/Build/Apps/xweetx/board/common/rootfs-overlay[27m
+support/scripts/check-merged \
+	-t overlay \
+	 \
+	 \
+	/home/redacted/Build/Apps/xweetx/board/common/rootfs-overlay
+[7m>>>   Copying overlay /home/redacted/Build/Apps/xweetx/board/common/rootfs-overlay[27m
+[7m>>>   Executing post-build script /home/redacted/Build/Apps/xweetx/board/common/post-build.sh[27m
+fix-catalogs: usr/share/locale/ach/LC_MESSAGES/sugar.mo: 5 back to English
+fix-catalogs: usr/share/locale/ar/LC_MESSAGES/sugar.mo: 2 plural forms
+fix-catalogs: usr/share/locale/he/LC_MESSAGES/sugar.mo: 4 plural forms
+fix-catalogs: usr/share/locale/ig/LC_MESSAGES/sugar.mo: 6 back to English
+fix-catalogs: usr/share/locale/kn/LC_MESSAGES/sugar.mo: 4 back to English
+fix-catalogs: usr/share/locale/ne/LC_MESSAGES/sugar.mo: 8 back to English
+fix-catalogs: usr/share/locale/sk/LC_MESSAGES/sugar.mo: 1 back to English
+fix-catalogs: usr/share/locale/ur/LC_MESSAGES/sugar.mo: 3 back to English
+fix-catalogs: 1039 translations checked, 8 repaired
+touch /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/usr
+[7m>>>   Generating root filesystems common tables[27m
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs
+printf '   	avahi -1 avahi -1 * - - -\n 	chrony -1 chrony -1 * /run/chrony - - Time daemon\n 	dbus -1 dbus -1 * /run/dbus - dbus DBus messagebus user\n 	sshd -1 sshd -1 * /var/empty - - SSH drop priv user\n 	- - input -1 * - - - Input device group\n	- - kvm -1 * - - - kvm nodes\n	- - sgx -1 * - - - SGX device nodes\n\n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_users_table.txt
+cat /home/redacted/Build/Apps/xweetx/board/common/users.table >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_users_table.txt
+printf '   	/bin/busybox                     f 4755 0  0 - - - - -\n 	/var/lib/chrony d 755 chrony chrony - - - - -\n 	/usr/libexec/dbus-daemon-launch-helper f 4750 0 dbus - - - - -\n 	/var/empty d 755 root root - - - - -\n\n' > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_devices_table.txt
+cat system/device_table.txt >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_devices_table.txt
+[7m>>>   Generating filesystem image rootfs.ext2[27m
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2
+rsync -auH --exclude=/THIS_IS_NOT_YOUR_ROOT_FILESYSTEM /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/ /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target
+echo '#!/bin/sh' > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+echo "set -e" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+echo "chown -h -R 0:0 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+PATH="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin:/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin:/usr/local/bin:/usr/bin:/bin:/usr/games" /home/redacted/Build/Apps/buildroot/support/scripts/mkusers /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_users_table.txt /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+echo "/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/makedevs -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_devices_table.txt /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+printf '   	rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target/usr/lib/udev/hwdb.d/ /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target/etc/udev/hwdb.d/\n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+echo "find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target/run/ -mindepth 1 -prune -print0 | xargs -0r rm -rf --" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+echo "find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target/tmp/ -mindepth 1 -prune -print0 | xargs -0r rm -rf --" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+printf '   \n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+printf '   \n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+printf '   	rm -f /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images/rootfs.ext2\n	/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin/mkfs.ext4 -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target -N 0 -m 5 -L "xo1-root" -I 256 -O ^64bit /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images/rootfs.ext2 "1536M" || { ret=$?; echo "*** Maybe you need to increase the filesystem size (BR2_TARGET_ROOTFS_EXT2_SIZE)" 1>&2; exit $ret; }\n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+chmod a+x /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+PATH="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin:/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin:/usr/local/bin:/usr/bin:/bin:/usr/games" FAKEROOTDONTTRYCHOWN=1 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/fakeroot -- /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/fakeroot
+rootdir=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/ext2/target
+table='/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_devices_table.txt'
+mke2fs 1.47.3 (8-Jul-2025)
+Creating regular file /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images/rootfs.ext2
+64-bit filesystem support is not enabled.  The larger fields afforded by this feature enable full-strength checksumming.  Pass -O 64bit to rectify.
+Creating filesystem with 393216 4k blocks and 98304 inodes
+Filesystem UUID: 1ea69d8f-34eb-4608-9bca-871636ee0f49
+Superblock backups stored on blocks: 
+	32768, 98304, 163840, 229376, 294912
+
+Allocating group tables:  0/12     done                            
+Writing inode tables:  0/12     done                            
+Creating journal (8192 blocks): done
+Copying files into the device: done
+Writing superblocks and filesystem accounting information:  0/12     done
+
+ln -sf rootfs.ext2 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images/rootfs.ext4
+[7m>>>   Generating filesystem image rootfs.tar[27m
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images
+rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar
+mkdir -p /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar
+rsync -auH --exclude=/THIS_IS_NOT_YOUR_ROOT_FILESYSTEM /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/target/ /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target
+echo '#!/bin/sh' > /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+echo "set -e" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+echo "chown -h -R 0:0 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+PATH="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin:/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin:/usr/local/bin:/usr/bin:/bin:/usr/games" /home/redacted/Build/Apps/buildroot/support/scripts/mkusers /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_users_table.txt /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+echo "/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/makedevs -d /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_devices_table.txt /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+printf '   	rm -rf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target/usr/lib/udev/hwdb.d/ /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target/etc/udev/hwdb.d/\n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+echo "find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target/run/ -mindepth 1 -prune -print0 | xargs -0r rm -rf --" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+echo "find /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target/tmp/ -mindepth 1 -prune -print0 | xargs -0r rm -rf --" >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+printf '   \n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+printf '   \n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+printf '   	(cd /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target; find -print0 | LC_ALL=C sort -z | tar  --pax-option=exthdr.name=%%d/PaxHeaders/%%f,atime:=0,ctime:=0 -cf /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/images/rootfs.tar --null --xattrs-include='\''*'\'' --no-recursion -T - --numeric-owner)\n' >> /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+chmod a+x /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+PATH="/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin:/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/sbin:/usr/local/bin:/usr/bin:/bin:/usr/games" FAKEROOTDONTTRYCHOWN=1 /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/host/bin/fakeroot -- /home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/fakeroot
+rootdir=/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/tar/target
+table='/home/redacted/Build/Apps/buildroot/output/xo1-v02chat/build/buildroot-fs/full_devices_table.txt'
+[7m>>>   Executing post-image script /home/redacted/Build/Apps/xweetx/board/common/post-image.sh[27m
+test-languages: 155 choices, 733 translations, 0 faults
+test-settings: 445 time zones, 249 countries, 283 keyboard languages, 0 faults
+xo1: scanned 634 ELF files; SSE problems: 0; half-float imports: 0; 3DNow! instructions: 0
+PASS
+import probe: OK
+chat-stack probe: OK (output/xo1-v02chat/target/usr/lib/telepathy/gabble-0)
+ssl probe: OK, OpenSSL 3.6.2 7 Apr 2026
+kernel config check ok (output/xo1-v02chat/build/linux-6.18.70/.config): MSR, IOPL/IOPERM, DEVMEM, STRICT_DEVMEM on; IO_STRICT off
+kernel-xo1-74.tar: OK
+alt-kernel-slot-check: landed slot OK: k74 (FIRST_CLASS "618 74", modules 7.4.0-olpcmodern-k74)
+debugfs 1.47.3 (8-Jul-2025)
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/crypto
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas_tf
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/lib
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/lib/crypto
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/net
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv4
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv6
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/kernel/net/mac80211
+debugfs: mkdir /lib/modules/7.4.0-olpcmodern-k74/updates
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/crypto/ccm.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/crypto/ccm.ko
+Allocated inode: 12067
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/crypto/ctr.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/crypto/ctr.ko
+Allocated inode: 12068
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/crypto/gcm.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/crypto/gcm.ko
+Allocated inode: 12069
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas/libertas.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas/libertas.ko
+Allocated inode: 12070
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas_tf/libertas_tf.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas_tf/libertas_tf.ko
+Allocated inode: 12071
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas_tf/libertas_tf_usb.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas_tf/libertas_tf_usb.ko
+Allocated inode: 12072
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas/usb8xxx.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/drivers/net/wireless/marvell/libertas/usb8xxx.ko
+Allocated inode: 12073
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/lib/crypto/libarc4.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/lib/crypto/libarc4.ko
+Allocated inode: 12074
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv4/ip_tunnel.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv4/ip_tunnel.ko
+Allocated inode: 12075
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv4/tunnel4.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv4/tunnel4.ko
+Allocated inode: 12076
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv6/sit.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/net/ipv6/sit.ko
+Allocated inode: 12077
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/kernel/net/mac80211/mac80211.ko /lib/modules/7.4.0-olpcmodern-k74/kernel/net/mac80211/mac80211.ko
+Allocated inode: 12078
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.alias /lib/modules/7.4.0-olpcmodern-k74/modules.alias
+Allocated inode: 12079
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.alias.bin /lib/modules/7.4.0-olpcmodern-k74/modules.alias.bin
+Allocated inode: 12080
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.builtin /lib/modules/7.4.0-olpcmodern-k74/modules.builtin
+Allocated inode: 12081
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.builtin.alias.bin /lib/modules/7.4.0-olpcmodern-k74/modules.builtin.alias.bin
+Allocated inode: 12082
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.builtin.bin /lib/modules/7.4.0-olpcmodern-k74/modules.builtin.bin
+Allocated inode: 12083
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.builtin.modinfo /lib/modules/7.4.0-olpcmodern-k74/modules.builtin.modinfo
+Allocated inode: 12084
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.dep /lib/modules/7.4.0-olpcmodern-k74/modules.dep
+Allocated inode: 12085
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.dep.bin /lib/modules/7.4.0-olpcmodern-k74/modules.dep.bin
+Allocated inode: 12086
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.devname /lib/modules/7.4.0-olpcmodern-k74/modules.devname
+Allocated inode: 12087
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.order /lib/modules/7.4.0-olpcmodern-k74/modules.order
+Allocated inode: 12088
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.softdep /lib/modules/7.4.0-olpcmodern-k74/modules.softdep
+Allocated inode: 12089
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.symbols /lib/modules/7.4.0-olpcmodern-k74/modules.symbols
+Allocated inode: 12090
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.symbols.bin /lib/modules/7.4.0-olpcmodern-k74/modules.symbols.bin
+Allocated inode: 12091
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/modules.weakdep /lib/modules/7.4.0-olpcmodern-k74/modules.weakdep
+Allocated inode: 12092
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/updates/olpc_dcon.ko /lib/modules/7.4.0-olpcmodern-k74/updates/olpc_dcon.ko
+Allocated inode: 12093
+debugfs: write /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/work/altkernel/lib/modules/7.4.0-olpcmodern-k74/.xo-tag /lib/modules/7.4.0-olpcmodern-k74/.xo-tag
+Allocated inode: 12094
+e2fsck 1.47.3 (8-Jul-2025)
+N31: k74 (7.x) -> bzalt.xo1 + k74.xo1; /lib/modules/7.4.0-olpcmodern-k74 (28 files) injected into the rootfs
+note: /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/boot.vfat absent (pre-genimage?) - vfat check skipped
+PASS: check-no-keys: ALL PASS (1 workdir(s), 1 checked)
+INFO: cmd: "rm -rf "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp"/*" (stderr):
+INFO: cmd: "mkdir -p "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp"" (stderr):
+INFO: cmd: "cp -a "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/root" "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root"" (stderr):
+INFO: cmd: "mv "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/home" "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/mp-home"" (stderr):
+INFO: cmd: "mkdir "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/home"" (stderr):
+INFO: cmd: "chmod --reference="/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/mp-home" "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/home"" (stderr):
+INFO: cmd: "chown --reference="/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/mp-home" "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/home"" (stderr):
+INFO: cmd: "find '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root' -depth -type d -printf '%P\0' | xargs -0 -I {} touch -r '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/root/{}' '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/root/{}'" (stderr):
+INFO: cmd: "mkdir -p "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat"" (stderr):
+INFO: vfat(boot.vfat): cmd: "mkdosfs -F 32 -s 1 -n 'XOBOOT' '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/boot.vfat'" (stderr):
+INFO: vfat(boot.vfat): adding file 'boot' as 'boot' ...
+INFO: vfat(boot.vfat): cmd: "MTOOLS_SKIP_CHECK=1 mcopy -sp -i '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/boot.vfat' '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/input/boot' '::'" (stderr):
+INFO: ext4(xo-home.ext4): cmd: "mke2fs -t ext4 -I 256 -E 'root_owner=0:0,lazy_itable_init=0,lazy_journal_init=0' -O '^large_file' -O '^huge_file' -d '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp/mp-home'  -L 'xo-home'  '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/xo-home.ext4' 262144k" (stderr):
+mke2fs 1.47.3 (8-Jul-2025)
+INFO: ext4(xo-home.ext4): cmd: "e2fsck -pvfD '/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/xo-home.ext4'" (stderr):
+INFO: hdimage(beetx-v02chat-xo1.img): adding primary partition 'boot' (in MBR) from 'boot.vfat' ...
+INFO: hdimage(beetx-v02chat-xo1.img): adding primary partition 'xo1-root' (in MBR) from 'xo1-rootfs.ext4' ...
+INFO: hdimage(beetx-v02chat-xo1.img): adding primary partition 'home' (in MBR) from 'xo-home.ext4' ...
+INFO: hdimage(beetx-v02chat-xo1.img): adding primary partition '[MBR]' ...
+INFO: hdimage(beetx-v02chat-xo1.img): writing MBR
+INFO: cmd: "rm -rf "/home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/tmp"/*" (stderr):
+SD image (v02chat): /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/beetx-v02chat-xo1.img (413M)
+Checksums:     /home/redacted/Build/Apps/buildroot/output/sdimage-v02chat/SHA256SUMS
+The image is self-contained: any card at least as large as the image takes it;
+leftover capacity stays unallocated (no resize step needed).
+rootfs.tar: 4ac1617b878df42d93cdaa9afb894abe97fbf5e493531674750df2878d63c63d  output/xo1-v02chat/images/rootfs.tar
+rootfs.ext2: 54618f8ab17fe9d4a46f4fe3cd93a6a75eacbb2103b7453e20fc04441a22d7bf  output/xo1-v02chat/images/rootfs.ext2
+build.sh exit 0 00:52:47 UTC
+POSTCHECK: 0015 applied   OK
+POSTCHECK: 0016 applied   OK
+POSTCHECK: 0017 applied   OK
+POSTCHECK: image present   OK (413M)
+POSTCHECK: input/boot alt tag = k74 (no stale k73d61)   OK
+--- preserve as sdimage-v02chat-5e6b5dad ---
+POSTCHECK: preserved sdimage-v02chat-5e6b5dad + SHA256SUMS -c   OK
+=== N78-0017 done 2026-12-27 00:52:49 UTC  build rc=0  postcheck FAIL=0 ===

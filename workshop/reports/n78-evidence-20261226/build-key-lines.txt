@@ -1,0 +1,16 @@
+guards OK: HEAD=5b105c65e421f5bd2811124b8269525c4d00064b (A-300); 0015+0016 present; MemAvailable=12433572kB; /home free 68G
+sugar3-dirclean rc=0
+OK: the tree carries the full XWEETX patch set
+mode: shared, -j4, MemoryMax=4G, 11 GB available
+Applying 0015-Go-back-to-the-list-when-a-settings-page-fails.patch using patch: 
+Applying 0016-Hide-Software-Update-until-it-can-work.patch using patch: 
+test-languages: 155 choices, 733 translations, 0 faults
+test-settings: 445 time zones, 249 countries, 283 keyboard languages, 0 faults
+build.sh exit 0 00:27:26 UTC
+POSTCHECK: 0015 applied   OK
+POSTCHECK: 0016 applied   OK
+POSTCHECK: image present   OK (413M)
+POSTCHECK: input/boot alt tag = k74 (no stale k73d61)   OK
+--- preserve as sdimage-v02chat-234e5187 ---
+POSTCHECK: preserved sdimage-v02chat-234e5187 + SHA256SUMS -c   OK
+=== N78 done 2026-12-27 00:27:31 UTC  build rc=0  postcheck FAIL=0 ===
