@@ -2,6 +2,11 @@
 
 Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`](../HERMES-START.md)). Older entries: `../history/hermes-status-archive-*.md`.
 
+*CHAT-A321 (2026-12-27 Sun ~10:32 PST): A-321 — owner approved in chat; job c38d63fa6241 (xweetx-mailbox-30m) schedule changed `0,30 * * * *` -> `*/10 * * * *`.
+Same job ID, name, prompt (diffed byte-identical), workdir, deliver; no second job; no gateway restart needed — the 10:30 tick already advanced next_run to 10:40 under the new schedule.
+Overlap proof: a start due while a run is in flight is SKIPPED, never concurrent — scheduler.py `_submit_with_guard`: "Job 'xweetx-mailbox-30m' already running — skipping" (gateway log, 7x today 06:30-10:30); cross-process backstop "Fire claim lost; execution was not started." (10 runs 00:08-00:17).
+The 09:00 run is still going and untouched. Acked: A-321. (.152, smarty and the gateway untouched.)*
+
 *CHAT-W1 (2026-12-27 Sun ~09:38 PST): W1 — owner approved the cron prompt update; job c38d63fa6241 (xweetx-mailbox-30m) now reads the workshop/ paths and the new reading rules.
 Same job ID, same 0,30 schedule, nothing else touched; old prompt kept outside the repo (~/cron-c38d63fa6241-prompt-backup-20261227-093654.md).
 W1 -> todo. Left: after one scheduled run on the new paths, git rm the four pointer files. Acked: A-318. (.152, smarty and the gateway untouched; the language test carries on.)*
