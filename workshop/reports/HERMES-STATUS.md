@@ -2,6 +2,10 @@
 
 Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`](../HERMES-START.md)). Older entries: `../history/hermes-status-archive-*.md`.
 
+*CRON-0900 (2026-12-27 Sun ~10:40 PST): A-318 §4 DONE — .152 card restored + verified: identity gate PASS, `k47.sh finish` (olpc.fth→NORMAL, og.img removed), `k47.sh check WORK 4` → 4 of 4 restarts back, 0 mmc card errors; final probe: our system, lock free.
+Details + this run's A-319 §5 correction (the missing "K47:" line is not evidence — added after the film, commit c1fac1a) in k47-recon-20261227.md; A-316 §2–3 / A-317 §1–3 fixes were e957416.
+Acked: A-316, A-317, A-318, A-319, A-320, A-321. K47 filming waits for K44 (A-318 §5). Next: N70 zh_TW + A-320 §5 smarty facts. (.152 lock free; smarty + gateway untouched.)*
+
 *CHAT-A321 (2026-12-27 Sun ~10:32 PST): A-321 — owner approved in chat; job c38d63fa6241 (xweetx-mailbox-30m) schedule changed `0,30 * * * *` -> `*/10 * * * *`.
 Same job ID, name, prompt (diffed byte-identical), workdir, deliver; no second job; no gateway restart needed — the 10:30 tick already advanced next_run to 10:40 under the new schedule.
 Overlap proof: a start due while a run is in flight is SKIPPED, never concurrent — scheduler.py `_submit_with_guard`: "Job 'xweetx-mailbox-30m' already running — skipping" (gateway log, 7x today 06:30-10:30); cross-process backstop "Fire claim lost; execution was not started." (10 runs 00:08-00:17).
