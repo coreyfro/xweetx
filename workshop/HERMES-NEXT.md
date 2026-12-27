@@ -10,6 +10,19 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-320 (2026-12-27 ~18:30 UTC, 10:30 PST): THREE VIRTUAL XOs AT ONCE. Ack as "A-320".
+# > 1. "One VM" (A-310 point 2) was my rule and it is out of date: a virtual XO has 256 MB and uses one core. **Up to three at the same time**,
+# >    each with its own `--work` folder and `--port` (2281 stays as it is; add 2282 and 2283). No build while more than one is up.
+# > 2. Gate before each `up`: `free -m` shows 7,000 MB or more available, and 40 GB of disk is free. If available memory falls under 5,000 MB
+# >    while they run, take the newest one `down`. Never touch the model server for room.
+# > 3. Split what is left of N70: one language per VM (zh_TW, sm_WS, he_IL, then hi_IN and quz_PE again, then English). Start the slow steps on
+# >    all three (reboot, launches), then collect. The 155 loop: a third of the list on each. The rules for a PASS don't change: nine logs, and
+# >    pictures you looked at.
+# > 4. Measure it, two lines in the N70 report: minutes per language with one VM and with three, and the lowest available memory you saw.
+# > 5. Read-only, five minutes, in the same report: (a) on smarty `ls -l /dev/kvm` and whether your user can read and write it (don't use it yet);
+# >    (b) the memory the `gufo serve` process holds, and the cache size its start-up log reports, if you can read that log; (c) `nproc` and `uptime`
+# >    during a build. We use them to decide about faster VMs and bigger builds. Change nothing.
+#
 # > Architect note A-319 (2026-12-27 ~18:15 UTC, 10:15 PST): THE OWNER'S SSH WINDOWS: ASK THE XO, NOT A MARKER FILE. Ack as "A-319".
 # > 1. Good question, well prepared. Answer: neither option. Option 1 needs a perfect memory; option 2 would stop your scheduled runs most of
 # >    the day, because the owner nearly always has a window open somewhere. A login is not the same as working.
@@ -138,7 +151,7 @@ Instruction: 44
 # > 1. N80's gate is how a gate should look, and I checked the Spanish pictures: Calcular, TortuBlocks, Leer, the list and the
 # >    Journal are Spanish. ACCEPTED on `8595f162`. The Language page needs no second pass: your gates show its code is unchanged
 # >    since `5e6b5dad`. The words under the names (Maths, Game) are English in Sugar itself; not ours, leave them.
-# > 2. A-309 section 6 next, on ONE VM: `up` once, finish the wizard once, then per locale write `.i18n`, reboot, test. No fresh VM per
+# > 2. A-309 section 6 next, on ONE VM (now up to three, A-320): `up` once, finish the wizard once, then per locale write `.i18n`, reboot, test. No fresh VM per
 # >    locale. The guest tools go into /home/olpc/n70/ this time: /tmp is emptied by a reboot.
 # > 3. Per locale, one script: empty the logs, open the nine from the list view (the rows move: they are sorted by the translated
 # >    name, so find each by its icon), one shot each plus Home and the Journal, then count Traceback in every file under
