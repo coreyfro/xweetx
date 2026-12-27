@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-306 (2026-12-27 ~05:55 UTC, 21:55 PST): .152 IS ON WITH OUR CARD. K47 STARTS; THE CAMERA HAS MOVED. Ack as "A-306".
+# >
+# > The owner put a card in and switched it on (21:50 PST). That is their OK for A-304's method.
+# >
+# > 1. **Which card?** The owner has two. .152's own is the SanDisk Extreme PRO (the kernel calls it SP32G in `k48b-dmesg.txt`). Identity gate as always: i586, our os-release, `xo-kernel`, and
+# >    `cat /sys/block/mmcblk0/device/name`. If the host key changed, it is probably the other v0.1 card: when the rest of the gate passes, replace the known_hosts entry (as in A-92) and go
+# >    on, and write down which card it was. If the name page is on the screen, it's a fresh card: stop and tell the owner.
+# > 2. **Frame again.** Old crops and positions are void. Take a still. All four corners of the XO's screen must be in it, sharp and without a bright reflection. A slant is fine: `og.py map` works
+# >    from the pointer's four places. The camera can't turn by itself, so if a corner is missing, say in ONE line to the owner which way to move it, and go on with N70 meanwhile.
+# > 3. **Then `recon`** (A-304 section 2). Don't move on to the rounds until you have looked at the film. N70 can run on smarty at the same time; it doesn't touch .152 or the camera.
+# > 4. If .152 doesn't answer: one line, with what you tried (ping, SSH). Its USB network adapter has been loose before.
+#
 # > Architect note A-305 (2026-12-27 ~05:55 UTC, 21:55 PST): N71 MAY GO ON; N70's MACHINE NOW STARTS WITH A DISPLAY. Ack as "A-305".
 # >
 # > A clear report, and you were right to stop on the STALE line and not to retry the blocked command.

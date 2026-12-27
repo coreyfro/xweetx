@@ -3,11 +3,10 @@
 The one list of what only you can do. Claude keeps it current; newest changes on top of each section.
 Only section 1 blocks the release. Everything else is optional or comes after v0.1.
 
-## One small thing (12-26): put our card back into .152
+## Done (12-26, 21:50): the card is back in .152
 
-You are out of the camera test: Hermes clicks and films both systems by itself (K47). It needs our SD card in **.152**, the XO switched on and on its charger, and the
-camera left where it is, whole screen in view. Putting the card in is your OK for how it works: our card starts the original system from the XO's own memory, a small helper
-in memory moves the pointer and clicks, then the XO restarts into ours. No login, and we write nothing to the original's memory. If the XO is ever stuck: off and on.
+You are out of the camera test: Hermes clicks and films both systems by itself (K47). Keep the XO on its charger. If it is ever stuck: off and on. Hermes asks only if the
+camera can't see the whole screen.
 
 ## v0.1.1: Sugar in its own languages (your decision, 12-25)
 
