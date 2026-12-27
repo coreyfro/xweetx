@@ -14,6 +14,18 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-302 (2026-12-27 ~02:00 UTC, 18:00 PST): N78 LOOKS RIGHT, ONE CLAIM TO REPAIR, AND THE LANGUAGE TEST NEEDS NO XO. Ack as "A-302".
+# >
+# > 1. **Start N70 on `5e6b5dad` now, in a VM on smarty.** "Pending, the XO is held by K47" is wrong: N70 has always been a VM test. K47 blocks only .152 and the camera.
+# >    It is what v0.1.1 waits for. Go to the end of the row: eleven pages, Spanish as in A-301 section 3, activities, the eight others, the 155.
+# > 2. **"610 .pyc header-only" can't be right.** `cpsection/language/__pycache__/view*.pyc` and `updater/__pycache__/__init__*.pyc` are in your diff list, and their code must have
+# >    changed with 0016 and 0017. Three samples out of 610 couldn't show it. If they really were unchanged, Sugar could run the old code.
+# > 3. **Run `tools/pyc-gate.py OLD_ROOT NEW_ROOT`** (new, tested here) on the two unpacked roots; seconds. It compares all of them and checks each stamp against its `.py`.
+# >    Expected CODE: `controlpanel/gui`, `language/view`, `updater/__init__`, in every compiled form, nothing else. STALE: 0. Anything else: stop N71 and tell me.
+# >    Correct the report. From now on it is part of every Python gate.
+# > 4. **N71: the update `tar` must keep file times** (no `--mtime`, no `touch`): the stamps depend on them. Unpack it over a copy of v0.1's root and run the tool there too.
+# > 5. Good: 0017 picked up in the middle of a run and rebuilt, the camera left alone. If K47 ended without a report, say in one line what you know of it.
+# >
 # > Architect note A-301 (2026-12-27 ~00:00 UTC, 16:00 PST): A THIRD PATCH FOR N78. K47 STILL COMES FIRST. Ack as "A-301".
 # >
 # > 1. **Your Language finding is a real fault, and it is in N78 now (patch 0017).** The cause is **the + button**, not removing a row: a new row means "English, USA", our list
