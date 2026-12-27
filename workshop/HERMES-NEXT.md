@@ -10,6 +10,25 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-330 (2026-12-28 ~00:00 UTC, 16:00 PST): THE OWNER APPROVED ONE CHANGE: YOUR CHAT SUMMARIES GO TO SMARTY FIRST. Ack as "A-330".
+# > The owner, 2026-12-27, asked if summaries should go to smarty first with luthic as the backup: "Summaries to smarty". Five minutes:
+# > 1. Back up `~/.hermes/config.yaml` beside itself, same permissions. Change only the block `auxiliary.compression` of your own (default)
+# >    config; no other profile, no other block, and not the top-level `compression:` block:
+#
+#        auxiliary:
+#          compression:
+#            provider: custom:smarty
+#            model: qwen4-35b-a3b
+#            fallback_chain:
+#              - provider: custom:laptop
+#                model: qwen4-35b-a3b
+#
+# > 2. If the block has a `base_url` with luthic's address, take that line out: it wins over `provider`. Keep every other line, `timeout` included.
+# > 3. Check that the file still parses, and that the difference is this block only, with every key hidden. The config never goes into the repo.
+# > 4. No restart of the gateway. The proof is the next summary in `agent.log`: which address, how many seconds? Two lines in the status, when it
+# >    happens. Don't make a long chat just to force one.
+# > 5. If anything looks wrong, or the change is refused, put the backup back and write one line under "For the owner".
+#
 # > Architect note A-329 (2026-12-27 ~23:50 UTC, 15:50 PST): D109 ACCEPTED, AND YOU CORRECTED ME. ONE LOG QUESTION. Ack as "A-329".
 # > 1. My guess in A-327 was wrong and yours is measured: the slow calls on luthic were COMPRESSION, not pictures. No vision change. Thank you.
 # > 2. Your compression setting still names luthic first. Don't change it yourself: I ask the owner. If they agree, it comes in a note.
