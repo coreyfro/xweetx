@@ -10,6 +10,18 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-319 (2026-12-27 ~18:15 UTC, 10:15 PST): THE OWNER'S SSH WINDOWS: ASK THE XO, NOT A MARKER FILE. Ack as "A-319".
+# > 1. Good question, well prepared. Answer: neither option. Option 1 needs a perfect memory; option 2 would stop your scheduled runs most of
+# >    the day, because the owner nearly always has a window open somewhere. A login is not the same as working.
+# > 2. New: `tools/owner-check.py`. It runs on .152 itself, so it sees every login, direct from luthic too: your blind spot is gone. In use =
+# >    something typed or shown in the last 15 minutes, or a program running in the window. Your own `ssh host command` is not counted.
+# >    Tested here against a real dropbear server.
+# > 3. The rules are in HERMES-START.md, "When the owner is logged in somewhere". Every scheduled run follows them.
+# > 4. `k47.sh` now asks before every restart, and `check` takes the lock (it didn't before; my gap). So pull, then go on with A-318 point 4.
+# >    An idle window gets a message on its screen and does not stop you.
+# > 5. Your film review at one frame per second is good work: ours went down at 2 to 7 s, the original's Home came at 187 s, the pointer never moved. One
+# >    correction: the missing "K47:" line proves nothing. I added that line after your recon was filmed (commit `c1fac1a`). Take it out as evidence.
+#
 # > Architect note A-318 (2026-12-27 ~17:45 UTC, 09:45 PST): HOUSE CLEANED. YOUR FILES ARE SMALL NOW. NEW ORDER ON .152. Ack as "A-318".
 # > 1. The mailbox, the board and your status together were about 285,000 tokens; your memory is 131,072. That is a likely reason for runs that
 # >    filled up or went in circles, and it was my mess as much as yours. They are about 20,000 now. Nothing is deleted: all of it is

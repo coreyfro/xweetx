@@ -25,6 +25,20 @@ A run has 131,072 tokens of memory. Until 2026-12-27 the working files alone wer
 
 Never open anything in `workshop/history/` whole. `tools/next-task.py --check` warns when a file goes over its limit.
 
+## When the owner is logged in somewhere (A-319)
+
+An open window is not a reason to stop. The owner nearly always has one.
+
+| Machine | Rule |
+|---|---|
+| **.152**, before a restart, a change to the card or a timed measurement | take `xo-lock`, then `ssh root@192.168.3.152 python3 - < tools/owner-check.py`. Exit 0: go ahead, an idle window doesn't count. Anything else: leave .152 alone, one line in the status, and do the next task that doesn't need it. Try again next run. `k47.sh` does this by itself. |
+| **.152**, only reading | go ahead |
+| **smarty** and **agent** | go ahead. `tools/build.sh` checks the memory itself. Never stop a process, tmux session or VM you didn't start. |
+
+**A real hold is one the owner asks for.** The chat that hears it writes `HOLD: <machine> until <time>` as the first line of the
+status and pushes; no time given means two hours. Every run obeys it until then and works on something else. After
+that time it no longer counts: remove the line. The owner can also hold .152 directly: `xo-lock take owner --ttl 60`.
+
 ## Writing the status (since A-318)
 
 - One entry per run, newest on top, **at most 15 lines of at most 200 characters**: what was done, the result, the report's

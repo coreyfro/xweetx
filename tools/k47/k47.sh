@@ -61,6 +61,12 @@ prepare() {  # prepare PLAN
   put "$W/og.img" og.img || die "og.img did not arrive whole"
   put "$SPECIAL" olpc.fth || die "the boot script did not arrive whole"
 }
+owner_free() {  # before every restart: nobody may be working on the XO (A-319). An idle window doesn't count
+  local out rc
+  out=$(xo "python3 - --tell 'Hermes restarts this XO now (K47). Log in again in about 3 minutes'" < "$REPO/tools/owner-check.py"); rc=$?
+  log "$out"
+  return $rc
+}
 GONE="ours did not come back. If .152 answers ping but not SSH, it runs the original: the firmware did not read our card.
   The owner shuts it down, pushes the card in again and switches it on"
 ours_back() {  # wait up to 8 min for our system
@@ -70,6 +76,7 @@ ours_back() {  # wait up to 8 min for our system
 }
 film() { CAM_FPS=15 "$FILM" "$1" "$W/films/$2" >>"$W/log" 2>&1 || log "WARNING: film $2 failed"; }
 to_original() {  # one start of the original: the firmware clears the flag itself
+  owner_free || die "someone is using the XO (or it could not be asked): not restarted"
   xo "printf '\\002' | dd of=/dev/port bs=1 seek=114 count=1 conv=notrunc 2>/dev/null
       printf A | dd of=/dev/port bs=1 seek=115 count=1 conv=notrunc 2>/dev/null
       printf '\\002' | dd of=/dev/port bs=1 seek=114 count=1 conv=notrunc 2>/dev/null
@@ -85,7 +92,9 @@ if [ "$MODE" = check ]; then
   id() { xo "cat /proc/sys/kernel/random/boot_id" 2>/dev/null; }
   was=$(id); [ -n "$was" ] || die ".152 does not answer: is our card in and the XO on?"
   xo '[ -x /usr/sbin/xo-kernel ]' || die "this is not our system"
+  xo "xo-lock take apps 'K47 restart check' --ttl 60" || die "someone else has the XO"
   for r in $(seq 1 "$N"); do
+    owner_free || { xo "xo-lock release apps"; die "stopped before restart $r of $N: someone is using the XO (or it could not be asked)"; }
     xo "sync; (sleep 2; reboot) >/dev/null 2>&1 </dev/null &"
     now=
     for i in $(seq 1 36); do nap 10; now=$(id); [ -n "$now" ] && [ "$now" != "$was" ] && break; now=; done
@@ -93,6 +102,7 @@ if [ "$MODE" = check ]; then
     log "restart $r of $N: ours, after about $((i * 10)) s; card errors in dmesg: $(xo 'dmesg | grep -ci "mmc.*error"')"
     was=$now
   done
+  xo "xo-lock release apps"
   log "the card was read at all $N restarts"; exit
 fi
 

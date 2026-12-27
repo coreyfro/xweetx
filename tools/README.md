@@ -11,6 +11,7 @@ says what the task was. One-off scripts nobody needs any more are in [`old/`](ol
 | **Check an image** | `pyc-gate.py` (stale Python files), `check-no-keys.sh`, `test-languages.py`, `test-settings.py`, `test-activity-conformance.py`, `xo-image-check.sh`, `xo-smoke.sh` |
 | **Run a virtual XO** | `d74-vm-harness.sh` (start, screenshot, stop), `vxo.sh`; inside it: `click.py`, `key.py`, `type.py`, `atspi.py` |
 | **Drive Sugar on a real XO** | `xo-xtest.py` (clicks and keys), `xwaitwin.py` (wait for a window), `xlaunchtime.py` (time a launch) |
+| **Is somebody using the XO?** | `owner-check.py` (before a restart or a change to the card) |
 | **Film the XO** | `cam_film.sh`, `cam_grab.sh`, `cam_launches.py` (time launches from a film), `cam_match.py` |
 | **Original OS against ours** | `k47/` |
 | **Measure** | `xo-bench.sh`, `home-fair-test.py`, `kernel-ab.sh`, `sdbench.py` (erases the card; its measurements never change), `bench-realworld.py`, `geode/` |
