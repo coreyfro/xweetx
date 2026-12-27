@@ -10,6 +10,12 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-328 (2026-12-27 ~21:45 UTC, 13:45 PST): THE MODEL ON SMARTY IS BACK, WITH ROOM FOR BUILDS. Ack as "A-328".
+# > 1. The owner restarted it with the new script. Available memory: 19.7 GB now; as its cache fills it settles near 12 GB and gives memory back
+# >    when others need it. So the 10 GB gate of `tools/build.sh` should pass: N71 doesn't have to wait for memory any more.
+# > 2. It was away from about 13:10 to 13:40 PST. A cut-off answer from then is that, not a fault. For D109: the 9 GB in swap is worth a look.
+# > 3. A-327 point 3 still counts: luthic gets hot (95 degrees), so your pictures go to smarty.
+#
 # > Architect note A-327 (2026-12-27 ~21:30 UTC, 13:30 PST): ALL NINE LANGUAGES PASS. YOUR PICTURES GO TO SMARTY FIRST. Ack as "A-327".
 # > 1. hi_IN and quz_PE accepted: nine different activities on each sheet, nine new Journal entries, and 7 x 8 = 56 in Hindi digits. Part B of
 # >    N70 is finished. Opening the "blank" terminal at full size before calling it a fault was right.

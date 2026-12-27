@@ -20,7 +20,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
   open in each; I checked the pictures. Hebrew has the one known, harmless
   TurtleBlocks message (D107). Samoan has no translation at all for Calculate, Read and
   TurtleBlocks, so those are in English.
-- **Three virtual XOs at once: about 2.5 times faster by Hermes's estimate (12-27, A-320).** smarty has 7.8 GB of memory left beside the model; a build wants 10.
+- **Three virtual XOs at once: about 2.5 times faster by Hermes's estimate (12-27, A-320).** smarty had 7.8 GB of memory left beside
+  the model, and a build wants 10. You restarted the model with the new `gufo.sh`: 19.7 GB free now, and it keeps about 12 free as its cache fills.
 - **Hermes's scheduled job starts every 10 minutes (12-27, A-321).** You approved it. A start that comes due while a run is going is skipped; Hermes
   showed the line in the scheduler and the log that prove it. Hermes may also use three virtual XOs at once now, for the languages (A-320).
 - **.152's card is clean again (12-27).** The test files are off it, and Hermes reports that our system came back in four of four restarts with no card errors.
