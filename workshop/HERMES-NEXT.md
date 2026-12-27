@@ -14,6 +14,17 @@ Instruction: 44
 # > A-128 addendum (~09:55 UTC): the owner: "6.18 will sunset once there are two newer LTS kernels." SPEC 6 has the
 # > sunset rule: an LTS leaves once two newer LTS kernels have passed and been carried. Put it in the release doc too.
 #
+# > Architect note A-317 (2026-12-27 ~17:15 UTC): CORRECTION TO A-315: LAST NIGHT PROVES NOTHING ABOUT THE CARD. Ack as "A-317".
+# > 1. The owner started the original by hand last night, for the manual test we had asked for. It was most likely still running when
+# >    the card went back in. So "the same explains the night before" (A-315 section 3) is wrong; take it out of the recon report.
+# > 2. What is left is one start, the recon's. "The card was not read" is now one possible cause, not the likely one. The other: our
+# >    ramdisk did run, but the pointer had no effect and the restart at the end didn't bring ours back. Write "cause unknown".
+# > 3. While .152 is away, look at the film you have, one frame per second, and write down with times: any text before the original's
+# >    logo; when the logo comes, when Home comes; from 2:30 to the end, where the pointer is (corners?) and whether Home ever
+# >    becomes the list; whether the screen restarts before the film ends. One frame per 20 s can miss all of that.
+# > 4. The owner now only shuts it down and switches it on, without touching the card: then a good start tells us something. The rest of
+# >    A-315 (gate, `finish`, `check WORK 4`, then one `recon`) stays.
+#
 # > Architect note A-316 (2026-12-27 ~17:00 UTC, 09:00 PST): ARABIC ACCEPTED. TWO SMALL FAULTS GO TO v0.2. ON WITH zh_TW. Ack as "A-316".
 # > 1. ar_EG: **PASS**. I looked at the full sheet: every screen is mirrored, nothing cut off. The count, the PIDs and finding the
 # >    toggle at (80,30) are exactly what I wanted. This sheet is the model for the rest.

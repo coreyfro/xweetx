@@ -3,11 +3,12 @@
 The one list of what only you can do. Claude keeps it current; newest changes on top of each section.
 Only section 1 blocks the release. Everything else is optional or comes after v0.1.
 
-## 12-27: push .152's card in again (2 minutes)
+## 12-27: switch .152 off and on (1 minute)
 
-The test film started the original system, but .152 didn't come back: most likely the firmware didn't read our card at that start, like the night before.
+The test film started the original system, but .152 didn't come back to ours by itself. Why is not known yet.
 1. Press a key: the 27 icons. XO in the middle > **Shut Down**. Wait for the power light to go off. (No picture? Hold the power button 10 seconds.)
-2. Take the SD card out, look for dust, push it in until it is fully seated. 3. Switch on; about seven icons on Home means ours. Tell Claude "ours".
+2. Switch it on, without touching the card. About seven icons on Home means ours: tell Claude "ours".
+3. The 27 icons again? Shut down, push the card in until it is fully seated, switch on, and tell Claude that too.
 
 ## Done (12-26, 21:50): the card is back in .152
 

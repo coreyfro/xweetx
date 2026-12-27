@@ -21,7 +21,7 @@ The original does what it does in any session: it keeps a Journal entry for each
 **Run `k47.sh check` first.** The firmware looks for a boot script on USB, then on our card, then in the flash. If it can't read the
 card at one start, the original starts through its own script: no pointer, no restart, and only a hand can bring ours back. The film
 tells the two apart: our way holds a line "K47: the original system in the internal flash" on the screen for 3 seconds.
-(12-27: the recon trip ended that way, most likely; the card had been out of its slot the evening before.)
+(12-27: the first recon trip showed the original without a pointer and didn't come back. This is one possible cause; not proven.)
 
 ## Say this next to any number from it
 
