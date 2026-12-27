@@ -22,7 +22,9 @@
 #     screendumps; serial console to $WORK/console.log. NO -no-reboot: a guest `reboot`
 #     resets and continues in the same QEMU process (the proof phase needs that).
 set -eu
-[ ! -x "$HOME/qemu-fixed/bin/qemu-system-i386" ] || PATH="$HOME/qemu-fixed/bin:$PATH"   # N74: the system QEMU damages guest memory
+# The fault is in QEMU's own processor emulation (tcg). With kvm the real processor does the work and our repaired build has
+# no kvm, so D74_ACCEL=kvm uses the system's QEMU.
+[ "${D74_ACCEL:-tcg}" = kvm ] || [ ! -x "$HOME/qemu-fixed/bin/qemu-system-i386" ] || PATH="$HOME/qemu-fixed/bin:$PATH"   # N74: the system QEMU damages guest memory
 
 WORK=${D74_WORK:-$HOME/d74-vm}
 PORT=2231
@@ -31,6 +33,9 @@ PORT=2231
 # (shell + X + N x TurtleBlocks + index rebuild); 384 MB keeps the matrix
 # runnable. Additive -- callers that pass nothing get the old behaviour.
 MEM=${D74_MEM:-256}
+# D74_ACCEL=kvm (A-325): run on smarty's own processor, far faster. For clicking through screens only: the guest can then
+# execute instructions the XO-1 doesn't have, so CPU checks (x87cross, "does it run on a Geode") and timings stay on tcg.
+ACCEL=${D74_ACCEL:-tcg}
 # D74_SRC: preserved sdimage dir override (N50 proof, 2026-12-22: point at a
 # fresh build's preserved dir so rootfs/boot/home ALL come from one artifact;
 # default stays the D74-era image). Same copy-into-work pattern as D74_HOME.
@@ -80,6 +85,12 @@ up)
     [ -f "$ROOT_SRC" ] && [ -f "$SRC/boot.vfat" ] && \
         [ -f "$HOME_SRC" ] && [ -f "$VAR618" ] || {
         echo "harness: missing image/kernel source" >&2; exit 1; }
+    case "$ACCEL" in
+        tcg) ;;
+        kvm) [ -r /dev/kvm ] && [ -w /dev/kvm ] || { echo "harness: no access to /dev/kvm for $(id -un)" >&2; exit 1; }
+             qemu-system-i386 -accel help 2>/dev/null | grep -qx kvm || { echo "harness: this QEMU was built without kvm" >&2; exit 1; } ;;
+        *) echo "harness: D74_ACCEL is tcg or kvm" >&2; exit 1 ;;
+    esac
     qemu_running && { echo "harness: VM already up (pid $(cat "$WORK/qemu.pid"))" >&2; exit 1; }
     nc -z 127.0.0.1 "$PORT" 2>/dev/null && { echo "harness: port $PORT busy" >&2; exit 1; }
 
@@ -124,8 +135,8 @@ up)
     [ -s "$WORK/sshkeys-combined.pub" ] || { echo "harness: no pubkeys found" >&2; exit 1; }
     "$MT/mcopy" -i "$WORK/boot.img" "$WORK/sshkeys-combined.pub" "::sshkeys.pub"
 
-    echo "== booting QEMU (TCG i386, $MEM MB, port $PORT) =="
-    nohup qemu-system-i386 -M pc -cpu pentium2 -m "$MEM" -smp 1 \
+    echo "== booting QEMU ($ACCEL i386, $MEM MB, port $PORT) =="
+    nohup qemu-system-i386 -accel "$ACCEL" -M pc -cpu pentium2 -m "$MEM" -smp 1 \
         -kernel "$VAR618" \
         -append "console=ttyS0,115200 root=/dev/vda rw rootwait loglevel=4" \
         -drive file="$WORK/rootfs.img",format=raw,if=virtio \

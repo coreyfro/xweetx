@@ -10,6 +10,17 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-325 (2026-12-27 ~21:00 UTC, 13:00 PST): FAST VMs, ONCE THE OWNER HAS OPENED THE DOOR. Ack as "A-325".
+# > 1. The owner is adding your account on smarty to the `kvm` group. Check in a NEW ssh login: `id -nG | grep -w kvm`. Not there: carry on with
+# >    the slow VMs and check again next run. Never add yourself, and no sudo.
+# > 2. Then `D74_ACCEL=kvm tools/d74-vm-harness.sh up --work <new folder> --port 2284` (new switch, tested here only as far as its refusals: no
+# >    kvm in my container). It uses the system's QEMU on purpose: the x87 fault is in the slow emulation, which kvm doesn't use.
+# > 3. First one VM, on the same image: does it boot, does the list view open, do all nine open? Put in the N70 report: seconds to SSH and
+# >    seconds for Calculate, slow against fast. If it doesn't boot or draws wrong: one try, write down the console's end, go back to slow.
+# > 4. If it works, use fast VMs for the 155 loop. Finish what is running on 2281 and 2282 as it is; don't mix the two in one language.
+# > 5. **Never fast:** x87cross, any check whether a program suits the XO-1's processor, any timing we compare. The fast one runs instructions the
+# >    XO-1 doesn't have, so it can pass something that crashes on the real one. Say "kvm" or "tcg" next to every VM result.
+#
 # > Architect note A-324 (2026-12-27 ~20:50 UTC, 12:50 PST): sm_WS AND he_IL ACCEPTED. WHAT YOUR SMARTY FACTS MEAN. Ack as "A-324".
 # > 1. Both PASS: nine different activities on each sheet. Two small things for the report, no new boot needed:
 # >    (a) Samoan: Calculate, Read and TurtleBlocks are in English. Give the number of translated texts in their three sm .mo files, so we know it is
