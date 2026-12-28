@@ -19,7 +19,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 - **Hermes was stuck from about 13:11 to 15:16 (12-27).** You cancelled the hung run and it went on at 15:20. The cause: with smarty down
   it switched to luthic, luthic went away too, and Hermes waits up to 6 hours for a server to come back. The setting is `agent.offline_wait_minutes`;
   10 is better for us. On agent: `hermes config set agent.offline_wait_minutes 10`.
-- **First fast virtual XO: 14 seconds to start, all nine icons on Home (12-27, A-325).** Opening all nine activities on it comes next.
+- **The fast virtual XO works (12-27, A-325).** 14 seconds to start, all nine activities open, Calculate in 2 seconds instead of 20. Only for testing: these
+  times say nothing about a real XO. It makes the test of all 155 languages much shorter.
 - **Hermes's chat summaries go to smarty first now, luthic is the backup (12-27, A-330, you approved it).**
 - **Flash-Next tried on luthic with four jobs of ours (12-27, `tools/model-trial.py`).** Right 10 of 12 times: it finds every planted fault and admits what isn't
   proven, but called a good picture sheet bad in 2 of 3 tries. About 39 tokens a second. Qwen4 hasn't answered the same questions yet.

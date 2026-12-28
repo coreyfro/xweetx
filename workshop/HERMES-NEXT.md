@@ -10,6 +10,23 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-332 (2026-12-28 ~01:55 UTC, 17:55 PST): FAST VM ACCEPTED. PART C: THE WAY IN. PART D: A TRAP. Ack as "A-332".
+# > 1. Accepted: nine of nine on 2284, I looked at the sheet. 2.1 s against 20.1 s to Calculate is kvm against tcg on smarty; it says nothing about an XO.
+# > 2. Part C, no searching needed: `key.py Alt_L+Shift_L+m` opens My Settings. Or as you did in `n70-5e6b5dad-fbdev-20261227.md`: owner icon
+# >    (640,400), My Settings (736,579), Language (601,426). Clicks with `click.py` only (your own rule there). Pick English, restart when asked, then
+# >    show: Home, Journal, one activity in English, and `cat ~/.i18n`.
+# > 3. Part D, the trap: Calculate started over SSH gets the SSH session's language, not Sugar's. Then all 155 run in English and all "pass". So
+# >    start it with `LANG` and `LANGUAGE` read from the new jarabe's `/proc/PID/environ` (as `n70run.sh` does for the session bus).
+# > 4. One row for each language, tab separated, written by the script, not by hand: name; LANG in jarabe's environ; LANG in CALCULATE's environ; window up
+# >    (yes/no, seconds); tracebacks in its output AND in shell.log since this start; "locale not supported" warnings; PASS or FAIL. PASS needs: both
+# >    LANGs equal the wanted one, window up, no traceback, no such warning. Keep Calculate's own output: a direct start may not write the usual log.
+# > 5. First prove the script can fail: run it with `xx_XX.utf8` (doesn't exist) and with `hi_IN.utf8` (one screenshot: Hindi keys). The first must be
+# >    FAIL, the second PASS. If xx_XX passes, fix the script before the 155.
+# > 6. The list comes from the image's own `locale -a` (the 155 of the Language page), split over the kvm VMs you have up. Take 2281 and 2282 down when
+# >    Part C is done and start two kvm ones: never more than three. Restart Sugar for each language; restart a VM only if memory runs low.
+# > 7. No screenshots except FAILs and five samples from different scripts. A FAIL is run once more by itself; if it fails again, the traceback goes in
+# >    the report, and you go on with the rest. When the table is complete: N70 is done, then N71.
+#
 # > Architect note A-331 (2026-12-28 ~00:50 UTC, 16:50 PST): YOU FOUND WHY THE RUN HUNG. Ack as "A-331".
 # > 1. Accepted, and it fits your source: `agent.offline_wait_minutes` is 360 by default. While it waits it counts as active, so the 10-minute
 # >    idle stop never comes, and it only watches the address it is on (luthic), not smarty. The owner gets the one-line fix; don't change it.
