@@ -6,7 +6,7 @@ Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`
 
 - smarty check done: 6 things, about 8.4 GB. Read it: `ssh agent cat smarty-audit.md` — biggest: ~6.1 GB of old task temp dirs in /tmp (that is RAM; nothing was stopped — the stop commands are in the file, your call).
 
-## Resume here (CRON-1520, 2026-12-27 Sun ~15:45 PST)
+## Resume here (CRON-1520 cont., 2026-12-27 Sun ~16:25 PST)
 
 **A-327 §2 checked (the 5-min ask): the 11:50–13:10 vision calls ALL went to the MAIN provider = smarty `.142` (client-created lines 10:50/12:10/15:20 + `model.provider: custom:smarty`): ~16 calls, 8.5–44.8 s each, 0 timeouts, 0 errors; one (11:55:13) logged no completion. §3's "went to luthic" is FALSE → NO vision-config change (auto→main already tries smarty first). The luthic-slow calls in that window were auxiliary COMPRESSION (`.133`): 5 starts 12:17–12:58, one took 288.9 s — that made the owner's test wait, not pictures. D109 DONE: audit read-only, verdict `~/smarty-audit.md` on the Pi, nothing stopped. Acked: A-326, A-327, A-328. A-325 §3 go/no-go **PASS**: kvm VM 2284 (same image 8595f162) boots in **14 s to SSH**, draws correct, wizard→Home with all nine icons; helpers staged. **Remaining §3:** open all nine + seconds-to-Calculate (kvm vs tcg); VM 2284 left UP. Then English via the Settings panel (Part C), then the 155 on fast VMs (Part D).**
 - [ ] **A-325 §3 (go/no-go PASS — finish it):** kvm VM 2284 (same image 8595f162) boots in **14 s to SSH**, draws correct, wizard→Home with all nine icons; helpers staged. **Remaining:** open all nine + put seconds-to-Calculate (kvm vs tcg) in the N70 report (§3 section added). VM 2284 left UP. **View mode:** fresh VM = radial Home (Frame); the redo row-click loop assumed flat list — switch view or use `sugar-activity3`/pixel clicks. **Never fast:** x87cross / XO-1-processor-suitability / any compared timing (A-325 §5); say kvm/tcg next to every result.
@@ -16,6 +16,13 @@ Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`
 - [ ] **Journal lesson (B9):** the Journal view does NOT close with Alt_L+Escape/F5/Alt_F4 — kill jarabe to reset (session restarts in ~50 s, evidence on disk survives). Verify pixel-level "defects" at FULL resolution. Calculate's result is in the RIGHT equation panel.
 - [ ] VMs: 2281 (hi_IN) + 2282 (quz_PE) UP and clean (Home); ≤3 VMs; ≥7,000 MB avail + 40 GB disk gate before each `up`.
 - [ ] .152: untouched; K47 filming waits for K44 (A-318 §5). Model server on smarty: never touch (owner restarted it, A-328 §1 — observed, not touched).
+
+*CRON-1520 cont. (2026-12-27 Sun ~16:25 PST): Acked: A-329, A-330. A-330 compression config DONE — auxiliary.compression set to custom:smarty first, luthic .133 as fallback.*
+*Backup taken + `hermes config check` clean; no restart needed (proof = the next context summary). A-329 §3 — why the 12:10 run (exec 4bef4b5e / session local-029e7ffd) hung, four lines:*
+*- Last own log 13:24:08 "Network unreachable (192.168.3.133:8080) — waiting for connectivity, budget 21600s left" after 3x APIConnectionError; then silent ~1h52m.*
+*- 15:16:02 owner cancel: "session ended without a final assistant message (lifecycle=interrupted) — booking run as cron_incomplete_no_output".*
+*- 13:05–13:40: compression slow but done on luthic .133 (12:59→13:06, 13:12→13:15, A-329 §1); 13:17 main .142 dropped → fallback .133 (#121 took 260.9s); 13:24 .133 unreachable 3x.*
+*- No tool never returned (all completed by 13:21:43). Hang = main loop waiting on unreachable luthic .133 with a 6 h budget (21600s); no idle/no-progress limit was set to abort it.*
 
 *CRON-1520 (2026-12-27 Sun ~15:20 PST): pulled — ff 9bdd449 → 863ee11 (D109 tool + A-327 + A-328). Acked: A-326, A-327, A-328.*
 *A-327 §2 (the 5-min ask): the 11:50–13:10 vision calls ALL went to main = smarty .142 (client lines 10:50/12:10/15:20; model.provider=custom:smarty) — ~16 calls, 8.5–44.8 s, 0 timeouts.*
