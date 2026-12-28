@@ -97,7 +97,7 @@
 # server. Two dedicated builds fit side by side. Default (shared mode): 4 jobs, 4 GB, 10 GB gate.
 set -eu
 . "$(dirname "$0")/sanitize-ldpath.sh"   # A-189: no empty/"." LD_LIBRARY_PATH elements
-flavour=${1:?usage: tools/build.sh classic|modern|v01|v01os|v01os-lto|v01rust|v02|v02term|v02read|v02write|v02chat|v02cy|v02chate16|v02zy|v03a|v03b|v02share [BUILDROOT_DIR]}
+flavour=${1:?usage: tools/build.sh classic|modern|v01|v01os|v01os-lto|v01rust|v02|v02term|v02read|v02write|v02chat|v02cy|v02chate16|v02zy|v03a|v03b|v02share|v02next [BUILDROOT_DIR]}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 BR=$(cd "${2:-$EXT/../buildroot}" && pwd)
 frag=$EXT/board/common/sugar-$flavour.fragment
@@ -184,7 +184,7 @@ XO1_OUT="$O" "$EXT/scripts/check-elf.sh" "$BR" xo1
 # "import sqlite3" -- a probe broader than its stack, not an LTO regression (B8s config lacks the
 # symbol too). Rule 3 call (tool fix), recorded in HERMES-STATUS.md.
 if grep -q "^BR2_PACKAGE_SUGAR_ACTIVITY_READ=y$" "$frag"; then SQLITE_PROBE=1; else SQLITE_PROBE=0; fi
-if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ] || [ "$flavour" = v02share ]; then
+if [ "$flavour" = modern ] || [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ] || [ "$flavour" = v02share ] || [ "$flavour" = v02next ]; then
   SQLITE_PROBE="$SQLITE_PROBE" XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c '
 import importlib, os, xml.parsers.expat, dbus, sugar3, jarabe, gi
 # Optional stdlib C modules activities need (attempt 22: Memorize died on zipfile without zlib).
@@ -280,7 +280,7 @@ fi
 # v02cy ships the same stack (A-49/N6: cythonized sugar3 on the v02chat base), so it runs too;
 # v02chate16 (N23) likewise (v02chat verbatim + E16); v02zy (N25) likewise (v02chat verbatim
 # + the WP-13 zygote); v03a (D23) likewise (v02chat verbatim + the ten Tier-1 activities).
-if [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ] || [ "$flavour" = v02share ]; then
+if [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ] || [ "$flavour" = v02share ] || [ "$flavour" = v02next ]; then
   GFOUND=$(find "$O/target/usr/lib/telepathy" "$O/target/usr/share/telepathy" "$O/target/usr/share/dbus-1" -name '*gabble*' 2>/dev/null)
   echo "$GFOUND" | grep -q "lib/telepathy" || { echo "v02chat: gabble binary not installed under target/usr/lib/telepathy" >&2; exit 6; }
   echo "$GFOUND" | grep -qE '\.(manager|service)$' || { echo "v02chat: gabble service registration (.manager/.service) not installed" >&2; exit 6; }
@@ -300,33 +300,41 @@ fi
 # ONLY the Sugar/OLPC backend (BR2_PACKAGE_ABIWORD_COLLAB=y in its fragment). The
 # plugin is this flavour's whole reason to exist -- Write's abicollab.olpc share
 # commands live in it -- so fail closed when it did not land, and check the interface
-# string inside it (a collab.so without the sugar handler would pass an existence test).
-if [ "$flavour" = v02share ]; then
+# string inside it (a collab.so without the sugar handler would pass an existence
+# test). N60 (A-251): v02next copies the v02share fragment, so it carries the plugin
+# too and the same probe runs for it.
+if [ "$flavour" = v02share ] || [ "$flavour" = v02next ]; then
   COLL="$O/target/usr/lib/abiword-3.0/plugins/collab.so"
-  [ -f "$COLL" ] || { echo "v02share: collab plugin not installed ($COLL)" >&2; exit 6; }
-  strings "$COLL" | grep -q "abicollab.olpc" || { echo "v02share: collab.so lacks the abicollab.olpc interface -- wrong backend set?" >&2; exit 6; }
+  [ -f "$COLL" ] || { echo "$flavour: collab plugin not installed ($COLL)" >&2; exit 6; }
+  strings "$COLL" | grep -q "abicollab.olpc" || { echo "$flavour: collab.so lacks the abicollab.olpc interface -- wrong backend set?" >&2; exit 6; }
   echo "collab probe: OK ($COLL; plugins: $(ls "$O/target/usr/lib/abiword-3.0/plugins" | tr '\n' ' '))"
 fi
-# N25/A-98 (WP-13): the v02zy zygote flavour. Static checks first: the installed
-# sugar-activity3 must be the D26 client (grep its "zygote hit" marker -- the
-# toolkit's two-line wrapper installs the SAME path; our package depends on the
-# toolkit so ours lands last, and this catches any regression), the zygote +
-# session starter must be installed, and python-gobject 0002 (A-99: the
-# lazy-docstring fix rides N25) must be in the built tree. Then the live proof
+# N25/A-98 (WP-13): the v02zy zygote flavour; N60 (A-251): v02next carries the same
+# zygote -- with N65's start -- on the v02share stack, so the same checks run for
+# both, with one exception: python-gobject 0002 (A-99: the lazy-docstring fix rides
+# N25) lives in patches/perf, which only v02zy reads; the zygote is proven without
+# it on a VM (N65 phase 2), so that check stays v02zy-only. Static checks first: the
+# installed sugar-activity3 must be the D26 client (grep its "zygote hit" marker --
+# the toolkit's two-line wrapper installs the SAME path; our package depends on the
+# toolkit so ours lands last, and this catches any regression), the zygote, the
+# session starter and the N65/A-347 watcher must be installed. Then the live proof
 # under pentium2 qemu against the target tree (the D26 harness shape, minus the
 # X-dependent half): the zygote preloads, AUDITS clean (D21's fail-closed
 # contract: no X connections, no dbus connections held) and reaches LISTENING.
 # Bounded wait (the zygote dies early on an audit failure, so also watch for
 # process death), then TERM -- its handler unlinks the socket on the way out.
-if [ "$flavour" = v02zy ]; then
+if [ "$flavour" = v02zy ] || [ "$flavour" = v02next ]; then
   CLI="$O/target/usr/bin/sugar-activity3"
-  [ -f "$CLI" ] || { echo "v02zy: $CLI not installed" >&2; exit 6; }
-  grep -q "zygote hit" "$CLI" || { echo "v02zy: $CLI is not the D26 zygote client (no 'zygote hit' marker) -- did sugar-toolkit-gtk3's wrapper overwrite it?" >&2; exit 6; }
-  [ -f "$O/target/usr/lib/sugar-zygote/zygote.py" ] || { echo "v02zy: zygote.py not installed under target/usr/lib/sugar-zygote" >&2; exit 6; }
-  [ -x "$O/target/usr/bin/sugar-zygote" ] || { echo "v02zy: the sugar-zygote session starter not installed" >&2; exit 6; }
-  PYGI=$(ls -d "$O"/build/python-gobject-*/ 2>/dev/null | head -1)
-  { [ -n "$PYGI" ] && grep -q "_quiet_docstrings" "${PYGI}gi/types.py"; } || { echo "v02zy: python-gobject 0002 (A-99 lazy docstrings) not in the built tree (${PYGI:-none})" >&2; exit 6; }
-  ZRUN="$O/../v02zy-zygote-probe"
+  [ -f "$CLI" ] || { echo "$flavour: $CLI not installed" >&2; exit 6; }
+  grep -q "zygote hit" "$CLI" || { echo "$flavour: $CLI is not the D26 zygote client (no 'zygote hit' marker) -- did sugar-toolkit-gtk3's wrapper overwrite it?" >&2; exit 6; }
+  [ -f "$O/target/usr/lib/sugar-zygote/zygote.py" ] || { echo "$flavour: zygote.py not installed under target/usr/lib/sugar-zygote" >&2; exit 6; }
+  [ -x "$O/target/usr/bin/sugar-zygote" ] || { echo "$flavour: the sugar-zygote session starter not installed" >&2; exit 6; }
+  [ -x "$O/target/usr/lib/sugar-zygote/sugar-zygote-watch" ] || { echo "$flavour: the N65/A-347 zygote watcher not installed" >&2; exit 6; }
+  if [ "$flavour" = v02zy ]; then
+    PYGI=$(ls -d "$O"/build/python-gobject-*/ 2>/dev/null | head -1)
+    { [ -n "$PYGI" ] && grep -q "_quiet_docstrings" "${PYGI}gi/types.py"; } || { echo "v02zy: python-gobject 0002 (A-99 lazy docstrings) not in the built tree (${PYGI:-none})" >&2; exit 6; }
+  fi
+  ZRUN="$O/../$flavour-zygote-probe"
   rm -rf "$ZRUN"; mkdir -p "$ZRUN/home"
   ZLOGF="$ZRUN/zygote.log"
   env HOME="$ZRUN/home" SUGAR_HOME="$ZRUN/sugar-home" SUGAR_PROFILE=default \
@@ -343,7 +351,7 @@ if [ "$flavour" = v02zy ]; then
     echo "zygote probe: OK (LISTENING after ${zt}s; AUDIT clean: no X11, no dbus)"
   else
     kill $ZPID 2>/dev/null || true
-    echo "v02zy: zygote probe FAILED -- log tail:" >&2
+    echo "$flavour: zygote probe FAILED -- log tail:" >&2
     tail -5 "$ZLOGF" >&2 2>/dev/null || true
     exit 6
   fi
@@ -351,10 +359,18 @@ if [ "$flavour" = v02zy ]; then
   wait $ZPID 2>/dev/null || true
   rm -rf "$ZRUN"
 fi
+# N60 (A-251/A-339): v02next installs the XO-1's own-keys udev rule (D96) via
+# post-build.sh ("v02next" in the post-build args). It is not a package patch, so
+# nothing else would catch its absence -- fail closed here, before the tree goes
+# near a card. Proven on a VM (A-340/A-341); hardware checks: K34, O24.
+if [ "$flavour" = v02next ]; then
+  [ -f "$O/target/lib/udev/rules.d/90-olpc-xo1-own-keys.rules" ] || { echo "v02next: D96 udev rule not installed under target/lib/udev/rules.d (post-build 'v02next' arg missing?)" >&2; exit 6; }
+  echo "v02next: D96 udev rule installed (90-olpc-xo1-own-keys.rules)"
+fi
 # v02 (A-29 delta 3): the ssl module must really import under pentium2 (no SSE) -- A-28's card
 # check found no TLS client at all in v0.1; this delta adds it, and this probe is where a
 # missing or broken one gets caught before the tree goes near an XO.
-if [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ] || [ "$flavour" = v02share ]; then
+if [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ] || [ "$flavour" = v02share ] || [ "$flavour" = v02next ]; then
   XDG_DATA_DIRS="$O/target/usr/share" "$O"/host/bin/qemu-i386 -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" -c 'import ssl; print("ssl probe: OK,", ssl.OPENSSL_VERSION)' || { echo "v02 line: ssl probe FAILED" >&2; exit 6; }
 fi
 # D23/D37: v03a ships the ten Tier-1 bundles and v03b adds Labyrinth (the one packaged
@@ -391,7 +407,7 @@ alt_kernel_guard() {
 # v01 (Instruction 41): the image's kernel must be the one 38 measured as 'devmem' -- verify it in
 # the built kernel's config, don't assume. Then build the XO-1-only SD image. v02 keeps the same
 # kernel requirement and builds its own SD image name (beetx-v02pre-xo1.img).
-if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ] || [ "$flavour" = v02share ]; then
+if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] || [ "$flavour" = v01rust ] || [ "$flavour" = v02 ] || [ "$flavour" = v02term ] || [ "$flavour" = v02read ] || [ "$flavour" = v02write ] || [ "$flavour" = v02chat ] || [ "$flavour" = v02cy ] || [ "$flavour" = v02chate16 ] || [ "$flavour" = v02zy ] || [ "$flavour" = v03a ] || [ "$flavour" = v03b ] || [ "$flavour" = v02share ] || [ "$flavour" = v02next ]; then
   KCONF=$(ls "$O"/build/linux-*/.config 2>/dev/null | head -1)
   [ -n "$KCONF" ] || { echo "kernel: no built kernel config found under $O/build" >&2; exit 7; }
   for opt in CONFIG_X86_MSR CONFIG_X86_IOPL_IOPERM CONFIG_DEVMEM CONFIG_STRICT_DEVMEM; do
@@ -444,6 +460,10 @@ if [ "$flavour" = v01 ] || [ "$flavour" = v01os ] || [ "$flavour" = v01os-lto ] 
     # under output/sdimage-v02share); sdimage-v02chat stays the frozen v0.1 recipe's
     # output (A-250: nothing for v0.2 goes into v02chat or a default it uses).
     v02share) if ! alt_kernel_guard; then "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" v02share; fi ;;
+    # N60 (A-251, 2026-12-28): v02next is the v0.2 test image -- the v02share stack
+    # plus patches/v0.2 and the zygote with N65's start; own image name + directory
+    # (beetx-v02next-xo1.img under output/sdimage-v02next); nothing else is touched.
+    v02next) if ! alt_kernel_guard; then "$EXT/scripts/mk-v02-sdimage.sh" "$BR" "$O" v02next; fi ;;
     # D23 (TASKS row D23; D11 §4 Tier 1; A-85 Q1/Q2 + A-87, 2026-12-17): v03a is
     # the v0.3 Tier-1 activity wave -- v02chat verbatim plus the ten recipe-only
     # packages (Speak core-only per A-85 Q2). Scratch flavour like v02chate16:

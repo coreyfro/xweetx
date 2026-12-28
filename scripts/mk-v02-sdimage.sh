@@ -6,7 +6,9 @@
 # the v02chat stack with the D26-proven activity zygote -- K8's card image
 # after O14), or v02share (N58/A-246, redirected by A-250, 2026-12-24: the
 # v02chat stack with AbiWord's collab plugin, Sugar/OLPC backend -- Write's
-# text sharing); each writes its own directory with its own
+# text sharing); or v02next (N60/A-251, 2026-12-28: the v0.2 TEST image -- the
+# v02share stack plus patches/v0.2 and the zygote with N65's start); each writes
+# its own directory with its own
 # SHA256SUMS: output/sdimage-v02/beetx-v02pre-xo1.img,
 # output/sdimage-v02chat/beetx-v02chat-xo1.img, or output/sdimage-v02cy/beetx-v02cy-xo1.img.
 # The v02 directory stays the owner's
@@ -39,7 +41,13 @@ case "$FL" in
   # output/sdimage-v02share directory (N6 lesson: genimage names the output from the
   # CFG's image block, so v02share gets its own cfg).
   v02share) IMG=beetx-v02share-xo1.img; CFG=$EXT/board/common/genimage-v02share.cfg ;;
-  *) echo "mk-v02-sdimage: unknown flavour '$FL' (v02 | v02chat | v02cy | v02zy | v02share)" >&2; exit 1 ;;
+  # N60 (A-251, 2026-12-28): v02next = the v0.2 TEST image: the v02share stack plus
+  # patches/v0.2 (the low-battery warning, the TurtleBlocks startup fix, the Calculate
+  # digit tables; D96's udev rule is installed by post-build.sh) and the zygote with
+  # N65's start; own image name + output/sdimage-v02next directory (N6 lesson:
+  # genimage names the output from the CFG's image block, so v02next gets its own cfg).
+  v02next) IMG=beetx-v02next-xo1.img;   CFG=$EXT/board/common/genimage-v02next.cfg ;;
+  *) echo "mk-v02-sdimage: unknown flavour '$FL' (v02 | v02chat | v02cy | v02zy | v02share | v02next)" >&2; exit 1 ;;
 esac
 X=$O/images
 [ -d "$O" ] || { echo "no output dir $O: run tools/build.sh $FL first" >&2; exit 1; }

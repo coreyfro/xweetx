@@ -15,5 +15,5 @@ config BR2_PACKAGE_SUGAR_ZYGOTE
 	  user, to launch the starter after Home is up and the CPU has idled
 	  (with Sugar's own environment captured from jarabe). Proven
 	  ALL-PASS on nine activities (workshop/reports/d26-zygote-proof-2026-12-16.md).
-	  Enabled by the v02zy flavour only (N25); no shipped flavour other
-	  than v02zy carries it.
+	  Enabled by v02zy (N25) and by the v0.2 test image v02next (N60);
+	  no other flavour carries it.

@@ -172,3 +172,18 @@ rm -rf "$T/usr/share/zoneinfo/right"
 # GSettings schemas are compiled by Buildroot's libglib2 hook, from staging; external.mk (OLPC_STAGE_TARGET_SCHEMAS)
 # copies the target-only schema XMLs there first. (A compile step here never ran: by the time post-build scripts run,
 # that hook has already deleted the target's XMLs. attempt 19, 2026-12-09.)
+# v0.2 test image (N60 / A-339 / D96, 2026-12-28): the XO-1's own keys. The XO-1's
+# search, frame, overlay, gear and fn+search keys send scancodes the atkbd driver
+# drops before X sees them; the udev keyboard builtin's EVIOCSKEYCODE rewrite
+# (KEYBOARD_KEY_* env) names them instead. Details:
+# workshop/reports/d96-xo1-keys-2026-12-28.md. It is not a package patch, so the
+# patch-folder scan does not pick it up -- copy it in for the v02next flavour only
+# ("v02next" in the post-build args; the fragment sets it). Proven on a VM
+# (A-340/A-341); the hardware checks are K34 (on battery) and O24.
+V02NEXTFOUND=0
+for a in "$@"; do [ "$a" = v02next ] && V02NEXTFOUND=1; done
+if [ "$V02NEXTFOUND" = 1 ]; then
+    mkdir -p "$T/lib/udev/rules.d"
+    cp "$(dirname "$0")/../../patches/v0.2/files/90-olpc-xo1-own-keys.rules" \
+       "$T/lib/udev/rules.d/90-olpc-xo1-own-keys.rules"
+fi
