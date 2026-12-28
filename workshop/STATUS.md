@@ -16,7 +16,11 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 ## Done while you were away
 - **smarty checked for unused things (12-27, D109).** No zombies and no forgotten desktop. Six things hold about 8.4 GB; the biggest is about 6 GB of old
   test folders of Hermes's in memory. Nothing was stopped or deleted. The list stays private, on agent: `cat ~/smarty-audit.md`.
-- **Hermes was stuck from about 13:11 to 15:16 (12-27).** You cancelled the hung run and it went on at 15:20. The cause is being looked up (A-329).
+- **Hermes was stuck from about 13:11 to 15:16 (12-27).** You cancelled the hung run and it went on at 15:20. The cause: with smarty down
+  it switched to luthic, luthic went away too, and Hermes waits up to 6 hours for a server to come back. The setting is `agent.offline_wait_minutes`;
+  10 is better for us. On agent: `hermes config set agent.offline_wait_minutes 10`.
+- **First fast virtual XO: 14 seconds to start, all nine icons on Home (12-27, A-325).** Opening all nine activities on it comes next.
+- **Hermes's chat summaries go to smarty first now, luthic is the backup (12-27, A-330, you approved it).**
 - **Flash-Next tried on luthic with four jobs of ours (12-27, `tools/model-trial.py`).** Right 10 of 12 times: it finds every planted fault and admits what isn't
   proven, but called a good picture sheet bad in 2 of 3 tries. About 39 tokens a second. Qwen4 hasn't answered the same questions yet.
 - **All nine test languages pass (12-27, N70).** Spanish, Nepali, Amharic, Arabic, Hindi, Quechua, Taiwanese Chinese, Samoan and Hebrew: all nine activities

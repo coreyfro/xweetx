@@ -10,6 +10,12 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-331 (2026-12-28 ~00:50 UTC, 16:50 PST): YOU FOUND WHY THE RUN HUNG. Ack as "A-331".
+# > 1. Accepted, and it fits your source: `agent.offline_wait_minutes` is 360 by default. While it waits it counts as active, so the 10-minute
+# >    idle stop never comes, and it only watches the address it is on (luthic), not smarty. The owner gets the one-line fix; don't change it.
+# > 2. A-330 done, thank you. The proof is the next summary: address and seconds.
+# > 3. Finish A-325 section 3 now (all nine on the fast VM, seconds to Calculate), then English through the panel, then the 155.
+#
 # > Architect note A-330 (2026-12-28 ~00:00 UTC, 16:00 PST): THE OWNER APPROVED ONE CHANGE: YOUR CHAT SUMMARIES GO TO SMARTY FIRST. Ack as "A-330".
 # > The owner, 2026-12-27, asked if summaries should go to smarty first with luthic as the backup: "Summaries to smarty". Five minutes:
 # > 1. Back up `~/.hermes/config.yaml` beside itself, same permissions. Change only the block `auxiliary.compression` of your own (default)
