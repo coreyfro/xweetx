@@ -24,7 +24,16 @@ ticks() {       # sets idle and total
   total=$((u + n + s + idle + w + q + sq + ${st:-0}))
 }
 
-while ! j=$(pgrep -u "$(id -u)" -n -f 'jarabe[.]main'); do sleep "$SPELL"; done
+# The image's busybox carries NO pgrep (busybox 1.37: CONFIG_PGREP is not
+# set, and its pgrep has no -u either), so this is the ps+grep form
+# p155run.sh proved on this image family (N70/N80). jarabe.main only ever
+# runs as the session user and the session loop is serial, so the first
+# match IS the session's jarabe; the uid filter was belt-and-braces.
+while :; do
+  j=$(ps -eo pid,args 2>/dev/null | grep '[j]arabe[.]main' | awk '{print $1}' | head -1)
+  [ -n "$j" ] && break
+  sleep "$SPELL"
+done
 say "jarabe-up: pid=$j"
 t0=$(now); quiet=0; ticks
 while [ $quiet -lt 2 ]; do

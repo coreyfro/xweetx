@@ -1,0 +1,26 @@
+#!/bin/sh
+# N65 VM proof boot detector (NOT part of the shipped image; VM-only).
+# Appends to /root/n65-frame.out: per-boot marker, time-to-Home (the frame
+# window mapped, guest uptime -- the K44 metric), and -- with-arm only -- the
+# uptime at which the zygote socket appears (= the moment zygote.py listens).
+OUT=/root/n65-frame.out
+{
+  echo "=== boot $(cat /proc/sys/kernel/random/boot_id 2>/dev/null) ==="
+  echo "rcS $(cut -d' ' -f1 /proc/uptime)"
+} >> "$OUT" 2>&1
+# xwaitframe needs X up; X comes up seconds after S90 starts the session, so
+# retry until it answers. The frame window stays mapped, so no race is lost.
+end=$(( $(date +%s) + 300 ))
+while [ "$(date +%s)" -lt "$end" ]; do
+  out=$(DISPLAY=:0 python3 /root/xwaitframe.py 90 2>&1)
+  case "$out" in FRAME*) echo "$out" >> "$OUT"; break ;; esac
+  sleep 3
+done
+# Socket poller: only when the watcher is present (with arm). 0.2 s granularity
+# on the listen moment, on the same /proc/uptime clock as the FRAME line.
+if [ -x /usr/bin/sugar-zygote-watch ]; then
+  ( end2=$(( $(date +%s) + 300 ))
+    while [ ! -e /tmp/sugar-zygote-1000.sock ] && [ "$(date +%s)" -lt "$end2" ]; do sleep 0.2; done
+    [ -e /tmp/sugar-zygote-1000.sock ] && echo "SOCK $(cut -d' ' -f1 /proc/uptime)" >> "$OUT" ) &
+fi
+exit 0

@@ -1,5 +1,26 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 13:10 PST run (N65 phase 2 VM proof PASS — task done; one watcher portability fix, disclosed)
+
+### N65 phase 2 — PASS (report `workshop/reports/n65-phase2-vm-proof-2026-12-28.md`, evidence `n65-evidence-20261228/`)
+- Two KVM arms on smarty off the same v0.1.1 image, 3 boots each (D74 harness, 256 MB, kvm).
+  WITH = image + the A-347 zygote system injected; WITHOUT = image as shipped + the same detector.
+- **Time to Home unchanged**: warm boots WITH 5.20/5.21 s vs WITHOUT 5.16/5.21 s (delta ≤0.02 s);
+  cold 9.40 vs 11.96 (noise). The zygote starts at 16–20 s, well after the 5.2 s frame — A-267 holds.
+- **Launch before listen works** (miss → normal launch, activity alive); **after listen is a hit**
+  (zygote hit, Calculate "created ... in a single process"). The child carries jarabe's LANG and
+  SUGAR_SCALING=72. Fresh zygote v0.3-a268 every boot; audit clean (no X11/dbus before listen).
+- **One source fix, disclosed**: the watcher's jarabe detector used `pgrep -u`, but the image's
+  busybox has NO pgrep (CONFIG_PGREP unset, checked in the build tree). Replaced with the ps+grep
+  form p155run.sh proved on this image family (N70/N80). Rule 7 portability fix to our own package;
+  `pidof` (which the image has) is the alternative if the architect prefers.
+- Session suite 17/17 green under sh and busybox ash. Pitfall for future runs: the cron shell is
+  nice 10 and the suite's zygote check wants nice 0 — run it from a `renice -n 0` (sudo -n) shell,
+  else that check fails environmentally (it failed the same on pristine HEAD, before my change).
+- VMs stopped; smarty scratch cleaned (disk was at 90%). No new architect notes since A-347 (acked
+  12:10); no new owner action — bench camera still black, K47/K48 wait on it.
+- Board: N65 marked done. Next BUILD task is **N60 (v02next)**; DESK D100 also ready.
+
 ## 2026-12-28 — 12:10 PST run (A-347 acked; K44 §7 COMPLETE — card done, left in English; A-346 §6 Terminal check PASSED)
 
 ### For the owner
