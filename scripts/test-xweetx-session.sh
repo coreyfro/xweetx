@@ -74,7 +74,7 @@ echo xweetx > "$T/home/.config/xweetx/session"
 rm -f "$T/x/READY" "$T/ran"
 ( sleep 1.5; date +%s > "$T/touched"; touch "$T/x/READY" ) &
 toucher=$!
-conf "$T/good-ts xweetx" "$T/good desktop"
+conf "$T/good-ts xweetx" "$T/good desktop" "X_WAIT=10"
 sed "s|/etc/default/xweetx-session|$T/default|g" "$X" > "$T/launcher"
 PATH="$T/fakebin:$PATH" FAKEX_READY="$T/x/READY" XWEETX_TEST_RUNAS=env \
   XWEETX_TEST_HOME=$T/home XWEETX_TEST_XSOCK_DIR=$T/x XWEETX_TEST_MAX_RUNS=1 \
@@ -104,24 +104,45 @@ check "hung probe: watchdog + deadline keep the launcher moving (<8 s)" \
 printf '#!/bin/sh\n[ -f "$FAKEX_READY" ] && exit 0\nexit 1\n' > "$T/fakebin/xset"
 chmod +x "$T/fakebin/xset"
 
-# --- N65: the zygote watcher ships executable and compiles ---
-# The launcher's watcher block is guarded on /usr/bin/sugar-zygote-watch,
-# which a Pi test run does not have, so the block is skipped here; this keeps
-# the shipped file itself honest (a syntax error would silently kill the
-# zygote's deferred start). The behavioural proof (deferred start, time to
-# Home, hit/miss) is the N65 VM proof, not this harness.
+# --- N65: the zygote starts after Home, once per Sugar session, with jarabe's environment ---
+# a fake /proc/stat: busy, then waiting for the card (which must not count as quiet), then idle
+stat_writer() { # BUSY_S CARD_S
+  k=0; b=0; w=0; i=0
+  while [ -d "$T" ]; do
+    if [ $k -lt $(($1 * 5)) ]; then b=$((b + 20)); elif [ $k -lt $((($1 + $2) * 5)) ]; then w=$((w + 20)); else i=$((i + 20)); fi
+    echo "cpu $b 0 0 $i $w 0 0 0 0 0" > "$T/stat.new" && mv "$T/stat.new" "$T/stat"
+    k=$((k + 1)); sleep 0.2
+  done
+}
 W="$EXT/package/sugar-zygote/sugar-zygote-watch"
-if [ -f "$W" ]; then
-  check "sugar-zygote-watch is executable" "[ -x '$W' ]"
-  if command -v python3 >/dev/null 2>&1; then
-    cp "$W" "$T/watch-check.py"
-    check "sugar-zygote-watch compiles" "python3 -m py_compile '$T/watch-check.py'"
-  else
-    echo "note: no python3 on PATH; compile check skipped"
-  fi
-else
-  echo "note: sugar-zygote-watch not in tree; watcher checks skipped"
-fi
+check "sugar-zygote-watch is executable" "[ -x '$W' ]"
+printf '#!/bin/sh\n{ echo "pid=$$ LANG=$LANG SECRET=${SECRET:-none} nice=$(nice)"; cut -d. -f1 /proc/uptime; } >> %s/zy\nwhile [ -e "$0" ]; do sleep 1; done\n' "$T" > "$T/zygote-fake"
+printf '#!/bin/sh\nsleep "$2"\n' > "$T/jarabe.main"
+printf '#!/bin/sh\nexport LANG="es_AR.utf8" SECRET=1\n%s x "$1"\n' "$T/jarabe.main" > "$T/sugar-fake"
+printf '#!/bin/sh\nexport SUGAR_ZYGOTE_SPELL=1 SUGAR_ZYGOTE_STARTER=%s SUGAR_ZYGOTE_STAT=%s SUGAR_ZYGOTE_LIMIT=${LIM:-60}\nexec %s %s\n' \
+  "$T/zygote-fake" "$T/stat" "$SH" "$W" > "$T/zygote-watch"
+chmod +x "$T/zygote-fake" "$T/jarabe.main" "$T/sugar-fake" "$T/zygote-watch"
+export XWEETX_TEST_ZWATCH="$T/zygote-watch"
+echo xweetx > "$T/home/.config/xweetx/session"; rm -f "$T/home/.sugar-zygote.log"
+stat_writer 2 3 & sw=$!
+sleep 0.3; t_start=$(cut -d. -f1 /proc/uptime)
+conf "$T/sugar-fake 9" "$T/good desktop"; run 1
+check "zygote: starts only after busy and card-waiting are over (>=5 s)" '[ "$(sed -n 2p "$T/zy")" -ge $((t_start + 5)) ]'
+check "zygote: jarabe's language, nothing else of its environment, normal priority" 'grep -q "LANG=es_AR.utf8 SECRET=none nice=0" "$T/zy"'
+zp=$(sed -n "1s/pid=\([0-9]*\).*/\1/p" "$T/zy")
+check "zygote: the watcher became the zygote, nothing left behind" '[ -n "$zp" ] && kill -0 $zp && grep -q zygote-fake /proc/$zp/cmdline && [ "$(grep -c "watch uptime=.*jarabe-up" "$T/home/.sugar-zygote.log")" = 1 ]'
+kill "$zp" 2>/dev/null
+rm -f "$T/zy"; conf "$T/sugar-fake 5" "$T/good desktop"; run 2
+check "zygote: a new one for each session, the old one ended" '[ "$(grep -c pid= "$T/zy")" = 2 ] && ! kill -0 "$(sed -n "1s/pid=\([0-9]*\).*/\1/p" "$T/zy")" 2>/dev/null'
+kill "$(sed -n "3s/pid=\([0-9]*\).*/\1/p" "$T/zy")" 2>/dev/null
+kill $sw; wait $sw 2>/dev/null
+rm -f "$T/zy"; stat_writer 99 0 & sw=$!
+sleep 0.3; LIM=3; export LIM; conf "$T/sugar-fake 7" "$T/good desktop"; run 1
+check "zygote: never quiet: starts at the time limit" 'grep -q "starting anyway" "$T/home/.sugar-zygote.log" && [ -s "$T/zy" ]'
+kill "$(sed -n "1s/pid=\([0-9]*\).*/\1/p" "$T/zy")" 2>/dev/null
+rm -f "$T/zy"; LIM=60; conf "$T/sugar-fake 3" "$T/good desktop"; run 1; sleep 2
+check "zygote: the session ends first: no zygote" '[ ! -e "$T/zy" ] && grep -q "jarabe-gone" "$T/home/.sugar-zygote.log"'
+kill $sw 2>/dev/null; wait $sw 2>/dev/null
 
 rm -rf "$T"
 [ $fail = 0 ] && echo PASS || echo FAIL

@@ -1,6 +1,8 @@
 output/
 *.img
 serial-logs/
+# serial logs stay on the Pi (they can hold serial numbers and Wi-Fi lines)
+workshop/logs/serial-*.log
 __pycache__/
 # WP-16 pilot: in-tree local-site packages build in place
 package/powstatd/src/build/

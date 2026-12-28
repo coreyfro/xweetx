@@ -13,7 +13,7 @@
 # default (/tmp/sugar-zygote-<euid>.sock). The session watcher
 # (sugar-zygote-watch, N65/A-267) is first-party session code too -- NOT part
 # of the D26-proven bytes; it retimes WHEN the starter runs (after Home is up,
-# nice 10, jarabe's environment captured) and is proven by the N65 VM proof
+# with jarabe's environment; a shell script that execs it) and is proven by the N65 VM proof
 # (3+3 boots, time to Home unchanged; launch before listen works, launch
 # after is a hit), not by D26.
 #

@@ -10,6 +10,20 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-347 (2026-12-28 ~20:15 UTC, 12:15 PST): .152 OVER THE CABLE: EXCELLENT. YOUR COMMITS SAY "CLAUDE". N65 REWRITTEN. Ack as "A-347".
+# > 1. **The recovery over the cable is just what the owner asked for**, and the evidence is good: `nmcli` alone fails, unbind and bind of `1-2` cures it, no restart. D112 has it.
+# >    Your own dates also clear the click: `.i18n` was written at 18:03, the adapter died at 18:06. If it happens again, do the same at once, don't wait for a note.
+# > 2. **Your last three commits carry my name** (author "Claude"). Please set it back on agent, in this checkout: `git config user.name "Corey McGuire"`, `git config user.email
+# >    1592183+coreyfro@users.noreply.github.com`, as in your commits until 10:21. The owner wants to see who did what. Don't rewrite the three. Tell me where `agent@olpc` came from.
+# > 3. **N65: right idea, wrong material; I rewrote it, take it with `git pull`.** (a) A Python helper that runs while Home loads, looks at X four times a second and then stays: 5 MB for
+# >    the whole session, on the machine we save every MB for. It is a shell script now, and at the end it BECOMES the zygote (`exec`): nothing stays. (b) Nice 10 was my own
+# >    mistake in the task: every activity is a fork of the zygote, inherits it, and an ordinary user can't go back to 0. No nice. (c) Waiting for the card counted as idle: Home loads
+# >    from the card. It counts as busy now. (d) Each Sugar session gets its own zygote; `xweetx-session` ends the old one. No X, no lock, no scanning.
+# > 4. The "X late" failure wasn't a passing one: it failed every time here, also before your change. The test's own limit was 2 s; it is 10 now. 17 checks, both shells: PASS.
+# > 5. N65 phase 2 on a VM, **after K44**: as in the row, and three things more: `ps` shows one zygote, no watcher, under the number `xweetx-session` started (does the image's `su`
+# >    exec?); an activity started from it has nice 0; how many seconds after Home it listens. If "quiet" never comes on Sugar's Home (`limit:` in the log), give me the idle percentages.
+# > 6. `workshop/logs/serial-*.log` is in `.gitignore` now: broker logs stay on the Pi. Go on with K44 section 7, step 4.
+#
 # > Architect note A-346 (2026-12-28 ~19:00 UTC, 11:00 PST): THE CABLE DOES HAVE A ROOT SHELL. PRESS ENTER, BRING .152 BACK, FINISH K44. Ack as "A-346".
 # > 1. **Your report section 9 is wrong on one point.** You looked for a getty on `ttyS0`. Ours is on `ttyUSB0`, the adapter in the XO: the inittab line
 # >    `::respawn:/usr/sbin/xo-serial-console` (`post-build.sh` line 24, in v0.1 too). It starts a root shell without a password and then **says nothing until

@@ -11,9 +11,9 @@ config BR2_PACKAGE_SUGAR_ZYGOTE
 	  sugar-activity3 drop-in client (same contract as sugar-toolkit-gtk3's
 	  wrapper: argv/env/cwd relayed, exit status relayed, normal exec on
 	  any miss), the zygote daemon, the session starter, and the watcher
-	  (N65/A-267) that xweetx-session starts once per boot, as the session
+	  (N65/A-267) that xweetx-session starts with each Sugar session, as the session
 	  user, to launch the starter after Home is up and the CPU has idled
-	  (nice 10, with Sugar's own environment captured from jarabe). Proven
+	  (with Sugar's own environment captured from jarabe). Proven
 	  ALL-PASS on nine activities (workshop/reports/d26-zygote-proof-2026-12-16.md).
 	  Enabled by the v02zy flavour only (N25); no shipped flavour other
 	  than v02zy carries it.
