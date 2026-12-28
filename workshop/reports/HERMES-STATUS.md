@@ -6,13 +6,16 @@ Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`
 
 - smarty check done: 6 things, about 8.4 GB. Read it: `ssh agent cat smarty-audit.md` — biggest: ~6.1 GB of old task temp dirs in /tmp (that is RAM; nothing was stopped — the stop commands are in the file, your call).
 
-## Resume here (CRON-2230, 2026-12-27 Sun ~23:00 PST)
+## Resume here (CRON-2230, 2026-12-27 Sun ~23:00 PST — A-336 acked)
 
-**N71 (release files) — COMPLETE: files assembled + §4 trial VERIFIED on a faithful v0.1 VM. Next: K44 (real XO, .152) — needs the owner's machine.**
-- [x] `release-v0.1.1/` + `-upload/` + SHA256SUMS: image.xz 88.9 MB, update.tar.gz 8.9 MB (25f9f707…), source.tar 1.9 GB, sbom.json. Commit 8595f162. §3/§5 verified (prior run).
-- [x] §4 trial re-run on a faithful v0.1 VM (n71-trial2, :2291): throwaway password → update applied (sha verified) → reboot → **PASSWORD_LOGIN_OK**, shadow unchanged, df 349.5M→374.9M (fits), 12/12 removed-files survive, 9 activities + Sugar rendering + es locales. Report §4 corrected.
-- [ ] §6 typing test (Write, Spanish) — optional (covered by the 155-loop); memory/time-to-Home = K44.
-- [ ] **K44** (real XO, .152): [CHECK] Spanish/Nepali/Arabic + update steps + memory/time-to-Home. Needs the owner's .152 (back in our system 12-27). .152 untouched until then; K47 waits. Never >3 VMs (A-332 §6).
+**A-336 acked: N71 is NEARLY THERE — six things before K44. This run redid §4 on a faithful v0.1 VM (the core of A-336 item 4). The artifacts still need A-336 items 2/3/6, then the trial must be re-run on the FINAL update file.**
+- [x] §4 core redo (n71-trial2, :2291, fresh v0.1 from c3031f8f): throwaway password → update unpacked (sha 25f9f707… verified) → reboot → **PASSWORD_LOGIN_OK**, shadow unchanged, df 349.5M→374.9M (fits), 12/12 removed-files survive, 9 activities + Sugar rendering + es locales. (Matches A-336 item 4's method.)
+- [ ] **A-336 item 2** (LICENSES.txt must name the fonts): regenerate via `scripts/mk-licenses-txt.sh` (label "XWEETX v0.1.1", tree-ref 8595f162) → `tools/release/n71-licence-cut.sh IMAGE LICENSES.txt OUT.img <output>/host/bin` (swaps that one file in a COPY, proves the rest byte-identical, no build) → re-.xz → new sums + SBOM → boot the new image once in a VM. `sdimage-v02chat-8595f162` stays untouched.
+- [ ] **A-336 item 3**: add `usr/share/doc/xweetx/LICENSES-v0.1.1.txt` to the update tar (not `boot/` — tar can't set owners on FAT).
+- [ ] **A-336 item 6**: upload folder += `linux-7.4.tar.xz` + `buildroot-2026.02.3.tar.xz` (same files/sums as `docs/release/SHA256SUMS`) = six files + SHA256SUMS over all six; rebuild source.tar with the corrected notes + the two new scripts beside them.
+- [ ] **A-336 item 4 (rest)**: re-run the trial on the FINAL update file: fresh c3031f8f copy, `df /`, no `/usr/share/zoneinfo`, `passwd root` throwaway (file in the VM folder, never the repo), unpack as root at `/`, reboot, changed word works + **"olpc" refused**, `df /`, nine open, **Spanish THROUGH THE PANEL** + Home + one activity in Spanish.
+- [ ] **A-336 item 5**: `tools/pyc-gate.py` on v0.1 root PLUS the update (not the new image) → 0 STALE; list the 12 dropped files + say whether one left behind can do harm (old `.pyc`/`.mo` winning over the new).
+- [ ] **A-336 item 7**: stop VMs no longer needed (2284–2286); accented typing if a VM is up anyway. All green → K44 (real XO, .152, owner's machine). Never >3 VMs (A-332 §6).
 
 *CRON-2230 (2026-12-27 Sun ~23:00 PST): N71 §4 re-verified + corrected. The prior run's n71-trial (:2290) was disqualified — its rootfs was a fresh v0.1.1 build (all 12 removed.txt files absent) and its root hash was the untouched default, so the "changed-password-still-works" line was false. Stopped it + the idle n80-155b (:2286); synced the smarty mirror (~/Build/Apps/xweetx) to bc5656b via bundle. Built a faithful v0.1 trial (n71-trial2, :2291) from sdimage-v02chat-c3031f8f (v0.1 rootfs + boot.vfat, seeded home, VAR618 kernel); confirmed v0.1 (12 removed.txt present). Set a throwaway root password (hash changed, pre-update password login OK), applied the release update tar (sha256 25f9f707… verified host+guest, UNPACK_OK, shadow unchanged, 12/12 removed-files survive), rebooted (genuine), **post-reboot throwaway password login = PASSWORD_LOGIN_OK**, shadow intact, df 349.5M/25%→374.9M/27% (fits), 9 activities + Sugar rendering (screenshot menu.ppm) + es locales present. Report §4 corrected. VMs up: n80-155a (:2285, not started by this run) + n71-trial2 (:2291). Next: K44 (real XO, .152).*
 
