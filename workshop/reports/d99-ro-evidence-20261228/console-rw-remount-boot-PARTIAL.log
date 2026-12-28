@@ -1,0 +1,16 @@
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+Starting udevd: OK
+Starting modules: modprobe: can't change directory to '6.18.68-olpcmodern': No such file or directory
+OK
+Starting system dbus-daemon: OK
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 2 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK

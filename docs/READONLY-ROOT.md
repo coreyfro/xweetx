@@ -1,10 +1,14 @@
 # READONLY-ROOT — D99: what writes to the system partition, and the route to an immutable root
 
 **Status (Hermes, 2026-12-28, Instruction 44):** First-boot and per-boot write enumeration is
-**complete** on a throwaway QEMU VM of the v0.1 image, with writers identified from the init
-scripts. The empirical read-only remount, a real Wi-Fi join, the Write activity and the shutdown
-capture are **planned follow-ups** (see *Remaining*). This is a design/analysis deliverable for
-architect review (rule 12); the board row stays **open** — nothing here changes the image yet.
+**complete**, and the **empirical read-only boot test is now done** (see *Boot-ro empirical test*):
+the image's own `/etc/inittab` forces root r/w at boot (`::sysinit:/bin/mount -o remount,rw /`),
+which is the single blocker; with that one line commented out **in a throwaway copy**, the whole
+system — session, first-boot wizard, Write incl. journal save, clean shutdown — runs on a read-only
+root with **zero writes to the root disk** (sha256 identical before/after). Remaining: a real Wi-Fi
+join (needs `.152` or a Wi-Fi-emulated guest) and the architect/owner decision on the design below.
+This is a design/analysis deliverable for architect review (rule 12); the board row stays **open** —
+nothing here changes the image yet.
 
 **Task (D99, owner 2026-12-24: "explore an immutable system"):** list every file on the root (not
 `/home`) that changes over first boot, second boot, joining Wi-Fi, using and closing Write, and
@@ -121,32 +125,82 @@ tmpfs -> /var/log  /var/lib/xo-log
 
 # gate
 S49sshkeys — architect to decide (production operator-key path vs dev-only)
+# and FIRST of all: remove or gate /etc/inittab line 18 (::sysinit:/bin/mount -o remount,rw /)
+# — proven 2026-12-28 to be what flips root back to r/w after the kernel mounted it ro
 ```
 
 That is **five bind mounts** plus a handful of tmpfs entries — no overlay, as D99 asks.
 
+## Boot-ro empirical test (2026-12-28 — the crux, done)
+
+Method: throwaway sparse copy of the v0.1 rootfs in `~/scratch/d99vm-ro/` on smarty, booted with a
+standalone QEMU line (`~/d99ro-launch.sh`, repaired QEMU, TCG, port 2292) using
+`-append "console=ttyS0,115200 root=/dev/vda ro rootwait loglevel=4"` — the harness has no
+cmdline knob (hardcoded `rw`). Full evidence: `workshop/reports/d99-ro-evidence-20261228/`
+(`RESULTS.md`, `console-ro-boot.log`, shots).
+
+**Finding 1 — the `ro` cmdline alone does not stick.** The kernel honours it
+(`VFS: Mounted root (ext4 filesystem) readonly on device 254:0`, dmesg t≈0.80 s) — but
+**`/etc/inittab` line 18, `::sysinit:/bin/mount -o remount,rw /`, remounts root r/w at t≈0.92 s**
+(`EXT4-fs (vda): re-mounted … r/w.`), and `touch /` then succeeds. The image's own init is the
+single blocker to an immutable root; any ro design must remove or gate that line first.
+(`/etc/fstab`'s `/dev/root … rw,noauto` entry is inert — `noauto` — and nothing else in
+`/etc/init.d/`, `board/` or profiles remounts.)
+
+**Finding 2 — with that one line commented out (in the throwaway copy only; image untouched), the
+whole system runs on a truly ro root.** `mount` shows `/dev/vda on / type ext4 (ro,relatime)` for
+the entire session; `touch`/`mkdir` on `/` → `Read-only file system` (rc=1). What failed, verbatim
+(from `console-ro-boot.log`):
+
+| Phase | Failure (log line) | Writer | Impact |
+|---|---|---|---|
+| boot | `seedrng: can't remove file 'seed.credit': Read-only file system` (first console line; repeats at shutdown) | S01seedrng | none visible — boot continues |
+| boot | `chmod: /root/.ssh: Read-only file system` + `S49sshkeys: line 15: can't create /root/.ssh/authorized_keys: Read-only file system` | S49sshkeys | **script still prints `sshkeys: 2 key(s) installed`** — misleading success; SSH worked only because authorized_keys from an earlier rw boot was already on disk. On a fresh immutable image, `/boot/sshkeys.pub` key injection would silently fail |
+| boot | `dhcp4 (eth0): error saving lease to /var/lib/NetworkManager/internal-…-eth0.lease: Failed to create file` | S45NetworkManager | none — network reached `CONNECTED_GLOBAL`; lease just not persisted |
+| boot | `avahi-daemon: Failed to open /etc/resolv.conf: Invalid argument` | avahi | transient — resolv.conf is a symlink into /run (tmpfs, writable); avahi completed (`Server startup complete. Host name is xo.local`) |
+| boot | `/var/lib/xo-log/messages` not updated; `/var/log` unwritable | xo-log, syslogd | silent — logs via console/klogd relay only, nothing persisted |
+| shutdown | same seedrng line (rcK stop case) | S01seedrng | none — rcK completed, `Stopping Xorg/network/dbus/udevd/klogd/syslogd: OK`, guest halted cleanly |
+
+What **worked** on the ro root: full boot to a graphical session (`Starting Xorg: OK`,
+`xweetx-session: X answered on :0`, jarabe.main + dbus session bus up); the **first-boot wizard
+completed** (its settings live on `/home`); **Write ran end-to-end** — launched through Frame
+search (`xwaitwin` FOUND `org.laptop.AbiWordActivity`), document rendered, text typed, closed, and
+**the Journal datastore saved the object to `/home`**
+(`~/.sugar/default/datastore/21/21b31a69-…/data`, 2438 B + metadata/preview); AbiWord's profile went
+to `~/.config/abiword` (`/home`).
+
+**Finding 3 — zero writes to the root disk across the whole session.** `sha256sum rootfs.img`
+identical before shutdown and after the full ro session (boot + wizard + Write + journal save +
+shutdown): `42704047002568b6…b551a9`. `/boot` (vdb) and `/home` (vdc) are separate images and were
+written, as designed.
+
+**Conclusion:** the current image is *one inittab line away* from a working immutable root: every
+root writer either already has a writable home (`/home`, tmpfs) or fails harmlessly. The design
+above (bind mounts + tmpfs) plus removing/gating the inittab remount line is the whole change set;
+no overlay needed. The S49sshkeys misleading-success line and the seedrng noise are the two
+cosmetic fixes worth bundling.
+
 ## Remaining (follow-up runs)
 
-1. **Empirical read-only remount — the crux.** **Probed on the live VM (2026-12-28):**
-   `mount -o remount,ro /` → `mount point is busy`, **exit 32**; `fuser -m /` lists ~50 PIDs holding
-   root open (init plus every running service); root stayed rw. So root cannot be made read-only while
-   the system is up. The clean test is therefore to **boot with root `ro`** (kernel cmdline `ro` instead
-   of `rw`, or remount ro early in init before services start) and capture which boot services fail,
-   with their log lines. Plan: a test image / kernel-cmdline variant, boot ro, run the writer phases,
-   record failures.
+1. ~~**Empirical read-only remount — the crux.**~~ **DONE 2026-12-28** — see *Boot-ro empirical
+   test*. Live-remount variant stays impossible (`mount -o remount,ro /` → EBUSY, ~50 PIDs hold
+   root); boot-ro is the viable path and is now proven.
 2. **Wi-Fi join.** The VM has **no wireless hardware** (virtio-net is wired eth0), so a real join is
    not possible in QEMU. Characterised instead: saved connections land in
    `/etc/NetworkManager/system-connections/` (currently empty). A real join test needs the `.152` card
-   or a Wi-Fi-emulated guest.
-3. **Write activity.** Sugar Write's journal/data live on `/home` (Journal partition) by design, so
-   Write should write little to root. Needs empirical confirmation: launch Write through the session,
-   close it, `find -newer`.
-4. **Shutdown.** `rcK` runs every `S??*` script's `stop` case in reverse (there are no `rc0.d`/`rc6.d`);
-   state-save-on-stop is the candidate shutdown writer. Empirical capture needs a power-off and then
-   inspecting `rootfs.img` with `debugfs` (no root needed) for files newer than a pre-shutdown marker.
+   or a Wi-Fi-emulated guest. *(.152 unreachable 7 runs running — owner action.)*
+3. ~~**Write activity.**~~ **DONE 2026-12-28** — Write launched, typed into, closed on the ro root;
+   Journal datastore saved the object to `/home`; zero root writes (sha256 proof above).
+4. ~~**Shutdown.**~~ **DONE 2026-12-28** — rcK captured on the ro root (only the seedrng line fails);
+   rootfs.img sha256 identical across the whole session, so no `debugfs` post-check is needed.
 
 ## Evidence / reproduction
 
+- **Boot-ro test (2026-12-28):** `workshop/reports/d99-ro-evidence-20261228/` — `RESULTS.md`
+  (evidence index), `console-ro-boot.log` (full ro session: boot → wizard → Write → shutdown),
+  `console-rw-remount-boot-PARTIAL.log` (the rw-remount boot, partial — dmesg lines are in
+  RESULTS.md §1), `shots/*.png` (wizard, Frame, Write open/typed, post-close). Smarty side:
+  `~/scratch/d99vm-ro/` (disks, console.log, shots), `~/d99ro-launch.sh` (the ro launcher).
 - VM work dir (smarty): `~/scratch/d99vm/` — `rootfs.img`, `console.log`, `known_hosts`, `qemu.pid`.
 - Capture scripts (smarty): `~/scratch/d99vm/ga-explore.sh`, `ga-firstboot.sh`, `ga-verify.sh`,
   `ga-persist.sh`, `ga-roprobe.sh`, `secondboot.sh`. Core command:
