@@ -1,5 +1,52 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 15:00 PST run (N60 in progress: v02next wired, committed `5fb2e40`; build running on smarty)
+
+### N60 — the v0.2 test image `v02next` (progress log `workshop/reports/n60-v02next-build-2026-12-28.md`)
+- Wiring done, committed + pushed (`5fb2e40`): new `board/common/sugar-v02next.fragment`
+  (v02share verbatim at e0306e1 + delta), new `board/common/genimage-v02next.cfg`, a v02next
+  case in `scripts/mk-v02-sdimage.sh`, a v02next block in `board/common/post-build.sh`
+  (installs D96's udev rule — it is not a patch, so the patch scan cannot pick it up),
+  `tools/build.sh` extended (usage; shared/chat-stack/collab/ssl/kernel gates; zygote probe
+  extended; new fail-closed udev-rule check; SD case), `package/sugar-zygote/Config.in` help
+  text. TASKS.md N60 → doing.
+- v02next = v02share + `BR2_PACKAGE_SUGAR_ZYGOTE=y` (the zygote with N65's start;
+  xweetx-session is gated on the starter, so this flavour is what makes it fire) +
+  `patches/v0.2` as the second patch folder (sugar3 0014 low battery, turtleart 0003,
+  calculate 0002; `on-hold/` stays out, A-339) + D96's rule via the post-build `v02next`
+  arg. Own output dir and image name (N6 lesson).
+- One decision disclosed (rule 2): `patches/perf` is NOT in v02next's patch path — the N60
+  row names patches/v0.2 as the second folder, and the zygote is proven without
+  python-gobject 0002 on a VM (N65 phase 2). The build.sh PYGI check stays v02zy-only for
+  that reason. If the architect wants perf in v02next it is a one-line fragment change.
+
+### Build running on smarty (tmux `n60`, log `~/Build/Personal/build-logs/xo1-v02next.log`)
+- Shared mode (-j4, MemoryMax 4G; the model server is up; 17 GB available). FRESH=1 (first
+  build of the new output dir). Config phase PASSED: defconfig + fragment + olddefconfig,
+  survival check clean (no exit 4); compiling as of 14:58.
+- **Incident 1, disclosed: smarty's buildroot tree had drifted.** The A-53 gate stopped the
+  first launch: 0002 (python-gobject/pycairo) was half-applied — the gobject hunk present,
+  the pycairo `INSTALL_STAGING` hunk missing — and 0003–0006 were missing. Reconciled by
+  hand per A-53: checked out the half-applied file, applied 0002 in full, let the script
+  apply 0003–0006; `--check-only` is now rc=0, all six "already applied". The tree was fine
+  at the last builds (Dec 21–26 classic logs); cause unknown — flagged for the architect.
+- **Incident 2, observation only (no tool change, rule 12):** the config-recording guard
+  (build.sh:137) runs AFTER `make xo1_defconfig` (line 117) has created `$O/build`, so the
+  first build of any new output dir exits 5 with "rerun with FRESH=1". Used FRESH=1 as the
+  message says. Moving the guard before defconfig would let the fresh-dir case skip itself;
+  left alone — the architect's call.
+
+### What is left on N60 (next runs)
+- The build is hours; build.sh runs the probes itself when it finishes (collab.so, zygote
+  static + live, the udev rule, ssl, the GSettings/import probe, languages, settings,
+  check-elf), then the SD-image case.
+- The image step is gated on the alt-kernel: the tag wants `74` and `kernel-xo1-74.tar` is
+  not on smarty, so build.sh will stop at alt_kernel_guard with instructions (exit 0, no
+  image) until step 2 (build-alt-kernel.sh) runs. The rootfs + probes still prove the
+  image content.
+- Then the task's VM proof: boots to Home, nine activities launch, Chat + Write share, the
+  low-battery test, D96's keys through XTEST; report size and idle memory beside v0.1's.
+
 ## 2026-12-28 — 13:10 PST run (N65 phase 2 VM proof PASS — task done; one watcher portability fix, disclosed)
 
 ### N65 phase 2 — PASS (report `workshop/reports/n65-phase2-vm-proof-2026-12-28.md`, evidence `n65-evidence-20261228/`)
