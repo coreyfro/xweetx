@@ -24,4 +24,7 @@ Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`
   environmental: QEMU `sendkey menu` injects nothing (keycodemapdb has no AT-set2 map for menu — a QEMU gap, not our
   fix), and the guest was on Sugar's first-boot intro wizard (cleared with the o12 tools). Details:
   `workshop/reports/d96-xo1-keys-2026-12-28.md` § VM proof.
-- D96 stays open for on-device confirmation (K44). Next: **N73** (stop shipping Buildroot `.files-list*` in v0.2, BUILD, 1 h).
+- D96 stays open for on-device confirmation (K44).
+- [x] **N73 done** — `package/olpc-install-activity.sh` now excludes `.files-list*` (Buildroot `pkg_size` bookkeeping
+  that was copied into every activity via `$(@D)`); measured **66 MiB unpacked, ~0.7 MiB in the .xz** (redundant across
+  activities). Report: `workshop/reports/n73-files-list-exclusion-2026-12-28.md`. Row archived via `--archive`.
