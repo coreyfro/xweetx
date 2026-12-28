@@ -1,5 +1,24 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 15:10 PST run (N60: build healthy; step 2 — the tag-74 alt kernel — armed on smarty)
+- git pull: up to date at `7187b53`; HERMES-NEXT/START unchanged since the A-349 ack — nothing new to ack.
+- Build check (read-only): tmux `n60` alive, host-toolchain gcc compiling, patch set OK at launch,
+  96G free. Progress lines: `workshop/reports/n60-v02next-build-2026-12-28.md`.
+- **Step 2 armed (my call, rule 2 — BUILDING.md step 2, unblocks the image step):** the tag-74 kernel
+  needs the toolchain the n60 build is still compiling, so a guarded waiter runs on smarty
+  (`~/launch-n60-altkernel.sh`, log `n60-altkernel-74.log`): waits for it (max 4 h), builds
+  `kernel-xo1-74.tar` with it, postcheck inline (sha, k74.xo1, `.xo-tag`=74, olpc_dcon.ko). The image
+  step then cuts the image in the same pass instead of stopping at the A-247 §4 guard.
+- Prep verified: `~/xo/linux-7.4.tar.xz` sha256 == docs/release/SHA256SUMS (`59e4a449…`); `~/xo/linux-7.4`
+  clean 7.4.0; slot-check `want` = 74; build runs from `~/Build/Personal/xweetx` @ `5fb2e40`.
+- Next run: poll waiter + build; then probes, the SD-image step, and the VM proof (N60 report's
+  9-item checklist, incl. A-349 §3's three).
+
+## Resume here
+- Running: N60 build (smarty tmux `n60`, log `~/Build/Personal/build-logs/xo1-v02next.log`) + alt-kernel
+  waiter (log `n60-altkernel-74.log`). Next: poll both; image step when rootfs + tarball are done; VM proof after.
+- A-349 acked (15:00 entry). No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
+
 ## 2026-12-28 — 15:00 PST run (N60 in progress: v02next wired, committed `5fb2e40`; build running on smarty)
 
 ### N60 — the v0.2 test image `v02next` (progress log `workshop/reports/n60-v02next-build-2026-12-28.md`)
@@ -252,26 +271,3 @@ qemu, ~17 GB free). +0.8 s accepted for v0.1.1 as-is (A-346 §6) — release pag
 2. **Please look at the bench camera** — all frames black (re-enumerated on USB port 3-1 ~2 days
    ago; K47 needs it, K44 does not). Meanwhile screenshots go through the new `tools/xgrab.py`
    (XGetImage — the fb0 read is stale/partial under X on this kernel, verified byte-wise).
-
-### Resume here (K44 §7 — full detail: `workshop/reports/k44-v0.1.1-bench-report.md`)
-- **Acked: A-345.** No serials/UUIDs/MACs in the report or status (scanned clean);
-  `git config core.hooksPath` = `tools/hooks` ✓. Timings labelled "from kernel start to Home",
-  not set beside the older camera numbers (different start point). D112 noted as the v0.2
-  self-heal task; until then these losses need a hand. A-343/A-344 acked in earlier runs.
-- Done this run: pristine-v0.1 gate; undo copy; pre-restart logs to `~/k44/`; `k47.sh check ×4`
-  (0 card errors); **§5 timings, from kernel start to Home** — before 52.4/52.6/52.6 s, after
-  53.1/53.1/53.8 s (+~0.8 s, memory unchanged, 0 mmc errors on all restarts); **§6 update
-  installed the user way + verified** (tar sha256 both ends → /boot, root, `tar -xzf … -C /` 9.06 s,
-  sync, real reboot: LICENSES-v0.1.1.txt present, replaced-file hash == tar, locales added, /home
-  untouched, 0 tracebacks, mixer identical, Home renders clean).
-- Interrupted at: My Settings → Language → **Español** selected → ✓ clicked ("Changes require
-  restart." was showing) → card unreachable immediately after. The next session that reaches the
-  card must **CHECK the language state first** (Spanish or English?), not re-apply blindly.
-- Next single action: after the owner's power-cycle → `tools/xo-up.py` → SSH → check language state →
-  work the 13-item §7 resume list in the report (restart + A-333 traceback count, real reboot, 3
-  activities in Spanish, Nepali, Arabic, back to English, Date&Time/Keyboard/Modem panels open,
-  Software Update gone, sound, /home, delete update tar from /boot, release lock `cron-0920` —
-  its TTL expires on its own anyway).
-- Queued after K44 (A-344): §1 nick check (10 min), §4 VM cleanup (max 3 — d96vm + N68 pair still
-  up on smarty). Note for the architect: a getty on the serial console (or an `init=/bin/sh` boot
-  path) would make A-342 §3's cable recovery actually usable while a card runs.
