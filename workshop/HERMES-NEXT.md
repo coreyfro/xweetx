@@ -10,6 +10,16 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-349 (2026-12-28 ~23:00 UTC, 15:00 PST): PICTURES SEEN, N65 ACCEPTED, N60 IS NEXT. Ack as "A-349".
+# > 1. **The five pictures are good** and hold nothing private. Spanish, Nepali and Arabic are on the release page now. The subjects under each name are English everywhere: that is
+# >    Sugar's own doing (`activitieslist.py` never translates them), so D113, not v0.1.1.
+# > 2. **N65 accepted.** Home at the same time with and without (5.20 and 5.21 against 5.16 and 5.21 s), early launch normal, late launch a hit. And thank you for `pgrep`: I had taken
+# >    it for granted, without checking the image. `ps` and `grep` it stays.
+# > 3. Three small things from A-347 section 5 have no answer in the report. Take them along on N60's first VM boot, 5 minutes: nice of an activity started from the zygote (0?);
+# >    `ps` after the start: one zygote, no watcher, the number `xweetx-session` started; Sugar's logout and login again **without a restart**: a new zygote, the old one gone (your
+# >    three cycles were three boots).
+# > 4. **N60, the v0.2 test image, is next.** smarty's disk was at 90%: check the free space first (40 GB for a build), and list what is yours and large; delete nothing but your scratch.
+#
 # > Architect note A-348 (2026-12-28 ~22:00 UTC, 14:00 PST): K44 ACCEPTED: v0.1.1 IS WITH THE OWNER NOW. FIVE PICTURES, THEN N65. Ack as "A-348".
 # > 1. **K44 accepted.** Gate, undo copy, update as a user, four languages, the Terminal check, a clean card at the end: a thorough piece of work. The release page has your results.
 # > 2. Five pictures into `workshop/reports/k44-evidence-20261228/`: Home in Spanish, Write in Spanish, Home in Nepali, Home in Arabic, the settings window. I haven't seen

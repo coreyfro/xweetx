@@ -14,6 +14,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 | **Later** | Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **Your idea "start it after Home is up" works (12-28, N65).** On a virtual XO, Home appears just as fast with the preloader as without it, and activities use it from about
+  11 seconds later. It goes into the first v0.2 test image, which Hermes builds next (N60).
 - **Faster activity starts: all tests on virtual XOs passed (12-28, N68).** The last one: Chat started the fast way, shared between two virtual XOs, messages both ways.
 - **Read-only system: we know now what writes to it (12-28, D99, your idea).** Nine things at every boot, three at the first one. A handful of folders move
   to the `/home` partition, the rest to memory. Tried on a virtual XO: a whole
