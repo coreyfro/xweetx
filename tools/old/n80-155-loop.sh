@@ -15,20 +15,33 @@ LIST=$3
 TSV=$4
 S155=$HOME/n80-155
 KH=$HOME/$W/known_hosts
-G="ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=$KH -o ConnectTimeout=15 -p $P root@127.0.0.1"
+G="ssh -n -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=$KH -o ConnectTimeout=15 -p $P root@127.0.0.1"
 DETAIL=${TSV%.tsv}.detail.log
 
-echo -e "loc\tjarabe_lang\tjarabe_language\tcalc_lang\tcalc_language\twindow\tseconds\ttb_calc\ttb_shell\ttb_shell_env\twm_fail\tlocale_warn\tverdict\tnote" > $TSV
-: > $DETAIL
+# Resumable: an existing TSV is kept (append) and its locales are skipped, so a
+# VM restart + re-run continues where the guard stopped.
+if [ -s $TSV ]; then
+    echo "$(date -u +%H:%M:%S) RESUME: $TSV exists ($(wc -l < $TSV) lines); done locales will be skipped" >> $DETAIL
+else
+    printf 'loc\tjarabe_lang\tjarabe_language\tcalc_lang\tcalc_language\twindow\tseconds\ttb_calc\ttb_shell\ttb_known\twm_fail\tlocale_warn\tverdict\tnote\n' > $TSV
+    : > $DETAIL
+fi
 
-# sanity: the runner must be on the guest
-$G "test -f /home/olpc/n70/p155run.sh" || { echo "p155run.sh not staged on guest $P" | tee -a $DETAIL; exit 1; }
+# sanity: the runner must be on the guest AND non-empty (an empty file makes
+# every locale "succeed" with no output and burns the third)
+$G "test -s /home/olpc/n70/p155run.sh" || { echo "p155run.sh missing/empty on guest $P" | tee -a $DETAIL; exit 1; }
 
 TO="timeout 420"
 command -v timeout >/dev/null 2>&1 || TO=""
 
 while read -r LOC; do
     [ -n "$LOC" ] || continue
+    LOCB=${LOC%.utf8}   # the TSV loc column is the bare name (p155run normalises)
+    # skip locales already in the TSV (resume after an abort)
+    if awk -F'\t' -v l="$LOCB" '$1==l{found=1} END{exit !found}' $TSV 2>/dev/null; then
+        echo "$(date -u +%H:%M:%S) skip $LOC (already in TSV)" >> $DETAIL
+        continue
+    fi
     AVAIL=$(free -m | awk '/Mem:/{print $7}')
     if [ "$AVAIL" -lt 5000 ]; then
         echo "$(date -u +%H:%M:%S) ABORT: smarty available ${AVAIL}MB < 5000MB" | tee -a $DETAIL
@@ -37,7 +50,7 @@ while read -r LOC; do
     OUTLINE=$($TO $G "sh /home/olpc/n70/p155run.sh $LOC $P" 2>>$DETAIL)
     RC=$?
     if [ $RC -ne 0 ] || [ -z "$OUTLINE" ]; then
-        echo -e "$LOC\t\t\t\t\tssh-or-runner-failed\trc=$RC\t\t\t\t\t\t" >> $TSV
+        printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$LOCB" "" "" "" "" "" "" "" "" "" "" "" "SSH-FAIL" "rc=$RC" >> $TSV
         echo "$(date -u +%H:%M:%S) $LOC: rc=$RC outline='${OUTLINE}'" >> $DETAIL
         continue
     fi

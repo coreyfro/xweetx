@@ -22,6 +22,9 @@
 # silently falls back to English — so the script itself must catch it).
 LOC=$1
 TAG=$2
+# the roster may carry the .utf8 suffix (locale -a names); normalise so the
+# suffix is added exactly once (km_KH.utf8 and km_KH both -> km_KH.utf8)
+LOC=${LOC%.utf8}
 [ -n "$LOC" ] && [ -n "$TAG" ] || { echo "usage: p155run.sh <loc> <tag>" >&2; exit 2; }
 I18N=/home/olpc/.i18n
 LOGS=/home/olpc/.sugar/default/logs
@@ -148,14 +151,20 @@ fi
 #     "locale not supported"-class warnings; jarabe still alive? guest memory?
 TBC=$(grep -c Traceback $OUT-calc.txt 2>/dev/null); TBC=${TBC:-0}
 TBS=$(grep -c Traceback $LOGS/shell.log 2>/dev/null); TBS=${TBS:-0}
-# environmental family: Telepathy connection errors on this offline image
-# (buddy.py / neighborhood.py / salut) — every session restart produces a few;
-# they are NOT locale/activity failures (Part C log note, A-332).
-TBSENV=$(awk '
+# "known" family (A-333 §2): the restart burst on this offline image — Telepathy
+# connection errors from jarabe's buddy/neighborhood model (buddy.py, neighborhood.py,
+# salut; GetInterfaces/SetProperties on Telepathy interfaces; DBusException or a
+# RuntimeError wrapping one). Every session restart produces a few; they are NOT
+# locale/activity failures and do not fail a row. Every OTHER traceback still does.
+# NOTE: A-333 named buddy.py:151 + DBusException; the observed burst also includes
+# buddy.py:181, neighborhood.py:225 and RuntimeError wrappers of the same DBus error —
+# all the same offline-VM restart noise, so the family is matched as a whole (flagged
+# in the report for the architect).
+TBKNOWN=$(awk '
   /^Traceback \(most recent call last\):$/ { n++; next }
   n && /Telepathy|buddy\.py|neighborhood\.py|salut/ { if (!(n in seen)) { seen[n]=1; fam++ } }
   END { print fam+0 }
-' $LOGS/shell.log 2>/dev/null); TBSENV=${TBSENV:-0}
+' $LOGS/shell.log 2>/dev/null); TBKNOWN=${TBKNOWN:-0}
 WMF=$(grep -c "window manager did fail" $LOGS/shell.log 2>/dev/null); WMF=${WMF:-0}
 WARN=$(cat $OUT-calc.txt $LOGS/shell.log 2>/dev/null | grep -ciE "locale not supported|cannot change locale"); WARN=${WARN:-0}
 JAIVE=$(jarabe_pid); [ -n "$JAIVE" ] || TBS="jarabe-dead"
@@ -177,16 +186,16 @@ if ! locale -a | grep -qix "$JLANG"; then
     NOTE="${NOTE}locale-not-in-locale-a"
 fi
 if [ "$TBS" != "jarabe-dead" ]; then
-    TBLOCALE=$((TBS - TBSENV)); [ "$TBLOCALE" -gt 0 ] 2>/dev/null || TBLOCALE=0
+    TBLOCALE=$((TBS - TBKNOWN)); [ "$TBLOCALE" -gt 0 ] 2>/dev/null || TBLOCALE=0
     [ "$TBLOCALE" = 0 ] || V=FAIL
 else
     TBLOCALE=$TBS
 fi
 
-# 12. the TSV row (script-written, A-332 §4)
+# 12. the TSV row (script-written, A-332 §4 + A-333 §2: tb_known is its own column)
 printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
-    "$LOC" "$JLANG" "$JLANGU" "$CLANG" "$CLANGU" "$WIN" "$WINSEC" "$TBC" "$TBS" "$TBSENV" "$WMF" "$WARN" "$V" "$NOTE"
-echo "detail: jarabe=$NEWJP jlang=$JLANG jlang=$JLANGU clang=$CLANG clangu=$CLANGU win=$WIN/$WINSEC tb=$TBC/$TBS(env $TBSENV) wm=$WMF warn=$WARN avail_kb=$GAVAIL note=$NOTE" >&2
+    "$LOC" "$JLANG" "$JLANGU" "$CLANG" "$CLANGU" "$WIN" "$WINSEC" "$TBC" "$TBS" "$TBKNOWN" "$WMF" "$WARN" "$V" "$NOTE"
+echo "detail: jarabe=$NEWJP jlang=$JLANG jlang=$JLANGU clang=$CLANG clangu=$CLANGU win=$WIN/$WINSEC tb=$TBC/$TBS(known $TBKNOWN) wm=$WMF warn=$WARN avail_kb=$GAVAIL note=$NOTE" >&2
 
 # 13. cleanup: close Calculate (checks are already done)
 [ -n "$CPID" ] && kill $CPID 2>/dev/null
