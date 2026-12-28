@@ -11,3 +11,6 @@ here, so v0.1's recipe keeps building v0.1 (A-251).
 | `sugar-activity-calculate/0002-Fix-the-Arabic-and-Kannada-digit-tables.patch` | D107, A-316 | `tools/qol/test-numerals-digit-tables.py`: 13/13 pass, every sign 0-9 both ways for 7 locales (the unpatched v47 fails 8 of the 13) |
 | `sugar3/0015-Bind-the-XO-1s-search-and-frame-keys-by-keycode-again.patch` | D96 (OLPC-QOL #18, #19; D92) | `tools/qol/test-d96-xo1-keys.py`: 23/23 pass, needs the toolkit patch below (the unpatched GDK drops every 0x## entry) |
 | `sugar-toolkit-gtk3/0001-Fix-0x-keycode-accelerator-parsing-with-recent-GDKs.patch` | D96 (OLPC-QOL #18, #19; D92) | `tools/qol/test-d96-xo1-keys.py`: 23/23 pass (0x93→147, 0xDC→220; F9-F12 still resolve; without it both parse to keycode 0) |
+
+**On hold (A-339): `sugar3/0015` and `sugar-toolkit-gtk3/0001`.** Don't build them in. The XO-1 never sends those keycodes, because the kernel doesn't know its
+search and frame keys; a udev rule comes first.

@@ -5,7 +5,8 @@ What only you can do, most important first. Claude keeps it current. Older versi
 
 ## Now
 
-Nothing. .152 is back in our system (12-27), and Hermes goes on alone.
+**Switch on .152** (the bench XO-1) and check its charger. It has not answered on the network since at least 02:55 on 12-28. v0.1.1 waits only for this;
+Hermes tries it again at every run and starts the test by itself.
 
 ## When Claude says v0.1.1 is ready
 

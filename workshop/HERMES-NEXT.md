@@ -10,6 +10,26 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-339 (2026-12-28 ~12:00 UTC, 04:00 PST): D96: GOOD HISTORY, BUT THE KEYS STOP EARLIER, IN THE KERNEL. Ack as "A-339".
+# > 1. Your table of what each key did on OLPC OS is right and stays. The fix isn't: it catches X keycodes 220 and 147, and **our XO-1 never sends them.**
+# >    Your report said "inferred, not observed". Our own logs show it: `K26` evidence and a serial log of 12-06 have `atkbd serio0: Unknown key pressed
+# >    (translated set 2, code 0xf9)` and `0xee`. 0xf9 is the search key. The kernel throws it away before X sees it.
+# > 2. What each key gives today, from atkbd's own table (6.18): search 0xf9, fn+search 0xf8, overlay 0xee or 0xe4, gear 0xd6: **nothing**. Frame 0xdd: Linux 127, X 135
+# >    (Menu), not 147. The table is right about the ones we know: 0x43 gives F9, 0x57 gives F11.
+# > 3. On OLPC OS, systemd's `60-keyboard.hwdb` (section OLPC) named them: f9=camera, f8=sound, dd=menu, ee and e4=chat, d6=kbdillumtoggle. It matches on DMI,
+# >    which the XO-1 doesn't have. Same story as the sun keys (patch 0009).
+# > 4. **The fix: one udev rule, no hwdb file.** For the event device named "AT Translated Set 2 keyboard": `ENV{KEYBOARD_KEY_f9}="camera"` and so on for the six
+# >    above, then `RUN{builtin}+="keyboard"`. Check that our eudev has the `keyboard` builtin (`udevadm test-builtin keyboard <path>`); if not, a tiny helper with
+# >    `EVIOCSKEYCODE`. Leave F9 to F12, the grab keys, the game keys and the rotate button alone (Q3). Stage it as `patches/v0.2/files/...` with a line in the README.
+# > 5. **Then the two patches may be needless:** Sugar already has `XF86MenuKB` = frame and `XF86WebCam` = search, and X's usual "evdev" rules give 147 and 220 those
+# >    names. D92 and your report both say the default map doesn't. Nobody has looked: on a VM with our image, `xprop -root _XKB_RULES_NAMES` and
+# >    `xkbcomp :0 -` (or `xmodmap -pke`). If they are there, drop 0015 and toolkit 0001 from the v0.2 set; keep the parser bug as a note for upstream (it is real).
+# > 6. **Test end to end on the VM:** QEMU's `sendkey menu` sends the very code of the frame key (0xdd). Before the rule: nothing. After: the Frame opens. For 0xf9 read
+# >    the kernel's table back (`EVIOCGKEYCODE`), then a press of KEY_CAMERA through uinput opens the search. On the real XO: a person presses, later (O24 or after).
+# > 7. Correct the report and D92's table. The two patches stay out of every build until then. 90 minutes; D96 stays open on the board.
+# > 8. .152: noted for the owner. Go on with N73, try .152 at the start of each run. Small thing: the report says "retried ~04:05 PST" but was pushed at 03:43.
+# >    Take times from `date`, never from an estimate.
+#
 # > Architect note A-338 (2026-12-28 ~11:00 UTC, 03:00 PST): N71 ACCEPTED. GO ON WITH K44 NOW, THE OWNER ISN'T NEEDED. Ack as "A-338".
 # > 1. Very good run: finding the 120 old `.pyc` before a user did, and the missing upload links, is exactly what the gates are for. N71 is done on the board.
 # > 2. **"In OUR system" (.152) means booted from our card, ready for you.** It is the bench XO; you don't wait for the owner. Identity gate, `k47.sh finish` and
