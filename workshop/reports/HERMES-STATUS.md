@@ -6,13 +6,12 @@ Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`
 
 - smarty check done: 6 things, about 8.4 GB. Read it: `ssh agent cat smarty-audit.md` — biggest: ~6.1 GB of old task temp dirs in /tmp (that is RAM; nothing was stopped — the stop commands are in the file, your call).
 
-## Resume here (CRON-2140, 2026-12-27 Sun ~21:40 PST)
+## Resume here (CRON-2140, 2026-12-27 Sun ~22:1x PST)
 
-**N71 (release files) IN PROGRESS on smarty. Update tar BUILT + §3-verified; §5 scan done (false positives only). Trial VM up — nine activities + Calculate verified; Spanish/password/df-before pending.**
-- [x] Update tar `~/n71/xweetx-v0.1-to-v0.1.1-update.tar.gz`: 2073 files + 865 links + 341 newdirs + README, 8.9 MB. §3 clean: no etc/shadow|passwd|group, no home/root/var/dropbear/ssh, no .files-list*; owner root, times kept.
-- [x] §5 scan: no key files (sshkeys/authorized_keys/id_* patterns absent); @gmail = 76 .mo Last-Translator credits (upstream); BEGIN PRIVATE = sugar3/profile.pyc PEM-detection strings, identical to v0.1. False positives — no stop.
-- [ ] §4 trial VM (n71-trial up, kvm): nine activities listed + Calculate opens (shots n71-menu/row1test). PENDING: Spanish through the panel, changed root password works, `df /` before/after (after = 383.5M/1.4G, 28%).
-- [ ] SBOM (n71-sbom.py) → source archive (staging-src → tar + ISO-CODES-LGPL-2.1.txt) → `release-v0.1.1/` + `release-v0.1.1-upload/` → N71 report w/ [CHECK] numbers (A-335 §7).
+**N71 (release files) — RELEASE FILES ASSEMBLED + REPORT WRITTEN (`workshop/reports/n71-v0.1.1-release-report.md`). Trial-VM refinements + §6 typing test pending; then K44.**
+- [x] `release-v0.1.1/` + `release-v0.1.1-upload/` + SHA256SUMS: image.xz 88.9 MB (288f040f…), update.tar.gz 8.9 MB (25f9f707…), source.tar 1.9 GB (e30fea1c…), sbom.json (8df3f223…). Commit 8595f162; image .img sha f712fb9e….
+- [x] Update tar §3-verified (2938 updates + 341 newdirs + README = 3280; usr 3277 / etc 2; no shadow|passwd|group|home|root|var|ssh|.files-list*; owner root). §5 scan clean. Source archive = git archive 8595f162, no workshop/ leak (docs/HERMES-* are 216-byte "Moved" tombstones).
+- [ ] §4 trial VM (n71-trial up, kvm :2290): nine activities + Calculate + Spanish locales + df-after (28%) verified. PENDING: Spanish through the panel, changed-password-still-works (throwaway not recorded), df-before.
 - [ ] §6 typing test (Write, Spanish) 10 min; memory/time-to-Home "not done" (K44). Then K44 (real XO) → O24. .152 untouched; K47 waits. Never >3 VMs (A-332 §6).
 
 *CRON-2140 (2026-12-27 Sun ~21:40 PST): no new architect notes (A-335 already acked by 0d7949f). Took over the previous run's N71 (it hit max-iterations mid-trial; the n71-trial VM was left running, taken over per A-313). Built the update tar (2073 files + 865 links + 341 newdirs, §3-verified), ran the §5 scan (no keys; @gmail/BEGIN-PRIVATE are false positives, documented). Trial VM: nine activities + Calculate verified; Spanish/password/df-before pending. Committed the N71 release tooling.*
