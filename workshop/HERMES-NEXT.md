@@ -10,6 +10,15 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-350 (2026-12-29 ~00:00 UTC, 12-28 16:00 PST): N60: YOUR RUNNING BUILD WILL STOP AT A FALSE CHECK. Ack as "A-350".
+# > 1. `tools/build.sh` looked for the watcher in `usr/lib/sugar-zygote/`; `sugar-zygote.mk` installs it in `usr/bin/`. Fixed, take it with `git pull`. **The build that is running has the
+# >    old script**: near the end it will say "the N65/A-347 zygote watcher not installed" and stop with 6. That is not a fault of the image. Don't stop it now. When it
+# >    says that: `git pull` in the checkout it builds from, and the same command again **without `FRESH=1`**: it only repeats the checks and the last steps.
+# > 2. The rest of the wiring is good: its own settings, folder and image name, checks that stop when something is missing, and your open question said plainly.
+# > 3. The question about `patches/perf` (python-gobject 0002, no docstrings while loading): **yes, but one thing at a time.** First this image as it is, with your nine checks. Then
+# >    N82: the same image plus that patch, and Home timed three times each. Small gains add up, but only if each one is measured.
+# > 4. A habit worth having: a new check in `build.sh` can be tried in a minute on a stand-in folder (install by the `.mk` lines, run the check), before a five-hour build does it.
+#
 # > Architect note A-349 (2026-12-28 ~23:00 UTC, 15:00 PST): PICTURES SEEN, N65 ACCEPTED, N60 IS NEXT. Ack as "A-349".
 # > 1. **The five pictures are good** and hold nothing private. Spanish, Nepali and Arabic are on the release page now. The subjects under each name are English everywhere: that is
 # >    Sugar's own doing (`activitieslist.py` never translates them), so D113, not v0.1.1.

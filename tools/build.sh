@@ -329,7 +329,7 @@ if [ "$flavour" = v02zy ] || [ "$flavour" = v02next ]; then
   grep -q "zygote hit" "$CLI" || { echo "$flavour: $CLI is not the D26 zygote client (no 'zygote hit' marker) -- did sugar-toolkit-gtk3's wrapper overwrite it?" >&2; exit 6; }
   [ -f "$O/target/usr/lib/sugar-zygote/zygote.py" ] || { echo "$flavour: zygote.py not installed under target/usr/lib/sugar-zygote" >&2; exit 6; }
   [ -x "$O/target/usr/bin/sugar-zygote" ] || { echo "$flavour: the sugar-zygote session starter not installed" >&2; exit 6; }
-  [ -x "$O/target/usr/lib/sugar-zygote/sugar-zygote-watch" ] || { echo "$flavour: the N65/A-347 zygote watcher not installed" >&2; exit 6; }
+  [ -x "$O/target/usr/bin/sugar-zygote-watch" ] || { echo "$flavour: the N65/A-347 zygote watcher not installed" >&2; exit 6; }
   if [ "$flavour" = v02zy ]; then
     PYGI=$(ls -d "$O"/build/python-gobject-*/ 2>/dev/null | head -1)
     { [ -n "$PYGI" ] && grep -q "_quiet_docstrings" "${PYGI}gi/types.py"; } || { echo "v02zy: python-gobject 0002 (A-99 lazy docstrings) not in the built tree (${PYGI:-none})" >&2; exit 6; }
