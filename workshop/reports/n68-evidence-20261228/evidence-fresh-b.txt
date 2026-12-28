@@ -1,0 +1,27 @@
+== B fresh-cycle Chat join evidence ==
+== 1. launch via zygote 0.3 (manual client, -a aid) ==
+sugar-activity3: zygote hit, child pid 2293 (client 0.2-d26)
+
+** (sugar-activity3:2293): WARNING **: 15:33:36.995: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+-- procs --
+  494     1 python3 /tmp/n68/zygote.py --socket /tmp/n68/zygote.sock --log /tmp/n68/zygote.log
+ 2291     1 python3 /tmp/n68/sugar-activity3 activity.Chat -b org.laptop.Chat -a b5f3e5628b2365afbc39880f60d7d5bfe9f7feb2
+ 2293   494 {C} python3 /tmp/n68/zygote.py --socket /tmp/n68/zygote.sock --log /tmp/n68/zygote.log
+== 2. telepathy groups (fresh room) ==
+  TargetID = b5f3e5628b2365afbc39880f60d7d5bfe9f7feb2
+  Requested = 1
+  InitiatorID = 7881de1a@xo
+  Members = dbus.Array([dbus.UInt32(1), dbus.UInt32(2)], signature=dbus.Signature('u'), variant_level=1)
+  RemotePendingMembers = dbus.Array([], signature=dbus.Signature('u'), variant_level=1)
+  LocalPendingMembers = dbus.Array([], signature=dbus.Signature('(uuus)'), variant_level=1)
+  SelfHandle = 1
+--
+  TargetID = b5f3e5628b2365afbc39880f60d7d5bfe9f7feb2
+  Requested = 1
+  InitiatorID = 7881de1a@xo
+  Members = dbus.Array([dbus.UInt32(1), dbus.UInt32(2)], signature=dbus.Signature('u'), variant_level=1)
+  RemotePendingMembers = dbus.Array([], signature=dbus.Signature('u'), variant_level=1)
+  LocalPendingMembers = dbus.Array([], signature=dbus.Signature('(uuus)'), variant_level=1)
+  SelfHandle = 1
+== 3. message sent: hello from bravo - n68 fresh cycle ==

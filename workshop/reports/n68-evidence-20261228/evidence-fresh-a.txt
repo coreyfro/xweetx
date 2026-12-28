@@ -1,0 +1,35 @@
+== A fresh-cycle Chat share/join evidence ==
+== 1. launch via zygote 0.3 (jarabe LaunchBundle) ==
+t0=5242.24
+READY 5241.466
+MAPPED 5246.378 0x1000004
+-- Chat log (zygote hit) --
+sugar-activity3: zygote hit, child pid 2196 (client 0.2-d26)
+-- window/pid map (new Chat) --
+aid b5f3e5628b2365afbc39880f60d7d5bfe9f7feb2 client 2192 zygote-child 2196 PPID 524
+== 2. share via toolbar Share button -> My Neighborhood ==
+ShareButton name before: Private (atspi-a-page-open.txt)
+ShareButton scope palette radio buttons (atspi-a-palette-open.txt):
+6|panel||548,179,53,53|SENSITIVE,ENABLED,SHOWING,VISIBLE
+7|radio button||548,179,53,53|SENSITIVE,ENABLED,SHOWING,VISIBLE,FOCUSABLE,FOCUSED,CHECKED
+6|panel||627,179,53,53|SENSITIVE,ENABLED,SHOWING,VISIBLE
+7|radio button||627,179,53,53|SENSITIVE,ENABLED,SHOWING,VISIBLE,FOCUSABLE
+ShareButton name after share (atspi-a-shared.txt):
+8|button|My Neighborhood|533,60,53,55|SENSITIVE,ENABLED,SHOWING,VISIBLE,FOCUSABLE
+== 3. telepathy groups (fresh room) ==
+  TargetID = b5f3e5628b2365afbc39880f60d7d5bfe9f7feb2
+  Requested = 1
+  InitiatorID = 9c3c3470@xo
+  Members = dbus.Array([dbus.UInt32(1), dbus.UInt32(2)], signature=dbus.Signature('u'), variant_level=1)
+  RemotePendingMembers = dbus.Array([], signature=dbus.Signature('u'), variant_level=1)
+  LocalPendingMembers = dbus.Array([], signature=dbus.Signature('(uuus)'), variant_level=1)
+  SelfHandle = 1
+--
+  TargetID = b5f3e5628b2365afbc39880f60d7d5bfe9f7feb2
+  Requested = 1
+  InitiatorID = 9c3c3470@xo
+  Members = dbus.Array([dbus.UInt32(1), dbus.UInt32(2)], signature=dbus.Signature('u'), variant_level=1)
+  RemotePendingMembers = dbus.Array([], signature=dbus.Signature('u'), variant_level=1)
+  LocalPendingMembers = dbus.Array([], signature=dbus.Signature('(uuus)'), variant_level=1)
+  SelfHandle = 1
+== 4. message sent: hello from alpha - n68 fresh cycle ==
