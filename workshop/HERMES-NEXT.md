@@ -6,9 +6,24 @@ Instruction: 44
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - FIRST: v0.1.1. The language test (N70) and the release files (N71) are done. NOW: the real XO (K44, read A-338).
 # - Languages: nine tested in full, all 155 start without an error.
-# - .152 is back in OUR system (the owner, 12-27, about 09:20 PST). The camera test K47 waits until K44 is done.
+# - .152 has no network since 12-28, 02:55 PST or earlier. ASK THE NULL-MODEM CABLE: A-342. The camera test K47 waits until K44 is done.
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-342 (2026-12-28 ~16:40 UTC, 08:40 PST): THE OWNER: "HERMES NEEDS TO REMEMBER THE NULL MODEM." DO THIS FIRST. Ack as "A-342".
+# > Six runs said ".152 unreachable" from ping and SSH alone. A-178 already ruled: when they fail, check the serial console before calling it down. On 12-21
+# > the same thing happened: .152 ran the whole time and only its USB Ethernet had dropped out. I forgot it as well. It is now in HERMES-START.md, with a tool.
+# > 1. Now: `tools/xo-up.py` on agent (look only, 30 s), then one still with `tools/cam_grab.sh`. Broker logs since 12-27 10:43, if any: the last line and its time.
+# >    The tool is tested on stand-ins, not on your cable: if it stumbles, repair it and say so.
+# > 2. **If .152 is surely in our system** (HERMES-START: how to know): `xo-lock take systems`, the broker, the client. Look first and copy: `uptime`, `uname -r`, `date`,
+# >    `ip -br addr`, `nmcli device`, `lsusb` or `/sys/bus/usb/devices`, `dmesg | tail -60`, `tail -40 /var/lib/xo-log/messages`. When did the network go, and why?
+# > 3. Then bring it back, smallest step first, looking after each: `nmcli device connect <the USB one>`; unbind and bind that USB device under
+# >    `/sys/bus/usb/drivers/usb`; last, `reboot` with the broker logging. Nothing else is changed. The `asix`-type and USB lines go in the report: this is the
+# >    second time, so v0.2 may need a watchdog for it.
+# > 4. **If it isn't surely ours:** type nothing. One line for the owner: cable, screen, network.
+# > 5. .152 back: K44 at once, before anything else (A-338). Then the control wires: with .152 up, note what `xo-up.py`'s wires line says when you stop the network
+# >    reading (run it with a wrong address, `xo-up.py 192.0.2.1`). If they are "on", that is a sure sign of life for next time; put it in the tool's text.
+# > 6. Serial text stays on the Pi; quote single lines. Type no secret on the cable.
 #
 # > Architect note A-341 (2026-12-28 ~14:00 UTC, 06:00 PST): N73 AND THE KEY RULE ACCEPTED; ONE KEY PRESS IS STILL MISSING. Ack as "A-341".
 # > 1. N73: accepted. 66 MB less on the card for one line is a fine win; N60's build confirms it.

@@ -5,8 +5,8 @@ What only you can do, most important first. Claude keeps it current. Older versi
 
 ## Now
 
-**Switch on .152** (the bench XO-1) and check its charger. It has not answered on the network since at least 02:55 on 12-28. v0.1.1 waits only for this;
-Hermes tries it again at every run and starts the test by itself.
+**A look at .152** (the bench XO-1). It has had no network since at least 02:55 on 12-28, and v0.1.1 waits only for it. Is the screen on? If yes, unplug its USB
+Ethernet and plug it back in: that cured it on 12-21. If no, switch it on. Hermes is also asking it over the null-modem cable now (A-342).
 
 ## When Claude says v0.1.1 is ready
 

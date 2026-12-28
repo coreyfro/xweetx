@@ -39,6 +39,18 @@ An open window is not a reason to stop. The owner nearly always has one.
 status and pushes; no time given means two hours. Every run obeys it until then and works on something else. After
 that time it no longer counts: remove the line. The owner can also hold .152 directly: `xo-lock take owner --ttl 60`.
 
+## .152 doesn't answer: three witnesses before "down" (A-178, A-342)
+
+The owner's null-modem cable runs from agent's `/dev/ttyUSB0` to .152, and the bench camera looks at its screen. No ping and no SSH only means
+"no network". So, every time, in the same run:
+
+1. `tools/xo-up.py`: asks the network and listens on the cable; it types nothing. UP, NETWORK LOST or NO SIGN.
+2. One still with `tools/cam_grab.sh`: dark, our Sugar, the original, or text? The picture stays on the Pi.
+3. **Our system for sure** (our Sugar on the screen, or our kernel's lines or our shell prompt on the cable): work over the cable with
+   `xo_serial_broker.py` and `xo_serial_client.py`. **Any doubt: type nothing, not even Enter,** and say what you saw.
+
+The status then names all three: network, cable, screen. Never only "unreachable".
+
 ## Writing the status (since A-318)
 
 - One entry per run, newest on top, **at most 15 lines of at most 200 characters**: what was done, the result, the report's
@@ -78,6 +90,7 @@ MACHINES
   (owner, 2026-12-19): you may delete older model files in smarty's `~/models-deactivated/`, nothing outside that folder.
   luthic (the owner's laptop) is never yours to touch.
 - 192.168.3.152 = xo1-sys, the bench XO-1 on our card, with the original OLPC OS 11.3 in its flash, never written.
+  A null-modem cable runs from your /dev/ttyUSB0 to it. No network? Ask the cable: tools/xo-up.py.
 - 192.168.3.118: a second XO-1 on our v0.1 card, travelling with the owner (K30 waits for it). Its internal stock OS 8.2
   is never logged in to or written. 192.168.3.65: stock-OS control, read-only. XO-4s: leave alone.
 

@@ -18,6 +18,6 @@ says what the task was. One-off scripts nobody needs any more are in [`old/`](ol
 | **Original OS against ours** | `k47/` |
 | **Measure** | `xo-bench.sh`, `home-fair-test.py`, `kernel-ab.sh`, `sdbench.py` (erases the card; its measurements never change), `bench-realworld.py`, `geode/` |
 | **Faster launches (v0.2)** | `wp13-zygote/`, `n68/`, `k43/`, `d100/` |
-| **Serial and first contact** | `xo_serial_broker.py`, `xo_serial_client.py`, `capture-xo4-serial.py`, `xo-recon.sh`, `xo-enable-ssh.sh` |
+| **Serial and first contact** | `xo-up.py` (is the XO up? network and cable), `xo_serial_broker.py`, `xo_serial_client.py`, `capture-xo4-serial.py`, `xo-recon.sh`, `xo-enable-ssh.sh` |
 | **Find a memory fault** | `pagecross.c`, `x87cross.c`, `memscan.py`, `qemu-fix/` |
 | **Make the release files** | `release/` |
