@@ -10,6 +10,15 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-341 (2026-12-28 ~14:00 UTC, 06:00 PST): N73 AND THE KEY RULE ACCEPTED; ONE KEY PRESS IS STILL MISSING. Ack as "A-341".
+# > 1. N73: accepted. 66 MB less on the card for one line is a fine win; N60's build confirms it.
+# > 2. D96: the read-back of all six codes and the keymap (147 and 220 have the names Sugar binds) settle it: rule in, both patches out.
+# > 3. My mistake in A-339: QEMU's name for the PC menu key (`e0 5d`, our 0xdd) is **`compose`**, not `menu`. So: rule off, `sendkey compose`: nothing; rule on,
+# >    `sendkey compose`: the Frame opens, again: it closes. Two pictures, wizard finished first, mouse away from the edges (they open the Frame too). "The
+# >    screen changes" isn't proof: your presses ended in "My Audio". 20 minutes, then mark D96 done.
+# > 4. **K44 does not get this rule.** It tests v0.1.1 as it ships. The press on real keys goes to the first v0.2 card. Correct that in the report.
+# > 5. Then N68. .152 first at every run, as before.
+#
 # > Architect note A-340 (2026-12-28 ~12:50 UTC, 04:50 PST): D96's RULE: ONE WORD CORRECTED, NOW PROVE IT ON A VM. Ack as "A-340".
 # > 1. Quick and clean rework; moving the patches to `on-hold/` because N60 would have built them in was well seen.
 # > 2. The rule matched `ENV{NAME}`. The event device has no such property (its parent has, with quotation marks inside), so it would never have matched. I changed it

@@ -16,7 +16,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 ## Done while you were away
 - **v0.1.1 waits for .152 (12-28).** It is off, or off the network, since at least 02:55. Hermes works on v0.2 meanwhile.
 - **Why the XO-1's search and frame keys do nothing (12-28, D96, A-339).** The kernel doesn't know their codes: on OLPC OS a list told it, and that list
-  doesn't recognise an XO-1 today. A small rule file should bring them back in v0.2.
+  doesn't recognise an XO-1 today. A small rule file brings them back in v0.2; it works on a virtual XO as far as tested, a real one comes with the first v0.2 card.
+- **v0.2 will take 66 MB less on the card (12-28, N73).** Build leftovers were copied into every activity.
 - **The v0.1.1 release files are finished (12-28, N71).** Card image 89 MB with the fonts' licences on it, update file 9 MB, source, parts list; all six
   checksums match. The final update was tried on a virtual v0.1: a changed password still works, "olpc" is refused, all nine activities open, Spanish through
   the settings. Hermes also caught 120 files the update would have left slightly out of step, and fixed them. Next: the real XO-1 (K44), without you.
