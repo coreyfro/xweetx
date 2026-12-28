@@ -5,14 +5,21 @@ What only you can do, most important first. Claude keeps it current. Older versi
 
 ## Now
 
-**No hurry: a look at the bench camera.** Since 12-28 its pictures are black: lens covered, or turned away? The v0.1.1 test doesn't need it, the films of the original
-against ours (K47) do. Please don't touch .152 itself while the test runs.
+**v0.1.1 is ready for your look (O24, about 20 minutes).** The update has passed on the real .152. The freshly written card has not been in a real XO yet: that is what
+you check.
 
-## When Claude says v0.1.1 is ready
+1. Get the image from smarty (on your laptop, with your name on smarty in place of NAME):
+   `scp NAME@192.168.3.142:Build/Apps/buildroot/output/release-v0.1.1-upload/xweetx-v0.1.1-xo1-sd.img.xz ~/Downloads/`
+2. Write it with balenaEtcher to a **spare** card of 4 GB or more. Not .152's own card.
+3. Put it in an XO-1 and switch on. The first start takes a minute or two. Name, colours, Home.
+4. My Settings, Language: choose one, restart when it asks. Is Home in that language? Open Write and one more, type a few words.
+5. Sound, in Terminal: `espeak-ng -w /tmp/hello.wav "hello" && aplay /tmp/hello.wav`
+6. My Settings again: open Date & Time and Keyboard, back to English, then Shutdown from the menu.
+7. Tell Claude "looks good" or what was odd. Then come the publishing steps, click by click, with the "whoops" for Sugar Labs and Facebook.
 
-1. Write one card, change the language in My Settings, open two activities, check the sound (O24, about 20 minutes).
-2. Publish. Claude gives you each click and all the text.
-3. Send Sugar Labs and the Facebook group the "whoops": the languages are in now.
+Used .152 for this? Put its own card back afterwards.
+
+**No hurry: a look at the bench camera.** Since 12-28 its pictures are black: lens covered, or turned away? The films of the original against ours (K47) wait for it.
 
 ## One word from you
 

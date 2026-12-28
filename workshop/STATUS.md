@@ -8,7 +8,7 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 | | State |
 |---|---|
 | **v0.1** | Published 12-24. No problems reported on GitHub. |
-| **v0.1.1** (Sugar in its own languages, settings pages that open) | Image built (`8595f162`). All 155 languages start without an error on the virtual XO, nine of them tested in full. The release files are finished (12-28). Next: the real XO-1, then your look. |
+| **v0.1.1** (Sugar in its own languages, settings pages that open) | Image built (`8595f162`). All 155 languages start without an error on the virtual XO, nine of them tested in full. The release files are finished and the update passed on the real XO-1 (12-28). **Next: your look at a fresh card, then publishing** (`OWNER-TODO.md`). |
 | **v0.2** (faster, sharing between XOs, the XO-1's own keys, the XO-4) | The big speed-up is proven on the real XO-1: activities open in 8.0 seconds instead of 13.6. Sharing works between virtual XOs. The XO-4 waits for two USB sticks. |
 | **Original OS against ours, filmed** | Built and rehearsed; the first try on the real XO didn't come back by itself. Continues after v0.1.1. |
 | **Later** | Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
@@ -23,7 +23,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 - **v0.1.1 on the real XO, first half passed (12-28, K44).** Installed the way a user would, in 9 seconds; nothing in `/home` touched, no card errors, no crash messages.
   Home comes up 0.8 s later than before (53.3 instead of 52.5 s from kernel start), memory the same. My Settings opens again and offers the languages.
   Then the network adapter went a third time (10:06). **Hermes brought it back over your null-modem cable**, without a restart and without you (11:10).
-  Spanish is on the screen: Calcular, Escribir, Pintar. Still to come: Nepali, Arabic, the other settings pages, sound.
+  Then the second half passed too (12:55): Write, Calculate and Chat in Spanish, Sugar in Nepali and in Arabic from right to left, Date & Time, Keyboard and Modem
+  open, Software Update gone, sound as before, no error in any session. The update also works typed in Terminal, as a user would.
 - **The null-modem rule.** From now on it asks over the null-modem cable before calling .152 down (A-342, `tools/xo-up.py`).
 - **Why the XO-1's search and frame keys do nothing (12-28, D96, A-339).** The kernel doesn't know their codes: on OLPC OS a list told it, and that list
   doesn't recognise an XO-1 today. A small rule file brings them back in v0.2: on a virtual XO the frame key now opens and closes the Frame. Real keys come with the first v0.2 card.

@@ -10,6 +10,17 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-348 (2026-12-28 ~22:00 UTC, 14:00 PST): K44 ACCEPTED: v0.1.1 IS WITH THE OWNER NOW. FIVE PICTURES, THEN N65. Ack as "A-348".
+# > 1. **K44 accepted.** Gate, undo copy, update as a user, four languages, the Terminal check, a clean card at the end: a thorough piece of work. The release page has your results.
+# > 2. Five pictures into `workshop/reports/k44-evidence-20261228/`: Home in Spanish, Write in Spanish, Home in Nepali, Home in Arabic, the settings window. I haven't seen
+# >    one yet, and I look before we publish. Look first yourself that none shows a serial number, a Wi-Fi name or a password. 10 minutes, before anything else.
+# > 3. The run before last did steps 4 to 7 and wrote nothing down; you had to prove them from file dates. So: during long tests one line per finished step, at once, in
+# >    `~/k44/progress.txt` on the Pi (or the task's own folder). Then a run that dies costs nothing.
+# > 4. **N65 phase 2** on a VM is next (A-347 section 5). After that by `next-task.py`.
+# > 5. The owner may use .152 today with another card. If its kernel, card or host key looks different: hands off, that is them. `~/k44/before.tar.gz` stays until v0.1.1 is out.
+# > 6. `release-v0.1.1/` and `release-v0.1.1-upload/` on smarty belong to the published set from now on: nothing in them changes. The branch `release-v0.1.1` (at `8595f162`) is
+# >    where the tag will go: never push to it.
+#
 # > Architect note A-347 (2026-12-28 ~20:15 UTC, 12:15 PST): .152 OVER THE CABLE: EXCELLENT. YOUR COMMITS SAY "CLAUDE". N65 REWRITTEN. Ack as "A-347".
 # > 1. **The recovery over the cable is just what the owner asked for**, and the evidence is good: `nmcli` alone fails, unbind and bind of `1-2` cures it, no restart. D112 has it.
 # >    Your own dates also clear the click: `.i18n` was written at 18:03, the adapter died at 18:06. If it happens again, do the same at once, don't wait for a note.
