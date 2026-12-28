@@ -43,9 +43,8 @@ v0.1 was commit 46b310791fbf9a39ff0b2f613c5a2b9bb7fb3603; v0.1.1 is
 216 commits later. The release-level delta, in one line each:
 
 - 155 languages: Sugar's own translations for 155 locales (patches/v0.2/
-  sugar-*), the locale data linked into the image, and the digit fixes
-  (Arabic locales use U+0660..U+0669; fa_IR keeps U+06F0..U+06F9; the
-  Kannada 1/4/8/9 digits fixed from Telugu).
+  sugar-*), and the locale data linked into the image. (The fixes for
+  Calculate's Arabic and Kannada digits came later and are NOT in v0.1.1.)
 - xweetx-fonts (package/xweetx-fonts/): Noto Sans for Arabic, Bengali,
   Devanagari, Ethiopic, Georgian, Kannada, Khmer, Sinhala, Tamil, Telugu,
   Thai, plus DroidSansFallbackFull — so right-to-left scripts and the
@@ -63,16 +62,16 @@ v0.1 was commit 46b310791fbf9a39ff0b2f613c5a2b9bb7fb3603; v0.1.1 is
   LGPL-2.1-or-later; the file's own header says so, and the licence text
   ships in this bundle (ISO-CODES-LGPL-2.1.txt).
 - Four settings pages: Date & Time, Keyboard, Modem and (with the
-  zoneinfo) the rest of the control panel open; Software Update stays
-  hidden, as in v0.1.
+  zoneinfo) the rest of the control panel open. Software Update, which v0.1
+  still showed, is hidden until it can work.
 
 ## Licence note, stated plainly
 
-The image's boot-partition LICENSES.txt was generated from the v0.1-era
-manifest (188 packages): it does not list xweetx-fonts or tzdata, and it
-names the earlier commit id. This bundle's legal-info/ is the complete
-v0.1.1 licence record (190 packages) and is the authoritative one for
-this release. The font licences (OFL-1.1, Apache-2.0) ship here in full.
+The card's LICENSES.txt lists all 190 packages and carries the font licences
+(OFL-1.1, Apache-2.0) in full. It was written by scripts/mk-licenses-txt.sh as
+of a commit later than the release commit (that script is beside these notes)
+and put into the finished image with tools/release/n71-licence-cut.sh; the
+system partition is byte for byte the one built from the release commit.
 
 ## Source offer
 

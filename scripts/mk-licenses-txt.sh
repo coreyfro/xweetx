@@ -71,7 +71,27 @@ NPKG=$(tail -n +2 "$MAN" | wc -l | tr -d ' ')
         echo "--- LICENCE.Marvell: NOT FOUND under $LI/licenses (legal-info incomplete?) ---"
         echo
     fi
-    echo "3. SOURCE AVAILABILITY"
+    echo "3. FONTS AND LANGUAGE DATA"
+    echo "-------------------------------------------------------------------------------"
+    FD=$(find "$LI/licenses" -maxdepth 1 -type d -name 'xweetx-fonts-*' 2>/dev/null | head -1)
+    if [ -n "$FD" ] && [ -f "$FD/LICENSE" ] && [ -f "$FD/NOTICE" ]; then
+        echo "--- Noto Sans fonts (SIL Open Font License 1.1) ---"
+        cat "$FD/LICENSE"
+        echo
+        echo "--- Droid Sans Fallback font (Apache License 2.0) ---"
+        cat "$FD/NOTICE"
+        echo
+        echo "/usr/share/xml/iso-codes/iso_639.xml: language names from the iso-codes project,"
+        echo "LGPL-2.1-or-later. Its licence text is in the source bundle (ISO-CODES-LGPL-2.1.txt)."
+        echo
+    elif grep -q '^"xweetx-fonts"' "$MAN"; then
+        echo "mk-licenses-txt: xweetx-fonts is in the manifest but its LICENSE/NOTICE are missing" >&2
+        exit 1
+    else
+        echo "This image has none of the extra fonts."
+        echo
+    fi
+    echo "4. SOURCE AVAILABILITY"
     echo "-------------------------------------------------------------------------------"
     echo "The complete source is published next to this image."
 } > "$OUT"

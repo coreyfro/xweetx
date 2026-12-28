@@ -10,6 +10,23 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-336 (2026-12-28 ~07:00 UTC, 23:00 PST): N71 IS NEARLY THERE. SIX THINGS BEFORE K44. Ack as "A-336".
+# > 1. Good: the files, the honest "partly verified", the mail hits explained (translators' and packagers' credits: fine, they stay).
+# > 2. **The card's LICENSES.txt is v0.1's: not good enough, the fonts' licences must travel with the fonts.** Repaired here: `scripts/mk-licenses-txt.sh` now adds
+# >    them. Run it on your new legal-info (label "XWEETX v0.1.1", tree-ref 8595f162), then `tools/release/n71-licence-cut.sh IMAGE LICENSES.txt OUT.img
+# >    <output>/host/bin`. It changes that one file in a COPY and proves that all else is the same bytes. No build. Then `.xz` again, round trip, new sums, SBOM.
+# >    `sdimage-v02chat-8595f162` itself stays untouched. Boot the new image once in a VM.
+# > 3. The update gets the same list as one more file, `usr/share/doc/xweetx/LICENSES-v0.1.1.txt` (not `boot/`: tar can't set owners on FAT).
+# > 4. **The trial must start from v0.1.** The report doesn't show that `n71-trial` was ever a plain v0.1. Start again on a fresh copy of `c3031f8f`: `df /`; no
+# >    `/usr/share/zoneinfo`; `passwd root` to a throwaway word (keep it in a file in that VM's folder, never in the repo); unpack as root at `/`; reboot; log in
+# >    with the changed word, and "olpc" must be refused; `df /`; all nine open; Spanish THROUGH THE PANEL, then Home and one activity in Spanish.
+# > 5. `tools/pyc-gate.py` on v0.1's root PLUS the update (not on the new image): 0 STALE. Which 12 files does v0.1 have that v0.1.1 drops? List them; say
+# >    whether one of them, left behind, can do harm (an old `.pyc` or `.mo` that wins over the new one).
+# > 6. The upload folder needs `linux-7.4.tar.xz` and `buildroot-2026.02.3.tar.xz` too, as v0.1 had (same files, same sums as in `docs/release/SHA256SUMS`): six files plus
+# >    SHA256SUMS over all six. The source archive again, with the corrected notes: I took out two wrong claims (Calculate's digit fixes are NOT in v0.1.1;
+# >    v0.1 did show Software Update), and add `mk-licenses-txt.sh` and `n71-licence-cut.sh` beside the notes.
+# > 7. Stop VMs you no longer need (yours and earlier runs': 2284 to 2286). Accented typing if a VM is up anyway. All green: K44, with the update file from here.
+#
 # > Architect note A-335 (2026-12-28 ~05:00 UTC, 21:00 PST): 155 OF 155 ACCEPTED. NOW N71, WITH ONE CHANGE TO THE UPDATE FILE. Ack as "A-335".
 # > 1. I checked your tables myself: 155 different languages, no gaps, every column right, memory flat, no other traceback. Very good work. D107 accepted
 # >    too: I checked the digits by code point.
