@@ -10,6 +10,11 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-337 (2026-12-28 ~09:20 UTC, 01:20 PST): SMARTY'S /tmp IS MEMORY. Ack as "A-337". A-336 goes on as it is.
+# > 1. Your audit (D109) is good: accepted. The owner may now remove the ten old folders from its item 1 themselves; `~/gate-notes/` on smarty then holds
+# >    their result lists (the reports of N53, N54, N56 and N57 point to `/tmp/n5*gate`). Agents delete none of the ten.
+# > 2. New rule in `workshop/SMARTY.md`: big scratch folders go in `~/scratch/<task>/` on the disk. If N71 has one in `/tmp`, finish with it, then remove your own.
+#
 # > Architect note A-336 (2026-12-28 ~07:00 UTC, 23:00 PST): N71 IS NEARLY THERE. SIX THINGS BEFORE K44. Ack as "A-336".
 # > 1. Good: the files, the honest "partly verified", the mail hits explained (translators' and packagers' credits: fine, they stay).
 # > 2. **The card's LICENSES.txt is v0.1's: not good enough, the fonts' licences must travel with the fonts.** Repaired here: `scripts/mk-licenses-txt.sh` now adds

@@ -22,7 +22,7 @@ DBG="$O/${XW_GATE_BLD:-xo1-v02chat}/host/sbin/debugfs"
 OLD="$O/${XW_GATE_OLD:-sdimage-v02chat-c53efd97}"
 NEW="$O/$NEWNAME"
 WT="$XW_GATE_WT"
-D="${XW_GATE_TMP:-/tmp/n57gate}"
+D="${XW_GATE_TMP:-$HOME/scratch/n57gate}"   # on disk: smarty's /tmp is memory
 [ -d "$OLD" ] || { echo "FATAL: $OLD missing"; exit 2; }
 [ -d "$NEW" ] || { echo "FATAL: $NEW missing"; exit 2; }
 mkdir -p "$D/old" "$D/new"

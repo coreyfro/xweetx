@@ -43,6 +43,9 @@ agents never touch it.
    `ssh smarty cat Build/Apps/buildroot/output/xo1-modern/images/rootfs.tar | ssh root@<xo> '<identity check> && xo-sugar-chroot load'`.
    Card images: `rsync` to the Pi's `~/Build/<lane>/sdimage/` (the card reader is on the Pi; the owner runs `dd`).
 7. Evidence still lands in the repo from the Pi (logs: copy the tail you cite into the report).
+- **Big scratch folders go on the disk, not in `/tmp`** (12-28): `/tmp` on smarty is memory. Image dumps and comparisons go under
+  `~/scratch/<task>/`; for `tools/release/n57-gate.sh` set `XW_GATE_TMP`. Remove your own scratch folder in the run that closes the task,
+  after copying the result lists into the report's evidence.
 
 ## Dedicated mode (owner, 2026-12-08)
 

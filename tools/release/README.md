@@ -57,7 +57,7 @@ as-generated record of what produced the shipped `sbom.json`.
 | `XW_NOTES` | (n51-staging2) RELEASE-SOURCE-NOTES.md source file | `~/n51-release-notes.md` |
 | `XW_GATE_OLD` | (n57-gate, optional) reference preserved dir name | `sdimage-v02chat-c53efd97` (default) |
 | `XW_GATE_WT` | (n57-gate) repo worktree holding the tree copy of S40xo-mixer | `$HOME/Build/Apps/xweetx-n57` |
-| `XW_GATE_TMP` | (n57-gate, optional) scratch dump dir | `/tmp/n57gate` (default) |
+| `XW_GATE_TMP` | (n57-gate, optional) scratch dump dir | `~/scratch/n57gate` (default) |
 | `XW_GATE_BLD` | (n57-gate, optional) build-tree flavor dir for debugfs | `xo1-v02chat` (default) |
 
 ## Deliberately NOT committed (still in smarty's home, referenced here for the record)
