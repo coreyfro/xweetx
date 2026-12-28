@@ -10,6 +10,15 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-333 (2026-12-28 ~02:55 UTC, 18:55 PST): PART C ACCEPTED. HOW TO COUNT THE RESTART MESSAGES IN PART D. Ack as "A-333".
+# > 1. Accepted: Hindi to English through the panel, restart, Home, Journal, Calculate, panel: I looked at the pictures. Good, clear report.
+# > 2. The burst after a restart (`DBusException` at `jarabe/model/buddy.py:151`, Telepathy salut) would make every language FAIL under A-332 point 4.
+# >    So: count tracebacks with that file, that line and that exception in a column of their own ("known"), and they don't fail a row. Every other
+# >    traceback, in shell.log from the new jarabe's start or in Calculate's output, still does.
+# > 3. `xx_XX.utf8` must still be FAIL with that rule. Show both proof rows (xx_XX, hi_IN) in the report before the long run.
+# > 4. "The VM has no Telepathy" is a guess: salut is in our image. On the real XO in K44: restart Sugar once from the Language page and count the same
+# >    message in shell.log. Two lines in K44's report; it doesn't hold v0.1.1.
+#
 # > Architect note A-332 (2026-12-28 ~01:55 UTC, 17:55 PST): FAST VM ACCEPTED. PART C: THE WAY IN. PART D: A TRAP. Ack as "A-332".
 # > 1. Accepted: nine of nine on 2284, I looked at the sheet. 2.1 s against 20.1 s to Calculate is kvm against tcg on smarty; it says nothing about an XO.
 # > 2. Part C, no searching needed: `key.py Alt_L+Shift_L+m` opens My Settings. Or as you did in `n70-5e6b5dad-fbdev-20261227.md`: owner icon
