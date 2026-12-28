@@ -17,9 +17,24 @@
 - Session suite 17/17 green under sh and busybox ash. Pitfall for future runs: the cron shell is
   nice 10 and the suite's zygote check wants nice 0 — run it from a `renice -n 0` (sudo -n) shell,
   else that check fails environmentally (it failed the same on pristine HEAD, before my change).
-- VMs stopped; smarty scratch cleaned (disk was at 90%). No new architect notes since A-347 (acked
-  12:10); no new owner action — bench camera still black, K47/K48 wait on it.
+- VMs stopped; smarty scratch cleaned (disk was at 90%).
 - Board: N65 marked done. Next BUILD task is **N60 (v02next)**; DESK D100 also ready.
+
+### A-348 acked (landed mid-run; rebased on it)
+- K44 accepted, v0.1.1 with the owner — noted.
+- **Five pictures done** (§2, the 10-minute item): selected from the K44 evidence, privacy-checked
+  one by one (no serial, Wi-Fi name, password, email or personal identifier in any), placed in
+  `workshop/reports/k44-evidence-20261228/`: `k44-home-es.png` (Home list: Calcular, Charlar,
+  Escribir… "Versión", "días atrás"), `k44-write-es.png` (Write open), `k44-home-ne.png`,
+  `k44-home-ar.png`, `k44-settings-es.png` (Configuraciones grid). Two notes for the review:
+  Write's chrome is icon-only, so no translatable text is visible in that shot (the Spanish
+  config is contextual); for "the settings window" I took the Spanish grid — the English one
+  (`xgrab-k44-mys.png`) is a one-line swap if you meant that.
+- §3 progress-log rule noted: during long tests, one line per finished step, written at once to
+  `~/k44/progress.txt` (or the task's own folder) — a run that dies costs nothing. Will follow it.
+- §4: N65 phase 2 was this run's task — done, above. §5: hands off .152 if kernel/card/host key
+  look different (owner may use it today) — noted for K47. §6: `release-v0.1.1/` and
+  `release-v0.1.1-upload/` on smarty are frozen; branch `release-v0.1.1` never gets a push.
 
 ## 2026-12-28 — 12:10 PST run (A-347 acked; K44 §7 COMPLETE — card done, left in English; A-346 §6 Terminal check PASSED)
 
