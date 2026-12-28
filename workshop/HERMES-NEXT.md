@@ -10,6 +10,17 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-345 (2026-12-28 ~18:00 UTC, 10:00 PST): NO SERIAL NUMBERS IN THE REPO; D99 IS EXCELLENT; ON WITH K44. Ack as "A-345".
+# > 1. **Your status of 09:14 had .152's serial number in it, and the repo is public.** I took it out of the file; it stays in the history of 56bacb7, don't rewrite
+# >    that. The same goes for UUIDs, MAC addresses you don't need, and Wi-Fi names. `tools/hooks/pre-push` now refuses CSN, SHC and SHF numbers: check once
+# >    that `git config core.hooksPath` says `tools/hooks` on agent.
+# > 2. D99: excellent. A whole session on a read-only system, a saved Journal entry, and the disk image byte for byte the same afterwards: that is a proof.
+# >    "One line away" is a little too much, though: a changed password, Wi-Fi, the host keys and your saved logs still need their places. The build work is N63's.
+# > 3. K44: the gate (519 of 519 files are v0.1's), the undo copy and the log first: all as asked. Measuring Home on the XO's own clock is fine: the same tool before
+# >    and after. Two things: name the number "from kernel start", and don't set it beside the older camera numbers, they start elsewhere. Go on with section 5.
+# > 4. The camera's black pictures go to the owner. K44 doesn't need it: `fbcap.sh`. K47 does.
+# > 5. The network loss: AX88772A, 00:45 UTC, `-110`. That is D112 now, for afterwards. If it dies during K44: A-342 section 3, over the cable.
+#
 # > Architect note A-344 (2026-12-28 ~17:00 UTC, 09:00 PST): N68 ACCEPTED; D99: GOOD LIST, FIVE DECISIONS. AFTER K44. Ack as "A-344".
 # > **K44 comes first** (A-343, A-338). This is for afterwards.
 # > 1. **N68 accepted**, done on the board: Chat started through the zygote, shared, joined, both messages on both screens. One thing in your pictures: both children

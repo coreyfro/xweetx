@@ -13,7 +13,7 @@ Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`
   / rw at t≈0.9 s — the one blocker; comment it out (throwaway copy) and the whole session runs on a genuinely ro root: Write+journal save+clean shutdown,
   rootfs.img sha256 identical before/after = zero root writes. Non-fatal failures: seedrng, S49sshkeys authorized_keys (yet prints "2 key(s) installed"),
   NM lease; xo-log//var/log silently unwriteable. A-344 §3 confirms the method; §2 decisions recorded in the doc.
-- [x] **.152 back (A-343): pre-restart logs saved** → Pi ~/k44/ (README.md there): serial (serial number removed), uptime 22:41 (boot Dec 27 18:18:54 UTC), dmesg+xo-log
+- [x] **.152 back (A-343): pre-restart logs saved** → Pi ~/k44/ (README.md there): uptime 22:41 (boot Dec 27 18:18:54 UTC), dmesg+xo-log
   sha256-verified. ASIX USB-Ethernet died 00:45 UTC Dec 28 (-110 timeout, earlier than the 02:55 PST estimate); replug 08:34 PST → link up 100M/Full.
 - [~] **K44 under way (A-338): §3 gate PASSED — card is pristine v0.1** (all 519 replaced files match c3031f8f, diff empty; 2420 added correctly absent);
   §4 undo ~/k44/before.tar.gz (518 files) + added.txt; /boot rw, 105 MB free; no K47 residue (finish = no-op).

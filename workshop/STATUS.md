@@ -16,9 +16,10 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 ## Done while you were away
 - **Faster activity starts: all tests on virtual XOs passed (12-28, N68).** The last one: Chat started the fast way, shared between two virtual XOs, messages both ways.
 - **Read-only system: we know now what writes to it (12-28, D99, your idea).** Nine things at every boot, three at the first one. A handful of folders move
-  to the `/home` partition, the rest to memory. Still a design: `docs/READONLY-ROOT.md`.
-- **.152 is back (12-28, about 08:40).** You replugged its USB Ethernet. Only the network had gone, as on 12-21; Hermes saves its log to find out why, then tests
-  v0.1.1 on it. From now on it asks over the null-modem cable before calling .152 down (A-342, `tools/xo-up.py`).
+  to the `/home` partition, the rest to memory. Tried on a virtual XO: a whole
+  session on a read-only system, a text saved in the Journal, and not one byte of the system changed. `docs/READONLY-ROOT.md`.
+- **.152 is back (12-28, about 08:40).** You replugged its USB Ethernet. It had run all the time; its USB network adapter stopped answering
+  on 12-27 at 16:45. v0.2 should repair that by itself (D112). The v0.1.1 test is running. From now on it asks over the null-modem cable before calling .152 down (A-342, `tools/xo-up.py`).
 - **Why the XO-1's search and frame keys do nothing (12-28, D96, A-339).** The kernel doesn't know their codes: on OLPC OS a list told it, and that list
   doesn't recognise an XO-1 today. A small rule file brings them back in v0.2: on a virtual XO the frame key now opens and closes the Frame. Real keys come with the first v0.2 card.
 - **v0.2 will take 66 MB less on the card (12-28, N73).** Build leftovers were copied into every activity.

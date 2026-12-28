@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Refuse a push that would publish a personal email address (A-253).
+# Refuse a push that would publish a personal email address (A-253) or an XO's serial number (A-345).
 # Install once per checkout:  git config core.hooksPath tools/hooks
 # Allowed in author and committer: GitHub no-reply addresses, the assistant's no-reply address, and *local names.
 z=0000000000000000000000000000000000000000
@@ -11,6 +11,13 @@ while read -r lref lsha rref rsha; do
     if [ -n "$bad" ]; then
         echo "pre-push: $lref holds commits with a personal address (or the old history). Nothing was pushed." >&2
         echo "pre-push: read the newest architect note before trying again." >&2
+        exit 1
+    fi
+    # every commit in the push, not only the end result: what one commit adds and the next removes is public too
+    [ "$rsha" = "$z" ] && range="$lsha --not --remotes" || range="$rsha..$lsha"
+    if git log -p --format= $range 2>/dev/null | grep -E '^\+.*(CSN|SHC|SHF)[0-9][0-9A-F]{7}([^0-9A-F]|$)' >/dev/null; then
+        echo "pre-push: $lref adds an XO's serial number (CSN..., SHC..., SHF...). Nothing was pushed." >&2
+        echo "pre-push: take it out of the commit itself (git commit --amend, or git reset --soft and commit again)." >&2
         exit 1
     fi
 done

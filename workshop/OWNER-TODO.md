@@ -5,7 +5,8 @@ What only you can do, most important first. Claude keeps it current. Older versi
 
 ## Now
 
-Nothing. .152 is back since you replugged its USB Ethernet (12-28, about 08:40), and Hermes starts the v0.1.1 test on it.
+**No hurry: a look at the bench camera.** Since 12-28 its pictures are black: lens covered, or turned away? The v0.1.1 test doesn't need it, the films of the original
+against ours (K47) do. Please don't touch .152 itself while the test runs.
 
 ## When Claude says v0.1.1 is ready
 
