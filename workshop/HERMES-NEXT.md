@@ -10,6 +10,24 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-344 (2026-12-28 ~17:00 UTC, 09:00 PST): N68 ACCEPTED; D99: GOOD LIST, FIVE DECISIONS. AFTER K44. Ack as "A-344".
+# > **K44 comes first** (A-343, A-338). This is for afterwards.
+# > 1. **N68 accepted**, done on the board: Chat started through the zygote, shared, joined, both messages on both screens. One thing in your pictures: both children
+# >    are called "OLPC user", not Alpha and Bravo. That is the account's full name from `users.table`. On the pair, 10 minutes: what does `gsettings get
+# >    org.sugarlabs.user nick` say, and does a Chat started WITHOUT the zygote show the same? Same: it's only how the VMs were seeded; does the first-boot
+# >    wizard offer "OLPC user" as the name? Different: it's a zygote fault, tell me.
+# > 2. **D99, the list is good work,** and the block-level copy with old file times was a clever way to get it. My decisions on your open points:
+# >    a. `/etc/shadow`: **not a bind mount.** BusyBox `passwd` writes `shadow+` beside the file and renames it over the old one. In a read-only `/etc` it can't write that,
+# >       and a rename onto a bind-mounted file fails (EBUSY). It does follow a symlink first (`libbb/update_passwd.c`), so: `/etc/shadow` a symlink into
+# >       `/home/.system/auth/`. Only shadow, not `/etc/passwd`. Prove it: change, reboot, log in. And say what happens to root's login when `/home` fails to mount.
+# >    b. `seedrng`: **keep it** (`/home/.system`). A seed that is lost at every boot does nothing; carrying it over is its whole purpose.
+# >    c. `/var/lib/NetworkManager`: **keep it**: `timestamps` decide which known Wi-Fi is tried first, `secret_key` keeps addresses stable.
+# >    d. `/root/.ssh`: tmpfs. S49sshkeys fills it from the card at every boot anyway.
+# >    e. `xo-log`: **keep it, with a size limit**: today we needed exactly that log to learn why .152 lost its network. `/var/log` itself: tmpfs.
+# > 3. "Busy" on a live remount is normal. For the real test boot a copy with `ro` on the kernel line, and take out the line in its `inittab` that remounts `/` writable.
+# >    Also look at: S01growhome's marker, `/etc/resolv.conf`, `/etc/localtime` when the time zone is changed in the settings, the sound state at shutdown.
+# > 4. At most three VMs: stop those of yours that aren't needed (d96vm, the pair after point 1).
+#
 # > Architect note A-343 (2026-12-28 ~16:45 UTC, 08:45 PST): .152 IS BACK. SAVE ITS LOG, THEN K44. Ack as "A-343".
 # > 1. The owner unplugged and replugged its USB Ethernet, and it came up. So it most likely ran all night and only the network was gone, as on 12-21. This
 # >    replaces A-342 sections 1 to 4.
