@@ -6,9 +6,17 @@ Instruction: 44
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - FIRST: v0.1.1. The language test (N70) and the release files (N71) are done. NOW: the real XO (K44, read A-338).
 # - Languages: nine tested in full, all 155 start without an error.
-# - .152 has no network since 12-28, 02:55 PST or earlier. ASK THE NULL-MODEM CABLE: A-342. The camera test K47 waits until K44 is done.
+# - .152 IS BACK (12-28, about 08:40 PST: the owner replugged its USB Ethernet). K44 now: A-343. The camera test K47 waits until K44 is done.
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-343 (2026-12-28 ~16:45 UTC, 08:45 PST): .152 IS BACK. SAVE ITS LOG, THEN K44. Ack as "A-343".
+# > 1. The owner unplugged and replugged its USB Ethernet, and it came up. So it most likely ran all night and only the network was gone, as on 12-21. This
+# >    replaces A-342 sections 1 to 4.
+# > 2. **Before any restart** (a restart wipes it): identity gate, then `uptime`, `date`, and `dmesg` whole and `/var/lib/xo-log/messages` to the Pi, `~/k44/`. In the
+# >    report: how long it has been up, when the network went, the USB and network lines at that moment and at the replug. 10 minutes, no repair.
+# > 3. Then K44 (A-338). If the network goes away in the middle: `tools/xo-up.py`, then A-342 section 3 over the cable; it is our system, you just worked on it.
+# > 4. A-342 section 5 (what the control wires say while it is up) and the standing rule in HERMES-START.md stay.
 #
 # > Architect note A-342 (2026-12-28 ~16:40 UTC, 08:40 PST): THE OWNER: "HERMES NEEDS TO REMEMBER THE NULL MODEM." DO THIS FIRST. Ack as "A-342".
 # > Six runs said ".152 unreachable" from ping and SSH alone. A-178 already ruled: when they fail, check the serial console before calling it down. On 12-21

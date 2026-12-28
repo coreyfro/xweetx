@@ -14,8 +14,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 | **Later** | Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
-- **v0.1.1 waits for .152 (12-28).** No network since at least 02:55; whether it is off is not known. Hermes asks over the null-modem cable now, as you
-  reminded us (A-342); that check is in its briefing from today, with a tool, `tools/xo-up.py`.
+- **.152 is back (12-28, about 08:40).** You replugged its USB Ethernet. Only the network had gone, as on 12-21; Hermes saves its log to find out why, then tests
+  v0.1.1 on it. From now on it asks over the null-modem cable before calling .152 down (A-342, `tools/xo-up.py`).
 - **Why the XO-1's search and frame keys do nothing (12-28, D96, A-339).** The kernel doesn't know their codes: on OLPC OS a list told it, and that list
   doesn't recognise an XO-1 today. A small rule file brings them back in v0.2: on a virtual XO the frame key now opens and closes the Frame. Real keys come with the first v0.2 card.
 - **v0.2 will take 66 MB less on the card (12-28, N73).** Build leftovers were copied into every activity.
