@@ -1,0 +1,40 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Mon, 28 Dec 2026 04:45:00 +0000
+Subject: [PATCH] Treat GDK_KEY_VoidSymbol as "no keysym" when parsing 0x##
+ accelerators
+
+egg_accelerator_parse_virtual() checks "keyval == 0" to decide whether
+gdk_keyval_from_name() found no keysym, and only then tries the 0x##
+raw-keycode form. Recent GDKs return GDK_KEY_VoidSymbol (0xffffff) for
+names they do not know, so every 0x## accelerator parsed as keysym
+VoidSymbol, resolved to keycode 0 and was dropped by the grabber
+("Keycode out of bounds"). That is the regression behind OLPC #11721,
+which upstream worked around by switching the keyhandler table to
+keysym names; the raw-keycode form is the syntax OLPC OS used, and the
+only one that works without selecting an xkb model.
+
+Check for VoidSymbol as well, restoring the 0x## path on every GDK.
+Strings that are not 0x## are unaffected: known names still resolve
+through XKeysymToKeycode, unknown ones still end up with keycode 0 and
+are skipped by the grabber, exactly as before.
+
+Needed by patches/v0.2/sugar3/0015 (XO-1 search and frame keys, D96).
+Native test: tools/qol/test-d96-xo1-keys.py.
+---
+ src/sugar3/eggaccelerators.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+diff --git a/src/sugar3/eggaccelerators.c b/src/sugar3/eggaccelerators.c
+--- a/src/sugar3/eggaccelerators.c
++++ b/src/sugar3/eggaccelerators.c
+@@ -326,7 +326,9 @@
+ 	{
+           keyval = gdk_keyval_from_name (accelerator);
+ 
+-          if (keyval == 0)
++          /* Recent GDKs return GDK_KEY_VoidSymbol (not 0) for names they
++           * do not know, so check for both before trying the 0x## form. */
++          if (keyval == 0 || keyval == GDK_KEY_VoidSymbol)
+ 	    {
+ 	      /* If keyval is 0, than maybe it's a keycode.  Check for 0x## */
+ 	      if (len >= 4 && is_keycode (accelerator))

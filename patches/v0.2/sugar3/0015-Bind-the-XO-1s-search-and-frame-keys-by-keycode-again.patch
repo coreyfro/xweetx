@@ -1,0 +1,54 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Mon, 28 Dec 2026 04:30:00 +0000
+Subject: [PATCH] Bind the XO-1's search and frame keys by keycode again
+
+The XO-1's search key and top-right frame key arrive as raw X keycodes
+220 and 147. Upstream Sugar bound them that way until 2012, when
+OLPC #11721 replaced the 0x## entries with keysym names: recent GDKs
+return GDK_KEY_VoidSymbol (not 0) for names gdk_keyval_from_name()
+does not know, so egg_accelerator_parse_virtual() never reached its
+0x## branch, every keycode accelerator resolved to keycode 0 and was
+dropped by the grabber. A keysym name only works when the running
+keymap assigns it, and no xkb model is selected in this image, so on
+the XO-1 both keys have done nothing since v0.1.
+
+OLPC OS 11.3 (Sugar 0.94.1-1.fc14.olpc) bound them by keycode and
+never selected an xkb model (there is no /etc/X11/Xkbmap in its
+tree). With the companion toolkit patch
+(patches/v0.2/sugar-toolkit-gtk3/0001) restoring the 0x## path, put
+the two bindings back exactly where OLPC OS had them. The gear,
+overlay and fn+search keys were never bound by any Sugar version and
+stay unbound (D96).
+
+Brightness (F9/F10, via extensions/globalkey/brightness.py) and
+volume (F11/F12, in this table) are untouched: the patch only adds
+two table entries, and the default keymap already provides their
+keys. The keysym duplicates that remain (XF86MenuKB, XF86WebCam) map
+to the same actions, and sugar-key-grabber ignores a failed second
+grab. Native test: tools/qol/test-d96-xo1-keys.py (23/23 on the
+build host).
+---
+ src/jarabe/view/keyhandler.py | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/src/jarabe/view/keyhandler.py b/src/jarabe/view/keyhandler.py
+--- a/src/jarabe/view/keyhandler.py
++++ b/src/jarabe/view/keyhandler.py
+@@ -51,11 +51,16 @@
+     'F12': 'volume_up',
+     'XF86AudioRaiseVolume': 'volume_up',
+     '<alt>F11': 'volume_min',
+     '<alt>F12': 'volume_max',
++    # XO-1 hardware keys: the search and frame keys send raw X keycodes
++    # (220 and 147) because no xkb model is selected, so bind them by
++    # keycode as OLPC OS did (the toolkit parses 0x## entries itself).
++    '0x93': 'frame',
+     'XF86MenuKB': 'frame',
+     '<alt>Tab': 'next_window',
+     '<alt><shift>Tab': 'previous_window',
+     '<alt>Escape': 'close_window',
++    '0xDC': 'open_search',
+     'XF86WebCam': 'open_search',
+     '<alt><shift>f': 'frame',
+     'XF86Search': 'open_search',
