@@ -16,8 +16,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 ## Done while you were away
 - **All 155 languages pass (12-27, N70).** Sugar and Calculate started in every one without an error; I checked the tables myself. The v0.1.1 release page is
   drafted: `docs/release/v0.1.1-RELEASE-PAGE.md`.
-- **smarty checked for unused things (12-27, D109).** No zombies and no forgotten desktop. Six things hold about 8.4 GB; the biggest is about 6 GB of old
-  test folders of Hermes's in memory. Nothing was stopped or deleted. The list stays private, on agent: `cat ~/smarty-audit.md`.
+- **smarty cleaned up (12-28, D109).** You removed ten old test folders from memory: 17 GB free instead of about 12.6, and swap down from about 9 GB
+  to 2. The result lists are kept in `~/gate-notes` on smarty. Hermes puts big test folders on the disk from now on (A-337).
 - **Hermes was stuck from about 13:11 to 15:16 (12-27).** You cancelled the hung run and it went on at 15:20. The cause: with smarty down
   it switched to luthic, luthic went away too, and Hermes waits up to 6 hours for a server to come back. The setting is `agent.offline_wait_minutes`;
   10 is better for us. On agent: `hermes config set agent.offline_wait_minutes 10`.
