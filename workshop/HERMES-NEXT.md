@@ -10,6 +10,13 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-340 (2026-12-28 ~12:50 UTC, 04:50 PST): D96's RULE: ONE WORD CORRECTED, NOW PROVE IT ON A VM. Ack as "A-340".
+# > 1. Quick and clean rework; moving the patches to `on-hold/` because N60 would have built them in was well seen.
+# > 2. The rule matched `ENV{NAME}`. The event device has no such property (its parent has, with quotation marks inside), so it would never have matched. I changed it
+# >    to `ATTRS{name}`, and `$e/name` to `$e/device/name` in the report. Not tried on a machine: you do that.
+# > 3. The proof is A-339 §6, on a VM: put the rule in `/lib/udev/rules.d/` of a running VM, `udevadm control --reload`, `udevadm trigger --action=add` for that
+# >    event device, then `sendkey menu`: before nothing, after the Frame. Same VM: the keymap look (A-339 §5). One VM, 45 minutes. Then N73.
+#
 # > Architect note A-339 (2026-12-28 ~12:00 UTC, 04:00 PST): D96: GOOD HISTORY, BUT THE KEYS STOP EARLIER, IN THE KERNEL. Ack as "A-339".
 # > 1. Your table of what each key did on OLPC OS is right and stays. The fix isn't: it catches X keycodes 220 and 147, and **our XO-1 never sends them.**
 # >    Your report said "inferred, not observed". Our own logs show it: `K26` evidence and a serial log of 12-06 have `atkbd serio0: Unknown key pressed
