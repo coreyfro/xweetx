@@ -44,6 +44,19 @@ bootid 291b37d3 (unchanged through the recovery — no reboot was needed).
 - Next: §7 step 3 — restart the session to apply Spanish, with the A-333 §4 traceback count (the
   known Telepathy/salut/buddy.py:151 lines, two, in shell.log); then step 4: real reboot + Write /
   Calculate / Chat in Spanish (xgrab screenshots). Serial broker stays up through §7.
+- **Step 3 DONE (11:13-11:22 PST)**: session restarted via S90 stop+start (SSH/dropbear is root,
+  NIC kernel-side — both survived). New jarabe env: `LANG=*** `LANGUAGE=es_AR.utf8` — the
+  .i18n change applied. **Spanish confirmed on screen**: the journal/list view shows Calcular,
+  Charlar, Escribir, Laberinto, Leer, Memorizar, Pintar, Terminal, TortuBlocks with "Versión NN"
+  and "5 días, 7 horas atrás" chrome (screenshot /tmp/xgrab-k44-menu.png; icons normal, red =
+  favourite stars). The first two Home screenshots (red-outlined ring, no labels) were the view
+  mid-load after the restart — settled once the journal loaded. A-333 §4 count: **new session
+  shell.log = 0 tracebacks, 0 known-family lines** (cleaner than the two-line baseline — no burst
+  this restart). The two NM-family tracebacks (network.py Settings/7) at 19:07 UTC in the epoch log
+  are from my own USB unbind/bind (netdev re-register vs stale NM object) — one-off, harmless, not
+  restart-related, not v0.1.1. AT-SPI dump on the card returns empty application nodes (not
+  exposed in this session) — xgrab+click is the working path. Write/Calculate/Chat all present
+  with Spanish names, ready for step 4.
 
 ### N65 phase 1 — committed + pushed (e418990 after rebase over A-346)
 - `package/sugar-zygote/sugar-zygote-watch` (new): deferred zygote start — waits for jarabe's frame
