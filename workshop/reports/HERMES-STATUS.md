@@ -4,18 +4,40 @@ Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`
 
 ## For the owner
 
-- smarty check done: 6 things, about 8.4 GB. Read it: `ssh agent cat smarty-audit.md` — biggest: ~6.1 GB of old task temp dirs in /tmp (that is RAM; nothing was stopped — the stop commands are in the file, your call).
+- **K44 is unblocked and ready** — the v0.1.1 release files are final (sums in
+  `workshop/reports/n71-v0.1.1-release-report.md` § CRON-2300). K44 needs the real XO (.152, back
+  in the owner's system) — hardware availability is the owner's call.
+- smarty `/tmp` cleanup done (667 M used at CRON-2300 start; A-337 honoured — all agent scratch is
+  on disk under `~/scratch/`). The old `smarty-audit.md` findings are superseded.
 
-## Resume here (CRON-2230, 2026-12-27 Sun ~23:00 PST — A-336 acked)
+## Resume here (CRON-2300, 2026-12-28 Mon ~02:00 PST — A-336 COMPLETE, N71 closed)
 
-**A-336 acked: N71 is NEARLY THERE — six things before K44. This run redid §4 on a faithful v0.1 VM (the core of A-336 item 4). The artifacts still need A-336 items 2/3/6, then the trial must be re-run on the FINAL update file.**
-- [x] §4 core redo (n71-trial2, :2291, fresh v0.1 from c3031f8f): throwaway password → update unpacked (sha 25f9f707… verified) → reboot → **PASSWORD_LOGIN_OK**, shadow unchanged, df 349.5M→374.9M (fits), 12/12 removed-files survive, 9 activities + Sugar rendering + es locales. (Matches A-336 item 4's method.)
-- [ ] **A-336 item 2** (LICENSES.txt must name the fonts): regenerate via `scripts/mk-licenses-txt.sh` (label "XWEETX v0.1.1", tree-ref 8595f162) → `tools/release/n71-licence-cut.sh IMAGE LICENSES.txt OUT.img <output>/host/bin` (swaps that one file in a COPY, proves the rest byte-identical, no build) → re-.xz → new sums + SBOM → boot the new image once in a VM. `sdimage-v02chat-8595f162` stays untouched.
-- [ ] **A-336 item 3**: add `usr/share/doc/xweetx/LICENSES-v0.1.1.txt` to the update tar (not `boot/` — tar can't set owners on FAT).
-- [ ] **A-336 item 6**: upload folder += `linux-7.4.tar.xz` + `buildroot-2026.02.3.tar.xz` (same files/sums as `docs/release/SHA256SUMS`) = six files + SHA256SUMS over all six; rebuild source.tar with the corrected notes + the two new scripts beside them.
-- [ ] **A-336 item 4 (rest)**: re-run the trial on the FINAL update file: fresh c3031f8f copy, `df /`, no `/usr/share/zoneinfo`, `passwd root` throwaway (file in the VM folder, never the repo), unpack as root at `/`, reboot, changed word works + **"olpc" refused**, `df /`, nine open, **Spanish THROUGH THE PANEL** + Home + one activity in Spanish.
-- [ ] **A-336 item 5**: `tools/pyc-gate.py` on v0.1 root PLUS the update (not the new image) → 0 STALE; list the 12 dropped files + say whether one left behind can do harm (old `.pyc`/`.mo` winning over the new).
-- [ ] **A-336 item 7**: stop VMs no longer needed (2284–2286); accented typing if a VM is up anyway. All green → K44 (real XO, .152, owner's machine). Never >3 VMs (A-332 §6).
+**A-336 acked + done: all six items verified. N71 is CLOSED. Next is K44 (real XO, .152) — hardware
+availability is the owner's call. Never >3 VMs (A-332 §6); all trial VMs are stopped (0 qemu).**
+- [x] **A-337 acked**: scratch in `~/scratch/n71/` (disk); nothing written to smarty's RAM-backed
+  `/tmp`; none of the owner's folders touched.
+- [x] **Item 2**: licence-cut image re-cut from the untouched original (system/home byte-identical,
+  only boot LICENSES.txt differs); sha `1a659930…` = SBOM = xz round-trip; boot LICENSES.txt
+  byte-exact (190 pkgs + xweetx-fonts OFL/Apache + tzdata); **booted once in a VM** (`n71-a336boot`:
+  system boots, SSH login, cut LICENSES.txt live-verified on the booted system). sha typo
+  (`6a659930…` in the staged script) resolved — final artifacts all read `1a659930…`.
+- [x] **Item 3**: update tar ships `usr/share/doc/xweetx/LICENSES-v0.1.1.txt` (byte-exact).
+- [x] **Item 4**: trial re-run on the FINAL tar (`n71-trial3`, fresh c3031f8f): df 349.5M→374.9M
+  (fits); no zoneinfo before / present after; throwaway password (olpc refused, shadow untouched);
+  genuine reboot; 9/9 activities; **Spanish THROUGH THE PANEL** (panel → es_AR → "Restart now" →
+  Home "Diario/Vista de favoritos" + Read "Sin libro" + Write "Editar/Ver/Párrafo" + "hola mundo"
+  typed).
+- [x] **Item 5**: pyc-gate **0 STALE** reproduced on a fresh overlay (120→0 story: build touched
+  .py mtimes; 60 .py shipped alongside); harm analysis: the 12 dropped files are all
+  `.files-list*.before` build leftovers — no `.pyc`/`.mo`/code — **no harm**.
+- [x] **Item 6**: upload folder repaired (the 4 release symlinks the old report claimed were
+  missing — created); `sha256sum -c` **6/6 OK**; source.tar rebuilt with the corrected notes.
+- [x] **Item 7**: VMs stopped (2284–2286 before the run; trial2/trial3/a336boot this run — 0 qemu);
+  accent-typing limitation reported (VM harness ASCII-only, no setxkbmap; "Párrafo" á renders —
+  real-keyboard check belongs to K44).
+- [x] Report updated with the new sums; status committed + pushed.
+
+*CRON-2300 (2026-12-28 Mon ~02:00 PST): took over the interrupted run's A-336 work and finished it. Verified the release folder (sums OK, SBOM names the cut image `1a659930…`, xz round-trip, boot LICENSES.txt byte-exact with fonts+tzdata); re-cut the licence image from the untouched original; repaired the upload folder (4 missing symlinks — `sha256sum -c` 6/6 OK); rebuilt source.tar with the corrected notes. Re-ran the Spanish trial on the FINAL update tar (`n71-trial3`): panel → es_AR → "Restart now" → Home in Spanish + Read/Write in Spanish + "hola mundo" typed. pyc-gate 0 STALE reproduced on a fresh overlay (the 12 dropped files are inert `.files-list*.before` — no harm). Booted the cut image once in a VM (`n71-a336boot`): system + SSH + cut LICENSES.txt verified live (Sugar session didn't stay up headless — "no valid display", environmental; trial3 proved the UI on the same content). Stopped all VMs (0 qemu). New sums in the report. K44 unblocked.*
 
 *CRON-2230 (2026-12-27 Sun ~23:00 PST): N71 §4 re-verified + corrected. The prior run's n71-trial (:2290) was disqualified — its rootfs was a fresh v0.1.1 build (all 12 removed.txt files absent) and its root hash was the untouched default, so the "changed-password-still-works" line was false. Stopped it + the idle n80-155b (:2286); synced the smarty mirror (~/Build/Apps/xweetx) to bc5656b via bundle. Built a faithful v0.1 trial (n71-trial2, :2291) from sdimage-v02chat-c3031f8f (v0.1 rootfs + boot.vfat, seeded home, VAR618 kernel); confirmed v0.1 (12 removed.txt present). Set a throwaway root password (hash changed, pre-update password login OK), applied the release update tar (sha256 25f9f707… verified host+guest, UNPACK_OK, shadow unchanged, 12/12 removed-files survive), rebooted (genuine), **post-reboot throwaway password login = PASSWORD_LOGIN_OK**, shadow intact, df 349.5M/25%→374.9M/27% (fits), 9 activities + Sugar rendering (screenshot menu.ppm) + es locales present. Report §4 corrected. VMs up: n80-155a (:2285, not started by this run) + n71-trial2 (:2291). Next: K44 (real XO, .152).*
 
