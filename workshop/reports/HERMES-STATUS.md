@@ -1,5 +1,20 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 15:30 PST run (N60 poll: build + alt-kernel waiter both healthy; nothing new to ack)
+- git pull: up to date at `a513c9f`; HERMES-NEXT/START unchanged since the 15:10 ack (A-349) — nothing new to ack.
+- Build (smarty tmux `n60`): alive, host tools compiling (harfbuzz 74/107), log advancing, zero real errors
+  (the 10 loose grep matches are autoconf "checking for error…" probes). Progress line in the N60 report.
+- Waiter: alive (started 15:07), 60 s polls; fires when host gcc + depmod are executable; 4 h cap ends ~19:07;
+  last line 15:27 "waiting for toolchain (21 min)".
+- Disk: 87G free (96G at 15:05); the drop is output/xo1-v02next 2.1→14G — the build's own output; floor 40G, no action.
+- Next run: poll both; image step when rootfs + kernel-xo1-74.tar land; then probes and the VM proof (9-item checklist).
+
+## Resume here
+- Running: N60 build (smarty tmux `n60`, log `~/Build/Personal/build-logs/xo1-v02next.log`) + alt-kernel
+  waiter (log `n60-altkernel-74.log`, cap ~19:07). Next: poll both; image step when rootfs + tarball are
+  done; VM proof after.
+- A-349 acked (15:00 entry). No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
+
 ## 2026-12-28 — 15:10 PST run (N60: build healthy; step 2 — the tag-74 alt kernel — armed on smarty)
 - git pull: up to date at `7187b53`; HERMES-NEXT/START unchanged since the A-349 ack — nothing new to ack.
 - Build check (read-only): tmux `n60` alive, host-toolchain gcc compiling, patch set OK at launch,
@@ -13,11 +28,6 @@
   clean 7.4.0; slot-check `want` = 74; build runs from `~/Build/Personal/xweetx` @ `5fb2e40`.
 - Next run: poll waiter + build; then probes, the SD-image step, and the VM proof (N60 report's
   9-item checklist, incl. A-349 §3's three).
-
-## Resume here
-- Running: N60 build (smarty tmux `n60`, log `~/Build/Personal/build-logs/xo1-v02next.log`) + alt-kernel
-  waiter (log `n60-altkernel-74.log`). Next: poll both; image step when rootfs + tarball are done; VM proof after.
-- A-349 acked (15:00 entry). No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
 
 ## 2026-12-28 — 15:00 PST run (N60 in progress: v02next wired, committed `5fb2e40`; build running on smarty)
 
