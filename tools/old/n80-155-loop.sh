@@ -60,8 +60,15 @@ while read -r LOC; do
     GAVAIL_KB=$($G "free -k | awk '/Mem/{print \$7}'" 2>/dev/null)
     echo "$(date -u +%H:%M:%S) $LOC done: avail=${GAVAIL:-?} smarty_avail=${AVAIL}MB" >> $DETAIL
     if [ -n "$GAVAIL_KB" ] && [ "$GAVAIL_KB" -lt 51200 ] 2>/dev/null; then
-        echo "$(date -u +%H:%M:%S) ABORT: guest available ${GAVAIL_KB}KB < 50MB — restart this VM before continuing" | tee -a $DETAIL
-        break
+        echo "$(date -u +%H:%M:%S) guest available ${GAVAIL_KB}KB < 50MB: rebooting the guest (its home stays)" | tee -a $DETAIL
+        $G "sync; reboot" 2>/dev/null
+        sleep 10; UP=no; n=0
+        while [ $n -lt 36 ]; do
+            $G "ps -eo args | grep -q '[j]arabe.main'" 2>/dev/null && { UP=yes; break; }
+            sleep 5; n=$((n+1))
+        done
+        [ $UP = yes ] || { echo "$(date -u +%H:%M:%S) ABORT: guest did not come back in 3 min" | tee -a $DETAIL; break; }
+        sleep 20
     fi
 done < $LIST
 echo "$(date -u +%H:%M:%S) loop finished for $LIST" >> $DETAIL

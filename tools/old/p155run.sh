@@ -39,6 +39,24 @@ read_lang() { tr '\0' '\n' < /proc/$1/environ | sed -n 's/^LANG=//p' | head -1; 
 read_lang_u() { tr '\0' '\n' < /proc/$1/environ | sed -n 's/^LANGUAGE=//p' | head -1; }
 bus_socket() { echo "$1" | sed -n 's/^unix:path=\([^,]*\).*/\1/p'; }
 
+# tb_judge known FILE: how many tracebacks are the restart burst.
+# tb_judge other FILE: the last line and last code line of each one that is not.
+tb_judge() {
+    awk -v want="$1" '
+      function done() {
+        if (!inb) return
+        if (blk ~ /Telepathy|buddy\.py|neighborhood\.py|salut/ && last ~ /DBusException|org\.freedesktop\.DBus\.Error/) known++
+        else if (want == "other") print "OTHER traceback: " last "  <- " frame
+        inb = 0
+      }
+      /^Traceback \(most recent call last\):/ { done(); inb = 1; blk = ""; last = "(cut off)"; frame = ""; next }
+      inb && /^[ \t]/ { blk = blk $0 "\n"; if ($0 ~ /File "/) frame = $0; next }
+      inb && /^$/ { next }
+      inb { last = $0; blk = blk $0; done() }
+      END { done(); if (want == "known") print known + 0 }
+    ' "$2" 2>/dev/null
+}
+
 # 0. kill stray activity processes from a previous round (bound the 256 MB)
 for P in $(ps -eo pid,args | grep "[C]alculate.activity" | awk '{print $1}'); do kill $P 2>/dev/null; done
 for P in $(ps -eo pid,args | grep "[s]ugar-activity3" | awk '{print $1}'); do kill $P 2>/dev/null; done
@@ -53,6 +71,9 @@ rm -f $LOGS/*.log 2>/dev/null
 
 # 3. restart the session: kill jarabe AND metacity (stale metacity => the new
 #    session's WM crash-loops on "Screen 0 ... already has a window manager")
+# The old session's buses outlive it (dbus-launch waits for X, not for Sugar) and
+# eat ~2.4 MB per round: note them now, stop exactly those once the new one stands.
+OLDBUS=$(ps -eo pid,user,args | awk '$2 == "olpc" && /[d]bus-(launch|daemon)/ {print $1}')
 OLDJP=$(jarabe_pid)
 [ -n "$OLDJP" ] && kill $OLDJP
 for P in $(metacity_pids); do kill $P 2>/dev/null; done
@@ -80,6 +101,8 @@ if [ -z "$NEWJP" ]; then
     echo "detail: no stable new jarabe within 180 s (old=$OLDJP last=$last)" >&2
     exit 1
 fi
+
+for P in $OLDBUS; do kill $P 2>/dev/null; done
 
 # 5. the session's locale + bus from the STABLE jarabe (A-332 §3); verify the
 #    bus socket exists (a stale bus from a cycled session caused a false
@@ -160,11 +183,10 @@ TBS=$(grep -c Traceback $LOGS/shell.log 2>/dev/null); TBS=${TBS:-0}
 # buddy.py:181, neighborhood.py:225 and RuntimeError wrappers of the same DBus error —
 # all the same offline-VM restart noise, so the family is matched as a whole (flagged
 # in the report for the architect).
-TBKNOWN=$(awk '
-  /^Traceback \(most recent call last\):$/ { n++; next }
-  n && /Telepathy|buddy\.py|neighborhood\.py|salut/ { if (!(n in seen)) { seen[n]=1; fam++ } }
-  END { print fam+0 }
-' $LOGS/shell.log 2>/dev/null); TBKNOWN=${TBKNOWN:-0}
+# A traceback counts as known only if its OWN block names one of them AND its own
+# last line is a D-Bus error (A-334): a wrong format string in buddy.py, or a later
+# log line that says "salut", must still fail the row. The rest goes to stderr.
+TBKNOWN=$(tb_judge known $LOGS/shell.log); TBKNOWN=${TBKNOWN:-0}
 WMF=$(grep -c "window manager did fail" $LOGS/shell.log 2>/dev/null); WMF=${WMF:-0}
 WARN=$(cat $OUT-calc.txt $LOGS/shell.log 2>/dev/null | grep -ciE "locale not supported|cannot change locale"); WARN=${WARN:-0}
 JAIVE=$(jarabe_pid); [ -n "$JAIVE" ] || TBS="jarabe-dead"
@@ -196,6 +218,8 @@ fi
 printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
     "$LOC" "$JLANG" "$JLANGU" "$CLANG" "$CLANGU" "$WIN" "$WINSEC" "$TBC" "$TBS" "$TBKNOWN" "$WMF" "$WARN" "$V" "$NOTE"
 echo "detail: jarabe=$NEWJP jlang=$JLANG jlang=$JLANGU clang=$CLANG clangu=$CLANGU win=$WIN/$WINSEC tb=$TBC/$TBS(known $TBKNOWN) wm=$WMF warn=$WARN avail_kb=$GAVAIL note=$NOTE" >&2
+
+tb_judge other $LOGS/shell.log >&2
 
 # 13. cleanup: close Calculate (checks are already done)
 [ -n "$CPID" ] && kill $CPID 2>/dev/null
