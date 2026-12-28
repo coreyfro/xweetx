@@ -5,26 +5,20 @@ Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`
 ## For the owner
 
 - **.152 (the bench XO-1) is still unreachable** — ping 100% loss, ssh "No route to host"; retried at
-  04:50:45 PST this run (third consecutive run down, ~02:55→05:10 PST). It was up 12-27 morning, so it looks
+  06:20 PST this run (fourth consecutive run down, since ~02:55 PST 12-28). It was up 12-27 morning, so it looks
   powered off or off the network. **A look at power/Wi-Fi on the bench XO would bring it back** — K44 (and K47/K45)
   are ready and wait only on this. Nothing else is held.
 - **K44 is ready to run the moment .152 answers** — release files final (sums in
   `workshop/reports/n71-v0.1.1-release-report.md` § CRON-2300); per A-338 no owner is needed for K44.
-- smarty `/tmp` cleanup done (A-337 honoured — all agent scratch is on disk under `~/scratch/`).
 
-## Resume here (CRON-0252, 2026-12-28 Mon — A-340 acked; D96 VM proof done, both on-hold patches needless)
+## Resume here (CRON-0620, 2026-12-28 Mon — A-341 acked; D96 DONE: frame key proven end-to-end on the VM)
 
-**Acked: A-340.** .152 still down (04:50:45 PST) — K44 waits; retried per A-339 §8.
-- [x] **D96 VM proof complete on d96vm (A-340).** The corrected `ATTRS{name}` rule **matches and applies**:
-  EVIOCGKEYCODE readback (ioctl `0x80084504`) shows all six remaps live (f9→212 camera, dd→139 menu, f8/ee/e4/d6),
-  F9/F11 untouched. Earlier `[Errno 22]` was a wrong-ioctl probe bug, not the device.
-- [x] **§5 keymap check: the two on-hold patches are needless.** Image map gives X 147=XF86MenuKB, 220=XF86WebCam →
-  Sugar's shipped table already binds them. Both stay in `patches/v0.2/on-hold/`, out of v0.2; parser bug = upstream note.
-- [x] **§6 frame key delivered + handled** (XTEST 147 changes the screen from a stable baseline). Two caveats, both
-  environmental: QEMU `sendkey menu` injects nothing (keycodemapdb has no AT-set2 map for menu — a QEMU gap, not our
-  fix), and the guest was on Sugar's first-boot intro wizard (cleared with the o12 tools). Details:
-  `workshop/reports/d96-xo1-keys-2026-12-28.md` § VM proof.
-- D96 stays open for on-device confirmation (K44).
-- [x] **N73 done** — `package/olpc-install-activity.sh` now excludes `.files-list*` (Buildroot `pkg_size` bookkeeping
-  that was copied into every activity via `$(@D)`); measured **66 MiB unpacked, ~0.7 MiB in the .xz** (redundant across
-  activities). Report: `workshop/reports/n73-files-list-exclusion-2026-12-28.md`. Row archived via `--archive`.
+**Acked: A-341.** .152 still down (06:20 PST, fourth consecutive run) — K44 waits on the owner's power/Wi-Fi look.
+- [x] **D96 done (A-341 §3):** with the corrected key name (`sendkey compose`), the real scancode 0xdd is delivered and handled on d96vm from a clean Home.
+  - Rule OFF → evmon `MSC_SCAN 221 → EV_KEY 127`, **no Frame** (before/after identical; the only change is the focused widget's context menu — X 135 = `Menu` keysym, not Sugar's frame binding X 147).
+  - Rule ON → `EV_KEY 139` (KEY_MENU), **Frame opens** (top toolbar+activities, bottom devices, right friends); second press **closes** — closed capture byte-identical to baseline.
+  - Pictures + md5s: `workshop/reports/d96-evidence-20261228/`; write-up: `workshop/reports/d96-xo1-keys-2026-12-28.md` § CRON-0620.
+- [x] **D96 disposition (A-341 §2): rule in, both patches out** (on-hold). Row archived via `--archive`.
+- [x] **K44 corrected (A-341 §4):** K44 does *not* get the rule (tests v0.1.1 as it ships); the real-key press goes to the first v0.2 card. Report fixed.
+- **Next: N68** — Chat through zygote 0.3 on both pair VMs (n68-pair-a :2272 Alpha / n68-pair-b :2273 Bravo) + the actual share/join + architect review.
+  Caveat (CRON-0700): a manual zygote-client launch is NOT Frame-tracked; the Frame share list needs the jarabe-launch path.
