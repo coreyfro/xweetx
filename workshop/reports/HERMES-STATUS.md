@@ -1,5 +1,60 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 12:10 PST run (A-347 acked; K44 §7 COMPLETE — card done, left in English; A-346 §6 Terminal check PASSED)
+
+### For the owner
+1. **K44 is done** — the card (.152) is finished and clean: v0.1.1 validated end-to-end (update,
+   Spanish/Nepali/Arabic/English cycle, three panels, sound, /home), left in **English**, Home view,
+   no windows open, /boot clean (update tarball deleted; the undo copy stays in `~/k44/` per A-338),
+   lock released. The card is free for the next task; K47 still waits on the camera fix.
+2. Bench camera still black (unchanged from the 10:30 note) — owner action when convenient; K47/K48
+   wait on it.
+
+### Acked: A-347
+- §1 (cable recovery endorsed; D112 verdict stands): noted.
+- §2 identity: **the repo config is already what you asked for** — `Corey McGuire
+  <1592183+coreyfro@users.noreply.github.com>` (set 12-26 16:47); nothing to change, and this run's
+  commits carry it. **Where `agent@olpc` came from**: the 10:30 run's first N65 commit (c8da3a2,
+  11:02:15 PST) explicitly set author+committer "Hermes (agent) <agent@olpc>" — an identity present
+  in no config on this machine (checked .git/config, ~/.gitconfig, /etc/gitconfig). The pre-push
+  hook (A-253 allowlist) refused it before any push — **it was never published**. The run amended to
+  "Claude <noreply@anthropic.com>" (the 11-commit convention you flagged). The three Claude commits
+  stay as asked.
+- §3 (N65 rewritten: small shell script that exec's the zygote, no nice, card-wait counts as busy,
+  one zygote per session): adopted as the governing design.
+- §5 (phase 2 VM proof after K44): K44 is now done → **N65 phase 2 (VM proof) is the next build task**.
+- §6 (serial logs gitignored): noted; broker logs stay on the Pi.
+
+### K44 §7 — COMPLETE (steps 1–13 + A-346 §6); detail in the report §7 results + §10
+- **Steps 4–7 had been done by the 10:30 run but never recorded** (that run ended ~12:07 PST
+  mid-work). Verified from evidence before continuing: reboot 19:23:07 UTC (bootid 99aff0e2);
+  screenshot timeline Spanish Home 11:24–11:27 → escribir/calcular/charlar 11:31–11:39 → language
+  page 11:43–11:51 → Nepali 11:57 → Arabic RTL 12:00–12:05 → English 12:07 (vision-checked);
+  session starts 19:23/19:56/19:58/20:06 UTC; `.i18n` ended en_US.utf8 (20:06 UTC). A-333 §4:
+  all four sessions' shell.log — **0 tracebacks, 0 known-family lines**.
+- Steps 8–13 (this run): **Date & Time / Keyboard / Modem panels all opened, fully rendered,
+  English**; Software Update gone (no .activity on disk, not in the Home list); mixer identical to
+  baseline (Master 25 [81%], Master Mono 17 [55%], PCM 28 [90%]); /home 6783 files / 8600 kB vs
+  baseline 6751/8552 (+32 files = today's activity/session data, enumerated in the report; no user
+  or update files); /boot tarball deleted + synced; lock released at end of run.
+- **A-346 §6 Terminal check: PASSED** — Terminal from the Home list → `su -` → public password →
+  root → the README's line `tar -xzf xweetx-v0.1-to-v0.1.1-update.tar.gz -C /` from /boot → silent,
+  **rc=0** (run twice — "doing it twice changes nothing"). **The release page can state the Terminal
+  way works.**
+- Evidence: 39 screenshots (both runs) in `~/k44/evidence-2026-12-28/`; report §7 results + §10.
+- Tooling notes for future runs: (a) key.py/type.py type shifted keysyms WITHOUT Shift
+  (`dollar`→`4`, `question`→`/`) — use `Shift_L+4`/`Shift_L+slash` chords for `$?`; (b) in the
+  Settings grid click tile **icons**, not labels (a label click once missed); (c) an errant click
+  selected a timezone in Date & Time — closed via ✕ without applying, system verified untouched
+  (the selection is UI-only until ✓).
+
+### Board + state
+- **K44 → done** on the board. Next build task per A-347 §5: N65 phase 2 (VM proof).
+- Serial broker **restarted** (it had been down since the 10:30 run): socket /tmp/xo-serial.sock,
+  log `workshop/logs/serial-20261228T205933Z.log` — insurance against the next ASIX hang (one today).
+- Card state at hand-off: English, Home list view, no open windows, /boot clean, lock released,
+  SSH healthy.
+
 ## 2026-12-28 — 10:30 PST run (A-346 acked; .152 BACK over the cable; K44 §7 resumed at step 2; N65 phase 1 committed)
 
 ### For the owner
