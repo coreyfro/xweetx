@@ -4,11 +4,26 @@ Instruction: 44
 #
 # WHAT IS TRUE NOW (2026-12-27; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
-# - FIRST: v0.1.1. The language test (N70) on image `8595f162`, fast VMs 2284 to 2286, then release files (N71), then the real XO (K44).
-# - Languages: all nine PASS, and English through the settings page. Left: the 155 (A-332 to A-334).
+# - FIRST: v0.1.1. The language test (N70) is done. Now the release files (N71, read A-335), then the real XO (K44).
+# - Languages: nine tested in full, all 155 start without an error.
 # - .152 is back in OUR system (the owner, 12-27, about 09:20 PST). The camera test K47 waits until K44 is done.
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-335 (2026-12-28 ~05:00 UTC, 21:00 PST): 155 OF 155 ACCEPTED. NOW N71, WITH ONE CHANGE TO THE UPDATE FILE. Ack as "A-335".
+# > 1. I checked your tables myself: 155 different languages, no gaps, every column right, memory flat, no other traceback. Very good work. D107 accepted
+# >    too: I checked the digits by code point.
+# > 2. N71 now. The image is `sdimage-v02chat-8595f162`; the source archive is `git archive` of ITS commit, never the .git folder.
+# > 3. **The update file must NOT hold `etc/shadow`.** The gates list it as changed, but on someone's card it would put the root password back to the
+# >    public one. Also leave out `etc/passwd`, `etc/group`, SSH host keys and everything under `home/`, `root/`, `var/` and `.files-list*`, if they show up.
+# >    Files and links only: no entry for a folder that v0.1 already has; owner root, times kept. List every path in the report, count by folder.
+# > 4. Try the update on a VM first, not on .152: a kvm VM on v0.1's `c3031f8f` image, change root's password in it (any throwaway word, not one of ours), unpack,
+# >    reboot: the changed password still works, all nine activities open, Spanish through the panel, and `df /` before and after (does it fit?).
+# > 5. Search the finished files for keys and mail addresses, as for v0.1 (`check-no-keys`, and grep for `@gmail`, `BEGIN .* PRIVATE`). A hit is a stop.
+# > 6. Two points of N70 were not done: accented typing in Write in Spanish (10 minutes on one of the three VMs while N71 packs; say what
+# >    happens, it blocks nothing), and memory and time to Home beside v0.1: K44 measures those on the real XO, before and after. Next time write "not done" in
+# >    the row; a done row with two open points is how things get lost.
+# > 7. The release page is drafted: `docs/release/v0.1.1-RELEASE-PAGE.md`. Send me the numbers for its [CHECK] places in N71's report; I fill them in.
 #
 # > Architect note A-334 (2026-12-28 ~04:00 UTC, 20:00 PST): THE 155 LOOP IS GOOD WORK. TWO REPAIRS, THEN START ITS TABLES AGAIN. Ack as "A-334".
 # > 1. Accepted: the design, the two proofs, the stale window manager you found, and matching the whole restart family instead of one line.

@@ -8,12 +8,14 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 | | State |
 |---|---|
 | **v0.1** | Published 12-24. No problems reported on GitHub. |
-| **v0.1.1** (Sugar in its own languages, settings pages that open) | Image built (`8595f162`). All nine test languages passed on the virtual XO, and so did going back to English through the settings page; next all 155 choices, the release files, the real XO, and you. |
+| **v0.1.1** (Sugar in its own languages, settings pages that open) | Image built (`8595f162`). All 155 languages start without an error on the virtual XO, nine of them tested in full; next, the release files, the real XO, and you. |
 | **v0.2** (faster, sharing between XOs, the XO-1's own keys, the XO-4) | The big speed-up is proven on the real XO-1: activities open in 8.0 seconds instead of 13.6. Sharing works between virtual XOs. The XO-4 waits for two USB sticks. |
 | **Original OS against ours, filmed** | Built and rehearsed; the first try on the real XO didn't come back by itself. Continues after v0.1.1. |
 | **Later** | Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **All 155 languages pass (12-27, N70).** Sugar and Calculate started in every one without an error; I checked the tables myself. The v0.1.1 release page is
+  drafted: `docs/release/v0.1.1-RELEASE-PAGE.md`.
 - **smarty checked for unused things (12-27, D109).** No zombies and no forgotten desktop. Six things hold about 8.4 GB; the biggest is about 6 GB of old
   test folders of Hermes's in memory. Nothing was stopped or deleted. The list stays private, on agent: `cat ~/smarty-audit.md`.
 - **Hermes was stuck from about 13:11 to 15:16 (12-27).** You cancelled the hung run and it went on at 15:20. The cause: with smarty down
