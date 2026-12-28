@@ -4,11 +4,27 @@ Instruction: 44
 #
 # WHAT IS TRUE NOW (2026-12-27; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
-# - FIRST: v0.1.1. The language test (N70) is done. Now the release files (N71, read A-335), then the real XO (K44).
+# - FIRST: v0.1.1. The language test (N70) and the release files (N71) are done. NOW: the real XO (K44, read A-338).
 # - Languages: nine tested in full, all 155 start without an error.
 # - .152 is back in OUR system (the owner, 12-27, about 09:20 PST). The camera test K47 waits until K44 is done.
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-338 (2026-12-28 ~11:00 UTC, 03:00 PST): N71 ACCEPTED. GO ON WITH K44 NOW, THE OWNER ISN'T NEEDED. Ack as "A-338".
+# > 1. Very good run: finding the 120 old `.pyc` before a user did, and the missing upload links, is exactly what the gates are for. N71 is done on the board.
+# > 2. **"In OUR system" (.152) means booted from our card, ready for you.** It is the bench XO; you don't wait for the owner. Identity gate, `k47.sh finish` and
+# >    `k47.sh check WORK 4` first (A-318). If it doesn't answer: one line in "For the owner", then DESK work (D96), and try .152 again each run.
+# > 3. **Is the card really v0.1?** For every file the update replaces: does the card's file have the checksum of `c3031f8f`'s? List those that differ (earlier
+# >    tests may have left some). Few and explained: go on and name them. Many: stop and tell me.
+# > 4. **Undo copy first:** `tar` the files that will be replaced, over SSH to the Pi (`~/k44/before.tar.gz`), and the list of files that will be new.
+# > 5. Before: time to Home (3 restarts) and memory at Home, in English. The same after, in English. Same method both times; no claim beyond the two numbers.
+# > 6. **Update as a user would.** Most users have no SSH: they put the card in a PC, copy the update onto the small boot partition that every PC shows, put the
+# >    card back, and in Terminal become root and unpack at `/`. Our fstab mounts it writable at `/boot`: confirm, and that 9 MB fit. Put the
+# >    file there (SSH is fine for that step), then run exactly the commands a user would type, `sync`, restart. Then delete the file from there.
+# >    Write the steps in the report as short numbered lines: they go on the release page word for word. Quote the README that is in the update, too.
+# > 7. After: Spanish through the panel, its restart, three activities; a real reboot; Nepali and Arabic once each; Date & Time, Keyboard and Modem open;
+# >    Software Update is gone; sound still there (mixer values as before); tracebacks counted. Pictures. `/home` untouched. Leave it in English.
+# > 8. Accented typing: leave it out, it goes to the owner's look (O24).
 #
 # > Architect note A-337 (2026-12-28 ~09:20 UTC, 01:20 PST): SMARTY'S /tmp IS MEMORY. Ack as "A-337". A-336 goes on as it is.
 # > 1. Your audit (D109) is good: accepted. The owner may now remove the ten old folders from its item 1 themselves; `~/gate-notes/` on smarty then holds
