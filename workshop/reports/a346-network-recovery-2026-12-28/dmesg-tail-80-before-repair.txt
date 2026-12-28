@@ -1,0 +1,82 @@
+dmesg | tail -80
+[    1.933906]     HOME=/
+[    1.933923]     TERM=linux
+[    2.092287] EXT4-fs (mmcblk0p2): re-mounted 63bac780-a83b-45e8-af98-985a83bafc0b.
+[    2.290104] usb 2-3: new full-speed USB device number 2 using ohci-pci
+[    2.300041] FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[    2.491228] EXT4-fs (mmcblk0p3): mounted filesystem 970c7ac0-6f56-4757-a426-4df283fc781d r/w with ordered data mode. Quota mode: disabled.
+[    2.540115] ftdi_sio 2-3:1.0: FTDI USB Serial Device converter detected
+[    2.540325] usb 2-3: Detected FT232R
+[    2.546533] usb 2-3: FTDI USB Serial Device converter now attached to ttyUSB0
+[    2.556235] printk: legacy console [ttyUSB0] enabled
+[    2.973669] zram0: detected capacity change from 0 to 229464
+[    3.012379] Adding 114728k swap on /dev/zram0.  Priority:100 extents:1 across:114728k SS
+[   14.682254] udevd[151]: starting version 3.2.14
+[   14.789426] udevd[151]: starting eudev-3.2.14
+[   15.769585] asix 1-2:1.0 enp0s15f5u2: renamed from eth0
+[   15.801500] usbcore: registered new interface driver usb8xxx
+[   16.200364] olpc_dcon: loading out-of-tree module taints kernel.
+[   16.220732] olpc_dcon 0-000d: DCON version 2
+[   16.226880] olpc_dcon 0-000d: display was frozen by firmware; released
+[   16.228662] olpc_dcon 0-000d: ready (XO-1, freeze disabled)
+[   16.559340] usb8xxx: Firmware ready event received
+[   16.560288] usb8xxx 1-1:1.0 (unnamed net_device) (uninitialized): 00:17:c4:0d:43:29, fw 5.110.22p23, cap 0x000003a3
+[   16.565176] usb8xxx 1-1:1.0 wlan0: Marvell WLAN 802.11 adapter
+[   16.574070] usb8xxx 1-1:1.0 wlan0: PREP_CMD: command 0x0074 failed: 2
+[   16.574140] usb8xxx 1-1:1.0 wlan0: Firmware does not seem to support PS mode
+[   16.574924] usb8xxx 1-1:1.0 wlan0: PREP_CMD: command 0x0043 failed: 1
+[   16.574978] usb8xxx 1-1:1.0 wlan0: HOST_SLEEP_CFG failed 1
+[   16.621455] usb8xxx 1-1:1.0 wlp0s15f5u1: renamed from wlan0
+[   17.146557] msr: Write to unrecognized MSR 0xa0002001 by Xorg (pid: 216).
+[   17.153637] msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+[   21.341258] asix 1-2:1.0 enp0s15f5u2: configuring for phy/internal link mode
+[   23.743423] asix 1-2:1.0 enp0s15f5u2: Link is Up - 100Mbps/Full - flow control rx/tx
+[   31.129996] usb8xxx 1-1:1.0 wlp0s15f5u1: command 0x0006 timed out
+[   31.130113] usb8xxx 1-1:1.0 wlp0s15f5u1: Timeout submitting command 0x0006
+[   31.130165] Resetting OLPC wireless via EC...
+[   31.138603] usb8xxx 1-1:1.0 wlp0s15f5u1: PREP_CMD: command 0x0006 failed: -110
+[   31.139365] usb 1-1: USB disconnect, device number 2
+[   31.149893] usb8xxx 1-1:1.0 wlp0s15f5u1: DNLD_CMD: hw_host_to_card failed: -19
+[   31.149974] usb8xxx 1-1:1.0 wlp0s15f5u1: DNLD_CMD: hw_host_to_card failed: -19
+[   31.150035] usb8xxx 1-1:1.0 wlp0s15f5u1: PREP_CMD: command 0x0006 failed: -19
+[   31.483534] usb 1-1: new high-speed USB device number 5 using ehci-pci
+[   32.355402] usb8xxx: Firmware ready event received
+[   32.356454] usb8xxx 1-1:1.0 (unnamed net_device) (uninitialized): 00:17:c4:0d:43:29, fw 5.110.22p23, cap 0x000003a3
+[   32.360937] usb8xxx 1-1:1.0 wlan0: Marvell WLAN 802.11 adapter
+[   32.384451] usb8xxx 1-1:1.0 wlan0: PREP_CMD: command 0x0074 failed: 2
+[   32.384521] usb8xxx 1-1:1.0 wlan0: Firmware does not seem to support PS mode
+[   32.390280] usb8xxx 1-1:1.0 wlan0: PREP_CMD: command 0x0043 failed: 1
+[   32.390349] usb8xxx 1-1:1.0 wlan0: HOST_SLEEP_CFG failed 1
+[   32.413316] usb8xxx 1-1:1.0 wlp0s15f5u1: renamed from wlan0
+[  524.523998] asix 1-2:1.0 enp0s15f5u2: Failed to write reg index 0x0000: -110
+[  524.531288] asix 1-2:1.0 enp0s15f5u2: Failed to enable software MII access
+[  524.538259] ------------[ cut here ]------------
+[  524.543028] phy_check_link_status+0x0/0xd4: returned: -110
+[  524.548859] WARNING: CPU: 0 PID: 26 at drivers/net/phy/phy.c:1346 _phy_state_machine+0x82/0x40c
+[  524.557776] Modules linked in: olpc_dcon(O) usb8xxx libertas
+[  524.563564] CPU: 0 UID: 0 PID: 26 Comm: kworker/0:3 Tainted: G S         O        6.18.70-olpcmodern #1 NONE 
+[  524.573706] Tainted: [S]=CPU_OUT_OF_SPEC, [O]=OOT_MODULE
+[  524.579089] Hardware name: OLPC XO/XO, BIOS OLPC Ver 1.00.01 06/11/2014
+[  524.585885] Workqueue: events_power_efficient phy_state_machine
+[  524.591905] EIP: _phy_state_machine+0x82/0x40c
+[  524.596554] Code: f9 ff ff bf 01 00 00 00 ba e0 2c 35 c1 83 f8 ed 0f 84 a5 00 00 00 85 c0 0f 89 51 02 00 00 50 52 68 03 69 75 c1 e8 c2 11 cb ff <0f> 0b 8d 83 84 03 00 00 e8 39 20 d5 ff 83 c4 0c 84 c0 0f 84 9f 73
+[  524.615504] EAX: 0000002e EBX: c1e09400 ECX: 00000000 EDX: 00000000
+[  524.621854] ESI: 00000005 EDI: 00000000 EBP: c1efbf18 ESP: c1efbefc
+[  524.628290] DS: 007b ES: 007b FS: 0000 GS: 0000 SS: 0068 EFLAGS: 00010292
+[  524.635171] CR0: 80050033 CR2: b6d686fc CR3: 03566000 CR4: 00000090
+[  524.641595] Call Trace:
+[  524.644148]  ? phy_trigger_machine+0x20/0x20
+[  524.648520]  phy_state_machine+0x1d/0x3c
+[  524.652669]  process_one_work+0x101/0x1d8
+[  524.656782]  worker_thread+0x148/0x26c
+[  524.660706]  kthread+0xb2/0x188
+[  524.663956]  ? rescuer_thread+0x390/0x390
+[  524.668144]  ? kthread_func+0x18/0x18
+[  524.671910]  ret_from_fork+0x113/0x12c
+[  524.675865]  ? kthread_func+0x18/0x18
+[  524.679631]  ? kthread_func+0x18/0x18
+[  524.683494]  ret_from_fork_asm+0x12/0x18
+[  524.687593]  entry_INT80_32+0xef/0xef
+[  524.691525] ---[ end trace 0000000000000000 ]---
+[  524.860587] asix 1-2:1.0 enp0s15f5u2: Link is Down
+# 
