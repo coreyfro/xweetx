@@ -6,14 +6,22 @@ Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`
 
 - smarty check done: 6 things, about 8.4 GB. Read it: `ssh agent cat smarty-audit.md` — biggest: ~6.1 GB of old task temp dirs in /tmp (that is RAM; nothing was stopped — the stop commands are in the file, your call).
 
-## Resume here (CRON-1825, 2026-12-27 Sun ~18:25 PST)
+## Resume here (CRON-1830, 2026-12-27 Sun ~19:20 PST)
 
-**Part C DONE (PASS) + A-332 acked: back to English through the Settings panel on 2281; all four A-332 §2 evidence items in hand (Home, Journal F5, one activity English, cat .i18n). N70 remaining: Part D — the 155 on fast VMs.**
-- [ ] **Part D — the 155 (N70 item 5):** the loop script MUST pass LANG/LANGUAGE from the new jarabe's /proc/PID/environ (A-332 §3 trap: an SSH-launched Calculate inherits the SSH locale → all 155 falsely "pass"). One script-written TSV row per language (§4 format + PASS criteria are in the report's A-332 ack). Prove the script can fail FIRST: xx_XX.utf8 → FAIL, hi_IN.utf8 → PASS (§5). No screenshots except FAILs + five samples (§7). Table complete → N70 done → N71.
-- [ ] **VM transition (A-332 §6), before Part D:** take 2281 (English, tcg) + 2282 (quz_PE) down; bring up two kvm (2284 already kvm/English); never >3. Restart Sugar per language; a VM only if memory runs low.
-- [ ] **N71 build gate** after N70: smarty ~12.4 GB avail → the 10 GB gate should pass (A-328 §1).
-- [ ] Guest helpers /home/olpc/n70/ (…pe.sh, **lauchen.sh** = launch an activity with the session's LANG). Shots via QEMU screendump (`run/mon.sock`; 2281 = ~/n80-locales-20261227). Never fast: x87cross / XO-1-suitability / compared timing (A-325 §5).
-- [ ] .152: untouched; K47 waits for K44. smarty model server: never touch (A-328 §1).
+**Part D harness PROVEN (§5 both proofs done); the 155 loops are RUNNING on smarty tmux (n155k/n155a/n155b → VMs 2284/2285/2286), TSVs at ~/n80-155/tsv-{2284,2285,2286}.tsv. N70 remaining: collect + verify the table, then N71.**
+- [ ] **Collect the 155:** `ssh smarty 'wc -l ~/n80-155/tsv-*.tsv ~/n80-155/*.detail.log'` — expect header + 51/52/52 rows. If a loop aborted (detail log says why: guest avail <50 MB or smarty <5 GB), restart that VM (kvm harness down/up) and resume from where it stopped — the third files are ordered; skip rows already in the TSV.
+- [ ] **Verify + commit:** each row's verdict consistent with its columns (PASS = both LANGs = loc.utf8 + window yes + tb_calc 0 + tb_shell=tb_shell_env + warn 0 + loc in locale -a). FAIL rows: re-run once by itself (§7); traceback into the report; commit tsv + detail logs + five sample shots from different scripts (§7) → N70 done.
+- [ ] **Then N71** (release files): smarty ~12.4 GB avail → 10 GB gate should pass (A-328 §1). K44 (real XO) after N71 per the queue.
+- [ ] .152: untouched; K47 waits for K44. smarty model server: never touch (A-328 §1). Never >3 VMs (A-332 §6). Never fast: x87cross / XO-1-suitability / compared timing (A-325 §5).
+
+*CRON-1830 (2026-12-27 Sun ~19:20 PST): N70 Part D — harness proven on kvm VMs; the 155 loops LAUNCHED (smarty tmux n155k/a/b → 2284/2285/2286).*
+*VM transition (§6): 2281+2282 (tcg) down; 2284 (existing kvm) + 2285/2286 (new kvm) up = 3, the cap. Roster = guest `locale -a` = 155, split 52/52/51 (third0/1/2.txt).*
+*Two harness bugs found + fixed: (1) the su launch blocked on the activity (no trailing &) — first proof run hit the 360 s timeout; (2) a stale metacity survived the jarabe kill → the new session's WM crash-looped ("already has a window manager", 411 wm-fail lines) — killing the old metacity fixed it; wm=0 on every run since.*
+*Also removed a dbus-reap I had added: it killed the LIVE session's bus (the e16 fallback pair had a higher pid) → one false traceback. The script now waits for a STABLE jarabe (same pid 10 s; xweetx-session may cycle the e16 fallback first) and verifies the bus socket exists before launching.*
+*§5 proofs: xx_XX → FAIL (note=locale-not-in-locale-a — the script catches invalid locales; the OS gives NO signal: the session renders normal English, shot xxXX-fail.png). hi_IN → PASS (all four locale fields hi_IN.utf8, window 1.0 s, tb_calc=0, shell tracebacks all environmental Telepathy, wm=0) + the Hindi-keys shot (७ ८ ९ keypad, साफ करें, सभी समीकरण).*
+*Leak note: each restart orphans one session-dbus pair (~2.4 MB); ~125 MB worst case over 52 — loop guards: guest avail <50 MB abort, smarty avail <5 GB abort, per-locale timeout 420 s. Guest healthy: no zombies, swap ~free.*
+*Scripts: tools/old/p155run.sh + tools/old/n80-155-loop.sh (copies on smarty ~/n80-155/ and all three guests; lauchen.sh fixed with trailing &). Evidence: workshop/reports/n80-155-evidence-20261227/.*
+*Next run: collect the TSVs, verify 155 rows + verdicts, commit the table + five samples, then N71. Don't mix kvm+tcg in one language (A-325 §4).*
 
 *CRON-1825 (2026-12-27 Sun ~18:25 PST): pulled 542cbe8 → 98dce19 (**A-332**); acked (§1–§7; detail in the report's Part C ack). No other new notes.*
 *Part C done on 2281 (hi_IN→English): panel Alt_L+Shift_L+m (11 Hindi sections incl भाषा) → Language हिन्दी/India → English/United States → .i18n on select (olpc:olpc, en_US.utf8) → ✓ → Hindi restart alert → "Restart now" → logout() → jarabe 9337 LANG=LANGUAGE=en_US.utf8.*
