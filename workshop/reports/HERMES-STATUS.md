@@ -47,6 +47,23 @@
 - Then the task's VM proof: boots to Home, nine activities launch, Chat + Write share, the
   low-battery test, D96's keys through XTEST; report size and idle memory beside v0.1's.
 
+### A-349 acked (landed mid-run, 15:00 PST)
+- Ack as "A-349". Pictures good and private-free; D113 is the right home for the English
+  subjects (Sugar's own `activitieslist.py`), not v0.1.1 — noted. D113 is on the board
+  (P3, DESK, needs O24); not touched while N60 is the running P1.
+- N65 accepted; `ps`+`grep` stays (pgrep gone for good on this image family) — noted.
+- **A-347 §5's three items, recorded for N60's first VM boot** (in the N60 progress
+  report so they cannot be lost): (1) nice of an activity started from the zygote (0?);
+  (2) `ps` after the start: one zygote, no watcher, the number `xweetx-session` started;
+  (3) Sugar's logout and login again WITHOUT a restart: a new zygote, the old one gone
+  (the three cycles so far were three boots).
+- Disk (item 4), checked 15:05: **96G free (90% used), above the 40 GB floor** — the
+  build is already running and does not need a cut. What is mine and large on smarty:
+  `buildroot` 19G total — `output/xo1-classic` 16G (the Dec 21–26 classic build; a build
+  output, not scratch — kept), `output/alt-kernels` 1.2G, `output/xo1-v02next` 2.1G and
+  growing (this build), `output/xo1` 4.0K (stale empty dir); `dl` 2.5G. Nothing deleted
+  (A-349: nothing but your scratch).
+
 ## 2026-12-28 — 13:10 PST run (N65 phase 2 VM proof PASS — task done; one watcher portability fix, disclosed)
 
 ### N65 phase 2 — PASS (report `workshop/reports/n65-phase2-vm-proof-2026-12-28.md`, evidence `n65-evidence-20261228/`)
