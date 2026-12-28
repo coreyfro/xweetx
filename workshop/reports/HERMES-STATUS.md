@@ -4,26 +4,24 @@ Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`
 
 ## For the owner
 
-- **.152 did not answer at CRON-0250 (12-28 ~02:55 PST)**: ping 100% loss, ssh "No route to host" — it was
-  back in the system 12-27 morning, so it looks powered off or off the network now. Still down at 04:08:03 PST this run (two
-  retries, times from `date`); every run retries at the start (A-339 §8). K44 waits for it; a look at power/Wi-Fi on the bench XO would bring it
-  back. Nothing else is held.
+- **.152 (the bench XO-1) is still unreachable** — ping 100% loss, ssh "No route to host"; retried at
+  04:50:45 PST this run (third consecutive run down, ~02:55→05:10 PST). It was up 12-27 morning, so it looks
+  powered off or off the network. **A look at power/Wi-Fi on the bench XO would bring it back** — K44 (and K47/K45)
+  are ready and wait only on this. Nothing else is held.
 - **K44 is ready to run the moment .152 answers** — release files final (sums in
   `workshop/reports/n71-v0.1.1-release-report.md` § CRON-2300); per A-338 no owner is needed for K44.
-- smarty `/tmp` cleanup done (667 M used at CRON-2300 start; A-337 honoured — all agent scratch is
-  on disk under `~/scratch/`). The old `smarty-audit.md` findings are superseded.
+- smarty `/tmp` cleanup done (A-337 honoured — all agent scratch is on disk under `~/scratch/`).
 
-## Resume here (CRON-0251, 2026-12-28 Mon — A-339 acked; D96 reworked: udev rule staged, patches on hold)
+## Resume here (CRON-0252, 2026-12-28 Mon — A-340 acked; D96 VM proof done, both on-hold patches needless)
 
-**Acked: A-339.** .152 down (ssh "No route to host" 03:52:05 + 04:08:03 PST) — K44 waits; retried per A-339 §8.
-- [x] **D96 reworked per A-339 (stays open)**: the keys die in the kernel — atkbd's set-2 table has no entry for
-  search/fn+search/overlay/gear (0xf9/0xf8/0xee/0xe4/0xd6 → UNKNOWN → dropped, no EV_KEY); frame (0xdd) →
-  KEY_COMPOSE 127 → X 135, not X 147. Verified from the 6.18.70 source + our 12-06 serial log (6.18.60-olpcmodern).
-  Fix = one udev rule, staged: patches/v0.2/files/90-olpc-xo1-own-keys.rules — eudev 3.2.14 keyboard builtin
-  confirmed in the built udevadm/udevd (all five names present); EVIOCSKEYCODE reaches atkbd (it exports its
-  table). The GDK VoidSymbol parser bug is real but secondary — kept as an upstream note.
-- [x] **The two D96 patches moved to patches/v0.2/on-hold/** (sugar3/0015 + toolkit 0001): N60 reads patches/v0.2/
-  as a second patch folder and buildroot applies every <pkg>/*.patch there; on-hold/ is not a package → skipped.
-  README + D96 report + D92 table corrected (A-339 §7).
-- Next: D96 §5 VM keymap check (xprop/xmodmap on a VM with our image — do X 147/220 carry XF86MenuKB/XF86WebCam?)
-  → decides the patches' fate; then N73 (v0.2 file-lists, BUILD, 1 h). K44 the moment .152 answers.
+**Acked: A-340.** .152 still down (04:50:45 PST) — K44 waits; retried per A-339 §8.
+- [x] **D96 VM proof complete on d96vm (A-340).** The corrected `ATTRS{name}` rule **matches and applies**:
+  EVIOCGKEYCODE readback (ioctl `0x80084504`) shows all six remaps live (f9→212 camera, dd→139 menu, f8/ee/e4/d6),
+  F9/F11 untouched. Earlier `[Errno 22]` was a wrong-ioctl probe bug, not the device.
+- [x] **§5 keymap check: the two on-hold patches are needless.** Image map gives X 147=XF86MenuKB, 220=XF86WebCam →
+  Sugar's shipped table already binds them. Both stay in `patches/v0.2/on-hold/`, out of v0.2; parser bug = upstream note.
+- [x] **§6 frame key delivered + handled** (XTEST 147 changes the screen from a stable baseline). Two caveats, both
+  environmental: QEMU `sendkey menu` injects nothing (keycodemapdb has no AT-set2 map for menu — a QEMU gap, not our
+  fix), and the guest was on Sugar's first-boot intro wizard (cleared with the o12 tools). Details:
+  `workshop/reports/d96-xo1-keys-2026-12-28.md` § VM proof.
+- D96 stays open for on-device confirmation (K44). Next: **N73** (stop shipping Buildroot `.files-list*` in v0.2, BUILD, 1 h).
