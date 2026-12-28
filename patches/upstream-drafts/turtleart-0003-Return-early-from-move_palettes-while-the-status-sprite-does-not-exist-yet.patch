@@ -1,0 +1,36 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Mon, 28 Dec 2026 04:28:49 +0000
+Subject: [PATCH] Return early from move_palettes while the status sprite
+does not exist yet
+
+A right-to-left window scrolls once at startup, before _setup_misc has
+created the status sprite, and the scroll handler reached move_palettes:
+
+  AttributeError: 'NoneType' object has no attribute 'move'
+  (TurtleArtActivity.py adjust_palette -> tawindow.py move_palettes)
+
+Seen in ar_EG and he_IL during the v0.1.1 language test (A-316); the
+activity still finished normally, but the traceback lands in its log.
+status_spr is None until _setup_misc runs, and palette_views is still
+empty at that point, so there is nothing to move yet: return early
+while the sprite does not exist. Later scrolls move the palettes and
+the sprite as before.
+---
+ TurtleArt/tawindow.py | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+--- a/TurtleArt/tawindow.py
++++ b/TurtleArt/tawindow.py
+@@ -996,6 +996,11 @@
+ 
+     def move_palettes(self, x, y):
+         ''' Move the palettes. '''
++        if self.status_spr is None:
++            # A right-to-left window scrolls once at startup, before
++            # _setup_misc has created the status sprite (A-316). Nothing
++            # has been moved yet; later scrolls move palettes and sprite.
++            return
+         for palette in self.palette_views:
+             palette.move(x, y)
+ 

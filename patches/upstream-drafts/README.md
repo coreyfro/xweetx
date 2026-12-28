@@ -411,6 +411,48 @@ message before sending.
 **Status:** DRAFT — not sent, no Signed-off-by; the placeholder identity must
 be replaced by the owner (see "Sending procedure" below).
 
+## D107: the two activity faults from the language test (2026-12-27, A-316)
+
+### turtleart-0003-Return-early-from-move_palettes-while-the-status-sprite-does-not-exist-yet.patch
+
+**Recipient:** sugarlabs/turtleart-activity (`TurtleArt/tawindow.py`, `move_palettes`).
+**Why:** a right-to-left window scrolls once at startup, before `_setup_misc` has
+created the status sprite, and `move_palettes` called `self.status_spr.move()`
+on the None: `AttributeError: 'NoneType' object has no attribute 'move'`
+(TurtleArtActivity.py `adjust_palette` → tawindow.py `move_palettes`). Seen in
+ar_EG and he_IL during the v0.1.1 language test (A-316); the activity still
+finished normally, but the traceback lands in its log. `palette_views` is still
+empty at that point, so the early return loses nothing; later scrolls move the
+palettes and the sprite as before.
+**Provenance:** byte copy of `patches/v0.2/sugar-activity-turtleart/0003-Return-early-from-move_palettes-while-the-status-sprite-does-not-exist-yet.patch`
+(staged for v0.2 per A-251/D96; v0.1's recipe never reads that folder).
+**Verification (2026-12-27):** applies clean (`patch -p1`, no fuzz, no warnings)
+on top of v220 with `package/sugar-activity-turtleart/0001` and `0002` applied
+(the real build order). `tools/qol/test-move-palettes-startup-scroll.py`: 3/3
+on the patched source; the unpatched v220 fails the startup-scroll check with
+exactly the A-316 AttributeError.
+**Status:** DRAFT — not sent, no Signed-off-by; the owner sends.
+
+### calculate-0002-Fix-the-Arabic-and-Kannada-digit-tables.patch
+
+**Recipient:** sugarlabs/calculate-activity (`numerals.py`).
+**Why:** two table faults, both found by the v0.1.1 language test (A-316). The
+ar_* locales used one mixed table — 2 and 3 the Arabic-Indic signs (U+0662,
+U+0663) but 0, 1 and 4 to 9 the Persian signs (U+06F0, U+06F1, U+06F4..U+06F9)
+— so a child in Egypt, who writes U+0660..U+0669, had most of what was typed go
+unrecognised (ar_EG, ar_SA), and fa_IR was broken for 2 and 3. ar_* now uses
+U+0660..U+0669 and fa_IR keeps U+06F0..U+06F9. And the Kannada table held
+Telugu signs for 1, 4, 8 and 9 (U+0C67, U+0C6A, U+0C6E, U+0C6F); they are now
+the Kannada signs U+0CE7, U+0CEA, U+0CEE and U+0CEF.
+**Provenance:** byte copy of `patches/v0.2/sugar-activity-calculate/0002-Fix-the-Arabic-and-Kannada-digit-tables.patch`
+(staged for v0.2 per A-251/D96).
+**Verification (2026-12-27):** applies clean on top of v47 with
+`package/sugar-activity-calculate/0001` applied (the real build order).
+`tools/qol/test-numerals-digit-tables.py`: 13/13 on the patched source — every
+sign 0-9 both ways for ar_EG, ar_SA, fa_IR, kn_IN, plus hi_IN, ta_IN, ml_IN and
+the ASCII default — and the unpatched v47 fails 8 of the 13.
+**Status:** DRAFT — not sent, no Signed-off-by; the owner sends.
+
 ## Sending procedure (for the owner)
 
 Nothing in this directory is ever sent by the agent (D15 / A-83). When the
