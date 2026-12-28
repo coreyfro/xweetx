@@ -1,0 +1,27 @@
+# The XO-1's own keys (D96 / A-339).
+#
+# The XO-1's search, frame, overlay, gear and fn+search keys send scancodes the
+# kernel's atkbd driver does not know (6.18: search 0xf9, fn+search 0xf8,
+# overlay 0xee/0xe4, gear 0xd6 -- all ATKBD_KEY_UNKNOWN). atkbd drops them with
+# "Unknown key pressed (translated set 2, code 0xf9)" before X ever sees them
+# (our own serial log, 2026-12-06, kernel 6.18.60-olpcmodern-k618d). OLPC OS
+# named them with a DMI-matched hwdb rule the XO-1 (no DMI) never got -- the
+# same story as the sun keys (patches/global/sugar3/0009). Name them here by
+# device instead: atkbd exports its keycode table (input_dev->keycode), so the
+# udev keyboard builtin's EVIOCSKEYCODE rewrites it and the next press is
+# reported as the key named below.
+#
+# Codes are atkbd's internal translated codes, verified against the 6.18.70
+# source: search/fn+search/overlay/gear map to 0 (ATKBD_KEY_UNKNOWN) and are
+# dropped; frame (0xdd) maps to KEY_COMPOSE (127, X keycode 135) -- not the
+# KEY_MENU (139, X 147) Sugar's table binds. F9-F12 (0x43, 0x57, ...), the grab
+# keys, the game keys and the rotate button keep their table entries (Q3).
+#
+# eudev 3.2.14 ships the keyboard builtin (checked: udev-builtin-keyboard.c is
+# compiled into the built udevadm/udevd; the names camera, sound, menu, chat
+# and kbdillumtoggle are in its key table). No helper needed.
+#
+# Not a patch: install as /lib/udev/rules.d/90-olpc-xo1-own-keys.rules in the
+# v0.2 image (N60). Details: workshop/reports/d96-xo1-keys-2026-12-28.md.
+
+SUBSYSTEM=="input", KERNEL=="event*", ENV{NAME}=="AT Translated Set 2 keyboard", ENV{KEYBOARD_KEY_f9}="camera", ENV{KEYBOARD_KEY_f8}="sound", ENV{KEYBOARD_KEY_dd}="menu", ENV{KEYBOARD_KEY_ee}="chat", ENV{KEYBOARD_KEY_e4}="chat", ENV{KEYBOARD_KEY_d6}="kbdillumtoggle", RUN{builtin}+="keyboard"
