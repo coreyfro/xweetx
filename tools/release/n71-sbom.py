@@ -65,19 +65,28 @@ for r in rows:
         "source_sha256": sha,
     })
 
+build = {
+    "image_file": "beetx-v02chat-xo1.img",
+    # The release image may be a licence cut of the build image (A-336 item
+    # 2): XW_IMAGE_SHA256 then names the cut, XW_IMAGE_NOTE says so.
+    "image_sha256": os.environ.get(
+        "XW_IMAGE_SHA256",
+        "f712fb9e808f19d4cadf8208d4099ef474336214a53ac4ebfd29a15f311b6681"),
+    "preserved_dir": "output/sdimage-v02chat-8595f162",
+    "buildroot_output": "xo1-v02chat",
+    "source_commit": "8595f162afbd426a07cb8f3a0ebe689e9e19a84a",
+    "legal_info": "output/xo1-v02chat/legal-info (manifest.csv = target packages; host-manifest.csv = host tools, not shipped)",
+    "update_file": "xweetx-v0.1-to-v0.1.1-update.tar.gz (v0.1 -> v0.1.1; see README-v0.1.1-update.txt)",
+}
+note = os.environ.get("XW_IMAGE_NOTE")
+if note:
+    build["image_note"] = note
+
 sbom = {
     "format": "beetx-xweetx-v0.1.1-sbom",
     "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     "product": "BEETX/XWEETX v0.1.1 for OLPC XO-1",
-    "build": {
-        "image_file": "beetx-v02chat-xo1.img",
-        "image_sha256": "f712fb9e808f19d4cadf8208d4099ef474336214a53ac4ebfd29a15f311b6681",
-        "preserved_dir": "output/sdimage-v02chat-8595f162",
-        "buildroot_output": "xo1-v02chat",
-        "source_commit": "8595f162afbd426a07cb8f3a0ebe689e9e19a84a",
-        "legal_info": "output/xo1-v02chat/legal-info (manifest.csv = target packages; host-manifest.csv = host tools, not shipped)",
-        "update_file": "xweetx-v0.1-to-v0.1.1-update.tar.gz (v0.1 -> v0.1.1; see README-v0.1.1-update.txt)",
-    },
+    "build": build,
     "package_count": len(packages),
     "packages": packages,
 }
