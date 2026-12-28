@@ -97,6 +97,8 @@ else:
               " ".join(f"{k}={'on' if v else 'off'}" for k, v in wires.items()) or "not readable")
         show(text)
         life = bool(text) or any(wires.values())
+if life:
+    print("(our image has a root shell on this cable, silent until Enter; only if it is surely our system: HERMES-START.md)")
 print("NETWORK LOST: the XO is on, use the cable" if life else
       "NO SIGN: off, hanging, quiet, or the cable is out (not proven down)")
 sys.exit(3 if life else 4)

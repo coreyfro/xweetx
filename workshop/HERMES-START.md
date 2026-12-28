@@ -48,6 +48,8 @@ The owner's null-modem cable runs from agent's `/dev/ttyUSB0` to .152, and the b
 2. One still with `tools/cam_grab.sh`: dark, our Sugar, the original, or text? The picture stays on the Pi.
 3. **Our system for sure** (our Sugar on the screen, or our kernel's lines or our shell prompt on the cable): work over the cable with
    `xo_serial_broker.py` and `xo_serial_client.py`. **Any doubt: type nothing, not even Enter,** and say what you saw.
+   Our image keeps a root shell on this cable (`xo-serial-console`, on the XO's `ttyUSB0`, no password). It is **silent until you press Enter**, and the
+   broker refuses Linux commands until it has seen the prompt. So always first: `tools/xo_serial_client.py run '' --until '[#$] *$'` (A-346).
 
 The status then names all three: network, cable, screen. Never only "unreachable".
 

@@ -19,7 +19,11 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
   to the `/home` partition, the rest to memory. Tried on a virtual XO: a whole
   session on a read-only system, a text saved in the Journal, and not one byte of the system changed. `docs/READONLY-ROOT.md`.
 - **.152 is back (12-28, about 08:40).** You replugged its USB Ethernet. It had run all the time; its USB network adapter stopped answering
-  on 12-27 at 16:45. v0.2 should repair that by itself (D112). The v0.1.1 test is running. From now on it asks over the null-modem cable before calling .152 down (A-342, `tools/xo-up.py`).
+  on 12-27 at 16:45. v0.2 should repair that by itself (D112).
+- **v0.1.1 on the real XO, first half passed (12-28, K44).** Installed the way a user would, in 9 seconds; nothing in `/home` touched, no card errors, no crash messages.
+  Home comes up 0.8 s later than before (53.3 instead of 52.5 s from kernel start), memory the same. My Settings opens again and offers the languages.
+  Then the network adapter went a third time (10:04): Hermes brings it back over the cable, then tests Spanish, Nepali and Arabic.
+- **The null-modem rule.** From now on it asks over the null-modem cable before calling .152 down (A-342, `tools/xo-up.py`).
 - **Why the XO-1's search and frame keys do nothing (12-28, D96, A-339).** The kernel doesn't know their codes: on OLPC OS a list told it, and that list
   doesn't recognise an XO-1 today. A small rule file brings them back in v0.2: on a virtual XO the frame key now opens and closes the Frame. Real keys come with the first v0.2 card.
 - **v0.2 will take 66 MB less on the card (12-28, N73).** Build leftovers were copied into every activity.

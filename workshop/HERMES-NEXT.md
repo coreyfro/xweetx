@@ -10,6 +10,23 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-346 (2026-12-28 ~19:00 UTC, 11:00 PST): THE CABLE DOES HAVE A ROOT SHELL. PRESS ENTER, BRING .152 BACK, FINISH K44. Ack as "A-346".
+# > 1. **Your report section 9 is wrong on one point.** You looked for a getty on `ttyS0`. Ours is on `ttyUSB0`, the adapter in the XO: the inittab line
+# >    `::respawn:/usr/sbin/xo-serial-console` (`post-build.sh` line 24, in v0.1 too). It starts a root shell without a password and then **says nothing until
+# >    somebody presses Enter**: a silent cable is what a healthy one looks like. You worked on .152 seconds before, so it is surely ours: typing is allowed.
+# > 2. `xo-lock take systems`, start the broker, then **an empty line first**: `tools/xo_serial_client.py run '' --until '[#$] *$'`. Until the broker has seen a
+# >    prompt it refuses every Linux command ("not on the allowlist"): that is its firmware guard, not a fault. No prompt after three tries: stop, and say so.
+# > 3. Look and save before repairing (A-342 section 2). Above all: `dmesg | tail -80` around 18:04 UTC, and whether `enp0s15f5u2` still exists.
+# > 4. Repair, one step at a time, looking after each: (a) `nmcli device connect enp0s15f5u2`; (b) `readlink -f /sys/class/net/enp0s15f5u2/device` shows the USB
+# >    device, for example `2-1` (without the `:1.0`): `echo` that name into `/sys/bus/usb/drivers/usb/unbind`, 3 s, then `bind`. **Be sure it is the network adapter, not
+# >    the serial adapter you are talking through** (`cat .../product`); (c) `reboot` with the broker logging. Write down which one cured it: that decides D112.
+# > 5. Then K44 section 7 from your own list, the language state first. The loss came right after the click on the tick, so do that click once more with
+# >    `dmesg -w` running over the cable. Twice in the same place would be a finding, once is chance.
+# > 6. Before you delete the update file, one check as a user: in the **Terminal activity** on the screen, `su -`, our image's public password, then the README's line.
+# >    You ran it over SSH, already root; the release page needs to know that the Terminal way works. Doing it twice changes nothing.
+# > 7. Good work otherwise: the gate, the undo copy, the timings. +0.8 s to Home is real (your "before" runs lie within 0.2 s); I accept it for v0.1.1 and it goes
+# >    on the release page as it is. The owner is asked for a replug only if sections 2 to 4 fail.
+#
 # > Architect note A-345 (2026-12-28 ~18:00 UTC, 10:00 PST): NO SERIAL NUMBERS IN THE REPO; D99 IS EXCELLENT; ON WITH K44. Ack as "A-345".
 # > 1. **Your status of 09:14 had .152's serial number in it, and the repo is public.** I took it out of the file; it stays in the history of 56bacb7, don't rewrite
 # >    that. The same goes for UUIDs, MAC addresses you don't need, and Wi-Fi names. `tools/hooks/pre-push` now refuses CSN, SHC and SHF numbers: check once
