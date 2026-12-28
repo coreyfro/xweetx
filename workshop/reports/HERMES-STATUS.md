@@ -6,13 +6,15 @@ Newest on top; one entry per run, at most 15 lines (rules: [`../HERMES-START.md`
 
 - smarty check done: 6 things, about 8.4 GB. Read it: `ssh agent cat smarty-audit.md` — biggest: ~6.1 GB of old task temp dirs in /tmp (that is RAM; nothing was stopped — the stop commands are in the file, your call).
 
-## Resume here (CRON-2140, 2026-12-27 Sun ~22:1x PST)
+## Resume here (CRON-2230, 2026-12-27 Sun ~23:00 PST)
 
-**N71 (release files) — RELEASE FILES ASSEMBLED + REPORT WRITTEN (`workshop/reports/n71-v0.1.1-release-report.md`). Trial-VM refinements + §6 typing test pending; then K44.**
-- [x] `release-v0.1.1/` + `release-v0.1.1-upload/` + SHA256SUMS: image.xz 88.9 MB (288f040f…), update.tar.gz 8.9 MB (25f9f707…), source.tar 1.9 GB (e30fea1c…), sbom.json (8df3f223…). Commit 8595f162; image .img sha f712fb9e….
-- [x] Update tar §3-verified (2938 updates + 341 newdirs + README = 3280; usr 3277 / etc 2; no shadow|passwd|group|home|root|var|ssh|.files-list*; owner root). §5 scan clean. Source archive = git archive 8595f162, no workshop/ leak (docs/HERMES-* are 216-byte "Moved" tombstones).
-- [ ] §4 trial VM (n71-trial up, kvm :2290): nine activities + Calculate + Spanish locales + df-after (28%) verified. PENDING: Spanish through the panel, changed-password-still-works (throwaway not recorded), df-before.
-- [ ] §6 typing test (Write, Spanish) 10 min; memory/time-to-Home "not done" (K44). Then K44 (real XO) → O24. .152 untouched; K47 waits. Never >3 VMs (A-332 §6).
+**N71 (release files) — COMPLETE: files assembled + §4 trial VERIFIED on a faithful v0.1 VM. Next: K44 (real XO, .152) — needs the owner's machine.**
+- [x] `release-v0.1.1/` + `-upload/` + SHA256SUMS: image.xz 88.9 MB, update.tar.gz 8.9 MB (25f9f707…), source.tar 1.9 GB, sbom.json. Commit 8595f162. §3/§5 verified (prior run).
+- [x] §4 trial re-run on a faithful v0.1 VM (n71-trial2, :2291): throwaway password → update applied (sha verified) → reboot → **PASSWORD_LOGIN_OK**, shadow unchanged, df 349.5M→374.9M (fits), 12/12 removed-files survive, 9 activities + Sugar rendering + es locales. Report §4 corrected.
+- [ ] §6 typing test (Write, Spanish) — optional (covered by the 155-loop); memory/time-to-Home = K44.
+- [ ] **K44** (real XO, .152): [CHECK] Spanish/Nepali/Arabic + update steps + memory/time-to-Home. Needs the owner's .152 (back in our system 12-27). .152 untouched until then; K47 waits. Never >3 VMs (A-332 §6).
+
+*CRON-2230 (2026-12-27 Sun ~23:00 PST): N71 §4 re-verified + corrected. The prior run's n71-trial (:2290) was disqualified — its rootfs was a fresh v0.1.1 build (all 12 removed.txt files absent) and its root hash was the untouched default, so the "changed-password-still-works" line was false. Stopped it + the idle n80-155b (:2286); synced the smarty mirror (~/Build/Apps/xweetx) to bc5656b via bundle. Built a faithful v0.1 trial (n71-trial2, :2291) from sdimage-v02chat-c3031f8f (v0.1 rootfs + boot.vfat, seeded home, VAR618 kernel); confirmed v0.1 (12 removed.txt present). Set a throwaway root password (hash changed, pre-update password login OK), applied the release update tar (sha256 25f9f707… verified host+guest, UNPACK_OK, shadow unchanged, 12/12 removed-files survive), rebooted (genuine), **post-reboot throwaway password login = PASSWORD_LOGIN_OK**, shadow intact, df 349.5M/25%→374.9M/27% (fits), 9 activities + Sugar rendering (screenshot menu.ppm) + es locales present. Report §4 corrected. VMs up: n80-155a (:2285, not started by this run) + n71-trial2 (:2291). Next: K44 (real XO, .152).*
 
 *CRON-2140 (2026-12-27 Sun ~21:40 PST): no new architect notes (A-335 already acked by 0d7949f). Took over the previous run's N71 (it hit max-iterations mid-trial; the n71-trial VM was left running, taken over per A-313). Built the update tar (2073 files + 865 links + 341 newdirs, §3-verified), ran the §5 scan (no keys; @gmail/BEGIN-PRIVATE are false positives, documented). Trial VM: nine activities + Calculate verified; Spanish/password/df-before pending. Committed the N71 release tooling.*
 
