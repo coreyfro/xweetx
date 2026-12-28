@@ -5,10 +5,10 @@
 the image's own `/etc/inittab` forces root r/w at boot (`::sysinit:/bin/mount -o remount,rw /`),
 which is the single blocker; with that one line commented out **in a throwaway copy**, the whole
 system — session, first-boot wizard, Write incl. journal save, clean shutdown — runs on a read-only
-root with **zero writes to the root disk** (sha256 identical before/after). Remaining: a real Wi-Fi
-join (needs `.152` or a Wi-Fi-emulated guest) and the architect/owner decision on the design below.
-This is a design/analysis deliverable for architect review (rule 12); the board row stays **open** —
-nothing here changes the image yet.
+root with **zero writes to the root disk** (sha256 identical before/after). The architect has now
+ruled (A-344, 2026-12-28 — see *Architect decisions*): five design points decided, boot-ro method
+confirmed. Remaining: a real Wi-Fi join (needs `.152` or a Wi-Fi-emulated guest) and implementation
+of the decided layout. The board row stays **open** — nothing here changes the image yet.
 
 **Task (D99, owner 2026-12-24: "explore an immutable system"):** list every file on the root (not
 `/home`) that changes over first boot, second boot, joining Wi-Fi, using and closing Write, and
@@ -98,7 +98,7 @@ the reliable per-boot list; the one-time artifacts above were confirmed by direc
 | NM saved connections (`…/system-connections`) | **bind-mount** `/home/.system/nm-connections` | Wi-Fi networks persist |
 | NM runtime state (`/var/lib/NetworkManager`) | **tmpfs** | leases/state are per-boot; saved conns live in system-connections |
 | seedrng (`/var/lib/seedrng`) | **tmpfs** | RNG seed need not persist; `--skip-credit` is designed for image replication |
-| S49sshkeys (`/root/.ssh/authorized_keys`) | **decide with architect** | dev-access key path; on a production card this is how operator keys arrive. If kept, bind-mount `/root/.ssh` |
+| S49sshkeys (`/root/.ssh/authorized_keys`) | **tmpfs — A-344 §2d** | decided: S49sshkeys fills it from the card at every boot; nothing to persist on root |
 | XKB compiled (`/usr/share/X11/xkb/compiled`) | **tmpfs** | recompiled each boot anyway; nothing to persist |
 | xo-log (`/var/lib/xo-log`), `/var/log/*` | **tmpfs** (or log to `/home`) | logs |
 | S03xo-kernel (`xo-kernel tidy/guard`) | leave | writes `/boot` (separate partition), not root |
@@ -124,12 +124,36 @@ tmpfs -> /usr/share/X11/xkb/compiled
 tmpfs -> /var/log  /var/lib/xo-log
 
 # gate
-S49sshkeys — architect to decide (production operator-key path vs dev-only)
+S49sshkeys — tmpfs per A-344 §2d (S49sshkeys fills it from the card at every boot)
 # and FIRST of all: remove or gate /etc/inittab line 18 (::sysinit:/bin/mount -o remount,rw /)
 # — proven 2026-12-28 to be what flips root back to r/w after the kernel mounted it ro
 ```
 
 That is **five bind mounts** plus a handful of tmpfs entries — no overlay, as D99 asks.
+
+## Architect decisions (A-344, 2026-12-28) — these rule; they amend the proposal above
+
+- a. **`/etc/shadow`: symlink into `/home/.system/auth/` — NOT a bind mount.** BusyBox `passwd`
+  writes `shadow+` beside the file and renames it over the old one; a rename onto a bind-mounted
+  file fails (EBUSY), but busybox follows a symlink first (`libbb/update_passwd.c`). Only shadow —
+  not `/etc/passwd` (so the proposal's line for the pair is superseded). Prove it when
+  implemented: change the password, reboot, log in. Open question to answer there: what happens to
+  root's login when `/home` fails to mount?
+- b. **seedrng: keep — state in `/home/.system`** (supersedes the tmpfs line above). A seed lost
+  at every boot does nothing; carrying it over is its whole purpose. This also explains the ro-boot
+  `seed.credit` failure: it wanted to update its credit file on the ro root.
+- c. **`/var/lib/NetworkManager`: keep** (supersedes the tmpfs line above). `timestamps` decide
+  which known Wi-Fi is tried first; `secret_key` keeps addresses stable.
+- d. **`/root/.ssh`: tmpfs.** S49sshkeys fills it from the card at every boot anyway — closes the
+  table's "decide with architect" row.
+- e. **xo-log: keep, with a size limit** (the .152 network loss was just diagnosed from exactly
+  this log); **`/var/log` itself: tmpfs** (half of the proposal's line 124 stands, the other half
+  is reversed).
+- **Method confirmed (§3):** "Busy" on a live remount is normal; the real test is booting a copy
+  with `ro` on the kernel line and the inittab remount line taken out — which is what the *Boot-ro
+  empirical test* below did, before this note arrived. **Still to check on a ro boot:**
+  S01growhome's marker, `/etc/resolv.conf` (after a network change), `/etc/localtime` (after a
+  time-zone change in the settings), and the sound state at shutdown.
 
 ## Boot-ro empirical test (2026-12-28 — the crux, done)
 
@@ -188,7 +212,7 @@ cosmetic fixes worth bundling.
 2. **Wi-Fi join.** The VM has **no wireless hardware** (virtio-net is wired eth0), so a real join is
    not possible in QEMU. Characterised instead: saved connections land in
    `/etc/NetworkManager/system-connections/` (currently empty). A real join test needs the `.152` card
-   or a Wi-Fi-emulated guest. *(.152 unreachable 7 runs running — owner action.)*
+   or a Wi-Fi-emulated guest. *(.152 is back since 12-28 ~08:40 PST — A-343; K44 runs on it.)*
 3. ~~**Write activity.**~~ **DONE 2026-12-28** — Write launched, typed into, closed on the ro root;
    Journal datastore saved the object to `/home`; zero root writes (sha256 proof above).
 4. ~~**Shutdown.**~~ **DONE 2026-12-28** — rcK captured on the ro root (only the seedrng line fails);
