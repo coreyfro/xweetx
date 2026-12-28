@@ -111,16 +111,24 @@ case "$XWEETX_DISPLAY" in
     ;;
 esac
 
-# N25/v02zy: the WP-13 activity zygote, if this image ships one
-# (package/sugar-zygote). Started once, as the session user, before the first
-# session: it preloads sugar3 + GI so every activity launch forks a warm child
-# instead of paying the import cost (D26 proof, nine activities ALL-PASS).
-# Not supervised: if it dies, the sugar-activity3 client falls back to a normal
-# launch per miss -- that fallback IS the error path. Flavours without the
-# package skip this block untouched (the starter file simply isn't there).
-# S90 stop kills all user processes, which takes the zygote down with the
-# session (its handler unlinks the socket on the way out).
-if [ -x /usr/bin/sugar-zygote ]; then
+# N25/v02zy + N65: the WP-13 activity zygote, if this image ships one
+# (package/sugar-zygote). Started once per boot by sugar-zygote-watch, AS THE
+# SESSION USER, AFTER Home is up (N65, A-264/A-267): the watcher waits for
+# jarabe's frame window (Home drawn) and for the CPU to idle a few seconds,
+# captures jarabe's environment (zygote 0.3 reads language/scaling/fonts once
+# at its own start -- without Sugar's own environment the first launch misses
+# and the daemon restarts itself), retires a previous session's zygote (fonts
+# are read once), then starts /usr/bin/sugar-zygote at nice 10, with a time
+# limit so it starts anyway. Before N65 this script started the starter right
+# here, before the first session, and the preload competed with Home for the
+# one CPU (K42 measured it). Until the zygote listens, launches take the
+# normal path (the client's contract -- that fallback IS the error path).
+# One watcher at a time (flock); it never holds the session up (backgrounded,
+# the loop below does not wait for it) and never starts twice. S90 stop kills
+# all user processes, which retires the watcher and the zygote together with
+# the session -- which is why the watcher runs as the session user and not as
+# a root orphan. Flavours without the package skip this block untouched.
+if [ -x /usr/bin/sugar-zygote-watch ]; then
   ZLOG=$HOMEDIR/.sugar-zygote.log
   # The log must be writable by the SESSION USER. This block runs as root:
   # a root-side `>> $ZLOG` would create the file root-owned (D28 VM dry
@@ -132,11 +140,15 @@ if [ -x /usr/bin/sugar-zygote ]; then
       chown "$XWEETX_USER:$(id -g "$XWEETX_USER")" "$ZLOG" 2>/dev/null || true
   fi
   if [ -n "$RUNAS" ]; then
-    env HOME="$HOMEDIR" SUGAR_ZYGOTE_LOG="$ZLOG" $RUNAS /bin/sh -c "exec /usr/bin/sugar-zygote >> '$ZLOG' 2>&1" >/dev/null 2>&1 &
+    env HOME="$HOMEDIR" SUGAR_ZYGOTE_LOG="$ZLOG" $RUNAS /bin/sh -c "exec /usr/bin/sugar-zygote-watch >> '$ZLOG' 2>&1" >/dev/null 2>&1 &
   else
-    su -s /bin/sh "$XWEETX_USER" -c "export SUGAR_ZYGOTE_LOG='$ZLOG'; exec /usr/bin/sugar-zygote >> '$ZLOG' 2>&1" >/dev/null 2>&1 &
+    su -s /bin/sh "$XWEETX_USER" -c "export SUGAR_ZYGOTE_LOG='$ZLOG'; exec /usr/bin/sugar-zygote-watch >> '$ZLOG' 2>&1" >/dev/null 2>&1 &
   fi
-  log "started the activity zygote (log: $ZLOG)"
+  log "started the activity zygote watcher (log: $ZLOG)"
+elif [ -x /usr/bin/sugar-zygote ]; then
+  # Mixed image (starter without the watcher): do NOT fall back to starting
+  # the zygote before Home -- that is the very thing N65 retimed away.
+  log "sugar-zygote-watch missing; zygote not auto-started (N65)"
 fi
 
 choice() {

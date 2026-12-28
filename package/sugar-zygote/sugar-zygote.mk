@@ -10,7 +10,12 @@
 # edit them here and do not copy them elsewhere -- a change invalidates the
 # proof and must re-run D26 first. The session starter (sugar-zygote) is
 # new N25 code: idempotent, and its socket formula matches the client's
-# default (/tmp/sugar-zygote-<euid>.sock).
+# default (/tmp/sugar-zygote-<euid>.sock). The session watcher
+# (sugar-zygote-watch, N65/A-267) is first-party session code too -- NOT part
+# of the D26-proven bytes; it retimes WHEN the starter runs (after Home is up,
+# nice 10, jarabe's environment captured) and is proven by the N65 VM proof
+# (3+3 boots, time to Home unchanged; launch before listen works, launch
+# after is a hit), not by D26.
 #
 # The client REPLACES sugar-toolkit-gtk3's two-line /usr/bin/sugar-activity3
 # wrapper (D26: drop-in, same contract -- the shell spawns activities through
@@ -37,6 +42,8 @@ define SUGAR_ZYGOTE_INSTALL_TARGET_CMDS
 		$(TARGET_DIR)/usr/lib/sugar-zygote/zygote.py
 	$(INSTALL) -D -m 0755 $(BR2_EXTERNAL_OLPC_MODERN_PATH)/package/sugar-zygote/sugar-zygote \
 		$(TARGET_DIR)/usr/bin/sugar-zygote
+	$(INSTALL) -D -m 0755 $(BR2_EXTERNAL_OLPC_MODERN_PATH)/package/sugar-zygote/sugar-zygote-watch \
+		$(TARGET_DIR)/usr/bin/sugar-zygote-watch
 endef
 
 $(eval $(generic-package))

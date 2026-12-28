@@ -104,6 +104,25 @@ check "hung probe: watchdog + deadline keep the launcher moving (<8 s)" \
 printf '#!/bin/sh\n[ -f "$FAKEX_READY" ] && exit 0\nexit 1\n' > "$T/fakebin/xset"
 chmod +x "$T/fakebin/xset"
 
+# --- N65: the zygote watcher ships executable and compiles ---
+# The launcher's watcher block is guarded on /usr/bin/sugar-zygote-watch,
+# which a Pi test run does not have, so the block is skipped here; this keeps
+# the shipped file itself honest (a syntax error would silently kill the
+# zygote's deferred start). The behavioural proof (deferred start, time to
+# Home, hit/miss) is the N65 VM proof, not this harness.
+W="$EXT/package/sugar-zygote/sugar-zygote-watch"
+if [ -f "$W" ]; then
+  check "sugar-zygote-watch is executable" "[ -x '$W' ]"
+  if command -v python3 >/dev/null 2>&1; then
+    cp "$W" "$T/watch-check.py"
+    check "sugar-zygote-watch compiles" "python3 -m py_compile '$T/watch-check.py'"
+  else
+    echo "note: no python3 on PATH; compile check skipped"
+  fi
+else
+  echo "note: sugar-zygote-watch not in tree; watcher checks skipped"
+fi
+
 rm -rf "$T"
 [ $fail = 0 ] && echo PASS || echo FAIL
 exit $fail
