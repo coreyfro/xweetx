@@ -6,7 +6,7 @@ config BR2_PACKAGE_E16
 	  E16 (DR16) is a fast, low-footprint window manager for X11 --
 	  the engine of the Sugar -> E16 desktop switch (SPEC section 9,
 	  WP-10): xweetx-session's "desktop" choice runs
-	  "dbus-launch --exit-with-session e16". Built here for the XO's
+	  "dbus-run-session -- e16". Built here for the XO's
 	  Geode-class CPUs: plain C with no SSE (check-elf), no OpenGL
 	  (GLX is a configure default-off and stays off). Sound, session
 	  management, zoom, xsync, composite, xrandr and man pages are

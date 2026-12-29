@@ -2,9 +2,10 @@
 XWEETX_USER=olpc
 XWEETX_DISPLAY=:0
 XWEETX_DEFAULT=xweetx
-# the two sessions; a command that isn't installed is skipped
-SESSION_xweetx="dbus-launch --exit-with-session sugar"
-SESSION_desktop="dbus-launch --exit-with-session e16"
+# the two sessions; a command that isn't installed is skipped. dbus-run-session ends the session bus, and with it the
+# Journal and chat services, when the session ends. dbus-launch waited for X instead and left them running (D110).
+SESSION_xweetx="dbus-run-session -- sugar"
+SESSION_desktop="dbus-run-session -- e16"
 # a session that ends sooner than this after starting counts as failed (the other one is tried)
 FAIL_SECONDS=30
 # how long to wait for X to ANSWER a real client probe before starting the session anyway (D76)

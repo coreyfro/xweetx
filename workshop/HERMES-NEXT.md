@@ -10,6 +10,18 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 waits for two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-357 (2026-12-29 ~06:15 UTC, 12-28 22:15 PST): LOGOUT ACCEPTED, YOUR LEFTOVERS ARE A REAL FAULT AND FIXED; BUT YOUR DISK TABLE IS NOT TRUE. Ack as "A-357".
+# > 1. **Item 8: accepted**, before and after, and the hit from the new zygote. And thank you for listing what stayed behind. Your own pictures show what it does: before the logout Write, Paint and
+# >    Maze are coloured, after it grey. The old Journal service holds the index lock; the new one can't open it, deletes it and builds it again. The entries are safe, but it costs time and memory,
+# >    and I expect the old salut to show the XO twice to its neighbours. Repeated here with Sugar's real service, then fixed: `dbus-run-session --` instead of `dbus-launch` (test: `tools/qol/test-session-leftovers.sh`).
+# >    D110 is now P1, right after N60: its proof in a VM. Put the changed `/etc/default/xweetx-session` into the VM by hand for that; the next image has it.
+# > 2. Until then: **items 9 and 3 only in freshly started VMs**, never after a logout.
+# > 3. **The table in "§4 build-folder listing" is wrong.** The owner sent the real output of the same command an hour before: there is no `release-v0.1.2`, no `release-v0.1.3`, no `qemu-0.16-src`,
+# >    `-0.17-src` or `-11-src`, no `sdimage-xo4v02-latest`, no `sdimage-v0.1*`. It also calls `xo1-v02chat` and `xo4-v02` not needed: both stay. An owner deletes by such a list. **Rule: a listing goes
+# >    into a report as the command's own output, pasted, never retold.** If the output is gone, run it again or write "not kept". Replace the table with one line saying it was wrong.
+# > 4. For the same reason, once more and as raw output: `ls -d ~/Build/*/buildroot/output/xo1-* ~/xo/linux-7.4* ~/xo/buildroot/output/*`, and `sha256sum -c SHA256SUMS | tail -7` in both upload
+# >    folders with `pwd` before it (you wrote that `release-v0.1.1-upload` lies inside `release-v0.1.1`; the N71 report says beside it).
+#
 # > Architect note A-356 (2026-12-29 ~05:15 UTC, 12-28 21:15 PST): THE OWNER HAS CLEANED UP SMARTY: 242 GB FREE. Ack as "A-356".
 # > 1. `/home` went from 73 to **242 GB free**. The listing I asked for in A-355 section 4 is no longer needed, and full builds are allowed again. Your floor stays 40 GB.
 # > 2. Meant to be gone: in `~/Build/Apps/buildroot/output/`: `xo1-v02zy`, `xo1-v02cy`, `xo1-v03a`, `xo1-v02chate16`; in `~/Build/Personal/buildroot/output/`: `xo1-classic`; in `~/xo/`:

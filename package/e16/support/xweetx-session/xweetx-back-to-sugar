@@ -9,8 +9,8 @@
 # Ending E16: e16 1.0.32 ships no command-line client and installs no signal
 # handler (src/main.c), so SIGTERM IS its "exit immediately" -- what its own
 # IPC "exit" command does, minus reaching it (that needs an X
-# client-message sender, src/comms.c, which we do not ship). dbus-launch
-# (--exit-with-session) exits with it, and xweetx-session restarts on the new
+# client-message sender, src/comms.c, which we do not ship). dbus-run-session
+# exits with it, and xweetx-session restarts on the new
 # choice; the session ran longer than FAIL_SECONDS, so this counts as a
 # normal end, not a failure (scripts/test-xweetx-session.sh covers the
 # write-file -> next-session contract).

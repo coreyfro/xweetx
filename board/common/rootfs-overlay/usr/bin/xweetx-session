@@ -15,8 +15,8 @@ set -u
 XWEETX_USER=olpc
 XWEETX_DISPLAY=:0
 XWEETX_DEFAULT=xweetx
-SESSION_xweetx="dbus-launch --exit-with-session sugar"
-SESSION_desktop="dbus-launch --exit-with-session e16"
+SESSION_xweetx="dbus-run-session -- sugar"
+SESSION_desktop="dbus-run-session -- e16"
 FAIL_SECONDS=30
 X_WAIT=60               # D76 row: wait up to 60 s for X to answer a real client probe
 [ -r /etc/default/xweetx-session ] && . /etc/default/xweetx-session
