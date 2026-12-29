@@ -1,0 +1,34 @@
+sugar-activity3: zygote hit, child pid 475 (client 0.2-d26)
+[D100] wall=+0.037 cpu=0.022 x11=0 dbus=0 abs=0 child-entry pid=475 threads=5 argv=['calculate.Calculate', '-s', '-b', 'org.laptop.Calculate', '-a', 'b948d798e795d5a649931ac363816bb9']
+[D100] wall=+0.052 cpu=0.031 x11=0 dbus=0 abs=0 main-entry 
+[D100] wall=+0.107 cpu=0.058 x11=0 dbus=0 abs=0 bundle-parse-begin 
+[D100] wall=+0.155 cpu=0.081 x11=0 dbus=0 abs=0 bundle-parse-done after 0.045s wall 0.150s cpu 0.023s (call 1)
+[D100] wall=+1.032 cpu=0.433 x11=0 dbus=0 abs=0 session-bus-connect-begin 
+[D100] wall=+1.075 cpu=0.446 x11=0 dbus=0 abs=0 session-bus-connect-done after 0.043s wall 1.075s cpu 0.012s (call 1)
+[D100] wall=+1.118 cpu=0.465 x11=0 dbus=0 abs=0 session-bus-connect-done after 0.000s wall 1.118s cpu 0.000s (call 2)
+[D100] wall=+1.143 cpu=0.474 x11=0 dbus=0 abs=0 ctor+show-begin 
+[D100] wall=+1.158 cpu=0.481 x11=0 dbus=0 abs=0 activity-base-init-begin 
+[D100] wall=+1.171 cpu=0.488 x11=0 dbus=0 abs=0 icon-theme-begin 
+[D100] wall=+2.548 cpu=1.058 x11=0 dbus=0 abs=0 icon-theme-done after 1.378s wall 2.547s cpu 0.570s (call 1)
+[D100] wall=+2.571 cpu=1.067 x11=0 dbus=0 abs=0 gtk-settings-begin 
+[D100] wall=+2.591 cpu=1.074 x11=0 dbus=0 abs=0 gtk-settings-done after 0.021s wall 2.590s cpu 0.007s (call 1)
+[D100] wall=+2.725 cpu=1.141 x11=0 dbus=0 abs=0 window-create-begin 
+[D100] wall=+2.961 cpu=1.242 x11=0 dbus=0 abs=0 window-create-done after 0.242s wall 2.961s cpu 0.100s (call 1)
+[D100] wall=+3.223 cpu=1.343 x11=0 dbus=0 abs=0 xsmp-session-begin 
+[D100] wall=+3.339 cpu=1.381 x11=0 dbus=0 abs=0 xsmp-session-done after 0.114s wall 3.336s cpu 0.038s (call 1)
+[D100] wall=+3.383 cpu=1.397 x11=0 dbus=0 abs=0 activityservice-init-begin 
+[D100] wall=+3.568 cpu=1.450 x11=0 dbus=0 abs=0 session-bus-connect-done after 0.003s wall 3.568s cpu 0.000s (call 3)
+[D100] wall=+3.615 cpu=1.463 x11=0 dbus=0 abs=0 activityservice-init-done after 0.228s wall 3.609s cpu 0.066s (call 1)
+[D100] wall=+3.660 cpu=1.486 x11=0 dbus=0 abs=0 datastore-create after 0.008s wall 3.660s cpu 0.004
+[D100] wall=+3.680 cpu=1.496 x11=0 dbus=0 abs=0 session-bus-connect-done after 0.000s wall 3.680s cpu 0.000s (call 4)
+[D100] wall=+4.145 cpu=1.545 x11=0 dbus=0 abs=0 datastore-write after 0.466s wall 4.142s cpu 0.049
+[D100] wall=+4.172 cpu=1.560 x11=0 dbus=0 abs=0 session-bus-connect-done after 0.002s wall 4.172s cpu 0.001s (call 5)
+[D100] wall=+4.292 cpu=1.606 x11=0 dbus=0 abs=0 session-bus-connect-done after 0.003s wall 4.291s cpu 0.001s (call 6)
+[D100] wall=+4.579 cpu=1.711 x11=0 dbus=0 abs=0 activity-base-init-done after 3.425s wall 4.579s cpu 1.230s (call 1)
+[D100] wall=+13.647 cpu=5.702 x11=0 dbus=0 abs=0 shown-begin 
+[D100] wall=+13.653 cpu=5.709 x11=0 dbus=0 abs=0 shown-done after 0.006s wall 13.653s cpu 0.006s (call 1)
+[D100] wall=+13.658 cpu=5.713 x11=0 dbus=0 abs=0 ctor+show-done after 12.519s wall 13.658s cpu 5.239s (call 1)
+[D100] wall=+13.662 cpu=5.718 x11=0 dbus=0 abs=0 main-loop-entry-begin 
+
+** (sugar-activity3:475): WARNING **: 10:02:46.232: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+

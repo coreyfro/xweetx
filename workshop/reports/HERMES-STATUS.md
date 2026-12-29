@@ -1,5 +1,15 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 01:50 PST run (01:00 leftovers pushed; N83 -> ask, D110 -> done; D100 VM rehearsal PASS on zygote 0.3)
+- git pull clean; no new notes since A-361 (acked 00:53). The 01:00 run's status entry + 3 reports were left UNCOMMITTED — committed + pushed as-is (f84c395); the N83 architect question is now visible (A-361 §3's 09:00 checkpoint met early: the status already says FAILED).
+- Verified the N83 failure in the build log on smarty (lines 264187-264192: `install -s` -> host strip can't read the ARM binary); no tmux n83, no build running; /home 240G free.
+- Board: N83 doing -> **ask** (dropping `-s` is a rule-12 call); D110 -> **done** (three logouts 23:00 + (a) avahi seen-once 00:20 + (b) language restart 01:00).
+- **D100 VM rehearsal PASS** (A-268: probe on zygote 0.3): harness as-is on smarty, v02share disks, staged 0.3-a268. Deadlock GONE — probe installed threads=1, PRELOAD-COMPLETE modules=266, wraps=20.
+- First full phase tables through the zygote: Calculate READY->MAPPED 16.41 s (30 [D100] lines), Write 7.89 s (28 lines). Dominant phase = ctor+show (12.5 s wall / 5.2 s CPU Calc; 5.8 s / 4.7 s Write); icon-theme the biggest base-init sub-chunk.
+- TCG-256MB numbers = mechanism proof only; the deliverable table is still the .152 run (tools/d100/d100-card.sh ready; K43-method z03 staging). Report + evidence: d100-vm-rehearsal-v03-2026-12-29.md, d100-evidence-20261229/ (6 files).
+- .152 did not answer ping at 02:04 (possibly suspended) — HERMES-START recovery first if the .152 run is taken up.
+- No card writes, no locks, nothing deleted; rehearsal VM stopped by the harness (-snapshot, disks unmodified); guests A/B, the :2242 orphan and all pre-existing tmux sessions untouched; smarty ~/d100-vm/out/ kept (12-25 outputs moved to out-20261225).
+
 ## 2026-12-29 — 01:00 PST run (D110 (b) DONE — PASS; N83 build FAILED at xo-power, fix needs architect call)
 - **N83 FAILED — architect action needed.** Build died at xo-power target-install: `install -s` -> host x86 strip can't read the ARM binary; make Error 2. tmux n83 gone, no build running.
 - Log: ~/Build/Apps/build-logs/n83-xo4-20261228.log lines 264187-264192 ("strip: Unable to recognise the architecture of the input file").
@@ -138,25 +148,32 @@
   ~/n60-vm-run3-20261228. Remaining: item 2 re-run, 8, 3, 9.
 
 ## Resume here
-- **N83 XO-4 build FAILED at xo-power** — strip toolchain bug: `install -s` uses the host x86 strip,
-  which can't read the ARM binary (xo4 has BR2_STRIP_strip=y, so buildroot strips globally via the cross
-  strip; -s is redundant+broken on ARM). Fix proposed (drop `-s`), NOT applied — rule 12, architect-designed
-  package (N50/A-202). Full diagnosis + rebuild plan: n83-xo4-build-failure-2026-12-29.md. NO build running.
-  If approved: xo-power-dirclean + FRESH=0 (xo-power is the last package reached = minutes), then
-  scripts/mk-xo4-sdimage.sh ~/Build/Apps/buildroot xo4v02 + N83 checks (check-bootmedia.py, CONFIG_DEBUG_LL
-  off, boot/olpc.fth == repo); preserve as sdimage-xo4v02-<imgsha8>/. Lane: smarty ~/Build/Apps/xweetx
-  (38f51b5=A-360) + ~/Build/Apps/buildroot/output/xo4-v02 (NOT the Personal lane — that lags at A-357).
-- **D110 (a) DONE** (00:53) + **D110 (b) DONE — PASS** (this run): (b) = language change (Español/
-  es_AR.utf8) + "Restart now" once; old PIDs gone, fresh set up, 0 index-fails, jarabe LANG=es_AR.utf8,
-  Home normal. Evidence d110-evidence-20261229/ (9 PNGs) + d110b-language-restart-2026-12-29.md.
+- **N83 XO-4 image — `ask`, pending the architect call.** Build FAILED at xo-power: `install -s` uses
+  the host x86 strip, which can't read the ARM binary (xo4 has BR2_STRIP_strip=y, so buildroot strips
+  globally via the cross strip; -s is redundant+broken on ARM). Diagnosis + rebuild plan:
+  n83-xo4-build-failure-2026-12-29.md (pushed in f84c395 — the question is visible). If approved:
+  xo-power-dirclean + FRESH=0 (xo-power is the last package reached = minutes), then
+  scripts/mk-xo4-sdimage.sh ~/Build/Apps/buildroot xo4v02 + N83 checks (check-bootmedia.py,
+  CONFIG_DEBUG_LL off, boot/olpc.fth == repo); preserve as sdimage-xo4v02-<imgsha8>/. Lane: smarty
+  ~/Build/Apps/xweetx (38f51b5 — pull to f84c395+ first) + ~/Build/Apps/buildroot/output/xo4-v02
+  (NOT the Personal lane — it lags at A-357). A-361 §3: image wanted before noon PST 12-29; status
+  already says FAILED, so the 09:00 checkpoint is met.
+- **D100 doing — VM rehearsal PASS on zygote 0.3** (deadlock gone; first full phase tables: Calculate
+  16.41 s, Write 7.89 s READY->MAPPED; ctor+show dominates: 12.5 s/5.2 s CPU Calc). Report
+  d100-vm-rehearsal-v03-2026-12-29.md; evidence d100-evidence-20261229/. NEXT: one run on .152 via
+  tools/d100/d100-card.sh (identity gate -> lock -> probe zygote -> 1 Calculate + 1 Write -> collect ->
+  unlock; tmpfs only); z03 staging = K43 method (k43-zygote-03-card-2026-12-25.md, bind mount from
+  tmpfs, card as found). .152 did not answer ping at 02:04 — do the HERMES-START recovery first if needed.
 - Guests still RUNNING: A=Alpha 169.254.46.1 :2246 ~/n46-vm-a, B=Bravo 169.254.46.2 :2247 ~/n46-vm-b
   (v02next, nLan 127.0.0.1:4444, 384MB TCG). UI notes: right-click owner tile -> BuddyMenu (left-click
   activates); atspi.py find + SEPARATE-process XTEST click; palettes show native names (Español, not
   Spanish); /tmp tools (atspi.py/xo-xtest.py) survive the session restart; QEMU screendump only, never quit.
-- Order (A-360 §3 / A-361 §2): N83 (FAILED, fix pending architect) -> D110 (a)+(b) DONE -> desk tasks ->
-  D114 (needs the N83 image; tools/xo4-vm/ on smarty) -> N82 (waits for the N83 image). smarty: n46-vm-a/b
-  up + :2242 orphan + ~12 tmux sessions (pre-existing, don't touch). /home ~248G free. Don't stop VMs or
-  sessions you didn't start. No HOLD. .152 free (English). K47/K48 + O24/O10 owner-waiting.
+- Order (A-361 §2 + current state): N83 (ask, pending architect) -> D100 .152 run -> D114 (needs the
+  N83 image; tools/xo4-vm/ on smarty) -> N82 (waits for the image). K45 (P1) is also .152-gated;
+  K47/K48 HOLD (bench camera black until the owner looks — HERMES-NEXT "WHAT IS TRUE NOW"). O24/N12
+  owner-waiting. smarty: n46-vm-a/b up + :2242 orphan + ~12 tmux sessions (pre-existing, don't touch)
+  + the gufo model server (~90% CPU — inference, don't touch). /home ~240G free, ~16G RAM avail.
+  Don't stop VMs or sessions you didn't start. No HOLD. .152 free (English), ping unverified at end of run.
 
 ## 2026-12-28 — 18:55 PST run (N60 item 2 MET: 9/9 activities launch through the session zygote; item 6 direct child measured)
 - git pull: smarty 311c84d; no new architect notes (A-352 still latest; both workshop files unchanged since the 17:55 ack).

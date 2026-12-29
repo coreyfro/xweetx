@@ -1,0 +1,6 @@
+[zygote] PRELOAD-COMPLETE modules=266
+[D100] probe installed: 20 wraps (pid 384 threads=1)
+[zygote] D100-PROBE-INSTALLED wraps=20
+[zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1
+[zygote] AUDIT: no X11 connections, no dbus connections
+[zygote] LISTENING socket=/tmp/d100/zygote.sock version=0.3-a268

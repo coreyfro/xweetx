@@ -1,0 +1,34 @@
+sugar-activity3: zygote hit, child pid 553 (client 0.2-d26)
+[D100] wall=+0.020 cpu=0.019 x11=0 dbus=0 abs=0 child-entry pid=553 threads=5 argv=['AbiWordActivity.AbiWordActivity', '-b', 'org.laptop.AbiWordActivity', '-a', 'e6bdce5067837717093e036905636b7f']
+[D100] wall=+0.031 cpu=0.029 x11=0 dbus=0 abs=0 main-entry 
+[D100] wall=+0.057 cpu=0.055 x11=0 dbus=0 abs=0 bundle-parse-begin 
+[D100] wall=+0.077 cpu=0.076 x11=0 dbus=0 abs=0 bundle-parse-done after 0.021s wall 0.077s cpu 0.021s (call 1)
+[D100] wall=+0.889 cpu=0.870 x11=0 dbus=0 abs=0 ctor+show-begin 
+[D100] wall=+0.898 cpu=0.877 x11=0 dbus=0 abs=0 activity-base-init-begin 
+[D100] wall=+0.905 cpu=0.885 x11=0 dbus=0 abs=0 icon-theme-begin 
+[D100] wall=+1.414 cpu=1.391 x11=0 dbus=0 abs=0 icon-theme-done after 0.508s wall 1.414s cpu 0.506s (call 1)
+[D100] wall=+1.423 cpu=1.400 x11=0 dbus=0 abs=0 gtk-settings-begin 
+[D100] wall=+1.440 cpu=1.409 x11=0 dbus=0 abs=0 gtk-settings-done after 0.015s wall 1.438s cpu 0.008s (call 1)
+[D100] wall=+1.537 cpu=1.475 x11=0 dbus=0 abs=0 window-create-begin 
+[D100] wall=+1.745 cpu=1.579 x11=0 dbus=0 abs=0 window-create-done after 0.206s wall 1.743s cpu 0.104s (call 1)
+[D100] wall=+1.843 cpu=1.662 x11=0 dbus=0 abs=0 xsmp-session-begin 
+[D100] wall=+1.870 cpu=1.689 x11=0 dbus=0 abs=0 xsmp-session-done after 0.027s wall 1.870s cpu 0.027s (call 1)
+[D100] wall=+1.881 cpu=1.700 x11=0 dbus=0 abs=0 activityservice-init-begin 
+[D100] wall=+1.934 cpu=1.737 x11=0 dbus=0 abs=0 session-bus-connect-begin 
+[D100] wall=+1.959 cpu=1.749 x11=0 dbus=0 abs=0 session-bus-connect-done after 0.025s wall 1.959s cpu 0.012s (call 1)
+[D100] wall=+1.977 cpu=1.759 x11=0 dbus=0 abs=0 activityservice-init-done after 0.096s wall 1.977s cpu 0.059s (call 1)
+[D100] wall=+1.999 cpu=1.780 x11=0 dbus=0 abs=0 datastore-create after 0.002s wall 1.999s cpu 0.002
+[D100] wall=+2.008 cpu=1.789 x11=0 dbus=0 abs=0 session-bus-connect-done after 0.000s wall 2.007s cpu 0.000s (call 2)
+[D100] wall=+2.188 cpu=1.834 x11=0 dbus=0 abs=0 datastore-write after 0.181s wall 2.188s cpu 0.046
+[D100] wall=+2.217 cpu=1.844 x11=0 dbus=0 abs=0 session-bus-connect-done after 0.000s wall 2.215s cpu 0.000s (call 3)
+[D100] wall=+2.325 cpu=1.880 x11=0 dbus=0 abs=0 session-bus-connect-done after 0.000s wall 2.324s cpu 0.000s (call 4)
+[D100] wall=+2.601 cpu=1.978 x11=0 dbus=0 abs=0 activity-base-init-done after 1.703s wall 2.601s cpu 1.101s (call 1)
+[D100] wall=+5.855 cpu=4.990 x11=0 dbus=0 abs=0 shown-begin 
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb3003dd8' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb3003dd8' has no handler with id '2364'
+[D100] wall=+6.637 cpu=5.562 x11=0 dbus=0 abs=0 shown-done after 0.780s wall 6.635s cpu 0.572s (call 1)
+[D100] wall=+6.645 cpu=5.570 x11=0 dbus=0 abs=0 ctor+show-done after 5.756s wall 6.645s cpu 4.700s (call 1)
+[D100] wall=+6.651 cpu=5.576 x11=0 dbus=0 abs=0 main-loop-entry-begin 
+
+** (sugar-activity3:553): WARNING **: 10:03:07.338: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
