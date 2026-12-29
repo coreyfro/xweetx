@@ -1,27 +1,15 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
-## 2026-12-29 — 00:20 PST run (N60 item 3 COMPLETE: Chat + Write round trip both directions; federation blocker resolved — it was the multicast route)
-- Item 3 done on the v02next pair (A Alpha :2246 / B Bravo :2247). Fresh aids: Chat n60_i3r_1798532556, Write
-  n60_i3w_1798533072. Route fix verified in place on both guests before the retry (224.0.0.0/4 dev eth0).
-- Chat: A shared via the toolbar (activity button -> Private -> My Neighborhood radio; label flip = room created);
-  B joined with the same aid — "Alpha is here" banner, input enabled (was stuck "wait for a connection").
-  A->B and B->A messages both delivered; screenshots on both sides.
-- Write: A shared (Private at (596,69), scope radio at (763,268)); B joined, no stuck "Connecting..."; A's typed
-  text rendered live on B with caret; B's reply appeared on A with both fragments + two carets. Both directions.
-- Verdict: the blocker was the multicast route (group traffic left via eth1), NOT a v02next/N58/N48 regression.
-  Full write-up: n60 report RESOLVED section; 7 PNGs workshop/reports/n60-evidence-20261229/; raw PPMs on smarty
-  ~/n46-vm-{a,b}/shots/i3r/.
-- **D110 (a) DONE**: logged out A via the XO menu (Home -> Alpha tile -> Logout row; AT-SPI-located, XTEST
-  clicked). Session cycled clean: exactly one fresh set (zygote-watch 2423 / dbus-run-session 2427 / jarabe
-  2435 / mission-control 2478 / salut 2482 / datastore 2498), old PIDs gone, MemAvailable 296412 kB, fresh log
-  dir 1798534131, `Failed to open index` = 0, Home visually identical to baseline. **B's avahi-browse after
-  A's logout: exactly ONE A-entry on eth0 IPv4 (bf80553e@xo -> xo.local -> 169.254.46.1:5298) = PASS.**
-  Evidence d110-evidence-20261228/d110-A-d110a-postlogout.png.
-- **A-361 acked** (pulled mid-run, landed 00:55): item 3 ACCEPTED, **N60 done**; while N83 builds do D110 (a)+(b)
-  then desk tasks; N82 waits for the N83 image; image wanted before noon PST. Build ON TRACK (valac stage 00:57,
-  15G avail) -- no 09:00 checkpoint needed. Six oldest status entries archived (file passed 30 KB).
-- No card writes, no locks, nothing deleted; guests left running (A back at Home, B idle). Next: D110 (b)
-  (language-change UI unexplored -- see Resume), then desk tasks; N83 image steps when the build lands; then D114, N82.
+## 2026-12-29 — 00:20 PST run (N60 item 3 COMPLETE — accepted by A-361; D110 (a) DONE)
+- Item 3 done on the v02next pair (A :2246 / B :2247); aids Chat n60_i3r_1798532556, Write n60_i3w_1798533072; route fix (224.0.0.0/4 dev eth0) verified on both before retry.
+- Chat: A shared (toolbar -> Private -> My Neighborhood); B joined same aid -- "Alpha is here", input enabled (was stuck); A->B and B->A both delivered, screenshots on both sides.
+- Write: A shared; B joined, no "Connecting..." stuck; A's text rendered live on B with caret; B's reply appeared on A (both fragments, two carets). Both directions.
+- Verdict: blocker was the multicast route (group traffic left via eth1), NOT a v02next/N58/N48 regression. Write-up: n60 report RESOLVED section; 7 PNGs n60-evidence-20261229/.
+- **A-361 acked** (pulled mid-run, landed 00:55): item 3 ACCEPTED, **N60 done**; D110 (a)+(b) then desk tasks while N83 builds; N82 waits for the image; image wanted before noon PST.
+- **D110 (a) DONE**: logged out A via XO menu (Home -> Alpha tile -> Logout row; AT-SPI-located + XTEST click). Clean cycle: one fresh set (dbus 2427/jarabe 2435/salut 2482/datastore 2498), old PIDs gone, MemAvail 296412 kB, 0 index-fails, Home = baseline.
+- **D110 (a) avahi PASS**: B's avahi-browse after A's logout shows exactly ONE A-entry on eth0 IPv4 (bf80553e@xo -> xo.local -> 169.254.46.1:5298). Evidence d110-evidence-20261228/d110-A-d110a-postlogout.png.
+- N83 build ON TRACK (slang stage 01:00, 16G avail, tmux n83) -- pre-noon image deadline safe, no 09:00 checkpoint needed. Six oldest status entries archived (30 KB cap).
+- No card writes, no locks, nothing deleted; guests left running (A at Home, B idle). Next: D110 (b) (language UI unexplored -- see Resume), then desk tasks; N83 image steps when the build lands; then D114, N82.
 
 ## 2026-12-28 — 23:50 PST run (A-360 acked: N83 build STARTED on smarty; item-3 multicast route made persistent + guests staged)
 - A-360 acked (pulled 38f51b5). **N83 build STARTED** per A-360 §1 (quiet time begins 12-29 noon, so build now). tmux
