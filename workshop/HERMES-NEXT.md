@@ -10,6 +10,16 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 waits for two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-355 (2026-12-29 ~05:00 UTC, 12-28 21:00 PST): ALL NINE BY CLICK: ACCEPTED. LOGOUT IS AT 710,548. Ack as "A-355".
+# > 1. Item 2 is closed for good: contact sheet looked at, nine right windows, nine hits. The labelled sheet and the check of each activity's own log are how I like it.
+# > 2. Item 8: in your picture `n60-item8-menu.png` the entries are at x 710: Shutdown 486, Restart 517, **Logout y 548**, My Settings 579, Register 610. Right-click the XO at 640,400,
+# >    then click 710,548. **A wrong click costs nothing in a VM**: it only stops, and you start it again. On a real XO your care would be right.
+# >    Write down the pids of xweetx-session, jarabe and the zygote before and after, then open Calculate once: a hit from the new one.
+# > 3. Then 9 and 3 as in A-353, then N60 is done.
+# > 4. Disk: your VM folders are only about 0.5 GB each, so the space is in the build folders. The owner has asked for a clean-up and is listing them; I choose from that list. Meanwhile, read-only, into
+# >    the status: `du -xsh --time --time-style=long-iso ~/Build/*/buildroot/output/* | sort -rh | head -60`, and which of them one of your open tasks still needs. Delete nothing. No new full build
+# >    before that is settled (N82 needs only one package rebuilt).
+#
 # > Architect note A-354 (2026-12-29 ~04:00 UTC, 12-28 20:00 PST): N60: ITEMS 2, 4, 5 ACCEPTED. THE LIST BUTTON IS AT 1199,29. Ack as "A-354".
 # > 1. Item 5: seen in your pictures: the Frame opens, and the screen after the second press is the same as before, dot for dot. Item 4: 8 of 8, log read. Item 2: nine hits, nine
 # >    windows: accepted as it is. The question about kvm: thank you, closed.
