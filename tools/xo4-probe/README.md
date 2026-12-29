@@ -26,10 +26,15 @@ board lacks; (3) a kernel that crashes at once: shown in red. Not covered: the X
 nothing after it. From there on that kernel writes only to a console the screen didn't show, so the stop lies between 0.01 s and the screen driver
 (about 1.2 s in the emulator). The next step there is the processor's own timer (TWD), which OLPC's kernel doesn't use on this machine: suspected, not proven.
 
-**Recon 2** (`timer-check.patch` on top of `kernel-diag.patch`, `olpc-recon2.fth`; added to the kernel command line: `keep_bootcon initcall_debug log_buf_len=1M
+**Recon 2** (`timer-check.patch` on top of `kernel-diag.patch`, the same script with 5 s wait; added to the kernel command line: `keep_bootcon initcall_debug log_buf_len=1M
 initcall_blacklist=simpledrm_platform_driver_init`): text stays visible to the end; before the first wait it checks that the timer interrupt arrives, tries cures one
 by one and names the one that worked; it tests the TWD by hand and goes on without it; every 20 s a summary line. Tested on the virtual XO-4: healthy, and
 with three faults put in on purpose (`xo_break=1` interrupt off, `2` timer stopped, `3` TWD dead; `xo_halt` stops there for reading).
+
+**Recon 2's answer (same night, real XO-4):** the normal timer is healthy (24 ticks in 0.1 s, 25 is right). The last line on the screen comes just before the
+first access to the TWD at e0000600: touching it stops the machine for good. So the kernel must leave it alone (`board/xo4/mmp3-olpc-xo-4.dts`).
+
+**Recon 3** (`timer-check.patch`, `olpc-recon3.fth`) doesn't touch the TWD (its node is disabled in the kit's device tree) and names each step, also the SCU next to it. `xo_break=3` is gone.
 
 ## Reading the photo
 

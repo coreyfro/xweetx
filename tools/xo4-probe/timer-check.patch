@@ -39,7 +39,7 @@
  	/*
  	 * Disable timer 0.
  	 */
-@@ -219,3 +244,173 @@
+@@ -219,3 +244,140 @@
  }
  
  TIMER_OF_DECLARE(mmp_timer, "mrvl,mmp-timer", mmp_dt_init_timer);
@@ -158,43 +158,10 @@
 +}
 +
 +/*
-+ * The processor's own timer (TWD) would take over from the one above. OLPC's 3.5.7 doesn't use it on the XO-4.
-+ * Try it by hand, with its interrupt kept away from the processor, print what it does, and go on without it.
++ * The processor's own timer (TWD, e0000600): on the real XO-4 the machine stopped for good at the first access
++ * (recon 2, 2026-12-29). OLPC's 3.5.7 doesn't use it. Never touch it.
 + */
-+static const char *xo_twd = "not tested";
-+void __init xo_twd_check(void)
-+{
-+	void __iomem *t = ioremap(0xe0000600, 0x20);
-+	u32 a, b, c, st, pend, on, k;
-+
-+	if (!xo_gd || !t) {
-+		pr_emerg("XO no processor timer to test\n");
-+		return;
-+	}
-+	on = readl(xo_gd + 0x100) >> 29 & 1;
-+	writel(1 << 29, xo_gd + 0x180);
-+	writel(0, t + 8);
-+	writel(1, t + 12);
-+	writel(1 << 29, xo_gd + 0x280);
-+	writel(1000000, t);
-+	pr_emerg("XO processor timer: set up, starting it\n");
-+	if ((xo_break & 7) != 3)
-+		writel(5, t + 8);
-+	a = readl(t + 4);
-+	xo_ticks();
-+	b = readl(t + 4);
-+	xo_ticks();
-+	c = readl(t + 4);
-+	st = readl(t + 12);
-+	pend = readl(xo_gd + 0x200) >> 29 & 1;
-+	k = readl(t + 8);
-+	writel(0, t + 8);
-+	writel(1, t + 12);
-+	writel(1 << 29, xo_gd + 0x280);
-+	xo_twd = c == a ? "does not count" : !st ? "counts, never fires" : !pend ? "fires, no interrupt" : "works";
-+	pr_emerg("XO processor timer: %s. count %x %x %x ctrl %x fired %x pend %d on %d. Going on without it.\n",
-+		 xo_twd, a, b, c, k, st, pend, on);
-+}
++static const char *xo_twd = "left alone";
 +
 +#include <linux/workqueue.h>
 +static void xo_sum(struct work_struct *w);
@@ -215,18 +182,70 @@
 +late_initcall(xo_sum_init);
 --- a/init/main.c
 +++ b/init/main.c
-@@ -1045,10 +1045,12 @@
+@@ -1045,11 +1045,14 @@
  	setup_per_cpu_pageset();
  	numa_policy_init();
  	acpi_early_init();
 -	if (late_time_init)
 -		late_time_init();
 +	{ extern void xo_timer_check(void); xo_timer_check(); }
-+	{ extern void xo_twd_check(void); xo_twd_check(); }	/* instead of late_time_init(), which is the TWD */
++	/* no late_time_init(): that is the TWD, which stops the XO-4 */
  	sched_clock_init();
  	calibrate_delay();
 +	pr_emerg("XO delay loop measured\n");
 +	if (strstr(boot_command_line, "xo_halt")) for (;;) ;
  
++	pr_emerg("XO step: arch_cpu_finalize_init\n");
  	arch_cpu_finalize_init();
  
+ 	pid_idr_init();
+@@ -1547,16 +1550,20 @@
+ 
+ 	rcu_assign_pointer(cad_pid, get_pid(task_pid(current)));
+ 
++	pr_emerg("XO step: smp_prepare_cpus\n");
+ 	smp_prepare_cpus(setup_max_cpus);
+ 
+ 	workqueue_init();
+ 
+ 	init_mm_internals();
+ 
++	pr_emerg("XO step: do_pre_smp_initcalls\n");
+ 	do_pre_smp_initcalls();
+ 	lockup_detector_init();
+ 
++	pr_emerg("XO step: smp_init\n");
+ 	smp_init();
++	pr_emerg("XO step: sched_init_smp\n");
+ 	sched_init_smp();
+ 
+ 	workqueue_init_topology();
+@@ -1564,6 +1571,7 @@
+ 	padata_init();
+ 	page_alloc_init_late();
+ 
++	pr_emerg("XO step: do_basic_setup\n");
+ 	do_basic_setup();
+ 
+ 	kunit_run_all_tests();
+--- a/arch/arm/mach-mmp/platsmp.c
++++ b/arch/arm/mach-mmp/platsmp.c
+@@ -3,6 +3,7 @@
+  * Copyright (C) 2019 Lubomir Rintel <lkundrak@v3.sk>
+  */
+ #include <linux/io.h>
++#include <linux/printk.h>
+ #include <asm/smp_scu.h>
+ #include <asm/smp.h>
+ #include "addr-map.h"
+@@ -22,7 +23,10 @@
+ 
+ static void mmp3_smp_prepare_cpus(unsigned int max_cpus)
+ {
++	pr_emerg("XO step: reading the SCU\n");
++	pr_emerg("XO   scu ctrl %x cfg %x\n", readl(SCU_VIRT_BASE), readl(SCU_VIRT_BASE + 4));
+ 	scu_enable(SCU_VIRT_BASE);
++	pr_emerg("XO   scu ctrl now %x\n", readl(SCU_VIRT_BASE));
+ }
+ 
+ static const struct smp_operations mmp3_smp_ops __initconst = {

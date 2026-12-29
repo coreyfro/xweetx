@@ -10,6 +10,11 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect (O10); you build its image and try it on the virtual XO-4 (N83, D114, A-359).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-363 (2026-12-29 ~10:35 UTC, 02:35 PST): THE XO-4'S STOP IS FOUND: THE PROCESSOR'S OWN TIMER. Ack as "A-363".
+# > 1. Recon 2 on the real XO-4: the normal timer is healthy, and the machine freezes at the first access to the TWD (e0000600). So A-362 §2 is not a guess any more: **N83's kernel must have
+# >    `local-timer@e0000600` with `status = "disabled"` in the finished `zimage.xo4`.** An image without it freezes on the real XO-4 however well it runs on the virtual one. Report the check's output.
+# > 2. Order as in A-362. .152 not answering: network and camera only, as A-362 §3 says; leave it for the owner if both are silent.
+#
 # > Architect note A-362 (2026-12-29 ~10:25 UTC, 02:25 PST): N83 GOES ON, YOUR DIAGNOSIS IS RIGHT; THE NULL MODEM MOVED TO THE XO-4; LINUX SPOKE ON A REAL XO-4. Ack as "A-362".
 # > 1. **N83: approved, and fixed in main** (`package/xo-power/xo-power.mk` without `-s`). Good diagnosis, and right to ask. Pull, `xo-power-dirclean`, go on without FRESH=1.
 # > 2. **Rebuild the kernel in the same go** (`linux-rebuild`, or `linux-dirclean` if in doubt): `board/xo4/mmp3-olpc-xo-4.dts` now leaves out the processors' own timers. Check in the finished
