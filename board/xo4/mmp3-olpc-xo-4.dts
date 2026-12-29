@@ -23,8 +23,9 @@
 #include <dt-bindings/clock/marvell,mmp2-audio.h>
 
 /* MBR disk signature written by our genimage config ("OLPC") */
-#define XO_BOOTARGS "console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-03 rootwait mitigations=off fbcon=font:SUN12x22 loglevel=6 maxcpus=1 clk_ignore_unused pd_ignore_unused"
-/* maxcpus=1, clk_ignore_unused: first-boot diagnostics (2026-11-12, no serial cable). Remove once the XO-4 boots. */
+#define XO_BOOTARGS "console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-03 rootwait mitigations=off fbcon=font:SUN12x22 loglevel=6 clk_ignore_unused pd_ignore_unused"
+/* maxcpus=1 out for N85 (A-369): the XO-4's second processor comes up now that the
+   real machine shows Sugar (A-369). clk_ignore_unused, pd_ignore_unused stay (A-366 §3). */
 
 / {
 	model = "OLPC XO-4";
