@@ -1,5 +1,35 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 14:25 PST (K50 DONE — real XO-4 looked at, reading only: it runs N84 (682999d); battery full+stable, Wi-Fi good (0% loss, 3.4 MB/s copies), six input devices, sound broken at probe, announces itself as xo-2; /proc/net/igmp absent — N84 predates IP_MULTICAST; K50 → done)
+- **K50 done, reading only** (A-379): the machine is **192.168.3.53** (resolved from
+  the newest known_hosts line by HMAC scan; `xo-2.local`). Gate PASS (dropbear,
+  armv7l, 6.18.70-olpcmodern built 11:29, PARTUUID=4f4c5043-03). **The image is N84
+  (`682999d`)** — the stick's zimage.xo4 (71ac35da…) matches the N84 folder exactly,
+  not N86 (4c5c8dd3…); the boot set is XO-4-only → not the combined N87 card either.
+- **Results** (report `workshop/reports/k50-xo4-realhw-2026-12-29.md`, raw dmesg on
+  the Pi untracked per §7): battery full+stable across three readings 10 min apart
+  (100%, 6.79 V, health Good, error 0, AC online; status-field flip and a current_now
+  glitch noted as driver quirks); Wi-Fi connected since t=25.9 s, -56 dBm @ 5805 MHz,
+  **100 pings 0% loss (avg 2.5 ms)**, **20 MB copies 3.44/3.47 MB/s both ways**
+  (byte-identical; /tmp is tmpfs); "Flush failed"=0, "timeout in STATE"=0; **all six
+  input devices registered** (touchscreen + touchpad included); **sound broken**
+  (audio-clock probe -110 + graph-card parse error → no card registered); RTC correct;
+  MemAvailable 1.91 GB with Sugar running; **the XO-4 announces itself** (xo-2.local,
+  _presence, status=avail); _clique: 0 services; time-to-Home not recorded (unknown);
+  CPU temp unknown (no hwmon), battery zone 22.7 °C.
+- **A-376 §1 answered on real hardware:** `/proc/net/igmp` **does not exist** — the
+  stick runs N84, whose kernel predates CONFIG_IP_MULTICAST (added 3b6bcaa for N86).
+  Whether the file appears under N86 is unverified; that needs a stick swap (owner's
+  call — A-374 §1 keeps 682999d on the stick for now).
+- **Five findings for the architect** (rule 12, nothing done): sound probe failure;
+  regulatory.db missing from the image; battery-driver reporting quirks; mwifiex
+  CMD_RESP refusals (4 in 13 min, non-fatal, link held); `maxcpus=1` in the cmdline.
+- **CABLE_HOST = "192.168.3.53" set in tools/xo-up.py** (A-379 §1). Cable: listening
+  only, no typing. No reboot, no poweroff, no kernel swap (A-378). The only writes:
+  two 20 MB test files in the stick's /tmp (RAM), removed after.
+- **Trim per A-376 §5:** newest six entries kept; 09:00 and older moved to
+  `workshop/history/status-2026-12.md`.
+
 ## 2026-12-29 — 14:05 PST run (Acked: A-376, A-377, A-378, A-379; N86 ACCEPTED → N85 unblocked; S01growhome answered per A-376 §3; status trimmed per A-376 §5; K50 next, reading only)
 - **A-376 acked:** N86 accepted — the static igmp evidence is enough, no input path
   needed for the board model; K50 reads `/proc/net/igmp` on real hardware.
@@ -101,65 +131,20 @@
 - Report: workshop/reports/n84-xo4v02-1ef45bf3-2026-12-29.md. Next: N85 (SMP image — a build, schedule after the noon
   quiet window), then N67's proof, then N82.
 
-## 2026-12-29 — 09:00 PST run (Acked: A-368, A-369, A-370; N84 PARTIAL — built + tested the 0005 image, 3/3 shutdowns, EC 4c + QEMU gone by itself; but A-369 expanded N84 mid-run to require 0006 + xo-keytest + hard link + the new xo4.c — the rebuild is the next action)
-- git pull: started up to date (60a1774). After I committed the N67 D26 VM harness the push was rejected — origin had
-  moved to **d0df56f (A-368 + N84: kernel patch 0005 + xo4.c cmd-18 answer)**; fetched + rebased (harness → a088873),
-  pushed. Then committed d84.py (de04d0c) + the N84 report/status. Origin moved again while I worked (32284a5 A-369/N85/
-  patch 0006 … 271e68d D118); rebased onto 271e68d — TASKS.md conflicted (the architect had expanded N84, added N85,
-  updated O10), so I took the architect's board. This correction is the unpushed HEAD.
-- **A-368 acked:** D117 accepted; the shutdown finding is a real bug, two causes both fixed — (a) xo4.c now answers EC
-  command 18 (battery memory), (b) kernel patch 0005 stops the EC driver losing the go-ahead for the next command
-  (the power-off). N84 P0 = rebuild the image with 0005 and switch it off three times; order N84 → N67's proof → N82;
-  the cable stays on the XO-4; no build at noon.
-- **A-369 acked:** my N83 image started Sugar on the owner's real XO-4 (Home, Terminal, keyboard) — a real-hardware win.
-  Its photo gave the EC fault's root cause: Linux's SPI driver wipes the port's direction bits → patch 0006. **N84 must
-  hold 0005 AND 0006** (the check is "no Flush failed"). `tools/xo4-vm/xo4.c` changed again (`b4c09a22…`, was
-  `bb974229…` — the port now reports busy like the real one); take it for N84's QEMU. N85 new (the same image with both
-  processors, own folder `sdimage-xo4v02smp-<commit>`). Order: N84, N85, N67's proof, N82. No build across noon PST.
-- **A-370 acked:** N84 — sync once more first; new in the tree `board/common/rootfs-overlay/usr/sbin/xo-keytest` (counts
-  short key taps) + a hard link `XO4-sugar-<commit>.img` beside the image (the owner once wrote an XO-1 image by
-  mistake). D115 is P2 now, "look below Linux" — reading only.
-- **N84 PARTIAL (not done — A-369 expanded it):** image built with the kernel patched afresh (build log names 0005, line
-  79); `check-bootmedia --xo4 --expect` PASS + check-no-keys ALL PASS; `CONFIG_DEBUG_LL` off; kept
-  `output/sdimage-xo4v02-a0888735/` (beetx-v02-xo4.img, sha256 `5fe44819…`, 2,017,460,224 B, `sha256sum -c` OK).
-  QEMU board model rebuilt from `xo4.c` (`bb974229…`, sha both ends). Three starts / three shutdowns with
-  `tools/xo4-vm/d84.py` (D117's way: wizard → Home → central OwnerIcon → menu → Shutdown): **EC `4c` in the chip log
-  and QEMU gone by itself every round** (cmd 18 answered 67/55/19, zero unanswered; no timeout/unimp/error/abort/
-  garbage line; qemu stderr empty). The old image never sent 4c and hung in the SPI error loop; the architect's real
-  board was 0/3 before, 3/3 after — this reproduces 3/3 on the virtual board, so the 0005 + command-18 fixes are proven.
-  **But** A-369 arrived mid-run and expanded N84 to require 0006 + xo-keytest + the hard link + the new xo4.c, so N84 is
-  **not finished**: A-369 §2 says keep the 0005 folder, apply 0006 and build again (no "Flush failed"). **N84's
-  definition then moved twice more mid-run** — A-370 (`xo-keytest` + the `XO4-sugar-<commit>` hard link) and f389c58
-  (a Wi-Fi driver check: `mwifiex.ko`/`mwifiex_sdio.ko`, `/lib/firmware/mrvl/sd8787_uapsta.bin`, `modprobe mwifiex_sdio`
-  on the virtual board, and `CONFIG_LOG_BUF_SHIFT=18` for a 256 KB kernel log). The tree has all of it; the rebuild is
-  best done fresh once the definition settles, not hastily at the tail of a long run.
-- Report: `n84-xo4-ec-fix-image-2026-12-29.md` (framed partial + the A-369 update); evidence: smarty
-  `~/xo4vm/run/d84-r{1,2,3}-chip.log`, `d84-r{1,2,3}-*.png` (wizard + the OwnerIcon menu pre-shutdown). Board: N84 left
-  `todo` — the architect's expanded definition wins over my done-mark.
-- Nothing else touched: the 3 other-lane guests + their tmux untouched, gufo on smarty untouched (the build ran in
-  shared mode beside it), .152 silent (cable on XO-4), no ttyUSB0, the owner's `sdimage-xo4v02-974fb34/` untouched,
-  no deletes/force-pushes, nothing public.
-- Next (A-369 §4 order): **rebuild N84 with 0005+0006** (the instructed next action, A-369 §2), then N85 (the SMP
-  image), then N67's VM-based C-client re-proof, then N82. No HOLD.
-
 ## Resume here
-- **N87 DONE + A-376 §3 answered** (14:05 entry + the N87 report's addendum). Image
-  `sdimage-v02both-8dc5130/olpc-modern-sd.img` (3,628,072,960 B, sha256 `85ca3b0f…48bb`).
-  Do NOT rebuild unless the architect reopens it.
-- **K50 (P0, reading only, A-379):** XO-4 up, the owner tried SSH; address = newest line
-  of agent's `~/.ssh/known_hosts` (or A-377 §2's method). Gate first (key-only,
-  BatchMode, no password guessing; key rejected or two candidates → stop, name it in
-  status, the owner answers in the evening). NO reboot / poweroff / kernel swap (A-378).
-  CABLE_ON/CABLE_HOST into tools/xo-up.py. First short result in status after 20 min.
-  Cable = broker: listening only, no typing (A-373 §3, A-376 §6).
-- **A-376 §4 (.152):** save `/var/lib/xo-log/messages*` to the Pi before any restart;
-  how long up; what it said around 02:04 on 12-29. Then D100's run — the .152 card run
-  needs owner-check + lock and the camera (dark until the owner looks); the VM rehearsal
-  PASSED (zygote 0.3).
-- **N85 unblocked** (N86 accepted): the next build task after K50. N81 needs N86 + N85.
-- **K47/K48 wait on the bench camera** (dark until the owner looks). **K30 waits on .118.**
-- **.152:** UP with our system at 13:15; its network drops now and then — xo-up.py before
-  any timed work. Null modem is on the XO-4 (A-373): hands off /dev/ttyUSB0.
+- **K50 DONE** (14:25 entry + report). **N87 DONE** (13:55 entry + report + addendum).
+  Do NOT rebuild either unless the architect reopens them.
+- **Next (A-376 §4, .152):** save `/var/lib/xo-log/messages*` to the Pi; how long
+  .152 has been up; what it said around 02:04 on 12-29. .152 is UP with our system
+  (xo-up.py: dropbear, our image); reading-only is fine; the camera is dark until the
+  owner looks. Then **D100**'s .152 card run (needs owner-check + lock; VM rehearsal
+  PASSED) — but note A-378's spirit: nothing that reboots .152 without a green light.
+- **N85 unblocked** (N86 accepted): the next BUILD task after the .152 items. N81
+  needs N86 + N85.
+- **K47/K48 wait on the bench camera** (dark). **K30 waits on .118.**
+- **Cable:** agent /dev/ttyUSB0 → the XO-4 (.53); listening only, no typing (A-373 §3,
+  A-376 §6); CABLE_HOST set in xo-up.py. **No reboot/poweroff/kernel swap on the XO-4**
+  (A-378) — nobody can switch it on during the day.
 - smarty: the model server (gufo) runs, ~16 GB available → shared-mode builds only
   (-j4, 4 GB scope).
 - No HOLD.

@@ -15,7 +15,7 @@ What it prints from the cable stays on the Pi (quote single lines; never serial 
 """
 # Which XO the owner's null-modem cable is on. Moved on 2026-12-29 from .152 to the XO-4 (A-362). Change it here when it moves.
 CABLE_ON = "the XO-4"
-CABLE_HOST = None          # the network address of that XO; None = don't listen at all
+CABLE_HOST = "192.168.3.53"  # network address of that XO; None = do not listen at all (A-379: the owner's XO-4, resolved from the newest known_hosts line)
 
 import argparse, calendar, glob, os, re, socket, subprocess, sys, time
 
