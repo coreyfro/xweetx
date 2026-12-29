@@ -1,0 +1,6 @@
+# Build products and test-run stubs — never committed:
+#   sugar-activity3-c : the compiled C client (built per-arch; see test-n67.py build())
+#   sugar-activity3.py: the STUB wrapper test-n67.py writes for the fallback cases
+#                        (the real wrapper lives one level up: ../sugar-activity3.py)
+sugar-activity3-c
+sugar-activity3.py
