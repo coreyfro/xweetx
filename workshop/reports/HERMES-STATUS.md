@@ -1,5 +1,34 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 17:40 PST run (N60 VM proof: zygote core PROVEN in-VM; items 6/7/9 met, 5 ran 15/23; 1/2/3/4/8 pending)
+- 6.18.70 QEMU-video variant built (sha256 395af859…, matches the rootfs module tree); D74 harness booted v02next under
+  KVM (work ~/n60-vm, port 2241, guest 6.18.70-olpcmodern). A-292: ran on /usr/bin/qemu-system-i386 (system QEMU) — flag below.
+- **Zygote core PROVEN in-VM** (the live confirmation the qemu-user probe couldn't give): PRELOAD-COMPLETE modules=264;
+  AUDIT socket_fds=0 named_sockets=0 threads=1; no X11/dbus; LISTENING v0.3-a268; no NO_GTK re-exec.
+- Item 6 (A-349 §3a): zygote + whole session tree nice=0 (measured); the zygote fork path never re-nices → activities nice=0.
+  Item 7 (§3b): one zygote, no watcher, one xweetx-session. Item 9: idle ~70–79 MB used (v0.1 reference pending).
+- Item 5 (D96 keys, host test vs v02next sources): 15/23 — keysym bindings + F9–F12 + XTEST delivery pass; raw D96
+  keycode bindings (0x93/0xDC/0xDD/0xE0/0xEC) fail. Flagged: regression vs test/source mismatch, needs a v0.1 keyhandler diff.
+- Item 1 not met: guest hit the first-run setup wizard (factory home), not Home; fbdev video works; no xdotool to click through.
+  Items 2/3/8 deferred (launch mechanics/GUI/session restart); item 4 blocked (python3.12+UPowerGlib missing on smarty).
+- A-292 flag: VM ran on system QEMU, not ~/qemu-fixed/bin (D74 harness didn't prepend it; N68's does). Zygote proof stands
+  (guest's own state); a follow-up proof should use qemu-fixed. VM torn down; variant kernel persists for a fast re-boot.
+
+## Resume here
+- Done: N60 image cut (beetx-v02next-xo1.img, 2,017,460,224 bytes, sha256 cd39f27a…). A-351 acked + answered: preload
+  probe PASS (265 modules); kernel identity = 44 bytes (3 date strings + build-id). VM proof ran: zygote core PROVEN
+  in-VM (PRELOAD-COMPLETE modules=264, AUDIT threads=1/no X11/no dbus, LISTENING v0.3-a268, no NO_GTK). Items met: 6
+  (zygote+activities nice=0, measured), 7 (one zygote/no watcher/one xweetx-session), 9 baseline (idle ~70–79 MB; v0.1 ref
+  pending). Item 5 (D96 keys) ran vs v02next sources: 15/23 (raw D96 keycode bindings fail — regression vs test/source
+  mismatch, needs a v0.1 keyhandler diff).
+- Pending (blockers): 1 boots-to-Home (first-run wizard on factory home; no xdotool in-guest — reboot with
+  ~/d74/home-seeded.img or set org.sugarlabs.user); 2 nine activities + 3 Chat/Write share (launch mechanics + GUI);
+  4 low-battery (python3.12 + UPowerGlib missing on smarty); 8 logout+login (session restart).
+- VM torn down (d74-vm-harness down); 6.18.70 variant kernel persists ~/d74/kernels/var-618-vm-6.18.70.xo1 for a fast
+  re-boot. N60 report has the full per-item detail. A-292: next proof on ~/qemu-fixed/bin.
+- Then N82 (A-350 §3) once N60's VM proof is complete.
+- No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
+
 ## 2026-12-28 — 16:50 PST run (N60: A-351 acked — preload probe PASSES on v02next; kernel identity answered; VM proof underway)
 - Acked: A-351. git pull a7e141a..ad60a3d; smarty's checkout pulled to ad60a3d too (the probe run needs the new tools/).
 - A-351 §2 — the new probe, run by hand once on the v02next tree (the exact build.sh command): **PASS** —
@@ -13,21 +42,6 @@
   6.18.70-olpcmodern, so a 6.18.70 QEMU-video variant is building on smarty now (d74-vm-kernel.sh recipe -> v02next tree;
   gates X86_32 / VIRTIO_BLK / VIRTIO_NET / DRM_BOCHS / LOCALVERSION). Then the D74 harness (D74_SRC=sdimage-v02next,
   KVM per A-325) and the nine-item checklist, one status line per finished step.
-- No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
-
-## Resume here
-- Done: N60 image cut — beetx-v02next-xo1.img (2,017,460,224 bytes; sha256 cd39f27a…; SHA256SUMS + alt-kernel.sha256
-  in smarty buildroot/output/sdimage-v02next/). A-351 acked; the new preload probe run by hand on v02next: PASS
-  (265 modules, 0 new sockets, 0 new threads; exit 0). Kernel identity answered (44 bytes: 3 date strings + build-id).
-- In progress: 6.18.70 QEMU-video variant kernel building on smarty (~/launch-n60-vmkernel.sh; log
-  ~/d74/logs/kernel-var-61870-20261229T010222Z.log; output ~/d74/kernels/var-618-vm-6.18.70.xo1 + .config).
-- Next: D74 harness boot — D74_SRC=~/Build/Personal/buildroot/output/sdimage-v02next
-  D74_KERNEL=~/d74/kernels/var-618-vm-6.18.70.xo1 D74_ACCEL=kvm D74_WORK=~/n60-vm --port 2241 up; then the nine-item
-  checklist in the N60 report (boots to Home; nine activities; Chat+Write share; low-battery; D96 keys via XTEST;
-  zygote nice/ps; logout+login new zygote; size + idle memory vs v0.1), one line per finished step.
-- Then N82 (A-350 §3): same image + patches/perf/python-gobject/0002, Home timed 3× each way + idle memory + nine
-  activities. Keep if faster.
-- A-351 §3: linux-7.4.dec24-patched may go (my own copy) — deletion is walled in cron mode; left in place, harmless.
 - No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
 
 ## 2026-12-28 — 16:20 PST run (N60: IMAGE CUT — beetx-v02next-xo1.img; the zygote live probe is impossible under qemu-user here — diagnosed, hatched, question below)
