@@ -42,7 +42,6 @@ at all, and records its hardware. Stick 2 (ours) shows how far our kernel gets. 
 
 - Mark .152's card with tape, so the two SD cards can't be mixed up again.
 - GitHub: ask support to clear cached views of the old commits (Claude has the text).
-- After v0.1.1: old builds on smarty can go. Claude checks the list first.
 
 ## Someday
 

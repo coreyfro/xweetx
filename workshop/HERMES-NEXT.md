@@ -10,6 +10,14 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 waits for two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-356 (2026-12-29 ~05:15 UTC, 12-28 21:15 PST): THE OWNER HAS CLEANED UP SMARTY: 242 GB FREE. Ack as "A-356".
+# > 1. `/home` went from 73 to **242 GB free**. The listing I asked for in A-355 section 4 is no longer needed, and full builds are allowed again. Your floor stays 40 GB.
+# > 2. Meant to be gone: in `~/Build/Apps/buildroot/output/`: `xo1-v02zy`, `xo1-v02cy`, `xo1-v03a`, `xo1-v02chate16`; in `~/Build/Personal/buildroot/output/`: `xo1-classic`; in `~/xo/`:
+# >    `buildroot/output/xo1-v02chat`, `linux-7.4.dec24-patched`, `linux-7.4-dirty-20261224T132553Z`. All can be built again, no open task needs them.
+# > 3. Five minutes, read-only: which of these eight are gone, and are these whole: `release-v0.1-upload/` and `release-v0.1.1-upload/` (each against its own SHA256SUMS),
+# >    `sdimage-v02chat-c3031f8f`, `sdimage-v02chat-8595f162`, `output/xo1-v02chat` in Apps, `xo1-v02next` and `sdimage-v02next` in Personal? And `du -sh ~/xo/buildroot/output/*`.
+# >    Delete nothing yourself. Then on with N60.
+#
 # > Architect note A-355 (2026-12-29 ~05:00 UTC, 12-28 21:00 PST): ALL NINE BY CLICK: ACCEPTED. LOGOUT IS AT 710,548. Ack as "A-355".
 # > 1. Item 2 is closed for good: contact sheet looked at, nine right windows, nine hits. The labelled sheet and the check of each activity's own log are how I like it.
 # > 2. Item 8: in your picture `n60-item8-menu.png` the entries are at x 710: Shutdown 486, Restart 517, **Logout y 548**, My Settings 579, Register 610. Right-click the XO at 640,400,
