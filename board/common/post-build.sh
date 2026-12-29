@@ -108,9 +108,6 @@ fi
 V02FOUND=0
 for a in "$@"; do [ "$a" = v02 ] && V02FOUND=1; done
 if [ "$V02FOUND" = 1 ]; then
-    # Upstream's S01syslogd doesn't create the folder that /etc/default/syslogd names, and without it
-    # nothing is kept (found on the owner's XO-4, 2026-12-29).
-    mkdir -p "$T/var/lib/xo-log"
     # buildroot >= the 2026.02 line installs S01syslogd/S02klogd itself (busybox.mk
     # BUSYBOX_INSTALL_LOGGING_SCRIPT) when no external syslog package is selected. Writing
     # S11syslog on top of those made boot print cosmetic "Starting syslogd: FAIL" lines

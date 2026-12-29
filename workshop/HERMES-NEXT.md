@@ -14,7 +14,7 @@ Instruction: 44
 # > 1. N84: sync once more first. New in the tree: `board/common/rootfs-overlay/usr/sbin/xo-keytest` (counts short key taps). And a hard link `XO4-sugar-<commit>.img` beside the image: the owner once wrote an XO-1
 # >    image by mistake, the names are too alike.
 # >    Also: `CONFIG_LOG_BUF_SHIFT=18` (kernel config changed: regenerate `.config.built` as you did for A-364), and N84's row has a Wi-Fi check: the owner's XO-4 has no Wi-Fi device, although the card is found.
-# >    And `/var/lib/xo-log/` was missing in the image, so no log was kept: `post-build.sh` creates it now. Check on the virtual XO-4 that `messages` is there and survives a restart. Does v02next (XO-1) lack it too?
+# >    Kept log: `/var/lib/xo-log/` IS in the image (I wrote otherwise at 10:34 PST, wrong; that change is taken back). Wi-Fi on the real XO-4: driver, firmware file and udev all work (the card says "WLAN FW is active"); then one read fails with a checksum error (-84), a command times out and the driver gives up. A slower SDIO clock is being tried by the owner. Nothing for you to do about it in N84.
 # > 2. D115 is P2 now and says more: the owner's XO-4 misses short taps in OLPC's system and in ours, so look below Linux. Reading only.
 #
 # > Architect note A-369 (2026-12-29 ~18:00 UTC, 10:00 PST): SUGAR RUNS ON THE REAL XO-4. N84 NEEDS ONE MORE PATCH (0006). Ack as "A-369".
