@@ -1,5 +1,36 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 23:00 PST run (A-359 acked: item 3 UNBLOCKED + network fix applied; D110 three-logout proof DONE on v02next)
+- A-359 acked (pulled 0cc9830 mid-run). XO-4 black screen explained: the firmware freezes the display before the jump,
+  OLPC's kernel releases it, ours only when a module loads; `boot/olpc.fth` now releases it (`om-show-screen`); proven on
+  the virtual XO-4 (`tools/xo4-vm/`), not yet on a real one. A-358 §3 corrected (serial-port-3 debug stays off). Item 9
+  accepted. **Order now: N60 item 3, N83, D114, D110, N82.**
+- **Item 3 UNBLOCKED; A-359 §3 network fix applied + verified in BOTH guests.** The `GetMembers=['1']` silent join is the
+  12-22 fault re-surfacing: multicast/group traffic left through eth1 (mgmt NIC), not eth0 (the shared nLan). My guests
+  were freshly rebooted this run (the route does not survive a restart), so it was gone. Pasted raw: BEFORE (A and B)
+  `ip route get 224.0.0.251` -> `multicast 224.0.0.251 dev eth1  src 10.0.2.15`; `ip route add 224.0.0.0/4 dev eth0` ->
+  ROUTE-ADDED (both); AFTER A `dev eth0  src 169.254.46.1`, B `dev eth0  src 169.254.46.2`; `ip route show` ->
+  `224.0.0.0/4 dev eth0 scope link`. NEXT (not done this run): put the route into the pair's start script, share afresh
+  with a new id, then the Chat + Write round trip; if it still fails with the route in place, repeat on v0.1.1 and report.
+- **D110 three-logout proof DONE on v02next.** The A-357 fix (`dbus-run-session --`) hand-installed in both guests'
+  `/etc/default/xweetx-session` (sha256 `ae0a8af...`, the `export GSETTINGS_BACKEND=keyfile` line preserved), both
+  rebooted; the session bus is now a child of `dbus-run-session`. Three XO-menu logouts (Logout row y=548; Shutdown 485 /
+  Restart 517 / Logout 548 / My Settings 580, matching A-355): every old-session PID gone each time, exactly one fresh
+  zygote / dbus-run-session / session-bus / jarabe / mission-control / salut / datastore-service, MemAvailable 286380 /
+  298440 / 286112 kB, and `grep -c "Failed to open index" datastore.log` = **0 at baseline and after all three** — the
+  A-357 fault (index locked -> deleted -> rebuilt) does NOT reproduce. Home visually identical to baseline after each
+  logout (coloured person + chat, normal line-art, no greyed/spinner/rebuilding): 5 PNGs in
+  `workshop/reports/d110-evidence-20261228/` (baseline, menu, postlogout1/2/3; raw PPMs kept on smarty `~/d110/shots/`).
+  Per-logout `ps` output is in the session transcript.
+- D110 still open: (a) "from a second VM the first is seen once, not twice" — process-level evidence supports it (one
+  salut per session, no survivor/duplicate after each logout), but a direct second-VM neighborhood capture was not
+  conclusive this run (VM B's logs show no neighbor entries; BusyBox guest); (b) "Restart now after a language change,
+  once" — not run this run.
+- smarty: n46-vm-a :2246 + n46-vm-b :2247 up (fix + multicast route installed; A on its 3rd fresh session); :2242 orphan
+  untouched. /home 245G free (floor 40G). Nothing deleted (repo PPM scratch dropped only after confirming the smarty
+  copies), no card writes, no locks, no builds (A-358 §4 quiet time holds).
+- Next (A-359 §5): item 3 round trip + start-script route, then N83, D114, D110 (finish a+b), N82.
+
 ## 2026-12-28 — 22:55 PST run (N60 item 9 COMPLETE; item 3 BLOCKER — B's join does not federate; A-357 + A-358 acked)
 - A-357 acked: §4's false build-folder table replaced with a correction line + the pasted raw listing (commit 3be97e0);
   both upload folders re-verified (v0.1 5/5 OK, v0.1.1 6/6 OK; `pwd` proves release-v0.1.1-upload lies **inside**
