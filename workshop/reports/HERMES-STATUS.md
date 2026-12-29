@@ -17,10 +17,11 @@
   dir 1798534131, `Failed to open index` = 0, Home visually identical to baseline. **B's avahi-browse after
   A's logout: exactly ONE A-entry on eth0 IPv4 (bf80553e@xo -> xo.local -> 169.254.46.1:5298) = PASS.**
   Evidence d110-evidence-20261228/d110-A-d110a-postlogout.png.
-- N83 build running on smarty (tmux n83; openssl stage at 00:35; 14G avail). No new architect notes (A-360/A-359
-  acked at 23:50). Six oldest status entries archived (file passed 30 KB).
-- No card writes, no locks, nothing deleted; guests left running (A back at Home, B idle). Next: D110 (b),
-  N82, and the N83 image steps when the build lands, then D114.
+- **A-361 acked** (pulled mid-run, landed 00:55): item 3 ACCEPTED, **N60 done**; while N83 builds do D110 (a)+(b)
+  then desk tasks; N82 waits for the N83 image; image wanted before noon PST. Build ON TRACK (valac stage 00:57,
+  15G avail) -- no 09:00 checkpoint needed. Six oldest status entries archived (file passed 30 KB).
+- No card writes, no locks, nothing deleted; guests left running (A back at Home, B idle). Next: D110 (b)
+  (language-change UI unexplored -- see Resume), then desk tasks; N83 image steps when the build lands; then D114, N82.
 
 ## 2026-12-28 — 23:50 PST run (A-360 acked: N83 build STARTED on smarty; item-3 multicast route made persistent + guests staged)
 - A-360 acked (pulled 38f51b5). **N83 build STARTED** per A-360 §1 (quiet time begins 12-29 noon, so build now). tmux
