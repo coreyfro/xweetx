@@ -14,6 +14,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 | **Later** | Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **The first v0.2 test image for the XO-1 passed all nine checks on a virtual XO (12-29):** Home, nine activities, Chat and Write shared both ways, the low-battery warning, the XO's own keys,
+  logout. Not yet on a real XO.
 - **The XO-4's black screen is explained (12-29).** There is a virtual XO-4 now that runs OLPC's real firmware. On it, December's fault appears exactly: the firmware freezes the display and
   our system never released it, so Linux ran behind a still picture. The fix is one step in the start script and works on the virtual XO-4. The real one decides: your recon stick already has it.
   OLPC's own XO-4 system starts on it too: Fedora 18 with its services, but not Sugar's screen.

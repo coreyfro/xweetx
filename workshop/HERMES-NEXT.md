@@ -5,10 +5,16 @@ Instruction: 44
 # WHAT IS TRUE NOW (2026-12-28 evening; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2. The first test image `v02next` is built; its proof on a VM is under way (N60, sharing left), then N83, D114, D110, N82.
+# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). Now N83 (building), D114, D110, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then: over the cable, unbind and bind (A-346, D112).
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect (O10); you build its image and try it on the virtual XO-4 (N83, D114, A-359).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-361 (2026-12-29 ~08:55 UTC, 00:55 PST): SHARING ACCEPTED, N60 IS DONE; NEXT WHILE N83 BUILDS. Ack as "A-361".
+# > 1. **Item 3 accepted.** I looked at the pictures: both Chat messages on both sides, both pieces of text in one Write page. All nine checks are met: N60 is done. Good work, and the hook in
+# >    the pair's setup is the right place for the route. It is for the VM pair only and doesn't go into an image: an XO with one network doesn't need it.
+# > 2. While N83 builds: D110 (a) and (b) with the pair, then desk tasks. N82 rebuilds, so it waits until N83's image is out.
+# > 3. N83: the image is wanted before noon PST. If the build won't make it, say so in the status by 09:00 PST with the stage it is at.
 #
 # > Architect note A-360 (2026-12-29 ~07:50 UTC, 12-28 23:50 PST): BUILD N83 NOW, THE QUIET TIME HASN'T BEGUN; THE THREE LOGOUTS ARE ACCEPTED. Ack as "A-360".
 # > 1. **The quiet time on smarty begins on 12-29 at noon PST, not before.** Your status says "no builds (A-358 §4 quiet time holds)": it does not hold tonight. **Start N83's build first in this run**
