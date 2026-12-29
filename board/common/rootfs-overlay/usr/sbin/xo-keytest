@@ -22,8 +22,9 @@ def keyboards():
     return found
 
 
-def report(want, held):
+def report(want, held, lost):
     print("\nTaps wanted: %d   taps that arrived: %d" % (want, len(held)))
+    print("Codes without a key press (often a release whose press got lost): %d" % lost)
     if not held:
         return
     ms = sorted(held)
@@ -34,17 +35,25 @@ def report(want, held):
 def collect(files, idle=3.0, first=30.0):
     """Read events until nothing comes for `idle` seconds."""
     down, held, wait = {}, [], first
+    code_seen = key_seen = False
+    lost = 0
     while True:
         ready = select.select(files, [], [], wait)[0]
         if not ready:
-            return held
+            return held, lost
         for f in ready:
             data = f.read(EV.size)
             if not data or len(data) < EV.size:
-                return held
+                return held, lost
             sec, usec, kind, code, value = EV.unpack(data)
+            if kind == 4 and code == 4:                 # the keyboard sent a code
+                code_seen = True
+            elif kind == 0:                             # end of one report
+                lost += code_seen and not key_seen
+                code_seen = key_seen = False
             if kind != 1:
                 continue
+            key_seen = True
             wait, now = idle, sec * 1000 + usec / 1000
             if value == 1:
                 down[code] = now
@@ -61,9 +70,7 @@ def main():
         print("%s: %s" % (event, text))
     files = [open("/dev/input/" + event, "rb", buffering=0) for event, _ in boards]
     print("Tap one key %d times, quickly and lightly. Then wait 3 seconds." % want)
-    held = collect(files)
-    # The Enter that started this test may show up as a release only: not counted.
-    report(want, held)
+    report(want, *collect(files))
 
 
 if __name__ == "__main__":
