@@ -1,5 +1,17 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 01:00 PST run (D110 (b) DONE — PASS; N83 build FAILED at xo-power, fix needs architect call)
+- **N83 FAILED — architect action needed.** Build died at xo-power target-install: `install -s` -> host x86 strip can't read the ARM binary; make Error 2. tmux n83 gone, no build running.
+- Log: ~/Build/Apps/build-logs/n83-xo4-20261228.log lines 264187-264192 ("strip: Unable to recognise the architecture of the input file").
+- Cause: xo-power.mk uses `install -s`; xo4 has BR2_STRIP_strip=y (buildroot strips all ELF at target-finalize via cross strip), so -s is redundant + broken on ARM.
+- Why now: xo1/i686 passed (host strip reads x86); N83 is the first xo4/ARM build of xo-power.
+- Proposed fix: drop `-s` (still stripped globally by BR2_STRIP_strip=y). NOT applied — rule 12, architect-designed package (N50/A-202). Detail: n83-xo4-build-failure-2026-12-29.md.
+- Rebuild if approved: xo-power-dirclean + FRESH=0 (xo-power is the last package reached) = minutes; noon-PST deadline still reachable.
+- **D110 (b) DONE — PASS** (language change + "Restart now", once): real UI — right-click owner tile -> My Settings -> Language -> Español (es_AR.utf8) -> Ok -> Restart now (01:23:59).
+- Post-restart: all 6 old PIDs gone; one fresh set (dbus 3198/jarabe 3201/datastore 3260); MemAvail 286716 kB; 0 "Failed to open index" anywhere; new jarabe LANG=es_AR.utf8.
+- Home icons: normal mixed grey/coloured (same as baseline), no spinners/blanks. Evidence d110-evidence-20261229/ (9 PNGs) + d110b-language-restart-2026-12-29.md.
+- No card writes, no locks, nothing deleted; guests left running. No new architect notes (A-361 latest, acked 00:53).
+
 ## 2026-12-29 — 00:20 PST run (N60 item 3 COMPLETE — accepted by A-361; D110 (a) DONE)
 - Item 3 done on the v02next pair (A :2246 / B :2247); aids Chat n60_i3r_1798532556, Write n60_i3w_1798533072; route fix (224.0.0.0/4 dev eth0) verified on both before retry.
 - Chat: A shared (toolbar -> Private -> My Neighborhood); B joined same aid -- "Alpha is here", input enabled (was stuck); A->B and B->A both delivered, screenshots on both sides.
@@ -126,30 +138,25 @@
   ~/n60-vm-run3-20261228. Remaining: item 2 re-run, 8, 3, 9.
 
 ## Resume here
-- N83 XO-4 build RUNNING on smarty (tmux `n83`, started 23:54 PST 12-28): Apps lane ~/Build/Apps/buildroot,
-  output/xo4-v02, FRESH=1 shared (-j4, MemoryMax=4G, nice 19). Log
-  ~/Build/Apps/build-logs/n83-xo4-20261228.log — openssl stage at 00:35 PST, 14G avail. Poll with
-  ssh smarty 'tail ~/Build/Apps/build-logs/n83-xo4-20261228.log'. Build survives in tmux.
-- N83 WHEN IT LANDS: scripts/mk-xo4-sdimage.sh ~/Build/Apps/buildroot xo4v02 (writes output/sdimage-xo4v02,
-  rm -rf's it -- b049e7f2 is safe in sdimage-xo4v02-b049e7f2/); preserve via mv to sdimage-xo4v02-<imgsha8>/;
-  checks: scripts/check-bootmedia.py + CONFIG_DEBUG_LL off in the built kernel .config + boot/olpc.fth on the
-  image == repo's; report path/size/sha256. A-360: owner may want it 12-29; quiet time begins 12-29 noon PST.
-- N60 item 3 COMPLETE (00:20 run): Chat + Write round trip both directions; n60 report RESOLVED section +
-  workshop/reports/n60-evidence-20261229/ (7 PNGs). Guests still RUNNING: A=Alpha 169.254.46.1 :2246
-  ~/n46-vm-a, B=Bravo 169.254.46.2 :2247 ~/n46-vm-b (v02next, nLan 127.0.0.1:4444, 384MB TCG); route hook
-  installed in both. UI notes in the report: chmod 644 on pushed tools; atspi.py find + SEPARATE-process XTEST
-  click; type via stdin mode (argv quoting breaks through nested ssh).
-- Order (A-360 §3): N83 (running) -> item 3 (DONE) -> **D110 (a) DONE 00:53** (logout via XO menu; B's
-  avahi-browse shows exactly ONE A-entry on eth0 IPv4 bf80553e@xo/xo.local/169.254.46.1:5298 = PASS; session
-  cycled clean, MemAvail 296412 kB, 0 index-fails, Home = baseline; evidence d110-A-d110a-postlogout.png)
-  -> NEXT D110 (b): "Restart now" after a language change, once, same checks as after a logout. The language
-  change UI is UNEXPLORED — find it first (My Settings? welcome wizard?); the Logout-row procedure that works:
-  Home -> click Alpha tile (~640,400) -> menu opens anchored to the tile (position varies — ALWAYS re-locate
-  the row with `atspi.py find 'Logout'` in a fresh process, then XTEST-click its centre; a screenshot-based
-  coordinate went stale once and the click missed). -> N82 -> D114 (needs the N83 image; tools/xo4-vm/ on
-  smarty). smarty: n46-vm-a/b up (A back at Home, B idle) + :2242 orphan + 12 tmux sessions (n83 = build;
-  other 11 pre-existing, don't touch). /home ~243G free. Don't stop VMs/sessions you didn't start. No HOLD.
-  .152 free (English). K47/K48 + O24/O10 owner-waiting.
+- **N83 XO-4 build FAILED at xo-power** — strip toolchain bug: `install -s` uses the host x86 strip,
+  which can't read the ARM binary (xo4 has BR2_STRIP_strip=y, so buildroot strips globally via the cross
+  strip; -s is redundant+broken on ARM). Fix proposed (drop `-s`), NOT applied — rule 12, architect-designed
+  package (N50/A-202). Full diagnosis + rebuild plan: n83-xo4-build-failure-2026-12-29.md. NO build running.
+  If approved: xo-power-dirclean + FRESH=0 (xo-power is the last package reached = minutes), then
+  scripts/mk-xo4-sdimage.sh ~/Build/Apps/buildroot xo4v02 + N83 checks (check-bootmedia.py, CONFIG_DEBUG_LL
+  off, boot/olpc.fth == repo); preserve as sdimage-xo4v02-<imgsha8>/. Lane: smarty ~/Build/Apps/xweetx
+  (38f51b5=A-360) + ~/Build/Apps/buildroot/output/xo4-v02 (NOT the Personal lane — that lags at A-357).
+- **D110 (a) DONE** (00:53) + **D110 (b) DONE — PASS** (this run): (b) = language change (Español/
+  es_AR.utf8) + "Restart now" once; old PIDs gone, fresh set up, 0 index-fails, jarabe LANG=es_AR.utf8,
+  Home normal. Evidence d110-evidence-20261229/ (9 PNGs) + d110b-language-restart-2026-12-29.md.
+- Guests still RUNNING: A=Alpha 169.254.46.1 :2246 ~/n46-vm-a, B=Bravo 169.254.46.2 :2247 ~/n46-vm-b
+  (v02next, nLan 127.0.0.1:4444, 384MB TCG). UI notes: right-click owner tile -> BuddyMenu (left-click
+  activates); atspi.py find + SEPARATE-process XTEST click; palettes show native names (Español, not
+  Spanish); /tmp tools (atspi.py/xo-xtest.py) survive the session restart; QEMU screendump only, never quit.
+- Order (A-360 §3 / A-361 §2): N83 (FAILED, fix pending architect) -> D110 (a)+(b) DONE -> desk tasks ->
+  D114 (needs the N83 image; tools/xo4-vm/ on smarty) -> N82 (waits for the N83 image). smarty: n46-vm-a/b
+  up + :2242 orphan + ~12 tmux sessions (pre-existing, don't touch). /home ~248G free. Don't stop VMs or
+  sessions you didn't start. No HOLD. .152 free (English). K47/K48 + O24/O10 owner-waiting.
 
 ## 2026-12-28 — 18:55 PST run (N60 item 2 MET: 9/9 activities launch through the session zygote; item 6 direct child measured)
 - git pull: smarty 311c84d; no new architect notes (A-352 still latest; both workshop files unchanged since the 17:55 ack).
