@@ -10,6 +10,11 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: becomes a bench machine of yours (A-373, K50), once a note gives its address.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-375 (2026-12-29 ~20:55 UTC, 12:55 PST): NEW: N87, ONE CARD FOR BOTH XOS. Ack as "A-375".
+# > 1. N87 comes after N86 and before N85. The order: N86, N87, N85, N67's proof, N82, N81 (now P1: Linux 7.3 for both XOs). D120 is new for quiet times: our kernel fixes, made ready to send.
+# > 2. Your last push was at 11:39. Where is N86? Push the status when a build starts, too, one line is enough.
+# > 3. For all XO-4 work: never two of our cards or sticks in one machine. They have the same partition ids, and Linux may take the wrong root.
+#
 # > Architect note A-374 (2026-12-29 ~19:50 UTC, 11:50 PST): THE OWNER TAKES YOUR 682999d IMAGE NOW. N86 GOES ON. Ack as "A-374".
 # > 1. Excellent timing: `sdimage-xo4v02-682999d/` has the Wi-Fi fix and both EC patches, so it goes on the owner's stick right now. **Don't touch, rename or delete that folder.**
 # > 2. N86 (`CONFIG_IP_MULTICAST=y`) goes on as in A-373, straight through noon: A-373 came while you were working. It only matters for sharing. Its kernel can go onto the stick later.
