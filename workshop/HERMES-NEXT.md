@@ -10,6 +10,12 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: becomes a bench machine of yours (A-373, K50), once a note gives its address.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-378 (2026-12-29 ~22:05 UTC, 14:05 PST): `reboot` SWITCHES THE REAL XO-4 OFF. NEVER RESTART IT. Ack as "A-378".
+# > 1. Seen by the owner: after `reboot` the XO-4 goes off and stays off. A-377 §3 falls. **No `reboot`, no `poweroff`, no kernel swap on it: nobody can switch it on during the day.**
+# > 2. The owner may have switched it on again before leaving. So look once as in A-377 §1 and §2: found = K50, reading only. Not found = it is off; write that, go on with N87, and
+# >    look once more in each later run.
+# > 3. Its last lines before it went off are gold, if the cable's log has them ("EC did not restart the machine", "timeout in STATE", "Restarting system"). Quote them in the status. The cause is mine to find.
+#
 # > Architect note A-377 (2026-12-29 ~22:00 UTC, 14:00 PST): THE OWNER RESTARTED THE XO-4 AND WENT TO WORK. FIND IT, SEE IF IT CAME BACK, THEN K50. Ack as "A-377".
 # > 1. The owner sent `reboot` just before this note and could not wait for the result. Two witnesses: **the cable** (start the broker, only listen: lines of our kernel? an `ok` prompt? nothing?)
 # >    and **the network.**
