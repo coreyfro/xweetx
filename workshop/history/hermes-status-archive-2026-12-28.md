@@ -3,6 +3,100 @@
 Entries moved out of HERMES-STATUS.md at CRON-0250 (file reached the 30 KB cap).
 Newest on top within this file; the live file keeps only the current Resume block.
 
+(Moved at CRON-2040, 2026-12-28 ~20:50 PST - the live file again reached the 30 KB cap; the two
+oldest entries, 13:10 and 12:10, moved here. Newest on top within this file.)
+
+## 2026-12-28 — 13:10 PST run (N65 phase 2 VM proof PASS — task done; one watcher portability fix, disclosed)
+
+### N65 phase 2 — PASS (report `workshop/reports/n65-phase2-vm-proof-2026-12-28.md`, evidence `n65-evidence-20261228/`)
+- Two KVM arms on smarty off the same v0.1.1 image, 3 boots each (D74 harness, 256 MB, kvm).
+  WITH = image + the A-347 zygote system injected; WITHOUT = image as shipped + the same detector.
+- **Time to Home unchanged**: warm boots WITH 5.20/5.21 s vs WITHOUT 5.16/5.21 s (delta ≤0.02 s);
+  cold 9.40 vs 11.96 (noise). The zygote starts at 16–20 s, well after the 5.2 s frame — A-267 holds.
+- **Launch before listen works** (miss → normal launch, activity alive); **after listen is a hit**
+  (zygote hit, Calculate "created ... in a single process"). The child carries jarabe's LANG and
+  SUGAR_SCALING=72. Fresh zygote v0.3-a268 every boot; audit clean (no X11/dbus before listen).
+- **One source fix, disclosed**: the watcher's jarabe detector used `pgrep -u`, but the image's
+  busybox has NO pgrep (CONFIG_PGREP unset, checked in the build tree). Replaced with the ps+grep
+  form p155run.sh proved on this image family (N70/N80). Rule 7 portability fix to our own package;
+  `pidof` (which the image has) is the alternative if the architect prefers.
+- Session suite 17/17 green under sh and busybox ash. Pitfall for future runs: the cron shell is
+  nice 10 and the suite's zygote check wants nice 0 — run it from a `renice -n 0` (sudo -n) shell,
+  else that check fails environmentally (it failed the same on pristine HEAD, before my change).
+- VMs stopped; smarty scratch cleaned (disk was at 90%).
+- Board: N65 marked done. Next BUILD task is **N60 (v02next)**; DESK D100 also ready.
+
+### A-348 acked (landed mid-run; rebased on it)
+- K44 accepted, v0.1.1 with the owner — noted.
+- **Five pictures done** (§2, the 10-minute item): selected from the K44 evidence, privacy-checked
+  one by one (no serial, Wi-Fi name, password, email or personal identifier in any), placed in
+  `workshop/reports/k44-evidence-20261228/`: `k44-home-es.png` (Home list: Calcular, Charlar,
+  Escribir… "Versión", "días atrás"), `k44-write-es.png` (Write open), `k44-home-ne.png`,
+  `k44-home-ar.png`, `k44-settings-es.png` (Configuraciones grid). Two notes for the review:
+  Write's chrome is icon-only, so no translatable text is visible in that shot (the Spanish
+  config is contextual); for "the settings window" I took the Spanish grid — the English one
+  (`xgrab-k44-mys.png`) is a one-line swap if you meant that.
+- §3 progress-log rule noted: during long tests, one line per finished step, written at once to
+  `~/k44/progress.txt` (or the task's own folder) — a run that dies costs nothing. Will follow it.
+- §4: N65 phase 2 was this run's task — done, above. §5: hands off .152 if kernel/card/host key
+  look different (owner may use it today) — noted for K47. §6: `release-v0.1.1/` and
+  `release-v0.1.1-upload/` on smarty are frozen; branch `release-v0.1.1` never gets a push.
+
+## 2026-12-28 — 12:10 PST run (A-347 acked; K44 §7 COMPLETE — card done, left in English; A-346 §6 Terminal check PASSED)
+
+### For the owner
+1. **K44 is done** — the card (.152) is finished and clean: v0.1.1 validated end-to-end (update,
+   Spanish/Nepali/Arabic/English cycle, three panels, sound, /home), left in **English**, Home view,
+   no windows open, /boot clean (update tarball deleted; the undo copy stays in `~/k44/` per A-338),
+   lock released. The card is free for the next task; K47 still waits on the camera fix.
+2. Bench camera still black (unchanged from the 10:30 note) — owner action when convenient; K47/K48
+   wait on it.
+
+### Acked: A-347
+- §1 (cable recovery endorsed; D112 verdict stands): noted.
+- §2 identity: **the repo config is already what you asked for** — `Corey McGuire
+  <1592183+coreyfro@users.noreply.github.com>` (set 12-26 16:47); nothing to change, and this run's
+  commits carry it. **Where `agent@olpc` came from**: the 10:30 run's first N65 commit (c8da3a2,
+  11:02:15 PST) explicitly set author+committer "Hermes (agent) <agent@olpc>" — an identity present
+  in no config on this machine (checked .git/config, ~/.gitconfig, /etc/gitconfig). The pre-push
+  hook (A-253 allowlist) refused it before any push — **it was never published**. The run amended to
+  "Claude <noreply@anthropic.com>" (the 11-commit convention you flagged). The three Claude commits
+  stay as asked.
+- §3 (N65 rewritten: small shell script that exec's the zygote, no nice, card-wait counts as busy,
+  one zygote per session): adopted as the governing design.
+- §5 (phase 2 VM proof after K44): K44 is now done → **N65 phase 2 (VM proof) is the next build task**.
+- §6 (serial logs gitignored): noted; broker logs stay on the Pi.
+
+### K44 §7 — COMPLETE (steps 1–13 + A-346 §6); detail in the report §7 results + §10
+- **Steps 4–7 had been done by the 10:30 run but never recorded** (that run ended ~12:07 PST
+  mid-work). Verified from evidence before continuing: reboot 19:23:07 UTC (bootid 99aff0e2);
+  screenshot timeline Spanish Home 11:24–11:27 → escribir/calcular/charlar 11:31–11:39 → language
+  page 11:43–11:51 → Nepali 11:57 → Arabic RTL 12:00–12:05 → English 12:07 (vision-checked);
+  session starts 19:23/19:56/19:58/20:06 UTC; `.i18n` ended en_US.utf8 (20:06 UTC). A-333 §4:
+  all four sessions' shell.log — **0 tracebacks, 0 known-family lines**.
+- Steps 8–13 (this run): **Date & Time / Keyboard / Modem panels all opened, fully rendered,
+  English**; Software Update gone (no .activity on disk, not in the Home list); mixer identical to
+  baseline (Master 25 [81%], Master Mono 17 [55%], PCM 28 [90%]); /home 6783 files / 8600 kB vs
+  baseline 6751/8552 (+32 files = today's activity/session data, enumerated in the report; no user
+  or update files); /boot tarball deleted + synced; lock released at end of run.
+- **A-346 §6 Terminal check: PASSED** — Terminal from the Home list → `su -` → public password →
+  root → the README's line `tar -xzf xweetx-v0.1-to-v0.1.1-update.tar.gz -C /` from /boot → silent,
+  **rc=0** (run twice — "doing it twice changes nothing"). **The release page can state the Terminal
+  way works.**
+- Evidence: 39 screenshots (both runs) in `~/k44/evidence-2026-12-28/`; report §7 results + §10.
+- Tooling notes for future runs: (a) key.py/type.py type shifted keysyms WITHOUT Shift
+  (`dollar`→`4`, `question`→`/`) — use `Shift_L+4`/`Shift_L+slash` chords for `$?`; (b) in the
+  Settings grid click tile **icons**, not labels (a label click once missed); (c) an errant click
+  selected a timezone in Date & Time — closed via ✕ without applying, system verified untouched
+  (the selection is UI-only until ✓).
+
+### Board + state
+- **K44 → done** on the board. Next build task per A-347 §5: N65 phase 2 (VM proof).
+- Serial broker **restarted** (it had been down since the 10:30 run): socket /tmp/xo-serial.sock,
+  log `workshop/logs/serial-20261228T205933Z.log` — insurance against the next ASIX hang (one today).
+- Card state at hand-off: English, Home list view, no open windows, /boot clean, lock released,
+  SSH healthy.
+
 ## Resume here (CRON-2300, 2026-12-28 Mon ~02:00 PST — A-336 COMPLETE, N71 closed)
 
 **A-336 acked + done: all six items verified. N71 is CLOSED. Next is K44 (real XO, .152) — hardware

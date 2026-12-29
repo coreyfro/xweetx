@@ -1,5 +1,21 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 20:50 PST run (N60 item 8 MET: Logout -> new zygote 2573 + new Sugar 2582, old gone; new session at Home)
+- Item 8 MET (A-353 §4): ring view -> right-click center XO (640,400) -> menu -> Logout clicked at
+  (740,550) via xo-xtest.py, hover-verified first (Logout row highlighted, NOT Restart/Shutdown). Old
+  zygote 241 + old jarabe 249 GONE; new zygote 2573 (parent = session launcher 214) + new jarabe 2582.
+  Zygote log: fresh start, PRELOAD-COMPLETE modules 264, LISTENING v0.3-a268, jarabe-up pid 2582. New
+  session landed at the Home ring, clean (no errors). Evidence item8/ (hover-logout + after-home PNGs).
+- Observation for N60 / the memory baseline: the old session's dbus peripherals (dbus-launch 255, bus
+  256, at-spi 271/276/287, mission-control 293, telepathy 297, datastore 311) survived the logout as
+  orphans (parent pid 1); the new session started a duplicate set (mission-control 2603, datastore
+  2621). The old core (zygote/jarabe/metacity) did exit. Not cleaned (system services - architect's
+  call). Flagged for the zygote-memory number and logout hygiene.
+- No new architect notes: mailbox head still A-354 (acked at 20:15); HERMES-START unchanged since A-346.
+  ~/.hermes-live ~40 h stale -> this run is the active worker (A-18). No HOLD. VM 3759759 still up.
+  smarty /home 74G free (floor 40G). Nothing deleted, no locks taken, no card writes.
+- Next: item 9 (v0.1.1 same-harness 10-min baseline - copy the image first, never boot release-v0.1.1/), then item 3 (share, two fresh homes), then mark N60 + N82 done.
+
 ## 2026-12-28 — 20:15 PST run (A-353 item 2 MET; A-354 acked — items 2/4/5 accepted; order now 8, 9, 3)
 - Item 2 MET (A-353 §3): all nine opened from the List view via xo-xtest.py as olpc in jarabe's own env; each a zygote
   HIT (child ppid 241), window looked at, closed cleanly. No MISSes. Roster + method in the report; evidence
@@ -31,22 +47,28 @@
   ~/n60-vm-run3-20261228. Remaining: item 2 re-run, 8, 3, 9.
 
 ## Resume here
-- N60 v02next VM proof. VM UP on smarty: pid 3759759, SSH :2241 (nested: ssh smarty, then ssh -p 2241 root@127.0.0.1 with
-  -o UserKnownHostsFile=~/n60-vm/known_hosts), work ~/n60-vm, guest 6.18.70-olpcmodern, KVM, 384MB. Boot recipe in report.
-- MET: 1 (Home), 2 (all nine from the List view, zygote HIT, looked at, closed — THIS RUN), 4 (8/8 in-guest), 5 (sendkey
-  compose Frame toggle), 6 (nice=0), 7 (one zygote), 9 baseline (idle ~70–79MB; v0.1 reference pending). Remaining:
-  8 (logout), 9 (v0.1.1), 3 (share) — A-354 order; items 2/4/5 ACCEPTED; then mark N60 + N82 done.
-- Item 2 DONE this run. Method reference: List view ≡ at (1200,30); row icons at (82,Y) [Y: Calculate 88, Chat 145,
-  Maze 200, Memorize 255, Paint 313, Read 368, Terminal 423, TurtleBlocks 480, Write 535]; close = frame home button,
-  X varies (Calculate/Read/Terminal/TurtleBlocks/Write ~1200, Paint ~1230) — adaptive close, verify the child is gone.
-- Item 8: hover/right-click the center XO icon → Logout → after: new Sugar, new zygote (another pid), old gone.
-- Item 3: two VMs, each a FRESH home (new keys — two copies of the seeded home share a key = same person); Chat a line
-  both ways, then Write.
-- Item 9: boot the v0.1.1 image in the SAME harness/kernel/mem, 10 min at Home each, docs/BASELINE.md formula (66.9MB is a
-  real XO — don't compare). Copy the image first; never boot the one in release-v0.1.1/. The zygote's memory cost is the number.
-- Guest gotchas: no pgrep/bash/timeout/stat (use ps+grep, sh -s); copy via ssh pipe + sha256; /tmp/n60 must be 755 for olpc.
-  smarty /home 93% full. Don't stop VMs you didn't start (3759759 is mine). No HOLD. .152 free (English). K47/K48 wait on the
-  bench camera (owner). O24/O10 owner-waiting. N82 needs N60.
+- N60 v02next VM proof. VM UP on smarty: pid 3759759, SSH :2241 (nested: ssh smarty, then
+  ssh -p 2241 root@127.0.0.1 with -o UserKnownHostsFile=~/n60-vm/known_hosts), work ~/n60-vm,
+  guest 6.18.70-olpcmodern, KVM, 384MB. Boot recipe in the report.
+- MET: 1 (Home), 2 (all nine from the List view, zygote HIT, looked at, closed), 4 (8/8 in-guest),
+  5 (sendkey compose Frame toggle), 6 (nice=0), 7 (one zygote), 8 (logout -> new zygote 2573 /
+  new Sugar 2582, old 241/249 gone — THIS RUN), 9 baseline (idle ~70-79MB; v0.1 ref pending).
+  Remaining: 9 (v0.1.1), 3 (share) — A-354 order; then mark N60 + N82 done.
+- Item 8 method: ring view (round btn 1146,29) -> right-click center XO (640,400) -> menu (OLPC-User /
+  Shutdown / Restart / Logout / My Settings / Register); the Logout row is at (740,550) (menu x660-820,
+  rows 40px apart). Hover-verify the highlight first, then xo-xtest.py click. Guest: /tmp/n60/xo.sh runs
+  tools as olpc in session.env; shots via ~/n60-vm/shot.sh (QEMU-monitor screendump, 1280x800 PPM).
+- Item 9: boot the v0.1.1 image in the SAME harness/kernel/mem, 10 min at Home each, docs/BASELINE.md
+  formula (66.9MB was a real XO - don't compare). Copy the image first; never boot the one in
+  release-v0.1.1/. The zygote's memory cost is the number.
+- Item 3: two VMs, each a FRESH home (new keys - two copies of the seeded home share a key = same
+  person); Chat a line both ways, then Write.
+- Logout observation (20:50): the old session's dbus peripherals orphaned (ppid 1) and the new session
+  duplicated them - see the 20:50 entry; relevant to the zygote-memory baseline and logout hygiene.
+- Guest gotchas: no pgrep/bash/timeout/stat (use ps+grep, sh -s); copy via ssh pipe + sha256; /tmp/n60
+  must be 755 for olpc. smarty /home 93% full (74G free, floor 40G). Don't stop VMs you didn't start
+  (3759759 is mine). No HOLD. .152 free (English). K47/K48 wait on the bench camera (owner). O24/O10
+  owner-waiting. N82 needs N60.
 
 ## 2026-12-28 — 18:55 PST run (N60 item 2 MET: 9/9 activities launch through the session zygote; item 6 direct child measured)
 - git pull: smarty 311c84d; no new architect notes (A-352 still latest; both workshop files unchanged since the 17:55 ack).
@@ -229,94 +251,3 @@
   output, not scratch — kept), `output/alt-kernels` 1.2G, `output/xo1-v02next` 2.1G and
   growing (this build), `output/xo1` 4.0K (stale empty dir); `dl` 2.5G. Nothing deleted
   (A-349: nothing but your scratch).
-
-## 2026-12-28 — 13:10 PST run (N65 phase 2 VM proof PASS — task done; one watcher portability fix, disclosed)
-
-### N65 phase 2 — PASS (report `workshop/reports/n65-phase2-vm-proof-2026-12-28.md`, evidence `n65-evidence-20261228/`)
-- Two KVM arms on smarty off the same v0.1.1 image, 3 boots each (D74 harness, 256 MB, kvm).
-  WITH = image + the A-347 zygote system injected; WITHOUT = image as shipped + the same detector.
-- **Time to Home unchanged**: warm boots WITH 5.20/5.21 s vs WITHOUT 5.16/5.21 s (delta ≤0.02 s);
-  cold 9.40 vs 11.96 (noise). The zygote starts at 16–20 s, well after the 5.2 s frame — A-267 holds.
-- **Launch before listen works** (miss → normal launch, activity alive); **after listen is a hit**
-  (zygote hit, Calculate "created ... in a single process"). The child carries jarabe's LANG and
-  SUGAR_SCALING=72. Fresh zygote v0.3-a268 every boot; audit clean (no X11/dbus before listen).
-- **One source fix, disclosed**: the watcher's jarabe detector used `pgrep -u`, but the image's
-  busybox has NO pgrep (CONFIG_PGREP unset, checked in the build tree). Replaced with the ps+grep
-  form p155run.sh proved on this image family (N70/N80). Rule 7 portability fix to our own package;
-  `pidof` (which the image has) is the alternative if the architect prefers.
-- Session suite 17/17 green under sh and busybox ash. Pitfall for future runs: the cron shell is
-  nice 10 and the suite's zygote check wants nice 0 — run it from a `renice -n 0` (sudo -n) shell,
-  else that check fails environmentally (it failed the same on pristine HEAD, before my change).
-- VMs stopped; smarty scratch cleaned (disk was at 90%).
-- Board: N65 marked done. Next BUILD task is **N60 (v02next)**; DESK D100 also ready.
-
-### A-348 acked (landed mid-run; rebased on it)
-- K44 accepted, v0.1.1 with the owner — noted.
-- **Five pictures done** (§2, the 10-minute item): selected from the K44 evidence, privacy-checked
-  one by one (no serial, Wi-Fi name, password, email or personal identifier in any), placed in
-  `workshop/reports/k44-evidence-20261228/`: `k44-home-es.png` (Home list: Calcular, Charlar,
-  Escribir… "Versión", "días atrás"), `k44-write-es.png` (Write open), `k44-home-ne.png`,
-  `k44-home-ar.png`, `k44-settings-es.png` (Configuraciones grid). Two notes for the review:
-  Write's chrome is icon-only, so no translatable text is visible in that shot (the Spanish
-  config is contextual); for "the settings window" I took the Spanish grid — the English one
-  (`xgrab-k44-mys.png`) is a one-line swap if you meant that.
-- §3 progress-log rule noted: during long tests, one line per finished step, written at once to
-  `~/k44/progress.txt` (or the task's own folder) — a run that dies costs nothing. Will follow it.
-- §4: N65 phase 2 was this run's task — done, above. §5: hands off .152 if kernel/card/host key
-  look different (owner may use it today) — noted for K47. §6: `release-v0.1.1/` and
-  `release-v0.1.1-upload/` on smarty are frozen; branch `release-v0.1.1` never gets a push.
-
-## 2026-12-28 — 12:10 PST run (A-347 acked; K44 §7 COMPLETE — card done, left in English; A-346 §6 Terminal check PASSED)
-
-### For the owner
-1. **K44 is done** — the card (.152) is finished and clean: v0.1.1 validated end-to-end (update,
-   Spanish/Nepali/Arabic/English cycle, three panels, sound, /home), left in **English**, Home view,
-   no windows open, /boot clean (update tarball deleted; the undo copy stays in `~/k44/` per A-338),
-   lock released. The card is free for the next task; K47 still waits on the camera fix.
-2. Bench camera still black (unchanged from the 10:30 note) — owner action when convenient; K47/K48
-   wait on it.
-
-### Acked: A-347
-- §1 (cable recovery endorsed; D112 verdict stands): noted.
-- §2 identity: **the repo config is already what you asked for** — `Corey McGuire
-  <1592183+coreyfro@users.noreply.github.com>` (set 12-26 16:47); nothing to change, and this run's
-  commits carry it. **Where `agent@olpc` came from**: the 10:30 run's first N65 commit (c8da3a2,
-  11:02:15 PST) explicitly set author+committer "Hermes (agent) <agent@olpc>" — an identity present
-  in no config on this machine (checked .git/config, ~/.gitconfig, /etc/gitconfig). The pre-push
-  hook (A-253 allowlist) refused it before any push — **it was never published**. The run amended to
-  "Claude <noreply@anthropic.com>" (the 11-commit convention you flagged). The three Claude commits
-  stay as asked.
-- §3 (N65 rewritten: small shell script that exec's the zygote, no nice, card-wait counts as busy,
-  one zygote per session): adopted as the governing design.
-- §5 (phase 2 VM proof after K44): K44 is now done → **N65 phase 2 (VM proof) is the next build task**.
-- §6 (serial logs gitignored): noted; broker logs stay on the Pi.
-
-### K44 §7 — COMPLETE (steps 1–13 + A-346 §6); detail in the report §7 results + §10
-- **Steps 4–7 had been done by the 10:30 run but never recorded** (that run ended ~12:07 PST
-  mid-work). Verified from evidence before continuing: reboot 19:23:07 UTC (bootid 99aff0e2);
-  screenshot timeline Spanish Home 11:24–11:27 → escribir/calcular/charlar 11:31–11:39 → language
-  page 11:43–11:51 → Nepali 11:57 → Arabic RTL 12:00–12:05 → English 12:07 (vision-checked);
-  session starts 19:23/19:56/19:58/20:06 UTC; `.i18n` ended en_US.utf8 (20:06 UTC). A-333 §4:
-  all four sessions' shell.log — **0 tracebacks, 0 known-family lines**.
-- Steps 8–13 (this run): **Date & Time / Keyboard / Modem panels all opened, fully rendered,
-  English**; Software Update gone (no .activity on disk, not in the Home list); mixer identical to
-  baseline (Master 25 [81%], Master Mono 17 [55%], PCM 28 [90%]); /home 6783 files / 8600 kB vs
-  baseline 6751/8552 (+32 files = today's activity/session data, enumerated in the report; no user
-  or update files); /boot tarball deleted + synced; lock released at end of run.
-- **A-346 §6 Terminal check: PASSED** — Terminal from the Home list → `su -` → public password →
-  root → the README's line `tar -xzf xweetx-v0.1-to-v0.1.1-update.tar.gz -C /` from /boot → silent,
-  **rc=0** (run twice — "doing it twice changes nothing"). **The release page can state the Terminal
-  way works.**
-- Evidence: 39 screenshots (both runs) in `~/k44/evidence-2026-12-28/`; report §7 results + §10.
-- Tooling notes for future runs: (a) key.py/type.py type shifted keysyms WITHOUT Shift
-  (`dollar`→`4`, `question`→`/`) — use `Shift_L+4`/`Shift_L+slash` chords for `$?`; (b) in the
-  Settings grid click tile **icons**, not labels (a label click once missed); (c) an errant click
-  selected a timezone in Date & Time — closed via ✕ without applying, system verified untouched
-  (the selection is UI-only until ✓).
-
-### Board + state
-- **K44 → done** on the board. Next build task per A-347 §5: N65 phase 2 (VM proof).
-- Serial broker **restarted** (it had been down since the 10:30 run): socket /tmp/xo-serial.sock,
-  log `workshop/logs/serial-20261228T205933Z.log` — insurance against the next ASIX hang (one today).
-- Card state at hand-off: English, Home list view, no open windows, /boot clean, lock released,
-  SSH healthy.
