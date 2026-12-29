@@ -1,5 +1,35 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 16:50 PST run (N60: A-351 acked — preload probe PASSES on v02next; kernel identity answered; VM proof underway)
+- Acked: A-351. git pull a7e141a..ad60a3d; smarty's checkout pulled to ad60a3d too (the probe run needs the new tools/).
+- A-351 §2 — the new probe, run by hand once on the v02next tree (the exact build.sh command): **PASS** —
+  "zygote probe: 265 modules, 0 new sockets, 0 new threads", exit 0. Log: smarty build-logs/n60-zygote-preload-probe-manual.log.
+  SKIP_ZYGOTE_LIVE_PROBE is gone from build.sh (grep: no match) — the hatch and the 16:20 question are both closed.
+- A-351 §4 — kernel question, one line: **yes** — today's rebuilt k74 and v0.1's k74 are both 5,566,976 bytes and differ in
+  exactly 44 bytes: three build-date strings (Dec 22 18:50:45 -> Dec 28 15:57:34) + a 20-byte build-id; the "#1" build
+  number, config and patches are identical. Compared vs the k74 in the preserved v0.1/v0.1.1 dir (sha 37e6244b…); today's
+  is d657eb2f…. (The 199f048b k73d61 is the older 7.3.9 kernel, not v0.1's "7.4" one — see the N60 report.)
+- VM proof (A-351 §4) underway: the only variant kernel on hand is 6.18.68 (D74 era) but the v02next rootfs module tree is
+  6.18.70-olpcmodern, so a 6.18.70 QEMU-video variant is building on smarty now (d74-vm-kernel.sh recipe -> v02next tree;
+  gates X86_32 / VIRTIO_BLK / VIRTIO_NET / DRM_BOCHS / LOCALVERSION). Then the D74 harness (D74_SRC=sdimage-v02next,
+  KVM per A-325) and the nine-item checklist, one status line per finished step.
+- No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
+
+## Resume here
+- Done: N60 image cut — beetx-v02next-xo1.img (2,017,460,224 bytes; sha256 cd39f27a…; SHA256SUMS + alt-kernel.sha256
+  in smarty buildroot/output/sdimage-v02next/). A-351 acked; the new preload probe run by hand on v02next: PASS
+  (265 modules, 0 new sockets, 0 new threads; exit 0). Kernel identity answered (44 bytes: 3 date strings + build-id).
+- In progress: 6.18.70 QEMU-video variant kernel building on smarty (~/launch-n60-vmkernel.sh; log
+  ~/d74/logs/kernel-var-61870-20261229T010222Z.log; output ~/d74/kernels/var-618-vm-6.18.70.xo1 + .config).
+- Next: D74 harness boot — D74_SRC=~/Build/Personal/buildroot/output/sdimage-v02next
+  D74_KERNEL=~/d74/kernels/var-618-vm-6.18.70.xo1 D74_ACCEL=kvm D74_WORK=~/n60-vm --port 2241 up; then the nine-item
+  checklist in the N60 report (boots to Home; nine activities; Chat+Write share; low-battery; D96 keys via XTEST;
+  zygote nice/ps; logout+login new zygote; size + idle memory vs v0.1), one line per finished step.
+- Then N82 (A-350 §3): same image + patches/perf/python-gobject/0002, Home timed 3× each way + idle memory + nine
+  activities. Keep if faster.
+- A-351 §3: linux-7.4.dec24-patched may go (my own copy) — deletion is walled in cron mode; left in place, harmless.
+- No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
+
 ## 2026-12-28 — 16:20 PST run (N60: IMAGE CUT — beetx-v02next-xo1.img; the zygote live probe is impossible under qemu-user here — diagnosed, hatched, question below)
 - git pull: up to date; HERMES-NEXT/START unchanged since the A-350 ack — nothing new to ack.
 - First build stopped 16:13 as A-350 §1 predicted (false watcher check). Reran without FRESH=1 (smarty @ 51123fcf):
@@ -17,19 +47,6 @@
   the zygote live proof to the VM stage, or find a single-threaded qemu-i386? Until answered, the VM checklist (N60
   report, incl. a new zygote-log note) is the only live zygote proof this image gets.
 - Disk 73G free (floor 40G). No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
-
-## Resume here
-- Done: N60 image cut — beetx-v02next-xo1.img (2,017,460,224 bytes; sha256 cd39f27a…; SHA256SUMS + alt-kernel.sha256
-  in smarty buildroot/output/sdimage-v02next/). build.sh exit 0 (tmux n60 gone; log build-logs/xo1-v02next-rerun2.log).
-  The zygote live probe was SKIPPED for this image (qemu-user tasks=2 — impossible on this host; diagnosis + the
-  question in the 16:20 status and the N60 report). Static checks all passed, incl. kernel-xo1-74.tar + slot k74.
-- Next: the VM proof — the 9-item checklist in the N60 report + its zygote-log note (PRELOAD-COMPLETE + LISTENING, no
-  reexec). With the in-build probe skipped this is the only live zygote proof v02next gets. Image is on smarty; the VM
-  harness is tools/d74-vm-harness.sh (A-292: repaired QEMU only, ~/qemu-fixed/bin).
-- Then N82 (A-350 §3): the same image + patches/perf/python-gobject/0002, Home timed 3× each way + idle memory +
-  nine activities. Keep if faster.
-- Flagged: build-alt-kernel.sh's per-patch reverse check is not stacking-aware (worked around; durable fix worth doing).
-- No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
 
 ## 2026-12-28 — 16:00 PST run (N60: alt-kernel fixed + built; A-350 acked — the running build will hit a false check at the end)
 - git pull: push was rejected — the remote had A-350 (`2e04cc0`); rebased clean. Acked: A-350. HERMES-START unchanged.
