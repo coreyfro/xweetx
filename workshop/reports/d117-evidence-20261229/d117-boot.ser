@@ -1,0 +1,18 @@
+RTC cleared
+RTC SRAM cleared
+RTC cleared
+no response to reset
+could not open touchscreen
+SD card did not power up
+Cannot open audio device
+USB devices:
+/usb@d4208000/hid@0,0
+OLPC 4C2, 400 MHz, 2 GiB memory, SD card did not power up
+No internal storage, S/N TEST0000001
+OpenFirmware  Q7C07   EC Firmware 7.0.4.01VIRTUAL   2013-01-01 00:00:03 UTC
+
+Type the Esc key to interrupt automatic startup
+2 1  Boot device: /sd/sdhci@d4280000/disk:\boot\olpc.fth  Arguments: 
+
+BEETX: XO-4 (ARM) -- loading \boot\zimage.xo4
+Boot device: /sd/sdhci@d4280000/disk:\boot\zimage.xo4  Arguments: 

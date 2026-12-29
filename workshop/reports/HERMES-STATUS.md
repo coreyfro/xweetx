@@ -1,5 +1,17 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 08:37 PST run (Acked: A-367; D117 DONE — the virtual XO-4 boots from the SD slot and every click step works; Shutdown does NOT power off — no EC 4c)
+- git pull: up to date (825393a); HERMES-NEXT changed since the last check (A-367 — acked below); START unchanged (04a8c12).
+- **Recovery (A-313):** the previous run was cut at the cron boundary ~07:35 with the D117 guest up and half-done (last shot w19
+  @07:35, 2 commits unpushed, no status). Took over its VM (QEMU 1584310) and finished the card.
+- **D117 DONE:** the image boots from the SD slot (serial: "Boot device: /sd/.../zimage.xo4"), reaches the Sugar wizard, and with
+  clicks: Next to Home, Calculate from the List, 2+3=5 with its own buttons, Stop, My Settings and back — every step photographed.
+- **Shutdown from the menu — the card's "?" answered: NO EC 4c.** Userland shuts down cleanly ("Requesting system poweroff") but the
+  machine never powers off: the guest hangs in an olpc-xo175-ec SPI error loop; xo4.c's 0x4c->shutdown path is never reached.
+- Report: d117-virtual-xo4-sd-boot-2026-12-29.md; evidence: d117-evidence-20261229/ (14 files incl. the chip log). VM stopped (QMP quit).
+- Nothing else touched: .152 silent (cable on XO-4), no ttyUSB0, the 3 guests + orphan tee untouched, no builds/locks/deletes.
+- Next: N67's VM-based C-client re-proof (A-367 §2: real i586 kernel, inject the binary, record sha256), then N82. No HOLD.
+
 ## 2026-12-29 — 06:30 PST run (no new notes; D26 re-proof attempted — blocked on venue; C-client provenance recorded; VM re-proof is next)
 - git pull: up to date (703843e); no new notes since 05:50 (NEXT last a830b8c/A-366 acked; START last 04a8c12). Synced smarty checkout 3be97e07→703843e (bundle, sha both ends).
 - D26 re-proof ran (d26-proof.sh, output/xo1-v02next): C client compiled (sha256 cc0ab344…, determinism PASS, SSE 0) but the zygote refused to serve — AUDIT-FAIL threads=2, socket_fds=0.
@@ -214,26 +226,12 @@
 - Next: item 3 round trip awaits the architect's call on the federation blocker (v02next regression? N58 collaboration
   changes? N48 fix absent from the v02next lineage?); then D110 (P1), then N82.
 
-## 2026-12-28 — 20:50 PST run (N60 item 8 COMPLETE; A-355 + A-356 acked; smarty cleanup verified)
-- Item 8 COMPLETE: Logout (740,550) hover-verified -> old zygote 241 + jarabe 249 GONE, new zygote 2573 +
-  jarabe 2582; xweetx-session 214 persists (214->214); new session at Home. A-355 re-check: Calculate from
-  List view (83,89) -> "zygote hit, child pid 3034", CHILD_PPID=2573 (NEW zygote) = hit from the new one, closed.
-- A-356 acked: owner cleaned smarty, /home 74G -> 244G free (75%); full builds allowed again; floor stays 40G.
-  Read-only check (deleted nothing): 6 of 8 meant-gone GONE; ~/xo/linux-7.4.dec24-patched + linux-7.4-dirty-
-  20261224T132553Z STILL PRESENT (flagged, not deleted). Keepers WHOLE: release-v0.1-upload sha256 5/5 OK;
-  release-v0.1.1-upload (nested in release-v0.1.1/) sha256 6/6 OK; sdimage-v02chat x2 (2.0G .img each),
-  xo1-v02chat, xo1-v02next, sdimage-v02next present with images. du ~/xo/buildroot/output in the report.
-- Baseline flag: old dbus peripherals orphaned at logout (ppid 1), new session duplicated them; old core exited.
-- VM up (3759759, :2241, no reboot). Nothing deleted, no locks, no card writes.
-- Next: item 9 (v0.1.1 baseline, copy image first, never boot release-v0.1.1/), then item 3 (share, two fresh
-  homes), then N60 + N82 done. Full builds allowed again (A-356).
-
 ## Resume here
-- **D116 is DONE** (05:50 PST): the virtual XO-4 boots to the wizard's colour step, but input cannot arrive — the board's single
-  high-speed USB port is taken by the disk and QEMU's full-speed usb-hub cannot attach (fatal, exit 1). Escape clause executed; four
-  options for the architect are in d116-virtual-xo4-session-2026-12-29.md; the question is in the 05:50 status. Driver
-  tools/xo4-vm/d116.py is committed (sha256 786b4ed2…). smarty ~/xo4vm/run/ keeps the D116 logs + screenshots; the 2 GB image copy
-  there is scratch — A-366 §1 says delete it after (rm is walled in cron mode; the owner or a non-cron run deletes it).
+- **D117 is DONE** (08:37 PST): the virtual XO-4 boots from the SD slot (serial "Boot device: /sd/.../zimage.xo4") and every click
+  step works — Next to Home, Calculate from the List, 2+3=5, Stop, My Settings and back (report d117-virtual-xo4-sd-boot-2026-12-29.md
+  + d117-evidence-20261229/). Shutdown runs the userland shutdown but the machine never powers off — no EC 4c; the guest hangs in an
+  olpc-xo175-ec SPI error loop (Finding 4, three options for the architect). The D117 VM is stopped (QMP quit); the 2 GiB scratch copy
+  + driver d117.py stay in smarty ~/xo4vm/run/ for a re-run (rm is walled in cron mode; the owner or a non-cron run deletes them).
 - **N67 remainder — D26 re-proof ATTEMPTED, blocked on venue** (06:30): ran d26-proof.sh (qemu-user); the C client compiled (sha256
   cc0ab344…, determinism PASS, 0 SSE) but the zygote 0.3 audit refused to serve — threads=2 (/proc is pass-through under qemu-i386, so
   the 2nd thread is qemu's own). The client never ran: not a client defect. The .mk's promised report NOW EXISTS:
