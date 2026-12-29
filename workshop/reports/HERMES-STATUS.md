@@ -1,5 +1,21 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 14:50 PST run (A-376 §4 DONE — .152's xo-log saved+verified, up since Dec 28 19:22 UTC, the 02:04 question answered; no new notes; D100 card run next)
+- **A-376 §4 done** (report `workshop/reports/a376-s4-dot152-xolog-2026-12-29.md`): all five
+  `/var/lib/xo-log/messages*` on the Pi in `workshop/reports/d100-evidence/` (untracked,
+  §7 hygiene); the four rotated files sha256-identical to the card; live `messages` refetched 14:32.
+- **Uptime:** up 1 day 3:08 at 14:31 PST → booted Dec 28 19:22:47 UTC (11:22 PST), one boot,
+  none since; kernel 6.18.70-olpcmodern (the Dec 23 build).
+- **02:04 answered, both readings:** 02:04 UTC = routine avahi noise only, machine idle.
+  02:04 PST = log silent: .152's only link (asix USB-Ethernet) failed 21:39 PST 12-28
+  (`-110` + phy WARNING — **D112's bug, third occurrence**); Wi-Fi link-local only; chronyd
+  lost all sources 00:13 PST; the null-modem cable left .152 at 01:55 PST (now on the XO-4,
+  A-373). Replugged 09:52 PST → back on the network since; no asix failure since. Up but
+  unreachable overnight — no reboot, no panic.
+- **D112 note:** a ~12 h overnight bench outage the unbind/bind cure would have prevented.
+- Status trimmed per A-376 §5: the 10:20 entry moved to history (newest six kept).
+- **Next:** D100's .152 card run (Sugar up pid 905, lock free; owner-check first), then N85.
+
 ## 2026-12-29 — 14:25 PST (K50 DONE — real XO-4 looked at, reading only: it runs N84 (682999d); battery full+stable, Wi-Fi good (0% loss, 3.4 MB/s copies), six input devices, sound broken at probe, announces itself as xo-2; /proc/net/igmp absent — N84 predates IP_MULTICAST; K50 → done)
 - **K50 done, reading only** (A-379): the machine is **192.168.3.53** (resolved from
   the newest known_hosts line by HMAC scan; `xo-2.local`). Gate PASS (dropbear,
@@ -110,41 +126,22 @@
 - **D119 acked (deferred):** status file >30 KB → archive old parts to workshop/history/; holding until the architect
   sets a cutoff (P3). Next: N85 (SMP image — a build, after the noon quiet window), then N67's proof, then N82.
 
-## 2026-12-29 — 10:20 PST run (Acked: f389c58 — Wi-Fi files + 256 KB log; N84 DONE except the VM modprobe run — the venue has no keyboard path, offline load proof given; 3/3 shutdowns: EC 4c + QEMU gone by itself)
-- git pull already up to date (1ef45bf3); nothing newer than f389c58/04a8c12. **f389c58 acked:** the 256 KB kernel log
-  is CONFIG_LOG_BUF_SHIFT=18 in the rebuilt kernel ✓; the Wi-Fi driver files are checked ✓ (below).
-- Synced smarty de04d0cf → 1ef45bf3 (bundle + ff-only; 7 build inputs sha256-identical). Rebuild: linux-dirclean +
-  build-xo4.sh v02 → log n84r2-xo4-20261229.log, 6 patches (0005 + 0006 named), PASS; kernel .config LOG_BUF_SHIFT=18,
-  RESET_CONTROLLER=y, DEBUG_LL off. QEMU rebuilt from the new xo4.c (449008c5, was 36433603).
-- Image: folder sdimage-xo4v02-1ef45bf3 + hard link XO4-sugar-1ef45bf3.img (inode 122449870); SHA256SUMS OK; the owner's
-  974fb34 and the 0005 folder untouched. check-bootmedia --xo4 --expect → PASS. xo-keytest in the rootfs ✓.
-- Wi-Fi: mwifiex.ko + mwifiex_sdio.ko; modules.alias v02DFd9119 → mwifiex_sdio; firmware sha256 matches; dep chain
-  closes; vermagic 6.18.70-olpcmodern SMP ARMv7 matches; cfg80211/MMC built-in. udev answer: S10udevd (eudev 3.2.14)
-  loads no modules; S11modules loads modules-load.d → olpc_dcon only; on real hardware the SDIO bus autoloads via alias.
-- 3/3 shutdowns PASS: EC 4c + QEMU gone by itself each round; chip logs clean (no "timeout in STATE" / "Flush failed");
-  round 1 first failed on my driver error (clicked the frame button, not the central OwnerIcon 600,460 — fixed;
-  Shutdown 681,545); off3 shows "Requesting system poweroff".
-- **VM modprobe mwifiex_sdio: venue-blocked.** One USB port (chipidea) holds the tablet; `-device usb-kbd` → "no free
-  ports" (QEMU refuses); no i8042; guest atkbd dead; sendkey never reaches the guest; no network; console not on
-  serial. Two attempts → stopped per rule 7. Options: accept the offline proof before the card test; add a keyboard
-  path to the board model; or test on the owner's real XO-4.
-- Report: workshop/reports/n84-xo4v02-1ef45bf3-2026-12-29.md. Next: N85 (SMP image — a build, schedule after the noon
-  quiet window), then N67's proof, then N82.
-
 ## Resume here
-- **K50 DONE** (14:25 entry + report). **N87 DONE** (13:55 entry + report + addendum).
-  Do NOT rebuild either unless the architect reopens them.
-- **Next (A-376 §4, .152):** save `/var/lib/xo-log/messages*` to the Pi; how long
-  .152 has been up; what it said around 02:04 on 12-29. .152 is UP with our system
-  (xo-up.py: dropbear, our image); reading-only is fine; the camera is dark until the
-  owner looks. Then **D100**'s .152 card run (needs owner-check + lock; VM rehearsal
-  PASSED) — but note A-378's spirit: nothing that reboots .152 without a green light.
-- **N85 unblocked** (N86 accepted): the next BUILD task after the .152 items. N81
-  needs N86 + N85.
+- **A-376 §4 DONE** (14:50 entry + report). **K50 DONE**, **N87 DONE** — do NOT rebuild
+  either unless the architect reopens them.
+- **Next: D100's .152 card run** (`tools/d100/d100-card.sh`; stage the five tools from the
+  Pi first; owner-check + lock before; VM rehearsal PASSED). Nothing that reboots .152
+  (A-378's spirit). Then **N85** (the next BUILD task); N81 needs N86 + N85.
+- **.152:** UP, our system, Sugar running (pid 905), lock free; Ethernet is its only link
+  (Wi-Fi link-local); no ttyUSB (cable on the XO-4). D112's asix bug struck overnight
+  12-28 (~12 h offline), replugged 09:52 PST — watch for a fourth occurrence.
 - **K47/K48 wait on the bench camera** (dark). **K30 waits on .118.**
 - **Cable:** agent /dev/ttyUSB0 → the XO-4 (.53); listening only, no typing (A-373 §3,
   A-376 §6); CABLE_HOST set in xo-up.py. **No reboot/poweroff/kernel swap on the XO-4**
   (A-378) — nobody can switch it on during the day.
+- **Evidence on the Pi, untracked (§7 hygiene, now in .gitignore):**
+  `workshop/reports/d100-evidence/` (.152 messages*), `workshop/reports/k50-evidence/`
+  (XO-4 dmesg).
 - smarty: the model server (gufo) runs, ~16 GB available → shared-mode builds only
   (-j4, 4 GB scope).
 - No HOLD.

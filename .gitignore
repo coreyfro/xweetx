@@ -13,3 +13,7 @@ package/xo-power/src/build/
 
 # N46 evidence: keep png only (ppm are 3MB intermediates)
 workshop/reports/n46-evidence/*.ppm
+
+# A-376 §4 / K50 evidence: raw host logs stay on the Pi (fingerprints, MAC-derived IPv6)
+workshop/reports/d100-evidence/
+workshop/reports/k50-evidence/
