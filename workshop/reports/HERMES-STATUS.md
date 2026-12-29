@@ -1,5 +1,46 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 09:00 PST run (Acked: A-368, A-369, A-370; N84 PARTIAL — built + tested the 0005 image, 3/3 shutdowns, EC 4c + QEMU gone by itself; but A-369 expanded N84 mid-run to require 0006 + xo-keytest + hard link + the new xo4.c — the rebuild is the next action)
+- git pull: started up to date (60a1774). After I committed the N67 D26 VM harness the push was rejected — origin had
+  moved to **d0df56f (A-368 + N84: kernel patch 0005 + xo4.c cmd-18 answer)**; fetched + rebased (harness → a088873),
+  pushed. Then committed d84.py (de04d0c) + the N84 report/status. Origin moved again while I worked (32284a5 A-369/N85/
+  patch 0006 … 271e68d D118); rebased onto 271e68d — TASKS.md conflicted (the architect had expanded N84, added N85,
+  updated O10), so I took the architect's board. This correction is the unpushed HEAD.
+- **A-368 acked:** D117 accepted; the shutdown finding is a real bug, two causes both fixed — (a) xo4.c now answers EC
+  command 18 (battery memory), (b) kernel patch 0005 stops the EC driver losing the go-ahead for the next command
+  (the power-off). N84 P0 = rebuild the image with 0005 and switch it off three times; order N84 → N67's proof → N82;
+  the cable stays on the XO-4; no build at noon.
+- **A-369 acked:** my N83 image started Sugar on the owner's real XO-4 (Home, Terminal, keyboard) — a real-hardware win.
+  Its photo gave the EC fault's root cause: Linux's SPI driver wipes the port's direction bits → patch 0006. **N84 must
+  hold 0005 AND 0006** (the check is "no Flush failed"). `tools/xo4-vm/xo4.c` changed again (`b4c09a22…`, was
+  `bb974229…` — the port now reports busy like the real one); take it for N84's QEMU. N85 new (the same image with both
+  processors, own folder `sdimage-xo4v02smp-<commit>`). Order: N84, N85, N67's proof, N82. No build across noon PST.
+- **A-370 acked:** N84 — sync once more first; new in the tree `board/common/rootfs-overlay/usr/sbin/xo-keytest` (counts
+  short key taps) + a hard link `XO4-sugar-<commit>.img` beside the image (the owner once wrote an XO-1 image by
+  mistake). D115 is P2 now, "look below Linux" — reading only.
+- **N84 PARTIAL (not done — A-369 expanded it):** image built with the kernel patched afresh (build log names 0005, line
+  79); `check-bootmedia --xo4 --expect` PASS + check-no-keys ALL PASS; `CONFIG_DEBUG_LL` off; kept
+  `output/sdimage-xo4v02-a0888735/` (beetx-v02-xo4.img, sha256 `5fe44819…`, 2,017,460,224 B, `sha256sum -c` OK).
+  QEMU board model rebuilt from `xo4.c` (`bb974229…`, sha both ends). Three starts / three shutdowns with
+  `tools/xo4-vm/d84.py` (D117's way: wizard → Home → central OwnerIcon → menu → Shutdown): **EC `4c` in the chip log
+  and QEMU gone by itself every round** (cmd 18 answered 67/55/19, zero unanswered; no timeout/unimp/error/abort/
+  garbage line; qemu stderr empty). The old image never sent 4c and hung in the SPI error loop; the architect's real
+  board was 0/3 before, 3/3 after — this reproduces 3/3 on the virtual board, so the 0005 + command-18 fixes are proven.
+  **But** A-369 arrived mid-run and expanded N84 to require 0006 + xo-keytest + the hard link + the new xo4.c, so N84 is
+  **not finished**: A-369 §2 says keep the 0005 folder, apply 0006 and build again (no "Flush failed"). **N84's
+  definition then moved twice more mid-run** — A-370 (`xo-keytest` + the `XO4-sugar-<commit>` hard link) and f389c58
+  (a Wi-Fi driver check: `mwifiex.ko`/`mwifiex_sdio.ko`, `/lib/firmware/mrvl/sd8787_uapsta.bin`, `modprobe mwifiex_sdio`
+  on the virtual board, and `CONFIG_LOG_BUF_SHIFT=18` for a 256 KB kernel log). The tree has all of it; the rebuild is
+  best done fresh once the definition settles, not hastily at the tail of a long run.
+- Report: `n84-xo4-ec-fix-image-2026-12-29.md` (framed partial + the A-369 update); evidence: smarty
+  `~/xo4vm/run/d84-r{1,2,3}-chip.log`, `d84-r{1,2,3}-*.png` (wizard + the OwnerIcon menu pre-shutdown). Board: N84 left
+  `todo` — the architect's expanded definition wins over my done-mark.
+- Nothing else touched: the 3 other-lane guests + their tmux untouched, gufo on smarty untouched (the build ran in
+  shared mode beside it), .152 silent (cable on XO-4), no ttyUSB0, the owner's `sdimage-xo4v02-974fb34/` untouched,
+  no deletes/force-pushes, nothing public.
+- Next (A-369 §4 order): **rebuild N84 with 0005+0006** (the instructed next action, A-369 §2), then N85 (the SMP
+  image), then N67's VM-based C-client re-proof, then N82. No HOLD.
+
 ## 2026-12-29 — 08:37 PST run (Acked: A-367; D117 DONE — the virtual XO-4 boots from the SD slot and every click step works; Shutdown does NOT power off — no EC 4c)
 - git pull: up to date (825393a); HERMES-NEXT changed since the last check (A-367 — acked below); START unchanged (04a8c12).
 - **Recovery (A-313):** the previous run was cut at the cron boundary ~07:35 with the D117 guest up and half-done (last shot w19
