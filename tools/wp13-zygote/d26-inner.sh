@@ -8,7 +8,7 @@
 # tools/wp13-zygote/sugar-activity3.c with the image toolchain and passes the
 # binary as CLIENT_BIN; its miss path execs the sugar-activity3.py wrapper,
 # the byte copy of the Python client the original D26 proved):
-#   1. the zygote (v0.2) preloads, audits itself X-connection-free, LISTENs;
+#   1. the zygote (v0.3) preloads, audits itself X-connection-free, LISTENs;
 #   2. for ALL NINE shipped activities: a launch via client->zygote opens a
 #      window (zygote-hit marker + child lineage PPID==zygote), and the
 #      child's resident memory is recorded at window-visible time;
@@ -191,8 +191,21 @@ fi
 record STUB-START PASS
 
 # ---------- 1. zygote ----------
-echo "--- step 1 ($(ts)): start zygote v0.2 (preload GI+sugar3 under qemu-i386)"
-$QEMU "$PY" "$ZYGO" --socket "$SOCK" --log "$EV/zygote.log" &
+# SUGAR_ZYGOTE_NO_GTK=1 ("set by our own re-exec, or by hand" -- zygote.py
+# line 107): start the zygote in the state its own GTK-preload cleanliness
+# check converges to. Under qemu-user /proc is pass-through, so a bare
+# python3 already reports 2 threads in /proc/self/task (measured) and the
+# check trips every time; its _restart then os.execve's sys.executable --
+# an i386 ELF the host kernel cannot exec (ENOENT: the PT_INTERP loader
+# /lib/ld-musl-i386.so.1 is absent from the host; no binfmt_misc i386
+# entry; no sudo on smarty). NO_GTK=1 skips GTK preload and the check:
+# the preload state is the same one the restart produces (same stdlib +
+# sugar3.activity.activityinstance import, no GTK), so children import GTK
+# themselves exactly as they did in the original 2026-12-16 proof (zygote
+# 0.2, no GTK preload at all). The restart path itself is native-hardware
+# only; the D100 VM rehearsal ran zygote 0.3 on a real i586 guest kernel.
+echo "--- step 1 ($(ts)): start zygote v0.3 (preload sugar3 under qemu-i386, NO_GTK by hand)"
+SUGAR_ZYGOTE_NO_GTK=1 $QEMU "$PY" "$ZYGO" --socket "$SOCK" --log "$EV/zygote.log" &
 ZPID=$!
 ready=0
 for _ in $(seq 1 360); do
