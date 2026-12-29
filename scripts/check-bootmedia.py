@@ -22,6 +22,7 @@ import struct
 import sys
 
 WANT = ["olpc.fth", "bzimage.xo1", "zimage.xo4", "bzalt.xo1", "zalt.xo4"]
+WANT_XO4 = ["olpc.fth", "zimage.xo4", "zalt.xo4"]    # an image for the XO-4 alone (mk-xo4-sdimage.sh)
 
 
 def main():
@@ -29,6 +30,7 @@ def main():
     ap.add_argument("target")
     ap.add_argument("--expect", help="BOOTFILES.sha256 written by mk-sdimage.sh")
     ap.add_argument("--signature", help="expected MBR disk signature, e.g. 0x4f4c5043 (card) or 0x4f4c5342 (stick)")
+    ap.add_argument("--xo4", action="store_true", help="an image for the XO-4 alone: no XO-1 kernels expected")
     a = ap.parse_args()
     bad = []
 
@@ -133,7 +135,7 @@ def main():
         print("\\boot:", ", ".join(f"{n} ({struct.unpack('<I', e[28:32])[0]} B)" for n, e in sorted(entries.items())))
         if lfn:
             fail(f"\\boot has {lfn} long-file-name entries (XO-1 firmware can't read them)")
-        for n in WANT:
+        for n in WANT_XO4 if a.xo4 else WANT:
             if n not in entries:
                 fail(f"\\boot\\{n} missing")
 

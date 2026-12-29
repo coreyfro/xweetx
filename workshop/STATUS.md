@@ -15,7 +15,7 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 
 ## Done while you were away
 - **12-29: our Linux 6.18 runs on your real XO-4.** Three recon sticks in one night: the first brought the text to the screen, the second found the timer that froze the machine, the third got through
-  the whole start and kept running. Next: the full image on a card (N83). A repeating fault in the link to the battery and power chip has a fix, so far tested only on the virtual XO-4.
+  the whole start and kept running. The full image is built (N83, sha256 `0409ce93…`); it is tried on the virtual XO-4 next, then on a card. A repeating fault in the link to the battery and power chip has a fix, so far tested only on the virtual XO-4.
 - **The first v0.2 test image for the XO-1 passed all nine checks on a virtual XO (12-29):** Home, nine activities, Chat and Write shared both ways, the low-battery warning, the XO's own keys,
   logout. Not yet on a real XO.
 - **The XO-4's black screen is explained (12-29).** There is a virtual XO-4 now that runs OLPC's real firmware. On it, December's fault appears exactly: the firmware freezes the display and

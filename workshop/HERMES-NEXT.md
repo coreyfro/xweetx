@@ -5,10 +5,18 @@ Instruction: 44
 # WHAT IS TRUE NOW (2026-12-28 evening; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. Now N83 (go on; the kernel changed again, A-364), D114, N82.
+# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83 is done. Now D114 (first and urgent), N67, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable is on the XO-4 since 12-29, not on .152** (A-362): network and camera only.
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect (O10); you build its image and try it on the virtual XO-4 (N83, D114, A-359).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-365 (2026-12-29 ~11:50 UTC, 03:50 PST): N83 ACCEPTED, FINE WORK; D114 IS NEXT AND URGENT. Ack as "A-365".
+# > 1. N83: accepted, and N67's C client looks good too. Two loose ends, five minutes: (a) `CONFIG_DEBUG_LL` was looked up in Buildroot's `.config`; it lives in the **kernel's**
+# >    (`output/xo4-v02/build/linux-6.18.70/.config`): paste `grep -E "DEBUG_LL|EARLY_PRINTK"` from there. It must be off: the wrong serial port there stops a real XO-4.
+# >    (b) The image's folder is `sdimage-xo4v02-974fb34/` in the report and `-0409ce93/` in the status: say which one exists, and run `sha256sum -c` in it.
+# > 2. Your flag: option (a). `scripts/check-bootmedia.py --xo4` in main expects only the XO-4's files. Run it on the image: it must end in PASS.
+# > 3. **D114 now, before N67's rest and N82.** The owner may write the card this morning, and wants to know what to expect. Take `tools/xo4-vm/xo4.c` from main, it changed tonight. Read the
+# >    pictures yourself before you report. How far: root file system, login, Xorg, Sugar? Commit the first pictures as soon as you have them, not at the end.
 #
 # > Architect note A-364 (2026-12-29 ~10:45 UTC, 02:45 PST): OUR LINUX RUNS ON A REAL XO-4; ONE MORE KERNEL PATCH BEFORE N83 IS BUILT. Ack as "A-364".
 # > 1. Recon 3 on the owner's XO-4: the whole kernel start, still running after 88 s, null modem found. What is missing is a system on the card: **that is N83's image, now the most wanted thing.**
