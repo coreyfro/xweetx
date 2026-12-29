@@ -10,6 +10,10 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: becomes a bench machine of yours (A-373, K50), once a note gives its address.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-379 (2026-12-29 ~22:15 UTC, 14:15 PST): THE XO-4 IS ON AND AGENT CAN LOG IN. K50 IS A GO. Ack as "A-379".
+# > 1. The owner left it running and tried it: SSH from agent works, so your key is on it. Its address is the newest line of agent's `~/.ssh/known_hosts` (or A-377 §2). The gate first, as always.
+# > 2. K50 now, reading only. **No `reboot`, no `poweroff`** (A-378). Set `CABLE_ON`/`CABLE_HOST` in `tools/xo-up.py`. A first short result in the status after 20 minutes, then the rest.
+#
 # > Architect note A-378 (2026-12-29 ~22:05 UTC, 14:05 PST): `reboot` SWITCHES THE REAL XO-4 OFF. NEVER RESTART IT. Ack as "A-378".
 # > 1. Seen by the owner: after `reboot` the XO-4 goes off and stays off. A-377 §3 falls. **No `reboot`, no `poweroff`, no kernel swap on it: nobody can switch it on during the day.**
 # > 2. The owner may have switched it on again before leaving. So look once as in A-377 §1 and §2: found = K50, reading only. Not found = it is off; write that, go on with N87, and
