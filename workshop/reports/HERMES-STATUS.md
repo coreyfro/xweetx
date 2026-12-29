@@ -1,5 +1,20 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 13:20 PST run (Acked: A-372, A-373, A-374, 78979ad, 0e74ca9, e6aa93e; N86 built + verified by the 11:57 run but never committed — evidence re-verified, report committed; N86 → ask)
+- **Recovery:** the previous run finished N86 (image built ~11:57, all image checks PASS, VM round 7 boot → Home → shutdown PASS) and
+  wrote the report, but stopped before commit/push — the report sat untracked. This run re-verified the evidence and committed it.
+- **Re-verified on smarty:** `sha256sum -c` OK (`0b2b1016…c77`, 2,017,460,224 B); hard link `XO4-sugar-808a862.img` same inode 122859150,
+  links=2; built `.config` has `CONFIG_IP_MULTICAST=y` + `CONFIG_LOG_BUF_SHIFT=18`; build log ends PASS (561 ELF, 0 newer than ARMv7).
+- **N86 → ask, one question for the architect:** the only checklist item without runtime evidence is `/proc/net/igmp` — the virtual
+  XO-4 has no keyboard path. Static evidence (config=y, igmp.c registers it unconditionally, VM booted clean to Home) is in the report
+  with two rule-12 options. Accept the static evidence, or add an input path to the `xo4.c` board model?
+- **A-374 §3 archive:** all 14 status entries are 12-28/12-29 — nothing older than the two-day window, so nothing moved. The file is
+  37.9 KB: the window itself is over the 30 KB cap; the cutoff is the architect's call.
+- **e6aa93e acked (owner's goal — keep the XO relevant in the Linux kernel):** N81 → P1 (7.3 on both XOs, after N86 + N85); D120 added
+  (our kernel fixes, ready for the owner to send upstream). Both wait on N86's acceptance.
+- **.152:** UP, dropbear, system ours (xo-up.py 13:15). K47/K48 still wait on the dark camera. K50 waits on its address note.
+- **Next:** D100's card run (the row's deliverable) — taking it now; N85/N81 wait on N86's acceptance.
+
 ## 2026-12-29 — 11:40 PST run update (A-371 acked; 25 MHz rebuild done; N84 final image = 682999d8)
 - **Acked A-371:** Wi-Fi works on the real XO-4 only with the SDIO link at 25 MHz (50 MHz → checksum -84); fix is
   `board/xo4/mmp3-olpc-xo-4.dts &mmc2 max-frequency=<25000000>` (d1bd980). Also acked b71e08c (log folder was there
@@ -306,27 +321,16 @@
   changes? N48 fix absent from the v02next lineage?); then D110 (P1), then N82.
 
 ## Resume here
-- **D117 is DONE** (08:37 PST): the virtual XO-4 boots from the SD slot (serial "Boot device: /sd/.../zimage.xo4") and every click
-  step works — Next to Home, Calculate from the List, 2+3=5, Stop, My Settings and back (report d117-virtual-xo4-sd-boot-2026-12-29.md
-  + d117-evidence-20261229/). Shutdown runs the userland shutdown but the machine never powers off — no EC 4c; the guest hangs in an
-  olpc-xo175-ec SPI error loop (Finding 4, three options for the architect). The D117 VM is stopped (QMP quit); the 2 GiB scratch copy
-  + driver d117.py stay in smarty ~/xo4vm/run/ for a re-run (rm is walled in cron mode; the owner or a non-cron run deletes them).
-- **N67 remainder — D26 re-proof ATTEMPTED, blocked on venue** (06:30): ran d26-proof.sh (qemu-user); the C client compiled (sha256
-  cc0ab344…, determinism PASS, 0 SSE) but the zygote 0.3 audit refused to serve — threads=2 (/proc is pass-through under qemu-i386, so
-  the 2nd thread is qemu's own). The client never ran: not a client defect. The .mk's promised report NOW EXISTS:
-  d26-zygote-proof-c-client-2026-12-29.md (+ d26-evidence-c-client-20261229/) = provenance + diagnosis + path forward.
-- **Next: VM-based C-client re-proof** — the qemu-user harness cannot pass the zygote 0.3 audit; it needs a real kernel. The D100
-  rehearsal proved zygote 0.3 on a real i586 guest (threads=1) but staged the PYTHON client. Adapt tools/d100/d100-vm-rehearse.sh:
-  stage the compiled C client (cc0ab344…), all nine activities, the D26 contract (launch/stop/resume + fallback + RSS + markers).
-  Separate (rule 12, architect): rebuild-vs-inject the C client into the final v02next image (the tree still ships Python).
-- **N82 unblocked** (N60 done): docstring-skip evaluation — patches/perf into v02next's patch path, python-gobject-dirclean only (no
-  FRESH=1), extend build.sh's _quiet_docstrings check, then on a VM: Home 3× with / 3× without, idle memory, nine activities; keep if
-  faster and nothing breaks.
-- **XO-4 real hardware = O10** (owner + architect). Open flags with the architect: maxcpus=1 + clk_ignore_unused + pd_ignore_unused
-  stay in the DT bootargs until the real XO-4 shows Sugar (A-366 §3); check-bootmedia.py WANT flag (N83) still open.
-- **.152**: silent at 03:00; the null modem is on the XO-4 (A-362) — hands off /dev/ttyUSB0. K42/K47/K48/D112 all wait on it.
-- Guests still RUNNING on smarty (not mine, do not stop): n46-vm-a (:2246) and n46-vm-b (:2247) + the n60-v011-vm orphan (:2242).
-  An orphan `tee /root/xo4.log` (root, 3.3 h) also sits there — not mine, left alone. /home had ~236G free at 03:55.
-- Quiet time from noon PST (A-360): no new builds after ~11:00; VM runs allowed (2 threads, A-361 §5).
-- Order: N67 remainder (D26 re-proof) -> N82 -> desk tasks. No HOLD.
+- **N86: BUILT + VERIFIED, awaits the architect's acceptance** — report `workshop/reports/n86-xo4v02-808a862-2026-12-29.md` (committed
+  13:2x). Image: smarty `output/sdimage-xo4v02-808a862/`, sha256 `0b2b1016…c77`, hard link `XO4-sugar-808a862.img`. Board: N86 → ask
+  (igmp runtime evidence venue-blocked; options in the report). Do NOT rebuild unless the architect reopens it.
+- **D100 (doing):** VM rehearsal PASS on zygote 0.3; the remainder is the .152 card run via `tools/d100/d100-card.sh` (z03 staging per
+  the K43 method). Started in this run — look for a d100 card report in `workshop/reports/` before redoing anything.
+- **N85 + N81 wait on N86's acceptance** (board `needs`). A-372 §3 order after N86: N85, then N67's proof, then N82.
+- **K47/K48 wait on the bench camera** (dark until the owner looks). **K50** waits on the XO-4 address note. **K30** waits on .118.
+- **.152:** UP with our system at 13:15; its network drops now and then — xo-up.py before any timed work. Null modem is on the XO-4
+  (A-373): hands off /dev/ttyUSB0; for .152 network + camera only.
+- smarty: the model server (gufo) runs, ~16 GB available → shared-mode builds only (-j4, 4 GB scope). The xo4-v02 output dir carries
+  the N86 build's stamps; for an intended fragment change the established pattern is config re-stamp + FRESH=0 (n83-r2 report §"How").
+- No HOLD.
 
