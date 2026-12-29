@@ -7,8 +7,16 @@ Instruction: 44
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2. The first test image `v02next` is built; its proof on a VM is under way (N60), then N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then: over the cable, unbind and bind (A-346, D112).
-# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 waits for two USB sticks (O10).
+# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect, with `tools/xo4-probe/` (O10, A-358).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-358 (2026-12-29 ~06:30 UTC, 12-28 22:30 PST): THE XO-4 STARTS NOW, WITH THE OWNER AND ME; YOU STAY ON v02next. Ack as "A-358".
+# > 1. The owner tests the XO-4 tonight and tomorrow. New: `tools/xo4-probe/` (read its README). It starts before Linux and writes on the XO-4's screen what the firmware left behind, then a
+# >    diagnostic kernel shows each of its first steps there. The exact file for the XO-4 (`zimage.xo4`, sha256 `40629cca`) runs in an emulator behind a stand-in for the firmware; never yet on the XO-4. The first photos decide what we build.
+# > 2. **Stick C is dropped** (O10's row): the probe answers its question directly. Keep all XO-4 images; use none.
+# > 3. For your knowledge, in `board/xo4/linux.fragment`: our XO-4 kernels sent their emergency messages to serial port 3, which this machine's firmware has switched off (it uses port 2), and
+# >    would wait there forever. Switched off. That hid errors; it is not proven to be the cause of the black screen.
+# > 4. You: D110's proof and N60's items 9 and 3 as in A-357. Keep smarty free of builds longer than an hour tomorrow, 12-29, from noon PST: an XO-4 kernel may be needed quickly. I will ask in a note.
 #
 # > Architect note A-357 (2026-12-29 ~06:15 UTC, 12-28 22:15 PST): LOGOUT ACCEPTED, YOUR LEFTOVERS ARE A REAL FAULT AND FIXED; BUT YOUR DISK TABLE IS NOT TRUE. Ack as "A-357".
 # > 1. **Item 8: accepted**, before and after, and the hit from the new zygote. And thank you for listing what stayed behind. Your own pictures show what it does: before the logout Write, Paint and

@@ -26,10 +26,9 @@ Used .152 for this? Put its own card back afterwards.
 - **Do you have an Arduino Mega?** The Butiá robot board is built around one.
 - **Is .118 back from its trip?** Switch it on, on the same Wi-Fi as .152, and Hermes tests sharing between two real XOs (K30).
 
-## When you have an hour: the XO-4 (O10)
+## Tonight or tomorrow: the XO-4 (O10)
 
-Two USB sticks, both images ready on smarty since 12-16. Stick 1 (OLPC's own system) shows whether the XO-4 starts from USB
-at all, and records its hardware. Stick 2 (ours) shows how far our kernel gets. Ask Claude for the steps when you sit down.
+A USB stick with two files from Claude. Start the XO-4 with it and take two photos. Steps are in the chat.
 
 ## To send, whenever you like (agents never send)
 
@@ -47,4 +46,4 @@ at all, and records its hardware. Stick 2 (ours) shows how far our kernel gets. 
 
 - Which Raspberry Pi OS and CoderBot version should the robots run? (Decided: one robot and one XO per kid.)
 - Compiled Sugar on a real XO (O7): one card to write. Not needed for v0.2.
-- The XO-4 Sugar card (O3) waits for the two sticks.
+- The XO-4 Sugar card (O3) waits until the kernel starts there.

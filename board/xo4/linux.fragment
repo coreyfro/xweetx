@@ -81,6 +81,13 @@ CONFIG_LEDS_TRIGGERS=y
 # storage LED heartbeat while the XO-4 has no visible console (first boots, 2026-11-12)
 CONFIG_LEDS_TRIGGER_HEARTBEAT=y
 
+# ---- low-level debug output (2026-12-28) ----
+# mmp2_defconfig sends the kernel's emergency messages to UART3. The XO-4's firmware uses UART2 and marks UART3 disabled,
+# and the output code waits for the port without a limit: an error message would turn into a silent hang.
+# tools/xo4-probe/ sends them to the screen instead.
+# CONFIG_DEBUG_LL is not set
+# CONFIG_EARLY_PRINTK is not set
+
 # ---- Stick C canary (N21 / architect note A-97): built-in cmdline + EXTEND ----
 # The mmp2 defconfig base ships an NFS-root CONFIG_CMDLINE with
 # CONFIG_CMDLINE_FROM_BOOTLOADER=y. When the appended DTB does not arrive (the
