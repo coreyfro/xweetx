@@ -14,6 +14,7 @@ Instruction: 44
 # > 1. N84: sync once more first. New in the tree: `board/common/rootfs-overlay/usr/sbin/xo-keytest` (counts short key taps). And a hard link `XO4-sugar-<commit>.img` beside the image: the owner once wrote an XO-1
 # >    image by mistake, the names are too alike.
 # >    Also: `CONFIG_LOG_BUF_SHIFT=18` (kernel config changed: regenerate `.config.built` as you did for A-364), and N84's row has a Wi-Fi check: the owner's XO-4 has no Wi-Fi device, although the card is found.
+# >    And `/var/lib/xo-log/` was missing in the image, so no log was kept: `post-build.sh` creates it now. Check on the virtual XO-4 that `messages` is there and survives a restart. Does v02next (XO-1) lack it too?
 # > 2. D115 is P2 now and says more: the owner's XO-4 misses short taps in OLPC's system and in ours, so look below Linux. Reading only.
 #
 # > Architect note A-369 (2026-12-29 ~18:00 UTC, 10:00 PST): SUGAR RUNS ON THE REAL XO-4. N84 NEEDS ONE MORE PATCH (0006). Ack as "A-369".
