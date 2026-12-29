@@ -131,10 +131,24 @@ def do(op, *a):
     elif op == "click":
         x, y = int(a[0]), int(a[1])
         xt, yt = int(x * ABSMAX / (SW - 1)), int(y * ABSMAX / (SH - 1))
+        # Measured 2026-12-29: usb-hid keeps ONE pending report per endpoint,
+        # and the guest polls the FS interrupt endpoint every 10 ms -- so a
+        # press+release batched into one input-send-event delivers only the
+        # final (released) state and the click never lands. The cursor moves
+        # (abs reports are separate), but nothing clicks. Fix: position, then
+        # press, then release as three separate reports with pauses between
+        # (>= one poll interval each). Verified: the wizard advanced only
+        # with this shape (d117-after.png, "Select grade:" step).
         r = send("input-send-event", events=[
             {"type": "abs", "data": {"axis": "x", "value": xt}},
-            {"type": "abs", "data": {"axis": "y", "value": yt}},
-            {"type": "btn", "data": {"button": "left", "down": True}},
+            {"type": "abs", "data": {"axis": "y", "value": yt}}])
+        print(r)
+        time.sleep(0.2)
+        r = send("input-send-event", events=[
+            {"type": "btn", "data": {"button": "left", "down": True}}])
+        print(r)
+        time.sleep(0.2)
+        r = send("input-send-event", events=[
             {"type": "btn", "data": {"button": "left", "down": False}}])
         print(r)
     elif op == "key":
