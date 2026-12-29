@@ -264,7 +264,12 @@
 	vmmc-supply = <&wlan_reg>;
 	mmc-pwrseq = <&wlan_pwrseq>;
 	mrvl,clk-delay-cycles = <31>;		/* [OFW] */
-	max-frequency = <50000000>;
+	/*
+	 * 25 MHz, not 50: at 50 MHz the SD8787 failed on both starts of the owner's XO-4 (4C2, 2026-12-29):
+	 * once while taking its firmware, once with a checksum error (-84) on a read. At 25 MHz it joined
+	 * a network. Why 50 MHz fails is not known (pad drive strength, delay line?).
+	 */
+	max-frequency = <25000000>;
 };
 
 /*
