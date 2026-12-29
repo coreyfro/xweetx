@@ -1,0 +1,33 @@
+From 7265d49b8de8d9919cc7d4e56992742266e4d690 Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Tue, 29 Dec 2026 23:32:34 +0000
+Subject: [PATCH] Don't crash at the start in a right-to-left language
+
+In a right-to-left language such as Arabic or Hebrew, the window scrolls
+once while it is still being built. The status sprite does not exist yet:
+
+  AttributeError: 'NoneType' object has no attribute 'move'
+
+Return early. There is nothing to move yet.
+
+This change and its description were written with the help of AI coding
+assistants. I have reviewed them.
+---
+ TurtleArt/tawindow.py | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/TurtleArt/tawindow.py b/TurtleArt/tawindow.py
+index 3d263cb..6291e2d 100644
+--- a/TurtleArt/tawindow.py
++++ b/TurtleArt/tawindow.py
+@@ -1017,6 +1017,10 @@ class TurtleArtWindow():
+ 
+     def move_palettes(self, x, y):
+         ''' Move the palettes. '''
++        if self.status_spr is None:
++            # The window is still being built
++            return
++
+         for palette in self.palette_views:
+             palette.move(x, y)
+ 

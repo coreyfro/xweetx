@@ -1,9 +1,7 @@
 # DRAFT — ext4: oops when EXT4_IOC_RESIZE_FS retries a resize interrupted by power loss
 
-**Status: DRAFT for the owner — NOT SENT.** Per architect ruling A-152 §3 and
-the standing repo rule (patches/upstream-drafts/README.md: "the owner sends,
-never the agent"), nothing here has been sent anywhere and there is deliberately
-NO Signed-off-by. As of 2026-12-21 (D72) the numbers below include
+**Status: DRAFT for the owner — NOT SENT.** Only the owner
+sends. As of 2026-12-21 (D72) the numbers below include
 **pristine-tarball builds** of 6.18.69, 7.3.10 and **7.4 final** (the newest
 mainline release at measurement time) plus an x86_64 leg — the bug reproduces
 on all of them. Residual pre-send option for the owner: re-verify with stock

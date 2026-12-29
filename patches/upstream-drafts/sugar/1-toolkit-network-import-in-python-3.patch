@@ -1,0 +1,52 @@
+From f0c915ecf040075e585dc859c3398486bb59ff68 Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Tue, 29 Dec 2026 23:32:33 +0000
+Subject: [PATCH] network: import a name that exists in Python 3
+
+Python 3 has no SimpleHTTPServer in http.server, so "import
+sugar3.network" always fails:
+
+  ImportError: cannot import name 'SimpleHTTPServer' from 'http.server'
+
+An activity that uses the module, such as Read, does not start.
+
+Import the class itself, SimpleHTTPRequestHandler. That is all the
+module needs.
+
+This change and its description were written with the help of AI coding
+assistants. I have reviewed them.
+---
+ src/sugar3/network.py | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/sugar3/network.py b/src/sugar3/network.py
+index 592bd7f..c36353e 100644
+--- a/src/sugar3/network.py
++++ b/src/sugar3/network.py
+@@ -27,7 +27,7 @@ import tempfile
+ 
+ from gi.repository import GObject
+ from gi.repository import GLib
+-from http.server import SimpleHTTPServer
++from http.server import SimpleHTTPRequestHandler
+ import socketserver
+ 
+ 
+@@ -83,7 +83,7 @@ class GlibTCPServer(socketserver.TCPServer):
+         pass
+ 
+ 
+-class ChunkedGlibHTTPRequestHandler(SimpleHTTPServer.SimpleHTTPRequestHandler):
++class ChunkedGlibHTTPRequestHandler(SimpleHTTPRequestHandler):
+     """RequestHandler class that integrates with Glib mainloop.  It writes
+        the specified file to the client in chunks, returning control to the
+        mainloop between chunks.
+@@ -94,7 +94,7 @@ class ChunkedGlibHTTPRequestHandler(SimpleHTTPServer.SimpleHTTPRequestHandler):
+     def __init__(self, request, client_address, server):
+         self._file = None
+         self._srcid = 0
+-        SimpleHTTPServer.SimpleHTTPRequestHandler.__init__(
++        SimpleHTTPRequestHandler.__init__(
+             self, request, client_address, server)
+ 
+     def log_request(self, code='-', size='-'):

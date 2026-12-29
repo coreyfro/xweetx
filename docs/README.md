@@ -17,7 +17,9 @@
 | [`BUILDING.md`](BUILDING.md) | building the v0.1 image from source, checking it, writing a card, booting |
 | [`SPEC.md`](SPEC.md) | the design: the priorities (one build for every XO, Sugar compatibility, performance), the decisions and why, the lifecycle plan |
 | [`ACTIVITY-INTERFACE.md`](ACTIVITY-INTERFACE.md) | the Sugar activity interface XWEETX keeps working (D-Bus services, bundles, the Journal) |
-| [`M0-BOOT-TEST.md`](M0-BOOT-TEST.md) | how one card is meant to boot both XOs (the Open Firmware script), and testing it by hand |
+| [`M0-BOOT-TEST.md`](M0-BOOT-TEST.md) | how one card starts both XOs, and two traps of their firmware |
+| [`XO-4.md`](XO-4.md) | the XO-4: what works today and what doesn't |
+| [`../patches/README.md`](../patches/README.md) | what we change in other people's software; [in plain words](../patches/upstream-drafts/EXPLAINED.md): the faults we found in Linux |
 | [`SDCARD-BY-HAND.md`](SDCARD-BY-HAND.md) | making a blank XO-1 card by hand (partitions, boot files, SSH keys) |
 
 **Measuring**
@@ -28,14 +30,15 @@
 | [`BENCH-REALWORLD.md`](BENCH-REALWORLD.md) | the everyday-tasks benchmark: the original OS against ours on one XO-1 |
 | [`SDBENCH.md`](SDBENCH.md) | the SD card benchmark (it erases the card) |
 
-**Plans for after v0.1**
+**Studies and plans**
 
-| Document | What |
-|---|---|
-| [`COLLABORATION.md`](COLLABORATION.md) | activity sharing between XOs, the v0.2 headline |
-| [`OLPC-QOL.md`](OLPC-QOL.md) | OLPC's quality-of-life features: which v0.1 has, which come next |
-| [`GEODE-PLAN.md`](GEODE-PLAN.md) | the XO-1 graphics driver: what's measured, what's next |
-| [`COMPRESSED-ROOT.md`](COMPRESSED-ROOT.md) | a compressed root filesystem: the design study, and why the root stays ext4 |
+| Document | What | State |
+|---|---|---|
+| [`OLPC-QOL.md`](OLPC-QOL.md) | the comforts of OLPC's own system: which we have, which come next | in use |
+| [`design/COLLABORATION.md`](design/COLLABORATION.md) | sharing between XOs | works between virtual XOs; real ones are next |
+| [`design/READONLY-ROOT.md`](design/READONLY-ROOT.md) | a system that never changes while it runs | decided how; not built yet |
+| [`design/COMPRESSED-ROOT.md`](design/COMPRESSED-ROOT.md) | a compressed system partition | decided: no, it saves almost no time |
+| [`design/GEODE-PLAN.md`](design/GEODE-PLAN.md) | the XO-1's graphics driver | waits for more measurements |
 
 **The workshop:** the AI team's working files (the task board, the architect's notes, the agent's status, every test
 report) are in [`../workshop/`](../workshop/README.md), in the open.

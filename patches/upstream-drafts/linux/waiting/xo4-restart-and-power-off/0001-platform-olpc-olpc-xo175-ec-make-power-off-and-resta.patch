@@ -1,0 +1,95 @@
+From a877fa675e6862ea9ae7df9228f6fdb4b7a209bd Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Tue, 29 Dec 2026 23:47:44 +0000
+Subject: [PATCH] platform/olpc: olpc-xo175-ec: make power-off and restart work
+
+On the OLPC XO-1.75 and XO-4 only the embedded controller (EC) can switch
+the power off, or off and on again. The driver tells it so from
+pm_power_off(). At that point interrupts are off already, but a command to
+the EC needs them: it is an SPI transfer that waits for the EC to answer.
+The command never gets out and the machine stays on. For a restart the
+driver does nothing at all.
+
+Send both commands from the "prepare" stage. There interrupts still work
+and the driver may sleep. If the EC does not react within five seconds,
+the kernel goes on as before.
+
+pm_power_off() stays, because the kernel only starts a power-off if there
+is such a handler.
+
+Tested on a virtual XO-4 (a QEMU board of our own) with 6.18.70, and built
+for 7.4. Before: the EC never gets a command and the machine stays on.
+After: it gets 0x4b for a restart and 0x4c for a power-off. Sent by
+hand, 0x4b restarts a real XO-4; this patch is not tested on one yet.
+
+This bug was found, and the patch and this message were written, with the
+help of AI coding assistants, which also ran the tests named above. I have
+reviewed the change.
+---
+ drivers/platform/olpc/olpc-xo175-ec.c | 46 +++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+
+diff --git a/drivers/platform/olpc/olpc-xo175-ec.c b/drivers/platform/olpc/olpc-xo175-ec.c
+index 64920c7..c3f98a7 100644
+--- a/drivers/platform/olpc/olpc-xo175-ec.c
++++ b/drivers/platform/olpc/olpc-xo175-ec.c
+@@ -589,6 +589,36 @@ static void olpc_xo175_ec_power_off(void)
+ 	}
+ }
+ 
++/*
++ * Tell the EC to cut the power, or to cut it and switch on again. Sending a
++ * command needs interrupts and may sleep. Both are still possible in the
++ * "prepare" stage of a power-off or restart, and no longer after it.
++ */
++static int olpc_xo175_ec_final_cmd(struct olpc_xo175_ec *priv, u8 cmd)
++{
++	int ret;
++
++	ret = olpc_ec_cmd(cmd, NULL, 0, NULL, 0);
++	if (!ret)
++		msleep(5000);	/* the power goes off during this */
++
++	/* Still here? Then let the kernel try its other ways. */
++	dev_err(&priv->spi->dev, "command 0x%02x had no effect (%d)\n",
++		cmd, ret);
++
++	return NOTIFY_DONE;
++}
++
++static int olpc_xo175_ec_power_off_prepare(struct sys_off_data *data)
++{
++	return olpc_xo175_ec_final_cmd(data->cb_data, CMD_POWER_OFF);
++}
++
++static int olpc_xo175_ec_restart_prepare(struct sys_off_data *data)
++{
++	return olpc_xo175_ec_final_cmd(data->cb_data, CMD_POWER_CYCLE);
++}
++
+ static int __maybe_unused olpc_xo175_ec_suspend(struct device *dev)
+ {
+ 	struct olpc_xo175_ec *priv = dev_get_drvdata(dev);
+@@ -718,6 +748,22 @@ static int olpc_xo175_ec_probe(struct spi_device *spi)
+ 	if (pm_power_off == NULL)
+ 		pm_power_off = olpc_xo175_ec_power_off;
+ 
++	ret = devm_register_sys_off_handler(&spi->dev,
++					    SYS_OFF_MODE_POWER_OFF_PREPARE,
++					    SYS_OFF_PRIO_FIRMWARE,
++					    olpc_xo175_ec_power_off_prepare,
++					    priv);
++	if (ret)
++		dev_warn(&spi->dev, "no power-off handler: %d\n", ret);
++
++	ret = devm_register_sys_off_handler(&spi->dev,
++					    SYS_OFF_MODE_RESTART_PREPARE,
++					    SYS_OFF_PRIO_FIRMWARE,
++					    olpc_xo175_ec_restart_prepare,
++					    priv);
++	if (ret)
++		dev_warn(&spi->dev, "no restart handler: %d\n", ret);
++
+ 	dev_info(&spi->dev, "OLPC XO-1.75 Embedded Controller driver\n");
+ 
+ 	return 0;

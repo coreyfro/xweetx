@@ -83,13 +83,13 @@ lives, in full, in [`workshop/`](../workshop/).
 
 | Path | What |
 |---|---|
-| `docs/` | [the spec](SPEC.md), [building](BUILDING.md), the [activity interface](ACTIVITY-INTERFACE.md), the work plan; see [`docs/README.md`](README.md) |
+| `docs/` | [the spec](SPEC.md), [building](BUILDING.md), the [activity interface](ACTIVITY-INTERFACE.md), [design papers](design/); see [`docs/README.md`](README.md) |
 | `workshop/` | the AI team's workshop, kept in the open: the task board, the architect's notes to the agent, the agent's status, and every dated test report with its evidence ([`workshop/README.md`](../workshop/README.md)) |
 | `board/` | the two XOs: shared and per-board settings, kernel fragments, XO-4 device tree, the root filesystem overlay |
 | `package/` | Buildroot recipes we add: modern Sugar 0.122 (`sugar3`, `sugar-toolkit-gtk3`, `sugar3-datastore`, `sugar3-artwork`) and its activities, `gl-none` (GTK3 without OpenGL), Telepathy, metacity, the DCON driver, and the frozen classic Sugar 0.96 stack (Python 2, GTK2) |
-| `patches/` | patches we carry: Buildroot, the kernel (per board), Sugar |
+| `patches/` | patches we carry: Buildroot, the kernel (per board), Sugar; [`patches/README.md`](../patches/README.md) explains each folder |
 | `boot/olpc.fth` | the Open Firmware script that makes one card boot both XOs |
 | `scripts/` | build, image, check and QEMU-test scripts |
 | `tools/` | tools for the XOs and the agents: recon, kernel A/B testing, benchmarks, serial broker |
-| `upstream/`, `patches/upstream-drafts/` | patches prepared for upstream projects (the owner sends them) |
+| `patches/upstream-drafts/` | patches prepared for upstream projects (the owner sends them) |
 | `configs/` | generated Buildroot defconfigs (`scripts/mkdefconfig.sh`; edit the fragments in `board/` instead) |

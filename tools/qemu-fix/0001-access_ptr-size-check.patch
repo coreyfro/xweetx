@@ -1,5 +1,5 @@
 Our own fix for our own test machines. Not for sending: see
-patches/upstream-drafts/qemu-bug-note-x87-store-across-pages.md
+patches/upstream-drafts/other/qemu-bug-note-x87-store-across-pages.md
 
 access_ptr() asks "offset <= size1 - len". size1 is the number of bytes left in
 the first page. With 4 left and len 8, "size1 - len" is unsigned and wraps to

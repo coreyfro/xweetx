@@ -46,3 +46,15 @@ just not worth shipping unproven. Note: N8 attempt 1 (launched 05:05 from a tree
 kernel-patch-wiring fix) builds from the tree WITHOUT it — the new candidate carries
 0006 + the hgpk kernel fix only. See workshop/reports/k2-traceback-card-measurement-2026-12-15.md
 §N8. Full evidence: report + captures in workshop/reports/k2-importtime-captures-2026-12-15/.
+
+## Set aside on 2026-12-29 (the owner asked for a check of everything before it is sent)
+
+- **sugar-0004 (`res_init`): it would have broken Sugar on normal Linux systems.** It says that `res_init` exists in every C library. It
+  does not: glibc 2.39 has only `__res_init` (tried with ctypes). And on musl, the C library of our XO-1, there is nothing to flush.
+  Harmless in our own image; for others it would be a fault.
+- **terminal-0002 (`readfp`):** Terminal's newest code has no `readfp` any more. Already solved there.
+- **0004 (TurtleBlocks, clipboard):** solved there in 2020 (commit 97536ef). We only use an older version.
+- **0005 (the XO-1's touchpad, `hgpk_init`):** Linux removed this driver in 7.3, because the fault had been in it since 2015 "and nobody
+  complained". We keep the driver ourselves (`patches/linux-xo1-7/`). Asking for it back needs somebody who looks after it: a decision for
+  the owner, later.
+- **python-gobject-0002:** good enough for a test, not clean enough for others. A question instead: `../other/`.

@@ -1,0 +1,38 @@
+From 5348d5b05e6720c135bbceb61d2f89d7f1495ce8 Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Tue, 29 Dec 2026 23:32:33 +0000
+Subject: [PATCH] journal: don't crash when an entry is opened twice
+
+An activity that is still starting is known to the shell, but has no
+window yet. Opening the same Journal entry again in that time fails:
+
+  AttributeError: 'NoneType' object has no attribute 'activate'
+
+This is easy to do on a slow machine: click twice.
+
+Do nothing in that case. The starting activity is already on the screen.
+
+This change and its description were written with the help of AI coding
+assistants. I have reviewed them.
+---
+ src/jarabe/journal/misc.py | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/src/jarabe/journal/misc.py b/src/jarabe/journal/misc.py
+index ee3cbec..3e169e5 100644
+--- a/src/jarabe/journal/misc.py
++++ b/src/jarabe/journal/misc.py
+@@ -283,8 +283,11 @@ def launch(bundle, activity_id=None, object_id=None, uri=None, color=None,
+     shell_model = shell.get_model()
+     activity = shell_model.get_activity_by_id(activity_id)
+     if activity is not None:
+-        logging.debug('re-launch %r', activity.get_window())
+-        activity.get_window().activate(Gtk.get_current_event_time())
++        window = activity.get_window()
++        logging.debug('re-launch %r', window)
++        # There is no window yet while the activity is still starting
++        if window is not None:
++            window.activate(Gtk.get_current_event_time())
+         return
+ 
+     if not shell_model.can_launch_activity():

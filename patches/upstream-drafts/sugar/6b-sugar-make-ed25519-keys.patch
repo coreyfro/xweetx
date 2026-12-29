@@ -1,0 +1,33 @@
+From 4eb7ae54af332244045f1a668973e80493409d02 Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Tue, 29 Dec 2026 23:32:33 +0000
+Subject: [PATCH] intro: make an ed25519 key, OpenSSH 10 has no DSA
+
+OpenSSH 10 removed DSA keys. ssh-keygen then fails, the profile never gets
+a key, never becomes valid, and Sugar asks for name and colour again at
+every start.
+
+Make an ed25519 key. OpenSSH has had them since 6.5 (2014).
+
+Needs the change in sugar-toolkit-gtk3 that lets the profile read this
+type of key.
+
+This change and its description were written with the help of AI coding
+assistants. I have reviewed them.
+---
+ src/jarabe/intro/window.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/jarabe/intro/window.py b/src/jarabe/intro/window.py
+index c7e71cc..f238cb9 100644
+--- a/src/jarabe/intro/window.py
++++ b/src/jarabe/intro/window.py
+@@ -80,7 +80,7 @@ def create_profile(user_profile):
+ 
+     logging.debug("Generating user keypair")
+ 
+-    cmd = "ssh-keygen -q -t dsa -f %s -C '' -N ''" % (keypath, )
++    cmd = "ssh-keygen -q -t ed25519 -f %s -C '' -N ''" % (keypath, )
+     (s, o) = subprocess.getstatusoutput(cmd)
+     if s != 0:
+         logging.error('Could not generate key pair: %d %s', s, o)

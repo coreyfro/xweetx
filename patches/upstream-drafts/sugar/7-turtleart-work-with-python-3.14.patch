@@ -1,0 +1,109 @@
+From 083ca018c596d5c448d60a3cab7f85c1e27e0b05 Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Tue, 29 Dec 2026 23:50:59 +0000
+Subject: [PATCH] Work with Python 3.14, which has no ast.Num and ast.Str
+
+With Python 3.14, every program with a number in it stops at its first
+block, and the turtle does not move:
+
+  AttributeError: module 'ast' has no attribute 'Num'
+
+Python 3.8 replaced ast.Num, ast.Str and ast.Bytes with ast.Constant, and
+Python 3.14 has removed the old names. Use ast.Constant everywhere. This
+needs Python 3.8 or newer.
+
+This change and its description were written with the help of AI coding
+assistants. I have reviewed them.
+---
+ TurtleArt/taprimitive.py  | 17 +++++++----------
+ TurtleArt/tatype.py       |  6 ++----
+ TurtleArt/util/codegen.py | 10 ++--------
+ 3 files changed, 11 insertions(+), 22 deletions(-)
+
+diff --git a/TurtleArt/taprimitive.py b/TurtleArt/taprimitive.py
+index 92336d7..291537e 100644
+--- a/TurtleArt/taprimitive.py
++++ b/TurtleArt/taprimitive.py
+@@ -470,7 +470,7 @@ class Primitive(object):
+             for id_ in ['x', 'y', 'z'][:len(new_arg_asts) - 1]:
+                 param_asts.append(ast.Name(id=id_, ctx=ast.Param))
+             func_ast = ast_extensions.LambdaWithStrBody(
+-                body_str=new_arg_asts[0].s, args=param_asts)
++                body_str=new_arg_asts[0].value, args=param_asts)
+             return get_call_ast(func_ast, new_arg_asts[1:],
+                                 return_type=self.return_type)
+ 
+@@ -482,7 +482,7 @@ class Primitive(object):
+         # random
+         elif self in (Primitive.random_char, Primitive.random_int):
+             uniform_ast = get_call_ast('uniform', new_arg_asts)
+-            round_ast = get_call_ast('round', [uniform_ast, ast.Num(n=0)])
++            round_ast = get_call_ast('round', [uniform_ast, ast.Constant(0)])
+             int_ast = get_call_ast('int', [round_ast], return_type=TYPE_INT)
+             if self == Primitive.random_char:
+                 chr_ast = get_call_ast('chr', [int_ast], return_type=TYPE_CHAR)
+@@ -522,8 +522,8 @@ class Primitive(object):
+ 
+         # comment
+         elif self == Primitive.comment:
+-            if isinstance(new_arg_asts[0], ast.Str):
+-                text = ' ' + str(new_arg_asts[0].s)
++            if isinstance(new_arg_asts[0], ast.Constant):
++                text = ' ' + str(new_arg_asts[0].value)
+             else:
+                 text = ' ' + str(new_arg_asts[0])
+             return ast_extensions.Comment(text)
+@@ -1206,12 +1206,9 @@ def value_to_ast(value, *args_for_prim, **kwargs_for_prim):
+     # boolean
+     elif isinstance(value, bool):
+         return ast.Name(id=str(value), ctx=ast.Load)
+-    # number
+-    elif isinstance(value, (int, float)):
+-        return ast.Num(n=value)
+-    # string
+-    elif isinstance(value, str):
+-        return ast.Str(value)
++    # number or string
++    elif isinstance(value, (int, float, str)):
++        return ast.Constant(value)
+     # list (recursively transform to an AST)
+     elif isinstance(value, list):
+         ast_list = []
+diff --git a/TurtleArt/tatype.py b/TurtleArt/tatype.py
+index de68c8f..5219443 100644
+--- a/TurtleArt/tatype.py
++++ b/TurtleArt/tatype.py
+@@ -122,10 +122,8 @@ def get_type(x):
+         return (x.return_type, False)
+ 
+     # AST types
+-    elif isinstance(x, ast.Num):
+-        return (get_type(x.n)[0], True)
+-    elif isinstance(x, ast.Str):
+-        return (get_type(x.s)[0], True)
++    elif isinstance(x, ast.Constant):
++        return (get_type(x.value)[0], True)
+     elif isinstance(x, ast.Name):
+         try:
+             # we need to have imported CONSTANTS for this to work
+diff --git a/TurtleArt/util/codegen.py b/TurtleArt/util/codegen.py
+index e40fa11..d98583b 100644
+--- a/TurtleArt/util/codegen.py
++++ b/TurtleArt/util/codegen.py
+@@ -429,14 +429,8 @@ class SourceGenerator(ast.NodeVisitor):
+         self.write(node.id)
+     visit_TypedName = visit_Name
+ 
+-    def visit_Str(self, node):
+-        self.write(repr(node.s))
+-
+-    def visit_Bytes(self, node):
+-        self.write(repr(node.s))
+-
+-    def visit_Num(self, node):
+-        self.write(repr(node.n))
++    def visit_Constant(self, node):
++        self.write(repr(node.value))
+ 
+     def visit_Tuple(self, node):
+         self.write('(')

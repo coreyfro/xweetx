@@ -1,0 +1,62 @@
+From 4c696015f42987bf2c44ef3c6e03b9cc713f5d5e Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Tue, 29 Dec 2026 23:47:43 +0000
+Subject: [PATCH] spi: pxa2xx: keep the mode bits when a transfer ends
+
+At the end of each transfer reset_sccr1() switches off the interrupts in
+SSCR1. Since it uses pxa2xx_spi_update(), it also clears every other bit
+of the register, because that helper writes nothing but the bits in the
+mask.
+
+A controller in target mode loses SCFR, SCLKDIR and SFRMDIR this way: it
+starts to drive the clock and the frame signal that the other side
+drives. On an OLPC XO-4 (Marvell MMP3), whose power controller is
+connected like this, the port then stays busy for ever, and no transfer
+works after the first:
+
+  olpc-xo175-ec spi0.0: Flush failed
+
+In host mode these bits are 0 anyway, and nobody noticed.
+
+Read the register, change only the bits that are meant, write it back, as
+it was done before the conversion.
+
+Tested on a real XO-4 with 6.18.70, with an earlier version that repaired
+pxa2xx_spi_update() itself: no such error any more, and the
+battery can be read. This version was tested on a virtual XO-4 (a QEMU
+board of our own) with 6.18.70, and built for 7.4: 12 errors before,
+none after.
+
+This bug was found, and the patch and this message were written, with the
+help of AI coding assistants, which also ran the tests named above. I have
+reviewed the change.
+
+Fixes: e0a6512d2912 ("spi: pxa2xx: Convert reset_sccr1() to use pxa2xx_spi_update()")
+Cc: stable@vger.kernel.org
+---
+ drivers/spi/spi-pxa2xx.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/spi/spi-pxa2xx.c b/drivers/spi/spi-pxa2xx.c
+index 6291d7c..f5c28df 100644
+--- a/drivers/spi/spi-pxa2xx.c
++++ b/drivers/spi/spi-pxa2xx.c
+@@ -574,6 +574,7 @@ static void reset_sccr1(struct driver_data *drv_data)
+ {
+ 	u32 mask = drv_data->int_cr1 | drv_data->dma_cr1, threshold;
+ 	struct chip_data *chip;
++	u32 sscr1;
+ 
+ 	if (drv_data->controller->cur_msg) {
+ 		chip = spi_get_ctldata(drv_data->controller->cur_msg->spi);
+@@ -594,7 +595,9 @@ static void reset_sccr1(struct driver_data *drv_data)
+ 		break;
+ 	}
+ 
+-	pxa2xx_spi_update(drv_data, SSCR1, mask, threshold);
++	/* Keep the other bits: they say who drives the clock and the frame */
++	sscr1 = pxa2xx_spi_read(drv_data, SSCR1) & ~mask;
++	pxa2xx_spi_write(drv_data, SSCR1, sscr1 | threshold);
+ }
+ 
+ static void int_stop_and_reset(struct driver_data *drv_data)

@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Show each Sugar bug, or show that it is gone.
+
+    python3 test-fixes.py FOLDER
+
+FOLDER holds the source of sugar, sugar-toolkit-gtk3, calculate-activity and
+turtleart-activity, each in a folder of that name. No Sugar and no screen are
+needed: the test takes single functions out of the source and calls them with
+simple stand-ins. One line per bug: "ok" or "BUG" and what went wrong.
+"""
+
+import ast
+import logging
+import os
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace as Fake
+from unittest.mock import MagicMock
+
+FOLDER = sys.argv[1]
+logging.disable(logging.CRITICAL)
+
+
+def source(path):
+    with open(os.path.join(FOLDER, path), encoding='utf-8') as f:
+        return f.read()
+
+
+def function(path, name, **names):
+    """Take the function called NAME out of a file; NAMES is what it can see."""
+    for node in ast.walk(ast.parse(source(path))):
+        if isinstance(node, ast.FunctionDef) and node.name == name:
+            names['logging'] = logging
+            names['os'] = os
+            exec(ast.unparse(node), names)
+            return names[name]
+    raise LookupError('%s has no function %s' % (path, name))
+
+
+def test_network():
+    path = 'sugar-toolkit-gtk3/src/sugar3/network.py'
+    for line in source(path).splitlines():
+        if line.startswith('from http.server'):
+            exec(line)
+
+
+def test_key():
+    """Make a key exactly as the intro does, then read it as the profile does."""
+    for line in source('sugar/src/jarabe/intro/window.py').splitlines():
+        if 'ssh-keygen' in line:
+            command = line.split('"')[1]
+    with tempfile.TemporaryDirectory() as folder:
+        subprocess.run(command % os.path.join(folder, 'owner.key'),
+                       shell=True, check=True, capture_output=True)
+        read_key = function('sugar-toolkit-gtk3/src/sugar3/profile.py',
+                            '_load_pubkey',
+                            env=Fake(get_profile_path=lambda: folder))
+        assert read_key(None), 'the profile cannot read the key'
+
+
+def test_unknown_bundle():
+    registry = Fake(get_bundle=lambda bundle_id: None)
+    get_bundle = function('sugar/src/jarabe/journal/bundlelauncher.py',
+                          'get_bundle',
+                          bundleregistry=Fake(get_registry=lambda: registry))
+    assert get_bundle(bundle_id='org.example.Missing') is None
+
+
+def test_open_twice():
+    starting = Fake(get_window=lambda: None)
+    model = Fake(get_activity_by_id=lambda activity_id: starting)
+    launch = function('sugar/src/jarabe/journal/misc.py', 'launch',
+                      shell=Fake(get_model=lambda: model),
+                      ContentBundle=type(None), Gtk=MagicMock())
+    launch(MagicMock(), activity_id='1')
+
+
+def digits(language, text):
+    old = os.environ.get('LANG')
+    os.environ['LANG'] = language
+    try:
+        names = {}
+        exec(source('calculate-activity/numerals.py'), names)
+        return names['standard'](text)
+    finally:
+        os.environ['LANG'] = old or 'C'
+
+
+def test_digits():
+    for language, first in (('ar_EG.utf8', 0x660), ('fa_IR.utf8', 0x6f0),
+                            ('kn_IN.utf8', 0xce6)):
+        typed = ''.join(chr(first + i) for i in range(10))
+        read = digits(language, typed)
+        assert read == '0123456789', '%s: %s is read as %s' % (
+            language, typed, read)
+
+
+def test_right_to_left():
+    move = function('turtleart-activity/TurtleArt/tawindow.py',
+                    'move_palettes')
+    move(Fake(status_spr=None, palette_views=[]), 0, 0)
+
+
+def test_numbers():
+    """Only Python 3.14 and newer show this bug."""
+    make = function('turtleart-activity/TurtleArt/taprimitive.py',
+                    'value_to_ast', ast=ast, Primitive=type(None))
+    get_type = function('turtleart-activity/TurtleArt/tatype.py', 'get_type',
+                        ast=ast, TYPE_INT='int', Color=type(None),
+                        Media=type(None), Vector=type(None))
+    assert get_type(make(360)) == ('int', True)
+
+
+for name, test in list(globals().items()):
+    if name.startswith('test_'):
+        try:
+            test()
+            print('ok  ', name[5:])
+        except Exception as error:
+            print('BUG ', name[5:], '-', type(error).__name__, error)

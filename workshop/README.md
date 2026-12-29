@@ -14,9 +14,8 @@ the [front page](../README.md) and [`../docs/`](../docs/README.md); for the stor
 | [`STATUS.md`](STATUS.md) | the project log for the owner, newest first |
 | [`OWNER-TODO.md`](OWNER-TODO.md) | what only the owner can do (writing cards, anything public) |
 | [`HERMES-START.md`](HERMES-START.md) | the agent's manual, and the briefing that starts a fresh agent chat |
-| [`WORKPACKAGES.md`](WORKPACKAGES.md) | the work plan and the rules every agent follows: hardware safety, evidence, the XO lock |
+| [`WORKPACKAGES.md`](WORKPACKAGES.md) | the rules every agent follows: hardware safety, evidence, the XO lock |
 | [`SMARTY.md`](SMARTY.md) | the build workstation and its rules |
-| [`XO4-BOOT-CHECKLIST.md`](XO4-BOOT-CHECKLIST.md) | starting the XO-4 for the first time |
 | [`reports/`](reports/) | every dated test and build report, with commands, raw output and conclusions |
 | [`history/`](history/) | everything finished: [the done tasks](history/TASKS-done.md), older notes, status entries and reports, and the v0.1 release checklists |
 | [`recon/`](recon/), [`logs/`](logs/) | the first survey of the original XO software, and raw serial captures |

@@ -1,0 +1,45 @@
+From 2b9252e5f2ccd2e613f090bba6cc8d773ed502a1 Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Tue, 29 Dec 2026 23:29:34 +0000
+Subject: [PATCH] net: usb: pegasus: fix rx frame length on ADM8513
+
+An ADM8513-based adapter (SMC2208, 07a6:8513) receives nothing: every
+frame is counted as an rx length error, so for example DHCP never
+completes.
+
+On the ADM8513 every transfer starts with a two-byte length, and that
+length counts these two bytes as well: a 68-byte transfer says 68, and
+carries a frame of 66 bytes. The recently added check adds the two bytes
+once more (68 + 2 > 68) and drops the frame. Before the check, the driver
+passed up two bytes from behind the transfer with every frame, which went
+unnoticed.
+
+Subtract the two bytes. The code for the other chips is not touched.
+
+Tested on an OLPC XO-1 with an SMC2208. 6.18.66 gets no DHCP lease: 34
+frames received, 34 rx_length_errors. With this patch, 6.18.66 and 7.3.4
+get their lease, with 0 rx_errors in about 175 frames each.
+
+This bug was found, and the patch and this message were written, with the
+help of AI coding assistants, which also ran the tests named above. I have
+reviewed the change.
+
+Fixes: efee699f6de0 ("net: usb: pegasus: check rx pkt_len against the received length")
+Cc: stable@vger.kernel.org
+---
+ drivers/net/usb/pegasus.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/usb/pegasus.c b/drivers/net/usb/pegasus.c
+index 68e4b66..68bec94 100644
+--- a/drivers/net/usb/pegasus.c
++++ b/drivers/net/usb/pegasus.c
+@@ -512,6 +512,8 @@ static void read_bulk_callback(struct urb *urb)
+ 		pkt_len = le32_to_cpu(*(__le32 *)urb->transfer_buffer);
+ 		pkt_len &= 0x0fff;
+ 		rx_offset = 2;
++		/* The length counts these two header bytes as well */
++		pkt_len -= rx_offset;
+ 	} else {
+ 		pkt_len = buf[count - 3] << 8;
+ 		pkt_len += buf[count - 4];

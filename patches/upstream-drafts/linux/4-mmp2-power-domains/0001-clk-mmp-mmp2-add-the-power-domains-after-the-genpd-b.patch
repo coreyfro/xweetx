@@ -1,0 +1,92 @@
+From 0b7026756253be5ebad16316439a1673b4d20f42 Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Tue, 29 Dec 2026 23:47:44 +0000
+Subject: [PATCH] clk: mmp: mmp2: add the power domains after the genpd bus is
+ there
+
+The driver adds its power domains (GPU, audio, camera) from of_clk_init(),
+very early in the boot. of_genpd_add_provider_onecell() now refuses that
+with -ENODEV until a core_initcall has registered the genpd bus. The
+driver doesn't look at the return value, so the domains are missing
+without a word, and every device in one of them gives up after the
+deferred probe timeout:
+
+  mmp2-audio-clock c0ffdc30.clocks: probe with driver mmp2-audio-clock failed with error -110
+
+Remember the domains and add them from a postcore_initcall. That is after
+the bus and before the first device. Report a failure.
+
+Tested on a virtual XO-4 (a QEMU board of our own) with 6.18.70, and built
+for 7.4. Before: the error above and no sound card.
+After: no error, and the sound card is there.
+
+This bug was found, and the patch and this message were written, with the
+help of AI coding assistants, which also ran the tests named above. I have
+reviewed the change.
+
+Fixes: 18a3a510ecfd ("pmdomain: core: Add the genpd->dev to the genpd provider bus")
+Cc: stable@vger.kernel.org # 6.17+
+---
+ drivers/clk/mmp/clk-of-mmp2.c | 34 +++++++++++++++++++++++++++++++---
+ 1 file changed, 31 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/clk/mmp/clk-of-mmp2.c b/drivers/clk/mmp/clk-of-mmp2.c
+index 77e9244..67700de 100644
+--- a/drivers/clk/mmp/clk-of-mmp2.c
++++ b/drivers/clk/mmp/clk-of-mmp2.c
+@@ -13,6 +13,8 @@
+ #include <linux/io.h>
+ #include <linux/delay.h>
+ #include <linux/err.h>
++#include <linux/init.h>
++#include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/clk.h>
+ 
+@@ -477,8 +479,12 @@ static void mmp2_clk_reset_init(struct device_node *np,
+ 	mmp_clk_reset_register(np, cells, nr_resets);
+ }
+ 
+-static void mmp2_pm_domain_init(struct device_node *np,
+-				struct mmp2_clk_unit *pxa_unit)
++/* Set by mmp2_pm_domain_init(), used by mmp2_pm_domain_add_provider() */
++static struct device_node *mmp2_pd_node __initdata;
++static struct genpd_onecell_data *mmp2_pd_data __initdata;
++
++static void __init mmp2_pm_domain_init(struct device_node *np,
++				       struct mmp2_clk_unit *pxa_unit)
+ {
+ 	if (pxa_unit->model == CLK_MODEL_MMP3) {
+ 		pxa_unit->pm_domains[MMP2_POWER_DOMAIN_GPU]
+@@ -509,8 +515,30 @@ static void mmp2_pm_domain_init(struct device_node *np,
+ 	}
+ 
+ 	pxa_unit->pd_data.domains = pxa_unit->pm_domains;
+-	of_genpd_add_provider_onecell(np, &pxa_unit->pd_data);
++	mmp2_pd_node = of_node_get(np);
++	mmp2_pd_data = &pxa_unit->pd_data;
++}
++
++/*
++ * The clocks are set up very early, before the genpd core is ready to take a
++ * provider (that is a core_initcall). So hand the power domains over later.
++ */
++static int __init mmp2_pm_domain_add_provider(void)
++{
++	int ret;
++
++	if (!mmp2_pd_node)
++		return 0;
++
++	ret = of_genpd_add_provider_onecell(mmp2_pd_node, mmp2_pd_data);
++	if (ret)
++		pr_err("%pOF: failed to add the power domains: %d\n",
++		       mmp2_pd_node, ret);
++	of_node_put(mmp2_pd_node);
++
++	return ret;
+ }
++postcore_initcall(mmp2_pm_domain_add_provider);
+ 
+ static void __init mmp2_clk_init(struct device_node *np)
+ {

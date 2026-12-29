@@ -1,0 +1,41 @@
+From d0c9a9c6a373bf58fec6337b8f5f28ff66065d64 Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Tue, 29 Dec 2026 23:32:33 +0000
+Subject: [PATCH] profile: also read ed25519 and RSA public keys
+
+The profile reads only DSA keys. OpenSSH 10 can't make those any more, so
+Sugar has to use another type, and then this module says the profile is
+not valid.
+
+Read ed25519 and RSA keys as well. Existing profiles with a DSA key work
+as before.
+
+This has to be there before the change in sugar that makes ed25519 keys.
+
+This change and its description were written with the help of AI coding
+assistants. I have reviewed them.
+---
+ src/sugar3/profile.py | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/src/sugar3/profile.py b/src/sugar3/profile.py
+index 1360830..6f18afc 100644
+--- a/src/sugar3/profile.py
++++ b/src/sugar3/profile.py
+@@ -87,12 +87,12 @@ class Profile(object):
+             logging.exception('Error reading public key')
+             return None
+ 
+-        magic = 'ssh-dss '
++        # Profiles made with an older Sugar have a DSA key
+         for line in lines:
+             line = line.strip()
+-            if not line.startswith(magic):
+-                continue
+-            return line[len(magic):]
++            for key_type in ('ssh-ed25519 ', 'ssh-rsa ', 'ssh-dss '):
++                if line.startswith(key_type):
++                    return line[len(key_type):]
+         else:
+             logging.error('Error parsing public key.')
+             return None

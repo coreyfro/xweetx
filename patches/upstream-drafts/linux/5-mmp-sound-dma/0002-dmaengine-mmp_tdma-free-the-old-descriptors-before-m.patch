@@ -1,0 +1,44 @@
+From 193342fccb2c4007d13e68b883c14ab6d393b5de Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Tue, 29 Dec 2026 23:47:44 +0000
+Subject: [PATCH 2/2] dmaengine: mmp_tdma: free the old descriptors before
+ making new ones
+
+mmp_tdma_prep_dma_cyclic() allocates descriptors from the audio SRAM each
+time, but only the last ones are ever freed, when the channel is released.
+Each time a stream is stopped and started again, the old descriptors are
+lost. When the SRAM is used up, there is no more sound.
+
+Free the old descriptors first. The channel is stopped at this point: the
+function has just checked that.
+
+Found by reading the code while looking at the crash fixed in the
+previous patch.
+
+Tested on a virtual XO-4 (a QEMU board of our own) with 6.18.70, and built
+for 7.4. Playing starts as before. The loss itself was not
+measured.
+
+This bug was found, and the patch and this message were written, with the
+help of AI coding assistants, which also ran the tests named above. I have
+reviewed the change.
+
+Fixes: c6da0ba8dfc8 ("dmaengine: mmp_tdma: add mmp tdma support")
+---
+ drivers/dma/mmp_tdma.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/dma/mmp_tdma.c b/drivers/dma/mmp_tdma.c
+index f3cfbf5..deda0d7 100644
+--- a/drivers/dma/mmp_tdma.c
++++ b/drivers/dma/mmp_tdma.c
+@@ -450,6 +450,9 @@ static struct dma_async_tx_descriptor *mmp_tdma_prep_dma_cyclic(
+ 		goto err_out;
+ 	}
+ 
++	/* The channel is stopped: the last transfer's descriptors can go */
++	mmp_tdma_free_descriptor(tdmac);
++
+ 	tdmac->status = DMA_IN_PROGRESS;
+ 	tdmac->desc_num = num_periods;
+ 	desc = mmp_tdma_alloc_descriptor(tdmac);

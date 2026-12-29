@@ -1,0 +1,44 @@
+From f13b74f86e6fbfe5346a20524e4db35546c652ee Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Tue, 29 Dec 2026 23:47:44 +0000
+Subject: [PATCH 1/2] dmaengine: mmp_tdma: fix a crash when no transfer was
+ prepared
+
+mmp_tdma_tx_status() calculates the position from the descriptors of the
+current transfer. ALSA also asks for the position when a sound device is
+closed, even if nothing was ever played on it. There are no descriptors
+then, and the kernel reads through a NULL pointer:
+
+  mmp_tdma_tx_status from __snd_dmaengine_pcm_close+0x4c/0xd4
+  __snd_dmaengine_pcm_close from snd_dmaengine_pcm_close+0xc/0x14
+
+Opening and closing the device is enough. Report position 0.
+
+Tested on a virtual XO-4 (a QEMU board of our own) with 6.18.70, and built
+for 7.4. Before: the crash. After: none.
+
+This bug was found, and the patch and this message were written, with the
+help of AI coding assistants, which also ran the tests named above. I have
+reviewed the change.
+
+Fixes: 1eed601a5b02 ("dma: mmp-tdma: refine dma disable and dma-pos update")
+Cc: stable@vger.kernel.org
+---
+ drivers/dma/mmp_tdma.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/dma/mmp_tdma.c b/drivers/dma/mmp_tdma.c
+index d7dd589..f3cfbf5 100644
+--- a/drivers/dma/mmp_tdma.c
++++ b/drivers/dma/mmp_tdma.c
+@@ -303,6 +303,10 @@ static size_t mmp_tdma_get_pos(struct mmp_tdma_chan *tdmac)
+ {
+ 	size_t reg;
+ 
++	/* No transfer has been prepared yet */
++	if (!tdmac->desc_arr)
++		return 0;
++
+ 	if (tdmac->idx == 0) {
+ 		reg = __raw_readl(tdmac->reg_base + TDSAR);
+ 		reg -= tdmac->desc_arr[0].src_addr;

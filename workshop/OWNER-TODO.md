@@ -28,14 +28,12 @@ Used .152 for this? Put its own card back afterwards.
 
 ## The XO-4 (O10)
 
-Recon 1, 2 and 3 are done: **our Linux runs on it.** Send Claude the null modem's log in the chat (not in public: it can hold the serial number). 
-
 **The full image runs on it since 12-29**, with Wi-Fi by itself. **The next one (N88) is one card for both XOs, with sound and a `reboot` that restarts.** Claude tells you its name when it is built.
 Keep the USB stick you have now as it is: it works. Write the new image to an SD card or a second stick (4 GB or more).
 
 1. New card in, stick out. Switch on. Sugar there?
 2. Sound, in Terminal: `espeak-ng -w /tmp/h.wav "hello" && aplay /tmp/h.wav`
-3. `su`, password `olpc`, then `reboot`. Does it come back by itself?
+3. `su`, password `olpc`, then `reboot`. Does it come back by itself? (From a distance it did, on 12-29.)
 4. Touch, the touchpad, and Chat with the other XO.
 
 Nothing in it writes to the XO-4's own storage.
@@ -44,12 +42,15 @@ The slow keyboard (D115): there is a test for it. In Terminal: `su`, password `o
 
 When you are finished with the null modem there: put it back on .152 and tell Claude, because Hermes needs it for D112.
 
-## To send, whenever you like (agents never send)
+## To send, one at a time (agents never send)
 
-- **QEMU:** the bug report, after v0.1.1 (O26): `patches/upstream-drafts/qemu-bug-note-x87-store-across-pages.md`.
-- **Kernel lists**, each with your Signed-off-by: USB Ethernet (`upstream/`), XO-1 touchpad (`0005`), XO-1 GPIO (`0007`), the ext4
-  crash report. The last three are in `patches/upstream-drafts/`.
-- **Sugar Labs' GitHub:** about 18 small fixes. The list with recipients: `patches/upstream-drafts/README.md`.
+Overview: [`../patches/upstream-drafts/README.md`](../patches/upstream-drafts/README.md). In plain words what each one repairs: [`EXPLAINED.md`](../patches/upstream-drafts/EXPLAINED.md).
+
+1. **Linux, USB Ethernet:** one line, proven on your XO-1. Read it, then say "let's send the first one" and Claude walks you through it.
+2. **Sugar, number 1:** three lines, on GitHub with the pencil.
+3. **QEMU:** the bug report, after v0.1.1 (O26): `patches/upstream-drafts/other/qemu-bug-note-x87-store-across-pages.md`.
+
+The rest waits for a test each; Claude tells you when.
 
 ## Small housekeeping
 
@@ -60,4 +61,3 @@ When you are finished with the null modem there: put it back on .152 and tell Cl
 
 - Which Raspberry Pi OS and CoderBot version should the robots run? (Decided: one robot and one XO per kid.)
 - Compiled Sugar on a real XO (O7): one card to write. Not needed for v0.2.
-- The XO-4 Sugar card (O3) waits until the kernel starts there.

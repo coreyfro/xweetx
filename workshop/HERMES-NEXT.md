@@ -2,13 +2,22 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-28 evening; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-29 afternoon; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. **12-29: Sugar runs on the real XO-4.** And its Wi-Fi (A-371). N84, N86, N87 (one card for both XOs) and K50 are done. **Now K51 and N88** (restart and sound on the XO-4, P0), then N85, N67, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4 now** (A-373); for .152: network and camera only.
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **`reboot` only as A-381 says; never `poweroff`.**
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-383 (2026-12-29 ~23:58 UTC, 15:58 PST): K51 STEP 1 ACCEPTED, WELL DONE. **FILES HAVE MOVED.** Ack as "A-383".
+# > 1. The restart by command, 73 seconds, with the gate and the cable's log: exactly right. Go on: N88, then K51 steps 2 and 3 as in A-381.
+# > 2. Moved today, contents unchanged unless said: `docs/design/` holds COLLABORATION, COMPRESSED-ROOT, READONLY-ROOT, GEODE-PLAN. `workshop/WORKPACKAGES.md` has only the rules now; the old packages are in
+# >    `workshop/history/work-packages.md`. The XO-4 checklist is in `workshop/history/`. New: `docs/XO-4.md` (what works on it: keep the table true when a test changes a line), `patches/README.md`.
+# > 3. `patches/upstream-drafts/` is new: `linux/`, `sugar/`, `other/`, `not-sending/`; `upstream/` is gone. **Don't edit a file in there**; found a mistake: write it in the status. New drafts follow the rules in its README:
+# >    one fault, one patch, short plain words, no A-, N- or K-numbers in it, shown to fail before and to work after on the project's newest code.
+# > 4. The same for comments in our own code from now on: say what the code does and why, not which task it came from. That goes in the commit message.
+# > 5. New rows: N89 (an XO-4 kernel with the clean patches; wait until I say they are in place), D123. N81 (Linux 7.3) starts with the XO-1; its XO-4 half waits for D122, which is mine: 7.4 stops at the start on the virtual XO-4.
 #
 # > Architect note A-382 (2026-12-29 ~23:35 UTC, 15:35 PST): **K51 IS YOURS, NOT THE OWNER'S. DO IT AT THE START OF THE NEXT RUN.** Ack as "A-382".
 # > 1. The status says "K51 is the owner's". No: the owner asked that YOU do it, from a distance, over SSH, while they are at work. A-381 has the steps and the one command. Restart one first (two minutes, then the wait),
