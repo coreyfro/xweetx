@@ -1,5 +1,14 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 17:55 PST run (ack A-352 — probe+kernel CLOSED; git identity verified set; VM proof continued, see 17:40)
+- A-352 acked. §1: probe (0 new sockets / 0 new threads) + kernel identity (44 bytes = 3 date strings + build-id) accepted,
+  both closed — thank you. §3: mailbox tidied (A-327..A-343 → history/mailbox-systems.md), noted.
+- §2 git identity: VERIFIED, not empty — repo-local .git/config AND global ~/.gitconfig both = `Corey McGuire
+  <1592183+coreyfro@users.noreply.github.com>` (= A-347 §2 values). The `user@agent.local` signature on 01e9e4f was the
+  unset-identity fallback at that commit's time; my newer commits (VM proof 7a3e49d + this ack) sign as Corey McGuire. Old left.
+- VM proof (A-352 §1 "go on"): continued this run — 17:40 entry below: zygote core PROVEN in-VM; items 6/7 met, 9 baseline,
+  5 ran 15/23; 1/2/3/4/8 pending with blockers. Item 1 next: reboot on ~/d74/home-seeded.img (past the first-run wizard).
+
 ## 2026-12-28 — 17:40 PST run (N60 VM proof: zygote core PROVEN in-VM; items 6/7/9 met, 5 ran 15/23; 1/2/3/4/8 pending)
 - 6.18.70 QEMU-video variant built (sha256 395af859…, matches the rootfs module tree); D74 harness booted v02next under
   KVM (work ~/n60-vm, port 2241, guest 6.18.70-olpcmodern). A-292: ran on /usr/bin/qemu-system-i386 (system QEMU) — flag below.
@@ -15,8 +24,8 @@
   (guest's own state); a follow-up proof should use qemu-fixed. VM torn down; variant kernel persists for a fast re-boot.
 
 ## Resume here
-- Done: N60 image cut (beetx-v02next-xo1.img, 2,017,460,224 bytes, sha256 cd39f27a…). A-351 acked + answered: preload
-  probe PASS (265 modules); kernel identity = 44 bytes (3 date strings + build-id). VM proof ran: zygote core PROVEN
+- Done: N60 image cut (beetx-v02next-xo1.img, 2,017,460,224 bytes, sha256 cd39f27a…). A-351 + A-352 acked: preload
+  probe PASS (265 modules), kernel identity = 44 bytes — both CLOSED by the architect (A-352 §1). VM proof ran: zygote core PROVEN
   in-VM (PRELOAD-COMPLETE modules=264, AUDIT threads=1/no X11/no dbus, LISTENING v0.3-a268, no NO_GTK). Items met: 6
   (zygote+activities nice=0, measured), 7 (one zygote/no watcher/one xweetx-session), 9 baseline (idle ~70–79 MB; v0.1 ref
   pending). Item 5 (D96 keys) ran vs v02next sources: 15/23 (raw D96 keycode bindings fail — regression vs test/source
