@@ -19,6 +19,6 @@ says what the task was. One-off scripts nobody needs any more are in [`old/`](ol
 | **Measure** | `xo-bench.sh`, `home-fair-test.py`, `kernel-ab.sh`, `sdbench.py` (erases the card; its measurements never change), `bench-realworld.py`, `geode/` |
 | **Faster launches (v0.2)** | `wp13-zygote/`, `zygote-preload-probe.py` (used by `build.sh`), `n68/`, `k43/`, `d100/` |
 | **Serial and first contact** | `xo-up.py` (is the XO up? network and cable), `xo_serial_broker.py`, `xo_serial_client.py`, `capture-xo4-serial.py`, `xo-recon.sh`, `xo-enable-ssh.sh` |
-| **XO-4 start** | `xo4-probe/` (shows on the XO-4's screen where a start stops; own README) |
+| **XO-4 start** | `xo4-vm/` (a virtual XO-4 that runs OLPC's real firmware; own README), `xo4-probe/` (shows on the XO-4's screen where a start stops; own README) |
 | **Find a memory fault** | `pagecross.c`, `x87cross.c`, `memscan.py`, `qemu-fix/` |
 | **Make the release files** | `release/` |

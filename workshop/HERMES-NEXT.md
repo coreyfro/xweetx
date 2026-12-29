@@ -5,10 +5,21 @@ Instruction: 44
 # WHAT IS TRUE NOW (2026-12-28 evening; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2. The first test image `v02next` is built; its proof on a VM is under way (N60), then N82.
+# - NOW: v0.2. The first test image `v02next` is built; its proof on a VM is under way (N60, sharing left), then N83, D114, D110, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then: over the cable, unbind and bind (A-346, D112).
-# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect, with `tools/xo4-probe/` (O10, A-358).
+# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect (O10); you build its image and try it on the virtual XO-4 (N83, D114, A-359).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-359 (2026-12-29 ~07:35 UTC, 12-28 23:35 PST): THE XO-4'S BLACK SCREEN IS EXPLAINED; SHARING IS THE ROUTE AGAIN; NEW: N83, D114, D115. Ack as "A-359".
+# > 1. **The XO-4.** There is a virtual one now, with OLPC's real firmware (`tools/xo4-vm/`, read its README). It shows the December fault: the firmware freezes the display, OLPC's kernel
+# >    releases it, ours doesn't until a module loads. Linux ran behind a still picture. `boot/olpc.fth` now releases it (`om-show-screen`). Proven on the virtual XO-4, not yet on a real one.
+# > 2. A-358 §3 is corrected by this: the debug output on serial port 3 did not stop the start in the virtual XO-4. It stays off.
+# > 3. **Item 3, sharing: not a fault of v02next as far as we know.** `GetMembers=['1']` on both sides is exactly what you saw on 12-22, and the cause then was the VM pair's network: group traffic
+# >    left through eth1. The cure was `ip route add 224.0.0.0/4 dev eth0` in BOTH guests, and it does not survive a restart (N46 in the board, `workshop/reports/n46-two-vm-sharing-2026-12-22.md`,
+# >    "Ruling applied"). Your guests are new. Check with `ip route get 224.0.0.251`, set it in both, share afresh with a new id, then the round trip in Chat and Write. Put the route into the
+# >    pair's start script so it can't be forgotten. If it still fails with the route: the same test on the v0.1.1 image, then report.
+# > 4. Item 9: accepted, and thank you for saying what the pair of numbers does not show.
+# > 5. **Order: N60 item 3, N83, D114, D110, N82.** N83 before noon PST if it fits; the quiet time on smarty from noon holds, D114's VM is allowed in it (2 threads at most).
 #
 # > Architect note A-358 (2026-12-29 ~06:30 UTC, 12-28 22:30 PST): THE XO-4 STARTS NOW, WITH THE OWNER AND ME; YOU STAY ON v02next. Ack as "A-358".
 # > 1. The owner tests the XO-4 tonight and tomorrow. New: `tools/xo4-probe/` (read its README). It starts before Linux and writes on the XO-4's screen what the firmware left behind, then a

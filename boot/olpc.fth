@@ -63,7 +63,19 @@
 
 \ ---------------------------------------------------------------- targets
 
+\ In a normal start the firmware freezes the display: the DCON chip keeps showing
+\ the last picture, whatever the kernel draws, until someone releases it. OLPC's
+\ kernel has a driver built in for that; ours is a module that loads much later.
+\ So release the display before the jump. Without this the XO-4 shows the logo and
+\ a grey dot for ever while Linux runs behind it (found 2026-12-29, tools/xo4-vm).
+[ifdef] unfreeze
+: om-show-screen  ( -- )  visible unfreeze  ;
+[else]
+: om-show-screen  ( -- )  ;
+[then]
+
 : om-boot-xo4  ( -- )
+   om-show-screen
    om-alt?  if
       cr ." BEETX: XO-4 (ARM) -- ALTERNATE (one boot): \boot\zalt.xo4" cr
       " ${DN}\boot\zalt.xo4" expand$  to boot-device

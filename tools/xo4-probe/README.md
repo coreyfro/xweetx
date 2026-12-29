@@ -18,6 +18,7 @@ tree is appended and `scripts/zimage-dtb-fix.py` run on it before `mkprobe.py`.
 **Tested 2026-12-28, in the emulator only:** (1) board `virt`: probe, diagnostic kernel, up to "Waiting for root device"; (2) board
 `midway` (`BOARD=midway`), memory at address 0: the exact file for the XO-4, up to the console, with warnings for the chips that
 board lacks; (3) a kernel that crashes at once: shown in red. Not covered: the XO-4's own chips and its real firmware.
+**2026-12-29:** the same two files, unchanged, started by OLPC's real firmware on the virtual XO-4 (`tools/xo4-vm/`): report drawn, kernel INTACT, kernel's text appears.
 
 ## Reading the photo
 

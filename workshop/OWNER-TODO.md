@@ -28,7 +28,9 @@ Used .152 for this? Put its own card back afterwards.
 
 ## Tonight or tomorrow: the XO-4 (O10)
 
-A USB stick with two files from Claude. Start the XO-4 with it and take two photos. Steps are in the chat.
+The USB stick with the two files from Claude, as before. New: after the first photo, **film the screen for about two minutes**. On the virtual XO-4 the stick shows our Linux starting.
+
+Also: which XO has the slow keyboard, and is it slow at the firmware's `ok` prompt too? (D115)
 
 ## To send, whenever you like (agents never send)
 
