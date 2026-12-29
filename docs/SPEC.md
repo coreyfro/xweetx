@@ -248,6 +248,9 @@ But 6.18 is oldest for now."
 * **Why not ship a non-longterm kernel:** it stops getting fixes a few weeks after the next release, so an image on
   it goes unmaintained within months. The first measurement (2026-12-11) found 6.18 and 7.3 equal for Sugar (start
   to home 31 s, launches ~13 / ~19 s, ~3 MB more free on 7.3) with 7.3 ~8 s slower to reach SSH.
+* **A modern kernel is central to the project (owner, 2026-12-29):** the goal is to keep the XO relevant in the Linux kernel for as long as
+  possible, "in the nicest way possible": run current kernels on real XOs, and give the fixes back. Each new LTS becomes the primary kernel as soon as it passes
+  the tests on both XOs; it isn't put off because it brings no speed.
 * **Use is the argument for support (owner):** upstream removes what nobody uses: the OLPC DCON driver went in
   6.13, the HGPK touchpad driver in 7.x, i486 in 7.1. Running current kernels on real XOs, reporting regressions
   early and getting our carried patches (Pegasus, HGPK, DCON in WP-05) accepted upstream is how this platform puts
