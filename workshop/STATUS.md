@@ -16,7 +16,7 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 ## Done while you were away
 - **The XO-4's black screen is explained (12-29).** There is a virtual XO-4 now that runs OLPC's real firmware. On it, December's fault appears exactly: the firmware freezes the display and
   our system never released it, so Linux ran behind a still picture. The fix is one step in the start script and works on the virtual XO-4. The real one decides: your recon stick already has it.
-  OLPC's own XO-4 system starts on it too, up to its start animation.
+  OLPC's own XO-4 system starts on it too: Fedora 18 with its services, but not Sugar's screen.
 - **Your idea "start it after Home is up" works (12-28, N65).** On a virtual XO, Home appears just as fast with the preloader as without it, and activities use it from about
   11 seconds later. It goes into the first v0.2 test image, which Hermes builds next (N60).
 - **Faster activity starts: all tests on virtual XOs passed (12-28, N68).** The last one: Chat started the fast way, shared between two virtual XOs, messages both ways.

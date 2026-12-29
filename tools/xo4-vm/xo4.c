@@ -491,6 +491,7 @@ static void xo4_init(MachineState *m)
     for (int i = 0; i < 3; i++) {
         d = qdev_new(TYPE_SYSBUS_SDHCI);
         qdev_prop_set_uint8(d, "sd-spec-version", 3); qdev_prop_set_uint64(d, "capareg", 0x25fcc8b2);
+        if (i == 0) qdev_prop_set_bit(d, "wp-inverted", true);      /* as recorded on the real XO-4 */
         sysbus_realize_and_unref(SYS_BUS_DEVICE(d), &error_fatal);
         sysbus_mmio_map(SYS_BUS_DEVICE(d), 0, sd[i].a); sysbus_connect_irq(SYS_BUS_DEVICE(d), 0, spi[sd[i].irq]);
         di = i < 2 ? drive_get(IF_SD, 0, i) : NULL;

@@ -32,7 +32,9 @@ fault may be waiting behind this one.
 
 Also seen: our kernel gets through all its drivers to "Waiting for root device", from SD and from USB; the recon stick
 (`tools/xo4-probe/`) works with the real firmware as planned; the debug output on serial port 3 did **not** stop the start here.
-OLPC's 13.2.11 for the XO-4 starts from the untouched image through the firmware's own signed route up to its start animation.
+OLPC's 13.2.11 for the XO-4 starts from the
+untouched image through the firmware's own signed route: start animation, Fedora 18 with its services. Its graphics screen turns
+white and closes again; the missing graphics chip is the likely reason, not checked. Use it from the SD slot: this board's internal storage refuses writes.
 
 ## Where it differs from the real XO-4
 
