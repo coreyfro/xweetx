@@ -1,6 +1,6 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
-## 2026-12-29 — 13:20 PST run (Acked: A-372, A-373, A-374, 78979ad, 0e74ca9, e6aa93e; N86 built + verified by the 11:57 run but never committed — evidence re-verified, report committed; N86 → ask)
+## 2026-12-29 — 13:20 PST run (Acked: A-372, A-373, A-374, A-375, 78979ad, 0e74ca9, e6aa93e; N86 built + verified by the 11:57 run but never committed — evidence re-verified, report committed; N86 → ask)
 - **Recovery:** the previous run finished N86 (image built ~11:57, all image checks PASS, VM round 7 boot → Home → shutdown PASS) and
   wrote the report, but stopped before commit/push — the report sat untracked. This run re-verified the evidence and committed it.
 - **Re-verified on smarty:** `sha256sum -c` OK (`0b2b1016…c77`, 2,017,460,224 B); hard link `XO4-sugar-808a862.img` same inode 122859150,
@@ -13,7 +13,10 @@
 - **e6aa93e acked (owner's goal — keep the XO relevant in the Linux kernel):** N81 → P1 (7.3 on both XOs, after N86 + N85); D120 added
   (our kernel fixes, ready for the owner to send upstream). Both wait on N86's acceptance.
 - **.152:** UP, dropbear, system ours (xo-up.py 13:15). K47/K48 still wait on the dark camera. K50 waits on its address note.
-- **Next:** D100's card run (the row's deliverable) — taking it now; N85/N81 wait on N86's acceptance.
+- **A-375 acked (arrived mid-run, during my rebase):** §2 answered — N86 was built 11:57 but its report was never committed; this push
+  (eb5a2cb) carries it. Order noted: N86 → **N87** → N85 → N67's proof → N82 → N81. §3 noted: never two of our sticks in one XO-4
+  (same partition ids) — applies to K50. **Next: N87 (one card for both XOs, owner asked)** — its XO-4 half is the N86 image, which
+  the igmp question does not change (that is a QEMU board-model matter, not the image). D100's .152 card run waits behind N87.
 
 ## 2026-12-29 — 11:40 PST run update (A-371 acked; 25 MHz rebuild done; N84 final image = 682999d8)
 - **Acked A-371:** Wi-Fi works on the real XO-4 only with the SDIO link at 25 MHz (50 MHz → checksum -84); fix is
@@ -321,12 +324,14 @@
   changes? N48 fix absent from the v02next lineage?); then D110 (P1), then N82.
 
 ## Resume here
-- **N86: BUILT + VERIFIED, awaits the architect's acceptance** — report `workshop/reports/n86-xo4v02-808a862-2026-12-29.md` (committed
-  13:2x). Image: smarty `output/sdimage-xo4v02-808a862/`, sha256 `0b2b1016…c77`, hard link `XO4-sugar-808a862.img`. Board: N86 → ask
-  (igmp runtime evidence venue-blocked; options in the report). Do NOT rebuild unless the architect reopens it.
-- **D100 (doing):** VM rehearsal PASS on zygote 0.3; the remainder is the .152 card run via `tools/d100/d100-card.sh` (z03 staging per
-  the K43 method). Started in this run — look for a d100 card report in `workshop/reports/` before redoing anything.
-- **N85 + N81 wait on N86's acceptance** (board `needs`). A-372 §3 order after N86: N85, then N67's proof, then N82.
+- **N87 (one card for both XOs, owner asked, A-375): NEXT — starting now.** Order per A-375: N86 → N87 → N85 → N67's proof → N82 →
+  N81. N87's XO-4 half = the N86 image; XO-1 half = `xo1-v02next` with ALL its kernels; script `scripts/mk-v02-both-sdimage.sh`
+  (write after `mk-v02-sdimage.sh` + `mk-xo4-sdimage.sh`); own folder `sdimage-v02both-<commit>`; never `rm -rf` an existing folder.
+- **D100 (doing):** VM rehearsal PASS on zygote 0.3; the remainder is the .152 card run via `tools/d100/d100-card.sh` (z03 staging
+  per the K43 method) — waits behind N87; .152 was UP with our system at 13:15.
+- **N85 + N81 wait on N86's acceptance** (board `needs`). N86: BUILT + VERIFIED, report
+  `workshop/reports/n86-xo4v02-808a862-2026-12-29.md` (commit eb5a2cb); image on smarty `output/sdimage-xo4v02-808a862/`,
+  sha256 `0b2b1016…c77`. Do NOT rebuild unless the architect reopens it.
 - **K47/K48 wait on the bench camera** (dark until the owner looks). **K50** waits on the XO-4 address note. **K30** waits on .118.
 - **.152:** UP with our system at 13:15; its network drops now and then — xo-up.py before any timed work. Null modem is on the XO-4
   (A-373): hands off /dev/ttyUSB0; for .152 network + camera only.
