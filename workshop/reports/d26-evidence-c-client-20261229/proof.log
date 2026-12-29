@@ -1,0 +1,12 @@
+=== D26 inner proof start: 2026-12-29T14:15:20Z display=:97
+dbus: unix:path=/tmp/dbus-tcg2lGUS9E,guid=8f94853c1c7b05c01d8b86cb6b33c078
+--- step 0 (2026-12-29T14:15:20Z): start stub
+MARKER: STUB-START=PASS
+--- step 1 (2026-12-29T14:15:21Z): start zygote v0.3 (preload sugar3 under qemu-i386, NO_GTK by hand)
+ZYGOTE-FAIL: never reached LISTENING
+[zygote] PRELOAD-COMPLETE modules=171
+[zygote] AUDIT: socket_fds=0 named_sockets=0 threads=2
+[zygote] AUDIT-FAIL: the preload must leave no socket and one thread
+[zygote] preload leaked an X connection — refusing to serve (A-49 hazard)
+MARKER: ZYGOTE-START=FAIL
+PROOF: STUB-START=PASS ZYGOTE-START=FAIL

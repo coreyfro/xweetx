@@ -1,0 +1,4 @@
+[zygote] PRELOAD-COMPLETE modules=171
+[zygote] AUDIT: socket_fds=0 named_sockets=0 threads=2
+[zygote] AUDIT-FAIL: the preload must leave no socket and one thread
+[zygote] preload leaked an X connection — refusing to serve (A-49 hazard)

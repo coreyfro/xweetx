@@ -1,0 +1,13 @@
+
+/home/redacted/Build/Personal/scratch/d26-zygote-c-20261229/bin/sugar-activity3:     file format elf32-i386
+architecture: i386, flags 0x00000150:
+HAS_SYMS, DYNAMIC, D_PAGED
+start address 0x0000209a
+
+SSE/3DNow-vector instruction count: 0
+b64e475c4dd529bd85142def083921e3dc1e86d39d6a66f83e6ee54228b2b90c  /home/redacted/Build/Personal/xweetx/tools/wp13-zygote/sugar-activity3.c
+cc0ab34418c137e1b4c4e49e587464798645fbba1f476c7aa444bb33502b2501  /home/redacted/Build/Personal/scratch/d26-zygote-c-20261229/bin/sugar-activity3
+cc0ab34418c137e1b4c4e49e587464798645fbba1f476c7aa444bb33502b2501  /home/redacted/Build/Personal/scratch/d26-zygote-c-20261229/evidence-20261229-061519/sugar-activity3.rebuild
+fd44b90a1b35bac5b616c308da97062d7e0765e5c6b047dc631286ddf2694c62  /home/redacted/Build/Personal/scratch/d26-zygote-c-20261229/bin/sugar-activity3.py
+1c93f4c663bbee2c366d44e71c93b54a672398abb6ef029446f6f4d9eaaed651  /home/redacted/Build/Personal/xweetx/tools/wp13-zygote/zygote.py
+determinism: PASS (two compiles, identical sha256 cc0ab34418c137e1b4c4e49e587464798645fbba1f476c7aa444bb33502b2501)

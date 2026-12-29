@@ -541,3 +541,20 @@ qemu, ~17 GB free). +0.8 s accepted for v0.1.1 as-is (A-346 §6) — release pag
 - VM up (pid 3759759, :2241, ~/n60-vm, KVM 384MB, uptime 1859s no reboot; session 214/zygote 241/jarabe 249); run-3 archived
   ~/n60-vm-run3-20261228. Remaining: item 2 re-run, 8, 3, 9.
 
+
+## 2026-12-28 — 20:15 PST run (A-353 item 2 MET; A-354 acked — items 2/4/5 accepted; order now 8, 9, 3)
+- Item 2 MET (A-353 §3): all nine opened from the List view via xo-xtest.py as olpc in jarabe's own env; each a zygote
+  HIT (child ppid 241), window looked at, closed cleanly. No MISSes. Roster + method in the report; evidence
+  n60-evidence-20261228/item2-listview/ (9 PNGs + labelled contact sheet).
+- List view button = Home toolbar rightmost ≡ at (1200,30), tooltip "List view / Ctrl+2"; row icons clicked at (82,Y).
+- Home-button X varies by activity (Calculate/Read/Terminal/TurtleBlocks/Write ~1200, Paint ~1230) → adaptive close
+  (try 1230, verify child gone, else 1200); every activity verified GONE after close.
+- Item 8 (mechanism confirmed): ring view (round btn 1146,29) → right-click center XO (640,400) → menu OLPC-User +
+  Shutdown/Restart/Logout/My Settings/Register — HAS Logout (A-353 §8 first half MET). Logout click + new-zygote verify
+  next: full-image coords unreliable + mis-click risk (Shutdown/Restart) → pinpoint via cropped/zoom first. Evidence item8/.
+- VM up (pid 3759759, :2241, KVM 384MB, no reboot; zygote 241); ring view at end, center-XO menu open (item 8).
+- Acked: A-354 — items 2/4/5 ACCEPTED; list button (1199,29) + icons (x84, y88+56) confirm mine; close = stop button
+  top-right. Order now 8 (logout), 9 (v0.1.1), 3 (share) — one VM enough for 8+9; then mark N60 + N82 done.
+- smarty /home (A-354 §5): 953G tot, 878G used, 73G avail, 93% (floor 40G). du: n60-vm 499M (up, keep); n60-vm-run2
+  452M, n60-vm-run3 455M, d74 306M, n68-vm 462M, n58-vm-a 474M, n58-vm-b 488M. Archived deletion candidates (evidence
+  in repo; architect to confirm): run2, run3, then older d74/n68/n58. Nothing deleted by me.
