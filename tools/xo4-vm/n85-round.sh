@@ -15,7 +15,8 @@
 N=$1
 RUN=$HOME/xo4vm/run
 D="python3 $RUN/n85.py"
-IMG=${2:-$HOME/Build/Apps/buildroot/output/sdimage-xo4v02smp/beetx-v02-xo4.img}
+IMG=${2:-$HOME/Build/Apps/buildroot/output/sdimage-xo4v02smp-b8bb2f2/beetx-v02-xo4.img}
+exec > >(tee $RUN/n85-round-$N.log) 2>&1
 
 cp "$IMG" $RUN/n85.img || exit 1
 truncate -s 4294967296 $RUN/n85.img || exit 1

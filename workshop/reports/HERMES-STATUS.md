@@ -1,5 +1,43 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 15:22 PST run (N85: SMP image built + verified — second core comes up but the guest hangs on an RCU stall; A-380/A-381/K51 acked below; N88 is the next P0, not started here)
+- **N85 ran end to end** (`workshop/reports/n85-xo4v02smp-b8bb2f2-2026-12-29.md`):
+  `maxcpus=1` out of `XO_BOOTARGS` (`70e1d33`) **and** out of `CONFIG_CMDLINE` (`b8bb2f2` —
+  with `CONFIG_CMDLINE_EXTEND=y` the kernel CMDLINE sits ahead of the DTB bootargs, so the DTS
+  fix alone could not work; **rule-12 flag, review asked**). The first build was killed early
+  for this reason; the second ran clean (`BUILD_EXIT=0` 23:04 UTC), check-elf PASS (561 ELF,
+  0 newer than ARMv7), DTB bootargs verified with dtc (no `maxcpus`, clk/pd_ignore_unused kept),
+  check-bootmedia `--xo4 --expect BOOTFILES.sha256` **PASS**. Image
+  `sdimage-xo4v02smp-b8bb2f2/beetx-v02-xo4.img`, 2,017,460,224 B, sha256
+  `15bf38e5…9109a0`, hardlink `XO4-sugar-b8bb2f2.img`; the N86 folder was not touched.
+- **VM round 1 (`-smp 2`) FAILs with a finding:** the board releases the second core (chip log
+  `xo4: second core released` ×1; guest frame shows `ncpus=2`, CPU1 idling in
+  `default_idle_call`) — but the guest then **hangs**: `rcu_sched kthread starved ->cpu=1`,
+  `Possible timer handling issue on cpu=1`, console frozen at kernel t≈1.74 s, display dark
+  for minutes, no clean shutdown (QEMU killed by me). The DTB gives CPU1 no per-CPU timer (no
+  armv7-timer node; TWD disabled by design — a real XO-4 halts on first TWD access; the DTS
+  comment promises "ticks via broadcast", which does not deliver). **Platform-level — rule 12:
+  options 1–4 in report §6; nothing changed beyond the two commits above.** N85 → blocked.
+- **A-376 §5 done:** the oldest status entry (11:40) moved to `workshop/history/status-2026-12.md`.
+- Tooling committed: `tools/xo4-vm/n85.py` (d84.py + `-smp` knob), `wbcheck.py` in-tree,
+  `n85-round.sh` (`aaf420a` + follow-up).
+- **A-380 acked** (landed mid-run, 15:15 PST): K50, N87, D100 **accepted**; **N88 is P0 ahead of
+  N85** — sound + a `reboot` that restarts, for the owner tonight; patches 0007–0010 are in
+  `main`; "push when the build starts, and again in the run in which it ends". **N88 is NOT
+  started here** — this run's context was spent on N85, and A-376 §2 wants a started build
+  committed in the same run; the next run starts N88 first (smarty prep done, see below).
+  D112 is **P1 now** (no cable needed), next after N88's build has started.
+- **A-381 acked**: `maxcpus=1` stays in `main` until a real XO-4 ran with two processors —
+  the architect restored the DTS (`1ed4b43`); my `CONFIG_CMDLINE` removal (`b8bb2f2`) is still
+  on main and **needs a ruling** (with EXTEND the DTB's `maxcpus=1` dominates, so main still
+  boots one CPU either way). N85's VM proof FAILs (hang above), so the real-hardware proof is
+  the only path left — and **K51** (restart the real XO-4 from a distance, owner + A-381) is
+  the gate before that. N85 stays `todo` per the architect's row.
+- **Prep for N88 done:** smarty synced to final `main`, `free -g` ≥ 10 GB, patches 0007–0010
+  present in `main`; the N85 image + folder stay for comparison.
+- **Next: N88** (P0, build — start at the beginning of the next run, push when the build starts
+  and again when it ends), then **D112** (P1). K51 is the owner's (DESK, with A-381's steps).
+
 ## 2026-12-29 — 14:50 PST run (A-376 §4 DONE + D100 DONE — .152's xo-log saved+verified, 02:04 answered; card run: Calculate 8.67 s, Write 10.85 s READY→MAPPED; no new notes)
 - **A-376 §4 done** (`workshop/reports/a376-s4-dot152-xolog-2026-12-29.md`): all five `.152`
   xo-logs saved to the Pi (untracked, §7), sha256-verified; up since Dec 28 19:22 UTC, one boot.
@@ -107,32 +145,18 @@
   (same partition ids) — applies to K50. **Next: N87 (one card for both XOs, owner asked)** — its XO-4 half is the N86 image, which
   the igmp question does not change (that is a QEMU board-model matter, not the image). D100's .152 card run waits behind N87.
 
-## 2026-12-29 — 11:40 PST run update (A-371 acked; 25 MHz rebuild done; N84 final image = 682999d8)
-- **Acked A-371:** Wi-Fi works on the real XO-4 only with the SDIO link at 25 MHz (50 MHz → checksum -84); fix is
-  `board/xo4/mmp3-olpc-xo-4.dts &mmc2 max-frequency=<25000000>` (d1bd980). Also acked b71e08c (log folder was there
-  all along) + a8f85d5 (/var/lib/xo-log in the image). 3/3 shutdowns "seen, good"; order N84 → N85 → N67 → N82.
-- **Rebuilt from 682999d8** (synced smarty 1ef45bf3→682999d8; DTS sha identical both ends): log n84r3-xo4-20261229.log,
-  0005+0006 applied, LOG_BUF_SHIFT=18, check-elf PASS (561 ELF, 0 non-ARMv7). DTS flows in via
-  BR2_LINUX_KERNEL_CUSTOM_DTS_PATH → board/xo4/mmp3-olpc-xo-4.dts.
-- **Image sdimage-xo4v02-682999d:** beetx-v02-xo4.img sha256 8e804d00…393b9 (2,017,460,224 B); hard link
-  XO4-sugar-682999d.img (inode 122686061); SHA256SUMS OK; check-bootmedia --xo4 --expect PASS. /var/lib/xo-log present.
-- **A-371 DTB check PASS:** extracted the image's own appended DTB (offset 6569280, 16466 B, sha f67d9b6d…f755);
-  mmc@d4280800 = 0x17d7840 = 25,000,000 ✓; mmc@d4280000 = 0x2faf080 = 50,000,000 ✓.
-- **Round 5 VM (this image):** boot → Home → Shutdown PASS; QEMU self-exited; chip log 4c ×1, 18 ×19, M25P80 ×21,
-  327 lines, error scan clean. 4th clean shutdown.
-- Report: workshop/reports/n84-xo4v02-682999d-2026-12-29.md (final N84 image; supersedes 1ef45bf3).
-- **D119 acked (deferred):** status file >30 KB → archive old parts to workshop/history/; holding until the architect
-  sets a cutoff (P3). Next: N85 (SMP image — a build, after the noon quiet window), then N67's proof, then N82.
-
 ## Resume here
 - **A-376 §4 DONE** and **D100 DONE** (14:50 entry + both reports). **K50 DONE**, **N87
   DONE** — do NOT rebuild those unless the architect reopens them.
-- **Next: N85** (the XO-4 SMP image — A-375's order: N86 ✓, N87 ✓, N85 next): remove
-  `maxcpus=1` from `XO_BOOTARGS` in `board/xo4/mmp3-olpc-xo-4.dts`, build
-  `sdimage-xo4v02smp-<commit>` on smarty (shared mode, -j4, 4 GB scope), prove on the
-  virtual XO-4 (two processors in /proc/cpuinfo, Home, Calculate, Shutdown, three
-  starts). Start it at the beginning of a run — the commit must land in the same run
-  (A-376 §2). Then N67's D26 re-proof, N82, N81.
+- **Next: N88** (P0, A-380 — XO-4 sound + a `reboot` that restarts, for the owner tonight):
+  start at the beginning of the next run; `tools/build-xo4.sh v02` in N86's folder with
+  `linux-dirclean` first (the log must name patches 0001–0010), then
+  `scripts/mk-v02-both-sdimage.sh` with a new folder; push when the build starts and again
+  when it ends (A-380 §2). smarty is synced to final `main` and ready. Then **D112** (P1,
+  A-380 §5 — no cable needed). **K51** (restart the real XO-4 from a distance) is the owner's,
+  with A-381's steps. **N85** stays `todo`: image built + verified in its own folder
+  (`sdimage-xo4v02smp-b8bb2f2/`), VM proof FAILs (RCU stall, CPU1 no timer tick — report §6
+  options), real-hardware proof only after K51; `main` keeps `maxcpus=1` (A-381).
 - **.152:** UP, our system, Sugar running (pid 905), lock free; Ethernet is its only link
   (Wi-Fi link-local); no ttyUSB (cable on the XO-4). D112's asix bug struck overnight
   12-28 (~12 h offline), replugged 09:52 PST — watch for a fourth occurrence.
