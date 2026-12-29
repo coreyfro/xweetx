@@ -1,5 +1,28 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 03:20 PST run (Acked: A-362, A-363, A-364; N67 core done — C client, 18/18 native suite; N83 r2 building)
+- Owner: .152 still silent (ping 100% loss at 03:00, no route to host); the cable is on the XO-4 now and the bench camera
+  is black — per A-363 §2 both are left to the owner. K47 / D100 .152 run stay on hold.
+- Acked: A-362, A-363, A-364 (pulled mid-run). Serial broker on agent stopped; /dev/ttyUSB0 released everywhere (A-364 §4).
+- **N67 core DONE — committed 974fb34, pushed.** tools/wp13-zygote/sugar-activity3.c (~990 lines, libc-only) speaks the v2
+  protocol unchanged; on any miss it execs the Python wrapper, kept as sugar-activity3.py (byte copy of the proven client).
+- Native suite (n67-native/test-n67.py) 18/18 GREEN: exit 0/42/255 relayed, signal death, SIGTERM/INT/HUP forwarding,
+  socket missing, timeout, error reply, mid-flight contact loss (both arms), the real Python client as the exec'd wrapper,
+  116-entry encoding equivalence, 100 KB truncation, the differential vs Python's 10 s relay timeout, valgrind 5 paths clean.
+- Differential proof: relay delayed 13 s, child exits 42 — C arm exits 42 @ 13.0 s; Python arm exits 0 @ 13.1 s (loses the
+  code after its 10 s socket timeout) — the documented difference, now measured, not asserted.
+- i586 target check: i686-linux-gnu-gcc -march=i586 -mno-sse compiles the C client clean, zero diagnostics (-Wall -Wextra -Wpedantic).
+- N67 remainder: D26 re-proof on a VM (installed-client change invalidates the old proof), then K42 on .152 (blocked + K43 first).
+- **N83 r2 build STARTED on smarty 03:05 PST** per A-364 §2 (no FRESH=1): tree synced to 974fb34 (8 build inputs
+  sha256-identical on both ends); config regenerated (fragment gained CONFIG_RESET_CONTROLLER=y, recorded as .config.built
+  so the FRESH=0 drift guard passes); linux + xo-power dirclean'd; kernel recompiling; log n83-xo4-r2-20261229.log.
+- Post-checks run inline at build end (A-364 §3): 4 patches in the log, RESET_CONTROLLER in the kernel .config, the finished
+  zImage's appended DTB decompiled (timer disabled / spi resets / pd_ignore_unused), then mk-xo4-sdimage.sh xo4v02.
+- Two test-harness bugs found and fixed en route (the fake zygote's execve needs a mapping; the driver passed the client
+  path as the child's argv) — the suite went from 20+ failures to green.
+- No card writes, no locks, nothing deleted; guests A/B, the :2242 orphan and all pre-existing tmux sessions untouched;
+  the build runs under setsid nohup in a 4G scope and survives this run. Poll it; recipe in Resume here.
+
 ## 2026-12-29 — 01:50 PST run (01:00 leftovers pushed; N83 -> ask, D110 -> done; D100 VM rehearsal PASS on zygote 0.3)
 - git pull clean; no new notes since A-361 (acked 00:53). The 01:00 run's status entry + 3 reports were left UNCOMMITTED — committed + pushed as-is (f84c395); the N83 architect question is now visible (A-361 §3's 09:00 checkpoint met early: the status already says FAILED).
 - Verified the N83 failure in the build log on smarty (lines 264187-264192: `install -s` -> host strip can't read the ARM binary); no tmux n83, no build running; /home 240G free.
@@ -148,32 +171,30 @@
   ~/n60-vm-run3-20261228. Remaining: item 2 re-run, 8, 3, 9.
 
 ## Resume here
-- **N83 XO-4 image — `ask`, pending the architect call.** Build FAILED at xo-power: `install -s` uses
-  the host x86 strip, which can't read the ARM binary (xo4 has BR2_STRIP_strip=y, so buildroot strips
-  globally via the cross strip; -s is redundant+broken on ARM). Diagnosis + rebuild plan:
-  n83-xo4-build-failure-2026-12-29.md (pushed in f84c395 — the question is visible). If approved:
-  xo-power-dirclean + FRESH=0 (xo-power is the last package reached = minutes), then
-  scripts/mk-xo4-sdimage.sh ~/Build/Apps/buildroot xo4v02 + N83 checks (check-bootmedia.py,
-  CONFIG_DEBUG_LL off, boot/olpc.fth == repo); preserve as sdimage-xo4v02-<imgsha8>/. Lane: smarty
-  ~/Build/Apps/xweetx (38f51b5 — pull to f84c395+ first) + ~/Build/Apps/buildroot/output/xo4-v02
-  (NOT the Personal lane — it lags at A-357). A-361 §3: image wanted before noon PST 12-29; status
-  already says FAILED, so the 09:00 checkpoint is met.
-- **D100 doing — VM rehearsal PASS on zygote 0.3** (deadlock gone; first full phase tables: Calculate
-  16.41 s, Write 7.89 s READY->MAPPED; ctor+show dominates: 12.5 s/5.2 s CPU Calc). Report
-  d100-vm-rehearsal-v03-2026-12-29.md; evidence d100-evidence-20261229/. NEXT: one run on .152 via
-  tools/d100/d100-card.sh (identity gate -> lock -> probe zygote -> 1 Calculate + 1 Write -> collect ->
-  unlock; tmpfs only); z03 staging = K43 method (k43-zygote-03-card-2026-12-25.md, bind mount from
-  tmpfs, card as found). .152 did not answer ping at 02:04 — do the HERMES-START recovery first if needed.
+- **N83 r2 build RUNNING on smarty** (started 03:05 PST; setsid nohup, 4G scope, survives runs). Poll:
+  ssh smarty 'tail -5 ~/Build/Apps/build-logs/n83-xo4-r2-20261229.log'. Launcher ~/launch-n83-r2.sh
+  (guards exit 3; config regenerated + .config.built recorded; linux+xo-power dirclean'd; FRESH=0;
+  shared -j4). When make finishes the script appends a POST-CHECKS block (A-364 §3: 4 patches, kernel
+  .config RESET_CONTROLLER, zImage appended-DTB decompiled via dtc — timer disabled / spi resets /
+  pd_ignore_unused) then runs mk-xo4-sdimage.sh xo4v02 and prints the image path. On success: preserve
+  the image as sdimage-xo4v02-<imgsha8>/, run the N83 checks (check-bootmedia.py, CONFIG_DEBUG_LL off,
+  boot/olpc.fth == repo), report path/size/sha256 + the post-check output. On failure: last 50 log
+  lines, diagnose; rule 7 applies (two failed attempts at the same problem = stop and report).
+- **N67 remainder** (committed 974fb34): D26 nine-activity re-proof on a VM — the installed /usr/bin/
+  sugar-activity3 becomes the C client + sugar-activity3.py wrapper, which invalidates the old D26 proof
+  (package/sugar-zygote/sugar-zygote.mk header); the .mk integration change is a separate step, re-run D26
+  after. Then K42 launch matrix on .152 (blocked: .152 down; K43 first). Suite re-run:
+  python3 tools/wp13-zygote/n67-native/test-n67.py (~2 min, builds its own binary; valgrind installed).
+- **.152**: silent at 03:00 (ping 100% loss, no route to host). The null modem is on the XO-4 now (A-362)
+  — the cable witness no longer applies to .152; network + camera only; if both silent, leave it to the
+  owner (A-363 §2). D100 .152 run + K47 stay on hold until it answers.
 - Guests still RUNNING: A=Alpha 169.254.46.1 :2246 ~/n46-vm-a, B=Bravo 169.254.46.2 :2247 ~/n46-vm-b
-  (v02next, nLan 127.0.0.1:4444, 384MB TCG). UI notes: right-click owner tile -> BuddyMenu (left-click
-  activates); atspi.py find + SEPARATE-process XTEST click; palettes show native names (Español, not
-  Spanish); /tmp tools (atspi.py/xo-xtest.py) survive the session restart; QEMU screendump only, never quit.
-- Order (A-361 §2 + current state): N83 (ask, pending architect) -> D100 .152 run -> D114 (needs the
-  N83 image; tools/xo4-vm/ on smarty) -> N82 (waits for the image). K45 (P1) is also .152-gated;
-  K47/K48 HOLD (bench camera black until the owner looks — HERMES-NEXT "WHAT IS TRUE NOW"). O24/N12
-  owner-waiting. smarty: n46-vm-a/b up + :2242 orphan + ~12 tmux sessions (pre-existing, don't touch)
-  + the gufo model server (~90% CPU — inference, don't touch). /home ~240G free, ~16G RAM avail.
-  Don't stop VMs or sessions you didn't start. No HOLD. .152 free (English), ping unverified at end of run.
+  (v02next, nLan 127.0.0.1:4444, 384MB TCG). Don't stop what you didn't start. smarty: ~12 pre-existing
+  tmux sessions + the :2242 orphan + MY N83 build (poll it). /home ~240G free, ~16G RAM avail.
+- smarty quiet time begins noon PST 12-29 (A-360): no new builds after ~11:00; keep smarty build-free
+  an hour+ from noon. The r2 build should be done well before then (kernel rebuild ~1-2 h from 03:05).
+- Order (A-362 §3 + A-364 §3): N83 (building) -> D114 (needs the image; tools/xo4-vm/ on smarty) -> N82
+  (waits for the image). D112 waits for the cable back (A-362 §3). Desk tasks in between. No HOLD.
 
 ## 2026-12-28 — 18:55 PST run (N60 item 2 MET: 9/9 activities launch through the session zygote; item 6 direct child measured)
 - git pull: smarty 311c84d; no new architect notes (A-352 still latest; both workshop files unchanged since the 17:55 ack).
