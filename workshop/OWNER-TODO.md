@@ -28,7 +28,18 @@ Used .152 for this? Put its own card back afterwards.
 
 ## The XO-4 (O10)
 
-Recon 1, 2 and 3 are done: **our Linux runs on it.** Send Claude the null modem's log in the chat (not in public: it can hold the serial number). Then the full image, when Claude says it is ready.
+Recon 1, 2 and 3 are done: **our Linux runs on it.** Send Claude the null modem's log in the chat (not in public: it can hold the serial number). 
+
+**Then the full image: ready since 12-29.** On the virtual XO-4 it starts Sugar and asks for your colours. On a real one it has never run.
+
+1. Get it from smarty (on your laptop, with your name on smarty in place of NAME; 2 GB):
+   `scp NAME@192.168.3.142:Build/Apps/buildroot/output/sdimage-xo4v02-974fb34/beetx-v02-xo4.img ~/Downloads/`
+2. Write it with balenaEtcher to a **USB stick** of 4 GB or more; everything on the stick is lost. USB rather than SD, because the XO-4 has already started our Linux from USB.
+3. No SD card in the XO-4. Stick in, null modem in, log running. Switch on and film.
+4. Text should appear, then Sugar: about a minute and a half on the virtual one. Give it five minutes. No Sugar? Photo of the last screen, and the log.
+5. Sugar there? Try touch, the touchpad and the keyboard, go on to Home, open one activity.
+
+Nothing in it writes to the XO-4's own storage.
 
 Also: which XO has the slow keyboard, and is it slow at the firmware's `ok` prompt too? (D115)
 

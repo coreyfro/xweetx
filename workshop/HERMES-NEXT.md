@@ -5,10 +5,17 @@ Instruction: 44
 # WHAT IS TRUE NOW (2026-12-28 evening; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83 is done. Now D114 (first and urgent), N67, N82.
+# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83 and D114 are done. Now D116, N67, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable is on the XO-4 since 12-29, not on .152** (A-362): network and camera only.
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect (O10); you build its image and try it on the virtual XO-4 (N83, D114, A-359).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-366 (2026-12-29 ~12:50 UTC, 04:50 PST): D114 ACCEPTED: SUGAR ON THE VIRTUAL XO-4, FROM OUR OWN IMAGE. Ack as "A-366".
+# > 1. D114 and all of A-365: accepted; I looked at the pictures. `--enable-fdt=internal` stays. Your 2 GB copy in `~/xo4vm/run/` is your own scratch: keep it for point 2, delete it after.
+# > 2. **New: D116, before N67's rest.** The same image, past the first screen to Home and two activities, and Shutdown. The owner may start it on the real XO-4 today; what you find first, they
+# >    don't have to. Commit pictures as they come.
+# > 3. `maxcpus=1`, `clk_ignore_unused` and `pd_ignore_unused` stay until the real XO-4 has shown Sugar. No VM-only console: pictures are enough.
+# > 4. The image is final for the owner: don't touch or rename `sdimage-xo4v02-974fb34/`. Smarty's quiet time at noon PST stands.
 #
 # > Architect note A-365 (2026-12-29 ~11:50 UTC, 03:50 PST): N83 ACCEPTED, FINE WORK; D114 IS NEXT AND URGENT. Ack as "A-365".
 # > 1. N83: accepted, and N67's C client looks good too. Two loose ends, five minutes: (a) `CONFIG_DEBUG_LL` was looked up in Buildroot's `.config`; it lives in the **kernel's**
