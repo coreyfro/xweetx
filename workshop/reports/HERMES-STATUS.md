@@ -11,10 +11,16 @@
 - Verdict: the blocker was the multicast route (group traffic left via eth1), NOT a v02next/N58/N48 regression.
   Full write-up: n60 report RESOLVED section; 7 PNGs workshop/reports/n60-evidence-20261229/; raw PPMs on smarty
   ~/n46-vm-{a,b}/shots/i3r/.
+- **D110 (a) DONE**: logged out A via the XO menu (Home -> Alpha tile -> Logout row; AT-SPI-located, XTEST
+  clicked). Session cycled clean: exactly one fresh set (zygote-watch 2423 / dbus-run-session 2427 / jarabe
+  2435 / mission-control 2478 / salut 2482 / datastore 2498), old PIDs gone, MemAvailable 296412 kB, fresh log
+  dir 1798534131, `Failed to open index` = 0, Home visually identical to baseline. **B's avahi-browse after
+  A's logout: exactly ONE A-entry on eth0 IPv4 (bf80553e@xo -> xo.local -> 169.254.46.1:5298) = PASS.**
+  Evidence d110-evidence-20261228/d110-A-d110a-postlogout.png.
 - N83 build running on smarty (tmux n83; openssl stage at 00:35; 14G avail). No new architect notes (A-360/A-359
   acked at 23:50). Six oldest status entries archived (file passed 30 KB).
-- No card writes, no locks, nothing deleted; guests left running (reusable). Next: N83 image steps when the build
-  lands, then D114, D110 (a)+(b), N82.
+- No card writes, no locks, nothing deleted; guests left running (A back at Home, B idle). Next: D110 (b),
+  N82, and the N83 image steps when the build lands, then D114.
 
 ## 2026-12-28 — 23:50 PST run (A-360 acked: N83 build STARTED on smarty; item-3 multicast route made persistent + guests staged)
 - A-360 acked (pulled 38f51b5). **N83 build STARTED** per A-360 §1 (quiet time begins 12-29 noon, so build now). tmux
@@ -144,12 +150,17 @@
   ~/n46-vm-a, B=Bravo 169.254.46.2 :2247 ~/n46-vm-b (v02next, nLan 127.0.0.1:4444, 384MB TCG); route hook
   installed in both. UI notes in the report: chmod 644 on pushed tools; atspi.py find + SEPARATE-process XTEST
   click; type via stdin mode (argv quoting breaks through nested ssh).
-- Order (A-360 §3): N83 (running) -> item 3 (DONE) -> D114 (needs the N83 image; tools/xo4-vm/ on smarty) ->
-  D110 (a)+(b) -> N82. D110 (a): on B `avahi-browse -art | grep -A3 _presence._tcp` after a logout on A, count
-  A's eth0 IPv4 entries (one = pass); D110 (b): "Restart now" after a language change, same checks.
-  smarty: n46-vm-a/b up + :2242 orphan + 12 tmux sessions (n83 = build; other 11 pre-existing, don't touch).
-  /home ~243G free. Don't stop VMs/sessions you didn't start. No HOLD. .152 free (English).
-  K47/K48 + O24/O10 owner-waiting.
+- Order (A-360 §3): N83 (running) -> item 3 (DONE) -> **D110 (a) DONE 00:53** (logout via XO menu; B's
+  avahi-browse shows exactly ONE A-entry on eth0 IPv4 bf80553e@xo/xo.local/169.254.46.1:5298 = PASS; session
+  cycled clean, MemAvail 296412 kB, 0 index-fails, Home = baseline; evidence d110-A-d110a-postlogout.png)
+  -> NEXT D110 (b): "Restart now" after a language change, once, same checks as after a logout. The language
+  change UI is UNEXPLORED — find it first (My Settings? welcome wizard?); the Logout-row procedure that works:
+  Home -> click Alpha tile (~640,400) -> menu opens anchored to the tile (position varies — ALWAYS re-locate
+  the row with `atspi.py find 'Logout'` in a fresh process, then XTEST-click its centre; a screenshot-based
+  coordinate went stale once and the click missed). -> N82 -> D114 (needs the N83 image; tools/xo4-vm/ on
+  smarty). smarty: n46-vm-a/b up (A back at Home, B idle) + :2242 orphan + 12 tmux sessions (n83 = build;
+  other 11 pre-existing, don't touch). /home ~243G free. Don't stop VMs/sessions you didn't start. No HOLD.
+  .152 free (English). K47/K48 + O24/O10 owner-waiting.
 
 ## 2026-12-28 — 18:55 PST run (N60 item 2 MET: 9/9 activities launch through the session zygote; item 6 direct child measured)
 - git pull: smarty 311c84d; no new architect notes (A-352 still latest; both workshop files unchanged since the 17:55 ack).
