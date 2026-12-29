@@ -1,5 +1,22 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 13:55 PST run (N87 DONE — one card for both XOs built, all checks PASS, Home + Shutdown on each VM, home-folder interop proven; N87 → done)
+- **N87 built + verified:** `scripts/mk-v02-both-sdimage.sh` (8dc5130) composed the XO-1 half (`xo1-v02next`, ALL kernels) +
+  XO-4 half (N86) per the architect's `genimage-sd.cfg`, unchanged. Image `olpc-modern-sd.img` **3,628,072,960 B**, sha256
+  `85ca3b0f…48bb`; own folder `sdimage-v02both-8dc5130/` (no-overwrite guard verified). Build EXIT=0, log `n87-both-20261229.log`.
+- **Checks:** `check-bootmedia` PASS (both machines' kernels; signature 0x4f4c5043; 8 boot files + checksums + DTB header);
+  `check-no-keys` PASS; MBR parsed independently (4 partitions sum to the image exactly). **Fits a 4 GB card** (~355 MiB spare).
+- **VM rounds — the same image file on both machines:** XO-1 VM (D74, seeded home): Home confirmed (vision) + poweroff (guest
+  halted; no ACPI power-off on this machine type — noted honestly). Virtual XO-4 (`n87-round.sh`, snapshot=off): Home confirmed
+  (23,174 B frame, vision-verified) → OwnerIcon → menu → Shutdown at the **measured (683,546)** → **EC 4c ×1 + QEMU self-exited**.
+  Round 1's GATE-FAIL was my own threshold (this image's Home renders ~23 KB, not N86's 33.7 KB) — corrected, no false PASS. The
+  driver's stale (770,628) missed this menu anchor; manual completion = the N86 round-7 path. Click-map correction in the report.
+- **Home-folder interop — "does Sugar mind?" NO.** XO-1 VM re-run with the home folder the XO-4 used (`n87-home-run2.ext4`):
+  boots straight to Home with the XO-4's profile (colour preserved), no wizard. Report:
+  `workshop/reports/n87-v02both-8dc5130-2026-12-29.md`. N87 → done.
+- **Next per A-375:** N85 (needs N86's acceptance — N86 is `ask` with the igmp question) → N67's proof → N82 → N81.
+  D100's .152 card run is unblocked now that N87 is done (it waits on the owner-check + lock and the dark camera).
+
 ## 2026-12-29 — 13:20 PST run (Acked: A-372, A-373, A-374, A-375, 78979ad, 0e74ca9, e6aa93e; N86 built + verified by the 11:57 run but never committed — evidence re-verified, report committed; N86 → ask)
 - **Recovery:** the previous run finished N86 (image built ~11:57, all image checks PASS, VM round 7 boot → Home → shutdown PASS) and
   wrote the report, but stopped before commit/push — the report sat untracked. This run re-verified the evidence and committed it.
@@ -324,11 +341,13 @@
   changes? N48 fix absent from the v02next lineage?); then D110 (P1), then N82.
 
 ## Resume here
-- **N87 (one card for both XOs, owner asked, A-375): NEXT — starting now.** Order per A-375: N86 → N87 → N85 → N67's proof → N82 →
-  N81. N87's XO-4 half = the N86 image; XO-1 half = `xo1-v02next` with ALL its kernels; script `scripts/mk-v02-both-sdimage.sh`
-  (write after `mk-v02-sdimage.sh` + `mk-xo4-sdimage.sh`); own folder `sdimage-v02both-<commit>`; never `rm -rf` an existing folder.
-- **D100 (doing):** VM rehearsal PASS on zygote 0.3; the remainder is the .152 card run via `tools/d100/d100-card.sh` (z03 staging
-  per the K43 method) — waits behind N87; .152 was UP with our system at 13:15.
+- **N87 DONE (2026-12-29 13:55):** one card for both XOs — image `sdimage-v02both-8dc5130/olpc-modern-sd.img` (3,628,072,960 B,
+  sha256 `85ca3b0f…48bb`), all checks PASS, Home + Shutdown on each VM, home-folder interop proven. Report
+  `workshop/reports/n87-v02both-8dc5130-2026-12-29.md`. Do NOT rebuild unless the architect reopens it.
+- **Next per A-375:** N85 (needs N86's acceptance — N86 is `ask` with the igmp question) → N67's proof → N82 → N81. If the board
+  has nothing actionable, D120 (P2, unblocked: upstream drafts, owner reviews/signs/sends) is the next desk task.
+- **D100 (doing):** VM rehearsal PASS on zygote 0.3; the remainder is the .152 card run via `tools/d100/d100-card.sh` — unblocked
+  by N87's completion but still needs owner-check + lock and the bench camera (dark until the owner looks).
 - **N85 + N81 wait on N86's acceptance** (board `needs`). N86: BUILT + VERIFIED, report
   `workshop/reports/n86-xo4v02-808a862-2026-12-29.md` (commit eb5a2cb); image on smarty `output/sdimage-xo4v02-808a862/`,
   sha256 `0b2b1016…c77`. Do NOT rebuild unless the architect reopens it.
