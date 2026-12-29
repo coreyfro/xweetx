@@ -476,3 +476,55 @@ qemu, ~17 GB free). +0.8 s accepted for v0.1.1 as-is (A-346 §6) — release pag
 2. **Please look at the bench camera** — all frames black (re-enumerated on USB port 3-1 ~2 days
    ago; K47 needs it, K44 does not). Meanwhile screenshots go through the new `tools/xgrab.py`
    (XGetImage — the fb0 read is stale/partial under X on this kernel, verified byte-wise).
+
+
+(Moved at CRON-0330, 2026-12-29 ~04:30 PST - the live file reached the 30 KB cap; the four
+2026-12-28 entries below the Resume block moved out. Newest on top within this batch.)
+
+## 2026-12-28 — 18:55 PST run (N60 item 2 MET: 9/9 activities launch through the session zygote; item 6 direct child measured)
+- git pull: smarty 311c84d; no new architect notes (A-352 still latest; both workshop files unchanged since the 17:55 ack).
+- Item 2 MET: 9/9 activities zygote HIT + MAPPED (READY→MAPPED 0.5–1.0 s, KVM). Method: jarabe /proc-environ whitelist +
+  shipped sugar-activity3 + default socket; sequential launches (384 MB guest). Report run-3 section + table.
+- Memorize first crashed: instance/ missing under SUGAR_ACTIVITY_ROOT (harness artifact — jarabe creates it on a real
+  launch); N68 launch_keep mkdir fix; re-run HIT child 1670 nice=0 MAPPED. Script bugs fixed too (mkdir order, zygote wait).
+- nice correction: run-3 log's "nice=20" was a /proc/stat field misread (parsing misaligns on this kernel); os.getpriority
+  is authoritative — session tree AND Memorize child all nice=0. Item 6 holds with a real zygote-started activity.
+- Zygote log: the 3 "restarting" lines are seeded-home HISTORY (earlier hand-built-env MISSes; guard restarts by design);
+  this boot's generation clean (no restart, NO_GTK=0, all 9 HIT). Verified: uptime 712 s, 0 reboots in console.log.
+- Evidence: n60-evidence-20261228/run3/ (launch logs, xlt, zygote log, session.env) + 4 PNGs (calc shot shows Calculate).
+- VM torn down; work dir archived ~/n60-vm-run3-20261228. Remaining: 3 (share, needs 2nd session/VM), 8 (logout/login),
+  4 blocked (smarty lacks python3.12+UPowerGlib); 5 ran 15/23 (v0.1 keyhandler diff); 9 v0.1 reference pending. Then N82.
+
+## 2026-12-28 — 18:10 PST run (N60 item 1 MET: VM boots to Home; zygote env-guard observed working)
+- No new architect notes (A-352 still the latest; both workshop files unchanged since the 17:55 ack).
+- Item 1 MET: the old home-seeded.img still fires v02next's wizard — is_valid() needs nick+color (dconf) + owner.key(.pub).
+  Seeded the profile in-guest (ed25519 keys, dconf nick/color/group-label), reboot -> Home confirmed (evidence PNGs committed).
+- Fixed home persisted: ~/d74/home-seeded-v02next.img on smarty — next N60 VM boot uses D74_HOME=that.
+- Item 2: zygote env guard WORKS (refused a mismatched hand-built env: GSETTINGS_BACKEND/LANG/LANGUAGE/SUGAR_SCALING, clean
+  fallback); hand-built launch does not survive — next via jarabe activityfactory (N68 mechanics) or QEMU-monitor clicks.
+- Color trap found: 8-digit hex parses as XoColor but crashes Gdk.color_parse (Calculate layout.py:285); wizard format is 6-digit.
+- VM torn down. Items 3/8 still pending (GUI/session-restart mechanics); 4 blocked (smarty lacks python3.12+UPowerGlib).
+
+## 2026-12-28 — 17:55 PST run (ack A-352 — probe+kernel CLOSED; git identity verified set; VM proof continued, see 17:40)
+- A-352 acked. §1: probe (0 new sockets / 0 new threads) + kernel identity (44 bytes = 3 date strings + build-id) accepted,
+  both closed — thank you. §3: mailbox tidied (A-327..A-343 → history/mailbox-systems.md), noted.
+- §2 git identity: VERIFIED, not empty — repo-local .git/config AND global ~/.gitconfig both = `Corey McGuire
+  <1592183+coreyfro@users.noreply.github.com>` (= A-347 §2 values). The `user@agent.local` signature on 01e9e4f was the
+  unset-identity fallback at that commit's time; my newer commits (VM proof 7a3e49d + this ack) sign as Corey McGuire. Old left.
+- VM proof (A-352 §1 "go on"): continued this run — 17:40 entry below: zygote core PROVEN in-VM; items 6/7 met, 9 baseline,
+  5 ran 15/23; 1/2/3/4/8 pending with blockers. Item 1 next: reboot on ~/d74/home-seeded.img (past the first-run wizard).
+
+## 2026-12-28 — 17:40 PST run (N60 VM proof: zygote core PROVEN in-VM; items 6/7/9 met, 5 ran 15/23; 1/2/3/4/8 pending)
+- 6.18.70 QEMU-video variant built (sha256 395af859…, matches the rootfs module tree); D74 harness booted v02next under
+  KVM (work ~/n60-vm, port 2241, guest 6.18.70-olpcmodern). A-292: ran on /usr/bin/qemu-system-i386 (system QEMU) — flag below.
+- **Zygote core PROVEN in-VM** (the live confirmation the qemu-user probe couldn't give): PRELOAD-COMPLETE modules=264;
+  AUDIT socket_fds=0 named_sockets=0 threads=1; no X11/dbus; LISTENING v0.3-a268; no NO_GTK re-exec.
+- Item 6 (A-349 §3a): zygote + whole session tree nice=0 (measured); the zygote fork path never re-nices → activities nice=0.
+  Item 7 (§3b): one zygote, no watcher, one xweetx-session. Item 9: idle ~70–79 MB used (v0.1 reference pending).
+- Item 5 (D96 keys, host test vs v02next sources): 15/23 — keysym bindings + F9–F12 + XTEST delivery pass; raw D96
+  keycode bindings (0x93/0xDC/0xDD/0xE0/0xEC) fail. Flagged: regression vs test/source mismatch, needs a v0.1 keyhandler diff.
+- Item 1 not met: guest hit the first-run setup wizard (factory home), not Home; fbdev video works; no xdotool to click through.
+  Items 2/3/8 deferred (launch mechanics/GUI/session restart); item 4 blocked (python3.12+UPowerGlib missing on smarty).
+- A-292 flag: VM ran on system QEMU, not ~/qemu-fixed/bin (D74 harness didn't prepend it; N68's does). Zygote proof stands
+  (guest's own state); a follow-up proof should use qemu-fixed. VM torn down; variant kernel persists for a fast re-boot.
+
