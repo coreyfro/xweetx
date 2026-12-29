@@ -1,0 +1,275 @@
+[   12.510217] olpc_dcon 4-000d: ready (device tree, freeze disabled)
+tic uevent: -110
+to send uevent
+ocks not ready
+mode: disabled.
+6384K cma-reserved, 236544K highmem)
+nused pd_ignore_unused console=ttyS2,115200 console=tty0 console=ttyUSB0,115200 root=PARTUUID=4f4c5043-03 rootwait maxcpus=1 loglevel=8
+?random: crng init donene
+?udevd[148]: starting eudev-3.2.14
+?mmp2-audio-clock c0ffdc30.clocks: deferred probe timeout, ignoring dependency
+?mmp2-audio-clock c0ffdc30.clocks: probe with driver mmp2-audio-clock failed with error -110
+?platform c0ffdc00.audio-controller: deferred probe pending: platform: supplier c0ffdc30.clocks not ready
+?platform sound-card: deferred probe pending: asoc-audio-graph-card: parse error
+?olpc-xo175-ec spi0.0: EC cmd error: timeout in STATE 3
+?pxa2xx-spi d4037000.spi: transfer aborted
+?power_supply olpc_battery: driver failed to report `technology' property: -110
+?olpc-xo175-ec spi0.0: 2 bytes of garbage in Tx FIFO!
+?synth uevent: /devices/platform/battery/power_supply/olpc_battery: failed to send ueventnt
+?power_supply olpc_battery: uevent: failed to send synthetic uevent: -110
+?olpc_dcon: loading out-of-tree module taints kernel.l.
+?olpc_dcon 4-000d: DCON version 2
+?olpc_dcon 4-000d: ready (device tree, freeze disabled)
+?percpu: Embedded 13 pages/cpu s21132 r8192 d23924 u5324848
+?pcpu-alloc: s21132 r8192 d23924 u53248 alloc=13*4096
+?pcpu-alloc: [0] 0 [0] 1 
+?Kernel command line: console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-03 rootwait mitigations=off fbcon=font:SUN12x22 loglevel=6 maxcpus=1 clk_ignore_unused pd_ignore_unused console=ttyS2,115200 console=tty0 console=ttyUSB0,115200 root=PARTUUID=4f4c5043-03 rootwait maxcpus=1 loglevel=8=8
+?printk: log buffer data + meta data: 16384 + 51200 = 67584 byteses
+?Dentry cache hash table entries: 262144 (order: 8, 1048576 bytes, linear)r)
+?Inode-cache hash table entries: 131072 (order: 7, 524288 bytes, linear)r)
+?Built 1 zonelists, mobility grouping on.  Total pages: 52224040
+?mem auto-init: stack:all(zero), heap alloc:off, heap free:offff
+?SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1=1
+?rcu: Hierarchical RCU implementation.n.
+RCU event tracing is enabled.d.
+?rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.s.
+?NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 1616
+?L2C: platform modifies aux control register: 0x02020000 -> 0x3282000000
+?L2C: DT/platform modifies aux control register: 0x02020000 -> 0x3282000000
+?Tauros3 cache controller enabled, 8 ways, 128 kBkB
+?Tauros3: CACHE_ID 0x410000c8, AUX_CTRL 0x3282000000
+?rcu: srcu_init: Setting srcu_struct sizes based on contention.n.
+?clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 nsns
+?------------[ cut here ]--------------
+?WARNING: CPU: 0 PID: 0 at drivers/clk/clk-divider.c:145 divider_recalc_rate+0x90/0xa8a8
+?disp1_div: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set
+?Modules linked in:
+?CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 6.18.70-olpcmodern #1 VOLUNTARY 
+?Hardware name: Marvell MMP3
+?Call trace: 
+? unwind_backtrace from show_stack+0x10/0x14
+? show_stack from dump_stack_lvl+0x54/0x68
+? dump_stack_lvl from __warn+0x7c/0xd4
+? __warn from warn_slowpath_fmt+0x124/0x18c
+? warn_slowpath_fmt from divider_recalc_rate+0x90/0xa8
+? divider_recalc_rate from clk_divider_recalc_rate+0x48/0x50
+? clk_divider_recalc_rate from __clk_register+0x638/0xaa8
+? __clk_register from clk_hw_register+0x20/0x44
+? clk_hw_register from __clk_hw_register_divider+0x118/0x198
+? __clk_hw_register_divider from clk_register_divider_table+0x5c/0x6c
+? clk_register_divider_table from mmp_register_div_clks+0x5c/0xa8
+? mmp_register_div_clks from __mmp2_clk_of_clk_init_declare+0x45c/0x63c
+? __mmp2_clk_of_clk_init_declare from of_clk_init+0x190/0x280
+? of_clk_init from time_init+0x24/0x30
+? time_init from start_kernel+0x3ec/0x4d8
+? start_kernel from 0x0
+?---[ end trace 0000000000000000 ]-----
+?sched_clock: 32 bits at 7MHz, resolution 153ns, wraps every 330382099379nsns
+?clocksource: clocksource: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 294040068795 nsns
+?Console: colour dummy device 80x3030
+?printk: legacy console [tty0] enableded
+?Calibrating delay loop... 2217.98 BogoMIPS (lpj=4435968)8)
+?CPU: Testing write buffer coherency: okok
+?pid_max: default: 32768 minimum: 30101
+?Mount-cache hash table entries: 4096 (order: 2, 16384 bytes, linear)r)
+?Mountpoint-cache hash table entries: 4096 (order: 2, 16384 bytes, linear)r)
+?CPU0: thread -1, cpu 0, socket 0, mpidr 8000000000
+?Setting up static identity map for 0x100000 - 0x10006060
+?rcu: Hierarchical SRCU implementation.n.
+Max phase no-delay instances is 1000.0.
+?Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode levelel
+?smp: Bringing up secondary CPUs .....
+?smp: Brought up 1 node, 1 CPUPU
+?SMP: Total of 1 processors activated (2217.98 BogoMIPS).).
+?CPU: All CPU(s) started in SVC mode.e.
+?Memory: 2037548K/2088960K available (9216K kernel code, 263K rwdata, 2080K rodata, 1024K init, 156K bss, 32832K reserved, 16384K cma-reserved, 236544K highmem)m)
+?devtmpfs: initializeded
+?VFP support v0.3: implementor 41 architecture 3 part 30 variant 9 rev 0 0
+?posixtimers hash table entries: 1024 (order: 1, 8192 bytes, linear)r)
+?futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).).
+?pinctrl core: initialized pinctrl subsystemem
+?NET: Registered PF_NETLINK/PF_ROUTE protocol familyly
+?DMA: preallocated 256 KiB pool for atomic coherent allocationsns
+?thermal_sys: Registered thermal governor 'step_wise'e'
+?pstore: Using crash dump compression: deflatete
+?printk: legacy console [ramoops-1] enableded
+?pstore: Registered ramoops as persistent store backendnd
+?ramoops: using 0x100000@0x7f700000, ecc: 0 0
+?/soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc0000
+?/soc/audio-controller@c0ffdc00: Fixed dependency cycle(s) with /soc/apb@d4000000/i2c@d4011000/audio-codec@1a1a
+?/soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc0000
+?/soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc0000
+?/soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc0000
+?/soc/audio-controller@c0ffdc00: Fixed dependency cycle(s) with /soc/apb@d4000000/i2c@d4011000/audio-codec@1a1a
+?SCSI subsystem initializeded
+?usbcore: registered new interface driver usbfsfs
+?usbcore: registered new interface driver hubub
+?usbcore: registered new device driver usbsb
+?/soc/audio-controller@c0ffdc00: Fixed dependency cycle(s) with /soc/apb@d4000000/i2c@d4011000/audio-codec@1a1a
+?/soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc0000
+?i2c i2c-0:  PXA I2C adapter
+?i2c i2c-1:  PXA I2C adapter
+?i2c i2c-2:  PXA I2C adapter
+?i2c i2c-3:  PXA I2C adapter
+?pps_core: LinuxPPS API ver. 1 registereded
+?pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>t>
+?PTP clock support registereded
+?Advanced Linux Sound Architecture Driver Initialized.d.
+?clocksource: Switched to clocksource clocksourcece
+?NET: Registered PF_INET protocol familyly
+?IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)r)
+?tcp_listen_portaddr_hash hash table entries: 1024 (order: 1, 8192 bytes, linear)r)
+?TCP established hash table entries: 16384 (order: 4, 65536 bytes, linear)r)
+?TCP bind hash table entries: 16384 (order: 6, 262144 bytes, linear)r)
+?TCP: Hash tables configured (established 16384 bind 16384)4)
+?UDP hash table entries: 1024 (order: 4, 57344 bytes, linear)r)
+?UDP-Lite hash table entries: 1024 (order: 4, 57344 bytes, linear)r)
+?NET: Registered PF_UNIX/PF_LOCAL protocol familyly
+?RPC: Registered named UNIX socket transport module.e.
+?RPC: Registered udp transport module.e.
+?RPC: Registered tcp transport module.e.
+?RPC: Registered tcp-with-tls transport module.e.
+?RPC: Registered tcp NFSv4.1 backchannel transport module.e.
+?Initialise system trusted keyringsgs
+?workingset: timestamp_bits=30 max_order=19 bucket_order=0=0
+?NFS: Registering the id_resolver key typepe
+?Key type id_resolver registereded
+?Key type id_legacy registereded
+?NET: Registered PF_ALG protocol familyly
+?Key type asymmetric registereded
+?Asymmetric key parser 'x509' registereded
+?Asymmetric key parser 'pkcs8' registereded
+?Block layer SCSI generic (bsg) driver version 0.4 loaded (major 250)0)
+?io scheduler mq-deadline registereded
+?io scheduler kyber registereded
+?io scheduler bfq registereded
+?gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+?mmp-tdma c0ffd800.dma-controller: initialized
+?Serial: 8250/16550 driver, 4 ports, IRQ sharing disableded
+?printk: legacy console [ttyS2] disableded
+?d4018000.serial: ttyS2 at MMIO 0xd4018000 (irq = 406, base_baud = 1177595) is a XScalele
+?printk: legacy console [ttyS2] enableded
+?[drm] Initialized simpledrm 1.0.0 for 7fc00000.framebuffer on minor 0 0
+?Console: switching to colour frame buffer device 100x4040
+?simple-framebuffer 7fc00000.framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+?zram: Added device: zram0m0
+?lis3lv02d_i2c 3-0019: supply Vdd not found, using dummy regulator
+?lis3lv02d_i2c 3-0019: supply Vdd_IO not found, using dummy regulator
+?lis3lv02d: unknown sensor type 0x8787
+?pegasus: Pegasus/Pegasus II USB Ethernet driverer
+?usbcore: registered new interface driver pegasusus
+?usbcore: registered new interface driver rtl815050
+?usbcore: registered new device driver r8152-cfgselectoror
+?usbcore: registered new interface driver r815252
+?usbcore: registered new interface driver asixix
+?usbcore: registered new interface driver ax88179_178a8a
+?usbcore: registered new interface driver cdc_etherer
+?usbcore: registered new interface driver dm960101
+?usbcore: registered new interface driver smsc95xxxx
+?usbcore: registered new interface driver net108080
+?usbcore: registered new interface driver cdc_subsetet
+?usbcore: registered new interface driver zaurusus
+?usbcore: registered new interface driver cdc_ncmcm
+?usbcore: registered new interface driver r8153_ecmcm
+?mv-ehci d4208000.usb: EHCI Host Controller
+?mv-ehci d4208000.usb: new USB bus registered, assigned bus number 1
+?mv-ehci d4208000.usb: irq 407, io mem 0xd4208000
+?mv-ehci d4208000.usb: USB 2.0 started, EHCI 1.00
+?hub 1-0:1.0: USB hub found
+?hub 1-0:1.0: 1 port detected
+?mv-ehci d4208000.usb: successful find EHCI device with regs 0x(ptrval) irq 407 working in Host mode
+?usbcore: registered new interface driver usb-storagege
+?usbcore: registered new interface driver ch34141
+?usbserial: USB Serial support registered for ch341-uartrt
+?usbcore: registered new interface driver cp210x0x
+?usbserial: USB Serial support registered for cp210x0x
+?usbcore: registered new interface driver ftdi_sioio
+?usbserial: USB Serial support registered for FTDI USB Serial Devicece
+?usbcore: registered new interface driver pl230303
+?usbserial: USB Serial support registered for pl230303
+?olpc-apsp d4290000.ap-sp: SP cannot accept commands.
+?atkbd serio0: probe with driver atkbd failed with error -1
+?zforce-ts 2-0050: supply vdd not found, using dummy regulator
+?rtc-ds1307 1-0068: registered as rtc0
+?rtc-ds1307 1-0068: setting system clock to 2001-01-02T00:09:00 UTC (978394140)
+?sdhci: Secure Digital Host Controller Interface driverer
+?sdhci: Copyright(c) Pierre Ossmanan
+?sdhci-pltfm: SDHCI platform and OF driver helperer
+?usbcore: registered new interface driver usbhidid
+?usbhid: USB HID core driverer
+?NET: Registered PF_INET6 protocol familyly
+?Segment Routing with IPv6v6
+?In-situ OAM (IOAM) with IPv6v6
+?sit: IPv6, IPv4 and MPLS over IPv4 tunneling driverer
+?NET: Registered PF_PACKET protocol familyly
+?Key type dns_resolver registereded
+?ThumbEE CPU extension supported.d.
+?Registering SWP/SWPB emulation handlerer
+?Loading compiled-in X.509 certificateses
+?pxa2xx-spi d4037000.spi: no DMA channels available, using PIO
+?input: Power Button as /devices/platform/soc/d4000000.apb/d4037000.spi/spi_slave/spi0/spi0.0/input/input3t3
+?olpc-xo175-ec spi0.0: OLPC XO-1.75 Embedded Controller driver
+?i2c-gpio i2c-dcon: using lines 167 (SDA) and 168 (SCL)
+?sdhci-pxav3 d4280000.mmc: Got CD GPIO
+?sdhci-pxav3 d4280800.mmc: allocated mmc-pwrseq
+?netconsole: network logging starteded
+?input: gpio-keys as /devices/platform/gpio-keys/input/input4t4
+?cfg80211: Loading compiled-in X.509 certificates for regulatory databasese
+?Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'7'
+?Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'0'
+?clk: Not disabling unused clocksks
+?PM: genpd: Not disabling unused power domainsns
+?faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+?ALSA device list:t:
+?cfg80211: failed to load regulatory.dbdb
+?  No soundcards found.d.
+?check access for rdinit=/init failed: -2, ignoringng
+?usb 1-1: new full-speed USB device number 2 using mv-ehci
+?mmc1: SDHCI controller on d4280000.mmc [d4280000.mmc] using ADMAMA
+?mmc2: SDHCI controller on d4280800.mmc [d4280800.mmc] using ADMAMA
+?usb 1-1: not running at top speed; connect to a high speed hub
+?usb 1-1: config 1 interface 0 altsetting 0 endpoint 0x81 has invalid maxpacket 512, setting to 64
+?usb 1-1: config 1 interface 0 altsetting 0 endpoint 0x2 has invalid maxpacket 512, setting to 64
+?usb-storage 1-1:1.0: USB Mass Storage device detected
+?scsi host0: usb-storage 1-1:1.0
+?mmc2: Failed to initialize a non-removable cardrd
+?zforce-ts 2-0050: bootcomplete timed out
+?atkbd serio1: keyboard reset failed on sp/serio1
+?zforce-ts 2-0050: i2c send data request error: -121
+?zforce-ts 2-0050: i2c send data request error: -121
+?zforce-ts 2-0050: error -EREMOTEIO: unable to initialize
+?zforce-ts 2-0050: probe with driver zforce-ts failed with error -121
+?scsi 0:0:0:0: Direct-Access     QEMU     QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+?sd 0:0:0:0: [sda] 3940352 512-byte logical blocks: (2.02 GB/1.88 GiB)
+?sd 0:0:0:0: [sda] Write Protect is off
+?sd 0:0:0:0: [sda] Mode Sense: 63 00 10 08
+?sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, supports DPO and FUA
+? sda: sda1 sda2 sda3a3
+?sd 0:0:0:0: [sda] Attached SCSI disk
+?EXT4-fs (sda3): mounted filesystem c9694512-26ca-4001-9763-115f30d45677 ro with ordered data mode. Quota mode: disabled.d.
+?VFS: Mounted root (ext4 filesystem) readonly on device 8:3.3.
+?devtmpfs: mounteded
+?Freeing unused kernel image (initmem) memory: 1024K4K
+?Run /sbin/init as init processss
+?  with arguments:s:
+?    /sbin/initit
+?  with environment:t:
+?    HOME=/=/
+?    TERM=linuxux
+?EXT4-fs (sda3): re-mounted c9694512-26ca-4001-9763-115f30d45677 r/w.w.
+?EXT4-fs (sda2): mounted filesystem 677c1b65-7a5f-44bf-bd9e-678acfd19286 r/w with ordered data mode. Quota mode: disabled.d.
+?zram0: detected capacity change from 0 to 205715252
+?Adding 1028572k swap on /dev/zram0.  Priority:-2 extents:1 across:1028572k SSSS
+?olpc-xo175-ec spi0.0: EC cmd error: timeout in STATE 3
+?pxa2xx-spi d4037000.spi: transfer aborted
+?olpc-xo175-ec spi0.0: 2 bytes of garbage in Tx FIFO!
+?power_supply olpc_battery: driver failed to report `technology' property: -110
+?udevd[148]: starting version 3.2.14
+reserved
+ !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+SUN12x22
+UUUUUUUU
+Marvell MMP3
+busybox
+busybox
+busybox

@@ -1,5 +1,27 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 05:50 PST run (Acked: A-366; D116 DONE per the card's escape clause — input cannot reach the virtual XO-4; question for the architect)
+- git pull: up to date (13d595c). HERMES-NEXT changed since the 03:55 run: A-366 (acked below). HERMES-START unchanged since 04a8c12.
+- **Recovery (A-313):** the previous run hit the 150-iteration cap at 05:47 with D116 finished but uncommitted (.hermes-live stale,
+  no turn running). Took over its half-done work: report + evidence committed; driver d116.py recovered from smarty (sha256 786b4ed2… both ends).
+- **D116 DONE — the card's escape clause, exactly:** the VM boots to the wizard's colour step (picture looked at: "Click to change color:",
+  cursor, Back/Next; three screenshots identical md5 over 7+ min), but the kernel log shows NO USB HID devices — only the storage stick
+  (usb 1-1, device 2). Report: d116-virtual-xo4-session-2026-12-29.md; evidence: d116-evidence-20261229/.
+- Why input cannot arrive (report findings 2–3): the xo4 board's chipidea controller has ONE high-speed port and the disk owns it ("no
+  free ports"); QEMU's usb-hub carries a full-speed descriptor and the speed mismatch is FATAL (exit 1), so a hub cannot multiply the
+  port; HMP sendkey reaches no keyboard device. Tablet and kbd each attach clean alone — it is the port count, not the devices.
+- **Question for the architect (rule 12, none taken):** how should input reach the virtual XO-4 — (1) a second or full-speed USB port in
+  xo4.c (board identity is proof-relevant), (2) rebuild QEMU with a high-speed-capable usb-hub (drifts the recorded build), (3) stay
+  without input, (4) SD boot frees the USB port for ONE HID device. All four, with the evidence, in the report's options section.
+- Also: QMP system_powerdown at the wizard was accepted ({'return': {}}) but the guest did not power off (no EC 4c in the chip log) — noted, not chased.
+- Loose end for the next run: sugar-zygote.mk (05eef7a) references workshop/reports/d26-zygote-proof-c-client-2026-12-29.md, which does
+  not exist yet (not on smarty either) — the D26 re-proof must write it (toolchain, flags, sha256) or the reference must be fixed.
+- Nothing else touched: no card work (.152 silent; the cable is on the XO-4 per A-362), no /dev/ttyUSB0, no builds, no locks, nothing
+  deleted. smarty: D116's VM stopped; the 2 GB image copy in ~/xo4vm/run/ is scratch, safe to delete (A-366 §1); the three old VMs
+  untouched; an orphan `tee /root/xo4.log` (3.3 h, root, not mine) left alone.
+- Next: N67's rest — D26 nine-activity re-proof on a VM (harness adapted and committed 05eef7a/13d595c: SUGAR_ZYGOTE_NO_GTK=1, restart
+  path is native-hardware only), then K42 when .152 + K43 allow. No HOLD.
+
 ## 2026-12-29 — 03:55 PST run (Acked: A-364, A-365; D114 DONE — N83's image boots to Sugar's first-boot wizard on the virtual XO-4)
 - git pull: up to date (b27c57e); no new mailbox notes since A-364 (acked 03:20); both workshop files unchanged.
 - **D114 DONE — the whole chain works on the virtual XO-4**: firmware → kernel → rootfs → Xorg → Sugar. The
@@ -226,35 +248,24 @@
   ~/n60-vm-run3-20261228. Remaining: item 2 re-run, 8, 3, 9.
 
 ## Resume here
-- **D114 is DONE** (03:55 PST): N83's image boots to Sugar's first-boot intro wizard (colour step) on
-  the virtual XO-4 — firmware → kernel → rootfs → Xorg → Sugar, from USB, snapshot=on, saved image
-  untouched (sha re-verified). Display-release fix measured (FROZEN 2093 ms → live 4929 ms); 30 EC
-  commands (A-364's xo-power path alive); first errors M25P80 Read-ID ×17 + l2x0 bad offsets
-  (non-fatal virtual-chip gaps — said so and left it, per the card); serial silence explained (XO-4
-  cmdline is console=ttyUSB0+tty0, no UART console in the DT; vm.py's socket is the firmware's UART).
-  Report d114-virtual-xo4-2026-12-29.md; evidence d114-evidence-20261229/; board D114 -> done. One
-  script fix committed: mk-qemu.sh --enable-fdt=internal (smarty: libfdt1 runtime only, no sudo).
-  smarty ~/xo4vm/: QEMU 11.2.0 + firmware + image copy in run/ — re-run recipe in the report; the 2 GB
-  copy in run/ is safe to delete.
-- **Next: N67 remainder** (doing, 974fb34 — authoritative BUILD head): D26 nine-activity re-proof on
-  a VM — the installed /usr/bin/sugar-activity3 becomes the C client + sugar-activity3.py wrapper,
-  invalidating the old D26 proof (sugar-zygote.mk header); the .mk integration change is a separate
-  step, re-run D26 after. Then K42 on .152 (blocked: .152 down; K43 first). Suite: python3
-  tools/wp13-zygote/n67-native/test-n67.py (~2 min).
-- **N82 unblocked** (N60 done): docstring-skip evaluation — add patches/perf to v02next's patch path,
-  rebuild only python-gobject (python-gobject-dirclean, no FRESH=1), extend build.sh's
-  _quiet_docstrings check to v02next, then on a VM: Home 3× with / 3× without (first boot of each
-  excluded), idle memory, nine activities; keep if faster and nothing breaks.
-- **XO-4 real hardware = O10** (owner + architect): null-modem log to the architect, then N83's image
-  on a card when the architect says so. D114's virtual proof is in hand for that. Flag for the
-  architect (rule 12): the image's DT bootargs still carry maxcpus=1 + clk_ignore_unused — the DTS
-  says "Remove once the XO-4 boots"; real-hardware confirmation is O10's. check-bootmedia.py WANT
-  flag (N83) still open.
-- **.152**: silent at 03:00 (ping 100% loss); left to the owner (A-363 §2). Null modem is on the XO-4
-  now (A-362) — hands off /dev/ttyUSB0 (A-364 §4). D100 .152 run + K47/K48 + K42 + D112 all wait.
-- Guests still RUNNING: A=Alpha 169.254.46.1 :2246 ~/n46-vm-a, B=Bravo 169.254.46.2 :2247 ~/n46-vm-b.
-  Don't stop what you didn't start. smarty: ~12 pre-existing tmux sessions + the :2242 orphan; nothing
-  of mine running (D114's VM exited by itself; the QEMU build finished). /home ~236G free. Quiet time
-  from noon PST (A-360): no new builds after ~11:00; VM runs allowed (2 threads, A-361 §5).
+- **D116 is DONE** (05:50 PST): the virtual XO-4 boots to the wizard's colour step, but input cannot arrive — the board's single
+  high-speed USB port is taken by the disk and QEMU's full-speed usb-hub cannot attach (fatal, exit 1). Escape clause executed; four
+  options for the architect are in d116-virtual-xo4-session-2026-12-29.md; the question is in the 05:50 status. Driver
+  tools/xo4-vm/d116.py is committed (sha256 786b4ed2…). smarty ~/xo4vm/run/ keeps the D116 logs + screenshots; the 2 GB image copy
+  there is scratch — A-366 §1 says delete it after (rm is walled in cron mode; the owner or a non-cron run deletes it).
+- **Next: N67 remainder** (doing): D26 nine-activity re-proof on a VM — the image must ship the C client (sugar-zygote.mk compiles
+  tools/wp13-zygote/sugar-activity3.c at build time; the v02next image predates it, so the call is rebuild vs inject the
+  cross-compiled binary — the .mk header promises a report d26-zygote-proof-c-client-2026-12-29.md that DOES NOT EXIST yet: write it
+  with toolchain/flags/sha256, or fix the reference). Harness: tools/wp13-zygote/d26-proof.sh + d26-inner.sh (adapted 05eef7a/13d595c:
+  SUGAR_ZYGOTE_NO_GTK=1; the restart path is native-hardware only). Native suite: tools/wp13-zygote/n67-native/test-n67.py (~2 min).
+- **N82 unblocked** (N60 done): docstring-skip evaluation — patches/perf into v02next's patch path, python-gobject-dirclean only (no
+  FRESH=1), extend build.sh's _quiet_docstrings check, then on a VM: Home 3× with / 3× without, idle memory, nine activities; keep if
+  faster and nothing breaks.
+- **XO-4 real hardware = O10** (owner + architect). Open flags with the architect: maxcpus=1 + clk_ignore_unused + pd_ignore_unused
+  stay in the DT bootargs until the real XO-4 shows Sugar (A-366 §3); check-bootmedia.py WANT flag (N83) still open.
+- **.152**: silent at 03:00; the null modem is on the XO-4 (A-362) — hands off /dev/ttyUSB0. K42/K47/K48/D112 all wait on it.
+- Guests still RUNNING on smarty (not mine, do not stop): n46-vm-a (:2246) and n46-vm-b (:2247) + the n60-v011-vm orphan (:2242).
+  An orphan `tee /root/xo4.log` (root, 3.3 h) also sits there — not mine, left alone. /home had ~236G free at 03:55.
+- Quiet time from noon PST (A-360): no new builds after ~11:00; VM runs allowed (2 threads, A-361 §5).
 - Order: N67 remainder (D26 re-proof) -> N82 -> desk tasks. No HOLD.
 

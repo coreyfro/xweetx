@@ -1,0 +1,7 @@
+### config A: storage + usb-tablet (no hub) ###
+qemu-system-arm: -device usb-tablet: tried to attach usb device QEMU USB Tablet to a bus with no free ports
+(exit 1) appended
+
+### config B: usb-hub + storage + usb-tablet + usb-kbd (hub first) ###
+qemu-system-arm: -device usb-hub: Warning: speed mismatch trying to attach usb device "QEMU USB Hub" (full speed) to bus "usb-bus.0", port "1" (high speed)
+(exit 1) appended
