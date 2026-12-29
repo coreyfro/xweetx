@@ -1,0 +1,4 @@
+sugar-activity3: zygote hit, child pid 1215 (client 0.2-d26)
+Terminated
+activity3:1215): WARNING **: 02:40:32.472: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+

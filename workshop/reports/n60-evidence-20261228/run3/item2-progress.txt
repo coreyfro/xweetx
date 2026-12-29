@@ -1,0 +1,15 @@
+18:37:13 run3 start: 6.18.70-olpcmodern
+18:37:14 FATAL: no DISPLAY
+18:38:30 run3 start: 6.18.70-olpcmodern
+18:38:31 zygote pid=242; LISTENING socket=/tmp/sugar-zygote-1000.sock
+18:38:39 1/9 Calculate: HIT (zygote) child=609 nice=20; MAPPED 244.792
+18:38:47 2/9 Chat: HIT (zygote) child=675 nice=20; MAPPED 252.299
+18:38:53 3/9 Maze: HIT (zygote) child=741 nice=20; MAPPED 258.443
+18:40:24 4/9 Memorize: HIT, no MAPPED line; child=808 nice=?
+18:40:30 5/9 Paint: HIT (zygote) child=1149 nice=20; MAPPED 355.971
+18:40:36 6/9 Read: HIT (zygote) child=1215 nice=20; MAPPED 362.086
+18:40:43 7/9 Terminal: HIT (zygote) child=1282 nice=20; MAPPED 368.205
+18:40:49 8/9 TurtleBlocks: HIT (zygote) child=1350 nice=20; MAPPED 374.412
+18:40:55 9/9 Write: HIT (zygote) child=1418 nice=20; MAPPED 380.614
+18:40:57 DONE: 8/9 HIT+MAPPED through the session zygote; census clean-stop verified
+18:50:51 4/9 Memorize: HIT (zygote) child=1670 nice=0; MAPPED 977.318 [instance/ fix]

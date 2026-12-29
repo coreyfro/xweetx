@@ -1,5 +1,32 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 18:55 PST run (N60 item 2 MET: 9/9 activities launch through the session zygote; item 6 direct child measured)
+- git pull: smarty 311c84d; no new architect notes (A-352 still latest; both workshop files unchanged since the 17:55 ack).
+- Item 2 MET: 9/9 activities zygote HIT + MAPPED (READY→MAPPED 0.5–1.0 s, KVM). Method: jarabe /proc-environ whitelist +
+  shipped sugar-activity3 + default socket; sequential launches (384 MB guest). Report run-3 section + table.
+- Memorize first crashed: instance/ missing under SUGAR_ACTIVITY_ROOT (harness artifact — jarabe creates it on a real
+  launch); N68 launch_keep mkdir fix; re-run HIT child 1670 nice=0 MAPPED. Script bugs fixed too (mkdir order, zygote wait).
+- nice correction: run-3 log's "nice=20" was a /proc/stat field misread (parsing misaligns on this kernel); os.getpriority
+  is authoritative — session tree AND Memorize child all nice=0. Item 6 holds with a real zygote-started activity.
+- Zygote log: the 3 "restarting" lines are seeded-home HISTORY (earlier hand-built-env MISSes; guard restarts by design);
+  this boot's generation clean (no restart, NO_GTK=0, all 9 HIT). Verified: uptime 712 s, 0 reboots in console.log.
+- Evidence: n60-evidence-20261228/run3/ (launch logs, xlt, zygote log, session.env) + 4 PNGs (calc shot shows Calculate).
+- VM torn down; work dir archived ~/n60-vm-run3-20261228. Remaining: 3 (share, needs 2nd session/VM), 8 (logout/login),
+  4 blocked (smarty lacks python3.12+UPowerGlib); 5 ran 15/23 (v0.1 keyhandler diff); 9 v0.1 reference pending. Then N82.
+
+## Resume here
+- N60 VM proof: met 1 (Home), 2 (9/9 zygote HIT+MAPPED), 6 (child nice=0 via getpriority), 7 (one zygote, child of
+  xweetx-session, clean log), 9 baseline (idle ~70–79 MB; v0.1 reference pending); 5 ran 15/23 (D96 raw keycode bindings
+  fail — needs a v0.1 keyhandler diff); 3/8 pending (GUI/session mechanics); 4 blocked.
+- Next: item 3 (Chat+Write share via abicollab — N68 note: jarabe LaunchBundle string:org.laptop.Chat; needs a second
+  session or VM), then 8 (logout+login without restart → new zygote, old gone), then N82 (A-350 §3).
+- VM boot recipe: D74_SRC=~/Build/Personal/buildroot/output/sdimage-v02next, D74_KERNEL=~/d74/kernels/var-618-vm-6.18.70.xo1,
+  D74_HOME=~/d74/home-seeded-v02next.img, D74_ACCEL=kvm, D74_MEM=384, work ~/n60-vm, port 2241. Plain ssh only: smarty's
+  tmux server predates the 17:39 /dev/kvm ACL change. Run-2/3 work dirs archived (~/n60-vm-run2-20261228, -run3-20261228).
+- Item-2 scripts on smarty: ~/n60-item2.sh (+ ~/n60-item2b.sh Memorize re-run); the launch-act.sh template now mkdirs
+  instance/data/tmp (Memorize needs it). Pitfall: /proc/stat field parsing misaligns on this kernel — use os.getpriority.
+- No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
+
 ## 2026-12-28 — 18:10 PST run (N60 item 1 MET: VM boots to Home; zygote env-guard observed working)
 - No new architect notes (A-352 still the latest; both workshop files unchanged since the 17:55 ack).
 - Item 1 MET: the old home-seeded.img still fires v02next's wizard — is_valid() needs nick+color (dconf) + owner.key(.pub).
@@ -9,16 +36,6 @@
   fallback); hand-built launch does not survive — next via jarabe activityfactory (N68 mechanics) or QEMU-monitor clicks.
 - Color trap found: 8-digit hex parses as XoColor but crashes Gdk.color_parse (Calculate layout.py:285); wizard format is 6-digit.
 - VM torn down. Items 3/8 still pending (GUI/session-restart mechanics); 4 blocked (smarty lacks python3.12+UPowerGlib).
-
-## Resume here
-- N60 VM proof: items met 1 (Home, evidence workshop/reports/n60-evidence-20261228/), 6, 7, 9 baseline; 5 ran 15/23
-  (D96 raw keycode bindings fail — needs a v0.1 keyhandler diff); 2 probed (zygote env guard works; needs jarabe env);
-  3/8 pending (GUI); 4 blocked.
-- Next: item 2 via N68 harness mechanics (or QEMU-monitor clicks on Home), then 3/8; then N82 (A-350 §3).
-- VM boot recipe: D74_SRC=~/Build/Personal/buildroot/output/sdimage-v02next, D74_KERNEL=~/d74/kernels/var-618-vm-6.18.70.xo1,
-  D74_HOME=~/d74/home-seeded-v02next.img, D74_ACCEL=kvm, D74_MEM=384, work ~/n60-vm, port 2241. Run over plain ssh: the
-  smarty tmux server predates the 17:39 /dev/kvm ACL change (tmux sessions lack the kvm group).
-- No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
 
 ## 2026-12-28 — 17:55 PST run (ack A-352 — probe+kernel CLOSED; git identity verified set; VM proof continued, see 17:40)
 - A-352 acked. §1: probe (0 new sockets / 0 new threads) + kernel identity (44 bytes = 3 date strings + build-id) accepted,

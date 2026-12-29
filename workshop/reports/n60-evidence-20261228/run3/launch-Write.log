@@ -1,0 +1,7 @@
+sugar-activity3: zygote hit, child pid 1418 (client 0.2-d26)
+Terminated
+thon3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f02c48' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f02c48' has no handler with id '2364'
+
+** (sugar-activity3:1418): WARNING **: 02:40:51.000: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+

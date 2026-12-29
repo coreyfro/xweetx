@@ -1,0 +1,55 @@
+18:37:13 === N60 item 2 launch (guest 6.18.70-olpcmodern, Mon Dec 28 06:37:13 PM PST 2026) ===
+18:37:13 jarabe pid 246
+18:37:14 FATAL: no DISPLAY in session env
+18:38:29 === N60 item 2 launch (guest 6.18.70-olpcmodern, Mon Dec 28 06:38:29 PM PST 2026) ===
+18:38:30 jarabe pid 246
+18:38:30 session.env captured from jarabe (1 DISPLAY line(s))
+18:38:30 zygote appeared: pid 242
+18:38:31 guard GSETTINGS_BACKEND: MATCH
+18:38:31 guard LANG: MATCH
+18:38:31 guard LANGUAGE: MATCH
+18:38:31 guard SUGAR_SCALING: MATCH
+18:38:31 zygote pid 242; log:
+[zygote] AUDIT: no X11 connections, no dbus connections
+[zygote] LISTENING socket=/tmp/sugar-zygote-1000.sock version=0.3-a268
+[zygote] PRELOAD-COMPLETE modules=264
+[zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1
+[zygote] AUDIT: no X11 connections, no dbus connections
+[zygote] LISTENING socket=/tmp/sugar-zygote-1000.sock version=0.3-a268
+18:38:31 tools staged in guest /tmp/n60
+18:38:33 Calculate: BID=org.laptop.Calculate args='calculate.Calculate -s' AID=ff5ea809d6cb9182fdcc52c60bf47a7e
+18:38:39 Calculate: HIT child=609 nice=20 MAPPED 244.792
+18:38:41 Calculate: stopped
+18:38:41 Chat: BID=org.laptop.Chat args='activity.Chat' AID=740f16ee8fc3f41243740e39ac0e3629
+18:38:47 Chat: HIT child=675 nice=20 MAPPED 252.299
+18:38:47 Chat: stopped
+18:38:47 Maze: BID=vu.lux.olpc.Maze args='activity.MazeActivity' AID=ada1cb83432ec1ae08ea26282be0b997
+18:38:53 Maze: HIT child=741 nice=20 MAPPED 258.443
+18:38:53 Maze: stopped
+18:38:54 Memorize: BID=org.laptop.Memorize args='activity.MemorizeActivity' AID=8d974fe540d91d511f266958d5891dea
+18:40:24 Memorize: HIT but no MAPPED line (child=808 nice=?)
+18:40:25 Memorize: stopped
+18:40:25 Paint: BID=org.laptop.Oficina args='OficinaActivity.OficinaActivity' AID=5719476c85cee78c94185cbee67aa04b
+18:40:30 Paint: HIT child=1149 nice=20 MAPPED 355.971
+18:40:31 Paint: stopped
+18:40:31 Read: BID=org.laptop.sugar.ReadActivity args='readactivity.ReadActivity' AID=23efe8265d2e5a0a27772e01a17840db
+18:40:36 Read: HIT child=1215 nice=20 MAPPED 362.086
+18:40:37 Read: stopped
+18:40:37 Terminal: BID=org.laptop.Terminal args='terminal.TerminalActivity' AID=d49f1cb1fcf1664f849ef8bb67788689
+18:40:43 Terminal: HIT child=1282 nice=20 MAPPED 368.205
+18:40:43 Terminal: stopped
+18:40:43 TurtleBlocks: BID=org.laptop.TurtleArtActivity args='TurtleArtActivity.TurtleArtActivity' AID=1cee2a33e5ca2b2be62c3c431557b52a
+18:40:49 TurtleBlocks: HIT child=1350 nice=20 MAPPED 374.412
+18:40:49 TurtleBlocks: stopped
+18:40:50 Write: BID=org.laptop.AbiWordActivity args='AbiWordActivity.AbiWordActivity' AID=a6540236b07a8e6946e44002454c7235
+18:40:55 Write: HIT child=1418 nice=20 MAPPED 380.614
+18:40:57 Write: stopped
+18:40:57 === census ===
+3
+MemTotal:         378104 kB
+MemFree:           73024 kB
+MemAvailable:     248660 kB
+18:40:57 === item 2 complete: 8/9 ===
+18:50:46 Memorize re-run: BID=org.laptop.Memorize args='activity.MemorizeActivity' (instance/ fix staged)
+18:50:51 Memorize re-run: HIT child=1670 nice=0 MAPPED 977.318
+18:50:54 Memorize re-run: stopped
