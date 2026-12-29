@@ -22,5 +22,9 @@ f='target/arm/tcg/translate-vfp.c'; s=open(f).read()
 a='if (IS_USER(s) || dc_isar_feature(aa32_fpsp_v3, s)) {\n            return false;\n        }\n        break;\n    default:'
 if a in s: s=s.replace(a,a.replace(' || dc_isar_feature(aa32_fpsp_v3, s)','')); open(f,'w').write(s)   # the PJ4B has FPINST
 P
-cd "$D/build"; [ -f build.ninja ] || "$D/src/configure" --target-list=arm-softmmu --without-default-features --enable-tcg --enable-system --enable-fdt=system --enable-pixman --enable-hmp --enable-slirp --enable-png
+# fdt: 'internal' builds libfdt from the pinned dtc wrap instead of asking the
+# host for libfdt-dev. D114 2026-12-29: smarty has the libfdt1 runtime only and
+# no sudo for the -dev package, and 'system' hard-fails there ("C shared or
+# static library 'fdt' not found"). Same libfdt code either way.
+cd "$D/build"; [ -f build.ninja ] || "$D/src/configure" --target-list=arm-softmmu --without-default-features --enable-tcg --enable-system --enable-fdt=internal --enable-pixman --enable-hmp --enable-slirp --enable-png
 ninja qemu-system-arm; ls -l qemu-system-arm

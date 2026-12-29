@@ -1,5 +1,45 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 03:55 PST run (Acked: none new — A-364 still latest; D114 DONE — N83's image boots to Sugar's first-boot wizard on the virtual XO-4)
+- git pull: up to date (b27c57e); no new mailbox notes since A-364 (acked 03:20); both workshop files unchanged.
+- **D114 DONE — the whole chain works on the virtual XO-4**: firmware → kernel → rootfs → Xorg → Sugar. The
+  image booted from USB (snapshot=on, saved copy untouched, sha re-verified 0409ce93...0cbb) and reached
+  Sugar's first-boot intro wizard (colour step, A-93), stable 90→300 s — the three PNGs byte-identical
+  (md5 da8e720c...), the wizard waits for input and none was given. 40 s screen black (display released at
+  ~5 s, FB empty in early boot). Report: d114-virtual-xo4-2026-12-29.md; evidence: d114-evidence-20261229/.
+- Setup on smarty, all under ~/xo4vm (nothing into the repo): q7c07.rom from dev.laptop.org (2,097,152 B, sha
+  6e394de4...bef6e7; the Wayback copy of the file is 404 — live URL used), QEMU 11.2.0 from download.qemu.org
+  (sha baae6eac...aded5 verified), mkfw.py "reset module at 0x90724b4", qemu-system-arm built (meson 1.13.1
+  via pipx, ninja -j8 shim, nice -n 10, setsid nohup).
+- **One script fix (committed):** mk-qemu.sh --enable-fdt=system → internal — smarty has the libfdt1 runtime
+  only, no -dev package, no sudo; 'system' hard-fails ("C shared or static library 'fdt' not found").
+  'internal' builds libfdt from the pinned dtc wrap — same code, no host dependency.
+- **Display-release fix measured on the virtual board:** xo4.c "display FROZEN (keeps the last picture) at
+  2093 ms" → "display live (shows what the computer draws) at 4929 ms" — the December bug and our
+  om-show-screen, both real. A-364's EC path is alive: 30 EC commands in the chip log (xo-power ↔ virtual EC).
+- First error lines (pasted in the report; all non-fatal, boot continued): M25P80 Read-ID unsupported ×17
+  (the virtual flash model lacks the command — the card's "chip the virtual board lacks" case: said so and
+  left it, per the card), l2x0 bad offsets ×6 (L2C private regs the model doesn't implement). Firmware
+  start-up complaints: no response to reset / no touchscreen / SD did not power up / no audio — documented
+  virtual-board gaps.
+- **Serial silence — explained, not a defect:** the XO-4 kernel cmdline comes from the appended DT (olpc.fth
+  passes nothing — "Arguments:" empty) and is console=ttyUSB0+tty0 — no UART console, no serial0/1 aliases in
+  the DTS ("the XO-4 has no internal serial"; the console is the USB null-modem, real hardware only). vm.py's
+  socket is the firmware's UART; chip log confirms zero kernel UART-register accesses. The console=ttyS0
+  string in olpc.fth is the XO-1 (x86) path. Kernel console on a VM would need a USB-serial device in xo4.c
+  or a bootargs override — flagged, not applied (rule 12).
+- Harness note: vm.py --klog grabbed the kernel's .rodata format strings, not the 6.18 runtime log (the trick
+  targets the 3.5.7 buffer layout; first klog line is the format string itself); d114.klog left out of evidence.
+- Flags (rule 12, reported not applied): (1) the image's DT bootargs still carry maxcpus=1 + clk_ignore_unused
+  — the DTS says "Remove once the XO-4 boots"; this virtual run is one such boot, real-hardware confirmation
+  is O10's (xo4.c logged "second core released" — an ICU register write; harmless here). (2) check-bootmedia.py
+  WANT flag from N83 still open. (3) mk-qemu.sh fdt fix committed with a why-comment; one-line revert if the
+  architect prefers 'system' where libfdt-dev exists.
+- .152: not touched this run (silent at 03:00; left to the owner per A-363 §2). /dev/ttyUSB0: not touched (A-364 §4).
+- No card writes, no locks, nothing deleted; guests A/B, the :2242 orphan and all pre-existing tmux sessions
+  untouched; the D114 VM exited by itself (vm.py stops after the last picture); QEMU build + firmware kept on
+  smarty for re-runs; the 2 GB image copy at ~/xo4vm/run/ is safe to delete.
+
 ## 2026-12-29 — 03:20 PST run (Acked: A-362, A-363, A-364; N67 core done — C client, 18/18 native suite; N83 image DONE, checks green)
 - Owner: .152 still silent (ping 100% loss at 03:00, no route to host); the cable is on the XO-4 now and the bench camera
   is black — per A-363 §2 both are left to the owner. K47 / D100 .152 run stay on hold.
@@ -177,28 +217,37 @@
   ~/n60-vm-run3-20261228. Remaining: item 2 re-run, 8, 3, 9.
 
 ## Resume here
-- **N83 is DONE** (03:05 PST): image beetx-v02-xo4.img 2,017,460,224 B, sha256 0409ce93...30cbb,
-  preserved as output/sdimage-xo4v02-974fb34/ (img + SHA256SUMS + BOOTFILES.sha256); all A-364 §3 checks
-  green; report n83-xo4-image-r2-2026-12-29.md; board N83 -> done. FLAG for the architect (rule 12,
-  reported not applied): check-bootmedia.py's WANT list is the dual-arch layout — 2 FAILs (bzimage/bzalt.xo1
-  absent) on the xo4-only stick the task's own recipe stages; every xo4-specific check passes. Options in
-  the report: (a) per-flavour WANT / --flavour flag, (b) xo4 stick also carries the XO-1 kernels.
-- **Next: D114** (XO-4 VM boot, needs N83's image — now available): tools/xo4-vm/ on smarty (README;
-  firmware q7c07.rom + QEMU 11.2.0 from public pages into ~/xo4vm, never the repo); start the image from
-  USB with snapshot=on; pictures at 40/90/180/300 s; how far: rootfs, login, Xorg, Sugar? A-361 §5: D114's
-  VM is allowed in the quiet time (2 threads at most). Then N82 (waits for the image — unblocked).
-- **N67 remainder** (doing, 974fb34): D26 nine-activity re-proof on a VM — the installed /usr/bin/
-  sugar-activity3 becomes the C client + sugar-activity3.py wrapper, invalidating the old D26 proof
-  (sugar-zygote.mk header); the .mk integration change is a separate step, re-run D26 after. Then K42 on
-  .152 (blocked: .152 down; K43 first). Suite: python3 tools/wp13-zygote/n67-native/test-n67.py (~2 min).
-- **.152**: silent at 03:00 (ping 100% loss). Null modem is on the XO-4 now (A-362) — no cable witness for
-  .152; network + camera only; if both silent, leave it to the owner (A-363 §2). D100 .152 run + K47 hold.
+- **D114 is DONE** (03:55 PST): N83's image boots to Sugar's first-boot intro wizard (colour step) on
+  the virtual XO-4 — firmware → kernel → rootfs → Xorg → Sugar, from USB, snapshot=on, saved image
+  untouched (sha re-verified). Display-release fix measured (FROZEN 2093 ms → live 4929 ms); 30 EC
+  commands (A-364's xo-power path alive); first errors M25P80 Read-ID ×17 + l2x0 bad offsets
+  (non-fatal virtual-chip gaps — said so and left it, per the card); serial silence explained (XO-4
+  cmdline is console=ttyUSB0+tty0, no UART console in the DT; vm.py's socket is the firmware's UART).
+  Report d114-virtual-xo4-2026-12-29.md; evidence d114-evidence-20261229/; board D114 -> done. One
+  script fix committed: mk-qemu.sh --enable-fdt=internal (smarty: libfdt1 runtime only, no sudo).
+  smarty ~/xo4vm/: QEMU 11.2.0 + firmware + image copy in run/ — re-run recipe in the report; the 2 GB
+  copy in run/ is safe to delete.
+- **Next: N67 remainder** (doing, 974fb34 — authoritative BUILD head): D26 nine-activity re-proof on
+  a VM — the installed /usr/bin/sugar-activity3 becomes the C client + sugar-activity3.py wrapper,
+  invalidating the old D26 proof (sugar-zygote.mk header); the .mk integration change is a separate
+  step, re-run D26 after. Then K42 on .152 (blocked: .152 down; K43 first). Suite: python3
+  tools/wp13-zygote/n67-native/test-n67.py (~2 min).
+- **N82 unblocked** (N60 done): docstring-skip evaluation — add patches/perf to v02next's patch path,
+  rebuild only python-gobject (python-gobject-dirclean, no FRESH=1), extend build.sh's
+  _quiet_docstrings check to v02next, then on a VM: Home 3× with / 3× without (first boot of each
+  excluded), idle memory, nine activities; keep if faster and nothing breaks.
+- **XO-4 real hardware = O10** (owner + architect): null-modem log to the architect, then N83's image
+  on a card when the architect says so. D114's virtual proof is in hand for that. Flag for the
+  architect (rule 12): the image's DT bootargs still carry maxcpus=1 + clk_ignore_unused — the DTS
+  says "Remove once the XO-4 boots"; real-hardware confirmation is O10's. check-bootmedia.py WANT
+  flag (N83) still open.
+- **.152**: silent at 03:00 (ping 100% loss); left to the owner (A-363 §2). Null modem is on the XO-4
+  now (A-362) — hands off /dev/ttyUSB0 (A-364 §4). D100 .152 run + K47/K48 + K42 + D112 all wait.
 - Guests still RUNNING: A=Alpha 169.254.46.1 :2246 ~/n46-vm-a, B=Bravo 169.254.46.2 :2247 ~/n46-vm-b.
-  Don't stop what you didn't start. smarty: ~12 pre-existing tmux sessions + the :2242 orphan; my N83 build
-  is FINISHED (nothing of mine running). /home ~238G free, ~16G RAM. Quiet time from noon PST (A-360):
-  no new builds after ~11:00; D114's VM allowed (2 threads, A-361 §5).
-- Order (A-364 + A-362 §3): N83 done -> D114 -> N82 -> desk tasks. D112 waits for the cable back (A-362 §3).
-  K45 .152-gated; K47/K48 HOLD (camera). No HOLD.
+  Don't stop what you didn't start. smarty: ~12 pre-existing tmux sessions + the :2242 orphan; nothing
+  of mine running (D114's VM exited by itself; the QEMU build finished). /home ~236G free. Quiet time
+  from noon PST (A-360): no new builds after ~11:00; VM runs allowed (2 threads, A-361 §5).
+- Order: N67 remainder (D26 re-proof) -> N82 -> desk tasks. No HOLD.
 
 ## 2026-12-28 — 18:55 PST run (N60 item 2 MET: 9/9 activities launch through the session zygote; item 6 direct child measured)
 - git pull: smarty 311c84d; no new architect notes (A-352 still latest; both workshop files unchanged since the 17:55 ack).
