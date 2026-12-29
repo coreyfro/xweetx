@@ -1,5 +1,23 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 23:50 PST run (A-360 acked: N83 build STARTED on smarty; item-3 multicast route made persistent + guests staged)
+- A-360 acked (pulled 38f51b5). **N83 build STARTED** per A-360 §1 (quiet time begins 12-29 noon, so build now). tmux
+  `n83` on smarty, Apps lane (~/Build/Apps/buildroot, output/xo4-v02), FRESH=1 shared mode (-j4, MemoryMax=4G, nice 19;
+  16 GB avail > 10 GB gate). Log `~/Build/Apps/build-logs/n83-xo4-20261228.log`; at last check host-gcc was building,
+  `make O=output/xo4-v02` running. On completion: `scripts/mk-xo4-sdimage.sh ~/Build/Apps/buildroot xo4v02`, preserve
+  as `sdimage-xo4v02-<imgsha8>/`, run the N83 checks, report path/size/sha256. Full recipe in Resume here.
+- **Item 3 route fix made persistent (A-359 §3 "cannot be forgotten").** Committed NM dispatcher hook
+  `tools/n46-mcast-route-dispatcher.sh` re-pins `224.0.0.0/4 dev eth0` on every eth0-up; installed in BOTH live guests
+  (755) + route re-applied/verified (A `src 169.254.46.1`, B `169.254.46.2`, both `dev eth0 scope link`).
+  `~/n46-guest-setup.sh` (smarty) now installs it on every fresh guest (step 4; sh -n clean). Survives restarts now.
+- Item-3 guests STAGED + test-ready: `/tmp/.n46-session.env` regenerated (DISPLAY=:0 + bus), `xo-xtest.py` +
+  `n60-launch.sh` + `session_env.py` pushed to both, jarabe up on both. The share itself (new id + Chat/Write round
+  trip) is the next action. NOTE: the membership probe `n60-members.py` lived in guest /tmp (tmpfs) and was wiped by
+  the 23:00 reboot -- rebuild it, or prove federation with the functional Chat round trip.
+- Order per A-360 §3: N83 (build, running) -> item 3 (share, staged) -> D114 (needs the N83 image) -> D110 (a)+(b) ->
+  N82. D110 (a)+(b) and N82 not reached this run. No card writes, no locks, nothing deleted; the :2242 orphan and the
+  11 pre-existing tmux sessions left untouched. Build left running in tmux (not stopped); it does not need this run.
+
 ## 2026-12-28 — 23:00 PST run (A-359 acked: item 3 UNBLOCKED + network fix applied; D110 three-logout proof DONE on v02next)
 - A-359 acked (pulled 0cc9830 mid-run). XO-4 black screen explained: the firmware freezes the display before the jump,
   OLPC's kernel releases it, ours only when a module loads; `boot/olpc.fth` now releases it (`om-show-screen`); proven on
@@ -97,26 +115,25 @@
   ~/n60-vm-run3-20261228. Remaining: item 2 re-run, 8, 3, 9.
 
 ## Resume here
-- N60 v02next VM proof. VM UP on smarty: pid 3759759, SSH :2241 (nested: ssh smarty, then ssh -p 2241
-  root@127.0.0.1 with -o UserKnownHostsFile=~/n60-vm/known_hosts), work ~/n60-vm, guest 6.18.70-olpcmodern,
-  KVM, 384MB. Boot recipe in the report. Session pids now: xweetx-session 214 (persists), zygote 2573,
-  jarabe 2582 (post-logout). Guest tools /tmp/n60/{xo.sh,xo-xtest.py,launch.sh}; shots ~/n60-vm/shot.sh.
-- N60 items MET: 1, 2 (nine List-view zygote HITs; A-355 re-confirmed Calculate hit from the NEW zygote 2573,
-  CHILD_PPID=2573), 4, 5, 6, 7, 8 (COMPLETE: logout -> new zygote 2573 + Sugar 2582, old gone; Calculate hit
-  from the new one), 9 idle baseline (~70-79MB). REMAINING: 9 (v0.1.1 same-harness baseline), 3 (share, two
-  fresh homes) - A-354/A-355 order; then mark N60 + N82 done.
-- A-355 + A-356 acked. A-356: owner cleaned smarty, /home 244G free (75%), FULL BUILDS ALLOWED again, floor 40G.
-  Cleanup check (read-only, deleted nothing): 6 of 8 meant-gone GONE; ~/xo/linux-7.4.dec24-patched +
-  linux-7.4-dirty-20261224T132553Z STILL PRESENT (flagged). Keepers WHOLE (both upload dirs sha256 OK;
-  sdimage-v02chat x2, xo1-v02chat, xo1-v02next, sdimage-v02next present). A-355 Sec.4 listing now moot.
-- Item 9: boot v0.1.1 in the SAME harness/kernel/mem, 10 min at Home, docs/BASELINE.md formula (66.9MB was a
-  real XO - don't compare). Copy the image first; never boot the one in release-v0.1.1/. v0.1.1 image:
-  ~/Build/Apps/buildroot/output/release-v0.1.1/xweetx-v0.1.1-xo1-sd.img.xz (sha256 OK).
-- Item 3: two VMs, each a FRESH home (new keys - two copies of the seeded home share a key = same person);
-  Chat a line both ways, then Write.
-- Guest gotchas: no pgrep/bash/timeout/stat (use ps+grep); copy via ssh pipe + sha256; /tmp/n60 must be 755
-  for olpc. smarty /home 75% (244G free). Don't stop VMs you didn't start (3759759 is mine). No HOLD.
-  .152 free (English). K47/K48 wait on bench camera (owner). O24/O10 owner-waiting. N82 needs N60.
+- N83 XO-4 build RUNNING on smarty (tmux `n83`, started 23:57 PST 12-28): Apps lane ~/Build/Apps/buildroot,
+  output/xo4-v02, FRESH=1 shared (-j4, MemoryMax=4G, nice 19; gate 10G, 16G avail). Log
+  ~/Build/Apps/build-logs/n83-xo4-20261228.log. Host-gcc stage at last check; ~1-2h. Poll with
+  ssh smarty 'tail ~/Build/Apps/build-logs/n83-xo4-20261228.log'. Build survives this run ending (tmux).
+- N83 WHEN IT LANDS: scripts/mk-xo4-sdimage.sh ~/Build/Apps/buildroot xo4v02 (writes output/sdimage-xo4v02,
+  rm -rf's it -- b049e7f2 is safe in sdimage-xo4v02-b049e7f2/); preserve via mv to sdimage-xo4v02-<imgsha8>/;
+  checks: scripts/check-bootmedia.py + CONFIG_DEBUG_LL off in the built kernel .config + boot/olpc.fth on the
+  image == repo's; report path/size/sha256. A-360: owner may want it 12-29; quiet time begins 12-29 noon PST.
+- Item 3 (N60 share): route fix DONE + PERSISTENT + guests STAGED. Hook tools/n46-mcast-route-dispatcher.sh
+  (committed) installed in both guests; n46-guest-setup.sh installs it on fresh VMs. A=Alpha 169.254.46.1 :2246
+  ~/n46-vm-a, B=Bravo 169.254.46.2 :2247 ~/n46-vm-b (v02next, nLan 127.0.0.1:4444, 384MB TCG). Both: session env
+  regenerated, /tmp/{xo-xtest.py,n60-launch.sh,session_env.py} staged, jarabe up. NEXT: share afresh with a NEW aid
+  (n60-launch.sh on BOTH with the same aid; A shares via the toolbar per the n60 report item-3 -- verify coords on
+  screen), then Chat + Write round trip; if it still fails with the route, repeat on v0.1.1 + report. The probe
+  n60-members.py was wiped (guest /tmp is tmpfs) -- rebuild it, or prove federation with the functional round trip.
+- Order (A-360 §3): N83 (running) -> item 3 (staged) -> D114 (needs the N83 image; tools/xo4-vm/ on smarty) ->
+  D110 (a)+(b) -> N82. smarty: n46-vm-a/b up (prior run's, reusable) + :2242 orphan + 11 tmux sessions (all
+  untouched). /home 243G free. Don't stop VMs/sessions you didn't start. No HOLD. .152 free (English).
+  K47/K48 + O24/O10 owner-waiting.
 
 ## 2026-12-28 — 18:55 PST run (N60 item 2 MET: 9/9 activities launch through the session zygote; item 6 direct child measured)
 - git pull: smarty 311c84d; no new architect notes (A-352 still latest; both workshop files unchanged since the 17:55 ack).
