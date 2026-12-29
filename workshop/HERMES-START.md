@@ -41,8 +41,8 @@ that time it no longer counts: remove the line. The owner can also hold .152 dir
 
 ## .152 doesn't answer: three witnesses before "down" (A-178, A-342)
 
-**Since 2026-12-29 the owner's null-modem cable is on the XO-4, not on .152 (A-362): two witnesses are left for .152, network and camera.** `tools/xo-up.py` knows. Don't open
-`/dev/ttyUSB0` until a note says the cable is back. What follows about the cable holds again then: it runs from agent's `/dev/ttyUSB0` to .152. The bench camera looks at .152's screen. No ping and no SSH only means
+**Since 2026-12-29 the owner's null-modem cable runs from agent's `/dev/ttyUSB0` to the XO-4, not to .152 (A-373): two witnesses are left for .152, network and camera.**
+`tools/xo-up.py` knows. What you see on the cable says nothing about .152. When a note says it is back on .152, this holds again: it runs from agent's `/dev/ttyUSB0` to .152. The bench camera looks at .152's screen. No ping and no SSH only means
 "no network". So, every time, in the same run:
 
 1. `tools/xo-up.py`: asks the network and listens on the cable; it types nothing. UP, NETWORK LOST or NO SIGN.
@@ -53,6 +53,19 @@ that time it no longer counts: remove the line. The owner can also hold .152 dir
    broker refuses Linux commands until it has seen the prompt. So always first: `tools/xo_serial_client.py run '' --until '[#$] *$'` (A-346).
 
 The status then names all three: network, cable, screen. Never only "unreachable".
+
+## The bench XO-4 (owner, 2026-12-29; A-373)
+
+One XO-4 is a bench machine: **only while it runs our system from the USB stick.** Its internal storage holds the owner's original OLPC system.
+
+1. **Gate, before every session, in the same command as the work:** the SSH greeting says dropbear, and `test "$(uname -m)" = armv7l && uname -r | grep -q olpcmodern &&
+   grep -q PARTUUID=4f4c5043-03 /proc/cmdline`. Anything else (OpenSSH greeting, another kernel): it runs the original. No login, no typing, say so.
+2. **On the cable** (`xo_serial_broker.py`): listening is always fine. Typing only when our kernel's lines or our prompt came last. **An `ok` prompt is the firmware: type nothing there, ever.** Any doubt: nothing, not even Enter.
+3. **Never:** its internal storage (our kernel has no driver for it: don't enable `&mmc3`, don't load one), firmware, `flash`, security commands, the RTC's memory (so no `xo-kernel try` here yet), raw writes to the stick.
+4. **Never switch it off:** nobody is there to switch it on. Restart only after a note says that `reboot` came back in front of the owner; then at most once per run, with the cable's log running.
+5. Key: agent's own public key in `/boot/sshkeys.pub`, as on .152. Until it is there, the image's public root password works (our bench cards only). `xo-lock` as on .152.
+6. Small changes on the stick (a config file, a module) are fine: keep the original beside it as `.orig`, and write it in the status. The fix itself goes into the repo.
+7. Serial logs, pictures and `dmesg` stay on the Pi: they can hold its serial number, MAC addresses and Wi-Fi names. Quote single lines without those.
 
 ## Writing the status (since A-318)
 
@@ -93,9 +106,9 @@ MACHINES
   (owner, 2026-12-19): you may delete older model files in smarty's `~/models-deactivated/`, nothing outside that folder.
   luthic (the owner's laptop) is never yours to touch.
 - 192.168.3.152 = xo1-sys, the bench XO-1 on our card, with the original OLPC OS 11.3 in its flash, never written.
-  Its null-modem cable is on the XO-4 since 2026-12-29 (A-362). No network? tools/xo-up.py, then the camera.
+  Its null-modem cable is on the XO-4 since 2026-12-29 (A-373). No network? tools/xo-up.py, then the camera.
 - 192.168.3.118: a second XO-1 on our v0.1 card, travelling with the owner (K30 waits for it). Its internal stock OS 8.2
-  is never logged in to or written. 192.168.3.65: stock-OS control, read-only. XO-4s: leave alone.
+  is never logged in to or written. 192.168.3.65: stock-OS control, read-only. XO-4s: leave alone, except the bench XO-4 (its own section above).
 
 EVERY RUN
 1. git pull. Read workshop/HERMES-START.md ("What to read, and what not"), workshop/HERMES-NEXT.md, and the top of your status.

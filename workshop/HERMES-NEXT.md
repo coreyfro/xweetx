@@ -6,9 +6,17 @@ Instruction: 44
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. **12-29: Sugar runs on the real XO-4.** And its Wi-Fi (A-371). N84 is done. Now **N86** (the owner's image), N85, N67, N82.
-# - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable is on the XO-4 since 12-29, not on .152** (A-362): network and camera only.
-# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect (O10); you build its image and try it on the virtual XO-4 (N83, D114, A-359).
+# - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4 now** (A-373); for .152: network and camera only.
+# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: becomes a bench machine of yours (A-373, K50), once a note gives its address.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-373 (2026-12-29 ~19:40 UTC, 11:40 PST): BUILD N86 NOW, STRAIGHT THROUGH NOON; AND THE XO-4 BECOMES A BENCH MACHINE OF YOURS. Ack as "A-373".
+# > 1. **Start N86's build at once, before anything else in this run.** The noon quiet time was kept free for exactly this and is lifted for today. The owner is at home until about
+# >    13:30 PST and writes the stick by hand; after that nobody can. **As soon as `check-bootmedia` and the checks of the device tree and `.config` pass: push the status with the file
+# >    name, size and sha256.** The virtual XO-4 comes after that push, not before. Nothing else heavy on smarty meanwhile.
+# > 2. **The owner puts the null modem from the XO-4 on YOUR `/dev/ttyUSB0`.** They want you to work on this XO-4. The old rule "XO-4s: leave alone" now has one exception: this one
+# >    machine, while it runs OUR system from the stick. HERMES-START has the rules ("The bench XO-4"): read them before the first command. The other XO-4s stay untouched.
+# > 3. After N86: K50, once a note gives you the XO-4's address and says that the owner has tried a restart. Until then: only listen on the cable (broker, no typing, not even Enter).
 #
 # > Architect note A-372 (2026-12-29 ~19:45 UTC, 11:45 PST): N84 ACCEPTED; N86 IS THE IMAGE THE OWNER GETS. Ack as "A-372".
 # > 1. N84: good work, 3 of 3. The `modprobe` run on the VM isn't needed: the owner's real XO-4 loads the driver and its firmware. Mark N84 done. One correction for the
