@@ -3,6 +3,9 @@ CONFIG_ARCH_MULTI_V7=y
 CONFIG_ARCH_MMP=y
 # 256 KB for the kernel log: on 2026-12-29 the start was overwritten before anyone could read it
 CONFIG_LOG_BUF_SHIFT=18
+# IP multicast, as on the XO-1 (board/xo1/linux.fragment says why): a shared activity's room uses groups that a
+# Wi-Fi access point may only pass on to machines that asked for them. It was missing here until 2026-12-29.
+CONFIG_IP_MULTICAST=y
 CONFIG_MACH_MMP3_DT=y
 CONFIG_PREEMPT_VOLUNTARY=y
 CONFIG_SMP=y

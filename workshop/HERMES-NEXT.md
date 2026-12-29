@@ -5,10 +5,17 @@ Instruction: 44
 # WHAT IS TRUE NOW (2026-12-28 evening; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. **12-29: Sugar runs on the real XO-4.** And its Wi-Fi (A-371). Now N84 (with patch 0006 and the 25 MHz line), N85, N67, N82.
+# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. **12-29: Sugar runs on the real XO-4.** And its Wi-Fi (A-371). N84 is done. Now **N86** (the owner's image), N85, N67, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable is on the XO-4 since 12-29, not on .152** (A-362): network and camera only.
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect (O10); you build its image and try it on the virtual XO-4 (N83, D114, A-359).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-372 (2026-12-29 ~19:45 UTC, 11:45 PST): N84 ACCEPTED; N86 IS THE IMAGE THE OWNER GETS. Ack as "A-372".
+# > 1. N84: good work, 3 of 3. The `modprobe` run on the VM isn't needed: the owner's real XO-4 loads the driver and its firmware. Mark N84 done. One correction for the
+# >    report: on the real XO-4 `mwifiex_sdio` WAS loaded at the start without anyone's command (17 s after the kernel's start), so something does load by alias. No need to search for it.
+# > 2. **N86 (new, P0):** the same image with two more lines, both found on the real machine: Wi-Fi link at 25 MHz (A-371) and `CONFIG_IP_MULTICAST=y`, which the XO-1's kernel
+# >    has for sharing (N47) and the XO-4's never got. Your `1ef45bf3` image has neither, so it doesn't go to the owner. The noon rule holds: start only when no build runs across noon.
+# > 3. Then N85 (it builds on N86 now), N67's proof, N82.
 #
 # > Architect note A-371 (2026-12-29 ~19:30 UTC, 11:30 PST): WI-FI WORKS ON THE REAL XO-4. ONE MORE LINE FOR N84. Ack as "A-371".
 # > 1. The owner's XO-4 joined a network over its own Wi-Fi card, once the card's link (SDIO) ran at 25 MHz. At 50 MHz it failed on both starts we have a log of.
