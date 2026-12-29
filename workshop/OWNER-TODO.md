@@ -28,7 +28,7 @@ Used .152 for this? Put its own card back afterwards.
 
 ## The XO-4 (O10)
 
-Recon 1 and 2 are done: our Linux's text appeared, and the timer that froze it is found. Next, **recon stick 3**: replace the two files in the stick's `boot` folder with the new ones from the chat, start the XO-4, film two minutes, take a photo of the last screen. The null modem at 115200 baud, if it's handy.
+Recon 1, 2 and 3 are done: **our Linux runs on it.** Send Claude the null modem's log in the chat (not in public: it can hold the serial number). Then the full image, when Claude says it is ready.
 
 Also: which XO has the slow keyboard, and is it slow at the firmware's `ok` prompt too? (D115)
 

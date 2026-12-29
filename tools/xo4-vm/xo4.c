@@ -59,7 +59,7 @@ struct XO4 {
     QemuConsole *con;
     qemu_irq twsi_irq, ec_irq, mux17;
     I2CBus *i2c[5], *dcon_bus; bitbang_i2c_interface dcon; bool rx[5];
-    uint8_t er[64], et[64], eq[64][2]; unsigned erh, erc, eth, etc, eqh, eqc; int ephase; bool eready; int edbg;
+    uint8_t er[64], et[64], eq[64][2]; unsigned erh, erc, eth, etc, eqh, eqc; int ephase; bool eready; int edbg; int estuck;
 };
 
 static void ec_go(XO4 *s);
@@ -300,7 +300,7 @@ static void ec_ack(XO4 *s)
 static uint32_t ec_read(XO4 *s, uint32_t a)
 {
     uint32_t cr1 = *R(s, 0x37004);
-    if (a == 8) return (s->etc < 16 ? 4 : 0) | (s->erc ? 8 : 0) | (s->etc <= ((cr1 >> 6) & 15) ? 0x20 : 0) | (s->erc >= ((cr1 >> 10) & 15) + 1 ? 0x40 : 0) | (((s->erc ? s->erc - 1 : 15) & 15) << 12) | ((s->etc & 15) << 8);
+    if (a == 8) return (s->estuck == 1 ? 0x10 : 0) | (s->etc < 16 ? 4 : 0) | (s->erc ? 8 : 0) | (s->etc <= ((cr1 >> 6) & 15) ? 0x20 : 0) | (s->erc >= ((cr1 >> 10) & 15) + 1 ? 0x40 : 0) | (((s->erc ? s->erc - 1 : 15) & 15) << 12) | ((s->etc & 15) << 8);
     if (a == 0x10) { uint8_t v = 0; if (s->erc) { v = s->er[s->erh]; s->erh = (s->erh + 1) % 64; s->erc--; } ec_irq(s); return v; }
     return *R(s, 0x37000 + a);
 }
@@ -308,10 +308,12 @@ static void ec_write(XO4 *s, uint32_t a, uint32_t v)
 {
     if (a == 0x10) { if (s->etc < 16) { s->et[(s->eth + s->etc) % 64] = v; s->etc++; } ec_irq(s); return; }
     *R(s, 0x37000 + a) = v;
-    if (a == 0 && !(v & 0x80)) { s->erc = s->etc = 0; s->ephase = 0; s->eready = true; }
+    /* Switching the port off keeps the FIFOs (Linux: "on MMP, flipping SSE doesn't empty the Tx FIFO"); the reset bit empties them. */
+    if (a == 0x2c && !s->estuck && getenv("XO4_EC_STUCK")) s->estuck = 1;    /* test fault: busy for ever, until a reset */
     ec_irq(s);
 }
 
+static void ec_reset(XO4 *s) { s->erc = s->etc = 0; s->ephase = 0; s->eready = true; if (s->estuck) s->estuck = 2; ec_irq(s); }
 static uint64_t io_read(void *o, hwaddr a, unsigned size)
 {
     XO4 *s = o; uint32_t w = a & ~3u, v;
@@ -338,6 +340,7 @@ static void io_write(void *o, hwaddr a, uint64_t val, unsigned size)
     if (w >= 0x14000 && w < 0x14100) { tm_write(s, w - 0x14000, v); return; }
     if (w >= 0x19000 && w < 0x19200) { gpio_write(s, w - 0x19000, v); return; }
     if (w >= 0x35000 && w < 0x35100) { ssp_write(s, w - 0x35000, v); return; }
+    if (w == 0x15058 && (v & 4)) ec_reset(s);
     if (w >= 0x37000 && w < 0x37100) { ec_write(s, w - 0x37000, v); return; }
     if (!(s->seen[w >> 2] & 2)) { s->seen[w >> 2] |= 2; qemu_log_mask(LOG_UNIMP, "xo4: first write %08x = %08x\n", (uint32_t)(IO_BASE + w), v); }
     *R(s, w) = v;

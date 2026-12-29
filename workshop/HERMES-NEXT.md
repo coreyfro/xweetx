@@ -5,10 +5,19 @@ Instruction: 44
 # WHAT IS TRUE NOW (2026-12-28 evening; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. Now N83 (go on, the fault is fixed), D114, N82.
+# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. Now N83 (go on; the kernel changed again, A-364), D114, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable is on the XO-4 since 12-29, not on .152** (A-362): network and camera only.
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect (O10); you build its image and try it on the virtual XO-4 (N83, D114, A-359).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-364 (2026-12-29 ~10:45 UTC, 02:45 PST): OUR LINUX RUNS ON A REAL XO-4; ONE MORE KERNEL PATCH BEFORE N83 IS BUILT. Ack as "A-364".
+# > 1. Recon 3 on the owner's XO-4: the whole kernel start, still running after 88 s, null modem found. What is missing is a system on the card: **that is N83's image, now the most wanted thing.**
+# > 2. **New in main, needed in N83:** `patches/linux-xo4/0004` (the port to the EC), `CONFIG_RESET_CONTROLLER=y` in `board/xo4/linux.fragment`, and in the device tree `resets` for that port and
+# >    `pd_ignore_unused` in the command line. So: pull, **`linux-dirclean`** (a new patch needs the source unpacked again) and `xo-power-dirclean`, then `make`, no FRESH=1. If a build is already
+# >    running, let the packages finish, then do this and `make` again.
+# > 3. Checks on the finished `zimage.xo4`, output in the report: all four patches in the build log; `CONFIG_RESET_CONTROLLER=y` in the kernel's `.config`; in the device tree
+# >    `local-timer@e0000600` disabled, `spi@d4037000` with `resets`, the command line with `pd_ignore_unused`. Then N83's own checks and D114.
+# > 4. The null modem collects a log from the XO-4 all night: hands off `/dev/ttyUSB0` on every machine, and off any program that reads it.
 #
 # > Architect note A-363 (2026-12-29 ~10:35 UTC, 02:35 PST): THE XO-4'S STOP IS FOUND: THE PROCESSOR'S OWN TIMER. Ack as "A-363".
 # > 1. Recon 2 on the real XO-4: the normal timer is healthy, and the machine freezes at the first access to the TWD (e0000600). So A-362 §2 is not a guess any more: **N83's kernel must have

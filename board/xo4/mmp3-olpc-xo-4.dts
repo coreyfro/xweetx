@@ -60,7 +60,7 @@
 			format = "r5g6b5";
 			/*
 			 * No clocks property for the first boots: simpledrm would defer until the
-			 * clock driver binds them. clk_ignore_unused (bootargs) keeps the firmware's
+			 * clock driver binds them. clk_ignore_unused pd_ignore_unused (bootargs) keeps the firmware's
 			 * display clocks running instead. Restore: <&soc_clocks MMP2_CLK_DISP0_LCDC>,
 			 * <&soc_clocks MMP2_CLK_DISP0>.
 			 */
@@ -430,6 +430,7 @@
 &ssp3 {
 	#address-cells = <0>;
 	spi-slave;
+	resets = <&soc_clocks MMP2_CLK_SSP2>;	/* the port's reset, as the firmware uses it: APBC 0x58 bit 2 */
 	status = "okay";
 	ready-gpios = <&gpio 113 GPIO_ACTIVE_HIGH>;	/* [OFW] ack-gpios, [RECON] gpio-113 "olpc-ec-1.75 ACK" */
 

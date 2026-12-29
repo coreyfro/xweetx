@@ -1,0 +1,174 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH 4/4] spi: pxa2xx, olpc-xo175-ec: recover a stuck link to the EC
+
+On a real XO-4 (2026-12-29) the port to the embedded controller stays busy
+(SSSR.BSY) from the start. The driver then polls it for 2 * loops_per_jiffy
+reads, about 3.2 s, with the processor to itself, fails with "Flush failed",
+and the EC driver queues the same transfer again, for ever. With one
+processor the whole machine stands still for 3.2 s at a time.
+
+In target mode the other side drives the clock, so waiting can't end a
+half-done frame, and on MMP switching the port off doesn't empty its FIFOs.
+The firmware pulses the port's reset in the APB clock unit before using it
+(ofw: dev/olpc/kb3700/spicmd.fth, ssp3-clk-on) and waits for the clock
+synchronization bit after enabling it. Do both, use the reset again when a
+flush fails, poll for milliseconds instead of seconds, and let the EC driver
+give up after ten failures in a row.
+
+Tested in tools/xo4-vm with and without XO4_EC_STUCK=1. Not yet on hardware.
+
+---
+--- a/drivers/platform/olpc/olpc-xo175-ec.c
++++ b/drivers/platform/olpc/olpc-xo175-ec.c
+@@ -191,6 +191,8 @@
+ 
+ #define LOG_BUF_SIZE		128
+ 
++#define EC_MAX_FAILURES		10
++
+ #define PM_WAKEUP_TIME		1000
+ 
+ #define EC_ALL_EVENTS		GENMASK(15, 0)
+@@ -219,6 +221,10 @@
+ struct olpc_xo175_ec {
+ 	bool suspended;
+ 
++	/* Failed transfers in a row; after EC_MAX_FAILURES we stop trying. */
++	int failures;
++	bool dead;
++
+ 	/* SPI related stuff. */
+ 	struct spi_device *spi;
+ 	struct spi_transfer xfer;
+@@ -319,11 +325,19 @@
+ 		}
+ 		spin_unlock_irqrestore(&priv->cmd_state_lock, flags);
+ 
+-		if (ret != -EINTR)
+-			olpc_xo175_ec_read_packet(priv);
++		if (ret == -EINTR)
++			return;
++
++		if (++priv->failures >= EC_MAX_FAILURES) {
++			dev_err(dev, "no working link to the EC, giving up\n");
++			priv->dead = true;
++			return;
++		}
++		olpc_xo175_ec_read_packet(priv);
+ 
+ 		return;
+ 	}
++	priv->failures = 0;
+ 
+ 	channel = priv->rx_buf.resp.channel;
+ 	byte = priv->rx_buf.resp.byte;
+@@ -486,6 +500,9 @@
+ 		return -EOVERFLOW;
+ 	}
+ 
++	if (priv->dead)
++		return -EIO;
++
+ 	/* Suspending in the middle of an EC command hoses things badly! */
+ 	if (WARN_ON(priv->suspended))
+ 		return -EBUSY;
+--- a/drivers/spi/spi-pxa2xx.c
++++ b/drivers/spi/spi-pxa2xx.c
+@@ -21,6 +21,7 @@
+ #include <linux/module.h>
+ #include <linux/pm_runtime.h>
+ #include <linux/property.h>
++#include <linux/reset.h>
+ #include <linux/slab.h>
+ #include <linux/types.h>
+ 
+@@ -460,6 +461,10 @@
+ {
+ 	unsigned long limit = loops_per_jiffy << 1;
+ 
++	/* In target mode the other side drives the clock: BSY may never clear. */
++	if (spi_controller_is_target(drv_data->controller))
++		limit = 10000;
++
+ 	do {
+ 		while (read_SSSR_bits(drv_data, SSSR_RNE))
+ 			pxa2xx_spi_read(drv_data, SSDR);
+@@ -469,6 +474,19 @@
+ 	return limit;
+ }
+ 
++/* The only way to drop a half-done frame, or what the firmware left in the FIFOs. */
++static void pxa2xx_spi_pulse_reset(struct driver_data *drv_data)
++{
++	if (!drv_data->rst)
++		return;
++
++	reset_control_assert(drv_data->rst);
++	udelay(10);
++	reset_control_deassert(drv_data->rst);
++	udelay(10);
++	pxa2xx_spi_write(drv_data, SSPSP, 0);
++}
++
+ static void pxa2xx_spi_off(struct driver_data *drv_data)
+ {
+ 	/* On MMP, disabling SSE seems to corrupt the Rx FIFO */
+@@ -957,8 +975,13 @@
+ 
+ 	/* Setup the transfer state based on the type of transfer */
+ 	if (pxa2xx_spi_flush(drv_data) == 0) {
+-		dev_err(&spi->dev, "Flush failed\n");
+-		return -EIO;
++		dev_err(&spi->dev, "Flush failed, SSSR %08x SSCR0 %08x SSCR1 %08x\n",
++			pxa2xx_spi_read(drv_data, SSSR),
++			pxa2xx_spi_read(drv_data, SSCR0),
++			pxa2xx_spi_read(drv_data, SSCR1));
++		if (!drv_data->rst)
++			return -EIO;
++		pxa2xx_spi_pulse_reset(drv_data);
+ 	}
+ 	drv_data->tx = (void *)transfer->tx_buf;
+ 	drv_data->tx_end = drv_data->tx + transfer->len;
+@@ -1069,6 +1092,14 @@
+ 	}
+ 
+ 	if (spi_controller_is_target(controller)) {
++		int n = 10000;
++
++		/* The settings have to reach the external clock's side first. */
++		while (is_mmp2_ssp(drv_data) && read_SSSR_bits(drv_data, SSSR_CSS) && --n)
++			cpu_relax();
++		if (!n)
++			dev_warn_ratelimited(&spi->dev, "clock not synchronized\n");
++
+ 		while (drv_data->write(drv_data))
+ 			;
+ 		if (drv_data->gpiod_ready) {
+@@ -1359,6 +1390,15 @@
+ 	if (status)
+ 		goto out_error_dma_irq_alloc;
+ 
++	if (platform_info->is_target) {
++		drv_data->rst = devm_reset_control_get_optional_exclusive(dev, NULL);
++		if (IS_ERR(drv_data->rst)) {
++			status = PTR_ERR(drv_data->rst);
++			goto out_error_clock_enabled;
++		}
++		pxa2xx_spi_pulse_reset(drv_data);
++	}
++
+ 	controller->max_speed_hz = clk_get_rate(ssp->clk);
+ 	/*
+ 	 * Set minimum speed for all other platforms than Intel Quark which is
+--- a/drivers/spi/spi-pxa2xx.h
++++ b/drivers/spi/spi-pxa2xx.h
+@@ -74,6 +74,9 @@
+ 
+ 	/* Optional slave FIFO ready signal */
+ 	struct gpio_desc *gpiod_ready;
++
++	/* Optional reset, used in target mode */
++	struct reset_control *rst;
+ };
+ 
+ static inline u32 pxa2xx_spi_read(const struct driver_data *drv_data, u32 reg)

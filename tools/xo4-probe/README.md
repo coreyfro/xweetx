@@ -36,6 +36,11 @@ first access to the TWD at e0000600: touching it stops the machine for good. So 
 
 **Recon 3** (`timer-check.patch`, `olpc-recon3.fth`) doesn't touch the TWD (its node is disabled in the kit's device tree) and names each step, also the SCU next to it. `xo_break=3` is gone.
 
+**Recon 3's answer (same night): our Linux 6.18 runs on a real XO-4.** It got through its whole start and was still running after 88 s ("XO SUMMARY 3", 25 ticks); the display,
+the timer, USB and an FTDI null modem (`ttyUSB0`) work. The stick holds no system, so it waits for one. New fault: the port to the EC stays busy, "Flush failed" every 3.2 s, and
+the machine stands still for that long each time. `patches/linux-xo4/0004` should cure it: proven on the virtual XO-4 only. Not known yet: SD card, keyboard, touch, Wi-Fi, sound,
+the second processor, the normal screen driver (simpledrm, switched off in the kit).
+
 ## Reading the photo
 
 | Photo shows | Meaning |
