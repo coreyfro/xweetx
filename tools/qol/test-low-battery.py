@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Native test of patches/v0.2/sugar3/0013 (Sugar 0.121 battery.py == 0.122). Needs Ubuntu 24.04 sugar-session, xvfb.
+# Or in a VM of the image itself, as olpc with the session's DISPLAY: python3 test-low-battery.py /usr/share/sugar/extensions/deviceicon/battery.py
 # Usage: xvfb-run -a python3.12 tools/qol/test-low-battery.py PATH/TO/extensions/deviceicon/battery.py
 # Native test of the patched low-battery logic (Sugar 0.121 = 0.122 battery.py).
 import sys, time, importlib.util

@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Native test of patches/v0.2/sugar-toolkit-gtk3/0001 and
 # patches/v0.2/sugar3/0015 (XO-1 search+frame keys bound by keycode again,
-# D96). Usage:
+# D96). Both patches are ON HOLD (A-339): an image WITHOUT them gives 15/23, and
+# that is right (A-353). It says nothing about the udev rule the v0.2 image has
+# instead; that one is checked in a VM with `sendkey compose` (A-341). Usage:
 #   python3 tools/qol/test-d96-xo1-keys.py \
 #       PATH/TO/jarabe/view/keyhandler.py PATH/TO/sugar3/eggaccelerators.c
 # Needs gcc, pkg-config (gtk+-3.0 x11 xtst) and xvfb-run; runs on the build

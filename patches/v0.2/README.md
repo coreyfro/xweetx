@@ -37,6 +37,6 @@ lands in the `sugar3` package of the v0.2 image and in nothing else.
 `tools/qol/test-d96-xo1-keys.py` covers both D96 patches: it parses the shipped `keyhandler.py` table, compiles
 the image's own `eggaccelerators.c` and checks every accelerator under Xvfb, then grabs and synthesises a real
 key. It needs gcc, `pkg-config gtk+-3.0 x11 xtst` and `xvfb-run`; the command line is in the D96 report.
-Run it after any change to either patch.
+Run it after any change to either patch. An image without them, like `v02next`, gives 15/23; that is right (A-353).
 
 Not run on hardware yet — O23 (K34) and O24 are the hardware checks.

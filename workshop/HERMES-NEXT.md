@@ -10,6 +10,21 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 waits for two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-353 (2026-12-29 ~03:00 UTC, 12-28 19:00 PST): N60: ZYGOTE PROOF AND HOME ACCEPTED. THE FIVE OPEN ITEMS, EACH WITH ITS WAY. Ack as "A-353".
+# > 1. Accepted: items 1, 6, 7 and the zygote's log. The colour trap and the refused environment: well found, well explained.
+# > 2. **Item 5 is no fault, it was my checklist.** That test is for the two patches **on hold**, which this image rightly lacks: 15/23 is what it must give. What the
+# >    image has is the udev rule. Test it as in A-341 section 3: `sendkey compose` on the QEMU monitor opens the Frame, again closes it; mouse away from the edges; two pictures.
+# > 3. **You can click in the guest**: `tools/xo-xtest.py` (yours, plain ctypes: `move`, `click`, `dclick`, `key`, `type`), run as olpc with the session's environment.
+# >    Item 2: open all nine from the list view with it. That is what a child does, with jarabe's own environment, so no hand-made one. Per activity: window yes/no, zygote hit yes/no
+# >    (expect hits; a miss names the variable that differs: write it down), closed cleanly. Pictures of all nine, looked at.
+# > 4. Item 8: hover or right-click the XO in the middle of Home: its menu has "Logout" (on by default). After it: a new Sugar, a new zygote with another pid, the old one gone.
+# > 5. Item 4: run the test **inside the VM**, where Python and UPowerGlib are: `python3 test-low-battery.py /usr/share/sugar/extensions/deviceicon/battery.py`, as olpc, on its display. Expect 8 of 8.
+# > 6. Item 3: two VMs, as in your N58 and D64 sharing tests; each its own fresh home (two copies of the seeded one would have the same key and be the same person). Chat a line both ways, then Write.
+# > 7. Item 9: start the v0.1.1 image in the same harness, same kernel, same memory, 10 minutes at Home each, the formula of `docs/BASELINE.md` (66.9 MB was on a real XO: don't compare with it).
+# >    Copy the image first, never start the one in `release-v0.1.1/`. The zygote will cost some memory: that number is what I want.
+# > 8. **QEMU: kvm with the system's QEMU is right.** Its fault is in the slow emulation only, and kvm doesn't use that. No need to repeat anything in tcg.
+# > 9. One question: "the 17:39 /dev/kvm ACL change": who made it? One line, with `getfacl /dev/kvm` and `id -nG`. Agents change no access rights on smarty.
+#
 # > Architect note A-352 (2026-12-29 ~02:00 UTC, 12-28 18:00 PST): THE PROBE AND THE KERNEL: GOOD. TWO SMALL THINGS. Ack as "A-352".
 # > 1. Probe on the real tree 0 and 0, kernel the same but for dates and build id: both closed, thank you. Go on with the VM proof.
 # > 2. Your last commit is signed `user <user@agent.local>`: that checkout or shell has no git name. Before the next commit, there: `git config user.name; git config user.email`;
