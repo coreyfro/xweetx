@@ -1,20 +1,18 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
-## 2026-12-29 — 14:50 PST run (A-376 §4 DONE — .152's xo-log saved+verified, up since Dec 28 19:22 UTC, the 02:04 question answered; no new notes; D100 card run next)
-- **A-376 §4 done** (report `workshop/reports/a376-s4-dot152-xolog-2026-12-29.md`): all five
-  `/var/lib/xo-log/messages*` on the Pi in `workshop/reports/d100-evidence/` (untracked,
-  §7 hygiene); the four rotated files sha256-identical to the card; live `messages` refetched 14:32.
-- **Uptime:** up 1 day 3:08 at 14:31 PST → booted Dec 28 19:22:47 UTC (11:22 PST), one boot,
-  none since; kernel 6.18.70-olpcmodern (the Dec 23 build).
-- **02:04 answered, both readings:** 02:04 UTC = routine avahi noise only, machine idle.
-  02:04 PST = log silent: .152's only link (asix USB-Ethernet) failed 21:39 PST 12-28
-  (`-110` + phy WARNING — **D112's bug, third occurrence**); Wi-Fi link-local only; chronyd
-  lost all sources 00:13 PST; the null-modem cable left .152 at 01:55 PST (now on the XO-4,
-  A-373). Replugged 09:52 PST → back on the network since; no asix failure since. Up but
-  unreachable overnight — no reboot, no panic.
-- **D112 note:** a ~12 h overnight bench outage the unbind/bind cure would have prevented.
-- Status trimmed per A-376 §5: the 10:20 entry moved to history (newest six kept).
-- **Next:** D100's .152 card run (Sugar up pid 905, lock free; owner-check first), then N85.
+## 2026-12-29 — 14:50 PST run (A-376 §4 DONE + D100 DONE — .152's xo-log saved+verified, 02:04 answered; card run: Calculate 8.67 s, Write 10.85 s READY→MAPPED; no new notes)
+- **A-376 §4 done** (`workshop/reports/a376-s4-dot152-xolog-2026-12-29.md`): all five `.152`
+  xo-logs saved to the Pi (untracked, §7), sha256-verified; up since Dec 28 19:22 UTC, one boot.
+- **02:04 answered:** 02:04 UTC = routine avahi noise. 02:04 PST = log silent: the asix Ethernet
+  failed 21:39 PST 12-28 (**D112's bug, third occurrence**), Wi-Fi link-local only, chronyd lost
+  all sources, the cable left .152 01:55 PST (now on the XO-4); replugged 09:52 PST → back since.
+- **D100 done** (`workshop/reports/d100-card-run-2026-12-29.md`): card run on .152, zygote 0.3-a268 —
+  Calculate 8.67 s, Write 10.85 s READY→MAPPED, both inside the ~15 s; x11=0 dbus=0; largest: own
+  ctor ~4 s both, Write imports 2.49 s, icon-theme ~0.9 s, datastore-write ~0.4 s (waiting).
+  Options in report §5 (rule 12: nothing changed). Board → done, archived.
+- Status trimmed per A-376 §5: 10:20 entry → history (newest six kept).
+- **Next: N85** (XO-4 SMP image — A-375 order): DTS edit + smarty build + VM proof. Not started
+  this run on purpose: 1.5–3 h job, A-376 §2 wants the commit in the same run — next run starts it fresh.
 
 ## 2026-12-29 — 14:25 PST (K50 DONE — real XO-4 looked at, reading only: it runs N84 (682999d); battery full+stable, Wi-Fi good (0% loss, 3.4 MB/s copies), six input devices, sound broken at probe, announces itself as xo-2; /proc/net/igmp absent — N84 predates IP_MULTICAST; K50 → done)
 - **K50 done, reading only** (A-379): the machine is **192.168.3.53** (resolved from
@@ -127,11 +125,14 @@
   sets a cutoff (P3). Next: N85 (SMP image — a build, after the noon quiet window), then N67's proof, then N82.
 
 ## Resume here
-- **A-376 §4 DONE** (14:50 entry + report). **K50 DONE**, **N87 DONE** — do NOT rebuild
-  either unless the architect reopens them.
-- **Next: D100's .152 card run** (`tools/d100/d100-card.sh`; stage the five tools from the
-  Pi first; owner-check + lock before; VM rehearsal PASSED). Nothing that reboots .152
-  (A-378's spirit). Then **N85** (the next BUILD task); N81 needs N86 + N85.
+- **A-376 §4 DONE** and **D100 DONE** (14:50 entry + both reports). **K50 DONE**, **N87
+  DONE** — do NOT rebuild those unless the architect reopens them.
+- **Next: N85** (the XO-4 SMP image — A-375's order: N86 ✓, N87 ✓, N85 next): remove
+  `maxcpus=1` from `XO_BOOTARGS` in `board/xo4/mmp3-olpc-xo-4.dts`, build
+  `sdimage-xo4v02smp-<commit>` on smarty (shared mode, -j4, 4 GB scope), prove on the
+  virtual XO-4 (two processors in /proc/cpuinfo, Home, Calculate, Shutdown, three
+  starts). Start it at the beginning of a run — the commit must land in the same run
+  (A-376 §2). Then N67's D26 re-proof, N82, N81.
 - **.152:** UP, our system, Sugar running (pid 905), lock free; Ethernet is its only link
   (Wi-Fi link-local); no ttyUSB (cable on the XO-4). D112's asix bug struck overnight
   12-28 (~12 h offline), replugged 09:52 PST — watch for a fourth occurrence.
