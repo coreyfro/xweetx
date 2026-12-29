@@ -19,7 +19,7 @@ after 5 s, fall through to the next method.
 ---
 --- a/drivers/platform/olpc/olpc-xo175-ec.c
 +++ b/drivers/platform/olpc/olpc-xo175-ec.c
-@@ -589,6 +589,33 @@
+@@ -589,6 +589,43 @@
  	}
  }
  
@@ -32,9 +32,8 @@ after 5 s, fall through to the next method.
 + * The EC cuts power on its own; if it hasn't after a few seconds, fall through
 + * to whatever comes next.
 + */
-+static int olpc_xo175_ec_sys_off_prepare(struct sys_off_data *data)
++static int olpc_xo175_ec_sys_off(bool restart)
 +{
-+	bool restart = data->mode == SYS_OFF_MODE_RESTART_PREPARE;
 +	int ret;
 +
 +	ret = olpc_ec_cmd(restart ? CMD_POWER_CYCLE : CMD_POWER_OFF,
@@ -50,22 +49,33 @@ after 5 s, fall through to the next method.
 +	return NOTIFY_DONE;
 +}
 +
++/* One callback each: data->mode is the reboot mode, not the kind of sys-off */
++static int olpc_xo175_ec_restart_prepare(struct sys_off_data *data)
++{
++	return olpc_xo175_ec_sys_off(true);
++}
++
++static int olpc_xo175_ec_power_off_prepare(struct sys_off_data *data)
++{
++	return olpc_xo175_ec_sys_off(false);
++}
++
  static int __maybe_unused olpc_xo175_ec_suspend(struct device *dev)
  {
  	struct olpc_xo175_ec *priv = dev_get_drvdata(dev);
-@@ -718,6 +745,18 @@
+@@ -718,6 +755,18 @@
  	if (pm_power_off == NULL)
  		pm_power_off = olpc_xo175_ec_power_off;
  
 +	ret = devm_register_sys_off_handler(&spi->dev,
 +					    SYS_OFF_MODE_RESTART_PREPARE,
 +					    SYS_OFF_PRIO_FIRMWARE,
-+					    olpc_xo175_ec_sys_off_prepare, priv);
++					    olpc_xo175_ec_restart_prepare, priv);
 +	if (!ret)
 +		ret = devm_register_sys_off_handler(&spi->dev,
 +					    SYS_OFF_MODE_POWER_OFF_PREPARE,
 +					    SYS_OFF_PRIO_FIRMWARE,
-+					    olpc_xo175_ec_sys_off_prepare, priv);
++					    olpc_xo175_ec_power_off_prepare, priv);
 +	if (ret)
 +		dev_warn(&spi->dev, "no EC restart/power-off: %d\n", ret);
 +

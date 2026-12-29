@@ -1,0 +1,178 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH 8/10] clk: mmp: switch on the audio island of the MMP3
+
+The MMP3's audio island needs more than the MMP2's: separate switches for its
+core and its SRAM, an SRAM repair, and its own AXI/APB resets and clocks
+(APMU 0x164, 0x1e4, 0x240). Without them its registers must not be touched.
+Use the sequence of OLPC's Open Firmware for the XO-4.
+
+---
+--- a/drivers/clk/mmp/clk-of-mmp2.c
++++ b/drivers/clk/mmp/clk-of-mmp2.c
+@@ -500,10 +500,16 @@
+ 	}
+ 	pxa_unit->pd_data.num_domains++;
+ 
+-	pxa_unit->pm_domains[MMP2_POWER_DOMAIN_AUDIO]
+-		= mmp_pm_domain_register("audio",
+-			pxa_unit->apmu_base + APMU_AUDIO,
+-			0x600, 0x2, 0, 0, &audio_lock);
++	if (pxa_unit->model == CLK_MODEL_MMP3) {
++		pxa_unit->pm_domains[MMP2_POWER_DOMAIN_AUDIO]
++			= mmp3_audio_pm_domain_register(pxa_unit->apmu_base,
++				&audio_lock);
++	} else {
++		pxa_unit->pm_domains[MMP2_POWER_DOMAIN_AUDIO]
++			= mmp_pm_domain_register("audio",
++				pxa_unit->apmu_base + APMU_AUDIO,
++				0x600, 0x2, 0, 0, &audio_lock);
++	}
+ 	pxa_unit->pd_data.num_domains++;
+ 
+ 	if (pxa_unit->model == CLK_MODEL_MMP3) {
+--- a/drivers/clk/mmp/pwr-island.c
++++ b/drivers/clk/mmp/pwr-island.c
+@@ -5,6 +5,8 @@
+  * Copyright (C) 2020 Lubomir Rintel <lkundrak@v3.sk>
+  */
+ 
++#include <linux/delay.h>
++#include <linux/iopoll.h>
+ #include <linux/pm_domain.h>
+ #include <linux/slab.h>
+ #include <linux/io.h>
+@@ -112,4 +114,124 @@
+ 	pm_genpd_init(&pm_domain->genpd, NULL, true);
+ 
+ 	return &pm_domain->genpd;
++}
++
++/*
++ * The audio island of the MMP3 has separate switches for its core and SRAM,
++ * and its own AXI/APB clocks and resets. The sequence is the one OLPC's Open
++ * Firmware uses on the XO-4 (cpu/arm/mmp2/pmua.fth, audio-island-on/off).
++ */
++#define APMU_AUDIO_CLK_RES		0x10c
++#define   AUDIO_POWER_ON1		BIT(9)
++#define   AUDIO_POWER_ON2		BIT(10)
++#define   AUDIO_ISOLATION_OFF		BIT(8)
++#define   AUDIO_SRAM_REPAIR		BIT(2)	/* clears itself when done */
++#define APMU_AUDIO_DSA			0x164
++#define   AUDIO_DSA_AXI_RESET_OFF	BIT(0)
++#define   AUDIO_DSA_AXI_CLOCK		BIT(1)
++#define   AUDIO_DSA_APB_RESET_OFF	BIT(2)
++#define   AUDIO_DSA_APB_CLOCK		BIT(3)
++#define APMU_ISLD_DSPA_CTRL		0x1e4
++#define   ISLD_DSPA_DUMMY_CLOCK		BIT(4)
++#define APMU_AUDIO_SRAM_PWR		0x240
++#define   AUDIO_SRAM_ON1		BIT(0)
++#define   AUDIO_SRAM_ON2		BIT(1)
++#define   AUDIO_CORE_ON1		BIT(2)
++#define   AUDIO_CORE_ON2		BIT(3)
++
++static void mmp3_audio_set(void __iomem *reg, u32 bits)
++{
++	writel(readl(reg) | bits, reg);
++	udelay(10);
++}
++
++static void mmp3_audio_clear(void __iomem *reg, u32 bits)
++{
++	writel(readl(reg) & ~bits, reg);
++}
++
++static int mmp3_audio_power_on(struct generic_pm_domain *genpd)
++{
++	struct mmp_pm_domain *pm_domain = to_mmp_pm_domain(genpd);
++	void __iomem *apmu = pm_domain->reg;
++	unsigned long flags;
++	u32 val;
++	int ret;
++
++	spin_lock_irqsave(pm_domain->lock, flags);
++
++	mmp3_audio_set(apmu + APMU_AUDIO_CLK_RES, AUDIO_POWER_ON1);
++	mmp3_audio_set(apmu + APMU_AUDIO_CLK_RES, AUDIO_POWER_ON2);
++	mmp3_audio_set(apmu + APMU_AUDIO_SRAM_PWR, AUDIO_SRAM_ON1);
++	mmp3_audio_set(apmu + APMU_AUDIO_SRAM_PWR, AUDIO_SRAM_ON2);
++	mmp3_audio_set(apmu + APMU_AUDIO_SRAM_PWR, AUDIO_CORE_ON1);
++	mmp3_audio_set(apmu + APMU_AUDIO_SRAM_PWR, AUDIO_CORE_ON2);
++	mmp3_audio_set(apmu + APMU_AUDIO_CLK_RES, AUDIO_ISOLATION_OFF);
++
++	mmp3_audio_set(apmu + APMU_AUDIO_CLK_RES, AUDIO_SRAM_REPAIR);
++	ret = readl_poll_timeout_atomic(apmu + APMU_AUDIO_CLK_RES, val,
++					!(val & AUDIO_SRAM_REPAIR), 10, 2000);
++
++	mmp3_audio_set(apmu + APMU_AUDIO_DSA, AUDIO_DSA_AXI_RESET_OFF);
++	mmp3_audio_set(apmu + APMU_AUDIO_DSA, AUDIO_DSA_APB_RESET_OFF);
++
++	/* Clock the SRAMs once */
++	mmp3_audio_set(apmu + APMU_ISLD_DSPA_CTRL, ISLD_DSPA_DUMMY_CLOCK);
++	udelay(250);
++	mmp3_audio_clear(apmu + APMU_ISLD_DSPA_CTRL, ISLD_DSPA_DUMMY_CLOCK);
++
++	/* Needed before any register of the island is touched */
++	mmp3_audio_set(apmu + APMU_AUDIO_DSA, AUDIO_DSA_AXI_CLOCK);
++	mmp3_audio_set(apmu + APMU_AUDIO_DSA, AUDIO_DSA_APB_CLOCK);
++
++	spin_unlock_irqrestore(pm_domain->lock, flags);
++
++	if (ret)
++		pr_warn("mmp3-audio: the SRAM repair didn't finish\n");
++
++	return 0;
++}
++
++static int mmp3_audio_power_off(struct generic_pm_domain *genpd)
++{
++	struct mmp_pm_domain *pm_domain = to_mmp_pm_domain(genpd);
++	void __iomem *apmu = pm_domain->reg;
++	unsigned long flags;
++
++	spin_lock_irqsave(pm_domain->lock, flags);
++
++	mmp3_audio_clear(apmu + APMU_AUDIO_DSA,
++			 AUDIO_DSA_AXI_CLOCK | AUDIO_DSA_APB_CLOCK);
++	mmp3_audio_clear(apmu + APMU_AUDIO_DSA,
++			 AUDIO_DSA_AXI_RESET_OFF | AUDIO_DSA_APB_RESET_OFF);
++	mmp3_audio_clear(apmu + APMU_AUDIO_CLK_RES, AUDIO_ISOLATION_OFF);
++	mmp3_audio_clear(apmu + APMU_AUDIO_SRAM_PWR,
++			 AUDIO_CORE_ON1 | AUDIO_CORE_ON2);
++	mmp3_audio_clear(apmu + APMU_AUDIO_SRAM_PWR,
++			 AUDIO_SRAM_ON1 | AUDIO_SRAM_ON2);
++	mmp3_audio_clear(apmu + APMU_AUDIO_CLK_RES,
++			 AUDIO_POWER_ON1 | AUDIO_POWER_ON2);
++
++	spin_unlock_irqrestore(pm_domain->lock, flags);
++
++	return 0;
++}
++
++struct generic_pm_domain *mmp3_audio_pm_domain_register(void __iomem *apmu_base,
++		spinlock_t *lock)
++{
++	struct mmp_pm_domain *pm_domain;
++
++	pm_domain = kzalloc(sizeof(*pm_domain), GFP_KERNEL);
++	if (!pm_domain)
++		return ERR_PTR(-ENOMEM);
++
++	pm_domain->reg = apmu_base;
++	pm_domain->lock = lock;
++	pm_domain->genpd.name = "audio";
++	pm_domain->genpd.power_on = mmp3_audio_power_on;
++	pm_domain->genpd.power_off = mmp3_audio_power_off;
++	pm_genpd_init(&pm_domain->genpd, NULL, true);
++
++	return &pm_domain->genpd;
+ }
+--- a/drivers/clk/mmp/clk.h
++++ b/drivers/clk/mmp/clk.h
+@@ -257,5 +257,7 @@
+ 		void __iomem *reg,
+ 		u32 power_on, u32 reset, u32 clock_enable,
+ 		unsigned int flags, spinlock_t *lock);
++struct generic_pm_domain *mmp3_audio_pm_domain_register(void __iomem *apmu_base,
++		spinlock_t *lock);
+ 
+ #endif

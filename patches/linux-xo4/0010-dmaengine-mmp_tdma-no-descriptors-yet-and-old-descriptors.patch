@@ -1,0 +1,39 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH 10/10] dmaengine: mmp_tdma: handle a channel without descriptors
+
+ALSA asks for the position when a PCM is closed, also if hw_params() failed or
+nothing was ever played. tdmac->desc_arr is NULL then:
+
+  mmp_tdma_tx_status from __snd_dmaengine_pcm_close+0x4c/0xd4
+  snd_dmaengine_pcm_close from snd_soc_component_close+0x48/0x7c
+
+(seen on the emulated XO-4, 6.18.70). Report position 0.
+
+Also, every prep_dma_cyclic() allocates descriptors from the audio SRAM and
+only the last ones are freed, so each stop and start of a stream loses some.
+Free the old ones first; the channel is stopped at that point.
+
+---
+--- a/drivers/dma/mmp_tdma.c
++++ b/drivers/dma/mmp_tdma.c
+@@ -303,6 +303,10 @@
+ {
+ 	size_t reg;
+ 
++	/* Nothing prepared since the channel was requested */
++	if (!tdmac->desc_arr)
++		return 0;
++
+ 	if (tdmac->idx == 0) {
+ 		reg = __raw_readl(tdmac->reg_base + TDSAR);
+ 		reg -= tdmac->desc_arr[0].src_addr;
+@@ -446,6 +450,9 @@
+ 		goto err_out;
+ 	}
+ 
++	/* Prepared before, and stopped: don't lose the old descriptors */
++	mmp_tdma_free_descriptor(tdmac);
++
+ 	tdmac->status = DMA_IN_PROGRESS;
+ 	tdmac->desc_num = num_periods;
+ 	desc = mmp_tdma_alloc_descriptor(tdmac);

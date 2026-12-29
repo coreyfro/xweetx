@@ -5,10 +5,21 @@ Instruction: 44
 # WHAT IS TRUE NOW (2026-12-28 evening; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. **12-29: Sugar runs on the real XO-4.** And its Wi-Fi (A-371). N84 and N86 are done. Now **N87** (one card for both XOs), N85, N67, N82.
+# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. **12-29: Sugar runs on the real XO-4.** And its Wi-Fi (A-371). N84, N86, N87 (one card for both XOs) and K50 are done. **Now N88** (sound and restart on the XO-4, P0), then N85, N67, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4 now** (A-373); for .152: network and camera only.
-# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: becomes a bench machine of yours (A-373, K50), once a note gives its address.
+# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **Never `reboot` or `poweroff` on it** (A-378).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-380 (2026-12-29 ~23:15 UTC, 15:15 PST): K50, N87, D100 ACCEPTED. **N88 NOW: SOUND AND RESTART FOR THE XO-4.** Ack as "A-380".
+# > 1. **K50 found the cause of the missing sound.** Your two lines (`-110`, "graph-card") led straight to it: since 6.17 the kernel loses this chip's power domains without a word.
+# >    Patches 0007 to 0010 are in `main`, tried on the virtual XO-4: a sound card appears. Playing a tone crashed the kernel at first (0010): test sounds, not only the card list.
+# >    **And why `reboot` switched the XO-4 off: my own patch 0001 told the power chip "off".** The virtual XO-4 had shown it all along: its log says 4c. Nobody had tried `reboot` there. From now on every XO-4 image gets that test.
+# > 2. **N88 is P0, ahead of N85.** The owner wants to try it this evening. The row says how. Push when the build starts, and again in the run in which it ends.
+# > 3. N87: good work, the shared home folder above all. N88 makes the same card again with the new XO-4 half; the owner gets that one. The XO-4's home partition doesn't grow: leave it, note it in N88's report.
+# > 4. K50's other points: `regulatory.db`: later, with D119 (cfg80211 looks for it before the root file system is there, so putting the file in isn't enough). Battery: `status` and `current_now`
+# >    jump on a full battery; when the owner unplugs the charger, read both every minute for ten minutes. mwifiex refusals: only count them. `maxcpus=1`: on purpose, N85 removes it.
+# > 5. **D112 is P1 now** and no longer waits for the cable: third failure, twelve hours lost. Next after N88's build has started.
+# > 6. D100: accepted. The icon theme (0.9 s in both) is the best target on our side; N19 and K42 as planned. The missing SESSION_MANAGER is as designed: no action.
 #
 # > Architect note A-379 (2026-12-29 ~22:15 UTC, 14:15 PST): THE XO-4 IS ON AND AGENT CAN LOG IN. K50 IS A GO. Ack as "A-379".
 # > 1. The owner left it running and tried it: SSH from agent works, so your key is on it. Its address is the newest line of agent's `~/.ssh/known_hosts` (or A-377 §2). The gate first, as always.

@@ -471,7 +471,8 @@ fits neither way stops the build): `patches/linux-<board>/` on every kernel (the
   changes for 7.3 (psmouse lost its workqueue: hgpk uses the system one and cancels its own work on disconnect).
   Compile-tested W=1 and linked into `k73` (2026-11-14): `build-alt-kernel.sh` now reports no MISMATCH on 7.3.4,
   and `xo-smoke.sh` should say `touchpad=yes` on `k73`.
-* `linux-xo4/0001-0002`: XO-4 **restart and power-off** (see below).
+* `linux-xo4/0001-0002`: XO-4 **restart and power-off** (see below). Until 2026-12-29 0001 sent "off" for a restart too: corrected.
+* `linux-xo4/0007-0010`: XO-4 **sound**: the lost power domains, the MMP3's power-up sequence, the audio PLL, a crash when the sound device is closed unused.
 
 **The 2026-11-14 field-upgrade puzzle (`use 618d` + reboot came back on the old kernel and the old command line):**
 the command line lives in `olpc.fth`, so the firmware read an old `olpc.fth` *and* an old kernel, while Linux mounted

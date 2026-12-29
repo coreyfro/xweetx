@@ -1,0 +1,71 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH 7/10] clk: mmp: mmp2: add the power domains after the genpd bus exists
+
+The clock driver adds its power domain provider from of_clk_init(). Since the
+genpd core got a provider bus (between v6.16 and v6.17),
+of_genpd_add_provider_onecell() returns -ENODEV until that bus is registered
+in a core_initcall. The return value isn't looked at, so the domains (GPU,
+audio, camera) silently never appear, and every device in one of them fails to
+probe with -110 once the deferred probe timeout is over:
+
+  mmp2-audio-clock c0ffdc30.clocks: probe with driver mmp2-audio-clock failed with error -110
+
+(seen on an OLPC XO-4, MMP3, Linux 6.18.70). Remember the provider and add it
+from a postcore_initcall, before any device is created.
+
+---
+--- a/drivers/clk/mmp/clk-of-mmp2.c
++++ b/drivers/clk/mmp/clk-of-mmp2.c
+@@ -13,6 +13,8 @@
+ #include <linux/io.h>
+ #include <linux/delay.h>
+ #include <linux/err.h>
++#include <linux/init.h>
++#include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/clk.h>
+ 
+@@ -477,7 +479,11 @@
+ 	mmp_clk_reset_register(np, cells, nr_resets);
+ }
+ 
+-static void mmp2_pm_domain_init(struct device_node *np,
++/* Filled in by mmp2_pm_domain_init(), used by mmp2_pm_domain_provider_init() */
++static struct device_node *mmp2_pd_np __initdata;
++static struct genpd_onecell_data *mmp2_pd_data __initdata;
++
++static void __init mmp2_pm_domain_init(struct device_node *np,
+ 				struct mmp2_clk_unit *pxa_unit)
+ {
+ 	if (pxa_unit->model == CLK_MODEL_MMP3) {
+@@ -509,8 +515,29 @@
+ 	}
+ 
+ 	pxa_unit->pd_data.domains = pxa_unit->pm_domains;
+-	of_genpd_add_provider_onecell(np, &pxa_unit->pd_data);
++	mmp2_pd_np = of_node_get(np);
++	mmp2_pd_data = &pxa_unit->pd_data;
++}
++
++/*
++ * The clocks are set up from of_clk_init(), long before the genpd provider bus
++ * exists (core_initcall), and a provider can't be added before that.
++ */
++static int __init mmp2_pm_domain_provider_init(void)
++{
++	int ret;
++
++	if (!mmp2_pd_np)
++		return 0;
++
++	ret = of_genpd_add_provider_onecell(mmp2_pd_np, mmp2_pd_data);
++	if (ret)
++		pr_err("%pOF: can't add the power domains: %d\n", mmp2_pd_np, ret);
++	of_node_put(mmp2_pd_np);
++
++	return ret;
+ }
++postcore_initcall(mmp2_pm_domain_provider_init);
+ 
+ static void __init mmp2_clk_init(struct device_node *np)
+ {

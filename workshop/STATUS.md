@@ -14,6 +14,11 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 | **Later** | Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-29, 15:15 PST: why the XO-4 had no sound.** A fault in Linux itself: since version 6.17 it silently loses this chip's power switches, so the sound part never got power. Fixed; on the virtual XO-4 a sound card
+  appears. Whether one hears it, only the real one can say. **`reboot` switched your XO-4 off because of a mistake in our own patch**: it told the power chip "off" instead of "restart". Corrected. Both come in the next image (N88).
+- **12-29, 14:20 PST: Hermes checked the real XO-4 over the network, reading only.** Wi-Fi comes up by itself, no lost packets, 3.4 MB/s; battery full; touchscreen, touchpad and keyboard are recognised; **the repeating fault in the
+  link to the power chip is gone** (zero lines).
+- **12-29, 14:00 PST: one SD card image for both XOs is built** (N87). On both virtual machines it starts Home, and the home folder moves from one to the other with name and colours. 3.4 GB, fits a 4 GB card. The next one also has the two fixes above.
 - **12-29, about 11:10 PST: Wi-Fi works on the real XO-4.** It joined the owner's home network with the XO-4's own Wi-Fi card. The link between card and processor
   was too fast: at 50 MHz the card failed on both logged starts, at 25 MHz it works (one start so far, set by hand). The next image (N84) has the slower speed built in.
 - **12-29, about 10:10 PST: from the XO-4 the owner sees another XO on the network.** Most likely through a USB network adapter: at that moment the XO-4 had no Wi-Fi. Whether a shared activity works between them is not known yet.

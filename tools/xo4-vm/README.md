@@ -44,5 +44,7 @@ white and closes again; the missing graphics chip is the likely reason, not chec
 - The processor is a Cortex-A9 with the PJ4B's number. It lacks the iWMMXt instructions; the old 3.5.7 kernel announces them
   to its programs, so that kernel needs `XO4_POKE=628b80=e1a00000,628b88=e1a00000` (hides the announcement in memory only).
 - The EC works since 2026-12-29 (switching the port off no longer empties its FIFOs, as on the real chip). "timeout in STATE 3" was command 18, which the model left without an answer: fixed. After it, and sometimes at the start, came "timeout in STATE 1": a bug in the kernel's driver, fixed by `patches/linux-xo4/0005`. With the old driver the full system did not switch off (D117).
+- Switch-off and restart look the same here: the emulator ends. **`NAME.log` tells them apart: EC command 4c = off, 4b = restart.** On 12-29 that line showed why `reboot` switched the real XO-4 off.
+- Sound: a card appears and takes a tone, but there is no sound chip, so `rt5631` errors are normal.
 - `XO4_EC_STUCK=1` in the environment makes the EC's port busy until it is reset. A kernel without `patches/linux-xo4/0004` then shows what the real XO-4 showed: "Flush failed" every 3 s.
 - A chip register that is missing here reads 0. `NAME.log` lists every one touched for the first time.

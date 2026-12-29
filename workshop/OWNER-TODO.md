@@ -30,18 +30,17 @@ Used .152 for this? Put its own card back afterwards.
 
 Recon 1, 2 and 3 are done: **our Linux runs on it.** Send Claude the null modem's log in the chat (not in public: it can hold the serial number). 
 
-**Then the full image: ready since 12-29.** **12-29: it runs on your XO-4!** Still to try: touch, the touchpad, Wi-Fi, an activity with sound. Send Claude the log of that start. The new image (808a862, below) has Wi-Fi by itself, and should also read the battery, restart and switch off.
+**The full image runs on it since 12-29**, with Wi-Fi by itself. **The next one (N88) is one card for both XOs, with sound and a `reboot` that restarts.** Claude tells you its name when it is built.
+Keep the USB stick you have now as it is: it works. Write the new image to an SD card or a second stick (4 GB or more).
 
-1. Get it from smarty (on your laptop, with your name on smarty in place of NAME; 2 GB):
-   `scp NAME@192.168.3.142:Build/Apps/buildroot/output/sdimage-xo4v02-808a862/XO4-sugar-808a862.img ~/Downloads/`
-2. Write it with balenaEtcher to a **USB stick** of 4 GB or more; everything on the stick is lost. USB rather than SD, because the XO-4 has already started our Linux from USB.
-3. No SD card in the XO-4. Stick in, null modem in, log running. Switch on and film.
-4. Text should appear, then Sugar: about a minute and a half on the virtual one. Give it five minutes. No Sugar? Photo of the last screen, and the log.
-5. Sugar there? Try touch, the touchpad and the keyboard, go on to Home, open one activity.
+1. New card in, stick out. Switch on. Sugar there?
+2. Sound, in Terminal: `espeak-ng -w /tmp/h.wav "hello" && aplay /tmp/h.wav`
+3. `su`, password `olpc`, then `reboot`. Does it come back by itself?
+4. Touch, the touchpad, and Chat with the other XO.
 
 Nothing in it writes to the XO-4's own storage.
 
-The slow keyboard (D115): the next image has a test for it. In Terminal: `su`, password `olpc`, then `xo-keytest`, and tap one key 20 times. Send Claude the result.
+The slow keyboard (D115): there is a test for it. In Terminal: `su`, password `olpc`, then `xo-keytest`, and tap one key 20 times. Send Claude the result.
 
 When you are finished with the null modem there: put it back on .152 and tell Claude, because Hermes needs it for D112.
 
