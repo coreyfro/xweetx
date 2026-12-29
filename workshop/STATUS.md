@@ -14,7 +14,7 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 | **Later** | Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
-- **12-29, about 10:10 PST: from the XO-4 the owner sees another XO on the network.** Which XO, and whether a shared activity works between them, is not known yet.
+- **12-29, about 10:10 PST: from the XO-4 the owner sees another XO on the network.** Most likely through a USB network adapter: the XO-4 has no Wi-Fi yet (the card is found, no network device appears). Whether a shared activity works between them is not known yet.
 - **12-29, about 09:50 PST: Sugar runs on the real XO-4.** Linux 6.18.70, our own build, from a USB stick: the first question, Home, Terminal, the keyboard. The repeating fault in the link to the power chip
   has its root cause now: a bug in Linux's own driver, fixed (patch 0006) and proven on the virtual XO-4, which shows the real machine's error line exactly. The next image has it (N84).
 - **12-29: our Linux 6.18 runs on your real XO-4.** Three recon sticks in one night: the first brought the text to the screen, the second found the timer that froze the machine, the third got through
