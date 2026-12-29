@@ -1,17 +1,18 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
-## 2026-12-28 — 20:50 PST run (N60 item 8 COMPLETE per A-355; A-355 acked; disk listing done)
-- Item 8 logout (028d85f): Logout at (740,550) hover-verified; old zygote 241 + jarabe 249 GONE, new zygote
-  2573 + jarabe 2582; xweetx-session 214 persists (214->214); new session at Home clean. Zygote PRELOAD 264, a268.
-- A-355 item 2 MET ("a hit from the new one"): List view (btn 1200,30) -> Calculate (83,89) -> "zygote hit,
-  child pid 3034", CHILD_PPID=2573 = the NEW zygote. Window confirmed open, closed clean (3034 GONE). Item 2 closed.
-- A-355 acked. (Architect Logout coord 710,548; I measured 740,550 - same row, mine worked.) Sec.4 disk READ-ONLY done.
-- Sec.4 disk (nothing deleted, no new build): open tasks need xo1-v02next+sdimage (item 3), release-v0.1.1 (item 9),
-  host tree (N82). Superseded, architect picks: xo1-v02chat 27G, xo4-v02 25G, ~20 sdimage-v02chat ~17G, older v0.1.x.
+## 2026-12-28 — 20:50 PST run (N60 item 8 COMPLETE; A-355 + A-356 acked; smarty cleanup verified)
+- Item 8 COMPLETE: Logout (740,550) hover-verified -> old zygote 241 + jarabe 249 GONE, new zygote 2573 +
+  jarabe 2582; xweetx-session 214 persists (214->214); new session at Home. A-355 re-check: Calculate from
+  List view (83,89) -> "zygote hit, child pid 3034", CHILD_PPID=2573 (NEW zygote) = hit from the new one, closed.
+- A-356 acked: owner cleaned smarty, /home 74G -> 244G free (75%); full builds allowed again; floor stays 40G.
+  Read-only check (deleted nothing): 6 of 8 meant-gone GONE; ~/xo/linux-7.4.dec24-patched + linux-7.4-dirty-
+  20261224T132553Z STILL PRESENT (flagged, not deleted). Keepers WHOLE: release-v0.1-upload sha256 5/5 OK;
+  release-v0.1.1-upload (nested in release-v0.1.1/) sha256 6/6 OK; sdimage-v02chat x2 (2.0G .img each),
+  xo1-v02chat, xo1-v02next, sdimage-v02next present with images. du ~/xo/buildroot/output in the report.
 - Baseline flag: old dbus peripherals orphaned at logout (ppid 1), new session duplicated them; old core exited.
-- VM up (3759759, :2241, no reboot). smarty /home 74G free (floor 40G). Nothing deleted, no locks, no card writes.
+- VM up (3759759, :2241, no reboot). Nothing deleted, no locks, no card writes.
 - Next: item 9 (v0.1.1 baseline, copy image first, never boot release-v0.1.1/), then item 3 (share, two fresh
-  homes), then N60 + N82 done. No new full build until disk settled (A-355 Sec.4).
+  homes), then N60 + N82 done. Full builds allowed again (A-356).
 
 ## 2026-12-28 — 20:15 PST run (A-353 item 2 MET; A-354 acked — items 2/4/5 accepted; order now 8, 9, 3)
 - Item 2 MET (A-353 §3): all nine opened from the List view via xo-xtest.py as olpc in jarabe's own env; each a zygote
@@ -52,15 +53,17 @@
   CHILD_PPID=2573), 4, 5, 6, 7, 8 (COMPLETE: logout -> new zygote 2573 + Sugar 2582, old gone; Calculate hit
   from the new one), 9 idle baseline (~70-79MB). REMAINING: 9 (v0.1.1 same-harness baseline), 3 (share, two
   fresh homes) - A-354/A-355 order; then mark N60 + N82 done.
-- A-355 acked. Sec.4 disk listing DONE (read-only, nothing deleted, no new build until the architect settles
-  it): full du + per-task needs in the report. Open tasks need xo1-v02next+sdimage (item 3), release-v0.1.1
-  (item 9), host tree (N82). Superseded (architect picks): xo1-v02chat 27G, xo4-v02 25G, ~20 sdimage-v02chat.
+- A-355 + A-356 acked. A-356: owner cleaned smarty, /home 244G free (75%), FULL BUILDS ALLOWED again, floor 40G.
+  Cleanup check (read-only, deleted nothing): 6 of 8 meant-gone GONE; ~/xo/linux-7.4.dec24-patched +
+  linux-7.4-dirty-20261224T132553Z STILL PRESENT (flagged). Keepers WHOLE (both upload dirs sha256 OK;
+  sdimage-v02chat x2, xo1-v02chat, xo1-v02next, sdimage-v02next present). A-355 Sec.4 listing now moot.
 - Item 9: boot v0.1.1 in the SAME harness/kernel/mem, 10 min at Home, docs/BASELINE.md formula (66.9MB was a
-  real XO - don't compare). Copy the image first; never boot the one in release-v0.1.1/.
+  real XO - don't compare). Copy the image first; never boot the one in release-v0.1.1/. v0.1.1 image:
+  ~/Build/Apps/buildroot/output/release-v0.1.1/xweetx-v0.1.1-xo1-sd.img.xz (sha256 OK).
 - Item 3: two VMs, each a FRESH home (new keys - two copies of the seeded home share a key = same person);
   Chat a line both ways, then Write.
 - Guest gotchas: no pgrep/bash/timeout/stat (use ps+grep); copy via ssh pipe + sha256; /tmp/n60 must be 755
-  for olpc. smarty /home 93% (74G free, floor 40G). Don't stop VMs you didn't start (3759759 is mine). No HOLD.
+  for olpc. smarty /home 75% (244G free). Don't stop VMs you didn't start (3759759 is mine). No HOLD.
   .152 free (English). K47/K48 wait on bench camera (owner). O24/O10 owner-waiting. N82 needs N60.
 
 ## 2026-12-28 — 18:55 PST run (N60 item 2 MET: 9/9 activities launch through the session zygote; item 6 direct child measured)
