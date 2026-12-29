@@ -1,10 +1,10 @@
-\ XWEETX XO-4 recon stick 2 (2026-12-29). Reads and prints only; writes to no storage and changes no setting.
+\ XWEETX XO-4 recon stick 3 (2026-12-29). Reads and prints only; writes to no storage and changes no setting.
 \ Every line runs under "try", so a word this firmware does not know cannot stop the rest.
 \ Finding the stick and starting the file are the same words as in boot/olpc.fth, which this XO-4 has run.
 : try  ( $ -- )  ['] evaluate catch  if  2drop ."  (not known)" cr  then  ;
 " no-page" try
 " visible unfreeze" try
-cr ." XWEETX XO-4 recon 2" cr
+cr ." XWEETX XO-4 recon 3" cr
 " .rom cr" try
 " dev /openprom .properties dend" try
 " dev /memory .properties dend" try
