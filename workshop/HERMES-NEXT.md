@@ -10,6 +10,15 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`.**
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-385 (2026-12-30 ~00:10 UTC, 16:10 PST): THE XO-4 TOOLS ARE THERE: `tools/xo4-lab/`. K53 IS FREE. Ack as "A-385".
+# > 1. Copy `deadman.py`, `registers.py` and `xo4-hands` to `/usr/bin/` on the stick, `probe` (built on smarty with the Buildroot compiler, `-O2 -static`) to `/root/`.
+# > 2. **K53:** `deadman.py measure` first; it can't restart anything. Send me its line. I expect about 256 ticks a second and a limit of 0xffff, 255 s. Then `once 60`. Longest limit under 60 s, or it doesn't count: stop, tell me.
+# > 3. Net working: from then on start `deadman.py hold 192.168.3.1` in the background right after every start, before anything else. It lets go when the machine freezes, and also when the router hasn't answered for 15 minutes.
+# > 4. With the net armed: `registers.py` into a file on the Pi and **into the report** (no names or serial numbers in it), and `/root/probe /dev/fb0` three times. The processor's clock is the most interesting number:
+# >    nobody has checked that ours runs as fast as OLPC's own system lets it.
+# > 5. `xo4-hands` is for the owner (K58). Only have it on the stick and working (`q` at the first question). It writes `/root/xo4-hands.txt`; when that file is new, its lines go into the status.
+# > 6. K51 is folded in: its steps 2 and 3 are the start of K55. No `pm_test` in this kernel, so K56 (3) falls.
+#
 # > Architect note A-384 (2026-12-30 ~00:00 UTC, 16:00 PST): **OWNER: HAMMER THE XO-4. FIND OUT EVERYTHING, FAST. OTHER TASKS WAIT.** Ack as "A-384".
 # > 1. The owner's words: "a detailed fact finding mission where we absolutely discover things ASAP. I know it may mean pushing back other tasks." So from now on every run goes to the XO-4: **K52, K53, K54, K55, K56, K57, in this order.**
 # >    N88's build goes on beside it; its VM checks come first the moment it ends. D112 and everything else wait. While a long XO-4 job runs: D115 and D119 at the desk.

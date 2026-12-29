@@ -26,21 +26,20 @@ Used .152 for this? Put its own card back afterwards.
 - **Do you have an Arduino Mega?** The Butiá robot board is built around one.
 - **Is .118 back from its trip?** Switch it on, on the same Wi-Fi as .152, and Hermes tests sharing between two real XOs (K30).
 
-## The XO-4 (O10)
+## The XO-4: ten minutes with your fingers (K58)
 
-**The full image runs on it since 12-29**, with Wi-Fi by itself. **The next one (N88) is one card for both XOs, with sound and a `reboot` that restarts.** Claude tells you its name when it is built.
-Keep the USB stick you have now as it is: it works. Write the new image to an SD card or a second stick (4 GB or more).
+Hermes is finding out everything else by itself. When you are home, on the XO-4, in Terminal:
 
-1. New card in, stick out. Switch on. Sugar there?
-2. Sound, in Terminal: `espeak-ng -w /tmp/h.wav "hello" && aplay /tmp/h.wav`
-3. `su`, password `olpc`, then `reboot`. Does it come back by itself? (From a distance it did, on 12-29.)
-4. Touch, the touchpad, and Chat with the other XO.
+1. `su`, password `olpc`
+2. `xo4-hands`
+3. Do what it says. Enter starts a step, `s` skips it, `q` ends.
+4. Tell Claude "hands done".
 
-Nothing in it writes to the XO-4's own storage.
+If the screen is dark or frozen when you come home: press the power button once, and tell Claude.
 
-The slow keyboard (D115): there is a test for it. In Terminal: `su`, password `olpc`, then `xo-keytest`, and tap one key 20 times. Send Claude the result.
+**Later, with the next card (N88):** one card for both XOs, with sound and a `reboot` that restarts. Claude tells you its name. Your USB stick stays as it is until then.
 
-When you are finished with the null modem there: put it back on .152 and tell Claude, because Hermes needs it for D112.
+When the null modem isn't needed there any more, it goes back to .152 (for D112).
 
 ## To send, one at a time (agents never send)
 

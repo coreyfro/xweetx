@@ -1,0 +1,253 @@
+#!/usr/bin/python3
+"""Ten minutes that need fingers. On the XO-4, in Terminal:
+
+    su                  (password: olpc)
+    xo4-hands
+
+It asks for one thing after the other. Enter starts a step, s and Enter skips
+it, q and Enter ends. It notes times, positions and switches, and only while a
+step runs. Never which letters you type. The result goes to
+/root/xo4-hands.txt; nothing is sent anywhere.
+"""
+import glob
+import os
+import random
+import select
+import struct
+import subprocess
+import sys
+import termios
+import time
+
+EVENT = struct.Struct('@LLHHi')
+KEY, ABSOLUTE, SWITCH = 1, 3, 5         # kinds of events
+TOUCH_X, TOUCH_Y, TOUCH_ID = 0x35, 0x36, 0x39
+LID, TABLET = 0, 1
+BATTERY = '/sys/class/power_supply/'
+RESULT = '/root/xo4-hands.txt'
+
+
+def say(text=''):
+    print(text, flush=True)
+
+
+def note(text):
+    say('   ' + text)
+    with open(RESULT, 'a') as f:
+        f.write(text + '\n')
+
+
+class Inputs:
+    """All input devices whose name contains one of WORDS."""
+
+    def __init__(self, *words):
+        self.files = {}
+        for path in sorted(glob.glob('/sys/class/input/event*/device/name')):
+            with open(path) as f:
+                name = f.read().strip()
+            if any(word in name.lower() for word in words):
+                device = '/dev/input/' + path.split('/')[4]
+                self.files[os.open(device, os.O_RDONLY | os.O_NONBLOCK)] = name
+
+    def events(self, seconds):
+        """Yield (time, device, kind, code, value) for SECONDS."""
+        end = time.time() + seconds
+        while time.time() < end:
+            ready = select.select(list(self.files), [], [],
+                                  max(0, end - time.time()))[0]
+            for fd in ready:
+                data = os.read(fd, EVENT.size * 64)
+                for sec, usec, kind, code, value in EVENT.iter_unpack(data):
+                    yield (sec + usec / 1e6, self.files[fd], kind, code, value)
+
+    def close(self):
+        for fd in self.files:
+            os.close(fd)
+
+
+def wait_for(inputs, seconds, wanted):
+    """Return the time of the first event for which WANTED says yes."""
+    for when, _, kind, code, value in inputs.events(seconds):
+        if wanted(kind, code, value):
+            return when
+    return None
+
+
+def reaction(inputs, what):
+    """How long from GO to the first sign, five times."""
+    times = []
+    for _ in range(5):
+        say('   wait...')
+        for _ in inputs.events(random.uniform(1.5, 3.5)):
+            pass                                # forget what came too early
+        start = time.time()
+        say('   GO!  %s, and hold it' % what)
+        when = wait_for(inputs, 4, lambda kind, _, value:
+                        kind == KEY and value == 1)
+        times.append('nothing' if when is None
+                     else '%d ms' % ((when - start) * 1000))
+        say('   ' + times[-1] + '   let go')
+        for _ in inputs.events(1.5):
+            pass
+    return ', '.join(times)
+
+
+def keyboard():
+    """The keyboard: does a key arrive when it goes down, or much later?
+    When GO appears, press the letter A at once and hold it. Five times."""
+    inputs = Inputs('keyboard')
+    note('key after GO: ' + reaction(inputs, 'press A'))
+    inputs.close()
+
+
+def button():
+    """The same with the left button under the touchpad. This shows how fast
+    you are, so that we can take it off the keyboard's time."""
+    inputs = Inputs('touchpad', 'fingersensing', 'mouse')
+    note('touchpad button after GO: ' + reaction(inputs, 'press the button'))
+    inputs.close()
+
+
+def light_taps():
+    """Now tap A twenty times, quick and light, as when typing."""
+    inputs = Inputs('keyboard')
+    down = [when for when, _, kind, _, value in inputs.events(12)
+            if kind == KEY and value == 1]
+    note('light taps that arrived: %d of 20' % len(down))
+    inputs.close()
+
+
+def touch():
+    """The touchscreen: touch the four corners, then the middle.
+    Then put two fingers on the screen together. You have 20 seconds."""
+    inputs = Inputs('zforce', 'touchscreen')
+    if not inputs.files:
+        note('touch: no touchscreen found')
+        return
+    spots, x, y, most, slots, slot = [], None, None, 0, {}, 0
+    for _, _, kind, code, value in inputs.events(20):
+        if kind != ABSOLUTE:
+            continue
+        if code == 0x2f:
+            slot = value
+        elif code == TOUCH_ID:
+            slots[slot] = value >= 0
+            most = max(most, sum(slots.values()))
+            x = y = None
+        elif code == TOUCH_X:
+            x = value
+        elif code == TOUCH_Y:
+            y = value
+        if x is not None and y is not None:
+            if not spots or max(abs(x - spots[-1][0]),
+                                abs(y - spots[-1][1])) > 60:
+                spots.append((x, y))
+    note('touch: fingers together: %d   places: %s' % (
+        most, ' '.join('%d,%d' % spot for spot in spots[:40]) or 'none'))
+    inputs.close()
+
+
+def game_keys():
+    """The round buttons beside the screen: press each one once, left side
+    from the top, then right side from the top. Then the rotate button."""
+    inputs = Inputs('')
+    codes = [code for _, _, kind, code, value in inputs.events(20)
+             if kind == KEY and value == 1]
+    note('buttons beside the screen, key numbers: %s' % (codes or 'none'))
+    inputs.close()
+
+
+def switch(number, name):
+    inputs = Inputs('')
+    seen = [value for _, _, kind, code, value in inputs.events(20)
+            if kind == SWITCH and code == number]
+    note('%s switch: %s' % (name, seen or 'nothing arrived'))
+    inputs.close()
+
+
+def lid():
+    """The lid: close it, count to five, open it again."""
+    switch(LID, 'lid')
+
+
+def fold():
+    """Turn the screen round and fold it flat like a tablet, count to five,
+    then turn it back."""
+    switch(TABLET, 'tablet')
+
+
+def sound():
+    """Sound: you should hear a voice count to three."""
+    with open('/proc/asound/cards') as f:
+        if 'no soundcards' in f.read():
+            note('sound: this system has no sound card yet')
+            return
+    subprocess.call('espeak-ng -w /tmp/h.wav "one, two, three" && '
+                    'aplay -q /tmp/h.wav', shell=True)
+    note('sound: ' + input('   What did you hear? '))
+
+
+def picture():
+    """Look at the screen: colours right? Lines, flicker, something odd?"""
+    note('picture: ' + input('   What do you see? '))
+
+
+def battery(seconds, title):
+    values = []
+    supplies = [path for path in glob.glob(BATTERY + '*')
+                if os.path.exists(path + '/current_now')]
+    if not supplies:
+        note('no battery found')
+        return
+    for _ in range(seconds // 5):
+        line = []
+        for name in ('status', 'current_now', 'voltage_now', 'capacity'):
+            try:
+                with open(os.path.join(supplies[0], name)) as f:
+                    line.append(f.read().strip())
+            except OSError as error:
+                line.append(str(error))
+        values.append('/'.join(line))
+        say('   ' + values[-1])
+        time.sleep(5)
+    note('%s: %s' % (title, '  '.join(values)))
+
+
+def charger_out():
+    """Pull the charger out of the XO-4. Then Enter. It takes a minute."""
+    battery(60, 'without the charger')
+
+
+def charger_in():
+    """Put the charger back in. Then Enter."""
+    battery(20, 'with the charger')
+
+
+STEPS = (keyboard, button, light_taps, touch, game_keys, lid, fold, sound,
+         picture, charger_out, charger_in)
+
+
+def main():
+    if os.geteuid() != 0:
+        sys.exit('First:  su   (password: olpc)')
+    note('--- ' + time.strftime('%Y-%m-%d %H:%M') + ' ' + os.uname().release)
+    for number, step in enumerate(STEPS, 1):
+        say('\n%d of %d. %s' % (number, len(STEPS), step.__doc__))
+        answer = input('   Enter = start   s = skip   q = quit : ').strip()
+        if answer == 'q':
+            break
+        if answer == 's':
+            note(step.__name__ + ': skipped')
+            continue
+        try:
+            step()
+        except (OSError, EOFError) as error:
+            note('%s: failed, %s' % (step.__name__, error))
+        if sys.stdin.isatty():
+            termios.tcflush(sys.stdin, termios.TCIFLUSH)
+    os.sync()
+    say('\nDone, thank you. Tell Claude: "hands done".')
+
+
+if __name__ == '__main__':
+    main()

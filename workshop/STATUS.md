@@ -17,6 +17,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-29, 16:10 PST: the XO-4 comes before everything else (your word).** Six steps: a full survey, a safety net against freezes, 20 restarts, Sugar and sound under load, the risky things, a whole night of work.
+  Ten minutes for your fingers are ready too: `xo4-hands` ([`OWNER-TODO.md`](OWNER-TODO.md)).
 - **12-29, 15:48 PST: the real XO-4 restarts from a distance.** Hermes sent the power chip the right command over the network; 73 seconds later the XO-4 was back. The next image does this by itself when you say `reboot`.
 - **12-29, 16:00 PST: clean-up day two.** The fixes for Linux and Sugar were gone through one by one and written new, short and with their reasons in plain words
   ([`EXPLAINED.md`](../patches/upstream-drafts/EXPLAINED.md)). **One of our drafts would have broken other people's Sugar** (`res_init`, on every normal Linux); it is pulled. Two more were already solved there.
