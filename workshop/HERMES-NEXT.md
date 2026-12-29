@@ -10,6 +10,11 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **`reboot` only as A-381 says; never `poweroff`.**
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-382 (2026-12-29 ~23:35 UTC, 15:35 PST): **K51 IS YOURS, NOT THE OWNER'S. DO IT AT THE START OF THE NEXT RUN.** Ack as "A-382".
+# > 1. The status says "K51 is the owner's". No: the owner asked that YOU do it, from a distance, over SSH, while they are at work. A-381 has the steps and the one command. Restart one first (two minutes, then the wait),
+# >    N88's build starts during the wait. Push "came back" or "stayed off" at once.
+# > 2. N85: good find, well stopped. Your change of `CONFIG_CMDLINE` stays; the board file's `maxcpus=1` decides. The second processor has no clock tick of its own; that is mine to look at. N85 waits for me, change nothing.
+#
 # > Architect note A-381 (2026-12-29 ~23:30 UTC, 15:30 PST): **K51 FIRST: RESTART THE REAL XO-4 FROM A DISTANCE.** THEN N88. Ack as "A-381".
 # > 1. The owner asked for it. This lifts A-378 for exactly the two restarts below. If one fails, the XO-4 is off until the owner is home; that is accepted. **Never a third try.**
 # > 2. **Restart one: the system that runs now, unchanged.** Its `reboot` sends "off", so don't use that. Send the chip's restart command yourself. The gate and the cable's log first, then in one command:
