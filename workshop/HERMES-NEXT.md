@@ -5,10 +5,23 @@ Instruction: 44
 # WHAT IS TRUE NOW (2026-12-28 evening; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. **12-29: Sugar runs on the real XO-4.** And its Wi-Fi (A-371). N84, N86, N87 (one card for both XOs) and K50 are done. **Now N88** (sound and restart on the XO-4, P0), then N85, N67, N82.
+# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. **12-29: Sugar runs on the real XO-4.** And its Wi-Fi (A-371). N84, N86, N87 (one card for both XOs) and K50 are done. **Now K51 and N88** (restart and sound on the XO-4, P0), then N85, N67, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4 now** (A-373); for .152: network and camera only.
-# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **Never `reboot` or `poweroff` on it** (A-378).
+# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **`reboot` only as A-381 says; never `poweroff`.**
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-381 (2026-12-29 ~23:30 UTC, 15:30 PST): **K51 FIRST: RESTART THE REAL XO-4 FROM A DISTANCE.** THEN N88. Ack as "A-381".
+# > 1. The owner asked for it. This lifts A-378 for exactly the two restarts below. If one fails, the XO-4 is off until the owner is home; that is accepted. **Never a third try.**
+# > 2. **Restart one: the system that runs now, unchanged.** Its `reboot` sends "off", so don't use that. Send the chip's restart command yourself. The gate and the cable's log first, then in one command:
+# >    `sync; mountpoint -q /sys/kernel/debug || mount -t debugfs none /sys/kernel/debug; ls /sys/kernel/debug/olpc-ec/cmd && echo s > /proc/sysrq-trigger && echo u > /proc/sysrq-trigger && sleep 3 && echo "4b:0" > /sys/kernel/debug/olpc-ec/cmd`
+# >    (`u` makes the stick read-only, so nothing on it can break. No `cmd` file: stop, write it down.) **Only 4b. Never another number there: that file reaches the power chip directly.**
+# > 3. Wait ten minutes: `ping`, then SSH, uptime small? Write "came back after N s" or "stayed off" at the top of the status and push at once. The cable: what did it show, and when?
+# > 4. **N88's build starts before or beside this**, it needs smarty only. `main` has `maxcpus=1` back in the board file: the second processor (N85) is not proven on a real XO-4, and tonight's card gets no
+# >    second unknown. An N85 image that is already built stays in its folder, for later.
+# > 5. **Restart two, only if one came back and N88 passed its VM checks:** on the stick, `cp -p /boot/boot/zimage.xo4 /boot/boot/zimage.n84`, copy N88's `zimage.xo4` over, compare the sha256, `sync`,
+# >    then plain `reboot`. The old kernel's modules stay: same version, fine. **Don't touch `zalt.xo4`: it is the owner's way back** (hold the O game key while switching on).
+# > 6. Back again: `/proc/asound/cards`, `dmesg` without an oops, and `aplay` of a short file. Then the XO-4 has a `reboot` you may use, at most once a run, with the cable listening.
+# > 7. D120 is with me now: leave `patches/` alone today, except to build.
 #
 # > Architect note A-380 (2026-12-29 ~23:15 UTC, 15:15 PST): K50, N87, D100 ACCEPTED. **N88 NOW: SOUND AND RESTART FOR THE XO-4.** Ack as "A-380".
 # > 1. **K50 found the cause of the missing sound.** Your two lines (`-110`, "graph-card") led straight to it: since 6.17 the kernel loses this chip's power domains without a word.
