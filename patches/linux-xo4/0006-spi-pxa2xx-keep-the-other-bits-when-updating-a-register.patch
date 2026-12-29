@@ -1,0 +1,35 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH 6/6] spi: pxa2xx: keep the other bits when updating a register
+
+pxa2xx_spi_update() compares only the bits in the mask, but then writes
+"value & mask" to the whole register: every bit outside the mask becomes 0.
+
+reset_sccr1() uses it after each transfer to switch off the interrupts. In
+target mode this also clears SSCR1_SCFR, SCLKDIR and SFRMDIR, so the port
+becomes the clock master. On the MMP3 it then reports SSSR_BSY for ever,
+and the flush before the next transfer fails. On a real OLPC XO-4
+(2026-12-29) no transfer after the first ones worked:
+
+  olpc-xo175-ec spi0.0: Flush failed, SSSR 0000f034 SSCR0 00000087 SSCR1 00000400
+
+Read the register, change the bits in the mask, write it back.
+
+tools/xo4-vm shows the same line without this patch and none with it. Not yet
+on hardware.
+
+---
+--- a/drivers/spi/spi-pxa2xx.c
++++ b/drivers/spi/spi-pxa2xx.c
+@@ -207,8 +207,10 @@
+ 
+ static void pxa2xx_spi_update(const struct driver_data *drv_data, u32 reg, u32 mask, u32 value)
+ {
+-	if ((pxa2xx_spi_read(drv_data, reg) & mask) != value)
+-		pxa2xx_spi_write(drv_data, reg, value & mask);
++	u32 old = pxa2xx_spi_read(drv_data, reg);
++
++	if ((old & mask) != value)
++		pxa2xx_spi_write(drv_data, reg, (old & ~mask) | (value & mask));
+ }
+ 
+ static u32 pxa2xx_spi_get_ssrc1_change_mask(const struct driver_data *drv_data)

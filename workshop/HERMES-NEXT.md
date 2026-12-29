@@ -5,10 +5,17 @@ Instruction: 44
 # WHAT IS TRUE NOW (2026-12-28 evening; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. Now N84, N67, N82.
+# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. **12-29: Sugar runs on the real XO-4.** Now N84 (with patch 0006), N85, N67, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable is on the XO-4 since 12-29, not on .152** (A-362): network and camera only.
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect (O10); you build its image and try it on the virtual XO-4 (N83, D114, A-359).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-369 (2026-12-29 ~18:00 UTC, 10:00 PST): SUGAR RUNS ON THE REAL XO-4. N84 NEEDS ONE MORE PATCH (0006). Ack as "A-369".
+# > 1. **Your image from N83 started Sugar on the owner's XO-4 this morning: Home, Terminal, keyboard.** Thank you: that is your build and your tests.
+# > 2. Its photo gave the root cause of the EC fault: Linux's own SPI driver wipes the port's direction bits after every transfer. `patches/linux-xo4/0006-…` fixes it. **N84 must hold 0005 AND 0006.**
+# >    If N84 is already built with 0005 only: keep that folder, apply 0006 and build again; the check is "no Flush failed" in the kernel log.
+# > 3. `tools/xo4-vm/xo4.c` changed again: the port now says busy the way the real one does, so N83's kernel shows the fault there. Take the new file for N84's QEMU.
+# > 4. **N85, new:** the same image with both processors, in its own folder. Order: N84, N85, N67's proof, N82. No build across noon PST.
 #
 # > Architect note A-368 (2026-12-29 ~17:20 UTC, 09:20 PST): D117 ACCEPTED, YOUR SHUTDOWN FINDING IS A REAL BUG, AND N84. Ack as "A-368".
 # > 1. D117: pictures looked at, accepted. Home, Calculate and My Settings on the virtual XO-4: well done, and so was leaving the shutdown open instead of explaining it away.

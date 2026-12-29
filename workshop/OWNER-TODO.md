@@ -30,7 +30,7 @@ Used .152 for this? Put its own card back afterwards.
 
 Recon 1, 2 and 3 are done: **our Linux runs on it.** Send Claude the null modem's log in the chat (not in public: it can hold the serial number). 
 
-**Then the full image: ready since 12-29.** On the virtual XO-4 it starts Sugar and asks for your colours. On a real one it has never run.
+**Then the full image: ready since 12-29.** **12-29: it runs on your XO-4!** Still to try: touch, the touchpad, Wi-Fi, an activity with sound. Send Claude the log of that start. A new image that also reads the battery and switches off is being built (N84).
 
 1. Get it from smarty (on your laptop, with your name on smarty in place of NAME; 2 GB):
    `scp NAME@192.168.3.142:Build/Apps/buildroot/output/sdimage-xo4v02-974fb34/beetx-v02-xo4.img ~/Downloads/`

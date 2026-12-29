@@ -302,7 +302,8 @@ static void ec_ack(XO4 *s)
 static uint32_t ec_read(XO4 *s, uint32_t a)
 {
     uint32_t cr1 = *R(s, 0x37004);
-    if (a == 8) return (s->estuck == 1 ? 0x10 : 0) | (s->etc < 16 ? 4 : 0) | (s->erc ? 8 : 0) | (s->etc <= ((cr1 >> 6) & 15) ? 0x20 : 0) | (s->erc >= ((cr1 >> 10) & 15) + 1 ? 0x40 : 0) | (((s->erc ? s->erc - 1 : 15) & 15) << 12) | ((s->etc & 15) << 8);
+    /* On the real XO-4 (2026-12-29) the port says busy for ever once it is on and SSCR1 no longer says that the EC drives the clock (bit 25). */
+    if (a == 8) return (s->estuck == 1 || ((*R(s, 0x37000) & 0x80) && !(cr1 & 0x2000000)) ? 0x10 : 0) | (s->etc < 16 ? 4 : 0) | (s->erc ? 8 : 0) | (s->etc <= ((cr1 >> 6) & 15) ? 0x20 : 0) | (s->erc >= ((cr1 >> 10) & 15) + 1 ? 0x40 : 0) | (((s->erc ? s->erc - 1 : 15) & 15) << 12) | ((s->etc & 15) << 8);
     if (a == 0x10) { uint8_t v = 0; if (s->erc) { v = s->er[s->erh]; s->erh = (s->erh + 1) % 64; s->erc--; } ec_irq(s); return v; }
     return *R(s, 0x37000 + a);
 }

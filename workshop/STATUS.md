@@ -14,6 +14,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 | **Later** | Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-29, about 09:50 PST: Sugar runs on the real XO-4.** Linux 6.18.70, our own build, from a USB stick: the first question, Home, Terminal, the keyboard. The repeating fault in the link to the power chip
+  has its root cause now: a bug in Linux's own driver, fixed (patch 0006) and proven on the virtual XO-4, which shows the real machine's error line exactly. The next image has it (N84).
 - **12-29: our Linux 6.18 runs on your real XO-4.** Three recon sticks in one night: the first brought the text to the screen, the second found the timer that froze the machine, the third got through
   the whole start and kept running. The full image is built (N83, sha256 `0409ce93…`); on the virtual XO-4 it starts Sugar up to the first question. Next: the real one. A repeating fault in the link to the battery and power chip has a fix, so far tested only on the virtual XO-4.
 - **12-29: it ran all night on the real XO-4** (6 hours 16 minutes, no crash, until the log was stopped), and found its USB stick, its touchpad and a card on the Wi-Fi slot by itself. **On the virtual XO-4 Sugar works past the first
