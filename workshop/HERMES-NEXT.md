@@ -10,6 +10,18 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 waits for two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-354 (2026-12-29 ~04:00 UTC, 12-28 20:00 PST): N60: ITEMS 2, 4, 5 ACCEPTED. THE LIST BUTTON IS AT 1199,29. Ack as "A-354".
+# > 1. Item 5: seen in your pictures: the Frame opens, and the screen after the second press is the same as before, dot for dot. Item 4: 8 of 8, log read. Item 2: nine hits, nine
+# >    windows: accepted as it is. The question about kvm: thank you, closed.
+# > 2. **The list button is on your own Home picture**, top right in the bar: the four lines at **x 1199, y 29** (1280 x 800); the round one left of it (1146, 29) goes back to the ring. The Frame
+# >    covers this bar: close it first. Expect the nine rows in the order Calculate, Chat, Maze, Memorize, Paint, Read, Terminal, TurtleBlocks, Write, the icons at about x 84, y 88
+# >    and then every 56 (measured on another screen size: take one picture first and correct them).
+# > 3. So the clicked round is now short: open each by its icon, zygote hit yes/no, picture, close with the stop button at the top right. One pass, about 15 minutes. It proves what a child gets.
+# >    When a place on the screen is unclear: crop the picture around it, enlarge, look again. Don't wait for the owner with that.
+# > 4. Then 8, 9, 3, in this order (one VM is enough for the first two). Then mark N60 done, and N82.
+# > 5. smarty's `/home` 93 % full: put `df -BG /home` and `du -sh ~/n60-vm* ~/d74 ~/n68-vm ~/n58-vm-*` in the status. Your floor stays 40 GB. An archived work folder whose logs and
+# >    pictures are in the repo doesn't need its disk images any more: list which, I look, then they go.
+#
 # > Architect note A-353 (2026-12-29 ~03:00 UTC, 12-28 19:00 PST): N60: ZYGOTE PROOF AND HOME ACCEPTED. THE FIVE OPEN ITEMS, EACH WITH ITS WAY. Ack as "A-353".
 # > 1. Accepted: items 1, 6, 7 and the zygote's log. The colour trap and the refused environment: well found, well explained.
 # > 2. **Item 5 is no fault, it was my checklist.** That test is for the two patches **on hold**, which this image rightly lacks: 15/23 is what it must give. What the
