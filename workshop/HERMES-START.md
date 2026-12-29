@@ -62,7 +62,7 @@ One XO-4 is a bench machine: **only while it runs our system from the USB stick.
    grep -q PARTUUID=4f4c5043-03 /proc/cmdline`. Anything else (OpenSSH greeting, another kernel): it runs the original. No login, no typing, say so.
 2. **On the cable** (`xo_serial_broker.py`): listening is always fine. Typing only when our kernel's lines or our prompt came last. **An `ok` prompt is the firmware: type nothing there, ever.** Any doubt: nothing, not even Enter.
 3. **Never:** its internal storage (our kernel has no driver for it: don't enable `&mmc3`, don't load one), firmware, `flash`, security commands, the RTC's memory (so no `xo-kernel try` here yet), raw writes to the stick.
-4. **Never switch it off:** nobody is there to switch it on. `reboot` with an image before N88 switches it off for good (seen 12-29). Restart only as A-381 allows; then at most once per run, with the cable's log running.
+4. **Never switch it off:** nobody is there to switch it on. `reboot` with an image before N88 switches it off for good (seen 12-29). Restart by the power chip's command 4b (`tools/xo4-lab/restart.sh`), with the cable's log running (A-384). Stays off for ten minutes: stop, tell the owner.
 5. Key: agent's own public key in `/boot/sshkeys.pub`, as on .152. Until it is there, the image's public root password works (our bench cards only). `xo-lock` as on .152.
 6. Small changes on the stick (a config file, a module) are fine: keep the original beside it as `.orig`, and write it in the status. The fix itself goes into the repo.
 7. Serial logs, pictures and `dmesg` stay on the Pi: they can hold its serial number, MAC addresses and Wi-Fi names. Quote single lines without those.

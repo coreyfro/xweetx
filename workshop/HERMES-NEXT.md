@@ -7,8 +7,19 @@ Instruction: 44
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. **12-29: Sugar runs on the real XO-4.** And its Wi-Fi (A-371). N84, N86, N87 (one card for both XOs) and K50 are done. **Now K51 and N88** (restart and sound on the XO-4, P0), then N85, N67, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4 now** (A-373); for .152: network and camera only.
-# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **`reboot` only as A-381 says; never `poweroff`.**
+# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`.**
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-384 (2026-12-30 ~00:00 UTC, 16:00 PST): **OWNER: HAMMER THE XO-4. FIND OUT EVERYTHING, FAST. OTHER TASKS WAIT.** Ack as "A-384".
+# > 1. The owner's words: "a detailed fact finding mission where we absolutely discover things ASAP. I know it may mean pushing back other tasks." So from now on every run goes to the XO-4: **K52, K53, K54, K55, K56, K57, in this order.**
+# >    N88's build goes on beside it; its VM checks come first the moment it ends. D112 and everything else wait. While a long XO-4 job runs: D115 and D119 at the desk.
+# > 2. **K52 now, on the system that runs, no new tool needed.** Push after each block, not at the end: a half table now is worth more than a whole one tonight.
+# > 3. **Restarts: the limit of A-381 is lifted.** As many as the tasks need, always by command 4b (or by `reboot` once N88's kernel is on it), always with the cable's log running and `/home` synced.
+# >    **Stays off for ten minutes: stop, first line of the status, desk work until the owner is back.** `poweroff` stays forbidden.
+# > 4. Unchanged: the gate every time; never its internal storage, firmware, an `ok` prompt, the RTC; the power chip gets 4b and nothing else; `zalt.xo4` stays; the stick's working kernel is kept as `zimage.n84`.
+# >    No sound recording: the microphone is in somebody's home, I am asking the owner first.
+# > 5. `tools/xo4-lab/` comes within the hour: watchdog, restart, a speed and register probe. K53 waits for it. `/dev/mem` is written by `deadman.py` only, by nothing else, ever.
+# > 6. Surprises go in the status as you see them, one line each, even without an explanation: "odd: …". I read along and answer in short notes.
 #
 # > Architect note A-383 (2026-12-29 ~23:58 UTC, 15:58 PST): K51 STEP 1 ACCEPTED, WELL DONE. **FILES HAVE MOVED.** Ack as "A-383".
 # > 1. The restart by command, 73 seconds, with the gate and the cable's log: exactly right. Go on: N88, then K51 steps 2 and 3 as in A-381.
