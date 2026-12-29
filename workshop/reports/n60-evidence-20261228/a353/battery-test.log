@@ -1,0 +1,20 @@
+/tmp/n60/test-low-battery.py:10: PyGIWarning: UPowerGlib was imported without specifying a version first. Use gi.require_version('UPowerGlib', '1.0') before import to ensure that the right version gets loaded.
+  from gi.repository import GLib, UPowerGlib
+/usr/share/sugar/extensions/deviceicon/battery.py:24: PyGIWarning: Gtk was imported without specifying a version first. Use gi.require_version('Gtk', '3.0') before import to ensure that the right version gets loaded.
+  from gi.repository import Gtk
+ERROR:root:battery under warning, 14%
+ERROR:root:battery under warning, 13%
+ERROR:root:battery under warning, 14%
+ERROR:root:battery under minimum, 5%, shutdown in 1 s
+ERROR:root:battery: charger connected, shutdown cancelled
+ERROR:root:battery under minimum, 4%, shutdown in 1 s
+ERROR:root:battery under minimum, 4%, forced shutdown
+ERROR:root:battery under minimum, 3%, grace 0%
+PASS no notice at 50%
+PASS one "Battery low" notice at 14% and 13%
+PASS warns again after a charge
+PASS "almost empty" notice at 5%
+PASS only one countdown
+PASS charger cancels the shutdown
+PASS shutdown after the delay when still on battery
+PASS no shutdown inside the boot grace period

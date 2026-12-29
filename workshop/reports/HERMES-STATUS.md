@@ -1,5 +1,37 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 19:33 PST run (A-353 acked; N60 item 4 MET 8/8 in-guest, item 5 MET sendkey compose; item 2 re-run scoped)
+- Pulled 7fac44d (A-353 + qol tweaks). A-353 acked: 1/6/7 + zygote log accepted; item 5 = udev-rule test (sendkey compose);
+  item 2 = re-open all nine from the list view via xo-xtest.py in jarabe's env; item 4 in-guest; item 8 XO menu; item 3
+  two VMs each a FRESH home; item 9 v0.1.1 same harness (66.9 MB was a real XO — don't compare); §8 kvm is right, no tcg.
+- §9 (who made the "17:39 /dev/kvm ACL change"?): nobody — my attribution was wrong. getfacl not installed; id -nG has
+  kvm; only group event = owner's `sudo usermod -aG kvm` Dec 27 12:56 (journalctl); tmux (Dec 21) predates it. I only read it.
+- Item 4 MET: test-low-battery.py in-guest as olpc → 8/8 PASS (a353/battery-test.log); guest has python3.14+UPowerGlib.
+- Item 5 MET: `sendkey compose` via QEMU monitor → Frame opens, 2nd closes it (D96 udev rule). a353/n60-a353-{home,compose1,compose2}.png.
+- Item 2 re-run SCOPED not done: list view = desktop ActivitiesTreeView; ViewToolbar "List view" radio button (view-list.svg ≡);
+  no key shortcut; ≡ not in Frame toolbar; vision coords unreliable → need owner/architect pointer. xo-xtest works as olpc; session.env staged.
+- VM up (pid 3759759, :2241, ~/n60-vm, KVM 384MB, uptime 1859s no reboot; session 214/zygote 241/jarabe 249); run-3 archived
+  ~/n60-vm-run3-20261228. Remaining: item 2 re-run, 8, 3, 9.
+
+## Resume here
+- N60 v02next VM proof. VM UP on smarty: pid 3759759, SSH :2241 (nested: ssh smarty, then ssh -p 2241 root@127.0.0.1 with
+  -o UserKnownHostsFile=~/n60-vm/known_hosts), work ~/n60-vm, guest 6.18.70-olpcmodern, KVM, 384MB. Boot recipe in report.
+- MET: 1 (Home), 2 (9/9 zygote HIT+MAPPED, run-3 diag), 4 (8/8 in-guest), 5 (sendkey compose Frame toggle), 6 (nice=0),
+  7 (one zygote), 9 baseline (idle ~70–79MB; v0.1 reference pending). Remaining: 2 re-run (list view), 3 (share), 8 (logout).
+- Item 2 re-run (headline): open all nine from the List view via tools/xo-xtest.py as olpc (session.env at guest
+  /tmp/n60/session.env, perms 755). List view = jarabe desktop ActivitiesTreeView; ViewToolbar "List view" button
+  (view-list.svg ≡) — LOCATION UNCONFIRMED (≡ not in Frame toolbar; vision coords unreliable). Ask owner/architect to point
+  at it or hunt the Frame toolbar. Per activity: window yes/no, zygote hit (activity ppid == zygote pid 241; a miss names
+  the differing variable), closed cleanly, picture looked at. All nine.
+- Item 8: hover/right-click the center XO icon → Logout → after: new Sugar, new zygote (another pid), old gone.
+- Item 3: two VMs, each a FRESH home (new keys — two copies of the seeded home share a key = same person); Chat a line
+  both ways, then Write.
+- Item 9: boot the v0.1.1 image in the SAME harness/kernel/mem, 10 min at Home each, docs/BASELINE.md formula (66.9MB is a
+  real XO — don't compare). Copy the image first; never boot the one in release-v0.1.1/. The zygote's memory cost is the number.
+- Guest gotchas: no pgrep/bash/timeout/stat (use ps+grep, sh -s); copy via ssh pipe + sha256; /tmp/n60 must be 755 for olpc.
+  smarty /home 93% full. Don't stop VMs you didn't start (3759759 is mine). No HOLD. .152 free (English). K47/K48 wait on the
+  bench camera (owner). O24/O10 owner-waiting. N82 needs N60.
+
 ## 2026-12-28 — 18:55 PST run (N60 item 2 MET: 9/9 activities launch through the session zygote; item 6 direct child measured)
 - git pull: smarty 311c84d; no new architect notes (A-352 still latest; both workshop files unchanged since the 17:55 ack).
 - Item 2 MET: 9/9 activities zygote HIT + MAPPED (READY→MAPPED 0.5–1.0 s, KVM). Method: jarabe /proc-environ whitelist +
@@ -13,19 +45,6 @@
 - Evidence: n60-evidence-20261228/run3/ (launch logs, xlt, zygote log, session.env) + 4 PNGs (calc shot shows Calculate).
 - VM torn down; work dir archived ~/n60-vm-run3-20261228. Remaining: 3 (share, needs 2nd session/VM), 8 (logout/login),
   4 blocked (smarty lacks python3.12+UPowerGlib); 5 ran 15/23 (v0.1 keyhandler diff); 9 v0.1 reference pending. Then N82.
-
-## Resume here
-- N60 VM proof: met 1 (Home), 2 (9/9 zygote HIT+MAPPED), 6 (child nice=0 via getpriority), 7 (one zygote, child of
-  xweetx-session, clean log), 9 baseline (idle ~70–79 MB; v0.1 reference pending); 5 ran 15/23 (D96 raw keycode bindings
-  fail — needs a v0.1 keyhandler diff); 3/8 pending (GUI/session mechanics); 4 blocked.
-- Next: item 3 (Chat+Write share via abicollab — N68 note: jarabe LaunchBundle string:org.laptop.Chat; needs a second
-  session or VM), then 8 (logout+login without restart → new zygote, old gone), then N82 (A-350 §3).
-- VM boot recipe: D74_SRC=~/Build/Personal/buildroot/output/sdimage-v02next, D74_KERNEL=~/d74/kernels/var-618-vm-6.18.70.xo1,
-  D74_HOME=~/d74/home-seeded-v02next.img, D74_ACCEL=kvm, D74_MEM=384, work ~/n60-vm, port 2241. Plain ssh only: smarty's
-  tmux server predates the 17:39 /dev/kvm ACL change. Run-2/3 work dirs archived (~/n60-vm-run2-20261228, -run3-20261228).
-- Item-2 scripts on smarty: ~/n60-item2.sh (+ ~/n60-item2b.sh Memorize re-run); the launch-act.sh template now mkdirs
-  instance/data/tmp (Memorize needs it). Pitfall: /proc/stat field parsing misaligns on this kernel — use os.getpriority.
-- No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
 
 ## 2026-12-28 — 18:10 PST run (N60 item 1 MET: VM boots to Home; zygote env-guard observed working)
 - No new architect notes (A-352 still the latest; both workshop files unchanged since the 17:55 ack).
