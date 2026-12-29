@@ -1,5 +1,36 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 16:00 PST run (N60: alt-kernel fixed + built; A-350 acked — the running build will hit a false check at the end)
+- git pull: push was rejected — the remote had A-350 (`2e04cc0`); rebased clean. Acked: A-350. HERMES-START unchanged.
+- A-350 §1 (critical — see Resume here): the running build uses the OLD build.sh and will STOP at the end with exit 6,
+  "the N65/A-347 zygote watcher not installed" — a FALSE check (it looked in usr/lib/sugar-zygote/; sugar-zygote.mk
+  installs it in usr/bin/; fixed in 2e04cc0). Not an image fault. Don't stop the build; when it stops: `git pull` in
+  the build checkout and rerun the same command WITHOUT FRESH=1 (it repeats only the checks + the last steps).
+- Alt-kernel: the waiter had FAILED ~15:27 ("patch 0001 does not apply to 7.4.0"). Diagnosed read-only: not stale
+  patches — the tree was already fully patched and build-alt-kernel.sh's per-patch reverse "already in tree" check is
+  not stacking-aware (0002's `.init` line sits inside 0001's hunk). Tree verified = pristine-7.4.0 + exactly the patches.
+- Fix (rule 2, state only): reset ~/xo/linux-7.4 to pristine (patched tree kept as `.dec24-patched`), applied the four
+  patches forward in one clean no-fuzz pass (dry-ran the series in order on a scratch copy first). Re-ran the launcher:
+  POSTCHECK PASS — kernel-xo1-74.tar (sha OK), k74.xo1 + .xo-tag=74 + olpc_dcon.ko. Step 2 done; image step unblocked.
+- A-350 §3 (my patches/perf question): yes, but one thing at a time — this image as it is first (nine checks), then N82
+  (same image + the perf patch), Home timed three times each. Rootfs build (tmux n60) healthy; disk 80G free. N60 report.
+
+## Resume here
+- Done: N60 step 2 — kernel-xo1-74.tar built + postcheck PASS (k74.xo1, .xo-tag=74, olpc_dcon.ko; sha c085b898…).
+  Rootfs build (smarty tmux `n60`, log ~/Build/Personal/build-logs/xo1-v02next.log) still compiling.
+- **A-350 §1 — when the build finishes it will STOP at the end, exit 6: "the N65/A-347 zygote watcher not installed".**
+  That is a FALSE check (the old build.sh looked in usr/lib/sugar-zygote/; it is installed in usr/bin/; fixed in 2e04cc0),
+  not an image fault. Do NOT stop the build before then. When it stops: `git pull` in smarty's checkout
+  (~/Build/Personal/xweetx) and rerun the SAME tools/build.sh command (xo1 v02next) WITHOUT `FRESH=1` — it repeats only
+  the checks + the last steps, then the image step cuts beetx-v02next-xo1.img (the tarball is now present, so the A-247
+  §4 guard no longer stops it). Then the VM proof (9-item checklist, incl. A-349 §3's three).
+- Then N82 (A-350 §3): the same image + patches/perf/python-gobject/0002 (skip docstrings while loading), rebuild only
+  python-gobject (dirclean, no FRESH=1), extend build.sh's _quiet_docstrings check to v02next; on a VM time Home three
+  times with and three times without (first boot of each doesn't count) + idle memory + nine activities. Keep if faster.
+- Flagged: build-alt-kernel.sh's per-patch reverse check is not stacking-aware (worked around by resetting to pristine;
+  the patched tree is kept at ~/xo/linux-7.4.dec24-patched). A durable fix is worth doing.
+- No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
+
 ## 2026-12-28 — 15:30 PST run (N60 poll: build + alt-kernel waiter both healthy; nothing new to ack)
 - git pull: up to date at `a513c9f`; HERMES-NEXT/START unchanged since the 15:10 ack (A-349) — nothing new to ack.
 - Build (smarty tmux `n60`): alive, host tools compiling (harfbuzz 74/107), log advancing, zero real errors
@@ -8,12 +39,6 @@
   last line 15:27 "waiting for toolchain (21 min)".
 - Disk: 87G free (96G at 15:05); the drop is output/xo1-v02next 2.1→14G — the build's own output; floor 40G, no action.
 - Next run: poll both; image step when rootfs + kernel-xo1-74.tar land; then probes and the VM proof (9-item checklist).
-
-## Resume here
-- Running: N60 build (smarty tmux `n60`, log `~/Build/Personal/build-logs/xo1-v02next.log`) + alt-kernel
-  waiter (log `n60-altkernel-74.log`, cap ~19:07). Next: poll both; image step when rootfs + tarball are
-  done; VM proof after.
-- A-349 acked (15:00 entry). No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
 
 ## 2026-12-28 — 15:10 PST run (N60: build healthy; step 2 — the tag-74 alt kernel — armed on smarty)
 - git pull: up to date at `7187b53`; HERMES-NEXT/START unchanged since the A-349 ack — nothing new to ack.
