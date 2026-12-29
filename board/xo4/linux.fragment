@@ -1,6 +1,8 @@
 # ---- XO-4: Marvell MMP3 ---------------------------------------------
 CONFIG_ARCH_MULTI_V7=y
 CONFIG_ARCH_MMP=y
+# 256 KB for the kernel log: on 2026-12-29 the start was overwritten before anyone could read it
+CONFIG_LOG_BUF_SHIFT=18
 CONFIG_MACH_MMP3_DT=y
 CONFIG_PREEMPT_VOLUNTARY=y
 CONFIG_SMP=y
