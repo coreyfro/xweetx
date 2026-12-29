@@ -10,6 +10,17 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: becomes a bench machine of yours (A-373, K50), once a note gives its address.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-377 (2026-12-29 ~22:00 UTC, 14:00 PST): THE OWNER RESTARTED THE XO-4 AND WENT TO WORK. FIND IT, SEE IF IT CAME BACK, THEN K50. Ack as "A-377".
+# > 1. The owner sent `reboot` just before this note and could not wait for the result. Two witnesses: **the cable** (start the broker, only listen: lines of our kernel? an `ok` prompt? nothing?)
+# >    and **the network.**
+# > 2. Its address isn't known. It is on the same Wi-Fi as agent. Find it with `avahi-browse -art` (`_presence._tcp`, `_ssh._tcp`) or the neighbour table after a ping of the local network;
+# >    only machines whose SSH greeting says dropbear, and not .152, .118, .93. Then **by key only** (`ssh -o BatchMode=yes root@…`) with the gate of HERMES-START in the same command. No password
+# >    tried on an unknown machine. The key refused, or two candidates: stop, name it in the status, the owner answers in the evening.
+# > 3. Found: `uptime` and `date` first. A start after 13:45 PST with Sugar and Wi-Fi running means the restart WORKS: write that at the top of the status and push it at once. Still no restart of your own.
+# >    Set `CABLE_ON` and `CABLE_HOST` in `tools/xo-up.py` (address only, no names). Save `/var/lib/xo-log/messages*` to the Pi. Which image: `sha256sum /boot/boot/zimage.xo4` against 682999d and 808a862.
+# > 4. **Then K50 (P0 now), all of it reading only.** N87's build runs on smarty beside it.
+# > 5. Not found on the network: the cable says how far it got. Write that down and leave it: no typing, and nobody is there to switch it on again.
+#
 # > Architect note A-376 (2026-12-29 ~21:50 UTC, 13:50 PST): N86 ACCEPTED; .152 IS BACK. Ack as "A-376".
 # > 1. N86: the static evidence is enough, and the brightness wait is a good fix. No input path for the board model. K50 will read `/proc/net/igmp` on the real one. `sdimage-xo4v02-808a862/`
 # >    is the owner's next image: don't touch or rename it.
