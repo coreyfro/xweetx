@@ -1,0 +1,79 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH 5/5] platform/olpc: olpc-xo175-ec: do not lose the go-ahead from the EC
+
+A command starts with the CMD pin; the EC answers with a SWITCH packet. The
+SPI controller empties its receive FIFO at the start of each transfer. If the
+pin rises before the transfer that was just queued has reached the port, the
+SWITCH packet goes with the rest: the driver waits 4 s, "timeout in STATE 1".
+
+There are two such places. At probe: the first command then fails, and with
+it the olpc-ec driver, the battery and the power-off. After a timeout: the
+next command fails too; when that is the power-off, the machine stays on.
+
+Wait 20 ms in both places, and send a command once more if the EC hasn't
+seen it yet.
+
+Found and tested in tools/xo4-vm: with an EC that leaves one command without
+an answer, 0 of 3 machines switched off before and 3 of 3 after. Not yet on
+hardware.
+
+---
+--- a/drivers/platform/olpc/olpc-xo175-ec.c
++++ b/drivers/platform/olpc/olpc-xo175-ec.c
+@@ -193,6 +193,12 @@
+ 
+ #define EC_MAX_FAILURES		10
+ 
++/*
++ * Time for a queued transfer to reach the port. Until then the port still has
++ * to be flushed, and a packet the EC sends meanwhile is thrown away.
++ */
++#define EC_SETTLE_MS		20
++
+ #define PM_WAKEUP_TIME		1000
+ 
+ #define EC_ALL_EVENTS		GENMASK(15, 0)
+@@ -490,7 +496,9 @@
+ 	struct olpc_xo175_ec *priv = ec_cb_arg;
+ 	struct device *dev = &priv->spi->dev;
+ 	unsigned long flags;
++	bool retried = false;
+ 	size_t nr_bytes;
++	int state;
+ 	int ret = 0;
+ 
+ 	dev_dbg(dev, "CMD %x, %zd bytes expected\n", cmd, resp_len);
+@@ -528,6 +536,7 @@
+ 	}
+ 	resp_len = min(resp_len, nr_bytes);
+ 
++again:
+ 	spin_lock_irqsave(&priv->cmd_state_lock, flags);
+ 
+ 	/* Initialize the state machine */
+@@ -552,9 +561,17 @@
+ 			msecs_to_jiffies(4000))) {
+ 		dev_err(dev, "EC cmd error: timeout in STATE %d\n",
+ 				priv->cmd_state);
++		state = priv->cmd_state;
+ 		gpiod_set_value_cansleep(priv->gpio_cmd, 0);
+ 		spi_target_abort(priv->spi);
+ 		olpc_xo175_ec_read_packet(priv);
++		msleep(EC_SETTLE_MS);
++
++		/* The EC hasn't seen this command yet: safe to send it again. */
++		if (state == CMD_STATE_WAITING_FOR_SWITCH && !retried) {
++			retried = true;
++			goto again;
++		}
+ 		return -ETIMEDOUT;
+ 	}
+ 
+@@ -751,6 +768,7 @@
+ 	priv->xfer.tx_buf = &priv->tx_buf;
+ 
+ 	olpc_xo175_ec_read_packet(priv);
++	msleep(EC_SETTLE_MS);
+ 
+ 	olpc_ec_driver_register(&olpc_xo175_ec_driver, priv);
+ 	olpc_ec = platform_device_register_resndata(&spi->dev, "olpc-ec", -1,

@@ -5,10 +5,18 @@ Instruction: 44
 # WHAT IS TRUE NOW (2026-12-28 evening; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. Now D117, N67, N82.
+# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. Now N84, N67, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable is on the XO-4 since 12-29, not on .152** (A-362): network and camera only.
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect (O10); you build its image and try it on the virtual XO-4 (N83, D114, A-359).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-368 (2026-12-29 ~17:20 UTC, 09:20 PST): D117 ACCEPTED, YOUR SHUTDOWN FINDING IS A REAL BUG, AND N84. Ack as "A-368".
+# > 1. D117: pictures looked at, accepted. Home, Calculate and My Settings on the virtual XO-4: well done, and so was leaving the shutdown open instead of explaining it away.
+# > 2. **The shutdown (your finding 4): two causes, both fixed.** (a) The board model gave no answer to EC command 18 (battery memory): "timeout in STATE 3". (b) After that timeout the kernel's
+# >    EC driver could throw away the EC's go-ahead for the next command, here the power-off: "timeout in STATE 1", for ever. (b) can also hit the first command at start; then battery and power-off are
+# >    missing. Kernel patch `patches/linux-xo4/0005-…`: on the old board 0 of 3 switched off before, 3 of 3 after.
+# > 3. **N84, new, P0: rebuild the XO-4 image with it** and switch it off three times. If it can't be finished before the quiet time at noon PST, build before and test after; no build runs at noon.
+# > 4. Order: N84, N67's proof, N82. The owner's log is read; the cable stays on the XO-4 for the full image.
 #
 # > Architect note A-367 (2026-12-29 ~14:55 UTC, 06:55 PST): BOTH QUESTIONS ANSWERED: INPUT ON THE VIRTUAL XO-4, AND WHERE THE C CLIENT IS PROVEN. Ack as "A-367".
 # > 1. D116: accepted, and stopping there was right. **Your option 4: SD plus one tablet = D117, new, first.** The line "SD card did not power up" only means that the slot was empty: slot 0 is

@@ -279,6 +279,8 @@ static void ec_command(XO4 *s, const uint8_t *c)
     case 0x15: n = 1; r[0] = 0x11; break;                                      /* battery present, mains connected */
     case 0x16: n = 1; r[0] = 97; break; case 0x17: n = 8; break;
     case 0x19: n = 2; r[0] = 0xc2; r[1] = 0x04; break;                         /* board */
+    case 0x18: case 0x60: n = 1; break;                                        /* one byte of the battery's memory, of the EC's */
+    case 0x37: case 0x5c: case 0x6c: n = 2; break; case 0x6a: n = 4; break; case 0x52: n = 5; memcpy(r, c + 3, 5); break;
     case 0x1f: case 0x2a: case 0x2c: case 0x3d: case 0x3e: case 0x84: n = 1; if (c[0] == 0x2c) r[0] = 0x22; break;
     case 0x42: case 0x4e: case 0x56: case 0x5d: case 0x5e: case 0x6d: case 0x70: case 0x85: n = 2; break;
     case 0x4a: n = 16; memcpy(r, "7.0.4.01VIRTUAL", 16); break; case 0x53: case 0x54: case 0x64: n = 16; memcpy(r, "virtual", 8); break;
@@ -290,8 +292,8 @@ static void ec_command(XO4 *s, const uint8_t *c)
 static void ec_ack(XO4 *s)
 {
     s->eready = true;
-    if (s->ephase && s->etc >= 8) {
-        uint8_t c[8]; for (int i = 0; i < 8; i++) { c[i] = s->et[(s->eth + i) % 64]; }
+    if (s->ephase) {                                            /* it drives the clock: 8 bytes, whatever the port holds */
+        uint8_t c[8]; for (int i = 0; i < 8; i++) { c[i] = i < s->etc ? s->et[(s->eth + i) % 64] : 0; }
         for (int i = 0; i < 8; i++) ec_rx(s, 0);
         s->ephase = 0; s->eready = false; ec_command(s, c); ec_irq(s); return;
     }

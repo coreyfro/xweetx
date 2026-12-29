@@ -43,6 +43,6 @@ white and closes again; the missing graphics chip is the likely reason, not chec
 - No touchscreen, Wi-Fi, keyboard, touchpad, sound, 3D or motion sensor. Memory timing, caches and heat don't exist here.
 - The processor is a Cortex-A9 with the PJ4B's number. It lacks the iWMMXt instructions; the old 3.5.7 kernel announces them
   to its programs, so that kernel needs `XO4_POKE=628b80=e1a00000,628b88=e1a00000` (hides the announcement in memory only).
-- The EC works since 2026-12-29 (switching the port off no longer empties its FIFOs, as on the real chip). Still open: now and then one command ends in "timeout in STATE 3".
+- The EC works since 2026-12-29 (switching the port off no longer empties its FIFOs, as on the real chip). "timeout in STATE 3" was command 18, which the model left without an answer: fixed. After it, and sometimes at the start, came "timeout in STATE 1": a bug in the kernel's driver, fixed by `patches/linux-xo4/0005`. With the old driver the full system did not switch off (D117).
 - `XO4_EC_STUCK=1` in the environment makes the EC's port busy until it is reset. A kernel without `patches/linux-xo4/0004` then shows what the real XO-4 showed: "Flush failed" every 3 s.
 - A chip register that is missing here reads 0. `NAME.log` lists every one touched for the first time.
