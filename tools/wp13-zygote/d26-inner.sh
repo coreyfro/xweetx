@@ -1,10 +1,13 @@
 #!/bin/bash
 # D26 proof harness — INNER (runs inside dbus-run-session on smarty).
-# Env from the outer: O T Q SRC RUN EV D.
+# Env from the outer: O T Q SRC RUN EV D + CLIENT_BIN SHIM_DIR.
 #
 # Proves, on the v02chat target tree under qemu-i386 against Xvfb, THROUGH
-# THE REAL sugar-activity3 ENTRY POINT (the D26 client, tools/wp13-zygote/
-# sugar-activity3):
+# THE REAL sugar-activity3 ENTRY POINT — the C client (N67/A-267: the client
+# moved from Python to C; the outer harness compiles
+# tools/wp13-zygote/sugar-activity3.c with the image toolchain and passes the
+# binary as CLIENT_BIN; its miss path execs the sugar-activity3.py wrapper,
+# the byte copy of the Python client the original D26 proved):
 #   1. the zygote (v0.2) preloads, audits itself X-connection-free, LISTENs;
 #   2. for ALL NINE shipped activities: a launch via client->zygote opens a
 #      window (zygote-hit marker + child lineage PPID==zygote), and the
@@ -15,8 +18,11 @@
 #      exactly as activityfactory._child_watch_cb expects; windows disappear;
 #   4. Resume: relaunch with the SAME activity id (the shell's resume path
 #      re-runs get_command() with the existing handle) opens a window again;
-#   5. Fallback: with the zygote killed, the client falls back to the stock
-#      in-process launch and the activity opens anyway.
+#   5. Fallback: with the zygote killed, the client execs the wrapper and
+#      falls back to the stock in-process launch and the activity opens
+#      anyway (the wrapper's python3 is reached through $SHIM_DIR — under
+#      qemu-user the host kernel cannot exec i386 binaries; in the image the
+#      kernel's binfmt_script execs /usr/bin/python3 directly).
 # Per-launch env reproduces activityfactory.get_environment(); per-launch
 # command line reproduces get_command() (exec line from activity/info + -b +
 # -a); cwd = bundle dir; stdin /dev/null; stdout/stderr = the launch log —
@@ -36,7 +42,8 @@ SOCK="$RUN/zygote-$$.sock"
 export SUGAR_ZYGOTE_SOCKET="$SOCK"
 PY="$T/usr/bin/python3"
 QEMU="$Q -cpu pentium2 -L $T"
-CLIENT="$SRC/sugar-activity3"
+CLIENT="${CLIENT_BIN:-$RUN/bin/sugar-activity3}"
+SHIM="${SHIM_DIR:-$RUN/shim}"
 STUB="$SRC/d21-datastore-stub.py"
 ZYGO="$SRC/zygote.py"
 ACTS="Calculate Chat Maze Memorize Paint Read Terminal TurtleBlocks Write"
@@ -73,13 +80,18 @@ wait_new_window() {
 # vmrss <pid> — resident KB of a host-visible process (qemu-i386 included).
 vmrss() { awk '/^VmRSS:/{print $2}' "/proc/$1/status" 2>/dev/null || echo "?"; }
 
-# launch <name> <aid> <logpath> — reproduces activityfactory._create_activity:
-# cwd=bundle, stdin=/dev/null, stdout/stderr=log, env=get_environment(),
-# command = exec-line args + -b <bundle_id> -a <activity_id>.
+# launch <name> <aid> <logpath> [extrapath] — reproduces
+# activityfactory._create_activity: cwd=bundle, stdin=/dev/null,
+# stdout/stderr=log, env=get_environment(), command = exec-line args +
+# -b <bundle_id> -a <activity_id>. The client is the compiled C binary,
+# exec'd directly under qemu (no interpreter). On a zygote miss it execs
+# the sugar-activity3.py wrapper next to itself; [extrapath] is prepended
+# to PATH for that case so the wrapper's "#!/usr/bin/env python3" reaches
+# the shim python3 (see d26-proof.sh) instead of the host python.
 # Sets LAUNCH_PID (the CLIENT pid — the pid the shell would watch).
 LAUNCH_PID=""
 launch() {
-    local name=$1 aid=$2 logpath=$3
+    local name=$1 aid=$2 logpath=$3 extrapath=${4:-}
     local bundle="$ACTS_DIR/$name.activity"
     local info="$bundle/activity/activity.info"
     local bid exec_line args aroot
@@ -94,7 +106,10 @@ launch() {
         export SUGAR_BUNDLE_ID="$bid"
         export SUGAR_ACTIVITY_ROOT="$aroot"
         export PATH="$bundle/bin:$PATH"
-        exec $QEMU "$PY" "$CLIENT" $args -b "$bid" -a "$aid"
+        if [ -n "$extrapath" ]; then
+            export PATH="$extrapath:$PATH"
+        fi
+        exec $QEMU "$CLIENT" $args -b "$bid" -a "$aid"
     ) < /dev/null >> "$logpath" 2>&1 &
     LAUNCH_PID=$!
 }
@@ -328,7 +343,10 @@ wait "$ZPID" 2>/dev/null
 sleep 1
 AIDF=$(mk_aid d26fb)
 win_ids > "$EV/win-fb-pre.ids"
-launch Terminal "$AIDF" "$EV/fallback-launch.log"
+# The C client misses (zygote dead) and execs the sugar-activity3.py wrapper
+# next to itself; the wrapper's shebang python3 is reached through $SHIM (see
+# d26-proof.sh — the host kernel cannot exec i386 binaries under qemu-user).
+launch Terminal "$AIDF" "$EV/fallback-launch.log" "$SHIM"
 FCPID=$LAUNCH_PID
 fb=0
 for _ in $(seq 1 30); do
