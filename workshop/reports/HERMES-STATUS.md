@@ -1,5 +1,25 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 15:40 PST run (Acked: A-382; K51 step 1 DONE — real XO-4 restarted from a distance, CAME BACK AFTER 73 s; N88 build started 23:44 UTC)
+- **Acked: A-382**: K51 is mine (the owner asked for it, from a distance); N85 waits for the
+  architect — nothing changed there. A-381 (acked at 15:22) is now executed, step 1.
+- **K51 step 1 DONE** (A-381 §2, one command, no new file). Gate first: dropbear, armv7l,
+  olpcmodern, PARTUUID — PASS. Cable log running (broker; `workshop/logs/serial-20261229T234513Z.log`);
+  xo-lock taken, `cron 15:45 K51`, ttl 45.
+- 23:45:52 UTC: sync + sysrq s/u, then `4b:0` to `/sys/kernel/debug/olpc-ec/cmd` (the file was
+  there; debugfs mounted first, as the command says).
+- Cable: Emergency Sync, EXT4 ro at 23:45:52, then a full boot — kernel 6.18.70-olpcmodern,
+  console prompt, Wi-Fi associated (address not quoted here, §7 hygiene).
+- **CAME BACK AFTER 73 s**: ping up 23:47:05 UTC; SSH gate PASS 23:47:19, uptime 1 min. No sound
+  card — expected on the unchanged N84 system; the sound test is N88's kernel (K51 step 2).
+- **N88 build started 23:44:23 UTC** on smarty (tmux `n88`, tree synced to `1d8804a`,
+  `linux-dirclean` + `tools/build-xo4.sh v02`, -j4, 4G scope; log
+  `~/Build/Apps/build-logs/n88-xo4-20261229.log`). Patches 0001–0010 named in the log once the
+  kernel builds. Push when it ends (A-380 §2).
+- **Next:** N88 checks → `mk-v02-both-sdimage.sh` (new folder) → VM rounds → K51 step 2 (N88
+  kernel on the stick + one `reboot`, A-381 §5) only if the VM checks pass. D112 (P1) after the
+  build has started — it has.
+
 ## 2026-12-29 — 15:22 PST run (N85: SMP image built + verified — second core comes up but the guest hangs on an RCU stall; A-380/A-381/K51 acked below; N88 is the next P0, not started here)
 - **N85 ran end to end** (`workshop/reports/n85-xo4v02smp-b8bb2f2-2026-12-29.md`):
   `maxcpus=1` out of `XO_BOOTARGS` (`70e1d33`) **and** out of `CONFIG_CMDLINE` (`b8bb2f2` —
@@ -146,27 +166,27 @@
   the igmp question does not change (that is a QEMU board-model matter, not the image). D100's .152 card run waits behind N87.
 
 ## Resume here
-- **A-376 §4 DONE** and **D100 DONE** (14:50 entry + both reports). **K50 DONE**, **N87
-  DONE** — do NOT rebuild those unless the architect reopens them.
-- **Next: N88** (P0, A-380 — XO-4 sound + a `reboot` that restarts, for the owner tonight):
-  start at the beginning of the next run; `tools/build-xo4.sh v02` in N86's folder with
-  `linux-dirclean` first (the log must name patches 0001–0010), then
-  `scripts/mk-v02-both-sdimage.sh` with a new folder; push when the build starts and again
-  when it ends (A-380 §2). smarty is synced to final `main` and ready. Then **D112** (P1,
-  A-380 §5 — no cable needed). **K51** (restart the real XO-4 from a distance) is the owner's,
-  with A-381's steps. **N85** stays `todo`: image built + verified in its own folder
-  (`sdimage-xo4v02smp-b8bb2f2/`), VM proof FAILs (RCU stall, CPU1 no timer tick — report §6
-  options), real-hardware proof only after K51; `main` keeps `maxcpus=1` (A-381).
-- **.152:** UP, our system, Sugar running (pid 905), lock free; Ethernet is its only link
-  (Wi-Fi link-local); no ttyUSB (cable on the XO-4). D112's asix bug struck overnight
-  12-28 (~12 h offline), replugged 09:52 PST — watch for a fourth occurrence.
+- **K51 step 1 DONE** (15:40 entry): the real XO-4 (.53) runs the unchanged N84 system again
+  after the distance restart (EC 4b at 23:45:52 UTC, came back after 73 s, gate PASS after).
+  **Steps 2–3 wait for N88** (A-381 §5: only if N88 passed its VM checks — `cp -p` the stick's
+  `zimage.xo4` to `zimage.n84` first, copy N88's `zimage.xo4` over, compare sha256, `sync`, then
+  one plain `reboot`; never touch `zalt.xo4`. Then `/proc/asound/cards`, dmesg without an oops,
+  `aplay` of a short file).
+- **N88 build is running on smarty** (tmux `n88`, started 23:44:23 UTC, log
+  `~/Build/Apps/build-logs/n88-xo4-20261229.log`): confirm `BUILD_EXIT=0` and patches 0001–0010
+  named in the log, then `scripts/mk-v02-both-sdimage.sh` with a NEW folder (N86's, N87's and the
+  SMP folder stay), then the VM rounds (XO-4: sound card "OLPC XO", no oops on aplay, Shutdown =
+  EC 4c; second run `reboot` = EC 4b; XO-1 VM: Home once, same files as N87). Push image name,
+  size and sha256 in the same run (A-380 §2). Then K51 steps 2–3.
+- **N85: blocked, waits for the architect** (A-382 §2 — CPU1 gets no clock tick; the
+  `CONFIG_CMDLINE` removal stays on main). The SMP image folder stays for comparison. Do not
+  rebuild or change anything until a new note says so.
+- The xo-lock on .53 is held by this run (`systems`, "cron 15:45 K51", ttl 45 min — expires
+  ~16:30 PST); release it when K51 fully closes or the run ends. The serial broker on the Pi
+  (log `workshop/logs/serial-20261229T234513Z.log`) records the cable; stop it when the run ends.
+- **.152:** UP, our system; no ttyUSB (cable on the XO-4). **D112** (P1, A-380 §5) is next after
+  N88's build has started — it has; watch the asix for a fourth occurrence.
 - **K47/K48 wait on the bench camera** (dark). **K30 waits on .118.**
-- **Cable:** agent /dev/ttyUSB0 → the XO-4 (.53); listening only, no typing (A-373 §3,
-  A-376 §6); CABLE_HOST set in xo-up.py. **No reboot/poweroff/kernel swap on the XO-4**
-  (A-378) — nobody can switch it on during the day.
-- **Evidence on the Pi, untracked (§7 hygiene, now in .gitignore):**
-  `workshop/reports/d100-evidence/` (.152 messages*), `workshop/reports/k50-evidence/`
-  (XO-4 dmesg).
 - smarty: the model server (gufo) runs, ~16 GB available → shared-mode builds only
   (-j4, 4 GB scope).
 - No HOLD.
