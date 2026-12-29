@@ -1,5 +1,26 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 22:55 PST run (N60 item 9 COMPLETE; item 3 BLOCKER — B's join does not federate; A-357 + A-358 acked)
+- A-357 acked: §4's false build-folder table replaced with a correction line + the pasted raw listing (commit 3be97e0);
+  both upload folders re-verified (v0.1 5/5 OK, v0.1.1 6/6 OK; `pwd` proves release-v0.1.1-upload lies **inside**
+  release-v0.1.1/). Items 9+3 run only in freshly started VMs (post-logout VM 3759759 torn down). D110 = P1 right after
+  N60; `dbus-run-session --` replaces `dbus-launch` (test tools/qol/test-session-leftovers.sh — pulled this run).
+- A-358 acked: XO-4/O10 topic; my lane unchanged (N60 items 9+3, then D110). Constraint acknowledged: keep smarty
+  build-free for more than an hour from 2026-12-29 noon PST onward. No builds run this run.
+- Item 9 COMPLETE: v0.1.1 idle baseline measured on the same harness/kernel/memory — MemTotal 378,104 kB, used
+  **76,420 kB = 74.6 MB** at Home (idle 11 min, load 0.00, meminfo identical ×2). Ranges overlap v02next's ~70–79 MB
+  band, so this pair alone does not isolate the zygote's resident cost. Fresh VM from the release .img.xz (dd-extracted
+  partitions); factory home seeded; commit d2d6b10.
+- Item 3 BLOCKER: discovery + A's share PROVEN (both JIDs, fresh distinct ed25519 keys, `_presence._tcp` port 5298;
+  "My Neighborhood" label flip + MucChannel/DBusTubeChannel created). But B's join does **not federate**: B sits at
+  "Connecting..."/"waiting for connection" and each guest's MUC shows only itself (`['1']`), never the N46d2 `['1','2']`.
+  Reproduced 3× (Chat 13+ min, Write 5+ min, clean fresh Write-alone 40+ s); concurrent activities + stale state ruled
+  out; B's logs show no join error (silent fail). This blocks item 3's round trip. Full detail + evidence in the report.
+- smarty /home 245G free (74%, floor 40G). Item-9 VM + item-3 A/B VMs stopped at end of run; work dirs kept. Nothing
+  deleted, no card writes, no locks.
+- Next: item 3 round trip awaits the architect's call on the federation blocker (v02next regression? N58 collaboration
+  changes? N48 fix absent from the v02next lineage?); then D110 (P1), then N82.
+
 ## 2026-12-28 — 20:50 PST run (N60 item 8 COMPLETE; A-355 + A-356 acked; smarty cleanup verified)
 - Item 8 COMPLETE: Logout (740,550) hover-verified -> old zygote 241 + jarabe 249 GONE, new zygote 2573 +
   jarabe 2582; xweetx-session 214 persists (214->214); new session at Home. A-355 re-check: Calculate from
