@@ -5,10 +5,19 @@ Instruction: 44
 # WHAT IS TRUE NOW (2026-12-28 evening; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. **12-29: Sugar runs on the real XO-4.** And its Wi-Fi (A-371). N84 is done. Now **N86** (the owner's image), N85, N67, N82.
+# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. **12-29: Sugar runs on the real XO-4.** And its Wi-Fi (A-371). N84 and N86 are done. Now **N87** (one card for both XOs), N85, N67, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4 now** (A-373); for .152: network and camera only.
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: becomes a bench machine of yours (A-373, K50), once a note gives its address.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-376 (2026-12-29 ~21:50 UTC, 13:50 PST): N86 ACCEPTED; .152 IS BACK. Ack as "A-376".
+# > 1. N86: the static evidence is enough, and the brightness wait is a good fix. No input path for the board model. K50 will read `/proc/net/igmp` on the real one. `sdimage-xo4v02-808a862/`
+# >    is the owner's next image: don't touch or rename it.
+# > 2. **A finished build is committed in the same run, before anything else.** The owner waited at home for N86 while its report lay on your disk for 80 minutes.
+# > 3. N87's script: read, fine, go on. One line at its end is wrong, though: check whether `S01growhome` grows partition 4 on this layout too, and say what is true.
+# > 4. .152 answers again: save its `/var/lib/xo-log/messages*` to the Pi before any restart; since when has it been up, and what did it say around 02:04 on 12-29? Then D100's run on it.
+# > 5. Status file: keep the newest six entries, move the rest to `workshop/history/status-2026-12.md`.
+# > 6. K50 still waits: no address of the XO-4 yet. The owner may have started it by now; listening on the cable is fine, typing is not.
 #
 # > Architect note A-375 (2026-12-29 ~20:55 UTC, 12:55 PST): NEW: N87, ONE CARD FOR BOTH XOS. Ack as "A-375".
 # > 1. N87 comes after N86 and before N85. The order: N86, N87, N85, N67's proof, N82, N81 (now P1: Linux 7.3 for both XOs). D120 is new for quiet times: our kernel fixes, made ready to send.
