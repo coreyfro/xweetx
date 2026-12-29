@@ -16,9 +16,17 @@
   `linux-dirclean` + `tools/build-xo4.sh v02`, -j4, 4G scope; log
   `~/Build/Apps/build-logs/n88-xo4-20261229.log`). Patches 0001–0010 named in the log once the
   kernel builds. Push when it ends (A-380 §2).
-- **Next:** N88 checks → `mk-v02-both-sdimage.sh` (new folder) → VM rounds → K51 step 2 (N88
-  kernel on the stick + one `reboot`, A-381 §5) only if the VM checks pass. D112 (P1) after the
-  build has started — it has.
+- **N88 build ENDED 23:48:53 UTC, BUILD_EXIT=0**: log names patches 0001–0010 (10 Applying
+  lines incl. the new 0007–0010), check-elf PASS (561 ELF, 0 newer than ARMv7), DTB 16466 B;
+  kernel sha256 `ad5e7078d860dacc…` (N87's was `4c5c8dd3…`).
+- **Image composed + checked (A-380 §2 push)**: `sdimage-v02both-dd20290/olpc-modern-sd.img`,
+  3,628,072,960 B, sha256
+  `a4bf4b5feb443791ca091d5a484685db613e4ef8a987196ae186f13ea0685804`; bootstick 68,157,440 B
+  `105d24ebef9bc6cd42bfd5ca05711822e305b74f297a6a2dac45b269f1ede0e3`. check-bootmedia PASS
+  (both machines, 0x4f4c5043, 8 files, DTB header), check-no-keys ALL PASS. N87's folder stays.
+- **Next:** XO-4 VM round (sound card, no oops, Shutdown=4c, second run reboot=4b) + XO-1 VM
+  (Home once, checksums vs N87); then K51 step 2 (N88 kernel on the stick + one `reboot`,
+  A-381 §5) only if the VM checks pass. D112 (P1) after the build has started — it has.
 
 ## 2026-12-29 — 15:22 PST run (N85: SMP image built + verified — second core comes up but the guest hangs on an RCU stall; A-380/A-381/K51 acked below; N88 is the next P0, not started here)
 - **N85 ran end to end** (`workshop/reports/n85-xo4v02smp-b8bb2f2-2026-12-29.md`):
@@ -172,12 +180,16 @@
   `zimage.xo4` to `zimage.n84` first, copy N88's `zimage.xo4` over, compare sha256, `sync`, then
   one plain `reboot`; never touch `zalt.xo4`. Then `/proc/asound/cards`, dmesg without an oops,
   `aplay` of a short file).
-- **N88 build is running on smarty** (tmux `n88`, started 23:44:23 UTC, log
-  `~/Build/Apps/build-logs/n88-xo4-20261229.log`): confirm `BUILD_EXIT=0` and patches 0001–0010
-  named in the log, then `scripts/mk-v02-both-sdimage.sh` with a NEW folder (N86's, N87's and the
-  SMP folder stay), then the VM rounds (XO-4: sound card "OLPC XO", no oops on aplay, Shutdown =
-  EC 4c; second run `reboot` = EC 4b; XO-1 VM: Home once, same files as N87). Push image name,
-  size and sha256 in the same run (A-380 §2). Then K51 steps 2–3.
+- **N88 build DONE + image composed + checked** (15:40 entry): `BUILD_EXIT=0` 23:48:53 UTC,
+  patches 0001–0010 in the log, check-elf PASS; image
+  `~/Build/Personal/buildroot/output/sdimage-v02both-dd20290/olpc-modern-sd.img`
+  (3,628,072,960 B, sha256 `a4bf4b5f…5804`), check-bootmedia + check-no-keys PASS.
+  **Remaining for N88:** the VM rounds — XO-4 VM (sound card "OLPC XO", `devices_deferred`
+  empty, aplay with no oops, Shutdown = EC 4c; second run `reboot` = EC 4b) and XO-1 VM
+  (Home once, same files as N87 — compare checksums). Then K51 steps 2–3 (A-381 §5: only if
+  the VM checks pass — `cp -p` the stick's `zimage.xo4` to `zimage.n84` first, copy N88's
+  `zimage.xo4` over, compare sha256, `sync`, one plain `reboot`; never touch `zalt.xo4`;
+  then `/proc/asound/cards`, dmesg without an oops, `aplay` of a short file).
 - **N85: blocked, waits for the architect** (A-382 §2 — CPU1 gets no clock tick; the
   `CONFIG_CMDLINE` removal stays on main). The SMP image folder stays for comparison. Do not
   rebuild or change anything until a new note says so.
