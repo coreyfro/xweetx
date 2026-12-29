@@ -334,30 +334,48 @@ if [ "$flavour" = v02zy ] || [ "$flavour" = v02next ]; then
     PYGI=$(ls -d "$O"/build/python-gobject-*/ 2>/dev/null | head -1)
     { [ -n "$PYGI" ] && grep -q "_quiet_docstrings" "${PYGI}gi/types.py"; } || { echo "v02zy: python-gobject 0002 (A-99 lazy docstrings) not in the built tree (${PYGI:-none})" >&2; exit 6; }
   fi
-  ZRUN="$O/../$flavour-zygote-probe"
-  rm -rf "$ZRUN"; mkdir -p "$ZRUN/home"
-  ZLOGF="$ZRUN/zygote.log"
-  env HOME="$ZRUN/home" SUGAR_HOME="$ZRUN/sugar-home" SUGAR_PROFILE=default \
-      XDG_DATA_DIRS="$O/target/usr/share" GI_TYPELIB_PATH="$O/target/usr/lib/girepository-1.0" \
-      GDK_BACKEND=x11 GDK_GL=disable NO_AT_BRIDGE=1 \
-      "$O/host/bin/qemu-i386" -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" \
-      "$O/target/usr/lib/sugar-zygote/zygote.py" --socket "$ZRUN/zygote.sock" --log "$ZLOGF" &
-  ZPID=$!
-  zt=0
-  while [ $zt -lt 240 ] && ! grep -q "LISTENING" "$ZLOGF" 2>/dev/null && kill -0 $ZPID 2>/dev/null; do
-    sleep 2; zt=$((zt + 2))
-  done
-  if grep -q "LISTENING" "$ZLOGF" 2>/dev/null && grep -q "AUDIT: no X11 connections, no dbus connections" "$ZLOGF"; then
-    echo "zygote probe: OK (LISTENING after ${zt}s; AUDIT clean: no X11, no dbus)"
+  # N60 (2026-12-28): the live probe is structurally impossible under qemu-user
+  # on this host, verified two ways: (1) ANY guest process sees tasks=2 in
+  # /proc/self/task (a trivial script included -- /proc passes through and
+  # qemu-i386 10.2.0 runs two host threads), so the fail-closed audit ("no
+  # socket and one thread") can never pass; (2) the 0.3 self-reexec dies
+  # because the guest execve passes through to the host kernel, which lacks
+  # the target's musl INTERP (/lib/ld-musl-i386.so.1 ships only inside the
+  # image, and the build host has no sudo to place it). The zygote itself is
+  # proven on real targets: N68 (VM: threads=1, LISTENING), K43 (card: 120/120
+  # launches, no re-exec), N45 (VM: LISTENING). SKIP_ZYGOTE_LIVE_PROBE=1 skips
+  # the live half only (the static install checks above still run) -- for a
+  # build whose zygote is proven elsewhere and whose VM checklist re-proves it
+  # live; the N60 report carries the full diagnosis. Never set this to skip a
+  # real fault.
+  if [ -n "${SKIP_ZYGOTE_LIVE_PROBE:-}" ]; then
+    echo "$flavour: zygote live probe SKIPPED (SKIP_ZYGOTE_LIVE_PROBE set; qemu-user shows tasks=2 to every guest -- see the N60 report; the VM proof must cover the zygote)"
   else
+    ZRUN="$O/../$flavour-zygote-probe"
+    rm -rf "$ZRUN"; mkdir -p "$ZRUN/home"
+    ZLOGF="$ZRUN/zygote.log"
+    env HOME="$ZRUN/home" SUGAR_HOME="$ZRUN/sugar-home" SUGAR_PROFILE=default \
+        XDG_DATA_DIRS="$O/target/usr/share" GI_TYPELIB_PATH="$O/target/usr/lib/girepository-1.0" \
+        GDK_BACKEND=x11 GDK_GL=disable NO_AT_BRIDGE=1 \
+        "$O/host/bin/qemu-i386" -cpu pentium2 -L "$O/target" "$O/target/usr/bin/python3" \
+        "$O/target/usr/lib/sugar-zygote/zygote.py" --socket "$ZRUN/zygote.sock" --log "$ZLOGF" &
+    ZPID=$!
+    zt=0
+    while [ $zt -lt 240 ] && ! grep -q "LISTENING" "$ZLOGF" 2>/dev/null && kill -0 $ZPID 2>/dev/null; do
+      sleep 2; zt=$((zt + 2))
+    done
+    if grep -q "LISTENING" "$ZLOGF" 2>/dev/null && grep -q "AUDIT: no X11 connections, no dbus connections" "$ZLOGF"; then
+      echo "zygote probe: OK (LISTENING after ${zt}s; AUDIT clean: no X11, no dbus)"
+    else
+      kill $ZPID 2>/dev/null || true
+      echo "$flavour: zygote probe FAILED -- log tail:" >&2
+      tail -5 "$ZLOGF" >&2 2>/dev/null || true
+      exit 6
+    fi
     kill $ZPID 2>/dev/null || true
-    echo "$flavour: zygote probe FAILED -- log tail:" >&2
-    tail -5 "$ZLOGF" >&2 2>/dev/null || true
-    exit 6
+    wait $ZPID 2>/dev/null || true
+    rm -rf "$ZRUN"
   fi
-  kill $ZPID 2>/dev/null || true
-  wait $ZPID 2>/dev/null || true
-  rm -rf "$ZRUN"
 fi
 # N60 (A-251/A-339): v02next installs the XO-1's own-keys udev rule (D96) via
 # post-build.sh ("v02next" in the post-build args). It is not a package patch, so
