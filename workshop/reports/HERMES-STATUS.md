@@ -1,6 +1,6 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
-## 2026-12-29 — 03:20 PST run (Acked: A-362, A-363, A-364; N67 core done — C client, 18/18 native suite; N83 r2 building)
+## 2026-12-29 — 03:20 PST run (Acked: A-362, A-363, A-364; N67 core done — C client, 18/18 native suite; N83 image DONE, checks green)
 - Owner: .152 still silent (ping 100% loss at 03:00, no route to host); the cable is on the XO-4 now and the bench camera
   is black — per A-363 §2 both are left to the owner. K47 / D100 .152 run stay on hold.
 - Acked: A-362, A-363, A-364 (pulled mid-run). Serial broker on agent stopped; /dev/ttyUSB0 released everywhere (A-364 §4).
@@ -13,11 +13,17 @@
   code after its 10 s socket timeout) — the documented difference, now measured, not asserted.
 - i586 target check: i686-linux-gnu-gcc -march=i586 -mno-sse compiles the C client clean, zero diagnostics (-Wall -Wextra -Wpedantic).
 - N67 remainder: D26 re-proof on a VM (installed-client change invalidates the old proof), then K42 on .152 (blocked + K43 first).
-- **N83 r2 build STARTED on smarty 03:05 PST** per A-364 §2 (no FRESH=1): tree synced to 974fb34 (8 build inputs
-  sha256-identical on both ends); config regenerated (fragment gained CONFIG_RESET_CONTROLLER=y, recorded as .config.built
-  so the FRESH=0 drift guard passes); linux + xo-power dirclean'd; kernel recompiling; log n83-xo4-r2-20261229.log.
-- Post-checks run inline at build end (A-364 §3): 4 patches in the log, RESET_CONTROLLER in the kernel .config, the finished
-  zImage's appended DTB decompiled (timer disabled / spi resets / pd_ignore_unused), then mk-xo4-sdimage.sh xo4v02.
+- **N83 r2 DONE — IMAGE BUILT, ALL CHECKS PASS** (A-364 §2, no FRESH=1): tree synced to 974fb34 (8 build inputs
+  sha256-identical both ends); config regenerated (fragment gained CONFIG_RESET_CONTROLLER=y, recorded as .config.built
+  so the FRESH=0 drift guard passes); linux + xo-power dirclean'd; build exit 0 03:05 PST (log n83-xo4-r2-20261229.log).
+- N83 checks all green (A-364 §3, against the finished artifacts): 4 patches applied; RESET_CONTROLLER none->y by
+  fragment at configure; appended DTB decompiled — local-timer disabled / spi@d4037000 resets=<0x03 0x4f> + EC slave
+  node / pd_ignore_unused in bootargs; firmware loads the DTB (fixer --check + check-bootmedia x3); 561 ELF files,
+  0 newer-than-ARMv7; CONFIG_DEBUG_LL off; olpc.fth == repo; boot-file shas match. Report: n83-xo4-image-r2-2026-12-29.md.
+- Image: beetx-v02-xo4.img, 2,017,460,224 B, sha256 0409ce93...30cbb, preserved as sdimage-xo4v02-0409ce93/.
+  FLAG (rule 12, reported not applied): check-bootmedia.py's WANT list is the dual-arch (xo1+xo4) layout; the xo4-only
+  stick trips 2 FAILs (bzimage/bzalt.xo1 absent) though every xo4-specific check passes. Options in the report.
+- D114 + N82 unblocked by the image; real-hardware XO-4 boot stays owner+architect (O10). No card written.
 - Two test-harness bugs found and fixed en route (the fake zygote's execve needs a mapping; the driver passed the client
   path as the child's argv) — the suite went from 20+ failures to green.
 - No card writes, no locks, nothing deleted; guests A/B, the :2242 orphan and all pre-existing tmux sessions untouched;
@@ -171,30 +177,28 @@
   ~/n60-vm-run3-20261228. Remaining: item 2 re-run, 8, 3, 9.
 
 ## Resume here
-- **N83 r2 build RUNNING on smarty** (started 03:05 PST; setsid nohup, 4G scope, survives runs). Poll:
-  ssh smarty 'tail -5 ~/Build/Apps/build-logs/n83-xo4-r2-20261229.log'. Launcher ~/launch-n83-r2.sh
-  (guards exit 3; config regenerated + .config.built recorded; linux+xo-power dirclean'd; FRESH=0;
-  shared -j4). When make finishes the script appends a POST-CHECKS block (A-364 §3: 4 patches, kernel
-  .config RESET_CONTROLLER, zImage appended-DTB decompiled via dtc — timer disabled / spi resets /
-  pd_ignore_unused) then runs mk-xo4-sdimage.sh xo4v02 and prints the image path. On success: preserve
-  the image as sdimage-xo4v02-<imgsha8>/, run the N83 checks (check-bootmedia.py, CONFIG_DEBUG_LL off,
-  boot/olpc.fth == repo), report path/size/sha256 + the post-check output. On failure: last 50 log
-  lines, diagnose; rule 7 applies (two failed attempts at the same problem = stop and report).
-- **N67 remainder** (committed 974fb34): D26 nine-activity re-proof on a VM — the installed /usr/bin/
-  sugar-activity3 becomes the C client + sugar-activity3.py wrapper, which invalidates the old D26 proof
-  (package/sugar-zygote/sugar-zygote.mk header); the .mk integration change is a separate step, re-run D26
-  after. Then K42 launch matrix on .152 (blocked: .152 down; K43 first). Suite re-run:
-  python3 tools/wp13-zygote/n67-native/test-n67.py (~2 min, builds its own binary; valgrind installed).
-- **.152**: silent at 03:00 (ping 100% loss, no route to host). The null modem is on the XO-4 now (A-362)
-  — the cable witness no longer applies to .152; network + camera only; if both silent, leave it to the
-  owner (A-363 §2). D100 .152 run + K47 stay on hold until it answers.
-- Guests still RUNNING: A=Alpha 169.254.46.1 :2246 ~/n46-vm-a, B=Bravo 169.254.46.2 :2247 ~/n46-vm-b
-  (v02next, nLan 127.0.0.1:4444, 384MB TCG). Don't stop what you didn't start. smarty: ~12 pre-existing
-  tmux sessions + the :2242 orphan + MY N83 build (poll it). /home ~240G free, ~16G RAM avail.
-- smarty quiet time begins noon PST 12-29 (A-360): no new builds after ~11:00; keep smarty build-free
-  an hour+ from noon. The r2 build should be done well before then (kernel rebuild ~1-2 h from 03:05).
-- Order (A-362 §3 + A-364 §3): N83 (building) -> D114 (needs the image; tools/xo4-vm/ on smarty) -> N82
-  (waits for the image). D112 waits for the cable back (A-362 §3). Desk tasks in between. No HOLD.
+- **N83 is DONE** (03:05 PST): image beetx-v02-xo4.img 2,017,460,224 B, sha256 0409ce93...30cbb,
+  preserved as output/sdimage-xo4v02-974fb34/ (img + SHA256SUMS + BOOTFILES.sha256); all A-364 §3 checks
+  green; report n83-xo4-image-r2-2026-12-29.md; board N83 -> done. FLAG for the architect (rule 12,
+  reported not applied): check-bootmedia.py's WANT list is the dual-arch layout — 2 FAILs (bzimage/bzalt.xo1
+  absent) on the xo4-only stick the task's own recipe stages; every xo4-specific check passes. Options in
+  the report: (a) per-flavour WANT / --flavour flag, (b) xo4 stick also carries the XO-1 kernels.
+- **Next: D114** (XO-4 VM boot, needs N83's image — now available): tools/xo4-vm/ on smarty (README;
+  firmware q7c07.rom + QEMU 11.2.0 from public pages into ~/xo4vm, never the repo); start the image from
+  USB with snapshot=on; pictures at 40/90/180/300 s; how far: rootfs, login, Xorg, Sugar? A-361 §5: D114's
+  VM is allowed in the quiet time (2 threads at most). Then N82 (waits for the image — unblocked).
+- **N67 remainder** (doing, 974fb34): D26 nine-activity re-proof on a VM — the installed /usr/bin/
+  sugar-activity3 becomes the C client + sugar-activity3.py wrapper, invalidating the old D26 proof
+  (sugar-zygote.mk header); the .mk integration change is a separate step, re-run D26 after. Then K42 on
+  .152 (blocked: .152 down; K43 first). Suite: python3 tools/wp13-zygote/n67-native/test-n67.py (~2 min).
+- **.152**: silent at 03:00 (ping 100% loss). Null modem is on the XO-4 now (A-362) — no cable witness for
+  .152; network + camera only; if both silent, leave it to the owner (A-363 §2). D100 .152 run + K47 hold.
+- Guests still RUNNING: A=Alpha 169.254.46.1 :2246 ~/n46-vm-a, B=Bravo 169.254.46.2 :2247 ~/n46-vm-b.
+  Don't stop what you didn't start. smarty: ~12 pre-existing tmux sessions + the :2242 orphan; my N83 build
+  is FINISHED (nothing of mine running). /home ~238G free, ~16G RAM. Quiet time from noon PST (A-360):
+  no new builds after ~11:00; D114's VM allowed (2 threads, A-361 §5).
+- Order (A-364 + A-362 §3): N83 done -> D114 -> N82 -> desk tasks. D112 waits for the cable back (A-362 §3).
+  K45 .152-gated; K47/K48 HOLD (camera). No HOLD.
 
 ## 2026-12-28 — 18:55 PST run (N60 item 2 MET: 9/9 activities launch through the session zygote; item 6 direct child measured)
 - git pull: smarty 311c84d; no new architect notes (A-352 still latest; both workshop files unchanged since the 17:55 ack).
