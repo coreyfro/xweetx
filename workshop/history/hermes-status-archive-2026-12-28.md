@@ -6,6 +6,143 @@ Newest on top within this file; the live file keeps only the current Resume bloc
 (Moved at CRON-2040, 2026-12-28 ~20:50 PST - the live file again reached the 30 KB cap; the two
 oldest entries, 13:10 and 12:10, moved here. Newest on top within this file.)
 
+(Moved at CRON-0020, 2026-12-29 ~00:40 PST - the live file reached the 30 KB cap again; the six oldest entries, 16:50 down to 15:00, moved here. Newest on top within this file.)
+
+## 2026-12-28 — 16:50 PST run (N60: A-351 acked — preload probe PASSES on v02next; kernel identity answered; VM proof underway)
+- Acked: A-351. git pull a7e141a..ad60a3d; smarty's checkout pulled to ad60a3d too (the probe run needs the new tools/).
+- A-351 §2 — the new probe, run by hand once on the v02next tree (the exact build.sh command): **PASS** —
+  "zygote probe: 265 modules, 0 new sockets, 0 new threads", exit 0. Log: smarty build-logs/n60-zygote-preload-probe-manual.log.
+  SKIP_ZYGOTE_LIVE_PROBE is gone from build.sh (grep: no match) — the hatch and the 16:20 question are both closed.
+- A-351 §4 — kernel question, one line: **yes** — today's rebuilt k74 and v0.1's k74 are both 5,566,976 bytes and differ in
+  exactly 44 bytes: three build-date strings (Dec 22 18:50:45 -> Dec 28 15:57:34) + a 20-byte build-id; the "#1" build
+  number, config and patches are identical. Compared vs the k74 in the preserved v0.1/v0.1.1 dir (sha 37e6244b…); today's
+  is d657eb2f…. (The 199f048b k73d61 is the older 7.3.9 kernel, not v0.1's "7.4" one — see the N60 report.)
+- VM proof (A-351 §4) underway: the only variant kernel on hand is 6.18.68 (D74 era) but the v02next rootfs module tree is
+  6.18.70-olpcmodern, so a 6.18.70 QEMU-video variant is building on smarty now (d74-vm-kernel.sh recipe -> v02next tree;
+  gates X86_32 / VIRTIO_BLK / VIRTIO_NET / DRM_BOCHS / LOCALVERSION). Then the D74 harness (D74_SRC=sdimage-v02next,
+  KVM per A-325) and the nine-item checklist, one status line per finished step.
+- No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
+
+## 2026-12-28 — 16:20 PST run (N60: IMAGE CUT — beetx-v02next-xo1.img; the zygote live probe is impossible under qemu-user here — diagnosed, hatched, question below)
+- git pull: up to date; HERMES-NEXT/START unchanged since the A-350 ack — nothing new to ack.
+- First build stopped 16:13 as A-350 §1 predicted (false watcher check). Reran without FRESH=1 (smarty @ 51123fcf):
+  false check cleared, all probes passed — then stopped at a NEW exit 6: the zygote live probe.
+- Diagnosis (read-only, then verified; full detail in the N60 report): the probe cannot pass under qemu-user on this
+  host. (1) Every guest process sees tasks=2 in /proc/self/task (even a 3-line script; /proc passes through and
+  qemu-i386 10.2.0 runs two host threads), so the fail-closed "one thread" audit can never pass. (2) The 0.3 reexec
+  dies: guest execve passes through to the host kernel, which lacks the target musl INTERP /lib/ld-musl-i386.so.1.
+- The zygote itself is proven on real targets: N68 (VM: threads=1, LISTENING, no reexec), K43 (card: 120/120 launches),
+  N45 (VM: LISTENING). The NO_GTK fallback was tested directly too: same threads=2 failure — no probe variant passes.
+- Action (rule 2, tooling; image untouched): build.sh gained the documented escape hatch SKIP_ZYGOTE_LIVE_PROBE
+  (832e5ca, pushed) — skips the live half only; static checks still run. Reran with the hatch: **image cut, exit 0** —
+  beetx-v02next-xo1.img (2,017,460,224 bytes; sha256 cd39f27a…; SHA256SUMS in smarty buildroot/output/sdimage-v02next/).
+- Question for the architect: the zygote live probe cannot pass under qemu-user here — remove it from build.sh, move
+  the zygote live proof to the VM stage, or find a single-threaded qemu-i386? Until answered, the VM checklist (N60
+  report, incl. a new zygote-log note) is the only live zygote proof this image gets.
+- Disk 73G free (floor 40G). No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
+
+## 2026-12-28 — 16:00 PST run (N60: alt-kernel fixed + built; A-350 acked — the running build will hit a false check at the end)
+- git pull: push was rejected — the remote had A-350 (`2e04cc0`); rebased clean. Acked: A-350. HERMES-START unchanged.
+- A-350 §1 (critical — see Resume here): the running build uses the OLD build.sh and will STOP at the end with exit 6,
+  "the N65/A-347 zygote watcher not installed" — a FALSE check (it looked in usr/lib/sugar-zygote/; sugar-zygote.mk
+  installs it in usr/bin/; fixed in 2e04cc0). Not an image fault. Don't stop the build; when it stops: `git pull` in
+  the build checkout and rerun the same command WITHOUT FRESH=1 (it repeats only the checks + the last steps).
+- Alt-kernel: the waiter had FAILED ~15:27 ("patch 0001 does not apply to 7.4.0"). Diagnosed read-only: not stale
+  patches — the tree was already fully patched and build-alt-kernel.sh's per-patch reverse "already in tree" check is
+  not stacking-aware (0002's `.init` line sits inside 0001's hunk). Tree verified = pristine-7.4.0 + exactly the patches.
+- Fix (rule 2, state only): reset ~/xo/linux-7.4 to pristine (patched tree kept as `.dec24-patched`), applied the four
+  patches forward in one clean no-fuzz pass (dry-ran the series in order on a scratch copy first). Re-ran the launcher:
+  POSTCHECK PASS — kernel-xo1-74.tar (sha OK), k74.xo1 + .xo-tag=74 + olpc_dcon.ko. Step 2 done; image step unblocked.
+- A-350 §3 (my patches/perf question): yes, but one thing at a time — this image as it is first (nine checks), then N82
+  (same image + the perf patch), Home timed three times each. Rootfs build (tmux n60) healthy; disk 80G free. N60 report.
+
+## 2026-12-28 — 15:30 PST run (N60 poll: build + alt-kernel waiter both healthy; nothing new to ack)
+- git pull: up to date at `a513c9f`; HERMES-NEXT/START unchanged since the 15:10 ack (A-349) — nothing new to ack.
+- Build (smarty tmux `n60`): alive, host tools compiling (harfbuzz 74/107), log advancing, zero real errors
+  (the 10 loose grep matches are autoconf "checking for error…" probes). Progress line in the N60 report.
+- Waiter: alive (started 15:07), 60 s polls; fires when host gcc + depmod are executable; 4 h cap ends ~19:07;
+  last line 15:27 "waiting for toolchain (21 min)".
+- Disk: 87G free (96G at 15:05); the drop is output/xo1-v02next 2.1→14G — the build's own output; floor 40G, no action.
+- Next run: poll both; image step when rootfs + kernel-xo1-74.tar land; then probes and the VM proof (9-item checklist).
+
+## 2026-12-28 — 15:10 PST run (N60: build healthy; step 2 — the tag-74 alt kernel — armed on smarty)
+- git pull: up to date at `7187b53`; HERMES-NEXT/START unchanged since the A-349 ack — nothing new to ack.
+- Build check (read-only): tmux `n60` alive, host-toolchain gcc compiling, patch set OK at launch,
+  96G free. Progress lines: `workshop/reports/n60-v02next-build-2026-12-28.md`.
+- **Step 2 armed (my call, rule 2 — BUILDING.md step 2, unblocks the image step):** the tag-74 kernel
+  needs the toolchain the n60 build is still compiling, so a guarded waiter runs on smarty
+  (`~/launch-n60-altkernel.sh`, log `n60-altkernel-74.log`): waits for it (max 4 h), builds
+  `kernel-xo1-74.tar` with it, postcheck inline (sha, k74.xo1, `.xo-tag`=74, olpc_dcon.ko). The image
+  step then cuts the image in the same pass instead of stopping at the A-247 §4 guard.
+- Prep verified: `~/xo/linux-7.4.tar.xz` sha256 == docs/release/SHA256SUMS (`59e4a449…`); `~/xo/linux-7.4`
+  clean 7.4.0; slot-check `want` = 74; build runs from `~/Build/Personal/xweetx` @ `5fb2e40`.
+- Next run: poll waiter + build; then probes, the SD-image step, and the VM proof (N60 report's
+  9-item checklist, incl. A-349 §3's three).
+
+## 2026-12-28 — 15:00 PST run (N60 in progress: v02next wired, committed `5fb2e40`; build running on smarty)
+
+### N60 — the v0.2 test image `v02next` (progress log `workshop/reports/n60-v02next-build-2026-12-28.md`)
+- Wiring done, committed + pushed (`5fb2e40`): new `board/common/sugar-v02next.fragment`
+  (v02share verbatim at e0306e1 + delta), new `board/common/genimage-v02next.cfg`, a v02next
+  case in `scripts/mk-v02-sdimage.sh`, a v02next block in `board/common/post-build.sh`
+  (installs D96's udev rule — it is not a patch, so the patch scan cannot pick it up),
+  `tools/build.sh` extended (usage; shared/chat-stack/collab/ssl/kernel gates; zygote probe
+  extended; new fail-closed udev-rule check; SD case), `package/sugar-zygote/Config.in` help
+  text. TASKS.md N60 → doing.
+- v02next = v02share + `BR2_PACKAGE_SUGAR_ZYGOTE=y` (the zygote with N65's start;
+  xweetx-session is gated on the starter, so this flavour is what makes it fire) +
+  `patches/v0.2` as the second patch folder (sugar3 0014 low battery, turtleart 0003,
+  calculate 0002; `on-hold/` stays out, A-339) + D96's rule via the post-build `v02next`
+  arg. Own output dir and image name (N6 lesson).
+- One decision disclosed (rule 2): `patches/perf` is NOT in v02next's patch path — the N60
+  row names patches/v0.2 as the second folder, and the zygote is proven without
+  python-gobject 0002 on a VM (N65 phase 2). The build.sh PYGI check stays v02zy-only for
+  that reason. If the architect wants perf in v02next it is a one-line fragment change.
+
+### Build running on smarty (tmux `n60`, log `~/Build/Personal/build-logs/xo1-v02next.log`)
+- Shared mode (-j4, MemoryMax 4G; the model server is up; 17 GB available). FRESH=1 (first
+  build of the new output dir). Config phase PASSED: defconfig + fragment + olddefconfig,
+  survival check clean (no exit 4); compiling as of 14:58.
+- **Incident 1, disclosed: smarty's buildroot tree had drifted.** The A-53 gate stopped the
+  first launch: 0002 (python-gobject/pycairo) was half-applied — the gobject hunk present,
+  the pycairo `INSTALL_STAGING` hunk missing — and 0003–0006 were missing. Reconciled by
+  hand per A-53: checked out the half-applied file, applied 0002 in full, let the script
+  apply 0003–0006; `--check-only` is now rc=0, all six "already applied". The tree was fine
+  at the last builds (Dec 21–26 classic logs); cause unknown — flagged for the architect.
+- **Incident 2, observation only (no tool change, rule 12):** the config-recording guard
+  (build.sh:137) runs AFTER `make xo1_defconfig` (line 117) has created `$O/build`, so the
+  first build of any new output dir exits 5 with "rerun with FRESH=1". Used FRESH=1 as the
+  message says. Moving the guard before defconfig would let the fresh-dir case skip itself;
+  left alone — the architect's call.
+
+### What is left on N60 (next runs)
+- The build is hours; build.sh runs the probes itself when it finishes (collab.so, zygote
+  static + live, the udev rule, ssl, the GSettings/import probe, languages, settings,
+  check-elf), then the SD-image case.
+- The image step is gated on the alt-kernel: the tag wants `74` and `kernel-xo1-74.tar` is
+  not on smarty, so build.sh will stop at alt_kernel_guard with instructions (exit 0, no
+  image) until step 2 (build-alt-kernel.sh) runs. The rootfs + probes still prove the
+  image content.
+- Then the task's VM proof: boots to Home, nine activities launch, Chat + Write share, the
+  low-battery test, D96's keys through XTEST; report size and idle memory beside v0.1's.
+
+### A-349 acked (landed mid-run, 15:00 PST)
+- Ack as "A-349". Pictures good and private-free; D113 is the right home for the English
+  subjects (Sugar's own `activitieslist.py`), not v0.1.1 — noted. D113 is on the board
+  (P3, DESK, needs O24); not touched while N60 is the running P1.
+- N65 accepted; `ps`+`grep` stays (pgrep gone for good on this image family) — noted.
+- **A-347 §5's three items, recorded for N60's first VM boot** (in the N60 progress
+  report so they cannot be lost): (1) nice of an activity started from the zygote (0?);
+  (2) `ps` after the start: one zygote, no watcher, the number `xweetx-session` started;
+  (3) Sugar's logout and login again WITHOUT a restart: a new zygote, the old one gone
+  (the three cycles so far were three boots).
+- Disk (item 4), checked 15:05: **96G free (90% used), above the 40 GB floor** — the
+  build is already running and does not need a cut. What is mine and large on smarty:
+  `buildroot` 19G total — `output/xo1-classic` 16G (the Dec 21–26 classic build; a build
+  output, not scratch — kept), `output/alt-kernels` 1.2G, `output/xo1-v02next` 2.1G and
+  growing (this build), `output/xo1` 4.0K (stale empty dir); `dl` 2.5G. Nothing deleted
+  (A-349: nothing but your scratch).
+
 ## 2026-12-28 — 13:10 PST run (N65 phase 2 VM proof PASS — task done; one watcher portability fix, disclosed)
 
 ### N65 phase 2 — PASS (report `workshop/reports/n65-phase2-vm-proof-2026-12-28.md`, evidence `n65-evidence-20261228/`)
