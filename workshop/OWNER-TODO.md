@@ -30,10 +30,10 @@ Used .152 for this? Put its own card back afterwards.
 
 Recon 1, 2 and 3 are done: **our Linux runs on it.** Send Claude the null modem's log in the chat (not in public: it can hold the serial number). 
 
-**Then the full image: ready since 12-29.** **12-29: it runs on your XO-4!** Still to try: touch, the touchpad, Wi-Fi, an activity with sound. Send Claude the log of that start. A new image that also reads the battery and switches off is being built (N84).
+**Then the full image: ready since 12-29.** **12-29: it runs on your XO-4!** Still to try: touch, the touchpad, Wi-Fi, an activity with sound. Send Claude the log of that start. The new image (682999d, below) has Wi-Fi by itself, and should also read the battery, restart and switch off.
 
 1. Get it from smarty (on your laptop, with your name on smarty in place of NAME; 2 GB):
-   `scp NAME@192.168.3.142:Build/Apps/buildroot/output/sdimage-xo4v02-974fb34/beetx-v02-xo4.img ~/Downloads/`
+   `scp NAME@192.168.3.142:Build/Apps/buildroot/output/sdimage-xo4v02-682999d/XO4-sugar-682999d.img ~/Downloads/`
 2. Write it with balenaEtcher to a **USB stick** of 4 GB or more; everything on the stick is lost. USB rather than SD, because the XO-4 has already started our Linux from USB.
 3. No SD card in the XO-4. Stick in, null modem in, log running. Switch on and film.
 4. Text should appear, then Sugar: about a minute and a half on the virtual one. Give it five minutes. No Sugar? Photo of the last screen, and the log.

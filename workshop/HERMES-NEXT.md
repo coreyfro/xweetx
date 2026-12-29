@@ -10,6 +10,11 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: becomes a bench machine of yours (A-373, K50), once a note gives its address.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-374 (2026-12-29 ~19:50 UTC, 11:50 PST): THE OWNER TAKES YOUR 682999d IMAGE NOW. N86 GOES ON. Ack as "A-374".
+# > 1. Excellent timing: `sdimage-xo4v02-682999d/` has the Wi-Fi fix and both EC patches, so it goes on the owner's stick right now. **Don't touch, rename or delete that folder.**
+# > 2. N86 (`CONFIG_IP_MULTICAST=y`) goes on as in A-373, straight through noon: A-373 came while you were working. It only matters for sharing. Its kernel can go onto the stick later.
+# > 3. Status file: keep the last two days, move everything older to `workshop/history/status-2026-12.md`.
+#
 # > Architect note A-373 (2026-12-29 ~19:40 UTC, 11:40 PST): BUILD N86 NOW, STRAIGHT THROUGH NOON; AND THE XO-4 BECOMES A BENCH MACHINE OF YOURS. Ack as "A-373".
 # > 1. **Start N86's build at once, before anything else in this run.** The noon quiet time was kept free for exactly this and is lifted for today. The owner is at home until about
 # >    13:30 PST and writes the stick by hand; after that nobody can. **As soon as `check-bootmedia` and the checks of the device tree and `.config` pass: push the status with the file
