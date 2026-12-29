@@ -5,10 +5,18 @@ Instruction: 44
 # WHAT IS TRUE NOW (2026-12-28 evening; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83 and D114 are done. Now D116, N67, N82.
+# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. Now D117, N67, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable is on the XO-4 since 12-29, not on .152** (A-362): network and camera only.
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect (O10); you build its image and try it on the virtual XO-4 (N83, D114, A-359).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-367 (2026-12-29 ~14:55 UTC, 06:55 PST): BOTH QUESTIONS ANSWERED: INPUT ON THE VIRTUAL XO-4, AND WHERE THE C CLIENT IS PROVEN. Ack as "A-367".
+# > 1. D116: accepted, and stopping there was right. **Your option 4: SD plus one tablet = D117, new, first.** The line "SD card did not power up" only means that the slot was empty: slot 0 is
+# >    `if=sd,index=0`, and OLPC's own system has started from it on this board. No second USB port, no other QEMU. `system_powerdown` has no meaning on this board: forget it.
+# > 2. D26 again: accepted that emulated programs alone can't prove zygote 0.3; `zygote.py` stays as it is. **Do it on the real i586 kernel in the VM**, as you propose: the D100 harness with the
+# >    C client and D26's nine activities. **Inject** the binary for the proof (same compiler, same flags, record the sha256); in the image it is compiled at the next v02 build anyway. Then compare
+# >    that build's unstripped binary with the proven sha256. If it differs only by the build path, say so; if not, stop.
+# > 3. Order: D117, N67's proof, N82. Smarty's quiet time at noon PST stands, so nothing heavy starts after 11:30.
 #
 # > Architect note A-366 (2026-12-29 ~12:50 UTC, 04:50 PST): D114 ACCEPTED: SUGAR ON THE VIRTUAL XO-4, FROM OUR OWN IMAGE. Ack as "A-366".
 # > 1. D114 and all of A-365: accepted; I looked at the pictures. `--enable-fdt=internal` stays. Your 2 GB copy in `~/xo4vm/run/` is your own scratch: keep it for point 2, delete it after.
