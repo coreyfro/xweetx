@@ -56,22 +56,29 @@ KVER=$(make -s -C "$KSRC" kernelversion)
 echo "== $BOARD: $KVER from $KSRC, tag $TAG"
 # Our kernel patches: patches/linux-BOARD (every kernel, also used by the release build) and
 # patches/linux-BOARD-MAJOR (carried only on that major, e.g. linux-xo1-7: the HGPK touchpad).
-# Applied to KSRC in place; a patch already in the tree is skipped, one that fits neither way stops us.
+# Applied to KSRC in place, and noted there in .xweetx-patches: a tree that already has exactly this series is left alone.
+# (Asking each patch "are you in?" by reversing it alone fails when a later patch changed the same lines: N60.)
 # A-130 (2026-12-19): check AND apply with Buildroot's exact flags (-F0 -g0 -p1, no fuzz), so a
 # patch that only fits with fuzz stops us here instead of shipping a fuzzy kernel.
-for d in "$EXT/patches/linux-$BOARD" "$EXT/patches/linux-$BOARD-${KVER%%.*}"; do
-  [ -d "$d" ] || continue
-  for p in "$d"/*.patch; do
-    [ -f "$p" ] || continue
-    if patch -d "$KSRC" -F0 -g0 -p1 -R -s -f --dry-run < "$p" >/dev/null 2>&1; then
-      echo "   patch ${p#"$EXT"/}: already in the tree"
-    elif patch -d "$KSRC" -F0 -g0 -p1 -s -f --dry-run < "$p" >/dev/null 2>&1; then
+set --
+for p in "$EXT/patches/linux-$BOARD"/*.patch "$EXT/patches/linux-$BOARD-${KVER%%.*}"/*.patch; do [ -f "$p" ] && set -- "$@" "$p"; done
+NOTE=$KSRC/.xweetx-patches
+SERIES=$(for p in "$@"; do sha256sum < "$p" | cut -c1-64; done)
+if [ -f "$NOTE" ]; then
+  [ "$(cat "$NOTE")" = "$SERIES" ] || { echo "$KSRC has other patches than ours of today: unpack a fresh $KVER there (or remove a half-patched tree)" >&2; exit 1; }
+  echo "   our $# patches: already in the tree"
+elif [ $# -gt 0 ]; then
+  echo "unfinished" > "$NOTE"
+  for p in "$@"; do
+    if patch -d "$KSRC" -F0 -g0 -p1 -s -f --dry-run < "$p" >/dev/null 2>&1; then
       patch -d "$KSRC" -F0 -g0 -p1 -s -f < "$p"; echo "   patch ${p#"$EXT"/}: applied"
     else
-      echo "patch ${p#"$EXT"/} does not apply to $KVER: refresh it (rule 7: don't force it)" >&2; exit 1
+      echo "patch ${p#"$EXT"/} does not apply to $KVER." >&2
+      echo "Was this tree patched before? Then unpack a fresh one. If it is fresh: refresh the patch (rule 7: don't force it)." >&2; exit 1
     fi
   done
-done
+  printf '%s\n' "$SERIES" > "$NOTE"
+fi
 K $BASE >/dev/null
 "$KSRC/scripts/kconfig/merge_config.sh" -m -O "$O" "$O/.config" $FRAGS >/dev/null
 # A distinct release string per tag, so its modules never mix with the release kernel's.

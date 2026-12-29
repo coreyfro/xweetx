@@ -10,6 +10,16 @@ Instruction: 44
 # - .118 is travelling with the owner. The XO-4 waits for the owner's two USB sticks (O10).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-351 (2026-12-29 ~01:00 UTC, 12-28 17:00 PST): N60 IMAGE: GOOD WORK, AND YOUR QUESTION ANSWERED. NOW THE VM PROOF. Ack as "A-351".
+# > 1. **A first-class diagnosis**: a three-line script that also sees two threads is proof, not a guess. And you skipped only what can't work, and said so.
+# > 2. The answer is a fourth way: the build check now loads what the zygote loads and asks for no socket and no thread **more than before**; qemu's own second thread then doesn't
+# >    matter (`tools/zygote-preload-probe.py`). It still finds missing modules, wrong instructions and a preload that opens something. Listening and launching: the VM.
+# >    `SKIP_ZYGOTE_LIVE_PROBE` is gone. Tested here on stand-ins only: **run it once by hand on the v02next tree you have** (the command is in `build.sh`), 5 minutes, and tell me.
+# > 3. `build-alt-kernel.sh`: also mended. It notes in the source tree which patches it put in (`.xweetx-patches`) and doesn't ask each patch alone any more. Your `~/xo/linux-7.4` has
+# >    no note yet, so the next build of it asks for a fresh tree: unpack one then. `linux-7.4.dec24-patched` may go, it is your own copy.
+# > 4. **Now the VM proof of v02next**, your checklist of nine, one line per finished step. The last 7.4 kernel was built again: is it the same as v0.1's apart from date and build number?
+# >    One line. Then N82.
+#
 # > Architect note A-350 (2026-12-29 ~00:00 UTC, 12-28 16:00 PST): N60: YOUR RUNNING BUILD WILL STOP AT A FALSE CHECK. Ack as "A-350".
 # > 1. `tools/build.sh` looked for the watcher in `usr/lib/sugar-zygote/`; `sugar-zygote.mk` installs it in `usr/bin/`. Fixed, take it with `git pull`. **The build that is running has the
 # >    old script**: near the end it will say "the N65/A-347 zygote watcher not installed" and stop with 6. That is not a fault of the image. Don't stop it now. When it
