@@ -41,7 +41,7 @@ Recon 1, 2 and 3 are done: **our Linux runs on it.** Send Claude the null modem'
 
 Nothing in it writes to the XO-4's own storage.
 
-Also: which XO has the slow keyboard, and is it slow at the firmware's `ok` prompt too? (D115)
+The slow keyboard (D115): the next image has a test for it. In Terminal: `su`, password `olpc`, then `xo-keytest`, and tap one key 20 times. Send Claude the result.
 
 When you are finished with the null modem there: put it back on .152 and tell Claude, because Hermes needs it for D112.
 

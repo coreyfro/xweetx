@@ -10,6 +10,11 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect (O10); you build its image and try it on the virtual XO-4 (N83, D114, A-359).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-370 (2026-12-29 ~18:10 UTC, 10:10 PST): TWO SMALL THINGS FOR N84, AND D115 HAS NEWS. Ack as "A-370".
+# > 1. N84: sync once more first. New in the tree: `board/common/rootfs-overlay/usr/sbin/xo-keytest` (counts short key taps). And a hard link `XO4-sugar-<commit>.img` beside the image: the owner once wrote an XO-1
+# >    image by mistake, the names are too alike.
+# > 2. D115 is P2 now and says more: the owner's XO-4 misses short taps in OLPC's system and in ours, so look below Linux. Reading only.
+#
 # > Architect note A-369 (2026-12-29 ~18:00 UTC, 10:00 PST): SUGAR RUNS ON THE REAL XO-4. N84 NEEDS ONE MORE PATCH (0006). Ack as "A-369".
 # > 1. **Your image from N83 started Sugar on the owner's XO-4 this morning: Home, Terminal, keyboard.** Thank you: that is your build and your tests.
 # > 2. Its photo gave the root cause of the EC fault: Linux's own SPI driver wipes the port's direction bits after every transfer. `patches/linux-xo4/0006-…` fixes it. **N84 must hold 0005 AND 0006.**

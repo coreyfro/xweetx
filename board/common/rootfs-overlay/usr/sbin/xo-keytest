@@ -1,0 +1,73 @@
+#!/usr/bin/python3
+"""How well does the keyboard catch short taps? Run as root: xo-keytest [taps]
+
+Tap one key the given number of times (20), quickly and lightly, as when typing.
+Then wait 3 seconds. It says how many taps arrived and how long each was held.
+It shows only times, never which keys. Ctrl+C stops it.
+"""
+import glob
+import select
+import struct
+import sys
+
+EV = struct.Struct("@LLHHi")        # struct input_event
+
+
+def keyboards():
+    found = []
+    for name in sorted(glob.glob("/sys/class/input/event*/device/name")):
+        text = open(name).read().strip()
+        if "keyboard" in text.lower():
+            found.append((name.split("/")[4], text))
+    return found
+
+
+def report(want, held):
+    print("\nTaps wanted: %d   taps that arrived: %d" % (want, len(held)))
+    if not held:
+        return
+    ms = sorted(held)
+    print("Held (ms): shortest %d, middle %d, longest %d" % (ms[0], ms[len(ms) // 2], ms[-1]))
+    print("Each (ms): " + " ".join(str(h) for h in held))
+
+
+def collect(files, idle=3.0, first=30.0):
+    """Read events until nothing comes for `idle` seconds."""
+    down, held, wait = {}, [], first
+    while True:
+        ready = select.select(files, [], [], wait)[0]
+        if not ready:
+            return held
+        for f in ready:
+            data = f.read(EV.size)
+            if not data or len(data) < EV.size:
+                return held
+            sec, usec, kind, code, value = EV.unpack(data)
+            if kind != 1:
+                continue
+            wait, now = idle, sec * 1000 + usec / 1000
+            if value == 1:
+                down[code] = now
+            elif value == 0 and code in down:
+                held.append(round(now - down.pop(code)))
+
+
+def main():
+    want = int(sys.argv[1]) if len(sys.argv) > 1 else 20
+    boards = keyboards()
+    if not boards:
+        sys.exit("No keyboard found.")
+    for event, text in boards:
+        print("%s: %s" % (event, text))
+    files = [open("/dev/input/" + event, "rb", buffering=0) for event, _ in boards]
+    print("Tap one key %d times, quickly and lightly. Then wait 3 seconds." % want)
+    held = collect(files)
+    # The Enter that started this test may show up as a release only: not counted.
+    report(want, held)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        pass
