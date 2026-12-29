@@ -7,9 +7,10 @@
 - List view button = Home toolbar rightmost ≡ at (1200,30), tooltip "List view / Ctrl+2"; row icons clicked at (82,Y).
 - Home-button X varies by activity (Calculate/Read/Terminal/TurtleBlocks/Write ~1200, Paint ~1230) → adaptive close
   (try 1230, verify child gone, else 1200); every activity verified GONE after close.
-- Non-fatal launch warnings (still HIT): Terminal VTE spawn-flag + missing 'add' icon; TurtleBlocks rfid.py SyntaxWarning;
-  Write GObject handler warning. Note for a real-XO pass.
-- VM up (pid 3759759, :2241, KVM 384MB, no reboot; zygote 241); List view active at end.
+- Item 8 (mechanism confirmed): ring view (round btn 1146,29) → right-click center XO (640,400) → menu OLPC-User +
+  Shutdown/Restart/Logout/My Settings/Register — HAS Logout (A-353 §8 first half MET). Logout click + new-zygote verify
+  next: full-image coords unreliable + mis-click risk (Shutdown/Restart) → pinpoint via cropped/zoom first. Evidence item8/.
+- VM up (pid 3759759, :2241, KVM 384MB, no reboot; zygote 241); ring view at end, center-XO menu open (item 8).
 - Acked: A-354 — items 2/4/5 ACCEPTED; list button (1199,29) + icons (x84, y88+56) confirm mine; close = stop button
   top-right. Order now 8 (logout), 9 (v0.1.1), 3 (share) — one VM enough for 8+9; then mark N60 + N82 done.
 - smarty /home (A-354 §5): 953G tot, 878G used, 73G avail, 93% (floor 40G). du: n60-vm 499M (up, keep); n60-vm-run2
