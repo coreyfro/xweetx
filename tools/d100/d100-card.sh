@@ -17,7 +17,7 @@ SESS_HOME=/home/olpc
 SESS_ENV=/tmp/.d100-session.env
 ZYG_SOCKET=/tmp/d100-zygote.sock
 ZYG_LOG=/tmp/d100-zygote.log
-LOCK_WHY="cron-0300 D100 phase table A-267"
+LOCK_WHY="${D100_LOCK_WHY:-cron-0300 D100 phase table A-267}"
 LOG=$OUT/run.log
 mkdir -p "$OUT"
 chown "$SESSUSER" "$OUT" 2>/dev/null   # root umask 077: olpc must write xlt-*.out / launch-*.log here
