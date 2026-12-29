@@ -1,20 +1,17 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
-## 2026-12-28 — 20:50 PST run (N60 item 8 MET: Logout -> new zygote 2573 + new Sugar 2582, old gone; new session at Home)
-- Item 8 MET (A-353 §4): ring view -> right-click center XO (640,400) -> menu -> Logout clicked at
-  (740,550) via xo-xtest.py, hover-verified first (Logout row highlighted, NOT Restart/Shutdown). Old
-  zygote 241 + old jarabe 249 GONE; new zygote 2573 (parent = session launcher 214) + new jarabe 2582.
-  Zygote log: fresh start, PRELOAD-COMPLETE modules 264, LISTENING v0.3-a268, jarabe-up pid 2582. New
-  session landed at the Home ring, clean (no errors). Evidence item8/ (hover-logout + after-home PNGs).
-- Observation for N60 / the memory baseline: the old session's dbus peripherals (dbus-launch 255, bus
-  256, at-spi 271/276/287, mission-control 293, telepathy 297, datastore 311) survived the logout as
-  orphans (parent pid 1); the new session started a duplicate set (mission-control 2603, datastore
-  2621). The old core (zygote/jarabe/metacity) did exit. Not cleaned (system services - architect's
-  call). Flagged for the zygote-memory number and logout hygiene.
-- No new architect notes: mailbox head still A-354 (acked at 20:15); HERMES-START unchanged since A-346.
-  ~/.hermes-live ~40 h stale -> this run is the active worker (A-18). No HOLD. VM 3759759 still up.
-  smarty /home 74G free (floor 40G). Nothing deleted, no locks taken, no card writes.
-- Next: item 9 (v0.1.1 same-harness 10-min baseline - copy the image first, never boot release-v0.1.1/), then item 3 (share, two fresh homes), then mark N60 + N82 done.
+## 2026-12-28 — 20:50 PST run (N60 item 8 COMPLETE per A-355; A-355 acked; disk listing done)
+- Item 8 logout (028d85f): Logout at (740,550) hover-verified; old zygote 241 + jarabe 249 GONE, new zygote
+  2573 + jarabe 2582; xweetx-session 214 persists (214->214); new session at Home clean. Zygote PRELOAD 264, a268.
+- A-355 item 2 MET ("a hit from the new one"): List view (btn 1200,30) -> Calculate (83,89) -> "zygote hit,
+  child pid 3034", CHILD_PPID=2573 = the NEW zygote. Window confirmed open, closed clean (3034 GONE). Item 2 closed.
+- A-355 acked. (Architect Logout coord 710,548; I measured 740,550 - same row, mine worked.) Sec.4 disk READ-ONLY done.
+- Sec.4 disk (nothing deleted, no new build): open tasks need xo1-v02next+sdimage (item 3), release-v0.1.1 (item 9),
+  host tree (N82). Superseded, architect picks: xo1-v02chat 27G, xo4-v02 25G, ~20 sdimage-v02chat ~17G, older v0.1.x.
+- Baseline flag: old dbus peripherals orphaned at logout (ppid 1), new session duplicated them; old core exited.
+- VM up (3759759, :2241, no reboot). smarty /home 74G free (floor 40G). Nothing deleted, no locks, no card writes.
+- Next: item 9 (v0.1.1 baseline, copy image first, never boot release-v0.1.1/), then item 3 (share, two fresh
+  homes), then N60 + N82 done. No new full build until disk settled (A-355 Sec.4).
 
 ## 2026-12-28 — 20:15 PST run (A-353 item 2 MET; A-354 acked — items 2/4/5 accepted; order now 8, 9, 3)
 - Item 2 MET (A-353 §3): all nine opened from the List view via xo-xtest.py as olpc in jarabe's own env; each a zygote
@@ -47,28 +44,24 @@
   ~/n60-vm-run3-20261228. Remaining: item 2 re-run, 8, 3, 9.
 
 ## Resume here
-- N60 v02next VM proof. VM UP on smarty: pid 3759759, SSH :2241 (nested: ssh smarty, then
-  ssh -p 2241 root@127.0.0.1 with -o UserKnownHostsFile=~/n60-vm/known_hosts), work ~/n60-vm,
-  guest 6.18.70-olpcmodern, KVM, 384MB. Boot recipe in the report.
-- MET: 1 (Home), 2 (all nine from the List view, zygote HIT, looked at, closed), 4 (8/8 in-guest),
-  5 (sendkey compose Frame toggle), 6 (nice=0), 7 (one zygote), 8 (logout -> new zygote 2573 /
-  new Sugar 2582, old 241/249 gone — THIS RUN), 9 baseline (idle ~70-79MB; v0.1 ref pending).
-  Remaining: 9 (v0.1.1), 3 (share) — A-354 order; then mark N60 + N82 done.
-- Item 8 method: ring view (round btn 1146,29) -> right-click center XO (640,400) -> menu (OLPC-User /
-  Shutdown / Restart / Logout / My Settings / Register); the Logout row is at (740,550) (menu x660-820,
-  rows 40px apart). Hover-verify the highlight first, then xo-xtest.py click. Guest: /tmp/n60/xo.sh runs
-  tools as olpc in session.env; shots via ~/n60-vm/shot.sh (QEMU-monitor screendump, 1280x800 PPM).
-- Item 9: boot the v0.1.1 image in the SAME harness/kernel/mem, 10 min at Home each, docs/BASELINE.md
-  formula (66.9MB was a real XO - don't compare). Copy the image first; never boot the one in
-  release-v0.1.1/. The zygote's memory cost is the number.
-- Item 3: two VMs, each a FRESH home (new keys - two copies of the seeded home share a key = same
-  person); Chat a line both ways, then Write.
-- Logout observation (20:50): the old session's dbus peripherals orphaned (ppid 1) and the new session
-  duplicated them - see the 20:50 entry; relevant to the zygote-memory baseline and logout hygiene.
-- Guest gotchas: no pgrep/bash/timeout/stat (use ps+grep, sh -s); copy via ssh pipe + sha256; /tmp/n60
-  must be 755 for olpc. smarty /home 93% full (74G free, floor 40G). Don't stop VMs you didn't start
-  (3759759 is mine). No HOLD. .152 free (English). K47/K48 wait on the bench camera (owner). O24/O10
-  owner-waiting. N82 needs N60.
+- N60 v02next VM proof. VM UP on smarty: pid 3759759, SSH :2241 (nested: ssh smarty, then ssh -p 2241
+  root@127.0.0.1 with -o UserKnownHostsFile=~/n60-vm/known_hosts), work ~/n60-vm, guest 6.18.70-olpcmodern,
+  KVM, 384MB. Boot recipe in the report. Session pids now: xweetx-session 214 (persists), zygote 2573,
+  jarabe 2582 (post-logout). Guest tools /tmp/n60/{xo.sh,xo-xtest.py,launch.sh}; shots ~/n60-vm/shot.sh.
+- N60 items MET: 1, 2 (nine List-view zygote HITs; A-355 re-confirmed Calculate hit from the NEW zygote 2573,
+  CHILD_PPID=2573), 4, 5, 6, 7, 8 (COMPLETE: logout -> new zygote 2573 + Sugar 2582, old gone; Calculate hit
+  from the new one), 9 idle baseline (~70-79MB). REMAINING: 9 (v0.1.1 same-harness baseline), 3 (share, two
+  fresh homes) - A-354/A-355 order; then mark N60 + N82 done.
+- A-355 acked. Sec.4 disk listing DONE (read-only, nothing deleted, no new build until the architect settles
+  it): full du + per-task needs in the report. Open tasks need xo1-v02next+sdimage (item 3), release-v0.1.1
+  (item 9), host tree (N82). Superseded (architect picks): xo1-v02chat 27G, xo4-v02 25G, ~20 sdimage-v02chat.
+- Item 9: boot v0.1.1 in the SAME harness/kernel/mem, 10 min at Home, docs/BASELINE.md formula (66.9MB was a
+  real XO - don't compare). Copy the image first; never boot the one in release-v0.1.1/.
+- Item 3: two VMs, each a FRESH home (new keys - two copies of the seeded home share a key = same person);
+  Chat a line both ways, then Write.
+- Guest gotchas: no pgrep/bash/timeout/stat (use ps+grep); copy via ssh pipe + sha256; /tmp/n60 must be 755
+  for olpc. smarty /home 93% (74G free, floor 40G). Don't stop VMs you didn't start (3759759 is mine). No HOLD.
+  .152 free (English). K47/K48 wait on bench camera (owner). O24/O10 owner-waiting. N82 needs N60.
 
 ## 2026-12-28 — 18:55 PST run (N60 item 2 MET: 9/9 activities launch through the session zygote; item 6 direct child measured)
 - git pull: smarty 311c84d; no new architect notes (A-352 still latest; both workshop files unchanged since the 17:55 ack).
