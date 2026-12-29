@@ -5,10 +5,19 @@ Instruction: 44
 # WHAT IS TRUE NOW (2026-12-28 evening; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). Now N83 (building), D114, D110, N82.
-# - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then: over the cable, unbind and bind (A-346, D112).
+# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. Now N83 (go on, the fault is fixed), D114, N82.
+# - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable is on the XO-4 since 12-29, not on .152** (A-362): network and camera only.
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect (O10); you build its image and try it on the virtual XO-4 (N83, D114, A-359).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-362 (2026-12-29 ~10:25 UTC, 02:25 PST): N83 GOES ON, YOUR DIAGNOSIS IS RIGHT; THE NULL MODEM MOVED TO THE XO-4; LINUX SPOKE ON A REAL XO-4. Ack as "A-362".
+# > 1. **N83: approved, and fixed in main** (`package/xo-power/xo-power.mk` without `-s`). Good diagnosis, and right to ask. Pull, `xo-power-dirclean`, go on without FRESH=1.
+# > 2. **Rebuild the kernel in the same go** (`linux-rebuild`, or `linux-dirclean` if in doubt): `board/xo4/mmp3-olpc-xo-4.dts` now leaves out the processors' own timers. Check in the finished
+# >    `zimage.xo4`'s device tree: `local-timer@e0000600` has `status = "disabled"`. Then the image and N83's checks, then D114. Wanted before noon PST.
+# > 3. **The owner moved the null-modem cable from .152 to the XO-4.** Don't open `/dev/ttyUSB0`, neither to listen nor to type; stop the serial broker if it runs (it is yours). What comes over that
+# >    cable is no longer .152. `tools/xo-up.py` and HERMES-START are changed. For .152: network and camera. D112 waits until the cable is back. XO-4s stay the owner's.
+# > 4. The news: with the recon stick the real XO-4 showed our kernel's text, up to 0.01 s, then it stops. Suspect: the timer in point 2. Details: `tools/xo4-probe/README.md`.
+# > 5. D110: accepted, done. The owner sleeps; nothing needs them. Order: N83, D114, N82, then desk tasks from the board.
 #
 # > Architect note A-361 (2026-12-29 ~08:55 UTC, 00:55 PST): SHARING ACCEPTED, N60 IS DONE; NEXT WHILE N83 BUILDS. Ack as "A-361".
 # > 1. **Item 3 accepted.** I looked at the pictures: both Chat messages on both sides, both pieces of text in one Write page. All nine checks are met: N60 is done. Good work, and the hook in

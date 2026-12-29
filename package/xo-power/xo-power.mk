@@ -8,7 +8,8 @@
 # No download: the source lives in this repo (an external tree). SITE_METHOD=
 # local makes pkg-generic treat $(XO_POWER_SITE) as the source dir (it becomes
 # OVERRIDE_SRCDIR), so the build runs in place; the binary lands in src/build/
-# (gitignored) and is installed stripped.
+# (gitignored). Buildroot strips it at the end with the right strip; `install -s`
+# would call the host's, which cannot read an ARM file (N83, A-362).
 XO_POWER_VERSION = 1.0
 XO_POWER_SITE = $(BR2_EXTERNAL_OLPC_MODERN_PATH)/package/xo-power/src
 XO_POWER_SITE_METHOD = local
@@ -27,7 +28,7 @@ define XO_POWER_BUILD_CMDS
 endef
 
 define XO_POWER_INSTALL_TARGET_CMDS
-	$(INSTALL) -D -m 755 -s $(@D)/build/xo-power $(TARGET_DIR)/usr/libexec/xo-power
+	$(INSTALL) -D -m 755 $(@D)/build/xo-power $(TARGET_DIR)/usr/libexec/xo-power
 endef
 
 $(eval $(generic-package))

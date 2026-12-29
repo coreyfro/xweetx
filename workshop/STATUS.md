@@ -14,6 +14,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Everything be
 | **Later** | Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-29: our Linux showed its first text on your real XO-4.** The recon stick released the display, and the kernel's lines appeared. It then stops after a hundredth of a second, probably at a
+  timer that OLPC's own Linux leaves alone. Recon stick 2 is ready: it finds out and tries to get past it.
 - **The first v0.2 test image for the XO-1 passed all nine checks on a virtual XO (12-29):** Home, nine activities, Chat and Write shared both ways, the low-battery warning, the XO's own keys,
   logout. Not yet on a real XO.
 - **The XO-4's black screen is explained (12-29).** There is a virtual XO-4 now that runs OLPC's real firmware. On it, December's fault appears exactly: the firmware freezes the display and

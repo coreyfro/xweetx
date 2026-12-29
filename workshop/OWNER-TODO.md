@@ -26,11 +26,13 @@ Used .152 for this? Put its own card back afterwards.
 - **Do you have an Arduino Mega?** The Butiá robot board is built around one.
 - **Is .118 back from its trip?** Switch it on, on the same Wi-Fi as .152, and Hermes tests sharing between two real XOs (K30).
 
-## Tonight or tomorrow: the XO-4 (O10)
+## The XO-4 (O10)
 
-The USB stick with the two files from Claude, as before. New: after the first photo, **film the screen for about two minutes**. On the virtual XO-4 the stick shows our Linux starting.
+Recon 1 is done: our Linux's text appeared. Next, **recon stick 2**: replace the two files in the stick's `boot` folder with the new ones from the chat, start the XO-4, film two minutes, take a photo of the last screen. The null modem at 115200 baud, if it's handy.
 
 Also: which XO has the slow keyboard, and is it slow at the firmware's `ok` prompt too? (D115)
+
+When you are finished with the null modem there: put it back on .152 and tell Claude, because Hermes needs it for D112.
 
 ## To send, whenever you like (agents never send)
 

@@ -7,11 +7,16 @@ types nothing on the cable, not even Enter, and changes nothing.
 
   UP            the network answers (exit 0); the SSH greeting says whose system: dropbear = ours, OpenSSH = the original
   NETWORK LOST  no network, but the cable shows life (exit 3): the XO is on, look at it over the cable
+  NO NETWORK    no network, and the cable is on another XO (exit 4): look at the camera
   NO SIGN       nothing on either (exit 4): off, hanging, quiet, or the cable is out. Say it like that, not "down"
 
 If the serial broker runs, it owns the port: then this reads the broker's newest log instead.
 What it prints from the cable stays on the Pi (quote single lines; never serial numbers, keys or Wi-Fi lines).
 """
+# Which XO the owner's null-modem cable is on. Moved on 2026-12-29 from .152 to the XO-4 (A-362). Change it here when it moves.
+CABLE_ON = "the XO-4"
+CABLE_HOST = None          # the network address of that XO; None = don't listen at all
+
 import argparse, calendar, glob, os, re, socket, subprocess, sys, time
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -59,6 +64,10 @@ def holder(port):
     return None
 
 
+if a.host != CABLE_HOST:
+    print("cable: not on this XO; it is on", CABLE_ON + ". Not listening, and nothing seen there says anything about this XO.")
+    print("NO NETWORK: look at the camera (not proven down)")
+    sys.exit(4)
 if not os.path.exists(a.port):
     print("cable:", a.port, "is not there: the Pi's end is unplugged")
 else:

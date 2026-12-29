@@ -20,6 +20,17 @@ tree is appended and `scripts/zimage-dtb-fix.py` run on it before `mkprobe.py`.
 board lacks; (3) a kernel that crashes at once: shown in red. Not covered: the XO-4's own chips and its real firmware.
 **2026-12-29:** the same two files, unchanged, started by OLPC's real firmware on the virtual XO-4 (`tools/xo4-vm/`): report drawn, kernel INTACT, kernel's text appears.
 
+## 2026-12-29: on the real XO-4 (firmware Q7P01)
+
+**First Linux text on a real XO-4.** Probe complete, kernel INTACT, all five blocks, the kernel's text up to `legacy console [tty0] enabled` at 0.010 s;
+nothing after it. From there on that kernel writes only to a console the screen didn't show, so the stop lies between 0.01 s and the screen driver
+(about 1.2 s in the emulator). The next step there is the processor's own timer (TWD), which OLPC's kernel doesn't use on this machine: suspected, not proven.
+
+**Recon 2** (`timer-check.patch` on top of `kernel-diag.patch`, `olpc-recon2.fth`; added to the kernel command line: `keep_bootcon initcall_debug log_buf_len=1M
+initcall_blacklist=simpledrm_platform_driver_init`): text stays visible to the end; before the first wait it checks that the timer interrupt arrives, tries cures one
+by one and names the one that worked; it tests the TWD by hand and goes on without it; every 20 s a summary line. Tested on the virtual XO-4: healthy, and
+with three faults put in on purpose (`xo_break=1` interrupt off, `2` timer stopped, `3` TWD dead; `xo_halt` stops there for reading).
+
 ## Reading the photo
 
 | Photo shows | Meaning |

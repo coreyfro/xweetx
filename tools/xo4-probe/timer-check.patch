@@ -1,0 +1,232 @@
+--- a/arch/arm/mach-mmp/time.c
++++ b/arch/arm/mach-mmp/time.c
+@@ -79,6 +79,25 @@
+ 	return IRQ_HANDLED;
+ }
+ 
++static int xo_slow;	/* XWEETX diagnostic: 1 = wait for every step, as the firmware does */
++
++static void xo_slow_start(unsigned long delta)
++{
++	int n;
++
++	__raw_writel(0x02, mmp_timer_base + TMR_CER);
++	for (n = 0; n < 100000 && (__raw_readl(mmp_timer_base + TMR_CER) & 1); n++)
++		;
++	__raw_writel(0x01, mmp_timer_base + TMR_ICR(0));
++	__raw_writel(0x01, mmp_timer_base + TMR_IER(0));
++	__raw_writel(delta - 1, mmp_timer_base + TMR_TN_MM(0, 0));
++	for (n = 0; n < 100000 && __raw_readl(mmp_timer_base + TMR_TN_MM(0, 0)) != delta - 1; n++)
++		;
++	for (n = 0; n < 200; n++)	/* a few timer clocks */
++		__raw_readl(mmp_timer_base + TMR_CER);
++	__raw_writel(0x03, mmp_timer_base + TMR_CER);
++}
++
+ static int timer_set_next_event(unsigned long delta,
+ 				struct clock_event_device *dev)
+ {
+@@ -86,6 +105,12 @@
+ 
+ 	local_irq_save(flags);
+ 
++	if (xo_slow) {
++		xo_slow_start(delta);
++		local_irq_restore(flags);
++		return 0;
++	}
++
+ 	/*
+ 	 * Disable timer 0.
+ 	 */
+@@ -219,3 +244,173 @@
+ }
+ 
+ TIMER_OF_DECLARE(mmp_timer, "mrvl,mmp-timer", mmp_dt_init_timer);
++
++/*
++ * XWEETX diagnostic: does the timer interrupt arrive? Called just before the kernel first waits for it.
++ * Prints what it sees and, if nothing ticks, tries one cure after the other and says which one worked.
++ */
++#include <linux/jiffies.h>
++#include <linux/moduleparam.h>
++
++static int xo_break;	/* emulator test only */
++static int __init xo_break_set(char *s) { return kstrtoint(s, 0, &xo_break); }
++early_param("xo_break", xo_break_set);
++
++static void __iomem *xo_gd, *xo_gc;
++static int xo_irq;
++static const char *xo_cure = "none worked";
++static unsigned int xo_first;
++
++static unsigned int __init xo_ticks(void)
++{
++	unsigned long j = jiffies;
++	u32 t = timer_read(), n = 0;
++
++	while (timer_read() - t < 650000 && ++n < 3000000)	/* 0.1 s */
++		;
++	return jiffies - j;
++}
++
++static void __init xo_show(const char *when)
++{
++	unsigned int w = xo_irq / 32 * 4, b = xo_irq % 32, cpsr;
++	u32 c1 = __raw_readl(mmp_timer_base + TMR_CR(0)), c2;
++
++	asm volatile("mrs %0, cpsr" : "=r" (cpsr));
++	timer_read(); c2 = __raw_readl(mmp_timer_base + TMR_CR(0));
++	pr_emerg("XO %s: timer count %x %x match %x fired %x int-on %x run %x mode %x clk %x\n", when, c1, c2,
++		 __raw_readl(mmp_timer_base + TMR_TN_MM(0, 0)), __raw_readl(mmp_timer_base + TMR_SR(0)),
++		 __raw_readl(mmp_timer_base + TMR_IER(0)), __raw_readl(mmp_timer_base + TMR_CER),
++		 __raw_readl(mmp_timer_base + TMR_CMR), __raw_readl(mmp_timer_base + TMR_CCR));
++	pr_emerg("XO   gic irq %d: on %d pend %d act %d group %x prio %x target %x cfg %x | dist %x cpu %x pmr %x run %x next %x | cpsr %x\n",
++		 xo_irq, readl(xo_gd + 0x100 + w) >> b & 1, readl(xo_gd + 0x200 + w) >> b & 1,
++		 readl(xo_gd + 0x300 + w) >> b & 1, readl(xo_gd + 0x80 + w),
++		 readb(xo_gd + 0x400 + xo_irq), readb(xo_gd + 0x800 + xo_irq),
++		 readl(xo_gd + 0xc00 + xo_irq / 16 * 4), readl(xo_gd), readl(xo_gc), readl(xo_gc + 4),
++		 readl(xo_gc + 0x14), readl(xo_gc + 0x18), cpsr);
++}
++
++static bool __init xo_try(const char *what)
++{
++	unsigned int n;
++
++	xo_slow_start(26000);
++	n = xo_ticks();
++	pr_emerg("XO cure \"%s\": %u ticks in 0.1 s\n", what, n);
++	if (n < 5)
++		xo_show("after");
++	if (n >= 5)
++		xo_cure = what;
++	return n >= 5;
++}
++
++void __init xo_timer_check(void)
++{
++	unsigned int n, w;
++
++	xo_irq = 45;
++	w = xo_irq / 32 * 4;
++	xo_gd = ioremap(0xe0001000, 0x1000);
++	xo_gc = ioremap(0xe0000100, 0x100);
++	if (!mmp_timer_base || !xo_gd || !xo_gc) {
++		pr_emerg("XO no timer or gic\n");
++		return;
++	}
++	pr_emerg("XO test setting %d\n", xo_break);
++	if ((xo_break & 7) == 1)
++		writel(1 << (xo_irq % 32), xo_gd + 0x180 + w);
++	if ((xo_break & 7) == 2)
++		__raw_writel(0x02, mmp_timer_base + TMR_CER);
++	n = xo_ticks();
++	pr_emerg("XO timer check: %u ticks in 0.1 s (about 25 is right)\n", n);
++	xo_show("now");
++	xo_first = n;
++	if (n >= 5) {
++		xo_cure = "not needed";
++		return;
++	}
++	if (xo_try("start it again, slowly"))
++		goto slow;
++	xo_slow = 1;
++	if (xo_try("wait for every step"))
++		return;
++	writeb(0xff, xo_gd + 0x800 + xo_irq);
++	writel(1 << (xo_irq % 32), xo_gd + 0x100 + w);
++	writeb(0xa0, xo_gd + 0x400 + xo_irq);
++	writel(0xf0, xo_gc + 4);
++	if (xo_try("gic: all processors, on, priority"))
++		return;
++	writel(0, xo_gd + 0x80 + w);
++	if (xo_try("gic: group 0"))
++		return;
++	writel(3, xo_gd); writel(7, xo_gc);
++	if (xo_try("gic: both groups on"))
++		return;
++	writel(0xffffffff, xo_gd + 0x80 + w);
++	if (xo_try("gic: group 1"))
++		return;
++	writel(readl(xo_gd + 0xc00 + xo_irq / 16 * 4) | 2u << (xo_irq % 16 * 2), xo_gd + 0xc00 + xo_irq / 16 * 4);
++	if (xo_try("gic: edge"))
++		return;
++	pr_emerg("XO no cure worked. The kernel will now wait for ever. Please take a photo.\n");
++	return;
++slow:
++	xo_slow = 1;
++}
++
++/*
++ * The processor's own timer (TWD) would take over from the one above. OLPC's 3.5.7 doesn't use it on the XO-4.
++ * Try it by hand, with its interrupt kept away from the processor, print what it does, and go on without it.
++ */
++static const char *xo_twd = "not tested";
++void __init xo_twd_check(void)
++{
++	void __iomem *t = ioremap(0xe0000600, 0x20);
++	u32 a, b, c, st, pend, on, k;
++
++	if (!xo_gd || !t) {
++		pr_emerg("XO no processor timer to test\n");
++		return;
++	}
++	on = readl(xo_gd + 0x100) >> 29 & 1;
++	writel(1 << 29, xo_gd + 0x180);
++	writel(0, t + 8);
++	writel(1, t + 12);
++	writel(1 << 29, xo_gd + 0x280);
++	writel(1000000, t);
++	pr_emerg("XO processor timer: set up, starting it\n");
++	if ((xo_break & 7) != 3)
++		writel(5, t + 8);
++	a = readl(t + 4);
++	xo_ticks();
++	b = readl(t + 4);
++	xo_ticks();
++	c = readl(t + 4);
++	st = readl(t + 12);
++	pend = readl(xo_gd + 0x200) >> 29 & 1;
++	k = readl(t + 8);
++	writel(0, t + 8);
++	writel(1, t + 12);
++	writel(1 << 29, xo_gd + 0x280);
++	xo_twd = c == a ? "does not count" : !st ? "counts, never fires" : !pend ? "fires, no interrupt" : "works";
++	pr_emerg("XO processor timer: %s. count %x %x %x ctrl %x fired %x pend %d on %d. Going on without it.\n",
++		 xo_twd, a, b, c, k, st, pend, on);
++}
++
++#include <linux/workqueue.h>
++static void xo_sum(struct work_struct *w);
++static DECLARE_DELAYED_WORK(xo_sum_work, xo_sum);
++static void xo_sum(struct work_struct *w)
++{
++	static int k;
++
++	pr_emerg("XO SUMMARY %d: still running. Timer: %u ticks at first, cure: %s, slow %d. Processor timer: %s. PHOTO NOW\n", ++k, xo_first, xo_cure, xo_slow, xo_twd);
++	if (k < 5)
++		schedule_delayed_work(&xo_sum_work, 20 * HZ);
++}
++static int __init xo_sum_init(void)
++{
++	schedule_delayed_work(&xo_sum_work, 25 * HZ);
++	return 0;
++}
++late_initcall(xo_sum_init);
+--- a/init/main.c
++++ b/init/main.c
+@@ -1045,10 +1045,12 @@
+ 	setup_per_cpu_pageset();
+ 	numa_policy_init();
+ 	acpi_early_init();
+-	if (late_time_init)
+-		late_time_init();
++	{ extern void xo_timer_check(void); xo_timer_check(); }
++	{ extern void xo_twd_check(void); xo_twd_check(); }	/* instead of late_time_init(), which is the TWD */
+ 	sched_clock_init();
+ 	calibrate_delay();
++	pr_emerg("XO delay loop measured\n");
++	if (strstr(boot_command_line, "xo_halt")) for (;;) ;
+ 
+ 	arch_cpu_finalize_init();
+ 
