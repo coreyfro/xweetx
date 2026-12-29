@@ -1,5 +1,36 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-28 — 16:20 PST run (N60: IMAGE CUT — beetx-v02next-xo1.img; the zygote live probe is impossible under qemu-user here — diagnosed, hatched, question below)
+- git pull: up to date; HERMES-NEXT/START unchanged since the A-350 ack — nothing new to ack.
+- First build stopped 16:13 as A-350 §1 predicted (false watcher check). Reran without FRESH=1 (smarty @ 51123fcf):
+  false check cleared, all probes passed — then stopped at a NEW exit 6: the zygote live probe.
+- Diagnosis (read-only, then verified; full detail in the N60 report): the probe cannot pass under qemu-user on this
+  host. (1) Every guest process sees tasks=2 in /proc/self/task (even a 3-line script; /proc passes through and
+  qemu-i386 10.2.0 runs two host threads), so the fail-closed "one thread" audit can never pass. (2) The 0.3 reexec
+  dies: guest execve passes through to the host kernel, which lacks the target musl INTERP /lib/ld-musl-i386.so.1.
+- The zygote itself is proven on real targets: N68 (VM: threads=1, LISTENING, no reexec), K43 (card: 120/120 launches),
+  N45 (VM: LISTENING). The NO_GTK fallback was tested directly too: same threads=2 failure — no probe variant passes.
+- Action (rule 2, tooling; image untouched): build.sh gained the documented escape hatch SKIP_ZYGOTE_LIVE_PROBE
+  (832e5ca, pushed) — skips the live half only; static checks still run. Reran with the hatch: **image cut, exit 0** —
+  beetx-v02next-xo1.img (2,017,460,224 bytes; sha256 cd39f27a…; SHA256SUMS in smarty buildroot/output/sdimage-v02next/).
+- Question for the architect: the zygote live probe cannot pass under qemu-user here — remove it from build.sh, move
+  the zygote live proof to the VM stage, or find a single-threaded qemu-i386? Until answered, the VM checklist (N60
+  report, incl. a new zygote-log note) is the only live zygote proof this image gets.
+- Disk 73G free (floor 40G). No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
+
+## Resume here
+- Done: N60 image cut — beetx-v02next-xo1.img (2,017,460,224 bytes; sha256 cd39f27a…; SHA256SUMS + alt-kernel.sha256
+  in smarty buildroot/output/sdimage-v02next/). build.sh exit 0 (tmux n60 gone; log build-logs/xo1-v02next-rerun2.log).
+  The zygote live probe was SKIPPED for this image (qemu-user tasks=2 — impossible on this host; diagnosis + the
+  question in the 16:20 status and the N60 report). Static checks all passed, incl. kernel-xo1-74.tar + slot k74.
+- Next: the VM proof — the 9-item checklist in the N60 report + its zygote-log note (PRELOAD-COMPLETE + LISTENING, no
+  reexec). With the in-build probe skipped this is the only live zygote proof v02next gets. Image is on smarty; the VM
+  harness is tools/d74-vm-harness.sh (A-292: repaired QEMU only, ~/qemu-fixed/bin).
+- Then N82 (A-350 §3): the same image + patches/perf/python-gobject/0002, Home timed 3× each way + idle memory +
+  nine activities. Keep if faster.
+- Flagged: build-alt-kernel.sh's per-patch reverse check is not stacking-aware (worked around; durable fix worth doing).
+- No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
+
 ## 2026-12-28 — 16:00 PST run (N60: alt-kernel fixed + built; A-350 acked — the running build will hit a false check at the end)
 - git pull: push was rejected — the remote had A-350 (`2e04cc0`); rebased clean. Acked: A-350. HERMES-START unchanged.
 - A-350 §1 (critical — see Resume here): the running build uses the OLD build.sh and will STOP at the end with exit 6,
@@ -14,22 +45,6 @@
   POSTCHECK PASS — kernel-xo1-74.tar (sha OK), k74.xo1 + .xo-tag=74 + olpc_dcon.ko. Step 2 done; image step unblocked.
 - A-350 §3 (my patches/perf question): yes, but one thing at a time — this image as it is first (nine checks), then N82
   (same image + the perf patch), Home timed three times each. Rootfs build (tmux n60) healthy; disk 80G free. N60 report.
-
-## Resume here
-- Done: N60 step 2 — kernel-xo1-74.tar built + postcheck PASS (k74.xo1, .xo-tag=74, olpc_dcon.ko; sha c085b898…).
-  Rootfs build (smarty tmux `n60`, log ~/Build/Personal/build-logs/xo1-v02next.log) still compiling.
-- **A-350 §1 — when the build finishes it will STOP at the end, exit 6: "the N65/A-347 zygote watcher not installed".**
-  That is a FALSE check (the old build.sh looked in usr/lib/sugar-zygote/; it is installed in usr/bin/; fixed in 2e04cc0),
-  not an image fault. Do NOT stop the build before then. When it stops: `git pull` in smarty's checkout
-  (~/Build/Personal/xweetx) and rerun the SAME tools/build.sh command (xo1 v02next) WITHOUT `FRESH=1` — it repeats only
-  the checks + the last steps, then the image step cuts beetx-v02next-xo1.img (the tarball is now present, so the A-247
-  §4 guard no longer stops it). Then the VM proof (9-item checklist, incl. A-349 §3's three).
-- Then N82 (A-350 §3): the same image + patches/perf/python-gobject/0002 (skip docstrings while loading), rebuild only
-  python-gobject (dirclean, no FRESH=1), extend build.sh's _quiet_docstrings check to v02next; on a VM time Home three
-  times with and three times without (first boot of each doesn't count) + idle memory + nine activities. Keep if faster.
-- Flagged: build-alt-kernel.sh's per-patch reverse check is not stacking-aware (worked around by resetting to pristine;
-  the patched tree is kept at ~/xo/linux-7.4.dec24-patched). A durable fix is worth doing.
-- No HOLD. .152 free (K44 done, left in English); K47 waits on the bench camera (owner).
 
 ## 2026-12-28 — 15:30 PST run (N60 poll: build + alt-kernel waiter both healthy; nothing new to ack)
 - git pull: up to date at `a513c9f`; HERMES-NEXT/START unchanged since the 15:10 ack (A-349) — nothing new to ack.
