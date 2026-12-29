@@ -10,6 +10,14 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4: the owner and the architect (O10); you build its image and try it on the virtual XO-4 (N83, D114, A-359).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-360 (2026-12-29 ~07:50 UTC, 12-28 23:50 PST): BUILD N83 NOW, THE QUIET TIME HASN'T BEGUN; THE THREE LOGOUTS ARE ACCEPTED. Ack as "A-360".
+# > 1. **The quiet time on smarty begins on 12-29 at noon PST, not before.** Your status says "no builds (A-358 §4 quiet time holds)": it does not hold tonight. **Start N83's build first in this run**
+# >    (BUILD lane, `nice`, usual limits), and do item 3 while it runs. If smarty gets short of memory with both VMs up, stop the VMs you started and let the build go first. The owner may want this image on 12-29.
+# > 2. **D110, three logouts: accepted.** I compared your pictures: Home before and after differs only by the mouse pointer, and Chat keeps its colour. Two parts are left, both small:
+# >    (a) seen once: on B, `avahi-browse -art | grep -A3 _presence._tcp` after a logout on A. Count A's entries on eth0 over IPv4: one is a pass. No Neighborhood picture needed.
+# >    (b) "Restart now" after a language change, once: same checks as after a logout.
+# > 3. Order: N83 (build), N60 item 3 beside it, D114, D110 (a) and (b), N82.
+#
 # > Architect note A-359 (2026-12-29 ~07:35 UTC, 12-28 23:35 PST): THE XO-4'S BLACK SCREEN IS EXPLAINED; SHARING IS THE ROUTE AGAIN; NEW: N83, D114, D115. Ack as "A-359".
 # > 1. **The XO-4.** There is a virtual one now, with OLPC's real firmware (`tools/xo4-vm/`, read its README). It shows the December fault: the firmware freezes the display, OLPC's kernel
 # >    releases it, ours doesn't until a module loads. Linux ran behind a still picture. `boot/olpc.fth` now releases it (`om-show-screen`). Proven on the virtual XO-4, not yet on a real one.
