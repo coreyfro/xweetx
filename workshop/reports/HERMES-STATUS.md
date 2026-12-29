@@ -1,5 +1,26 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 10:20 PST run (Acked: f389c58 — Wi-Fi files + 256 KB log; N84 DONE except the VM modprobe run — the venue has no keyboard path, offline load proof given; 3/3 shutdowns: EC 4c + QEMU gone by itself)
+- git pull already up to date (1ef45bf3); nothing newer than f389c58/04a8c12. **f389c58 acked:** the 256 KB kernel log
+  is CONFIG_LOG_BUF_SHIFT=18 in the rebuilt kernel ✓; the Wi-Fi driver files are checked ✓ (below).
+- Synced smarty de04d0cf → 1ef45bf3 (bundle + ff-only; 7 build inputs sha256-identical). Rebuild: linux-dirclean +
+  build-xo4.sh v02 → log n84r2-xo4-20261229.log, 6 patches (0005 + 0006 named), PASS; kernel .config LOG_BUF_SHIFT=18,
+  RESET_CONTROLLER=y, DEBUG_LL off. QEMU rebuilt from the new xo4.c (449008c5, was 36433603).
+- Image: folder sdimage-xo4v02-1ef45bf3 + hard link XO4-sugar-1ef45bf3.img (inode 122449870); SHA256SUMS OK; the owner's
+  974fb34 and the 0005 folder untouched. check-bootmedia --xo4 --expect → PASS. xo-keytest in the rootfs ✓.
+- Wi-Fi: mwifiex.ko + mwifiex_sdio.ko; modules.alias v02DFd9119 → mwifiex_sdio; firmware sha256 matches; dep chain
+  closes; vermagic 6.18.70-olpcmodern SMP ARMv7 matches; cfg80211/MMC built-in. udev answer: S10udevd (eudev 3.2.14)
+  loads no modules; S11modules loads modules-load.d → olpc_dcon only; on real hardware the SDIO bus autoloads via alias.
+- 3/3 shutdowns PASS: EC 4c + QEMU gone by itself each round; chip logs clean (no "timeout in STATE" / "Flush failed");
+  round 1 first failed on my driver error (clicked the frame button, not the central OwnerIcon 600,460 — fixed;
+  Shutdown 681,545); off3 shows "Requesting system poweroff".
+- **VM modprobe mwifiex_sdio: venue-blocked.** One USB port (chipidea) holds the tablet; `-device usb-kbd` → "no free
+  ports" (QEMU refuses); no i8042; guest atkbd dead; sendkey never reaches the guest; no network; console not on
+  serial. Two attempts → stopped per rule 7. Options: accept the offline proof before the card test; add a keyboard
+  path to the board model; or test on the owner's real XO-4.
+- Report: workshop/reports/n84-xo4v02-1ef45bf3-2026-12-29.md. Next: N85 (SMP image — a build, schedule after the noon
+  quiet window), then N67's proof, then N82.
+
 ## 2026-12-29 — 09:00 PST run (Acked: A-368, A-369, A-370; N84 PARTIAL — built + tested the 0005 image, 3/3 shutdowns, EC 4c + QEMU gone by itself; but A-369 expanded N84 mid-run to require 0006 + xo-keytest + hard link + the new xo4.c — the rebuild is the next action)
 - git pull: started up to date (60a1774). After I committed the N67 D26 VM harness the push was rejected — origin had
   moved to **d0df56f (A-368 + N84: kernel patch 0005 + xo4.c cmd-18 answer)**; fetched + rebased (harness → a088873),
