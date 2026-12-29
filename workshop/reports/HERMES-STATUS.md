@@ -234,19 +234,6 @@
   452M, n60-vm-run3 455M, d74 306M, n68-vm 462M, n58-vm-a 474M, n58-vm-b 488M. Archived deletion candidates (evidence
   in repo; architect to confirm): run2, run3, then older d74/n68/n58. Nothing deleted by me.
 
-## 2026-12-28 — 19:33 PST run (A-353 acked; N60 item 4 MET 8/8 in-guest, item 5 MET sendkey compose; item 2 re-run scoped)
-- Pulled 7fac44d (A-353 + qol tweaks). A-353 acked: 1/6/7 + zygote log accepted; item 5 = udev-rule test (sendkey compose);
-  item 2 = re-open all nine from the list view via xo-xtest.py in jarabe's env; item 4 in-guest; item 8 XO menu; item 3
-  two VMs each a FRESH home; item 9 v0.1.1 same harness (66.9 MB was a real XO — don't compare); §8 kvm is right, no tcg.
-- §9 (who made the "17:39 /dev/kvm ACL change"?): nobody — my attribution was wrong. getfacl not installed; id -nG has
-  kvm; only group event = owner's `sudo usermod -aG kvm` Dec 27 12:56 (journalctl); tmux (Dec 21) predates it. I only read it.
-- Item 4 MET: test-low-battery.py in-guest as olpc → 8/8 PASS (a353/battery-test.log); guest has python3.14+UPowerGlib.
-- Item 5 MET: `sendkey compose` via QEMU monitor → Frame opens, 2nd closes it (D96 udev rule). a353/n60-a353-{home,compose1,compose2}.png.
-- Item 2 re-run SCOPED not done: list view = desktop ActivitiesTreeView; ViewToolbar "List view" radio button (view-list.svg ≡);
-  no key shortcut; ≡ not in Frame toolbar; vision coords unreliable → need owner/architect pointer. xo-xtest works as olpc; session.env staged.
-- VM up (pid 3759759, :2241, ~/n60-vm, KVM 384MB, uptime 1859s no reboot; session 214/zygote 241/jarabe 249); run-3 archived
-  ~/n60-vm-run3-20261228. Remaining: item 2 re-run, 8, 3, 9.
-
 ## Resume here
 - **D116 is DONE** (05:50 PST): the virtual XO-4 boots to the wizard's colour step, but input cannot arrive — the board's single
   high-speed USB port is taken by the disk and QEMU's full-speed usb-hub cannot attach (fatal, exit 1). Escape clause executed; four
