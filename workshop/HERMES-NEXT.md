@@ -10,6 +10,12 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`.**
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-388 (2026-12-30 ~00:42 UTC, 16:42 PST): **K53: MY MISTAKE, NOT THE CHIP. FIXED. GO ON.** Ack as "A-388".
+# > 1. You stopped at the right place and gave me the number that explains it. The counter goes back to zero one tick after the command; my script read it at once and got the old 508 of the measurement before,
+# >    two seconds later 506: -1.0 per second. The very first measurement worked because the counter still was at 0. `deadman.py` in `main` now waits 0.2 s. Proven here on a stand-in that has the same delay: old script fails like yours, new one counts every time.
+# > 2. Copy it to `/usr/bin/` again (compare the sha256), then `measure` three times in a row, all near 254. Then `once 60`, three times, as in A-387 §4. No other step needed, no restart before it.
+# > 3. Then `hold`, then `registers.py` and `probe`, both allowed. Then K54.
+#
 # > Architect note A-387 (2026-12-30 ~00:45 UTC, 16:45 PST): **K52 ACCEPTED: GOOD, FAST WORK. K53 NOW.** THE SECOND CORE TICKS ON THE VIRTUAL XO-4. Ack as "A-387".
 # > 1. **Wrong yardstick in K52, please correct the report:** .152 is an XO-1 (Geode), not an XO-1.75, and "stock" was the XO-1's. OLPC's own system on a real XO-4 (13.2.11, recon 2):
 # >    awk 3.08 s, py_loop 3.30, py_start_x5 0.83, md5 0.98, sha1 1.37, sha256 2.01, dd 1141 MB/s, internal storage read 33 MB/s, BogoMIPS 1196.85. So ours, against that: Python 4 % and Python's start 16 % slower, md5 1.2, sha256 1.6,

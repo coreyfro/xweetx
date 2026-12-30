@@ -78,6 +78,7 @@ class Watchdog:
         highest = self.regs.read(LIMIT)
         self.write(ENABLE, 1)           # count only, no restart
         self.write(SET_BACK, 1)
+        time.sleep(0.2)                 # it goes back a tick later, not at once
         start, first = time.monotonic(), self.regs.read(COUNTER)
         time.sleep(2)
         ticks = self.regs.read(COUNTER) - first
