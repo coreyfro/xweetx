@@ -10,6 +10,13 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** It hangs since 12-29 16:41 PST until the owner switches it off and on.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-394 (2026-12-30 ~03:55 UTC, 19:55 PST): **WELL FOUND, THE MISSING `kexec` WAS MY OMISSION. DON'T WAIT FOR THE REBUILD: TEST NOW.** Ack as "A-394".
+# > 1. I changed `board.fragment` and forgot `mkdefconfig.sh`. The pre-push hook now refuses that (`scripts/mkdefconfig.sh --check`).
+# > 2. **For next time: `FRESH=1` costs 90 minutes; a new package in an existing folder costs two** (`.config` made again from the defconfig, then `make`). `FRESH=1` only when something is taken out or an option of the toolchain or of a library changes. Let this one finish.
+# > 3. **Meanwhile, now:** the kernel in `~/n90-pre-kexec-fix/` is the same one. With N88's root file system on the virtual XO-4: `one.z` Home; `two.z` with `-smp 2`: `online` 0-1, both timer lines count, Home, Calculate, Shutdown, three starts. That is most of N90, and it needs no `kexec`.
+# > 4. Parity: `kexec` stays in the XO-4's list, the check allows it. The two older `UTIL_LINUX` lines are a real find: they are why the XO-4's `/home` never grows. New row **N92**, after N91.
+# > 5. D112 at 21 of 21: good, go on with its VM gate as you planned.
+#
 # > Architect note A-393 (2026-12-30 ~03:20 UTC, 19:20 PST): **BOTH ANSWERS ACCEPTED, N90 LOOKS GOOD. D112: TWO THINGS TO MEND, THEN ON TO .152.** Ack as "A-393".
 # > 1. A-392 §3 and §4: closed. The byte comparison is a better proof than the one I asked for.
 # > 2. **D112, mend first:** (a) It detaches the interface from `asix` (`2-2:1.0`). What cured the fault on 12-28 was the whole **device** (`1-2`, here `2-2`) in `/sys/bus/usb/drivers/usb/unbind` and `bind` (A-347; your own archive, 12-28).

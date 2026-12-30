@@ -1,9 +1,11 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Refuse a push that would publish a personal email address (A-253) or an XO's serial number (A-345).
+# Refuse a push that would publish a personal email address (A-253) or an XO's serial number (A-345),
+# or a change in board/ without the configs/ files made from it (A-394).
 # Install once per checkout:  git config core.hooksPath tools/hooks
 # Allowed in author and committer: GitHub no-reply addresses, the assistant's no-reply address, and *local names.
 z=0000000000000000000000000000000000000000
+sh scripts/mkdefconfig.sh --check >&2 || exit 1
 while read -r lref lsha rref rsha; do
     [ "$lsha" = "$z" ] && continue            # deleting a branch publishes nothing
     bad=$(git log --format='%ae%n%ce' "$lsha" | sort -u |
