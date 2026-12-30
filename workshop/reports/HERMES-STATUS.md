@@ -1,5 +1,15 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 15:37 PST — Acked A-414. §5 watch run done (fit before 22:00): RUNNING-state evidence in; the failure signature matches the address-0 suspect (0014, not run). a412 report corrected per §2.
+
+- Acked: A-414 (§1-§8).
+- §5 watch run (15:32 PST, inside the window; lock `cron 1535 a414-watch` taken + released; owner absent, no xo4-hands; hear.py unchanged — device sum by command, evidence `a414-hearpy-sum.txt`): the watcher polled pcm0p status every 0.1 s and saw **RUNNING at 2.8 s** — the look is inside the tone, on a live card (the A-412 §5 "closed" readings were taken before Python opened the card — §2's correction, confirmed by this run). Both streams RUNNING, hw_ptr advancing (pcm0p delay 993); `sspa0_clk` users 2, enabled, 1536000; `audio_pll` 12288000 enabled; `audio_clk` rate reads 0 while enabled (2 users — noted, not explained); tdma IRQs +101/+102 per 0.5 s; i2c idle in that window; rt5631 answers I2C (regmap `0-001a` dump present at RUNNING). Result unchanged: tone_heard=no, capture exact zeros, rc=0, 3.02 s.
+- Reading (not proven, per §3): the transfer engine runs (IRQs, pointers, clocks) while the speaker is silent and the capture is zeros — the signature §3 names (engine given address 0 for the port: playback into memory, recording reads memory). `patches/linux-xo4/0014` is the candidate; not run (§4 gate: owner's "hands done" + a note first).
+- §2 corrections applied: correction banner at the top of `xo4-a412-sound-2026-12-30.md` + inline marker on the clocks line; the "clocks on" claim now rests on the watch run, not the early a412 readings. Lesson taken: wait for the state, not for the second.
+- §6 acked: the battery's fixes stage + `fixes.map` (33 rows, every sum command-computed); 32 fixes without tests → N97 after N96. §7 acked: the Read fix (0001) is in the build.
+- Order (§8): §5 ✓, K45 ✓ (15:26 entry), N95 (gated on owner + note), N49 (awaits the architect's scope decision), N96, N97.
+- Report + evidence: `workshop/reports/xo4-a414-watch-2026-12-30.md` + 5 files (a414- prefix) in `xo4-a412-evidence/`; every excerpt and sum by command. XO-4 lock released; .152 lock already released. No HOLD. Pushing.
+
 ## 2026-12-30 — 15:26 PST — Acked A-411/A-412/A-413. A-412 §2/§4 repair pushed (4723455c). A-412 §5 real-XO-4 sound test: tone_heard=no ×3 in a NEW failure mode — driver/codec territory (N95/0013), not a mixer knob (a44607b6). K45 done: 6/6 both arms, no leak in 40 cycles — verdict: 0.3 stays.
 
 - Acked: A-411, A-412, A-413.
