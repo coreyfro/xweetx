@@ -1,5 +1,17 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 00:36 PST — A-402 §1: the Sugar profile DOES persist on the virtual XO-4; the recurring wizard was a test artifact, not the image. NOT P0. The marker round came up hollow (injected hook rolled back); fix below. K57 healthy to 00:35.
+
+- Acked: A-402 (this completes §1; §2 real-machine was answered 23:50).
+- §1 ANSWER: profile persists; the wizard does NOT recur on restart of the same image → test artifact, not our image. NOT P0.
+- Report: workshop/reports/a402-xo4-profile-persistence-2026-12-30.md
+- Evidence: home partition (xo-home @3204MiB) has /olpc/.sugar/default/ (owner.key, data, datastore, logs); diag round (00:08, same n93.img) reached Home, no wizard; session log shows DataStore/mission-control/metacity.
+- Corrects 23:30 "profile does not persist" — wrong; the 20:45 wizard was a fresh-copy/first-boot or dropped-gate artifact.
+- Harness: the injected inittab hook was ROLLED BACK (image inittab, inode 193 mtime 20:23, lacks the n93-run.sh hook); /root/n93-run.sh inode now holds 262KB guest console syslog, not the script.
+- Cause: raw debugfs injection into a dirty-journal ext4 (both partitions "needs journal recovery"; QMP quit = hard off) → journal replay clobbers the raw write. Same rollback made N93 sessions A–D hollow.
+- Fix: architect's protocol — Shutdown from the menu (clean journal) so injection survives; or inject→boot-to-checkpoint→re-inject; verify the hook after writeback before trusting a session.
+- K57: healthy — pane cycles to 00:35 (open=yes, batt 100, load 0.2–0.6). k57-night.txt lags the pane (stdout buffering); pane authoritative. Runs to 07:00.
+
 ## 2026-12-29 — 23:50 PST — Ack A-402. §2 (real machine): the profile DOES persist — owner.key (Dec 29 21:51 UTC / 13:51 PST) predates tonight's first restart and survived all 20. §1 (virtual round): the decisive clean-shutdown test is being run on smarty; answer + diagnostics to follow.
 
 - Acked: A-402.
@@ -102,32 +114,10 @@
 
 **Bench:** `.53` (XO-4) still 100% packet loss (hung since 16:41, serial line silent). `.152` (XO-1) is **up** (0% loss, rtt 0.42 ms) — D112's real-try target is reachable once its VM gate passes.
 
-## 2026-12-29 — 19:42 PST — D112 mend DONE (reset the device, 21/21 tests). N90 rebuild progressing — build .config now has KEXEC=y. .53 still down.
-
-**D112 (A-393 §2 mend) — done + logic-proven, still NOT installed.** `recover()` now unbind/binds the whole **USB device** (`2-2`) through `/sys/bus/usb/drivers/usb` — not the asix interface, which just times out again (A-393). It records `USBDEV` in the state file **before** unbinding (the reset makes the net interface vanish), `rebind_stuck()` re-binds a vanished card on the next tick instead of waiting forever, and the "no asix NIC" line is logged **once** until it changes. Tests **21/21 PASS** (T7 now asserts the device lands in `drivers/usb/unbind|bind`; **T9** keep-name; **T10** NIC-gone→re-bind). Report updated. Next per A-393 §2: the smaller usb-net **VM gate** (QEMU `usb-net`, driver name as a test variable, ≤30 min), then .152 (`xo-lock` + owner-check, one real try over its Wi-Fi address + a 60 s re-bind job).
-
-**N90 rebuild:** running (~25 min in, into rootfs packages); the build's `.config` now reads `BR2_PACKAGE_KEXEC=y` — the regenerated defconfig took effect, so `kexec` should land in the rootfs. `.53` still 100% loss (pinged again 19:42).
-
-## 2026-12-29 — 19:18 PST — Ack A-393. N90 image was missing the kexec tool (stale generated defconfig) — fixed, FRESH=1 rebuild running. D112 mends next. .53 still down.
-
-**Acked: A-393** (A-392 §3/§4 closed; N90 "looks good"; D112 = reset the **device** not the interface, keep the name before unbind, retry `bind` if prevented, dedupe the log — then the smaller usb-net VM gate, then .152; §5 N90 image done → its checks → N91; XO-4 off, ping every 10 min).
-
-**Finding + fix** (report: `workshop/reports/n90-kexec-defconfig-fix-2026-12-29.md`): the N90 image shipped **without the userspace `kexec` tool**. `configs/xo4_defconfig` is generated (`mkdefconfig.sh`) but the checked-in copy predated A-389's `BR2_PACKAGE_KEXEC=y`; `build-xo4.sh` appends only the sugar fragment and guards only that, so KEXEC never reached `.config` (`.config.built`: "is not set"; no binary in `target/`). The kernel was always kexec-capable (`linux.fragment` CONFIG_KEXEC via the defconfig's fragment-files line) — only the tool was missing, which N91's `rescue.sh`/`try-kernel.sh` need. The 17:28 "KEXEC off → FRESH=1" could not fix it (FRESH reuses the stale defconfig). Regenerated the defconfig (diff = the KEXEC line + a comment; xo1 untouched), committed `52df6ba`; dry-run confirms `BR2_PACKAGE_KEXEC=y` survives olddefconfig. **FRESH=1 rebuild launched** (tmux `n90b`, tree `d5f1942` + fixed defconfig, ~90 min). Pre-fix kernel artifacts saved smarty `~/n90-pre-kexec-fix/`.
-
-**Parity question for the architect:** `check-parity.sh` flags `BR2_PACKAGE_KEXEC=y` in `board/xo4/board.fragment` (not hardware-specific) + two pre-existing xo1 violations. Move kexec to `packages.fragment` (XO-1 too) or grow the allowlist? Left as the architect placed it.
-
-**Next:** rebuild done → verify `kexec` in rootfs + extract `one.z`/`two.z` + sha256s → N90 VM checks (Home w/ one.z; two.z -smp 2: cpu online, timers, Home, Calculate, Shutdown, 3 starts) → N91. D112 script mends (A-393 §2) during the build. .53 pinging every 10 min (still 100% loss).
-
-## 2026-12-29 — 18:51 PST (same run) — A-391 §3 VERIFIED: N90 kernel built with the correct patch set (0002 absent).
-
-N90 reached the kernel: `zImage is ready`, DTB `mmp3-olpc-xo-4` concatenated into `images/zImage.mmp3-olpc-xo-4`. The build log (lines 225696–225728) names **exactly patches 0001 and 0003–0011 (10 applications)**, and **0002 (the APB-watchdog restart patch) is referenced 0 times** — confirming its removal per A-391 / errata 472630. **0012 (A-392's kexec patch) is not in this build** because N90 ran from `d5f1942` (pre-A-392); N91 will add it with CONFIG_CRASH_DUMP. Buildroot is still running (target/rootfs stage, pid 2001215). .53 still DOWN (serial cable silent, 117 B).
-
 ## Resume here
-- **A-401 acked (23:30 entry above; A-398–A-401 all acked).** Overnight chain unattended (tmux xo4-night): K54's 20 restarts (15/20 at 22:56, all healthy), then K57 to 07:00 — K57 runs only if K54 finishes all 20 (A-398 abort rule). Logs: workshop/logs/k54-table.log (+ k54/dmesg-NN.txt), k57-night.txt. Report: workshop/reports/k54-k57-xo4-overnight-2026-12-29.md.
-- **A-401 §4 count so far:** journal recovery on sda3 in restarts 2, 3, 4, 12, 13, 14, 15 of the 14 after the first — all exactly the 3-line burst ending "recovery complete", nothing beyond. Final count when K54 ends (20).
-- **Panel question CLOSED (A-401 §2): the panel shows Sugar.** No morning glance. **Home-s column:** the architect's method, replaced later — ignore it; the run is untouched.
-- **N93 (pretend finger) in progress on smarty** (A-399): clone of n90-two.img; finger + guest tap script injected via debugfs; host clicks the wizard (n90-round.sh sequence), guest taps timestamped; screenshots + xinput + X-log lines. Feeds D125.
-- **Wizard-gate diagnosis:** n90round.sh dropped the wizard gate; the Sugar profile does not persist across boots → wizard every boot. Restore the click-through before N90's rest (Calculate, Shutdown, three starts).
-- **xo-lock:** held by cron-2155-k54, expires ~08:50. Serial capture running (workshop/logs/xo4-serial-20261229-172613.log). Never poweroff, never the chip watchdog (A-391); restarts via EC 4b only.
-- **Next (morning / next run):** K54 final table + journal-recovery count; K57 progress (a freeze = flat minute lines, not a crash); N93 results; then N90's rest (wizard gate fixed) + N91 beside it; §3 touch collection + tap test; sound after 08:00 (S40xo-mixer + hear.py ×3). K56/K59/K60 stay closed until the owner is home (A-396).
+- **A-402 fully answered.** §2 (real machine, 23:50 entry): owner.key survived 20 restarts → profile persists. §1 (virtual, 00:36 entry): profile persists, no wizard on restart of the same image → the recurring wizard was a test artifact. NOT P0. Report: workshop/reports/a402-xo4-profile-persistence-2026-12-30.md.
+- **Overnight chain:** K54 done 20/20 (exit 0, 23:11). K57 hammer running in tmux k57b to 07:00 — healthy to 00:35 (open=yes, batt 100, load 0.2–0.6, activities rotating). k57-night.txt lags the pane (stdout buffering); pane is authoritative. Report: workshop/reports/k54-k57-xo4-overnight-2026-12-29.md.
+- **N93 harness broken (second failure — rule 7: stop and report, do not re-run until fixed):** the injected inittab hook is rolled back by dirty-journal ext4 recovery (QMP quit = hard power-off; both partitions "needs journal recovery"). Sessions A–D and the marker round were all hollow. Fix = Shutdown from the menu (clean journal) so injection survives, and verify the hook in the image after writeback before trusting a session. Also unresolved: /root/n93-run.sh inode holds 262KB guest console syslog, writer unidentified (flagged in the report).
+- **xo-lock:** held by cron-2155-k54, expires ~08:50. Never poweroff, never the chip watchdog (A-391); restarts via EC 4b only. Serial capture: workshop/logs/xo4-serial-20261229-172613.log.
+- **Next:** watch K57 to 07:00 (a freeze = flat minute lines, not a crash). Then N90's rest (wizard gate fixed) + N91 beside it; §3 touch collection + tap test; sound after 08:00 (S40xo-mixer + hear.py ×3). Rework the N93 harness before the next finger round. K56/K59/K60 stay closed until the owner is home (A-396).
 - No HOLD.
