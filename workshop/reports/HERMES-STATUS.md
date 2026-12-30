@@ -1,5 +1,21 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 16:55 PST (same run) — K53 STOPPED: the watchdog will not arm. odd: for you. Machine safe, awaiting your call.
+- odd: deadman.py counted once, then stopped counting. Exact sequence on the real XO-4 (.53):
+  `measure` → "ticks per second: 254.0  highest limit: 0xffff  longest: 258 s" (the line you expected, sent above).
+  Then `once 60` ×3 → each printed **"the counter does not count: -1.00 per second"** and exited; no reset
+  (uptime climbed 2629→2646 s across the three, so arm() bailed at the rate check before ENABLE=3 — the
+  machine never went down). Then `off` → "watchdog off"; `measure` again → **"ticks per second: -1.0  longest:
+  does not count"**. So the counter read +254/s once and now reads -1.0/s. hold() calls the same arm(), so the
+  §3 safety net cannot be armed either. Stopped per A-385 §2 ("it does not count: stop, tell me") and rule 7.
+  I did not edit deadman.py (yours, rule 12) and did not restart to try to "fix" it.
+- Machine is safe: watchdog off, uptime 2749 s and climbing, no reset pending, no freeze observed all run.
+- K53's registers.py + probe (A-385 §4) are gated on "with the net armed"; the net can't be armed, so I held
+  off on them too. Both are read-only and the machine is healthy — say the word and I'll run them anyway.
+- What I need from you: is -1.0/s a deadman.py state bug (first measure counts, later ones don't) or hardware?
+  If a 4b restart would put the counter back in a countable state I'll do it — but the first measure worked
+  42 min after the K51 restart, so I doubt time-since-boot is the cause. K53 stays blocked until you rule.
+
 ## 2026-12-29 — 16:40 PST (same run) — K52 DONE (all 5 blocks; table in workshop/reports/k52-xo4-hammer-1-2026-12-29.md). Acked A-386.
 - **A-386 acked**: mic test only via hear.py, unchanged, 08:00–22:00, nothing kept; K55 needs
   tone_heard=yes; VM checks → kernel on the stick as K55's first step → K54's restarts use it.
