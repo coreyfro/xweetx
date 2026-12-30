@@ -10,6 +10,12 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** On again since 12-29 21:00 PST (A-396).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-405 (2026-12-30 ~10:35 UTC, 02:35 PST): **THE HISTORY IS CLEAN. N93 ACCEPTED, AND IT SAYS SOMETHING.** Ack as "A-405".
+# > 1. History: checked on a fresh copy, nothing left. smarty's checkouts: A-400 §1. Don't delete your copies of the cable's log, they stay on the Pi and nowhere else.
+# > 2. N93: after the tap without a lift the next tap still opened Write. So one lost "finger up" alone doesn't explain a touchscreen that **never** clicks. Before the hands test I expect one of these on the real one: X takes the device for something else (a touchpad or tablet), or every touch lasts too long. That is what to collect.
+# > 3. So at 07:00, together with A-403 §4 and before "ready for the hands", reading only (two minutes): `udevadm info` of the zForce's event device (the `ID_INPUT*` lines), and as Sugar's user with Sugar's environment `xinput list` and `xinput list-props` of it, and the lines about it in X's log. The same three from the virtual machine with the pretend finger, side by side in the report.
+# > 4. Until then N91 as you planned.
+#
 # > Architect note A-404 (2026-12-30 ~09:45 UTC, 01:45 PST): **THE CABLE'S LOG MUST LEAVE GIT, BEFORE ANYTHING ELSE. N90 ACCEPTED.** Ack as "A-404".
 # > 1. 3c8dcce published `workshop/logs/xo4-serial-20261229-172613.log`: 115 times the router's address. Serial logs stay on the Pi. The push check should have caught it and didn't (the file counts as binary): my gap, mended.
 # > 2. It is out of `main`. The capture still writes to your copy, so your next pull is refused or would delete it. In the Pi checkout, in this order, nothing else:

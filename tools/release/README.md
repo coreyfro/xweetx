@@ -19,7 +19,8 @@ originals (only path/identity-parameterisation lines differ).
 
 On 2026-12-24 the history was rewritten to remove a personal email address, so every commit has a new id, and the ids in
 these scripts were updated to match. The v0.1 image was built when `46b3107` was still called `1b5cb11`; the files are the
-same except for that address.
+same except for that address. On 2026-12-30 it was rewritten once more (private addresses in two reports): v0.1 is now
+`0ad8c4e`, v0.1.1 `00060bf`. The scripts keep the ids that are in the released files.
 
 The sbom generator is a sed lineage: `n51-sbom.py` →(identities ssed)→
 `n54-sbom.py` →(identities ssed by n57recut step 2)→ `n57-sbom.py`. All three

@@ -52,7 +52,7 @@ The rest waits for a test each; Claude tells you when.
 ## Small housekeeping
 
 - Mark .152's card with tape, so the two SD cards can't be mixed up again.
-- GitHub: ask support to clear cached views of the old commits (Claude has the text).
+- GitHub: ask support to remove the old commits from its servers (Claude gave you the text on 12-30).
 
 ## Someday
 

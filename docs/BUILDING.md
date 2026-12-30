@@ -81,11 +81,13 @@ Chat and became v0.1). Its parts: `configs/xo1_defconfig` (Linux **6.18.70**, th
    The image is `buildroot/output/sdimage-v02chat/beetx-v02chat-xo1.img`, with its `SHA256SUMS`. The release file is
    that image compressed: `xz -9 -k beetx-v02chat-xo1.img`.
 
-The v0.1 release was built from commit `46b3107` of this repository; the release's `xweetx-v0.1-source.tar` holds
+The v0.1 release was built from commit `0ad8c4e` of this repository; the release's `xweetx-v0.1-source.tar` holds
 that tree plus every package's source, and the release adds the 7.4 kernel's and Buildroot's own archives. These
 steps were followed from scratch on 2026-12-24 and gave a matching system; that rebuild hasn't been booted. The scripts
-that made the release files are in `tools/release/`. (Commit ids changed on 2026-12-24, when an email address was removed
-from the history. `LICENSES.txt` on the card may show this commit's earlier id, `1b5cb11`.)
+that made the release files are in `tools/release/`. (Commit ids changed on 2026-12-24 and 2026-12-30, when private
+data was removed from the history: an email address, addresses of devices at home, a serial number. File and folder names,
+the source archive and `LICENSES.txt` on the card still show this commit's earlier ids, `46b3107` and `1b5cb11`. The files
+the system is built from are the same.)
 
 Other flavours exist for experiments (`tools/build.sh` lists them); `classic` builds the frozen Sugar 0.96 yardstick.
 

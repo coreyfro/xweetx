@@ -17,6 +17,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-30, 02:20 PST: the history is clean.** The router's address, addresses of other devices at home and one serial number are out of every branch, checked on a fresh copy. GitHub support still has to remove its copies of the old commits.
+- **12-30, 01:24 PST: both processors passed all checks on the virtual XO-4** (N90). Next: the real one, with you beside it (K59). A pretend finger works on the virtual touchscreen too (N93): short taps open an activity, long ones its menu.
 - **12-29, 23:11 PST: the real XO-4 started twenty times out of twenty** (K54), each time with Wi-Fi, battery, keyboard, touch and sound card, back on the network in 40 to 59 seconds. The endurance run goes on until 07:00.
 - **12-29, evening: the XO-4 runs the new kernel (N88).** Back 62 s after a restart, Wi-Fi by itself, sound card found. It stayed silent: our system starts with the volume at zero and the speaker off. The fix is written, the test comes after 08:00. The touchscreen moves the pointer but doesn't click (D125). Tonight: twenty restarts, then an endurance run until 07:00.
 - **12-29, 20:35 PST: the whole system runs with both processors on the virtual XO-4**, up to Sugar's Home (N90). The real one gets its turn when you are at home and the machine is on again.
