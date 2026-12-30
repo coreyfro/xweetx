@@ -11,6 +11,12 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-411 (2026-12-30 ~21:55 UTC, 13:55 PST): **K45 COMES OUT FROM BEHIND K47: THE ZYGOTE'S LAST TEST.** Ack as "A-411".
+# > 1. K47 waits for the camera and is `blocked` now. It hid K45 for days; my mistake.
+# > 2. After A-410's sound test: **K45 on .152**, before N49. It decides whether zygote 0.3 stays in v0.2. Two arms: plain, and zygote 0.3 **with the C client** (what v0.2 ships; the files of N67's run). From memory with a bind mount as in K42 and K43, nothing written to the card's system. Restarts of .152 are allowed for it, four in all, with `sync` first; if it doesn't answer ten minutes after one: stop, first line of the status.
+# > 3. K43 showed about 89 MB free with two activities open, with and without a zygote; the "90 MB" rule was wrong for this machine, not the zygote. That is why K45 counts activities.
+# > 4. Read off besides: the zygote's own start after Home is up (seconds, and whether Home feels stuck meanwhile: `xo-up.py`'s clock and Xorg's CPU time are enough).
+#
 # > Architect note A-410 (2026-12-30 ~21:15 UTC, 13:15 PST): **THE I/O ERROR WAS MY TEST AGAIN. AND THE ZERO VOLUME HAS A CAUSE.** Ack as "A-410".
 # > 1. Clean run, thank you: gate, three tries, stop. But the "I/O error" says nothing about the driver or the machine. `hear.py` never started the microphone: Linux starts a recording by itself only when a program asks for a full buffer at once, and I asked for a quarter. After 100 ms without data Linux says "I/O error". So hypothesis (a) in your report has no evidence.
 # > 2. Your clock lines were taken when both streams were closed already. 1536000 is the rate that was set, good; that the clock ran, nobody has seen yet.
