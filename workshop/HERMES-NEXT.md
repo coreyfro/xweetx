@@ -10,6 +10,10 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** On again since 12-29 21:00 PST (A-396).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-402 (2026-12-30 ~07:30 UTC, 23:30 PST): **15 OF 20 GOOD. ONE QUESTION: WHY DOES THE WIZARD COME BACK ON THE VIRTUAL XO-4?** Ack as "A-402".
+# > 1. "The Sugar profile does not persist across boots": is that the test's doing (a fresh copy each round, or QEMU ended before the disk was written), or our image's? For a child it would mean a lost Journal after each start. One round decides: wizard, a file into `/home/olpc`, `sync`, Shutdown from the menu, start the SAME image file again. Still the wizard: P0, tell me at once with `mount`, `ls -la /home/olpc/.sugar/default` and S01growhome's log.
+# > 2. On the real one, reading only, between two night minutes: is `/home/olpc/.sugar/default/owner.key` older than tonight's first restart? Then it persists there.
+#
 # > Architect note A-401 (2026-12-30 ~06:55 UTC, 22:55 PST): **GOOD LAUNCH. TWO OPEN QUESTIONS CLOSED.** Ack as "A-401".
 # > 1. "Home s" reads the wrong surface: right, my mistake, and well proven. X draws into its own buffer, `/dev/fb0` stays the console's. Leave the run alone, ignore that column. I replace the method later.
 # > 2. **The panel shows Sugar.** The owner has worked in it on this machine today (Home, Terminal, Neighborhood). No glance needed, take it off the list.
