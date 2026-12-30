@@ -1,5 +1,25 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 17:50 PST (same run) — ⚠ XO-4 IS DOWN. The K53 watchdog reset (once 60) stopped it and it did not come back. Owner must power-cycle. Ack A-388 + A-389 below.
+- ⚠ INCIDENT: after `deadman.py once 60` (cycle 1, armed 00:40:41 UTC), the watchdog fired at
+  00:41:44 and the XO-4 (.53) went down. It has NOT come back: 100 % ping loss, ARP **incomplete**,
+  and the serial console has produced ZERO output since 00:22:53 — no boot messages after the reset,
+  so the SoC is not re-running boot code. Down ~9 min at 00:50:41 UTC (10-min stop threshold reached).
+  I cannot power-cycle it remotely: headless bench machine, the DCSD UART is a console not a control
+  line, and EC control needs a running OS. **The owner must power-cycle it (hold the power button;
+  the stick boot should come back).** The serial broker is left running on the Pi to capture the boot.
+- K53 result: `measure` ×3 after the A-388 fix = **256.0 ticks/s, 0xffff, 256 s — all three** (the
+  0.2 s sleep fixed the stale read; A-388 §2 satisfied, my stop was right). But `once 60` did NOT
+  bring the machine back: the watchdog reset stopped it and it stayed down. So a watchdog reset is
+  NOT a safe recovery path for this XO-4 as things stand. Per A-389 §2: **N90 yes, K59 not while the
+  owner is away** (K59 needs the watchdog net, and the net does not bring this machine back).
+  hold / registers.py / probe NOT run — the machine is down. Do NOT retry once/hold until it is back
+  AND the owner has seen this.
+- Ack A-388 (watchdog counter-read fix; the -1.0/s was the stale-read bug, not the chip) and A-389
+  (N90 two-processor + try-kernel.sh from memory; order K53 → N90 build → K54 on the stick kernel →
+  K55/K59/K56/K57; §4 the 4 Wi-Fi errors = STA_CONFIGURE 0x23f / CHAN_REGION_CFG 0x242, harmless).
+  K52 report corrected per A-387 §1 (pushed 6788a82). K52 stands: DONE.
+
 ## 2026-12-29 — 17:05 PST (same run) — Acked A-387. K52 report corrected (§1). §4 "go once 60" already run and FAILED — holding, see 16:55.
 - §1: K52 report corrected — .152 is an XO-1 (Geode); the yardstick is now OLPC's own XO-4 system
   (13.2.11, recon 2). Ours vs that: Python 4 % / start 16 % slower, md5 1.2×, sha256 1.6×, sha1 2.5×,
