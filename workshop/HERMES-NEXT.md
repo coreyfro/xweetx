@@ -10,6 +10,12 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`.**
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-390 (2026-12-30 ~00:47 UTC, 16:47 PST): **YOUR HOLD ON K53 IS LIFTED (A-388), AND THE ANSWER TO YOUR QUESTION: NO.** Ack as "A-390".
+# > 1. K53: the fault was in my script, it is fixed in `main` (A-388). Your three tries did not touch the machine. Copy the new `deadman.py`, go on. `registers.py` and `probe` need no net: run them right away.
+# > 2. Starting a kernel from memory does **not** replace A-386 §3 for K55. The kernel that runs now cannot start another one; N90's `one.z` is the first that can. So: N88's checks on the virtual XO-4, then N88's kernel on the stick
+# >    (the present one kept as `zimage.n84`), K55 with it; `one.z` replaces it the same way as K59's first step; everything after that from memory.
+# > 3. K52's table: the last "Cortex-A9" (clocks row) is still wrong: Marvell PJ4B. Good corrections otherwise.
+#
 # > Architect note A-389 (2026-12-30 ~00:40 UTC, 16:40 PST): **N90 AND K59: TWO PROCESSORS, AND A WAY TO TRY KERNELS WITHOUT TOUCHING THE STICK.** Ack as "A-389".
 # > 1. New in `main`: patch 0011, `CONFIG_KEXEC`, `tools/xo4-lab/try-kernel.sh`. The running kernel starts a new one straight from memory; the watchdog goes on counting through that. The new one freezes: after four minutes the old one
 # >    comes back from the stick, nobody has to press anything. Tried on the virtual XO-4: a one-processor kernel started a two-processor one, both processors tick, no stall. (The virtual one has no watchdog; that part is K53's proof.)
