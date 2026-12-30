@@ -39,7 +39,10 @@ EV=$WORK/build
 EXPECT_SHA=cc0ab34418c137e1b4c4e49e587464798645fbba1f476c7aa444bb33502b2501
 EXPECT_SRC_SHA=b64e475c4dd529bd85142def083921e3dc1e86d39d6a66f83e6ee54228b2b90c
 
-vt() { ssh -i "$WORK/id_rsa" -o UserKnownHostsFile="$WORK/known_hosts" \
+# Default identity only: the N58 image authorizes smarty's ~/.ssh/id_ed25519
+# (in n58-vm-a/sshkeys-combined.pub; the D100 rehearsal proved it against this
+# image). A freshly generated key here could never be authorized in the image.
+vt() { ssh -o UserKnownHostsFile="$WORK/known_hosts" \
     -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=8 \
     "root@127.0.0.1" -p "$PORT" "$@" 2>/dev/null; }
 guser() { vt "su -s /bin/sh $SESSUSER -c $(printf '%q' "$1")"; }
@@ -48,8 +51,8 @@ log() { echo "[$(date '+%H:%M:%S')] $*" | tee -a "$LOG"; }
 prep() {
     mkdir -p "$WORK/run" "$WORK/out" "$EV"
     [ -f "$WORK/known_hosts" ] && rm -f "$WORK/known_hosts"
-    ssh-keyscan -p "$PORT" -H 127.0.0.1 2>/dev/null | grep -v '^#' >> "$WORK/known_hosts"
-    [ -f "$WORK/id_rsa" ] || ssh-keygen -q -t rsa -N '' -f "$WORK/id_rsa"
+    # no keyscan here: the VM is not up yet; boot() pins the host key once
+    # sshd answers (vt() needs StrictHostKeyChecking=yes to work at all).
     for f in rootfs.img boot.img home.img; do
         [ -f "$WORK/run/$f" ] || cp "$SRCDISK/$f" "$WORK/run/" || { log "prep: missing $SRCDISK/$f"; return 1; }
     done
@@ -72,8 +75,18 @@ boot() {
         -pidfile "$WORK/qemu.pid" ) &
     disown
     log "boot: qemu started (TCG, real i586 kernel, -snapshot); waiting for ssh"
+    # sshd answers first (permissive probe; the throwaway VM's host key is
+    # not known yet), then pin it so vt()'s StrictHostKeyChecking=yes works.
+    local i
     for i in $(seq 1 60); do
-        vt true && { log "boot: ssh up after ~$((i*5))s"; return 0; }
+        if ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+               -o BatchMode=yes -o ConnectTimeout=5 \
+               root@127.0.0.1 -p "$PORT" true 2>/dev/null; then
+            ssh-keyscan -p "$PORT" -H 127.0.0.1 2>/dev/null | grep -v '^#' >> "$WORK/known_hosts"
+            vt true || { log "boot: sshd answered but vt() cannot use the pinned key"; return 1; }
+            log "boot: ssh up after ~$((i*5))s (host key pinned to $WORK/known_hosts)"
+            return 0
+        fi
         sleep 5
     done
     log "boot: ssh never came up"; tail -5 "$WORK/run/console.log"; return 1
