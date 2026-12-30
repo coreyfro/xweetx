@@ -1,0 +1,205 @@
+=== /sys/class/input/event0
+name: 
+DEVNAME=/dev/input/event0
+DEVPATH=/devices/faux/lis3lv02d/input/input0/event0
+ID_INPUT=1
+ID_INPUT_ACCELEROMETER=1
+LIBINPUT_DEVICE_GROUP=19/0/0:lis3lv02d
+MAJOR=13
+MINOR=64
+SUBSYSTEM=input
+USEC_INITIALIZED=26664117
+=== /sys/class/input/event1
+name: 
+DEVLINKS=/dev/input/by-path/platform-d4290000.ap-sp-serio-0-event-kbd
+DEVNAME=/dev/input/event1
+DEVPATH=/devices/platform/soc/d4200000.axi/d4290000.ap-sp/serio0/input/input1/event1
+ID_BUS=i8042
+ID_INPUT=1
+ID_INPUT_KEY=1
+ID_INPUT_KEYBOARD=1
+ID_PATH=platform-d4290000.ap-sp-serio-0
+ID_PATH_TAG=platform-d4290000_ap-sp-serio-0
+ID_SERIAL=noserial
+KEYBOARD_KEY_43=brightnessdown
+KEYBOARD_KEY_44=brightnessup
+KEYBOARD_KEY_57=volumedown
+KEYBOARD_KEY_58=volumeup
+KEYBOARD_KEY_59=fn
+KEYBOARD_KEY_65=btn_dpad_up
+KEYBOARD_KEY_66=btn_dpad_down
+KEYBOARD_KEY_67=btn_dpad_left
+KEYBOARD_KEY_68=btn_dpad_right
+KEYBOARD_KEY_69=rotate_display
+KEYBOARD_KEY_73=hp
+KEYBOARD_KEY_7e=hp
+KEYBOARD_KEY_81=fn_esc
+KEYBOARD_KEY_85=rightmeta
+KEYBOARD_KEY_bb=f1
+KEYBOARD_KEY_bc=f2
+KEYBOARD_KEY_bd=f3
+KEYBOARD_KEY_be=f4
+KEYBOARD_KEY_bf=f5
+KEYBOARD_KEY_c0=f6
+KEYBOARD_KEY_c1=f7
+KEYBOARD_KEY_c2=f8
+KEYBOARD_KEY_c3=f9
+KEYBOARD_KEY_c4=f10
+KEYBOARD_KEY_c7=home
+KEYBOARD_KEY_c9=pageup
+KEYBOARD_KEY_cf=end
+KEYBOARD_KEY_d1=pagedown
+KEYBOARD_KEY_d2=insert
+KEYBOARD_KEY_d3=delete
+KEYBOARD_KEY_d6=kbdillumtoggle
+KEYBOARD_KEY_d8=f12
+KEYBOARD_KEY_da=prog1
+KEYBOARD_KEY_db=leftmeta
+KEYBOARD_KEY_dc=rightmeta
+KEYBOARD_KEY_dd=menu
+KEYBOARD_KEY_e4=chat
+KEYBOARD_KEY_e5=btn_north
+KEYBOARD_KEY_e6=btn_south
+KEYBOARD_KEY_e7=btn_west
+KEYBOARD_KEY_e8=btn_east
+KEYBOARD_KEY_ee=chat
+KEYBOARD_KEY_ef=f21
+KEYBOARD_KEY_f0=f20
+KEYBOARD_KEY_f1=f19
+KEYBOARD_KEY_f2=f18
+KEYBOARD_KEY_f3=f17
+KEYBOARD_KEY_f4=f16
+KEYBOARD_KEY_f5=f15
+KEYBOARD_KEY_f6=f14
+KEYBOARD_KEY_f7=f13
+KEYBOARD_KEY_f8=sound
+KEYBOARD_KEY_f9=camera
+KEYBOARD_LED_CAPSLOCK=0
+KEYBOARD_LED_NUMLOCK=0
+LIBINPUT_DEVICE_GROUP=11/1/1:sp/serio0
+MAJOR=13
+MINOR=65
+SUBSYSTEM=input
+USEC_INITIALIZED=27247968
+=== /sys/class/input/event2
+name: 
+DEVLINKS=/dev/input/by-path/platform-d4033000.i2c-event
+DEVNAME=/dev/input/event2
+DEVPATH=/devices/platform/soc/d4000000.apb/d4033000.i2c/i2c-2/2-0050/input/input2/event2
+ID_INPUT=1
+ID_INPUT_TOUCHSCREEN=1
+ID_PATH=platform-d4033000.i2c
+ID_PATH_TAG=platform-d4033000_i2c
+LIBINPUT_DEVICE_GROUP=18/0/0:2-0050
+MAJOR=13
+MINOR=66
+SUBSYSTEM=input
+USEC_INITIALIZED=27902246
+=== /sys/class/input/event3
+name: 
+DEVLINKS=/dev/input/by-path/platform-d4037000.spi-event
+DEVNAME=/dev/input/event3
+DEVPATH=/devices/platform/soc/d4000000.apb/d4037000.spi/spi_slave/spi0/spi0.0/input/input4/event3
+ID_INPUT=1
+ID_INPUT_KEY=1
+ID_PATH=platform-d4037000.spi
+ID_PATH_TAG=platform-d4037000_spi
+MAJOR=13
+MINOR=67
+SUBSYSTEM=input
+USEC_INITIALIZED=27149232
+=== /sys/class/input/event4
+name: 
+DEVLINKS=/dev/input/by-path/platform-gpio-keys-event
+DEVNAME=/dev/input/event4
+DEVPATH=/devices/platform/gpio-keys/input/input6/event4
+ID_INPUT=1
+ID_INPUT_SWITCH=1
+ID_PATH=platform-gpio-keys
+ID_PATH_TAG=platform-gpio-keys
+LIBINPUT_DEVICE_GROUP=19/1/1:gpio-keys
+MAJOR=13
+MINOR=68
+SUBSYSTEM=input
+USEC_INITIALIZED=27019970
+=== /sys/class/input/event5
+name: 
+DEVLINKS=/dev/input/by-path/platform-d4290000.ap-sp-serio-1-event-mouse
+DEVNAME=/dev/input/event5
+DEVPATH=/devices/platform/soc/d4200000.axi/d4290000.ap-sp/serio1/input/input5/event5
+ID_BUS=i8042
+ID_INPUT=1
+ID_INPUT_MOUSE=1
+ID_PATH=platform-d4290000.ap-sp-serio-1
+ID_PATH_TAG=platform-d4290000_ap-sp-serio-1
+ID_SERIAL=noserial
+LIBINPUT_DEVICE_GROUP=11/2/f:sp/serio1
+MAJOR=13
+MINOR=69
+SUBSYSTEM=input
+USEC_INITIALIZED=27396787
+=== /proc/bus/input/devices
+I: Bus=0019 Vendor=0000 Product=0000 Version=0000
+N: Name="ST LIS3LV02DL Accelerometer"
+P: Phys=lis3lv02d/input0
+S: Sysfs=/devices/faux/lis3lv02d/input/input0
+U: Uniq=
+H: Handlers=event0 
+B: PROP=0
+B: EV=9
+B: ABS=7
+
+I: Bus=0011 Vendor=0001 Product=0001 Version=ab41
+N: Name="AT Translated Set 2 keyboard"
+P: Phys=sp/serio0/input0
+S: Sysfs=/devices/platform/soc/d4200000.axi/d4290000.ap-sp/serio0/input/input1
+U: Uniq=
+H: Handlers=sysrq kbd leds event1 
+B: PROP=0
+B: EV=120013
+B: KEY=30000 0 0 0 0 0 0 17 3380007 ff803078 fa10d801 7cdfffdf fd4fffff ffffffff fffffffe
+B: MSC=10
+B: LED=7
+
+I: Bus=0018 Vendor=0000 Product=0000 Version=0000
+N: Name="Neonode zForce touchscreen"
+P: Phys=2-0050/input0
+S: Sysfs=/devices/platform/soc/d4000000.apb/d4033000.i2c/i2c-2/2-0050/input/input2
+U: Uniq=
+H: Handlers=event2 
+B: PROP=2
+B: EV=b
+B: KEY=400 0 0 0 0 0 0 0 0 0 0
+B: ABS=2738000 3
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="Power Button"
+P: Phys=
+S: Sysfs=/devices/platform/soc/d4000000.apb/d4037000.spi/spi_slave/spi0/spi0.0/input/input4
+U: Uniq=
+H: Handlers=kbd event3 
+B: PROP=0
+B: EV=3
+B: KEY=100000 0 0 0
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="gpio-keys"
+P: Phys=gpio-keys/input0
+S: Sysfs=/devices/platform/gpio-keys/input/input6
+U: Uniq=
+H: Handlers=event4 
+B: PROP=0
+B: EV=21
+B: SW=3
+
+I: Bus=0011 Vendor=0002 Product=000f Version=0000
+N: Name="FSPPS/2 Sentelic FingerSensingPad"
+P: Phys=sp/serio1/input0
+S: Sysfs=/devices/platform/soc/d4200000.axi/d4290000.ap-sp/serio1/input/input5
+U: Uniq=
+H: Handlers=event5 
+B: PROP=1
+B: EV=7
+B: KEY=670000 0 0 0 0 0 0 0 0
+B: REL=143
+

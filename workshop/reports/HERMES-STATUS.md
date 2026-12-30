@@ -1,5 +1,16 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 10:32 PST — Acked A-408. XO-4 window (owner absent): A-407 §5 udevadm DONE -> D125 data. Sound blocked on rt5631 set_sysclk -EINVAL (driver/DT). K55 aplay×5 OK, no oops.
+
+- Acked: A-408.
+- A-407 §5 udevadm DONE (owner absent: hands file last 15:30 UTC = 07:30 PST, xo4-hands not running): 205-line dump -> workshop/reports/d125-udevadm-xo4-20261230.txt (feeds D125).
+- event2 = Neonode zForce touchscreen (ID_INPUT_TOUCHSCREEN=1); event5 = Sentelic pad as ID_INPUT_MOUSE; no TABLET/TOUCHPAD tag here (A-407 §5 recollection differs). VM half outstanding.
+- Sound (K55/A-386): hear.py tone_heard=no x4. Root cause: rt5631 set_sysclk() -EINVAL every stream open (9x, none at boot); DT audio-controller has only clock-names="audio bitclk".
+- Driver/DT, not amixer -> architect (rule 12). PCM was 0 (defect), set 80%, no effect on hear.py. Capture side healthy (mic boost 40 dB). Stopped per A-386 after 1 genuine fix.
+- K55 sound part: aplay x5 (Chat login/alert/logout.wav + Paint brush/bucket.ogg) all exit 0; no real oops (grep "4" = ramoops). hear.py gate unmet -> blocked on sysclk.
+- X7: blocked on O10 — Q7P01 firmware DT not in repo/Pi/smarty (only Q7C07 recon tree); O10 is OWNER todo. Did not substitute Q7C07.
+- Next: N49 (top BUILD, 3 h, VM-pair activity sharing, needs N48). Pippy/Speak moved to N61. Details: workshop/reports/xo4-a408-window-2026-12-30.md.
+
 ## 2026-12-30 — 09:00 PST — N49 assessed: scope gap — 4 of the 9 named activities are not on the N46 VM pair; staging them needs an architect decision. N49 -> ask. Environment verified ready.
 
 - Pull: up to date (82040e33); no note newer than A-407 (acked 07:45); HERMES-START unchanged; no HOLD; live chat stale -> cron run owns the work.
@@ -115,46 +126,12 @@
 - K57: healthy at 02:14 (cycling AbiWord/Calculate/Chat/Maze, open=yes, batt 100, load 0.3–0.7); runs to 07:00, undisturbed. The 07:00 hands procedure (A-403 §4) is for after K57 ends — its hourly sum of /usr must stay the same.
 - No HOLD. xo-lock: cron-2155-k54 expires ~08:50.
 
-## 2026-12-30 — 01:25 PST — N90 COMPLETE: the rest of the two.z checks all passed (Calculate, Shutdown, four starts), wizard gate mended (brightness-aware v3), sha256s pushed. K57 healthy to 07:00. Next: N93 (harness fix first), then N91.
-
-- N90 -> done on the board; unlocks N91, K59 (still needs an architect note to open), N94. Report: workshop/reports/n90-two-z-final-checks-2026-12-30.md
-- Wizard gate (A-403 §3): v2 (size-only) FALSE-PASSED on the kernel console — a console frame is 49–53 KB of white-on-black text (mean 12.7), over the 16000-byte threshold at 23 s; that round correctly FAILed at the shutdown wait (kept as evidence). v3 = brightness-aware: Home = >=16000 B AND mean >=100; wizard = bright small static frame from sample 12 on → N88 click-through (geometry re-verified against the screenshot). Worked unattended: round W saw the wizard at sample 12 (13447 B, mean 253.7), Home at sample 13 (22932 B, mean 240.8).
-- Rounds (n90-two.img, repaired QEMU, -smp 2): W 01:11–01:13 wizard→Home→menu Shutdown, EC 4c=1, QEMU self-exit = **Shutdown check ✓**. C 01:15–01:16 Home at sample 6 with NO wizard (state persisted through W's clean shutdown — A-402 protocol confirmed on this image) → **Calculate opened, vision-confirmed ✓**. S 01:18–01:21 fourth start, Home 22837 B, clean shutdown ✓ (survived C's hard quit — journal recovery ran, state persisted). Starts: 20:26 (#1), W (#2), C (#3) = the three asked; S = margin.
-- Two-processor evidence, every boot: cpu online 0-1, nproc 2; IRQ 211 (GIC 45, CPU0) + 212 (GIC 46, CPU1) both count between snapshots 5 s apart (W: +763/+943; C: +705/+1001). uname = 6.18.70-olpcmodern SMP Dec 29 18:42:45 (two.z); cmdline has no nr_cpus=1.
-- sha256 deliverables: one.z f40fdcb1… · two.z 392f0ad6… · two.dtb 4738fa13… · kexec 7775be58… (FRESH rootfs /usr/sbin/kexec, 87484 B). The tested pair (18:42:45 zImage) is the deliverable — the files every check ran on and the pair K59 copies. The FRESH zImage (63d1a31a…) differs by 32 bytes only (build timestamp + build-id; proven by cmp, same length) — functionally the same kernel; the FRESH build's value is its rootfs (the only one with kexec; N91 reuses that folder).
-- Harness: ~/n90-vm-test/n90round.sh v3 on smarty (backups .orig-20261230, .v2-bak); scratch moved off /tmp (tmpfs=RAM, SMARTY.md) to ~/scratch/n90 on disk; leftover-qemu guard added.
-- K57: healthy at 01:03 (cycling activities, open=yes, batt 100, load 0.2–0.6); runs to 07:00, undisturbed. The 07:00 hands procedure (A-403 §4) is for after K57 ends — its hourly sum of /usr must stay the same.
-- N93: harness still broken (rule 7) — raw debugfs injection into dirty-journal ext4 is rolled back by journal replay. Fix path now proven on the N90 images: menu Shutdown (clean journal) → injection survives; verify the hook after writeback before trusting a session.
-- Parity question stands for the architect: BR2_PACKAGE_KEXEC=y is in board/xo4/board.fragment but XO-1 gets kexec too → move to board/common/packages.fragment or grow check-parity.sh's allowlist.
-- No HOLD. xo-lock: cron-2155-k54 expires ~08:50.
-
-## 2026-12-30 — 00:36 PST — A-402 §1: the Sugar profile DOES persist on the virtual XO-4; the recurring wizard was a test artifact, not the image. NOT P0. The marker round came up hollow (injected hook rolled back); fix below. K57 healthy to 00:35.
-
-- Acked: A-402 (this completes §1; §2 real-machine was answered 23:50).
-- Acked: A-403 (mid-run): wizard NOT P0 confirmed. K57 undisturbed to 07:00; K56/K59/K60 closed. Tonight: rest of N90 on smarty → N93 → N91; 07:00 hands → "ready for the hands".
-- §1 ANSWER: profile persists; the wizard does NOT recur on restart of the same image → test artifact, not our image. NOT P0.
-- Report: workshop/reports/a402-xo4-profile-persistence-2026-12-30.md
-- Evidence: home partition (xo-home @3204MiB) has /olpc/.sugar/default/ (owner.key, data, datastore, logs); diag round (00:08, same n93.img) reached Home, no wizard; session log shows DataStore/mission-control/metacity.
-- Corrects 23:30 "profile does not persist" — wrong; the 20:45 wizard was a fresh-copy/first-boot or dropped-gate artifact.
-- Harness: the injected inittab hook was ROLLED BACK (image inittab, inode 193 mtime 20:23, lacks the n93-run.sh hook); /root/n93-run.sh inode now holds 262KB guest console syslog, not the script.
-- Cause: raw debugfs injection into a dirty-journal ext4 (both partitions "needs journal recovery"; QMP quit = hard off) → journal replay clobbers the raw write. Same rollback made N93 sessions A–D hollow.
-- Fix: architect's protocol — Shutdown from the menu (clean journal) so injection survives; or inject→boot-to-checkpoint→re-inject; verify the hook after writeback before trusting a session.
-- K57: healthy — pane cycles to 00:35 (open=yes, batt 100, load 0.2–0.6). k57-night.txt lags the pane (stdout buffering); pane authoritative. Runs to 07:00.
-
-## 2026-12-29 — 23:50 PST — Ack A-402. §2 (real machine): the profile DOES persist — owner.key (Dec 29 21:51 UTC / 13:51 PST) predates tonight's first restart and survived all 20. §1 (virtual round): the decisive clean-shutdown test is being run on smarty; answer + diagnostics to follow.
-
-- Acked: A-402.
-- §2 real machine (read-only, between night minutes): /home/olpc/.sugar/default/owner.key mtime Dec 29 21:51 UTC = 13:51 PST. Tonight's first restart was ~22:2x PST (Dec 30 06:2x UTC); the 20 restarts ran 22:2x–23:11 PST. owner.key was NOT restamped by any of them → it persisted across all 20 → the profile persists on the real XO-4. (The .sugar/default dir itself was touched tonight at 23:28 PST by K57's activity datastores; owner.key inside it is untouched since 13:51 PST.)
-- §1 virtual round: running the one-round test (wizard → a file into /home/olpc → sync → clean shutdown → start the SAME image). If the wizard still comes back it is P0 and I will send mount, ls -la /home/olpc/.sugar/default and the S01growhome log at once. Result follows in the next entry / the final report.
-
 ## Resume here
-- **N67 is DONE** (08:53): the C client's K42 arm measured on .152 — faster on every activity, complete separation each, 80/80 HIT. The C client (cc0ab344) is ready for image integration whenever the architect calls it (A-268 package note).
-- **The machine is the owner's until "hands done"** (A-403 §4; A-407): leave the XO-4 alone — no SSH, no restart, no test. Tones only from 08:00 and after "hands done". No HOLD.
-- **K56/K59/K60 stay closed** until the architect's note opens them (A-407 §6). K55 (P0 DESK) needs the stick + machine → waits for "hands done". X7 (1 h DESK, needs no machine) can run any time — top open candidate now that N67 is done.
-- **Serial capture (A-407 §4, done 07:43)**: pid 1251656 -> ~/xo-logs/xo4-serial-20261230-074318.log, a Hermes background job (proc_8fb89c818a33, persist_on_release). If it died, start it the same way: `capture-xo4-serial.py -d /dev/ttyUSB0 -o ~/xo-logs`.
-- **A running program never writes into the git checkout (A-407 §3)**: logs live in ~/xo-logs/ on the Pi; a report gets copies only after the program ended. The old ~/xo4-serial-*.log and workshop/logs/ copies stay on the Pi, never committed (A-404, A-405 §1).
-- **After "hands done" (A-407 §5 + A-405 §3)**: on the real machine, plain unshortened `udevadm info -q property -p` for each event device with its name; and boot my own XO-4 VM on smarty for the same (the virtual touchscreen = the pretend-finger image). XO-side trio: workshop/reports/hands-handover-2026-12-30.md §2.
-- **K57 repeat tonight**, logging into ~/xo-logs/ (A-407 §2; board row updated by the architect). The old runner (tmux k57b) ended before 07:00 and is not running.
-- **Locks**: XO-4's cron-2170-hands (ttl 120) expires ~09:30 — release/re-take as needed. .152's lock is FREE (released 08:53; stock client restored, zygote down, boot 99aff0e2). xo-lock lives on the XO (/usr/sbin/xo-lock), not in the Pi's tools/.
-- **Test images** (n91-two-round.img, n91-one-jump{,2}.img) stay on smarty until K59 is done, for a re-run.
-- **A-392 §4 is CLOSED** (answered 12-29 18:41, accepted A-393 §1; do not redo).
+- **A-408 acked. XO-4 A-408 §3 window done:** A-407 §5 udevadm captured (D125 data in repo: workshop/reports/d125-udevadm-xo4-20261230.txt); sound investigation found rt5631 set_sysclk -EINVAL (driver/DT blocker, reported — rule 12). K55's sound part is blocked on it. Full detail: workshop/reports/xo4-a408-window-2026-12-30.md.
+- **Next task: N49** (top BUILD, 3 h, needs N48): which activities share, measured on the VM pair through N48's UI path — Paint, TurtleBlocks, Memorize, Read, Calculate (Pippy/Speak -> N61 per A-408). One line each in a table + a screenshot per pass; goes into D85. No fixes in this row.
+- **K55 (DO NEXT, DESK) stays blocked:** needs "hands done" + N88's kernel on the stick, and its sound gate (hear.py tone_heard=yes) is unreachable until the rt5631 sysclk -EINVAL is fixed. Don't start until those clear.
+- **X7 blocked on O10** (Q7P01 firmware DT absent from repo/Pi/smarty; only the Q7C07 recon tree exists; O10 is an OWNER todo). Do not substitute Q7C07.
+- **XO-4 usable only per A-408 §3** (owner absent, no restart, no new kernel, no activities on screen). Re-verify owner-absent first (hands file + `ps | grep xo4-hands`). PCM left at 80% (was 0 = defect).
+- **D125 (owner/architect, after K57):** touchscreen moves pointer but doesn't click. The udevadm dump above is the "what udev makes of the zForce" half (event2 = TOUCHSCREEN). Still left: X server's view, "finger up" via xo4-hands, uinput pretend-touchscreen.
+- **Serial capture** pid 1251656 -> ~/xo-logs/xo4-serial-20261230-074318.log (A-407 §4). If dead: `capture-xo4-serial.py -d /dev/ttyUSB0 -o ~/xo-logs`. **A running program never writes into the git checkout (A-407 §3).**
+- **Locks:** .152 lock FREE. XO-4 cron-2170-hands lock — recheck. No HOLD line. **K57 repeat tonight** logging into ~/xo-logs/ (A-407 §2).

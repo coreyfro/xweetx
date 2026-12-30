@@ -126,3 +126,37 @@ Entries moved out of HERMES-STATUS.md at 05:45 PST (the file reached the 30 KB c
 
 **Bench:** `.53` (XO-4) still 100% packet loss (hung since 16:41, serial line silent). `.152` (XO-1) is **up** (0% loss, rtt 0.42 ms) — D112's real-try target is reachable once its VM gate passes.
 
+
+---
+Moved at 10:32 PST (HERMES-STATUS.md over the 30 KB cap). Oldest three entries: 2026-12-29 23:50, 2026-12-30 00:36, 2026-12-30 01:25.
+## 2026-12-29 — 23:50 PST — Ack A-402. §2 (real machine): the profile DOES persist — owner.key (Dec 29 21:51 UTC / 13:51 PST) predates tonight's first restart and survived all 20. §1 (virtual round): the decisive clean-shutdown test is being run on smarty; answer + diagnostics to follow.
+
+- Acked: A-402.
+- §2 real machine (read-only, between night minutes): /home/olpc/.sugar/default/owner.key mtime Dec 29 21:51 UTC = 13:51 PST. Tonight's first restart was ~22:2x PST (Dec 30 06:2x UTC); the 20 restarts ran 22:2x–23:11 PST. owner.key was NOT restamped by any of them → it persisted across all 20 → the profile persists on the real XO-4. (The .sugar/default dir itself was touched tonight at 23:28 PST by K57's activity datastores; owner.key inside it is untouched since 13:51 PST.)
+- §1 virtual round: running the one-round test (wizard → a file into /home/olpc → sync → clean shutdown → start the SAME image). If the wizard still comes back it is P0 and I will send mount, ls -la /home/olpc/.sugar/default and the S01growhome log at once. Result follows in the next entry / the final report.
+
+## 2026-12-30 — 00:36 PST — A-402 §1: the Sugar profile DOES persist on the virtual XO-4; the recurring wizard was a test artifact, not the image. NOT P0. The marker round came up hollow (injected hook rolled back); fix below. K57 healthy to 00:35.
+
+- Acked: A-402 (this completes §1; §2 real-machine was answered 23:50).
+- Acked: A-403 (mid-run): wizard NOT P0 confirmed. K57 undisturbed to 07:00; K56/K59/K60 closed. Tonight: rest of N90 on smarty → N93 → N91; 07:00 hands → "ready for the hands".
+- §1 ANSWER: profile persists; the wizard does NOT recur on restart of the same image → test artifact, not our image. NOT P0.
+- Report: workshop/reports/a402-xo4-profile-persistence-2026-12-30.md
+- Evidence: home partition (xo-home @3204MiB) has /olpc/.sugar/default/ (owner.key, data, datastore, logs); diag round (00:08, same n93.img) reached Home, no wizard; session log shows DataStore/mission-control/metacity.
+- Corrects 23:30 "profile does not persist" — wrong; the 20:45 wizard was a fresh-copy/first-boot or dropped-gate artifact.
+- Harness: the injected inittab hook was ROLLED BACK (image inittab, inode 193 mtime 20:23, lacks the n93-run.sh hook); /root/n93-run.sh inode now holds 262KB guest console syslog, not the script.
+- Cause: raw debugfs injection into a dirty-journal ext4 (both partitions "needs journal recovery"; QMP quit = hard off) → journal replay clobbers the raw write. Same rollback made N93 sessions A–D hollow.
+- Fix: architect's protocol — Shutdown from the menu (clean journal) so injection survives; or inject→boot-to-checkpoint→re-inject; verify the hook after writeback before trusting a session.
+- K57: healthy — pane cycles to 00:35 (open=yes, batt 100, load 0.2–0.6). k57-night.txt lags the pane (stdout buffering); pane authoritative. Runs to 07:00.
+
+## 2026-12-30 — 01:25 PST — N90 COMPLETE: the rest of the two.z checks all passed (Calculate, Shutdown, four starts), wizard gate mended (brightness-aware v3), sha256s pushed. K57 healthy to 07:00. Next: N93 (harness fix first), then N91.
+
+- N90 -> done on the board; unlocks N91, K59 (still needs an architect note to open), N94. Report: workshop/reports/n90-two-z-final-checks-2026-12-30.md
+- Wizard gate (A-403 §3): v2 (size-only) FALSE-PASSED on the kernel console — a console frame is 49–53 KB of white-on-black text (mean 12.7), over the 16000-byte threshold at 23 s; that round correctly FAILed at the shutdown wait (kept as evidence). v3 = brightness-aware: Home = >=16000 B AND mean >=100; wizard = bright small static frame from sample 12 on → N88 click-through (geometry re-verified against the screenshot). Worked unattended: round W saw the wizard at sample 12 (13447 B, mean 253.7), Home at sample 13 (22932 B, mean 240.8).
+- Rounds (n90-two.img, repaired QEMU, -smp 2): W 01:11–01:13 wizard→Home→menu Shutdown, EC 4c=1, QEMU self-exit = **Shutdown check ✓**. C 01:15–01:16 Home at sample 6 with NO wizard (state persisted through W's clean shutdown — A-402 protocol confirmed on this image) → **Calculate opened, vision-confirmed ✓**. S 01:18–01:21 fourth start, Home 22837 B, clean shutdown ✓ (survived C's hard quit — journal recovery ran, state persisted). Starts: 20:26 (#1), W (#2), C (#3) = the three asked; S = margin.
+- Two-processor evidence, every boot: cpu online 0-1, nproc 2; IRQ 211 (GIC 45, CPU0) + 212 (GIC 46, CPU1) both count between snapshots 5 s apart (W: +763/+943; C: +705/+1001). uname = 6.18.70-olpcmodern SMP Dec 29 18:42:45 (two.z); cmdline has no nr_cpus=1.
+- sha256 deliverables: one.z f40fdcb1… · two.z 392f0ad6… · two.dtb 4738fa13… · kexec 7775be58… (FRESH rootfs /usr/sbin/kexec, 87484 B). The tested pair (18:42:45 zImage) is the deliverable — the files every check ran on and the pair K59 copies. The FRESH zImage (63d1a31a…) differs by 32 bytes only (build timestamp + build-id; proven by cmp, same length) — functionally the same kernel; the FRESH build's value is its rootfs (the only one with kexec; N91 reuses that folder).
+- Harness: ~/n90-vm-test/n90round.sh v3 on smarty (backups .orig-20261230, .v2-bak); scratch moved off /tmp (tmpfs=RAM, SMARTY.md) to ~/scratch/n90 on disk; leftover-qemu guard added.
+- K57: healthy at 01:03 (cycling activities, open=yes, batt 100, load 0.2–0.6); runs to 07:00, undisturbed. The 07:00 hands procedure (A-403 §4) is for after K57 ends — its hourly sum of /usr must stay the same.
+- N93: harness still broken (rule 7) — raw debugfs injection into dirty-journal ext4 is rolled back by journal replay. Fix path now proven on the N90 images: menu Shutdown (clean journal) → injection survives; verify the hook after writeback before trusting a session.
+- Parity question stands for the architect: BR2_PACKAGE_KEXEC=y is in board/xo4/board.fragment but XO-1 gets kexec too → move to board/common/packages.fragment or grow check-parity.sh's allowlist.
+- No HOLD. xo-lock: cron-2155-k54 expires ~08:50.
