@@ -18,7 +18,7 @@ Components (sha256):
   toolchain: i586-buildroot-linux-musl-gcc 14.3.0 (~/Build/Personal/buildroot/output/xo1-v02next/host/bin)
   flags: -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -O2 -g0 -Wall
   ELF 32-bit i386, interpreter /lib/ld-musl-i386.so.1 (present on .152's BEETX rootfs)
-- harness k42carm-run.sh: 3352fb4829323793e87026b48a3c3e29d52c49a0e61949707e92e8968f3f5064 (git 5a1cdf18; adapted from tools/k43/k43-run.sh, the A-268-accepted harness, sha 2d86e175...)
+- harness k42carm-run.sh: 3352fb48ebb6db6c2c01cb240338eb2e5928b01ce98711a84790410e00dde23b (git 5a1cdf18; adapted from tools/k43/k43-run.sh, the A-268-accepted harness, sha 2d86e175...)
 - clock tools/xlaunchtime.py: dbaf25cff4e818ee02a4261194c527550a68a0cfa8e68be19a9eac43f6c81825 (from /root/k42-tools on .152; K42/K43's proven clock)
 
 Staging: SSH pipes (dropbear, no scp); sha256 verified on both ends (c client cc0ab344, harness 3352fb48...).

@@ -1,0 +1,22 @@
+=CLK-SUMMARY=
+          i2s1_pll                   0       0        0        2047991     0          0     50000      Y            deviceless                      no_connection_id         
+             i2s1_clk                0       0        0        2047991     0          0     50000      Y               deviceless                      no_connection_id         
+          i2s0_pll                   0       0        0        2047991     0          0     50000      Y            deviceless                      no_connection_id         
+             i2s0_clk                0       0        0        2047991     0          0     50000      N               deviceless                      no_connection_id         
+ i2s_pll                             0       0        0        99666667    0          0     50000      Y   deviceless                      no_connection_id         
+    audio_pll                        0       0        0        12288000    0          0     50000      Y      deviceless                      no_connection_id         
+       sspa1_mux                     0       0        0        12288000    0          0     50000      Y         deviceless                      no_connection_id         
+          sspa1_div                  0       0        0        12288000    0          0     50000      Y            deviceless                      no_connection_id         
+             sspa1_clk               0       0        0        12288000    0          0     50000      N               deviceless                      no_connection_id         
+       sspa_mux                      0       0        0        12288000    0          0     50000      Y         deviceless                      no_connection_id         
+          sspa0_div                  0       0        0        1536000     0          0     50000      Y            deviceless                      no_connection_id         
+             sspa0_clk               0       0        0        1536000     0          0     50000      N               c0ffdc00.audio-controller       bitclk                   
+ audio_clk                           2       2        0        0           0          0     50000      Y   audio-controller@c0ffdc00       no_connection_id         
+                                                                                                           c0ffdc00.audio-controller       audio                    
+                                                                                                           c0ffdc30.clocks                 audio                    
+=PCM0P-STATUS=
+closed
+=PCM0P-HW=
+closed
+=RUN2-HEAR-OUTPUT=
+sound: I/O error

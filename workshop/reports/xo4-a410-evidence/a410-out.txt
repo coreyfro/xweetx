@@ -1,0 +1,101 @@
+=== a410 VM sound test, pass Tue Jan  2 00:08:20 UTC 2001 ===
+uname: Linux xo 6.18.70-olpcmodern #1 SMP Tue Dec 29 15:48:29 PST 2026 armv7l GNU/Linux
+cmdline: console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-03 rootwait mitigations=off fbcon=font:SUN12x22 loglevel=6 maxcpus=1 clk_ignore_unused pd_ignore_unused console=ttyS2,115200 console=tty0 console=ttyUSB0,115200 root=PARTUUID=4f4c5043-03 rootwait loglevel=8
+hear.py sha256: e60cf1e913f1d2706472777535ffce7192eac3338de6216fcbbab30934648796  /root/hear.py
+--- /proc/asound/cards ---
+ 0 [XO             ]: OLPC_XO - OLPC XO
+                      OLPC XO
+--- /sys/class/sound ---
+card0
+controlC0
+pcmC0D0c
+pcmC0D0p
+timer
+--- mixer before ---
+Simple mixer control 'Speaker',0
+  Capabilities: pvolume pswitch
+  Playback channels: Front Left - Front Right
+  Limits: Playback 0 - 39
+  Mono:
+  Front Left: Playback 31 [79%] [0.00dB] [off]
+  Front Right: Playback 31 [79%] [0.00dB] [off]
+Simple mixer control 'PCM',0
+  Capabilities: pvolume pswitch
+  Playback channels: Front Left - Front Right
+  Limits: Playback 0 - 255
+  Mono:
+  Front Left: Playback 0 [0%] [-956.25dB] [off]
+  Front Right: Playback 120 [47%] [-506.25dB] [off]
+Simple mixer control 'AXI',0
+  Capabilities: cvolume
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 31
+  Front Left: Capture 23 [74%] [0.00dB]
+  Front Right: Capture 23 [74%] [0.00dB]
+Simple mixer control 'AXO1',0
+  Capabilities: pswitch pswitch-joined
+  Playback channels: Mono
+  Mono: Playback [off]
+Simple mixer control 'AXO1MIX Mixer MIC1_BST1',0
+--- hear.py run 1 ---
+run1 rc=1 (30 s cap; 143 = killed = hung)
+speaker, sound: I/O error
+microphone, sound: I/O error
+--- hear.py run 2 ---
+run2 rc=1 (30 s cap; 143 = killed = hung)
+microphone, sound: I/O error
+--- mixer after ---
+Simple mixer control 'Speaker',0
+  Capabilities: pvolume pswitch
+  Playback channels: Front Left - Front Right
+  Limits: Playback 0 - 39
+  Mono:
+  Front Left: Playback 31 [79%] [0.00dB] [off]
+  Front Right: Playback 31 [79%] [0.00dB] [off]
+Simple mixer control 'PCM',0
+  Capabilities: pvolume pswitch
+  Playback channels: Front Left - Front Right
+  Limits: Playback 0 - 255
+  Mono:
+  Front Left: Playback 0 [0%] [-956.25dB] [off]
+  Front Right: Playback 120 [47%] [-506.25dB] [off]
+Simple mixer control 'AXI',0
+  Capabilities: cvolume
+  Capture channels: Front Left - Front Right
+  Limits: Capture 0 - 31
+  Front Left: Capture 23 [74%] [0.00dB]
+  Front Right: Capture 23 [74%] [0.00dB]
+Simple mixer control 'AXO1',0
+  Capabilities: pswitch pswitch-joined
+  Playback channels: Mono
+  Mono: Playback [off]
+Simple mixer control 'AXO1MIX Mixer MIC1_BST1',0
+--- dmesg audio tail ---
+[  117.624219] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000042]
+[  117.624802] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000042]
+[  117.625416] rt5631 0-001a: ASoC error (-121): at snd_soc_component_update_bits() on rt5631.0-001a for register: [0x0000003a]
+[  117.626008] rt5631 0-001a: ASoC error (-121): at snd_soc_component_update_bits() on rt5631.0-001a for register: [0x0000003a]
+[  117.626707] rt5631 0-001a: ASoC error (-121): at snd_soc_component_update_bits() on rt5631.0-001a for register: [0x0000003b]
+[  117.627791] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[  144.859844] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x0000000c]
+[  144.860676] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000010]
+[  144.861311] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x0000000c]
+[  144.863522] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000004]
+[  144.864206] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000004]
+[  144.864820] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000004]
+[  144.865723] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000004]
+[  144.867863] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000022]
+[  144.868691] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000022]
+[  144.869478] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x0000000e]
+[  144.871027] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000022]
+[  144.871692] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000022]
+[  144.872385] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x0000000e]
+[  144.876629] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000004]
+--- oops scan (expect empty) ---
+[    0.000000] OF: reserved mem: 0x7f700000..0x7f7fffff (1024 KiB) nomap non-reusable ramoops@7f700000
+[    0.000000] Call trace: 
+[    0.144864] printk: legacy console [ramoops-1] enabled
+[    0.145738] pstore: Registered ramoops as persistent store backend
+[    0.145786] ramoops: using 0x100000@0x7f700000, ecc: 0
+oops-scan-done
+=== a410 VM sound test done Tue Jan  2 00:10:24 UTC 2001 ===
