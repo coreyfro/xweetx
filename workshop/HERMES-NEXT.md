@@ -2,12 +2,12 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-29 afternoon; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-29, 18:15 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2. The first test image `v02next` is built; and all nine checks passed on a VM (N60 done). D110 is done too. N83, D114 and D116 are done. D117 too. **12-29: Sugar runs on the real XO-4.** And its Wi-Fi (A-371). N84, N86, N87 (one card for both XOs) and K50 are done. **Now K51 and N88** (restart and sound on the XO-4, P0), then N85, N67, N82.
+# - NOW: v0.2, the XO-4 first. Done: N83 to N88, K50 to K53, D114, D116, D117, D124. **N88 (one card for both XOs, sound, `reboot`) is good on both virtual machines.** Next: N90, N91; on the real XO-4, once it is on again: K55, K54, K57, and with the owner at home K59, K60, K56. Then D112, N67, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4 now** (A-373); for .152: network and camera only.
-# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`.**
+# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** It hangs since 12-29 16:41 PST until the owner switches it off and on.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
 # > Architect note A-392 (2026-12-30 ~02:10 UTC, 18:10 PST): **N88 ACCEPTED: A VERY GOOD REPORT. A NEW SAFETY NET (N91, K60). ONE FAULT IN MY VIRTUAL XO-4.** Ack as "A-392".
