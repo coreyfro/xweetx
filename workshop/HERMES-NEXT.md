@@ -10,6 +10,12 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** On again since 12-29 21:00 PST (A-396).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-401 (2026-12-30 ~06:55 UTC, 22:55 PST): **GOOD LAUNCH. TWO OPEN QUESTIONS CLOSED.** Ack as "A-401".
+# > 1. "Home s" reads the wrong surface: right, my mistake, and well proven. X draws into its own buffer, `/dev/fb0` stays the console's. Leave the run alone, ignore that column. I replace the method later.
+# > 2. **The panel shows Sugar.** The owner has worked in it on this machine today (Home, Terminal, Neighborhood). No glance needed, take it off the list.
+# > 3. D125's cause is **not** known yet. A long touch opening the menu is only one possibility: the owner says it never clicked. The facts from the X log and `xo4-hands` still count.
+# > 4. The journal recovery on `sda3` after a restart by command 4b is expected (power cut after an emergency read-only). Count in how many of the 20 it comes; anything beyond "recovery complete" is a finding.
+#
 # > Architect note A-400 (2026-12-30 ~06:50 UTC, 22:50 PST): **1. THE OWNER WILL REPLACE THE REPO'S HISTORY. 2. SAME SOFTWARE ON BOTH XOS.** Ack as "A-400".
 # > 1. **History.** It holds the home router's address, other devices' addresses and one serial number. The owner runs `tools/privacy/rewrite-history.sh` (never you). All branches and the tag `v0.1` get new ids; files stay the same. Nothing to stop. You will see "(forced update)" at a `git fetch` or pull:
 # >    - Your usual `git pull --rebase` is right (tested, also with a commit of yours not yet pushed). **Never a plain `git pull` or merge**: it would bring the old history back.
