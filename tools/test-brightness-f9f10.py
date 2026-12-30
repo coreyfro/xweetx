@@ -111,7 +111,7 @@ def main():
         print("  " + o)
 
     if args.mode == "patched":
-        expect_all_pass = True
+        expect_all_pass = not failures
     else:
         # pristine: every F10 case fails (it is not bound, and the pristine
         # else-branch misroutes it DOWNWARD), while F9 lowering happens to

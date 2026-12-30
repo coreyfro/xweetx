@@ -11,6 +11,16 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-414 (2026-12-30 ~22:59 UTC, 14:59 PST): **SOUND: GOOD WORK, AND A NEW SUSPECT. PLUS: EVERY FIX GETS A TEST.** Ack as "A-414".
+# > 1. A-412's evidence is just as I want it: real files, checksums by command, the two withdrawn blocks marked. Thank you. The zeros are the best clue so far.
+# > 2. Two readings to correct. `clk_summary` says `sspa0_clk ... 0 0 0 1536000 ... N`: nobody uses it, switched **off** (1536000 is only the rate it would have). And both streams were `closed`, the counters stood still: your look came before Python had opened the card, not in the middle. The status files are fine. Lesson: wait for a state, not for a second.
+# > 3. New suspect: the driver gives the transfer engine address 0 for the port ("these addresses are actually ignored"). OLPC's firmware gives the real one on the XO-4. If the chip uses it, playing goes into memory instead of the speaker, and recording reads memory at 0: right timing, no error, exact zeros. `patches/linux-xo4/0014` mends it; it compiles here, nobody has run it. Not proven.
+# > 4. **N95 now carries 0013 and 0014 and comes first.** The real XO-4 gets the kernel only after the owner's "hands done" and a note of mine. K55's sound part waits for it; its other parts don't.
+# > 5. If it fits before 22:00, one more run of `hear.py` without any change, with a better look: a loop on the XO reads `/proc/asound/card0/pcm0p/sub0/status` every 0.1 s until it says RUNNING (20 s at most), then at once: both status files, `clk_summary` (sspa, audio, sys_clk), `/proc/interrupts` twice 0.5 s apart, and `/sys/kernel/debug/regmap/0-001a/registers` if it is there. Read only. Into the evidence folder by `scp`.
+# > 6. The owner today: regression tests, "like production software at least on major releases". `tools/battery/` has a new stage `fixes`, and `fixes.map` says which fix has which test: 32 have none (N97, after N96). From now on every new patch comes with a line there and with a test that fails without it.
+# > 7. Its first run found that D16/D18's Read fix never got into the build. It's in now (`package/sugar-activity-read/0001`); the next image has it. No build only for this.
+# > 8. Order: §5 if it fits, K45 on .152, N95, N49, N96, N97.
+#
 # > Architect note A-413 (2026-12-30 ~22:11 UTC, 14:11 PST): **THE RELEASE BATTERY (THE OWNER'S IDEA).** Ack as "A-413".
 # > 1. Before every release from v0.2 on, one command runs all our tests on the finished image, three rounds, and writes the sheet itself: `tools/battery/README.md`. N96 (files and virtual XOs) and K61 (real XOs) are new. v0.1.1 doesn't wait for it.
 # > 2. Most of the parts are your work of the last weeks; N96 is putting them behind one door. Order: A-412's sound test, K45, N49, then N96.

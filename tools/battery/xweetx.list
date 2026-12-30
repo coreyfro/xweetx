@@ -1,7 +1,8 @@
 # The release battery (plan and rules: README.md). stage | name | rounds | minutes | command
 #
 # Values to give: ROOT1, ROOT4 = the unpacked root file systems of the XO-1's and the XO-4's half, taken out of
-# the finished image; WORK = the image's work folder; IMG = the image file.
+# the finished image; WORK = the image's work folder; IMG = the image file; BUILD = Buildroot's build/ folder, with
+# the patched sources that went into the image.
 
 files | the-image       | 1 | 10 | sha256sum "$IMG"
 files | same-software   | 1 | 10 | python3 scripts/compare-images.py "$ROOT1" "$ROOT4"
@@ -10,6 +11,23 @@ files | languages-xo1   | 1 | 20 | python3 tools/test-languages.py "$ROOT1"
 files | languages-xo4   | 1 | 20 | python3 tools/test-languages.py "$ROOT4"
 files | settings-xo1    | 1 | 5  | python3 tools/test-settings.py "$ROOT1"
 files | settings-xo4    | 1 | 5  | python3 tools/test-settings.py "$ROOT4"
+
+# Old bugs stay fixed: one line for each fix that can be tried without an XO. fixes.map says which fix has which test.
+fixes | every-fix-has-a-test | 1 | 1 | python3 tools/battery/fixes.py
+fixes | sugar-fixes       | 1 | 5 | uv run --no-project --python 3.14 python tools/battery/sugar-fixes.py "$BUILD"
+fixes | key-dialog        | 1 | 5 | python3.12 tools/test-cancel-getsecrets.py "$BUILD"/sugar3-[0-9]*
+fixes | brightness-keys   | 1 | 5 | python3 tools/test-brightness-f9f10.py --mode patched --ext "$BUILD"/sugar3-[0-9]*/extensions/globalkey/brightness.py
+fixes | volume-remembered | 1 | 5 | GSETTINGS_BACKEND=memory python3.12 tools/qol/test-mute-restore.py "$BUILD"/sugar3-[0-9]*/src/jarabe/model/sound.py
+fixes | low-battery       | 1 | 5 | xvfb-run -a python3.12 tools/qol/test-low-battery.py "$BUILD"/sugar3-[0-9]*/extensions/deviceicon/battery.py
+fixes | calculate-digits  | 1 | 5 | python3 tools/qol/test-numerals-digit-tables.py "$BUILD"/sugar-activity-calculate-*
+fixes | turtle-start      | 1 | 5 | python3 tools/qol/test-move-palettes-startup-scroll.py "$BUILD"/sugar-activity-turtleart-*
+fixes | turtle-python314  | 1 | 5 | uv run --no-project --python 3.14 python tools/qol/test-turtleblocks-ast.py "$BUILD"/sugar-activity-turtleart-*
+fixes | read-broken-file  | 1 | 5 | python3 tools/test-update-toc-guard.py "$BUILD"/sugar-activity-read-*
+fixes | session-leftovers | 1 | 5 | sh tools/qol/test-session-leftovers.sh
+fixes | session-start     | 1 | 5 | sh scripts/test-xweetx-session.sh
+fixes | one-user-at-a-time| 1 | 5 | sh scripts/test-xo-lock.sh
+fixes | second-kernel-tag | 1 | 5 | sh scripts/test-alt-kernel-tag.sh
+fixes | usb-net-watch     | 1 | 5 | sh tools/d112/test-usb-net-watch.sh
 
 # Not written yet. They count as "could not run", so the battery can't pass without them.
 vm    | first-start     | 3 | 30 | echo "N96"; exit 77

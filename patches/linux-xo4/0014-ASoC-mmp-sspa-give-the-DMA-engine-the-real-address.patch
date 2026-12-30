@@ -1,0 +1,69 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH] ASoC: mmp-sspa: give the DMA engine the real address
+
+The driver passes 0x00 and 0x80, the offsets of the two data registers, and
+says that the addresses are ignored. That may be so on the MMP2. For the MMP3,
+OLPC's Open Firmware (cpu/arm/olpc/sound.fth) writes the full address of the
+data register into every descriptor.
+
+If the MMP3 does use the address, playing writes to memory at 0x80 instead of
+the port, and recording reads memory at 0: silence, and only zeros.
+
+---
+--- a/sound/soc/pxa/mmp-sspa.c
++++ b/sound/soc/pxa/mmp-sspa.c
+@@ -472,6 +472,7 @@
+ static int asoc_mmp_sspa_probe(struct platform_device *pdev)
+ {
+ 	struct sspa_priv *sspa;
++	struct resource *res;
+ 	int ret;
+ 
+ 	sspa = devm_kzalloc(&pdev->dev,
+@@ -480,13 +481,15 @@
+ 		return -ENOMEM;
+ 
+ 	if (pdev->dev.of_node) {
+-		sspa->rx_base = devm_platform_ioremap_resource(pdev, 0);
++		sspa->rx_base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
+ 		if (IS_ERR(sspa->rx_base))
+ 			return PTR_ERR(sspa->rx_base);
++		sspa->capture_dma_data.addr = res->start + SSPA_D;
+ 
+-		sspa->tx_base = devm_platform_ioremap_resource(pdev, 1);
++		sspa->tx_base = devm_platform_get_and_ioremap_resource(pdev, 1, &res);
+ 		if (IS_ERR(sspa->tx_base))
+ 			return PTR_ERR(sspa->tx_base);
++		sspa->playback_dma_data.addr = res->start + SSPA_D;
+ 
+ 		sspa->clk = devm_clk_get(&pdev->dev, "bitclk");
+ 		if (IS_ERR(sspa->clk))
+@@ -496,8 +499,6 @@
+ 		if (IS_ERR(sspa->audio_clk))
+ 			return PTR_ERR(sspa->audio_clk);
+ 	} else {
+-		struct resource *res;
+-
+ 		res = platform_get_resource(pdev, IORESOURCE_IO, 0);
+ 		if (res == NULL)
+ 			return -ENODEV;
+@@ -511,6 +512,9 @@
+ 		if (!sspa->tx_base)
+ 			return -ENOMEM;
+ 
++		sspa->capture_dma_data.addr = res->start + SSPA_D;
++		sspa->playback_dma_data.addr = res->start + 0x80 + SSPA_D;
++
+ 		sspa->clk = devm_clk_get(&pdev->dev, NULL);
+ 		if (IS_ERR(sspa->clk))
+ 			return PTR_ERR(sspa->clk);
+@@ -529,9 +533,6 @@
+ 
+ 	sspa->playback_dma_data.maxburst = 4;
+ 	sspa->capture_dma_data.maxburst = 4;
+-	/* You know, these addresses are actually ignored. */
+-	sspa->capture_dma_data.addr = SSPA_D;
+-	sspa->playback_dma_data.addr = 0x80 + SSPA_D;
+ 
+ 	if (pdev->dev.of_node) {
+ 		ret = devm_snd_dmaengine_pcm_register(&pdev->dev,

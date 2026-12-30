@@ -1,0 +1,82 @@
+# Which test shows that a fix still works? patch | test
+#
+# test: a name from xweetx.list; "build" if the patch only makes something compile (the build is its test);
+# "later" if there is no test yet. A new patch needs a line here.
+
+patches/global/sugar3/0006-*  | key-dialog
+patches/global/sugar3/0007-*  | key-dialog
+patches/global/sugar3/0009-*  | brightness-keys
+patches/global/sugar3/0010-*  | sugar-fixes
+patches/global/sugar3/0011-*  | sugar-fixes
+patches/global/sugar3/0013-*  | volume-remembered
+patches/global/sugar3/0018-*  | volume-remembered
+patches/global/sugar3/0015-*  | settings-pages
+patches/global/sugar3/0016-*  | settings-pages
+patches/global/sugar3/0012-*  | restart-and-off
+patches/global/sugar3/0003-*  | first-start
+patches/global/sugar3/0004-*  | build
+patches/v0.2/sugar3/0014-*    | low-battery
+package/sugar-toolkit-gtk3/0001-* | build
+package/sugar-toolkit-gtk3/0002-* | build
+package/sugar-toolkit-gtk3/0003-* | first-start
+package/sugar-toolkit-gtk3/0006-* | sugar-fixes
+package/sugar-activity-calculate/0001-* | nine-activities
+patches/v0.2/sugar-activity-calculate/0002-* | calculate-digits
+package/sugar-activity-turtleart/0002-* | turtle-python314
+patches/v0.2/sugar-activity-turtleart/0003-* | turtle-start
+package/sugar-activity-read/0001-* | read-broken-file
+patches/linux-xo4/0001-*      | ten-restarts
+patches/linux-xo4/0008-*      | sound-wifi-keys
+patches/linux-xo4/0009-*      | sound-wifi-keys
+patches/linux-xo4/0013-*      | sound-wifi-keys
+patches/linux-xo4/0014-*      | sound-wifi-keys
+patches/linux-xo1-6/0001-*    | sound-wifi-keys
+
+# The build is the test
+patches/buildroot/*           | build
+package/abiword/*             | build
+package/hippo-canvas/*        | build
+package/libgtk2/*             | build
+package/libhandy/*            | build
+package/librsvg-legacy/*      | build
+package/metacity-legacy/*     | build
+package/python2*/*            | build
+package/python3-xapian/*      | build
+package/sugar-artwork/*       | build
+package/sugar-toolkit/0001-*  | build
+package/sugar3-artwork/0001-* | build
+package/telepathy-salut/0001-* | build
+
+# No test yet
+package/sugar-activity-labyrinth/0001-* | later
+package/sugar-activity-memorize/0001-* | later
+package/sugar-activity-terminal/0001-* | later
+package/sugar-activity-terminal/0002-* | later
+package/sugar-activity-turtleart/0001-* | later
+package/sugar-toolkit-gtk3/0004-* | later
+package/sugar-toolkit-gtk3/0005-* | later
+package/sugar-toolkit/0002-* | later
+package/sugar/0001-* | later
+package/sugar/0002-* | later
+package/sugar3-artwork/0002-* | later
+package/telepathy-salut/0002-* | later
+patches/global/libffi/0002-* | later
+patches/global/python-gobject/0001-* | later
+patches/global/sugar3-datastore/0001-* | later
+patches/global/sugar3-datastore/0002-* | later
+patches/global/sugar3-datastore/0003-* | later
+patches/global/sugar3/0001-* | later
+patches/global/sugar3/0002-* | later
+patches/global/sugar3/0005-* | later
+patches/global/sugar3/0008-* | later
+patches/global/sugar3/0017-* | later
+patches/global/xdriver_xf86-video-geode/0001-* | later
+patches/linux-xo1/0001-* | later
+patches/linux-xo4/0003-* | later
+patches/linux-xo4/0004-* | later
+patches/linux-xo4/0005-* | later
+patches/linux-xo4/0006-* | later
+patches/linux-xo4/0007-* | later
+patches/linux-xo4/0010-* | later
+patches/linux-xo4/0011-* | later
+patches/linux-xo4/0012-* | later

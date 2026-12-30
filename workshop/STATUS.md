@@ -17,6 +17,10 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-30, 14:59 PST: regression tests, as you asked.** Every fix in our images is now on a list with its test ([`tools/battery/fixes.map`](../tools/battery/fixes.map)). 126 patches: 69 only make things compile, 57 change
+  what a child sees or uses, 32 of those still have no test (N97). The first run found a fix for Read that was written on 12-16 and never got into the build, and two tests that could not fail. All three are mended.
+- **12-30, 14:59 PST: XO-4 sound, a real suspect.** The microphone gives exact zeros with perfect timing. The driver tells the chip to use address 0 instead of the sound port; OLPC's firmware gives the real address. Our fix compiles; the
+  next XO-4 kernel (N95) will show whether that was it.
 - **12-30, 14:11 PST: your release battery has a start.** One command runs a list of tests in rounds and writes the result sheet itself ([`tools/battery/`](../tools/battery/README.md)). The file checks are in the list; the
   virtual and the real XOs follow (N96, K61). From v0.2 on: all green, three rounds, or no release.
 - **12-30, 14:10 PST: one of Hermes's reports today was not real output.** It wrote part of a test's output from memory. Found by comparing checksums; a check on every push now refuses such sums. I compared all 7,293 in

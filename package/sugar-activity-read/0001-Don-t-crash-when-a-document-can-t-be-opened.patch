@@ -1,0 +1,50 @@
+From: XWEETX project <xweetx@local>
+Subject: [PATCH] Don't crash when a document can't be opened
+
+If Evince can't open a document, load_document() logs the error and returns
+without a model. Read then goes on with its setup, and each step that uses the
+model raises AttributeError, so that the activity ends with "Read failed to
+start" instead of saying that the document is broken.
+
+---
+--- a/evinceadapter.py
++++ b/evinceadapter.py
+@@ -107,9 +107,13 @@
+         os.unlink(file_path)
+ 
+     def get_current_page(self):
++        if not hasattr(self, '_model'):
++            return 0
+         return self._model.props.page
+ 
+     def set_current_page(self, page):
++        if not hasattr(self, '_model'):
++            return
+         if page >= self._document.get_n_pages():
+             page = self._document.get_n_pages() - 1
+         elif page < 0:
+@@ -143,6 +147,9 @@
+ 
+         self.metadata = activity.metadata
+ 
++        if not hasattr(self, '_model'):
++            return
++
+         if not self.metadata['title_set_by_user'] == '1':
+             title = self._document.get_title()
+             if title:
+@@ -269,9 +276,14 @@
+         return self._find_job, self._find_updated_handler
+ 
+     def connect_page_changed_handler(self, handler):
++        if not hasattr(self, '_model'):
++            return
+         self._model.connect('page-changed', handler)
+ 
+     def update_toc(self, activity):
++        if not hasattr(self, '_model'):
++            _logger.error('No document model: cannot update the table of contents')
++            return False
+         if self._validate_min_version(3, 5):
+             # check version because does not work and crash with older evince
+             doc = self._model.get_document()

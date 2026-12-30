@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Show each Sugar bug, or show that it is gone.
 
-    python3 test-fixes.py FOLDER
+    python3 test-fixes.py FOLDER [BUG ...]
 
 FOLDER holds the source of sugar, sugar-toolkit-gtk3, calculate-activity and
 turtleart-activity, each in a folder of that name. No Sugar and no screen are
 needed: the test takes single functions out of the source and calls them with
 simple stand-ins. One line per bug: "ok" or "BUG" and what went wrong.
+Exit status: 0 if there is no bug. With names of bugs, only those are tried.
 """
 
 import ast
@@ -72,7 +73,9 @@ def test_open_twice():
     model = Fake(get_activity_by_id=lambda activity_id: starting)
     launch = function('sugar/src/jarabe/journal/misc.py', 'launch',
                       shell=Fake(get_model=lambda: model),
-                      ContentBundle=type(None), Gtk=MagicMock())
+                      ContentBundle=type(None), Gtk=MagicMock(),
+                      # only in XWEETX's longer version of the fix
+                      _pending_key=MagicMock(), _pending_launches={})
     launch(MagicMock(), activity_id='1')
 
 
@@ -112,10 +115,13 @@ def test_numbers():
     assert get_type(make(360)) == ('int', True)
 
 
+bugs = 0
 for name, test in list(globals().items()):
-    if name.startswith('test_'):
+    if name.startswith('test_') and name[5:] in (sys.argv[2:] or [name[5:]]):
         try:
             test()
             print('ok  ', name[5:])
         except Exception as error:
             print('BUG ', name[5:], '-', type(error).__name__, error)
+            bugs += 1
+sys.exit(bugs > 0)
