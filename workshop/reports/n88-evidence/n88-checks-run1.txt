@@ -1,0 +1,50 @@
+n88checks start Tue Jan  2 00:11:42 UTC 2001
+=== uname ===
+Linux xo 6.18.70-olpcmodern #1 SMP Tue Dec 29 15:48:29 PST 2026 armv7l GNU/Linux
+=== cmdline ===
+console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-03 rootwait mitigations=off fbcon=font:SUN12x22 loglevel=6 maxcpus=1 clk_ignore_unused pd_ignore_unused console=ttyS2,115200 console=tty0 console=ttyUSB0,115200 root=PARTUUID=4f4c5043-03 rootwait loglevel=8
+=== asound cards ===
+ 0 [XO             ]: OLPC_XO - OLPC XO
+                      OLPC XO
+=== sound devices ===
+card0
+controlC0
+pcmC0D0c
+pcmC0D0p
+timer
+=== devices_deferred ===
+=== aplay attempt (may fail; an oops is the failure) ===
+aplay rc=1
+Playing WAVE '/usr/share/sugar/activities/Chat.activity/sounds/alert.wav' : Signed 16 bit Little Endian, Rate 22050 Hz, Mono
+aplay: pcm_write:2191: write error: I/O error
+=== dmesg: sound ===
+[   89.763321] rt5631 0-001a: ASoC error (-121): at snd_soc_component_update_bits() on rt5631.0-001a for register: [0x00000010]
+[   89.768265] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000010]
+[   89.769036] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x0000000c]
+[   89.784369] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000010]
+[   89.786163] rt5631 0-001a: ASoC error (-121): at snd_soc_component_update_bits() on rt5631.0-001a for register: [0x00000010]
+[   89.787212] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000010]
+[   89.792680] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x0000000c]
+[   89.964109] rt5631 0-001a: ASoC error (-121): at snd_soc_component_update_bits() on rt5631.0-001a for register: [0x00000034]
+[   89.965481] rt5631 0-001a: ASoC error (-121): at soc_component_write_no_lock() on rt5631.0-001a for register: [0x00000038]
+[   89.969183]  mmp_sspa_hw_params from snd_soc_dai_hw_params+0x3c/0x74
+[   89.969217]  snd_soc_dai_hw_params from __soc_pcm_hw_params+0x538/0x6b0
+[   89.969329]  soc_pcm_hw_params from snd_pcm_hw_params+0x224/0x4e0
+[   89.969362]  snd_pcm_hw_params from snd_pcm_ioctl+0x1280/0x19fc
+[   89.969390]  snd_pcm_ioctl from sys_ioctl+0x520/0xa78
+[   89.973994]  mmp_sspa_hw_params from snd_soc_dai_hw_params+0x3c/0x74
+[   89.974023]  snd_soc_dai_hw_params from __soc_pcm_hw_params+0x538/0x6b0
+[   89.974079]  soc_pcm_hw_params from snd_pcm_hw_params+0x224/0x4e0
+[   89.974108]  snd_pcm_hw_params from snd_pcm_ioctl+0x1280/0x19fc
+[   89.974135]  snd_pcm_ioctl from sys_ioctl+0x520/0xa78
+[   90.213525] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+=== dmesg: oops scan (expect empty) ===
+[    0.000000] OF: reserved mem: 0x7f700000..0x7f7fffff (1024 KiB) nomap non-reusable ramoops@7f700000
+[    0.000000] Call trace: 
+[    0.277587] printk: legacy console [ramoops-1] enabled
+[    0.279575] pstore: Registered ramoops as persistent store backend
+[    0.279686] ramoops: using 0x100000@0x7f700000, ecc: 0
+[   89.967522] Call trace: 
+[   89.973692] Call trace: 
+oops-scan-done
+=== n88checks end Tue Jan  2 00:12:47 UTC 2001 ===

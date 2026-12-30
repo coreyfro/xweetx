@@ -1,0 +1,9 @@
+round2 start Tue Jan  2 00:12:45 UTC 2001
+=== second boot confirm ===
+Linux xo 6.18.70-olpcmodern #1 SMP Tue Dec 29 15:48:29 PST 2026 armv7l GNU/Linux
+=== pstore (round 1 crash logs, if any) ===
+total 0
+dr-xr-xr-x    2 root     root             0 Jan  2 00:14 .
+drwxr-xr-x    6 root     root             0 Jan  2 00:14 ..
+=== issuing reboot ===
+reboot rc=0 (only reached if reboot did not take)

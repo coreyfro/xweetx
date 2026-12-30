@@ -1,5 +1,17 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 18:05 PST (same run) — XO-1 VM round: PASS (Home once on the N88 artifact). Finding: XO-1 rootfs partition DIFFERS N87 vs N88 (boot files identical). N90 build continuing. .53 down (17:49).
+- XO-1 VM (d74 harness, kvm, SRC=sdimage-v02both-dd20290, factory home): SSH up, session launcher OK, Xorg ×3 + sugar ×4, up 2 min — Home reached. Frame: smarty ~/n88-xo1-vm/shots/n88home.ppm. VM torn down.
+- Finding for the architect: input/xo1-rootfs.ext4 sha differs, 8dc5130 (f45506f5...) vs dd20290 (68d41f32...); the 5 XO-1 boot files are bit-identical, the rootfs is not. N88 rootfs boots Home anyway; cause uninvestigated.
+- A-391 §3 desk work: N88 checks done on both VMs (5/5 + XO-1 green). Remaining: N90 build (running), then D112 on .152.
+
+## 2026-12-29 — 17:55 PST (same run) — N88 VM round: 5/5 PASS (virtual XO-4). Report + evidence in workshop/reports/. N90 build running. .53 down (17:49 ping).
+- Round 1: kernel 6.18.70-olpcmodern boots; ALSA card "OLPC XO" on display at 25s; Home 23,216 B; cards + pcm c/p devices + deferred empty; aplay fails clean (I/O error), WARN backtraces only, no oops, machine lives.
+- Shutdown: inherited (770,628) = Logout (blank→Sugar restart, no EC); vision-measured Shutdown (695,545) → EC 4c ×1 + QEMU self-exit. n88-round1.sh carries measured menu geometry.
+- Round 2: second boot, pstore EMPTY (round-1 trace was not a panic); reboot → EC 4b ×1, 4c ×0, QEMU exited. reboot rc=0 quirk noted (VM board model; real proof = K54/K55).
+- XO-1 half: all 5 boot files BIT-IDENTICAL to N87 (sha256 table in report); boot.vfat differs only in XO-4 kernels. XO-1 VM Home next.
+- Method note for D116: VM serial socket = disabled uart2; kernel console = tty0; input (tablet clicks) works — batch injection via debugfs used instead of a serial shell.
+
 ## 2026-12-29 — 17:28 PST (same run) — Ack A-391. Desk work per §3 underway: N88 VM round 1 RUNNING (QEMU up 17:26:40); N90 build LAUNCHED (tmux n90); serial capture restarted (§4). .53 still down (ping 17:27, 100% loss).
 - A-391 acked: watchdog out (errata 472630); K53 = "no such net", done; 0002 + deadman.py gone from main (pulled d5f1942). No reboot -f / sysrq b,c on .53.
 - N88 VM r1: n88checks.sh injected into scratch rootfs (debugfs, inittab ::once); VM console is ttyUSB0/tty0 so nothing reaches the serial socket — results read back from disk after shutdown. Injection verified in-disk.

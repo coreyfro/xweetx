@@ -41,10 +41,14 @@ for i in $(seq 1 24); do
 done
 echo "round1: home frame $SZ bytes (rendered >= 16000)"
 
-# OwnerIcon (central figure) -> user menu -> Shutdown (770,628)
+# OwnerIcon (the central figure) -> user menu -> Shutdown.
+# N88-image menu geometry (vision-measured 2026-12-29): rows are
+# Shutdown (695,545), Restart (695,578), Logout (695,611), My Settings
+# (695,645), Register (695,678). The old (770,628) lands on Logout --
+# do not use it. Verified: (695,545) -> EC 4c + QEMU self-exit.
 $D click 600 460 >/dev/null; sleep 3
 $D screen $RUN/$TAG-menu.png
-$D click 770 628 >/dev/null
+$D click 695 545 >/dev/null
 sleep 6; $D screen $RUN/$TAG-off1.png
 sleep 25; $D screen $RUN/$TAG-off2.png
 

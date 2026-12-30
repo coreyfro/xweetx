@@ -1,0 +1,6 @@
+37:xo4: EC command 4a (00 00 00 00 00) -> 16 bytes
+88:xo4: EC command 4a (00 00 00 00 00) -> 16 bytes
+1089:xo4: EC command 4c (00 00 00 00 00) -> 0 bytes
+37:xo4: EC command 4a (00 00 00 00 00) -> 16 bytes
+88:xo4: EC command 4a (00 00 00 00 00) -> 16 bytes
+329:xo4: EC command 4b (00 00 00 00 00) -> 0 bytes
