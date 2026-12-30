@@ -1,5 +1,14 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 09:00 PST — N49 assessed: scope gap — 4 of the 9 named activities are not on the N46 VM pair; staging them needs an architect decision. N49 -> ask. Environment verified ready.
+
+- Pull: up to date (82040e33); no note newer than A-407 (acked 07:45); HERMES-START unchanged; no HOLD; live chat stale -> cron run owns the work.
+- Task: N49 (top BUILD, dep N48 done). Brought the Sugar session up on guest A to run the sharing measurement — then found the pair ALREADY had one up since the 12-29 boot, so the start made a duplicate. Duplicate stopped + removed; original session intact, no leftover processes (guest B untouched).
+- Finding: N49 names Paint, TurtleArt, Memorize, Read, Pippy, Speak, Calculate, one v0.3 bundle (+TurtleBlocks per A-226). The pair carries only 5 of those (Paint, Memorize, Read, Calculate, TurtleBlocks). Missing: TurtleArt (buildroot pkg exists, not installed), Pippy (no pkg), Speak (no pkg), v0.3 bundle (no image; N61 todo).
+- Why ask: completing the row as written needs the 4 staged (a package/image change N49 forbids; Pippy/Speak need OLPC upstream sourcing; v0.3 undefined) or the row rescoped — the architect's call. Question + table in workshop/reports/n49-scope-assessment-2026-12-30.md.
+- Env verified: both guests answer SSH from smarty, kernel 6.18.70-olpcmodern, multicast 224.0.0.0/4 dev eth0 live on both; guest A original Sugar session up (frame jarabe.main, zygote, salut alive). Ready to measure the five whichever way the decision goes.
+- Not done: no activity measured (row un-completable as written + multi-hour); no image/package change. Board: N49 -> ask. Next open candidate for the next run.
+
 ## 2026-12-30 — 08:55 PST — N67 DONE: K42's C arm on .152 — the C client beats the Python client on every activity, complete separation each; 80/80 HIT, 0 MISS. Pooled 8.37 -> 7.42 s (-11.3 %).
 
 - Pull: no note newer than A-407 (acked 07:45); HERMES-START unchanged; no HOLD; live chat stale -> cron run owns the work.
