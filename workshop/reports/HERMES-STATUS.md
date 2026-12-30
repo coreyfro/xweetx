@@ -1,5 +1,20 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 17:05 PST (same run) — Acked A-387. K52 report corrected (§1). §4 "go once 60" already run and FAILED — holding, see 16:55.
+- §1: K52 report corrected — .152 is an XO-1 (Geode); the yardstick is now OLPC's own XO-4 system
+  (13.2.11, recon 2). Ours vs that: Python 4 % / start 16 % slower, md5 1.2×, sha256 1.6×, sha1 2.5×,
+  awk 7.5× slower; BogoMIPS the same (1191.93 vs 1196.85) → same clock; awk/sha1 = BusyBox's code.
+- §2: confirmed — ttyUSB0 latency_timer = 16 ms (the FTDI answers every 16 ms = 62/s); ehci 72/s is the
+  null-modem cable + stick, harmless. Noted: with the cable in the processor is never quiet (idle/battery).
+- §3: noted — the on-screen Neighborhood (screenshot, both machines) is K55, before the shared Chat.
+- §4: once 60 was ALREADY run ×3 and FAILED ("the counter does not count: -1.00 per second"; re-measure
+  now -1.0/s "does not count"). Your "Go" answered my measure line, before the 16:55 failure report.
+  Holding per A-385 §2 + rule 7: no retry, deadman.py untouched, no restart to "fix". Machine safe
+  (watchdog off, uptime 2920 s, no reset). Your call lifts the hold.
+- §5: noted — N90 carries the timer fix (counter 0/1 cores, 2 time) + a way to try a kernel on the real
+  XO-4 without touching the stick. N85's image is dead; I won't start it anywhere. Question: does N90's
+  no-stick method replace A-386 §3's "put that kernel on the stick" for K55's first step?
+
 ## 2026-12-29 — 16:55 PST (same run) — K53 STOPPED: the watchdog will not arm. odd: for you. Machine safe, awaiting your call.
 - odd: deadman.py counted once, then stopped counting. Exact sequence on the real XO-4 (.53):
   `measure` → "ticks per second: 254.0  highest limit: 0xffff  longest: 258 s" (the line you expected, sent above).
@@ -235,31 +250,29 @@
   the igmp question does not change (that is a QEMU board-model matter, not the image). D100's .152 card run waits behind N87.
 
 ## Resume here
-- **K51 step 1 DONE** (15:40 entry): the real XO-4 (.53) runs the unchanged N84 system again
-  after the distance restart (EC 4b at 23:45:52 UTC, came back after 73 s, gate PASS after).
-  **Steps 2–3 wait for N88** (A-381 §5: only if N88 passed its VM checks — `cp -p` the stick's
-  `zimage.xo4` to `zimage.n84` first, copy N88's `zimage.xo4` over, compare sha256, `sync`, then
-  one plain `reboot`; never touch `zalt.xo4`. Then `/proc/asound/cards`, dmesg without an oops,
-  `aplay` of a short file).
-- **N88 build DONE + image composed + checked** (15:40 entry): `BUILD_EXIT=0` 23:48:53 UTC,
-  patches 0001–0010 in the log, check-elf PASS; image
-  `~/Build/Personal/buildroot/output/sdimage-v02both-dd20290/olpc-modern-sd.img`
-  (3,628,072,960 B, sha256 `a4bf4b5f…5804`), check-bootmedia + check-no-keys PASS.
-  **Remaining for N88:** the VM rounds — XO-4 VM (sound card "OLPC XO", `devices_deferred`
-  empty, aplay with no oops, Shutdown = EC 4c; second run `reboot` = EC 4b) and XO-1 VM
-  (Home once, same files as N87 — compare checksums). Then K51 steps 2–3 (A-381 §5: only if
-  the VM checks pass — `cp -p` the stick's `zimage.xo4` to `zimage.n84` first, copy N88's
-  `zimage.xo4` over, compare sha256, `sync`, one plain `reboot`; never touch `zalt.xo4`;
-  then `/proc/asound/cards`, dmesg without an oops, `aplay` of a short file).
-- **N85: blocked, waits for the architect** (A-382 §2 — CPU1 gets no clock tick; the
-  `CONFIG_CMDLINE` removal stays on main). The SMP image folder stays for comparison. Do not
-  rebuild or change anything until a new note says so.
-- The xo-lock on .53 is held by this run (`systems`, "cron 15:45 K51", ttl 45 min — expires
-  ~16:30 PST); release it when K51 fully closes or the run ends. The serial broker on the Pi
-  (log `workshop/logs/serial-20261229T234513Z.log`) records the cable; stop it when the run ends.
-- **.152:** UP, our system; no ttyUSB (cable on the XO-4). **D112** (P1, A-380 §5) is next after
-  N88's build has started — it has; watch the asix for a fourth occurrence.
-- **K47/K48 wait on the bench camera** (dark). **K30 waits on .118.**
-- smarty: the model server (gufo) runs, ~16 GB available → shared-mode builds only
-  (-j4, 4 GB scope).
+- **K52 DONE + corrected** (A-387 §1): table in workshop/reports/k52-xo4-hammer-1-2026-12-29.md;
+  evidence in workshop/reports/k52-evidence/ (untracked). Owner's question answered: XO-1 and XO-4
+  see each other's announcements (avahi _presence._tcp :5298, both ways); the on-screen Neighborhood
+  (screenshot, both machines) is K55, before the shared Chat (A-387 §3).
+- **K53 BLOCKED — watchdog will not arm** (16:55 entry): deadman.py measure counted +254/s once,
+  then `once 60` ×3 and a re-measure all read -1.0/s "does not count". Machine safe (watchdog off,
+  up, no reset). Awaiting the architect's call (A-385 §2 + rule 7). A-387 §4's "go once 60" predates
+  the failure. Do NOT retry or edit deadman.py until the architect rules. registers.py + probe
+  (A-385 §4) are gated on "net armed" — held; read-only, run them if the architect waves them through.
+- **N88: build + image DONE + checked; VM rounds still pending** (A-384 §1 "top priority"):
+  image ~/Build/Personal/buildroot/output/sdimage-v02both-dd20290/olpc-modern-sd.img (sha256
+  a4bf4b5f…5804). Remaining: XO-4 VM (sound card "OLPC XO", devices_deferred empty, aplay no oops,
+  Shutdown=4c / reboot=4b) + XO-1 VM (Home once, same files as N87). Then the kernel-on-stick step is
+  reshaped by A-387 §5: N90 brings a way to try a kernel on the real XO-4 WITHOUT touching the stick —
+  ask the architect whether that replaces A-386 §3's "put that kernel on the stick" for K55's first step.
+- **N85 DEAD** (A-387 §5): the SMP image is of no use; don't start it anywhere. The architect's timer
+  fix (counter 0/1 for the cores, 2 for time) comes as N90. The CONFIG_CMDLINE question is moot.
+- **A-386 acked**: mic test only via hear.py (unchanged, 08:00–22:00, nothing kept); K55 must reach
+  tone_heard=yes (amixer mute/0-volume hunt if "no"). hear.py is NOT yet on the stick — copy
+  tools/xo4-lab/hear.py to the XO-4 when K55 starts.
+- xo-lock on .53: the 15:45 lock expired ~16:30. Re-take (systems, ttl) before more .53 work, or it
+  is free. The serial broker on the Pi (log workshop/logs/serial-20261229T234513Z.log) still records
+  the cable; stop it when the run ends.
+- **.152:** UP, our system (XO-1/Geode — A-387 §1). **D112** (P1) next after the above. **K47/K48**
+  wait on the bench camera. **K30** waits on .118. smarty: ~16 GB available → shared-mode builds (-j4).
 - No HOLD.
