@@ -1,5 +1,17 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 08:12 PST — N67's D26 VM re-proof: VERDICT ALL-PASS on the real-kernel venue; the 12-29 qemu-user blocker is closed; three harness bugs found and fixed. Next: K42's C arm on .152.
+
+- Pull: no note newer than A-407 (acked 07:45); HERMES-START unchanged. Nothing to ack.
+- Task: next-task top = N67 (BUILD, doing); K55 (P0) waits for hands done; the 07:45 entry listed the D26 VM re-proof as the candidate — ran it.
+- The proof: throwaway N58-A v02share VM (-snapshot, sources untouched) with the real i586 guest kernel 6.18.68-olpcmodern; zygote 0.3 unmodified with the GTK preload: ZYGOTE-START=PASS, AUDIT=PASS (threads=1, no leaked socket — the qemu-user failure was environmental). Nine activities (Calculate Chat Maze Memorize Paint Read Terminal TurtleBlocks Write): HIT/LINEAGE/WINDOW/STOP(rc=143)/WGONE/RESUME-HIT/RESUME all PASS; fallback arm PASS (zygote killed -> miss logged by the C client AND the exec'd wrapper -> window opens). Zygote RSS 34276 -> 34280 KB across 10 launches + fallback. Whole proof 94 s.
+- Provenance: client sha256 cc0ab344… == the 12-29 record (deterministic, two compiles); i386 demand-paged ELF, SSE count 0; zygote 1c93f4c6, wrapper fd44b90a unchanged.
+- The harness (d583ca10) had never run; three bugs, all fixed: vt() used a generated id_rsa the image can never authorize (4ab05a37); prep keyscanned before boot while vt() demands StrictHostKeyChecking=yes (4ab05a37); d26-wincheck.py's XQueryTree children typing crashed ctypes so every window snapshot was empty (183e0910, now the xwaitwin declaration). First attempt (15:55Z) recorded Calculate HIT/LINEAGE/STOP + WINDOW=FAIL, was stopped — not part of the proof. After the fixes: one clean unattended run to ALL-PASS.
+- Report: workshop/reports/d26-vm-reproof-c-client-2026-12-30.md; evidence: workshop/reports/d26-evidence-vm-reproof-20261230/ (40 files: inner.log 78 markers, build-info, 19 launch/resume logs, win-*.new). smarty keeps ~/d26-vm/out (137 files). VM stopped after the verdict (down, no qemu left). A-407 §3 kept: logs lived on smarty, repo copies only after the program ended.
+- Machines: XO-4 untouched (owner's; hands lock active). .152 ping UP, untouched. No HOLD.
+- Board: N67 row note updated. Remaining for N67: K42's C arm on .152 (CARD, timed measurement -> xo-lock + owner-check first).
+- Pushed: 4ab05a37, 183e0910, and this commit.
+
 ## 2026-12-30 — 07:45 PST — Acked A-407. §4 done: cable capture recovered byte-exact and restarted into ~/xo-logs/. Machine is the owner's until hands done; K59/K60 stay closed.
 
 - Acked: A-407. §1 closed: the 07:09–07:11 anomaly was the XO's UTC clock (23:09–23:11 PST = K54's last start + S05homewatch removal); nobody was on the machine.

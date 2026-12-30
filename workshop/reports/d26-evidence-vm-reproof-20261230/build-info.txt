@@ -1,0 +1,15 @@
+
+/home/redacted/d26-vm/bin/sugar-activity3:     file format elf32-i386
+architecture: i386, flags 0x00000150:
+HAS_SYMS, DYNAMIC, D_PAGED
+start address 0x0000209a
+
+SSE/3DNow-vector instruction count: 0
+determinism: PASS (two independent compiles, identical sha256 cc0ab34418c137e1b4c4e49e587464798645fbba1f476c7aa444bb33502b2501)
+source: /home/redacted/Build/Personal/xweetx/tools/wp13-zygote/sugar-activity3.c sha256 b64e475c4dd529bd85142def083921e3dc1e86d39d6a66f83e6ee54228b2b90c (= provenance record)
+compiled client sha256 cc0ab34418c137e1b4c4e49e587464798645fbba1f476c7aa444bb33502b2501 (= provenance record cc0ab344...)
+toolchain: /home/redacted/Build/Personal/buildroot/output/xo1-v02next/host/bin/i586-buildroot-linux-musl-gcc (i586-buildroot-linux-musl-gcc.br_real (Buildroot 2026.02.3-dirty) 14.3.0)
+flags: -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -O2 -g0 -Wall
+1c93f4c663bbee2c366d44e71c93b54a672398abb6ef029446f6f4d9eaaed651  /home/redacted/Build/Personal/xweetx/tools/wp13-zygote/zygote.py
+fd44b90a1b35bac5b616c308da97062d7e0765e5c6b047dc631286ddf2694c62  /home/redacted/Build/Personal/xweetx/tools/wp13-zygote/sugar-activity3.py
+zygote.py: frozen 0.3 (provenance record 1c93f4c6...)

@@ -1,0 +1,15 @@
+sugar-activity3: zygote hit, child pid 2619 (client 0.3-n67)
+
+(sugar-activity3:2619): VTE-WARNING **: 16:04:54.025: (../src/vtepty.cc:667):bool _vte_pty_spawn_sync(VtePty*, const char*, const char* const*, const char* const*, GSpawnFlags, GSpawnChildSetupFunc, gpointer, GDestroyNotify, GPid*, int, GCancellable*, GError**): runtime check failed: ((spawn_flags & ignored_spawn_flags()) == 0)
+
+(sugar-activity3:2619): Gtk-WARNING **: 16:04:54.121: Could not find the icon 'add'. The 'hicolor' theme
+was not found either, perhaps you need to install it.
+You can get a copy from:
+	http://icon-theme.freedesktop.org/releases
+1798646694.122576 WARNING root: No icon with the name add was found in the theme.
+1798646694.261139 WARNING root: No icon with the name add was found in the theme.
+1798646694.539672 WARNING root: No icon with the name add was found in the theme.
+1798646694.665360 WARNING root: No icon with the name add was found in the theme.
+
+** (sugar-activity3:2619): WARNING **: 16:04:54.683: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+

@@ -1,0 +1,137 @@
+=== D26 VM inner proof start: 2026-12-30T16:03:48Z
+DISPLAY=:0 dbus=unix:path=/tmp/dbus-f44vubqNN0,guid=d7979704243329628d5dba1d6b352974 user=olpc
+--- step 1 (2026-12-30T16:03:48Z): start zygote 0.3 (real kernel, GTK preload, audit)
+MARKER: ZYGOTE-START=PASS
+MARKER: AUDIT=PASS
+MARKER: ZYGOTE-RSS-PRE-KB=34276
+zygote pid=1841 version=0.3-a268 rss=34276 KB
+--- step 2 (2026-12-30T16:03:50Z): nine activities, client -> zygote -> child
+--- activity Calculate (2026-12-30T16:03:50Z)
+MARKER: Calculate-HIT=PASS
+MARKER: Calculate-LINEAGE=PASS
+Calculate window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: Calculate-WINDOW=PASS
+MARKER: Calculate-RSS-KB=42816
+Calculate child pid=1885 rss=42820 KB at window; zygote rss=34276 KB
+MARKER: Calculate-STOP=PASS(rc=143)
+MARKER: Calculate-WGONE=PASS
+MARKER: Calculate-RESUME-HIT=PASS
+Calculate-resume window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: Calculate-RESUME=PASS
+Calculate resume stopped rc=143
+--- activity Chat (2026-12-30T16:04:02Z)
+MARKER: Chat-HIT=PASS
+MARKER: Chat-LINEAGE=PASS
+Chat window ids: c00001 c00004 c00005 c00008 c00009 
+MARKER: Chat-WINDOW=PASS
+MARKER: Chat-RSS-KB=45160
+Chat child pid=1999 rss=45160 KB at window; zygote rss=34280 KB
+MARKER: Chat-STOP=PASS(rc=143)
+MARKER: Chat-WGONE=PASS
+MARKER: Chat-RESUME-HIT=PASS
+Chat-resume window ids: c00001 c00004 c00005 c00008 c00009 
+MARKER: Chat-RESUME=PASS
+Chat resume stopped rc=143
+--- activity Maze (2026-12-30T16:04:11Z)
+MARKER: Maze-HIT=PASS
+MARKER: Maze-LINEAGE=PASS
+Maze window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: Maze-WINDOW=PASS
+MARKER: Maze-RSS-KB=41572
+Maze child pid=2110 rss=41572 KB at window; zygote rss=34280 KB
+MARKER: Maze-STOP=PASS(rc=143)
+MARKER: Maze-WGONE=PASS
+MARKER: Maze-RESUME-HIT=PASS
+Maze-resume window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: Maze-RESUME=PASS
+Maze resume stopped rc=143
+--- activity Memorize (2026-12-30T16:04:20Z)
+MARKER: Memorize-HIT=PASS
+MARKER: Memorize-LINEAGE=PASS
+Memorize window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: Memorize-WINDOW=PASS
+MARKER: Memorize-RSS-KB=50556
+Memorize child pid=2222 rss=50576 KB at window; zygote rss=34280 KB
+MARKER: Memorize-STOP=PASS(rc=143)
+MARKER: Memorize-WGONE=PASS
+MARKER: Memorize-RESUME-HIT=PASS
+Memorize-resume window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: Memorize-RESUME=PASS
+Memorize resume stopped rc=143
+--- activity Paint (2026-12-30T16:04:29Z)
+MARKER: Paint-HIT=PASS
+MARKER: Paint-LINEAGE=PASS
+Paint window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: Paint-WINDOW=PASS
+MARKER: Paint-RSS-KB=46076
+Paint child pid=2330 rss=46112 KB at window; zygote rss=34280 KB
+MARKER: Paint-STOP=PASS(rc=143)
+MARKER: Paint-WGONE=PASS
+MARKER: Paint-RESUME-HIT=PASS
+Paint-resume window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: Paint-RESUME=PASS
+Paint resume stopped rc=143
+--- activity Read (2026-12-30T16:04:38Z)
+MARKER: Read-HIT=PASS
+MARKER: Read-LINEAGE=PASS
+Read window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: Read-WINDOW=PASS
+MARKER: Read-RSS-KB=51980
+Read child pid=2442 rss=52004 KB at window; zygote rss=34280 KB
+MARKER: Read-STOP=PASS(rc=143)
+MARKER: Read-WGONE=PASS
+MARKER: Read-RESUME-HIT=PASS
+Read-resume window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: Read-RESUME=PASS
+Read resume stopped rc=143
+--- activity Terminal (2026-12-30T16:04:47Z)
+MARKER: Terminal-HIT=PASS
+MARKER: Terminal-LINEAGE=PASS
+Terminal window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: Terminal-WINDOW=PASS
+MARKER: Terminal-RSS-KB=48276
+Terminal child pid=2554 rss=48276 KB at window; zygote rss=34280 KB
+MARKER: Terminal-STOP=PASS(rc=143)
+MARKER: Terminal-WGONE=PASS
+MARKER: Terminal-RESUME-HIT=PASS
+Terminal-resume window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: Terminal-RESUME=PASS
+Terminal resume stopped rc=143
+--- activity TurtleBlocks (2026-12-30T16:04:56Z)
+MARKER: TurtleBlocks-HIT=PASS
+MARKER: TurtleBlocks-LINEAGE=PASS
+TurtleBlocks window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: TurtleBlocks-WINDOW=PASS
+MARKER: TurtleBlocks-RSS-KB=48896
+TurtleBlocks child pid=2670 rss=48912 KB at window; zygote rss=34280 KB
+MARKER: TurtleBlocks-STOP=PASS(rc=143)
+MARKER: TurtleBlocks-WGONE=PASS
+MARKER: TurtleBlocks-RESUME-HIT=PASS
+TurtleBlocks-resume window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: TurtleBlocks-RESUME=PASS
+TurtleBlocks resume stopped rc=143
+--- activity Write (2026-12-30T16:05:06Z)
+MARKER: Write-HIT=PASS
+MARKER: Write-LINEAGE=PASS
+Write window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: Write-WINDOW=PASS
+MARKER: Write-RSS-KB=57516
+Write child pid=2779 rss=57528 KB at window; zygote rss=34280 KB
+MARKER: Write-STOP=PASS(rc=143)
+MARKER: Write-WGONE=PASS
+MARKER: Write-RESUME-HIT=PASS
+Write-resume window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: Write-RESUME=PASS
+Write resume stopped rc=143
+MARKER: ZYGOTE-RSS-POST-KB=34280
+zygote rss after nine activities: 34280 KB (pre: see ZYGOTE-RSS-PRE-KB)
+--- step 3 (2026-12-30T16:05:15Z): kill -9 zygote, launch Terminal via the client
+MARKER: FALLBACK=PASS
+sugar-activity3: zygote miss (connect: Connection refused) — normal launch
+fb window ids: c00001 c00002 c00003 c00006 c00007 
+MARKER: FALLBACK-WINDOW=PASS
+fallback stopped rc=143
+leftover processes:
+=== D26 VM inner proof end: 2026-12-30T16:05:22Z
+PROOF: ZYGOTE-START=PASS AUDIT=PASS ZYGOTE-RSS-PRE-KB=34276 Calculate-HIT=PASS Calculate-LINEAGE=PASS Calculate-WINDOW=PASS Calculate-RSS-KB=42816 Calculate-STOP=PASS(rc=143) Calculate-WGONE=PASS Calculate-RESUME-HIT=PASS Calculate-RESUME=PASS Chat-HIT=PASS Chat-LINEAGE=PASS Chat-WINDOW=PASS Chat-RSS-KB=45160 Chat-STOP=PASS(rc=143) Chat-WGONE=PASS Chat-RESUME-HIT=PASS Chat-RESUME=PASS Maze-HIT=PASS Maze-LINEAGE=PASS Maze-WINDOW=PASS Maze-RSS-KB=41572 Maze-STOP=PASS(rc=143) Maze-WGONE=PASS Maze-RESUME-HIT=PASS Maze-RESUME=PASS Memorize-HIT=PASS Memorize-LINEAGE=PASS Memorize-WINDOW=PASS Memorize-RSS-KB=50556 Memorize-STOP=PASS(rc=143) Memorize-WGONE=PASS Memorize-RESUME-HIT=PASS Memorize-RESUME=PASS Paint-HIT=PASS Paint-LINEAGE=PASS Paint-WINDOW=PASS Paint-RSS-KB=46076 Paint-STOP=PASS(rc=143) Paint-WGONE=PASS Paint-RESUME-HIT=PASS Paint-RESUME=PASS Read-HIT=PASS Read-LINEAGE=PASS Read-WINDOW=PASS Read-RSS-KB=51980 Read-STOP=PASS(rc=143) Read-WGONE=PASS Read-RESUME-HIT=PASS Read-RESUME=PASS Terminal-HIT=PASS Terminal-LINEAGE=PASS Terminal-WINDOW=PASS Terminal-RSS-KB=48276 Terminal-STOP=PASS(rc=143) Terminal-WGONE=PASS Terminal-RESUME-HIT=PASS Terminal-RESUME=PASS TurtleBlocks-HIT=PASS TurtleBlocks-LINEAGE=PASS TurtleBlocks-WINDOW=PASS TurtleBlocks-RSS-KB=48896 TurtleBlocks-STOP=PASS(rc=143) TurtleBlocks-WGONE=PASS TurtleBlocks-RESUME-HIT=PASS TurtleBlocks-RESUME=PASS Write-HIT=PASS Write-LINEAGE=PASS Write-WINDOW=PASS Write-RSS-KB=57516 Write-STOP=PASS(rc=143) Write-WGONE=PASS Write-RESUME-HIT=PASS Write-RESUME=PASS ZYGOTE-RSS-POST-KB=34280 FALLBACK=PASS FALLBACK-WINDOW=PASS
+VERDICT: ALL-PASS
