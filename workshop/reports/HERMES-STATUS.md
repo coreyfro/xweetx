@@ -1,5 +1,13 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 06:00 PST — Nothing new: pull up to date, no note newer than A-406 (acked 05:40). One stale board row fixed: K52 marked done (accepted A-387, report corrected). K57 healthy to 05:51. Next: the 07:00 procedure, unchanged.
+
+- Pull up to date; nothing changed since the 05:50 entry, so nothing to ack this run.
+- K52 -> done on the board. Basis: accepted A-387 (12-29); report corrected per A-387 §1 (yardstick) and A-390 §3 (PJ4B); archive 12-29 17:05: "K52 stands: DONE". The row was never ticked, so next-task kept offering it as top P0 DESK.
+- next-task --check after the fix: table OK, 317 tasks (70 open). Side effect: X7 (needs K52) is now ready — desk work for AFTER the 07:00 session; no 1 h+ task started before 07:00.
+- K57: pane cycles activities to 05:51 (open=yes, batt 100, load 0.2–0.7); untouched until 07:00 (A-403 §2).
+- Stale lock cron-2155-k54 left as is — release at 07:00 together with the lock take, per Resume here.
+
 ## 2026-12-30 — 05:50 PST — Waiting for 07:00: the N91 staging set verified on smarty (all sha256 OK), try-kernel.sh + rescue.sh identical both ends, S40xo-mixer + xo4-hands present in both checkouts. Stale line corrected: A-392 §4 is closed, not open. K57 healthy. No new notes.
 
 - Pull up to date; no note newer than A-406 (acked 05:40); HERMES-START unchanged since 7cbe3e5f. Nothing to ack this run.
@@ -129,5 +137,6 @@
 - **07:00, after K57 has ended — two procedures, in this order:** (1) A-406 §4: stage N91's files into /root/n91/ on the stick — files only (bare zImage, one.dtb, two.dtb, one.z, two.z, try-kernel.sh, rescue.sh), compare sums against sha256-n91.txt, nothing into /boot (the hands test runs on N88's kernel). (2) A-403 §4 hands: S05homewatch off; S40xo-mixer + xo4-hands from `main` onto the stick (old kept as `.orig`); one restart; xo4-hands starts and asks its first question (then `q`) → status first line "ready for the hands"; then the machine is the owner's until "hands done" (no restart, no test on it). The read-only trio (A-405 §3) goes with the hands session.
 - **Before the stick work:** release the stale xo-lock cron-2155-k54 (K54's lock; K54 ended 23:11; expires ~08:50), then take this session's lock; refresh both smarty checkouts first (A-400 §1: fetch + reset --hard origin/main; they are one report-only commit behind).
 - **K57** runs to 07:00 on the real XO-4 (ping 0% at 05:41; hourly sum of /usr must stay identical; a freeze = flat minute lines, not a crash). Never poweroff, never the chip watchdog (A-391). K56/K59/K60 stay closed until the architect's note opens them. My tones only from 08:00 and after "hands done" (A-403).
+- **X7 is ready on the board** (K52 marked done 06:00; its row was stale): the Q7P01 firmware DTS diff, 1 h DESK. After the 07:00 session, not before — no long task started before 07:00.
 - **Open:** N93 detail — the libinput/evdev Xorg line extraction (the list is fixed; VM side of the A-405 §3 trio). A-392 §4 is CLOSED (corrected 05:50 — answered 12-29 18:41 by byte cmp, accepted A-393 §1; do not redo). The cable's serial log is on the Pi only (A-404): ~/xo4-serial-20261229-a.log + workshop/logs/ (gitignored, never committed).
 - No HOLD.
