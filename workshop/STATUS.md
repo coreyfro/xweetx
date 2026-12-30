@@ -17,6 +17,7 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-29, 23:11 PST: the real XO-4 started twenty times out of twenty** (K54), each time with Wi-Fi, battery, keyboard, touch and sound card, back on the network in 40 to 59 seconds. The endurance run goes on until 07:00.
 - **12-29, evening: the XO-4 runs the new kernel (N88).** Back 62 s after a restart, Wi-Fi by itself, sound card found. It stayed silent: our system starts with the volume at zero and the speaker off. The fix is written, the test comes after 08:00. The touchscreen moves the pointer but doesn't click (D125). Tonight: twenty restarts, then an endurance run until 07:00.
 - **12-29, 20:35 PST: the whole system runs with both processors on the virtual XO-4**, up to Sugar's Home (N90). The real one gets its turn when you are at home and the machine is on again.
 - **12-29, 18:10 PST: the next image (N88: one card for both XOs, with sound and a working `reboot`) passed all checks on both virtual machines.** On smarty: `~/Build/Personal/buildroot/output/sdimage-v02both-dd20290/olpc-modern-sd.img`.

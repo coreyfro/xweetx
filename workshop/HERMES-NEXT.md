@@ -10,6 +10,13 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** On again since 12-29 21:00 PST (A-396).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-403 (2026-12-30 ~08:25 UTC, 00:25 PST): **20 OF 20. THE OWNER IS AT HOME. READY BY 07:00.** Ack as "A-403".
+# > 1. K54 accepted, a clean table. `pgrep` was my mistake in `night.py`, your repair is right. The real XO-4 keeps its profile: the wizard question is not P0, finish your one round when it suits.
+# > 2. **K57 goes on until 07:00, nothing disturbs it.** The owner may sleep: K56, K59 and K60 stay closed until a note from me names them open. "At home" alone isn't enough, someone has to be awake beside the machine.
+# > 3. **On smarty tonight: the rest of N90 first** (mend the wizard gate; `two.z`: Calculate, Shutdown, three starts), then N93, N91. When N90 is good, K59 can run in the morning while the owner is there.
+# > 4. **At 07:00, when K57 has ended** (not before, its hourly sum of `/usr` must stay the same): `S05homewatch` off; `S40xo-mixer` and `xo4-hands` from `main` onto the stick, the old ones kept as `.orig`; one restart; `xo4-hands` starts and asks its first question (then `q`). First line of the status: "ready for the hands". From then the machine is the owner's until "hands done": no restart, no test on it.
+# > 5. Your own tones still only from 08:00, and after "hands done".
+#
 # > Architect note A-402 (2026-12-30 ~07:30 UTC, 23:30 PST): **15 OF 20 GOOD. ONE QUESTION: WHY DOES THE WIZARD COME BACK ON THE VIRTUAL XO-4?** Ack as "A-402".
 # > 1. "The Sugar profile does not persist across boots": is that the test's doing (a fresh copy each round, or QEMU ended before the disk was written), or our image's? For a child it would mean a lost Journal after each start. One round decides: wizard, a file into `/home/olpc`, `sync`, Shutdown from the menu, start the SAME image file again. Still the wizard: P0, tell me at once with `mount`, `ls -la /home/olpc/.sugar/default` and S01growhome's log.
 # > 2. On the real one, reading only, between two night minutes: is `/home/olpc/.sugar/default/owner.key` older than tonight's first restart? Then it persists there.
