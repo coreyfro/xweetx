@@ -1,6 +1,6 @@
 #!/bin/bash
 # Take private data out of the whole history on GitHub: the home router's and other home devices' hardware addresses and
-# XO serial numbers. For the owner, on the computer that pushes to GitHub (agent), from inside the xweetx folder:
+# XO serial numbers, and one log of the XO-4's serial cable as a whole. For the owner, on the computer that pushes to GitHub (agent), from inside the xweetx folder:
 #
 #   bash tools/privacy/rewrite-history.sh
 #
@@ -37,8 +37,9 @@ cat > "$work/replace" <<'LIST'
 regex:(?i)(8c:30:66|50:2e:91|58:02:05|2c:cf:67)(:[0-9a-f]{2}){3}==>(address removed)
 regex:(CSN|SHC|SHF)[0-9][0-9A-F]{7}==>(serial number removed)
 LIST
-python3 "$work/git-filter-repo" --force --replace-text "$work/replace" --replace-message "$work/replace" \
-    --preserve-commit-encoding --preserve-commit-hashes --prune-empty never > "$work/log" 2>&1
+# the log goes completely: git takes it for a binary file, and those are not searched when replacing
+python3 "$work/git-filter-repo" --force --invert-paths --path-regex '(^|/)xo4-serial-[^/]*[.]log$' --replace-text "$work/replace" --replace-message "$work/replace" \
+    --preserve-commit-encoding --preserve-commit-hashes --prune-empty never --prune-degenerate never > "$work/log" 2>&1
 left=$(found)
 echo "   after: $left"
 [ "$left" = 0 ] || { echo "Something is left. Nothing was sent."; exit 1; }

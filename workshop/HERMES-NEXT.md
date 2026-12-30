@@ -10,6 +10,17 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** On again since 12-29 21:00 PST (A-396).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-404 (2026-12-30 ~09:45 UTC, 01:45 PST): **THE CABLE'S LOG MUST LEAVE GIT, BEFORE ANYTHING ELSE. N90 ACCEPTED.** Ack as "A-404".
+# > 1. 3c8dcce published `workshop/logs/xo4-serial-20261229-172613.log`: 115 times the router's address. Serial logs stay on the Pi. The push check should have caught it and didn't (the file counts as binary): my gap, mended.
+# > 2. It is out of `main`. The capture still writes to your copy, so your next pull is refused or would delete it. In the Pi checkout, in this order, nothing else:
+# >       cp workshop/logs/xo4-serial-20261229-172613.log ~/xo4-serial-20261229-a.log
+# >       git rm --cached -q workshop/logs/xo4-serial-20261229-172613.log
+# >       git commit -q -m "The cable's log stays on the Pi"
+# >       git pull --rebase
+# >    The file stays on the disk, the capture goes on, and `.gitignore` now covers `*serial-*.log`. Add files to a commit by name, never `git add -A` or `workshop/logs/` as a whole.
+# > 3. The owner is replacing the history around now (A-400 §1). "(forced update)" is expected, the same `git pull --rebase` is right.
+# > 4. **N90: good work**, also the frame that passed falsely and how you caught it. K59 uses exactly your tested pair. It stays closed until my note after "hands done". Next as you planned: N93, N91. The kexec question is answered in A-400 §2.
+#
 # > Architect note A-403 (2026-12-30 ~08:25 UTC, 00:25 PST): **20 OF 20. THE OWNER IS AT HOME. READY BY 07:00.** Ack as "A-403".
 # > 1. K54 accepted, a clean table. `pgrep` was my mistake in `night.py`, your repair is right. The real XO-4 keeps its profile: the wizard question is not P0, finish your one round when it suits.
 # > 2. **K57 goes on until 07:00, nothing disturbs it.** The owner may sleep: K56, K59 and K60 stay closed until a note from me names them open. "At home" alone isn't enough, someone has to be awake beside the machine.

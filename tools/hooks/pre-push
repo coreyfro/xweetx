@@ -18,15 +18,16 @@ while read -r lref lsha rref rsha; do
     fi
     # every commit in the push, not only the end result: what one commit adds and the next removes is public too
     [ "$rsha" = "$z" ] && range="$lsha --not --remotes" || range="$rsha..$lsha"
-    if git log -p --format= $range 2>/dev/null | grep -E '^\+.*(CSN|SHC|SHF)[0-9][0-9A-F]{7}([^0-9A-F]|$)' >/dev/null; then
+    # --text and grep -a: a log with stray bytes is "binary" to git and would pass unread (12-30: a serial log did)
+    if git log -p --text --format= $range 2>/dev/null | LC_ALL=C grep -a -E '^\+.*(CSN|SHC|SHF)[0-9][0-9A-F]{7}([^0-9A-F]|$)' >/dev/null; then
         echo "pre-push: $lref adds an XO's serial number (CSN..., SHC..., SHF...). Nothing was pushed." >&2
         echo "pre-push: take it out of the commit itself (git commit --amend, or git reset --soft and commit again)." >&2
         exit 1
     fi
     # a router's radio address (MAC, BSSID) tells where somebody lives; 52:54:00 are QEMU's own (A-398)
-    if git log -p --format= $range 2>/dev/null | grep '^+' |
-       grep -o -i -E '(^|[^0-9a-f:])([0-9a-f]{2}:){5}[0-9a-f]{2}([^0-9a-f:]|$)' |
-       grep -v -i -E '52:54:00:|00:00:00:00:00:00|ff:ff:ff:ff:ff:ff' >/dev/null; then
+    if git log -p --text --format= $range 2>/dev/null | LC_ALL=C grep -a '^+' |
+       LC_ALL=C grep -a -o -i -E '(^|[^0-9a-f:])([0-9a-f]{2}:){5}[0-9a-f]{2}([^0-9a-f:]|$)' |
+       LC_ALL=C grep -a -v -i -E '52:54:00:|00:00:00:00:00:00|ff:ff:ff:ff:ff:ff' >/dev/null; then
         echo "pre-push: $lref adds a network hardware address (MAC, BSSID). Nothing was pushed." >&2
         echo "pre-push: write 'the router' or 'the XO' instead, in the commit itself (as for serial numbers)." >&2
         exit 1
