@@ -28,9 +28,13 @@ amixer -q -c 0 cset name="Speaker Playback Switch" off,off
 '''
 
 # Sugar's own launcher, as Sugar's user and with Sugar's environment. The
-# activity's process is found by its bundle id.
+# activity's process is found by its bundle id. The XO's BusyBox has no
+# pgrep and its ps does not print full arguments, so both searches walk
+# /proc themselves (verified on the bench XO-4, 2026-12-29).
 OPEN = r'''
-shell=$(pgrep -f jarabe.main | tail -n 1)
+shell=$(for p in /proc/[0-9]*; do
+            tr '\0' ' ' < $p/cmdline 2>/dev/null | grep -q 'jarabe\.main' && echo ${p#/proc/}
+        done | sort -n | tail -n 1)
 [ -n "$shell" ] || { echo "opened no-sugar"; exit 0; }
 python3 -c "
 import os
@@ -43,7 +47,9 @@ os.execvpe('sugar-launch', ['sugar-launch', 'BUNDLE'],
            dict(word.split('=', 1) for word in words if '=' in word))
 " >/dev/null 2>&1 </dev/null &
 sleep 30
-pids=$(ps -o pid,args | awk '/BUNDLE/ && !/awk|sh -s/ {print $1}')
+pids=$(for p in /proc/[0-9]*; do
+           tr '\0' ' ' < $p/cmdline 2>/dev/null | grep -q 'BUNDLE' && echo ${p#/proc/}
+       done | sort -n)
 [ -n "$pids" ] && echo "opened yes" || echo "opened no"
 [ -n "$pids" ] && kill $pids
 echo "free $(awk '/MemAvailable/ {print int($2 / 1024)}' /proc/meminfo)"

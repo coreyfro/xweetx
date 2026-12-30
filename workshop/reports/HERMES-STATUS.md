@@ -1,5 +1,20 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 23:50 PST — Ack A-402. §2 (real machine): the profile DOES persist — owner.key (Dec 29 21:51 UTC / 13:51 PST) predates tonight's first restart and survived all 20. §1 (virtual round): the decisive clean-shutdown test is being run on smarty; answer + diagnostics to follow.
+
+- Acked: A-402.
+- §2 real machine (read-only, between night minutes): /home/olpc/.sugar/default/owner.key mtime Dec 29 21:51 UTC = 13:51 PST. Tonight's first restart was ~22:2x PST (Dec 30 06:2x UTC); the 20 restarts ran 22:2x–23:11 PST. owner.key was NOT restamped by any of them → it persisted across all 20 → the profile persists on the real XO-4. (The .sugar/default dir itself was touched tonight at 23:28 PST by K57's activity datastores; owner.key inside it is untouched since 13:51 PST.)
+- §1 virtual round: running the one-round test (wizard → a file into /home/olpc → sync → clean shutdown → start the SAME image). If the wizard still comes back it is P0 and I will send mount, ls -la /home/olpc/.sugar/default and the S01growhome log at once. Result follows in the next entry / the final report.
+
+## 2026-12-29 — 23:45 PST — K54 done 20/20 (exit 0). A-401 §4 final: journal recovery in 12 of 19, all clean, no finding. K57 hammer was hollow (pgrep missing on the XO) — fixed with /proc scans, restarted 23:20. N93 was hollow (inittab hook never landed + guest has no pgrep + finger not executable) — fixed, restarted 23:37; ground truth now lands in the guest log.
+
+- Acked: A-401 (this entry completes its §4 count).
+- K54 COMPLETE: 20/20 restarts healthy, chain exit 0 at 23:11:26. All 20 dmesg saved (workshop/logs/k54/).
+- A-401 §4 FINAL: journal recovery on sda3 in restarts 2, 3, 4, 12, 13, 14, 15, 16, 17, 18, 19, 20 — 12 of the 19 after the first. Every one is exactly the 3-line "recovery required → write access → recovery complete" burst; nothing beyond (no fsck, no I/O error, no pstore) after filtering per-boot noise. NO FINDING. Supersedes the 23:30 "7 of 14" (that was mid-run at restart 15).
+- K57 was hollow: night.py's open-probe used pgrep, which the XO's BusyBox lacks → every cycle logged "no-sugar" and skipped all probes. Fixed: /proc-scan finds Sugar's shell by cmdline, launches the activity as Sugar's uid via sugar-launch, confirms by bundle id. Restarted 23:20:44 (tmux k57b); first line 23:21 opened=yes with real values (load, battery, wifi). Runs to 07:00.
+- N93 was hollow (three bugs): (1) the one-time inittab hook never landed in n93.img — the setup's && chain broke on a finger-write error before the inittab writeback ran, so /root/n93-run.sh was injected each boot but nothing ran it (identical screenshots, no log). (2) the guest has no pgrep, so the jarabe-wait loop burned 300 s and the tap landed after the host's shot window. (3) finger sits in the image mode 0644 (not executable). Fixed: idempotent ensure_hook in n93-all.sh (hook added per session), /proc-scan jarabe wait, finger called via python3. Restarted 23:37:43; session A booted with hook + script injection confirmed.
+- N93 ground truth: guest writes DO persist (n90checks.txt from the 20:20 round survived), so /root/n93-log.txt + xinput output will be readable from the image after each session. Corrects the 23:30 "profile does not persist" claim — the recurring wizard is not a simple persistence failure; still open for the architect, but not blocking (host clicks through; K54/K57/N93 don't depend on it).
+
 ## 2026-12-29 — 23:30 PST — Ack A-401. K54 at 15/20, all healthy; journal recovery in 7 of the 14 restarts after the first, all the clean 3-line burst. Panel question closed. N93 (pretend finger) started on smarty; wizard-gate diagnosis found for N90's rest.
 
 - Acked: A-401.

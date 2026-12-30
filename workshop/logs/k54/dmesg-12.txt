@@ -1,0 +1,269 @@
+[    0.000000] Booting Linux on physical CPU 0x0
+[    0.000000] Linux version 6.18.70-olpcmodern (redacted@smarty) (arm-buildroot-linux-musleabihf-gcc.br_real (Buildroot 2026.02.3-dirty) 14.3.0, GNU ld (GNU Binutils) 2.44) #1 SMP Tue Dec 29 15:48:29 PST 2026
+[    0.000000] CPU: ARMv7 Processor [562f5842] revision 2 (ARMv7), cr=10c5387d
+[    0.000000] CPU: div instructions available: patching division code
+[    0.000000] CPU: PIPT / VIPT nonaliasing data cache, PIPT instruction cache
+[    0.000000] OF: fdt: Machine model: OLPC XO-4
+[    0.000000] Memory policy: Data cache writealloc
+[    0.000000] cma: Reserved 16 MiB at 0x7e400000
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000000000000-0x000000006fffffff]
+[    0.000000]   HighMem  [mem 0x0000000070000000-0x000000007f7fffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000007f6fffff]
+[    0.000000]   node   0: [mem 0x000000007f700000-0x000000007f7fffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x000000007f7fffff]
+[    0.000000] OF: reserved mem: 0x7f700000..0x7f7fffff (1024 KiB) nomap non-reusable ramoops@7f700000
+[    0.000000] percpu: Embedded 13 pages/cpu s21132 r8192 d23924 u53248
+[    0.000000] pcpu-alloc: s21132 r8192 d23924 u53248 alloc=13*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 
+[    0.000000] Kernel command line: console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-03 rootwait mitigations=off fbcon=font:SUN12x22 loglevel=6 maxcpus=1 clk_ignore_unused pd_ignore_unused console=ttyS2,115200 console=tty0 console=ttyUSB0,115200 root=PARTUUID=4f4c5043-03 rootwait loglevel=8
+[    0.000000] printk: log buffer data + meta data: 262144 + 819200 = 1081344 bytes
+[    0.000000] Dentry cache hash table entries: 262144 (order: 8, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 7, 524288 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 522240
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.000000] L2C: platform modifies aux control register: 0x02060000 -> 0x32860000
+[    0.000000] L2C: DT/platform modifies aux control register: 0x02060000 -> 0x32860000
+[    0.000000] Tauros3 cache controller enabled, 8 ways, 512 kB
+[    0.000000] Tauros3: CACHE_ID 0x880000ed, AUX_CTRL 0x32860000
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000008] sched_clock: 32 bits at 7MHz, resolution 153ns, wraps every 330382099379ns
+[    0.000064] clocksource: clocksource: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 294040068795 ns
+[    0.000342] Console: colour dummy device 80x30
+[    0.000365] printk: legacy console [tty0] enabled
+[    0.000840] Calibrating delay loop... 1191.93 BogoMIPS (lpj=2383872)
+[    0.020224] CPU: Testing write buffer coherency: ok
+[    0.020316] pid_max: default: 32768 minimum: 301
+[    0.020538] Mount-cache hash table entries: 4096 (order: 2, 16384 bytes, linear)
+[    0.020584] Mountpoint-cache hash table entries: 4096 (order: 2, 16384 bytes, linear)
+[    0.021524] CPU0: thread -1, cpu 0, socket 0, mpidr 80000000
+[    0.023495] Setting up static identity map for 0x100000 - 0x100060
+[    0.023777] rcu: Hierarchical SRCU implementation.
+[    0.023803] rcu: 	Max phase no-delay instances is 1000.
+[    0.024283] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.025078] smp: Bringing up secondary CPUs ...
+[    0.025121] smp: Brought up 1 node, 1 CPU
+[    0.025145] SMP: Total of 1 processors activated (1191.93 BogoMIPS).
+[    0.025167] CPU: All CPU(s) started in SVC mode.
+[    0.025389] Memory: 2036556K/2088960K available (9216K kernel code, 1013K rwdata, 2080K rodata, 1024K init, 398K bss, 33824K reserved, 16384K cma-reserved, 236544K highmem)
+[    0.026129] devtmpfs: initialized
+[    0.034998] VFP support v0.3: implementor 56 architecture 2 part 20 variant 9 rev 6
+[    0.035395] posixtimers hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.035460] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.036173] pinctrl core: initialized pinctrl subsystem
+[    0.037468] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.039088] DMA: preallocated 256 KiB pool for atomic coherent allocations
+[    0.046123] thermal_sys: Registered thermal governor 'step_wise'
+[    0.047427] pstore: Using crash dump compression: deflate
+[    0.047492] printk: legacy console [ramoops-1] enabled
+[    0.047946] pstore: Registered ramoops as persistent store backend
+[    0.047972] ramoops: using 0x100000@0x7f700000, ecc: 0
+[    0.051539] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[    0.051713] /soc/audio-controller@c0ffdc00: Fixed dependency cycle(s) with /soc/apb@d4000000/i2c@d4011000/audio-codec@1a
+[    0.053823] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[    0.055094] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[    0.058094] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[    0.058242] /soc/audio-controller@c0ffdc00: Fixed dependency cycle(s) with /soc/apb@d4000000/i2c@d4011000/audio-codec@1a
+[    0.063235] SCSI subsystem initialized
+[    0.063652] usbcore: registered new interface driver usbfs
+[    0.063741] usbcore: registered new interface driver hub
+[    0.063815] usbcore: registered new device driver usb
+[    0.064822] /soc/audio-controller@c0ffdc00: Fixed dependency cycle(s) with /soc/apb@d4000000/i2c@d4011000/audio-codec@1a
+[    0.064984] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[    0.065243] i2c i2c-0:  PXA I2C adapter
+[    0.066297] i2c i2c-1:  PXA I2C adapter
+[    0.066882] i2c i2c-2:  PXA I2C adapter
+[    0.067510] i2c i2c-3:  PXA I2C adapter
+[    0.067693] pps_core: LinuxPPS API ver. 1 registered
+[    0.067724] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.067777] PTP clock support registered
+[    0.068030] Advanced Linux Sound Architecture Driver Initialized.
+[    0.069483] clocksource: Switched to clocksource clocksource
+[    0.082163] NET: Registered PF_INET protocol family
+[    0.082618] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.085604] tcp_listen_portaddr_hash hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.085689] TCP established hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.085825] TCP bind hash table entries: 16384 (order: 6, 262144 bytes, linear)
+[    0.086146] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.086306] UDP hash table entries: 1024 (order: 4, 57344 bytes, linear)
+[    0.086461] UDP-Lite hash table entries: 1024 (order: 4, 57344 bytes, linear)
+[    0.086821] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.087544] RPC: Registered named UNIX socket transport module.
+[    0.087595] RPC: Registered udp transport module.
+[    0.087623] RPC: Registered tcp transport module.
+[    0.087649] RPC: Registered tcp-with-tls transport module.
+[    0.087676] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.090137] Initialise system trusted keyrings
+[    0.090578] workingset: timestamp_bits=30 max_order=19 bucket_order=0
+[    0.091455] NFS: Registering the id_resolver key type
+[    0.091558] Key type id_resolver registered
+[    0.091589] Key type id_legacy registered
+[    0.091934] NET: Registered PF_ALG protocol family
+[    0.091983] Key type asymmetric registered
+[    0.092014] Asymmetric key parser 'x509' registered
+[    0.092044] Asymmetric key parser 'pkcs8' registered
+[    0.092151] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 250)
+[    0.092195] io scheduler mq-deadline registered
+[    0.092228] io scheduler kyber registered
+[    0.092277] io scheduler bfq registered
+[    0.102013] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.110460] mmp-tdma c0ffd800.dma-controller: initialized
+[    0.110869] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.113654] printk: legacy console [ttyS2] disabled
+[    0.114265] d4018000.serial: ttyS2 at MMIO 0xd4018000 (irq = 406, base_baud = 1177595) is a XScale
+[    0.114373] printk: legacy console [ttyS2] enabled
+[    2.628010] [drm] Initialized simpledrm 1.0.0 for 7fc00000.framebuffer on minor 0
+[    2.662308] Console: switching to colour frame buffer device 100x40
+[    2.697092] simple-framebuffer 7fc00000.framebuffer: [drm] fb0: simpledrmdrmfb frame buffer device
+[    2.727475] zram: Added device: zram0
+[    2.739743] lis3lv02d_i2c 3-0019: supply Vdd not found, using dummy regulator
+[    2.762948] lis3lv02d_i2c 3-0019: supply Vdd_IO not found, using dummy regulator
+[    2.807104] lis3lv02d: 8 bits 3DC sensor found
+[    2.905735] input: ST LIS3LV02DL Accelerometer as /devices/faux/lis3lv02d/input/input0
+[    2.932524] pegasus: Pegasus/Pegasus II USB Ethernet driver
+[    2.950730] usbcore: registered new interface driver pegasus
+[    2.969124] usbcore: registered new interface driver rtl8150
+[    2.995273] usbcore: registered new device driver r8152-cfgselector
+[    3.023422] usbcore: registered new interface driver r8152
+[    3.049112] usbcore: registered new interface driver asix
+[    3.074696] usbcore: registered new interface driver ax88179_178a
+[    3.102185] usbcore: registered new interface driver cdc_ether
+[    3.128789] usbcore: registered new interface driver dm9601
+[    3.154634] usbcore: registered new interface driver smsc95xx
+[    3.180890] usbcore: registered new interface driver net1080
+[    3.206833] usbcore: registered new interface driver cdc_subset
+[    3.233585] usbcore: registered new interface driver zaurus
+[    3.259123] usbcore: registered new interface driver cdc_ncm
+[    3.285106] usbcore: registered new interface driver r8153_ecm
+[    3.311983] mv-ehci d4208000.usb: EHCI Host Controller
+[    3.336094] mv-ehci d4208000.usb: new USB bus registered, assigned bus number 1
+[    3.368635] mv-ehci d4208000.usb: irq 407, io mem 0xd4208000
+[    3.405566] mv-ehci d4208000.usb: USB 2.0 started, EHCI 1.00
+[    3.432501] hub 1-0:1.0: USB hub found
+[    3.452319] hub 1-0:1.0: 1 port detected
+[    3.473218] mv-ehci d4208000.usb: successful find EHCI device with regs 0x(ptrval) irq 407 working in Host mode
+[    3.516302] usbcore: registered new interface driver usb-storage
+[    3.543473] usbcore: registered new interface driver ch341
+[    3.568749] usbserial: USB Serial support registered for ch341-uart
+[    3.596533] usbcore: registered new interface driver cp210x
+[    3.622326] usbserial: USB Serial support registered for cp210x
+[    3.648913] usbcore: registered new interface driver ftdi_sio
+[    3.674966] usbserial: USB Serial support registered for FTDI USB Serial Device
+[    3.706308] usbcore: registered new interface driver pl2303
+[    3.731917] usbserial: USB Serial support registered for pl2303
+[    3.760672] zforce-ts 2-0050: supply vdd not found, using dummy regulator
+[    3.785023] usb 1-1: new high-speed USB device number 2 using mv-ehci
+[    3.815654] rtc-ds1307 1-0068: registered as rtc0
+[    3.839741] rtc-ds1307 1-0068: setting system clock to 2026-12-30T06:48:57 UTC (1798613337)
+[    3.876203] sdhci: Secure Digital Host Controller Interface driver
+[    3.898563] sdhci: Copyright(c) Pierre Ossman
+[    3.921165] sdhci-pltfm: SDHCI platform and OF driver helper
+[    3.948858] usbcore: registered new interface driver usbhid
+[    3.969203] usbhid: USB HID core driver
+[    3.994806] NET: Registered PF_INET6 protocol family
+[    4.019380] input: AT Translated Set 2 keyboard as /devices/platform/soc/d4200000.axi/d4290000.ap-sp/serio0/input/input1
+[    4.060138] input: Neonode zForce touchscreen as /devices/platform/soc/d4000000.apb/d4033000.i2c/i2c-2/2-0050/input/input2
+[    4.108385] hub 1-1:1.0: USB hub found
+[    4.124212] Segment Routing with IPv6
+[    4.144013] hub 1-1:1.0: 4 ports detected
+[    4.160680] In-situ OAM (IOAM) with IPv6
+[    4.181773] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    4.210786] NET: Registered PF_PACKET protocol family
+[    4.235224] Key type dns_resolver registered
+[    4.257327] ThumbEE CPU extension supported.
+[    4.279239] Registering SWP/SWPB emulation handler
+[    4.314094] Loading compiled-in X.509 certificates
+[    4.359890] pxa2xx-spi d4037000.spi: no DMA channels available, using PIO
+[    4.392341] input: Power Button as /devices/platform/soc/d4000000.apb/d4037000.spi/spi_slave/spi0/spi0.0/input/input4
+[    4.477715] olpc-xo175-ec spi0.0: OLPC XO-1.75 Embedded Controller driver
+[    4.508428] i2c-gpio i2c-dcon: using lines 167 (SDA) and 168 (SCL)
+[    4.536900] usb 1-1.3: new full-speed USB device number 3 using mv-ehci
+[    4.596763] sdhci-pxav3 d4280000.mmc: Got CD GPIO
+[    4.622533] sdhci-pxav3 d4280800.mmc: allocated mmc-pwrseq
+[    4.674828] ftdi_sio 1-1.3:1.0: FTDI USB Serial Device converter detected
+[    4.700163] usb 1-1.3: Detected FT232R
+[    4.722603] usb 1-1.3: FTDI USB Serial Device converter now attached to ttyUSB0
+[    4.758372] printk: legacy console [ttyUSB0] enabled
+[    4.786700] mmc1: SDHCI controller on d4280000.mmc [d4280000.mmc] using ADMA
+[    4.818055] mmc2: SDHCI controller on d4280800.mmc [d4280800.mmc] using ADMA
+[    4.871992] mmc2: new high speed SDIO card at address 0001
+[    5.057517] usb 1-1.2: new high-speed USB device number 4 using mv-ehci
+[    5.081949] psmouse serio1: sentelic: Finger Sensing Pad, hw: 13.2.6, sn: 0, sw: 1.1.0-K
+[    5.139401] netconsole: network logging started
+[    5.163525] input: gpio-keys as /devices/platform/gpio-keys/input/input6
+[    5.195586] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    5.232977] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    5.263233] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    5.295389] clk: Not disabling unused clocks
+[    5.312697] PM: genpd: Not disabling unused power domains
+[    5.338991] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    5.370397] cfg80211: failed to load regulatory.db
+[    5.394975] ALSA device list:
+[    5.413833]   #0: OLPC XO
+[    5.431773] check access for rdinit=/init failed: -2, ignoring
+[    5.683356] input: FSPPS/2 Sentelic FingerSensingPad as /devices/platform/soc/d4200000.axi/d4290000.ap-sp/serio1/input/input5
+[    5.733696] Waiting for root device PARTUUID=4f4c5043-03...
+[    7.471897] usb-storage 1-1.2:1.0: USB Mass Storage device detected
+[    7.496677] scsi host0: usb-storage 1-1.2:1.0
+[    8.546649] scsi 0:0:0:0: Direct-Access     Kingston DataTraveler 3.0 PMAP PQ: 0 ANSI: 6
+[    8.653217] sd 0:0:0:0: [sda] 60604416 512-byte logical blocks: (31.0 GB/28.9 GiB)
+[    8.687108] sd 0:0:0:0: [sda] Write Protect is off
+[    8.706185] sd 0:0:0:0: [sda] Mode Sense: 45 00 00 00
+[    8.731993] sd 0:0:0:0: [sda] Write cache: disabled, read cache: enabled, doesn't support DPO or FUA
+[    8.791481]  sda: sda1 sda2 sda3
+[    8.811464] sd 0:0:0:0: [sda] Attached SCSI removable disk
+[    8.860519] EXT4-fs (sda3): INFO: recovery required on readonly filesystem
+[    8.886136] EXT4-fs (sda3): write access will be enabled during recovery
+[   14.751161] EXT4-fs (sda3): recovery complete
+[   15.329688] genpd_provider gpu: sync_state() pending due to d4014000.timer
+[   15.355116] genpd_provider gpu: sync_state() pending due to d4010000.rtc
+[   16.658561] EXT4-fs (sda3): mounted filesystem 06c78c1a-a768-4a61-83da-8c24f6798bd8 ro with ordered data mode. Quota mode: disabled.
+[   16.708659] VFS: Mounted root (ext4 filesystem) readonly on device 8:3.
+[   16.740044] devtmpfs: mounted
+[   16.759920] Freeing unused kernel image (initmem) memory: 1024K
+[   16.788698] Run /sbin/init as init process
+[   16.805537]   with arguments:
+[   16.818620]     /sbin/init
+[   16.830879]   with environment:
+[   16.844467]     HOME=/
+[   16.855514]     TERM=linux
+[   16.977168] EXT4-fs (sda3): re-mounted 06c78c1a-a768-4a61-83da-8c24f6798bd8 r/w.
+[   17.168325] FAT-fs (sda1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[   17.263067] EXT4-fs (sda2): mounted filesystem fe25857f-c51a-4b16-ab3e-3c48289246fe r/w with ordered data mode. Quota mode: disabled.
+[   19.281673] random: crng init done
+[   19.416748] zram0: detected capacity change from 0 to 2056160
+[   19.458534] Adding 1028076k swap on /dev/zram0.  Priority:-2 extents:1 across:1028076k SS
+[   21.756939] udevd[155]: starting version 3.2.14
+[   21.872997] udevd[155]: starting eudev-3.2.14
+[   22.499669] olpc_dcon: loading out-of-tree module taints kernel.
+[   22.647672] olpc_dcon 4-000d: DCON version 2
+[   22.767397] olpc_dcon 4-000d: ready (device tree, freeze disabled)
+[   22.986860] udevd[159]: Unknown key identifier 'btn_dpad_up'
+[   23.053716] udevd[159]: Unknown key identifier 'btn_dpad_down'
+[   23.161624] udevd[159]: Unknown key identifier 'btn_dpad_left'
+[   23.320005] udevd[159]: Unknown key identifier 'btn_dpad_right'
+[   23.382553] udevd[159]: Unknown key identifier 'btn_north'
+[   23.450940] udevd[159]: Unknown key identifier 'btn_south'
+[   23.486497] udevd[159]: Unknown key identifier 'btn_west'
+[   23.597237] udevd[159]: Unknown key identifier 'btn_east'
+[   24.565752] mwifiex_sdio mmc2:0001:1: info: FW download over, size 466592 bytes
+[   24.801677] mwifiex_sdio mmc2:0001:1: WLAN FW is active
+[   24.939799] mwifiex_sdio mmc2:0001:1: host_mlme: disable, key_api: 0
+[   25.009778] mwifiex_sdio mmc2:0001:1: CMD_RESP: cmd 0x242 error, result=0x2
+[   25.275492] mwifiex_sdio mmc2:0001:1: info: MWIFIEX VERSION: mwifiex 1.0 (14.68.35.p66.0) 
+[   25.302085] mwifiex_sdio mmc2:0001:1: driver_version = mwifiex 1.0 (14.68.35.p66.0) 
+[   33.295494] mwifiex_sdio mmc2:0001:1: info: trying to associate to bssid the-router
+[   33.402358] mwifiex_sdio mmc2:0001:1: assoc: associated with the-router
+[   33.433569] mwifiex_sdio mmc2:0001:1: info: associated to bssid the-router successfully
+[   33.508713] mwifiex_sdio mmc2:0001:1: key: send EAPOL to the-router
+[   33.603914] mwifiex_sdio mmc2:0001:1: key: send EAPOL to the-router
+[   33.677142] mwifiex_sdio mmc2:0001:1: CMD_RESP: cmd 0x23f error, result=0x2
+[  129.994862] mwifiex_sdio mmc2:0001:1: CMD_RESP: cmd 0x23f error, result=0x2

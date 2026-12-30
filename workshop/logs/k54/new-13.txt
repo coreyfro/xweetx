@@ -1,0 +1,3 @@
+[    8.900441] EXT4-fs (sda3): INFO: recovery required on readonly filesystem
+[    8.926153] EXT4-fs (sda3): write access will be enabled during recovery
+[   14.786483] EXT4-fs (sda3): recovery complete
