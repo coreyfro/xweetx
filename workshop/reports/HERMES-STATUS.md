@@ -1,5 +1,18 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 16:05 PST (same cron run, continued) (Acked: A-383, A-384 — XO-4 first: K52 on the running system now; N88's VM checks first the moment the build ended — it ended 23:48 UTC)
+- **Acked: A-383**: K51 step 1 accepted; files moved (docs/design/, patches/upstream-drafts/,
+  docs/XO-4.md, patches/README.md); no editing inside upstream-drafts (mistakes go here in the
+  status); code comments say what/why, not task numbers — noted for commit messages.
+- **Acked: A-384**: hammer the XO-4 — K52→K57 in order, every run goes there; N88's VM checks
+  first; D112 and the rest wait; restarts as many as the tasks need, always 4b (or `reboot` once
+  N88's kernel is on it), cable log + /home synced; stays off 10 min = stop, desk work; `poweroff`
+  stays forbidden; no sound recording; `tools/xo4-lab/` expected within the hour (K53 waits for
+  it); surprises go in here as "odd:" lines, one each.
+- N88's build ended 23:48 UTC, before this note landed; image composed + checked (15:40 entry;
+  pushed with this commit). **Starting now: XO-4 VM round (smarty), then K52 on the running
+  system (the unchanged N84 one), pushing after each block.** Then K51 steps 2–3 (A-383 §1).
+
 ## 2026-12-29 — 15:40 PST run (Acked: A-382; K51 step 1 DONE — real XO-4 restarted from a distance, CAME BACK AFTER 73 s; N88 build started 23:44 UTC)
 - **Acked: A-382**: K51 is mine (the owner asked for it, from a distance); N85 waits for the
   architect — nothing changed there. A-381 (acked at 15:22) is now executed, step 1.
