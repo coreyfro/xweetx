@@ -259,29 +259,13 @@ N90 reached the kernel: `zImage is ready`, DTB `mmp3-olpc-xo-4` concatenated int
   `workshop/history/status-2026-12.md`.
 
 ## Resume here
-- **K52 DONE + corrected** (A-387 §1): table in workshop/reports/k52-xo4-hammer-1-2026-12-29.md;
-  evidence in workshop/reports/k52-evidence/ (untracked). Owner's question answered: XO-1 and XO-4
-  see each other's announcements (avahi _presence._tcp :5298, both ways); the on-screen Neighborhood
-  (screenshot, both machines) is K55, before the shared Chat (A-387 §3).
-- **K53 BLOCKED — watchdog will not arm** (16:55 entry): deadman.py measure counted +254/s once,
-  then `once 60` ×3 and a re-measure all read -1.0/s "does not count". Machine safe (watchdog off,
-  up, no reset). Awaiting the architect's call (A-385 §2 + rule 7). A-387 §4's "go once 60" predates
-  the failure. Do NOT retry or edit deadman.py until the architect rules. registers.py + probe
-  (A-385 §4) are gated on "net armed" — held; read-only, run them if the architect waves them through.
-- **N88: build + image DONE + checked; VM rounds still pending** (A-384 §1 "top priority"):
-  image ~/Build/Personal/buildroot/output/sdimage-v02both-dd20290/olpc-modern-sd.img (sha256
-  a4bf4b5f…5804). Remaining: XO-4 VM (sound card "OLPC XO", devices_deferred empty, aplay no oops,
-  Shutdown=4c / reboot=4b) + XO-1 VM (Home once, same files as N87). Then the kernel-on-stick step is
-  reshaped by A-387 §5: N90 brings a way to try a kernel on the real XO-4 WITHOUT touching the stick —
-  ask the architect whether that replaces A-386 §3's "put that kernel on the stick" for K55's first step.
-- **N85 DEAD** (A-387 §5): the SMP image is of no use; don't start it anywhere. The architect's timer
-  fix (counter 0/1 for the cores, 2 for time) comes as N90. The CONFIG_CMDLINE question is moot.
-- **A-386 acked**: mic test only via hear.py (unchanged, 08:00–22:00, nothing kept); K55 must reach
-  tone_heard=yes (amixer mute/0-volume hunt if "no"). hear.py is NOT yet on the stick — copy
-  tools/xo4-lab/hear.py to the XO-4 when K55 starts.
-- xo-lock on .53: the 15:45 lock expired ~16:30. Re-take (systems, ttl) before more .53 work, or it
-  is free. The serial broker on the Pi (log workshop/logs/serial-20261229T234513Z.log) still records
-  the cable; stop it when the run ends.
-- **.152:** UP, our system (XO-1/Geode — A-387 §1). **D112** (P1) next after the above. **K47/K48**
-  wait on the bench camera. **K30** waits on .118. smarty: ~16 GB available → shared-mode builds (-j4).
+- **A-392 (newest note): N88 is ACCEPTED.** Artifact `sdimage-v02both-dd20290` / `olpc-modern-sd.img` kept untouched. Added patch `0012` (kexec crash kernel) + `tools/xo4-lab/rescue.sh`; sound-clock model corrected in `tools/xo4-vm/xo4.c`. New tasks **N91** (P0 BUILD, after N90) and **K60** (P0 DESK, only when the owner has written they are home) — TASKS.md lines 56–57; D124 (the safety-net ARCH task) is done.
+- **N90: kernel BUILT, A-391 §3 VERIFIED** (18:51 entry) — log names 0001 + 0003–0011, 0002 absent (errata 472630). Buildroot still running (target/rootfs). **Wait for it to finish, then start N91** (`linux-dirclean`; patch 0012 + CONFIG_CRASH_DUMP; `crashkernel=128M@512M` in both DTBs; rebuild the VM with the fixed `xo4.c`; `rescue.sh arm`/`test` once with `one.z`, once with `two.z`). Do not run two builds in the same output dir.
+- **.53 (bench XO-4): DOWN** — chip-watchdog hang (errata 472630, A-391); serial cable silent. **Never `reboot -f`, never sysrq b/c on this machine**; restarts only as A-384 allows, **never `poweroff`**. When .53 answers (look every 10 min, one ping each): A-391 §4 gate → `/sys/fs/pstore` + cable log → delete `/usr/bin/deadman.py` from the stick → `probe`; then N88's kernel on the stick (keep as `zimage.n84`) → K55 → K54 → K57 for the night. **K56/K59 only when the owner says they are home.**
+- **K53 CLOSED** (A-391): "there is no such net" — the watchdog errata explains the hang; patch 0002 is out of `main` and out of the tools. (Supersedes the old "K53 BLOCKED — watchdog will not arm / awaiting the architect's call".) N88 stays good.
+- **D112: watcher BUILT + logic-proven (18/18), NOT installed.** `tools/d112/usb-net-watch.sh` (+ `test-usb-net-watch.sh`, `install-d112.sh`); report `workshop/reports/d112-usb-net-watch-2026-12-29.md`. Gate before installing on .152: the VM test (USB NIC taken away and given back — QEMU has no asix model, so passthrough or a generic stand-in), then `xo-lock take hermes` + owner-check. .152 is UP; the NIC that drops is asix `enp0s15f5u2` (AX88772A, `2-2:1.0`).
+- **N85 DEAD** (A-387 §5): the SMP image is of no use; don't start it anywhere. (The timer fix came as N90.)
+- **K52 DONE + corrected** (A-387 §1): table in `workshop/reports/k52-xo4-hammer-1-2026-12-29.md`; evidence in `workshop/reports/k52-evidence/`. XO-1 and XO-4 see each other's avahi announcements; the on-screen Neighborhood is K55.
+- **K47/K48** wait on the bench camera. **K30** waits on .118 (on a trip; .93 fallback).
+- smarty: shared-mode builds (-j4). The serial broker on the Pi records the XO-4 cable (`workshop/logs/xo4-serial-*.log`); stop it when a run ends.
 - No HOLD.
