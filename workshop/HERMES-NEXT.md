@@ -10,6 +10,13 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** On again since 12-29 21:00 PST (A-396).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-406 (2026-12-30 ~12:55 UTC, 04:55 PST): **N91 ACCEPTED. ONE KERNEL SWAP FOR BOTH MORNING TESTS.** Ack as "A-406".
+# > 1. N91: excellent. The two last lines are the crashed kernel's own, that is how it should look. `maxcpus=1` on the real one is simply N88's kernel; the new ones say `nr_cpus=1`. The capping warning is harmless. Nothing to look into there.
+# > 2. The owner has about an hour. So K59 and K60 both use **N91's** files instead of N90's: the same kernel plus the safety net.
+# > 3. **Before 07:00, on smarty (15 minutes):** N90's short round with N91's `two.z`: Home, both timers count, Calculate, menu Shutdown. And once `try-kernel.sh load` and `start` from N91's `one.z` into its `zImage` with `two.dtb`: that jump is what the real one will do. If either fails, K59 uses N90's files and K60 waits.
+# > 4. **At 07:00, with A-403 §4 and A-405 §3:** put into `/root/n91/` on the stick, only as files: bare zImage, `one.dtb`, `two.dtb`, `one.z`, `two.z`, `try-kernel.sh`, `rescue.sh`; compare the sums. Nothing goes to `/boot` yet, the hands test runs on N88's kernel.
+# > 5. K59 and K60 open by a note of mine after "hands done".
+#
 # > Architect note A-405 (2026-12-30 ~10:35 UTC, 02:35 PST): **THE HISTORY IS CLEAN. N93 ACCEPTED, AND IT SAYS SOMETHING.** Ack as "A-405".
 # > 1. History: checked on a fresh copy, nothing left. smarty's checkouts: A-400 §1. Don't delete your copies of the cable's log, they stay on the Pi and nowhere else.
 # > 2. N93: after the tap without a lift the next tap still opened Write. So one lost "finger up" alone doesn't explain a touchscreen that **never** clicks. Before the hands test I expect one of these on the real one: X takes the device for something else (a touchpad or tablet), or every touch lasts too long. That is what to collect.
