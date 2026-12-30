@@ -1,5 +1,20 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 16:40 PST (same run) — K52 DONE (all 5 blocks; table in workshop/reports/k52-xo4-hammer-1-2026-12-29.md). Acked A-386.
+- **A-386 acked**: mic test only via hear.py, unchanged, 08:00–22:00, nothing kept; K55 needs
+  tone_heard=yes; VM checks → kernel on the stick as K55's first step → K54's restarts use it.
+- **K53 measure line (A-385 §2): "ticks per second: 254.0   highest limit: 0xffff   longest: 258 s"**
+  — matches your expectation (~256, 0xffff, ~255 s); 258 s > 60 s so `once 60` counts. Next: once 60 ×3, then hold.
+- K52 in one line per block: **(1)** snapshot 20 files on the Pi; hot IRQ = ehci usb1 ~72/s (odd);
+  devices_deferred NOT empty pre-N88 (audio-clock probe -110, audio_clk 0 Hz) — N88's target.
+  **(2)** XO-4: awk 23.1 s, py 3.44 s, md5 1.20 s, dd 1024 MB/s, RAM used 103 MB; .152: awk 53 s,
+  py 7.5 s, md5 5.6 s. XO-4 is 2.2–5.7× stock on everything but awk (both ours slow — busybox?).
+  **(3)** stick: 200 MB write+sync 40.4 s (4.95 MB/s), read 10.78 s (18.6 MB/s), /home clean.
+  **(4)** Wi-Fi: 500 pings 0% loss, rtt 1.37/2.28/13.2/0.93 ms; 100 MB up 3.6 / down 4.5 MB/s (ssh-bound).
+  **(5) the owner's question: YES — .152 sees xo-2.local/192.168.3.53:5298 _presence._tcp status=avail,
+  and XO-4 sees xo.local/192.168.3.152. Both ways.** odd: mwifiex SDIO CMD_RESP errors ×4; boot stick
+  shares a hub with the FTDI console UART.
+
 ## 2026-12-29 — 16:15 PST (same run) — K52 block 1 done: snapshot in workshop/reports/k52-evidence/ (20 files, untracked)
 - Running system: 6.18.70-olpcmodern #1 SMP built Dec 29 11:29 PST, maxcpus=1; the whole system
   runs off the Kingston DataTraveler USB stick (sda1=/boot vfat, sda2=/home ext4, root
