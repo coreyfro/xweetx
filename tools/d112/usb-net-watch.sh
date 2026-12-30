@@ -120,17 +120,36 @@ prune_attempts() {
 # ---- the action ------------------------------------------------------------
 
 recover() {
-    # unbind + bind the USB interface from its driver. Returns 0 if issued.
+    # Reset the USB DEVICE -- not the interface -- by unbind/bind on the usb bus
+    # driver. That is the cure that worked by hand on 12-28 (A-393): resetting the
+    # asix interface (2-2:1.0) just times out again; the whole-device reset (2-2)
+    # through drivers/usb does not. Returns 0 if issued.
+    usbif=$(usbif_of "$IFACE"); usbdev=${usbif%%:*}
+    [ -n "$usbif" ] && [ -n "$usbdev" ] || { log "recover: no interface/device for $IFACE"; return 1; }
     if [ "$DRYRUN" = "1" ]; then
-        log "DRY-RUN: would unbind/bind $(usbif_of "$IFACE") from $(drv_of "$IFACE")"
+        log "DRY-RUN: would unbind/bind usb device $usbdev (iface $usbif) via drivers/usb"
         return 0
     fi
-    drv=$(drv_of "$IFACE"); usbif=$(usbif_of "$IFACE")
-    [ -n "$drv" ] && [ -n "$usbif" ] || { log "recover: no driver/interface for $IFACE"; return 1; }
-    printf '%s' "$usbif" > "$SYSROOT/bus/usb/drivers/$drv/unbind" 2>/dev/null
-    sleep 1
-    printf '%s' "$usbif" > "$SYSROOT/bus/usb/drivers/$drv/bind" 2>/dev/null
+    # Keep the name BEFORE unbinding: the device reset makes the net interface
+    # disappear, and find_iface alone would then never bring it back (A-393 §2b).
+    writes USBDEV "$usbdev"; writes USBIF "$IFACE"
+    printf '%s' "$usbdev" > "$SYSROOT/bus/usb/drivers/usb/unbind" 2>/dev/null
+    sleep 3
+    printf '%s' "$usbdev" > "$SYSROOT/bus/usb/drivers/usb/bind" 2>/dev/null
     return 0
+}
+
+rebind_stuck() {
+    # The net interface is gone but we reset its device earlier: bind it back now
+    # instead of waiting forever for a card that is one bind away (A-393 §2b).
+    # Prints the device re-bound (or that WOULD be), or nothing if there is no
+    # remembered device (genuinely no NIC). Returns 1 in that last case.
+    usbdev=$(sread USBDEV)
+    [ -n "$usbdev" ] && [ "$usbdev" != "0" ] || return 1
+    if [ "$DRYRUN" != "1" ]; then
+        printf '%s' "$usbdev" > "$SYSROOT/bus/usb/drivers/usb/bind" 2>/dev/null
+    fi
+    printf '%s' "$usbdev"
 }
 
 verify_up() {
@@ -217,7 +236,16 @@ show() {
 }
 
 check_once() {
-    IFACE=$(find_iface) || { echo "no asix-handled wired NIC found"; return 1; }
+    IFACE=$(find_iface)
+    if [ -z "$IFACE" ]; then
+        dev=$(rebind_stuck)
+        if [ -n "$dev" ]; then
+            [ "$DRYRUN" = "1" ] && echo "NIC gone, would re-bind usb device $dev" \
+                                || echo "re-bound usb device $dev (NIC was gone)"
+            return 1
+        fi
+        echo "no asix-handled wired NIC found"; return 1
+    fi
     evaluate; rc=$?
     case "$rc" in
         0) echo "healthy/no-action (iface=$IFACE carrier=$(carrier "$IFACE"))" ;;
@@ -232,8 +260,21 @@ daemon() {
     while :; do
         IFACE=$(find_iface)
         if [ -z "$IFACE" ]; then
-            log "no asix-handled wired NIC present; retrying"
+            # The net interface is gone. If we reset its device earlier, bind it
+            # back now rather than wait forever (A-393 §2b); otherwise announce
+            # the no-NIC case ONCE until it changes, not every 30 s (A-393 §2c).
+            dev=$(rebind_stuck)
+            if [ -n "$dev" ]; then
+                [ "$(sread RETRY_LOGGED)" = "1" ] || { log "RETRY-BIND: iface gone, re-bound usb device $dev"; writes RETRY_LOGGED 1; }
+            elif [ "$(sread NO_NIC_LOGGED)" != "1" ]; then
+                log "no asix-handled wired NIC present; retrying"
+                writes NO_NIC_LOGGED 1
+            fi
             sleep 30; continue
+        fi
+        if [ "$(sread NO_NIC_LOGGED)" = "1" ] || [ "$(sread RETRY_LOGGED)" = "1" ]; then
+            writes NO_NIC_LOGGED 0; writes RETRY_LOGGED 0
+            log "asix NIC present again (iface=$IFACE)"
         fi
         evaluate >/dev/null 2>&1
         sleep "$CHECK_SECS"

@@ -5,7 +5,9 @@
 # no real hardware is touched, no root needed. Verifies: interface discovery,
 # the "had carrier, now down >= DOWN_SECS" trigger, the no-false-trigger case
 # (cable never up), the <60 s debounce, the per-hour rate limit, the attempt
-# cooldown, and that the action writes the right USB interface id to unbind/bind.
+# cooldown, and that the action resets the whole USB DEVICE (2-2) through
+# drivers/usb -- not the interface -- keeping the name, and re-binds a card
+# that vanished instead of waiting forever (A-393).
 #
 # The real-hardware proof (a VM USB NIC taken away and given back, then .152) is
 # the task's next step; this harness proves the logic that drives it.
@@ -29,11 +31,13 @@ check(){ # check <desc> <expected-substring> <actual>
 
 # --- build the fake sysfs tree ----------------------------------------------
 mkdir -p "$SYS/class/net/asixtest0" "$SYS/usbdev/2-2:1.0" "$SYS/driver/asix" \
-         "$SYS/bus/usb/drivers/asix"
+         "$SYS/bus/usb/drivers/asix" "$SYS/bus/usb/drivers/usb"
 ln -sfn "$SYS/usbdev/2-2:1.0"      "$SYS/class/net/asixtest0/device"
 ln -sfn "$SYS/driver/asix"         "$SYS/usbdev/2-2:1.0/driver"
 : > "$SYS/bus/usb/drivers/asix/unbind"
 : > "$SYS/bus/usb/drivers/asix/bind"
+: > "$SYS/bus/usb/drivers/usb/unbind"
+: > "$SYS/bus/usb/drivers/usb/bind"
 set_carrier(){ echo "$1" > "$SYS/class/net/asixtest0/carrier"; }
 set_state(){ # key value
     printf '%s=%s\n' "$1" "$2" >> "$STATE"
@@ -83,13 +87,13 @@ out=$(sh "$WATCH" --check-once 2>&1)
 check "T6 rate-limited" "rate-limited" "$out"
 check "T6 log line"     "RATE-LIMITED" "$(cat "$LOG" 2>/dev/null)"
 
-echo "== T7 condition met, under limit => ACTS, writes usbif to unbind/bind =="
+echo "== T7 condition met, under limit => ACTS: resets the USB DEVICE via drivers/usb =="
 set_carrier 0; reset_state
 set_state LAST_UP $((NOW-300)); set_state DOWN_SINCE $((NOW-120))
 out=$(sh "$WATCH" --check-once 2>&1)
 check "T7 acted" "acted" "$out"
-check "T7 unbind wrote usbif" "2-2:1.0" "$(cat "$SYS/bus/usb/drivers/asix/unbind")"
-check "T7 bind wrote usbif"   "2-2:1.0" "$(cat "$SYS/bus/usb/drivers/asix/bind")"
+check "T7 unbind wrote device" "2-2" "$(cat "$SYS/bus/usb/drivers/usb/unbind")"
+check "T7 bind wrote device"   "2-2" "$(cat "$SYS/bus/usb/drivers/usb/bind")"
 check "T7 TRIGGER log" "TRIGGER" "$(cat "$LOG" 2>/dev/null)"
 
 echo "== T8 immediately after => cooldown suppresses a second attempt =="
@@ -97,6 +101,19 @@ out=$(sh "$WATCH" --check-once 2>&1)
 check "T8 suppressed" "healthy/no-action" "$out"
 n=$(grep -c "TRIGGER" "$LOG" 2>/dev/null)
 [ "$n" = "1" ] && ok "T8 only one TRIGGER logged" || bad "T8 only one TRIGGER logged (got $n)"
+
+echo "== T9 device name kept in state before the reset (A-393 §2b) =="
+ud=$(awk -F= '$1=="USBDEV"{print $2}' "$STATE" | tail -1)
+[ "$ud" = "2-2" ] && ok "T9 USBDEV kept (2-2)" || bad "T9 USBDEV kept (got '$ud')"
+
+echo "== T10 NIC gone but device remembered => re-bind, not wait forever (A-393 §2b) =="
+reset_state
+set_state USBDEV "2-2"; set_state USBIF "asixtest0"
+rm -rf "$SYS/class/net/asixtest0"          # the interface vanished after the reset
+: > "$SYS/bus/usb/drivers/usb/bind"
+out=$(sh "$WATCH" --check-once 2>&1)
+check "T10 re-bound" "re-bound" "$out"
+check "T10 bind wrote device" "2-2" "$(cat "$SYS/bus/usb/drivers/usb/bind")"
 
 echo
 echo "PASS=$PASS FAIL=$FAIL  (fake tree: $ROOT)"
