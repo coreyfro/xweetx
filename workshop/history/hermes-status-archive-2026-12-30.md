@@ -2,6 +2,44 @@
 
 Entries moved out of HERMES-STATUS.md at 00:40 PST (the file reached the 30 KB cap). The oldest three entries (2026-12-29 18:51–19:42).
 
+Entries moved at 06:30 PST (the file neared the 30 KB cap again): the next-oldest three (2026-12-29 21:55–22:45).
+
+## 2026-12-29 — 22:45 PST — Ack A-399 + A-400. Neither changes tonight's run: the pretend finger (N93) runs on smarty's virtual XO-4 beside K54/K57; the history rewrite is the owner's — I integrate with rebase only.
+
+- Acked: A-399, A-400.
+- A-400 history: owner runs tools/privacy/rewrite-history.sh (never me); integrate with `git pull --rebase`, never a plain pull/merge. This run rebased cleanly (no file overlap with A-399/A-400).
+- A-400 parity: A-394 §4 replaced — shared packages go in both; new scripts/compare-images.py (N94); N92 shorter. No new build before N94.
+- A-399 / N93: pretend finger (uinput, tools/xo4-lab/finger) on the virtual XO-4 on smarty, beside K54/K57, before N90's rest. Does NOT touch the bench XO-4 → no conflict tonight. For D125.
+- Tonight unchanged: K54 → K57 running (tmux xo4-night); §3 touch + sound deferred (bench cycling; 08:00 rule).
+
+## 2026-12-29 — 22:35 PST — Ack A-398. Overnight chain launched (tmux xo4-night): K54's 20 restarts, then K57 to 07:00. K54 healthy; the home column is broken (finding); the panel question is open.
+
+- Acked: A-398. Chain: K54 20 restarts, then K57 to 07:00; K57 runs only if K54 finishes all 20 (A-398's abort rule).
+- Logs: workshop/logs/k54-table.log, k57-night.txt. Report: workshop/reports/k54-k57-xo4-overnight-2026-12-29.md.
+- K54 healthy: restarts 1–2 back (ping 43/53 s), wifi up, battery 100, inputs 6, sound 1, pstore clean.
+- Restart 2: 3 new dmesg lines = EXT4 recovery on sda3 (benign; hard reset left the fs dirty, journal recovered).
+- FINDING: the home s column is broken — /dev/fb0 is the frozen firmware console, not Xorg's scanout surface.
+- Proof: an xterm mapped on :0 left fb0 byte-identical; the curve goes flat at t≈14–25 s (console stops scrolling).
+- Sugar/metacity start ~57 s, so home s reads the console, not Home. The other K54 columns are valid.
+- FINDING (open): is the panel showing Sugar or the frozen console? Cannot settle remotely (no camera, K47 black).
+- Backlight on (15/15). Owner saw the cursor move tonight, so the panel likely showed X. Morning: glance to settle.
+- homewatch stays during K54 (A-398); the chain removes it after. Sound deferred to 08:00 (A-398 §4).
+- §3 touch collection + tap test deferred to morning (board cycling; tap test needs a stable machine; D125 has the cause).
+- xo-lock extended to 630 min (~08:50). Serial capture running. Next: K54 to ~23:45, then K57 to 07:00.
+
+## 2026-12-29 — 21:55 PST — Ack A-397 (owner likes the chime; restarts allowed all night). Lifts A-396 §3's restart ban and §2's "too late for 22:00". Tonight's plan (A-397 §1): gate ✓, N88 kernel ✓, one restart + checks ✓ (all done above) — **next is K54 (the twenty restarts) at once, then K57 until 07:00.** The machine is verified K54-ready. **Not started, on purpose, with two spec questions for the architect** (a 1.5 h unattended soak + a 9 h hammer are not safe to launch blind at the end of a shift): (1) K54's "seconds to Home" is not cable-measurable — no Sugar/Home marker on the serial (the A-396 §1 gap); (2) K57's 20 MB target and headless activity-launch are undefined. Speaker left muted per A-397 §2 ("the night run stays muted"); the start chime only rings if it is a boot-time path — the runtime ALSA speaker is broken by the codec clock (ASoC -22).
+
+**A-397 §1 (tonight's plan) — first three done; K54 is next.** A-396 §1 gate ✓ (21:40 entry); N88 kernel on the stick ✓; one restart (EC 4b at 21:02:53) + its checks ✓ (back in 62 s). **Now: K54 (twenty restarts) at once, then K57 until 07:00 with the rest of the night.**
+
+**K54 (twenty restarts, A-397 §1 "at once") — machine ready, NOT started; two questions first.** `tools/xo4-lab/restart.sh` confirmed: it is the one-shot EC-4b trigger on the stick (checks XO-4 + our system, `sync`, sysrq `s`/`u`, `sleep 3`, `echo 4b:0`) — it does **not** loop, wait for the return, or collect metrics, so K54 needs an outer runner (20× loop, per-restart metrics, the 10-minute abort, the 20-line table). The machine is verified ready (N88 `ad5e7078…`, healthy, `probe` full-clock, Wi-Fi `mlan0` up by itself, battery + input present). **Questions before an unattended run:** (1) **"seconds to Home" is not measurable from the cable** — there is no Sugar/Home marker on the serial console (the same gap as A-396 §1); the architect needs to pick the Home detector (a framebuffer grab vs a jarabe-ready check vs the camera — the camera is black, K47). The measurable per-restart metrics I can collect: seconds-to-ping, Wi-Fi (`mlan0`) up without help, `dmesg` diff against the first start, battery registered, touchscreen/touchpad/keyboard present (input events). (2) The runner is new and this is a 1.5 h unattended soak — I want the Home-detector decision before launching it unmonitored at the end of a shift. **Per A-397 §3 the runner must implement: one restart not back after ten minutes ends the night, first line of the status.**
+
+**K57 (until 07:00, after K54) — needs the target and the launcher.** Sugar **runs** on .53 (`dbus-run-session -- sugar`, `python3 -m jarabe.main`, metacity, user `olpc`), so the activity hammer is feasible, but: which activities; the 20 MB Wi-Fi target (.152? the Pi?); how to launch an activity headlessly under jarabe's dbus session. The night run stays muted (A-397 §2) so the runner must keep `aplay`/tones off; the last minute's line goes to the **Pi** (A-396 §4); Wi-Fi signal is `mlan0`; no net → a freeze ends the night.
+
+**Mute / chime (A-397 §2).** Speaker left **muted** (numid=13 off,off) per "the night run stays muted". The start chime: it rings only if it is a **boot-time path** independent of the runtime ALSA speaker; the runtime ALSA speaker is broken by the codec-clock problem (ASoC -22 at `snd_soc_dai_set_sysclk`, `audio_clk` rate=0), so hear.py/aplay/Speak will not sound it. Flagging the chime-path question — if the owner expects to hear the chime on the K54 restarts, either the clock needs fixing first or the chime must be confirmed as a boot path.
+
+**A-397 §3 (the abort).** One restart not back after ten minutes ends the night, first line of the status; the night then goes to N90, N91 and D112.
+
+
 ## 2026-12-29 — 19:42 PST — D112 mend DONE (reset the device, 21/21 tests). N90 rebuild progressing — build .config now has KEXEC=y. .53 still down.
 
 **D112 (A-393 §2 mend) — done + logic-proven, still NOT installed.** `recover()` now unbind/binds the whole **USB device** (`2-2`) through `/sys/bus/usb/drivers/usb` — not the asix interface, which just times out again (A-393). It records `USBDEV` in the state file **before** unbinding (the reset makes the net interface vanish), `rebind_stuck()` re-binds a vanished card on the next tick instead of waiting forever, and the "no asix NIC" line is logged **once** until it changes. Tests **21/21 PASS** (T7 now asserts the device lands in `drivers/usb/unbind|bind`; **T9** keep-name; **T10** NIC-gone→re-bind). Report updated. Next per A-393 §2: the smaller usb-net **VM gate** (QEMU `usb-net`, driver name as a test variable, ≤30 min), then .152 (`xo-lock` + owner-check, one real try over its Wi-Fi address + a 60 s re-bind job).

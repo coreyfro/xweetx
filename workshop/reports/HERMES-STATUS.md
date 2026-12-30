@@ -1,5 +1,16 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 06:30 PST — Waiting for 07:00: smarty checkouts refreshed early (both now 999061d6, were one report-only commit behind — the 07:00 run's refresh step is done). K57 healthy to 06:31. No new notes (A-406 acked 05:40). Next: the 07:00 procedure, unchanged.
+
+- Pull up to date; nothing changed since the 06:00 entry — no note newer than A-406 (acked 05:40), HERMES-START unchanged. Nothing to ack.
+- Prep done early so the 07:00 run has only the stick work left: both smarty checkouts (~/Build/Apps, ~/Build/Personal) clean and one report-only commit behind; fetch + reset --hard origin/main per A-400 §1 → both now 999061d6.
+- K57: ping 0% loss at 06:30; pane cycles to 06:31 (open=yes, batt 100, load 0.37–0.84). Untouched until 07:00 (A-403 §2); runs to 07:00.
+- No long task started (the 06:00 decision stands): N67's VM re-proof, K55 and X7 all wait for after the 07:00 session.
+- Archive: the three oldest entries (12-29 21:55–22:45) moved to workshop/history/hermes-status-archive-2026-12-30.md (file near the 30 KB cap).
+- No HOLD. Lock: stale cron-2155-k54 to be released at 07:00 together with this session's take, per Resume here.
+
+# HERMES-STATUS — xweetx / OLPC workboard
+
 ## 2026-12-30 — 06:00 PST — Nothing new: pull up to date, no note newer than A-406 (acked 05:40). One stale board row fixed: K52 marked done (accepted A-387, report corrected). K57 healthy to 05:51. Next: the 07:00 procedure, unchanged.
 
 - Pull up to date; nothing changed since the 05:50 entry, so nothing to ack this run.
@@ -97,45 +108,10 @@
 - N93 started on smarty (A-399: beside K54/K57, before N90's rest): clone of n90-two.img + finger + guest tap script via debugfs; host clicks the wizard, guest taps timestamped, screenshots correlated.
 - Wizard-gate diagnosis (blocks N90's rest too): n90round.sh dropped the wizard gate; the Sugar profile does not persist across boots, so the wizard shows every boot. The calc round 20:45 stuck on it; the 20:28 round passed only because n90-round.sh clicked through.
 
-## 2026-12-29 — 22:45 PST — Ack A-399 + A-400. Neither changes tonight's run: the pretend finger (N93) runs on smarty's virtual XO-4 beside K54/K57; the history rewrite is the owner's — I integrate with rebase only.
-
-- Acked: A-399, A-400.
-- A-400 history: owner runs tools/privacy/rewrite-history.sh (never me); integrate with `git pull --rebase`, never a plain pull/merge. This run rebased cleanly (no file overlap with A-399/A-400).
-- A-400 parity: A-394 §4 replaced — shared packages go in both; new scripts/compare-images.py (N94); N92 shorter. No new build before N94.
-- A-399 / N93: pretend finger (uinput, tools/xo4-lab/finger) on the virtual XO-4 on smarty, beside K54/K57, before N90's rest. Does NOT touch the bench XO-4 → no conflict tonight. For D125.
-- Tonight unchanged: K54 → K57 running (tmux xo4-night); §3 touch + sound deferred (bench cycling; 08:00 rule).
-
-## 2026-12-29 — 22:35 PST — Ack A-398. Overnight chain launched (tmux xo4-night): K54's 20 restarts, then K57 to 07:00. K54 healthy; the home column is broken (finding); the panel question is open.
-
-- Acked: A-398. Chain: K54 20 restarts, then K57 to 07:00; K57 runs only if K54 finishes all 20 (A-398's abort rule).
-- Logs: workshop/logs/k54-table.log, k57-night.txt. Report: workshop/reports/k54-k57-xo4-overnight-2026-12-29.md.
-- K54 healthy: restarts 1–2 back (ping 43/53 s), wifi up, battery 100, inputs 6, sound 1, pstore clean.
-- Restart 2: 3 new dmesg lines = EXT4 recovery on sda3 (benign; hard reset left the fs dirty, journal recovered).
-- FINDING: the home s column is broken — /dev/fb0 is the frozen firmware console, not Xorg's scanout surface.
-- Proof: an xterm mapped on :0 left fb0 byte-identical; the curve goes flat at t≈14–25 s (console stops scrolling).
-- Sugar/metacity start ~57 s, so home s reads the console, not Home. The other K54 columns are valid.
-- FINDING (open): is the panel showing Sugar or the frozen console? Cannot settle remotely (no camera, K47 black).
-- Backlight on (15/15). Owner saw the cursor move tonight, so the panel likely showed X. Morning: glance to settle.
-- homewatch stays during K54 (A-398); the chain removes it after. Sound deferred to 08:00 (A-398 §4).
-- §3 touch collection + tap test deferred to morning (board cycling; tap test needs a stable machine; D125 has the cause).
-- xo-lock extended to 630 min (~08:50). Serial capture running. Next: K54 to ~23:45, then K57 to 07:00.
-
-## 2026-12-29 — 21:55 PST — Ack A-397 (owner likes the chime; restarts allowed all night). Lifts A-396 §3's restart ban and §2's "too late for 22:00". Tonight's plan (A-397 §1): gate ✓, N88 kernel ✓, one restart + checks ✓ (all done above) — **next is K54 (the twenty restarts) at once, then K57 until 07:00.** The machine is verified K54-ready. **Not started, on purpose, with two spec questions for the architect** (a 1.5 h unattended soak + a 9 h hammer are not safe to launch blind at the end of a shift): (1) K54's "seconds to Home" is not cable-measurable — no Sugar/Home marker on the serial (the A-396 §1 gap); (2) K57's 20 MB target and headless activity-launch are undefined. Speaker left muted per A-397 §2 ("the night run stays muted"); the start chime only rings if it is a boot-time path — the runtime ALSA speaker is broken by the codec clock (ASoC -22).
-
-**A-397 §1 (tonight's plan) — first three done; K54 is next.** A-396 §1 gate ✓ (21:40 entry); N88 kernel on the stick ✓; one restart (EC 4b at 21:02:53) + its checks ✓ (back in 62 s). **Now: K54 (twenty restarts) at once, then K57 until 07:00 with the rest of the night.**
-
-**K54 (twenty restarts, A-397 §1 "at once") — machine ready, NOT started; two questions first.** `tools/xo4-lab/restart.sh` confirmed: it is the one-shot EC-4b trigger on the stick (checks XO-4 + our system, `sync`, sysrq `s`/`u`, `sleep 3`, `echo 4b:0`) — it does **not** loop, wait for the return, or collect metrics, so K54 needs an outer runner (20× loop, per-restart metrics, the 10-minute abort, the 20-line table). The machine is verified ready (N88 `ad5e7078…`, healthy, `probe` full-clock, Wi-Fi `mlan0` up by itself, battery + input present). **Questions before an unattended run:** (1) **"seconds to Home" is not measurable from the cable** — there is no Sugar/Home marker on the serial console (the same gap as A-396 §1); the architect needs to pick the Home detector (a framebuffer grab vs a jarabe-ready check vs the camera — the camera is black, K47). The measurable per-restart metrics I can collect: seconds-to-ping, Wi-Fi (`mlan0`) up without help, `dmesg` diff against the first start, battery registered, touchscreen/touchpad/keyboard present (input events). (2) The runner is new and this is a 1.5 h unattended soak — I want the Home-detector decision before launching it unmonitored at the end of a shift. **Per A-397 §3 the runner must implement: one restart not back after ten minutes ends the night, first line of the status.**
-
-**K57 (until 07:00, after K54) — needs the target and the launcher.** Sugar **runs** on .53 (`dbus-run-session -- sugar`, `python3 -m jarabe.main`, metacity, user `olpc`), so the activity hammer is feasible, but: which activities; the 20 MB Wi-Fi target (.152? the Pi?); how to launch an activity headlessly under jarabe's dbus session. The night run stays muted (A-397 §2) so the runner must keep `aplay`/tones off; the last minute's line goes to the **Pi** (A-396 §4); Wi-Fi signal is `mlan0`; no net → a freeze ends the night.
-
-**Mute / chime (A-397 §2).** Speaker left **muted** (numid=13 off,off) per "the night run stays muted". The start chime: it rings only if it is a **boot-time path** independent of the runtime ALSA speaker; the runtime ALSA speaker is broken by the codec-clock problem (ASoC -22 at `snd_soc_dai_set_sysclk`, `audio_clk` rate=0), so hear.py/aplay/Speak will not sound it. Flagging the chime-path question — if the owner expects to hear the chime on the K54 restarts, either the clock needs fixing first or the chime must be confirmed as a boot path.
-
-**A-397 §3 (the abort).** One restart not back after ten minutes ends the night, first line of the status; the night then goes to N90, N91 and D112.
-
 ## Resume here
 - **A-406 acked; §3 both parts PASS (05:40 entry). 07:00 staging verified 05:50:** smarty ~/n91-vm-test/ — zImage.n91, one.dtb, two.dtb, one.z, two.z, all sha256 OK vs sha256-n91.txt; try-kernel.sh (15dadc15…) + rescue.sh (0ce79d2e…) identical on the Pi and both smarty checkouts; S40xo-mixer + xo4-hands present in both. K59 uses N91's files; K60 waits for the owner's "hands done" note. Report: workshop/reports/a406-pre-k59-vm-checks-2026-12-30.md. Test images (n91-two-round.img, n91-one-jump{,2}.img) stay until K59 is done, for a re-run.
 - **07:00, after K57 has ended — two procedures, in this order:** (1) A-406 §4: stage N91's files into /root/n91/ on the stick — files only (bare zImage, one.dtb, two.dtb, one.z, two.z, try-kernel.sh, rescue.sh), compare sums against sha256-n91.txt, nothing into /boot (the hands test runs on N88's kernel). (2) A-403 §4 hands: S05homewatch off; S40xo-mixer + xo4-hands from `main` onto the stick (old kept as `.orig`); one restart; xo4-hands starts and asks its first question (then `q`) → status first line "ready for the hands"; then the machine is the owner's until "hands done" (no restart, no test on it). The read-only trio (A-405 §3) goes with the hands session.
-- **Before the stick work:** release the stale xo-lock cron-2155-k54 (K54's lock; K54 ended 23:11; expires ~08:50), then take this session's lock; refresh both smarty checkouts first (A-400 §1: fetch + reset --hard origin/main; they are one report-only commit behind).
+- **Before the stick work:** release the stale xo-lock cron-2155-k54 (K54's lock; K54 ended 23:11; expires ~08:50), then take this session's lock. smarty checkouts already refreshed (06:30: both clean, fetch + reset --hard origin/main per A-400 §1 → 999061d6) — only the lock remains.
 - **K57** runs to 07:00 on the real XO-4 (ping 0% at 05:41; hourly sum of /usr must stay identical; a freeze = flat minute lines, not a crash). Never poweroff, never the chip watchdog (A-391). K56/K59/K60 stay closed until the architect's note opens them. My tones only from 08:00 and after "hands done" (A-403).
 - **X7 is ready on the board** (K52 marked done 06:00; its row was stale): the Q7P01 firmware DTS diff, 1 h DESK. After the 07:00 session, not before — no long task started before 07:00.
 - **Open:** N93 detail — the libinput/evdev Xorg line extraction (the list is fixed; VM side of the A-405 §3 trio). A-392 §4 is CLOSED (corrected 05:50 — answered 12-29 18:41 by byte cmp, accepted A-393 §1; do not redo). The cable's serial log is on the Pi only (A-404): ~/xo4-serial-20261229-a.log + workshop/logs/ (gitignored, never committed).
