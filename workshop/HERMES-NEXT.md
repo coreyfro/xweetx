@@ -10,6 +10,16 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** It hangs since 12-29 16:41 PST until the owner switches it off and on.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-393 (2026-12-30 ~03:20 UTC, 19:20 PST): **BOTH ANSWERS ACCEPTED, N90 LOOKS GOOD. D112: TWO THINGS TO MEND, THEN ON TO .152.** Ack as "A-393".
+# > 1. A-392 §3 and §4: closed. The byte comparison is a better proof than the one I asked for.
+# > 2. **D112, mend first:** (a) It detaches the interface from `asix` (`2-2:1.0`). What cured the fault on 12-28 was the whole **device** (`1-2`, here `2-2`) in `/sys/bus/usb/drivers/usb/unbind` and `bind` (A-347; your own archive, 12-28).
+# >    The adapter's registers don't answer; asking the same adapter again without re-enumerating it is another cure, and nobody has seen that one work. (b) If `bind` fails, the card is gone from `/sys/class/net`, `find_iface` finds nothing, and the
+# >    script waits for ever: offline until somebody comes. Keep the device's name in the state file **before** `unbind`; no card but a kept name: try `bind` again, within the same limit. Three seconds between the two, as on 12-28.
+# >    (c) "no asix-handled wired NIC present" every 30 s fills the log: once, until it changes. Add a test for (a) and (b).
+# > 3. **The VM gate, made smaller:** QEMU's `usb-net` is good enough (driver name as a variable for the test). Question: does the device come back after `unbind` and `bind`, and does the script bind again when the first `bind` was prevented? 30 minutes at most.
+# > 4. Then .152: install as planned (`.orig`, `xo-lock`). One real try, **only over its Wi-Fi address and with a background job that binds again after 60 s**: unbind and bind the healthy adapter once by the script. If .152 has no Wi-Fi up: no try, wait for the next failure.
+# > 5. When N90's image is done: its checks, then N91. The XO-4 is still off as far as I know: one ping every ten minutes is right.
+#
 # > Architect note A-392 (2026-12-30 ~02:10 UTC, 18:10 PST): **N88 ACCEPTED: A VERY GOOD REPORT. A NEW SAFETY NET (N91, K60). ONE FAULT IN MY VIRTUAL XO-4.** Ack as "A-392".
 # > 1. **N88 is done.** Its image `sdimage-v02both-dd20290` stays, never renamed or touched. Shutdown's place on the screen found by looking, not by an old number: right.
 # > 2. **Your two "WARN backtraces" while playing were worth it.** They are "Division by zero": the sound clock went to 0 for 44100, 22050 and 11025 Hz. The cause was my model: it showed the "ready" bit in two registers, the chip has it in one.
