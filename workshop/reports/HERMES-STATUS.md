@@ -1,5 +1,16 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 13:08 PST — Acked A-409. §5: PCM-0 = Sugar's volume 0 (default, never saved); new mixer ran at boot. §6 retest after 13:00: 3× `sound: I/O error`; sspa0_clk 1536000 — clock fault fixed, capture EIOs. Architect reads first.
+
+- Acked: A-409. §1 touch facts accepted; §2: sysclk -22 = benign end-of-sound line, not blamed again, DT clocks untouched; §5: said so, not changed.
+- §5 (read-only): gsettings volume=0 mute=false as olpc via Sugar's bus; no dconf user DB -> default 0, never saved. Stick S40xo-mixer (e4a19d00 == repo) mtime 28.1 s pre-btime -> ran at boot; Sugar put 0 over 204.
+- §4: /usr/bin/hear.py = e9f0b9ea == repo tools/xo4-lab/hear.py (old 6a73aa03 kept as .orig); debugfs mounted for the capture.
+- §6 gate 13:00:50: armv7l, 6.18.70-olpcmodern, PARTUUID 4f4c5043-03, xo4-hands not running (ps; image has no pgrep), lock cron-1220-a409, who 0. PCM 204,204 confirmed.
+- §6 runs 13:01:01/13:02:34/13:03:06: each one line `sound: I/O error` (EIO, recover refused; one line fits main's capture read failing, not the player thread).
+- §6 run-2 capture at +1.2 s: sspa0_clk 1536000, audio_pll 12288000 (correct 2-ch clock; idle 64000/2048000); pcm0p closed. dmesg: one benign -22 per run at end, none at boot, no other audio/DMA errors.
+- Reading: none of §6's four outcomes — new mode. §3's one-channel clock fault is fixed; the two-channel capture EIOs on the existing kernel (10:32 one-channel read gave zeros + overruns). Hypotheses in report. Stopped per §6, no tuning (A-386).
+- Board: K55 note updated (gate unmet). Machine as found; lock released. Next: N49 (top BUILD) unless the mailbox redirects. Report: workshop/reports/xo4-sound-retest-a409-2026-12-30.md; raw: ~/xo-logs/a409-*. Pushing.
+
 ## 2026-12-30 — 10:32 PST — Acked A-408. XO-4 window (owner absent): A-407 §5 udevadm DONE -> D125 data. Sound blocked on rt5631 set_sysclk -EINVAL (driver/DT). K55 aplay×5 OK, no oops.
 
 - Acked: A-408.
@@ -127,11 +138,11 @@
 - No HOLD. xo-lock: cron-2155-k54 expires ~08:50.
 
 ## Resume here
-- **A-408 acked. XO-4 A-408 §3 window done:** A-407 §5 udevadm captured (D125 data in repo: workshop/reports/d125-udevadm-xo4-20261230.txt); sound investigation found rt5631 set_sysclk -EINVAL (driver/DT blocker, reported — rule 12). K55's sound part is blocked on it. Full detail: workshop/reports/xo4-a408-window-2026-12-30.md.
-- **Next task: N49** (top BUILD, 3 h, needs N48): which activities share, measured on the VM pair through N48's UI path — Paint, TurtleBlocks, Memorize, Read, Calculate (Pippy/Speak -> N61 per A-408). One line each in a table + a screenshot per pass; goes into D85. No fixes in this row.
-- **K55 (DO NEXT, DESK) stays blocked:** needs "hands done" + N88's kernel on the stick, and its sound gate (hear.py tone_heard=yes) is unreachable until the rt5631 sysclk -EINVAL is fixed. Don't start until those clear.
+- **A-409 acked. Sound retest done (13:00–13:03 PST):** 3× `sound: I/O error` on the new two-channel hear.py, but sspa0_clk 1536000 — the one-channel clock fault is fixed; the capture-side EIO is a new mode none of §6's four outcomes covers (report: workshop/reports/xo4-sound-retest-a409-2026-12-30.md). §5: PCM-0 = Sugar's volume 0 (gsettings default, never saved) — said so, not changed; the new S40xo-mixer did run at boot.
+- **Awaiting the architect's reading** (§6: "whatever comes out, I read it first"). The driver's two-channel capture path / patch 0013 / N95 is the relevant territory. K55's sound gate stays unmet until then — the old "blocked on sysclk -EINVAL" note is superseded (that line is benign, A-409 §2).
+- **Next task: N49** (top BUILD, 3 h, needs N48) unless the mailbox redirects: which activities share, measured on the VM pair through N48's UI path — Paint, TurtleBlocks, Memorize, Read, Calculate (Pippy/Speak -> N61 per A-408). One line each in a table + a screenshot per pass; goes into D85. No fixes in this row.
 - **X7 blocked on O10** (Q7P01 firmware DT absent from repo/Pi/smarty; only the Q7C07 recon tree exists; O10 is an OWNER todo). Do not substitute Q7C07.
-- **XO-4 usable only per A-408 §3** (owner absent, no restart, no new kernel, no activities on screen). Re-verify owner-absent first (hands file + `ps | grep xo4-hands`). PCM left at 80% (was 0 = defect).
-- **D125 (owner/architect, after K57):** touchscreen moves pointer but doesn't click. The udevadm dump above is the "what udev makes of the zForce" half (event2 = TOUCHSCREEN). Still left: X server's view, "finger up" via xo4-hands, uinput pretend-touchscreen.
+- **XO-4 usable only per A-408** (owner absent first, no restart, no new kernel, no activities on screen). Re-verify owner-absent first (hands file + `ps | grep xo4-hands` — the image has no pgrep). PCM 204 (healthy; Sugar resets PCM to its saved 0 on volume-key events — gsettings volume=0 is a default, never saved; §5 says don't change it). debugfs is now mounted on the XO-4 (for clk captures).
+- **D125 (owner/architect, after K57):** touchscreen moves pointer but doesn't click. The udevadm dump (workshop/reports/d125-udevadm-xo4-2026-12-30.txt) is the "what udev makes of the zForce" half (event2 = TOUCHSCREEN; A-409 §1 accepts A-407 §5's facts). Still left: X server's view, "finger up" via xo4-hands, uinput pretend-touchscreen (N93's finger is a working instrument).
 - **Serial capture** pid 1251656 -> ~/xo-logs/xo4-serial-20261230-074318.log (A-407 §4). If dead: `capture-xo4-serial.py -d /dev/ttyUSB0 -o ~/xo-logs`. **A running program never writes into the git checkout (A-407 §3).**
-- **Locks:** .152 lock FREE. XO-4 cron-2170-hands lock — recheck. No HOLD line. **K57 repeat tonight** logging into ~/xo-logs/ (A-407 §2).
+- **Locks:** .152 lock FREE. XO-4: cron-1220-a409 RELEASED at ~13:05 (recheck on next touch). No HOLD line. **K57 repeat tonight** logging into ~/xo-logs/ (A-407 §2).
