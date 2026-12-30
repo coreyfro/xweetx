@@ -1,0 +1,332 @@
+From: Corey McGuire <1592183+coreyfro@users.noreply.github.com>
+Subject: [PATCH] ARM: mmp: time: ticks for the second processor
+
+The MMP3 has two processors, but the timer driver gives ticks to processor 0
+only. On most machines the second one would use the timer built into the
+processor (TWD). On the OLPC XO-4 the first access to that timer stops the
+machine for good. Without ticks, the second processor starts and then hangs
+the whole system (an RCU stall).
+
+The timer block has three counters, and OLPC's own kernel used one for each
+processor. Do the same: if the device tree names a second interrupt, counter
+0 serves processor 0, counter 1 serves processor 1, and counter 2 keeps the
+time. With one interrupt everything stays as it was.
+
+All counters share one enable register, so it now has a lock.
+
+Tested on the virtual XO-4 with 6.18.70: both processors get ticks, two busy
+programs run at the same time, no stall. Not yet on a real one.
+
+---
+--- a/arch/arm/mach-mmp/time.c
++++ b/arch/arm/mach-mmp/time.c
+@@ -19,6 +19,8 @@
+ #include <linux/kernel.h>
+ #include <linux/interrupt.h>
+ #include <linux/clockchips.h>
++#include <linux/cpu.h>
++#include <linux/cpumask.h>
+ #include <linux/clk.h>
+ 
+ #include <linux/io.h>
+@@ -38,6 +40,41 @@
+ static void __iomem *mmp_timer_base;
+ 
+ /*
++ * The block has three counters. The first gives processor 0 its ticks. If the
++ * device tree names a second interrupt, the second counter does the same for
++ * processor 1, and the third one keeps the time. Otherwise the second one
++ * keeps the time and there are no ticks for processor 1.
++ */
++#define MMP_TICKS	2
++
++struct mmp_tick {
++	struct clock_event_device	evt;
++	unsigned int			counter;
++	int				irq;
++};
++
++static struct mmp_tick mmp_ticks[MMP_TICKS];
++static unsigned int mmp_time_counter = 1;
++static unsigned long mmp_timer_rate;
++
++/* One register switches all counters on and off. */
++static DEFINE_RAW_SPINLOCK(mmp_enable_lock);
++static u32 mmp_enabled;
++
++static void mmp_counter_enable(unsigned int counter, bool on)
++{
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&mmp_enable_lock, flags);
++	if (on)
++		mmp_enabled |= BIT(counter);
++	else
++		mmp_enabled &= ~BIT(counter);
++	__raw_writel(mmp_enabled, mmp_timer_base + TMR_CER);
++	raw_spin_unlock_irqrestore(&mmp_enable_lock, flags);
++}
++
++/*
+  * Read the timer through the CVWR register. Delay is required after requesting
+  * a read. The CR register cannot be directly read due to metastability issues
+  * documented in the PXA168 software manual.
+@@ -47,10 +84,10 @@ static inline uint32_t timer_read(void)
+ 	uint32_t val;
+ 	int delay = 3;
+ 
+-	__raw_writel(1, mmp_timer_base + TMR_CVWR(1));
++	__raw_writel(1, mmp_timer_base + TMR_CVWR(mmp_time_counter));
+ 
+ 	while (delay--)
+-		val = __raw_readl(mmp_timer_base + TMR_CVWR(1));
++		val = __raw_readl(mmp_timer_base + TMR_CVWR(mmp_time_counter));
+ 
+ 	return val;
+ }
+@@ -62,19 +99,12 @@ static u64 notrace mmp_read_sched_clock(
+ 
+ static irqreturn_t timer_interrupt(int irq, void *dev_id)
+ {
+-	struct clock_event_device *c = dev_id;
++	struct mmp_tick *tick = dev_id;
+ 
+-	/*
+-	 * Clear pending interrupt status.
+-	 */
+-	__raw_writel(0x01, mmp_timer_base + TMR_ICR(0));
+-
+-	/*
+-	 * Disable timer 0.
+-	 */
+-	__raw_writel(0x02, mmp_timer_base + TMR_CER);
++	__raw_writel(0x01, mmp_timer_base + TMR_ICR(tick->counter));
++	mmp_counter_enable(tick->counter, false);
+ 
+-	c->event_handler(c);
++	tick->evt.event_handler(&tick->evt);
+ 
+ 	return IRQ_HANDLED;
+ }
+@@ -82,57 +112,34 @@ static irqreturn_t timer_interrupt(int i
+ static int timer_set_next_event(unsigned long delta,
+ 				struct clock_event_device *dev)
+ {
++	unsigned int n = container_of(dev, struct mmp_tick, evt)->counter;
+ 	unsigned long flags;
+ 
+ 	local_irq_save(flags);
+ 
+-	/*
+-	 * Disable timer 0.
+-	 */
+-	__raw_writel(0x02, mmp_timer_base + TMR_CER);
+-
+-	/*
+-	 * Clear and enable timer match 0 interrupt.
+-	 */
+-	__raw_writel(0x01, mmp_timer_base + TMR_ICR(0));
+-	__raw_writel(0x01, mmp_timer_base + TMR_IER(0));
+-
+-	/*
+-	 * Setup new clockevent timer value.
+-	 */
+-	__raw_writel(delta - 1, mmp_timer_base + TMR_TN_MM(0, 0));
+-
+-	/*
+-	 * Enable timer 0.
+-	 */
+-	__raw_writel(0x03, mmp_timer_base + TMR_CER);
++	mmp_counter_enable(n, false);
++
++	/* Clear and enable the interrupt, then count from 0 to delta - 1 */
++	__raw_writel(0x01, mmp_timer_base + TMR_ICR(n));
++	__raw_writel(0x01, mmp_timer_base + TMR_IER(n));
++	__raw_writel(delta - 1, mmp_timer_base + TMR_TN_MM(n, 0));
++
++	mmp_counter_enable(n, true);
+ 
+ 	local_irq_restore(flags);
+ 
+ 	return 0;
+ }
+ 
+-static int timer_set_shutdown(struct clock_event_device *evt)
++static int timer_set_shutdown(struct clock_event_device *dev)
+ {
+-	unsigned long flags;
++	unsigned int n = container_of(dev, struct mmp_tick, evt)->counter;
+ 
+-	local_irq_save(flags);
+-	/* disable the matching interrupt */
+-	__raw_writel(0x00, mmp_timer_base + TMR_IER(0));
+-	local_irq_restore(flags);
++	__raw_writel(0x00, mmp_timer_base + TMR_IER(n));
+ 
+ 	return 0;
+ }
+ 
+-static struct clock_event_device ckevt = {
+-	.name			= "clockevent",
+-	.features		= CLOCK_EVT_FEAT_ONESHOT,
+-	.rating			= 200,
+-	.set_next_event		= timer_set_next_event,
+-	.set_state_shutdown	= timer_set_shutdown,
+-	.set_state_oneshot	= timer_set_shutdown,
+-};
+-
+ static u64 clksrc_read(struct clocksource *cs)
+ {
+ 	return timer_read();
+@@ -149,6 +156,7 @@ static struct clocksource cksrc = {
+ static void __init timer_config(void)
+ {
+ 	uint32_t ccr = __raw_readl(mmp_timer_base + TMR_CCR);
++	unsigned int n;
+ 
+ 	__raw_writel(0x0, mmp_timer_base + TMR_CER); /* disable */
+ 
+@@ -157,41 +165,90 @@ static void __init timer_config(void)
+ 		(TMR_CCR_CS_0(3) | TMR_CCR_CS_1(3));
+ 	__raw_writel(ccr, mmp_timer_base + TMR_CCR);
+ 
+-	/* set timer 0 to periodic mode, and timer 1 to free-running mode */
+-	__raw_writel(0x2, mmp_timer_base + TMR_CMR);
++	/* The counter that keeps the time runs freely, the others are periodic */
++	__raw_writel(BIT(mmp_time_counter), mmp_timer_base + TMR_CMR);
+ 
+-	__raw_writel(0x1, mmp_timer_base + TMR_PLCR(0)); /* periodic */
+-	__raw_writel(0x7, mmp_timer_base + TMR_ICR(0));  /* clear status */
+-	__raw_writel(0x0, mmp_timer_base + TMR_IER(0));
++	for (n = 0; n <= mmp_time_counter; n++) {
++		__raw_writel(n != mmp_time_counter, mmp_timer_base + TMR_PLCR(n));
++		__raw_writel(0x7, mmp_timer_base + TMR_ICR(n));  /* clear status */
++		__raw_writel(0x0, mmp_timer_base + TMR_IER(n));
++	}
+ 
+-	__raw_writel(0x0, mmp_timer_base + TMR_PLCR(1)); /* free-running */
+-	__raw_writel(0x7, mmp_timer_base + TMR_ICR(1));  /* clear status */
+-	__raw_writel(0x0, mmp_timer_base + TMR_IER(1));
++	mmp_counter_enable(mmp_time_counter, true);
++}
++
++/* Runs on the processor that is being started */
++static int mmp_timer_starting_cpu(unsigned int cpu)
++{
++	struct mmp_tick *tick;
++
++	if (cpu >= MMP_TICKS || !mmp_ticks[cpu].irq)
++		return 0;
++
++	tick = &mmp_ticks[cpu];
++	tick->counter = cpu;
++	tick->evt.name = "mmp-timer";
++	tick->evt.features = CLOCK_EVT_FEAT_ONESHOT;
++	tick->evt.rating = 200;
++	tick->evt.irq = tick->irq;
++	tick->evt.cpumask = cpumask_of(cpu);
++	tick->evt.set_next_event = timer_set_next_event;
++	tick->evt.set_state_shutdown = timer_set_shutdown;
++	tick->evt.set_state_oneshot = timer_set_shutdown;
++
++	irq_force_affinity(tick->irq, cpumask_of(cpu));
++	enable_irq(tick->irq);
++	clockevents_config_and_register(&tick->evt, mmp_timer_rate,
++					MIN_DELTA, MAX_DELTA);
++
++	return 0;
++}
++
++static int mmp_timer_dying_cpu(unsigned int cpu)
++{
++	if (cpu < MMP_TICKS && mmp_ticks[cpu].irq) {
++		timer_set_shutdown(&mmp_ticks[cpu].evt);
++		disable_irq_nosync(mmp_ticks[cpu].irq);
++	}
+ 
+-	/* enable timer 1 counter */
+-	__raw_writel(0x2, mmp_timer_base + TMR_CER);
++	return 0;
+ }
+ 
+-static void __init mmp_timer_init(int irq, unsigned long rate)
++static int __init mmp_timer_init(unsigned long rate)
+ {
++	unsigned int i;
++	int ret;
++
++	mmp_timer_rate = rate;
+ 	timer_config();
+ 
+ 	sched_clock_register(mmp_read_sched_clock, 32, rate);
+ 
+-	ckevt.cpumask = cpumask_of(0);
+-
+-	if (request_irq(irq, timer_interrupt, IRQF_TIMER | IRQF_IRQPOLL,
+-			"timer", &ckevt))
+-		pr_err("Failed to request irq %d (timer)\n", irq);
++	for (i = 0; i < MMP_TICKS; i++) {
++		if (!mmp_ticks[i].irq)
++			continue;
++
++		ret = request_irq(mmp_ticks[i].irq, timer_interrupt,
++				  IRQF_TIMER | IRQF_IRQPOLL | IRQF_NOBALANCING |
++				  IRQF_NO_AUTOEN, "timer", &mmp_ticks[i]);
++		if (ret) {
++			pr_err("Failed to request irq %d (timer)\n",
++			       mmp_ticks[i].irq);
++			mmp_ticks[i].irq = 0;
++		}
++	}
+ 
+ 	clocksource_register_hz(&cksrc, rate);
+-	clockevents_config_and_register(&ckevt, rate, MIN_DELTA, MAX_DELTA);
++
++	return cpuhp_setup_state(CPUHP_AP_MMP_TIMER_STARTING,
++				 "clockevents/mmp/timer:starting",
++				 mmp_timer_starting_cpu, mmp_timer_dying_cpu);
+ }
+ 
+ static int __init mmp_dt_init_timer(struct device_node *np)
+ {
+ 	struct clk *clk;
+-	int irq, ret;
++	int ret;
+ 	unsigned long rate;
+ 
+ 	clk = of_clk_get(np, 0);
+@@ -206,16 +263,20 @@ static int __init mmp_dt_init_timer(stru
+ 		rate = 3250000;
+ 	}
+ 
+-	irq = irq_of_parse_and_map(np, 0);
+-	if (!irq)
++	mmp_ticks[0].irq = irq_of_parse_and_map(np, 0);
++	if (!mmp_ticks[0].irq)
+ 		return -EINVAL;
+ 
++	/* The second interrupt is optional */
++	mmp_ticks[1].irq = irq_of_parse_and_map(np, 1);
++	if (mmp_ticks[1].irq)
++		mmp_time_counter = 2;
++
+ 	mmp_timer_base = of_iomap(np, 0);
+ 	if (!mmp_timer_base)
+ 		return -ENOMEM;
+ 
+-	mmp_timer_init(irq, rate);
+-	return 0;
++	return mmp_timer_init(rate);
+ }
+ 
+ TIMER_OF_DECLARE(mmp_timer, "mrvl,mmp-timer", mmp_dt_init_timer);
+--- a/include/linux/cpuhotplug.h
++++ b/include/linux/cpuhotplug.h
+@@ -176,6 +176,7 @@ enum cpuhp_state {
+ 	CPUHP_AP_CSKY_TIMER_STARTING,
+ 	CPUHP_AP_TI_GP_TIMER_STARTING,
+ 	CPUHP_AP_HYPERV_TIMER_STARTING,
++	CPUHP_AP_MMP_TIMER_STARTING,
+ 	/* Must be the last timer callback */
+ 	CPUHP_AP_DUMMY_TIMER_STARTING,
+ 	CPUHP_AP_ARM_XEN_STARTING,

@@ -10,13 +10,20 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`.**
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
-# > Architect note A-388 (2026-12-30 ~00:42 UTC, 16:42 PST): **K53: MY MISTAKE, NOT THE CHIP. FIXED. GO ON.** Ack as "A-388".
+# > Architect note A-389 (2026-12-30 ~00:40 UTC, 16:40 PST): **N90 AND K59: TWO PROCESSORS, AND A WAY TO TRY KERNELS WITHOUT TOUCHING THE STICK.** Ack as "A-389".
+# > 1. New in `main`: patch 0011, `CONFIG_KEXEC`, `tools/xo4-lab/try-kernel.sh`. The running kernel starts a new one straight from memory; the watchdog goes on counting through that. The new one freezes: after four minutes the old one
+# >    comes back from the stick, nobody has to press anything. Tried on the virtual XO-4: a one-processor kernel started a two-processor one, both processors tick, no stall. (The virtual one has no watchdog; that part is K53's proof.)
+# > 2. Order: K53, then N90's build in the background, K54 meanwhile **on the kernel that is on the stick**, then K55, K59, K56, K57. If K53 shows that the watchdog does not bring it back: N90 yes, K59 not while the owner is away.
+# > 3. Later the same way for Linux 7.3 (N81). It makes every kernel test on this machine cheap.
+# > 4. The four refused Wi-Fi commands of K52 are `STA_CONFIGURE` (0x23f) and `CHAN_REGION_CFG` (0x242): younger than this chip's firmware, which says "don't know". Harmless, no work.
+#
+# > Architect note A-388 (2026-12-30 ~00:37 UTC, 16:37 PST): **K53: MY MISTAKE, NOT THE CHIP. FIXED. GO ON.** Ack as "A-388".
 # > 1. You stopped at the right place and gave me the number that explains it. The counter goes back to zero one tick after the command; my script read it at once and got the old 508 of the measurement before,
 # >    two seconds later 506: -1.0 per second. The very first measurement worked because the counter still was at 0. `deadman.py` in `main` now waits 0.2 s. Proven here on a stand-in that has the same delay: old script fails like yours, new one counts every time.
 # > 2. Copy it to `/usr/bin/` again (compare the sha256), then `measure` three times in a row, all near 254. Then `once 60`, three times, as in A-387 §4. No other step needed, no restart before it.
 # > 3. Then `hold`, then `registers.py` and `probe`, both allowed. Then K54.
 #
-# > Architect note A-387 (2026-12-30 ~00:45 UTC, 16:45 PST): **K52 ACCEPTED: GOOD, FAST WORK. K53 NOW.** THE SECOND CORE TICKS ON THE VIRTUAL XO-4. Ack as "A-387".
+# > Architect note A-387 (2026-12-30 ~00:31 UTC, 16:31 PST): **K52 ACCEPTED: GOOD, FAST WORK. K53 NOW.** THE SECOND CORE TICKS ON THE VIRTUAL XO-4. Ack as "A-387".
 # > 1. **Wrong yardstick in K52, please correct the report:** .152 is an XO-1 (Geode), not an XO-1.75, and "stock" was the XO-1's. OLPC's own system on a real XO-4 (13.2.11, recon 2):
 # >    awk 3.08 s, py_loop 3.30, py_start_x5 0.83, md5 0.98, sha1 1.37, sha256 2.01, dd 1141 MB/s, internal storage read 33 MB/s, BogoMIPS 1196.85. So ours, against that: Python 4 % and Python's start 16 % slower, md5 1.2, sha256 1.6,
 # >    sha1 2.5, awk 7.5 times slower. BogoMIPS are the same (1191.93), so the processor most likely runs at the same clock; `probe` decides. Python differs little, so awk and sha1 are BusyBox's own code, not the machine.

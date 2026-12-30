@@ -23,9 +23,10 @@
 #include <dt-bindings/clock/marvell,mmp2-audio.h>
 
 /* MBR disk signature written by our genimage config ("OLPC") */
-#define XO_BOOTARGS "console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-03 rootwait mitigations=off fbcon=font:SUN12x22 loglevel=6 maxcpus=1 clk_ignore_unused pd_ignore_unused"
-/* maxcpus=1: one processor until the second is proven on a real XO-4 (N85, A-381). clk_ignore_unused and
-   pd_ignore_unused: leave on what the firmware switched on, until each driver asks for what it needs. */
+#define XO_BOOTARGS "console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-03 rootwait mitigations=off fbcon=font:SUN12x22 loglevel=6 nr_cpus=1 clk_ignore_unused pd_ignore_unused"
+/* nr_cpus=1: one processor until the second is proven on a real XO-4. It also lets this kernel start another one from
+   memory (kexec), which Linux refuses with two. clk_ignore_unused and pd_ignore_unused: leave on what the firmware
+   switched on, until each driver asks for what it needs. */
 
 / {
 	model = "OLPC XO-4";
@@ -215,13 +216,17 @@
 };
 
 /*
- * The processors' own timers (TWD). OLPC's 3.5.7 runs this machine on the two MMP timers only (/proc/interrupts of the
- * real one), and on the real XO-4 the first access to the TWD
- * stops the machine for good (recon 2, 2026-12-29, tools/xo4-probe/README.md). So leave it out, as OLPC did; the second
- * processor gets its ticks by broadcast.
+ * The processors' own timers (TWD): on the real XO-4 the first access to them stops the machine for good (recon 2,
+ * 2026-12-29, tools/xo4-probe/README.md). OLPC's 3.5.7 left them alone and used one of the chip's shared timers for each
+ * processor (/proc/interrupts of the real one). So do we: patch 0011.
  */
 &{/soc/local-timer@e0000600} {
 	status = "disabled";
+};
+
+&timer {
+	interrupts = <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH>,	/* ticks for processor 0 */
+		     <GIC_SPI 14 IRQ_TYPE_LEVEL_HIGH>;	/* and for processor 1 */
 };
 
 &uart3 {
