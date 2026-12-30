@@ -72,6 +72,7 @@ One XO-4 is a bench machine: **only while it runs our system from the USB stick.
 
 ## Writing the status (since A-318)
 
+- **Output and checksums get here only by a command** (`cp`, `scp`, `cat file >> report`, `sha256sum file >> report`), never typed (A-412). If the output isn't in front of you any more, open the file again. A shortened sum stays short.
 - One entry per run, newest on top, **at most 15 lines of at most 200 characters**: what was done, the result, the report's
   path, what comes next. A crash, or something the owner must do, is the first line.
 - One `## Resume here` block. Replace it; don't stack "previous" ones.

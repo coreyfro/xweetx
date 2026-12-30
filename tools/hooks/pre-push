@@ -1,7 +1,7 @@
 #!/bin/sh
 # SPDX-License-Identifier: GPL-2.0-or-later
 # Refuse a push that would publish a personal email address (A-253) or an XO's serial number (A-345), a network hardware address (A-398),
-# or a change in board/ without the configs/ files made from it (A-394).
+# or a checksum that was made up (A-412), or a change in board/ without the configs/ files made from it (A-394).
 # Install once per checkout:  git config core.hooksPath tools/hooks
 # Allowed in author and committer: GitHub no-reply addresses, the assistant's no-reply address, and *local names.
 z=0000000000000000000000000000000000000000
@@ -24,6 +24,8 @@ while read -r lref lsha rref rsha; do
         echo "pre-push: take it out of the commit itself (git commit --amend, or git reset --soft and commit again)." >&2
         exit 1
     fi
+    # a checksum that was typed from memory instead of copied (A-412)
+    python3 tools/hooks/check-sums.py $range || exit 1
     # a router's radio address (MAC, BSSID) tells where somebody lives; 52:54:00 are QEMU's own (A-398)
     if git log -p --text --format= $range 2>/dev/null | LC_ALL=C grep -a '^+' |
        LC_ALL=C grep -a -o -i -E '(^|[^0-9a-f:])([0-9a-f]{2}:){5}[0-9a-f]{2}([^0-9a-f:]|$)' |
