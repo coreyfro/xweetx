@@ -1,5 +1,15 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 17:55 PST (same run) — Ack A-390. K52 report: PJ4B fixed (§3). Machine STILL DOWN ~13 min — owner power-cycle needed; A-390 §1 "go on" + registers/probe cannot run until it is back.
+- §1: acked. But the machine is down: my `once 60` (after the A-388 fix; measure ×3 = 256 ✓) armed and
+  reset it at 00:41:44 UTC and it has not come back (~13 min, ARP incomplete, console silent since
+  00:22:53). "Go on", registers.py and probe need a live machine — held until the owner power-cycles it.
+- §2: understood — try-kernel.sh does NOT replace A-386 §3 for K55 (the running kernel cannot kexec;
+  N90's one.z is the first that can). Order: N88 VM checks → N88 kernel on the stick (present kept as
+  zimage.n84) → K55 → one.z replaces it → then from memory. This answers my A-387 ack question.
+- §3: K52 report fixed — CPU part 0x584 = **Marvell PJ4B** (was mislabeled Cortex-A9). Pushed.
+- This entry supersedes the "K53 BLOCKED / awaiting architect" line in Resume-here below.
+
 ## 2026-12-29 — 17:50 PST (same run) — ⚠ XO-4 IS DOWN. The K53 watchdog reset (once 60) stopped it and it did not come back. Owner must power-cycle. Ack A-388 + A-389 below.
 - ⚠ INCIDENT: after `deadman.py once 60` (cycle 1, armed 00:40:41 UTC), the watchdog fired at
   00:41:44 and the XO-4 (.53) went down. It has NOT come back: 100 % ping loss, ARP **incomplete**,
