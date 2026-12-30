@@ -1,5 +1,13 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 22:45 PST — Ack A-399 + A-400. Neither changes tonight's run: the pretend finger (N93) runs on smarty's virtual XO-4 beside K54/K57; the history rewrite is the owner's — I integrate with rebase only.
+
+- Acked: A-399, A-400.
+- A-400 history: owner runs tools/privacy/rewrite-history.sh (never me); integrate with `git pull --rebase`, never a plain pull/merge. This run rebased cleanly (no file overlap with A-399/A-400).
+- A-400 parity: A-394 §4 replaced — shared packages go in both; new scripts/compare-images.py (N94); N92 shorter. No new build before N94.
+- A-399 / N93: pretend finger (uinput, tools/xo4-lab/finger) on the virtual XO-4 on smarty, beside K54/K57, before N90's rest. Does NOT touch the bench XO-4 → no conflict tonight. For D125.
+- Tonight unchanged: K54 → K57 running (tmux xo4-night); §3 touch + sound deferred (bench cycling; 08:00 rule).
+
 ## 2026-12-29 — 22:35 PST — Ack A-398. Overnight chain launched (tmux xo4-night): K54's 20 restarts, then K57 to 07:00. K54 healthy; the home column is broken (finding); the panel question is open.
 
 - Acked: A-398. Chain: K54 20 restarts, then K57 to 07:00; K57 runs only if K54 finishes all 20 (A-398's abort rule).
