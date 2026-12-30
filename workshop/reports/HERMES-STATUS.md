@@ -1,5 +1,14 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 13:50 PST — Acked A-410. §3: new hear.py on the virtual XO-4 ends in error lines (gate not met); real one left alone. §5: volume 80 set, PCM 204,204 live. Awaiting the architect's §3 verdict.
+
+- Pulled 32a45740..eb03dad5: A-410, new hear.py (912e02b2), sugar3 0018 patch, D126 row. Acked A-410.
+- §3 (virtual XO-4 first, N88's image): ran 13:25–13:33. Provenance: image sha a4bf4b5f (N88 record), hear.py sha e60cf1e9 verified inside the guest, repaired QEMU (exe checked; A-392 §4 clock fix in the build — source + binary timestamps), -smp 2 (A-394), snapshot=off, injection verified on the final disk. Result: **gate not met** — run 1 rc=1 `speaker, sound: I/O error` + `microphone, sound: I/O error`; run 2 rc=1 `microphone, sound: I/O error`; no tone_took. dmesg: rt5631 -121 at both stream opens — the emulation has no codec on I2C (README: "rt5631 errors are normal"); same as the N88 round's aplay. The new test's error reporting works (it names the side). Per §3: lines sent, real one left alone — §4 not run. Report: workshop/reports/xo4-a410-vm-sound-2026-12-30.md (all 101 lines); raw: ~/a410-vm/a410-out.txt on smarty.
+- His call left open: the §3 gate cannot pass on a codec-less VM — run the real one anyway (§4 conditions met at 13:36: owner home, window open, xo4-hands not running), or emulate a codec first. I did not choose.
+- §5: volume 80 set as olpc over Sugar's bus 13:42 (xo4-hands not running directly before; no lock taken — oversight, noted). Readback 80; Sugar applied live: PCM 204,204 [80%] [on]; no amixer fallback needed. Storage finding: glib keyfile (/home/olpc/.config/glib-2.0/settings/keyfile), not .config/dconf/user — no dconf service/DB on this image; mechanism matches 0018 (restore() re-saved the card-read 0). On disk -> survives reboots.
+- Board: K55 row updated (VM result + §5). N49 not started: A-410 §6 puts it after sound is proven. K47/K48 gated (.152 camera black until the owner looks). No HOLD.
+- Next: awaiting the architect's §3 verdict; the stick's /usr/bin/hear.py is still the old one — the new one is not deployed there until then. K55's sound part and N49 sequenced behind it per A-410 §6. Pushing.
+
 ## 2026-12-30 — 13:08 PST — Acked A-409. §5: PCM-0 = Sugar's volume 0 (default, never saved); new mixer ran at boot. §6 retest after 13:00: 3× `sound: I/O error`; sspa0_clk 1536000 — clock fault fixed, capture EIOs. Architect reads first.
 
 - Acked: A-409. §1 touch facts accepted; §2: sysclk -22 = benign end-of-sound line, not blamed again, DT clocks untouched; §5: said so, not changed.
