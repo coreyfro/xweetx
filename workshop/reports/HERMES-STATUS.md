@@ -1,5 +1,22 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 16:15 PST (same run) — K52 block 1 done: snapshot in workshop/reports/k52-evidence/ (20 files, untracked)
+- Running system: 6.18.70-olpcmodern #1 SMP built Dec 29 11:29 PST, maxcpus=1; the whole system
+  runs off the Kingston DataTraveler USB stick (sda1=/boot vfat, sda2=/home ext4, root
+  PARTUUID=…-03); Xorg + Sugar up. Tools on the stick (A-385 §1): deadman.py, registers.py,
+  xo4-hands → /usr/bin (compile OK, xo4-hands ran, q exits 0); probe → /root (static ARM ELF).
+- Hot IRQs over 60 s: **ehci_hcd:usb1 +4314 (~72/s)** — odd, nothing obvious on it; timer +2031
+  (normal); mmc2 +713 (Wi-Fi SDIO); d4037000.spi +447. odd: lsusb = EHCI + FTDI DCSD UART +
+  Genesys hub + the Kingston stick — the boot stick hangs off the same hub as the console UART.
+- devices_deferred NOT empty (pre-N88, expected): sound-card "asoc-audio-graph-card: parse
+  error" + audio-controller "supplier c0ffdc30.clocks not ready"; dmesg: mmp2-audio-clock probe
+  failed -110 (timeout), audio_clk 0 Hz, audio/gpu/camera power domains off — exactly what
+  N88's 0007–0010 target. pm_genpd: camera/audio/gpu all off-0.
+- odd: mwifiex_sdio CMD_RESP errors (cmd 0x242/0x23f, result=0x2) ×4 since boot; Wi-Fi stays
+  associated (mmc2 25 MHz 4-bit SD high-speed). regulatory.db missing (cfg80211, minor).
+- Clocks now: pll1 797.33 MHz on; pll2 1.196 GHz off; pll1_p 1.063 GHz protected; usb 480 MHz;
+  BogoMIPS 1191.93; CPU part 0x584 (Cortex-A9, "Marvell MMP3"). probe (K53) gives the real rate.
+
 ## 2026-12-29 — 16:05 PST (same cron run, continued) (Acked: A-383, A-384 — XO-4 first: K52 on the running system now; N88's VM checks first the moment the build ended — it ended 23:48 UTC)
 - **Acked: A-383**: K51 step 1 accepted; files moved (docs/design/, patches/upstream-drafts/,
   docs/XO-4.md, patches/README.md); no editing inside upstream-drafts (mistakes go here in the
