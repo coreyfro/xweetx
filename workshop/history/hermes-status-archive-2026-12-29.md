@@ -126,3 +126,195 @@ Entries moved out of HERMES-STATUS.md at 08:37 PST (the file reached the 30 KB c
 - **Trim per A-376 §5:** newest six entries kept; 09:00 and older moved to
   `workshop/history/status-2026-12.md`.
 
+---
+Entries moved out of HERMES-STATUS.md at 22:36 PST (the file reached the 30 KB cap again).
+## 2026-12-29 — 15:22 PST run (N85: SMP image built + verified — second core comes up but the guest hangs on an RCU stall; A-380/A-381/K51 acked below; N88 is the next P0, not started here)
+- **N85 ran end to end** (`workshop/reports/n85-xo4v02smp-b8bb2f2-2026-12-29.md`):
+  `maxcpus=1` out of `XO_BOOTARGS` (`70e1d33`) **and** out of `CONFIG_CMDLINE` (`b8bb2f2` —
+  with `CONFIG_CMDLINE_EXTEND=y` the kernel CMDLINE sits ahead of the DTB bootargs, so the DTS
+  fix alone could not work; **rule-12 flag, review asked**). The first build was killed early
+  for this reason; the second ran clean (`BUILD_EXIT=0` 23:04 UTC), check-elf PASS (561 ELF,
+  0 newer than ARMv7), DTB bootargs verified with dtc (no `maxcpus`, clk/pd_ignore_unused kept),
+  check-bootmedia `--xo4 --expect BOOTFILES.sha256` **PASS**. Image
+  `sdimage-xo4v02smp-b8bb2f2/beetx-v02-xo4.img`, 2,017,460,224 B, sha256
+  `15bf38e5…9109a0`, hardlink `XO4-sugar-b8bb2f2.img`; the N86 folder was not touched.
+- **VM round 1 (`-smp 2`) FAILs with a finding:** the board releases the second core (chip log
+  `xo4: second core released` ×1; guest frame shows `ncpus=2`, CPU1 idling in
+  `default_idle_call`) — but the guest then **hangs**: `rcu_sched kthread starved ->cpu=1`,
+  `Possible timer handling issue on cpu=1`, console frozen at kernel t≈1.74 s, display dark
+  for minutes, no clean shutdown (QEMU killed by me). The DTB gives CPU1 no per-CPU timer (no
+  armv7-timer node; TWD disabled by design — a real XO-4 halts on first TWD access; the DTS
+  comment promises "ticks via broadcast", which does not deliver). **Platform-level — rule 12:
+  options 1–4 in report §6; nothing changed beyond the two commits above.** N85 → blocked.
+- **A-376 §5 done:** the oldest status entry (11:40) moved to `workshop/history/status-2026-12.md`.
+- Tooling committed: `tools/xo4-vm/n85.py` (d84.py + `-smp` knob), `wbcheck.py` in-tree,
+  `n85-round.sh` (`aaf420a` + follow-up).
+- **A-380 acked** (landed mid-run, 15:15 PST): K50, N87, D100 **accepted**; **N88 is P0 ahead of
+  N85** — sound + a `reboot` that restarts, for the owner tonight; patches 0007–0010 are in
+  `main`; "push when the build starts, and again in the run in which it ends". **N88 is NOT
+  started here** — this run's context was spent on N85, and A-376 §2 wants a started build
+  committed in the same run; the next run starts N88 first (smarty prep done, see below).
+  D112 is **P1 now** (no cable needed), next after N88's build has started.
+- **A-381 acked**: `maxcpus=1` stays in `main` until a real XO-4 ran with two processors —
+  the architect restored the DTS (`1ed4b43`); my `CONFIG_CMDLINE` removal (`b8bb2f2`) is still
+  on main and **needs a ruling** (with EXTEND the DTB's `maxcpus=1` dominates, so main still
+  boots one CPU either way). N85's VM proof FAILs (hang above), so the real-hardware proof is
+  the only path left — and **K51** (restart the real XO-4 from a distance, owner + A-381) is
+  the gate before that. N85 stays `todo` per the architect's row.
+- **Prep for N88 done:** smarty synced to final `main`, `free -g` ≥ 10 GB, patches 0007–0010
+  present in `main`; the N85 image + folder stay for comparison.
+- **Next: N88** (P0, build — start at the beginning of the next run, push when the build starts
+  and again when it ends), then **D112** (P1). K51 is the owner's (DESK, with A-381's steps).
+
+## 2026-12-29 — 15:40 PST run (Acked: A-382; K51 step 1 DONE — real XO-4 restarted from a distance, CAME BACK AFTER 73 s; N88 build started 23:44 UTC)
+- **Acked: A-382**: K51 is mine (the owner asked for it, from a distance); N85 waits for the
+  architect — nothing changed there. A-381 (acked at 15:22) is now executed, step 1.
+- **K51 step 1 DONE** (A-381 §2, one command, no new file). Gate first: dropbear, armv7l,
+  olpcmodern, PARTUUID — PASS. Cable log running (broker; `workshop/logs/serial-20261229T234513Z.log`);
+  xo-lock taken, `cron 15:45 K51`, ttl 45.
+- 23:45:52 UTC: sync + sysrq s/u, then `4b:0` to `/sys/kernel/debug/olpc-ec/cmd` (the file was
+  there; debugfs mounted first, as the command says).
+- Cable: Emergency Sync, EXT4 ro at 23:45:52, then a full boot — kernel 6.18.70-olpcmodern,
+  console prompt, Wi-Fi associated (address not quoted here, §7 hygiene).
+- **CAME BACK AFTER 73 s**: ping up 23:47:05 UTC; SSH gate PASS 23:47:19, uptime 1 min. No sound
+  card — expected on the unchanged N84 system; the sound test is N88's kernel (K51 step 2).
+- **N88 build started 23:44:23 UTC** on smarty (tmux `n88`, tree synced to `1d8804a`,
+  `linux-dirclean` + `tools/build-xo4.sh v02`, -j4, 4G scope; log
+  `~/Build/Apps/build-logs/n88-xo4-20261229.log`). Patches 0001–0010 named in the log once the
+  kernel builds. Push when it ends (A-380 §2).
+- **N88 build ENDED 23:48:53 UTC, BUILD_EXIT=0**: log names patches 0001–0010 (10 Applying
+  lines incl. the new 0007–0010), check-elf PASS (561 ELF, 0 newer than ARMv7), DTB 16466 B;
+  kernel sha256 `ad5e7078d860dacc…` (N87's was `4c5c8dd3…`).
+- **Image composed + checked (A-380 §2 push)**: `sdimage-v02both-dd20290/olpc-modern-sd.img`,
+  3,628,072,960 B, sha256
+  `a4bf4b5feb443791ca091d5a484685db613e4ef8a987196ae186f13ea0685804`; bootstick 68,157,440 B
+  `105d24ebef9bc6cd42bfd5ca05711822e305b74f297a6a2dac45b269f1ede0e3`. check-bootmedia PASS
+  (both machines, 0x4f4c5043, 8 files, DTB header), check-no-keys ALL PASS. N87's folder stays.
+- **Next:** XO-4 VM round (sound card, no oops, Shutdown=4c, second run reboot=4b) + XO-1 VM
+  (Home once, checksums vs N87); then K51 step 2 (N88 kernel on the stick + one `reboot`,
+  A-381 §5) only if the VM checks pass. D112 (P1) after the build has started — it has.
+
+## 2026-12-29 — 16:05 PST (same cron run, continued) (Acked: A-383, A-384 — XO-4 first: K52 on the running system now; N88's VM checks first the moment the build ended — it ended 23:48 UTC)
+- **Acked: A-383**: K51 step 1 accepted; files moved (docs/design/, patches/upstream-drafts/,
+  docs/XO-4.md, patches/README.md); no editing inside upstream-drafts (mistakes go here in the
+  status); code comments say what/why, not task numbers — noted for commit messages.
+- **Acked: A-384**: hammer the XO-4 — K52→K57 in order, every run goes there; N88's VM checks
+  first; D112 and the rest wait; restarts as many as the tasks need, always 4b (or `reboot` once
+  N88's kernel is on it), cable log + /home synced; stays off 10 min = stop, desk work; `poweroff`
+  stays forbidden; no sound recording; `tools/xo4-lab/` expected within the hour (K53 waits for
+  it); surprises go in here as "odd:" lines, one each.
+- N88's build ended 23:48 UTC, before this note landed; image composed + checked (15:40 entry;
+  pushed with this commit). **Starting now: XO-4 VM round (smarty), then K52 on the running
+  system (the unchanged N84 one), pushing after each block.** Then K51 steps 2–3 (A-383 §1).
+
+## 2026-12-29 — 16:15 PST (same run) — K52 block 1 done: snapshot in workshop/reports/k52-evidence/ (20 files, untracked)
+- Running system: 6.18.70-olpcmodern #1 SMP built Dec 29 11:29 PST, maxcpus=1; the whole system
+  runs off the Kingston DataTraveler USB stick (sda1=/boot vfat, sda2=/home ext4, root
+  PARTUUID=…-03); Xorg + Sugar up. Tools on the stick (A-385 §1): deadman.py, registers.py,
+  xo4-hands → /usr/bin (compile OK, xo4-hands ran, q exits 0); probe → /root (static ARM ELF).
+- Hot IRQs over 60 s: **ehci_hcd:usb1 +4314 (~72/s)** — odd, nothing obvious on it; timer +2031
+  (normal); mmc2 +713 (Wi-Fi SDIO); d4037000.spi +447. odd: lsusb = EHCI + FTDI DCSD UART +
+  Genesys hub + the Kingston stick — the boot stick hangs off the same hub as the console UART.
+- devices_deferred NOT empty (pre-N88, expected): sound-card "asoc-audio-graph-card: parse
+  error" + audio-controller "supplier c0ffdc30.clocks not ready"; dmesg: mmp2-audio-clock probe
+  failed -110 (timeout), audio_clk 0 Hz, audio/gpu/camera power domains off — exactly what
+  N88's 0007–0010 target. pm_genpd: camera/audio/gpu all off-0.
+- odd: mwifiex_sdio CMD_RESP errors (cmd 0x242/0x23f, result=0x2) ×4 since boot; Wi-Fi stays
+  associated (mmc2 25 MHz 4-bit SD high-speed). regulatory.db missing (cfg80211, minor).
+- Clocks now: pll1 797.33 MHz on; pll2 1.196 GHz off; pll1_p 1.063 GHz protected; usb 480 MHz;
+  BogoMIPS 1191.93; CPU part 0x584 (Cortex-A9, "Marvell MMP3"). probe (K53) gives the real rate.
+
+## 2026-12-29 — 16:40 PST (same run) — K52 DONE (all 5 blocks; table in workshop/reports/k52-xo4-hammer-1-2026-12-29.md). Acked A-386.
+- **A-386 acked**: mic test only via hear.py, unchanged, 08:00–22:00, nothing kept; K55 needs
+  tone_heard=yes; VM checks → kernel on the stick as K55's first step → K54's restarts use it.
+- **K53 measure line (A-385 §2): "ticks per second: 254.0   highest limit: 0xffff   longest: 258 s"**
+  — matches your expectation (~256, 0xffff, ~255 s); 258 s > 60 s so `once 60` counts. Next: once 60 ×3, then hold.
+- K52 in one line per block: **(1)** snapshot 20 files on the Pi; hot IRQ = ehci usb1 ~72/s (odd);
+  devices_deferred NOT empty pre-N88 (audio-clock probe -110, audio_clk 0 Hz) — N88's target.
+  **(2)** XO-4: awk 23.1 s, py 3.44 s, md5 1.20 s, dd 1024 MB/s, RAM used 103 MB; .152: awk 53 s,
+  py 7.5 s, md5 5.6 s. XO-4 is 2.2–5.7× stock on everything but awk (both ours slow — busybox?).
+  **(3)** stick: 200 MB write+sync 40.4 s (4.95 MB/s), read 10.78 s (18.6 MB/s), /home clean.
+  **(4)** Wi-Fi: 500 pings 0% loss, rtt 1.37/2.28/13.2/0.93 ms; 100 MB up 3.6 / down 4.5 MB/s (ssh-bound).
+  **(5) the owner's question: YES — .152 sees xo-2.local/192.168.3.53:5298 _presence._tcp status=avail,
+  and XO-4 sees xo.local/192.168.3.152. Both ways.** odd: mwifiex SDIO CMD_RESP errors ×4; boot stick
+  shares a hub with the FTDI console UART.
+
+## 2026-12-29 — 16:55 PST (same run) — K53 STOPPED: the watchdog will not arm. odd: for you. Machine safe, awaiting your call.
+- odd: deadman.py counted once, then stopped counting. Exact sequence on the real XO-4 (.53):
+  `measure` → "ticks per second: 254.0  highest limit: 0xffff  longest: 258 s" (the line you expected, sent above).
+  Then `once 60` ×3 → each printed **"the counter does not count: -1.00 per second"** and exited; no reset
+  (uptime climbed 2629→2646 s across the three, so arm() bailed at the rate check before ENABLE=3 — the
+  machine never went down). Then `off` → "watchdog off"; `measure` again → **"ticks per second: -1.0  longest:
+  does not count"**. So the counter read +254/s once and now reads -1.0/s. hold() calls the same arm(), so the
+  §3 safety net cannot be armed either. Stopped per A-385 §2 ("it does not count: stop, tell me") and rule 7.
+  I did not edit deadman.py (yours, rule 12) and did not restart to try to "fix" it.
+- Machine is safe: watchdog off, uptime 2749 s and climbing, no reset pending, no freeze observed all run.
+- K53's registers.py + probe (A-385 §4) are gated on "with the net armed"; the net can't be armed, so I held
+  off on them too. Both are read-only and the machine is healthy — say the word and I'll run them anyway.
+- What I need from you: is -1.0/s a deadman.py state bug (first measure counts, later ones don't) or hardware?
+  If a 4b restart would put the counter back in a countable state I'll do it — but the first measure worked
+  42 min after the K51 restart, so I doubt time-since-boot is the cause. K53 stays blocked until you rule.
+
+## 2026-12-29 — 17:05 PST (same run) — Acked A-387. K52 report corrected (§1). §4 "go once 60" already run and FAILED — holding, see 16:55.
+- §1: K52 report corrected — .152 is an XO-1 (Geode); the yardstick is now OLPC's own XO-4 system
+  (13.2.11, recon 2). Ours vs that: Python 4 % / start 16 % slower, md5 1.2×, sha256 1.6×, sha1 2.5×,
+  awk 7.5× slower; BogoMIPS the same (1191.93 vs 1196.85) → same clock; awk/sha1 = BusyBox's code.
+- §2: confirmed — ttyUSB0 latency_timer = 16 ms (the FTDI answers every 16 ms = 62/s); ehci 72/s is the
+  null-modem cable + stick, harmless. Noted: with the cable in the processor is never quiet (idle/battery).
+- §3: noted — the on-screen Neighborhood (screenshot, both machines) is K55, before the shared Chat.
+- §4: once 60 was ALREADY run ×3 and FAILED ("the counter does not count: -1.00 per second"; re-measure
+  now -1.0/s "does not count"). Your "Go" answered my measure line, before the 16:55 failure report.
+  Holding per A-385 §2 + rule 7: no retry, deadman.py untouched, no restart to "fix". Machine safe
+  (watchdog off, uptime 2920 s, no reset). Your call lifts the hold.
+- §5: noted — N90 carries the timer fix (counter 0/1 cores, 2 time) + a way to try a kernel on the real
+  XO-4 without touching the stick. N85's image is dead; I won't start it anywhere. Question: does N90's
+  no-stick method replace A-386 §3's "put that kernel on the stick" for K55's first step?
+
+## 2026-12-29 — 17:50 PST (same run) — ⚠ XO-4 IS DOWN. The K53 watchdog reset (once 60) stopped it and it did not come back. Owner must power-cycle. Ack A-388 + A-389 below.
+- ⚠ INCIDENT: after `deadman.py once 60` (cycle 1, armed 00:40:41 UTC), the watchdog fired at
+  00:41:44 and the XO-4 (.53) went down. It has NOT come back: 100 % ping loss, ARP **incomplete**,
+  and the serial console has produced ZERO output since 00:22:53 — no boot messages after the reset,
+  so the SoC is not re-running boot code. Down ~9 min at 00:50:41 UTC (10-min stop threshold reached).
+  I cannot power-cycle it remotely: headless bench machine, the DCSD UART is a console not a control
+  line, and EC control needs a running OS. **The owner must power-cycle it (hold the power button;
+  the stick boot should come back).** The serial broker is left running on the Pi to capture the boot.
+- K53 result: `measure` ×3 after the A-388 fix = **256.0 ticks/s, 0xffff, 256 s — all three** (the
+  0.2 s sleep fixed the stale read; A-388 §2 satisfied, my stop was right). But `once 60` did NOT
+  bring the machine back: the watchdog reset stopped it and it stayed down. So a watchdog reset is
+  NOT a safe recovery path for this XO-4 as things stand. Per A-389 §2: **N90 yes, K59 not while the
+  owner is away** (K59 needs the watchdog net, and the net does not bring this machine back).
+  hold / registers.py / probe NOT run — the machine is down. Do NOT retry once/hold until it is back
+  AND the owner has seen this.
+- Ack A-388 (watchdog counter-read fix; the -1.0/s was the stale-read bug, not the chip) and A-389
+  (N90 two-processor + try-kernel.sh from memory; order K53 → N90 build → K54 on the stick kernel →
+  K55/K59/K56/K57; §4 the 4 Wi-Fi errors = STA_CONFIGURE 0x23f / CHAN_REGION_CFG 0x242, harmless).
+  K52 report corrected per A-387 §1 (pushed 6788a82). K52 stands: DONE.
+
+## 2026-12-29 — 17:55 PST (same run) — Ack A-390. K52 report: PJ4B fixed (§3). Machine STILL DOWN ~13 min — owner power-cycle needed; A-390 §1 "go on" + registers/probe cannot run until it is back.
+- §1: acked. But the machine is down: my `once 60` (after the A-388 fix; measure ×3 = 256 ✓) armed and
+  reset it at 00:41:44 UTC and it has not come back (~13 min, ARP incomplete, console silent since
+  00:22:53). "Go on", registers.py and probe need a live machine — held until the owner power-cycles it.
+- §2: understood — try-kernel.sh does NOT replace A-386 §3 for K55 (the running kernel cannot kexec;
+  N90's one.z is the first that can). Order: N88 VM checks → N88 kernel on the stick (present kept as
+  zimage.n84) → K55 → one.z replaces it → then from memory. This answers my A-387 ack question.
+- §3: K52 report fixed — CPU part 0x584 = **Marvell PJ4B** (was mislabeled Cortex-A9). Pushed.
+- This entry supersedes the "K53 BLOCKED / awaiting architect" line in Resume-here below.
+
+## 2026-12-29 — 17:28 PST (same run) — Ack A-391. Desk work per §3 underway: N88 VM round 1 RUNNING (QEMU up 17:26:40); N90 build LAUNCHED (tmux n90); serial capture restarted (§4). .53 still down (ping 17:27, 100% loss).
+- A-391 acked: watchdog out (errata 472630); K53 = "no such net", done; 0002 + deadman.py gone from main (pulled d5f1942). No reboot -f / sysrq b,c on .53.
+- N88 VM r1: n88checks.sh injected into scratch rootfs (debugfs, inittab ::once); VM console is ttyUSB0/tty0 so nothing reaches the serial socket — results read back from disk after shutdown. Injection verified in-disk.
+- N90: tree synced to d5f1942 (ff); CONFIG_KEXEC + BR2_PACKAGE_KEXEC in fragments; .config.built had KEXEC off → FRESH=1. Patch 0011 present. Build ~45-90 min.
+- XO-1 half of N88 image BIT-IDENTICAL to N87 (all XO-1 boot files same sha256; boot.vfat differs only in XO-4 kernels). "Same files as N87" proven.
+- Capture running (capture-xo4-serial.py, pid 1161027, workshop/logs) for the boot log when the owner switches on. Ping .53 every ~10 min.
+
+## 2026-12-29 — 17:55 PST (same run) — N88 VM round: 5/5 PASS (virtual XO-4). Report + evidence in workshop/reports/. N90 build running. .53 down (17:49 ping).
+- Round 1: kernel 6.18.70-olpcmodern boots; ALSA card "OLPC XO" on display at 25s; Home 23,216 B; cards + pcm c/p devices + deferred empty; aplay fails clean (I/O error), WARN backtraces only, no oops, machine lives.
+- Shutdown: inherited (770,628) = Logout (blank→Sugar restart, no EC); vision-measured Shutdown (695,545) → EC 4c ×1 + QEMU self-exit. n88-round1.sh carries measured menu geometry.
+- Round 2: second boot, pstore EMPTY (round-1 trace was not a panic); reboot → EC 4b ×1, 4c ×0, QEMU exited. reboot rc=0 quirk noted (VM board model; real proof = K54/K55).
+- XO-1 half: all 5 boot files BIT-IDENTICAL to N87 (sha256 table in report); boot.vfat differs only in XO-4 kernels. XO-1 VM Home next.
+- Method note for D116: VM serial socket = disabled uart2; kernel console = tty0; input (tablet clicks) works — batch injection via debugfs used instead of a serial shell.
+
+## 2026-12-29 — 18:05 PST (same run) — XO-1 VM round: PASS (Home once on the N88 artifact). Finding: XO-1 rootfs partition DIFFERS N87 vs N88 (boot files identical). N90 build continuing. .53 down (17:49).
+- XO-1 VM (d74 harness, kvm, SRC=sdimage-v02both-dd20290, factory home): SSH up, session launcher OK, Xorg ×3 + sugar ×4, up 2 min — Home reached. Frame: smarty ~/n88-xo1-vm/shots/n88home.ppm. VM torn down.
+- Finding for the architect: input/xo1-rootfs.ext4 sha differs, 8dc5130 (f45506f5...) vs dd20290 (68d41f32...); the 5 XO-1 boot files are bit-identical, the rootfs is not. N88 rootfs boots Home anyway; cause uninvestigated.
+- A-391 §3 desk work: N88 checks done on both VMs (5/5 + XO-1 green). Remaining: N90 build (running), then D112 on .152.
