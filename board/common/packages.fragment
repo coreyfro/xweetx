@@ -46,6 +46,12 @@ BR2_PACKAGE_UTIL_LINUX_ZRAMCTL=y
 # fstab uses LABEL=; BusyBox mount here cannot resolve labels (found in QEMU test)
 BR2_PACKAGE_UTIL_LINUX_LIBBLKID=y
 BR2_PACKAGE_UTIL_LINUX_MOUNT=y
+# /home grows to fill the card at the first start (S01growhome): sfdisk writes the new size, partx tells the running
+# kernel. sfdisk only comes with BINARIES; partx needs its own line, util-linux.mk turns it off otherwise.
+BR2_PACKAGE_UTIL_LINUX_BINARIES=y
+BR2_PACKAGE_UTIL_LINUX_PARTX=y
+# start another kernel from memory: kernel tests, and later a rescue kernel
+BR2_PACKAGE_KEXEC=y
 BR2_PACKAGE_HTOP=y
 BR2_PACKAGE_DROPBEAR=y
 # time: the XO-1's clock booted in 2013; chrony handles laptops that come and go from networks
@@ -71,6 +77,11 @@ BR2_PACKAGE_WPA_SUPPLICANT_DBUS=y
 BR2_PACKAGE_IWD=y
 BR2_PACKAGE_IW=y
 BR2_PACKAGE_LINUX_FIRMWARE=y
+# Wi-Fi: the files of both XOs in both images. The kernel loads what it needs from the card, nothing is ever flashed.
+# XO-1 (two drivers: usb8xxx and libertas_tf_usb), XO-4
+BR2_PACKAGE_LINUX_FIRMWARE_LIBERTAS_USB8388_OLPC=y
+BR2_PACKAGE_LINUX_FIRMWARE_LIBERTAS_USB_THINFIRM=y
+BR2_PACKAGE_LINUX_FIRMWARE_MWIFIEX_SD8787=y
 
 # ---- power / audio
 BR2_PACKAGE_UPOWER=y

@@ -10,6 +10,14 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** On again since 12-29 21:00 PST (A-396).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-400 (2026-12-30 ~06:50 UTC, 22:50 PST): **1. THE OWNER WILL REPLACE THE REPO'S HISTORY. 2. SAME SOFTWARE ON BOTH XOS.** Ack as "A-400".
+# > 1. **History.** It holds the home router's address, other devices' addresses and one serial number. The owner runs `tools/privacy/rewrite-history.sh` (never you). All branches and the tag `v0.1` get new ids; files stay the same. Nothing to stop. You will see "(forced update)" at a `git fetch` or pull:
+# >    - Your usual `git pull --rebase` is right (tested, also with a commit of yours not yet pushed). **Never a plain `git pull` or merge**: it would bring the old history back.
+# >    - Other checkouts (smarty): no changed files, then `git fetch origin && git reset --hard origin/main`. Never push an old branch or worktree. If the push check refuses: stop, tell me, don't go around it.
+# >    - Names of folders and images (`…-46b3107`, `…-8595f162`, `…-dd20290`) stay as they are.
+# > 2. **Parity (owner's question tonight).** My ruling in A-394 §4 is replaced: also what only one XO uses goes into both. `kexec`, `sfdisk`, `partx` and all Wi-Fi files are in the shared list. New `scripts/compare-images.py` compares the finished systems: **N94**. N92 is shorter now.
+# > 3. N90's image and tests stay valid as they are. No new build for this before N94.
+#
 # > Architect note A-399 (2026-12-30 ~06:30 UTC, 22:30 PST): **NEW N93: A PRETEND FINGER, ON THE VIRTUAL XO-4.** Ack as "A-399".
 # > No hurry, nothing to stop: it runs beside K54 and K57 on smarty, before N90's rest. `tools/xo4-lab/finger` makes a touchscreen with the zForce's properties and taps. Taps open things there: then the fault is in what the real touchscreen sends, and `xo4-hands` will show it. They don't: then we can find and mend it without the real machine. Steps in the row.
 #

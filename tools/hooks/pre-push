@@ -6,6 +6,7 @@
 # Allowed in author and committer: GitHub no-reply addresses, the assistant's no-reply address, and *local names.
 z=0000000000000000000000000000000000000000
 sh scripts/mkdefconfig.sh --check >&2 || exit 1
+sh scripts/check-parity.sh >&2 || exit 1
 while read -r lref lsha rref rsha; do
     [ "$lsha" = "$z" ] && continue            # deleting a branch publishes nothing
     bad=$(git log --format='%ae%n%ce' "$lsha" | sort -u |

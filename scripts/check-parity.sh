@@ -1,9 +1,10 @@
 #!/bin/sh
-# Board fragments may only carry hardware-specific options. Anything else
-# belongs in board/common/packages.fragment so both XOs get it.
+# Both XOs get the same software (owner, 2026-12-29), also what only one of them uses: a program that finds nothing
+# to do costs a little space, a missing one costs a search. Board fragments may only choose the processor, the kernel
+# and the graphics driver. scripts/compare-images.py checks the finished images.
 set -eu
 cd "$(dirname "$0")/.."
-allowed='^(BR2_i386|BR2_x86_|BR2_arm=|BR2_pj4|BR2_ARM_|BR2_LINUX_KERNEL_|BR2_PACKAGE_XDRIVER_XF86_VIDEO_|BR2_PACKAGE_LINUX_FIRMWARE_|BR2_PACKAGE_KEXEC=)'
+allowed='^(BR2_i386|BR2_x86_|BR2_arm=|BR2_pj4|BR2_ARM_|BR2_LINUX_KERNEL_|BR2_PACKAGE_XDRIVER_XF86_VIDEO_)'
 rc=0
 for f in board/*/board.fragment; do
     bad=$(grep -E '^BR2_' "$f" | grep -vE "$allowed" || true)
