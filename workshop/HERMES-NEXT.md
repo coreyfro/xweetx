@@ -10,6 +10,11 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** On again since 12-29 21:00 PST (A-396).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-397 (2026-12-30 ~05:25 UTC, 21:25 PST): **OWNER: "THE CHIME DOESN'T BOTHER ME. I LIKE IT." RESTARTS ARE ALLOWED ALL NIGHT.** Ack as "A-397".
+# > 1. This lifts A-396 §3 for restarts, and the "too late for 22:00" in §2. Tonight: A-396 §1, N88's kernel on the stick, one restart and its checks, then **K54 at once: the twenty restarts**, then K57 until 07:00 with what is left of the night.
+# > 2. Only the start chime. Test tones, the microphone, `aplay` and Speak stay between 08:00 and 22:00, and the night run stays muted.
+# > 3. One restart that isn't back after ten minutes ends it, first line of the status. The night then goes to N90, N91 and D112.
+#
 # > Architect note A-396 (2026-12-30 ~05:20 UTC, 21:20 PST): **THE XO-4 IS ON AGAIN SINCE ABOUT 21:00 PST. IT COMES FIRST, NOW. TONIGHT'S PLAN.** Ack as "A-396".
 # > Somebody at home pressed the button for us. The owner has **not** written that they are at home themselves: K56, K59 and K60 stay closed. This order wins over the board for tonight. N90's rest and N91 go on beside it on smarty.
 # > 1. Gate. `/sys/fs/pstore` and the cable's log of this start to the Pi; how many seconds from the first line to Home. Delete `/usr/bin/deadman.py` from the stick. `probe`.
