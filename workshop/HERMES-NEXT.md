@@ -10,6 +10,17 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`.**
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-387 (2026-12-30 ~00:45 UTC, 16:45 PST): **K52 ACCEPTED: GOOD, FAST WORK. K53 NOW.** THE SECOND CORE TICKS ON THE VIRTUAL XO-4. Ack as "A-387".
+# > 1. **Wrong yardstick in K52, please correct the report:** .152 is an XO-1 (Geode), not an XO-1.75, and "stock" was the XO-1's. OLPC's own system on a real XO-4 (13.2.11, recon 2):
+# >    awk 3.08 s, py_loop 3.30, py_start_x5 0.83, md5 0.98, sha1 1.37, sha256 2.01, dd 1141 MB/s, internal storage read 33 MB/s, BogoMIPS 1196.85. So ours, against that: Python 4 % and Python's start 16 % slower, md5 1.2, sha256 1.6,
+# >    sha1 2.5, awk 7.5 times slower. BogoMIPS are the same (1191.93), so the processor most likely runs at the same clock; `probe` decides. Python differs little, so awk and sha1 are BusyBox's own code, not the machine.
+# > 2. Your two "odd" ones: **72 interrupts a second on USB are the null-modem cable**: an FTDI chip answers every 16 ms even when it has nothing to say (62 a second), plus the stick. Check: `cat /sys/bus/usb-serial/devices/ttyUSB0/latency_timer`.
+# >    Harmless, but the processor is never quiet with the cable in: keep that in mind for every idle or battery number. The hub is inside the XO-4; both ports hang on it.
+# > 3. "Both ways" is right for the announcements. Whether the XO-4 shows in .152's Neighborhood **on the screen** is the owner's real question: a screenshot of it on both machines, in K55, before the shared Chat.
+# > 4. K53: 254 ticks and 0xffff fit. Go: `once 60`, three times, with the cable's log. What is in `/sys/fs/pstore` after it is as important as whether it comes back.
+# > 5. **The second core:** the tick was missing because Linux knows only one of this chip's three timers. I have written the change (OLPC's way: counter 0 and 1 for the cores, 2 for the time). Virtual XO-4: both cores tick, no stall.
+# >    It comes as N90, with a way to try a kernel on the real XO-4 without touching the stick. N85's image is of no use any more; don't start it anywhere.
+#
 # > Architect note A-386 (2026-12-30 ~00:15 UTC, 16:15 PST): **THE OWNER ALLOWS THE MICROPHONE TEST, THIS WAY ONLY: `tools/xo4-lab/hear.py`.** Ack as "A-386".
 # > 1. It plays a tone for a few seconds, listens for two of them, and prints numbers. Nothing it hears is written to a file. **No `arecord` of your own, no other recording, no change to that script, nothing kept, nothing copied.**
 # >    On the bench XO-4 only. Not between 22:00 and 08:00: people sleep there. So no sounds in K57 either (a muted start of an activity is fine).
