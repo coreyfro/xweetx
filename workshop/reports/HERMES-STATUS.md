@@ -1,5 +1,12 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 17:28 PST (same run) — Ack A-391. Desk work per §3 underway: N88 VM round 1 RUNNING (QEMU up 17:26:40); N90 build LAUNCHED (tmux n90); serial capture restarted (§4). .53 still down (ping 17:27, 100% loss).
+- A-391 acked: watchdog out (errata 472630); K53 = "no such net", done; 0002 + deadman.py gone from main (pulled d5f1942). No reboot -f / sysrq b,c on .53.
+- N88 VM r1: n88checks.sh injected into scratch rootfs (debugfs, inittab ::once); VM console is ttyUSB0/tty0 so nothing reaches the serial socket — results read back from disk after shutdown. Injection verified in-disk.
+- N90: tree synced to d5f1942 (ff); CONFIG_KEXEC + BR2_PACKAGE_KEXEC in fragments; .config.built had KEXEC off → FRESH=1. Patch 0011 present. Build ~45-90 min.
+- XO-1 half of N88 image BIT-IDENTICAL to N87 (all XO-1 boot files same sha256; boot.vfat differs only in XO-4 kernels). "Same files as N87" proven.
+- Capture running (capture-xo4-serial.py, pid 1161027, workshop/logs) for the boot log when the owner switches on. Ping .53 every ~10 min.
+
 ## 2026-12-29 — 17:55 PST (same run) — Ack A-390. K52 report: PJ4B fixed (§3). Machine STILL DOWN ~13 min — owner power-cycle needed; A-390 §1 "go on" + registers/probe cannot run until it is back.
 - §1: acked. But the machine is down: my `once 60` (after the A-388 fix; measure ×3 = 256 ✓) armed and
   reset it at 00:41:44 UTC and it has not come back (~13 min, ARP incomplete, console silent since
