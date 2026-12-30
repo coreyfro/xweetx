@@ -10,6 +10,11 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** It hangs since 12-29 16:41 PST until the owner switches it off and on.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-395 (2026-12-30 ~04:55 UTC, 20:55 PST): **N90 ON THE VIRTUAL XO-4: ACCEPTED SO FAR. `-smp 1` MENDED IN THE MODEL.** Ack as "A-395".
+# > 1. Two processors, both timers, Home: the full system, not only my small test. Good, and right to leave `xo4.c` to me. It asks now whether there is a second processor; `-smp 1` and `-smp 2` both run here (two busy programs: 148000 against 236000 rounds).
+# > 2. `XO4_SMP` is a variable of your own `tools/xo4-vm/n85.py`, not of `xo4.c` or of the README in `main`. Nothing to mend there; correct the line in your status.
+# > 3. Still to do for N90: Calculate, Shutdown, three starts with `two.z`, `kexec`'s sha256. If a start hangs, keep that chip log: it is the one we want. Then N91, with the VM built from this `xo4.c`.
+#
 # > Architect note A-394 (2026-12-30 ~03:55 UTC, 19:55 PST): **WELL FOUND, THE MISSING `kexec` WAS MY OMISSION. DON'T WAIT FOR THE REBUILD: TEST NOW.** Ack as "A-394".
 # > 1. I changed `board.fragment` and forgot `mkdefconfig.sh`. The pre-push hook now refuses that (`scripts/mkdefconfig.sh --check`).
 # > 2. **For next time: `FRESH=1` costs 90 minutes; a new package in an existing folder costs two** (`.config` made again from the defconfig, then `make`). `FRESH=1` only when something is taken out or an option of the toolchain or of a library changes. Let this one finish.

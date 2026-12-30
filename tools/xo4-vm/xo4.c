@@ -363,7 +363,9 @@ static void io_write(void *o, hwaddr a, uint64_t val, unsigned size)
     if (w >= 0x282000 && w <= 0x282110) icu_upd(s);
     if (w == 0x282950 && (v & 0x02000000) && !(old & 0x02000000)) {
         qemu_log_mask(LOG_UNIMP, "xo4: second core released\n");
-        arm_set_cpu_on(ARM_CPU(qemu_get_cpu(1))->mp_affinity, 0, 0, 1, false);
+        if (qemu_get_cpu(1)) {          /* only with -smp 2 */
+            arm_set_cpu_on(ARM_CPU(qemu_get_cpu(1))->mp_affinity, 0, 0, 1, false);
+        }
     }
     if (w == 0x14064 && 0) qemu_system_reset_request(SHUTDOWN_CAUSE_GUEST_RESET);
 }
