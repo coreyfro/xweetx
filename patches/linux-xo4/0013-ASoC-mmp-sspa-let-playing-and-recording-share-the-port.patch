@@ -1,0 +1,54 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH] ASoC: mmp-sspa: let playing and recording share the port
+
+Both directions of the port share one clock and one set of settings. Three
+things go wrong when a program plays while another one records:
+
+ - mmp_sspa_open() writes the settings of both directions. If the other one
+   is open but not started yet, it loses the word size and the frame length
+   that hw_params() gave it. If it is running, the open fails with -EBUSY.
+ - Nothing tells ALSA that both need the same rate and sample size, so the
+   second stream changes the clock under the first one.
+ - With one channel, the bit clock is set for one word in a frame, but the
+   port always sends two (SSPA_CTL_XPH). The sound chip then gets 24000
+   frames per second instead of 48000. (On the XO-4: 768 kHz, not 1536.)
+
+Leave the port alone if it is in use, declare the symmetry, and ask for two
+channels; ALSA's plug layer makes them out of one.
+
+---
+--- a/sound/soc/pxa/mmp-sspa.c
++++ b/sound/soc/pxa/mmp-sspa.c
+@@ -352,17 +352,19 @@ static const struct snd_soc_dai_ops mmp_
+ 
+ static struct snd_soc_dai_driver mmp_sspa_dai = {
+ 	.playback = {
+-		.channels_min = 1,
++		.channels_min = 2,
+ 		.channels_max = 128,
+ 		.rates = MMP_SSPA_RATES,
+ 		.formats = MMP_SSPA_FORMATS,
+ 	},
+ 	.capture = {
+-		.channels_min = 1,
++		.channels_min = 2,
+ 		.channels_max = 2,
+ 		.rates = MMP_SSPA_RATES,
+ 		.formats = MMP_SSPA_FORMATS,
+ 	},
++	.symmetric_rate = 1,
++	.symmetric_sample_bits = 1,
+ 	.ops = &mmp_sspa_dai_ops,
+ };
+ 
+@@ -418,6 +420,10 @@ static int mmp_sspa_open(struct snd_soc_
+ 
+ 	pm_runtime_get_sync(component->dev);
+ 
++	/* The other direction is open and has its settings: keep them */
++	if (snd_soc_component_active(component))
++		return 0;
++
+ 	/* we can only change the settings if the port is not in use */
+ 	if ((__raw_readl(sspa->tx_base + SSPA_SP) & SSPA_SP_S_EN) ||
+ 	    (__raw_readl(sspa->rx_base + SSPA_SP) & SSPA_SP_S_EN)) {

@@ -2,13 +2,26 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-29, 18:15 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-30, 10:55 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2, the XO-4 first. Done: N83 to N88, K50 to K53, D114, D116, D117, D124. **N88 (one card for both XOs, sound, `reboot`) is good on both virtual machines.** Next: N90, N91; on the real XO-4, once it is on again: K55, K54, K57, and with the owner at home K59, K60, K56. Then D112, N67, N82.
-# - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4 now** (A-373); for .152: network and camera only.
-# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** On again since 12-29 21:00 PST (A-396).
+# - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-409), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
+# - **The XO-4 waits for the owner's hands test (`su`, `xo4-hands`).** Until "hands done": no restart, no new kernel, nothing on its screen (A-408). 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`, never the chip's watchdog.
+# - .152 is free, on v0.1.1, in English. Its network drops now and then. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
+# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-409 (2026-12-30 ~18:55 UTC, 10:55 PST): **SOUND: MY TEST WAS WRONG, AND THE DRIVER HAS A FAULT.** Ack as "A-409".
+# > 1. Good that you stopped and sent the list. Touch facts of A-407 §5: accepted.
+# > 2. **It isn't `set_sysclk -22`.** Same line as in A-386: Linux sets the clock to 0 when a sound ends, the chip refuses 0. Please don't blame it again, and don't change clocks in the device tree.
+# > 3. **What I found by reading the code (not yet proven on the machine):** `hear.py` asked for one channel. The driver then sets the bit clock to 768 kHz, but the port always sends two channels and needs 1536. Your own `clk_summary` showed 768. And opening the microphone sets up the port again, also for the sound that is about to play. So the four "no" say nothing about the speaker.
+# > 4. **New `hear.py` in `main`** (same rules: two seconds, only during its own tone, numbers only). It opens both directions first and uses two channels, so it works with the kernel that is there. Copy it to the XO.
+# > 5. **Now, without a sound:** why was PCM 0? `S40xo-mixer` sets 204, then Sugar puts back its own saved volume. As Sugar's user: `gsettings get org.sugarlabs.sound volume` and `... mute`; and the date of the new `S40xo-mixer` on the stick against the last start. If the saved volume is 0: say so, don't change it.
+# > 6. **After 13:00 PST** (the owner is asleep near the machine until then; no tones before), only if `xo4-hands` doesn't run: PCM at 204, then `hear.py` three times, all lines into the report. While one more plays, from a second login: `grep -E "sspa|audio|i2s" /sys/kernel/debug/clk/clk_summary` and `cat /proc/asound/card0/pcm0p/sub0/{status,hw_params}`. Then stop; whatever comes out, I read it first.
+# >    - `tone_took` near 3 s and "yes": sound works, go on with K55's five files.
+# >    - 1.5 or 6 s: the clock is wrong. "no" with a loudest sample above 0: the microphone lives, the way to the speaker doesn't. All 0: the recording side.
+# > 7. **N95 is new:** the driver's fix is `patches/linux-xo4/0013`. Kernel only, for the virtual XO-4. It doesn't go on the real one before a note says so.
+# > 8. X7 stays blocked and don't use Q7C07 in its place: another firmware, another machine tree. N49 next, as planned.
 #
 # > Architect note A-408 (2026-12-30 ~17:55 UTC, 09:55 PST): **N67 ACCEPTED. N49: FIVE NOW. THE XO-4 CAREFULLY SHARED.** Ack as "A-408".
 # > 1. **N67: very good.** 80 of 80, each activity clearly faster, same boot, same zygote. Claim: "about one second less per start (11 %) than with the Python client, on a real XO-1". The C client is already in `package/sugar-zygote`, so it needs no step of its own; the next v0.2 image has it.

@@ -3,20 +3,22 @@
 Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entries: [12-24 to 12-28](history/owner-log-2026-12-24-to-12-28.md),
 [before that](history/owner-log-2026-11-07-to-12-27.md).
 
-## Where we are (2026-12-29)
+## Where we are (2026-12-30)
 
 | | State |
 |---|---|
 | **v0.1** | Published 12-24. No problems reported on GitHub. |
 | **v0.1.1** (Sugar in its own languages, settings pages that open) | Finished. The update passed on the real XO-1 (12-28). **Next: your look at a fresh card, then publishing** ([`OWNER-TODO.md`](OWNER-TODO.md)). |
 | **v0.2 on the XO-1** (faster starts, sharing, the XO's own keys) | The first test image passed all nine checks on a virtual XO. Next: a real XO-1. |
-| **v0.2 on the XO-4** | **Runs on the real one**: Sugar, Wi-Fi, keyboard. Sound and restart come with the next image (N88): built, good on both virtual machines, not yet on the real one. Details: [`../docs/XO-4.md`](../docs/XO-4.md). |
-| **One SD card for both** | N88, with sound: good on both virtual machines. |
+| **v0.2 on the XO-4** | **Runs on the real one**: Sugar, Wi-Fi, keyboard, `reboot` (20 of 20). The touchscreen moves the pointer but doesn't click yet. Sound: not proven. **Next: your ten minutes with `xo4-hands`.** Details: [`../docs/XO-4.md`](../docs/XO-4.md). |
+| **One SD card for both** | N88: good on both virtual machines; its kernel runs on the real XO-4. |
 | **Fixes for others** (Linux, Sugar) | One for Linux and eight for Sugar are ready for you to send, one at a time: [`../patches/upstream-drafts/README.md`](../patches/upstream-drafts/README.md). |
 | **Original OS against ours, filmed** | Waits for the bench camera. |
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-30, 10:55 PST: is the XO-4 silent? Not known yet.** Our test heard nothing four times, but the test was wrong: it fed the sound chip at half speed. It is rewritten, and a fault in Linux's sound driver has a
+  fix, compiled but not tried yet (N95). Hermes tests again after 13:00, so nothing beeps while you sleep. Your ears in `xo4-hands` tell just as much.
 - **12-30, 08:53 PST: activities start about a second sooner still on the real XO-1** (.152): 7.4 instead of 8.4 seconds, 80 starts, with the new small launcher (N67). It is part of the next v0.2 image.
 - **12-30, 07:34 PST: the XO-4 is ready for your hands test** ([`OWNER-TODO.md`](OWNER-TODO.md)). It ran through the night without a restart, but most of the night's log was lost, so the endurance test is repeated.
 - **12-30, 04:45 PST: the safety net works from end to end on the virtual XO-4** (N91), with one processor and with two: crash, the log saved, restart. The real one gets it this morning, with you beside it.
