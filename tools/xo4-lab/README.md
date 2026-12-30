@@ -5,6 +5,8 @@ Small tools for K52 to K58. All of them check that they run on an XO-4 with our 
 | Tool | Runs on | What for |
 |---|---|---|
 | `restart.sh` | XO-4, through `ssh … sh -s <` | restart with any of our kernels |
+| `restarts.py` | the Pi | K54: twenty restarts, one line each. Needs `homewatch` on the XO-4 as `/etc/init.d/S05homewatch` for "home s" |
+| `night.py` | the Pi | K57: a night of activities, Wi-Fi and reading, one line a minute, kept on the Pi |
 | `try-kernel.sh` | XO-4 | starts a new kernel straight from memory. The stick keeps the old one: if the new one freezes, switch the machine off and on, and the old one is back |
 | `rescue.sh` | XO-4 | the safety net: a second kernel waits in memory. When the first one crashes, or a processor hangs, it saves the last words to `/home/crash/` and restarts the machine. No help when the whole chip stands still |
 | `probe.c` | XO-4, built on smarty | processor clock, memory and screen speed, one minute |
@@ -16,4 +18,4 @@ Small tools for K52 to K58. All of them check that they run on an XO-4 with our 
 OLPC's firmware says why (`cpu/arm/mmp3/thermal.fth`): "WDT reset causes SoC hang, per errata 472630". Only the power chip (EC) restarts this machine properly: `restart.sh`, or `reboot`.
 So nothing may write to `/dev/mem`, and what can freeze the machine is done while somebody is there.
 
-Tried on 2026-12-29 only with stand-ins for the hardware: the logic of `hear.py` and `xo4-hands`; `probe.c` was compiled for ARM and run on a PC. None of them on a real XO-4 yet.
+Tried on 2026-12-29 only with stand-ins for the hardware: the logic of `hear.py`, `xo4-hands`, `restarts.py` and `night.py`; `probe.c` was compiled for ARM and run on a PC. `probe.c` and `restart.sh` have run on the real XO-4 since.

@@ -1,0 +1,11 @@
+#!/bin/sh
+# When does Home appear? For the restart test only: goes to /etc/init.d/S05homewatch on the XO-4, and away again after it.
+# Every two seconds of the first 130 it notes the uptime and how well the middle of the screen can be compressed.
+# When the number stops changing, the picture is finished.
+[ "$1" = start ] || exit 0
+row=$(cat /sys/class/graphics/fb0/stride 2>/dev/null) || exit 0
+( : > /run/homewatch
+  while up=$(cut -d. -f1 /proc/uptime); [ "$up" -lt 130 ]; do
+      echo "$up $(dd if=/dev/fb0 bs="$row" skip=400 count=100 2>/dev/null | gzip -1 | wc -c)" >> /run/homewatch
+      sleep 2
+  done ) &

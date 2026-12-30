@@ -11,7 +11,7 @@ stick, like on the XO-1, and writes nothing to the laptop's own storage.
 | Screen, keyboard, touchpad | yes; the built-in keyboard reacts slowly, on OLPC's own system too |
 | Wi-Fi | yes, joins by itself. At half of the usual speed between card and processor: at full speed it fails, and we don't know why yet |
 | Battery and power button | recognised; the battery's state is read without errors |
-| Touchscreen | recognised, not tried with a finger yet |
+| Touchscreen | moves the pointer, but a tap does not click yet |
 | Sound | not yet. The cause is found and fixed; a sound card appears on our virtual XO-4. The real one must decide |
 | Restart | today's test image switches off instead: our own mistake. The right command, sent by hand over the network, brought the real XO-4 back in 73 seconds; the next image sends it itself |
 | Second processor core | not yet: switched off. Linux gave it no clock tick; fixed, and both work on our virtual XO-4. The real one must decide |

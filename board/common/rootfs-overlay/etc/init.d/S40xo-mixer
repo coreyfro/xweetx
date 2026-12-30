@@ -1,22 +1,55 @@
 #!/bin/sh
-# XO-1 sound: open the AC'97 playback path at boot (A-234; prepared 2026-12-24, ships only if K37 proves it).
+# Open the sound path at boot. Both XOs' sound chips start silent: volume at zero, switches off. The image has no
+# alsactl, and Sugar only sets the volume its keys change ("Master" on the XO-1, "PCM" on the XO-4).
 #
-# The AC'97 codec comes up with PCM at 0% and switched off (K36 on .118, clean boot). The image has no
-# alsactl/asound.state, and Sugar restores only Master (sugar3 0013), so PCM stays shut and nothing plays.
-# These are the playback values stock OLPC OS 11.3 ran on the XO-1 (recon 2026-11-09, 11_audio.txt):
-# PCM on 28/31, Master Mono on 17/31, External Amplifier on. Master itself is left to Sugar's restore.
-# Only on the XO-1's cs5535audio; a control the codec lacks is skipped.
-case "$1" in
-start)
-    grep -q cs5535audio /proc/asound/cards 2>/dev/null || exit 0
-    command -v amixer >/dev/null 2>&1 || exit 0
-    for c in "PCM Playback Volume=28,28" "PCM Playback Switch=on,on" \
-             "Master Mono Playback Volume=17" "Master Mono Playback Switch=on" \
-             "External Amplifier=on"; do
-        amixer -q -c 0 cset name="${c%%=*}" "${c#*=}" >/dev/null 2>&1 || true
+# XO-1 (AC'97 chip): the playback values of OLPC OS 11.3 (recon 2026-11-09).
+# XO-4 (RT5631 chip): the paths and levels of OLPC's firmware (cpu/arm/olpc/alc5631.fth), microphone as in OLPC OS 13.2.11.
+# The speaker ratio comes first: more than 1.44 is too much for this speaker's supply, the firmware says.
+
+set_all() {
+    while IFS='=' read -r name value; do
+        amixer -q -c 0 cset name="$name" "$value" >/dev/null 2>&1 || echo "S40xo-mixer: no '$name'" >&2
     done
-    ;;
-stop|restart|reload) ;;
-*) echo "Usage: $0 start" >&2; exit 1 ;;
-esac
+}
+
+[ "$1" = start ] || exit 0
+command -v amixer >/dev/null 2>&1 || exit 0
+
+if grep -q cs5535audio /proc/asound/cards 2>/dev/null; then
+    set_all <<'LIST'
+PCM Playback Volume=28,28
+PCM Playback Switch=on,on
+Master Mono Playback Volume=17
+Master Mono Playback Switch=on
+External Amplifier=on
+LIST
+elif grep -q OLPC_XO /proc/asound/cards 2>/dev/null; then
+    set_all <<'LIST'
+SPK Ratio Control=1.44x
+SPKMIXL Mixer DACL Playback Switch=on
+SPKMIXR Mixer DACR Playback Switch=on
+Left SPKVOL Mux=SPKMIXL
+Right SPKVOL Mux=SPKMIXR
+SPOLMIX Mixer SPKVOLL Playback Switch=on
+SPORMIX Mixer SPKVOLR Playback Switch=on
+SPOL Mux=SPOLMIX
+SPOR Mux=SPORMIX
+Speaker Playback Volume=31,31
+Speaker Playback Switch=on,on
+OUTMIXL Mixer DACL Playback Switch=on
+OUTMIXR Mixer DACR Playback Switch=on
+Left HPVOL Mux=OUTMIXL
+Right HPVOL Mux=OUTMIXR
+HPL Mux=Left HPVOL
+HPR Mux=Right HPVOL
+HP Playback Volume=24,24
+HP Playback Switch=on,on
+PCM Playback Volume=204,204
+PCM Playback Switch=on,on
+RECMIXL Mixer MIC1_BST1 Capture Switch=on
+RECMIXR Mixer MIC2_BST2 Capture Switch=on
+MIC1 Boost Volume=5
+MIC2 Boost Volume=5
+LIST
+fi
 exit 0

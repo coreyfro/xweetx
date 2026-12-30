@@ -118,20 +118,25 @@ def light_taps():
 
 
 def touch():
-    """The touchscreen: touch the four corners, then the middle.
-    Then put two fingers on the screen together. You have 20 seconds."""
+    """The touchscreen: tap the four corners, then five quick taps in the
+    middle. Then put two fingers on the screen together. You have 20 seconds."""
     inputs = Inputs('zforce', 'touchscreen')
     if not inputs.files:
         note('touch: no touchscreen found')
         return
     spots, x, y, most, slots, slot = [], None, None, 0, {}, 0
-    for _, _, kind, code, value in inputs.events(20):
+    downs, taps = {}, []                    # when each finger came, how long
+    for when, _, kind, code, value in inputs.events(20):
         if kind != ABSOLUTE:
             continue
         if code == 0x2f:
             slot = value
         elif code == TOUCH_ID:
             slots[slot] = value >= 0
+            if value >= 0:
+                downs[slot] = when
+            elif slot in downs:
+                taps.append(when - downs.pop(slot))
             most = max(most, sum(slots.values()))
             x = y = None
         elif code == TOUCH_X:
@@ -144,6 +149,9 @@ def touch():
                 spots.append((x, y))
     note('touch: fingers together: %d   places: %s' % (
         most, ' '.join('%d,%d' % spot for spot in spots[:40]) or 'none'))
+    note('touch: fingers down and up again: %d, never up: %d   ms: %s' % (
+        len(taps), len(downs),
+        ' '.join('%.0f' % (1000 * tap) for tap in taps[:40]) or 'none'))
     inputs.close()
 
 

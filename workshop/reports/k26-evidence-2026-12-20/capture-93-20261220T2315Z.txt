@@ -11,12 +11,12 @@ console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-
 IP address       HW type     Flags       HW address            Mask     Device
 192.168.3.142    0x1         0x2         (address removed)     *        wlp0s15f5u1
 192.168.3.146    0x1         0x2         (address removed)     *        enp0s15f4u3
-192.168.3.1      0x1         0x2         (address removed)     *        enp0s15f4u3
+192.168.3.1      0x1         0x2         (the home router)     *        enp0s15f4u3
 192.168.3.142    0x1         0x2         (address removed)     *        enp0s15f4u3
 192.168.3.133    0x1         0x2         (address removed)     *        wlp0s15f5u1
 192.168.3.146    0x1         0x2         (address removed)     *        wlp0s15f5u1
 192.168.3.133    0x1         0x2         (address removed)     *        enp0s15f4u3
-192.168.3.1      0x1         0x2         (address removed)     *        wlp0s15f5u1
+192.168.3.1      0x1         0x2         (the home router)     *        wlp0s15f5u1
 == SECTION 1: process list (pid: cmdline)
 1: init       
 61: /sbin/syslogd -n -O /var/lib/xo-log/messages -s 256 -b 4 

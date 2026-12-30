@@ -16,6 +16,7 @@ import array
 import math
 import subprocess
 import sys
+import threading
 
 RATE = 48000
 TONE = 1000                                 # Hz
@@ -45,9 +46,13 @@ def play_and_listen(device):
     player = subprocess.Popen(['aplay'] + options, stdin=subprocess.PIPE)
     listener = subprocess.Popen(['arecord'] + options + ['-d', str(SECONDS)],
                                 stdout=subprocess.PIPE)
+    # both at the same time: a full pipe would make arecord lose sound
+    feeder = threading.Thread(target=player.communicate, args=(sound,))
+    feeder.daemon = True
+    feeder.start()
     try:
-        player.communicate(sound, timeout=20)
         heard = listener.communicate(timeout=20)[0]
+        player.wait(timeout=20)
     except subprocess.TimeoutExpired:
         sys.exit('no end: playing or listening hangs')
     finally:
