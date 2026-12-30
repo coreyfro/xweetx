@@ -21,7 +21,7 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 - **12-29, 18:10 PST: the next image (N88: one card for both XOs, with sound and a working `reboot`) passed all checks on both virtual machines.** On smarty: `~/Build/Personal/buildroot/output/sdimage-v02both-dd20290/olpc-modern-sd.img`.
   First its kernel goes on the XO-4's stick, by Hermes; then sound and `reboot` are tried on the real one.
 - **12-29, 18:10 PST: a safety net that fits this chip.** A second small kernel waits in memory; when the first one crashes, it saves the log and restarts the machine. Works on the virtual XO-4.
-- **12-29, 16:41 PST: the XO-4 hangs since a test, and needs your hand** ([`OWNER-TODO.md`](OWNER-TODO.md)). The plan was a safety net: the chip's own watchdog, which restarts a frozen machine. On this chip a watchdog restart hangs
+- **12-29, 16:41 PST: the XO-4 hung after a test, and is on again since about 21:00** (thanks to your kiddo). The plan was a safety net: the chip's own watchdog, which restarts a frozen machine. On this chip a watchdog restart hangs
   everything instead. OLPC knew that and wrote it in their firmware; Claude had not read that part. Good side: our own Linux patch used the same watchdog and is out now. The risky tests wait until you are at home.
 - **12-29, 16:35 PST: both processors work on the virtual XO-4** (patch 0011). The real one comes when you are at home.
 - **12-29, 16:28 PST: the first survey of the real XO-4** ([report](reports/k52-xo4-hammer-1-2026-12-29.md)): Wi-Fi without a lost packet, the XO-1 and the XO-4 hear each other on the network, Python about as fast as on OLPC's own system.

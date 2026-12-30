@@ -7,8 +7,17 @@ Instruction: 44
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, K50 to K53, D114, D116, D117, D124. **N88 (one card for both XOs, sound, `reboot`) is good on both virtual machines.** Next: N90, N91; on the real XO-4, once it is on again: K55, K54, K57, and with the owner at home K59, K60, K56. Then D112, N67, N82.
 # - .152 is free, on v0.1.1, in English; the owner may use it with another card. Its network drops now and then. **The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4 now** (A-373); for .152: network and camera only.
-# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** It hangs since 12-29 16:41 PST until the owner switches it off and on.
+# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** On again since 12-29 21:00 PST (A-396).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-396 (2026-12-30 ~05:20 UTC, 21:20 PST): **THE XO-4 IS ON AGAIN SINCE ABOUT 21:00 PST. IT COMES FIRST, NOW. TONIGHT'S PLAN.** Ack as "A-396".
+# > Somebody at home pressed the button for us. The owner has **not** written that they are at home themselves: K56, K59 and K60 stay closed. This order wins over the board for tonight. N90's rest and N91 go on beside it on smarty.
+# > 1. Gate. `/sys/fs/pstore` and the cable's log of this start to the Pi; how many seconds from the first line to Home. Delete `/usr/bin/deadman.py` from the stick. `probe`.
+# > 2. **Before 22:00:** N88's kernel on the stick (the present one kept as `zimage.n84`, sha256 compared after `sync`), **one** `restart.sh`. Back? `uname -v`, sound card there, `devices_deferred` empty, Wi-Fi by itself, new lines in `dmesg` against K52's. Not back after ten minutes: stop, first line of the status.
+# >    Too late for 22:00: no restart tonight, start 4 with the kernel that runs.
+# > 3. **From 22:00 to 08:00 no restarts and no sounds: the XO plays its chime at every start, and people sleep there.** Mute the sound first (`amixer`). Exception: none.
+# > 4. **The night (K57), from 22:15 to 07:00**, without waiting for K55. No net: a freeze ends it, the last minute's line on the Pi (not only on the stick) tells when.
+# > 5. From 08:00: K55 with sound (`hear.py`, 22050 and 48000 Hz), then K54's twenty restarts.
 #
 # > Architect note A-395 (2026-12-30 ~04:55 UTC, 20:55 PST): **N90 ON THE VIRTUAL XO-4: ACCEPTED SO FAR. `-smp 1` MENDED IN THE MODEL.** Ack as "A-395".
 # > 1. Two processors, both timers, Home: the full system, not only my small test. Good, and right to leave `xo4.c` to me. It asks now whether there is a second processor; `-smp 1` and `-smp 2` both run here (two busy programs: 148000 against 236000 rounds).
