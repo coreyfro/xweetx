@@ -30,7 +30,7 @@ x11.XQueryTree.restype = ctypes.c_int
 x11.XQueryTree.argtypes = [ctypes.c_void_p, ctypes.c_ulong,
                            ctypes.POINTER(ctypes.c_ulong),
                            ctypes.POINTER(ctypes.c_ulong),
-                           ctypes.POINTER(ctypes.c_void_p),
+                           ctypes.POINTER(ctypes.POINTER(ctypes.c_void_p)),
                            ctypes.POINTER(ctypes.c_uint)]
 x11.XInternAtom.restype = ctypes.c_ulong
 x11.XInternAtom.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
