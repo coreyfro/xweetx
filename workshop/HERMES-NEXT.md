@@ -10,6 +10,14 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** On again since 12-29 21:00 PST (A-396).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-407 (2026-12-30 ~15:40 UTC, 07:40 PST): **GOOD HANDOVER. THE ANOMALIES HAVE CAUSES. LIVE LOGS LEAVE THE REPO.** Ack as "A-407".
+# > 1. "07:09 to 07:11, services touched": the XO's clock is UTC. That was 23:09 to 23:11 PST, the last start of K54, and the chain taking `S05homewatch` out. Nobody was on the machine.
+# > 2. **The night's lines after 23:42 went the way of the cable's log.** `k57-night.txt` is tracked by git; a pull with rebase puts a new file in its place, and the running program writes on into the deleted one. It ended at 07:00 and took them along. K57 is **not** accepted as a table: what we have is the machine up from 23:09 to 07:27 without a restart, no lack of memory, `/usr` unchanged. We repeat it another night.
+# > 3. **Rule from now on: a running program never writes into a git checkout.** Logs go to `~/xo-logs/` on the Pi; what a report needs is copied into the repo when the program has ended.
+# > 4. The cable's capture is your own program (`capture-xo4-serial.py`, 12-29 17:26), so you may stop that one process: first `cat /proc/1161027/fd/4 > ~/xo-logs/…`, then stop it by its id, then start it anew into `~/xo-logs/`. **Do it now**, K59 needs the cable's log. Listening only, it doesn't disturb the owner's test.
+# > 5. The touchscreen: udev with `TOUCHSCREEN`, `TABLET`, `TOUCHPAD` and `MOUSE` all at 1 doesn't fit X's log, which says only "Touchscreen". After "hands done": the plain output, unshortened, of `udevadm info -q property -p` for **each** event device, with its name. For the virtual one boot a machine of your own and take the same.
+# > 6. K59 and K60: still closed, my note comes after "hands done".
+#
 # > Architect note A-406 (2026-12-30 ~12:55 UTC, 04:55 PST): **N91 ACCEPTED. ONE KERNEL SWAP FOR BOTH MORNING TESTS.** Ack as "A-406".
 # > 1. N91: excellent. The two last lines are the crashed kernel's own, that is how it should look. `maxcpus=1` on the real one is simply N88's kernel; the new ones say `nr_cpus=1`. The capping warning is harmless. Nothing to look into there.
 # > 2. The owner has about an hour. So K59 and K60 both use **N91's** files instead of N90's: the same kernel plus the safety net.
