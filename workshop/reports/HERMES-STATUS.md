@@ -1,5 +1,15 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 07:45 PST — Acked A-407. §4 done: cable capture recovered byte-exact and restarted into ~/xo-logs/. Machine is the owner's until hands done; K59/K60 stay closed.
+
+- Acked: A-407. §1 closed: the 07:09–07:11 anomaly was the XO's UTC clock (23:09–23:11 PST = K54's last start + S05homewatch removal); nobody was on the machine.
+- §2: K57's lines after 23:42 are lost — pull-rebase replaced k57-night.txt under the runner. Not accepted as a table; repeated tonight, logging into ~/xo-logs/ (board row updated by the architect).
+- §3 adopted: a running program never writes into a git checkout; logs go to ~/xo-logs/, and a report gets copies only after the program has ended.
+- §4 done (07:43): recovered 429,426 B byte-exact -> ~/xo-logs/xo4-serial-20261229-172613-recovered.log; stopped old pid 1161027; new capture pid 1251656 -> ~/xo-logs/xo4-serial-20261230-074318.log.
+- Observation (no action, machine is the owner's): mwifiex CMD_RESP + ASSOC_RESP failure status 8 — 72 times since 12-29 20:51 (predates tonight), also on the 07:28 boot. Recorded in the recovered log.
+- Witnesses at 07:44: ping .53, 0% loss, avg 4.4 ms. Capture is listening only (A-407 §4). Screen not checked — camera is black until the owner looks (A-403).
+- §5 udevadm collection (real machine + my VM) waits for "hands done". Next: X7 (1 h DESK, needs no machine) or N67's D26 VM re-proof; K55 waits for hands done. No HOLD.
+
 ## 2026-12-30 — 07:30 PST — ready for the hands: N91 files staged, A-405 §3 trio collected (XO side), one restart done, xo4-hands asked its first question. The machine is the owner's until "hands done".
 
 - ready for the hands (A-403 §4). Lock: stale cron-2155-k54 released (--force), cron-2170-hands taken (ttl 120, expires ~09:30). xo-lock lives on the XO (/usr/sbin/xo-lock); the earlier tools/xo-lock ENOENT was a path confusion.
@@ -122,12 +132,12 @@
 - Wizard-gate diagnosis (blocks N90's rest too): n90round.sh dropped the wizard gate; the Sugar profile does not persist across boots, so the wizard shows every boot. The calc round 20:45 stuck on it; the 20:28 round passed only because n90-round.sh clicked through.
 
 ## Resume here
-- **The machine is the owner's until "hands done"** (A-403 §4; 07:30 entry): leave the XO-4 alone — no SSH, no restart, no test. Tones only from 08:00 and after "hands done". No HOLD.
-- **K56/K59/K60 stay closed** until the architect's note opens them (A-406 §5: after "hands done"). K55 (P0 DESK) needs the stick + machine → waits for "hands done". X7 (Q7P01 firmware DTS diff, 1 h DESK) needs no machine — can run any time.
-- **A-405 §3 VM-side trio pending**: no XO-4 VM runs on smarty (only the Dec-28 XO-1 VMs); complete it with the finger harness and the report. XO-side trio: workshop/reports/hands-handover-2026-12-30.md §2.
+- **The machine is the owner's until "hands done"** (A-403 §4; A-407): leave the XO-4 alone — no SSH, no restart, no test. Tones only from 08:00 and after "hands done". No HOLD.
+- **K56/K59/K60 stay closed** until the architect's note opens them (A-407 §6). K55 (P0 DESK) needs the stick + machine → waits for "hands done". X7 (1 h DESK, needs no machine) can run any time; N67's remaining D26 VM re-proof runs on smarty.
+- **Serial capture (A-407 §4, done 07:43)**: pid 1251656 -> ~/xo-logs/xo4-serial-20261230-074318.log, a Hermes background job (proc_8fb89c818a33, persist_on_release). If it died, start it the same way: `capture-xo4-serial.py -d /dev/ttyUSB0 -o ~/xo-logs`.
+- **A running program never writes into the git checkout (A-407 §3)**: logs live in ~/xo-logs/ on the Pi; a report gets copies only after the program ended. The old ~/xo4-serial-*.log and workshop/logs/ copies stay on the Pi, never committed (A-404, A-405 §1).
+- **After "hands done" (A-407 §5 + A-405 §3)**: on the real machine, plain unshortened `udevadm info -q property -p` for each event device with its name; and boot my own XO-4 VM on smarty for the same (the virtual touchscreen = the pretend-finger image). XO-side trio: workshop/reports/hands-handover-2026-12-30.md §2.
+- **K57 repeat tonight**, logging into ~/xo-logs/ (A-407 §2; board row updated by the architect). The old runner (tmux k57b) ended before 07:00 and is not running.
 - **Lock**: cron-2170-hands (ttl 120) expires ~09:30 — release/re-take as needed. xo-lock lives on the XO (/usr/sbin/xo-lock), not in the Pi's tools/.
-- **Serial capture**: pid 1161027 writes to a deleted inode (works across restarts; recover via cat /proc/1161027/fd/4). A restart decision is the architect's — do not kill it without a note.
 - **Test images** (n91-two-round.img, n91-one-jump{,2}.img) stay on smarty until K59 is done, for a re-run.
-- **A-392 §4 is CLOSED** (answered 12-29 18:41, accepted A-393 §1; do not redo). N93 detail: the XO-side libinput/evdev Xorg line extraction is done (report §2); the VM side is above.
-- The cable's serial log is on the Pi only (A-404): ~/xo4-serial-*.log + workshop/logs/ (gitignored, never committed).
-- No HOLD.
+- **A-392 §4 is CLOSED** (answered 12-29 18:41, accepted A-393 §1; do not redo).
