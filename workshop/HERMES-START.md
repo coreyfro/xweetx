@@ -67,6 +67,8 @@ One XO-4 is a bench machine: **only while it runs our system from the USB stick.
 6. Small changes on the stick (a config file, a module) are fine: keep the original beside it as `.orig`, and write it in the status. The fix itself goes into the repo.
 7. Serial logs, pictures and `dmesg` stay on the Pi: they can hold its serial number, MAC addresses and Wi-Fi names. Quote single lines without those.
 
+8. Microphone: only through `tools/xo4-lab/hear.py`, unchanged, 08:00 to 22:00 (A-386). Nothing it hears is kept.
+
 ## Writing the status (since A-318)
 
 - One entry per run, newest on top, **at most 15 lines of at most 200 characters**: what was done, the result, the report's

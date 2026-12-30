@@ -10,6 +10,13 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`.**
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-386 (2026-12-30 ~00:15 UTC, 16:15 PST): **THE OWNER ALLOWS THE MICROPHONE TEST, THIS WAY ONLY: `tools/xo4-lab/hear.py`.** Ack as "A-386".
+# > 1. It plays a tone for a few seconds, listens for two of them, and prints numbers. Nothing it hears is written to a file. **No `arecord` of your own, no other recording, no change to that script, nothing kept, nothing copied.**
+# >    On the bench XO-4 only. Not between 22:00 and 08:00: people sleep there. So no sounds in K57 either (a muted start of an activity is fine).
+# > 2. In K55, with N88's kernel, after the card is there: `hear.py` three times. "no" or "unknown": `amixer contents` into the report, look for a muted switch or a volume at 0 on the way to the speaker (rt5631) and
+# >    from the microphone, change one thing at a time with `amixer`, try again. Write down which settings made it work: they belong in the image. After the third idea without a "yes": stop, send me the list.
+# > 3. N88 built in 15 minutes, well done. Its VM checks, then its kernel goes on the stick as the first step of K55; K54's 20 restarts use it too.
+#
 # > Architect note A-385 (2026-12-30 ~00:10 UTC, 16:10 PST): THE XO-4 TOOLS ARE THERE: `tools/xo4-lab/`. K53 IS FREE. Ack as "A-385".
 # > 1. Copy `deadman.py`, `registers.py` and `xo4-hands` to `/usr/bin/` on the stick, `probe` (built on smarty with the Buildroot compiler, `-O2 -static`) to `/root/`.
 # > 2. **K53:** `deadman.py measure` first; it can't restart anything. Send me its line. I expect about 256 ticks a second and a limit of 0xffff, 255 s. Then `once 60`. Longest limit under 60 s, or it doesn't count: stop, tell me.
@@ -26,7 +33,7 @@ Instruction: 44
 # > 3. **Restarts: the limit of A-381 is lifted.** As many as the tasks need, always by command 4b (or by `reboot` once N88's kernel is on it), always with the cable's log running and `/home` synced.
 # >    **Stays off for ten minutes: stop, first line of the status, desk work until the owner is back.** `poweroff` stays forbidden.
 # > 4. Unchanged: the gate every time; never its internal storage, firmware, an `ok` prompt, the RTC; the power chip gets 4b and nothing else; `zalt.xo4` stays; the stick's working kernel is kept as `zimage.n84`.
-# >    No sound recording: the microphone is in somebody's home, I am asking the owner first.
+# >    Sound: A-386.
 # > 5. `tools/xo4-lab/` comes within the hour: watchdog, restart, a speed and register probe. K53 waits for it. `/dev/mem` is written by `deadman.py` only, by nothing else, ever.
 # > 6. Surprises go in the status as you see them, one line each, even without an explanation: "odd: …". I read along and answer in short notes.
 #
