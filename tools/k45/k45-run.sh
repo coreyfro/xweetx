@@ -319,7 +319,7 @@ launch_act() {
     plain) _client="/usr/bin/sugar-activity3" ;;
     c)     _client="$MOUNTPT" ;;
     esac
-    as_user "cd '$ACT_DIR' && export SUGAR_BUNDLE_PATH='$ACT_DIR' SUGAR_BUNDLE_ID='$BID' SUGAR_ACTIVITY_ROOT='$_aroot' && export PATH='$ACT_DIR/bin:\$PATH' && echo \$\$ > '$_pidfile' && exec $_client $_args -b '$BID' -a '$_aid'" </dev/null >> "$_dllog" 2>&1 &
+    as_user "cd '$ACT_DIR' && export SUGAR_BUNDLE_PATH='$ACT_DIR' SUGAR_BUNDLE_ID='$BID' SUGAR_ACTIVITY_ROOT='$_aroot' && export PATH=\"$ACT_DIR/bin:\$PATH\" && echo \$\$ > '$_pidfile' && exec $_client $_args -b '$BID' -a '$_aid'" </dev/null >> "$_dllog" 2>&1 &
     wait $_xlp 2>/dev/null
     _last=$(tail -1 "$_xout" 2>/dev/null)
     set -- $_last
