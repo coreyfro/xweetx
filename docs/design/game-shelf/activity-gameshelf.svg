@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [
+	<!ENTITY stroke_color "#010101">
+	<!ENTITY fill_color "#FFFFFF">
+]>
+<svg xmlns="http://www.w3.org/2000/svg" width="55" height="55" viewBox="0 0 55 55">
+	<rect x="2.5" y="8.5" width="50" height="38" rx="5" fill="&fill_color;" stroke="&stroke_color;" stroke-width="3"/>
+	<!-- C: -->
+	<path d="M9.5 17h9v3h-9zM6.5 20h3v3h-3zM18.5 20h3v3h-3zM24.5 20h6v3h-6zM6.5 23h3v3h-3zM24.5 23h6v3h-6zM6.5 26h3v3h-3zM6.5 29h3v3h-3zM24.5 29h6v3h-6zM6.5 32h3v3h-3zM18.5 32h3v3h-3zM24.5 32h6v3h-6zM9.5 35h9v3h-9z" fill="&stroke_color;"/>
+	<!-- the Apple IIe's cursor -->
+	<path d="M33.5 17h3v3h-3zM39.5 17h3v3h-3zM45.5 17h3v3h-3zM36.5 20h3v3h-3zM42.5 20h3v3h-3zM33.5 23h3v3h-3zM39.5 23h3v3h-3zM45.5 23h3v3h-3zM36.5 26h3v3h-3zM42.5 26h3v3h-3zM33.5 29h3v3h-3zM39.5 29h3v3h-3zM45.5 29h3v3h-3zM36.5 32h3v3h-3zM42.5 32h3v3h-3zM33.5 35h3v3h-3zM39.5 35h3v3h-3zM45.5 35h3v3h-3z" fill="&stroke_color;"/>
+</svg>
