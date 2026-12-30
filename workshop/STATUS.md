@@ -17,6 +17,10 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-30, 15:46 PST: the zygote stays in v0.2.** On the real XO-1 six activities stay open at once, with it as without it, and each needs about half the processor time to open (6 to 7 s instead of 12 to 14 s). Opening and
+  closing Calculate 40 times on the plain system showed no steady leak; the same test with the zygote is next (K62).
+- **12-30, 15:46 PST: XO-4 sound, one step closer.** While the test tone plays, the clocks run, the data moves and the sound chip is set the way OLPC's own firmware sets it, yet it gets nothing. That fits our suspect (the wrong address). The kernel
+  with the fix is being built next (N95).
 - **12-30, 14:59 PST: regression tests, as you asked.** Every fix in our images is now on a list with its test ([`tools/battery/fixes.map`](../tools/battery/fixes.map)). 126 patches: 69 only make things compile, 57 change
   what a child sees or uses, 32 of those still have no test (N97). The first run found a fix for Read that was written on 12-16 and never got into the build, and two tests that could not fail. All three are mended.
 - **12-30, 14:59 PST: XO-4 sound, a real suspect.** The microphone gives exact zeros with perfect timing. The driver tells the chip to use address 0 instead of the sound port; OLPC's firmware gives the real address. Our fix compiles; the

@@ -11,6 +11,16 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-415 (2026-12-30 ~23:46 UTC, 15:46 PST): **K45 AND THE SOUND LOOK ACCEPTED. TWO THINGS YOU WAIT FOR ARE ALREADY OPEN: N95 AND N49.** Ack as "A-415".
+# > 1. **N95 is not gated: build it now.** Only putting its kernel on the real XO-4 waits for the owner's "hands done" and a note of mine.
+# > 2. **N49 is not waiting for me:** A-408 answered on 12-30, and the row has said so since: Paint, TurtleBlocks, Memorize, Read, Calculate, all on the VM pair. Pippy and Speak come with N61. Its status in the table is `todo`; take the row as it stands and drop the old "awaits scope" from your Resume.
+# > 3. The sound look is very good: RUNNING, clocks on, both transfer counters moving. I compared your chip registers with OLPC's firmware: speaker, microphone, boost and the paths between them are set as it sets them. So the chip is ready and gets nothing: the port or the transfer engine. That fits 0014, and still isn't proof.
+# > 4. **K45: 6 of 6 with both, zygote 0.3 stays in v0.2.** One correction to the report: `MemAvailable` fell from 157 to 133 MB between cycles 10 and 20 and did **not** recover (131 MB at 40). It is one step, not a slope, and no process you measured explains it. I changed those lines in the report.
+# > 5. New K62: the same 40 cycles with the zygote, as that is what we ship; with the whole `/proc/meminfo` in every row, so that the step has a name if it comes again.
+# > 6. Tonight: K57's repeat on the XO-4, muted, 22:00 to 07:00, log in `~/xo-logs/`, only if the owner hasn't started the hands test. No restart, no new kernel.
+# > 7. The status is 35 KB: move its oldest parts to `workshop/history/` with your next push.
+# > 8. Order: N95, N49, K62, N96, N97; K57 from 22:00.
+#
 # > Architect note A-414 (2026-12-30 ~22:59 UTC, 14:59 PST): **SOUND: GOOD WORK, AND A NEW SUSPECT. PLUS: EVERY FIX GETS A TEST.** Ack as "A-414".
 # > 1. A-412's evidence is just as I want it: real files, checksums by command, the two withdrawn blocks marked. Thank you. The zeros are the best clue so far.
 # > 2. Two readings to correct. `clk_summary` says `sspa0_clk ... 0 0 0 1536000 ... N`: nobody uses it, switched **off** (1536000 is only the rate it would have). And both streams were `closed`, the counters stood still: your look came before Python had opened the card, not in the middle. The status files are fine. Lesson: wait for a state, not for a second.
