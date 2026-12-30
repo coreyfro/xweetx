@@ -81,3 +81,48 @@ Entries moved out of HERMES-STATUS.md at 08:37 PST (the file reached the 30 KB c
 - **Next:** K50 (P0, reading only) → .152's messages* saved + uptime + the 02:04
   question (A-376 §4) → D100 → N85.
 
+
+## 2026-12-29 — 14:50 PST run (A-376 §4 DONE + D100 DONE — .152's xo-log saved+verified, 02:04 answered; card run: Calculate 8.67 s, Write 10.85 s READY→MAPPED; no new notes)
+- **A-376 §4 done** (`workshop/reports/a376-s4-dot152-xolog-2026-12-29.md`): all five `.152`
+  xo-logs saved to the Pi (untracked, §7), sha256-verified; up since Dec 28 19:22 UTC, one boot.
+- **02:04 answered:** 02:04 UTC = routine avahi noise. 02:04 PST = log silent: the asix Ethernet
+  failed 21:39 PST 12-28 (**D112's bug, third occurrence**), Wi-Fi link-local only, chronyd lost
+  all sources, the cable left .152 01:55 PST (now on the XO-4); replugged 09:52 PST → back since.
+- **D100 done** (`workshop/reports/d100-card-run-2026-12-29.md`): card run on .152, zygote 0.3-a268 —
+  Calculate 8.67 s, Write 10.85 s READY→MAPPED, both inside the ~15 s; x11=0 dbus=0; largest: own
+  ctor ~4 s both, Write imports 2.49 s, icon-theme ~0.9 s, datastore-write ~0.4 s (waiting).
+  Options in report §5 (rule 12: nothing changed). Board → done, archived.
+- Status trimmed per A-376 §5: 10:20 entry → history (newest six kept).
+- **Next: N85** (XO-4 SMP image — A-375 order): DTS edit + smarty build + VM proof. Not started
+  this run on purpose: 1.5–3 h job, A-376 §2 wants the commit in the same run — next run starts it fresh.
+
+## 2026-12-29 — 14:25 PST (K50 DONE — real XO-4 looked at, reading only: it runs N84 (682999d); battery full+stable, Wi-Fi good (0% loss, 3.4 MB/s copies), six input devices, sound broken at probe, announces itself as xo-2; /proc/net/igmp absent — N84 predates IP_MULTICAST; K50 → done)
+- **K50 done, reading only** (A-379): the machine is **192.168.3.53** (resolved from
+  the newest known_hosts line by HMAC scan; `xo-2.local`). Gate PASS (dropbear,
+  armv7l, 6.18.70-olpcmodern built 11:29, PARTUUID=4f4c5043-03). **The image is N84
+  (`682999d`)** — the stick's zimage.xo4 (71ac35da…) matches the N84 folder exactly,
+  not N86 (4c5c8dd3…); the boot set is XO-4-only → not the combined N87 card either.
+- **Results** (report `workshop/reports/k50-xo4-realhw-2026-12-29.md`, raw dmesg on
+  the Pi untracked per §7): battery full+stable across three readings 10 min apart
+  (100%, 6.79 V, health Good, error 0, AC online; status-field flip and a current_now
+  glitch noted as driver quirks); Wi-Fi connected since t=25.9 s, -56 dBm @ 5805 MHz,
+  **100 pings 0% loss (avg 2.5 ms)**, **20 MB copies 3.44/3.47 MB/s both ways**
+  (byte-identical; /tmp is tmpfs); "Flush failed"=0, "timeout in STATE"=0; **all six
+  input devices registered** (touchscreen + touchpad included); **sound broken**
+  (audio-clock probe -110 + graph-card parse error → no card registered); RTC correct;
+  MemAvailable 1.91 GB with Sugar running; **the XO-4 announces itself** (xo-2.local,
+  _presence, status=avail); _clique: 0 services; time-to-Home not recorded (unknown);
+  CPU temp unknown (no hwmon), battery zone 22.7 °C.
+- **A-376 §1 answered on real hardware:** `/proc/net/igmp` **does not exist** — the
+  stick runs N84, whose kernel predates CONFIG_IP_MULTICAST (added 3b6bcaa for N86).
+  Whether the file appears under N86 is unverified; that needs a stick swap (owner's
+  call — A-374 §1 keeps 682999d on the stick for now).
+- **Five findings for the architect** (rule 12, nothing done): sound probe failure;
+  regulatory.db missing from the image; battery-driver reporting quirks; mwifiex
+  CMD_RESP refusals (4 in 13 min, non-fatal, link held); `maxcpus=1` in the cmdline.
+- **CABLE_HOST = "192.168.3.53" set in tools/xo-up.py** (A-379 §1). Cable: listening
+  only, no typing. No reboot, no poweroff, no kernel swap (A-378). The only writes:
+  two 20 MB test files in the stick's /tmp (RAM), removed after.
+- **Trim per A-376 §5:** newest six entries kept; 09:00 and older moved to
+  `workshop/history/status-2026-12.md`.
+

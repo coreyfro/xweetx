@@ -1,5 +1,15 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 19:18 PST — Ack A-393. N90 image was missing the kexec tool (stale generated defconfig) — fixed, FRESH=1 rebuild running. D112 mends next. .53 still down.
+
+**Acked: A-393** (A-392 §3/§4 closed; N90 "looks good"; D112 = reset the **device** not the interface, keep the name before unbind, retry `bind` if prevented, dedupe the log — then the smaller usb-net VM gate, then .152; §5 N90 image done → its checks → N91; XO-4 off, ping every 10 min).
+
+**Finding + fix** (report: `workshop/reports/n90-kexec-defconfig-fix-2026-12-29.md`): the N90 image shipped **without the userspace `kexec` tool**. `configs/xo4_defconfig` is generated (`mkdefconfig.sh`) but the checked-in copy predated A-389's `BR2_PACKAGE_KEXEC=y`; `build-xo4.sh` appends only the sugar fragment and guards only that, so KEXEC never reached `.config` (`.config.built`: "is not set"; no binary in `target/`). The kernel was always kexec-capable (`linux.fragment` CONFIG_KEXEC via the defconfig's fragment-files line) — only the tool was missing, which N91's `rescue.sh`/`try-kernel.sh` need. The 17:28 "KEXEC off → FRESH=1" could not fix it (FRESH reuses the stale defconfig). Regenerated the defconfig (diff = the KEXEC line + a comment; xo1 untouched), committed `52df6ba`; dry-run confirms `BR2_PACKAGE_KEXEC=y` survives olddefconfig. **FRESH=1 rebuild launched** (tmux `n90b`, tree `d5f1942` + fixed defconfig, ~90 min). Pre-fix kernel artifacts saved smarty `~/n90-pre-kexec-fix/`.
+
+**Parity question for the architect:** `check-parity.sh` flags `BR2_PACKAGE_KEXEC=y` in `board/xo4/board.fragment` (not hardware-specific) + two pre-existing xo1 violations. Move kexec to `packages.fragment` (XO-1 too) or grow the allowlist? Left as the architect placed it.
+
+**Next:** rebuild done → verify `kexec` in rootfs + extract `one.z`/`two.z` + sha256s → N90 VM checks (Home w/ one.z; two.z -smp 2: cpu online, timers, Home, Calculate, Shutdown, 3 starts) → N91. D112 script mends (A-393 §2) during the build. .53 pinging every 10 min (still 100% loss).
+
 ## 2026-12-29 — 18:51 PST (same run) — A-391 §3 VERIFIED: N90 kernel built with the correct patch set (0002 absent).
 
 N90 reached the kernel: `zImage is ready`, DTB `mmp3-olpc-xo-4` concatenated into `images/zImage.mmp3-olpc-xo-4`. The build log (lines 225696–225728) names **exactly patches 0001 and 0003–0011 (10 applications)**, and **0002 (the APB-watchdog restart patch) is referenced 0 times** — confirming its removal per A-391 / errata 472630. **0012 (A-392's kexec patch) is not in this build** because N90 ran from `d5f1942` (pre-A-392); N91 will add it with CONFIG_CRASH_DUMP. Buildroot is still running (target/rootfs stage, pid 2001215). .53 still DOWN (serial cable silent, 117 B).
@@ -214,58 +224,12 @@ N90 reached the kernel: `zImage is ready`, DTB `mmp3-olpc-xo-4` concatenated int
 - **Next: N88** (P0, build — start at the beginning of the next run, push when the build starts
   and again when it ends), then **D112** (P1). K51 is the owner's (DESK, with A-381's steps).
 
-## 2026-12-29 — 14:50 PST run (A-376 §4 DONE + D100 DONE — .152's xo-log saved+verified, 02:04 answered; card run: Calculate 8.67 s, Write 10.85 s READY→MAPPED; no new notes)
-- **A-376 §4 done** (`workshop/reports/a376-s4-dot152-xolog-2026-12-29.md`): all five `.152`
-  xo-logs saved to the Pi (untracked, §7), sha256-verified; up since Dec 28 19:22 UTC, one boot.
-- **02:04 answered:** 02:04 UTC = routine avahi noise. 02:04 PST = log silent: the asix Ethernet
-  failed 21:39 PST 12-28 (**D112's bug, third occurrence**), Wi-Fi link-local only, chronyd lost
-  all sources, the cable left .152 01:55 PST (now on the XO-4); replugged 09:52 PST → back since.
-- **D100 done** (`workshop/reports/d100-card-run-2026-12-29.md`): card run on .152, zygote 0.3-a268 —
-  Calculate 8.67 s, Write 10.85 s READY→MAPPED, both inside the ~15 s; x11=0 dbus=0; largest: own
-  ctor ~4 s both, Write imports 2.49 s, icon-theme ~0.9 s, datastore-write ~0.4 s (waiting).
-  Options in report §5 (rule 12: nothing changed). Board → done, archived.
-- Status trimmed per A-376 §5: 10:20 entry → history (newest six kept).
-- **Next: N85** (XO-4 SMP image — A-375 order): DTS edit + smarty build + VM proof. Not started
-  this run on purpose: 1.5–3 h job, A-376 §2 wants the commit in the same run — next run starts it fresh.
-
-## 2026-12-29 — 14:25 PST (K50 DONE — real XO-4 looked at, reading only: it runs N84 (682999d); battery full+stable, Wi-Fi good (0% loss, 3.4 MB/s copies), six input devices, sound broken at probe, announces itself as xo-2; /proc/net/igmp absent — N84 predates IP_MULTICAST; K50 → done)
-- **K50 done, reading only** (A-379): the machine is **192.168.3.53** (resolved from
-  the newest known_hosts line by HMAC scan; `xo-2.local`). Gate PASS (dropbear,
-  armv7l, 6.18.70-olpcmodern built 11:29, PARTUUID=4f4c5043-03). **The image is N84
-  (`682999d`)** — the stick's zimage.xo4 (71ac35da…) matches the N84 folder exactly,
-  not N86 (4c5c8dd3…); the boot set is XO-4-only → not the combined N87 card either.
-- **Results** (report `workshop/reports/k50-xo4-realhw-2026-12-29.md`, raw dmesg on
-  the Pi untracked per §7): battery full+stable across three readings 10 min apart
-  (100%, 6.79 V, health Good, error 0, AC online; status-field flip and a current_now
-  glitch noted as driver quirks); Wi-Fi connected since t=25.9 s, -56 dBm @ 5805 MHz,
-  **100 pings 0% loss (avg 2.5 ms)**, **20 MB copies 3.44/3.47 MB/s both ways**
-  (byte-identical; /tmp is tmpfs); "Flush failed"=0, "timeout in STATE"=0; **all six
-  input devices registered** (touchscreen + touchpad included); **sound broken**
-  (audio-clock probe -110 + graph-card parse error → no card registered); RTC correct;
-  MemAvailable 1.91 GB with Sugar running; **the XO-4 announces itself** (xo-2.local,
-  _presence, status=avail); _clique: 0 services; time-to-Home not recorded (unknown);
-  CPU temp unknown (no hwmon), battery zone 22.7 °C.
-- **A-376 §1 answered on real hardware:** `/proc/net/igmp` **does not exist** — the
-  stick runs N84, whose kernel predates CONFIG_IP_MULTICAST (added 3b6bcaa for N86).
-  Whether the file appears under N86 is unverified; that needs a stick swap (owner's
-  call — A-374 §1 keeps 682999d on the stick for now).
-- **Five findings for the architect** (rule 12, nothing done): sound probe failure;
-  regulatory.db missing from the image; battery-driver reporting quirks; mwifiex
-  CMD_RESP refusals (4 in 13 min, non-fatal, link held); `maxcpus=1` in the cmdline.
-- **CABLE_HOST = "192.168.3.53" set in tools/xo-up.py** (A-379 §1). Cable: listening
-  only, no typing. No reboot, no poweroff, no kernel swap (A-378). The only writes:
-  two 20 MB test files in the stick's /tmp (RAM), removed after.
-- **Trim per A-376 §5:** newest six entries kept; 09:00 and older moved to
-  `workshop/history/status-2026-12.md`.
-
 ## Resume here
-- **A-392 (newest note): N88 is ACCEPTED.** Artifact `sdimage-v02both-dd20290` / `olpc-modern-sd.img` kept untouched. Added patch `0012` (kexec crash kernel) + `tools/xo4-lab/rescue.sh`; sound-clock model corrected in `tools/xo4-vm/xo4.c`. New tasks **N91** (P0 BUILD, after N90) and **K60** (P0 DESK, only when the owner has written they are home) — TASKS.md lines 56–57; D124 (the safety-net ARCH task) is done.
-- **N90: kernel BUILT, A-391 §3 VERIFIED** (18:51 entry) — log names 0001 + 0003–0011, 0002 absent (errata 472630). Buildroot still running (target/rootfs). **Wait for it to finish, then start N91** (`linux-dirclean`; patch 0012 + CONFIG_CRASH_DUMP; `crashkernel=128M@512M` in both DTBs; rebuild the VM with the fixed `xo4.c`; `rescue.sh arm`/`test` once with `one.z`, once with `two.z`). Do not run two builds in the same output dir.
-- **.53 (bench XO-4): DOWN** — chip-watchdog hang (errata 472630, A-391); serial cable silent. **Never `reboot -f`, never sysrq b/c on this machine**; restarts only as A-384 allows, **never `poweroff`**. When .53 answers (look every 10 min, one ping each): A-391 §4 gate → `/sys/fs/pstore` + cable log → delete `/usr/bin/deadman.py` from the stick → `probe`; then N88's kernel on the stick (keep as `zimage.n84`) → K55 → K54 → K57 for the night. **K56/K59 only when the owner says they are home.**
-- **K53 CLOSED** (A-391): "there is no such net" — the watchdog errata explains the hang; patch 0002 is out of `main` and out of the tools. (Supersedes the old "K53 BLOCKED — watchdog will not arm / awaiting the architect's call".) N88 stays good.
-- **D112: watcher BUILT + logic-proven (18/18), NOT installed.** `tools/d112/usb-net-watch.sh` (+ `test-usb-net-watch.sh`, `install-d112.sh`); report `workshop/reports/d112-usb-net-watch-2026-12-29.md`. Gate before installing on .152: the VM test (USB NIC taken away and given back — QEMU has no asix model, so passthrough or a generic stand-in), then `xo-lock take hermes` + owner-check. .152 is UP; the NIC that drops is asix `enp0s15f5u2` (AX88772A, `2-2:1.0`).
-- **N85 DEAD** (A-387 §5): the SMP image is of no use; don't start it anywhere. (The timer fix came as N90.)
-- **K52 DONE + corrected** (A-387 §1): table in `workshop/reports/k52-xo4-hammer-1-2026-12-29.md`; evidence in `workshop/reports/k52-evidence/`. XO-1 and XO-4 see each other's avahi announcements; the on-screen Neighborhood is K55.
-- **K47/K48** wait on the bench camera. **K30** waits on .118 (on a trip; .93 fallback).
+- **A-393 (newest note): ACKED.** A-392 §3/§4 closed; N90 "looks good"; D112 mend (reset the **device** in `/sys/bus/usb/drivers/usb`, not the interface; keep the device name in the state file **before** `unbind`; if `bind` is prevented, try `bind` again within the same limit, ~3 s between the two; dedupe the "no asix-handled wired NIC" log to once until it changes) + tests for (a)/(b); then the smaller VM gate (QEMU `usb-net`, driver name as a test variable — does the device come back after unbind+bind, does the script re-bind; ≤30 min); then .152 install (`.orig`, `xo-lock`, one real try **only over its Wi-Fi address + a background job that binds again after 60 s**; if .152 has no Wi-Fi up: no try). §5: when N90's image is done → its checks → N91. XO-4 still off; one ping every 10 min.
+- **N90: image was missing the userspace `kexec` tool** (stale generated `configs/xo4_defconfig`; report `workshop/reports/n90-kexec-defconfig-fix-2026-12-29.md`). Fixed: defconfig regenerated, commit `52df6ba`, **FRESH=1 rebuild RUNNING** — smarty tmux `n90b`, log `~/Build/Apps/build-logs/n90-xo4-20261230T031644Z.log`, tree `d5f1942` + fixed defconfig, started 19:16 PST (~90 min). **When done:** verify `kexec` in the rootfs (+ sha256), extract `one.z`/`two.z` from the fresh zImage+DTB (+ sha256s), run the N90 VM checks, then start N91. Do not run two builds in the same output dir. Pre-fix kernel artifacts: smarty `~/n90-pre-kexec-fix/`.
+- **N91** (P0 BUILD, after N90): same folder, `linux-dirclean`; patch 0012 + CONFIG_CRASH_DUMP; `crashkernel=128M@512M` in both DTBs; rebuild the VM with the fixed `xo4.c`; `rescue.sh arm`/`test` once with `one.z`, once with `two.z`. (smarty tree is at `d5f1942`; 0012 needs a sync to main.)
+- **.53 (bench XO-4): DOWN** — chip-watchdog hang (errata 472630, A-391); serial cable silent. **Never `reboot -f`, never sysrq b/c on this machine**; **never `poweroff`**. When .53 answers (look every 10 min, one ping each): A-391 §4 gate → `/sys/fs/pstore` + cable log → delete `/usr/bin/deadman.py` from the stick → `probe`; then N88's kernel on the stick (keep as `zimage.n84`) → K55 → K54 → K57 for the night. **K56/K59 only when the owner says they are home.**
+- **D112: watcher BUILT + logic-proven (18/18), NOT installed.** A-393 §2 mend pending (device-not-interface, keep-name, retry-bind, dedupe-log) + tests, then the smaller usb-net VM gate, then `xo-lock take hermes` + owner-check, then .152. Report `workshop/reports/d112-usb-net-watch-2026-12-29.md`.
+- **K53 CLOSED** (A-391). **N85 DEAD** (A-387 §5). **K52 DONE + corrected** (A-387 §1). **K47/K48** wait on the bench camera. **K30** waits on .118 (on a trip; .93 fallback).
 - smarty: shared-mode builds (-j4). The serial broker on the Pi records the XO-4 cable (`workshop/logs/xo4-serial-*.log`); stop it when a run ends.
 - No HOLD.
