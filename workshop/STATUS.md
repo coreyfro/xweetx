@@ -17,6 +17,10 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-29, 16:41 PST: the XO-4 hangs since a test, and needs your hand** ([`OWNER-TODO.md`](OWNER-TODO.md)). The plan was a safety net: the chip's own watchdog, which restarts a frozen machine. On this chip a watchdog restart hangs
+  everything instead. OLPC knew that and wrote it in their firmware; Claude had not read that part. Good side: our own Linux patch used the same watchdog and is out now. The risky tests wait until you are at home.
+- **12-29, 16:35 PST: both processors work on the virtual XO-4** (patch 0011). The real one comes when you are at home.
+- **12-29, 16:28 PST: the first survey of the real XO-4** ([report](reports/k52-xo4-hammer-1-2026-12-29.md)): Wi-Fi without a lost packet, the XO-1 and the XO-4 hear each other on the network, Python about as fast as on OLPC's own system.
 - **12-29, 16:10 PST: the XO-4 comes before everything else (your word).** Six steps: a full survey, a safety net against freezes, 20 restarts, Sugar and sound under load, the risky things, a whole night of work.
   Ten minutes for your fingers are ready too: `xo4-hands` ([`OWNER-TODO.md`](OWNER-TODO.md)).
 - **12-29, 15:48 PST: the real XO-4 restarts from a distance.** Hermes sent the power chip the right command over the network; 73 seconds later the XO-4 was back. The next image does this by itself when you say `reboot`.

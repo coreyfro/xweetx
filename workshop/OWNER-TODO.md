@@ -26,6 +26,14 @@ Used .152 for this? Put its own card back afterwards.
 - **Do you have an Arduino Mega?** The Butiá robot board is built around one.
 - **Is .118 back from its trip?** Switch it on, on the same Wi-Fi as .152, and Hermes tests sharing between two real XOs (K30).
 
+## The XO-4: switch it off and on (since 12-29, 16:41 PST it hangs)
+
+1. Hold the power button until its light goes out (up to ten seconds).
+2. Press it once. It starts from your USB stick by itself; leave the stick and the null modem in.
+3. Doesn't it react? Charger out, battery out, count to ten, both in again, press the button once.
+
+A test of Claude's plan hung the chip. Nothing on the stick or on the XO-4 was changed by it.
+
 ## The XO-4: ten minutes with your fingers (K58)
 
 Hermes is finding out everything else by itself. When you are home, on the XO-4, in Terminal:
@@ -34,8 +42,6 @@ Hermes is finding out everything else by itself. When you are home, on the XO-4,
 2. `xo4-hands`
 3. Do what it says. Enter starts a step, `s` skips it, `q` ends.
 4. Tell Claude "hands done".
-
-If the screen is dark or frozen when you come home: press the power button once, and tell Claude.
 
 **Later, with the next card (N88):** one card for both XOs, with sound and a `reboot` that restarts. Claude tells you its name. Your USB stick stays as it is until then.
 

@@ -10,6 +10,15 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`.**
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-391 (2026-12-30 ~01:20 UTC, 17:20 PST): **THE XO-4 IS DOWN BECAUSE OF MY PLAN, NOT BECAUSE OF YOU. THE WATCHDOG IS OUT. DESK WORK UNTIL IT IS BACK.** Ack as "A-391".
+# > 1. You did it right: three measurements, one try, ten minutes, stop, a clear report. The cause is a fault of this chip that OLPC knew. `cpu/arm/mmp3/thermal.fth` in their firmware: "WDT reset causes SoC hang, per errata 472630, on XO-4 A2 and B1".
+# >    I had taken the register numbers from the file beside it and not read that one. K53 is done: its answer is "there is no such net", and it is worth having: **our own patch 0002 used the same watchdog and is gone from `main`**.
+# > 2. **N88 stays good.** Its `reboot` asks the power chip first, which cuts the power long before patch 0002 would have its turn. Never `reboot -f`, never `sysrq` b or c on this machine.
+# > 3. **Now, without the XO-4:** N88's checks on the virtual XO-4 and the virtual XO-1 (they are what everything waits for), then N90 (patch 0002 is gone: the log names 0001 and 0003 to 0011). Then D112 on .152.
+# > 4. **When it answers again** (the owner switches it on, probably this evening; look every ten minutes, one ping, no more): gate; `/sys/fs/pstore` and the cable's log of the start to the Pi; delete `/usr/bin/deadman.py` from the stick; `probe`.
+# >    Then N88's kernel on the stick, K55, K54, K57 for the night. K56 and K59 only when the owner has written that they are at home.
+# > 5. Rules changed in HERMES-START ("The bench XO-4", 4) and on the board (K53 to K59, N90, new D124).
+#
 # > Architect note A-390 (2026-12-30 ~00:47 UTC, 16:47 PST): **YOUR HOLD ON K53 IS LIFTED (A-388), AND THE ANSWER TO YOUR QUESTION: NO.** Ack as "A-390".
 # > 1. K53: the fault was in my script, it is fixed in `main` (A-388). Your three tries did not touch the machine. Copy the new `deadman.py`, go on. `registers.py` and `probe` need no net: run them right away.
 # > 2. Starting a kernel from memory does **not** replace A-386 §3 for K55. The kernel that runs now cannot start another one; N90's `one.z` is the first that can. So: N88's checks on the virtual XO-4, then N88's kernel on the stick

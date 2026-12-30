@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """Print the XO-4's clock, power and pin registers. Reads only. As root.
 
-Run it with the watchdog armed (deadman.py hold): reading a part of the chip
+Run it with the owner at home: reading a part of the chip
 that is switched off can stop the processor. The areas below are always on.
 Compare two outputs with diff: the numbers say what the firmware set up and
 what our Linux changed.

@@ -2,12 +2,12 @@
 # Try a kernel on the XO-4 once, without changing the stick. On the XO-4, as root:
 #
 #   try-kernel.sh load ZIMAGE DTB      put it in memory and check it
-#   try-kernel.sh start                arm the watchdog and jump into it
+#   try-kernel.sh start                jump into it
 #
-# The running system starts the new kernel straight from memory. The watchdog
-# goes on counting through that: if the new kernel freezes, the machine restarts
-# after four minutes, with the old kernel from the stick. If the new one works,
-# start `deadman.py hold` in it within those four minutes.
+# The running system starts the new kernel straight from memory. If the new one
+# freezes, somebody has to hold the power button until the light goes out and
+# then press it once: the old kernel starts from the stick. So do this only
+# while somebody is with the machine.
 #
 # Needs a running kernel with CONFIG_KEXEC and nr_cpus=1, and /usr/sbin/kexec.
 
@@ -21,13 +21,10 @@ load)
 	;;
 start)
 	[ "$(cat /sys/kernel/kexec_loaded 2>/dev/null)" = 1 ] || { echo "load a kernel first"; exit 1; }
-	for p in $(pgrep -f "deadman.py hold"); do kill "$p"; done
-	sleep 2
 	sync
 	echo s > /proc/sysrq-trigger
 	echo u > /proc/sysrq-trigger
 	sleep 3
-	deadman.py once 240 || exit 1
 	kexec -e
 	;;
 *)
