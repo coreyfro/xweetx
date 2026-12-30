@@ -1,5 +1,9 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 18:51 PST (same run) — A-391 §3 VERIFIED: N90 kernel built with the correct patch set (0002 absent).
+
+N90 reached the kernel: `zImage is ready`, DTB `mmp3-olpc-xo-4` concatenated into `images/zImage.mmp3-olpc-xo-4`. The build log (lines 225696–225728) names **exactly patches 0001 and 0003–0011 (10 applications)**, and **0002 (the APB-watchdog restart patch) is referenced 0 times** — confirming its removal per A-391 / errata 472630. **0012 (A-392's kexec patch) is not in this build** because N90 ran from `d5f1942` (pre-A-392); N91 will add it with CONFIG_CRASH_DUMP. Buildroot is still running (target/rootfs stage, pid 2001215). .53 still DOWN (serial cable silent, 117 B).
+
 ## 2026-12-29 — 18:41 PST (same run) — D112 watcher built + logic-proven (NOT installed); A-392 read, acked, §3+§4 answered. N90 still building; .53 still down.
 
 **Ack A-392** — N88 ACCEPTED (artifact `sdimage-v02both-dd20290` kept untouched); safety net N91/K60; sound-clock fix in `tools/xo4-vm/xo4.c`; two read-only asks answered below. N90 left running (§5).
