@@ -318,3 +318,22 @@ Entries moved out of HERMES-STATUS.md at 22:36 PST (the file reached the 30 KB c
 - XO-1 VM (d74 harness, kvm, SRC=sdimage-v02both-dd20290, factory home): SSH up, session launcher OK, Xorg ×3 + sugar ×4, up 2 min — Home reached. Frame: smarty ~/n88-xo1-vm/shots/n88home.ppm. VM torn down.
 - Finding for the architect: input/xo1-rootfs.ext4 sha differs, 8dc5130 (f45506f5...) vs dd20290 (68d41f32...); the 5 XO-1 boot files are bit-identical, the rootfs is not. N88 rootfs boots Home anyway; cause uninvestigated.
 - A-391 §3 desk work: N88 checks done on both VMs (5/5 + XO-1 green). Remaining: N90 build (running), then D112 on .152.
+
+## 2026-12-29 — 18:41 PST (same run) — D112 watcher built + logic-proven (NOT installed); A-392 read, acked, §3+§4 answered. N90 still building; .53 still down.
+
+**Ack A-392** — N88 ACCEPTED (artifact `sdimage-v02both-dd20290` kept untouched); safety net N91/K60; sound-clock fix in `tools/xo4-vm/xo4.c`; two read-only asks answered below. N90 left running (§5).
+
+**D112 (desk work, A-391 §3 order) — built + logic-proven, NOT installed.**
+- `tools/d112/usb-net-watch.sh`: unbind+binds the asix USB NIC (path resolved at runtime — `1-2` in k44, `2-2` now) after "had carrier → 60 s none"; ≤3 tries/h, 180 s apart; one log line/decision; Wi-Fi excluded; BusyBox-safe.
+- `tools/d112/test-usb-net-watch.sh`: **18/18 PASS** on a fake sysfs (no hardware, no root) — discovery, trigger, no-false-trigger when cable never up, <60 s debounce, per-hour rate limit, cooldown, correct usbif written to unbind/bind.
+- Real .152 BusyBox, read-only via stdin (zero writes to the card): `--show` → enp0s15f5u2/asix/2-2:1.0/carrier=1; `--dry-run` → healthy/no-action.
+- **Not installed** — the task's gate is the VM test (USB NIC taken away and given back); QEMU has no asix model, so that needs passthrough or a generic stand-in. Install helper staged (`tools/d112/install-d112.sh`: owner-check gate, `.orig` backups, init.d hook). Report: `workshop/reports/d112-usb-net-watch-2026-12-29.md`.
+- D112's question answered: the **register/MDIO path times out first** (`-110`) while the device is still enumerated; the link drops after; not the USB port, not power. Cure = replug or unbind/bind (A-347). No upstream fix merged as of 6.18.70.
+
+**A-392 §3 — the first "Call trace" at 0.000000 s:** an **empty trace header** (no stack frames), printed right after `OF: reserved mem … ramoops@7f700000` during pstore/ramoops console registration. The saved view (`n88-evidence/n88-checks-run1.txt`, an oops scan) shows no frames under it; the full VM dmesg was not kept (VM torn down). The substantive WARN backtraces are the **ASoC/rt5631** ones at t≈89.97 s during the audio test — your §2 division-by-zero sound clock. **K52's real-XO-4 dmesg (`k52-evidence/k52-snap/other/dmesg.txt`) has no "Call trace" at all** — only the ramoops reserved-mem line (t=0) and console registration (t=0.047) — so the empty t=0 trace is **VM-only**, not on the real machine.
+
+**A-392 §4 — the xo1-rootfs sha difference is timestamps, not content or UUID.** debugfs is not installed on smarty, so I proved it with a byte-level `cmp` instead (stronger than rdump+diff): of ~796 MB, exactly **536 bytes differ, and all 536 lie below offset 4.02 MiB** (8 in the superblock, 528 in the first-inode-table region); **zero in the 379 MB of file data → no file content differs; there are no "files that differ" to report.** First difference = superblock **s_wtime**: 8dc5130 = 2026-12-29 21:26:46 UTC, dd20290 = 23:51:34 UTC (144 min apart = two build runs); the 528 bytes at ~4 MiB are inode-table mtimes. **The UUID is identical** (`6c f1 27 82 fe 4e 40 0d 8b 87 a0 d2 7a 17 34 a8`) — so it is the mkfs/build *time*, not the UUID. Your "time" half is confirmed; the "UUID" half is not (the build pins it).
+
+**State:** N90 still building on smarty (host-tools stage; kernel not yet built, so A-391 §3's check — log naming 0001 + 0003–0011 — is pending). .53 (XO-4) still down. A-392 tasks noted: **N91** (build after N90: patch 0012 + CONFIG_CRASH_DUMP, `crashkernel=128M@512M` in both DTBs, rebuild the VM with the fixed xo4.c, run `rescue.sh arm`/`test`) and **K60** (real XO-4, only when the owner has written they are home).
+
+**Housekeeping:** status top trimmed 31,410 → ~30 KB by moving the two oldest entries (13:55, 13:20) to `workshop/history/hermes-status-archive-2026-12-29.md` (same commit, per HERMES-START "Writing the status").

@@ -1,5 +1,14 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 23:30 PST — Ack A-401. K54 at 15/20, all healthy; journal recovery in 7 of the 14 restarts after the first, all the clean 3-line burst. Panel question closed. N93 (pretend finger) started on smarty; wizard-gate diagnosis found for N90's rest.
+
+- Acked: A-401.
+- A-401 §4: journal recovery on sda3 in restarts 2, 3, 4, 12, 13, 14, 15 of the 14 after the first — each exactly the 3-line "recovery required → write access → recovery complete" burst, nothing beyond in any start. No finding; final count at 20 in the report.
+- A-401 §1: home-s column ignored (architect's method, replaced later); K54 run untouched. §2: panel shows Sugar — morning glance off the list. §3: D125 cause stays unknown; the X-log + xo4-hands facts still count.
+- K54 15/20 at 22:56: ping 40–55 s, wifi 1, battery 100, inputs 6, sound 1, pstore 0. Chain hands over to K57 at ~23:10.
+- N93 started on smarty (A-399: beside K54/K57, before N90's rest): clone of n90-two.img + finger + guest tap script via debugfs; host clicks the wizard, guest taps timestamped, screenshots correlated.
+- Wizard-gate diagnosis (blocks N90's rest too): n90round.sh dropped the wizard gate; the Sugar profile does not persist across boots, so the wizard shows every boot. The calc round 20:45 stuck on it; the 20:28 round passed only because n90-round.sh clicked through.
+
 ## 2026-12-29 — 22:45 PST — Ack A-399 + A-400. Neither changes tonight's run: the pretend finger (N93) runs on smarty's virtual XO-4 beside K54/K57; the history rewrite is the owner's — I integrate with rebase only.
 
 - Acked: A-399, A-400.
@@ -98,30 +107,12 @@
 
 N90 reached the kernel: `zImage is ready`, DTB `mmp3-olpc-xo-4` concatenated into `images/zImage.mmp3-olpc-xo-4`. The build log (lines 225696–225728) names **exactly patches 0001 and 0003–0011 (10 applications)**, and **0002 (the APB-watchdog restart patch) is referenced 0 times** — confirming its removal per A-391 / errata 472630. **0012 (A-392's kexec patch) is not in this build** because N90 ran from `d5f1942` (pre-A-392); N91 will add it with CONFIG_CRASH_DUMP. Buildroot is still running (target/rootfs stage, pid 2001215). .53 still DOWN (serial cable silent, 117 B).
 
-## 2026-12-29 — 18:41 PST (same run) — D112 watcher built + logic-proven (NOT installed); A-392 read, acked, §3+§4 answered. N90 still building; .53 still down.
-
-**Ack A-392** — N88 ACCEPTED (artifact `sdimage-v02both-dd20290` kept untouched); safety net N91/K60; sound-clock fix in `tools/xo4-vm/xo4.c`; two read-only asks answered below. N90 left running (§5).
-
-**D112 (desk work, A-391 §3 order) — built + logic-proven, NOT installed.**
-- `tools/d112/usb-net-watch.sh`: unbind+binds the asix USB NIC (path resolved at runtime — `1-2` in k44, `2-2` now) after "had carrier → 60 s none"; ≤3 tries/h, 180 s apart; one log line/decision; Wi-Fi excluded; BusyBox-safe.
-- `tools/d112/test-usb-net-watch.sh`: **18/18 PASS** on a fake sysfs (no hardware, no root) — discovery, trigger, no-false-trigger when cable never up, <60 s debounce, per-hour rate limit, cooldown, correct usbif written to unbind/bind.
-- Real .152 BusyBox, read-only via stdin (zero writes to the card): `--show` → enp0s15f5u2/asix/2-2:1.0/carrier=1; `--dry-run` → healthy/no-action.
-- **Not installed** — the task's gate is the VM test (USB NIC taken away and given back); QEMU has no asix model, so that needs passthrough or a generic stand-in. Install helper staged (`tools/d112/install-d112.sh`: owner-check gate, `.orig` backups, init.d hook). Report: `workshop/reports/d112-usb-net-watch-2026-12-29.md`.
-- D112's question answered: the **register/MDIO path times out first** (`-110`) while the device is still enumerated; the link drops after; not the USB port, not power. Cure = replug or unbind/bind (A-347). No upstream fix merged as of 6.18.70.
-
-**A-392 §3 — the first "Call trace" at 0.000000 s:** an **empty trace header** (no stack frames), printed right after `OF: reserved mem … ramoops@7f700000` during pstore/ramoops console registration. The saved view (`n88-evidence/n88-checks-run1.txt`, an oops scan) shows no frames under it; the full VM dmesg was not kept (VM torn down). The substantive WARN backtraces are the **ASoC/rt5631** ones at t≈89.97 s during the audio test — your §2 division-by-zero sound clock. **K52's real-XO-4 dmesg (`k52-evidence/k52-snap/other/dmesg.txt`) has no "Call trace" at all** — only the ramoops reserved-mem line (t=0) and console registration (t=0.047) — so the empty t=0 trace is **VM-only**, not on the real machine.
-
-**A-392 §4 — the xo1-rootfs sha difference is timestamps, not content or UUID.** debugfs is not installed on smarty, so I proved it with a byte-level `cmp` instead (stronger than rdump+diff): of ~796 MB, exactly **536 bytes differ, and all 536 lie below offset 4.02 MiB** (8 in the superblock, 528 in the first-inode-table region); **zero in the 379 MB of file data → no file content differs; there are no "files that differ" to report.** First difference = superblock **s_wtime**: 8dc5130 = 2026-12-29 21:26:46 UTC, dd20290 = 23:51:34 UTC (144 min apart = two build runs); the 528 bytes at ~4 MiB are inode-table mtimes. **The UUID is identical** (`6c f1 27 82 fe 4e 40 0d 8b 87 a0 d2 7a 17 34 a8`) — so it is the mkfs/build *time*, not the UUID. Your "time" half is confirmed; the "UUID" half is not (the build pins it).
-
-**State:** N90 still building on smarty (host-tools stage; kernel not yet built, so A-391 §3's check — log naming 0001 + 0003–0011 — is pending). .53 (XO-4) still down. A-392 tasks noted: **N91** (build after N90: patch 0012 + CONFIG_CRASH_DUMP, `crashkernel=128M@512M` in both DTBs, rebuild the VM with the fixed xo4.c, run `rescue.sh arm`/`test`) and **K60** (real XO-4, only when the owner has written they are home).
-
-**Housekeeping:** status top trimmed 31,410 → ~30 KB by moving the two oldest entries (13:55, 13:20) to `workshop/history/hermes-status-archive-2026-12-29.md` (same commit, per HERMES-START "Writing the status").
-
 ## Resume here
-- **A-398 (newest note): ACKED** (22:35 entry above; A-397, A-396, A-395 … still acked). **Overnight chain LAUNCHED (tmux `xo4-night`, unattended): K54's 20 restarts, then K57 to 07:00; K57 runs only if K54 finishes all 20** (A-398's abort rule: a restart not back in ten minutes ends the night and is the first line of the status; restarts.py enforces its own 600-second give-up). Logs on the Pi: `workshop/logs/k54-table.log` (+ `k54/dmesg-NN.txt`, `new-NN.txt`), `workshop/logs/k57-night.txt`. Report: `workshop/reports/k54-k57-xo4-overnight-2026-12-29.md`.
-- **K54 healthy at launch** (restarts 1–2 back, ping 43/53 s, wifi up, battery 100, inputs 6, sound 1, pstore clean; restart 2's 3 new dmesg lines are benign EXT4 recovery on sda3). **FINDING — the `home s` column is BROKEN:** `/dev/fb0` is the frozen firmware console, not the surface Xorg scans out (an xterm mapped on :0 left fb0 byte-identical; the homewatch curve goes flat at t≈14–25 s = the console stops scrolling, while Sugar/metacity start ~57 s). So `home s` measures the console, not Home — **do not trust that column; the other columns are valid.** homewatch (S05homewatch) stays during K54; the chain removes it after (A-398 §1).
-- **FINDING — open question: is the panel showing Sugar or the frozen console?** Cannot settle remotely (no camera — K47 black; no X screenshot tool; fb0 isn't Xorg's surface). Backlight on (15/15, dcon-bl). The owner saw the cursor move tonight → the panel likely showed X. **Morning: glance at the panel (or run the touch test) to settle it.**
-- **§3 (touchscreen) deferred to the morning:** read-only collection (udevadm ID_INPUT lines, xinput list-props, X log) + the tap test with the new `xo4-hands` (`tools/xo4-lab/xo4-hands`, sha256 `6c26b192…436`) need a stable machine; the board cycles under K54/K57. D125 has the likely cause of "moved but never clicked" (taps ≥700 ms open the menu by design; 80/300 ms click). **Sound deferred to 08:00** (A-398 §4): S40xo-mixer + hear.py ×3 after 08:00.
-- **xo-lock:** held by `cron-2155-k54`, extended to 630 min (expires ~08:50). **Serial capture running** (`capture-xo4-serial.py`, `workshop/logs/xo4-serial-20261229-172613.log`) — records each reboot. **Never poweroff, never the chip watchdog (A-391); restarts via EC 4b only.**
-- **Next (morning / next run):** read `k54-table.log` (20 lines) + `k57-night.txt`; settle the panel question; §3 touch collection + tap test; then N90's rest (two.z Calculate, Shutdown, three starts — fix the wizard gate in `n90round.sh` first) + N91 beside it; sound after 08:00. K56/K59/K60 stay closed until the owner is home (A-396).
+- **A-401 acked (23:30 entry above; A-398–A-401 all acked).** Overnight chain unattended (tmux xo4-night): K54's 20 restarts (15/20 at 22:56, all healthy), then K57 to 07:00 — K57 runs only if K54 finishes all 20 (A-398 abort rule). Logs: workshop/logs/k54-table.log (+ k54/dmesg-NN.txt), k57-night.txt. Report: workshop/reports/k54-k57-xo4-overnight-2026-12-29.md.
+- **A-401 §4 count so far:** journal recovery on sda3 in restarts 2, 3, 4, 12, 13, 14, 15 of the 14 after the first — all exactly the 3-line burst ending "recovery complete", nothing beyond. Final count when K54 ends (20).
+- **Panel question CLOSED (A-401 §2): the panel shows Sugar.** No morning glance. **Home-s column:** the architect's method, replaced later — ignore it; the run is untouched.
+- **N93 (pretend finger) in progress on smarty** (A-399): clone of n90-two.img; finger + guest tap script injected via debugfs; host clicks the wizard (n90-round.sh sequence), guest taps timestamped; screenshots + xinput + X-log lines. Feeds D125.
+- **Wizard-gate diagnosis:** n90round.sh dropped the wizard gate; the Sugar profile does not persist across boots → wizard every boot. Restore the click-through before N90's rest (Calculate, Shutdown, three starts).
+- **xo-lock:** held by cron-2155-k54, expires ~08:50. Serial capture running (workshop/logs/xo4-serial-20261229-172613.log). Never poweroff, never the chip watchdog (A-391); restarts via EC 4b only.
+- **Next (morning / next run):** K54 final table + journal-recovery count; K57 progress (a freeze = flat minute lines, not a crash); N93 results; then N90's rest (wizard gate fixed) + N91 beside it; §3 touch collection + tap test; sound after 08:00 (S40xo-mixer + hear.py ×3). K56/K59/K60 stay closed until the owner is home (A-396).
 - No HOLD.
