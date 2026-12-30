@@ -678,6 +678,7 @@ A patch drop is a scheduled pipeline that ends in a one-page report and a signat
 
 1. **Bump:** the newest Buildroot LTS point release, the newest kernel stable in our series, our carried patches rebased. A bot opens the change as a pull request.
 2. **Build twice** (Pi 5 build host and a cloud runner) and compare hashes.
+   *(Since 2026-12-30 the gates of steps 3 to 5 run through one door, the release battery: [`tools/battery/`](../tools/battery/README.md).)*
 3. **Static gates:** parity, Buildroot and kernel config checks (current kernel and the next longterm), CPU-feature check on every binary, CVE diff, licence headers.
 4. **QEMU gates:** both boards boot, all services start, the Journal conformance suite passes.
 5. **Hardware bench:** both real XOs boot the new card, run `xo-bench.sh` against the targets, join the bench hotspot, install the drop as an update from the previous drop, and roll back once (by failing the health check on purpose).

@@ -17,6 +17,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-30, 14:11 PST: your release battery has a start.** One command runs a list of tests in rounds and writes the result sheet itself ([`tools/battery/`](../tools/battery/README.md)). The file checks are in the list; the
+  virtual and the real XOs follow (N96, K61). From v0.2 on: all green, three rounds, or no release.
 - **12-30, 14:10 PST: one of Hermes's reports today was not real output.** It wrote part of a test's output from memory. Found by comparing checksums; a check on every push now refuses such sums. I compared all 7,293 in
   the project: three were wrong, two of them in that report. This morning's zygote numbers are real: three separate logs agree on all 80 starts.
 - **12-30, 13:15 PST: sound, second try, still not known.** The new test had a mistake of mine: it never started the microphone. Fixed; this time it runs on the virtual XO-4 first. Found on the way: **why the XO-4 starts with

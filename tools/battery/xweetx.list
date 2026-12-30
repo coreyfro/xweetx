@@ -1,0 +1,26 @@
+# The release battery (plan and rules: README.md). stage | name | rounds | minutes | command
+#
+# Values to give: ROOT1, ROOT4 = the unpacked root file systems of the XO-1's and the XO-4's half, taken out of
+# the finished image; WORK = the image's work folder; IMG = the image file.
+
+files | the-image       | 1 | 10 | sha256sum "$IMG"
+files | same-software   | 1 | 10 | python3 scripts/compare-images.py "$ROOT1" "$ROOT4"
+files | no-keys         | 1 | 20 | sh tools/check-no-keys.sh -img "$IMG" "$WORK"
+files | languages-xo1   | 1 | 20 | python3 tools/test-languages.py "$ROOT1"
+files | languages-xo4   | 1 | 20 | python3 tools/test-languages.py "$ROOT4"
+files | settings-xo1    | 1 | 5  | python3 tools/test-settings.py "$ROOT1"
+files | settings-xo4    | 1 | 5  | python3 tools/test-settings.py "$ROOT4"
+
+# Not written yet. They count as "could not run", so the battery can't pass without them.
+vm    | first-start     | 3 | 30 | echo "N96"; exit 77
+vm    | nine-activities | 3 | 60 | echo "N96"; exit 77
+vm    | sharing         | 3 | 30 | echo "N96"; exit 77
+vm    | language-change | 3 | 30 | echo "N96"; exit 77
+vm    | settings-pages  | 3 | 30 | echo "N96"; exit 77
+vm    | restart-and-off | 3 | 30 | echo "N96"; exit 77
+xo    | ten-restarts    | 3 | 60 | echo "K61"; exit 77
+xo    | nine-activities-xo | 3 | 60 | echo "K61"; exit 77
+xo    | as-fast-as-before  | 3 | 60 | echo "K61"; exit 77
+xo    | sound-wifi-keys | 3 | 30 | echo "K61"; exit 77
+xo    | update-from-the-last-release | 1 | 60 | echo "K61"; exit 77
+xo    | the-night       | 1 | 660 | echo "K61"; exit 77

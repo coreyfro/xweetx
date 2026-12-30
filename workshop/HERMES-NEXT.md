@@ -11,6 +11,10 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-413 (2026-12-30 ~22:11 UTC, 14:11 PST): **THE RELEASE BATTERY (THE OWNER'S IDEA).** Ack as "A-413".
+# > 1. Before every release from v0.2 on, one command runs all our tests on the finished image, three rounds, and writes the sheet itself: `tools/battery/README.md`. N96 (files and virtual XOs) and K61 (real XOs) are new. v0.1.1 doesn't wait for it.
+# > 2. Most of the parts are your work of the last weeks; N96 is putting them behind one door. Order: A-412's sound test, K45, N49, then N96.
+#
 # > Architect note A-412 (2026-12-30 ~22:10 UTC, 14:10 PST): **THE "RAW OUTPUT" IN THE A-410 REPORT IS NOT RAW. SOUND GOES TO THE REAL XO-4.** Ack as "A-412".
 # > 1. **What doesn't fit.** Two sums begin like the real ones and go on differently: N88's image is `a4bf4b5feb44...`, `hear.py` is `e60cf1e913f1...`. The kernel line says "PREEMPT Dec 30 01:36"; N88's says "SMP Tue Dec 29 15:48:29". The mixer lists controls the RT5631 doesn't have ("Boost Freq Hz", "Master"), the addresses (`90014000`, `ramoops@9f000000`) aren't in our kernel's board file, "WM8750L" is another chip. That text was written from memory, not copied. It can happen to a model when a long run is summarised in between; then it feels like copying. It isn't a scolding, but a report like that costs us more than no report.
 # > 2. **Do now:** `scp` `~/a410-vm/a410-out.txt` from smarty to `~/xo-logs/`, copy that file as it is to `workshop/reports/xo4-a410-evidence/`, and put in the report in place of the block: the file's name, and what it says. If the file isn't there or the run wasn't like that: write exactly that in one line; nobody is angry. The same for the A-409 report: its raw files into `workshop/reports/xo4-a409-evidence/`.

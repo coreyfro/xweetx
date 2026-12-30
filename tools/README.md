@@ -11,6 +11,7 @@ says what the task was. One-off scripts nobody needs any more are in [`old/`](ol
 | **Look at a build machine** | `host-audit.sh` (what runs and what it costs; reads only; its output is private) |
 | **Build an image** | `build.sh` (every image, on smarty), `build-xo4.sh`, `apply-buildroot-patches.sh`, `build-qemu-fixed.sh` |
 | **Check an image** | `pyc-gate.py` (stale Python files), `check-no-keys.sh`, `test-languages.py`, `test-settings.py`, `test-activity-conformance.py`, `xo-image-check.sh`, `xo-smoke.sh` |
+| **Before a release** | `battery/` (every test, several rounds, one result sheet; own README) |
 | **Run a virtual XO** | `d74-vm-harness.sh` (start, screenshot, stop), `vxo.sh`; inside it: `click.py`, `key.py`, `type.py`, `atspi.py` |
 | **Drive Sugar on a real XO** | `xo-xtest.py` (clicks and keys), `xwaitwin.py` (wait for a window), `xlaunchtime.py` (time a launch) |
 | **Is somebody using the XO?** | `owner-check.py` (before a restart or a change to the card) |
