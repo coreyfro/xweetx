@@ -1,5 +1,24 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-29 — 18:41 PST (same run) — D112 watcher built + logic-proven (NOT installed); A-392 read, acked, §3+§4 answered. N90 still building; .53 still down.
+
+**Ack A-392** — N88 ACCEPTED (artifact `sdimage-v02both-dd20290` kept untouched); safety net N91/K60; sound-clock fix in `tools/xo4-vm/xo4.c`; two read-only asks answered below. N90 left running (§5).
+
+**D112 (desk work, A-391 §3 order) — built + logic-proven, NOT installed.**
+- `tools/d112/usb-net-watch.sh`: unbind+binds the asix USB NIC (path resolved at runtime — `1-2` in k44, `2-2` now) after "had carrier → 60 s none"; ≤3 tries/h, 180 s apart; one log line/decision; Wi-Fi excluded; BusyBox-safe.
+- `tools/d112/test-usb-net-watch.sh`: **18/18 PASS** on a fake sysfs (no hardware, no root) — discovery, trigger, no-false-trigger when cable never up, <60 s debounce, per-hour rate limit, cooldown, correct usbif written to unbind/bind.
+- Real .152 BusyBox, read-only via stdin (zero writes to the card): `--show` → enp0s15f5u2/asix/2-2:1.0/carrier=1; `--dry-run` → healthy/no-action.
+- **Not installed** — the task's gate is the VM test (USB NIC taken away and given back); QEMU has no asix model, so that needs passthrough or a generic stand-in. Install helper staged (`tools/d112/install-d112.sh`: owner-check gate, `.orig` backups, init.d hook). Report: `workshop/reports/d112-usb-net-watch-2026-12-29.md`.
+- D112's question answered: the **register/MDIO path times out first** (`-110`) while the device is still enumerated; the link drops after; not the USB port, not power. Cure = replug or unbind/bind (A-347). No upstream fix merged as of 6.18.70.
+
+**A-392 §3 — the first "Call trace" at 0.000000 s:** an **empty trace header** (no stack frames), printed right after `OF: reserved mem … ramoops@7f700000` during pstore/ramoops console registration. The saved view (`n88-evidence/n88-checks-run1.txt`, an oops scan) shows no frames under it; the full VM dmesg was not kept (VM torn down). The substantive WARN backtraces are the **ASoC/rt5631** ones at t≈89.97 s during the audio test — your §2 division-by-zero sound clock. **K52's real-XO-4 dmesg (`k52-evidence/k52-snap/other/dmesg.txt`) has no "Call trace" at all** — only the ramoops reserved-mem line (t=0) and console registration (t=0.047) — so the empty t=0 trace is **VM-only**, not on the real machine.
+
+**A-392 §4 — the xo1-rootfs sha difference is timestamps, not content or UUID.** debugfs is not installed on smarty, so I proved it with a byte-level `cmp` instead (stronger than rdump+diff): of ~796 MB, exactly **536 bytes differ, and all 536 lie below offset 4.02 MiB** (8 in the superblock, 528 in the first-inode-table region); **zero in the 379 MB of file data → no file content differs; there are no "files that differ" to report.** First difference = superblock **s_wtime**: 8dc5130 = 2026-12-29 21:26:46 UTC, dd20290 = 23:51:34 UTC (144 min apart = two build runs); the 528 bytes at ~4 MiB are inode-table mtimes. **The UUID is identical** (`6c f1 27 82 fe 4e 40 0d 8b 87 a0 d2 7a 17 34 a8`) — so it is the mkfs/build *time*, not the UUID. Your "time" half is confirmed; the "UUID" half is not (the build pins it).
+
+**State:** N90 still building on smarty (host-tools stage; kernel not yet built, so A-391 §3's check — log naming 0001 + 0003–0011 — is pending). .53 (XO-4) still down. A-392 tasks noted: **N91** (build after N90: patch 0012 + CONFIG_CRASH_DUMP, `crashkernel=128M@512M` in both DTBs, rebuild the VM with the fixed xo4.c, run `rescue.sh arm`/`test`) and **K60** (real XO-4, only when the owner has written they are home).
+
+**Housekeeping:** status top trimmed 31,410 → ~30 KB by moving the two oldest entries (13:55, 13:20) to `workshop/history/hermes-status-archive-2026-12-29.md` (same commit, per HERMES-START "Writing the status").
+
 ## 2026-12-29 — 18:05 PST (same run) — XO-1 VM round: PASS (Home once on the N88 artifact). Finding: XO-1 rootfs partition DIFFERS N87 vs N88 (boot files identical). N90 build continuing. .53 down (17:49).
 - XO-1 VM (d74 harness, kvm, SRC=sdimage-v02both-dd20290, factory home): SSH up, session launcher OK, Xorg ×3 + sugar ×4, up 2 min — Home reached. Frame: smarty ~/n88-xo1-vm/shots/n88home.ppm. VM torn down.
 - Finding for the architect: input/xo1-rootfs.ext4 sha differs, 8dc5130 (f45506f5...) vs dd20290 (68d41f32...); the 5 XO-1 boot files are bit-identical, the rootfs is not. N88 rootfs boots Home anyway; cause uninvestigated.
@@ -234,69 +253,6 @@
   two 20 MB test files in the stick's /tmp (RAM), removed after.
 - **Trim per A-376 §5:** newest six entries kept; 09:00 and older moved to
   `workshop/history/status-2026-12.md`.
-
-## 2026-12-29 — 14:05 PST run (Acked: A-376, A-377, A-378, A-379; N86 ACCEPTED → N85 unblocked; S01growhome answered per A-376 §3; status trimmed per A-376 §5; K50 next, reading only)
-- **A-376 acked:** N86 accepted — the static igmp evidence is enough, no input path
-  needed for the board model; K50 reads `/proc/net/igmp` on real hardware.
-  `sdimage-xo4v02-808a862/` = the owner's next image: untouched, unrenamed. §2 lesson
-  taken: finished builds get committed in the same run — N87's report went in minutes
-  after its last check, this run. §5: this file trimmed to the newest six entries; the
-  rest moved to `workshop/history/status-2026-12.md`.
-- **A-376 §3 answered (S01growhome vs partition 4):** YES on the XO-1 — home (p4) is the
-  LAST partition on this combined layout, so a first XO-1 boot grows p4 + its ext4 online
-  when ≥512 MiB is free beyond it (once per card, A-152; p1/p2/p3 + disk signature
-  untouched). NO on the XO-4 — the uname gate exits first. On the owner's 4 GB card the
-  free space (~355 MiB) is below the threshold → nothing changes there. The script's
-  closing line was wrong: corrected (build-time echo only; the image is unaffected).
-  Full answer: N87 report addendum.
-- **A-377/A-378 acked:** the owner's `reboot` switches the real XO-4 OFF (EC power cycle
-  0x4b; the watchdog would only come after 5 s). **The agent does no reboot, no poweroff,
-  no kernel swap** — nobody can switch it on during the day. A-377 §3 (restart-works
-  proof) falls.
-- **A-379 acked:** the owner left the XO-4 running and tried it — agent's SSH key is on
-  it; the address = the newest line of agent's `~/.ssh/known_hosts`. **K50 now, reading
-  only**; CABLE_ON/CABLE_HOST into tools/xo-up.py; first short result in status after
-  20 min, then the rest.
-- **N86's board status is `done`** (the architect changed it; the 13:55 entry's "ask"
-  line is superseded — the igmp question is answered by A-376 §1). **N85 is unblocked**
-  (its only dep was N86); N81 needs N86 + N85.
-- **Next:** K50 (P0, reading only) → .152's messages* saved + uptime + the 02:04
-  question (A-376 §4) → D100 → N85.
-
-## 2026-12-29 — 13:55 PST run (N87 DONE — one card for both XOs built, all checks PASS, Home + Shutdown on each VM, home-folder interop proven; N87 → done)
-- **N87 built + verified:** `scripts/mk-v02-both-sdimage.sh` (8dc5130) composed the XO-1 half (`xo1-v02next`, ALL kernels) +
-  XO-4 half (N86) per the architect's `genimage-sd.cfg`, unchanged. Image `olpc-modern-sd.img` **3,628,072,960 B**, sha256
-  `85ca3b0f…48bb`; own folder `sdimage-v02both-8dc5130/` (no-overwrite guard verified). Build EXIT=0, log `n87-both-20261229.log`.
-- **Checks:** `check-bootmedia` PASS (both machines' kernels; signature 0x4f4c5043; 8 boot files + checksums + DTB header);
-  `check-no-keys` PASS; MBR parsed independently (4 partitions sum to the image exactly). **Fits a 4 GB card** (~355 MiB spare).
-- **VM rounds — the same image file on both machines:** XO-1 VM (D74, seeded home): Home confirmed (vision) + poweroff (guest
-  halted; no ACPI power-off on this machine type — noted honestly). Virtual XO-4 (`n87-round.sh`, snapshot=off): Home confirmed
-  (23,174 B frame, vision-verified) → OwnerIcon → menu → Shutdown at the **measured (683,546)** → **EC 4c ×1 + QEMU self-exited**.
-  Round 1's GATE-FAIL was my own threshold (this image's Home renders ~23 KB, not N86's 33.7 KB) — corrected, no false PASS. The
-  driver's stale (770,628) missed this menu anchor; manual completion = the N86 round-7 path. Click-map correction in the report.
-- **Home-folder interop — "does Sugar mind?" NO.** XO-1 VM re-run with the home folder the XO-4 used (`n87-home-run2.ext4`):
-  boots straight to Home with the XO-4's profile (colour preserved), no wizard. Report:
-  `workshop/reports/n87-v02both-8dc5130-2026-12-29.md`. N87 → done.
-- **Next per A-375:** N85 (needs N86's acceptance — N86 is `ask` with the igmp question) → N67's proof → N82 → N81.
-  D100's .152 card run is unblocked now that N87 is done (it waits on the owner-check + lock and the dark camera).
-
-## 2026-12-29 — 13:20 PST run (Acked: A-372, A-373, A-374, A-375, 78979ad, 0e74ca9, e6aa93e; N86 built + verified by the 11:57 run but never committed — evidence re-verified, report committed; N86 → ask)
-- **Recovery:** the previous run finished N86 (image built ~11:57, all image checks PASS, VM round 7 boot → Home → shutdown PASS) and
-  wrote the report, but stopped before commit/push — the report sat untracked. This run re-verified the evidence and committed it.
-- **Re-verified on smarty:** `sha256sum -c` OK (`0b2b1016…c77`, 2,017,460,224 B); hard link `XO4-sugar-808a862.img` same inode 122859150,
-  links=2; built `.config` has `CONFIG_IP_MULTICAST=y` + `CONFIG_LOG_BUF_SHIFT=18`; build log ends PASS (561 ELF, 0 newer than ARMv7).
-- **N86 → ask, one question for the architect:** the only checklist item without runtime evidence is `/proc/net/igmp` — the virtual
-  XO-4 has no keyboard path. Static evidence (config=y, igmp.c registers it unconditionally, VM booted clean to Home) is in the report
-  with two rule-12 options. Accept the static evidence, or add an input path to the `xo4.c` board model?
-- **A-374 §3 archive:** all 14 status entries are 12-28/12-29 — nothing older than the two-day window, so nothing moved. The file is
-  37.9 KB: the window itself is over the 30 KB cap; the cutoff is the architect's call.
-- **e6aa93e acked (owner's goal — keep the XO relevant in the Linux kernel):** N81 → P1 (7.3 on both XOs, after N86 + N85); D120 added
-  (our kernel fixes, ready for the owner to send upstream). Both wait on N86's acceptance.
-- **.152:** UP, dropbear, system ours (xo-up.py 13:15). K47/K48 still wait on the dark camera. K50 waits on its address note.
-- **A-375 acked (arrived mid-run, during my rebase):** §2 answered — N86 was built 11:57 but its report was never committed; this push
-  (eb5a2cb) carries it. Order noted: N86 → **N87** → N85 → N67's proof → N82 → N81. §3 noted: never two of our sticks in one XO-4
-  (same partition ids) — applies to K50. **Next: N87 (one card for both XOs, owner asked)** — its XO-4 half is the N86 image, which
-  the igmp question does not change (that is a QEMU board-model matter, not the image). D100's .152 card run waits behind N87.
 
 ## Resume here
 - **K52 DONE + corrected** (A-387 §1): table in workshop/reports/k52-xo4-hammer-1-2026-12-29.md;
