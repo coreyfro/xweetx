@@ -1,0 +1,225 @@
+/tmp/k42carm-zygote-0.3.py:189: DeprecationWarning: Gio.Settings.list_schemas is deprecated
+  if "org.sugarlabs.font" in Gio.Settings.list_schemas():
+/tmp/k42carm-zygote-0.3.py:190: PyGIDeprecationWarning: Using positional arguments with the GObject constructor has been deprecated. Please specify keyword(s) for "schema" or use a class specific constructor. See: https://wiki.gnome.org/Projects/PyGObject/InitializerDeprecations
+  settings = Gio.Settings("org.sugarlabs.font")
+/tmp/k42carm-zygote-0.3.py:191: DeprecationWarning: Gio.Settings.list_keys is deprecated
+  for key in settings.list_keys():
+[zygote] PRELOAD-COMPLETE modules=264
+[zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1
+[zygote] AUDIT: no X11 connections, no dbus connections
+[zygote] LISTENING socket=/tmp/sugar-zygote-1000.sock version=0.3-a268
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-24825_162802.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-24825_162802.log'
+
+** (sugar-activity3:24879): WARNING **: 16:28:10.887: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-24825_162818.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-24825_162818.log'
+
+** (sugar-activity3:24975): WARNING **: 16:28:26.535: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_162840.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_162840.log'
+
+** (sugar-activity3:25081): WARNING **: 16:28:49.339: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_162856.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_162856.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_162912.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_162912.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_162927.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_162927.log'
+
+** (sugar-activity3:25358): WARNING **: 16:29:36.800: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_162944.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_162944.log'
+
+** (sugar-activity3:25446): WARNING **: 16:29:53.223: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163000.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163000.log'
+
+** (sugar-activity3:25552): WARNING **: 16:30:08.902: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163016.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163016.log'
+
+** (sugar-activity3:25640): WARNING **: 16:30:24.426: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163032.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163032.log'
+
+** (sugar-activity3:25733): WARNING **: 16:30:41.073: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163048.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163048.log'
+
+** (sugar-activity3:25822): WARNING **: 16:30:57.603: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163105.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163105.log'
+
+** (sugar-activity3:25915): WARNING **: 16:31:13.301: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163120.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163120.log'
+
+** (sugar-activity3:26003): WARNING **: 16:31:29.019: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163136.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163136.log'
+
+** (sugar-activity3:26096): WARNING **: 16:31:45.721: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163153.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163153.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163209.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163209.log'
+
+** (sugar-activity3:26278): WARNING **: 16:32:18.000: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163225.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163225.log'
+
+** (sugar-activity3:26366): WARNING **: 16:32:33.641: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163241.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163241.log'
+
+** (sugar-activity3:26459): WARNING **: 16:32:50.188: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163257.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163257.log'
+
+** (sugar-activity3:26547): WARNING **: 16:33:06.748: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163314.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163314.log'
+
+** (sugar-activity3:26642): WARNING **: 16:33:22.497: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163330.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163330.log'
+
+** (sugar-activity3:26730): WARNING **: 16:33:38.182: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Calculate-25021_163345.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Calculate-25021_163345.log'
+
+** (sugar-activity3:26823): WARNING **: 16:33:54.768: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163402.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163402.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b798' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b798' has no handler with id '2364'
+
+** (sugar-activity3:26913): WARNING **: 16:34:12.516: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163420.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163420.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8d7a8' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8d7a8' has no handler with id '2364'
+
+** (sugar-activity3:27026): WARNING **: 16:34:29.546: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163437.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163437.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b7b8' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b7b8' has no handler with id '2364'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163453.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163453.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b608' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b608' has no handler with id '2364'
+
+** (sugar-activity3:27246): WARNING **: 16:35:04.127: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163511.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163511.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b778' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b778' has no handler with id '2364'
+
+** (sugar-activity3:27353): WARNING **: 16:35:21.856: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163529.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163529.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b608' has no handler with id '2363'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b608' has no handler with id '2363'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163547.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163547.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b778' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b778' has no handler with id '2364'
+
+** (sugar-activity3:27586): WARNING **: 16:35:56.603: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163604.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163604.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8ca98' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8ca98' has no handler with id '2364'
+
+** (sugar-activity3:27699): WARNING **: 16:36:14.368: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163621.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163621.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b798' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b798' has no handler with id '2364'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163639.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163639.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b5f8' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b5f8' has no handler with id '2364'
+
+** (sugar-activity3:27918): WARNING **: 16:36:49.167: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163656.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163656.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b788' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b788' has no handler with id '2364'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163713.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163713.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b788' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b788' has no handler with id '2364'
+
+** (sugar-activity3:28141): WARNING **: 16:37:24.102: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163731.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163731.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8d798' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8d798' has no handler with id '2364'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163749.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163749.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8c7a8' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8c7a8' has no handler with id '2364'
+
+** (sugar-activity3:28361): WARNING **: 16:37:59.018: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163806.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163806.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b5e8' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b5e8' has no handler with id '2364'
+
+** (sugar-activity3:28469): WARNING **: 16:38:16.031: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163823.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163823.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b608' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b608' has no handler with id '2364'
+
+** (sugar-activity3:28581): WARNING **: 16:38:34.005: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163841.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163841.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b778' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b778' has no handler with id '2364'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163859.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163859.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b628' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b628' has no handler with id '2364'
+
+** (sugar-activity3:28802): WARNING **: 16:39:09.161: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163916.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163916.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b7b8' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b7b8' has no handler with id '2364'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Write-25021_163933.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Write-25021_163933.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f8b778' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f8b778' has no handler with id '2364'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_163951.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_163951.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164008.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164008.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164024.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164024.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164040.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164040.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164057.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164057.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164114.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164114.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164130.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164130.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164146.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164146.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164203.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164203.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164220.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164220.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164235.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164235.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164251.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164251.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164308.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164308.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164325.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164325.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164341.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164341.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164358.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164358.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164415.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164415.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164432.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164432.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164448.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164448.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-Paint-25021_164504.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-Paint-25021_164504.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164520.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164520.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164538.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164538.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164553.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164553.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164609.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164609.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164626.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164626.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164642.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164642.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164658.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164658.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164714.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164714.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164731.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164731.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164748.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164748.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164804.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164804.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164820.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164820.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164837.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164837.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164853.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164853.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164909.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164909.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164925.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164925.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164942.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164942.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_164959.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_164959.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_165015.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_165015.log'
+[zygote-child] cannot open log /root/k42carm-out-20261230/launch-TurtleBlocks-25021_165031.log: [Errno 13] Permission denied: '/root/k42carm-out-20261230/launch-TurtleBlocks-25021_165031.log'

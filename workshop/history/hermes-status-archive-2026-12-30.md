@@ -4,6 +4,27 @@ Entries moved out of HERMES-STATUS.md at 00:40 PST (the file reached the 30 KB c
 
 Entries moved at 06:30 PST (the file neared the 30 KB cap again): the next-oldest three (2026-12-29 21:55–22:45).
 
+
+Entries moved at 09:00 PST (the file reached the 30 KB cap again): the next-oldest two (2026-12-29 23:30–23:45).
+
+## 2026-12-29 — 23:45 PST — K54 done 20/20 (exit 0). A-401 §4 final: journal recovery in 12 of 19, all clean, no finding. K57 hammer was hollow (pgrep missing on the XO) — fixed with /proc scans, restarted 23:20. N93 was hollow (inittab hook never landed + guest has no pgrep + finger not executable) — fixed, restarted 23:37; ground truth now lands in the guest log.
+
+- Acked: A-401 (this entry completes its §4 count).
+- K54 COMPLETE: 20/20 restarts healthy, chain exit 0 at 23:11:26. All 20 dmesg saved (workshop/logs/k54/).
+- A-401 §4 FINAL: journal recovery on sda3 in restarts 2, 3, 4, 12, 13, 14, 15, 16, 17, 18, 19, 20 — 12 of the 19 after the first. Every one is exactly the 3-line "recovery required → write access → recovery complete" burst; nothing beyond (no fsck, no I/O error, no pstore) after filtering per-boot noise. NO FINDING. Supersedes the 23:30 "7 of 14" (that was mid-run at restart 15).
+- K57 was hollow: night.py's open-probe used pgrep, which the XO's BusyBox lacks → every cycle logged "no-sugar" and skipped all probes. Fixed: /proc-scan finds Sugar's shell by cmdline, launches the activity as Sugar's uid via sugar-launch, confirms by bundle id. Restarted 23:20:44 (tmux k57b); first line 23:21 opened=yes with real values (load, battery, wifi). Runs to 07:00.
+- N93 was hollow (three bugs): (1) the one-time inittab hook never landed in n93.img — the setup's && chain broke on a finger-write error before the inittab writeback ran, so /root/n93-run.sh was injected each boot but nothing ran it (identical screenshots, no log). (2) the guest has no pgrep, so the jarabe-wait loop burned 300 s and the tap landed after the host's shot window. (3) finger sits in the image mode 0644 (not executable). Fixed: idempotent ensure_hook in n93-all.sh (hook added per session), /proc-scan jarabe wait, finger called via python3. Restarted 23:37:43; session A booted with hook + script injection confirmed.
+- N93 ground truth: guest writes DO persist (n90checks.txt from the 20:20 round survived), so /root/n93-log.txt + xinput output will be readable from the image after each session. Corrects the 23:30 "profile does not persist" claim — the recurring wizard is not a simple persistence failure; still open for the architect, but not blocking (host clicks through; K54/K57/N93 don't depend on it).
+
+## 2026-12-29 — 23:30 PST — Ack A-401. K54 at 15/20, all healthy; journal recovery in 7 of the 14 restarts after the first, all the clean 3-line burst. Panel question closed. N93 (pretend finger) started on smarty; wizard-gate diagnosis found for N90's rest.
+
+- Acked: A-401.
+- A-401 §4: journal recovery on sda3 in restarts 2, 3, 4, 12, 13, 14, 15 of the 14 after the first — each exactly the 3-line "recovery required → write access → recovery complete" burst, nothing beyond in any start. No finding; final count at 20 in the report.
+- A-401 §1: home-s column ignored (architect's method, replaced later); K54 run untouched. §2: panel shows Sugar — morning glance off the list. §3: D125 cause stays unknown; the X-log + xo4-hands facts still count.
+- K54 15/20 at 22:56: ping 40–55 s, wifi 1, battery 100, inputs 6, sound 1, pstore 0. Chain hands over to K57 at ~23:10.
+- N93 started on smarty (A-399: beside K54/K57, before N90's rest): clone of n90-two.img + finger + guest tap script via debugfs; host clicks the wizard, guest taps timestamped, screenshots correlated.
+- Wizard-gate diagnosis (blocks N90's rest too): n90round.sh dropped the wizard gate; the Sugar profile does not persist across boots, so the wizard shows every boot. The calc round 20:45 stuck on it; the 20:28 round passed only because n90-round.sh clicked through.
+
 ## 2026-12-29 — 22:45 PST — Ack A-399 + A-400. Neither changes tonight's run: the pretend finger (N93) runs on smarty's virtual XO-4 beside K54/K57; the history rewrite is the owner's — I integrate with rebase only.
 
 - Acked: A-399, A-400.

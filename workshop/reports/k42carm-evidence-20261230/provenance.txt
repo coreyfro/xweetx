@@ -1,0 +1,25 @@
+K42 C-arm on .152 -- provenance (run 2026-12-30 16:27-16:51 UTC / 08:27-08:53 PST)
+Venue: 192.168.3.152, BEETX v0.1.1 card (buildroot 2026.02.3-dirty), uptime 1d21h at start
+bootid: 99aff0e2-1ba6-4616-8d1a-7d5521d177f1 (recorded at lock take 08:21 and again at release 08:53 -- identical, no reboot during the measurement)
+Card state at start: v0.1.1, Sugar session up (Xorg + sugar, user olpc), stock /usr/bin/sugar-activity3 = 94-byte stub sha 6d61af6333903e345120990259e17c7a79ac68da85c6951b0817fffc66b1c021
+
+Gates (all PASS):
+- xo-lock: systems "cron 0820 k42-carm N67" --ttl 150, taken 08:21, released 08:53 (lock free after)
+- owner-check: exit 0 (nobody logged in)
+- identity: uname -m = i586, /usr/sbin/xo-kernel present, ip on 192.168.3.152
+- session env + win_count as olpc: COUNT 24
+- zygote 0.3 log gate: PRELOAD-COMPLETE modules=264, AUDIT clean (socket_fds=0 named_sockets=0 threads=1; no X11/dbus), LISTENING version=0.3-a268; 0 "restarting" lines during the run (no fallback)
+
+Components (sha256):
+- zygote 0.3:        1c93f4c663bbee2c366d44e71c93b54a672398abb6ef029446f6f4d9eaaed651 (from /root/k43-tools on .152, the file K42/K43 ran)
+- py client (D26):   fd44b90a1b35bac5b616c308da97062d7e0765e5c6b047dc631286ddf2694c62 (from /root/k42-tools on .152; header "zygote client" verified)
+- c client:          cc0ab34418c137e1b4c4e49e587464798645fbba1f476c7aa444bb33502b2501 -- FRESH compile on smarty this run, sha identical to the 12-29/12-30 provenance record (deterministic)
+  source sugar-activity3.c: b64e475c4dd529bd85142def083921e3dc1e86d39d6a66f83e6ee54228b2b90c
+  toolchain: i586-buildroot-linux-musl-gcc 14.3.0 (~/Build/Personal/buildroot/output/xo1-v02next/host/bin)
+  flags: -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -O2 -g0 -Wall
+  ELF 32-bit i386, interpreter /lib/ld-musl-i386.so.1 (present on .152's BEETX rootfs)
+- harness k42carm-run.sh: 3352fb4829323793e87026b48a3c3e29d52c49a0e61949707e92e8968f3f5064 (git 5a1cdf18; adapted from tools/k43/k43-run.sh, the A-268-accepted harness, sha 2d86e175...)
+- clock tools/xlaunchtime.py: dbaf25cff4e818ee02a4261194c527550a68a0cfa8e68be19a9eac43f6c81825 (from /root/k42-tools on .152; K42/K43's proven clock)
+
+Staging: SSH pipes (dropbear, no scp); sha256 verified on both ends (c client cc0ab344, harness 3352fb48...).
+Output: /root/k42carm-out-20261230/ on the card (348K, 84 files: launches.csv, run.log, 82 launch logs) -- K42/K43 precedent; copied to the Pi at ~/xo-logs/k42carm-20261230/ after the run ended; curated set in workshop/reports/k42carm-evidence-20261230/.

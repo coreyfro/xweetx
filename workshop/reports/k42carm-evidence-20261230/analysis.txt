@@ -1,0 +1,32 @@
+rows=82 ok=80 MISS=0 fails=0 smoke=2
+  SMOKE Calculate py: s=8.07 hit=hit cpu=6.39
+  SMOKE Calculate c: s=7.27 hit=hit cpu=6.35
+
+== per-activity medians (seconds, READY->MAPPED) ==
+  Calculate    | py: n=10 med=8.23 [8.09,8.36] | c: n=10 med=7.35 [7.24,7.42]
+  Write        | py: n=10 med=9.46 [9.40,9.75] | c: n=10 med=8.66 [8.45,8.72]
+  Paint        | py: n=10 med=8.42 [8.29,8.79] | c: n=10 med=7.55 [7.43,8.16]
+  TurtleBlocks | py: n=10 med=8.26 [8.23,9.07] | c: n=10 med=7.35 [7.23,7.41]
+
+== pooled per arm ==
+  py: n=40 med=8.37 [8.09,9.75] cpu@mapped med=6.33 wall-CPU med=2.11
+  c: n=40 med=7.42 [7.23,8.72] cpu@mapped med=6.35 wall-CPU med=1.23
+  C-vs-py: 8.37 -> 7.42 s = +0.95 s (+11.3 %); overlap
+
+== separation per activity (c max vs py min) ==
+  Calculate    py med=8.23 min=8.09 | c med=7.35 max=7.42 | COMPLETE SEPARATION gain=10.8%
+  Write        py med=9.46 min=9.40 | c med=8.66 max=8.72 | COMPLETE SEPARATION gain=8.6%
+  Paint        py med=8.42 min=8.29 | c med=7.55 max=8.16 | COMPLETE SEPARATION gain=10.3%
+  TurtleBlocks py med=8.26 min=8.23 | c med=7.35 max=7.41 | COMPLETE SEPARATION gain=11.0%
+
+== histograms (0.5 s bins, per arm) ==
+  py:
+    [  8.0,  8.5) ########################## 26
+    [  8.5,  9.0) ### 3
+    [  9.0,  9.5) ####### 7
+    [  9.5, 10.0) #### 4
+  c:
+    [  7.0,  7.5) ##################### 21
+    [  7.5,  8.0) ######## 8
+    [  8.0,  8.5) ## 2
+    [  8.5,  9.0) ######### 9

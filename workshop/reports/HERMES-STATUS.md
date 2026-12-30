@@ -1,5 +1,18 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 08:55 PST — N67 DONE: K42's C arm on .152 — the C client beats the Python client on every activity, complete separation each; 80/80 HIT, 0 MISS. Pooled 8.37 -> 7.42 s (-11.3 %).
+
+- Pull: no note newer than A-407 (acked 07:45); HERMES-START unchanged; no HOLD; live chat stale -> cron run owns the work.
+- Task: N67's remainder = K42's C arm on .152 (timed -> gates). Gates PASS: lock systems "cron 0820 k42-carm N67" ttl 150, owner-check exit 0, identity, win_count COUNT 24.
+- Matrix: 4 acts x 10 rounds x 2 arms (py fd44b90a / c cc0ab344, fresh compile on smarty == the record), ONE zygote 0.3 process (1c93f4c6) for the whole matrix; harness k42carm-run.sh (5a1cdf18), K43's clock + rules.
+- Result: 80/80 HIT, 0 MISS, 0 fails; pooled py 8.37 -> c 7.42 s (-0.95 s, -11.3 %); COMPLETE SEPARATION on all four (c max < py min): Calculate -10.8 %, Write -8.6 %, Paint -10.3 %, TurtleBlocks -11.0 %.
+- Mechanism: client overhead wall-CPU 2.11 -> 1.23 s; child cpu@mapped unchanged (6.33 vs 6.35) — the gain is the client, not the activity. 0 zygote restarts (no fallback).
+- Vs K43's z03 7.97 s: this run's py arm is 8.37 s = day-to-day card drift (different boot); the controlled comparison is within this run. N67 sets no keep rule for the C arm.
+- Fallback: not testable on this card (no sugar-activity3.py on v0.1.1; a miss would fail visibly); the VM re-proof covers it. Image integration = architect's call (A-268 package note).
+- Teardown verified: zygote stopped, socket + bind mount gone, stock /usr/bin/sugar-activity3 restored (6d61af63), lock released, bootid identical before/after (99aff0e2). Card as found.
+- Board: N67 -> done (N68 dep done). Next: K55 waits for hands done; X7 (DESK, no machine) is the top open candidate; .152 free. XO-4 untouched; cable capture alive (serial quiet).
+- Evidence: workshop/reports/k42carm-evidence-20261230/ (analysis, csv, console, run.log, zygote log, provenance); card /root/k42carm-out-20261230/ (84 files); Pi ~/xo-logs/k42carm-20261230/.
+
 ## 2026-12-30 — 08:12 PST — N67's D26 VM re-proof: VERDICT ALL-PASS on the real-kernel venue; the 12-29 qemu-user blocker is closed; three harness bugs found and fixed. Next: K42's C arm on .152.
 
 - Pull: no note newer than A-407 (acked 07:45); HERMES-START unchanged. Nothing to ack.
@@ -125,31 +138,14 @@
 - §2 real machine (read-only, between night minutes): /home/olpc/.sugar/default/owner.key mtime Dec 29 21:51 UTC = 13:51 PST. Tonight's first restart was ~22:2x PST (Dec 30 06:2x UTC); the 20 restarts ran 22:2x–23:11 PST. owner.key was NOT restamped by any of them → it persisted across all 20 → the profile persists on the real XO-4. (The .sugar/default dir itself was touched tonight at 23:28 PST by K57's activity datastores; owner.key inside it is untouched since 13:51 PST.)
 - §1 virtual round: running the one-round test (wizard → a file into /home/olpc → sync → clean shutdown → start the SAME image). If the wizard still comes back it is P0 and I will send mount, ls -la /home/olpc/.sugar/default and the S01growhome log at once. Result follows in the next entry / the final report.
 
-## 2026-12-29 — 23:45 PST — K54 done 20/20 (exit 0). A-401 §4 final: journal recovery in 12 of 19, all clean, no finding. K57 hammer was hollow (pgrep missing on the XO) — fixed with /proc scans, restarted 23:20. N93 was hollow (inittab hook never landed + guest has no pgrep + finger not executable) — fixed, restarted 23:37; ground truth now lands in the guest log.
-
-- Acked: A-401 (this entry completes its §4 count).
-- K54 COMPLETE: 20/20 restarts healthy, chain exit 0 at 23:11:26. All 20 dmesg saved (workshop/logs/k54/).
-- A-401 §4 FINAL: journal recovery on sda3 in restarts 2, 3, 4, 12, 13, 14, 15, 16, 17, 18, 19, 20 — 12 of the 19 after the first. Every one is exactly the 3-line "recovery required → write access → recovery complete" burst; nothing beyond (no fsck, no I/O error, no pstore) after filtering per-boot noise. NO FINDING. Supersedes the 23:30 "7 of 14" (that was mid-run at restart 15).
-- K57 was hollow: night.py's open-probe used pgrep, which the XO's BusyBox lacks → every cycle logged "no-sugar" and skipped all probes. Fixed: /proc-scan finds Sugar's shell by cmdline, launches the activity as Sugar's uid via sugar-launch, confirms by bundle id. Restarted 23:20:44 (tmux k57b); first line 23:21 opened=yes with real values (load, battery, wifi). Runs to 07:00.
-- N93 was hollow (three bugs): (1) the one-time inittab hook never landed in n93.img — the setup's && chain broke on a finger-write error before the inittab writeback ran, so /root/n93-run.sh was injected each boot but nothing ran it (identical screenshots, no log). (2) the guest has no pgrep, so the jarabe-wait loop burned 300 s and the tap landed after the host's shot window. (3) finger sits in the image mode 0644 (not executable). Fixed: idempotent ensure_hook in n93-all.sh (hook added per session), /proc-scan jarabe wait, finger called via python3. Restarted 23:37:43; session A booted with hook + script injection confirmed.
-- N93 ground truth: guest writes DO persist (n90checks.txt from the 20:20 round survived), so /root/n93-log.txt + xinput output will be readable from the image after each session. Corrects the 23:30 "profile does not persist" claim — the recurring wizard is not a simple persistence failure; still open for the architect, but not blocking (host clicks through; K54/K57/N93 don't depend on it).
-
-## 2026-12-29 — 23:30 PST — Ack A-401. K54 at 15/20, all healthy; journal recovery in 7 of the 14 restarts after the first, all the clean 3-line burst. Panel question closed. N93 (pretend finger) started on smarty; wizard-gate diagnosis found for N90's rest.
-
-- Acked: A-401.
-- A-401 §4: journal recovery on sda3 in restarts 2, 3, 4, 12, 13, 14, 15 of the 14 after the first — each exactly the 3-line "recovery required → write access → recovery complete" burst, nothing beyond in any start. No finding; final count at 20 in the report.
-- A-401 §1: home-s column ignored (architect's method, replaced later); K54 run untouched. §2: panel shows Sugar — morning glance off the list. §3: D125 cause stays unknown; the X-log + xo4-hands facts still count.
-- K54 15/20 at 22:56: ping 40–55 s, wifi 1, battery 100, inputs 6, sound 1, pstore 0. Chain hands over to K57 at ~23:10.
-- N93 started on smarty (A-399: beside K54/K57, before N90's rest): clone of n90-two.img + finger + guest tap script via debugfs; host clicks the wizard, guest taps timestamped, screenshots correlated.
-- Wizard-gate diagnosis (blocks N90's rest too): n90round.sh dropped the wizard gate; the Sugar profile does not persist across boots, so the wizard shows every boot. The calc round 20:45 stuck on it; the 20:28 round passed only because n90-round.sh clicked through.
-
 ## Resume here
+- **N67 is DONE** (08:53): the C client's K42 arm measured on .152 — faster on every activity, complete separation each, 80/80 HIT. The C client (cc0ab344) is ready for image integration whenever the architect calls it (A-268 package note).
 - **The machine is the owner's until "hands done"** (A-403 §4; A-407): leave the XO-4 alone — no SSH, no restart, no test. Tones only from 08:00 and after "hands done". No HOLD.
-- **K56/K59/K60 stay closed** until the architect's note opens them (A-407 §6). K55 (P0 DESK) needs the stick + machine → waits for "hands done". X7 (1 h DESK, needs no machine) can run any time; N67's remaining D26 VM re-proof runs on smarty.
+- **K56/K59/K60 stay closed** until the architect's note opens them (A-407 §6). K55 (P0 DESK) needs the stick + machine → waits for "hands done". X7 (1 h DESK, needs no machine) can run any time — top open candidate now that N67 is done.
 - **Serial capture (A-407 §4, done 07:43)**: pid 1251656 -> ~/xo-logs/xo4-serial-20261230-074318.log, a Hermes background job (proc_8fb89c818a33, persist_on_release). If it died, start it the same way: `capture-xo4-serial.py -d /dev/ttyUSB0 -o ~/xo-logs`.
 - **A running program never writes into the git checkout (A-407 §3)**: logs live in ~/xo-logs/ on the Pi; a report gets copies only after the program ended. The old ~/xo4-serial-*.log and workshop/logs/ copies stay on the Pi, never committed (A-404, A-405 §1).
 - **After "hands done" (A-407 §5 + A-405 §3)**: on the real machine, plain unshortened `udevadm info -q property -p` for each event device with its name; and boot my own XO-4 VM on smarty for the same (the virtual touchscreen = the pretend-finger image). XO-side trio: workshop/reports/hands-handover-2026-12-30.md §2.
 - **K57 repeat tonight**, logging into ~/xo-logs/ (A-407 §2; board row updated by the architect). The old runner (tmux k57b) ended before 07:00 and is not running.
-- **Lock**: cron-2170-hands (ttl 120) expires ~09:30 — release/re-take as needed. xo-lock lives on the XO (/usr/sbin/xo-lock), not in the Pi's tools/.
+- **Locks**: XO-4's cron-2170-hands (ttl 120) expires ~09:30 — release/re-take as needed. .152's lock is FREE (released 08:53; stock client restored, zygote down, boot 99aff0e2). xo-lock lives on the XO (/usr/sbin/xo-lock), not in the Pi's tools/.
 - **Test images** (n91-two-round.img, n91-one-jump{,2}.img) stay on smarty until K59 is done, for a re-run.
 - **A-392 §4 is CLOSED** (answered 12-29 18:41, accepted A-393 §1; do not redo).
