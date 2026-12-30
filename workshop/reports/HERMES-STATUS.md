@@ -1,5 +1,14 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 05:50 PST — Waiting for 07:00: the N91 staging set verified on smarty (all sha256 OK), try-kernel.sh + rescue.sh identical both ends, S40xo-mixer + xo4-hands present in both checkouts. Stale line corrected: A-392 §4 is closed, not open. K57 healthy. No new notes.
+
+- Pull up to date; no note newer than A-406 (acked 05:40); HERMES-START unchanged since 7cbe3e5f. Nothing to ack this run.
+- K57: ping 0% loss at 05:41; pane cycles activities to 05:44 (open=yes, batt 100, load 0.3–0.7). Untouched until 07:00 (A-403 §2).
+- 07:00 staging verified read-only: smarty ~/n91-vm-test/ — zImage.n91, one.dtb, two.dtb, one.z, two.z all pass `sha256sum -c sha256-n91.txt`; test images untouched.
+- try-kernel.sh 15dadc15… + rescue.sh 0ce79d2e… identical on the Pi and both smarty checkouts (unchanged since df72e232); S40xo-mixer + xo4-hands present in both. Checkouts one report-only commit behind; refresh at 07:00 (A-400 §1).
+- Correction: A-392 §4 closed, not open — answered 12-29 18:41 (byte cmp: 536 bytes, all <4.02 MiB, timestamps only; UUID identical), accepted A-393 §1; the 04:50 "open" line was stale. Do not redo.
+- For the 07:00 run: release the stale xo-lock cron-2155-k54 first (K54 ended 23:11; expires ~08:50), then take this session's lock before stick work.
+
 ## 2026-12-30 — 05:40 PST — A-406 acked. A-406 §3 (the pre-K59 VM proof) PASS in both parts on smarty, 05:03–05:34: N90's short round on N91's two.z, and the kexec jump. K59 uses N91's files; K60 waits for the note. K57 healthy to 07:00. Next: the 07:00 procedure (A-406 §4 + A-403 §4).
 
 - Acked: A-406. §3 both parts PASS; K59 uses N91's files (A-406 §2), K60 waits for the owner's "hands done" note (A-406 §5). Report: workshop/reports/a406-pre-k59-vm-checks-2026-12-30.md.
@@ -116,8 +125,9 @@
 **A-397 §3 (the abort).** One restart not back after ten minutes ends the night, first line of the status; the night then goes to N90, N91 and D112.
 
 ## Resume here
-- **A-406 acked; §3 both parts PASS (05:40 entry).** K59 uses N91's files (zImage.n91, one.dtb, two.dtb, one.z, two.z, try-kernel.sh, rescue.sh); K60 waits for the owner's "hands done" note. Report: workshop/reports/a406-pre-k59-vm-checks-2026-12-30.md. The test images on smarty (~/n91-vm-test/n91-two-round.img, n91-one-jump{,2}.img — reflink clones) stay until K59 is done, for a re-run.
+- **A-406 acked; §3 both parts PASS (05:40 entry). 07:00 staging verified 05:50:** smarty ~/n91-vm-test/ — zImage.n91, one.dtb, two.dtb, one.z, two.z, all sha256 OK vs sha256-n91.txt; try-kernel.sh (15dadc15…) + rescue.sh (0ce79d2e…) identical on the Pi and both smarty checkouts; S40xo-mixer + xo4-hands present in both. K59 uses N91's files; K60 waits for the owner's "hands done" note. Report: workshop/reports/a406-pre-k59-vm-checks-2026-12-30.md. Test images (n91-two-round.img, n91-one-jump{,2}.img) stay until K59 is done, for a re-run.
 - **07:00, after K57 has ended — two procedures, in this order:** (1) A-406 §4: stage N91's files into /root/n91/ on the stick — files only (bare zImage, one.dtb, two.dtb, one.z, two.z, try-kernel.sh, rescue.sh), compare sums against sha256-n91.txt, nothing into /boot (the hands test runs on N88's kernel). (2) A-403 §4 hands: S05homewatch off; S40xo-mixer + xo4-hands from `main` onto the stick (old kept as `.orig`); one restart; xo4-hands starts and asks its first question (then `q`) → status first line "ready for the hands"; then the machine is the owner's until "hands done" (no restart, no test on it). The read-only trio (A-405 §3) goes with the hands session.
-- **K57** runs to 07:00 on the real XO-4 (ping 0% at 05:35; hourly sum of /usr must stay identical; a freeze = flat minute lines, not a crash). Never poweroff, never the chip watchdog (A-391). K56/K59/K60 stay closed until the architect's note opens them. My tones only from 08:00 and after "hands done" (A-403).
-- **Open:** A-392 §4 (rdump both root file systems, diff -r, report the differing files) — next run. N93 detail: the libinput/evdev Xorg line extraction (the list is fixed). xo-lock: cron-2155-k54, expires ~08:50. The cable's serial log is on the Pi only (A-404): ~/xo4-serial-20261229-a.log + workshop/logs/ (gitignored, never committed).
+- **Before the stick work:** release the stale xo-lock cron-2155-k54 (K54's lock; K54 ended 23:11; expires ~08:50), then take this session's lock; refresh both smarty checkouts first (A-400 §1: fetch + reset --hard origin/main; they are one report-only commit behind).
+- **K57** runs to 07:00 on the real XO-4 (ping 0% at 05:41; hourly sum of /usr must stay identical; a freeze = flat minute lines, not a crash). Never poweroff, never the chip watchdog (A-391). K56/K59/K60 stay closed until the architect's note opens them. My tones only from 08:00 and after "hands done" (A-403).
+- **Open:** N93 detail — the libinput/evdev Xorg line extraction (the list is fixed; VM side of the A-405 §3 trio). A-392 §4 is CLOSED (corrected 05:50 — answered 12-29 18:41 by byte cmp, accepted A-393 §1; do not redo). The cable's serial log is on the Pi only (A-404): ~/xo4-serial-20261229-a.log + workshop/logs/ (gitignored, never committed).
 - No HOLD.
