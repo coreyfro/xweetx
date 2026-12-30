@@ -1,0 +1,26 @@
+From: Corey McGuire <1592183+coreyfro@users.noreply.github.com>
+Subject: [PATCH] ARM: kexec: allow a crash kernel without CPU hotplug
+
+An ordinary kexec overwrites the running kernel, so every other processor has
+to be switched off first. Linux refuses it on machines with several processors
+that can't do that, such as the MMP3.
+
+A crash kernel is different: it runs in memory of its own, and a processor
+that waits in the old kernel's code does no harm. Allow it.
+
+Tested on the virtual XO-4 with 6.18.70 and two processors: crash, second
+kernel, /proc/vmcore, restart. Not yet on a real one.
+
+---
+--- a/arch/arm/kernel/machine_kexec.c
++++ b/arch/arm/kernel/machine_kexec.c
+@@ -44,7 +44,8 @@ int machine_kexec_prepare(struct kimage
+ 	 * and implements CPU hotplug for the current HW. If not, we won't be
+ 	 * able to kexec reliably, so fail the prepare operation.
+ 	 */
+-	if (num_possible_cpus() > 1 && platform_can_secondary_boot() &&
++	if (image->type != KEXEC_TYPE_CRASH &&
++	    num_possible_cpus() > 1 && platform_can_secondary_boot() &&
+ 	    !platform_can_cpu_hotplug())
+ 		return -EINVAL;
+ 

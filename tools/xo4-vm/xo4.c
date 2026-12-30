@@ -428,7 +428,7 @@ static const ARMCPRegInfo pj4_regs[] = {
 
 /* sound registers: remember values; the clock generator is always locked */
 static uint32_t audr[1024];
-static uint64_t aud_read(void *o, hwaddr a, unsigned z) { return audr[a >> 2] | ((a & ~3u) == 0xc3c || (a & ~3u) == 0xc38 ? 0x10000 : 0); }
+static uint64_t aud_read(void *o, hwaddr a, unsigned z) { return audr[a >> 2] | ((a & ~3u) == 0xc3c ? 0x10000 : 0); }   /* the audio PLL is ready at once (OLPC: sound.fth) */
 static void aud_write(void *o, hwaddr a, uint64_t v, unsigned z) { audr[a >> 2] = v; }
 static const MemoryRegionOps aud_ops = { .read = aud_read, .write = aud_write, .endianness = DEVICE_LITTLE_ENDIAN };
 /* the third serial port (d4018000): its pins belong to the touchscreen, and nothing switches its clock on.

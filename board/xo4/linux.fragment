@@ -114,3 +114,7 @@ CONFIG_CMDLINE_EXTEND=y
 # Start another kernel straight from memory: a new kernel can be tried on a real XO-4 without changing the stick
 # (tools/xo4-lab/try-kernel.sh)
 CONFIG_KEXEC=y
+# A second kernel in memory saves the log when the first one crashes (tools/xo4-lab/rescue.sh). Costs nothing until
+# "crashkernel=" is on the command line.
+CONFIG_CRASH_DUMP=y
+CONFIG_PROC_VMCORE=y

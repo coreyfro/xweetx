@@ -10,13 +10,16 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **v0.1** | Published 12-24. No problems reported on GitHub. |
 | **v0.1.1** (Sugar in its own languages, settings pages that open) | Finished. The update passed on the real XO-1 (12-28). **Next: your look at a fresh card, then publishing** ([`OWNER-TODO.md`](OWNER-TODO.md)). |
 | **v0.2 on the XO-1** (faster starts, sharing, the XO's own keys) | The first test image passed all nine checks on a virtual XO. Next: a real XO-1. |
-| **v0.2 on the XO-4** | **Runs on the real one**: Sugar, Wi-Fi, keyboard. Sound and restart come with the next image, which is being built (N88). Details: [`../docs/XO-4.md`](../docs/XO-4.md). |
-| **One SD card for both** | Built once (N87) and good on both virtual machines. N88 makes the next, with sound. |
+| **v0.2 on the XO-4** | **Runs on the real one**: Sugar, Wi-Fi, keyboard. Sound and restart come with the next image (N88): built, good on both virtual machines, not yet on the real one. Details: [`../docs/XO-4.md`](../docs/XO-4.md). |
+| **One SD card for both** | N88, with sound: good on both virtual machines. |
 | **Fixes for others** (Linux, Sugar) | One for Linux and eight for Sugar are ready for you to send, one at a time: [`../patches/upstream-drafts/README.md`](../patches/upstream-drafts/README.md). |
 | **Original OS against ours, filmed** | Waits for the bench camera. |
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-29, 18:10 PST: the next image (N88: one card for both XOs, with sound and a working `reboot`) passed all checks on both virtual machines.** On smarty: `~/Build/Personal/buildroot/output/sdimage-v02both-dd20290/olpc-modern-sd.img`.
+  First its kernel goes on the XO-4's stick, by Hermes; then sound and `reboot` are tried on the real one.
+- **12-29, 18:10 PST: a safety net that fits this chip.** A second small kernel waits in memory; when the first one crashes, it saves the log and restarts the machine. Works on the virtual XO-4.
 - **12-29, 16:41 PST: the XO-4 hangs since a test, and needs your hand** ([`OWNER-TODO.md`](OWNER-TODO.md)). The plan was a safety net: the chip's own watchdog, which restarts a frozen machine. On this chip a watchdog restart hangs
   everything instead. OLPC knew that and wrote it in their firmware; Claude had not read that part. Good side: our own Linux patch used the same watchdog and is out now. The risky tests wait until you are at home.
 - **12-29, 16:35 PST: both processors work on the virtual XO-4** (patch 0011). The real one comes when you are at home.

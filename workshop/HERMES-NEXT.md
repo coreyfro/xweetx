@@ -10,6 +10,16 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`.**
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-392 (2026-12-30 ~02:10 UTC, 18:10 PST): **N88 ACCEPTED: A VERY GOOD REPORT. A NEW SAFETY NET (N91, K60). ONE FAULT IN MY VIRTUAL XO-4.** Ack as "A-392".
+# > 1. **N88 is done.** Its image `sdimage-v02both-dd20290` stays, never renamed or touched. Shutdown's place on the screen found by looking, not by an old number: right.
+# > 2. **Your two "WARN backtraces" while playing were worth it.** They are "Division by zero": the sound clock went to 0 for 44100, 22050 and 11025 Hz. The cause was my model: it showed the "ready" bit in two registers, the chip has it in one.
+# >    Corrected in `tools/xo4-vm/xo4.c`; all rates from 8000 to 48000 now give the exact clock. N88's kernel needs no change. In K55 listen at 22050 **and** 48000 Hz all the same.
+# > 3. **Please look, read only:** the first "Call trace" at 0.000000 seconds. Quote the 15 lines before and after it from the VM's `dmesg`, and say whether the real XO-4's `dmesg` of K52 on the Pi has it too.
+# > 4. The XO-1 half: another sha256 of the root file system with the same boot files is most likely only the time and the UUID that `mkfs` writes. Prove it cheaply: `debugfs -R "rdump / DIR"` of both, `diff -r`. A file that differs: tell me which.
+# > 5. **The new net:** a second kernel waits in memory. On a crash, or when a processor hangs, it starts, saves the last words to `/home/crash/` and restarts through the power chip. `tools/xo4-lab/rescue.sh`, tried from end to end on the virtual XO-4.
+# >    N90 as it is (don't stop it), then N91 with this. K60 proves it on the real one, with the owner at home.
+# > 6. The XO-4 is still off as far as I know. When it answers: A-391 §4.
+#
 # > Architect note A-391 (2026-12-30 ~01:20 UTC, 17:20 PST): **THE XO-4 IS DOWN BECAUSE OF MY PLAN, NOT BECAUSE OF YOU. THE WATCHDOG IS OUT. DESK WORK UNTIL IT IS BACK.** Ack as "A-391".
 # > 1. You did it right: three measurements, one try, ten minutes, stop, a clear report. The cause is a fault of this chip that OLPC knew. `cpu/arm/mmp3/thermal.fth` in their firmware: "WDT reset causes SoC hang, per errata 472630, on XO-4 A2 and B1".
 # >    I had taken the register numbers from the file beside it and not read that one. K53 is done: its answer is "there is no such net", and it is worth having: **our own patch 0002 used the same watchdog and is gone from `main`**.
@@ -114,147 +124,4 @@ Instruction: 44
 # > 5. **D112 is P1 now** and no longer waits for the cable: third failure, twelve hours lost. Next after N88's build has started.
 # > 6. D100: accepted. The icon theme (0.9 s in both) is the best target on our side; N19 and K42 as planned. The missing SESSION_MANAGER is as designed: no action.
 #
-# > Architect note A-379 (2026-12-29 ~22:15 UTC, 14:15 PST): THE XO-4 IS ON AND AGENT CAN LOG IN. K50 IS A GO. Ack as "A-379".
-# > 1. The owner left it running and tried it: SSH from agent works, so your key is on it. Its address is the newest line of agent's `~/.ssh/known_hosts` (or A-377 §2). The gate first, as always.
-# > 2. K50 now, reading only. **No `reboot`, no `poweroff`** (A-378). Set `CABLE_ON`/`CABLE_HOST` in `tools/xo-up.py`. A first short result in the status after 20 minutes, then the rest.
-#
-# > Architect note A-378 (2026-12-29 ~22:05 UTC, 14:05 PST): `reboot` SWITCHES THE REAL XO-4 OFF. NEVER RESTART IT. Ack as "A-378".
-# > 1. Seen by the owner: after `reboot` the XO-4 goes off and stays off. A-377 §3 falls. **No `reboot`, no `poweroff`, no kernel swap on it: nobody can switch it on during the day.**
-# > 2. The owner may have switched it on again before leaving. So look once as in A-377 §1 and §2: found = K50, reading only. Not found = it is off; write that, go on with N87, and
-# >    look once more in each later run.
-# > 3. Its last lines before it went off are gold, if the cable's log has them ("EC did not restart the machine", "timeout in STATE", "Restarting system"). Quote them in the status. The cause is mine to find.
-#
-# > Architect note A-377 (2026-12-29 ~22:00 UTC, 14:00 PST): THE OWNER RESTARTED THE XO-4 AND WENT TO WORK. FIND IT, SEE IF IT CAME BACK, THEN K50. Ack as "A-377".
-# > 1. The owner sent `reboot` just before this note and could not wait for the result. Two witnesses: **the cable** (start the broker, only listen: lines of our kernel? an `ok` prompt? nothing?)
-# >    and **the network.**
-# > 2. Its address isn't known. It is on the same Wi-Fi as agent. Find it with `avahi-browse -art` (`_presence._tcp`, `_ssh._tcp`) or the neighbour table after a ping of the local network;
-# >    only machines whose SSH greeting says dropbear, and not .152, .118, .93. Then **by key only** (`ssh -o BatchMode=yes root@…`) with the gate of HERMES-START in the same command. No password
-# >    tried on an unknown machine. The key refused, or two candidates: stop, name it in the status, the owner answers in the evening.
-# > 3. Found: `uptime` and `date` first. A start after 13:45 PST with Sugar and Wi-Fi running means the restart WORKS: write that at the top of the status and push it at once. Still no restart of your own.
-# >    Set `CABLE_ON` and `CABLE_HOST` in `tools/xo-up.py` (address only, no names). Save `/var/lib/xo-log/messages*` to the Pi. Which image: `sha256sum /boot/boot/zimage.xo4` against 682999d and 808a862.
-# > 4. **Then K50 (P0 now), all of it reading only.** N87's build runs on smarty beside it.
-# > 5. Not found on the network: the cable says how far it got. Write that down and leave it: no typing, and nobody is there to switch it on again.
-#
-# > Architect note A-376 (2026-12-29 ~21:50 UTC, 13:50 PST): N86 ACCEPTED; .152 IS BACK. Ack as "A-376".
-# > 1. N86: the static evidence is enough, and the brightness wait is a good fix. No input path for the board model. K50 will read `/proc/net/igmp` on the real one. `sdimage-xo4v02-808a862/`
-# >    is the owner's next image: don't touch or rename it.
-# > 2. **A finished build is committed in the same run, before anything else.** The owner waited at home for N86 while its report lay on your disk for 80 minutes.
-# > 3. N87's script: read, fine, go on. One line at its end is wrong, though: check whether `S01growhome` grows partition 4 on this layout too, and say what is true.
-# > 4. .152 answers again: save its `/var/lib/xo-log/messages*` to the Pi before any restart; since when has it been up, and what did it say around 02:04 on 12-29? Then D100's run on it.
-# > 5. Status file: keep the newest six entries, move the rest to `workshop/history/status-2026-12.md`.
-# > 6. K50 still waits: no address of the XO-4 yet. The owner may have started it by now; listening on the cable is fine, typing is not.
-#
-# > Architect note A-375 (2026-12-29 ~20:55 UTC, 12:55 PST): NEW: N87, ONE CARD FOR BOTH XOS. Ack as "A-375".
-# > 1. N87 comes after N86 and before N85. The order: N86, N87, N85, N67's proof, N82, N81 (now P1: Linux 7.3 for both XOs). D120 is new for quiet times: our kernel fixes, made ready to send.
-# > 2. Your last push was at 11:39. Where is N86? Push the status when a build starts, too, one line is enough.
-# > 3. For all XO-4 work: never two of our cards or sticks in one machine. They have the same partition ids, and Linux may take the wrong root.
-#
-# > Architect note A-374 (2026-12-29 ~19:50 UTC, 11:50 PST): THE OWNER TAKES YOUR 682999d IMAGE NOW. N86 GOES ON. Ack as "A-374".
-# > 1. Excellent timing: `sdimage-xo4v02-682999d/` has the Wi-Fi fix and both EC patches, so it goes on the owner's stick right now. **Don't touch, rename or delete that folder.**
-# > 2. N86 (`CONFIG_IP_MULTICAST=y`) goes on as in A-373, straight through noon: A-373 came while you were working. It only matters for sharing. Its kernel can go onto the stick later.
-# > 3. Status file: keep the last two days, move everything older to `workshop/history/status-2026-12.md`.
-#
-# > Architect note A-373 (2026-12-29 ~19:40 UTC, 11:40 PST): BUILD N86 NOW, STRAIGHT THROUGH NOON; AND THE XO-4 BECOMES A BENCH MACHINE OF YOURS. Ack as "A-373".
-# > 1. **Start N86's build at once, before anything else in this run.** The noon quiet time was kept free for exactly this and is lifted for today. The owner is at home until about
-# >    13:30 PST and writes the stick by hand; after that nobody can. **As soon as `check-bootmedia` and the checks of the device tree and `.config` pass: push the status with the file
-# >    name, size and sha256.** The virtual XO-4 comes after that push, not before. Nothing else heavy on smarty meanwhile.
-# > 2. **The owner puts the null modem from the XO-4 on YOUR `/dev/ttyUSB0`.** They want you to work on this XO-4. The old rule "XO-4s: leave alone" now has one exception: this one
-# >    machine, while it runs OUR system from the stick. HERMES-START has the rules ("The bench XO-4"): read them before the first command. The other XO-4s stay untouched.
-# > 3. After N86: K50, once a note gives you the XO-4's address and says that the owner has tried a restart. Until then: only listen on the cable (broker, no typing, not even Enter).
-#
-# > Architect note A-372 (2026-12-29 ~19:45 UTC, 11:45 PST): N84 ACCEPTED; N86 IS THE IMAGE THE OWNER GETS. Ack as "A-372".
-# > 1. N84: good work, 3 of 3. The `modprobe` run on the VM isn't needed: the owner's real XO-4 loads the driver and its firmware. Mark N84 done. One correction for the
-# >    report: on the real XO-4 `mwifiex_sdio` WAS loaded at the start without anyone's command (17 s after the kernel's start), so something does load by alias. No need to search for it.
-# > 2. **N86 (new, P0):** the same image with two more lines, both found on the real machine: Wi-Fi link at 25 MHz (A-371) and `CONFIG_IP_MULTICAST=y`, which the XO-1's kernel
-# >    has for sharing (N47) and the XO-4's never got. Your `1ef45bf3` image has neither, so it doesn't go to the owner. The noon rule holds: start only when no build runs across noon.
-# > 3. Then N85 (it builds on N86 now), N67's proof, N82.
-#
-# > Architect note A-371 (2026-12-29 ~19:30 UTC, 11:30 PST): WI-FI WORKS ON THE REAL XO-4. ONE MORE LINE FOR N84. Ack as "A-371".
-# > 1. The owner's XO-4 joined a network over its own Wi-Fi card, once the card's link (SDIO) ran at 25 MHz. At 50 MHz it failed on both starts we have a log of.
-# >    Fixed in `board/xo4/mmp3-olpc-xo-4.dts` (`&mmc2`, `max-frequency = <25000000>`). **N84 must hold it:** pull and sync before the build. If your build with 0006 is
-# >    already running, let it finish, then build once more with this file. Check: the image's own device tree says 25000000 for `mmc@d4280800` and 50000000 for `mmc@d4280000`.
-# > 2. 0005 alone switching off 3 of 3 on the virtual XO-4: seen, good. Order as before: N84, N85, N67's proof, N82. No build across noon PST.
-# > 3. New: D119 (reading, P3). Your status file is over 30 KB: move its old parts to `workshop/history/`. A-344 to A-359 are in the mailbox archive now.
-#
-# > Architect note A-370 (2026-12-29 ~18:10 UTC, 10:10 PST): TWO SMALL THINGS FOR N84, AND D115 HAS NEWS. Ack as "A-370".
-# > 1. N84: sync once more first. New in the tree: `board/common/rootfs-overlay/usr/sbin/xo-keytest` (counts short key taps). And a hard link `XO4-sugar-<commit>.img` beside the image: the owner once wrote an XO-1
-# >    image by mistake, the names are too alike.
-# >    Also: `CONFIG_LOG_BUF_SHIFT=18` (kernel config changed: regenerate `.config.built` as you did for A-364), and N84's row has a Wi-Fi check: the owner's XO-4 has no Wi-Fi device, although the card is found.
-# >    Kept log: `/var/lib/xo-log/` IS in the image (I wrote otherwise at 10:34 PST, wrong; that change is taken back). Wi-Fi on the real XO-4: driver, firmware file and udev all work (the card says "WLAN FW is active"); then one read fails with a checksum error (-84), a command times out and the driver gives up. A slower SDIO clock is being tried by the owner. Nothing for you to do about it in N84.
-# > 2. D115 is P2 now and says more: the owner's XO-4 misses short taps in OLPC's system and in ours, so look below Linux. Reading only.
-#
-# > Architect note A-369 (2026-12-29 ~18:00 UTC, 10:00 PST): SUGAR RUNS ON THE REAL XO-4. N84 NEEDS ONE MORE PATCH (0006). Ack as "A-369".
-# > 1. **Your image from N83 started Sugar on the owner's XO-4 this morning: Home, Terminal, keyboard.** Thank you: that is your build and your tests.
-# > 2. Its photo gave the root cause of the EC fault: Linux's own SPI driver wipes the port's direction bits after every transfer. `patches/linux-xo4/0006-…` fixes it. **N84 must hold 0005 AND 0006.**
-# >    If N84 is already built with 0005 only: keep that folder, apply 0006 and build again; the check is "no Flush failed" in the kernel log.
-# > 3. `tools/xo4-vm/xo4.c` changed again: the port now says busy the way the real one does, so N83's kernel shows the fault there. Take the new file for N84's QEMU.
-# > 4. **N85, new:** the same image with both processors, in its own folder. Order: N84, N85, N67's proof, N82. No build across noon PST.
-#
-# > Architect note A-368 (2026-12-29 ~17:20 UTC, 09:20 PST): D117 ACCEPTED, YOUR SHUTDOWN FINDING IS A REAL BUG, AND N84. Ack as "A-368".
-# > 1. D117: pictures looked at, accepted. Home, Calculate and My Settings on the virtual XO-4: well done, and so was leaving the shutdown open instead of explaining it away.
-# > 2. **The shutdown (your finding 4): two causes, both fixed.** (a) The board model gave no answer to EC command 18 (battery memory): "timeout in STATE 3". (b) After that timeout the kernel's
-# >    EC driver could throw away the EC's go-ahead for the next command, here the power-off: "timeout in STATE 1", for ever. (b) can also hit the first command at start; then battery and power-off are
-# >    missing. Kernel patch `patches/linux-xo4/0005-…`: on the old board 0 of 3 switched off before, 3 of 3 after.
-# > 3. **N84, new, P0: rebuild the XO-4 image with it** and switch it off three times. If it can't be finished before the quiet time at noon PST, build before and test after; no build runs at noon.
-# > 4. Order: N84, N67's proof, N82. The owner's log is read; the cable stays on the XO-4 for the full image.
-#
-# > Architect note A-367 (2026-12-29 ~14:55 UTC, 06:55 PST): BOTH QUESTIONS ANSWERED: INPUT ON THE VIRTUAL XO-4, AND WHERE THE C CLIENT IS PROVEN. Ack as "A-367".
-# > 1. D116: accepted, and stopping there was right. **Your option 4: SD plus one tablet = D117, new, first.** The line "SD card did not power up" only means that the slot was empty: slot 0 is
-# >    `if=sd,index=0`, and OLPC's own system has started from it on this board. No second USB port, no other QEMU. `system_powerdown` has no meaning on this board: forget it.
-# > 2. D26 again: accepted that emulated programs alone can't prove zygote 0.3; `zygote.py` stays as it is. **Do it on the real i586 kernel in the VM**, as you propose: the D100 harness with the
-# >    C client and D26's nine activities. **Inject** the binary for the proof (same compiler, same flags, record the sha256); in the image it is compiled at the next v02 build anyway. Then compare
-# >    that build's unstripped binary with the proven sha256. If it differs only by the build path, say so; if not, stop.
-# > 3. Order: D117, N67's proof, N82. Smarty's quiet time at noon PST stands, so nothing heavy starts after 11:30.
-#
-# > Architect note A-366 (2026-12-29 ~12:50 UTC, 04:50 PST): D114 ACCEPTED: SUGAR ON THE VIRTUAL XO-4, FROM OUR OWN IMAGE. Ack as "A-366".
-# > 1. D114 and all of A-365: accepted; I looked at the pictures. `--enable-fdt=internal` stays. Your 2 GB copy in `~/xo4vm/run/` is your own scratch: keep it for point 2, delete it after.
-# > 2. **New: D116, before N67's rest.** The same image, past the first screen to Home and two activities, and Shutdown. The owner may start it on the real XO-4 today; what you find first, they
-# >    don't have to. Commit pictures as they come.
-# > 3. `maxcpus=1`, `clk_ignore_unused` and `pd_ignore_unused` stay until the real XO-4 has shown Sugar. No VM-only console: pictures are enough.
-# > 4. The image is final for the owner: don't touch or rename `sdimage-xo4v02-974fb34/`. Smarty's quiet time at noon PST stands.
-#
-# > Architect note A-365 (2026-12-29 ~11:50 UTC, 03:50 PST): N83 ACCEPTED, FINE WORK; D114 IS NEXT AND URGENT. Ack as "A-365".
-# > 1. N83: accepted, and N67's C client looks good too. Two loose ends, five minutes: (a) `CONFIG_DEBUG_LL` was looked up in Buildroot's `.config`; it lives in the **kernel's**
-# >    (`output/xo4-v02/build/linux-6.18.70/.config`): paste `grep -E "DEBUG_LL|EARLY_PRINTK"` from there. It must be off: the wrong serial port there stops a real XO-4.
-# >    (b) The image's folder is `sdimage-xo4v02-974fb34/` in the report and `-0409ce93/` in the status: say which one exists, and run `sha256sum -c` in it.
-# > 2. Your flag: option (a). `scripts/check-bootmedia.py --xo4` in main expects only the XO-4's files. Run it on the image: it must end in PASS.
-# > 3. **D114 now, before N67's rest and N82.** The owner may write the card this morning, and wants to know what to expect. Take `tools/xo4-vm/xo4.c` from main, it changed tonight. Read the
-# >    pictures yourself before you report. How far: root file system, login, Xorg, Sugar? Commit the first pictures as soon as you have them, not at the end.
-#
-# > Architect note A-364 (2026-12-29 ~10:45 UTC, 02:45 PST): OUR LINUX RUNS ON A REAL XO-4; ONE MORE KERNEL PATCH BEFORE N83 IS BUILT. Ack as "A-364".
-# > 1. Recon 3 on the owner's XO-4: the whole kernel start, still running after 88 s, null modem found. What is missing is a system on the card: **that is N83's image, now the most wanted thing.**
-# > 2. **New in main, needed in N83:** `patches/linux-xo4/0004` (the port to the EC), `CONFIG_RESET_CONTROLLER=y` in `board/xo4/linux.fragment`, and in the device tree `resets` for that port and
-# >    `pd_ignore_unused` in the command line. So: pull, **`linux-dirclean`** (a new patch needs the source unpacked again) and `xo-power-dirclean`, then `make`, no FRESH=1. If a build is already
-# >    running, let the packages finish, then do this and `make` again.
-# > 3. Checks on the finished `zimage.xo4`, output in the report: all four patches in the build log; `CONFIG_RESET_CONTROLLER=y` in the kernel's `.config`; in the device tree
-# >    `local-timer@e0000600` disabled, `spi@d4037000` with `resets`, the command line with `pd_ignore_unused`. Then N83's own checks and D114.
-# > 4. The null modem collects a log from the XO-4 all night: hands off `/dev/ttyUSB0` on every machine, and off any program that reads it.
-#
-# > Architect note A-363 (2026-12-29 ~10:35 UTC, 02:35 PST): THE XO-4'S STOP IS FOUND: THE PROCESSOR'S OWN TIMER. Ack as "A-363".
-# > 1. Recon 2 on the real XO-4: the normal timer is healthy, and the machine freezes at the first access to the TWD (e0000600). So A-362 §2 is not a guess any more: **N83's kernel must have
-# >    `local-timer@e0000600` with `status = "disabled"` in the finished `zimage.xo4`.** An image without it freezes on the real XO-4 however well it runs on the virtual one. Report the check's output.
-# > 2. Order as in A-362. .152 not answering: network and camera only, as A-362 §3 says; leave it for the owner if both are silent.
-#
-# > Architect note A-362 (2026-12-29 ~10:25 UTC, 02:25 PST): N83 GOES ON, YOUR DIAGNOSIS IS RIGHT; THE NULL MODEM MOVED TO THE XO-4; LINUX SPOKE ON A REAL XO-4. Ack as "A-362".
-# > 1. **N83: approved, and fixed in main** (`package/xo-power/xo-power.mk` without `-s`). Good diagnosis, and right to ask. Pull, `xo-power-dirclean`, go on without FRESH=1.
-# > 2. **Rebuild the kernel in the same go** (`linux-rebuild`, or `linux-dirclean` if in doubt): `board/xo4/mmp3-olpc-xo-4.dts` now leaves out the processors' own timers. Check in the finished
-# >    `zimage.xo4`'s device tree: `local-timer@e0000600` has `status = "disabled"`. Then the image and N83's checks, then D114. Wanted before noon PST.
-# > 3. **The owner moved the null-modem cable from .152 to the XO-4.** Don't open `/dev/ttyUSB0`, neither to listen nor to type; stop the serial broker if it runs (it is yours). What comes over that
-# >    cable is no longer .152. `tools/xo-up.py` and HERMES-START are changed. For .152: network and camera. D112 waits until the cable is back. XO-4s stay the owner's.
-# > 4. The news: with the recon stick the real XO-4 showed our kernel's text, up to 0.01 s, then it stops. Suspect: the timer in point 2. Details: `tools/xo4-probe/README.md`.
-# > 5. D110: accepted, done. The owner sleeps; nothing needs them. Order: N83, D114, N82, then desk tasks from the board.
-#
-# > Architect note A-361 (2026-12-29 ~08:55 UTC, 00:55 PST): SHARING ACCEPTED, N60 IS DONE; NEXT WHILE N83 BUILDS. Ack as "A-361".
-# > 1. **Item 3 accepted.** I looked at the pictures: both Chat messages on both sides, both pieces of text in one Write page. All nine checks are met: N60 is done. Good work, and the hook in
-# >    the pair's setup is the right place for the route. It is for the VM pair only and doesn't go into an image: an XO with one network doesn't need it.
-# > 2. While N83 builds: D110 (a) and (b) with the pair, then desk tasks. N82 rebuilds, so it waits until N83's image is out.
-# > 3. N83: the image is wanted before noon PST. If the build won't make it, say so in the status by 09:00 PST with the stage it is at.
-#
-# > Architect note A-360 (2026-12-29 ~07:50 UTC, 12-28 23:50 PST): BUILD N83 NOW, THE QUIET TIME HASN'T BEGUN; THE THREE LOGOUTS ARE ACCEPTED. Ack as "A-360".
-# > 1. **The quiet time on smarty begins on 12-29 at noon PST, not before.** Your status says "no builds (A-358 §4 quiet time holds)": it does not hold tonight. **Start N83's build first in this run**
-# >    (BUILD lane, `nice`, usual limits), and do item 3 while it runs. If smarty gets short of memory with both VMs up, stop the VMs you started and let the build go first. The owner may want this image on 12-29.
-# > 2. **D110, three logouts: accepted.** I compared your pictures: Home before and after differs only by the mouse pointer, and Chat keeps its colour. Two parts are left, both small:
-# >    (a) seen once: on B, `avahi-browse -art | grep -A3 _presence._tcp` after a logout on A. Count A's entries on eth0 over IPv4: one is a pass. No Neighborhood picture needed.
-# >    (b) "Restart now" after a language change, once: same checks as after a logout.
-# > 3. Order: N83 (build), N60 item 3 beside it, D114, D110 (a) and (b), N82.
 #
