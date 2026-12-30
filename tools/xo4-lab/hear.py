@@ -43,19 +43,24 @@ for call in (alsa.snd_pcm_writei, alsa.snd_pcm_readi):
 class Stream:
     def __init__(self, device, direction):
         self.pcm = ctypes.c_void_p()
+        self.name = 'microphone' if direction == CAPTURE else 'speaker'
         self.breaks = 0
         self.check('open', alsa.snd_pcm_open(
             ctypes.byref(self.pcm), device.encode(), direction, 0))
 
     def check(self, what, result):
         if result < 0:
-            print('%s: %s' % (what, alsa.snd_strerror(int(result)).decode()))
+            print('%s, %s: %s' % (self.name, what,
+                                  alsa.snd_strerror(int(result)).decode()))
             sys.exit(1)
         return result
 
     def settings(self):
         self.check('settings', alsa.snd_pcm_set_params(
             self.pcm, S16_LE, INTERLEAVED, CHANNELS, RATE, 1, 100000))
+
+    def start(self):
+        self.check('start', alsa.snd_pcm_start(self.pcm))
 
     def move(self, call, data, frames):
         """Write or read up to FRAMES; the number done, 0 after a break."""
@@ -64,6 +69,8 @@ class Stream:
             return done
         self.breaks += 1
         self.check('sound', alsa.snd_pcm_recover(self.pcm, int(done), 1))
+        if call is alsa.snd_pcm_readi:
+            self.start()                    # reading alone doesn't start it
         return 0
 
     def write(self, sound):
@@ -116,10 +123,10 @@ def main():
         pass                                # more breaks, but it works
     start = time.monotonic()
     player = threading.Thread(target=speaker.write, args=(sound,), daemon=True)
+    # The microphone first, as OLPC's firmware does it: its side of the port
+    # makes the clock for both, and its data has to be fetched from the start.
+    microphone.start()
     player.start()
-    time.sleep(0.5)
-    if not player.is_alive():
-        sys.exit('the tone ended at once: nothing to listen to')
     heard = microphone.read(RATE * SECONDS)
     alsa.snd_pcm_close(microphone.pcm)
     player.join(10)

@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Wed, 30 Dec 2026 21:00:00 +0000
+Subject: [PATCH] Do not save the volume while restoring it
+
+restore() used set_volume(), which saves the volume again half a second
+later. The value it saves is read back from the sound card. If there is no
+sound card at that moment, that is 0, and from then on every session starts
+silent, also when the card is there.
+
+Seen on an XO-4: its first starts were without a sound driver.
+
+Restore the values without saving them.
+---
+--- a/src/jarabe/model/sound.py
++++ b/src/jarabe/model/sound.py
+@@ -68,8 +68,10 @@ class PlaybackSound(object):
+ 
+     def restore(self):
+         settings = Gio.Settings.new('org.sugarlabs.sound')
+-        self.set_volume(settings.get_int('volume'))
+-        self.set_muted(settings.get_boolean('mute'))
++        self._volume.set_volume(settings.get_int('volume'))
++        self._volume.set_mute(settings.get_boolean('mute'))
++        self.volume_changed.send(None)
++        self.muted_changed.send(None)
+ 
+ 
+ class CaptureSound(object):

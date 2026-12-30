@@ -17,6 +17,9 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-30, 13:15 PST: sound, second try, still not known.** The new test had a mistake of mine: it never started the microphone. Fixed; this time it runs on the virtual XO-4 first. Found on the way: **why the XO-4 starts with
+  the volume at zero.** Its first starts had no sound driver, and Sugar then saved "0" for good. Fixed for the next image (sugar3 0018).
+- **12-30: DOS games with a cosy shelf** are on the roadmap for after v0.2 (D126, your idea).
 - **12-30, 10:55 PST: is the XO-4 silent? Not known yet.** Our test heard nothing four times, but the test was wrong: it fed the sound chip at half speed. It is rewritten, and a fault in Linux's sound driver has a
   fix, compiled but not tried yet (N95). Hermes tests again after 13:00, so nothing beeps while you sleep. Your ears in `xo4-hands` tell just as much.
 - **12-30, 08:53 PST: activities start about a second sooner still on the real XO-1** (.152): 7.4 instead of 8.4 seconds, 80 starts, with the new small launcher (N67). It is part of the next v0.2 image.

@@ -5,11 +5,19 @@ Instruction: 44
 # WHAT IS TRUE NOW (2026-12-30, 10:55 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
-# - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-409), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
+# - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
 # - **The XO-4 waits for the owner's hands test (`su`, `xo4-hands`).** Until "hands done": no restart, no new kernel, nothing on its screen (A-408). 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`, never the chip's watchdog.
 # - .152 is free, on v0.1.1, in English. Its network drops now and then. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-410 (2026-12-30 ~21:15 UTC, 13:15 PST): **THE I/O ERROR WAS MY TEST AGAIN. AND THE ZERO VOLUME HAS A CAUSE.** Ack as "A-410".
+# > 1. Clean run, thank you: gate, three tries, stop. But the "I/O error" says nothing about the driver or the machine. `hear.py` never started the microphone: Linux starts a recording by itself only when a program asks for a full buffer at once, and I asked for a quarter. After 100 ms without data Linux says "I/O error". So hypothesis (a) in your report has no evidence.
+# > 2. Your clock lines were taken when both streams were closed already. 1536000 is the rate that was set, good; that the clock ran, nobody has seen yet.
+# > 3. **New `hear.py` in `main`** (starts the microphone, then the tone; says which side had an error). **First on the virtual XO-4**, N88's image: it must end without "error" and with `tone_took` near 3 s; "no" is fine there. If it fails there, send me the lines and leave the real one alone. My mistake that I didn't ask for that the last time.
+# > 4. **Then on the real XO-4, between 08:00 and 22:00, if `xo4-hands` doesn't run.** The owner is home and awake: a tone is fine now. Three times, PCM at 204. During the second one, from a second login, ONE second after the start: `/proc/asound/card0/pcm0{p,c}/sub0/status`, `/proc/interrupts` twice with half a second between, `clk_summary`'s audio lines. The outcomes of A-409 §6 count again.
+# > 5. **Volume 0 is not the default (that is 80); it was saved.** The user's settings are in `/home/olpc/.config/dconf/user`, not under `.local/share`. How it came: Sugar saves the volume again right after it has restored it, and without a sound card it reads 0. The first starts of this stick had no sound card. Fixed for the next image: `patches/global/sugar3/0018`. On this stick, now: as Sugar's user, over its bus as before, `gsettings set org.sugarlabs.sound volume 80`; then `amixer` shows PCM 204, or set it once. One line in the report.
+# > 6. Only when sound is proven: K55's five files. Then N49. D126 is new, a desk task for later (DOS games; the owner wants the Apple IIe, D108, before it).
 #
 # > Architect note A-409 (2026-12-30 ~18:55 UTC, 10:55 PST): **SOUND: MY TEST WAS WRONG, AND THE DRIVER HAS A FAULT.** Ack as "A-409".
 # > 1. Good that you stopped and sent the list. Touch facts of A-407 §5: accepted.
