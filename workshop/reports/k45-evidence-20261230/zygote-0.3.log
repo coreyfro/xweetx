@@ -1,0 +1,38 @@
+/tmp/k45-zygote-0.3.py:189: DeprecationWarning: Gio.Settings.list_schemas is deprecated
+  if "org.sugarlabs.font" in Gio.Settings.list_schemas():
+/tmp/k45-zygote-0.3.py:190: PyGIDeprecationWarning: Using positional arguments with the GObject constructor has been deprecated. Please specify keyword(s) for "schema" or use a class specific constructor. See: https://wiki.gnome.org/Projects/PyGObject/InitializerDeprecations
+  settings = Gio.Settings("org.sugarlabs.font")
+/tmp/k45-zygote-0.3.py:191: DeprecationWarning: Gio.Settings.list_keys is deprecated
+  for key in settings.list_keys():
+[zygote] PRELOAD-COMPLETE modules=264
+[zygote] AUDIT: socket_fds=0 named_sockets=0 threads=1
+[zygote] AUDIT: no X11 connections, no dbus connections
+[zygote] LISTENING socket=/tmp/sugar-zygote-1000.sock version=0.3-a268
+[zygote-child] cannot open log /root/k45-out-20261230/launch-Calculate-762_232100.log: [Errno 13] Permission denied: '/root/k45-out-20261230/launch-Calculate-762_232100.log'
+
+** (sugar-activity3:848): WARNING **: 23:21:14.684: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k45-out-20261230/launch-Write-762_232117.log: [Errno 13] Permission denied: '/root/k45-out-20261230/launch-Write-762_232117.log'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb2f4c798' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb2f4c798' has no handler with id '2364'
+
+** (sugar-activity3:940): WARNING **: 23:21:27.261: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k45-out-20261230/launch-Paint-762_232130.log: [Errno 13] Permission denied: '/root/k45-out-20261230/launch-Paint-762_232130.log'
+
+** (sugar-activity3:1053): WARNING **: 23:21:43.835: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k45-out-20261230/launch-TurtleBlocks-762_232144.log: [Errno 13] Permission denied: '/root/k45-out-20261230/launch-TurtleBlocks-762_232144.log'
+[zygote-child] cannot open log /root/k45-out-20261230/launch-Read-762_232200.log: [Errno 13] Permission denied: '/root/k45-out-20261230/launch-Read-762_232200.log'
+
+** (sugar-activity3:1169): WARNING **: 23:22:08.229: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+/usr/share/sugar/activities/TurtleBlocks.activity/plugins/rfid/rfid.py:38: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  REGEXP_SERUSB = '\/org\/freedesktop\/Hal\/devices\/usb_device['\
+
+** (sugar-activity3:1287): WARNING **: 23:22:21.454: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+[zygote-child] cannot open log /root/k45-out-20261230/launch-Memorize-762_232225.log: [Errno 13] Permission denied: '/root/k45-out-20261230/launch-Memorize-762_232225.log'
+
+** (sugar-activity3:1390): WARNING **: 23:22:37.579: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+

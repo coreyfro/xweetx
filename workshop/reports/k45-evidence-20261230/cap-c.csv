@@ -1,0 +1,7 @@
+act,arm,launch_s,hit,act_pid,cpu_s_at_mapped,memavail_kb,shmem_kb,sunreclaim_kb,pswpout,zyg_pss_kb,oom_lines,calc_win,note
+Calculate,c,12.16,hit,848,6.57,129976,428,4932,129,15183,0,1,ok
+Write,c,9.22,hit,940,7.44,112276,384,5092,175,13418,0,1,ok
+Paint,c,8.08,hit,1053,6.29,96772,396,5232,936,12402,0,1,ok
+TurtleBlocks,c,9.42,hit,1169,6.27,80400,412,5476,7200,5654,0,1,ok
+Read,c,17.39,hit,1287,6.71,45364,240,5792,20039,3624,0,1,ok
+Memorize,c,10.67,hit,1390,5.79,51080,264,5980,25103,3380,0,1,ok

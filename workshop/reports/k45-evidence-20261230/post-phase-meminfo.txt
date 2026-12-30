@@ -1,0 +1,23 @@
+MemTotal:         229464 kB
+MemFree:           79304 kB
+MemAvailable:     133284 kB
+SwapTotal:        114728 kB
+SwapFree:         114728 kB
+Shmem:               512 kB
+--- top PSS ---
+ps: unrecognized option: no-headers
+BusyBox v1.37.0 (2026-12-23 03:44:37 PST) multi-call binary.
+
+Usage: ps [-o COL1,COL2=HEADER]
+
+Show list of processes
+
+	-o COL1,COL2=HEADER	Select columns for display
+54667 python3
+16202 python3
+11699 Xorg
+7623 metacity
+5074 telepathy-salut
+4779 NetworkManager
+2428 mission-control
+1747 wpa_supplicant

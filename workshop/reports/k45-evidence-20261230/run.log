@@ -1,0 +1,146 @@
+22:51:49 === pre (plain): identity gate + stage /tmp + session env ===
+22:51:49 identity gate PASS (i586, xo-kernel present, 192.168.3.152)
+22:51:49 bootid (plain): 480910c6-a0c9-42a9-9fc1-88b59b7fb2b6
+22:51:49 staged shas verified (zygote 0.3 1c93f4c663bbee2c366d44e71c93b54a672398abb6ef029446f6f4d9eaaed651 / c client cc0ab34418c137e1b4c4e49e587464798645fbba1f476c7aa444bb33502b2501)
+SESSION pid=287 prio=1 cmd=python3 -m jarabe.main
+WROTE /tmp/.k45-session.env (DISPLAY=:0, bus set)
+22:51:51 session env written to /tmp/.k45-session.env
+22:51:53 win_count gate PASS as olpc: COUNT 2
+22:51:54 A-411 §4: session (jarabe.main pid 287) started 21.3s after boot
+22:51:54 A-411 §4: Xorg pid 218 CPU at pre end: 0.53s
+22:51:54 PRE DONE (plain)
+22:51:59 === capacity (plain): open 6, leave open, measure after each ===
+22:52:00 capacity (plain): OOM baseline lines=0
+22:53:02 FAIL Calculate plain: xlaunchtime said [TIMEOUT] (timeout 60s); err: ; launch log tail:
+env: can't execute 'python3': No such file or directory
+22:53:09 STOP: Calculate plain: no MAPPED within 60s (over 60 s or crash)
+22:55:29 === capacity (plain): open 6, leave open, measure after each ===
+22:55:30 capacity (plain): OOM baseline lines=0
+22:56:31 FAIL Calculate plain: xlaunchtime said [TIMEOUT] (timeout 60s); err: ; launch log tail:
++ su -s /bin/sh olpc -c 'cd /home/olpc; set -a; [ -f /tmp/.k45-session.env ] && . /tmp/.k45-session.env; set +a; cd '"'"'/usr/share/sugar/activities/Calculate.activity'"'"' && export SUGAR_BUNDLE_PATH='"'"'/usr/share/sugar/activities/Calculate.activity'"'"' SUGAR_BUNDLE_ID='"'"'org.laptop.Calculate'"'"' SUGAR_ACTIVITY_ROOT='"'"'/home/olpc/.sugar/default/org.laptop.Calculate'"'"' && export PATH='"'"'/usr/share/sugar/activities/Calculate.activity/bin:$PATH'"'"' && echo $$ > '"'"'/tmp/.k45-pid-961'"'"' && exec /usr/bin/sugar-activity3 calculate.Calculate -s -b '"'"'org.laptop.Calculate'"'"' -a '"'"'eb345ca6d5955a77e04c0876e8a639851236a76c'"'"
+env: can't execute 'python3': No such file or directory
+22:56:38 STOP: Calculate plain: no MAPPED within 60s (over 60 s or crash)
+22:56:54 === capacity (plain): open 6, leave open, measure after each ===
+22:56:54 capacity (plain): OOM baseline lines=0
+22:57:55 FAIL Calculate plain: xlaunchtime said [TIMEOUT] (timeout 60s); err: ; launch log tail:
++ su -s /bin/sh olpc -c 'cd /home/olpc; set -a; [ -f /tmp/.k45-session.env ] && . /tmp/.k45-session.env; set +a; cd '"'"'/usr/share/sugar/activities/Calculate.activity'"'"' && export SUGAR_BUNDLE_PATH='"'"'/usr/share/sugar/activities/Calculate.activity'"'"' SUGAR_BUNDLE_ID='"'"'org.laptop.Calculate'"'"' SUGAR_ACTIVITY_ROOT='"'"'/home/olpc/.sugar/default/org.laptop.Calculate'"'"' && export PATH='"'"'/usr/share/sugar/activities/Calculate.activity/bin:$PATH'"'"' && echo $$ > '"'"'/tmp/.k45-pid-1220'"'"' && exec /usr/bin/sugar-activity3 calculate.Calculate -s -b '"'"'org.laptop.Calculate'"'"' -a '"'"'41df2092af45a7a3dc40c90d3dccc6aa32613b94'"'"
+env: can't execute 'python3': No such file or directory
+22:58:03 STOP: Calculate plain: no MAPPED within 60s (over 60 s or crash)
+22:58:57 === capacity (plain): open 6, leave open, measure after each ===
+22:58:57 capacity (plain): OOM baseline lines=0
+22:59:12 launch Calculate plain s=14.04 hit=plain actpid=1544 cpu@mapped=12.83s
+22:59:14 capacity Calculate: s=14.04 hit=plain memavail=136864kB shmem=548kB unrecl=4888kB pswpout=0 zypss=NA oom=0->0 calcwin=1
+22:59:32 launch Write plain s=16.67 hit=plain actpid=1619 cpu@mapped=13.87s
+22:59:35 capacity Write: s=16.67 hit=plain memavail=116664kB shmem=392kB unrecl=5016kB pswpout=162 zypss=NA oom=0->0 calcwin=1
+22:59:52 launch Paint plain s=15.80 hit=plain actpid=1717 cpu@mapped=12.82s
+22:59:57 capacity Paint: s=15.80 hit=plain memavail=96308kB shmem=404kB unrecl=5140kB pswpout=1550 zypss=NA oom=0->0 calcwin=1
+23:00:13 launch TurtleBlocks plain s=14.72 hit=plain actpid=1799 cpu@mapped=12.56s
+23:00:17 capacity TurtleBlocks: s=14.72 hit=plain memavail=78512kB shmem=416kB unrecl=5364kB pswpout=7709 zypss=NA oom=0->0 calcwin=1
+23:00:50 launch Read plain s=29.22 hit=plain actpid=1893 cpu@mapped=13.28s
+23:00:52 capacity Read: s=29.22 hit=plain memavail=58624kB shmem=212kB unrecl=5732kB pswpout=23603 zypss=NA oom=0->0 calcwin=1
+23:01:09 launch Memorize plain s=15.38 hit=plain actpid=1975 cpu@mapped=12.38s
+23:01:12 capacity Memorize: s=15.38 hit=plain memavail=50052kB shmem=224kB unrecl=5896kB pswpout=28809 zypss=NA oom=0->0 calcwin=1
+23:01:13 capacity (plain) DONE: all Calculate Write Paint TurtleBlocks Read Memorize launched; Calculate window=1
+23:02:51 === pre (plain): identity gate + stage /tmp + session env ===
+23:02:51 identity gate PASS (i586, xo-kernel present, 192.168.3.152)
+23:02:51 bootid (plain): d6885a02-33b4-41bc-9bd4-5b644cb55764
+23:02:51 staged shas verified (zygote 0.3 1c93f4c663bbee2c366d44e71c93b54a672398abb6ef029446f6f4d9eaaed651 / c client cc0ab34418c137e1b4c4e49e587464798645fbba1f476c7aa444bb33502b2501)
+SESSION pid=286 prio=1 cmd=python3 -m jarabe.main
+WROTE /tmp/.k45-session.env (DISPLAY=:0, bus set)
+23:02:53 session env written to /tmp/.k45-session.env
+23:02:55 win_count gate PASS as olpc: COUNT 2
+23:02:56 A-411 §4: session (jarabe.main pid 286) started 21.1s after boot
+23:02:56 A-411 §4: Xorg pid 217 CPU at pre end: 0.52s
+23:02:56 PRE DONE (plain)
+23:03:02 === leak: plain arm, Calculate open/close x40 ===
+23:03:10 leak cycle 0: memavail=169672kB shmem=488kB unrecl=4452kB pswpout=0 jarabe=43418kB xorg=7158kB dbus=221kB datastore=NAkB tmp=260kB run=228kB oom=0
+23:03:44 launch Calculate plain s=30.70 hit=plain actpid=1012 cpu@mapped=13.27s
+23:04:07 launch Calculate plain s=13.55 hit=plain actpid=1124 cpu@mapped=12.72s
+23:04:31 launch Calculate plain s=15.29 hit=plain actpid=1198 cpu@mapped=12.84s
+23:04:53 launch Calculate plain s=13.50 hit=plain actpid=1284 cpu@mapped=12.59s
+23:05:16 launch Calculate plain s=14.18 hit=plain actpid=1358 cpu@mapped=12.69s
+23:05:38 launch Calculate plain s=13.55 hit=plain actpid=1435 cpu@mapped=12.74s
+23:06:01 launch Calculate plain s=13.45 hit=plain actpid=1509 cpu@mapped=12.62s
+23:06:23 launch Calculate plain s=13.48 hit=plain actpid=1582 cpu@mapped=12.61s
+23:06:45 launch Calculate plain s=13.58 hit=plain actpid=1656 cpu@mapped=12.69s
+23:07:07 launch Calculate plain s=13.38 hit=plain actpid=1729 cpu@mapped=12.56s
+23:07:19 leak cycle 10: memavail=157396kB shmem=512kB unrecl=4916kB pswpout=0 jarabe=53052kB xorg=11675kB dbus=348kB datastore=16204kB tmp=260kB run=228kB oom=0
+23:07:35 launch Calculate plain s=14.52 hit=plain actpid=2064 cpu@mapped=12.85s
+23:07:57 launch Calculate plain s=13.49 hit=plain actpid=2139 cpu@mapped=12.67s
+23:08:19 launch Calculate plain s=13.56 hit=plain actpid=2213 cpu@mapped=12.67s
+23:08:42 launch Calculate plain s=13.80 hit=plain actpid=2291 cpu@mapped=12.76s
+23:09:04 launch Calculate plain s=13.38 hit=plain actpid=2364 cpu@mapped=12.57s
+23:09:27 launch Calculate plain s=13.65 hit=plain actpid=2438 cpu@mapped=12.80s
+23:09:49 launch Calculate plain s=13.49 hit=plain actpid=2511 cpu@mapped=12.61s
+23:10:11 launch Calculate plain s=13.51 hit=plain actpid=2585 cpu@mapped=12.70s
+23:10:33 launch Calculate plain s=13.52 hit=plain actpid=2658 cpu@mapped=12.71s
+23:10:56 launch Calculate plain s=13.40 hit=plain actpid=2735 cpu@mapped=12.55s
+23:11:07 leak cycle 20: memavail=132596kB shmem=512kB unrecl=4916kB pswpout=0 jarabe=53596kB xorg=11700kB dbus=348kB datastore=16204kB tmp=260kB run=228kB oom=0
+23:11:24 launch Calculate plain s=14.62 hit=plain actpid=3068 cpu@mapped=12.92s
+23:11:47 launch Calculate plain s=14.33 hit=plain actpid=3142 cpu@mapped=12.82s
+23:12:09 launch Calculate plain s=13.54 hit=plain actpid=3219 cpu@mapped=12.70s
+23:12:31 launch Calculate plain s=13.62 hit=plain actpid=3293 cpu@mapped=12.79s
+23:12:53 launch Calculate plain s=13.46 hit=plain actpid=3366 cpu@mapped=12.57s
+23:13:16 launch Calculate plain s=13.45 hit=plain actpid=3440 cpu@mapped=12.55s
+23:13:38 launch Calculate plain s=13.55 hit=plain actpid=3514 cpu@mapped=12.72s
+23:14:00 launch Calculate plain s=13.52 hit=plain actpid=3587 cpu@mapped=12.71s
+23:14:22 launch Calculate plain s=13.69 hit=plain actpid=3661 cpu@mapped=12.78s
+23:14:45 launch Calculate plain s=13.68 hit=plain actpid=3734 cpu@mapped=12.80s
+23:14:57 leak cycle 30: memavail=131792kB shmem=512kB unrecl=4916kB pswpout=0 jarabe=54136kB xorg=11700kB dbus=356kB datastore=16204kB tmp=260kB run=228kB oom=0
+23:15:13 launch Calculate plain s=14.55 hit=plain actpid=4055 cpu@mapped=12.88s
+23:15:35 launch Calculate plain s=13.54 hit=plain actpid=4128 cpu@mapped=12.72s
+23:15:57 launch Calculate plain s=13.57 hit=plain actpid=4205 cpu@mapped=12.76s
+23:16:19 launch Calculate plain s=13.37 hit=plain actpid=4278 cpu@mapped=12.50s
+23:16:42 launch Calculate plain s=13.68 hit=plain actpid=4352 cpu@mapped=12.87s
+23:17:04 launch Calculate plain s=13.57 hit=plain actpid=4425 cpu@mapped=12.75s
+23:17:26 launch Calculate plain s=13.55 hit=plain actpid=4499 cpu@mapped=12.67s
+23:17:49 launch Calculate plain s=13.44 hit=plain actpid=4572 cpu@mapped=12.57s
+23:18:12 launch Calculate plain s=14.60 hit=plain actpid=4650 cpu@mapped=12.81s
+23:18:35 launch Calculate plain s=13.55 hit=plain actpid=4733 cpu@mapped=12.70s
+23:18:46 leak cycle 40: memavail=131376kB shmem=512kB unrecl=4920kB pswpout=0 jarabe=54668kB xorg=11700kB dbus=352kB datastore=16203kB tmp=260kB run=228kB oom=0
+23:18:46 leak DONE: 40 cycles; OOM baseline=0 now=0
+23:20:27 === pre (c): identity gate + stage /tmp + session env ===
+23:20:27 identity gate PASS (i586, xo-kernel present, 192.168.3.152)
+23:20:27 bootid (c): bd1dd953-141a-4dcd-b8d5-2eaf711806e6
+23:20:27 staged shas verified (zygote 0.3 1c93f4c663bbee2c366d44e71c93b54a672398abb6ef029446f6f4d9eaaed651 / c client cc0ab34418c137e1b4c4e49e587464798645fbba1f476c7aa444bb33502b2501)
+SESSION pid=285 prio=1 cmd=python3 -m jarabe.main
+WROTE /tmp/.k45-session.env (DISPLAY=:0, bus set)
+23:20:28 session env written to /tmp/.k45-session.env
+23:20:31 win_count gate PASS as olpc: COUNT 3
+23:20:31 A-411 §4: session (jarabe.main pid 285) started 21.2s after boot
+23:20:53 zygote 0.3 serving /tmp/sugar-zygote-1000.sock (pid 532) start=21.17s
+23:20:53 zygote 0.3 log gate PASS (PRELOAD-COMPLETE + clean audit + version)
+23:20:53 A-411 §4: Xorg pid 216 CPU at zygote-LISTENING: 1.46s; zygote start=21.17s
+23:20:54 A-411 §4: Xorg pid 216 CPU at pre end: 1.46s
+23:20:54 PRE DONE (c)
+23:21:00 === capacity (c): open 6, leave open, measure after each ===
+23:21:00 capacity (c): OOM baseline lines=0
+23:21:15 launch Calculate c s=12.16 hit=hit actpid=848 cpu@mapped=6.57s
+23:21:17 capacity Calculate: s=12.16 hit=hit memavail=129976kB shmem=428kB unrecl=4932kB pswpout=129 zypss=15183 oom=0->0 calcwin=1
+23:21:28 launch Write c s=9.22 hit=hit actpid=940 cpu@mapped=7.44s
+23:21:30 capacity Write: s=9.22 hit=hit memavail=112276kB shmem=384kB unrecl=5092kB pswpout=175 zypss=13418 oom=0->0 calcwin=1
+23:21:40 launch Paint c s=8.08 hit=hit actpid=1053 cpu@mapped=6.29s
+23:21:44 capacity Paint: s=8.08 hit=hit memavail=96772kB shmem=396kB unrecl=5232kB pswpout=936 zypss=12402 oom=0->0 calcwin=1
+23:21:57 launch TurtleBlocks c s=9.42 hit=hit actpid=1169 cpu@mapped=6.27s
+23:22:00 capacity TurtleBlocks: s=9.42 hit=hit memavail=80400kB shmem=412kB unrecl=5476kB pswpout=7200 zypss=5654 oom=0->0 calcwin=1
+23:22:22 launch Read c s=17.39 hit=hit actpid=1287 cpu@mapped=6.71s
+23:22:25 capacity Read: s=17.39 hit=hit memavail=45364kB shmem=240kB unrecl=5792kB pswpout=20039 zypss=3624 oom=0->0 calcwin=1
+23:22:38 launch Memorize c s=10.67 hit=hit actpid=1390 cpu@mapped=5.79s
+23:22:40 capacity Memorize: s=10.67 hit=hit memavail=51080kB shmem=264kB unrecl=5980kB pswpout=25103 zypss=3380 oom=0->0 calcwin=1
+23:22:41 capacity (c) DONE: all Calculate Write Paint TurtleBlocks Read Memorize launched; Calculate window=1
+23:23:08 === teardown ===
+23:23:08 WARN: umount failed
+23:23:08 stopping zygote pid 532 ver=0.3 (TERM)
+23:23:09 zygote down, socket gone
+23:23:09 WARN: bind mount STILL present
+23:23:09 socket gone
+23:23:09 WARN: /usr/bin/sugar-activity3 is still the C client
+23:23:09 teardown bootid: bd1dd953-141a-4dcd-b8d5-2eaf711806e6
+23:23:09 teardown done
+23:23:35 === teardown ===
+23:23:35 zygote not running
+23:23:35 bind mount gone
+23:23:35 socket gone
+23:23:35 stock /usr/bin/sugar-activity3 in place (sha 6d61af6333903e345120990259e17c7a79ac68da85c6951b0817fffc66b1c021)
+23:23:35 teardown bootid: bd1dd953-141a-4dcd-b8d5-2eaf711806e6
+23:23:35 teardown done
