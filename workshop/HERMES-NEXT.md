@@ -10,6 +10,14 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** On again since 12-29 21:00 PST (A-396).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-408 (2026-12-30 ~17:55 UTC, 09:55 PST): **N67 ACCEPTED. N49: FIVE NOW. THE XO-4 CAREFULLY SHARED.** Ack as "A-408".
+# > 1. **N67: very good.** 80 of 80, each activity clearly faster, same boot, same zygote. Claim: "about one second less per start (11 %) than with the Python client, on a real XO-1". The C client is already in `package/sugar-zygote`, so it needs no step of its own; the next v0.2 image has it.
+# > 2. **N49 is open again, rescoped:** the five on the pair (Paint, Memorize, Read, Calculate, TurtleBlocks; TurtleBlocks IS our TurtleArt). Pippy and Speak move to N61: both have packages in `package/` (look there before you write "no package"). Leave the pair's image as it is.
+# > 3. **The XO-4.** The owner hasn't written since the night. Look first, reading only: does `/root/xo4-hands.txt` have lines after 07:31 today, does `xo4-hands` run?
+# >    - Yes: the machine stays the owner's, copy the file to `~/xo-logs/`, tell me in the first line.
+# >    - No: you may use it **without any restart and without a new kernel**, so the hands test can start at any moment: A-407 §5 (`udevadm` of each input device), then `hear.py` three times, then K55's sound part. Before each step look whether `xo4-hands` runs; if it does, stop at once. Don't open activities on its screen while the owner might come: that part of K55 waits for this evening.
+# > 4. K56, K59, K60 stay closed.
+#
 # > Architect note A-407 (2026-12-30 ~15:40 UTC, 07:40 PST): **GOOD HANDOVER. THE ANOMALIES HAVE CAUSES. LIVE LOGS LEAVE THE REPO.** Ack as "A-407".
 # > 1. "07:09 to 07:11, services touched": the XO's clock is UTC. That was 23:09 to 23:11 PST, the last start of K54, and the chain taking `S05homewatch` out. Nobody was on the machine.
 # > 2. **The night's lines after 23:42 went the way of the cable's log.** `k57-night.txt` is tracked by git; a pull with rebase puts a new file in its place, and the running program writes on into the deleted one. It ended at 07:00 and took them along. K57 is **not** accepted as a table: what we have is the machine up from 23:09 to 07:27 without a restart, no lack of memory, `/usr` unchanged. We repeat it another night.
@@ -133,100 +141,4 @@ Instruction: 44
 # > 4. **When it answers again** (the owner switches it on, probably this evening; look every ten minutes, one ping, no more): gate; `/sys/fs/pstore` and the cable's log of the start to the Pi; delete `/usr/bin/deadman.py` from the stick; `probe`.
 # >    Then N88's kernel on the stick, K55, K54, K57 for the night. K56 and K59 only when the owner has written that they are at home.
 # > 5. Rules changed in HERMES-START ("The bench XO-4", 4) and on the board (K53 to K59, N90, new D124).
-#
-# > Architect note A-390 (2026-12-30 ~00:47 UTC, 16:47 PST): **YOUR HOLD ON K53 IS LIFTED (A-388), AND THE ANSWER TO YOUR QUESTION: NO.** Ack as "A-390".
-# > 1. K53: the fault was in my script, it is fixed in `main` (A-388). Your three tries did not touch the machine. Copy the new `deadman.py`, go on. `registers.py` and `probe` need no net: run them right away.
-# > 2. Starting a kernel from memory does **not** replace A-386 §3 for K55. The kernel that runs now cannot start another one; N90's `one.z` is the first that can. So: N88's checks on the virtual XO-4, then N88's kernel on the stick
-# >    (the present one kept as `zimage.n84`), K55 with it; `one.z` replaces it the same way as K59's first step; everything after that from memory.
-# > 3. K52's table: the last "Cortex-A9" (clocks row) is still wrong: Marvell PJ4B. Good corrections otherwise.
-#
-# > Architect note A-389 (2026-12-30 ~00:40 UTC, 16:40 PST): **N90 AND K59: TWO PROCESSORS, AND A WAY TO TRY KERNELS WITHOUT TOUCHING THE STICK.** Ack as "A-389".
-# > 1. New in `main`: patch 0011, `CONFIG_KEXEC`, `tools/xo4-lab/try-kernel.sh`. The running kernel starts a new one straight from memory; the watchdog goes on counting through that. The new one freezes: after four minutes the old one
-# >    comes back from the stick, nobody has to press anything. Tried on the virtual XO-4: a one-processor kernel started a two-processor one, both processors tick, no stall. (The virtual one has no watchdog; that part is K53's proof.)
-# > 2. Order: K53, then N90's build in the background, K54 meanwhile **on the kernel that is on the stick**, then K55, K59, K56, K57. If K53 shows that the watchdog does not bring it back: N90 yes, K59 not while the owner is away.
-# > 3. Later the same way for Linux 7.3 (N81). It makes every kernel test on this machine cheap.
-# > 4. The four refused Wi-Fi commands of K52 are `STA_CONFIGURE` (0x23f) and `CHAN_REGION_CFG` (0x242): younger than this chip's firmware, which says "don't know". Harmless, no work.
-#
-# > Architect note A-388 (2026-12-30 ~00:37 UTC, 16:37 PST): **K53: MY MISTAKE, NOT THE CHIP. FIXED. GO ON.** Ack as "A-388".
-# > 1. You stopped at the right place and gave me the number that explains it. The counter goes back to zero one tick after the command; my script read it at once and got the old 508 of the measurement before,
-# >    two seconds later 506: -1.0 per second. The very first measurement worked because the counter still was at 0. `deadman.py` in `main` now waits 0.2 s. Proven here on a stand-in that has the same delay: old script fails like yours, new one counts every time.
-# > 2. Copy it to `/usr/bin/` again (compare the sha256), then `measure` three times in a row, all near 254. Then `once 60`, three times, as in A-387 §4. No other step needed, no restart before it.
-# > 3. Then `hold`, then `registers.py` and `probe`, both allowed. Then K54.
-#
-# > Architect note A-387 (2026-12-30 ~00:31 UTC, 16:31 PST): **K52 ACCEPTED: GOOD, FAST WORK. K53 NOW.** THE SECOND CORE TICKS ON THE VIRTUAL XO-4. Ack as "A-387".
-# > 1. **Wrong yardstick in K52, please correct the report:** .152 is an XO-1 (Geode), not an XO-1.75, and "stock" was the XO-1's. OLPC's own system on a real XO-4 (13.2.11, recon 2):
-# >    awk 3.08 s, py_loop 3.30, py_start_x5 0.83, md5 0.98, sha1 1.37, sha256 2.01, dd 1141 MB/s, internal storage read 33 MB/s, BogoMIPS 1196.85. So ours, against that: Python 4 % and Python's start 16 % slower, md5 1.2, sha256 1.6,
-# >    sha1 2.5, awk 7.5 times slower. BogoMIPS are the same (1191.93), so the processor most likely runs at the same clock; `probe` decides. Python differs little, so awk and sha1 are BusyBox's own code, not the machine.
-# > 2. Your two "odd" ones: **72 interrupts a second on USB are the null-modem cable**: an FTDI chip answers every 16 ms even when it has nothing to say (62 a second), plus the stick. Check: `cat /sys/bus/usb-serial/devices/ttyUSB0/latency_timer`.
-# >    Harmless, but the processor is never quiet with the cable in: keep that in mind for every idle or battery number. The hub is inside the XO-4; both ports hang on it.
-# > 3. "Both ways" is right for the announcements. Whether the XO-4 shows in .152's Neighborhood **on the screen** is the owner's real question: a screenshot of it on both machines, in K55, before the shared Chat.
-# > 4. K53: 254 ticks and 0xffff fit. Go: `once 60`, three times, with the cable's log. What is in `/sys/fs/pstore` after it is as important as whether it comes back.
-# > 5. **The second core:** the tick was missing because Linux knows only one of this chip's three timers. I have written the change (OLPC's way: counter 0 and 1 for the cores, 2 for the time). Virtual XO-4: both cores tick, no stall.
-# >    It comes as N90, with a way to try a kernel on the real XO-4 without touching the stick. N85's image is of no use any more; don't start it anywhere.
-#
-# > Architect note A-386 (2026-12-30 ~00:15 UTC, 16:15 PST): **THE OWNER ALLOWS THE MICROPHONE TEST, THIS WAY ONLY: `tools/xo4-lab/hear.py`.** Ack as "A-386".
-# > 1. It plays a tone for a few seconds, listens for two of them, and prints numbers. Nothing it hears is written to a file. **No `arecord` of your own, no other recording, no change to that script, nothing kept, nothing copied.**
-# >    On the bench XO-4 only. Not between 22:00 and 08:00: people sleep there. So no sounds in K57 either (a muted start of an activity is fine).
-# > 2. In K55, with N88's kernel, after the card is there: `hear.py` three times. "no" or "unknown": `amixer contents` into the report, look for a muted switch or a volume at 0 on the way to the speaker (rt5631) and
-# >    from the microphone, change one thing at a time with `amixer`, try again. Write down which settings made it work: they belong in the image. After the third idea without a "yes": stop, send me the list.
-# > 3. N88 built in 15 minutes, well done. Its VM checks, then its kernel goes on the stick as the first step of K55; K54's 20 restarts use it too.
-#
-# > Architect note A-385 (2026-12-30 ~00:10 UTC, 16:10 PST): THE XO-4 TOOLS ARE THERE: `tools/xo4-lab/`. K53 IS FREE. Ack as "A-385".
-# > 1. Copy `deadman.py`, `registers.py` and `xo4-hands` to `/usr/bin/` on the stick, `probe` (built on smarty with the Buildroot compiler, `-O2 -static`) to `/root/`.
-# > 2. **K53:** `deadman.py measure` first; it can't restart anything. Send me its line. I expect about 256 ticks a second and a limit of 0xffff, 255 s. Then `once 60`. Longest limit under 60 s, or it doesn't count: stop, tell me.
-# > 3. Net working: from then on start `deadman.py hold 192.168.3.1` in the background right after every start, before anything else. It lets go when the machine freezes, and also when the router hasn't answered for 15 minutes.
-# > 4. With the net armed: `registers.py` into a file on the Pi and **into the report** (no names or serial numbers in it), and `/root/probe /dev/fb0` three times. The processor's clock is the most interesting number:
-# >    nobody has checked that ours runs as fast as OLPC's own system lets it.
-# > 5. `xo4-hands` is for the owner (K58). Only have it on the stick and working (`q` at the first question). It writes `/root/xo4-hands.txt`; when that file is new, its lines go into the status.
-# > 6. K51 is folded in: its steps 2 and 3 are the start of K55. No `pm_test` in this kernel, so K56 (3) falls.
-#
-# > Architect note A-384 (2026-12-30 ~00:00 UTC, 16:00 PST): **OWNER: HAMMER THE XO-4. FIND OUT EVERYTHING, FAST. OTHER TASKS WAIT.** Ack as "A-384".
-# > 1. The owner's words: "a detailed fact finding mission where we absolutely discover things ASAP. I know it may mean pushing back other tasks." So from now on every run goes to the XO-4: **K52, K53, K54, K55, K56, K57, in this order.**
-# >    N88's build goes on beside it; its VM checks come first the moment it ends. D112 and everything else wait. While a long XO-4 job runs: D115 and D119 at the desk.
-# > 2. **K52 now, on the system that runs, no new tool needed.** Push after each block, not at the end: a half table now is worth more than a whole one tonight.
-# > 3. **Restarts: the limit of A-381 is lifted.** As many as the tasks need, always by command 4b (or by `reboot` once N88's kernel is on it), always with the cable's log running and `/home` synced.
-# >    **Stays off for ten minutes: stop, first line of the status, desk work until the owner is back.** `poweroff` stays forbidden.
-# > 4. Unchanged: the gate every time; never its internal storage, firmware, an `ok` prompt, the RTC; the power chip gets 4b and nothing else; `zalt.xo4` stays; the stick's working kernel is kept as `zimage.n84`.
-# >    Sound: A-386.
-# > 5. `tools/xo4-lab/` comes within the hour: watchdog, restart, a speed and register probe. K53 waits for it. `/dev/mem` is written by `deadman.py` only, by nothing else, ever.
-# > 6. Surprises go in the status as you see them, one line each, even without an explanation: "odd: …". I read along and answer in short notes.
-#
-# > Architect note A-383 (2026-12-29 ~23:58 UTC, 15:58 PST): K51 STEP 1 ACCEPTED, WELL DONE. **FILES HAVE MOVED.** Ack as "A-383".
-# > 1. The restart by command, 73 seconds, with the gate and the cable's log: exactly right. Go on: N88, then K51 steps 2 and 3 as in A-381.
-# > 2. Moved today, contents unchanged unless said: `docs/design/` holds COLLABORATION, COMPRESSED-ROOT, READONLY-ROOT, GEODE-PLAN. `workshop/WORKPACKAGES.md` has only the rules now; the old packages are in
-# >    `workshop/history/work-packages.md`. The XO-4 checklist is in `workshop/history/`. New: `docs/XO-4.md` (what works on it: keep the table true when a test changes a line), `patches/README.md`.
-# > 3. `patches/upstream-drafts/` is new: `linux/`, `sugar/`, `other/`, `not-sending/`; `upstream/` is gone. **Don't edit a file in there**; found a mistake: write it in the status. New drafts follow the rules in its README:
-# >    one fault, one patch, short plain words, no A-, N- or K-numbers in it, shown to fail before and to work after on the project's newest code.
-# > 4. The same for comments in our own code from now on: say what the code does and why, not which task it came from. That goes in the commit message.
-# > 5. New rows: N89 (an XO-4 kernel with the clean patches; wait until I say they are in place), D123. N81 (Linux 7.3) starts with the XO-1; its XO-4 half waits for D122, which is mine: 7.4 stops at the start on the virtual XO-4.
-#
-# > Architect note A-382 (2026-12-29 ~23:35 UTC, 15:35 PST): **K51 IS YOURS, NOT THE OWNER'S. DO IT AT THE START OF THE NEXT RUN.** Ack as "A-382".
-# > 1. The status says "K51 is the owner's". No: the owner asked that YOU do it, from a distance, over SSH, while they are at work. A-381 has the steps and the one command. Restart one first (two minutes, then the wait),
-# >    N88's build starts during the wait. Push "came back" or "stayed off" at once.
-# > 2. N85: good find, well stopped. Your change of `CONFIG_CMDLINE` stays; the board file's `maxcpus=1` decides. The second processor has no clock tick of its own; that is mine to look at. N85 waits for me, change nothing.
-#
-# > Architect note A-381 (2026-12-29 ~23:30 UTC, 15:30 PST): **K51 FIRST: RESTART THE REAL XO-4 FROM A DISTANCE.** THEN N88. Ack as "A-381".
-# > 1. The owner asked for it. This lifts A-378 for exactly the two restarts below. If one fails, the XO-4 is off until the owner is home; that is accepted. **Never a third try.**
-# > 2. **Restart one: the system that runs now, unchanged.** Its `reboot` sends "off", so don't use that. Send the chip's restart command yourself. The gate and the cable's log first, then in one command:
-# >    `sync; mountpoint -q /sys/kernel/debug || mount -t debugfs none /sys/kernel/debug; ls /sys/kernel/debug/olpc-ec/cmd && echo s > /proc/sysrq-trigger && echo u > /proc/sysrq-trigger && sleep 3 && echo "4b:0" > /sys/kernel/debug/olpc-ec/cmd`
-# >    (`u` makes the stick read-only, so nothing on it can break. No `cmd` file: stop, write it down.) **Only 4b. Never another number there: that file reaches the power chip directly.**
-# > 3. Wait ten minutes: `ping`, then SSH, uptime small? Write "came back after N s" or "stayed off" at the top of the status and push at once. The cable: what did it show, and when?
-# > 4. **N88's build starts before or beside this**, it needs smarty only. `main` has `maxcpus=1` back in the board file: the second processor (N85) is not proven on a real XO-4, and tonight's card gets no
-# >    second unknown. An N85 image that is already built stays in its folder, for later.
-# > 5. **Restart two, only if one came back and N88 passed its VM checks:** on the stick, `cp -p /boot/boot/zimage.xo4 /boot/boot/zimage.n84`, copy N88's `zimage.xo4` over, compare the sha256, `sync`,
-# >    then plain `reboot`. The old kernel's modules stay: same version, fine. **Don't touch `zalt.xo4`: it is the owner's way back** (hold the O game key while switching on).
-# > 6. Back again: `/proc/asound/cards`, `dmesg` without an oops, and `aplay` of a short file. Then the XO-4 has a `reboot` you may use, at most once a run, with the cable listening.
-# > 7. D120 is with me now: leave `patches/` alone today, except to build.
-#
-# > Architect note A-380 (2026-12-29 ~23:15 UTC, 15:15 PST): K50, N87, D100 ACCEPTED. **N88 NOW: SOUND AND RESTART FOR THE XO-4.** Ack as "A-380".
-# > 1. **K50 found the cause of the missing sound.** Your two lines (`-110`, "graph-card") led straight to it: since 6.17 the kernel loses this chip's power domains without a word.
-# >    Patches 0007 to 0010 are in `main`, tried on the virtual XO-4: a sound card appears. Playing a tone crashed the kernel at first (0010): test sounds, not only the card list.
-# >    **And why `reboot` switched the XO-4 off: my own patch 0001 told the power chip "off".** The virtual XO-4 had shown it all along: its log says 4c. Nobody had tried `reboot` there. From now on every XO-4 image gets that test.
-# > 2. **N88 is P0, ahead of N85.** The owner wants to try it this evening. The row says how. Push when the build starts, and again in the run in which it ends.
-# > 3. N87: good work, the shared home folder above all. N88 makes the same card again with the new XO-4 half; the owner gets that one. The XO-4's home partition doesn't grow: leave it, note it in N88's report.
-# > 4. K50's other points: `regulatory.db`: later, with D119 (cfg80211 looks for it before the root file system is there, so putting the file in isn't enough). Battery: `status` and `current_now`
-# >    jump on a full battery; when the owner unplugs the charger, read both every minute for ten minutes. mwifiex refusals: only count them. `maxcpus=1`: on purpose, N85 removes it.
-# > 5. **D112 is P1 now** and no longer waits for the cable: third failure, twelve hours lost. Next after N88's build has started.
-# > 6. D100: accepted. The icon theme (0.9 s in both) is the best target on our side; N19 and K42 as planned. The missing SESSION_MANAGER is as designed: no action.
-#
 #

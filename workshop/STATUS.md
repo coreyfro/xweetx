@@ -17,6 +17,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-30, 08:53 PST: activities start about a second sooner still on the real XO-1** (.152): 7.4 instead of 8.4 seconds, 80 starts, with the new small launcher (N67). It is part of the next v0.2 image.
+- **12-30, 07:34 PST: the XO-4 is ready for your hands test** ([`OWNER-TODO.md`](OWNER-TODO.md)). It ran through the night without a restart, but most of the night's log was lost, so the endurance test is repeated.
 - **12-30, 04:45 PST: the safety net works from end to end on the virtual XO-4** (N91), with one processor and with two: crash, the log saved, restart. The real one gets it this morning, with you beside it.
 - **12-30, 02:20 PST: the history is clean.** The router's address, addresses of other devices at home and one serial number are out of every branch, checked on a fresh copy. GitHub support still has to remove its copies of the old commits.
 - **12-30, 01:24 PST: both processors passed all checks on the virtual XO-4** (N90). Next: the real one, with you beside it (K59). A pretend finger works on the virtual touchscreen too (N93): short taps open an activity, long ones its menu.
