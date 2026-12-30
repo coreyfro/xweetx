@@ -1,0 +1,76 @@
+=DATE=
+Wed Dec 30 22:27:56 UTC 2026
+=PCM0P-STATUS=
+closed
+=PCM0C-STATUS=
+closed
+=INTERRUPTS-1=
+           CPU0       
+105:       1096  icu_irq   0 Edge      d4031000.i2c
+107:        493  icu_irq   2 Edge      d4033000.i2c
+109:         78  icu_irq   4 Edge      d4034000.i2c
+205:       2493  icu_irq  18 Edge      tdma
+206:       1144  icu_irq  19 Edge      tdma
+211:     719557 GIC-0  45 Level     timer
+212:       2622 GIC-0  39 Level     d4011000.i2c
+244:          0     GPIO  31 Edge      d4280000.mmc cd
+312:         28     GPIO  99 Edge      Neonode zForce touchscreen
+342:          0     GPIO 129 Edge      Lid
+343:          0     GPIO 130 Edge      E-Book Mode
+405:       5221 GIC-0  81 Level     gpio-mux
+407:    1684906 GIC-0  76 Level     ehci_hcd:usb1
+408:        298 GIC-0  72 Level     olpc-apsp
+409:     185756 GIC-0  52 Level     d4037000.spi
+410:          0 GIC-0  71 Level     mmc1
+411:     141795 GIC-0  84 Level     mmc2
+IPI0:         0  CPU wakeup interrupts
+IPI1:         0  Timer broadcast interrupts
+IPI2:         0  Rescheduling interrupts
+IPI3:         0  Function call interrupts
+IPI4:         0  CPU stop interrupts
+IPI5:         0  IRQ work interrupts
+IPI6:         0  completion interrupts
+Err:          0
+=INTERRUPTS-2=
+           CPU0       
+105:       1096  icu_irq   0 Edge      d4031000.i2c
+107:        493  icu_irq   2 Edge      d4033000.i2c
+109:         78  icu_irq   4 Edge      d4034000.i2c
+205:       2493  icu_irq  18 Edge      tdma
+206:       1144  icu_irq  19 Edge      tdma
+211:     719690 GIC-0  45 Level     timer
+212:       2622 GIC-0  39 Level     d4011000.i2c
+244:          0     GPIO  31 Edge      d4280000.mmc cd
+312:         28     GPIO  99 Edge      Neonode zForce touchscreen
+342:          0     GPIO 129 Edge      Lid
+343:          0     GPIO 130 Edge      E-Book Mode
+405:       5221 GIC-0  81 Level     gpio-mux
+407:    1684938 GIC-0  76 Level     ehci_hcd:usb1
+408:        298 GIC-0  72 Level     olpc-apsp
+409:     185756 GIC-0  52 Level     d4037000.spi
+410:          0 GIC-0  71 Level     mmc1
+411:     141795 GIC-0  84 Level     mmc2
+IPI0:         0  CPU wakeup interrupts
+IPI1:         0  Timer broadcast interrupts
+IPI2:         0  Rescheduling interrupts
+IPI3:         0  Function call interrupts
+IPI4:         0  CPU stop interrupts
+IPI5:         0  IRQ work interrupts
+IPI6:         0  completion interrupts
+Err:          0
+=CLK-SUMMARY-AUDIO=
+          i2s1_pll                   0       0        0        2047991     0          0     50000      Y            deviceless                      no_connection_id         
+             i2s1_clk                0       0        0        2047991     0          0     50000      Y               deviceless                      no_connection_id         
+          i2s0_pll                   0       0        0        2047991     0          0     50000      Y            deviceless                      no_connection_id         
+             i2s0_clk                0       0        0        2047991     0          0     50000      N               deviceless                      no_connection_id         
+ i2s_pll                             0       0        0        99666667    0          0     50000      Y   deviceless                      no_connection_id         
+    audio_pll                        0       0        0        12288000    0          0     50000      Y      deviceless                      no_connection_id         
+       sspa1_mux                     0       0        0        12288000    0          0     50000      Y         deviceless                      no_connection_id         
+          sspa1_div                  0       0        0        12288000    0          0     50000      Y            deviceless                      no_connection_id         
+             sspa1_clk               0       0        0        12288000    0          0     50000      N               deviceless                      no_connection_id         
+       sspa_mux                      0       0        0        12288000    0          0     50000      Y         deviceless                      no_connection_id         
+          sspa0_div                  0       0        0        1536000     0          0     50000      Y            deviceless                      no_connection_id         
+             sspa0_clk               0       0        0        1536000     0          0     50000      N               c0ffdc00.audio-controller       bitclk                   
+ audio_clk                           2       2        0        0           0          0     50000      Y   audio-controller@c0ffdc00       no_connection_id         
+                                                                                                           c0ffdc00.audio-controller       audio                    
+                                                                                                           c0ffdc30.clocks                 audio                    

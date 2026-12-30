@@ -1,0 +1,4 @@
+tone_took=3.02 s (3 is right) breaks: speaker 0, microphone 0
+channel 0: level_at_tone=0.00 level_beside=0.00 loudest_sample=0
+channel 1: level_at_tone=0.00 level_beside=0.00 loudest_sample=0
+tone_heard=no
