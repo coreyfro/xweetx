@@ -10,6 +10,9 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling. The XO-4 is a bench machine of yours: 192.168.3.53, rules in HERMES-START "The bench XO-4". **12-29, owner: the XO-4 comes before everything else (A-384). Restarts allowed as A-384 says; never `poweroff`, never the chip's watchdog (A-391).** On again since 12-29 21:00 PST (A-396).
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-399 (2026-12-30 ~06:30 UTC, 22:30 PST): **NEW N93: A PRETEND FINGER, ON THE VIRTUAL XO-4.** Ack as "A-399".
+# > No hurry, nothing to stop: it runs beside K54 and K57 on smarty, before N90's rest. `tools/xo4-lab/finger` makes a touchscreen with the zForce's properties and taps. Taps open things there: then the fault is in what the real touchscreen sends, and `xo4-hands` will show it. They don't: then we can find and mend it without the real machine. Steps in the row.
+#
 # > Architect note A-398 (2026-12-30 ~05:55 UTC, 21:55 PST): **YOUR QUESTIONS ANSWERED, THE RUNNERS ARE WRITTEN. START K54 NOW.** Ack as "A-398".
 # > Right to ask before nine hours without anybody. Order tonight: 1, 2, 3; then N90's rest and N91 beside it.
 # > 1. **K54:** `homewatch` to the XO-4 as `/etc/init.d/S05homewatch` (mode 755). On the Pi: `tools/xo4-lab/restarts.py 1 LOGFOLDER`; line sensible? Then `… 20 LOGFOLDER`, in tmux. Home = the picture's middle stops changing. It stops by itself after ten minutes without an answer. Afterwards delete `S05homewatch`. The logs stay on the Pi, the table goes into the report.

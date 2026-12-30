@@ -12,6 +12,7 @@ Small tools for K52 to K58. All of them check that they run on an XO-4 with our 
 | `probe.c` | XO-4, built on smarty | processor clock, memory and screen speed, one minute |
 | `hear.py` | XO-4 | plays a tone and listens for it with the built-in microphone. The owner allowed exactly this (12-29); nothing is recorded to a file |
 | `registers.py` | XO-4 | the chip's clock, power and pin settings, reading only; with the owner at home, a wrong address can freeze it |
+| `finger` | XO-4, real or virtual | a pretend touchscreen with the same properties as the real one; taps once at a place (D125) |
 | `xo4-hands` | XO-4, the owner in Terminal | ten minutes that need fingers: keyboard delay, touch, buttons, lid, sound, charger |
 
 **The chip's watchdog can't be used.** Tried once, 2026-12-29: the XO-4 went down at the right second and never came back; somebody had to switch it off and on.
