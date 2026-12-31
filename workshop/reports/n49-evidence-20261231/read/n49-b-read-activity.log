@@ -1,0 +1,14 @@
+sugar-activity3: zygote hit, child pid 6772 (client 0.2-d26)
+Traceback (most recent call last):
+  File "/usr/share/sugar/activities/Read.activity/readactivity.py", line 915, in _download_document
+    ip, port = self._get_connection_params(tube_id)
+               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/share/sugar/activities/Read.activity/readactivity.py", line 898, in _get_connection_params
+    addr = iface.AcceptStreamTube(
+        tube_id,
+        TelepathyGLib.SocketAddressType.IPV4,
+        TelepathyGLib.SocketAccessControl.LOCALHOST, 0,
+        utf8_strings=True)
+  File "/usr/lib/python3.14/site-packages/dbus/proxies.py", line 141, in __call__
+  File "/usr/lib/python3.14/site-packages/dbus/connection.py", line 679, in call_blocking
+TypeError: unexpected keyword argument 'utf8_strings'
