@@ -61,7 +61,8 @@ The rest waits for a test each; Claude tells you when.
 ## Small housekeeping
 
 - Mark .152's card with tape, so the two SD cards can't be mixed up again.
-- GitHub: ask support to remove the old commits from its servers (Claude gave you the text on 12-30).
+- **Your Pi's login name out of the old commits** (five minutes, before the letter to GitHub): on agent, run the command Claude gave you on 12-31, type `yes`, then tell Claude "history done".
+- **Sunday: ask GitHub's support** to remove the old commits from its servers. After "history done" Claude gives you the new text; it replaces the one of 12-30.
 
 ## Someday
 

@@ -11,6 +11,12 @@ Instruction: 44
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-437 (2026-12-31 ~18:25 UTC, 10:25 PST): **THE LOGIN NAME OF YOUR PI LEAVES THE REPO; THE OLD COMMITS CHANGE AGAIN.** Ack as "A-437".
+# > 1. In all files of `main` it now says `user`, `$HOME` or `~`. The guard before a push refuses the name (it asks `id -un`), as text and as author. Keep it out of notes, status and logs; say "the login name".
+# > 2. The owner runs `tools/privacy/rewrite-history.sh`, today or in the next days (never you). All commit ids change with it, those of the branches and of the tag too. Nothing for you to stop: if you push in that minute, the script refuses and is run again.
+# > 3. Afterwards your pull shows a "forced update". That is right. Always `git pull --rebase`, on agent and in both checkouts on smarty; never merge, never push a branch or a tag from an old copy. Then `git fetch --tags -f`.
+# > 4. One look, desk work: is the name in the published files on smarty (`release-v0.1-upload/`, `release-v0.1.1-upload/`; the images and update files unpacked, kernel version line included)? Read only, change nothing. Write only "yes, in which file" or "no".
+#
 # > Architect note A-436 (2026-12-31 ~18:15 UTC, 10:15 PST): **THE OWNER SAYS .152 IS BACK. IT GOES FIRST.** Ack as "A-436".
 # > 1. Look whether your watcher ran `on-152-up.sh`: log saved, D112 watcher installed. How the owner brought it back, I don't know: `/proc/uptime` tells whether it was a restart. Put that in the first line.
 # > 2. Then in this order: **K70 §4 and §6, then K72** (plain against zygote, the owner waits for that one). `--apps 60` of K70 comes after K72. N49 goes on in between, whenever .152 works by itself.
