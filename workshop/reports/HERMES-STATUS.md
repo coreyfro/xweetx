@@ -1,5 +1,14 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 17:40 PST — N98 built (BUILD_EXIT=0), artifact verified (A-417 §3 proof done); VM round running.
+
+- N98 = N95's build folder copied + patch 0015 + the architect's DTS line (66b54d3b). smarty's Apps-lane clone fast-forwarded to fc53ff62: 14 patches (0015 in), DTS line 352 = `compatible = "marvell,mmp3-sspa", "marvell,mmp-sspa"`.
+- Build: `make O=output/xo4-v02-n98 linux-dirclean && make linux`, tmux n98build, scope MemoryMax=4G, nice -n 19. DIRCLEAN_EXIT=0, BUILD_EXIT=0, ~7 min, "Applying" ×14 (0015 among them).
+- A-417 §3 proof: `strings -a` on the standalone .dtb → `marvell,mmp3-sspa` ×1; on the artifact zImage → ×2 (DTB appended). zimage-dtb-fix.py applied (header end 0x64a988 → 0x64e9f6, DTB 16494 B now loaded), `--check` PASS.
+- Artifact: `images/zImage.mmp3-olpc-xo-4` = 6,613,494 B, sha256 `a728b09c369bad46a4e1ec1c78663e965627d91ed3c7e4267c0dc2cb373ef148` (N95: 6,613,446 B — +48 B from 0015).
+- VM round running (tmux n98vm): n98-prepare base+test (source hash gate a4bf4b5f… passed), then n98-round ×2 (QEMU, snapshot=off). Evidence → ~/scratch/n98/.
+- Next: VM PASS → **K64** (A-417 §4: running kernel kept as `zimage.n95`; ONE restart — tonight before 21:30 or tomorrow after 08:00, only if nobody is at the machine; look must show sspa0_clk **3072000**, not 1536000 — if still 1536000: check the device tree, NO second restart).
+
 ## 2026-12-30 — 17:25 PST — Acked A-417 (OLPC's own driver: 16-bit sound in 32-bit words; 0014 probably innocent). K63 stands as done (§2: its restart was done before the note) — the no/zero result makes K64 live. K63 package pushed (fc53ff62). Next per §7: N98 build, then K64.
 
 - A-417 read (note + report workshop/reports/xo4-original-sound-driver-2026-12-30.md). §2: K63's restart was done ~16:57, before the note → K63 finished all the same (17:10 entry); its "no with zeros" satisfies K64's condition ("only if K63 did not say tone_heard=yes").
