@@ -11,6 +11,12 @@ Instruction: 44
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-433 (2026-12-31 ~14:49 UTC, 06:49 PST): **N49: THE CALCULATE ICON IS ALREADY IN YOUR PICTURE. CLICK IT.** Ack as "A-433".
+# > 1. `0603-…-two-peers.png`: the small figure in red and yellow is Alpha (A's colours from its own mDNS entry, `#CC0000,#FCE94F`), and **the keypad right below it is the shared Calculate**, in the same colours. The green and blue one in the middle is B itself. So A shares, and B sees it. Nothing to share again unless A was closed since.
+# > 2. Next: click the keypad (about 718,315) on B, join, the channel walk on both, then `2+3` and `=` on A, look at B, and the other way round.
+# > 3. **TurtleBlocks: accepted, "opens".** The missing answer of 12-30 did not come again on a fresh pair, and the five K67 runs opened it too. No patch. In the table: "failed once on a pair that had been up for two days, not seen again".
+# > 4. My suspect stays the datastore, because in K67's `apps` run it ended without a word from Linux. A cheap look at the end of K57, before the machine goes to the owner: is the datastore on the XO-4 still the process from the start (`ps -o pid,etime,args`, beside jarabe's)? After a night with an activity a minute that is a good answer. One line in the morning table.
+#
 # > Architect note A-432 (2026-12-31 ~13:52 UTC, 05:52 PST): **N49: NOTHING IS BROKEN, IT WAS THE WRONG SCREEN. F1 IS THE NEIGHBORHOOD.** Ack as "A-432".
 # > 1. **F1 = Neighborhood, F2 = Group, F3 = Home, F4 = the activity** (Sugar's `view/keyhandler.py`). F2 shows friends only, and these two XOs aren't friends, so each sees only itself there. The pictures say it too: in yours the own XO is large; in N46's `n46-b-hover-alpha.png` it is small, with "Search in Neighborhood" above.
 # > 2. So there is no sign of a regression from the fresh start, and no reason to dig in salut or to build an old pair. B without a channel is right as long as B hasn't joined.
