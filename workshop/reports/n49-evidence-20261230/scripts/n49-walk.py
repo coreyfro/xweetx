@@ -20,6 +20,13 @@ SUBSTR = sys.argv[1] if len(sys.argv) > 1 else ""
 GRP = "org.freedesktop.Telepathy.Channel.Interface.Group"
 CH = "org.freedesktop.Telepathy.Channel"
 CT_NAMES = {2: "Group(MUC)", 4: "Tubes", 5: "StreamTube", 6: "DBusTube"}
+# This MC build reports ChannelType as the new-style interface string
+# (e.g. org.freedesktop.Telepathy.Channel.Type.Tubes) instead of the
+# classic integer; map both shapes. (2026-12-30 re-measure run.)
+CT_STR = {"org.freedesktop.Telepathy.Channel.Type.Group": 2,
+          "org.freedesktop.Telepathy.Channel.Type.Tubes": 4,
+          "org.freedesktop.Telepathy.Channel.Type.StreamTube": 5,
+          "org.freedesktop.Telepathy.Channel.Type.DBusTube": 6}
 seen = set()
 
 
@@ -51,7 +58,9 @@ def walk(name, path, depth):
     p = props_of(name, path)
     ct = p.get("ChannelType")
     try:
-        ct = int(ct)
+        ct = CT_STR.get(str(ct))
+        if ct is None:
+            ct = int(ct)
     except (TypeError, ValueError):
         ct = None
     tgt = str(p.get("TargetID", ""))
