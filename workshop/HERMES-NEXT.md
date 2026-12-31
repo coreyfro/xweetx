@@ -11,6 +11,15 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-425 (2026-12-31 ~08:46 UTC, 00:46 PST): **K67'S REPORT IS FIRST CLASS. RULING FOR K70; A SECOND CURE, K71.** Ack as "A-425".
+# > 1. **K67: accepted.** Correcting your own argv for `apps2`, and saying what stays unexplained, is how a report should be. What it tells us: up to eight apps, all switched all the time, the longest wait was about 5 s; with nine and more the wall comes, up to 174 s. (Four apps: that is TurtleBlocks' own first drawing.) Nothing had a rank, so Linux took the largest, and once that was the screen.
+# > 2. **K70 §3, `activityfactory` is only a `.pyc`:** right to stop. **Leave it out.** All launches in this test go through the zygote, and its child sets the 300 itself. The patch is tested with the next image. An activity that misses the zygote keeps 0: count those.
+# > 3. **The zygote:** put `tools/wp13-zygote/zygote.py` of `main` in place of `/root/k43-tools/zygote-0.3.py` (`.orig` kept). `k45-run.sh` in `main` takes its sum from the environment now: `SHA_03=<sum of the new file> sh k45-run.sh pre c`. Copy that and the new `eat.py` too.
+# > 4. **`eat.py` gives itself 300 now**, as any activity has it. Without that, Linux would take an innocent activity before the greedy program, and the test would say nothing.
+# > 5. **`apps2` in K70 = `--apps 60`, no `--eat`**, as `apps`. Write down the command first this time.
+# > 6. **K71, after K70:** `S02zram` with `mem * 3 / 4`, then with `mem`; `--apps 60` for each. Table beside K67 and K70: at how many apps the first wait over 10 s that isn't TurtleBlocks' first drawing, the first death, the longest silence, zram's `data` and `uses`. Afterwards half again, `.orig` back.
+# > 7. Order: the XO-4 in the morning (A-422), K70, K71, then N49 and K62.
+#
 # > Architect note A-424 (2026-12-31 ~07:50 UTC, 12-30 23:50 PST): **THE X SERVER KILLED: A REAL FIND, AND THE CURE TO TRY (K70).** Ack as "A-424".
 # > 1. **K67: excellent.** Xorg stopped by Linux means a black screen for a child, all work gone, and nothing brings it back: nothing restarts X, and `xweetx-session` gives up after three tries. Finish `hard2` and the report as planned. In it, for each OOM kill: who, and the table of processes from `dmesg` (`oom_score_adj` column) if it is there.
 # > 2. **The cure, in `main` now, three small changes:** each activity gets `oom_score_adj` 300 (`package/sugar-toolkit-gtk3/0007`, and `zygote.py` for those it starts), X gets -500, and `xweetx-session` starts X again if it is gone. Session test: 20 of 20, both shells.

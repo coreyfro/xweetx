@@ -26,6 +26,8 @@ def block(kind):
 
 
 def main():
+    with open('/proc/self/oom_score_adj', 'w') as score:
+        score.write('300')      # what Sugar gives every activity
     speed = int(sys.argv[1]) if len(sys.argv) > 1 else 4
     data = block(sys.argv[2] if len(sys.argv) > 2 else 'hard')
     mark = bytes(BLOCK // PAGE)

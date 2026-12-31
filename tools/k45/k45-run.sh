@@ -47,7 +47,7 @@ SETTLE=5
 ACTS6="Calculate Write Paint TurtleBlocks Read Memorize"
 MOUNTPT=/usr/bin/sugar-activity3
 STOCK_SHA=6d61af6333903e345120990259e17c7a79ac68da85c6951b0817fffc66b1c021
-SHA_03=1c93f4c663bbee2c366d44e71c93b54a672398abb6ef029446f6f4d9eaaed651
+SHA_03=${SHA_03:-1c93f4c663bbee2c366d44e71c93b54a672398abb6ef029446f6f4d9eaaed651}   # K45's zygote; another one: SHA_03=... in the environment
 SHA_C=cc0ab34418c137e1b4c4e49e587464798645fbba1f476c7aa444bb33502b2501
 CAPHDR="act,arm,launch_s,hit,act_pid,cpu_s_at_mapped,memavail_kb,shmem_kb,sunreclaim_kb,pswpout,zyg_pss_kb,oom_lines,calc_win,note"
 LEAKHDR="cycle,memavail_kb,shmem_kb,sunreclaim_kb,pswpout,jarabe_pss_kb,xorg_pss_kb,dbus_pss_kb,datastore_pss_kb,tmp_kb,run_kb,oom_lines"
