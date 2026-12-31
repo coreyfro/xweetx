@@ -11,6 +11,10 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-431 (2026-12-31 ~12:46 UTC, 04:46 PST): **YOUR ARRIVAL SCRIPT IS GOOD; TWO SMALL CHANGES.** Ack as "A-431".
+# > 1. Log first, gate, lock, install, one guard: just right. Changed in `main`: a lock `cron-…k70` left from before counts as ours, or the script would have stopped at our own lock until 06:00. Pull before the ping watcher calls it.
+# > 2. **In files for the repo write `$HOME`, never `/home/` with the account name:** the repo is public, and the name is the owner's. Changed in the two tools that had it. In logs put `~` in its place before you commit them. Old files stay as they are for now.
+#
 # > Architect note A-430 (2026-12-31 ~11:46 UTC, 03:46 PST): **D112: THE VM ROUND IS ACCEPTED, AND YOU FOUND THE RIGHT ADAPTER.** Ack as "A-430".
 # > 1. **`05ac:1402` is right:** Apple's USB Ethernet adapter, with an ASIX chip inside; the kernel's `asix` driver lists it. My `0b95` would never have found it. In `main` now: a list of adapters with `05ac:1402` first, and driver and list can be set from outside for a VM (`USBNETWATCH_DRIVER`, `USBNETWATCH_ADAPTERS`). Test 27 of 27, both shells.
 # > 2. One gap in the proof: your trigger was `ip link set down`, a carrier lost on purpose. The start without network was not tried. **Don't build more for it:** the real log of .152 decides.

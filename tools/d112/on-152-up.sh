@@ -18,8 +18,8 @@ REPO=$(cd "$HERE/../.." && pwd)
 XO=root@192.168.3.152
 SSH="ssh -o ConnectTimeout=6 -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
 TS=$(date +%Y%m%d-%H%M%S)
-OUT=/home/user/xo-logs/152-return-$TS
-GUARD=/home/user/xo-logs/152-on-up-done
+OUT=$HOME/xo-logs/152-return-$TS
+GUARD=$HOME/xo-logs/152-on-up-done
 LOCKNAME="cron-$(date +%H%M)-d112k70"
 
 say() { printf '%s\n' "$*"; }
@@ -56,6 +56,7 @@ say "logs saved: $(ls "$OUT" | tr '\n' ' ')"
 
 # --- 3. lock (card-change rule): this session must hold it to install ---
 holder=$($SSH "$XO" /usr/sbin/xo-lock holder 2>/dev/null)
+case "$holder" in cron-*k70) LOCKNAME=$holder ;; esac    # our own, from before
 if [ -n "$holder" ] && [ "$holder" != "$LOCKNAME" ]; then
     say "ON-152-UP: lock held by '$holder' -- install DEFERRED (log is saved; retry later)"
     exit 3

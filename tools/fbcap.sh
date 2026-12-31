@@ -6,7 +6,7 @@
 # 2,160,000 bytes, i.e. the top 450 rows as stripes (Q-K1-1). Decoding is now tools/fb2png.py.
 set -e
 NAME="${1:-fbcap}"
-SCRATCH=/home/user/.hermes/cache/scratch
+SCRATCH=$HOME/.hermes/cache/scratch
 OUT="$HOME/Build/Apps/artifacts/cam/$NAME.png"
 mkdir -p "$HOME/Build/Apps/artifacts/cam"
 ssh -o ConnectTimeout=8 root@192.168.3.152 'dd if=/dev/fb0 bs=4320000 count=1 2>/dev/null' > "$SCRATCH/fb.raw"
