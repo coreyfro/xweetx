@@ -17,6 +17,7 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-31, 08:41 PST: Calculate works together on two (virtual) XOs.** One joins the other from the Neighborhood; sums typed on either side appear on both, each in its owner's colour. Next: Memorize, Read, TurtleBlocks.
 - **12-31, 07:49 PST: a perfect night for the XO-4 (K57).** 9 hours and 15 minutes, an activity opened every minute: 556 of 556 opened, no freeze, no new line in the kernel's log, Wi-Fi steady, the system files unchanged.
 - **12-31, 05:52 PST: a false alarm about sharing.** Hermes reported that two virtual XOs no longer see each other. It had looked at the Group screen (F2, friends only) instead of the Neighborhood (F1). The sharing test of Calculate goes on.
 - **12-31, 01:47 PST: the bench XO-1 lost its network at a restart** (the known fault of its USB adapter, D112). Sugar itself is up: the camera sees again and shows Home. Hermes goes on with other work. It needs one replug by you (owner list). The watcher that should do that by itself now also covers this case.
