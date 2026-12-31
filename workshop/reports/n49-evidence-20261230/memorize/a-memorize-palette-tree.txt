@@ -1,0 +1,280 @@
+moved to (80, 26)
+clicked button 1 at (80, 26) t=1798685353.006
+# nodes budget=12000
+0|application|metacity|-1,-1,-1,-1
+1|window||-200,-200,1,1
+0|application|main.pyc|-1,-1,-1,-1
+1|frame||0,0,1280,800
+2|filler||0,0,1280,800
+3|tool bar||0,0,1280,60
+4|panel||0,0,54,60
+4|panel||54,0,242,60
+5|text||54,0,242,60
+6|icon||78,22,16,16
+4|panel||296,0,824,60
+4|panel||1120,0,53,60
+5|filler||1120,0,53,60
+6|panel||1120,0,53,60
+7|radio button|Vista de favoritos|1120,0,53,60
+4|panel||1173,0,53,60
+5|radio button|Vista en lista|1173,0,53,60
+4|panel||1226,0,54,60
+3|filler||0,60,1280,740
+4|filler||0,60,1280,740
+5|scroll pane||0,60,1280,740
+6|table||0,60,1280,740
+7|table column header||-2147483648,-2147483648,1,1
+7|table column header||-2147483648,-2147483648,1,1
+7|table column header||-2147483648,-2147483648,1,1
+7|table column header||-2147483648,-2147483648,1,1
+7|table column header||-2147483648,-2147483648,1,1
+7|table cell||1,61,54,54
+7|table cell||57,61,54,54
+7|table cell|Calcular / Maths|113,61,320,54
+7|table cell|Versión 47|435,61,375,54
+7|table cell|9 horas, 15 minutos atrás|812,61,467,54
+7|table cell||1,117,54,54
+7|table cell||57,117,54,54
+7|table cell|Charlar / Language|113,117,320,54
+7|table cell|Versión 86|435,117,375,54
+7|table cell|9 horas, 15 minutos atrás|812,117,467,54
+7|table cell||1,173,54,54
+7|table cell||57,173,54,54
+7|table cell|Escribir / Language, Documents, Media|113,173,320,54
+7|table cell|Versión 101|435,173,375,54
+7|table cell|9 horas, 15 minutos atrás|812,173,467,54
+7|table cell||1,229,54,54
+7|table cell||57,229,54,54
+7|table cell|Laberinto / Game|113,229,320,54
+7|table cell|Versión 32|435,229,375,54
+7|table cell|8 horas, 43 minutos atrás|812,229,467,54
+7|table cell||1,285,54,54
+7|table cell||57,285,54,54
+7|table cell|Leer / Language, Documents, Media|113,285,320,54
+7|table cell|Versión 124|435,285,375,54
+7|table cell|9 horas, 15 minutos atrás|812,285,467,54
+7|table cell||1,341,54,54
+7|table cell||57,341,54,54
+7|table cell|Memorizar / Maths, Language, Game|113,341,320,54
+7|table cell|Versión 59|435,341,375,54
+7|table cell|9 horas, 15 minutos atrás|812,341,467,54
+7|table cell||1,397,54,54
+7|table cell||57,397,54,54
+7|table cell|Pintar / Documents, Media, Art|113,397,320,54
+7|table cell|Versión 72|435,397,375,54
+7|table cell|9 horas, 15 minutos atrás|812,397,467,54
+7|table cell||1,453,54,54
+7|table cell||57,453,54,54
+7|table cell|Terminal / Utilities, System|113,453,320,54
+7|table cell|Versión 47|435,453,375,54
+7|table cell|9 horas, 15 minutos atrás|812,453,467,54
+7|table cell||1,509,54,54
+7|table cell||57,509,54,54
+7|table cell|TortuBlocks / Programming, Art|113,509,320,54
+7|table cell|Versión 220|435,509,375,54
+7|table cell|8 horas, 43 minutos atrás|812,509,467,54
+6|scroll bar||-2147483648,-2147483648,1,1
+6|scroll bar||-2147483648,-2147483648,1,1
+1|frame|Diario|0,0,570,124
+2|filler||0,0,570,98
+3|filler||0,0,570,60
+4|panel||0,0,570,60
+5|panel||0,0,570,60
+6|tool bar||54,0,462,60
+7|panel||54,0,192,60
+8|text||54,0,192,60
+9|icon||78,22,16,16
+7|panel||246,0,54,60
+8|toggle button||246,0,54,60
+7|panel||300,0,54,60
+8|toggle button||300,0,54,60
+7|panel||354,0,54,60
+8|button||354,0,54,60
+7|panel||408,0,54,60
+8|button||408,0,54,60
+7|panel||462,0,54,60
+8|button|Ordenar vista|462,0,54,60
+3|filler||0,60,570,38
+4|filler||0,60,570,38
+5|filler||-2147483648,-2147483648,1,1
+6|panel||-2147483648,-2147483648,1,1
+6|text||-2147483648,-2147483648,1,1
+5|panel||0,60,570,38
+6|scroll pane||0,60,570,38
+7|table||0,60,570,38
+8|table column header||-2147483648,-2147483648,1,1
+8|table column header||-2147483648,-2147483648,1,1
+8|table column header||-2147483648,-2147483648,1,1
+8|table column header||-2147483648,-2147483648,1,1
+8|table column header||-2147483648,-2147483648,1,1
+8|table column header||-2147483648,-2147483648,1,1
+8|table column header||-2147483648,-2147483648,1,1
+8|table column header||-2147483648,-2147483648,1,1
+8|table column header||-2147483648,-2147483648,1,1
+8|table cell||1,61,52,54
+8|table cell||55,61,52,54
+8|table cell||109,61,52,54
+8|table cell|Calculate Activity|163,61,32,54
+8|table cell||197,61,36,54
+8|table cell||235,61,36,54
+8|table cell||273,61,36,54
+9|table cell||1,61,0,54
+9|table cell||1,61,0,54
+8|table cell|1 día, 9 horas atrás|311,61,204,54
+8|table cell||517,61,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell|Write Activity|-2147483648,-2147483648,32,54
+8|table cell||-2147483648,-2147483648,36,54
+8|table cell||-2147483648,-2147483648,36,54
+8|table cell||-2147483648,-2147483648,36,54
+9|table cell||-2147483648,-2147483648,0,54
+9|table cell||-2147483648,-2147483648,0,54
+8|table cell|1 día, 10 horas atrás|-2147483648,-2147483648,204,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell|Chat Activity|-2147483648,-2147483648,32,54
+8|table cell||-2147483648,-2147483648,36,54
+8|table cell||-2147483648,-2147483648,36,54
+8|table cell||-2147483648,-2147483648,36,54
+9|table cell||-2147483648,-2147483648,0,54
+9|table cell||-2147483648,-2147483648,0,54
+8|table cell|1 día, 10 horas atrás|-2147483648,-2147483648,204,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell|Write Activity|-2147483648,-2147483648,32,54
+8|table cell||-2147483648,-2147483648,36,54
+8|table cell||-2147483648,-2147483648,36,54
+8|table cell||-2147483648,-2147483648,36,54
+9|table cell||-2147483648,-2147483648,0,54
+9|table cell||-2147483648,-2147483648,0,54
+8|table cell|1 día, 12 horas atrás|-2147483648,-2147483648,204,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell|Write Activity|-2147483648,-2147483648,32,54
+8|table cell||-2147483648,-2147483648,36,54
+8|table cell||-2147483648,-2147483648,36,54
+8|table cell||-2147483648,-2147483648,36,54
+9|table cell||-2147483648,-2147483648,0,54
+9|table cell||-2147483648,-2147483648,0,54
+8|table cell|1 día, 12 horas atrás|-2147483648,-2147483648,204,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell||-2147483648,-2147483648,52,54
+8|table cell|Chat Activity|-2147483648,-2147483648,32,54
+8|table cell||-2147483648,-2147483648,36,54
+8|table cell||-2147483648,-2147483648,36,54
+8|table cell||-2147483648,-2147483648,36,54
+9|table cell||-2147483648,-2147483648,0,54
+9|table cell||-2147483648,-2147483648,0,54
+8|table cell|1 día, 12 horas atrás|-2147483648,-2147483648,204,54
+8|table cell||-2147483648,-2147483648,52,54
+7|scroll bar||-2147483648,-2147483648,1,1
+7|scroll bar||-2147483648,-2147483648,1,1
+5|tool bar||-2147483648,-2147483648,1,1
+6|panel||-2147483648,-2147483648,1,1
+7|radio button||-2147483648,-2147483648,1,1
+0|application|sugar-activity3|-1,-1,-1,-1
+1|frame|Actividad Memorizar|0,0,1280,854
+2|filler||0,0,1280,854
+3|filler||0,0,1280,108
+4|panel||0,0,1280,53
+5|panel||0,0,1280,53
+6|tool bar||54,0,1172,53
+7|panel||54,0,53,53
+8|button||54,0,53,53
+7|panel||107,0,53,53
+8|button|Cargar juegos de demostración|107,0,53,53
+7|panel||160,0,53,53
+8|button|Cambiar tamaño|160,0,53,53
+7|panel||213,0,53,53
+8|button|Reiniciar Juego|213,0,53,53
+7|panel||266,0,26,53
+7|panel||292,0,53,53
+8|toggle button||292,0,53,53
+7|panel||345,0,53,53
+8|toggle button||345,0,53,53
+7|panel||398,0,53,53
+8|toggle button||398,0,53,53
+7|panel||451,0,53,53
+8|button|Limpiar todas las fichas|451,0,53,53
+7|panel||504,0,669,53
+7|panel||1173,0,53,53
+8|button|Parar|1173,0,53,53
+4|panel||0,53,1280,55
+5|panel||0,53,1280,55
+6|tool bar||54,53,1172,55
+7|panel||54,53,426,55
+8|text||54,53,426,55
+7|panel||480,53,53,55
+8|button|Descripción|480,53,53,55
+7|panel||533,53,53,55
+8|button|Privado|533,53,53,55
+3|filler||0,108,1280,746
+4|filler||0,108,1280,746
+5|panel||0,108,1280,692
+6|panel||298,112,684,684
+7|panel||814,628,168,168
+8|filler||814,628,168,168
+9|drawing area||814,628,168,168
+7|panel||642,628,168,168
+8|filler||642,628,168,168
+9|drawing area||642,628,168,168
+7|panel||470,628,168,168
+8|filler||470,628,168,168
+9|drawing area||470,628,168,168
+7|panel||298,628,168,168
+8|filler||298,628,168,168
+9|drawing area||298,628,168,168
+7|panel||814,456,168,168
+8|filler||814,456,168,168
+9|drawing area||814,456,168,168
+7|panel||642,456,168,168
+8|filler||642,456,168,168
+9|drawing area||642,456,168,168
+7|panel||470,456,168,168
+8|filler||470,456,168,168
+9|drawing area||470,456,168,168
+7|panel||298,456,168,168
+8|filler||298,456,168,168
+9|drawing area||298,456,168,168
+7|panel||814,284,168,168
+8|filler||814,284,168,168
+9|drawing area||814,284,168,168
+7|panel||642,284,168,168
+8|filler||642,284,168,168
+9|drawing area||642,284,168,168
+7|panel||470,284,168,168
+8|filler||470,284,168,168
+9|drawing area||470,284,168,168
+7|panel||298,284,168,168
+8|filler||298,284,168,168
+9|drawing area||298,284,168,168
+7|panel||814,112,168,168
+8|filler||814,112,168,168
+9|drawing area||814,112,168,168
+7|panel||642,112,168,168
+8|filler||642,112,168,168
+9|drawing area||642,112,168,168
+7|panel||470,112,168,168
+8|filler||470,112,168,168
+9|drawing area||470,112,168,168
+7|panel||298,112,168,168
+8|filler||298,112,168,168
+9|drawing area||298,112,168,168
+5|panel||0,800,1280,54
+6|filler||0,802,1280,50
+7|panel||0,802,1280,50
+8|panel||5,807,1270,40
+9|panel||44,824,1231,23
+9|label|Alpha|44,807,1231,17
+9|icon||5,807,39,39
+# total nodes: 276
