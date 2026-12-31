@@ -1,16 +1,16 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
-## 2026-12-30 — 23:45 PST — K67: runs 1–4 done, hard2 RUNNING; apps2 ended in an Xorg OOM kill. A-423 §3 answered: run 1's first `gone` was watch.py's RESCUE. K57 night stable. Acked: A-423.
+## 2026-12-30 — 23:55 PST — K67 .152 PHASE COMPLETE: all 5 runs done, evidence on the Pi, lock released, /root back to 700. apps2 ended in an Xorg OOM kill; hard2 ended normally. A-423 §3 answered: run 1's first `gone` was watch.py's RESCUE. Acked: A-423.
 
-- Acked: A-423 (§1–§5). Order unchanged: K67 → K57 → A-422 §4/§5 in the morning.
-- A-423 §3 / A-420 §5(a), run 1: first `gone` (TurtleArt pid 821) = watch.py RESCUE, apps-watch.csv line 735 `# 862 RESCUE: stop 821, 46628 kB`; the 22:50 "died on its own" was wrong.
-- Run 1's second TurtleArt (pid 1229) WAS a Linux OOM kill (apps dmesg `[1681] Killed process 1229 (T)`), no RESCUE line. Run 1 total: 3 RESCUE + 1 OOM.
-- apps2 ended t=829: `[829.887] Out of memory: Killed process 217 (Xorg)` — only OOM event that boot. Session down (no X/jarabe); zygote survived; machine headless, SSH alive, 07:17→07:33 UTC.
-- K67: runs apps/hard/easy/apps2 done, each a fresh boot + `pre c`. apps2 evidence → ~/xo-logs/k67-20261230/ (6 files, sha equal both ends, incl. dmesg).
-- hard2 started 23:35 PST: owner-check rc=0; bootid `020fd62d…`; `pre c` PASS (win_count 23, session 21.2 s); watch pid 747 + fill pid 752 `--apps 6 --eat 4` → /root/k67-out-20261230/hard2-*. Lock continued.
-- OOM kills (dmesg): apps 1 · hard 2 · easy 1 · apps2 1 (Xorg). A-420 §5 report after hard2.
-- K57: pid 1346236 alive (~100 min), line 23:21 opened yes, 1869 MB free; /usr `cf8ef6b0` stable at both hourly checks (A-423 §4: cross-night diff = hear.py replacement).
-- Next: hard2 → copy evidence → A-420 §5 report; morning: A-422 §4 (owner) + §5 (K69). /root stays 755 until the .152 phase ends (A-422 §6).
+- Acked: A-423 (§1–§5). Order unchanged: K67 done → K57 running → A-422 §4/§5 in the morning.
+- A-423 §3 / A-420 §5(a), run 1: first `gone` (TurtleArt pid 821) = watch.py RESCUE, apps-watch.csv line 735 `# 862 RESCUE: stop 821, 46628 kB`; the 22:50 "died on its own" was wrong. Run 1's second TurtleArt (pid 1229) WAS a Linux OOM kill (`[1681] Killed process 1229 (T)`), no RESCUE line.
+- apps2 ended t=829: `[829.887] Out of memory: Killed process 217 (Xorg)` — only OOM event that boot. Session down (no X/jarabe); zygote survived; machine headless, SSH alive, 07:17→07:33 UTC. At the kill: 3.2 MB avail, zram swap_free 0.
+- hard2 ended normally t=386: eat phase ended because eat.py (pid 895) was OOM-killed t=326 — Xorg invoked the killer that time but the victim was eat.py (93 MB anon); Xorg survived. 1 activity gone (TurtleArt pid 820, OOM t=310). 0 RESCUE. Session up (Xorg 217 + jarabe 286 running). fill's `gone>=3` break only applies to the open loop — the eat phase's death ended the run.
+- Run 1 killed 4, fill recorded 3 gone: RESCUE 821@862, 800@1333, 1136@1510 + OOM 1229@1681. 1136 (26 MB) was a windowless launch fill never tracked; watch stopped it as "largest app".
+- apps2 fill argv never recorded (watch died with X first). CSV + fill.py source: 13 start() calls, no eat note → `--apps ≥ 13`, no `--eat`; the earlier `--apps 6 --eat 4` claim for apps2 is unsupported (that ENDED line is hard/hard2's). Detail: report §Anomalies.
+- All 5 runs (apps/hard/easy/apps2/hard2) done, each a fresh boot + `pre c`. Evidence: ~/xo-logs/k67-20261230/ — sha256 equal both ends incl. 5 dmesg files. OOM kills: apps 1 · hard 2 · easy 1 · apps2 1 (Xorg) · hard2 2.
+- Closeout done: watch stopped (TERM), /root 755 → 700 (A-422 §6), `xo-lock release systems` → lock free. A-420 §5 report written: `workshop/reports/k67-real-memory-wall-2026-12-30.md` — all six answers by command, no cure conclusions, 6 anomalies recorded. Session verified up after hard2: Xorg 217 + jarabe 286 (pid reuse) + zygote 596 with 5 activity children.
+- K57: pid 1346236 alive 2h17m at 00:02, lines clean through 00:01 (AbiWord/Calculate/Chat open, signal -47..-49 dBm, battery 100), /usr `cf8ef6b0` stable. Nightly runs to 07:00.
 
 ## 2026-12-30 — 22:50 PST — N99 DONE (A-422 §3): the 0016 kernel is built, passed the virtual-XO-4 round (as N95/N98) and is staged with one.z/two.z — not deployed anywhere. K67's .152 phase is RUNNING (A-420 §3, A-422 §6): run 1 (`apps`) live, first `gone` = TurtleArt with oom_kills still 0. K57 night clean at 22:24. Acked: A-422.
 
