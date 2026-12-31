@@ -37,7 +37,9 @@ DOWN_SECS=60              # no-carrier must persist this long before acting
 MAX_PER_HOUR=3            # rate limit: attempts in any 60-minute window
 ATTEMPT_COOLDOWN=180      # min seconds between two attempts
 BOOT_TRIES=3              # cures per start while there was no carrier at all yet
-ADAPTER_VENDOR=0b95       # ASIX
+# The adapters we look after: .152 has Apple's, with an ASIX chip inside
+ADAPTERS="${USBNETWATCH_ADAPTERS:-05ac:1402 0b95:7720 0b95:772a 0b95:772b}"
+DRIVER="${USBNETWATCH_DRIVER:-asix}"    # another one only for tests on a VM
 CHECK_SECS=15             # poll interval in --daemon mode
 LOG="${USBNETWATCH_LOG:-/var/log/usb-net-watch.log}"
 STATE="${USBNETWATCH_STATE:-/run/usb-net-watch.state}"
@@ -68,7 +70,7 @@ find_iface() {
         name=$(basename "$n")
         [ "$name" = "lo" ] && continue
         drv=$(basename "$(readlink -f "$n/device/driver" 2>/dev/null)" 2>/dev/null)
-        if [ "$drv" = "asix" ]; then
+        if [ "$drv" = "$DRIVER" ]; then
             printf '%s' "$name"
             return 0
         fi
@@ -183,8 +185,9 @@ another_boot_try() {  # 0 while this start still has a try left; counts it
 
 adapter_without_card() {  # the USB device of an adapter whose driver gave up
     for v in "$SYSROOT"/bus/usb/devices/*/idVendor; do
-        [ "$(cat "$v" 2>/dev/null)" = "$ADAPTER_VENDOR" ] || continue
-        basename "$(dirname "$v")"; return 0
+        dev=$(dirname "$v")
+        id=$(cat "$v" 2>/dev/null):$(cat "$dev/idProduct" 2>/dev/null)
+        case " $ADAPTERS " in *" $id "*) basename "$dev"; return 0 ;; esac
     done
     return 1
 }

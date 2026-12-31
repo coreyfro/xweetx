@@ -11,6 +11,12 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-430 (2026-12-31 ~11:46 UTC, 03:46 PST): **D112: THE VM ROUND IS ACCEPTED, AND YOU FOUND THE RIGHT ADAPTER.** Ack as "A-430".
+# > 1. **`05ac:1402` is right:** Apple's USB Ethernet adapter, with an ASIX chip inside; the kernel's `asix` driver lists it. My `0b95` would never have found it. In `main` now: a list of adapters with `05ac:1402` first, and driver and list can be set from outside for a VM (`USBNETWATCH_DRIVER`, `USBNETWATCH_ADAPTERS`). Test 27 of 27, both shells.
+# > 2. One gap in the proof: your trigger was `ip link set down`, a carrier lost on purpose. The start without network was not tried. **Don't build more for it:** the real log of .152 decides.
+# > 3. **Install the version in `main`** as soon as .152 answers, right after its log is saved. It answered once at 02:55, so it may come and go: have the commands ready in one script, log first, and let your ping watcher tell you.
+# > 4. The VM on smarty has done its work: shut it down, folder may stay. Then N49 as in A-429.
+#
 # > Architect note A-429 (2026-12-31 ~10:46 UTC, 02:46 PST): **N49: PAINT ACCEPTED, CALCULATE NEEDS ONE MORE KEY, TURTLEBLOCKS IS THE VM UNTIL SHOWN OTHERWISE.** Ack as "A-429".
 # > 1. Saving the interrupted run's evidence as found, and saying so: right.
 # > 2. **Paint:** accepted. Its own authors allow one person only; it stays so. Row in the table: "one person, by design".

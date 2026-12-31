@@ -126,11 +126,11 @@ out=$(sh "$WATCH" --check-once 2>&1); check "T11 not a fourth time" "healthy/no-
 
 echo "== T12 the adapter is there, its network card never came => resets the adapter =="
 rm -rf "$SYS/class/net/asixtest0"; reset_state
-mkdir -p "$SYS/bus/usb/devices/2-2"; echo 0b95 > "$SYS/bus/usb/devices/2-2/idVendor"
+mkdir -p "$SYS/bus/usb/devices/2-2"; echo 05ac > "$SYS/bus/usb/devices/2-2/idVendor"; echo 1402 > "$SYS/bus/usb/devices/2-2/idProduct"
 : > "$SYS/bus/usb/drivers/usb/unbind"
 out=$(sh "$WATCH" --check-once 2>&1); check "T12 reset" "re-bound usb device 2-2" "$out"
 check "T12 unbind wrote device" "2-2" "$(cat "$SYS/bus/usb/drivers/usb/unbind")"
-echo 1234 > "$SYS/bus/usb/devices/2-2/idVendor"
+echo 0220 > "$SYS/bus/usb/devices/2-2/idProduct"    # an Apple keyboard
 out=$(sh "$WATCH" --check-once 2>&1); check "T12 other USB devices left alone" "no asix-handled" "$out"
 
 echo
