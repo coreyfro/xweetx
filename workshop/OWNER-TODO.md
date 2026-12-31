@@ -61,7 +61,7 @@ The rest waits for a test each; Claude tells you when.
 ## Small housekeeping
 
 - Mark .152's card with tape, so the two SD cards can't be mixed up again.
-- **Sunday: ask GitHub's support** to remove the old commits from its servers. The text is in the chat with Claude, 12-31 (it replaces the one of 12-30).
+- GitHub's support has the request to remove the old commits (sent 12-31). When they answer: tell Claude, who checks it; only then delete the `xweetx-old-history…` files on agent.
 
 ## Someday
 
