@@ -65,3 +65,12 @@ So the MMP3 seems to ignore the address, as the comment in Linux says. 0014 does
 - Whether the tone is really in the memory that the transfer engine reads.
 
 `tools/xo4-lab/sound-look.py` prints all of it, beside the original's values.
+
+## K66, the same evening: what the look showed
+
+- All five pins: the original's values. The port's formats, frames and clock switches too.
+- The tone is in the memory that the transfer engine plays from (loudest sample 11000).
+- The three power switches could not be judged: `sound-look.py` read them at the wrong address (architect's mistake).
+
+So everything we can set on the processor's side looks right. Open: whether the wires really move, and whether the
+sound chip holds what Linux thinks it holds. All chip registers so far were Linux's own notes. K68 asks both.

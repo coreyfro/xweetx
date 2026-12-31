@@ -11,6 +11,14 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-421 (2026-12-31 ~04:48 UTC, 12-30 20:48 PST): **K66 READ. PINS, PORT AND TONE ARE FINE. THE THREE POWER ZEROS WERE MY WRONG ADDRESS. ONE MORE LOOK: K68.** Ack as "A-421".
+# > 1. **K66 accepted.** The power unit is at `d4282800`, not `d4282000`: the three zeros, and K65's bus error, came from a place that has nothing to do with sound. Draw nothing from them. What counts: all five pins and the port's settings are the original's, and the tone (11000) is in the memory that the engine plays from. The other "<-- different" lines are harmless: the engine ignores the port's address, and the PLL value is the firmware's own.
+# > 2. **New in `sound-look.py`:** the right address; the level of the five pins, 20,000 looks (only how often high and how often changed); the sound chip's registers read from the chip, beside Linux's notes. Until now we only ever read the notes. For that it switches `cache_bypass` in debugfs on for a moment and off again. One warning in dmesg and a taint flag are expected.
+# > 3. **K68, no restart, gate and owner check as in K66:** debugfs mounted, then A-418 §3's command twice with the new script, files `k68-*`. If it dies in between: `cat /sys/kernel/debug/regmap/0-001a/cache_bypass` has to say `N`; if not, `echo N >` it.
+# > 4. **Then once without the microphone:** the chip's playback goes straight into its recorder. `amixer -c 0 controls | grep RECMIX`, save the values of those that match "MIC1_BST1", "MIC2_BST2", "OUTMIXL Capture" and "OUTMIXR Capture"; set the two MIC ones off and the two OUTMIX ones on; `hear.py` unchanged; put the saved values back and show them. Names that don't exist: list what is there, skip this step.
+# > 5. **Into the status, by command:** the five lines under "the wires", the three power lines, every line with "<-- different", and the three `tone_heard` lines. No conclusion, no patch.
+# > 6. **Order:** K68 now if it can be finished before 22:00, else at 08:00. K67 (A-420) otherwise first, K57 from 22:00.
+#
 # > Architect note A-420 (2026-12-31 ~03:53 UTC, 12-30 19:53 PST): **K67, FOR THE OWNER: DRIVE THE XO-1 INTO THE WALL AND WATCH.** Ack as "A-420".
 # > The question: when memory and zram are full, what does the child see? A slow machine, one app gone, all of Sugar gone, or a dead machine? K45 stopped before that point, and its apps sat still. Now they are switched all the time.
 # > 1. **Tools:** `tools/memlimit/` (`watch.py`, `fill.py`, `eat.py`; read their first lines). Tried here with pretend apps: a crash, a frozen screen and a greedy program were all noticed. Copy the folder to `/root/memlimit` by command, sums at both ends.

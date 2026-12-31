@@ -11,6 +11,12 @@ away) or the microphone's buffer (what the microphone hears is hear.py's
 business only).
 
 "original" is what OLPC's own system had in the same place, or writes there.
+
+It also asks two questions that the settings can't answer:
+- What does the sound chip itself hold? Linux normally shows its own notes about
+  the chip. For a moment we make it ask the chip (debugfs, "cache_bypass").
+- Do the wires move? The level of the five pins, read thousands of times: only
+  how often it was high, and how often it changed.
 """
 import mmap
 import os
@@ -22,9 +28,11 @@ STATUS = '/proc/asound/card0/pcm0%s/sub0/status'
 WAIT = 15                                   # seconds until both have to run
 
 PINS = 0xd401e000                           # GPIO 0 is at +0x54
-POWER = 0xd4282000
+POWER = 0xd4282800
+LEVELS = 0xd4019000                         # GPIO 0 to 31, one bit each
 ENGINE = 0xc0ffd800                         # moves the samples
 PORT = 0xc0ffdc00                           # sends and receives them
+CHIP = '/sys/kernel/debug/regmap/0-001a/'
 BUFFERS = range(0xd1030000, 0xd1050000)     # the sound memory
 
 # address, name, value in the original (None: not known)
@@ -82,6 +90,35 @@ def running():
     return True
 
 
+def notes_and_chip():
+    """The sound chip's registers: Linux's notes, and the chip's own."""
+    def registers():
+        with open(CHIP + 'registers') as lines:
+            return dict(line.strip().split(': ') for line in lines)
+
+    def ask_chip(answer):
+        with open(CHIP + 'cache_bypass', 'w') as switch:
+            switch.write(answer)
+
+    notes = registers()
+    ask_chip('Y')
+    try:
+        return notes, registers()
+    finally:
+        ask_chip('N')
+
+
+def wires(memory):
+    """pin -> (share of the time high, share of the looks with a change)"""
+    looks = [memory.word(LEVELS) for _ in range(20000)]
+    found = {}
+    for pin in range(24, 29):
+        levels = [look >> pin & 1 for look in looks]
+        changes = sum(a != b for a, b in zip(levels, levels[1:]))
+        found[pin] = sum(levels) / len(levels), changes / len(levels)
+    return found
+
+
 def show(table, values):
     for (address, name, original), value in zip(table, values):
         note = ''
@@ -95,6 +132,8 @@ def show(table, values):
 
 
 def main():
+    if not os.path.exists(CHIP):
+        sys.exit('no %s: mount -t debugfs none /sys/kernel/debug' % CHIP)
     memory = Memory()
     print('# pins, always on', flush=True)
     show(PIN_TABLE, [memory.word(row[0]) for row in PIN_TABLE])
@@ -117,12 +156,25 @@ def main():
             struct.pack('<I', memory.word(start + i))
             for i in range(0, 0x1000, 4)))
         loudest = max(abs(sample) for sample in samples)
+    levels = wires(memory)
+    notes, chip = notes_and_chip()
     still = running()
 
     print('# while the tone plays', flush=True)
     show(WHILE_RUNNING, values)
     print('loudest sample where the engine plays from: %s' % (
         'not in the sound memory!' if loudest is None else loudest))
+
+    print('# the wires')
+    for address, name, _ in PIN_TABLE:
+        pin = (address - PINS - 0x54) // 4
+        print('%-32s high %3.0f %%, changes %3.0f %%' % (
+            name, 100 * levels[pin][0], 100 * levels[pin][1]))
+    print("# the sound chip: register, Linux's note, the chip itself")
+    for register in sorted(notes):
+        same = notes[register] == chip.get(register)
+        print('%s %s %s%s' % (register, notes[register], chip.get(register),
+                              '' if same else '   <-- different'))
     print('streams still running after the look: %s' % (
         'yes' if still else 'NO, the values may be wrong'))
 
