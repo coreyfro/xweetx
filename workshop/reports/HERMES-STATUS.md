@@ -1,5 +1,12 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 18:05 PST — N98 DONE: build + A-417 §3 proof + VM gate (as N95) all pass. Next: K64 (window tonight <21:30).
+
+- Build: BUILD_EXIT=0, "Applying" ×14 (0015 in). Artifact `images/zImage.mmp3-olpc-xo-4` = 6,613,494 B, sha256 `a728b09c369bad46a4e1ec1c78663e965627d91ed3c7e4267c0dc2cb373ef148`; expected identity `#1 SMP Wed Dec 30 17:31:46 PST 2026`.
+- A-417 §3 proof: `strings -a` standalone .dtb → `marvell,mmp3-sspa` ×1; appended DTB in zImage → ×2; zimage-dtb-fix.py applied (end 0x64a988→0x64e9f6), `--check` PASS.
+- VM round (n98-round.sh, QEMU, snapshot=off), as N95: base (N88 control) PASS + test (N98) PASS — N98 kernel boots to Home (22500 B), card `OLPC_XO` present, `devices_deferred` empty, aplay rc=1 (no oops; `[0.000000] Call trace` = baseline ramoops noise, same in N88 control), clean EC 4c shutdown (4c=1 4b=0). Evidence ~/scratch/n98/ (smarty).
+- Next: **K64** (A-417 §4) — running kernel kept as `zimage.n95`; ONE restart, tonight <21:30 or tomorrow >08:00, only if nobody is at the machine; look must show sspa0_clk **3072000** (if still 1536000: check the device tree, NO second restart).
+
 ## 2026-12-30 — 17:40 PST — N98 built (BUILD_EXIT=0), artifact verified (A-417 §3 proof done); VM round running.
 
 - N98 = N95's build folder copied + patch 0015 + the architect's DTS line (66b54d3b). smarty's Apps-lane clone fast-forwarded to fc53ff62: 14 patches (0015 in), DTS line 352 = `compatible = "marvell,mmp3-sspa", "marvell,mmp-sspa"`.
