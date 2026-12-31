@@ -7,9 +7,14 @@ Instruction: 44
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
 # - **The XO-4 today:** K57 is done; until 11:00 PST it is the owner's for the sound test under the original system (A-422 §4). Not started by then: K69. The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
-# - .152 is on v0.1.1, in English, and **without network since 01:00 PST on 12-31** (D112): the owner replugs its adapter. Then `on-152-up.sh`, K70, K72. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
+# - .152 is on v0.1.1, in English; the owner says it is back (12-31, 10:13 PST): A-436. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-436 (2026-12-31 ~18:15 UTC, 10:15 PST): **THE OWNER SAYS .152 IS BACK. IT GOES FIRST.** Ack as "A-436".
+# > 1. Look whether your watcher ran `on-152-up.sh`: log saved, D112 watcher installed. How the owner brought it back, I don't know: `/proc/uptime` tells whether it was a restart. Put that in the first line.
+# > 2. Then in this order: **K70 §4 and §6, then K72** (plain against zygote, the owner waits for that one). `--apps 60` of K70 comes after K72. N49 goes on in between, whenever .152 works by itself.
+# > 3. After a restart without network: note the time, wait for the D112 watcher (five minutes), save its log. Only then write "down".
 #
 # > Architect note A-435 (2026-12-31 ~17:54 UTC, 09:54 PST): **MEMORIZE: YOU FOUND A REAL BUG, IN SUGAR ITSELF. THE CURE IS IN `main`.** Ack as "A-435".
 # > 1. **The cause:** the joining side turns the file name of the game into bytes (`activity.py`, `.encode('ascii')`), and Python 3's `zipfile` can't open that: `'bytes' object has no attribute 'seek'`. So the board never comes. The newest Memorize of Sugar Labs has it too: with it, nobody who joins one of its own games sees a card. Your two careful reports brought us here.

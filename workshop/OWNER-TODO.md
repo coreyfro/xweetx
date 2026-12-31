@@ -28,7 +28,7 @@ Used .152 for this? Put its own card back afterwards.
 5. Shut down from the menu, **leave the stick in**, switch on: our system starts again and Hermes fetches the numbers.
 6. Tell Claude: did you hear yourself? Did you hear the tone?
 
-**The bench XO-1 (.152) has no network since 01:00 on 12-31.** Pull its USB network adapter out, wait five seconds, plug it in again. **Please don't restart it:** its log shows what went wrong.
+**A second null-modem cable** (USB to serial) would help: today's is on the XO-4, so Hermes cannot restart the XO-1 when its network is gone.
 
 ## One word from you
 
