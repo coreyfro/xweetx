@@ -17,6 +17,7 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-31, 13:55 PST: the new source files for v0.1 and v0.1.1 are ready and checked** (swap steps for the v0.1 page: owner list). The comparison with and without the zygote now runs by itself, restarts included; Hermes starts it next. And Hermes caught a mistake in a prepared XO-4 kernel before it was ever started: the sound test goes on with the clean one.
 - **12-31, 11:55 PST: the same for Read: a shared book never arrived, and now it does.** Two bugs, one behind the other, both in Sugar Labs' newest versions too. Tested with two real Read windows: five kinds of books, bookmark included. They are numbers 9 and 10 of the Sugar fixes. Hermes tries it on the two virtual XOs next.
 - **12-31, 10:13 PST: the bench XO-1 is back.** Not a restart: replugging its network adapter was enough. The watcher that should do that by itself is now installed.
 - **12-31, 09:54 PST: a real bug found in Sugar's Memorize, and cured.** Whoever joined a shared Memorize game saw an empty board. Sugar Labs' newest version has the bug too. One word had to go; tested with two real Memorize windows playing together. Our next image has the cure, and it is number 8 of the Sugar fixes you can send.

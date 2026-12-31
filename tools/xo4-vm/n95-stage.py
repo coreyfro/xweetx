@@ -35,7 +35,7 @@ import sys
 
 EXT = os.path.expanduser("~/Build/Apps/xweetx")
 STAGE = os.path.expanduser("~/n95-kernel")
-CRASH = " crashkernel=128M@512M"
+CRASH = " crashkernel=128M@512M"         # the space in front belongs to it
 
 
 def sh(cmd, **kw):
@@ -101,8 +101,8 @@ def main():
     base = m.group(1)
     if "nr_cpus=1" not in base:
         sys.exit("board DTB lost its nr_cpus=1 -- unexpected")
-    one_args = base + CRASH.strip()          # keep nr_cpus=1, add crashkernel
-    two_args = base.replace("nr_cpus=1 ", "").replace("nr_cpus=1", "") + CRASH.strip()
+    one_args = base + CRASH                  # keep nr_cpus=1, add crashkernel
+    two_args = base.replace("nr_cpus=1 ", "").replace("nr_cpus=1", "") + CRASH
 
     for name, args in (("one", one_args), ("two", two_args)):
         open(d, "w").write(dts.replace(base, args, 1))

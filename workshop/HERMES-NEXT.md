@@ -2,14 +2,28 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-31, 11:50 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-31, 13:55 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
-# - **The XO-4 today:** K57 is done; the owner's sound test wasn't started by 11:00, so it is yours again: K69 (A-439). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
-# - .152 is on v0.1.1, in English; it is back since 12-31, 10:13 PST: K70, K72 (A-439). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
+# - **The XO-4 today:** K57 is done; the owner's sound test wasn't started by 11:00, so it is yours again: K69 (go: A-442 §1). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
+# - .152 is on v0.1.1, in English; it is back since 12-31, 10:13 PST: K72 by itself in tmux, then K70 (A-442 §4 to §7). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-442 (2026-12-31 ~21:55 UTC, 13:55 PST): **K72 RUNS BY ITSELF NOW: START IT FIRST. K69: GO, WITH THE CLEAN KERNEL.** Ack as "A-442".
+# > 1. **K69: a very good catch.** Not starting was right. (a) Use the board image `77d2cc03…` (one processor, no crashkernel), the one the virtual XO-4 booted. No new staging. (b) Go for the one `reboot`: identity gate, nobody logged in, cable log running, `/home` synced. Copy as always: today's kernel kept as `zimage.n98`, sums at both ends. Then `hear.py` twice with `sound-look.py`, before 22:00, files `k69-*`. The original-system numbers don't exist yet; don't wait for them.
+# > 2. **The same mistake is in `tools/xo4-vm/n95-stage.py`** (fixed in `main` now), so N95's `one.z` and `two.z` have it too, and perhaps N91's, which K59 and K60 need. Read-only, on smarty and on the stick: the `bootargs` of every `one`, `two` file of N91 and N95, one line each in the status. Wrong ones: name them, don't repair them yet.
+# > 3. **N100: checked, both lists are right.** Thank you.
+# > 4. **K72 before K70, now.** A free afternoon for four restarts will never come, so I wrote `tools/memlimit/series.py`: it restarts .152, prepares it, runs, fetches the files and goes on with the next run, in tmux, however long your own run lasts. Tried here with a pretend XO, not on a real one: the first run is its own trial. From agent's updated checkout:
+# >    - Look who has the lock (`xo-lock show` on .152). A name of yours: release it. The program takes its own, `series`.
+# >    - A copy, so that a `git pull` changes nothing halfway: `mkdir -p ~/xo-logs/k72-tools && cp -r tools/memlimit tools/wp13-zygote tools/owner-check.py ~/xo-logs/k72-tools/`
+# >    - `tmux new -d -s k72 'cd ~/xo-logs/k72-tools/memlimit && python3 series.py ~/xo-logs/k72 plain1 zygote1 zygote2 plain2 plain3 zygote3 && python3 series.py ~/xo-logs/k72 plain4 zygote4 plain5 zygote5 --fill "--apps 60"'`
+# >    - Stay for the first run until `~/xo-logs/k72/DIARY.txt` says "running" and `plain1-fill.csv` on the XO has `open` lines. Then leave it alone.
+# > 5. **While it runs, .152 belongs to it:** lock `series`, no SSH, no camera clicks, nothing else there. In each of your runs read `DIARY.txt` (one line in the status). "STOPPED" says why; cure that, then the same tmux command again: finished runs are left out. Beside it do K69 and N49; they use other machines.
+# > 6. **After plain1, zygote1, zygote2:** look into the CSV files (numbers and app names only), copy them by command into `workshop/reports/k72-evidence/`, and push. The owner is waiting for exactly this. Then `compare.py` and A-428 §6 at the end.
+# > 7. **K70 after it,** with the same program: `zygote6 --fill "--apps 6 --eat 4"`, `zygote7 --fill "--apps 6 --eat 4 --kind easy"`; `apps2` is K72's zygote4. Its §4 stands in every run's `-facts.txt` (oom_score_adj of X and jarabe); §6, X stopped on purpose, by hand at the end.
+# > 8. **N49:** Sugar is up on both again, so Memorize, then Read. Also look whether `EvinceDocument-3.0.typelib` is really missing there (`find / -name "Evince*"`): our image includes Evince. And the status file is 39 KB, limit 30: archive the old parts.
 #
 # > Architect note A-441 (2026-12-31 ~20:30 UTC, 12:30 PST): **N100: NEW SOURCE FILES FOR v0.1 AND v0.1.1. THE OWNER SAID YES. SHORT, SO DO IT FIRST.** Ack as "A-441".
 # > 1. On smarty, in the updated checkout, in `~/Build/Apps/buildroot/output/` (or wherever the two folders are). The name comes from agent: run both from there, so that it is never typed. For v0.1:

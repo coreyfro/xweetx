@@ -5,11 +5,20 @@ What only you can do, most important first. Claude keeps it current. Older versi
 
 ## Now
 
+**New source file for the published v0.1 page (about 10 minutes and a 2 GB upload).** It is the same file without your login name. Checked. On your laptop, with your
+name on smarty in place of NAME:
+
+1. `scp "NAME@192.168.3.142:Build/Apps/buildroot/output/release-v0.1-upload-2/{xweetx-v0.1-source.tar,SHA256SUMS}" ~/Downloads/`
+2. `sha256sum ~/Downloads/xweetx-v0.1-source.tar` must begin with `7a45fca8`.
+3. On <https://github.com/coreyfro/xweetx/releases/tag/v0.1>: the pencil (Edit). In the list of files, remove `xweetx-v0.1-source.tar` and `SHA256SUMS`, only these two.
+4. Drag the two new files from Downloads into the box. Wait until both are through, then **Update release**.
+5. Tell Claude "swapped". Claude checks the page.
+
 **v0.1.1 is ready for your look (O24, about 20 minutes).** The update has passed on the real .152. The freshly written card has not been in a real XO yet: that is what
 you check.
 
 1. Get the image from smarty (on your laptop, with your name on smarty in place of NAME):
-   `scp NAME@192.168.3.142:Build/Apps/buildroot/output/release-v0.1.1-upload/xweetx-v0.1.1-xo1-sd.img.xz ~/Downloads/`
+   `scp NAME@192.168.3.142:Build/Apps/buildroot/output/release-v0.1.1/release-v0.1.1-upload/xweetx-v0.1.1-xo1-sd.img.xz ~/Downloads/`
 2. Write it with balenaEtcher to a **spare** card of 4 GB or more. Not .152's own card.
 3. Put it in an XO-1 and switch on. The first start takes a minute or two. Name, colours, Home.
 4. My Settings, Language: choose one, restart when it asks. Is Home in that language? Open Write and one more, type a few words.
