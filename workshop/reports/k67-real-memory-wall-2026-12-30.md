@@ -244,3 +244,224 @@ with the architect. The VM counterpart with the emulated numbers is
 `k67-vm-memory-wall-2026-12-30.md`; the real machine's wall came at the same
 place in every run (zram ~113.9 MB full, avail ~1 MB), but the deaths around
 it differ run to run, and anomalies 1–6 above are open questions, not findings.
+## A-424 §1 — the seven OOM kills: who invoked, who died, and what the kernel saw
+
+Added 2026-12-31 00:20 PST, after A-424 §1 asked for the invoke lines and the dmesg
+task tables (`oom_score_adj` column). All five runs booted the same kernel:
+`Linux version 6.18.70-olpcmodern`, tainted `G S O` (S = CPU_OUT_OF_SPEC, O = OOT_MODULE).
+Every OOM dump in the five dmesg files carries a `Tasks state` table with the
+`oom_score_adj` column. Two facts run through all seven dumps:
+
+1. **Every victim had oom_score_adj 0** — as did every session process: Xorg, jarabe,
+   metacity, every activity, the zygote and eat.py. The kernel had no ranking
+   material at all; victims were chosen purely on badness (anon+file rss against
+   swapents). In apps2, Xorg (pid 217) was the largest anon holder at the kill
+   (7416 pages = 29.0 MB vs jarabe 2643p, metacity 256p, activities 1456–4543p),
+   so it was the one that died.
+2. **The only −1000 (never-kill) processes were the probes themselves**: watch.py and
+   fill.py. Both call `before_all_others()` (watch.py:125; fill.py imports it at
+   line 30 and calls it at line 250): mlockall + write −1000 to /proc/self/
+   oom_score_adj + SCHED_FIFO 10. That is why the pair appears in every run's table
+   (two root python3, near-identical rss_file 1990p). eat.py does not protect
+   itself — adj 0 in all three runs where it was the victim. So no K67 probe was
+   ever a candidate; the kernel's choice was always among the session processes.
+
+Tables below are trimmed to rss ≥ 500 pages (2 MB) or adj ≠ 0, sorted by rss_anon;
+full tables stay in the dmesg files at the line numbers given. rss/swap in pages
+(4 KiB each).
+
+### apps — 1 OOM kill
+
+**Kill 1** — task table at dmesg line 367 (49 rows; 17 shown)
+
+```
+[ 1681.557132] dropbear invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+[ 1681.870806] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=T,pid=1229,uid=1000
+[ 1681.870892] Out of memory: Killed process 1229 (T) total-vm:100748kB, anon-rss:42432kB, file-rss:5316kB, shmem-rss:56kB, UID:1000 pgtables:112kB oom_score_adj:0
+```
+
+```
+pid    rss(p)  anon(p)  swap(p)  adj    name
+1229   11951   10608    1072     0      T
+217    4982    4798     2008     0      Xorg
+286    4038    2521     4708     0      python3
+1089   3702    2321     2912     0      W
+758    3653    2312     3049     0      C
+990    3486    2154     2610     0      C
+768    3346    1965     3283     0      W
+888    3090    1836     2402     0      T
+867    3098    1824     3026     0      M
+754    3726    1736     0        -1000  python3
+844    3080    1728     3310     0      R
+749    3698    1708     0        -1000  python3
+911    2911    1646     2444     0      C
+942    2751    1498     2467     0      M
+435    2295    944      1394     0      python3
+591    1943    564      2635     0      python3
+383    664     240      404      0      metacity
+```
+
+### hard — 2 OOM kills
+
+**Kill 1** — task table at dmesg line 369 (41 rows; 14 shown)
+
+```
+[  363.394704] python3 invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+[  363.708985] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=T,pid=888,uid=1000
+[  363.709073] Out of memory: Killed process 888 (T) total-vm:99164kB, anon-rss:12856kB, file-rss:5448kB, shmem-rss:68kB, UID:1000 pgtables:116kB oom_score_adj:0
+```
+
+```
+pid    rss(p)  anon(p)  swap(p)  adj    name
+956    12720   11542    0        0      python3
+217    5119    4934     2635     0      Xorg
+935    5360    4066     771      0      M
+888    4593    3214     8444     0      T
+867    4288    2928     3636     0      P
+286    4256    2760     4426     0      python3
+911    3553    2193     2840     0      R
+818    3402    2053     2731     0      C
+827    3375    2014     3224     0      W
+816    3726    1736     0        -1000  python3
+811    3698    1708     0        -1000  python3
+435    2302    939      1386     0      python3
+577    2004    637      2563     0      python3
+383    668     232      367      0      metacity
+```
+
+**Kill 2** — task table at dmesg line 463 (40 rows; 13 shown)
+
+```
+[  378.651567] gmain invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+[  378.965088] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=python3,pid=956,uid=1000
+[  378.965137] Out of memory: Killed process 956 (python3) total-vm:103108kB, anon-rss:94436kB, file-rss:4712kB, shmem-rss:0kB, UID:1000 pgtables:112kB oom_score_adj:0
+```
+
+```
+pid    rss(p)  anon(p)  swap(p)  adj    name
+956    24787   23609    471      0      python3
+867    4074    2728     3837     0      P
+217    2887    2702     2230     0      Xorg
+286    3232    1736     5450     0      python3
+816    3726    1736     0        -1000  python3
+811    3698    1708     0        -1000  python3
+827    3009    1662     3576     0      W
+911    2950    1604     3429     0      R
+935    2573    1296     3541     0      M
+818    1797    462      4322     0      C
+577    1812    445      2755     0      python3
+383    560     138      450      0      metacity
+435    1381    18       2307     0      python3
+```
+
+### easy — 1 OOM kill
+
+**Kill 1** — task table at dmesg line 369 (42 rows; 14 shown)
+
+```
+[  266.247418] W invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+[  266.561309] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=python3,pid=919,uid=1000
+[  266.561359] Out of memory: Killed process 919 (python3) total-vm:56848kB, anon-rss:50000kB, file-rss:4648kB, shmem-rss:0kB, UID:1000 pgtables:68kB oom_score_adj:0
+```
+
+```
+pid    rss(p)  anon(p)  swap(p)  adj    name
+919    13662   12500    0        0      python3
+217    5117    4930     2645     0      Xorg
+899    5313    4023     816      0      M
+854    4718    3350     8305     0      T
+812    4280    2915     3650     0      P
+286    4135    2628     4574     0      python3
+877    3754    2389     2644     0      R
+771    3449    2095     2692     0      C
+780    3393    2012     3225     0      W
+768    3726    1736     0        -1000  python3
+755    3698    1708     0        -1000  python3
+657    2319    955      1374     0      python3
+522    2062    697      2502     0      python3
+431    676     250      348      0      metacity
+```
+
+### apps2 — 1 OOM kill
+
+**Kill 1** — task table at dmesg line 384 (50 rows; 17 shown)
+
+```
+[  829.468957] T invoked oom-killer: gfp_mask=0x140dca(GFP_HIGHUSER_MOVABLE|__GFP_ZERO|__GFP_COMP), order=0, oom_score_adj=0
+[  829.889319] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=Xorg,pid=217,uid=0
+[  829.889379] Out of memory: Killed process 217 (Xorg) total-vm:72516kB, anon-rss:29664kB, file-rss:1024kB, shmem-rss:0kB, UID:0 pgtables:88kB oom_score_adj:0
+```
+
+```
+pid    rss(p)  anon(p)  swap(p)  adj    name
+217    7672    7416     1796     0      Xorg
+1123   5908    4543     1094     0      T
+1088   5154    3823     2739     0      P
+286    4190    2643     4646     0      python3
+784    3804    2484     2880     0      C
+925    3254    2013     2656     0      T
+1041   3347    1955     3278     0      W
+781    3726    1736     0        -1000  python3
+768    3698    1708     0        -1000  python3
+904    2897    1636     3212     0      M
+793    3008    1609     3629     0      W
+882    2864    1517     3510     0      R
+946    2732    1456     2644     0      C
+971    2249    1008     2964     0      M
+764    2295    931      1402     0      python3
+524    1679    328      2873     0      python3
+530    682     256      390      0      metacity
+```
+
+### hard2 — 2 OOM kills
+
+**Kill 1** — task table at dmesg line 369 (42 rows; 14 shown)
+
+```
+[  309.802077] python3 invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+[  310.116400] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=T,pid=820,uid=1000
+[  310.116492] Out of memory: Killed process 820 (T) total-vm:99148kB, anon-rss:13276kB, file-rss:5456kB, shmem-rss:68kB, UID:1000 pgtables:116kB oom_score_adj:0
+```
+
+```
+pid    rss(p)  anon(p)  swap(p)  adj    name
+895    12773   11611    0        0      python3
+217    5117    4933     2641     0      Xorg
+875    5424    4126     717      0      M
+820    4700    3319     8335     0      T
+799    4381    3019     3546     0      P
+286    4110    2606     4525     0      python3
+843    3683    2321     2714     0      R
+755    3515    2164     2622     0      C
+765    3514    2152     3083     0      W
+752    3726    1736     0        -1000  python3
+747    3698    1708     0        -1000  python3
+435    2304    947      1372     0      python3
+596    2137    763      2436     0      python3
+383    659     233      365      0      metacity
+```
+
+**Kill 2** — task table at dmesg line 465 (39 rows; 13 shown)
+
+```
+[  326.378306] Xorg invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+[  326.695244] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=python3,pid=895,uid=1000
+[  326.695294] Out of memory: Killed process 895 (python3) total-vm:102080kB, anon-rss:93168kB, file-rss:4648kB, shmem-rss:0kB, UID:1000 pgtables:112kB oom_score_adj:0
+```
+
+```
+pid    rss(p)  anon(p)  swap(p)  adj    name
+895    24454   23292    471      0      python3
+799    4067    2719     3910     0      P
+217    2890    2706     2229     0      Xorg
+765    3096    1748     3487     0      W
+752    3726    1736     0        -1000  python3
+747    3698    1708     0        -1000  python3
+286    3081    1577     5553     0      python3
+843    2672    1324     3711     0      R
+755    2249    912      3874     0      C
+875    2062    781      4062     0      M
+596    1637    263      2936     0      python3
+383    549     137      451      0      metacity
+435    1376    19       2300     0      python3
+```
