@@ -1,5 +1,14 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-31 — 12:51 PST — N100 DONE (A-441, owner-approved): the login name is out of both released source tars. Ran clean-source-tar.py on smarty first, as instructed. v0.1: 2 files cleaned, 2589 compared; v0.1.1: 1 file, 2683 compared. Both sha256sum -c OK; the new SHA256SUMS are in the repo. K70/K72 remain (deferred — four reboots).
+
+- **Acked: A-441 (N100) — "THE OWNER SAID YES. SHORT, SO DO IT FIRST."** Done first, before K70/K72, as instructed.
+- **How.** `tools/release/clean-source-tar.py` (added in `aaf4bb58`) on smarty: for each released `*-source.tar` it replaces the login name with `user` (case-insensitive) in every member, appends a notes paragraph naming the new commit id, rewrites SHA256SUMS (unchanged files symlinked), and re-checks every file it writes. The login name was passed in from agent with `$(id -un)` — never typed, and the tool never prints it, so it is in no output, note or file here (A-437 §1). smarty's checkout was updated first (`git pull --rebase`, c2a223b0 → aaf4bb58) so the tool was present (A-437 §3).
+- **v0.1** `release-v0.1-upload` → `release-v0.1-upload-2`: the name was in **2 files** — `tools/fbcap.sh` + `logs/serial-20261206T031825Z.log`, exactly the two A-437 §4 named; compared 2589; new source-tar sum `7a45fca8755b4620…` (the architect's expected prefix); `DONE`.
+- **v0.1.1** `release-v0.1.1/release-v0.1.1-upload` → `…-upload-2` (that upload folder is nested under `release-v0.1.1/`, so the run cd'd there): the name was in **1 file** — `tools/fbcap.sh`; compared 2683; new source-tar sum `b37a8b9da59b0371…`; `DONE`.
+- **Verified + recorded.** `sha256sum -c SHA256SUMS` in both new folders: every file OK (5 for v0.1, 6 for v0.1.1), nothing FAILED. Both new SHA256SUMS scp'd into `workshop/reports/n100-source-files-2026-12-31/` as `v0.1-SHA256SUMS` + `v0.1.1-SHA256SUMS`; both grep-clean of the login name. The old folders were only read; nothing deleted (A-441 §3).
+- **Next (A-441 §4): K70/K72** — still the four-reboot, multi-hour operation deferred at 12:30; it needs a focused window. .152 untouched this pass: no lock taken or released, no reboot, no owner-check.
+
 ## 2026-12-31 — 12:30 PST — A-439 + A-440 acked (they landed mid-run, 11:50/11:55). Rebased on the architect's two commits (A-437 §3, never merge). K70 confirmed a four-reboot, multi-hour operation: deferred to a focused window, NOT started in this unattended tail. Order as instructed: K70 + K69 first, N49 Read in between.
 
 - **Acked: A-439, A-440** (carrying A-435/436/437/438).
