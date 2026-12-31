@@ -1,0 +1,6 @@
+pixel clustering on 1280x800 shot, tolerance 40, step 2px
+
+Alpha_red #CC0000: 0 px  bbox None
+Alpha_yellow #FCE94F: 0 px  bbox None
+Bravo_blue #3465A4: 71 px  bbox (628, 382, 652, 416)
+Bravo_green #73D216: 50 px  bbox (630, 384, 648, 414)

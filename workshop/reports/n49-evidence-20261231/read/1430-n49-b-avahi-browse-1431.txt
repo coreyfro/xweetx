@@ -1,0 +1,60 @@
++   eth1 IPv6 decca7bf@xo                                   _presence._tcp       local
++   eth1 IPv4 decca7bf@xo                                   _presence._tcp       local
++   eth0 IPv6 decca7bf@xo                                   _presence._tcp       local
++   eth0 IPv6 bf80553e@xo-2                                 _presence._tcp       local
++   eth0 IPv4 decca7bf@xo                                   _presence._tcp       local
++   eth0 IPv4 bf80553e@xo-2                                 _presence._tcp       local
++     lo IPv4 decca7bf@xo                                   _presence._tcp       local
++   eth0 IPv6 b9761bd9c0613369cb14b442b91617468a70edc3:bf80553e@xo-2 _olpc-activity1._udp local
++   eth0 IPv4 b9761bd9c0613369cb14b442b91617468a70edc3:bf80553e@xo-2 _olpc-activity1._udp local
++   eth0 IPv4 b9761bd9c0613369cb14b442b91617468a70edc3      _clique._udp         local
+=   eth0 IPv6 decca7bf@xo                                   _presence._tcp       local
+   hostname = [xo.local]
+   address = [fe80::5054:ff:fe46:2]
+   port = [5298]
+   txt = ["ver=9lCQ5h7/WCRiOzEwFNec7Rx0w7o=" "status=avail" "olpc-current-activity-room=" "olpc-current-activity=" "last=" "olpc-key-part0=AAAAC3NzaC1lZDI1NTE5AAAAICw9lBlR2ZpimjetPaFlwGsJ7lsGSM1pfIaQXZOytvJY n46-b@vm" "txtvers=1" "node=http://telepathy.freedesktop.org/caps" "port.p2pj=5298" "1st=" "jid=decca7bf137150b9a4f098db19916048a8186659@" "nick=Bravo" "olpc-color=#3465A4,#73D216" "hash=sha-1"]
+=   eth0 IPv6 bf80553e@xo-2                                 _presence._tcp       local
+   hostname = [xo-2.local]
+   address = [fe80::5054:ff:fe46:1]
+   port = [5298]
+   txt = ["ver=9lCQ5h7/WCRiOzEwFNec7Rx0w7o=" "status=avail" "olpc-current-activity-room=b9761bd9c0613369cb14b442b91617468a70edc3" "olpc-current-activity=b9761bd9c0613369cb14b442b91617468a70edc3" "last=" "olpc-key-part0=AAAAC3NzaC1lZDI1NTE5AAAAIMkU9rIbbrw1xYbiWzsBxjxX6g8xO8kESM4aTcyw4UFY n46-a@vm" "txtvers=1" "node=http://telepathy.freedesktop.org/caps" "port.p2pj=5298" "1st=" "jid=bf80553ed1a94eea0704e84c4920a11285275be8@" "nick=Alpha" "olpc-color=#CC0000,#FCE94F" "hash=sha-1"]
+=   eth0 IPv4 decca7bf@xo                                   _presence._tcp       local
+   hostname = [xo.local]
+   address = [169.254.46.2]
+   port = [5298]
+   txt = ["ver=9lCQ5h7/WCRiOzEwFNec7Rx0w7o=" "status=avail" "olpc-current-activity-room=" "olpc-current-activity=" "last=" "olpc-key-part0=AAAAC3NzaC1lZDI1NTE5AAAAICw9lBlR2ZpimjetPaFlwGsJ7lsGSM1pfIaQXZOytvJY n46-b@vm" "txtvers=1" "node=http://telepathy.freedesktop.org/caps" "port.p2pj=5298" "1st=" "jid=decca7bf137150b9a4f098db19916048a8186659@" "nick=Bravo" "olpc-color=#3465A4,#73D216" "hash=sha-1"]
+=   eth0 IPv4 bf80553e@xo-2                                 _presence._tcp       local
+   hostname = [xo-2.local]
+   address = [169.254.46.1]
+   port = [5298]
+   txt = ["ver=9lCQ5h7/WCRiOzEwFNec7Rx0w7o=" "status=avail" "olpc-current-activity-room=b9761bd9c0613369cb14b442b91617468a70edc3" "olpc-current-activity=b9761bd9c0613369cb14b442b91617468a70edc3" "last=" "olpc-key-part0=AAAAC3NzaC1lZDI1NTE5AAAAIMkU9rIbbrw1xYbiWzsBxjxX6g8xO8kESM4aTcyw4UFY n46-a@vm" "txtvers=1" "node=http://telepathy.freedesktop.org/caps" "port.p2pj=5298" "1st=" "jid=bf80553ed1a94eea0704e84c4920a11285275be8@" "nick=Alpha" "olpc-color=#CC0000,#FCE94F" "hash=sha-1"]
+=   eth0 IPv6 b9761bd9c0613369cb14b442b91617468a70edc3:bf80553e@xo-2 _olpc-activity1._udp local
+   hostname = [xo-2.local]
+   address = [fe80::5054:ff:fe46:1]
+   port = [0]
+   txt = ["activity-id=b9761bd9c0613369cb14b442b91617468a70edc3" "type=org.laptop.sugar.ReadActivity" "name=N49 read book" "room=b9761bd9c0613369cb14b442b91617468a70edc3" "txtvers=0"]
+=   eth0 IPv4 b9761bd9c0613369cb14b442b91617468a70edc3:bf80553e@xo-2 _olpc-activity1._udp local
+   hostname = [xo-2.local]
+   address = [169.254.46.1]
+   port = [0]
+   txt = ["activity-id=b9761bd9c0613369cb14b442b91617468a70edc3" "type=org.laptop.sugar.ReadActivity" "name=N49 read book" "room=b9761bd9c0613369cb14b442b91617468a70edc3" "txtvers=0"]
+=   eth0 IPv4 b9761bd9c0613369cb14b442b91617468a70edc3      _clique._udp         local
+   hostname = [b9761bd9c0613369cb14b442b91617468a70edc3._clique._udp.local]
+   address = [239.255.71.195]
+   port = [44749]
+   txt = ["txtvers=0"]
+=   eth1 IPv6 decca7bf@xo                                   _presence._tcp       local
+   hostname = [xo.local]
+   address = [fec0::6420:62d6:b3a6:19fd]
+   port = [5298]
+   txt = ["ver=9lCQ5h7/WCRiOzEwFNec7Rx0w7o=" "status=avail" "olpc-current-activity-room=" "olpc-current-activity=" "last=" "olpc-key-part0=AAAAC3NzaC1lZDI1NTE5AAAAICw9lBlR2ZpimjetPaFlwGsJ7lsGSM1pfIaQXZOytvJY n46-b@vm" "txtvers=1" "node=http://telepathy.freedesktop.org/caps" "port.p2pj=5298" "1st=" "jid=decca7bf137150b9a4f098db19916048a8186659@" "nick=Bravo" "olpc-color=#3465A4,#73D216" "hash=sha-1"]
+=   eth1 IPv4 decca7bf@xo                                   _presence._tcp       local
+   hostname = [xo.local]
+   address = [10.0.2.15]
+   port = [5298]
+   txt = ["ver=9lCQ5h7/WCRiOzEwFNec7Rx0w7o=" "status=avail" "olpc-current-activity-room=" "olpc-current-activity=" "last=" "olpc-key-part0=AAAAC3NzaC1lZDI1NTE5AAAAICw9lBlR2ZpimjetPaFlwGsJ7lsGSM1pfIaQXZOytvJY n46-b@vm" "txtvers=1" "node=http://telepathy.freedesktop.org/caps" "port.p2pj=5298" "1st=" "jid=decca7bf137150b9a4f098db19916048a8186659@" "nick=Bravo" "olpc-color=#3465A4,#73D216" "hash=sha-1"]
+=     lo IPv4 decca7bf@xo                                   _presence._tcp       local
+   hostname = [xo.local]
+   address = [127.0.0.1]
+   port = [5298]
+   txt = ["ver=9lCQ5h7/WCRiOzEwFNec7Rx0w7o=" "status=avail" "olpc-current-activity-room=" "olpc-current-activity=" "last=" "olpc-key-part0=AAAAC3NzaC1lZDI1NTE5AAAAICw9lBlR2ZpimjetPaFlwGsJ7lsGSM1pfIaQXZOytvJY n46-b@vm" "txtvers=1" "node=http://telepathy.freedesktop.org/caps" "port.p2pj=5298" "1st=" "jid=decca7bf137150b9a4f098db19916048a8186659@" "nick=Bravo" "olpc-color=#3465A4,#73D216" "hash=sha-1"]
