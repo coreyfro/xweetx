@@ -20,7 +20,8 @@ originals (only path/identity-parameterisation lines differ).
 On 2026-12-24 the history was rewritten to remove a personal email address, so every commit has a new id, and the ids in
 these scripts were updated to match. The v0.1 image was built when `46b3107` was still called `1b5cb11`; the files are the
 same except for that address. On 2026-12-30 it was rewritten once more (private addresses in two reports): v0.1 is now
-`0ad8c4e`, v0.1.1 `00060bf`. The scripts keep the ids that are in the released files.
+`0ad8c4e`, v0.1.1 `00060bf`. On 2026-12-31 for the third time (a login name): v0.1 is now `b6c2c18`, v0.1.1
+`06f3026`. The scripts keep the ids that are in the released files.
 
 The sbom generator is a sed lineage: `n51-sbom.py` →(identities ssed)→
 `n54-sbom.py` →(identities ssed by n57recut step 2)→ `n57-sbom.py`. All three
@@ -41,6 +42,7 @@ as-generated record of what produced the shipped `sbom.json`.
 | `n57recut.sh` | THE final re-cut (runs only after n57-gate PASS): steps 0–7 as above. **Writes to `XW_REL_DIR` — point it at a scratch dir when rehearsing; the preserved `release-v0.1-n57/` must never be overwritten.** |
 | `stage-publish.sh` | copies the frozen set to a new folder and adds the 7.4 kernel's and Buildroot's source archives, all hash-checked (A-252): what the owner uploads |
 | `recut-source.sh` | remakes the source archive and `sbom.json` after the history rewrite of 2026-12-24 (A-254); every other file is copied unchanged |
+| `clean-source-tar.py` | takes a login name out of a finished source archive and makes a new `SHA256SUMS`; everything else stays as it is, and it compares both archives file by file (2026-12-31) |
 | `n57-sbom.py` | as-generated record of the shipped sbom generator (N57 identities) |
 
 ## Environment variables (all `XW_*`; export before running)

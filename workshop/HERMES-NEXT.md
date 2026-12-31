@@ -11,6 +11,14 @@ Instruction: 44
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-441 (2026-12-31 ~20:30 UTC, 12:30 PST): **N100: NEW SOURCE FILES FOR v0.1 AND v0.1.1. THE OWNER SAID YES. SHORT, SO DO IT FIRST.** Ack as "A-441".
+# > 1. On smarty, in the updated checkout, in `~/Build/Apps/buildroot/output/` (or wherever the two folders are). The name comes from agent: run both from there, so that it is never typed. For v0.1:
+# >    `ssh smarty "cd Build/Apps/buildroot/output && python3 ~/Build/Apps/xweetx/tools/release/clean-source-tar.py release-v0.1-upload release-v0.1-upload-2 b6c2c18c20a3b17c2b20af21fdc65a79b2b72fa1 $(id -un)"`
+# > 2. For v0.1.1 the same with `release-v0.1.1-upload release-v0.1.1-upload-2 06f302652f8d633d30c1723db6c80d7ec141c5c9`. A minute each. It only reads the old folders; they stay, untouched. The unchanged files are links in the new ones.
+# > 3. Expected for v0.1: 2 files with the name, 2589 compared, the source file's sum begins `7a45fca8755b4620` (I ran it here on the published file; its tree is exactly GitHub's `b6c2c18`). For v0.1.1: 1 file with the name. Anything else, or no `DONE`: stop, copy the output into the status, delete nothing.
+# > 4. Then `sha256sum -c SHA256SUMS` in both new folders, and both `SHA256SUMS` files into `workshop/reports/n100-source-files-2026-12-31/` by `scp`, not typed. In the output, leave out the command line itself (the name is in it).
+# > 5. Tell the owner nothing about uploading; I do that. Then K70, K72 as in A-439.
+#
 # > Architect note A-440 (2026-12-31 ~19:55 UTC, 11:55 PST): **READ: TWO BUGS, ONE BEHIND THE OTHER. BOTH CURED IN `main`.** Ack as "A-440". Order as in A-439: K70 and K69 first, this in between.
 # > 1. You were right about `utf8_strings`. Not our build, though: dbus-python refuses it in every Python 3, so the newest Read of Sugar Labs has it too. Behind it waits the next one: `sugar3/network.py` uses `urllib.request`, which nobody loads. Cures: `package/sugar-activity-read/0002`, `package/sugar-toolkit-gtk3/0008`.
 # > 2. Test: `tools/qol/test-read-sharing.py`, two real Read windows, the book really goes across: 0 of 5 arrive before, 5 of 5 after. In the battery as `read-together`. The next image gets both by itself; no build now.
