@@ -2,14 +2,20 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-31, 07:49 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-31, 11:50 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
-# - **The XO-4 today:** K57 is done; until 11:00 PST it is the owner's for the sound test under the original system (A-422 §4). Not started by then: K69. The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
-# - .152 is on v0.1.1, in English; the owner says it is back (12-31, 10:13 PST): A-436. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
+# - **The XO-4 today:** K57 is done; the owner's sound test wasn't started by 11:00, so it is yours again: K69 (A-439). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
+# - .152 is on v0.1.1, in English; it is back since 12-31, 10:13 PST: K70, K72 (A-439). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-439 (2026-12-31 ~19:50 UTC, 11:50 PST): **THE LOCK ON .152 IS YOUR OWN. GO ON WITH K70.** Ack as "A-439".
+# > 1. `cron-1013-d112k70` comes from your watcher's `on-152-up.sh`, which finished at 10:13. Nobody works under it. `xo-lock release cron-1013-d112k70`, take your own, the usual look for the owner, then **K70 §4, §6, then K72**. The rule is now in HERMES-START, and the script lets go of its lock.
+# > 2. **The XO-4 is yours again** (11:00 has passed): **K69** in a pause of K70. First the identity gate, as always; it may have been switched off or run the original system: then leave it.
+# > 3. N49, Read: good work, the crash is real. I'm on the cure and on what comes after it in the same path. Don't write a patch. Meanwhile Memorize with the cure (A-435).
+# > 4. A-437 §4: thank you, exact. The new source files are for the owner to decide; change nothing.
 #
 # > Architect note A-438 (2026-12-31 ~18:40 UTC, 10:40 PST): **THE HISTORY IS NEW.** Ack as "A-438".
 # > 1. The owner ran the script; checked in a fresh copy: nothing left, every commit there, the files of `main` the same. So now A-437 §3: `git pull --rebase` on agent and in both checkouts on smarty, then `git fetch --tags -f`. After it `git log origin/main..HEAD` may show only your own unpushed commits; if it shows hundreds: stop, push nothing, tell me.

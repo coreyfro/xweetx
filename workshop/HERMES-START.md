@@ -203,7 +203,8 @@ RULES THAT BITE
 - Rule 8, the identity check before every writing command on .152:
   test "$(uname -m)" = i586 && test -x /usr/sbin/xo-kernel && ip -4 -o addr | grep -q ' 192\.168\.3\.152/' && ...
 - The XO lock stays as a guard: xo-lock take systems "<why>" --ttl <min>; release it when done. `xo-lock show`
-  reads it. For Sugar sessions, `xo-sugar-chroot start` takes the lock as `apps` itself (release `systems` first);
+  reads it. A lock named `cron-...` is always yours, from an earlier run or a script: no process of it alive on
+  agent (`pgrep`, `tmux ls`)? Then `xo-lock release <that name>` and take your own. Only `owner` isn't yours. For Sugar sessions, `xo-sugar-chroot start` takes the lock as `apps` itself (release `systems` first);
   a manual Sugar start takes `apps` by hand.
 - The XO's BusyBox has no bash, timeout or stat: use `sh -s` over SSH.
 - Rule 7: after two failed attempts at the same problem, stop and report. You may add a missing `select` or

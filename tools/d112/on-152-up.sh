@@ -78,8 +78,10 @@ grep -q "installed. It is dormant" "$OUT/install.log" || {
     exit 4
 }
 
-# --- 5. done: guard so the watcher stops retrying; lock stays for K70 §4 ---
+# --- 5. done: guard so the watcher stops retrying ---
 date '+%F %T' > "$GUARD"
 say "ON-152-UP: COMPLETE -- log saved, watcher installed, guard set."
-say "Lock $LOCKNAME still held: K70 §4 (SHA_03=... k45-run.sh pre c) resumes next."
+# the work is done, so the lock goes too: on 12-31 it stayed, and the next run took it for somebody else's (A-439)
+$SSH "$XO" "/usr/sbin/xo-lock release $LOCKNAME"
+say "Next: K70 §4, with a lock of its own."
 exit 0
