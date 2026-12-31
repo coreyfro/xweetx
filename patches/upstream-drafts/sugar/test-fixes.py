@@ -3,8 +3,8 @@
 
     python3 test-fixes.py FOLDER [BUG ...]
 
-FOLDER holds the source of sugar, sugar-toolkit-gtk3, calculate-activity and
-turtleart-activity, each in a folder of that name. No Sugar and no screen are
+FOLDER holds the source of sugar, sugar-toolkit-gtk3, calculate-activity,
+turtleart-activity and memorize-activity, each in a folder of that name. No Sugar and no screen are
 needed: the test takes single functions out of the source and calls them with
 simple stand-ins. One line per bug: "ok" or "BUG" and what went wrong.
 Exit status: 0 if there is no bug. With names of bugs, only those are tried.
@@ -16,6 +16,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import zipfile
 from types import SimpleNamespace as Fake
 from unittest.mock import MagicMock
 
@@ -113,6 +114,16 @@ def test_numbers():
                         ast=ast, TYPE_INT='int', Color=type(None),
                         Media=type(None), Vector=type(None))
     assert get_type(make(360)) == ('int', True)
+
+
+def test_second_player():
+    """The joining side of Memorize opens the game that was shared."""
+    path = 'memorize-activity/activity.py'
+    receive = function(path, '_change_game_receiver',
+                       __file__=os.path.join(FOLDER, path))
+    model = Fake(data={}, read=lambda name: zipfile.ZipFile(name).close())
+    receive(Fake(game=Fake(model=model, load_remote=MagicMock())),
+            'demo', [], {'game_file': '/home/alpha/addition.zip'}, None)
 
 
 bugs = 0

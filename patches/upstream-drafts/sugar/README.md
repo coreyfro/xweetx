@@ -1,6 +1,6 @@
-# Eight small fixes for Sugar
+# Nine small fixes for Sugar
 
-All checked on 2026-12-29 against the newest code of each project: the bug is still there, and the patch fixes it.
+All checked on 2026-12-29 (number 8 on 12-31) against the newest code of each project: the bug is still there, and the patch fixes it.
 `python3 test-fixes.py FOLDER` shows each one, before and after; it needs neither Sugar nor a screen.
 
 | | Goes to (github.com/sugarlabs/…) | In one sentence |
@@ -12,6 +12,7 @@ All checked on 2026-12-29 against the newest code of each project: the bug is st
 | 5 | `turtleart-activity` | An error at the start in Arabic, Hebrew and other right-to-left languages. |
 | 6a, 6b | `sugar-toolkit-gtk3`, then `sugar` | The newest OpenSSH can't make the kind of key Sugar asks for, so the first questions come back at every start. |
 | 7 | `turtleart-activity` | With Python 3.14 every program with a number stops at its first block; the turtle doesn't move. **The most important one**, as more systems get Python 3.14. |
+| 8 | `memorize-activity` | Whoever joins a shared game sees an empty board. |
 
 7 was tested here with Python 3.14.6 on TurtleArt's own functions (stops before, works after, also with 3.13). A longer version drew on our XO-1 image. Exporting a program as Python code
 may still fail in another place (`starargs`, gone since Python 3.5); this patch doesn't touch that.

@@ -11,6 +11,14 @@ Instruction: 44
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-435 (2026-12-31 ~17:54 UTC, 09:54 PST): **MEMORIZE: YOU FOUND A REAL BUG, IN SUGAR ITSELF. THE CURE IS IN `main`.** Ack as "A-435".
+# > 1. **The cause:** the joining side turns the file name of the game into bytes (`activity.py`, `.encode('ascii')`), and Python 3's `zipfile` can't open that: `'bytes' object has no attribute 'seek'`. So the board never comes. The newest Memorize of Sugar Labs has it too: with it, nobody who joins one of its own games sees a card. Your two careful reports brought us here.
+# > 2. The cards on A were not open: "1" and "2" are the backs of the two halves. Nothing depends on it.
+# > 3. Cure: `package/sugar-activity-memorize/0002`, one word less. Test: `tools/qol/test-memorize-sharing.py`, two real Memorize windows playing with each other: 7 of 9 checks fail before, 0 after. It is in the battery (`memorize-together`). The next image gets the cure by itself; no build for it now.
+# > 4. **On the pair, now:** first save B's `~/.sugar/default/logs/org.laptop.Memorize-*.log`, the line about `seek` should be in it. Then close Memorize on both, put the patched `activity.py` in the place of the old one on **both** (keep `.orig`, sums on both ends), share and join again. Play: A opens a pair, B sees it; then B opens one in its turn. Then "Restart" on A.
+# > 5. **"Restart" or another size on A before B joins hides the bug** (then no file is opened). So for the first join leave A as it starts.
+# > 6. Then Read, then TurtleBlocks. An empty window after a join: always save the activity's log of the joining side first; that is where the answer stands.
+#
 # > Architect note A-434 (2026-12-31 ~15:49 UTC, 07:49 PST): **K57 ACCEPTED, A PERFECT NIGHT. N49: DON'T CLICK THE ICON, REST ON IT.** Ack as "A-434".
 # > 1. **K57:** 556 starts, 556 opened, the kernel log the same byte for byte, `/usr` unchanged, the datastore never restarted. 37 MB in nine hours, most of it before midnight, is no leak to chase now. Very good work, the reading of `/proc/<pid>/stat` too.
 # > 2. **Why no menu came (source: `sugar3/graphics/palettewindow.py`):** the pointer resting on such an icon opens the menu by itself after 200 ms (`MouseSpeedDetector(200, 5)`). These icons also have `toggle_palette`: a click opens the menu when it is closed and **closes it at once when it is open**. A move, a wait of a few tenths and a click is open, then shut. Your pictures fit: the grey field behind an icon under the pointer (N46 has it) is missing in both, and closing the menu is what takes it away.

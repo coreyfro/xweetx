@@ -1,0 +1,36 @@
+From 632c6123119fe57f3a156fef83d7dc8482db89df Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Thu, 31 Dec 2026 17:49:48 +0000
+Subject: [PATCH] Give the second player the board again
+
+When somebody joins a shared game that comes with Memorize, their board
+stays empty:
+
+  AttributeError: 'bytes' object has no attribute 'seek'
+
+The joining side turned the name of the game's file into bytes. That was
+harmless in Python 2, but Python 3's zipfile takes bytes for an open file.
+The name needs no conversion at all.
+
+This change and its description were written with the help of AI coding
+assistants. I have reviewed them.
+---
+ activity.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/activity.py b/activity.py
+index f128278..738589c 100644
+--- a/activity.py
++++ b/activity.py
+@@ -285,7 +285,7 @@ class MemorizeActivity(Activity):
+         if mode == 'demo':
+             game_name = os.path.basename(data.get('game_file', 'debug-demo'))
+             game_file = os.path.join(
+-                os.path.dirname(__file__), 'demos', game_name).encode('ascii')
++                os.path.dirname(__file__), 'demos', game_name)
+             self.game.model.read(game_file)
+ 
+         if mode == 'art4apps':
+-- 
+2.43.0
+

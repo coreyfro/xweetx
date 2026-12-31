@@ -12,11 +12,12 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **v0.2 on the XO-1** (faster starts, sharing, the XO's own keys) | The first test image passed all nine checks on a virtual XO. Next: a real XO-1. |
 | **v0.2 on the XO-4** | **Runs on the real one**: Sugar, Wi-Fi, keyboard, `reboot` (20 of 20). The touchscreen moves the pointer but doesn't click yet. Sound: not proven. **Next: your ten minutes with `xo4-hands`.** Details: [`../docs/XO-4.md`](../docs/XO-4.md). |
 | **One SD card for both** | N88: good on both virtual machines; its kernel runs on the real XO-4. |
-| **Fixes for others** (Linux, Sugar) | One for Linux and eight for Sugar are ready for you to send, one at a time: [`../patches/upstream-drafts/README.md`](../patches/upstream-drafts/README.md). |
+| **Fixes for others** (Linux, Sugar) | One for Linux and nine for Sugar are ready for you to send, one at a time: [`../patches/upstream-drafts/README.md`](../patches/upstream-drafts/README.md). |
 | **Original OS against ours, filmed** | Waits for the bench camera. |
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-31, 09:54 PST: a real bug found in Sugar's Memorize, and cured.** Whoever joined a shared Memorize game saw an empty board. Sugar Labs' newest version has the bug too. One word had to go; tested with two real Memorize windows playing together. Our next image has the cure, and it is number 8 of the Sugar fixes you can send.
 - **12-31, 08:41 PST: Calculate works together on two (virtual) XOs.** One joins the other from the Neighborhood; sums typed on either side appear on both, each in its owner's colour. Next: Memorize, Read, TurtleBlocks.
 - **12-31, 07:49 PST: a perfect night for the XO-4 (K57).** 9 hours and 15 minutes, an activity opened every minute: 556 of 556 opened, no freeze, no new line in the kernel's log, Wi-Fi steady, the system files unchanged.
 - **12-31, 05:52 PST: a false alarm about sharing.** Hermes reported that two virtual XOs no longer see each other. It had looked at the Group screen (F2, friends only) instead of the Neighborhood (F1). The sharing test of Calculate goes on.

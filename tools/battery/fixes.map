@@ -53,6 +53,7 @@ package/telepathy-salut/0001-* | build
 # No test yet
 package/sugar-activity-labyrinth/0001-* | later
 package/sugar-activity-memorize/0001-* | later
+package/sugar-activity-memorize/0002-* | memorize-together
 package/sugar-activity-terminal/0001-* | later
 package/sugar-activity-terminal/0002-* | later
 package/sugar-activity-turtleart/0001-* | later
