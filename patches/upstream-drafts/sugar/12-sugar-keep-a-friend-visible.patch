@@ -1,0 +1,106 @@
+From 08bc2fa5c10228a261113d4b20dfcf9357e33505 Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Thu, 31 Dec 2026 22:54:58 +0000
+Subject: [PATCH] neighborhood: keep a friend visible who shares something
+
+A buddy who shares an activity is shown next to the icon of that
+activity, no longer alone. If the icon cannot be made, the buddy is gone
+from the Neighborhood altogether. That happens in two cases:
+
+- The shared activity has no color. The Neighborhood stops with
+  KeyError: 'color'. Now such an activity is shown in gray.
+- The activity is not installed here. It is ignored, as before, but the
+  buddy now stays visible.
+
+There is also an exception, KeyError with the buddy's key, when a buddy
+leaves the network while sharing.
+
+This change and its description were written with the help of AI coding
+assistants. I have reviewed them.
+---
+ src/jarabe/desktop/meshbox.py    | 28 ++++++++++++++++++++--------
+ src/jarabe/model/neighborhood.py |  6 ++++--
+ 2 files changed, 24 insertions(+), 10 deletions(-)
+
+diff --git a/src/jarabe/desktop/meshbox.py b/src/jarabe/desktop/meshbox.py
+index 0127492..6896b6d 100644
+--- a/src/jarabe/desktop/meshbox.py
++++ b/src/jarabe/desktop/meshbox.py
+@@ -414,10 +414,20 @@ class MeshBox(ViewContainer):
+     def _activity_removed_cb(self, model, activity_model):
+         self._remove_activity(activity_model)
+ 
++    def _is_at_an_activity(self, buddy_model):
++        """Is this buddy shown next to the icon of a shared activity?
++
++        Activities that are not installed here have no icon. A buddy who
++        shares one of them stays visible on their own.
++        """
++        activity_model = buddy_model.props.current_activity
++        return activity_model is not None and \
++            activity_model.activity_id in self._activities
++
+     def _add_buddy(self, buddy_model):
+         buddy_model.connect('notify::current-activity',
+                             self.__buddy_notify_current_activity_cb)
+-        if buddy_model.props.current_activity is not None:
++        if self._is_at_an_activity(buddy_model):
+             return
+         if buddy_model.is_owner():
+             return
+@@ -432,18 +442,17 @@ class MeshBox(ViewContainer):
+ 
+     def _remove_buddy(self, buddy_model):
+         logging.debug('MeshBox._remove_buddy')
+-        icon = self._buddies[buddy_model.props.key]
+-        self.remove(icon)
+-        del self._buddies[buddy_model.props.key]
++        icon = self._buddies.pop(buddy_model.props.key, None)
++        if icon is not None:
++            self.remove(icon)
+ 
+     def __buddy_notify_current_activity_cb(self, buddy_model, pspec):
+         logging.debug('MeshBox.__buddy_notify_current_activity_cb %s',
+                       buddy_model.props.current_activity)
+-        if buddy_model.props.current_activity is None:
+-            if buddy_model.props.key not in self._buddies:
+-                self._add_buddy(buddy_model)
+-        elif buddy_model.props.key in self._buddies:
++        if self._is_at_an_activity(buddy_model):
+             self._remove_buddy(buddy_model)
++        elif buddy_model.props.key not in self._buddies:
++            self._add_buddy(buddy_model)
+ 
+     def _add_activity(self, activity_model):
+         icon = ActivityView(activity_model)
+@@ -455,6 +464,9 @@ class MeshBox(ViewContainer):
+ 
+         self._activities[activity_model.activity_id] = icon
+ 
++        for buddy_model in activity_model.props.current_buddies:
++            self._remove_buddy(buddy_model)
++
+     def _remove_activity(self, activity_model):
+         icon = self._activities[activity_model.activity_id]
+         self.remove(icon)
+diff --git a/src/jarabe/model/neighborhood.py b/src/jarabe/model/neighborhood.py
+index 53bbd4b..aee08ca 100644
+--- a/src/jarabe/model/neighborhood.py
++++ b/src/jarabe/model/neighborhood.py
+@@ -1042,9 +1042,11 @@ class Neighborhood(GObject.GObject):
+         is_new = activity.props.bundle is None
+ 
+         # arrives unicode but we connect with byte_arrays=True - SL #4157
+-        activity.props.color = XoColor(str(properties['color']))
++        # An activity without a color is shown in gray
++        activity.props.color = XoColor(
++            str(properties.get('color', 'insensitive')))
+         activity.props.bundle = bundle
+-        activity.props.name = properties['name']
++        activity.props.name = properties.get('name', '')
+         activity.props.private = properties['private']
+ 
+         if is_new:
+-- 
+2.43.0
+

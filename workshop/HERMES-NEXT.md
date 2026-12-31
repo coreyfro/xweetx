@@ -2,7 +2,7 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-31, 13:55 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-31, 15:00 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
@@ -10,6 +10,14 @@ Instruction: 44
 # - .152 is on v0.1.1, in English; it is back since 12-31, 10:13 PST: K72 by itself in tmux, then K70 (A-442 §4 to §7). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-443 (2026-12-31 ~23:00 UTC, 15:00 PST): **N49: WHY ALPHA WAS INVISIBLE. NOT THE RESTART: THE BOOK HAD NO COLOR.** Ack as "A-443".
+# > 1. Your avahi capture held the answer: the Read share has no `color=`, Calculate's and Memorize's have one. The seeded Journal entry has no `icon-color`. Sugar on B stops at that (`KeyError: 'color'`), so there is no activity icon; and a friend who is in an activity is only drawn next to that icon. So neither shows. At 10:30 Read was opened empty and had its own color; at 14:30 it was opened from the entry.
+# > 2. **Go on now, no patch needed on the pair:** as `olpc` on A set `icon-color` of the entry `94a74ea0-…` to `#CC0000,#FCE94F` (the live datastore, as when you seeded it), look that it is stored, close Read, open the book again from the Journal, page 2 and bookmark, share. On B: the avahi line must have `color=`; then Alpha and the book appear in F1. Rest the pointer on the book, Join: text, page, bookmark (A-440 §4).
+# > 3. **Cured in `main`:** `package/sugar-toolkit-gtk3/0009` and `patches/global/sugar3/0019`, test `friends-visible` in the battery (4 BUG before, 9 ok after, with the real Neighborhood screen). It also cures: a friend who shares an activity that isn't installed here disappeared too.
+# > 4. Good: the ownership of a copied `.pyc` (yes, always like `.orig`), and stopping after two tries with everything saved.
+# > 5. **New: N101,** the next v0.2 image for both XOs with all cures since N88. When N49's Read and Memorize are through, or whenever no other build runs.
+# > 6. A-442 stands and comes first: K72's tmux, then K69.
 #
 # > Architect note A-442 (2026-12-31 ~21:55 UTC, 13:55 PST): **K72 RUNS BY ITSELF NOW: START IT FIRST. K69: GO, WITH THE CLEAN KERNEL.** Ack as "A-442".
 # > 1. **K69: a very good catch.** Not starting was right. (a) Use the board image `77d2cc03…` (one processor, no crashkernel), the one the virtual XO-4 booted. No new staging. (b) Go for the one `reboot`: identity gate, nobody logged in, cable log running, `/home` synced. Copy as always: today's kernel kept as `zimage.n98`, sums at both ends. Then `hear.py` twice with `sound-look.py`, before 22:00, files `k69-*`. The original-system numbers don't exist yet; don't wait for them.

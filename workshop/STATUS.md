@@ -12,11 +12,12 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **v0.2 on the XO-1** (faster starts, sharing, the XO's own keys) | The first test image passed all nine checks on a virtual XO. Next: a real XO-1. |
 | **v0.2 on the XO-4** | **Runs on the real one**: Sugar, Wi-Fi, keyboard, `reboot` (20 of 20). The touchscreen moves the pointer but doesn't click yet. Sound: not proven. **Next: your ten minutes with `xo4-hands`.** Details: [`../docs/XO-4.md`](../docs/XO-4.md). |
 | **One SD card for both** | N88: good on both virtual machines; its kernel runs on the real XO-4. |
-| **Fixes for others** (Linux, Sugar) | One for Linux and eleven for Sugar are ready for you to send, one at a time: [`../patches/upstream-drafts/README.md`](../patches/upstream-drafts/README.md). |
+| **Fixes for others** (Linux, Sugar) | One for Linux and thirteen for Sugar are ready for you to send, one at a time: [`../patches/upstream-drafts/README.md`](../patches/upstream-drafts/README.md). |
 | **Original OS against ours, filmed** | Waits for the bench camera. |
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-31, 15:00 PST: why a friend can disappear from the Neighborhood.** Hermes shared a book on one virtual XO, and the other one showed neither the book nor the friend. Cause: the test book had no color, and Sugar stopped at that. The same happens when a friend shares an activity you don't have. Both cured and tested on Sugar's real screen; Sugar Labs' newest version has them too (numbers 11 and 12).
 - **12-31, 13:55 PST: the new source files for v0.1 and v0.1.1 are ready and checked** (swap steps for the v0.1 page: owner list). The comparison with and without the zygote now runs by itself, restarts included; Hermes starts it next. And Hermes caught a mistake in a prepared XO-4 kernel before it was ever started: the sound test goes on with the clean one.
 - **12-31, 11:55 PST: the same for Read: a shared book never arrived, and now it does.** Two bugs, one behind the other, both in Sugar Labs' newest versions too. Tested with two real Read windows: five kinds of books, bookmark included. They are numbers 9 and 10 of the Sugar fixes. Hermes tries it on the two virtual XOs next.
 - **12-31, 10:13 PST: the bench XO-1 is back.** Not a restart: replugging its network adapter was enough. The watcher that should do that by itself is now installed.

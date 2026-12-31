@@ -1,0 +1,42 @@
+From a93cbde70b5dcf4946da88da04b178fb8e1ee56b Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Thu, 31 Dec 2026 22:54:58 +0000
+Subject: [PATCH] presenceservice: always share an activity with a color
+
+The color of a shared activity comes from its Journal entry. Not every
+entry has one, for example if a program has added it. Then the activity is
+announced without a color, and the Neighborhood of the others shows
+neither the activity nor the one who shares it.
+
+Use the owner's color in that case.
+---
+ src/sugar3/presence/presenceservice.py | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/src/sugar3/presence/presenceservice.py b/src/sugar3/presence/presenceservice.py
+index 6db1b02..b74b7b2 100644
+--- a/src/sugar3/presence/presenceservice.py
++++ b/src/sugar3/presence/presenceservice.py
+@@ -25,6 +25,7 @@ import dbus
+ import dbus.exceptions
+ from dbus import PROPERTIES_IFACE
+ 
++from sugar3.profile import get_color
+ from sugar3.presence.buddy import Buddy, Owner
+ from sugar3.presence.activity import Activity
+ from sugar3.presence.connectionmanager import get_connection_manager
+@@ -201,7 +202,10 @@ class PresenceService(GObject.GObject):
+             properties['name'] = activity.metadata.get('title', None)
+ 
+         if 'color' not in properties:
+-            properties['color'] = activity.metadata.get('icon-color', None)
++            # Not every Journal entry has a color. Without one, the others
++            # could not show this activity.
++            properties['color'] = activity.metadata.get('icon-color') or \
++                get_color().to_string()
+ 
+         properties['private'] = private
+ 
+-- 
+2.43.0
+

@@ -1,6 +1,6 @@
-# Eleven small fixes for Sugar
+# Thirteen small fixes for Sugar
 
-All checked on 2026-12-29 (numbers 8 to 10 on 12-31) against the newest code of each project: the bug is still there, and the patch fixes it.
+All checked on 2026-12-29 (numbers 8 to 12 on 12-31) against the newest code of each project: the bug is still there, and the patch fixes it.
 `python3 test-fixes.py FOLDER` shows each one, before and after; it needs neither Sugar nor a screen.
 
 | | Goes to (github.com/sugarlabs/…) | In one sentence |
@@ -15,9 +15,13 @@ All checked on 2026-12-29 (numbers 8 to 10 on 12-31) against the newest code of 
 | 8 | `memorize-activity` | Whoever joins a shared game sees an empty board. |
 | 9 | `read-activity` | Whoever joins a shared book never gets it: "Receiving book..." stays. |
 | 10 | `sugar-toolkit-gtk3` | The same book, one step later: the download needs a module that nobody loaded. |
+| 11 | `sugar-toolkit-gtk3` | A book or other entry without a color is shared so that nobody else can show it. |
+| 12 | `sugar` | A friend who shares such an entry, or an activity you don't have, disappears from your Neighborhood. |
 
 For a shared book to arrive, Read needs 1, 9 and 10 together. `tools/qol/test-read-sharing.py` sends real books from one Read window to another: none
 arrives before, all five do after (texts, a PDF, a name with an accent).
+
+11 and 12 belong together; either one helps alone. `tools/qol/test-neighborhood-shares.py` shows both on the real Neighborhood screen.
 
 7 was tested here with Python 3.14.6 on TurtleArt's own functions (stops before, works after, also with 3.13). A longer version drew on our XO-1 image. Exporting a program as Python code
 may still fail in another place (`starargs`, gone since Python 3.5); this patch doesn't touch that.

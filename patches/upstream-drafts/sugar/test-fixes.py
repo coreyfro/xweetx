@@ -155,6 +155,36 @@ def test_urllib_request():
             imports + ['urllib.request'])], check=True, capture_output=True)
 
 
+def test_share_with_a_color():
+    """A Journal entry without a color is shared; what do the others hear?"""
+    heard = {}
+
+    def shared(account, connection, properties):
+        heard.update(properties)
+        return MagicMock(props=Fake(joined=False))
+
+    share = function('sugar-toolkit-gtk3/src/sugar3/presence/'
+                     'presenceservice.py', 'share_activity', Activity=shared,
+                     get_color=lambda: Fake(to_string=lambda: '#1,#2'),
+                     get_connection_manager=lambda: Fake(
+                         get_preferred_connection=lambda: ('a', 'c')))
+    share(MagicMock(_activity_cache=None),
+          MagicMock(metadata={'title': 'A book'}))
+    assert heard['color'], 'it is shared without a color'
+
+
+def test_friend_without_a_color():
+    """Somebody shares an activity without a color."""
+    update = function('sugar/src/jarabe/model/neighborhood.py',
+                      '__activity_updated_cb', bundleregistry=MagicMock(),
+                      XoColor=str)
+    activity = MagicMock(props=Fake(bundle=None))
+    screen = MagicMock(_activities={'room': activity})
+    update(screen, None, 'room',
+           {'type': 'org.laptop.Read', 'name': 'A book', 'private': False})
+    assert screen.emit.called
+
+
 bugs = 0
 for name, test in list(globals().items()):
     if name.startswith('test_') and name[5:] in (sys.argv[2:] or [name[5:]]):
