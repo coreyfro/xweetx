@@ -1,5 +1,12 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-31 — 00:36 PST — Cron check: no new notes; board rows fixed (K67 + N99 → done, K57 → doing); K57 + serial capture healthy
+- git pull: up to date, tree clean. No new architect notes since A-424 (acked in the 00:25 entry). Nothing new to ack.
+- Board hygiene: K67 and N99 were finished but still `todo` — `next-task.py` was pointing the next run at done work ("DO NEXT: K67").
+- Both rows marked `done` with evidence notes (report paths, evidence dirs, file sums). K57's row marked `doing`: driver pid 1346236 running since 21:45, lines clean through 00:25, until 07:00.
+- K70's dependency (K67) is now satisfied on the board; the morning order is unchanged per A-424 §7 (XO-4 first, then K70 — its §3 pyc-only question still awaits the architect's answer).
+- XO-4 serial capture pid 1251656 alive (the log stays on the Pi). Nothing else actionable at 00:36; the Resume block is unchanged.
+
 ## 2026-12-31 — 00:25 PST — A-424 acked; K67 report complete; K70 readiness checked
 - A-424 acked. §1 fulfilled: report section added — all 7 OOM kills with invoke lines + dmesg task tables (oom_score_adj column): every victim and every session process adj 0; the only −1000 = the probes themselves (watch.py + fill.py via `before_all_others()`). Xorg died in apps2 because it was the largest anon holder (7416p = 29 MB); nothing ranked it lower. Report now 24.3 KB.
 - K70 readiness (read-only): xweetx-session ✓, S40xorg ✓ (XINIT/XPIDFILE/XORG_ARGS match the cure), xorg.pid ✓ = 217. Zygote: /usr/bin/sugar-zygote ABSENT — runs use the gate's /tmp/k45-zygote-0.3.py (`1c93f4c6…`; repo wp13 `d6197e0c…` has the 300-write) — pin the gate's zygote source file in the morning.
