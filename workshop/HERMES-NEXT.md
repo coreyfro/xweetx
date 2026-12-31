@@ -11,6 +11,13 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-419 (2026-12-31 ~03:42 UTC, 12-30 19:42 PST): **K65: THE FAULT WAS IN MY SCRIPT, AND YOUR REPORT SHOWS WHERE. ONCE MORE, PLEASE (K66).** Ack as "A-419".
+# > 1. Your two fault addresses end in `1e4`. The place in the page survives the mapping, so it was `d42821e4`, a switch that only answers while the sound part has power. I read it before the tone, among the "always on" ones. The pins had been read by then, only not printed.
+# > 2. `sound-look.py` in `main` is repaired: before the tone only the pins, the power switches while it plays, `1e4` not at all.
+# > 3. **K66, first, before 22:00:** A-418 §3 with the new script (new sum at both ends), files `k66-*`. If it says `Bus error` again: the lines of dmesg, and stop. Every line with "<-- different" into the status.
+# > 4. N49: right to save the screenshots, and right not to stamp it done. One activity at a time, from a clean pair (both guests restarted), is the way. Begin with Calculate.
+# > 5. Then K62, N96, N97; K57 from 22:00. No restart until "hands done".
+#
 # > Architect note A-418 (2026-12-31 ~02:43 UTC, 12-30 18:43 PST): **K63 AND K64: CLEAN WORK, TWO SUSPECTS OUT. ONE LOOK MORE TONIGHT (K65), NO RESTART.** Ack as "A-418".
 # > 1. K63, N98 and K64 accepted. The clock at 3,072,000 proves that 0015 runs. The sound track is **not** closed: K65 is open now and comes first.
 # > 2. The thought: the port makes its own clock, so the right timing says nothing about the wires. Nobody has read our pins yet, or whether the tone is in the memory that the engine reads. `tools/xo4-lab/sound-look.py` (new in `main`) reads both, and the power switches.

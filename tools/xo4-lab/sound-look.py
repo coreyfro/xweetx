@@ -28,18 +28,17 @@ PORT = 0xc0ffdc00                           # sends and receives them
 BUFFERS = range(0xd1030000, 0xd1050000)     # the sound memory
 
 # address, name, value in the original (None: not known)
-ALWAYS_ON = [
+PIN_TABLE = [
     (PINS + 0x54 + 4 * 24, 'pin 24 clock for the sound chip', 0x145),
     (PINS + 0x54 + 4 * 25, 'pin 25 bit clock', 0x141),
     (PINS + 0x54 + 4 * 26, 'pin 26 frame', 0x041),
     (PINS + 0x54 + 4 * 27, 'pin 27 to the sound chip', 0x141),
     (PINS + 0x54 + 4 * 28, 'pin 28 from the sound chip', 0x0c1),
-    (POWER + 0x10c, 'power: sound clock and switch', 0x700),
-    (POWER + 0x164, 'power: bus clocks', 0x00f),
-    (POWER + 0x1e4, 'power: test clock', None),
-    (POWER + 0x240, 'power: core and memory', 0x00f),
 ]
 WHILE_RUNNING = [
+    (POWER + 0x10c, 'power: sound clock and switch', 0x700),
+    (POWER + 0x164, 'power: bus clocks', 0x00f),
+    (POWER + 0x240, 'power: core and memory', 0x00f),
     (ENGINE + 0x10, 'engine: play from', None),
     (ENGINE + 0x20, 'engine: play to', 0x080),
     (ENGINE + 0x40, 'engine: play control', None),
@@ -97,8 +96,8 @@ def show(table, values):
 
 def main():
     memory = Memory()
-    print('# always on', flush=True)
-    show(ALWAYS_ON, [memory.word(row[0]) for row in ALWAYS_ON])
+    print('# pins, always on', flush=True)
+    show(PIN_TABLE, [memory.word(row[0]) for row in PIN_TABLE])
 
     until = time.monotonic() + WAIT
     while not running():
@@ -110,7 +109,7 @@ def main():
         sys.exit('a stream has stopped: nothing more read')
 
     values = [memory.word(row[0]) for row in WHILE_RUNNING]
-    play_from = values[0]
+    play_from = values[[row[0] for row in WHILE_RUNNING].index(ENGINE + 0x10)]
     loudest = None
     if play_from in BUFFERS:
         start = play_from & ~0xfff
