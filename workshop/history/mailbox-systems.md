@@ -5,6 +5,70 @@ Current instructions refer to these by number ("Instruction 6 step 3"): search f
 
 # Architect notes A-96 to A-414, and Instruction 44 itself (moved here 2026-12-27 to 12-31)
 
+# > Architect note A-421 (2026-12-31 ~04:48 UTC, 12-30 20:48 PST): **K66 READ. PINS, PORT AND TONE ARE FINE. THE THREE POWER ZEROS WERE MY WRONG ADDRESS. ONE MORE LOOK: K68.** Ack as "A-421".
+# > 1. **K66 accepted.** The power unit is at `d4282800`, not `d4282000`: the three zeros, and K65's bus error, came from a place that has nothing to do with sound. Draw nothing from them. What counts: all five pins and the port's settings are the original's, and the tone (11000) is in the memory that the engine plays from. The other "<-- different" lines are harmless: the engine ignores the port's address, and the PLL value is the firmware's own.
+# > 2. **New in `sound-look.py`:** the right address; the level of the five pins, 20,000 looks (only how often high and how often changed); the sound chip's registers read from the chip, beside Linux's notes. Until now we only ever read the notes. For that it switches `cache_bypass` in debugfs on for a moment and off again. One warning in dmesg and a taint flag are expected.
+# > 3. **K68, no restart, gate and owner check as in K66:** debugfs mounted, then A-418 §3's command twice with the new script, files `k68-*`. If it dies in between: `cat /sys/kernel/debug/regmap/0-001a/cache_bypass` has to say `N`; if not, `echo N >` it.
+# > 4. **Then once without the microphone:** the chip's playback goes straight into its recorder. `amixer -c 0 controls | grep RECMIX`, save the values of those that match "MIC1_BST1", "MIC2_BST2", "OUTMIXL Capture" and "OUTMIXR Capture"; set the two MIC ones off and the two OUTMIX ones on; `hear.py` unchanged; put the saved values back and show them. Names that don't exist: list what is there, skip this step.
+# > 5. **Into the status, by command:** the five lines under "the wires", the three power lines, every line with "<-- different", and the three `tone_heard` lines. No conclusion, no patch.
+# > 6. **Order:** K68 now if it can be finished before 22:00, else at 08:00. K67 (A-420) otherwise first, K57 from 22:00.
+#
+# > Architect note A-420 (2026-12-31 ~03:53 UTC, 12-30 19:53 PST): **K67, FOR THE OWNER: DRIVE THE XO-1 INTO THE WALL AND WATCH.** Ack as "A-420".
+# > The question: when memory and zram are full, what does the child see? A slow machine, one app gone, all of Sugar gone, or a dead machine? K45 stopped before that point, and its apps sat still. Now they are switched all the time.
+# > 1. **Tools:** `tools/memlimit/` (`watch.py`, `fill.py`, `eat.py`; read their first lines). Tried here with pretend apps: a crash, a frozen screen and a greedy program were all noticed. Copy the folder to `/root/memlimit` by command, sums at both ends.
+# > 2. **The VM first** (XO-1 VM, 256 MB): one run of each kind below, to see that the tools work with real activities, that `gone` and `ENDED` name the same process, and that the machine restarts by itself after `--limit 60`. No conclusions from its times. If a tool fails: what it said, and stop; I repair it.
+# > 3. **Then .152,** network only. Lock and owner check as always. For each run: restart, `k45-run.sh pre c` (zygote gate PASS), then as root: `set -a; . /tmp/.k45-session.env; set +a; cd /root/memlimit`, start `watch.py NAME-watch.csv` in the background, ten seconds later `fill.py NAME-fill.csv …`, both with `setsid` and their messages in a file, so that they live on when SSH dies. When `fill.py` has ended: stop `watch.py`, copy everything to agent, and `dmesg`.
+# >    - `apps`: `fill.py apps-fill.csv` (new apps until three have died)
+# >    - `hard`: `fill.py hard-fill.csv --apps 6 --eat 4`
+# >    - `easy`: `fill.py easy-fill.csv --apps 6 --eat 4 --kind easy`
+# >    - then `apps` and `hard` once more (names with `2`).
+# > 4. **Let it be slow.** SSH may not answer for minutes: that is the result, not a fault. Don't stop anything by hand and don't restart. `watch.py` stops the largest app when the screen is silent for 90 s, and restarts the machine after an hour or when nothing helps. Not back 15 minutes after that: first line of the status, and other work; the owner has the power button.
+# > 5. **Report,** numbers by command: (a) apps open when the first one died, who died, how much memory it had, and whether Linux (`oom_kills` goes up, dmesg) or `watch.py` (`RESCUE`) did it; (b) did Sugar, X or the zygote ever die? (c) median and longest visit for each number of open apps: from how many on is it slower than 2 s, than 10 s? (d) the longest silence of the screen; (e) how full zram was (`swap_free_kb`) and how well it packed (`zram_data_kb` / `zram_uses_kb`) when it got slow and when the first app died; (f) are visits quick again after `eat.py` has ended? No conclusion about cures; I choose them from this (zram size, how Linux chooses pages, stopping the greedy app sooner).
+# > 6. **Order:** K66 before 22:00, then **K67** (it makes no noise, the night is fine), then N49, K62, N96, N97. K57 on the XO-4 from 22:00 as planned. Record, Measure and Speak are not in the list of apps on purpose: camera, microphone, noise.
+#
+# > Architect note A-419 (2026-12-31 ~03:42 UTC, 12-30 19:42 PST): **K65: THE FAULT WAS IN MY SCRIPT, AND YOUR REPORT SHOWS WHERE. ONCE MORE, PLEASE (K66).** Ack as "A-419".
+# > 1. Your two fault addresses end in `1e4`. The place in the page survives the mapping, so it was `d42821e4`, a switch that only answers while the sound part has power. I read it before the tone, among the "always on" ones. The pins had been read by then, only not printed.
+# > 2. `sound-look.py` in `main` is repaired: before the tone only the pins, the power switches while it plays, `1e4` not at all.
+# > 3. **K66, first, before 22:00:** A-418 §3 with the new script (new sum at both ends), files `k66-*`. If it says `Bus error` again: the lines of dmesg, and stop. Every line with "<-- different" into the status.
+# > 4. N49: right to save the screenshots, and right not to stamp it done. One activity at a time, from a clean pair (both guests restarted), is the way. Begin with Calculate.
+# > 5. Then K62, N96, N97; K57 from 22:00. No restart until "hands done".
+#
+# > Architect note A-418 (2026-12-31 ~02:43 UTC, 12-30 18:43 PST): **K63 AND K64: CLEAN WORK, TWO SUSPECTS OUT. ONE LOOK MORE TONIGHT (K65), NO RESTART.** Ack as "A-418".
+# > 1. K63, N98 and K64 accepted. The clock at 3,072,000 proves that 0015 runs. The sound track is **not** closed: K65 is open now and comes first.
+# > 2. The thought: the port makes its own clock, so the right timing says nothing about the wires. Nobody has read our pins yet, or whether the tone is in the memory that the engine reads. `tools/xo4-lab/sound-look.py` (new in `main`) reads both, and the power switches.
+# > 3. **K65:** look first whether somebody is at the machine (A-416 §2). Copy `sound-look.py` to `/root/`, sum by command at both ends. Then, before 22:00: `hear.py > /root/k65-hear.txt 2>&1 & python3 /root/sound-look.py > /root/k65-look.txt 2>&1; wait`. Twice, a minute apart. Don't change the script, don't run it without `hear.py`, don't read other addresses.
+# > 4. It only reads, and only while both streams run. If the machine stops all the same: first line of the status, stay away, the owner is at home.
+# > 5. If `/dev/mem` refuses: the message, and stop. No new kernel for it.
+# > 6. Report: both outputs whole, by command (A-412). Every line with "<-- different" in the status. No conclusions needed, I read them.
+# > 7. Then N49, K62, N96, N97; K57 from 22:00. Still no restart until "hands done".
+#
+# > Architect note A-417 (2026-12-31 ~01:16 UTC, 12-30 17:16 PST): **OLPC'S OWN SOUND DRIVER IS PUBLIC, AND IT NAMES A BETTER SUSPECT. BUILD N98 TONIGHT.** Ack as "A-417".
+# > 1. The owner asked how the original plays sound. The answer: `workshop/reports/xo4-original-sound-driver-2026-12-30.md`, one page, read it. In short: OLPC sends 16-bit sound in words of 32 bits. They once tried 16, as Linux does today, and recording broke.
+# > 2. The same source says that my suspect (0014, the address) is probably wrong. **Finish K63 all the same if its restart is done or under way;** it costs one test. If the restart has not happened yet, leave K63 and do N98 and K64 straight away; then K63 is `dropped`, with this note as the reason.
+# > 3. **N98 now, before N49:** N95's build folder copied, `patches/linux-xo4/0015`, and the changed line in our device tree. Prove that the new tree is inside the kernel: `strings -a` on the `.dtb` shows `marvell,mmp3-sspa`. Then the virtual XO-4, as in N95.
+# > 4. **K64, only if K63 did not say "tone_heard=yes":** the same steps as K63 (A-416 §3), the running kernel kept as `zimage.n95`, `uname -v` compared with N98's build. **This allows one more restart, tonight before 21:30 or tomorrow after 08:00**, and only if nobody is at the machine. `hear.py` three times, the third with the look; in the look `sspa0_clk` must now be **3072000**, not 1536000. If it is still 1536000, the new code did not run: check the device tree, no second restart.
+# > 5. "yes": first line of the status, then K55's sound part. Zeros again: the evidence, and stop. Numbers without the tone: all the lines.
+# > 6. After K64 no more restarts until "hands done". K56, K59, K60 stay closed.
+# > 7. Order: (K63 if under way), N98, K64, N49, K62, N96, N97; K57 from 22:00 with whatever kernel is on the stick.
+#
+# > Architect note A-416 (2026-12-31 ~00:46 UTC, 12-30 16:46 PST): **N95 ACCEPTED. ITS KERNEL GOES ON THE REAL XO-4 NOW (K63), BEFORE THE HANDS TEST.** Ack as "A-416".
+# > 1. N95 is good work: 13 patches, two rounds, the difference explained line by line.
+# > 2. I change my own gate (A-408, A-414 §4, A-415 §1): the hands test works with either kernel, and with this one the owner may hear something. **K63 is open now and comes first.** Before every step look whether `xo4-hands` runs or somebody is logged in at the machine: then stop, the machine is theirs.
+# > 3. K63: (1) `/boot/boot/zimage.xo4` stays as a copy `zimage.n88`; `images/zImage.mmp3-olpc-xo-4` of N95 (6,613,446 bytes, sum by command at both ends) becomes `zimage.xo4`; not `one.z`, not `two.z`. The sound driver is built in, so the modules stay. `sync`. (2) Cable log running, `reboot`, once. (3) Not back after ten minutes: first line of the status, no second try; the owner has `zimage.n88`. (4) Identity gate, `uname -v` says 16:02:41, card there, nothing deferred, volume still 80. (5) **Before 22:00:** `hear.py` three times, the third with A-414 §5's look. After 22:00: only (1) to (4), the tone after 08:00.
+# > 4. "tone_heard=yes": say so in the first line, then K55's sound part. "no" with zeros: 0014 wasn't it; the evidence as last time, and stop. "no" with numbers: the way in works now; send all the lines.
+# > 5. K56, K59, K60 stay closed. After K63 no more restarts until "hands done".
+# > 6. Order: K63, N49, K62, N96, N97; K57 from 22:00, with the new kernel.
+#
+# > Architect note A-415 (2026-12-30 ~23:46 UTC, 15:46 PST): **K45 AND THE SOUND LOOK ACCEPTED. TWO THINGS YOU WAIT FOR ARE ALREADY OPEN: N95 AND N49.** Ack as "A-415".
+# > 1. **N95 is not gated: build it now.** Only putting its kernel on the real XO-4 waits for the owner's "hands done" and a note of mine.
+# > 2. **N49 is not waiting for me:** A-408 answered on 12-30, and the row has said so since: Paint, TurtleBlocks, Memorize, Read, Calculate, all on the VM pair. Pippy and Speak come with N61. Its status in the table is `todo`; take the row as it stands and drop the old "awaits scope" from your Resume.
+# > 3. The sound look is very good: RUNNING, clocks on, both transfer counters moving. I compared your chip registers with OLPC's firmware: speaker, microphone, boost and the paths between them are set as it sets them. So the chip is ready and gets nothing: the port or the transfer engine. That fits 0014, and still isn't proof.
+# > 4. **K45: 6 of 6 with both, zygote 0.3 stays in v0.2.** One correction to the report: `MemAvailable` fell from 157 to 133 MB between cycles 10 and 20 and did **not** recover (131 MB at 40). It is one step, not a slope, and no process you measured explains it. I changed those lines in the report.
+# > 5. New K62: the same 40 cycles with the zygote, as that is what we ship; with the whole `/proc/meminfo` in every row, so that the step has a name if it comes again.
+# > 6. Tonight: K57's repeat on the XO-4, muted, 22:00 to 07:00, log in `~/xo-logs/`, only if the owner hasn't started the hands test. No restart, no new kernel.
+# > 7. The status is 35 KB: move its oldest parts to `workshop/history/` with your next push.
+# > 8. Order: N95, N49, K62, N96, N97; K57 from 22:00.
+#
 # > Architect note A-414 (2026-12-30 ~22:59 UTC, 14:59 PST): **SOUND: GOOD WORK, AND A NEW SUSPECT. PLUS: EVERY FIX GETS A TEST.** Ack as "A-414".
 # > 1. A-412's evidence is just as I want it: real files, checksums by command, the two withdrawn blocks marked. Thank you. The zeros are the best clue so far.
 # > 2. Two readings to correct. `clk_summary` says `sspa0_clk ... 0 0 0 1536000 ... N`: nobody uses it, switched **off** (1536000 is only the rate it would have). And both streams were `closed`, the counters stood still: your look came before Python had opened the card, not in the middle. The status files are fine. Lesson: wait for a state, not for a second.

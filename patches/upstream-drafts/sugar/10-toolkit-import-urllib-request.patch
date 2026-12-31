@@ -1,0 +1,47 @@
+From 8f927dc7a5c1fdf36335b7d9b973f29457a18cbb Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Thu, 31 Dec 2026 19:51:11 +0000
+Subject: [PATCH] Import urllib.request where it is used
+
+In Python 3, "import urllib" alone does not load urllib.request. The
+download of a shared book in Read stops with
+
+  AttributeError: module 'urllib' has no attribute 'request'
+
+unless another module happens to have loaded it. The same is true for
+the start page of a content bundle.
+
+This change and its description were written with the help of AI coding
+assistants. I have reviewed them.
+---
+ src/sugar3/bundle/contentbundle.py | 2 +-
+ src/sugar3/network.py              | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/src/sugar3/bundle/contentbundle.py b/src/sugar3/bundle/contentbundle.py
+index d398162..08ffc17 100644
+--- a/src/sugar3/bundle/contentbundle.py
++++ b/src/sugar3/bundle/contentbundle.py
+@@ -21,7 +21,7 @@
+ UNSTABLE.
+ """
+ 
+-import urllib
++import urllib.request
+ from configparser import ConfigParser
+ 
+ import tempfile
+diff --git a/src/sugar3/network.py b/src/sugar3/network.py
+index 592bd7f..4057fa9 100644
+--- a/src/sugar3/network.py
++++ b/src/sugar3/network.py
+@@ -21,7 +21,8 @@ STABLE.
+ 
+ import os
+ import threading
+-import urllib
++import urllib.parse
++import urllib.request
+ import fcntl
+ import tempfile
+ 

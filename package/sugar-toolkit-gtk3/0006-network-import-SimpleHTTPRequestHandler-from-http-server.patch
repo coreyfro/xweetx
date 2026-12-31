@@ -17,7 +17,8 @@ directly.
 A-37 also asked for an audit of the rest of the file for Python 2 leftovers
 (SocketServer, urllib2, ...). Found and verified on target python3.14.5:
 - no SocketServer/urllib2/BaseHTTPServer imports; socketserver and
-  urllib.request/urllib.parse are used correctly (py3 names);
+  urllib.request/urllib.parse are py3 names (but nothing loads
+  urllib.request: patch 0008);
 - urllib.parse.splittype/splithost/splitquery/splitattr (DownloadFile.start,
   filename-suffix guess): deprecated since 3.3 but STILL PRESENT in 3.14
   (checked empirically), so not a failure; left alone to keep this patch

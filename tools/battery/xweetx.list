@@ -24,6 +24,7 @@ fixes | turtle-start      | 1 | 5 | python3 tools/qol/test-move-palettes-startup
 fixes | turtle-python314  | 1 | 5 | uv run --no-project --python 3.14 python tools/qol/test-turtleblocks-ast.py "$BUILD"/sugar-activity-turtleart-*
 fixes | read-broken-file  | 1 | 5 | python3 tools/test-update-toc-guard.py "$BUILD"/sugar-activity-read-*
 fixes | memorize-together | 1 | 5 | xvfb-run -a dbus-run-session -- python3.12 tools/qol/test-memorize-sharing.py "$BUILD"/sugar-activity-memorize-*
+fixes | read-together     | 1 | 5 | xvfb-run -a dbus-run-session -- python3.12 tools/qol/test-read-sharing.py "$BUILD"/sugar-activity-read-* "$BUILD"/sugar-toolkit-gtk3-*/src/sugar3/network.py
 fixes | session-leftovers | 1 | 5 | sh tools/qol/test-session-leftovers.sh
 fixes | session-start     | 1 | 5 | sh scripts/test-xweetx-session.sh
 fixes | one-user-at-a-time| 1 | 5 | sh scripts/test-xo-lock.sh

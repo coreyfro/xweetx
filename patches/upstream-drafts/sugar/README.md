@@ -1,6 +1,6 @@
-# Nine small fixes for Sugar
+# Eleven small fixes for Sugar
 
-All checked on 2026-12-29 (number 8 on 12-31) against the newest code of each project: the bug is still there, and the patch fixes it.
+All checked on 2026-12-29 (numbers 8 to 10 on 12-31) against the newest code of each project: the bug is still there, and the patch fixes it.
 `python3 test-fixes.py FOLDER` shows each one, before and after; it needs neither Sugar nor a screen.
 
 | | Goes to (github.com/sugarlabs/…) | In one sentence |
@@ -13,6 +13,11 @@ All checked on 2026-12-29 (number 8 on 12-31) against the newest code of each pr
 | 6a, 6b | `sugar-toolkit-gtk3`, then `sugar` | The newest OpenSSH can't make the kind of key Sugar asks for, so the first questions come back at every start. |
 | 7 | `turtleart-activity` | With Python 3.14 every program with a number stops at its first block; the turtle doesn't move. **The most important one**, as more systems get Python 3.14. |
 | 8 | `memorize-activity` | Whoever joins a shared game sees an empty board. |
+| 9 | `read-activity` | Whoever joins a shared book never gets it: "Receiving book..." stays. |
+| 10 | `sugar-toolkit-gtk3` | The same book, one step later: the download needs a module that nobody loaded. |
+
+For a shared book to arrive, Read needs 1, 9 and 10 together. `tools/qol/test-read-sharing.py` sends real books from one Read window to another: none
+arrives before, all five do after (texts, a PDF, a name with an accent).
 
 7 was tested here with Python 3.14.6 on TurtleArt's own functions (stops before, works after, also with 3.13). A longer version drew on our XO-1 image. Exporting a program as Python code
 may still fail in another place (`starargs`, gone since Python 3.5); this patch doesn't touch that.

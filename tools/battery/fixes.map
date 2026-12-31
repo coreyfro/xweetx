@@ -21,11 +21,13 @@ package/sugar-toolkit-gtk3/0002-* | build
 package/sugar-toolkit-gtk3/0003-* | first-start
 package/sugar-toolkit-gtk3/0006-* | sugar-fixes
 package/sugar-toolkit-gtk3/0007-* | out-of-memory-xo
+package/sugar-toolkit-gtk3/0008-* | read-together
 package/sugar-activity-calculate/0001-* | nine-activities
 patches/v0.2/sugar-activity-calculate/0002-* | calculate-digits
 package/sugar-activity-turtleart/0002-* | turtle-python314
 patches/v0.2/sugar-activity-turtleart/0003-* | turtle-start
 package/sugar-activity-read/0001-* | read-broken-file
+package/sugar-activity-read/0002-* | read-together
 patches/linux-xo4/0001-*      | ten-restarts
 patches/linux-xo4/0008-*      | sound-wifi-keys
 patches/linux-xo4/0009-*      | sound-wifi-keys

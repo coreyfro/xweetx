@@ -1,0 +1,33 @@
+From 8fa2b5c174af1513bcac841129012c6f0c2a7e39 Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Thu, 31 Dec 2026 19:51:11 +0000
+Subject: [PATCH] Let the second reader get the shared book
+
+When somebody joins a shared book, Read stays at "Receiving book..."
+forever:
+
+  TypeError: unexpected keyword argument 'utf8_strings'
+
+The argument chose between two kinds of text in Python 2. In Python 3
+there is only one kind, and dbus-python refuses the argument.
+
+This change and its description were written with the help of AI coding
+assistants. I have reviewed them.
+---
+ readactivity.py | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/readactivity.py b/readactivity.py
+index f1a2ec1..df92b22 100644
+--- a/readactivity.py
++++ b/readactivity.py
+@@ -898,8 +898,7 @@ class ReadActivity(activity.Activity):
+         addr = iface.AcceptStreamTube(
+             tube_id,
+             TelepathyGLib.SocketAddressType.IPV4,
+-            TelepathyGLib.SocketAccessControl.LOCALHOST, 0,
+-            utf8_strings=True)
++            TelepathyGLib.SocketAccessControl.LOCALHOST, 0)
+         _logger.debug('Accepted stream tube: listening address is %r', addr)
+         # SOCKET_ADDRESS_TYPE_IPV4 is defined to have addresses of type '(sq)'
+         assert isinstance(addr, dbus.Struct)

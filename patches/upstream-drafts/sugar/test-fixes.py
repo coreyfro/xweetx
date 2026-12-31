@@ -4,8 +4,8 @@
     python3 test-fixes.py FOLDER [BUG ...]
 
 FOLDER holds the source of sugar, sugar-toolkit-gtk3, calculate-activity,
-turtleart-activity and memorize-activity, each in a folder of that name. No Sugar and no screen are
-needed: the test takes single functions out of the source and calls them with
+turtleart-activity, memorize-activity and read-activity, each in a folder of
+that name. No Sugar and no screen are needed: the test takes single functions out of the source and calls them with
 simple stand-ins. One line per bug: "ok" or "BUG" and what went wrong.
 Exit status: 0 if there is no bug. With names of bugs, only those are tried.
 """
@@ -124,6 +124,35 @@ def test_second_player():
     model = Fake(data={}, read=lambda name: zipfile.ZipFile(name).close())
     receive(Fake(game=Fake(model=model, load_remote=MagicMock())),
             'demo', [], {'game_file': '/home/alpha/addition.zip'}, None)
+
+
+def test_second_reader():
+    """The joining side of Read asks where the shared book is."""
+    def accept(*args, **kwargs):    # as dbus-python does in Python 3
+        if 'utf8_strings' in kwargs:
+            raise TypeError("unexpected keyword argument 'utf8_strings'")
+        return Struct(('127.0.0.1', 8080))
+
+    class Struct(tuple):
+        pass
+
+    ask = function('read-activity/readactivity.py', '_get_connection_params',
+                   TelepathyGLib=MagicMock(), _logger=logging,
+                   dbus=Fake(Struct=Struct))
+    tubes = MagicMock()
+    tubes.__getitem__.return_value.AcceptStreamTube = accept
+    room = Fake(telepathy_tubes_chan=tubes)
+    assert ask(Fake(shared_activity=room), 1) == ('127.0.0.1', 8080)
+
+
+def test_urllib_request():
+    """The imports of a file load what the file uses."""
+    for name in 'network.py', 'bundle/contentbundle.py':
+        path = 'sugar-toolkit-gtk3/src/sugar3/' + name
+        imports = [line for line in source(path).splitlines()
+                   if line.startswith('import urllib')]
+        subprocess.run([sys.executable, '-S', '-c', '\n'.join(
+            imports + ['urllib.request'])], check=True, capture_output=True)
 
 
 bugs = 0
