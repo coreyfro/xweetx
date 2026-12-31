@@ -74,3 +74,13 @@ So the MMP3 seems to ignore the address, as the comment in Linux says. 0014 does
 
 So everything we can set on the processor's side looks right. Open: whether the wires really move, and whether the
 sound chip holds what Linux thinks it holds. All chip registers so far were Linux's own notes. K68 asks both.
+
+## K68, 21:47 PST
+
+- The sound chip holds exactly what Linux's notes say: 50 of 50 registers.
+- Its own playback fed into its recorder, without the microphone: still exact zeros. So speaker and microphone are not
+  the reason.
+- The five pins read "never high". That may only mean that the register doesn't show pins in a special function:
+  `original-sound.py` asks the same under the original system, where sound works.
+- The power switch: 0x712, the original 0x700. The two extra bits (1 and 4) come from the clock gate of the MMP2.
+  `patches/linux-xo4/0016` leaves them alone; K69 tries it.

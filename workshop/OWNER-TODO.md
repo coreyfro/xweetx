@@ -19,6 +19,15 @@ you check.
 
 Used .152 for this? Put its own card back afterwards.
 
+**XO-4 sound under the original system (your idea, about 10 minutes).** At the XO-4, our stick is in:
+
+1. Shut down from Sugar's menu. Pull our USB stick. Switch on: the original starts.
+2. **Your own test:** open Record, record yourself for a moment, play it back. Do you hear yourself?
+3. When Home is up, plug our stick back in. Open Terminal, type `su` and Enter.
+4. `python /run/media/*/XOBOOT/original-sound.py` (a tone for eight seconds, numbers on the screen)
+5. Shut down from the menu, **leave the stick in**, switch on: our system starts again and Hermes fetches the numbers.
+6. Tell Claude: did you hear yourself? Did you hear the tone?
+
 **No hurry: a look at the bench camera.** Since 12-28 its pictures are black: lens covered, or turned away? The films of the original against ours (K47) wait for it.
 
 ## One word from you
