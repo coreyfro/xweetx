@@ -55,7 +55,7 @@ pids=$(for p in /proc/[0-9]*; do
 echo "free $(awk '/MemAvailable/ {print int($2 / 1024)}' /proc/meminfo)"
 echo "load $(cut -d' ' -f1 /proc/loadavg)"
 echo "battery $(cat /sys/class/power_supply/*/capacity 2>/dev/null | head -n 1)"
-echo "signal $(awk '/mlan0/ {print int($4)}' /proc/net/wireless)"
+echo "signal $(if [ -r /proc/net/wireless ]; then awk '/mlan0/ {print int($4)}' /proc/net/wireless; else iw dev mlan0 link 2>/dev/null | awk '/signal:/ {print $2}'; fi)"
 echo "flush $(dmesg | grep -c 'Flush failed')"
 echo "oops $(dmesg | grep -c -E 'Oops|BUG:|WARNING:|stall')"
 echo "up $(cut -d. -f1 /proc/uptime)"
