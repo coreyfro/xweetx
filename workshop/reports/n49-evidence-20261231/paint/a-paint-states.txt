@@ -1,0 +1,4 @@
+Privado [button] extents=(533,53,53,55)
+  ENABLED=False SHOWING=True VISIBLE=True SENSITIVE=False FOCUSABLE=True ACTIVE=False
+Descripción [button] extents=(480,53,53,55)
+  ENABLED=True SHOWING=True VISIBLE=True SENSITIVE=True FOCUSABLE=True ACTIVE=False
