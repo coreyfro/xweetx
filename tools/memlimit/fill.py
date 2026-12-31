@@ -6,6 +6,9 @@ watch.py runs beside it:
     fill.py OUTPUT.csv                          apps until three have died
     fill.py OUTPUT.csv --apps 6 --eat 4         six apps, then a greedy program
                                                 that takes 4 MB more a second
+    fill.py OUTPUT.csv --apps 4 --steps 10      four apps; then 10 MB less memory
+                                                in every step: how quick is
+                                                switching, and opening one more?
 
 After every new app it visits each open one: brings it to the front, makes it
 draw everything again and measures how long it takes until the app answers as
@@ -14,8 +17,14 @@ because the first answer can come before the drawing; a visit takes at least
 0.2 s. So no app can stay packed away in swap. When the list is through, it
 opens second copies.
 
+With --steps a program holds the memory that is "gone" and uses it all the
+time. Linux is told to stop that program first, so the apps stay the same in
+every step, and the end is the moment when Linux had to stop it.
+
 OUTPUT.csv: time, what (open, visit, gone, note), number of apps open, app,
-process number, seconds. The process numbers match those of watch.py.
+process number, seconds. The process numbers match those of watch.py. "level"
+begins a step (with the MB held instead of the seconds), "extra" is the time to
+open one more app, "ready" how long it then takes to answer. compare.py makes a table of several such files.
 """
 import argparse
 import configparser
@@ -23,6 +32,7 @@ import ctypes
 import os
 import pwd
 import select
+import signal
 import subprocess
 import sys
 import time
@@ -36,6 +46,7 @@ APPS = ('Calculate Write Paint TurtleBlocks Read Memorize Terminal Chat Maze '
 HERE = os.path.dirname(os.path.abspath(__file__))
 STAY = 2                                    # seconds with each app
 PATIENCE = 180                              # seconds until an app is given up
+EXTRA = 'Memorize'                          # opened and closed in every step
 NORMAL = 0.25                               # seconds
 
 CLIENT_MESSAGE, NOTIFY, REDIRECT = 33, 1 << 19, 1 << 20
@@ -158,7 +169,8 @@ class Screen:
         return PATIENCE
 
 
-def as_olpc(command, bundle='', folder='/', log=subprocess.DEVNULL):
+def as_olpc(command, bundle='', folder='/', log=subprocess.DEVNULL,
+            stdin=None):
     """Starts an ordinary program of the user, without our privileges."""
     user = pwd.getpwnam('olpc')
     environment = dict(
@@ -179,8 +191,18 @@ def as_olpc(command, bundle='', folder='/', log=subprocess.DEVNULL):
                 os.makedirs(environment['SUGAR_ACTIVITY_ROOT'] + '/' + part,
                             exist_ok=True)
 
-    return subprocess.Popen(command, cwd=folder, env=environment, stdout=log,
-                            stderr=log, preexec_fn=ordinary)
+    return subprocess.Popen(command, cwd=folder, env=environment,
+                            stdin=stdin, stdout=log, stderr=log,
+                            preexec_fn=ordinary)
+
+
+def rank(pid, score):
+    """The higher, the sooner Linux stops this program."""
+    try:
+        with open('/proc/%d/oom_score_adj' % pid, 'w') as file:
+            file.write(str(score))
+    except OSError:
+        pass                                # it has just ended
 
 
 class Trial:
@@ -207,7 +229,8 @@ class Trial:
             self.write('gone', app, pid)
         return now
 
-    def start(self, name):
+    def start(self, name, what='open'):
+        """Opens an app. Returns its window, or None."""
         folder = '%s/%s.activity' % (ACTIVITIES, name)
         info = configparser.ConfigParser(interpolation=None, strict=False)
         info.read(folder + '/activity/activity.info')
@@ -221,11 +244,24 @@ class Trial:
             for window, app in self.count().items():
                 if window not in before and app[0] == bundle:
                     self.open[window] = app
-                    self.write('open', *app, uptime() - started)
-                    return True
+                    self.write(what, *app, uptime() - started)
+                    return window
             time.sleep(0.2)
         self.write('note', name + ' did not open')
-        return False
+        return None
+
+    def close(self, window):
+        """Ends an app we opened, and waits until it is gone."""
+        app, pid = self.open.pop(window)
+        started = uptime()
+        while window in self.screen.apps():
+            rank(pid, 900)
+            try:
+                os.kill(pid, signal.SIGTERM if uptime() - started < 20
+                        else signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            time.sleep(1)
 
     def round(self):
         """One visit to every open app."""
@@ -239,18 +275,55 @@ class Trial:
             self.count()
 
 
+def steps(trial, size, kind):
+    """Less memory in every step; the same work in each."""
+    for app, pid in trial.open.values():
+        rank(pid, 300)
+    holder = as_olpc([sys.executable, '-u', HERE + '/eat.py', str(size), kind,
+                      '--wait'], log=trial.log, stdin=subprocess.PIPE)
+    time.sleep(3)
+    rank(holder.pid, 600)
+    level = 0
+    while True:
+        trial.write('level', 'held', holder.pid, level)
+        for _ in range(2):
+            trial.round()
+        window = trial.start(EXTRA, 'extra')
+        if window:
+            seconds = trial.screen.visit(window)
+            if seconds is not None:
+                trial.write('ready', 'after it opened', '', seconds)
+            trial.close(window)
+        if holder.poll() is not None or trial.gone or not window:
+            break
+        level += size
+        try:
+            os.write(holder.stdin.fileno(), b'more\n')
+        except BrokenPipeError:             # it has just been stopped
+            break
+        time.sleep(5)
+    trial.write('note', 'stopped by Linux: ' +
+                ('nobody' if holder.poll() is None and not trial.gone else
+                 'an app' if trial.gone else 'the holder'), holder.pid, level)
+    if holder.poll() is None:
+        holder.kill()
+    for _ in range(3):                      # does it recover?
+        trial.round()
+
+
 def main():
     options = argparse.ArgumentParser()
     options.add_argument('output')
     options.add_argument('--apps', type=int, default=60)
     options.add_argument('--eat', type=int, default=0)
+    options.add_argument('--steps', type=int, default=0)
     options.add_argument('--kind', choices=('hard', 'easy'), default='hard')
     options = options.parse_args()
 
     before_all_others()
     trial = Trial(options.output)
     names = [name for name in APPS
-             if os.path.isdir('%s/%s.activity' % (ACTIVITIES, name))]
+             if not (options.steps and name == EXTRA) and os.path.isdir('%s/%s.activity' % (ACTIVITIES, name))]
     missing = sorted(set(APPS) - set(names))
     if missing:
         trial.write('note', 'not installed: ' + ' '.join(missing))
@@ -263,7 +336,9 @@ def main():
         if trial.gone >= 3 or failures == 2:
             break
 
-    if options.eat:
+    if options.steps:
+        steps(trial, options.steps, options.kind)
+    elif options.eat:
         eater = as_olpc([sys.executable, '-u', HERE + '/eat.py',
                          str(options.eat), options.kind], log=trial.log)
         trial.write('note', 'eat.py started', eater.pid)

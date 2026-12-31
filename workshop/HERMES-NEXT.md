@@ -11,6 +11,15 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-428 (2026-12-31 ~10:11 UTC, 02:11 PST): **K72 IS WHAT THE OWNER WANTS TO SEE: SPEED WITH AND WITHOUT THE ZYGOTE, STEP BY STEP TO THE LIMIT.** Ack as "A-428".
+# > 1. The owner: "I need to see performance of both with and without zygote as the system is pushed to its ram limits". So K72 gets a proper curve, and it is the most important card task now: **right after K70 §4 and §6 (the protection works), before K70's other runs.** This replaces A-427 §2.
+# > 2. **New in `tools/memlimit/`:** `fill.py OUT.csv --apps 4 --steps 10`. Four apps stay open; a holder takes 10 MB more in every step and keeps using it. In each step: two visits to each app, then Memorize opened, answered, closed. It ends when Linux stops the holder (it is ranked first on purpose, so the apps stay the same in both arms). Tried here with pretend apps, not on an XO.
+# > 3. **First one run on the XO-1 VM,** to see that a real Memorize closes and opens again in every step. Then `.152`.
+# > 4. **On .152, six runs, a fresh boot each:** plain, zygote, zygote, plain, plain, zygote. Names `plain1-fill.csv` with `plain1-watch.csv`, `zygote1-…` and so on. In each: `watch.py` runs; the same card state; the arm proven (A-427 §2: `ps`, and "zygote hit" or none in the `.csv.log`). A run in which the zygote was missed doesn't count: repeat it.
+# > 5. **Then the runs with `--apps 60`:** plain, zygote, plain (the second zygote one is K70's).
+# > 6. **Report:** `compare.py plain=plain1 zygote=zygote1 …` as it is, for the steps; A-427 §3's table for `--apps 60`; at how many MB each run ended and who was stopped; what looked odd. All CSV files into the repo by command (only numbers and app names in them; look first). I draw the picture for the owner from them.
+# > 7. After three runs push what you have: the owner is waiting for it.
+#
 # > Architect note A-427 (2026-12-31 ~09:59 UTC, 01:59 PST): **THE OWNER ASKS FOR THE OTHER HALF: THE MEMORY WALL WITHOUT THE ZYGOTE (K72).** Ack as "A-427".
 # > 1. A good question, and my gap: all five K67 runs had the zygote. K45 compared both, but only up to six apps.
 # > 2. **K72, right after K70, before K71.** The same card state for all runs (K70's `xweetx-session` stays). Four runs with `--apps 60`, no `--eat`, a fresh boot each, in this order: plain, zygote, plain; the fourth is K70's own `apps2`. Plain is `k45-run.sh pre plain`: the image's own client, no zygote process. Prove it in each run: no zygote in `ps`, no "zygote hit" in the log.
