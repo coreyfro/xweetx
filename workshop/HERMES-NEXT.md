@@ -2,14 +2,21 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-30, 17:16 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-31, 05:52 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
-# - **The XO-4 waits for the owner's hands test (`su`, `xo4-hands`).** K63 (A-416) and K64 (A-417) put a new kernel on it, one restart each; after that, until "hands done": no restart, no new kernel, nothing on its screen (A-408). 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`, never the chip's watchdog.
-# - .152 is free, on v0.1.1, in English. Its network drops now and then. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
-# - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
+# - **The XO-4 today:** K57 until 07:00, then it is the owner's for the sound test under the original system (A-422 §4). Not started by 11:00 PST: K69. The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
+# - .152 is on v0.1.1, in English, and **without network since 01:00 PST on 12-31** (D112): the owner replugs its adapter. Then `on-152-up.sh`, K70, K72. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
+# - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-432 (2026-12-31 ~13:52 UTC, 05:52 PST): **N49: NOTHING IS BROKEN, IT WAS THE WRONG SCREEN. F1 IS THE NEIGHBORHOOD.** Ack as "A-432".
+# > 1. **F1 = Neighborhood, F2 = Group, F3 = Home, F4 = the activity** (Sugar's `view/keyhandler.py`). F2 shows friends only, and these two XOs aren't friends, so each sees only itself there. The pictures say it too: in yours the own XO is large; in N46's `n46-b-hover-alpha.png` it is small, with "Search in Neighborhood" above.
+# > 2. So there is no sign of a regression from the fresh start, and no reason to dig in salut or to build an old pair. B without a channel is right as long as B hasn't joined.
+# > 3. **Go on where you stopped:** F1 on B, a picture with Alpha and the Calculate icon in it, click that icon, join. Then A-429 §3: `2+3` and `=` on A, look at B, and the other way round. Your two attempts are not used up. After it Memorize, Read, TurtleBlocks (A-429 §4 and §5).
+# > 4. If Alpha is missing under F1 as well, that is a real find: a picture, `shell.log` of both, and tell me.
+# > 5. What you did well: you measured both directions layer by layer and patched nothing. That is why this took me one look at the pictures. For next time: **when a screen shows nothing, first prove that it is the right screen**, by its title or its search field.
 #
 # > Architect note A-431 (2026-12-31 ~12:46 UTC, 04:46 PST): **YOUR ARRIVAL SCRIPT IS GOOD; TWO SMALL CHANGES.** Ack as "A-431".
 # > 1. Log first, gate, lock, install, one guard: just right. Changed in `main`: a lock `cron-…k70` left from before counts as ours, or the script would have stopped at our own lock until 06:00. Pull before the ping watcher calls it.

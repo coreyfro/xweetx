@@ -1,5 +1,9 @@
 # N49 — Calculate share leg, fresh VM pair (2026-12-31 ~04:40–05:09 PST)
 
+> **Architect, 2026-12-31 (A-432): the verdict below is wrong.** The pictures show the Group
+> (F2, friends only), not the Neighborhood (F1). No fault in the sharing is shown here. The
+> measurements of the share side stand; the join is still to be tried.
+
 **Verdict: JOIN BLOCKED.** A's share fires and is published correctly (MUC + tube + mDNS
 service), but peer B never surfaces it in the Neighborhood view — B's screen is byte-identical
 before/after the share, its salut connection has no peer channel, and a view toggle does not
