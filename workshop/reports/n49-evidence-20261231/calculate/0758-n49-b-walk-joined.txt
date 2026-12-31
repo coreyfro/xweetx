@@ -1,0 +1,11 @@
+CONNECTION org.freedesktop.Telepathy.Connection.salut.local_xmpp.decca7bf
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.decca7bf/org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/DBusTubeChannel_2_299038835  type=6(DBusTube)  TargetID='30793f70caa69d9c5d1473a2bbd3b5c6b60f7559'
+  ChannelType = dbus.String('org.freedesktop.Telepathy.Channel.Type.DBusTube', variant_level=1)
+  InitiatorHandle = dbus.UInt32(2, variant_level=1)
+  InitiatorID = dbus.String('bf80553e@xo-2', variant_level=1)
+  Interfaces = dbus.Array([dbus.String('org.freedesktop.Telepathy.Channel.Interface.Group'), dbus.String('org.freedesktop.Telepathy.Channel.Interface.Tube')], signature=dbus.Signature('s'), variant_level=1)
+  Requested = dbus.Boolean(False, variant_level=1)
+  TargetHandle = dbus.UInt32(2, variant_level=1)
+  TargetHandleType = dbus.UInt32(2, variant_level=1)
+  TargetID = dbus.String('30793f70caa69d9c5d1473a2bbd3b5c6b60f7559', variant_level=1)
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.decca7bf/org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf/MucTubesChannel2  type=4(Tubes)  TargetID='30793f70caa69d9c5d1473a2bbd3b5c6b60f7559'

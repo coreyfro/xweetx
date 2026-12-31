@@ -1,0 +1,13 @@
+ChannelType = org.freedesktop.Telepathy.Channel.Type.DBusTube
+TargetID = 30793f70caa69d9c5d1473a2bbd3b5c6b60f7559
+Interfaces = ['org.freedesktop.Telepathy.Channel.Interface.Group', 'org.freedesktop.Telepathy.Channel.Interface.Tube']
+Requested = 0
+InitiatorID = bf80553e@xo-2
+GetMembers err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetMembers" with signature "" on interface "org.freedesktop.Telepathy.
+GetLocalPendingMembers err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetLocalPendingMembers" with signature "" on interface "org.freedeskto
+GetRemotePendingMembers err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetRemotePendingMembers" with signature "" on interface "org.freedeskt
+GetSelfHandle err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetSelfHandle" with signature "" on interface "org.freedesktop.Telepat
+GetRequestedProperties err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetRequestedProperties" with signature "" on interface "org.freedeskto
+GetService err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetService" with signature "" on interface "org.freedesktop.Telepathy.
+GetTubeID err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetTubeID" with signature "" on interface "org.freedesktop.Telepathy.C
+GetProperties err: org.freedesktop.DBus.Error.UnknownMethod: Method "GetProperties" with signature "" on interface "org.freedesktop.Telepat
