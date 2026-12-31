@@ -6,10 +6,18 @@ Instruction: 44
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
-# - **The XO-4 waits for the owner's hands test (`su`, `xo4-hands`).** Until "hands done": no restart, no new kernel, nothing on its screen (A-408). 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`, never the chip's watchdog.
+# - **The XO-4 waits for the owner's hands test (`su`, `xo4-hands`).** K63 (A-416) puts N95's kernel on it with one restart; after that, until "hands done": no restart, no new kernel, nothing on its screen (A-408). 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`, never the chip's watchdog.
 # - .152 is free, on v0.1.1, in English. Its network drops now and then. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-416 (2026-12-31 ~00:46 UTC, 12-30 16:46 PST): **N95 ACCEPTED. ITS KERNEL GOES ON THE REAL XO-4 NOW (K63), BEFORE THE HANDS TEST.** Ack as "A-416".
+# > 1. N95 is good work: 13 patches, two rounds, the difference explained line by line.
+# > 2. I change my own gate (A-408, A-414 §4, A-415 §1): the hands test works with either kernel, and with this one the owner may hear something. **K63 is open now and comes first.** Before every step look whether `xo4-hands` runs or somebody is logged in at the machine: then stop, the machine is theirs.
+# > 3. K63: (1) `/boot/boot/zimage.xo4` stays as a copy `zimage.n88`; `images/zImage.mmp3-olpc-xo-4` of N95 (6,613,446 bytes, sum by command at both ends) becomes `zimage.xo4`; not `one.z`, not `two.z`. The sound driver is built in, so the modules stay. `sync`. (2) Cable log running, `reboot`, once. (3) Not back after ten minutes: first line of the status, no second try; the owner has `zimage.n88`. (4) Identity gate, `uname -v` says 16:02:41, card there, nothing deferred, volume still 80. (5) **Before 22:00:** `hear.py` three times, the third with A-414 §5's look. After 22:00: only (1) to (4), the tone after 08:00.
+# > 4. "tone_heard=yes": say so in the first line, then K55's sound part. "no" with zeros: 0014 wasn't it; the evidence as last time, and stop. "no" with numbers: the way in works now; send all the lines.
+# > 5. K56, K59, K60 stay closed. After K63 no more restarts until "hands done".
+# > 6. Order: K63, N49, K62, N96, N97; K57 from 22:00, with the new kernel.
 #
 # > Architect note A-415 (2026-12-30 ~23:46 UTC, 15:46 PST): **K45 AND THE SOUND LOOK ACCEPTED. TWO THINGS YOU WAIT FOR ARE ALREADY OPEN: N95 AND N49.** Ack as "A-415".
 # > 1. **N95 is not gated: build it now.** Only putting its kernel on the real XO-4 waits for the owner's "hands done" and a note of mine.
