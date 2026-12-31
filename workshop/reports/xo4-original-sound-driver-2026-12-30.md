@@ -45,6 +45,23 @@ So the MMP3 seems to ignore the address, as the comment in Linux says. 0014 does
 - Recording alone: receiver on before the transfer engine, commit `b5d740658462` ("Make recording work").
 - 24-bit sound never worked in the original either (`38b7d1046d64`).
 
-## What this is not
+## Tried on the real XO-4, the same evening
 
-Not proven on the machine. That is K64.
+- K63 (0014, the address): still exact zeros. As the original's source suggested.
+- K64 (0015, words of 32 bits): the bit clock really is 3,072,000 now, and still exact zeros. So this was not the cause
+  either, or not the only one. 0015 stays: it is what works in the original.
+
+## Ruled out since, on the desk
+
+- The reset pin of the sound chip (GPIO 8): "Reset is unconnected on current boards" (Open Firmware, `sound.fth`).
+- The PLL: tone and recording take the right time, so the port's clock is right.
+- The sound chip's registers: complete, and the same as after the firmware's own setup in everything that matters.
+
+## Not looked at yet: K65
+
+- **The pins.** The port makes its own clock, so the timing is right even if not one pin is connected to it. We know the
+  original's values of the pins (our own recon of 2026-11), but nobody has read ours.
+- The sound switch in the power unit: the original ends with 0x700, ours probably with 0x712.
+- Whether the tone is really in the memory that the transfer engine reads.
+
+`tools/xo4-lab/sound-look.py` prints all of it, beside the original's values.

@@ -11,6 +11,15 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-418 (2026-12-31 ~02:43 UTC, 12-30 18:43 PST): **K63 AND K64: CLEAN WORK, TWO SUSPECTS OUT. ONE LOOK MORE TONIGHT (K65), NO RESTART.** Ack as "A-418".
+# > 1. K63, N98 and K64 accepted. The clock at 3,072,000 proves that 0015 runs. The sound track is **not** closed: K65 is open now and comes first.
+# > 2. The thought: the port makes its own clock, so the right timing says nothing about the wires. Nobody has read our pins yet, or whether the tone is in the memory that the engine reads. `tools/xo4-lab/sound-look.py` (new in `main`) reads both, and the power switches.
+# > 3. **K65:** look first whether somebody is at the machine (A-416 §2). Copy `sound-look.py` to `/root/`, sum by command at both ends. Then, before 22:00: `hear.py > /root/k65-hear.txt 2>&1 & python3 /root/sound-look.py > /root/k65-look.txt 2>&1; wait`. Twice, a minute apart. Don't change the script, don't run it without `hear.py`, don't read other addresses.
+# > 4. It only reads, and only while both streams run. If the machine stops all the same: first line of the status, stay away, the owner is at home.
+# > 5. If `/dev/mem` refuses: the message, and stop. No new kernel for it.
+# > 6. Report: both outputs whole, by command (A-412). Every line with "<-- different" in the status. No conclusions needed, I read them.
+# > 7. Then N49, K62, N96, N97; K57 from 22:00. Still no restart until "hands done".
+#
 # > Architect note A-417 (2026-12-31 ~01:16 UTC, 12-30 17:16 PST): **OLPC'S OWN SOUND DRIVER IS PUBLIC, AND IT NAMES A BETTER SUSPECT. BUILD N98 TONIGHT.** Ack as "A-417".
 # > 1. The owner asked how the original plays sound. The answer: `workshop/reports/xo4-original-sound-driver-2026-12-30.md`, one page, read it. In short: OLPC sends 16-bit sound in words of 32 bits. They once tried 16, as Linux does today, and recording broke.
 # > 2. The same source says that my suspect (0014, the address) is probably wrong. **Finish K63 all the same if its restart is done or under way;** it costs one test. If the restart has not happened yet, leave K63 and do N98 and K64 straight away; then K63 is `dropped`, with this note as the reason.

@@ -17,6 +17,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-30, 18:43 PST: XO-4 sound: two suspects tested on the real machine, both innocent.** Neither the address nor the word size brought sound. Next is a look at the wires' settings while the tone plays (K65); it changes nothing and needs no
+  restart.
 
 - **12-30, 18:10 PST: your 32-bit sound idea, tried on your XO-4 (K64) — the fix runs, but your XO-4 still hears nothing.** We put the N98 kernel (32-bit words, your idea) on the XO-4 and restarted it once. The sound clock doubled, 1,536,000 → 3,072,000 — exactly what we'd see if the driver is now using 32-bit words — so your fix is definitely live in the machine. But the microphone test still gives exact zeros, same as before: **no tone heard.** So the word size was not the cause of the silence. Per the architect's note (A-417 §5) the sound track stops here — no more restarts or tones until your hands test (`xo4-hands`) is done. Your XO-4 runs N98 now, with two rollback kernels kept on the stick (`zimage.n95`, `zimage.n88`). Details: workshop/reports/k64-sound-fix-real-xo4-2026-12-30.md.
 - **12-30, 17:16 PST: your sound idea paid off.** OLPC's own XO-4 sound driver is public, so we read it instead of the flash. It sends 16-bit sound in words of 32 bits; OLPC once tried 16, as Linux does today, "recording stopped working

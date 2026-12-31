@@ -11,6 +11,7 @@ Small tools for K52 to K58. All of them check that they run on an XO-4 with our 
 | `rescue.sh` | XO-4 | the safety net: a second kernel waits in memory. When the first one crashes, or a processor hangs, it saves the last words to `/home/crash/` and restarts the machine. No help when the whole chip stands still |
 | `probe.c` | XO-4, built on smarty | processor clock, memory and screen speed, one minute |
 | `hear.py` | XO-4 | plays a tone and listens for it with the built-in microphone. The owner allowed exactly this (12-29); nothing is recorded to a file |
+| `sound-look.py` | XO-4 | run beside `hear.py`: the sound port's pins, power, transfer engine and format while the tone plays, next to what OLPC's own system has there; reading only |
 | `registers.py` | XO-4 | the chip's clock, power and pin settings, reading only; with the owner at home, a wrong address can freeze it |
 | `finger` | XO-4, real or virtual | a pretend touchscreen with the same properties as the real one; taps once at a place (D125) |
 | `xo4-hands` | XO-4, the owner in Terminal | ten minutes that need fingers: keyboard delay, touch, buttons, lid, sound, charger |
