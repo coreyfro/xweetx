@@ -1,0 +1,48 @@
++   eth0 IPv6 30793f70caa69d9c5d1473a2bbd3b5c6b60f7559:bf80553e@xo-2 _olpc-activity1._udp local
++   eth0 IPv6 5e006b38f58b0f6fe832ba032364c8bb26259625:bf80553e@xo-2 _olpc-activity1._udp local
++   eth0 IPv4 30793f70caa69d9c5d1473a2bbd3b5c6b60f7559:bf80553e@xo-2 _olpc-activity1._udp local
++   eth0 IPv4 5e006b38f58b0f6fe832ba032364c8bb26259625:bf80553e@xo-2 _olpc-activity1._udp local
++   eth0 IPv6 bf80553e@xo-2                                 _presence._tcp       local
++   eth0 IPv4 bf80553e@xo-2                                 _presence._tcp       local
++   eth0 IPv4 30793f70caa69d9c5d1473a2bbd3b5c6b60f7559      _clique._udp         local
++   eth0 IPv4 5e006b38f58b0f6fe832ba032364c8bb26259625      _clique._udp         local
+=   eth0 IPv6 30793f70caa69d9c5d1473a2bbd3b5c6b60f7559:bf80553e@xo-2 _olpc-activity1._udp local
+   hostname = [xo-2.local]
+   address = [fe80::5054:ff:fe46:1]
+   port = [0]
+   txt = ["activity-id=30793f70caa69d9c5d1473a2bbd3b5c6b60f7559" "color=#CC0000,#FCE94F" "name=Actividad Calcular" "type=org.laptop.Calculate" "room=30793f70caa69d9c5d1473a2bbd3b5c6b60f7559" "txtvers=0"]
+=   eth0 IPv6 5e006b38f58b0f6fe832ba032364c8bb26259625:bf80553e@xo-2 _olpc-activity1._udp local
+   hostname = [xo-2.local]
+   address = [fe80::5054:ff:fe46:1]
+   port = [0]
+   txt = ["activity-id=5e006b38f58b0f6fe832ba032364c8bb26259625" "color=#CC0000,#FCE94F" "name=Actividad Calcular" "type=org.laptop.Calculate" "room=5e006b38f58b0f6fe832ba032364c8bb26259625" "txtvers=0"]
+=   eth0 IPv4 30793f70caa69d9c5d1473a2bbd3b5c6b60f7559:bf80553e@xo-2 _olpc-activity1._udp local
+   hostname = [xo-2.local]
+   address = [169.254.46.1]
+   port = [0]
+   txt = ["activity-id=30793f70caa69d9c5d1473a2bbd3b5c6b60f7559" "color=#CC0000,#FCE94F" "name=Actividad Calcular" "type=org.laptop.Calculate" "room=30793f70caa69d9c5d1473a2bbd3b5c6b60f7559" "txtvers=0"]
+=   eth0 IPv4 5e006b38f58b0f6fe832ba032364c8bb26259625:bf80553e@xo-2 _olpc-activity1._udp local
+   hostname = [xo-2.local]
+   address = [169.254.46.1]
+   port = [0]
+   txt = ["activity-id=5e006b38f58b0f6fe832ba032364c8bb26259625" "color=#CC0000,#FCE94F" "name=Actividad Calcular" "type=org.laptop.Calculate" "room=5e006b38f58b0f6fe832ba032364c8bb26259625" "txtvers=0"]
+=   eth0 IPv6 bf80553e@xo-2                                 _presence._tcp       local
+   hostname = [xo-2.local]
+   address = [fe80::5054:ff:fe46:1]
+   port = [5298]
+   txt = ["ver=9lCQ5h7/WCRiOzEwFNec7Rx0w7o=" "status=avail" "olpc-current-activity-room=30793f70caa69d9c5d1473a2bbd3b5c6b60f7559" "olpc-current-activity=30793f70caa69d9c5d1473a2bbd3b5c6b60f7559" "last=" "olpc-key-part0=AAAAC3NzaC1lZDI1NTE5AAAAIMkU9rIbbrw1xYbiWzsBxjxX6g8xO8kESM4aTcyw4UFY n46-a@vm" "txtvers=1" "node=http://telepathy.freedesktop.org/caps" "port.p2pj=5298" "1st=" "jid=bf80553ed1a94eea0704e84c4920a11285275be8@" "nick=Alpha" "olpc-color=#CC0000,#FCE94F" "hash=sha-1"]
+=   eth0 IPv4 bf80553e@xo-2                                 _presence._tcp       local
+   hostname = [xo-2.local]
+   address = [169.254.46.1]
+   port = [5298]
+   txt = ["ver=9lCQ5h7/WCRiOzEwFNec7Rx0w7o=" "status=avail" "olpc-current-activity-room=30793f70caa69d9c5d1473a2bbd3b5c6b60f7559" "olpc-current-activity=30793f70caa69d9c5d1473a2bbd3b5c6b60f7559" "last=" "olpc-key-part0=AAAAC3NzaC1lZDI1NTE5AAAAIMkU9rIbbrw1xYbiWzsBxjxX6g8xO8kESM4aTcyw4UFY n46-a@vm" "txtvers=1" "node=http://telepathy.freedesktop.org/caps" "port.p2pj=5298" "1st=" "jid=bf80553ed1a94eea0704e84c4920a11285275be8@" "nick=Alpha" "olpc-color=#CC0000,#FCE94F" "hash=sha-1"]
+=   eth0 IPv4 30793f70caa69d9c5d1473a2bbd3b5c6b60f7559      _clique._udp         local
+   hostname = [30793f70caa69d9c5d1473a2bbd3b5c6b60f7559._clique._udp.local]
+   address = [239.255.71.71]
+   port = [8005]
+   txt = ["txtvers=0"]
+=   eth0 IPv4 5e006b38f58b0f6fe832ba032364c8bb26259625      _clique._udp         local
+   hostname = [5e006b38f58b0f6fe832ba032364c8bb26259625._clique._udp.local]
+   address = [239.255.71.233]
+   port = [34293]
+   txt = ["txtvers=0"]
