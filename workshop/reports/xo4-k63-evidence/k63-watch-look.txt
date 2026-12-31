@@ -1,0 +1,81 @@
+=== pcm0p status (at look) ===
+state: RUNNING
+owner_pid   : 489
+trigger_time: 138.283572874
+tstamp      : 0.000000000
+delay       : 1004
+avail       : 20
+avail_max   : 225
+-----
+hw_ptr      : 14573
+appl_ptr    : 15577
+=== pcm0c status (at look) ===
+state: RUNNING
+owner_pid   : 489
+trigger_time: 138.268719590
+tstamp      : 0.000000000
+delay       : 11
+avail       : 11
+avail_max   : 981
+-----
+hw_ptr      : 17844
+appl_ptr    : 17833
+=== clk_summary: sspa/audio/sys_clk (at look) ===
+=== interrupts t0 ===
+           CPU0       
+105:         70  icu_irq   0 Edge      d4031000.i2c
+107:        493  icu_irq   2 Edge      d4033000.i2c
+109:         78  icu_irq   4 Edge      d4034000.i2c
+205:       1209  icu_irq  18 Edge      tdma
+206:        837  icu_irq  19 Edge      tdma
+211:      22396 GIC-0  45 Level     timer
+212:          0 GIC-0  46 Level     timer
+213:        997 GIC-0  39 Level     d4011000.i2c
+245:          0     GPIO  31 Edge      d4280000.mmc cd
+313:         28     GPIO  99 Edge      Neonode zForce touchscreen
+343:          0     GPIO 129 Edge      Lid
+344:          0     GPIO 130 Edge      E-Book Mode
+406:       5358 GIC-0  81 Level     gpio-mux
+408:      25397 GIC-0  76 Level     ehci_hcd:usb1
+409:        298 GIC-0  72 Level     olpc-apsp
+410:       2267 GIC-0  52 Level     d4037000.spi
+411:          0 GIC-0  71 Level     mmc1
+412:      11161 GIC-0  84 Level     mmc2
+IPI0:         0  CPU wakeup interrupts
+IPI1:         0  Timer broadcast interrupts
+IPI2:         0  Rescheduling interrupts
+IPI3:         0  Function call interrupts
+IPI4:         0  CPU stop interrupts
+IPI5:         0  IRQ work interrupts
+IPI6:         0  completion interrupts
+Err:          0
+=== interrupts t1 (+0.5 s) ===
+           CPU0       
+105:         70  icu_irq   0 Edge      d4031000.i2c
+107:        493  icu_irq   2 Edge      d4033000.i2c
+109:         78  icu_irq   4 Edge      d4034000.i2c
+205:       1312  icu_irq  18 Edge      tdma
+206:        941  icu_irq  19 Edge      tdma
+211:      22543 GIC-0  45 Level     timer
+212:          0 GIC-0  46 Level     timer
+213:        997 GIC-0  39 Level     d4011000.i2c
+245:          0     GPIO  31 Edge      d4280000.mmc cd
+313:         28     GPIO  99 Edge      Neonode zForce touchscreen
+343:          0     GPIO 129 Edge      Lid
+344:          0     GPIO 130 Edge      E-Book Mode
+406:       5358 GIC-0  81 Level     gpio-mux
+408:      25438 GIC-0  76 Level     ehci_hcd:usb1
+409:        298 GIC-0  72 Level     olpc-apsp
+410:       2267 GIC-0  52 Level     d4037000.spi
+411:          0 GIC-0  71 Level     mmc1
+412:      11161 GIC-0  84 Level     mmc2
+IPI0:         0  CPU wakeup interrupts
+IPI1:         0  Timer broadcast interrupts
+IPI2:         0  Rescheduling interrupts
+IPI3:         0  Function call interrupts
+IPI4:         0  CPU stop interrupts
+IPI5:         0  IRQ work interrupts
+IPI6:         0  completion interrupts
+Err:          0
+=== regmap 0-001a registers (at look) ===
+(not present)

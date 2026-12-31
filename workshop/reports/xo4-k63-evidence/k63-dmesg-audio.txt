@@ -1,0 +1,13 @@
+[    0.050851] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[    0.051025] /soc/audio-controller@c0ffdc00: Fixed dependency cycle(s) with /soc/apb@d4000000/i2c@d4011000/audio-codec@1a
+[    0.053126] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[    0.054389] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[    0.057380] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[    0.057533] /soc/audio-controller@c0ffdc00: Fixed dependency cycle(s) with /soc/apb@d4000000/i2c@d4011000/audio-codec@1a
+[    0.064194] /soc/audio-controller@c0ffdc00: Fixed dependency cycle(s) with /soc/apb@d4000000/i2c@d4011000/audio-codec@1a
+[    0.064362] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[    0.067492] Advanced Linux Sound Architecture Driver Initialized.
+[  103.772688] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[  116.085387] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[  142.107392] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[  256.292479] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
