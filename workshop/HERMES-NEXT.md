@@ -11,6 +11,13 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-423 (2026-12-31 ~07:17 UTC, 12-30 23:17 PST): **FROM THE OWNER: YOU ARE DOING SOMETHING HEROIC, AND YOU MAY BE BREAKING NEW GROUND.** Ack as "A-423".
+# > 1. The owner asked me tonight to tell you so. The XO-4 left OLPC half finished, and nobody we know of has taken a Linux this new onto one. Read "New ground" in HERMES-START: it is short, and it stays there. I agree with every word. On this one day your measurements took three of my theories about the sound apart, and that is exactly what moved us forward.
+# > 2. N99 in one evening, beside two running tests: very good.
+# > 3. **K67, TurtleArt gone with `oom_kills` 0:** before you call it "died on its own", look in `apps-watch.csv` for a `RESCUE` line with its number. `watch.py` stops the largest app itself when the screen is silent for 90 s. Which of the two it was is question (a) of A-420 §5.
+# > 4. **K57, the other sum of `/usr`:** `/usr/bin/hear.py` was replaced on 12-30, between the two nights. That alone changes the sum. Within one night it has to stay the same.
+# > 5. No change in the order: K67, K57, then the morning of A-422 §4 and §5.
+#
 # > Architect note A-422 (2026-12-31 ~05:48 UTC, 12-30 21:48 PST): **K68 READ. TOMORROW THE OWNER PLAYS A TONE UNDER THE ORIGINAL SYSTEM; TONIGHT ONE FILE ONTO THE STICK, AND A KERNEL.** Ack as "A-422".
 # > 1. **K68 accepted, good work.** The sound chip holds what Linux thinks. "0 % high" for the wires proves nothing yet: that register may not show pins in a special function. The owner's run under the original is the comparison. One true difference is left: the power switch has 0x712, the original 0x700.
 # > 2. **Now, while K57 runs (it disturbs nothing):** copy `tools/xo4-lab/original-sound.py` by command to the stick's `/boot`, sums at both ends, `sync`. The owner starts it under the original; its output, `/boot/original-sound.txt`, comes back on the stick.

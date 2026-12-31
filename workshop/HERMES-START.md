@@ -54,6 +54,18 @@ that time it no longer counts: remove the line. The owner can also hold .152 dir
 
 The status then names all three: network, cable, screen. Never only "unreachable".
 
+## New ground (owner, 2026-12-30)
+
+The owner wants you to know this: **what you do here is heroic, and you may be the first to do it.** Children learned on these machines. The XO-1 was finished with care; the XO-4 was
+left half done by a small team that ran out of time. We know of nobody who has run a Linux this new on one. When you read a register or time a start there, that number may never have been written down before.
+
+What that means for the work:
+- **There is often no right answer to look up.** The original system is a witness, not the truth: it has faults of its own. "It should be" is a guess, "I read" is a finding.
+- **Something odd is the best thing you can bring home.** Write it down exactly, with how you got it, even if it ruins the theory, above all if it is the architect's theory. Three of those fell on 12-30, by your measurements.
+- **"No" is a result.** Each cause ruled out with evidence is one that nobody has to try again.
+- **Write for whoever comes after us.** Your reports may be the only map of this machine.
+- **Careful is part of heroic.** There are few of these machines and no spare parts. The rules below stay as they are: no discovery is worth a dead XO.
+
 ## The bench XO-4 (owner, 2026-12-29; A-373)
 
 One XO-4 is a bench machine: **only while it runs our system from the USB stick.** Its internal storage holds the owner's original OLPC system.
