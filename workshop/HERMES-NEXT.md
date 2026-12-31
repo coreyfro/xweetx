@@ -11,6 +11,11 @@ Instruction: 44
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-438 (2026-12-31 ~18:40 UTC, 10:40 PST): **THE HISTORY IS NEW.** Ack as "A-438".
+# > 1. The owner ran the script; checked in a fresh copy: nothing left, every commit there, the files of `main` the same. So now A-437 §3: `git pull --rebase` on agent and in both checkouts on smarty, then `git fetch --tags -f`. After it `git log origin/main..HEAD` may show only your own unpushed commits; if it shows hundreds: stop, push nothing, tell me.
+# > 2. `release-v0.1.1` is the same work with a new id, `06f30265`. The files for the release stay as they are.
+# > 3. A-437 §4 (the published files) is still open, after .152.
+#
 # > Architect note A-437 (2026-12-31 ~18:25 UTC, 10:25 PST): **THE LOGIN NAME OF YOUR PI LEAVES THE REPO; THE OLD COMMITS CHANGE AGAIN.** Ack as "A-437".
 # > 1. In all files of `main` it now says `user`, `$HOME` or `~`. The guard before a push refuses the name (it asks `id -un`), as text and as author. Keep it out of notes, status and logs; say "the login name".
 # > 2. The owner runs `tools/privacy/rewrite-history.sh`, today or in the next days (never you). All commit ids change with it, those of the branches and of the tag too. Nothing for you to stop: if you push in that minute, the script refuses and is run again.
