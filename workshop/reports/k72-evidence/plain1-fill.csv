@@ -1,0 +1,106 @@
+uptime,what,open,app,pid,seconds
+98,note,0,not installed: Abacus Chart Clock ImageViewer Labyrinth Log Memorize Pippy Portfolio,,
+115,open,1,org.laptop.Calculate,818,16.8
+116,visit,1,org.laptop.Calculate,818,1.1
+139,open,2,org.laptop.AbiWordActivity,859,20.9
+140,visit,2,org.laptop.Calculate,818,1.6
+144,visit,2,org.laptop.AbiWordActivity,859,2.2
+166,open,3,org.laptop.Oficina,935,19.6
+171,visit,3,org.laptop.Calculate,818,5.1
+175,visit,3,org.laptop.AbiWordActivity,859,1.1
+178,visit,3,org.laptop.Oficina,935,1.5
+198,open,4,org.laptop.TurtleArtActivity,991,18.1
+201,visit,4,org.laptop.Calculate,818,2.9
+205,visit,4,org.laptop.AbiWordActivity,859,1.6
+210,visit,4,org.laptop.Oficina,935,2.6
+228,visit,4,org.laptop.TurtleArtActivity,991,15.7
+233,level,4,held,1070,0.0
+235,visit,4,org.laptop.Calculate,818,1.8
+238,visit,4,org.laptop.AbiWordActivity,859,1.6
+241,visit,4,org.laptop.Oficina,935,1.0
+245,visit,4,org.laptop.TurtleArtActivity,991,1.8
+249,visit,4,org.laptop.Calculate,818,1.8
+253,visit,4,org.laptop.AbiWordActivity,859,1.9
+256,visit,4,org.laptop.Oficina,935,1.0
+260,visit,4,org.laptop.TurtleArtActivity,991,1.8
+283,extra,5,org.laptop.Memorize,1126,21.3
+286,ready,5,after it opened,,3.3
+293,level,4,held,1070,10.0
+294,visit,4,org.laptop.Calculate,818,1.7
+298,visit,4,org.laptop.AbiWordActivity,859,1.7
+301,visit,4,org.laptop.Oficina,935,1.0
+305,visit,4,org.laptop.TurtleArtActivity,991,1.8
+309,visit,4,org.laptop.Calculate,818,1.8
+313,visit,4,org.laptop.AbiWordActivity,859,1.9
+316,visit,4,org.laptop.Oficina,935,1.0
+320,visit,4,org.laptop.TurtleArtActivity,991,1.9
+342,extra,5,org.laptop.Memorize,1230,19.9
+344,ready,5,after it opened,,2.1
+350,level,4,held,1070,20.0
+352,visit,4,org.laptop.Calculate,818,1.8
+356,visit,4,org.laptop.AbiWordActivity,859,1.9
+359,visit,4,org.laptop.Oficina,935,1.0
+363,visit,4,org.laptop.TurtleArtActivity,991,2.0
+367,visit,4,org.laptop.Calculate,818,1.8
+370,visit,4,org.laptop.AbiWordActivity,859,1.7
+373,visit,4,org.laptop.Oficina,935,1.0
+377,visit,4,org.laptop.TurtleArtActivity,991,1.6
+400,extra,5,org.laptop.Memorize,1331,21.3
+403,ready,5,after it opened,,3.1
+410,level,4,held,1070,30.0
+412,visit,4,org.laptop.Calculate,818,2.2
+416,visit,4,org.laptop.AbiWordActivity,859,2.1
+419,visit,4,org.laptop.Oficina,935,1.0
+423,visit,4,org.laptop.TurtleArtActivity,991,2.1
+427,visit,4,org.laptop.Calculate,818,1.7
+430,visit,4,org.laptop.AbiWordActivity,859,1.6
+433,visit,4,org.laptop.Oficina,935,1.0
+437,visit,4,org.laptop.TurtleArtActivity,991,1.8
+462,extra,5,org.laptop.Memorize,1435,22.2
+464,ready,5,after it opened,,2.3
+470,level,4,held,1070,40.0
+472,visit,4,org.laptop.Calculate,818,1.8
+477,visit,4,org.laptop.AbiWordActivity,859,2.9
+481,visit,4,org.laptop.Oficina,935,1.8
+485,visit,4,org.laptop.TurtleArtActivity,991,1.9
+488,visit,4,org.laptop.Calculate,818,1.5
+491,visit,4,org.laptop.AbiWordActivity,859,1.0
+495,visit,4,org.laptop.Oficina,935,1.8
+499,visit,4,org.laptop.TurtleArtActivity,991,2.1
+526,extra,5,org.laptop.Memorize,1539,25.1
+530,ready,5,after it opened,,3.8
+536,level,4,held,1070,50.0
+538,visit,4,org.laptop.Calculate,818,2.2
+542,visit,4,org.laptop.AbiWordActivity,859,1.5
+546,visit,4,org.laptop.Oficina,935,1.9
+550,visit,4,org.laptop.TurtleArtActivity,991,2.4
+554,visit,4,org.laptop.Calculate,818,1.7
+558,visit,4,org.laptop.AbiWordActivity,859,1.5
+562,visit,4,org.laptop.Oficina,935,1.8
+565,visit,4,org.laptop.TurtleArtActivity,991,1.9
+640,extra,5,org.laptop.Memorize,1644,72.4
+810,ready,5,after it opened,,169.6
+816,level,4,held,1070,60.0
+820,visit,4,org.laptop.Calculate,818,4.2
+828,visit,4,org.laptop.AbiWordActivity,859,6.2
+832,visit,4,org.laptop.Oficina,935,2.2
+839,visit,4,org.laptop.TurtleArtActivity,991,4.2
+844,visit,4,org.laptop.Calculate,818,3.1
+852,visit,4,org.laptop.AbiWordActivity,859,5.8
+856,visit,4,org.laptop.Oficina,935,2.5
+863,visit,4,org.laptop.TurtleArtActivity,991,4.6
+1045,note,4,Memorize did not open,,
+1045,note,4,stopped by Linux: nobody,1070,60.0
+1049,visit,4,org.laptop.Calculate,818,3.7
+1053,visit,4,org.laptop.AbiWordActivity,859,1.8
+1056,visit,4,org.laptop.Oficina,935,1.9
+1061,visit,4,org.laptop.TurtleArtActivity,991,2.5
+1066,visit,4,org.laptop.Calculate,818,3.0
+1071,visit,4,org.laptop.AbiWordActivity,859,3.0
+1074,visit,4,org.laptop.Oficina,935,1.3
+1078,visit,4,org.laptop.TurtleArtActivity,991,1.6
+1082,visit,4,org.laptop.Calculate,818,1.4
+1085,visit,4,org.laptop.AbiWordActivity,859,1.0
+1089,visit,4,org.laptop.Oficina,935,1.9
+1093,visit,4,org.laptop.TurtleArtActivity,991,2.0
+1095,note,4,end,,

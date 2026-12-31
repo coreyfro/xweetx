@@ -1,0 +1,315 @@
+numid=9,iface=MIXER,name='PCM Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,on
+numid=8,iface=MIXER,name='PCM Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=255,step=0
+  : values=204,204
+  | dBscale-min=-956.25dB,step=3.75dB,mute=0
+numid=7,iface=MIXER,name='AXI Capture Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=31,step=0
+  : values=23,23
+  | dBscale-min=-34.50dB,step=1.50dB,mute=0
+numid=10,iface=MIXER,name='AXO1 Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=61,iface=MIXER,name='AXO1MIX Mixer MIC1_BST1 Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=62,iface=MIXER,name='AXO1MIX Mixer MIC2_BST2 Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=63,iface=MIXER,name='AXO1MIX Mixer OUTVOLL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=64,iface=MIXER,name='AXO1MIX Mixer OUTVOLR Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=11,iface=MIXER,name='AXO2 Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=71,iface=MIXER,name='AXO2MIX Mixer MIC1_BST1 Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=72,iface=MIXER,name='AXO2MIX Mixer MIC2_BST2 Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=73,iface=MIXER,name='AXO2MIX Mixer OUTVOLL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=74,iface=MIXER,name='AXO2MIX Mixer OUTVOLR Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=19,iface=MIXER,name='DMIC Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=off,off
+numid=18,iface=MIXER,name='DMIC Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=16,iface=MIXER,name='HP Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,on
+numid=17,iface=MIXER,name='HP Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=31,step=0
+  : values=24,24
+  | dBscale-min=-46.50dB,step=1.50dB,mute=0
+numid=78,iface=MIXER,name='HPL Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Left HPVOL'
+  ; Item #1 'Left DAC'
+  : values=0
+numid=79,iface=MIXER,name='HPR Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Right HPVOL'
+  ; Item #1 'Right DAC'
+  : values=0
+numid=56,iface=MIXER,name='Left HPVOL Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Vmid'
+  ; Item #1 'OUTMIXL'
+  : values=1
+numid=57,iface=MIXER,name='Left OUTVOL Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Vmid'
+  ; Item #1 'OUTMIXL'
+  : values=0
+numid=55,iface=MIXER,name='Left SPKVOL Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Vmid'
+  ; Item #1 'SPKMIXL'
+  : values=1
+numid=2,iface=MIXER,name='MIC1 Boost Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=8,step=0
+  : values=5
+  | dBrange-
+    rangemin=0,,rangemax=0
+      | dBscale-min=0.00dB,step=0.00dB,mute=0
+    rangemin=1,,rangemax=1
+      | dBscale-min=20.00dB,step=0.00dB,mute=0
+    rangemin=2,,rangemax=2
+      | dBscale-min=24.00dB,step=0.00dB,mute=0
+    rangemin=3,,rangemax=5
+      | dBscale-min=30.00dB,step=5.00dB,mute=0
+    rangemin=6,,rangemax=6
+      | dBscale-min=44.00dB,step=0.00dB,mute=0
+    rangemin=7,,rangemax=7
+      | dBscale-min=50.00dB,step=0.00dB,mute=0
+    rangemin=8,,rangemax=8
+      | dBscale-min=52.00dB,step=0.00dB,mute=0
+
+numid=1,iface=MIXER,name='MIC1 Mode Control'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Single ended'
+  ; Item #1 'Differential'
+  : values=0
+numid=4,iface=MIXER,name='MIC2 Boost Volume'
+  ; type=INTEGER,access=rw---R--,values=1,min=0,max=8,step=0
+  : values=5
+  | dBrange-
+    rangemin=0,,rangemax=0
+      | dBscale-min=0.00dB,step=0.00dB,mute=0
+    rangemin=1,,rangemax=1
+      | dBscale-min=20.00dB,step=0.00dB,mute=0
+    rangemin=2,,rangemax=2
+      | dBscale-min=24.00dB,step=0.00dB,mute=0
+    rangemin=3,,rangemax=5
+      | dBscale-min=30.00dB,step=5.00dB,mute=0
+    rangemin=6,,rangemax=6
+      | dBscale-min=44.00dB,step=0.00dB,mute=0
+    rangemin=7,,rangemax=7
+      | dBscale-min=50.00dB,step=0.00dB,mute=0
+    rangemin=8,,rangemax=8
+      | dBscale-min=52.00dB,step=0.00dB,mute=0
+
+numid=3,iface=MIXER,name='MIC2 Mode Control'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Single ended'
+  ; Item #1 'Differential'
+  : values=0
+numid=77,iface=MIXER,name='MONO Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=3
+  ; Item #0 'MONOMIX'
+  ; Item #1 'MONOIN_RX'
+  ; Item #2 'VDAC'
+  : values=1
+numid=15,iface=MIXER,name='MONO Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=5,iface=MIXER,name='MONOIN Mode Control'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Single ended'
+  ; Item #1 'Differential'
+  : values=1
+numid=6,iface=MIXER,name='MONOIN_RX Capture Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=31,step=0
+  : values=23,23
+  | dBscale-min=-34.50dB,step=1.50dB,mute=0
+numid=67,iface=MIXER,name='MONOMIX Mixer OUTVOLL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=68,iface=MIXER,name='MONOMIX Mixer OUTVOLR Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=39,iface=MIXER,name='OUTMIXL Mixer AXILVOL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=40,iface=MIXER,name='OUTMIXL Mixer AXIRVOL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=35,iface=MIXER,name='OUTMIXL Mixer DACL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=36,iface=MIXER,name='OUTMIXL Mixer MIC1_BST1 Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=37,iface=MIXER,name='OUTMIXL Mixer MIC2_BST2 Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=38,iface=MIXER,name='OUTMIXL Mixer MONOIN_RXP Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=33,iface=MIXER,name='OUTMIXL Mixer RECMIXL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=34,iface=MIXER,name='OUTMIXL Mixer RECMIXR Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=41,iface=MIXER,name='OUTMIXL Mixer VDAC Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=44,iface=MIXER,name='OUTMIXR Mixer AXILVOL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=43,iface=MIXER,name='OUTMIXR Mixer AXIRVOL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=48,iface=MIXER,name='OUTMIXR Mixer DACR Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=47,iface=MIXER,name='OUTMIXR Mixer MIC1_BST1 Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=46,iface=MIXER,name='OUTMIXR Mixer MIC2_BST2 Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=45,iface=MIXER,name='OUTMIXR Mixer MONOIN_RXN Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=50,iface=MIXER,name='OUTMIXR Mixer RECMIXL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=49,iface=MIXER,name='OUTMIXR Mixer RECMIXR Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=42,iface=MIXER,name='OUTMIXR Mixer VDAC Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=12,iface=MIXER,name='OUTVOL Channel Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,on
+numid=23,iface=MIXER,name='RECMIXL Mixer AXILVOL Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=22,iface=MIXER,name='RECMIXL Mixer MIC1_BST1 Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=24,iface=MIXER,name='RECMIXL Mixer MONOIN_RX Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=21,iface=MIXER,name='RECMIXL Mixer OUTMIXL Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=26,iface=MIXER,name='RECMIXR Mixer AXIRVOL Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=27,iface=MIXER,name='RECMIXR Mixer MIC2_BST2 Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=25,iface=MIXER,name='RECMIXR Mixer MONOIN_RX Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=28,iface=MIXER,name='RECMIXR Mixer OUTMIXR Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=59,iface=MIXER,name='Right HPVOL Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Vmid'
+  ; Item #1 'OUTMIXR'
+  : values=1
+numid=58,iface=MIXER,name='Right OUTVOL Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Vmid'
+  ; Item #1 'OUTMIXR'
+  : values=0
+numid=60,iface=MIXER,name='Right SPKVOL Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=2
+  ; Item #0 'Vmid'
+  ; Item #1 'SPKMIXR'
+  : values=1
+numid=20,iface=MIXER,name='SPK Ratio Control'
+  ; type=ENUMERATED,access=rw------,values=1,items=8
+  ; Item #0 '1.00x'
+  ; Item #1 '1.09x'
+  ; Item #2 '1.27x'
+  ; Item #3 '1.44x'
+  ; Item #4 '1.56x'
+  ; Item #5 '1.68x'
+  ; Item #6 '1.99x'
+  ; Item #7 '2.34x'
+  : values=3
+numid=31,iface=MIXER,name='SPKMIXL Mixer DACL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=30,iface=MIXER,name='SPKMIXL Mixer MIC1_P Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=32,iface=MIXER,name='SPKMIXL Mixer OUTMIXL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=29,iface=MIXER,name='SPKMIXL Mixer RECMIXL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=52,iface=MIXER,name='SPKMIXR Mixer DACR Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=53,iface=MIXER,name='SPKMIXR Mixer MIC2_P Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=51,iface=MIXER,name='SPKMIXR Mixer OUTMIXR Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=54,iface=MIXER,name='SPKMIXR Mixer RECMIXR Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=75,iface=MIXER,name='SPOL Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'SPOLMIX'
+  ; Item #1 'MONOIN_RX'
+  ; Item #2 'VDAC'
+  ; Item #3 'DACL'
+  : values=0
+numid=65,iface=MIXER,name='SPOLMIX Mixer SPKVOLL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=66,iface=MIXER,name='SPOLMIX Mixer SPKVOLR Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=76,iface=MIXER,name='SPOR Mux'
+  ; type=ENUMERATED,access=rw------,values=1,items=4
+  ; Item #0 'SPORMIX'
+  ; Item #1 'MONOIN_RX'
+  ; Item #2 'VDAC'
+  ; Item #3 'DACR'
+  : values=0
+numid=69,iface=MIXER,name='SPORMIX Mixer SPKVOLL Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=70,iface=MIXER,name='SPORMIX Mixer SPKVOLR Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=13,iface=MIXER,name='Speaker Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=2
+  : values=on,on
+numid=14,iface=MIXER,name='Speaker Playback Volume'
+  ; type=INTEGER,access=rw---R--,values=2,min=0,max=39,step=0
+  : values=31,31
+  | dBscale-min=-46.50dB,step=1.50dB,mute=0

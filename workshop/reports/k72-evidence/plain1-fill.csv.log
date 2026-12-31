@@ -1,0 +1,43 @@
+
+** (sugar-activity3:818): WARNING **: 22:48:53.423: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb3173788' has no handler with id '2363'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb3173788' has no handler with id '2363'
+
+** (sugar-activity3:859): WARNING **: 22:49:18.788: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+
+** (sugar-activity3:935): WARNING **: 22:49:45.044: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+
+** (sugar-activity3:991): WARNING **: 22:50:29.882: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+/usr/share/sugar/activities/TurtleBlocks.activity/plugins/rfid/rfid.py:38: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  REGEXP_SERUSB = '\/org\/freedesktop\/Hal\/devices\/usb_device['\
+
+** (sugar-activity3:1126): WARNING **: 22:51:42.010: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+288 s: 10 MB
+
+** (sugar-activity3:1230): WARNING **: 22:52:40.297: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+346 s: 20 MB
+
+** (sugar-activity3:1331): WARNING **: 22:53:39.167: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+406 s: 30 MB
+
+** (sugar-activity3:1435): WARNING **: 22:54:40.272: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+466 s: 40 MB
+
+** (sugar-activity3:1539): WARNING **: 22:55:49.111: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+532 s: 50 MB
+
+** (sugar-activity3:1644): WARNING **: 23:00:27.996: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+812 s: 60 MB
+
+** (sugar-activity3:2075): WARNING **: 23:04:45.337: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
