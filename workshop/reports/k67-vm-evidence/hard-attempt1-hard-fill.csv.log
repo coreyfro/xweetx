@@ -1,0 +1,23 @@
+
+** (sugar-activity3:684): WARNING **: 04:18:41.168: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb30695f8' has no handler with id '2363'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb30695f8' has no handler with id '2363'
+
+** (sugar-activity3:694): WARNING **: 04:18:48.782: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+
+** (sugar-activity3:724): WARNING **: 04:18:58.497: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+
+** (sugar-activity3:743): WARNING **: 04:19:12.062: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+/usr/share/sugar/activities/TurtleBlocks.activity/plugins/rfid/rfid.py:38: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  REGEXP_SERUSB = '\/org\/freedesktop\/Hal\/devices\/usb_device['\
+
+** (sugar-activity3:763): WARNING **: 04:19:25.124: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+
+** (sugar-activity3:783): WARNING **: 04:19:43.014: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+/usr/bin/python3: can't open file '/root/memlimit/eat.py': [Errno 13] Permission denied

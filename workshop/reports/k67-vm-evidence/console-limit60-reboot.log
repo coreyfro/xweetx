@@ -1,0 +1,50 @@
+[    0.610580] cs5535-clockevt: Could not allocate MFGPT timer
+mount: /boot: can't find LABEL=XOBOOT.
+mount: /home: can't find LABEL=xo-home.
+Saving 256 bits of non-creditable seed for next boot
+Starting syslogd: OK
+Starting klogd: OK
+Running sysctl: OK
+xo-kernel: /boot (the card's boot partition) is not mounted
+xo-kernel tidy failed
+xo-kernel: /boot (the card's boot partition) is not mounted
+xo-kernel guard failed
+Starting udevd: OK
+Starting modules: modprobe: can't change directory to '6.18.0-olpcmodern': No such file or directory
+OK
+Starting syslogd: FAIL
+Starting klogd: FAIL
+Starting system dbus-daemon: OK
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 1 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK
+Stopping the session launcher: OK
+Stopping dropbear sshd: OK
+Stopping chronyd: stopped /usr/sbin/chronyd (pid 141)
+OK
+Stopping NetworkManager: stopped /usr/sbin/NetworkManager (pid 135)
+OK
+Stopping Xorg: start-stop-daemon: warning: killing process 128: No such process
+FAIL
+Stopping network: OK
+Stopping dbus-daemon: stopped /usr/bin/dbus-daemon (pid 115)
+OK
+Stopping modules: rmmod: can't unload module 'olpc_dcon': No such file or directory
+OK
+Stopping udevd: OK
+Stopping klogd: no /sbin/klogd found; none killed
+FAIL
+Stopping syslogd: no /sbin/syslogd found; none killed
+FAIL
+Seeding 256 bits without crediting
+Saving 256 bits of creditable seed for next boot
+umount: /tmp: target is busy.
+The system is going down NOW!
+Sent SIGTERM to all processes
+Sent SIGKILL to all processes
+Requesting system reboot
+[  190.095144] reboot: Restarting system

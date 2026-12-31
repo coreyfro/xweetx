@@ -1,0 +1,30 @@
+Created org.laptop.Calculate in a single process.
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb31045e8' has no handler with id '2363'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb31045e8' has no handler with id '2363'
+
+** (sugar-activity3:1009): WARNING **: 04:27:19.667: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+
+** (sugar-activity3:1040): WARNING **: 04:27:29.998: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+
+** (sugar-activity3:1059): WARNING **: 04:27:46.036: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+/usr/share/sugar/activities/TurtleBlocks.activity/plugins/rfid/rfid.py:38: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  REGEXP_SERUSB = '\/org\/freedesktop\/Hal\/devices\/usb_device['\
+
+** (sugar-activity3:1090): WARNING **: 04:29:00.559: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+
+** (sugar-activity3:1114): WARNING **: 04:30:39.223: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+1562 s: 4 MB
+1563 s: 8 MB
+1564 s: 12 MB
+1565 s: 16 MB
+1566 s: 20 MB
+1568 s: 24 MB
+1569 s: 28 MB
+1570 s: 32 MB
+1571 s: 36 MB
+1572 s: 40 MB

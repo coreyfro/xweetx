@@ -1,5 +1,17 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 21:20 PST — K67 VM phase DONE (A-420 §2): the memlimit tools verified on a real XO-1 VM — gone/ENDED point to the same process, and the machine reboots itself at the limit. The .152 phase (§3, five measured runs) is NOT started — handed off. Acked: A-420 (in progress).
+
+- Acked: A-420 (K67). §2 (VM verification) complete; §3 (.152 measured runs) handed to the next session — K57's 22:00 start is this session's hard commitment.
+- VM: smarty `vxo.sh`, qemu `-m 256 -no-reboot`, Xvfb :21, loopback ssh. eat/fill/watch copied **unmodified** (§2), sha verified both ends (`7db68265`/`ae4fbd34`/`c333ed5d`); `run-kind.sh` wrapper keeps watch beside fill.
+- Attempt 1 (hard): `eat.py` "Permission denied" — `as_olpc()` drops to `olpc`, `/root` was 0700. Fixed with `chmod 755 /root /root/memlimit` (directory mode only; **tools untouched**). Attempt-1 artifacts preserved (`hard-attempt1-*`).
+- **hard (complete, file-backed):** gone 1059 ↔ ENDED 1059 (same process, TurtleArt; dmesg `Killed process 1059`); eat.py ran (1171); oom_kills 3; swap exhausted; fill wrote `end` at 1615.
+- **apps (live; CSVs lost to the cap reboot):** gone 452 ↔ ENDED 452, gone 731 ↔ ENDED 731; oom_kills 2; 11 activities opened on a clean boot.
+- **easy (partial):** hit the 900 s limit before the eat phase — `eat.py --kind easy` never launched; the machine thrashed and jarabe (Sugar core, 192) was OOM-killed at 2130. The eat.py mechanism is verified by the hard run; the easy kind's compressible-data behaviour is noted for .152.
+- **--limit 60 (explicit):** console `[190.09] reboot: Restarting system` at ~60 s (host 21:13:11→21:14:14). Reboot-after-limit confirmed (also exercised at the 900 s limit twice: easy ~2607, apps ~1082).
+- Report `k67-vm-memory-wall-2026-12-30.md`; evidence `k67-vm-evidence/` (hard + easy CSVs, attempt 1, `console-limit60-reboot.log`). VM stopped, smarty resources freed.
+- **.152 handed off:** idle / lock free at 20:30 (re-verify owner + lock + reboot before running); memlimit tools NOT yet deployed there (copy unmodified + apply the chmod 755 fix); per-run procedure §3. Next: K67 .152 phase (apps, hard, easy, apps2, hard2) → N49 → K62 → N96 → N97; K57 tonight from 22:00.
+
 ## 2026-12-30 — 19:55 PST — K66 DONE (A-419): the repaired look ran clean both rounds — no Bus error, every register printed. The tone IS in the engine's memory (loudest 11000 ×2); the three power switches read 0 while it plays. Acked: A-419.
 
 - Acked: A-419. Also A-420 (landed mid-run, 19:53): K67 — the XO-1 memory-wall test — comes next per its §6, before N49; K57 on the XO-4 from 22:00 as planned.
