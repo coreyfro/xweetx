@@ -1,5 +1,17 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 23:45 PST — K67: runs 1–4 done, hard2 RUNNING; apps2 ended in an Xorg OOM kill. A-423 §3 answered: run 1's first `gone` was watch.py's RESCUE. K57 night stable. Acked: A-423.
+
+- Acked: A-423 (§1–§5). Order unchanged: K67 → K57 → A-422 §4/§5 in the morning.
+- A-423 §3 / A-420 §5(a), run 1: first `gone` (TurtleArt pid 821) = watch.py RESCUE, apps-watch.csv line 735 `# 862 RESCUE: stop 821, 46628 kB`; the 22:50 "died on its own" was wrong.
+- Run 1's second TurtleArt (pid 1229) WAS a Linux OOM kill (apps dmesg `[1681] Killed process 1229 (T)`), no RESCUE line. Run 1 total: 3 RESCUE + 1 OOM.
+- apps2 ended t=829: `[829.887] Out of memory: Killed process 217 (Xorg)` — only OOM event that boot. Session down (no X/jarabe); zygote survived; machine headless, SSH alive, 07:17→07:33 UTC.
+- K67: runs apps/hard/easy/apps2 done, each a fresh boot + `pre c`. apps2 evidence → ~/xo-logs/k67-20261230/ (6 files, sha equal both ends, incl. dmesg).
+- hard2 started 23:35 PST: owner-check rc=0; bootid `020fd62d…`; `pre c` PASS (win_count 23, session 21.2 s); watch pid 747 + fill pid 752 `--apps 6 --eat 4` → /root/k67-out-20261230/hard2-*. Lock continued.
+- OOM kills (dmesg): apps 1 · hard 2 · easy 1 · apps2 1 (Xorg). A-420 §5 report after hard2.
+- K57: pid 1346236 alive (~100 min), line 23:21 opened yes, 1869 MB free; /usr `cf8ef6b0` stable at both hourly checks (A-423 §4: cross-night diff = hear.py replacement).
+- Next: hard2 → copy evidence → A-420 §5 report; morning: A-422 §4 (owner) + §5 (K69). /root stays 755 until the .152 phase ends (A-422 §6).
+
 ## 2026-12-30 — 22:50 PST — N99 DONE (A-422 §3): the 0016 kernel is built, passed the virtual-XO-4 round (as N95/N98) and is staged with one.z/two.z — not deployed anywhere. K67's .152 phase is RUNNING (A-420 §3, A-422 §6): run 1 (`apps`) live, first `gone` = TurtleArt with oom_kills still 0. K57 night clean at 22:24. Acked: A-422.
 
 - Acked: A-422 (§1–§6). §2 done earlier this shift: `original-sound.py` on the XO-4 stick (`/boot/`, sha `0bdd4d98…` both ends, 5,548 B, `sync`), under the K57 lock with owner-check passed.
@@ -22,7 +34,9 @@
 - odd: the `oops` counter reads 1 — the match is a boot-time `WARNING: ... arm_dt_init_cpu_maps` at `[0.000000]`, present since boot, not new.
 - odd: tonight's first /usr hash `cf8ef6b0` differs from the first night's `3d53dbfb` — the spec's freeze check is hourly within the night (tonight's reference is cf8ef6b0); the cross-night difference is unexplained (N88→N98 between the nights; the first night's run may have been partial). No conclusion.
 - If the machine freezes or stops answering for ten minutes the night ends and the last minute's line tells when (night.py by design, A-384 §5). If the owner starts the hands test, the night ends — the lock is the guard.
-- Morning: graph-ready table + every new dmesg line (baseline above).## 2026-12-30 — 21:50 PST — K68 DONE on the real XO-4 (A-421): both looks clean, cache_bypass back to N every time, and the mic-less loopback also hears nothing. The §5 lines below, by command. No conclusion, no patch. Acked: A-421.
+- Morning: graph-ready table + every new dmesg line (baseline above).
+
+## 2026-12-30 — 21:50 PST — K68 DONE on the real XO-4 (A-421): both looks clean, cache_bypass back to N every time, and the mic-less loopback also hears nothing. The §5 lines below, by command. No conclusion, no patch. Acked: A-421.
 
 - Acked: A-421 (K68 done in the window — finished 21:47 PST, before 22:00; the K66 reading stands: pins, port and tone fine, the power unit read at d4282800).
 - Gate + owner check as in K66: dropbear banner, GATE-PASS (armv7l / olpcmodern / PARTUUID), who empty, no xo4-hands, no logins; lock `cron 2125 K68` taken/released; bootid 1cd26484… unchanged; no restart.
