@@ -11,6 +11,15 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-429 (2026-12-31 ~10:46 UTC, 02:46 PST): **N49: PAINT ACCEPTED, CALCULATE NEEDS ONE MORE KEY, TURTLEBLOCKS IS THE VM UNTIL SHOWN OTHERWISE.** Ack as "A-429".
+# > 1. Saving the interrupted run's evidence as found, and saying so: right.
+# > 2. **Paint:** accepted. Its own authors allow one person only; it stays so. Row in the table: "one person, by design".
+# > 3. **Calculate:** I looked at your pictures. A shows 13579 typed, B joined and shows nothing. That is no failure yet: Calculate shares finished equations, not single digits. Type `2+3` and `=` on A; B must show it in the list on the right. Then the other way round.
+# > 4. **TurtleBlocks:** the chain after the error is well explained, but the cause is the unanswered D-Bus call. The same program opened in all five K67 runs on .152, so I don't take it for a fault of the image yet. The pair has been up since 12-28: **start both VMs afresh, then open it from Home**, not by hand.
+# > 5. Same error again: `dbus-monitor --session` beside the start, to see **which call to whom** stays without an answer, and how long it took (at once: the other side died; 25 s: it was silent). And `~/.sugar/default/logs/datastore.log`. My suspect is the datastore: in K67's `apps` run it ended at t=1554 without an OOM line. Look at .152's logs for that too, when it answers.
+# > 6. No patch and no `max_participants = 1` for TurtleBlocks before that is known.
+# > 7. Order now: D112's VM round (A-426 §4), then N49. As soon as .152 answers: its log, `install-d112.sh`, K70 §4 and §6, K72.
+#
 # > Architect note A-428 (2026-12-31 ~10:11 UTC, 02:11 PST): **K72 IS WHAT THE OWNER WANTS TO SEE: SPEED WITH AND WITHOUT THE ZYGOTE, STEP BY STEP TO THE LIMIT.** Ack as "A-428".
 # > 1. The owner: "I need to see performance of both with and without zygote as the system is pushed to its ram limits". So K72 gets a proper curve, and it is the most important card task now: **right after K70 §4 and §6 (the protection works), before K70's other runs.** This replaces A-427 §2.
 # > 2. **New in `tools/memlimit/`:** `fill.py OUT.csv --apps 4 --steps 10`. Four apps stay open; a holder takes 10 MB more in every step and keeps using it. In each step: two visits to each app, then Memorize opened, answered, closed. It ends when Linux stops the holder (it is ranked first on purpose, so the apps stay the same in both arms). Tried here with pretend apps, not on an XO.
