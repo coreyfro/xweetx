@@ -1,0 +1,18 @@
+===PS===
+  228 olpc     /usr/bin/python3 /usr/lib/sugar-zygote/zygote.py --socket /tmp/sugar-zygote-1000.sock --log /home/olpc/.sugar-zygote.log
+  390 olpc     /usr/libexec/telepathy-salut
+ 2398 olpc     python3 /usr/bin/sugar-activity3 TurtleArtActivity.TurtleArtActivity -b org.laptop.TurtleArtActivity -a 7c994d03e89158bf6e8a5ce06a3da94410b9e6cd
+ 2399 olpc     {T} /usr/bin/python3 /usr/lib/sugar-zygote/zygote.py --socket /tmp/sugar-zygote-1000.sock --log /home/olpc/.sugar-zygote.log
+===ACTIVITY-LOG===
+sugar-activity3: zygote hit, child pid 2399 (client 0.2-d26)
+/usr/share/sugar/activities/TurtleBlocks.activity/plugins/rfid/rfid.py:38: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  REGEXP_SERUSB = '\/org\/freedesktop\/Hal\/devices\/usb_device['\
+
+** (sugar-activity3:2399): CRITICAL **: 13:41:35.235: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:2399): CRITICAL **: 13:45:51.205: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+===ATSPI-FRAME===
+  frame||(0, 0, 1280, 800)
+  frame|Journal|(0, 0, 570, 124)
+application|sugar-activity3|(-1, -1, -1, -1)
+  frame|TurtleBlocks Activity|(0, 0, 1280, 800)

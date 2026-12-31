@@ -1,0 +1,20 @@
+capture: /tmp/dbus-mon-tb.txt
+click t0: 1798724326.767
+total method calls: 69
+answered (return+error): 58
+UNANSWERED (no reply seen in capture): 0
+error replies: 5
+
+=== ERROR REPLIES ===
+  t=1798724326.747 +   -0.02s reply_serial=136 error-name=org.freedesktop.DBus.Error.NameHasNoOwner
+  t=1798724326.749 +   -0.02s reply_serial=137 error-name=org.freedesktop.DBus.Error.ServiceUnknown
+  t=1798724330.612 +    3.85s reply_serial=41 error-name=org.freedesktop.Telepathy.Error.NotAvailable
+  t=1798724873.571 +  546.80s reply_serial=2 error-name=org.freedesktop.DBus.Error.NameHasNoOwner
+  t=1798725025.292 +  698.53s reply_serial=2 error-name=org.freedesktop.DBus.Error.NameHasNoOwner
+
+=== CALL SENDERS (count) ===
+  :1.22: 40
+  :1.4: 16
+  :1.26: 13
+
+last capture line: t=1798725025.355 (+698.59s after click)

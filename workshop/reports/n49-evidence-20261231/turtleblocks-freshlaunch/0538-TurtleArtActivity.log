@@ -1,0 +1,9 @@
+sugar-activity3: zygote hit, child pid 2399 (client 0.2-d26)
+/usr/share/sugar/activities/TurtleBlocks.activity/plugins/rfid/rfid.py:38: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  REGEXP_SERUSB = '\/org\/freedesktop\/Hal\/devices\/usb_device['\
+
+** (sugar-activity3:2399): CRITICAL **: 13:41:35.235: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:2399): CRITICAL **: 13:45:51.205: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
+
+** (sugar-activity3:2399): CRITICAL **: 13:53:39.718: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed

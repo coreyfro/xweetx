@@ -1,0 +1,1504 @@
+1798724246.728 signal time=1798724246.725893 sender=org.freedesktop.DBus -> destination=:1.19 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+1798724246.729    string ":1.19"
+1798724246.732 signal time=1798724246.729479 sender=org.freedesktop.DBus -> destination=:1.19 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+1798724246.732    string ":1.19"
+1798724300.287 method call time=1798724300.283549 sender=:1.20 -> destination=org.freedesktop.DBus serial=1 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=Hello
+1798724300.287 method return time=1798724300.283735 sender=org.freedesktop.DBus -> destination=:1.20 serial=1 reply_serial=1
+1798724300.287    string ":1.20"
+1798724300.287 signal time=1798724300.283854 sender=org.freedesktop.DBus -> destination=(null destination) serial=58 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+1798724300.288    string ":1.20"
+1798724300.288    string ""
+1798724300.288    string ":1.20"
+1798724300.288 signal time=1798724300.283930 sender=org.freedesktop.DBus -> destination=:1.20 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+1798724300.288    string ":1.20"
+1798724300.295 signal time=1798724300.288260 sender=:1.20 -> destination=org.freedesktop.DBus serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=ListNames
+1798724300.295 signal time=1798724300.293798 sender=org.freedesktop.DBus -> destination=:1.20 serial=3 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+1798724300.295    string ":1.20"
+1798724300.295 signal time=1798724300.293965 sender=org.freedesktop.DBus -> destination=(null destination) serial=59 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+1798724300.295    string ":1.20"
+1798724300.295    string ":1.20"
+1798724300.296    string ""
+1798724326.671 method call time=1798724326.668120 sender=:1.4 -> destination=org.freedesktop.DBus serial=129 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724326.671    string "org.laptop.Shell"
+1798724326.676 method return time=1798724326.672257 sender=org.freedesktop.DBus -> destination=:1.4 serial=88 reply_serial=129
+1798724326.676    string ":1.4"
+1798724326.676 method call time=1798724326.672363 sender=:1.4 -> destination=:1.4 serial=130 path=/org/laptop/Shell; interface=org.freedesktop.DBus.Introspectable; member=Introspect
+1798724326.676 method call time=1798724326.672394 sender=:1.4 -> destination=:1.11 serial=131 path=/org/laptop/sugar/DataStore; interface=org.laptop.sugar.DataStore; member=find
+1798724326.676    array [
+1798724326.676       dict entry(
+1798724326.676          string "activity_id"
+1798724326.676          variant             string "7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724326.677       )
+1798724326.677    ]
+1798724326.677    array [
+1798724326.677    ]
+1798724326.689 method return time=1798724326.687503 sender=:1.11 -> destination=:1.4 serial=16 reply_serial=131
+1798724326.689    array [
+1798724326.689    ]
+1798724326.689    uint32 0
+1798724326.693 method return time=1798724326.692506 sender=:1.4 -> destination=:1.4 serial=132 reply_serial=130
+1798724326.693    string "<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+1798724326.693 "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+1798724326.693 <node name="/org/laptop/Shell">
+1798724326.693   <interface name="org.freedesktop.DBus.Introspectable">
+1798724326.693     <method name="Introspect">
+1798724326.693       <arg direction="out" type="s" />
+1798724326.693     </method>
+1798724326.693   </interface>
+1798724326.694   <interface name="org.laptop.Shell">
+1798724326.694     <method name="GetBundlePath">
+1798724326.694       <arg direction="in"  type="s" name="bundle_id" />
+1798724326.694       <arg direction="out" type="s" />
+1798724326.694     </method>
+1798724326.694     <method name="ActivateActivity">
+1798724326.694       <arg direction="in"  type="s" name="activity_id" />
+1798724326.694       <arg direction="out" type="b" />
+1798724326.694     </method>
+1798724326.694     <method name="NotifyLaunch">
+1798724326.694       <arg direction="in"  type="s" name="bundle_id" />
+1798724326.694       <arg direction="in"  type="s" name="activity_id" />
+1798724326.694     </method>
+1798724326.694     <method name="NotifyLaunchFailure">
+1798724326.694       <arg direction="in"  type="s" name="activity_id" />
+1798724326.694     </method>
+1798724326.697   </interface>
+1798724326.697 </node>
+1798724326.697 "
+1798724326.703 method call time=1798724326.702978 sender=:1.4 -> destination=:1.4 serial=133 path=/org/laptop/Shell; interface=org.laptop.Shell; member=ActivateActivity
+1798724326.705    string "7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724326.706 method return time=1798724326.705648 sender=:1.4 -> destination=:1.4 serial=134 reply_serial=133
+1798724326.709    boolean false
+1798724326.710 method call time=1798724326.709531 sender=:1.4 -> destination=:1.4 serial=135 path=/org/laptop/Shell; interface=org.laptop.Shell; member=NotifyLaunch
+1798724326.710    string "org.laptop.TurtleArtActivity"
+1798724326.710    string "7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724326.747 method call time=1798724326.741379 sender=:1.4 -> destination=org.freedesktop.DBus serial=136 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724326.747    string "org.laptop.Activity7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724326.747 error time=1798724326.742518 sender=org.freedesktop.DBus -> destination=:1.4 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=136
+1798724326.748    string "Could not get owner of name 'org.laptop.Activity7c994d03e89158bf6e8a5ce06a3da94410b9e6cd': no such name"
+1798724326.749 method call time=1798724326.748014 sender=:1.4 -> destination=org.freedesktop.DBus serial=137 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=StartServiceByName
+1798724326.749    string "org.laptop.Activity7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724326.749    uint32 0
+1798724326.749 error time=1798724326.748108 sender=org.freedesktop.DBus -> destination=:1.4 error_name=org.freedesktop.DBus.Error.ServiceUnknown reply_serial=137
+1798724326.749    string "The name org.laptop.Activity7c994d03e89158bf6e8a5ce06a3da94410b9e6cd was not provided by any .service files"
+1798724326.751 method call time=1798724326.750596 sender=:1.4 -> destination=org.freedesktop.DBus serial=138 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724326.751    string "type='signal',interface='org.freedesktop.DBus',member='NameOwnerChanged'"
+1798724326.751 method return time=1798724326.750728 sender=org.freedesktop.DBus -> destination=:1.4 serial=91 reply_serial=138
+1798724326.819 method call time=1798724326.812040 sender=:1.4 -> destination=:1.8 serial=139 path=/org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf; interface=org.laptop.Telepathy.BuddyInfo; member=SetCurrentActivity
+1798724326.820    string ""
+1798724326.820    uint32 0
+1798724326.824 method return time=1798724326.823437 sender=:1.8 -> destination=:1.4 serial=263 reply_serial=139
+1798724326.847 method return time=1798724326.838176 sender=:1.4 -> destination=:1.4 serial=140 reply_serial=135
+1798724327.257 method call time=1798724327.255657 sender=:1.21 -> destination=org.freedesktop.DBus serial=1 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=Hello
+1798724327.257 method return time=1798724327.257179 sender=org.freedesktop.DBus -> destination=:1.21 serial=1 reply_serial=1
+1798724327.258    string ":1.21"
+1798724327.258 signal time=1798724327.257736 sender=org.freedesktop.DBus -> destination=(null destination) serial=60 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+1798724327.263    string ":1.21"
+1798724327.263    string ""
+1798724327.263    string ":1.21"
+1798724327.263 signal time=1798724327.262460 sender=org.freedesktop.DBus -> destination=:1.21 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+1798724327.264    string ":1.21"
+1798724327.266 method call time=1798724327.265196 sender=:1.21 -> destination=org.freedesktop.DBus serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724327.266    string "type='signal',sender='org.freedesktop.DBus',interface='org.freedesktop.DBus',member='NameOwnerChanged',path='/org/freedesktop/DBus',arg0='org.a11y.Bus'"
+1798724327.266 method return time=1798724327.265285 sender=org.freedesktop.DBus -> destination=:1.21 serial=3 reply_serial=2
+1798724329.479 method call time=1798724329.477173 sender=:1.22 -> destination=org.freedesktop.DBus serial=1 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=Hello
+1798724329.486 method return time=1798724329.480096 sender=org.freedesktop.DBus -> destination=:1.22 serial=1 reply_serial=1
+1798724329.486    string ":1.22"
+1798724329.486 signal time=1798724329.480297 sender=org.freedesktop.DBus -> destination=(null destination) serial=61 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+1798724329.486    string ":1.22"
+1798724329.488    string ""
+1798724329.488    string ":1.22"
+1798724329.488 signal time=1798724329.480412 sender=org.freedesktop.DBus -> destination=:1.22 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+1798724329.488    string ":1.22"
+1798724329.504 method call time=1798724329.499099 sender=:1.22 -> destination=org.freedesktop.DBus serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=RequestName
+1798724329.504    string "org.laptop.Activity7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724329.505    uint32 0
+1798724329.505 signal time=1798724329.502699 sender=org.freedesktop.DBus -> destination=(null destination) serial=62 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+1798724329.505    string "org.laptop.Activity7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724329.505    string ""
+1798724329.505    string ":1.22"
+1798724329.505 signal time=1798724329.502843 sender=org.freedesktop.DBus -> destination=:1.22 serial=3 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+1798724329.505    string "org.laptop.Activity7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724329.505 method return time=1798724329.502923 sender=org.freedesktop.DBus -> destination=:1.22 serial=4 reply_serial=2
+1798724329.506    uint32 1
+1798724329.519 method call time=1798724329.516078 sender=:1.4 -> destination=org.freedesktop.DBus serial=141 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724329.519    string "org.laptop.Activity7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724329.519 method return time=1798724329.516290 sender=org.freedesktop.DBus -> destination=:1.4 serial=92 reply_serial=141
+1798724329.520    string ":1.22"
+1798724329.520 method call time=1798724329.516369 sender=:1.4 -> destination=:1.22 serial=142 path=/org/laptop/Activity/7c994d03e89158bf6e8a5ce06a3da94410b9e6cd; interface=org.freedesktop.DBus.Introspectable; member=Introspect
+1798724329.552 method call time=1798724329.550728 sender=:1.22 -> destination=org.freedesktop.DBus serial=3 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724329.552    string "org.laptop.sugar.DataStore"
+1798724329.559 method return time=1798724329.553031 sender=org.freedesktop.DBus -> destination=:1.22 serial=5 reply_serial=3
+1798724329.560    string ":1.11"
+1798724329.564 method call time=1798724329.562723 sender=:1.22 -> destination=:1.11 serial=4 path=/org/laptop/sugar/DataStore; interface=org.freedesktop.DBus.Introspectable; member=Introspect
+1798724329.576 method call time=1798724329.574699 sender=:1.22 -> destination=org.freedesktop.DBus serial=5 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724329.576    string "type='signal',sender='org.freedesktop.DBus',path='/org/freedesktop/DBus',interface='org.freedesktop.DBus',member='NameOwnerChanged',arg0=':1.11'"
+1798724329.583 method return time=1798724329.581124 sender=org.freedesktop.DBus -> destination=:1.22 serial=6 reply_serial=5
+1798724329.589 method return time=1798724329.584005 sender=:1.11 -> destination=:1.22 serial=17 reply_serial=4
+1798724329.589    string "<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+1798724329.589 "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+1798724329.590 <node name="/org/laptop/sugar/DataStore">
+1798724329.590   <interface name="org.freedesktop.DBus.Introspectable">
+1798724329.590     <method name="Introspect">
+1798724329.590       <arg direction="out" type="s" />
+1798724329.595     </method>
+1798724329.595   </interface>
+1798724329.595   <interface name="org.laptop.sugar.DataStore">
+1798724329.596     <method name="create">
+1798724329.596       <arg direction="in"  type="a{sv}" name="props" />
+1798724329.596       <arg direction="in"  type="s" name="file_path" />
+1798724329.596       <arg direction="in"  type="b" name="transfer_ownership" />
+1798724329.596       <arg direction="out" type="s" />
+1798724329.597     </method>
+1798724329.597     <signal name="Created">
+1798724329.597       <arg type="s" name="uid" />
+1798724329.597     </signal>
+1798724329.597     <method name="update">
+1798724329.598       <arg direction="in"  type="s" name="uid" />
+1798724329.598       <arg direction="in"  type="a{sv}" name="props" />
+1798724329.598       <arg direction="in"  type="s" name="file_path" />
+1798724329.598       <arg direction="in"  type="b" name="transfer_ownership" />
+1798724329.598     </method>
+1798724329.608     <signal name="Updated">
+1798724329.609       <arg type="s" name="uid" />
+1798724329.609     </signal>
+1798724329.609     <method name="find">
+1798724329.609       <arg direction="in"  type="a{sv}" name="query" />
+1798724329.609       <arg direction="in"  type="as" name="properties" />
+1798724329.609       <arg direction="out" type="aa{sv}" />
+1798724329.609       <arg direction="out" type="u" />
+1798724329.609     </method>
+1798724329.610     <method name="find_ids">
+1798724329.610       <arg direction="in"  type="a{sv}" name="query" />
+1798724329.610       <arg direction="out" type="as" />
+1798724329.610     </method>
+1798724329.610     <method name="get_filename">
+1798724329.610       <arg direction="in"  type="s" name="uid" />
+1798724329.618       <arg direction="out" type="s" />
+1798724329.619     </method>
+1798724329.619     <method name="get_properties">
+1798724329.619       <arg direction="in"  type="s" name="uid" />
+1798724329.619       <arg direction="out" type="a{sv}" />
+1798724329.619     </method>
+1798724329.619     <method name="get_uniquevaluesfor">
+1798724329.620       <arg direction="in"  type="s" name="propertyname" />
+1798724329.620       <arg direction="in"  type="a{sv}" name="query" />
+1798724329.620       <arg direction="out" type="as" />
+1798724329.620     </method>
+1798724329.620     <method name="delete">
+1798724329.620       <arg direction="in"  type="s" name="uid" />
+1798724329.620     </method>
+1798724329.620     <signal name="Deleted">
+1798724329.621       <arg type="s" name="uid" />
+1798724329.621     </signal>
+1798724329.621     <signal name="Stopped">
+1798724329.621     </signal>
+1798724329.621     <method name="mount">
+1798724329.621       <arg direction="in"  type="s" name="uri" />
+1798724329.621       <arg direction="in"  type="a{sv}" name="options" />
+1798724329.621       <arg direction="out" type="s" />
+1798724329.622     </method>
+1798724329.622     <method name="mounts">
+1798724329.622       <arg direction="out" type="aa{sv}" />
+1798724329.622     </method>
+1798724329.622     <method name="unmount">
+1798724329.622       <arg direction="in"  type="s" name="mountpoint_id" />
+1798724329.631     </method>
+1798724329.632     <signal name="Mounted">
+1798724329.632       <arg type="a{sv}" name="descriptior" />
+1798724329.632     </signal>
+1798724329.632     <signal name="Unmounted">
+1798724329.632       <arg type="a{sv}" name="descriptor" />
+1798724329.632     </signal>
+1798724329.632   </interface>
+1798724329.632 </node>
+1798724329.633 "
+1798724329.633 method call time=1798724329.587538 sender=:1.22 -> destination=org.freedesktop.DBus serial=6 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724329.633    string ":1.11"
+1798724329.633 method return time=1798724329.587656 sender=org.freedesktop.DBus -> destination=:1.22 serial=7 reply_serial=6
+1798724329.633    string ":1.11"
+1798724329.633 method call time=1798724329.587729 sender=:1.22 -> destination=org.freedesktop.DBus serial=7 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724329.633    string "type='signal',sender=':1.11',path='/org/laptop/sugar/DataStore',interface='org.laptop.sugar.DataStore',member='Created'"
+1798724329.633 method return time=1798724329.587814 sender=org.freedesktop.DBus -> destination=:1.22 serial=8 reply_serial=7
+1798724329.634 method call time=1798724329.602812 sender=:1.22 -> destination=org.freedesktop.DBus serial=8 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724329.634    string "type='signal',sender='org.freedesktop.DBus',path='/org/freedesktop/DBus',interface='org.freedesktop.DBus',member='NameOwnerChanged',arg0=':1.11'"
+1798724329.643 method return time=1798724329.603125 sender=org.freedesktop.DBus -> destination=:1.22 serial=9 reply_serial=8
+1798724329.643 method call time=1798724329.605419 sender=:1.22 -> destination=org.freedesktop.DBus serial=9 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724329.643    string ":1.11"
+1798724329.643 method return time=1798724329.606486 sender=org.freedesktop.DBus -> destination=:1.22 serial=10 reply_serial=9
+1798724329.643    string ":1.11"
+1798724329.644 method call time=1798724329.610869 sender=:1.22 -> destination=org.freedesktop.DBus serial=10 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724329.644    string "type='signal',sender=':1.11',path='/org/laptop/sugar/DataStore',interface='org.laptop.sugar.DataStore',member='Deleted'"
+1798724329.644 method return time=1798724329.611146 sender=org.freedesktop.DBus -> destination=:1.22 serial=11 reply_serial=10
+1798724329.644 method call time=1798724329.615085 sender=:1.22 -> destination=org.freedesktop.DBus serial=11 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724329.644    string "type='signal',sender='org.freedesktop.DBus',path='/org/freedesktop/DBus',interface='org.freedesktop.DBus',member='NameOwnerChanged',arg0=':1.11'"
+1798724329.644 method return time=1798724329.622650 sender=org.freedesktop.DBus -> destination=:1.22 serial=12 reply_serial=11
+1798724329.645 method call time=1798724329.628958 sender=:1.22 -> destination=org.freedesktop.DBus serial=12 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724329.645    string ":1.11"
+1798724329.645 method return time=1798724329.630651 sender=org.freedesktop.DBus -> destination=:1.22 serial=13 reply_serial=12
+1798724329.645    string ":1.11"
+1798724329.645 method call time=1798724329.630823 sender=:1.22 -> destination=org.freedesktop.DBus serial=13 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724329.645    string "type='signal',sender=':1.11',path='/org/laptop/sugar/DataStore',interface='org.laptop.sugar.DataStore',member='Updated'"
+1798724329.646 method return time=1798724329.634593 sender=org.freedesktop.DBus -> destination=:1.22 serial=14 reply_serial=13
+1798724329.660 method call time=1798724329.659516 sender=:1.22 -> destination=:1.11 serial=14 path=/org/laptop/sugar/DataStore; interface=org.laptop.sugar.DataStore; member=create
+1798724329.664    array [
+1798724329.665       dict entry(
+1798724329.665          string "activity"
+1798724329.665          variant             string "org.laptop.TurtleArtActivity"
+1798724329.665       )
+1798724329.665       dict entry(
+1798724329.666          string "activity_id"
+1798724329.666          variant             string "7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724329.666       )
+1798724329.666       dict entry(
+1798724329.666          string "mime_type"
+1798724329.666          variant             string ""
+1798724329.673       )
+1798724329.673       dict entry(
+1798724329.673          string "title_set_by_user"
+1798724329.674          variant             string "0"
+1798724329.674       )
+1798724329.674       dict entry(
+1798724329.674          string "mtime"
+1798724329.674          variant             string "2026-12-31T13:38:49.545734"
+1798724329.674       )
+1798724329.674       dict entry(
+1798724329.675          string "timestamp"
+1798724329.675          variant             int32 1798724329
+1798724329.675       )
+1798724329.675       dict entry(
+1798724329.675          string "title"
+1798724329.675          variant             string "TurtleBlocks Activity"
+1798724329.675       )
+1798724329.675       dict entry(
+1798724329.675          string "keep"
+1798724329.676          variant             string "0"
+1798724329.676       )
+1798724329.676       dict entry(
+1798724329.676          string "preview"
+1798724329.676          variant             string ""
+1798724329.676       )
+1798724329.676       dict entry(
+1798724329.676          string "share-scope"
+1798724329.676          variant             string "private"
+1798724329.677       )
+1798724329.677       dict entry(
+1798724329.677          string "icon-color"
+1798724329.677          variant             string "#3465A4,#73D216"
+1798724329.677       )
+1798724329.677       dict entry(
+1798724329.677          string "launch-times"
+1798724329.677          variant             string "1798724329"
+1798724329.677       )
+1798724329.678       dict entry(
+1798724329.678          string "spent-times"
+1798724329.678          variant             string "0"
+1798724329.678       )
+1798724329.678    ]
+1798724329.678    string ""
+1798724329.678    boolean false
+1798724329.884 signal time=1798724329.881211 sender=:1.11 -> destination=(null destination) serial=18 path=/org/laptop/sugar/DataStore; interface=org.laptop.sugar.DataStore; member=Created
+1798724329.884    string "514d5301-5255-42fd-b5e9-b95dc7f91d3a"
+1798724329.893 method call time=1798724329.890526 sender=:1.4 -> destination=:1.11 serial=143 path=/org/laptop/sugar/DataStore; interface=org.laptop.sugar.DataStore; member=get_properties
+1798724329.893    string "514d5301-5255-42fd-b5e9-b95dc7f91d3a"
+1798724329.893 method return time=1798724329.892202 sender=:1.11 -> destination=:1.22 serial=19 reply_serial=14
+1798724329.903    string "514d5301-5255-42fd-b5e9-b95dc7f91d3a"
+1798724329.903 method call time=1798724329.900421 sender=:1.22 -> destination=org.freedesktop.DBus serial=15 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724329.904    string "type='signal',sender='org.freedesktop.DBus',path='/org/freedesktop/DBus',interface='org.freedesktop.DBus',member='NameOwnerChanged',arg0=':1.11'"
+1798724329.907 method return time=1798724329.904431 sender=org.freedesktop.DBus -> destination=:1.22 serial=15 reply_serial=15
+1798724329.918 method call time=1798724329.915210 sender=:1.22 -> destination=org.freedesktop.DBus serial=16 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724329.918    string ":1.11"
+1798724329.925 method return time=1798724329.922470 sender=org.freedesktop.DBus -> destination=:1.22 serial=16 reply_serial=16
+1798724329.926    string ":1.11"
+1798724329.931 method call time=1798724329.927442 sender=:1.22 -> destination=org.freedesktop.DBus serial=17 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724329.931    string "type='signal',sender=':1.11',path='/org/laptop/sugar/DataStore',interface='org.laptop.sugar.DataStore',member='Updated',arg0='514d5301-5255-42fd-b5e9-b95dc7f91d3a'"
+1798724329.931 method return time=1798724329.927667 sender=org.freedesktop.DBus -> destination=:1.22 serial=17 reply_serial=17
+1798724329.935 method return time=1798724329.932418 sender=:1.11 -> destination=:1.4 serial=20 reply_serial=143
+1798724329.935    array [
+1798724329.935       dict entry(
+1798724329.935          string "activity_id"
+1798724329.935          variant             string "7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724329.936       )
+1798724329.936       dict entry(
+1798724329.936          string "share-scope"
+1798724329.936          variant             string "private"
+1798724329.936       )
+1798724329.936       dict entry(
+1798724329.936          string "creation_time"
+1798724329.936          variant             int32 1798724329
+1798724329.936       )
+1798724329.937       dict entry(
+1798724329.937          string "keep"
+1798724329.937          variant             string "0"
+1798724329.937       )
+1798724329.937       dict entry(
+1798724329.937          string "mime_type"
+1798724329.937          variant             string ""
+1798724329.938       )
+1798724329.938       dict entry(
+1798724329.938          string "title"
+1798724329.938          variant             string "TurtleBlocks Activity"
+1798724329.938       )
+1798724329.959       dict entry(
+1798724329.959          string "icon-color"
+1798724329.959          variant             string "#3465A4,#73D216"
+1798724329.959       )
+1798724329.959       dict entry(
+1798724329.959          string "launch-times"
+1798724329.960          variant             string "1798724329"
+1798724329.960       )
+1798724329.960       dict entry(
+1798724329.960          string "uid"
+1798724329.960          variant             string "514d5301-5255-42fd-b5e9-b95dc7f91d3a"
+1798724329.960       )
+1798724329.960       dict entry(
+1798724329.960          string "preview"
+1798724329.961          variant             string ""
+1798724329.961       )
+1798724329.961       dict entry(
+1798724329.961          string "filesize"
+1798724329.961          variant             string "0"
+1798724329.961       )
+1798724329.961       dict entry(
+1798724329.961          string "mtime"
+1798724329.961          variant             string "2026-12-31T13:38:49.545734"
+1798724329.962       )
+1798724329.962       dict entry(
+1798724329.962          string "spent-times"
+1798724329.962          variant             string "0"
+1798724329.962       )
+1798724329.962       dict entry(
+1798724329.962          string "activity"
+1798724329.975          variant             string "org.laptop.TurtleArtActivity"
+1798724329.975       )
+1798724329.975       dict entry(
+1798724329.975          string "title_set_by_user"
+1798724329.975          variant             string "0"
+1798724329.975       )
+1798724329.976       dict entry(
+1798724329.976          string "timestamp"
+1798724329.976          variant             int32 1798724329
+1798724329.976       )
+1798724329.976    ]
+1798724329.983 method call time=1798724329.947276 sender=:1.22 -> destination=org.freedesktop.DBus serial=18 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724329.983    string "org.freedesktop.Telepathy.AccountManager"
+1798724329.984 method return time=1798724329.947502 sender=org.freedesktop.DBus -> destination=:1.22 serial=18 reply_serial=18
+1798724329.984    string ":1.6"
+1798724329.984 method call time=1798724329.950843 sender=:1.4 -> destination=:1.11 serial=144 path=/org/laptop/sugar/DataStore; interface=org.laptop.sugar.DataStore; member=find
+1798724329.984    array [
+1798724329.985       dict entry(
+1798724329.985          string "activity"
+1798724329.985          variant             string "org.laptop.TurtleArtActivity"
+1798724329.985       )
+1798724329.985       dict entry(
+1798724329.986          string "order_by"
+1798724329.986          variant             array [
+1798724329.986                string "+timestamp"
+1798724329.986             ]
+1798724330.001       )
+1798724330.002       dict entry(
+1798724330.002          string "limit"
+1798724330.007          variant             int32 5
+1798724330.008       )
+1798724330.008    ]
+1798724330.008    array [
+1798724330.009       string "uid"
+1798724330.009       string "title"
+1798724330.009       string "icon-color"
+1798724330.009       string "activity"
+1798724330.009       string "activity_id"
+1798724330.010       string "mime_type"
+1798724330.010       string "mountpoint"
+1798724330.010    ]
+1798724330.027 method call time=1798724329.957739 sender=:1.22 -> destination=:1.6 serial=19 path=/org/freedesktop/Telepathy/AccountManager; interface=org.freedesktop.DBus.Introspectable; member=Introspect
+1798724330.027 method call time=1798724329.957840 sender=:1.4 -> destination=:1.11 serial=145 path=/org/laptop/sugar/DataStore; interface=org.laptop.sugar.DataStore; member=get_properties
+1798724330.027    string "514d5301-5255-42fd-b5e9-b95dc7f91d3a"
+1798724330.028 method return time=1798724329.971205 sender=:1.6 -> destination=:1.22 serial=98 reply_serial=19
+1798724330.028    string "<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+1798724330.028 "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+1798724330.028 <node>
+1798724330.028   <interface name="org.freedesktop.DBus.Introspectable">
+1798724330.028     <method name="Introspect">
+1798724330.028       <arg name="data" direction="out" type="s"/>
+1798724330.028     </method>
+1798724330.029   </interface>
+1798724330.029   <interface name="org.freedesktop.DBus.Properties">
+1798724330.029     <method name="Get">
+1798724330.029       <arg name="interface" direction="in" type="s"/>
+1798724330.029       <arg name="propname" direction="in" type="s"/>
+1798724330.029       <arg name="value" direction="out" type="v"/>
+1798724330.029     </method>
+1798724330.029     <method name="Set">
+1798724330.029       <arg name="interface" direction="in" type="s"/>
+1798724330.030       <arg name="propname" direction="in" type="s"/>
+1798724330.030       <arg name="value" direction="in" type="v"/>
+1798724330.030     </method>
+1798724330.030     <method name="GetAll">
+1798724330.030       <arg name="interface" direction="in" type="s"/>
+1798724330.030       <arg name="props" direction="out" type="a{sv}"/>
+1798724330.030     </method>
+1798724330.046   </interface>
+1798724330.046   <interface name="org.freedesktop.DBus.Properties">
+1798724330.047     <method name="GetAll">
+1798724330.047       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.047       <arg name="Properties" type="a{sv}" direction="out"/>
+1798724330.047     </method>
+1798724330.047     <method name="Set">
+1798724330.047       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.048       <arg name="Property_Name" type="s" direction="in"/>
+1798724330.048       <arg name="Value" type="v" direction="in"/>
+1798724330.048     </method>
+1798724330.048     <method name="Get">
+1798724330.048       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.048       <arg name="Property_Name" type="s" direction="in"/>
+1798724330.048       <arg name="Value" type="v" direction="out"/>
+1798724330.048     </method>
+1798724330.049     <signal name="PropertiesChanged">
+1798724330.049       <arg type="s"/>
+1798724330.049       <arg type="a{sv}"/>
+1798724330.049       <arg type="as"/>
+1798724330.049     </signal>
+1798724330.049   </interface>
+1798724330.049   <interface name="org.freedesktop.Telepathy.AccountManager.Interface.Hidden.DRAFT1">
+1798724330.049     <signal name="HiddenAccountValidityChanged">
+1798724330.050       <arg type="o"/>
+1798724330.050       <arg type="b"/>
+1798724330.050     </signal>
+1798724330.050     <signal name="HiddenAccountRemoved">
+1798724330.050       <arg type="o"/>
+1798724330.050     </signal>
+1798724330.069   </interface>
+1798724330.070   <interface name="com.nokia.AccountManager.Interface.Query">
+1798724330.070     <method name="FindAccounts">
+1798724330.070       <arg name="params" type="a{sv}" direction="in"/>
+1798724330.070       <arg name="accounts" type="ao" direction="out"/>
+1798724330.070     </method>
+1798724330.070   </interface>
+1798724330.075   <interface name="org.freedesktop.Telepathy.AccountManager">
+1798724330.075     <method name="CreateAccount">
+1798724330.075       <arg name="Connection_Manager" type="s" direction="in"/>
+1798724330.084       <arg name="Protocol" type="s" direction="in"/>
+1798724330.085       <arg name="Display_Name" type="s" direction="in"/>
+1798724330.085       <arg name="Parameters" type="a{sv}" direction="in"/>
+1798724330.085       <arg name="Properties" type="a{sv}" direction="in"/>
+1798724330.085       <arg name="Account" type="o" direction="out"/>
+1798724330.086     </method>
+1798724330.086     <signal name="AccountValidityChanged">
+1798724330.086       <arg type="o"/>
+1798724330.086       <arg type="b"/>
+1798724330.100     </signal>
+1798724330.100     <signal name="AccountRemoved">
+1798724330.100       <arg type="o"/>
+1798724330.101     </signal>
+1798724330.101   </interface>
+1798724330.101 </node>
+1798724330.101 "
+1798724330.101 method return time=1798724329.993366 sender=:1.11 -> destination=:1.4 serial=21 reply_serial=144
+1798724330.102    array [
+1798724330.102       array [
+1798724330.102          dict entry(
+1798724330.111             string "uid"
+1798724330.112             variant                string "514d5301-5255-42fd-b5e9-b95dc7f91d3a"
+1798724330.112          )
+1798724330.113          dict entry(
+1798724330.113             string "title"
+1798724330.113             variant                string "TurtleBlocks Activity"
+1798724330.113          )
+1798724330.113          dict entry(
+1798724330.114             string "icon-color"
+1798724330.114             variant                string "#3465A4,#73D216"
+1798724330.114          )
+1798724330.127          dict entry(
+1798724330.127             string "activity"
+1798724330.127             variant                string "org.laptop.TurtleArtActivity"
+1798724330.128          )
+1798724330.128          dict entry(
+1798724330.128             string "activity_id"
+1798724330.128             variant                string "7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724330.129          )
+1798724330.129          dict entry(
+1798724330.129             string "mime_type"
+1798724330.129             variant                string ""
+1798724330.129          )
+1798724330.130       ]
+1798724330.130    ]
+1798724330.130    uint32 1
+1798724330.130 method call time=1798724329.998855 sender=:1.22 -> destination=:1.6 serial=20 path=/org/freedesktop/Telepathy/AccountManager; interface=org.freedesktop.DBus.Properties; member=Get
+1798724330.130    string "org.freedesktop.Telepathy.AccountManager"
+1798724330.130    string "ValidAccounts"
+1798724330.130 method return time=1798724329.999305 sender=:1.6 -> destination=:1.22 serial=99 reply_serial=20
+1798724330.143    variant       array [
+1798724330.143          object path "/org/freedesktop/Telepathy/Account/salut/local_xmpp/account0"
+1798724330.143          object path "/org/freedesktop/Telepathy/Account/gabble/jabber/decca7bf137150b9a4f098db19916048a8186659_400"
+1798724330.144       ]
+1798724330.144 method call time=1798724330.006810 sender=:1.22 -> destination=org.freedesktop.DBus serial=21 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724330.144    string "org.freedesktop.Telepathy.AccountManager"
+1798724330.144 method return time=1798724330.015862 sender=org.freedesktop.DBus -> destination=:1.22 serial=19 reply_serial=21
+1798724330.144    string ":1.6"
+1798724330.144 method call time=1798724330.016066 sender=:1.22 -> destination=:1.6 serial=22 path=/org/freedesktop/Telepathy/Account/salut/local_xmpp/account0; interface=org.freedesktop.DBus.Introspectable; member=Introspect
+1798724330.144 method return time=1798724330.022812 sender=:1.11 -> destination=:1.4 serial=22 reply_serial=145
+1798724330.145    array [
+1798724330.145       dict entry(
+1798724330.145          string "activity_id"
+1798724330.145          variant             string "7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724330.145       )
+1798724330.145       dict entry(
+1798724330.145          string "share-scope"
+1798724330.145          variant             string "private"
+1798724330.146       )
+1798724330.146       dict entry(
+1798724330.146          string "creation_time"
+1798724330.146          variant             int32 1798724329
+1798724330.146       )
+1798724330.155       dict entry(
+1798724330.155          string "keep"
+1798724330.155          variant             string "0"
+1798724330.155       )
+1798724330.155       dict entry(
+1798724330.156          string "mime_type"
+1798724330.156          variant             string ""
+1798724330.156       )
+1798724330.156       dict entry(
+1798724330.156          string "title"
+1798724330.156          variant             string "TurtleBlocks Activity"
+1798724330.156       )
+1798724330.156       dict entry(
+1798724330.156          string "icon-color"
+1798724330.157          variant             string "#3465A4,#73D216"
+1798724330.157       )
+1798724330.157       dict entry(
+1798724330.157          string "launch-times"
+1798724330.157          variant             string "1798724329"
+1798724330.157       )
+1798724330.157       dict entry(
+1798724330.157          string "uid"
+1798724330.157          variant             string "514d5301-5255-42fd-b5e9-b95dc7f91d3a"
+1798724330.158       )
+1798724330.158       dict entry(
+1798724330.158          string "preview"
+1798724330.158          variant             string ""
+1798724330.158       )
+1798724330.158       dict entry(
+1798724330.166          string "filesize"
+1798724330.166          variant             string "0"
+1798724330.166       )
+1798724330.171       dict entry(
+1798724330.171          string "mtime"
+1798724330.171          variant             string "2026-12-31T13:38:49.545734"
+1798724330.171       )
+1798724330.171       dict entry(
+1798724330.171          string "spent-times"
+1798724330.183          variant             string "0"
+1798724330.183       )
+1798724330.184       dict entry(
+1798724330.184          string "activity"
+1798724330.184          variant             string "org.laptop.TurtleArtActivity"
+1798724330.184       )
+1798724330.185       dict entry(
+1798724330.185          string "title_set_by_user"
+1798724330.185          variant             string "0"
+1798724330.185       )
+1798724330.185       dict entry(
+1798724330.186          string "timestamp"
+1798724330.186          variant             int32 1798724329
+1798724330.186       )
+1798724330.186    ]
+1798724330.196 method call time=1798724330.042527 sender=:1.22 -> destination=org.freedesktop.DBus serial=23 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724330.196    string "type='signal',sender='org.freedesktop.DBus',path='/org/freedesktop/DBus',interface='org.freedesktop.DBus',member='NameOwnerChanged',arg0=':1.6'"
+1798724330.197 method return time=1798724330.042762 sender=org.freedesktop.DBus -> destination=:1.22 serial=20 reply_serial=23
+1798724330.197 method call time=1798724330.042827 sender=:1.22 -> destination=org.freedesktop.DBus serial=24 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724330.197    string ":1.6"
+1798724330.197 method return time=1798724330.042907 sender=org.freedesktop.DBus -> destination=:1.22 serial=21 reply_serial=24
+1798724330.198    string ":1.6"
+1798724330.198 method call time=1798724330.042973 sender=:1.22 -> destination=org.freedesktop.DBus serial=25 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724330.198    string "type='signal',sender=':1.6',path='/org/freedesktop/Telepathy/Account/salut/local_xmpp/account0',member='AccountPropertyChanged'"
+1798724330.198 method return time=1798724330.043047 sender=org.freedesktop.DBus -> destination=:1.22 serial=22 reply_serial=25
+1798724330.198 method return time=1798724330.043115 sender=:1.6 -> destination=:1.22 serial=100 reply_serial=22
+1798724330.206    string "<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+1798724330.207 "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+1798724330.207 <node>
+1798724330.207   <interface name="org.freedesktop.DBus.Introspectable">
+1798724330.207     <method name="Introspect">
+1798724330.208       <arg name="data" direction="out" type="s"/>
+1798724330.208     </method>
+1798724330.208   </interface>
+1798724330.208   <interface name="org.freedesktop.DBus.Properties">
+1798724330.208     <method name="Get">
+1798724330.208       <arg name="interface" direction="in" type="s"/>
+1798724330.208       <arg name="propname" direction="in" type="s"/>
+1798724330.209       <arg name="value" direction="out" type="v"/>
+1798724330.209     </method>
+1798724330.209     <method name="Set">
+1798724330.209       <arg name="interface" direction="in" type="s"/>
+1798724330.209       <arg name="propname" direction="in" type="s"/>
+1798724330.209       <arg name="value" direction="in" type="v"/>
+1798724330.209     </method>
+1798724330.209     <method name="GetAll">
+1798724330.209       <arg name="interface" direction="in" type="s"/>
+1798724330.210       <arg name="props" direction="out" type="a{sv}"/>
+1798724330.210     </method>
+1798724330.210   </interface>
+1798724330.210   <interface name="org.freedesktop.DBus.Properties">
+1798724330.210     <method name="GetAll">
+1798724330.210       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.219       <arg name="Properties" type="a{sv}" direction="out"/>
+1798724330.219     </method>
+1798724330.219     <method name="Set">
+1798724330.219       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.220       <arg name="Property_Name" type="s" direction="in"/>
+1798724330.220       <arg name="Value" type="v" direction="in"/>
+1798724330.220     </method>
+1798724330.220     <method name="Get">
+1798724330.220       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.220       <arg name="Property_Name" type="s" direction="in"/>
+1798724330.220       <arg name="Value" type="v" direction="out"/>
+1798724330.221     </method>
+1798724330.221     <signal name="PropertiesChanged">
+1798724330.221       <arg type="s"/>
+1798724330.221       <arg type="a{sv}"/>
+1798724330.221       <arg type="as"/>
+1798724330.221     </signal>
+1798724330.221   </interface>
+1798724330.221   <interface name="org.freedesktop.Telepathy.Account.Interface.ExternalPasswordStorage.DRAFT">
+1798724330.221     <method name="ForgetPassword">
+1798724330.222     </method>
+1798724330.222   </interface>
+1798724330.222   <interface name="org.freedesktop.Telepathy.Account.Interface.Addressing">
+1798724330.222     <method name="SetURISchemeAssociation">
+1798724330.222       <arg name="URI_Scheme" type="s" direction="in"/>
+1798724330.222       <arg name="Association" type="b" direction="in"/>
+1798724330.222     </method>
+1798724330.235   </interface>
+1798724330.235   <interface name="com.nokia.Account.Interface.Compat">
+1798724330.235     <method name="SetHasBeenOnline">
+1798724330.235     </method>
+1798724330.236     <signal name="CompatPropertyChanged">
+1798724330.236       <arg type="a{sv}"/>
+1798724330.236     </signal>
+1798724330.236   </interface>
+1798724330.241   <interface name="org.freedesktop.Telepathy.Account.Interface.Avatar">
+1798724330.242     <signal name="AvatarChanged">
+1798724330.242     </signal>
+1798724330.242   </interface>
+1798724330.251   <interface name="org.freedesktop.Telepathy.Account">
+1798724330.251     <method name="Reconnect">
+1798724330.252     </method>
+1798724330.252     <method name="UpdateParameters">
+1798724330.252       <arg name="Set" type="a{sv}" direction="in"/>
+1798724330.252       <arg name="Unset" type="as" direction="in"/>
+1798724330.252       <arg name="Reconnect_Required" type="as" direction="out"/>
+1798724330.253     </method>
+1798724330.253     <method name="Remove">
+1798724330.253     </method>
+1798724330.253     <signal name="AccountPropertyChanged">
+1798724330.253       <arg type="a{sv}"/>
+1798724330.254     </signal>
+1798724330.254     <signal name="Removed">
+1798724330.254     </signal>
+1798724330.263   </interface>
+1798724330.263 </node>
+1798724330.263 "
+1798724330.264 method call time=1798724330.058975 sender=:1.4 -> destination=:1.11 serial=146 path=/org/laptop/sugar/DataStore; interface=org.laptop.sugar.DataStore; member=get_uniquevaluesfor
+1798724330.264    string "activity"
+1798724330.264    array [
+1798724330.264    ]
+1798724330.265 method call time=1798724330.061193 sender=:1.22 -> destination=:1.6 serial=26 path=/org/freedesktop/Telepathy/Account/salut/local_xmpp/account0; interface=(null); member=Get
+1798724330.265    string "org.freedesktop.Telepathy.Account"
+1798724330.265    string "Connection"
+1798724330.265 method return time=1798724330.063054 sender=:1.6 -> destination=:1.22 serial=101 reply_serial=26
+1798724330.265    variant       object path "/org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf"
+1798724330.266 method return time=1798724330.071862 sender=:1.11 -> destination=:1.4 serial=23 reply_serial=146
+1798724330.266    array [
+1798724330.266       string "org.laptop.AbiWordActivity"
+1798724330.266       string "org.laptop.Calculate"
+1798724330.274       string "org.laptop.Chat"
+1798724330.275       string "org.laptop.Memorize"
+1798724330.275       string "org.laptop.TurtleArtActivity"
+1798724330.275       string "org.laptop.Write"
+1798724330.275    ]
+1798724330.275 method call time=1798724330.083254 sender=:1.22 -> destination=org.freedesktop.DBus serial=27 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724330.276    string "org.freedesktop.Telepathy.Connection.salut.local_xmpp.decca7bf"
+1798724330.276 method return time=1798724330.083459 sender=org.freedesktop.DBus -> destination=:1.22 serial=23 reply_serial=27
+1798724330.276    string ":1.8"
+1798724330.276 method call time=1798724330.083538 sender=:1.22 -> destination=:1.8 serial=28 path=/org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf; interface=org.freedesktop.DBus.Introspectable; member=Introspect
+1798724330.276 method call time=1798724330.098744 sender=:1.22 -> destination=org.freedesktop.DBus serial=29 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724330.276    string "type='signal',sender='org.freedesktop.DBus',path='/org/freedesktop/DBus',interface='org.freedesktop.DBus',member='NameOwnerChanged',arg0=':1.8'"
+1798724330.276 method return time=1798724330.106379 sender=org.freedesktop.DBus -> destination=:1.22 serial=24 reply_serial=29
+1798724330.276 method call time=1798724330.111183 sender=:1.22 -> destination=org.freedesktop.DBus serial=30 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724330.277    string ":1.8"
+1798724330.277 method return time=1798724330.115433 sender=org.freedesktop.DBus -> destination=:1.22 serial=25 reply_serial=30
+1798724330.277    string ":1.8"
+1798724330.277 method call time=1798724330.115535 sender=:1.22 -> destination=org.freedesktop.DBus serial=31 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724330.277    string "type='signal',sender=':1.8',path='/org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf',member='StatusChanged'"
+1798724330.277 method return time=1798724330.115620 sender=org.freedesktop.DBus -> destination=:1.22 serial=26 reply_serial=31
+1798724330.277 method return time=1798724330.116760 sender=:1.8 -> destination=:1.22 serial=264 reply_serial=28
+1798724330.278    string "<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+1798724330.278 "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+1798724330.278 <node>
+1798724330.278   <interface name="org.freedesktop.DBus.Introspectable">
+1798724330.278     <method name="Introspect">
+1798724330.278       <arg name="data" direction="out" type="s"/>
+1798724330.278     </method>
+1798724330.287   </interface>
+1798724330.287   <interface name="org.freedesktop.DBus.Properties">
+1798724330.287     <method name="Get">
+1798724330.287       <arg name="interface" direction="in" type="s"/>
+1798724330.287       <arg name="propname" direction="in" type="s"/>
+1798724330.287       <arg name="value" direction="out" type="v"/>
+1798724330.287     </method>
+1798724330.289     <method name="Set">
+1798724330.290       <arg name="interface" direction="in" type="s"/>
+1798724330.290       <arg name="propname" direction="in" type="s"/>
+1798724330.297       <arg name="value" direction="in" type="v"/>
+1798724330.297     </method>
+1798724330.297     <method name="GetAll">
+1798724330.298       <arg name="interface" direction="in" type="s"/>
+1798724330.298       <arg name="props" direction="out" type="a{sv}"/>
+1798724330.298     </method>
+1798724330.310   </interface>
+1798724330.310   <interface name="org.laptop.Telepathy.ActivityProperties">
+1798724330.315     <method name="GetActivity">
+1798724330.315       <arg name="activity_id" type="s" direction="in"/>
+1798724330.315       <arg name="room" type="u" direction="out"/>
+1798724330.316     </method>
+1798724330.316     <method name="GetProperties">
+1798724330.316       <arg name="room" type="u" direction="in"/>
+1798724330.316       <arg name="properties" type="a{sv}" direction="out"/>
+1798724330.316     </method>
+1798724330.317     <method name="SetProperties">
+1798724330.317       <arg name="room" type="u" direction="in"/>
+1798724330.317       <arg name="properties" type="a{sv}" direction="in"/>
+1798724330.317     </method>
+1798724330.318     <signal name="ActivityPropertiesChanged">
+1798724330.318       <arg type="u"/>
+1798724330.318       <arg type="a{sv}"/>
+1798724330.318     </signal>
+1798724330.327   </interface>
+1798724330.327   <interface name="org.laptop.Telepathy.BuddyInfo">
+1798724330.327     <method name="GetCurrentActivity">
+1798724330.328       <arg name="contact" type="u" direction="in"/>
+1798724330.328       <arg name="activity" type="s" direction="out"/>
+1798724330.328       <arg name="channel" type="u" direction="out"/>
+1798724330.328     </method>
+1798724330.328     <method name="SetCurrentActivity">
+1798724330.329       <arg name="activity" type="s" direction="in"/>
+1798724330.329       <arg name="channel" type="u" direction="in"/>
+1798724330.329     </method>
+1798724330.329     <method name="GetActivities">
+1798724330.329       <arg name="contact" type="u" direction="in"/>
+1798724330.329       <arg name="activities" type="a(su)" direction="out"/>
+1798724330.329     </method>
+1798724330.330     <method name="AddActivity">
+1798724330.330       <arg name="id" type="s" direction="in"/>
+1798724330.330       <arg name="handle" type="u" direction="in"/>
+1798724330.330     </method>
+1798724330.330     <method name="SetActivities">
+1798724330.330       <arg name="activities" type="a(su)" direction="in"/>
+1798724330.330     </method>
+1798724330.339     <method name="GetProperties">
+1798724330.339       <arg name="contact" type="u" direction="in"/>
+1798724330.339       <arg name="properties" type="a{sv}" direction="out"/>
+1798724330.339     </method>
+1798724330.339     <method name="SetProperties">
+1798724330.340       <arg name="properties" type="a{sv}" direction="in"/>
+1798724330.340     </method>
+1798724330.340     <signal name="CurrentActivityChanged">
+1798724330.340       <arg type="u"/>
+1798724330.340       <arg type="s"/>
+1798724330.340       <arg type="u"/>
+1798724330.340     </signal>
+1798724330.340     <signal name="ActivitiesChanged">
+1798724330.340       <arg type="u"/>
+1798724330.341       <arg type="a(su)"/>
+1798724330.341     </signal>
+1798724330.341     <signal name="PropertiesChanged">
+1798724330.341       <arg type="u"/>
+1798724330.341       <arg type="a{sv}"/>
+1798724330.341     </signal>
+1798724330.341   </interface>
+1798724330.341   <interface name="org.freedesktop.Telepathy.Connection.FUTURE">
+1798724330.341     <method name="EnsureSidecar">
+1798724330.342       <arg name="Main_Interface" type="s" direction="in"/>
+1798724330.342       <arg name="Path" type="o" direction="out"/>
+1798724330.342       <arg name="Properties" type="a{sv}" direction="out"/>
+1798724330.342     </method>
+1798724330.342   </interface>
+1798724330.350   <interface name="org.freedesktop.Telepathy.Connection.Interface.ContactInfo">
+1798724330.351     <method name="SetContactInfo">
+1798724330.351       <arg name="ContactInfo" type="a(sasas)" direction="in"/>
+1798724330.351     </method>
+1798724330.351     <method name="RequestContactInfo">
+1798724330.352       <arg name="Contact" type="u" direction="in"/>
+1798724330.352       <arg name="Contact_Info" type="a(sasas)" direction="out"/>
+1798724330.352     </method>
+1798724330.352     <method name="RefreshContactInfo">
+1798724330.352       <arg name="Contacts" type="au" direction="in"/>
+1798724330.352     </method>
+1798724330.352     <method name="GetContactInfo">
+1798724330.352       <arg name="Contacts" type="au" direction="in"/>
+1798724330.353       <arg name="ContactInfo" type="a{ua(sasas)}" direction="out"/>
+1798724330.353     </method>
+1798724330.353     <signal name="ContactInfoChanged">
+1798724330.353       <arg type="u"/>
+1798724330.353       <arg type="a(sasas)"/>
+1798724330.353     </signal>
+1798724330.353   </interface>
+1798724330.353   <interface name="org.freedesktop.Telepathy.Connection.Interface.ContactCapabilities">
+1798724330.353     <method name="GetContactCapabilities">
+1798724330.354       <arg name="Handles" type="au" direction="in"/>
+1798724330.354       <arg name="Contact_Capabilities" type="a{ua(a{sv}as)}" direction="out"/>
+1798724330.354     </method>
+1798724330.354     <method name="UpdateCapabilities">
+1798724330.354       <arg name="Handler_Capabilities" type="a(saa{sv}as)" direction="in"/>
+1798724330.354     </method>
+1798724330.354     <signal name="ContactCapabilitiesChanged">
+1798724330.363       <arg type="a{ua(a{sv}as)}"/>
+1798724330.363     </signal>
+1798724330.367   </interface>
+1798724330.367   <interface name="org.freedesktop.Telepathy.Connection.Interface.Avatars">
+1798724330.367     <method name="ClearAvatar">
+1798724330.368     </method>
+1798724330.368     <method name="SetAvatar">
+1798724330.368       <arg name="Avatar" type="ay" direction="in"/>
+1798724330.368       <arg name="MIME_Type" type="s" direction="in"/>
+1798724330.369       <arg name="Token" type="s" direction="out"/>
+1798724330.369     </method>
+1798724330.369     <method name="RequestAvatars">
+1798724330.369       <arg name="Contacts" type="au" direction="in"/>
+1798724330.369     </method>
+1798724330.370     <method name="RequestAvatar">
+1798724330.370       <arg name="Contact" type="u" direction="in"/>
+1798724330.370       <arg name="Data" type="ay" direction="out"/>
+1798724330.379       <arg name="MIME_Type" type="s" direction="out"/>
+1798724330.379     </method>
+1798724330.379     <method name="GetKnownAvatarTokens">
+1798724330.380       <arg name="Contacts" type="au" direction="in"/>
+1798724330.380       <arg name="Tokens" type="a{us}" direction="out"/>
+1798724330.380     </method>
+1798724330.380     <method name="GetAvatarTokens">
+1798724330.381       <arg name="Contacts" type="au" direction="in"/>
+1798724330.381       <arg name="Tokens" type="as" direction="out"/>
+1798724330.381     </method>
+1798724330.381     <method name="GetAvatarRequirements">
+1798724330.381       <arg name="MIME_Types" type="as" direction="out"/>
+1798724330.382       <arg name="Min_Width" type="q" direction="out"/>
+1798724330.382       <arg name="Min_Height" type="q" direction="out"/>
+1798724330.382       <arg name="Max_Width" type="q" direction="out"/>
+1798724330.382       <arg name="Max_Height" type="q" direction="out"/>
+1798724330.390       <arg name="Max_Bytes" type="u" direction="out"/>
+1798724330.394     </method>
+1798724330.395     <signal name="AvatarRetrieved">
+1798724330.395       <arg type="u"/>
+1798724330.395       <arg type="s"/>
+1798724330.395       <arg type="ay"/>
+1798724330.395       <arg type="s"/>
+1798724330.396     </signal>
+1798724330.396     <signal name="AvatarUpdated">
+1798724330.396       <arg type="u"/>
+1798724330.396       <arg type="s"/>
+1798724330.396     </signal>
+1798724330.396   </interface>
+1798724330.396   <interface name="org.freedesktop.Telepathy.Connection.Interface.SimplePresence">
+1798724330.396     <method name="GetPresences">
+1798724330.397       <arg name="Contacts" type="au" direction="in"/>
+1798724330.397       <arg name="Presence" type="a{u(uss)}" direction="out"/>
+1798724330.397     </method>
+1798724330.397     <method name="SetPresence">
+1798724330.397       <arg name="Status" type="s" direction="in"/>
+1798724330.397       <arg name="Status_Message" type="s" direction="in"/>
+1798724330.397     </method>
+1798724330.397     <signal name="PresencesChanged">
+1798724330.397       <arg type="a{u(uss)}"/>
+1798724330.398     </signal>
+1798724330.398   </interface>
+1798724330.398   <interface name="org.freedesktop.Telepathy.Connection.Interface.ContactList">
+1798724330.398     <method name="Download">
+1798724330.398     </method>
+1798724330.398     <method name="Unpublish">
+1798724330.408       <arg name="Contacts" type="au" direction="in"/>
+1798724330.408     </method>
+1798724330.409     <method name="Unsubscribe">
+1798724330.409       <arg name="Contacts" type="au" direction="in"/>
+1798724330.409     </method>
+1798724330.409     <method name="RemoveContacts">
+1798724330.409       <arg name="Contacts" type="au" direction="in"/>
+1798724330.409     </method>
+1798724330.409     <method name="AuthorizePublication">
+1798724330.409       <arg name="Contacts" type="au" direction="in"/>
+1798724330.409     </method>
+1798724330.410     <method name="RequestSubscription">
+1798724330.410       <arg name="Contacts" type="au" direction="in"/>
+1798724330.410       <arg name="Message" type="s" direction="in"/>
+1798724330.410     </method>
+1798724330.410     <method name="GetContactListAttributes">
+1798724330.415       <arg name="Interfaces" type="as" direction="in"/>
+1798724330.415       <arg name="Hold" type="b" direction="in"/>
+1798724330.415       <arg name="Attributes" type="a{ua{sv}}" direction="out"/>
+1798724330.415     </method>
+1798724330.415     <signal name="ContactsChanged">
+1798724330.416       <arg type="a{u(uus)}"/>
+1798724330.416       <arg type="au"/>
+1798724330.416     </signal>
+1798724330.416     <signal name="ContactsChangedWithID">
+1798724330.416       <arg type="a{u(uus)}"/>
+1798724330.416       <arg type="a{us}"/>
+1798724330.416       <arg type="a{us}"/>
+1798724330.416     </signal>
+1798724330.416     <signal name="ContactListStateChanged">
+1798724330.417       <arg type="u"/>
+1798724330.417     </signal>
+1798724330.417   </interface>
+1798724330.417   <interface name="org.freedesktop.Telepathy.Connection.Interface.Contacts">
+1798724330.417     <method name="GetContactByID">
+1798724330.417       <arg name="Identifier" type="s" direction="in"/>
+1798724330.417       <arg name="Interfaces" type="as" direction="in"/>
+1798724330.417       <arg name="Handle" type="u" direction="out"/>
+1798724330.417       <arg name="Attributes" type="a{sv}" direction="out"/>
+1798724330.418     </method>
+1798724330.418     <method name="GetContactAttributes">
+1798724330.418       <arg name="Handles" type="au" direction="in"/>
+1798724330.418       <arg name="Interfaces" type="as" direction="in"/>
+1798724330.418       <arg name="Hold" type="b" direction="in"/>
+1798724330.418       <arg name="Attributes" type="a{ua{sv}}" direction="out"/>
+1798724330.418     </method>
+1798724330.427   </interface>
+1798724330.428   <interface name="org.freedesktop.Telepathy.Connection.Interface.Presence">
+1798724330.428     <method name="SetStatus">
+1798724330.428       <arg name="Statuses" type="a{sa{sv}}" direction="in"/>
+1798724330.429     </method>
+1798724330.429     <method name="SetLastActivityTime">
+1798724330.429       <arg name="Time" type="u" direction="in"/>
+1798724330.429     </method>
+1798724330.429     <method name="RequestPresence">
+1798724330.430       <arg name="Contacts" type="au" direction="in"/>
+1798724330.430     </method>
+1798724330.430     <method name="RemoveStatus">
+1798724330.430       <arg name="Status" type="s" direction="in"/>
+1798724330.439     </method>
+1798724330.439     <method name="GetStatuses">
+1798724330.439       <arg name="Available_Statuses" type="a{s(ubba{ss})}" direction="out"/>
+1798724330.440     </method>
+1798724330.440     <method name="GetPresence">
+1798724330.440       <arg name="Contacts" type="au" direction="in"/>
+1798724330.440       <arg name="Presence" type="a{u(ua{sa{sv}})}" direction="out"/>
+1798724330.441     </method>
+1798724330.441     <method name="ClearStatus">
+1798724330.441     </method>
+1798724330.441     <method name="AddStatus">
+1798724330.441       <arg name="Status" type="s" direction="in"/>
+1798724330.442       <arg name="Parameters" type="a{sv}" direction="in"/>
+1798724330.442     </method>
+1798724330.442     <signal name="PresenceUpdate">
+1798724330.450       <arg type="a{u(ua{sa{sv}})}"/>
+1798724330.451     </signal>
+1798724330.451   </interface>
+1798724330.452   <interface name="org.freedesktop.Telepathy.Connection.Interface.Aliasing">
+1798724330.452     <method name="SetAliases">
+1798724330.452       <arg name="Aliases" type="a{us}" direction="in"/>
+1798724330.452     </method>
+1798724330.453     <method name="GetAliases">
+1798724330.453       <arg name="Contacts" type="au" direction="in"/>
+1798724330.453       <arg name="Aliases" type="a{us}" direction="out"/>
+1798724330.453     </method>
+1798724330.453     <method name="RequestAliases">
+1798724330.453       <arg name="Contacts" type="au" direction="in"/>
+1798724330.453       <arg name="Aliases" type="as" direction="out"/>
+1798724330.453     </method>
+1798724330.454     <method name="GetAliasFlags">
+1798724330.454       <arg name="Alias_Flags" type="u" direction="out"/>
+1798724330.454     </method>
+1798724330.454     <signal name="AliasesChanged">
+1798724330.454       <arg type="a(us)"/>
+1798724330.454     </signal>
+1798724330.454   </interface>
+1798724330.463   <interface name="org.freedesktop.Telepathy.Connection.Interface.Requests">
+1798724330.463     <method name="EnsureChannel">
+1798724330.463       <arg name="Request" type="a{sv}" direction="in"/>
+1798724330.463       <arg name="Yours" type="b" direction="out"/>
+1798724330.463       <arg name="Channel" type="o" direction="out"/>
+1798724330.464       <arg name="Properties" type="a{sv}" direction="out"/>
+1798724330.464     </method>
+1798724330.464     <method name="CreateChannel">
+1798724330.464       <arg name="Request" type="a{sv}" direction="in"/>
+1798724330.464       <arg name="Channel" type="o" direction="out"/>
+1798724330.464       <arg name="Properties" type="a{sv}" direction="out"/>
+1798724330.464     </method>
+1798724330.464     <signal name="ChannelClosed">
+1798724330.464       <arg type="o"/>
+1798724330.465     </signal>
+1798724330.465     <signal name="NewChannels">
+1798724330.465       <arg type="a(oa{sv})"/>
+1798724330.465     </signal>
+1798724330.465   </interface>
+1798724330.465   <interface name="org.freedesktop.DBus.Properties">
+1798724330.465     <method name="GetAll">
+1798724330.465       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.465       <arg name="Properties" type="a{sv}" direction="out"/>
+1798724330.466     </method>
+1798724330.466     <method name="Set">
+1798724330.466       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.466       <arg name="Property_Name" type="s" direction="in"/>
+1798724330.466       <arg name="Value" type="v" direction="in"/>
+1798724330.475     </method>
+1798724330.475     <method name="Get">
+1798724330.475       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.475       <arg name="Property_Name" type="s" direction="in"/>
+1798724330.475       <arg name="Value" type="v" direction="out"/>
+1798724330.475     </method>
+1798724330.476     <signal name="PropertiesChanged">
+1798724330.476       <arg type="u"/>
+1798724330.476       <arg type="a{sv}"/>
+1798724330.476     </signal>
+1798724330.476   </interface>
+1798724330.476   <interface name="org.freedesktop.Telepathy.Connection">
+1798724330.476     <method name="RemoveClientInterest">
+1798724330.476       <arg name="Tokens" type="as" direction="in"/>
+1798724330.477     </method>
+1798724330.477     <method name="AddClientInterest">
+1798724330.477       <arg name="Tokens" type="as" direction="in"/>
+1798724330.477     </method>
+1798724330.477     <method name="RequestHandles">
+1798724330.477       <arg name="Handle_Type" type="u" direction="in"/>
+1798724330.477       <arg name="Identifiers" type="as" direction="in"/>
+1798724330.477       <arg name="Handles" type="au" direction="out"/>
+1798724330.478     </method>
+1798724330.478     <method name="RequestChannel">
+1798724330.478       <arg name="Type" type="s" direction="in"/>
+1798724330.478       <arg name="Handle_Type" type="u" direction="in"/>
+1798724330.478       <arg name="Handle" type="u" direction="in"/>
+1798724330.478       <arg name="Suppress_Handler" type="b" direction="in"/>
+1798724330.488       <arg name="Object_Path" type="o" direction="out"/>
+1798724330.488     </method>
+1798724330.488     <method name="ReleaseHandles">
+1798724330.489       <arg name="Handle_Type" type="u" direction="in"/>
+1798724330.489       <arg name="Handles" type="au" direction="in"/>
+1798724330.489     </method>
+1798724330.489     <method name="ListChannels">
+1798724330.489       <arg name="Channel_Info" type="a(osuu)" direction="out"/>
+1798724330.490     </method>
+1798724330.490     <method name="InspectHandles">
+1798724330.490       <arg name="Handle_Type" type="u" direction="in"/>
+1798724330.490       <arg name="Handles" type="au" direction="in"/>
+1798724330.499       <arg name="Identifiers" type="as" direction="out"/>
+1798724330.499     </method>
+1798724330.499     <method name="HoldHandles">
+1798724330.500       <arg name="Handle_Type" type="u" direction="in"/>
+1798724330.500       <arg name="Handles" type="au" direction="in"/>
+1798724330.500     </method>
+1798724330.500     <method name="GetStatus">
+1798724330.501       <arg name="Status" type="u" direction="out"/>
+1798724330.501     </method>
+1798724330.501     <method name="GetSelfHandle">
+1798724330.501       <arg name="Self_Handle" type="u" direction="out"/>
+1798724330.501     </method>
+1798724330.502     <method name="GetProtocol">
+1798724330.502       <arg name="Protocol" type="s" direction="out"/>
+1798724330.502     </method>
+1798724330.502     <method name="GetInterfaces">
+1798724330.511       <arg name="Interfaces" type="as" direction="out"/>
+1798724330.511     </method>
+1798724330.511     <method name="Disconnect">
+1798724330.512     </method>
+1798724330.512     <method name="Connect">
+1798724330.512     </method>
+1798724330.512     <signal name="StatusChanged">
+1798724330.513       <arg type="u"/>
+1798724330.513       <arg type="u"/>
+1798724330.513     </signal>
+1798724330.513     <signal name="ConnectionError">
+1798724330.513       <arg type="s"/>
+1798724330.513       <arg type="a{sv}"/>
+1798724330.514     </signal>
+1798724330.514     <signal name="NewChannel">
+1798724330.514       <arg type="o"/>
+1798724330.514       <arg type="s"/>
+1798724330.514       <arg type="u"/>
+1798724330.514       <arg type="u"/>
+1798724330.523       <arg type="b"/>
+1798724330.523     </signal>
+1798724330.523     <signal name="SelfContactChanged">
+1798724330.523       <arg type="u"/>
+1798724330.523       <arg type="s"/>
+1798724330.523     </signal>
+1798724330.524     <signal name="SelfHandleChanged">
+1798724330.524       <arg type="u"/>
+1798724330.524     </signal>
+1798724330.524   </interface>
+1798724330.524   <node name="ContactList"/>
+1798724330.524 </node>
+1798724330.524 "
+1798724330.524 method call time=1798724330.188979 sender=:1.22 -> destination=org.freedesktop.DBus serial=32 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724330.524    string "org.freedesktop.Telepathy.AccountManager"
+1798724330.525 method return time=1798724330.190564 sender=org.freedesktop.DBus -> destination=:1.22 serial=27 reply_serial=32
+1798724330.525    string ":1.6"
+1798724330.525 method call time=1798724330.190664 sender=:1.22 -> destination=:1.6 serial=33 path=/org/freedesktop/Telepathy/Account/salut/local_xmpp/account0; interface=org.freedesktop.DBus.Introspectable; member=Introspect
+1798724330.525 method return time=1798724330.190734 sender=:1.6 -> destination=:1.22 serial=102 reply_serial=33
+1798724330.525    string "<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+1798724330.525 "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+1798724330.525 <node>
+1798724330.525   <interface name="org.freedesktop.DBus.Introspectable">
+1798724330.526     <method name="Introspect">
+1798724330.526       <arg name="data" direction="out" type="s"/>
+1798724330.526     </method>
+1798724330.526   </interface>
+1798724330.526   <interface name="org.freedesktop.DBus.Properties">
+1798724330.526     <method name="Get">
+1798724330.535       <arg name="interface" direction="in" type="s"/>
+1798724330.535       <arg name="propname" direction="in" type="s"/>
+1798724330.535       <arg name="value" direction="out" type="v"/>
+1798724330.536     </method>
+1798724330.536     <method name="Set">
+1798724330.536       <arg name="interface" direction="in" type="s"/>
+1798724330.536       <arg name="propname" direction="in" type="s"/>
+1798724330.536       <arg name="value" direction="in" type="v"/>
+1798724330.536     </method>
+1798724330.536     <method name="GetAll">
+1798724330.536       <arg name="interface" direction="in" type="s"/>
+1798724330.536       <arg name="props" direction="out" type="a{sv}"/>
+1798724330.537     </method>
+1798724330.537   </interface>
+1798724330.537   <interface name="org.freedesktop.DBus.Properties">
+1798724330.537     <method name="GetAll">
+1798724330.537       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.537       <arg name="Properties" type="a{sv}" direction="out"/>
+1798724330.537     </method>
+1798724330.537     <method name="Set">
+1798724330.538       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.538       <arg name="Property_Name" type="s" direction="in"/>
+1798724330.538       <arg name="Value" type="v" direction="in"/>
+1798724330.538     </method>
+1798724330.538     <method name="Get">
+1798724330.538       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.538       <arg name="Property_Name" type="s" direction="in"/>
+1798724330.538       <arg name="Value" type="v" direction="out"/>
+1798724330.547     </method>
+1798724330.551     <signal name="PropertiesChanged">
+1798724330.551       <arg type="s"/>
+1798724330.552       <arg type="a{sv}"/>
+1798724330.552       <arg type="as"/>
+1798724330.552     </signal>
+1798724330.552   </interface>
+1798724330.552   <interface name="org.freedesktop.Telepathy.Account.Interface.ExternalPasswordStorage.DRAFT">
+1798724330.553     <method name="ForgetPassword">
+1798724330.553     </method>
+1798724330.553   </interface>
+1798724330.553   <interface name="org.freedesktop.Telepathy.Account.Interface.Addressing">
+1798724330.553     <method name="SetURISchemeAssociation">
+1798724330.554       <arg name="URI_Scheme" type="s" direction="in"/>
+1798724330.554       <arg name="Association" type="b" direction="in"/>
+1798724330.554     </method>
+1798724330.563   </interface>
+1798724330.563   <interface name="com.nokia.Account.Interface.Compat">
+1798724330.564     <method name="SetHasBeenOnline">
+1798724330.564     </method>
+1798724330.564     <signal name="CompatPropertyChanged">
+1798724330.564       <arg type="a{sv}"/>
+1798724330.564     </signal>
+1798724330.565   </interface>
+1798724330.565   <interface name="org.freedesktop.Telepathy.Account.Interface.Avatar">
+1798724330.565     <signal name="AvatarChanged">
+1798724330.565     </signal>
+1798724330.565   </interface>
+1798724330.566   <interface name="org.freedesktop.Telepathy.Account">
+1798724330.566     <method name="Reconnect">
+1798724330.566     </method>
+1798724330.566     <method name="UpdateParameters">
+1798724330.575       <arg name="Set" type="a{sv}" direction="in"/>
+1798724330.575       <arg name="Unset" type="as" direction="in"/>
+1798724330.575       <arg name="Reconnect_Required" type="as" direction="out"/>
+1798724330.576     </method>
+1798724330.576     <method name="Remove">
+1798724330.576     </method>
+1798724330.576     <signal name="AccountPropertyChanged">
+1798724330.577       <arg type="a{sv}"/>
+1798724330.577     </signal>
+1798724330.577     <signal name="Removed">
+1798724330.577     </signal>
+1798724330.577   </interface>
+1798724330.577 </node>
+1798724330.577 "
+1798724330.578 method call time=1798724330.238879 sender=:1.22 -> destination=:1.6 serial=34 path=/org/freedesktop/Telepathy/Account/salut/local_xmpp/account0; interface=(null); member=Get
+1798724330.578    string "org.freedesktop.Telepathy.Account"
+1798724330.578    string "ConnectionStatus"
+1798724330.578 method return time=1798724330.239043 sender=:1.6 -> destination=:1.22 serial=103 reply_serial=34
+1798724330.578    variant       uint32 0
+1798724330.578 method call time=1798724330.239172 sender=:1.22 -> destination=org.freedesktop.DBus serial=35 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724330.587    string "org.freedesktop.Telepathy.AccountManager"
+1798724330.587 method return time=1798724330.239256 sender=org.freedesktop.DBus -> destination=:1.22 serial=28 reply_serial=35
+1798724330.587    string ":1.6"
+1798724330.587 method call time=1798724330.240652 sender=:1.22 -> destination=:1.6 serial=36 path=/org/freedesktop/Telepathy/Account/gabble/jabber/decca7bf137150b9a4f098db19916048a8186659_400; interface=org.freedesktop.DBus.Introspectable; member=Introspect
+1798724330.587 method return time=1798724330.240751 sender=:1.6 -> destination=:1.22 serial=104 reply_serial=36
+1798724330.587    string "<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+1798724330.588 "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+1798724330.588 <node>
+1798724330.588   <interface name="org.freedesktop.DBus.Introspectable">
+1798724330.588     <method name="Introspect">
+1798724330.588       <arg name="data" direction="out" type="s"/>
+1798724330.588     </method>
+1798724330.588   </interface>
+1798724330.589   <interface name="org.freedesktop.DBus.Properties">
+1798724330.589     <method name="Get">
+1798724330.589       <arg name="interface" direction="in" type="s"/>
+1798724330.589       <arg name="propname" direction="in" type="s"/>
+1798724330.589       <arg name="value" direction="out" type="v"/>
+1798724330.589     </method>
+1798724330.589     <method name="Set">
+1798724330.589       <arg name="interface" direction="in" type="s"/>
+1798724330.590       <arg name="propname" direction="in" type="s"/>
+1798724330.590       <arg name="value" direction="in" type="v"/>
+1798724330.590     </method>
+1798724330.590     <method name="GetAll">
+1798724330.590       <arg name="interface" direction="in" type="s"/>
+1798724330.590       <arg name="props" direction="out" type="a{sv}"/>
+1798724330.590     </method>
+1798724330.598   </interface>
+1798724330.599   <interface name="org.freedesktop.DBus.Properties">
+1798724330.599     <method name="GetAll">
+1798724330.599       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.599       <arg name="Properties" type="a{sv}" direction="out"/>
+1798724330.599     </method>
+1798724330.599     <method name="Set">
+1798724330.599       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.599       <arg name="Property_Name" type="s" direction="in"/>
+1798724330.599       <arg name="Value" type="v" direction="in"/>
+1798724330.599     </method>
+1798724330.599     <method name="Get">
+1798724330.599       <arg name="Interface_Name" type="s" direction="in"/>
+1798724330.599       <arg name="Property_Name" type="s" direction="in"/>
+1798724330.600       <arg name="Value" type="v" direction="out"/>
+1798724330.600     </method>
+1798724330.600     <signal name="PropertiesChanged">
+1798724330.600       <arg type="s"/>
+1798724330.600       <arg type="a{sv}"/>
+1798724330.600       <arg type="as"/>
+1798724330.600     </signal>
+1798724330.601   </interface>
+1798724330.601   <interface name="org.freedesktop.Telepathy.Account.Interface.ExternalPasswordStorage.DRAFT">
+1798724330.601     <method name="ForgetPassword">
+1798724330.601     </method>
+1798724330.601   </interface>
+1798724330.601   <interface name="org.freedesktop.Telepathy.Account.Interface.Addressing">
+1798724330.601     <method name="SetURISchemeAssociation">
+1798724330.601       <arg name="URI_Scheme" type="s" direction="in"/>
+1798724330.601       <arg name="Association" type="b" direction="in"/>
+1798724330.601     </method>
+1798724330.601   </interface>
+1798724330.601   <interface name="com.nokia.Account.Interface.Compat">
+1798724330.602     <method name="SetHasBeenOnline">
+1798724330.602     </method>
+1798724330.602     <signal name="CompatPropertyChanged">
+1798724330.602       <arg type="a{sv}"/>
+1798724330.602     </signal>
+1798724330.602   </interface>
+1798724330.602   <interface name="org.freedesktop.Telepathy.Account.Interface.Avatar">
+1798724330.602     <signal name="AvatarChanged">
+1798724330.602     </signal>
+1798724330.602   </interface>
+1798724330.610   <interface name="org.freedesktop.Telepathy.Account">
+1798724330.611     <method name="Reconnect">
+1798724330.611     </method>
+1798724330.611     <method name="UpdateParameters">
+1798724330.611       <arg name="Set" type="a{sv}" direction="in"/>
+1798724330.611       <arg name="Unset" type="as" direction="in"/>
+1798724330.611       <arg name="Reconnect_Required" type="as" direction="out"/>
+1798724330.611     </method>
+1798724330.611     <method name="Remove">
+1798724330.611     </method>
+1798724330.611     <signal name="AccountPropertyChanged">
+1798724330.611       <arg type="a{sv}"/>
+1798724330.611     </signal>
+1798724330.611     <signal name="Removed">
+1798724330.611     </signal>
+1798724330.611   </interface>
+1798724330.611 </node>
+1798724330.611 "
+1798724330.611 method call time=1798724330.291103 sender=:1.22 -> destination=org.freedesktop.DBus serial=37 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724330.611    string "type='signal',sender='org.freedesktop.DBus',path='/org/freedesktop/DBus',interface='org.freedesktop.DBus',member='NameOwnerChanged',arg0=':1.6'"
+1798724330.611 method return time=1798724330.291248 sender=org.freedesktop.DBus -> destination=:1.22 serial=29 reply_serial=37
+1798724330.612 method call time=1798724330.291307 sender=:1.22 -> destination=org.freedesktop.DBus serial=38 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724330.612    string ":1.6"
+1798724330.612 method return time=1798724330.291382 sender=org.freedesktop.DBus -> destination=:1.22 serial=30 reply_serial=38
+1798724330.612    string ":1.6"
+1798724330.612 method call time=1798724330.292318 sender=:1.22 -> destination=org.freedesktop.DBus serial=39 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=AddMatch
+1798724330.612    string "type='signal',sender=':1.6',path='/org/freedesktop/Telepathy/Account/gabble/jabber/decca7bf137150b9a4f098db19916048a8186659_400',member='AccountPropertyChanged'"
+1798724330.612 method return time=1798724330.370705 sender=org.freedesktop.DBus -> destination=:1.22 serial=31 reply_serial=39
+1798724330.612 method call time=1798724330.370888 sender=:1.22 -> destination=:1.6 serial=40 path=/org/freedesktop/Telepathy/Account/gabble/jabber/decca7bf137150b9a4f098db19916048a8186659_400; interface=(null); member=Get
+1798724330.612    string "org.freedesktop.Telepathy.Account"
+1798724330.612    string "Connection"
+1798724330.612 method return time=1798724330.371032 sender=:1.6 -> destination=:1.22 serial=105 reply_serial=40
+1798724330.612    variant       object path "/"
+1798724330.612 method call time=1798724330.371130 sender=:1.22 -> destination=:1.8 serial=41 path=/org/freedesktop/Telepathy/Connection/salut/local_xmpp/decca7bf; interface=org.laptop.Telepathy.ActivityProperties; member=GetActivity
+1798724330.612    string "7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724330.612 error time=1798724330.371802 sender=:1.8 -> destination=:1.22 error_name=org.freedesktop.Telepathy.Error.NotAvailable reply_serial=41
+1798724330.612    string "Activity unknown: 7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724332.333 method return time=1798724332.329590 sender=:1.22 -> destination=:1.4 serial=42 reply_serial=142
+1798724332.333    string "<!DOCTYPE node PUBLIC "-//freedesktop//DTD D-BUS Object Introspection 1.0//EN"
+1798724332.333 "http://www.freedesktop.org/standards/dbus/1.0/introspect.dtd">
+1798724332.333 <node name="/org/laptop/Activity/7c994d03e89158bf6e8a5ce06a3da94410b9e6cd">
+1798724332.333   <interface name="org.freedesktop.DBus.Introspectable">
+1798724332.333     <method name="Introspect">
+1798724332.333       <arg direction="out" type="s" />
+1798724332.333     </method>
+1798724332.333   </interface>
+1798724332.333   <interface name="org.laptop.Activity">
+1798724332.334     <method name="SetActive">
+1798724332.334       <arg direction="in"  type="v" name="active" />
+1798724332.334     </method>
+1798724332.334     <method name="InviteContact">
+1798724332.334       <arg direction="in"  type="v" name="account_path" />
+1798724332.334       <arg direction="in"  type="v" name="contact_id" />
+1798724332.334     </method>
+1798724332.334     <method name="HandleViewSource">
+1798724332.334     </method>
+1798724332.334     <method name="GetDocumentPath">
+1798724332.334     </method>
+1798724332.334   </interface>
+1798724332.334 </node>
+1798724332.334 "
+1798724332.342 method call time=1798724332.340042 sender=:1.4 -> destination=:1.22 serial=147 path=/org/laptop/Activity/7c994d03e89158bf6e8a5ce06a3da94410b9e6cd; interface=org.laptop.Activity; member=SetActive
+1798724332.342    variant       boolean true
+1798724332.351 method call time=1798724332.350681 sender=:1.22 -> destination=:1.11 serial=43 path=/org/laptop/sugar/DataStore; interface=org.laptop.sugar.DataStore; member=get_properties
+1798724332.351    string "514d5301-5255-42fd-b5e9-b95dc7f91d3a"
+1798724332.354 method return time=1798724332.353306 sender=:1.11 -> destination=:1.22 serial=24 reply_serial=43
+1798724332.354    array [
+1798724332.354       dict entry(
+1798724332.354          string "activity_id"
+1798724332.355          variant             string "7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798724332.355       )
+1798724332.355       dict entry(
+1798724332.355          string "share-scope"
+1798724332.355          variant             string "private"
+1798724332.355       )
+1798724332.355       dict entry(
+1798724332.355          string "creation_time"
+1798724332.355          variant             int32 1798724329
+1798724332.355       )
+1798724332.355       dict entry(
+1798724332.355          string "keep"
+1798724332.355          variant             string "0"
+1798724332.355       )
+1798724332.355       dict entry(
+1798724332.355          string "mime_type"
+1798724332.355          variant             string ""
+1798724332.355       )
+1798724332.355       dict entry(
+1798724332.355          string "title"
+1798724332.356          variant             string "TurtleBlocks Activity"
+1798724332.356       )
+1798724332.356       dict entry(
+1798724332.356          string "icon-color"
+1798724332.356          variant             string "#3465A4,#73D216"
+1798724332.356       )
+1798724332.356       dict entry(
+1798724332.356          string "launch-times"
+1798724332.356          variant             string "1798724329"
+1798724332.356       )
+1798724332.356       dict entry(
+1798724332.356          string "uid"
+1798724332.356          variant             string "514d5301-5255-42fd-b5e9-b95dc7f91d3a"
+1798724332.356       )
+1798724332.356       dict entry(
+1798724332.356          string "preview"
+1798724332.356          variant             string ""
+1798724332.356       )
+1798724332.356       dict entry(
+1798724332.356          string "filesize"
+1798724332.356          variant             string "0"
+1798724332.356       )
+1798724332.357       dict entry(
+1798724332.357          string "mtime"
+1798724332.357          variant             string "2026-12-31T13:38:49.545734"
+1798724332.357       )
+1798724332.357       dict entry(
+1798724332.357          string "spent-times"
+1798724332.357          variant             string "0"
+1798724332.357       )
+1798724332.357       dict entry(
+1798724332.357          string "activity"
+1798724332.357          variant             string "org.laptop.TurtleArtActivity"
+1798724332.357       )
+1798724332.357       dict entry(
+1798724332.357          string "title_set_by_user"
+1798724332.357          variant             string "0"
+1798724332.357       )
+1798724332.357       dict entry(
+1798724332.357          string "timestamp"
+1798724332.357          variant             int32 1798724329
+1798724332.357       )
+1798724332.357    ]
+1798724332.367 method return time=1798724332.366568 sender=:1.22 -> destination=:1.4 serial=44 reply_serial=147
+1798724873.560 method call time=1798724873.554466 sender=:1.23 -> destination=org.freedesktop.DBus serial=1 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=Hello
+1798724873.560 method return time=1798724873.554624 sender=org.freedesktop.DBus -> destination=:1.23 serial=1 reply_serial=1
+1798724873.560    string ":1.23"
+1798724873.560 signal time=1798724873.554687 sender=org.freedesktop.DBus -> destination=(null destination) serial=63 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+1798724873.560    string ":1.23"
+1798724873.561    string ""
+1798724873.561    string ":1.23"
+1798724873.561 signal time=1798724873.554753 sender=org.freedesktop.DBus -> destination=:1.23 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+1798724873.561    string ":1.23"
+1798724873.571 method call time=1798724873.563286 sender=:1.23 -> destination=org.freedesktop.DBus serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798724873.571    string "org.laptop.Telepathy.ActivityProperties"
+1798724873.571 error time=1798724873.563407 sender=org.freedesktop.DBus -> destination=:1.23 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=2
+1798724873.571    string "Could not get owner of name 'org.laptop.Telepathy.ActivityProperties': no such name"
+1798724873.571 signal time=1798724873.566393 sender=org.freedesktop.DBus -> destination=:1.23 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+1798724873.571    string ":1.23"
+1798724873.571 signal time=1798724873.568295 sender=org.freedesktop.DBus -> destination=(null destination) serial=64 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+1798724873.572    string ":1.23"
+1798724873.573    string ":1.23"
+1798724873.573    string ""
+1798725025.221 method call time=1798725025.210921 sender=:1.24 -> destination=org.freedesktop.DBus serial=1 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=Hello
+1798725025.221 method return time=1798725025.215826 sender=org.freedesktop.DBus -> destination=:1.24 serial=1 reply_serial=1
+1798725025.221    string ":1.24"
+1798725025.222 signal time=1798725025.216033 sender=org.freedesktop.DBus -> destination=(null destination) serial=65 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+1798725025.222    string ":1.24"
+1798725025.222    string ""
+1798725025.222    string ":1.24"
+1798725025.222 signal time=1798725025.216155 sender=org.freedesktop.DBus -> destination=:1.24 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+1798725025.222    string ":1.24"
+1798725025.242 method call time=1798725025.219704 sender=:1.24 -> destination=org.freedesktop.DBus serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798725025.242    string "org.laptop.Activity7c994d03e89158bf6e8a5ce06a3da94410b9e6cd"
+1798725025.242 method return time=1798725025.227922 sender=org.freedesktop.DBus -> destination=:1.24 serial=3 reply_serial=2
+1798725025.251    string ":1.22"
+1798725025.252 signal time=1798725025.247031 sender=org.freedesktop.DBus -> destination=:1.24 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+1798725025.252    string ":1.24"
+1798725025.252 signal time=1798725025.247281 sender=org.freedesktop.DBus -> destination=(null destination) serial=66 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+1798725025.252    string ":1.24"
+1798725025.252    string ":1.24"
+1798725025.252    string ""
+1798725025.265 method call time=1798725025.264256 sender=:1.25 -> destination=org.freedesktop.DBus serial=1 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=Hello
+1798725025.275 method return time=1798725025.272017 sender=org.freedesktop.DBus -> destination=:1.25 serial=1 reply_serial=1
+1798725025.275    string ":1.25"
+1798725025.275 signal time=1798725025.272234 sender=org.freedesktop.DBus -> destination=(null destination) serial=67 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+1798725025.275    string ":1.25"
+1798725025.275    string ""
+1798725025.275    string ":1.25"
+1798725025.276 signal time=1798725025.272359 sender=org.freedesktop.DBus -> destination=:1.25 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+1798725025.276    string ":1.25"
+1798725025.282 method call time=1798725025.279772 sender=:1.25 -> destination=org.freedesktop.DBus serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798725025.291    string "org.laptop.Telepathy.ActivityProperties"
+1798725025.292 error time=1798725025.286606 sender=org.freedesktop.DBus -> destination=:1.25 error_name=org.freedesktop.DBus.Error.NameHasNoOwner reply_serial=2
+1798725025.292    string "Could not get owner of name 'org.laptop.Telepathy.ActivityProperties': no such name"
+1798725025.303 signal time=1798725025.299001 sender=org.freedesktop.DBus -> destination=:1.25 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+1798725025.303    string ":1.25"
+1798725025.303 signal time=1798725025.299236 sender=org.freedesktop.DBus -> destination=(null destination) serial=68 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+1798725025.304    string ":1.25"
+1798725025.304    string ":1.25"
+1798725025.304    string ""
+1798725025.322 method call time=1798725025.320314 sender=:1.26 -> destination=org.freedesktop.DBus serial=1 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=Hello
+1798725025.322 method return time=1798725025.320586 sender=org.freedesktop.DBus -> destination=:1.26 serial=1 reply_serial=1
+1798725025.322    string ":1.26"
+1798725025.325 signal time=1798725025.320702 sender=org.freedesktop.DBus -> destination=(null destination) serial=69 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+1798725025.326    string ":1.26"
+1798725025.326    string ""
+1798725025.326    string ":1.26"
+1798725025.326 signal time=1798725025.320815 sender=org.freedesktop.DBus -> destination=:1.26 serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameAcquired
+1798725025.326    string ":1.26"
+1798725025.339 method call time=1798725025.330835 sender=:1.26 -> destination=org.freedesktop.DBus serial=2 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=GetNameOwner
+1798725025.339    string "org.laptop.Shell"
+1798725025.339 method return time=1798725025.331133 sender=org.freedesktop.DBus -> destination=:1.26 serial=3 reply_serial=2
+1798725025.340    string ":1.4"
+1798725025.352 signal time=1798725025.346509 sender=org.freedesktop.DBus -> destination=:1.26 serial=4 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameLost
+1798725025.355    string ":1.26"
+1798725025.355 signal time=1798725025.352765 sender=org.freedesktop.DBus -> destination=(null destination) serial=70 path=/org/freedesktop/DBus; interface=org.freedesktop.DBus; member=NameOwnerChanged
+1798725025.355    string ":1.26"
+1798725025.355    string ":1.26"
+1798725025.355    string ""
