@@ -1,0 +1,11 @@
+CONNECTION org.freedesktop.Telepathy.Connection.salut.local_xmpp.bf80553e
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.bf80553e/org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/DBusTubeChannel_1_1443323817  type=6(DBusTube)  TargetID='5e006b38f58b0f6fe832ba032364c8bb26259625'
+  ChannelType = dbus.String('org.freedesktop.Telepathy.Channel.Type.DBusTube', variant_level=1)
+  InitiatorHandle = dbus.UInt32(1, variant_level=1)
+  InitiatorID = dbus.String('bf80553e@xo-2', variant_level=1)
+  Interfaces = dbus.Array([dbus.String('org.freedesktop.Telepathy.Channel.Interface.Group'), dbus.String('org.freedesktop.Telepathy.Channel.Interface.Tube')], signature=dbus.Signature('s'), variant_level=1)
+  Requested = dbus.Boolean(True, variant_level=1)
+  TargetHandle = dbus.UInt32(1, variant_level=1)
+  TargetHandleType = dbus.UInt32(2, variant_level=1)
+  TargetID = dbus.String('5e006b38f58b0f6fe832ba032364c8bb26259625', variant_level=1)
+CHANNEL org.freedesktop.Telepathy.Connection.salut.local_xmpp.bf80553e/org/freedesktop/Telepathy/Connection/salut/local_xmpp/bf80553e/MucTubesChannel1  type=4(Tubes)  TargetID='5e006b38f58b0f6fe832ba032364c8bb26259625'

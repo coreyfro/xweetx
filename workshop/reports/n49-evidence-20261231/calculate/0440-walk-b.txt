@@ -1,0 +1,1 @@
+CONNECTION org.freedesktop.Telepathy.Connection.salut.local_xmpp.decca7bf
