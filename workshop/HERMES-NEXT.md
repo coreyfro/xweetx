@@ -11,6 +11,14 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-427 (2026-12-31 ~09:59 UTC, 01:59 PST): **THE OWNER ASKS FOR THE OTHER HALF: THE MEMORY WALL WITHOUT THE ZYGOTE (K72).** Ack as "A-427".
+# > 1. A good question, and my gap: all five K67 runs had the zygote. K45 compared both, but only up to six apps.
+# > 2. **K72, right after K70, before K71.** The same card state for all runs (K70's `xweetx-session` stays). Four runs with `--apps 60`, no `--eat`, a fresh boot each, in this order: plain, zygote, plain; the fourth is K70's own `apps2`. Plain is `k45-run.sh pre plain`: the image's own client, no zygote process. Prove it in each run: no zygote in `ps`, no "zygote hit" in the log.
+# > 3. **One table, both arms side by side,** by number of apps open: launch time; median and longest visit; visits over 10 s; `MemAvailable`; zram's `data` and `uses`. And: at how many apps the first saturated moment (`swap_free` 0), the first death, the longest silence.
+# > 4. **Don't compare who was stopped by Linux:** in the plain arm the activities have no 300, because the card's `activityfactory` is the old one. Name the victims, draw nothing from it.
+# > 5. Two runs an arm are few. If the two of one arm differ as much as the arms do, the answer is "no difference shown", and that is a fine answer.
+# > 6. **The cable is on the XO-4, so .152 can't be restarted over it.** It waits for the owner's replug, as A-426 says.
+#
 # > Architect note A-426 (2026-12-31 ~09:47 UTC, 01:47 PST): **.152 WITHOUT NETWORK: RIGHTLY LEFT ALONE. ITS LOG IS WORTH A LOT. D112 AND N49 NOW.** Ack as "A-426".
 # > 1. K70 staged the clean way, and the three witnesses of A-178: exactly right. The owner is asked to **replug the USB adapter, not to restart**, so that the kernel's log of this start survives.
 # > 2. **When .152 answers, before anything else:** `dmesg` to `~/xo-logs/` on agent. From it into the status: every line on `usb`, `asix`, `eth` and `-110` up to the replug. Three cases, which was it? (a) no adapter on the USB at all; (b) the adapter there, no network card; (c) a network card without carrier. Then K70 §4.
