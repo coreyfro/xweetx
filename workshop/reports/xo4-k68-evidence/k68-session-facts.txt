@@ -1,0 +1,31 @@
+# K68 session facts, captured 2026-12-30 ~21:46 PST (read-only, after the run)
+gate: GATE-PASS  kernel: 6.18.70-olpcmodern
+bootid: 1cd26484-2c41-4a4a-aa9c-6f48c9cd397f
+who: 0 logged in
+xo4-hands: none
+tainted: 4672
+cache_bypass: N
+uptime: 13139 s
+lock:    free
+bootid:  1cd26484-2c41-4a4a-aa9c-6f48c9cd397f
+--- dmesg last 20:
+[  231.130264] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[  238.093293] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[  260.385045] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[ 3246.079470] 8<--- cut here ---
+[ 3246.089655] Unhandled fault: external abort on non-linefetch (0x018) at 0x769911e4
+[ 3246.152100] [769911e4] *pgd=70556831
+[ 3253.150902] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[ 3309.002793] 8<--- cut here ---
+[ 3309.012913] Unhandled fault: external abort on non-linefetch (0x018) at 0x76a741e4
+[ 3309.076236] [76a741e4] *pgd=705a7831
+[ 3316.079918] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[ 6795.743158] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[ 6869.636029] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[12634.852247] rt5631 0-001a: debugfs cache_bypass=Y forced
+[12634.893622] rt5631 0-001a: debugfs cache_bypass=N forced
+[12637.074428] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[12706.940160] rt5631 0-001a: debugfs cache_bypass=Y forced
+[12706.981752] rt5631 0-001a: debugfs cache_bypass=N forced
+[12709.139638] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[12806.747151] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi

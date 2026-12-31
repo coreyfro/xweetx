@@ -1,0 +1,12 @@
+numid=22,iface=MIXER,name='RECMIXL Mixer MIC1_BST1 Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=27,iface=MIXER,name='RECMIXR Mixer MIC2_BST2 Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=21,iface=MIXER,name='RECMIXL Mixer OUTMIXL Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off
+numid=28,iface=MIXER,name='RECMIXR Mixer OUTMIXR Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=off

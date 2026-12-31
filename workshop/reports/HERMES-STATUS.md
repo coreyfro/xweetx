@@ -1,5 +1,54 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2026-12-30 — 21:50 PST — K68 DONE on the real XO-4 (A-421): both looks clean, cache_bypass back to N every time, and the mic-less loopback also hears nothing. The §5 lines below, by command. No conclusion, no patch. Acked: A-421.
+
+- Acked: A-421 (K68 done in the window — finished 21:47 PST, before 22:00; the K66 reading stands: pins, port and tone fine, the power unit read at d4282800).
+- Gate + owner check as in K66: dropbear banner, GATE-PASS (armv7l / olpcmodern / PARTUUID), who empty, no xo4-hands, no logins; lock `cron 2125 K68` taken/released; bootid 1cd26484… unchanged; no restart.
+- New sound-look.py (A-421 §2) copied by pipe, sha256 equal both ends (`44d0fa5d…`); hear.py unchanged (`e60cf1e9…` = repo copy).
+- dmesg: the expected `cache_bypass=Y forced`/`=N forced` pair once per round; taint 4672 after (baseline taint not captured — noted); no new external aborts.
+
+The five wires lines (both rounds identical — the 20,000-probe phase):
+
+```
+pin 24 clock for the sound chip  high   0 %, changes   0 %
+pin 25 bit clock                 high   0 %, changes   0 %
+pin 26 frame                     high   0 %, changes   0 %
+pin 27 to the sound chip         high   0 %, changes   0 %
+pin 28 from the sound chip       high   0 %, changes   0 %
+```
+
+The three power lines (d4282800 block, while the tone plays):
+
+```
+d428290c  power: sound clock and switch    00000712  original 00000700   <-- different
+d4282964  power: bus clocks                0000000f  original 0000000f
+d4282a40  power: core and memory           0000000f  original 0000000f
+```
+
+Every `<-- different` line (six per round, both rounds):
+
+```
+d428290c  power: sound clock and switch    00000712  original 00000700   <-- different
+c0ffd820  engine: play to                  c0ffdc80  original 00000080   <-- different
+c0ffd814  engine: record from              c0ffdc00  original 00000080   <-- different
+c0ffdc34  port: clock dividers             00020903  original 00000903   <-- different
+c0ffdc38  port: PLL 0                      a00da18d  original a00da191   <-- different
+c0ffdc3c  port: PLL 1                      00010801  original 30010801   <-- different
+```
+
+The three `tone_heard` lines (round 1, round 2, mic-less loopback):
+
+```
+workshop/reports/xo4-k68-evidence/k68-hear1.txt:tone_heard=no
+workshop/reports/xo4-k68-evidence/k68-hear2.txt:tone_heard=no
+workshop/reports/xo4-k68-evidence/k68-hear3.txt:tone_heard=no
+```
+
+- Chip registers (A-421 §2, read from the chip beside Linux's note): 50 rows, of which 0 differ between the two columns — the chip holds what Linux's notes say, every row.
+- Loudest sample, both rounds: 11000,11000.
+- The script's own last line, both rounds: streams still running after the look: NO, the values may be wrong — the probe phase outlasted hear.py's ~3 s; recorded as-is, no conclusion (A-421 §5).
+- Mic-less loopback (A-421 §4): all four controls existed (numid 22/27 MIC1_BST1/MIC2_BST2, 21/28 OUTMIXL/R Capture); saved on/on/off/off → set off/off/on/on → hear.py once → restored; before/restored byte-identical (sha `3fb54a49…`). Result above: tone_heard=no, every level 0.00.
+- Report `k68-sound-look-real-xo4-2026-12-30.md`; evidence `xo4-k68-evidence/` (11 files, checksums in the report). The sound track's next move is the architect's (A-421 §5).
 ## 2026-12-30 — 21:20 PST — K67 VM phase DONE (A-420 §2): the memlimit tools verified on a real XO-1 VM — gone/ENDED point to the same process, and the machine reboots itself at the limit. The .152 phase (§3, five measured runs) is NOT started — handed off. Acked: A-420 (in progress).
 
 - Acked: A-420 (K67). §2 (VM verification) complete; §3 (.152 measured runs) handed to the next session — K57's 22:00 start is this session's hard commitment.
@@ -132,8 +181,9 @@
 
 
 ## Resume here
-- **K66 ran clean (19:55 entry):** the repaired sound-look.py (A-419 §2/§3, sha `b50b80fc…`) on the real XO-4, both rounds of A-418 §3's command: **no Bus error, every register printed**. The eight "<-- different" lines are in the 19:55 status entry and the report `workshop/reports/k66-sound-look-real-xo4-2026-12-30.md` (evidence `xo4-k66-evidence/`). Facts for the architect, no conclusions: pins all match the original; the three power switches read `00000000` while the tone plays (original 700/00f/00f); the engine plays from inside the sound memory (`d1030774`/`d1030390`) with loudest sample **11000** both rounds; PLL 0/1 and clock dividers differ slightly from the original table; streams still running after the look. hear.py no/zeros as K63–K65. **The architect reads and rules the sound track's next move; nothing here is Hermes's to fix (rule 12).**
-- **XO-4 state:** N98 kernel running (`zimage.xo4` = `a728b09c…`), bootid `1cd26484…`, Sugar up; rollbacks `zimage.n95` (`53ae6a05…`) and `zimage.n88` (`ad5e7078…`) intact. Serial capture pid 1251656 running → ~/xo-logs/ (contains the BSSID — stays on the agent; if dead: `capture-xo4-serial.py -d /dev/ttyUSB0 -o ~/xo-logs`). Owner's hands test can start any time — then the machine is theirs (A-416 §2). No restarts until "hands done" (A-419 §5); K66's tones were inside the 08:00–22:00 mic window (A-386) per A-419 §3.
-- **Next per A-420 §6: K67 — the XO-1 memory-wall test (VM first, then .152; no noise, night is fine) — BEFORE N49.** Then N49, K62, N96, N97. K57 on the XO-4 from 22:00 as planned (only if the owner hasn't started the hands test).
-- **N49 after K67 (A-419 §4): one activity at a time from a clean pair (both guests restarted), Calculate first.** Memorize is open on A from the 18:28 run — restart both guests first. Click discipline: `tools/atspi.py` lessons a–d; members+tubes walk: `n49-walk.py` as olpc (the ChannelType interface-string fix is committed, `3fb7e9e1`). TurtleBlocks installed on both guests. No fixes in this row — just the table → D85. K55's sound part gated; K56/K59/K60 closed.
-- **X7 blocked on O10** (Q7P01 firmware DT absent from repo/Pi/smarty; do not substitute Q7C07). **D125** (owner/architect, after K57): touchscreen moves pointer but doesn't click — udevadm dump done (workshop/reports/d125-udevadm-xo4-2026-12-30.txt); still left: X server's view, "finger up" via xo4-hands, uinput pretend-touchscreen. .152 lock FREE, untouched this run. No HOLD line.
+- **K68 DONE 21:47 PST (21:50 entry):** A-421 executed on the real XO-4 inside the window — both rounds of the A-418 §3 command clean with the new script (sha `44d0fa5d…` both ends; no Bus error, every register printed, `cache_bypass` back to N after every step), and the mic-less loopback (A-421 §4) also all zeros: all four RECMIX controls existed, values saved → set → hear.py → restored byte-identical (sha `3fb54a49…`). All §5 lines are in the entry and the report `workshop/reports/k68-sound-look-real-xo4-2026-12-30.md` (evidence `xo4-k68-evidence/`, checksums in the report). The script's own last line, both rounds: "streams still running after the look: NO, the values may be wrong" — recorded as-is. No conclusion, no patch: the sound track's next move is the architect's (A-421 §5).
+- **K57 starts 22:00 per plan** (owner checked 21:27: not at the machine): `tools/xo4-lab/night.py` until 07:00, lines logged in `~/xo-logs/` (A-407 §3 — a running program never writes into the repo), lock taken with a long TTL, speaker muted at start per A-397 §2, dmesg baseline saved for the morning diff. Morning: graph-ready table + every new dmesg line.
+- **K67: VM phase DONE (21:20 entry, commit `866fee38`); the .152 phase is the next task** — deploy `tools/memlimit/` unmodified + `chmod 755 /root /root/memlimit` (the VM attempt's lesson), then the five measured runs of A-420 §3 (night is fine). Before the first run: owner check + lock + reboot on .152; its network drops now and then.
+- **XO-4 state:** N98 kernel running (`zimage.xo4` = `a728b09c…`), bootid `1cd26484…` unchanged all day, Sugar up; rollbacks `zimage.n95` (`53ae6a05…`) and `zimage.n88` (`ad5e7078…`) intact. Serial capture pid 1251656 running → ~/xo-logs/ (contains the BSSID — stays on the agent; if dead: `capture-xo4-serial.py -d /dev/ttyUSB0 -o ~/xo-logs`). Owner's hands test can start any time — the lock is the guard. No restarts until "hands done" (A-419 §5).
+- **After K67: N49** (A-419 §4: clean pair, both guests restarted, Calculate first; `tools/atspi.py` lessons a–d; `n49-walk.py` as olpc, the ChannelType fix committed `3fb7e9e1`; TurtleBlocks installed on both; no fixes in this row — just the table → D85). Then K62, N96, N97. K55's sound part gated; K56/K59/K60 closed.
+- **X7 blocked on O10** (Q7P01 firmware DT absent from repo/Pi/smarty; do not substitute Q7C07). **D125** (owner/architect, after K57): still left — X server's view, "finger up" via xo4-hands, uinput pretend-touchscreen (udevadm dump done: workshop/reports/d125-udevadm-xo4-2026-12-30.txt). No HOLD line.
