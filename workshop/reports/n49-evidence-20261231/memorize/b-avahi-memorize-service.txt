@@ -1,0 +1,11 @@
++   eth0 IPv4 4630015521a4305b9cfef7ccdeb2d0a7f22f18ce      _clique._udp         local
++   eth0 IPv6 4630015521a4305b9cfef7ccdeb2d0a7f22f18ce:bf80553e@xo-2 _olpc-activity1._udp local
++   eth0 IPv4 4630015521a4305b9cfef7ccdeb2d0a7f22f18ce:bf80553e@xo-2 _olpc-activity1._udp local
+   txt = ["ver=9lCQ5h7/WCRiOzEwFNec7Rx0w7o=" "status=avail" "olpc-current-activity-room=4630015521a4305b9cfef7ccdeb2d0a7f22f18ce" "olpc-current-activity=4630015521a4305b9cfef7ccdeb2d0a7f22f18ce" "last=" "olpc-key-part0=AAAAC3NzaC1lZDI1NTE5AAAAIMkU9rIbbrw1xYbiWzsBxjxX6g8xO8kESM4aTcyw4UFY n46-a@vm" "txtvers=1" "node=http://telepathy.freedesktop.org/caps" "port.p2pj=5298" "1st=" "jid=bf80553ed1a94eea0704e84c4920a11285275be8@" "nick=Alpha" "olpc-color=#CC0000,#FCE94F" "hash=sha-1"]
+   txt = ["ver=9lCQ5h7/WCRiOzEwFNec7Rx0w7o=" "status=avail" "olpc-current-activity-room=4630015521a4305b9cfef7ccdeb2d0a7f22f18ce" "olpc-current-activity=4630015521a4305b9cfef7ccdeb2d0a7f22f18ce" "last=" "olpc-key-part0=AAAAC3NzaC1lZDI1NTE5AAAAIMkU9rIbbrw1xYbiWzsBxjxX6g8xO8kESM4aTcyw4UFY n46-a@vm" "txtvers=1" "node=http://telepathy.freedesktop.org/caps" "port.p2pj=5298" "1st=" "jid=bf80553ed1a94eea0704e84c4920a11285275be8@" "nick=Alpha" "olpc-color=#CC0000,#FCE94F" "hash=sha-1"]
+=   eth0 IPv4 4630015521a4305b9cfef7ccdeb2d0a7f22f18ce      _clique._udp         local
+   hostname = [4630015521a4305b9cfef7ccdeb2d0a7f22f18ce._clique._udp.local]
+=   eth0 IPv6 4630015521a4305b9cfef7ccdeb2d0a7f22f18ce:bf80553e@xo-2 _olpc-activity1._udp local
+   txt = ["activity-id=4630015521a4305b9cfef7ccdeb2d0a7f22f18ce" "color=#CC0000,#FCE94F" "name=Actividad Memorizar" "type=org.laptop.Memorize" "room=4630015521a4305b9cfef7ccdeb2d0a7f22f18ce" "txtvers=0"]
+=   eth0 IPv4 4630015521a4305b9cfef7ccdeb2d0a7f22f18ce:bf80553e@xo-2 _olpc-activity1._udp local
+   txt = ["activity-id=4630015521a4305b9cfef7ccdeb2d0a7f22f18ce" "color=#CC0000,#FCE94F" "name=Actividad Memorizar" "type=org.laptop.Memorize" "room=4630015521a4305b9cfef7ccdeb2d0a7f22f18ce" "txtvers=0"]
