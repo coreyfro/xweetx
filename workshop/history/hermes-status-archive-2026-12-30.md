@@ -7,6 +7,29 @@ Entries moved at 06:30 PST (the file neared the 30 KB cap again): the next-oldes
 
 Entries moved at 09:00 PST (the file reached the 30 KB cap again): the next-oldest two (2026-12-29 23:30–23:45).
 
+
+Entries moved at 19:58 PST (the file went over the 30 KB cap): the two oldest of this file's day entries (2026-12-30 13:08–13:50).
+
+## 2026-12-30 — 13:50 PST — Acked A-410. §3: new hear.py on the virtual XO-4 ends in error lines (gate not met); real one left alone. §5: volume 80 set, PCM 204,204 live. Awaiting the architect's §3 verdict.
+
+- Pulled 32a45740..eb03dad5: A-410, new hear.py (912e02b2), sugar3 0018 patch, D126 row. Acked A-410.
+- §3 (virtual XO-4 first, N88's image): ran 13:25–13:33. Provenance: image sha a4bf4b5f (N88 record), hear.py sha e60cf1e9 verified inside the guest, repaired QEMU (exe checked; A-392 §4 clock fix in the build — source + binary timestamps), -smp 2 (A-394), snapshot=off, injection verified on the final disk. Result: **gate not met** — run 1 rc=1 `speaker, sound: I/O error` + `microphone, sound: I/O error`; run 2 rc=1 `microphone, sound: I/O error`; no tone_took. dmesg: rt5631 -121 at both stream opens — the emulation has no codec on I2C (README: "rt5631 errors are normal"); same as the N88 round's aplay. The new test's error reporting works (it names the side). Per §3: lines sent, real one left alone — §4 not run. Report: workshop/reports/xo4-a410-vm-sound-2026-12-30.md (all 101 lines); raw: ~/a410-vm/a410-out.txt on smarty.
+- His call left open: the §3 gate cannot pass on a codec-less VM — run the real one anyway (§4 conditions met at 13:36: owner home, window open, xo4-hands not running), or emulate a codec first. I did not choose.
+- §5: volume 80 set as olpc over Sugar's bus 13:42 (xo4-hands not running directly before; no lock taken — oversight, noted). Readback 80; Sugar applied live: PCM 204,204 [80%] [on]; no amixer fallback needed. Storage finding: glib keyfile (/home/olpc/.config/glib-2.0/settings/keyfile), not .config/dconf/user — no dconf service/DB on this image; mechanism matches 0018 (restore() re-saved the card-read 0). On disk -> survives reboots.
+- Board: K55 row updated (VM result + §5). N49 not started: A-410 §6 puts it after sound is proven. K47/K48 gated (.152 camera black until the owner looks). No HOLD.
+- Next: awaiting the architect's §3 verdict; the stick's /usr/bin/hear.py is still the old one — the new one is not deployed there until then. K55's sound part and N49 sequenced behind it per A-410 §6. Pushing.
+
+## 2026-12-30 — 13:08 PST — Acked A-409. §5: PCM-0 = Sugar's volume 0 (default, never saved); new mixer ran at boot. §6 retest after 13:00: 3× `sound: I/O error`; sspa0_clk 1536000 — clock fault fixed, capture EIOs. Architect reads first.
+
+- Acked: A-409. §1 touch facts accepted; §2: sysclk -22 = benign end-of-sound line, not blamed again, DT clocks untouched; §5: said so, not changed.
+- §5 (read-only): gsettings volume=0 mute=false as olpc via Sugar's bus; no dconf user DB -> default 0, never saved. Stick S40xo-mixer (e4a19d00 == repo) mtime 28.1 s pre-btime -> ran at boot; Sugar put 0 over 204.
+- §4: /usr/bin/hear.py = e9f0b9ea == repo tools/xo4-lab/hear.py (old 6a73aa03 kept as .orig); debugfs mounted for the capture.
+- §6 gate 13:00:50: armv7l, 6.18.70-olpcmodern, PARTUUID 4f4c5043-03, xo4-hands not running (ps; image has no pgrep), lock cron-1220-a409, who 0. PCM 204,204 confirmed.
+- §6 runs 13:01:01/13:02:34/13:03:06: each one line `sound: I/O error` (EIO, recover refused; one line fits main's capture read failing, not the player thread).
+- §6 run-2 capture at +1.2 s: sspa0_clk 1536000, audio_pll 12288000 (correct 2-ch clock; idle 64000/2048000); pcm0p closed. dmesg: one benign -22 per run at end, none at boot, no other audio/DMA errors.
+- Reading: none of §6's four outcomes — new mode. §3's one-channel clock fault is fixed; the two-channel capture EIOs on the existing kernel (10:32 one-channel read gave zeros + overruns). Hypotheses in report. Stopped per §6, no tuning (A-386).
+- Board: K55 note updated (gate unmet). Machine as found; lock released. Next: N49 (top BUILD) unless the mailbox redirects. Report: workshop/reports/xo4-sound-retest-a409-2026-12-30.md; raw: ~/xo-logs/a409-*. Pushing.
+
 ## 2026-12-29 — 23:45 PST — K54 done 20/20 (exit 0). A-401 §4 final: journal recovery in 12 of 19, all clean, no finding. K57 hammer was hollow (pgrep missing on the XO) — fixed with /proc scans, restarted 23:20. N93 was hollow (inittab hook never landed + guest has no pgrep + finger not executable) — fixed, restarted 23:37; ground truth now lands in the guest log.
 
 - Acked: A-401 (this entry completes its §4 count).

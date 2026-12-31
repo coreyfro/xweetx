@@ -1,0 +1,35 @@
+47989a7a6c4c2957735d5a5b925483c57fa28c09c737f2a72cdf85651e6fad53  /root/k66-hear.txt
+7ad27f8092cf990d2c5481921cfcbd42d7f9ebfde75030dcd100c18b7deaa59a  /root/k66-look.txt
+47989a7a6c4c2957735d5a5b925483c57fa28c09c737f2a72cdf85651e6fad53  /root/k66-hear2.txt
+2d82811765217156d1403e5b1f39ac5669e8721df9906abd602f5e9307f74e6d  /root/k66-look2.txt
+b50b80fc01b5929beae573ae10e67b66157ad372d420a9131fc8fcd7ac64229a  /root/sound-look.py
+
+[   17.633452] mwifiex_sdio mmc2:0001:1: CMD_RESP: cmd 0x242 error, result=0x2
+[   17.880291] mwifiex_sdio mmc2:0001:1: info: MWIFIEX VERSION: mwifiex 1.0 (14.68.35.p66.0) 
+[   17.909728] mwifiex_sdio mmc2:0001:1: driver_version = mwifiex 1.0 (14.68.35.p66.0) 
+[   26.081311] genpd_provider gpu: sync_state() pending due to d4014000.timer
+[   26.103412] genpd_provider gpu: sync_state() pending due to d4010000.rtc
+[   26.965188] mwifiex_sdio mmc2:0001:1: info: trying to associate to bssid <redacted: the router's radio address, A-398>
+[   27.058209] mwifiex_sdio mmc2:0001:1: assoc: associated with <redacted>
+[   27.093218] mwifiex_sdio mmc2:0001:1: info: associated to bssid <redacted> successfully
+[   27.193342] mwifiex_sdio mmc2:0001:1: key: send EAPOL to <redacted>
+[   27.267597] mwifiex_sdio mmc2:0001:1: key: send EAPOL to <redacted>
+[   27.349879] mwifiex_sdio mmc2:0001:1: CMD_RESP: cmd 0x23f error, result=0x2
+[  123.486517] mwifiex_sdio mmc2:0001:1: CMD_RESP: cmd 0x23f error, result=0x2
+[  231.130264] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[  238.093293] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[  260.385045] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[ 3246.079470] 8<--- cut here ---
+[ 3246.089655] Unhandled fault: external abort on non-linefetch (0x018) at 0x769911e4
+[ 3246.152100] [769911e4] *pgd=70556831
+[ 3253.150902] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[ 3309.002793] 8<--- cut here ---
+[ 3309.012913] Unhandled fault: external abort on non-linefetch (0x018) at 0x76a741e4
+[ 3309.076236] [76a741e4] *pgd=705a7831
+[ 3316.079918] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[ 6795.743158] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[ 6869.636029] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+47989a7a6c4c2957735d5a5b925483c57fa28c09c737f2a72cdf85651e6fad53  workshop/reports/xo4-k66-evidence/k66-hear2.txt
+47989a7a6c4c2957735d5a5b925483c57fa28c09c737f2a72cdf85651e6fad53  workshop/reports/xo4-k66-evidence/k66-hear.txt
+2d82811765217156d1403e5b1f39ac5669e8721df9906abd602f5e9307f74e6d  workshop/reports/xo4-k66-evidence/k66-look2.txt
+7ad27f8092cf990d2c5481921cfcbd42d7f9ebfde75030dcd100c18b7deaa59a  workshop/reports/xo4-k66-evidence/k66-look.txt

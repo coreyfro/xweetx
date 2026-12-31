@@ -1,0 +1,31 @@
+# pins, always on
+d401e0b4  pin 24 clock for the sound chip  00000145  original 00000145
+d401e0b8  pin 25 bit clock                 00000141  original 00000141
+d401e0bc  pin 26 frame                     00000041  original 00000041
+d401e0c0  pin 27 to the sound chip         00000141  original 00000141
+d401e0c4  pin 28 from the sound chip       000000c1  original 000000c1
+# while the tone plays
+d428210c  power: sound clock and switch    00000000  original 00000700   <-- different
+d4282164  power: bus clocks                00000000  original 0000000f   <-- different
+d4282240  power: core and memory           00000000  original 0000000f   <-- different
+c0ffd810  engine: play from                d1030390  
+c0ffd820  engine: play to                  c0ffdc80  original 00000080   <-- different
+c0ffd840  engine: play control             00815020  
+c0ffd870  engine: play descriptor          d1032040  
+c0ffd814  engine: record from              c0ffdc00  original 00000080   <-- different
+c0ffd824  engine: record to                d1031eb4  
+c0ffd844  engine: record control           00815008  
+c0ffd874  engine: record descriptor        d1032030  
+c0ffdc08  port: record format              000801a5  original 000801a5
+c0ffdc0c  port: record frame, on           01f503f1  original 01f503f1
+c0ffdc10  port: record limit               00000000  original 00000000
+c0ffdc20  port: record queue               00000047  
+c0ffdc34  port: clock dividers             00020903  original 00000903   <-- different
+c0ffdc38  port: PLL 0                      a00da18d  original a00da191   <-- different
+c0ffdc3c  port: PLL 1                      00010801  original 30010801   <-- different
+c0ffdc88  port: play format                000801a5  original 000801a5
+c0ffdc8c  port: play frame, on             01f103f1  original 01f103f1
+c0ffdc90  port: play limit                 00000001  original 00000001
+c0ffdca0  port: play queue                 00000047  
+loudest sample where the engine plays from: 11000
+streams still running after the look: yes
