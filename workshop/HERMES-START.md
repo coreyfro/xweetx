@@ -95,7 +95,7 @@ One XO-4 is a bench machine: **only while it runs our system from the USB stick.
 
 ## Build and check
 
-- **Sugar's screens:** F1 Neighborhood, F2 Group (friends only), F3 Home, F4 the activity. Prove by its title or search field that you look at the right one (A-432).
+- **Sugar's screens:** F1 Neighborhood, F2 Group (friends only), F3 Home, F4 the activity. Prove by its title or search field that you look at the right one (A-432). F1 to F3 hide the activity windows, F4 brings them back. An icon's menu opens when the pointer rests on it for 2 s; a click then closes it (A-434).
 - Every image: `tools/build.sh` on smarty, in tmux ([`SMARTY.md`](SMARTY.md) has the flavours and the memory rules). It runs
   the static CPU check, the import probe, the no-keys check and the language and settings checks itself.
 - Compare a new image with the one before: `diff -rq --no-dereference` of the unpacked roots, and `tools/pyc-gate.py OLD NEW`.

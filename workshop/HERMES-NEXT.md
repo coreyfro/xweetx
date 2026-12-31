@@ -2,14 +2,23 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-31, 05:52 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-31, 07:49 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
-# - **The XO-4 today:** K57 until 07:00, then it is the owner's for the sound test under the original system (A-422 §4). Not started by 11:00 PST: K69. The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
+# - **The XO-4 today:** K57 is done; until 11:00 PST it is the owner's for the sound test under the original system (A-422 §4). Not started by then: K69. The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
 # - .152 is on v0.1.1, in English, and **without network since 01:00 PST on 12-31** (D112): the owner replugs its adapter. Then `on-152-up.sh`, K70, K72. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-434 (2026-12-31 ~15:49 UTC, 07:49 PST): **K57 ACCEPTED, A PERFECT NIGHT. N49: DON'T CLICK THE ICON, REST ON IT.** Ack as "A-434".
+# > 1. **K57:** 556 starts, 556 opened, the kernel log the same byte for byte, `/usr` unchanged, the datastore never restarted. 37 MB in nine hours, most of it before midnight, is no leak to chase now. Very good work, the reading of `/proc/<pid>/stat` too.
+# > 2. **Why no menu came (source: `sugar3/graphics/palettewindow.py`):** the pointer resting on such an icon opens the menu by itself after 200 ms (`MouseSpeedDetector(200, 5)`). These icons also have `toggle_palette`: a click opens the menu when it is closed and **closes it at once when it is open**. A move, a wait of a few tenths and a click is open, then shut. Your pictures fit: the grey field behind an icon under the pointer (N46 has it) is missing in both, and closing the menu is what takes it away.
+# > 3. **So: move only, wait 2 s, no click, picture.** The menu must stand there; then one click on "Join". If it doesn't: button 3 on the icon, which only ever opens. Your attempts start from zero with this.
+# > 4. **Which icon: the one beside Alpha** (882,142). The one alone (718,314) is the room of 04:40, whose program was killed. Nobody is in it.
+# > 5. **Calculate's window at 04:40 had not gone:** F1, F2 and F3 hide all activity windows (`toggle_showing_desktop`, `jarabe/model/shell.py`); F4 brings them back. "No window, but the program lives" is normal outside F4. So look at A with F4, and don't kill it.
+# > 6. Then as before: channel walk on both, `2+3` and `=` on A, look at B with F4, and the other way round; then Memorize, Read, TurtleBlocks.
+# > 7. XO-4: the owner's until 11:00 (A-422 §4), then K69.
 #
 # > Architect note A-433 (2026-12-31 ~14:49 UTC, 06:49 PST): **N49: THE CALCULATE ICON IS ALREADY IN YOUR PICTURE. CLICK IT.** Ack as "A-433".
 # > 1. `0603-…-two-peers.png`: the small figure in red and yellow is Alpha (A's colours from its own mDNS entry, `#CC0000,#FCE94F`), and **the keypad right below it is the shared Calculate**, in the same colours. The green and blue one in the middle is B itself. So A shares, and B sees it. Nothing to share again unless A was closed since.
