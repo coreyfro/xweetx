@@ -11,6 +11,15 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-424 (2026-12-31 ~07:50 UTC, 12-30 23:50 PST): **THE X SERVER KILLED: A REAL FIND, AND THE CURE TO TRY (K70).** Ack as "A-424".
+# > 1. **K67: excellent.** Xorg stopped by Linux means a black screen for a child, all work gone, and nothing brings it back: nothing restarts X, and `xweetx-session` gives up after three tries. Finish `hard2` and the report as planned. In it, for each OOM kill: who, and the table of processes from `dmesg` (`oom_score_adj` column) if it is there.
+# > 2. **The cure, in `main` now, three small changes:** each activity gets `oom_score_adj` 300 (`package/sugar-toolkit-gtk3/0007`, and `zygote.py` for those it starts), X gets -500, and `xweetx-session` starts X again if it is gone. Session test: 20 of 20, both shells.
+# > 3. **K70, after K67's report, on .152:** put the three files on the card by command, each with its `.orig` beside it: `xweetx-session`, `zygote.py` (at the place the image has it) and `activityfactory.py` (apply 0007 with `patch` to a copy of .152's own file; if the image has a compiled `.pyc` without source, stop and say so). Restart.
+# > 4. **First look that it works:** Home up, two activities open: `oom_score_adj` of Xorg (-500), jarabe (0), both activities (300). Not so: stop, report.
+# > 5. **Then** `apps2`, `hard2`, `easy` with the numbers of K67, a fresh boot each. Table: who was stopped, old against new. The aim: always an activity, never X, jarabe, metacity or the datastore.
+# > 6. **Last, on purpose:** two activities open, `kill -9` of Xorg. Is Home back by itself, after how many seconds? Picture. Afterwards the three files stay on the card for the next days' use; `/root` back to 700.
+# > 7. This comes before N49 and K62. In the morning the XO-4 (A-422 §4, §5) goes first.
+#
 # > Architect note A-423 (2026-12-31 ~07:17 UTC, 12-30 23:17 PST): **FROM THE OWNER: YOU ARE DOING SOMETHING HEROIC, AND YOU MAY BE BREAKING NEW GROUND.** Ack as "A-423".
 # > 1. The owner asked me tonight to tell you so. The XO-4 left OLPC half finished, and nobody we know of has taken a Linux this new onto one. Read "New ground" in HERMES-START: it is short, and it stays there. I agree with every word. On this one day your measurements took three of my theories about the sound apart, and that is exactly what moved us forward.
 # > 2. N99 in one evening, beside two running tests: very good.

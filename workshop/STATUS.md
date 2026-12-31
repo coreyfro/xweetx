@@ -17,6 +17,7 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-30, 23:50 PST: the memory test found a real weakness.** In one of four runs on the XO-1, Linux stopped the program that draws the screen instead of an app: black until a restart. A cure is written and passes its own test here: apps go first, the screen program is protected, and it is started again if it stops. Hermes tries it on the XO-1 next (K70).
 - **12-30, 19:53 PST: a new test for running out of memory (K67, your idea).** Apps are opened until the XO-1 is full, and all of them are switched all the time, so nothing can rest in zram. Then a greedy program does the same faster. It records what slows down, what dies first and whether the machine recovers. Hermes starts tonight; the XO-1 may need its power button tomorrow.
 - **12-30, 18:43 PST: XO-4 sound: two suspects tested on the real machine, both innocent.** Neither the address nor the word size brought sound. Next is a look at the wires' settings while the tone plays (K65); it changes nothing and needs no
   restart.

@@ -20,6 +20,7 @@ package/sugar-toolkit-gtk3/0001-* | build
 package/sugar-toolkit-gtk3/0002-* | build
 package/sugar-toolkit-gtk3/0003-* | first-start
 package/sugar-toolkit-gtk3/0006-* | sugar-fixes
+package/sugar-toolkit-gtk3/0007-* | out-of-memory-xo
 package/sugar-activity-calculate/0001-* | nine-activities
 patches/v0.2/sugar-activity-calculate/0002-* | calculate-digits
 package/sugar-activity-turtleart/0002-* | turtle-python314

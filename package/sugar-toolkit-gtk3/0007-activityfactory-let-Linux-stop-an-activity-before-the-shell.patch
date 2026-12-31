@@ -1,0 +1,25 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH] activityfactory: let Linux stop an activity before the shell
+
+When memory runs out, Linux stops the largest program. On an XO-1 with many
+activities open that can be the shell or the X server, and then all work is
+gone. Give each activity a higher oom_score_adj, so that one of them goes
+first. The shell already shows when an activity has ended.
+
+---
+--- a/src/sugar3/activity/activityfactory.py
++++ b/src/sugar3/activity/activityfactory.py
+@@ -233,6 +233,13 @@
+                                  stdout=log_file.fileno(),
+                                  stderr=log_file.fileno())
+ 
++        # When memory runs out, Linux should stop an activity, not the shell.
++        try:
++            with open('/proc/%d/oom_score_adj' % child.pid, 'w') as score:
++                score.write('300')
++        except OSError:
++            logging.debug('Could not set oom_score_adj of %d', child.pid)
++
+         GLib.child_watch_add(child.pid,
+                              _child_watch_cb,
+                              (log_file, self._handle.activity_id))

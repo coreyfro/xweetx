@@ -135,6 +135,22 @@ zygote_start() {
   log "the activity zygote starts once Home is up (log: $ZLOG)"
 }
 
+# The X server draws for everybody, so it must not be what Linux stops when memory runs out: on an XO-1 it was, and the
+# screen stayed black (K67). x_check asks Linux to take something else first, and if X is gone all the same, starts it again.
+XPIDFILE=${XWEETX_TEST_XPIDFILE:-/var/run/xorg.pid}
+XINIT=${XWEETX_TEST_XINIT:-/etc/init.d/S40xorg}
+XPROC=${XWEETX_TEST_XPROC:-/proc}
+x_check() {
+  [ -s "$XPIDFILE" ] && [ -x "$XINIT" ] || return 0     # X isn't ours to look after
+  if [ ! -d "$XPROC/$(cat "$XPIDFILE")" ]; then
+    log "the X server is gone: starting it again"
+    "$XINIT" restart >/dev/null 2>&1
+    tries=0
+    until xwait_once || [ $tries -ge 50 ]; do tries=$((tries + 1)); sleep "$X_POLL"; done
+  fi
+  echo -500 2>/dev/null > "$XPROC/$(cat "$XPIDFILE")/oom_score_adj" || log "cannot protect the X server from running out of memory"
+}
+
 choice() {
   c=$(head -n1 "$CHOICE_FILE" 2>/dev/null | tr -d ' \r')
   case "$c" in xweetx|desktop) echo "$c" ;; *) echo "$XWEETX_DEFAULT" ;; esac
@@ -143,6 +159,7 @@ run_session() {   # run_session NAME: runs it to the end; returns 0 if it lasted
   cmd=$(cmd_of "$1")
   installed "$cmd" || { log "$1 session not installed ($cmd)"; return 2; }
   log "starting the $1 session ($cmd) as $XWEETX_USER on $XWEETX_DISPLAY"
+  x_check
   zygote_stop
   [ "$1" = xweetx ] && zygote_start
   t0=$(now)

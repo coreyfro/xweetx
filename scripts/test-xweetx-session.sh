@@ -144,6 +144,21 @@ rm -f "$T/zy"; LIM=60; conf "$T/sugar-fake 3" "$T/good desktop"; run 1; sleep 2
 check "zygote: the session ends first: no zygote" '[ ! -e "$T/zy" ] && grep -q "jarabe-gone" "$T/home/.sugar-zygote.log"'
 kill $sw 2>/dev/null; wait $sw 2>/dev/null
 
+# --- K67: the X server is protected when memory runs out, and comes back if it was stopped ---
+mkdir -p "$T/proc/41"; echo 41 > "$T/xorg.pid"
+printf '#!/bin/sh\necho "$1" >> %s/xinit.log\nmkdir -p %s/proc/42; echo 42 > %s/xorg.pid\n' "$T" "$T" "$T" > "$T/S40xorg"
+chmod +x "$T/S40xorg"
+unset XWEETX_TEST_ZWATCH
+export XWEETX_TEST_XPIDFILE="$T/xorg.pid" XWEETX_TEST_XINIT="$T/S40xorg" XWEETX_TEST_XPROC="$T/proc"
+conf "$T/good xweetx" "$T/good desktop"; run 1
+check "X alive: protected, not restarted" '[ "$(cat "$T/proc/41/oom_score_adj")" = -500 ] && [ ! -e "$T/xinit.log" ]'
+printf '#!/bin/sh\necho "$1 ran" >> %s/ran\nrm -rf %s/proc/41\nsleep 2\n' "$T" "$T" > "$T/x-dies"; chmod +x "$T/x-dies"
+conf "$T/x-dies xweetx" "$T/good desktop"; run 2
+check "X stopped during a session: started again once, protected, and the session is back" \
+  '[ "$(cat "$T/xinit.log")" = restart ] && [ "$(cat "$T/proc/42/oom_score_adj")" = -500 ] && [ "$(grep -c "xweetx ran" "$T/ran")" = 2 ]'
+rm -f "$T/xorg.pid" "$T/xinit.log"; conf "$T/good xweetx" "$T/good desktop"; run 1
+check "no X of ours: left alone" '[ ! -e "$T/xinit.log" ] && ! grep -q "X server" "$T/out"'
+
 rm -rf "$T"
 [ $fail = 0 ] && echo PASS || echo FAIL
 exit $fail

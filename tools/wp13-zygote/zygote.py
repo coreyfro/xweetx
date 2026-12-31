@@ -388,6 +388,14 @@ def _child(conn, listen_fd, req):
     except OSError:
         pass  # cannot happen for a just-forked child; paranoia is cheap
 
+    # When memory runs out, Linux should stop an activity, not Sugar itself. A
+    # normal launch gets the same number from activityfactory.py.
+    try:
+        with open("/proc/self/oom_score_adj", "w") as score:
+            score.write("300")
+    except OSError:
+        pass
+
     # Per-launch environment: the shell's get_environment() output lives in
     # the CLIENT's environ (SUGAR_BUNDLE_PATH/ID, SUGAR_ACTIVITY_ROOT, the
     # bundle bin on PATH, ...); the zygote's own predates it.

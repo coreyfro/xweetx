@@ -39,6 +39,7 @@ vm    | restart-and-off | 3 | 30 | echo "N96"; exit 77
 xo    | ten-restarts    | 3 | 60 | echo "K61"; exit 77
 xo    | nine-activities-xo | 3 | 60 | echo "K61"; exit 77
 xo    | as-fast-as-before  | 3 | 60 | echo "K61"; exit 77
+xo    | out-of-memory-xo | 3 | 60 | echo "K61"; exit 77
 xo    | sound-wifi-keys | 3 | 30 | echo "K61"; exit 77
 xo    | update-from-the-last-release | 1 | 60 | echo "K61"; exit 77
 xo    | the-night       | 1 | 660 | echo "K61"; exit 77
