@@ -1,0 +1,64 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH] ASoC: mmp-sspa: use 32-bit words on the MMP3
+
+For 16-bit sound the driver sets the port to 16-bit words, one word in each
+of two phases. OLPC's own kernel for the XO-4 (3.5) does it differently: words
+of 32 bits, both channels in one phase, 64 bit clocks in a frame. The samples
+in memory stay 16 bits wide.
+
+That is on purpose. OLPC once changed it to 16-bit words, "recording stopped
+working correctly", and the change was taken back (olpc-kernel, arm-3.5,
+commit e2d16b1888f6, "Revert a change that had used SSPA_CTL_16_BITS instead
+of SSPA_CTL_32_BITS", Saadia Baloch, 2013).
+
+Do the same on the MMP3, with a "compatible" of its own. The MMP2 stays as it
+is.
+
+---
+--- a/sound/soc/pxa/mmp-sspa.c
++++ b/sound/soc/pxa/mmp-sspa.c
+@@ -37,6 +37,7 @@
+ 	struct clk *audio_clk;
+ 	struct clk *sysclk;
+ 
++	bool is_mmp3;
+ 	int running_cnt;
+ 	u32 sp;
+ 	u32 ctrl;
+@@ -255,6 +256,18 @@
+ 	sspa_ctrl &= ~SSPA_CTL_XSSZ2_MASK;
+ 	sspa_ctrl |= SSPA_CTL_XSSZ2(bitval);
+ 
++	/*
++	 * The MMP3 does not record with 16-bit words. Give each 16-bit sample
++	 * 32 bit clocks, and put both channels into one phase.
++	 */
++	if (sspa->is_mmp3 && bits == 16) {
++		bits = 32;
++		sspa_ctrl = sspa->ctrl |
++			    SSPA_CTL_XFRLEN1(params_channels(params) - 1) |
++			    SSPA_CTL_XWDLEN1(SSPA_CTL_32_BITS) |
++			    SSPA_CTL_XSSZ1(SSPA_CTL_32_BITS);
++	}
++
+ 	sspa->sp &= ~SSPA_SP_FWID_MASK;
+ 	sspa->sp |= SSPA_SP_FWID(bits - 1);
+ 
+@@ -480,6 +493,9 @@
+ 	if (!sspa)
+ 		return -ENOMEM;
+ 
++	sspa->is_mmp3 = of_device_is_compatible(pdev->dev.of_node,
++						"marvell,mmp3-sspa");
++
+ 	if (pdev->dev.of_node) {
+ 		sspa->rx_base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
+ 		if (IS_ERR(sspa->rx_base))
+@@ -569,6 +585,7 @@
+ #ifdef CONFIG_OF
+ static const struct of_device_id mmp_sspa_of_match[] = {
+ 	{ .compatible = "marvell,mmp-sspa" },
++	{ .compatible = "marvell,mmp3-sspa" },
+ 	{},
+ };
+ 

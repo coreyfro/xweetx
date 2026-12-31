@@ -1,0 +1,50 @@
+# How the original XO-4 system plays and records sound (2026-12-30, desk)
+
+The owner's idea: read how the original does it. Nobody touched the machine's own storage for this: OLPC's kernel
+source is public (`dev.laptop.org/git/olpc-kernel`, branch `arm-3.5`), and so is the original system (`32023o4.zd`).
+
+Files read: `sound/soc/pxa/mmp-sspa.c` (the port), `mmp-pcm.c` (the buffers), `olpc-xo-1-75.c` (the board),
+`drivers/dma/mmp_tdma.c` (the transfer engine), `sound/soc/codecs/rt5631.c` (the sound chip), and their history.
+
+I did not check that the source of the branch's last day is exactly what `32023o4` was built from.
+
+## What is different
+
+| | Original (3.5, works) | Ours (6.18) | Weight |
+|---|---|---|---|
+| Size of a word on the wire, 16-bit sound | **32 bits**, 64 clocks in a frame | 16 bits, 32 clocks in a frame | **high** |
+| Phases | one, with both channels | two, one channel in each | goes with the line above |
+| Address of the port for the transfer engine | **0x80 for both directions** (a slip in the C code) | 0x00/0x80, full address with 0014 | speaks against 0014 |
+| Receiver on | already in `hw_params()` when recording | when the stream starts, after the transfer engine | small in `hear.py` (the player has it on already); matters for recording alone |
+| Buffers in the audio memory | each starts on an 8 KB boundary | each starts on a 4 KB boundary | crackling in recordings, not silence |
+
+The same in both: sound chip follows the port's clock, I2S, 256 clocks per sample for the chip, transfers of
+4 bytes, packed samples, FIFO limits 1 and 0.
+
+## The strongest line
+
+Commit `e2d16b1888f6` (2013-01-07), "Revert a change that had used SSPA_CTL_16_BITS instead of SSPA_CTL_32_BITS":
+
+> It turns out the comment in the next block of code indicates that this doubling was done on purpose, and because of
+> the previous change, recording stopped working correctly. This commit fixes 16 bit recording.
+
+Linux today does what that change did. `patches/linux-xo4/0015` does it the original's way, only on the XO-4's chip.
+
+## The address (0014) is probably not it
+
+The original computes it like this:
+
+    dma_data->dev_addr = sspa->phys_base + (playback) ? SSPA_TXD : SSPA_RXD;
+
+`+` binds before `?`, so the result is always `SSPA_TXD`, 0x80, never the real address. That kernel plays and records.
+So the MMP3 seems to ignore the address, as the comment in Linux says. 0014 does no harm; K63 shows whether it helps.
+
+## For later, when there is sound
+
+- 8 KB boundaries: commit `a2200ace4655` ("popping in the recorded audio stream").
+- Recording alone: receiver on before the transfer engine, commit `b5d740658462` ("Make recording work").
+- 24-bit sound never worked in the original either (`38b7d1046d64`).
+
+## What this is not
+
+Not proven on the machine. That is K64.

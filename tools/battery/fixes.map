@@ -30,6 +30,7 @@ patches/linux-xo4/0008-*      | sound-wifi-keys
 patches/linux-xo4/0009-*      | sound-wifi-keys
 patches/linux-xo4/0013-*      | sound-wifi-keys
 patches/linux-xo4/0014-*      | sound-wifi-keys
+patches/linux-xo4/0015-*      | sound-wifi-keys
 patches/linux-xo1-6/0001-*    | sound-wifi-keys
 
 # The build is the test

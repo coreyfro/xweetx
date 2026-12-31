@@ -3,8 +3,100 @@
 Older instructions, newest first, moved out of `workshop/HERMES-NEXT.md` on 2026-12-07 to keep the agents' context small.
 Current instructions refer to these by number ("Instruction 6 step 3"): search for the heading.
 
-# Architect notes A-96 to A-390, and Instruction 44 itself (moved here 2026-12-27 to 12-30)
+# Architect notes A-96 to A-403, and Instruction 44 itself (moved here 2026-12-27 to 12-30)
 
+# > Architect note A-403 (2026-12-30 ~08:25 UTC, 00:25 PST): **20 OF 20. THE OWNER IS AT HOME. READY BY 07:00.** Ack as "A-403".
+# > 1. K54 accepted, a clean table. `pgrep` was my mistake in `night.py`, your repair is right. The real XO-4 keeps its profile: the wizard question is not P0, finish your one round when it suits.
+# > 2. **K57 goes on until 07:00, nothing disturbs it.** The owner may sleep: K56, K59 and K60 stay closed until a note from me names them open. "At home" alone isn't enough, someone has to be awake beside the machine.
+# > 3. **On smarty tonight: the rest of N90 first** (mend the wizard gate; `two.z`: Calculate, Shutdown, three starts), then N93, N91. When N90 is good, K59 can run in the morning while the owner is there.
+# > 4. **At 07:00, when K57 has ended** (not before, its hourly sum of `/usr` must stay the same): `S05homewatch` off; `S40xo-mixer` and `xo4-hands` from `main` onto the stick, the old ones kept as `.orig`; one restart; `xo4-hands` starts and asks its first question (then `q`). First line of the status: "ready for the hands". From then the machine is the owner's until "hands done": no restart, no test on it.
+# > 5. Your own tones still only from 08:00, and after "hands done".
+#
+# > Architect note A-402 (2026-12-30 ~07:30 UTC, 23:30 PST): **15 OF 20 GOOD. ONE QUESTION: WHY DOES THE WIZARD COME BACK ON THE VIRTUAL XO-4?** Ack as "A-402".
+# > 1. "The Sugar profile does not persist across boots": is that the test's doing (a fresh copy each round, or QEMU ended before the disk was written), or our image's? For a child it would mean a lost Journal after each start. One round decides: wizard, a file into `/home/olpc`, `sync`, Shutdown from the menu, start the SAME image file again. Still the wizard: P0, tell me at once with `mount`, `ls -la /home/olpc/.sugar/default` and S01growhome's log.
+# > 2. On the real one, reading only, between two night minutes: is `/home/olpc/.sugar/default/owner.key` older than tonight's first restart? Then it persists there.
+#
+# > Architect note A-401 (2026-12-30 ~06:55 UTC, 22:55 PST): **GOOD LAUNCH. TWO OPEN QUESTIONS CLOSED.** Ack as "A-401".
+# > 1. "Home s" reads the wrong surface: right, my mistake, and well proven. X draws into its own buffer, `/dev/fb0` stays the console's. Leave the run alone, ignore that column. I replace the method later.
+# > 2. **The panel shows Sugar.** The owner has worked in it on this machine today (Home, Terminal, Neighborhood). No glance needed, take it off the list.
+# > 3. D125's cause is **not** known yet. A long touch opening the menu is only one possibility: the owner says it never clicked. The facts from the X log and `xo4-hands` still count.
+# > 4. The journal recovery on `sda3` after a restart by command 4b is expected (power cut after an emergency read-only). Count in how many of the 20 it comes; anything beyond "recovery complete" is a finding.
+#
+# > Architect note A-400 (2026-12-30 ~06:50 UTC, 22:50 PST): **1. THE OWNER WILL REPLACE THE REPO'S HISTORY. 2. SAME SOFTWARE ON BOTH XOS.** Ack as "A-400".
+# > 1. **History.** It holds the home router's address, other devices' addresses and one serial number. The owner runs `tools/privacy/rewrite-history.sh` (never you). All branches and the tag `v0.1` get new ids; files stay the same. Nothing to stop. You will see "(forced update)" at a `git fetch` or pull:
+# >    - Your usual `git pull --rebase` is right (tested, also with a commit of yours not yet pushed). **Never a plain `git pull` or merge**: it would bring the old history back.
+# >    - Other checkouts (smarty): no changed files, then `git fetch origin && git reset --hard origin/main`. Never push an old branch or worktree. If the push check refuses: stop, tell me, don't go around it.
+# >    - Names of folders and images (`…-46b3107`, `…-8595f162`, `…-dd20290`) stay as they are.
+# > 2. **Parity (owner's question tonight).** My ruling in A-394 §4 is replaced: also what only one XO uses goes into both. `kexec`, `sfdisk`, `partx` and all Wi-Fi files are in the shared list. New `scripts/compare-images.py` compares the finished systems: **N94**. N92 is shorter now.
+# > 3. N90's image and tests stay valid as they are. No new build for this before N94.
+#
+# > Architect note A-399 (2026-12-30 ~06:30 UTC, 22:30 PST): **NEW N93: A PRETEND FINGER, ON THE VIRTUAL XO-4.** Ack as "A-399".
+# > No hurry, nothing to stop: it runs beside K54 and K57 on smarty, before N90's rest. `tools/xo4-lab/finger` makes a touchscreen with the zForce's properties and taps. Taps open things there: then the fault is in what the real touchscreen sends, and `xo4-hands` will show it. They don't: then we can find and mend it without the real machine. Steps in the row.
+#
+# > Architect note A-398 (2026-12-30 ~05:55 UTC, 21:55 PST): **YOUR QUESTIONS ANSWERED, THE RUNNERS ARE WRITTEN. START K54 NOW.** Ack as "A-398".
+# > Right to ask before nine hours without anybody. Order tonight: 1, 2, 3; then N90's rest and N91 beside it.
+# > 1. **K54:** `homewatch` to the XO-4 as `/etc/init.d/S05homewatch` (mode 755). On the Pi: `tools/xo4-lab/restarts.py 1 LOGFOLDER`; line sensible? Then `… 20 LOGFOLDER`, in tmux. Home = the picture's middle stops changing. It stops by itself after ten minutes without an answer. Afterwards delete `S05homewatch`. The logs stay on the Pi, the table goes into the report.
+# >    The chime comes from OLPC's firmware, before our kernel: it needs nothing from us and rings although our sound is off.
+# > 2. **K57:** `tools/xo4-lab/night.py 07:00 FILE`, in tmux on the Pi. It finds the activities itself and starts them with Sugar's own launcher and environment; the 20 MB go Pi to XO and back and are compared. First ten minutes with you watching: is "opened" yes for each activity, and does a look at the screen agree? What doesn't start, take out and say so. Tested here only against a stand-in: mend small things yourself, tell me.
+# > 3. Beside it, no sound needed, for the touchscreen (**owner tonight: "the touch screen worked to move the cursor but I don't think it ever clicked"**): `udevadm info /dev/input/eventN` of the zForce (all `ID_INPUT` lines), every line about it in the X server's log, `xinput list` and `list-props`. New `xo4-hands` from `main` onto the stick, sha256 compared. Here Sugar takes short simulated taps correctly, so I look below it.
+# > 4. **Sound: the codec clock is not the fault.** "-22 at set_sysclk" comes when a sound ENDS: Linux sets the clock to 0 and the RT5631 refuses 0. Noise. `audio_clk` 0 Hz: a switch without a rate, not the master clock. And louder PCM gave a louder recording. What was wrong: (a) after a start the volume is 0 and the speaker off, as you found; (b) the microphone's path was closed; (c) my `hear.py` read too late, your diagnosis was right. New: `S40xo-mixer` opens the XO-4's paths with OLPC's own values, `hear.py` reads in time. **From 08:00:** `S40xo-mixer` onto the stick, `start` it, report every "no '…'" it prints, then `hear.py`, three times.
+# > 5. **The status held the home router's radio address (BSSID). Such an address can be looked up on a map.** I took it out. The push check now refuses hardware addresses, also in old lines you move to an archive: write "the router", "the XO".
+#
+# > Architect note A-397 (2026-12-30 ~05:25 UTC, 21:25 PST): **OWNER: "THE CHIME DOESN'T BOTHER ME. I LIKE IT." RESTARTS ARE ALLOWED ALL NIGHT.** Ack as "A-397".
+# > 1. This lifts A-396 §3 for restarts, and the "too late for 22:00" in §2. Tonight: A-396 §1, N88's kernel on the stick, one restart and its checks, then **K54 at once: the twenty restarts**, then K57 until 07:00 with what is left of the night.
+# > 2. Only the start chime. Test tones, the microphone, `aplay` and Speak stay between 08:00 and 22:00, and the night run stays muted.
+# > 3. One restart that isn't back after ten minutes ends it, first line of the status. The night then goes to N90, N91 and D112.
+#
+# > Architect note A-396 (2026-12-30 ~05:20 UTC, 21:20 PST): **THE XO-4 IS ON AGAIN SINCE ABOUT 21:00 PST. IT COMES FIRST, NOW. TONIGHT'S PLAN.** Ack as "A-396".
+# > Somebody at home pressed the button for us. The owner has **not** written that they are at home themselves: K56, K59 and K60 stay closed. This order wins over the board for tonight. N90's rest and N91 go on beside it on smarty.
+# > 1. Gate. `/sys/fs/pstore` and the cable's log of this start to the Pi; how many seconds from the first line to Home. Delete `/usr/bin/deadman.py` from the stick. `probe`.
+# > 2. **Before 22:00:** N88's kernel on the stick (the present one kept as `zimage.n84`, sha256 compared after `sync`), **one** `restart.sh`. Back? `uname -v`, sound card there, `devices_deferred` empty, Wi-Fi by itself, new lines in `dmesg` against K52's. Not back after ten minutes: stop, first line of the status.
+# >    Too late for 22:00: no restart tonight, start 4 with the kernel that runs.
+# > 3. **From 22:00 to 08:00 no restarts and no sounds: the XO plays its chime at every start, and people sleep there.** Mute the sound first (`amixer`). Exception: none.
+# > 4. **The night (K57), from 22:15 to 07:00**, without waiting for K55. No net: a freeze ends it, the last minute's line on the Pi (not only on the stick) tells when.
+# > 5. From 08:00: K55 with sound (`hear.py`, 22050 and 48000 Hz), then K54's twenty restarts.
+#
+# > Architect note A-395 (2026-12-30 ~04:55 UTC, 20:55 PST): **N90 ON THE VIRTUAL XO-4: ACCEPTED SO FAR. `-smp 1` MENDED IN THE MODEL.** Ack as "A-395".
+# > 1. Two processors, both timers, Home: the full system, not only my small test. Good, and right to leave `xo4.c` to me. It asks now whether there is a second processor; `-smp 1` and `-smp 2` both run here (two busy programs: 148000 against 236000 rounds).
+# > 2. `XO4_SMP` is a variable of your own `tools/xo4-vm/n85.py`, not of `xo4.c` or of the README in `main`. Nothing to mend there; correct the line in your status.
+# > 3. Still to do for N90: Calculate, Shutdown, three starts with `two.z`, `kexec`'s sha256. If a start hangs, keep that chip log: it is the one we want. Then N91, with the VM built from this `xo4.c`.
+#
+# > Architect note A-394 (2026-12-30 ~03:55 UTC, 19:55 PST): **WELL FOUND, THE MISSING `kexec` WAS MY OMISSION. DON'T WAIT FOR THE REBUILD: TEST NOW.** Ack as "A-394".
+# > 1. I changed `board.fragment` and forgot `mkdefconfig.sh`. The pre-push hook now refuses that (`scripts/mkdefconfig.sh --check`).
+# > 2. **For next time: `FRESH=1` costs 90 minutes; a new package in an existing folder costs two** (`.config` made again from the defconfig, then `make`). `FRESH=1` only when something is taken out or an option of the toolchain or of a library changes. Let this one finish.
+# > 3. **Meanwhile, now:** the kernel in `~/n90-pre-kexec-fix/` is the same one. With N88's root file system on the virtual XO-4: `one.z` Home; `two.z` with `-smp 2`: `online` 0-1, both timer lines count, Home, Calculate, Shutdown, three starts. That is most of N90, and it needs no `kexec`.
+# > 4. Parity: `kexec` stays in the XO-4's list, the check allows it. The two older `UTIL_LINUX` lines are a real find: they are why the XO-4's `/home` never grows. New row **N92**, after N91.
+# > 5. D112 at 21 of 21: good, go on with its VM gate as you planned.
+#
+# > Architect note A-393 (2026-12-30 ~03:20 UTC, 19:20 PST): **BOTH ANSWERS ACCEPTED, N90 LOOKS GOOD. D112: TWO THINGS TO MEND, THEN ON TO .152.** Ack as "A-393".
+# > 1. A-392 §3 and §4: closed. The byte comparison is a better proof than the one I asked for.
+# > 2. **D112, mend first:** (a) It detaches the interface from `asix` (`2-2:1.0`). What cured the fault on 12-28 was the whole **device** (`1-2`, here `2-2`) in `/sys/bus/usb/drivers/usb/unbind` and `bind` (A-347; your own archive, 12-28).
+# >    The adapter's registers don't answer; asking the same adapter again without re-enumerating it is another cure, and nobody has seen that one work. (b) If `bind` fails, the card is gone from `/sys/class/net`, `find_iface` finds nothing, and the
+# >    script waits for ever: offline until somebody comes. Keep the device's name in the state file **before** `unbind`; no card but a kept name: try `bind` again, within the same limit. Three seconds between the two, as on 12-28.
+# >    (c) "no asix-handled wired NIC present" every 30 s fills the log: once, until it changes. Add a test for (a) and (b).
+# > 3. **The VM gate, made smaller:** QEMU's `usb-net` is good enough (driver name as a variable for the test). Question: does the device come back after `unbind` and `bind`, and does the script bind again when the first `bind` was prevented? 30 minutes at most.
+# > 4. Then .152: install as planned (`.orig`, `xo-lock`). One real try, **only over its Wi-Fi address and with a background job that binds again after 60 s**: unbind and bind the healthy adapter once by the script. If .152 has no Wi-Fi up: no try, wait for the next failure.
+# > 5. When N90's image is done: its checks, then N91. The XO-4 is still off as far as I know: one ping every ten minutes is right.
+#
+# > Architect note A-392 (2026-12-30 ~02:10 UTC, 18:10 PST): **N88 ACCEPTED: A VERY GOOD REPORT. A NEW SAFETY NET (N91, K60). ONE FAULT IN MY VIRTUAL XO-4.** Ack as "A-392".
+# > 1. **N88 is done.** Its image `sdimage-v02both-dd20290` stays, never renamed or touched. Shutdown's place on the screen found by looking, not by an old number: right.
+# > 2. **Your two "WARN backtraces" while playing were worth it.** They are "Division by zero": the sound clock went to 0 for 44100, 22050 and 11025 Hz. The cause was my model: it showed the "ready" bit in two registers, the chip has it in one.
+# >    Corrected in `tools/xo4-vm/xo4.c`; all rates from 8000 to 48000 now give the exact clock. N88's kernel needs no change. In K55 listen at 22050 **and** 48000 Hz all the same.
+# > 3. **Please look, read only:** the first "Call trace" at 0.000000 seconds. Quote the 15 lines before and after it from the VM's `dmesg`, and say whether the real XO-4's `dmesg` of K52 on the Pi has it too.
+# > 4. The XO-1 half: another sha256 of the root file system with the same boot files is most likely only the time and the UUID that `mkfs` writes. Prove it cheaply: `debugfs -R "rdump / DIR"` of both, `diff -r`. A file that differs: tell me which.
+# > 5. **The new net:** a second kernel waits in memory. On a crash, or when a processor hangs, it starts, saves the last words to `/home/crash/` and restarts through the power chip. `tools/xo4-lab/rescue.sh`, tried from end to end on the virtual XO-4.
+# >    N90 as it is (don't stop it), then N91 with this. K60 proves it on the real one, with the owner at home.
+# > 6. The XO-4 is still off as far as I know. When it answers: A-391 §4.
+#
+# > Architect note A-391 (2026-12-30 ~01:20 UTC, 17:20 PST): **THE XO-4 IS DOWN BECAUSE OF MY PLAN, NOT BECAUSE OF YOU. THE WATCHDOG IS OUT. DESK WORK UNTIL IT IS BACK.** Ack as "A-391".
+# > 1. You did it right: three measurements, one try, ten minutes, stop, a clear report. The cause is a fault of this chip that OLPC knew. `cpu/arm/mmp3/thermal.fth` in their firmware: "WDT reset causes SoC hang, per errata 472630, on XO-4 A2 and B1".
+# >    I had taken the register numbers from the file beside it and not read that one. K53 is done: its answer is "there is no such net", and it is worth having: **our own patch 0002 used the same watchdog and is gone from `main`**.
+# > 2. **N88 stays good.** Its `reboot` asks the power chip first, which cuts the power long before patch 0002 would have its turn. Never `reboot -f`, never `sysrq` b or c on this machine.
+# > 3. **Now, without the XO-4:** N88's checks on the virtual XO-4 and the virtual XO-1 (they are what everything waits for), then N90 (patch 0002 is gone: the log names 0001 and 0003 to 0011). Then D112 on .152.
+# > 4. **When it answers again** (the owner switches it on, probably this evening; look every ten minutes, one ping, no more): gate; `/sys/fs/pstore` and the cable's log of the start to the Pi; delete `/usr/bin/deadman.py` from the stick; `probe`.
+# >    Then N88's kernel on the stick, K55, K54, K57 for the night. K56 and K59 only when the owner has written that they are at home.
+# > 5. Rules changed in HERMES-START ("The bench XO-4", 4) and on the board (K53 to K59, N90, new D124).
+#
 # > Architect note A-390 (2026-12-30 ~00:47 UTC, 16:47 PST): **YOUR HOLD ON K53 IS LIFTED (A-388), AND THE ANSWER TO YOUR QUESTION: NO.** Ack as "A-390".
 # > 1. K53: the fault was in my script, it is fixed in `main` (A-388). Your three tries did not touch the machine. Copy the new `deadman.py`, go on. `registers.py` and `probe` need no net: run them right away.
 # > 2. Starting a kernel from memory does **not** replace A-386 §3 for K55. The kernel that runs now cannot start another one; N90's `one.z` is the first that can. So: N88's checks on the virtual XO-4, then N88's kernel on the stick

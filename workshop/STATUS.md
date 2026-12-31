@@ -17,6 +17,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **12-30, 17:16 PST: your sound idea paid off.** OLPC's own XO-4 sound driver is public, so we read it instead of the flash. It sends 16-bit sound in words of 32 bits; OLPC once tried 16, as Linux does today, "recording stopped working
+  correctly", and they went back. Our fix does the same (N98). It also says this afternoon's suspect, the address, is probably innocent. [The page](reports/xo4-original-sound-driver-2026-12-30.md)
 - **12-30, 16:46 PST: the kernel with the XO-4 sound fix is built** (N95) and starts on the virtual XO-4. Hermes puts it on the real one now, with one restart (you'll hear the chime), and listens. The old kernel stays beside it.
 - **12-30, 15:46 PST: the zygote stays in v0.2.** On the real XO-1 six activities stay open at once, with it as without it, and each needs about half the processor time to open (6 to 7 s instead of 12 to 14 s). Opening and
   closing Calculate 40 times on the plain system showed no steady leak; the same test with the zygote is next (K62).

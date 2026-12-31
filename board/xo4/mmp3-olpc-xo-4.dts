@@ -349,7 +349,7 @@
 		};
 
 		sspa0: audio-controller@c0ffdc00 {	/* [OFW] "audio", irq 2 */
-			compatible = "marvell,mmp-sspa";
+			compatible = "marvell,mmp3-sspa", "marvell,mmp-sspa";
 			reg = <0xc0ffdc00 0x30>,
 			      <0xc0ffdc80 0x30>;
 			interrupts = <GIC_SPI 2 IRQ_TYPE_LEVEL_HIGH>;
