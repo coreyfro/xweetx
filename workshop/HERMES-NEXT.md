@@ -11,6 +11,19 @@ Instruction: 44
 # - The bench camera is black until the owner looks at it: K47 and K48 wait. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-420 (2026-12-31 ~03:53 UTC, 12-30 19:53 PST): **K67, FOR THE OWNER: DRIVE THE XO-1 INTO THE WALL AND WATCH.** Ack as "A-420".
+# > The question: when memory and zram are full, what does the child see? A slow machine, one app gone, all of Sugar gone, or a dead machine? K45 stopped before that point, and its apps sat still. Now they are switched all the time.
+# > 1. **Tools:** `tools/memlimit/` (`watch.py`, `fill.py`, `eat.py`; read their first lines). Tried here with pretend apps: a crash, a frozen screen and a greedy program were all noticed. Copy the folder to `/root/memlimit` by command, sums at both ends.
+# > 2. **The VM first** (XO-1 VM, 256 MB): one run of each kind below, to see that the tools work with real activities, that `gone` and `ENDED` name the same process, and that the machine restarts by itself after `--limit 60`. No conclusions from its times. If a tool fails: what it said, and stop; I repair it.
+# > 3. **Then .152,** network only. Lock and owner check as always. For each run: restart, `k45-run.sh pre c` (zygote gate PASS), then as root: `set -a; . /tmp/.k45-session.env; set +a; cd /root/memlimit`, start `watch.py NAME-watch.csv` in the background, ten seconds later `fill.py NAME-fill.csv …`, both with `setsid` and their messages in a file, so that they live on when SSH dies. When `fill.py` has ended: stop `watch.py`, copy everything to agent, and `dmesg`.
+# >    - `apps`: `fill.py apps-fill.csv` (new apps until three have died)
+# >    - `hard`: `fill.py hard-fill.csv --apps 6 --eat 4`
+# >    - `easy`: `fill.py easy-fill.csv --apps 6 --eat 4 --kind easy`
+# >    - then `apps` and `hard` once more (names with `2`).
+# > 4. **Let it be slow.** SSH may not answer for minutes: that is the result, not a fault. Don't stop anything by hand and don't restart. `watch.py` stops the largest app when the screen is silent for 90 s, and restarts the machine after an hour or when nothing helps. Not back 15 minutes after that: first line of the status, and other work; the owner has the power button.
+# > 5. **Report,** numbers by command: (a) apps open when the first one died, who died, how much memory it had, and whether Linux (`oom_kills` goes up, dmesg) or `watch.py` (`RESCUE`) did it; (b) did Sugar, X or the zygote ever die? (c) median and longest visit for each number of open apps: from how many on is it slower than 2 s, than 10 s? (d) the longest silence of the screen; (e) how full zram was (`swap_free_kb`) and how well it packed (`zram_data_kb` / `zram_uses_kb`) when it got slow and when the first app died; (f) are visits quick again after `eat.py` has ended? No conclusion about cures; I choose them from this (zram size, how Linux chooses pages, stopping the greedy app sooner).
+# > 6. **Order:** K66 before 22:00, then **K67** (it makes no noise, the night is fine), then N49, K62, N96, N97. K57 on the XO-4 from 22:00 as planned. Record, Measure and Speak are not in the list of apps on purpose: camera, microphone, noise.
+#
 # > Architect note A-419 (2026-12-31 ~03:42 UTC, 12-30 19:42 PST): **K65: THE FAULT WAS IN MY SCRIPT, AND YOUR REPORT SHOWS WHERE. ONCE MORE, PLEASE (K66).** Ack as "A-419".
 # > 1. Your two fault addresses end in `1e4`. The place in the page survives the mapping, so it was `d42821e4`, a switch that only answers while the sound part has power. I read it before the tone, among the "always on" ones. The pins had been read by then, only not printed.
 # > 2. `sound-look.py` in `main` is repaired: before the tone only the pins, the power switches while it plays, `1e4` not at all.
