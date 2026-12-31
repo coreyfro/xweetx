@@ -13,6 +13,9 @@
 #   trigger : the wired NIC had carrier, and has now had none for DOWN_SECS
 #             (60 s by default). A -110 in the kernel log is logged as evidence.
 #   action  : echo <usbif> > .../drivers/<drv>/unbind ; sleep 1 ; .../bind
+#   at boot : no carrier since the start, but there was one on an earlier start
+#             (12-31), or the adapter is there without a network card: the same
+#             cure, at most BOOT_TRIES times per start.
 #   limit   : at most MAX_PER_HOUR attempts an hour, spaced ATTEMPT_COOLDOWN apart.
 #   logging : one line per decision to /var/log/usb-net-watch.log + syslog.
 #
@@ -33,9 +36,12 @@ PROG="usb-net-watch"
 DOWN_SECS=60              # no-carrier must persist this long before acting
 MAX_PER_HOUR=3            # rate limit: attempts in any 60-minute window
 ATTEMPT_COOLDOWN=180      # min seconds between two attempts
+BOOT_TRIES=3              # cures per start while there was no carrier at all yet
+ADAPTER_VENDOR=0b95       # ASIX
 CHECK_SECS=15             # poll interval in --daemon mode
 LOG="${USBNETWATCH_LOG:-/var/log/usb-net-watch.log}"
 STATE="${USBNETWATCH_STATE:-/run/usb-net-watch.state}"
+SEEN="${USBNETWATCH_SEEN:-/var/lib/usb-net-watch.seen}"  # survives a restart
 IFACE=""                  # discovered at runtime
 DRYRUN=0                  # set by --dry-run
 # Sysfs root; overridable only so the trigger logic can be exercised against a
@@ -145,7 +151,13 @@ rebind_stuck() {
     # Prints the device re-bound (or that WOULD be), or nothing if there is no
     # remembered device (genuinely no NIC). Returns 1 in that last case.
     usbdev=$(sread USBDEV)
-    [ -n "$usbdev" ] && [ "$usbdev" != "0" ] || return 1
+    if [ -z "$usbdev" ] || [ "$usbdev" = "0" ]; then
+        usbdev=$(adapter_without_card) && another_boot_try || return 1
+        if [ "$DRYRUN" != "1" ]; then
+            printf '%s' "$usbdev" > "$SYSROOT/bus/usb/drivers/usb/unbind" 2>/dev/null
+            sleep 3
+        fi
+    fi
     if [ "$DRYRUN" != "1" ]; then
         printf '%s' "$usbdev" > "$SYSROOT/bus/usb/drivers/usb/bind" 2>/dev/null
     fi
@@ -163,6 +175,20 @@ verify_up() {
     printf '0'
 }
 
+another_boot_try() {  # 0 while this start still has a try left; counts it
+    n=$(sread BOOT_TRIED)
+    [ "$n" -lt "$BOOT_TRIES" ] || return 1
+    [ "$DRYRUN" = "1" ] || writes BOOT_TRIED $((n + 1))
+}
+
+adapter_without_card() {  # the USB device of an adapter whose driver gave up
+    for v in "$SYSROOT"/bus/usb/devices/*/idVendor; do
+        [ "$(cat "$v" 2>/dev/null)" = "$ADAPTER_VENDOR" ] || continue
+        basename "$(dirname "$v")"; return 0
+    done
+    return 1
+}
+
 # ---- one evaluation --------------------------------------------------------
 # Returns: 0 = healthy/no action, 1 = acted (or would act), 2 = rate-limited.
 
@@ -171,7 +197,10 @@ evaluate() {
     c=$(carrier "$IFACE")
 
     if [ "$c" = "1" ]; then
-        [ "$DRYRUN" = "1" ] || { writes LAST_UP "$t_now"; writes DOWN_SINCE 0; }
+        [ "$DRYRUN" = "1" ] || {
+            writes LAST_UP "$t_now"; writes DOWN_SINCE 0
+            [ -e "$SEEN" ] || { mkdir -p "$(dirname "$SEEN")"; : > "$SEEN"; } 2>/dev/null
+        }
         return 0
     fi
 
@@ -183,10 +212,8 @@ evaluate() {
     fi
 
     lu=$(sread LAST_UP)
-    if [ "$lu" = "0" ]; then
-        # Never saw carrier (e.g. no cable at boot): cannot know it "had" carrier.
-        return 0
-    fi
+    # No carrier on this start and none ever: there may be no cable at all.
+    [ "$lu" = "0" ] && [ ! -e "$SEEN" ] && return 0
 
     [ $((t_now - ds)) -lt "$DOWN_SECS" ] && return 0   # not persistent enough
 
@@ -211,6 +238,7 @@ evaluate() {
     if [ "$la" != "0" ] && [ $((t_now - la)) -lt "$ATTEMPT_COOLDOWN" ]; then
         return 0   # cooldown; try again next tick
     fi
+    [ "$lu" != "0" ] || another_boot_try || return 0
 
     log "TRIGGER: $IFACE had carrier, none for >=${DOWN_SECS}s$ev -- unbind/bind"
     recover || { log "TRIGGER: recover failed for $IFACE"; return 1; }

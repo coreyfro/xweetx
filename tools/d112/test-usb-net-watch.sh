@@ -20,10 +20,10 @@ ROOT=$(mktemp -d /tmp/d112test.XXXXXX)
 SYS="$ROOT/sys"
 STATE="$ROOT/state"
 LOG="$ROOT/watch.log"
-export USBNETWATCH_SYSROOT="$SYS" USBNETWATCH_STATE="$STATE" USBNETWATCH_LOG="$LOG"
+export USBNETWATCH_SYSROOT="$SYS" USBNETWATCH_STATE="$STATE" USBNETWATCH_LOG="$LOG" USBNETWATCH_SEEN="$ROOT/seen"
 
-PASS=*** FAIL=0
-ok()   { PASS=*** echo "  PASS: $1"; }
+GOOD=0 FAIL=0
+ok()   { GOOD=$((GOOD+1)); echo "  PASS: $1"; }
 bad()  { FAIL=$((FAIL+1)); echo "  FAIL: $1"; }
 check(){ # check <desc> <expected-substring> <actual>
     case "$3" in *"$2"*) ok "$1";; *) bad "$1 (expected '$2', got: $3)";; esac
@@ -68,7 +68,7 @@ check "T3 would-act" "would-act" "$out"
 check "T3 log line"  "WOULD unbind/bind" "$(cat "$LOG" 2>/dev/null)"
 
 echo "== T4 cable never had carrier => NO false trigger =="
-set_carrier 0; reset_state
+set_carrier 0; reset_state; rm -f "$ROOT/seen"
 set_state DOWN_SINCE $((NOW-120))   # LAST_UP absent => 0
 out=$(sh "$WATCH" --check-once 2>&1)
 check "T4 no-action" "healthy/no-action" "$out"
@@ -115,6 +115,24 @@ out=$(sh "$WATCH" --check-once 2>&1)
 check "T10 re-bound" "re-bound" "$out"
 check "T10 bind wrote device" "2-2" "$(cat "$SYS/bus/usb/drivers/usb/bind")"
 
+echo "== T11 no carrier since the start, but on an earlier one => acts, three times per start =="
+mkdir -p "$SYS/class/net/asixtest0"; ln -sfn "$SYS/usbdev/2-2:1.0" "$SYS/class/net/asixtest0/device"
+set_carrier 0; reset_state; : > "$ROOT/seen"
+set_state DOWN_SINCE $((NOW-120))
+out=$(sh "$WATCH" --dry-run 2>&1);    check "T11 would act" "would-act" "$out"
+out=$(sh "$WATCH" --dry-run 2>&1);    check "T11 dry run counts nothing" "would-act" "$out"
+set_state BOOT_TRIED 3
+out=$(sh "$WATCH" --check-once 2>&1); check "T11 not a fourth time" "healthy/no-action" "$out"
+
+echo "== T12 the adapter is there, its network card never came => resets the adapter =="
+rm -rf "$SYS/class/net/asixtest0"; reset_state
+mkdir -p "$SYS/bus/usb/devices/2-2"; echo 0b95 > "$SYS/bus/usb/devices/2-2/idVendor"
+: > "$SYS/bus/usb/drivers/usb/unbind"
+out=$(sh "$WATCH" --check-once 2>&1); check "T12 reset" "re-bound usb device 2-2" "$out"
+check "T12 unbind wrote device" "2-2" "$(cat "$SYS/bus/usb/drivers/usb/unbind")"
+echo 1234 > "$SYS/bus/usb/devices/2-2/idVendor"
+out=$(sh "$WATCH" --check-once 2>&1); check "T12 other USB devices left alone" "no asix-handled" "$out"
+
 echo
-echo "PASS=$PASS FAIL=$FAIL  (fake tree: $ROOT)"
+echo "PASS=$GOOD FAIL=$FAIL  (fake tree: $ROOT)"
 [ "$FAIL" = "0" ] && { rm -rf "$ROOT"; echo "ALL PASS"; exit 0; } || { echo "tree kept for inspection: $ROOT"; exit 1; }

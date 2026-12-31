@@ -28,7 +28,7 @@ Used .152 for this? Put its own card back afterwards.
 5. Shut down from the menu, **leave the stick in**, switch on: our system starts again and Hermes fetches the numbers.
 6. Tell Claude: did you hear yourself? Did you hear the tone?
 
-**No hurry: a look at the bench camera.** Since 12-28 its pictures are black: lens covered, or turned away? The films of the original against ours (K47) wait for it.
+**The bench XO-1 (.152) has no network since 01:00 on 12-31.** Pull its USB network adapter out, wait five seconds, plug it in again. **Please don't restart it:** its log shows what went wrong.
 
 ## One word from you
 
