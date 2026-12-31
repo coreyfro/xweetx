@@ -4,8 +4,8 @@
 set -u
 XO=root@192.168.3.152
 SSH="ssh -o ConnectTimeout=8 -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
-OUT=/home/user/.hermes/cache/scratch/k39
-REPO=/home/user/Build/Personal/xweetx
+OUT=$HOME/.hermes/cache/scratch/k39
+REPO=$HOME/Build/Personal/xweetx
 mkdir -p "$OUT"
 LOG=$OUT/driver.log
 exec >> "$LOG" 2>&1

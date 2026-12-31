@@ -9,7 +9,7 @@
 # waiting pstore new) are valid. See the status entry for the evidence.
 # Started unattended by cron 2026-12-29 ~22:20 PST.
 set -o pipefail
-cd /home/user/Build/Personal/xweetx || exit 1
+cd $HOME/Build/Personal/xweetx || exit 1
 mkdir -p workshop/logs/k54
 echo "=== K54 (20 restarts) start $(date '+%F %T %Z') ==="
 python3 tools/xo4-lab/restarts.py 20 workshop/logs/k54 2>&1 | tee workshop/logs/k54-table.log

@@ -24,6 +24,15 @@ while read -r lref lsha rref rsha; do
         echo "pre-push: take it out of the commit itself (git commit --amend, or git reset --soft and commit again)." >&2
         exit 1
     fi
+    # the login name of the computer that pushes, in a file or as the author: write ~ or $HOME (the owner, 12-31)
+    me=$(id -un)
+    case $me in root|user|olpc|redacted) ;; *)
+        if git log -p --text --format='+%an %ae %B' $range 2>/dev/null | LC_ALL=C grep -a -i '^+' | LC_ALL=C grep -a -i -F -q "$me"; then
+            echo "pre-push: $lref adds this computer's login name. Nothing was pushed." >&2
+            echo "pre-push: write ~ or \$HOME instead, in the commit itself (as for serial numbers)." >&2
+            exit 1
+        fi;;
+    esac
     # a checksum that was typed from memory instead of copied (A-412)
     python3 tools/hooks/check-sums.py $range || exit 1
     # a router's radio address (MAC, BSSID) tells where somebody lives; 52:54:00 are QEMU's own (A-398)
