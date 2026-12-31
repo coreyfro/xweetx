@@ -1,0 +1,11 @@
+[    0.050976] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[    0.051151] /soc/audio-controller@c0ffdc00: Fixed dependency cycle(s) with /soc/apb@d4000000/i2c@d4011000/audio-codec@1a
+[    0.053263] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[    0.054532] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[    0.057543] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[    0.057696] /soc/audio-controller@c0ffdc00: Fixed dependency cycle(s) with /soc/apb@d4000000/i2c@d4011000/audio-codec@1a
+[    0.064388] /soc/audio-controller@c0ffdc00: Fixed dependency cycle(s) with /soc/apb@d4000000/i2c@d4011000/audio-codec@1a
+[    0.064657] /soc/apb@d4000000/i2c@d4011000/audio-codec@1a: Fixed dependency cycle(s) with /soc/audio-controller@c0ffdc00
+[  231.130264] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[  238.093293] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[  260.385045] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi

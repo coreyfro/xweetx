@@ -1,0 +1,141 @@
+=== pcm0p status (at look) ===
+state: RUNNING
+owner_pid   : 465
+trigger_time: 256.515557040
+tstamp      : 0.000000000
+delay       : 990
+avail       : 34
+avail_max   : 228
+-----
+hw_ptr      : 14333
+appl_ptr    : 15323
+=== pcm0c status (at look) ===
+state: RUNNING
+owner_pid   : 465
+trigger_time: 256.500655390
+tstamp      : 0.000000000
+delay       : 21
+avail       : 21
+avail_max   : 988
+-----
+hw_ptr      : 17862
+appl_ptr    : 17841
+=== clk_summary: sspa/audio/sys_clk (at look) ===
+    audio_pll                        1       1        0        12288000    0          0     50000      Y      deviceless                      no_connection_id         
+       sspa1_mux                     0       0        0        12288000    0          0     50000      Y         deviceless                      no_connection_id         
+          sspa1_div                  0       0        0        12288000    0          0     50000      Y            deviceless                      no_connection_id         
+             sspa1_clk               0       0        0        12288000    0          0     50000      N               deviceless                      no_connection_id         
+       sspa_mux                      2       2        0        12288000    0          0     50000      Y         deviceless                      no_connection_id         
+          sspa0_div                  1       1        0        3072000     0          0     50000      Y            deviceless                      no_connection_id         
+             sspa0_clk               2       2        0        3072000     0          0     50000      Y               c0ffdc00.audio-controller       bitclk                   
+             sys_clk                 2       2        0        12288000    0          0     50000      Y               endpoint                        no_connection_id         
+ audio_clk                           2       2        0        0           0          0     50000      Y   audio-controller@c0ffdc00       no_connection_id         
+                                                                                                           c0ffdc00.audio-controller       audio                    
+                                                                                                           c0ffdc30.clocks                 audio                    
+=== interrupts t0 ===
+           CPU0       
+105:         70  icu_irq   0 Edge      d4031000.i2c
+107:        493  icu_irq   2 Edge      d4033000.i2c
+109:         78  icu_irq   4 Edge      d4034000.i2c
+205:       1223  icu_irq  18 Edge      tdma
+206:        851  icu_irq  19 Edge      tdma
+211:      26898 GIC-0  45 Level     timer
+212:          0 GIC-0  46 Level     timer
+213:        797 GIC-0  39 Level     d4011000.i2c
+245:          0     GPIO  31 Edge      d4280000.mmc cd
+313:         28     GPIO  99 Edge      Neonode zForce touchscreen
+343:          0     GPIO 129 Edge      Lid
+344:          0     GPIO 130 Edge      E-Book Mode
+406:       5225 GIC-0  81 Level     gpio-mux
+408:      32854 GIC-0  76 Level     ehci_hcd:usb1
+409:        298 GIC-0  72 Level     olpc-apsp
+410:       2943 GIC-0  52 Level     d4037000.spi
+411:          0 GIC-0  71 Level     mmc1
+412:      11942 GIC-0  84 Level     mmc2
+IPI0:         0  CPU wakeup interrupts
+IPI1:         0  Timer broadcast interrupts
+IPI2:         0  Rescheduling interrupts
+IPI3:         0  Function call interrupts
+IPI4:         0  CPU stop interrupts
+IPI5:         0  IRQ work interrupts
+IPI6:         0  completion interrupts
+Err:          0
+=== interrupts t1 (+0.5 s) ===
+           CPU0       
+105:         70  icu_irq   0 Edge      d4031000.i2c
+107:        493  icu_irq   2 Edge      d4033000.i2c
+109:         78  icu_irq   4 Edge      d4034000.i2c
+205:       1324  icu_irq  18 Edge      tdma
+206:        953  icu_irq  19 Edge      tdma
+211:      27038 GIC-0  45 Level     timer
+212:          0 GIC-0  46 Level     timer
+213:        797 GIC-0  39 Level     d4011000.i2c
+245:          0     GPIO  31 Edge      d4280000.mmc cd
+313:         28     GPIO  99 Edge      Neonode zForce touchscreen
+343:          0     GPIO 129 Edge      Lid
+344:          0     GPIO 130 Edge      E-Book Mode
+406:       5225 GIC-0  81 Level     gpio-mux
+408:      32888 GIC-0  76 Level     ehci_hcd:usb1
+409:        298 GIC-0  72 Level     olpc-apsp
+410:       2943 GIC-0  52 Level     d4037000.spi
+411:          0 GIC-0  71 Level     mmc1
+412:      11942 GIC-0  84 Level     mmc2
+IPI0:         0  CPU wakeup interrupts
+IPI1:         0  Timer broadcast interrupts
+IPI2:         0  Rescheduling interrupts
+IPI3:         0  Function call interrupts
+IPI4:         0  CPU stop interrupts
+IPI5:         0  IRQ work interrupts
+IPI6:         0  completion interrupts
+Err:          0
+=== regmap 0-001a registers (at look) ===
+00: 0000
+02: 4848
+04: 4747
+06: a080
+0a: 0808
+0c: 0000
+0e: 0000
+10: 3333
+12: 0000
+14: b0b0
+16: 0000
+18: 0010
+1a: dfc0
+1c: dfc0
+1e: 88c0
+20: 88c0
+22: 5500
+24: 3000
+26: 8808
+28: d8d8
+2a: 6c00
+2c: 0040
+34: 8000
+36: 8000
+38: 1000
+3a: 9fe0
+3b: fc3c
+3c: e11e
+3e: ccc0
+40: 3e00
+42: 0000
+44: 0000
+48: 0000
+4a: cf1c
+4c: 0000
+52: 2040
+54: c003
+56: 8000
+5a: 0000
+5c: 07e0
+64: 0206
+65: 0000
+66: 2000
+68: 0553
+6a: 0056
+6c: 302f
+6e: 0000
+7a: 0003
+7c: 10ec
+7e: 6132
