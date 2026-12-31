@@ -1,0 +1,19 @@
+sugar-activity3: zygote hit, child pid 5792 (client 0.2-d26)
+Traceback (most recent call last):
+  File "/usr/share/sugar/activities/Memorize.activity/collabwrapper.py", line 297, in __ready_cb
+    self.activity.set_data(data)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/share/sugar/activities/Memorize.activity/activity.py", line 326, in set_data
+    self._change_game_receiver(data['mode'], grid, data, path)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/share/sugar/activities/Memorize.activity/activity.py", line 289, in _change_game_receiver
+    self.game.model.read(game_file)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/usr/share/sugar/activities/Memorize.activity/model.py", line 171, in read
+    zipFile = zipfile.ZipFile(game_file, "r")
+  File "/usr/lib/python3.14/zipfile/__init__.py", line 1472, in __init__
+  File "/usr/lib/python3.14/zipfile/__init__.py", line 1535, in _RealGetContents
+  File "/usr/lib/python3.14/zipfile/__init__.py", line 352, in _EndRecData
+AttributeError: 'bytes' object has no attribute 'seek'
+
+** (sugar-activity3:5792): CRITICAL **: 17:18:09.708: impl_GetExtents: assertion 'ATK_IS_COMPONENT (user_data)' failed
