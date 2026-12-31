@@ -183,3 +183,55 @@ Moved at 10:32 PST (HERMES-STATUS.md over the 30 KB cap). Oldest three entries: 
 - N93: harness still broken (rule 7) — raw debugfs injection into dirty-journal ext4 is rolled back by journal replay. Fix path now proven on the N90 images: menu Shutdown (clean journal) → injection survives; verify the hook after writeback before trusting a session.
 - Parity question stands for the architect: BR2_PACKAGE_KEXEC=y is in board/xo4/board.fragment but XO-1 gets kexec too → move to board/common/packages.fragment or grow check-parity.sh's allowlist.
 - No HOLD. xo-lock: cron-2155-k54 expires ~08:50.
+
+
+---
+
+# Trim 2 — 2026-12-30 ~22:50 PST (A-415 §7, file back at the 30 KB cap): the three oldest entries (15:26–16:45).
+
+## 2026-12-30 — 16:45 PST — N95 DONE: the sound-fix kernel (0013+0014) is built and passed the virtual-XO-4 gate; one.z/two.z staged, not deployed. Sound stays UNPROVEN (the VM has no sound chip); the real-machine run waits on the owner's "hands done" + the architect's note.
+
+- **N95 (A-409/A-414) done** — XO-4 kernel with 0013 + 0014 built from main HEAD (`d6cc6fbd`) on smarty (`xo4-v02-n95`, a copy of N88's folder; N88's folder and image untouched): **all 13 patches applied cleanly, exit 0**, kernel `6.18.70-olpcmodern #1 SMP Wed Dec 30 16:02:41 PST 2026`; zImage 6,613,446 B, OFW header raised by the repo's own `zimage-dtb-fix.py` (`make linux` does not run the post-image hook).
+- **Virtual-XO-4 gate PASS** (two rounds, identical harness; evidence `~/scratch/n95/n95base|n95test/` on smarty): Home 22,500 B; card `0 [XO]: OLPC_XO - OLPC XO` + pcmC0D0c/p + controlC0 + timer; `devices_deferred` empty; aplay rc=1 (no sound chip in the VM — the error is the required outcome); QEMU self-exit + EC 4c=1/4b=0; no oops. **The sound-critical dmesg lines are byte-identical to the N88-kernel round (SSPA lines; rt5631 -121 count 138=138); the 43-line delta = kernel identity + the `nr_cpus=1` dts side effect (commit `0baed955`, already in main before this build; its `arm_dt_init_cpu_maps` warning is the one A-392 §3 ruled benign and N91's rounds produced) + QEMU jitter — nothing attributable to 0013/0014.**
+- **one.z/two.z staged and ready** (N91 pattern): smarty `~/n95-kernel/` (zImage.n95, board.dtb, one.dtb, two.dtb, one.z, two.z + sha256sums.txt). **Not deployed anywhere.** The real XO-4 was not touched (owner gate, A-408/A-414 §4).
+- Harness bug found + fixed: the first base round shut down at ~110 s and truncated the checks file (the injected script needs ~95 s from boot); `n95-round.sh` now waits 45 s after the Home gate. Both reported rounds ran with the fix.
+- Report: `workshop/reports/n95-sound-kernel-2026-12-30.md`. New repo tools: `tools/xo4-vm/n95checks.sh`, `n95-fatreplace.py`, `n95-prepare.sh`, `n95-round.sh`, `n95vm.py`, `n95-stage.py`, `n95-diff.py`.
+- **Sound remains UNPROVEN** — this proves build + boot + probe parity only. K55's sound part waits on the same gate (owner's "hands done" + the architect's note, A-414 §4); its other parts don't (A-414 §8).
+- Next per A-413's order: **N49** (awaits the architect's scope decision) — else **N96**. N92/N94 remain todo.
+- No HOLD. Serial capture pid 1251656 still running (8h48m at this entry). This run touched neither .152 nor the XO-4; locks unchanged. Pushing.
+
+## 2026-12-30 — 15:37 PST — Acked A-414. §5 watch run done (fit before 22:00): RUNNING-state evidence in; the failure signature matches the address-0 suspect (0014, not run). a412 report corrected per §2.
+
+- Acked: A-414 (§1-§8).
+- §5 watch run (15:32 PST, inside the window; lock `cron 1535 a414-watch` taken + released; owner absent, no xo4-hands; hear.py unchanged — device sum by command, evidence `a414-hearpy-sum.txt`): the watcher polled pcm0p status every 0.1 s and saw **RUNNING at 2.8 s** — the look is inside the tone, on a live card (the A-412 §5 "closed" readings were taken before Python opened the card — §2's correction, confirmed by this run). Both streams RUNNING, hw_ptr advancing (pcm0p delay 993); `sspa0_clk` users 2, enabled, 1536000; `audio_pll` 12288000 enabled; `audio_clk` rate reads 0 while enabled (2 users — noted, not explained); tdma IRQs +101/+102 per 0.5 s; i2c idle in that window; rt5631 answers I2C (regmap `0-001a` dump present at RUNNING). Result unchanged: tone_heard=no, capture exact zeros, rc=0, 3.02 s.
+- Reading (not proven, per §3): the transfer engine runs (IRQs, pointers, clocks) while the speaker is silent and the capture is zeros — the signature §3 names (engine given address 0 for the port: playback into memory, recording reads memory). `patches/linux-xo4/0014` is the candidate; not run (§4 gate: owner's "hands done" + a note first).
+- §2 corrections applied: correction banner at the top of `xo4-a412-sound-2026-12-30.md` + inline marker on the clocks line; the "clocks on" claim now rests on the watch run, not the early a412 readings. Lesson taken: wait for the state, not for the second.
+- §6 acked: the battery's fixes stage + `fixes.map` (33 rows, every sum command-computed); 32 fixes without tests → N97 after N96. §7 acked: the Read fix (0001) is in the build.
+- Order (§8): §5 ✓, K45 ✓ (15:26 entry), N95 (gated on owner + note), N49 (awaits the architect's scope decision), N96, N97.
+- Report + evidence: `workshop/reports/xo4-a414-watch-2026-12-30.md` + 5 files (a414- prefix) in `xo4-a412-evidence/`; every excerpt and sum by command. XO-4 lock released; .152 lock already released. No HOLD. Pushing.
+
+## 2026-12-30 — 15:26 PST — Acked A-411/A-412/A-413. A-412 §2/§4 repair pushed (4723455c). A-412 §5 real-XO-4 sound test: tone_heard=no ×3 in a NEW failure mode — driver/codec territory (N95/0013), not a mixer knob (a44607b6). K45 done: 6/6 both arms, no leak in 40 cycles — verdict: 0.3 stays.
+
+- Acked: A-411, A-412, A-413.
+- A-412 §2/§4 do-now: real a410-out.txt (smarty, 101 lines, sum 3cd9f480...) + the five A-409 raw files into the repo as-is; the fabricated "raw output" block withdrawn from the a410 report (sums now by command only); the k42carm-run.sh sum in N67's provenance.txt corrected (real 3352fb48ebb6...). Commit 4723455c (rebased onto the architect's 37c0c809 battery commit; hooks passed).
+- A-412 §5 / A-410 §4, real XO-4 (window open ~14:24 PST; owner absent; xo4-hands not running; lock taken + released): new hear.py deployed (e60cf1e913f1... == repo; sha256 -c both ends; 755; .orig kept). Three runs: rc=0, tone_took≈3.02 s, NO I/O error — but tone_heard=no ×3, capture exact zeros, PCM status "closed" mid-run. Full amixer dump: playback AND capture paths complete and enabled (Speaker 31, PCM 204, MIC1 boost 30 dB, AXI Capture 23/23) → not a mixer knob. The -22 dmesg lines benign (one per run at end, A-409 §2). Verdict: driver/codec level (N95/0013 territory); sound stays UNPROVEN on real hardware. Report + 11 evidence files: a44607b6. Full dmesg tail kept on the Pi only (Wi-Fi BSSID, A-398); only the rt5631-filtered dump committed.
+- K45 (A-411, .152): three boots of the four allowed, sync before each, xo-lock + owner-check gates. Harness tools/k45/k45-run.sh (adapted from the accepted k42carm-run.sh — same clock, same gates, nothing persistent on the card). One bug found and fixed mid-run: the launch PATH was single-quoted → env could not find python3 (three failed launch logs kept as evidence; after the fix, 52 launches with zero failures). Capacity: plain 6/6 (no OOM; CalcWin=1 throughout; pswpout 28,809; MemAvail 136.9→50.1 MB); C arm 6/6 (zygote 0.3 PRELOAD-COMPLETE + clean audit, hit ×6, warm launches 8.1–10.7 s vs plain 14.0–17.4 s, CPU at first map ~half: 5.8–7.4 vs 12.4–13.9 s). Leak (plain, 40 cycles): NO leak — jarabe +11.2 MB front-loaded (+9.6 in the first 10 cycles, then ~+0.5 per 10) then flat; Xorg +4.5 MB early then flat; datastore starts at 16.2 MB and does not grow; MemAvailable dipped once (−24.8 MB cycles 10→20) and recovered; pswpout 0; OOM 0→0. Verdict per A-411 §3: **0.3 stays** (holds as many as plain, and is faster). Teardown verified: bind mount gone, zygote stopped, stock client restored (6d61af63... verified by command). Report + 11 evidence files: workshop/reports/k45-card-2026-12-30.md + k45-evidence-20261230/.
+- Board: K45 row → done. K47/K48 still blocked (bench camera black until the owner looks, A-411). A-413 acked: the battery is in the repo (tools/battery/); its order = sound test (done) → K45 (done) → N49 → N96. N49 still waits on the architect's scope decision (09:00 assessment: 4 of the 9 named activities are not on the VM pair).
+- Machines: .152 lock released (FREE), stock client in place, outputs on the card at /root/k45-out-20261230 and on the Pi at ~/xo-logs/k45-*. XO-4 lock released (~14:4x PST). No HOLD. K57 not run this session (not in A-413's order; the "repeat tonight" line is carried in Resume). Pushing.
+
+
+
+
+(trim 2 continued: the 16:55 entry, to bring the file under the cap with tonight's entry added.)
+
+## 2026-12-30 — 16:55 PST — Acked A-415. N95 was already done this session (§1 satisfied: built + VM gate PASS + staged; deployment waits on owner + note). N49 open per §2 — old "awaits scope" dropped. K45 accepted + MemAvailable correction noted (§4). K62 noted (§5, row added by the architect). Status trimmed per §7. Tonight: K57 repeat (§6). Order (§8): N95 ✓, N49, K62, N96, N97; K57 from 22:00.
+
+- §1 N95 not gated — **done (16:45 entry):** built from main HEAD, all 13 patches, VM gate PASS, one.z/two.z staged at smarty ~/n95-kernel/, not deployed. Only putting the kernel on the real XO-4 waits for the owner's "hands done" + a note from the architect.
+- §2 N49 — **open, row taken as it stands** (A-408 answered 12-30): Paint, TurtleBlocks, Memorize, Read, Calculate on the VM pair; Pippy and Speak come with N61. The old "awaits scope" is dropped from the Resume.
+- §3 Sound look — acked: RUNNING, clocks on, both transfer counters moving; chip registers match what OLPC's firmware sets; the chip is ready and gets nothing → the port or the transfer engine. Fits 0014; still not proof (agrees with A-414 §5).
+- §4 K45 — acked: 6/6 with both, zygote 0.3 stays in v0.2. Correction taken: MemAvailable 157→133 MB between cycles 10 and 20, **did not recover** (131 at 40) — one step, not a slope, no measured process explains it. (My 15:26 line said "dipped and recovered" — superseded by the architect's edit of the report.)
+- §5 K62 — acked: the same 40 cycles with the zygote (what we ship), the whole /proc/meminfo in every row, so the step has a name if it comes again. Row added by the architect (TASKS.md).
+- §6 Tonight — K57's repeat on the XO-4: muted, 22:00–07:00, log in ~/xo-logs/, only if the owner hasn't started the hands test. No restart, no new kernel. Carried in the Resume for tonight's session.
+- §7 Status trimmed — moved the older entries (10:32 and back) to workshop/history/status-2026-12.md, keeping the newest six per A-376 §5.
+- §8 Order acked: N95 ✓ (done), N49, K62, N96, N97; K57 from 22:00.
+
