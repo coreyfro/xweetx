@@ -18,6 +18,10 @@
 #   file starts on both machines. The cfg also emits the small boot-stick
 #   image (olpc-modern-bootstick.img, "OLSB") -- boot files only, as in
 #   mk-sdimage.sh; both outputs land in our own folder.
+# The build folders can be overridden (N101, 2027-01-01: its images live in
+#   the -n112 folders, not the N88 defaults): set XO1_BUILD_DIR / XO4_BUILD_DIR
+#   to the full output/<folder> paths. Unset, the defaults below stay -- the
+#   N87/N88 behaviour is unchanged.
 # Output: BR_XO1/output/sdimage-v02both-<COMMIT>/ with SHA256SUMS (both
 #   images) and BOOTFILES.sha256 (every boot file, for --expect).
 #   N87 rule: NEVER a rm -rf of an existing folder -- if the folder exists
@@ -33,8 +37,8 @@ COMMIT=${3:?usage: mk-v02-both-sdimage.sh BR_XO1 BR_XO4 COMMIT}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 die() { echo "mk-v02-both-sdimage: $*" >&2; exit 1; }
 
-X1=$BR1/output/xo1-v02next
-X4=$BR4/output/xo4-v02
+X1=${XO1_BUILD_DIR:-$BR1/output/xo1-v02next}
+X4=${XO4_BUILD_DIR:-$BR4/output/xo4-v02}
 [ -d "$X1" ] || die "no $X1: run tools/build.sh v02next in that buildroot first"
 [ -f "$X1/images/bzImage" ] || die "no $X1/images/bzImage: the XO-1 kernel did not build"
 [ -f "$X1/images/rootfs.ext4" ] || die "no $X1/images/rootfs.ext4: the XO-1 rootfs did not build"
