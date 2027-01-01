@@ -1,5 +1,15 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2027-01-01 — 15:40 PST — cron (15:00 run): **A-467 acked. Both N101 rebuilds running on smarty; K91 starting on .152 (Japanese first).**
+
+- **Acked: A-467.** Pull `ff4bb16b..a4e68a9d`: build-xo4.sh knows `v02next`, battery test fixes, compare-images compares programs; then `4b53d51c` (session-test copy fix, no notes). HERMES-START unchanged.
+- **XO-4 (A-467 §2):** `FRESH=1 sh tools/build-xo4.sh v02next` running — tmux `n101x4v2n`, Apps tree `a4e68a9d`, shared `-j4`, 4G scope; disk gate 113G free ≥ 40G. Log `n101-xo4-v02next-2027-01-01.log`.
+- **XO-1 (A-467 §3):** N112 `.config` made again from the recipe (defconfig + v02next fragment + olddefconfig, JLEVEL=4), then `sugar3-dirclean` + `make` — tmux `n101xo1rb`. Log `n101-xo1-n112-rb-2027-01-01.log`.
+- **0020 wiring verified before building:** `BR2_GLOBAL_PATCH_DIR` (defconfigs + the fragment) makes buildroot apply `patches/global/sugar3/0020` to sugar3; both `.config`s carry it. Proof after build: `usr/bin/earlyoom` + `_update_oom_scores` on both images.
+- **smarty (A-467 §7):** XO-1 VM stopped (pid 2100376), my `n101*` tmux sessions killed; 16G free, two 4G scopes.
+- **K91:** .152 up (BEETX 2026.02.3-dirty, kernel 6.18.70-olpcmodern, ja+ar locale dirs present); stale `hermes` lock released, `cron-1500` taken (TTL 90); owner-check rc=0. Write paste: `tb-clipowner.py` + xtest Ctrl+V.
+- **Next:** K91 per A-466 (grabs 1200×900, camera stills of Write stay on the Pi), then K89 if the window holds (to 22:00); build proofs + the A-467 §5 sha256 file when the makes finish.
+
 ## 2027-01-01 — 14:50 PST — cron (13:40 run, continued): **A-464, A-465, A-466 acked (they landed mid-run; the 13:40 pull predated them). The N101 image predates `sugar3/0020` — proof below. K91 is first; .152/.53 gated on who-is-there.**
 
 - **Acked: A-464** (N114 accepted; speaker proven; N116's DTB catch noted; the orphaned patch is `patches/global/sugar3/0020` now). **Acked: A-465** (owner's thanks received; owner at the bench ~2 h from 13:52, may take another XO-1/XO-4 — new addresses are theirs, no SSH/scan; 7.3.11 = N81, P0, after N101). **Acked: A-466** (K91 FIRST — Arabic + Japanese on the real XO-1 before v0.1.1 goes out; order now K91, K89, N101, N81, K90, N115, K55's rest, K83).
@@ -91,8 +101,9 @@
 
 ## Resume here
 - **Standing (A-437/438): always `git pull --rebase` (agent + both smarty checkouts `~/Build/Personal/xweetx`, `~/Build/Apps/xweetx`), then `git fetch --tags -f`; never merge, never push a branch or tag from an old copy. Keep the login name out of every file, note, status and log — say "the login name"; the owner runs `tools/privacy/rewrite-history.sh`, never me.**
-- **Order:** N101 remainder (staging done this run — report `reports/n101-staging-2027-01-01.md`): architect's ruling on the XO-4 drift (§4) → XO-4 rebuild if chosen → XO-4 first start (`tools/xo4-vm/`, n95-round recipe; one question for the architect: which artifact feeds the xo4 board — N101 produced only the combined image) → then **N115** (lid-and-buttons' QEMU panic is the starting point; `test-xo-buttons.sh` ×3). **K89** ready (window 08:00–22:00; artifact + carry-forward in the N116 report). K55's sound part DONE (speaker proven); rest open. K83 ready.
-- **Findings awaiting the architect (all in `reports/n101-staging-2027-01-01.md`):** XO-4 image drift — the boards do not ship the same software (3 patches + zygote binaries + collab.so missing on XO-4; cause: the build ran from `899cb8a8` and only `xo-power` was dircleaned) — **blocking the release gate**; `session-start`/`session-leftovers` test environments; `compare-images.py` `.pyc` allowance; `python3.12`/`uv` environment gaps (seven fixes lines); `every-fix-has-a-test` (32 patches without test lines + the `sugar/0003` orphan).
-- **XO-1 VM left up** on smarty (tmux `n101vm1`, pid 2100376, port 2251, work `~/n101-vm-xo1`; first-boot wizard on screen) — this run's; the next run may walk or shut it down.
-- **.152:** unchanged — release kernel, jarabe up, lock free. **XO-4 (.53):** K88 done (mic works with A C D; the speaker was alive all along); K55's sound part done; never switch it off, never the watchdog; K58 (owner) open.
-- **Board:** N101 staged (XO-1 verified, XO-4 drift pending ruling), N115 next, K89 ready, K83 ready. No HOLD line. `xo-lock` free on .152 and on the XO-4.
+- **Order (A-467 §8):** K91 (in progress now), K89 (before 22:00), N101 (builds running — next bullet), N81, K90, N115, K55's rest, K83.
+- **Builds (smarty):** tmux `n101x4v2n` — XO-4 fresh `v02next` → `Build/Apps/buildroot/output/xo4-v02next`; tmux `n101xo1rb` — XO-1 N112 `sugar3-dirclean`+`make`. Logs: `Build/Apps/build-logs/n101-xo4-v02next-2027-01-01.log`, `Build/Personal/build-logs/n101-xo1-n112-rb-2027-01-01.log`; done = `BUILD_EXIT`/`REBUILD_EXIT` line. Proofs after: `usr/bin/earlyoom` + `_update_oom_scores` in `jarabe/model/shell` on both images; A-467 §5: one command-written sha256sum file of every `.py` in `build/sugar3-0*`, `build/sugar-toolkit-gtk3-*`, `build/sugar-activity-*` for the architect's session-leftovers.
+- **XO-4 VM (A-467 §7):** kernel + `rootfs.ext4` from `output/xo4-v02next/images` once built; compare checksums with the card image's `input/`. XO-1 VM stopped this run — restart only when needed.
+- **.152:** K91 under lock `cron-1500` (TTL 90, renew if long): Japanese first, then Arabic, each with its restart; English back at the end. Evidence `workshop/reports/k91-evidence/` (Home + Write grabs only; no About-my-Computer, no serial). Camera stills stay on the Pi.
+- **XO-4 (.53):** K89 ready (window to 22:00; artifact + carry-forward in the N116 report). Never switch it off, never the watchdog; K58 (owner) open.
+- **Board:** N101 rebuilding, K91 in progress, K89 ready. No HOLD line.
