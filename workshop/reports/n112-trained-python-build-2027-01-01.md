@@ -148,3 +148,66 @@ architect's / owner's call, not mine.
 
 K85 (the min_ttl 100/300 series on .152) is unaffected — it runs on the bench, not smarty, and
 was already going when N112 stopped.
+
+---
+
+# Attempt 2 — 2027-01-01, restarted 08:42 PST by cron-0840 (A-459 §2): DONE, both lanes
+
+## What was done
+
+- Both smarty checkouts pulled to `e30a662a` (the cure: `external.mk` line 72 —
+  `$(HOST_LIBXML_PARSER_PERL_TARGET_CONFIGURE): | host-libxcrypt` — Buildroot builds its own
+  crypt.h before the Perl tool).
+- `~/launch-n112.sh` targets gain `xo-power` at the end (A-459 §2). Same two output folders,
+  nothing deleted; attempt-1 logs kept as `n112-xo1.log.attempt1` / `n112-xo4.log.attempt1`.
+- tmux `n112xo1` / `n112xo4`, shared mode (4 GB scope, nice 19, JLEVEL=4); 16 GB available at launch.
+
+## Result
+
+- `BUILD_EXIT=0` — XO-1 08:50:40 PST, XO-4 08:50:45 PST (~8 min; the cached host toolchain and
+  attempt-1's packages made the rest fast).
+- **The cure works:** `>>> host-libxcrypt 4.5.2 Extracting` is line 12 of the XO-1 log;
+  `host-libxml-parser-perl 2.47` then builds and installs (attempt 1 died here).
+- Note: `python3` and the five python/sugar packages were already stamped from attempt 1 (it had
+  reached the target python3 before failing on the host tool); attempt 2 built the gtk3 stack,
+  `sugar-toolkit-gtk3` and `xo-power`. All 8 targets verified `built=Y installed=Y` by stamp.
+
+## Collection checks (A-455 §3)
+
+| Check | XO-1 | XO-4 |
+|---|---|---|
+| training gate (`*.gcda` > 100) | 177 | 176 |
+| `HAVE_COMPUTED_GOTOS` in target `pyconfig.h` | `#define … 1` | `#define … 1` |
+| `libpython*` in target | **`libpython3.14.a` present** — deviation, see below | same |
+| NEEDED libpython / TEXTREL over 54 `.so` | none / none | none / none |
+| `python3.14` type | EXEC (i386, musl) | EXEC (arm, musleabihf) |
+| `check-elf.sh` | **PASS** (259 ELF; first run FAIL — script bug, fixed `72eccb45`) | **PASS** (259 ELF, 0 newer-than-ARMv7) |
+| QEMU import probe | `IMPORTS-OK` | `IMPORTS-OK` |
+| `xo-buttons` + `xo-power` in target | `/usr/libexec/` both | `/usr/libexec/` both |
+
+Import probe: each lane's host qemu (`qemu-i386` / `qemu-arm`) with `-L <lane target>`,
+`import gi, cairo, dbus, xapian, sqlite3, ssl, ctypes, zlib, json, decimal` — all ten load.
+
+**The one deviation:** A-455 §3 says `find target -name 'libpython*'` must find *nothing*; both
+lanes carry `usr/lib/libpython3.14.a` — the static archive Buildroot's python3 package installs
+alongside the (statically linked, `--disable-shared`) interpreter. No *shared* libpython exists,
+and no binary NEEDs one, so the intent of the check (the interpreter is part of the program)
+holds; the literal wording does not. Stripping it would be a recipe change — rule 12, the
+architect's call. Flagged, not repaired.
+
+**check-elf script bug (fixed, mine):** the libgcc_s half-float whitelist in
+`scripts/check-elf.sh` anchored every pattern on a version suffix (`__divhc3@`), but musl's
+symbols are unversioned — so all 15 half-float helpers in the XO-1 lane's `libgcc_s.so.1`
+counted as SSE failures. Verified by objdump: every xmm-using function is a
+`__divhc3/__mulhc3/__extendhf*/__trunc*/__floatbitint*` helper, and 0 binaries import them.
+Fix: trailing `@` optional (`@?`) — commit `72eccb45`, both checkouts pulled, re-run PASS.
+
+## Evidence
+
+- Logs: `~/Build/Personal/build-logs/n112-xo1.log`, `~/Build/Apps/build-logs/n112-xo4.log`
+  (+ `.attempt1`), `n112-check-elf-xo1.log`, `n112-check-elf-xo4.log` on smarty.
+- Stamps: `output/xo1-v02next-n112/build/*/.stamp_{built,target_installed}`, same under
+  `~/Build/Apps/buildroot/output/xo4-v02-n112/`.
+
+**N112: DONE** (both lanes, all checks; one wording deviation flagged above). Next per A-460 §5:
+K87, then N115.
