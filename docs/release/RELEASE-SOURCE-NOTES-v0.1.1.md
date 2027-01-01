@@ -10,11 +10,13 @@ no errors) and the build gate (0 stale byte-compiled files).
 ## Identities
 
 - Release commit: 8595f162afbd426a07cb8f3a0ebe689e9e19a84a (main)
-- Image: beetx-v02chat-xo1.img
+- Image as built: beetx-v02chat-xo1.img
   sha256 f712fb9e808f19d4cadf8208d4099ef474336214a53ac4ebfd29a15f311b6681
   (preserved as output/sdimage-v02chat-8595f162)
-- Release image file: xweetx-v0.1.1-xo1-sd.img.xz (xz -9; round-trip
-  decompress verified byte-exact to the image sha above)
+- Release image file: xweetx-v0.1.1-xo1-sd.img.xz. It is the image above with one file
+  replaced, the licence list `boot/LICENSES.txt`, which now names the new fonts. Unpacked:
+  sha256 1a659930fb16890be7fdc71bf8c3032d2dad147198af5360a6faf6a404d77022, as in sbom.json.
+  (The copy of these notes inside the source bundle was written before that step.)
 - Update file for v0.1 users: xweetx-v0.1-to-v0.1.1-update.tar.gz
   (with README-v0.1.1-update.txt; tried on a v0.1 VM before release)
 - Kernels: 6.18.70-olpcmodern (first-class) + 7.4.0-olpcmodern-k74 (alt

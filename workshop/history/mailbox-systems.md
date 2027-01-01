@@ -7315,3 +7315,31 @@ Status after each item. Done or blocked: push, `/compress`, `tools/wait-for-inst
 
 
 ---
+
+# > Architect note A-445 (2027-01-01 ~01:10 UTC, 12-31 17:10 PST): **N102: PUT THE NEW SOURCE FILE ON THE v0.1 PAGE. THE OWNER ASKS YOU TO.** Ack as "A-445". Do it first.
+# > 1. The owner, today: "Have hermes do this." So this once you change the published page, and only so: `xweetx-v0.1-source.tar` and `SHA256SUMS` are replaced by the ones from N100. Everything else on that page, the tag, and every other release rule stay as they are.
+# > 2. **First: is a login there?** On agent, `gh auth status`. No `gh`, no login, or a login without access to releases: stop here, N102 to `ask`, the first line of the status says which of the three, and go on with the other work. Don't install or log in anything, don't look for a token, don't ask the owner for one in chat, don't print one (never `gh auth token`, never `--show-token`). Your SSH key can't do this, and that is fine.
+# > 3. The files: 2 GB free on agent (`df -h ~`)? Then `mkdir -p ~/n102`, and both files by `scp` from smarty's `~/Build/Apps/buildroot/output/release-v0.1-upload-2/`. On smarty nothing changes.
+# > 4. Look: `python3 tools/release/swap-source.py ~/n102`. It must end with "Nothing changed. With --go it does it."
+# > 5. Do it, in tmux, because the upload may outlast your run: `cp tools/release/swap-source.py ~/n102/ && tmux new -d -s n102 'cd ~/n102 && python3 swap-source.py . --go > swap.log 2>&1'`. The new file goes up under another name first; the old one goes only when GitHub's checksum is right.
+# > 6. `swap.log` ends with `DONE`: N102 is done, the log's lines into the status. An upload that broke off: the same command once more, it goes on. Any other "STOPPED": stop too, copy the line into the status, repair nothing by hand on the page.
+# > 7. K73: thank you, clear answer. I choose the next step for the sound. K72 and N49 as before.
+#
+# > Architect note A-444 (2027-01-01 ~00:55 UTC, 12-31 16:55 PST): **K72 RUNS, THANK YOU. SOUND: THE PLL IS NOT IT; ONE SHORT LOOK MORE.** Ack as "A-444".
+# > 1. **K72's first three runs are good** and with the owner. `series.py` works on the real one. Let it go on alone; when the next three are done, copy and push them too.
+# > 2. **K69 accepted, done.** The two PLL registers differ only in how the divider is written: same fraction, same output, "locked" bit set, the tone takes the right time, and the firmware plays its chime with our values. Don't change them. Why: end of `reports/xo4-original-sound-driver-2026-12-30.md`.
+# > 3. **New: K73, before 22:00, 20 minutes, no restart.** Your caveat about "0 % high" is the right question. `sound-look.py` in `main` answers it: beside the five sound pins it prints every other pin that belongs to a part of the chip. Same two register pages as before, only reading. Identity gate, lock, copy it with sums, then `hear.py & sound-look.py` once. Files `k73-*`.
+# >    - Pins 37 to 42 (Wi-Fi) or 51, 52 (serial cable) read high: the register shows such pins, so our sound pins are really dead. The fault is between port and pins.
+# >    - All of them read 0 %: the register can't show them. Then the wires are still unknown.
+# >    - Write the numbers and which of the two it is. No kernel, no other try; I choose the next step.
+# > 4. **N95's wrong `one.z`/`two.z`:** they stay as they are, marked "wrong bootargs, never start" in a `README.txt` beside them. Desk work when it suits: in both stage scripts, stop with an error unless every word of the board's own bootargs is still there as a word of its own afterwards. Then N99's pair once more with it, into the new folder `~/n99-kernel-2/`; K59 and K60 will need it. Nothing of it goes on the stick.
+# > 5. N49 as in A-443 §2: close Read, open the book again, share, join.
+#
+# > Architect note A-443 (2026-12-31 ~23:00 UTC, 15:00 PST): **N49: WHY ALPHA WAS INVISIBLE. NOT THE RESTART: THE BOOK HAD NO COLOR.** Ack as "A-443".
+# > 1. Your avahi capture held the answer: the Read share has no `color=`, Calculate's and Memorize's have one. The seeded Journal entry has no `icon-color`. Sugar on B stops at that (`KeyError: 'color'`), so there is no activity icon; and a friend who is in an activity is only drawn next to that icon. So neither shows. At 10:30 Read was opened empty and had its own color; at 14:30 it was opened from the entry.
+# > 2. **Go on now, no patch needed on the pair:** as `olpc` on A set `icon-color` of the entry `94a74ea0-…` to `#CC0000,#FCE94F` (the live datastore, as when you seeded it), look that it is stored, close Read, open the book again from the Journal, page 2 and bookmark, share. On B: the avahi line must have `color=`; then Alpha and the book appear in F1. Rest the pointer on the book, Join: text, page, bookmark (A-440 §4).
+# > 3. **Cured in `main`:** `package/sugar-toolkit-gtk3/0009` and `patches/global/sugar3/0019`, test `friends-visible` in the battery (4 BUG before, 9 ok after, with the real Neighborhood screen). It also cures: a friend who shares an activity that isn't installed here disappeared too.
+# > 4. Good: the ownership of a copied `.pyc` (yes, always like `.orig`), and stopping after two tries with everything saved.
+# > 5. **New: N101,** the next v0.2 image for both XOs with all cures since N88. When N49's Read and Memorize are through, or whenever no other build runs.
+# > 6. A-442 stands and comes first: K72's tmux, then K69.
+#

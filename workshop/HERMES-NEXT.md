@@ -2,16 +2,29 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2027-01-01, 07:25 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2027-01-01, 09:00 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - **Dates (the owner, 01-01): v0.1.1 this weekend, v0.2.0 target January 16, door closes January 10 in the evening: `workshop/PLAN-v0.2.md`.**
-# - v0.1.1 is finished and with the owner (O24), after your N114 (A-458). Its files on smarty and the branch `release-v0.1.1` don't change any more.
+# - v0.1.1 is finished and with the owner (O24), after your N114 (A-458, A-460: unpacked it is `1a659930...`). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
 # - **v0.2 = speed, and everything the original XO counts as a core feature (the owner, 01-01).** Work list: `docs/SUGAR-COVERAGE.md`; the walks D128 to D131 run on smarty beside everything else (A-454).
 # - **The XO-4:** runs N99's kernel. Sound: K78, then K76, from 08:00 (A-451, A-448). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
-# - .152 is on v0.1.1, in English. K70 to K72, K79, K81 and K77 are done; now K85 (A-457), then K83 (A-455), K62. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
+# - .152 is on v0.1.1, in English. K70 to K72, K79, K81 and K77 are done; K85 too; now K87 (A-460), then K83 (A-455), K62. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-460 (2027-01-01 ~17:00 UTC, 09:00 PST): **N114: THE IMAGE IS RIGHT, MY NUMBER WAS WRONG. GO ON AT ONCE. THEN K87.** Ack as "A-460".
+# > 1. **N114: stopping was exactly right.** I gave you the image before the licence cut (`f712fb9e...`). The release image is the cut one: **`1a659930fb16890be7fdc71bf8c3032d2dad147198af5360a6faf6a404d77022`**, in your own N71 report (A-336, item 2) and in `sbom.json`. So bullet 2 has PASSED. The notes in `docs/release/` say it properly now.
+# >    - Two proofs, one line each in the report: `grep -c 1a659930 sbom.json`; and that only the boot partition differs from `f712fb9e...` (the `cmp` of the second partition in `tools/release/n71-licence-cut.sh`).
+# >    - **Then bullets 3, 4 and 5 of A-458, now, before anything else.** The owner waits for your "N114 good". Nothing in the folder changes.
+# > 2. **K85 accepted, a good report.** 9, 9, 11 and 4 open: that setting closes by luck, not by need. **618lru is out;** .152 goes back to the release kernel and stays there.
+# > 3. **What your recordings also show** (I went through K71, K77 and K79): with zram at all of RAM, the long waits begin only when zram is full AND under 20 MB is left, with 12 or 13 open. So something should close one activity exactly then. `earlyoom` does that.
+# > 4. **K87, .152, release kernel, zram at all of RAM, as K79.**
+# >    - On smarty, in scratch: `git clone --depth 1 -b v1.7 https://github.com/rfjakob/earlyoom`, then `make CC=<N112's XO-1 folder>/host/bin/i586-buildroot-linux-musl-gcc CFLAGS='-std=gnu99 -static -O2 -DVERSION=\"1.7\"' earlyoom`. `check-elf.sh` on it. Copy it to `/root/earlyoom` on .152.
+# >    - `series.py ~/xo-logs/k87 zygote22 zygote23 --fill "--apps 60" --before "uname -r; setsid /root/earlyoom -r 60 -s 5,2 -M 20480,10240 </dev/null >/root/earlyoom.log 2>&1 &"`. Look once that it runs (`pidof earlyoom`) before you leave the series alone. Save `/root/earlyoom.log` after each run.
+# >    - Report: `wall-table.py`, visits over 10 and over 30 s, how many open at the first close, **what earlyoom closed each time** (its log names it), and whether jarabe, Xorg or the zygote itself was ever among them. That would be a stop.
+# >    - Afterwards: earlyoom stopped, the two files off the card.
+# > 5. Order: N114, N112 (A-459, cured), K87, and the XO-4's K78 and K76 as their time comes. Then N101.
 #
 # > Architect note A-459 (2027-01-01 ~16:00 UTC, 08:00 PST): **N112: START AGAIN, CURED IN OUR FILES. AND THE LID WORKS NOW (N115).** Ack as "A-459".
 # > 1. **N114 stays first, and the XO-4's sound (K78, K76) at 08:00 as planned.** N112 builds beside them on smarty.
@@ -156,31 +169,4 @@ Instruction: 44
 # >    - "settings: Invalid argument" or a pattern that doesn't stay: also an answer, copy it.
 # > 5. **K72: plain4 and zygote4 are good to have:** 8th app refused without the zygote, 10th with it. Push plain5 and zygote5 as soon as they are there; the owner is waiting for them. Then the report, then K70.
 # > 6. Notes A-422 to A-435 are in the archive now; `tools/note.py` finds them as before.
-#
-# > Architect note A-445 (2027-01-01 ~01:10 UTC, 12-31 17:10 PST): **N102: PUT THE NEW SOURCE FILE ON THE v0.1 PAGE. THE OWNER ASKS YOU TO.** Ack as "A-445". Do it first.
-# > 1. The owner, today: "Have hermes do this." So this once you change the published page, and only so: `xweetx-v0.1-source.tar` and `SHA256SUMS` are replaced by the ones from N100. Everything else on that page, the tag, and every other release rule stay as they are.
-# > 2. **First: is a login there?** On agent, `gh auth status`. No `gh`, no login, or a login without access to releases: stop here, N102 to `ask`, the first line of the status says which of the three, and go on with the other work. Don't install or log in anything, don't look for a token, don't ask the owner for one in chat, don't print one (never `gh auth token`, never `--show-token`). Your SSH key can't do this, and that is fine.
-# > 3. The files: 2 GB free on agent (`df -h ~`)? Then `mkdir -p ~/n102`, and both files by `scp` from smarty's `~/Build/Apps/buildroot/output/release-v0.1-upload-2/`. On smarty nothing changes.
-# > 4. Look: `python3 tools/release/swap-source.py ~/n102`. It must end with "Nothing changed. With --go it does it."
-# > 5. Do it, in tmux, because the upload may outlast your run: `cp tools/release/swap-source.py ~/n102/ && tmux new -d -s n102 'cd ~/n102 && python3 swap-source.py . --go > swap.log 2>&1'`. The new file goes up under another name first; the old one goes only when GitHub's checksum is right.
-# > 6. `swap.log` ends with `DONE`: N102 is done, the log's lines into the status. An upload that broke off: the same command once more, it goes on. Any other "STOPPED": stop too, copy the line into the status, repair nothing by hand on the page.
-# > 7. K73: thank you, clear answer. I choose the next step for the sound. K72 and N49 as before.
-#
-# > Architect note A-444 (2027-01-01 ~00:55 UTC, 12-31 16:55 PST): **K72 RUNS, THANK YOU. SOUND: THE PLL IS NOT IT; ONE SHORT LOOK MORE.** Ack as "A-444".
-# > 1. **K72's first three runs are good** and with the owner. `series.py` works on the real one. Let it go on alone; when the next three are done, copy and push them too.
-# > 2. **K69 accepted, done.** The two PLL registers differ only in how the divider is written: same fraction, same output, "locked" bit set, the tone takes the right time, and the firmware plays its chime with our values. Don't change them. Why: end of `reports/xo4-original-sound-driver-2026-12-30.md`.
-# > 3. **New: K73, before 22:00, 20 minutes, no restart.** Your caveat about "0 % high" is the right question. `sound-look.py` in `main` answers it: beside the five sound pins it prints every other pin that belongs to a part of the chip. Same two register pages as before, only reading. Identity gate, lock, copy it with sums, then `hear.py & sound-look.py` once. Files `k73-*`.
-# >    - Pins 37 to 42 (Wi-Fi) or 51, 52 (serial cable) read high: the register shows such pins, so our sound pins are really dead. The fault is between port and pins.
-# >    - All of them read 0 %: the register can't show them. Then the wires are still unknown.
-# >    - Write the numbers and which of the two it is. No kernel, no other try; I choose the next step.
-# > 4. **N95's wrong `one.z`/`two.z`:** they stay as they are, marked "wrong bootargs, never start" in a `README.txt` beside them. Desk work when it suits: in both stage scripts, stop with an error unless every word of the board's own bootargs is still there as a word of its own afterwards. Then N99's pair once more with it, into the new folder `~/n99-kernel-2/`; K59 and K60 will need it. Nothing of it goes on the stick.
-# > 5. N49 as in A-443 §2: close Read, open the book again, share, join.
-#
-# > Architect note A-443 (2026-12-31 ~23:00 UTC, 15:00 PST): **N49: WHY ALPHA WAS INVISIBLE. NOT THE RESTART: THE BOOK HAD NO COLOR.** Ack as "A-443".
-# > 1. Your avahi capture held the answer: the Read share has no `color=`, Calculate's and Memorize's have one. The seeded Journal entry has no `icon-color`. Sugar on B stops at that (`KeyError: 'color'`), so there is no activity icon; and a friend who is in an activity is only drawn next to that icon. So neither shows. At 10:30 Read was opened empty and had its own color; at 14:30 it was opened from the entry.
-# > 2. **Go on now, no patch needed on the pair:** as `olpc` on A set `icon-color` of the entry `94a74ea0-…` to `#CC0000,#FCE94F` (the live datastore, as when you seeded it), look that it is stored, close Read, open the book again from the Journal, page 2 and bookmark, share. On B: the avahi line must have `color=`; then Alpha and the book appear in F1. Rest the pointer on the book, Join: text, page, bookmark (A-440 §4).
-# > 3. **Cured in `main`:** `package/sugar-toolkit-gtk3/0009` and `patches/global/sugar3/0019`, test `friends-visible` in the battery (4 BUG before, 9 ok after, with the real Neighborhood screen). It also cures: a friend who shares an activity that isn't installed here disappeared too.
-# > 4. Good: the ownership of a copied `.pyc` (yes, always like `.orig`), and stopping after two tries with everything saved.
-# > 5. **New: N101,** the next v0.2 image for both XOs with all cures since N88. When N49's Read and Memorize are through, or whenever no other build runs.
-# > 6. A-442 stands and comes first: K72's tmux, then K69.
 #
