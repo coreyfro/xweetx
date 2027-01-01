@@ -17,7 +17,7 @@ Each line is one thing a child or teacher can do. The state says how far **our**
 "Real" means it worked once, mostly on an earlier image. It doesn't mean it works on the next one: that is what the
 [release battery](../tools/battery/README.md) is for. Opening an activity or a page isn't a test of what's inside it.
 
-**Where we stand (2027-01-01): of 103 things in Sugar and on the machine, 22 have worked on a real XO, 9 on a virtual one only, 15 are tested in part, 44 are untested, and 13 are missing.**
+**Where we stand (2027-01-01): of 103 things in Sugar and on the machine, 22 have worked on a real XO, 9 on a virtual one only, 15 are tested in part, 47 are untested, and 10 are missing.**
 For the nine activities only the basics are counted. Of the original's other activities we ship none.
 
 ## Home
@@ -164,15 +164,15 @@ From our own look at the original systems (XO-1: builds with Sugar 0.82 and 0.94
 | M3 | Microphone, XO-1 | real | K37 |
 | M4 | Headphones switch the speaker off | open | |
 | M5 | **Camera** | missing | **its driver isn't in our kernel** (put off in December, `board/common/linux-common.fragment`) |
-| M6 | Power button, short press: sleep | missing | |
-| M7 | Close the lid: sleep; open it: go on | missing | the kernel has the parts |
+| M6 | Power button, short press: sleep | open | Built 2027-01-01: screen off, not sleep ([`POWER.md`](POWER.md)); K86 |
+| M7 | Close the lid: sleep; open it: go on | open | as M6 |
 | M8 | Dim and sleep when nobody uses it | missing | |
 | M9 | Low battery: warning, then a clean end | part | warning written and tested without an XO; K34 |
 | M10 | Start with a picture instead of text | missing | |
 | M11 | Clean picture while switching off | missing | |
-| M12 | Screen folded flat: keyboard off | missing | |
+| M12 | Screen folded flat: keyboard off | open | as M6 |
 | M13 | Turn the screen with its button | missing | |
-| M14 | Game buttons as arrows and Enter | open | |
+| M14 | Game buttons: the directions, Page Up and Down, Home, End | open | named 2027-01-01, also when folded; K86 |
 | M15 | Readable in the sun (backlight off) | real | O14, line 8 |
 | M16 | Language and keyboard from the laptop's factory data | open | Built 2027-01-01 (Q4), never run on an XO; N113, K84. Not for the XO-4 yet (D134) |
 | M17 | Touch: tap to click, XO-4 | part | moves the pointer, doesn't click (D125) |

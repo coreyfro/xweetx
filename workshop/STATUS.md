@@ -18,6 +18,7 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **01-01, 08:00 PST: closing the lid does something at last.** New for v0.2, both XOs: lid and power button switch the screen off, folding the screen flat switches the keyboard off, and the game buttons work. It isn't sleep yet. Tested in a virtual computer; your hands come in with the next image: [`../docs/POWER.md`](../docs/POWER.md). And the build of the faster Python stopped this morning on a file that smarty lacks; cured in our own files, so nothing to install.
 - **01-01: January 16 is set,** and is announced with v0.1.1 this weekend. luthic gets its fans cleaned and then joins as a place for virtual XOs.
 - **01-01, 07:25 PST: your dates are in the plan:** v0.1.1 this weekend, v0.2.0 on January 16, new things only until January 10: [`PLAN-v0.2.md`](PLAN-v0.2.md). Hermes checks v0.1.1's files one last time today. The checksums in the repo and your download step now name the cleaned folder (`…-upload-2`).
 - **01-01, 06:50 PST: the minutes of waiting when memory is full can be cured.** With one Linux setting, no wait on the real XO-1 was longer than 6 seconds; without it, up to three minutes. But Linux then closes the first activity with 9 or 10 open instead of 13. Hermes now tries two values in between. Also: .152 shows its language and keyboard to our system as expected (US English).

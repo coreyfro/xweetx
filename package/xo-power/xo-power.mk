@@ -25,10 +25,13 @@ define XO_POWER_BUILD_CMDS
 		-I$(STAGING_DIR)/usr/lib/dbus-1.0/include \
 		-o $(@D)/build/xo-power $(@D)/xo-power.c \
 		-L$(STAGING_DIR)/usr/lib -ldbus-1
+	$(TARGET_CC) $(TARGET_CFLAGS) $(TARGET_LDFLAGS) -Wall \
+		-o $(@D)/build/xo-buttons $(@D)/xo-buttons.c
 endef
 
 define XO_POWER_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 755 $(@D)/build/xo-power $(TARGET_DIR)/usr/libexec/xo-power
+	$(INSTALL) -D -m 755 $(@D)/build/xo-buttons $(TARGET_DIR)/usr/libexec/xo-buttons
 endef
 
 $(eval $(generic-package))

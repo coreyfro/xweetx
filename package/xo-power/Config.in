@@ -15,4 +15,7 @@ config BR2_PACKAGE_XO_POWER
 	  first use. jarabe patch 0012 calls it after logind and
 	  ConsoleKit fail.
 
+	  And xo-buttons: what the lid, the power button and folding the
+	  laptop flat do (docs/POWER.md). Started by S13xo-buttons.
+
 	  https://www.freedesktop.org/wiki/Software/dbus/

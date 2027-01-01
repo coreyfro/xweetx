@@ -14,8 +14,8 @@
 # Codes are atkbd's internal translated codes, verified against the 6.18.70
 # source: search/fn+search/overlay/gear map to 0 (ATKBD_KEY_UNKNOWN) and are
 # dropped; frame (0xdd) maps to KEY_COMPOSE (127, X keycode 135) -- not the
-# KEY_MENU (139, X 147) Sugar's table binds. F9-F12 (0x43, 0x57, ...), the grab
-# keys, the game keys and the rotate button keep their table entries (Q3).
+# KEY_MENU (139, X 147) Sugar's table binds. F9-F12 (0x43, 0x57, ...), and the grab
+# keys keep their table entries.
 #
 # eudev 3.2.14 ships the keyboard builtin (checked: udev-builtin-keyboard.c is
 # compiled into the built udevadm/udevd; the names camera, sound, menu, chat
@@ -24,9 +24,15 @@
 # 0x73 and 0x7e are the key with the signs for times and divide; on keyboards with two
 # layouts it switches between them. X's XO layouts expect it as KEY_HP, as OLPC OS named it.
 #
+# The eight game buttons (0x65-0x68 the four directions, 0xe5-0xe8 circle, cross, square and
+# tick) would come out as F14 to F17, Search, Bookmarks, Refresh and Stop. X's XO layouts and
+# the activities know them as the number pad (circle = Page Up, cross = Page Down, square =
+# Home, tick = End), so that is what we name them; xo-buttons counts on it. 0x69 is the
+# button that turns the picture.
+#
 # Not a patch: install as /lib/udev/rules.d/90-olpc-xo1-own-keys.rules in the
 # v0.2 image (N60). Details: workshop/reports/d96-xo1-keys-2026-12-28.md.
 
 # The name is an attribute of the parent (inputN), so ATTRS{name}: the event device's own
 # properties have no NAME, and the parent's has quotation marks in it.
-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="AT Translated Set 2 keyboard", ENV{KEYBOARD_KEY_f9}="camera", ENV{KEYBOARD_KEY_f8}="sound", ENV{KEYBOARD_KEY_dd}="menu", ENV{KEYBOARD_KEY_ee}="chat", ENV{KEYBOARD_KEY_e4}="chat", ENV{KEYBOARD_KEY_d6}="kbdillumtoggle", ENV{KEYBOARD_KEY_73}="hp", ENV{KEYBOARD_KEY_7e}="hp", RUN{builtin}+="keyboard"
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="AT Translated Set 2 keyboard", ENV{KEYBOARD_KEY_f9}="camera", ENV{KEYBOARD_KEY_f8}="sound", ENV{KEYBOARD_KEY_dd}="menu", ENV{KEYBOARD_KEY_ee}="chat", ENV{KEYBOARD_KEY_e4}="chat", ENV{KEYBOARD_KEY_d6}="kbdillumtoggle", ENV{KEYBOARD_KEY_65}="kp8", ENV{KEYBOARD_KEY_66}="kp2", ENV{KEYBOARD_KEY_67}="kp4", ENV{KEYBOARD_KEY_68}="kp6", ENV{KEYBOARD_KEY_e5}="kp9", ENV{KEYBOARD_KEY_e6}="kp3", ENV{KEYBOARD_KEY_e7}="kp7", ENV{KEYBOARD_KEY_e8}="kp1", ENV{KEYBOARD_KEY_69}="rotate_display", ENV{KEYBOARD_KEY_73}="hp", ENV{KEYBOARD_KEY_7e}="hp", RUN{builtin}+="keyboard"

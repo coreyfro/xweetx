@@ -31,8 +31,8 @@ public and move the date: a release that fails its own test doesn't go out.
 
 ## In, if it works by January 10
 
-In this order: low-battery warning and a clean switch-off; power button and lid switch the screen off; a picture while starting
-and stopping; keyboard off when the screen is folded flat, game buttons as arrows; the original's activities that only need a start
+In this order: low-battery warning and a clean switch-off; power button and lid switch the screen off (built 01-01); a picture while starting
+and stopping; keyboard off when the screen is folded flat, game buttons (built 01-01); the original's activities that only need a start
 (Speak, Record, Pippy and others, N61); the XO-1's camera; an activity closed sooner when memory is full (K85); the XO-4's clicks and
 sound; Linux 7.3 in place of 7.4.
 

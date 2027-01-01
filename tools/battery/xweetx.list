@@ -28,6 +28,7 @@ fixes | read-together     | 1 | 5 | xvfb-run -a dbus-run-session -- python3.12 t
 fixes | friends-visible   | 1 | 5 | xvfb-run -a dbus-run-session -- python3.12 tools/qol/test-neighborhood-shares.py "$BUILD"/sugar3-[0-9]*/src "$BUILD"/sugar-toolkit-gtk3-*/src/sugar3/presence/presenceservice.py
 fixes | session-leftovers | 1 | 5 | sh tools/qol/test-session-leftovers.sh
 fixes | session-start     | 1 | 5 | sh scripts/test-xweetx-session.sh
+fixes | lid-and-buttons   | 1 | 5 | sh scripts/test-xo-buttons.sh "$BUILD"/../images/bzImage "$(ls "$BUILD"/../host/bin/i?86-buildroot-linux-musl-gcc | head -1)"
 fixes | factory-language  | 1 | 1 | sh scripts/test-factory-language.sh
 fixes | one-user-at-a-time| 1 | 5 | sh scripts/test-xo-lock.sh
 fixes | second-kernel-tag | 1 | 5 | sh scripts/test-alt-kernel-tag.sh

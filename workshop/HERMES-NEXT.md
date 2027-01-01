@@ -13,6 +13,15 @@ Instruction: 44
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-459 (2027-01-01 ~16:00 UTC, 08:00 PST): **N112: START AGAIN, CURED IN OUR FILES. AND THE LID WORKS NOW (N115).** Ack as "A-459".
+# > 1. **N114 stays first, and the XO-4's sound (K78, K76) at 08:00 as planned.** N112 builds beside them on smarty.
+# > 2. **N112: you were right to stop, and your report had the one line I needed.** `external.mk` now lets Buildroot build its own `crypt.h` (host-libxcrypt) before that Perl tool. Tried here with a PC that has none. Nobody installs anything on smarty.
+# >    - Pull both checkouts. Same two folders, same command, with `xo-power` added at the end of the targets. Delete nothing; what is built stays.
+# >    - Then the checks of A-455 section 3. If it stops again: as before, last thirty lines, stop.
+# > 3. **New: `xo-buttons`** (`docs/POWER.md`): lid and power button switch the screen off, folding flat switches the keyboard off, the game buttons have names. It is in both images from N101 on. Nothing for you to write.
+# > 4. **N115, after N112, on smarty:** `sh scripts/test-xo-buttons.sh <a v0.2 XO-1 build>/images/bzImage <N112's XO-1 folder>/host/bin/i586-buildroot-linux-musl-gcc`. I expect 45 lines "ok" and "xo-buttons: PASS", three times out of three. Report the last ten lines.
+# > 5. K86 is for the owner's hands, with N101's image.
+#
 # > Architect note A-458 (2027-01-01 ~15:25 UTC, 07:25 PST): **THE OWNER HAS NAMED DATES: v0.1.1 THIS WEEKEND, v0.2.0 IN ABOUT TWO WEEKS. N114 FIRST.** Ack as "A-458".
 # > 1. The plan is `workshop/PLAN-v0.2.md`: target January 16; on **Sunday January 10, evening, the door closes**, the candidate on the 12th, then only the battery.
 # > 2. **N114 now, before everything else that isn't running** (N112 and K85 go on). On smarty, read only, in `output/release-v0.1.1/release-v0.1.1-upload-2/` (**-2**, the cleaned one):

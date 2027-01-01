@@ -67,6 +67,10 @@ $(PYTHON3_TARGET_BUILD): | host-qemu
 # Buildroot's hook makes libpython writable so that it can be stripped. There is none any more.
 PYTHON3_ENSURE_LIBPYTHON_STRIPPED =
 
+# A build tool (XML::Parser, for intltool) compiles against the PC's own Perl, whose headers want <crypt.h>. Not every PC has
+# it (N112: smarty with Perl 5.42 doesn't), so give it Buildroot's.
+$(HOST_LIBXML_PARSER_PERL_TARGET_CONFIGURE): | host-libxcrypt
+
 # OpenSSL (in the image since Instruction 23, for OpenSSH's ssh-keygen) builds its x86 assembler with SSE2 paths it
 # picks at run time by CPUID: 6518 SSE and 2 3DNow! instructions in libcrypto.so.3 (check-elf.sh strict, attempt 18,
 # 2026-12-09). As for GnuTLS and CPython above, we don't ship code we rely on CPUID to avoid. no-asm (plain C; it

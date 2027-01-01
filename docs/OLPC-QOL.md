@@ -29,9 +29,9 @@ in [`SUGAR-COVERAGE.md`](SUGAR-COVERAGE.md) from now on.
 
 | # | Feature | Ours | Proposal |
 |---|---|---|---|
-| 7 | **Power button, short press:** sleep (or a Shutdown/Restart/Sleep choice in Sugar) | Untested; probably nothing happens | v0.2 |
+| 7 | **Power button, short press:** sleep (or a Shutdown/Restart/Sleep choice in Sugar) | Built 2027-01-01: the screen goes off, no sleep yet ([`POWER.md`](POWER.md)); to be tried on an XO (K86) | v0.2 |
 | 8 | **Power button, long hold:** hard power-off (done by the EC chip) | Done (firmware, always works) | — |
-| 9 | **Lid close: sleep; open: resume** | Missing (owner, 12-22: nothing happens) | v0.2 |
+| 9 | **Lid close: sleep; open: resume** | As #7 | v0.2 |
 | 10 | **Sleep between keystrokes** with the picture held by the DCON: the XO-1's battery trick | Missing (kernel pieces present, nothing asks for sleep) | v0.2, the biggest power item |
 | 11 | **Dim, then sleep, when idle** | Missing | v0.2, with #10 |
 | 12 | **Battery icon in the Frame** with charge level and charging state | In the image; not yet checked by hand | hand test 7c |
@@ -58,9 +58,9 @@ in [`SUGAR-COVERAGE.md`](SUGAR-COVERAGE.md) from now on.
 
 | # | Feature | Ours | Proposal |
 |---|---|---|---|
-| 26 | **Screen folded flat:** keyboard and touchpad switch off so they can't be pressed by accident | Untested; probably missing | v0.2 |
-| 27 | **Rotate button** on the bezel turns the screen | Untested; probably missing | v0.2 |
-| 28 | **Game pad as arrows and Enter** when folded (Read page turns, games) | Untested | v0.2 |
+| 26 | **Screen folded flat:** keyboard and touchpad switch off so they can't be pressed by accident | Built 2027-01-01 ([`POWER.md`](POWER.md)); K86 | v0.2 |
+| 27 | **Rotate button** on the bezel turns the screen | The key has a name now; nothing acts on it yet | v0.2 |
+| 28 | **Game pad as arrows and Enter** when folded (Read page turns, games) | Named 2027-01-01 (directions, Page Up/Down, Home, End), also when folded; K86 | v0.2 |
 
 ## Sound, camera, network
 
