@@ -55,37 +55,45 @@ package/sugar-toolkit/0001-*  | build
 package/sugar3-artwork/0001-* | build
 package/telepathy-salut/0001-* | build
 
-# No test yet
-package/sugar-activity-labyrinth/0001-* | later
-package/sugar-activity-memorize/0001-* | later
+# What fails without them: Home doesn't start, or has no icons
+patches/global/sugar3/0001-*  | first-start
+patches/global/sugar3/0002-*  | first-start
+patches/global/python-gobject/0001-* | first-start
+package/sugar-toolkit-gtk3/0004-* | first-start
+package/sugar3-artwork/0002-* | first-start
+
+# ... the Neighborhood stays empty; Terminal doesn't close, or doesn't start with a saved setting
+package/telepathy-salut/0002-* | sharing
+package/sugar-activity-terminal/0001-* | nine-activities
+package/sugar-activity-terminal/0002-* | nine-activities
+patches/global/sugar3/0017-*  | language-change
+patches/global/sugar3/0005-*  | walk-journal-usb
+
+# ... a real XO doesn't start, or its screen, keys or network don't work
+patches/global/libffi/0002-*  | nine-activities-xo
+patches/global/xdriver_xf86-video-geode/0001-* | sound-wifi-keys
+patches/linux-xo1/0001-*      | sound-wifi-keys
+patches/linux-xo4/0003-*      | ten-restarts
+patches/linux-xo4/0004-*      | ten-restarts
+patches/linux-xo4/0005-*      | ten-restarts
+patches/linux-xo4/0006-*      | ten-restarts
+patches/linux-xo4/0007-*      | ten-restarts
+patches/linux-xo4/0010-*      | sound-wifi-keys
+patches/linux-xo4/0011-*      | ten-restarts
+
+patches/global/sugar3/0020-*  | out-of-memory-xo
+
+# In no image: the old Sugar 0.96 and an activity we don't ship
+package/sugar/*               | build
+package/sugar-toolkit/0002-*  | build
+package/sugar-activity-labyrinth/* | build
+
 package/sugar-activity-memorize/0002-* | memorize-together
-package/sugar-activity-terminal/0001-* | later
-package/sugar-activity-terminal/0002-* | later
+
+# No test yet
+package/sugar-activity-memorize/0001-* | later
 package/sugar-activity-turtleart/0001-* | later
-package/sugar-toolkit-gtk3/0004-* | later
 package/sugar-toolkit-gtk3/0005-* | later
-package/sugar-toolkit/0002-* | later
-package/sugar/0001-* | later
-package/sugar/0002-* | later
-package/sugar3-artwork/0002-* | later
-package/telepathy-salut/0002-* | later
-patches/global/libffi/0002-* | later
-patches/global/python-gobject/0001-* | later
-patches/global/sugar3-datastore/0001-* | later
-patches/global/sugar3-datastore/0002-* | later
-patches/global/sugar3-datastore/0003-* | later
-patches/global/sugar3/0001-* | later
-patches/global/sugar3/0002-* | later
-patches/global/sugar3/0005-* | later
-patches/global/sugar3/0008-* | later
-patches/global/sugar3/0017-* | later
-patches/global/xdriver_xf86-video-geode/0001-* | later
-patches/linux-xo1/0001-* | later
-patches/linux-xo4/0003-* | later
-patches/linux-xo4/0004-* | later
-patches/linux-xo4/0005-* | later
-patches/linux-xo4/0006-* | later
-patches/linux-xo4/0007-* | later
-patches/linux-xo4/0010-* | later
-patches/linux-xo4/0011-* | later
-patches/linux-xo4/0012-* | later
+patches/global/sugar3/0008-*  | later
+patches/global/sugar3-datastore/* | later
+patches/linux-xo4/0012-*      | later

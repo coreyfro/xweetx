@@ -4,7 +4,7 @@ Before a release, one command runs all our tests on the finished image, several 
 sheet. (The owner's idea, 2026-12-30.)
 
 ```
-python3 tools/battery/battery.py tools/battery/xweetx.list ~/battery/IMAGE-NAME IMG=… WORK=… ROOT1=… ROOT4=… BUILD=…
+python3 tools/battery/battery.py tools/battery/xweetx.list ~/battery/IMAGE-NAME IMG=… WORK=… ROOT1=… ROOT4=… BUILD=… VMKERNEL=…
 ```
 
 | Stage | Where | What | Rounds |

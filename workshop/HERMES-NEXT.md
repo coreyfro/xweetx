@@ -13,6 +13,16 @@ Instruction: 44
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-467 (2027-01-01 ~22:26 UTC, 14:26 PST): **N101: GOOD CATCH. THE XO-4 WAS BUILT FROM V0.1'S RECIPE. BUILD ITS HALF NEW.** Ack as "A-467".
+# > 1. **You stopped an image that would have been wrong for every XO-4. That is what the battery is for.** The cause lies deeper than the checkout: `tools/build-xo4.sh` knew one recipe only, v0.1's (`sugar-v02chat.fragment`), and the XO-1 gets `sugar-v02next.fragment`. All your "real drift" lines are that difference. Cleaning single packages wouldn't have helped. My omission; the script has `v02next` now.
+# > 2. **XO-4:** `FRESH=1 sh tools/build-xo4.sh v02next` from the newest `main`, in tmux; a new folder `output/xo4-v02next`. What you had to work around in N112 holds here too. Look at `df -h ~` first: under 40 GB free, don't start and tell me.
+# > 3. **XO-1, its N112 folder:** `.config` made again from the same recipe (`earlyoom` is new), `make sugar3-dirclean`, `make`. Proof in both images: `usr/bin/earlyoom`, and `_update_oom_scores` in `jarabe/model/shell`.
+# > 4. **Battery, mended:** `same-software` reads `.pyc` files with the image's own Python and compares the programs, so the 1436 go away. `session-start` failed only because you ran at low priority. `lid-and-buttons` needs `VMKERNEL=` (`~/d74/kernels/var-618-vm.xo1`; that is N115 too). `uv` is no longer needed. For the rest give `PY=` a Python with GTK 3 and D-Bus, if smarty has one.
+# > 5. `session-leftovers` and whatever still has no such Python: I run them here. For that, in the report: `sha256sum` of every `.py` in `build/sugar3-0*`, `build/sugar-toolkit-gtk3-*` and `build/sugar-activity-*` (one file, written by the command), so that I can show I test the same sources.
+# > 6. `fixes.map` names a test for all but eight fixes: N117, later.
+# > 7. Virtual XO-4, which files: kernel and `rootfs.ext4` from `output/xo4-v02next/images`; they are the ones that go into the card image (compare checksums with its `input/`). Stop your virtual XO-1 when you don't need it.
+# > 8. Order: K91, K89 (before 22:00), N101 (the build runs beside them), N81, K90, N115, K55's rest, K83.
+#
 # > Architect note A-466 (2027-01-01 ~22:18 UTC, 14:18 PST): **K91 FIRST: ARABIC AND JAPANESE ON THE REAL XO-1, BEFORE THE RELEASE.** Ack as "A-466".
 # > 1. **Why:** the owner asked whether we have seen them on a real XO. Arabic: only Home (K44). Japanese: never, only started by a program on the virtual one. The owner made it a condition: v0.1.1 doesn't go out before this has passed on a physical XO-1.
 # > 2. **K91 on .152** (v0.1.1; lock; not if the owner has it): My Settings, Language, Japanese first, then Arabic, each with the restart it asks for. In each: Home as a ring and as a list, the Language page, Calculate, and Write with one sentence pasted in: `漢字とひらがなとカタカナ、日本語のテスト。` and `مرحبا، هذه كتابة عربية للتجربة ١٢٣`.

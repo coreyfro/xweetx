@@ -4,9 +4,12 @@
     compare-images.py XO1/target XO4/target
 
 Compares names, kinds and rights of all files, and the contents of everything
-that isn't compiled. Prints each difference that EXPECTED doesn't explain, and
+that isn't made for one processor. Run it with the Python that is in the images
+(Buildroot's host/bin/python3): only that one can read their .pyc files. Prints each difference that EXPECTED doesn't explain, and
 ends with 1 if there is one. Nothing is changed.
 """
+import importlib.util
+import marshal
 import os
 import pathlib
 import re
@@ -53,6 +56,18 @@ def compiled(data):
     return data[:4] == b'\x7fELF' or data[:8] == b'!<arch>\n'
 
 
+def same_python(first, second):
+    """Do two .pyc files hold the same program?
+
+    The first 16 bytes tell when the source was written, and the same program
+    can be stored in more than one way, so the programs are compared.
+    """
+    if first[16:] == second[16:]:
+        return True
+    return (first[:4] == second[:4] == importlib.util.MAGIC_NUMBER
+            and marshal.loads(first[16:]) == marshal.loads(second[16:]))
+
+
 def difference(one, two):
     """What differs between the files ONE and TWO, or None."""
     first, second = one.lstat(), two.lstat()
@@ -69,6 +84,8 @@ def difference(one, two):
         return None
     first, second = one.read_bytes(), two.read_bytes()
     if first == second or (compiled(first) and compiled(second)):
+        return None
+    if one.suffix == '.pyc' and same_python(first, second):
         return None
     return 'other contents'
 

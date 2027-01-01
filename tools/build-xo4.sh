@@ -11,7 +11,10 @@
 # Separate output dir: output/xo4-v02. Gate per A-50: check-elf (xo4). The XO-1 build's QEMU
 # i386 import probe has NO xo4 equivalent here (the xo4 host tree carries no qemu user-mode
 # binary; adding one is the architect's call) -- recorded as a known gap, not a silent skip.
-# No SD image from this flavour (B12a's beetx-v01-xo4.img is the XO-4 card; a Sugar XO-4 image
+#
+# Flavour v02next (2027-01-01) is the v0.2 image: the XO-1's own sugar-v02next.fragment, so both XOs
+# get the same software. v02 is v0.1's recipe and misses everything that is new in v0.2.
+# No SD image from either flavour (B12a's beetx-v01-xo4.img is the XO-4 card; a Sugar XO-4 image
 # waits for B12c's QEMU proxy pass and first-boot evidence).
 #
 # FRESH=1 wipes the output dir first. REQUIRED on a flavour's first build: `make ..._defconfig`
@@ -22,12 +25,13 @@
 # 10 GB gate -- it can never meet a running model server.
 set -eu
 . "$(dirname "$0")/sanitize-ldpath.sh"   # A-189
-flavour=${1:?usage: tools/build-xo4.sh v02 [BUILDROOT_DIR]}
+flavour=${1:?usage: tools/build-xo4.sh v02|v02next [BUILDROOT_DIR]}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 BR=$(cd "${2:-$EXT/../buildroot}" && pwd)
 case "$flavour" in
-  v02) frag=$EXT/board/common/sugar-v02chat.fragment ;;
-  *)   echo "unknown flavour '$flavour' (known: v02 = xo4 base + sugar-v02chat.fragment)" >&2; exit 2 ;;
+  v02)     frag=$EXT/board/common/sugar-v02chat.fragment ;;
+  v02next) frag=$EXT/board/common/sugar-v02next.fragment ;;
+  *)       echo "unknown flavour '$flavour' (known: v02, v02next)" >&2; exit 2 ;;
 esac
 [ -f "$frag" ] || { echo "no fragment $frag" >&2; exit 2; }
 O=output/xo4-$flavour

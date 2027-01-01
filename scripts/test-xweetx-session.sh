@@ -133,7 +133,7 @@ stat_writer 2 3 & sw=$!
 sleep 0.3; t_start=$(cut -d. -f1 /proc/uptime)
 conf "$T/sugar-fake 9" "$T/good desktop"; run 1
 check "zygote: starts only after busy and card-waiting are over (>=5 s)" '[ "$(sed -n 2p "$T/zy")" -ge $((t_start + 5)) ]'
-check "zygote: jarabe's language, nothing else of its environment, normal priority" 'grep -q "LANG=es_AR.utf8 SECRET=none nice=0" "$T/zy"'
+check "zygote: jarabe's language, nothing else of its environment, normal priority" 'grep -q "LANG=es_AR.utf8 SECRET=none nice=$(nice)" "$T/zy"'
 zp=$(sed -n "1s/pid=\([0-9]*\).*/\1/p" "$T/zy")
 check "zygote: the watcher became the zygote, nothing left behind" '[ -n "$zp" ] && kill -0 $zp && grep -q zygote-fake /proc/$zp/cmdline && [ "$(grep -c "watch uptime=.*jarabe-up" "$T/home/.sugar-zygote.log")" = 1 ]'
 kill "$zp" 2>/dev/null
