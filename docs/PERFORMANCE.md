@@ -89,7 +89,18 @@ activities open and three quarters of the compressed memory free. So it is a dea
 But the recordings show when the waiting starts. In all five runs that filled everything (all of RAM compressed, no such setting), it
 began only when the compressed memory was full **and** less than 20 MB was left, with 12 or 13 activities open. A program can watch
 for exactly that and close one activity in time.
-There is a well-known one, `earlyoom`. K87 tries it.
+There is a well-known one, `earlyoom`, and on a real XO-1 it does just that (K87, two runs with sixteen starts each):
+
+| | Waits over 10 s | Longest wait | First activity closed with |
+|---|---|---|---|
+| run 1 | **none**, but for one first drawing (14.6 s) | 7.1 s | 12 open |
+| run 2 | **none**, but for one first drawing (14.2 s) | 6.0 s | 12 open |
+
+It closed three activities a run, each time with the compressed memory 95 % full, and Linux itself never had to. Sugar, the screen
+and the zygote were never touched. So it goes into v0.2 for both XOs.
+
+One improvement comes with it: an activity saves its work when it leaves the screen, so a hidden one can be closed with little loss.
+Our Sugar now tells Linux to spare the one on screen and to begin with those that were hidden the longest.
 
 ### When the memory is full (v0.2)
 
@@ -137,7 +148,7 @@ itself, so the real saving is about 23 MB. Report K39.
 | The zygote at rest | about 9 MB more than its first version, 21 MB in all | Partly paid back: activities share it. With two open, 10 MB less is free than without it |
 | The zygote's own start | 8.4 s of work | v0.2 starts it after Home is up, so Home doesn't wait |
 | All languages (v0.1.1) | Home 0.8 s later (53.3 against 52.5 s from the kernel's start) | Accepted: languages matter more. Report K44 |
-| Protecting Sugar when memory is full | waits of up to 180 s before an activity is closed | Being worked on: a kernel setting cures it but closes activities too early (K77, K85); a small watchdog is next (K87) |
+| Closing one activity in time when memory is full (`earlyoom`) | waits of up to 180 s before an activity is closed | **longest wait 7 s** (K87, real XO-1); in v0.2 |
 
 A plain Python loop is faster than on the original (8.05 s against 10.25 and 10.80 s). That is the only speed test of
 Python itself that we win.

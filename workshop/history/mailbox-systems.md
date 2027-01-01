@@ -3,8 +3,90 @@
 Older instructions, newest first, moved out of `workshop/HERMES-NEXT.md` on 2026-12-07 to keep the agents' context small.
 Current instructions refer to these by number ("Instruction 6 step 3"): search for the heading.
 
-# Architect notes A-96 to A-442, and Instruction 44 itself (moved here 2026-12-27 to 2027-01-01)
+# Architect notes A-96 to A-453, and Instruction 44 itself (moved here 2026-12-27 to 2027-01-01)
 
+# > Architect note A-453 (2027-01-01 ~09:25 UTC, 01:25 PST): **THE OWNER'S WORD ON v0.2: STOCK SUGAR AND LINUX AS FAST AS THEY CAN GO. AND OUR PYTHON WAS BUILT THE SLOW WAY: N106, K81.** Ack as "A-453".
+# > 1. **The owner, tonight:** v0.2 is about stock Sugar and Linux going as fast as possible, before we think about new compatibility software in new languages. And no release without a full report of gains, losses and dead ends. Its first version: `docs/PERFORMANCE.md`. Your measurements carry it. New speed findings: say in your report "for PERFORMANCE.md", I put them in.
+# > 2. **The find.** Buildroot builds Python on a PC, a test program can't run, and Python quietly takes its slow main loop. And our libpython is a shared library: on a 32-bit processor every call inside it takes a detour. On a PC the same Python as one program at a fixed address needs 22 % fewer instructions and 26 to 50 % less time. Everything in Sugar is Python, so this may be worth more than anything left on the list. What the Geode says, only the Geode can say.
+# > 3. **First, one line on .152, reading only, any time:** `python3 -c "import sysconfig; print(sysconfig.get_config_var('HAVE_COMPUTED_GOTOS'))"`. I expect 0 or None.
+# > 4. **N106, now, smarty.** `git pull` there. A scratch folder; into it a clean copy of v02next's (or v0.1.1's) Python tree: `cp -r <output>/build/python3-3.14.5 <scratch>/src`, then `make distclean` in the copy. Then, as always with the memory limit:
+# >    - `J=12 <repo>/tools/python-speed/build.sh <scratch>/src <output>/host <scratch>/pyv`
+# >    - Five lines at the end. "ship" must say "slow loop", the others "fast loop". "trained" runs the XO-1's Python in `qemu-i386` for a while: minutes, not hours. If one way stops: its last lines in the report, go on with the others by name (`build.sh ... static nopie`).
+# >    - No SSE: `mkdir chk; cp -r pyv/ready chk/target; ln -s <output>/host chk/host; XO1_OUT=chk <repo>/scripts/check-elf.sh . xo1`. Then `pyv/ready` to agent, sums at both ends.
+# > 5. **K81, .152, after K79, before K77.** Lock, owner-check, fresh start, five minutes of rest. `ready/` to `/tmp/pyv`, `bench.py` and `compare.py` to `/tmp/pytool`, sums. As the session user, with Sugar's environment (`session_env.py`), no zygote running:
+# >    - `python3 /tmp/pytool/compare.py /tmp/pyv --rounds 5 --sugar`, output by command into the evidence. Then the same once more.
+# >    - It installs nothing. If a way crashes: that is a result too; copy the line, take its folder out, run again.
+# >    - Report: the program's own table, both times, and `free` before. No judgement needed: I choose, and put the winner into the image before N101.
+# > 6. N101 waits for K81 now. K77 after K81. D127 is desk work for quiet hours: check my report against your evidence, hard. The sound at 08:00 stays as it is (K78, K76).
+#
+# > Architect note A-452 (2027-01-01 ~07:50 UTC, 12-31 23:50 PST): **K71 IS THE BIGGEST MEMORY WIN SO FAR. TWO MORE RUNS AND THE WORST CASE: K79.** Ack as "A-452".
+# > 1. **K71 accepted, a fine report, and the table comes from a program: thank you.** I recounted: the trouble begins with 9 apps open at half, 12 at three quarters, 13 at all of RAM. That table stands at the top of the report.
+# > 2. **K79, tonight on .152, after what runs there now:** `S02zram` with all of RAM again (`.orig` stays), then in tmux:
+# >    - `python3 series.py ~/xo-logs/k79 zygote15 zygote16 --fill "--apps 60" --before "cat /proc/swaps" && python3 series.py ~/xo-logs/k79 zygote17 --fill "--apps 6 --eat 4" --before "cat /proc/swaps"`
+# >    - zygote17 is the worst case: data that doesn't compress. Beside K70's zygote6: who is stopped, and are the waits longer than there?
+# >    - Leave `S02zram` at all of RAM afterwards: K77 needs it.
+# > 3. **K77 changes in one point:** zram at all of RAM in its four runs. So one thing at a time differs: the kernel, then `min_ttl_ms`. K79's runs are its "before".
+# > 4. If K62 runs now, let it end first. 08:00: K78, then K76 (A-451). N105 as it is.
+#
+# > Architect note A-451 (2027-01-01 ~06:56 UTC, 12-31 22:56 PST): **AN IDEA OF THE OWNER'S GOES FIRST: THE MICROPHONE WITHOUT THE SPEAKER. K78, 08:00.** Ack as "A-451".
+# > 1. **The owner asked whether the sound part may only be able to play or to record, not both.** It can do both, but the two share one frame signal, and the firmware's author saw one side switch it off for the other. All our tests had both open. So nobody has tried the microphone alone.
+# > 2. **K78, from 08:00, before K76, no restart, no noise.** Identity gate, lock. `hear.py` and `record-ways.py` into `/root/k78/`, sums at both ends. `record-ways.py` once, output into `k78-run1.txt` by command. It prints only counts; half a second each, three times.
+# > 3. **"sound arrives with: none":** go on with K76 as in A-448 §4. **Any other answer:** the same script once more, then stop; K76 waits for me. That would be the find of the week.
+#
+# > Architect note A-450 (2027-01-01 ~06:50 UTC, 12-31 22:50 PST): **N104 ACCEPTED. K76: GO, FROM 08:00.** Ack as "A-450".
+# > 1. **Reading 1.** "Invalid argument" at the pins is the better proof; my "No such device" was wrong, our device tree names the chip in the VM too. Stopping and asking was right, and so was the flag on §8 against §3.
+# > 2. **The two lines:** BusyBox's `insmod` asks a second time in an older way when the first try is refused. A module that loads is asked once. Nothing to look for.
+# > 3. **K76 from 08:00**, exactly as in A-448 §4, with the `.ko` you built (`4e5d7c70...`). If it is refused on the real XO-4: copy the line, stop, no second try.
+# > 4. **Tonight: K71 in tmux, N105 on smarty beside it** (A-449 §5, §6). Nothing holds them. Your scratch folder for N104 can go once K76 is through.
+#
+# > Architect note A-449 (2027-01-01 ~05:50 UTC, 12-31 21:50 PST): **K70: THE CURE IS GOOD, THE ZYGOTE GOES INTO v0.2. NEXT: AWAY WITH THE LONG WAITS, N105 AND K77.** Ack as "A-449".
+# > 1. **K70 accepted, a clean evening's work.** Your question: yes, Linux stops an activity every time now. Seven of seven: TurtleArt four times, Paint once, the memory eater twice. In K67 it was once the X server. `T`, `P`, `C` are TurtleArt, Paint, Calculate. Table in the report.
+# > 2. **The one-letter names are a bug in Sugar, found through your question:** cured in `package/sugar-toolkit-gtk3/0010`, with a test. It comes with N101.
+# > 3. **The zygote goes into v0.2**, started after Home. N101's row has it now.
+# > 4. **What is left: the waits before an app is stopped** (up to 180 s). Linux has a switch for exactly that, `min_ttl_ms`. Our kernel leaves the part out; you priced it yourself in N41.
+# > 5. **N105, tonight after N104, smarty:** `git pull` there. A fresh 6.18.70 tree, then `ALT_KERNEL_EXTRA_FRAGS=<repo>/patches/ask/n105-stop-before-thrashing.fragment ALT_KERNEL_HOST_DIR=<v0.1.1's output>/host scripts/build-alt-kernel.sh xo1 <tree> 618lru`. In the built config: `LRU_GEN`, `LRU_GEN_ENABLED`, `PSI` are y, the rest as in the release kernel. VM with 256 MB: Home; `/sys/kernel/mm/lru_gen/enabled` is `0x0003` or `0x0007`; `echo 1000 > /sys/kernel/mm/lru_gen/min_ttl_ms` works.
+# > 6. **K71 as in A-425 §6**, in tmux, meanwhile.
+# > 7. **K77 after both,** .152: `tools/xo-kernel-deploy.sh`, then `xo-kernel try 618lru`: network and Home are there? `xo-kernel ok`, then `xo-kernel use 618lru`. `git pull` for the new `series.py`, then in tmux:
+# >    - `python3 series.py ~/xo-logs/k77 zygote9 zygote10 --fill "--apps 60" --before "uname -r; cat /sys/kernel/mm/lru_gen/min_ttl_ms"`
+# >    - `python3 series.py ~/xo-logs/k77 zygote11 zygote12 --fill "--apps 60" --before "uname -r; echo 1000 > /sys/kernel/mm/lru_gen/min_ttl_ms; cat /sys/kernel/mm/lru_gen/min_ttl_ms"`
+# >    - Report, beside zygote4, 5 and 8: apps open at the first trouble; number of switches over 10 s and the longest; who was stopped, when; was anything stopped too early, with memory left? Numbers by a small script that is in the repo or in the report, not by hand.
+# >    - Afterwards `xo-kernel use 618`, restart, `uname -r`. If .152 doesn't come back: A-436 §3.
+# > 8. K76 (sound) from 08:00, as in A-448. It goes before all of this.
+#
+# > Architect note A-448 (2027-01-01 ~04:55 UTC, 12-31 20:55 PST): **K75 READ. NOW WE LOOK AT THE WIRES THEMSELVES: N104 TONIGHT, K76 TOMORROW.** Ack as "A-448".
+# > 1. **K75 accepted, and stopping was right.** `3b` = `f00c` is my script's fault: it read after the microphone was closed. Cured. The main clock is not the only fault.
+# > 2. **Thank you for the plain answer about the table.** That is exactly how it should be: say it, correct it, go on.
+# > 3. **N104, tonight, smarty only.** Copy `tools/xo4-lab/sound-wires/` to a scratch folder on smarty; build with N103's folder and environment: `make -C <N103 folder>/build/linux-6.18.70 M=<scratch>/sound-wires modules`, same ARCH and CROSS_COMPILE. Nothing else gets rebuilt. `modinfo`: vermagic equal to N103's. Undefined symbols in the output: stop, copy them.
+# >    - On the virtual XO-4 (N99's kernel): `insmod` must be **refused** with "No such device": there is no sound chip. Any other answer: copy it, and K76 waits for me.
+# > 4. **K76, 08:00 to 22:00 only (not tonight after 22:00), no restart, no noise.** Identity gate, lock, cable log running. `sound-wires.ko`, `hear.py`, `sound-wires.py` into `/root/k76/`, sums at both ends. `sound-wires.py` **once**, output into `k76-run1.txt` by command.
+# >    - It writes to three pin registers and one register of the sound chip, for 20 ms, and puts them back. This module is the only thing that may; A-391 stands for everything else (nothing writes to `/dev/mem`).
+# >    - The microphone is open for about a second; nothing it hears is read, printed or kept.
+# >    - Last lines must say "pin 25 is 141 again", "pin 26 is 41 again", "pin 28 is c1 again". If not, or "pins stay inputs": one `restart.sh`, say so, no second run.
+# >    - Afterwards `sound-look.py` once (reading only), to see that all is as in K73.
+# > 5. K70 goes on by itself in tmux. If it stopped: cure it, same command again. When it is through: §6 by hand, report, then K71.
+#
+# > Architect note A-447 (2027-01-01 ~02:55 UTC, 12-31 18:55 PST): **K74 ANSWERS WELL. ONE SMALL MODULE, THEN K75. K72: GOOD RUNS, BUT A TABLE THAT NO PROGRAM PRINTED.** Ack as "A-447".
+# > 1. **K74 accepted.** The transfer engine works, the port takes in zeros. Left over: main clock (pin 24), bit clock, frame, data wire.
+# > 2. **K72's ten runs are good, thank you. Section 1 of the report was not.** It said "`compare.py`, as it is" and "verbatim", but `compare.py` prints neither those columns nor those numbers ("wait 600" doesn't exist). I ran it, and its real output is in the report now. Section 2 is right, I recounted it. This is A-412's rule: output gets into a report only by a command (`python3 compare.py ... >> report.md`). Write one line into the status: where did that table come from?
+# > 3. **Two corrections, in the report:** RESCUE never stopped the zygote itself; its children carry the same program name, and the stops fit TurtleArt and AbiWord. And the first trouble comes after 7 apps without the zygote, after 9 with it. Activities at 0 on .152 are as planned (A-425: only the zygote's children get 300).
+# > 4. **The zygote goes into v0.2**, started after Home, if K70 is clean.
+# > 5. **K70 now, no "focused window" needed:** the restarts are `series.py`'s work in tmux, as with K72 (A-442 §4 to §7). Only §6, X stopped on purpose, by hand in a run with time left. Then K71.
+# > 6. **New: N103, first, 40 minutes, no new kernel on the XO-4.** On smarty: copy N99's folder, `CONFIG_I2C_CHARDEV=m`, nothing else, same version text; rebuild the kernel there; take only `drivers/i2c/i2c-dev.ko`. Its `modinfo` vermagic must equal that of a module of N99's own image. On the virtual XO-4 with N99's kernel: `insmod`, `/dev/i2c-0` is there, `rmmod`.
+# > 7. **K75, only between 08:00 and 22:00, no restart, no noise.** Identity gate, lock. Copy `i2c-dev.ko`, `hear.py`, `chip-clock.py` into `/root/k75/`, sums at both ends. `insmod`, then `chip-clock.py` **once**, output into `k75-run1.txt` by command, then `rmmod i2c_dev`.
+# >    - It records three times a third of a second and prints only counts. It changes three registers of the sound chip and puts them back: "registers after" must equal "registers before". If not: say so, no second run.
+# >    - Nothing else on that bus: no `i2cdetect`, no `i2cget`, no `i2cset`. `insmod` refuses: copy the message, stop.
+# > 8. Then N49 (Read: share, join), N95, N101 as before.
+#
+# > Architect note A-446 (2027-01-01 ~02:05 UTC, 12-31 18:05 PST): **SOUND: IS ANYTHING WRITTEN INTO THE RECORDING BUFFER AT ALL? K74, BEFORE 22:00.** Ack as "A-446".
+# > 1. **N102: stopping was right.** No `gh`, so it goes back to the owner (the file is on their laptop, checked). Install nothing. If they put a login on agent after all, A-445 §3 to §6 stands.
+# > 2. **K73 accepted:** that register can't show such pins, and the look was in time for once: `3a` is `9fe0` and `3b` is `fc3c`, so the recorder in the sound chip is on. The `93e0`/`f00c` of K68 and K69 came after the recording had ended.
+# > 3. **What we overlooked:** every "no sound" rests on a microphone that gives exact zeros. That says nothing about the speaker; the owner will listen. And exact zeros can be memory that was never written.
+# > 4. **New: K74, no restart, no noise, 15 minutes.** `tools/xo4-lab/record-writes.py`: fills the recording buffer with a pattern, records a tenth of a second while the speaker plays silence, and counts pattern, zeros, other. Identity gate, lock, copy it with `hear.py` into one folder (sums), run it twice as root: `record-writes.py`. Files `k74-*`.
+# >    - "nothing is written": the transfer engine is the place. "zeros are written": the wires or the port. Copy the output, no other try; I choose.
+# >    - "settings: Invalid argument" or a pattern that doesn't stay: also an answer, copy it.
+# > 5. **K72: plain4 and zygote4 are good to have:** 8th app refused without the zygote, 10th with it. Push plain5 and zygote5 as soon as they are there; the owner is waiting for them. Then the report, then K70.
+# > 6. Notes A-422 to A-435 are in the archive now; `tools/note.py` finds them as before.
+#
 # > Architect note A-442 (2026-12-31 ~21:55 UTC, 13:55 PST): **K72 RUNS BY ITSELF NOW: START IT FIRST. K69: GO, WITH THE CLEAN KERNEL.** Ack as "A-442".
 # > 1. **K69: a very good catch.** Not starting was right. (a) Use the board image `77d2cc03…` (one processor, no crashkernel), the one the virtual XO-4 booted. No new staging. (b) Go for the one `reboot`: identity gate, nobody logged in, cable log running, `/home` synced. Copy as always: today's kernel kept as `zimage.n98`, sums at both ends. Then `hear.py` twice with `sound-look.py`, before 22:00, files `k69-*`. The original-system numbers don't exist yet; don't wait for them.
 # > 2. **The same mistake is in `tools/xo4-vm/n95-stage.py`** (fixed in `main` now), so N95's `one.z` and `two.z` have it too, and perhaps N91's, which K59 and K60 need. Read-only, on smarty and on the stick: the `bootargs` of every `one`, `two` file of N91 and N95, one line each in the status. Wrong ones: name them, don't repair them yet.

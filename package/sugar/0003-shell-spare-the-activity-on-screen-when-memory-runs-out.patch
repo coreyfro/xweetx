@@ -1,0 +1,89 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH] shell: spare the activity on screen when memory runs out
+
+Linux (or earlyoom) then stops the program with the highest score. All
+activities had the same bonus, so a large one could be stopped while the
+child was working in it.
+
+An activity saves its work when it leaves the screen. So a hidden one can be
+stopped with little loss: give the activity on screen the smallest bonus, and
+the others more, the longer they have been hidden. An ordinary user may do
+this, as long as the bonus stays at 0 or more.
+
+---
+--- a/src/jarabe/model/shell.py
++++ b/src/jarabe/model/shell.py
+@@ -15,6 +15,7 @@
+ # along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ 
+ import logging
++import os
+ import time
+ 
+ from gi.repository import Gio
+@@ -36,6 +37,13 @@
+ _SERVICE_PATH = '/org/laptop/Activity'
+ _SERVICE_INTERFACE = 'org.laptop.Activity'
+ 
++# What Linux adds to the memory use of an activity when it has to choose which
++# one to stop: 0 to 1000, in thousandths of the memory. Activities start with
++# the first one, from activityfactory.
++_OOM_SCORE_ON_SCREEN = 300
++_OOM_SCORE_STEP = 40
++_OOM_SCORE_MAX = 700
++
+ _model = None
+ 
+ 
+@@ -413,6 +421,7 @@
+         self._activities = []
+         self._shared_activities = {}
+         self._active_activity = None
++        self._last_shown = []
+         self._tabbing_activity = None
+         self._launchers = {}
+         self._modal_dialogs_counter = 0
+@@ -537,8 +546,34 @@
+             self._active_activity.set_active(False)
+ 
+         self._active_activity = home_activity
++        self._update_oom_scores()
+         self.emit('active-activity-changed', self._active_activity)
+ 
++    def _update_oom_scores(self):
++        """Tell Linux which activity to stop first if memory runs out
++
++        An activity saves its work when it leaves the screen. So spare the
++        one on screen, and prefer those that were hidden the longest.
++        """
++        activity = self._active_activity
++        if activity:
++            if activity in self._last_shown:
++                self._last_shown.remove(activity)
++            self._last_shown.insert(0, activity)
++
++        for position, activity in enumerate(self._last_shown):
++            pid = activity.get_pid()
++            # The Journal is part of the shell
++            if not pid or pid == os.getpid():
++                continue
++            score = min(_OOM_SCORE_ON_SCREEN + position * _OOM_SCORE_STEP,
++                        _OOM_SCORE_MAX)
++            try:
++                with open('/proc/%d/oom_score_adj' % pid, 'w') as f:
++                    f.write(str(score))
++            except OSError:
++                logging.debug('Could not set oom_score_adj of %d', pid)
++
+     def __iter__(self):
+         return iter(self._activities)
+ 
+@@ -703,6 +738,8 @@
+ 
+         self.emit('activity-removed', home_activity)
+         self._activities.remove(home_activity)
++        if home_activity in self._last_shown:
++            self._last_shown.remove(home_activity)
+ 
+     def notify_launch(self, activity_id, service_name):
+         registry = get_registry()

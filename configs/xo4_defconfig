@@ -99,6 +99,9 @@ BR2_PACKAGE_LINUX_FIRMWARE_LIBERTAS_USB8388_OLPC=y
 BR2_PACKAGE_LINUX_FIRMWARE_LIBERTAS_USB_THINFIRM=y
 BR2_PACKAGE_LINUX_FIRMWARE_MWIFIEX_SD8787=y
 
+# ---- memory: closes one activity before the machine crawls (K87; settings in /etc/default/earlyoom)
+BR2_PACKAGE_EARLYOOM=y
+
 # ---- power / audio
 BR2_PACKAGE_UPOWER=y
 # N50 / A-202 (Option A): bus-activated poweroff/reboot helper for busybox

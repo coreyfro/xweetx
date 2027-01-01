@@ -124,7 +124,7 @@ optional second desktop.
 | Root lookup | `root=PARTUUID=4f4c5043-0N` | Device numbering changes between kernels. |
 | CFLAGS XO-1 | `-march=geode` (Buildroot `BR2_x86_geode`), -O2 | **To change (WP-17):** plain i586, no 3DNow!, so the same binaries run on the XO-1.5 (section 1). Compare -Os at M6. |
 | CFLAGS XO-4 | `-mcpu=marvell-pj4 -mfpu=neon -mfloat-abi=hard -mthumb` | Needs our Buildroot patch (`patches/buildroot/0001`). **To change (WP-17):** ARMv7-A, VFPv3-D16, no NEON, for the XO-1.75 (section 1). |
-| Memory | zram swap at 50% of RAM, lz4, swappiness 100 | `S02zram` |
+| Memory | zram swap as large as the RAM, lz4, swappiness 100; `earlyoom` closes one activity when both are full | `S02zram`, `/etc/default/earlyoom`; measured in `docs/PERFORMANCE.md` (K79, K87) |
 | XO-4 lowmem | `VMSPLIT_2G` + HIGHMEM | Puts nearly all 2 GB in lowmem; HIGHMEM is being deprecated upstream. |
 | Network | NetworkManager + wpa_supplicant (iwd also shipped) | Sugar talks to NM over D-Bus. Power save off. The wpa_supplicant/iwd choice is made at M4. |
 | SSH | dropbear | Small. |

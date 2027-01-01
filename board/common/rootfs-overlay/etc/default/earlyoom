@@ -1,0 +1,5 @@
+# When the memory and the swap (compressed memory, S02zram) are both full, everything waits for seconds or minutes.
+# Close one activity just before that: less than 5 % of the swap free and less than 20 MB of memory (measured on an XO-1,
+# K87). If that doesn't help: 2 % and 10 MB, then it is ended by force. Sugar says which activity goes first: the one on
+# screen last, the longest hidden first. See docs/PERFORMANCE.md.
+EARLYOOM_ARGS="-r 0 -s 5,2 -M 20480,10240"
