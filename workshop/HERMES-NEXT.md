@@ -2,14 +2,26 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2027-01-01, 01:25 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2027-01-01, 02:00 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
+# - **v0.2 = speed, and everything the original XO counts as a core feature (the owner, 01-01).** Work list: `docs/SUGAR-COVERAGE.md`; the walks D128 to D131 run on smarty beside everything else (A-454).
 # - **The XO-4:** runs N99's kernel. Sound: K78, then K76, from 08:00 (A-451, A-448). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
 # - .152 is on v0.1.1, in English. K70 to K72 are done; now K79 (A-452), then K81 (A-453), then K77 (A-449). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-454 (2027-01-01 ~10:00 UTC, 02:00 PST): **v0.2 GROWS: WHATEVER THE ORIGINAL XO COUNTS AS A CORE FEATURE. AND HALF OF SUGAR HAS NEVER BEEN TRIED: D128 TO D131.** Ack as "A-454".
+# > 1. **The owner, tonight:** the original's core features belong in v0.2 unless one truly stops all other progress. And: "I feel like half of Sugar is not tested at all." They are right. I counted: 103 things, 22 seen on a real XO, 9 on a virtual one, 43 never tried. The list is `docs/SUGAR-COVERAGE.md`. It is the work list from now on.
+# > 2. **Speed stays first.** N106, K79, K81, K77 and the sound at 08:00 (K78, K76) go on as they are. The walks are desk work on smarty beside them; they need no real XO.
+# > 3. **D128, the first walk.** A virtual XO from N88's image (`sdimage-v02both-dd20290`, copied, never started in place), `D74_ACCEL=kvm` is fine here. One program, `tools/sugar-walk/home.py`, one function for each line of the list, named by its number (`def h5_star()`). Each function: a known start, real clicks and keys (`tools/atspi.py` tells where, its header tells the traps), **a look at the result in a second way** (a file, a setting, the window list, the datastore), a picture, and back to the start. It prints `H5 works` or `H5 FAILS: what it saw` and ends with 0, 1 or 77, as the battery wants it (`tools/battery/README.md`).
+# > 4. **"Opened" isn't "works".** H5 works when the icon is on the ring after Sugar's restart, not when the star turned yellow. Look at every picture yourself.
+# > 5. **Something fails?** Write down what, with the traceback, one line in the list, and go on with the next one. No fixes in these tasks; I write them. A finding is the point of the walk: the more the better.
+# > 6. **The list is yours too:** put the new state and the report's name into the line. `virtual` is the best a virtual XO can give, never `real`. Correct me where I was wrong: if a report shows that something marked `open` was tested, say which one.
+# > 7. **Then** D129 (Journal, with a USB stick as a second disk), D130 (does a setting survive a restart), D131 (every button inside the nine), N108 (friends, sending, on the pair, after N49). One group per run is plenty; push after each. In `xweetx.list` their lines wait with "77": put your program there when it runs.
+# > 8. **N61 is v0.2 now** (twelve activities, first start). **N110: the XO-1's camera.** Its driver was left out of our kernel in December and nobody noticed. The build is free to go after N105. **K82, looking through it, only after the owner's word (O27): the camera would show their room.** Until then no picture, and the module isn't loaded on .152.
+# > 9. D132, D133, N109, N111: see the board. Sleep, start picture, folded screen, factory language: mine (Q1 to Q4), you get steps.
 #
 # > Architect note A-453 (2027-01-01 ~09:25 UTC, 01:25 PST): **THE OWNER'S WORD ON v0.2: STOCK SUGAR AND LINUX AS FAST AS THEY CAN GO. AND OUR PYTHON WAS BUILT THE SLOW WAY: N106, K81.** Ack as "A-453".
 # > 1. **The owner, tonight:** v0.2 is about stock Sugar and Linux going as fast as possible, before we think about new compatibility software in new languages. And no release without a full report of gains, losses and dead ends. Its first version: `docs/PERFORMANCE.md`. Your measurements carry it. New speed findings: say in your report "for PERFORMANCE.md", I put them in.

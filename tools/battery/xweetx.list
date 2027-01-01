@@ -39,6 +39,11 @@ vm    | sharing         | 3 | 30 | echo "N96"; exit 77
 vm    | language-change | 3 | 30 | echo "N96"; exit 77
 vm    | settings-pages  | 3 | 30 | echo "N96"; exit 77
 vm    | restart-and-off | 3 | 30 | echo "N96"; exit 77
+vm    | walk-home-frame-keys   | 3 | 30 | echo "D128"; exit 77
+vm    | walk-journal-usb       | 3 | 30 | echo "D129"; exit 77
+vm    | walk-settings-stay     | 3 | 30 | echo "D130"; exit 77
+vm    | walk-inside-activities | 3 | 90 | echo "D131"; exit 77
+vm    | walk-friends-sending   | 3 | 30 | echo "N108"; exit 77
 xo    | ten-restarts    | 3 | 60 | echo "K61"; exit 77
 xo    | nine-activities-xo | 3 | 60 | echo "K61"; exit 77
 xo    | as-fast-as-before  | 3 | 60 | echo "K61"; exit 77

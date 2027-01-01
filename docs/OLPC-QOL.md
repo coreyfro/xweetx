@@ -11,6 +11,9 @@ The release column is the architect's proposal of 2026-12-23. "Hand test" means 
 #14 (Shutdown). #12, #16 and #20 are built in but were not hand-checked on the release card, so they stay "not yet
 checked by hand". The v0.2 packages below are unchanged.
 
+**2027-01-01, the owner:** all of it belongs in v0.2, unless something truly stops all other progress. What has been tested is kept
+in [`SUGAR-COVERAGE.md`](SUGAR-COVERAGE.md) from now on.
+
 ## Boot and shutdown
 
 | # | Feature (what OLPC OS did) | Ours | Proposal |

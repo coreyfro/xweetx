@@ -1,0 +1,3 @@
+# N111: XOs find each other without a router, as on OLPC's system. The Wi-Fi driver then adds a second network device,
+# msh0, by itself. It shares one radio with the normal Wi-Fi: first show that the normal Wi-Fi stays as good as it was.
+CONFIG_LIBERTAS_MESH=y
