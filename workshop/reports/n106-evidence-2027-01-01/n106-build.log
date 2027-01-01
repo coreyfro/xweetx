@@ -1,0 +1,7 @@
+Running as unit: run-p2383215-i48486455.scope; invocation ID: fc2e53b0c21b4ed297457b23c480c5e9
+ship: built, slow loop, 5520032 bytes
+switch: built, fast loop, 5552800 bytes
+static: built, fast loop, 5502568 bytes
+nopie: built, fast loop, 5093916 bytes
+trained: built, fast loop, 9841788 bytes
+trained: built, fast loop, 4823580 bytes
