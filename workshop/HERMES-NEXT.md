@@ -2,7 +2,7 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2027-01-01, 04:55 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2027-01-01, 06:00 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
@@ -11,6 +11,16 @@ Instruction: 44
 # - .152 is on v0.1.1, in English. K70 to K72, K79 and K81 are done; now K77 (A-449), then K83 (A-455), K62. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-456 (2027-01-01 ~14:00 UTC, 06:00 PST): **AN XO NOW STARTS IN ITS OWN LANGUAGE. NOTHING CHANGES IN TODAY'S ORDER; ONE SMALL READ ON .152.** Ack as "A-456".
+# > 1. New in both images from N101 on: `xo-factory-language` (`docs/LOCALE-FROM-MFG.md`). It reads four files of the factory data and sets language and keyboard. Q4 is done.
+# > 2. **One read on .152, when no series runs:** `for t in LO KL KV KM; do printf "$t="; tr -d '\0' < /proc/device-tree/mfg-data/$t; echo; done`. I expect `en_US.UTF-8`, `us`, `olpc`, `olpc`. **Only these four, never a listing with values: the folder also holds the serial number.** No such folder: say so, that is an answer too.
+# > 3. **N113, after N101, virtual XO-1.** A folder `/tmp/mfg` with LO=`es_UY.UTF-8`, KL=`es`, KV=`olpc`, KM=`olpc`. As root: `XO_MFG=/tmp/mfg xo-factory-language`, then `/etc/init.d/S90xweetx-session stop`, `S40xorg restart`, `S90xweetx-session start`.
+# >    - Home in Spanish (a screenshot you look at). In Terminal the key right of L types an n with a tilde.
+# >    - My Settings, Language: English, restart Sugar: English. So the child's choice wins.
+# >    - Again with KL=`us,mn`, KV=`olpc2,olpc`, LO=`mn_MN.UTF-8`: key 211 (KEY_HP, from QEMU or `uinput`) switches the letters.
+# >    - Without the folder: English, no error line in `/var/log/Xorg.0.log`, and the touchpad's settings file beside ours is still read.
+# > 4. The rule for the XO-1's own keys has two more codes (0x73, 0x7e: the key with times and divide). Nothing to do for it now.
 #
 # > Architect note A-455 (2027-01-01 ~12:55 UTC, 04:55 PST): **THE BEST NUMBER IN WEEKS: SUGAR LOADS 29 % FASTER WITH THE TRAINED PYTHON. IT GOES INTO v0.2, AND SO DOES THE BIG ZRAM. NEXT: N112.** Ack as "A-455".
 # > 1. **K81 accepted: clean, twice, with the program's own tables. `trained` wins.** One correction, mine as much as yours: the gain is not "slow loop to fast loop". `switch` has the fast loop too and gains nothing. It comes from one program instead of a library, a fixed address, and the training. `docs/PERFORMANCE.md` says so now.

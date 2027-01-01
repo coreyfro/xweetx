@@ -17,7 +17,7 @@ Each line is one thing a child or teacher can do. The state says how far **our**
 "Real" means it worked once, mostly on an earlier image. It doesn't mean it works on the next one: that is what the
 [release battery](../tools/battery/README.md) is for. Opening an activity or a page isn't a test of what's inside it.
 
-**Where we stand (2027-01-01): of 103 things in Sugar and on the machine, 22 have worked on a real XO, 9 on a virtual one only, 15 are tested in part, 43 are untested, and 14 are missing.**
+**Where we stand (2027-01-01): of 103 things in Sugar and on the machine, 22 have worked on a real XO, 9 on a virtual one only, 15 are tested in part, 44 are untested, and 13 are missing.**
 For the nine activities only the basics are counted. Of the original's other activities we ship none.
 
 ## Home
@@ -174,7 +174,7 @@ From our own look at the original systems (XO-1: builds with Sugar 0.82 and 0.94
 | M13 | Turn the screen with its button | missing | |
 | M14 | Game buttons as arrows and Enter | open | |
 | M15 | Readable in the sun (backlight off) | real | O14, line 8 |
-| M16 | Language and keyboard from the laptop's factory data | missing | |
+| M16 | Language and keyboard from the laptop's factory data | open | Built 2027-01-01 (Q4), never run on an XO; N113, K84. Not for the XO-4 yet (D134) |
 | M17 | Touch: tap to click, XO-4 | part | moves the pointer, doesn't click (D125) |
 | M18 | Keyboard on the screen, XO-4 | missing | |
 

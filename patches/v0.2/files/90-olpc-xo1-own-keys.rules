@@ -21,9 +21,12 @@
 # compiled into the built udevadm/udevd; the names camera, sound, menu, chat
 # and kbdillumtoggle are in its key table). No helper needed.
 #
+# 0x73 and 0x7e are the key with the signs for times and divide; on keyboards with two
+# layouts it switches between them. X's XO layouts expect it as KEY_HP, as OLPC OS named it.
+#
 # Not a patch: install as /lib/udev/rules.d/90-olpc-xo1-own-keys.rules in the
 # v0.2 image (N60). Details: workshop/reports/d96-xo1-keys-2026-12-28.md.
 
 # The name is an attribute of the parent (inputN), so ATTRS{name}: the event device's own
 # properties have no NAME, and the parent's has quotation marks in it.
-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="AT Translated Set 2 keyboard", ENV{KEYBOARD_KEY_f9}="camera", ENV{KEYBOARD_KEY_f8}="sound", ENV{KEYBOARD_KEY_dd}="menu", ENV{KEYBOARD_KEY_ee}="chat", ENV{KEYBOARD_KEY_e4}="chat", ENV{KEYBOARD_KEY_d6}="kbdillumtoggle", RUN{builtin}+="keyboard"
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="AT Translated Set 2 keyboard", ENV{KEYBOARD_KEY_f9}="camera", ENV{KEYBOARD_KEY_f8}="sound", ENV{KEYBOARD_KEY_dd}="menu", ENV{KEYBOARD_KEY_ee}="chat", ENV{KEYBOARD_KEY_e4}="chat", ENV{KEYBOARD_KEY_d6}="kbdillumtoggle", ENV{KEYBOARD_KEY_73}="hp", ENV{KEYBOARD_KEY_7e}="hp", RUN{builtin}+="keyboard"

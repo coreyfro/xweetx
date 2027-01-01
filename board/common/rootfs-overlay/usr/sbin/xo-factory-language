@@ -1,0 +1,65 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-or-later
+# xo-factory-language -- start in the language, and with the keyboard, that this laptop was made with.
+#
+# OLPC wrote both into every XO at the factory. The firmware shows them to Linux as small files (only read here):
+#   LO  language            es_UY.UTF-8
+#   KL  keyboard layout     us     or   us,ara        (two: a key switches between them)
+#   KV  its variant         olpc   or   olpc2,olpc
+#   KM  kind of keyboard    olpc (rubber)  or  olpcm (single keys)
+# Run at every start, before X. Nothing is kept: a card moved to another XO follows that XO. What somebody chooses in
+# My Settings is stronger than both (Sugar applies it later). No data, or data we can't use: English, as always.
+set -u
+MFG=${XO_MFG:-/proc/device-tree/mfg-data}
+OUT=${XO_OUT:-/run/xweetx}
+XKB=${XO_XKB:-/usr/share/X11/xkb}
+LOCALES=${XO_LOCALES:-/usr/share/locale}
+
+say() { logger -t xo-factory-language "$*" 2>/dev/null; echo "xo-factory-language: $*"; }
+# Only plain characters get through: the values end up in a settings file and in a shell.
+tag() { [ -r "$MFG/$1" ] && tr -cd 'A-Za-z0-9_.,-' < "$MFG/$1"; }
+part() { echo "$1" | cut -d, -f"$2"; }
+
+mkdir -p "$OUT"; rm -f "$OUT/language" "$OUT/keyboard.conf"
+
+lang=$(tag LO); lang=${lang%%.*}
+case "$lang" in [a-z][a-z]|[a-z][a-z][a-z]|[a-z][a-z]_[A-Z][A-Z]|[a-z][a-z][a-z]_[A-Z][A-Z]) ;; *) lang= ;; esac
+if [ -n "$lang" ]; then
+	if [ "${lang%%_*}" = en ] || [ -f "$LOCALES/$lang/LC_MESSAGES/sugar.mo" ] ||
+	   [ -f "$LOCALES/${lang%%_*}/LC_MESSAGES/sugar.mo" ]; then
+		echo "LANG=$lang.utf8" > "$OUT/language"
+		say "language $lang"
+	else
+		say "no translation for $lang: English"
+	fi
+fi
+
+layouts=$(tag KL); variants=$(tag KV); model=$(tag KM)
+[ -n "$layouts" ] || { say "no keyboard data: the standard keyboard"; exit 0; }
+# X compiles the keyboard itself, and a layout that doesn't exist would leave it without letters. So look first.
+n=1
+while [ $n -le 4 ]; do
+	l=$(part "$layouts," $n); v=$(part "$variants,,,," $n)
+	[ -n "$l" ] || break
+	if [ ! -f "$XKB/symbols/$l" ] || { [ -n "$v" ] && ! grep -q "xkb_symbols \"$v\"" "$XKB/symbols/$l"; }; then
+		say "unknown keyboard $l($v): the standard keyboard"; exit 0
+	fi
+	n=$((n + 1))
+done
+# The XO's own model moves a few keys of the Spanish and of the single-key keyboards to their right places. Everywhere
+# else it changes no key, turns the game keys into Shift-like keys, and breaks the Afghan keyboards: leave it out.
+case "$model:$layouts" in
+olpc:*es*|olpcm:us|olpcm:es|olpcm:us,es|olpcm:es,us) modelline="	Option \"XkbModel\" \"$model\"
+" ;;
+*) modelline= ;;
+esac
+cat > "$OUT/keyboard.conf" <<EOF
+# Written at every start by xo-factory-language, from the laptop's factory data.
+Section "InputClass"
+	Identifier "keyboard of this XO"
+	MatchIsKeyboard "on"
+${modelline}	Option "XkbLayout" "$layouts"
+	Option "XkbVariant" "$variants"
+EndSection
+EOF
+say "keyboard $layouts($variants)"

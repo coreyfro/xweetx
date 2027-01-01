@@ -36,6 +36,7 @@
 | Document | What | State |
 |---|---|---|
 | [`SUGAR-COVERAGE.md`](SUGAR-COVERAGE.md) | everything a child can do with Sugar, and whether we have tried it on a real XO | in use, v0.2's work list |
+| [`LOCALE-FROM-MFG.md`](LOCALE-FROM-MFG.md) | how an XO starts in the language and with the keyboard it was made with | built, not yet tried on an XO |
 | [`OLPC-QOL.md`](OLPC-QOL.md) | the comforts of OLPC's own system: which we have, which come next | in use |
 | [`design/COLLABORATION.md`](design/COLLABORATION.md) | sharing between XOs | works between virtual XOs; real ones are next |
 | [`design/READONLY-ROOT.md`](design/READONLY-ROOT.md) | a system that never changes while it runs | decided how; not built yet |

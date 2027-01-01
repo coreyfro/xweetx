@@ -46,6 +46,9 @@ if [ -z "$HOMEDIR" ]; then
     [ -d "$HOMEDIR/$d" ] || { mkdir -p "$HOMEDIR/$d" && chown -R "$XWEETX_USER:$(id -g "$XWEETX_USER")" "$HOMEDIR/.config" "$HOMEDIR/$d"; }
   done
 fi
+# The language this laptop was made with (xo-factory-language). Sugar reads ~/.i18n later: the user's choice wins.
+LANGFILE=${XWEETX_TEST_LANGFILE:-/run/xweetx/language}
+[ -r "$LANGFILE" ] && . "$LANGFILE" && export LANG
 CHOICE_FILE=$HOMEDIR/.config/xweetx/session
 SLOG=$HOMEDIR/.xweetx-session.log
 

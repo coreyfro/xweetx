@@ -53,6 +53,11 @@ check "choice desktop: the desktop session"        '[ "$(cat "$T/ran")" = "deskt
 echo nonsense > "$T/home/.config/xweetx/session"; run 1
 check "unknown choice: the default"                '[ "$(cat "$T/ran")" = "xweetx ran" ]'
 
+printf '#!/bin/sh\necho "$LANG" > %s/ran\nsleep 2\n' "$T" > "$T/tell-lang"; chmod +x "$T/tell-lang"
+conf "$T/tell-lang" "$T/good desktop"; echo LANG=es_UY.utf8 > "$T/language"; export XWEETX_TEST_LANGFILE="$T/language"; run 1
+check "the laptop's own language reaches the session" '[ "$(cat "$T/ran")" = "es_UY.utf8" ]'
+unset XWEETX_TEST_LANGFILE
+
 # switching: the session writes the other choice, ends; the next run must be the other one
 printf '#!/bin/sh\necho "$1 ran" >> %s/ran\necho desktop > %s/home/.config/xweetx/session\nsleep 2\n' "$T" "$T" > "$T/switcher"
 chmod +x "$T/switcher"; conf "$T/switcher xweetx" "$T/good desktop"; echo xweetx > "$T/home/.config/xweetx/session"

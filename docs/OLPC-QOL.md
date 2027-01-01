@@ -51,8 +51,8 @@ in [`SUGAR-COVERAGE.md`](SUGAR-COVERAGE.md) from now on.
 | 21 | **Close activity / switch activity** shortcuts | D92: Alt+Escape closes the window; **Ctrl+Q does nothing** (no binding in Sugar 0.122) | release notes say Alt+Escape; v0.2 decides on Ctrl+Q |
 | 22 | **Speak the selected text** (Sugar's text-to-speech shortcut) | Untested; speech itself works (Memorize speaks) | v0.2 |
 | 23 | **Touchpad works as a mouse** | Done (tap-to-click dropped on purpose, A-103) | — |
-| 24 | **Keyboard layout and language from the laptop's factory data**, so a Spanish XO starts in Spanish | Missing (SPEC first-boot step 4) | v0.2 |
-| 25 | **Language switch key** on non-English keyboards cycles layouts | Untested | v0.2, with #24 |
+| 24 | **Keyboard layout and language from the laptop's factory data**, so a Spanish XO starts in Spanish | Built 2027-01-01, not yet tried on an XO: [`LOCALE-FROM-MFG.md`](LOCALE-FROM-MFG.md) | v0.2 |
+| 25 | **Language switch key** on non-English keyboards cycles layouts | The key had the wrong name; cured with #24, not yet tried | v0.2, with #24 |
 
 ## Ebook (tablet) mode
 

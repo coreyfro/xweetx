@@ -1,0 +1,8 @@
+#!/bin/sh
+# The laptop's own language and keyboard, before X (S40xorg) starts.
+case "$1" in
+start|restart) /usr/sbin/xo-factory-language ;;
+stop) ;;
+*) echo "usage: $0 start|stop|restart"; exit 1 ;;
+esac
+exit 0
