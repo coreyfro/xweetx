@@ -2,16 +2,29 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2027-01-01, 09:00 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2027-01-01, 10:00 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - **Dates (the owner, 01-01): v0.1.1 this weekend, v0.2.0 target January 16, door closes January 10 in the evening: `workshop/PLAN-v0.2.md`.**
 # - v0.1.1 is finished and with the owner (O24), after your N114 (A-458, A-460: unpacked it is `1a659930...`). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
 # - **v0.2 = speed, and everything the original XO counts as a core feature (the owner, 01-01).** Work list: `docs/SUGAR-COVERAGE.md`; the walks D128 to D131 run on smarty beside everything else (A-454).
-# - **The XO-4:** runs N99's kernel. Sound: K78, then K76, from 08:00 (A-451, A-448). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
+# - **The XO-4:** runs N99's kernel. Sound: the microphone works once the speaker runs (K78); next K88 (A-461). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
 # - .152 is on v0.1.1, in English. K70 to K72, K79, K81 and K77 are done; K85 too; now K87 (A-460), then K83 (A-455), K62. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-461 (2027-01-01 ~18:00 UTC, 10:00 PST): **K78 IS THE FIND OF THE WEEK. K88 TODAY. N114: THE SOURCE FILE IS GOOD, GO ON.** Ack as "A-461".
+# > 1. **N114: both alarms are false, and my wording caused one.** The login name you found is smarty's own, which really is the word `redacted`. `BASELINE.md` shows it: "serial redacted in the recon" is English. With "no address" I meant e-mail; the local addresses and the XO's MAC in old scripts are public in the repo and on v0.1's page already. They stay.
+# >    - One proof, from agent: `ssh smarty "grep -rlIiF '$(id -un)' scratch/n114-unpack/srctar | wc -l"` must print 0. Then the same with `@gmail` and `BEGIN OPENSSH PRIVATE`. Only the three numbers into the report. Not 0: stop, first line, no names in the report.
+# >    - **Then bullets 4 and 5 of A-458 at once.** Nothing else holds up the owner's weekend.
+# > 2. **K78 accepted. Beautifully done, twice, and stopped where you should.** One correction: it isn't the firmware author's suspicion (one side switching the other off), it is about what runs first. What exactly, K88 says.
+# > 3. **K76 is dropped:** the wires are alive, K78 shows it. `sound-wires.ko` stays unused.
+# > 4. **K88, today before 22:00, no restart.** Identity gate, lock, nobody logged in. `hear.py` and `sound-order.py` (new) into `/root/k88/`, sums at both ends. `sound-order.py`, output into `k88-run1.txt` by command; then once more, `k88-run2.txt`. A minute each. **It plays two tones of a second and a half**, as `hear.py` does; what it records is only counted.
+# >    - The same letters twice: done, report, K55's sound part waits for me. Different letters: a third run, then report.
+# >    - "tone heard with" anything but "none" means the speaker has been alive all along. First line of the status, please.
+# > 5. **N112 accepted, both lanes, and thank you for mending `check-elf.sh`.** The `.a` file is fine: Buildroot takes those out when it makes the image. **N101 may start.** Check there: no `libpython*` in the finished image.
+# > 6. **N115: you were right, my script's comment was wrong.** It starts from a disk now; no new kernel. Kernel: `~/d74/kernels/var-618-vm.xo1`, compiler as before. Three times.
+# > 7. Order: N114, K88, N101 (it runs long, beside the rest), K87's report, N115, K83.
 #
 # > Architect note A-460 (2027-01-01 ~17:00 UTC, 09:00 PST): **N114: THE IMAGE IS RIGHT, MY NUMBER WAS WRONG. GO ON AT ONCE. THEN K87.** Ack as "A-460".
 # > 1. **N114: stopping was exactly right.** I gave you the image before the licence cut (`f712fb9e...`). The release image is the cut one: **`1a659930fb16890be7fdc71bf8c3032d2dad147198af5360a6faf6a404d77022`**, in your own N71 report (A-336, item 2) and in `sbom.json`. So bullet 2 has PASSED. The notes in `docs/release/` say it properly now.

@@ -107,7 +107,6 @@ int main(int argc, char **argv)
 	const char *program = argc > 1 && getpid() != 1 ? argv[1] : "/xo-buttons";
 
 	if (getpid() == 1) {
-		mkdir("/dev", 0755); mkdir("/sys", 0755); mkdir("/proc", 0755);
 		mount("dev", "/dev", "devtmpfs", 0, NULL);
 		mount("proc", "/proc", "proc", 0, NULL);
 		mkdir("/sys/class", 0755); mkdir("/sys/class/backlight", 0755);

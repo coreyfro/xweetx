@@ -160,7 +160,7 @@ From our own look at the original systems (XO-1: builds with Sugar 0.82 and 0.94
 | # | What | State | Seen in |
 |---|---|---|---|
 | M1 | Sound from the speaker, XO-1 | real | K37, release card |
-| M2 | Sound from the speaker, XO-4 | part | plays without an error; nobody has heard it, the microphone hears nothing |
+| M2 | Sound from the speaker, XO-4 | part | plays without an error; nobody has heard it. The microphone records once the speaker runs (K78); K88 listens for a tone |
 | M3 | Microphone, XO-1 | real | K37 |
 | M4 | Headphones switch the speaker off | open | |
 | M5 | **Camera** | missing | **its driver isn't in our kernel** (put off in December, `board/common/linux-common.fragment`) |

@@ -14,6 +14,7 @@ Small tools for K52 to K58. All of them check that they run on an XO-4 with our 
 | `sound-look.py` | XO-4 | run beside `hear.py`: the sound port's pins, power, transfer engine and format while the tone plays, next to what OLPC's own system has there; reading only |
 | `original-sound.py` | XO-4 under the **original** system, by the owner | plays a tone and reads the same places there; for comparing with `sound-look.py`; reading only |
 | `record-ways.py` | XO-4 | does the microphone work alone, without the speaker? Records in three ways and counts what isn't zero; no noise, nothing kept |
+| `sound-order.py` | XO-4 | what wakes the microphone (K78), and does it hear the speaker then? Four orders of starting, two short tones, one minute; counts only, nothing kept |
 | `record-writes.py` | XO-4 | is anything written into the recording buffer? Fills it with a pattern, records a tenth of a second, counts pattern, zeros, other; no noise, nothing kept |
 | `chip-clock.py` | XO-4 | does the sound chip's main clock arrive? Records three times, with the chip's clock made from the bit clock in the middle; counts only, no noise, nothing kept |
 | `sound-wires.py`, `sound-wires/` | XO-4 | are the wires from the sound chip alive? A module that lets the chip make the clocks for 20 ms and reads the pins as ordinary inputs; refuses if anything isn't as expected, puts everything back |
