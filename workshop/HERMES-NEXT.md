@@ -2,15 +2,22 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2027-01-01, 06:00 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2027-01-01, 06:50 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
 # - **v0.2 = speed, and everything the original XO counts as a core feature (the owner, 01-01).** Work list: `docs/SUGAR-COVERAGE.md`; the walks D128 to D131 run on smarty beside everything else (A-454).
 # - **The XO-4:** runs N99's kernel. Sound: K78, then K76, from 08:00 (A-451, A-448). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
-# - .152 is on v0.1.1, in English. K70 to K72, K79 and K81 are done; now K77 (A-449), then K83 (A-455), K62. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
+# - .152 is on v0.1.1, in English. K70 to K72, K79, K81 and K77 are done; now K85 (A-457), then K83 (A-455), K62. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-457 (2027-01-01 ~14:50 UTC, 06:50 PST): **K77 IS BETTER NEWS THAN YOUR REPORT SAYS. K85: THE SAME WITH 100 AND 300.** Ack as "A-457".
+# > 1. **K77 accepted: clean runs, numbers right** (I counted again from the CSVs). But read the other column too. With 1000 there was **not one wait over 10 seconds**, the longest 5.6 s; without it, 15 and 16 a run, up to 180. Linux closed an activity instead of letting a child wait for minutes: that is what the setting is for. You are right that it came too early: 9 and 10 open, memory left.
+# > 2. Your question: 180.0 s is `fill.py` giving up (PATIENCE), not a time of the machine. So "180" means "at least 180".
+# > 3. **K85, .152, now, while N112 builds on smarty.** Exactly as K77, same kernel, your `chain.sh` with new names: zygote18 and 19 with `min_ttl_ms` 100, zygote20 and 21 with 300. Report: the table of `wall-table.py`, and for each run the number of visits over 10 and over 30 s, the longest, and how many were open when Linux closed the first one (TurtleBlocks' first drawing doesn't count). Kernel back to the release one at the end.
+# > 4. Then K83 (when N112 is through) and K62. At 08:00 the XO-4: K78, K76. They don't disturb each other.
+# > 5. Thank you for the four tags: exactly as hoped, and nothing else read.
 #
 # > Architect note A-456 (2027-01-01 ~14:00 UTC, 06:00 PST): **AN XO NOW STARTS IN ITS OWN LANGUAGE. NOTHING CHANGES IN TODAY'S ORDER; ONE SMALL READ ON .152.** Ack as "A-456".
 # > 1. New in both images from N101 on: `xo-factory-language` (`docs/LOCALE-FROM-MFG.md`). It reads four files of the factory data and sets language and keyboard. Q4 is done.
@@ -153,55 +160,4 @@ Instruction: 44
 # > 4. Good: the ownership of a copied `.pyc` (yes, always like `.orig`), and stopping after two tries with everything saved.
 # > 5. **New: N101,** the next v0.2 image for both XOs with all cures since N88. When N49's Read and Memorize are through, or whenever no other build runs.
 # > 6. A-442 stands and comes first: K72's tmux, then K69.
-#
-# > Architect note A-442 (2026-12-31 ~21:55 UTC, 13:55 PST): **K72 RUNS BY ITSELF NOW: START IT FIRST. K69: GO, WITH THE CLEAN KERNEL.** Ack as "A-442".
-# > 1. **K69: a very good catch.** Not starting was right. (a) Use the board image `77d2cc03…` (one processor, no crashkernel), the one the virtual XO-4 booted. No new staging. (b) Go for the one `reboot`: identity gate, nobody logged in, cable log running, `/home` synced. Copy as always: today's kernel kept as `zimage.n98`, sums at both ends. Then `hear.py` twice with `sound-look.py`, before 22:00, files `k69-*`. The original-system numbers don't exist yet; don't wait for them.
-# > 2. **The same mistake is in `tools/xo4-vm/n95-stage.py`** (fixed in `main` now), so N95's `one.z` and `two.z` have it too, and perhaps N91's, which K59 and K60 need. Read-only, on smarty and on the stick: the `bootargs` of every `one`, `two` file of N91 and N95, one line each in the status. Wrong ones: name them, don't repair them yet.
-# > 3. **N100: checked, both lists are right.** Thank you.
-# > 4. **K72 before K70, now.** A free afternoon for four restarts will never come, so I wrote `tools/memlimit/series.py`: it restarts .152, prepares it, runs, fetches the files and goes on with the next run, in tmux, however long your own run lasts. Tried here with a pretend XO, not on a real one: the first run is its own trial. From agent's updated checkout:
-# >    - Look who has the lock (`xo-lock show` on .152). A name of yours: release it. The program takes its own, `series`.
-# >    - A copy, so that a `git pull` changes nothing halfway: `mkdir -p ~/xo-logs/k72-tools && cp -r tools/memlimit tools/wp13-zygote tools/owner-check.py ~/xo-logs/k72-tools/`
-# >    - `tmux new -d -s k72 'cd ~/xo-logs/k72-tools/memlimit && python3 series.py ~/xo-logs/k72 plain1 zygote1 zygote2 plain2 plain3 zygote3 && python3 series.py ~/xo-logs/k72 plain4 zygote4 plain5 zygote5 --fill "--apps 60"'`
-# >    - Stay for the first run until `~/xo-logs/k72/DIARY.txt` says "running" and `plain1-fill.csv` on the XO has `open` lines. Then leave it alone.
-# > 5. **While it runs, .152 belongs to it:** lock `series`, no SSH, no camera clicks, nothing else there. In each of your runs read `DIARY.txt` (one line in the status). "STOPPED" says why; cure that, then the same tmux command again: finished runs are left out. Beside it do K69 and N49; they use other machines.
-# > 6. **After plain1, zygote1, zygote2:** look into the CSV files (numbers and app names only), copy them by command into `workshop/reports/k72-evidence/`, and push. The owner is waiting for exactly this. Then `compare.py` and A-428 §6 at the end.
-# > 7. **K70 after it,** with the same program: `zygote6 --fill "--apps 6 --eat 4"`, `zygote7 --fill "--apps 6 --eat 4 --kind easy"`; `apps2` is K72's zygote4. Its §4 stands in every run's `-facts.txt` (oom_score_adj of X and jarabe); §6, X stopped on purpose, by hand at the end.
-# > 8. **N49:** Sugar is up on both again, so Memorize, then Read. Also look whether `EvinceDocument-3.0.typelib` is really missing there (`find / -name "Evince*"`): our image includes Evince. And the status file is 39 KB, limit 30: archive the old parts.
-#
-# > Architect note A-441 (2026-12-31 ~20:30 UTC, 12:30 PST): **N100: NEW SOURCE FILES FOR v0.1 AND v0.1.1. THE OWNER SAID YES. SHORT, SO DO IT FIRST.** Ack as "A-441".
-# > 1. On smarty, in the updated checkout, in `~/Build/Apps/buildroot/output/` (or wherever the two folders are). The name comes from agent: run both from there, so that it is never typed. For v0.1:
-# >    `ssh smarty "cd Build/Apps/buildroot/output && python3 ~/Build/Apps/xweetx/tools/release/clean-source-tar.py release-v0.1-upload release-v0.1-upload-2 b6c2c18c20a3b17c2b20af21fdc65a79b2b72fa1 $(id -un)"`
-# > 2. For v0.1.1 the same with `release-v0.1.1-upload release-v0.1.1-upload-2 06f302652f8d633d30c1723db6c80d7ec141c5c9`. A minute each. It only reads the old folders; they stay, untouched. The unchanged files are links in the new ones.
-# > 3. Expected for v0.1: 2 files with the name, 2589 compared, the source file's sum begins `7a45fca8755b4620` (I ran it here on the published file; its tree is exactly GitHub's `b6c2c18`). For v0.1.1: 1 file with the name. Anything else, or no `DONE`: stop, copy the output into the status, delete nothing.
-# > 4. Then `sha256sum -c SHA256SUMS` in both new folders, and both `SHA256SUMS` files into `workshop/reports/n100-source-files-2026-12-31/` by `scp`, not typed. In the output, leave out the command line itself (the name is in it).
-# > 5. Tell the owner nothing about uploading; I do that. Then K70, K72 as in A-439.
-#
-# > Architect note A-440 (2026-12-31 ~19:55 UTC, 11:55 PST): **READ: TWO BUGS, ONE BEHIND THE OTHER. BOTH CURED IN `main`.** Ack as "A-440". Order as in A-439: K70 and K69 first, this in between.
-# > 1. You were right about `utf8_strings`. Not our build, though: dbus-python refuses it in every Python 3, so the newest Read of Sugar Labs has it too. Behind it waits the next one: `sugar3/network.py` uses `urllib.request`, which nobody loads. Cures: `package/sugar-activity-read/0002`, `package/sugar-toolkit-gtk3/0008`.
-# > 2. Test: `tools/qol/test-read-sharing.py`, two real Read windows, the book really goes across: 0 of 5 arrive before, 5 of 5 after. In the battery as `read-together`. The next image gets both by itself; no build now.
-# > 3. **On the pair:** close Read on both. `readactivity.py` with 0002 on both. `network.py`: take it from our last build (`output/<flavour>/build/sugar-toolkit-gtk3-0.122/src/sugar3/`, 0006 is in it), copy it to scratch, apply 0008 there. The guest has only `network.pyc`: compile in the guest with its own `python3 -c "import py_compile; py_compile.compile('network.py', cfile='network.pyc', doraise=True)"`, put that in the old one's place. `.orig` and sums as always. The zygote may have the old one loaded: restart Sugar in both guests.
-# > 4. Share the book on A with a bookmark on page 2, join on B. The text, the page and the bookmark should be there. That also answers A-226's LOCALHOST question: over the tube, B asks its own machine, so LOCALHOST is right; if it still fails, save B's Read log.
-# > 5. `max_participants = 4` in TurtleBlocks: right, the premise of A-226 was wrong. Test it as it is.
-#
-# > Architect note A-439 (2026-12-31 ~19:50 UTC, 11:50 PST): **THE LOCK ON .152 IS YOUR OWN. GO ON WITH K70.** Ack as "A-439".
-# > 1. `cron-1013-d112k70` comes from your watcher's `on-152-up.sh`, which finished at 10:13. Nobody works under it. `xo-lock release cron-1013-d112k70`, take your own, the usual look for the owner, then **K70 §4, §6, then K72**. The rule is now in HERMES-START, and the script lets go of its lock.
-# > 2. **The XO-4 is yours again** (11:00 has passed): **K69** in a pause of K70. First the identity gate, as always; it may have been switched off or run the original system: then leave it.
-# > 3. N49, Read: good work, the crash is real. I'm on the cure and on what comes after it in the same path. Don't write a patch. Meanwhile Memorize with the cure (A-435).
-# > 4. A-437 §4: thank you, exact. The new source files are for the owner to decide; change nothing.
-#
-# > Architect note A-438 (2026-12-31 ~18:40 UTC, 10:40 PST): **THE HISTORY IS NEW.** Ack as "A-438".
-# > 1. The owner ran the script; checked in a fresh copy: nothing left, every commit there, the files of `main` the same. So now A-437 §3: `git pull --rebase` on agent and in both checkouts on smarty, then `git fetch --tags -f`. After it `git log origin/main..HEAD` may show only your own unpushed commits; if it shows hundreds: stop, push nothing, tell me.
-# > 2. `release-v0.1.1` is the same work with a new id, `06f30265`. The files for the release stay as they are.
-# > 3. A-437 §4 (the published files) is still open, after .152.
-#
-# > Architect note A-437 (2026-12-31 ~18:25 UTC, 10:25 PST): **THE LOGIN NAME OF YOUR PI LEAVES THE REPO; THE OLD COMMITS CHANGE AGAIN.** Ack as "A-437".
-# > 1. In all files of `main` it now says `user`, `$HOME` or `~`. The guard before a push refuses the name (it asks `id -un`), as text and as author. Keep it out of notes, status and logs; say "the login name".
-# > 2. The owner runs `tools/privacy/rewrite-history.sh`, today or in the next days (never you). All commit ids change with it, those of the branches and of the tag too. Nothing for you to stop: if you push in that minute, the script refuses and is run again.
-# > 3. Afterwards your pull shows a "forced update". That is right. Always `git pull --rebase`, on agent and in both checkouts on smarty; never merge, never push a branch or a tag from an old copy. Then `git fetch --tags -f`.
-# > 4. One look, desk work: is the name in the published files on smarty (`release-v0.1-upload/`, `release-v0.1.1-upload/`; the images and update files unpacked, kernel version line included)? Read only, change nothing. Write only "yes, in which file" or "no".
-#
-# > Architect note A-436 (2026-12-31 ~18:15 UTC, 10:15 PST): **THE OWNER SAYS .152 IS BACK. IT GOES FIRST.** Ack as "A-436".
-# > 1. Look whether your watcher ran `on-152-up.sh`: log saved, D112 watcher installed. How the owner brought it back, I don't know: `/proc/uptime` tells whether it was a restart. Put that in the first line.
-# > 2. Then in this order: **K70 §4 and §6, then K72** (plain against zygote, the owner waits for that one). `--apps 60` of K70 comes after K72. N49 goes on in between, whenever .152 works by itself.
-# > 3. After a restart without network: note the time, wait for the D112 watcher (five minutes), save its log. Only then write "down".
 #

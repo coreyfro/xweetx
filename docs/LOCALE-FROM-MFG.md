@@ -9,7 +9,7 @@ a Spanish XO started in Spanish. Ours started every XO in English. This brings i
 
 The firmware shows the factory data to Linux as small files in `/proc/device-tree/mfg-data`. We only read, and only these:
 
-| File | Meaning | A US XO-1 (read 2026-12-06) | Others |
+| File | Meaning | A US XO-1 (read under our system, 2027-01-01) | Others |
 |---|---|---|---|
 | `LO` | language | `en_US.UTF-8` | `es_UY.UTF-8` |
 | `KL` | keyboard layout | `us` | `es`, or two: `us,mn` |

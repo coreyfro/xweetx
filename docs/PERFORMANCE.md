@@ -69,7 +69,21 @@ Linux squeezes memory that isn't in use right now. Our data shrinks to less than
 | all of it (**v0.2**) | 13 open | 11 to 12 | 3 |
 
 Reports K71 and K79. With data that doesn't shrink, the worst case, it is as good or bad as before: one activity closed instead
-of two. What it doesn't cure: once the trouble is there, single waits still reach three minutes (K77 is about that).
+of two. What it doesn't cure: once the trouble is there, single waits still reach three minutes (that is where our test gives
+up waiting).
+
+**Closing an activity sooner instead of waiting for minutes** (K77, two runs each, a kernel with Linux's newer way of choosing
+what to squeeze, "MGLRU"). One of its settings says: if what was used in the last moment doesn't fit any more, close something.
+
+| | Waits over 10 s | Longest wait | Linux closes the first activity with |
+|---|---|---|---|
+| our kernel (K71, K79; 3 runs) | 11 to 23 a run | 180 s | 13 open |
+| the newer way, setting off | 15 and 16 | 180 s | 13 open |
+| setting at 1000 milliseconds | **none** | **5.6 s** | 9 and 10 open |
+
+The newer way alone changes nothing. The setting does what we hoped, but too early: there was memory left. K85 tries smaller
+values. Two things to know when reading this: the runs at 1000 ended earlier (12 and 14 activities started instead of 17 and
+18), and TurtleBlocks' first drawing, always about 14 s, isn't counted.
 
 ### When the memory is full (v0.2)
 
@@ -117,7 +131,7 @@ itself, so the real saving is about 23 MB. Report K39.
 | The zygote at rest | about 9 MB more than its first version, 21 MB in all | Partly paid back: activities share it. With two open, 10 MB less is free than without it |
 | The zygote's own start | 8.4 s of work | v0.2 starts it after Home is up, so Home doesn't wait |
 | All languages (v0.1.1) | Home 0.8 s later (53.3 against 52.5 s from the kernel's start) | Accepted: languages matter more. Report K44 |
-| Protecting Sugar when memory is full | waits of up to 180 s before an activity is closed | Being worked on (N105, K77) |
+| Protecting Sugar when memory is full | waits of up to 180 s before an activity is closed | Being worked on: a setting cures it but closes activities too early (K77); smaller values next (K85) |
 
 A plain Python loop is faster than on the original (8.05 s against 10.25 and 10.80 s). That is the only speed test of
 Python itself that we win.
@@ -136,7 +150,7 @@ Tried or worked out, then dropped. They cost time, so here is why, for whoever h
 | **Smaller programs** (`-Os`) | System 12 % smaller. Whether it is faster was never measured on an XO. Python with link-time optimization on top: library 3 % smaller, the whole system 1.4 % bigger | B8, N5 |
 | **A system service in Rust instead of C** | Works. It was a trial of the language, not of speed | N7 |
 | **Speeding up the graphics driver** | In the recordings of Sugar's Home, nothing falls back to slow drawing. The limit was video memory, and 16-bit color cured that | [`design/GEODE-PLAN.md`](design/GEODE-PLAN.md) |
-| **Newer memory and card options in the kernel** | They cost 48 KB. Whether they help is being measured for memory (K77), not yet for the card (D81) | N41 |
+| **Newer memory and card options in the kernel** | They cost 48 KB. For memory, the newer way alone changes nothing (K77); one of its settings may help (K85). Not yet measured for the card (D81) | N41 |
 | **Python's fast main loop alone** | We thought it was the big thing. On the real XO-1: nothing in a loop, 2 to 3 % for loading Sugar. It stays in, with the changes that do help | K81 |
 | **Looking for one slow function in Sugar's start** | There is none. It is many small things | D59 |
 
