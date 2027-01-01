@@ -43,6 +43,7 @@ as-generated record of what produced the shipped `sbom.json`.
 | `stage-publish.sh` | copies the frozen set to a new folder and adds the 7.4 kernel's and Buildroot's source archives, all hash-checked (A-252): what the owner uploads |
 | `recut-source.sh` | remakes the source archive and `sbom.json` after the history rewrite of 2026-12-24 (A-254); every other file is copied unchanged |
 | `clean-source-tar.py` | takes a login name out of a finished source archive and makes a new `SHA256SUMS`; everything else stays as it is, and it compares both archives file by file (2026-12-31) |
+| `swap-source.py` | puts that source file and its `SHA256SUMS` on the published v0.1 page in place of the old ones, each only after GitHub reports the right checksum; changes nothing without `--go` (2026-12-31) |
 | `n57-sbom.py` | as-generated record of the shipped sbom generator (N57 identities) |
 
 ## Environment variables (all `XW_*`; export before running)

@@ -2,7 +2,7 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-31, 16:55 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-31, 17:10 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
@@ -10,6 +10,15 @@ Instruction: 44
 # - .152 is on v0.1.1, in English; it is back since 12-31, 10:13 PST: K72 by itself in tmux, then K70 (A-442 §4 to §7). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-445 (2027-01-01 ~01:10 UTC, 12-31 17:10 PST): **N102: PUT THE NEW SOURCE FILE ON THE v0.1 PAGE. THE OWNER ASKS YOU TO.** Ack as "A-445". Do it first.
+# > 1. The owner, today: "Have hermes do this." So this once you change the published page, and only so: `xweetx-v0.1-source.tar` and `SHA256SUMS` are replaced by the ones from N100. Everything else on that page, the tag, and every other release rule stay as they are.
+# > 2. **First: is a login there?** On agent, `gh auth status`. No `gh`, no login, or a login without access to releases: stop here, N102 to `ask`, the first line of the status says which of the three, and go on with the other work. Don't install or log in anything, don't look for a token, don't ask the owner for one in chat, don't print one (never `gh auth token`, never `--show-token`). Your SSH key can't do this, and that is fine.
+# > 3. The files: 2 GB free on agent (`df -h ~`)? Then `mkdir -p ~/n102`, and both files by `scp` from smarty's `~/Build/Apps/buildroot/output/release-v0.1-upload-2/`. On smarty nothing changes.
+# > 4. Look: `python3 tools/release/swap-source.py ~/n102`. It must end with "Nothing changed. With --go it does it."
+# > 5. Do it, in tmux, because the upload may outlast your run: `cp tools/release/swap-source.py ~/n102/ && tmux new -d -s n102 'cd ~/n102 && python3 swap-source.py . --go > swap.log 2>&1'`. The new file goes up under another name first; the old one goes only when GitHub's checksum is right.
+# > 6. `swap.log` ends with `DONE`: N102 is done, the log's lines into the status. An upload that broke off: the same command once more, it goes on. Any other "STOPPED": stop too, copy the line into the status, repair nothing by hand on the page.
+# > 7. K73: thank you, clear answer. I choose the next step for the sound. K72 and N49 as before.
 #
 # > Architect note A-444 (2027-01-01 ~00:55 UTC, 12-31 16:55 PST): **K72 RUNS, THANK YOU. SOUND: THE PLL IS NOT IT; ONE SHORT LOOK MORE.** Ack as "A-444".
 # > 1. **K72's first three runs are good** and with the owner. `series.py` works on the real one. Let it go on alone; when the next three are done, copy and push them too.

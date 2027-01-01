@@ -5,15 +5,8 @@ What only you can do, most important first. Claude keeps it current. Older versi
 
 ## Now
 
-**New source file for the published v0.1 page (about 10 minutes and a 2 GB upload).** It is the same file without your login name. Checked. On your laptop, with your
-name on smarty in place of NAME:
-
-1. `scp NAME@192.168.3.142:Build/Apps/buildroot/output/release-v0.1-upload-2/xweetx-v0.1-source.tar ~/Downloads/`
-   `scp NAME@192.168.3.142:Build/Apps/buildroot/output/release-v0.1-upload-2/SHA256SUMS ~/Downloads/`
-2. `sha256sum ~/Downloads/xweetx-v0.1-source.tar` must begin with `7a45fca8`.
-3. On <https://github.com/coreyfro/xweetx/releases/tag/v0.1>: the pencil (Edit). In the list of files, remove `xweetx-v0.1-source.tar` and `SHA256SUMS`, only these two.
-4. Drag the two new files from Downloads into the box. Wait until both are through, then **Update release**.
-5. Tell Claude "swapped". Claude checks the page.
+**New source file for the published v0.1 page: Hermes does it (your word, 12-31).** Only if Hermes has no GitHub login for it, something is left for you; Claude tells you
+then. Your own download on the laptop is right too, keep it until Claude says that the page is done.
 
 **v0.1.1 is ready for your look (O24, about 20 minutes).** The update has passed on the real .152. The freshly written card has not been in a real XO yet: that is what
 you check.
