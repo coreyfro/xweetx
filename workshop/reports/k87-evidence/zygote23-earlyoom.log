@@ -1,0 +1,31 @@
+earlyoom 1.7
+mem total:  224 MiB, swap total:  224 MiB
+sending SIGTERM when mem <=  8.93% and swap <=  5.00%,
+        SIGKILL when mem <=  4.46% and swap <=  2.00%
+mem avail:   142 of   224 MiB (63.41%), swap free:  224 of  224 MiB (100.00%)
+mem avail:    67 of   224 MiB (30.04%), swap free:  207 of  224 MiB (92.63%)
+mem avail:    41 of   224 MiB (18.38%), swap free:  132 of  224 MiB (59.27%)
+mem avail:    44 of   224 MiB (20.05%), swap free:   98 of  224 MiB (44.10%)
+mem avail:    33 of   224 MiB (14.92%), swap free:   69 of  224 MiB (31.02%)
+mem avail:    21 of   224 MiB ( 9.43%), swap free:   77 of  224 MiB (34.49%)
+mem avail:    26 of   224 MiB (12.03%), swap free:   50 of  224 MiB (22.56%)
+mem avail:    22 of   224 MiB (10.25%), swap free:   17 of  224 MiB ( 7.81%)
+mem avail:    19 of   224 MiB ( 8.63%), swap free:   11 of  224 MiB ( 4.99%)
+low memory! at or below SIGTERM limits: mem  8.93%, swap  5.00%
+sending SIGTERM to process 1079 uid 1000 "T": badness 947, VmRSS 11 MiB
+process exited after 0.0 seconds
+mem avail:    14 of   224 MiB ( 6.32%), swap free:   11 of  224 MiB ( 4.98%)
+low memory! at or below SIGTERM limits: mem  8.93%, swap  5.00%
+memory situation has recovered while selecting victim
+mem avail:    13 of   224 MiB ( 6.08%), swap free:   11 of  224 MiB ( 4.96%)
+low memory! at or below SIGTERM limits: mem  8.93%, swap  5.00%
+sending SIGTERM to process 1828 uid 1000 "T": badness 952, VmRSS 39 MiB
+process exited after 0.1 seconds
+mem avail:    54 of   224 MiB (24.24%), swap free:   37 of  224 MiB (16.80%)
+mem avail:    24 of   224 MiB (10.90%), swap free:   58 of  224 MiB (26.32%)
+mem avail:    23 of   224 MiB (10.39%), swap free:   32 of  224 MiB (14.36%)
+mem avail:    19 of   224 MiB ( 8.75%), swap free:   10 of  224 MiB ( 4.69%)
+low memory! at or below SIGTERM limits: mem  8.93%, swap  5.00%
+sending SIGTERM to process 978 uid 1000 "W": badness 924, VmRSS 25 MiB
+process exited after 0.1 seconds
+mem avail:    22 of   224 MiB (10.04%), swap free:   45 of  224 MiB (20.21%)

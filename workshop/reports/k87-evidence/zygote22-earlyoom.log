@@ -1,0 +1,28 @@
+earlyoom 1.7
+mem total:  224 MiB, swap total:  224 MiB
+sending SIGTERM when mem <=  8.93% and swap <=  5.00%,
+        SIGKILL when mem <=  4.46% and swap <=  2.00%
+mem avail:   142 of   224 MiB (63.51%), swap free:  224 of  224 MiB (100.00%)
+mem avail:    68 of   224 MiB (30.67%), swap free:  197 of  224 MiB (88.20%)
+mem avail:    46 of   224 MiB (20.71%), swap free:  135 of  224 MiB (60.61%)
+mem avail:    39 of   224 MiB (17.47%), swap free:  100 of  224 MiB (44.67%)
+mem avail:    28 of   224 MiB (12.67%), swap free:   74 of  224 MiB (33.04%)
+mem avail:    28 of   224 MiB (12.59%), swap free:   69 of  224 MiB (31.18%)
+mem avail:    19 of   224 MiB ( 8.81%), swap free:   49 of  224 MiB (21.97%)
+mem avail:    19 of   224 MiB ( 8.53%), swap free:   10 of  224 MiB ( 4.89%)
+low memory! at or below SIGTERM limits: mem  8.93%, swap  5.00%
+sending SIGTERM to process 1075 uid 1000 "T": badness 947, VmRSS 11 MiB
+process exited after 0.0 seconds
+mem avail:    23 of   224 MiB (10.53%), swap free:   77 of  224 MiB (34.72%)
+mem avail:    20 of   224 MiB ( 9.22%), swap free:   24 of  224 MiB (11.15%)
+mem avail:    14 of   224 MiB ( 6.28%), swap free:   11 of  224 MiB ( 4.98%)
+low memory! at or below SIGTERM limits: mem  8.93%, swap  5.00%
+sending SIGTERM to process 1832 uid 1000 "T": badness 956, VmRSS 40 MiB
+process exited after 0.0 seconds
+mem avail:    20 of   224 MiB ( 9.18%), swap free:   59 of  224 MiB (26.33%)
+mem avail:    16 of   224 MiB ( 7.38%), swap free:   32 of  224 MiB (14.53%)
+mem avail:    17 of   224 MiB ( 7.85%), swap free:   11 of  224 MiB ( 4.99%)
+low memory! at or below SIGTERM limits: mem  8.93%, swap  5.00%
+sending SIGTERM to process 973 uid 1000 "W": badness 925, VmRSS 26 MiB
+process exited after 0.0 seconds
+mem avail:    23 of   224 MiB (10.57%), swap free:   39 of  224 MiB (17.60%)

@@ -1,0 +1,12 @@
+01-01 09:33  zygote22: restarting the XO
+01-01 09:35  zygote22: uname -r; setsid /root/earlyoom -r 60 -s 5,2 -M 20480,10240 </dev/null >/root/earlyoom.log 2>&1 &: 6.18.70-olpcmodern
+01-01 09:35  zygote22: running
+01-01 09:48  zygote22: complete
+01-01 09:48  zygote22: 16 apps started, 16 by the zygote
+01-01 09:48  ALL DONE: zygote22
+01-01 09:48  zygote23: restarting the XO
+01-01 09:51  zygote23: uname -r; setsid /root/earlyoom -r 60 -s 5,2 -M 20480,10240 </dev/null >/root/earlyoom.log 2>&1 &: 6.18.70-olpcmodern
+01-01 09:51  zygote23: running
+01-01 10:04  zygote23: complete
+01-01 10:04  zygote23: 16 apps started, 16 by the zygote
+01-01 10:04  ALL DONE: zygote23

@@ -1,0 +1,12 @@
+| run | zram disksize | apps opened | first >10 s visit, not TB first draw | first memory death | longest silence | zram data/uses at death | fullest zram | OOM kills |
+|---|---|---|---|---|---|---|---|---|
+| zygote22 | 229460 kB | 16 (+0 extra) | 1 over 10 s: none | none | none over 1 s | data 185564 kB / uses 77552 kB (avail 31480, swap_free 42172) | 225812 kB = 98% of 229460 kB, at t=824 | 0 |
+|   zygote22 death: t=411 exit pid 1492 (ENDED) |
+|   zygote22 death: t=546 exit pid 1075 (ENDED) |
+|   zygote22 death: t=654 exit pid 1832 (ENDED) |
+|   zygote22 death: t=837 exit pid 973 (ENDED) |
+| zygote23 | 229460 kB | 16 (+0 extra) | 1 over 10 s: none | none | none over 1 s | data 192204 kB / uses 78804 kB (avail 37516, swap_free 35480) | 227012 kB = 98% of 229460 kB, at t=826 | 0 |
+|   zygote23 death: t=407 exit pid 1487 (ENDED) |
+|   zygote23 death: t=593 exit pid 1079 (ENDED) |
+|   zygote23 death: t=644 exit pid 1828 (ENDED) |
+|   zygote23 death: t=836 exit pid 978 (ENDED) |
