@@ -11,6 +11,7 @@ the [front page](../README.md) and [`../docs/`](../docs/README.md); for the stor
 | [`TASKS.md`](TASKS.md) | the task board: every open job and who it waits on (`tools/next-task.py` reads it) |
 | [`HERMES-NEXT.md`](HERMES-NEXT.md) | the mailbox: what is true now, and the architect's live notes to the agent |
 | [`reports/HERMES-STATUS.md`](reports/HERMES-STATUS.md) | the agent's own status: what it's doing now, what it found |
+| [`PLAN-v0.2.md`](PLAN-v0.2.md) | dates and contents of v0.2.0 |
 | [`STATUS.md`](STATUS.md) | the project log for the owner, newest first |
 | [`OWNER-TODO.md`](OWNER-TODO.md) | what only the owner can do (writing cards, anything public) |
 | [`HERMES-START.md`](HERMES-START.md) | the agent's manual, and the briefing that starts a fresh agent chat |

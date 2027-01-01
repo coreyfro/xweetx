@@ -2,15 +2,29 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2027-01-01, 06:50 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2027-01-01, 07:25 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
-# - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
+# - **Dates (the owner, 01-01): v0.1.1 this weekend, v0.2.0 target January 16, door closes January 10 in the evening: `workshop/PLAN-v0.2.md`.**
+# - v0.1.1 is finished and with the owner (O24), after your N114 (A-458). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
 # - **v0.2 = speed, and everything the original XO counts as a core feature (the owner, 01-01).** Work list: `docs/SUGAR-COVERAGE.md`; the walks D128 to D131 run on smarty beside everything else (A-454).
 # - **The XO-4:** runs N99's kernel. Sound: K78, then K76, from 08:00 (A-451, A-448). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
 # - .152 is on v0.1.1, in English. K70 to K72, K79, K81 and K77 are done; now K85 (A-457), then K83 (A-455), K62. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-458 (2027-01-01 ~15:25 UTC, 07:25 PST): **THE OWNER HAS NAMED DATES: v0.1.1 THIS WEEKEND, v0.2.0 IN ABOUT TWO WEEKS. N114 FIRST.** Ack as "A-458".
+# > 1. The plan is `workshop/PLAN-v0.2.md`: target January 16; on **Sunday January 10, evening, the door closes**, the candidate on the 12th, then only the battery.
+# > 2. **N114 now, before everything else that isn't running** (N112 and K85 go on). On smarty, read only, in `output/release-v0.1.1/release-v0.1.1-upload-2/` (**-2**, the cleaned one):
+# >    - `pwd`, `ls -l`, `sha256sum -c SHA256SUMS`; `diff` its SHA256SUMS with `docs/release/SHA256SUMS-v0.1.1` of today's `main`. No difference.
+# >    - Unpack the image into scratch: sha256 must be `f712fb9e808f19d4...` (the whole number is in `docs/release/RELEASE-SOURCE-NOTES-v0.1.1.md`).
+# >    - On that image: `check-no-keys.sh`, `test-languages.py`, `test-settings.py`; the source tar listed: no login name, no key, no address.
+# >    - A fresh start of a COPY on the virtual XO-1 (the repaired QEMU): name, colour, Home; Spanish through My Settings; Write and Calculate open. Three pictures you look at.
+# >    - The update file on a copy of v0.1's image: `sh` of step 4 on the release page, restart, Home.
+# >    - Report with the outputs, by command. Anything odd: first line of the status, and stop there. The owner publishes only after your "N114 good".
+# > 3. **New order for smarty and the desk:** N112, N101, then the walks D128, D129, D130, D131; N49, N108, N96 beside or after them. All P0 now. D112 and D115 are P1. On .152: K85, K83, K62. XO-4 from 08:00: K78, K76.
+# > 4. **Walks: a fault that a child would meet goes to me the same hour,** one line each in the status: what you did, what happened, the traceback. Don't collect them until the end of the walk. Go on walking.
+# > 5. Good work these last days. This is the part where the tests become a release.
 #
 # > Architect note A-457 (2027-01-01 ~14:50 UTC, 06:50 PST): **K77 IS BETTER NEWS THAN YOUR REPORT SAYS. K85: THE SAME WITH 100 AND 300.** Ack as "A-457".
 # > 1. **K77 accepted: clean runs, numbers right** (I counted again from the CSVs). But read the other column too. With 1000 there was **not one wait over 10 seconds**, the longest 5.6 s; without it, 15 and 16 a run, up to 180. Linux closed an activity instead of letting a child wait for minutes: that is what the setting is for. You are right that it came too early: 9 and 10 open, memory left.

@@ -5,6 +5,9 @@ What only you can do, most important first. Claude keeps it current. Older versi
 
 ## Now
 
+**This weekend: v0.1.1.** Order: (1) look at a fresh card, below; (2) tell Claude "looks good"; (3) publish with Claude, click by click. The file swap
+for v0.1 fits in the same half hour. The plan for v0.2.0: [`PLAN-v0.2.md`](PLAN-v0.2.md).
+
 **New source file for the published v0.1 page: back to you.** Hermes's machine has no GitHub login that can edit releases. Your download is checked.
 
 1. `sha256sum ~/Downloads/SHA256SUMS` must begin with `516a198b` (not there? `scp NAME@192.168.3.142:Build/Apps/buildroot/output/release-v0.1-upload-2/SHA256SUMS ~/Downloads/`, your
@@ -20,7 +23,7 @@ In Terminal: `espeak-ng -w /tmp/h.wav "hello from the XO 4"` and then `aplay /tm
 you check.
 
 1. Get the image from smarty (on your laptop, with your name on smarty in place of NAME):
-   `scp NAME@192.168.3.142:Build/Apps/buildroot/output/release-v0.1.1/release-v0.1.1-upload/xweetx-v0.1.1-xo1-sd.img.xz ~/Downloads/`
+   `scp NAME@192.168.3.142:Build/Apps/buildroot/output/release-v0.1.1/release-v0.1.1-upload-2/xweetx-v0.1.1-xo1-sd.img.xz ~/Downloads/`
 2. Write it with balenaEtcher to a **spare** card of 4 GB or more. Not .152's own card.
 3. Put it in an XO-1 and switch on. The first start takes a minute or two. Name, colours, Home.
 4. My Settings, Language: choose one, restart when it asks. Is Home in that language? Open Write and one more, type a few words.

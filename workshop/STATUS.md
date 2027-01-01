@@ -3,12 +3,13 @@
 Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entries: [12-24 to 12-28](history/owner-log-2026-12-24-to-12-28.md),
 [before that](history/owner-log-2026-11-07-to-12-27.md).
 
-## Where we are (2026-12-30)
+## Where we are (2027-01-01)
 
 | | State |
 |---|---|
 | **v0.1** | Published 12-24. No problems reported on GitHub. |
-| **v0.1.1** (Sugar in its own languages, settings pages that open) | Finished. The update passed on the real XO-1 (12-28). **Next: your look at a fresh card, then publishing** ([`OWNER-TODO.md`](OWNER-TODO.md)). |
+| **v0.1.1** (Sugar in its own languages, settings pages that open) | Finished. The update passed on the real XO-1 (12-28). **This weekend: your look at a fresh card, then publishing** ([`OWNER-TODO.md`](OWNER-TODO.md)). |
+| **v0.2.0** | Target: January 16. [`PLAN-v0.2.md`](PLAN-v0.2.md) |
 | **v0.2 on the XO-1** (speed, and all core features of the original) | Speed tests run on the real XO-1. Of 103 things in Sugar, 43 were never tried: [the list](../docs/SUGAR-COVERAGE.md). |
 | **v0.2 on the XO-4** | **Runs on the real one**: Sugar, Wi-Fi, keyboard, `reboot` (20 of 20). The touchscreen moves the pointer but doesn't click yet. Sound: not proven. **Next: your ten minutes with `xo4-hands`.** Details: [`../docs/XO-4.md`](../docs/XO-4.md). |
 | **One SD card for both** | N88: good on both virtual machines; its kernel runs on the real XO-4. |
@@ -17,6 +18,7 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **01-01, 07:25 PST: your dates are in the plan:** v0.1.1 this weekend, v0.2.0 on January 16, new things only until January 10: [`PLAN-v0.2.md`](PLAN-v0.2.md). Hermes checks v0.1.1's files one last time today. The checksums in the repo and your download step now name the cleaned folder (`…-upload-2`).
 - **01-01, 06:50 PST: the minutes of waiting when memory is full can be cured.** With one Linux setting, no wait on the real XO-1 was longer than 6 seconds; without it, up to three minutes. But Linux then closes the first activity with 9 or 10 open instead of 13. Hermes now tries two values in between. Also: .152 shows its language and keyboard to our system as expected (US English).
 - **01-01, 06:00 PST: an XO will start in its own language.** OLPC wrote language and keyboard into every laptop; the original used it, ours ignored it. Now a Spanish XO starts in Spanish with its own keyboard, in the next image, XO-1 first. Tested on a PC, not yet on an XO. Found on the way: by the source code, the key with × and ÷ can't have worked in our system; cured too, to be tried by hand. [`../docs/LOCALE-FROM-MFG.md`](../docs/LOCALE-FROM-MFG.md)
 - **01-01, 04:55 PST: the best speed number in weeks. With a better built Python, the real XO-1 loads Sugar's own modules in 4.6 s instead of 6.5,** and everything written in Python runs about 1.7 times as fast. Measured twice, five rounds each, the same both times. It goes into v0.2. So does the bigger compressed memory: 13 activities open before the trouble starts instead of 9, in three runs of three. One correction: I had blamed Python's "slow loop"; on the real XO-1 that hardly matters, the gain comes from building Python as one program and training it. What it does for the start of the laptop we see with the next image.
