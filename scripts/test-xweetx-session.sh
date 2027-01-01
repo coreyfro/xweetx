@@ -18,7 +18,13 @@ set -u
 SH=${1:-sh}
 EXT=$(cd "$(dirname "$0")/.." && pwd)
 X=$EXT/board/common/rootfs-overlay/usr/bin/xweetx-session
+# One copy at a time: two would take each other's pretend Sugar for their own.
+LOCK=/tmp/test-xweetx-session.lock
+mkdir "$LOCK" 2>/dev/null || { echo "another copy is running (if not: rmdir $LOCK)"; exit 77; }
 T=$(mktemp -d)
+sw=
+trap 'rmdir "$LOCK"; [ -z "$sw" ] || kill "$sw" 2>/dev/null' EXIT
+trap 'exit 1' INT TERM
 fail=0
 check() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; fail=1; fi; }
 mkdir -p "$T/home/.config/xweetx" "$T/x" "$T/fakebin"
@@ -147,7 +153,7 @@ check "zygote: never quiet: starts at the time limit" 'grep -q "starting anyway"
 kill "$(sed -n "1s/pid=\([0-9]*\).*/\1/p" "$T/zy")" 2>/dev/null
 rm -f "$T/zy"; LIM=60; conf "$T/sugar-fake 3" "$T/good desktop"; run 1; sleep 2
 check "zygote: the session ends first: no zygote" '[ ! -e "$T/zy" ] && grep -q "jarabe-gone" "$T/home/.sugar-zygote.log"'
-kill $sw 2>/dev/null; wait $sw 2>/dev/null
+kill $sw 2>/dev/null; wait $sw 2>/dev/null; sw=
 
 # --- K67: the X server is protected when memory runs out, and comes back if it was stopped ---
 mkdir -p "$T/proc/41"; echo 41 > "$T/xorg.pid"
