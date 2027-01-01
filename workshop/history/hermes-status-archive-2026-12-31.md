@@ -1,12 +1,32 @@
-# HERMES-STATUS archive — moved 2026-12-31 ~07:40, ~08:15, ~14:30, ~17:05, ~19:40 and ~20:55 PST
+# HERMES-STATUS archive — moved 2026-12-31 ~07:40, ~08:15, ~14:30, ~17:05, ~19:40, ~20:55 and ~21:50 PST
 
 The oldest entries of `workshop/reports/HERMES-STATUS.md`, moved out to keep the
 live file under the 30 KB reading limit (HERMES-START rule: over 30 KB → move the
 oldest parts here, same commit). Newest-first order preserved; the live file's
-newest entry is at its top. Six moves: ~20:55 took 12:13; ~19:40 took 11:18; ~17:05 took 10:30 / 09:26 / 08:15; 14:30 took 07:40 / 06:58 / 05:58 / 05:11;
+newest entry is at its top. Eight moves: ~21:50 took 12:51 and 12:30; ~20:55 took 12:13; ~19:40 took 11:18; ~17:05 took 10:30 / 09:26 / 08:15; 14:30 took 07:40 / 06:58 / 05:58 / 05:11;
 ~08:15 took 01:20 / 01:00 / 00:50; ~07:40 took 00:36 / 00:25 / 23:55.
 
 ---
+
+## 2026-12-31 — 12:51 PST — N100 DONE (A-441, owner-approved): the login name is out of both released source tars. Ran clean-source-tar.py on smarty first, as instructed. v0.1: 2 files cleaned, 2589 compared; v0.1.1: 1 file, 2683 compared. Both sha256sum -c OK; the new SHA256SUMS are in the repo. K70/K72 remain (deferred — four reboots).
+
+- **Acked: A-441 (N100) — "THE OWNER SAID YES. SHORT, SO DO IT FIRST."** Done first, before K70/K72, as instructed.
+- **How.** `tools/release/clean-source-tar.py` (added in `aaf4bb58`) on smarty: for each released `*-source.tar` it replaces the login name with `user` (case-insensitive) in every member, appends a notes paragraph naming the new commit id, rewrites SHA256SUMS (unchanged files symlinked), and re-checks every file it writes. The login name was passed in from agent with `$(id -un)` — never typed, and the tool never prints it, so it is in no output, note or file here (A-437 §1). smarty's checkout was updated first (`git pull --rebase`, c2a223b0 → aaf4bb58) so the tool was present (A-437 §3).
+- **v0.1** `release-v0.1-upload` → `release-v0.1-upload-2`: the name was in **2 files** — `tools/fbcap.sh` + `logs/serial-20261206T031825Z.log`, exactly the two A-437 §4 named; compared 2589; new source-tar sum `7a45fca8755b4620…` (the architect's expected prefix); `DONE`.
+- **v0.1.1** `release-v0.1.1/release-v0.1.1-upload` → `…-upload-2` (that upload folder is nested under `release-v0.1.1/`, so the run cd'd there): the name was in **1 file** — `tools/fbcap.sh`; compared 2683; new source-tar sum `b37a8b9da59b0371…`; `DONE`.
+- **Verified + recorded.** `sha256sum -c SHA256SUMS` in both new folders: every file OK (5 for v0.1, 6 for v0.1.1), nothing FAILED. Both new SHA256SUMS scp'd into `workshop/reports/n100-source-files-2026-12-31/` as `v0.1-SHA256SUMS` + `v0.1.1-SHA256SUMS`; both grep-clean of the login name. The old folders were only read; nothing deleted (A-441 §3).
+- **Next (A-441 §4): K70/K72** — still the four-reboot, multi-hour operation deferred at 12:30; it needs a focused window. .152 untouched this pass: no lock taken or released, no reboot, no owner-check.
+
+
+## 2026-12-31 — 12:30 PST — A-439 + A-440 acked (they landed mid-run, 11:50/11:55). Rebased on the architect's two commits (A-437 §3, never merge). K70 confirmed a four-reboot, multi-hour operation: deferred to a focused window, NOT started in this unattended tail. Order as instructed: K70 + K69 first, N49 Read in between.
+
+- **Acked: A-439, A-440** (carrying A-435/436/437/438).
+- **A-439 — the lock is ours, K70 goes.** `cron-1013-d112k70` is the watcher's own leftover, nobody working under it. At K70 start: `xo-lock release` it, take our own, the usual owner-check, then §4, §6, then K72. **XO-4 is free for K69** in a pause of K70 — identity gate first; if it is off or on the original system, leave it. At 12:30 the lock still shows held, expires ~14:20 PST; the K70 run releases + re-takes it.
+- **A-440 — Read: two bugs, one behind the other, both cured in `main`.** I was right about `utf8_strings` — but dbus-python rejects it on every Python 3, so the latest Sugar Labs Read has it too; behind it, `sugar3/network.py` calls `urllib.request` that nothing loads. Cures: `package/sugar-activity-read/0002` + `package/sugar-toolkit-gtk3/0008`; test `tools/qol/test-read-sharing.py` (0 of 5 books arrive before, 5 of 5 after), in the battery as `read-together`; the next image picks both up. No patch from me (the architect's). On the pair, in between: close Read on both; `readactivity.py` with 0002 on both; `network.py` from the last build (`output/<flavour>/build/sugar-toolkit-gtk3-0.122/src/sugar3/`, has 0006), apply 0008 in scratch, compile inside the guest with its own python3 over the old `.pyc`; `.orig` + sums as always; **restart Sugar on both guests** (the zygote may hold the old one). Then share a book on A with a bookmark on page 2, join on B: text, page and bookmark arrive — that also answers A-226's LOCALHOST question (over the tube B asks its own machine, so LOCALHOST is correct). If it still fails, save B's Read log. **TurtleBlocks `max_participants = 4` stands** (A-226's premise was wrong) — test as is.
+- **Rebase done.** My A-435 commit replayed clean onto `be72d3be`/`4fd2a8f3` (now `6671de3f`); no overlap with my files; `git pull --rebase`, never merge (A-437 §3).
+- **K70 deferred on purpose, not skipped.** The run card: each run = fresh reboot → wait SSH → gate (`pre c`, SHA_03 `d6197e0…`) → §4-style check on the first boot → watch+fill → poll to `end` → kill watch → dmesg → copy to Pi, sha both ends; four runs (first-look, apps2 `--apps 60` **no `--eat`**, hard2 `--apps 6 --eat 4`, easy `--apps 6 --eat 4 --kind easy`) + §6 (two activities, `kill -9` X, watch for "the X server is gone" + Home back, time it). Multi-hour and four reboots — starting it here would leave .152 mid-operation when this window ends. Staging already complete + sha-verified; the `S91usb-net-watch` boot service is in place for the A-436 §3 recovery path.
+- **N49:** the Memorize cure stays applied on both VMs (12:13 entry). Its re-test and the A-440 Read pair procedure both need the Sugar session, which A-440 §3 restarts in both guests — so they run together in the next focused window. Memorize "with the cure" per A-439 §3 is done (cure on, log saved).
+- **.152 at 12:30:** up (uptime 41 301 s — not a restart), lock held by the watcher, expires ~14:20; untouched this pass: no lock taken or released, no reboot, no owner-check.
 
 ## 2026-12-31 — 12:13 PST — A-435 Memorize cure APPLIED to both n46 VMs (file steps done); B's seek-bug log saved; share/join re-test BLOCKED — the Sugar session (jarabe) is down on both. K70 not run this pass (reboot risk); lock counts as ours + watcher in place.
 

@@ -1,0 +1,48 @@
+n104: qemu pid 2294355 at 21:26:08 img=/home/redacted/scratch/n104/vm/n104-test.img
+{'return': {}}
+{'return': {}}
+{'return': {}}
+{'return': {}}
+{'return': {}}
+{'return': {}}
+0.0
+0.0
+0.0
+241.8
+{'return': {}}
+n104: home frame 23773 bytes (rendered >= 16000)
+{'return': {}}
+cannot connect to /home/redacted/scratch/n99/run/n99.qmp
+cannot connect to /home/redacted/scratch/n99/run/n99.qmp
+n104: PASS qemu exited on its own
+n104: 4c=1 4b=0
+n104: test.txt 899 bytes
+=== N104 VM refusal test ===
+Tue Jan  2 00:11:18 UTC 2001
+Linux xo 6.18.70-olpcmodern #1 SMP Wed Dec 30 22:12:09 PST 2026 armv7l GNU/Linux
+--- machine compatible (which gate the module took) ---
+olpc,xo-4 olpc,xo-cl4 marvell,mmp3 
+--- i2c devices present (expect no 0-001a) ---
+0-001a
+1-0068
+2-0050
+3-0019
+4-000d
+i2c-0
+i2c-1
+i2c-2
+i2c-3
+i2c-4
+--- module file ---
+-rw-rw-r--    1 root     root        172604 Jan  1  2027 /root/sound-wires.ko
+4e5d7c705b4020dbde84732117a2530b9b483b729b25cf0f8696033c4e3608e6  /root/sound-wires.ko
+--- insmod ---
+insmod rc=22
+--- insmod stderr ---
+insmod: can't insert '/root/sound-wires.ko': Invalid argument
+--- dmesg sound-wires lines (expect none: refusal is silent) ---
+[   19.947711] sound_wires: pin 25 is set to 0, output 0: not expected
+[   21.055865] sound_wires: pin 25 is set to 0, output 0: not expected
+--- lsmod sound lines (expect none) ---
+=== end ===
+n104 round done at 21:29:04
