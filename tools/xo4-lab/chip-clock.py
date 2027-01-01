@@ -14,7 +14,7 @@ clock by itself. So this records three times, a third of a second each:
 
 If only the middle one isn't silent, the bit clock, the frame and the data
 wires are good, and the main clock never arrives. If all three are exact
-zeros, the fault is in the bit clock, the frame or the data wire.
+zeros, the bit clock, the frame or the data wire is dead, perhaps several.
 
 It makes no noise: the speaker plays silence. What the microphone hears is
 counted, never printed, stored or copied. It changes three registers of the
@@ -107,16 +107,16 @@ def main():
         for register in CLOCK, POWER, PLL:
             chip.write(register, before[register])
     third = count('main clock', microphone)
-    alsa.snd_pcm_close(microphone.pcm)
     print('registers after: ', ' '.join(
         '%02x=%04x' % (register, chip.read(register)) for register in before))
+    alsa.snd_pcm_close(microphone.pcm)
 
     if first or third:
         print('answer: the microphone works with the main clock')
     elif second:
         print('answer: the main clock (pin 24) does not arrive')
     else:
-        print('answer: bit clock, frame or data wire')
+        print('answer: not (only) the main clock: bit clock, frame or data')
 
 
 if __name__ == '__main__':

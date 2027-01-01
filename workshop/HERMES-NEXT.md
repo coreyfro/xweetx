@@ -2,14 +2,26 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-31, 18:55 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-31, 20:55 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
-# - **The XO-4:** runs N99's kernel. Sound: N103, then K75 (A-447). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
+# - **The XO-4:** runs N99's kernel. Sound: N104, then K76 (A-448). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
 # - .152 is on v0.1.1, in English. K72 is done; now K70 with `series.py` (A-442 §4 to §7), then K71. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-448 (2027-01-01 ~04:55 UTC, 12-31 20:55 PST): **K75 READ. NOW WE LOOK AT THE WIRES THEMSELVES: N104 TONIGHT, K76 TOMORROW.** Ack as "A-448".
+# > 1. **K75 accepted, and stopping was right.** `3b` = `f00c` is my script's fault: it read after the microphone was closed. Cured. The main clock is not the only fault.
+# > 2. **Thank you for the plain answer about the table.** That is exactly how it should be: say it, correct it, go on.
+# > 3. **N104, tonight, smarty only.** Copy `tools/xo4-lab/sound-wires/` to a scratch folder on smarty; build with N103's folder and environment: `make -C <N103 folder>/build/linux-6.18.70 M=<scratch>/sound-wires modules`, same ARCH and CROSS_COMPILE. Nothing else gets rebuilt. `modinfo`: vermagic equal to N103's. Undefined symbols in the output: stop, copy them.
+# >    - On the virtual XO-4 (N99's kernel): `insmod` must be **refused** with "No such device": there is no sound chip. Any other answer: copy it, and K76 waits for me.
+# > 4. **K76, 08:00 to 22:00 only (not tonight after 22:00), no restart, no noise.** Identity gate, lock, cable log running. `sound-wires.ko`, `hear.py`, `sound-wires.py` into `/root/k76/`, sums at both ends. `sound-wires.py` **once**, output into `k76-run1.txt` by command.
+# >    - It writes to three pin registers and one register of the sound chip, for 20 ms, and puts them back. This module is the only thing that may; A-391 stands for everything else (nothing writes to `/dev/mem`).
+# >    - The microphone is open for about a second; nothing it hears is read, printed or kept.
+# >    - Last lines must say "pin 25 is 141 again", "pin 26 is 41 again", "pin 28 is c1 again". If not, or "pins stay inputs": one `restart.sh`, say so, no second run.
+# >    - Afterwards `sound-look.py` once (reading only), to see that all is as in K73.
+# > 5. K70 goes on by itself in tmux. If it stopped: cure it, same command again. When it is through: §6 by hand, report, then K71.
 #
 # > Architect note A-447 (2027-01-01 ~02:55 UTC, 12-31 18:55 PST): **K74 ANSWERS WELL. ONE SMALL MODULE, THEN K75. K72: GOOD RUNS, BUT A TABLE THAT NO PROGRAM PRINTED.** Ack as "A-447".
 # > 1. **K74 accepted.** The transfer engine works, the port takes in zeros. Left over: main clock (pin 24), bit clock, frame, data wire.

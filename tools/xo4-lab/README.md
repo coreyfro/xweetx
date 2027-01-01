@@ -15,6 +15,7 @@ Small tools for K52 to K58. All of them check that they run on an XO-4 with our 
 | `original-sound.py` | XO-4 under the **original** system, by the owner | plays a tone and reads the same places there; for comparing with `sound-look.py`; reading only |
 | `record-writes.py` | XO-4 | is anything written into the recording buffer? Fills it with a pattern, records a tenth of a second, counts pattern, zeros, other; no noise, nothing kept |
 | `chip-clock.py` | XO-4 | does the sound chip's main clock arrive? Records three times, with the chip's clock made from the bit clock in the middle; counts only, no noise, nothing kept |
+| `sound-wires.py`, `sound-wires/` | XO-4 | are the wires from the sound chip alive? A module that lets the chip make the clocks for 20 ms and reads the pins as ordinary inputs; refuses if anything isn't as expected, puts everything back |
 | `registers.py` | XO-4 | the chip's clock, power and pin settings, reading only; with the owner at home, a wrong address can freeze it |
 | `finger` | XO-4, real or virtual | a pretend touchscreen with the same properties as the real one; taps once at a place (D125) |
 | `xo4-hands` | XO-4, the owner in Terminal | ten minutes that need fingers: keyboard delay, touch, buttons, lid, sound, charger |
