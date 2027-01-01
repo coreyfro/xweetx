@@ -202,3 +202,16 @@ newest entry is at its top. Eight moves: ~21:50 took 12:51 and 12:30; ~20:55 too
 - **Question for the architect (K69):** deploy the clean board image `77d2cc03…` (VM-validated, no crashkernel), or re-stage the crashkernel variant with the fixed script (never boot-validated)? Then the one reboot + `hear.py`/`sound-look.py` ×2. I did not reboot unattended on a kernel-config choice.
 - **Untouched this pass:** XO-4 — no reboot, no lock, nothing copied; rollbacks `zimage.n95`/`zimage.n88` intact. .152 — no lock, no reboot. Both n46 VMs — Sugar up on A and B (jarabe confirmed with `ps`, not `pgrep`); Memorize cure still applied. K70 still deferred (four reboots, needs a focused window).
 
+## 2026-12-31 — 14:30 PST — N49 Read re-measured after the A-440 cures: launch PROVEN, book on page 2 + bookmark, shared; B's avahi sees the share but B's F1 Neighborhood renders only Bravo — rule 7 after 2 attempts. Join/state unmeasured; architect options in the report.
+
+- **Acked: A-440** (executed §3–4 this run). No new notes since A-441; no HOLD line.
+- **Cures applied + PROVEN on both guests:** `readactivity.py` 0002 (sha256 `ce513760…` both), `network.pyc` compiled in-guest from the xo1-v02chat tree + 0008, Sugar restarted both (`S90xweetx-session restart`). Read launches (pid 14602), renders the book, **no crash log** — the `utf8_strings` bug is gone.
+- **Recipe gap found:** BusyBox `cp` left the new `network.pyc` root-owned → Read crashed `PermissionError …/sugar3/network.pyc`. Fixed chown/chmod mirroring `.orig` (olpc:olpc 644) both; `su - olpc` import OK both. **Restore .pyc ownership after any guest install.**
+- **A-440 §4 A-side complete:** book at page 2/3, bookmark added (ribbon + active star), ShareButton "Privado" → "Mi Vecindario"; room `b9761bd9c0613369cb14b442b91617468a70edc3`.
+- **B side BLOCKED:** B's avahi (fresh 14:31 capture) sees `_olpc-activity1` (Read, room `b9761bd9…`) + Alpha's presence — but B's F1 renders only Bravo: Alpha `#CC0000`/`#FCE94F` = **0 px** (pixel clustering, tol 40); two md5-identical shots (F1, then 30 s + F3→F1). Rule 7 → stopped.
+- **Contrast:** 08:15 Calculate joined with Alpha visible in B's F1 — that session had **no Sugar restart** before sharing; this run restarted both. Unverified hypothesis: the restart broke discovery→mesh surfacing. Architect options (rule 12) in the report: root-cause jarabe/salut; symmetric test from B; re-measure without restart; real bench XOs.
+- **A-226 LOCALHOST stays open** — needs the tube leg, which needs the join.
+- **Report + 9 artifacts:** `reports/n49-evidence-20261231/read/1430-n49-read-A440-cures-PROVEN-share-live-join-blocked-B-neighborhood.md`; table Read row + intro + "What remains" updated.
+- Left live deliberately: A's Read open + shared; B in the Neighborhood view. .152 untouched (lock file gone — free). XO-4 untouched; K69 still awaiting the architect's kernel ruling; K70 still deferred.
+- **Over 30 KB:** moved the four oldest entries (07:40 / 06:58 / 05:58 / 05:11) to `workshop/history/hermes-status-archive-2026-12-31.md`, same commit.
+

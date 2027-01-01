@@ -1,5 +1,16 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2027-01-01 — 01:05 PST — cron: A-452 acked. K79 LAUNCHED on .152 — zygote15→16→17 in tmux k79 (zram at all of RAM); the orphaned 00:04 lock cleared; S02zram stays at all of RAM for K77.
+
+- **Acked A-452.** §2 K79 tonight: chain launched (below). §4: K62 was NOT running (nothing measuring on .152 at launch; the zygote children are the idle pre-warmed session). N105 left as it is.
+- **Lock handover**: .152's lock was `cron-0015-k79` (taken ~00:20 by the 22:00→00:20 run, which finished delivered with no tmux and no series/fill/watch process on agent — orphaned). Released per HERMES-START; took `cron-0030-k79` for setup; released before launch so the chain holds `series` (ttl 180) per restart.
+- **Owner gate (A-319)**: identity gate GATE-OK; `owner-check.py` rc=0 ("nobody is logged in over SSH") before the card change.
+- **S02zram → all of RAM** (`.orig` kept): line 8 `$((mem / 2))K` → `$((mem))K`; `sh -n` clean; sha a1d4272c… (= .orig, before) → 03935a13… (after); `.orig` untouched (a1d4272c…). Formula: the running zygote14 boot has disksize 234,971,136 B = MemTotal×1024 exactly, so all-of-RAM = `mem` reproduces zygote14's zram byte-for-byte.
+- **Chain launched 01:01 PST** in tmux `k79` via `~/launch-k79.sh` (A-55 pattern), commands verbatim A-452 §2: `series.py ~/xo-logs/k79 zygote15 zygote16 --fill "--apps 60" --before "cat /proc/swaps"` && `series.py ~/xo-logs/k79 zygote17 --fill "--apps 6 --eat 4" --before "cat /proc/swaps"`. Run from the repo's `tools/memlimit`; series.py sha 8ad3add7… == the staged copy; zygote.py sha d6197e0c… repo == staged (the SHA_03 prepare() gate). DIARY: "zygote15: restarting the XO"; SSH down during the reboot — expected.
+- **S02zram stays at all of RAM** after the chain (A-452 §2: K77 needs it) — no restore this time, unlike K71.
+- **Next**: monitor zygote15→17 (~30–35 min each; DIARY `~/xo-logs/k79/`, artifacts fetched to the same folder); then wall-table.py + the report beside K71's: who is stopped vs K70's zygote6, and are the waits longer. **Do not start a second series while tmux `k79` lives.** N105 VM round (smarty, 256 MB) + K62 are ready rows for later runs; K78 then K76 at 08:00 on the XO-4 (A-451).
+- **Over 30 KB:** moved the oldest entry (14:30) to `history/hermes-status-archive-2026-12-31.md`.
+
 ## 2027-01-01 — 00:04 PST — cron: N105 BUILT on smarty — 618lru kernel (6.18.70 + lru_gen/PSI fragment); config proof LRU_GEN / LRU_GEN_ENABLED / PSI = y. VM round pending. K71 + the push remediation also landed this run.
 
 - **N105 build DONE (smarty, A-449 §5):** fresh 6.18.70 tree + `patches/ask/n105-stop-before-thrashing.fragment`, tag `618lru` → release `6.18.70-olpcmodern-k618lru`. **Config proof: `CONFIG_LRU_GEN=y`, `CONFIG_LRU_GEN_ENABLED=y`, `CONFIG_PSI=y`** (all three survived olddefconfig; + `LRU_GEN_WALKS_MMU=y`). Both XO-1 patches applied clean (pegasus USB, HGPK psmouse), no fuzz. Tarball `kernel-xo1-618lru.tar` 6,543,360 B (sha `58dd95f0…`), kernel `k618lru.xo1` 5,349,888 B, 12 modules + olpc_dcon. Build log smarty `~/Build/Personal/build-logs/n105-618lru.log`; launch script `~/launch-n105.sh` (guards: the fragment + a fresh 6.18.70 tree).
@@ -109,19 +120,6 @@
 - **K72 running; three-run CSVs collected + pushed (A-442 §6 — owner waiting).** DIARY: zygote2 complete 15:36, plain2 running 15:38; tmux `k72` alive; .152 `series` lock held. plain1/zygote1/zygote2 → `reports/k72-evidence/`. All three: zram ~99 %, swap 0; major_faults max 102579 (plain) vs 69359/74661 (zygote) — zygote ~30 % fewer, more programs (46 vs 39); oom 0. compare.py + A-428 §6 at series end.
 - **N49 (A-443 §2): icon-color `#CC0000,#FCE94F` set on entry `94a74ea0-…`, stored-verified.** Next: close Read, reopen from Journal, page 2 + bookmark, share; B avahi must carry `color=`, Alpha + book in F1, Join. Evince typelibs PRESENT on both guests (A-442 §8 — the 10:30 "absent" was wrong).
 - **Bootargs audit (A-442 §2): N91 clean; N95 `one/two/board.dtb` + `.z` all `pd_ignore_unusedcrashkernel=128M@512M` (buggy).** N99 running image clean. Options (rule 12, nothing changed): re-stage N95 / mark historical / add a staging sanity check.
-
-## 2026-12-31 — 14:30 PST — N49 Read re-measured after the A-440 cures: launch PROVEN, book on page 2 + bookmark, shared; B's avahi sees the share but B's F1 Neighborhood renders only Bravo — rule 7 after 2 attempts. Join/state unmeasured; architect options in the report.
-
-- **Acked: A-440** (executed §3–4 this run). No new notes since A-441; no HOLD line.
-- **Cures applied + PROVEN on both guests:** `readactivity.py` 0002 (sha256 `ce513760…` both), `network.pyc` compiled in-guest from the xo1-v02chat tree + 0008, Sugar restarted both (`S90xweetx-session restart`). Read launches (pid 14602), renders the book, **no crash log** — the `utf8_strings` bug is gone.
-- **Recipe gap found:** BusyBox `cp` left the new `network.pyc` root-owned → Read crashed `PermissionError …/sugar3/network.pyc`. Fixed chown/chmod mirroring `.orig` (olpc:olpc 644) both; `su - olpc` import OK both. **Restore .pyc ownership after any guest install.**
-- **A-440 §4 A-side complete:** book at page 2/3, bookmark added (ribbon + active star), ShareButton "Privado" → "Mi Vecindario"; room `b9761bd9c0613369cb14b442b91617468a70edc3`.
-- **B side BLOCKED:** B's avahi (fresh 14:31 capture) sees `_olpc-activity1` (Read, room `b9761bd9…`) + Alpha's presence — but B's F1 renders only Bravo: Alpha `#CC0000`/`#FCE94F` = **0 px** (pixel clustering, tol 40); two md5-identical shots (F1, then 30 s + F3→F1). Rule 7 → stopped.
-- **Contrast:** 08:15 Calculate joined with Alpha visible in B's F1 — that session had **no Sugar restart** before sharing; this run restarted both. Unverified hypothesis: the restart broke discovery→mesh surfacing. Architect options (rule 12) in the report: root-cause jarabe/salut; symmetric test from B; re-measure without restart; real bench XOs.
-- **A-226 LOCALHOST stays open** — needs the tube leg, which needs the join.
-- **Report + 9 artifacts:** `reports/n49-evidence-20261231/read/1430-n49-read-A440-cures-PROVEN-share-live-join-blocked-B-neighborhood.md`; table Read row + intro + "What remains" updated.
-- Left live deliberately: A's Read open + shared; B in the Neighborhood view. .152 untouched (lock file gone — free). XO-4 untouched; K69 still awaiting the architect's kernel ruling; K70 still deferred.
-- **Over 30 KB:** moved the four oldest entries (07:40 / 06:58 / 05:58 / 05:11) to `workshop/history/hermes-status-archive-2026-12-31.md`, same commit.
 
 ## Resume here
 - **History is NEW (A-437/A-438): always `git pull --rebase` (agent + both smarty checkouts `~/Build/Personal/xweetx`, `~/Build/Apps/xweetx`), then `git fetch --tags -f`; never merge, never push a branch or tag from an old copy. Keep the login name out of every file, note, status and log (A-437 §1) — say "the login name"; the owner runs `tools/privacy/rewrite-history.sh`, never me.**
