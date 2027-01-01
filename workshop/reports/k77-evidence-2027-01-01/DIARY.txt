@@ -1,0 +1,26 @@
+01-01 04:11  zygote9: restarting the XO
+01-01 04:13  zygote9: uname -r; cat /sys/kernel/mm/lru_gen/min_ttl_ms: 6.18.70-olpcmodern-k618lru
+0
+01-01 04:13  zygote9: running
+01-01 04:54  zygote9: complete
+01-01 04:54  zygote9: 17 apps started, 18 by the zygote
+01-01 04:54  zygote10: restarting the XO
+01-01 04:56  zygote10: uname -r; cat /sys/kernel/mm/lru_gen/min_ttl_ms: 6.18.70-olpcmodern-k618lru
+0
+01-01 04:56  zygote10: running
+01-01 05:36  zygote10: complete
+01-01 05:36  zygote10: 18 apps started, 19 by the zygote
+01-01 05:36  ALL DONE: zygote9 zygote10
+01-01 05:36  zygote11: restarting the XO
+01-01 05:38  zygote11: uname -r; echo 1000 > /sys/kernel/mm/lru_gen/min_ttl_ms; cat /sys/kernel/mm/lru_gen/min_ttl_ms: 6.18.70-olpcmodern-k618lru
+1000
+01-01 05:38  zygote11: running
+01-01 05:46  zygote11: complete
+01-01 05:46  zygote11: 12 apps started, 12 by the zygote
+01-01 05:46  zygote12: restarting the XO
+01-01 05:48  zygote12: uname -r; echo 1000 > /sys/kernel/mm/lru_gen/min_ttl_ms; cat /sys/kernel/mm/lru_gen/min_ttl_ms: 6.18.70-olpcmodern-k618lru
+1000
+01-01 05:48  zygote12: running
+01-01 05:58  zygote12: complete
+01-01 05:58  zygote12: 14 apps started, 14 by the zygote
+01-01 05:58  ALL DONE: zygote11 zygote12

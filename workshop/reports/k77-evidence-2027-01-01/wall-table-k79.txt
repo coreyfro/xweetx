@@ -1,0 +1,23 @@
+| run | zram disksize | apps opened | first >10 s visit, not TB first draw | first memory death | longest silence | zram data/uses at death | fullest zram | OOM kills |
+|---|---|---|---|---|---|---|---|---|
+| zygote15 | 229460 kB | 18 (+0 extra) | 24 over 10 s: org.laptop.AbiWordActivity: open=13 at t=623, took 11.6 s | t=1142 rescue pid 1077 (open=13) | screen silent 93 s at t=1145 | data 227684 kB / uses 80072 kB (avail 2784, swap_free 0) | 227768 kB = 99% of 229460 kB, at t=1189 | 1 (first at t=1888) |
+|   zygote15 death: t=406 exit pid 1484 (ENDED) |
+|   zygote15 death: t=496 exit pid 1691 (ENDED) |
+|   zygote15 death: t=634 exit pid 1915 (ENDED) |
+|   zygote15 death: t=1142 rescue pid 1077 (RESCUE) |
+|   zygote15 death: t=1144 exit pid 1077 (ENDED) |
+|   zygote15 death: t=1888 oom pid 1860 (ENDED) |
+|   zygote15 death: t=2465 rescue pid 1026 (RESCUE) |
+|   zygote15 death: t=2467 exit pid 1026 (ENDED) |
+|   zygote15 death: t=2482 exit pid 3970 (ENDED) |
+| zygote16 | 229460 kB | 18 (+0 extra) | 18 over 10 s: org.laptop.sugar.ReadActivity: open=13 at t=679, took 44.5 s | t=1289 rescue pid 1110 (open=13) | screen silent 92 s at t=1802 | data 227772 kB / uses 79728 kB (avail 2380, swap_free 0) | 227792 kB = 99% of 229460 kB, at t=1377 | 1 (first at t=2268) |
+|   zygote16 death: t=409 exit pid 1518 (ENDED) |
+|   zygote16 death: t=1289 rescue pid 1110 (RESCUE) |
+|   zygote16 death: t=1291 exit pid 1110 (ENDED) |
+|   zygote16 death: t=1802 rescue pid 1887 (RESCUE) |
+|   zygote16 death: t=1804 exit pid 1887 (ENDED) |
+|   zygote16 death: t=1930 exit pid 3292 (ENDED) |
+|   zygote16 death: t=2269 oom pid 1024 (ENDED) |
+|   zygote16 death: t=2284 exit pid 3715 (ENDED) |
+| zygote17 | 229460 kB | 6 (+0 extra) | 2 over 10 s: org.laptop.sugar.ReadActivity: open=6 at t=305, took 17.6 s | t=303 oom pid 1246 (open=6) | screen silent 7 s at t=300 | data 197936 kB / uses 74680 kB (avail 95736, swap_free 30368) | 228228 kB = 99% of 229460 kB, at t=298 | 1 (first at t=300) |
+|   zygote17 death: t=303 oom pid 1246 (ENDED) |

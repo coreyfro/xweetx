@@ -1,0 +1,28 @@
+| run | zram disksize | apps opened | first >10 s visit, not TB first draw | first memory death | longest silence | zram data/uses at death | fullest zram | OOM kills |
+|---|---|---|---|---|---|---|---|---|
+| zygote9 | 229428 kB | 17 (+0 extra) | 16 over 10 s: org.laptop.AbiWordActivity: open=13 at t=794, took 180.0 s | t=1251 oom pid 1163 (open=13) | screen silent 92 s at t=2489 | data 192292 kB / uses 80492 kB (avail 25016, swap_free 35424) | 227720 kB = 99% of 229428 kB, at t=1371 | 2 (first at t=1249) |
+|   zygote9 death: t=399 exit pid 1554 (ENDED) |
+|   zygote9 death: t=618 exit pid 1939 (ENDED) |
+|   zygote9 death: t=1251 oom pid 1163 (ENDED) |
+|   zygote9 death: t=1332 exit pid 2843 (ENDED) |
+|   zygote9 death: t=1860 oom pid 1889 (ENDED) |
+|   zygote9 death: t=2488 rescue pid 1629 (RESCUE) |
+|   zygote9 death: t=2490 exit pid 1629 (ENDED) |
+| zygote10 | 229428 kB | 18 (+0 extra) | 17 over 10 s: org.laptop.AbiWordActivity: open=13 at t=749, took 146.9 s | t=743 rescue pid 1078 (open=13) | screen silent 93 s at t=745 | data 227592 kB / uses 80708 kB (avail 2784, swap_free 120) | 227712 kB = 99% of 229428 kB, at t=643 | 1 (first at t=1469) |
+|   zygote10 death: t=402 exit pid 1486 (ENDED) |
+|   zygote10 death: t=743 rescue pid 1078 (RESCUE) |
+|   zygote10 death: t=744 exit pid 1078 (ENDED) |
+|   zygote10 death: t=1470 oom pid 1805 (ENDED) |
+|   zygote10 death: t=2395 rescue pid 1041 (RESCUE) |
+|   zygote10 death: t=2397 exit pid 1041 (ENDED) |
+|   zygote10 death: t=2412 exit pid 3963 (ENDED) |
+| zygote11 | 229428 kB | 12 (+0 extra) | 1 over 10 s: none | t=419 oom pid 1036 (open=10) | screen silent 1 s at t=321 | data 95052 kB / uses 53484 kB (avail 54816, swap_free 133156) | 175084 kB = 76% of 229428 kB, at t=390 | 3 (first at t=417) |
+|   zygote11 death: t=398 exit pid 1476 (ENDED) |
+|   zygote11 death: t=419 oom pid 1036 (ENDED) |
+|   zygote11 death: t=419 oom pid 1087 (ENDED) |
+|   zygote11 death: t=509 oom pid 957 (ENDED) |
+| zygote12 | 229428 kB | 14 (+0 extra) | 1 over 10 s: none | t=451 oom pid 1081 (open=9) | none over 1 s | data 111084 kB / uses 56128 kB (avail 28944, swap_free 117056) | 220056 kB = 95% of 229428 kB, at t=616 | 3 (first at t=448) |
+|   zygote12 death: t=409 exit pid 1482 (ENDED) |
+|   zygote12 death: t=451 oom pid 1081 (ENDED) |
+|   zygote12 death: t=622 oom pid 1787 (ENDED) |
+|   zygote12 death: t=688 oom pid 1680 (ENDED) |

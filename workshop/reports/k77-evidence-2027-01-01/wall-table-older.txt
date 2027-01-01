@@ -1,0 +1,25 @@
+| run | zram disksize | apps opened | first >10 s visit, not TB first draw | first memory death | longest silence | zram data/uses at death | fullest zram | OOM kills |
+|---|---|---|---|---|---|---|---|---|
+| zygote4 | 114728 kB | 11 (+0 extra) | 13 over 10 s: org.laptop.AbiWordActivity: open=9 at t=396, took 19.0 s | t=1009 rescue pid 1070 (open=9) | screen silent 92 s at t=1736 | data 83452 kB / uses 37448 kB (avail 13728, swap_free 30504) | 113932 kB = 99% of 114728 kB, at t=265 | 2 (first at t=2182) |
+|   zygote4 death: t=1009 rescue pid 1070 (RESCUE) |
+|   zygote4 death: t=1012 exit pid 1070 (ENDED) |
+|   zygote4 death: t=1021 exit pid 1633 (ENDED) |
+|   zygote4 death: t=1736 rescue pid 1831 (RESCUE) |
+|   zygote4 death: t=1738 exit pid 1831 (ENDED) |
+|   zygote4 death: t=2185 oom pid 968 (ENDED) |
+| zygote5 | 114728 kB | 13 (+0 extra) | 15 over 10 s: org.laptop.Oficina: open=9 at t=405, took 31.1 s | t=940 oom pid 1060 (open=8) | screen silent 21 s at t=1428 | data 78952 kB / uses 37328 kB (avail 17884, swap_free 34996) | 113928 kB = 99% of 114728 kB, at t=249 | 4 (first at t=939) |
+|   zygote5 death: t=940 oom pid 1060 (ENDED) |
+|   zygote5 death: t=952 exit pid 1976 (ENDED) |
+|   zygote5 death: t=1093 oom pid 1009 (ENDED) |
+|   zygote5 death: t=1195 exit pid 2574 (ENDED) |
+|   zygote5 death: t=1570 oom pid 2340 (ENDED) |
+|   zygote5 death: t=1603 oom pid 2479 (ENDED) |
+| run | zram disksize | apps opened | first >10 s visit, not TB first draw | first memory death | longest silence | zram data/uses at death | fullest zram | OOM kills |
+|---|---|---|---|---|---|---|---|---|
+| zygote8 | 114728 kB | 13 (+0 extra) | 5 over 10 s: org.laptop.AbiWordActivity: open=11 at t=886, took 180.0 s | t=572 oom pid 1069 (open=8) | screen silent 91 s at t=885 | data 79228 kB / uses 36036 kB (avail 18860, swap_free 34668) | 113920 kB = 99% of 114728 kB, at t=257 | 3 (first at t=572) |
+|   zygote8 death: t=572 oom pid 1069 (ENDED) |
+|   zygote8 death: t=581 exit pid 1509 (ENDED) |
+|   zygote8 death: t=885 rescue pid 967 (RESCUE) |
+|   zygote8 death: t=887 exit pid 967 (ENDED) |
+|   zygote8 death: t=1088 oom pid 1033 (ENDED) |
+|   zygote8 death: t=1145 oom pid 2032 (ENDED) |
