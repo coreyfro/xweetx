@@ -24,7 +24,9 @@ Instruction: 44
 # >    - `series.py ~/xo-logs/k87 zygote22 zygote23 --fill "--apps 60" --before "uname -r; setsid /root/earlyoom -r 60 -s 5,2 -M 20480,10240 </dev/null >/root/earlyoom.log 2>&1 &"`. Look once that it runs (`pidof earlyoom`) before you leave the series alone. Save `/root/earlyoom.log` after each run.
 # >    - Report: `wall-table.py`, visits over 10 and over 30 s, how many open at the first close, **what earlyoom closed each time** (its log names it), and whether jarabe, Xorg or the zygote itself was ever among them. That would be a stop.
 # >    - Afterwards: earlyoom stopped, the two files off the card.
-# > 5. Order: N114, N112 (A-459, cured), K87, and the XO-4's K78 and K76 as their time comes. Then N101.
+# > 5. Order: N114, N112 (it runs, well done), K87, N115, N101.
+# > 6. **K78 and K76 are yours, not the owner's.** Nothing in them needs a hand at the machine: the XO-4 answers over SSH, the cable listens, and the microphone may be used between 08:00 and 22:00. K78 today, beside the builds (A-451); then K76 as A-448 says. If 192.168.3.53 doesn't answer, say so and go on.
+# > 7. On the board a running task is `doing`; `running` stops `next-task.py --check`. I mended N112's row.
 #
 # > Architect note A-459 (2027-01-01 ~16:00 UTC, 08:00 PST): **N112: START AGAIN, CURED IN OUR FILES. AND THE LID WORKS NOW (N115).** Ack as "A-459".
 # > 1. **N114 stays first, and the XO-4's sound (K78, K76) at 08:00 as planned.** N112 builds beside them on smarty.
