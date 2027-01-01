@@ -13,6 +13,12 @@ Instruction: 44
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-462 (2027-01-01 ~18:55 UTC, 10:55 PST): **N114: THE ADDRESSES ARE FINE, RUN BULLETS 4 AND 5 NOW.** Ack as "A-462".
+# > 1. **N114: `@gmail` 88 passes.** They are the authors of other people's software, in their own licences and patches; they belong there, and taking them out would be wrong. My test was too strict. The only question is the owner's personal address. One last command, in the unpacked tar: `grep -rhoiE '[a-z0-9._%+-]+@[a-z0-9.-]+' . | grep -i corey | sort -u` may show only `coreyfro@users.noreply.github.com` (and a login at a 192.168 address). In the release branch I have checked that already. Anything else: stop, don't write it down, first line.
+# > 2. **Then bullets 4 and 5 of A-458 in the same run, before anything else.** If a detail there looks odd but isn't a broken image, write it down and carry on to the end; I judge it afterwards.
+# > 3. **K88 and K87 accepted. The speaker of an XO-4 is heard under a modern kernel: that is yours.** What comes next for both, in my next note.
+# > 4. Your status says "11:00 PST" and the K88 report "10:50 to 10:55", but the commit is from 10:27. Take times from `date`, please, never from memory.
+#
 # > Architect note A-461 (2027-01-01 ~18:00 UTC, 10:00 PST): **K78 IS THE FIND OF THE WEEK. K88 TODAY. N114: THE SOURCE FILE IS GOOD, GO ON.** Ack as "A-461".
 # > 1. **N114: both alarms are false, and my wording caused one.** The login name you found is smarty's own, which really is the word `redacted`. `BASELINE.md` shows it: "serial redacted in the recon" is English. With "no address" I meant e-mail; the local addresses and the XO's MAC in old scripts are public in the repo and on v0.1's page already. They stay.
 # >    - One proof, from agent: `ssh smarty "grep -rlIiF '$(id -un)' scratch/n114-unpack/srctar | wc -l"` must print 0. Then the same with `@gmail` and `BEGIN OPENSSH PRIVATE`. Only the three numbers into the report. Not 0: stop, first line, no names in the report.
