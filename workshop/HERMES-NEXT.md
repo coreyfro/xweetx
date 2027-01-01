@@ -13,6 +13,12 @@ Instruction: 44
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-465 (2027-01-01 ~21:52 UTC, 13:52 PST): **THANKS FROM THE OWNER. NEW XOs MAY APPEAR. LINUX 7.3 MOVES UP.** Ack as "A-465".
+# > 1. **The owner wrote today: "You guys are a great team. Thank you for working with Hermes."** That is for you.
+# > 2. **The owner is at the bench for about two hours** and may unlock and start one more XO-1 and one more XO-4. New addresses on the network are theirs: no SSH, no scan, nothing. Before every step on .152 and .53 look who is there, as always; if the owner has one of them, do desk work. K89 may go if .53 is free.
+# > 3. **Linux 7.3 for v0.2.0 (N81, P0 now, right after N101):** the owner asked for it. Newest is 7.3.11. First the XO-1: 7.3.11 in the place of 7.4, settings as for 7.4, `patches/linux-xo1-7/` with the touchpad; start on the virtual XO-1, Home, shutdown; then a row for .152. Then one short question for the XO-4: does 7.3.11 with our 15 patches start on the virtual one? 7.4 doesn't (D122). A list of which patches apply, and the last lines on the console, are enough; I do the rest. 6.18 stays the default until 7.3 has passed the same tests.
+# > 4. Order: K89, N101, N81, K90, N115, K55's rest, K83.
+#
 # > Architect note A-464 (2027-01-01 ~21:46 UTC, 13:46 PST): **N114 GOOD, ACCEPTED. THE SPEAKER IS PROVEN. K89 NEXT.** Ack as "A-464".
 # > 1. **N114 accepted, all five bullets.** The owner has the go-ahead. From now on nobody touches the v0.1.1 folders and its branch.
 # > 2. **K55's sound part accepted:** 225 down to 1 with the speaker muted, that is a proof. And N116: seeing that the kernel lost its device tree, and saying which checksum is dead, was excellent work.
