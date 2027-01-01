@@ -1,0 +1,557 @@
+xo4: first read  d428286c = 00000003 pc 090728f8
+xo4: first write d4051024 = 0818f33c
+xo4: first write d4015024 = 00000013
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+xo4: first write d4282868 = 0000001b
+xo4: first write d4292c00 = 021117c0
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+xo4: first write d4015058 = 00000007
+xo4: EC command 19 (00 00 00 00 00) -> 2 bytes
+xo4: first write d4282854 = 00000400
+xo4: first write d428285c = 00000009
+xo4: first read  d4282900 = 00000000 pc fda04e34
+xo4: first write d4282900 = 00000000
+xo4: first write d4207004 = 0000daf0
+xo4: first write d4207064 = 00003000
+xo4: first write d4207008 = 00001433
+xo4: first write d4207010 = 00000588
+xo4: first write d4207014 = 000007c4
+xo4: first write d4207018 = 00000eff
+xo4: first write d4207020 = 0000aaa1
+xo4: first read  d4207034 = 00000000 pc fda04e34
+xo4: first write d4207034 = 00005000
+xo4: first read  d420705c = 00000000 pc fda04e34
+xo4: first write d420705c = 00000008
+xo4: first read  d4015008 = 00000000 pc fda04e34
+xo4: first write d4015008 = 00000003
+xo4: first write d4031010 = 00004060
+xo4: first write d4031020 = 00000000
+xo4: first read  d4031030 = 00000000 pc fda04e34
+xo4: first write d4031030 = 0000000c
+xo4: first write d4031008 = 000000d0
+xo4: first read  d4031018 = 00000040 pc fda04e34
+xo4: first write d4031018 = 00000040
+xo4: first read  d4050038 = 00000000 pc fda04e34
+xo4: first write d4050038 = 00000001
+xo4: EC command 08 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 4a (00 00 00 00 00) -> 16 bytes
+xo4: EC command 53 (00 00 00 00 00) -> 16 bytes
+xo4: EC command 54 (00 00 00 00 00) -> 16 bytes
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+xo4: first write d4015090 = 00000007
+xo4: first write d4015098 = 00000007
+xo4: first write d401509c = 00000007
+xo4: first write d40150a0 = 00000007
+xo4: first read  d403b000 = 00000000 pc fda04e34
+xo4: first write d403b000 = 00000000
+xo4: first read  d403b004 = 00000000 pc fda04e34
+xo4: first write d403b004 = 08000000
+xo4: first read  d403b008 = 00000000 pc fda04e34
+xo4: first write d403b008 = 08000000
+xo4: first read  d4015080 = 00000000 pc fda04e34
+xo4: first write d4015080 = 00000003
+xo4: first write d4034010 = 00004060
+xo4: first write d4034020 = 00000000
+xo4: first read  d4034030 = 00000000 pc fda04e34
+xo4: first write d4034030 = 0000000c
+xo4: first read  d4034028 = 00000000 pc fda04e34
+xo4: first write d4034028 = 00000204
+xo4: first write d4034008 = 0000003a
+xo4: first read  d4034018 = 00000442 pc fda04e34
+xo4: first write d4034018 = 00000400
+xo4: first read  d42900c8 = 00000000 pc fda04e34
+xo4: first write d4290040 = 0000ff00
+xo4: first read  d4050008 = 00000000 pc fda04e34
+xo4: first read  d4282804 = 00000000 pc fda04e34
+xo4: first write d428284c = 00000708
+xo4: first write d420b190 = 00000000
+xo4: first write d420b0f4 = 7fc00000
+xo4: first write d420b0f8 = 00000000
+xo4: first write d420b0fc = 00000960
+xo4: first write d420b104 = 038404b0
+xo4: first write d420b108 = 038404b0
+xo4: first write d420b118 = 038404b0
+xo4: first write d420b114 = 039004e8
+xo4: first write d420b11c = 0018001a
+xo4: first write d420b120 = 00050004
+xo4: first write d420b194 = 2000ff00
+xo4: first write d420b1b8 = 2000000d
+xo4: first write d420b13c = 01330133
+xo4: first write d420b1a8 = 20001102
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+xo4: first write d4282a04 = 20000062
+xo4: first read  d4282950 = 00000000 pc fda04e34
+xo4: first write d4282950 = 04000000
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+xo4: EC command 4a (00 00 00 00 00) -> 16 bytes
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+xo4: first read  d4015010 = 00000000 pc fda04e34
+xo4: first write d4015010 = 00000003
+xo4: first write d4033010 = 00004060
+xo4: first write d4033020 = 00000000
+xo4: first read  d4033030 = 00000000 pc fda04e34
+xo4: first write d4033030 = 0000000c
+xo4: first write d4282110 = 00000000
+xo4: first read  d428203c = 00000000 pc fda04e34
+xo4: first write d428203c = 00000020
+xo4: first read  d42828e8 = 00000000 pc fda04e34
+xo4: first write d42828e8 = 0000001b
+xo4: first read  d401e21c = 00000000 pc fda04e34
+xo4: first write d401e21c = 00000001
+xo4: first read  d401e218 = 00000000 pc fda04e34
+xo4: first write d401e218 = 00000001
+xo4: first read  d401e214 = 00000000 pc fda04e34
+xo4: first write d401e214 = 00000001
+xo4: first read  d401e200 = 00000000 pc fda04e34
+xo4: first write d401e200 = 00000001
+xo4: first read  d401e210 = 00000000 pc fda04e34
+xo4: first write d401e210 = 00000001
+xo4: first read  d401e20c = 00000000 pc fda04e34
+xo4: first write d401e20c = 00000001
+xo4: first read  d401e208 = 00000000 pc fda04e34
+xo4: first write d401e208 = 00000001
+xo4: first read  d401e204 = 00000000 pc fda04e34
+xo4: first write d401e204 = 00000001
+xo4: first read  d401e228 = 00000000 pc fda04e34
+xo4: first write d401e228 = 00000001
+xo4: first read  d401e22c = 00000000 pc fda04e34
+xo4: first write d401e22c = 00000001
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+xo4: first write d428290c = 00000200
+xo4: first read  d4282a40 = 00000000 pc fda04e34
+xo4: first write d4282a40 = 00000001
+xo4: first read  d4282964 = 00000000 pc fda04e34
+xo4: first write d4282964 = 00000001
+xo4: first read  d42829e4 = 00000000 pc fda04e34
+xo4: first write d42829e4 = 00000010
+xo4: first read  d4015004 = 00000000 pc fda04e34
+xo4: first write d4015004 = 00000003
+xo4: first write d4011010 = 00004060
+xo4: first write d4011020 = 00000000
+xo4: first read  d4011030 = 00000000 pc fda04e34
+xo4: first write d4011030 = 0000000c
+xo4: first write d4011008 = 00000034
+xo4: first read  d4011018 = 00000442 pc fda04e34
+xo4: first write d4011018 = 00000400
+ehci: write to CTRLDSSEGMENT while 64-bit addressing capability is disabled
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+xo4: first write d4282850 = 00000000
+xo4: first write d42829fc = 00000000
+xo4: first write d4282828 = 0000003f
+xo4: first write d420a088 = 60000002
+xo4: first read  d420a040 = 00000000 pc fda04e34
+xo4: first write d420a040 = 00000000
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+xo4: display FROZEN (keeps the last picture) at 2209 ms
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+xo4: first read  d4280108 = 00000000 pc fda04e5c
+xo4: first write d4280108 = 3f000000
+xo4: display live (shows what the computer draws) at 5170 ms
+M25P80: Read id (command 0x90/0xAB) is not supported by device
+xo4: first read  d401e010 = 00000000 pc fda04e34
+xo4: first write d401e010 = 00000000
+xo4: first write d4282c94 = e0000000
+xo4: first write d4282c9c = ffffe001
+xo4: first write d4282c24 = 00000000
+xo4: second core released
+gic_dist_writeb: Bad offset 384
+gic_dist_writeb: Bad offset 385
+gic_dist_writeb: Bad offset 386
+gic_dist_writeb: Bad offset 387
+gic_dist_writeb: Bad offset 388
+gic_dist_writeb: Bad offset 389
+gic_dist_writeb: Bad offset 38a
+gic_dist_writeb: Bad offset 38b
+gic_dist_writeb: Bad offset 38c
+gic_dist_writeb: Bad offset 38d
+gic_dist_writeb: Bad offset 38e
+gic_dist_writeb: Bad offset 38f
+gic_dist_writeb: Bad offset 380
+gic_dist_writeb: Bad offset 381
+gic_dist_writeb: Bad offset 382
+gic_dist_writeb: Bad offset 383
+l2x0_priv_read: Bad offset 820
+l2x0_priv_write: Bad offset 820
+l2x0_priv_write: Bad offset 900
+l2x0_priv_write: Bad offset 904
+l2x0_priv_write: Bad offset 908
+l2x0_priv_write: Bad offset 90c
+l2x0_priv_write: Bad offset 910
+l2x0_priv_write: Bad offset 914
+l2x0_priv_write: Bad offset 918
+l2x0_priv_write: Bad offset 91c
+l2x0_priv_write: Bad offset 920
+l2x0_priv_write: Bad offset 924
+l2x0_priv_write: Bad offset 928
+l2x0_priv_write: Bad offset 92c
+l2x0_priv_write: Bad offset 930
+l2x0_priv_write: Bad offset 934
+l2x0_priv_write: Bad offset 938
+l2x0_priv_write: Bad offset 93c
+l2x0_priv_read: Bad offset 820
+xo4: first read  d4050034 = 00000000 pc 804ca530
+xo4: first read  d4050068 = 00000000 pc 804ca530
+xo4: first read  d4050050 = 00000000 pc 804ca530
+xo4: first read  d4050014 = 00000000 pc 804c8c1c
+xo4: first write d4050014 = 1fbd0600
+xo4: first read  d4050040 = 00000000 pc 804c8c1c
+xo4: first write d4050040 = d0ffe124
+xo4: first read  d4050044 = 00000000 pc 804c8c1c
+xo4: first write d4050044 = d0ffe124
+xo4: first read  d401502c = 00000000 pc 804c6978
+xo4: first read  d4015030 = 00000000 pc 804c6978
+xo4: first read  d4015034 = 00000000 pc 804c6978
+xo4: first read  d4015088 = 00000000 pc 804c6978
+xo4: first read  d4015050 = 00000000 pc 804c6978
+xo4: first read  d4015054 = 00000000 pc 804c6978
+xo4: first read  d401505c = 00000000 pc 804c6978
+xo4: first read  d42828f4 = 00000000 pc 804c9160
+xo4: first read  d4282910 = 00000000 pc 804c6978
+xo4: first read  d42828cc = 00000000 pc 804c6978
+xo4: first read  d4011000 = 00000000 pc 8066ae18
+xo4: first read  d4282170 = 00000000 pc 8048c250
+xo4: first write d4282170 = 00000000
+xo4: first read  d4031000 = 00000000 pc 8066ae18
+xo4: first write d4033018 = 000007ff
+xo4: first read  d4034000 = 00000000 pc 8066ae18
+xo4: first read  d4015038 = 00000000 pc 804c9d68
+xo4: first write d4015038 = 00000003
+xo4: first write d4015034 = 00000003
+xo4: first read  d4282158 = 00000010 pc 8048c35c
+xo4: first read  d42900c4 = 00000000 pc 8063fa5c
+xo4: first read  d428211c = 00000000 pc 8048c250
+xo4: first write d428211c = 00000000
+xo4: EC command 08 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 38 (02 00 ff ff 00) -> 0 bytes
+xo4: EC command 08 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: first read  d4282858 = 00000000 pc 804c9d68
+xo4: first write d4282858 = 0000001b
+xo4: first read  d4280908 = 00000000 pc 806999bc
+xo4: first write d4280908 = 3f000000
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 1f (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: first read  d428010c = 00000000 pc 80699a24
+xo4: first write d428010c = 00020000
+xo4: first read  d4280100 = 00000000 pc 80699a4c
+xo4: first write d4280100 = 00000040
+xo4: first read  d428090c = 00000000 pc 80699a24
+xo4: first write d428090c = 00020000
+xo4: first read  d4280900 = 00000000 pc 80699a4c
+xo4: first write d4280900 = 00000040
+SD: Optional CMD52 not implemented
+SD: Optional CMD52 not implemented
+SD: Optional CMD5 not implemented
+SD: Optional CMD5 not implemented
+SD: Optional CMD5 not implemented
+SD: Optional CMD5 not implemented
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 13 (00 00 00 00 00) -> 2 bytes
+xo4: first write d4033008 = 000000a0
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 1f (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 1f (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 10 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 17 (00 00 00 00 00) -> 8 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 11 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 10 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 13 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 10 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 17 (00 00 00 00 00) -> 8 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 11 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 10 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 13 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 10 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 17 (00 00 00 00 00) -> 8 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 11 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 10 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 13 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 10 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 17 (00 00 00 00 00) -> 8 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 11 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 10 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 13 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 10 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 17 (00 00 00 00 00) -> 8 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 11 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 10 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 13 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 10 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 17 (00 00 00 00 00) -> 8 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 11 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 10 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 13 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 10 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 17 (00 00 00 00 00) -> 8 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 18 (01 00 5f 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 11 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 10 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 16 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 15 (00 00 00 00 00) -> 1 bytes
+xo4: EC command 13 (00 00 00 00 00) -> 2 bytes
+xo4: EC command 4c (00 00 00 00 00) -> 0 bytes

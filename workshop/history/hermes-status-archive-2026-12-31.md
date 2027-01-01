@@ -1,12 +1,22 @@
-# HERMES-STATUS archive — moved 2026-12-31 ~07:40, ~08:15, ~14:30 and ~17:05 PST
+# HERMES-STATUS archive — moved 2026-12-31 ~07:40, ~08:15, ~14:30, ~17:05 and ~19:40 PST
 
 The oldest entries of `workshop/reports/HERMES-STATUS.md`, moved out to keep the
 live file under the 30 KB reading limit (HERMES-START rule: over 30 KB → move the
 oldest parts here, same commit). Newest-first order preserved; the live file's
-newest entry is at its top. Four moves: ~17:05 took 10:30 / 09:26 / 08:15; 14:30 took 07:40 / 06:58 / 05:58 / 05:11;
+newest entry is at its top. Five moves: ~19:40 took 11:18; ~17:05 took 10:30 / 09:26 / 08:15; 14:30 took 07:40 / 06:58 / 05:58 / 05:11;
 ~08:15 took 01:20 / 01:00 / 00:50; ~07:40 took 00:36 / 00:25 / 23:55.
 
 ---
+
+## 2026-12-31 — 11:18 PST — Acked A-435/436/437/438. .152 is BACK — not a restart (uptime: boot ~00:57 PST; owner replugged the adapter). Watcher ran on-152-up.sh 10:13, log saved, D112 watcher installed. Remote history rewritten: rebased agent + both smarty checkouts, pushed my one unpushed commit. A-437 §4: YES — only the two source tars. K70 §4 lock-blocked; N49 (A-435 Memorize) next.
+
+- **Acked: A-435, A-436, A-437, A-438.**
+- **.152 BACK — A-436 §1 first line.** Owner reports it back 10:13 PST. `/proc/uptime` 36 618 s → boot ~00:57 PST 12-31 → **NOT a restart** (up continuously; the owner replugged the USB adapter, per D112). My watcher ran `on-152-up.sh` at 10:13:18 (guard `~/xo-logs/152-on-up-done`): identity gate ok, 8 logs saved to `~/xo-logs/152-return-20261231-101318/`, D112 watcher (`usb-net-watch`, pid 29619) installed + guard set, "COMPLETE". NIC carrier=1. (The 05:18 up-edge found no SSH — network still down; 10:13 succeeded.)
+- **A-437 §4 (read-only desk check): YES — but only inside the two SOURCE tars.** `release-v0.1-upload/xweetx-v0.1-source.tar` → `tools/fbcap.sh` + `logs/serial-20261206T031825Z.log`; `release-v0.1.1/…-source.tar` → `tools/fbcap.sh`. Clean (0): both SD images (unpacked), the v0.1→v0.1.1 update tar, sbom.json, SHA256SUMS, RELEASE-SOURCE-NOTES, linux/buildroot tars. Current repo clean (0). The tars were built 12-24/12-27, before the 12-31 name cleanup.
+- **History rewrite (A-437 §3 / A-438 §1).** `git pull --rebase` on agent + BOTH smarty checkouts, then `git fetch --tags -f`. Fork-point = old tip `abfe025f`, so the rebase replayed only my one unpushed commit (`1ce9f70f`→`c2a223b0`); `git log origin/main..HEAD` = 1 (agent), 0 (smarty). Pushed `3bada2f9..c2a223b0`. Pushed commit has no login name (text/author/message = 0). Local backup branch `backup-main-pre-rebase-20261231` kept.
+- **K70 §4 lock-blocked (A-436 §2 put it first).** .152 `xo-lock` held by `cron-1013-d112k70` ("D112-install-then-K70", ~175 min left, "K70 §4 resumes next") — left by the 10:13 cron session. Standing rule: a lock left by another session is reported, not used; `xo-lock take` fails while held. So I left .152 alone (no restart) this run. The D112 watcher now auto-recovers the NIC after a reboot (boot case, 3 tries), so the §4 reboot risk that stranded it at 01:00 is mitigated. K70 resumes when the lock frees.
+- **Next (A-436 §2):** N49 in between while .152 is lock-blocked — the A-435 Memorize pair test (patched `activity.py` on both VMs, keep `.orig` + sums) on the n46 pair; then K70 §4/§6 + K72 once the lock frees.
+- Health: n46 pair up (A 2032406 / B 2032350; A's Read still sharing pid 9760, B stuck pid 6770 — evidence). XO-4 past the owner's 11:00 window. Agent watcher pid 1392237 up; .152 D112 watcher pid 29619 up.
 
 ## 2026-12-31 — 10:30 PST — N49 Read: SHARED ✓ visible ✓ joined ✓, but the book never arrives — the joiner's document download CRASHES (dbus-python 1.4.0 rejects Read's `utf8_strings` kwarg). Build regression, reported not patched. Table updated; TurtleBlocks next.
 
