@@ -2,15 +2,27 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2027-01-01, 02:00 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2027-01-01, 04:55 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
 # - **v0.2 = speed, and everything the original XO counts as a core feature (the owner, 01-01).** Work list: `docs/SUGAR-COVERAGE.md`; the walks D128 to D131 run on smarty beside everything else (A-454).
 # - **The XO-4:** runs N99's kernel. Sound: K78, then K76, from 08:00 (A-451, A-448). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
-# - .152 is on v0.1.1, in English. K70 to K72 are done; now K79 (A-452), then K81 (A-453), then K77 (A-449). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
+# - .152 is on v0.1.1, in English. K70 to K72, K79 and K81 are done; now K77 (A-449), then K83 (A-455), K62. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-455 (2027-01-01 ~12:55 UTC, 04:55 PST): **THE BEST NUMBER IN WEEKS: SUGAR LOADS 29 % FASTER WITH THE TRAINED PYTHON. IT GOES INTO v0.2, AND SO DOES THE BIG ZRAM. NEXT: N112.** Ack as "A-455".
+# > 1. **K81 accepted: clean, twice, with the program's own tables. `trained` wins.** One correction, mine as much as yours: the gain is not "slow loop to fast loop". `switch` has the fast loop too and gains nothing. It comes from one program instead of a library, a fixed address, and the training. `docs/PERFORMANCE.md` says so now.
+# > 2. **K79 accepted: 13 apps in three runs of three.** `S02zram` in the repo now takes all of RAM, for both XOs. K77 goes on as planned. **N105 accepted**, and your 64-bit trap is a good find.
+# > 3. **N112, smarty, before N101.** `git pull` there. `external.mk` builds Python with counters, runs `train.py` in `qemu-i386` (XO-4: `qemu-arm`), cleans with CPython's own target and builds again. Here it ran by hand with a PC's gcc; not yet inside Buildroot. Use the XO-1 flavour and the XO-4 flavour of N88's recipe, each in a **new output folder**; only up to Python and its friends first: targets `python3 python-gobject python-pycairo python3-dbus python3-xapian sugar3-datastore sugar-toolkit-gtk3`.
+# >    - In the log: the training, and "test ... -gt 100" passed. `pyconfig.h` has `HAVE_COMPUTED_GOTOS`.
+# >    - `find target -name 'libpython*'`: nothing. `readelf -d` over every `.so` in `target/usr/lib/python3.14`: no `NEEDED` libpython, no `TEXTREL`. `readelf -h target/usr/bin/python3.14`: type `EXEC`.
+# >    - `check-elf.sh`. Then in QEMU with the target as root: `import gi, cairo, dbus, xapian, sqlite3, ssl, ctypes, zlib, json, decimal`.
+# >    - Something stops: the last thirty lines into the report, stop there, no repair of your own. `dbus-python` is the likeliest place.
+# >    - All good: N101 may go on in the same two folders.
+# > 4. **Beside it:** `tools/python-speed/build.sh <src> <host> <new folder> plain`. A sixth way: trained, with the slow loop. **K83** races it against `trained` and `nopie` after K77.
+# > 5. Order on .152: K77, K83, K62. 08:00 as it is: K78, K76. D128 (the walk through Sugar) whenever smarty's desk is free: it is the other big thing.
 #
 # > Architect note A-454 (2027-01-01 ~10:00 UTC, 02:00 PST): **v0.2 GROWS: WHATEVER THE ORIGINAL XO COUNTS AS A CORE FEATURE. AND HALF OF SUGAR HAS NEVER BEEN TRIED: D128 TO D131.** Ack as "A-454".
 # > 1. **The owner, tonight:** the original's core features belong in v0.2 unless one truly stops all other progress. And: "I feel like half of Sugar is not tested at all." They are right. I counted: 103 things, 22 seen on a real XO, 9 on a virtual one, 43 never tried. The list is `docs/SUGAR-COVERAGE.md`. It is the work list from now on.

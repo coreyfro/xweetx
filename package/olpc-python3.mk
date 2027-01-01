@@ -16,6 +16,10 @@ OLPC_PY3_INCLUDES = -I$(STAGING_DIR)/usr/include/python$(PYTHON3_VERSION_MAJOR)
 #   and (for the shell) the `$PYTHON -m em` empy check;
 # - the am_cv_python_* cache variables keep the install paths on target paths
 #   instead of the build host's sys.prefix;
+# - PYTHON_LIBS: there is no libpython (external.mk). A module finds Python's
+#   functions in the program that loads it. Configure scripts still try to
+#   link a small program against Python (dbus-python), so this says "don't
+#   ask where they are"; empty would make them look for a libpython;
 # - CPPFLAGS puts the XO's headers ahead of the host's: AM_CHECK_PYTHON_HEADERS
 #   test-preprocesses <Python.h> with CPPFLAGS first, and without this the
 #   32-bit XO-1 compiler stops on the 64-bit host's pyconfig.h LONG_BIT assert
@@ -23,7 +27,7 @@ OLPC_PY3_INCLUDES = -I$(STAGING_DIR)/usr/include/python$(PYTHON3_VERSION_MAJOR)
 OLPC_PY3_AUTOTOOLS_CONF_ENV = \
 	PYTHON=$(HOST_DIR)/bin/python3 \
 	PYTHON_INCLUDES="$(OLPC_PY3_INCLUDES)" \
-	PYTHON_LIBS="-L$(STAGING_DIR)/usr/lib -lpython$(PYTHON3_VERSION_MAJOR)" \
+	PYTHON_LIBS="-Wl,--unresolved-symbols=ignore-in-object-files" \
 	am_cv_python_platform=linux \
 	am_cv_python_pythondir=$(OLPC_PY3_SITE_PACKAGES) \
 	am_cv_python_pyexecdir=$(OLPC_PY3_SITE_PACKAGES) \

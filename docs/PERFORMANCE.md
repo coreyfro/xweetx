@@ -20,14 +20,17 @@ How to read the numbers:
 | Opening an activity | 13.6 s | **about 7.5 s** | real | v0.2 |
 | Opening a fifth activity, memory nearly full | 274 s | **61 s** | real | v0.2 |
 | Activities open before the trouble starts | 7 | **9** | real, 2 runs each | v0.2 |
-| The same, with more compressed memory | 9 | **13** | real, one run | being repeated |
+| The same, with more compressed memory | 9 | **13** | real, 3 runs each | v0.2 |
+| Python loads Sugar's own modules | 6.45 s | **4.6 s** | real, 2 times 5 rounds | v0.2 |
+| Python loops, text, objects | 1 | **about 1.7 times as fast** | real, the same | v0.2 |
 | When memory runs out | once, the whole screen was gone | **one activity closes, Sugar stays** (7 of 7) | real | v0.2 |
 | Raw drawing speed | 1 | **2 times** | real | v0.1 |
 | Memory in use, idle at Home, against the original 8.2 | 93 MB | **67 MB** | real | v0.1 |
-| Start Python, against the original | 0.11 s (8.2), 0.37 s (11.3) | 0.41 s: **slower** | real | not cured |
+| Start Python, against the original | 0.11 s (8.2), 0.37 s (11.3) | 0.41 s, **0.29 s in v0.2** | real | better than 11.3, not than 8.2 |
 | From a restart to Home | | **96 s: hardly touched yet** (v0.1, K19) | real | open |
 
-The big win so far is opening activities. The big thing left is the start of the laptop.
+The big wins so far are opening activities and a faster Python. The big thing left is the start of the laptop: what the new
+Python does for it is measured with the next image.
 
 ## 2. Gains
 
@@ -63,14 +66,36 @@ Linux squeezes memory that isn't in use right now. Our data shrinks to less than
 |---|---|---|---|
 | half of the memory (v0.1) | 9 open | 8 | 3 |
 | three quarters | 12 open | 11 | 1 |
-| all of it | 13 open | 12 | 1 |
+| all of it (**v0.2**) | 13 open | 11 to 12 | 3 |
 
-Report K71. K79 repeats the last line and tries the worst case (data that doesn't shrink) before we keep it.
+Reports K71 and K79. With data that doesn't shrink, the worst case, it is as good or bad as before: one activity closed instead
+of two. What it doesn't cure: once the trouble is there, single waits still reach three minutes (K77 is about that).
 
 ### When the memory is full (v0.2)
 
 Linux has to close something. Before, it could hit the program that draws the screen, and everything was gone (K67, once).
 Now it picks an activity: 7 of 7 times (K70). If the screen program stops anyway, it comes back with Sugar.
+
+### A faster Python (v0.2)
+
+Sugar is written in Python, so this helps everywhere. The same Python 3.14.5, built five ways, raced on the real XO-1 in turns,
+five rounds, and all of it once more (K81). Both times agree within about two points. Less time than what we ship:
+
+| How it is built | Loop | Objects | Text | Parsing | Starting | **Loading Sugar** |
+|---|---|---|---|---|---|---|
+| fast loop, direct calls inside the library | none, 4 to 6 % more | 3 % | 5 % | 2 % | 1 % | 2 to 3 % |
+| one program instead of a shared library | 15 % | 17 % | 17 % | 10 % | 10 % | 10 % |
+| the same, at a fixed address | 36 % | 35 % | 29 % | 21 % | 21 % | 19 % |
+| **and trained on everyday work first** | **40 %** | **42 %** | **42 %** | **29 %** | **29 %** | **29 %** |
+
+- **Why so much:** on a 32-bit PC processor, a shared library takes a detour for every call and every look at its own data.
+  Debian builds its Python as one program for the same reason.
+- **Training:** Python is built once with counters, runs some everyday work, and is built again with what the counters
+  say. On a PC it added next to nothing; on the XO-1's old processor it is a third of the gain for loading Sugar.
+- **What it costs:** two builds instead of one; the program is 0.7 MB smaller. At a fixed address, one kind of attack is
+  easier; on a laptop that runs only Sugar from a card we accept that.
+- **We were wrong about one thing:** the first version of this report blamed Python's slow main loop, which every Python built
+  for another machine gets. That is true, and on the XO-1 it hardly matters.
 
 ### Drawing (v0.1)
 
@@ -86,7 +111,7 @@ itself, so the real saving is about 23 MB. Report K39.
 
 | What | How much | Cured? |
 |---|---|---|
-| Starting Python, against the original | 2.0 s for five starts; 0.55 s on 8.2, 1.87 s on 11.3. Newer Python does more at its start | The zygote hides it when opening activities. The start of the laptop still pays |
+| Starting Python, against the original | 2.0 s for five starts; 0.55 s on 8.2, 1.87 s on 11.3. Newer Python does more at its start | v0.2: 1.44 s. Better than 11.3, still slower than 8.2 |
 | Checksums of files (md5, sha1, sha256), against 8.2 | 1.8, 1.6 and 1.4 times as long | No. BusyBox tools instead of GNU |
 | `awk` | 6.2 times as long | No. BusyBox again. Scripts use it, children don't |
 | The zygote at rest | about 9 MB more than its first version, 21 MB in all | Partly paid back: activities share it. With two open, 10 MB less is free than without it |
@@ -112,6 +137,7 @@ Tried or worked out, then dropped. They cost time, so here is why, for whoever h
 | **A system service in Rust instead of C** | Works. It was a trial of the language, not of speed | N7 |
 | **Speeding up the graphics driver** | In the recordings of Sugar's Home, nothing falls back to slow drawing. The limit was video memory, and 16-bit color cured that | [`design/GEODE-PLAN.md`](design/GEODE-PLAN.md) |
 | **Newer memory and card options in the kernel** | They cost 48 KB. Whether they help is being measured for memory (K77), not yet for the card (D81) | N41 |
+| **Python's fast main loop alone** | We thought it was the big thing. On the real XO-1: nothing in a loop, 2 to 3 % for loading Sugar. It stays in, with the changes that do help | K81 |
 | **Looking for one slow function in Sugar's start** | There is none. It is many small things | D59 |
 
 Two of our own early claims were wrong and are withdrawn: "half the memory of the original" (the two laptops weren't in the
@@ -121,41 +147,13 @@ same state) and "Python starts faster" (true only for an early build with the ol
 
 - **Us against the original, whole tasks, on one XO-1:** switch on to Home, open Write, type, save (K47). Until then, no
   "faster than the original".
-- **How fast the processor's programs could be:** see the next section.
+- **The new Python in a whole Sugar:** start to Home, opening activities, memory. Comes with the next image (N101, K80).
 - **Three small cuts at the start,** ready but never tried on a real XO-1: a needless 3-second wait before the screen
   starts, and two parts of Sugar that could load later (K18). In the emulator, the wait alone was worth 3 s.
 - **Where Home's time goes on the real XO-1.** From our kernel's start, Home's window is there after about 52 s (K44) and
   fully painted after 70 to 78 s (K25, K31). The processor is busy for about 70 % of that, and the card keeps it waiting for
   only 4 %. The part before (shutting down and the firmware, about 30 s) is mostly not ours to change.
 - **The XO-4:** no speed numbers at all.
-
-### Found while writing this report: our Python is built the slow way
-
-Two separate things, found on 2027-01-01 by reading the build rules and building the same Python here. They should be true for
-every image so far; the real XO-1 confirms it or not (K81):
-
-1. **The slow loop.** Python's interpreter has a fast and a slow main loop. While Python is built, a small test program is run
-   to see whether the fast one works. We build on a PC for the XO, so the test can't run, and Python quietly takes the slow
-   one. Buildroot has this gap to this day.
-2. **The detours.** Our Python is a small program plus a big shared library. On a 32-bit processor every call inside such a
-   library takes a detour. Debian builds its Python as one program for the same reason.
-
-On a PC, the same Python (3.14.5, 32 bit), counted with a model of the XO-1's own caches:
-
-| How it is built | Instructions | Wrong guesses of the processor |
-|---|---|---|
-| as we ship it | 477 million | 4.9 million |
-| fast loop, direct calls | 464 million, -3 % | 4.4 million, -10 % |
-| one program instead of a shared library | 420 million, -12 % | 2.7 million, -45 % |
-| the same, at a fixed address | 370 million, **-22 %** | 2.8 million, -43 % |
-| and trained on everyday work first | 364 million, -24 % | 3.3 million, -31 % |
-
-In time, on the same PC: one program at a fixed address takes 26 to 50 % less for four small jobs, and starts 18 % faster. The
-training adds 0 to 5 points to that, so it may not be worth the longer build.
-
-The first step is in our build now. **How much of this an XO-1 feels is not known yet:** Hermes measures all of them on the real
-one (N106, K81), and the winner goes into v0.2. A fixed address makes one kind of attack easier; on a laptop that runs only
-Sugar from a card we find that acceptable.
 
 ## 6. The table for v0.2
 
@@ -170,7 +168,7 @@ at least ten launches of each activity.
 | Open Write, type, save, close, open again | | | |
 | Memory in use, idle at Home | | | |
 | Activities open without a long wait | | | |
-| Python loop, Python start | 10.80 s, 1.87 s for five | | |
+| Python loop, Python start | 10.80 s, 1.87 s for five | 8.05 s, 2.0 s | |
 | Checksums of 64 MB | 2.77 / 6.95 / 12.80 s | | |
 | The XO-4: restart to Home, open the same four | | none | |
 

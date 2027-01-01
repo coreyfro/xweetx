@@ -23,7 +23,7 @@ p.add_argument('--lib', default='/usr/lib/python3.14')
 a = p.parse_args()
 
 here = os.path.dirname(os.path.abspath(__file__))
-order = ['ship', 'switch', 'static', 'nopie', 'trained']
+order = ['ship', 'switch', 'static', 'nopie', 'trained', 'plain']
 ways = [w for w in order if os.path.exists(f'{a.folder}/{w}/python')]
 times = collections.defaultdict(list)
 

@@ -34,12 +34,38 @@ PYTHON3_CONF_ENV += \
 	ax_cv_check_cflags__Werror__mavx2=no
 endif
 
-# CPython's interpreter loop has a fast form ("computed gotos"). configure finds out with a small program that it runs;
-# when cross-compiling it can't run one and quietly answers "no", so every Python made by Buildroot has the slow loop.
-# The second switch lets libpython call its own functions directly; CPython sets it itself, but only in a build that
-# also trains itself on the target. Together 4 to 9 % less time on a PC, 32 bit (2027-01-01, docs/PERFORMANCE.md).
-PYTHON3_CONF_OPTS += --with-computed-gotos
-PYTHON3_CFLAGS += -fno-semantic-interposition
+# A faster Python (2027-01-01, docs/PERFORMANCE.md; raced on a real XO-1, K81: Sugar's own modules load in 4.6 s instead
+# of 6.5). Three changes against Buildroot's recipe:
+# - The interpreter is part of the program instead of a shared library (libpython), at a fixed address in memory. On a
+#   32-bit PC processor every call through a shared library and every look at its data costs extra. Only the program:
+#   Python's own modules and everybody else's stay ordinary shared objects.
+# - It is trained: built once with counters, run through tools/python-speed/train.py in QEMU, and built again with what
+#   the counters say. CPython calls that --enable-optimizations, but can't do it when cross-compiling.
+# - The fast form of the interpreter's loop. configure finds out with a small program that it runs; when cross-compiling
+#   it can't, and quietly says no.
+# CFLAGS_NODIST and LDFLAGS_NODIST are CPython's own names for flags that other packages must not inherit. LINKFORSHARED
+# is used for linking the program only: -no-pie anywhere else breaks the modules.
+PYTHON3_CONF_OPTS += --disable-shared --with-computed-gotos
+PYTHON3_MAKE_OPTS += \
+	CFLAGS_NODIST="-fno-pie -fprofile-use -fprofile-correction -Wno-missing-profile" \
+	LINKFORSHARED="-Xlinker -export-dynamic -no-pie"
+
+define PYTHON3_TRAIN
+	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) \
+		CFLAGS_NODIST="-fno-pie -fprofile-generate -fprofile-update=single" \
+		LDFLAGS_NODIST="-fprofile-generate" LINKFORSHARED="-Xlinker -export-dynamic -no-pie" python
+	PYTHONPATH=$(@D)/Lib PYTHONDONTWRITEBYTECODE=1 \
+		$(QEMU_USER) $(call qstrip,$(BR2_PACKAGE_HOST_QEMU_USER_MODE_ARGS)) -L $(STAGING_DIR) \
+		$(@D)/python -S $(BR2_EXTERNAL_OLPC_MODERN_PATH)/tools/python-speed/train.py
+	test $$(find $(@D) -name '*.gcda' | wc -l) -gt 100
+	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) clean-retain-profile
+endef
+PYTHON3_PRE_BUILD_HOOKS += PYTHON3_TRAIN
+# Too late here for PYTHON3_DEPENDENCIES: Buildroot has read it already.
+$(PYTHON3_TARGET_BUILD): | host-qemu
+
+# Buildroot's hook makes libpython writable so that it can be stripped. There is none any more.
+PYTHON3_ENSURE_LIBPYTHON_STRIPPED =
 
 # OpenSSL (in the image since Instruction 23, for OpenSSH's ssh-keygen) builds its x86 assembler with SSE2 paths it
 # picks at run time by CPUID: 6518 SSE and 2 3DNow! instructions in libcrypto.so.3 (check-elf.sh strict, attempt 18,

@@ -5,10 +5,13 @@
 #     HOSTDIR  Buildroot's output/<flavour>/host: the XO-1's compiler, its own python3 and qemu-i386
 #     OUT      a new folder; what an XO needs of each way ends up in OUT/ready/WAY, for compare.py
 # Ways: ship    as our image up to v0.1.1
-#       switch  the fast interpreter loop and direct calls inside the library (external.mk, since 2027-01-01)
+#       switch  the fast interpreter loop and direct calls inside the library
 #       static  the same loop, the library inside the program
 #       nopie   static, and at a fixed address in memory
-#       trained nopie, compiled again with what the first one learned from train.py (profile-guided)
+#       trained nopie, compiled again with what the first one learned from train.py (profile-guided): the winner on a
+#               real XO-1 (K81), and since then how our image builds it (external.mk)
+#       plain   trained, with the slow loop: on the XO-1's old processor the fast one alone gained nothing. Not built
+#               unless asked for
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 src=$(cd "$1" && pwd) host=$2; mkdir -p "$3"; out=$(cd "$3" && pwd); shift 3
@@ -45,15 +48,15 @@ for way in "$@"; do
     switch) one switch "-fno-semantic-interposition" "" --enable-shared --with-computed-gotos ;;
     static) one static "" "" --disable-shared --with-computed-gotos ;;
     nopie)  one nopie "-fno-pie" "-no-pie" --disable-shared --with-computed-gotos ;;
-    trained)
+    trained|plain)
         # Both passes happen in one folder: gcc finds what it learned by the path of each object file.
-        one trained "-fno-pie -fprofile-generate -fprofile-update=single" "-no-pie -fprofile-generate" \
-            --disable-shared --with-computed-gotos
+        loop=--with-computed-gotos; [ $way = trained ] || loop=--without-computed-gotos
+        one $way "-fno-pie -fprofile-generate -fprofile-update=single" "-no-pie -fprofile-generate" --disable-shared $loop
         PYTHONPATH=$src/Lib PYTHONDONTWRITEBYTECODE=1 $RUN ./python -S "$here/train.py"
-        n=$(find . -name '*.gcda' | wc -l); [ "$n" -gt 100 ] || { echo "trained: only $n profiles" >&2; exit 1; }
-        find . -name '*.o' -delete; rm -rf python libpython3.14.a "$out/ready/trained"
-        one trained "-fno-pie -fprofile-use -fprofile-correction -Wno-missing-profile" "-no-pie -fprofile-use" \
-            --disable-shared --with-computed-gotos ;;
+        n=$(find . -name '*.gcda' | wc -l); [ "$n" -gt 100 ] || { echo "$way: only $n profiles" >&2; exit 1; }
+        make clean-retain-profile > clean.log 2>&1 || fail clean.log
+        one $way "-fno-pie -fprofile-use -fprofile-correction -Wno-missing-profile" "-no-pie -fprofile-use" \
+            --disable-shared $loop ;;
     *) echo "no such way: $way" >&2; exit 2 ;;
     esac
 done
