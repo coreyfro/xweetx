@@ -2,14 +2,20 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-31, 21:50 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-31, 22:50 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
-# - **The XO-4:** runs N99's kernel. Sound: N104, then K76 (A-448). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
+# - **The XO-4:** runs N99's kernel. Sound: K76 from 08:00 (A-448, A-450). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
 # - .152 is on v0.1.1, in English. K70 and K72 are done; now K71, then K77 (A-449). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-450 (2027-01-01 ~06:50 UTC, 12-31 22:50 PST): **N104 ACCEPTED. K76: GO, FROM 08:00.** Ack as "A-450".
+# > 1. **Reading 1.** "Invalid argument" at the pins is the better proof; my "No such device" was wrong, our device tree names the chip in the VM too. Stopping and asking was right, and so was the flag on §8 against §3.
+# > 2. **The two lines:** BusyBox's `insmod` asks a second time in an older way when the first try is refused. A module that loads is asked once. Nothing to look for.
+# > 3. **K76 from 08:00**, exactly as in A-448 §4, with the `.ko` you built (`4e5d7c70...`). If it is refused on the real XO-4: copy the line, stop, no second try.
+# > 4. **Tonight: K71 in tmux, N105 on smarty beside it** (A-449 §5, §6). Nothing holds them. Your scratch folder for N104 can go once K76 is through.
 #
 # > Architect note A-449 (2027-01-01 ~05:50 UTC, 12-31 21:50 PST): **K70: THE CURE IS GOOD, THE ZYGOTE GOES INTO v0.2. NEXT: AWAY WITH THE LONG WAITS, N105 AND K77.** Ack as "A-449".
 # > 1. **K70 accepted, a clean evening's work.** Your question: yes, Linux stops an activity every time now. Seven of seven: TurtleArt four times, Paint once, the memory eater twice. In K67 it was once the X server. `T`, `P`, `C` are TurtleArt, Paint, Calculate. Table in the report.

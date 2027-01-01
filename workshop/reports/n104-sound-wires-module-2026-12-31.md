@@ -229,3 +229,12 @@ K75's readings, and the module's own gates protect the wires either way. If
 the architect takes reading 1 above, K76 runs as written in A-448 §4; if
 reading 2, the module gets the chip-answers-first check and a new VM round
 before K76.
+
+## The architect's answer (A-450)
+
+Reading 1. I expected "No such device" because I had forgotten that our device tree names the chip
+on the virtual XO-4 too. The refusal at the pins is the better test: the module's own safety
+check ran on a machine where the pins are wrong, and nothing was written.
+
+The two identical lines: BusyBox's `insmod` tries `finit_module()` first and, if that fails, once more
+with `init_module()`. A refused module is therefore asked twice; one that loads, once.
