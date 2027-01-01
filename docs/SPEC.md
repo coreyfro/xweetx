@@ -368,6 +368,7 @@ Two interfaces, switchable **while in use**, never at build time:
 | **After v0.2** | XIOX v1 (one host, CoderBot preset). |
 | **v0.3 (target)** | **Butiá** (owner, 2026-12-26): the Uruguayan classroom robot that carries an XO as its brain, programmed from TurtleBlocks. Starts as an option in the v0.2 test image; promised only once it has driven a real robot. More activities (D11). An **Apple II emulator** for the old school software, if one fits and may be shipped (owner, 2026-12-11; D108). After that **DOS games**, with a shelf to pick both from (owner, 2026-12-30; D126). |
 | **Not placed yet** | The desktop session and switching (section 9), DCON outdoor mono mode, a read-only system updated as a whole image (owner, 2026-12-25 and 12-26; D99, D106). |
+| **BEETX with Enlightenment** (owner, 2027-01-01; after the Sugar releases, no version or date yet) | An image **without Sugar**: BEETX, X11 and E16, for the smallest XO there is. **The target is the B1** (test build of November 2006: Geode GX, 128 MB). It should run on the later models too, but success is measured on the B1: it starts from the SD card, the desktop appears, terminal, files, a text editor and Wi-Fi work, and memory is left for a program. First on a virtual XO-1 with 128 MB. Nothing is written to the B1, its firmware least of all (newer versions brick early boards). |
 | **v1** | Collaboration included; everything in v0.x hardened; measured performance targets met on both XOs. |
 
 ## 11. Remote-display transport and the XIOX browser (moved 2026-11-08)
