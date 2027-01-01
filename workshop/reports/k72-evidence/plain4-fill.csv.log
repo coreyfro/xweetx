@@ -1,0 +1,66 @@
+
+** (sugar-activity3:820): WARNING **: 00:31:42.851: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb3104798' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb3104798' has no handler with id '2364'
+
+** (sugar-activity3:847): WARNING **: 00:32:07.430: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+
+** (sugar-activity3:924): WARNING **: 00:32:40.596: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+
+** (sugar-activity3:981): WARNING **: 00:33:21.682: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+/usr/share/sugar/activities/TurtleBlocks.activity/plugins/rfid/rfid.py:38: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  REGEXP_SERUSB = '\/org\/freedesktop\/Hal\/devices\/usb_device['\
+
+** (sugar-activity3:1060): WARNING **: 00:34:02.636: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+
+** (sugar-activity3:1134): WARNING **: 00:34:44.164: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+
+(sugar-activity3:1212): VTE-WARNING **: 00:35:25.980: (../src/vtepty.cc:667):bool _vte_pty_spawn_sync(VtePty*, const char*, const char* const*, const char* const*, GSpawnFlags, GSpawnChildSetupFunc, gpointer, GDestroyNotify, GPid*, int, GCancellable*, GError**): runtime check failed: ((spawn_flags & ignored_spawn_flags()) == 0)
+
+(sugar-activity3:1212): Gtk-WARNING **: 00:35:26.333: Could not find the icon 'add'. The 'hicolor' theme
+was not found either, perhaps you need to install it.
+You can get a copy from:
+	http://icon-theme.freedesktop.org/releases
+1798763726.335234 WARNING root: No icon with the name add was found in the theme.
+1798763726.722267 WARNING root: No icon with the name add was found in the theme.
+1798763728.706827 WARNING root: No icon with the name add was found in the theme.
+1798763729.317337 WARNING root: No icon with the name add was found in the theme.
+
+** (sugar-activity3:1212): WARNING **: 00:35:29.447: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+1798763753.481987 WARNING root: No icon with the name add was found in the theme.
+1798763973.302523 WARNING root: No icon with the name add was found in the theme.
+
+(sugar-activity3:1212): VTE-WARNING **: 00:39:41.302: VteSelectionFunc callback ignored.
+
+
+** (sugar-activity3:1287): WARNING **: 00:39:47.386: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+1798764005.600883 WARNING root: No icon with the name add was found in the theme.
+
+** (sugar-activity3:1629): WARNING **: 00:40:26.434: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+1798764027.349090 WARNING root: No icon with the name add was found in the theme.
+1798764048.326474 WARNING root: No icon with the name add was found in the theme.
+1798764050.981694 WARNING root: No icon with the name add was found in the theme.
+Created org.laptop.Calculate in a single process.
+1798764097.313699 WARNING root: No icon with the name add was found in the theme.
+1798764100.325779 WARNING root: No icon with the name add was found in the theme.
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:543: Warning: ../gobject/gsignal.c:2600: instance '0xb30fa778' has no handler with id '2364'
+/usr/lib/python3.14/site-packages/gi/overrides/GObject.py:625: Warning: ../gobject/gsignal.c:2653: instance '0xb30fa778' has no handler with id '2364'
+
+** (sugar-activity3:1795): WARNING **: 00:43:11.725: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+1798764238.328015 WARNING root: No icon with the name add was found in the theme.
+1798764245.401590 WARNING root: No icon with the name add was found in the theme.
+
+** (sugar-activity3:2058): WARNING **: 00:48:19.688: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+1798764515.275385 WARNING root: No icon with the name add was found in the theme.
+1798764517.945815 WARNING root: No icon with the name add was found in the theme.
