@@ -108,3 +108,11 @@ sound chip holds what Linux thinks it holds. All chip registers so far were Linu
 - **Next, K75:** `chip-clock.py` lets the chip make its clock from the bit clock. That needs no pin
   24, and tells it from the other three.
 - **Nobody has listened yet.** All of this is about recording. The speaker may work.
+
+## The owner's question (2026-12-31): can it only play or record?
+
+The hardware does both at once: the firmware's self-test (`out-in` in `sound.fth`) plays and records
+together. But both directions share the frame signal, and the author noted: with only the
+recording side on, the frame comes out; switching the playing side on turns it off again, until
+that is enabled too. **All our recording tests had the speaker open.** K78 tries the
+microphone alone. Any sound that isn't zero is enough; a test tone isn't needed for it.

@@ -6,10 +6,15 @@ Instruction: 44
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
-# - **The XO-4:** runs N99's kernel. Sound: K76 from 08:00 (A-448, A-450). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
+# - **The XO-4:** runs N99's kernel. Sound: K78, then K76, from 08:00 (A-451, A-448). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
 # - .152 is on v0.1.1, in English. K70 and K72 are done; now K71, then K77 (A-449). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-451 (2027-01-01 ~06:56 UTC, 12-31 22:56 PST): **AN IDEA OF THE OWNER'S GOES FIRST: THE MICROPHONE WITHOUT THE SPEAKER. K78, 08:00.** Ack as "A-451".
+# > 1. **The owner asked whether the sound part may only be able to play or to record, not both.** It can do both, but the two share one frame signal, and the firmware's author saw one side switch it off for the other. All our tests had both open. So nobody has tried the microphone alone.
+# > 2. **K78, from 08:00, before K76, no restart, no noise.** Identity gate, lock. `hear.py` and `record-ways.py` into `/root/k78/`, sums at both ends. `record-ways.py` once, output into `k78-run1.txt` by command. It prints only counts; half a second each, three times.
+# > 3. **"sound arrives with: none":** go on with K76 as in A-448 §4. **Any other answer:** the same script once more, then stop; K76 waits for me. That would be the find of the week.
 #
 # > Architect note A-450 (2027-01-01 ~06:50 UTC, 12-31 22:50 PST): **N104 ACCEPTED. K76: GO, FROM 08:00.** Ack as "A-450".
 # > 1. **Reading 1.** "Invalid argument" at the pins is the better proof; my "No such device" was wrong, our device tree names the chip in the VM too. Stopping and asking was right, and so was the flag on §8 against §3.
