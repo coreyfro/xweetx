@@ -38,8 +38,10 @@ check_xo1() {
         [ "$x" -gt 0 ] || continue
         if [ "${f#$T}" = "/lib/libgcc_s.so.1" ]; then
             # allowed only if every SSE user is a half-float helper
+            # The trailing @ is optional: musl's symbols are unversioned (no @GLIBC… suffix),
+            # so a versioned-only whitelist let every half-float helper through as a failure.
             other=$(printf '%s\n' "$dis" | awk '/^[0-9a-f]+ <.*>:$/ {fn=$2} /%xmm|%ymm/ {print fn}' \
-                    | sort -u | grep -vE "__(mul|div)hc3@|__(extend|trunc)[a-z]*(hf|bf)[a-z]*2@|__floatbitint(hf|bf)@" || true)
+                    | sort -u | grep -vE "__(mul|div)hc3@?|__(extend|trunc)[a-z]*(hf|bf)[a-z]*2@?|__floatbitint(hf|bf)@?" || true)
             [ -z "$other" ] && continue
             echo "  xo1 SSE outside half-float helpers in libgcc_s: $other"
         else
