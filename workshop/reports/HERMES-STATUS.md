@@ -1,5 +1,16 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2027-01-01 — 03:30 PST — cron: landed the last run's unfinished work — K79 + N105 done, committed + pushed. K81 started on .152. No new architect notes.
+
+- HERMES-NEXT/START unchanged since the last check; the one new commit (2de85b1a) is the owner's log; nothing new to ack (A-454 acked 02:00).
+- **K79 done (landed):** chain rc=0 (zygote15/16/17, 01:03→02:32); 23/23 evidence sums OK; report `reports/k79-all-ram-zram-2027-01-01.md`; board row done.
+- K71's win holds: the wall is at 13 apps in all three all-of-RAM runs; the worst case (`--apps 6 --eat 4`) is OOM-bound either way — one kill vs K70's two.
+- **N105 done (landed):** 618lru card kernel + a VM variant; VM round green (lru_gen/enabled 0x0003, `min_ttl_ms` 1000 works, PSI live); report `reports/n105-lru-gen-vm-2027-01-01.md`; board row done.
+- tmux `k79` (finished, idle at a prompt) killed — cleanup. The last run's `k81` lock on .152 was orphaned (nothing alive on agent); releasing it, taking `cron-0330-k81`; its fresh start (reboot 03:23) stands as K81's.
+- **K81 now (A-453 §5):** §3 one-line read on .152; stage `ready/` + compare.py/bench.py to /tmp; two `compare.py --rounds 5 --sugar` runs as the session user; evidence + report follow in this entry.
+- STATUS 29.7 KB: the two oldest entries (17:30, 17:05) moved to `history/hermes-status-archive-2026-12-31.md`, same commit.
+- Next: K81 → report + board; then K77 (after K81, A-453 §6); N101 waits for K81's winner; N61 (P1 BUILD) the other ready row; 08:00 K78/K76 (XO-4) unchanged. No HOLD line.
+
 ## 2027-01-01 — 02:00 PST — cron: N106 DONE — Python built five ways on smarty: ship = slow loop (as A-453 §3 expected), the four others fast; check-elf PASS; ready/ staged on agent for K81. A-454 acked. K79 chain still owns .152 (zygote16 running, zygote17 queued).
 
 - **Acked: A-454.** v0.2 grows to every core feature of the original XO; `docs/SUGAR-COVERAGE.md` is the work list; D128–D131 are desk walks on smarty beside the speed chain (§2). `tools/sugar-walk/` does not exist yet — home.py is to be written; no walk started this run (N106 first, then the K79 collection).
@@ -104,32 +115,11 @@
 - K70's reboots + §6 kill test left for a focused window (prior-run guard: not in an unattended tail). Staging intact (shas unchanged), lock free, nobody logged in.
 - Next: K70 (A-446 §5) in a focused window; then K71/K47 per the board. .152 up (boot `e712478b…`), XO-4 untouched after K74. No HOLD line.
 
-## 2026-12-31 — 17:30 PST — N102 → ask: no `gh` on the agent — the owner must act. K72: plain4 + zygote4 collected + pushed; plain5 running, zygote5 queued.
-
-- **Acked: A-445.** §2 gate: `gh auth status` → `gh: command not found` (usual places checked too) = the no-`gh` case; stopped at the gate, nothing installed, no login sought, no token.
-- **Owner must do one:** put a `gh` login with releases access on agent (Hermes then runs A-445 §3-6), or swap `xweetx-v0.1-source.tar` + `SHA256SUMS` by hand on the v0.1 page.
-- The new sums are already in `tools/release/swap-source.py` (`7a45fca8…` source, `516a198b…` sums); the old manual steps live in git history (OWNER-TODO before 0920bfce).
-- **K72 (A-444 §1, A-445 §7):** plain4 (16:49; 11 apps, 0 zygote) + zygote4 (17:27; 11 apps, 13 via zygote) collected — 4 files each, sha256-verified vs `~/xo-logs/k72/`, pushed.
-- Series runs on alone: plain5 running since 17:29 (`--apps 60`, ETA ~17:47), then zygote5; collect each when done.
-- tmux `k72` alive, `series` lock held by it; no restart, no lock taken by me; .152 untouched (read-only diary check). STATUS 23 KB, no archive needed.
-- Next: N49 Read continuation (A-444 §5), then K72 collection when plain5/zygote5 finish.
-
-## 2026-12-31 — 17:05 PST — K73 DONE: the register cannot show the pins — every job pin, the Wi-Fi's 37-42 included, read 0 % during the tone; the wires stay unknown (A-444 §3). K72's next three collected + pushed.
-
-- **Acked: A-444** — §1 collected; §2 K69 accepted (nothing to do); §3 K73 done; §4 N95 desk work queued; §5 N49 Read continuation queued.
-- **K72 (A-444 §1):** plain2/plain3/zygote3 (done 16:29) → `reports/k72-evidence/`, committed + pushed. Series runs on alone: plain4 done 16:49, zygote4 running, then plain5, zygote5.
-- **K73 done (A-444 §3):** one look, streams running (valid window). Every job pin read `high 0 %, changes 0 %` — the Wi-Fi's 37-42 included; 51, 52 are job 0 (not shown at all).
-- **K73 answer (A-444 §3, the second):** the register can't show the pins; the wires are still unknown. No kernel, no other try. Report `reports/k73-sound-look-real-xo4-2026-12-31.md` + `xo4-k73-evidence/`.
-- **K73 prerequisite:** debugfs was not mounted after the 15:05 reboot — first attempt failed with no measurement (kept); mounted per the script's own message, left mounted.
-- Lock taken + released; no restart; bootid unchanged; XO-4 healthy (load 0.29). .152 untouched by me (K72 holds the `series` lock). No HOLD line.
-- Next: N49 Read continuation (A-444 §5), then N95 desk work (A-444 §4); K72 collection when its series finishes.
-
 ## Resume here
 - **Standing (A-437/438): always `git pull --rebase` (agent + both smarty checkouts `~/Build/Personal/xweetx`, `~/Build/Apps/xweetx`), then `git fetch --tags -f`; never merge, never push a branch or tag from an old copy. Keep the login name out of every file, note, status and log — say "the login name"; the owner runs `tools/privacy/rewrite-history.sh`, never me.**
-- **K79 chain owns .152 until it ends:** tmux `k79` on agent; zygote15 done (18 apps / 19 by the zygote — reproduces K71), zygote16 done 02:25 (7 artifacts, 3 oom lines in dmesg — for the collection), **zygote17 running since 02:27** (last run, `--apps 6 --eat 4`, zram at all of RAM; expected done ~03:10). DIARY + artifacts `~/xo-logs/k79/`. Do NOT start a second series; no SSH or camera clicks on .152 while it lives; the lock `series` is the chain's. S02zram stays at all of RAM (K77 needs it). When all three are done: `wall-table.py` + the report beside K71's — who is stopped vs K70's zygote6, are the waits longer; then A-453 §3's one-line read on .152; then K81.
-- **N106 done (02:06):** five Python ways built on smarty — ship slow loop, the four fast; check-elf PASS; sums identical at both ends. `ready/` staged on agent `~/n106/ready/` for K81; smarty `~/scratch/n106/` kept until K81 is through. Report `reports/n106-python-five-ways-2027-01-01.md`, evidence `reports/n106-evidence-2027-01-01/`.
-- **K81 (A-453 §5), after K79, before K77:** lock, owner-check, fresh start, five minutes of rest; `ready/` to `/tmp/pyv`, `bench.py` + `compare.py` to `/tmp/pytool`; `compare.py /tmp/pyv --rounds 5 --sugar` twice, output by command into the evidence, `free` before; nothing installed; a way that crashes is a result too — copy the line, take its folder out, run again. The architect chooses; the winner goes into the image before N101.
-- **N105 build done, VM round pending** (smarty, 256 MB: `/sys/kernel/mm/lru_gen/enabled` 0x0003/0x0007; `echo 1000 > .../min_ttl_ms` works) — K77 waits on it; K62 (zygote leak, 40 Calculate cycles, .152) is the other ready row.
-- **Walks (A-454):** D128 first — `tools/sugar-walk/home.py` to write (one function per line of `docs/SUGAR-COVERAGE.md`, named by its number; known start, real clicks/keys, a second-way look, a picture, back to start; prints `Hn works` / `Hn FAILS`; exits 0/1/77). N88 image `sdimage-v02both-dd20290` copied, never started in place; `D74_ACCEL=kvm` fine; "opened" isn't "works"; a failure is written and the next one goes on — no fixes in these tasks. D129–D131 after; one group per run is plenty; their `xweetx.list` lines wait with "77". N110 (camera driver) build free after N105; K82 only after O27 (the camera would show the owner's room).
+- **K79 + N105 done (committed 03:30):** reports `reports/k79-all-ram-zram-2027-01-01.md` + `reports/n105-lru-gen-vm-2027-01-01.md` and their evidence; board rows done. K71's win holds (wall 13 apps, all-of-RAM zram). The 618lru kernel is on smarty (`kernel-xo1-618lru.tar`, self-contained with its modules) for K77.
+- **K81 in progress (A-453 §5):** lock `cron-0330-k81` on .152; fresh boot 03:23; stage `~/n106/ready/` (agent) to the card's `/tmp/pyv`, compare.py + bench.py + session_env.py to `/tmp/pytool`; two `compare.py /tmp/pyv --rounds 5 --sugar` runs as the session user (session_env.py), `free` before, bootid before + after; evidence + report `reports/k81-python-race-2027-01-01.md`. A way that crashes is a result too. The architect chooses; the winner goes into the image before N101.
+- **.152 state:** v0.1.1 English, stock kernel 6.18.70-olpcmodern; S02zram at all of RAM (kept — K77 needs it; `.orig` on the card); no tmux, no series running; tmux `k79` killed 03:30.
+- **After K81:** K77 (A-449: 618lru on .152, `series.py --apps 60`, `min_ttl_ms` 0 and 1000, beside K79's runs); N101 waits for K81's winner (A-453 §6); N61 (P1 BUILD, 4 h) is the other ready row — a scratch build on smarty can run beside it if memory allows (tools/build.sh checks); D128 first of the walks (A-454: `tools/sugar-walk/home.py` to write; the N88 image copied, never started in place); N110 (camera driver) build free; K82 only after O27 (the camera would show the owner's room).
 - **N102 is `ask`:** no `gh` on agent (A-445 §2 case 1); OWNER-TODO has the owner's hand-swap steps (sums start `516a198b`). If a `gh` login appears: A-445 §3–6, dry-run `swap-source.py ~/n102` first ("Nothing changed. With --go it does it.").
-- **XO-4:** N99 on the stick (`77d2cc03…`, clean cmdline), rollbacks `zimage.n98`/`n95`/`n88` intact; K75 left only `/root/k75/`; never `poweroff`, never the watchdog; K58 (owner's hands test) open; sound K78 then K76 from 08:00 (A-451/A-450; K78 answer "sound arrives with: none" → go on with K76, any other answer → the script once more then stop, K76 waits). .152 on v0.1.1 English; K70–K72 done; K79 running. No HOLD line.
+- **XO-4:** N99 on the stick (`77d2cc03…`, clean cmdline), rollbacks `zimage.n98`/`n95`/`n88` intact; K75 left only `/root/k75/`; never `poweroff`, never the watchdog; K58 (owner's hands test) open; sound K78 then K76 from 08:00 (A-451/A-450; K78 answer "sound arrives with: none" → go on with K76, any other answer → the script once more then stop, K76 waits). No HOLD line.

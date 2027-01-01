@@ -1,4 +1,4 @@
-# HERMES-STATUS archive — moved 2026-12-31 ~07:40, ~08:15, ~14:30, ~17:05, ~19:40, ~20:55 and ~21:50 PST
+# HERMES-STATUS archive — moved 2026-12-31 ~07:40, ~08:15, ~14:30, ~17:05, ~19:40, ~20:55 and ~21:50 PST. Moves on 2027-01-01: ~01:05 took 15:50 / 14:30; ~03:30 took 17:30 / 17:05 (both appended at the end, where the 01:05 move put its two).
 
 The oldest entries of `workshop/reports/HERMES-STATUS.md`, moved out to keep the
 live file under the 30 KB reading limit (HERMES-START rule: over 30 KB → move the
@@ -223,4 +223,25 @@ newest entry is at its top. Eight moves: ~21:50 took 12:51 and 12:30; ~20:55 too
 - **K72 running; three-run CSVs collected + pushed (A-442 §6 — owner waiting).** DIARY: zygote2 complete 15:36, plain2 running 15:38; tmux `k72` alive; .152 `series` lock held. plain1/zygote1/zygote2 → `reports/k72-evidence/`. All three: zram ~99 %, swap 0; major_faults max 102579 (plain) vs 69359/74661 (zygote) — zygote ~30 % fewer, more programs (46 vs 39); oom 0. compare.py + A-428 §6 at series end.
 - **N49 (A-443 §2): icon-color `#CC0000,#FCE94F` set on entry `94a74ea0-…`, stored-verified.** Next: close Read, reopen from Journal, page 2 + bookmark, share; B avahi must carry `color=`, Alpha + book in F1, Join. Evince typelibs PRESENT on both guests (A-442 §8 — the 10:30 "absent" was wrong).
 - **Bootargs audit (A-442 §2): N91 clean; N95 `one/two/board.dtb` + `.z` all `pd_ignore_unusedcrashkernel=128M@512M` (buggy).** N99 running image clean. Options (rule 12, nothing changed): re-stage N95 / mark historical / add a staging sanity check.
+
+
+## 2026-12-31 — 17:30 PST — N102 → ask: no `gh` on the agent — the owner must act. K72: plain4 + zygote4 collected + pushed; plain5 running, zygote5 queued.
+
+- **Acked: A-445.** §2 gate: `gh auth status` → `gh: command not found` (usual places checked too) = the no-`gh` case; stopped at the gate, nothing installed, no login sought, no token.
+- **Owner must do one:** put a `gh` login with releases access on agent (Hermes then runs A-445 §3-6), or swap `xweetx-v0.1-source.tar` + `SHA256SUMS` by hand on the v0.1 page.
+- The new sums are already in `tools/release/swap-source.py` (`7a45fca8…` source, `516a198b…` sums); the old manual steps live in git history (OWNER-TODO before 0920bfce).
+- **K72 (A-444 §1, A-445 §7):** plain4 (16:49; 11 apps, 0 zygote) + zygote4 (17:27; 11 apps, 13 via zygote) collected — 4 files each, sha256-verified vs `~/xo-logs/k72/`, pushed.
+- Series runs on alone: plain5 running since 17:29 (`--apps 60`, ETA ~17:47), then zygote5; collect each when done.
+- tmux `k72` alive, `series` lock held by it; no restart, no lock taken by me; .152 untouched (read-only diary check). STATUS 23 KB, no archive needed.
+- Next: N49 Read continuation (A-444 §5), then K72 collection when plain5/zygote5 finish.
+
+## 2026-12-31 — 17:05 PST — K73 DONE: the register cannot show the pins — every job pin, the Wi-Fi's 37-42 included, read 0 % during the tone; the wires stay unknown (A-444 §3). K72's next three collected + pushed.
+
+- **Acked: A-444** — §1 collected; §2 K69 accepted (nothing to do); §3 K73 done; §4 N95 desk work queued; §5 N49 Read continuation queued.
+- **K72 (A-444 §1):** plain2/plain3/zygote3 (done 16:29) → `reports/k72-evidence/`, committed + pushed. Series runs on alone: plain4 done 16:49, zygote4 running, then plain5, zygote5.
+- **K73 done (A-444 §3):** one look, streams running (valid window). Every job pin read `high 0 %, changes 0 %` — the Wi-Fi's 37-42 included; 51, 52 are job 0 (not shown at all).
+- **K73 answer (A-444 §3, the second):** the register can't show the pins; the wires are still unknown. No kernel, no other try. Report `reports/k73-sound-look-real-xo4-2026-12-31.md` + `xo4-k73-evidence/`.
+- **K73 prerequisite:** debugfs was not mounted after the 15:05 reboot — first attempt failed with no measurement (kept); mounted per the script's own message, left mounted.
+- Lock taken + released; no restart; bootid unchanged; XO-4 healthy (load 0.29). .152 untouched by me (K72 holds the `series` lock). No HOLD line.
+- Next: N49 Read continuation (A-444 §5), then N95 desk work (A-444 §4); K72 collection when its series finishes.
 

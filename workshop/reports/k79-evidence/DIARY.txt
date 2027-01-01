@@ -1,0 +1,20 @@
+01-01 01:01  zygote15: restarting the XO
+01-01 01:03  zygote15: cat /proc/swaps: Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	229460		8		100
+01-01 01:03  zygote15: running
+01-01 01:44  zygote15: complete
+01-01 01:44  zygote15: 18 apps started, 19 by the zygote
+01-01 01:44  zygote16: restarting the XO
+01-01 01:46  zygote16: cat /proc/swaps: Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	229460		0		100
+01-01 01:47  zygote16: running
+01-01 02:25  zygote16: complete
+01-01 02:25  zygote16: 18 apps started, 19 by the zygote
+01-01 02:25  ALL DONE: zygote15 zygote16
+01-01 02:25  zygote17: restarting the XO
+01-01 02:27  zygote17: cat /proc/swaps: Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	229460		0		100
+01-01 02:27  zygote17: running
+01-01 02:32  zygote17: complete
+01-01 02:32  zygote17: 6 apps started, 6 by the zygote
+01-01 02:32  ALL DONE: zygote17
