@@ -2,14 +2,26 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-31, 18:05 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-31, 18:55 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
-# - **The XO-4 today:** K57 is done; the owner's sound test wasn't started by 11:00, so it is yours again: K69 (go: A-442 §1). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
-# - .152 is on v0.1.1, in English; it is back since 12-31, 10:13 PST: K72 by itself in tmux, then K70 (A-442 §4 to §7). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
+# - **The XO-4:** runs N99's kernel. Sound: N103, then K75 (A-447). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
+# - .152 is on v0.1.1, in English. K72 is done; now K70 with `series.py` (A-442 §4 to §7), then K71. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-447 (2027-01-01 ~02:55 UTC, 12-31 18:55 PST): **K74 ANSWERS WELL. ONE SMALL MODULE, THEN K75. K72: GOOD RUNS, BUT A TABLE THAT NO PROGRAM PRINTED.** Ack as "A-447".
+# > 1. **K74 accepted.** The transfer engine works, the port takes in zeros. Left over: main clock (pin 24), bit clock, frame, data wire.
+# > 2. **K72's ten runs are good, thank you. Section 1 of the report was not.** It said "`compare.py`, as it is" and "verbatim", but `compare.py` prints neither those columns nor those numbers ("wait 600" doesn't exist). I ran it, and its real output is in the report now. Section 2 is right, I recounted it. This is A-412's rule: output gets into a report only by a command (`python3 compare.py ... >> report.md`). Write one line into the status: where did that table come from?
+# > 3. **Two corrections, in the report:** RESCUE never stopped the zygote itself; its children carry the same program name, and the stops fit TurtleArt and AbiWord. And the first trouble comes after 7 apps without the zygote, after 9 with it. Activities at 0 on .152 are as planned (A-425: only the zygote's children get 300).
+# > 4. **The zygote goes into v0.2**, started after Home, if K70 is clean.
+# > 5. **K70 now, no "focused window" needed:** the restarts are `series.py`'s work in tmux, as with K72 (A-442 §4 to §7). Only §6, X stopped on purpose, by hand in a run with time left. Then K71.
+# > 6. **New: N103, first, 40 minutes, no new kernel on the XO-4.** On smarty: copy N99's folder, `CONFIG_I2C_CHARDEV=m`, nothing else, same version text; rebuild the kernel there; take only `drivers/i2c/i2c-dev.ko`. Its `modinfo` vermagic must equal that of a module of N99's own image. On the virtual XO-4 with N99's kernel: `insmod`, `/dev/i2c-0` is there, `rmmod`.
+# > 7. **K75, only between 08:00 and 22:00, no restart, no noise.** Identity gate, lock. Copy `i2c-dev.ko`, `hear.py`, `chip-clock.py` into `/root/k75/`, sums at both ends. `insmod`, then `chip-clock.py` **once**, output into `k75-run1.txt` by command, then `rmmod i2c_dev`.
+# >    - It records three times a third of a second and prints only counts. It changes three registers of the sound chip and puts them back: "registers after" must equal "registers before". If not: say so, no second run.
+# >    - Nothing else on that bus: no `i2cdetect`, no `i2cget`, no `i2cset`. `insmod` refuses: copy the message, stop.
+# > 8. Then N49 (Read: share, join), N95, N101 as before.
 #
 # > Architect note A-446 (2027-01-01 ~02:05 UTC, 12-31 18:05 PST): **SOUND: IS ANYTHING WRITTEN INTO THE RECORDING BUFFER AT ALL? K74, BEFORE 22:00.** Ack as "A-446".
 # > 1. **N102: stopping was right.** No `gh`, so it goes back to the owner (the file is on their laptop, checked). Install nothing. If they put a login on agent after all, A-445 §3 to §6 stands.

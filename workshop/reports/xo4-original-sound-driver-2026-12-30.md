@@ -95,3 +95,16 @@ sound chip holds what Linux thinks it holds. All chip registers so far were Linu
 - "Engine: play to" differs because of 0014; the engine ignores it. Its control words are the original's.
 - Left: do the wires move? "0 % high" is worth something only if the register can show such pins at all. K73 asks
   that, with the pins of the serial cable and the Wi-Fi beside them.
+
+## K73 and K74 (2026-12-31): where the recording's zeros come from
+
+- **K73:** the register for pin levels can't show pins that belong to a part of the chip,
+  so "never high" proves nothing. Read during the recording, the sound chip's recorder is on
+  (`3a` = `9fe0`, `3b` = `fc3c`).
+- **K74:** a pattern in the recording buffer is overwritten with zeros, 2048 of 2048, twice. The
+  transfer engine works, and the port runs: it takes in zeros.
+- **Left over:** the main clock to the chip (pin 24), the bit clock (25), the frame (26), the data
+  wire from the chip (28). Pin 24's job 5 is the same as in the firmware.
+- **Next, K75:** `chip-clock.py` lets the chip make its clock from the bit clock. That needs no pin
+  24, and tells it from the other three.
+- **Nobody has listened yet.** All of this is about recording. The speaker may work.

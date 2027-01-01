@@ -9,41 +9,44 @@ all "complete" (DIARY 18:17): **plain1–5** and **zygote1–5**. plain = no zyg
 `reports/k72-evidence/`. K70's four cure files were staged on the card the whole time
 (facts confirm Xorg ran at `-500`), so this is also a live look at the K70 protection.
 
-## 1. The steps runs (`--apps 4 --steps 10`) — `compare.py`, as it is
+## 0. The answer (architect, after checking against the CSVs)
 
-```
-$ compare.py plain=plain1 plain=plain2 plain=plain3 zygote=zygote1 zygote=zygote2 zygote=zygote3
+| | without the zygote | with it |
+|---|---|---|
+| apps open when the next one first failed or took 3 minutes | 7 and 7 | 9 and 9 |
+| switching with that many, before the first trouble | 7 apps: 1.5 to 2.0 s | 8 apps: 1.4 to 1.8 s; 9 apps: 10 to 31 s |
+| opening an app on the way there | 16 to 22 s | 8 to 16 s |
+| opening one more app, 50 MB less memory | 274.5 s | 60.6 s |
 
-== way: plain, 3 runs ==
-  retained:          0–60 MB
-  apps:              4 in every step
-  free memory:       115.8 -> 130.1 MB (plain1) | 117.5 -> 124.1 MB (plain2) | 116.3 -> 127.3 MB (plain3)
-  zram data:         5.9 -> 111.0 MB | 2.3 -> 111.0 MB | 2.2 -> 111.0 MB
-  open one more, s:  21.0 24.8 25.3 23.1 33.5 45.4 274.5 -   (plain1)
-                     24.2 23.2 26.2 24.5 36.7 43.0 60.2 47.3 (plain2)
-                     24.2 26.0 25.4 29.0 37.1 46.7 68.8 111.9 (plain3)
-  switch time, s:    1.8 1.9 2.0 1.7 2.2 2.7 3.2 3.2 | 1.8 2.3 1.8 2.0 2.5 2.9 2.2 3.0 | 1.8 2.0 2.0 2.2 3.3 2.8 3.0 3.1
-  wait 600, s:       0.8 0.8 0.8 0.8 1.2 1.5 21.7 1.8 | 0.8 0.8 0.9 0.9 1.0 1.3 4.2 1.0 | 0.8 0.9 0.9 1.0 1.1 1.5 6.0 1.2
+Two runs each, one order of apps: about one app more in comfort, nine instead of
+seven in all. At the very end both ways stop apps, and both are down to 8 or 9.
+The X server and Home were never the ones stopped.
 
-== way: zygote, 3 runs ==
-  retained:          0–60 MB
-  apps:              4 in every step
-  free memory:       128.4 -> 126.2 MB (zygote1) | 127.5 -> 126.2 MB (zygote2) | 127.3 -> 125.7 MB (zygote3)
-  zram data:         2.8 -> 111.0 MB | 3.0 -> 111.0 MB | 3.2 -> 111.0 MB
-  open one more, s:  14.6 14.4 16.1 15.2 18.3 21.1 60.6 82.6 (zygote1)
-                     15.6 15.3 15.9 16.7 19.7 22.3 28.6 30.6 (zygote2)
-                     15.2 15.7 16.5 16.6 20.8 22.0 24.0 89.7 (zygote3)
-  switch time, s:    1.8 1.8 1.9 1.9 2.2 2.2 2.7 2.8 | 1.8 1.8 1.9 1.9 2.0 2.3 2.9 3.0 | 1.8 1.9 2.0 2.0 2.4 2.7 3.2 3.2
-  wait 600, s:       0.8 0.8 0.8 0.9 1.0 1.1 1.3 1.3 | 0.8 0.8 0.8 0.9 1.0 1.2 1.5 1.5 | 0.8 0.8 0.9 0.9 1.0 1.3 1.5 1.6
-```
+The first version of section 1 showed a table as the output of `compare.py` that
+`compare.py` does not print. It is replaced by the real output. The table in
+section 2 was checked against the files and is right.
 
-**What the steps runs say, plainly:** with **four** activities the holder reached **60 MB
-and both arms held it** — **zero activities stopped, zero RESCUE** in all six runs
-(`gone=0 rescue=0`). Free memory, switch time and the 600 s wait are similar in both arms.
-The one consistent gap is **"open one more"**: the zygote arm opens the next activity
-faster at every level (14–17 s vs 21–26 s early), and under the 50–60 MB holder the plain
-arm slows to **274.5 s or never finishes (`-`)** while the zygote arm still finishes in
-**60–90 s**. That is a launch-time signal, not a crash signal — the wall had not been hit.
+## 1. The steps runs (`--apps 4 --steps 10`), `compare.py`'s own output
+
+| MB held | way | runs | switch to an app, s | open one more, s | memory free, MB | in zram, MB |
+|---|---|---|---|---|---|---|
+| 0 | plain | 3 | 1.8 (1.0 to 2.0) | 24.6 (24.5 to 25.6) | 34 (26 to 67) | 68 (66 to 107) |
+| 0 | zygote | 3 | 1.6 (0.9 to 2.2) | 15.4 (14.6 to 15.7) | 32 (26 to 60) | 62 (56 to 93) |
+| 10 | plain | 3 | 1.7 (1.0 to 1.9) | 21.5 (21.3 to 22.0) | 50 (41 to 63) | 106 (103 to 111) |
+| 10 | zygote | 3 | 1.8 (1.0 to 2.3) | 13.3 (13.1 to 13.7) | 44 (34 to 61) | 95 (89 to 106) |
+| 20 | plain | 3 | 1.8 (1.0 to 2.0) | 23.8 (22.6 to 24.4) | 43 (29 to 53) | 107 (105 to 111) |
+| 20 | zygote | 3 | 1.8 (1.0 to 2.3) | 13.4 (13.3 to 13.6) | 39 (25 to 51) | 105 (104 to 111) |
+| 30 | plain | 3 | 1.7 (1.0 to 2.2) | 23.8 (23.7 to 24.5) | 34 (21 to 43) | 111 (109 to 111) |
+| 30 | zygote | 3 | 1.8 (1.0 to 2.5) | 14.2 (14.1 to 15.9) | 33 (16 to 43) | 110 (108 to 111) |
+| 40 | plain | 3 | 1.8 (0.9 to 2.9) | 28.9 (28.7 to 29.3) | 25 (11 to 34) | 111 (111 to 111) |
+| 40 | zygote | 3 | 1.8 (1.0 to 2.6) | 20.4 (16.8 to 23.9) | 26 (11 to 36) | 111 (110 to 111) |
+| 50 | plain | 3 | 1.9 (1.1 to 2.4) | 274.5 (242.0 to 279.1) | 6 (1 to 24) | 111 (111 to 111) |
+| 50 | zygote | 3 | 2.0 (1.1 to 2.5) | 60.6 (41.0 to 90.0) | 11 (4 to 28) | 111 (110 to 111) |
+| 60 | plain | 3 | 3.9 (1.9 to 7.1) | - | 3 (1 to 14) | 111 (111 to 111) |
+| 60 | zygote | 3 | 3.0 (1.8 to 5.5) | 89.7 | 3 (1 to 63) | 111 (108 to 111) |
+
+The one 89.7 s at 60 MB is no success of the zygote: Linux had stopped the program
+that holds the memory just before. At 60 MB nothing opens within 180 s either way.
 
 ## 2. The wall runs (`--apps 60`) — A-427 §3 table, both arms side by side
 
@@ -59,9 +62,10 @@ four runs ended on the **3-stopped rule**. "Silence" = the largest gap between t
 | zygote5 | zygote | 9 | 13 | 4 | 249 / 6  | TurtleArt @940 (8)  | 1 | 1.9 | 180.0 | 15 | 7 / 1  | 111 | 4 |
 
 **Who was stopped (named, not compared — A-427 §4):** in every run the **first** stopped was
-**TurtleArtActivity** (the largest). Then AbiWord / Oficina. In the zygote arm RESCUE twice
-stopped the **zygote itself** (`k45-zygote-0.3.py`, 46 MB and 26 MB) — the zygote is the
-largest process there, holding all its children.
+**TurtleArtActivity** (the largest). Then AbiWord / Oficina. The zygote itself was
+never stopped: an app started by it carries the same program name. The two stops in
+zygote4 (46 MB at 1009 s, 26 MB at 1736 s) are TurtleArt (gone at 1025 s) and AbiWord
+(gone at 1737 s), and apps went on opening through the zygote afterwards.
 
 ## 3. What stopped them — RESCUE vs the kernel (A-423 §3, the "which of the two")
 
@@ -82,22 +86,16 @@ toward the kernel doing the killing while the plain arm leans on the watcher.
 
 ## 4. What looked odd (for the architect, not a verdict)
 
-1. **The wall is at the same place in both arms** (~8–9 apps open, first saturation at
-   ~250–280 s uptime with ~5–6 apps). The zygote did **not** move the wall in these runs;
-   it changed **who stops the apps** (RESCUE vs oom-kill, §3) and **how the zygote becomes
-   the biggest RESCUE target** (§2). Whether that is the cure working or a new failure mode
-   is K70's question, not this report's.
+1. **The number of apps at the end is the same (8 to 9)**, because a run ends when three
+   apps have been stopped. The first trouble comes later with the zygote: see section 0.
 2. **zygote5 had 4 oom_kills and 0 RESCUE** — the watcher stopped intervening and the kernel
    took over. Worth a look at why the 90 s-silence trigger did not fire there.
 3. **The zygote arm runs leaner on free memory** (median MemAvailable 4–7 MB vs 9–11 MB) but
    has **more visits >10 s** (13–15 vs 7–8) and **max visit pinned at 180 s** — more, longer
    stalls, but X/jarabe were at `-500`/`0` the whole time and (per the facts) were not the
    victims. The stalls landed on the activities.
-4. **Current-boot caveat (K70 §4, read-only, 18:35):** on .152's present boot Xorg is `-500`
-   (the X guard is live), but the `sugar-activity3` processes present are at **0, not 300** —
-   so the activity-level protection is **not confirmed active** on this boot. K70's §4
-   first-look needs a **fresh boot with two activities opened through the zygote** to check
-   the 300 actually lands. That is a focused-window job (below), not done here.
+4. **Activities at 0, not 300 (18:35):** as planned. Only apps started through the zygote get
+   300 on .152; `activityfactory` was left out there (A-425). The next image has both.
 
 ## 5. Evidence
 
