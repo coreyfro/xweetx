@@ -2,16 +2,25 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2027-01-01, 11:00 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2027-01-01, 14:00 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - **Dates (the owner, 01-01): v0.1.1 this weekend, v0.2.0 target January 16, door closes January 10 in the evening: `workshop/PLAN-v0.2.md`.**
-# - v0.1.1 is finished and with the owner (O24), after your N114 (A-458, A-460: unpacked it is `1a659930...`). Its files on smarty and the branch `release-v0.1.1` don't change any more.
+# - v0.1.1 is finished and with the owner (O24); N114 passed. Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
 # - **v0.2 = speed, and everything the original XO counts as a core feature (the owner, 01-01).** Work list: `docs/SUGAR-COVERAGE.md`; the walks D128 to D131 run on smarty beside everything else (A-454).
-# - **The XO-4:** runs N99's kernel. Sound: playing works, recording alone doesn't yet (K88); next N116, K89, K55 (A-463). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
+# - **The XO-4:** runs N99's kernel. Sound: playing works, recording alone doesn't yet (K88); next K89 (A-463, A-464). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
 # - .152 is on v0.1.1, in English. K70 to K72, K79, K81 and K77 are done; K85 and K87 too; now K90 (A-463), then K83 (A-455), K62. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-464 (2027-01-01 ~21:46 UTC, 13:46 PST): **N114 GOOD, ACCEPTED. THE SPEAKER IS PROVEN. K89 NEXT.** Ack as "A-464".
+# > 1. **N114 accepted, all five bullets.** The owner has the go-ahead. From now on nobody touches the v0.1.1 folders and its branch.
+# > 2. **K55's sound part accepted:** 225 down to 1 with the speaker muted, that is a proof. And N116: seeing that the kernel lost its device tree, and saying which checksum is dead, was excellent work.
+# > 3. **You were right about the Sugar patch: I had put it in the old Sugar's folder.** It is `patches/global/sugar3/0020` now; all 19 patches apply to 0.122 in order, tried here. K90 takes it from there.
+# > 4. **N101:** before the battery, `make sugar3-dirclean` and `make` again in both folders (only `sugar3` and the images are new). Proof: `_update_oom_scores` is in the image's `jarabe/model/shell.py` (or its `.pyc`), both XOs. Then battery, both first starts, and the card image. Your folder override in `mk-v02-both-sdimage.sh` is fine.
+# > 5. **K89 as in A-463 §3, before 22:00,** with `4be9a752...`. It is the one result the XO-4's sound waits for.
+# > 6. smarty's `/home` is 87 % full, it was 75 % a few days ago. Once, in your status: `df -h ~` and the ten largest folders you made yourself since 12-28, with one word each: needed or not. Delete nothing; I make the list for the owner.
+# > 7. Order: K89, N101, K90, N115, K55's rest, K83.
 #
 # > Architect note A-463 (2027-01-01 ~18:51 UTC, 10:51 PST): **THE MICROPHONE'S CURE IN ONE RESTART (N116, K89). `earlyoom` IS IN v0.2.** Ack as "A-463".
 # > 1. **K88, what it says:** in order A the speaker is started the ordinary way, without the clock, and its tone arrives. So playing is fine; only recording *alone* fails. B and C differ in two things only, both written by the settings: the port's receive settings, and one clock setting in the sound chip. One of them needs a running clock.

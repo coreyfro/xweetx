@@ -16,11 +16,11 @@ for v0.1 fits in the same half hour. The plan for v0.2.0: [`PLAN-v0.2.md`](PLAN-
 3. Drag the two new files from Downloads into the box. Wait until both are through (2 GB), then **Update release**.
 4. Tell Claude "swapped". Claude checks the page.
 
-**One minute at the XO-4, with your ears.** All our sound tests listened with the XO-4's own microphone, and that is broken itself. Perhaps the speaker works already.
+**One minute at the XO-4, with your ears.** The XO-4's own microphone hears its speaker since 01-01 (and nothing when the speaker is muted). Your ears are the last proof.
 In Terminal: `espeak-ng -w /tmp/h.wav "hello from the XO 4"` and then `aplay /tmp/h.wav`. Tell Claude: heard it, or not.
 
-**v0.1.1 is ready for your look (O24, about 20 minutes).** The update has passed on the real .152. The freshly written card has not been in a real XO yet: that is what
-you check.
+**v0.1.1 is ready for your look (O24, about 20 minutes).** The update has passed on the real .152. The last check by machine passed on 01-01 (fresh start in
+Spanish, and the update from v0.1, both on virtual XOs). The freshly written card has not been in a real XO yet: that is what you check.
 
 1. Get the image from smarty (on your laptop, with your name on smarty in place of NAME):
    `scp NAME@192.168.3.142:Build/Apps/buildroot/output/release-v0.1.1/release-v0.1.1-upload-2/xweetx-v0.1.1-xo1-sd.img.xz ~/Downloads/`

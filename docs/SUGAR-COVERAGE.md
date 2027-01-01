@@ -160,7 +160,7 @@ From our own look at the original systems (XO-1: builds with Sugar 0.82 and 0.94
 | # | What | State | Seen in |
 |---|---|---|---|
 | M1 | Sound from the speaker, XO-1 | real | K37, release card |
-| M2 | Sound from the speaker, XO-4 | part | its own microphone hears the tone (K88); a control with the speaker muted (K55) and a person's ears are still missing. Recording alone is silent (K89) |
+| M2 | Sound from the speaker, XO-4 | part | its own microphone hears the tone (K88), and not when the speaker is muted (K55); a person's ears are still missing. Recording alone is silent (K89) |
 | M3 | Microphone, XO-1 | real | K37 |
 | M4 | Headphones switch the speaker off | open | |
 | M5 | **Camera** | missing | **its driver isn't in our kernel** (put off in December, `board/common/linux-common.fragment`) |
