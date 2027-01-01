@@ -1,8 +1,9 @@
 # The way to v0.2.0
 
-*Architect's plan, 2027-01-01. The owner, the same day: v0.1.1 this weekend, v0.2.0 "next week or the week after".*
+*Architect's plan, 2027-01-01. The owner, the same day: v0.1.1 this weekend, v0.2.0 "next week or the week after". Then, to the
+date of the 16th: agreed, and announced together with v0.1.1.*
 
-**Target: Saturday, January 16.** Next week is too early: more than a third of Sugar has never been tried, the image with all
+**Date: Saturday, January 16.** Next week would be too early: more than a third of Sugar has never been tried, the image with all
 the new things isn't built, and the release test exists only in part.
 
 | When (Pacific) | What | Who |
@@ -16,7 +17,8 @@ the new things isn't built, and the release test exists only in part.
 | Thu or Fri, Jan 14 or 15 | Half an hour with both XOs by hand | owner |
 | **Sat, Jan 16** | **v0.2.0 goes out.** Sunday is the spare day | owner |
 
-If the battery finds a fault that needs a new image, the test starts again and the date moves. That is its job.
+If the battery finds a fault that needs a new image, the test starts again, on the spare day too. If that isn't enough, we say so in
+public and move the date: a release that fails its own test doesn't go out.
 
 ## In v0.2.0 whatever happens
 

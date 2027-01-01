@@ -18,6 +18,7 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **01-01: January 16 is set,** and is announced with v0.1.1 this weekend. luthic gets its fans cleaned and then joins as a place for virtual XOs.
 - **01-01, 07:25 PST: your dates are in the plan:** v0.1.1 this weekend, v0.2.0 on January 16, new things only until January 10: [`PLAN-v0.2.md`](PLAN-v0.2.md). Hermes checks v0.1.1's files one last time today. The checksums in the repo and your download step now name the cleaned folder (`…-upload-2`).
 - **01-01, 06:50 PST: the minutes of waiting when memory is full can be cured.** With one Linux setting, no wait on the real XO-1 was longer than 6 seconds; without it, up to three minutes. But Linux then closes the first activity with 9 or 10 open instead of 13. Hermes now tries two values in between. Also: .152 shows its language and keyboard to our system as expected (US English).
 - **01-01, 06:00 PST: an XO will start in its own language.** OLPC wrote language and keyboard into every laptop; the original used it, ours ignored it. Now a Spanish XO starts in Spanish with its own keyboard, in the next image, XO-1 first. Tested on a PC, not yet on an XO. Found on the way: by the source code, the key with × and ÷ can't have worked in our system; cured too, to be tried by hand. [`../docs/LOCALE-FROM-MFG.md`](../docs/LOCALE-FROM-MFG.md)

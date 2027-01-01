@@ -44,6 +44,12 @@ Used .152 for this? Put its own card back afterwards.
 
 **A second null-modem cable** (USB to serial) would help: today's is on the XO-4, so Hermes cannot restart the XO-1 when its network is gone.
 
+## luthic joins (the owner, 01-01)
+
+1. Clean the fans. Then ten minutes of heat measured while the model works (Claude gave the command). Before: 95 °C at 36 W.
+2. Tell Claude the result and which Linux it runs. Then Claude writes the setup: first a place for virtual XOs, in a closed room of its own; agents get
+   no login on the laptop itself. Until that is done, the old rule stands: agents never touch luthic.
+
 ## One word from you
 
 - **Do you have an Arduino Mega?** The Butiá robot board is built around one.
