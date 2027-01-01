@@ -1,0 +1,3 @@
+buffer: 2048 samples, recording: full
+pattern left: 0, zeros: 2048, other: 0
+answer: zeros are written into the memory
