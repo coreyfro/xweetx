@@ -1,0 +1,514 @@
+[    0.000000] unchecked MSR access error: RDMSR from 0x8b at rIP: 0xc188a473 (microcode_loader_disabled+0x3b/0x5c)
+[    0.000000] Call Trace:
+[    0.000000]  <IRQ>
+[    0.000000]  ? ext4_mb_init+0x178/0x6d0
+[    0.000000]  ? attach_recursive_mnt.isra.0+0x44c/0x5dc
+[    0.000000]  </IRQ>
+[    0.000000] Linux version 6.18.70-olpcmodern (redacted@smarty) (i586-buildroot-linux-musl-gcc.br_real (Buildroot 2026.02.3-dirty) 14.3.0, GNU ld (GNU Binutils) 2.44) #1 Wed Dec 23 04:01:21 PST 2026
+[    0.000000] OFW detected in memory, cif @ 0xff83ae68 (reserving top 8MB)
+[    0.000000] Reserving virtual address space above 0xff800000 (rounded to 0xff800000)
+[    0.000000] x86 CPU feature dependency check failure: CPU0 has 'cmov' enabled but 'fxsr' disabled. Kernel might be fine, but no guarantees.
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e801: [mem 0x0000000000000000-0x000000000009efff] usable
+[    0.000000] BIOS-e801: [mem 0x0000000000100000-0x000000000ebfffff] usable
+[    0.000000] Notice: NX (Execute Disable) protection missing in CPU!
+[    0.000000] Legacy DMI 2.1 present.
+[    0.000000] DMI: OLPC XO/XO, BIOS OLPC Ver 1.00.01 06/11/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] tsc: Fast TSC calibration using PIT
+[    0.000000] tsc: Detected 430.937 MHz processor
+[    0.000047] e820: update [mem 0x00000000-0x00000fff] usable ==> reserved
+[    0.000085] e820: remove [mem 0x000a0000-0x000fffff] usable
+[    0.000120] last_pfn = 0xec00 max_arch_pfn = 0x100000
+[    0.000138] MTRRs disabled (not available)
+[    0.000149] x86/PAT: PAT not supported by the CPU.
+[    0.000161] x86/PAT: Configuration [0-7]: WB  WT  UC- UC  WB  WT  UC- UC  
+[    0.000263] initial memory mapped: [mem 0x00000000-0x01bfffff]
+[    0.000592] 236MB LOWMEM available.
+[    0.000603]   mapped low ram: 0 - 0ec00000
+[    0.000614]   low ram: 0 - 0ec00000
+[    0.104546] PROM DT: Built device tree with 65536 bytes of memory.
+[    0.104562] Zone ranges:
+[    0.104568]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.104592]   Normal   [mem 0x0000000001000000-0x000000000ebfffff]
+[    0.104614] Movable zone start for each node
+[    0.104622] Early memory node ranges
+[    0.104629]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.104647]   node   0: [mem 0x0000000000100000-0x000000000ebfffff]
+[    0.104667] Initmem setup node 0 [mem 0x0000000000001000-0x000000000ebfffff]
+[    0.104736] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.105397] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.114513] [mem 0x0ec00000-0xffffffff] available for PCI devices
+[    0.114681] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645519600211568 ns
+[    0.114848] pcpu-alloc: s0 r0 d32768 u32768 alloc=1*32768
+[    0.114877] pcpu-alloc: [0] 0 
+[    0.114952] Kernel command line: console=ttyS0,115200 console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-02 rootwait fbcon=font:SUN12x22 loglevel=6
+[    0.115498] printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+[    0.115852] Dentry cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.116041] Inode-cache hash table entries: 16384 (order: 4, 65536 bytes, linear)
+[    0.116105] Built 1 zonelists, mobility grouping on.  Total pages: 60318
+[    0.116124] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.127524] Checking if this processor honours the WP bit even in supervisor mode...Ok.
+[    0.127964] SLUB: HWalign=32, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.128410] NR_IRQS: 16, nr_irqs: 16, preallocated irqs: 16
+[    0.129051] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.129439] Console: colour EGA 80x25
+[    0.129464] printk: legacy console [tty0] enabled
+[    0.130304] printk: legacy console [ttyS0] enabled
+[    0.209983] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x636324442f, max_idle_ns: 440795203500 ns
+[    0.210022] Calibrating delay loop (skipped), value calculated using timer frequency.. 861.87 BogoMIPS (lpj=1723748)
+[    0.210113] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.210136] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.210167] CPU: Geode(TM) Integrated Processor by AMD PCS (family: 0x5, model: 0xa, stepping: 0x2)
+[    0.210223] mitigations: Enabled attack vectors: SMT mitigations: off
+[    0.210258] Speculative Store Bypass: Vulnerable
+[    0.210279] Spectre V2 : Vulnerable
+[    0.210298] Spectre V1 : Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers
+[    0.210332] x86/fpu: x87 FPU will use FSAVE
+[    0.214959] pid_max: default: 32768 minimum: 301
+[    0.215284] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.215328] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.217425] Performance Events: no PMU driver, software events only.
+[    0.217642] signal: max sigframe size: 928
+[    0.218514] Memory: 228468K/241272K available (6043K kernel code, 726K rwdata, 1836K rodata, 412K init, 248K bss, 12220K reserved, 0K cma-reserved)
+[    0.219139] devtmpfs: initialized
+[    0.226263] posixtimers hash table entries: 512 (order: 0, 2048 bytes, linear)
+[    0.226323] futex hash table entries: 256 (3072 bytes on 1 NUMA nodes, total 3 KiB, linear).
+[    0.228900] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.229297] OLPC board revision C2
+[    0.231248] clocksource: pit: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1601818034827 ns
+[    0.231490] olpc-xo1-rtc: Initializing OLPC XO-1 RTC
+[    0.233366] PCI: Using configuration type OLPC XO-1
+[    0.236543] SCSI subsystem initialized
+[    0.238451] usbcore: registered new interface driver usbfs
+[    0.238549] usbcore: registered new interface driver hub
+[    0.238626] usbcore: registered new device driver usb
+[    0.238830] pps_core: LinuxPPS API ver. 1 registered
+[    0.238849] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.238901] PTP clock support registered
+[    0.239431] Advanced Linux Sound Architecture Driver Initialized.
+[    0.244027] PCI: Probing PCI hardware
+[    0.244052] PCI: root bus 00: using default resources
+[    0.244074] PCI: Probing PCI hardware (bus 00)
+[    0.244620] PCI host bridge to bus 0000:00
+[    0.244646] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.244684] pci_bus 0000:00: root bus resource [mem 0x00000000-0xffffffff]
+[    0.244719] pci_bus 0000:00: No busn resource found for root bus, will use [bus 00-ff]
+[    0.244808] pci 0000:00:01.0: [1022:0028] type 00 class 0x060000 conventional PCI endpoint
+[    0.245246] pci 0000:00:01.1: [1022:2081] type 00 class 0x030000 conventional PCI endpoint
+[    0.245306] pci 0000:00:01.1: BAR 0 [mem 0xfd000000-0xfdffffff]
+[    0.245343] pci 0000:00:01.1: BAR 1 [mem 0xfe000000-0xfe003fff]
+[    0.245379] pci 0000:00:01.1: BAR 2 [mem 0xfe004000-0xfe007fff]
+[    0.245415] pci 0000:00:01.1: BAR 3 [mem 0xfe008000-0xfe00bfff]
+[    0.245451] pci 0000:00:01.1: BAR 4 [mem 0xfe00c000-0xfe00ffff]
+[    0.245506] pci 0000:00:01.1: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.245937] pci 0000:00:01.2: [1022:2082] type 00 class 0x101000 conventional PCI endpoint
+[    0.245996] pci 0000:00:01.2: BAR 0 [mem 0xfe010000-0xfe013fff]
+[    0.246429] pci 0000:00:0c.0: [11ab:4100] type 00 class 0x050101 conventional PCI endpoint
+[    0.246513] pci 0000:00:0c.0: BAR 0 [mem 0xfe020000-0xfe023fff]
+[    0.246946] pci 0000:00:0c.1: [11ab:4101] type 00 class 0x080501 conventional PCI endpoint
+[    0.247028] pci 0000:00:0c.1: BAR 0 [mem 0xfe024000-0xfe027fff]
+[    0.247121] pci 0000:00:0c.1: supports D1
+[    0.247149] pci 0000:00:0c.1: PME# supported from D0 D3hot
+[    0.247571] pci 0000:00:0c.2: [11ab:4102] type 00 class 0x040001 conventional PCI endpoint
+[    0.247651] pci 0000:00:0c.2: BAR 0 [mem 0xfe028000-0xfe02bfff]
+[    0.248076] pci 0000:00:0f.0: [1022:2090] type 00 class 0x060100 conventional PCI endpoint
+[    0.248133] pci 0000:00:0f.0: BAR 0 [io  0x18b0-0x18b7]
+[    0.248168] pci 0000:00:0f.0: BAR 1 [io  0x1000-0x10ff]
+[    0.248202] pci 0000:00:0f.0: BAR 2 [io  0x1800-0x183f]
+[    0.248236] pci 0000:00:0f.0: BAR 3 [io  0x1880-0x189f]
+[    0.248270] pci 0000:00:0f.0: BAR 4 [io  0x1400-0x147f]
+[    0.248304] pci 0000:00:0f.0: BAR 5 [io  0x1840-0x187f]
+[    0.248714] pci 0000:00:0f.3: [1022:2093] type 00 class 0x040100 conventional PCI endpoint
+[    0.248773] pci 0000:00:0f.3: BAR 0 [io  0x1480-0x14ff]
+[    0.249148] pci 0000:00:0f.4: [1022:2094] type 00 class 0x0c0310 conventional PCI endpoint
+[    0.249205] pci 0000:00:0f.4: BAR 0 [mem 0xfe01a000-0xfe01afff]
+[    0.249269] pci 0000:00:0f.4: PME# supported from D0 D3hot D3cold
+[    0.249667] pci 0000:00:0f.5: [1022:2095] type 00 class 0x0c0320 conventional PCI endpoint
+[    0.249725] pci 0000:00:0f.5: BAR 0 [mem 0xfe01b000-0xfe01bfff]
+[    0.249788] pci 0000:00:0f.5: PME# supported from D0 D3hot D3cold
+[    0.250255] pci_bus 0000:00: busn_res: [bus 00-ff] end is updated to 00
+[    0.252094] PCI: pci_cache_line_size set to 32 bytes
+[    0.252168] e820: reserve RAM buffer [mem 0x0009f000-0x0009ffff]
+[    0.252196] e820: reserve RAM buffer [mem 0x0ec00000-0x0fffffff]
+[    0.252549] pci 0000:00:01.1: vgaarb: setting as boot VGA device
+[    0.252581] pci 0000:00:01.1: vgaarb: bridge control possible
+[    0.252606] pci 0000:00:01.1: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.252648] vgaarb: loaded
+[    0.253080] clocksource: Switched to clocksource tsc-early
+[    0.268110] NET: Registered PF_INET protocol family
+[    0.268597] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.271437] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.271520] TCP established hash table entries: 2048 (order: 1, 8192 bytes, linear)
+[    0.271601] TCP bind hash table entries: 2048 (order: 2, 16384 bytes, linear)
+[    0.271691] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.271862] UDP hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.271926] UDP-Lite hash table entries: 256 (order: 1, 8192 bytes, linear)
+[    0.272220] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.278469] pci_bus 0000:00: resource 4 [io  0x0000-0xffff]
+[    0.278514] pci_bus 0000:00: resource 5 [mem 0x00000000-0xffffffff]
+[    0.278800] PCI: CLS 32 bytes, default 32
+[    0.280927] Initialise system trusted keyrings
+[    0.285985] workingset: timestamp_bits=30 max_order=16 bucket_order=0
+[    0.286891] NET: Registered PF_ALG protocol family
+[    0.286926] Key type asymmetric registered
+[    0.291149] Asymmetric key parser 'x509' registered
+[    0.296125] Asymmetric key parser 'pkcs8' registered
+[    0.301284] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 250)
+[    0.301657] lxfb 0000:00:01.1: vgaarb: deactivate vga console
+[    0.302109] Console: switching to colour dummy device 80x25
+[    0.302907] lxfb 0000:00:01.1: 16384 KB of video memory at 0xfd000000
+[    0.346357] Console: switching to colour frame buffer device 100x40
+[    0.369361] fb0: Geode LX frame buffer device
+[    0.369968] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    0.370526] serial8250: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.373904] AMD Geode RNG detected
+[    0.375162] random: crng init done
+[    0.379621] zram: Added device: zram0
+[    0.380051] cs5535-gpio cs5535-gpio: reserved resource region [io  0x1000-0x10ff]
+[    0.380114] gpio gpiochip0: Static allocation of GPIO base is deprecated, use dynamic allocation.
+[    0.390459] cs5535-mfgpt cs5535-mfgpt: reserved resource region [io  0x1800-0x183f]
+[    0.390509] cs5535-mfgpt cs5535-mfgpt: 8 MFGPT timers available
+[    0.390884] OLPC XO-1 support registered
+[    0.391520] input: Power Button as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input0
+[    0.391850] input: EBook Switch as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input1
+[    0.392172] input: Lid Switch as /devices/pci0000:00/0000:00:0f.0/olpc-xo1-sci-acpi/input/input2
+[    0.402730] olpc-xo1-sci-acpi olpc-xo1-sci-acpi: SCI is mapped to IRQ 3
+[    0.409940] cs5535-mfd 0000:00:0f.0: 4 devices registered.
+[    0.411565] pegasus: Pegasus/Pegasus II USB Ethernet driver
+[    0.411681] usbcore: registered new interface driver pegasus
+[    0.411794] usbcore: registered new interface driver rtl8150
+[    0.411866] usbcore: registered new device driver r8152-cfgselector
+[    0.411976] usbcore: registered new interface driver r8152
+[    0.412093] usbcore: registered new interface driver asix
+[    0.412205] usbcore: registered new interface driver ax88179_178a
+[    0.412317] usbcore: registered new interface driver cdc_ether
+[    0.412447] usbcore: registered new interface driver dm9601
+[    0.412566] usbcore: registered new interface driver smsc95xx
+[    0.412678] usbcore: registered new interface driver net1080
+[    0.412792] usbcore: registered new interface driver cdc_subset
+[    0.412904] usbcore: registered new interface driver zaurus
+[    0.413074] usbcore: registered new interface driver cdc_ncm
+[    0.413190] usbcore: registered new interface driver r8153_ecm
+[    0.413520] ohci-pci 0000:00:0f.4: OHCI PCI host controller
+[    0.413577] ohci-pci 0000:00:0f.4: new USB bus registered, assigned bus number 1
+[    0.413801] ohci-pci 0000:00:0f.4: irq 10, io mem 0xfe01a000
+[    0.502224] hub 1-0:1.0: USB hub found
+[    0.502317] hub 1-0:1.0: 4 ports detected
+[    0.503949] usbcore: registered new interface driver usb-storage
+[    0.504173] usbcore: registered new interface driver ch341
+[    0.504242] usbserial: USB Serial support registered for ch341-uart
+[    0.504338] usbcore: registered new interface driver cp210x
+[    0.504403] usbserial: USB Serial support registered for cp210x
+[    0.504530] usbcore: registered new interface driver ftdi_sio
+[    0.504603] usbserial: USB Serial support registered for FTDI USB Serial Device
+[    0.504841] usbcore: registered new interface driver pl2303
+[    0.504907] usbserial: USB Serial support registered for pl2303
+[    0.513919] ehci-pci 0000:00:0f.5: EHCI Host Controller
+[    0.513984] ehci-pci 0000:00:0f.5: new USB bus registered, assigned bus number 2
+[    0.514140] ehci-pci 0000:00:0f.5: irq 10, io mem 0xfe01b000
+[    0.518209] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.518261] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    0.520855] rtc_cmos rtc_cmos: registered as rtc0
+[    0.520954] rtc_cmos rtc_cmos: setting system clock to 2027-01-01T03:56:30 UTC (1798775790)
+[    0.521179] rtc_cmos rtc_cmos: alarms up to one year, y3k, 114 bytes nvram
+[    0.521472] cs5535-smb cs5535-smb: SCx200 device 'CS5535 ACB0' registered
+[    0.525599] sdhci: Secure Digital Host Controller Interface driver
+[    0.525627] sdhci: Copyright(c) Pierre Ossman
+[    0.525955] ehci-pci 0000:00:0f.5: USB 2.0 started, EHCI 1.00
+[    0.527473] hub 2-0:1.0: USB hub found
+[    0.527572] hub 2-0:1.0: 4 ports detected
+[    0.528876] sdhci-pci 0000:00:0c.1: SDHCI controller found [11ab:4101] (rev 10)
+[    0.529241] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vmmc)
+[    0.538759] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vqmmc)
+[    0.548323] sdhci-pci 0000:00:0c.1: incomplete constraints, dummy supplies not allowed (id=vqmmc2)
+[    0.557998] mmc0 bounce up to 128 segments into one, max segment size 65536 bytes
+[    0.558378] Geode LX AES 0000:00:01.2: GEODE AES engine enabled.
+[    0.565197] cs5535-mfgpt cs5535-mfgpt: registered timer 0
+[    0.565259] cs5535-clockevt: Registering MFGPT timer as a clock event, using IRQ 7
+[    0.567026] usbcore: registered new interface driver usbhid
+[    0.567048] usbhid: USB HID core driver
+[    0.568991] snd_cs5535audio 0000:00:0f.3: Failure reading codec reg 0x7e, Last value=0x7e805368
+[    0.581862] snd_cs5535audio 0000:00:0f.3: Failure reading codec reg 0x7e, Last value=0x7e805368
+[    0.600155] mmc0: SDHCI controller on PCI [0000:00:0c.1] using DMA
+[    0.614143] hub 1-0:1.0: USB hub found
+[    0.614243] hub 1-0:1.0: 4 ports detected
+[    0.615297] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input3
+[    0.617025] NET: Registered PF_INET6 protocol family
+[    0.617025] Segment Routing with IPv6
+[    0.617025] In-situ OAM (IOAM) with IPv6
+[    0.617025] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    0.621157] NET: Registered PF_PACKET protocol family
+[    0.621496] microcode: AMD CPU family 0x5 not supported
+[    0.637885] sched_clock: Marking stable (558025832, 76973771)->(637979491, -2979888)
+[    0.637969] Loading compiled-in X.509 certificates
+[    0.703716] netconsole: network logging started
+[    0.703900] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    0.754816] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    0.792458] usb 2-1: new high-speed USB device number 2 using ehci-pci
+[    0.818082] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    0.825977] ALSA device list:
+[    0.825994]   #0: CS5535 Audio cs5535audio at 0x1480, irq 5
+[    0.826224] faux_driver regulatory: Direct firmware load for regulatory.db failed with error -2
+[    0.835663] cfg80211: failed to load regulatory.db
+[    0.836231] check access for rdinit=/init failed: -2, ignoring
+[    0.992323] mmc0: new high speed SDHC card at address aaaa
+[    0.993755] mmcblk0: mmc0:aaaa SP32G 29.7 GiB
+[    0.996110]  mmcblk0: p1 p2 p3
+[    1.094344] psmouse serio1: hgpk: ID: 67 00 50
+[    1.094384] psmouse serio1: hgpk: OLPC touchpad revision 0x50
+[    1.203008] usb 2-2: new high-speed USB device number 3 using ehci-pci
+[    1.304073] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x636324442f, max_idle_ns: 440795203500 ns
+[    1.304123] clocksource: Switched to clocksource tsc
+[    1.520415] input: OLPC HGPK ALPS HGPK as /devices/platform/i8042/serio1/input/input5
+[    1.981519] asix 2-2:1.0 (unnamed net_device) (uninitialized): PHY [usb-002:003:10] driver [Asix Electronics AX88772A] (irq=POLL)
+[    2.027135] Asix Electronics AX88772A usb-002:003:10: attached PHY driver (mii_bus:phy_addr=usb-002:003:10, irq=POLL)
+[    2.028307] asix 2-2:1.0 eth0: register 'asix' at usb-0000:00:0f.5-2, ASIX AX88772 USB 2.0 Ethernet, [redacted]
+[    2.109924] EXT4-fs (mmcblk0p2): mounted filesystem 63bac780-a83b-45e8-af98-985a83bafc0b r/w with ordered data mode. Quota mode: disabled.
+[    2.110039] VFS: Mounted root (ext4 filesystem) on device 179:2.
+[    2.110830] devtmpfs: mounted
+[    2.112198] Freeing unused kernel image (initmem) memory: 412K
+[    2.113095] Write protecting kernel text and read-only data: 7880k
+[    2.113136] Run /sbin/init as init process
+[    2.113154]   with arguments:
+[    2.113169]     /sbin/init
+[    2.113185]   with environment:
+[    2.113200]     HOME=/
+[    2.113216]     TERM=linux
+[    2.271071] EXT4-fs (mmcblk0p2): re-mounted 63bac780-a83b-45e8-af98-985a83bafc0b.
+[    2.475784] FAT-fs (mmcblk0p1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+[    2.666492] EXT4-fs (mmcblk0p3): mounted filesystem 970c7ac0-6f56-4757-a426-4df283fc781d r/w with ordered data mode. Quota mode: disabled.
+[    3.137736] zram0: detected capacity change from 0 to 229464
+[    3.176400] Adding 114728k swap on /dev/zram0.  Priority:100 extents:1 across:114728k SS
+[   14.819206] udevd[151]: starting version 3.2.14
+[   14.937686] udevd[151]: starting eudev-3.2.14
+[   15.887924] asix 2-2:1.0 enp0s15f5u2: renamed from eth0
+[   15.889766] usbcore: registered new interface driver usb8xxx
+[   16.314208] olpc_dcon: loading out-of-tree module taints kernel.
+[   16.335239] olpc_dcon 0-000d: DCON version 2
+[   16.340104] olpc_dcon 0-000d: display was frozen by firmware; released
+[   16.341250] olpc_dcon 0-000d: ready (XO-1, freeze disabled)
+[   16.656974] usb8xxx: Firmware ready event received
+[   16.658372] usb8xxx 2-1:1.0 (unnamed net_device) (uninitialized): [redacted], fw 5.110.22p23, cap 0x000003a3
+[   16.663888] usb8xxx 2-1:1.0 wlan0: Marvell WLAN 802.11 adapter
+[   16.673275] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0074 failed: 2
+[   16.673342] usb8xxx 2-1:1.0 wlan0: Firmware does not seem to support PS mode
+[   16.674172] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0043 failed: 1
+[   16.674224] usb8xxx 2-1:1.0 wlan0: HOST_SLEEP_CFG failed 1
+[   16.705378] usb8xxx 2-1:1.0 wlp0s15f5u1: renamed from wlan0
+[   17.256628] msr: Write to unrecognized MSR 0xa0002001 by Xorg (pid: 216).
+[   17.263568] msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+[   21.502055] asix 2-2:1.0 enp0s15f5u2: configuring for phy/internal link mode
+[   23.899223] asix 2-2:1.0 enp0s15f5u2: Link is Up - 100Mbps/Full - flow control rx/tx
+[   31.160097] usb8xxx 2-1:1.0 wlp0s15f5u1: command 0x0006 timed out
+[   31.160178] usb8xxx 2-1:1.0 wlp0s15f5u1: Timeout submitting command 0x0006
+[   31.160223] Resetting OLPC wireless via EC...
+[   31.164647] usb8xxx 2-1:1.0 wlp0s15f5u1: PREP_CMD: command 0x0006 failed: -110
+[   31.173105] usb 2-1: USB disconnect, device number 2
+[   31.174404] usb8xxx 2-1:1.0 wlp0s15f5u1: DNLD_CMD: hw_host_to_card failed: -19
+[   31.174465] usb8xxx 2-1:1.0 wlp0s15f5u1: DNLD_CMD: hw_host_to_card failed: -19
+[   31.174520] usb8xxx 2-1:1.0 wlp0s15f5u1: PREP_CMD: command 0x0006 failed: -19
+[   31.557072] usb 2-1: new high-speed USB device number 4 using ehci-pci
+[   32.448438] usb8xxx: Firmware ready event received
+[   32.449544] usb8xxx 2-1:1.0 (unnamed net_device) (uninitialized): [redacted], fw 5.110.22p23, cap 0x000003a3
+[   32.453998] usb8xxx 2-1:1.0 wlan0: Marvell WLAN 802.11 adapter
+[   32.466260] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0074 failed: 2
+[   32.466322] usb8xxx 2-1:1.0 wlan0: Firmware does not seem to support PS mode
+[   32.468323] usb8xxx 2-1:1.0 wlan0: PREP_CMD: command 0x0043 failed: 1
+[   32.468382] usb8xxx 2-1:1.0 wlan0: HOST_SLEEP_CFG failed 1
+[   32.493379] usb8xxx 2-1:1.0 wlp0s15f5u1: renamed from wlan0
+[  279.606687] python3 invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+[  279.617380] CPU: 0 UID: 1000 PID: 306 Comm: python3 Tainted: G S         O        6.18.70-olpcmodern #1 NONE 
+[  279.627342] Tainted: [S]=CPU_OUT_OF_SPEC, [O]=OOT_MODULE
+[  279.632679] Hardware name: OLPC XO/XO, BIOS OLPC Ver 1.00.01 06/11/2014
+[  279.639317] Call Trace:
+[  279.641791]  dump_stack_lvl+0x29/0x3c
+[  279.645513]  dump_stack+0xd/0x10
+[  279.648788]  dump_header+0x51/0x1ca
+[  279.652325]  oom_kill_process.cold+0x4c/0xaa
+[  279.656640]  out_of_memory+0xa0/0x388
+[  279.660367]  __alloc_frozen_pages_noprof+0x868/0x950
+[  279.665388]  __folio_alloc_noprof+0x10/0x20
+[  279.669622]  __filemap_get_folio+0xc1/0x30c
+[  279.673861]  ? do_page_cache_ra+0x49/0x54
+[  279.677924]  filemap_fault+0x105/0xae4
+[  279.681729]  ? ehci_enable_event+0x66/0x70
+[  279.685889]  __do_fault+0x21/0x6c
+[  279.689268]  handle_mm_fault+0x5ea/0xaf4
+[  279.693240]  exc_page_fault+0x132/0x354
+[  279.697135]  ? doublefault_shim+0x14c/0x14c
+[  279.701371]  handle_exception+0x12f/0x12f
+[  279.705427] EIP: 0xb7ee05ab
+[  279.708254] Code: be 85 ff 0f 85 76 ff ff ff eb 8c 66 90 66 90 66 90 66 90 66 90 66 90 66 90 66 90 66 90 66 90 55 89 c5 57 56 89 d6 53 83 ec 10 <8b> 52 08 89 4c 24 08 8d 42 ff 23 44 24 28 8b 44 86 10 89 c1 23 4c
+[  279.727039] EAX: de8b0bf6 EBX: de8b0bf6 ECX: b74edaa0 EDX: b6f70c00
+[  279.733340] ESI: b6f70c00 EDI: b74edaa0 EBP: de8b0bf6 ESP: bfebdf7c
+[  279.739640] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00010282
+[  279.746471]  ? doublefault_shim+0x14c/0x14c
+[  279.750857] Mem-Info:
+[  279.753160] active_anon:14923 inactive_anon:22768 isolated_anon:0
+                active_file:85 inactive_file:77 isolated_file:33
+                unevictable:5453 dirty:1 writeback:0
+                slab_reclaimable:885 slab_unreclaimable:1506
+                mapped:2012 shmem:53 pagetables:459
+                sec_pagetables:0 bounce:0
+                kernel_misc_reclaimable:0
+                free:679 free_pcp:14 free_cma:0
+[  279.791491] Node 0 active_anon:59692kB inactive_anon:91072kB active_file:340kB inactive_file:308kB unevictable:21812kB isolated(anon):0kB isolated(file):132kB mapped:8048kB dirty:4kB writeback:0kB shmem:212kB kernel_stack:1128kB pagetables:1836kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB
+[  279.818066] DMA free:964kB boost:0kB min:128kB low:160kB high:192kB reserved_highatomic:0KB free_highatomic:0KB active_anon:1872kB inactive_anon:1660kB active_file:0kB inactive_file:0kB unevictable:9480kB writepending:0kB zspages:996kB present:15992kB managed:15360kB mlocked:9480kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[  279.847574] lowmem_reserve[]: 0 209 209
+[  279.851472] Normal free:1752kB boost:0kB min:1780kB low:2224kB high:2668kB reserved_highatomic:0KB free_highatomic:0KB active_anon:57820kB inactive_anon:89412kB active_file:340kB inactive_file:308kB unevictable:12332kB writepending:4kB zspages:38852kB present:225280kB managed:214104kB mlocked:12332kB bounce:0kB free_pcp:56kB local_pcp:56kB free_cma:0kB
+[  279.882794] lowmem_reserve[]: 0 0 0
+[  279.886343] DMA: 1*4kB (U) 8*8kB (U) 12*16kB (U) 6*32kB (U) 0*64kB 0*128kB 0*256kB 1*512kB (U) 0*1024kB 0*2048kB 0*4096kB = 964kB
+[  279.898291] Normal: 112*4kB (UE) 35*8kB (UME) 12*16kB (UME) 2*32kB (U) 2*64kB (M) 3*128kB (M) 1*256kB (M) 0*512kB 0*1024kB 0*2048kB 0*4096kB = 1752kB
+[  279.912022] 4264 total pagecache pages
+[  279.915797] 2028 pages in swap cache
+[  279.919469] Free swap  = 0kB
+[  279.922374] Total swap = 114728kB
+[  279.925711] 60318 pages RAM
+[  279.928623] 0 pages HighMem/MovableOnly
+[  279.932478] 2952 pages reserved
+[  279.935642] Tasks state (memory values in pages):
+[  279.935658] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[  279.935687] [     88]     0    88      409      153        6      147         0    16384        3             0 syslogd
+[  279.935742] [     92]     0    92      409      147        0      147         0    16384       11             0 klogd
+[  279.935795] [    151]     0   151     4164      169        0      169         0    20480      120             0 udevd
+[  279.935943] [    196]   102   196      509      191       53      138         0    16384       29             0 dbus-daemon
+[  279.935998] [    216]     0   216    15957     5112     4928      184         0    86016     2642          -500 Xorg
+[  279.936052] [    224]     0   224     4584      247       84      163         0    32768      196             0 NetworkManager
+[  279.936105] [    231]   101   231     1803      160       25      135         0    20480       60             0 chronyd
+[  279.936159] [    245]   100   245      546      178       38      140         0    16384        5             0 avahi-daemon
+[  279.936212] [    246]   100   246      511      146        6      140         0    16384       16             0 avahi-daemon
+[  279.936266] [    253]     0   253      342      128       10      118         0    16384        1             0 dropbear
+[  279.936318] [    257]     0   257      415      154        0      154         0    16384       19             0 xweetx-session
+[  279.936371] [    261]     0   261      420      177       21      156         0    16384        3             0 usb-net-watch
+[  279.936423] [    262]     0   262      409      157        0      157         0    16384        9             0 getty
+[  279.936475] [    263]     0   263      410      150        9      141         0    16384        2             0 xo-serial-conso
+[  279.936527] [    306]  1000   306    22623     4190     2666     1524         0   106496     4527             0 python3
+[  279.936581] [    309]  1000   309      750      266        0      266         0    16384       34             0 dbus-launch
+[  279.936633] [    310]  1000   310      512      208       72      136         0    12288       19             0 dbus-daemon
+[  279.936687] [    320]     0   320     2234      165       15      150         0    20480      110             0 wpa_supplicant
+[  279.936739] [    378]  1000   378     2230      378       45      333         0    20480       39             0 at-spi-bus-laun
+[  279.936793] [    383]  1000   383      460      182       31      151         0    16384       10             0 dbus-daemon
+[  279.936847] [    421]  1000   421     7470      680      244      422        14    45056      354             0 metacity
+[  279.936902] [    431]  1000   431     2453      399       38      361         0    24576       50             0 at-spi2-registr
+[  279.936955] [    467]  1000   467     2679      266       84      182         0    24576       65             0 mission-control
+[  279.937009] [    471]  1000   471     5356      283      101      182         0    36864      104             0 telepathy-salut
+[  279.937062] [    488]  1000   488     9121     2322      958     1364         0    49152     1371             0 python3
+[  279.937116] [    495]     0   495     1968      236       60      176         0    20480       44             0 upowerd
+[  279.937169] [    659]  1000   659    13283     2135      762     1373         0    69632     2435             0 python3
+[  279.937222] [    895]     0   895     3707     3698     1708     1990         0    28672        0         -1000 python3
+[  279.937276] [    900]     0   900     3754     3747     1757     1990         0    28672        0         -1000 python3
+[  279.937329] [    918]  1000   918      230      149        0      148         1    16384       13             0 sugar-activity3
+[  279.937383] [    919]  1000   919    17190     3502     2154     1334        14    86016     2629           300 C
+[  279.937437] [    928]  1000   928      230      150        0      149         1    16384       13             0 sugar-activity3
+[  279.937490] [    929]  1000   929    21545     3496     2136     1346        14   102400     3101           300 W
+[  279.937544] [   1007]  1000  1007      230      153        0      152         1    16384       12             0 sugar-activity3
+[  279.937597] [   1008]  1000  1008    19712     4385     3026     1345        14    94208     3539           300 P
+[  279.937651] [   1043]  1000  1043      230      164        0      163         1    16384       12             0 sugar-activity3
+[  279.937704] [   1044]  1000  1044    24733     4700     3322     1361        17   118784     8277           300 T
+[  279.937757] [   1121]  1000  1121      230      163        1      161         1    16384       11             0 sugar-activity3
+[  279.937810] [   1122]  1000  1122    19394     3586     2228     1344        14    90112     2801           300 R
+[  279.937863] [   1178]  1000  1178      230      158       13      144         1    16384        0             0 sugar-activity3
+[  279.937916] [   1179]  1000  1179    19023     5357     4077     1263        17    90112      762           300 M
+[  279.937969] [   1249]     0  1249      409      157        9      148         0    16384        0             0 sleep
+[  279.938020] [   1250]  1000  1250    13458    12797    11611     1186         0    69632        0           300 python3
+[  279.938073] [   1258]     0  1258      409      167       11      156         0    16384        0             0 sleep
+[  279.938124] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=T,pid=1044,uid=1000
+[  279.938215] Out of memory: Killed process 1044 (T) total-vm:98932kB, anon-rss:13288kB, file-rss:5444kB, shmem-rss:68kB, UID:1000 pgtables:116kB oom_score_adj:300
+[  295.231312] gmain invoked oom-killer: gfp_mask=0x140cca(GFP_HIGHUSER_MOVABLE|__GFP_COMP), order=0, oom_score_adj=0
+[  295.241841] CPU: 0 UID: 1000 PID: 385 Comm: gmain Tainted: G S         O        6.18.70-olpcmodern #1 NONE 
+[  295.251631] Tainted: [S]=CPU_OUT_OF_SPEC, [O]=OOT_MODULE
+[  295.256968] Hardware name: OLPC XO/XO, BIOS OLPC Ver 1.00.01 06/11/2014
+[  295.263607] Call Trace:
+[  295.266083]  dump_stack_lvl+0x29/0x3c
+[  295.269802]  dump_stack+0xd/0x10
+[  295.273079]  dump_header+0x51/0x1ca
+[  295.276625]  oom_kill_process.cold+0x4c/0xaa
+[  295.280940]  out_of_memory+0xa0/0x388
+[  295.284665]  __alloc_frozen_pages_noprof+0x868/0x950
+[  295.289688]  __folio_alloc_noprof+0x10/0x20
+[  295.293919]  __filemap_get_folio+0xc1/0x30c
+[  295.298149]  ? do_page_cache_ra+0x49/0x54
+[  295.302206]  filemap_fault+0x105/0xae4
+[  295.306013]  __do_fault+0x21/0x6c
+[  295.309388]  handle_mm_fault+0x5ea/0xaf4
+[  295.313361]  exc_page_fault+0x132/0x354
+[  295.317259]  ? doublefault_shim+0x14c/0x14c
+[  295.321494]  handle_exception+0x12f/0x12f
+[  295.325550] EIP: 0xb710dad0
+[  295.328392] Code: Unable to access opcode bytes at 0xb710daa6.
+[  295.334250] EAX: 00000000 EBX: b7263bac ECX: 00000001 EDX: b545a020
+[  295.340548] ESI: 00000002 EDI: b528a7a0 EBP: b545a020 ESP: b5434b0c
+[  295.346849] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00010282
+[  295.353671]  ? doublefault_shim+0x14c/0x14c
+[  295.358026] Mem-Info:
+[  295.360328] active_anon:16510 inactive_anon:18471 isolated_anon:0
+                active_file:0 inactive_file:193 isolated_file:32
+                unevictable:5453 dirty:0 writeback:0
+                slab_reclaimable:883 slab_unreclaimable:1509
+                mapped:1991 shmem:17 pagetables:442
+                sec_pagetables:0 bounce:0
+                kernel_misc_reclaimable:0
+                free:665 free_pcp:30 free_cma:0
+[  295.398686] Node 0 active_anon:66040kB inactive_anon:73884kB active_file:0kB inactive_file:772kB unevictable:21812kB isolated(anon):0kB isolated(file):128kB mapped:7964kB dirty:0kB writeback:0kB shmem:68kB kernel_stack:1096kB pagetables:1768kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB
+[  295.424973] DMA free:964kB boost:0kB min:128kB low:160kB high:192kB reserved_highatomic:0KB free_highatomic:0KB active_anon:636kB inactive_anon:2364kB active_file:0kB inactive_file:32kB unevictable:9480kB writepending:0kB zspages:1468kB present:15992kB managed:15360kB mlocked:9480kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[  295.454570] lowmem_reserve[]: 0 209 209
+[  295.458474] Normal free:1696kB boost:0kB min:1780kB low:2224kB high:2668kB reserved_highatomic:0KB free_highatomic:0KB active_anon:65404kB inactive_anon:71520kB active_file:0kB inactive_file:740kB unevictable:12332kB writepending:0kB zspages:49188kB present:225280kB managed:214104kB mlocked:12332kB bounce:0kB free_pcp:120kB local_pcp:120kB free_cma:0kB
+[  295.489791] lowmem_reserve[]: 0 0 0
+[  295.493344] DMA: 29*4kB (UM) 10*8kB (UM) 8*16kB (M) 4*32kB (UM) 0*64kB 0*128kB 0*256kB 1*512kB (U) 0*1024kB 0*2048kB 0*4096kB = 964kB
+[  295.505654] Normal: 40*4kB (UME) 4*8kB (UM) 0*16kB 37*32kB (M) 5*64kB (M) 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 1696kB
+[  295.517951] 2263 total pagecache pages
+[  295.521724] 33 pages in swap cache
+[  295.525244] Free swap  = 0kB
+[  295.528146] Total swap = 114728kB
+[  295.531483] 60318 pages RAM
+[  295.534399] 0 pages HighMem/MovableOnly
+[  295.538259] 2952 pages reserved
+[  295.541422] Tasks state (memory values in pages):
+[  295.541438] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[  295.541468] [     88]     0    88      409      153        6      147         0    16384        3             0 syslogd
+[  295.541522] [     92]     0    92      409      147        0      147         0    16384       11             0 klogd
+[  295.541574] [    151]     0   151     4164      169        0      169         0    20480      120             0 udevd
+[  295.541730] [    196]   102   196      509      161       23      138         0    16384       59             0 dbus-daemon
+[  295.541785] [    216]     0   216    13190     2964     2780      184         0    73728     2153          -500 Xorg
+[  295.541839] [    224]     0   224     4584      237       74      163         0    32768      206             0 NetworkManager
+[  295.541893] [    231]   101   231     1803      161       26      135         0    20480       59             0 chronyd
+[  295.541946] [    245]   100   245      546      171       31      140         0    16384       12             0 avahi-daemon
+[  295.541999] [    246]   100   246      511      141        1      140         0    16384       21             0 avahi-daemon
+[  295.542052] [    253]     0   253      342      128       10      118         0    16384        1             0 dropbear
+[  295.542105] [    257]     0   257      415      154        0      154         0    16384       19             0 xweetx-session
+[  295.542157] [    261]     0   261      420      172       16      156         0    16384        8             0 usb-net-watch
+[  295.542210] [    262]     0   262      409      157        0      157         0    16384        9             0 getty
+[  295.542261] [    263]     0   263      410      150        9      141         0    16384        2             0 xo-serial-conso
+[  295.542313] [    306]  1000   306    22623     3075     1550     1525         0   106496     5643             0 python3
+[  295.542366] [    309]  1000   309      750      266        0      266         0    16384       34             0 dbus-launch
+[  295.542419] [    310]  1000   310      512      192       56      136         0    12288       35             0 dbus-daemon
+[  295.542473] [    320]     0   320     2234      165       15      150         0    20480      110             0 wpa_supplicant
+[  295.542526] [    378]  1000   378     2230      333        0      333         0    20480       84             0 at-spi-bus-laun
+[  295.542579] [    383]  1000   383      460      165       14      151         0    16384       27             0 dbus-daemon
+[  295.542633] [    421]  1000   421     7460      565      143      422         0    45056      445             0 metacity
+[  295.542686] [    431]  1000   431     2453      389       28      361         0    24576       60             0 at-spi2-registr
+[  295.542740] [    467]  1000   467     2679      185        3      182         0    24576      146             0 mission-control
+[  295.542793] [    471]  1000   471     5356      260       78      182         0    36864      127             0 telepathy-salut
+[  295.542847] [    488]  1000   488     9121     1393       29     1364         0    49152     2300             0 python3
+[  295.542900] [    495]     0   495     1968      235       59      176         0    20480       45             0 upowerd
+[  295.542953] [    659]  1000   659    13283     1712      339     1373         0    69632     2858             0 python3
+[  295.543007] [    895]     0   895     3707     3698     1708     1990         0    28672        0         -1000 python3
+[  295.543059] [    900]     0   900     3754     3747     1757     1990         0    28672        0         -1000 python3
+[  295.543113] [    918]  1000   918      230      148        0      148         0    16384       13             0 sugar-activity3
+[  295.543166] [    919]  1000   919    17190     1929      595     1334         0    86016     4188           300 C
+[  295.543220] [    928]  1000   928      230      149        0      149         0    16384       13             0 sugar-activity3
+[  295.543274] [    929]  1000   929    21545     2783     1438     1345         0   102400     3799           300 W
+[  295.543327] [   1007]  1000  1007      230      152        0      152         0    16384       12             0 sugar-activity3
+[  295.543380] [   1008]  1000  1008    19796     4157     2812     1345         0    94208     3821           300 P
+[  295.543434] [   1121]  1000  1121      230      162        1      161         0    16384       11             0 sugar-activity3
+[  295.543487] [   1122]  1000  1122    19394     2828     1484     1344         0    90112     3545           300 R
+[  295.543540] [   1178]  1000  1178      230      144        0      144         0    16384       13             0 sugar-activity3
+[  295.543593] [   1179]  1000  1179    19023     2598     1335     1263         0    90112     3504           300 M
+[  295.543646] [   1250]  1000  1250    25537    24471    23285     1186         0   118784      481           300 python3
+[  295.543700] [   1273]     0  1273      409      157        1      156         0    16384        8             0 sleep
+[  295.543752] [   1275]     0  1275      348      187       24      163         0    16384        0             0 dropbear
+[  295.543804] [   1276]     0  1276      409      153        9      144         0    16384        0             0 sleep
+[  295.543855] [   1277]     0  1277      409      139       11      128         0    12288        0             0 sh
+[  295.543906] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=python3,pid=1250,uid=1000
+[  295.543955] Out of memory: Killed process 1250 (python3) total-vm:102148kB, anon-rss:93140kB, file-rss:4744kB, shmem-rss:0kB, UID:1000 pgtables:116kB oom_score_adj:300

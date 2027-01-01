@@ -1,0 +1,27 @@
+=== section 6: X stopped on purpose, 2026-12-31 20:31:43 PST ===
+kill -9 of xorg pid 217 at 04:31:43 UTC; rc=0
+
+=== /home/olpc/.xweetx-session.log ===
+Terminated
+Couldn't exec e16: No such file or directory
+Couldn't exec e16: No such file or directory
+Couldn't exec e16: No such file or directory
+
+=== state at 04:35:57 UTC (~4 min after kill) ===
+X pid: 2548 (was 217)
+  680 olpc     /usr/bin/python3 /tmp/k45-zygote-0.3.py --socket /tmp/sugar-zygote-1000.sock --l
+ 2562 olpc     dbus-launch --exit-with-session sugar
+
+=== dmesg tail ===
+[ 1142.876660] [   1880]  1000  1880    19716     5499     4149     1336        14    94208     2416           300 P
+[ 1142.876714] [   2031]  1000  2031      230      171       10      161         0    16384        3             0 sugar-activity3
+[ 1142.876767] [   2032]  1000  2032    25190    11221     9893     1314        14   114688     2082           300 T
+[ 1142.876821] [   2256]     0  2256      420      133       21      112         0    16384        4             0 usb-net-watch
+[ 1142.876873] [   2257]     0  2257      409      152        9      143         0    16384        0             0 awk
+[ 1142.876924] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),task=T,pid=2032,uid=1000
+[ 1142.877007] Out of memory: Killed process 2032 (T) total-vm:100760kB, anon-rss:39572kB, file-rss:5256kB, shmem-rss:56kB, UID:1000 pgtables:112kB oom_score_adj:300
+[ 1286.135390] filter_write: 4 callbacks suppressed
+[ 1286.135418] msr: Write to unrecognized MSR 0xa0002001 by Xorg (pid: 2548).
+[ 1286.147072] msr: See https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git/about for details.
+
+xo-lock: released (was cron-2031)

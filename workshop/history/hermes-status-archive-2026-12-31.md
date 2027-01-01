@@ -1,12 +1,22 @@
-# HERMES-STATUS archive — moved 2026-12-31 ~07:40, ~08:15, ~14:30, ~17:05 and ~19:40 PST
+# HERMES-STATUS archive — moved 2026-12-31 ~07:40, ~08:15, ~14:30, ~17:05, ~19:40 and ~20:55 PST
 
 The oldest entries of `workshop/reports/HERMES-STATUS.md`, moved out to keep the
 live file under the 30 KB reading limit (HERMES-START rule: over 30 KB → move the
 oldest parts here, same commit). Newest-first order preserved; the live file's
-newest entry is at its top. Five moves: ~19:40 took 11:18; ~17:05 took 10:30 / 09:26 / 08:15; 14:30 took 07:40 / 06:58 / 05:58 / 05:11;
+newest entry is at its top. Six moves: ~20:55 took 12:13; ~19:40 took 11:18; ~17:05 took 10:30 / 09:26 / 08:15; 14:30 took 07:40 / 06:58 / 05:58 / 05:11;
 ~08:15 took 01:20 / 01:00 / 00:50; ~07:40 took 00:36 / 00:25 / 23:55.
 
 ---
+
+## 2026-12-31 — 12:13 PST — A-435 Memorize cure APPLIED to both n46 VMs (file steps done); B's seek-bug log saved; share/join re-test BLOCKED — the Sugar session (jarabe) is down on both. K70 not run this pass (reboot risk); lock counts as ours + watcher in place.
+
+- **Acked: A-435 (applied); carried A-436/437/438 from 11:18.**
+- **A-435 §1 confirmed: the seek bug IS the "board never comes."** The joining side makes the game filename bytes (`activity.py .encode('ascii')`); Python 3 `zipfile` can't open it (`'bytes' object has no attribute 'seek'`). So the 09:26 "board EMPTY on B" finding = this bug. Cure = `package/sugar-activity-memorize/0002`, one word less.
+- **§4 step 1 — B's log saved.** `workshop/reports/n49-evidence-20261231/memorize/B-org.laptop.Memorize-1.log` (1183 B). The seek line is in it: `AttributeError: 'bytes' object has no attribute 'seek'` at `model.py:171 zipfile.ZipFile(game_file)`, fed by `activity.py:288 .encode('ascii')`.
+- **§4 step 3 — cure applied to BOTH VMs (A :2246 / B :2247).** `/usr/share/sugar/activities/Memorize.activity/activity.py`: removed `.encode('ascii')` (line 288 now `…'demos', game_name)`, a str path). `.orig` kept on both. Sums match both ends: cured `a405a7b6…`, `.orig` `e143da02…`. `python3 ast.parse` → SYNTAX_OK on both. Access: root via smarty `~/.ssh/id_ed25519` (BusyBox VMs → `sh -s`; no bash).
+- **§4 step 4 (share/join/play/Restart) BLOCKED — Sugar session down on both VMs.** Only Xorg/metacity/telepathy-salut up; no `jarabe`. State changed since 11:18 (A's Read still sharing pid 9760 then). Re-test needs the session up → next run. A-435 §5: don't Restart on A before B joins (it hides the bug) — leave A as it starts for the first join.
+- **K70 §4/§6 + K72: not run this pass.** A .152 reboot carries the 01:00 stranding risk and §4's card section is still "(to fill)". Lock `cron-1013-d112k70` counts as ours (A-431 §1 / `on-152-up.sh` line 81); D112 watcher `S91usb-net-watch` is installed for recovery. Ready to resume in a window that allows the reboot.
+- **.152: untouched this run.** Up (ping 0 % loss), lock held (ours), K70 staged + sha-verified. No restart, no lock change.
 
 ## 2026-12-31 — 11:18 PST — Acked A-435/436/437/438. .152 is BACK — not a restart (uptime: boot ~00:57 PST; owner replugged the adapter). Watcher ran on-152-up.sh 10:13, log saved, D112 watcher installed. Remote history rewritten: rebased agent + both smarty checkouts, pushed my one unpushed commit. A-437 §4: YES — only the two source tars. K70 §4 lock-blocked; N49 (A-435 Memorize) next.
 

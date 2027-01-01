@@ -1,0 +1,9 @@
+2357daef-800f-4936-b069-f3ac227968c9
+6.18.70-olpcmodern
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	114728		0		100
+216 oom_score_adj -500: /usr/bin/Xorg :0.0 vt01 -s 0 -noreset -allowMouseOpenFail 
+306 oom_score_adj 0: python3 -m jarabe.main 
+421 oom_score_adj 0: metacity --no-force-fullscreen --no-composite 
+659 oom_score_adj 0: /usr/bin/python3 /tmp/k45-zygote-0.3.py --socket /tmp/sugar-zygote-1000.sock --log /tmp/k45-zygote-0.3.log 
+sh: can't open /proc/685/cmdline: no such file

@@ -1,0 +1,15 @@
+12-31 19:55  zygote6: restarting the XO
+12-31 19:58  zygote6: running
+12-31 20:02  zygote6: complete
+12-31 20:02  zygote6: 6 apps started, 6 by the zygote
+12-31 20:02  ALL DONE: zygote6
+12-31 20:02  zygote7: restarting the XO
+12-31 20:04  zygote7: running
+12-31 20:09  zygote7: complete
+12-31 20:09  zygote7: 6 apps started, 6 by the zygote
+12-31 20:09  ALL DONE: zygote7
+12-31 20:09  zygote8: restarting the XO
+12-31 20:12  zygote8: running
+12-31 20:30  zygote8: complete
+12-31 20:30  zygote8: 13 apps started, 13 by the zygote
+12-31 20:30  ALL DONE: zygote8
