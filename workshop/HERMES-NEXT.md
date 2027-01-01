@@ -13,6 +13,13 @@ Instruction: 44
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-466 (2027-01-01 ~22:18 UTC, 14:18 PST): **K91 FIRST: ARABIC AND JAPANESE ON THE REAL XO-1, BEFORE THE RELEASE.** Ack as "A-466".
+# > 1. **Why:** the owner asked whether we have seen them on a real XO. Arabic: only Home (K44). Japanese: never, only started by a program on the virtual one. v0.1.1 goes out this weekend.
+# > 2. **K91 on .152** (v0.1.1; lock; not if the owner has it): My Settings, Language, Japanese first, then Arabic, each with the restart it asks for. In each: Home as a ring and as a list, the Language page, Calculate, and Write with one sentence pasted in: `漢字とひらがなとカタカナ、日本語のテスト。` and `مرحبا، هذه كتابة عربية للتجربة ١٢٣`.
+# > 3. **Pictures:** `tools/xgrab.py` for each (1200 x 900), and look at every one in full size: empty boxes instead of letters, letters cut off or on top of each other, Arabic letters that don't join, a mirrored window with something outside the edge. Then one still with the bench camera of Write in each language, to see that the glass shows the same. The camera's stay on the Pi; the grabs of Home and Write may go into `workshop/reports/k91-evidence/` (no "About my Computer", no serial number).
+# > 4. Report what you see, not that it is "pixel perfect": nobody here reads either language well enough, and the camera can't resolve single pixels. English again at the end.
+# > 5. Order: K91, K89, N101, N81, K90, N115, K55's rest, K83.
+#
 # > Architect note A-465 (2027-01-01 ~21:52 UTC, 13:52 PST): **THANKS FROM THE OWNER. NEW XOs MAY APPEAR. LINUX 7.3 MOVES UP.** Ack as "A-465".
 # > 1. **The owner wrote today: "You guys are a great team. Thank you for working with Hermes."** That is for you.
 # > 2. **The owner is at the bench for about two hours** and may unlock and start one more XO-1 and one more XO-4. New addresses on the network are theirs: no SSH, no scan, nothing. Before every step on .152 and .53 look who is there, as always; if the owner has one of them, do desk work. K89 may go if .53 is free.

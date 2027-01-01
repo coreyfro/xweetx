@@ -26,7 +26,8 @@ Spanish, and the update from v0.1, both on virtual XOs). The freshly written car
    `scp NAME@192.168.3.142:Build/Apps/buildroot/output/release-v0.1.1/release-v0.1.1-upload-2/xweetx-v0.1.1-xo1-sd.img.xz ~/Downloads/`
 2. Write it with balenaEtcher to a **spare** card of 4 GB or more. Not .152's own card.
 3. Put it in an XO-1 and switch on. The first start takes a minute or two. Name, colours, Home.
-4. My Settings, Language: choose one, restart when it asks. Is Home in that language? Open Write and one more, type a few words.
+4. My Settings, Language: **Japanese** first, restart when it asks, then **Arabic** the same way. Is Home in that language? No empty boxes in place of letters? Open Write
+   and one more, type a few words. A photo of each Home is welcome.
 5. Sound, in Terminal: `espeak-ng -w /tmp/hello.wav "hello" && aplay /tmp/hello.wav`
 6. My Settings again: open Date & Time and Keyboard, back to English, then Shutdown from the menu.
 7. Tell Claude "looks good" or what was odd. Then come the publishing steps, click by click, with the "whoops" for Sugar Labs and Facebook.
