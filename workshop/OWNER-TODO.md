@@ -5,7 +5,7 @@ What only you can do, most important first. Claude keeps it current. Older versi
 
 ## Now
 
-**This weekend: v0.1.1.** Order: (1) look at a fresh card, below; (2) tell Claude "looks good"; (3) publish with Claude, click by click. The file swap
+**This weekend: v0.1.1.** Not before Japanese and Arabic have been seen on a real XO-1 (K91, or you in step 4). Order: (1) look at a fresh card, below; (2) tell Claude "looks good"; (3) publish with Claude, click by click. The file swap
 for v0.1 fits in the same half hour. The plan for v0.2.0: [`PLAN-v0.2.md`](PLAN-v0.2.md).
 
 **New source file for the published v0.1 page: back to you.** Hermes's machine has no GitHub login that can edit releases. Your download is checked.
