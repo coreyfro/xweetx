@@ -1,0 +1,12 @@
+no /sys/kernel/debug/regmap/0-001a/: mount -t debugfs none /sys/kernel/debug
+===DMESG===
+[ 6462.078452] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+[ 6508.343163] rt5631 0-001a: debugfs cache_bypass=Y forced
+[ 6508.395407] rt5631 0-001a: debugfs cache_bypass=N forced
+[ 6510.978305] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+===SUMS===
+a23ec8af2a972581a7077eeb6ca144d540ffd9de7aec38bd323fcd3f8cdd4309  /root/k73-hear.txt
+00da6bb591144da0690b163cd2d4400536859c9f480cb8b7760504ab3971ac0b  /root/k73-look-failed-nomount.txt
+5d88fe1cb054cf4dfbe2ce5086f926c12ccc7a4298995001e8148954a2df13ed  /root/k73-look.txt
+cb668a27a2269493dfc90c717ea32c451bb20cf9c8f8352d1e0abd06e784adf8  /root/sound-look.py
+ 00:54:58 up  1:49,  load average: 0.29, 0.23, 0.09

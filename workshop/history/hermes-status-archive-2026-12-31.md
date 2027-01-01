@@ -1,12 +1,44 @@
-# HERMES-STATUS archive — moved 2026-12-31 ~07:40, ~08:15 and ~14:30 PST
+# HERMES-STATUS archive — moved 2026-12-31 ~07:40, ~08:15, ~14:30 and ~17:05 PST
 
 The oldest entries of `workshop/reports/HERMES-STATUS.md`, moved out to keep the
 live file under the 30 KB reading limit (HERMES-START rule: over 30 KB → move the
 oldest parts here, same commit). Newest-first order preserved; the live file's
-newest entry is at its top. Three moves: 14:30 took 07:40 / 06:58 / 05:58 / 05:11; ~08:15 took 01:20 / 01:00 / 00:50;
-~07:40 took 00:36 / 00:25 / 23:55.
+newest entry is at its top. Four moves: ~17:05 took 10:30 / 09:26 / 08:15; 14:30 took 07:40 / 06:58 / 05:58 / 05:11;
+~08:15 took 01:20 / 01:00 / 00:50; ~07:40 took 00:36 / 00:25 / 23:55.
 
 ---
+
+## 2026-12-31 — 10:30 PST — N49 Read: SHARED ✓ visible ✓ joined ✓, but the book never arrives — the joiner's document download CRASHES (dbus-python 1.4.0 rejects Read's `utf8_strings` kwarg). Build regression, reported not patched. Table updated; TurtleBlocks next.
+
+- **N49 Read (~10:00–10:30).** Detail + artifacts: `reports/n49-evidence-20261231/read/1030-n49-read-SHARED-JOINED-document-download-crash.md` (8 shots + B's crash log + A's palette AT-SPI dump).
+- **Seeded a book first** — Read's empty state is a Journal-only ObjectChooser and the ShareButton only matters with a document loaded. The 12-30 `n49_read1` placeholder is empty; `d74-seed-journal.py` is for stopped images. Seeded via the **live datastore DBus API as olpc** (needs `DBusGMainLoop(set_as_default=True)` first; `write()` returns None — verified on disk): entry `94a74ea0…`, 4501 B, text/plain, "N49 read book", 3 pages (textadapter 38 lines/page; Evince/Poppler absent → no PDF). Appeared in the ObjectChooser immediately, loaded on dclick.
+- **Share on A ✓.** F3 → "Leer" (277,313) → Read pid 9760. The ShareButton is **inside the ActivityToolbarButton page** (book icon (54,0,53,53) → click (80,27) → "Privado" (533,55,53,55) → 2nd click opens palette → **Mi Vecindario (653,200)**). Shared room **`d1413a61…`**. (Main toolbar has no share widget — 592-line AT-SPI dump.)
+- **Visible from B ✓ + join ✓ at group level.** B's avahi sees room `d1413a61…`; open-book badge under Alpha at (718,125) (pixel-clustered on mDNS colours); hover-join palette reads "Read / N49 read book / Join"; one click on Join (762,218) → **B launches Read pid 6770 with the room id** → "Please wait — Starting connection…" → `joined` fires → "Receiving book…".
+- **State ✗ — the book never arrives; the joiner's download CRASHES.** B's Read log: `TypeError: unexpected keyword argument 'utf8_strings'` at `_get_connection_params` (`readactivity.py:898`, `iface.AcceptStreamTube(…, utf8_strings=True)`). The kwarg is rejected **inside dbus-python before the D-Bus message is sent** → tube never accepted → `ReadURLDownloader` never starts → B stuck on "Receiving book…" at 0% over a blank canvas, **no error dialog** (exception printed to the log only; pid 6770 stays alive). **Build regression, verified:** dbus-python **1.4.0**'s `call_blocking` signature has no `utf8_strings` param (it's a dbus 0.x-era API); this image is python 3.14. Deterministic. Reported not patched (rule 12 — source change to Read.activity).
+- **A-226 `LOCALHOST` — now behind this crash, still open.** A offers the document tube at `('127.0.0.1', port)` + `SocketAccessControl.LOCALHOST` (`readactivity.py:1094-1099`, author's own `# FIXME` Unix-socket note at 1082). Untestable until the `utf8_strings` crash is fixed; a manual AcceptStreamTube probe needs the tube_id, which needs the broken tubes walk. Fix the crash first, then re-test.
+- **TurtleBlocks `max_participants = 4`** (`TurtleArtActivity.py:785`) — it *can* share (ShareButton sensitive), **contradicting the A-226 "max_participants=1 patch proposal" premise**. Flagged; live test owed (next row).
+- **Members+tubes walk still not captured** for any activity (old `Group` DBus methods → `UnknownMethod`). Join confirmed at activity level.
+- **Table:** `n49-table-2026-12-31.md` — Read row (1)✓ (2)✓ (3) join ✓ / walk not captured (4) ✗ crash; TurtleBlocks row updated (max_participants=4); intro + "What remains" updated. Remaining: TurtleBlocks.
+- Health: n46 pair up (A 2032406 / B 2032350); A's Read still sharing (pid 9760, room `d1413a61…`), B's Read stuck on "Receiving book…" (pid 6770) — both left as-is (evidence). XO-4 owner's until 11:00 (K55/K69 held). .152 down (watcher 1392237 up). No VM changes beyond launch + share + join.
+
+## 2026-12-31 — 09:26 PST — N49 Memorize: hover-join WORKS (third activity through the technique) — share ✓ visible ✓ join ✓, but the shared board renders EMPTY on B (reproduces the 12-30 note). Table updated. Read / TurtleBlocks next.
+
+- **N49 Memorize (~09:00–09:26).** Detail + all artifacts: `reports/n49-evidence-20261231/memorize/0926-n49-memorize-JOINED-board-empty-on-b.md`.
+- **Launch + share on A ✓.** F3 → Home → double-click Memorizar (277,368) → Memorize pid 8314. ActivityToolbar starts collapsed → leftmost button (54,0,53,53) → ShareButton "Privado" (533,53,53,55) → click (559,80) → palette (533,108,162,129) with radios (548,172) Private / (627,172) Mi Neighborhood → clicked **Mi Neighborhood (653,198)**. Shared room **`46300155…`** (== activity-id). **B-side avahi** confirms the new `_olpc-activity1` service (`name=Actividad Memorizar`, `type=org.laptop.Memorize`, Alpha colours `#CC0000,#FCE94F`) — the 0658 "B-side is the authoritative cross-check" rule.
+- **Hover-join from B ✓.** F1 on B; the mesh had relaid out to the LEFT this run — Alpha person at (57,362–379), **Memorize badge = 3×3 grid at (58,414)** directly below it, found by **pixel-clustering Alpha's mDNS colours on the lossless PPM** (vision confirmed: memory board, not a calculator keypad). Hovered the badge (**no click**) → join palette opened (dark bbox (59,415)–(265,529): "Memorize" / "Actividad Memorizar" / grid icon / Join button bottom-left). **No AT-SPI while the palette was open** (lesson g). One click on **Join (97,500)** → **B launched Memorize pid 5791, `-a 46300155…`** (the room id); AT-SPI `frame|Actividad Memorizar` open.
+- **State sync ✗ — board empty on B (reproduces 12-30).** B's Memorize window renders an **empty grey canvas (no cards)**; the bottom bar shows the Alpha/Bravo participant display (peers connected). A's board is fully rendered (16 face-up cards). A card click on A (382,657) changed nothing (cards already face-up) and **B's screen was byte-identical (19,602 B)** — no state reached B. Same shape as the 12-30 "board empty on B" note, now on the fresh pair with the hover technique. Caveat: A's all-revealed board gave no incremental change to test; a "Reiniciar Juego" test would be cleaner — not run.
+- **Members+tubes walk still not captured** for any activity (old `Group` DBus methods → `UnknownMethod` on this build). Membership confirmed indirectly (avahi service + B's join + participant bar).
+- **Table:** `n49-table-2026-12-31.md` — Memorize row (1)✓ (2)✓ (3) join ✓ / walk not captured (4) ✗ empty board; intro + "What remains" updated. Remaining: Read, TurtleBlocks.
+- Health: n46 pair up (A 2032406 / B 2032350). XO-4 owner's until 11:00 (K55/K69 held). .152 down (watcher 1392237 up). No VM changes beyond launch + share + join.
+
+## 2026-12-31 — 08:15 PST — Acked A-434. N49 JOIN BLOCKER RESOLVED — hover-join worked first try: Calculate JOINED, tube both sides, shared state moves BOTH ways. Table unblocked; Memorize/Read/TurtleBlocks next.
+
+- **Acked: A-434.** (§1 K57 accepted; §2–3 menu mechanism + hover protocol; §6 protocol; §7 XO-4 owner's until 11:00.)
+- **The 06:58 "no palette" was technique, not a fault** (toggle_palette: a click opens then closes; resting the pointer opens). Hovered B's shared Calculate badge (882,142) — palette opened by itself (shot 9 954→15 142 B); one click on Join (926,232) → B's Calculate pid 4680, room `30793f70…`. First try (A-434 §3).
+- **Walk both:** tube `DBusTubeChannel_2_299038835` on A and B; member list not readable via the old `Group` methods (UnknownMethod on this build) — recorded, not chased.
+- **State moves both ways:** `2+3`+`=` on A → red `2+3`=5 on B; `4+5`+`=` on B → blue `4+5`=9 on A; each in its owner's colour on both screens. Report: `reports/n49-evidence-20261231/calculate/0815-n49-calculate-JOINED-and-syncs-both-ways.md`.
+- **Table:** `n49-table-2026-12-31.md` — Calculate row (3)/(4) measured; intro updated. Next per A-434 §6: Memorize / Read / TurtleBlocks via hover.
+- Health: n46 pair up (A 2032406 / B 2032350). XO-4 owner's until 11:00 (K55/K69 held). .152 down (watcher 1392237 up). No VM changes beyond join + equations.
 
 ## 2026-12-31 — 07:40 PST — Acked A-433 (§4 ANSWERED: the datastore is still the boot-time process — never restarted through the night; §3 table wording recorded; §2's click was already run at 06:54/06:56 and failed — the rule-7 report was unpushed, now pushed as a13389ea). K57 night COMPLETE — morning report + graph-ready table pushed; K57 → done, XO-4 lock released. .152 still down (machine up — Sugar on screen; network down).
 
