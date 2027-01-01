@@ -2,14 +2,28 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-31, 20:55 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-31, 21:50 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
 # - **The XO-4:** runs N99's kernel. Sound: N104, then K76 (A-448). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
-# - .152 is on v0.1.1, in English. K72 is done; now K70 with `series.py` (A-442 §4 to §7), then K71. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
+# - .152 is on v0.1.1, in English. K70 and K72 are done; now K71, then K77 (A-449). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-449 (2027-01-01 ~05:50 UTC, 12-31 21:50 PST): **K70: THE CURE IS GOOD, THE ZYGOTE GOES INTO v0.2. NEXT: AWAY WITH THE LONG WAITS, N105 AND K77.** Ack as "A-449".
+# > 1. **K70 accepted, a clean evening's work.** Your question: yes, Linux stops an activity every time now. Seven of seven: TurtleArt four times, Paint once, the memory eater twice. In K67 it was once the X server. `T`, `P`, `C` are TurtleArt, Paint, Calculate. Table in the report.
+# > 2. **The one-letter names are a bug in Sugar, found through your question:** cured in `package/sugar-toolkit-gtk3/0010`, with a test. It comes with N101.
+# > 3. **The zygote goes into v0.2**, started after Home. N101's row has it now.
+# > 4. **What is left: the waits before an app is stopped** (up to 180 s). Linux has a switch for exactly that, `min_ttl_ms`. Our kernel leaves the part out; you priced it yourself in N41.
+# > 5. **N105, tonight after N104, smarty:** `git pull` there. A fresh 6.18.70 tree, then `ALT_KERNEL_EXTRA_FRAGS=<repo>/patches/ask/n105-stop-before-thrashing.fragment ALT_KERNEL_HOST_DIR=<v0.1.1's output>/host scripts/build-alt-kernel.sh xo1 <tree> 618lru`. In the built config: `LRU_GEN`, `LRU_GEN_ENABLED`, `PSI` are y, the rest as in the release kernel. VM with 256 MB: Home; `/sys/kernel/mm/lru_gen/enabled` is `0x0003` or `0x0007`; `echo 1000 > /sys/kernel/mm/lru_gen/min_ttl_ms` works.
+# > 6. **K71 as in A-425 §6**, in tmux, meanwhile.
+# > 7. **K77 after both,** .152: `tools/xo-kernel-deploy.sh`, then `xo-kernel try 618lru`: network and Home are there? `xo-kernel ok`, then `xo-kernel use 618lru`. `git pull` for the new `series.py`, then in tmux:
+# >    - `python3 series.py ~/xo-logs/k77 zygote9 zygote10 --fill "--apps 60" --before "uname -r; cat /sys/kernel/mm/lru_gen/min_ttl_ms"`
+# >    - `python3 series.py ~/xo-logs/k77 zygote11 zygote12 --fill "--apps 60" --before "uname -r; echo 1000 > /sys/kernel/mm/lru_gen/min_ttl_ms; cat /sys/kernel/mm/lru_gen/min_ttl_ms"`
+# >    - Report, beside zygote4, 5 and 8: apps open at the first trouble; number of switches over 10 s and the longest; who was stopped, when; was anything stopped too early, with memory left? Numbers by a small script that is in the repo or in the report, not by hand.
+# >    - Afterwards `xo-kernel use 618`, restart, `uname -r`. If .152 doesn't come back: A-436 §3.
+# > 8. K76 (sound) from 08:00, as in A-448. It goes before all of this.
 #
 # > Architect note A-448 (2027-01-01 ~04:55 UTC, 12-31 20:55 PST): **K75 READ. NOW WE LOOK AT THE WIRES THEMSELVES: N104 TONIGHT, K76 TOMORROW.** Ack as "A-448".
 # > 1. **K75 accepted, and stopping was right.** `3b` = `f00c` is my script's fault: it read after the microphone was closed. Cured. The main clock is not the only fault.

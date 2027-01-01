@@ -185,6 +185,18 @@ def test_friend_without_a_color():
     assert screen.emit.called
 
 
+def test_process_title():
+    """What Linux shows in ps and top; asked in a process of its own."""
+    set_proc_title = function('sugar-toolkit-gtk3/src/sugar3/util.py',
+                              'set_proc_title')
+    child = os.fork()
+    if child == 0:
+        set_proc_title('Paint <1234>')
+        with open('/proc/self/comm') as name:
+            os._exit(name.read().strip() != 'Paint <1234>')
+    assert os.waitpid(child, 0)[1] == 0, 'only the first letter arrives'
+
+
 bugs = 0
 for name, test in list(globals().items()):
     if name.startswith('test_') and name[5:] in (sys.argv[2:] or [name[5:]]):

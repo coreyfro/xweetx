@@ -1,0 +1,33 @@
+From 12acd4a06466bb7febef72f65e467c32e056c9e5 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Fri, 1 Jan 2027 05:47:36 +0000
+Subject: [PATCH] util: give the whole process title to Linux, not its first
+ letter
+
+set_proc_title() passes a str to prctl(). ctypes hands that over as wide
+characters, and Linux stops at the zero byte after the first letter. So
+ps, top and the kernel's out-of-memory messages call TurtleBlocks "T" and
+Paint "P".
+
+Encode the title first.
+---
+ src/sugar3/util.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/sugar3/util.py b/src/sugar3/util.py
+index 0a8378b..742f6f0 100644
+--- a/src/sugar3/util.py
++++ b/src/sugar3/util.py
+@@ -109,7 +109,8 @@ def set_proc_title(title):
+     try:
+         import ctypes
+         libc = ctypes.CDLL('libc.so.6')
+-        libc.prctl(15, str(title), 0, 0, 0)
++        # Linux reads bytes here; of a str it would see the first letter
++        libc.prctl(15, str(title).encode(), 0, 0, 0)
+ 
+         return True
+     except Exception:
+-- 
+2.43.0
+

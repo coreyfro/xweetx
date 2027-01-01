@@ -1,0 +1,10 @@
+# N105: Linux's newer way to choose which memory to give up (multi-gen LRU).
+# What we want of it: /sys/kernel/mm/lru_gen/min_ttl_ms. With 1000 there,
+# Linux stops an app as soon as the memory used within the last second no
+# longer fits, instead of swapping for minutes. 0, the default: as before.
+CONFIG_LRU_GEN=y
+CONFIG_LRU_GEN_ENABLED=y
+
+# Which share of the time programs wait for memory; watch.py writes it down
+CONFIG_PSI=y
+# CONFIG_PSI_DEFAULT_DISABLED is not set

@@ -1,6 +1,6 @@
-# Thirteen small fixes for Sugar
+# Fourteen small fixes for Sugar
 
-All checked on 2026-12-29 (numbers 8 to 12 on 12-31) against the newest code of each project: the bug is still there, and the patch fixes it.
+All checked on 2026-12-29 (numbers 8 to 13 on 12-31) against the newest code of each project: the bug is still there, and the patch fixes it.
 `python3 test-fixes.py FOLDER` shows each one, before and after; it needs neither Sugar nor a screen.
 
 | | Goes to (github.com/sugarlabs/…) | In one sentence |
@@ -17,6 +17,7 @@ All checked on 2026-12-29 (numbers 8 to 12 on 12-31) against the newest code of 
 | 10 | `sugar-toolkit-gtk3` | The same book, one step later: the download needs a module that nobody loaded. |
 | 11 | `sugar-toolkit-gtk3` | A book or other entry without a color is shared so that nobody else can show it. |
 | 12 | `sugar` | A friend who shares such an entry, or an activity you don't have, disappears from your Neighborhood. |
+| 13 | `sugar-toolkit-gtk3` | In `ps` and `top` every activity has a name of one letter. One line, harmless, easy to see: a good one to begin with. |
 
 For a shared book to arrive, Read needs 1, 9 and 10 together. `tools/qol/test-read-sharing.py` sends real books from one Read window to another: none
 arrives before, all five do after (texts, a PDF, a name with an accent).

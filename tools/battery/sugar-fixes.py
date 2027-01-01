@@ -20,7 +20,8 @@ NAMES = {'sugar': 'sugar3-[0-9]*',
          'calculate-activity': 'sugar-activity-calculate-*',
          'turtleart-activity': 'sugar-activity-turtleart-*'}
 BUGS = ['network', 'unknown_bundle', 'open_twice', 'digits', 'right_to_left',
-        'numbers', 'share_with_a_color', 'friend_without_a_color']
+        'numbers', 'share_with_a_color', 'friend_without_a_color',
+        'process_title']
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEST = os.path.join(HERE, '../../patches/upstream-drafts/sugar/test-fixes.py')
 

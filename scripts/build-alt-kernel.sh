@@ -19,6 +19,9 @@
 # ALT_KERNEL_HOST_DIR overrides the toolchain location (N31: point it at a flavour's output
 # dir, e.g. .../output/xo1-v02chat/host, so modules match the rootfs that shipped); the
 # default is $BUILDROOT_DIR/output/$BOARD/host.
+#
+# ALT_KERNEL_EXTRA_FRAGS: more config fragments (absolute paths, with spaces between), for a kernel
+# that differs in an option or two.
 set -eu
 . "$(dirname "$0")/../tools/sanitize-ldpath.sh"   # A-189
 BOARD=${1:?usage: build-alt-kernel.sh xo1|xo4 KSRC TAG [BUILDROOT_DIR]}
@@ -42,6 +45,7 @@ case $BOARD in
        IMAGE=zImage ;;
   *) echo "BOARD: xo1 or xo4" >&2; exit 2 ;;
 esac
+FRAGS="$FRAGS ${ALT_KERNEL_EXTRA_FRAGS:-}"
 [ -x "${CROSS}gcc" ] || { echo "no toolchain at ${CROSS}gcc: build output/$BOARD first" >&2; exit 1; }
 DEPMOD=$H/sbin/depmod
 

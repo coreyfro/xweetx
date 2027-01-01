@@ -5,6 +5,8 @@ watching. Runs on the Raspberry Pi, in tmux, and takes some hours:
     series.py ~/xo-logs/k72 plain1 zygote1 zygote2 plain2 plain3 zygote3
     series.py ~/xo-logs/k72 plain4 zygote4 plain5 --fill "--apps 60"
 
+    series.py ~/xo-logs/k77 zygote9 --fill "--apps 60" --before "some command"
+
 The name of a run says which kind it is: "plain..." starts every app from
 nothing, "zygote..." with the zygote. For each run: restart the XO, prepare it,
 start watch.py and fill.py, wait for the end, fetch the files.
@@ -181,7 +183,7 @@ class Series:
         return started > 0 and (hits == 0 if kind == 'plain'
                                 else hits >= min(4, started))
 
-    def run(self, name, fill):
+    def run(self, name, fill, before):
         kind = 'plain' if name.startswith('plain') else 'zygote'
         done = '%s/%s.done' % (self.folder, name)
         if os.path.exists(done):
@@ -192,6 +194,8 @@ class Series:
         # Leftovers of a try that was broken off must not mix with this one
         self.must('mkdir -p %s && chmod 700 %s && rm -f %s/%s-*' % (
             RESULTS, RESULTS, RESULTS, name))
+        if before:
+            self.say('%s: %s: %s' % (name, before, self.must(before).strip()))
         self.must(START.format(results=RESULTS, there=THERE, name=name,
                                fill=fill))
         self.say('%s: running' % name)
@@ -211,6 +215,8 @@ def main():
     options.add_argument('folder')
     options.add_argument('runs', nargs='+')
     options.add_argument('--fill', default='--apps 4 --steps 10')
+    options.add_argument('--before', default='', metavar='COMMAND',
+                         help='on the XO, before each run; must succeed')
     options.add_argument('--host', default='root@192.168.3.152')
     options = options.parse_args()
     for name in options.runs:
@@ -219,7 +225,7 @@ def main():
     series = Series(options.folder, options.host)
     try:
         for name in options.runs:
-            series.run(name, options.fill)
+            series.run(name, options.fill, options.before)
     except (Stop, OSError, subprocess.SubprocessError) as why:
         series.say('STOPPED: %s' % why)
         return 1
