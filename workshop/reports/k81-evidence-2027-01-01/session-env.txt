@@ -1,0 +1,8 @@
+session_env.py on the card, 03:52 PST:
+SESSION pid=311 prio=1 cmd=python3 -m jarabe.main
+WROTE /tmp/pytool/session.env (DISPLAY=:0, bus set)
+rc=0
+
+env file (first 30 chars per line):
+DISPLAY=:0
+DBUS_SESSION_BUS_ADDRESS=unix:

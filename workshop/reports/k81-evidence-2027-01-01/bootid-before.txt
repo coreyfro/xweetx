@@ -1,0 +1,3 @@
+bootid before the runs (recorded per xo-lock help — compare after; a different id means a reboot, discard):
+c7f2129c-ff35-4409-9bf0-812b5f1c9caa
+Fri Jan  1 11:50:58 UTC 2027

@@ -1,0 +1,12 @@
+ready/ -> /tmp/pyv — agent sums (7 files):
+0ffe3d90de566754c5308905d5be1bd1a85217ae18a5e80ee32e6dae2983ca33  ./nopie/python
+706f93b30f4776512043e99a4d11f2493f9309669ac1dcab6a3349f190f8e5a3  ./ship/libpython3.14.so.1.0
+5b8fa73b184bb181200b1c294346b4d777b049ac732bdf1419d4c47645abc146  ./ship/python
+76d525b026dd94a25ecdb2768f603139c58616f749ef750e224fd1747693bb99  ./static/python
+0e39764c9f4e7836082034546ebc4682bc758fce381b4f5560c3ff57086ec937  ./switch/libpython3.14.so.1.0
+5b8fa73b184bb181200b1c294346b4d777b049ac732bdf1419d4c47645abc146  ./switch/python
+98e808bdc56e07a80c9496bc2961b45d1c10ab8ad8c43e93c23131594553e7a3  ./trained/python
+
+card check: cd /tmp/pyv && sha256sum -c /tmp/pyv-sums.txt
+7
+0

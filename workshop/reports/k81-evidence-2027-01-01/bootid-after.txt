@@ -1,0 +1,8 @@
+bootid after the runs (must equal bootid-before.txt — c7f2129c-ff35-4409-9bf0-812b5f1c9caa):
+c7f2129c-ff35-4409-9bf0-812b5f1c9caa
+Fri Jan  1 12:00:01 UTC 2027
+
+free after:
+              total        used        free      shared  buff/cache   available
+Mem:         229464       62968       19336       26196      147160      131580
+Swap:        229460         644      228816

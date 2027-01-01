@@ -1,0 +1,4 @@
+A-453 §3 — the one-line read, .152, 03:48 PST 2027-01-01:
+$ python3 -c "import sysconfig; print(sysconfig.get_config_var('HAVE_COMPUTED_GOTOS'))"
+0
+(expected 0 or None — A-453 §3)

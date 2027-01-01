@@ -1,0 +1,17 @@
+K81 — the five Pythons, raced on the bench XO-1 (.152) — 2027-01-01
+Task: A-453 §5 (K81). Card: bench XO-1, v0.1.1 English, kernel 6.18.70-olpcmodern.
+Lock: cron-0330-k81, taken 03:47 PST, ttl 120 min (the dead run's "k81" lock released first — it was orphaned, nothing alive on agent).
+Owner-check (A-319): rc=0, "nobody is logged in over SSH", 03:47 PST.
+A-453 §3 one-line read: HAVE_COMPUTED_GOTOS -> 0 (expected 0 or None; the card's Python runs the slow main loop). See a3-read.txt.
+Staging: ~/n106/ready/ -> /tmp/pyv (7 files; sha256sum -c on the card: 7/7 OK). See sums-ready.txt.
+         compare.py + bench.py + session_env.py -> /tmp/pytool; sums identical at both ends. See sums-tools.txt.
+session_env.py: SESSION pid=311 (python3 -m jarabe.main), DISPLAY=:0, bus set; wrote /tmp/pytool/session.env. See session-env.txt.
+Zygote: not running (ps check, 03:48 PST). Fresh start: the card rebooted 03:23 PST (the dead run's); more than five minutes of rest observed before any run.
+free before run 1: free-before-run1.txt. bootid before: c7f2129c-ff35-4409-9bf0-812b5f1c9caa (bootid-before.txt).
+Nothing installed on the card; PYTHONDONTWRITEBYTECODE=1 is set by compare.py itself.
+Run 1 attempt 1 (03:51 PST) failed at once: permission denied on /tmp/pytool/session.env — the dir was mode 700 (the card's root ssh session runs umask 077); chmod 755 on /tmp/pytool fixed it; no measurement produced.
+Run 1 (attempt 2): 03:51:35–03:55:40 PST, rc=0 -> compare-run1.txt. Command: su olpc, session env sourced, python3 /tmp/pytool/compare.py /tmp/pyv --rounds 5 --sugar.
+Lock renewed between runs (cron-0330-k81, ttl 120).
+Run 2: 03:55:40–03:59:51 PST, rc=0 -> compare-run2.txt. Same command.
+bootid after: c7f2129c-ff35-4409-9bf0-812b5f1c9caa (same as before — no reboot in between, both runs count). free after in bootid-after.txt.
+Lock released after the runs.
