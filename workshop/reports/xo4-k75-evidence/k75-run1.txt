@@ -1,0 +1,7 @@
+main clock  32256 samples, not zero: 0
+registers before: 3b=fc3c 42=0000 44=0000
+registers now:    3b=fc3e 42=5000 44=1690
+bit clock   32256 samples, not zero: 0
+main clock  32256 samples, not zero: 0
+registers after:  3b=f00c 42=0000 44=0000
+answer: bit clock, frame or data wire
