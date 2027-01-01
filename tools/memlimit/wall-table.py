@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
-"""One row per wall run (fill.py --apps 60) out of its own CSVs, for the table
-beside K67 and K70 (A-425 section 6). The CSVs must already be in the folder
-(series.py fetches them there). Usage:
+"""One row per wall run (fill.py --apps 60) out of its own files, for the table
+beside K67 and K70 (A-425 section 6). The run's files must already be in the
+folder (series.py fetches them there). Usage:
 
     python3 wall-table.py FOLDER run [run ...]
 
-    zygote13        stands for FOLDER/zygote13-fill.csv, -watch.csv, -facts.txt
+    zygote13        stands for FOLDER/zygote13-fill.csv, -watch.csv,
+                    -facts.txt, -dmesg.txt
 
-Numbers come from the CSVs only, by this script, never by hand (A-412). Per run
-it reports: apps opened; the first visit over 10 s that is not TurtleBlocks'
-first draw (the known slow first draw, always at open=4, always before the
-wall); the first death (first ENDED or RESCUE in the watch log that is not
-fill.py or watch.py itself); the longest silence (the biggest `screen` value);
-zram's data and uses at that death and at the end, and the fullest moment
-(`data` over the disksize from the run's own /proc/swaps line); and the OOM
-kills. Exit 0: every run found. 1: a file missing.
+Numbers come from the files only, by this script, never by hand (A-412). Per
+run it reports: apps opened; the first visit over 10 s that is not
+TurtleBlocks' first draw (the known slow first draw, always at open=4, always
+before the wall); the first death caused by memory pressure (an OOM kill,
+cross-checked against the run's dmesg, or a RESCUE by watch.py); the longest
+silence (the biggest `>N` in the watch log's screen column); zram's data
+(orig_data_size) and uses (mem_used_max) at that death, and the fullest moment
+(data over the disksize from the run's own /proc/swaps line); and the OOM
+kills. Benign exits (a process ending on its own, no OOM line for its pid) are
+listed but are not "the first death". Exit 0: every run found. 1: a file
+missing.
 """
 import csv
 import os
@@ -38,7 +42,7 @@ def fill_rows(folder, run):
 
 
 def watch(folder, run):
-    """(rows, comment events): rows are dicts, events are (uptime, text)."""
+    """(rows, comment events): rows are dicts, events are (uptime, kind, rest)."""
     rows, events = [], []
     for line in read(folder, run, 'watch.csv').splitlines():
         if line.startswith('#'):
@@ -48,6 +52,18 @@ def watch(folder, run):
         elif line:
             rows.append(line)
     return list(csv.DictReader(rows)), events
+
+
+def dmesg_killed(folder, run):
+    """The pids the run's dmesg says the OOM killer took."""
+    killed = set()
+    try:
+        for m in re.finditer(r'Killed process (\d+)', read(folder, run,
+                                                           'dmesg.txt')):
+            killed.add(int(m.group(1)))
+    except OSError:
+        pass
+    return killed
 
 
 def facts_disksize(folder, run):
@@ -72,8 +88,20 @@ def at_time(rows, uptime):
     return best
 
 
+def classify(kind, rest, killed):
+    """('oom'|'rescue'|'exit', pid or None) for one watch event."""
+    m = re.search(r'(?:stop\s+)?(\d+),', rest)
+    pid = int(m.group(1)) if m else None
+    if kind == 'RESCUE':
+        return 'rescue', pid
+    if pid is not None and pid in killed:
+        return 'oom', pid
+    return 'exit', pid
+
+
 def analyse(folder, run):
     fills, (watches, events) = fill_rows(folder, run), watch(folder, run)
+    killed = dmesg_killed(folder, run)
     opens = [r for r in fills if r['what'] == 'open']
     gone = [r for r in fills if r['what'] == 'gone']
     extras = [r for r in fills if r['what'] == 'extra']
@@ -83,9 +111,14 @@ def analyse(folder, run):
     first_slow = next((v for v in slow
                        if not (turtle_first and v is turtle_first)), None)
 
-    deaths = [(t, kind, rest) for t, kind, rest in events
-              if not any(r in rest for r in RUNNERS)]
-    first = deaths[0] if deaths else None
+    deaths = []
+    for t, kind, rest in events:
+        if any(r in rest for r in RUNNERS):
+            continue                      # fill.py / watch.py themselves
+        cls, pid = classify(kind, rest, killed)
+        deaths.append((t, kind, cls, pid, rest))
+    memory = [d for d in deaths if d[2] in ('oom', 'rescue')]
+    first = memory[0] if memory else None
     open_at = None
     if first:
         t = first[0]
@@ -124,8 +157,10 @@ def analyse(folder, run):
                        first_slow['open'], first_slow['uptime'],
                        first_slow['seconds'])),
         'firstdeath': ('none' if not first else
-                       't=%d %s: %s (open=%s)' % (first[0], first[1],
-                        first[2][:60], open_at)),
+                       't=%d %s pid %s (open=%s)' % (first[0], first[2],
+                        first[3], open_at)),
+        'deaths': ['t=%d %s pid %s (%s)' % (d[0], d[2], d[3], d[1])
+                   for d in deaths],
         'longest': ('screen silent %d s at t=%d' % (longest[1], longest[0]))
         if longest else 'none over 1 s',
         'zram_at_death': ('data %d kB / uses %d kB (avail %d, swap_free %d)'
@@ -141,7 +176,6 @@ def analyse(folder, run):
             if watches else 'no row'),
         'oom': '%d (first at t=%s)' % (oom_last, oom_first)
                if oom_first else '%d' % oom_last,
-        'n_deaths': len(deaths),
     }
 
 
@@ -150,7 +184,7 @@ def main():
         sys.exit(__doc__)
     folder, runs = sys.argv[1], sys.argv[2:]
     print('| run | zram disksize | apps opened | first >10 s visit, not TB first draw'
-          ' | first death | longest silence | zram data/uses at death'
+          ' | first memory death | longest silence | zram data/uses at death'
           ' | fullest zram | OOM kills |')
     print('|---|---|---|---|---|---|---|---|---|')
     missing = 0
@@ -166,6 +200,8 @@ def main():
               ' | %s | %s | %s |' % (a['run'], a['disk'], a['opened'],
               a['extras'], a['nslow'], a['firstslow'], a['firstdeath'],
               a['longest'], a['zram_at_death'], a['fullest'], a['oom']))
+        for line in a['deaths']:
+            print('|   %s death: %s |' % (a['run'], line))
     return missing
 
 
