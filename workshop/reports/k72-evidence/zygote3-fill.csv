@@ -1,0 +1,107 @@
+uptime,what,open,app,pid,seconds
+105,note,0,not installed: Abacus Chart Clock ImageViewer Labyrinth Log Memorize Pippy Portfolio,,
+113,open,1,org.laptop.Calculate,925,8.7
+115,visit,1,org.laptop.Calculate,925,1.4
+129,open,2,org.laptop.AbiWordActivity,963,11.6
+130,visit,2,org.laptop.Calculate,925,1.7
+135,visit,2,org.laptop.AbiWordActivity,963,2.4
+147,open,3,org.laptop.Oficina,1014,9.8
+152,visit,3,org.laptop.Calculate,925,5.1
+155,visit,3,org.laptop.AbiWordActivity,963,1.4
+159,visit,3,org.laptop.Oficina,1014,1.7
+171,open,4,org.laptop.TurtleArtActivity,1064,9.8
+174,visit,4,org.laptop.Calculate,925,3.5
+180,visit,4,org.laptop.AbiWordActivity,963,3.5
+185,visit,4,org.laptop.Oficina,1014,2.4
+201,visit,4,org.laptop.TurtleArtActivity,1064,14.3
+206,level,4,held,1127,0.0
+207,visit,4,org.laptop.Calculate,925,1.4
+211,visit,4,org.laptop.AbiWordActivity,963,1.6
+214,visit,4,org.laptop.Oficina,1014,0.9
+218,visit,4,org.laptop.TurtleArtActivity,1064,2.1
+222,visit,4,org.laptop.Calculate,925,1.7
+225,visit,4,org.laptop.AbiWordActivity,963,1.6
+228,visit,4,org.laptop.Oficina,1014,1.0
+232,visit,4,org.laptop.TurtleArtActivity,1064,1.6
+246,extra,5,org.laptop.Memorize,1199,11.8
+249,ready,5,after it opened,,2.8
+255,level,4,held,1127,10.0
+256,visit,4,org.laptop.Calculate,925,1.8
+261,visit,4,org.laptop.AbiWordActivity,963,2.3
+264,visit,4,org.laptop.Oficina,1014,1.0
+268,visit,4,org.laptop.TurtleArtActivity,1064,1.8
+271,visit,4,org.laptop.Calculate,925,1.7
+275,visit,4,org.laptop.AbiWordActivity,963,1.9
+278,visit,4,org.laptop.Oficina,1014,1.0
+282,visit,4,org.laptop.TurtleArtActivity,1064,1.8
+295,extra,5,org.laptop.Memorize,1282,10.5
+297,ready,5,after it opened,,2.6
+303,level,4,held,1127,20.0
+305,visit,4,org.laptop.Calculate,925,1.8
+309,visit,4,org.laptop.AbiWordActivity,963,1.8
+312,visit,4,org.laptop.Oficina,1014,1.0
+316,visit,4,org.laptop.TurtleArtActivity,1064,1.6
+320,visit,4,org.laptop.Calculate,925,2.0
+324,visit,4,org.laptop.AbiWordActivity,963,1.8
+327,visit,4,org.laptop.Oficina,1014,1.0
+330,visit,4,org.laptop.TurtleArtActivity,1064,1.8
+343,extra,5,org.laptop.Memorize,1370,11.0
+346,ready,5,after it opened,,2.3
+352,level,4,held,1127,30.0
+354,visit,4,org.laptop.Calculate,925,2.0
+358,visit,4,org.laptop.AbiWordActivity,963,2.0
+361,visit,4,org.laptop.Oficina,1014,1.0
+365,visit,4,org.laptop.TurtleArtActivity,1064,2.1
+369,visit,4,org.laptop.Calculate,925,1.5
+372,visit,4,org.laptop.AbiWordActivity,963,1.7
+375,visit,4,org.laptop.Oficina,1014,1.0
+380,visit,4,org.laptop.TurtleArtActivity,1064,2.1
+395,extra,5,org.laptop.Memorize,1454,12.8
+398,ready,5,after it opened,,3.1
+404,level,4,held,1127,40.0
+406,visit,4,org.laptop.Calculate,925,1.8
+410,visit,4,org.laptop.AbiWordActivity,963,2.2
+413,visit,4,org.laptop.Oficina,1014,1.4
+417,visit,4,org.laptop.TurtleArtActivity,1064,2.0
+422,visit,4,org.laptop.Calculate,925,2.6
+426,visit,4,org.laptop.AbiWordActivity,963,2.0
+429,visit,4,org.laptop.Oficina,1014,1.0
+433,visit,4,org.laptop.TurtleArtActivity,1064,1.7
+452,extra,5,org.laptop.Memorize,1558,17.1
+459,ready,5,after it opened,,6.8
+465,level,4,held,1127,50.0
+467,visit,4,org.laptop.Calculate,925,1.9
+471,visit,4,org.laptop.AbiWordActivity,963,2.4
+474,visit,4,org.laptop.Oficina,1014,1.1
+479,visit,4,org.laptop.TurtleArtActivity,1064,2.3
+483,visit,4,org.laptop.Calculate,925,1.9
+487,visit,4,org.laptop.AbiWordActivity,963,2.0
+490,visit,4,org.laptop.Oficina,1014,1.1
+494,visit,4,org.laptop.TurtleArtActivity,1064,2.3
+520,extra,5,org.laptop.Memorize,1663,23.3
+537,ready,5,after it opened,,17.7
+543,level,4,held,1127,60.0
+546,visit,4,org.laptop.Calculate,925,3.1
+552,visit,4,org.laptop.AbiWordActivity,963,3.8
+558,visit,4,org.laptop.Oficina,1014,3.4
+563,visit,4,org.laptop.TurtleArtActivity,1064,3.1
+568,visit,4,org.laptop.Calculate,925,3.0
+572,visit,4,org.laptop.AbiWordActivity,963,2.6
+576,visit,4,org.laptop.Oficina,1014,1.8
+583,visit,4,org.laptop.TurtleArtActivity,1064,4.3
+672,extra,5,org.laptop.Memorize,1793,87.3
+674,ready,5,after it opened,,2.4
+676,note,4,stopped by Linux: the holder,1127,60.0
+677,visit,4,org.laptop.Calculate,925,1.7
+681,visit,4,org.laptop.AbiWordActivity,963,1.6
+684,visit,4,org.laptop.Oficina,1014,0.9
+688,visit,4,org.laptop.TurtleArtActivity,1064,1.7
+691,visit,4,org.laptop.Calculate,925,1.9
+695,visit,4,org.laptop.AbiWordActivity,963,1.9
+698,visit,4,org.laptop.Oficina,1014,1.0
+702,visit,4,org.laptop.TurtleArtActivity,1064,1.8
+706,visit,4,org.laptop.Calculate,925,1.4
+710,visit,4,org.laptop.AbiWordActivity,963,1.9
+713,visit,4,org.laptop.Oficina,1014,1.3
+717,visit,4,org.laptop.TurtleArtActivity,1064,1.7
+719,note,4,end,,

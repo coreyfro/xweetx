@@ -1,0 +1,7 @@
+56937bd1-04b5-47f3-b64e-dffeefcf025c
+6.18.70-olpcmodern
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	114728		0		100
+215 oom_score_adj -500: /usr/bin/Xorg :0.0 vt01 -s 0 -noreset -allowMouseOpenFail 
+305 oom_score_adj 0: python3 -m jarabe.main 
+415 oom_score_adj 0: metacity --no-force-fullscreen --no-composite 
