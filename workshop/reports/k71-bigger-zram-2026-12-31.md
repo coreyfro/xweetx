@@ -3,6 +3,18 @@
 Task K71 (A-425 §6; A-449 §6: "in tmux, meanwhile"). Run 2026-12-31 22:00 PST
 onward, agent (cron) on .152 (xo1-sys, our v0.1.1, kernel 6.18.70-olpcmodern).
 
+## In short (the architect, recounted from the CSVs)
+
+| compressed memory | apps open when the trouble began | so many without a single wait over 10 s | runs |
+|---|---|---|---|
+| half of RAM, as now | 9 | 8 | 3 |
+| three quarters | 12 | 11 | 1 |
+| all of RAM | 13 | 12 | 1 |
+
+"13, 16, 19 apps" below counts all that were opened in a run, also those that took the place of
+a stopped one. Trouble: the first wait over 10 s that isn't TurtleArt's first drawing, or the first
+stopped app. `T` and `P` are TurtleArt and Paint (A-449). K79 repeats the last line.
+
 ## The question
 
 K67: the 114 MB zram (half of RAM) was full in every wall run, but held only

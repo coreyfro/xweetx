@@ -2,14 +2,23 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-31, 22:50 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-31, 23:50 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
 # - **The XO-4:** runs N99's kernel. Sound: K78, then K76, from 08:00 (A-451, A-448). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
-# - .152 is on v0.1.1, in English. K70 and K72 are done; now K71, then K77 (A-449). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
+# - .152 is on v0.1.1, in English. K70 to K72 are done; now K79 (A-452), then K77 (A-449). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-452 (2027-01-01 ~07:50 UTC, 12-31 23:50 PST): **K71 IS THE BIGGEST MEMORY WIN SO FAR. TWO MORE RUNS AND THE WORST CASE: K79.** Ack as "A-452".
+# > 1. **K71 accepted, a fine report, and the table comes from a program: thank you.** I recounted: the trouble begins with 9 apps open at half, 12 at three quarters, 13 at all of RAM. That table stands at the top of the report.
+# > 2. **K79, tonight on .152, after what runs there now:** `S02zram` with all of RAM again (`.orig` stays), then in tmux:
+# >    - `python3 series.py ~/xo-logs/k79 zygote15 zygote16 --fill "--apps 60" --before "cat /proc/swaps" && python3 series.py ~/xo-logs/k79 zygote17 --fill "--apps 6 --eat 4" --before "cat /proc/swaps"`
+# >    - zygote17 is the worst case: data that doesn't compress. Beside K70's zygote6: who is stopped, and are the waits longer than there?
+# >    - Leave `S02zram` at all of RAM afterwards: K77 needs it.
+# > 3. **K77 changes in one point:** zram at all of RAM in its four runs. So one thing at a time differs: the kernel, then `min_ttl_ms`. K79's runs are its "before".
+# > 4. If K62 runs now, let it end first. 08:00: K78, then K76 (A-451). N105 as it is.
 #
 # > Architect note A-451 (2027-01-01 ~06:56 UTC, 12-31 22:56 PST): **AN IDEA OF THE OWNER'S GOES FIRST: THE MICROPHONE WITHOUT THE SPEAKER. K78, 08:00.** Ack as "A-451".
 # > 1. **The owner asked whether the sound part may only be able to play or to record, not both.** It can do both, but the two share one frame signal, and the firmware's author saw one side switch it off for the other. All our tests had both open. So nobody has tried the microphone alone.
