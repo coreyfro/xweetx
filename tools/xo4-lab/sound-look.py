@@ -16,7 +16,10 @@ It also asks two questions that the settings can't answer:
 - What does the sound chip itself hold? Linux normally shows its own notes about
   the chip. For a moment we make it ask the chip (debugfs, "cache_bypass").
 - Do the wires move? The level of the five pins, read thousands of times: only
-  how often it was high, and how often it changed.
+  how often it was high, and how often it changed. Can that place show pins at
+  all that belong to a part of the chip? The other pins with such a job tell:
+  the serial cable's and the Wi-Fi's (37 to 42, 51, 52) rest high. If even they
+  always read low, "0 %" says nothing about the sound wires.
 """
 import mmap
 import os
@@ -30,6 +33,7 @@ WAIT = 15                                   # seconds until both have to run
 PINS = 0xd401e000                           # GPIO 0 is at +0x54
 POWER = 0xd4282800
 LEVELS = 0xd4019000                         # GPIO 0 to 31, one bit each
+MORE_LEVELS = LEVELS + 4                    # GPIO 32 to 63
 ENGINE = 0xc0ffd800                         # moves the samples
 PORT = 0xc0ffdc00                           # sends and receives them
 CHIP = '/sys/kernel/debug/regmap/0-001a/'
@@ -108,14 +112,23 @@ def notes_and_chip():
         ask_chip('N')
 
 
-def wires(memory):
-    """pin -> (share of the time high, share of the looks with a change)"""
-    looks = [memory.word(LEVELS) for _ in range(20000)]
+def look_at_wires(memory):
+    """The jobs and levels of pins 0 to 58. Quick: the tone is short."""
+    jobs = [memory.word(PINS + 0x54 + 4 * pin) & 7 for pin in range(59)]
+    return (jobs, [memory.word(LEVELS) for _ in range(20000)],
+            [memory.word(MORE_LEVELS) for _ in range(20000)])
+
+
+def wires(jobs, low, high):
+    """pin -> (its job, share of the time high, share of looks with a change)
+
+    Job 0 is an ordinary pin; any other number: it belongs to a part of the
+    chip."""
     found = {}
-    for pin in range(24, 29):
-        levels = [look >> pin & 1 for look in looks]
+    for pin, job in enumerate(jobs):
+        levels = [look >> pin % 32 & 1 for look in (low, high)[pin // 32]]
         changes = sum(a != b for a, b in zip(levels, levels[1:]))
-        found[pin] = sum(levels) / len(levels), changes / len(levels)
+        found[pin] = (job, sum(levels) / len(levels), changes / len(levels))
     return found
 
 
@@ -156,9 +169,10 @@ def main():
             struct.pack('<I', memory.word(start + i))
             for i in range(0, 0x1000, 4)))
         loudest = max(abs(sample) for sample in samples)
-    levels = wires(memory)
-    notes, chip = notes_and_chip()
+    looks = look_at_wires(memory)
     still = running()
+    notes, chip = notes_and_chip()
+    levels = wires(*looks)
 
     print('# while the tone plays', flush=True)
     show(WHILE_RUNNING, values)
@@ -169,13 +183,18 @@ def main():
     for address, name, _ in PIN_TABLE:
         pin = (address - PINS - 0x54) // 4
         print('%-32s high %3.0f %%, changes %3.0f %%' % (
-            name, 100 * levels[pin][0], 100 * levels[pin][1]))
+            name, 100 * levels[pin][1], 100 * levels[pin][2]))
+    print('# all other pins that belong to a part of the chip')
+    for pin, (job, high, changes) in sorted(levels.items()):
+        if job and pin not in range(24, 29):
+            print('pin %2d job %d  high %3.0f %%, changes %3.0f %%' % (
+                pin, job, 100 * high, 100 * changes))
     print("# the sound chip: register, Linux's note, the chip itself")
     for register in sorted(notes):
         same = notes[register] == chip.get(register)
         print('%s %s %s%s' % (register, notes[register], chip.get(register),
                               '' if same else '   <-- different'))
-    print('streams still running after the look: %s' % (
+    print('streams still running after looking at the wires: %s' % (
         'yes' if still else 'NO, the values may be wrong'))
 
 

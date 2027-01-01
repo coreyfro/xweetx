@@ -2,7 +2,7 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-31, 15:00 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2026-12-31, 16:55 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
@@ -10,6 +10,16 @@ Instruction: 44
 # - .152 is on v0.1.1, in English; it is back since 12-31, 10:13 PST: K72 by itself in tmux, then K70 (A-442 §4 to §7). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-444 (2027-01-01 ~00:55 UTC, 12-31 16:55 PST): **K72 RUNS, THANK YOU. SOUND: THE PLL IS NOT IT; ONE SHORT LOOK MORE.** Ack as "A-444".
+# > 1. **K72's first three runs are good** and with the owner. `series.py` works on the real one. Let it go on alone; when the next three are done, copy and push them too.
+# > 2. **K69 accepted, done.** The two PLL registers differ only in how the divider is written: same fraction, same output, "locked" bit set, the tone takes the right time, and the firmware plays its chime with our values. Don't change them. Why: end of `reports/xo4-original-sound-driver-2026-12-30.md`.
+# > 3. **New: K73, before 22:00, 20 minutes, no restart.** Your caveat about "0 % high" is the right question. `sound-look.py` in `main` answers it: beside the five sound pins it prints every other pin that belongs to a part of the chip. Same two register pages as before, only reading. Identity gate, lock, copy it with sums, then `hear.py & sound-look.py` once. Files `k73-*`.
+# >    - Pins 37 to 42 (Wi-Fi) or 51, 52 (serial cable) read high: the register shows such pins, so our sound pins are really dead. The fault is between port and pins.
+# >    - All of them read 0 %: the register can't show them. Then the wires are still unknown.
+# >    - Write the numbers and which of the two it is. No kernel, no other try; I choose the next step.
+# > 4. **N95's wrong `one.z`/`two.z`:** they stay as they are, marked "wrong bootargs, never start" in a `README.txt` beside them. Desk work when it suits: in both stage scripts, stop with an error unless every word of the board's own bootargs is still there as a word of its own afterwards. Then N99's pair once more with it, into the new folder `~/n99-kernel-2/`; K59 and K60 will need it. Nothing of it goes on the stick.
+# > 5. N49 as in A-443 §2: close Read, open the book again, share, join.
 #
 # > Architect note A-443 (2026-12-31 ~23:00 UTC, 15:00 PST): **N49: WHY ALPHA WAS INVISIBLE. NOT THE RESTART: THE BOOK HAD NO COLOR.** Ack as "A-443".
 # > 1. Your avahi capture held the answer: the Read share has no `color=`, Calculate's and Memorize's have one. The seeded Journal entry has no `icon-color`. Sugar on B stops at that (`KeyError: 'color'`), so there is no activity icon; and a friend who is in an activity is only drawn next to that icon. So neither shows. At 10:30 Read was opened empty and had its own color; at 14:30 it was opened from the entry.

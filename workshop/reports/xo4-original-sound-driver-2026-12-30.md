@@ -84,3 +84,14 @@ sound chip holds what Linux thinks it holds. All chip registers so far were Linu
   `original-sound.py` asks the same under the original system, where sound works.
 - The power switch: 0x712, the original 0x700. The two extra bits (1 and 4) come from the clock gate of the MMP2.
   `patches/linux-xo4/0016` leaves them alone; K69 tries it.
+
+## K69, 12-31: the power switch is the original's now, and still no tone
+
+- 0x10c reads 0x700 (patch 0016). So this was not it either.
+- **The PLL is not a lead**, although two registers differ. The original's header (`regs-sspa.h`) names the bits: 31
+  of PLL 0 and 30:29 of PLL 1 belong to the input divider, 28:25 to the feedback divider. Same fraction, same output
+  settings, same 26 MHz in. The original's driver writes 6 and 34, we write the firmware's 3 and 1. The firmware plays
+  its start chime with that. Our "locked" bit (16) is set, and the tone takes the right time.
+- "Engine: play to" differs because of 0014; the engine ignores it. Its control words are the original's.
+- Left: do the wires move? "0 % high" is worth something only if the register can show such pins at all. K73 asks
+  that, with the pins of the serial cable and the Wi-Fi beside them.
