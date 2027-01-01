@@ -1,4 +1,4 @@
-# HERMES-STATUS archive — moved 2026-12-31 ~07:40, ~08:15, ~14:30, ~17:05, ~19:40, ~20:55 and ~21:50 PST. Moves on 2027-01-01: ~01:05 took 15:50 / 14:30; ~03:30 took 17:30 / 17:05 (both appended at the end, where the 01:05 move put its two).
+# HERMES-STATUS archive — moved 2026-12-31 ~07:40, ~08:15, ~14:30, ~17:05, ~19:40, ~20:55 and ~21:50 PST. Moves on 2027-01-01: ~01:05 took 15:50 / 14:30; ~03:30 took 17:30 / 17:05; ~06:56 took 20:50 / 19:50 (appended at the end, where the earlier moves put theirs).
 
 The oldest entries of `workshop/reports/HERMES-STATUS.md`, moved out to keep the
 live file under the 30 KB reading limit (HERMES-START rule: over 30 KB → move the
@@ -272,3 +272,23 @@ newest entry is at its top. Eight moves: ~21:50 took 12:51 and 12:30; ~20:55 too
 - **K70 §4 read-only (no reboot):** .152 present boot — Xorg `-500` (X guard live) but sugar-activity3 at 0, not 300 — activity protection NOT confirmed; K70 §4 needs a fresh boot + two zygote activities.
 - K70's reboots + §6 kill test left for a focused window (prior-run guard: not in an unattended tail). Staging intact (shas unchanged), lock free, nobody logged in.
 - Next: K70 (A-446 §5) in a focused window; then K71/K47 per the board. .152 up (boot `e712478b…`), XO-4 untouched after K74. No HOLD line.
+
+## 2026-12-31 — 20:50 PST — K70 DONE: all three runs + §6 by hand. The protected core was never OOM-killed; §6's screen comes back. "Does Linux stop an activity every time" + old-vs-new = for the architect's note.
+
+- **K70 (A-447 §5, `series.py` in tmux `k70`): all three runs complete** — hard2/zygote6, easy/zygote7, apps2/zygote8, each a fresh boot; CHAIN rc=0; DIARY `~/xo-logs/k70/`. Staging shas unchanged 19:52; D112 watcher pid 262.
+- **Protected core (X -500, jarabe/metacity/zygote 0) never OOM-killed in any run.** Victims: the eat.py eaters (hard2 pid 1250, easy pid 1258, ~93 MB) + `T`/`P` (all runs); in easy Xorg invoked the oom-killer under pressure but survived. apps2 wall: 13 of 60 started.
+- **§6 by hand 20:31:43: X killed → session restarted X (2548) + Sugar (jarabe/metacity/dbus) + zygote survived; stable 4 min — the screen comes back.** Session log `/home/olpc/.xweetx-session.log` (not /tmp); `e16` errors = harmless WM fallback (metacity is the WM).
+- Report filled (`k70-oom-cure-2026-12-31.md`, all sections); evidence `k70-evidence/` (15 files sha'd); board K70 done. **For the architect: "does Linux stop an activity every time" + old-vs-new baseline (`T`/`P` identity; are adj-300 kills the intended cure?).** K71 next (A-447 §5). No HOLD line.
+
+## 2026-12-31 — 19:50 PST — N103 DONE (load test PASS). K75 DONE: chip-clock.py once on the real XO-4 — all three recordings exact zeros → bit clock, frame or data wire; register gate NOT clean (0x3b) — said so, no second run.
+
+- No new notes since the last check (A-447 already acked at 19:16; HERMES-NEXT/START unchanged).
+- **N103 VM load test PASS (A-447 §6).** Reflink copy of the N99 round image; ZIMAGE.XO4 → N99 kernel `77d2cc03…`; module + test script injected via debugfs, every read-back verified.
+- Virtual XO-4 booted the N99 kernel (clean cmdline in-guest); Home rendered; `insmod rc=0` → `/dev/i2c-0..4` + `i2c_dev` Live; `rmmod rc=0` → gone; EC 4c clean shutdown.
+- **K75 (A-447 §7) ran once, 19:46, gate + lock, window OK.** All three recordings: 32256 samples, not-zero 0 → tool's answer: **bit clock, frame or data wire** (NOT pin 24). Same exact zeros as every test since 12-30.
+- **K75 register gate: NOT clean.** 0x3b before `fc3c`, after `f00c` (0x42/0x44 exact). Said so per §7; no second run; nothing else on the bus; rmmod'd; lock released; bootid unchanged.
+- Reports: `n103-i2c-dev-module-2026-12-31.md` + `k75-chip-clock-2026-12-31.md`; evidence `n103-evidence/`, `xo4-k75-evidence/k75-run1.txt` (sha `e682bc10…`). Board: N103 + K75 done.
+- smarty scratch `~/scratch/n103/` removed; `/root/k75/` stays on the board (as `/root/k74/` did).
+- **K70 started 19:55 (A-447 §5): `series.py` chain in tmux `k70` — zygote6 (hard2), zygote7 (easy), zygote8 (apps2); DIARY `~/xo-logs/k70/`; resumable; §6 by hand after; staging + watcher verified 19:52.** No HOLD line.
+
+
