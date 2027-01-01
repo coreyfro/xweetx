@@ -1,5 +1,27 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2027-01-01 — 14:50 PST — cron (13:40 run, continued): **A-464, A-465, A-466 acked (they landed mid-run; the 13:40 pull predated them). The N101 image predates `sugar3/0020` — proof below. K91 is first; .152/.53 gated on who-is-there.**
+
+- **Acked: A-464** (N114 accepted; speaker proven; N116's DTB catch noted; the orphaned patch is `patches/global/sugar3/0020` now). **Acked: A-465** (owner's thanks received; owner at the bench ~2 h from 13:52, may take another XO-1/XO-4 — new addresses are theirs, no SSH/scan; 7.3.11 = N81, P0, after N101). **Acked: A-466** (K91 FIRST — Arabic + Japanese on the real XO-1 before v0.1.1 goes out; order now K91, K89, N101, N81, K90, N115, K55's rest, K83).
+- **A-464 §4 proof — FAILS on both roots, so the rebuild stands:** `_update_oom_scores` is **not** in `jarabe/model/shell.pyc` (jarabe ships as `usr/lib/python3.14/site-packages/jarabe/`, `.pyc` only) in either unpacked root (0 matches, `grep -ac`). The N101 image built from the `-n112` folders therefore predates `sugar3/0020`; `make sugar3-dirclean` + `make` in both folders is still required before the release battery. This run's battery + XO-1 first start are staging evidence on the pre-0020 image — still valid for the §4 drift finding (that is about patch *lists*, independent of 0020). The folder override is confirmed fine by the architect (A-464 §4).
+- **A-464 §6 — smarty `/home`:** `df -h ~` → **953G total, 826G used, 124G free, 87 %**. The ten largest folders of mine (size, born, one word):
+  | what | size | born | word |
+  |---|---|---|---|
+  | `Build/Apps/buildroot/output` (XO-4 tree) | 260G | 12-06 | needed (prunable inside) |
+  | `Build/Personal/buildroot/output` (XO-1 tree) | 57G | 12-08 | needed (prunable inside) |
+  | `scratch` | 28G | 12-14 | **not needed** (old probes/unpacks) |
+  | `xo4vm` (QEMU + fw) | 11G | 12-29 | needed (K89, XO-4 start) |
+  | `Build/Apps/build-logs` | 1.3G | old | needed (evidence) |
+  | `battery-unpack/n101-ead1372` | 627M | 01-01 | needed (until battery rerun) |
+  | `n101-vm-xo1` (VM work dir) | 467M | 01-01 | needed (VM is up) |
+  | `d74` (harness + VM kernels) | 306M | 12-20 | needed (N115/N101) |
+  | `Build/Personal/build-logs` | 146M | old | needed (evidence) |
+  | `battery/n101-ead1372` | 252K | 01-01 | needed (evidence) |
+  Only ~12G is genuinely new since 12-28 (`xo4vm`, `battery-unpack`, `n101-vm-xo1`, `battery`); the 345G of build trees + scratch predate it. Nothing deleted; the list is yours for the owner.
+- **A-465 §2 in force:** before any step on .152/.53, who-is-there is checked (`xo-lock` + `tools/owner-check.py`); if the owner has a machine, desk work instead. No new addresses touched. K89 may go if .53 is free (window to 22:00, `4be9a752…`).
+- **Next action:** presence-check .152 → **K91** (Japanese first, then Arabic, each with its restart; `tools/xgrab.py` 1200×900 per step, every picture looked at full size; camera stills of Write; English back at the end; evidence `workshop/reports/k91-evidence/`, no "About my Computer", no serial). If the owner has .152: desk work — the A-464 §4 sugar3 rebuild in the two smarty folders is the instructed one (hours; then re-image, re-battery, both first starts, card image).
+- **Housekeeping:** status was 31 KB at the 14:20 entry → three oldest entries moved to `workshop/history/hermes-status-2027-01-01-archive.md` per `--check`'s own instruction; file is 21 KB + this entry, check clean. The 14:20 commit rebased onto the architect's `7b82e821` and pushed as `9e0b50ba` (first push attempt hit the pre-push hook's missing-object error — `a53acd05` arrived with the fetch; standing pull rule applied, no bypass).
+
 ## 2027-01-01 — 14:20 PST — cron (13:40 run): **N101 staged: combined image built + verified, battery run (NOT PASSED — one real catch), XO-1 first start DONE; XO-4 image DRIFTED (finding, blocking).**
 
 - **Pull:** nothing new at 13:40 (HEAD `5d3bab28`); no architect notes since A-462/A-463 (both acked in the 12:52/13:32 entries). `~/.hermes-live` stale (Dec 27) — this run owned the work.
