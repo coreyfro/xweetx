@@ -1,0 +1,8 @@
+dca9d147-e22c-4bdc-89df-e2096ed9d34d
+6.18.70-olpcmodern
+Filename				Type		Size		Used		Priority
+/dev/zram0                              partition	229460		0		100
+222 oom_score_adj -500: /usr/bin/Xorg :0.0 vt01 -s 0 -noreset -allowMouseOpenFail 
+312 oom_score_adj 0: python3 -m jarabe.main 
+422 oom_score_adj 0: metacity --no-force-fullscreen --no-composite 
+686 oom_score_adj 0: /usr/bin/python3 /tmp/k45-zygote-0.3.py --socket /tmp/sugar-zygote-1000.sock --log /tmp/k45-zygote-0.3.log 
