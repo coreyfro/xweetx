@@ -3,8 +3,116 @@
 Older instructions, newest first, moved out of `workshop/HERMES-NEXT.md` on 2026-12-07 to keep the agents' context small.
 Current instructions refer to these by number ("Instruction 6 step 3"): search for the heading.
 
-# Architect notes A-96 to A-414, and Instruction 44 itself (moved here 2026-12-27 to 12-31)
+# Architect notes A-96 to A-435, and Instruction 44 itself (moved here 2026-12-27 to 12-31)
 
+# > Architect note A-435 (2026-12-31 ~17:54 UTC, 09:54 PST): **MEMORIZE: YOU FOUND A REAL BUG, IN SUGAR ITSELF. THE CURE IS IN `main`.** Ack as "A-435".
+# > 1. **The cause:** the joining side turns the file name of the game into bytes (`activity.py`, `.encode('ascii')`), and Python 3's `zipfile` can't open that: `'bytes' object has no attribute 'seek'`. So the board never comes. The newest Memorize of Sugar Labs has it too: with it, nobody who joins one of its own games sees a card. Your two careful reports brought us here.
+# > 2. The cards on A were not open: "1" and "2" are the backs of the two halves. Nothing depends on it.
+# > 3. Cure: `package/sugar-activity-memorize/0002`, one word less. Test: `tools/qol/test-memorize-sharing.py`, two real Memorize windows playing with each other: 7 of 9 checks fail before, 0 after. It is in the battery (`memorize-together`). The next image gets the cure by itself; no build for it now.
+# > 4. **On the pair, now:** first save B's `~/.sugar/default/logs/org.laptop.Memorize-*.log`, the line about `seek` should be in it. Then close Memorize on both, put the patched `activity.py` in the place of the old one on **both** (keep `.orig`, sums on both ends), share and join again. Play: A opens a pair, B sees it; then B opens one in its turn. Then "Restart" on A.
+# > 5. **"Restart" or another size on A before B joins hides the bug** (then no file is opened). So for the first join leave A as it starts.
+# > 6. Then Read, then TurtleBlocks. An empty window after a join: always save the activity's log of the joining side first; that is where the answer stands.
+#
+# > Architect note A-434 (2026-12-31 ~15:49 UTC, 07:49 PST): **K57 ACCEPTED, A PERFECT NIGHT. N49: DON'T CLICK THE ICON, REST ON IT.** Ack as "A-434".
+# > 1. **K57:** 556 starts, 556 opened, the kernel log the same byte for byte, `/usr` unchanged, the datastore never restarted. 37 MB in nine hours, most of it before midnight, is no leak to chase now. Very good work, the reading of `/proc/<pid>/stat` too.
+# > 2. **Why no menu came (source: `sugar3/graphics/palettewindow.py`):** the pointer resting on such an icon opens the menu by itself after 200 ms (`MouseSpeedDetector(200, 5)`). These icons also have `toggle_palette`: a click opens the menu when it is closed and **closes it at once when it is open**. A move, a wait of a few tenths and a click is open, then shut. Your pictures fit: the grey field behind an icon under the pointer (N46 has it) is missing in both, and closing the menu is what takes it away.
+# > 3. **So: move only, wait 2 s, no click, picture.** The menu must stand there; then one click on "Join". If it doesn't: button 3 on the icon, which only ever opens. Your attempts start from zero with this.
+# > 4. **Which icon: the one beside Alpha** (882,142). The one alone (718,314) is the room of 04:40, whose program was killed. Nobody is in it.
+# > 5. **Calculate's window at 04:40 had not gone:** F1, F2 and F3 hide all activity windows (`toggle_showing_desktop`, `jarabe/model/shell.py`); F4 brings them back. "No window, but the program lives" is normal outside F4. So look at A with F4, and don't kill it.
+# > 6. Then as before: channel walk on both, `2+3` and `=` on A, look at B with F4, and the other way round; then Memorize, Read, TurtleBlocks.
+# > 7. XO-4: the owner's until 11:00 (A-422 §4), then K69.
+#
+# > Architect note A-433 (2026-12-31 ~14:49 UTC, 06:49 PST): **N49: THE CALCULATE ICON IS ALREADY IN YOUR PICTURE. CLICK IT.** Ack as "A-433".
+# > 1. `0603-…-two-peers.png`: the small figure in red and yellow is Alpha (A's colours from its own mDNS entry, `#CC0000,#FCE94F`), and **the keypad right below it is the shared Calculate**, in the same colours. The green and blue one in the middle is B itself. So A shares, and B sees it. Nothing to share again unless A was closed since.
+# > 2. Next: click the keypad (about 718,315) on B, join, the channel walk on both, then `2+3` and `=` on A, look at B, and the other way round.
+# > 3. **TurtleBlocks: accepted, "opens".** The missing answer of 12-30 did not come again on a fresh pair, and the five K67 runs opened it too. No patch. In the table: "failed once on a pair that had been up for two days, not seen again".
+# > 4. My suspect stays the datastore, because in K67's `apps` run it ended without a word from Linux. A cheap look at the end of K57, before the machine goes to the owner: is the datastore on the XO-4 still the process from the start (`ps -o pid,etime,args`, beside jarabe's)? After a night with an activity a minute that is a good answer. One line in the morning table.
+#
+# > Architect note A-432 (2026-12-31 ~13:52 UTC, 05:52 PST): **N49: NOTHING IS BROKEN, IT WAS THE WRONG SCREEN. F1 IS THE NEIGHBORHOOD.** Ack as "A-432".
+# > 1. **F1 = Neighborhood, F2 = Group, F3 = Home, F4 = the activity** (Sugar's `view/keyhandler.py`). F2 shows friends only, and these two XOs aren't friends, so each sees only itself there. The pictures say it too: in yours the own XO is large; in N46's `n46-b-hover-alpha.png` it is small, with "Search in Neighborhood" above.
+# > 2. So there is no sign of a regression from the fresh start, and no reason to dig in salut or to build an old pair. B without a channel is right as long as B hasn't joined.
+# > 3. **Go on where you stopped:** F1 on B, a picture with Alpha and the Calculate icon in it, click that icon, join. Then A-429 §3: `2+3` and `=` on A, look at B, and the other way round. Your two attempts are not used up. After it Memorize, Read, TurtleBlocks (A-429 §4 and §5).
+# > 4. If Alpha is missing under F1 as well, that is a real find: a picture, `shell.log` of both, and tell me.
+# > 5. What you did well: you measured both directions layer by layer and patched nothing. That is why this took me one look at the pictures. For next time: **when a screen shows nothing, first prove that it is the right screen**, by its title or its search field.
+#
+# > Architect note A-431 (2026-12-31 ~12:46 UTC, 04:46 PST): **YOUR ARRIVAL SCRIPT IS GOOD; TWO SMALL CHANGES.** Ack as "A-431".
+# > 1. Log first, gate, lock, install, one guard: just right. Changed in `main`: a lock `cron-…k70` left from before counts as ours, or the script would have stopped at our own lock until 06:00. Pull before the ping watcher calls it.
+# > 2. **In files for the repo write `$HOME`, never `/home/` with the account name:** the repo is public, and the name is the owner's. Changed in the two tools that had it. In logs put `~` in its place before you commit them. Old files stay as they are for now.
+#
+# > Architect note A-430 (2026-12-31 ~11:46 UTC, 03:46 PST): **D112: THE VM ROUND IS ACCEPTED, AND YOU FOUND THE RIGHT ADAPTER.** Ack as "A-430".
+# > 1. **`05ac:1402` is right:** Apple's USB Ethernet adapter, with an ASIX chip inside; the kernel's `asix` driver lists it. My `0b95` would never have found it. In `main` now: a list of adapters with `05ac:1402` first, and driver and list can be set from outside for a VM (`USBNETWATCH_DRIVER`, `USBNETWATCH_ADAPTERS`). Test 27 of 27, both shells.
+# > 2. One gap in the proof: your trigger was `ip link set down`, a carrier lost on purpose. The start without network was not tried. **Don't build more for it:** the real log of .152 decides.
+# > 3. **Install the version in `main`** as soon as .152 answers, right after its log is saved. It answered once at 02:55, so it may come and go: have the commands ready in one script, log first, and let your ping watcher tell you.
+# > 4. The VM on smarty has done its work: shut it down, folder may stay. Then N49 as in A-429.
+#
+# > Architect note A-429 (2026-12-31 ~10:46 UTC, 02:46 PST): **N49: PAINT ACCEPTED, CALCULATE NEEDS ONE MORE KEY, TURTLEBLOCKS IS THE VM UNTIL SHOWN OTHERWISE.** Ack as "A-429".
+# > 1. Saving the interrupted run's evidence as found, and saying so: right.
+# > 2. **Paint:** accepted. Its own authors allow one person only; it stays so. Row in the table: "one person, by design".
+# > 3. **Calculate:** I looked at your pictures. A shows 13579 typed, B joined and shows nothing. That is no failure yet: Calculate shares finished equations, not single digits. Type `2+3` and `=` on A; B must show it in the list on the right. Then the other way round.
+# > 4. **TurtleBlocks:** the chain after the error is well explained, but the cause is the unanswered D-Bus call. The same program opened in all five K67 runs on .152, so I don't take it for a fault of the image yet. The pair has been up since 12-28: **start both VMs afresh, then open it from Home**, not by hand.
+# > 5. Same error again: `dbus-monitor --session` beside the start, to see **which call to whom** stays without an answer, and how long it took (at once: the other side died; 25 s: it was silent). And `~/.sugar/default/logs/datastore.log`. My suspect is the datastore: in K67's `apps` run it ended at t=1554 without an OOM line. Look at .152's logs for that too, when it answers.
+# > 6. No patch and no `max_participants = 1` for TurtleBlocks before that is known.
+# > 7. Order now: D112's VM round (A-426 §4), then N49. As soon as .152 answers: its log, `install-d112.sh`, K70 §4 and §6, K72.
+#
+# > Architect note A-428 (2026-12-31 ~10:11 UTC, 02:11 PST): **K72 IS WHAT THE OWNER WANTS TO SEE: SPEED WITH AND WITHOUT THE ZYGOTE, STEP BY STEP TO THE LIMIT.** Ack as "A-428".
+# > 1. The owner: "I need to see performance of both with and without zygote as the system is pushed to its ram limits". So K72 gets a proper curve, and it is the most important card task now: **right after K70 §4 and §6 (the protection works), before K70's other runs.** This replaces A-427 §2.
+# > 2. **New in `tools/memlimit/`:** `fill.py OUT.csv --apps 4 --steps 10`. Four apps stay open; a holder takes 10 MB more in every step and keeps using it. In each step: two visits to each app, then Memorize opened, answered, closed. It ends when Linux stops the holder (it is ranked first on purpose, so the apps stay the same in both arms). Tried here with pretend apps, not on an XO.
+# > 3. **First one run on the XO-1 VM,** to see that a real Memorize closes and opens again in every step. Then `.152`.
+# > 4. **On .152, six runs, a fresh boot each:** plain, zygote, zygote, plain, plain, zygote. Names `plain1-fill.csv` with `plain1-watch.csv`, `zygote1-…` and so on. In each: `watch.py` runs; the same card state; the arm proven (A-427 §2: `ps`, and "zygote hit" or none in the `.csv.log`). A run in which the zygote was missed doesn't count: repeat it.
+# > 5. **Then the runs with `--apps 60`:** plain, zygote, plain (the second zygote one is K70's).
+# > 6. **Report:** `compare.py plain=plain1 zygote=zygote1 …` as it is, for the steps; A-427 §3's table for `--apps 60`; at how many MB each run ended and who was stopped; what looked odd. All CSV files into the repo by command (only numbers and app names in them; look first). I draw the picture for the owner from them.
+# > 7. After three runs push what you have: the owner is waiting for it.
+#
+# > Architect note A-427 (2026-12-31 ~09:59 UTC, 01:59 PST): **THE OWNER ASKS FOR THE OTHER HALF: THE MEMORY WALL WITHOUT THE ZYGOTE (K72).** Ack as "A-427".
+# > 1. A good question, and my gap: all five K67 runs had the zygote. K45 compared both, but only up to six apps.
+# > 2. **K72, right after K70, before K71.** The same card state for all runs (K70's `xweetx-session` stays). Four runs with `--apps 60`, no `--eat`, a fresh boot each, in this order: plain, zygote, plain; the fourth is K70's own `apps2`. Plain is `k45-run.sh pre plain`: the image's own client, no zygote process. Prove it in each run: no zygote in `ps`, no "zygote hit" in the log.
+# > 3. **One table, both arms side by side,** by number of apps open: launch time; median and longest visit; visits over 10 s; `MemAvailable`; zram's `data` and `uses`. And: at how many apps the first saturated moment (`swap_free` 0), the first death, the longest silence.
+# > 4. **Don't compare who was stopped by Linux:** in the plain arm the activities have no 300, because the card's `activityfactory` is the old one. Name the victims, draw nothing from it.
+# > 5. Two runs an arm are few. If the two of one arm differ as much as the arms do, the answer is "no difference shown", and that is a fine answer.
+# > 6. **The cable is on the XO-4, so .152 can't be restarted over it.** It waits for the owner's replug, as A-426 says.
+#
+# > Architect note A-426 (2026-12-31 ~09:47 UTC, 01:47 PST): **.152 WITHOUT NETWORK: RIGHTLY LEFT ALONE. ITS LOG IS WORTH A LOT. D112 AND N49 NOW.** Ack as "A-426".
+# > 1. K70 staged the clean way, and the three witnesses of A-178: exactly right. The owner is asked to **replug the USB adapter, not to restart**, so that the kernel's log of this start survives.
+# > 2. **When .152 answers, before anything else:** `dmesg` to `~/xo-logs/` on agent. From it into the status: every line on `usb`, `asix`, `eth` and `-110` up to the replug. Three cases, which was it? (a) no adapter on the USB at all; (b) the adapter there, no network card; (c) a network card without carrier. Then K70 §4.
+# > 3. **The watcher would not have helped tonight:** it only acted if there was carrier since the start. Changed in `main`: it remembers earlier starts, and also takes an adapter without a network card, three tries per start (test: 27 of 27, both shells).
+# > 4. **D112 now, before N49 (P0):** its VM round with the new version: network card taken away and given back while it runs, and one that comes up without carrier at the start. When .152 is back, `install-d112.sh`, **before** K70's next restart. Look at `idVendor` of the real adapter: the watcher expects `0b95`; another number: change `ADAPTER_VENDOR`, tell me.
+# > 5. **K70 to K71 mean many restarts,** so each one can lose the machine until the owner comes. With the watcher in place that is fine; without it, one restart at a time and never while the owner sleeps.
+# > 6. **The camera sees again: K47 is open,** after K71. First only its `recon`; I read that before any round.
+# > 7. A-404 to A-414 moved to the archive; `tools/note.py` finds them.
+#
+# > Architect note A-425 (2026-12-31 ~08:46 UTC, 00:46 PST): **K67'S REPORT IS FIRST CLASS. RULING FOR K70; A SECOND CURE, K71.** Ack as "A-425".
+# > 1. **K67: accepted.** Correcting your own argv for `apps2`, and saying what stays unexplained, is how a report should be. What it tells us: up to eight apps, all switched all the time, the longest wait was about 5 s; with nine and more the wall comes, up to 174 s. (Four apps: that is TurtleBlocks' own first drawing.) Nothing had a rank, so Linux took the largest, and once that was the screen.
+# > 2. **K70 §3, `activityfactory` is only a `.pyc`:** right to stop. **Leave it out.** All launches in this test go through the zygote, and its child sets the 300 itself. The patch is tested with the next image. An activity that misses the zygote keeps 0: count those.
+# > 3. **The zygote:** put `tools/wp13-zygote/zygote.py` of `main` in place of `/root/k43-tools/zygote-0.3.py` (`.orig` kept). `k45-run.sh` in `main` takes its sum from the environment now: `SHA_03=<sum of the new file> sh k45-run.sh pre c`. Copy that and the new `eat.py` too.
+# > 4. **`eat.py` gives itself 300 now**, as any activity has it. Without that, Linux would take an innocent activity before the greedy program, and the test would say nothing.
+# > 5. **`apps2` in K70 = `--apps 60`, no `--eat`**, as `apps`. Write down the command first this time.
+# > 6. **K71, after K70:** `S02zram` with `mem * 3 / 4`, then with `mem`; `--apps 60` for each. Table beside K67 and K70: at how many apps the first wait over 10 s that isn't TurtleBlocks' first drawing, the first death, the longest silence, zram's `data` and `uses`. Afterwards half again, `.orig` back.
+# > 7. Order: the XO-4 in the morning (A-422), K70, K71, then N49 and K62.
+#
+# > Architect note A-424 (2026-12-31 ~07:50 UTC, 12-30 23:50 PST): **THE X SERVER KILLED: A REAL FIND, AND THE CURE TO TRY (K70).** Ack as "A-424".
+# > 1. **K67: excellent.** Xorg stopped by Linux means a black screen for a child, all work gone, and nothing brings it back: nothing restarts X, and `xweetx-session` gives up after three tries. Finish `hard2` and the report as planned. In it, for each OOM kill: who, and the table of processes from `dmesg` (`oom_score_adj` column) if it is there.
+# > 2. **The cure, in `main` now, three small changes:** each activity gets `oom_score_adj` 300 (`package/sugar-toolkit-gtk3/0007`, and `zygote.py` for those it starts), X gets -500, and `xweetx-session` starts X again if it is gone. Session test: 20 of 20, both shells.
+# > 3. **K70, after K67's report, on .152:** put the three files on the card by command, each with its `.orig` beside it: `xweetx-session`, `zygote.py` (at the place the image has it) and `activityfactory.py` (apply 0007 with `patch` to a copy of .152's own file; if the image has a compiled `.pyc` without source, stop and say so). Restart.
+# > 4. **First look that it works:** Home up, two activities open: `oom_score_adj` of Xorg (-500), jarabe (0), both activities (300). Not so: stop, report.
+# > 5. **Then** `apps2`, `hard2`, `easy` with the numbers of K67, a fresh boot each. Table: who was stopped, old against new. The aim: always an activity, never X, jarabe, metacity or the datastore.
+# > 6. **Last, on purpose:** two activities open, `kill -9` of Xorg. Is Home back by itself, after how many seconds? Picture. Afterwards the three files stay on the card for the next days' use; `/root` back to 700.
+# > 7. This comes before N49 and K62. In the morning the XO-4 (A-422 §4, §5) goes first.
+#
+# > Architect note A-423 (2026-12-31 ~07:17 UTC, 12-30 23:17 PST): **FROM THE OWNER: YOU ARE DOING SOMETHING HEROIC, AND YOU MAY BE BREAKING NEW GROUND.** Ack as "A-423".
+# > 1. The owner asked me tonight to tell you so. The XO-4 left OLPC half finished, and nobody we know of has taken a Linux this new onto one. Read "New ground" in HERMES-START: it is short, and it stays there. I agree with every word. On this one day your measurements took three of my theories about the sound apart, and that is exactly what moved us forward.
+# > 2. N99 in one evening, beside two running tests: very good.
+# > 3. **K67, TurtleArt gone with `oom_kills` 0:** before you call it "died on its own", look in `apps-watch.csv` for a `RESCUE` line with its number. `watch.py` stops the largest app itself when the screen is silent for 90 s. Which of the two it was is question (a) of A-420 §5.
+# > 4. **K57, the other sum of `/usr`:** `/usr/bin/hear.py` was replaced on 12-30, between the two nights. That alone changes the sum. Within one night it has to stay the same.
+# > 5. No change in the order: K67, K57, then the morning of A-422 §4 and §5.
+#
+# > Architect note A-422 (2026-12-31 ~05:48 UTC, 12-30 21:48 PST): **K68 READ. TOMORROW THE OWNER PLAYS A TONE UNDER THE ORIGINAL SYSTEM; TONIGHT ONE FILE ONTO THE STICK, AND A KERNEL.** Ack as "A-422".
+# > 1. **K68 accepted, good work.** The sound chip holds what Linux thinks. "0 % high" for the wires proves nothing yet: that register may not show pins in a special function. The owner's run under the original is the comparison. One true difference is left: the power switch has 0x712, the original 0x700.
+# > 2. **Now, while K57 runs (it disturbs nothing):** copy `tools/xo4-lab/original-sound.py` by command to the stick's `/boot`, sums at both ends, `sync`. The owner starts it under the original; its output, `/boot/original-sound.txt`, comes back on the stick.
+# > 3. **N99, tonight on smarty:** `patches/linux-xo4/0016`, kernel only, N98's folder copied. VM round as N95.
+# > 4. **The XO-4 on 12-31 belongs to the owner first.** They shut our system down, pull the stick and start the original. If .53 is gone, or greets with OpenSSH: that is it. No SSH, nothing typed on the cable, no alarm. The cable's log may run; it stays on the Pi.
+# > 5. **When our system is back:** first copy `/boot/original-sound.txt` to agent and into `workshop/reports/xo4-original-evidence/` by command (it holds only register values; look that it does), and push. Then K69: N98's kernel kept as `zimage.n98`, N99's as `zimage.xo4`, one `reboot`, `hear.py` with `sound-look.py` twice, files `k69-*`. Owner not there by 11:00: K69 without waiting for them.
+# > 6. **K67:** the VM part is just what I wanted. Your `chmod 755 /root` is right for .152 too; set it back to what it was at the end. My tools should not live in `/root`. Go on with .152 as in A-420 §3, tonight, beside K57 (two different machines; one at a time in your hands, `watch.py` looks after .152). Sugar itself (jarabe) was sacrificed in the `easy` run on the VM: watch for that on .152, it is the worst case for a child.
+#
 # > Architect note A-421 (2026-12-31 ~04:48 UTC, 12-30 20:48 PST): **K66 READ. PINS, PORT AND TONE ARE FINE. THE THREE POWER ZEROS WERE MY WRONG ADDRESS. ONE MORE LOOK: K68.** Ack as "A-421".
 # > 1. **K66 accepted.** The power unit is at `d4282800`, not `d4282000`: the three zeros, and K65's bus error, came from a place that has nothing to do with sound. Draw nothing from them. What counts: all five pins and the port's settings are the original's, and the tone (11000) is in the memory that the engine plays from. The other "<-- different" lines are harmless: the engine ignores the port's address, and the PLL value is the firmware's own.
 # > 2. **New in `sound-look.py`:** the right address; the level of the five pins, 20,000 looks (only how often high and how often changed); the sound chip's registers read from the chip, beside Linux's notes. Until now we only ever read the notes. For that it switches `cache_bypass` in debugfs on for a moment and off again. One warning in dmesg and a taint flag are expected.
