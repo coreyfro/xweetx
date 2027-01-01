@@ -34,6 +34,13 @@ PYTHON3_CONF_ENV += \
 	ax_cv_check_cflags__Werror__mavx2=no
 endif
 
+# CPython's interpreter loop has a fast form ("computed gotos"). configure finds out with a small program that it runs;
+# when cross-compiling it can't run one and quietly answers "no", so every Python made by Buildroot has the slow loop.
+# The second switch lets libpython call its own functions directly; CPython sets it itself, but only in a build that
+# also trains itself on the target. Together 4 to 9 % less time on a PC, 32 bit (2027-01-01, docs/PERFORMANCE.md).
+PYTHON3_CONF_OPTS += --with-computed-gotos
+PYTHON3_CFLAGS += -fno-semantic-interposition
+
 # OpenSSL (in the image since Instruction 23, for OpenSSH's ssh-keygen) builds its x86 assembler with SSE2 paths it
 # picks at run time by CPUID: 6518 SSE and 2 3DNow! instructions in libcrypto.so.3 (check-elf.sh strict, attempt 18,
 # 2026-12-09). As for GnuTLS and CPython above, we don't ship code we rely on CPUID to avoid. no-asm (plain C; it

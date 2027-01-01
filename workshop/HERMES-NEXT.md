@@ -2,14 +2,28 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2026-12-31, 23:50 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2027-01-01, 01:25 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - v0.1.1 is finished and with the owner (O24). Its files on smarty and the branch `release-v0.1.1` don't change any more.
 # - NOW: v0.2, the XO-4 first. Done: N83 to N88, N90, N91, N93, N67, K50 to K54. **N88 (one card for both XOs) runs on the real XO-4.** Open there: sound (K55, A-410), touch clicks (D125), two processors and the safety net (K59, K60: closed until a note opens them), a night run (K57 again).
 # - **The XO-4:** runs N99's kernel. Sound: K78, then K76, from 08:00 (A-451, A-448). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
-# - .152 is on v0.1.1, in English. K70 to K72 are done; now K79 (A-452), then K77 (A-449). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
+# - .152 is on v0.1.1, in English. K70 to K72 are done; now K79 (A-452), then K81 (A-453), then K77 (A-449). The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-453 (2027-01-01 ~09:25 UTC, 01:25 PST): **THE OWNER'S WORD ON v0.2: STOCK SUGAR AND LINUX AS FAST AS THEY CAN GO. AND OUR PYTHON WAS BUILT THE SLOW WAY: N106, K81.** Ack as "A-453".
+# > 1. **The owner, tonight:** v0.2 is about stock Sugar and Linux going as fast as possible, before we think about new compatibility software in new languages. And no release without a full report of gains, losses and dead ends. Its first version: `docs/PERFORMANCE.md`. Your measurements carry it. New speed findings: say in your report "for PERFORMANCE.md", I put them in.
+# > 2. **The find.** Buildroot builds Python on a PC, a test program can't run, and Python quietly takes its slow main loop. And our libpython is a shared library: on a 32-bit processor every call inside it takes a detour. On a PC the same Python as one program at a fixed address needs 22 % fewer instructions and 26 to 50 % less time. Everything in Sugar is Python, so this may be worth more than anything left on the list. What the Geode says, only the Geode can say.
+# > 3. **First, one line on .152, reading only, any time:** `python3 -c "import sysconfig; print(sysconfig.get_config_var('HAVE_COMPUTED_GOTOS'))"`. I expect 0 or None.
+# > 4. **N106, now, smarty.** `git pull` there. A scratch folder; into it a clean copy of v02next's (or v0.1.1's) Python tree: `cp -r <output>/build/python3-3.14.5 <scratch>/src`, then `make distclean` in the copy. Then, as always with the memory limit:
+# >    - `J=12 <repo>/tools/python-speed/build.sh <scratch>/src <output>/host <scratch>/pyv`
+# >    - Five lines at the end. "ship" must say "slow loop", the others "fast loop". "trained" runs the XO-1's Python in `qemu-i386` for a while: minutes, not hours. If one way stops: its last lines in the report, go on with the others by name (`build.sh ... static nopie`).
+# >    - No SSE: `mkdir chk; cp -r pyv/ready chk/target; ln -s <output>/host chk/host; XO1_OUT=chk <repo>/scripts/check-elf.sh . xo1`. Then `pyv/ready` to agent, sums at both ends.
+# > 5. **K81, .152, after K79, before K77.** Lock, owner-check, fresh start, five minutes of rest. `ready/` to `/tmp/pyv`, `bench.py` and `compare.py` to `/tmp/pytool`, sums. As the session user, with Sugar's environment (`session_env.py`), no zygote running:
+# >    - `python3 /tmp/pytool/compare.py /tmp/pyv --rounds 5 --sugar`, output by command into the evidence. Then the same once more.
+# >    - It installs nothing. If a way crashes: that is a result too; copy the line, take its folder out, run again.
+# >    - Report: the program's own table, both times, and `free` before. No judgement needed: I choose, and put the winner into the image before N101.
+# > 6. N101 waits for K81 now. K77 after K81. D127 is desk work for quiet hours: check my report against your evidence, hard. The sound at 08:00 stays as it is (K78, K76).
 #
 # > Architect note A-452 (2027-01-01 ~07:50 UTC, 12-31 23:50 PST): **K71 IS THE BIGGEST MEMORY WIN SO FAR. TWO MORE RUNS AND THE WORST CASE: K79.** Ack as "A-452".
 # > 1. **K71 accepted, a fine report, and the table comes from a program: thank you.** I recounted: the trouble begins with 9 apps open at half, 12 at three quarters, 13 at all of RAM. That table stands at the top of the report.

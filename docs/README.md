@@ -26,6 +26,7 @@
 
 | Document | For |
 |---|---|
+| [`PERFORMANCE.md`](PERFORMANCE.md) | what got faster, what got slower, and the dead ends; the table v0.2 has to fill before its release |
 | [`BASELINE.md`](BASELINE.md) | the first comparisons against the original OLPC OS (December 2026), and the A/B protocol |
 | [`BENCH-REALWORLD.md`](BENCH-REALWORLD.md) | the everyday-tasks benchmark: the original OS against ours on one XO-1 |
 | [`SDBENCH.md`](SDBENCH.md) | the SD card benchmark (it erases the card) |

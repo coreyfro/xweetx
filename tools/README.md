@@ -19,6 +19,7 @@ says what the task was. One-off scripts nobody needs any more are in [`old/`](ol
 | **Original OS against ours** | `k47/` |
 | **Measure** | `xo-bench.sh`, `home-fair-test.py`, `kernel-ab.sh`, `sdbench.py` (erases the card; its measurements never change), `bench-realworld.py`, `geode/` |
 | **Faster launches (v0.2)** | `wp13-zygote/`, `zygote-preload-probe.py` (used by `build.sh`), `n68/`, `k43/`, `d100/` |
+| **A faster Python** | `python-speed/` (`build.sh` makes the same Python in five ways, `compare.py` times them on an XO) |
 | **Serial and first contact** | `xo-up.py` (is the XO up? network and cable), `xo_serial_broker.py`, `xo_serial_client.py`, `capture-xo4-serial.py`, `xo-recon.sh`, `xo-enable-ssh.sh` |
 | `memlimit/` | Fills an XO's memory with apps, keeps switching between them, and records what gives way first (`fill.py`, `eat.py`, `watch.py`); `compare.py` puts several runs side by side; `series.py` does many runs on the bench XO-1 by itself, restarts included |
 | **XO-4 start** | `xo4-vm/` (a virtual XO-4 that runs OLPC's real firmware; own README), `xo4-probe/` (shows on the XO-4's screen where a start stops; own README), `xo4-lab/` (finding things out on the real one: watchdog as a safety net, restart, speed, the owner's hands-on test; own README) |

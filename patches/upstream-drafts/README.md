@@ -7,7 +7,7 @@ prepares and tests, says so in every patch, and never sends or signs.
 |---|---|---|
 | [`linux/`](linux/README.md) | Linux: 7 patches in 6 parcels, 1 report | 1 parcel ready, 4 after one more test each, the rest waits |
 | [`sugar/`](sugar/README.md) | Sugar and activities: 11 small fixes | ready; 9 more need work |
-| [`other/`](other/) | bug reports without code: QEMU, NetworkManager, PyGObject | QEMU is ready (O26); the others are short and need a last look |
+| [`other/`](other/) | bug reports without code: QEMU, NetworkManager, PyGObject; one line for Buildroot (a faster Python) | QEMU is ready (O26); the others are short and need a last look |
 | [`not-sending/`](not-sending/REJECTED.md) | wrong, already solved there, or not good enough, and why | |
 
 **[`EXPLAINED.md`](EXPLAINED.md): the Linux faults in plain words.** Start there.
