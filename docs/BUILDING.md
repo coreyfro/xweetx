@@ -14,6 +14,7 @@ any more. **Most people don't need this:** the ready-made v0.1 image is on the
   offers signed "persistent developer key" firmware that unlocks a laptop for good: see the OLPC wiki page
   [*Persistent developer key firmware*](https://wiki.laptop.org/go/Persistent_developer_key_firmware) (XO-1: `q2p01`, `bootfw0.zip`, installed from a USB drive with a charged
   battery and mains power). It rewrites the laptop's firmware; follow OLPC's page exactly.
+  Never on the prototypes B1 and B2: OLPC's wiki says some versions brick them, and `q2d16` is the last one known to work on a B2.
 - An SD card of 4 GB or more (some "2 GB" cards are slightly too small). Its contents will be erased.
 
 Packages (Debian/Ubuntu names):

@@ -54,6 +54,7 @@ card. Then Sugar asks your name and favorite colors, and you're home.
 **Is my XO unlocked?** Press **Esc** right after power-on. If you get an `ok` prompt, it is. If not, OLPC offers
 [firmware that unlocks an XO for good](https://wiki.laptop.org/go/Persistent_developer_key_firmware) (the wiki asks
 for a login and shows it to you). It rewrites the laptop's firmware, so follow OLPC's steps exactly.
+**Not for the earliest prototypes:** newer firmware can ruin test builds B1 and B2 (a label under the battery says which one you have).
 
 ## Five things to try first
 

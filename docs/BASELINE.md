@@ -96,8 +96,10 @@ video of the screen plus serial timestamps, as SPEC section 12 planned), and Wri
 ## 5. More XO-1s
 
 The owner has **7 XO-1s, 5 XO-4s and two beta hardware versions**. The betas are **older than the XO-1** (pre-production
-boards); one has half the XO-1's RAM (128 MB), the other is not yet identified (read its firmware banner, change
-nothing). They're outside "every XO" (SPEC section 1); the 128 MB unit is a useful memory stress test. **Today (owner, 2026-12-07 ~01:45 UTC; one agent since 2026-12-08): one BEETX XO-1.** OLPC's wiki page with the persistent developer
+boards). One has 128 MB and glossy plastic all over: a **B1** (white letters on the keys) or a **B2-1** (black letters), with the older
+Geode GX processor. The other has 256 MB and is half glossy, half textured: probably a **B3** or **B4**, with the Geode LX of the
+production XO-1 (the B2 had no textured plastic yet). To confirm: the label under the battery, and the firmware's banner.
+**Change nothing on either, and never the firmware:** it can brick a B1 or B2. Our kernel and screen driver are built for the LX only. They're outside "every XO" (SPEC section 1); the 128 MB unit is a useful memory stress test. **Today (owner, 2026-12-07 ~01:45 UTC; one agent since 2026-12-08): one BEETX XO-1.** OLPC's wiki page with the persistent developer
 key firmware now needs a password, so neither locked unit can be unlocked yet (the owner is asking OLPC's admins).
 Until then **xo1-sys (.152) is the only XO-1 that boots our card, and the agent guards it** with `xo-lock`
 (WORKPACKAGES rule 10): kernels and M2a as well as the Sugar runs, each Sugar from its own tree on .152's one
