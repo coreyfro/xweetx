@@ -1,0 +1,7 @@
+== copying images into /home/redacted/n101-vm-xo1-v02next (sparse) ==
+== display: fbdev instead of geode, in the copy only ==
+== variant 6.18 into the card's slot files; key injection ==
+== booting QEMU (tcg i386, 256 MB, port 2252) ==
+== waiting for the guest's SSH (first boot; <= 300 s) ==
+== SSH up. Guest: 6.18.68-olpcmodern ==
+== D74 VM ready: work=/home/redacted/n101-vm-xo1-v02next port=2252 pid=4125701 ==

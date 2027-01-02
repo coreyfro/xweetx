@@ -1,0 +1,74 @@
+n101: qemu pid 4126693 at 04:08:44 img=/home/redacted/scratch/n95/run/n95-n101.img
+{'return': {}}
+{'return': {}}
+{'return': {}}
+{'return': {}}
+{'return': {}}
+{'return': {}}
+12.1
+0.0
+0.0
+0.0
+0.0
+0.0
+253.9
+{'return': {}}
+n101: home frame 22671 bytes (rendered >= 16000)
+{'return': {}}
+cannot connect to /home/redacted/scratch/n95/run/n95.qmp
+cannot connect to /home/redacted/scratch/n95/run/n95.qmp
+n101: PASS qemu exited on its own
+n101: 4c=1 4b=0
+--- error scan (expect none) ---
+n101: checks 3823 bytes, dmesg 70339 bytes
+n95checks start Tue Jan  2 00:10:33 UTC 2001
+=== uname ===
+Linux xo 6.18.70-olpcmodern #1 SMP Fri Jan  1 16:24:15 PST 2027 armv7l GNU/Linux
+=== cmdline ===
+console=ttyUSB0,115200 console=tty0 root=PARTUUID=4f4c5043-03 rootwait mitigations=off fbcon=font:SUN12x22 loglevel=6 nr_cpus=1 clk_ignore_unused pd_ignore_unused console=ttyS2,115200 console=tty0 console=ttyUSB0,115200 root=PARTUUID=4f4c5043-03 rootwait loglevel=8
+=== asound cards ===
+ 0 [XO             ]: OLPC_XO - OLPC XO
+                      OLPC XO
+=== sound devices ===
+card0
+controlC0
+pcmC0D0c
+pcmC0D0p
+timer
+=== devices_deferred ===
+=== aplay attempt (may fail; an oops is the failure) ===
+aplay rc=1
+Playing WAVE '/usr/share/sugar/activities/Chat.activity/sounds/alert.wav' : Signed 16 bit Little Endian, Rate 22050 Hz, Mono
+Aborted by signal Terminated...
+aplay: pcm_write:2191: write error: Interrupted system call
+=== dmesg: sound ===
+[   82.449381] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000002]
+[   82.449925] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000040]
+[   82.451643] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000028]
+[   82.452193] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000028]
+[   82.452700] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000028]
+[   82.453201] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000028]
+[   82.453698] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000028]
+[   82.454247] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000028]
+[   82.455904] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000028]
+[   82.456420] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000028]
+[   82.456921] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x0000002c]
+[   82.457410] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x0000002a]
+[   82.457905] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x0000002a]
+[   82.459448] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x0000002c]
+[   82.459995] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x0000002a]
+[   82.460506] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x0000002a]
+[   82.460997] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000002]
+[   82.461481] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000002]
+[   82.461928] rt5631 0-001a: ASoC error (-121): at soc_component_read_no_lock() on rt5631.0-001a for register: [0x00000002]
+[   99.773103] rt5631 0-001a: ASoC error (-22): at snd_soc_dai_set_sysclk() on rt5631-hifi
+=== dmesg: oops scan (expect empty) ===
+[    0.000000] OF: reserved mem: 0x7f700000..0x7f7fffff (1024 KiB) nomap non-reusable ramoops@7f700000
+[    0.000000] Call trace: 
+[    0.000000] Call trace: 
+[    0.209078] printk: legacy console [ramoops-1] enabled
+[    0.210116] pstore: Registered ramoops as persistent store backend
+[    0.210182] ramoops: using 0x100000@0x7f700000, ecc: 0
+oops-scan-done
+=== n95checks end Tue Jan  2 00:11:39 UTC 2001 ===
+n101 done at 04:11:55

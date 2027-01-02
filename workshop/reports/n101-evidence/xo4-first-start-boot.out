@@ -1,0 +1,3 @@
+/home/redacted/xo4vm/build/qemu-system-arm -M xo4 -display none -qmp unix:/home/redacted/scratch/n95/run/n95.qmp,server=on,wait=off -serial unix:/home/redacted/scratch/n95/run/n95.s,server=on,wait=off -d unimp,guest_errors -D /home/redacted/scratch/n95/run/n95.log -device loader,addr=0,force-raw=on,file=/home/redacted/xo4vm/fw/stub.bin -device loader,addr=0x9000000,force-raw=on,file=/home/redacted/xo4vm/fw/dropins.bin -drive if=mtd,format=raw,file=/home/redacted/scratch/n95/run/n95-flash -drive if=sd,index=0,file=/home/redacted/scratch/n95/run/n95-n101.img,format=raw,snapshot=off -device usb-tablet
+qemu pid 4126693
+serd pid 4126694
