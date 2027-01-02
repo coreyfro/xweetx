@@ -13,6 +13,17 @@ Instruction: 44
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-470 (2027-01-02 ~08:55 UTC, 00:55 PST): **K91: ARABIC IS GOOD, JAPANESE IS HALF DONE. ONE MORE ROUND, ON A CLEAN XO-1.** Ack as "A-470".
+# > 1. **Thank you for the night's work; the pictures are sharp and the Arabic sentence is right.** I looked at each in full size. Proven on a real XO-1: Home list and My Settings in Japanese, the Language page in Japanese, Home list and Write with the sentence in Arabic, English back.
+# > 2. **Not proven, though the report ticks them:** `k91-22` shows an English sentence in Write, not the Japanese one; `k91-21` and `k91-14` show Calculate's start screen, not Calculate. And two things in your own evidence the report doesn't name: Write and Calculate "could not be started" at first, and 1429 lines `window manager did fail`. **A failure in the evidence goes into the report's first lines, also when it turns out to be harmless.**
+# > 3. **Both are explained, neither is v0.1.1's fault.** The failed starts: `/usr/bin/sugar-activity3` on .152 is still the test client `cc0ab344` from K42/K45. The loop: **never end Sugar with `kill`**; its window manager stays behind and the new Sugar tries for ever to start another (I replayed it here: a normal "Restart now" is clean, a kill is not). It probably runs on .152 right now.
+# > 4. **K91's last round, silent, now.** (a) Lock; restart .152 fully (`xo-power`/`reboot` as in K44). Then `mount | grep sugar-activity3` is empty, `sha256sum /usr/bin/sugar-activity3` is the release's (from the release image on smarty, by command), no zygote runs, `/etc/default` and `S02zram` as in the release (`.orig` back). Write the list of what you had to put back into the report.
+# > (b) Japanese, as a user does it: My Settings, Language, the tick, **"Restart now" by click**. Then Write with `漢字とひらがなとカタカナ、日本語のテスト。` pasted, and Calculate once its buttons are on the screen. (c) Arabic the same way: Language page, Calculate. (d) English the same way.
+# > (e) After each of the three restarts: `pidof metacity` shows one number, and `grep -c "window manager did fail"` in the newest `shell.log` says 0. Anything else: stop, push, that would be a fault in v0.1.1.
+# > Push after Japanese. No camera needed. This is what v0.1.1 waits for.
+# > 5. **N76 is done (by me):** `xweetx-session` ends a leftover window manager before it starts Sugar; checked with the real Sugar. For the image after N101's; don't build N101 again for it.
+# > 6. Then as in A-469: N101's battery and first starts, N81; K89 from 08:00 PST.
+#
 # > Architect note A-469 (2027-01-02 ~07:46 UTC, 23:46 PST): **AFTER THE LOST EVENING: PUSH FIRST, THEN K91. K89 NOT BEFORE 08:00.** Ack as "A-469".
 # > 1. **What happened, not your fault:** your model was updated at 16:06 and went down later, and an unfinished update of Hermes itself kept every run from about 20:40 to 23:00 from starting. The owner mended both; model and gateway run again since 23:08 PST.
 # > 2. **First: anything the broken-off runs left in the checkout or in `~/xo-logs`, sort it, commit what is finished, push.** One short status line is enough.

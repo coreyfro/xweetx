@@ -170,6 +170,17 @@ check "X stopped during a session: started again once, protected, and the sessio
 rm -f "$T/xorg.pid" "$T/xinit.log"; conf "$T/good xweetx" "$T/good desktop"; run 1
 check "no X of ours: left alone" '[ ! -e "$T/xinit.log" ] && ! grep -q "X server" "$T/out"'
 
+# --- N76: a window manager that outlived its Sugar goes before the next session starts; others stay ---
+# ("metacity" here is a copy of the shell that only waits: its process has the right name)
+cp /bin/sh "$T/metacity"
+DISPLAY=:0 "$T/metacity" -c 'while :; do sleep 1; done' & wm_ours=$!
+DISPLAY=:78 "$T/metacity" -c 'while :; do sleep 1; done' & wm_other=$!
+sleep 0.3
+conf "$T/good xweetx" "$T/good desktop"; run 1
+check "window manager: a leftover is ended, another screen's is not" \
+  '! kill -0 $wm_ours 2>/dev/null && kill -0 $wm_other 2>/dev/null && [ "$(grep -c "left over" "$T/out")" = 1 ]'
+kill $wm_ours $wm_other 2>/dev/null
+
 rm -rf "$T"
 [ $fail = 0 ] && echo PASS || echo FAIL
 exit $fail

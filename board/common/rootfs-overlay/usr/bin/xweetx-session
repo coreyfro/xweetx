@@ -158,11 +158,22 @@ choice() {
   c=$(head -n1 "$CHOICE_FILE" 2>/dev/null | tr -d ' \r')
   case "$c" in xweetx|desktop) echo "$c" ;; *) echo "$XWEETX_DEFAULT" ;; esac
 }
+# When Sugar crashes or is killed, its window manager stays behind. The next Sugar then can't start its own and tries
+# again every few seconds, for ever (seen on a real XO-1: 1429 times, K91). So a leftover goes before a session starts.
+window_manager_stop() {
+  for wm in $(pidof metacity); do
+    tr '\0' '\n' < "/proc/$wm/environ" 2>/dev/null | grep -qx "DISPLAY=$XWEETX_DISPLAY" || continue
+    log "a window manager was left over from the last session: ending it"
+    kill "$wm" 2>/dev/null
+  done
+}
+
 run_session() {   # run_session NAME: runs it to the end; returns 0 if it lasted FAIL_SECONDS or more
   cmd=$(cmd_of "$1")
   installed "$cmd" || { log "$1 session not installed ($cmd)"; return 2; }
   log "starting the $1 session ($cmd) as $XWEETX_USER on $XWEETX_DISPLAY"
   x_check
+  window_manager_stop
   zygote_stop
   [ "$1" = xweetx ] && zygote_start
   t0=$(now)
