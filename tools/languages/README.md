@@ -44,7 +44,9 @@ Useful extras: `--languages ar_EG,ja_JP` for a few languages, `--pictures ar_EG`
 | shortened, outside its window, too wide or too high for the screen | a long word, and English fits |
 | an error in the log | anything Python reports that it doesn't report in English |
 
-English runs too and has to pass. What is a little too big there already is listed as a remark.
+English runs too and has to pass. What is a little too big there already is listed as a remark. So is a page that is too high only while a toolbar is
+open: in Urdu and Pashto, whose letters are taller, half of Calculate's last row of keys is then below the edge until the toolbar is closed. Chat and
+Memorize do the same in English.
 
 ## What it can't see
 

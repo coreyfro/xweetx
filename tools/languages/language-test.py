@@ -180,7 +180,11 @@ ONLY_A_REMARK = ('shortened', 'outside its window', 'too wide for the screen',
 
 
 def judge(reports):
-    """Take away from each language what is the same in English. Returns English's remarks."""
+    """Take away from each language what is the same in English. Returns (English's remarks, the high ones).
+
+    An open toolbar pushes the page down, in English too (Chat, Memorize), and closing it brings the page back. So "too high"
+    while a toolbar is open is not a fault in a language with taller letters either; the sheet names it.
+    """
     def same(fault):
         where, kind, text = fault
         # the text is another one in each language: compare the program
@@ -189,19 +193,24 @@ def judge(reports):
     english = reports[0]
     remarks = [f for f in english['faults'] if f[1] in ONLY_A_REMARK]
     english['faults'] = [f for f in english['faults'] if f not in remarks]
+    high = collections.defaultdict(list)
     for report in reports[1:]:
         left = collections.Counter(map(same, remarks))
         own = []
         for fault in report['faults']:
-            if left[same(fault)]:
+            if ': toolbar' in fault[0] and fault[1].startswith('too high'):
+                if left[same(fault)] <= 0:
+                    high[fault[0]].append(report['code'])
+                left[same(fault)] -= 1
+            elif left[same(fault)] > 0:
                 left[same(fault)] -= 1
             else:
                 own.append(fault)
         report['faults'] = own
-    return remarks
+    return remarks, high
 
 
-def sheet(reports, remarks, seconds):
+def sheet(reports, remarks, high, seconds):
     bad = [r for r in reports if r['faults']]
     lines = ['# Languages: %s' % ('%d OF %d HAVE FAULTS' % (
         len(bad), len(reports)) if bad else 'ALL %d PASS' % len(reports)), '',
@@ -237,6 +246,10 @@ def sheet(reports, remarks, seconds):
         lines += ['', '## The same in English, so not the fault of a language',
                   '']
         lines += ['- %s: %s: %s' % tuple(f) for f in remarks]
+    if high:
+        lines += ['', '## Too high while a toolbar is open, back when it is closed', '']
+        lines += ['- %s (%s)' % (where, ', '.join(codes))
+                  for where, codes in sorted(high.items())]
     return '\n'.join(lines) + '\n'
 
 
@@ -295,10 +308,10 @@ def main():
     finally:
         for server in servers:
             server.stop()
-    remarks = judge(reports)
+    remarks, high = judge(reports)
     with open(results + '/languages.json', 'w') as f:
         json.dump(reports, f, ensure_ascii=False, indent=1)
-    text = sheet(reports, remarks, time.time() - began)
+    text = sheet(reports, remarks, high, time.time() - began)
     with open(results + '/languages.md', 'w') as f:
         f.write(text)
     print(text)

@@ -70,7 +70,12 @@ class Look:
         bundle = os.environ.get('SUGAR_BUNDLE_PATH')
         if bundle:      # what the activity brings along has to be used
             mine.update(catalogue(own, bundle + '/locale'))
-        self.strings.update(mine)
+        # Words the toolkit writes itself, such as "Stop" on its button, may have
+        # no translation there, although the program has one for its own "Stop".
+        theirs = english_of(toolkit) - set(catalogue(toolkit))
+        mine_only = {text: words for text, words in mine.items()
+                     if text not in theirs}
+        self.strings.update(mine_only)
         self.report = {
             'name': name, 'translated': len(mine), 'of': len(everywhere),
             'steps': {},
@@ -80,6 +85,7 @@ class Look:
             'should be from the right':
                 written_from_the_right(self.strings.values())}
         self.all_translations = set(self.strings.values())
+        self.no_texts = set()           # names nobody translates
 
     def fault(self, step, kind, text):
         if [kind, text] not in [f[1:] for f in self.report['faults']]:
@@ -190,7 +196,8 @@ class Look:
         if layout.get_unknown_glyphs_count():
             self.fault(step, 'a letter has no font', text)
         if text in self.strings and text not in self.all_translations and \
-                text != os.environ['LANGUAGE_TEST_NAME']:
+                text != os.environ['LANGUAGE_TEST_NAME'] and \
+                text not in self.no_texts:
             self.fault(step, 'in English, and there is a translation', text)
         size = widget.get_allocation()
         if not visible or not text or size.width <= 1:
@@ -350,6 +357,10 @@ def settings_steps(look):
     computer._serial_no = 'TEST'
     from cpsection.modemconfiguration import model as modem
     modem.get_connection = lambda: None
+    # countries are in English in every language; "Vietnam" is a voice as well
+    from cpsection.language import model as language
+    look.no_texts = {country for _, country, _ in
+                     language.read_all_languages()}
     panel = gui.ControlPanel()
     panel.show()
     yield 700
