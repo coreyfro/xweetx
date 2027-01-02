@@ -5,7 +5,7 @@
 #   - the bundle goes to TARGET_DIR/usr/share/sugar/activities/<Name>.activity (Sugar scans that directory);
 #   - po/*.po become locale/<lang>/LC_MESSAGES/<bundle_id>.mo (host msgfmt);
 #   - left out: git metadata, po/, screenshots/, tests, setup.py, Buildroot's
-#     .files-list* bookkeeping (N73), and prebuilt binaries for other machines
+#     bookkeeping (.files-list*, .applied_patches_list), and prebuilt binaries for other machines
 #     (an activity that needs native code builds it for the XO in its own recipe);
 #   - the Python files are byte-compiled with the build's own Python (same version as the XO's), so the XO doesn't
 #     compile them on every launch (it can't write to /usr/share); the .py files stay, for View Source.
@@ -23,7 +23,7 @@ rm -rf "$dest"; mkdir -p "$dest"
 ( cd "$SRC" && find . -mindepth 1 \
     \( -name .git -o -name '.git*' -o -name po -o -name screenshots -o -name test -o -name tests \
        -o -name __pycache__ -o -name '*.pyc' -o -name setup.py -o -name '.br_*' -o -name '.stamp_*' \
-       -o -name '.files-list*' \) -prune \
+       -o -name '.files-list*' -o -name '.applied_patches_list' \) -prune \
     -o -print ) | while IFS= read -r f; do
     if [ -d "$SRC/$f" ]; then mkdir -p "$dest/$f"
     else

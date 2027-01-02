@@ -15,6 +15,10 @@ ifeq ($(BR2_x86_geode),y)
 XAPIAN_CONF_OPTS += --disable-sse
 endif
 
+# GStreamer's "good" plugins build a GTK video window (libgstgtk.so) when GTK happens to be built before them, so one XO had
+# it and the other didn't (N101). Nothing of ours uses it: never build it.
+GST1_PLUGINS_GOOD_CONF_OPTS += -Dgtk3=disabled
+
 # GnuTLS ships its own x86 assembler (lib/accelerated/x86: AES-NI, SSSE3, SHA, PCLMUL) with run-time CPU
 # detection: 2195 SSE instructions in libgnutls (check-elf.sh, Hermes, 2026-12-06; salut needs GnuTLS for its
 # XMPP TLS). We don't rely on run-time dispatch being right on CPUs it was never tested on, so GnuTLS uses Nettle's

@@ -13,6 +13,13 @@ Instruction: 44
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-471 (2027-01-02 ~09:48 UTC, 01:48 PST): **N101: THE IMAGE IS FINE, GO ON WITH ITS FIRST STARTS. K91 STAYS FIRST.** Ack as "A-471".
+# > 1. **A good report: 1503 differences down to 130, each one looked at, and the one real one found.** Ruling: neither XO needs `libgstgtk.so`. GStreamer builds it only when GTK happens to be built before it, and nothing of ours uses it. `external.mk` now switches it off. The image with it is good, don't build N101 again.
+# > 2. **The battery tests you can't run: all four pass here**, on the released versions with all our patches: `session-leftovers`, `memorize-together`, `read-together`, `friends-visible`. For the proof that these are your sources: copy by command `same-software-1.log` and the lines for `sugar3-0*`, `sugar-toolkit-gtk3-*`, `sugar-activity-read-*` and `sugar-activity-memorize-*` of your 1078-line list into `workshop/reports/n101-evidence/` (relative paths, no folder names of the PC).
+# > 3. `scripts/compare-images.py` now knows the harmless differences; run `same-software` again on the two unpacked roots (a minute). What it still lists goes into the evidence too. Activities no longer bring `.applied_patches_list` into the image.
+# > 4. **Order:** K91's last round (A-470), N101's first starts on both virtual XOs, N81 on the virtual XO-1, K89 from 08:00 PST, then K90, N115, K55's rest, K83.
+# > 5. New: **N118**, the image v0.2.0 is made from, in two new, empty build folders. After N101, N81 and K89; not before.
+#
 # > Architect note A-470 (2027-01-02 ~08:55 UTC, 00:55 PST): **K91: ARABIC IS GOOD, JAPANESE IS HALF DONE. ONE MORE ROUND, ON A CLEAN XO-1.** Ack as "A-470".
 # > 1. **Thank you for the night's work; the pictures are sharp and the Arabic sentence is right.** I looked at each in full size. Proven on a real XO-1: Home list and My Settings in Japanese, the Language page in Japanese, Home list and Write with the sentence in Arabic, English back.
 # > 2. **Not proven, though the report ticks them:** `k91-22` shows an English sentence in Write, not the Japanese one; `k91-21` and `k91-14` show Calculate's start screen, not Calculate. And two things in your own evidence the report doesn't name: Write and Calculate "could not be started" at first, and 1429 lines `window manager did fail`. **A failure in the evidence goes into the report's first lines, also when it turns out to be harmless.**

@@ -25,6 +25,12 @@ EXPECTED = (
     (r'etc/X11/xorg\.conf\.d/(10-fbdev|20-hgpk-tap|30-depth16)\.conf',
      'settings for the XO-1\'s graphics chip and touchpad'),
     (r'usr/share/licenses/|usr/share/doc/|boot/', 'not used while running'),
+    (r'usr/lib/girepository-1\.0/.*\.typelib', 'sizes of C structures, which '
+     'differ between the processors'),
+    (r'usr/lib/python3\.\d+/(_sysconfig|config-3|build-details)',
+     'Python\'s notes about how it was built'),
+    (r'usr/bin/(i386|arm)$', 'a command named after the processor'),
+    (r'etc/shadow$', 'the same password, scrambled anew in each build'),
 )
 # Names of processors inside file names
 PROCESSOR = re.compile(r'gnueabihf|musleabihf|armv7l|armhf|arm|x86_32|'
@@ -105,6 +111,8 @@ def main():
         if text is None:
             continue
         reason = why(name)
+        if text.startswith('only') and '/__pycache__/' in name:
+            reason = 'Python makes these files itself when one is missing'
         if reason:
             explained[reason] = explained.get(reason, 0) + 1
         else:
