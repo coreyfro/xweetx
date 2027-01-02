@@ -133,3 +133,12 @@ define OLPC_LIBGLIB2_KEEP_COMPILE_SCHEMAS
 endef
 LIBGLIB2_POST_INSTALL_TARGET_HOOKS += OLPC_LIBGLIB2_KEEP_COMPILE_SCHEMAS
 endif
+
+# Tools for building software, which some packages leave in the image. Nobody builds on an XO, and they name folders of the
+# build machine (seen when the two XOs' files were compared, N101).
+define OLPC_REMOVE_BUILD_TOOLS
+	rm -f $(addprefix $(TARGET_DIR)/usr/bin/, croco-0.6-config g-ir-annotation-tool g-ir-compiler \
+		g-ir-doc-tool g-ir-generate g-ir-inspect g-ir-scanner) \
+		$(TARGET_DIR)/usr/lib/xsltConf.sh $(TARGET_DIR)/usr/lib/libstdc++.so.*-gdb.py
+endef
+TARGET_FINALIZE_HOOKS += OLPC_REMOVE_BUILD_TOOLS

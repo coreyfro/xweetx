@@ -37,3 +37,9 @@ smarty), built from the `xo1-v02next-n112` and `xo4-v02next` build folders.
 
 All three files were copied by command from smarty; every checksum was
 verified on both ends.
+
+## The architect's check (01-02)
+
+The sources tested here against `py-sources-sha256.txt`: 363 of 365 files have the same sha256. The two others are the `config.py` of Sugar and of its
+toolkit, which the build writes. So the four sharing tests hold for this image. Of the nine build-tool files, five are left out of the next image
+(`external.mk`); `loaders.cache` and the three `xterm` files are looked at again with N118, which is built in empty folders.
