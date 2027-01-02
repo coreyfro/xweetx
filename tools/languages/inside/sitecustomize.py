@@ -67,6 +67,9 @@ class Look:
         for text in everywhere:         # the program's own texts come from
             self.strings.pop(text, None)        # its own catalogue only
         mine = catalogue(own)
+        bundle = os.environ.get('SUGAR_BUNDLE_PATH')
+        if bundle:      # what the activity brings along has to be used
+            mine.update(catalogue(own, bundle + '/locale'))
         self.strings.update(mine)
         self.report = {
             'name': name, 'translated': len(mine), 'of': len(everywhere),

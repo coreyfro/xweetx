@@ -14,6 +14,7 @@ import collections
 import concurrent.futures
 import json
 import os
+import queue
 import re
 import shutil
 import subprocess
@@ -257,6 +258,13 @@ def main():
     results = os.path.abspath(args.results)
     os.makedirs(results + '/homes')
     began = time.time()
+    probe = inside(root, results, 'echo it runs')
+    if 'it runs' not in probe.stdout:
+        print('language-test: this machine cannot start programs of the '
+              'image: %s\n(Ubuntu may not let ordinary users make the closed '
+              'room bwrap needs; see tools/languages/README.md)'
+              % probe.stdout.strip()[-300:])
+        sys.exit(77)
     languages = offered(root, results)
     if len(languages) < 2:
         sys.exit('language-test: FAIL: the Language page offers %d languages'
@@ -269,7 +277,6 @@ def main():
     languages = [x for x in languages if x[2].startswith(ENGLISH + '.')] + [
         x for x in languages if not x[2].startswith(ENGLISH + '.') and
         (not wanted or x[2].split('.')[0] in wanted)]
-    import queue
     screens, servers = queue.Queue(), []
     for job in range(args.jobs):
         servers.append(Screen(200 + os.getpid() % 500 + job * 500))

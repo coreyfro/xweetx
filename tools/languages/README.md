@@ -15,6 +15,9 @@ python3 tools/languages/language-test.py ROOT RESULTS
 sudo apt-get install -y bubblewrap xvfb
 ```
 
+If it says that the machine can't start programs of the image, `bwrap` isn't allowed to close itself in (newer Ubuntu versions restrict that
+with AppArmor). Then it ends with status 77: not tested, which is not the same as passed.
+
 Useful extras: `--languages ar_EG,ja_JP` for a few languages, `--pictures ar_EG` (or `all`) for a picture of each step,
 `--activities org.laptop.Calculate` for one activity, `--jobs 8` to run more at the same time. A language takes about a minute; four run side by side.
 
@@ -49,6 +52,15 @@ English runs too and has to pass. What is a little too big there already is list
 - **Typing.** The keyboards are checked elsewhere (`tools/test-settings.py`, `scripts/test-factory-language.sh`).
 - **The XO.** Same programs, another computer: no wireless, no sound, no real display. So a release also gets a look at two or three
   languages on a real XO.
+
+## Does the test itself work?
+
+```
+tools/languages/sabotage.sh ROOT
+```
+
+breaks five copies of the image on purpose (no Japanese font, no Spanish for Calculate, no Arabic for GTK, a missing part, no list of languages)
+and expects the test to fail for the right reason each time. It takes about a minute. v0.1 fails as well, at the first step: it offers no languages.
 
 `inside/sitecustomize.py` is the part that works within Sugar: Python loads a file of that name by itself in every program, so nothing in the image
 is changed.

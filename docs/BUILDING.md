@@ -20,7 +20,7 @@ any more. **Most people don't need this:** the ready-made v0.1 image is on the
 Packages (Debian/Ubuntu names):
 
 ```sh
-sudo apt-get install -y build-essential git rsync cpio unzip bc file wget python3 flex bison libssl-dev libelf-dev lz4 xz-utils device-tree-compiler qemu-system-x86 xvfb x11-apps e2fsprogs imagemagick tmux
+sudo apt-get install -y build-essential git rsync cpio unzip bc file wget python3 flex bison libssl-dev libelf-dev lz4 xz-utils device-tree-compiler qemu-system-x86 xvfb bubblewrap x11-apps e2fsprogs imagemagick tmux
 ```
 
 ## 1. Get the sources

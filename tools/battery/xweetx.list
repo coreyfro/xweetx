@@ -11,6 +11,7 @@ files | no-keys         | 1 | 20 | sh tools/check-no-keys.sh -img "$IMG" "$WORK"
 files | languages-xo1   | 1 | 20 | python3 tools/test-languages.py "$ROOT1"
 files | languages-xo4   | 1 | 20 | python3 tools/test-languages.py "$ROOT4"
 files | every-language  | 1 | 90 | python3 tools/languages/language-test.py "$ROOT1" "$OUT/languages" --jobs 8
+files | language-test   | 1 | 5  | tools/languages/sabotage.sh "$ROOT1"
 files | settings-xo1    | 1 | 5  | python3 tools/test-settings.py "$ROOT1"
 files | settings-xo4    | 1 | 5  | python3 tools/test-settings.py "$ROOT4"
 

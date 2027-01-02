@@ -5,8 +5,15 @@ What only you can do, most important first. Claude keeps it current. Older versi
 
 ## Now
 
-**This weekend: v0.1.1.** Your condition is met: Japanese and Arabic were seen on a real XO-1 on 01-02 (K91). Order: (1) look at a fresh card, below; (2) tell Claude "looks good"; (3) publish with Claude, click by click. The file swap
-for v0.1 fits in the same half hour. The plan for v0.2.0: [`PLAN-v0.2.md`](PLAN-v0.2.md).
+**First, one minute on smarty,** so that the language test can run there too (it needs these two small programs):
+
+```
+sudo apt-get install -y bubblewrap xvfb
+```
+
+**This weekend: v0.1.1.** It is being built once more, because your language test found faults (STATUS, 01-02). Order: (1) Claude says the new image is
+ready; (2) look at a fresh card, below; (3) tell Claude "looks good"; (4) publish with Claude, click by click. The file swap for v0.1 fits in the same
+half hour. The plan for v0.2.0: [`PLAN-v0.2.md`](PLAN-v0.2.md).
 
 **New source file for the published v0.1 page: back to you.** Hermes's machine has no GitHub login that can edit releases. Your download is checked.
 
@@ -19,11 +26,10 @@ for v0.1 fits in the same half hour. The plan for v0.2.0: [`PLAN-v0.2.md`](PLAN-
 **One minute at the XO-4, with your ears.** The XO-4's own microphone hears its speaker since 01-01 (and nothing when the speaker is muted). Your ears are the last proof.
 In Terminal: `espeak-ng -w /tmp/h.wav "hello from the XO 4"` and then `aplay /tmp/h.wav`. Tell Claude: heard it, or not.
 
-**v0.1.1 is ready for your look (O24, about 15 minutes).** The update has passed on the real .152. The last check by machine passed on 01-01 (fresh start in
-Spanish, and the update from v0.1, both on virtual XOs). The freshly written card has not been in a real XO yet: that is what you check.
+**v0.1.1: your look (O24, about 15 minutes). WAIT for the new image; the old one in Downloads doesn't count any more.** The freshly written card has not
+been in a real XO yet: that is what you check.
 
-1. Get the image from smarty (on your laptop, with your name on smarty in place of NAME):
-   `scp NAME@192.168.3.142:Build/Apps/buildroot/output/release-v0.1.1/release-v0.1.1-upload-2/xweetx-v0.1.1-xo1-sd.img.xz ~/Downloads/`
+1. Get the image from smarty: the exact line comes here when the new files are there (N120).
 2. Write it with balenaEtcher to a **spare** card of 4 GB or more. Not .152's own card.
 3. Put it in an XO-1 and switch on. The first start takes a minute or two. Name, colours, Home.
 4. My Settings, Language: pick one you like, restart when it asks. Is Sugar in that language? Open Write and one more, type a few words. A photo is welcome.
