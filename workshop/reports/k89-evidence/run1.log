@@ -1,0 +1,11 @@
+0: 24064 samples, not zero:     0, different values:    1, breaks: 0
+0: 24064 samples, not zero:     0, different values:    1, breaks: 0
+4: 24064 samples, not zero: 23301, different values:  444, breaks: 0
+4: 24064 samples, not zero: 23334, different values:  561, breaks: 0
+1: 24064 samples, not zero: 23351, different values:  565, breaks: 0
+1: 24064 samples, not zero: 23342, different values:  642, breaks: 0
+2: 24064 samples, not zero: 23425, different values:  625, breaks: 0
+2: 24064 samples, not zero: 23407, different values:  582, breaks: 0
+3: 24064 samples, not zero: 23367, different values:  608, breaks: 0
+3: 24064 samples, not zero: 23326, different values:  648, breaks: 0
+microphone alone works with: 4 1 2 3
