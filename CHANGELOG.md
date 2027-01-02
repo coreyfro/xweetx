@@ -17,7 +17,12 @@ drawn on a desk computer with the fonts this release adds.
   whatever the language. Their names on Home and in the menus as well: Memorize is Memorizar in Spanish.
 - **Fonts for the scripts v0.1 couldn't draw:** Noto Sans for eleven scripts, Droid Sans Fallback for Chinese and Japanese.
 - **Translations that could crash Sugar are repaired in the build:** 35 texts and 5 files, in 13 languages.
-- **A new test** checks all of this on every image we build (`tools/test-languages.py`).
+- **Two new tests** check all of this on every image we build (`tools/test-languages.py`), and walk through every page and every
+  activity in all 155 (`tools/languages/` on the main branch).
+- **Calculate works in every language.** "Times" gave only errors in Danish, Polish, Romanian, Armenian, Malagasy and Chinese. In Arabic and Hebrew the
+  number pad was laid out backwards. Arabic, Persian, Kannada, Bengali and Gujarati have their own digits now, and they can be typed.
+- **TurtleBlocks** starts without an error in languages written from the right, and its palettes are called by their translated names.
+- **Languages have their full names** in My Settings: Vietnamese was listed as "Tiếng", Māori as "Te", and Taiwan's Chinese as China's.
 
 - **Date & Time, Keyboard and Modem open too.** They couldn't in v0.1 (see below). You can now set your time zone.
 - **The + button on the Language page works.** A fault in Sugar made it lose the language you had just picked.

@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Sat, 02 Jan 2027 13:37:57 +0000
+Subject: [PATCH] Write a long word on a key in smaller letters
+
+In Turkish, Sinhala and Malayalam the word on the Clear key is so long that
+the keypad grew and pushed the right edge off the XO's screen.
+---
+--- a/layout.py
++++ b/layout.py
+@@ -447,6 +447,11 @@
+         """Create a button that is set up properly."""
+         button = Gtk.Button(_(cap))
+         self.modify_button_appearance(button, fgcol, bgcol, width, height)
++        if len(button.get_label()) > 9:
++            # "Clear" is a long word in some languages, and one wide key
++            # makes all of them wider than the screen.
++            button.get_child().modify_font(Pango.FontDescription(
++                'sans bold %d' % (FONT_SIZE * 2)))
+         button.connect("clicked", cb)
+         button.connect("key_press_event", self._parent.ignore_key_cb)
+         return button

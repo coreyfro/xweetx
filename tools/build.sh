@@ -161,6 +161,11 @@ if [ "${FRESH:-0}" != 1 ] && [ -d "$O/build" ]; then
 fi
 cp "$O/.config" "$O/.config.built"
 
+# REBUILD="package ..." unpacks, patches and builds those packages again: needed when a patch of theirs is new.
+# (REINSTALL only copies their files once more; a new patch would be left out without a word.)
+for pkg in ${REBUILD:-}; do
+  make O="$O" "$pkg-dirclean"
+done
 for pkg in ${REINSTALL:-}; do
   systemd-run --user --scope -p MemoryMax=$memmax -p MemorySwapMax=0 nice -n 19 make O="$O" "$pkg-reinstall"
 done

@@ -1,0 +1,129 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Sat, 02 Jan 2027 13:39:26 +0000
+Subject: [PATCH] Call each language by its full name
+
+Many names in this table are only the first word of the name: Vietnamese was
+called "Language", Maori "The", Tongan and Yoruba "Language" again. Aymara
+and Cusco Quechua had their codes, and the Chinese of Taiwan was called
+"Chinese (China)", with Taiwan as the country next to it.
+
+Write out the names of the languages Sugar is translated into.
+---
+--- a/extensions/cpsection/language/model.py
++++ b/extensions/cpsection/language/model.py
+@@ -37,13 +37,13 @@
+     "Amharic": "\u12a0\u121b\u122d\u129b",
+     "Angika": "Angika",
+     "Arabic": "\u0627\u0644\u0639\u0631\u0628\u064a\u0629",
+-    "Aragonese": "Aragonese",
++    "Aragonese": "Aragon\u00e9s",
+     "Armenian": "\u0540\u0561\u0575\u0565\u0580\u0565\u0576",
+     "Assamese": "\u0985\u09b8\u09ae\u09c0\u09af\u09bc\u09be",
+     "Asturian": "Asturianu",
+     "Australian English": "English",
+     "Austrian German": "Deutsch",
+-    "Aymara": "Ayc",
++    "Aymara": "Aymar aru",
+     "Azerbaijani": "Az\u0259rbaycan",
+     "Bangla": "\u09ac\u09be\u0982\u09b2\u09be",
+     "Basque": "Euskara",
+@@ -70,13 +70,13 @@
+     "Chechen": "\u041d\u043e\u0445\u0447\u0438\u0439\u043d",
+     "Cherokee": "\u13e3\uab83\uab79",
+     "Chhattisgarhi": "Hne",
+-    "Chinese": "\u4e2d\u6587\uff08\u4e2d\u56fd\uff09",
++    "Chinese": "\u4e2d\u6587",
+     "Chitwania Tharu": "The",
+     "Chuvash": "Chuvash",
+     "Cornish": "Kernewek",
+     "Crimean Tatar": "Crimean",
+     "Croatian": "Hrvatski",
+-    "Cusco Quechua": "Quz",
++    "Cusco Quechua": "Runasimi",
+     "Czech": "\u010ce\u0161tina",
+     "Danish": "Dansk",
+     "Divehi": "Divehi",
+@@ -102,14 +102,14 @@
+     "German": "Deutsch",
+     "Greek": "\u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+     "Gujarati": "\u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0",
+-    "Haitian Creole": "Haitian",
++    "Haitian Creole": "Krey\u00f2l ayisyen",
+     "Hakka Chinese": "Hakka",
+     "Hausa": "Hausa",
+     "Hebrew": "\u05e2\u05d1\u05e8\u05d9\u05ea",
+     "Hindi": "\u0939\u093f\u0928\u094d\u0926\u0940",
+     "Hungarian": "Magyar",
+     "Icelandic": "\u00cdslenska",
+-    "Igbo": "Igbo",
++    "Igbo": "As\u1ee5s\u1ee5 Igbo",
+     "Indonesian": "Indonesia",
+     "Interlingua": "Interlingua",
+     "Inuktitut": "Inuktitut",
+@@ -125,9 +125,9 @@
+     "Kashubian": "Kashubian",
+     "Kazakh": "\u049a\u0430\u0437\u0430\u049b",
+     "Khmer": "\u1781\u17d2\u1798\u17c2\u179a",
+-    "Kinyarwanda": "Kinyarwanda",
++    "Kinyarwanda": "Ikinyarwanda",
+     "Konkani": "\u0915\u094b\u0902\u0915\u0923\u0940",
+-    "Korean": "\ud55c\uad6d\uc5b4(\ub300\ud55c\ubbfc\uad6d)",
++    "Korean": "\ud55c\uad6d\uc5b4",
+     "Kurdish": "Kurd\u00ee",
+     "Kyrgyz": "\u041a\u044b\u0440\u0433\u044b\u0437\u0447\u0430",
+     "Lao": "\u0ea5\u0eb2\u0ea7",
+@@ -151,7 +151,7 @@
+     "Mandarin Chinese": "Cmn",
+     "Manipuri": "\u09ae\u09c8\u09a4\u09c8\u09b2\u09cb\u09a8\u09cd",
+     "Manx": "Gaelg",
+-    "Maori": "Te",
++    "Maori": "Te reo M\u0101ori",
+     "Marathi": "\u092e\u0930\u093e\u0920\u0940",
+     "Meadow Mari": "Mhr",
+     "Mexican Spanish": "Espa\u00f1ol",
+@@ -164,7 +164,7 @@
+     "Niuean": "Niuean",
+     "Northern Sami": "Davvis\u00e1megiella",
+     "Northern Sotho": "Northern",
+-    "Norwegian Bokm\u00e5l": "Norsk",
++    "Norwegian Bokm\u00e5l": "Norsk bokm\u00e5l",
+     "Norwegian Nynorsk": "Norsk",
+     "Occitan": "Occitan",
+     "Odia": "\u0b13\u0b21\u0b3c\u0b3f\u0b06",
+@@ -179,7 +179,7 @@
+     "Romanian": "Rom\u00e2n\u0103",
+     "Russian": "\u0420\u0443\u0441\u0441\u043a\u0438\u0439",
+     "Sakha": "\u0421\u0430\u0445\u0430",
+-    "Samoan": "Samoan",
++    "Samoan": "Gagana Samoa",
+     "Samogitian": "Samogitian",
+     "Sanskrit": "\u0938\u0902\u0938\u094d\u0915\u0943\u0924",
+     "Santali": "\u1c65\u1c5f\u1c71\u1c5b\u1c5f\u1c72\u1c64",
+@@ -214,7 +214,7 @@
+     "Tigre": "Tigre",
+     "Tigrinya": "\u1275\u130d\u122d",
+     "Tok Pisin": "Tok",
+-    "Tongan": "Lea",
++    "Tongan": "Lea fakatonga",
+     "Tsonga": "Tsonga",
+     "Tswana": "Tswana",
+     "Tulu": "Tulu",
+@@ -227,7 +227,7 @@
+     "Uyghur": "\u0626\u06c7\u064a\u063a\u06c7\u0631\u0686\u06d5",
+     "Uzbek": "O\u2018Zbek",
+     "Venda": "Venda",
+-    "Vietnamese": "Ti\u1ebfng",
++    "Vietnamese": "Ti\u1ebfng Vi\u1ec7t",
+     "Walloon": "Walloon",
+     "Walser": "Walser",
+     "Welsh": "Cymraeg",
+@@ -237,7 +237,7 @@
+     "Xhosa": "Isixhosa",
+     "YauNungon": "Yuw",
+     "Yiddish": "\u05d9\u05d9\u05b4\u05d3\u05d9\u05e9",
+-    "Yoruba": "\u00c8d\u00e8",
++    "Yoruba": "\u00c8d\u00e8 Yor\u00f9b\u00e1",
+     "Zulu": "Isizulu"
+ }
+ 
