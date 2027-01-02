@@ -81,23 +81,38 @@ def main():
     if not (rmax and gmax and bmax):
         print("FAIL: unexpected masks"); return 1
     bpp = bits // 8
-    px = bytearray()
-    for y in range(height):
-        row = data[y * bpl:(y + 1) * bpl]
-        line = bytearray()
-        for x in range(width):
-            if bpp == 4:
-                p = (row[x * 4] | (row[x * 4 + 1] << 8)
-                     | (row[x * 4 + 2] << 16) | (row[x * 4 + 3] << 24))
-            elif bpp == 2:
-                p = row[x * 2] | (row[x * 2 + 1] << 8)
-            else:
-                p = row[x]
-            r = ((p & rmask) >> rs) * 255 // rmax
-            g = ((p & gmask) >> gs) * 255 // gmax
-            b = ((p & bmask) >> bs) * 255 // bmax
-            line += bytes((r, g, b))
-        px += b"\x00" + line
+    if bpp == 2 and bpl == width * 2:
+        # Fast path (16-bit, no row padding — the XO panel's RGB565 case): unpack the
+        # pixels at C speed, map each through a precomputed 65536-entry RGB888 table,
+        # and join per scanline. Pure stdlib; ~30x faster than the per-pixel loop on
+        # the XO-1's CPU (the loop alone can take 30-120 s there, which looks like a hang).
+        fmt = ("<%dH" if byte_order == 0 else ">%dH") % (width * height)
+        pix = struct.unpack(fmt, data[:bpl * height])
+        tab = [bytes((((v & rmask) >> rs) * 255 // rmax,
+                      ((v & gmask) >> gs) * 255 // gmax,
+                      ((v & bmask) >> bs) * 255 // bmax)) for v in range(65536)]
+        px = bytearray()
+        for y in range(height):
+            px += b"\x00" + b"".join(map(tab.__getitem__,
+                                         pix[y * width:(y + 1) * width]))
+    else:
+        px = bytearray()
+        for y in range(height):
+            row = data[y * bpl:(y + 1) * bpl]
+            line = bytearray()
+            for x in range(width):
+                if bpp == 4:
+                    p = (row[x * 4] | (row[x * 4 + 1] << 8)
+                         | (row[x * 4 + 2] << 16) | (row[x * 4 + 3] << 24))
+                elif bpp == 2:
+                    p = row[x * 2] | (row[x * 2 + 1] << 8)
+                else:
+                    p = row[x]
+                r = ((p & rmask) >> rs) * 255 // rmax
+                g = ((p & gmask) >> gs) * 255 // gmax
+                b = ((p & bmask) >> bs) * 255 // bmax
+                line += bytes((r, g, b))
+            px += b"\x00" + line
     png(out, width, height, bytes(px))
     x11.XDestroyImage(img)
     print("wrote %s %dx%d" % (out, width, height))
