@@ -9,7 +9,7 @@
 - **K91 English restore PROVEN:** `~/.i18n` → `en_US.utf8`; SIGTERM to Sugar (26647), supervisor restarted it (19371), no e16. Home list `k91-34`: 9 clean English rows. Lock released.
 - **K91 open (architect judges):** Arabic Language-page + Calculate grabs, Japanese camera still. Japanese walk proven 15:00 run; rest of A-466 done. Report `reports/k91-i18n-2027-01-02.md`.
 - **Committed:** `k91-evidence/` (20 files, no camera stills — dir was never tracked) + the report; `tools/xgrab.py` RGB565 fast path (~30× faster grabs, exercised all run).
-- **Next (A-469 §4):** N101 battery staging + first starts, then N81; K89 not before 08:00; K55 (desk) after.
+- **Next (A-469 §4):** N101 v02next chain RUNNING (tmux `n101v02chain`, log `n101-v02next-chain-20270102.log`, done = `N101_V02NEXT_CHAIN_DONE`): SD image → unpack → battery; then first starts, N81.
 
 ## 2027-01-01 — 15:40 PST — cron (15:00 run): **A-467 acked. Both N101 rebuilds running on smarty; K91 starting on .152 (Japanese first).**
 
@@ -112,8 +112,8 @@
 
 ## Resume here
 - **Standing (A-437/438): always `git pull --rebase` (agent + both smarty checkouts `~/Build/Personal/xweetx`, `~/Build/Apps/xweetx`), then `git fetch --tags -f`; never merge, never push a branch or tag from an old copy. Keep the login name out of every file, note, status and log — say "the login name"; the owner runs `tools/privacy/rewrite-history.sh`, never me.**
-- **Order (A-467 §8 / A-468 §3, updated):** N101 next (rebuilds done + proofs pass — collection per A-455 §3, then `tools/battery` staging, first starts on both virtual XOs, card image), then K89 in its 08:00–22:00 window, N81, K90, N115, K55's rest, K83. K91 leftovers only if the architect rules them required.
-- **N101:** XO-4 `v02next` + XO-1 N112 rebuilt, `EXIT=0` both; A-467 §3 proofs pass (earlyoom + `_update_oom_scores` in both images); §5 sha file `~/n101-sugar-sources-sha256.txt` on smarty (1078 lines). Logs on smarty as before.
+- **Order (A-467 §8 / A-468 §3 / A-469 §4, updated):** N101 chain running (below) → first starts on both virtual XOs → N81 → K89 (not before 08:00 PST) → K90, N115, K55's rest, K83. K91 leftovers only if the architect rules them required.
+- **N101:** rebuilds done, `EXIT=0` both; A-467 §3 proofs pass; §5 sha file on smarty (1078 lines). **v02next chain RUNNING:** tmux `n101v02chain` on smarty, log `~/Build/Personal/build-logs/n101-v02next-chain-20270102.log`, done line `N101_V02NEXT_CHAIN_DONE` (script `~/launch-n101-v02next-chain.sh`, COMMIT tag `v02next-0102`): SD image from the new builds (XO-1 `xo1-v02next-n112` + XO-4 `xo4-v02next`) → rootfs unpack → battery files+fixes with `VMKERNEL=`/`PY=` per A-467 §4. Battery exits non-zero until all green — read `runs.json` + log, not just the exit.
 - **.152:** English restored + proven (`~/.i18n` = `en_US.utf8`; session cycle via SIGTERM is safe — supervisor restarts Sugar, no e16). Lock released. Evidence committed in `workshop/reports/k91-evidence/`; camera stills stay on the Pi. K91 leftovers: Arabic Language-page + Calculate grabs (see report).
 - **XO-4 (.53):** untouched this run. K89 window 08:00–22:00. Never switch it off, never the watchdog; K58 (owner) open.
 - **Board:** N101 doing (collection next), K91 doing (leftovers noted), K89 todo (window). No HOLD line.
