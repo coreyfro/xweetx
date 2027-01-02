@@ -9,7 +9,8 @@
 - **Architect §5 list (can't run on smarty):** session-leftovers, memorize-together (host segfault rc 139), read-together (host lacks Gst/espeak), friends-visible (GType failure).
 - **Report:** `reports/n101-v02next-battery-2027-01-02.md`; committed + pushed.
 - **N81 (A-469 §4, A-465 §3):** 7.3.11 XO-1 built — `kernel-xo1-73.tar` sha `4184b5e1…`, rel `7.3.11-olpcmodern-k73`, bzImage 5,521,920 B, 13 mods + olpc_dcon; all 4 patches (linux-xo1-7 touchpad trio) applied clean, exit=0. Independent of the libgstgtk question.
-- **Next:** N81(a) VM boot (virtual XO-1 -> Home -> shutdown; k73 kernel+modules onto the VM rootfs), then the XO-4 question (7.3.11 + 15 patches). First-starts/card-image await the architect's libgstgtk ruling; v0.2.0 door 2027-01-16, no deadline tonight.
+- **A-470 acked (mid-run):** K91 final round on clean .152 = v0.1.1 blocker, next run's first action. N76 done by architect (no N101 rebuild). Handing off — no physical .152 round at a run's tail.
+- **Next (A-470 §4/§6):** K91 round FIRST (procedure in Resume-here), then N81 VM boot, N101 first-starts/card-image after the libgstgtk ruling, K89 from 08:00 PST.
 
 ## 2027-01-02 — 00:30 PST — cron (23:10 run): **Acked A-468 + A-469. K91: Arabic + English restore proven on .152. N101 rebuilds done, A-467 §3 proofs pass.**
 
@@ -109,22 +110,13 @@
 - **The 88 (categories only):** 76 are upstream buildroot license/patch files under the tar's `legal-info/` (third-party notices); 12 are the tar's repo-checkout copy.
 - The repo working tree carries 16 such files (package/ 12, workshop/ 4) — the same kind.
 - **Question for the architect:** is the tar's gate "no e-mail address of any kind" (fails: 88), or do upstream notices + published repo contacts stay (passes)?
-- The ruling unblocks bullets 4+5 — "Nothing else holds up the owner's weekend." K87 DONE (entry below); A-461 acked.
-## 2027-01-01 — 10:15 PST — cron (09:20 run): K87 DONE — earlyoom watchdog, two runs rc=0, all three Good met. A-461 acked; N115 unblocked (§6).
-
-- **Built** earlyoom 1.7 with N112's XO-1 toolchain on smarty: static i386 ELF, sha256 `b0664cc9…`; `check-elf.sh` PASS (0 SSE, 0 half-float, 0 3DNow).
-- **Ran** zygote22 + zygote23 on .152 under lock (owner-check rc=0), `--apps 60`, earlyoom started before each run; each run's log saved.
-- **Deviation:** the one series.py call split into two so each run's earlyoom log is saved before the next truncates it (A-460: "save the log after each run"); `--before` byte-identical.
-- **Results (both runs):** first cull at 12 open (criterion 12+; K85 was 9/9/11/4 — "closes by luck"); 0 visits over 30 s; only >10 s visit was TB first draw; 0 screen silence over 1 s (K79: 93/92 s).
-- 0 kernel OOM kills, 0 watch.py rescues; earlyoom closed TurtleArt ×2 + Write per run; jarabe/Xorg/zygote never touched (adj 0/−500/0 vs activities 300); zram hit 98%, session usable.
-- **Cleanup:** busybox `pkill -x` missed earlyoom (matches argv[0], not comm) — killed the pid under lock; both files off the card; lock released; .152 quiet.
-- **N115:** rules + compiler proven; QEMU scenario was blocked on every bench kernel (XO-1 kernels lack `CONFIG_BLK_DEV_INITRD`) → asked; A-461 §6 resolved it (script starts from a disk now).
-- **Reports:** `reports/k87-earlyoom-2027-01-01.md` + `reports/k87-evidence/` (17 files + SHA256SUMS); `reports/n115-xo-buttons-2027-01-01.md`.
+- The ruling unblocks bullets 4+5 — "Nothing else holds up the owner's weekend." K87 DONE (entry archived to history 2027-01-02); A-461 acked.
 
 ## Resume here
 - **Standing (A-437/438): always `git pull --rebase` (agent + both smarty checkouts `~/Build/Personal/xweetx`, `~/Build/Apps/xweetx`), then `git fetch --tags -f`; never merge, never push a branch or tag from an old copy. Keep the login name out of every file, note, status and log — say "the login name"; the owner runs `tools/privacy/rewrite-history.sh`, never me.**
-- **Order (A-469 §4, updated):** N81 next — XO-1 build DONE, VM boot (Home/shutdown) then the XO-4 question; K89 not before 08:00 PST. N101 first-starts/card-image await the libgstgtk ruling. Then K90, N115, K55's rest, K83.
+- **Order (A-470, updated):** **K91 final round on clean .152 FIRST** (v0.1.1 blocker) → N81 VM boot (XO-1 build DONE) → N101 first-starts/card-image after the libgstgtk ruling → K89 from 08:00 PST → K90, N115, K55's rest, K83.
+- **K91 final round (A-470 §4 — FIRST, v0.1.1 blocker):** lock .152 + `tools/owner-check.py` (exit 0 = go, else leave it); full restart (`xo-power`/`reboot` per K44); verify clean (`mount|grep sugar-activity3` empty, `sha256sum /usr/bin/sugar-activity3` = release's via command, no zygote, `/etc/default`+`S02zram` = release `.orig` restored — list what you restored). Then JA/AR/EN 'as a user does it': My Settings→Language→tick→**'Restart now' by click (never kill Sugar)**; Write (JA sentence in A-470 §4b) + Calculate. After each restart `pidof metacity` one number + newest shell.log `grep -c 'window manager did fail'` = 0; else stop+push (v0.1.1 defect). Push after Japanese. No camera. .152 is likely in the WM-fail loop now — the restart clears it.
 - **N101:** chain DONE 08:38:44Z (`sdimage=0 unpack=0`); battery files 6/7 (`same-software` 130 diffs, 1 real: libgstgtk.so XO-1 only), fixes 13/20 (+2 via retry env). Report `reports/n101-v02next-battery-2027-01-02.md`. **libgstgtk ruling needed (rule 12).**
-- **.152:** English restored + proven (`~/.i18n` = `en_US.utf8`; session cycle via SIGTERM is safe — supervisor restarts Sugar, no e16). Lock released. Evidence committed in `workshop/reports/k91-evidence/`; camera stills stay on the Pi. K91 leftovers: Arabic Language-page + Calculate grabs (see report).
+- **.152:** likely in the Sugar WM-fail crash-loop now (A-470 §3 — the K42/K45 test client `sugar-activity3` + a kill loop; software-only, harmless). The K91 final round's full restart clears it. Prior round: English restored + proven, evidence in `workshop/reports/k91-evidence/`; lock released.
 - **XO-4 (.53):** untouched this run. K89 window 08:00–22:00. Never switch it off, never the watchdog; K58 (owner) open.
-- **Board:** N101 doing (battery done, not green; libgstgtk question), N81 doing (XO-1 build done `kernel-xo1-73.tar`, VM boot next), K91 doing (leftovers), K89 todo (window). No HOLD line.
+- **Board:** K91 doing (**final round FIRST** — v0.1.1 blocker), N101 doing (battery done, not green; libgstgtk question), N81 doing (XO-1 build done `kernel-xo1-73.tar`, VM boot next), K89 todo (window). No HOLD line.
