@@ -19,7 +19,7 @@ import time
 import urllib.request
 
 QUESTION = ('Explain in detail, step by step and with examples, how a %s '
-            'works. Write at least 2000 words.')
+            'works. Write at least 1000 words.')
 THINGS = ['refrigerator', 'bicycle', 'sailing boat', 'piano', 'telescope',
           'steam engine', 'clock', 'paper mill', 'lighthouse', 'windmill']
 tokens, errors = [], []
@@ -60,7 +60,7 @@ def ask(server, model, number):
     while not stop.is_set():
         thing = THINGS[number % len(THINGS)]
         number += 2
-        body = {'model': model, 'max_tokens': 3000,
+        body = {'model': model, 'max_tokens': 500,
                 'messages': [{'role': 'user', 'content': QUESTION % thing}]}
         request = urllib.request.Request(
             server + '/v1/chat/completions', json.dumps(body).encode(),
