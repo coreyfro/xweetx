@@ -1,0 +1,136 @@
+12209 and 12093 files
+fine, 3: settings for the XO-1's graphics chip and touchpad
+fine, 55: drivers, made for one kernel
+fine, 1: the XO-1's graphics chip
+fine, 1: comes with the geode driver
+DIFFERENT etc/shadow: other contents
+DIFFERENT usr/bin/croco-0.6-config: other contents
+DIFFERENT usr/bin/g-ir-annotation-tool: other contents
+DIFFERENT usr/bin/g-ir-scanner: other contents
+DIFFERENT usr/bin/i386: only in the first
+DIFFERENT usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache: other contents
+DIFFERENT usr/lib/girepository-1.0/Atk-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/Atspi-2.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/EvinceDocument-3.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/EvinceView-3.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GIRepository-2.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GIRepository-3.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GLib-2.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GObject-2.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/Gdk-3.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/Gsf-1.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/Gst-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GstAllocators-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GstApp-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GstAudio-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GstBase-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GstController-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GstNet-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GstPbutils-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GstRtp-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GstRtsp-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GstTag-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/GstVideo-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/Gtk-3.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/Pango-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/Poppler-0.18.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/Rsvg-2.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/Soup-2.4.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/Soup-3.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/SugarGestures-1.0.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/TelepathyGLib-0.12.typelib: other contents
+DIFFERENT usr/lib/girepository-1.0/cairo-1.0.typelib: other contents
+DIFFERENT usr/lib/gstreamer-1.0/libgstgtk.so: only in the first
+DIFFERENT usr/lib/libstdc++.so.6.0.33-gdb.py: other contents
+DIFFERENT usr/lib/python3.14/__pycache__/__future__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/_colorize.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/_opcode_metadata.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/_py_warnings.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/_weakrefset.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/annotationlib.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/ast.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/base64.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/codeop.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/contextlib.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/copy.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/copyreg.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/dataclasses.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/datetime.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/decimal.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/dis.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/enum.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/fnmatch.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/functools.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/glob.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/inspect.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/keyword.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/linecache.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/numbers.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/opcode.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/operator.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/pkgutil.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/reprlib.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/socket.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/ssl.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/struct.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/textwrap.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/threading.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/token.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/tokenize.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/traceback.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/types.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/warnings.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/__pycache__/weakref.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/_sysconfig_vars__linux_arm-linux-musleabihf.json: only in the second
+DIFFERENT usr/lib/python3.14/_sysconfig_vars__linux_i386-linux-musl.json: only in the first
+DIFFERENT usr/lib/python3.14/_sysconfigdata__linux_arm-linux-musleabihf.pyc: only in the second
+DIFFERENT usr/lib/python3.14/_sysconfigdata__linux_i386-linux-musl.pyc: only in the first
+DIFFERENT usr/lib/python3.14/build-details.json: other contents
+DIFFERENT usr/lib/python3.14/collections/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/config-3.14-arm-linux-musleabihf/Makefile: only in the second
+DIFFERENT usr/lib/python3.14/config-3.14-i386-linux-musl/Makefile: only in the first
+DIFFERENT usr/lib/python3.14/ctypes/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/ctypes/__pycache__/_endian.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/encodings/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/encodings/__pycache__/aliases.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/encodings/__pycache__/utf_8.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/encodings/__pycache__/utf_8_sig.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/importlib/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/importlib/__pycache__/_abc.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/json/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/json/__pycache__/decoder.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/json/__pycache__/encoder.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/json/__pycache__/scanner.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/logging/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/pathlib/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/pathlib/__pycache__/_os.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/re/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/re/__pycache__/_casefix.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/re/__pycache__/_compiler.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/re/__pycache__/_constants.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/re/__pycache__/_parser.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/site-packages/xapian/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/site-packages/xcbgen/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/site-packages/xcbgen/__pycache__/align.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/site-packages/xcbgen/__pycache__/error.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/site-packages/xcbgen/__pycache__/expr.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/site-packages/xcbgen/__pycache__/matcher.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/site-packages/xcbgen/__pycache__/state.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/site-packages/xcbgen/__pycache__/xtypes.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/sqlite3/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/sqlite3/__pycache__/dbapi2.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/string/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/sysconfig/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/xml/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/xml/parsers/__pycache__/__init__.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/python3.14/xml/parsers/__pycache__/expat.cpython-314.pyc: only in the first
+DIFFERENT usr/lib/xsltConf.sh: other contents
+DIFFERENT usr/share/sugar/activities/Calculate.activity/.applied_patches_list: other contents
+DIFFERENT usr/share/sugar/activities/Memorize.activity/.applied_patches_list: other contents
+DIFFERENT usr/share/sugar/activities/Read.activity/.applied_patches_list: other contents
+DIFFERENT usr/share/sugar/activities/Terminal.activity/.applied_patches_list: other contents
+DIFFERENT usr/share/sugar/activities/TurtleBlocks.activity/.applied_patches_list: other contents
+DIFFERENT usr/share/terminfo/x/xterm: other contents
+DIFFERENT usr/share/terminfo/x/xterm-256color: other contents
+DIFFERENT usr/share/terminfo/x/xterm-color: other contents
+130 differences to explain or mend

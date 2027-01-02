@@ -1,0 +1,26 @@
+12209 and 12093 files
+fine, 3: settings for the XO-1's graphics chip and touchpad
+fine, 1: the same password, scrambled anew in each build
+fine, 55: drivers, made for one kernel
+fine, 1: a command named after the processor
+fine, 31: sizes of C structures, which differ between the processors
+fine, 75: Python makes these files itself when one is missing
+fine, 7: Python's notes about how it was built
+fine, 1: the XO-1's graphics chip
+fine, 1: comes with the geode driver
+DIFFERENT usr/bin/croco-0.6-config: other contents
+DIFFERENT usr/bin/g-ir-annotation-tool: other contents
+DIFFERENT usr/bin/g-ir-scanner: other contents
+DIFFERENT usr/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache: other contents
+DIFFERENT usr/lib/gstreamer-1.0/libgstgtk.so: only in the first
+DIFFERENT usr/lib/libstdc++.so.6.0.33-gdb.py: other contents
+DIFFERENT usr/lib/xsltConf.sh: other contents
+DIFFERENT usr/share/sugar/activities/Calculate.activity/.applied_patches_list: other contents
+DIFFERENT usr/share/sugar/activities/Memorize.activity/.applied_patches_list: other contents
+DIFFERENT usr/share/sugar/activities/Read.activity/.applied_patches_list: other contents
+DIFFERENT usr/share/sugar/activities/Terminal.activity/.applied_patches_list: other contents
+DIFFERENT usr/share/sugar/activities/TurtleBlocks.activity/.applied_patches_list: other contents
+DIFFERENT usr/share/terminfo/x/xterm: other contents
+DIFFERENT usr/share/terminfo/x/xterm-256color: other contents
+DIFFERENT usr/share/terminfo/x/xterm-color: other contents
+15 differences to explain or mend
