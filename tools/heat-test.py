@@ -5,7 +5,7 @@
     heat-test.py [MINUTES] [SERVER]      (10, http://127.0.0.1:8080)
 
 Sends the model server two questions at a time and prints temperature, power
-and clock speed every 15 seconds, then a summary. Ctrl+C ends it early, with
+and clock speeds every 15 seconds, then a summary. Ctrl+C ends it early, with
 the summary. It reads Linux's sensors and changes nothing. Made for computers
 with an AMD processor.
 """
@@ -35,8 +35,8 @@ def read(path):
 
 
 def sensors():
-    """(hottest temperature in C, power in W, mean clock in GHz)"""
-    hot, watts = [], []
+    """(hottest in C, power in W, processor in GHz, graphics in MHz)"""
+    hot, watts, graphics = [], [], []
     for chip in glob.glob('/sys/class/hwmon/hwmon*'):
         if read(chip + '/name') not in ('k10temp', 'amdgpu', 'coretemp'):
             continue
@@ -45,11 +45,15 @@ def sensors():
         watts += [int(read(f)) / 1e6 for name in ('average', 'input')
                   for f in glob.glob(chip + '/power*_' + name)
                   if read(f).isdigit()]
+        graphics += [int(read(f)) / 1e6
+                     for f in glob.glob(chip + '/freq1_input')
+                     if read(f).isdigit()]
     clocks = [int(read(f)) / 1e6 for f in glob.glob(
         '/sys/devices/system/cpu/cpu*/cpufreq/scaling_cur_freq')
         if read(f).isdigit()]
     return (max(hot, default=0), max(watts, default=0),
-            sum(clocks) / len(clocks) if clocks else 0)
+            sum(clocks) / len(clocks) if clocks else 0,
+            max(graphics, default=0))
 
 
 def ask(server, model, number):
@@ -112,7 +116,8 @@ def main():
         while time.time() - start < minutes * 60:
             time.sleep(min(15, minutes * 60))
             seen.append(sensors())
-            print('%5.1f min  %3.0f C  %5.1f W  %.1f GHz'
+            print('%5.1f min  %3.0f C  %5.1f W  processor %.1f GHz  '
+                  'graphics %4.0f MHz'
                   % (((time.time() - start) / 60,) + seen[-1]), flush=True)
             if len(errors) > 4 and not tokens:
                 break
@@ -123,10 +128,11 @@ def main():
         sys.exit('Stopped before the first reading.')
     passed, late = time.time() - start, seen[len(seen) // 2:]
     print('\nhottest: %.0f C' % max(row[0] for row in seen))
-    print('second half, on average: %.0f C, %.1f W, %.1f GHz' % tuple(
-        sum(row[i] for row in late) / len(late) for i in range(3)))
-    print('answers finished: %d, together %d tokens in %.0f s'
-          % (len(tokens), sum(tokens), passed))
+    print('second half, on average: %.0f C, %.1f W, processor %.1f GHz, '
+          'graphics %.0f MHz' % tuple(
+              sum(row[i] for row in late) / len(late) for i in range(4)))
+    print('answers finished: %d, together %d tokens in %.0f s: %.0f a second'
+          % (len(tokens), sum(tokens), passed, sum(tokens) / passed))
     if errors:
         print('%d requests failed, the last one: %s'
               % (len(errors), errors[-1]))
