@@ -5,12 +5,6 @@ What only you can do, most important first. Claude keeps it current. Older versi
 
 ## Now
 
-**First, one minute on smarty,** so that the language test can run there too (it needs these two small programs):
-
-```
-sudo apt-get install -y bubblewrap xvfb
-```
-
 **This weekend: v0.1.1.** It is being built once more, because your language test found faults (STATUS, 01-02). Order: (1) Claude says the new image is
 ready; (2) look at a fresh card, below; (3) tell Claude "looks good"; (4) publish with Claude, click by click. The file swap for v0.1 fits in the same
 half hour. The plan for v0.2.0: [`PLAN-v0.2.md`](PLAN-v0.2.md).
