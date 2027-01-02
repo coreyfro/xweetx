@@ -1,0 +1,11 @@
+config BR2_PACKAGE_SUGAR_ACTIVITY_LISTEN
+	bool "listen activity"
+	depends on BR2_PACKAGE_SUGAR_TOOLKIT_GTK3
+	depends on BR2_PACKAGE_GST1_PLUGINS_BASE
+	depends on BR2_PACKAGE_GST1_PLUGINS_GOOD
+	select BR2_PACKAGE_GST1_PLUGINS_GOOD_PLUGIN_SPECTRUM
+	select BR2_PACKAGE_GST1_PLUGINS_GOOD_PLUGIN_LEVEL
+	help
+	  Listen: our own music player. Its source is in this repository,
+	  in activities/Listen.activity. The formats it can play are the
+	  GStreamer plugins that are switched on.

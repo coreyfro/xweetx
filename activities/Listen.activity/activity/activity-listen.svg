@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [
+  <!ENTITY stroke_color "#000000">
+  <!ENTITY fill_color "#FFFFFF">
+]>
+<svg xmlns="http://www.w3.org/2000/svg" width="55" height="55" viewBox="0 0 55 55">
+<g stroke="&stroke_color;" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="none" d="M9 33 V27 a18.5 18.5 0 0 1 37 0 V33"/>
+<rect fill="&fill_color;" x="6" y="30" width="10" height="17" rx="4"/>
+<rect fill="&fill_color;" x="39" y="30" width="10" height="17" rx="4"/>
+<path fill="none" d="M22 43 V36 M27.5 43 V29 M33 43 V38"/>
+</g>
+</svg>

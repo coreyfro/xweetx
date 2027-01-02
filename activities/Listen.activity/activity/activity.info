@@ -1,0 +1,11 @@
+[Activity]
+name = Listen
+bundle_id = io.github.coreyfro.Listen
+exec = sugar-activity3 activity.ListenActivity
+icon = activity-listen
+activity_version = 1
+license = GPLv2+
+summary = Play your music and watch it move
+mime_types = audio/ogg;audio/x-vorbis+ogg;audio/vorbis;audio/opus;audio/x-opus+ogg;audio/flac;audio/x-flac;audio/x-flac+ogg;audio/x-speex;audio/x-speex+ogg;audio/mpeg;audio/mp3;audio/x-mp3;audio/wav;audio/x-wav;audio/vnd.wave;audio/aiff;audio/x-aiff;audio/basic;audio/x-au;
+tags = Media;Music
+repository = https://github.com/coreyfro/xweetx

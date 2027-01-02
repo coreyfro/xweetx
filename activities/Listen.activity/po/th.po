@@ -1,0 +1,33 @@
+# Listen, in th.
+# These words come from the translators of Sugar's Jukebox, Read and Memorize activities and of GTK.
+msgid ""
+msgstr ""
+"Project-Id-Version: Listen 1\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Previous"
+msgstr "ก่อนหน้า"
+
+msgid "Play"
+msgstr "เล่น"
+
+msgid "Next"
+msgstr "ถัดไป"
+
+msgid "Low and high notes"
+msgstr ""
+
+msgid "Loud and quiet"
+msgstr ""
+
+msgid "There is no music in the Journal yet.\nCopy songs from a USB stick into the Journal, or open one there."
+msgstr ""
+
+msgid "This \"%s\" file can't be played"
+msgstr ""
+
+msgid "Pause"
+msgstr "พัก"
