@@ -1,0 +1,33 @@
+# N81 VM boot checks -- 7.3.11-olpcmodern-k73 on virtual XO-1 -- QEMU FIXED (N74) -- 2027-01-02T12:47:12Z
+
+== uname ==
+Linux xo 7.3.11-olpcmodern-k73 #1 PREEMPT Sat Jan  2 04:23:10 PST 2027 i686 GNU/Linux
+
+== uptime ==
+140.19 103.35
+
+== k73 module tree (injected) ==
+13
+
+== modprobe attempt (vermagic: card=GEODE vs VM=586MMX, by design) ==
+modprobe: can't load module libarc4 (kernel/lib/crypto/libarc4.ko): invalid module format
+rc=1
+
+== session procs ==
+   64 root     /usr/bin/earlyoom -r 0 -s 5,2 -M 20480,10240
+  160 root     /usr/libexec/xo-buttons
+  191 root     /usr/bin/Xorg :0.0 vt01 -s 0 -noreset -allowMouseOpenFail
+  255 olpc     /usr/bin/python3 /usr/lib/sugar-zygote/zygote.py --socket /tmp/sugar-zygote-1000.sock --log /home/olpc/.sugar-zygote.log
+  259 olpc     dbus-run-session -- sugar
+
+== meminfo (Home reached, direct boot) ==
+MemTotal:         248020 kB
+MemFree:            3580 kB
+MemAvailable:     157648 kB
+
+== dmesg oops/warn scan ==
+oops/panic/BUG count: 0
+WARNING count: 0
+
+== screen state ==
+HOME VIEW direct boot (wizard completed in home.img; qemu-fixed per N74; see report)

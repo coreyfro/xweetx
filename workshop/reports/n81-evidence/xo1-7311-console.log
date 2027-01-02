@@ -1,0 +1,23 @@
+[    0.460535] cs5535-clockevt: Could not allocate MFGPT timer
+Saving 256 bits of non-creditable seed for next boot
+Starting syslogd: OK
+Starting earlyoom: OK
+Starting klogd: OK
+Running sysctl: OK
+xo-kernel: trial boot of k73: rebooting in 900s unless 'xo-kernel ok'; diagnostics in /boot/trial-k73.log
+Starting udevd: OK
+Starting modules: [    8.961847] olpc_dcon: version magic '7.3.11-olpcmodern-k73 preempt mod_unload GEODE ' should be '7.3.11-olpcmodern-k73 preempt mod_unload 586MMX '
+[    8.961847] olpc_dcon: version magic '7.3.11-olpcmodern-k73 preempt mod_unload GEODE ' should be '7.3.11-olpcmodern-k73 preempt mod_unload 586MMX '
+modprobe: can't load module olpc_dcon (updates/olpc_dcon.ko): invalid module format
+OK
+Starting system dbus-daemon: OK
+xo-factory-language: no keyboard data: the standard keyboard
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 2 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK
+[   35.082379] libarc4: version magic '7.3.11-olpcmodern-k73 preempt mod_unload GEODE ' should be '7.3.11-olpcmodern-k73 preempt mod_unload 586MMX '
+[   35.082379] libarc4: version magic '7.3.11-olpcmodern-k73 preempt mod_unload GEODE ' should be '7.3.11-olpcmodern-k73 preempt mod_unload 586MMX '

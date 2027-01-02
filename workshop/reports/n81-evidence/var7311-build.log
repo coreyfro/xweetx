@@ -1,0 +1,38 @@
+=== N81 var-7311-vm kernel 2027-01-02T12:21:05Z ===
+=== private copy done; mrproper (shipped tree untouched) ===
+Using /home/redacted/d74/var-7311-vm/.config as base
+Merging /home/redacted/Build/Apps/xweetx/board/xo1/qemu-test.fragment
+Value of CONFIG_M586MMX is redefined by fragment /home/redacted/Build/Apps/xweetx/board/xo1/qemu-test.fragment:
+Previous value: # CONFIG_M586MMX is not set
+New value: CONFIG_M586MMX=y
+
+Value of CONFIG_MGEODE_LX is redefined by fragment /home/redacted/Build/Apps/xweetx/board/xo1/qemu-test.fragment:
+Previous value: CONFIG_MGEODE_LX=y
+New value: # CONFIG_MGEODE_LX is not set
+
+Value of CONFIG_PCI_GOOLPC is redefined by fragment /home/redacted/Build/Apps/xweetx/board/xo1/qemu-test.fragment:
+Previous value: CONFIG_PCI_GOOLPC=y
+New value: # CONFIG_PCI_GOOLPC is not set
+
+Value of CONFIG_PCI_GOANY is redefined by fragment /home/redacted/Build/Apps/xweetx/board/xo1/qemu-test.fragment:
+Previous value: # CONFIG_PCI_GOANY is not set
+New value: CONFIG_PCI_GOANY=y
+
+Value of CONFIG_VIRTIO_MENU is redefined by fragment /home/redacted/Build/Apps/xweetx/board/xo1/qemu-test.fragment:
+Previous value: # CONFIG_VIRTIO_MENU is not set
+New value: CONFIG_VIRTIO_MENU=y
+
+Merging /home/redacted/Build/Apps/xweetx/board/xo1/qemu-video.fragment
+Value of CONFIG_DRM is redefined by fragment /home/redacted/Build/Apps/xweetx/board/xo1/qemu-video.fragment:
+Previous value: # CONFIG_DRM is not set
+New value: CONFIG_DRM=y
+
+#
+# merged configuration written to /home/redacted/d74/var-7311-vm/.config (needs make)
+#
+localversion: CONFIG_LOCALVERSION="-olpcmodern-k73"
+=== building bzImage (-j4) ===
+built:
+066163139fd06754e82002f9bae3845a2d23c6d0e18cc67ac24701efaa54f947  /home/redacted/d74/kernels/var-7311-vm.xo1
+-rw-rw-r-- 1 redacted redacted 6189568 Jan  2 04:23 /home/redacted/d74/kernels/var-7311-vm.xo1
+=== done 2027-01-02T12:23:12Z ===

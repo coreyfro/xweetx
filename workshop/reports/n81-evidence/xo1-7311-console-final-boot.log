@@ -1,0 +1,49 @@
+[    0.458590] cs5535-clockevt: Could not allocate MFGPT timer
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+Starting syslogd: OK
+Starting earlyoom: OK
+Starting klogd: OK
+Running sysctl: OK
+xo-kernel: trial boot of k73: rebooting in 900s unless 'xo-kernel ok'; diagnostics in /boot/trial-k73.log
+Starting udevd: OK
+Starting modules: [    5.128872] olpc_dcon: version magic '7.3.11-olpcmodern-k73 preempt mod_unload GEODE ' should be '7.3.11-olpcmodern-k73 preempt mod_unload 586MMX '
+modprobe: can't load module olpc_dcon (updates/olpc_dcon.ko): invalid module format
+[    5.132872] olpc_dcon: version magic '7.3.11-olpcmodern-k73 preempt mod_unload GEODE ' should be '7.3.11-olpcmodern-k73 preempt mod_unload 586MMX '
+OK
+Starting system dbus-daemon: OK
+xo-factory-language: no keyboard data: the standard keyboard
+Starting network: OK
+Starting Xorg: OK
+Starting NetworkManager: OK
+Starting chronyd: OK
+sshkeys: 2 key(s) installed from /boot/sshkeys.pub
+Starting dropbear sshd: OK
+Starting the session launcher: OK
+[  140.224440] libarc4: version magic '7.3.11-olpcmodern-k73 preempt mod_unload GEODE ' should be '7.3.11-olpcmodern-k73 preempt mod_unload 586MMX '
+[  140.228440] libarc4: version magic '7.3.11-olpcmodern-k73 preempt mod_unload GEODE ' should be '7.3.11-olpcmodern-k73 preempt mod_unload 586MMX '
+Stopping the session launcher: OK
+Stopping dropbear sshd: OK
+Stopping chronyd: stopped /usr/sbin/chronyd (pid 205)
+OK
+Stopping NetworkManager: stopped /usr/sbin/NetworkManager (pid 199)
+OK
+Stopping Xorg: OK
+Stopping network: OK
+Stopping dbus-daemon: stopped /usr/bin/dbus-daemon (pid 166)
+OK
+Stopping modules: rmmod: can't unload module 'olpc_dcon': No such file or directory
+OK
+Stopping udevd: OK
+Stopping klogd: stopped /sbin/klogd (pid 68)
+OK
+Stopping earlyoom: OK
+Stopping syslogd: stopped /sbin/syslogd (pid 60)
+OK
+Seeding 256 bits and crediting
+Saving 256 bits of creditable seed for next boot
+The system is going down NOW!
+Sent SIGTERM to all processes
+Sent SIGKILL to all processes
+Requesting system poweroff
+[  143.256990] reboot: Power off not available: System halted instead
