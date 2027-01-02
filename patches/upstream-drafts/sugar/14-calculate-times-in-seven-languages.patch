@@ -1,0 +1,59 @@
+From 226fbcbf674f067322aaa49f473a55578dbc5bf8 Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Sat, 2 Jan 2027 13:56:48 +0000
+Subject: [PATCH] mathlib: use only signs that the parser knows
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The signs on these keys are translations, and a key writes its own sign
+into the equation. astparser.py knows × * ÷ and /. The Danish, Armenian,
+Malagasy, Pame and Romanian translations have the letter x, the Polish
+one has ·, the Chinese ones have the wide signs ＊ and ／. In these
+languages every multiplication ends with an error. The equals key in
+Aymara shows quotation marks around its sign.
+
+Take a translated sign only if the parser knows it, and × ÷ = otherwise.
+
+To see it: start Calculate in Polish and press 7, the times key, 8, =.
+
+This change and its description were written with the help of AI coding
+assistants. I have reviewed them.
+---
+ mathlib.py | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/mathlib.py b/mathlib.py
+index 93422af..c980e99 100644
+--- a/mathlib.py
++++ b/mathlib.py
+@@ -59,19 +59,23 @@ class MathLib:
+         if self.fraction_sep == "" or self.fraction_sep is None:
+             self.fraction_sep = "."
+ 
++        # The keys write these signs, and astparser.py has to understand them.
++        # A translation with another sign would make a key that only gives
++        # errors.
++
+         # TRANS: multiplication symbol (default: '×')
+         self.mul_sym = _('mul_sym')
+-        if len(self.mul_sym) == 0 or len(self.mul_sym) > 3:
++        if self.mul_sym not in ('×', '*'):
+             self.mul_sym = '×'
+ 
+         # TRANS: division symbol (default: '÷')
+         self.div_sym = _('div_sym')
+-        if len(self.div_sym) == 0 or len(self.div_sym) > 3:
++        if self.div_sym not in ('÷', '/'):
+             self.div_sym = '÷'
+ 
+         # TRANS: equal symbol (default: '=')
+         self.equ_sym = _('equ_sym')
+-        if len(self.equ_sym) == 0 or len(self.equ_sym) > 3:
++        if self.equ_sym != '=':
+             self.equ_sym = '='
+ 
+     def set_format_type(self, fmt, digit_limit=9):
+-- 
+2.43.0
+

@@ -11,8 +11,10 @@ Exit status: 0 if there is no bug. With names of bugs, only those are tried.
 """
 
 import ast
+import locale
 import logging
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -98,6 +100,29 @@ def test_digits():
         read = digits(language, typed)
         assert read == '0123456789', '%s: %s is read as %s' % (
             language, typed, read)
+
+
+def test_times():
+    """The keys for times and divided by, in every translation."""
+    operators = next(
+        ast.literal_eval(node.value)
+        for node in ast.walk(ast.parse(source('calculate-activity/astparser.py')))
+        if isinstance(node, ast.Assign) and
+        getattr(node.targets[0], 'id', '') == 'DIADIC_OPS')
+    wrong = []
+    folder = os.path.join(FOLDER, 'calculate-activity/po')
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith('.po'):
+            continue
+        texts = dict(re.findall(r'^msgid "(.*)"\nmsgstr "(.*)"$',
+                                source('calculate-activity/po/' + name), re.M))
+        keys = MagicMock()
+        function('calculate-activity/mathlib.py', '_setup_i18n',
+                 locale=locale, _=lambda text: texts.get(text) or text)(keys)
+        for sign in (keys.mul_sym, keys.div_sym):
+            if sign not in operators:
+                wrong.append('%s %s' % (name[:-3], sign))
+    assert not wrong, 'not understood: ' + ', '.join(wrong)
 
 
 def test_right_to_left():

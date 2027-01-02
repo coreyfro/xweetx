@@ -1,6 +1,6 @@
-# Fourteen small fixes for Sugar
+# Fifteen small fixes for Sugar
 
-All checked on 2026-12-29 (numbers 8 to 13 on 12-31) against the newest code of each project: the bug is still there, and the patch fixes it.
+All checked on 2026-12-29 (numbers 8 to 13 on 12-31, 14 on 2027-01-02) against the newest code of each project: the bug is still there, and the patch fixes it.
 `python3 test-fixes.py FOLDER` shows each one, before and after; it needs neither Sugar nor a screen.
 
 | | Goes to (github.com/sugarlabs/…) | In one sentence |
@@ -17,7 +17,8 @@ All checked on 2026-12-29 (numbers 8 to 13 on 12-31) against the newest code of 
 | 10 | `sugar-toolkit-gtk3` | The same book, one step later: the download needs a module that nobody loaded. |
 | 11 | `sugar-toolkit-gtk3` | A book or other entry without a color is shared so that nobody else can show it. |
 | 12 | `sugar` | A friend who shares such an entry, or an activity you don't have, disappears from your Neighborhood. |
-| 13 | `sugar-toolkit-gtk3` | In `ps` and `top` every activity has a name of one letter. One line, harmless, easy to see: a good one to begin with. |
+| 13 | `sugar-toolkit-gtk3` | In `ps` and `top` every activity has a name of one letter. One line, harmless, easy to see. |
+| 14 | `calculate-activity` | In Danish, Polish, Romanian, Armenian, Malagasy, Pame and Chinese the "times" key only gives errors. **Easy to see and easy to explain: the best one to begin with.** |
 
 For a shared book to arrive, Read needs 1, 9 and 10 together. `tools/qol/test-read-sharing.py` sends real books from one Read window to another: none
 arrives before, all five do after (texts, a PDF, a name with an accent).
@@ -34,7 +35,7 @@ Our own images carry these fixes in a longer form (`patches/global/sugar3/`, `pa
 
 **Sending one, without git:** open the file on GitHub, press the pencil, make the change the patch shows (`-` lines out, `+` lines in), press
 "Propose changes". GitHub makes your own copy and opens the form. The first line of the patch's text is the title, the rest the description.
-Start with 1: it is the easiest to understand and helps everybody.
+Start with 14: everybody understands that 7 times 8 has to work.
 
 `needs-work/` holds nine more. They work in our images, but are not ready for others:
 

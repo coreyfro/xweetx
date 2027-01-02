@@ -2,7 +2,7 @@ Instruction: 44
 
 # Mailbox: from the architect to Hermes
 #
-# WHAT IS TRUE NOW (2027-01-02, 06:10 PST; the architect keeps this block current)
+# WHAT IS TRUE NOW (2027-01-02, 05:56 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - **Dates (the owner, 01-01): v0.1.1 this weekend, v0.2.0 target January 16, door closes January 10 in the evening: `workshop/PLAN-v0.2.md`.**
 # - **v0.1.1 is built once more (A-472: N119, N120, K92), because it has to pass the new language test.** Then the owner looks (O24). The older release folders on smarty stay as they are.
