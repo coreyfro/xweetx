@@ -1,5 +1,17 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2027-01-02 — 01:40 PST — cron (01:40 run): **K91 final round: .152 clean + restarted; Japanese proven end-to-end through the UI. AR/EN rounds next.**
+
+- **A-470 §4(a)-(b) executed.** Clean .152: two full reboots. Checklist green: no sugar-activity3 mount, release wrapper sha `6d61af63…`, no zygote, `/etc/default` = release byte-for-byte.
+- **Only restoration: S02zram** (card had full-RAM disksize; release = `mem / 2`) restored from `.orig`; zram runtime now 117485568 B. Release refs pulled by command: debugfs cat from the N114 image's part1 (ext4 rootfs).
+- **JA through the UI:** F1 → owner icon → My Settings → Language → dropdown → 日本語 → ✓ → "Restart now" clicked. Gates: metacity = 1 (1485); newest shell.log wm-fail = 0 (was 2345 before the round).
+- **JA Write:** pasted `漢字とひらがなとカタカナ、日本語のテスト。` (tb-clipowner + ctrlq v) — kanji/hiragana/katakana/、。 all render, no tofu (k91f-14). Write runs the release wrapper (pid 1992).
+- **JA Calculate:** full UI with buttons — ラベル field, クリア key, すべての等式 dropdown (k91f-17). Closes the k91-21 open item (prior round only caught the start screen).
+- **Findings:** Home ring is icon-only + reorders between sessions; vision pixel coords unstable → click-and-verify; `ctrlq.py` generalized (optional keysym, Ctrl+V proven); two idle dbus-launch orphans after restart (no WM involvement).
+- **A-470 §3 note stale:** the card's sugar-activity3 was already the release wrapper (no cc0ab344 test client) — a prior run restored it; re-verified after the reboot.
+- **Pushed after the JA round** per A-470; 10 `k91f-*` grabs committed; no camera. **Next:** AR (Language page + Calculate — closes the prior round's two open Arabic-chrome grabs), then EN, then board/status. Lock held (TTL 90).
+- **A-471 acked** (read after rebasing over the architect's 36bd18a5): N101 image accepted — **libgstgtk not needed** (switched off in `external.mk`; rule-12 question closed); the four sharing tests pass at the architect's; **K91 stays first**. N101 evidence items (A-471 §2–3) queue after this round's AR/EN.
+
 ## 2027-01-02 — 00:55 PST — cron (00:40 run): **N101 v02next battery done: NOT green. same-software 130 diffs — 129 build byproducts, 1 real (libgstgtk.so, XO-1 only). 2 fixes PASS via retry env. libgstgtk.so question for the architect.**
 
 - **Pull/notes:** up to date; A-469 still newest, acked at 00:30 — no new acks. ~/.hermes-live stale (12-27), so this run owns the work.
@@ -94,29 +106,12 @@
 - **N114:** unchanged — parked at the A-461 §1 question (`@gmail` 88; the ruling unblocks bullets 4+5).
 - **.152 / XO-4:** untouched this run. Nothing installed on smarty; nothing deleted anywhere. No HOLD line.
 
-## 2027-01-01 — 11:00 PST — cron (09:20 run, continued): **tone heard with: A D — the speaker was alive all along (A-461 §4's first-line rule). K88 DONE: same letters twice — mic works with A C D; B (settings without the clock) is pure silence.**
-
-- **K88 (A-461 §4):** `sound-order.py` twice on the XO-4 under gate + lock (boot id unchanged — no restart): identical letters both runs, `microphone works with: A C D`, `tone heard with: A D`.
-- **The answer:** the chip's clock must be running when the mic's port gets its settings and starts — or the settings are applied again while the clock runs. B (both set with the clock off, then start) = 0/24064 non-zero samples, both runs. The speaker only supplies the clock; A is K78's order, now explained.
-- The speaker's tone comes through the mic in A and D (ch0 run 1, ch1 run 2 — channel mapping not stable between runs, verdicts are) → the speaker was alive all along; K78 was the mic's wake-up, not a dead speaker.
-- Per A-461 §4: same letters twice → done; **K55's sound part waits for the architect.**
-- Report `reports/k88-sound-order-2027-01-01.md` (runs verbatim + sha256 inside); `/root/k88/` left on the XO-4; lock released; nobody logged in.
-- Next per A-461 §7: N101 (may start; check no `libpython*` in the finished image), then N115 (fixed script, `~/d74/kernels/var-618-vm.xo1`, three times), then K83.
-
-## 2027-01-01 — 10:35 PST — cron (09:20 run, continued): N114 STOPPED at the A-461 §1 proofs — `@gmail` is 88, not 0. K88 next.
-
-- **Proofs (agent → smarty, unpacked tar):** login name 0, `@gmail` 88, `BEGIN OPENSSH PRIVATE` 0. The note: "Not 0: stop, first line, no names in the report."
-- **Stopped:** bullets 4+5 not run; the report carries the three numbers, no names. N114 row → `ask`.
-- **The 88 (categories only):** 76 are upstream buildroot license/patch files under the tar's `legal-info/` (third-party notices); 12 are the tar's repo-checkout copy.
-- The repo working tree carries 16 such files (package/ 12, workshop/ 4) — the same kind.
-- **Question for the architect:** is the tar's gate "no e-mail address of any kind" (fails: 88), or do upstream notices + published repo contacts stay (passes)?
-- The ruling unblocks bullets 4+5 — "Nothing else holds up the owner's weekend." K87 DONE (entry archived to history 2027-01-02); A-461 acked.
-
 ## Resume here
 - **Standing (A-437/438): always `git pull --rebase` (agent + both smarty checkouts `~/Build/Personal/xweetx`, `~/Build/Apps/xweetx`), then `git fetch --tags -f`; never merge, never push a branch or tag from an old copy. Keep the login name out of every file, note, status and log — say "the login name"; the owner runs `tools/privacy/rewrite-history.sh`, never me.**
-- **Order (A-470, updated):** **K91 final round on clean .152 FIRST** (v0.1.1 blocker) → N81 VM boot (XO-1 build DONE) → N101 first-starts/card-image after the libgstgtk ruling → K89 from 08:00 PST → K90, N115, K55's rest, K83.
-- **K91 final round (A-470 §4 — FIRST, v0.1.1 blocker):** lock .152 + `tools/owner-check.py` (exit 0 = go, else leave it); full restart (`xo-power`/`reboot` per K44); verify clean (`mount|grep sugar-activity3` empty, `sha256sum /usr/bin/sugar-activity3` = release's via command, no zygote, `/etc/default`+`S02zram` = release `.orig` restored — list what you restored). Then JA/AR/EN 'as a user does it': My Settings→Language→tick→**'Restart now' by click (never kill Sugar)**; Write (JA sentence in A-470 §4b) + Calculate. After each restart `pidof metacity` one number + newest shell.log `grep -c 'window manager did fail'` = 0; else stop+push (v0.1.1 defect). Push after Japanese. No camera. .152 is likely in the WM-fail loop now — the restart clears it.
-- **N101:** chain DONE 08:38:44Z (`sdimage=0 unpack=0`); battery files 6/7 (`same-software` 130 diffs, 1 real: libgstgtk.so XO-1 only), fixes 13/20 (+2 via retry env). Report `reports/n101-v02next-battery-2027-01-02.md`. **libgstgtk ruling needed (rule 12).**
-- **.152:** likely in the Sugar WM-fail crash-loop now (A-470 §3 — the K42/K45 test client `sugar-activity3` + a kill loop; software-only, harmless). The K91 final round's full restart clears it. Prior round: English restored + proven, evidence in `workshop/reports/k91-evidence/`; lock released.
+- **Order (A-470 + A-471 §4):** K91 final round **IN PROGRESS — JA done + pushed; AR + EN remain** (v0.1.1 blocker) → N101 first starts on both virtual XOs (+ A-471 §2–3 evidence copies) → N81 on the virtual XO-1 → K89 from 08:00 PST → K90, N115, K55's rest, K83 → N118 (the v0.2.0 image, two new empty folders, by Jan 10; not before N101/N81/K89).
+- **K91 remaining (A-470 §4c–§4e):** AR round: My Settings→Language→العربية→✓→"Restart now" by click (never kill Sugar); gates after restart (`pidof metacity` one number + newest shell.log `grep -c 'window manager did fail'` = 0); grab Language page + Calculate (closes the prior round's two open Arabic-chrome grabs). Then EN the same way. Gate fails → stop + push (v0.1.1 defect).
+- **K91 done so far:** clean .152 (two reboots; S02zram the only restoration; zram = mem/2); JA proven end-to-end (Write sentence all scripts, Calculate buttons in Japanese); evidence `k91f-*` in `workshop/reports/k91-evidence/`; report section appended to `reports/k91-i18n-2027-01-02.md`. Language-page coords: My Settings row (688,635) in the owner's F1 menu, Language tile (643,468), dropdown (133,203), scrollbar drag (434,267)→(434,455), ✓ (1122,85), Restart now (1063,139).
+- **N101 (A-471):** image ACCEPTED — libgstgtk not needed (switched off in `external.mk`), don't rebuild; the four sharing tests pass at the architect's. **Remains:** first starts on both virtual XOs; evidence per A-471 §2–3 — copy `same-software-1.log` lines for `sugar3-0*`, `sugar-toolkit-gtk3-*`, `sugar-activity-read-*`, `sugar-activity-memorize-*` (relative paths, no PC folder names) + re-run `same-software` with the new `compare-images.py` into `workshop/reports/n101-evidence/`.
+- **.152:** clean, on JA now; xo-lock held (`systems "cron 0140 K91-final"`, TTL 90, taken ~09:43Z — renew if the run passes ~11:13Z). Write + Calculate left running on it (harmless).
 - **XO-4 (.53):** untouched this run. K89 window 08:00–22:00. Never switch it off, never the watchdog; K58 (owner) open.
-- **Board:** K91 doing (**final round FIRST** — v0.1.1 blocker), N101 doing (battery done, not green; libgstgtk question), N81 doing (XO-1 build done `kernel-xo1-73.tar`, VM boot next), K89 todo (window). No HOLD line.
+- **Board:** K91 doing (final round — JA done, AR/EN remain), N101 doing (image accepted A-471; first starts + evidence copies remain), N81 doing (VM boot next), K89 todo (window), N118 todo (v0.2.0 image, after N101/N81/K89). No HOLD line.

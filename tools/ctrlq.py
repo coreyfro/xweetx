@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""ctrlq.py — XTEST: hold Control_L, tap q, release Control_L.
+"""ctrlq.py — XTEST: hold Control_L, tap KEY (default q), release Control_L.
 
-Closes a focused Sugar activity (Ctrl+Q is Sugar's own Stop). The window must
-hold focus — k46-round.sh does a focus click inside the window first. Recreated
-2026-12-26 (cron-0600, K48(b)/A-290): the original /tmp/k46-tools copy was
-lost to the K48(a) restart; same shape as tools/xo-xtest.py (ctypes on
-libX11/libXtst, no dependencies). Run as the session user (olpc).
+Closes a focused Sugar activity (Ctrl+Q is Sugar's own Stop); with an argument
+it sends any Ctrl+<key> combo (e.g. `ctrlq.py v` for Ctrl+V paste, proven on
+the K91 final round 2027-01-02). The window must hold focus — k46-round.sh
+does a focus click inside the window first. Recreated 2026-12-26 (cron-0600,
+K48(b)/A-290): the original /tmp/k46-tools copy was lost to the K48(a)
+restart; same shape as tools/xo-xtest.py (ctypes on libX11/libXtst, no
+dependencies). Run as the session user (olpc).
 
-usage: ctrlq.py
+usage: ctrlq.py [keysym]
 """
 import ctypes
 import os
@@ -48,20 +50,20 @@ def main():
         print("FAIL: XOpenDisplay returned NULL")
         sys.exit(1)
     ctrl = kc(d, "Control_L")
-    q = kc(d, "q")
+    tap = kc(d, sys.argv[1] if len(sys.argv) > 1 else "q")
     xtst.XTestFakeKeyEvent(d, ctrl, 1, 0)  # hold Control_L
     x11.XFlush(d)
     time.sleep(0.05)
-    xtst.XTestFakeKeyEvent(d, q, 1, 0)  # tap q
+    xtst.XTestFakeKeyEvent(d, tap, 1, 0)  # tap the key
     x11.XFlush(d)
     time.sleep(0.05)
-    xtst.XTestFakeKeyEvent(d, q, 0, 0)
+    xtst.XTestFakeKeyEvent(d, tap, 0, 0)
     x11.XFlush(d)
     time.sleep(0.05)
     xtst.XTestFakeKeyEvent(d, ctrl, 0, 0)  # release Control_L
     x11.XFlush(d)
     x11.XSync(d, 0)
-    print("ctrl-q sent at t=%.3f" % time.time())
+    print("ctrl-%s sent at t=%.3f" % (sys.argv[1] if len(sys.argv) > 1 else "q", time.time()))
 
 
 if __name__ == "__main__":
