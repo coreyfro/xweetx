@@ -15,6 +15,7 @@ agents never touch it.
 
 1. **Inference comes first.** Never stop, restart, reconfigure or update the model server, its files, GPU settings
    or drivers; never `sudo` (packages are installed by the owner).
+   **The models in use are in `~/models-deactivated/`**; the name only hides them from a benchmark tool. Delete nothing there.
    **Memory is the tight resource** (setup report, 2026-12-06: 61 GB, the model server holds ~50 GB, ~11 GB free).
    If a build ran the machine out of memory, the kernel's OOM killer would pick the **largest process: the model
    server**. So every build runs inside its own memory-capped scope, where running out only kills the build:

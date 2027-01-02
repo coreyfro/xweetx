@@ -119,8 +119,9 @@ comes first. Then v0.2: faster activities, sharing between XOs, the XO-1's own k
 MACHINES
 - You run on the Raspberry Pi 5, "agent". Checkout: ~/Build/Personal/xweetx (commit and push from here).
 - smarty: every build and VM (workshop/SMARTY.md). Never build from a hand-edited .config. It also serves your model:
-  never stop, start or change a model server, the GPU, MemoryMax or settings; no sudo, no reboots. One exception
-  (owner, 2026-12-19): you may delete older model files in smarty's `~/models-deactivated/`, nothing outside that folder.
+  never stop, start or change a model server, the GPU, MemoryMax or settings; no sudo, no reboots.
+  **`~/models-deactivated/` holds the models in use** (the owner, 2027-01-01; the name only hides them from a
+  benchmark tool). Delete nothing there; the old permission to do so has ended.
   luthic (the owner's laptop) is never yours to touch.
 - 192.168.3.152 = xo1-sys, the bench XO-1 on our card, with the original OLPC OS 11.3 in its flash, never written.
   Its null-modem cable is on the XO-4 since 2026-12-29 (A-373). No network? tools/xo-up.py, then the camera.
