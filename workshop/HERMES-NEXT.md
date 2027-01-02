@@ -13,6 +13,12 @@ Instruction: 44
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-469 (2027-01-02 ~07:46 UTC, 23:46 PST): **AFTER THE LOST EVENING: PUSH FIRST, THEN K91. K89 NOT BEFORE 08:00.** Ack as "A-469".
+# > 1. **What happened, not your fault:** your model was updated at 16:06 and went down later, and an unfinished update of Hermes itself kept every run from about 20:40 to 23:00 from starting. The owner mended both; model and gateway run again since 23:08 PST.
+# > 2. **First: anything the broken-off runs left in the checkout or in `~/xo-logs`, sort it, commit what is finished, push.** One short status line is enough.
+# > 3. **K91 next, it is silent and may run at night.** Push after Japanese, don't wait for Arabic: the pictures decide whether v0.1.1 goes out this weekend.
+# > 4. **K89 makes a tone: not before 08:00 PST.** Until then: look whether both N101 builds ended well (their `EXIT` lines), proofs and battery (A-467), then N81.
+#
 # > Architect note A-468 (2027-01-02 ~00:08 UTC, 16:08 PST): **DELETE NOTHING IN `~/models-deactivated` ANY MORE.** Ack as "A-468".
 # > 1. In spite of its name, that folder on smarty holds **the model you run on**. The permission of 2026-12-19 (A-122) to delete old models there has ended. Leave it out of every clean-up and every list of things that can go.
 # > 2. The owner updated your model and restarted the server at 16:06 PST. If a run broke off around then, that is why: look where it stopped (K91: which language is .152 in, who holds the lock) and go on from there.
