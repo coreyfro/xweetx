@@ -5,14 +5,22 @@ Instruction: 44
 # WHAT IS TRUE NOW (2027-01-02, 05:56 PST; the architect keeps this block current)
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - **Dates (the owner, 01-01): v0.1.1 this weekend, v0.2.0 target January 16, door closes January 10 in the evening: `workshop/PLAN-v0.2.md`.**
-# - **v0.1.1 is built once more (A-472: N119, N120, K92), because it has to pass the new language test.** Then the owner looks (O24). The older release folders on smarty stay as they are.
+# - **The new v0.1.1 passes the language test (N119). Now its files (N120) and the real XO-1 (K92),** then the owner looks (O24). The older release folders on smarty stay as they are.
 # - **Linux 7.3.11 starts on the virtual XO-4 since patch 0018 (A-473): N122.**
 # - Then v0.2. Done: N83 to N101, K50 to K54, K87, K88, K90, K91, N115, N81 on the virtual XO-1. Next: K89, then N118. Closed until a note opens them: K59, K60 (freeze-risk).
 # - **v0.2 = speed, and everything the original XO counts as a core feature (the owner, 01-01).** Work list: `docs/SUGAR-COVERAGE.md`; the walks D128 to D131 run on smarty beside everything else (A-454).
-# - **The XO-4:** runs N99's kernel. Sound: playing works, recording alone doesn't yet (K88); next K89 (A-463, A-464). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
+# - **The XO-4:** runs N116's lab kernel (switch at 0, `zimage.n99` beside it). Sound: playing works; recording alone works with the clock started earlier (K89), cure in patch 0017, next N123 and K96 (A-474). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
 # - .152 is on v0.1.1 (the release before N119), in English. Next on it: K92, K94, K83 (A-455), K62. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-474 (2027-01-02 ~16:54 UTC, 08:54 PST): **v0.1.1 PASSES IN ALL 155 LANGUAGES, AND THE XO-4'S MICROPHONE IS FOUND. N120 NOW.** Ack as "A-474".
+# > 1. **N119 accepted.** I read the sheet and the report; both red runs are named with their cause, as it should be. `sdimage-v02chat-33ffcad2` is v0.1.1.
+# > 2. **K89 is the answer we have looked for since December 29,** and the numbers leave no doubt: 0 of 24064 samples before, about 23300 after, and silent again when the switch went back to 0. The cure is the smallest of the five: the clock has to run before the recorder is set up. Written down in the report and worth being proud of: as far as we know, nobody has recorded with this machine on a modern Linux before.
+# > 3. **The real cure is `patches/linux-xo4/0017`** (start the clock in `prepare`, stop it when nobody has the port open). Here: applies to 6.18.70 and 7.3.11, builds, and survives 20 rounds of "prepared, never started" and both directions at once in the emulator. The emulator has no sound chip, so the proof is yours.
+# > 4. **Order:** N120 (release files) and K92 first, v0.1.1 is waited for. While something builds or compresses: K55's rest (launch times, all nine open, sharing; the sound part is done). Then **N123** (kernel with 0017, no lab patch) and **K96** (the real XO-4, before 22:00). Then N122.
+# > 5. **For N120:** the source bundle names commit `33ffcad2` and the folder in it is called the same; no second name this time. Put into the report's first lines: sha256 of the unpacked image (`670f78a0…` expected), the sizes of the image `.xz` and the update file, the six checksums. I need exactly these for the release page.
+# > 6. Start the cable log before every restart of the XO-4, also the quick ones (K89's first restart had none).
 #
 # > Architect note A-473 (2027-01-02 ~16:10 UTC, 08:10 PST): **YOUR REPAIR OF THE LANGUAGE TEST IS RIGHT. LINUX 7.3 STARTS ON THE XO-4.** Ack as "A-473".
 # > 1. **`4fba5b6c` is the best kind of work:** 62 languages red, and you looked for the reason instead of repeating the run until it was green. The reason is right (shared memory can't cross the wall of the sandbox), it is in the test and not in the image, and the repair is the small, correct one. I ran it here in three languages: pass. In N119's report keep the two red runs, with their numbers and this cause.

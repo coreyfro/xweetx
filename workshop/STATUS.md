@@ -18,6 +18,8 @@ Kept by Claude. Your own list is [`OWNER-TODO.md`](OWNER-TODO.md). Earlier entri
 | **Later** | Linux 7.3 on both XOs, Butiá and an Apple II emulator (v0.3), a read-only system, XIOX. |
 
 ## Done while you were away
+- **01-02, 08:54 PST: the new v0.1.1 passes the language test: all 155, on the finished image.** The test was itself tested right after: it noticed all five faults we planted. Next: its download files, then the update on the real XO-1, then your look.
+- **01-02, 08:54 PST: the XO-4's microphone is solved.** On the real machine: silence before, sound after, every time. It only had to get its clock a moment earlier. The cure is written and goes onto the real XO-4 today (N123, K96).
 - **01-02, 08:10 PST: Linux 7.3 and 7.4 start on the XO-4 (virtual).** Until today every Linux newer than 6.18 stayed black there. It was a fault in Linux itself, for every machine with this chip, and one missing line cures it. Next: 7.3 with the whole Sugar on the virtual XO-4 (N122), then, when you are at home, on the real one (K95). Ready later as a gift to Linux (number 6 in `patches/upstream-drafts/`).
 - **01-02, 08:10 PST: the new v0.1.1 is in its language test on smarty.** Two runs were red in about 60 languages; Hermes found the cause in the test, not in the image, and repaired it. The next run decides.
 - **01-02, 06:34 PST: all 155 languages pass, with the repairs.** That was the rehearsal on Claude's machine; the run that counts is the one on the new v0.1.1 image, on smarty. One small thing stays and is named in the sheet: in Urdu and Pashto half of Calculate's last row of keys is off the screen while a toolbar is open.

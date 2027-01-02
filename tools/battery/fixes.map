@@ -84,6 +84,7 @@ patches/linux-xo4/0006-*      | ten-restarts
 patches/linux-xo4/0007-*      | ten-restarts
 patches/linux-xo4/0010-*      | sound-wifi-keys
 patches/linux-xo4/0011-*      | ten-restarts
+patches/linux-xo4/0017-*      | sound-wifi-keys
 patches/linux-xo4/0018-*      | ten-restarts
 
 patches/global/sugar3/0020-*  | out-of-memory-xo
