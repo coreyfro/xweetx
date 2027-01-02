@@ -1,5 +1,16 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2027-01-02 — 00:55 PST — cron (00:40 run): **N101 v02next battery done: NOT green. same-software 130 diffs — 129 build byproducts, 1 real (libgstgtk.so, XO-1 only). 2 fixes PASS via retry env. libgstgtk.so question for the architect.**
+
+- **Pull/notes:** up to date; A-469 still newest, acked at 00:30 — no new acks. ~/.hermes-live stale (12-27), so this run owns the work.
+- **Chain done** 08:38:44Z (`N101_V02NEXT_CHAIN_DONE sdimage=0 unpack=0 files=1 fixes=1`): SD image `sdimage-v02both-v02next-0102` sha `59137c24…`, guards PASS, both roots unpacked rc 0/0.
+- **Battery files 6/7:** `same-software` FAILED, 130 diffs (was 1503 — the .pyc-program cure works; real XO-4 drift gone: calculate/0002 + turtleart/0003 now in both). 129 are build byproducts/per-board; **1 real: `libgstgtk.so` XO-1 only** (XO-4 ships 19 gstreamer plugins vs 20). Not a config diff (GST `.config` lines identical); libgstgtk not built at all on XO-4. **Architect ruling (rule 12): does XO-4 need it, or is the image fine?**
+- **Battery fixes 13/20;** retry env (`GI_TYPELIB_PATH`+`PYTHONPATH`+`GSETTINGS_SCHEMA_DIR` from the build tree) turned **volume-remembered** + **low-battery** PASS (low-battery also needs a Gtk 3.0 pin — battery.py's bare `import Gtk` loads the host's 4.0). `every-fix-has-a-test` exit 77 = the known 8 no-test fixes (N117 later, A-467 §6).
+- **Architect §5 list (can't run on smarty):** session-leftovers, memorize-together (host segfault rc 139), read-together (host lacks Gst/espeak), friends-visible (GType failure).
+- **Report:** `reports/n101-v02next-battery-2027-01-02.md`; committed + pushed.
+- **N81 (A-469 §4, A-465 §3):** 7.3.11 XO-1 built — `kernel-xo1-73.tar` sha `4184b5e1…`, rel `7.3.11-olpcmodern-k73`, bzImage 5,521,920 B, 13 mods + olpc_dcon; all 4 patches (linux-xo1-7 touchpad trio) applied clean, exit=0. Independent of the libgstgtk question.
+- **Next:** N81(a) VM boot (virtual XO-1 -> Home -> shutdown; k73 kernel+modules onto the VM rootfs), then the XO-4 question (7.3.11 + 15 patches). First-starts/card-image await the architect's libgstgtk ruling; v0.2.0 door 2027-01-16, no deadline tonight.
+
 ## 2027-01-02 — 00:30 PST — cron (23:10 run): **Acked A-468 + A-469. K91: Arabic + English restore proven on .152. N101 rebuilds done, A-467 §3 proofs pass.**
 
 - **Acked: A-468, A-469.** A-469 §2 (sort + push what the lost evening left) is this commit; §3 satisfied — Japanese, Arabic and English all proven, evidence pushed. §4: K89 not before 08:00 — matches.
@@ -112,8 +123,8 @@
 
 ## Resume here
 - **Standing (A-437/438): always `git pull --rebase` (agent + both smarty checkouts `~/Build/Personal/xweetx`, `~/Build/Apps/xweetx`), then `git fetch --tags -f`; never merge, never push a branch or tag from an old copy. Keep the login name out of every file, note, status and log — say "the login name"; the owner runs `tools/privacy/rewrite-history.sh`, never me.**
-- **Order (A-467 §8 / A-468 §3 / A-469 §4, updated):** N101 chain running (below) → first starts on both virtual XOs → N81 → K89 (not before 08:00 PST) → K90, N115, K55's rest, K83. K91 leftovers only if the architect rules them required.
-- **N101:** rebuilds done, `EXIT=0` both; A-467 §3 proofs pass; §5 sha file on smarty (1078 lines). **v02next chain RUNNING:** tmux `n101v02chain` on smarty, log `~/Build/Personal/build-logs/n101-v02next-chain-20270102.log`, done line `N101_V02NEXT_CHAIN_DONE` (script `~/launch-n101-v02next-chain.sh`, COMMIT tag `v02next-0102`): SD image from the new builds (XO-1 `xo1-v02next-n112` + XO-4 `xo4-v02next`) → rootfs unpack → battery files+fixes with `VMKERNEL=`/`PY=` per A-467 §4. Battery exits non-zero until all green — read `runs.json` + log, not just the exit.
+- **Order (A-469 §4, updated):** N81 next — XO-1 build DONE, VM boot (Home/shutdown) then the XO-4 question; K89 not before 08:00 PST. N101 first-starts/card-image await the libgstgtk ruling. Then K90, N115, K55's rest, K83.
+- **N101:** chain DONE 08:38:44Z (`sdimage=0 unpack=0`); battery files 6/7 (`same-software` 130 diffs, 1 real: libgstgtk.so XO-1 only), fixes 13/20 (+2 via retry env). Report `reports/n101-v02next-battery-2027-01-02.md`. **libgstgtk ruling needed (rule 12).**
 - **.152:** English restored + proven (`~/.i18n` = `en_US.utf8`; session cycle via SIGTERM is safe — supervisor restarts Sugar, no e16). Lock released. Evidence committed in `workshop/reports/k91-evidence/`; camera stills stay on the Pi. K91 leftovers: Arabic Language-page + Calculate grabs (see report).
 - **XO-4 (.53):** untouched this run. K89 window 08:00–22:00. Never switch it off, never the watchdog; K58 (owner) open.
-- **Board:** N101 doing (collection next), K91 doing (leftovers noted), K89 todo (window). No HOLD line.
+- **Board:** N101 doing (battery done, not green; libgstgtk question), N81 doing (XO-1 build done `kernel-xo1-73.tar`, VM boot next), K91 doing (leftovers), K89 todo (window). No HOLD line.
