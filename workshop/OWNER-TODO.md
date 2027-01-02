@@ -5,7 +5,7 @@ What only you can do, most important first. Claude keeps it current. Older versi
 
 ## Now
 
-**This weekend: v0.1.1.** Not before Japanese and Arabic have been seen on a real XO-1 (K91, or you in step 4). Order: (1) look at a fresh card, below; (2) tell Claude "looks good"; (3) publish with Claude, click by click. The file swap
+**This weekend: v0.1.1.** Your condition is met: Japanese and Arabic were seen on a real XO-1 on 01-02 (K91). Order: (1) look at a fresh card, below; (2) tell Claude "looks good"; (3) publish with Claude, click by click. The file swap
 for v0.1 fits in the same half hour. The plan for v0.2.0: [`PLAN-v0.2.md`](PLAN-v0.2.md).
 
 **New source file for the published v0.1 page: back to you.** Hermes's machine has no GitHub login that can edit releases. Your download is checked.
@@ -19,15 +19,15 @@ for v0.1 fits in the same half hour. The plan for v0.2.0: [`PLAN-v0.2.md`](PLAN-
 **One minute at the XO-4, with your ears.** The XO-4's own microphone hears its speaker since 01-01 (and nothing when the speaker is muted). Your ears are the last proof.
 In Terminal: `espeak-ng -w /tmp/h.wav "hello from the XO 4"` and then `aplay /tmp/h.wav`. Tell Claude: heard it, or not.
 
-**v0.1.1 is ready for your look (O24, about 20 minutes).** The update has passed on the real .152. The last check by machine passed on 01-01 (fresh start in
+**v0.1.1 is ready for your look (O24, about 15 minutes).** The update has passed on the real .152. The last check by machine passed on 01-01 (fresh start in
 Spanish, and the update from v0.1, both on virtual XOs). The freshly written card has not been in a real XO yet: that is what you check.
 
 1. Get the image from smarty (on your laptop, with your name on smarty in place of NAME):
    `scp NAME@192.168.3.142:Build/Apps/buildroot/output/release-v0.1.1/release-v0.1.1-upload-2/xweetx-v0.1.1-xo1-sd.img.xz ~/Downloads/`
 2. Write it with balenaEtcher to a **spare** card of 4 GB or more. Not .152's own card.
 3. Put it in an XO-1 and switch on. The first start takes a minute or two. Name, colours, Home.
-4. My Settings, Language: **Japanese** first, restart when it asks, then **Arabic** the same way. Is Home in that language? No empty boxes in place of letters? Open Write
-   and one more, type a few words. A photo of each Home is welcome.
+4. My Settings, Language: pick one you like, restart when it asks. Is Sugar in that language? Open Write and one more, type a few words. A photo is welcome.
+   (Hermes did this in Japanese and Arabic on .152, and Claude looked at the pictures.)
 5. Sound, in Terminal: `espeak-ng -w /tmp/hello.wav "hello" && aplay /tmp/hello.wav`
 6. My Settings again: open Date & Time and Keyboard, back to English, then Shutdown from the menu.
 7. Tell Claude "looks good" or what was odd. Then come the publishing steps, click by click, with the "whoops" for Sugar Labs and Facebook.
@@ -47,8 +47,8 @@ Used .152 for this? Put its own card back afterwards.
 
 ## luthic joins (the owner, 01-01)
 
-1. Clean the fans. Then ten minutes of heat measured while the model works (Claude gave the command). Before: 95 °C at 36 W.
-2. Tell Claude the result and which Linux it runs. Then Claude writes the setup: first a place for virtual XOs, in a closed room of its own; agents get
+1. Fans cleaned, heat measured (01-01): `setup_llm_perf` holds 85 °C. Left: five minutes at each of three speeds, the fastest stays.
+2. Then Claude writes the setup: first a place for virtual XOs, in a closed room of its own; agents get
    no login on the laptop itself. Until that is done, the old rule stands: agents never touch luthic.
 
 ## One word from you
