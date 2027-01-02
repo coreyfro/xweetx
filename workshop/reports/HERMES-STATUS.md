@@ -1,5 +1,14 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2027-01-02 — 08:45 PST — cron (08:20 run): **N119 DONE: 155/155 language test PASS, sabotage notices all five. Both red runs kept per A-473 §1. A-473 acked.**
+
+- **Pull:** diverged (local N119 report vs origin's `f9f8b742` + `78c161c9`); rebased clean, pushed. HERMES-NEXT changed: A-473 (acked). HERMES-START unchanged. Live stale (12-27): this run owns the work.
+- **Run #3 verified on smarty before committing** (check, don't redo): START 07:55:50, END 08:14:55, `LANG_EXIT=0`, 155 pass / 0 fail; sabotage log: all five noticed; evidence shas equal both ends (`aed676b3…`, `d3afd96d…`).
+- **A-473 §1 done:** report names both red runs — #1 (06:10) 63/155 (57 shell + six translation faults, not recurring in #2/#3), #2 (07:11) 62/155, all shell; cause MIT-SHM `BadShmSeg` on `XShmAttach`, fix `4fba5b6c`. Completion window corrected to the real times.
+- **The 08:00 run's uncommitted run-#3 section** verified against smarty and committed (A-469 §2 pattern); report + `n119-evidence/` + board (N119 → done) committed and pushed.
+- **Next:** K89 (open since 08:00, A-473 §2; N116 kernel `4be9a752…` ready on smarty) → N120 → K92 (A-472 §4–5). N122 open after N119 (A-473 §4, P1); the real XO-4 keeps 6.18.70 until K95.
+- **Acked: A-473.**
+
 ## 2027-01-02 — 05:46 PST — cron (05:00 run): **K90 DONE: the activity on screen was never closed (4/4 kills hidden); 10-open snapshot exactly as A-463 §6. N115 DONE: 3/3 PASS. Card back to release state.**
 
 - **Pull:** ff103611 at start; architect's `767be83c` (155-language walk test + i18n patches 0017–0021) and `67da6339` (Listen, a music player) landed mid-run; notes/board untouched by both — rebased onto both, pushed as `3a575f7c`. No NEXT/START changes since the A-471 ack (01:40).
@@ -123,10 +132,9 @@
 
 ## Resume here
 - **Standing (A-437/438): always `git pull --rebase` (agent + both smarty checkouts `~/Build/Personal/xweetx`, `~/Build/Apps/xweetx`), then `git fetch --tags -f`; never merge, never push a branch or tag from an old copy. Keep the login name out of every file, note, status and log — say "the login name"; the owner runs `tools/privacy/rewrite-history.sh`, never me.**
-- **Order (A-471 §4 + this run): K91 done → N101 first starts DONE → N81 XO-1 VM boot DONE → K89 from 08:00 PST → K90, N115, K55's rest, K83 → N118 (the v0.2.0 image, two new empty folders, by Jan 10; not before N101/N81/K89).**
-- **N81 (XO-1 half DONE 2027-01-02):** report `reports/n81-7311-vm-boot-2027-01-02.md`; evidence `reports/n81-evidence/` (7 files, shas in git). **Remains:** .152 three-boot benchmark = its own CARD row (bench-card write = owner confirm — ask); XO-4 half waits D122 (A-465 §3(b): does 7.3.11 start on the virtual XO-4 at all?).
-- **N81 VM assets (smarty):** kernel `~/d74/kernels/var-7311-vm.xo1` (sha 06616313, 6,189,568 B); staged rootfs `~/n81-staging/rootfs-k73.img` (9e9e51d4, from 9a9e0c7c + 13 .ko); workdir `~/n81-vm-xo1-7311` — wizard completed in its home.img, so a re-boot goes straight to Home; QMP socket `run/qmp.sock` (harness has none; added on relaunch). VM stopped, guest halted clean. Build recipe `~/scratch/n81-var7311-build.sh`, stage `~/scratch/n81-stage-rootfs.sh`, input helpers `~/scratch/n81-{hmp,qmp,btn}.py`.
-- **Wizard recipe (future VM first-boots):** the seeded home does NOT skip the wizard. Tab+Return activates the focused button (color step → grade step); a QMP btn click at the cursor position selects (4th Grade); Tab+Return on the grade step hits Done → Home. Avoid large PS/2 rel-moves (signed-byte reports; cursor stays near center).
-- **QEMU:** the harness prepends `~/qemu-fixed/bin` to PATH (N74: the system QEMU damages guest memory). Any manual relaunch must call `~/qemu-fixed/bin/qemu-system-i386` explicitly. Other users' VMs on smarty (n60-v011-vm, the two qemu-fixed ones) were not touched — never stop/start a VM you didn't start.
-- **.152:** clean, English (`en_US.utf8`), no activities running; **lock RELEASED** (the next .152 task takes its own). **XO-4 (.53):** untouched. K89 window 08:00–22:00 PST. Never switch it off, never the watchdog; K58 (owner) open.
-- **Board:** K91 done, N101 done, N81 doing (XO-1 half done; .152 CARD row + XO-4/D122 remain), K89 todo (window), N118 todo (v0.2.0 image, after N101/N81/K89). No HOLD line.
+- **Order (A-473 + A-472 §6): N119 DONE → K89 (open since 08:00, window to 22:00) → N120 → K92 → N122 (P1, 7.3.11 on the virtual XO-4) → K55's rest. N118 takes 7.3.11 only if N122 and K95/K94 passed (A-473 §5); the real XO-4 keeps 6.18.70 until K95 (A-473 §4).**
+- **N119 DONE 2027-01-02 (08:20 run verified + committed):** image kept `output/sdimage-v02chat-33ffcad2/` on smarty (sha `670f78a0…`); language test 155/155 (run #3, 07:55:50–08:14:55) + sabotage 5/5; both red runs kept in the report per A-473 §1. Report `reports/n119-v0.1.1-rebuild-languages-2027-01-02.md`, evidence `reports/n119-evidence/`. O24 (owner) unblocked after N120 + K92.
+- **K89 (next, 20 min budget, A-463 §3):** N116 lab kernel `output/xo4-v02-n116/images/zImage.mmp3-olpc-xo-4` sha `4be9a752c75f…` (post-DTB-fix; the pre-fix `050d5c9e…` is dead — never on the stick). Stick keeps the running kernel as `zimage.n99`, lab kernel as `zimage.xo4`, sums both ends, ONE restart via `tools/xo4-lab/restart.sh` (power chip 4b — never poweroff, never the watchdog), gate, `hear.py` + `sound-try.py` into `/root/k89/`, run twice, output by command. Expected: 0 silent, 1–2 working. Window 08:00–22:00; no noise.
+- **N122 (P1, steps in its row):** 7.3.11 with all 16 `patches/linux-xo4/` (0018 = D122's one-line `mmp3.dtsi` fix) on the virtual XO-4 up to Home; N101's XO-4 settings (`olddefconfig`, report what changed) + modules into a copy of N101's XO-4 root; three starts to Home, dmesg (oops/WARNING/deferred), sound card there, reboot (4b) + Shutdown (4c), MemAvailable at rest beside 6.18.70's; table 6.18.70 vs 7.3.11.
+- **.152:** clean, English, no activities; lock free. **XO-4 (.53):** untouched since K55's sound part. Never switch it off, never the watchdog; K58 (owner) open.
+- **Board:** N119 done; N120 todo (needs N119 ✓); K92 todo (needs N120); N122 todo (needs N119 ✓); K89 todo (window open). No HOLD line.
