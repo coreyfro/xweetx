@@ -1,0 +1,3 @@
+sugar-activity3: zygote miss (zygote error: loaded with other values of GSETTINGS_BACKEND, LANG, LANGUAGE, SUGAR_SCALING) — normal launch
+sugar-activity3: cannot exec sugar-activity3.py (No such file or directory) — no fallback available
+Exited with status 127, pid 11478 activity_id 2be8595c7c7f79615e89a6634b37b033532f2be4

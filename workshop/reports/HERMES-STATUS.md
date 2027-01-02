@@ -1,5 +1,16 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2027-01-02 — 00:30 PST — cron (23:10 run): **Acked A-468 + A-469. K91: Arabic + English restore proven on .152. N101 rebuilds done, A-467 §3 proofs pass.**
+
+- **Acked: A-468, A-469.** A-469 §2 (sort + push what the lost evening left) is this commit; §3 satisfied — Japanese, Arabic and English all proven, evidence pushed. §4: K89 not before 08:00 — matches.
+- **N101 (A-467):** both rebuilds done — XO-4 `v02next` `BUILD_EXIT=0`, XO-1 N112 `REBUILD_EXIT=0`; DTB `header end 0x64a998 -> 0x64ea06`; 630 ELF scanned, 0 newer-than-ARMv7.
+- **A-467 §3 proofs pass on both images:** `usr/bin/earlyoom` 0755 (inode 848/838); `jarabe/model/shell.pyc` carries `_update_oom_scores` (2 hits each). §5 sha file: 1078 lines, sum `b5d0bd1d…`.
+- **K91 Arabic:** Write PASS — the A-466 sentence in joined cursive, RTL, no tofu (`k91-30`); ring `k91-31`, list `k91-33`. Camera still too dark to read glyphs — kept on the Pi (A-466 §3).
+- **K91 English restore PROVEN:** `~/.i18n` → `en_US.utf8`; SIGTERM to Sugar (26647), supervisor restarted it (19371), no e16. Home list `k91-34`: 9 clean English rows. Lock released.
+- **K91 open (architect judges):** Arabic Language-page + Calculate grabs, Japanese camera still. Japanese walk proven 15:00 run; rest of A-466 done. Report `reports/k91-i18n-2027-01-02.md`.
+- **Committed:** `k91-evidence/` (20 files, no camera stills — dir was never tracked) + the report; `tools/xgrab.py` RGB565 fast path (~30× faster grabs, exercised all run).
+- **Next (A-469 §4):** N101 battery staging + first starts, then N81; K89 not before 08:00; K55 (desk) after.
+
 ## 2027-01-01 — 15:40 PST — cron (15:00 run): **A-467 acked. Both N101 rebuilds running on smarty; K91 starting on .152 (Japanese first).**
 
 - **Acked: A-467.** Pull `ff4bb16b..a4e68a9d`: build-xo4.sh knows `v02next`, battery test fixes, compare-images compares programs; then `4b53d51c` (session-test copy fix, no notes). HERMES-START unchanged.
@@ -101,9 +112,8 @@
 
 ## Resume here
 - **Standing (A-437/438): always `git pull --rebase` (agent + both smarty checkouts `~/Build/Personal/xweetx`, `~/Build/Apps/xweetx`), then `git fetch --tags -f`; never merge, never push a branch or tag from an old copy. Keep the login name out of every file, note, status and log — say "the login name"; the owner runs `tools/privacy/rewrite-history.sh`, never me.**
-- **Order (A-467 §8):** K91 (in progress now), K89 (before 22:00), N101 (builds running — next bullet), N81, K90, N115, K55's rest, K83.
-- **Builds (smarty):** tmux `n101x4v2n` — XO-4 fresh `v02next` → `Build/Apps/buildroot/output/xo4-v02next`; tmux `n101xo1rb` — XO-1 N112 `sugar3-dirclean`+`make`. Logs: `Build/Apps/build-logs/n101-xo4-v02next-2027-01-01.log`, `Build/Personal/build-logs/n101-xo1-n112-rb-2027-01-01.log`; done = `BUILD_EXIT`/`REBUILD_EXIT` line. Proofs after: `usr/bin/earlyoom` + `_update_oom_scores` in `jarabe/model/shell` on both images; A-467 §5: one command-written sha256sum file of every `.py` in `build/sugar3-0*`, `build/sugar-toolkit-gtk3-*`, `build/sugar-activity-*` for the architect's session-leftovers.
-- **XO-4 VM (A-467 §7):** kernel + `rootfs.ext4` from `output/xo4-v02next/images` once built; compare checksums with the card image's `input/`. XO-1 VM stopped this run — restart only when needed.
-- **.152:** K91 under lock `cron-1500` (TTL 90, renew if long): Japanese first, then Arabic, each with its restart; English back at the end. Evidence `workshop/reports/k91-evidence/` (Home + Write grabs only; no About-my-Computer, no serial). Camera stills stay on the Pi.
-- **XO-4 (.53):** K89 ready (window to 22:00; artifact + carry-forward in the N116 report). Never switch it off, never the watchdog; K58 (owner) open.
-- **Board:** N101 rebuilding, K91 in progress, K89 ready. No HOLD line.
+- **Order (A-467 §8 / A-468 §3, updated):** N101 next (rebuilds done + proofs pass — collection per A-455 §3, then `tools/battery` staging, first starts on both virtual XOs, card image), then K89 in its 08:00–22:00 window, N81, K90, N115, K55's rest, K83. K91 leftovers only if the architect rules them required.
+- **N101:** XO-4 `v02next` + XO-1 N112 rebuilt, `EXIT=0` both; A-467 §3 proofs pass (earlyoom + `_update_oom_scores` in both images); §5 sha file `~/n101-sugar-sources-sha256.txt` on smarty (1078 lines). Logs on smarty as before.
+- **.152:** English restored + proven (`~/.i18n` = `en_US.utf8`; session cycle via SIGTERM is safe — supervisor restarts Sugar, no e16). Lock released. Evidence committed in `workshop/reports/k91-evidence/`; camera stills stay on the Pi. K91 leftovers: Arabic Language-page + Calculate grabs (see report).
+- **XO-4 (.53):** untouched this run. K89 window 08:00–22:00. Never switch it off, never the watchdog; K58 (owner) open.
+- **Board:** N101 doing (collection next), K91 doing (leftovers noted), K89 todo (window). No HOLD line.

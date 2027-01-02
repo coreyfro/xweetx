@@ -1,0 +1,18 @@
+	http://icon-theme.freedesktop.org/releases
+1798826593.681856 WARNING root: No icon with the name add was found in the theme.
+1798826594.046081 WARNING root: No icon with the name add was found in the theme.
+
+** (sugar-activity3:2180): WARNING **: 18:03:14.280: Failed to connect to the session manager: SESSION_MANAGER environment variable not defined
+
+1798826595.355087 WARNING root: No icon with the name add was found in the theme.
+1798826596.469981 WARNING root: No icon with the name add was found in the theme.
+1798826617.407003 WARNING root: No icon with the name add was found in the theme.
+1798826620.343074 WARNING root: No icon with the name add was found in the theme.
+1798826650.942566 WARNING root: No icon with the name add was found in the theme.
+1798843042.521052 WARNING root: No icon with the name add was found in the theme.
+
+(sugar-activity3:2180): VTE-WARNING **: 22:37:23.244: VteSelectionFunc callback ignored.
+
+===SHA
+cc0ab34418c137e1b4c4e49e587464798645fbba1f476c7aa444bb33502b2501  /usr/bin/sugar-activity3
+d6197e0cee97d600273dbbe3e1d8baf9a34814a7e4abda739bb43184be3e623a  /tmp/k45-zygote-0.3.py

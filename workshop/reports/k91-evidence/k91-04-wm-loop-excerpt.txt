@@ -1,0 +1,11 @@
+4:(metacity:4283): metacity-WARNING **: 23:53:56.671: Screen 0 on display ":0" already has a window manager; try using the --replace option to replace the current window manager.
+6:1798847641.988531 ERROR root: window manager did fail, restarting
+28:(metacity:4329): metacity-WARNING **: 00:54:07.443: Screen 0 on display ":0" already has a window manager; try using the --replace option to replace the current window manager.
+29:1798847652.028421 ERROR root: window manager did fail, restarting
+...
+7290:(metacity:18803): metacity-WARNING **: 02:11:35.524: Screen 0 on display ":0" already has a window manager; try using the --replace option to replace the current window manager.
+7291:1798852295.544841 ERROR root: window manager did fail, restarting
+7295:(metacity:18816): metacity-WARNING **: 02:11:39.992: Screen 0 on display ":0" already has a window manager; try using the --replace option to replace the current window manager.
+7296:1798852300.020305 ERROR root: window manager did fail, restarting
+===COUNT
+1429
