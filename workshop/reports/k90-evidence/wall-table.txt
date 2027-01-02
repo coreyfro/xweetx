@@ -1,0 +1,8 @@
+| run | zram disksize | apps opened | first >10 s visit, not TB first draw | first memory death | longest silence | zram data/uses at death | fullest zram | OOM kills |
+|---|---|---|---|---|---|---|---|---|
+| zygote24 | 114728 kB | 12 (+0 extra) | 1 over 10 s: none | none | screen silent 1 s at t=162 | data 87680 kB / uses 44516 kB (avail 46816, swap_free 25932) | 113876 kB = 99% of 114728 kB, at t=290 | 0 |
+|   zygote24 death: t=329 exit pid 3927 (ENDED) |
+|   zygote24 death: t=440 exit pid 13964 (ENDED) |
+|   zygote24 death: t=524 exit pid 8912 (ENDED) |
+|   zygote24 death: t=569 exit pid 1701 (ENDED) |
+|   zygote24 death: t=572 exit pid 2709 (ENDED) |

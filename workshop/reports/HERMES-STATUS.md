@@ -1,5 +1,16 @@
 # HERMES-STATUS — xweetx / OLPC workboard
 
+## 2027-01-02 — 05:46 PST — cron (05:00 run): **K90 DONE: the activity on screen was never closed (4/4 kills hidden); 10-open snapshot exactly as A-463 §6. N115 DONE: 3/3 PASS. Card back to release state.**
+
+- **Pull:** ff103611 at start; architect's `767be83c` landed mid-run (155-language walk test + i18n patches 0017–0021; notes/board untouched) — rebased onto it. No NEXT/START changes since the A-471 ack (01:40).
+- **K90 DONE (A-463 §6).** Patch 0020 applied on smarty (patched `shell.py` `001b05cc…` = byte-identical to the N112 tree), compiled with the card's python3.14, installed at both pyc targets (`.orig` kept `fc5835ef…`, mode 644), constants `300 40 700` verified headless. earlyoom = K87's binary (`b0664cc9…`), architect's exact command; an adj sampler (2 s) was added for the snapshot evidence — its epochs anchored through the four kill events, four anchors within 1 s.
+- **Run zygote24 (05:14–05:26, release kernel 6.18.70-olpcmodern, release half-RAM zram — A-470 §4(a) restored it after K91; K87 had the big zram):** 12 opens; earlyoom closed 4 — **all hidden** (TurtleArt 3927 adj 420/badness 1082, Terminal 8912 540/1129, AbiWord 1701 620/1139, Oficina 2709 580/1122): **the activity on screen (300) was never closed**; the two longest-hidden went first at the 576 s double kill; under moderate pressure the largest hidden went first (badness weighs RSS). 0 kernel OOM kills, 0 visits over 10 s. Earlier first close (6 open vs K87's 12) = the zram difference, not the patch.
+- **10-open snapshot (uptime 503): exactly one 300 (on screen) + a 340→620 hide-time ladder — A-463 §6's expectation met exactly.** One observation: Calculate's t=475 visit did not re-front it (suspect the transient zygote child pid 13964 at t=440, benign ENDED) — no effect on the outcome.
+- **Card back to release state (K87 cleanup pattern, A-460 §4):** pycs restored from `.orig` at both targets (`.orig` removed), K45 harness torn down (mount gone, wrapper `6d61af63…`, zygote down, no socket), earlyoom + sampler + test files removed, `/etc/default` (`378592d8…`/`d26fad12…`) + `S02zram` verified = release. Card healthy (metacity one pid, jarabe running). Run data left in `/root/memlimit-out/zygote24-*` (precedent: zygote1–23). Locks: none held.
+- **N115 DONE (A-461):** `var-618-vm.xo1` (6.18.70-olpcmodern) + N112's i586 musl gcc, qemu-fixed lane — **3/3 runs rc=0, 45 ok + 0 fail + `xo-buttons: PASS` each**. Evidence `n115-evidence/run1-3.log`; completion section appended to the 01-01 report.
+- **Commit+push:** K90 report + `k90-evidence/` (8 files), N115 evidence + report section, board (K90, N115 → done), status.
+- **Next:** K89 opens 08:00 PST (A-471 §4 order; window 08:00–22:00, no noise). Then K55's rest (the launch-time part; the sound part waits for the architect), K83 hands. N81 remainder = own CARD row (owner confirm); N118 blocked on N81+K89.
+
 ## 2027-01-02 — 04:50 PST — cron (03:50 run): **N101 first starts DONE, both PASS. N81 VM boot PASS: 7.3.11 → Home → shutdown, 0 oops. Evidence + reports committed.**
 
 - **Pull:** 2945c61d..c7ffd3b0; no NEXT/START notes (A-471 acked 01:40). Architect 69275574 landed mid-run (build tools out of the image; N101 sources 363/365 match, sharing tests hold) — rebased onto it. Live ~6d stale → ran per A-18/A-321.

@@ -1,0 +1,33 @@
+earlyoom 1.7
+mem total:  224 MiB, swap total:  112 MiB
+sending SIGTERM when mem <=  8.93% and swap <=  5.00%,
+        SIGKILL when mem <=  4.46% and swap <=  2.00%
+mem avail:   143 of   224 MiB (63.85%), swap free:  112 of  112 MiB (100.00%)
+mem avail:    82 of   224 MiB (36.78%), swap free:  103 of  112 MiB (92.75%)
+mem avail:    25 of   224 MiB (11.41%), swap free:   53 of  112 MiB (47.86%)
+mem avail:    34 of   224 MiB (15.25%), swap free:    0 of  112 MiB ( 0.41%)
+mem avail:    18 of   224 MiB ( 8.23%), swap free:    0 of  112 MiB ( 0.00%)
+low memory! at or below SIGTERM limits: mem  8.93%, swap  5.00%
+sending SIGTERM to process 3927 uid 1000 "T": badness 1082, VmRSS 22 MiB
+process exited after 0.0 seconds
+mem avail:    45 of   224 MiB (20.37%), swap free:   28 of  112 MiB (25.11%)
+mem avail:    34 of   224 MiB (15.50%), swap free:   12 of  112 MiB (11.02%)
+mem avail:    32 of   224 MiB (14.42%), swap free:    0 of  112 MiB ( 0.00%)
+mem avail:    18 of   224 MiB ( 8.30%), swap free:    0 of  112 MiB ( 0.00%)
+low memory! at or below SIGTERM limits: mem  8.93%, swap  5.00%
+memory situation has recovered while selecting victim
+mem avail:    19 of   224 MiB ( 8.87%), swap free:    1 of  112 MiB ( 1.01%)
+low memory! at or below SIGTERM limits: mem  8.93%, swap  5.00%
+sending SIGTERM to process 8912 uid 1000 "T": badness 1129, VmRSS 15 MiB
+process exited after 0.2 seconds
+mem avail:    19 of   224 MiB ( 8.89%), swap free:    0 of  112 MiB ( 0.00%)
+low memory! at or below SIGTERM limits: mem  8.93%, swap  5.00%
+sending SIGTERM to process 1701 uid 1000 "W": badness 1139, VmRSS 15 MiB
+process exited after 0.1 seconds
+mem avail:    18 of   224 MiB ( 8.22%), swap free:    9 of  112 MiB ( 8.54%)
+mem avail:    19 of   224 MiB ( 8.58%), swap free:    5 of  112 MiB ( 4.62%)
+low memory! at or below SIGTERM limits: mem  8.93%, swap  5.00%
+sending SIGTERM to process 2709 uid 1000 "P": badness 1122, VmRSS 16 MiB
+process exited after 0.1 seconds
+mem avail:    58 of   224 MiB (26.28%), swap free:   25 of  112 MiB (22.61%)
+mem avail:    59 of   224 MiB (26.48%), swap free:   25 of  112 MiB (22.69%)

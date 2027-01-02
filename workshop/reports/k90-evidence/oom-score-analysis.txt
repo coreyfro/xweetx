@@ -1,0 +1,76 @@
+adj samples: 2206, pids seen: 36
+
+kill anchors (offset = uptime - last_sample_epoch):
+  org.laptop.TurtleArtActivity pid 3927   uptime    332  offset 1798895719
+  org.laptop.Terminal          pid 8912   uptime    527  offset 1798895719
+  org.laptop.AbiWordActivity   pid 1701   uptime    576  offset 1798895719
+  org.laptop.Oficina           pid 2709   uptime    576  offset 1798895720
+  median offset: 1798895719 (spread 1)
+
+=== 10-open snapshot at uptime 503 ===
+pids open (9): 1089=org.laptop.Calculate, 1701=org.laptop.AbiWordActivity, 2709=org.laptop.Oficina, 5645=org.laptop.sugar.ReadActivity, 7227=org.laptop.Memorize, 8912=org.laptop.Terminal, 10446=org.laptop.Chat, 12051=vu.lux.olpc.Maze, 15998=org.laptop.AbiWordActivity
+  pid 1089   adj  620  org.laptop.Calculate
+  pid 1701   adj  580  org.laptop.AbiWordActivity
+  pid 2709   adj  540  org.laptop.Oficina
+  pid 5645   adj  500  org.laptop.sugar.ReadActivity
+  pid 7227   adj  460  org.laptop.Memorize
+  pid 8912   adj  420  org.laptop.Terminal
+  pid 10446  adj  380  org.laptop.Chat
+  pid 12051  adj  340  vu.lux.olpc.Maze
+  pid 15998  adj  300  org.laptop.AbiWordActivity
+last visit at/before snapshot: pid 1089 (org.laptop.Calculate) at 475
+
+=== adj table at each kill (last sample before the kill) ===
+
+kill uptime 332: victim org.laptop.TurtleArtActivity (pid 3927)
+  on screen: pid 1701, last visited at 330
+    pid 1701   adj  500  org.laptop.AbiWordActivity (on screen)
+    pid 1089   adj  500  org.laptop.Calculate
+    pid 2709   adj  460  org.laptop.Oficina
+    pid 5645   adj  340  org.laptop.sugar.ReadActivity
+    pid 8912   adj  300  org.laptop.Terminal
+    pid 7227   adj  300  org.laptop.Memorize
+
+kill uptime 527: victim org.laptop.Terminal (pid 8912)
+  on screen: pid 7227, last visited at 525
+    pid 5645   adj  620  org.laptop.sugar.ReadActivity
+    pid 7227   adj  580  org.laptop.Memorize (on screen)
+    pid 10446  adj  500  org.laptop.Chat
+    pid 12051  adj  460  vu.lux.olpc.Maze
+    pid 1089   adj  420  org.laptop.Calculate
+    pid 1701   adj  340  org.laptop.AbiWordActivity
+    pid 15998  adj  300  org.laptop.AbiWordActivity
+    pid 2709   adj  300  org.laptop.Oficina
+
+kill uptime 576: victim org.laptop.AbiWordActivity (pid 1701)
+  on screen: pid 1089, last visited at 574
+    pid 5645   adj  500  org.laptop.sugar.ReadActivity
+    pid 10446  adj  460  org.laptop.Chat
+    pid 7227   adj  460  org.laptop.Memorize
+    pid 12051  adj  420  vu.lux.olpc.Maze
+    pid 1089   adj  380  org.laptop.Calculate (on screen)
+    pid 18641  adj  300  org.laptop.Oficina
+    pid 15998  adj  300  org.laptop.AbiWordActivity
+
+kill uptime 576: victim org.laptop.Oficina (pid 2709)
+  on screen: pid 1089, last visited at 574
+    pid 5645   adj  500  org.laptop.sugar.ReadActivity
+    pid 10446  adj  460  org.laptop.Chat
+    pid 7227   adj  460  org.laptop.Memorize
+    pid 12051  adj  420  vu.lux.olpc.Maze
+    pid 1089   adj  380  org.laptop.Calculate (on screen)
+    pid 18641  adj  300  org.laptop.Oficina
+    pid 15998  adj  300  org.laptop.AbiWordActivity
+
+=== per-pid adj range (activity pids = killed or visited) ===
+  pid 1089   org.laptop.Calculate         min  300 max  620  n=93
+  pid 1701   (gone)                       min  300 max  620  n=83
+  pid 2709   (gone)                       min  300 max  620  n=77
+  pid 3927   (gone)                       min  300 max  420  n=28
+  pid 5645   org.laptop.sugar.ReadActivity min  300 max  620  n=66
+  pid 7227   org.laptop.Memorize          min  300 max  580  n=59
+  pid 8912   (gone)                       min  300 max  540  n=37
+  pid 10446  org.laptop.Chat              min  300 max  540  n=44
+  pid 12051  vu.lux.olpc.Maze             min  300 max  580  n=37
+  pid 15998  org.laptop.AbiWordActivity   min  300 max  540  n=20
+  pid 18641  org.laptop.Oficina           min  300 max  300  n=10

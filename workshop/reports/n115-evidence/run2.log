@@ -1,0 +1,50 @@
+ok   a letter changes nothing
+ok   lid closed: dark and deaf
+ok   a key pressed by the lid: still dark
+ok   lid opened: all back
+ok   power button: dark
+ok   letting it go: still dark
+ok   any key: light
+ok   power button again
+ok   ... and once more: light
+ok   game button, not folded: X hears it itself
+ok   folded: deaf, but light
+ok   folded: a letter is dropped
+ok   folded: game button passed on
+ok   folded: and its release
+ok   folded: no repeats
+ok   folded: 5 is no game button
+ok   folded and dark
+ok   a game button brings the light, no more
+ok   unfolded
+ok   a lid that wrongly says closed
+ok   ... the power button helps
+PASS
+c[?7l[2J[0mSeaBIOS (version rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org)
+Booting from ROM..c[?7l[2Jok   light at the start (1, expected 1)
+ok   X hears the keyboard (1, expected 1)
+ok   lid closed: no light (0, expected 0)
+ok   lid closed: X hears no key (0, expected 0)
+ok   lid closed: X hears no touch (0, expected 0)
+ok   lid closed: a USB keyboard still works (1, expected 1)
+ok   lid closed: and keys bring no light (0, expected 0)
+ok   lid opened: light (1, expected 1)
+ok   lid opened: keys (1, expected 1)
+ok   lid opened: touch (1, expected 1)
+ok   power button: no light (0, expected 0)
+ok   a key: light (1, expected 1)
+ok   ... and X doesn't hear that key (0, expected 0)
+ok   ... but the next (1, expected 1)
+ok   power button, then a touch: light (1, expected 1)
+ok   ... and X doesn't hear that touch (0, expected 0)
+ok   folded: still light (1, expected 1)
+ok   folded: X hears no key (0, expected 0)
+ok   folded: touch works (XO-4) (1, expected 1)
+ok   folded: one game button (1, expected 1)
+ok   unfolded: keys (1, expected 1)
+ok   lid closed on a pressed key: X hears it go up (1, expected 1)
+ok   ... and then nothing more (0, expected 0)
+ok   xo-buttons stopped with the lid closed: light (1, expected 1)
+ok   ... and keys (1, expected 1)
+xo-buttons: PASS
+[    5.847468] reboot: Restarting system
