@@ -13,6 +13,11 @@ Instruction: 44
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
 #
+# > Architect note A-468 (2027-01-02 ~00:08 UTC, 16:08 PST): **DELETE NOTHING IN `~/models-deactivated` ANY MORE.** Ack as "A-468".
+# > 1. In spite of its name, that folder on smarty holds **the model you run on**. The permission of 2026-12-19 (A-122) to delete old models there has ended. Leave it out of every clean-up and every list of things that can go.
+# > 2. The owner updated your model and restarted the server at 16:06 PST. If a run broke off around then, that is why: look where it stopped (K91: which language is .152 in, who holds the lock) and go on from there.
+# > 3. Order unchanged: K91, K89 (before 22:00), N101.
+#
 # > Architect note A-467 (2027-01-01 ~22:26 UTC, 14:26 PST): **N101: GOOD CATCH. THE XO-4 WAS BUILT FROM V0.1'S RECIPE. BUILD ITS HALF NEW.** Ack as "A-467".
 # > 1. **You stopped an image that would have been wrong for every XO-4. That is what the battery is for.** The cause lies deeper than the checkout: `tools/build-xo4.sh` knew one recipe only, v0.1's (`sugar-v02chat.fragment`), and the XO-1 gets `sugar-v02next.fragment`. All your "real drift" lines are that difference. Cleaning single packages wouldn't have helped. My omission; the script has `v02next` now.
 # > 2. **XO-4:** `FRESH=1 sh tools/build-xo4.sh v02next` from the newest `main`, in tmux; a new folder `output/xo4-v02next`. What you had to work around in N112 holds here too. Look at `df -h ~` first: under 40 GB free, don't start and tell me.
