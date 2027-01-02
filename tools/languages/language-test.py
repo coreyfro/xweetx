@@ -32,7 +32,15 @@ class Screen:
     def __init__(self, number):
         self.name = ':%d' % number
         self.server = subprocess.Popen(
+            # -extension MIT-SHM: the sandbox below runs with --unshare-ipc, so a
+            # client's shmget() ids live in a namespace the X server cannot see;
+            # XShmAttach then lands on a foreign or missing segment and the next
+            # XShmPutImage raises BadShmSeg, which GDK's default handler turns into
+            # a fatal exit (observed: 62 of 155 languages on 2027-01-02). With the
+            # extension absent GDK falls back to plain XPutImage: same pixels, no
+            # shared memory, and the sandbox keeps its IPC isolation.
             ['Xvfb', self.name, '-ac', '-nolisten', 'tcp',
+             '-extension', 'MIT-SHM',
              '-screen', '0', '1200x900x24'],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(100):
