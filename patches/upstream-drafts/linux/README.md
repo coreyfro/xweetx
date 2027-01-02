@@ -9,6 +9,7 @@ Made for Linux 7.4 (2026-12-29). Each folder is one e-mail, or two that belong t
 | **3** SPI port (`spi-pxa2xx`) | Mark Brown; `linux-spi`, `linux-arm-kernel` | a real XO-4 (an earlier version); this one on the virtual XO-4 | ready after N89 |
 | **4** power switches of the MMP2 and MMP3 (`clk-of-mmp2`) | Stephen Boyd, Brian Masney; `linux-clk` | the virtual XO-4 | ready after N89 |
 | **5** sound transfer, two patches (`mmp_tdma`) | Vinod Koul; `dmaengine` | the virtual XO-4 | ready after N89 |
+| **6** first start on the MMP3 (`mmp3.dtsi`), one line | Lubomir Rintel, Rob Herring, Krzysztof Kozlowski, Conor Dooley; `devicetree`, `linux-arm-kernel` | the virtual XO-4, with 7.3.11 and 7.4 | ready after one start on the real XO-4 (K95) |
 | `waiting/` restart and power-off of the XO-4 | Hans de Goede, Ilpo Järvinen; `platform-driver-x86` | the virtual XO-4 | the chip's command 4b restarts the real XO-4 (12-29); this driver needs its own test there (N89) |
 | `waiting/` a crash when growing an ext4 disk (a report) | `linux-ext4` | virtual machines, 56 of 60 tries | too long; the architect shortens it |
 
@@ -24,7 +25,7 @@ machine by itself. Not for others: `patches/linux-xo4/0004`, our first workaroun
 
 ![The virtual XO-4 without the patches, and with them](virtual-xo4-before-and-after.png)
 
-Above without 3, 4, 5 and the restart patch, below with them; Linux 6.18.70, same test program. Linux 7.4 itself doesn't start on the virtual XO-4 yet (D122).
+Above without 3, 4, 5 and the restart patch, below with them; Linux 6.18.70, same test program. Linux 6.19 to 7.4 don't start on the XO-4 at all without number 6.
 
 ## How to send one
 

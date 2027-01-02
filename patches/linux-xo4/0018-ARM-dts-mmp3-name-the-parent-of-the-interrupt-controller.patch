@@ -1,0 +1,26 @@
+From: OLPC Modern <olpc-modern@invalid>
+Subject: [PATCH] ARM: dts: mmp3: say who the parent of the old interrupt controller is
+
+Linux 6.19 and newer stop right after the start on every MMP3: a black screen
+and no message.
+
+The MMP3 has two interrupt controllers. The GIC is the main one. The older one
+(from the MMP2) sits behind it. Since 6.19, Linux only believes that a
+controller has a parent if the board file says so on the controller itself.
+Here it was said one level higher, for all devices at once. So the old
+controller took itself for the main one, and the interrupts of the GIC were
+never answered.
+
+6.18 doesn't need this line and isn't disturbed by it.
+
+---
+--- a/arch/arm/boot/dts/marvell/mmp3.dtsi
++++ b/arch/arm/boot/dts/marvell/mmp3.dtsi
+@@ -48,6 +48,7 @@
+ 			interrupt-controller@d4282000 {
+ 				compatible = "marvell,mmp3-intc";
+ 				interrupt-controller;
++				interrupt-parent = <&gic>;
+ 				#interrupt-cells = <1>;
+ 				reg = <0xd4282000 0x1000>,
+ 				      <0xd4284000 0x100>;

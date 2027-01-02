@@ -63,7 +63,19 @@ answers "too early, I can't take them yet". The driver never listens to the answ
 
 **How we know.** Virtual XO-4: crash before, none after. The second one was found by reading.
 
-## 6. Restart and switch-off (XO-4), not ready to send
+## 6. The black screen on every new Linux (XO-4 and its relatives)
+
+**What one sees.** Linux 6.19 or newer: a black screen, no message, nothing.
+
+**Why.** When something happens (a key, a tick of the clock), the chip rings a bell, and Linux has to answer the door. This chip has two doorkeepers: a main one, and an old one that
+stands behind it. The board file said who is the main one, but for all devices together and not on the old one's own line. In November 2025 Linux began to look only at a
+doorkeeper's own line. So the old one believed it was the main one. It looked, saw nobody at its own door, and went back. The bell rings for ever.
+
+**The fix.** One line, in the right place: "my boss is the main one".
+
+**How we know.** Virtual XO-4 with Linux 7.3.11 and 7.4: black before; after, it starts and the clock ticks. 6.18 works either way.
+
+## 7. Restart and switch-off (XO-4), not ready to send
 
 **What one sees.** The laptop says goodbye and stays on.
 

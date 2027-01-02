@@ -1,0 +1,47 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: YOUR NAME <YOUR EMAIL>
+Date: Sat, 2 Jan 2027 16:30:00 +0000
+Subject: [PATCH] ARM: dts: mmp3: give the ICU an explicit interrupt parent
+
+Since 6.19 no MMP3 machine gets past console_init(): the first interrupt is
+never handled and is raised again for ever. There is no output.
+
+The MMP3 has a GIC and, behind it, the ICU known from the MMP2. The ICU node
+has no "interrupts" property. Its parent, the GIC, was found through the
+"interrupt-parent" of the soc node. Since commit 1b1f04d8271e ("of/irq:
+Ignore interrupt parent for nodes without interrupts") of_irq_init() no
+longer looks there. So mmp3_of_init() is called without a parent, takes the
+ICU for the main interrupt controller, and installs mmp2_handle_irq() as the
+root handler. It sees nothing pending, and the GIC's interrupt is never
+acknowledged.
+
+Commit 6ba51b7b34ca ("of/irq: Handle explicit interrupt parent") lets such a
+controller name its parent in its own node. Do that.
+
+Tested on a virtual OLPC XO-4 (a QEMU board of our own) with 7.3.11 and 7.4.
+Before: a black screen, and the CPU stays in the interrupt entry code.
+After: it boots to user space and the timer interrupts arrive. 6.18.70 boots
+with and without the change.
+
+This bug was found, and the patch and this message were written, with the
+help of AI coding assistants, which also ran the tests named above. I have
+reviewed the change.
+
+Fixes: 1b1f04d8271e ("of/irq: Ignore interrupt parent for nodes without interrupts")
+Cc: stable@vger.kernel.org # 6.19+
+---
+ arch/arm/boot/dts/marvell/mmp3.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm/boot/dts/marvell/mmp3.dtsi b/arch/arm/boot/dts/marvell/mmp3.dtsi
+--- a/arch/arm/boot/dts/marvell/mmp3.dtsi
++++ b/arch/arm/boot/dts/marvell/mmp3.dtsi
+@@ -48,6 +48,7 @@
+ 			interrupt-controller@d4282000 {
+ 				compatible = "marvell,mmp3-intc";
+ 				interrupt-controller;
++				interrupt-parent = <&gic>;
+ 				#interrupt-cells = <1>;
+ 				reg = <0xd4282000 0x1000>,
+ 				      <0xd4284000 0x100>;
+-- 

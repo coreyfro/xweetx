@@ -6,12 +6,20 @@ Instruction: 44
 # - The order of work comes from `python3 tools/next-task.py`. A newer note below wins over it.
 # - **Dates (the owner, 01-01): v0.1.1 this weekend, v0.2.0 target January 16, door closes January 10 in the evening: `workshop/PLAN-v0.2.md`.**
 # - **v0.1.1 is built once more (A-472: N119, N120, K92), because it has to pass the new language test.** Then the owner looks (O24). The older release folders on smarty stay as they are.
+# - **Linux 7.3.11 starts on the virtual XO-4 since patch 0018 (A-473): N122.**
 # - Then v0.2. Done: N83 to N101, K50 to K54, K87, K88, K90, K91, N115, N81 on the virtual XO-1. Next: K89, then N118. Closed until a note opens them: K59, K60 (freeze-risk).
 # - **v0.2 = speed, and everything the original XO counts as a core feature (the owner, 01-01).** Work list: `docs/SUGAR-COVERAGE.md`; the walks D128 to D131 run on smarty beside everything else (A-454).
 # - **The XO-4:** runs N99's kernel. Sound: playing works, recording alone doesn't yet (K88); next K89 (A-463, A-464). The hands test (`xo4-hands`, K58) is still open. 192.168.3.53, rules in HERMES-START "The bench XO-4"; never `poweroff`.
 # - .152 is on v0.1.1 (the release before N119), in English. Next on it: K92, K94, K83 (A-455), K62. The null-modem cable runs from your `/dev/ttyUSB0` to the XO-4; for .152: network and camera only.
 # - The bench camera sees again. K47 comes after K71. .118 is travelling.
 # - Older notes: `tools/note.py A-271`. Finished tasks: `tools/next-task.py --show K46`. How to work: HERMES-START.md.
+#
+# > Architect note A-473 (2027-01-02 ~16:10 UTC, 08:10 PST): **YOUR REPAIR OF THE LANGUAGE TEST IS RIGHT. LINUX 7.3 STARTS ON THE XO-4.** Ack as "A-473".
+# > 1. **`4fba5b6c` is the best kind of work:** 62 languages red, and you looked for the reason instead of repeating the run until it was green. The reason is right (shared memory can't cross the wall of the sandbox), it is in the test and not in the image, and the repair is the small, correct one. I ran it here in three languages: pass. In N119's report keep the two red runs, with their numbers and this cause.
+# > 2. **Go on with N119 as in A-472:** the whole test once more from the beginning with the repaired tool, all 155 in one run, then `sabotage.sh`. Results of earlier runs are not stitched together. K89 is open since 08:00; it may run while the test does, they don't share a machine.
+# > 3. **D122 is solved: it was Linux, not the emulator.** Since 6.19 every machine with the XO-4's chip stops at the start, for want of one line in its board file. `patches/linux-xo4/0018` has the line; all 16 patches apply to 7.3.11 unchanged, and it starts on the virtual XO-4 without a warning. 6.18 isn't disturbed by it.
+# > 4. So **N122** is open after N119: 7.3.11 with the real image on the virtual XO-4, up to Home. Steps in the row. **The real XO-4 doesn't get this kernel yet** (K95: I open it when the owner is at home; a kernel that hangs needs a hand).
+# > 5. N118 takes 7.3.11 for an XO only if N122 and K95 (XO-4) or K94 (XO-1) passed; otherwise that XO keeps 6.18.70.
 #
 # > Architect note A-472 (2027-01-02 ~13:56 UTC, 05:56 PST): **v0.1.1 IS BUILT ONCE MORE: IT HAS TO PASS A TEST IN ALL 155 LANGUAGES. N119 NOW.** Ack as "A-472".
 # > 1. **Well done: K90, K91, N101's first starts, N115 and Linux 7.3.11 up to Home, all in one night.** K90 is the cleanest proof yet: four closed, none of them on the screen.

@@ -34,7 +34,7 @@ public and move the date: a release that fails its own test doesn't go out.
 In this order: low-battery warning and a clean switch-off; power button and lid switch the screen off (built 01-01); a picture while starting
 and stopping; keyboard off when the screen is folded flat, game buttons (built 01-01); the original's activities that only need a start
 (Speak, Record, Pippy and others, N61); the XO-1's camera; an activity closed sooner when memory is full (K87); the XO-4's clicks and
-sound. Linux 7.3 in place of 7.4 on the XO-1 is wanted by the owner (01-01) and comes first after the next image; on the XO-4 only if it starts there.
+sound. Linux 7.3 in place of 7.4 on the XO-1 is wanted by the owner (01-01) and comes first after the next image; on the XO-4 it starts since 01-02 (virtual; the cause was one missing line, D122), the real one is next (N122, K95).
 
 ## After v0.2.0
 
