@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Native test of patches/v0.2/sugar-activity-calculate/0002 (D107, A-316).
+# Native test of package/sugar-activity-calculate/0002 (D107, A-316).
 # Usage: python3 tools/qol/test-numerals-digit-tables.py PATH/TO/calculate-activity
 # Runs the real numerals.py (pure Python, reads LANG at import) under each
 # locale: every sign 0-9 both ways, local() then standard() back, plus the
@@ -35,6 +35,8 @@ def expect(name, cond):
 
 ARABIC_INDIC = [chr(0x0660 + i) for i in range(10)]
 PERSIAN = [chr(0x06F0 + i) for i in range(10)]
+BENGALI = [chr(0x09E6 + i) for i in range(10)]
+GUJARATI = [chr(0x0AE6 + i) for i in range(10)]
 KANNADA = [chr(0x0CE6 + i) for i in range(10)]
 DEVANAGARI = [chr(0x0966 + i) for i in range(10)]
 TAMIL = [chr(0x0BE6 + i) for i in range(10)]
@@ -45,6 +47,8 @@ for lang, signs in [
         ('ar_EG.utf8', ARABIC_INDIC),   # Egypt: Arabic-Indic signs
         ('ar_SA.utf8', ARABIC_INDIC),   # Gulf: Arabic-Indic signs
         ('fa_IR.utf8', PERSIAN),        # Persian keeps its own signs
+        ('bn_BD.utf8', BENGALI),        # Bengali signs, not Hindi's
+        ('gu_IN.utf8', GUJARATI),       # Gujarati signs, not Hindi's
         ('kn_IN.utf8', KANNADA),        # Kannada signs
         ('hi_IN.utf8', DEVANAGARI),     # Devanagari signs (regression)
         ('ta_IN.utf8', TAMIL),          # Tamil signs (regression)

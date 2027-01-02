@@ -9,7 +9,7 @@ python3 tools/battery/battery.py tools/battery/xweetx.list ~/battery/IMAGE-NAME 
 
 | Stage | Where | What | Rounds |
 |---|---|---|---|
-| `files` | the build machine | Same software on both XOs, no keys inside, all 155 languages, the settings pages' data | 1: a file doesn't change between two looks |
+| `files` | the build machine | Same software on both XOs, no keys inside, all 155 languages (the files, and then every page and activity on a screen: [`../languages/`](../languages/README.md)), the settings pages' data | 1: a file doesn't change between two looks |
 | `fixes` | the build machine | Old bugs stay fixed: the test of each fix, on the sources that went into the image | 1 |
 | `vm` | a virtual XO-1 and a virtual XO-4 | First start to Home; nine activities open, save to the Journal, open again; Chat and Write shared; another language; every settings page; restart and switch off | 3, each from a fresh copy of the image |
 | `xo` | the real XO-1 and XO-4 | Restarts, nine activities, speed against the last release (more than 10 % slower fails), sound, Wi-Fi, keys, the update from the last release, one night of work | 3; the update and the night 1 |

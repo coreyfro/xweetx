@@ -1,0 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Sat, 02 Jan 2027 13:33:00 +0000
+Subject: [PATCH] Keep the keypad in order where the writing runs from the right
+
+In Arabic, Hebrew, Persian and Urdu GTK mirrors the window, and the keypad
+with it: its rows read 9 8 7, and the key that moves the cursor to the left
+stood on the right. Numbers are written from the left in these languages
+too, and their keypads look like all others.
+---
+--- a/layout.py
++++ b/layout.py
+@@ -238,6 +238,8 @@
+ 
+ # Left part: buttons
+         self.pad = Gtk.Grid()
++        # Keys keep their places where the writing runs from the right, too.
++        self.pad.set_direction(Gtk.TextDirection.LTR)
+         self.pad.set_column_homogeneous(True)
+         self.pad.set_row_spacing(6)
+         self.pad.set_column_spacing(6)

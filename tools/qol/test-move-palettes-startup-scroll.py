@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# Native test of patches/v0.2/sugar-activity-turtleart/0003 (D107, A-316).
+# Native test of package/sugar-activity-turtleart/0003 (D107, A-316).
 # Usage: python3 tools/qol/test-move-palettes-startup-scroll.py PATH/TO/turtleart-activity-220
 # Loads TurtleArt/tawindow.py for real (the GTK/sugar siblings stubbed) and
 # calls move_palettes the way the startup scroll does: status_spr is still

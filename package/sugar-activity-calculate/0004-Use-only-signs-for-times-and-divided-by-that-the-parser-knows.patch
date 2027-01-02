@@ -1,0 +1,42 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: XWEETX project
+Date: Sat, 02 Jan 2027 13:37:48 +0000
+Subject: [PATCH] Use only signs for times and divided by that the parser knows
+
+The signs on these keys are translations, and a key writes its own sign into
+the sum. The parser knows × * ÷ and /, but Danish, Armenian, Malagasy, Pame
+and Romanian have x, Polish has ·, Chinese has ＊ and ／: in these languages
+a child could not multiply, and in Taiwan not divide either. The equals key
+in Aymara had quotation marks around its sign.
+
+Take a translated sign only if the parser knows it, and × ÷ = otherwise.
+---
+--- a/mathlib.py
++++ b/mathlib.py
+@@ -59,19 +59,23 @@
+         if self.fraction_sep == "" or self.fraction_sep is None:
+             self.fraction_sep = "."
+ 
++        # The keys write these signs, and astparser.py has to understand them.
++        # A translation with another sign would make a key that only gives
++        # errors.
++
+         # TRANS: multiplication symbol (default: '×')
+         self.mul_sym = _('mul_sym')
+-        if len(self.mul_sym) == 0 or len(self.mul_sym) > 3:
++        if self.mul_sym not in ('×', '*'):
+             self.mul_sym = '×'
+ 
+         # TRANS: division symbol (default: '÷')
+         self.div_sym = _('div_sym')
+-        if len(self.div_sym) == 0 or len(self.div_sym) > 3:
++        if self.div_sym not in ('÷', '/'):
+             self.div_sym = '÷'
+ 
+         # TRANS: equal symbol (default: '=')
+         self.equ_sym = _('equ_sym')
+-        if len(self.equ_sym) == 0 or len(self.equ_sym) > 3:
++        if self.equ_sym != '=':
+             self.equ_sym = '='
+ 
+     def set_format_type(self, fmt, digit_limit=9):

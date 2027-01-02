@@ -9,8 +9,9 @@ board line N60) **adds this folder as a second patch directory**.
 | `sugar3/0014-Show-a-low-battery-warning-and-shut-down-on-empty.patch` | K34 / D107 | `tools/qol/test-low-battery.py` — 8/8 |
 | `on-hold/sugar3/0015-Bind-the-XO-1s-search-and-frame-keys-by-keycode-again.patch` | D96 | `tools/qol/test-d96-xo1-keys.py` — 23/23 |
 | `on-hold/sugar-toolkit-gtk3/0001-Fix-0x-keycode-accelerator-parsing-with-recent-GDKs.patch` | D96 | `tools/qol/test-d96-xo1-keys.py` — 23/23 |
-| `turtleart-activity/0003-Move-the-palette-row-to-the-top-of-the-scroll-at-startup.patch` | D107 / A-316 | `tools/qol/test-move-palettes-startup-scroll.py` — 3/3 |
-| `sugar-activity-calculate/0002-Fix-the-Arabic-and-Kannada-digit-tables.patch` | D107 / A-316 | `tools/qol/test-numerals-digit-tables.py` — 13/13 |
+
+The two activity patches that were here (digits of each language, TurtleBlocks in right-to-left languages) moved to
+`package/` on 2027-01-02: v0.1.1 needs them too.
 
 **On hold (A-339): `sugar3/0015` and `sugar-toolkit-gtk3/0001` — moved to `on-hold/`.** Don't build them in:
 this folder rides the v0.2 build as a second patch directory and buildroot applies every `<pkg>/*.patch` in it,

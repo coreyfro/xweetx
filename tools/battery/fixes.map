@@ -26,9 +26,13 @@ package/sugar-toolkit-gtk3/0008-* | read-together
 package/sugar-toolkit-gtk3/0009-* | friends-visible
 package/sugar-toolkit-gtk3/0010-* | sugar-fixes
 package/sugar-activity-calculate/0001-* | nine-activities
-patches/v0.2/sugar-activity-calculate/0002-* | calculate-digits
+package/sugar-activity-calculate/0002-* | calculate-digits
+package/sugar-activity-calculate/0003-* | every-language
+package/sugar-activity-calculate/0004-* | every-language
+package/sugar-activity-calculate/0005-* | every-language
 package/sugar-activity-turtleart/0002-* | turtle-python314
-patches/v0.2/sugar-activity-turtleart/0003-* | turtle-start
+package/sugar-activity-turtleart/0003-* | turtle-start
+package/sugar-activity-turtleart/0004-* | every-language
 package/sugar-activity-read/0001-* | read-broken-file
 package/sugar-activity-read/0002-* | read-together
 patches/linux-xo4/0001-*      | ten-restarts
@@ -82,6 +86,7 @@ patches/linux-xo4/0010-*      | sound-wifi-keys
 patches/linux-xo4/0011-*      | ten-restarts
 
 patches/global/sugar3/0020-*  | out-of-memory-xo
+patches/global/sugar3/0021-* | every-language
 
 # In no image: the old Sugar 0.96 and an activity we don't ship
 package/sugar/*               | build
